@@ -10,6 +10,22 @@ from .game import Game, play_match
 from .lexicon import Lexicon
 
 
+def empty_summary() -> dict:
+    """Aggregate shape when every game was truncated before a rules end."""
+    return {
+        "games": 0,
+        "wins": 0,
+        "draws": 0,
+        "losses": 0,
+        "score_rate": None,
+        "score_rate_se": None,
+        "score_rate_ci95": None,
+        "mean_spread": None,
+        "spread_se": None,
+        "spread_ci95": None,
+    }
+
+
 def summarize(outcomes: list[float], spreads: list[int]) -> dict:
     count = len(outcomes)
     if count == 0:
@@ -64,12 +80,18 @@ def play_series(
     """Alternate the starting player. Game i uses seed+i. Agent A starts on even i."""
     outcomes: list[float] = []
     spreads: list[int] = []
+    truncated = 0
     for index in range(games):
         first_is_a = index % 2 == 0
         game = Game.new(lexicon, seed=seed + index, endgame_mode=endgame_mode)
         left = make_agent(agent_a if first_is_a else agent_b, seed=seed + index, candidates=candidates, trials=trials)
         right = make_agent(agent_b if first_is_a else agent_a, seed=seed + index + 10000, candidates=candidates, trials=trials)
         play_match(game, lambda player, left=left, right=right: left if player == 0 else right)
+        if game.end_reason == "turn_limit":
+            truncated += 1
+            if on_game is not None:
+                on_game(index, game, first_is_a)
+            continue
         score_a = game.scores[0] if first_is_a else game.scores[1]
         score_b = game.scores[1] if first_is_a else game.scores[0]
         if score_a > score_b:
@@ -81,7 +103,7 @@ def play_series(
         spreads.append(score_a - score_b)
         if on_game is not None:
             on_game(index, game, first_is_a)
-    report = summarize(outcomes, spreads)
+    report = summarize(outcomes, spreads) if outcomes else empty_summary()
     report.update(
         {
             "agent_a": agent_a,
@@ -93,6 +115,8 @@ def play_series(
             "starting_player": "alternate; A starts on even game index",
             "candidates": candidates,
             "trials": trials,
+            "scheduled_games": games,
+            "truncated_games": truncated,
         }
     )
     return report

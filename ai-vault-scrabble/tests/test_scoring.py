@@ -164,3 +164,17 @@ def test_diagonal_does_not_connect():
             lex("TO", "AT"),
             direction="H",
         )
+
+
+def test_single_tile_vertical_hook_without_explicit_direction():
+    # UI-style: one placement, no direction (was wrongly inferred as horizontal "P").
+    board = Board()
+    for col, letter in enumerate("CROAK", start=4):
+        board.place(6, col, Tile(letter, False))
+    board.place(7, 7, Tile("L", False))
+    board.place(7, 8, Tile("A", False))
+    board.place(7, 9, Tile("B", False))
+    scored = score_placements(board, place([(5, 7, "P", False)]), lex("PAL", "CROAK", "LAB"))
+    assert scored.main_word == "PAL"
+    assert scored.direction == "V"
+    assert scored.score == 5

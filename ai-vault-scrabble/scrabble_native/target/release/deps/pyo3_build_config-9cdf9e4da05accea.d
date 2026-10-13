@@ -1,0 +1,14 @@
+C:\GitHub\scrabble\ai-vault-scrabble\scrabble_native\target\release\deps\pyo3_build_config-9cdf9e4da05accea.d: C:\Users\abdul\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\pyo3-build-config-0.22.6\src\lib.rs C:\Users\abdul\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\pyo3-build-config-0.22.6\src\errors.rs C:\Users\abdul\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\pyo3-build-config-0.22.6\src\impl_.rs C:\GitHub\scrabble\ai-vault-scrabble\scrabble_native\target\release\build\pyo3-build-config-2b2e131c9a28792f\out/pyo3-build-config-file.txt C:\GitHub\scrabble\ai-vault-scrabble\scrabble_native\target\release\build\pyo3-build-config-2b2e131c9a28792f\out/pyo3-build-config.txt
+
+C:\GitHub\scrabble\ai-vault-scrabble\scrabble_native\target\release\deps\libpyo3_build_config-9cdf9e4da05accea.rlib: C:\Users\abdul\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\pyo3-build-config-0.22.6\src\lib.rs C:\Users\abdul\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\pyo3-build-config-0.22.6\src\errors.rs C:\Users\abdul\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\pyo3-build-config-0.22.6\src\impl_.rs C:\GitHub\scrabble\ai-vault-scrabble\scrabble_native\target\release\build\pyo3-build-config-2b2e131c9a28792f\out/pyo3-build-config-file.txt C:\GitHub\scrabble\ai-vault-scrabble\scrabble_native\target\release\build\pyo3-build-config-2b2e131c9a28792f\out/pyo3-build-config.txt
+
+C:\GitHub\scrabble\ai-vault-scrabble\scrabble_native\target\release\deps\libpyo3_build_config-9cdf9e4da05accea.rmeta: C:\Users\abdul\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\pyo3-build-config-0.22.6\src\lib.rs C:\Users\abdul\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\pyo3-build-config-0.22.6\src\errors.rs C:\Users\abdul\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\pyo3-build-config-0.22.6\src\impl_.rs C:\GitHub\scrabble\ai-vault-scrabble\scrabble_native\target\release\build\pyo3-build-config-2b2e131c9a28792f\out/pyo3-build-config-file.txt C:\GitHub\scrabble\ai-vault-scrabble\scrabble_native\target\release\build\pyo3-build-config-2b2e131c9a28792f\out/pyo3-build-config.txt
+
+C:\Users\abdul\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\pyo3-build-config-0.22.6\src\lib.rs:
+C:\Users\abdul\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\pyo3-build-config-0.22.6\src\errors.rs:
+C:\Users\abdul\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\pyo3-build-config-0.22.6\src\impl_.rs:
+C:\GitHub\scrabble\ai-vault-scrabble\scrabble_native\target\release\build\pyo3-build-config-2b2e131c9a28792f\out/pyo3-build-config-file.txt:
+C:\GitHub\scrabble\ai-vault-scrabble\scrabble_native\target\release\build\pyo3-build-config-2b2e131c9a28792f\out/pyo3-build-config.txt:
+
+# env-dep:CARGO_PKG_VERSION=0.22.6
+# env-dep:OUT_DIR=C:\\GitHub\\scrabble\\ai-vault-scrabble\\scrabble_native\\target\\release\\build\\pyo3-build-config-2b2e131c9a28792f\\out

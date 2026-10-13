@@ -51,17 +51,39 @@ class Board:
         self.grid: list[list[Tile | None]] = [
             [None] * BOARD_SIZE for _ in range(BOARD_SIZE)
         ]
+        self._placed_count: int = 0
+        self._fingerprint_cache: tuple[tuple[str, bool] | None, ...] | None = None
 
     def copy(self) -> Board:
         clone = Board()
         clone.grid = [row[:] for row in self.grid]
+        clone._placed_count = self._placed_count
+        clone._fingerprint_cache = self._fingerprint_cache
         return clone
 
     def is_empty(self) -> bool:
-        return all(cell is None for row in self.grid for cell in row)
+        return self._placed_count == 0
 
     def tile_count(self) -> int:
-        return sum(cell is not None for row in self.grid for cell in row)
+        return self._placed_count
+
+    def fingerprint(self) -> tuple[tuple[str, bool] | None, ...]:
+        """Immutable snapshot of placed tiles for caching board-static generator work."""
+        if self._fingerprint_cache is None:
+            self._fingerprint_cache = tuple(
+                (tile.letter, tile.is_blank) if (tile := self.grid[row][col]) is not None else None
+                for row in range(BOARD_SIZE)
+                for col in range(BOARD_SIZE)
+            )
+        return self._fingerprint_cache
+
+    def _invalidate_fingerprint(self) -> None:
+        self._fingerprint_cache = None
+
+    def sync_placed_count(self) -> None:
+        """Recompute after bulk grid edits (e.g. load from JSON)."""
+        self._placed_count = sum(cell is not None for row in self.grid for cell in row)
+        self._invalidate_fingerprint()
 
     def get(self, row: int, col: int) -> Tile | None:
         return self.grid[row][col]
@@ -70,6 +92,8 @@ class Board:
         if self.grid[row][col] is not None:
             raise ValueError(f"square occupied: {row},{col}")
         self.grid[row][col] = tile
+        self._placed_count += 1
+        self._invalidate_fingerprint()
 
     def render(self) -> str:
         header = "    " + " ".join(chr(ord("A") + i) for i in range(BOARD_SIZE))

@@ -36,14 +36,40 @@ class ScoredPlay:
     col: int
 
 
-def _infer_direction(placements: list[Placement]) -> str:
+def _infer_direction(placements: list[Placement]) -> str | None:
+    """Infer play axis from new tiles alone. Returns None for a single tile (needs board)."""
     rows = {p.row for p in placements}
     cols = {p.col for p in placements}
     if len(rows) > 1 and len(cols) > 1:
         raise IllegalMove("tiles are not in one row or one column")
-    if len(rows) == 1:
+    if len(rows) > 1:
+        return "V"
+    if len(cols) > 1:
         return "H"
-    return "V"
+    if len(placements) == 1:
+        return None
+    raise IllegalMove("no tiles placed")
+
+
+def placement_score_total(
+    board: Board,
+    placements: tuple[Placement, ...] | list[Placement],
+    lexicon: Lexicon,
+    *,
+    direction: str | None = None,
+    enforce_connection: bool = True,
+) -> int:
+    """Like score_placements but returns only the integer score (no ScoredPlay metadata)."""
+    result = _score_placements_inner(
+        board,
+        placements,
+        lexicon,
+        direction=direction,
+        enforce_connection=enforce_connection,
+        score_only=True,
+    )
+    assert isinstance(result, int)
+    return result
 
 
 def score_placements(
@@ -60,6 +86,27 @@ def score_placements(
     including on a letter premium, but a word premium under a blank still
     multiplies the word. The 50-point bingo is added after multipliers.
     """
+    result = _score_placements_inner(
+        board,
+        placements,
+        lexicon,
+        direction=direction,
+        enforce_connection=enforce_connection,
+        score_only=False,
+    )
+    assert isinstance(result, ScoredPlay)
+    return result
+
+
+def _score_placements_inner(
+    board: Board,
+    placements: tuple[Placement, ...] | list[Placement],
+    lexicon: Lexicon,
+    *,
+    direction: str | None = None,
+    enforce_connection: bool = True,
+    score_only: bool,
+) -> ScoredPlay | int:
     played = list(placements)
     if not played:
         raise IllegalMove("no tiles placed")
@@ -76,7 +123,27 @@ def score_placements(
                 f"square {placement.row + 1}{chr(ord('A') + placement.col)} is already occupied"
             )
 
-    axis = direction or _infer_direction(played)
+    if direction is None:
+        inferred = _infer_direction(played)
+        if inferred is None:
+            last_error: IllegalMove | None = None
+            for candidate in ("H", "V"):
+                try:
+                    return _score_placements_inner(
+                        board,
+                        played,
+                        lexicon,
+                        direction=candidate,
+                        enforce_connection=enforce_connection,
+                        score_only=score_only,
+                    )
+                except IllegalMove as error:
+                    last_error = error
+            if last_error is not None:
+                raise last_error
+            raise IllegalMove("illegal play")
+        direction = inferred
+    axis = direction
     if axis not in ("H", "V"):
         raise IllegalMove(f"unknown direction {axis}")
     rows = {p.row for p in played}
@@ -129,26 +196,34 @@ def score_placements(
         raise IllegalMove(f"{main_word} is not in the lexicon")
 
     if enforce_connection:
-        _require_connection(board, played, span)
+        if board.is_empty():
+            if not any(p.row == CENTER and p.col == CENTER for p in played):
+                raise IllegalMove("opening move must cover the center square")
+        else:
+            _require_connection_on_nonempty(board, played, span)
 
-    words: list[str] = [main_word]
     total = _score_word(span, occupant, placed)
+    words: list[str] | None = None if score_only else [main_word]
     for placement in played:
         cross_span, cross_word = _cross_span(placement.row, placement.col, axis, occupant)
         if cross_word is None:
             continue
         if cross_word not in lexicon.words:
             raise IllegalMove(f"cross-word {cross_word} is not in the lexicon")
-        words.append(cross_word)
+        if words is not None:
+            words.append(cross_word)
         total += _score_word(cross_span, occupant, placed)
 
     if len(played) == 7:
         total += BINGO_BONUS
 
+    if score_only:
+        return total
+
     origin_row, origin_col = span[0]
     return ScoredPlay(
         score=total,
-        words=tuple(words),
+        words=tuple(words or ()),
         main_word=main_word,
         direction=axis,
         row=origin_row,
@@ -156,11 +231,7 @@ def score_placements(
     )
 
 
-def _require_connection(board: Board, played: list[Placement], span: list[tuple[int, int]]) -> None:
-    if board.is_empty():
-        if not any(p.row == CENTER and p.col == CENTER for p in played):
-            raise IllegalMove("opening move must cover the center square")
-        return
+def _require_connection_on_nonempty(board: Board, played: list[Placement], span: list[tuple[int, int]]) -> None:
     for row, col in span:
         if board.grid[row][col] is not None:
             return

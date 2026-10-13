@@ -5,12 +5,13 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+from pathlib import Path
 
 from . import __version__
 from .agents import make_agent
 from .benchmark import play_series
 from .game import Game
-from .lexicon import default_lexicon_path, load_wordlist
+from .lexicon import default_lexicon_path, get_cached_lexicon, load_wordlist
 from .moves import generate_plays, notation, placements_from_word, pass_move
 from .rules import IllegalMove, score_placements
 from .tiles import rack_token
@@ -207,11 +208,12 @@ def _print_score(game: Game, at: str, word: str) -> None:
 
 def _load_game(path: str, lexicon_path: str) -> Game:
     if lexicon_path:
-        return Game.load(path, load_wordlist(lexicon_path))
+        return Game.load(path, get_cached_lexicon(lexicon_path))
     data = json.loads(open(path, encoding="utf-8").read())
     if data.get("lexicon_path"):
         try:
-            return Game.load(path, load_wordlist(data["lexicon_path"]))
+            resolved = str(Path(data["lexicon_path"]).resolve())
+            return Game.load(path, get_cached_lexicon(resolved))
         except FileNotFoundError:
             if "words" not in data:
                 raise

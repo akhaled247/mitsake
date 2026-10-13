@@ -1,0 +1,84 @@
+{
+  "lexicon": "enable1",
+  "lexicon_size": 168551,
+  "seed": 0,
+  "candidates": 5,
+  "trials": 4,
+  "positions": [
+    {
+      "name": "opening_seed7",
+      "player": 0,
+      "seed": 0,
+      "candidates": 5,
+      "trials": 4,
+      "root_legal_moves": 872,
+      "greedy": {
+        "notation": "8D PIBAL 24",
+        "score": 24,
+        "leave": 1.8,
+        "equity": 25.8,
+        "wall_seconds": 0.042718
+      },
+      "search": {
+        "notation": "H8 PIBAL 20",
+        "score": 20,
+        "leave": 1.8,
+        "equity": 21.8,
+        "wall_seconds": 1.184324,
+        "stats": {
+          "root_legal_moves": 872,
+          "candidates": 5,
+          "trials": 4,
+          "simulations": 20,
+          "opponent_reply_generations": 20,
+          "opponent_legal_moves_total": 17225,
+          "opponent_legal_moves_max": 9498,
+          "board_gen_context_lookups": 21,
+          "board_gen_context_hits": 15,
+          "wall_seconds": 1.183922,
+          "opponent_reply_generations_per_second": 16.893
+        }
+      },
+      "same_main_word": true,
+      "score_delta_search_minus_greedy": -4
+    },
+    {
+      "name": "after_one_greedy_opening",
+      "player": 0,
+      "seed": 0,
+      "candidates": 5,
+      "trials": 4,
+      "root_legal_moves": 373,
+      "greedy": {
+        "notation": "E5 ANCIENT 36",
+        "score": 36,
+        "leave": -0.6,
+        "equity": 35.4,
+        "wall_seconds": 0.033622
+      },
+      "search": {
+        "notation": "7G FACT 27",
+        "score": 27,
+        "leave": 0.7000000000000002,
+        "equity": 27.7,
+        "wall_seconds": 4.183162,
+        "stats": {
+          "root_legal_moves": 373,
+          "candidates": 5,
+          "trials": 4,
+          "simulations": 20,
+          "opponent_reply_generations": 20,
+          "opponent_legal_moves_total": 58700,
+          "opponent_legal_moves_max": 19036,
+          "board_gen_context_lookups": 21,
+          "board_gen_context_hits": 15,
+          "wall_seconds": 4.182959,
+          "opponent_reply_generations_per_second": 4.781
+        }
+      },
+      "same_main_word": false,
+      "score_delta_search_minus_greedy": -9
+    }
+  ],
+  "budget_note": "At 5 candidates \u00d7 4 trials, each search decision runs 20 opponent move generations on ENABLE."
+}

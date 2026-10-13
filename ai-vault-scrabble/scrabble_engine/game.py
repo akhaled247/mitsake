@@ -318,6 +318,7 @@ class Game:
             for col, token in enumerate(line):
                 if token is not None:
                     game.board.grid[row][col] = _tile_from_token(token)
+        game.board.sync_placed_count()
         game.history = data["history"]
         _load_rng(data["rng_state"], game.rng)
         game.assert_tile_invariant()
@@ -347,10 +348,22 @@ def _load_rng(data: list, rng: random.Random) -> None:
     rng.setstate((version, tuple(state), gauss))
 
 
-def play_match(game: Game, agent_for_turn) -> Game:
-    """Play until the game ends. `agent_for_turn(player_index)` returns an agent."""
+# Safety cap, not a WESPA rule. A legal game ends on playout or six scoreless
+# turns. Interleaving five scoreless turns with one-tile scores can pass 120
+# turns, so a guard hit is an incomplete game and must not be scored as one.
+TURN_GUARD = 120
+
+
+def play_match(game: Game, agent_for_turn, *, max_turns: int = TURN_GUARD) -> Game:
+    """Play until a rules end. `agent_for_turn(player_index)` returns an agent.
+
+    `max_turns` stops a non-terminating agent. It does not apply rack
+    settlement. The resulting `end_reason` is `turn_limit`.
+    """
+    if max_turns < 1:
+        raise ValueError("max_turns must be positive")
     guard = 0
-    while not game.over and guard < 120:
+    while not game.over and guard < max_turns:
         agent = agent_for_turn(game.turn)
         game.apply(agent.choose(game.public_view()))
         guard += 1

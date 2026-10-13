@@ -71,6 +71,34 @@ def test_exchange_rejected_when_bag_is_short():
         game.apply(Move(kind="exchange", exchange=(letter,)))
 
 
+def test_rejected_play_leaves_state_unchanged():
+    game = Game.new(WORDS, seed=4)
+    snapshot = (
+        game.board.render(),
+        [tile.token() for tile in game.racks[0]],
+        [tile.token() for tile in game.racks[1]],
+        len(game.bag),
+        list(game.scores),
+        game.turn,
+        game.consecutive_zeros,
+        game.over,
+    )
+    direction, placements = placements_from_word(game.board, "8H", "QQ")
+    with pytest.raises(IllegalMove):
+        game.apply(Move(kind="play", placements=tuple(placements), direction=direction))
+    after = (
+        game.board.render(),
+        [tile.token() for tile in game.racks[0]],
+        [tile.token() for tile in game.racks[1]],
+        len(game.bag),
+        list(game.scores),
+        game.turn,
+        game.consecutive_zeros,
+        game.over,
+    )
+    assert after == snapshot
+
+
 def test_save_roundtrip_preserves_the_position():
     game = Game.new(WORDS, seed=9)
     game.apply(Move(kind="pass"))

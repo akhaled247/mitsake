@@ -9,6 +9,12 @@ This is not a CSW24 engine. The bundled lexicon is the public-domain ENABLE list
 From this directory, with Python 3.11+:
 
 ```text
+python -m scrabble_engine.web_server
+```
+
+Then open **http://127.0.0.1:8765/** in a browser to play against the engine (you are player 0). Optional flags: `--port`, `--host` (defaults to localhost only). For faster AI search when the native wheel is installed, start the server with `SCRABBLE_NATIVE=1` in the environment.
+
+```text
 python -m pytest
 python -m scrabble_engine new --seed 1 --out game.json
 python -m scrabble_engine show --game game.json
@@ -19,6 +25,7 @@ python -m scrabble_engine exchange --game game.json --tiles AE
 python -m scrabble_engine pass --game game.json
 python -m scrabble_engine analyze --game game.json --candidates 5 --trials 4
 python -m scrabble_engine selfplay --games 20 --seed 20261010 --agent-a heuristic --agent-b greedy
+python -m scrabble_engine.match_eval --agent-a search --agent-b heuristic --games 20 --seed 20261010 --json-out match_report.json
 ```
 
 A lowercase letter in `--word` is a blank. Coordinates use the usual convention: `8H` is horizontal from row 8 column H, and `H8` is vertical from that square. The word is the whole main word, including letters already on the board.

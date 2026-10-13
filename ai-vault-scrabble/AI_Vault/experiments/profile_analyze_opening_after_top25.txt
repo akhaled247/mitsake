@@ -1,0 +1,36 @@
+﻿{"wall_s": 1.3956, "choice": "H8 PIBAL 20", "stats": {"root_legal_moves": 872, "candidates": 5, "trials": 4, "simulations": 20, "opponent_reply_generations": 20, "opponent_legal_moves_total": 17225, "opponent_legal_moves_max": 9498, "wall_seconds": 1.394496, "opponent_reply_generations_per_second": 14.342}}
+Sat Oct 10 18:36:53 2026    AI_Vault/experiments/profile_analyze_opening_after.prof
+
+         9358441 function calls (9080911 primitive calls) in 6.849 seconds
+
+   Ordered by: cumulative time
+   List reduced from 616 to 25 due to restriction <25>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+     32/1    0.005    0.000    6.955    6.955 {built-in method builtins.exec}
+        1    0.000    0.000    6.955    6.955 <frozen runpy>:206(run_module)
+        1    0.000    0.000    6.953    6.953 <frozen runpy>:65(_run_code)
+        1    0.000    0.000    6.953    6.953 C:\GitHub\scrabble\ai-vault-scrabble\scrabble_engine\__main__.py:1(<module>)
+        1    0.000    0.000    6.923    6.923 C:\GitHub\scrabble\ai-vault-scrabble\scrabble_engine\cli.py:20(main)
+        1    0.001    0.001    6.906    6.906 C:\GitHub\scrabble\ai-vault-scrabble\scrabble_engine\cli.py:100(_dispatch)
+        1    0.002    0.002    4.840    4.840 C:\GitHub\scrabble\ai-vault-scrabble\scrabble_engine\agents.py:85(choose)
+       21    0.006    0.000    4.801    0.229 C:\GitHub\scrabble\ai-vault-scrabble\scrabble_engine\moves.py:40(generate_plays)
+      206    0.010    0.000    4.758    0.023 C:\GitHub\scrabble\ai-vault-scrabble\scrabble_engine\moves.py:232(_scan_line)
+278846/1660    1.460    0.000    4.743    0.003 C:\GitHub\scrabble\ai-vault-scrabble\scrabble_engine\moves.py:286(walk)
+    85025    0.189    0.000    2.307    0.000 C:\GitHub\scrabble\ai-vault-scrabble\scrabble_engine\moves.py:258(record)
+        1    0.000    0.000    2.065    2.065 C:\GitHub\scrabble\ai-vault-scrabble\scrabble_engine\cli.py:209(_load_game)
+        1    0.003    0.003    2.060    2.060 C:\GitHub\scrabble\ai-vault-scrabble\scrabble_engine\lexicon.py:96(get_cached_lexicon)
+        1    0.201    0.201    2.057    2.057 C:\GitHub\scrabble\ai-vault-scrabble\scrabble_engine\lexicon.py:79(load_wordlist)
+        1    0.044    0.044    1.696    1.696 C:\GitHub\scrabble\ai-vault-scrabble\scrabble_engine\lexicon.py:22(__init__)
+   168551    1.126    0.000    1.652    0.000 C:\GitHub\scrabble\ai-vault-scrabble\scrabble_engine\lexicon.py:30(add)
+    18097    0.413    0.000    1.568    0.000 C:\GitHub\scrabble\ai-vault-scrabble\scrabble_engine\rules.py:49(score_placements)
+    62814    0.155    0.000    0.645    0.000 C:\GitHub\scrabble\ai-vault-scrabble\scrabble_engine\rules.py:176(_cross_span)
+  2125973    0.456    0.000    0.456    0.000 {method 'get' of 'dict' objects}
+    27787    0.302    0.000    0.338    0.000 {method 'join' of 'str' objects}
+    85005    0.100    0.000    0.305    0.000 C:\GitHub\scrabble\ai-vault-scrabble\scrabble_engine\moves.py:253(covers)
+   334237    0.181    0.000    0.287    0.000 C:\GitHub\scrabble\ai-vault-scrabble\scrabble_engine\rules.py:91(occupant)
+   378695    0.197    0.000    0.260    0.000 C:\GitHub\scrabble\ai-vault-scrabble\scrabble_engine\moves.py:328(_cell)
+   291434    0.166    0.000    0.221    0.000 C:\GitHub\scrabble\ai-vault-scrabble\scrabble_engine\moves.py:203(_bit)
+    26867    0.112    0.000    0.219    0.000 C:\GitHub\scrabble\ai-vault-scrabble\scrabble_engine\rules.py:208(_score_word)
+
+

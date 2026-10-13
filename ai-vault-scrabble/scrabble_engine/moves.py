@@ -10,15 +10,18 @@ reject letters that would create an illegal perpendicular word.
 
 from __future__ import annotations
 
+import os
 from collections import Counter
 from dataclasses import dataclass
 
-from .board import BOARD_SIZE, ORTHOGONAL, Board, in_bounds
+from .board import BOARD_SIZE, Board, in_bounds
 from .lexicon import Lexicon
-from .rules import IllegalMove, Placement, score_placements
+from .move_gen_context import BoardGenContext, get_board_gen_context
+from .rules import IllegalMove, Placement, placement_score_total, score_placements
 from .tiles import CENTER, EXCHANGE_MIN_BAG, LETTERS, Tile
 
-_ALL_LETTERS = (1 << 26) - 1
+_BLANK_RACK_IDX = 26
+_LETTER_RACK_IDX = {letter: index for index, letter in enumerate(LETTERS)}
 
 
 @dataclass(frozen=True, slots=True)
@@ -37,9 +40,18 @@ class Move:
         return tuple(sorted((p.row, p.col, p.letter, p.is_blank) for p in self.placements))
 
 
+@dataclass(frozen=True, slots=True)
+class PlaySearchSummary:
+    """Aggregate over legal plays without materializing the move list."""
+
+    max_score: int
+    count: int
+
+
 def generate_plays(board: Board, rack: tuple[Tile, ...] | list[Tile], lexicon: Lexicon) -> list[Move]:
     counts = _rack_counts(rack)
-    anchors = _anchors(board)
+    ctx = get_board_gen_context(board, lexicon)
+    anchors = ctx.anchors
     if not anchors:
         return []
     found: dict[tuple, Move] = {}
@@ -53,11 +65,62 @@ def generate_plays(board: Board, rack: tuple[Tile, ...] | list[Tile], lexicon: L
             if not anchor_indexes:
                 continue
             _scan_line(
-                board, lexicon, counts, anchors, horizontal, fixed, anchor_indexes, found
+                board,
+                lexicon,
+                counts,
+                anchors,
+                horizontal,
+                fixed,
+                anchor_indexes,
+                found,
+                ctx,
+                max_only=False,
             )
     moves = list(found.values())
     moves.sort(key=lambda move: (-move.score, move.main_word, move.row, move.col, move.direction))
     return moves
+
+
+def generate_plays_max_score(
+    board: Board, rack: tuple[Tile, ...] | list[Tile], lexicon: Lexicon
+) -> PlaySearchSummary:
+    """Maximum immediate score and count of legal plays (for search reply evaluation)."""
+    if os.environ.get("SCRABBLE_NATIVE") == "1":
+        from .native_bridge import native_max_play_score
+
+        return native_max_play_score(board, rack, lexicon)
+    counts = _rack_counts(rack)
+    ctx = get_board_gen_context(board, lexicon)
+    anchors = ctx.anchors
+    if not anchors:
+        return PlaySearchSummary(max_score=0, count=0)
+    seen: set[tuple] = set()
+    max_score = 0
+    count = 0
+    for horizontal in (True, False):
+        for fixed in range(BOARD_SIZE):
+            anchor_indexes = [
+                index
+                for index in range(BOARD_SIZE)
+                if _coord(fixed, index, horizontal) in anchors
+            ]
+            if not anchor_indexes:
+                continue
+            max_score, count = _scan_line(
+                board,
+                lexicon,
+                counts,
+                anchors,
+                horizontal,
+                fixed,
+                anchor_indexes,
+                seen,
+                ctx,
+                max_only=True,
+                max_score=max_score,
+                play_count=count,
+            )
+    return PlaySearchSummary(max_score=max_score, count=count)
 
 
 def generate_exchanges(rack: tuple[Tile, ...] | list[Tile], bag_count: int) -> list[Move]:
@@ -169,29 +232,14 @@ def _rack_letter(tile: Tile) -> str:
     return "?" if tile.is_blank else tile.letter
 
 
-def _rack_counts(rack: tuple[Tile, ...] | list[Tile]) -> dict[str, int]:
-    counts = {letter: 0 for letter in LETTERS}
-    counts["?"] = 0
+def _rack_counts(rack: tuple[Tile, ...] | list[Tile]) -> list[int]:
+    counts = [0] * 27
     for tile in rack:
-        counts[_rack_letter(tile)] += 1
+        if tile.is_blank:
+            counts[_BLANK_RACK_IDX] += 1
+        else:
+            counts[_LETTER_RACK_IDX[tile.letter]] += 1
     return counts
-
-
-def _anchors(board: Board) -> set[tuple[int, int]]:
-    if board.is_empty():
-        return {(CENTER, CENTER)}
-    anchors: set[tuple[int, int]] = set()
-    for row in range(BOARD_SIZE):
-        for col in range(BOARD_SIZE):
-            if board.grid[row][col] is not None:
-                continue
-            for d_row, d_col in ORTHOGONAL:
-                neighbor_row = row + d_row
-                neighbor_col = col + d_col
-                if in_bounds(neighbor_row, neighbor_col) and board.grid[neighbor_row][neighbor_col] is not None:
-                    anchors.add((row, col))
-                    break
-    return anchors
 
 
 def _coord(fixed: int, index: int, horizontal: bool) -> tuple[int, int]:
@@ -200,61 +248,28 @@ def _coord(fixed: int, index: int, horizontal: bool) -> tuple[int, int]:
     return index, fixed
 
 
-def _bit(mask: int, letter: str) -> bool:
-    return (mask & (1 << (ord(letter) - 65))) != 0
-
-
-def _cross_mask(board: Board, lexicon: Lexicon, row: int, col: int, horizontal: bool) -> int:
-    if horizontal:
-        d_row, d_col = 1, 0
-    else:
-        d_row, d_col = 0, 1
-    before: list[str] = []
-    cursor_row = row - d_row
-    cursor_col = col - d_col
-    while in_bounds(cursor_row, cursor_col) and board.grid[cursor_row][cursor_col] is not None:
-        before.append(board.grid[cursor_row][cursor_col].letter)
-        cursor_row -= d_row
-        cursor_col -= d_col
-    before.reverse()
-    after: list[str] = []
-    cursor_row = row + d_row
-    cursor_col = col + d_col
-    while in_bounds(cursor_row, cursor_col) and board.grid[cursor_row][cursor_col] is not None:
-        after.append(board.grid[cursor_row][cursor_col].letter)
-        cursor_row += d_row
-        cursor_col += d_col
-    if not before and not after:
-        return _ALL_LETTERS
-    prefix = "".join(before)
-    suffix = "".join(after)
-    mask = 0
-    for index, letter in enumerate(LETTERS):
-        if prefix + letter + suffix in lexicon.words:
-            mask |= 1 << index
-    return mask
-
-
 def _scan_line(
     board: Board,
     lexicon: Lexicon,
-    counts: dict[str, int],
+    counts: list[int],
     anchors: set[tuple[int, int]],
     horizontal: bool,
     fixed: int,
     anchor_indexes: list[int],
-    found: dict[tuple, Move],
-) -> None:
-    masks: dict[int, int] = {}
+    found: dict[tuple, Move] | set[tuple],
+    ctx: BoardGenContext,
+    *,
+    max_only: bool,
+    max_score: int = 0,
+    play_count: int = 0,
+) -> tuple[int, int] | None:
     board_empty = board.is_empty()
+    running_max = max_score
+    running_count = play_count
 
     def mask_at(index: int) -> int:
-        cached = masks.get(index)
-        if cached is None:
-            row, col = _coord(fixed, index, horizontal)
-            cached = _cross_mask(board, lexicon, row, col, horizontal)
-            masks[index] = cached
-        return cached
+        row, col = _coord(fixed, index, horizontal)
+        return ctx.cross_mask(board, lexicon, row, col, horizontal)
 
     def covers(placed: list[tuple[int, int, str, bool]]) -> bool:
         if board_empty:
@@ -262,21 +277,39 @@ def _scan_line(
         return any((row, col) in anchors for row, col, _letter, _blank in placed)
 
     def record(placed: list[tuple[int, int, str, bool]]) -> None:
+        nonlocal running_max, running_count
         if not placed or not covers(placed):
             return
         key = tuple(sorted(placed))
         if key in found:
             return
         placements = tuple(Placement(row, col, letter, is_blank) for row, col, letter, is_blank in placed)
+        axis = "H" if horizontal else "V"
         try:
-            scored = score_placements(
-                board,
-                placements,
-                lexicon,
-                direction="H" if horizontal else "V",
-            )
+            if max_only:
+                total = placement_score_total(
+                    board,
+                    placements,
+                    lexicon,
+                    direction=axis,
+                    enforce_connection=False,
+                )
+            else:
+                scored = score_placements(
+                    board,
+                    placements,
+                    lexicon,
+                    direction=axis,
+                    enforce_connection=False,
+                )
         except IllegalMove as error:
             raise RuntimeError(f"generator emitted an illegal play: {error.reason}") from error
+        if max_only:
+            found.add(key)
+            running_count += 1
+            if total > running_max:
+                running_max = total
+            return
         found[key] = Move(
             kind="play",
             placements=placements,
@@ -303,23 +336,29 @@ def _scan_line(
             return
         mask = mask_at(index)
         row, col = _coord(fixed, index, horizontal)
-        for letter, child in node.children.items():
-            if counts[letter] <= 0 or not _bit(mask, letter):
+        edges = node.edges
+        for letter, child in edges:
+            letter_idx = ord(letter) - 65
+            if (mask & (1 << letter_idx)) == 0:
                 continue
-            counts[letter] -= 1
-            placed.append((row, col, letter, False))
-            walk(child, index + 1, placed)
-            placed.pop()
-            counts[letter] += 1
-        if counts["?"] > 0:
-            for letter, child in node.children.items():
-                if not _bit(mask, letter):
+            on_rack = counts[letter_idx]
+            if on_rack > 0:
+                counts[letter_idx] = on_rack - 1
+                placed.append((row, col, letter, False))
+                walk(child, index + 1, placed)
+                placed.pop()
+                counts[letter_idx] = on_rack
+        blanks = counts[_BLANK_RACK_IDX]
+        if blanks > 0:
+            for letter, child in edges:
+                letter_idx = ord(letter) - 65
+                if (mask & (1 << letter_idx)) == 0:
                     continue
-                counts["?"] -= 1
+                counts[_BLANK_RACK_IDX] = blanks - 1
                 placed.append((row, col, letter, True))
                 walk(child, index + 1, placed)
                 placed.pop()
-                counts["?"] += 1
+            counts[_BLANK_RACK_IDX] = blanks
 
     last_anchor = anchor_indexes[-1]
     for start in range(last_anchor + 1):
@@ -328,6 +367,9 @@ def _scan_line(
         if all(anchor < start for anchor in anchor_indexes):
             continue
         walk(lexicon.root, start, [])
+    if max_only:
+        return running_max, running_count
+    return None
 
 
 def _cell(board: Board, fixed: int, index: int, horizontal: bool) -> Tile | None:
