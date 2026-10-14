@@ -47,10 +47,26 @@ The timing probe on 2026-10-10 (one greedy-vs-heuristic game, seed 2, 2.42 s, 23
 
 ## HY-015 — One-ply root playout spread
 
-- Status: **preregistered** (EX-014, session 16). Not run. Not supported.
+- Status: **inconclusive** (EX-014, session 17). Not supported.
 - Claim: on `reply_eval="max_score"`, when the root play empties the mover's rack and the bag cannot refill, scoring the trial as `move.score + 2 * opponent face value` and skipping the reply raises paired spread vs `HeuristicAgent` by ≥ 10 over 40 games, with the paired 95% interval's lower bound above 0.
+- Result: paired mean **+0.10** (SE 0.10, 95% CI −0.096 to +0.296). Record 17–0–23 on both arms. One game changed (Δ +4). The terminal branch ran in 4 of 40 games. Wall ratio 1.016.
 - The control stays `legacy`. Nonterminal trials stay on the legacy expression. Opponent replies that go out are not part of this claim.
-- Default remains `rollout_utility="legacy"` until the EX-014 bar is met. No match until the correctness tests in that preregistration pass.
+- Default remains `rollout_utility="legacy"` (D-016). The mode exists and is opt-in. Do not rerun these 40 seeds under a new formula and call it EX-014.
+
+## HY-018 — Common random numbers across root candidates
+
+- Status: **inconclusive** (EX-015, session 18). Not adopted (D-017).
+- Claim: drawing opponent racks once per trial index and reusing them for every top-`k` candidate lowers ranking noise and raises paired spread vs `HeuristicAgent` by ≥8 with 95% CI lower bound >0, at ≤5% wall-time cost.
+- Result: control 17–0–23 (mean spread −30.95), treatment 19–0–21 (−1.00); paired mean **+29.95** (SE 22.11, 95% CI −13.4 to +73.3). All 40 games changed spread vs control because `SearchAgent.rng` diverges from move one. Wall ratio 1.114.
+- Default remains `pair_trial_samples=False`; opt-in via `--search-pair-trial-samples`.
+- **EX-016 (session 19):** isolated decision-local sampling + CRN **rejected** (D-018). Paired mean −2.25 (SE 16.7, 95% CI −35.0 to +30.5). CRN cut resampled move-choice multiplicity on two fixtures but did not improve match spread. Legacy EX-015 confound documented; isolated control is not legacy RNG (mean +1.6 vs −30.95 on same seeds).
+
+## HY-016 — Deeper simulation
+
+- Status: **not adopted**. Opt-in code exists. EX-017 profile failed (D-019). EX-018 cleared the three-fixture gate (D-020). EX-019’s 40-game match is **invalid** on wall time (D-022), so the strength claim is still **untested**, not refuted. EX-020’s 4-game prefix does not authorize another 40-game run at cap 2500 (D-023).
+- Claim: one bounded **our-side** maximizing ply after the opponent’s maximizing reply, `legacy` trial semantics, `rollout_depth_ms_cap=2500`, no CRN / no isolated sampling.
+- Why it is next: EX-013/014 utility tweaks moved ≤3 games; EX-016 showed CRN does not buy spread; session-18 / EX-016 profiles show reply gen dominates wall at 6×4. BestBot’s “five moves” claim is not evidence for this engine.
+- Gates: hidden rack unchanged; `exact_endgame` on; depth and caps fixed in prereg before any match.
 
 ## HY-004 — Exact endgame threshold
 

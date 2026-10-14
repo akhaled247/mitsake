@@ -141,3 +141,65 @@
 - Preregistered EX-014 / HY-015. Document: `experiments/EX-014_root_playout_spread_preregistration.md`. No change to `rollout_utility`, no `match_eval`, no search run.
 - Fixture `test_one_ply_legacy_omits_the_playout_bonus` still passes. Legacy value 2. `Game.apply` score difference 22. The 20-point gap is `2 * Q` face value (10). Reply on that fixture is 0.
 - Git left at `master` / `dc410ac`. Dirty tree preserved. No commit.
+
+## 2026-10-13 (session 17)
+
+- Preflight: branch `main`, HEAD `5365d37`, not the session-16 note of `master` / `dc410ac`. That commit contains the session-16 vault. Dirty web, analysis, and `rules.py` direction handling were left in place.
+- Audit: `_settle_playout` gives `ΔS = move.score + 2V` for both `wespa_double` and `transfer`. The 1+1 audit fixture is inside `public_view_exact_eligible`, so `SearchAgent` does not roll it out. An empty bag with 8 rack tiles does reach `_rollout_trial_value` with exact endgame still on. Treatment implemented only on that predicate.
+- `tests/test_root_playout_spread.py`: 15 passed. Full `python -m pytest -q --tb=line` exit 0, one skip marker. Same with `SCRABBLE_NATIVE=1`, exit 0, one skip marker. Collection lists 136 tests.
+- EX-014 match, native, 40+40, seed 20261010. Control 17–0–23, mean spread −30.95, 176.381 s. Treatment 17–0–23, −30.85, 179.206 s. Paired mean +0.10, SE 0.10, 95% CI −0.096 to +0.296. 1/40 games changed. Wall ratio 1.016. Inconclusive. D-016. Default stays `legacy`.
+- Fresh control spreads match all 40 rows of the EX-013 control file. That file was not reused as the arm.
+- BestBot post (2025-03-10) read. Macondo homepage and Quackle README re-fetched. Comparison: `ARCHITECTURE_COMPARISON_2026-10-13.md`. Next proposal is HY-016, not preregistered.
+- No commit.
+
+## 2026-10-13 (session 18)
+
+- Phase 0: snapshot `research_snapshot_2026-10-13_session18_2026-10-13_152528/`. HEAD `5365d37`, dirty tree preserved.
+- Profile: `profile_search_three_positions_2026-10-13_session18_python.json` and `_native.json`. Reply generation ~88–99% of wall at 6×4 on opening/crowded; exact solver not used on these fixtures.
+- EX-015 / HY-018: `pair_trial_samples` opt-in. Control 17–23, −30.95 (matches EX-014 control). Treatment 19–21, −1.00. Paired Δ +29.95, 95% CI −13.4 to +73.3, 40/40 games changed spread. Inconclusive; D-017; default false.
+- Tests: full suite pass Python and native (two skips).
+- No commit.
+
+## 2026-10-13 (session 19 — comms protocol)
+
+- Installed `COMMS_PROTOCOL.md` v1 and `.cursor/rules/scrabble-comms.mdc`. Updated README preflight, `MEMORY_SCHEMA.md`, `CHANGELOG.md`. Validation examples and handoff token estimate in protocol doc.
+- No engine or experiment runs. Dirty tree preserved. No commit.
+
+## 2026-10-13 (session 19 — EX-016)
+
+- Snapshot `research_snapshot_EX-016_2026-10-13_154541/`. Implemented `search_sampling.py`, `isolated_trial_sampling` opt-in, tests `test_isolated_trial_sampling.py`.
+- Profile EX-016 control/treatment Python + native. Prereg `EX-016_isolated_crn_preregistration.md`.
+- Match native 40+40: isolated control +1.60 spread, treatment −0.65; paired Δ −2.25, 95% CI −35.0 to +30.5. Mechanism probe: CRN lowers unique choices on 2/3 fixtures. **Reject** D-018. Combined wall 951.7 s > 700 s prereg ceiling.
+- Tests: full suite pass Python and native (two skips). No commit.
+
+## 2026-10-13 (session 21 — EX-017 profile gate)
+
+- Snapshot `research_snapshot_EX-017_pre_impl_2026-10-13/` (agents.py sha256 `ff577f1e…`). Opt-in `rollout_depth=2`, cap 2500 ms, tests `test_depth2_rollout.py`. Defaults stay depth 1.
+- Pytest exit 0 both backends: 163 collected, 2 skipped.
+- Native profile wall ratio **3.878** (7.381 s / 1.904 s) > 2.05. Combined runtime estimate ~2448 s > 1200 s. **No match.** D-019.
+- Next: HY-019 cheap best-play before any depth-2 rematch. No commit.
+
+## 2026-10-13 (session 22 — EX-018 best-play)
+
+- `generate_plays_best` Python + native; depth-2 reply/counter in `agents.py`. Parity tests `test_best_play.py`.
+- Pytest exit 0 both backends: 171 collected, 2 skipped.
+- Native profile ratio **1.025**; runtime estimate ~1016 s. Gates pass. **No match** (EX-018 mechanism scope). D-020. HY-020 deprioritized. No commit.
+
+## 2026-10-13 (session 23 — EX-019 / EX-020)
+
+- Preregistered EX-019. `agents.py` SHA-256 still `bef261e9…` (matches EX-018 profiles), so the profile was cited, not re-run.
+- Pytest exit 0 both backends: 171 collected, 2 skipped.
+- EX-019 native 40+40, seed 20261010. Control wall 485.11 s, spread −30.95, identical to EX-014 control. Treatment wall 876.27 s, spread −5.70. Combined **1361 s > 1200 s**. **Invalid** (D-022). Observed paired mean +25.25, 95% CI −16.53 to +67.03, not a verdict.
+- EX-020 prefix, 4 games, seed 20261050: 51.62 s + 98.91 s, ×10 = **1505 s > 1200 s**. No confirmatory match (D-023).
+- No commit. Dirty tree preserved. EX-017 snapshot untouched.
+
+## 2026-10-13 (session 24 — EX-021 / EX-022)
+
+- EX-021 audit, 4 games, seed 20261120, native. Override rate 0.596. Heuristic outside top 6: 0. Branch 1.
+- Opt-in `equity_lead_floor`. `T=9.55` from the median override lead on seed 20261130 (45 leads), frozen before the match.
+- Pytest exit 0 both backends.
+- EX-022 40 games, seed 20261160. Control mean spread −5.875. Treatment −0.675, 95% CI −31.28 to +29.93. Combined wall 1339.8 s. **No adoption** (D-024). Win bar not met. No second `T`. No phase-5 aspects. No commit.
+
+## 2026-10-14 (session 25 — EX-023 / EX-025)
+
+- `equity_reply_flip` opt-in. Full 4-trial prefix ×10 = 1687 s, no match. Narrow match mean −23.6, wall 1525 s. One-trial full flip mean −36.3, wall 1438 s. Both miss. D-025. EX-024 not started. No commit.

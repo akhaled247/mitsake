@@ -5,7 +5,8 @@ from __future__ import annotations
 from .board import BOARD_SIZE
 from .lexicon import Lexicon, serialize_trie_for_native
 from .move_gen_context import get_board_gen_context
-from .moves import PlaySearchSummary, _rack_counts
+from .moves import BestPlayResult, Move, PlaySearchSummary, _rack_counts
+from .rules import Placement
 from .tiles import Tile
 
 _TRIE_KEY: int | None = None
@@ -67,3 +68,32 @@ def native_max_play_score(board, rack: tuple[Tile, ...] | list[Tile], lexicon: L
         pack_cross_masks(board, lexicon),
     )
     return PlaySearchSummary(max_score=max_score, count=count)
+
+
+def native_best_play(board, rack: tuple[Tile, ...] | list[Tile], lexicon: Lexicon) -> BestPlayResult:
+    import scrabble_native
+
+    _ensure_trie(lexicon)
+    counts = _rack_counts(rack)
+    packed = scrabble_native.best_play(
+        pack_board_cells(board),
+        counts,
+        pack_cross_masks(board, lexicon),
+    )
+    if packed is None:
+        return BestPlayResult(best=None, count=0)
+    score, main_word, row, col, direction, placements_raw, count = packed
+    placements = tuple(
+        Placement(row_i, col_i, chr(ord("A") + letter_idx), is_blank)
+        for row_i, col_i, letter_idx, is_blank in placements_raw
+    )
+    move = Move(
+        kind="play",
+        placements=placements,
+        score=score,
+        main_word=main_word,
+        direction=direction,
+        row=row,
+        col=col,
+    )
+    return BestPlayResult(best=move, count=count)

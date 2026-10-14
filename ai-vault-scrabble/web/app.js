@@ -133,10 +133,10 @@ function renderBoard() {
       const key = cellKey(row, col);
       const draft = drafts.get(key);
       const onBoard = state?.board[row][col];
-      if (!onBoard && !draft && prem) {
+      if (!onBoard && !draft && (prem || (row === 7 && col === 7))) {
         const label = document.createElement("span");
         label.className = "prem-label";
-        label.textContent = PREMIUM_LABELS[prem] || prem;
+        label.textContent = row === 7 && col === 7 ? "★" : (PREMIUM_LABELS[prem] || prem);
         cell.appendChild(label);
       }
       if (onBoard) {
@@ -419,6 +419,24 @@ async function startNewGame() {
     showError(err.message);
   }
 }
+
+function paintCoords(frame) {
+  const cols = frame.querySelector(".coord-cols");
+  const rows = frame.querySelector(".coord-rows");
+  const size = Number(frame.dataset.size || 15);
+  cols.replaceChildren();
+  rows.replaceChildren();
+  for (let index = 0; index < size; index += 1) {
+    const letter = document.createElement("span");
+    letter.textContent = String.fromCharCode(65 + index);
+    cols.appendChild(letter);
+    const number = document.createElement("span");
+    number.textContent = String(index + 1);
+    rows.appendChild(number);
+  }
+}
+
+document.querySelectorAll(".board-frame").forEach(paintCoords);
 
 el.newGameBtn.addEventListener("click", startNewGame);
 

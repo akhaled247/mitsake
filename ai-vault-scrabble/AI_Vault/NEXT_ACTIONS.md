@@ -1,12 +1,23 @@
 # Next actions
 
-Do not retune HY-001 on the existing 30 games. Do not rerun EX-013. Do not vendor CSW. Do not raise `EXACT_ENDGAME_TILE_THRESHOLD`. Do not change `reply_eval` or `rollout_utility`.
+Do not retune HY-001 on the existing 30 games. Do not rerun EX-013 or EX-014. Do not vendor CSW. Do not raise `EXACT_ENDGAME_TILE_THRESHOLD`. Do not change `reply_eval`. Do not change the default `rollout_utility` (D-016).
 
 1. **Blocked on a human choice:** challenge penalty under WESPA V5.1 §3.10.13(b). Options are in `WESPA_V5_1_TOURNAMENT_GAPS_2026-10-12.md`. Do not implement challenge until one is picked.
 2. **Done session 15:** transposition-table audit. No root mismatch found, so no bound flags (D-015). Shared-memo key holes fixed. B-004 cache token fixed. Open-source review, lessons, and the preflight in `README.md` are written. No match.
-3. **Done session 16:** EX-014 / HY-015 preregistered (`experiments/EX-014_root_playout_spread_preregistration.md`). Control is `legacy`. Treatment name is `root_playout_spread`. Adoption bar is paired mean spread ≥ +10 and a 95% interval lower bound above 0, on 40 complete pairs vs heuristic. No implementation and no `match_eval` in that session.
-4. **Next engineering task:** implement `root_playout_spread` only as section C of EX-014, then pass section 5 before any match. The fixture hook of `T` onto center `A` in a lexicon of `AT` must stay at legacy utility 2 and official difference 22. Do not change the `legacy` default inside the implementation session unless the match has already met the bar, and the match is not authorized until those tests pass.
-5. **Roadmap after that task.** Correctness still outranks strength claims that use the affected code.
+3. **Done session 16:** EX-014 / HY-015 preregistered.
+4. **Done session 17:** `root_playout_spread` implemented and tested against `Game.apply`. Match ran. Paired mean +0.10, 95% CI −0.096 to +0.296, 1/40 games changed. Inconclusive. D-016 keeps `legacy`.
+5. **Done session 18:** three-position profile (`profile_search_three_positions_2026-10-13_session18_*.json`). EX-015 paired trial samples inconclusive (D-017).
+6. **Done session 19:** EX-016 isolated CRN reject (D-018). Decision-local sampling in `search_sampling.py`; match + mechanism probe on disk.
+7. **Done (HY016-design):** **EX-017** preregistered — bounded depth-2 rollout (`rollout_depth_ms_cap=2500`), legacy control, no CRN/isolated. Artifact: `experiments/EX-017_depth2_bounded_rollout_preregistration.md`.
+8. **Done (EX017-revise):** Prereg consistency audit — `experiments/EX-017_preregistration_consistency_audit.md`.
+9. **Done (session 21):** EX-017 opt-in implemented and profiled. Native wall ratio 3.878 > 2.05. Runtime estimate ~2448 s > 1200 s. **No match.** D-019. Do not rerun this cap. Do not adopt `pair_trial_samples` or `isolated_trial_sampling`.
+10. **Done (session 22):** EX-018 `generate_plays_best` + parity tests. Native profile ratio **1.025**, runtime estimate **~1016 s**. Gates pass. **No match** (EX-018 scope). D-020. Champion still depth-1 `legacy`.
+11. **Done (session 23):** EX-019 preregistered and matched. Combined wall **1361 s > 1200 s**. **Invalid** (D-022). Control spreads match EX-014. Do not rerun seed 20261010 for HY-016. Do not raise the 1200 s ceiling after seeing that run.
+12. **Done (session 23):** EX-020 4-game prefix, seed **20261050**. Walls 51.62 s + 98.91 s. Estimate `× 10` = **1505 s > 1200 s**. No 40-game match (D-023).
+13. **Next:** a **new** id that changes depth-2 cost (lower `rollout_depth_ms_cap`, or fewer candidates/trials) and times a match prefix **before** any 40-game strength sample. New strength seeds, not 20261010 or 20261050. HY-020 is eligible only inside that new id. Challenge penalty still needs a human.
+14. **Done (session 24):** EX-021 audit, seed 20261120. Search overrides equity on **59.6%** of rollout decisions. Heuristic move is inside the top 6 on **every** decision. Branch 1.
+15. **Done (session 24):** EX-022 lead floor `T=9.55`. Seed 20261160 treatment mean spread **−0.675**, CI crosses 0, combined wall **1339.8 s**. **No adoption** (D-024). Do not refit `T` on 20261130, 20261150, or 20261160. Win bar (+8 and CI lower > 0) is **not** met. Phase 5 has not started.
+16. **Done (session 25):** EX-023 narrow flip and EX-025 one-trial full flip both missed non-inferiority and 1200 s (D-025). EX-024 not started. Flip stays off. Do not retune scope or trial count on seeds 20261210–20261260.
 
 ### A. Correctness and rules
 
@@ -23,7 +34,7 @@ Hypotheses, not selected changes. None starts without a preregistration.
 
 | Order | Item | Prerequisite |
 | --- | --- | --- |
-| B1 | Credit a playout when the root move empties the rack and the bag cannot refill. | EX-014 is the preregistration. Implement and pass section 5 before `match_eval`. EX-013 is not that experiment. |
+| B1 | Credit a playout when the root move empties the rack and the bag cannot refill. | Done as EX-014. Inconclusive. Do not extend it with a reply-side bonus under the same id. |
 | B2 | Pair the same sampled racks across the top-k candidates. | Determinism test first. A match only if the claim is about score-rate. |
 | B3 | Leave values and exposure. | Not the HY-001 games. A named external table is still a new experiment. |
 | B4 | Opponent model other than max-score. | EX-012 stays inconclusive. |
@@ -40,5 +51,5 @@ Hypotheses, not selected changes. None starts without a preregistration.
 Resume:
 
 ```text
-Read session_checkpoints/2026-10-13-session16.md. EX-014 is preregistered and not implemented. Next code change is `root_playout_spread` as written there, then the section 5 tests. No `match_eval` until those tests pass. Challenge still waits on a penalty choice. Do not change the `legacy` default.
+Read session_checkpoints/2026-10-13-session24-ex022.md. EX-022 did not beat the heuristic (D-024). Default floor stays off. Do not refit T. Phase 5 has not started.
 ```

@@ -1,0 +1,30 @@
+---
+description: Token-minimal research comms — load vault bootstrap + compact STAT/DONE packets
+alwaysApply: true
+---
+
+# Scrabble AI — session comms (minimal)
+
+Full schema, glossary, and examples: `ai-vault-scrabble/AI_Vault/COMMS_PROTOCOL.md`.
+
+## Session start
+
+1. Read `COMMS_PROTOCOL.md`, `ai-vault-scrabble/AI_Vault/CURRENT_STATE.md`, `NEXT_ACTIONS.md`, and the latest `session_checkpoints/*.md`.
+2. Run `git status` and note `rev` + whether the tree is `dirty`. Do not reset, clean, stash, or discard uncommitted work.
+3. Load other vault or source files only as the task requires.
+
+Research discipline stays in `README.md` and `DEVELOPMENT_IMPROVEMENT_PROTOCOL.md` — follow those for experiments and defaults.
+
+## While working
+
+- Keep evidence in files; cite `path#section` and key metrics in packets.
+- Never treat a missing field as success. Never claim a test, experiment, or action without artifact or command evidence.
+- Do not change research criteria after seeing results. Do not change engine defaults or overwrite experiment JSON except per existing decision rules (`--overwrite`, new `EX-###`, etc.).
+
+## Messages
+
+Use one-line packets: `TYPE|id|status|key=value;...` (`REQ`, `ACK`, `STAT`, `ASK`, `DEC`, `ERR`, `DONE`). Use `?`, `na`, and `FAIL` only as defined in the protocol. Use `PASS` only for an explicit gate check.
+
+Prefer `STAT` during work; end sessions that change code, tests, or decisions with an updated checkpoint and a **`DONE`** packet sufficient for an external reviewer (see protocol).
+
+Ask the user (`ASK`) only for genuine blockers; otherwise choose the safest reversible option.

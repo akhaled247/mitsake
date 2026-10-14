@@ -10,7 +10,7 @@ then treat the match as confirmatory.
 from __future__ import annotations
 
 from .board import ORTHOGONAL, PREMIUMS, Board, in_bounds
-from .moves import Move
+from .moves import Move, tie_key
 from .rules import IllegalMove, Placement
 from .tiles import Tile
 
@@ -99,12 +99,3 @@ def equity(board: Board, rack: tuple[Tile, ...] | list[Tile], move: Move) -> flo
     return move.score + leave_value(leave) - exposure_penalty(board, move.placements)
 
 
-def tie_key(move: Move) -> tuple:
-    return (
-        move.main_word,
-        move.row,
-        move.col,
-        move.direction,
-        tuple((item.row, item.col, item.letter, item.is_blank) for item in move.placements),
-        move.exchange,
-    )

@@ -45,6 +45,13 @@ def play_series_recorded(
     search_exact_endgame: bool = True,
     search_reply_eval: str = "max_score",
     search_rollout_utility: str = "legacy",
+    search_pair_trial_samples: bool = False,
+    search_isolated_trial_sampling: bool = False,
+    search_rollout_depth: int = 1,
+    search_rollout_depth_ms_cap: float = 2500.0,
+    search_equity_lead_floor: float | None = None,
+    search_equity_reply_flip: bool = False,
+    search_equity_reply_scope: str = "all",
     include_history: bool = False,
     max_turns: int = TURN_GUARD,
 ) -> dict:
@@ -67,6 +74,13 @@ def play_series_recorded(
             search_exact_endgame,
             search_reply_eval,
             search_rollout_utility,
+            search_pair_trial_samples,
+            search_isolated_trial_sampling,
+            search_rollout_depth,
+            search_rollout_depth_ms_cap,
+            search_equity_lead_floor,
+            search_equity_reply_flip,
+            search_equity_reply_scope,
         )
         right = _make_side(
             agent_b if first_is_a else agent_a,
@@ -76,6 +90,13 @@ def play_series_recorded(
             search_exact_endgame,
             search_reply_eval,
             search_rollout_utility,
+            search_pair_trial_samples,
+            search_isolated_trial_sampling,
+            search_rollout_depth,
+            search_rollout_depth_ms_cap,
+            search_equity_lead_floor,
+            search_equity_reply_flip,
+            search_equity_reply_scope,
         )
         play_match(
             game,
@@ -114,6 +135,13 @@ def play_series_recorded(
                 "turns": len(game.history),
                 "passes": passes,
                 "exchanges": exchanges,
+                "root_playout_trials": _root_playout_trials(left) + _root_playout_trials(right),
+                "depth2_trials_full": _agent_int(left, "cumulative_depth2_trials_full")
+                + _agent_int(right, "cumulative_depth2_trials_full"),
+                "depth2_trials_fallback_depth1": _agent_int(left, "cumulative_depth2_trials_fallback_depth1")
+                + _agent_int(right, "cumulative_depth2_trials_fallback_depth1"),
+                "depth2_cap_hits": _agent_int(left, "cumulative_depth2_cap_hits")
+                + _agent_int(right, "cumulative_depth2_cap_hits"),
                 "wall_seconds": elapsed,
                 **({"history": game.history} if include_history else {}),
             }
@@ -134,6 +162,13 @@ def play_series_recorded(
             "search_exact_endgame": search_exact_endgame,
             "search_reply_eval": search_reply_eval,
             "search_rollout_utility": search_rollout_utility,
+            "search_pair_trial_samples": search_pair_trial_samples,
+            "search_isolated_trial_sampling": search_isolated_trial_sampling,
+            "search_rollout_depth": search_rollout_depth,
+            "search_rollout_depth_ms_cap": search_rollout_depth_ms_cap,
+            "search_equity_lead_floor": search_equity_lead_floor,
+            "search_equity_reply_flip": search_equity_reply_flip,
+            "search_equity_reply_scope": search_equity_reply_scope,
             "max_turns": max_turns,
             "movegen_backend": "native" if os.environ.get("SCRABBLE_NATIVE") == "1" else "python",
             "scheduled_games": games,
@@ -146,6 +181,14 @@ def play_series_recorded(
     return report
 
 
+def _root_playout_trials(agent: object) -> int:
+    return int(getattr(agent, "root_playout_trials", 0))
+
+
+def _agent_int(agent: object, name: str) -> int:
+    return int(getattr(agent, name, 0))
+
+
 def _make_side(
     name: str,
     seed: int,
@@ -154,6 +197,13 @@ def _make_side(
     exact_endgame: bool,
     reply_eval: str,
     rollout_utility: str,
+    pair_trial_samples: bool,
+    isolated_trial_sampling: bool,
+    rollout_depth: int = 1,
+    rollout_depth_ms_cap: float = 2500.0,
+    equity_lead_floor: float | None = None,
+    equity_reply_flip: bool = False,
+    equity_reply_scope: str = "all",
 ):
     if name == "search":
         from .agents import SearchAgent
@@ -165,6 +215,13 @@ def _make_side(
             exact_endgame=exact_endgame,
             reply_eval=reply_eval,
             rollout_utility=rollout_utility,
+            pair_trial_samples=pair_trial_samples,
+            isolated_trial_sampling=isolated_trial_sampling,
+            rollout_depth=rollout_depth,
+            rollout_depth_ms_cap=rollout_depth_ms_cap,
+            equity_lead_floor=equity_lead_floor,
+            equity_reply_flip=equity_reply_flip,
+            equity_reply_scope=equity_reply_scope,
         )
     return make_agent(name, seed=seed, candidates=candidates, trials=trials)
 
@@ -188,9 +245,49 @@ def main(argv: list[str] | None = None) -> int:
     )
     parser.add_argument(
         "--search-rollout-utility",
-        choices=("legacy", "equity_minus_reply_score"),
+        choices=("legacy", "equity_minus_reply_score", "root_playout_spread"),
         default="legacy",
-        help="SearchAgent trial value on max_score reply path (EX-013)",
+        help="SearchAgent trial value on max_score reply path",
+    )
+    parser.add_argument(
+        "--search-pair-trial-samples",
+        action="store_true",
+        help="reuse the same opponent-rack samples across root candidates (EX-015)",
+    )
+    parser.add_argument(
+        "--search-isolated-trial-sampling",
+        action="store_true",
+        help="decision-local opponent-rack RNG; required for isolated CRN (EX-016)",
+    )
+    parser.add_argument(
+        "--search-rollout-depth",
+        type=int,
+        choices=(1, 2),
+        default=1,
+        help="opt-in bounded depth-2 rollout (EX-017); default stays 1",
+    )
+    parser.add_argument(
+        "--search-rollout-depth-ms-cap",
+        type=float,
+        default=2500.0,
+        help="soft per-decision milliseconds for depth-2 (ignored at depth 1)",
+    )
+    parser.add_argument(
+        "--search-equity-lead-floor",
+        type=float,
+        default=None,
+        help="opt-in: keep a non-equity rollout pick only if its lead is at least this value",
+    )
+    parser.add_argument(
+        "--search-equity-reply-flip",
+        action="store_true",
+        help="opt-in EX-023: equity reply, override equity rank 1 only on a strict mean win",
+    )
+    parser.add_argument(
+        "--search-equity-reply-scope",
+        choices=("all", "narrow"),
+        default="all",
+        help="all candidates get an equity reply, or only rank 1 and the max-score winner",
     )
     parser.add_argument("--max-turns", type=int, default=TURN_GUARD)
     parser.add_argument("--json-out", default="")
@@ -218,6 +315,13 @@ def main(argv: list[str] | None = None) -> int:
         search_exact_endgame=not args.no_exact_endgame,
         search_reply_eval=args.search_reply_eval,
         search_rollout_utility=args.search_rollout_utility,
+        search_pair_trial_samples=args.search_pair_trial_samples,
+        search_isolated_trial_sampling=args.search_isolated_trial_sampling,
+        search_rollout_depth=args.search_rollout_depth,
+        search_rollout_depth_ms_cap=args.search_rollout_depth_ms_cap,
+        search_equity_lead_floor=args.search_equity_lead_floor,
+        search_equity_reply_flip=args.search_equity_reply_flip,
+        search_equity_reply_scope=args.search_equity_reply_scope,
         max_turns=args.max_turns,
     )
     summary = {key: report[key] for key in report if key != "games_detail"}

@@ -392,3 +392,7 @@ Bound flags were not added. No single-search root error was shown, and a flag wi
 ## Addendum — 2026-10-13 (session 16)
 
 Workstream B item 1 is now preregistered as EX-014 / HY-015 in `experiments/EX-014_root_playout_spread_preregistration.md`. The mode name is `root_playout_spread`. It was not implemented. No match was run. The section 7 and section 12 statements about the one-ply gap are unchanged. The fixture is still legacy 2 versus official difference 22, and that 20 is `2 * 10`.
+
+## Addendum — 2026-10-13 (session 17)
+
+`root_playout_spread` is implemented. On a root playout it returns `move.score + 2 * sum(tile.value)`, with no reply and no leave. Otherwise the max-score path is still the legacy expression. `max_equity` still ignores the flag. Exact endgame still returns before any rollout when the bag is empty and the racks sum to at most 6, so the audit fixture's `SearchAgent` choice is the solver's move. The match (exact endgame left on) paired mean was +0.10. Default remains `legacy`. Numbers: `experiments/EX-014_root_playout_spread_results.md`.

@@ -1,6 +1,6 @@
 # Current state
 
-Updated: 2026-10-13 — session 16 (EX-014 preregistration only). EX-013 remains closed; D-013 unchanged. No search default was changed. No match.
+Updated: 2026-10-14 — session 25. Equity-reply flip is opt-in and **not** adopted (D-025). Narrow 4-trial match mean **−23.6**. One-trial full flip mean **−36.3**. Both missed non-inferiority and the 1200 s wall. EX-024 did not start. Defaults unchanged: depth 1, legacy, max_score, floor off, flip off.
 
 Success level: **2, correct foundation**. Level 3 not met (SearchAgent still below HeuristicAgent on ENABLE).
 
@@ -9,12 +9,13 @@ Success level: **2, correct foundation**. Level 3 not met (SearchAgent still bel
 - `scrabble_engine` 0.1.0, Python 3.13.14, ENABLE lexicon.
 - **Browser UI:** `python -m scrabble_engine.web_server` → http://127.0.0.1:8765/
 - Search: default opponent reply = **max immediate score** (`reply_eval="max_score"`). Optional **`max_equity`** (EX-012 treatment, not default).
-- Search rollout on max_score path: default **`legacy`** (`score − reply + leave`). Optional **`equity_minus_reply_score`** (EX-013 treatment, not default).
-- **Optional native:** `SCRABBLE_NATIVE=1` for `generate_plays_max_score` only (equity reply path uses full `generate_plays` in Python).
+- Search rollout on max_score path: default **`legacy`** (`score − reply + leave`). Optional **`equity_minus_reply_score`** (EX-013, not default) and **`root_playout_spread`** (EX-014, not default).
+- Optional **`rollout_depth=2`** (not default): `move.score − reply_score + counter_score + leave₂`, soft cap 2500 ms. Reply and counter use **`generate_plays_best`** (native when `SCRABBLE_NATIVE=1`). EX-018 profile ratio **1.025**. EX-019 match at that cap exceeded 1200 s combined. Champion default unchanged.
+- **Optional native:** `SCRABBLE_NATIVE=1` for `generate_plays_max_score` and `generate_plays_best`. Equity reply still uses Python `generate_plays`. Root generation stays Python.
 
 ## Tests
 
-`python -m pytest`: **112 passed**, **1 skipped**. With `SCRABBLE_NATIVE=1`: same, after the cache-token fix. The skip is the web exchange case when the seed-3 rack has no blank. B-003's detector (`test_exact_solver_selects_the_better_pass`) passes. An independent minimax matches `solve_exact` on the hook, the pass witness, and the loose-cutoff endgame (`tests/test_endgame_oracle.py`).
+Session 23 full `python -m pytest -q --tb=line` exited 0 (171 collected, 2 skipped), and the same with `SCRABBLE_NATIVE=1` exited 0. Session 22 was the same count. Adds `generate_plays_best` parity (`tests/test_best_play.py`). Session 21 added opt-in depth-2 (`tests/test_depth2_rollout.py`). B-003's detector (`test_exact_solver_selects_the_better_pass`) is still in the suite. An independent minimax matches `solve_exact` on the hook, the pass witness, and the loose-cutoff endgame (`tests/test_endgame_oracle.py`).
 
 Blank plays are compared to a window enumerator and to hand scores (`tests/test_blank_movegen.py`). Native max-score matches that Python summary on those fixtures. The native trie follows the `Lexicon` object (B-002).
 
@@ -43,8 +44,8 @@ Full accounting: `SEARCH_OBJECTIVE_AUDIT_2026-10-12.md`. Defaults are still `rep
 
 **Endgame table (session 15):** cutoff values are still stored with no bound flag (D-015). Full minimax matched the root on the checked positions, including one line that cuts off at 19 against a true value of 5. A shared `memo` used to ignore `root_player` and the lexicon; the key now includes both, via `cache_token()` for the lexicon. **B-004:** native trie and cross-mask caches no longer use `id()` or `(name, path)`. No strength match was run. EX-013 artifacts and conclusions are unchanged. The 2026-10-13 addendum is in `SEARCH_OBJECTIVE_AUDIT_2026-10-12.md`.
 
-One-ply rollouts still charge an opponent reply and omit the playout bonus when the root rack is emptied. That matches the written one-ply formulas. It is not a second bug inside those formulas. EX-014 / HY-015 preregisters a separate mode, `root_playout_spread`, for that gap. The mode is not implemented. The hypothesis is not supported. The audit fixture (legacy 2, `Game.apply` difference 22) is a unit-test check of the accounting, not a strength result. See `experiments/EX-014_root_playout_spread_preregistration.md`.
+`root_playout_spread` scores a root go-out, when the bag is empty and the sample is the whole opponent rack, as `move.score + 2 * face value`, and it skips the reply. Every other trial stays on `legacy`. Exact endgame still replaces the rollout at ≤6 combined tiles, so the audit fixture (legacy 2, apply difference 22) is not a `SearchAgent` decision while exact endgame is on. EX-014 vs heuristic, 40 pairs, native: paired mean **+0.10**, 95% CI **−0.096 to +0.296**, 1 game changed. Inconclusive. D-016 keeps the default at `legacy`. See `experiments/EX-014_root_playout_spread_results.md`.
 
 ## Not done
 
-Challenge mode (needs a 3.10.13 penalty choice). Clock, overtime, resignation. CSW file (not vendored). Search still below heuristic on ENABLE. HY-012 retest at n≥40. Full `equity` rollout still not default. Browser QA. Default-on native.
+Challenge mode (needs a 3.10.13 penalty choice). Clock, overtime, resignation. CSW file (not vendored). HY-016 depth-2 is opt-in; EX-018 cleared the three-fixture cost gate, EX-019’s 40-game match was **invalid** on wall time, and EX-020’s prefix does not authorize another 40-game run at cap 2500. Browser QA. Default-on native. Uncommitted web/analysis files remain in the tree. Champion record: `CHAMPION_REGISTRY.md`. Next hypotheses: `HYPOTHESIS_BACKLOG.md`.

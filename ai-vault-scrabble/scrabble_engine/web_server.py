@@ -15,11 +15,13 @@ from typing import Any
 from urllib.parse import urlparse
 
 from .agents import make_agent
+from .analysis import analyze_position
 from .game import Game
 from .lexicon import default_lexicon_path, get_cached_lexicon, load_wordlist
 from .moves import Move, pass_move, placements_from_word
 from .rules import IllegalMove, Placement, score_placements
-from .web_state import AI_PLAYER, HUMAN_PLAYER, public_state
+from .tiles import LETTER_VALUES
+from .web_state import AI_PLAYER, HUMAN_PLAYER, premium_map_json, public_state
 
 _WEB_ROOT = Path(__file__).resolve().parent.parent / "web"
 _GAME_ID_RE = re.compile(r"^[0-9a-f]{32}$")
@@ -89,7 +91,7 @@ def _agent_for_session(session: GameSession):
     )
 
 
-def _placements_from_payload(game: Game, payload: dict) -> tuple[str, tuple[Placement, ...]]:
+def _placements_from_payload(game: Game, payload: dict) -> tuple[str | None, tuple[Placement, ...]]:
     if "at" in payload and "word" in payload:
         direction, raw = placements_from_word(game.board, str(payload["at"]), str(payload["word"]))
         return direction, tuple(raw)
@@ -115,7 +117,7 @@ def _placements_from_payload(game: Game, payload: dict) -> tuple[str, tuple[Plac
             raise IllegalMove("direction must be H or V")
     else:
         direction = None
-    return direction or "", tuple(parsed)
+    return direction, tuple(parsed)
 
 
 def _score_preview(game: Game, payload: dict) -> dict:
@@ -248,6 +250,12 @@ class ScrabbleHandler(BaseHTTPRequestHandler):
         try:
             if path == "/api/health":
                 return _json_response(self, HTTPStatus.OK, {"ok": True})
+            if path == "/api/board":
+                return _json_response(
+                    self,
+                    HTTPStatus.OK,
+                    {"premiums": premium_map_json(), "letter_values": LETTER_VALUES, "size": 15},
+                )
             if path.startswith("/api/game/"):
                 game_id = path[len("/api/game/") :].strip("/")
                 if game_id and "/" not in game_id:
@@ -265,6 +273,8 @@ class ScrabbleHandler(BaseHTTPRequestHandler):
         try:
             if path == "/api/game/new":
                 return self._handle_new_game()
+            if path == "/api/analyze":
+                return self._handle_analyze()
             if path.startswith("/api/game/"):
                 remainder = path[len("/api/game/") :]
                 parts = remainder.split("/")
@@ -382,6 +392,35 @@ class ScrabbleHandler(BaseHTTPRequestHandler):
             )
             return
         raise ValueError(f"unknown action {action}")
+
+    def _handle_analyze(self) -> None:
+        payload = _read_json(self)
+        lexicon_path = str(payload.get("lexicon") or _DEFAULT_LEXICON)
+        if not Path(lexicon_path).is_file():
+            load_wordlist(lexicon_path)
+        lexicon = get_cached_lexicon(lexicon_path)
+        mode = str(payload.get("mode", "mine"))
+        result = analyze_position(
+            lexicon,
+            mode=mode,
+            board_cells=payload.get("board") or [],
+            rack_text=str(payload.get("rack", "")),
+            opponent_rack_text=str(payload.get("opponent_rack", "")),
+            turn=int(payload.get("turn", 0)),
+            your_score=int(payload.get("your_score", 0)),
+            opponent_score=int(payload.get("opponent_score", 0)),
+            opponent_rack_size=(
+                int(payload["opponent_rack_size"])
+                if payload.get("opponent_rack_size") is not None
+                else None
+            ),
+            agent=str(payload.get("agent", "heuristic")),
+            top=int(payload.get("top", 8)),
+            search_candidates=int(payload.get("candidates", 6)),
+            search_trials=int(payload.get("trials", 4)),
+            search_seed=int(payload.get("seed", 0)),
+        )
+        _json_response(self, HTTPStatus.OK, result)
 
 
 def make_server(host: str = "127.0.0.1", port: int = 8765, *, log_requests: bool = True) -> ThreadingHTTPServer:

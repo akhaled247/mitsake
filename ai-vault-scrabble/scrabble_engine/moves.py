@@ -40,11 +40,30 @@ class Move:
         return tuple(sorted((p.row, p.col, p.letter, p.is_blank) for p in self.placements))
 
 
+def tie_key(move: Move) -> tuple:
+    return (
+        move.main_word,
+        move.row,
+        move.col,
+        move.direction,
+        tuple((item.row, item.col, item.letter, item.is_blank) for item in move.placements),
+        move.exchange,
+    )
+
+
 @dataclass(frozen=True, slots=True)
 class PlaySearchSummary:
     """Aggregate over legal plays without materializing the move list."""
 
     max_score: int
+    count: int
+
+
+@dataclass(frozen=True, slots=True)
+class BestPlayResult:
+    """Best legal play by ``(score, tie_key)`` and total play count."""
+
+    best: Move | None
     count: int
 
 
@@ -121,6 +140,54 @@ def generate_plays_max_score(
                 play_count=count,
             )
     return PlaySearchSummary(max_score=max_score, count=count)
+
+
+def generate_plays_best(
+    board: Board, rack: tuple[Tile, ...] | list[Tile], lexicon: Lexicon
+) -> BestPlayResult:
+    """Return the maximizing play for depth-2 simulation without listing all plays."""
+    if os.environ.get("SCRABBLE_NATIVE") == "1":
+        from .native_bridge import native_best_play
+
+        return native_best_play(board, rack, lexicon)
+    counts = _rack_counts(rack)
+    ctx = get_board_gen_context(board, lexicon)
+    anchors = ctx.anchors
+    if not anchors:
+        return BestPlayResult(best=None, count=0)
+    seen: set[tuple] = set()
+    holder = _BestScanHolder()
+    for horizontal in (True, False):
+        for fixed in range(BOARD_SIZE):
+            anchor_indexes = [
+                index
+                for index in range(BOARD_SIZE)
+                if _coord(fixed, index, horizontal) in anchors
+            ]
+            if not anchor_indexes:
+                continue
+            _scan_line(
+                board,
+                lexicon,
+                counts,
+                anchors,
+                horizontal,
+                fixed,
+                anchor_indexes,
+                seen,
+                ctx,
+                max_only=True,
+                best_holder=holder,
+            )
+    return BestPlayResult(best=holder.best, count=holder.count)
+
+
+class _BestScanHolder:
+    __slots__ = ("best", "count")
+
+    def __init__(self) -> None:
+        self.best: Move | None = None
+        self.count = 0
 
 
 def generate_exchanges(rack: tuple[Tile, ...] | list[Tile], bag_count: int) -> list[Move]:
@@ -262,6 +329,7 @@ def _scan_line(
     max_only: bool,
     max_score: int = 0,
     play_count: int = 0,
+    best_holder: _BestScanHolder | None = None,
 ) -> tuple[int, int] | None:
     board_empty = board.is_empty()
     running_max = max_score
@@ -286,7 +354,7 @@ def _scan_line(
         placements = tuple(Placement(row, col, letter, is_blank) for row, col, letter, is_blank in placed)
         axis = "H" if horizontal else "V"
         try:
-            if max_only:
+            if max_only and best_holder is None:
                 total = placement_score_total(
                     board,
                     placements,
@@ -307,7 +375,24 @@ def _scan_line(
         if max_only:
             found.add(key)
             running_count += 1
-            if total > running_max:
+            if best_holder is not None:
+                move = Move(
+                    kind="play",
+                    placements=placements,
+                    score=scored.score,
+                    words=scored.words,
+                    main_word=scored.main_word,
+                    direction=scored.direction,
+                    row=scored.row,
+                    col=scored.col,
+                )
+                if best_holder.best is None or (move.score, tie_key(move)) > (
+                    best_holder.best.score,
+                    tie_key(best_holder.best),
+                ):
+                    best_holder.best = move
+                best_holder.count += 1
+            elif total > running_max:
                 running_max = total
             return
         found[key] = Move(

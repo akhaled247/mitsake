@@ -2,17 +2,37 @@
 
 from __future__ import annotations
 
+import logging
 import random
 import time
+from collections import Counter
 from concurrent.futures import TimeoutError as FuturesTimeoutError
 
 from .evaluate import equity, leave_value, remaining_letters, tie_key, tile_leave
 from . import move_gen_context
+from .rules import IllegalMove
+from .search_sampling import (
+    decision_sampling_seed,
+    independent_candidate_trial_rack,
+    multiset_legal_sample,
+    paired_trial_racks,
+    sample_opponent_rack,
+    stable_candidate_id,
+)
 from .search_stats import SearchStats
 from .endgame import game_from_public_view, public_view_exact_eligible, solve_exact
 from .game import PublicView
-from .moves import Move, generate_exchanges, generate_plays, generate_plays_max_score, pass_move
-from .tiles import EXCHANGE_MIN_BAG, Tile
+from .moves import (
+    Move,
+    generate_exchanges,
+    generate_plays,
+    generate_plays_best,
+    generate_plays_max_score,
+    pass_move,
+)
+from .tiles import EXCHANGE_MIN_BAG, RACK_SIZE, Tile
+
+logger = logging.getLogger(__name__)
 
 
 class RandomAgent:
@@ -82,8 +102,16 @@ class SearchAgent:
     With ``rollout_utility="legacy"`` (default), trial value is
     ``our_score - reply_score + leave``. With ``rollout_utility="equity_minus_reply_score"``,
     trial value is ``equity(our_move) - reply_score`` (exposure included on our move).
+    With ``rollout_utility="root_playout_spread"``, a root play that empties the rack
+    while the bag is empty and the sampled tiles are the whole opponent rack is scored
+    ``move.score + 2 * opponent face value`` and does not charge a reply. Every other
+    trial stays on the legacy expression.
     ``reply_eval="max_equity"`` picks the opponent's best ``equity`` play and scores
     ``equity(our_move) - equity(reply)`` (``rollout_utility`` ignored).
+
+    ``rollout_depth=2`` is opt-in (EX-017). It keeps the legacy depth-1 formula as
+    the default and, when the per-decision cap allows, scores
+    ``move.score - reply_score + counter_score + leave_2``.
     """
 
     def __init__(
@@ -95,39 +123,87 @@ class SearchAgent:
         exact_endgame: bool = True,
         reply_eval: str = "max_score",
         rollout_utility: str = "legacy",
+        pair_trial_samples: bool = False,
+        isolated_trial_sampling: bool = False,
+        rollout_depth: int = 1,
+        rollout_depth_ms_cap: float = 2500.0,
+        equity_lead_floor: float | None = None,
+        equity_reply_flip: bool = False,
+        equity_reply_scope: str = "all",
     ) -> None:
         if reply_eval not in ("max_score", "max_equity"):
             raise ValueError(reply_eval)
-        if rollout_utility not in ("legacy", "equity_minus_reply_score"):
+        if rollout_utility not in ("legacy", "equity_minus_reply_score", "root_playout_spread"):
             raise ValueError(rollout_utility)
+        if rollout_depth not in (1, 2):
+            raise ValueError(rollout_depth)
+        if rollout_depth == 2 and (reply_eval != "max_score" or rollout_utility != "legacy"):
+            raise ValueError("depth-2 rollout requires reply_eval=max_score and rollout_utility=legacy")
+        if equity_lead_floor is not None and rollout_depth != 1:
+            raise ValueError("equity_lead_floor requires rollout_depth=1")
+        if equity_reply_scope not in ("all", "narrow"):
+            raise ValueError(equity_reply_scope)
+        if equity_reply_flip and (rollout_depth != 1 or rollout_utility != "legacy"):
+            raise ValueError("equity_reply_flip requires rollout_depth=1 and legacy utility")
+        if rollout_depth_ms_cap < 0:
+            raise ValueError(rollout_depth_ms_cap)
         self.rng = random.Random(seed)
+        self._search_seed = seed
         self.candidates = candidates
         self.trials = trials
         self.exact_endgame = exact_endgame
         self.reply_eval = reply_eval
         self.rollout_utility = rollout_utility
+        self.pair_trial_samples = pair_trial_samples
+        self.isolated_trial_sampling = isolated_trial_sampling
+        self.rollout_depth = rollout_depth
+        self.rollout_depth_ms_cap = float(rollout_depth_ms_cap)
+        self.equity_lead_floor = equity_lead_floor
+        self.equity_reply_flip = equity_reply_flip
+        self.equity_reply_scope = equity_reply_scope
+        self.last_rollout_lead: float | None = None
+        self.decision_index = 0
+        self.root_playout_trials = 0
+        self.cumulative_depth2_trials_full = 0
+        self.cumulative_depth2_trials_fallback_depth1 = 0
+        self.cumulative_depth2_cap_hits = 0
         self.last_stats: SearchStats | None = None
 
     def choose(self, view: PublicView) -> Move:
         started = time.perf_counter()
+        self.last_rollout_lead = None
         move_gen_context.clear_board_gen_context_cache()
         stats = SearchStats(candidates=self.candidates, trials=self.trials)
         if self.exact_endgame and public_view_exact_eligible(view):
+            exact_started = time.perf_counter()
             try:
                 game = game_from_public_view(view)
                 result = solve_exact(game, root_player=view.player)
+                stats.exact_seconds = time.perf_counter() - exact_started
+                root_started = time.perf_counter()
+                root_plays = generate_plays(view.board, view.rack, view.lexicon)
+                stats.root_generations += 1
+                stats.root_legal_moves = len(root_plays)
+                stats.root_gen_seconds = time.perf_counter() - root_started
                 stats.wall_seconds = time.perf_counter() - started
-                stats.root_legal_moves = len(generate_plays(view.board, view.rack, view.lexicon))
+                stats.rollout_elapsed_ms = stats.wall_seconds * 1000.0
                 self.last_stats = stats
                 if result.move is not None:
+                    self.last_rollout_lead = None
+                    self.decision_index += 1
                     return result.move
             except (ValueError, FuturesTimeoutError):
-                pass
+                stats.exact_seconds = time.perf_counter() - exact_started
+        root_started = time.perf_counter()
         plays = generate_plays(view.board, view.rack, view.lexicon)
+        stats.root_generations += 1
+        stats.root_gen_seconds = time.perf_counter() - root_started
         stats.root_legal_moves = len(plays)
         if not plays:
             stats.wall_seconds = time.perf_counter() - started
+            stats.rollout_elapsed_ms = stats.wall_seconds * 1000.0
             self.last_stats = stats
+            self.decision_index += 1
             return _fallback_exchange(view)
         ranked = sorted(
             plays,
@@ -136,31 +212,249 @@ class SearchAgent:
         )[: self.candidates]
         best = ranked[0]
         best_value = -10**18
+        trial_samples: list[list[Tile]] | None = None
+        decision_seed = 0
+        if self.isolated_trial_sampling:
+            decision_seed = decision_sampling_seed(self._search_seed, self.decision_index)
+            if self.pair_trial_samples:
+                sampling_started = time.perf_counter()
+                trial_samples = paired_trial_racks(
+                    view.unseen,
+                    view.opponent_rack_size,
+                    self.trials,
+                    decision_seed,
+                )
+                stats.sampling_seconds += time.perf_counter() - sampling_started
+                stats.sample_draws = self.trials
+        elif self.pair_trial_samples:
+            trial_samples = [
+                _sample_tiles(view.unseen, view.opponent_rack_size, self.rng)
+                for _ in range(self.trials)
+            ]
+        if self.rollout_depth == 1 and self.equity_reply_flip:
+            best = self._evaluate_equity_reply_flip(view, ranked, trial_samples, decision_seed, stats)
+        elif self.rollout_depth == 1:
+            equity_value: float | None = None
+            for move in ranked:
+                after = view.board.copy()
+                for placement in move.placements:
+                    after.place(placement.row, placement.col, Tile(placement.letter, placement.is_blank))
+                total = 0.0
+                candidate_id = stable_candidate_id(move) if self.isolated_trial_sampling else 0
+                for trial_index in range(self.trials):
+                    stats.simulations += 1
+                    if trial_samples is not None:
+                        sampled = trial_samples[trial_index]
+                    elif self.isolated_trial_sampling:
+                        sample_started = time.perf_counter()
+                        sampled = independent_candidate_trial_rack(
+                            view.unseen,
+                            view.opponent_rack_size,
+                            decision_seed,
+                            candidate_id,
+                            trial_index,
+                        )
+                        stats.sampling_seconds += time.perf_counter() - sample_started
+                        stats.sample_draws += 1
+                    else:
+                        sampled = _sample_tiles(view.unseen, view.opponent_rack_size, self.rng)
+                    total += _rollout_trial_value(
+                        view,
+                        move,
+                        after,
+                        sampled,
+                        reply_eval=self.reply_eval,
+                        rollout_utility=self.rollout_utility,
+                        stats=stats,
+                    )
+                mean = total / self.trials
+                if move is ranked[0]:
+                    equity_value = mean
+                if mean > best_value:
+                    best_value = mean
+                    best = move
+            self.last_rollout_lead = None if equity_value is None else best_value - equity_value
+            if not _keep_rollout_override(
+                self.last_rollout_lead,
+                self.equity_lead_floor,
+                best is ranked[0],
+            ):
+                best = ranked[0]
+        else:
+            best = self._evaluate_depth2(
+                view,
+                ranked,
+                trial_samples,
+                decision_seed,
+                stats,
+                started,
+            )
+        stats.board_gen_context_lookups = move_gen_context.context_lookups
+        stats.board_gen_context_hits = move_gen_context.context_hits
+        stats.wall_seconds = time.perf_counter() - started
+        stats.rollout_elapsed_ms = stats.wall_seconds * 1000.0
+        self.root_playout_trials += stats.root_playout_trials
+        self.cumulative_depth2_trials_full += stats.depth2_trials_full
+        self.cumulative_depth2_trials_fallback_depth1 += stats.depth2_trials_fallback_depth1
+        if stats.depth2_cap_hit:
+            self.cumulative_depth2_cap_hits += 1
+        self.last_stats = stats
+        self.decision_index += 1
+        return best
+
+    def _evaluate_equity_reply_flip(self, view, ranked, trial_samples, decision_seed, stats) -> Move:
+        samples: list[list[list[Tile]]] = []
+        for move in ranked:
+            candidate_id = stable_candidate_id(move) if self.isolated_trial_sampling else 0
+            drawn = [
+                self._sample_trial(view, stats, trial_samples, decision_seed, candidate_id, trial)
+                for trial in range(self.trials)
+            ]
+            samples.append(drawn)
+        score_means = [self._mean_reply_value(view, move, drawn, stats, equity_reply=False) for move, drawn in zip(ranked, samples)]
+        if self.equity_reply_scope == "all":
+            means = [self._mean_reply_value(view, move, drawn, stats, equity_reply=True) for move, drawn in zip(ranked, samples)]
+        else:
+            winner = max(range(len(score_means)), key=lambda index: (score_means[index], -index))
+            means = list(score_means)
+            for index in {0, winner}:
+                means[index] = self._mean_reply_value(view, ranked[index], samples[index], stats, equity_reply=True)
+        chosen = flip_index(means, 0)
+        self.last_rollout_lead = means[chosen] - means[0]
+        best = ranked[chosen]
+        if not _keep_rollout_override(self.last_rollout_lead, self.equity_lead_floor, best is ranked[0]):
+            return ranked[0]
+        return best
+
+    def _mean_reply_value(self, view, move, drawn, stats, *, equity_reply: bool) -> float:
+        after = view.board.copy()
+        for placement in move.placements:
+            after.place(placement.row, placement.col, Tile(placement.letter, placement.is_blank))
+        total = 0.0
+        leave = leave_value(remaining_letters(view.rack, move.placements))
+        for sampled in drawn:
+            stats.simulations += 1
+            if equity_reply:
+                reply_score = _equity_reply_score(after, sampled, view.lexicon, stats)
+            else:
+                reply_started = time.perf_counter()
+                reply_summary = generate_plays_max_score(after, sampled, view.lexicon)
+                stats.reply_seconds += time.perf_counter() - reply_started
+                stats.opponent_reply_generations += 1
+                stats.opponent_reply_max_score_calls += 1
+                stats.opponent_legal_moves_total += reply_summary.count
+                if reply_summary.count > stats.opponent_legal_moves_max:
+                    stats.opponent_legal_moves_max = reply_summary.count
+                reply_score = reply_summary.max_score
+            total += move.score - reply_score + leave
+        return total / self.trials
+
+    def _sample_trial(
+        self,
+        view: PublicView,
+        stats: SearchStats,
+        trial_samples: list[list[Tile]] | None,
+        decision_seed: int,
+        candidate_id: int,
+        trial_index: int,
+    ) -> list[Tile]:
+        if trial_samples is not None:
+            return trial_samples[trial_index]
+        if self.isolated_trial_sampling:
+            sample_started = time.perf_counter()
+            sampled = independent_candidate_trial_rack(
+                view.unseen,
+                view.opponent_rack_size,
+                decision_seed,
+                candidate_id,
+                trial_index,
+            )
+            stats.sampling_seconds += time.perf_counter() - sample_started
+            stats.sample_draws += 1
+            return sampled
+        return _sample_tiles(view.unseen, view.opponent_rack_size, self.rng)
+
+    def _evaluate_depth2(
+        self,
+        view: PublicView,
+        ranked: list[Move],
+        trial_samples: list[list[Tile]] | None,
+        decision_seed: int,
+        stats: SearchStats,
+        started: float,
+    ) -> Move:
+        """Trial-major legacy depth-2. Partial depth-2 utilities are discarded."""
+        afters = []
+        candidate_ids: list[int] = []
         for move in ranked:
             after = view.board.copy()
             for placement in move.placements:
                 after.place(placement.row, placement.col, Tile(placement.letter, placement.is_blank))
-            total = 0.0
-            for _ in range(self.trials):
+            afters.append(after)
+            candidate_ids.append(stable_candidate_id(move) if self.isolated_trial_sampling else 0)
+        totals = [0.0] * len(ranked)
+        cap_hit = False
+        logged_failure = False
+        for trial_index in range(self.trials):
+            for cand_index, move in enumerate(ranked):
                 stats.simulations += 1
-                sampled = _sample_tiles(view.unseen, view.opponent_rack_size, self.rng)
-                total += _rollout_trial_value(
+                sampled = self._sample_trial(
+                    view,
+                    stats,
+                    trial_samples,
+                    decision_seed,
+                    candidate_ids[cand_index],
+                    trial_index,
+                )
+                legal = len(sampled) == view.opponent_rack_size and multiset_legal_sample(view.unseen, sampled)
+                use_depth1 = cap_hit or not legal or _cap_reached(started, self.rollout_depth_ms_cap)
+                if not use_depth1:
+                    rng_after_sample = self.rng.getstate()
+                    try:
+                        value, completed = _depth2_trial_value(
+                            view,
+                            move,
+                            afters[cand_index],
+                            sampled,
+                            self.rng,
+                            stats,
+                            started=started,
+                            cap_ms=self.rollout_depth_ms_cap,
+                        )
+                    except (Exception, IllegalMove) as exc:
+                        self.rng.setstate(rng_after_sample)
+                        completed = False
+                        value = 0.0
+                        if not logged_failure:
+                            logger.warning("depth-2 rollout failed; falling back to depth-1: %s", exc)
+                            logged_failure = True
+                    if completed:
+                        stats.depth2_trials_full += 1
+                        totals[cand_index] += value
+                        continue
+                    self.rng.setstate(rng_after_sample)
+                    cap_hit = True
+                    stats.depth2_cap_hit = True
+                elif _cap_reached(started, self.rollout_depth_ms_cap) or cap_hit:
+                    cap_hit = True
+                    stats.depth2_cap_hit = True
+                stats.depth2_trials_fallback_depth1 += 1
+                totals[cand_index] += _rollout_trial_value(
                     view,
                     move,
-                    after,
+                    afters[cand_index],
                     sampled,
                     reply_eval=self.reply_eval,
                     rollout_utility=self.rollout_utility,
                     stats=stats,
                 )
-            mean = total / self.trials
+        best = ranked[0]
+        best_value = -10**18
+        for cand_index, move in enumerate(ranked):
+            mean = totals[cand_index] / self.trials
             if mean > best_value:
                 best_value = mean
                 best = move
-        stats.board_gen_context_lookups = move_gen_context.context_lookups
-        stats.board_gen_context_hits = move_gen_context.context_hits
-        stats.wall_seconds = time.perf_counter() - started
-        self.last_stats = stats
         return best
 
 
@@ -184,6 +478,22 @@ def make_agent(name: str, seed: int = 0, candidates: int = 6, trials: int = 4):
     raise ValueError(f"unknown agent {name}")
 
 
+def _is_root_playout(view: PublicView, move: Move, sampled: list[Tile]) -> bool:
+    """True only for the EX-014 terminal branch.
+
+    The mover played every tile, the bag cannot refill, and the sample is the
+    whole opponent rack. Pass and exchange fail the kind check. A partial
+    unseen multiset is not settled here.
+    """
+    if move.kind != "play" or view.bag_count != 0:
+        return False
+    if remaining_letters(view.rack, move.placements):
+        return False
+    if sum(view.unseen.values()) != view.opponent_rack_size:
+        return False
+    return len(sampled) == view.opponent_rack_size
+
+
 def _rollout_trial_value(
     view: PublicView,
     move: Move,
@@ -195,7 +505,9 @@ def _rollout_trial_value(
     stats: SearchStats,
 ) -> float:
     if reply_eval == "max_equity":
+        reply_started = time.perf_counter()
         reply_plays = generate_plays(after, sampled, view.lexicon)
+        stats.reply_seconds += time.perf_counter() - reply_started
         stats.opponent_reply_generations += 1
         count = len(reply_plays)
         stats.opponent_legal_moves_total += count
@@ -208,8 +520,14 @@ def _rollout_trial_value(
         else:
             reply_value = 0.0
         return equity(view.board, view.rack, move) - reply_value
+    if rollout_utility == "root_playout_spread" and _is_root_playout(view, move, sampled):
+        stats.root_playout_trials += 1
+        return move.score + 2 * sum(tile.value for tile in sampled)
+    reply_started = time.perf_counter()
     reply_summary = generate_plays_max_score(after, sampled, view.lexicon)
+    stats.reply_seconds += time.perf_counter() - reply_started
     stats.opponent_reply_generations += 1
+    stats.opponent_reply_max_score_calls += 1
     stats.opponent_legal_moves_total += reply_summary.count
     if reply_summary.count > stats.opponent_legal_moves_max:
         stats.opponent_legal_moves_max = reply_summary.count
@@ -218,6 +536,158 @@ def _rollout_trial_value(
         return equity(view.board, view.rack, move) - reply_score
     leave = leave_value(remaining_letters(view.rack, move.placements))
     return move.score - reply_score + leave
+
+
+def _cap_reached(started: float, cap_ms: float) -> bool:
+    return (time.perf_counter() - started) * 1000.0 >= cap_ms
+
+
+def _tile_key(tile: Tile) -> str:
+    return "?" if tile.is_blank else tile.letter
+
+
+def _tiles_after_play(rack: list[Tile], placements) -> list[Tile]:
+    pool = list(rack)
+    for placement in placements:
+        found = None
+        for index, tile in enumerate(pool):
+            if placement.is_blank and tile.is_blank:
+                found = index
+                break
+            if not placement.is_blank and not tile.is_blank and tile.letter == placement.letter:
+                found = index
+                break
+        if found is None:
+            raise IllegalMove("rack cannot cover the placed tiles")
+        pool.pop(found)
+    return pool
+
+
+def _subtract_keys(bag: Counter, keys: list[str]) -> None:
+    for key in keys:
+        if bag[key] <= 0:
+            raise IllegalMove(f"sample key {key} is not in the simulated bag")
+        bag[key] -= 1
+        if bag[key] == 0:
+            del bag[key]
+
+
+def _draw_tiles(bag: Counter, count: int, rng: random.Random) -> list[Tile]:
+    if count <= 0 or not bag:
+        return []
+    pool: list[str] = []
+    for letter, copies in bag.items():
+        pool.extend([letter] * copies)
+    rng.shuffle(pool)
+    chosen = pool[: min(count, len(pool))]
+    _subtract_keys(bag, chosen)
+    return [Tile("?", True) if letter == "?" else Tile(letter, False) for letter in chosen]
+
+
+def _board_after(board, move: Move):
+    after = board.copy()
+    for placement in move.placements:
+        after.place(placement.row, placement.col, Tile(placement.letter, placement.is_blank))
+    return after
+
+
+def _max_score_play(plays: list[Move]) -> Move | None:
+    if not plays:
+        return None
+    return max(plays, key=lambda item: (item.score, tie_key(item)))
+
+
+def _depth2_trial_value(
+    view: PublicView,
+    move: Move,
+    after,
+    sampled: list[Tile],
+    rng: random.Random,
+    stats: SearchStats,
+    *,
+    started: float,
+    cap_ms: float,
+) -> tuple[float, bool]:
+    """One full depth-2 trial. ``(value, False)`` means the cap discarded it.
+
+    Tile draws use an ephemeral copy of ``view.unseen``. Opponent refill runs
+    before our ply-2 refill, matching EX-017 §C.5. A no-play reply scores 0
+    and leaves the board unchanged.
+    """
+    if _cap_reached(started, cap_ms):
+        return 0.0, False
+    bag: Counter = Counter(view.unseen)
+    _subtract_keys(bag, [_tile_key(tile) for tile in sampled])
+    rack1 = _tiles_after_play(list(view.rack), move.placements)
+    reply_started = time.perf_counter()
+    reply_search = generate_plays_best(after, sampled, view.lexicon)
+    stats.reply_seconds += time.perf_counter() - reply_started
+    stats.opponent_reply_generations += 1
+    stats.opponent_reply_play_generations += 1
+    stats.opponent_legal_moves_total += reply_search.count
+    if reply_search.count > stats.opponent_legal_moves_max:
+        stats.opponent_legal_moves_max = reply_search.count
+    if _cap_reached(started, cap_ms):
+        return 0.0, False
+    reply = reply_search.best
+    board = after
+    sim_rack = list(sampled)
+    reply_score = 0
+    if reply is not None:
+        board = _board_after(after, reply)
+        sim_rack = _tiles_after_play(sim_rack, reply.placements)
+        reply_score = reply.score
+    if len(sim_rack) < RACK_SIZE and sum(bag.values()) > 0:
+        sim_rack.extend(_draw_tiles(bag, min(RACK_SIZE - len(sim_rack), sum(bag.values())), rng))
+    if _cap_reached(started, cap_ms):
+        return 0.0, False
+    rack2 = list(rack1)
+    if view.bag_count > 0 and len(rack2) < RACK_SIZE and sum(bag.values()) > 0:
+        rack2.extend(_draw_tiles(bag, min(RACK_SIZE - len(rack2), sum(bag.values())), rng))
+    counter_started = time.perf_counter()
+    counter_search = generate_plays_best(board, rack2, view.lexicon)
+    stats.reply_seconds += time.perf_counter() - counter_started
+    stats.our_counter_generations += 1
+    if _cap_reached(started, cap_ms):
+        return 0.0, False
+    counter = counter_search.best
+    if counter is None:
+        leave2 = leave_value([_tile_key(tile) for tile in rack2])
+        counter_score = 0
+    else:
+        leave2 = leave_value(remaining_letters(rack2, counter.placements))
+        counter_score = counter.score
+    return move.score - reply_score + counter_score + leave2, True
+
+
+def _keep_rollout_override(lead: float | None, floor: float | None, chosen_is_equity: bool) -> bool:
+    """Keep a non-equity rollout pick only when its lead clears the floor."""
+    if floor is None or chosen_is_equity or lead is None:
+        return True
+    return lead >= floor
+
+
+def flip_index(means: list[float], equity_index: int = 0) -> int:
+    """Rollout winner only when its mean strictly beats equity rank 1."""
+    best = max(range(len(means)), key=lambda index: (means[index], -index))
+    if means[best] > means[equity_index]:
+        return best
+    return equity_index
+
+
+def _equity_reply_score(board, rack, lexicon, stats: SearchStats) -> int:
+    reply_started = time.perf_counter()
+    reply_plays = generate_plays(board, rack, lexicon)
+    stats.reply_seconds += time.perf_counter() - reply_started
+    stats.opponent_reply_generations += 1
+    count = len(reply_plays)
+    stats.opponent_legal_moves_total += count
+    if count > stats.opponent_legal_moves_max:
+        stats.opponent_legal_moves_max = count
+    if not reply_plays:
+        return 0
+    reply = max(reply_plays, key=lambda move: (equity(board, rack, move), move.score, tie_key(move)))
+    return reply.score
 
 
 def _fallback_exchange(view: PublicView) -> Move:

@@ -4,7 +4,7 @@ This directory is the project memory. The chat transcript is not. The working ru
 
 ## Session preflight
 
-1. Read this file, `CURRENT_STATE.md`, and `NEXT_ACTIONS.md`. Then open only the checkpoint and the audit, decision, or experiment files the next action names.
+1. Read `COMMS_PROTOCOL.md`, this file, `CURRENT_STATE.md`, and `NEXT_ACTIONS.md`. Then open only the checkpoint and the audit, decision, or experiment files the next action names. Status to humans/reviewers uses the compact packets defined in `COMMS_PROTOCOL.md` (Cursor: `.cursor/rules/scrabble-comms.mdc`).
 2. Run `git status`, `git branch`, and `git log -5`. Do not reset, clean, or discard. If the notes and the code disagree, trust the code and a test you run.
 3. Read `BUG_LEDGER.md` and `ENGINEERING_LESSONS.md` for anything the task touches. Turn each open item into a check you can fail, not a paragraph you agree with.
 4. State the claim and the observation that would refute it before changing search behavior, weights, or a benchmark.

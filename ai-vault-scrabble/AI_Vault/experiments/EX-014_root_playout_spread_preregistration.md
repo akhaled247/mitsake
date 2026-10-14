@@ -358,3 +358,7 @@ Until those hold, `match_eval` for EX-014 is not authorized.
 ## Experiment ID
 
 `EX-014` / `HY-015`
+
+## Addendum — 2026-10-13 (session 17)
+
+Section 5 passed and the match in section D was run. Results: `EX-014_root_playout_spread_results.md`. Outcome under section G: inconclusive. Paired mean +0.10, 95% interval −0.096 to +0.296, 1 of 40 games changed, wall ratio 1.016. Default stays `legacy`. The paragraphs above that say the mode is unimplemented are the session-16 preregistration, not the session-17 tree.

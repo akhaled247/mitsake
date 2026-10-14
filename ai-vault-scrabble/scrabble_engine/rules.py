@@ -107,6 +107,10 @@ def _score_placements_inner(
     enforce_connection: bool = True,
     score_only: bool,
 ) -> ScoredPlay | int:
+    # Callers (the web UI included) pass "" when the player did not choose an axis.
+    # A single new tile has no axis until the board is consulted.
+    if not direction:
+        direction = None
     played = list(placements)
     if not played:
         raise IllegalMove("no tiles placed")

@@ -178,3 +178,15 @@ def test_single_tile_vertical_hook_without_explicit_direction():
     assert scored.main_word == "PAL"
     assert scored.direction == "V"
     assert scored.score == 5
+
+
+def test_single_tile_vertical_hook_with_blank_direction():
+    # The web payload omits direction, and the server used to pass "" through.
+    # "" must not be scored as a one-letter horizontal word.
+    board = Board()
+    for col, letter in enumerate("CAT", start=7):
+        board.place(7, col, Tile(letter, False))
+    scored = score_placements(board, place([(6, 9, "O", False)]), lex("CAT", "OT"), direction="")
+    assert scored.main_word == "OT"
+    assert scored.direction == "V"
+    assert "OT" in scored.words

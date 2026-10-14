@@ -245,3 +245,140 @@ pub fn placement_score_total(
     }
     Some(total)
 }
+
+#[derive(Clone)]
+pub struct ScoredPlacement {
+    pub score: i32,
+    pub main_word: String,
+    pub row: usize,
+    pub col: usize,
+    pub horizontal: bool,
+    pub placements: Vec<(usize, usize, u8, bool)>,
+}
+
+fn placement_tie_tuple(placed: &[(usize, usize, u8, bool)]) -> Vec<(usize, usize, char, bool)> {
+    placed
+        .iter()
+        .map(|&(row, col, letter_idx, is_blank)| {
+            (
+                row,
+                col,
+                char::from_u32(b'A' as u32 + letter_idx as u32).unwrap_or('?'),
+                is_blank,
+            )
+        })
+        .collect()
+}
+
+pub fn tie_key_gt(a: &ScoredPlacement, b: &ScoredPlacement) -> bool {
+    let dir_a = if a.horizontal { "H" } else { "V" };
+    let dir_b = if b.horizontal { "H" } else { "V" };
+    (
+        a.main_word.as_str(),
+        a.row,
+        a.col,
+        dir_a,
+        placement_tie_tuple(&a.placements),
+    ) > (
+        b.main_word.as_str(),
+        b.row,
+        b.col,
+        dir_b,
+        placement_tie_tuple(&b.placements),
+    )
+}
+
+pub fn beats_incumbent(candidate: &ScoredPlacement, incumbent: &ScoredPlacement) -> bool {
+    if candidate.score != incumbent.score {
+        return candidate.score > incumbent.score;
+    }
+    tie_key_gt(candidate, incumbent)
+}
+
+/// Full scored play metadata for best-play selection (mirrors Python ``score_placements``).
+pub fn placement_scored_play(
+    board: &[u8; CELLS],
+    placed: &[(usize, usize, u8, bool)],
+    axis_h: bool,
+    trie: &Trie,
+) -> Option<ScoredPlacement> {
+    if placed.is_empty() {
+        return None;
+    }
+    let row0 = placed[0].0;
+    let col0 = placed[0].1;
+    for &(r, c, _, _) in placed {
+        if board[r * BOARD_SIZE + c] != 0 {
+            return None;
+        }
+    }
+
+    let (span, main_word) = if axis_h {
+        let row = row0;
+        let mut start = placed.iter().map(|p| p.1).min().unwrap();
+        let mut end = placed.iter().map(|p| p.1).max().unwrap();
+        while start > 0 && board[row * BOARD_SIZE + (start - 1)] != 0 {
+            start -= 1;
+        }
+        while end < BOARD_SIZE - 1 && board[row * BOARD_SIZE + (end + 1)] != 0 {
+            end += 1;
+        }
+        let span: Vec<(usize, usize)> = (start..=end).map(|col| (row, col)).collect();
+        let mut faces = Vec::with_capacity(span.len());
+        for &(r, c) in &span {
+            if occupant_at(board, placed, r, c).is_none() {
+                return None;
+            }
+            let occ = occupant_at(board, placed, r, c).unwrap();
+            faces.push(b'A' + occ.letter_idx);
+        }
+        (span, faces)
+    } else {
+        let col = col0;
+        let mut start = placed.iter().map(|p| p.0).min().unwrap();
+        let mut end = placed.iter().map(|p| p.0).max().unwrap();
+        while start > 0 && board[(start - 1) * BOARD_SIZE + col] != 0 {
+            start -= 1;
+        }
+        while end < BOARD_SIZE - 1 && board[(end + 1) * BOARD_SIZE + col] != 0 {
+            end += 1;
+        }
+        let span: Vec<(usize, usize)> = (start..=end).map(|row| (row, col)).collect();
+        let mut faces = Vec::with_capacity(span.len());
+        for &(r, c) in &span {
+            if occupant_at(board, placed, r, c).is_none() {
+                return None;
+            }
+            let occ = occupant_at(board, placed, r, c).unwrap();
+            faces.push(b'A' + occ.letter_idx);
+        }
+        (span, faces)
+    };
+
+    if main_word.len() < 2 || !trie.contains_word(&main_word) {
+        return None;
+    }
+
+    let mut total = score_word(&span, board, placed, placed);
+    for &(pr, pc, _, _) in placed {
+        let (cross_span, cross_word) = cross_span(pr, pc, axis_h, board, placed);
+        if let Some(cw) = cross_word {
+            if cw.len() < 2 || !trie.contains_word(&cw) {
+                return None;
+            }
+            total += score_word(&cross_span, board, placed, placed);
+        }
+    }
+    if placed.len() == 7 {
+        total += BINGO_BONUS;
+    }
+    let (origin_row, origin_col) = span[0];
+    Some(ScoredPlacement {
+        score: total,
+        main_word: String::from_utf8(main_word).unwrap_or_default(),
+        row: origin_row,
+        col: origin_col,
+        horizontal: axis_h,
+        placements: placed.to_vec(),
+    })
+}
