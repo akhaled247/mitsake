@@ -18,6 +18,8 @@ Do not retune HY-001 on the existing 30 games. Do not rerun EX-013 or EX-014. Do
 14. **Done (session 24):** EX-021 audit, seed 20261120. Search overrides equity on **59.6%** of rollout decisions. Heuristic move is inside the top 6 on **every** decision. Branch 1.
 15. **Done (session 24):** EX-022 lead floor `T=9.55`. Seed 20261160 treatment mean spread **−0.675**, CI crosses 0, combined wall **1339.8 s**. **No adoption** (D-024). Do not refit `T` on 20261130, 20261150, or 20261160. Win bar (+8 and CI lower > 0) is **not** met. Phase 5 has not started.
 16. **Done (session 25):** EX-023 narrow flip and EX-025 one-trial full flip both missed non-inferiority and 1200 s (D-025). EX-024 not started. Flip stays off. Do not retune scope or trial count on seeds 20261210–20261260.
+17. **Done (session 26):** EX-026 exact native replay of EX-021. No match. No adoption (D-026). HY-026 and HY-027 are mechanism findings only.
+18. **Next:** a **new** id, preregistered before any game, that changes only shared-rack assignment and keeps that draw off `SearchAgent.rng` and off the game bag. Fresh seed, not 20261120. Time a 4-game prefix first. Falsifier: if `× 10` of the combined prefix exceeds **1200 s**, do not run the 40-game sample. EX-026 does not set a spread bar and does not start that id.
 
 ### A. Correctness and rules
 
@@ -51,5 +53,5 @@ Hypotheses, not selected changes. None starts without a preregistration.
 Resume:
 
 ```text
-Read session_checkpoints/2026-10-13-session24-ex022.md. EX-022 did not beat the heuristic (D-024). Default floor stays off. Do not refit T. Phase 5 has not started.
+Read session_checkpoints/2026-10-14-session26-ex026.md. EX-026 did not change the champion (D-026). Do not match HY-026 or HY-027 without a new preregistration and a prefix inside 1200 s.
 ```

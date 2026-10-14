@@ -68,6 +68,20 @@ The timing probe on 2026-10-10 (one greedy-vs-heuristic game, seed 2, 2.42 s, 23
 - Why it is next: EX-013/014 utility tweaks moved ≤3 games; EX-016 showed CRN does not buy spread; session-18 / EX-016 profiles show reply gen dominates wall at 6×4. BestBot’s “five moves” claim is not evidence for this engine.
 - Gates: hidden rack unchanged; `exact_endgame` on; depth and caps fixed in prereg before any match.
 
+## HY-026 — Max-score reply explains equity overrides on identical racks
+
+- Status: **mechanism supported** on the EX-021 sample (EX-026). Not a strength result. Not adopted (D-026).
+- Claim: on identical sampled racks, when champion search still overrides the equity-best move, the chosen move's predicted max-score reply is lower, and that reduction exceeds the score-plus-leave sacrifice, on at least 70% of those remaining overrides.
+- Result: 37/37 remaining shared-rack overrides (1.00). Independent samples: lower reply 65/65; reduction strictly larger than sacrifice 64/65. The other case is a 1e-16 utility tie. Removing the reply term returns equity on 62/65 independent overrides.
+- Default reply stays `max_score`. This does not reopen EX-012, EX-023, or EX-025.
+
+## HY-027 — Shared racks are a separate ranking mechanism
+
+- Status: **mechanism supported** on the EX-021 sample (EX-026). Not a strength result. Not adopted (D-026). `pair_trial_samples` stays false.
+- Claim: scoring every candidate on the equity-best candidate's recorded racks, with no new draw and no use of `SearchAgent.rng`, changes the independent override rate by at least 0.10 or changes the selected notation on at least 20% of rollout decisions.
+- Result: override rate 0.596 to 0.413 (difference 0.183). Notation changed on 60/109 rollout decisions (0.550). 28/65 independent overrides disappeared.
+- A fresh diagnostic seed was not this test. A strength match is a new id and must pass the 1200 s prefix ceiling.
+
 ## HY-004 — Exact endgame threshold
 
 - Status: partially addressed (EX-011 uses threshold 6); broader bag-empty minimax not wired.

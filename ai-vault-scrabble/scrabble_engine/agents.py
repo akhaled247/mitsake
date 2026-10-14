@@ -8,12 +8,23 @@ import time
 from collections import Counter
 from concurrent.futures import TimeoutError as FuturesTimeoutError
 
-from .evaluate import equity, leave_value, remaining_letters, tie_key, tile_leave
+from .decision_trace import (
+    CandidateRecord,
+    DecisionTrace,
+    TrialRecord,
+    canonical_multiset,
+    champion_selected_index,
+    component_delta,
+    ranks_from_means,
+    sample_identifier,
+)
+from .evaluate import equity, exposure_penalty, leave_value, remaining_letters, tie_key, tile_leave
 from . import move_gen_context
 from .rules import IllegalMove
 from .search_sampling import (
     decision_sampling_seed,
     independent_candidate_trial_rack,
+    mix_seed,
     multiset_legal_sample,
     paired_trial_racks,
     sample_opponent_rack,
@@ -28,6 +39,7 @@ from .moves import (
     generate_plays,
     generate_plays_best,
     generate_plays_max_score,
+    notation,
     pass_move,
 )
 from .tiles import EXCHANGE_MIN_BAG, RACK_SIZE, Tile
@@ -130,6 +142,7 @@ class SearchAgent:
         equity_lead_floor: float | None = None,
         equity_reply_flip: bool = False,
         equity_reply_scope: str = "all",
+        decision_trace: bool = False,
     ) -> None:
         if reply_eval not in ("max_score", "max_equity"):
             raise ValueError(reply_eval)
@@ -161,6 +174,8 @@ class SearchAgent:
         self.equity_lead_floor = equity_lead_floor
         self.equity_reply_flip = equity_reply_flip
         self.equity_reply_scope = equity_reply_scope
+        self.decision_trace = decision_trace
+        self.last_decision_trace: DecisionTrace | None = None
         self.last_rollout_lead: float | None = None
         self.decision_index = 0
         self.root_playout_trials = 0
@@ -172,6 +187,7 @@ class SearchAgent:
     def choose(self, view: PublicView) -> Move:
         started = time.perf_counter()
         self.last_rollout_lead = None
+        self.last_decision_trace = None
         move_gen_context.clear_board_gen_context_cache()
         stats = SearchStats(candidates=self.candidates, trials=self.trials)
         if self.exact_endgame and public_view_exact_eligible(view):
@@ -235,12 +251,17 @@ class SearchAgent:
             best = self._evaluate_equity_reply_flip(view, ranked, trial_samples, decision_seed, stats)
         elif self.rollout_depth == 1:
             equity_value: float | None = None
+            trace_candidates: list[CandidateRecord] | None = [] if self.decision_trace else None
             for move in ranked:
                 after = view.board.copy()
                 for placement in move.placements:
                     after.place(placement.row, placement.col, Tile(placement.letter, placement.is_blank))
                 total = 0.0
                 candidate_id = stable_candidate_id(move) if self.isolated_trial_sampling else 0
+                trial_records: list[TrialRecord] | None = [] if trace_candidates is not None else None
+                traced_leave = 0.0
+                if trial_records is not None:
+                    traced_leave = leave_value(remaining_letters(view.rack, move.placements))
                 for trial_index in range(self.trials):
                     stats.simulations += 1
                     if trial_samples is not None:
@@ -258,7 +279,7 @@ class SearchAgent:
                         stats.sample_draws += 1
                     else:
                         sampled = _sample_tiles(view.unseen, view.opponent_rack_size, self.rng)
-                    total += _rollout_trial_value(
+                    value = _rollout_trial_value(
                         view,
                         move,
                         after,
@@ -267,12 +288,30 @@ class SearchAgent:
                         rollout_utility=self.rollout_utility,
                         stats=stats,
                     )
+                    total += value
+                    if trial_records is not None:
+                        trial_records.append(
+                            _trial_record(
+                                view,
+                                move,
+                                sampled,
+                                trial_index,
+                                value,
+                                traced_leave,
+                                reply_eval=self.reply_eval,
+                                rollout_utility=self.rollout_utility,
+                            )
+                        )
                 mean = total / self.trials
                 if move is ranked[0]:
                     equity_value = mean
                 if mean > best_value:
                     best_value = mean
                     best = move
+                if trace_candidates is not None and trial_records is not None:
+                    trace_candidates.append(
+                        _candidate_record(view, move, len(trace_candidates), trial_records, mean)
+                    )
             self.last_rollout_lead = None if equity_value is None else best_value - equity_value
             if not _keep_rollout_override(
                 self.last_rollout_lead,
@@ -280,6 +319,15 @@ class SearchAgent:
                 best is ranked[0],
             ):
                 best = ranked[0]
+            if trace_candidates:
+                selected_index = next(index for index, move in enumerate(ranked) if move is best)
+                self.last_decision_trace = _finish_decision_trace(
+                    view,
+                    trace_candidates,
+                    selected_index,
+                    formula=_utility_formula(self.reply_eval, self.rollout_utility),
+                    trial_count=self.trials,
+                )
         else:
             best = self._evaluate_depth2(
                 view,
@@ -476,6 +524,155 @@ def make_agent(name: str, seed: int = 0, candidates: int = 6, trials: int = 4):
             reply_eval="max_score",
         )
     raise ValueError(f"unknown agent {name}")
+
+
+def _utility_formula(reply_eval: str, rollout_utility: str) -> str:
+    if reply_eval == "max_equity":
+        return "equity(our_move) - equity(reply)"
+    if rollout_utility == "equity_minus_reply_score":
+        return "equity(our_move) - reply_score"
+    if rollout_utility == "root_playout_spread":
+        return "root_playout_spread or score - reply_score + leave"
+    return "score - reply_score + leave"
+
+
+def _trial_record(
+    view: PublicView,
+    move: Move,
+    sampled: list[Tile],
+    trial_index: int,
+    value: float,
+    leave: float,
+    *,
+    reply_eval: str,
+    rollout_utility: str,
+) -> TrialRecord:
+    letters = ["?" if tile.is_blank else tile.letter for tile in sampled]
+    kind = rollout_utility
+    reply: float | None = None
+    if reply_eval == "max_score" and rollout_utility in ("legacy", "root_playout_spread"):
+        if rollout_utility == "root_playout_spread" and _is_root_playout(view, move, sampled):
+            kind = "root_playout_spread"
+        else:
+            kind = "legacy"
+            reply = move.score + leave - value
+    elif reply_eval == "max_equity":
+        kind = "max_equity"
+    return TrialRecord(
+        trial_index=trial_index,
+        sample_id=sample_identifier(letters),
+        sampled_unseen_multiset=canonical_multiset(letters),
+        reply_score=reply,
+        utility=value,
+        utility_kind=kind,
+    )
+
+
+def _candidate_record(
+    view: PublicView,
+    move: Move,
+    candidate_index: int,
+    trials: list[TrialRecord],
+    mean: float,
+) -> CandidateRecord:
+    leave = leave_value(remaining_letters(view.rack, move.placements))
+    replies = [trial.reply_score for trial in trials]
+    mean_reply = None if any(reply is None for reply in replies) else sum(replies) / len(replies)
+    return CandidateRecord(
+        candidate_index=candidate_index,
+        stable_id=stable_candidate_id(move),
+        notation=notation(view.board, move),
+        equity_rank=candidate_index + 1,
+        equity=equity(view.board, view.rack, move),
+        score=move.score,
+        leave=leave,
+        exposure=exposure_penalty(view.board, move.placements),
+        trials=trials,
+        mean_utility=mean,
+        mean_reply=mean_reply,
+        final_rank=0,
+    )
+
+
+def _finish_decision_trace(
+    view: PublicView,
+    records: list[CandidateRecord],
+    selected_index: int,
+    *,
+    formula: str,
+    trial_count: int,
+) -> DecisionTrace:
+    means = [record.mean_utility for record in records]
+    for record, rank in zip(records, ranks_from_means(means), strict=True):
+        record.final_rank = rank
+    rollout_index = champion_selected_index(means)
+    selected = records[selected_index]
+    equity_best = records[0]
+    delta = None if selected_index == 0 else component_delta(selected, equity_best)
+    return DecisionTrace(
+        research_artifact=True,
+        label="EX-026 decision trace",
+        formula=formula,
+        trial_count=trial_count,
+        selected_index=selected_index,
+        selected_notation=selected.notation,
+        equity_best_notation=equity_best.notation,
+        equity_best_selected=selected_index == 0,
+        candidates=records,
+        component_delta=delta,
+        bag_count=view.bag_count,
+        extras={"rollout_index": rollout_index},
+    )
+
+
+def diagnostic_shared_trial_racks(
+    unseen: dict,
+    size: int,
+    trials: int,
+    diagnostic_seed: int,
+) -> list[list[Tile]]:
+    """Shared racks for a diagnostic rescore.
+
+    The generator is a fresh ``random.Random`` per trial. It does not read or
+    advance a ``SearchAgent`` RNG or a game bag.
+    """
+    racks: list[list[Tile]] = []
+    for trial_index in range(trials):
+        rng = random.Random(mix_seed(diagnostic_seed, trial_index, 0xE026))
+        racks.append(_sample_tiles(unseen, size, rng))
+    return racks
+
+
+def evaluate_candidates_on_racks(
+    view: PublicView,
+    moves: list[Move],
+    racks: list[list[Tile]],
+    *,
+    reply_eval: str = "max_score",
+    rollout_utility: str = "legacy",
+) -> list[float]:
+    """Mean champion utility of each move on one shared rack list. No RNG draws."""
+    if not racks:
+        raise ValueError("racks")
+    stats = SearchStats(candidates=len(moves), trials=len(racks))
+    means: list[float] = []
+    for move in moves:
+        after = view.board.copy()
+        for placement in move.placements:
+            after.place(placement.row, placement.col, Tile(placement.letter, placement.is_blank))
+        total = 0.0
+        for sampled in racks:
+            total += _rollout_trial_value(
+                view,
+                move,
+                after,
+                sampled,
+                reply_eval=reply_eval,
+                rollout_utility=rollout_utility,
+                stats=stats,
+            )
+        means.append(total / len(racks))
+    return means
 
 
 def _is_root_playout(view: PublicView, move: Move, sampled: list[Tile]) -> bool:

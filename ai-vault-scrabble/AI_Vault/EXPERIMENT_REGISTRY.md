@@ -27,6 +27,7 @@
 | EX-022 | Equity lead floor `T=9.55` | 40 vs heuristic, seed 20261160, native | **No adoption.** Mean spread −0.675, CI −31.28 to +29.93. Combined wall 1339.8 s (D-024) | `EX-022_equity_lead_floor_results.md` |
 | EX-023 | Equity reply flip | Full prefix too slow. Narrow 40 games, seed 20261221 | **No adoption.** Mean −23.6, CI lower −48.4, wall 1525 s (D-025) | `EX-023_equity_reply_flip_results.md` |
 | EX-025 | Full equity reply, 1 trial | 40 games, seed 20261260 | **No adoption.** Mean −36.3, CI lower −63.2, wall 1438 s (D-025). EX-024 not started | `EX-025_one_trial_equity_reply_results.md` |
+| EX-026 | Decision-component replay of EX-021 | 4 games, seed 20261120, native, no match | **Exact replay.** Override 65/109. Reply term explains 37/37 shared-rack overrides. Shared racks also change rankings (rate 0.596 to 0.413). No adoption (D-026) | `EX-026_decision_component_replay_results.md` |
 
 Controlled variables in EX-001 and EX-002: same lexicon, same endgame mode, same engine, starting seat alternates, each game has its own seed. The agents differ only in how they rank plays. When no play exists they share the exchange fallback, except `random`, which never reaches that fallback while a play exists.
 

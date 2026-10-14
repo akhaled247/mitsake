@@ -203,3 +203,10 @@
 ## 2026-10-14 (session 25 — EX-023 / EX-025)
 
 - `equity_reply_flip` opt-in. Full 4-trial prefix ×10 = 1687 s, no match. Narrow match mean −23.6, wall 1525 s. One-trial full flip mean −36.3, wall 1438 s. Both miss. D-025. EX-024 not started. No commit.
+
+## 2026-10-13 (session 26 — EX-026)
+
+- Exact native replay of EX-021: 117/117 rows, 65/109 overrides. No match. D-026. Defaults unchanged.
+- Reply term: 37/37 shared-rack overrides (HY-026). Shared racks: override rate 0.596 to 0.413 (HY-027).
+- Champion registry HEAD corrected from stale `5365d37` to live `7991c7a`. No history rewrite. No commit.
+- Python replay also exact. Same 109 decision records. Wall 845 s vs native 312 s. Pytest 188 passed, 2 skipped, both backends.
