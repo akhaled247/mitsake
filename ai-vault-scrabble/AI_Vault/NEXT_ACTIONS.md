@@ -19,7 +19,10 @@ Do not retune HY-001 on the existing 30 games. Do not rerun EX-013 or EX-014. Do
 15. **Done (session 24):** EX-022 lead floor `T=9.55`. Seed 20261160 treatment mean spread **−0.675**, CI crosses 0, combined wall **1339.8 s**. **No adoption** (D-024). Do not refit `T` on 20261130, 20261150, or 20261160. Win bar (+8 and CI lower > 0) is **not** met. Phase 5 has not started.
 16. **Done (session 25):** EX-023 narrow flip and EX-025 one-trial full flip both missed non-inferiority and 1200 s (D-025). EX-024 not started. Flip stays off. Do not retune scope or trial count on seeds 20261210–20261260.
 17. **Done (session 26):** EX-026 exact native replay of EX-021. No match. No adoption (D-026). HY-026 and HY-027 are mechanism findings only.
-18. **Next:** a **new** id, preregistered before any game, that changes only shared-rack assignment and keeps that draw off `SearchAgent.rng` and off the game bag. Fresh seed, not 20261120. Time a 4-game prefix first. Falsifier: if `× 10` of the combined prefix exceeds **1200 s**, do not run the 40-game sample. EX-026 does not set a spread bar and does not start that id.
+18. **Done (session 27):** EX-027 preregistered (HY-028). Isolation tests passed. Native 4-game prefix seed **20261310**: walls 37.16 s + 48.73 s. Point estimate ×10 = **859 s**. Per-game CV **0.455**, so the preregistered conservative estimate is **1250.1 s > 1200 s**. Disposition **STOPPED_AT_RUNTIME_GATE** / **NO_ADOPT** (D-027). Prefix spreads are not a strength result. Do not drop the CV rule and run seed 20261310 anyway. Do not cut trials under this id.
+19. **Done (session 28):** EX-028 preregistered (HY-029) before the replay. No `SearchAgent.choose`. Spearman **0.0084**, cluster interval **−0.171 to 0.256**. **INCONCLUSIVE** (D-028). Wall 22.42 s. No adoption.
+20. **Done (session 29):** EX-029 and EX-030 preregistered, then one native replay. Rank order changed on **96/109** (D-029). Two-trial notation changes **56/109**, override gap **0.266** (D-030). Wall 250.81 s. No adoption. Do not promote trials=2 or candidates=3 from that signal.
+21. **Next:** a new id whose locked endpoint is the mean one-ply realized margin of the chosen move versus the equity move, against `HeuristicAgent`, on a fresh position sample. Success: game-cluster 95% interval lies above 0, at least 30 positions, wall ≤ 1200 s, champion unchanged. Failure: that interval lies below 0. Do not use seeds 20261120 or 20261310. Do not set the sign from EX-028's secondary coefficient. Do not start a shared-rack or two-trial strength match from EX-030. Challenge penalty still needs a human.
 
 ### A. Correctness and rules
 
@@ -53,5 +56,5 @@ Hypotheses, not selected changes. None starts without a preregistration.
 Resume:
 
 ```text
-Read session_checkpoints/2026-10-14-session26-ex026.md. EX-026 did not change the champion (D-026). Do not match HY-026 or HY-027 without a new preregistration and a prefix inside 1200 s.
+Read session_checkpoints/2026-10-14-session29-ex029-ex030.md. EX-028 inconclusive. EX-029 rank shift. EX-030 two-trial signal. No adoption. Do not run the EX-027 40-pair match.
 ```

@@ -82,6 +82,34 @@ The timing probe on 2026-10-10 (one greedy-vs-heuristic game, seed 2, 2.42 s, 23
 - Result: override rate 0.596 to 0.413 (difference 0.183). Notation changed on 60/109 rollout decisions (0.550). 28/65 independent overrides disappeared.
 - A fresh diagnostic seed was not this test. A strength match is a new id and must pass the 1200 s prefix ceiling.
 
+## HY-028 — Isolated shared racks improve match spread
+
+- Status: **STOPPED_AT_RUNTIME_GATE** / **NO_ADOPT**. Strength claim untested. EX-027 did not run a 40-pair match (D-027). `pair_trial_samples` and `isolated_trial_sampling` stay false.
+- Claim: with decision-local sampling on both arms, one opponent rack per trial index shared across root candidates raises paired mean spread versus `HeuristicAgent` by ≥ 8 over 40 games relative to independent per-candidate samples, and the 95% CI lower bound is above 0.
+- Result: no 40-pair estimate. Native prefix walls 37.16 s and 48.73 s. Unadjusted ×10 estimate 859 s. Conservative estimate 1250.1 s, above the 1200 s stop. Prefix game spreads are excluded.
+- Do not rerun seed 20261310 as the strength sample. A cheaper budget is a new id.
+
+## HY-029 — Predicted reply reductions track the heuristic's true-rack reply
+
+- Status: **INCONCLUSIVE** (EX-028, D-028). Not a strength result. Not adopted.
+- Claim: on the 37 EX-021 search-to-move independent overrides, Spearman correlation between EX-026 predicted reply reduction and the heuristic's true-rack reply gap is positive, and a four-game cluster bootstrap 95% interval lies above 0.
+- Result: coefficient **0.0084**, cluster interval **−0.171 to 0.256**, 37/37 rows included, wall 22.42 s. Undefined bootstrap fraction 0. Support rule missed. Failure rule (coefficient ≤ 0) also missed.
+- Secondary, not a gate: predicted utility vs one-ply margin gap, coefficient **−0.057**, interval **−0.222 to 0.231**.
+- Default reply stays `max_score`. This does not reopen EX-012, EX-023, EX-025, or EX-027.
+
+## HY-030 — Shared racks change the full candidate order
+
+- Status: **RANK_SHIFT** on the EX-021 sample (EX-029, D-029). Not a strength result. Not adopted.
+- Claim: independent trial means and shared-rack means produce different six-candidate orders on at least 20% of the 109 rollout decisions.
+- Result: order changed on **96/109** (0.881). Mean Spearman **0.432**. Winner-notation checksum 60 matched EX-026. Wall 250.81 s, one replay with EX-030.
+
+## HY-031 — Two recorded trials still separate shared and independent winners
+
+- Status: **SIGNAL** (EX-030, D-030). Not a strength result. Not adopted. Champion stays 6 candidates and 4 trials.
+- Claim: using only trials 0 and 1, shared vs independent winner notation differs on at least 20% of rollout decisions, or the override rates differ by at least 0.10.
+- Result: notation changes **56/109** (0.514). Override gap **0.266**. Secondary three-candidate cut also cleared both bars (48/109, gap 0.211) and was not the decision.
+- This does not reopen EX-027 or authorize a two-trial match.
+
 ## HY-004 — Exact endgame threshold
 
 - Status: partially addressed (EX-011 uses threshold 6); broader bag-empty minimax not wired.

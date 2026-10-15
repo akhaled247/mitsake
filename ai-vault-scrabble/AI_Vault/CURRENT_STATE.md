@@ -1,6 +1,6 @@
 # Current state
 
-Updated: 2026-10-13 — session 26. EX-026 replayed EX-021 exactly (native, 65/109 overrides) and did **not** adopt a policy (D-026). Defaults unchanged: depth 1, legacy, max_score, floor off, flip off, `decision_trace` off. Session 25 stands: equity-reply flip is opt-in and not adopted.
+Updated: 2026-10-14 — session 29. Three mechanism checks are on disk. EX-028 **INCONCLUSIVE** (D-028): reply-reduction Spearman 0.0084, cluster interval −0.171 to 0.256. EX-029 **RANK_SHIFT** (D-029): candidate order changed on 96/109 decisions. EX-030 **SIGNAL** (D-030): two-trial shared vs independent notation changed on 56/109. None is a strength result. EX-027 remains **STOPPED_AT_RUNTIME_GATE** / **NO_ADOPT**. Defaults unchanged: depth 1, legacy, max_score, floor off, flip off, `decision_trace` off, `pair_trial_samples` false, `isolated_trial_sampling` false, candidates 6, trials 4.
 
 Success level: **2, correct foundation**. Level 3 not met (SearchAgent still below HeuristicAgent on ENABLE).
 
@@ -15,7 +15,7 @@ Success level: **2, correct foundation**. Level 3 not met (SearchAgent still bel
 
 ## Tests
 
-Session 26 full `python -m pytest -q --tb=line` exited 0 (190 collected, 188 passed, 2 skipped). `SCRABBLE_NATIVE=1` exited 0 (188 passed, 2 skipped, 85.95 s). Adds opt-in decision traces (`tests/test_decision_trace.py`). Session 23 was 171 collected. Adds `generate_plays_best` parity (`tests/test_best_play.py`). Session 21 added opt-in depth-2 (`tests/test_depth2_rollout.py`). B-003's detector (`test_exact_solver_selects_the_better_pass`) is still in the suite. An independent minimax matches `solve_exact` on the hook, the pass witness, and the loose-cutoff endgame (`tests/test_endgame_oracle.py`).
+Session 28: `python -m pytest --tb=line --override-ini addopts= -q` exited 0 (203 passed, 2 skipped, 94.23 s). `SCRABBLE_NATIVE=1` exited 0 (203 passed, 2 skipped, 89.29 s). Adds the EX-028 rank statistics (`tests/test_ex028_reply_calibration.py`). Opt-in decision traces remain in `tests/test_decision_trace.py`. Session 23 was 171 collected. Adds `generate_plays_best` parity (`tests/test_best_play.py`). Session 21 added opt-in depth-2 (`tests/test_depth2_rollout.py`). B-003's detector (`test_exact_solver_selects_the_better_pass`) is still in the suite. An independent minimax matches `solve_exact` on the hook, the pass witness, and the loose-cutoff endgame (`tests/test_endgame_oracle.py`).
 
 Blank plays are compared to a window enumerator and to hand scores (`tests/test_blank_movegen.py`). Native max-score matches that Python summary on those fixtures. The native trie follows the `Lexicon` object (B-002).
 

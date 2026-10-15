@@ -28,6 +28,10 @@
 | EX-023 | Equity reply flip | Full prefix too slow. Narrow 40 games, seed 20261221 | **No adoption.** Mean −23.6, CI lower −48.4, wall 1525 s (D-025) | `EX-023_equity_reply_flip_results.md` |
 | EX-025 | Full equity reply, 1 trial | 40 games, seed 20261260 | **No adoption.** Mean −36.3, CI lower −63.2, wall 1438 s (D-025). EX-024 not started | `EX-025_one_trial_equity_reply_results.md` |
 | EX-026 | Decision-component replay of EX-021 | 4 games, seed 20261120, native, no match | **Exact replay.** Override 65/109. Reply term explains 37/37 shared-rack overrides. Shared racks also change rankings (rate 0.596 to 0.413). No adoption (D-026) | `EX-026_decision_component_replay_results.md` |
+| EX-027 | Isolated shared racks vs independent samples | Prefix only, 4+4, seed 20261310, native, 6×4 | **STOPPED_AT_RUNTIME_GATE** / **NO_ADOPT**. 37.16 + 48.73 s. ×10 = 859 s. CV 0.455, conservative **1250.1 s > 1200 s**. No 40-game match. No strength estimate (D-027) | `EX-027_isolated_shared_rack_results.md` |
+| EX-028 | HY-029 reply-penalty calibration on EX-021 positions | 37 search-to-move overrides, no SearchAgent, no match | **INCONCLUSIVE.** Spearman 0.0084, cluster CI −0.171 to 0.256. Wall 22.42 s. No adoption (D-028) | `EX-028_reply_calibration_results.md` |
+| EX-029 | HY-030 full rank order, independent vs shared racks | EX-021 replay, 109 rollout decisions, native | **RANK_SHIFT.** Order changed 96/109 (0.881). Mean Spearman 0.432. Winner checksum 60. No adoption (D-029) | `EX-029_rank_shift_results.md` |
+| EX-030 | HY-031 two-trial budget on the same racks | Same replay. Primary trials 0–1, six candidates | **SIGNAL.** Notation changes 56/109 (0.514). Override gap 0.266. No adoption (D-030) | `EX-030_reduced_budget_results.md` |
 
 Controlled variables in EX-001 and EX-002: same lexicon, same endgame mode, same engine, starting seat alternates, each game has its own seed. The agents differ only in how they rank plays. When no play exists they share the exchange fallback, except `random`, which never reaches that fallback while a play exists.
 

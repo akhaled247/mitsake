@@ -210,3 +210,20 @@
 - Reply term: 37/37 shared-rack overrides (HY-026). Shared racks: override rate 0.596 to 0.413 (HY-027).
 - Champion registry HEAD corrected from stale `5365d37` to live `7991c7a`. No history rewrite. No commit.
 - Python replay also exact. Same 109 decision records. Wall 845 s vs native 312 s. Pytest 188 passed, 2 skipped, both backends.
+
+## 2026-10-14 (session 27 — EX-027)
+
+- Isolated shared-rack vs independent samples preregistered before games (HY-028). Existing flags. No default change.
+- Native prefix seed 20261310: 37.16 s + 48.73 s. ×10 = 859 s. CV 0.455. Conservative 1250 s > 1200 s. No 40-game match (D-027).
+- Pytest: Python exit 0 (197 collected, 2 skips). Native 195 passed, 2 skipped, 80.66 s. No commit.
+
+## 2026-10-14 (session 28 — EX-028)
+
+- EX-027 recorded as STOPPED_AT_RUNTIME_GATE / NO_ADOPT. Conservative prefix 1250.1 s. No strength estimate. Preregistration not edited.
+- EX-028 preregistered before replay. Predicted vs heuristic reply Spearman 0.0084, cluster CI −0.171 to 0.256. INCONCLUSIVE (D-028). Wall 22.42 s. No SearchAgent. No match. No commit.
+- Pytest both backends: 203 passed, 2 skipped, exit 0. Python 94.23 s. Native 89.29 s.
+
+## 2026-10-14 (session 29 — EX-029 / EX-030)
+
+- EX-028 left as the reply-calibration result. Not rerun.
+- EX-029 and EX-030 preregistered, then one native replay of EX-021. Wall 250.81 s. Rank order changed 96/109. Two-trial notation changes 56/109, override gap 0.266. No adoption (D-029, D-030). No match. No commit.
