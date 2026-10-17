@@ -250,6 +250,7 @@ pub fn placement_score_total(
 pub struct ScoredPlacement {
     pub score: i32,
     pub main_word: String,
+    pub words: Vec<String>,
     pub row: usize,
     pub col: usize,
     pub horizontal: bool,
@@ -359,13 +360,16 @@ pub fn placement_scored_play(
         return None;
     }
 
+    let main_word_str = String::from_utf8(main_word).unwrap_or_default();
     let mut total = score_word(&span, board, placed, placed);
+    let mut words = vec![main_word_str.clone()];
     for &(pr, pc, _, _) in placed {
         let (cross_span, cross_word) = cross_span(pr, pc, axis_h, board, placed);
         if let Some(cw) = cross_word {
             if cw.len() < 2 || !trie.contains_word(&cw) {
                 return None;
             }
+            words.push(String::from_utf8(cw).unwrap_or_default());
             total += score_word(&cross_span, board, placed, placed);
         }
     }
@@ -375,10 +379,55 @@ pub fn placement_scored_play(
     let (origin_row, origin_col) = span[0];
     Some(ScoredPlacement {
         score: total,
-        main_word: String::from_utf8(main_word).unwrap_or_default(),
+        main_word: main_word_str,
+        words,
         row: origin_row,
         col: origin_col,
         horizontal: axis_h,
         placements: placed.to_vec(),
     })
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::board::CELLS;
+    use crate::trie::Trie;
+
+    const TRIE_AT_HELLO: [u8; 69] = [
+        0x0a, 0x00, 0x00, 0x00, 0x00, 0x03, 0x00, 0x01, 0x00, 0x00, 0x00, 0x07, 0x03, 0x00, 0x00,
+        0x00, 0x13, 0x08, 0x00, 0x00, 0x00, 0x00, 0x01, 0x13, 0x02, 0x00, 0x00, 0x00, 0x01, 0x00,
+        0x00, 0x01, 0x04, 0x04, 0x00, 0x00, 0x00, 0x00, 0x01, 0x0b, 0x05, 0x00, 0x00, 0x00, 0x00,
+        0x01, 0x0b, 0x06, 0x00, 0x00, 0x00, 0x00, 0x01, 0x0e, 0x07, 0x00, 0x00, 0x00, 0x01, 0x00,
+        0x00, 0x01, 0x00, 0x09, 0x00, 0x00, 0x00, 0x01, 0x00,
+    ];
+
+    fn test_trie() -> Trie {
+        Trie::from_bytes(&TRIE_AT_HELLO).expect("fixture trie")
+    }
+
+    #[test]
+    fn opening_at_scores_four() {
+        let board = [0u8; CELLS];
+        let placed = vec![(7, 7, 0, false), (7, 8, 19, false)];
+        let trie = test_trie();
+        let scored = placement_scored_play(&board, &placed, true, &trie).expect("legal AT");
+        assert_eq!(scored.score, 4);
+        assert_eq!(scored.main_word, "AT");
+    }
+
+    #[test]
+    fn hello_premiums_score_twenty_four() {
+        let board = [0u8; CELLS];
+        let placed = vec![
+            (7, 3, 7, false),
+            (7, 4, 4, false),
+            (7, 5, 11, false),
+            (7, 6, 11, false),
+            (7, 7, 14, false),
+        ];
+        let trie = test_trie();
+        let scored = placement_scored_play(&board, &placed, true, &trie).expect("HELLO");
+        assert_eq!(scored.score, 24);
+    }
 }

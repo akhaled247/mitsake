@@ -1,0 +1,355 @@
+{
+  "experiment": "EX-033",
+  "summary": {
+    "primary_positions": 233,
+    "primary_games": 10,
+    "invalid": 0,
+    "exact_diagnostic_positions": 19,
+    "overall": {
+      "positions": 233,
+      "games": 10,
+      "mean": -0.944206008583691,
+      "median": 0.0,
+      "percentiles": {
+        "p10": -9.0,
+        "p25": -2.0,
+        "p50": 0.0,
+        "p75": 0.0,
+        "p90": 4.800000000000011
+      },
+      "ci95": [
+        -1.6726457399103138,
+        -0.3264217402442154
+      ],
+      "undefined_fraction": 0.0,
+      "override_count": 133,
+      "override_rate": 0.5708154506437768,
+      "label": "HARM",
+      "sensitivity": {
+        "sensitive": false,
+        "full_mean": -0.944206008583691,
+        "loo_min": -1.1256038647342994,
+        "loo_max": -0.6509433962264151
+      },
+      "mean_search_wall": 1.0413929270420528
+    },
+    "stages": {
+      "opening": {
+        "positions": 17,
+        "games": 10,
+        "mean": -2.764705882352941,
+        "median": 0.0,
+        "percentiles": {
+          "p10": -12.0,
+          "p25": -3.0,
+          "p50": 0.0,
+          "p75": 0.0,
+          "p90": 2.8000000000000007
+        },
+        "ci95": [
+          -7.0,
+          0.5300653594771206
+        ],
+        "undefined_fraction": 0.0,
+        "override_count": 14,
+        "override_rate": 0.8235294117647058,
+        "label": "UNDERPOWERED",
+        "sensitivity": {
+          "sensitive": false,
+          "full_mean": -2.764705882352941,
+          "loo_min": -3.6666666666666665,
+          "loo_max": -1.1333333333333333
+        },
+        "mean_search_wall": 0.7133307120050577
+      },
+      "early": {
+        "positions": 71,
+        "games": 10,
+        "mean": -0.4788732394366197,
+        "median": 0.0,
+        "percentiles": {
+          "p10": -10.0,
+          "p25": -5.5,
+          "p50": 0.0,
+          "p75": 0.0,
+          "p90": 7.0
+        },
+        "ci95": [
+          -2.9144124423963134,
+          1.7143339768339765
+        ],
+        "undefined_fraction": 0.0,
+        "override_count": 42,
+        "override_rate": 0.5915492957746479,
+        "label": "INCONCLUSIVE",
+        "sensitivity": {
+          "sensitive": true,
+          "full_mean": -0.4788732394366197,
+          "loo_min": -1.265625,
+          "loo_max": 0.2153846153846154
+        },
+        "mean_search_wall": 0.9515161676279885
+      },
+      "middle": {
+        "positions": 62,
+        "games": 10,
+        "mean": -0.27419354838709675,
+        "median": 0.0,
+        "percentiles": {
+          "p10": -5.799999999999999,
+          "p25": -2.0,
+          "p50": 0.0,
+          "p75": 0.0,
+          "p90": 3.8999999999999986
+        },
+        "ci95": [
+          -1.5,
+          0.6487022737022735
+        ],
+        "undefined_fraction": 0.0,
+        "override_count": 33,
+        "override_rate": 0.532258064516129,
+        "label": "INCONCLUSIVE",
+        "sensitivity": {
+          "sensitive": true,
+          "full_mean": -0.27419354838709675,
+          "loo_min": -0.48148148148148145,
+          "loo_max": 0.10526315789473684
+        },
+        "mean_search_wall": 1.1043279774246677
+      },
+      "late": {
+        "positions": 56,
+        "games": 10,
+        "mean": -2.8035714285714284,
+        "median": 0.0,
+        "percentiles": {
+          "p10": -9.5,
+          "p25": -4.0,
+          "p50": 0.0,
+          "p75": 0.0,
+          "p90": 5.0
+        },
+        "ci95": [
+          -5.172648902821316,
+          -0.666228070175441
+        ],
+        "undefined_fraction": 0.0,
+        "override_count": 41,
+        "override_rate": 0.7321428571428571,
+        "label": "HARM",
+        "sensitivity": {
+          "sensitive": false,
+          "full_mean": -2.8035714285714284,
+          "loo_min": -3.26,
+          "loo_max": -1.88
+        },
+        "mean_search_wall": 1.574717967754363
+      },
+      "bag_empty": {
+        "positions": 27,
+        "games": 10,
+        "mean": 1.2962962962962963,
+        "median": 0.0,
+        "percentiles": {
+          "p10": 0.0,
+          "p25": 0.0,
+          "p50": 0.0,
+          "p75": 0.0,
+          "p90": 1.6000000000000085
+        },
+        "ci95": [
+          0.0,
+          2.806451612903226
+        ],
+        "undefined_fraction": 0.0,
+        "override_count": 3,
+        "override_rate": 0.1111111111111111,
+        "label": "INCONCLUSIVE",
+        "sensitivity": {
+          "sensitive": false,
+          "full_mean": 1.2962962962962963,
+          "loo_min": 0.7391304347826086,
+          "loo_max": 1.5217391304347827
+        },
+        "mean_search_wall": 0.2336200444648663
+      }
+    },
+    "differences": [
+      {
+        "left": "late",
+        "right": "early",
+        "adequate": true,
+        "mean": -2.324698189134809,
+        "ci95": [
+          -6.330830308529945,
+          1.2945724965906866
+        ],
+        "undefined_fraction": 0.0,
+        "label": "INCONCLUSIVE"
+      },
+      {
+        "left": "middle",
+        "right": "early",
+        "adequate": true,
+        "mean": 0.20467969104952294,
+        "ci95": [
+          -2.6832844574780057,
+          3.1561759441368915
+        ],
+        "undefined_fraction": 0.0,
+        "label": "INCONCLUSIVE"
+      },
+      {
+        "left": "bag_empty",
+        "right": "early",
+        "adequate": true,
+        "mean": 1.775169535732916,
+        "ci95": [
+          -0.9077750965250965,
+          4.386317204301072
+        ],
+        "undefined_fraction": 0.0,
+        "label": "INCONCLUSIVE"
+      },
+      {
+        "left": "opening",
+        "right": "early",
+        "adequate": false,
+        "mean": null,
+        "ci95": null,
+        "label": "UNDERPOWERED"
+      }
+    ],
+    "pattern": "SINGLE_STAGE_SIGNAL",
+    "result": "SINGLE_STAGE_SIGNAL",
+    "practical_bar_met": false,
+    "champion_change_authorized": false,
+    "exploratory": {
+      "note": "exploratory; not used by classify",
+      "equity_gap_below_2": {
+        "positions": 132,
+        "games": 10,
+        "mean": 0.4015151515151515
+      },
+      "equity_gap_at_least_2": {
+        "positions": 101,
+        "games": 10,
+        "mean": -2.702970297029703
+      },
+      "score_behind": {
+        "positions": 143,
+        "games": 10,
+        "mean": -0.5524475524475524
+      },
+      "score_level_or_ahead": {
+        "positions": 90,
+        "games": 10,
+        "mean": -1.5666666666666667
+      },
+      "bingo_available": {
+        "positions": 27,
+        "games": 10,
+        "mean": -4.37037037037037
+      },
+      "bingo_unavailable": {
+        "positions": 206,
+        "games": 10,
+        "mean": -0.49514563106796117
+      },
+      "no_empty_tw": {
+        "positions": 0,
+        "games": 0,
+        "mean": null
+      },
+      "some_empty_tw": {
+        "positions": 233,
+        "games": 10,
+        "mean": -0.944206008583691
+      }
+    },
+    "bootstrap_seed": 20261630,
+    "exact_diagnostic": {
+      "positions": 19,
+      "games": 9,
+      "mean": 2.1052631578947367,
+      "median": 0.0,
+      "percentiles": {
+        "p10": -0.7999999999999998,
+        "p25": 0.0,
+        "p50": 0.0,
+        "p75": 0.0,
+        "p90": 11.999999999999993
+      },
+      "ci95": [
+        0.11096491228070177,
+        4.095634920634918
+      ],
+      "undefined_fraction": 0.0,
+      "override_count": 0,
+      "override_rate": 0.0,
+      "label": "UNDERPOWERED",
+      "sensitivity": {
+        "sensitive": false,
+        "full_mean": 2.1052631578947367,
+        "loo_min": 1.25,
+        "loo_max": 2.75
+      },
+      "mean_search_wall": 4.496465821113241
+    }
+  },
+  "pre_main_forecast": {
+    "main_games": 10,
+    "min_games": 8,
+    "min_positions": 20,
+    "stages": {
+      "opening": {
+        "pilot_positions": 3,
+        "pilot_games": 2,
+        "expected_positions": 15.0,
+        "expected_games": 10,
+        "attainable": false,
+        "shortfall": "UNDERPOWERED"
+      },
+      "early": {
+        "pilot_positions": 15,
+        "pilot_games": 2,
+        "expected_positions": 75.0,
+        "expected_games": 10,
+        "attainable": true,
+        "shortfall": null
+      },
+      "middle": {
+        "pilot_positions": 13,
+        "pilot_games": 2,
+        "expected_positions": 65.0,
+        "expected_games": 10,
+        "attainable": true,
+        "shortfall": null
+      },
+      "late": {
+        "pilot_positions": 13,
+        "pilot_games": 2,
+        "expected_positions": 65.0,
+        "expected_games": 10,
+        "attainable": true,
+        "shortfall": null
+      },
+      "bag_empty": {
+        "pilot_positions": 3,
+        "pilot_games": 2,
+        "expected_positions": 15.0,
+        "expected_games": 10,
+        "attainable": false,
+        "shortfall": "UNDERPOWERED"
+      }
+    },
+    "note": "Count forecast only. A miss is unlabeled, not evidence against search."
+  },
+  "wall_seconds": 477.45903840009123,
+  "pilot_wall_seconds": 65.7518870998174,
+  "git": {
+    "rev": "4ee5c1e54821204ae6d306fb7bbf45caa061940d",
+    "dirty": true
+  }
+}

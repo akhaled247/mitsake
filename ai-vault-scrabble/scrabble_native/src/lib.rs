@@ -1,10 +1,19 @@
 mod board;
+mod evaluate;
+mod game;
+mod heuristic;
 mod movegen;
+mod parity;
+mod py_rng;
+mod rules;
 mod score;
+mod search;
 mod trie;
 
 use board::CELLS;
-use movegen::{generate_plays_best, generate_plays_max_score};
+use game::{apply_exchange, apply_pass, apply_play, snapshot_from_python, snapshot_to_dict, IllegalMove};
+use movegen::{generate_plays_all, generate_plays_best, generate_plays_max_score};
+use score::{placement_scored_play, ScoredPlacement};
 use pyo3::exceptions::PyValueError;
 use pyo3::prelude::*;
 use pyo3::types::PyBytes;
@@ -12,6 +21,87 @@ use std::sync::Mutex;
 use trie::Trie;
 
 static TRIE: Mutex<Option<Trie>> = Mutex::new(None);
+
+fn with_trie<F, R>(f: F) -> PyResult<R>
+where
+    F: FnOnce(&Trie) -> R,
+{
+    let trie_guard = TRIE
+        .lock()
+        .map_err(|_| PyValueError::new_err("trie lock poisoned"))?;
+    let trie = trie_guard
+        .as_ref()
+        .ok_or_else(|| PyValueError::new_err("call init_trie first"))?;
+    Ok(f(trie))
+}
+
+fn parse_board(board: &[u8]) -> PyResult<[u8; CELLS]> {
+    if board.len() != CELLS {
+        return Err(PyValueError::new_err(format!(
+            "board must be {} bytes, got {}",
+            CELLS,
+            board.len()
+        )));
+    }
+    let mut board_arr = [0u8; CELLS];
+    board_arr.copy_from_slice(board);
+    Ok(board_arr)
+}
+
+fn parse_rack(rack_counts: &[i32]) -> PyResult<[i32; 27]> {
+    if rack_counts.len() != 27 {
+        return Err(PyValueError::new_err("rack_counts must have length 27"));
+    }
+    let mut rack = [0i32; 27];
+    for (i, &c) in rack_counts.iter().enumerate() {
+        rack[i] = c;
+    }
+    Ok(rack)
+}
+
+fn parse_cross_masks(cross_masks: &[u32]) -> PyResult<()> {
+    if cross_masks.len() != CELLS * 2 {
+        return Err(PyValueError::new_err(format!(
+            "cross_masks must have length {}",
+            CELLS * 2
+        )));
+    }
+    Ok(())
+}
+
+fn scored_to_tuple(
+    play: &ScoredPlacement,
+) -> (i32, String, usize, usize, String, Vec<(usize, usize, u8, bool)>, Vec<String>) {
+    let direction = if play.horizontal {
+        "H".to_string()
+    } else {
+        "V".to_string()
+    };
+    (
+        play.score,
+        play.main_word.clone(),
+        play.row,
+        play.col,
+        direction,
+        play.placements.clone(),
+        play.words.clone(),
+    )
+}
+
+#[pyfunction]
+fn trie_contains(word: &str) -> PyResult<bool> {
+    let trie_guard = TRIE
+        .lock()
+        .map_err(|_| PyValueError::new_err("trie lock poisoned"))?;
+    let trie = trie_guard
+        .as_ref()
+        .ok_or_else(|| PyValueError::new_err("call init_trie before trie_contains"))?;
+    let upper = word.to_ascii_uppercase();
+    if upper.is_empty() || !upper.chars().all(|c| c.is_ascii_uppercase()) {
+        return Ok(false);
+    }
+    Ok(trie.contains_word(upper.as_bytes()))
+}
 
 #[pyfunction]
 fn init_trie(trie_bytes: &Bound<'_, PyBytes>) -> PyResult<()> {
@@ -112,10 +202,210 @@ fn best_play(
     }))
 }
 
+#[pyfunction]
+fn score_placements(
+    board: &[u8],
+    placements: Vec<(usize, usize, u8, bool)>,
+    horizontal: bool,
+) -> PyResult<Option<(i32, String, Vec<String>, usize, usize, String)>> {
+    if board.len() != CELLS {
+        return Err(PyValueError::new_err(format!(
+            "board must be {} bytes, got {}",
+            CELLS,
+            board.len()
+        )));
+    }
+    let trie_guard = TRIE
+        .lock()
+        .map_err(|_| PyValueError::new_err("trie lock poisoned"))?;
+    let trie = trie_guard
+        .as_ref()
+        .ok_or_else(|| PyValueError::new_err("call init_trie before score_placements"))?;
+    let mut board_arr = [0u8; CELLS];
+    board_arr.copy_from_slice(board);
+    let scored = placement_scored_play(&board_arr, &placements, horizontal, trie);
+    Ok(scored.map(|s| {
+        let direction = if s.horizontal {
+            "H".to_string()
+        } else {
+            "V".to_string()
+        };
+        (s.score, s.main_word, s.words, s.row, s.col, direction)
+    }))
+}
+
+#[pyfunction]
+#[pyo3(signature = (
+    endgame_mode,
+    turn,
+    scores,
+    consecutive_zeros,
+    over,
+    rack0,
+    rack1,
+    bag,
+    board,
+    rng_state,
+    move_kind,
+    end_reason = None,
+    placements = vec![],
+    horizontal = true,
+    exchange = vec![],
+))]
+fn game_apply(
+    py: Python<'_>,
+    endgame_mode: String,
+    turn: usize,
+    scores: (i32, i32),
+    consecutive_zeros: u32,
+    over: bool,
+    rack0: Vec<String>,
+    rack1: Vec<String>,
+    bag: Vec<String>,
+    board: &[u8],
+    rng_state: Bound<'_, PyAny>,
+    move_kind: String,
+    end_reason: Option<String>,
+    placements: Vec<(usize, usize, u8, bool)>,
+    horizontal: bool,
+    exchange: Vec<String>,
+) -> PyResult<Py<PyAny>> {
+    let trie_guard = TRIE
+        .lock()
+        .map_err(|_| PyValueError::new_err("trie lock poisoned"))?;
+    let trie = trie_guard
+        .as_ref()
+        .ok_or_else(|| PyValueError::new_err("call init_trie before game_apply"))?;
+    let mut snap = snapshot_from_python(
+        py,
+        endgame_mode,
+        turn,
+        [scores.0, scores.1],
+        consecutive_zeros,
+        over,
+        end_reason,
+        rack0,
+        rack1,
+        bag,
+        board,
+        rng_state,
+    )
+    .map_err(|e| e.into_pyerr())?;
+    let result = match move_kind.as_str() {
+        "pass" => apply_pass(&mut snap),
+        "exchange" => apply_exchange(py, &mut snap, exchange),
+        "play" => apply_play(&mut snap, placements, horizontal, trie),
+        other => Err(IllegalMove(format!("unknown move kind {other}"))),
+    };
+    result.map_err(|e| e.into_pyerr())?;
+    snapshot_to_dict(py, &snap)
+}
+
+#[pyfunction]
+fn play_equity(
+    board: &[u8],
+    rack_counts: Vec<i32>,
+    placements: Vec<(usize, usize, u8, bool)>,
+    horizontal: bool,
+) -> PyResult<Option<f64>> {
+    let board_arr = parse_board(board)?;
+    let rack = parse_rack(&rack_counts)?;
+    let trie_guard = TRIE
+        .lock()
+        .map_err(|_| PyValueError::new_err("trie lock poisoned"))?;
+    let trie = trie_guard
+        .as_ref()
+        .ok_or_else(|| PyValueError::new_err("call init_trie first"))?;
+    let scored = placement_scored_play(&board_arr, &placements, horizontal, trie);
+    Ok(scored.map(|s| evaluate::equity(&board_arr, &rack, &s)))
+}
+
+#[pyfunction]
+fn list_plays(
+    board: &[u8],
+    rack_counts: Vec<i32>,
+    cross_masks: Vec<u32>,
+) -> PyResult<Vec<(i32, String, usize, usize, String, Vec<(usize, usize, u8, bool)>, Vec<String>)>> {
+    parse_cross_masks(&cross_masks)?;
+    let board_arr = parse_board(board)?;
+    let rack = parse_rack(&rack_counts)?;
+    with_trie(|trie| {
+        let all = generate_plays_all(&board_arr, &rack, &cross_masks, trie);
+        all.plays.iter().map(scored_to_tuple).collect()
+    })
+}
+
+#[pyfunction]
+fn heuristic_choose(
+    board: &[u8],
+    rack_counts: Vec<i32>,
+    cross_masks: Vec<u32>,
+) -> PyResult<
+    Option<(i32, String, usize, usize, String, Vec<(usize, usize, u8, bool)>, Vec<String>)>,
+> {
+    parse_cross_masks(&cross_masks)?;
+    let board_arr = parse_board(board)?;
+    let rack = parse_rack(&rack_counts)?;
+    with_trie(|trie| {
+        heuristic::heuristic_choose(&board_arr, &rack, &cross_masks, trie)
+            .map(|p| scored_to_tuple(&p))
+    })
+}
+
+#[pyfunction]
+fn search_choose(
+    py: Python<'_>,
+    board: &[u8],
+    rack_counts: Vec<i32>,
+    cross_masks: Vec<u32>,
+    unseen: Vec<(String, u32)>,
+    opponent_rack_size: usize,
+    seed: u64,
+    candidates: usize,
+    trials: usize,
+    reject_score_sacrifice: bool,
+    rng_state: Bound<'_, PyAny>,
+) -> PyResult<(
+    Option<(i32, String, usize, usize, String, Vec<(usize, usize, u8, bool)>, Vec<String>)>,
+    Py<PyAny>,
+)> {
+    parse_cross_masks(&cross_masks)?;
+    let board_arr = parse_board(board)?;
+    let rack = parse_rack(&rack_counts)?;
+    let trie_guard = TRIE
+        .lock()
+        .map_err(|_| PyValueError::new_err("trie lock poisoned"))?;
+    let trie = trie_guard
+        .as_ref()
+        .ok_or_else(|| PyValueError::new_err("call init_trie first"))?;
+    let (play, new_rng) = search::search_choose_legacy(
+        py,
+        &board_arr,
+        &rack,
+        &cross_masks,
+        &unseen,
+        opponent_rack_size,
+        seed,
+        candidates,
+        trials,
+        reject_score_sacrifice,
+        rng_state.into(),
+        trie,
+    )?;
+    Ok((play.map(|p| scored_to_tuple(&p)), new_rng))
+}
+
 #[pymodule]
 fn scrabble_native(m: &Bound<'_, PyModule>) -> PyResult<()> {
+    m.add_function(wrap_pyfunction!(trie_contains, m)?)?;
     m.add_function(wrap_pyfunction!(init_trie, m)?)?;
     m.add_function(wrap_pyfunction!(max_play_score, m)?)?;
     m.add_function(wrap_pyfunction!(best_play, m)?)?;
+    m.add_function(wrap_pyfunction!(score_placements, m)?)?;
+    m.add_function(wrap_pyfunction!(game_apply, m)?)?;
+    m.add_function(wrap_pyfunction!(play_equity, m)?)?;
+    m.add_function(wrap_pyfunction!(list_plays, m)?)?;
+    m.add_function(wrap_pyfunction!(heuristic_choose, m)?)?;
+    m.add_function(wrap_pyfunction!(search_choose, m)?)?;
     Ok(())
 }

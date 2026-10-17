@@ -117,6 +117,15 @@ Required when source, tests, results, or decisions changed:
 
 External reviewers use `DONE` only; request `evidence=path#section` for more detail, not a full vault resummary.
 
+### Loop exit report (owner)
+
+Constraint-gated loops (e.g. `tasks/prompt-s2-constraint-gated-loop.md`) must end the **chat handoff** with a human block in addition to `DONE`:
+
+- **Plain language summary** — what was tried, what ran, outcome, what is not claimed.
+- **What you should do next** — 3–5 numbered actions.
+
+Template and canonical example: `tasks/loop-exit-report-template.md`. Checkpoints may link to that file; the owner should see the two sections in the agent’s final reply.
+
 ## Validation examples (parseable)
 
 ### 1 — Successful test run

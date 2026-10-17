@@ -110,6 +110,41 @@ The timing probe on 2026-10-10 (one greedy-vs-heuristic game, seed 2, 2.42 s, 23
 - Result: notation changes **56/109** (0.514). Override gap **0.266**. Secondary three-candidate cut also cleared both bars (48/109, gap 0.211) and was not the decision.
 - This does not reopen EX-027 or authorize a two-trial match.
 
+## HY-032 — One-ply value of champion search depends on bag stage
+
+- Status: **STOPPED_AT_RUNTIME_GATE** (EX-031, D-031). Not measured on the main sample. Not a strength result. Not adopted.
+- Result: native pilot 134.297 s. The 16-game projection was 1611.56 s, above 1200 s. No stage label was assigned.
+- Claim: on fresh ENABLE positions, the game-cluster 95% interval for the mean one-ply margin (Policy S minus Policy H, positive favors search) lies above 0 in at least one adequately sampled bag stage, and a preregistered stage-difference interval excludes 0.
+- The margin is the spread change after the move and one `HeuristicAgent` reply on the true opponent rack. It is not the legacy search utility.
+- Failure and inconclusive rules, seeds, and the 1.0 practical bar are in `experiments/EX-031_stage_margin_preregistration.md`. No champion change.
+
+## HY-033 — The same one-ply margin on a cheaper trajectory
+
+- Status: **STOPPED_AT_RUNTIME_GATE** (EX-032, D-032). Not a strength result. Not adopted.
+- Claim: identical to HY-032, on heuristic-versus-heuristic positions, with one search evaluation per position.
+- Result: measured pilot wall **106.588 s**. The 16-game projection was **1279.06 s**, above 1200 s. No stage label. Seeds 20261510 and 20261511 are not a margin sample.
+
+## HY-034 — The same margin on a 10-game main sample
+
+- Status: **SINGLE_STAGE_SIGNAL** (EX-033, D-033). Not a strength result. Not adopted.
+- Claim: identical to HY-033, on 10 main games.
+- Result: overall mean **−0.944**, CI **−1.673 to −0.326** (HARM), 233 positions, 10 games. Late mean **−2.804**, CI **−5.173 to −0.666** (HARM). Early, middle, and approximate bag-empty intervals include 0. Opening has 17 positions and stays **UNDERPOWERED**. Stage-difference intervals include 0. Pilot plus main wall **543.21 s**.
+- This does not show that the effect changes by stage. It shows harm on the pooled positions and in the late bin.
+
+## HY-035 — Approximate-search overrides are not a few costly mistakes
+
+- Status: **SPREAD** on the EX-033 store (EX-034, D-034). Not a strength result. Not adopted.
+- Claim: the negative one-ply margin is carried by a small set of overrides, or by a late-game search policy.
+- Result: disagreement mean **−1.654**, CI **−3.086 to −0.571**, 133 overrides, 10 games. The worst 10% of negative overrides hold **0.358** of the negative mass. The worst game holds **0.172**. Late-game selective search is not supported by EX-033.
+- 68 overrides are worse on stored score, leave, and exposure together. 91% of harmful overrides have a lower immediate score. An exploratory filter that refuses those score sacrifices has mean **+0.592** on these same games. That number is not a confirmation.
+
+## HY-036 — A frozen score filter improves the held-out one-ply margin
+
+- Status: **INCONCLUSIVE** (EX-035, D-035). Not adopted. Not a win rate.
+- Claim: refusing a search override when its immediate score is lower than the heuristic move raises the one-ply margin on seeds 20261640–20261649, with a game-cluster interval above 0.
+- Result: filtered mean **−0.112**, CI **−0.444 to 0.118**, 232 positions, 10 games. The sign flips if one game is dropped. Unfiltered mean on the same rows **−0.922**, CI **−2.176 to 0.610**.
+- Do not add another cutoff. The open question is the reply term, not a new rule.
+
 ## HY-004 — Exact endgame threshold
 
 - Status: partially addressed (EX-011 uses threshold 6); broader bag-empty minimax not wired.

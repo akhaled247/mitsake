@@ -1,0 +1,73 @@
+# Benchmark seed registry
+
+Strength panels use `match_eval` convention: game *i* uses `seed = base_seed + i` for `i` in `0 … games-1`.
+
+## Rules
+
+- Do **not** claim champion promotion or SC-1 success on **forbidden** seeds below.
+- New `EX-###` preregistrations must name a **held-out** `base_seed` from this file or register a new block here first.
+- Document `base_seed`, `games`, lexicon, and git `HEAD` in every match JSON / results md.
+
+## Primary held-out panel (P0 baseline)
+
+| Field | Value |
+| --- | --- |
+| `base_seed` | `20261601` |
+| `games` | `40` |
+| Game seeds | `20261601` … `20261640` |
+| Lexicon | ENABLE (default) |
+| Agents | `search` vs `heuristic` (champion defaults) |
+
+## Forbidden / overfit seeds
+
+Do not use these for **new** adoption or held-out strength claims (vault history).
+
+| Seed or range | Reason |
+| --- | --- |
+| `20261010` | HY-001, EX-011–EX-016, EX-019 control; do not rerun for HY-016 |
+| `20261050` | EX-020 timing probe |
+| `20261120` | EX-021 / EX-026 audit |
+| `20261160` | EX-022 lead floor; do not refit `T` on related seeds |
+| `20261130`, `20261150` | EX-022 family — do not refit |
+| `20261210` – `20261260` | EX-023 / EX-025 flip experiments |
+| `20261310` | EX-027 runtime gate |
+| `20261431` – `20261448` | EX-031; do not reuse |
+
+Add new blocks below as panels are registered (e.g. `20261641` for the next 40-game panel).
+
+## Reserved next block
+
+| `base_seed` | `games` | Notes |
+| --- | --- | --- |
+| `20261641` | `40` | Reserved for EX-036+ treatment panels after P0 baseline |
+
+## EX-042 OSS panel (Macondo / SC-2)
+
+| Field | Value |
+| --- | --- |
+| `base_seed` | `20261681` |
+| `games` | `20` |
+| Game seeds | `20261681` … `20261700` |
+| Prefix kill | First 10 games (`20261681`–`20261690`): stop if mean spread ≤ 0 vs external |
+| Lexicon | ENABLE (`enable1`) |
+| Prereg | `AI_Vault/experiments/EX-042_oss_macondo_preregistration.md` |
+
+## EX-043 CGP protocol smoke + prefix
+
+| Field | Value |
+| --- | --- |
+| Smoke `base_seed` | `20261701` (`20261701`–`20261703`) |
+| Prefix `base_seed` | `20261711` (`20261711`–`20261720`) |
+| Prereg | `EX-043_macondo_cgp_protocol_preregistration.md` |
+
+## EX-044 simulation budget (heuristic panel / SC-INT)
+
+| Field | Value |
+| --- | --- |
+| `base_seed` | `20261721` |
+| Runtime probe | 4 games (`20261721`–`20261724`) |
+| Prefix | 10 games (`20261721`–`20261730`) |
+| Main | 40 games (`20261721`–`20261760`) |
+| Lexicon | ENABLE |
+| Agents | `search` vs `heuristic`; control 6×4 vs treatment 8×6 + `pair_trial_samples` |
+| Prereg | `AI_Vault/experiments/EX-044_simulation_budget_preregistration.md` |

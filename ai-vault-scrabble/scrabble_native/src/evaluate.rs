@@ -1,0 +1,242 @@
+//! Heuristic equity (mirrors scrabble_engine.evaluate).
+
+use crate::board::{BOARD_SIZE, CELLS};
+use crate::score::ScoredPlacement;
+
+const OPEN_TW_PENALTY: f64 = 3.0;
+
+static TILE_LEAVE: [f64; 27] = [
+    0.8, -0.5, 0.2, 0.5, 1.0, -0.6, -0.2, -0.8, 0.7, -2.0, -0.5, 0.6, 0.2, 0.6, 0.5, -0.3, -3.0,
+    0.9, 0.9, 2.5, 0.8, 0.3, -1.0, -0.8, -1.2, -0.4, -2.5,
+];
+const BLANK_LEAVE: f64 = 18.0;
+
+fn is_triple_word(row: usize, col: usize) -> bool {
+    const ROWS: [&str; 15] = [
+        "T..2...T...2..T",
+        ".D...3...3...D.",
+        "..D...2.2...D..",
+        "2..D...2...D..2",
+        "....D.....D....",
+        ".3...3...3...3.",
+        "..2...2.2...2..",
+        "T..2...D...2..T",
+        "..2...2.2...2..",
+        ".3...3...3...3.",
+        "....D.....D....",
+        "2..D...2...D..2",
+        "..D...2.2...D..",
+        ".D...3...3...D.",
+        "T..2...T...2..T",
+    ];
+    ROWS[row].as_bytes()[col] == b'T'
+}
+
+pub fn leave_value(letters: &[u8], blanks: &[bool]) -> f64 {
+    if letters.is_empty() {
+        return 0.0;
+    }
+    let mut value = 0.0;
+    let mut counts = [0u32; 27];
+    for (i, &letter_idx) in letters.iter().enumerate() {
+        let idx = if blanks[i] { 26usize } else { letter_idx as usize };
+        counts[idx] += 1;
+        value += if blanks[i] { BLANK_LEAVE } else { TILE_LEAVE[letter_idx as usize] };
+    }
+    for idx in 0..27 {
+        let count = counts[idx];
+        if count <= 1 {
+            continue;
+        }
+        let letter = if idx == 26 {
+            '?'
+        } else {
+            (b'A' + idx as u8) as char
+        };
+        if letter != 'S' && letter != 'E' && letter != 'A' && letter != 'I' && letter != 'O' && letter != '?' {
+            value -= 1.5 * (count - 1) as f64;
+        }
+        if (letter == 'S' || letter == 'E') && count > 2 {
+            value -= 1.0 * (count - 2) as f64;
+        }
+    }
+    let vowels = b"AEIOU";
+    let mut vowel_n = 0u32;
+    let mut consonant_n = 0u32;
+    for (i, &letter_idx) in letters.iter().enumerate() {
+        if blanks[i] {
+            continue;
+        }
+        if vowels.contains(&(b'A' + letter_idx)) {
+            vowel_n += 1;
+        } else {
+            consonant_n += 1;
+        }
+    }
+    if vowel_n == 0 && consonant_n >= 2 {
+        value -= 2.5;
+    }
+    if consonant_n == 0 && vowel_n >= 2 {
+        value -= 2.0;
+    }
+    let q = counts[(b'Q' - b'A') as usize];
+    let u = counts[(b'U' - b'A') as usize];
+    if q > 0 && u == 0 {
+        value -= 5.0;
+    }
+    if q > 0 && u > 0 {
+        value += 1.5;
+    }
+    value
+}
+
+pub fn exposure_penalty(
+    board: &[u8; CELLS],
+    placements: &[(usize, usize, u8, bool)],
+) -> f64 {
+    let new_squares: std::collections::HashSet<(usize, usize)> =
+        placements.iter().map(|&(r, c, _, _)| (r, c)).collect();
+    let mut opened = 0u32;
+    for &(row, col, _, _) in placements {
+        for (dr, dc) in [(0i32, 1), (0, -1), (1, 0), (-1, 0)] {
+            let nr = row as i32 + dr;
+            let nc = col as i32 + dc;
+            if nr < 0 || nc < 0 || nr >= BOARD_SIZE as i32 || nc >= BOARD_SIZE as i32 {
+                continue;
+            }
+            let ur = nr as usize;
+            let uc = nc as usize;
+            if new_squares.contains(&(ur, uc)) {
+                continue;
+            }
+            if board[ur * BOARD_SIZE + uc] == 0 && is_triple_word(ur, uc) {
+                opened += 1;
+            }
+        }
+    }
+    OPEN_TW_PENALTY * opened as f64
+}
+
+pub fn remaining_letters(
+    rack_counts: &[i32; 27],
+    placements: &[(usize, usize, u8, bool)],
+) -> (Vec<u8>, Vec<bool>) {
+    let mut pool: Vec<(u8, bool)> = Vec::new();
+    for idx in 0..26usize {
+        for _ in 0..rack_counts[idx] {
+            pool.push((idx as u8, false));
+        }
+    }
+    for _ in 0..rack_counts[26] {
+        pool.push((0, true));
+    }
+    for &(_, _, letter_idx, is_blank) in placements {
+        let mut found: Option<usize> = None;
+        for (i, &(l, b)) in pool.iter().enumerate() {
+            if is_blank && b {
+                found = Some(i);
+                break;
+            }
+            if !is_blank && !b && l == letter_idx {
+                found = Some(i);
+                break;
+            }
+        }
+        if let Some(i) = found {
+            pool.remove(i);
+        }
+    }
+    let letters = pool.iter().map(|(l, _)| *l).collect();
+    let blanks = pool.iter().map(|(_, b)| *b).collect();
+    (letters, blanks)
+}
+
+pub fn equity(
+    board: &[u8; CELLS],
+    rack_counts: &[i32; 27],
+    play: &ScoredPlacement,
+) -> f64 {
+    let (letters, blanks) = remaining_letters(rack_counts, &play.placements);
+    let leave = leave_value(&letters, &blanks);
+    play.score as f64 + leave - exposure_penalty(board, &play.placements)
+}
+
+pub fn compare_equity(a: f64, b: f64, play_a: &ScoredPlacement, play_b: &ScoredPlacement) -> bool {
+    if a != b {
+        return a > b;
+    }
+    if play_a.score != play_b.score {
+        return play_a.score > play_b.score;
+    }
+    crate::score::tie_key_gt(play_a, play_b)
+}
+
+fn placement_tie_tuple(play: &ScoredPlacement) -> (String, usize, usize, String, Vec<(usize, usize, char, bool)>) {
+    let dir = if play.horizontal { "H" } else { "V" }.to_string();
+    let placements = play
+        .placements
+        .iter()
+        .map(|&(row, col, letter_idx, is_blank)| {
+            (
+                row,
+                col,
+                char::from_u32(b'A' as u32 + letter_idx as u32).unwrap_or('?'),
+                is_blank,
+            )
+        })
+        .collect();
+    (play.main_word.clone(), play.row, play.col, dir, placements)
+}
+
+/// Sort key matching Python ``(equity, score, tie_key(move))`` for ``max(..., reverse=True)``.
+pub fn play_sort_key(
+    board: &[u8; CELLS],
+    rack_counts: &[i32; 27],
+    play: &ScoredPlacement,
+) -> (f64, i32, (String, usize, usize, String, Vec<(usize, usize, char, bool)>)) {
+    (
+        equity(board, rack_counts, play),
+        play.score,
+        placement_tie_tuple(play),
+    )
+}
+
+pub fn cmp_play_rank(
+    board: &[u8; CELLS],
+    rack_counts: &[i32; 27],
+    a: &ScoredPlacement,
+    b: &ScoredPlacement,
+) -> std::cmp::Ordering {
+    let ea = equity(board, rack_counts, a);
+    let eb = equity(board, rack_counts, b);
+    match eb.partial_cmp(&ea).unwrap_or(std::cmp::Ordering::Equal) {
+        std::cmp::Ordering::Equal => {}
+        ord => return ord,
+    }
+    match b.score.cmp(&a.score) {
+        std::cmp::Ordering::Equal => {}
+        ord => return ord,
+    }
+    if crate::score::tie_key_gt(a, b) {
+        std::cmp::Ordering::Greater
+    } else if crate::score::tie_key_gt(b, a) {
+        std::cmp::Ordering::Less
+    } else {
+        std::cmp::Ordering::Equal
+    }
+}
+
+pub fn best_by_equity(
+    board: &[u8; CELLS],
+    rack_counts: &[i32; 27],
+    plays: &[ScoredPlacement],
+) -> Option<ScoredPlacement> {
+    // Match Python ``max(..., key=...)``: among ties, keep the first maximal element.
+    let mut best = plays.first()?;
+    for candidate in plays.iter().skip(1) {
+        if cmp_play_rank(board, rack_counts, candidate, best) == std::cmp::Ordering::Greater {
+            best = candidate;
+        }
+    }
+    Some(best.clone())
+}

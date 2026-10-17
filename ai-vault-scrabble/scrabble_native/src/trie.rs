@@ -71,6 +71,50 @@ impl Trie {
         None
     }
 
+    pub fn cross_letter_mask(&self, prefix: &[u8], suffix: &[u8]) -> u32 {
+        const ALL: u32 = (1u32 << 26) - 1;
+        if prefix.is_empty() && suffix.is_empty() {
+            return ALL;
+        }
+        let mut node = 0u32;
+        for &ch in prefix {
+            if ch < b'A' || ch > b'Z' {
+                return 0;
+            }
+            node = match self.child(node, ch - b'A') {
+                Some(n) => n,
+                None => return 0,
+            };
+        }
+        let length = prefix.len() + suffix.len();
+        let mut mask = 0u32;
+        for letter_idx in 0..26u8 {
+            let child = match self.child(node, letter_idx) {
+                Some(n) => n,
+                None => continue,
+            };
+            let mut cursor = child;
+            let mut ok = true;
+            for &ch in suffix {
+                if ch < b'A' || ch > b'Z' {
+                    ok = false;
+                    break;
+                }
+                cursor = match self.child(cursor, ch - b'A') {
+                    Some(n) => n,
+                    None => {
+                        ok = false;
+                        break;
+                    }
+                };
+            }
+            if ok && self.is_terminal(cursor) && length + 1 >= 2 {
+                mask |= 1u32 << letter_idx;
+            }
+        }
+        mask
+    }
+
     pub fn contains_word(&self, word: &[u8]) -> bool {
         let mut node = 0u32;
         for &ch in word {

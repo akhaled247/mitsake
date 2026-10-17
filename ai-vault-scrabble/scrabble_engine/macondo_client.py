@@ -1,0 +1,119 @@
+"""Subprocess client for Macondo HASTY move (gen rank 1) on a CGP snapshot."""
+
+from __future__ import annotations
+
+import os
+import re
+import subprocess
+import tempfile
+from pathlib import Path
+
+from .macondo_move import macondo_paren_word_to_dots
+
+_GEN_LINE = re.compile(r"^\s*(\d+):\s+(\S+)\s+(\S+)")
+_GEN_TABLE = re.compile(r"GEN_TABLE_START\s*(.*?)\s*GEN_TABLE_END", re.DOTALL)
+_PLAYED_RE = re.compile(r"played\s+(\S+)\s+(\S+)\s+for", re.IGNORECASE)
+_COMMIT_REF = re.compile(r"^#\d+$")
+
+
+def parse_gen_candidates(gen_text: str, *, limit: int = 10) -> list[str]:
+    plays: list[str] = []
+    for line in gen_text.splitlines():
+        match = _GEN_LINE.match(line)
+        if not match:
+            continue
+        coord, word_token = match.group(2), match.group(3)
+        upper_coord = coord.upper()
+        if upper_coord.startswith("(") and "EXCH" in upper_coord.upper():
+            plays.append(_normalize_exchange_token(coord, word_token))
+        elif upper_coord.startswith("EXCH"):
+            plays.append(f"{coord} {word_token}".strip())
+        elif word_token.upper() in {"PASS", "PAS"} or upper_coord in {"PASS", "PAS"}:
+            plays.append("PASS")
+        else:
+            word = macondo_paren_word_to_dots(word_token)
+            plays.append(f"{coord} {word}")
+        if len(plays) >= limit:
+            break
+    if not plays:
+        raise RuntimeError(f"no plays in macondo gen output: {gen_text[:200]!r}")
+    return plays
+
+
+def _normalize_exchange_token(coord: str, word_token: str) -> str:
+    letters = "".join(ch for ch in f"{coord} {word_token}" if ch.isalpha())
+    # Strip EXCH prefix letters from coord if present
+    for prefix in ("exchange", "exch"):
+        if letters.upper().startswith(prefix.upper()):
+            letters = letters[len(prefix) :]
+            break
+    return f"EXCH {letters}"
+
+
+def macondo_hasty_play(
+    cgp: str,
+    *,
+    macondo_exe: Path,
+    macondo_cwd: Path,
+    lua_script: Path,
+    timeout: float = 180.0,
+) -> list[str]:
+    with tempfile.NamedTemporaryFile("w", delete=False, suffix=".cgp", encoding="utf-8") as handle:
+        handle.write(cgp)
+        cgp_path = handle.name
+    env = os.environ.copy()
+    env["CGP_FILE"] = cgp_path
+    try:
+        result = subprocess.run(
+            [str(macondo_exe), f"script {lua_script.as_posix()}"],
+            cwd=macondo_cwd,
+            env=env,
+            capture_output=True,
+            text=True,
+            timeout=timeout,
+        )
+    finally:
+        Path(cgp_path).unlink(missing_ok=True)
+    if result.returncode != 0:
+        raise RuntimeError(result.stderr[-2000:] or result.stdout[-2000:])
+    combined = result.stdout + result.stderr
+    table_match = _GEN_TABLE.search(combined)
+    if table_match:
+        try:
+            return parse_gen_candidates(table_match.group(1), limit=10)
+        except RuntimeError:
+            pass
+    for line in combined.splitlines():
+        if line.strip().startswith("COMMIT:"):
+            payload = line.split("COMMIT:", 1)[1].strip()
+            if payload and not _COMMIT_REF.match(payload):
+                return _commit_payload_to_plays(payload)
+        if "PLAY:" in line:
+            payload = line.split("PLAY:", 1)[1].strip()
+            parts = payload.split(maxsplit=1)
+            if len(parts) == 2:
+                coord, word = parts[0], macondo_paren_word_to_dots(parts[1])
+                return [f"{coord} {word}"]
+    match = _PLAYED_RE.search(combined)
+    if match:
+        coord, word = match.group(1), macondo_paren_word_to_dots(match.group(2))
+        return [f"{coord} {word}"]
+    try:
+        return parse_gen_candidates(combined, limit=10)
+    except RuntimeError:
+        pass
+    raise RuntimeError(f"macondo script missing move: {combined[-1500:]}")
+
+
+def _commit_payload_to_plays(payload: str) -> list[str]:
+    text = payload.strip()
+    upper = text.upper()
+    if upper in {"PASS", "PAS"} or upper.startswith("PASS "):
+        return ["PASS"]
+    if upper.startswith("EXCH") or upper.startswith("(EXCH"):
+        return [text]
+    parts = text.split(maxsplit=1)
+    if len(parts) == 2:
+        coord, word = parts[0], macondo_paren_word_to_dots(parts[1])
+        return [f"{coord} {word}"]
+    return [text]

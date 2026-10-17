@@ -24,7 +24,7 @@ from scrabble_engine.game import Game
 from scrabble_engine.lexicon import Lexicon
 from scrabble_engine.moves import generate_plays, generate_plays_max_score, notation
 from scrabble_engine.tiles import Tile
-from scrabble_engine.web_state import public_state
+from scrabble_engine.public_json import public_state
 
 WORDS = Lexicon(["AT", "TA", "ATE", "EAT", "TEA", "ETA", "CAT", "HAT", "ACT", "AA", "HI", "THE", "HER"])
 

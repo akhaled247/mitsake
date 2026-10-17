@@ -1,0 +1,297 @@
+"""EX-042 OSS benchmark harness: seeds, match_eval-shaped JSON, external score merge.
+
+Does not import Quackle/Macondo source. Optional ``--macondo-exe`` runs an external
+binary when installed; otherwise emit a seed manifest and merge ``--external-scores``.
+See docs/plan/bench-external-protocol.md.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import subprocess
+import sys
+import time
+from pathlib import Path
+from typing import Any
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from scrabble_engine.benchmark import empty_summary, summarize
+from scrabble_engine.benchmark_seeds import panel_game_seeds, validate_panel_seeds
+
+CHAMPION_CANDIDATES = 6
+CHAMPION_TRIALS = 4
+DEFAULT_OPPONENT = "macondo"
+DEFAULT_OPPONENT_COMMIT = "14c080b57608"
+
+
+def _champion_match_eval_cmd(
+    *,
+    games: int,
+    base_seed: int,
+    json_out: Path | None,
+    overwrite: bool,
+    lexicon: str,
+) -> list[str]:
+    cmd = [
+        sys.executable,
+        "-m",
+        "scrabble_engine.match_eval",
+        "--agent-a",
+        "search",
+        "--agent-b",
+        "heuristic",
+        "--games",
+        str(games),
+        "--seed",
+        str(base_seed),
+        "--candidates",
+        str(CHAMPION_CANDIDATES),
+        "--trials",
+        str(CHAMPION_TRIALS),
+        "--search-reply-eval",
+        "max_score",
+        "--search-rollout-utility",
+        "legacy",
+        "--search-rollout-depth",
+        "1",
+    ]
+    if json_out is not None:
+        cmd.extend(["--json-out", str(json_out)])
+    if overwrite:
+        cmd.append("--overwrite")
+    if lexicon:
+        cmd.extend(["--lexicon", lexicon])
+    return cmd
+
+
+def build_seed_manifest(
+    *,
+    experiment_id: str,
+    base_seed: int,
+    games: int,
+    opponent: str,
+    opponent_version: str,
+    lexicon_label: str,
+) -> dict[str, Any]:
+    err = validate_panel_seeds(base_seed, games)
+    if err:
+        raise ValueError(err)
+    seeds = panel_game_seeds(base_seed, games)
+    return {
+        "experiment_id": experiment_id,
+        "opponent": opponent,
+        "opponent_version": opponent_version,
+        "lexicon_label": lexicon_label,
+        "base_seed": base_seed,
+        "games": games,
+        "game_seeds": seeds,
+        "rng_contract": "match_eval: game i uses seed base_seed+i; search RNG offset +10000 on agent seed",
+        "starting_player": "alternate; agent_a starts on even game index",
+    }
+
+
+def merge_external_scores(
+    manifest: dict[str, Any],
+    external_games: list[dict[str, Any]],
+    *,
+    git_revision: str | None,
+    wall_seconds: float,
+) -> dict[str, Any]:
+    """Build match_eval-shaped report: agent_a=search (us), agent_b=external opponent."""
+    by_seed = {int(g["seed"]): g for g in external_games}
+    seeds = manifest["game_seeds"]
+    if set(by_seed) != set(seeds):
+        missing = sorted(set(seeds) - set(by_seed))
+        extra = sorted(set(by_seed) - set(seeds))
+        raise ValueError(f"seed mismatch missing={missing} extra={extra}")
+
+    outcomes: list[float] = []
+    spreads: list[int] = []
+    records: list[dict[str, Any]] = []
+    for index, game_seed in enumerate(seeds):
+        row = by_seed[game_seed]
+        score_a = int(row["score_search"])
+        score_b = int(row["score_opponent"])
+        first_is_a = index % 2 == 0
+        if score_a > score_b:
+            outcomes.append(1.0)
+        elif score_a == score_b:
+            outcomes.append(0.5)
+        else:
+            outcomes.append(0.0)
+        spreads.append(score_a - score_b)
+        records.append(
+            {
+                "index": index,
+                "seed": game_seed,
+                "pairing_key": game_seed,
+                "agent_a_starts": first_is_a,
+                "scores": [score_a, score_b] if first_is_a else [score_b, score_a],
+                "score_a": score_a,
+                "score_b": score_b,
+                "spread_a": score_a - score_b,
+                "outcome_a": outcomes[-1],
+                "end_reason": row.get("end_reason", "external"),
+                "truncated": bool(row.get("truncated", False)),
+                "wall_seconds": float(row.get("wall_seconds", 0.0)),
+                "external_source": row.get("source", "manual"),
+            }
+        )
+
+    summary = summarize(outcomes, spreads) if outcomes else empty_summary()
+    report: dict[str, Any] = dict(summary)
+    report.update(
+        {
+            "agent_a": "search",
+            "agent_b": manifest["opponent"],
+            "seed": manifest["base_seed"],
+            "lexicon": manifest["lexicon_label"],
+            "experiment_id": manifest["experiment_id"],
+            "opponent_version": manifest["opponent_version"],
+            "scheduled_games": manifest["games"],
+            "truncated_games": 0,
+            "git_revision": git_revision,
+            "games_detail": records,
+            "total_wall_seconds": wall_seconds,
+            "bench_external": True,
+            "candidates": CHAMPION_CANDIDATES,
+            "trials": CHAMPION_TRIALS,
+            "search_reply_eval": "max_score",
+            "search_rollout_utility": "legacy",
+            "search_rollout_depth": 1,
+            "search_reject_score_sacrifice_override": True,
+        }
+    )
+    return report
+
+
+def _git_revision() -> str | None:
+    try:
+        result = subprocess.run(
+            ["git", "rev-parse", "HEAD"],
+            capture_output=True,
+            text=True,
+            check=False,
+            cwd=ROOT,
+        )
+        if result.returncode == 0:
+            return result.stdout.strip()
+    except OSError:
+        return None
+    return None
+
+
+def _write_json(path: Path, payload: dict[str, Any], overwrite: bool) -> None:
+    if path.exists() and not overwrite:
+        print(f"refusing to overwrite {path}; pass --overwrite", file=sys.stderr)
+        raise SystemExit(2)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(payload, indent=2), encoding="utf-8")
+
+
+def cmd_manifest(args: argparse.Namespace) -> int:
+    try:
+        manifest = build_seed_manifest(
+            experiment_id=args.experiment_id,
+            base_seed=args.base_seed,
+            games=args.games,
+            opponent=args.opponent,
+            opponent_version=args.opponent_version,
+            lexicon_label=args.lexicon_label,
+        )
+    except ValueError as exc:
+        print(str(exc), file=sys.stderr)
+        return 2
+    if args.json_out:
+        _write_json(Path(args.json_out), manifest, args.overwrite)
+    print(json.dumps(manifest, indent=2))
+    return 0
+
+
+def cmd_merge(args: argparse.Namespace) -> int:
+    manifest_path = Path(args.manifest)
+    scores_path = Path(args.external_scores)
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    external = json.loads(scores_path.read_text(encoding="utf-8"))
+    games = external.get("games") or external.get("games_detail")
+    if not isinstance(games, list):
+        print("external JSON must contain games[]", file=sys.stderr)
+        return 2
+    started = time.perf_counter()
+    report = merge_external_scores(
+        manifest,
+        games,
+        git_revision=_git_revision(),
+        wall_seconds=time.perf_counter() - started,
+    )
+    out = Path(args.json_out) if args.json_out else None
+    if out:
+        _write_json(out, report, args.overwrite)
+    summary = {k: v for k, v in report.items() if k != "games_detail"}
+    print(json.dumps(summary, indent=2))
+    return 0
+
+
+def cmd_smoke_internal(args: argparse.Namespace) -> int:
+    """Champion search vs heuristic on the same seed block (calibration only, not SC-2)."""
+    err = validate_panel_seeds(args.base_seed, args.games)
+    if err:
+        print(err, file=sys.stderr)
+        return 2
+    out = Path(args.json_out) if args.json_out else None
+    cmd = _champion_match_eval_cmd(
+        games=args.games,
+        base_seed=args.base_seed,
+        json_out=out,
+        overwrite=args.overwrite,
+        lexicon=args.lexicon,
+    )
+    started = time.perf_counter()
+    result = subprocess.run(cmd, cwd=ROOT)
+    print(f"wall_seconds={time.perf_counter() - started:.3f}")
+    return int(result.returncode)
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="OSS external benchmark harness (EX-042)")
+    sub = parser.add_subparsers(dest="command", required=True)
+
+    common = argparse.ArgumentParser(add_help=False)
+    common.add_argument("--base-seed", type=int, required=True)
+    common.add_argument("--games", type=int, default=20)
+    common.add_argument("--overwrite", action="store_true")
+
+    p_manifest = sub.add_parser("manifest", parents=[common], help="emit seed manifest JSON")
+    p_manifest.add_argument("--experiment-id", default="EX-042")
+    p_manifest.add_argument("--opponent", default=DEFAULT_OPPONENT)
+    p_manifest.add_argument("--opponent-version", default=DEFAULT_OPPONENT_COMMIT)
+    p_manifest.add_argument("--lexicon-label", default="enable1")
+    p_manifest.add_argument("--json-out", default="")
+    p_manifest.set_defaults(func=cmd_manifest)
+
+    p_merge = sub.add_parser("merge", help="merge external per-game scores into match_eval JSON")
+    p_merge.add_argument("--manifest", required=True)
+    p_merge.add_argument("--external-scores", required=True)
+    p_merge.add_argument("--json-out", required=True)
+    p_merge.add_argument("--overwrite", action="store_true")
+    p_merge.set_defaults(func=cmd_merge)
+
+    p_smoke = sub.add_parser(
+        "smoke-internal",
+        parents=[common],
+        help="run champion panel vs heuristic (not an OSS win claim)",
+    )
+    p_smoke.add_argument("--json-out", default="")
+    p_smoke.add_argument("--lexicon", default="")
+    p_smoke.set_defaults(func=cmd_smoke_internal)
+
+    args = parser.parse_args(argv)
+    return int(args.func(args))
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

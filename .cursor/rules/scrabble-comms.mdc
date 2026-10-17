@@ -27,4 +27,6 @@ Use one-line packets: `TYPE|id|status|key=value;...` (`REQ`, `ACK`, `STAT`, `ASK
 
 Prefer `STAT` during work; end sessions that change code, tests, or decisions with an updated checkpoint and a **`DONE`** packet sufficient for an external reviewer (see protocol).
 
+**Constraint-gated loops:** when a loop exits (DONE or HALTED), append **Plain language summary** and **What you should do next** per `tasks/loop-exit-report-template.md` after packets.
+
 Ask the user (`ASK`) only for genuine blockers; otherwise choose the safest reversible option.

@@ -1,0 +1,5 @@
+local macondo = require("macondo")
+macondo.set("lexicon ENABLE1 english")
+macondo.new()
+local play = macondo.elite_play()
+print("ELITE_PLAY:", play)

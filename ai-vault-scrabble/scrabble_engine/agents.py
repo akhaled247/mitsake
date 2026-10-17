@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import logging
+import os
 import random
 import time
 from collections import Counter
@@ -45,6 +46,10 @@ from .moves import (
 from .tiles import EXCHANGE_MIN_BAG, RACK_SIZE, Tile
 
 logger = logging.getLogger(__name__)
+
+
+def rust_engine_enabled() -> bool:
+    return os.environ.get("SCRABBLE_ENGINE", "python").strip().lower() == "rust"
 
 
 class RandomAgent:
@@ -95,6 +100,13 @@ class HeuristicAgent:
     """Score plus placeholder leave value, minus a penalty for opening a triple-word square."""
 
     def choose(self, view: PublicView) -> Move:
+        if rust_engine_enabled():
+            from .native_bridge import native_heuristic_choose
+
+            move = native_heuristic_choose(view)
+            if move is not None:
+                return move
+            return _fallback_exchange(view)
         plays = generate_plays(view.board, view.rack, view.lexicon)
         if not plays:
             return _fallback_exchange(view)
@@ -143,6 +155,7 @@ class SearchAgent:
         equity_reply_flip: bool = False,
         equity_reply_scope: str = "all",
         decision_trace: bool = False,
+        reject_score_sacrifice_override: bool = True,
     ) -> None:
         if reply_eval not in ("max_score", "max_equity"):
             raise ValueError(reply_eval)
@@ -175,6 +188,7 @@ class SearchAgent:
         self.equity_reply_flip = equity_reply_flip
         self.equity_reply_scope = equity_reply_scope
         self.decision_trace = decision_trace
+        self.reject_score_sacrifice_override = reject_score_sacrifice_override
         self.last_decision_trace: DecisionTrace | None = None
         self.last_rollout_lead: float | None = None
         self.decision_index = 0
@@ -183,6 +197,19 @@ class SearchAgent:
         self.cumulative_depth2_trials_fallback_depth1 = 0
         self.cumulative_depth2_cap_hits = 0
         self.last_stats: SearchStats | None = None
+
+    def _rust_rollout_eligible(self) -> bool:
+        return (
+            rust_engine_enabled()
+            and self.rollout_depth == 1
+            and not self.pair_trial_samples
+            and not self.isolated_trial_sampling
+            and not self.equity_reply_flip
+            and self.reply_eval == "max_score"
+            and self.rollout_utility == "legacy"
+            and not self.decision_trace
+            and self.equity_lead_floor is None
+        )
 
     def choose(self, view: PublicView) -> Move:
         started = time.perf_counter()
@@ -210,6 +237,17 @@ class SearchAgent:
                     return result.move
             except (ValueError, FuturesTimeoutError):
                 stats.exact_seconds = time.perf_counter() - exact_started
+        if self._rust_rollout_eligible():
+            from .native_bridge import native_search_choose
+
+            move = native_search_choose(view, self, stats=stats)
+            stats.wall_seconds = time.perf_counter() - started
+            stats.rollout_elapsed_ms = stats.wall_seconds * 1000.0
+            self.last_stats = stats
+            self.decision_index += 1
+            if move is not None:
+                return move
+            return _fallback_exchange(view)
         root_started = time.perf_counter()
         plays = generate_plays(view.board, view.rack, view.lexicon)
         stats.root_generations += 1
@@ -319,6 +357,7 @@ class SearchAgent:
                 best is ranked[0],
             ):
                 best = ranked[0]
+            best = _apply_score_sacrifice_guard(best, ranked[0], self.reject_score_sacrifice_override)
             if trace_candidates:
                 selected_index = next(index for index, move in enumerate(ranked) if move is best)
                 self.last_decision_trace = _finish_decision_trace(
@@ -337,6 +376,7 @@ class SearchAgent:
                 stats,
                 started,
             )
+            best = _apply_score_sacrifice_guard(best, ranked[0], self.reject_score_sacrifice_override)
         stats.board_gen_context_lookups = move_gen_context.context_lookups
         stats.board_gen_context_hits = move_gen_context.context_hits
         stats.wall_seconds = time.perf_counter() - started
@@ -371,8 +411,8 @@ class SearchAgent:
         self.last_rollout_lead = means[chosen] - means[0]
         best = ranked[chosen]
         if not _keep_rollout_override(self.last_rollout_lead, self.equity_lead_floor, best is ranked[0]):
-            return ranked[0]
-        return best
+            best = ranked[0]
+        return _apply_score_sacrifice_guard(best, ranked[0], self.reject_score_sacrifice_override)
 
     def _mean_reply_value(self, view, move, drawn, stats, *, equity_reply: bool) -> float:
         after = view.board.copy()
@@ -862,6 +902,18 @@ def _keep_rollout_override(lead: float | None, floor: float | None, chosen_is_eq
     if floor is None or chosen_is_equity or lead is None:
         return True
     return lead >= floor
+
+
+def _apply_score_sacrifice_guard(chosen: Move, equity_top: Move, enabled: bool) -> Move:
+    """EX-041: keep equity rank-1 when rollout would override to a lower immediate score.
+
+    Mirrors the frozen EX-035 rule at decision time (Quackle/Macondo static layer first).
+    """
+    if not enabled or chosen is equity_top:
+        return chosen
+    if chosen.score < equity_top.score:
+        return equity_top
+    return chosen
 
 
 def flip_index(means: list[float], equity_index: int = 0) -> int:

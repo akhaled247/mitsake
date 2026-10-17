@@ -57,7 +57,83 @@ pub fn anchors(board: &[u8; CELLS]) -> Vec<(usize, usize)> {
     out
 }
 
+use crate::trie::Trie;
+
+pub fn pack_cross_masks(board: &[u8; CELLS], trie: &Trie) -> Vec<u32> {
+    let mut masks = Vec::with_capacity(CELLS * 2);
+    for row in 0..BOARD_SIZE {
+        for col in 0..BOARD_SIZE {
+            for horizontal in [true, false] {
+                if board[row * BOARD_SIZE + col] != 0 {
+                    masks.push(0);
+                    continue;
+                }
+                let (dr, dc) = if horizontal { (1i32, 0) } else { (0, 1) };
+                let mut before: Vec<u8> = Vec::new();
+                let mut cr = row as i32 - dr;
+                let mut cc = col as i32 - dc;
+                while cr >= 0
+                    && cc >= 0
+                    && cr < BOARD_SIZE as i32
+                    && cc < BOARD_SIZE as i32
+                {
+                    let cell = board[cr as usize * BOARD_SIZE + cc as usize];
+                    if cell == 0 {
+                        break;
+                    }
+                    if let Some((letter_idx, _)) = cell_letter(cell) {
+                        before.push(b'A' + letter_idx);
+                    }
+                    cr -= dr;
+                    cc -= dc;
+                }
+                before.reverse();
+                let mut after: Vec<u8> = Vec::new();
+                cr = row as i32 + dr;
+                cc = col as i32 + dc;
+                while cr >= 0
+                    && cc >= 0
+                    && cr < BOARD_SIZE as i32
+                    && cc < BOARD_SIZE as i32
+                {
+                    let cell = board[cr as usize * BOARD_SIZE + cc as usize];
+                    if cell == 0 {
+                        break;
+                    }
+                    if let Some((letter_idx, _)) = cell_letter(cell) {
+                        after.push(b'A' + letter_idx);
+                    }
+                    cr += dr;
+                    cc += dc;
+                }
+                masks.push(trie.cross_letter_mask(&before, &after));
+            }
+        }
+    }
+    masks
+}
+
 pub fn cross_mask_index(row: usize, col: usize, horizontal: bool) -> usize {
     let dir = if horizontal { 0 } else { 1 };
     (row * BOARD_SIZE + col) * 2 + dir
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn empty_board_single_center_anchor() {
+        let board = [0u8; CELLS];
+        assert_eq!(anchors(&board), vec![(CENTER, CENTER)]);
+    }
+
+    #[test]
+    fn occupied_square_has_neighbor_anchors() {
+        let mut board = [0u8; CELLS];
+        board[CENTER * BOARD_SIZE + CENTER] = 1; // 'A'
+        let a = anchors(&board);
+        assert!(a.contains(&(CENTER, CENTER - 1)));
+        assert!(a.contains(&(CENTER, CENTER + 1)));
+    }
 }

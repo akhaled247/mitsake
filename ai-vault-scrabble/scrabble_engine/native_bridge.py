@@ -5,8 +5,9 @@ from __future__ import annotations
 from .board import BOARD_SIZE
 from .lexicon import Lexicon, serialize_trie_for_native
 from .move_gen_context import get_board_gen_context
+from .game import PublicView
 from .moves import BestPlayResult, Move, PlaySearchSummary, _rack_counts
-from .rules import Placement
+from .rules import Placement, ScoredPlay
 from .tiles import Tile
 
 _TRIE_KEY: int | None = None
@@ -97,3 +98,165 @@ def native_best_play(board, rack: tuple[Tile, ...] | list[Tile], lexicon: Lexico
         col=col,
     )
     return BestPlayResult(best=move, count=count)
+
+
+def _normalize_rng_state(rng_state):
+    if isinstance(rng_state, list) and len(rng_state) == 3:
+        version, state, gauss = rng_state
+        return (version, tuple(state), gauss)
+    return rng_state
+
+
+def scored_tuple_to_move(raw) -> Move:
+    score, main_word, row, col, direction, placements_raw, words = raw
+    placements = tuple(
+        Placement(row_i, col_i, chr(ord("A") + letter_idx), is_blank)
+        for row_i, col_i, letter_idx, is_blank in placements_raw
+    )
+    return Move(
+        kind="play",
+        placements=placements,
+        score=score,
+        words=tuple(words),
+        main_word=main_word,
+        direction=direction,
+        row=row,
+        col=col,
+    )
+
+
+def native_list_plays(board, rack: tuple[Tile, ...] | list[Tile], lexicon: Lexicon) -> list[Move]:
+    import scrabble_native
+
+    _ensure_trie(lexicon)
+    packed = scrabble_native.list_plays(
+        pack_board_cells(board),
+        _rack_counts(rack),
+        pack_cross_masks(board, lexicon),
+    )
+    return [scored_tuple_to_move(item) for item in packed]
+
+
+def native_heuristic_choose(view: PublicView) -> Move | None:
+    from .evaluate import equity
+    from .moves import tie_key
+
+    plays = native_list_plays(view.board, view.rack, view.lexicon)
+    if not plays:
+        return None
+    return max(
+        plays,
+        key=lambda move: (equity(view.board, view.rack, move), move.score, tie_key(move)),
+    )
+
+
+def native_search_choose(view: PublicView, agent, stats=None) -> Move | None:
+    """Champion depth-1 rollout in Rust (`search_choose`); one PyO3 round-trip per choose."""
+    import time
+
+    import scrabble_native
+
+    _ensure_trie(view.lexicon)
+    unseen = [(letter, int(count)) for letter, count in sorted(view.unseen.items())]
+    started = time.perf_counter()
+    packed, new_rng = scrabble_native.search_choose(
+        pack_board_cells(view.board),
+        _rack_counts(view.rack),
+        pack_cross_masks(view.board, view.lexicon),
+        unseen,
+        view.opponent_rack_size,
+        agent._search_seed,
+        agent.candidates,
+        agent.trials,
+        agent.reject_score_sacrifice_override,
+        agent.rng.getstate(),
+    )
+    elapsed = time.perf_counter() - started
+    agent.rng.setstate(_normalize_rng_state(new_rng))
+    if stats is not None:
+        stats.root_generations += 1
+        stats.root_gen_seconds += elapsed
+        stats.opponent_reply_max_score_calls = 0
+        stats.opponent_reply_generations = agent.candidates * agent.trials
+        stats.simulations = agent.candidates * agent.trials
+    elif agent.last_stats is not None:
+        agent.last_stats.root_generations += 1
+        agent.last_stats.root_gen_seconds += elapsed
+        agent.last_stats.opponent_reply_max_score_calls = 0
+        agent.last_stats.opponent_reply_generations = agent.candidates * agent.trials
+        agent.last_stats.simulations = agent.candidates * agent.trials
+    if packed is None:
+        return None
+    return scored_tuple_to_move(packed)
+
+
+def native_game_apply(snap: dict, move: Move, *, lexicon: Lexicon) -> dict:
+    """Apply one move in Rust; returns updated snapshot fields (R1-3)."""
+    import scrabble_native
+
+    from .rules import IllegalMove
+
+    _ensure_trie(lexicon)
+    rng_state = snap["rng_state"]
+    if isinstance(rng_state, list) and len(rng_state) == 3:
+        version, state, gauss = rng_state
+        rng_state = (version, tuple(state), gauss)
+    placements = [
+        (p.row, p.col, ord(p.letter) - ord("A"), p.is_blank) for p in move.placements
+    ]
+    horizontal = move.direction == "H" if move.direction else True
+    try:
+        out = scrabble_native.game_apply(
+            snap["endgame_mode"],
+            snap["turn"],
+            (snap["scores"][0], snap["scores"][1]),
+            snap["consecutive_zeros"],
+            snap["over"],
+            snap["rack0"],
+            snap["rack1"],
+            snap["bag"],
+            snap["board"],
+            rng_state,
+            move.kind,
+            snap.get("end_reason"),
+            placements,
+            horizontal,
+            list(move.exchange),
+        )
+    except ValueError as exc:
+        raise IllegalMove(str(exc)) from exc
+    return dict(out)
+
+
+def native_score_placements(
+    board,
+    placements: tuple[Placement, ...] | list[Placement],
+    lexicon: Lexicon,
+    *,
+    direction: str,
+    enforce_connection: bool = True,
+) -> ScoredPlay:
+    """Score via Rust ``placement_scored_play``; raises ``IllegalMove`` if Rust rejects."""
+    import scrabble_native
+
+    from .rules import IllegalMove
+
+    _ensure_trie(lexicon)
+    packed = [(p.row, p.col, ord(p.letter) - ord("A"), p.is_blank) for p in placements]
+    horizontal = direction == "H"
+    result = scrabble_native.score_placements(
+        pack_board_cells(board),
+        packed,
+        horizontal,
+    )
+    if result is None:
+        raise IllegalMove("rust score_placements rejected placement")
+    score, main_word, words, row, col, axis = result
+    return ScoredPlay(
+        score=score,
+        words=tuple(words),
+        main_word=main_word,
+        direction=axis,
+        row=row,
+        col=col,
+    )

@@ -1,0 +1,5 @@
+local macondo = require("macondo")
+local ok = macondo.set("lexicon NWL23")
+print("set lexicon:", ok)
+macondo.new()
+print(macondo.gamestate())

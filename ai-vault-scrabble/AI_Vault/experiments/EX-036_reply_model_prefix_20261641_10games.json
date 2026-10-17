@@ -1,0 +1,124 @@
+{
+  "experiment_id": "EX-036",
+  "stage": "prefix",
+  "base_seed": 20261641,
+  "games": 10,
+  "game_seeds": [
+    20261641,
+    20261642,
+    20261643,
+    20261644,
+    20261645,
+    20261646,
+    20261647,
+    20261648,
+    20261649,
+    20261650
+  ],
+  "control": {
+    "search_reply_eval": "max_score",
+    "summary": {
+      "mean_spread": 23.8,
+      "spread_ci95": [
+        -38.528000000000006,
+        86.128
+      ],
+      "wins": 5,
+      "draws": 0,
+      "losses": 5,
+      "score_rate": 0.5
+    },
+    "total_wall_seconds": 125.28127249982208
+  },
+  "treatment": {
+    "search_reply_eval": "max_equity",
+    "summary": {
+      "mean_spread": -2.0,
+      "spread_ci95": [
+        -66.1824770824907,
+        62.182477082490706
+      ],
+      "wins": 5,
+      "draws": 0,
+      "losses": 5,
+      "score_rate": 0.5
+    },
+    "total_wall_seconds": 387.05513850133866
+  },
+  "paired": {
+    "paired_games": 10,
+    "mean_delta_spread": -25.8,
+    "delta_se": 20.51438519673451,
+    "delta_ci95": [
+      -66.00819498559963,
+      14.408194985599632
+    ],
+    "per_game": [
+      {
+        "seed": 20261641,
+        "control_spread_a": 225.0,
+        "treatment_spread_a": 83.0,
+        "delta_spread": -142.0
+      },
+      {
+        "seed": 20261642,
+        "control_spread_a": 17.0,
+        "treatment_spread_a": -4.0,
+        "delta_spread": -21.0
+      },
+      {
+        "seed": 20261643,
+        "control_spread_a": -6.0,
+        "treatment_spread_a": -120.0,
+        "delta_spread": -114.0
+      },
+      {
+        "seed": 20261644,
+        "control_spread_a": -10.0,
+        "treatment_spread_a": 2.0,
+        "delta_spread": 12.0
+      },
+      {
+        "seed": 20261645,
+        "control_spread_a": 150.0,
+        "treatment_spread_a": 181.0,
+        "delta_spread": 31.0
+      },
+      {
+        "seed": 20261646,
+        "control_spread_a": -88.0,
+        "treatment_spread_a": -97.0,
+        "delta_spread": -9.0
+      },
+      {
+        "seed": 20261647,
+        "control_spread_a": -46.0,
+        "treatment_spread_a": -110.0,
+        "delta_spread": -64.0
+      },
+      {
+        "seed": 20261648,
+        "control_spread_a": -91.0,
+        "treatment_spread_a": -99.0,
+        "delta_spread": -8.0
+      },
+      {
+        "seed": 20261649,
+        "control_spread_a": 68.0,
+        "treatment_spread_a": 52.0,
+        "delta_spread": -16.0
+      },
+      {
+        "seed": 20261650,
+        "control_spread_a": 19.0,
+        "treatment_spread_a": 92.0,
+        "delta_spread": 73.0
+      }
+    ]
+  },
+  "prefix_gate_delta_min": 5.0,
+  "prefix_pass": false,
+  "combined_wall_seconds": 514.6879470003769,
+  "movegen_backend": "native",
+  "git_revision": "4ee5c1e54821204ae6d306fb7bbf45caa061940d"
+}

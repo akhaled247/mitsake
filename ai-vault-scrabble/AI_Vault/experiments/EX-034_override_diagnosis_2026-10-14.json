@@ -1,0 +1,125 @@
+{
+  "positions": 233,
+  "games": 10,
+  "agreements": 100,
+  "disagreements": 133,
+  "agreement": {
+    "mean": 0.4291845493562232,
+    "ci95": [
+      0.3677624143533234,
+      0.4910753446115288
+    ],
+    "undefined_fraction": 0.0,
+    "draws": 2000,
+    "seed": 20261631,
+    "games": 10,
+    "defined": 2000
+  },
+  "disagreement_margin": {
+    "mean": -1.6541353383458646,
+    "ci95": [
+      -3.0859716021825396,
+      -0.5714021164021166
+    ],
+    "undefined_fraction": 0.0,
+    "draws": 2000,
+    "seed": 20261631,
+    "games": 10,
+    "defined": 2000,
+    "median": -2.0,
+    "percentiles": {
+      "p10": -12.0,
+      "p25": -6.0,
+      "p50": -2.0,
+      "p75": 2.0,
+      "p90": 10.0
+    },
+    "sensitivity": {
+      "sensitive": false,
+      "full_mean": -1.6541353383458646,
+      "loo_min": -2.043859649122807,
+      "loo_max": -1.15
+    }
+  },
+  "position_concentration": {
+    "n_negative": 79,
+    "k": 8,
+    "share": 0.35785953177257523,
+    "label": "SPREAD"
+  },
+  "game_concentration": {
+    "game_index": 9,
+    "share": 0.17224080267558528,
+    "label": "SPREAD"
+  },
+  "components": {
+    "predicted_reply_paired": "unavailable",
+    "groups": {
+      "STORED_TERMS_OPPOSE": {
+        "n": 68,
+        "games": 10,
+        "mean_margin": -2.1470588235294117,
+        "mean_score_delta": -3.3676470588235294,
+        "mean_leave_delta": -0.9147058823529413,
+        "mean_exposure_delta": 0.0
+      },
+      "exposure": {
+        "n": 3,
+        "games": 2,
+        "mean_margin": 2.3333333333333335,
+        "mean_score_delta": -5.666666666666667,
+        "mean_leave_delta": 1.4333333333333333,
+        "mean_exposure_delta": -3.0
+      },
+      "leave": {
+        "n": 50,
+        "games": 10,
+        "mean_margin": -3.32,
+        "mean_score_delta": -5.44,
+        "mean_leave_delta": 1.5960000000000003,
+        "mean_exposure_delta": 0.18
+      },
+      "score": {
+        "n": 12,
+        "games": 8,
+        "mean_margin": 7.083333333333333,
+        "mean_score_delta": 1.8333333333333333,
+        "mean_leave_delta": -1.625,
+        "mean_exposure_delta": 1.0
+      }
+    },
+    "harmful_score_down": {
+      "fraction": 0.9113924050632911,
+      "ci95": [
+        0.8586568322981367,
+        0.9651162790697675
+      ],
+      "passed": true,
+      "n": 79
+    },
+    "note": "Groups describe stored differences. They are not causes."
+  },
+  "exploratory_rule": {
+    "name": "keep_heuristic_when_search_score_is_lower",
+    "status": "EXPLORATORY",
+    "confirmed": false,
+    "rejected_overrides": 97,
+    "mean": 0.592274678111588,
+    "ci95": [
+      0.0878299498941061,
+      1.1373965703901323
+    ],
+    "sensitivity": {
+      "sensitive": false,
+      "full_mean": 0.592274678111588,
+      "loo_min": 0.3981042654028436,
+      "loo_max": 0.7177033492822966
+    }
+  },
+  "champion_change_authorized": false,
+  "held_out_ran": false,
+  "experiment": "EX-034",
+  "source": "AI_Vault/experiments/EX-033_stage_margin_main_2026-10-14.json",
+  "bootstrap_seed": 20261631,
+  "champion_defaults_ok": true
+}

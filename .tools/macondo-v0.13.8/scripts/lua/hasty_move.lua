@@ -1,0 +1,6 @@
+local macondo = require("macondo")
+macondo.set("lexicon ENABLE1 english")
+macondo.new()
+macondo.gen("10")
+local play = macondo.commit("#1")
+print("COMMIT:", play)

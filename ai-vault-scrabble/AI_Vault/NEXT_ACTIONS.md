@@ -2,6 +2,11 @@
 
 Do not retune HY-001 on the existing 30 games. Do not rerun EX-013 or EX-014. Do not vendor CSW. Do not raise `EXACT_ENDGAME_TILE_THRESHOLD`. Do not change `reply_eval`. Do not change the default `rollout_utility` (D-016).
 
+## Current focus (six-month / P1)
+
+- **EX-036 prefix (done, D-036):** REJECT `max_equity`; paired Δspread **−25.8**. See `experiments/EX-036_reply_model_results.md`. **Next:** preregister EX-037 (single non-reply lane).
+- **P0 baseline (done):** `20261601`–`20261640`, mean spread **−49.25** — `BENCH-champion_vs_heuristic_20261601_results.md`.
+
 1. **Blocked on a human choice:** challenge penalty under WESPA V5.1 §3.10.13(b). Options are in `WESPA_V5_1_TOURNAMENT_GAPS_2026-10-12.md`. Do not implement challenge until one is picked.
 2. **Done session 15:** transposition-table audit. No root mismatch found, so no bound flags (D-015). Shared-memo key holes fixed. B-004 cache token fixed. Open-source review, lessons, and the preflight in `README.md` are written. No match.
 3. **Done session 16:** EX-014 / HY-015 preregistered.
@@ -22,7 +27,14 @@ Do not retune HY-001 on the existing 30 games. Do not rerun EX-013 or EX-014. Do
 18. **Done (session 27):** EX-027 preregistered (HY-028). Isolation tests passed. Native 4-game prefix seed **20261310**: walls 37.16 s + 48.73 s. Point estimate ×10 = **859 s**. Per-game CV **0.455**, so the preregistered conservative estimate is **1250.1 s > 1200 s**. Disposition **STOPPED_AT_RUNTIME_GATE** / **NO_ADOPT** (D-027). Prefix spreads are not a strength result. Do not drop the CV rule and run seed 20261310 anyway. Do not cut trials under this id.
 19. **Done (session 28):** EX-028 preregistered (HY-029) before the replay. No `SearchAgent.choose`. Spearman **0.0084**, cluster interval **−0.171 to 0.256**. **INCONCLUSIVE** (D-028). Wall 22.42 s. No adoption.
 20. **Done (session 29):** EX-029 and EX-030 preregistered, then one native replay. Rank order changed on **96/109** (D-029). Two-trial notation changes **56/109**, override gap **0.266** (D-030). Wall 250.81 s. No adoption. Do not promote trials=2 or candidates=3 from that signal.
-21. **Next:** a new id whose locked endpoint is the mean one-ply realized margin of the chosen move versus the equity move, against `HeuristicAgent`, on a fresh position sample. Success: game-cluster 95% interval lies above 0, at least 30 positions, wall ≤ 1200 s, champion unchanged. Failure: that interval lies below 0. Do not use seeds 20261120 or 20261310. Do not set the sign from EX-028's secondary coefficient. Do not start a shared-rack or two-trial strength match from EX-030. Challenge penalty still needs a human.
+21. **Done (session 30):** EX-031 stopped at the runtime gate (D-031). Native pilot **134.297 s**. Projection **1611.56 s**. Main not started. No adoption. Do not report those two games as a margin result. Do not reuse seeds `20261431`–`20261448`.
+22. **Done (session 31):** EX-032 stopped at its own measured gate (D-032). Heuristic-only pilot **106.588 s**. Projection **1279.06 s**. Main 16 not started. No adoption. Do not mine those two games for a margin.
+23. **Done (session 32):** EX-033 main sample completed (D-033). Overall one-ply margin **−0.944**, CI **−1.673 to −0.326**. Late harm. Opening underpowered (17 positions). No stage-difference interval excludes 0. No adoption. Champion stays 6×4, both sampling flags false.
+24. **Done (session 33):** EX-034 offline on the stored EX-033 rows (D-034). Agreement **0.429**. Disagreement mean **−1.654**. Negative mass is spread, not a few overrides. Exploratory score filter is not a confirmation. Champion unchanged.
+25. **Done (session 34):** EX-035 held-out filter is **INCONCLUSIVE** (D-035). Mean **−0.112**, CI **−0.444 to 0.118**. No adoption. No strength match.
+26. **Next:** study the reply model. Do not add another decision rule, do not deepen search, and do not retune the score filter. Champion stays 6×4, both sampling flags false. Challenge penalty still needs a human.
+27. **Done (session 35):** landing copy matches the local ENABLE opponent. Static page tests passed. Browser click-through of `/` and `/play.html` is still open.
+28. **Done (session 36):** analyze Opponent score field stays inside the sidebar. Measured in headless Chrome.
 
 ### A. Correctness and rules
 
@@ -56,5 +68,5 @@ Hypotheses, not selected changes. None starts without a preregistration.
 Resume:
 
 ```text
-Read session_checkpoints/2026-10-14-session29-ex029-ex030.md. EX-028 inconclusive. EX-029 rank shift. EX-030 two-trial signal. No adoption. Do not run the EX-027 40-pair match.
+Read session_checkpoints/2026-10-14-session34-ex035.md. EX-035 score filter is inconclusive on the held-out proxy. No adoption. Do not run the EX-027 40-pair match.
 ```

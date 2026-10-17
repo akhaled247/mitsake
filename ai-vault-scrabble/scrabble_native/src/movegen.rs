@@ -15,12 +15,18 @@ pub struct BestPlayResult {
     pub count: i32,
 }
 
+pub struct AllPlaysResult {
+    pub plays: Vec<ScoredPlacement>,
+}
+
 struct ScanAcc {
     running_max: i32,
     running_count: i32,
     seen: std::collections::HashSet<Vec<(usize, usize, u8, bool)>>,
     best: Option<ScoredPlacement>,
     track_best: bool,
+    track_all: bool,
+    all: Vec<ScoredPlacement>,
 }
 
 pub fn generate_plays_max_score(
@@ -43,6 +49,8 @@ pub fn generate_plays_max_score(
         seen: std::collections::HashSet::new(),
         best: None,
         track_best: false,
+        track_all: false,
+        all: Vec::new(),
     };
     let mut counts = *rack_counts;
 
@@ -96,6 +104,8 @@ pub fn generate_plays_best(
         seen: std::collections::HashSet::new(),
         best: None,
         track_best: true,
+        track_all: false,
+        all: Vec::new(),
     };
     let mut counts = *rack_counts;
 
@@ -126,6 +136,56 @@ pub fn generate_plays_best(
     BestPlayResult {
         best: acc.best,
         count: acc.running_count,
+    }
+}
+
+pub fn generate_plays_all(
+    board: &[u8; CELLS],
+    rack_counts: &[i32; 27],
+    cross_masks: &[u32],
+    trie: &Trie,
+) -> AllPlaysResult {
+    let anchor_set = anchors(board);
+    if anchor_set.is_empty() {
+        return AllPlaysResult { plays: Vec::new() };
+    }
+    let anchor_set: std::collections::HashSet<(usize, usize)> = anchor_set.into_iter().collect();
+    let mut acc = ScanAcc {
+        running_max: 0,
+        running_count: 0,
+        seen: std::collections::HashSet::new(),
+        best: None,
+        track_best: false,
+        track_all: true,
+        all: Vec::new(),
+    };
+    let mut counts = *rack_counts;
+    for horizontal in [true, false] {
+        for fixed in 0..BOARD_SIZE {
+            let anchor_indexes: Vec<usize> = (0..BOARD_SIZE)
+                .filter(|&index| {
+                    let (row, col) = coord(fixed, index, horizontal);
+                    anchor_set.contains(&(row, col))
+                })
+                .collect();
+            if anchor_indexes.is_empty() {
+                continue;
+            }
+            scan_line(
+                board,
+                trie,
+                &mut counts,
+                &anchor_set,
+                horizontal,
+                fixed,
+                &anchor_indexes,
+                &mut acc,
+                cross_masks,
+            );
+        }
+    }
+    AllPlaysResult {
+        plays: acc.all,
     }
 }
 
@@ -178,6 +238,14 @@ fn scan_line(
                 if acc.best.is_none() || beats_incumbent(&scored, acc.best.as_ref().unwrap()) {
                     acc.best = Some(scored);
                 }
+            }
+            return;
+        }
+        if acc.track_all {
+            if let Some(scored) = placement_scored_play(board, placed, horizontal, trie) {
+                acc.seen.insert(key);
+                acc.running_count += 1;
+                acc.all.push(scored);
             }
             return;
         }

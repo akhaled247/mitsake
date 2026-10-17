@@ -1,13 +1,13 @@
 # Current state
 
-Updated: 2026-10-14 — session 29. Three mechanism checks are on disk. EX-028 **INCONCLUSIVE** (D-028): reply-reduction Spearman 0.0084, cluster interval −0.171 to 0.256. EX-029 **RANK_SHIFT** (D-029): candidate order changed on 96/109 decisions. EX-030 **SIGNAL** (D-030): two-trial shared vs independent notation changed on 56/109. None is a strength result. EX-027 remains **STOPPED_AT_RUNTIME_GATE** / **NO_ADOPT**. Defaults unchanged: depth 1, legacy, max_score, floor off, flip off, `decision_trace` off, `pair_trial_samples` false, `isolated_trial_sampling` false, candidates 6, trials 4.
+Updated: 2026-10-14 — session 34. EX-035 **INCONCLUSIVE** (D-035): frozen score filter on held-out seeds, mean **−0.112**, 95% CI **−0.444 to 0.118**, 232 positions, 10 games. Not adopted. Not a win rate. Defaults unchanged: depth 1, legacy, max_score, floor off, flip off, `decision_trace` off, `pair_trial_samples` false, `isolated_trial_sampling` false, candidates 6, trials 4.
 
 Success level: **2, correct foundation**. Level 3 not met (SearchAgent still below HeuristicAgent on ENABLE).
 
 ## What runs
 
 - `scrabble_engine` 0.1.0, Python 3.13.14, ENABLE lexicon.
-- **Browser UI:** `python -m scrabble_engine.web_server` → http://127.0.0.1:8765/
+- **Browser UI:** removed (R1-0b, D-R1-1). CLI + `match_eval` only.
 - Search: default opponent reply = **max immediate score** (`reply_eval="max_score"`). Optional **`max_equity`** (EX-012 treatment, not default).
 - Search rollout on max_score path: default **`legacy`** (`score − reply + leave`). Optional **`equity_minus_reply_score`** (EX-013, not default) and **`root_playout_spread`** (EX-014, not default).
 - Optional **`rollout_depth=2`** (not default): `move.score − reply_score + counter_score + leave₂`, soft cap 2500 ms. Reply and counter use **`generate_plays_best`** (native when `SCRABBLE_NATIVE=1`). EX-018 profile ratio **1.025**. EX-019 match at that cap exceeded 1200 s combined. Champion default unchanged.
@@ -48,4 +48,4 @@ Full accounting: `SEARCH_OBJECTIVE_AUDIT_2026-10-12.md`. Defaults are still `rep
 
 ## Not done
 
-Challenge mode (needs a 3.10.13 penalty choice). Clock, overtime, resignation. CSW file (not vendored). HY-016 depth-2 is opt-in; EX-018 cleared the three-fixture cost gate, EX-019’s 40-game match was **invalid** on wall time, and EX-020’s prefix does not authorize another 40-game run at cap 2500. Browser QA. Default-on native. Uncommitted web/analysis files remain in the tree. Champion record: `CHAMPION_REGISTRY.md`. Next hypotheses: `HYPOTHESIS_BACKLOG.md`.
+Challenge mode (needs a 3.10.13 penalty choice). Clock, overtime, resignation. CSW file (not vendored). HY-016 depth-2 is opt-in; EX-018 cleared the three-fixture cost gate, EX-019’s 40-game match was **invalid** on wall time, and EX-020’s prefix does not authorize another 40-game run at cap 2500. Browser QA. Landing copy (session 35, 2026-10-16) names ENABLE and localhost and drops the post-game blunder review. Static page tests passed; a browser was not opened. Default-on native. Uncommitted web/analysis files remain in the tree. Champion record: `CHAMPION_REGISTRY.md`. Next hypotheses: `HYPOTHESIS_BACKLOG.md`.

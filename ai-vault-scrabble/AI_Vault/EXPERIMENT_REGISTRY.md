@@ -32,7 +32,16 @@
 | EX-028 | HY-029 reply-penalty calibration on EX-021 positions | 37 search-to-move overrides, no SearchAgent, no match | **INCONCLUSIVE.** Spearman 0.0084, cluster CI −0.171 to 0.256. Wall 22.42 s. No adoption (D-028) | `EX-028_reply_calibration_results.md` |
 | EX-029 | HY-030 full rank order, independent vs shared racks | EX-021 replay, 109 rollout decisions, native | **RANK_SHIFT.** Order changed 96/109 (0.881). Mean Spearman 0.432. Winner checksum 60. No adoption (D-029) | `EX-029_rank_shift_results.md` |
 | EX-030 | HY-031 two-trial budget on the same racks | Same replay. Primary trials 0–1, six candidates | **SIGNAL.** Notation changes 56/109 (0.514). Override gap 0.266. No adoption (D-030) | `EX-030_reduced_budget_results.md` |
+| EX-031 | HY-032 stage-dependent one-ply margin of search vs heuristic | Pilot 2 games, seeds 20261431–20261432, native. Main not started | **STOPPED_AT_RUNTIME_GATE.** Pilot 134.297 s. Projection 1611.56 s. No adoption (D-031). Margins not used | `EX-031_stage_margin_results.md` |
+| EX-032 | HY-033 same one-ply margin, heuristic-only trajectory | Pilot seeds 20261510–20261511, native. Main 16 not started | **STOPPED_AT_RUNTIME_GATE.** Wall 106.588 s. Projection 1279.06 s. No adoption (D-032) | `EX-032_stage_margin_results.md` |
+| EX-033 | HY-034 one-ply margin, 10-game main | Seeds 20261612–20261621, native, heuristic trajectory | **SINGLE_STAGE_SIGNAL.** Overall −0.944, CI −1.673 to −0.326. Late harm. Opening underpowered. No adoption (D-033) | `EX-033_stage_margin_results.md` |
+| EX-034 | HY-035 offline override diagnosis | Stored EX-033 primary rows, 10 games, no replay | **SPREAD.** Disagreement mean −1.654. Exploratory score filter not confirmed. No adoption (D-034) | `EX-034_override_diagnosis_results.md` |
+| EX-035 | Frozen score filter on held-out positions | Seeds 20261640–20261649, 10 games, native | **INCONCLUSIVE.** Filtered mean −0.112, CI −0.444 to 0.118. No adoption (D-035) | `EX-035_score_filter_results.md` |
+| EX-036 | HY-036 equity reply on held-out panel | Prefix 10 @ 20261641–20261650, native | **REJECT** (D-036). Paired Δspread −25.8. Prefix gate fail. Main not run | `EX-036_reply_model_results.md` |
+| EX-042 | SC-2 vs Macondo HASTY (CGP oracle) | Prefix 10 @ 20261681–20261690, enable1 | **REJECT.** Mean spread −3.6 (unfair CGP). Main not run | `EX-042_oss_macondo_results.md`, `bench-external/EX-042_macondo_prefix_20261681_10games.json` |
+| EX-043 | SC-2 Macondo CGP bot-format fix | Compat 3 + prefix 10 @ 20261711–20261720 | **REJECT.** Mean spread −4.9. Protocol gate pass. Main not run | `EX-043_macondo_cgp_protocol_results.md`, `bench-external/EX-043_macondo_prefix_20261711_10games.json` |
+| EX-044 | HY-044 simulation budget vs champion 6×4 | Probe 4+4 @ 20261721; prefix/main not run | **STOP_AT_RUNTIME_GATE** (D-044). Conservative est. 5606 s > 1200 s | `EX-044_simulation_budget_results.md`, `EX-044_simulation_budget_probe_20261721_4games.json` |
 
 Controlled variables in EX-001 and EX-002: same lexicon, same endgame mode, same engine, starting seat alternates, each game has its own seed. The agents differ only in how they rank plays. When no play exists they share the exchange fallback, except `random`, which never reaches that fallback while a play exists.
 
-No experiment has used Quackle, Macondo, BestBot, or CSW24.
+Macondo used as external opponent only (EX-042, EX-043); no Quackle, BestBot, or CSW24 match panels yet.

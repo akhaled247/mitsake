@@ -227,3 +227,49 @@
 
 - EX-028 left as the reply-calibration result. Not rerun.
 - EX-029 and EX-030 preregistered, then one native replay of EX-021. Wall 250.81 s. Rank order changed 96/109. Two-trial notation changes 56/109, override gap 0.266. No adoption (D-029, D-030). No match. No commit.
+
+## 2026-10-14 (session 30 — EX-031)
+
+- EX-031 preregistered before the pilot (HY-032). One-ply spread margin, search minus heuristic, positive favors search.
+- Native pilot seeds 20261431–20261432: wall 134.297 s, 62 rows, 0 invalid, replay fingerprints matched. Projection 1611.56 s. Main not started (D-031). Margins not used.
+- Pytest `tests/test_ex031_stage_margin.py`: 10 passed, exit 0. No engine change. No full suite. No commit.
+- During the pilot, vault commit `4ee5c1e` recorded sessions 27–29. `agents.py` unchanged. Champion unchanged.
+- EX-032 preregistered, not started. Heuristic-only trajectory. Seeds 20261510+.
+
+## 2026-10-14 (session 31 — EX-032)
+
+- Verified the EX-032 registration: seeds 20261510–20261527, 8-game minimum, EX-031 endpoint and stage bins, champion 6×4 with sampling flags false.
+- Measured the heuristic-only pilot instead of reusing EX-031's 67 s/game. Wall 106.588 s including lexicon and one replay. Games 66.402 s and 38.326 s. Projection 1279.06 s. Main not started (D-032). Margins not used.
+- Pytest `tests/test_ex031_stage_margin.py` and `tests/test_ex032_stage_margin.py`: 15 passed, exit 0. No engine change. No commit.
+- EX-033 preregistered, not started. Main N=10 from the slow-game clock. Seeds 20261610+.
+
+## 2026-10-14 (session 32 — EX-033)
+
+- Pilot wall 65.752 s. Projection 493.14 s. Combined 558.89 s. Gate passed. Main N stayed 10.
+- Pre-main count forecast: opening and bag-empty expected 15 positions, short of 20. Thresholds not changed.
+- Main wall 477.459 s. Seeds 20261612–20261621. Overall mean −0.944, CI −1.673 to −0.326. Late harm. Opening 17 positions, underpowered. No adoption (D-033).
+- Pytest of the three stage-margin test modules: 19 passed, exit 0. No engine change. No commit.
+
+## 2026-10-14 (session 33 — EX-034)
+
+- Offline diagnosis of the stored EX-033 primary rows. No new games.
+- Agreement 100/233 (0.429). Disagreement mean −1.654, CI −3.086 to −0.571. Negative mass spread: worst 10% share 0.358, worst game 0.172.
+- 68 overrides are not favored by stored score, leave, or exposure. 91% of harmful overrides score less. Exploratory filter mean +0.592 on the same 10 games. Not confirmed (D-034).
+- Pytest `tests/test_ex034_override_diagnosis.py`: 7 passed, exit 0. EX-035 preregistered, not started. No commit.
+
+## 2026-10-14 (session 34 — EX-035)
+
+- Frozen score filter, seeds 20261640–20261649. Rule not refit. Wall 356.976 s. 0 invalid. 10 games, all playout.
+- Filtered mean −0.112, CI −0.444 to 0.118. Leave-one-game-out crosses 0. Filter changed 85/232 moves. Unfiltered mean −0.922, CI includes 0. INCONCLUSIVE (D-035). No adoption. No match.
+- Pytest `tests/test_ex035_score_filter.py`: 4 passed, exit 0. No engine change. No commit.
+
+## 2026-10-16 (session 35 — landing copy)
+
+- Rewrote the landing so it matches the local ENABLE opponent. Removed the post-game blunder review, the "full lexicon" line, and the claim that the bot will not bingo into a dead rack.
+- Page titles and a few play/analyze status strings no longer use em dashes as asides.
+- `python -m pytest tests/test_web_api.py::test_health_and_static tests/test_web_api.py::test_analyze_page_and_position -q --tb=line`. Exit 0. 2 passed. Browser not opened. No engine change. No commit.
+
+## 2026-10-16 (session 36 — analyze field)
+
+- Opponent score box on the analyze page overflowed the sidebar. Number inputs keep a ~220px minimum, so the right-hand field crossed a 380px sidebar by 89px at 1280px wide.
+- Field inputs now fill their column and the score row can shrink. Headless Chrome: `#score-b` is 20px inside `.sidebar` at 1280, 1000, 860, 720, and 480. No engine change. No commit.

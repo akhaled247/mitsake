@@ -10,7 +10,7 @@ import sys
 import time
 from pathlib import Path
 
-from .agents import make_agent
+from .agents import make_agent, rust_engine_enabled
 from .benchmark import empty_summary, summarize
 from .game import TURN_GUARD, Game, play_match
 from .lexicon import default_lexicon_path, get_cached_lexicon, load_wordlist
@@ -52,6 +52,7 @@ def play_series_recorded(
     search_equity_lead_floor: float | None = None,
     search_equity_reply_flip: bool = False,
     search_equity_reply_scope: str = "all",
+    search_reject_score_sacrifice_override: bool = True,
     include_history: bool = False,
     max_turns: int = TURN_GUARD,
 ) -> dict:
@@ -81,6 +82,7 @@ def play_series_recorded(
             search_equity_lead_floor,
             search_equity_reply_flip,
             search_equity_reply_scope,
+            search_reject_score_sacrifice_override,
         )
         right = _make_side(
             agent_b if first_is_a else agent_a,
@@ -97,6 +99,7 @@ def play_series_recorded(
             search_equity_lead_floor,
             search_equity_reply_flip,
             search_equity_reply_scope,
+            search_reject_score_sacrifice_override,
         )
         play_match(
             game,
@@ -169,8 +172,10 @@ def play_series_recorded(
             "search_equity_lead_floor": search_equity_lead_floor,
             "search_equity_reply_flip": search_equity_reply_flip,
             "search_equity_reply_scope": search_equity_reply_scope,
+            "search_reject_score_sacrifice_override": search_reject_score_sacrifice_override,
             "max_turns": max_turns,
             "movegen_backend": "native" if os.environ.get("SCRABBLE_NATIVE") == "1" else "python",
+            "search_backend": "rust" if rust_engine_enabled() else "python",
             "scheduled_games": games,
             "truncated_games": games - len(completed_outcomes),
             "git_revision": _git_revision(),
@@ -204,6 +209,7 @@ def _make_side(
     equity_lead_floor: float | None = None,
     equity_reply_flip: bool = False,
     equity_reply_scope: str = "all",
+    reject_score_sacrifice_override: bool = False,
 ):
     if name == "search":
         from .agents import SearchAgent
@@ -222,6 +228,7 @@ def _make_side(
             equity_lead_floor=equity_lead_floor,
             equity_reply_flip=equity_reply_flip,
             equity_reply_scope=equity_reply_scope,
+            reject_score_sacrifice_override=reject_score_sacrifice_override,
         )
     return make_agent(name, seed=seed, candidates=candidates, trials=trials)
 
@@ -289,6 +296,12 @@ def main(argv: list[str] | None = None) -> int:
         default="all",
         help="all candidates get an equity reply, or only rank 1 and the max-score winner",
     )
+    parser.add_argument(
+        "--search-reject-score-sacrifice-override",
+        action=argparse.BooleanOptionalAction,
+        default=True,
+        help="EX-041: keep equity rank-1 when rollout would pick a lower immediate score (default on)",
+    )
     parser.add_argument("--max-turns", type=int, default=TURN_GUARD)
     parser.add_argument("--json-out", default="")
     parser.add_argument(
@@ -322,6 +335,7 @@ def main(argv: list[str] | None = None) -> int:
         search_equity_lead_floor=args.search_equity_lead_floor,
         search_equity_reply_flip=args.search_equity_reply_flip,
         search_equity_reply_scope=args.search_equity_reply_scope,
+        search_reject_score_sacrifice_override=args.search_reject_score_sacrifice_override,
         max_turns=args.max_turns,
     )
     summary = {key: report[key] for key in report if key != "games_detail"}
