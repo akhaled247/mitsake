@@ -100,11 +100,17 @@ def generate_plays(board: Board, rack: tuple[Tile, ...] | list[Tile], lexicon: L
     return moves
 
 
+def _native_movegen_enabled() -> bool:
+    return os.environ.get("SCRABBLE_NATIVE") == "1" or (
+        os.environ.get("SCRABBLE_ENGINE", "python").strip().lower() == "rust"
+    )
+
+
 def generate_plays_max_score(
     board: Board, rack: tuple[Tile, ...] | list[Tile], lexicon: Lexicon
 ) -> PlaySearchSummary:
     """Maximum immediate score and count of legal plays (for search reply evaluation)."""
-    if os.environ.get("SCRABBLE_NATIVE") == "1":
+    if _native_movegen_enabled():
         from .native_bridge import native_max_play_score
 
         return native_max_play_score(board, rack, lexicon)
@@ -146,7 +152,7 @@ def generate_plays_best(
     board: Board, rack: tuple[Tile, ...] | list[Tile], lexicon: Lexicon
 ) -> BestPlayResult:
     """Return the maximizing play for depth-2 simulation without listing all plays."""
-    if os.environ.get("SCRABBLE_NATIVE") == "1":
+    if _native_movegen_enabled():
         from .native_bridge import native_best_play
 
         return native_best_play(board, rack, lexicon)

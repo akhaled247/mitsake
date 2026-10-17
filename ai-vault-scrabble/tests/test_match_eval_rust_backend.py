@@ -24,6 +24,8 @@ def test_search_backend_field_and_parity(monkeypatch):
     rust = play_series_recorded(**kwargs)
     assert py["search_backend"] == "python"
     assert rust["search_backend"] == "rust"
+    assert rust["movegen_backend"] == "native"
+    assert rust["movegen_backend"] == "native"
     assert [g["spread_a"] for g in py["games_detail"]] == [
         g["spread_a"] for g in rust["games_detail"]
     ]

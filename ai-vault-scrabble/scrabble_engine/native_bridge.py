@@ -157,7 +157,7 @@ def native_search_choose(view: PublicView, agent, stats=None) -> Move | None:
     import scrabble_native
 
     _ensure_trie(view.lexicon)
-    unseen = [(letter, int(count)) for letter, count in sorted(view.unseen.items())]
+    unseen = [(letter, int(count)) for letter, count in view.unseen.items()]
     started = time.perf_counter()
     packed, new_rng = scrabble_native.search_choose(
         pack_board_cells(view.board),

@@ -11,9 +11,15 @@ From `ai-vault-scrabble/`:
 .venv\Scripts\python.exe scripts\r1_14_perf0_attribution.py --json-out AI_Vault/experiments/R1-14_perf0_attribution_python.json --overwrite
 ```
 
-## Artifact
+```text
+set SCRABBLE_ENGINE=rust
+.venv\Scripts\python.exe scripts\r1_14_perf0_attribution.py --json-out AI_Vault/experiments/R1-14_perf0_attribution_rust.json --overwrite
+```
+
+## Artifacts
 
 - `R1-14_perf0_attribution_python.json`
+- `R1-14_perf0_attribution_rust.json`
 
 ## Three-position fixtures (`search_backend=python`)
 
@@ -27,14 +33,17 @@ Reply generation dominates champion `choose` on all three fixtures (>70% on crow
 
 ## 2-game panel row
 
-| Field | Value |
-| --- | --- |
-| `base_seed` | 20261601 |
-| `games` | 2 |
-| `total_wall_seconds` (script) | 40.568 |
-| `match_eval_total_wall_seconds` | 40.427 |
-| `search_backend` | python |
+| Backend | `total_wall_seconds` | `movegen_backend` |
+| --- | --- | --- |
+| python | 40.568 | python |
+| rust (post R1-15) | **18.387** | native |
+
+## Post R1-15 rust fixtures (crowded `reply_fraction`)
+
+| Fixture | `reply_fraction` (python) | `reply_fraction` (rust) | `opponent_reply_max_score_calls` (rust) |
+| --- | --- | --- | --- |
+| after_one_greedy_opening | 0.992 | **0.0** | **0** |
 
 ## Interpretation (not a strength claim)
 
-Production rust path (R1-12) still ran Python reply max-score per trial; this baseline quantifies where wall time goes before R1-15 wires `scrabble_native.search_choose`.
+Pre-R1-15 rust path spent ~97–99% of rollout wall in Python reply max-score; wired `search_choose` moves reply work into Rust (`opponent_reply_max_score_calls=0` on rust-eligible `choose`).

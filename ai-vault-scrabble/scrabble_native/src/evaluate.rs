@@ -5,9 +5,9 @@ use crate::score::ScoredPlacement;
 
 const OPEN_TW_PENALTY: f64 = 3.0;
 
-static TILE_LEAVE: [f64; 27] = [
+static TILE_LEAVE: [f64; 26] = [
     0.8, -0.5, 0.2, 0.5, 1.0, -0.6, -0.2, -0.8, 0.7, -2.0, -0.5, 0.6, 0.2, 0.6, 0.5, -0.3, -3.0,
-    0.9, 0.9, 2.5, 0.8, 0.3, -1.0, -0.8, -1.2, -0.4, -2.5,
+    0.9, 2.5, 0.8, 0.3, -1.0, -0.8, -1.2, -0.4, -2.5,
 ];
 const BLANK_LEAVE: f64 = 18.0;
 
@@ -218,9 +218,9 @@ pub fn cmp_play_rank(
         ord => return ord,
     }
     if crate::score::tie_key_gt(a, b) {
-        std::cmp::Ordering::Greater
-    } else if crate::score::tie_key_gt(b, a) {
         std::cmp::Ordering::Less
+    } else if crate::score::tie_key_gt(b, a) {
+        std::cmp::Ordering::Greater
     } else {
         std::cmp::Ordering::Equal
     }

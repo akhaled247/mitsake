@@ -71,7 +71,7 @@ pub fn search_choose_legacy(
         return Ok((None, rng_state));
     }
     let mut ranked = all.plays;
-    ranked.sort_by(|a, b| cmp_play_rank(board, rack_counts, b, a));
+    ranked.sort_by(|a, b| cmp_play_rank(board, rack_counts, a, b));
     ranked.truncate(candidates.min(ranked.len()));
     let equity_top = ranked[0].clone();
 
@@ -105,8 +105,6 @@ pub fn search_choose_legacy(
         let mean = total / trials as f64;
         if mean > best_value {
             best_value = mean;
-            best = play.clone();
-        } else if mean == best_value && cmp_play_rank(board, rack_counts, play, &best) == std::cmp::Ordering::Greater {
             best = play.clone();
         }
     }

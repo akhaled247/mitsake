@@ -1,0 +1,77 @@
+{
+  "git_revision": "896c7711f0f990cf64e637022044fabd88dff810",
+  "agents_py_sha256": "32060bb3ab37301802734deaaf9ad9e700c9b38f5017202dc749890e63ab7e2a",
+  "search_backend": "rust",
+  "movegen_backend": "python",
+  "champion_kwargs": {
+    "candidates": 6,
+    "trials": 4,
+    "exact_endgame": true,
+    "reply_eval": "max_score",
+    "rollout_utility": "legacy",
+    "rollout_depth": 1,
+    "reject_score_sacrifice_override": true
+  },
+  "fixtures_seed": 0,
+  "positions": [
+    {
+      "name": "opening_seed7",
+      "exact_eligible": false,
+      "chosen_notation": "8D PIBAL 24",
+      "wall_seconds": 2.586862,
+      "exact_seconds": 0.0,
+      "root_gen_seconds": 1.053308,
+      "reply_seconds": 0.0,
+      "sampling_seconds": 0.0,
+      "other_seconds": 1.533555,
+      "reply_fraction": 0.0,
+      "root_fraction": 0.4072,
+      "exact_fraction": 0.0,
+      "opponent_reply_max_score_calls": 0,
+      "opponent_reply_generations": 24,
+      "root_generations": 1
+    },
+    {
+      "name": "after_one_greedy_opening",
+      "exact_eligible": false,
+      "chosen_notation": "E5 ANCIENT 36",
+      "wall_seconds": 1.832509,
+      "exact_seconds": 0.0,
+      "root_gen_seconds": 1.832356,
+      "reply_seconds": 0.0,
+      "sampling_seconds": 0.0,
+      "other_seconds": 0.000154,
+      "reply_fraction": 0.0,
+      "root_fraction": 0.9999,
+      "exact_fraction": 0.0,
+      "opponent_reply_max_score_calls": 0,
+      "opponent_reply_generations": 24,
+      "root_generations": 1
+    },
+    {
+      "name": "empty_bag_8_rack_tiles",
+      "exact_eligible": false,
+      "chosen_notation": "H8 AX 9",
+      "wall_seconds": 0.016739,
+      "exact_seconds": 0.0,
+      "root_gen_seconds": 0.016643,
+      "reply_seconds": 0.0,
+      "sampling_seconds": 0.0,
+      "other_seconds": 9.6e-05,
+      "reply_fraction": 0.0,
+      "root_fraction": 0.9943,
+      "exact_fraction": 0.0,
+      "opponent_reply_max_score_calls": 0,
+      "opponent_reply_generations": 24,
+      "root_generations": 1
+    }
+  ],
+  "panel_2game": {
+    "base_seed": 20261601,
+    "games": 2,
+    "total_wall_seconds": 18.387,
+    "match_eval_total_wall_seconds": 18.318323398940265,
+    "search_backend": "rust",
+    "movegen_backend": "native"
+  }
+}

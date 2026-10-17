@@ -174,7 +174,11 @@ def play_series_recorded(
             "search_equity_reply_scope": search_equity_reply_scope,
             "search_reject_score_sacrifice_override": search_reject_score_sacrifice_override,
             "max_turns": max_turns,
-            "movegen_backend": "native" if os.environ.get("SCRABBLE_NATIVE") == "1" else "python",
+            "movegen_backend": (
+                "native"
+                if os.environ.get("SCRABBLE_NATIVE") == "1" or rust_engine_enabled()
+                else "python"
+            ),
             "search_backend": "rust" if rust_engine_enabled() else "python",
             "scheduled_games": games,
             "truncated_games": games - len(completed_outcomes),
