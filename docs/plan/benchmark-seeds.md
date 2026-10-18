@@ -107,3 +107,24 @@ Add new blocks below as panels are registered (e.g. `20261641` for the next 40-g
 | Opponent | Macondo HASTY (EX-043 protocol) |
 | Main `base_seed` | `20261871` (`20261871`–`20261890`) |
 | Prereg | `AI_Vault/experiments/EX-048_oss_baseline_rust_preregistration.md` |
+
+## EX-049 Macondo confirmation (S3-MAC)
+
+| Field | Value |
+| --- | --- |
+| `base_seed` | `20261901` |
+| `games` | 40 |
+| Game seeds | `20261901` … `20261940` |
+| Opponent | Macondo HASTY (EX-043 protocol) |
+| Engine | `SCRABBLE_ENGINE=rust` |
+| Prereg | `AI_Vault/experiments/EX-049_macondo_confirm_preregistration.md` |
+
+## S4 Macondo ladder panels (post EX-049)
+
+| Field | Value |
+| --- | --- |
+| First probe `base_seed` | `20261941` (`20261941` … `20261950` for 10-game prefix) |
+| EX-052 level1 common | `20261951` (`20261951` … `20261960` for 10-game prefix) |
+| Rule | New block per probe / improvement re-test; do not reuse `20261901`–`20261940` for adoption claims |
+| Opponent | `--macondo-opponent` from `LADDER_ORDER` in `benchmark-opponents.md` |
+| Spec | `docs/spec/strength-phase-s4-macondo-ladder.md` |

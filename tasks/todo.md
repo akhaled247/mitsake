@@ -1,198 +1,104 @@
-# Todo: S3 — OSS hardening + rust depth-2
+# Todo: S4 ladder climb + Track B improvement loop
 
-Plan: [`plan.md`](plan.md)  
-Spec: [`docs/spec/strength-phase-s3.md`](../docs/spec/strength-phase-s3.md)  
-**LOOP:** `LOOP|initiative=S3-oss-harden|phase=plan|open_tasks=9|constraints=CONSTRAINTS.md|awaiting=spec_approval`
+**Initiative:** `S4-CLIMB-IMPROVE`  
+**Plan:** [`tasks/plan.md`](plan.md)  
+**Owner:** Track B approved 2026-10-18 (in-thread)
 
-Work **one unchecked task** per constraint-gated iteration; evidence = command + artifact path.
+```text
+LOOP|initiative=S4-CLIMB-IMPROVE|open_tasks=11|phase=P-0|constraints=CONSTRAINTS.md
+```
 
-**Environment:** `cd ai-vault-scrabble`; `$env:SCRABBLE_ENGINE='rust'`; `.\.venv\Scripts\python.exe`
+## Phase 0 — Bootstrap
 
----
+- [ ] **P-0:** Register EX-052 seeds `20261951`–`20261960` in `docs/plan/benchmark-seeds.md`  
+  - **Accept:** Block listed under S4 ladder panels before EX-052 prereg cites it  
+  - **Verify:** File diff; seed not on forbidden list  
+  - **Files:** `docs/plan/benchmark-seeds.md`  
+  - **Scope:** S
 
-### Task S3-0: Spec approval record
+- [x] **P-1:** Record **D-S4-B-APPROVE** in `ai-vault-scrabble/AI_Vault/DECISION_LOG.md`  
+  - **Accept:** Row states Track B (EX-050 lane) approved for improvement loop when ladder stuck  
+  - **Verify:** Read decision log  
+  - **Files:** `DECISION_LOG.md`  
+  - **Scope:** XS
 
-**Description:** Owner approves `docs/spec/strength-phase-s3.md` (or lists edits). Record `DECISION_LOG` row **D-S3-1** or checkpoint note.
+### Checkpoint P
 
-**Acceptance criteria:**
+- [ ] `pytest -q` exit 0 (floor)  
+- [ ] P-0 and P-1 done
 
-- [ ] Spec status updated to Approved OR open questions resolved in spec
-- [ ] `DECISION_LOG` or checkpoint cites approval date
+## Phase 1 — Ladder: level 1 common (EX-052)
 
-**Verification:** N/A (governance)
+- [ ] **C-1:** Write `EX-052_macondo_level1_preregistration.md`  
+  - **Accept:** Opponent `macondo-level1-common`, 10 games, `20261951+`, S4 gate thresholds fixed pre-run  
+  - **Verify:** Prereg exists before JSON artifact  
+  - **Files:** `AI_Vault/experiments/EX-052_*`  
+  - **Scope:** S  
+  - **Depends:** P-0
 
-**Dependencies:** None
+- [ ] **C-2:** Run prefix panel (`SCRABBLE_ENGINE=rust`, `--overwrite`)  
+  - **Accept:** `bench-external/EX-052_*_10games.json` + console gate classification  
+  - **Verify:** `s4_macondo_climb.py` or `ex043_macondo_panel.py` exit 0  
+  - **Files:** artifact JSON only  
+  - **Scope:** S (wall time)  
+  - **Depends:** C-1
 
-**Scope:** XS
+- [ ] **C-3:** Results md + `S4_ladder_state.md` update  
+  - **Accept:** Gate (`significant_win` / `significant_loss` / `crushed` / etc.) and mean spread documented  
+  - **Verify:** Human-readable results md matches JSON  
+  - **Files:** `EX-052_*_results.md`, `S4_ladder_state.md`  
+  - **Scope:** S  
+  - **Depends:** C-2
 
----
+### Checkpoint C
 
-### Task S3-1: Bootstrap + archive P1
+- [ ] If **significant_win** → mark level1 **CLEARED**; schedule next rung (C-4) or optional main on **new** seeds  
+- [ ] If **stuck** → start Phase 2 (B-1); do **not** change champion from ladder panel alone
 
-**Description:** Read **D-048**, EX-048 artifacts, `CONSTRAINTS.md`; `git status` / `HEAD`; confirm `tasks/archive/p1-oss-todo-done.md` present.
+## Phase 2 — Track B: EX-050 (only if Checkpoint C = stuck)
 
-**Acceptance criteria:**
+- [ ] **B-1:** EX-050 prereg + new seed block in `benchmark-seeds.md`  
+  - **Accept:** Depth-2 rust vs depth-1 control, heuristic, one intervention  
+  - **Verify:** Prereg references `S3-D2_rust_depth2_design.md` / parity tests  
+  - **Scope:** M  
+  - **Depends:** Checkpoint C stuck
 
-- [ ] `git rev-parse HEAD` recorded in next checkpoint
-- [ ] No destructive git ops
+- [ ] **B-2:** SC-RUN 4+4 timing probe; conservative estimate ≤ 1200 s  
+  - **Accept:** STOP documented if fail; no 40-game run  
+  - **Verify:** Results md with wall times  
+  - **Scope:** M  
 
-**Verification:** N/A
+- [ ] **B-3:** 10-game heuristic prefix (if B-2 pass)  
+  - **Accept:** Paired Δ + CI in results md  
+  - **Scope:** M  
 
-**Dependencies:** S3-0
+- [ ] **B-4:** Adoption decision in `DECISION_LOG` / `CHAMPION_REGISTRY` if bar met  
+  - **Accept:** **NO_ADOPT** default if bar not met  
+  - **Scope:** S  
 
-**Scope:** XS
+- [ ] **B-5:** Re-probe level1: **EX-053** prereg + new seeds (not `20261951` block)  
+  - **Accept:** Same opponent, fresh seeds, C-2/C-3 repeated  
+  - **Depends:** B-3 or B-4 complete  
 
----
+### Checkpoint B
 
-### Task S3-2: EX-049 prereg + seeds
+- [ ] Ladder re-probe **significant_win** → CLEARED; else iterate improvement (new EX id) or halt with evidence
 
-**Description:** Macondo confirmation panel — **40 games**, `base_seed` **20261901**; prereg `EX-049_macondo_confirm_preregistration.md`; `benchmark-seeds.md` + `EXPERIMENT_REGISTRY` row.
+## Phase 3 — Further rungs (after level1 cleared)
 
-**Acceptance criteria:**
+- [ ] **C-4:** Next opponent in `LADDER_ORDER` (level2 common, …) — new EX + seeds each time  
+  - **Accept:** One opponent per EX; skip `macondo-hasty-plus-eg`  
+  - **Scope:** M per rung  
 
-- [ ] Success rule: mean spread > 0 **and** 95% CI lower > 0 (or HALT documented)
-- [ ] `validate_panel_seeds(20261901, 40)` → None
-- [ ] No match run in this task
+- [ ] **C-5:** Before simming rungs: document timeout + smoke full `validate_macondo_cgp_all_bots.py` (no `--fast-only`)  
+  - **Accept:** Prereg mentions sim wall risk  
+  - **Scope:** S  
 
-**Verification:** `.\.venv\Scripts\python.exe -m pytest tests/test_bench_external.py -q`
+### Checkpoint S4-TOP
 
-**Dependencies:** S3-1
+- [ ] Hardest default-level CGP rung cleared with **significant_win** artifacts  
+- [ ] Elite / simming-only objectives explicitly deferred or spun to new spec slice
 
-**Files:** `AI_Vault/experiments/EX-049_*`, `docs/plan/benchmark-seeds.md`
+## Completed (other initiative)
 
-**Scope:** S
-
----
-
-### Task S3-2b (optional): Macondo `--experiment-id` flag
-
-**Description:** Add optional CLI flag to `ex043_macondo_panel.py`; unit test manifest `experiment_id`.
-
-**Acceptance criteria:**
-
-- [ ] Default remains `EX-043` for backward compatibility
-- [ ] pytest green
-
-**Verification:** `pytest tests/test_bench_external.py -q`
-
-**Dependencies:** S3-1 (can parallel S3-2)
-
-**Scope:** S
-
----
-
-### Task S3-3: EX-049 Macondo 40-game panel
-
-**Description:** Run preregistered panel; write JSON + `EX-049_macondo_confirm_results.md`.
-
-**Acceptance criteria:**
-
-- [ ] `bench-external/EX-049_macondo_*_40games.json`
-- [ ] Disposition PASS or HALT per prereg
-- [ ] `DECISION_LOG` **D-049**
-
-**Verification:** Cite mean, CI, W–D–L, wall, HEAD in results md
-
-**Dependencies:** S3-2
-
-**Scope:** M
-
----
-
-### Checkpoint: After S3-3
-
-- [ ] Full pytest (venv)
-- [ ] If HALT: skip S3-6 strength EX; still may do S3-4 / S3-5
-
----
-
-### Task S3-4: Quackle spike
-
-**Description:** Per `benchmark-opponents.md` — install pin, lexicon note, smoke or documented blocker; update opponents doc.
-
-**Acceptance criteria:**
-
-- [ ] Vault note or `DECISION_LOG` **D-S3-Q** with outcome
-- [ ] No strength claim without fair protocol
-
-**Verification:** Command log in results md or spike doc
-
-**Dependencies:** S3-1
-
-**Scope:** M
-
----
-
-### Task S3-5: Rust depth-2 design note
-
-**Description:** Short design in `AI_Vault/experiments/` or `docs/spec/` addendum: fixtures, cap_ms behavior, parity scope (match EX-017 formula family).
-
-**Acceptance criteria:**
-
-- [ ] Linked from plan; lists files to touch in S3-6–S3-7
-
-**Verification:** Reviewable markdown
-
-**Dependencies:** S3-1
-
-**Scope:** S
-
----
-
-### Task S3-6: Rust depth-2 implementation + parity tests
-
-**Description:** Extend `scrabble_native` search path for `rollout_depth=2` (legacy utility); tests vs Python `SearchAgent` on fixed fixtures.
-
-**Acceptance criteria:**
-
-- [ ] `maturin develop` documented in checkpoint
-- [ ] New/extended tests pass; **no** default promotion
-
-**Verification:** `pytest tests/test_rust_search_parity.py` (and new tests) + full suite
-
-**Dependencies:** S3-5
-
-**Files:** `scrabble_native/src/search.rs`, `scrabble_engine/agents.py`, `native_bridge.py`, tests
-
-**Scope:** L
-
----
-
-### Task S3-7: Wire `SearchAgent` rust eligibility for depth 2
-
-**Description:** `_rust_rollout_eligible` includes depth==2 when kwargs match champion family; fallback to Python if rust returns None.
-
-**Acceptance criteria:**
-
-- [ ] Full game parity test green (`test_rust_full_game_parity.py` or depth-2 variant)
-- [ ] `search_rollout_depth=2` uses rust when eligible
-
-**Verification:** focused pytest + full suite
-
-**Dependencies:** S3-6
-
-**Scope:** M
-
----
-
-### Task S3-8: Session checkpoint + registry
-
-**Description:** Update `EXPERIMENT_REGISTRY`, `strength-toward-sc2.md` addendum (EX-048 pointer), checkpoint + DONE packet.
-
-**Acceptance criteria:**
-
-- [ ] `LOOP|open_tasks=0` or explicit HALT reasons for deferred items
-- [ ] Plain language summary per loop template
-
-**Verification:** Checkpoint path cited
-
-**Dependencies:** All prior resolved or skipped
-
-**Scope:** S
-
----
-
-### Checkpoint: S3 exit
-
-- [ ] Spec success criteria addressed or explicitly deferred with decision rows
-- [ ] `CONSTRAINTS.md` unchanged to hide failures
+Track **A** (`S4-A-cgp-oracle`): **COMPLETE** — see `tasks/plan.md` appendix and session57 checkpoint.

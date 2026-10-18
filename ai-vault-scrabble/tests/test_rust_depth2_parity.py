@@ -1,0 +1,55 @@
+"""S3-D2: Rust depth-2 rollout matches Python SearchAgent on fixed fixtures."""
+
+from __future__ import annotations
+
+import pytest
+
+from scrabble_engine.agents import SearchAgent
+from scrabble_engine.board import Board
+from scrabble_engine.game import ENDGAME_DOUBLE, PublicView
+from scrabble_engine.lexicon import Lexicon
+from scrabble_engine.tiles import Tile
+from collections import Counter
+
+pytest.importorskip("scrabble_native")
+
+WORDS = Lexicon(["AT", "TA", "ATE", "EAT", "TEA", "ETA", "CAT", "HAT", "ACT", "AA", "HI", "THE"])
+
+
+def _view(board, rack, *, bag_count=40):
+    return PublicView(
+        board=board,
+        rack=tuple(rack),
+        unseen=Counter({"E": 7, "S": 3, "R": 2, "A": 5, "T": 4}),
+        opponent_rack_size=7,
+        bag_count=bag_count,
+        scores=(0, 0),
+        player=0,
+        lexicon=WORDS,
+        endgame_mode=ENDGAME_DOUBLE,
+        consecutive_zeros=0,
+    )
+
+
+def _depth2_agent(seed: int = 11):
+    return SearchAgent(
+        seed=seed,
+        candidates=4,
+        trials=3,
+        exact_endgame=False,
+        reply_eval="max_score",
+        rollout_utility="legacy",
+        rollout_depth=2,
+        rollout_depth_ms_cap=2500.0,
+        reject_score_sacrifice_override=True,
+    )
+
+
+def test_depth2_search_matches_python_opening(monkeypatch):
+    rack = [Tile("A"), Tile("T"), Tile("E"), Tile("S"), Tile("R"), Tile("I"), Tile("N")]
+    view = _view(Board(), rack)
+    monkeypatch.setenv("SCRABBLE_ENGINE", "python")
+    py_move = _depth2_agent().choose(view)
+    monkeypatch.setenv("SCRABBLE_ENGINE", "rust")
+    rust_move = _depth2_agent().choose(view)
+    assert py_move.placement_key() == rust_move.placement_key()

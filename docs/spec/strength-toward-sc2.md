@@ -95,3 +95,8 @@ Defaults locked for S2 (owner thread 2026-10-17 unless overridden):
 
 1. **OSS-only bet:** **No** — require SC-INT prefix continue or adoption before EX-046 OSS prefix.
 2. **Lane 2:** **Sequential** — EX-045 only after EX-044 REJECT or runtime STOP (not parallel with EX-044).
+
+## Addendum v2 (2026-10-18, S3 complete)
+
+- **OSS:** EX-048 (+11.5 / +24.1) and **EX-049** confirmation (+47.0, CI lower +21.0 on 40 games, `20261901+`). See `docs/spec/strength-phase-s3.md`.
+- **Engineering:** Rust depth-2 rollout mechanism (S3-D2); strength match not run — use **EX-050** prereg when pursuing HY-016 on rust path.

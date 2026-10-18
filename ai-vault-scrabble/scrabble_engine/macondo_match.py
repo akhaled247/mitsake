@@ -1,4 +1,4 @@
-"""Play full games: champion SearchAgent vs Macondo HASTY on our RNG contract."""
+"""Play full games: champion SearchAgent vs Macondo on our RNG contract."""
 
 from __future__ import annotations
 
@@ -9,8 +9,15 @@ from .agents import SearchAgent
 from .game import Game, play_match
 from .lexicon import Lexicon
 from .macondo_cgp import game_to_cgp
-from .macondo_client import macondo_hasty_play
+from .macondo_client import macondo_bot_play, macondo_hasty_play
 from .macondo_move import parse_macondo_play_line
+from .macondo_opponents import (
+    CGP_BOT_ORACLE,
+    MacondoOpponentSpec,
+    cgp_bot_helper_path,
+    cgp_bot_timeout_seconds,
+    get_macondo_opponent,
+)
 from .moves import pass_move
 from .rules import IllegalMove
 
@@ -34,10 +41,14 @@ def play_search_vs_macondo(
     game_index: int,
     macondo_exe: Path,
     macondo_cwd: Path,
-    lua_script: Path,
+    lua_script: Path | None,
+    opponent_id: str = "macondo-hasty",
+    opponent_spec: MacondoOpponentSpec | None = None,
+    cgp_bot_exe: Path | None = None,
     max_turns: int = 120,
 ) -> dict:
     """Search sits on even ``game_index`` (match_eval seat rule)."""
+    spec = opponent_spec or get_macondo_opponent(opponent_id)
     game = Game.new(lexicon, seed=game_seed)
     search_seat = 0 if game_index % 2 == 0 else 1
     macondo_seat = 1 - search_seat
@@ -49,9 +60,11 @@ def play_search_vs_macondo(
             return search
         return _MacondoAgent(
             game,
+            spec=spec,
             macondo_exe=macondo_exe,
             macondo_cwd=macondo_cwd,
             lua_script=lua_script,
+            cgp_bot_exe=cgp_bot_exe,
         )
 
     play_match(game, agent_for_turn, max_turns=max_turns)
@@ -66,9 +79,11 @@ def play_search_vs_macondo(
         "end_reason": game.end_reason,
         "truncated": game.end_reason == "turn_limit",
         "wall_seconds": elapsed,
-        "source": "macondo-hasty-gen1",
+        "source": spec.opponent_id,
         "lexicon_label": lexicon.name,
         "search_seat": search_seat,
+        "macondo_oracle": spec.oracle,
+        "macondo_bot_code": spec.bot_code,
     }
 
 
@@ -77,25 +92,40 @@ class _MacondoAgent:
         self,
         game: Game,
         *,
+        spec: MacondoOpponentSpec,
         macondo_exe: Path,
         macondo_cwd: Path,
-        lua_script: Path,
+        lua_script: Path | None,
+        cgp_bot_exe: Path | None,
     ) -> None:
         self._game = game
+        self._spec = spec
         self._macondo_exe = macondo_exe
         self._macondo_cwd = macondo_cwd
         self._lua_script = lua_script
+        self._cgp_bot_exe = cgp_bot_exe or cgp_bot_helper_path(macondo_cwd)
 
     def choose(self, view):  # noqa: ANN001 - agent protocol
         del view
         player = self._game.turn
         cgp = game_to_cgp(self._game, on_turn=player)
-        candidates = macondo_hasty_play(
-            cgp,
-            macondo_exe=self._macondo_exe,
-            macondo_cwd=self._macondo_cwd,
-            lua_script=self._lua_script,
-        )
+        if self._spec.oracle == CGP_BOT_ORACLE:
+            candidates = macondo_bot_play(
+                cgp,
+                bot_code=self._spec.bot_code,
+                cgp_bot_exe=self._cgp_bot_exe,
+                macondo_data_dir=self._macondo_cwd,
+                timeout=cgp_bot_timeout_seconds(self._spec),
+            )
+        else:
+            if self._lua_script is None:
+                raise RuntimeError(f"Lua script required for opponent {self._spec.opponent_id}")
+            candidates = macondo_hasty_play(
+                cgp,
+                macondo_exe=self._macondo_exe,
+                macondo_cwd=self._macondo_cwd,
+                lua_script=self._lua_script,
+            )
         for play_line in candidates:
             try:
                 return parse_macondo_play_line(self._game.board, play_line, self._game.lexicon)

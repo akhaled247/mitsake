@@ -44,6 +44,12 @@ def test_merge_external_produces_match_eval_summary_fields():
     assert len(report["games_detail"]) == 2
 
 
+def test_ex043_manifest_experiment_id_default():
+    from scripts.ex043_macondo_panel import DEFAULT_EX_ID
+
+    assert DEFAULT_EX_ID == "EX-043"
+
+
 def test_cli_manifest_rejects_forbidden_seed():
     proc = subprocess.run(
         [

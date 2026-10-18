@@ -201,7 +201,7 @@ class SearchAgent:
     def _rust_rollout_eligible(self) -> bool:
         return (
             rust_engine_enabled()
-            and self.rollout_depth == 1
+            and self.rollout_depth in (1, 2)
             and not self.pair_trial_samples
             and not self.isolated_trial_sampling
             and not self.equity_reply_flip
@@ -243,9 +243,14 @@ class SearchAgent:
             except (ValueError, FuturesTimeoutError):
                 stats.exact_seconds = time.perf_counter() - exact_started
         if self._rust_rollout_eligible():
-            from .native_bridge import native_search_choose
+            if self.rollout_depth == 2:
+                from .native_bridge import native_search_choose_depth2
 
-            move = native_search_choose(view, self, stats=stats)
+                move = native_search_choose_depth2(view, self, stats=stats)
+            else:
+                from .native_bridge import native_search_choose
+
+                move = native_search_choose(view, self, stats=stats)
             stats.wall_seconds = time.perf_counter() - started
             stats.rollout_elapsed_ms = stats.wall_seconds * 1000.0
             self.last_stats = stats

@@ -190,6 +190,43 @@ def native_search_choose(view: PublicView, agent, stats=None) -> Move | None:
     return scored_tuple_to_move(packed)
 
 
+def native_search_choose_depth2(view: PublicView, agent, stats=None) -> Move | None:
+    """Depth-2 legacy rollout in Rust (S3-D2); mirrors ``SearchAgent._evaluate_depth2``."""
+    import time
+
+    import scrabble_native
+
+    _ensure_trie(view.lexicon)
+    unseen = [(letter, int(count)) for letter, count in view.unseen.items()]
+    started = time.perf_counter()
+    packed, new_rng = scrabble_native.search_choose_depth2(
+        pack_board_cells(view.board),
+        _rack_counts(view.rack),
+        pack_cross_masks(view.board, view.lexicon),
+        unseen,
+        view.opponent_rack_size,
+        view.bag_count,
+        agent.candidates,
+        agent.trials,
+        agent.rollout_depth_ms_cap,
+        agent.reject_score_sacrifice_override,
+        agent.rng.getstate(),
+    )
+    elapsed = time.perf_counter() - started
+    agent.rng.setstate(_normalize_rng_state(new_rng))
+    if stats is not None:
+        stats.root_generations += 1
+        stats.root_gen_seconds += elapsed
+        stats.simulations = agent.candidates * agent.trials
+    elif agent.last_stats is not None:
+        agent.last_stats.root_generations += 1
+        agent.last_stats.root_gen_seconds += elapsed
+        agent.last_stats.simulations = agent.candidates * agent.trials
+    if packed is None:
+        return None
+    return scored_tuple_to_move(packed)
+
+
 def native_solve_exact(game, *, root_player: int | None = None):
     """Rust exact endgame; mirrors ``endgame.solve_exact`` (R1-22)."""
     import scrabble_native

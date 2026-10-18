@@ -1,4 +1,4 @@
-"""Subprocess client for Macondo HASTY move (gen rank 1) on a CGP snapshot."""
+"""Subprocess clients for Macondo moves on a CGP snapshot (Lua gen or CGP bot helper)."""
 
 from __future__ import annotations
 
@@ -103,6 +103,65 @@ def macondo_hasty_play(
     except RuntimeError:
         pass
     raise RuntimeError(f"macondo script missing move: {combined[-1500:]}")
+
+
+def normalize_bot_short_description(desc: str) -> str:
+    """Map Macondo ``move.ShortDescription`` to ``parse_macondo_play_line`` tokens."""
+    text = desc.strip()
+    upper = text.upper()
+    if upper in {"(PASS)", "PASS"}:
+        return "PASS"
+    if upper.startswith("(EXCH "):
+        inner = text[6:].rstrip(")")
+        return f"EXCH {inner}"
+    return text.strip()
+
+
+def _plays_from_helper_stdout(combined: str) -> list[str]:
+    for line in combined.splitlines():
+        if line.strip().startswith("PLAY:"):
+            payload = line.split("PLAY:", 1)[1].strip()
+            return [normalize_bot_short_description(payload)]
+    raise RuntimeError(f"macondo-cgp-bot missing PLAY line: {combined[-1500:]}")
+
+
+def macondo_bot_play(
+    cgp: str,
+    *,
+    bot_code: str,
+    cgp_bot_exe: Path,
+    macondo_data_dir: Path,
+    timeout: float = 180.0,
+) -> list[str]:
+    """Invoke ``macondo-cgp-bot`` (BestPlay for ``bot_code`` on CGP)."""
+    with tempfile.NamedTemporaryFile("w", delete=False, suffix=".cgp", encoding="utf-8") as handle:
+        handle.write(cgp)
+        cgp_path = handle.name
+    env = os.environ.copy()
+    env["CGP_FILE"] = cgp_path
+    env["MACONDO_BOT_CODE"] = bot_code
+    env["MACONDO_DIR"] = str(macondo_data_dir)
+    env["MACONDO_BOT_TIMEOUT_SEC"] = str(int(timeout))
+    try:
+        result = subprocess.run(
+            [str(cgp_bot_exe)],
+            cwd=macondo_data_dir,
+            env=env,
+            capture_output=True,
+            text=True,
+            timeout=timeout,
+        )
+    finally:
+        Path(cgp_path).unlink(missing_ok=True)
+    combined = result.stdout + result.stderr
+    if result.returncode != 0:
+        raise RuntimeError(combined[-2000:] or f"macondo-cgp-bot exit {result.returncode}")
+    return _plays_from_helper_stdout(combined)
+
+
+def default_cgp_bot_exe(repo_root: Path | None = None) -> Path:
+    root = repo_root or Path(__file__).resolve().parents[2]
+    return root / ".tools" / "macondo-cgp-bot.exe"
 
 
 def _commit_payload_to_plays(payload: str) -> list[str]:

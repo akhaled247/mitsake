@@ -1,0 +1,12 @@
+-- Repo copy of Macondo EX-043 HASTY oracle (gen rank 1). Sync with .tools/macondo-v0.13.8/scripts/lua/cgp_hasty_move.lua
+local macondo = require("macondo")
+macondo.set("lexicon ENABLE1 english")
+local f = assert(io.open(os.getenv("CGP_FILE"), "r"))
+local cgp = f:read("*l")
+f:close()
+macondo.load("cgp " .. cgp)
+local out = macondo.gen("10")
+print("GEN_TABLE_START")
+print(out)
+print("GEN_TABLE_END")
+macondo.commit("#1")

@@ -1,0 +1,53 @@
+{
+  "games": 1,
+  "wins": 1,
+  "draws": 0,
+  "losses": 0,
+  "score_rate": 1.0,
+  "score_rate_se": null,
+  "score_rate_ci95": null,
+  "mean_spread": 35.0,
+  "spread_se": null,
+  "spread_ci95": null,
+  "agent_a": "search",
+  "agent_b": "macondo",
+  "seed": 20261941,
+  "lexicon": "enable1",
+  "experiment_id": "EX-043",
+  "opponent_version": "v0.13.8+ENABLE1.kwg+cgp-bot",
+  "scheduled_games": 1,
+  "truncated_games": 0,
+  "git_revision": "e619cded36b59a82ee01fdfc433e974980f55d6f",
+  "games_detail": [
+    {
+      "index": 0,
+      "seed": 20261941,
+      "pairing_key": 20261941,
+      "agent_a_starts": true,
+      "scores": [
+        404,
+        369
+      ],
+      "score_a": 404,
+      "score_b": 369,
+      "spread_a": 35,
+      "outcome_a": 1.0,
+      "end_reason": "playout",
+      "truncated": false,
+      "wall_seconds": 52.30519669968635,
+      "external_source": "macondo-no-leave"
+    }
+  ],
+  "total_wall_seconds": 52.30577250011265,
+  "bench_external": true,
+  "candidates": 6,
+  "trials": 4,
+  "search_reply_eval": "max_score",
+  "search_rollout_utility": "legacy",
+  "search_rollout_depth": 1,
+  "search_reject_score_sacrifice_override": true,
+  "opponent_bot": "macondo-no-leave",
+  "macondo_bot_code": "NO_LEAVE_BOT",
+  "macondo_oracle": "cgp_bot",
+  "protocol": "macondo ToCGP(formatForBot); docs/plan/bench-external-protocol.md"
+}

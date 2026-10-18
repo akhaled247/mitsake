@@ -24,7 +24,32 @@ Updated during autonomous P1 / OSS loop. Citations are informal; use for hypothe
 - **EX-048:** Same champion *kwargs* as EX-043, but `SCRABBLE_ENGINE=rust` (D-R1-3): Macondo prefix **+11.5**, main **+24.1** vs **−4.9** in EX-043.
 - **Interpretation:** Implementation constant moved the policy (faster/better rollouts), not the game-theoretic reply model. Like switching from interpreted to JIT’d MCTS in Go engines — same algorithm, different time budget per move.
 
+## 2026-10-18 — Bag order and RNG (CS / simulation)
+
+- Rust depth-2 initially used `HashMap` for simulated bag tiles; **iteration order is undefined**, so shuffle pools differed from Python `Counter` insertion order → **flaky** parity and wrong move ties (horizontal vs vertical equal-score plays).
+- **Fix:** preserve `[(letter, count)]` vec from Python `unseen.items()` through draws (same discipline as CRN / reproducible MC).
+- **Lesson:** In POMDP rollouts, **RNG parity requires structural parity**, not just matching seed — analogous to ensuring identical particle weights order in SMC.
+
 ## Internal reviewer persona (autonomous continue)
 
 - **Feasibility:** Full depth-2 adoption unlikely under 1200 s paired study without rust depth-2 or halving trials.
 - **Still worth:** EX-047 probe is cheap evidence on cap hypothesis; parallel **OSS re-baseline** on current rust champion costs ~5 min and measures north star directly.
+
+## 2026-10-18 — S4 ladder identifiability (POMDP / game theory)
+
+- **Observation:** Macondo Lua exposes `gen`+`commit` (HASTY-style static equity) but not `BestPlay(NO_LEAVE_BOT|LEVEL*)` on CGP (**EX-S4-BOT**).
+- **Implication:** Ladder rungs beyond HASTY are **not measurable** under EX-043 fair protocol until π_o(s) is observable — same as estimating value against an opponent whose policy you cannot query in an MDP.
+- **Decision:** **D-S4-BLOCKED** on rung 2+; **S4-TOP** for feasible default ladder = HASTY (**CLEARED**, EX-049). Elite/simming remain deferred per spec.
+
+## 2026-10-18 — Track A CGP bot oracle (MDP policy query)
+
+- **Fix:** External `BestPlay(bot_code)` on CGP restores **policy observability** for static bots (game-theoretic: you can simulate π_o before estimating win rate).
+- **Policy collapse:** Without `leaves.klv2` for ENABLE1, `HASTY_BOT` and `NO_LEAVE_BOT` **BestPlay** coincide (both score-heavy); distinction vs ladder HASTY uses **Lua gen#1** ≠ **NO_LEAVE BestPlay** (A-6).
+- **BestPlay(HASTY) ≠ gen#1** on ~14% smoke CGPs — different π paths; keep HASTY on Lua for continuity with EX-049.
+- **EX-051:** Rung 2 prefix **significant_win** — empirical V^π high vs NO_LEAVE; not promotion.
+
+## 2026-10-18 — HASTY_PLUS_ENDGAME modular controller (CS / hybrid systems)
+
+- **Observation:** `HASTY_PLUS_ENDGAME_BOT` routes through `eliteBestPlay` but `HasSimming` is false, so `simmer` is never constructed; opening `unseen > 14` calls `simmer.Threads()` → panic.
+- **Analogy:** Hierarchical controller (endgame module + MC rollouts) invoked without wiring the rollout submodule — like a options framework where the high-level policy calls a low-level skill that was never registered.
+- **Decision:** **D-S4-HPEG** — skip ladder rung 3; static/level bots (10 ids) pass **A-8** `--fast-only` smoke. Simming rungs remain separate runtime gate.

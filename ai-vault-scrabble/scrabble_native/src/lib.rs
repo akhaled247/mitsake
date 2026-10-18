@@ -463,6 +463,51 @@ fn search_choose(
     Ok((play.map(|p| scored_to_tuple(&p)), new_rng))
 }
 
+#[pyfunction]
+fn search_choose_depth2(
+    py: Python<'_>,
+    board: &[u8],
+    rack_counts: Vec<i32>,
+    cross_masks: Vec<u32>,
+    unseen: Vec<(String, u32)>,
+    opponent_rack_size: usize,
+    bag_count: usize,
+    candidates: usize,
+    trials: usize,
+    cap_ms: f64,
+    reject_score_sacrifice: bool,
+    rng_state: Bound<'_, PyAny>,
+) -> PyResult<(
+    Option<(i32, String, usize, usize, String, Vec<(usize, usize, u8, bool)>, Vec<String>)>,
+    Py<PyAny>,
+)> {
+    parse_cross_masks(&cross_masks)?;
+    let board_arr = parse_board(board)?;
+    let rack = parse_rack(&rack_counts)?;
+    let trie_guard = TRIE
+        .lock()
+        .map_err(|_| PyValueError::new_err("trie lock poisoned"))?;
+    let trie = trie_guard
+        .as_ref()
+        .ok_or_else(|| PyValueError::new_err("call init_trie first"))?;
+    let (play, new_rng) = search::search_choose_depth2(
+        py,
+        &board_arr,
+        &rack,
+        &cross_masks,
+        &unseen,
+        opponent_rack_size,
+        bag_count,
+        candidates,
+        trials,
+        cap_ms,
+        reject_score_sacrifice,
+        rng_state.into(),
+        trie,
+    )?;
+    Ok((play.map(|p| scored_to_tuple(&p)), new_rng))
+}
+
 #[pymodule]
 fn scrabble_native(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(trie_contains, m)?)?;
@@ -475,6 +520,7 @@ fn scrabble_native(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(list_plays, m)?)?;
     m.add_function(wrap_pyfunction!(heuristic_choose, m)?)?;
     m.add_function(wrap_pyfunction!(search_choose, m)?)?;
+    m.add_function(wrap_pyfunction!(search_choose_depth2, m)?)?;
     m.add_function(wrap_pyfunction!(solve_exact_endgame, m)?)?;
     Ok(())
 }

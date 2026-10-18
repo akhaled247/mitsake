@@ -1,6 +1,6 @@
 # Spec: Strength phase S3 — OSS hardening and next search lever
 
-**Status:** Draft v1 (2026-10-18) — **awaiting owner approval**  
+**Status:** Approved v1 (2026-10-18) — **S3 implementation complete** (session 54, 2026-10-18); see checkpoint `2026-10-18-session54-s3-complete.md`  
 **Parent:** [`scrabble-strength-initiative.md`](scrabble-strength-initiative.md), [`strength-toward-sc2.md`](strength-toward-sc2.md)  
 **Capability map:** [`CAPABILITY-MAP-strength-s3.md`](CAPABILITY-MAP-strength-s3.md)  
 **Quality contract:** [`CONSTRAINTS.md`](../../CONSTRAINTS.md)
@@ -121,4 +121,4 @@ Match existing experiment runners (`ex047_depth2_cap_rust.py`): explicit `EX_ID`
 
 ## Approval
 
-- [ ] Owner approves this spec (or lists edits) before **Phase 4 implementation** begins.
+- [x] Owner approved 2026-10-18 (in-thread). Implementation completed 2026-10-18 (autonomous S3 loop).

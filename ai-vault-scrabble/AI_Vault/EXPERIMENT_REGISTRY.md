@@ -44,6 +44,8 @@
 | EX-045 | HY-045 depth-2 vs depth-1 on rust path | Profile pass; probe 4+4 @ 20261761; prefix/main not run | **STOP_AT_RUNTIME_GATE** (D-045). Conservative est. 3157 s > 1200 s | `EX-045_depth2_rust_probe_results.md`, `EX-045_depth2_rust_probe_20261761_4games.json` |
 | EX-047 | HY-047 depth-2 @ 1200 ms cap vs depth-1 @ 2500 ms | Profile pass; probe STOP | **STOP_AT_RUNTIME_GATE** (D-047). Conservative **2089 s** | `EX-047_depth2_cap_rust_probe_results.md` |
 | EX-048 | OSS remeasure rust champion vs Macondo HASTY | Prefix 10 + main 20 | **PASS** mean spread **+11.5** / **+24.1** (D-048) | `EX-048_oss_baseline_rust_results.md`, `bench-external/EX-048_*` |
+| EX-049 | Macondo confirmation (S3-MAC) | 40 @ `20261901+` | **PASS** mean **+47.0**, CI lower **+21.0** (D-049) | `EX-049_macondo_confirm_results.md`, `bench-external/EX-049_*` |
+| EX-051 | S4 ladder rung 2 `macondo-no-leave` (CGP bot helper) | Prefix 10 @ `20261941+` | **significant_win** mean **+61.6** (ladder probe; D-S4-ORACLE-NL) | `EX-051_macondo_no_leave_results.md`, `bench-external/EX-051_*` |
 
 Controlled variables in EX-001 and EX-002: same lexicon, same endgame mode, same engine, starting seat alternates, each game has its own seed. The agents differ only in how they rank plays. When no play exists they share the exchange fallback, except `random`, which never reaches that fallback while a play exists.
 

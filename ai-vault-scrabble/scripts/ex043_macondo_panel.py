@@ -17,10 +17,18 @@ if str(ROOT) not in sys.path:
 from scrabble_engine.benchmark_seeds import panel_game_seeds, validate_panel_seeds
 from scrabble_engine.lexicon import default_lexicon_path, get_cached_lexicon
 from scrabble_engine.macondo_match import play_search_vs_macondo
+from scrabble_engine.macondo_opponents import (
+    CGP_BOT_ORACLE,
+    DEFAULT_MACONDO_OPPONENT,
+    assert_panel_ready,
+    get_macondo_opponent,
+    require_cgp_bot_helper,
+    resolve_lua_script,
+)
 from scripts.run_bench_external import build_seed_manifest, merge_external_scores
 
 DEFAULT_MACONDO = Path(__file__).resolve().parents[2] / ".tools" / "macondo-v0.13.8"
-EX_ID = "EX-043"
+DEFAULT_EX_ID = "EX-043"
 OPPONENT_VERSION = os.environ.get("EX043_OPPONENT_VERSION", "v0.13.8+ENABLE1.kwg+cgp-bot")
 
 
@@ -33,7 +41,18 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--overwrite", action="store_true")
     parser.add_argument("--lexicon", default=str(default_lexicon_path()))
     parser.add_argument("--smoke-compat", action="store_true", help="run 3-game compat gate first")
+    parser.add_argument(
+        "--experiment-id",
+        default=DEFAULT_EX_ID,
+        help="experiment id for manifest/JSON (default EX-043)",
+    )
+    parser.add_argument(
+        "--macondo-opponent",
+        default=DEFAULT_MACONDO_OPPONENT,
+        help="S4 opponent id (default macondo-hasty)",
+    )
     args = parser.parse_args(argv)
+    ex_id = args.experiment_id
 
     err = validate_panel_seeds(args.base_seed, args.games)
     if err:
@@ -45,9 +64,20 @@ def main(argv: list[str] | None = None) -> int:
 
     macondo_dir = args.macondo_dir
     exe = macondo_dir / "macondo.exe"
-    lua = macondo_dir / "scripts/lua/cgp_hasty_move.lua"
     if not exe.is_file():
         print(f"missing {exe}", file=sys.stderr)
+        return 2
+    try:
+        opp = get_macondo_opponent(args.macondo_opponent)
+        assert_panel_ready(opp)
+        lua = None
+        cgp_bot_exe = None
+        if opp.oracle == CGP_BOT_ORACLE:
+            cgp_bot_exe = require_cgp_bot_helper(macondo_dir)
+        else:
+            lua = resolve_lua_script(args.macondo_opponent, macondo_dir)
+    except (ValueError, FileNotFoundError) as exc:
+        print(str(exc), file=sys.stderr)
         return 2
 
     if args.smoke_compat:
@@ -69,7 +99,7 @@ def main(argv: list[str] | None = None) -> int:
 
     lexicon = get_cached_lexicon(args.lexicon)
     manifest = build_seed_manifest(
-        experiment_id=EX_ID,
+        experiment_id=ex_id,
         base_seed=args.base_seed,
         games=args.games,
         opponent="macondo",
@@ -86,6 +116,9 @@ def main(argv: list[str] | None = None) -> int:
             macondo_exe=exe,
             macondo_cwd=macondo_dir,
             lua_script=lua,
+            opponent_id=opp.opponent_id,
+            opponent_spec=opp,
+            cgp_bot_exe=cgp_bot_exe,
         )
         games.append(row)
         print(
@@ -94,8 +127,10 @@ def main(argv: list[str] | None = None) -> int:
 
     wall = time.perf_counter() - started
     report = merge_external_scores(manifest, games, git_revision=_git_revision(), wall_seconds=wall)
-    report["experiment_id"] = EX_ID
-    report["opponent_bot"] = "macondo-hasty-cgp-bot-format"
+    report["experiment_id"] = ex_id
+    report["opponent_bot"] = opp.opponent_id
+    report["macondo_bot_code"] = opp.bot_code
+    report["macondo_oracle"] = opp.oracle
     report["protocol"] = "macondo ToCGP(formatForBot); docs/plan/bench-external-protocol.md"
     args.json_out.parent.mkdir(parents=True, exist_ok=True)
     args.json_out.write_text(json.dumps(report, indent=2), encoding="utf-8")
