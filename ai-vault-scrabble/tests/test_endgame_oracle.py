@@ -48,6 +48,9 @@ def finished_game(
                 col = 0
                 row += 1
         tile = pool.pop()
+        if tile.is_blank and tile.letter == "?":
+            # Rack blanks on the board need a designated letter for movegen and Rust packing.
+            tile = Tile("E", True)
         game.board.place(row, col, tile)
     game.bag = []
     game.scores = [scores[0], scores[1]]

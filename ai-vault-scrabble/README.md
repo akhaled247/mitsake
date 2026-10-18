@@ -22,7 +22,7 @@ python -m scrabble_engine selfplay --games 20 --seed 20261010 --agent-a heuristi
 python -m scrabble_engine.match_eval --agent-a search --agent-b heuristic --games 20 --seed 20261010 --json-out match_report.json
 ```
 
-Optional: set `SCRABBLE_NATIVE=1` when the `scrabble_native` wheel is installed to use the Rust movegen backend for max-score / best-play helpers. For champion panels with Rust search/movegen, use `python scripts/run_strength_panel.py --base-seed 20261601 --games 40 --search-engine rust` (add `--native-movegen` to accelerate reply max-score helpers).
+Optional: set `SCRABBLE_NATIVE=1` when the `scrabble_native` wheel is installed to use the Rust movegen backend for max-score / best-play helpers. Champion panels: `python scripts/run_strength_panel.py --base-seed 20261601 --games 40 --search-engine rust` — this sets `SCRABBLE_ENGINE=rust`, which enables native movegen on the champion path without also passing `--native-movegen` (use `--native-movegen` only when you need `SCRABBLE_NATIVE=1` while search stays on Python).
 
 A lowercase letter in `--word` is a blank. Coordinates use the usual convention: `8H` is horizontal from row 8 column H, and `H8` is vertical from that square. The word is the whole main word, including letters already on the board.
 

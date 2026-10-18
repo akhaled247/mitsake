@@ -49,7 +49,7 @@ logger = logging.getLogger(__name__)
 
 
 def rust_engine_enabled() -> bool:
-    return os.environ.get("SCRABBLE_ENGINE", "python").strip().lower() == "rust"
+    return os.environ.get("SCRABBLE_ENGINE", "rust").strip().lower() == "rust"
 
 
 class RandomAgent:
@@ -221,7 +221,12 @@ class SearchAgent:
             exact_started = time.perf_counter()
             try:
                 game = game_from_public_view(view)
-                result = solve_exact(game, root_player=view.player)
+                if rust_engine_enabled():
+                    from .native_bridge import native_solve_exact
+
+                    result = native_solve_exact(game, root_player=view.player)
+                else:
+                    result = solve_exact(game, root_player=view.player)
                 stats.exact_seconds = time.perf_counter() - exact_started
                 root_started = time.perf_counter()
                 root_plays = generate_plays(view.board, view.rack, view.lexicon)

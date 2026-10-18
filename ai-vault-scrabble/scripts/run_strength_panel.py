@@ -71,7 +71,7 @@ def main(argv: list[str] | None = None) -> int:
         "--search-engine",
         choices=("python", "rust"),
         default=None,
-        help="set SCRABBLE_ENGINE for the match_eval child (default: inherit environment)",
+        help="set SCRABBLE_ENGINE for the match_eval child (rust => native movegen on champion path; default: inherit environment)",
     )
     parser.add_argument(
         "--native-movegen",

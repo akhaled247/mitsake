@@ -1,4 +1,5 @@
 mod board;
+mod endgame;
 mod evaluate;
 mod game;
 mod heuristic;
@@ -9,6 +10,14 @@ mod rules;
 mod score;
 mod search;
 mod trie;
+
+use std::sync::atomic::{AtomicU64, Ordering};
+
+static TRIE_GENERATION: AtomicU64 = AtomicU64::new(0);
+
+pub(crate) fn trie_generation() -> u64 {
+    TRIE_GENERATION.load(Ordering::SeqCst)
+}
 
 use board::CELLS;
 use game::{apply_exchange, apply_pass, apply_play, snapshot_from_python, snapshot_to_dict, IllegalMove};
@@ -108,6 +117,7 @@ fn init_trie(trie_bytes: &Bound<'_, PyBytes>) -> PyResult<()> {
     let trie = Trie::from_bytes(trie_bytes.as_bytes()).map_err(PyValueError::new_err)?;
     let mut slot = TRIE.lock().map_err(|_| PyValueError::new_err("trie lock poisoned"))?;
     *slot = Some(trie);
+    TRIE_GENERATION.fetch_add(1, Ordering::SeqCst);
     Ok(())
 }
 
@@ -353,6 +363,79 @@ fn heuristic_choose(
 }
 
 #[pyfunction]
+#[pyo3(signature = (
+    endgame_mode,
+    turn,
+    scores,
+    consecutive_zeros,
+    over,
+    rack0,
+    rack1,
+    bag,
+    board,
+    rng_state,
+    end_reason = None,
+    root_player = None,
+))]
+fn solve_exact_endgame(
+    py: Python<'_>,
+    endgame_mode: String,
+    turn: usize,
+    scores: (i32, i32),
+    consecutive_zeros: u32,
+    over: bool,
+    rack0: Vec<String>,
+    rack1: Vec<String>,
+    bag: Vec<String>,
+    board: &[u8],
+    rng_state: Bound<'_, PyAny>,
+    end_reason: Option<String>,
+    root_player: Option<usize>,
+) -> PyResult<(i32, u64, Option<(i32, String, usize, usize, String, Vec<(usize, usize, u8, bool)>, Vec<String>)>, bool)> {
+    let trie_guard = TRIE
+        .lock()
+        .map_err(|_| PyValueError::new_err("trie lock poisoned"))?;
+    let trie = trie_guard
+        .as_ref()
+        .ok_or_else(|| PyValueError::new_err("call init_trie before solve_exact_endgame"))?;
+    let snap = snapshot_from_python(
+        py,
+        endgame_mode,
+        turn,
+        [scores.0, scores.1],
+        consecutive_zeros,
+        over,
+        end_reason,
+        rack0,
+        rack1,
+        bag,
+        board,
+        rng_state,
+    )
+    .map_err(|e| e.into_pyerr())?;
+    let root = root_player.unwrap_or(turn);
+    let result = endgame::solve_exact(&snap, root, trie_generation(), trie)
+        .map_err(PyValueError::new_err)?;
+    let play_tuple = result.best_play.map(|p| {
+        let direction = if p.horizontal {
+            "H".to_string()
+        } else {
+            "V".to_string()
+        };
+        (
+            p.score,
+            p.main_word,
+            p.row,
+            p.col,
+            direction,
+            p.placements,
+            p.words,
+        )
+    });
+    Ok((result.score_diff, result.nodes, play_tuple, result.is_pass))
+}
+
+#[pyfunction]
 fn search_choose(
     py: Python<'_>,
     board: &[u8],
@@ -407,5 +490,6 @@ fn scrabble_native(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(list_plays, m)?)?;
     m.add_function(wrap_pyfunction!(heuristic_choose, m)?)?;
     m.add_function(wrap_pyfunction!(search_choose, m)?)?;
+    m.add_function(wrap_pyfunction!(solve_exact_endgame, m)?)?;
     Ok(())
 }

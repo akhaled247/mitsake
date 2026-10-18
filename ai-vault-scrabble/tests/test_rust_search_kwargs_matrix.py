@@ -17,9 +17,10 @@ UNSUPPORTED = {
 }
 
 
-def test_champion_kwargs_use_rust_rollout():
+def test_champion_kwargs_use_rust_rollout(monkeypatch):
+    monkeypatch.delenv("SCRABBLE_ENGINE", raising=False)
     agent = SearchAgent()
-    assert agent._rust_rollout_eligible() is False  # default python engine
+    assert agent._rust_rollout_eligible() is True
 
 
 def test_rust_matrix_documented():

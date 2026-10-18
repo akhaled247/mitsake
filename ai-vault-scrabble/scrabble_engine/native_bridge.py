@@ -190,6 +190,41 @@ def native_search_choose(view: PublicView, agent, stats=None) -> Move | None:
     return scored_tuple_to_move(packed)
 
 
+def native_solve_exact(game, *, root_player: int | None = None):
+    """Rust exact endgame; mirrors ``endgame.solve_exact`` (R1-22)."""
+    import scrabble_native
+
+    from .endgame import EndgameResult
+    from .moves import pass_move
+
+    lexicon = game.lexicon
+    _ensure_trie(lexicon)
+    data = game.to_dict()
+    rng_state = data["rng_state"]
+    if isinstance(rng_state, list) and len(rng_state) == 3:
+        version, state, gauss = rng_state
+        rng_state = (version, tuple(state), gauss)
+    score_diff, nodes, play_raw, is_pass = scrabble_native.solve_exact_endgame(
+        game.endgame_mode,
+        game.turn,
+        (game.scores[0], game.scores[1]),
+        game.consecutive_zeros,
+        game.over,
+        [t.token() for t in game.racks[0]],
+        [t.token() for t in game.racks[1]],
+        [t.token() for t in game.bag],
+        pack_board_cells(game.board),
+        rng_state,
+        game.end_reason,
+        root_player,
+    )
+    if is_pass or play_raw is None:
+        move = pass_move()
+    else:
+        move = scored_tuple_to_move(play_raw)
+    return EndgameResult(score_diff=score_diff, move=move, nodes=nodes, exact=True)
+
+
 def native_game_apply(snap: dict, move: Move, *, lexicon: Lexicon) -> dict:
     """Apply one move in Rust; returns updated snapshot fields (R1-3)."""
     import scrabble_native

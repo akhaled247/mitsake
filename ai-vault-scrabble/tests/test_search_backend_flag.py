@@ -18,6 +18,8 @@ WORDS = Lexicon(["AT", "TA"])
 
 def test_rust_engine_flag(monkeypatch):
     monkeypatch.delenv("SCRABBLE_ENGINE", raising=False)
+    assert rust_engine_enabled()
+    monkeypatch.setenv("SCRABBLE_ENGINE", "python")
     assert not rust_engine_enabled()
     monkeypatch.setenv("SCRABBLE_ENGINE", "rust")
     assert rust_engine_enabled()

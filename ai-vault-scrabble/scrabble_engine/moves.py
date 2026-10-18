@@ -102,7 +102,7 @@ def generate_plays(board: Board, rack: tuple[Tile, ...] | list[Tile], lexicon: L
 
 def _native_movegen_enabled() -> bool:
     return os.environ.get("SCRABBLE_NATIVE") == "1" or (
-        os.environ.get("SCRABBLE_ENGINE", "python").strip().lower() == "rust"
+        os.environ.get("SCRABBLE_ENGINE", "rust").strip().lower() == "rust"
     )
 
 
