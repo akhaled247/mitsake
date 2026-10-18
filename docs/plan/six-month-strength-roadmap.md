@@ -4,17 +4,21 @@
 **Intent:** [`intent/scrabble-ai.md`](../intent/scrabble-ai.md)  
 **Spec:** [`spec/scrabble-strength-initiative.md`](../spec/scrabble-strength-initiative.md)
 
-**Starting point (vault):** Champion `champion-legacy-depth1`; Search **behind** Heuristic on ENABLE (EX-013 control ~−31 spread). NEXT_ACTIONS: **study reply model**; no new decision rules / depth / score-filter retune without new id.
+**North star (2026-10-18):** **Strongest open-source Scrabble engine** (Macondo ladder through simming/elite). Active plan: [`tasks/plan.md`](../../tasks/plan.md) (`NWL23-MACONDO-ELITE`).
+
+**Starting point (vault):** Champion `champion-guarded-legacy-depth1`, rust backend; **+4.0** vs heuristic on P0 (EX-041/070); fast Macondo ladder cleared; simming **blocked** on `leaves.klv2`.
 
 ---
 
 ## Phase overview
 
 ```text
-P0 Bench ──► P1 Beat heuristic ──► P2 OSS leader ──► P3 Lexicon fairness ──► P4 Human track
-     │              │                      │                  │                    │
-  weeks 1-2      weeks 2-8            weeks 6-14         weeks 10-18          weeks 12-26
+P0 Bench ──► P2 OSS / Macondo supremacy ──► P3 Lexicon fairness ──► P4 Human track
+     │              │ (MITSAKE-STRONGEST)          │                    │
+  weeks 1-2      weeks 4-16                 weeks 10-18          weeks 12-26
 ```
+
+P1 (beat heuristic) remains a **guardrail**, not the primary milestone — see intent doc.
 
 Phases overlap intentionally (speed > rigor when gains are significant).
 

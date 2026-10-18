@@ -1,0 +1,89 @@
+{
+  "experiment_id": "EX-080",
+  "macondo_opponent": "macondo-level5-prob",
+  "base_seed": 20262191,
+  "games": 10,
+  "depth1_json": "AI_Vault\\experiments\\bench-external\\EX-080_level5_depth_compare_20262191_depth1.json",
+  "depth2_json": "AI_Vault\\experiments\\bench-external\\EX-080_level5_depth_compare_20262191_depth2.json",
+  "paired": {
+    "paired_games": 10,
+    "mean_delta_spread": 5.9,
+    "delta_se": 44.427581523193446,
+    "delta_ci95": [
+      -81.17805978545914,
+      92.97805978545915
+    ],
+    "per_game": [
+      {
+        "seed": 20262191,
+        "control_spread_a": -86.0,
+        "treatment_spread_a": 121.0,
+        "delta_spread": 207.0
+      },
+      {
+        "seed": 20262192,
+        "control_spread_a": -66.0,
+        "treatment_spread_a": 68.0,
+        "delta_spread": 134.0
+      },
+      {
+        "seed": 20262193,
+        "control_spread_a": -92.0,
+        "treatment_spread_a": -105.0,
+        "delta_spread": -13.0
+      },
+      {
+        "seed": 20262194,
+        "control_spread_a": 68.0,
+        "treatment_spread_a": -100.0,
+        "delta_spread": -168.0
+      },
+      {
+        "seed": 20262195,
+        "control_spread_a": 121.0,
+        "treatment_spread_a": 63.0,
+        "delta_spread": -58.0
+      },
+      {
+        "seed": 20262196,
+        "control_spread_a": 142.0,
+        "treatment_spread_a": -82.0,
+        "delta_spread": -224.0
+      },
+      {
+        "seed": 20262197,
+        "control_spread_a": -117.0,
+        "treatment_spread_a": -41.0,
+        "delta_spread": 76.0
+      },
+      {
+        "seed": 20262198,
+        "control_spread_a": -17.0,
+        "treatment_spread_a": -67.0,
+        "delta_spread": -50.0
+      },
+      {
+        "seed": 20262199,
+        "control_spread_a": 159.0,
+        "treatment_spread_a": 150.0,
+        "delta_spread": -9.0
+      },
+      {
+        "seed": 20262200,
+        "control_spread_a": -131.0,
+        "treatment_spread_a": 33.0,
+        "delta_spread": 164.0
+      }
+    ]
+  },
+  "depth_compare_gate": "ambiguous",
+  "wall_seconds": 159.04404340032488,
+  "depth1_kwargs": {
+    "search_rollout_depth": 1,
+    "search_rollout_depth_ms_cap": 2500.0
+  },
+  "depth2_kwargs": {
+    "search_rollout_depth": 2,
+    "search_rollout_depth_ms_cap": 1200.0
+  }
+}

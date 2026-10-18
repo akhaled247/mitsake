@@ -35,6 +35,12 @@ Updated during autonomous P1 / OSS loop. Citations are informal; use for hypothe
 - **Feasibility:** Full depth-2 adoption unlikely under 1200 s paired study without rust depth-2 or halving trials.
 - **Still worth:** EX-047 probe is cheap evidence on cap hypothesis; parallel **OSS re-baseline** on current rust champion costs ~5 min and measures north star directly.
 
+## 2026-10-18 — EX-071 trials=8 vs heuristic (bias–variance)
+
+- **SC-RUN passed** (~792 s conservative) but **prefix paired Δ −37.7** vs trials=4 control on seeds `20262131+`.
+- **Stats:** More MC trials shrink variance of the rollout mean but not **model bias** (legacy one-ply utility). Harm is consistent with a sharper estimate of the wrong objective (cf. optimizing a misspecified reward in RL).
+- **Contrast EX-068:** trials=8 helped vs **stochastic** Macondo level5 (opponent policy noise); hurt vs **deterministic** heuristic — opponent class matters for whether particle count is the binding limit.
+
 ## 2026-10-18 — S4 ladder identifiability (POMDP / game theory)
 
 - **Observation:** Macondo Lua exposes `gen`+`commit` (HASTY-style static equity) but not `BestPlay(NO_LEAVE_BOT|LEVEL*)` on CGP (**EX-S4-BOT**).
@@ -53,3 +59,21 @@ Updated during autonomous P1 / OSS loop. Citations are informal; use for hypothe
 - **Observation:** `HASTY_PLUS_ENDGAME_BOT` routes through `eliteBestPlay` but `HasSimming` is false, so `simmer` is never constructed; opening `unseen > 14` calls `simmer.Threads()` → panic.
 - **Analogy:** Hierarchical controller (endgame module + MC rollouts) invoked without wiring the rollout submodule — like a options framework where the high-level policy calls a low-level skill that was never registered.
 - **Decision:** **D-S4-HPEG** — skip ladder rung 3; static/level bots (10 ids) pass **A-8** `--fast-only` smoke. Simming rungs remain separate runtime gate.
+
+## 2026-10-18 — Level-k + variance (EX-060 / EX-068 / EX-069)
+
+- **EX-060:** `LEVEL5_PROBABILISTIC` vs depth-1 → **ambiguous** (+3.8 mean). Opponent mixes over candidate plays; our 4-trial MC estimate of V(s) has high variance (behavioral / POMDP: policy stochasticity on *their* side increases outcome entropy).
+- **EX-068:** trials 4→8 raised mean to +39.9 but CI still crossed 0 — **variance reduction without bias correction** insufficient (standard MC: SE ∝ 1/√N).
+- **EX-069:** depth-2 @ 1200 ms → **significant_win** (+70.8, CI lower +26.6). **Shallow lookahead** adds bias toward better replies vs stochastic level-k bot; EX-050 heuristic prefix still **NO_ADOPT** (+0.40 Δ) — ladder gain ≠ internal heuristic lift.
+
+## 2026-10-18 — Simming data dependency (systems)
+
+- Opening CGP smoke passes for `SIMMING_BOT`; multi-turn panels fail loading `strategy/default/leaves.klv2` for enable1.
+- **Analogy:** Simulator π_o needs environment parameters (leave equity table) not shipped with lexicon kwg alone — partial MDP specification.
+- **D-S4-SIMMING-DATA:** S4-TOP panels (EX-061–065) blocked until strategy files vendored.
+
+## 2026-10-18 — ENABLE1 simming unblock (MDP terminal submodule)
+
+- **Leaves:** No published `ENABLE1.klv2` on liwords CDN; vendor **NWL23** borrow (`vendor_macondo_enable1_leaves.py`) — same as Macondo’s relative-lexicon fallback.
+- **Endgame:** At `bag=0`, `SIMMING_BOT` endgame path errors (`cannot determine alphabet from lexicon name enable1`). **Hierarchical fix:** `effective_cgp_bot_code` switches to `SIMMING_BOT_NO_EG` only when bag empty — options framework: terminal skill unavailable → fall back to registered submodule (cf. skill chaining in robotics).
+- **Evidence:** EX-061 1-game smoke exit 0 after leaves + fallback (seed `20262041`, wall ~311 s).

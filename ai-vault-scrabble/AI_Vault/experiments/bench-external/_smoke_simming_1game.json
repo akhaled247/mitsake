@@ -1,0 +1,53 @@
+{
+  "games": 1,
+  "wins": 0,
+  "draws": 0,
+  "losses": 1,
+  "score_rate": 0.0,
+  "score_rate_se": null,
+  "score_rate_ci95": null,
+  "mean_spread": -247.0,
+  "spread_se": null,
+  "spread_ci95": null,
+  "agent_a": "search",
+  "agent_b": "macondo",
+  "seed": 20262041,
+  "lexicon": "enable1",
+  "experiment_id": "EX-061-smoke",
+  "opponent_version": "v0.13.8+ENABLE1.kwg+cgp-bot",
+  "scheduled_games": 1,
+  "truncated_games": 0,
+  "git_revision": "8c0b02e208b7d87765f8c1ff0523c40ccb462dc5",
+  "games_detail": [
+    {
+      "index": 0,
+      "seed": 20262041,
+      "pairing_key": 20262041,
+      "agent_a_starts": true,
+      "scores": [
+        296,
+        543
+      ],
+      "score_a": 296,
+      "score_b": 543,
+      "spread_a": -247,
+      "outcome_a": 0.0,
+      "end_reason": "playout",
+      "truncated": false,
+      "wall_seconds": 311.01264079939574,
+      "external_source": "macondo-simming"
+    }
+  ],
+  "total_wall_seconds": 311.0129586001858,
+  "bench_external": true,
+  "candidates": 6,
+  "trials": 4,
+  "search_reply_eval": "max_score",
+  "search_rollout_utility": "legacy",
+  "search_rollout_depth": 1,
+  "search_reject_score_sacrifice_override": true,
+  "opponent_bot": "macondo-simming",
+  "macondo_bot_code": "SIMMING_BOT",
+  "macondo_oracle": "cgp_bot",
+  "protocol": "macondo ToCGP(formatForBot); docs/plan/bench-external-protocol.md"
+}

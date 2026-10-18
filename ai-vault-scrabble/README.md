@@ -1,6 +1,6 @@
 # ai-vault-scrabble
 
-Local English Scrabble research engine. The rules follow WESPA tournament play where this version implements them: 15×15 premiums, the English 100-tile set, a 50-point bingo, exchanges only when at least seven tiles remain in the bag, six consecutive zero scores, and the WESPA-recommended going-out adjustment (the player who goes out adds twice the opponent's rack value; the opponent's score stays put). The alternative transfer adjustment is available with `--endgame transfer`.
+Local English Scrabble research engine (**mitsake**). Project goal: **strongest open-source Scrabble engine** on reproducible Macondo ladder benchmarks (Stockfish-of-Scrabble ambition), then progress toward elite human play. The rules follow WESPA tournament play where this version implements them: 15×15 premiums, the English 100-tile set, a 50-point bingo, exchanges only when at least seven tiles remain in the bag, six consecutive zero scores, and the WESPA-recommended going-out adjustment (the player who goes out adds twice the opponent's rack value; the opponent's score stays put). The alternative transfer adjustment is available with `--endgame transfer`.
 
 This is not a CSW24 engine. The bundled lexicon is the public-domain ENABLE list. See `lexicons/ENABLE_ATTRIBUTION.txt`. Results on ENABLE are not tournament results.
 

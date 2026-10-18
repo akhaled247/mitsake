@@ -16,20 +16,29 @@ from .macondo_opponents import (
     MacondoOpponentSpec,
     cgp_bot_helper_path,
     cgp_bot_timeout_seconds,
+    effective_cgp_bot_code,
     get_macondo_opponent,
 )
 from .moves import pass_move
 from .rules import IllegalMove
 
 
-def _search_agent(game_seed: int) -> SearchAgent:
+def _search_agent(
+    game_seed: int,
+    *,
+    candidates: int = 6,
+    trials: int = 4,
+    rollout_depth: int = 1,
+    rollout_depth_ms_cap: float = 2500.0,
+) -> SearchAgent:
     return SearchAgent(
         seed=game_seed,
-        candidates=6,
-        trials=4,
+        candidates=candidates,
+        trials=trials,
         reply_eval="max_score",
         rollout_utility="legacy",
-        rollout_depth=1,
+        rollout_depth=rollout_depth,
+        rollout_depth_ms_cap=rollout_depth_ms_cap,
         reject_score_sacrifice_override=True,
     )
 
@@ -46,13 +55,23 @@ def play_search_vs_macondo(
     opponent_spec: MacondoOpponentSpec | None = None,
     cgp_bot_exe: Path | None = None,
     max_turns: int = 120,
+    search_candidates: int = 6,
+    search_trials: int = 4,
+    search_rollout_depth: int = 1,
+    search_rollout_depth_ms_cap: float = 2500.0,
 ) -> dict:
     """Search sits on even ``game_index`` (match_eval seat rule)."""
     spec = opponent_spec or get_macondo_opponent(opponent_id)
     game = Game.new(lexicon, seed=game_seed)
     search_seat = 0 if game_index % 2 == 0 else 1
     macondo_seat = 1 - search_seat
-    search = _search_agent(game_seed)
+    search = _search_agent(
+        game_seed,
+        candidates=search_candidates,
+        trials=search_trials,
+        rollout_depth=search_rollout_depth,
+        rollout_depth_ms_cap=search_rollout_depth_ms_cap,
+    )
     started = time.perf_counter()
 
     def agent_for_turn(player: int):
@@ -110,9 +129,13 @@ class _MacondoAgent:
         player = self._game.turn
         cgp = game_to_cgp(self._game, on_turn=player)
         if self._spec.oracle == CGP_BOT_ORACLE:
+            bot_code = effective_cgp_bot_code(
+                self._spec.bot_code,
+                tiles_in_bag=len(self._game.bag),
+            )
             candidates = macondo_bot_play(
                 cgp,
-                bot_code=self._spec.bot_code,
+                bot_code=bot_code,
                 cgp_bot_exe=self._cgp_bot_exe,
                 macondo_data_dir=self._macondo_cwd,
                 timeout=cgp_bot_timeout_seconds(self._spec),

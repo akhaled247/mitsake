@@ -28,11 +28,11 @@
 
 ## Objective
 
-Deliver **measurable playing strength** on a six-month clock:
+Deliver **measurable playing strength** on a six-month clock. **North star:** mitsake is the **strongest open-source Scrabble engine** on pinned external opponents (Macondo ladder → simming → elite), measured with artifact-backed panels — analogous to **Stockfish** in chess engines.
 
-1. **Near term:** `SearchAgent` **beats** `HeuristicAgent` on held-out ENABLE panels with evidence strong enough to **promote** champion defaults (vault bar preferred).
-2. **Mid term:** **Lead agreed open-source references** on the same harness (external processes, not imported code).
-3. **Horizon (6 months):** Demonstrate **credible progress toward elite human play** — not merely “better than last month.”
+1. **Primary:** **Beat the strongest Macondo bots** the harness can drive (see [`strength-phase-s4-macondo-ladder.md`](strength-phase-s4-macondo-ladder.md), [`tasks/plan.md`](../../tasks/plan.md)). Paired **depth-2 vs depth-1** on the **same** opponent/seeds decides default search depth for external play.
+2. **Guardrail:** `HeuristicAgent` held-out panels catch regressions and utility bugs; **not** the promotion court for “best engine.”
+3. **Horizon (6 months):** **Credible progress toward elite human play** once engine-vs-engine leadership is established on the ladder.
 
 **User:** Owner running local benchmarks and vault-backed experiments.
 

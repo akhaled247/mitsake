@@ -125,6 +125,29 @@ Add new blocks below as panels are registered (e.g. `20261641` for the next 40-g
 | --- | --- |
 | First probe `base_seed` | `20261941` (`20261941` … `20261950` for 10-game prefix) |
 | EX-052 level1 common | `20261951` (`20261951` … `20261960` for 10-game prefix) |
+| EX-053 level2 common | `20261961` … `20261970` |
+| EX-054 level3 common | `20261971` … `20261980` |
+| EX-055 level4 common | `20261981` … `20261990` |
+| EX-056 level1 prob | `20261991` … `20262000` |
+| EX-057 level2 prob | `20262001` … `20262010` |
+| EX-058 level3 prob | `20262011` … `20262020` |
+| EX-059 level4 prob | `20262021` … `20262030` |
+| EX-060 level5 prob | `20262031` … `20262040` |
+| EX-061 simming | `20262041` … `20262050` |
+| EX-062 simming no-eg | `20262051` … `20262060` |
+| EX-063 simming infer | `20262061` … `20262070` |
+| EX-064 simming infer no-eg | `20262071` … `20262080` |
+| EX-065 fast-ml (S4-TOP) | `20262081` … `20262090` |
+| EX-050 depth-2 SC-RUN probe | `20262101` … `20262104` (4-game timing) |
+| EX-068 level5 re-probe (trials=8) | `20262091` … `20262100` |
+| EX-050 prefix (heuristic) | `20262111` … `20262120` |
+| EX-069 level5 depth-2 re-probe | `20262121` … `20262130` |
+| EX-070 P0 rust remeasure | `20261601` … `20261640` (confirmatory; same block as P0) |
+| EX-071 trials=8 vs 4 (heuristic panel) | probe `20262131`–`20262134`; prefix 10 / main 40 from `base_seed` `20262131` (`20262131`–`20262170`) |
+| EX-072 depth-2 knob (reserved) | `20262171` … `20262180` (register before prereg; after EX-071 block) |
+| EX-070 Macondo level5 stress (P2 E-8) | `20262181` … `20262190` |
+| EX-080 MITSAKE depth compare (level5-prob) | `20262191` … `20262200` (paired d1/d2 prefix) |
+| MITSAKE-STRONGEST simming+ ladder | `20262201` … (reserve +10 per EX-081+) |
 | Rule | New block per probe / improvement re-test; do not reuse `20261901`–`20261940` for adoption claims |
 | Opponent | `--macondo-opponent` from `LADDER_ORDER` in `benchmark-opponents.md` |
 | Spec | `docs/spec/strength-phase-s4-macondo-ladder.md` |

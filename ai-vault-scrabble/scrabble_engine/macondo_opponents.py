@@ -26,6 +26,19 @@ SIMMING_BOT_CODES: Final[frozenset[str]] = frozenset(
     }
 )
 
+# ENABLE1 has no Macondo alphabet mapping; simming endgame (bag empty) panics in
+# ``macondo-cgp-bot``. Use the paired NO_EG bot code for those positions only.
+_SIMMING_EG_FALLBACK: Final[dict[str, str]] = {
+    "SIMMING_BOT": "SIMMING_BOT_NO_EG",
+    "SIMMING_INFER_BOT": "SIMMING_INFER_BOT_NO_EG",
+}
+
+
+def effective_cgp_bot_code(bot_code: str, *, tiles_in_bag: int) -> str:
+    if tiles_in_bag > 0:
+        return bot_code
+    return _SIMMING_EG_FALLBACK.get(bot_code, bot_code)
+
 
 @dataclass(frozen=True, slots=True)
 class MacondoOpponentSpec:

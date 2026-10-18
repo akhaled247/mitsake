@@ -9,9 +9,9 @@
 
 Macondo’s **strongest autoplay bots** (`SIMMING_BOT`, `SIMMING_INFER_BOT`, etc.) run **Monte Carlo simulations** inside Macondo — they are slow and may not expose a simple “one move per CGP” lua hook like HASTY’s `gen` + `commit("#1")`. The old open question was whether S4 **must** include those heavy bots or can stop at fast **static / level** bots. **Your direction:** climb the **default ladder** (CGP-feasible opponents in difficulty order); treat simming as **later rungs** only after the harness can drive them and runtime gates pass — not a separate “optional report only” track.
 
-## Owner objective (2026-10-18)
+## Owner objective (2026-10-18, reaffirmed engine-supremacy)
 
-**Climb until dominant on the hardest default opponent**, not a one-shot survey:
+**mitsake = strongest open-source Scrabble engine** (Stockfish-class ambition). **Climb until dominant on the hardest default opponent**, not a one-shot survey:
 
 1. Play opponents in **fixed difficulty order** (inventory defines order; HASTY already cleared via EX-049).
 2. For each next opponent: **prefix probe** (dip toes) → if crushed, **improvement loop** → re-probe with **new seeds** until **significant win** → advance.

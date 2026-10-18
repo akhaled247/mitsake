@@ -51,6 +51,20 @@ def main(argv: list[str] | None = None) -> int:
         default=DEFAULT_MACONDO_OPPONENT,
         help="S4 opponent id (default macondo-hasty)",
     )
+    parser.add_argument(
+        "--search-trials",
+        type=int,
+        default=None,
+        help="SearchAgent trials override (default champion 4); for preregistered ladder improvement panels",
+    )
+    parser.add_argument(
+        "--search-candidates",
+        type=int,
+        default=None,
+        help="SearchAgent candidates override (default champion 6)",
+    )
+    parser.add_argument("--search-rollout-depth", type=int, default=None)
+    parser.add_argument("--search-rollout-depth-ms-cap", type=float, default=None)
     args = parser.parse_args(argv)
     ex_id = args.experiment_id
 
@@ -106,6 +120,12 @@ def main(argv: list[str] | None = None) -> int:
         opponent_version=OPPONENT_VERSION,
         lexicon_label=lexicon.name,
     )
+    search_trials = 4 if args.search_trials is None else int(args.search_trials)
+    search_candidates = 6 if args.search_candidates is None else int(args.search_candidates)
+    search_rollout_depth = 1 if args.search_rollout_depth is None else int(args.search_rollout_depth)
+    search_rollout_depth_ms_cap = (
+        2500.0 if args.search_rollout_depth_ms_cap is None else float(args.search_rollout_depth_ms_cap)
+    )
     started = time.perf_counter()
     games: list[dict] = []
     for index, game_seed in enumerate(panel_game_seeds(args.base_seed, args.games)):
@@ -119,6 +139,10 @@ def main(argv: list[str] | None = None) -> int:
             opponent_id=opp.opponent_id,
             opponent_spec=opp,
             cgp_bot_exe=cgp_bot_exe,
+            search_trials=search_trials,
+            search_candidates=search_candidates,
+            search_rollout_depth=search_rollout_depth,
+            search_rollout_depth_ms_cap=search_rollout_depth_ms_cap,
         )
         games.append(row)
         print(

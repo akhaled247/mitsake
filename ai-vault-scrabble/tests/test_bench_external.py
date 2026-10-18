@@ -106,3 +106,11 @@ def test_cli_merge_roundtrip(tmp_path):
     merged = json.loads(out_path.read_text(encoding="utf-8"))
     assert merged["wins"] == 1
     assert merged["mean_spread"] == 10.0
+
+
+def test_macondo_match_search_trials_override():
+    from scrabble_engine.macondo_match import _search_agent
+
+    agent = _search_agent(42, trials=8, candidates=5)
+    assert agent.trials == 8
+    assert agent.candidates == 5

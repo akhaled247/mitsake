@@ -1,6 +1,8 @@
 # Constraints — scrabble strength initiative
 
-Last reviewed: 2026-10-16 (autonomous floor; full intake deferred)
+Last reviewed: 2026-10-18 (mission: strongest engine vs Macondo ladder; see `docs/intent/scrabble-ai.md`)
+
+**Mission (mitsake):** Become the **strongest open-source Scrabble engine** on fair Macondo panels (ladder through simming/elite). Heuristic panels are **regression guardrails**, not the primary promotion court for engine-vs-engine leadership.
 
 ## Floor (always block)
 

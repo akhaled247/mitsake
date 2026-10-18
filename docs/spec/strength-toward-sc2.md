@@ -6,9 +6,11 @@
 
 ## Objective
 
-Increase **playing strength** of champion `SearchAgent` using vault-disciplined experiments, then re-attempt **SC-2** only after internal evidence says the change is worth an OSS prefix.
+Increase **playing strength** of champion `SearchAgent` using vault-disciplined experiments toward **strongest-engine** status (beat Macondo through the hardest feasible rungs).
 
-**North star (this initiative):** Heuristic held-out prefix shows **mean spread improvement** vs current champion on a **new seed block**, with runtime within vault ceilings; then OSS prefix mean spread **> 0** vs pinned Macondo HASTY (fair CGP, EX-043 protocol).
+**North star (mitsake):** **OSS / engine supremacy** — significant wins on the Macondo ladder (NWL23; see [`tasks/plan.md`](../../tasks/plan.md)), with paired **depth-2 vs depth-1** panels per rung to choose search depth.
+
+**Guardrail (SC-INT):** Heuristic held-out prefix on **new seeds** when testing a change that might regress internal play; kill if mean spread collapses vs champion baseline. Heuristic improvement is **not** required for external ladder advancement.
 
 **Not in scope:** Re-running EX-036 `max_equity`, retuning HY-001, depth-2 40-game without new prereg + runtime gate, claiming P0/P1 guard panel as OSS win, importing OSS source.
 
@@ -86,7 +88,7 @@ docs/plan/benchmark-seeds.md     # New held-out blocks per EX
 | ID | Criterion | Measurement |
 | --- | --- | --- |
 | **SC-INT** | Internal signal | New EX: 10-game prefix vs heuristic, **new seeds**; kill if mean spread ≤ champion baseline on same seeds; adopt path if ≥ +5 spread per parent spec fast-path **or** full SC-1 bar on 40-game |
-| **SC-2** | OSS leadership | Prefix 10 vs Macondo: mean spread **> 0**; artifact under `bench-external/` + results md |
+| **SC-2** | OSS / engine leadership | Prefix 10 vs Macondo rung: **significant_win** per S4 (mean ≥ +8, CI lower > 0); paired depth compare per [`tasks/plan.md`](../../tasks/plan.md) |
 | **SC-RUN** | Runtime | Prefix projects 40-game combined wall ≤ 1200 s (vault); else STOP_AT_RUNTIME_GATE |
 
 ## Open questions (owner)

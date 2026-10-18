@@ -27,6 +27,10 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--macondo-opponent", default="macondo-hasty")
     parser.add_argument("--overwrite", action="store_true")
     parser.add_argument("--dry-run", action="store_true")
+    parser.add_argument("--search-trials", type=int, default=None)
+    parser.add_argument("--search-candidates", type=int, default=None)
+    parser.add_argument("--search-rollout-depth", type=int, default=None)
+    parser.add_argument("--search-rollout-depth-ms-cap", type=float, default=None)
     args = parser.parse_args(argv)
 
     if args.dry_run:
@@ -49,6 +53,14 @@ def main(argv: list[str] | None = None) -> int:
     ]
     if args.overwrite:
         cmd.append("--overwrite")
+    if args.search_trials is not None:
+        cmd.extend(["--search-trials", str(args.search_trials)])
+    if args.search_candidates is not None:
+        cmd.extend(["--search-candidates", str(args.search_candidates)])
+    if args.search_rollout_depth is not None:
+        cmd.extend(["--search-rollout-depth", str(args.search_rollout_depth)])
+    if args.search_rollout_depth_ms_cap is not None:
+        cmd.extend(["--search-rollout-depth-ms-cap", str(args.search_rollout_depth_ms_cap)])
     proc = subprocess.run(cmd, cwd=ROOT)
     if proc.returncode != 0:
         return proc.returncode

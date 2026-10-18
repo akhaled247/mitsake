@@ -4,7 +4,7 @@ Source: `/interview-me` session. Explicit **yes** from project owner.
 
 ## Outcome
 
-Build a Scrabble engine on a **~6-month path toward competing with the best humans**, beating **open-source bots** along the way — not another year of “champion unchanged” inconclusive panels.
+Build **mitsake** as the **strongest Scrabble engine** in the open-source ecosystem — the **Stockfish of Scrabble**: beat **every serious engine opponent** on a fair, reproducible harness (Macondo ladder through simming/elite first), then use that strength as the base for a **~6-month path toward elite human play**. The heuristic agent remains a **regression sanity check**, not the definition of “best engine.”
 
 ## User
 
@@ -18,7 +18,7 @@ The research loop has produced **signal without adoption** (`SearchAgent` still 
 
 - **Adoption bar (ideal):** Preregistered match where treatment beats control with **95% CI lower bound > 0** and **~+8 mean spread** (existing vault win bar) before promoting champion defaults.
 - **Speed path:** When **significant strength improvements** are visible, **speed > rigor** — faster iteration, looser gates, or default changes **without** waiting for a full inconclusive streak — but not “tune after every peek.”
-- **Milestones:** Clear **OSS leadership** on agreed benchmarks; **meaningful progress toward elite humans within six months** (not deferred to “someday”).
+- **Milestones:** **Dominance on the Macondo difficulty ladder** (default rungs through simming, then elite); **meaningful progress toward elite humans within six months** (not deferred to “someday”).
 
 ## Constraint
 
@@ -38,3 +38,4 @@ The research loop has produced **signal without adoption** (`SearchAgent` still 
 
 - Spec: [`../spec/scrabble-strength-initiative.md`](../spec/scrabble-strength-initiative.md)
 - Plan: [`../plan/six-month-strength-roadmap.md`](../plan/six-month-strength-roadmap.md)
+- **Active engine-supremacy plan:** [`../../tasks/plan.md`](../../tasks/plan.md) (`NWL23-MACONDO-ELITE`)

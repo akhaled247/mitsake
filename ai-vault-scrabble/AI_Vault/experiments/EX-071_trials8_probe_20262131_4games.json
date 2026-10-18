@@ -1,0 +1,108 @@
+{
+  "experiment_id": "EX-071",
+  "stage": "probe",
+  "base_seed": 20262131,
+  "games": 4,
+  "game_seeds": [
+    20262131,
+    20262132,
+    20262133,
+    20262134
+  ],
+  "control": {
+    "budget": "champion_6x4",
+    "summary": {
+      "mean_spread": -86.0,
+      "spread_ci95": [
+        -107.50052402462165,
+        -64.49947597537835
+      ],
+      "wins": 0,
+      "draws": 0,
+      "losses": 4,
+      "score_rate": 0.0
+    },
+    "total_wall_seconds": 26.413609999231994,
+    "kwargs": {
+      "candidates": 6,
+      "trials": 4
+    }
+  },
+  "treatment": {
+    "budget": "6x8_trials",
+    "summary": {
+      "mean_spread": -42.0,
+      "spread_ci95": [
+        -116.75029899605754,
+        32.75029899605754
+      ],
+      "wins": 1,
+      "draws": 0,
+      "losses": 3,
+      "score_rate": 0.25
+    },
+    "total_wall_seconds": 11.365888099186122,
+    "kwargs": {
+      "candidates": 6,
+      "trials": 8
+    }
+  },
+  "paired": {
+    "paired_games": 4,
+    "mean_delta_spread": 44.0,
+    "delta_se": 45.37069538810266,
+    "delta_ci95": [
+      -44.92656296068121,
+      132.92656296068122
+    ],
+    "per_game": [
+      {
+        "seed": 20262131,
+        "control_spread_a": -73.0,
+        "treatment_spread_a": -9.0,
+        "delta_spread": 64.0
+      },
+      {
+        "seed": 20262132,
+        "control_spread_a": -111.0,
+        "treatment_spread_a": -38.0,
+        "delta_spread": 73.0
+      },
+      {
+        "seed": 20262133,
+        "control_spread_a": -63.0,
+        "treatment_spread_a": -149.0,
+        "delta_spread": -86.0
+      },
+      {
+        "seed": 20262134,
+        "control_spread_a": -97.0,
+        "treatment_spread_a": 28.0,
+        "delta_spread": 125.0
+      }
+    ]
+  },
+  "runtime_projection": {
+    "probe_game_walls": [
+      6.817487799562514,
+      16.792252800427377,
+      1.1928701000288129,
+      1.6109992992132902,
+      3.8449517004191875,
+      2.2266832999885082,
+      2.243163399398327,
+      3.0510896993800998
+    ],
+    "probe_wall_cv": 1.0978273867516486,
+    "point_estimate_40game_seconds": 377.79498098418117,
+    "conservative_estimate_40game_seconds": 792.5486576859336,
+    "wall_ceiling_seconds": 1200.0,
+    "runtime_gate_pass": true
+  },
+  "prefix_gate_delta_min": null,
+  "prefix_pass": null,
+  "sc_int_reject": null,
+  "combined_wall_seconds": 39.549079299904406,
+  "movegen_backend": "native",
+  "git_revision": "8c0b02e208b7d87765f8c1ff0523c40ccb462dc5"
+}

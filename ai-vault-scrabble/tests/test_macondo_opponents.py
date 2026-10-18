@@ -8,6 +8,7 @@ from pathlib import Path
 from scrabble_engine.macondo_opponents import (
     DEFAULT_MACONDO_OPPONENT,
     LADDER_ORDER,
+    effective_cgp_bot_code,
     get_macondo_opponent,
     resolve_lua_script,
 )
@@ -15,6 +16,12 @@ from scrabble_engine.s4_ladder_gates import classify_prefix_panel
 
 ROOT = Path(__file__).resolve().parents[1]
 MACONDO = ROOT.parent / ".tools" / "macondo-v0.13.8"
+
+
+def test_effective_cgp_bot_code_endgame_fallback():
+    assert effective_cgp_bot_code("SIMMING_BOT", tiles_in_bag=10) == "SIMMING_BOT"
+    assert effective_cgp_bot_code("SIMMING_BOT", tiles_in_bag=0) == "SIMMING_BOT_NO_EG"
+    assert effective_cgp_bot_code("LEVEL5_PROBABILISTIC", tiles_in_bag=0) == "LEVEL5_PROBABILISTIC"
 
 
 def test_default_opponent_is_hasty():

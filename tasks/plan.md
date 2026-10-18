@@ -1,118 +1,80 @@
-# Implementation plan: S4 ladder climb + Track B improvement loop
+# Implementation plan: NWL23 full migration + Macondo ladder through elite
 
-**Initiative id:** `S4-CLIMB-IMPROVE`  
-**Status:** **ACTIVE** (owner approved 2026-10-18 in-thread)  
+**Initiative id:** `NWL23-MACONDO-ELITE`  
+**Status:** **APPROVED** (owner 2026-10-18)  
 **Quality contract:** [`CONSTRAINTS.md`](../CONSTRAINTS.md)  
-**Specs:** [`docs/spec/strength-phase-s4-macondo-ladder.md`](../docs/spec/strength-phase-s4-macondo-ladder.md), [`docs/spec/strength-toward-sc2.md`](../docs/spec/strength-toward-sc2.md)  
-**Capability map:** [`docs/spec/CAPABILITY-MAP-strength-s4.md`](../docs/spec/CAPABILITY-MAP-strength-s4.md)  
-**Ladder state:** [`ai-vault-scrabble/AI_Vault/S4_ladder_state.md`](../ai-vault-scrabble/AI_Vault/S4_ladder_state.md)
+**Intent:** [`docs/intent/scrabble-ai.md`](../docs/intent/scrabble-ai.md) (#1 goal: Stockfish of Scrabble)  
+**Task list:** [`tasks/todo.md`](todo.md)  
+**Prior initiatives (archived):** [`tasks/archive/initiatives-completed.md`](archive/initiatives-completed.md)  
+**Specs:** [`docs/spec/strength-phase-s4-macondo-ladder.md`](../docs/spec/strength-phase-s4-macondo-ladder.md), [`docs/plan/benchmark-opponents.md`](../docs/plan/benchmark-opponents.md), [`docs/plan/benchmark-seeds.md`](../docs/plan/benchmark-seeds.md)
 
 ## Overview
 
-Climb Macondo opponents **one rung at a time** (measure). When a prefix gate says we’re stuck (**crushed** or **significant_loss**), run **one** preregistered internal strength experiment (Track B starts with **EX-050** rust depth-2 vs heuristic). If that passes its own runtime and adoption rules, **re-probe the same ladder rung on new seeds**—no knob-twiddling between games. Track A (CGP oracle) is done; this initiative is **play → lose? → one sophistication → play again**.
+**Full product switch** to **NWL23** (CSW24 deferred). Rebuild evaluation alignment with Macondo, upgrade Macondo + CGP tooling to the **latest stable** stack that passes full-bot smoke, then **re-climb the entire default Macondo ladder** on NWL23 with **no ENABLE-specific fallbacks** (full `SIMMING_BOT` including endgame). **Exit:** preregistered **significant_win** vs **`macondo-elite`** on a held-out prefix (10 games default; main if ambiguous per S4).
+
+**Promotion court:** Macondo ladder / engine panels primary; heuristic panels **guardrail only** (new NWL23 P0 remeasure).
+
+**Depth policy (unchanged package):** depth-1 @ **2500 ms** vs depth-2 @ **1200 ms** for ladder kwargs (`ex_macondo_depth_compare.py`); matched-cap study optional later.
+
+**Simming strategy:** 1-game probe + SC-RUN timing; if **fast-ml / elite** are faster than simming, **tentatively** climb those rungs first, then return to simming rungs.
+
+**Runtime:** Fast rungs keep **≤1200 s** projected for 40-game mains; simming/elite ceilings set from **SC-RUN** per opponent (prereg per `EX-###`).
+
+ENABLE ladder wins **do not transfer** to NWL23.
 
 ## Architecture decisions
 
 | Decision | Rationale |
 | --- | --- |
-| **Measure vs intervene** | Ladder panels (`ex043` / `s4_macondo_climb`) only **measure**; champion changes only via vault adoption after a named `EX-###`. |
-| **Track B first lever** | EX-050 depth-2 is the first improvement hypothesis (mechanism in tree per **D-S3-D2**); new levers need new `EX-###`, not scope creep on EX-050. |
-| **Skip rung 3** | `macondo-hasty-plus-eg` stays **SKIP** (**D-S4-HPEG**); climb continues at `macondo-level1-common`. |
-| **One opponent per panel EX** | S4 spec; re-test after improvement uses a **new seed block** in `benchmark-seeds.md`. |
-| **Engine** | `SCRABBLE_ENGINE=rust`, champion kwargs unless an adoption record changes them. |
+| **NWL23 canonical** | Tournament English + Macondo-native leaves/GADDAG/simming |
+| **Reproducibility** | Pinned Macondo release + `vendor_macondo_nwl23_data.py` (kwg/klv2); lexicon in every JSON |
+| **Macondo upgrade** | Latest **stable** release + rebuilt `macondo-cgp-bot` |
+| **Equity alignment** | SearchAgent uses **NWL23 leave data**, not ENABLE placeholders |
+| **Bot policy audit** | Vault note: Macondo bot classes vs our reply/rollout assumptions |
+| **No ENABLE fallbacks on NWL** | Full simming bots only on NWL23 CGP path |
+| **Ladder order flex** | Timing probe may run fast-ml/elite before simming |
+| **CSW24** | After elite exit on NWL23 |
 
-## State machine (operational)
+## Dependency graph
 
 ```text
-RUNG := next uncleared in LADDER_ORDER (skip SKIP + CLEARED)
-PROBE: EX-05x prefix (10 games default) vs RUNG opponent
-  significant_win → mark CLEARED (optional main) → RUNG := next
-  crushed | significant_loss | ambiguous-as-loss → IMPROVE
-IMPROVE: preregistered internal EX (Track B: EX-050…)
-  SC-RUN ≤ 1200 s projected → prefix vs heuristic → adoption bar if any
-  → new PROBE on same RUNG, new seeds
+Macondo upgrade + NWL23 data vendor → full CGP smoke
+Lexicon default + CGP NWL23 + tests/docs
+Bot audit → NWL23 equity in SearchAgent
+NWL23 P0 guardrail + seeds
+Depth compare (EX-091) → re-climb fast ladder → timing/simming probe
+→ fast-ml/elite or simming per gate → elite significant_win (EXIT)
 ```
 
-## Task list
+## Ladder & experiment map (indicative)
 
-### Phase 0 — Bootstrap
+Register seeds before prereg (start **`20262231`**). See [`todo.md`](todo.md) for task IDs **N-0…N-25**.
 
-| Id | Task | Acceptance |
+| Phase | EX (indicative) | Purpose |
 | --- | --- | --- |
-| **P-0** | Register **EX-052** seed block `20261951`–`20261960` in `docs/plan/benchmark-seeds.md` | Block documented before prereg cites it |
-| **P-1** | Owner go for Track B recorded (**D-S4-B-APPROVE** in `DECISION_LOG.md`) | Plan + todo reference approval |
+| Guardrail | EX-090 | P0 search vs heuristic, NWL23 |
+| Depth | EX-091 | Paired d1/d2 vs level5-prob |
+| Fast ladder | EX-092–EX-096 | HASTY → level5 |
+| Timing / probe | EX-106–EX-107 | SC-RUN; 1-game simming |
+| Reorder | EX-108–EX-109 | fast-ml, elite if faster |
+| Simming | EX-110–EX-114 | simming family |
+| EXIT | EX-109 or EX-115 | elite significant_win |
 
-**Checkpoint P:** `tasks/todo.md` P-0–P-1 checked; pytest floor still green.
-
-### Phase 1 — Ladder measure (first rung: level 1 common)
-
-| Id | Task | Acceptance |
-| --- | --- | --- |
-| **C-1** | **EX-052** prereg: 10-game prefix vs `macondo-level1-common`, seeds `20261951+`, gates per S4 spec | `AI_Vault/experiments/EX-052_*_preregistration.md` exists before run |
-| **C-2** | Run panel: `s4_macondo_climb.py` or `ex043_macondo_panel.py` with `--overwrite` | JSON under `bench-external/`; gate from `classify_prefix_panel` |
-| **C-3** | Results md + update `S4_ladder_state.md` | Gate class + mean spread recorded; no champion default change from panel alone |
-
-**Checkpoint C:** If gate **significant_win** → optional EX-052 main (20–40 games, **new** seeds) then advance to **C-4** (next rung). If **stuck** → Phase 2.
-
-### Phase 2 — Track B improvement (EX-050 depth-2)
-
-| Id | Task | Acceptance |
-| --- | --- | --- |
-| **B-1** | **EX-050** prereg: rust depth-2 treatment vs depth-1 control, heuristic panel, seeds per `benchmark-seeds.md` (new block) | Prereg before any match |
-| **B-2** | SC-RUN: 4+4 game timing probe; conservative 40-game estimate **≤ 1200 s** | STOP and replan if fail (do not run main) |
-| **B-3** | If B-2 pass: 10-game prefix vs heuristic | Paired Δ + CI in results md |
-| **B-4** | Adoption only if `CHAMPION_REGISTRY` / vault bar met | Otherwise **NO_ADOPT**; may still inform whether to retry ladder |
-| **B-5** | Re-probe **same** ladder rung (e.g. level1): new `EX-053` prereg + **new seeds** | Does not reuse EX-052 seeds |
-
-**Checkpoint B:** Ladder gate **significant_win** on re-probe → mark rung CLEARED → Phase 1 with next opponent.
-
-### Phase 3 — Repeat rungs (level 2–5, prob, then simming)
-
-| Id | Task | Acceptance |
-| --- | --- | --- |
-| **C-4** | For each next opponent in `LADDER_ORDER`: repeat C-1–C-3 (new `EX-###` + seed block each time) | Skip `macondo-hasty-plus-eg`; simming only after fast rungs cleared |
-| **C-5** | Simming rungs: prereg notes `MACONDO_CGP_BOT_TIMEOUT_SIM`; optional smoke without `--fast-only` | Runtime risk called out before 10-game prefix |
-
-**Checkpoint S4-TOP:** **Significant win** vs hardest **default-level** CGP opponent (spec **S4-TOP**). Elite deferred per spec.
-
-## Verification (every checkpoint)
+## Verification
 
 ```text
 cd ai-vault-scrabble
 .\.venv\Scripts\python.exe -m pytest --tb=line --override-ini addopts= -q
 ```
 
-Ladder / improvement claims require artifact JSON + results md under `AI_Vault/experiments/`.
-
 ## Risks and mitigations
 
 | Risk | Impact | Mitigation |
 | --- | --- | --- |
-| EX-050 hits 1200 s wall again | High | STOP at B-2; new EX with lower cap/candidates/trials |
-| Level bots look weak but variance high | Med | Treat ambiguous as loss; optional main only after prefix win |
-| Simming prefix wall time | High | Separate prereg; smoke one move before 10-game panel |
-| Post-hoc seed picking | High | Register seeds before prereg; forbidden list in `benchmark-seeds.md` |
-
-## Open questions
-
-- Optional **EX-052 main** (20 vs 40 games) after prefix win—default **skip main** until a rung is contested.
-- Second improvement lever after EX-050 fails: budget EX vs reply EX—**new prereg**, not decided until EX-050 disposition is recorded.
+| Macondo upgrade breaks CGP helper | High | Pin version; full smoke; rollback |
+| Equity import wrong | High | Audit + unit tests |
+| Simming wall time | High | SC-RUN; defer simming per gate |
 
 ```text
-LOOP|initiative=S4-CLIMB-IMPROVE|constraints=CONSTRAINTS.md|phase=P-0|open_tasks=see tasks/todo.md|track_B=approved
-```
-
----
-
-# Appendix: Track A — CGP bot oracle (COMPLETE)
-
-**Initiative id:** `S4-A-cgp-oracle` · **Completed:** 2026-10-18  
-**Evidence:** `AI_Vault/session_checkpoints/2026-10-18-session57-track-a-a8.md`
-
-| Id | Evidence |
-| --- | --- |
-| A-1–A-8 | `docs/plan/macondo-cgp-bot.md`, helper binary, EX-051, fast smoke, **D-S4-HPEG** |
-
-```text
-LOOP|initiative=S4-A-cgp-oracle|open_tasks=0|last_gate=PASS
+LOOP|initiative=NWL23-MACONDO-ELITE|constraints=CONSTRAINTS.md|exit=elite_significant_win|lexicon=NWL23
 ```

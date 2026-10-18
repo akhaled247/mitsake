@@ -1,0 +1,151 @@
+{
+  "experiment_id": "EX-047",
+  "stage": "prefix",
+  "base_seed": 20262111,
+  "games": 10,
+  "game_seeds": [
+    20262111,
+    20262112,
+    20262113,
+    20262114,
+    20262115,
+    20262116,
+    20262117,
+    20262118,
+    20262119,
+    20262120
+  ],
+  "search_engine": "rust",
+  "control": {
+    "arm": "depth1_champion",
+    "summary": {
+      "mean_spread": 16.0,
+      "spread_ci95": [
+        -63.95849834619068,
+        95.95849834619068
+      ],
+      "wins": 4,
+      "draws": 0,
+      "losses": 6,
+      "score_rate": 0.4
+    },
+    "total_wall_seconds": 19.534970302134752,
+    "kwargs": {
+      "candidates": 6,
+      "trials": 4,
+      "search_exact_endgame": true,
+      "search_reply_eval": "max_score",
+      "search_rollout_utility": "legacy",
+      "search_rollout_depth": 1,
+      "search_rollout_depth_ms_cap": 2500.0,
+      "search_pair_trial_samples": false,
+      "search_isolated_trial_sampling": false,
+      "search_reject_score_sacrifice_override": true
+    }
+  },
+  "treatment": {
+    "arm": "depth2_cap1200",
+    "summary": {
+      "mean_spread": 16.4,
+      "spread_ci95": [
+        -61.41043659218645,
+        94.21043659218645
+      ],
+      "wins": 6,
+      "draws": 0,
+      "losses": 4,
+      "score_rate": 0.6
+    },
+    "total_wall_seconds": 29.91578940115869,
+    "kwargs": {
+      "candidates": 6,
+      "trials": 4,
+      "search_exact_endgame": true,
+      "search_reply_eval": "max_score",
+      "search_rollout_utility": "legacy",
+      "search_rollout_depth": 2,
+      "search_rollout_depth_ms_cap": 1200.0,
+      "search_pair_trial_samples": false,
+      "search_isolated_trial_sampling": false,
+      "search_reject_score_sacrifice_override": true
+    }
+  },
+  "paired": {
+    "paired_games": 10,
+    "mean_delta_spread": 0.4,
+    "delta_se": 19.55857299952575,
+    "delta_ci95": [
+      -37.93480307907047,
+      38.73480307907047
+    ],
+    "per_game": [
+      {
+        "seed": 20262111,
+        "control_spread_a": 165.0,
+        "treatment_spread_a": 39.0,
+        "delta_spread": -126.0
+      },
+      {
+        "seed": 20262112,
+        "control_spread_a": -15.0,
+        "treatment_spread_a": 77.0,
+        "delta_spread": 92.0
+      },
+      {
+        "seed": 20262113,
+        "control_spread_a": -74.0,
+        "treatment_spread_a": -53.0,
+        "delta_spread": 21.0
+      },
+      {
+        "seed": 20262114,
+        "control_spread_a": -30.0,
+        "treatment_spread_a": 54.0,
+        "delta_spread": 84.0
+      },
+      {
+        "seed": 20262115,
+        "control_spread_a": 279.0,
+        "treatment_spread_a": 279.0,
+        "delta_spread": 0.0
+      },
+      {
+        "seed": 20262116,
+        "control_spread_a": 79.0,
+        "treatment_spread_a": 79.0,
+        "delta_spread": 0.0
+      },
+      {
+        "seed": 20262117,
+        "control_spread_a": -154.0,
+        "treatment_spread_a": -172.0,
+        "delta_spread": -18.0
+      },
+      {
+        "seed": 20262118,
+        "control_spread_a": -5.0,
+        "treatment_spread_a": -47.0,
+        "delta_spread": -42.0
+      },
+      {
+        "seed": 20262119,
+        "control_spread_a": -102.0,
+        "treatment_spread_a": -121.0,
+        "delta_spread": -19.0
+      },
+      {
+        "seed": 20262120,
+        "control_spread_a": 17.0,
+        "treatment_spread_a": 29.0,
+        "delta_spread": 12.0
+      }
+    ]
+  },
+  "runtime_projection": null,
+  "prefix_gate_delta_min": 5.0,
+  "prefix_pass": false,
+  "sc_int_reject": false,
+  "combined_wall_seconds": 51.29070129990578,
+  "movegen_backend": "native",
+  "git_revision": "8c0b02e208b7d87765f8c1ff0523c40ccb462dc5"
+}
