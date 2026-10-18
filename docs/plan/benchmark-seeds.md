@@ -148,6 +148,7 @@ Add new blocks below as panels are registered (e.g. `20261641` for the next 40-g
 | EX-070 Macondo level5 stress (P2 E-8) | `20262181` … `20262190` |
 | EX-080 MITSAKE depth compare (level5-prob) | `20262191` … `20262200` (paired d1/d2 prefix) |
 | MITSAKE-STRONGEST simming+ ladder | `20262201` … (reserve +10 per EX-081+) |
+| NWL23 ladder / EX-090+ (post infra) | `20262231` … (register +10 per EX; see `tasks/archive/todo-nwl23-ladder-open.md`) |
 | Rule | New block per probe / improvement re-test; do not reuse `20261901`–`20261940` for adoption claims |
 | Opponent | `--macondo-opponent` from `LADDER_ORDER` in `benchmark-opponents.md` |
 | Spec | `docs/spec/strength-phase-s4-macondo-ladder.md` |

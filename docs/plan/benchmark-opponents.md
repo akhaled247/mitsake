@@ -6,7 +6,7 @@ Open-source engines are **opponents and test harnesses only** — no importing Q
 
 | Opponent | Version / commit | Lexicon (target) | Status |
 | --- | --- | --- | --- |
-| Macondo | `14c080b57608` / runtime **v0.13.8** | **enable1** (`ENABLE1.kwg` from repo `enable1.txt`) | EX-042 prefix **−3.6** (unfair CGP); EX-043 fair CGP prefix **−4.9** (**REJECT**) |
+| Macondo | `14c080b57608` / runtime **v0.13.8** | **NWL23** (`NWL23.kwg` + `NWL23.klv2` via `vendor_macondo_nwl23_data.py`); ENABLE1 legacy for rust parity fixtures | NWL23 full CGP smoke **PASS** (2026-10-18); ENABLE ladder wins non-transferable (**D-NWL23-SUPERSEDE**) |
 | Quackle | `35e11bb21a3b` (2026-10-13; vault review) | ENABLE-fair TBD (Collins/NASPA binaries in tree) | **S3 spike HALT** — no binary in `.tools/`; see `AI_Vault/experiments/EX-S3-Q_quackle_spike.md` (**D-S3-Q**) |
 
 Owner may substitute a **release tag** built from the Macondo commit above; record the tag string in artifact JSON `opponent_version`.

@@ -1,7 +1,7 @@
 # Implementation plan: NWL23 full migration + Macondo ladder through elite
 
 **Initiative id:** `NWL23-MACONDO-ELITE`  
-**Status:** **APPROVED** (owner 2026-10-18)  
+**Status:** **INFRA COMPLETE** (2026-10-18) — ladder strength court → [`tasks/archive/todo-nwl23-ladder-open.md`](archive/todo-nwl23-ladder-open.md)  
 **Quality contract:** [`CONSTRAINTS.md`](../CONSTRAINTS.md)  
 **Intent:** [`docs/intent/scrabble-ai.md`](../docs/intent/scrabble-ai.md) (#1 goal: Stockfish of Scrabble)  
 **Task list:** [`tasks/todo.md`](todo.md)  

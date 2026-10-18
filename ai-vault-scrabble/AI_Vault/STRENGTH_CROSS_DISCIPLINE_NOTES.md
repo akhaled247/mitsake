@@ -75,5 +75,6 @@ Updated during autonomous P1 / OSS loop. Citations are informal; use for hypothe
 ## 2026-10-18 — ENABLE1 simming unblock (MDP terminal submodule)
 
 - **Leaves:** No published `ENABLE1.klv2` on liwords CDN; vendor **NWL23** borrow (`vendor_macondo_enable1_leaves.py`) — same as Macondo’s relative-lexicon fallback.
+- **KWG → text (2026-10-18):** Tournament words for `scrabble_engine` exported via DAWG root enumeration (`kwg_reader.py`); GADDAG root over-counts paths (MDP state-space blow-up analogy). NASPA text list is licensed separately; kwg export aligns engine words with Macondo panels.
 - **Endgame:** At `bag=0`, `SIMMING_BOT` endgame path errors (`cannot determine alphabet from lexicon name enable1`). **Hierarchical fix:** `effective_cgp_bot_code` switches to `SIMMING_BOT_NO_EG` only when bag empty — options framework: terminal skill unavailable → fall back to registered submodule (cf. skill chaining in robotics).
 - **Evidence:** EX-061 1-game smoke exit 0 after leaves + fallback (seed `20262041`, wall ~311 s).

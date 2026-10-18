@@ -25,7 +25,7 @@ def test_cgp_nonempty_for_new_game():
     lex = get_cached_lexicon(str(default_lexicon_path()))
     game = Game.new(lex, seed=20261681)
     cgp = game_to_cgp(game, on_turn=0)
-    assert "lex ENABLE1" in cgp
+    assert "lex NWL23" in cgp
     assert cgp.startswith("15/")
 
 

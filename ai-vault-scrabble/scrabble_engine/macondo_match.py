@@ -16,6 +16,7 @@ from .macondo_opponents import (
     MacondoOpponentSpec,
     cgp_bot_helper_path,
     cgp_bot_timeout_seconds,
+    cgp_lexicon_from_game_lexicon,
     effective_cgp_bot_code,
     get_macondo_opponent,
 )
@@ -127,11 +128,13 @@ class _MacondoAgent:
     def choose(self, view):  # noqa: ANN001 - agent protocol
         del view
         player = self._game.turn
-        cgp = game_to_cgp(self._game, on_turn=player)
+        lex_token = cgp_lexicon_from_game_lexicon(self._game.lexicon.name)
+        cgp = game_to_cgp(self._game, on_turn=player, lexicon=lex_token)
         if self._spec.oracle == CGP_BOT_ORACLE:
             bot_code = effective_cgp_bot_code(
                 self._spec.bot_code,
                 tiles_in_bag=len(self._game.bag),
+                cgp_lexicon=lex_token,
             )
             candidates = macondo_bot_play(
                 cgp,

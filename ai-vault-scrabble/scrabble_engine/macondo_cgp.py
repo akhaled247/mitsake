@@ -28,7 +28,7 @@ def _rack_string(rack: list[Tile]) -> str:
     return "".join(tile.letter.lower() if tile.is_blank else tile.letter for tile in rack)
 
 
-def game_to_cgp(game: Game, *, on_turn: int, lexicon: str = "ENABLE1", hide_opponent_rack: bool = True) -> str:
+def game_to_cgp(game: Game, *, on_turn: int, lexicon: str = "NWL23", hide_opponent_rack: bool = True) -> str:
     """Build a CGP line for Macondo ``load cgp``.
 
     Macondo ``NewFromSnapshot`` assumes the player to move is index 0 (first rack

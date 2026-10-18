@@ -20,8 +20,18 @@ MACONDO = ROOT.parent / ".tools" / "macondo-v0.13.8"
 
 def test_effective_cgp_bot_code_endgame_fallback():
     assert effective_cgp_bot_code("SIMMING_BOT", tiles_in_bag=10) == "SIMMING_BOT"
-    assert effective_cgp_bot_code("SIMMING_BOT", tiles_in_bag=0) == "SIMMING_BOT_NO_EG"
-    assert effective_cgp_bot_code("LEVEL5_PROBABILISTIC", tiles_in_bag=0) == "LEVEL5_PROBABILISTIC"
+    assert (
+        effective_cgp_bot_code("SIMMING_BOT", tiles_in_bag=0, cgp_lexicon="ENABLE1")
+        == "SIMMING_BOT_NO_EG"
+    )
+    assert (
+        effective_cgp_bot_code("LEVEL5_PROBABILISTIC", tiles_in_bag=0, cgp_lexicon="ENABLE1")
+        == "LEVEL5_PROBABILISTIC"
+    )
+    assert (
+        effective_cgp_bot_code("SIMMING_BOT", tiles_in_bag=0, cgp_lexicon="NWL23")
+        == "SIMMING_BOT"
+    )
 
 
 def test_default_opponent_is_hasty():

@@ -34,10 +34,28 @@ _SIMMING_EG_FALLBACK: Final[dict[str, str]] = {
 }
 
 
-def effective_cgp_bot_code(bot_code: str, *, tiles_in_bag: int) -> str:
+def effective_cgp_bot_code(
+    bot_code: str,
+    *,
+    tiles_in_bag: int,
+    cgp_lexicon: str = "NWL23",
+) -> str:
     if tiles_in_bag > 0:
         return bot_code
+    lex = cgp_lexicon.upper().replace("ENABLE1", "ENABLE1")
+    if lex not in ("ENABLE1", "ENABLE"):
+        return bot_code
     return _SIMMING_EG_FALLBACK.get(bot_code, bot_code)
+
+
+def cgp_lexicon_from_game_lexicon(name: str) -> str:
+    """Map engine lexicon stem to Macondo CGP lex token."""
+    stem = name.strip().lower()
+    if stem in ("enable1", "enable"):
+        return "ENABLE1"
+    if stem in ("nwl23", "nwl2023"):
+        return "NWL23"
+    return name.upper()
 
 
 @dataclass(frozen=True, slots=True)

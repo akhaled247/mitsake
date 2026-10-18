@@ -33,10 +33,17 @@ def tile_leave(tile: Tile) -> float:
     return TILE_LEAVE[tile.letter]
 
 
-def leave_value(letters: list[str]) -> float:
+def leave_value(letters: list[str], *, lexicon_name: str | None = None) -> float:
     """Value of the tiles left on the rack after a play. `letters` uses '?' for a blank."""
     if not letters:
         return 0.0
+    stem = (lexicon_name or "").strip().lower()
+    if stem in ("nwl23", "nwl2023"):
+        from .klv2_reader import nwl23_leave_value
+
+        macondo_leave = nwl23_leave_value(letters)
+        if macondo_leave is not None:
+            return macondo_leave
     value = 0.0
     counts: dict[str, int] = {}
     for letter in letters:
@@ -92,10 +99,16 @@ def remaining_letters(rack: tuple[Tile, ...] | list[Tile], placements: tuple[Pla
     return ["?" if tile.is_blank else tile.letter for tile in pool]
 
 
-def equity(board: Board, rack: tuple[Tile, ...] | list[Tile], move: Move) -> float:
+def equity(
+    board: Board,
+    rack: tuple[Tile, ...] | list[Tile],
+    move: Move,
+    *,
+    lexicon_name: str | None = None,
+) -> float:
     if move.kind != "play":
         return -1_000_000.0
     leave = remaining_letters(rack, move.placements)
-    return move.score + leave_value(leave) - exposure_penalty(board, move.placements)
+    return move.score + leave_value(leave, lexicon_name=lexicon_name) - exposure_penalty(board, move.placements)
 
 

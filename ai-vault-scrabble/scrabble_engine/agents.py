@@ -90,7 +90,10 @@ class GreedyAgent:
             plays,
             key=lambda move: (
                 move.score,
-                leave_value(remaining_letters(view.rack, move.placements)),
+                leave_value(
+                    remaining_letters(view.rack, move.placements),
+                    lexicon_name=view.lexicon.name,
+                ),
                 tie_key(move),
             ),
         )
@@ -309,7 +312,10 @@ class SearchAgent:
                 trial_records: list[TrialRecord] | None = [] if trace_candidates is not None else None
                 traced_leave = 0.0
                 if trial_records is not None:
-                    traced_leave = leave_value(remaining_letters(view.rack, move.placements))
+                    traced_leave = leave_value(
+                        remaining_letters(view.rack, move.placements),
+                        lexicon_name=view.lexicon.name,
+                    )
                 for trial_index in range(self.trials):
                     stats.simulations += 1
                     if trial_samples is not None:
@@ -429,7 +435,10 @@ class SearchAgent:
         for placement in move.placements:
             after.place(placement.row, placement.col, Tile(placement.letter, placement.is_blank))
         total = 0.0
-        leave = leave_value(remaining_letters(view.rack, move.placements))
+        leave = leave_value(
+            remaining_letters(view.rack, move.placements),
+            lexicon_name=view.lexicon.name,
+        )
         for sampled in drawn:
             stats.simulations += 1
             if equity_reply:
@@ -625,7 +634,10 @@ def _candidate_record(
     trials: list[TrialRecord],
     mean: float,
 ) -> CandidateRecord:
-    leave = leave_value(remaining_letters(view.rack, move.placements))
+    leave = leave_value(
+        remaining_letters(view.rack, move.placements),
+        lexicon_name=view.lexicon.name,
+    )
     replies = [trial.reply_score for trial in trials]
     mean_reply = None if any(reply is None for reply in replies) else sum(replies) / len(replies)
     return CandidateRecord(
@@ -633,7 +645,7 @@ def _candidate_record(
         stable_id=stable_candidate_id(move),
         notation=notation(view.board, move),
         equity_rank=candidate_index + 1,
-        equity=equity(view.board, view.rack, move),
+        equity=equity(view.board, view.rack, move, lexicon_name=view.lexicon.name),
         score=move.score,
         leave=leave,
         exposure=exposure_penalty(view.board, move.placements),
@@ -780,8 +792,11 @@ def _rollout_trial_value(
         stats.opponent_legal_moves_max = reply_summary.count
     reply_score = reply_summary.max_score
     if rollout_utility == "equity_minus_reply_score":
-        return equity(view.board, view.rack, move) - reply_score
-    leave = leave_value(remaining_letters(view.rack, move.placements))
+        return equity(view.board, view.rack, move, lexicon_name=view.lexicon.name) - reply_score
+    leave = leave_value(
+        remaining_letters(view.rack, move.placements),
+        lexicon_name=view.lexicon.name,
+    )
     return move.score - reply_score + leave
 
 
@@ -899,10 +914,13 @@ def _depth2_trial_value(
         return 0.0, False
     counter = counter_search.best
     if counter is None:
-        leave2 = leave_value([_tile_key(tile) for tile in rack2])
+        leave2 = leave_value([_tile_key(tile) for tile in rack2], lexicon_name=view.lexicon.name)
         counter_score = 0
     else:
-        leave2 = leave_value(remaining_letters(rack2, counter.placements))
+        leave2 = leave_value(
+            remaining_letters(rack2, counter.placements),
+            lexicon_name=view.lexicon.name,
+        )
         counter_score = counter.score
     return move.score - reply_score + counter_score + leave2, True
 

@@ -153,7 +153,7 @@ def load_wordlist(path: str | Path) -> Lexicon:
 
 
 def default_lexicon_path() -> Path:
-    return Path(__file__).resolve().parent.parent / "lexicons" / "enable1.txt"
+    return Path(__file__).resolve().parent.parent / "lexicons" / "nwl23.txt"
 
 
 def get_cached_lexicon(path: str) -> Lexicon:
