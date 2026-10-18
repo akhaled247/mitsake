@@ -4,13 +4,13 @@ Plan: [`plan.md`](plan.md)
 Spec: [`docs/spec/rust-engine-rewrite.md`](../docs/spec/rust-engine-rewrite.md)  
 **LOOP:** `LOOP|initiative=R1-P|phase=2|open_tasks=0|constraints=CONSTRAINTS.md+SC-PERF-1|status=DONE`
 
-**Done (evidence in vault, do not re-run):** Phase 1 R1-14–R1-19; Phase 2 R1-21–R1-25, R1-18b, R1-20. Baseline for gate: `R1-12_baseline_python_20261601_40games.json` → **3138.013 s**.
+**Done (evidence in vault, do not re-run):** Phase 1 R1-14–R1-19; Phase 2 R1-21–R1-25, R1-18b, R1-20. Summary: `AI_Vault/experiments/R1_RUST_INTEGRATION_RECORD.md`. Baseline for gate: `R1-12_baseline_python_20261601_40games.json` → **3138.013 s**.
 
 ---
 
 ### Task R1-21: Panel PERF-1 attribution
 
-- [x] `AI_Vault/experiments/R1-21_*.{json,md}` — evidence: `R1-21_panel_attribution_rust.json`, `R1-21_panel_attribution_results.md`
+- [x] Panel attribution metrics — `R1_RUST_INTEGRATION_RECORD.md` § R1-21; re-run via `scripts/r1_21_panel_attribution.py`
 - [x] Verbatim commands; `git_revision` in JSON
 - [x] Documents exact vs `20261612` — **not dominant** (~8% search wall)
 - [x] Verification: `scripts/r1_21_panel_attribution.py`; pytest **281 passed** (session 51)
@@ -48,7 +48,7 @@ Spec: [`docs/spec/rust-engine-rewrite.md`](../docs/spec/rust-engine-rewrite.md)
 
 ### Task R1-25: SC-PERF-1 re-run (Phase 2)
 
-- [x] `R1-25_treatment_rust_20261601_40games.json`, `R1-25_sc_perf_1_results.md` — ratio **0.454**
+- [x] `R1-25_treatment_rust_20261601_40games.json` + `R1_RUST_INTEGRATION_RECORD.md` — ratio **0.454**
 - [x] Pass (≤ **0.50**)
 - [x] Per-seed table includes **20261612** in results md
 - [x] `tests/test_match_eval_rust_backend.py` spot-check exit 0

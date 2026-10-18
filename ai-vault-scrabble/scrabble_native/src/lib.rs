@@ -416,22 +416,7 @@ fn solve_exact_endgame(
     let root = root_player.unwrap_or(turn);
     let result = endgame::solve_exact(&snap, root, trie_generation(), trie)
         .map_err(PyValueError::new_err)?;
-    let play_tuple = result.best_play.map(|p| {
-        let direction = if p.horizontal {
-            "H".to_string()
-        } else {
-            "V".to_string()
-        };
-        (
-            p.score,
-            p.main_word,
-            p.row,
-            p.col,
-            direction,
-            p.placements,
-            p.words,
-        )
-    });
+    let play_tuple = result.best_play.as_ref().map(scored_to_tuple);
     Ok((result.score_diff, result.nodes, play_tuple, result.is_pass))
 }
 

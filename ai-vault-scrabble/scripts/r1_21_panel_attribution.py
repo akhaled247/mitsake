@@ -19,7 +19,9 @@ from scrabble_engine.game import TURN_GUARD, Game, play_match
 from scrabble_engine.lexicon import default_lexicon_path, get_cached_lexicon
 from scrabble_engine.match_eval import _make_side
 
-R1_19_JSON = ROOT / "AI_Vault" / "experiments" / "R1-19_treatment_rust_20261601_40games.json"
+PANEL_TREATMENT_JSON = (
+    ROOT / "AI_Vault" / "experiments" / "R1-25_treatment_rust_20261601_40games.json"
+)
 PANEL_BASE_SEED = 20261601
 MANDATORY_SEEDS = {PANEL_BASE_SEED, 20261612}
 
@@ -47,7 +49,7 @@ def _top_wall_seeds(path: Path, n: int = 5) -> list[int]:
 
 
 def _target_seeds() -> list[int]:
-    top5 = _top_wall_seeds(R1_19_JSON, 5)
+    top5 = _top_wall_seeds(PANEL_TREATMENT_JSON, 5)
     merged = list(MANDATORY_SEEDS) + [s for s in top5 if s not in MANDATORY_SEEDS]
     return sorted(set(merged), key=lambda s: (s not in MANDATORY_SEEDS, s))
 
@@ -182,7 +184,7 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument(
         "--json-out",
-        default=str(ROOT / "AI_Vault" / "experiments" / "R1-21_panel_attribution_rust.json"),
+        default=str(ROOT / "AI_Vault" / "experiments" / "panel_attribution_scratch.json"),
     )
     parser.add_argument("--overwrite", action="store_true")
     parser.add_argument("--lexicon", default=str(default_lexicon_path()))
@@ -206,7 +208,7 @@ def main() -> None:
         "search_backend": "rust" if rust_engine_enabled() else "python",
         "movegen_backend": "native" if os.environ.get("SCRABBLE_NATIVE") == "1" or rust_engine_enabled() else "python",
         "panel_base_seed": args.panel_base_seed,
-        "r1_19_reference": str(R1_19_JSON.relative_to(ROOT)),
+        "panel_treatment_json": str(PANEL_TREATMENT_JSON.relative_to(ROOT)),
         "target_seeds": seeds,
         "champion_kwargs": {
             "candidates": 6,
@@ -217,7 +219,7 @@ def main() -> None:
             "rollout_depth": 1,
             "reject_score_sacrifice_override": True,
         },
-        "matchup": "search vs heuristic (panel R1-19)",
+        "matchup": "search vs heuristic (SC-PERF-1 panel)",
         "games": games,
     }
     out.parent.mkdir(parents=True, exist_ok=True)

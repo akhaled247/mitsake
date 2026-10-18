@@ -199,11 +199,7 @@ def native_solve_exact(game, *, root_player: int | None = None):
 
     lexicon = game.lexicon
     _ensure_trie(lexicon)
-    data = game.to_dict()
-    rng_state = data["rng_state"]
-    if isinstance(rng_state, list) and len(rng_state) == 3:
-        version, state, gauss = rng_state
-        rng_state = (version, tuple(state), gauss)
+    rng_state = _normalize_rng_state(game.to_dict()["rng_state"])
     score_diff, nodes, play_raw, is_pass = scrabble_native.solve_exact_endgame(
         game.endgame_mode,
         game.turn,

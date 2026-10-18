@@ -5,7 +5,7 @@
 
 ## Done
 
-- **R1-21:** `scripts/r1_21_panel_attribution.py`, `R1-21_panel_attribution_*.{json,md}` — exact **not** dominant on `20261612` (~8% of search wall)
+- **R1-21:** `scripts/r1_21_panel_attribution.py` — exact **not** dominant on `20261612` (~8% of search wall); metrics in `R1_RUST_INTEGRATION_RECORD.md`
 - **R1-22:** `scrabble_native/src/endgame.rs`, `solve_exact_endgame` PyO3, `tests/test_rust_endgame_parity.py`
 - **R1-23:** Rust exact on champion path (`agents.py` → `native_solve_exact`)
 - **R1-24:** skipped (optional; R1-25 on track)
@@ -21,6 +21,6 @@
 
 ## SC-PERF-1
 
-- Target ≤ **0.50**; actual **0.454** — `R1-25_sc_perf_1_results.md`
+- Target ≤ **0.50**; actual **0.454** — `R1_RUST_INTEGRATION_RECORD.md`
 
 `LOOP|initiative=R1-P|phase=2|status=DONE|gate=PASS|sc_perf_1=PASS|open_tasks=0`

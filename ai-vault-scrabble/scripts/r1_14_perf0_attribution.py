@@ -83,7 +83,7 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument(
         "--json-out",
-        default=str(ROOT / "AI_Vault" / "experiments" / "R1-14_perf0_attribution.json"),
+        default=str(ROOT / "AI_Vault" / "experiments" / "perf0_attribution_scratch.json"),
     )
     parser.add_argument("--overwrite", action="store_true")
     parser.add_argument("--panel-base-seed", type=int, default=20261601)
