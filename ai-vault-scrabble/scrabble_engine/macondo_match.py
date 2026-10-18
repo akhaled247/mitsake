@@ -31,16 +31,22 @@ def _search_agent(
     trials: int = 4,
     rollout_depth: int = 1,
     rollout_depth_ms_cap: float = 2500.0,
+    reply_eval: str = "max_score",
+    rollout_utility: str = "legacy",
+    candidate_pool: str = "equity",
+    equity_lead_floor: float | None = None,
 ) -> SearchAgent:
     return SearchAgent(
         seed=game_seed,
         candidates=candidates,
         trials=trials,
-        reply_eval="max_score",
-        rollout_utility="legacy",
+        reply_eval=reply_eval,
+        rollout_utility=rollout_utility,
         rollout_depth=rollout_depth,
         rollout_depth_ms_cap=rollout_depth_ms_cap,
         reject_score_sacrifice_override=True,
+        candidate_pool=candidate_pool,
+        equity_lead_floor=equity_lead_floor,
     )
 
 
@@ -60,6 +66,10 @@ def play_search_vs_macondo(
     search_trials: int = 4,
     search_rollout_depth: int = 1,
     search_rollout_depth_ms_cap: float = 2500.0,
+    search_reply_eval: str = "max_score",
+    search_rollout_utility: str = "legacy",
+    search_candidate_pool: str = "equity",
+    search_equity_lead_floor: float | None = None,
 ) -> dict:
     """Search sits on even ``game_index`` (match_eval seat rule)."""
     spec = opponent_spec or get_macondo_opponent(opponent_id)
@@ -72,6 +82,10 @@ def play_search_vs_macondo(
         trials=search_trials,
         rollout_depth=search_rollout_depth,
         rollout_depth_ms_cap=search_rollout_depth_ms_cap,
+        reply_eval=search_reply_eval,
+        rollout_utility=search_rollout_utility,
+        candidate_pool=search_candidate_pool,
+        equity_lead_floor=search_equity_lead_floor,
     )
     started = time.perf_counter()
 

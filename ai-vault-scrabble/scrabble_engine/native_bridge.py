@@ -13,6 +13,19 @@ from .tiles import Tile
 _TRIE_KEY: int | None = None
 
 
+def _sync_macondo_klv2(lexicon: Lexicon) -> None:
+    """Keep Rust leave table aligned with lexicon (global static in native code)."""
+    import scrabble_native
+
+    from .klv2_reader import ensure_rust_klv2, lexicon_uses_klv2
+
+    if lexicon_uses_klv2(lexicon.name):
+        if not ensure_rust_klv2(lexicon.name) and hasattr(scrabble_native, "clear_nwl23_klv2"):
+            scrabble_native.clear_nwl23_klv2()
+    elif hasattr(scrabble_native, "clear_nwl23_klv2"):
+        scrabble_native.clear_nwl23_klv2()
+
+
 def _ensure_trie(lexicon: Lexicon) -> None:
     """Reload the native trie when the Lexicon object changes.
 
@@ -23,11 +36,13 @@ def _ensure_trie(lexicon: Lexicon) -> None:
     global _TRIE_KEY
     key = lexicon.cache_token()
     if _TRIE_KEY == key:
+        _sync_macondo_klv2(lexicon)
         return
     import scrabble_native
 
     scrabble_native.init_trie(serialize_trie_for_native(lexicon.root))
     _TRIE_KEY = key
+    _sync_macondo_klv2(lexicon)
 
 
 def pack_board_cells(board) -> bytes:
@@ -146,7 +161,11 @@ def native_heuristic_choose(view: PublicView) -> Move | None:
         return None
     return max(
         plays,
-        key=lambda move: (equity(view.board, view.rack, move), move.score, tie_key(move)),
+        key=lambda move: (
+            equity(view.board, view.rack, move, lexicon_name=view.lexicon.name),
+            move.score,
+            tie_key(move),
+        ),
     )
 
 

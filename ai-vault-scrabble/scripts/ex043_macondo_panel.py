@@ -29,7 +29,7 @@ from scripts.run_bench_external import build_seed_manifest, merge_external_score
 
 DEFAULT_MACONDO = Path(__file__).resolve().parents[2] / ".tools" / "macondo-v0.13.8"
 DEFAULT_EX_ID = "EX-043"
-OPPONENT_VERSION = os.environ.get("EX043_OPPONENT_VERSION", "v0.13.8+ENABLE1.kwg+cgp-bot")
+OPPONENT_VERSION = os.environ.get("EX043_OPPONENT_VERSION", "v0.13.8+NWL23.kwg+cgp-bot")
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -65,6 +65,30 @@ def main(argv: list[str] | None = None) -> int:
     )
     parser.add_argument("--search-rollout-depth", type=int, default=None)
     parser.add_argument("--search-rollout-depth-ms-cap", type=float, default=None)
+    parser.add_argument(
+        "--search-reply-eval",
+        default=None,
+        choices=("max_score", "max_equity"),
+        help="SearchAgent reply_eval override (default champion max_score)",
+    )
+    parser.add_argument(
+        "--search-rollout-utility",
+        default=None,
+        choices=("legacy", "equity_minus_reply_score", "root_playout_spread"),
+        help="SearchAgent rollout_utility override (default champion legacy)",
+    )
+    parser.add_argument(
+        "--search-candidate-pool",
+        default=None,
+        choices=("equity", "equity_score_union"),
+        help="Root candidate set: equity top-k or union with top-k by score (EX-121)",
+    )
+    parser.add_argument(
+        "--search-equity-lead-floor",
+        type=float,
+        default=None,
+        help="Keep non-equity rollout only if lead >= floor (EX-122 equity-static probe)",
+    )
     args = parser.parse_args(argv)
     ex_id = args.experiment_id
 
@@ -126,6 +150,10 @@ def main(argv: list[str] | None = None) -> int:
     search_rollout_depth_ms_cap = (
         2500.0 if args.search_rollout_depth_ms_cap is None else float(args.search_rollout_depth_ms_cap)
     )
+    search_reply_eval = "max_score" if args.search_reply_eval is None else args.search_reply_eval
+    search_rollout_utility = "legacy" if args.search_rollout_utility is None else args.search_rollout_utility
+    search_candidate_pool = "equity" if args.search_candidate_pool is None else args.search_candidate_pool
+    search_equity_lead_floor = args.search_equity_lead_floor
     started = time.perf_counter()
     games: list[dict] = []
     for index, game_seed in enumerate(panel_game_seeds(args.base_seed, args.games)):
@@ -143,6 +171,10 @@ def main(argv: list[str] | None = None) -> int:
             search_candidates=search_candidates,
             search_rollout_depth=search_rollout_depth,
             search_rollout_depth_ms_cap=search_rollout_depth_ms_cap,
+            search_reply_eval=search_reply_eval,
+            search_rollout_utility=search_rollout_utility,
+            search_candidate_pool=search_candidate_pool,
+            search_equity_lead_floor=search_equity_lead_floor,
         )
         games.append(row)
         print(
@@ -150,7 +182,20 @@ def main(argv: list[str] | None = None) -> int:
         )
 
     wall = time.perf_counter() - started
-    report = merge_external_scores(manifest, games, git_revision=_git_revision(), wall_seconds=wall)
+    report = merge_external_scores(
+        manifest,
+        games,
+        git_revision=_git_revision(),
+        wall_seconds=wall,
+        search_trials=search_trials,
+        search_candidates=search_candidates,
+        search_rollout_depth=search_rollout_depth,
+        search_rollout_depth_ms_cap=search_rollout_depth_ms_cap,
+        search_reply_eval=search_reply_eval,
+        search_rollout_utility=search_rollout_utility,
+        search_candidate_pool=search_candidate_pool,
+        search_equity_lead_floor=search_equity_lead_floor,
+    )
     report["experiment_id"] = ex_id
     report["opponent_bot"] = opp.opponent_id
     report["macondo_bot_code"] = opp.bot_code

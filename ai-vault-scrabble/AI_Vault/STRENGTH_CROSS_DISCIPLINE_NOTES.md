@@ -78,3 +78,36 @@ Updated during autonomous P1 / OSS loop. Citations are informal; use for hypothe
 - **KWG → text (2026-10-18):** Tournament words for `scrabble_engine` exported via DAWG root enumeration (`kwg_reader.py`); GADDAG root over-counts paths (MDP state-space blow-up analogy). NASPA text list is licensed separately; kwg export aligns engine words with Macondo panels.
 - **Endgame:** At `bag=0`, `SIMMING_BOT` endgame path errors (`cannot determine alphabet from lexicon name enable1`). **Hierarchical fix:** `effective_cgp_bot_code` switches to `SIMMING_BOT_NO_EG` only when bag empty — options framework: terminal skill unavailable → fall back to registered submodule (cf. skill chaining in robotics).
 - **Evidence:** EX-061 1-game smoke exit 0 after leaves + fallback (seed `20262041`, wall ~311 s).
+
+## 2026-10-18 — NWL23 HASTY vs CGP-bot spread (opponent oracle mismatch)
+
+- **EX-092** HASTY (lua `gen` oracle): mean **−39.1**, ambiguous but near crushed.
+- **EX-093–095** CGP `macondo-cgp-bot` rungs: large **significant_win** margins on same champion kwargs.
+- **Hypothesis:** HASTY lua path exercises different move distribution / timing than `BestPlay` CGP bots; not interchangeable probes for “ladder position.” S4 **order** still keys off HASTY rung 1 — do not promote ladder head from downstream probe wins.
+- **P0 guardrail:** EX-090 NWL23 heuristic panel mean **−8.5** vs ENABLE EX-070 **+4.0** — lexicon change moves internal baseline; Macondo court remains primary.
+- **EX-097 / EX-098 (session 63):** Lua HASTY variance; depth-2 crushed on lua path.
+- **D-NWL23-HASTY-ORACLE B (owner):** NWL23 formal rung 1 = `macondo-hasty-cgp`; **EX-099** is the clearing court (new seeds). Lua panels remain diagnostic only.
+- **EX-100 (trials=8):** Formal CGP HASTY **crushed** (−50.3) vs EX-099 (−26.3) at trials=4 — mirrors EX-071 (trials hurt vs deterministic baseline) more than EX-068 (stochastic level5). **Hypothesis:** HASTY `BestPlay` is near-deterministic given rack; extra particles add cost without bias fix; blowout losses (−206, −148) suggest **reply/equity mismatch**, not MC variance alone. Do not repeat trials=8 on this rung.
+
+## 2026-10-18 — Level-k reply alignment (EX-101–104)
+
+- **Model bias:** Legacy rollout assumes max-score reply; `BestPlay(HASTY_BOT)` on NWL23 is equity-static — classic **wrong opponent model** in rollout MDP (cf. robust MDP with misspecified transition).
+- **EX-101** `equity_minus_reply_score`: mean −24.6 (marginal vs legacy).
+- **EX-102/103** `max_equity` reply: means **+28.8** / **+18.5** but wide CIs (high outcome variance; ~31 s/game wall).
+- **EX-104** 20-game main: mean **−7.0** — **regression to mean**; two-prefix optimism is not sufficient for ladder advance (multiple-comparison / non-stationary luck).
+- **Decision:** **D-NWL23-LADDER-HALT** — tasks N-20…N-25 closed; champion default unchanged. Resume needs new hypothesis (e.g. rust depth-2 @ capped ms with equity reply, or move-gen audit), not more `max_equity` replicates.
+
+## 2026-10-18 — Rust rollout leave table (MDP misspecification)
+
+- **Bug:** `SCRABBLE_ENGINE=rust` depth-1/2 rollout used `scrabble_native::evaluate::leave_value` placeholders while Macondo `HASTY_BOT` uses `NWL23.klv2` — same failure mode as wrong reward in RL / wrong transition model in robust MDP.
+- **Fix (session 66):** Python fallback to klv2 rollout when klv2 on disk; then **Rust klv2 loader** (`init_nwl23_klv2`, cleared on non-NWL23 trie) so champion kwargs keep fast `search_choose`.
+- **EX-105:** mean −18.1 vs EX-099 −26.3 (ambiguous). **EX-112** with full Rust klv2: −26.1 — no ladder clear.
+- **Search vs static equity:** 6×4 rollout with `max_score` reply **overrides** top-equity lines; vs CGP HASTY this hurts (cf. level-k: opponent plays equity-1; our one-ply MC with score-greedy reply is inconsistent). `max_equity` reply remains high-variance (EX-113 −18.5).
+- **Next hypotheses:** move-gen/scoring CGP audit; opponent-conditioned reply policy prereg; avoid multi-knob fishing on `max_equity` alone.
+
+## 2026-10-18 — Equity-static root vs static opponent (EX-122)
+
+- **POMDP / level-k:** When opponent plays fixed equity-1 (`HASTY_BOT`), our rollout with `max_score` reply is a **misspecified inner loop**; overrides harm more than help (cf. wrong best-response in Stackelberg games).
+- **EX-121** dual candidate pool: mean **+5.1**, ambiguous — widens action set but insufficient alone.
+- **EX-122** `equity_lead_floor=1e9`: prefix **significant_win** **+52.8** (CI lower **+2.4**). **EX-124** 20-game main mean **+53.4**, CI lower **−0.66** (ambiguous) — prefix advance per S4.
+- **Code:** NWL23 `equity()` skips TW exposure when klv2; Rust mirrors via `klv2::is_loaded()`.

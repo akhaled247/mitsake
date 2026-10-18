@@ -36,6 +36,9 @@ pub fn leave_value(letters: &[u8], blanks: &[bool]) -> f64 {
     if letters.is_empty() {
         return 0.0;
     }
+    if let Some(macondo) = crate::klv2::leave_value_macondo(letters, blanks) {
+        return macondo;
+    }
     let mut value = 0.0;
     let mut counts = [0u32; 27];
     for (i, &letter_idx) in letters.iter().enumerate() {
@@ -158,7 +161,12 @@ pub fn equity(
 ) -> f64 {
     let (letters, blanks) = remaining_letters(rack_counts, &play.placements);
     let leave = leave_value(&letters, &blanks);
-    play.score as f64 + leave - exposure_penalty(board, &play.placements)
+    let exposure = if crate::klv2::is_loaded() {
+        0.0
+    } else {
+        exposure_penalty(board, &play.placements)
+    };
+    play.score as f64 + leave - exposure
 }
 
 pub fn compare_equity(a: f64, b: f64, play_a: &ScoredPlacement, play_b: &ScoredPlacement) -> bool {

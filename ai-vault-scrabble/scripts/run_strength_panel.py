@@ -66,7 +66,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--games", type=int, default=40)
     parser.add_argument("--json-out", type=Path, default=None)
     parser.add_argument("--overwrite", action="store_true")
-    parser.add_argument("--lexicon", default="", help="optional lexicon path (default: engine ENABLE)")
+    parser.add_argument("--lexicon", default="", help="optional lexicon path (default: engine NWL23)")
     parser.add_argument(
         "--search-engine",
         choices=("python", "rust"),

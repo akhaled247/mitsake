@@ -11,7 +11,7 @@ pytest.importorskip("scrabble_native")
 
 def test_search_backend_field_and_parity(monkeypatch):
     kwargs = {
-        "lexicon_path": "lexicons/enable1.txt",
+        "lexicon_path": "lexicons/nwl23.txt",
         "agent_a": "search",
         "agent_b": "heuristic",
         "games": 2,

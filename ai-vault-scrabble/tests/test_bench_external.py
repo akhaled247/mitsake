@@ -17,7 +17,7 @@ def test_manifest_uses_held_out_ex042_block():
         games=20,
         opponent="macondo",
         opponent_version="14c080b57608",
-        lexicon_label="enable1",
+        lexicon_label="nwl23",
     )
     assert manifest["game_seeds"] == list(range(20261681, 20261701))
 
@@ -29,7 +29,7 @@ def test_merge_external_produces_match_eval_summary_fields():
         games=2,
         opponent="macondo",
         opponent_version="14c080b57608",
-        lexicon_label="enable1",
+        lexicon_label="nwl23",
     )
     games = [
         {"seed": 20261681, "score_search": 400, "score_opponent": 350},
@@ -42,6 +42,30 @@ def test_merge_external_produces_match_eval_summary_fields():
     assert report["games"] == 2
     assert report["bench_external"] is True
     assert len(report["games_detail"]) == 2
+
+
+def test_merge_external_records_search_kwargs():
+    manifest = build_seed_manifest(
+        experiment_id="EX-098",
+        base_seed=20262401,
+        games=1,
+        opponent="macondo",
+        opponent_version="v0.13.8",
+        lexicon_label="nwl23",
+    )
+    games = [{"seed": 20262401, "score_search": 400, "score_opponent": 350}]
+    report = merge_external_scores(
+        manifest,
+        games,
+        git_revision=None,
+        wall_seconds=1.0,
+        search_rollout_depth=2,
+        search_rollout_depth_ms_cap=1200.0,
+        search_trials=4,
+        search_candidates=6,
+    )
+    assert report["search_rollout_depth"] == 2
+    assert report["search_rollout_depth_ms_cap"] == 1200.0
 
 
 def test_ex043_manifest_experiment_id_default():
@@ -75,7 +99,7 @@ def test_cli_merge_roundtrip(tmp_path):
         games=1,
         opponent="macondo",
         opponent_version="14c080b57608",
-        lexicon_label="enable1",
+        lexicon_label="nwl23",
     )
     man_path = tmp_path / "manifest.json"
     man_path.write_text(json.dumps(manifest), encoding="utf-8")
@@ -114,3 +138,37 @@ def test_macondo_match_search_trials_override():
     agent = _search_agent(42, trials=8, candidates=5)
     assert agent.trials == 8
     assert agent.candidates == 5
+
+
+def test_macondo_match_search_reply_rollout_override():
+    from scrabble_engine.macondo_match import _search_agent
+
+    agent = _search_agent(
+        42,
+        reply_eval="max_equity",
+        rollout_utility="equity_minus_reply_score",
+    )
+    assert agent.reply_eval == "max_equity"
+    assert agent.rollout_utility == "equity_minus_reply_score"
+
+
+def test_merge_external_records_reply_rollout_kwargs():
+    manifest = build_seed_manifest(
+        experiment_id="EX-101",
+        base_seed=20262431,
+        games=1,
+        opponent="macondo",
+        opponent_version="v0.13.8",
+        lexicon_label="nwl23",
+    )
+    games = [{"seed": 20262431, "score_search": 400, "score_opponent": 350}]
+    report = merge_external_scores(
+        manifest,
+        games,
+        git_revision=None,
+        wall_seconds=1.0,
+        search_reply_eval="max_score",
+        search_rollout_utility="equity_minus_reply_score",
+    )
+    assert report["search_reply_eval"] == "max_score"
+    assert report["search_rollout_utility"] == "equity_minus_reply_score"

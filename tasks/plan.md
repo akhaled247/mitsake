@@ -1,7 +1,7 @@
 # Implementation plan: NWL23 full migration + Macondo ladder through elite
 
 **Initiative id:** `NWL23-MACONDO-ELITE`  
-**Status:** **INFRA COMPLETE** (2026-10-18) — ladder strength court → [`tasks/archive/todo-nwl23-ladder-open.md`](archive/todo-nwl23-ladder-open.md)  
+**Status:** **ACTIVE** (2026-10-18 session 68) — rung 1 **`macondo-hasty-cgp` CLEARED** (**EX-122**, equity-static court kwargs); climbing rung 2+  
 **Quality contract:** [`CONSTRAINTS.md`](../CONSTRAINTS.md)  
 **Intent:** [`docs/intent/scrabble-ai.md`](../docs/intent/scrabble-ai.md) (#1 goal: Stockfish of Scrabble)  
 **Task list:** [`tasks/todo.md`](todo.md)  
@@ -77,4 +77,65 @@ cd ai-vault-scrabble
 
 ```text
 LOOP|initiative=NWL23-MACONDO-ELITE|constraints=CONSTRAINTS.md|exit=elite_significant_win|lexicon=NWL23
+```
+
+---
+
+## Phase N-Rung2 — `macondo-no-leave` (active)
+
+**Goal:** Formal **significant_win** vs rung 2 on NWL23 with **ladder court kwargs** (same package that cleared rung 1 in EX-122). Advance `S4_ladder_state` to rung 3 (skip `macondo-hasty-plus-eg` per **D-S4-HPEG**).
+
+**Context:** EX-093 (+66.2, significant_win) used **pre–rung-1** champion kwargs and is **not** a substitute for ordered re-climb after EX-122. Court config is documented in `S4_ladder_state.md` and `agents.NWL23_EQUITY_STATIC_LEAD_FLOOR`.
+
+### Court kwargs (frozen for EX-125 unless prereg amends)
+
+| Parameter | Value |
+| --- | --- |
+| Opponent | `macondo-no-leave` (`NO_LEAVE_BOT`, CGP `BestPlay`) |
+| `search_equity_lead_floor` | `1e9` (`NWL23_EQUITY_STATIC_LEAD_FLOOR`) |
+| `search_candidates` / `search_trials` | 6 / 4 (champion) |
+| `search_rollout_depth` | 1 |
+| `search_reply_eval` / `search_rollout_utility` | `max_score` / `legacy` |
+| Lexicon | default NWL23 |
+| Seeds | **EX-125:** `20262771`–`20262780` (10-game prefix); confirm/main on **new** blocks if ambiguous |
+
+### Gate (S4 defaults)
+
+- **Advance:** mean spread ≥ +8 and paired 95% CI lower **> 0** (`classify_prefix_panel` → `significant_win`).
+- **Stuck:** `significant_loss` or `crushed` → improvement loop (new single-knob `EX-###`); do not change court kwargs after seeing results.
+- **Ambiguous prefix:** optional confirm (10g, new seeds) or main (20g, new seeds) per prereg **before** run.
+
+### Command sketch
+
+```text
+cd ai-vault-scrabble
+$env:SCRABBLE_ENGINE='rust'   # or python; record backend in artifact
+.\.venv\Scripts\python.exe scripts/s4_macondo_climb.py ^
+  --base-seed 20262771 --games 10 --experiment-id EX-125 ^
+  --macondo-opponent macondo-no-leave ^
+  --search-equity-lead-floor 1000000000 ^
+  --json-out AI_Vault/experiments/bench-external/EX-125_nwl23_no_leave_20262771_10games.json ^
+  --overwrite
+```
+
+### Dependency graph (this phase)
+
+```text
+N-28 prereg + seeds → N-29 panel run → N-30 vault results
+                              │
+                              ├─ significant_win → N-31 ladder state → N-32 checkpoint → rung 3 plan
+                              ├─ ambiguous → N-30b confirm/main (preregistered)
+                              └─ loss/crushed → halt rung 2; new improvement EX (out of scope until triggered)
+```
+
+### Risks
+
+| Risk | Mitigation |
+| --- | --- |
+| NO_LEAVE policy differs from HASTY; equity-static may be insufficient | Preregister one fallback knob only if prefix fails (e.g. dual pool or `max_equity` reply)—not in EX-125 |
+| EX-093 optimism | Treat as prior only; fresh seeds + court kwargs |
+| Rust/Python drift | `pytest` + `maturin develop --release` after native edits |
+
+```text
+LOOP|phase=N-Rung2|opponent=macondo-no-leave|ex=EX-125|seeds=20262771
 ```

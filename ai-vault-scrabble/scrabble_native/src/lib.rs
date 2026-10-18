@@ -1,6 +1,7 @@
 mod board;
 mod endgame;
 mod evaluate;
+mod klv2;
 mod game;
 mod heuristic;
 mod movegen;
@@ -119,6 +120,43 @@ fn init_trie(trie_bytes: &Bound<'_, PyBytes>) -> PyResult<()> {
     *slot = Some(trie);
     TRIE_GENERATION.fetch_add(1, Ordering::SeqCst);
     Ok(())
+}
+
+#[pyfunction]
+fn init_nwl23_klv2(kwg_nodes: Vec<u32>, leave_values: Vec<f32>) -> PyResult<()> {
+    klv2::init_klv2(kwg_nodes, leave_values).map_err(PyValueError::new_err)?;
+    Ok(())
+}
+
+#[pyfunction]
+fn nwl23_klv2_loaded() -> PyResult<bool> {
+    Ok(klv2::is_loaded())
+}
+
+#[pyfunction]
+fn clear_nwl23_klv2() -> PyResult<()> {
+    klv2::clear_klv2();
+    Ok(())
+}
+
+#[pyfunction]
+fn nwl23_macondo_leave(rack: Vec<String>) -> PyResult<f64> {
+    let mut machine: Vec<u32> = Vec::new();
+    for s in rack {
+        if s == "?" {
+            machine.push(0);
+        } else if s.len() == 1 {
+            let c = s.as_bytes()[0];
+            if !c.is_ascii_uppercase() {
+                return Err(PyValueError::new_err(format!("expected A-Z or ?, got {s}")));
+            }
+            machine.push((c - b'A' + 1) as u32);
+        } else {
+            return Err(PyValueError::new_err(format!("expected single-letter token, got {s}")));
+        }
+    }
+    machine.sort_unstable();
+    Ok(klv2::leave_for_machine_tiles(&machine).unwrap_or(0.0))
 }
 
 #[pyfunction]
@@ -512,6 +550,10 @@ fn search_choose_depth2(
 fn scrabble_native(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(trie_contains, m)?)?;
     m.add_function(wrap_pyfunction!(init_trie, m)?)?;
+    m.add_function(wrap_pyfunction!(init_nwl23_klv2, m)?)?;
+    m.add_function(wrap_pyfunction!(nwl23_klv2_loaded, m)?)?;
+    m.add_function(wrap_pyfunction!(clear_nwl23_klv2, m)?)?;
+    m.add_function(wrap_pyfunction!(nwl23_macondo_leave, m)?)?;
     m.add_function(wrap_pyfunction!(max_play_score, m)?)?;
     m.add_function(wrap_pyfunction!(best_play, m)?)?;
     m.add_function(wrap_pyfunction!(score_placements, m)?)?;

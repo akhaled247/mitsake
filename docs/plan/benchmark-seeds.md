@@ -148,7 +148,62 @@ Add new blocks below as panels are registered (e.g. `20261641` for the next 40-g
 | EX-070 Macondo level5 stress (P2 E-8) | `20262181` … `20262190` |
 | EX-080 MITSAKE depth compare (level5-prob) | `20262191` … `20262200` (paired d1/d2 prefix) |
 | MITSAKE-STRONGEST simming+ ladder | `20262201` … (reserve +10 per EX-081+) |
-| NWL23 ladder / EX-090+ (post infra) | `20262231` … (register +10 per EX; see `tasks/archive/todo-nwl23-ladder-open.md`) |
+| NWL23 ladder / EX-090+ (post infra) | Block starts `20262231`; +10 games between registered EX panels (see rows below) |
+
+## NWL23 P0 guardrail (EX-090)
+
+| Field | Value |
+| --- | --- |
+| `base_seed` | `20262231` |
+| `games` | `40` |
+| Game seeds | `20262231` … `20262270` |
+| Lexicon | NWL23 (`lexicons/nwl23.txt`, default) |
+| Agents | `search` vs `heuristic` (champion defaults, rust) |
+| Prereg | `AI_Vault/experiments/EX-090_nwl23_p0_guardrail_preregistration.md` |
+
+## NWL23 depth compare (EX-091)
+
+| Field | Value |
+| --- | --- |
+| `base_seed` | `20262271` |
+| `games` | `10` (paired d1/d2) |
+| Game seeds | `20262271` … `20262280` |
+| Opponent | `macondo-level5-prob` |
+| Prereg | `AI_Vault/experiments/EX-091_nwl23_depth_compare_preregistration.md` |
+
+## NWL23 S4 fast ladder (EX-092–EX-096)
+
+| EX | Opponent | `base_seed` | Prefix games |
+| --- | --- | --- | --- |
+| EX-092 | `macondo-hasty` | `20262281` | 10 (`20262281`–`20262290`) |
+| EX-093 | `macondo-no-leave` | `20262291` | 10 |
+| EX-094 | `macondo-level1-common` | `20262301` | 10 |
+| EX-094 | `macondo-level2-common` | `20262311` | 10 |
+| EX-094 | `macondo-level3-common` | `20262321` | 10 |
+| EX-094 | `macondo-level4-common` | `20262331` | 10 |
+| EX-095 | `macondo-level1-prob` | `20262341` | 10 |
+| EX-095 | `macondo-level2-prob` | `20262351` | 10 |
+| EX-095 | `macondo-level3-prob` | `20262361` | 10 |
+| EX-095 | `macondo-level4-prob` | `20262371` | 10 |
+| EX-096 | `macondo-level5-prob` | `20262381` | 10 (`20262381`–`20262390`) |
+| EX-097 | `macondo-hasty` re-probe | `20262391` | 10 (`20262391`–`20262400`) |
+| EX-098 | `macondo-hasty` depth-2 improve | `20262401` | 10 (`20262401`–`20262410`) |
+| EX-099 | `macondo-hasty-cgp` formal rung 1 (D-NWL23-HASTY-ORACLE B) | `20262411` | 10 (`20262411`–`20262420`) |
+| EX-100 | `macondo-hasty-cgp` Track B trials=8 re-probe (post EX-099) | `20262421` | 10 (`20262421`–`20262430`) |
+| EX-101 | `macondo-hasty-cgp` rollout `equity_minus_reply_score` (post EX-100) | `20262431` | 10 (`20262431`–`20262440`) |
+| EX-102 | `macondo-hasty-cgp` reply `max_equity` (post EX-101) | `20262441` | 10 (`20262441`–`20262450`) |
+| EX-103 | `macondo-hasty-cgp` reply `max_equity` confirm prefix | `20262451` | 10 (`20262451`–`20262460`) |
+| EX-104 | `macondo-hasty-cgp` reply `max_equity` main (20 games) | `20262461` | 20 (`20262461`–`20262480`) |
+| EX-105 | `macondo-hasty-cgp` klv2-aligned rollout (post leave-table fix) | `20262481` | 10 (`20262481`–`20262490`) |
+| EX-106 | `macondo-hasty-cgp` depth-2 @ 1200 ms (klv2 Python rollout) | `20262491` | 10 (`20262491`–`20262500`) |
+| EX-112 | `macondo-hasty-cgp` Rust klv2 champion re-probe | `20262601` | 10 (`20262601`–`20262610`) |
+| EX-113 | `macondo-hasty-cgp` `max_equity` + Rust klv2 | `20262611` | 10 (`20262611`–`20262620`) |
+| EX-114 | `macondo-hasty-cgp` NWL23 no-exposure equity alignment | `20262621` | 10 (`20262621`–`20262630`) |
+| EX-115 | `macondo-hasty-cgp` `max_equity` post EX-114 | `20262631` | 10 (`20262631`–`20262640`) |
+| EX-121 | dual candidate pool `equity_score_union` | `20262721` | 10 (`20262721`–`20262730`) |
+| EX-122 | equity-static `equity_lead_floor=1e9` (rung 1 clear) | `20262731` | 10 (`20262731`–`20262740`) |
+| EX-123 | equity-static confirm | `20262741` | 10 (`20262741`–`20262750`) |
+| EX-124 | equity-static 20-game main | `20262751` | 20 (`20262751`–`20262770`) |
 | Rule | New block per probe / improvement re-test; do not reuse `20261901`–`20261940` for adoption claims |
 | Opponent | `--macondo-opponent` from `LADDER_ORDER` in `benchmark-opponents.md` |
 | Spec | `docs/spec/strength-phase-s4-macondo-ladder.md` |

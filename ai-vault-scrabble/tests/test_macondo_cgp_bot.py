@@ -5,10 +5,13 @@ import sys
 from pathlib import Path
 from unittest.mock import MagicMock, patch
 
+from scrabble_engine.game import Game
+from scrabble_engine.lexicon import default_lexicon_path, get_cached_lexicon
 from scrabble_engine.macondo_client import (
     macondo_bot_play,
     normalize_bot_short_description,
 )
+from scrabble_engine.macondo_move import parse_macondo_play_line
 from scrabble_engine.macondo_opponents import (
     CGP_BOT_ORACLE,
     LADDER_ORDER,
@@ -19,6 +22,13 @@ from scrabble_engine.macondo_opponents import (
 )
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+def test_parse_macondo_play_line_score_is_int():
+    lex = get_cached_lexicon(default_lexicon_path())
+    game = Game.new(lex, seed=1)
+    move = parse_macondo_play_line(game.board, "8G GRAZED", lex)
+    assert isinstance(move.score, int)
 
 
 def test_normalize_bot_short_description():
@@ -80,12 +90,13 @@ def test_elite_maps_to_simming_bot_code():
 
 
 def test_cgp_bot_bridge_count():
-    assert len(iter_cgp_bot_opponents()) == len(MACONDO_BOT_INVENTORY) - 1
+    # Lua ``macondo-hasty`` is excluded; formal ``macondo-hasty-cgp`` is an extra CGP alias.
+    assert len(iter_cgp_bot_opponents()) == len(MACONDO_BOT_INVENTORY)
 
 
 def test_fast_panel_ready_cgp_opponents_exclude_simming():
     fast = iter_cgp_bot_opponents(panel_ready_only=True, fast_only=True)
-    assert len(fast) == 10
+    assert len(fast) == 11
     ids = {s.opponent_id for s in fast}
     assert "macondo-hasty-plus-eg" not in ids
     assert "macondo-simming" not in ids

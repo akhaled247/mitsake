@@ -6,7 +6,7 @@ import pytest
 
 from scrabble_engine.board import Board
 from scrabble_engine.game import Game
-from scrabble_engine.lexicon import load_wordlist
+from scrabble_engine.lexicon import default_lexicon_path, load_wordlist
 from scrabble_engine.moves import generate_plays, generate_plays_max_score
 from scrabble_engine.search_benchmark import build_after_one_greedy_opening
 from scrabble_engine.tiles import Tile
@@ -14,7 +14,7 @@ from scrabble_engine.tiles import Tile
 pytest.importorskip("scrabble_native")
 
 ROOT = Path(__file__).resolve().parents[1]
-ENABLE = ROOT / "lexicons" / "enable1.txt"
+DEFAULT_LEX = default_lexicon_path()
 OPENING = ROOT / "AI_Vault" / "experiments" / "sample_opening.json"
 
 
@@ -31,28 +31,28 @@ def _assert_parity(board, rack, lexicon):
 
 
 def test_native_opening_fixture():
-    lexicon = load_wordlist(ENABLE)
+    lexicon = load_wordlist(DEFAULT_LEX)
     game = Game.load(str(OPENING), lexicon)
     view = game.public_view()
     _assert_parity(view.board, view.rack, lexicon)
 
 
 def test_native_after_one_greedy():
-    lexicon = load_wordlist(ENABLE)
+    lexicon = load_wordlist(DEFAULT_LEX)
     game = build_after_one_greedy_opening(OPENING, lexicon)
     view = game.public_view()
     _assert_parity(view.board, view.rack, lexicon)
 
 
 def test_native_empty_board():
-    lexicon = load_wordlist(ENABLE)
+    lexicon = load_wordlist(DEFAULT_LEX)
     board = Board()
     rack = tuple(Tile(ch) for ch in "AEINRST")
     _assert_parity(board, rack, lexicon)
 
 
 def test_native_random_racks_property():
-    lexicon = load_wordlist(ENABLE)
+    lexicon = load_wordlist(DEFAULT_LEX)
     boards = [
         Game.load(str(OPENING), lexicon).public_view().board,
         build_after_one_greedy_opening(OPENING, lexicon).public_view().board,

@@ -26,8 +26,8 @@ SIMMING_BOT_CODES: Final[frozenset[str]] = frozenset(
     }
 )
 
-# ENABLE1 has no Macondo alphabet mapping; simming endgame (bag empty) panics in
-# ``macondo-cgp-bot``. Use the paired NO_EG bot code for those positions only.
+# Legacy ENABLE1 panels only: simming endgame (bag empty) panics in macondo-cgp-bot.
+# NWL23 (product default) keeps full SIMMING_BOT at bag=0.
 _SIMMING_EG_FALLBACK: Final[dict[str, str]] = {
     "SIMMING_BOT": "SIMMING_BOT_NO_EG",
     "SIMMING_INFER_BOT": "SIMMING_INFER_BOT_NO_EG",
@@ -42,8 +42,7 @@ def effective_cgp_bot_code(
 ) -> str:
     if tiles_in_bag > 0:
         return bot_code
-    lex = cgp_lexicon.upper().replace("ENABLE1", "ENABLE1")
-    if lex not in ("ENABLE1", "ENABLE"):
+    if cgp_lexicon.upper() not in ("ENABLE1", "ENABLE"):
         return bot_code
     return _SIMMING_EG_FALLBACK.get(bot_code, bot_code)
 
@@ -117,6 +116,15 @@ def _build_macondo_opponents() -> dict[str, MacondoOpponentSpec]:
             cgp_feasible=True,
             ladder_rung=1,
             notes="Alias for JSON source field macondo-hasty-gen1",
+        ),
+        "macondo-hasty-cgp": MacondoOpponentSpec(
+            opponent_id="macondo-hasty-cgp",
+            bot_code="HASTY_BOT",
+            lua_script="",
+            oracle=CGP_BOT_ORACLE,
+            cgp_feasible=True,
+            ladder_rung=1,
+            notes="BestPlay(HASTY_BOT) via macondo-cgp-bot; NWL23 formal rung 1 (D-NWL23-HASTY-ORACLE B)",
         ),
     }
     for rung, (inventory_code, opponent_id) in enumerate(MACONDO_BOT_INVENTORY, start=1):

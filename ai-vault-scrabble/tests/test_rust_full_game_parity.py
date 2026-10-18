@@ -26,7 +26,7 @@ def _move_fingerprint(move) -> str:
 
 
 def _run_series(seed: int, turns: int = 12) -> list[str]:
-    lexicon = get_cached_lexicon(str(ROOT / "lexicons" / "enable1.txt"))
+    lexicon = get_cached_lexicon(str(default_lexicon_path()))
     game = Game.new(lexicon, seed=seed)
     agent = SearchAgent(seed=seed + 1, candidates=6, trials=4, exact_endgame=False)
 
@@ -41,7 +41,7 @@ def _run_series(seed: int, turns: int = 12) -> list[str]:
 
 
 def _run_crowded_series(agent_seed: int, turns: int = 12) -> list[str]:
-    lexicon = get_cached_lexicon(str(ROOT / "lexicons" / "enable1.txt"))
+    lexicon = get_cached_lexicon(str(default_lexicon_path()))
     game = build_after_one_greedy_opening(OPENING, lexicon)
     agent = SearchAgent(seed=agent_seed, candidates=6, trials=4, exact_endgame=False)
 

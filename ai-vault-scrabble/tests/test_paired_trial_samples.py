@@ -36,7 +36,7 @@ def test_paired_mode_uses_one_draw_per_trial(monkeypatch):
 
 
 def test_unpaired_mode_draws_per_candidate_trial(monkeypatch):
-    from scrabble_engine.lexicon import get_cached_lexicon
+    from scrabble_engine.lexicon import default_lexicon_path, get_cached_lexicon
     from scrabble_engine.search_benchmark import build_after_one_greedy_opening
     from pathlib import Path
 
@@ -50,7 +50,7 @@ def test_unpaired_mode_draws_per_candidate_trial(monkeypatch):
 
     monkeypatch.setattr("scrabble_engine.agents._sample_tiles", wrapped)
     root = Path(__file__).resolve().parents[1]
-    lexicon = get_cached_lexicon(str(root / "lexicons" / "enable1.txt"))
+    lexicon = get_cached_lexicon(str(default_lexicon_path()))
     opening = root / "AI_Vault" / "experiments" / "sample_opening.json"
     game = build_after_one_greedy_opening(opening, lexicon)
     view = game.public_view()

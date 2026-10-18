@@ -141,7 +141,7 @@ def run_suite(
         "positions": results,
         "budget_note": (
             f"At {candidates} candidates × {trials} trials, each search decision runs "
-            f"{candidates * trials} opponent move generations on ENABLE."
+            f"{candidates * trials} opponent move generations per decision."
         ),
     }
 
@@ -150,7 +150,7 @@ def main() -> None:
     import argparse
 
     parser = argparse.ArgumentParser(description="Greedy vs search position benchmark")
-    parser.add_argument("--lexicon", default="lexicons/enable1.txt")
+    parser.add_argument("--lexicon", default="lexicons/nwl23.txt")
     parser.add_argument("--opening", default="AI_Vault/experiments/sample_opening.json")
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--candidates", type=int, default=5)

@@ -52,11 +52,11 @@ def test_defaults_unchanged():
 def test_paired_isolated_uses_one_rack_list_per_decision(monkeypatch):
     from pathlib import Path
 
-    from scrabble_engine.lexicon import get_cached_lexicon
+    from scrabble_engine.lexicon import default_lexicon_path, get_cached_lexicon
     from scrabble_engine.search_benchmark import build_after_one_greedy_opening
 
     root = Path(__file__).resolve().parents[1]
-    lexicon = get_cached_lexicon(str(root / "lexicons" / "enable1.txt"))
+    lexicon = get_cached_lexicon(str(default_lexicon_path()))
     opening = root / "AI_Vault" / "experiments" / "sample_opening.json"
     game = build_after_one_greedy_opening(opening, lexicon)
     view = game.public_view()
@@ -104,12 +104,12 @@ def test_samples_legal_vs_oracle():
 
 
 def test_reorder_candidates_same_isolated_samples():
-    from scrabble_engine.lexicon import get_cached_lexicon
+    from scrabble_engine.lexicon import default_lexicon_path, get_cached_lexicon
     from scrabble_engine.search_benchmark import build_after_one_greedy_opening
     from pathlib import Path
 
     root = Path(__file__).resolve().parents[1]
-    lexicon = get_cached_lexicon(str(root / "lexicons" / "enable1.txt"))
+    lexicon = get_cached_lexicon(str(default_lexicon_path()))
     opening = root / "AI_Vault" / "experiments" / "sample_opening.json"
     game = build_after_one_greedy_opening(opening, lexicon)
     view = game.public_view()
@@ -161,11 +161,11 @@ def test_isolated_does_not_touch_game_or_agent_rng():
 def test_legacy_pairing_still_advances_agent_rng():
     from pathlib import Path
 
-    from scrabble_engine.lexicon import get_cached_lexicon
+    from scrabble_engine.lexicon import default_lexicon_path, get_cached_lexicon
     from scrabble_engine.search_benchmark import build_after_one_greedy_opening
 
     root = Path(__file__).resolve().parents[1]
-    lexicon = get_cached_lexicon(str(root / "lexicons" / "enable1.txt"))
+    lexicon = get_cached_lexicon(str(default_lexicon_path()))
     opening = root / "AI_Vault" / "experiments" / "sample_opening.json"
     game = build_after_one_greedy_opening(opening, lexicon)
     agent = SearchAgent(
@@ -182,12 +182,12 @@ def test_legacy_pairing_still_advances_agent_rng():
 
 
 def test_isolated_pair_sample_draw_count():
-    from scrabble_engine.lexicon import get_cached_lexicon
+    from scrabble_engine.lexicon import default_lexicon_path, get_cached_lexicon
     from scrabble_engine.search_benchmark import build_after_one_greedy_opening
     from pathlib import Path
 
     root = Path(__file__).resolve().parents[1]
-    lexicon = get_cached_lexicon(str(root / "lexicons" / "enable1.txt"))
+    lexicon = get_cached_lexicon(str(default_lexicon_path()))
     opening = root / "AI_Vault" / "experiments" / "sample_opening.json"
     game = build_after_one_greedy_opening(opening, lexicon)
     agent = SearchAgent(
@@ -205,12 +205,12 @@ def test_isolated_pair_sample_draw_count():
 
 
 def test_isolated_control_sample_draw_count():
-    from scrabble_engine.lexicon import get_cached_lexicon
+    from scrabble_engine.lexicon import default_lexicon_path, get_cached_lexicon
     from scrabble_engine.search_benchmark import build_after_one_greedy_opening
     from pathlib import Path
 
     root = Path(__file__).resolve().parents[1]
-    lexicon = get_cached_lexicon(str(root / "lexicons" / "enable1.txt"))
+    lexicon = get_cached_lexicon(str(default_lexicon_path()))
     opening = root / "AI_Vault" / "experiments" / "sample_opening.json"
     game = build_after_one_greedy_opening(opening, lexicon)
     agent = SearchAgent(
@@ -235,11 +235,11 @@ def test_public_view_hides_opponent_rack():
 
 def test_empty_bag_isolated_sampling():
     from scripts.profile_search_three_positions import _empty_bag_above_exact_cap
-    from scrabble_engine.lexicon import get_cached_lexicon
+    from scrabble_engine.lexicon import default_lexicon_path, get_cached_lexicon
     from pathlib import Path
 
     root = Path(__file__).resolve().parents[1]
-    lexicon = get_cached_lexicon(str(root / "lexicons" / "enable1.txt"))
+    lexicon = get_cached_lexicon(str(default_lexicon_path()))
     game = _empty_bag_above_exact_cap(lexicon)
     view = game.public_view(0)
     agent = SearchAgent(

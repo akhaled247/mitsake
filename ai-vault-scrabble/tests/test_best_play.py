@@ -11,14 +11,14 @@ import pytest
 from scrabble_engine.board import Board
 from scrabble_engine.evaluate import tie_key
 from scrabble_engine.game import ENDGAME_DOUBLE, Game
-from scrabble_engine.lexicon import get_cached_lexicon, load_wordlist
+from scrabble_engine.lexicon import Lexicon, default_lexicon_path, get_cached_lexicon, load_wordlist
 from scrabble_engine.moves import Move, generate_plays, generate_plays_best
 from scrabble_engine.rules import Placement
 from scrabble_engine.search_benchmark import build_after_one_greedy_opening
 from scrabble_engine.tiles import Tile, make_bag
 
 ROOT = Path(__file__).resolve().parents[1]
-ENABLE = ROOT / "lexicons" / "enable1.txt"
+DEFAULT_LEX = default_lexicon_path()
 OPENING = ROOT / "AI_Vault" / "experiments" / "sample_opening.json"
 
 
@@ -43,21 +43,21 @@ def _assert_parity(board, rack, lexicon) -> None:
 
 
 def test_opening_fixture():
-    lexicon = load_wordlist(ENABLE)
+    lexicon = load_wordlist(DEFAULT_LEX)
     game = Game.load(str(OPENING), lexicon)
     view = game.public_view()
     _assert_parity(view.board, view.rack, lexicon)
 
 
 def test_after_one_greedy_fixture():
-    lexicon = load_wordlist(ENABLE)
+    lexicon = load_wordlist(DEFAULT_LEX)
     game = build_after_one_greedy_opening(OPENING, lexicon)
     view = game.public_view()
     _assert_parity(view.board, view.rack, lexicon)
 
 
 def test_empty_bag_eight_rack_tiles_fixture():
-    lexicon = get_cached_lexicon(str(ENABLE))
+    lexicon = get_cached_lexicon(str(DEFAULT_LEX))
     pool = make_bag()
 
     def take(letter: str) -> Tile:
@@ -105,7 +105,8 @@ def test_empty_bag_eight_rack_tiles_fixture():
 
 
 def test_no_legal_play_returns_none():
-    lexicon = load_wordlist(ENABLE)
+    # Tiny list: NWL23 full lexicon would allow hooks like ZA off AB.
+    lexicon = Lexicon(["AB", "BA"], name="fixture")
     board = Board()
     board.place(7, 7, Tile("A", False))
     board.place(7, 8, Tile("B", False))
@@ -124,7 +125,7 @@ def test_tie_break_lexicographic_on_main_word():
 
 
 def test_blank_rack_parity_sample():
-    lexicon = load_wordlist(ENABLE)
+    lexicon = load_wordlist(DEFAULT_LEX)
     board = Board()
     rack = tuple(
         Tile("?", True) if ch == "?" else Tile(ch, False) for ch in "AEIN?"
@@ -144,7 +145,7 @@ class TestNativeBestPlay:
         monkeypatch.setenv("SCRABBLE_NATIVE", "1")
 
     def test_native_three_fixtures(self):
-        lexicon = load_wordlist(ENABLE)
+        lexicon = load_wordlist(DEFAULT_LEX)
         game = Game.load(str(OPENING), lexicon)
         view = game.public_view()
         _assert_parity(view.board, view.rack, lexicon)
@@ -153,7 +154,7 @@ class TestNativeBestPlay:
         _assert_parity(view2.board, view2.rack, lexicon)
 
     def test_native_random_racks(self):
-        lexicon = load_wordlist(ENABLE)
+        lexicon = load_wordlist(DEFAULT_LEX)
         boards = [
             Game.load(str(OPENING), lexicon).public_view().board,
             build_after_one_greedy_opening(OPENING, lexicon).public_view().board,

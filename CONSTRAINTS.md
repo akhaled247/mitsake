@@ -19,7 +19,8 @@ Last reviewed: 2026-10-18 (mission: strongest engine vs Macondo ladder; see `doc
 | Check | Command | Pass |
 | --- | --- | --- |
 | Unit suite | `cd ai-vault-scrabble` then `python -m pytest --tb=line --override-ini addopts= -q` | exit 0 |
-| SC-1 P0 panel | `match_eval` 40 games `seed=20261601`, guard default | mean spread > champion baseline; paired Δ CI lower > 0 vs legacy |
+| SC-1 P0 panel (ENABLE legacy) | `match_eval` 40 games `seed=20261601`, guard default | mean spread > champion baseline; paired Δ CI lower > 0 vs legacy |
+| SC-1 P0 panel (NWL23 guardrail) | `run_strength_panel.py --base-seed 20262231 --games 40 --search-engine rust` (default lexicon) | measure-only; artifact + results md (**EX-090**); no default promotion |
 | Match wall (optional) | logged in artifact | combined wall ≤ 1200 s projected for 40-game main per vault |
 
 ## Exceptions

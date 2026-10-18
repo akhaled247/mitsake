@@ -33,6 +33,9 @@ from .search_sampling import (
 )
 from .search_stats import SearchStats
 from .endgame import game_from_public_view, public_view_exact_eligible, solve_exact
+
+# NWL23 formal ladder vs static Macondo bots (EX-122): keep equity rank-1 among root candidates.
+NWL23_EQUITY_STATIC_LEAD_FLOOR = 1e9
 from .game import PublicView
 from .moves import (
     Move,
@@ -99,6 +102,39 @@ class GreedyAgent:
         )
 
 
+def _rank_search_candidates(
+    plays: list[Move],
+    view: PublicView,
+    *,
+    candidates: int,
+    candidate_pool: str,
+) -> list[Move]:
+    lex = view.lexicon.name
+
+    def equity_key(move: Move) -> tuple[float, int, tuple]:
+        return (
+            equity(view.board, view.rack, move, lexicon_name=lex),
+            move.score,
+            tie_key(move),
+        )
+
+    if candidate_pool == "equity":
+        return sorted(plays, key=equity_key, reverse=True)[:candidates]
+    if candidate_pool == "equity_score_union":
+        by_equity = sorted(plays, key=equity_key, reverse=True)[:candidates]
+        by_score = sorted(plays, key=lambda move: (move.score, tie_key(move)), reverse=True)[:candidates]
+        seen: set[int] = set()
+        merged: list[Move] = []
+        for move in by_equity + by_score:
+            cid = stable_candidate_id(move)
+            if cid in seen:
+                continue
+            seen.add(cid)
+            merged.append(move)
+        return sorted(merged, key=equity_key, reverse=True)
+    raise ValueError(candidate_pool)
+
+
 class HeuristicAgent:
     """Score plus placeholder leave value, minus a penalty for opening a triple-word square."""
 
@@ -115,7 +151,11 @@ class HeuristicAgent:
             return _fallback_exchange(view)
         return max(
             plays,
-            key=lambda move: (equity(view.board, view.rack, move), move.score, tie_key(move)),
+            key=lambda move: (
+                equity(view.board, view.rack, move, lexicon_name=view.lexicon.name),
+                move.score,
+                tie_key(move),
+            ),
         )
 
 
@@ -159,9 +199,12 @@ class SearchAgent:
         equity_reply_scope: str = "all",
         decision_trace: bool = False,
         reject_score_sacrifice_override: bool = True,
+        candidate_pool: str = "equity",
     ) -> None:
         if reply_eval not in ("max_score", "max_equity"):
             raise ValueError(reply_eval)
+        if candidate_pool not in ("equity", "equity_score_union"):
+            raise ValueError(candidate_pool)
         if rollout_utility not in ("legacy", "equity_minus_reply_score", "root_playout_spread"):
             raise ValueError(rollout_utility)
         if rollout_depth not in (1, 2):
@@ -192,6 +235,7 @@ class SearchAgent:
         self.equity_reply_scope = equity_reply_scope
         self.decision_trace = decision_trace
         self.reject_score_sacrifice_override = reject_score_sacrifice_override
+        self.candidate_pool = candidate_pool
         self.last_decision_trace: DecisionTrace | None = None
         self.last_rollout_lead: float | None = None
         self.decision_index = 0
@@ -212,6 +256,7 @@ class SearchAgent:
             and self.rollout_utility == "legacy"
             and not self.decision_trace
             and self.equity_lead_floor is None
+            and self.candidate_pool == "equity"
         )
 
     def choose(self, view: PublicView) -> Move:
@@ -246,13 +291,12 @@ class SearchAgent:
             except (ValueError, FuturesTimeoutError):
                 stats.exact_seconds = time.perf_counter() - exact_started
         if self._rust_rollout_eligible():
-            if self.rollout_depth == 2:
-                from .native_bridge import native_search_choose_depth2
+            from .native_bridge import _ensure_trie, native_search_choose, native_search_choose_depth2
 
+            _ensure_trie(view.lexicon)
+            if self.rollout_depth == 2:
                 move = native_search_choose_depth2(view, self, stats=stats)
             else:
-                from .native_bridge import native_search_choose
-
                 move = native_search_choose(view, self, stats=stats)
             stats.wall_seconds = time.perf_counter() - started
             stats.rollout_elapsed_ms = stats.wall_seconds * 1000.0
@@ -272,11 +316,12 @@ class SearchAgent:
             self.last_stats = stats
             self.decision_index += 1
             return _fallback_exchange(view)
-        ranked = sorted(
+        ranked = _rank_search_candidates(
             plays,
-            key=lambda move: (equity(view.board, view.rack, move), move.score, tie_key(move)),
-            reverse=True,
-        )[: self.candidates]
+            view,
+            candidates=self.candidates,
+            candidate_pool=self.candidate_pool,
+        )
         best = ranked[0]
         best_value = -10**18
         trial_samples: list[list[Tile]] | None = None
@@ -772,13 +817,14 @@ def _rollout_trial_value(
         stats.opponent_legal_moves_total += count
         if count > stats.opponent_legal_moves_max:
             stats.opponent_legal_moves_max = count
+        lex = view.lexicon.name
         if reply_plays:
             reply_value = max(
-                equity(after, sampled, reply) for reply in reply_plays
+                equity(after, sampled, reply, lexicon_name=lex) for reply in reply_plays
             )
         else:
             reply_value = 0.0
-        return equity(view.board, view.rack, move) - reply_value
+        return equity(view.board, view.rack, move, lexicon_name=lex) - reply_value
     if rollout_utility == "root_playout_spread" and _is_root_playout(view, move, sampled):
         stats.root_playout_trials += 1
         return move.score + 2 * sum(tile.value for tile in sampled)

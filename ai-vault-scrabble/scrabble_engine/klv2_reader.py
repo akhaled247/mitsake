@@ -1,4 +1,4 @@
-"""Read Macondo NWL23.klv2 leave values (Kurnia Leave Values v2)."""
+"""Macondo NWL23.klv2 leave values (product default lexicon)."""
 
 from __future__ import annotations
 
@@ -17,6 +17,8 @@ DEFAULT_KLV2 = (
     / "gaddag"
     / "NWL23.klv2"
 )
+
+_NWL23_STEMS = frozenset({"nwl23", "nwl2023"})
 
 
 class KLV2:
@@ -49,7 +51,6 @@ class KLV2:
 
 
 def _letters_to_machine(letters: list[str]) -> list[int]:
-    """Macondo English mapping: blank=0, A=1 … Z=26; sorted with blanks first."""
     mapped: list[tuple[int, int]] = []
     for ch in letters:
         if ch == "?":
@@ -61,14 +62,46 @@ def _letters_to_machine(letters: list[str]) -> list[int]:
 
 
 @lru_cache(maxsize=1)
-def default_nwl23_klv2() -> KLV2 | None:
+def _default_klv2() -> KLV2 | None:
     if not DEFAULT_KLV2.is_file():
         return None
     return KLV2.from_path(DEFAULT_KLV2)
 
 
-def nwl23_leave_value(letters: list[str]) -> float | None:
-    klv = default_nwl23_klv2()
+def lexicon_uses_klv2(lexicon_name: str | None) -> bool:
+    """True when this lexicon should use vendored NWL23.klv2 (not TILE_LEAVE placeholders)."""
+    stem = (lexicon_name or "").strip().lower()
+    return stem in _NWL23_STEMS and _default_klv2() is not None
+
+
+def klv2_leave(letters: list[str], *, lexicon_name: str | None) -> float | None:
+    if not lexicon_uses_klv2(lexicon_name):
+        return None
+    klv = _default_klv2()
     if klv is None:
         return None
     return klv.leave_value_for_machine_letters(_letters_to_machine(letters))
+
+
+def export_klv2_for_native() -> tuple[list[int], list[float]] | None:
+    klv = _default_klv2()
+    if klv is None:
+        return None
+    return klv._kwg.nodes, klv._leave_values
+
+
+def ensure_rust_klv2(lexicon_name: str | None) -> bool:
+    """Load NWL23.klv2 into scrabble_native when the active lexicon needs it."""
+    if not lexicon_uses_klv2(lexicon_name):
+        return False
+    payload = export_klv2_for_native()
+    if payload is None:
+        return False
+    import scrabble_native
+
+    if not hasattr(scrabble_native, "init_nwl23_klv2"):
+        return False
+    nodes, leaves = payload
+    scrabble_native.init_nwl23_klv2(nodes, leaves)
+    loaded = getattr(scrabble_native, "nwl23_klv2_loaded", None)
+    return bool(loaded()) if callable(loaded) else False

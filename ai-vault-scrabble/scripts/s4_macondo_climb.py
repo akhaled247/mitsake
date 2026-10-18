@@ -31,6 +31,22 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--search-candidates", type=int, default=None)
     parser.add_argument("--search-rollout-depth", type=int, default=None)
     parser.add_argument("--search-rollout-depth-ms-cap", type=float, default=None)
+    parser.add_argument(
+        "--search-reply-eval",
+        default=None,
+        choices=("max_score", "max_equity"),
+    )
+    parser.add_argument(
+        "--search-rollout-utility",
+        default=None,
+        choices=("legacy", "equity_minus_reply_score", "root_playout_spread"),
+    )
+    parser.add_argument(
+        "--search-candidate-pool",
+        default=None,
+        choices=("equity", "equity_score_union"),
+    )
+    parser.add_argument("--search-equity-lead-floor", type=float, default=None)
     args = parser.parse_args(argv)
 
     if args.dry_run:
@@ -61,6 +77,14 @@ def main(argv: list[str] | None = None) -> int:
         cmd.extend(["--search-rollout-depth", str(args.search_rollout_depth)])
     if args.search_rollout_depth_ms_cap is not None:
         cmd.extend(["--search-rollout-depth-ms-cap", str(args.search_rollout_depth_ms_cap)])
+    if args.search_reply_eval is not None:
+        cmd.extend(["--search-reply-eval", args.search_reply_eval])
+    if args.search_rollout_utility is not None:
+        cmd.extend(["--search-rollout-utility", args.search_rollout_utility])
+    if args.search_candidate_pool is not None:
+        cmd.extend(["--search-candidate-pool", args.search_candidate_pool])
+    if args.search_equity_lead_floor is not None:
+        cmd.extend(["--search-equity-lead-floor", str(args.search_equity_lead_floor)])
     proc = subprocess.run(cmd, cwd=ROOT)
     if proc.returncode != 0:
         return proc.returncode

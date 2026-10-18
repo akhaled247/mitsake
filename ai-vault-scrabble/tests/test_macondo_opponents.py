@@ -6,6 +6,7 @@ import sys
 from pathlib import Path
 
 from scrabble_engine.macondo_opponents import (
+    CGP_BOT_ORACLE,
     DEFAULT_MACONDO_OPPONENT,
     LADDER_ORDER,
     effective_cgp_bot_code,
@@ -44,6 +45,13 @@ def test_default_opponent_is_hasty():
 def test_ladder_order_starts_with_hasty():
     assert LADDER_ORDER[0] == "macondo-hasty"
     assert "macondo-no-leave" in LADDER_ORDER
+
+
+def test_nwl23_formal_hasty_cgp_uses_bestplay_oracle():
+    spec = get_macondo_opponent("macondo-hasty-cgp")
+    assert spec.bot_code == "HASTY_BOT"
+    assert spec.oracle == CGP_BOT_ORACLE
+    assert spec.cgp_feasible
 
 
 def test_resolve_lua_prefers_repo_overlay():

@@ -1,0 +1,114 @@
+{
+  "games": 4,
+  "wins": 1,
+  "draws": 0,
+  "losses": 3,
+  "score_rate": 0.25,
+  "score_rate_se": 0.25,
+  "score_rate_ci95": [
+    -0.24,
+    0.74
+  ],
+  "mean_spread": -49.0,
+  "spread_se": 29.300170647967224,
+  "spread_ci95": [
+    -106.42833447001576,
+    8.428334470015756
+  ],
+  "agent_a": "search",
+  "agent_b": "macondo",
+  "seed": 20262671,
+  "lexicon": "nwl23",
+  "experiment_id": "EX-PROBE-C18",
+  "opponent_version": "v0.13.8+ENABLE1.kwg+cgp-bot",
+  "scheduled_games": 4,
+  "truncated_games": 0,
+  "git_revision": "ed5470fd3362b29835efcfe75ea951b831ba3bdf",
+  "games_detail": [
+    {
+      "index": 0,
+      "seed": 20262671,
+      "pairing_key": 20262671,
+      "agent_a_starts": true,
+      "scores": [
+        433,
+        401
+      ],
+      "score_a": 433,
+      "score_b": 401,
+      "spread_a": 32,
+      "outcome_a": 1.0,
+      "end_reason": "playout",
+      "truncated": false,
+      "wall_seconds": 6.2335689002648,
+      "external_source": "macondo-hasty-cgp"
+    },
+    {
+      "index": 1,
+      "seed": 20262672,
+      "pairing_key": 20262672,
+      "agent_a_starts": false,
+      "scores": [
+        430,
+        322
+      ],
+      "score_a": 322,
+      "score_b": 430,
+      "spread_a": -108,
+      "outcome_a": 0.0,
+      "end_reason": "playout",
+      "truncated": false,
+      "wall_seconds": 9.313704799860716,
+      "external_source": "macondo-hasty-cgp"
+    },
+    {
+      "index": 2,
+      "seed": 20262673,
+      "pairing_key": 20262673,
+      "agent_a_starts": true,
+      "scores": [
+        376,
+        439
+      ],
+      "score_a": 376,
+      "score_b": 439,
+      "spread_a": -63,
+      "outcome_a": 0.0,
+      "end_reason": "playout",
+      "truncated": false,
+      "wall_seconds": 2.521522399969399,
+      "external_source": "macondo-hasty-cgp"
+    },
+    {
+      "index": 3,
+      "seed": 20262674,
+      "pairing_key": 20262674,
+      "agent_a_starts": false,
+      "scores": [
+        447,
+        390
+      ],
+      "score_a": 390,
+      "score_b": 447,
+      "spread_a": -57,
+      "outcome_a": 0.0,
+      "end_reason": "playout",
+      "truncated": false,
+      "wall_seconds": 3.505277399905026,
+      "external_source": "macondo-hasty-cgp"
+    }
+  ],
+  "total_wall_seconds": 21.575078399851918,
+  "bench_external": true,
+  "candidates": 18,
+  "trials": 4,
+  "search_reply_eval": "max_score",
+  "search_rollout_utility": "legacy",
+  "search_rollout_depth": 1,
+  "search_rollout_depth_ms_cap": 2500.0,
+  "search_reject_score_sacrifice_override": true,
+  "opponent_bot": "macondo-hasty-cgp",
+  "macondo_bot_code": "HASTY_BOT",
+  "macondo_oracle": "cgp_bot",
+  "protocol": "macondo ToCGP(formatForBot); docs/plan/bench-external-protocol.md"
+}

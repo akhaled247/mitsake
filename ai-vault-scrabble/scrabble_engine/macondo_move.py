@@ -64,7 +64,9 @@ def parse_macondo_play_line(board: Board, line: str, lexicon: Lexicon) -> Move:
     dotted = macondo_paren_word_to_dots(match.group("word"))
     word = expand_dot_word(board, coord, dotted) if "." in dotted else dotted
     direction, placements = placements_from_word(board, coord, word)
-    score = score_placements(board, placements, lexicon, direction=direction)
+    from .rules import placement_score_total
+
+    score = placement_score_total(board, placements, lexicon, direction=direction)
     row, col = placements[0].row, placements[0].col
     main_word = match.group("word").replace(".", "").upper()
     return Move(

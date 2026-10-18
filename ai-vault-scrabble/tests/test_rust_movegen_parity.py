@@ -7,7 +7,7 @@ from pathlib import Path
 import pytest
 
 from scrabble_engine.game import Game
-from scrabble_engine.lexicon import Lexicon, load_wordlist
+from scrabble_engine.lexicon import Lexicon, default_lexicon_path, load_wordlist
 from scrabble_engine.moves import generate_plays
 from scrabble_engine.native_bridge import native_list_plays
 from scrabble_engine.search_benchmark import build_after_one_greedy_opening
@@ -15,7 +15,7 @@ from scrabble_engine.search_benchmark import build_after_one_greedy_opening
 pytest.importorskip("scrabble_native")
 
 ROOT = Path(__file__).resolve().parents[1]
-ENABLE = ROOT / "lexicons" / "enable1.txt"
+DEFAULT_LEX = default_lexicon_path()
 OPENING = ROOT / "AI_Vault" / "experiments" / "sample_opening.json"
 
 
@@ -31,14 +31,14 @@ def _parity(board, rack, lexicon):
 
 
 def test_opening_fixture():
-    lexicon = load_wordlist(ENABLE)
+    lexicon = load_wordlist(DEFAULT_LEX)
     game = Game.load(str(OPENING), lexicon)
     view = game.public_view()
     _parity(view.board, view.rack, lexicon)
 
 
 def test_after_greedy_opening():
-    lexicon = load_wordlist(ENABLE)
+    lexicon = load_wordlist(DEFAULT_LEX)
     game = build_after_one_greedy_opening(OPENING, lexicon)
     view = game.public_view()
     _parity(view.board, view.rack, lexicon)

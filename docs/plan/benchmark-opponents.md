@@ -27,7 +27,8 @@ Pinned **Macondo v0.13.8** `BotRequest.BotCode` inventory. **Climb order** is CG
 
 | Rung | Opponent id | `BotCode` | CGP oracle | Status |
 | --- | --- | --- | --- | --- |
-| 1 | `macondo-hasty` | `HASTY_BOT` | `cgp_hasty_move.lua` (`gen` + `#1`) | **CLEARED** (EX-049) |
+| 1 | `macondo-hasty` | `HASTY_BOT` | `cgp_hasty_move.lua` (`gen` + `#1`) | **CLEARED** ENABLE (EX-049); NWL23 formal court → `macondo-hasty-cgp` (**D-NWL23-HASTY-ORACLE B**) |
+| 1b | `macondo-hasty-cgp` | `HASTY_BOT` | `macondo-cgp-bot` (`BestPlay`) | NWL23 formal rung 1 — **EX-099** |
 | 2 | `macondo-no-leave` | `NO_LEAVE_BOT` | `macondo-cgp-bot` | **CLEARED** prefix (EX-051) |
 | 3 | `macondo-hasty-plus-eg` | `HASTY_PLUS_ENDGAME_BOT` | — | **SKIP** — upstream `eliteBestPlay` nil simmer (**D-S4-HPEG**); climb continues at rung 4 |
 | 4–17 | `macondo-level1-common` … `macondo-fast-ml` | `BotCode` enum | `macondo-cgp-bot` | **Bridge wired** — smoke `validate_macondo_cgp_all_bots.py` |

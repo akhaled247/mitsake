@@ -100,6 +100,14 @@ def merge_external_scores(
     *,
     git_revision: str | None,
     wall_seconds: float,
+    search_trials: int = CHAMPION_TRIALS,
+    search_candidates: int = CHAMPION_CANDIDATES,
+    search_rollout_depth: int = 1,
+    search_rollout_depth_ms_cap: float = 2500.0,
+    search_reply_eval: str = "max_score",
+    search_rollout_utility: str = "legacy",
+    search_candidate_pool: str = "equity",
+    search_equity_lead_floor: float | None = None,
 ) -> dict[str, Any]:
     """Build match_eval-shaped report: agent_a=search (us), agent_b=external opponent."""
     by_seed = {int(g["seed"]): g for g in external_games}
@@ -158,12 +166,15 @@ def merge_external_scores(
             "games_detail": records,
             "total_wall_seconds": wall_seconds,
             "bench_external": True,
-            "candidates": CHAMPION_CANDIDATES,
-            "trials": CHAMPION_TRIALS,
-            "search_reply_eval": "max_score",
-            "search_rollout_utility": "legacy",
-            "search_rollout_depth": 1,
+            "candidates": search_candidates,
+            "trials": search_trials,
+            "search_reply_eval": search_reply_eval,
+            "search_rollout_utility": search_rollout_utility,
+            "search_rollout_depth": search_rollout_depth,
+            "search_rollout_depth_ms_cap": search_rollout_depth_ms_cap,
             "search_reject_score_sacrifice_override": True,
+            "search_candidate_pool": search_candidate_pool,
+            "search_equity_lead_floor": search_equity_lead_floor,
         }
     )
     return report
@@ -269,7 +280,7 @@ def main(argv: list[str] | None = None) -> int:
     p_manifest.add_argument("--experiment-id", default="EX-042")
     p_manifest.add_argument("--opponent", default=DEFAULT_OPPONENT)
     p_manifest.add_argument("--opponent-version", default=DEFAULT_OPPONENT_COMMIT)
-    p_manifest.add_argument("--lexicon-label", default="enable1")
+    p_manifest.add_argument("--lexicon-label", default="nwl23")
     p_manifest.add_argument("--json-out", default="")
     p_manifest.set_defaults(func=cmd_manifest)
 

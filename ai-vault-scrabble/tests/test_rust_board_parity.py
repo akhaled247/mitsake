@@ -8,7 +8,7 @@ import pytest
 
 from scrabble_engine.board import Board
 from scrabble_engine.game import Game
-from scrabble_engine.lexicon import Lexicon, load_wordlist
+from scrabble_engine.lexicon import Lexicon, default_lexicon_path, load_wordlist
 from scrabble_engine.native_bridge import native_score_placements
 from scrabble_engine.rules import Placement, score_placements
 from scrabble_engine.search_benchmark import build_after_one_greedy_opening
@@ -16,7 +16,7 @@ from scrabble_engine.search_benchmark import build_after_one_greedy_opening
 pytest.importorskip("scrabble_native")
 
 ROOT = Path(__file__).resolve().parents[1]
-ENABLE = ROOT / "lexicons" / "enable1.txt"
+DEFAULT_LEX = default_lexicon_path()
 OPENING = ROOT / "AI_Vault" / "experiments" / "sample_opening.json"
 
 
@@ -82,7 +82,7 @@ def test_blank_on_double_letter_stays_zero():
 
 def test_sample_opening_best_play_score():
     """Crowded board from sample_opening + greedy reply — score via explicit placement."""
-    lexicon = load_wordlist(ENABLE)
+    lexicon = load_wordlist(DEFAULT_LEX)
     game = build_after_one_greedy_opening(OPENING, lexicon)
     view = game.public_view()
     from scrabble_engine.moves import generate_plays
@@ -100,7 +100,7 @@ def test_sample_opening_best_play_score():
 
 
 def test_sample_opening_fixture_board_pack_roundtrip():
-    lexicon = load_wordlist(ENABLE)
+    lexicon = load_wordlist(DEFAULT_LEX)
     game = Game.load(str(OPENING), lexicon)
     view = game.public_view()
     from scrabble_engine.moves import generate_plays
