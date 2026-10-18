@@ -16,14 +16,15 @@ Finish the Rust performance initiative by removing the **panel outlier** cost (s
 | **SC-PERF-2** | Full pytest with rust path; promotion only after R1-20 |
 | **SC-PERF-3** | Dual-run parity before default flip; `SCRABBLE_ENGINE=python` escape hatch until `DECISION_LOG` |
 
-## Evidence (why Phase 2)
+## Evidence (why Phase 2 → closed)
 
 | Item | Finding |
 | --- | --- |
 | R1-19 treatment | **2600.0 s** total; ratio **0.829** vs baseline |
-| Seed `20261612` | **~2087 s** (~80% of panel); rust ≈ python on that game |
-| R1-15 rollout | Reply work off Python on rust path (`R1-14_perf0_attribution_rust.json`) |
-| Gap | Python `solve_exact` + per-node `generate_plays`; no `endgame.rs` |
+| R1-21 attribution | Exact **~8%** of search wall on `20261612` at slice rev; R1-19 outlier row not reproduced at HEAD |
+| R1-25 treatment | **1422.921 s**; ratio **0.454** vs **3138.013 s** baseline — **SC-PERF-1 pass** |
+| R1-22–23 | `endgame.rs` + champion `native_solve_exact` |
+| R1-20 | Default `SCRABBLE_ENGINE=rust` (D-R1-3) |
 
 ## Architecture
 
