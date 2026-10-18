@@ -1,0 +1,125 @@
+{
+  "experiment_id": "EX-045",
+  "stage": "probe",
+  "base_seed": 20261761,
+  "games": 4,
+  "game_seeds": [
+    20261761,
+    20261762,
+    20261763,
+    20261764
+  ],
+  "search_engine": "rust",
+  "control": {
+    "arm": "depth1_champion",
+    "summary": {
+      "mean_spread": 62.5,
+      "spread_ci95": [
+        -26.554270344923196,
+        151.5542703449232
+      ],
+      "wins": 3,
+      "draws": 0,
+      "losses": 1,
+      "score_rate": 0.75
+    },
+    "total_wall_seconds": 66.50044979993254,
+    "kwargs": {
+      "candidates": 6,
+      "trials": 4,
+      "search_exact_endgame": true,
+      "search_reply_eval": "max_score",
+      "search_rollout_utility": "legacy",
+      "search_rollout_depth": 1,
+      "search_rollout_depth_ms_cap": 2500.0,
+      "search_pair_trial_samples": false,
+      "search_isolated_trial_sampling": false,
+      "search_reject_score_sacrifice_override": true
+    }
+  },
+  "treatment": {
+    "arm": "depth2_bounded",
+    "summary": {
+      "mean_spread": -3.0,
+      "spread_ci95": [
+        -117.01743024643206,
+        111.01743024643206
+      ],
+      "wins": 2,
+      "draws": 0,
+      "losses": 2,
+      "score_rate": 0.5
+    },
+    "total_wall_seconds": 126.99986039940268,
+    "kwargs": {
+      "candidates": 6,
+      "trials": 4,
+      "search_exact_endgame": true,
+      "search_reply_eval": "max_score",
+      "search_rollout_utility": "legacy",
+      "search_rollout_depth": 2,
+      "search_rollout_depth_ms_cap": 2500.0,
+      "search_pair_trial_samples": false,
+      "search_isolated_trial_sampling": false,
+      "search_reject_score_sacrifice_override": true
+    }
+  },
+  "paired": {
+    "paired_games": 4,
+    "mean_delta_spread": -65.5,
+    "delta_se": 28.677807912507305,
+    "delta_ci95": [
+      -121.70850350851433,
+      -9.291496491485681
+    ],
+    "per_game": [
+      {
+        "seed": 20261761,
+        "control_spread_a": 52.0,
+        "treatment_spread_a": -87.0,
+        "delta_spread": -139.0
+      },
+      {
+        "seed": 20261762,
+        "control_spread_a": -62.0,
+        "treatment_spread_a": -115.0,
+        "delta_spread": -53.0
+      },
+      {
+        "seed": 20261763,
+        "control_spread_a": 135.0,
+        "treatment_spread_a": 65.0,
+        "delta_spread": -70.0
+      },
+      {
+        "seed": 20261764,
+        "control_spread_a": 125.0,
+        "treatment_spread_a": 125.0,
+        "delta_spread": 0.0
+      }
+    ]
+  },
+  "runtime_projection": {
+    "probe_game_walls": [
+      20.019221499562263,
+      23.680090100504458,
+      13.29532069992274,
+      9.505817499943078,
+      17.644790600053966,
+      40.77390700019896,
+      53.78292249981314,
+      14.798240299336612
+    ],
+    "probe_wall_cv": 0.6316215809685624,
+    "point_estimate_40game_seconds": 1935.0031019933522,
+    "conservative_estimate_40game_seconds": 3157.1928204534656,
+    "wall_ceiling_seconds": 1200.0,
+    "runtime_gate_pass": false
+  },
+  "prefix_gate_delta_min": null,
+  "prefix_pass": null,
+  "sc_int_reject": null,
+  "combined_wall_seconds": 195.80754970014095,
+  "movegen_backend": "native",
+  "git_revision": "f55bba23cdef6c55f89adc533834a3d698c8dd60"
+}

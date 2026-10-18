@@ -71,3 +71,39 @@ Add new blocks below as panels are registered (e.g. `20261641` for the next 40-g
 | Lexicon | ENABLE |
 | Agents | `search` vs `heuristic`; control 6×4 vs treatment 8×6 + `pair_trial_samples` |
 | Prereg | `AI_Vault/experiments/EX-044_simulation_budget_preregistration.md` |
+
+## EX-045 depth-2 rust (SC1-close / HY-045)
+
+| Field | Value |
+| --- | --- |
+| `base_seed` | `20261761` |
+| Profile | Three fixtures (`profile_search_three_positions.py`); no match seeds |
+| Runtime probe | 4 games (`20261761`–`20261764`) |
+| Prefix | 10 games (`20261761`–`20261770`) |
+| Main | 40 games (`20261761`–`20261800`) |
+| Lexicon | ENABLE |
+| Agents | `search` vs `heuristic`; control depth 1 vs treatment depth 2 (champion budget 6×4) |
+| Engine | `SCRABBLE_ENGINE=rust` required |
+| Prereg | `AI_Vault/experiments/EX-045_depth2_rust_preregistration.md` |
+
+## EX-047 depth-2 lowered cap (treatment only / P1-resume)
+
+| Field | Value |
+| --- | --- |
+| `base_seed` | `20261801` |
+| Runtime probe | 4 games (`20261801`–`20261804`) |
+| Prefix | 10 games (`20261801`–`20261810`) |
+| Main | 40 games (`20261801`–`20261840`) |
+| Lexicon | ENABLE |
+| Agents | `search` vs `heuristic`; control depth 1 @ 2500 ms vs treatment depth 2 @ **1200 ms** cap |
+| Engine | `SCRABBLE_ENGINE=rust` required |
+| Prereg | `AI_Vault/experiments/EX-047_depth2_cap_rust_preregistration.md` |
+
+## EX-048 OSS baseline remeasure (rust champion)
+
+| Field | Value |
+| --- | --- |
+| Prefix `base_seed` | `20261851` (`20261851`–`20261860`) |
+| Opponent | Macondo HASTY (EX-043 protocol) |
+| Main `base_seed` | `20261871` (`20261871`–`20261890`) |
+| Prereg | `AI_Vault/experiments/EX-048_oss_baseline_rust_preregistration.md` |

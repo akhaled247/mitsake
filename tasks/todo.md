@@ -1,76 +1,198 @@
-# Todo: R1-P Phase 2 (SC-PERF-1 close)
+# Todo: S3 — OSS hardening + rust depth-2
 
 Plan: [`plan.md`](plan.md)  
-Spec: [`docs/spec/rust-engine-rewrite.md`](../docs/spec/rust-engine-rewrite.md)  
-**LOOP:** `LOOP|initiative=R1-P|phase=2|open_tasks=0|constraints=CONSTRAINTS.md+SC-PERF-1|status=DONE`
+Spec: [`docs/spec/strength-phase-s3.md`](../docs/spec/strength-phase-s3.md)  
+**LOOP:** `LOOP|initiative=S3-oss-harden|phase=plan|open_tasks=9|constraints=CONSTRAINTS.md|awaiting=spec_approval`
 
-**Done (evidence in vault, do not re-run):** Phase 1 R1-14–R1-19; Phase 2 R1-21–R1-25, R1-18b, R1-20. Summary: `AI_Vault/experiments/R1_RUST_INTEGRATION_RECORD.md`. Baseline for gate: `R1-12_baseline_python_20261601_40games.json` → **3138.013 s**.
+Work **one unchecked task** per constraint-gated iteration; evidence = command + artifact path.
 
----
-
-### Task R1-21: Panel PERF-1 attribution
-
-- [x] Panel attribution metrics — `R1_RUST_INTEGRATION_RECORD.md` § R1-21; re-run via `scripts/r1_21_panel_attribution.py`
-- [x] Verbatim commands; `git_revision` in JSON
-- [x] Documents exact vs `20261612` — **not dominant** (~8% search wall)
-- [x] Verification: `scripts/r1_21_panel_attribution.py`; pytest **281 passed** (session 51)
+**Environment:** `cd ai-vault-scrabble`; `$env:SCRABBLE_ENGINE='rust'`; `.\.venv\Scripts\python.exe`
 
 ---
 
-### Checkpoint: After R1-21
+### Task S3-0: Spec approval record
 
-- [x] Evidence in `plan.md` § Evidence
-- [x] Proceeded to R1-22 (exact hypothesis weak; port still justified)
+**Description:** Owner approves `docs/spec/strength-phase-s3.md` (or lists edits). Record `DECISION_LOG` row **D-S3-1** or checkpoint note.
 
----
+**Acceptance criteria:**
 
-### Task R1-22: Rust `solve_exact` core
+- [ ] Spec status updated to Approved OR open questions resolved in spec
+- [ ] `DECISION_LOG` or checkpoint cites approval date
 
-- [x] `cargo test` — 5 passed
-- [x] `tests/test_rust_endgame_parity.py` green
-- [x] No champion kwargs / rollout changes in slice
+**Verification:** N/A (governance)
 
----
+**Dependencies:** None
 
-### Task R1-23: Wire rust exact on champion path
-
-- [x] `tests/test_rust_full_game_parity.py` green (session gate)
-- [x] `tests/test_endgame_oracle.py` green
-- [x] Game `20261612` wall **916.77 s** in R1-25 (<< R1-19 row; see R1-21 note)
+**Scope:** XS
 
 ---
 
-### Task R1-24: Exact-path stats trim (optional)
+### Task S3-1: Bootstrap + archive P1
 
-- [x] Skipped — R1-25 passed without trim
+**Description:** Read **D-048**, EX-048 artifacts, `CONSTRAINTS.md`; `git status` / `HEAD`; confirm `tasks/archive/p1-oss-todo-done.md` present.
 
----
+**Acceptance criteria:**
 
-### Task R1-25: SC-PERF-1 re-run (Phase 2)
+- [ ] `git rev-parse HEAD` recorded in next checkpoint
+- [ ] No destructive git ops
 
-- [x] `R1-25_treatment_rust_20261601_40games.json` + `R1_RUST_INTEGRATION_RECORD.md` — ratio **0.454**
-- [x] Pass (≤ **0.50**)
-- [x] Per-seed table includes **20261612** in results md
-- [x] `tests/test_match_eval_rust_backend.py` spot-check exit 0
+**Verification:** N/A
 
----
+**Dependencies:** S3-0
 
-### Task R1-18b: Document implicit native movegen
-
-- [x] README + `run_strength_panel.py` help
-- [x] No behavior change
+**Scope:** XS
 
 ---
 
-### Task R1-20: D-R1-1 promotion gate
+### Task S3-2: EX-049 prereg + seeds
 
-- [x] `DECISION_LOG` D-R1-3, `CHAMPION_REGISTRY`, session checkpoint
-- [x] Default rust; `SCRABBLE_ENGINE=python` via `tests/conftest.py` + opt-out tests green
+**Description:** Macondo confirmation panel — **40 games**, `base_seed` **20261901**; prereg `EX-049_macondo_confirm_preregistration.md`; `benchmark-seeds.md` + `EXPERIMENT_REGISTRY` row.
+
+**Acceptance criteria:**
+
+- [ ] Success rule: mean spread > 0 **and** 95% CI lower > 0 (or HALT documented)
+- [ ] `validate_panel_seeds(20261901, 40)` → None
+- [ ] No match run in this task
+
+**Verification:** `.\.venv\Scripts\python.exe -m pytest tests/test_bench_external.py -q`
+
+**Dependencies:** S3-1
+
+**Files:** `AI_Vault/experiments/EX-049_*`, `docs/plan/benchmark-seeds.md`
+
+**Scope:** S
 
 ---
 
-### Checkpoint: R1-P exit
+### Task S3-2b (optional): Macondo `--experiment-id` flag
 
-- [x] SC-PERF-1 pass — ratio **0.454**
-- [x] Session checkpoint `2026-10-17-session51-r1-p-phase2.md` + `DONE` packet
-- [x] Loop exit report (owner message)
+**Description:** Add optional CLI flag to `ex043_macondo_panel.py`; unit test manifest `experiment_id`.
+
+**Acceptance criteria:**
+
+- [ ] Default remains `EX-043` for backward compatibility
+- [ ] pytest green
+
+**Verification:** `pytest tests/test_bench_external.py -q`
+
+**Dependencies:** S3-1 (can parallel S3-2)
+
+**Scope:** S
+
+---
+
+### Task S3-3: EX-049 Macondo 40-game panel
+
+**Description:** Run preregistered panel; write JSON + `EX-049_macondo_confirm_results.md`.
+
+**Acceptance criteria:**
+
+- [ ] `bench-external/EX-049_macondo_*_40games.json`
+- [ ] Disposition PASS or HALT per prereg
+- [ ] `DECISION_LOG` **D-049**
+
+**Verification:** Cite mean, CI, W–D–L, wall, HEAD in results md
+
+**Dependencies:** S3-2
+
+**Scope:** M
+
+---
+
+### Checkpoint: After S3-3
+
+- [ ] Full pytest (venv)
+- [ ] If HALT: skip S3-6 strength EX; still may do S3-4 / S3-5
+
+---
+
+### Task S3-4: Quackle spike
+
+**Description:** Per `benchmark-opponents.md` — install pin, lexicon note, smoke or documented blocker; update opponents doc.
+
+**Acceptance criteria:**
+
+- [ ] Vault note or `DECISION_LOG` **D-S3-Q** with outcome
+- [ ] No strength claim without fair protocol
+
+**Verification:** Command log in results md or spike doc
+
+**Dependencies:** S3-1
+
+**Scope:** M
+
+---
+
+### Task S3-5: Rust depth-2 design note
+
+**Description:** Short design in `AI_Vault/experiments/` or `docs/spec/` addendum: fixtures, cap_ms behavior, parity scope (match EX-017 formula family).
+
+**Acceptance criteria:**
+
+- [ ] Linked from plan; lists files to touch in S3-6–S3-7
+
+**Verification:** Reviewable markdown
+
+**Dependencies:** S3-1
+
+**Scope:** S
+
+---
+
+### Task S3-6: Rust depth-2 implementation + parity tests
+
+**Description:** Extend `scrabble_native` search path for `rollout_depth=2` (legacy utility); tests vs Python `SearchAgent` on fixed fixtures.
+
+**Acceptance criteria:**
+
+- [ ] `maturin develop` documented in checkpoint
+- [ ] New/extended tests pass; **no** default promotion
+
+**Verification:** `pytest tests/test_rust_search_parity.py` (and new tests) + full suite
+
+**Dependencies:** S3-5
+
+**Files:** `scrabble_native/src/search.rs`, `scrabble_engine/agents.py`, `native_bridge.py`, tests
+
+**Scope:** L
+
+---
+
+### Task S3-7: Wire `SearchAgent` rust eligibility for depth 2
+
+**Description:** `_rust_rollout_eligible` includes depth==2 when kwargs match champion family; fallback to Python if rust returns None.
+
+**Acceptance criteria:**
+
+- [ ] Full game parity test green (`test_rust_full_game_parity.py` or depth-2 variant)
+- [ ] `search_rollout_depth=2` uses rust when eligible
+
+**Verification:** focused pytest + full suite
+
+**Dependencies:** S3-6
+
+**Scope:** M
+
+---
+
+### Task S3-8: Session checkpoint + registry
+
+**Description:** Update `EXPERIMENT_REGISTRY`, `strength-toward-sc2.md` addendum (EX-048 pointer), checkpoint + DONE packet.
+
+**Acceptance criteria:**
+
+- [ ] `LOOP|open_tasks=0` or explicit HALT reasons for deferred items
+- [ ] Plain language summary per loop template
+
+**Verification:** Checkpoint path cited
+
+**Dependencies:** All prior resolved or skipped
+
+**Scope:** S
+
+---
+
+### Checkpoint: S3 exit
+
+- [ ] Spec success criteria addressed or explicitly deferred with decision rows
+- [ ] `CONSTRAINTS.md` unchanged to hide failures

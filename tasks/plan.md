@@ -1,73 +1,81 @@
-# Implementation plan: R1-P Phase 2 — SC-PERF-1 close
+# Implementation plan: S3 — OSS hardening + rust depth-2 mechanism
 
 ## Overview
 
-Finish the Rust performance initiative by removing the **panel outlier** cost (seed **`20261612` ≈ 80%** of R1-19 wall) via **Rust exact endgame**, then re-run SC-PERF-1. Champion kwargs and baseline JSON are **fixed**; do not weaken the gate.
-
+**Initiative id:** `S3-oss-harden`  
+**Spec:** [`docs/spec/strength-phase-s3.md`](../docs/spec/strength-phase-s3.md)  
+**Capability map:** [`docs/spec/CAPABILITY-MAP-strength-s3.md`](../docs/spec/CAPABILITY-MAP-strength-s3.md)  
 **Quality contract:** [`CONSTRAINTS.md`](../CONSTRAINTS.md)  
 **Task list:** [`todo.md`](todo.md)  
-**Historical roadmap (archived in git):** `docs/plan/six-month-strength-roadmap.md`
+**Prior exit:** P1-OSS / EX-048 (**D-048**), EX-047 STOP (**D-047**) — [`archive/p1-oss-todo-done.md`](archive/p1-oss-todo-done.md) (to be archived from current todo)
 
-## Success criteria (unchanged)
+**Goal:** (1) Statistically firmer Macondo lead on **new** seeds (**EX-049**). (2) Quackle opponent spike. (3) Rust **depth-2** rollout path for future strength EX without Python SC-RUN failure.
 
-| ID | Pass |
+## Starting evidence (do not re-litigate)
+
+| Fact | Source |
 | --- | --- |
-| **SC-PERF-1** | 40-game `base_seed=20261601`, champion 6×4, exact on — rust wall ≤ **50%** of **3138.013 s** (`R1-12_baseline_python_20261601_40games.json`) |
-| **SC-PERF-2** | Full pytest with rust path; promotion only after R1-20 |
-| **SC-PERF-3** | Dual-run parity before default flip; `SCRABBLE_ENGINE=python` escape hatch until `DECISION_LOG` |
+| Macondo EX-048 prefix **+11.5**, main **+24.1** (rust champion) | `EX-048_oss_baseline_rust_results.md`, **D-048** |
+| EX-047 depth-2 @ 1200 ms cap SC-RUN **FAIL**; Δspread **−18.25** on probe | `EX-047_depth2_cap_rust_probe_results.md`, **D-047** |
+| Depth-2 on rust uses **Python** rollout today | `agents.py` `_rust_rollout_eligible` depth==1 only |
+| Quackle not run | `benchmark-opponents.md` |
+| Forbidden / used seeds | `benchmark-seeds.md` |
 
-## Evidence (why Phase 2 → closed)
+## Architecture decisions
 
-| Item | Finding |
-| --- | --- |
-| R1-19 treatment | **2600.0 s** total; ratio **0.829** vs baseline |
-| R1-21 attribution | Exact **~8%** of search wall on `20261612` at slice rev; R1-19 outlier row not reproduced at HEAD |
-| R1-25 treatment | **1422.921 s**; ratio **0.454** vs **3138.013 s** baseline — **SC-PERF-1 pass** |
-| R1-22–23 | `endgame.rs` + champion `native_solve_exact` |
-| R1-20 | Default `SCRABBLE_ENGINE=rust` (D-R1-3) |
-
-## Architecture
-
-- **Measure first (R1-21):** per-game / per-ply `SearchStats` on panel seeds.
-- **Port (R1-22):** `scrabble_native/src/endgame.rs`; oracle parity tests.
-- **Wire (R1-23):** one PyO3 call from `SearchAgent` when exact-eligible on rust path.
-- **Prove (R1-25):** same panel command as R1-19; new artifact prefix `R1-25_*`.
-- **Promote (R1-20):** only if R1-25 ratio ≤ **0.50** + vault gates.
+1. **EX-049** = Macondo panel only (no kwargs change); new seed block **20261901+**, **40 games** default for CI lower bound target.
+2. **EX-050** (planned, not started in S3 slice 1) = first **strength** study using rust depth-2; requires **S3-D2** mechanism + SC-RUN probe in its own prereg.
+3. **Quackle** = spike first (`benchmark-opponents.md` + optional script stub); prefix only if ENABLE-fair protocol is documented.
+4. Optional harness tweak: `ex043_macondo_panel.py` accepts `--experiment-id` so JSON `experiment_id` matches vault (EX-048 JSON still says EX-043).
+5. Archive completed P1 todo to `tasks/archive/p1-oss-todo-done.md` when S3 tasks are active.
 
 ## Dependency graph
 
 ```text
-R1-21 PERF-1 panel attribution
-    └── R1-22 Rust solve_exact core
-            └── R1-23 Wire rust exact in SearchAgent
-                    ├── R1-24 Optional stats trim
-                    └── R1-25 SC-PERF-1 re-run
-                            └── R1-20 D-R1-1 (if pass)
-R1-18b docs (parallel anytime)
+S3-0  Spec approval record (DECISION_LOG or checkpoint)
+  └── S3-1  Archive P1 todo + bootstrap read
+        ├── S3-2  EX-049 prereg + seeds
+        │     └── S3-3  EX-049 Macondo 40-game run + results md
+        ├── S3-4  Quackle spike (doc + smoke or HALT)
+        └── S3-5  Rust depth-2 design note (fixtures, cap behavior)
+              └── S3-6  Implement rust depth-2 + parity tests
+                    └── S3-7  agents.py rust eligibility depth==2
+S3-8  Checkpoint + pytest + vault registry updates
 ```
 
-## Standard gates (every iteration)
+**Parallel:** S3-4 can run alongside S3-2 after S3-1; S3-5–S3-7 sequential.
+
+## Standard gates (every implementation iteration)
 
 ```text
-cd ai-vault-scrabble\scrabble_native && cargo test
-cd ai-vault-scrabble && .venv\Scripts\python.exe -m maturin develop
-cd ai-vault-scrabble && .venv\Scripts\python.exe -m pytest --tb=line --override-ini addopts= -q
+cd ai-vault-scrabble
+.\.venv\Scripts\python.exe -m pytest --tb=line --override-ini addopts= -q
 ```
+
+OSS runs: `$env:SCRABBLE_ENGINE='rust'`, cite artifact path and wall in results md.
+
+## Risks and mitigations
+
+| Risk | Impact | Mitigation |
+| --- | --- | --- |
+| EX-049 CI still crosses 0 | High | Preregister HALT; do not cherry-pick seeds; consider 60-game **EX-051** later |
+| Quackle ENABLE mismatch | Med | Spike only; no strength claim |
+| Rust depth-2 scope creep | High | S3-D2 = parity + eligibility only; strength in EX-050 |
+| Macondo JSON experiment_id drift | Low | S3-2b optional CLI flag |
 
 ## Forbidden
 
-- Lower SC-PERF-1 threshold or turn off `search_exact_endgame` to pass the gate.
-- Change champion search kwargs / rollout defaults for strength.
-- Default `SCRABBLE_ENGINE=rust` before R1-20 + `DECISION_LOG`.
-- Claim adoption from wall time without R1-25 artifact.
+- Rerun EX-048 seeds for “confirmation.”
+- Python-only depth-2 paired panel as adoption path without new prereg.
+- EX-036 `max_equity`, HY-001 retune, forbidden seeds.
 
-## Exit
+## Human approval
 
-**DONE:** All boxes in [`todo.md`](todo.md) checked; SC-PERF-1 pass; pytest + cargo green; checkpoint + loop exit report.
+**Spec:** `docs/spec/strength-phase-s3.md` — **pending approval** (2026-10-18).  
+**Implementation:** Do not start **S3-2** (long runs) or **S3-6** (native code) until spec is approved in-thread.
 
-**HALTED:** `LOOP|status=HALTED|reason=sc_perf_1_blocked` with R1-25 (or last) artifact; constraints unchanged.
+---
 
-## Open questions (owner)
+## Archive: P1-OSS (COMPLETE)
 
-1. Approve R1-22–23 exact port if R1-21 confirms hypothesis (expected yes).
-2. If R1-25 still misses: fund exact search optimizations (TT ordering) as new slice — not gate weaken.
+See session checkpoint `ai-vault-scrabble/AI_Vault/session_checkpoints/2026-10-17-session53-ex048-oss-pass.md` and completed tasks in `archive/p1-oss-todo-done.md`.

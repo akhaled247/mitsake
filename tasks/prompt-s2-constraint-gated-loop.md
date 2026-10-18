@@ -1,5 +1,7 @@
 # Agent prompt: S2 todos via constraint-gated development loop
 
+**Superseded for next work (post EX-044 HALT + R1-P DONE):** use [`prompt-sc1-constraint-gated-loop.md`](prompt-sc1-constraint-gated-loop.md) and `tasks/todo.md` initiative **SC1-close**. Keep this file as historical reference for the EX-044 loop that already ran.
+
 Copy everything below the line into a new Agent chat. Attach skill: **constraint-gated-development-loop**. Optionally attach: **planning-and-task-breakdown**, **test-driven-development**, **incremental-implementation**, **git-workflow-and-versioning**.
 
 ---

@@ -41,6 +41,9 @@
 | EX-042 | SC-2 vs Macondo HASTY (CGP oracle) | Prefix 10 @ 20261681–20261690, enable1 | **REJECT.** Mean spread −3.6 (unfair CGP). Main not run | `EX-042_oss_macondo_results.md`, `bench-external/EX-042_macondo_prefix_20261681_10games.json` |
 | EX-043 | SC-2 Macondo CGP bot-format fix | Compat 3 + prefix 10 @ 20261711–20261720 | **REJECT.** Mean spread −4.9. Protocol gate pass. Main not run | `EX-043_macondo_cgp_protocol_results.md`, `bench-external/EX-043_macondo_prefix_20261711_10games.json` |
 | EX-044 | HY-044 simulation budget vs champion 6×4 | Probe 4+4 @ 20261721; prefix/main not run | **STOP_AT_RUNTIME_GATE** (D-044). Conservative est. 5606 s > 1200 s | `EX-044_simulation_budget_results.md`, `EX-044_simulation_budget_probe_20261721_4games.json` |
+| EX-045 | HY-045 depth-2 vs depth-1 on rust path | Profile pass; probe 4+4 @ 20261761; prefix/main not run | **STOP_AT_RUNTIME_GATE** (D-045). Conservative est. 3157 s > 1200 s | `EX-045_depth2_rust_probe_results.md`, `EX-045_depth2_rust_probe_20261761_4games.json` |
+| EX-047 | HY-047 depth-2 @ 1200 ms cap vs depth-1 @ 2500 ms | Profile pass; probe STOP | **STOP_AT_RUNTIME_GATE** (D-047). Conservative **2089 s** | `EX-047_depth2_cap_rust_probe_results.md` |
+| EX-048 | OSS remeasure rust champion vs Macondo HASTY | Prefix 10 + main 20 | **PASS** mean spread **+11.5** / **+24.1** (D-048) | `EX-048_oss_baseline_rust_results.md`, `bench-external/EX-048_*` |
 
 Controlled variables in EX-001 and EX-002: same lexicon, same endgame mode, same engine, starting seat alternates, each game has its own seed. The agents differ only in how they rank plays. When no play exists they share the exchange fallback, except `random`, which never reaches that fallback while a play exists.
 
