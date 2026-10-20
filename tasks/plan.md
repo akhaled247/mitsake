@@ -1,141 +1,342 @@
-# Implementation plan: NWL23 full migration + Macondo ladder through elite
+# Implementation plan: NWL23 ladder — simming rungs + elite exit
 
 **Initiative id:** `NWL23-MACONDO-ELITE`  
-**Status:** **ACTIVE** (2026-10-18 session 68) — rung 1 **`macondo-hasty-cgp` CLEARED** (**EX-122**, equity-static court kwargs); climbing rung 2+  
+**Active phase:** **`S-CLOSEOUT-LONG8`** → **`S-RUNG13-LEAD-CONFIRM`** (session 74–75+)  
+**Status:** **ACTIVE** — rung 12 **CLEARED**; rung 13 **BLOCKED**; long-8 sweep **done** (EX-163–170); **lead probe EX-166** **−11.9** (95% CI **−62.8** to **+39.0**, ambiguous); formal confirm **EX-171** next on fresh seeds  
 **Quality contract:** [`CONSTRAINTS.md`](../CONSTRAINTS.md)  
-**Intent:** [`docs/intent/scrabble-ai.md`](../docs/intent/scrabble-ai.md) (#1 goal: Stockfish of Scrabble)  
 **Task list:** [`tasks/todo.md`](todo.md)  
-**Prior initiatives (archived):** [`tasks/archive/initiatives-completed.md`](archive/initiatives-completed.md)  
 **Specs:** [`docs/spec/strength-phase-s4-macondo-ladder.md`](../docs/spec/strength-phase-s4-macondo-ladder.md), [`docs/plan/benchmark-opponents.md`](../docs/plan/benchmark-opponents.md), [`docs/plan/benchmark-seeds.md`](../docs/plan/benchmark-seeds.md)
 
-## Overview
+**Victory so far:** EX-151/152 cleared `macondo-level5-prob` with depth-2 @ 1200 ms and `search_candidates=8` (panel court). See `session_checkpoints/2026-10-18-session72-nwl23-rung12-clear-ex151-152.md`.
 
-**Full product switch** to **NWL23** (CSW24 deferred). Rebuild evaluation alignment with Macondo, upgrade Macondo + CGP tooling to the **latest stable** stack that passes full-bot smoke, then **re-climb the entire default Macondo ladder** on NWL23 with **no ENABLE-specific fallbacks** (full `SIMMING_BOT` including endgame). **Exit:** preregistered **significant_win** vs **`macondo-elite`** on a held-out prefix (10 games default; main if ambiguous per S4).
+---
 
-**Promotion court:** Macondo ladder / engine panels primary; heuristic panels **guardrail only** (new NWL23 P0 remeasure).
+## Message to future agents (read this first)
 
-**Depth policy (unchanged package):** depth-1 @ **2500 ms** vs depth-2 @ **1200 ms** for ladder kwargs (`ex_macondo_depth_compare.py`); matched-cap study optional later.
+You are continuing a **winning streak** on the hardest CGP-feasible static rung, and session 73 already found a **credible simming court amendment**: union pool moved rung 13 from **crushed (−72)** to **ambiguous (−37, CI crosses zero)**. **Your job:** confirm on fresh seeds (EX-163, EX-152 pattern), clear rung 13, then ride the same court up rungs 14–18 with the same discipline you used on level-5.
 
-**Simming strategy:** 1-game probe + SC-RUN timing; if **fast-ml / elite** are faster than simming, **tentatively** climb those rungs first, then return to simming rungs.
+- **Stay curious:** simming opponents run internal Monte Carlo — treat each rung as a new POMDP modeling puzzle, not a repeat of level-5 knobs.
+- **Stay safe:** one knob per `EX-###`, fresh seeds, SC-RUN before big panels, never weaken `CONSTRAINTS.md`.
+- **Stay upbeat:** if a panel is ambiguous, you still advanced the vault; document the mechanism and propose the *next* experiment with energy.
+- **Orchestration:** `.cursor/skills/scrabble-gated-dev/SKILL.md`; owner text always pairs **mean spread** with **95% CI**.
 
-**Runtime:** Fast rungs keep **≤1200 s** projected for 40-game mains; simming/elite ceilings set from **SC-RUN** per opponent (prereg per `EX-###`).
+---
 
-ENABLE ladder wins **do not transfer** to NWL23.
+## Next agent — session start (read before coding)
 
-## Architecture decisions
+| Step | Action |
+| --- | --- |
+| 1 | `AGENT_CURRENT.md` → `tasks/todo.md` **M-50** (closeout) → this plan § *Long-8 results* + § *Contingency tree* |
+| 2 | `git status` + short `rev` (do not clean/stash) |
+| 3 | Finish **M-48** if any EX-170 artifact / results md missing; then **M-51** prereg **EX-171** before any new JSON |
+| 4 | Simming panels: set `$env:MACONDO_CGP_BOT_TIMEOUT_SIM='900'` (or **1200** if 600 s timeout recurs); rust engine |
+| 5 | Harness (`D-NWL23-SIM-1PLY-EG`); re-run smoke only if `macondo_opponents.py` touched |
+
+**Do not start M-20 (rung 14)** until **M-60** records rung 13 **CLEARED** on a **confirm** `significant_win`.
+
+### Session 75+ vertical slice (owner away — unattended)
+
+```text
+M-50 close long-8 vault → M-51 prereg EX-171–173 + seeds 20263301+ → M-52 EX-171 SC-RUN → M-53 EX-171 confirm 10g
+  → follow § Contingency tree (no owner ASK) → M-59 pytest → M-60 disposition + checkpoint
+```
+
+**Wall-time budget:** Closeout ~1 h; EX-171 path ~1.5–2.5 h; contingency **EX-172** main 20g ~3–4 h; backup **EX-173** ~1.5–2 h. Total unattended budget **~6–10 h** if multiple branches run.
+
+### EX-163 prereg checklist (M-14)
+
+Mirror **EX-152** (confirm only; frozen court = **EX-162**):
+
+- Opponent: `macondo-simming`
+- Seeds: `20263211` … `20263220` (10g); SC-RUN `20263211` … `20263214`
+- Kwargs: `--search-rollout-depth 2 --search-rollout-depth-ms-cap 1200 --search-candidates 8 --search-candidate-pool equity_score_union` (no `--search-equity-lead-floor`)
+- STOP: SC-RUN mean spread ≤ **−40** → no 10g; log `DECISION_LOG` if needed
+- Gates: `classify_prefix_panel` on 10g; report **mean spread (95% CI)**
+
+**Panel command template (after prereg):**
+
+```text
+cd ai-vault-scrabble
+$env:SCRABBLE_ENGINE='rust'
+python scripts/ex043_macondo_panel.py --experiment-id EX-163-SCRUN --base-seed 20263211 --games 4 --macondo-opponent macondo-simming --search-rollout-depth 2 --search-rollout-depth-ms-cap 1200 --search-candidates 8 --search-candidate-pool equity_score_union --json-out AI_Vault/experiments/bench-external/EX-163_scrun_20263211_4games.json --overwrite
+
+python scripts/ex043_macondo_panel.py --experiment-id EX-163 --base-seed 20263211 --games 10 --macondo-opponent macondo-simming --search-rollout-depth 2 --search-rollout-depth-ms-cap 1200 --search-candidates 8 --search-candidate-pool equity_score_union --json-out AI_Vault/experiments/bench-external/EX-163_nwl23_simming_confirm_20263211_10games.json --overwrite
+```
+
+### Outcome branches (M-17)
+
+| EX-163 gate | Action |
+| --- | --- |
+| **significant_win** | `S4_ladder_state.md` rung 13 **CLEARED**; add EX-162 simming court row to `NWL23_BOT_POLICY_ALIGNMENT.md`; **M-18** prereg EX-154; then **M-20** |
+| **ambiguous** | Rung 13 stays **BLOCKED**; preregister **one** follow-up (**EX-164** depth-1 + `level5_mix` package per plan) — do not run M-20 |
+| **crushed** | **BLOCKED**; preregister **one** different knob (not ms/trials — session 73 exhausted those); document in checkpoint |
+
+**pytest gate (if code touched):** `cd ai-vault-scrabble` → `python -m pytest --tb=line --override-ini addopts= -q`
+
+---
+
+## Long session — 8 variations (~8 hours unattended)
+
+**When:** Owner away ~8h; run **sequentially** after bootstrap (`scrabble-gated-dev`). Opponent for all: **`macondo-simming`**. Prereg **each** `EX-###` before JSON (batch prereg at start is OK if files exist before any panel).
+
+**Union baseline (EX-162 / slots 3–8 unless noted):** depth **2**, ms **1200**, k **8**, trials **4**, `equity_score_union`, `max_score` / `legacy`, rust, no equity floor.
+
+| # | EX | Variation (one knob or named package) | Seeds | Panel plan | Est. wall |
+| --- | --- | --- | --- | --- | --- |
+| **V1** | **EX-163** | **Confirm** frozen EX-162 union court | `20263211+` | SC-RUN 4g → **always** 10g if SC-RUN mean **> −40** | ~70–90 min |
+| **V2** | **EX-164** | **Court package:** depth-**1**, k=8, `level5_mix` reply (code requires d=1) | `20263221+` | SC-RUN → 10g if mean **> −40** | ~45–60 min |
+| **V3** | **EX-165** | Union + ms cap **1800** | `20263231+` | SC-RUN → 10g if mean **> −40** | ~55–70 min |
+| **V4** | **EX-166** | Union + **trials=8** | `20263241+` | SC-RUN → 10g if mean **> −40** | ~60–75 min |
+| **V5** | **EX-167** | Union + **candidates=12** | `20263251+` | SC-RUN → 10g if mean **> −40** | ~55–70 min |
+| **V6** | **EX-168** | Union + ms cap **1500** (faster anytime) | `20263261+` | SC-RUN only (session 73: ms alone failed; use as cheap probe) | ~15–25 min |
+| **V7** | **EX-169** | **Depth-1 union** baseline (is depth-2 worth it?) | `20263271+` | SC-RUN → 10g if mean **> −40** | ~40–55 min |
+| **V8** | **EX-170** | Union + **trials=6** (between 4 and 8) | `20263281+` | SC-RUN → 10g if mean **> −40** | ~50–65 min |
+
+**Total (if every SC-RUN passes to 10g):** ~**7.5–8.5 h** including prereg + vault notes. If several SC-RUNs **crushed**, wall time drops; **backfill** with: (a) second 10g on best SC-RUN mean so far, or (b) if **V1 = significant_win**, run **EX-154** SC-RUN+10g vs `macondo-simming-no-eg` with adopted court (`20263121+` block).
+
+**Unattended rules:**
+
+1. **Crushed** = mean spread ≤ **−40** on SC-RUN → **no** 10g for that EX; write `*_results.md` with STOP.
+2. After **V1**, run **M-17** disposition even if continuing V2–V8 (rung 13 state may update).
+3. End with **pytest** (if code touched), **`AGENT_CURRENT.md`**, checkpoint `*-session74-long8-*.md` listing all 8 gates with **mean spread (95% CI)**.
+4. Do **not** change champion defaults or weaken `CONSTRAINTS.md`.
+
+**V2 kwargs sketch:** `--search-rollout-depth 1 --search-candidates 8 --search-reply-eval level5_mix` (omit depth-2 flags).
+
+**V7 kwargs sketch:** `--search-rollout-depth 1 --search-candidates 8 --search-candidate-pool equity_score_union`.
+
+Seed rows: `docs/plan/benchmark-seeds.md` (EX-163 … EX-170).
+
+### Long-8 results (session 74 — evidence)
+
+Opponent: `macondo-simming`. **Mean spread (95% CI)** from bench JSON / runner log.
+
+| V | EX | 10g? | Mean spread (95% CI) | Gate / note |
+| --- | --- | --- | --- | --- |
+| V1 | 163 | no | SC-RUN **−78.3** (−221 to +65) | **crushed** — union confirm **failed** |
+| V2 | 164 | no | SC-RUN **−71.8** | **crushed** |
+| V3 | 165 | yes | **−35.8** (−101 to +30) | **ambiguous** |
+| V4 | 166 | yes | **−11.9** (−63 to +39) | **ambiguous** — **best 10g mean** |
+| V5 | 167 | yes | **−23.6** (−93 to +45) | **ambiguous** |
+| V6 | 168 | SC-RUN only | **−65.0** | crushed probe |
+| V7 | 169 | no | SC-RUN **−70.5** | **crushed** — depth-1 union weak |
+| V8 | 170 | *closeout* | finish in **M-50** if incomplete | trials=6 |
+
+**Pattern read (cross-discipline, not word-specific):** opponent does heavy hidden-state sampling; widening our move shortlist (union) + more imaginary games per move (trials 8) moved the **estimate** toward parity without clearing variance. Confirm on **new** seeds is mandatory before ladder clear (EX-126 lesson).
+
+**Ops:** First EX-165 10g hit **600 s** CGP timeout; resume used **900 s** sim timeout — document env in every simming prereg.
+
+---
+
+## Phase S-CLOSEOUT-LONG8 + S-RUNG13-LEAD-CONFIRM (active)
+
+**Goal:** Close the eight-variation sweep in the vault, then run **one** confirm ladder (EX-171) on the best 10g court (**EX-166**), with preregistered backups if gates fail. Treat strength as **noisy pattern matching under hidden information**, not vocabulary.
+
+**Lead court candidate (panel-only, pending EX-171):** EX-166 — EX-162 union + **`search_trials=8`** (single knob vs EX-162).
+
+**Backup court candidate:** EX-165 — union + **`search_rollout_depth_ms_cap=1800`**.
+
+### Contingency tree (unattended — execute in order, no criteria changes mid-panel)
+
+```text
+                    [M-50 long-8 closeout complete]
+                                │
+                                ▼
+              M-52 EX-171 SC-RUN (4g, fresh seeds 20263301+)
+                                │
+           ┌────────────────────┼────────────────────┐
+           │ mean ≤ −40       │ mean > −40         │
+           ▼                  ▼                    │
+      CRUSHED branch      M-53 EX-171 confirm 10g │
+           │                  │                    │
+           │         ┌────────┼────────┐           │
+           │         │ significant_win│ ambiguous │ significant_loss / crushed
+           │         ▼        ▼        ▼           │
+           │      M-60 CLEAR  M-54 EX-172 main 20g  M-55 EX-173 backup confirm
+           │      rung 13     (same court)         (EX-165 court)
+           │      M-18 EX-154         │                    │
+           │                        ├─ 20g significant_win → M-60 CLEAR
+           │                        ├─ 20g still ambiguous → M-56 EX-173 (if not run)
+           │                        └─ 20g crushed → M-57 halt memo (D-NWL23-SIM-HALT-?)
+           │
+           └─► M-55 EX-173 SC-RUN → 10g if pass
+                     │
+                     ├─ significant_win → M-60 CLEAR (EX-165 court)
+                     ├─ ambiguous → M-58 optional EX-174 SC-RUN only: union + trials=6 (cheap; compare EX-170)
+                     └─ crushed → M-57 halt memo; do **not** spin ms/trials knobs without new hypothesis in vault
+```
+
+**Timeout branch (any panel):** one retry with `MACONDO_CGP_BOT_TIMEOUT_SIM=1200`, same seeds only if JSON incomplete; if complete partial JSON, new `EX-###` + new seeds (document in `DECISION_LOG`).
+
+**Champion / defaults:** never move on ambiguous; panel kwargs only until `CHAMPION_REGISTRY` bar.
+
+### EX-171–173 sketch (preregister before JSON)
+
+| EX | Hypothesis | Court vs EX-162 | Seeds (indicative) |
+| --- | --- | --- | --- |
+| **EX-171** | Confirm **EX-166** (trials=8) | `search_trials=8` | `20263301`–`20263310`; SC-RUN `20263301`–`20263304` |
+| **EX-172** | Main 20g if EX-171 **ambiguous** | frozen EX-171 | `20263311`–`20263330` |
+| **EX-173** | Backup confirm **EX-165** (ms 1800) | `search_rollout_depth_ms_cap=1800` | `20263331`–`20263340`; SC-RUN `20263331`–`20263334` |
+
+Register rows in `benchmark-seeds.md` in **M-51**. Optional **EX-174** SC-RUN-only: trials=6 union (`20263341+`) if tree reaches M-58.
+
+### Outcome branches (M-60 disposition)
+
+| Gate | Action |
+| --- | --- |
+| **significant_win** (EX-171 or EX-172 or EX-173) | Rung 13 **CLEARED**; `NWL23_BOT_POLICY_ALIGNMENT.md` simming row = winning court; **M-18** prereg **EX-154**; unblocks **M-20** |
+| **ambiguous** after EX-171 + EX-172 | Rung 13 **BLOCKED**; **M-57** halt memo with best mean + CI; next initiative = engineering (rust depth-2 cost parity) **or** owner review — **no** fourth trials/ms knob without new prereg |
+| **crushed** on lead + backup | **M-57**; update `STRENGTH_CROSS_DISCIPLINE_NOTES.md` (nested-sampling asymmetry); stay on rung 13 |
+
+---
+
+## Overview (active phase)
+
+Climb **rungs 13–17** (simming family + fast-ml), then **rung 18** elite, on **NWL23** with artifact-backed panels.
+
+**Baseline court (rung 12, static bots):** EX-151 package — still the default when no simming-specific court is adopted.
+
+**Lead simming court (session 74 long-8, pending EX-171 confirm):** **EX-166** — EX-162 union + **`search_trials=8`**. Fallback confirm: **EX-165** (ms 1800). Baseline union still **EX-162**:
+
+| Parameter | Value |
+| --- | --- |
+| `search_rollout_depth` | 2 |
+| `search_rollout_depth_ms_cap` | 1200 |
+| `search_candidates` | 8 |
+| `search_trials` | 4 |
+| `search_equity_lead_floor` | omitted |
+| `search_reply_eval` / `search_rollout_utility` | `max_score` / `legacy` |
+| `search_candidate_pool` | **`equity_score_union`** |
+| Backend | `SCRABBLE_ENGINE=rust` |
+
+**Not** champion defaults — panel-only until `CHAMPION_REGISTRY` adoption bar.
+
+**Runtime reality:** N-50 measured ~**104 s/game** for one `macondo-simming` game. Plan for **SC-RUN gates**, long `MACONDO_CGP_BOT_TIMEOUT_SIM`, and **one opponent per session** when wall time bites.
+
+**Next indicative seed base:** **`20263301`** (EX-171 confirm; register in `benchmark-seeds.md` before JSON).
+
+---
+
+## Architecture decisions (simming phase)
 
 | Decision | Rationale |
 | --- | --- |
-| **NWL23 canonical** | Tournament English + Macondo-native leaves/GADDAG/simming |
-| **Reproducibility** | Pinned Macondo release + `vendor_macondo_nwl23_data.py` (kwg/klv2); lexicon in every JSON |
-| **Macondo upgrade** | Latest **stable** release + rebuilt `macondo-cgp-bot` |
-| **Equity alignment** | SearchAgent uses **NWL23 leave data**, not ENABLE placeholders |
-| **Bot policy audit** | Vault note: Macondo bot classes vs our reply/rollout assumptions |
-| **No ENABLE fallbacks on NWL** | Full simming bots only on NWL23 CGP path |
-| **Ladder order flex** | Timing probe may run fast-ml/elite before simming |
-| **CSW24** | After elite exit on NWL23 |
+| **EX-162 union court for simming (if EX-163 confirms)** | Session 73: only amendment that escaped **crushed** vs `macondo-simming`; formalize in `NWL23_BOT_POLICY_ALIGNMENT.md` on **CLEARED** |
+| **EX-151 court for static rungs / fallback** | Proven level-5 clear; do not drop without vault decision |
+| **One opponent per formal EX** | Isolates which simming tier fails; matches S4 climb |
+| **SC-RUN before every 10g prefix** | Simming can blow 1200 s wall; stop early with `DECISION_LOG` if crushed or over budget |
+| **Re-audit policy alignment before first simming formal** | `NWL23_BOT_POLICY_ALIGNMENT.md` — simming ≠ level bots |
+| **Improvement loop after ambiguous** | New `EX-###` only: e.g. ms cap, trials, reply model, depth — not seed reuse |
+
+---
 
 ## Dependency graph
 
 ```text
-Macondo upgrade + NWL23 data vendor → full CGP smoke
-Lexicon default + CGP NWL23 + tests/docs
-Bot audit → NWL23 equity in SearchAgent
-NWL23 P0 guardrail + seeds
-Depth compare (EX-091) → re-climb fast ladder → timing/simming probe
-→ fast-ml/elite or simming per gate → elite significant_win (EXIT)
+EX-162 ambiguous ──► long-8 EX-163–170 ──► lead EX-166 (−11.9 ambiguous)
+                              │
+                              ▼
+              M-50 closeout ──► EX-171 confirm ──► [EX-172 main | EX-173 backup] ──► M-60 CLEAR?
+                              │
+                              ▼ (only after rung 13 CLEARED)
+              M-20 EX-154 … M-23 EX-157 ──► M-30–M-33 elite exit
 ```
 
-## Ladder & experiment map (indicative)
+---
 
-Register seeds before prereg (start **`20262231`**). See [`todo.md`](todo.md) for task IDs **N-0…N-25**.
+## Phase S-Infra — before first simming formal
 
-| Phase | EX (indicative) | Purpose |
+**Goal:** Confidence that harness + policy docs match simming rungs.
+
+- Refresh `NWL23_BOT_POLICY_ALIGNMENT.md` with EX-151 court row and simming opponent notes.
+- Run `validate_macondo_cgp_all_bots.py` (full smoke if timeout env set; else document `--fast-only` + simming deferral).
+- Reserve `20263111+` seed rows for EX-153–158 in `benchmark-seeds.md`.
+
+---
+
+## Phase S-Rung13 — `macondo-simming` (EX-153) — **session 73 complete**
+
+| Result | Evidence |
+| --- | --- |
+| EX-151 court | **crushed** **−72.2** (95% CI **−123.5** to **−20.9**) |
+| EX-159 / EX-160 | SC-RUN **crushed** — budget knobs insufficient |
+| **EX-162 union pool** | **ambiguous** **−37.1** (95% CI **−96.3** to **+22.1**) — **lead court** |
+| Harness | `D-NWL23-SIM-1PLY-EG` — simming panels complete on NWL23 |
+
+---
+
+## Phase S-Rung13-retry — EX-163 + long-8 — **complete (blocked)**
+
+| Step | Result |
+| --- | --- |
+| EX-163 confirm | SC-RUN **crushed** — no 10g; union court **not** confirmed on fresh seeds |
+| Long-8 sweep | Best 10g **EX-166** **−11.9** ambiguous; **EX-165** **−35.8** ambiguous |
+| Next formal head | **EX-171** confirm EX-166; see § *Contingency tree* |
+
+---
+
+## Phase S-Rungs14–17 — simming variants + fast-ml
+
+Same vertical slice per opponent (prereg → SC-RUN → 10g → vault). Suggested mapping:
+
+| Rung | Opponent id | Indicative EX | Seed base (10g) |
+| --- | --- | --- | --- |
+| 14 | `macondo-simming-no-eg` | EX-154 | `20263121` |
+| 15 | `macondo-simming-infer` | EX-155 | `20263131` |
+| 16 | `macondo-simming-infer-no-eg` | EX-156 | `20263141` |
+| 17 | `macondo-fast-ml` | EX-157 | `20263151` |
+
+Confirm 20g main only when prereg allows and prefix is ambiguous with promising mean.
+
+---
+
+## Phase S-Elite — rung 18 `macondo-elite`
+
+After rung 17 **CLEARED** (or explicit owner SKIP of a rung — not default):
+
+- **EX-158** (or next id): elite prereg, SC-RUN, 10g prefix, optional confirm on new seeds.
+- Long timeout: `MACONDO_CGP_BOT_TIMEOUT_SIM` / opponent default 600 s — document in prereg.
+- Milestone checkpoint: `*-nwl23-elite-exit.md` + loop exit report if initiative completes.
+
+---
+
+## Risks and mitigations
+
+| Risk | Impact | Mitigation |
 | --- | --- | --- |
-| Guardrail | EX-090 | P0 search vs heuristic, NWL23 |
-| Depth | EX-091 | Paired d1/d2 vs level5-prob |
-| Fast ladder | EX-092–EX-096 | HASTY → level5 |
-| Timing / probe | EX-106–EX-107 | SC-RUN; 1-game simming |
-| Reorder | EX-108–EX-109 | fast-ml, elite if faster |
-| Simming | EX-110–EX-114 | simming family |
-| EXIT | EX-109 or EX-115 | elite significant_win |
+| Simming wall time ≫ 1200 s / panel | High | SC-RUN; per-game cap in prereg; split opponents across sessions |
+| EX-151 court insufficient vs simming MC | Med — **observed** | Union pool (EX-162) is lead; confirm before climbing rung 14 |
+| CGP bot timeout / panic | High | Smoke `validate_macondo_cgp_all_bots.py`; cite NWL23 endgame path |
+| False strength from short panels | Med | Confirm on fresh seeds (EX-152 pattern) |
+| Champion default drift | High | Panel kwargs only; registry bar |
 
-## Verification
+---
+
+## Open questions (owner)
+
+| # | Question | Default if no answer |
+| --- | --- | --- |
+| OQ-S1 | Simming formal court after EX-171? | **EX-166** if confirm **significant_win**; else **EX-165** backup; else halt memo |
+| OQ-S2 | Skip any simming rung (e.g. infer-no-eg)? | **No** — climb in `LADDER_ORDER` unless smoke fails |
+| OQ-S3 | Parallel heuristic guardrail EX-090? | **No** — ladder head is simming |
+
+---
+
+## Verification (initiative)
 
 ```text
 cd ai-vault-scrabble
 .\.venv\Scripts\python.exe -m pytest --tb=line --override-ini addopts= -q
 ```
 
-## Risks and mitigations
-
-| Risk | Impact | Mitigation |
-| --- | --- | --- |
-| Macondo upgrade breaks CGP helper | High | Pin version; full smoke; rollback |
-| Equity import wrong | High | Audit + unit tests |
-| Simming wall time | High | SC-RUN; defer simming per gate |
-
 ```text
-LOOP|initiative=NWL23-MACONDO-ELITE|constraints=CONSTRAINTS.md|exit=elite_significant_win|lexicon=NWL23
+LOOP|initiative=NWL23-MACONDO-ELITE|phase=S-SIMMING-ELITE|status=ACTIVE|open_tasks=see_todo|blocked=na
 ```
 
 ---
 
-## Phase N-Rung2 — `macondo-no-leave` (active)
+## Archive — phase R-L12 (complete)
 
-**Goal:** Formal **significant_win** vs rung 2 on NWL23 with **ladder court kwargs** (same package that cleared rung 1 in EX-122). Advance `S4_ladder_state` to rung 3 (skip `macondo-hasty-plus-eg` per **D-S4-HPEG**).
+Rung 12 cleared **EX-151** (+58.7, 95% CI +23.0 to +94.4) and **EX-152** confirm (+82.8, 95% CI +6.4 to +159.2). Prior R-Parity / R-SearchInfra / R-L12 tasks: see `tasks/todo.md` completed section and sessions 69–72 checkpoints.
 
-**Context:** EX-093 (+66.2, significant_win) used **pre–rung-1** champion kwargs and is **not** a substitute for ordered re-climb after EX-122. Court config is documented in `S4_ladder_state.md` and `agents.NWL23_EQUITY_STATIC_LEAD_FLOOR`.
-
-### Court kwargs (frozen for EX-125 unless prereg amends)
-
-| Parameter | Value |
-| --- | --- |
-| Opponent | `macondo-no-leave` (`NO_LEAVE_BOT`, CGP `BestPlay`) |
-| `search_equity_lead_floor` | `1e9` (`NWL23_EQUITY_STATIC_LEAD_FLOOR`) |
-| `search_candidates` / `search_trials` | 6 / 4 (champion) |
-| `search_rollout_depth` | 1 |
-| `search_reply_eval` / `search_rollout_utility` | `max_score` / `legacy` |
-| Lexicon | default NWL23 |
-| Seeds | **EX-125:** `20262771`–`20262780` (10-game prefix); confirm/main on **new** blocks if ambiguous |
-
-### Gate (S4 defaults)
-
-- **Advance:** mean spread ≥ +8 and paired 95% CI lower **> 0** (`classify_prefix_panel` → `significant_win`).
-- **Stuck:** `significant_loss` or `crushed` → improvement loop (new single-knob `EX-###`); do not change court kwargs after seeing results.
-- **Ambiguous prefix:** optional confirm (10g, new seeds) or main (20g, new seeds) per prereg **before** run.
-
-### Command sketch
-
-```text
-cd ai-vault-scrabble
-$env:SCRABBLE_ENGINE='rust'   # or python; record backend in artifact
-.\.venv\Scripts\python.exe scripts/s4_macondo_climb.py ^
-  --base-seed 20262771 --games 10 --experiment-id EX-125 ^
-  --macondo-opponent macondo-no-leave ^
-  --search-equity-lead-floor 1000000000 ^
-  --json-out AI_Vault/experiments/bench-external/EX-125_nwl23_no_leave_20262771_10games.json ^
-  --overwrite
-```
-
-### Dependency graph (this phase)
-
-```text
-N-28 prereg + seeds → N-29 panel run → N-30 vault results
-                              │
-                              ├─ significant_win → N-31 ladder state → N-32 checkpoint → rung 3 plan
-                              ├─ ambiguous → N-30b confirm/main (preregistered)
-                              └─ loss/crushed → halt rung 2; new improvement EX (out of scope until triggered)
-```
-
-### Risks
-
-| Risk | Mitigation |
-| --- | --- |
-| NO_LEAVE policy differs from HASTY; equity-static may be insufficient | Preregister one fallback knob only if prefix fails (e.g. dual pool or `max_equity` reply)—not in EX-125 |
-| EX-093 optimism | Treat as prior only; fresh seeds + court kwargs |
-| Rust/Python drift | `pytest` + `maturin develop --release` after native edits |
-
-```text
-LOOP|phase=N-Rung2|opponent=macondo-no-leave|ex=EX-125|seeds=20262771
-```
+Legacy overview (equity-static court, EX-147–150): retained for history in vault experiment files; not the active simming strategy.

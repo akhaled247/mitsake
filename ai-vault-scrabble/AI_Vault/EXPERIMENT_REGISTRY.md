@@ -2,6 +2,31 @@
 
 | ID | Hypothesis | Sample | Result | Record |
 | --- | --- | --- | --- | --- |
+| EX-170 | union + trials=6 vs simming | SC-RUN `20263281+` | **PENDING** | `EX-170_nwl23_simming_union_trials6_preregistration.md` |
+| EX-169 | depth-1 union vs simming | SC-RUN `20263271+` | **PENDING** | `EX-169_nwl23_simming_union_depth1_preregistration.md` |
+| EX-168 | union + ms 1500 vs simming | SC-RUN `20263261+` | **PENDING** | `EX-168_nwl23_simming_union_ms1500_preregistration.md` |
+| EX-167 | union + candidates=12 vs simming | SC-RUN `20263251+` | **PENDING** | `EX-167_nwl23_simming_union_cand12_preregistration.md` |
+| EX-166 | union + trials=8 vs simming | SC-RUN `20263241+` | **PENDING** | `EX-166_nwl23_simming_union_trials8_preregistration.md` |
+| EX-165 | union + ms 1800 vs simming | SC-RUN `20263231+` | **PENDING** | `EX-165_nwl23_simming_union_ms1800_preregistration.md` |
+| EX-164 | depth-1 + level5_mix package vs simming | SC-RUN `20263221+` | **PENDING** | `EX-164_nwl23_simming_level5_mix_package_preregistration.md` |
+| EX-163 | confirm EX-162 union court vs simming | SC-RUN `20263211+` | **PENDING** | `EX-163_nwl23_simming_union_confirm_preregistration.md` |
+| EX-162 | rung 13 union pool vs simming | Prefix 10 @ `20263201+` | **ambiguous** **−37.1** | `EX-162_nwl23_simming_union_pool_results.md` |
+| EX-161 | level5_mix vs simming | — | **HALTED** (depth-2) | `EX-161_nwl23_simming_level5_mix_preregistration.md` |
+| EX-160 | rung 13 improve trials=8 vs simming | SC-RUN 4 @ `20263181+` | **crushed** **−50.3** | `EX-160_nwl23_simming_trials8_results.md` |
+| EX-159 | rung 13 improve ms cap 1800 vs simming | SC-RUN 4 @ `20263171+` | **crushed** **−59.5** (prefix STOP) | `EX-159_nwl23_simming_ms_cap_results.md` |
+| EX-153 | NWL23 rung 13 `macondo-simming`, EX-151 court | Prefix 10 @ `20263111+` | **crushed** **−72.2** | `EX-153_nwl23_simming_ladder_results.md` |
+| EX-152 | EX-151 court confirm | 10 @ `20263101+` | **significant_win** **+82.8** | `EX-152_nwl23_level5_depth2_cand8_confirm_results.md` |
+| EX-151 | depth-2 + candidates=8 vs level5-prob | Prefix 10 @ `20263091+` | **significant_win** **+58.7** | `EX-151_nwl23_level5_depth2_cand8_results.md` |
+| EX-150 | NWL23 `level5_mix` reply rollout | 4g probe @ `20263081+` | **ambiguous** +40.8 (4g) | `EX-150_nwl23_level5_reply_mix_results.md` |
+| EX-149 | EX-148 main 20g depth-2 | Main 20 @ `20263061+` | **ambiguous** **−6.3** | `EX-149_nwl23_level5_depth2_main_results.md` |
+| EX-148 | NWL23 rung 12 depth-2 court (no floor) vs level5-prob | Prefix 10 @ `20263051+` | **ambiguous** **+60.1** | `EX-148_nwl23_level5_depth2_results.md` |
+| EX-147 | NWL23 static CGP parity vs Macondo gen on level-5 loss positions | 8 positions, 2 loss seeds | **PASS** L1 gate | `EX-147_nwl23_cgp_parity_audit_results.md`, `bench-external/EX-147_*` |
+| EX-143 | NWL23 rung 12 `equity_score_union` main 20g, equity-static court | Main 20 @ `20262961+` | **ambiguous** mean **+23.9**, CI lower **−11.8** | `EX-143_nwl23_level5_union_results.md`, `bench-external/EX-143_*` |
+| EX-144 | NWL23 rung 12 `search_candidates=8`, equity-static court | Prefix 10 @ `20262981+` | **ambiguous** mean **+48.9**, CI lower **−12.1** | `EX-144_nwl23_level5_candidates8_results.md`, `bench-external/EX-144_*` |
+| EX-145 | NWL23 rung 12 `search_candidates=8` main 20g | Main 20 @ `20262991+` | **ambiguous** mean **+31.2** | `EX-145_nwl23_level5_candidates8_main_results.md`, `bench-external/EX-145_*` |
+| EX-146 | NWL23 rung 12 level-5 court amend (union+k=8) | Main 20 @ `20263011+` | **ambiguous** mean **+3.2** | `EX-146_nwl23_level5_court_amend_results.md`, `bench-external/EX-146_*` |
+| EX-125 | NWL23 formal rung 2 `macondo-no-leave`, equity-static court | Prefix 10 @ `20262771+` | **ambiguous** mean **+45.5**, CI lower **−6.6** | `EX-125_nwl23_no_leave_ladder_results.md`, `bench-external/EX-125_*` |
+| EX-126 | Rung 2 confirm, same court | Prefix 10 @ `20262781+` | **significant_win** mean **+103.5**, CI lower **+41.8** | `EX-126_nwl23_no_leave_confirm_results.md`, `bench-external/EX-126_*` |
 | EX-051 | S4 ladder rung 2 `macondo-no-leave` (CGP bot helper) | Prefix 10 @ `20261941+` | **significant_win** mean **+61.6** (ladder probe; D-S4-ORACLE-NL) | `EX-051_macondo_no_leave_results.md`, `bench-external/EX-051_*` |
 | EX-049 | Macondo confirmation (S3-MAC) | 40 @ `20261901+` | **PASS** mean **+47.0**, CI lower **+21.0** (D-049) | `EX-049_macondo_confirm_results.md`, `bench-external/EX-049_*` |
 | EX-048 | OSS remeasure rust champion vs Macondo HASTY | Prefix 10 + main 20 | **PASS** mean spread **+11.5** / **+24.1** (D-048) | `EX-048_oss_baseline_rust_results.md`, `bench-external/EX-048_*` |

@@ -1,0 +1,116 @@
+{
+  "games": 4,
+  "wins": 2,
+  "draws": 0,
+  "losses": 2,
+  "score_rate": 0.5,
+  "score_rate_se": 0.28867513459481287,
+  "score_rate_ci95": [
+    -0.06580326380583323,
+    1.0658032638058332
+  ],
+  "mean_spread": 47.0,
+  "spread_se": 71.611218860362,
+  "spread_ci95": [
+    -93.3579889663095,
+    187.3579889663095
+  ],
+  "agent_a": "search",
+  "agent_b": "macondo",
+  "seed": 20263231,
+  "lexicon": "nwl23",
+  "experiment_id": "EX-165-SCRUN",
+  "opponent_version": "v0.13.8+NWL23.kwg+cgp-bot",
+  "scheduled_games": 4,
+  "truncated_games": 0,
+  "git_revision": "ce2e9cc20fd392d4838a56fd3ab513d819a5795f",
+  "games_detail": [
+    {
+      "index": 0,
+      "seed": 20263231,
+      "pairing_key": 20263231,
+      "agent_a_starts": true,
+      "scores": [
+        581,
+        355
+      ],
+      "score_a": 581,
+      "score_b": 355,
+      "spread_a": 226,
+      "outcome_a": 1.0,
+      "end_reason": "playout",
+      "truncated": false,
+      "wall_seconds": 316.01446739956737,
+      "external_source": "macondo-simming"
+    },
+    {
+      "index": 1,
+      "seed": 20263232,
+      "pairing_key": 20263232,
+      "agent_a_starts": false,
+      "scores": [
+        365,
+        464
+      ],
+      "score_a": 464,
+      "score_b": 365,
+      "spread_a": 99,
+      "outcome_a": 1.0,
+      "end_reason": "playout",
+      "truncated": false,
+      "wall_seconds": 129.98119649942964,
+      "external_source": "macondo-simming"
+    },
+    {
+      "index": 2,
+      "seed": 20263233,
+      "pairing_key": 20263233,
+      "agent_a_starts": true,
+      "scores": [
+        410,
+        471
+      ],
+      "score_a": 410,
+      "score_b": 471,
+      "spread_a": -61,
+      "outcome_a": 0.0,
+      "end_reason": "playout",
+      "truncated": false,
+      "wall_seconds": 83.84454399999231,
+      "external_source": "macondo-simming"
+    },
+    {
+      "index": 3,
+      "seed": 20263234,
+      "pairing_key": 20263234,
+      "agent_a_starts": false,
+      "scores": [
+        427,
+        351
+      ],
+      "score_a": 351,
+      "score_b": 427,
+      "spread_a": -76,
+      "outcome_a": 0.0,
+      "end_reason": "playout",
+      "truncated": false,
+      "wall_seconds": 100.95015839952976,
+      "external_source": "macondo-simming"
+    }
+  ],
+  "total_wall_seconds": 630.791917799972,
+  "bench_external": true,
+  "candidates": 8,
+  "trials": 4,
+  "search_reply_eval": "max_score",
+  "search_rollout_utility": "legacy",
+  "search_rollout_depth": 2,
+  "search_rollout_depth_ms_cap": 1800.0,
+  "search_reject_score_sacrifice_override": true,
+  "search_candidate_pool": "equity_score_union",
+  "search_equity_lead_floor": null,
+  "opponent_bot": "macondo-simming",
+  "macondo_bot_code": "SIMMING_BOT",
+  "macondo_oracle": "cgp_bot",
+  "protocol": "macondo ToCGP(formatForBot); docs/plan/bench-external-protocol.md"
+}

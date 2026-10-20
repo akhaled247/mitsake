@@ -33,6 +33,17 @@ def test_effective_cgp_bot_code_endgame_fallback():
         effective_cgp_bot_code("SIMMING_BOT", tiles_in_bag=0, cgp_lexicon="NWL23")
         == "SIMMING_BOT"
     )
+    # Macondo endgame solver requires plies >= 2; shallow endgame → NO_EG static best.
+    assert (
+        effective_cgp_bot_code(
+            "SIMMING_BOT",
+            tiles_in_bag=0,
+            cgp_lexicon="NWL23",
+            on_turn_rack_size=1,
+            opponent_rack_size=1,
+        )
+        == "SIMMING_BOT_NO_EG"
+    )
 
 
 def test_default_opponent_is_hasty():

@@ -50,6 +50,43 @@ def _normalize_exchange_token(coord: str, word_token: str) -> str:
     return f"EXCH {letters}"
 
 
+def macondo_gen_from_cgp(
+    cgp: str,
+    *,
+    macondo_exe: Path,
+    macondo_cwd: Path,
+    lua_script: Path,
+    gen_limit: int = 30,
+    timeout: float = 180.0,
+) -> list[str]:
+    """Ranked gen lines from a CGP snapshot (lexicon embedded in CGP)."""
+    with tempfile.NamedTemporaryFile("w", delete=False, suffix=".cgp", encoding="utf-8") as handle:
+        handle.write(cgp)
+        cgp_path = handle.name
+    env = os.environ.copy()
+    env["CGP_FILE"] = cgp_path
+    env["GEN_LIMIT"] = str(gen_limit)
+    lua_resolved = lua_script.resolve()
+    try:
+        result = subprocess.run(
+            [str(macondo_exe), f"script {lua_resolved.as_posix()}"],
+            cwd=macondo_cwd,
+            env=env,
+            capture_output=True,
+            text=True,
+            timeout=timeout,
+        )
+    finally:
+        Path(cgp_path).unlink(missing_ok=True)
+    if result.returncode != 0:
+        raise RuntimeError(result.stderr[-2000:] or result.stdout[-2000:])
+    combined = result.stdout + result.stderr
+    table_match = _GEN_TABLE.search(combined)
+    if not table_match:
+        raise RuntimeError(f"macondo gen missing table: {combined[-1500:]}")
+    return parse_gen_candidates(table_match.group(1), limit=gen_limit)
+
+
 def macondo_hasty_play(
     cgp: str,
     *,

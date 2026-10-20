@@ -39,7 +39,16 @@ def effective_cgp_bot_code(
     *,
     tiles_in_bag: int,
     cgp_lexicon: str = "NWL23",
+    on_turn_rack_size: int | None = None,
+    opponent_rack_size: int | None = None,
 ) -> str:
+    """Pick CGP helper bot code; avoid Macondo endgame when ``plies < 2`` (``use at least 2 plies``)."""
+    if on_turn_rack_size is not None and opponent_rack_size is not None:
+        unseen = tiles_in_bag + opponent_rack_size
+        if bot_code in ("SIMMING_BOT", "SIMMING_INFER_BOT") and unseen <= 7:
+            endgame_plies = unseen + on_turn_rack_size - 1
+            if endgame_plies < 2:
+                return _SIMMING_EG_FALLBACK.get(bot_code, bot_code)
     if tiles_in_bag > 0:
         return bot_code
     if cgp_lexicon.upper() not in ("ENABLE1", "ENABLE"):

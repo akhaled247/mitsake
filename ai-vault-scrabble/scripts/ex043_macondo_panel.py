@@ -68,7 +68,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--search-reply-eval",
         default=None,
-        choices=("max_score", "max_equity"),
+        choices=("max_score", "max_equity", "level5_mix"),
         help="SearchAgent reply_eval override (default champion max_score)",
     )
     parser.add_argument(

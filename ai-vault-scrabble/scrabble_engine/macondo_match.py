@@ -145,10 +145,14 @@ class _MacondoAgent:
         lex_token = cgp_lexicon_from_game_lexicon(self._game.lexicon.name)
         cgp = game_to_cgp(self._game, on_turn=player, lexicon=lex_token)
         if self._spec.oracle == CGP_BOT_ORACLE:
+            player = self._game.turn
+            opponent = 1 - player
             bot_code = effective_cgp_bot_code(
                 self._spec.bot_code,
                 tiles_in_bag=len(self._game.bag),
                 cgp_lexicon=lex_token,
+                on_turn_rack_size=len(self._game.racks[player]),
+                opponent_rack_size=len(self._game.racks[opponent]),
             )
             candidates = macondo_bot_play(
                 cgp,

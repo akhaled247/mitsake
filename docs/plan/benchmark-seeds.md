@@ -204,6 +204,50 @@ Add new blocks below as panels are registered (e.g. `20261641` for the next 40-g
 | EX-122 | equity-static `equity_lead_floor=1e9` (rung 1 clear) | `20262731` | 10 (`20262731`–`20262740`) |
 | EX-123 | equity-static confirm | `20262741` | 10 (`20262741`–`20262750`) |
 | EX-124 | equity-static 20-game main | `20262751` | 20 (`20262751`–`20262770`) |
+| EX-125 | formal rung 2 `macondo-no-leave`, equity-static court | `20262771` | 10 (`20262771`–`20262780`) |
+| EX-126 | rung 2 confirm (post EX-125 ambiguous) | `20262781` | 10 (`20262781`–`20262790`) |
+| EX-128 | formal rung 4 `macondo-level1-common`, equity-static court | `20262801` | 10 (`20262801`–`20262810`) |
+| EX-129 | formal rung 5 `macondo-level2-common` | `20262811` | 10 (`20262811`–`20262820`) |
+| EX-130 | formal rung 6 `macondo-level3-common` | `20262821` | 10 (`20262821`–`20262830`) |
+| EX-131 | formal rung 7 `macondo-level4-common` | `20262831` | 10 (`20262831`–`20262840`) |
+| EX-132 | formal rung 8 `macondo-level1-prob` | `20262841` | 10 (`20262841`–`20262850`) |
+| EX-133 | formal rung 9 `macondo-level2-prob` | `20262851` | 10 (`20262851`–`20262860`) |
+| EX-134 | formal rung 10 `macondo-level3-prob` | `20262861` | 10 (`20262861`–`20262870`) |
+| EX-135 | formal rung 11 `macondo-level4-prob` | `20262871` | 10 (`20262871`–`20262880`) |
+| EX-136 | formal rung 12 `macondo-level5-prob` | `20262881` | 10 (`20262881`–`20262890`) |
+| EX-137 | rung 11 confirm `macondo-level4-prob` | `20262891` | 10 (`20262891`–`20262900`) |
+| EX-138 | rung 12 confirm `macondo-level5-prob` | `20262901` | 10 (`20262901`–`20262910`) |
+| EX-139 | rung 12 second confirm | `20262911` | 10 (`20262911`–`20262920`) |
+| EX-140 | rung 12 improvement dual pool + equity-static | `20262921` | 10 (`20262921`–`20262930`) |
+| EX-141 | rung 12 champion rollout (no equity floor) | `20262931` | 10 (`20262931`–`20262940`) |
+| EX-142 | rung 12 main 20g equity-static | `20262941` | 20 (`20262941`–`20262960`) |
+| EX-143 | rung 12 main 20g `equity_score_union`, equity-static court | `20262961` | 20 (`20262961`–`20262980`) |
+| EX-144 | rung 12 improvement `search_candidates=8`, equity-static court | `20262981` | 10 (`20262981`–`20262990`) |
+| EX-145 | rung 12 main 20g `search_candidates=8`, equity-static court | `20262991` | 20 (`20262991`–`20263010`) |
+| EX-146 | rung 12 level-5 court amend (union + k=8) 20g | `20263011` | 20 (`20263011`–`20263030`) |
+| EX-148 | rung 12 depth-2 @ 1200 ms, no equity floor vs `macondo-level5-prob` | `20263051` | 10 (`20263051`–`20263060`) |
+| EX-149 | EX-148 main extension (if ambiguous) | `20263061` | 20 (`20263061`–`20263080`) |
+| EX-150 | level5_mix reply rollout vs level5-prob | `20263081` | 10 (`20263081`–`20263090`) |
+| EX-151 | depth-2 @ 1200 ms + candidates=8 vs level5-prob | `20263091` | 10 (`20263091`–`20263100`) |
+| EX-152 | EX-151 confirm | `20263101` | 10 (`20263101`–`20263110`) |
+| EX-153 | rung 13 `macondo-simming`, EX-151 court | `20263111` | 10 (`20263111`–`20263120`); SC-RUN `20263111`–`20263114` |
+| EX-154 | rung 14 `macondo-simming-no-eg` | `20263121` | 10 (`20263121`–`20263130`) |
+| EX-155 | rung 15 `macondo-simming-infer` | `20263131` | 10 (`20263131`–`20263140`) |
+| EX-156 | rung 16 `macondo-simming-infer-no-eg` | `20263141` | 10 (`20263141`–`20263150`) |
+| EX-157 | rung 17 `macondo-fast-ml` | `20263151` | 10 (`20263151`–`20263160`) |
+| EX-158 | rung 18 `macondo-elite` | `20263161` | 10 (`20263161`–`20263170`); confirm block `20263171+` if prereg allows |
+| EX-159 | rung 13 improve: ms cap 1800 vs `macondo-simming` | `20263171` | SC-RUN only (crushed); prefix **not run** |
+| EX-160 | rung 13 improve: trials=8 vs `macondo-simming` | `20263181` | SC-RUN only (crushed **−50.3**) |
+| EX-161 | `level5_mix` vs simming | — | **HALTED** (depth-2 incompatible) |
+| EX-162 | rung 13 improve: union pool vs simming | `20263201` | SC-RUN `20263201`–`20263204`; prefix `20263201`–`20263210` |
+| EX-163 | rung 13 confirm: EX-162 union court vs simming | `20263211` | 10 (`20263211`–`20263220`); SC-RUN `20263211`–`20263214` |
+| EX-164 | rung 13 package: depth-1 + `level5_mix` vs simming | `20263221` | 10 (`20263221`–`20263230`); SC-RUN `20263221`–`20263224` |
+| EX-165 | union + `ms_cap` 1800 vs simming | `20263231` | SC-RUN `20263231`–`20263234`; prefix `20263231`–`20263240` if SC-RUN PASS |
+| EX-166 | union + `trials=8` vs simming | `20263241` | SC-RUN `20263241`–`20263244`; prefix `20263241`–`20263250` if SC-RUN PASS |
+| EX-167 | union + `candidates=12` vs simming | `20263251` | SC-RUN `20263251`–`20263254`; prefix `20263251`–`20263260` if SC-RUN PASS |
+| EX-168 | union + `ms_cap` 1500 vs simming | `20263261` | SC-RUN `20263261`–`20263264`; prefix `20263261`–`20263270` if SC-RUN PASS |
+| EX-169 | depth-1 union baseline (no depth-2) vs simming | `20263271` | SC-RUN `20263271`–`20263274`; prefix `20263271`–`20263280` if SC-RUN PASS |
+| EX-170 | union + `trials=6` vs simming | `20263281` | SC-RUN `20263281`–`20263284`; prefix `20263281`–`20263290` if SC-RUN PASS |
 | Rule | New block per probe / improvement re-test; do not reuse `20261901`–`20261940` for adoption claims |
 | Opponent | `--macondo-opponent` from `LADDER_ORDER` in `benchmark-opponents.md` |
 | Spec | `docs/spec/strength-phase-s4-macondo-ladder.md` |

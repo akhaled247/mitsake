@@ -121,10 +121,10 @@ External reviewers use `DONE` only; request `evidence=path#section` for more det
 
 Constraint-gated loops (e.g. `tasks/prompt-s2-constraint-gated-loop.md`) must end the **chat handoff** with a human block in addition to `DONE`:
 
-- **Plain language summary** — what was tried, what ran, outcome, what is not claimed.
-- **What you should do next** — 3–5 numbered actions.
+- **Plain language summary** — lead with the verdict; short paragraphs or bullets; key metrics scannable; **mean spread always with 95% CI** (artifact `spread_ci95`); explicit “not claiming”.
+- **What you should do next** — 3–5 numbered actions (who decides vs agent); one line on what **unblocks** if HALTED.
 
-Template and canonical example: `tasks/loop-exit-report-template.md`. Checkpoints may link to that file; the owner should see the two sections in the agent’s final reply.
+Template, style notes, and examples: `tasks/loop-exit-report-template.md`. Checkpoints may link there; the owner should see both sections in the agent’s final reply.
 
 ## Validation examples (parseable)
 

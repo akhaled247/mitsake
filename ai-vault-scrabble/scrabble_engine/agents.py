@@ -201,7 +201,7 @@ class SearchAgent:
         reject_score_sacrifice_override: bool = True,
         candidate_pool: str = "equity",
     ) -> None:
-        if reply_eval not in ("max_score", "max_equity"):
+        if reply_eval not in ("max_score", "max_equity", "level5_mix"):
             raise ValueError(reply_eval)
         if candidate_pool not in ("equity", "equity_score_union"):
             raise ValueError(candidate_pool)
@@ -211,6 +211,8 @@ class SearchAgent:
             raise ValueError(rollout_depth)
         if rollout_depth == 2 and (reply_eval != "max_score" or rollout_utility != "legacy"):
             raise ValueError("depth-2 rollout requires reply_eval=max_score and rollout_utility=legacy")
+        if reply_eval == "level5_mix" and rollout_depth != 1:
+            raise ValueError("level5_mix reply requires rollout_depth=1")
         if equity_lead_floor is not None and rollout_depth != 1:
             raise ValueError("equity_lead_floor requires rollout_depth=1")
         if equity_reply_scope not in ("all", "narrow"):
@@ -631,6 +633,8 @@ def make_agent(name: str, seed: int = 0, candidates: int = 6, trials: int = 4):
 
 
 def _utility_formula(reply_eval: str, rollout_utility: str) -> str:
+    if reply_eval == "level5_mix":
+        return "score - mixed_top3_equity_reply_score + leave"
     if reply_eval == "max_equity":
         return "equity(our_move) - equity(reply)"
     if rollout_utility == "equity_minus_reply_score":
@@ -798,6 +802,12 @@ def _is_root_playout(view: PublicView, move: Move, sampled: list[Tile]) -> bool:
     return len(sampled) == view.opponent_rack_size
 
 
+def _level5_mix_pick(rack_key: tuple[tuple[str, bool], ...], n_choices: int, weights: tuple[float, ...]) -> int:
+    """Deterministic mixed reply among top equity lines (approximates LEVEL5 mixing)."""
+    rng = random.Random(hash(rack_key) & 0xFFFFFFFF)
+    return rng.choices(range(n_choices), weights=list(weights), k=1)[0]
+
+
 def _rollout_trial_value(
     view: PublicView,
     move: Move,
@@ -808,6 +818,39 @@ def _rollout_trial_value(
     rollout_utility: str = "legacy",
     stats: SearchStats,
 ) -> float:
+    if reply_eval == "level5_mix":
+        reply_started = time.perf_counter()
+        reply_plays = generate_plays(after, sampled, view.lexicon)
+        stats.reply_seconds += time.perf_counter() - reply_started
+        stats.opponent_reply_generations += 1
+        count = len(reply_plays)
+        stats.opponent_legal_moves_total += count
+        if count > stats.opponent_legal_moves_max:
+            stats.opponent_legal_moves_max = count
+        lex = view.lexicon.name
+        if not reply_plays:
+            reply_score = 0
+        else:
+            ranked = sorted(
+                reply_plays,
+                key=lambda reply: (
+                    equity(after, sampled, reply, lexicon_name=lex),
+                    reply.score,
+                    tie_key(reply),
+                ),
+                reverse=True,
+            )
+            top = ranked[:3]
+            weights = (0.5, 0.3, 0.2)[: len(top)]
+            rack_key = tuple((tile.letter, tile.is_blank) for tile in sampled)
+            pick = _level5_mix_pick(rack_key, len(top), weights)
+            reply = top[pick]
+            reply_score = reply.score if reply.kind == "play" else 0
+        leave = leave_value(
+            remaining_letters(view.rack, move.placements),
+            lexicon_name=view.lexicon.name,
+        )
+        return move.score - reply_score + leave
     if reply_eval == "max_equity":
         reply_started = time.perf_counter()
         reply_plays = generate_plays(after, sampled, view.lexicon)

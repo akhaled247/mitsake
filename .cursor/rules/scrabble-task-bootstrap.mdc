@@ -1,0 +1,31 @@
+---
+description: Task-track agent bootstrap — tasks/plan + todo supersede stale vault CURRENT/NEXT
+globs: tasks/**,CONSTRAINTS.md
+alwaysApply: false
+---
+
+# Scrabble — task-track bootstrap
+
+When `tasks/todo.md` or `tasks/plan.md` is in scope, use the **task track** before the vault session trio.
+
+## Read order
+
+0. `ai-vault-scrabble/AI_Vault/AGENT_CURRENT.md`
+1. `CONSTRAINTS.md`
+2. `tasks/todo.md` — `LOOP|...` line; **only the active phase** (skip completed archive and far-future phases until unblocked)
+3. `tasks/plan.md` — phase index, dependency graph, frozen court table, active phase section
+4. Latest `ai-vault-scrabble/AI_Vault/session_checkpoints/*.md`
+5. `git status` + short `rev` (dirty flag)
+
+## Skip by default (task track)
+
+- `AI_Vault/CURRENT_STATE.md` and `NEXT_ACTIONS.md` unless the user explicitly asks for vault history or no ACTIVE `LOOP` in todo
+- Full `COMMS_PROTOCOL.md` unless composing complex `STAT`/`DONE` fields — use `.cursor/rules/scrabble-comms.mdc`
+
+## Orchestration
+
+Follow project skill `.cursor/skills/scrabble-gated-dev/SKILL.md` instead of attaching generic constraint-gated-development-loop and test-driven-development skills for routine slices.
+
+## Integrity
+
+Do not treat `tasks/README.md` archive pointers as open work if root `todo.md` lists an ACTIVE initiative.

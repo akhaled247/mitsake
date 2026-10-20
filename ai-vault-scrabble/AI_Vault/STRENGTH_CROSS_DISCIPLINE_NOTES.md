@@ -30,10 +30,30 @@ Updated during autonomous P1 / OSS loop. Citations are informal; use for hypothe
 - **Fix:** preserve `[(letter, count)]` vec from Python `unseen.items()` through draws (same discipline as CRN / reproducible MC).
 - **Lesson:** In POMDP rollouts, **RNG parity requires structural parity**, not just matching seed — analogous to ensuring identical particle weights order in SMC.
 
+## 2026-10-18 — Nested search depth mismatch (game theory / CS)
+
+- **Opponent:** `SIMMING_BOT` runs MC + optional negamax endgame (Macondo `eliteBestPlay` path).
+- **Us:** depth-2 @ 1200 ms, 8 candidates — no nested MC. Classic **level-k vs best-response** asymmetry: we are not approximating their policy class.
+- **Harness:** Macondo negamax requires **≥2 plies**; shallow endgame positions fall back to `SIMMING_BOT_NO_EG` (static equity best) — a **domain constraint** like minimum horizon in truncated MDP solvers.
+- **EX-153 SC-RUN game 1 (pre-fix):** spread **+159** in 227 s — signal that EX-151 court may transfer; full panel still required.
+- **Session 73 ladder:** EX-153 prefix **−72.2** crushed; EX-159 (1800 ms) and EX-160 (trials=8) SC-RUNs also crushed — **budget knobs alone** unlikely to beat nested MC; reply-model / pool amendments (EX-161+) are the plausible POMDP fix.
+
 ## Internal reviewer persona (autonomous continue)
 
 - **Feasibility:** Full depth-2 adoption unlikely under 1200 s paired study without rust depth-2 or halving trials.
 - **Still worth:** EX-047 probe is cheap evidence on cap hypothesis; parallel **OSS re-baseline** on current rust champion costs ~5 min and measures north star directly.
+
+## 2026-10-18 — Level-5 probabilistic opponent (game theory / POMDP)
+
+- Under equity-static court, spreads vs `LEVEL5_PROBABILISTIC` are **near 0** (EX-142 20g mean +6.9, 8–12).
+- Removing `equity_lead_floor` → rollout chooses moves → **crushed** (EX-141 −47.7): one-ply `max_score` reply is a **misspecified opponent model** for this bot class.
+- **Implication:** Ladder court kwargs are opponent-segmented — static-equity root works through level-4 prob; level-5 needs a **new hypothesis** (e.g. distributional reply, more MC trials, depth-2), not kwargs retune after EX-142.
+
+## 2026-10-18 — EX-125/126 prefix variance (statistics)
+
+- EX-125: mean **+45.5** but 95% CI lower **−6.6** (`ambiguous`) on n=10 — two losses (−135, −51) dominate SE.
+- EX-126 confirm: mean **+103.5**, CI lower **+41.8** — same court kwargs, independent block.
+- **Lesson:** Ladder gates use **paired game spreads**; high-skew opponents (myopic `NO_LEAVE`) produce **fat-tailed** margins. Sequential confirm is the preregistered fix, not kwargs retune. Analogous to **optional stopping** in clinical trials — first panel underpowered for CI width, not evidence of null effect.
 
 ## 2026-10-18 — EX-071 trials=8 vs heuristic (bias–variance)
 
@@ -104,6 +124,25 @@ Updated during autonomous P1 / OSS loop. Citations are informal; use for hypothe
 - **EX-105:** mean −18.1 vs EX-099 −26.3 (ambiguous). **EX-112** with full Rust klv2: −26.1 — no ladder clear.
 - **Search vs static equity:** 6×4 rollout with `max_score` reply **overrides** top-equity lines; vs CGP HASTY this hurts (cf. level-k: opponent plays equity-1; our one-ply MC with score-greedy reply is inconsistent). `max_equity` reply remains high-variance (EX-113 −18.5).
 - **Next hypotheses:** move-gen/scoring CGP audit; opponent-conditioned reply policy prereg; avoid multi-knob fishing on `max_equity` alone.
+
+## 2026-10-18 — EX-151/152 rung 12 clear (depth-2 + k=8)
+
+- **Mechanism:** 2-ply rollout with **wider candidate support** (k=8) — search evaluates more equity-ranked actions before depth-2 MC; unlike `equity_lead_floor=1e9` static court.
+- **EX-151:** mean **+58.7**, 95% CI **+23.0** to **+94.4** (`significant_win`).
+- **EX-152 confirm:** mean **+82.8**, 95% CI **+6.4** to **+159.2** (`significant_win`).
+- Panel-only court; not champion default without registry.
+
+## 2026-10-18 — EX-147 L1 parity on level-5 loss CGPs
+
+- Harvested search turns from EX-144–146 **loss** replays vs `LEVEL5_PROBABILISTIC`; Macondo `gen` rank-1 vs our top-equity move.
+- **0** move-count failures; **1** strict placement mismatch with **0** equity delta (tie class — multiple optima, same value function).
+- **Implication:** rung-12 block is unlikely pure movegen; L3 court (depth-2, no floor) is the preregistered next lever (EX-148).
+
+## 2026-10-18 — Equity floor collapses search to static policy (EX-143 prereg)
+
+- **Mechanism:** `equity_lead_floor=1e9` ⇒ non-equity rollout overrides never stick; depth-2 incompatible in `SearchAgent.__init__`. Effective policy = **argmax equity** over `candidate_pool` (not an MDP rollout solve).
+- **Implication:** Ladder court knobs are **candidate_pool**, **candidates** count, equity model — not trials/depth under this court.
+- **EX-143:** 20g main `equity_score_union` after EX-140 prefix +41.4 (ambiguous).
 
 ## 2026-10-18 — Equity-static root vs static opponent (EX-122)
 

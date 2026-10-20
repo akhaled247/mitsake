@@ -1,6 +1,6 @@
 # S4 Macondo ladder state
 
-Updated: 2026-10-18 session 68 (EX-122 equity-static — rung 1 **CLEARED**)
+Updated: 2026-10-18 session 73 (rung 13 **BLOCKED** EX-153; improvement EX-159 preregistered)
 
 ## NWL23 re-climb (`NWL23-MACONDO-ELITE`)
 
@@ -8,7 +8,7 @@ Updated: 2026-10-18 session 68 (EX-122 equity-static — rung 1 **CLEARED**)
 | --- | --- |
 | Lexicon | NWL23 default |
 | `ladder_search_depth` | **1** (EX-091 ambiguous) |
-| **Formal ladder head** | Rung 2 **`macondo-no-leave`** (rung 1 **CLEARED** EX-122) |
+| **Formal ladder head** | Rung 13 **BLOCKED**; best probe **EX-162** union pool **ambiguous** **−37.1** (CI **−96.3** to **+22.1**) |
 | **Ladder court kwargs** | `equity_lead_floor=1e9` (`NWL23_EQUITY_STATIC_LEAD_FLOOR`); NWL23 klv2 equity without TW exposure |
 | Lua HASTY (non-formal) | EX-092/097/098 — historical; do not use for NWL23 formal clear |
 | Probes through level5 | EX-093–096 (several **significant_win**); do **not** substitute for clearing rung 1 |
@@ -19,14 +19,16 @@ Updated: 2026-10-18 session 68 (EX-122 equity-static — rung 1 **CLEARED**)
 | --- | --- | --- | --- |
 | 1 | `macondo-hasty-cgp` | **CLEARED** | EX-122 |
 | 1′ | `macondo-hasty` (lua) | **not formal court** | EX-092, EX-097, EX-098 |
-| 2 | `macondo-no-leave` | probe win only | EX-093 |
-| 4–7 | level1–4 common | probe wins | EX-094 |
-| 8–11 | level1–4 prob | probe wins | EX-095 |
-| 12 | `macondo-level5-prob` | **ambiguous** (formal) | EX-096 |
-| 13+ | simming / elite | **not started** | N-7 gated |
+| 2 | `macondo-no-leave` | **CLEARED** | EX-126 |
+| 3 | `macondo-hasty-plus-eg` | **SKIP** | D-S4-HPEG |
+| 4–7 | level1–4 common | **CLEARED** | EX-128–131 |
+| 8–11 | level1–4 prob | **CLEARED** | EX-132–134, EX-137 |
+| 12 | `macondo-level5-prob` | **CLEARED** | EX-151 **+58.7** (CI **+23.0** to **+94.4**); EX-152 confirm **+82.8** (CI **+6.4** to **+159.2**). Panel court: depth-2 @ 1200 ms, k=8, no equity floor |
+| 13 | `macondo-simming` | **BLOCKED** | EX-153 **crushed** **−72.2**; EX-162 union **ambiguous** **−37.1** (CI crosses 0); confirm **EX-163+** |
+| 14+ | simming variants / elite | **deferred** | Until rung 13 clear or disposition skip |
 
 ```text
-LOOP|initiative=NWL23-LADDER|blocked_at=hasty|ladder_search_depth=1|open_tasks=N-7+
+LOOP|initiative=NWL23-LADDER|cleared_through=level5-prob|formal_head=rung13|court=EX-151-panel-only
 ```
 
 ---
