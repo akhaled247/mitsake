@@ -189,6 +189,7 @@ def native_search_choose(view: PublicView, agent, stats=None) -> Move | None:
         agent.trials,
         agent.reject_score_sacrifice_override,
         agent.rng.getstate(),
+        agent.candidate_pool,
     )
     elapsed = time.perf_counter() - started
     agent.rng.setstate(_normalize_rng_state(new_rng))
@@ -230,6 +231,7 @@ def native_search_choose_depth2(view: PublicView, agent, stats=None) -> Move | N
         agent.rollout_depth_ms_cap,
         agent.reject_score_sacrifice_override,
         agent.rng.getstate(),
+        agent.candidate_pool,
     )
     elapsed = time.perf_counter() - started
     agent.rng.setstate(_normalize_rng_state(new_rng))

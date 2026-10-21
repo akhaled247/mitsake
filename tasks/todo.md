@@ -1,17 +1,17 @@
 # Todo: NWL23 ladder — simming + elite (`S-SIMMING-ELITE`)
 
 **Initiative:** `NWL23-MACONDO-ELITE`  
-**Plan:** [`tasks/plan.md`](plan.md) — active phase **`S-CLOSEOUT-LONG8`** → **`S-RUNG13-LEAD-CONFIRM`** (see plan § *Contingency tree*)  
+**Plan:** [`tasks/plan.md`](plan.md) — active phase **`S-POMDP-THROUGHPUT`** (see plan § *Phase S-POMDP-THROUGHPUT*)  
 **Constraints:** [`CONSTRAINTS.md`](../CONSTRAINTS.md)  
 **Agent skill:** `.cursor/skills/scrabble-gated-dev/SKILL.md`
 
 ```text
-LOOP|initiative=NWL23-MACONDO-ELITE|phase=S-RUNG13-LEAD-CONFIRM|status=ACTIVE|open_tasks=see_below|blocked=rung13|next=M-50|lead=EX-166|confirm=EX-171
+LOOP|initiative=NWL23-MACONDO-ELITE|phase=S-POMDP-THROUGHPUT|status=ACTIVE|blocked=rung13|next=M-71|prior=M-70
 ```
 
-**Tone:** Long-8 sweep done — **EX-166** best 10g (**−11.9**, ambiguous). Close vault (**M-48/M-50**), then **EX-171 confirm** on **`20263301+`** with preregistered backups (**EX-172/173**) per plan contingency tree. Owner may be away **6–10 h**; no `ASK` on gate branches.
+**Tone:** Rung 13 confirm tree **halted** — invest in **throughput + observability** (rust union depth-2, panel diagnostics) so the next simming `EX-###` buys more information per hour. **M-20** gated on **M-85**, not raw ms/trials knobs.
 
-**Rules:** One knob per `EX-###` (court packages only where prereg says so); preregister before JSON; simming: `MACONDO_CGP_BOT_TIMEOUT_SIM` **900–1200** in prereg; report **mean spread (95% CI)**; do not start **M-20** until **M-60** clears rung 13.
+**Rules:** One knob per strength `EX-###`; preregister before JSON; simming: `.venv` + `MACONDO_CGP_BOT_TIMEOUT_SIM` **1200**; report **mean spread (95% CI)** on any panel.
 
 ---
 
@@ -210,23 +210,23 @@ LOOP|initiative=NWL23-MACONDO-ELITE|phase=S-RUNG13-LEAD-CONFIRM|status=ACTIVE|op
 | **M-44** | V5 EX-167 | Union + candidates 12 | [x] SC-RUN + 10g; results md **M-50** |
 | **M-45** | V6 EX-168 | Union + ms 1500 | [x] SC-RUN only; results md **M-50** |
 | **M-46** | V7 EX-169 | Depth-1 union baseline | [x] SC-RUN crushed; results md **M-50** |
-| **M-47** | V8 EX-170 | Union + trials 6 | [ ] finish SC-RUN ± 10g if pass; results md **M-50** |
+| **M-47** | V8 EX-170 | Union + trials 6 | [x] SC-RUN crushed; results md **M-50** |
 
 ### Task M-48: Long-session closeout
 
 **Acceptance criteria:**
-- [ ] All eight EX have prereg + results md (or documented STOP)
-- [ ] `EXPERIMENT_REGISTRY.md` updated for EX-163–170
-- [ ] Checkpoint `session_checkpoints/*-long8-*.md` with table **mean spread (95% CI)** per V1–V8
-- [ ] `AGENT_CURRENT.md` + best lead for next session
-- [ ] `pytest` exit 0 if code touched
+- [x] All eight EX have prereg + results md (or documented STOP)
+- [x] `EXPERIMENT_REGISTRY.md` updated for EX-163–170
+- [x] Checkpoint `session_checkpoints/*-long8-*.md` with table **mean spread (95% CI)** per V1–V8
+- [x] `AGENT_CURRENT.md` + best lead for next session
+- [x] `pytest` exit 0 if code touched
 
 **Dependencies:** M-40–M-47 (run sequentially; M-40 includes M-14–M-17 if not done)  
 **Scope:** M
 
 ### Checkpoint: After S-Long-8H
 
-- [x] Eight-variation evidence in bench JSON (EX-170 may need finish in M-50)
+- [x] Eight-variation evidence in bench JSON (EX-170 SC-RUN complete)
 - [ ] Rung 13 state accurate in `S4_ladder_state.md` after **M-60**
 
 ---
@@ -238,9 +238,9 @@ LOOP|initiative=NWL23-MACONDO-ELITE|phase=S-RUNG13-LEAD-CONFIRM|status=ACTIVE|op
 **Description:** Write `*_results.md` for EX-165–170 (and any missing EX-163/164); update `EXPERIMENT_REGISTRY.md` with final gates; note **900 s** sim timeout in results where used.
 
 **Acceptance criteria:**
-- [ ] Every EX-163–170 has results md or documented STOP
-- [ ] `EX-170` artifact complete or STOP recorded
-- [ ] Registry rows not **PENDING** for completed EX
+- [x] Every EX-163–170 has results md or documented STOP
+- [x] `EX-170` artifact complete or STOP recorded
+- [x] Registry rows not **PENDING** for completed EX
 
 **Verification:** Table in `tasks/plan.md` § *Long-8 results* matches artifacts
 
@@ -254,16 +254,16 @@ LOOP|initiative=NWL23-MACONDO-ELITE|phase=S-RUNG13-LEAD-CONFIRM|status=ACTIVE|op
 **Description:** Checkpoint `session_checkpoints/*-long8-*.md` with **mean spread (95% CI)** table V1–V8; update `AGENT_CURRENT.md` → next **M-51**.
 
 **Acceptance criteria:**
-- [ ] Checkpoint file exists
-- [ ] `AGENT_CURRENT.md` points to **EX-171** / **M-52**
-- [ ] `pytest` exit 0 if code touched
+- [x] Checkpoint file exists
+- [x] `AGENT_CURRENT.md` points to **EX-171** / **M-52**
+- [x] `pytest` exit 0 if code touched
 
 **Dependencies:** M-50  
 **Scope:** S
 
 ### Checkpoint: After M-50–M-48
 
-- [ ] Long-8 fully documented before any EX-171 JSON
+- [x] Long-8 fully documented before any EX-171 JSON
 
 ---
 
@@ -276,8 +276,8 @@ LOOP|initiative=NWL23-MACONDO-ELITE|phase=S-RUNG13-LEAD-CONFIRM|status=ACTIVE|op
 **Description:** Create prereg md for EX-171 (confirm EX-166), EX-172 (20g main if ambiguous), EX-173 (backup EX-165 ms 1800); add `20263301+` rows to `benchmark-seeds.md`; registry stubs.
 
 **Acceptance criteria:**
-- [ ] Three prereg files exist before any bench JSON
-- [ ] Seeds not in forbidden list
+- [x] Three prereg files exist before any bench JSON
+- [x] Seeds not in forbidden list
 
 **Verification:** No JSON under `bench-external/` for EX-171+ until prereg timestamp
 
@@ -289,8 +289,8 @@ LOOP|initiative=NWL23-MACONDO-ELITE|phase=S-RUNG13-LEAD-CONFIRM|status=ACTIVE|op
 ### Task M-52: SC-RUN EX-171 (4 games)
 
 **Acceptance criteria:**
-- [ ] `EX-171_scrun_*` JSON + mean spread (95% CI) in results md
-- [ ] If mean ≤ **−40**: **crushed branch** → skip M-53, go **M-55**
+- [x] `EX-171_scrun_*` JSON + mean spread (95% CI) in results md
+- [x] If mean ≤ **−40**: **crushed branch** → skip M-53, go **M-55** *(not triggered; mean **−15.0**)*
 
 **Verification:** `SCRABBLE_ENGINE=rust`; `MACONDO_CGP_BOT_TIMEOUT_SIM` per prereg
 
@@ -302,8 +302,8 @@ LOOP|initiative=NWL23-MACONDO-ELITE|phase=S-RUNG13-LEAD-CONFIRM|status=ACTIVE|op
 ### Task M-53: Confirm EX-171 (10 games)
 
 **Acceptance criteria:**
-- [ ] 10g JSON + results md + `classify_prefix_panel` gate
-- [ ] **significant_win** → **M-60** CLEAR path
+- [x] 10g JSON + results md + `classify_prefix_panel` gate
+- [x] **significant_win** → **M-60** CLEAR path *(not met — **ambiguous** → **M-54**)*
 
 **Dependencies:** M-52 (SC-RUN mean > −40)  
 **Scope:** M (~90–120 min wall)
@@ -313,8 +313,8 @@ LOOP|initiative=NWL23-MACONDO-ELITE|phase=S-RUNG13-LEAD-CONFIRM|status=ACTIVE|op
 ### Task M-54: Main EX-172 (20 games) — if M-53 **ambiguous**
 
 **Acceptance criteria:**
-- [ ] 20g JSON + results md; frozen EX-171 court
-- [ ] Gate recorded; **significant_win** → **M-60** CLEAR
+- [x] 20g JSON + results md; frozen EX-171 court
+- [x] Gate recorded; **significant_win** → **M-60** CLEAR *(not met — **ambiguous** → **M-55**)*
 
 **Dependencies:** M-53 (**ambiguous** only)  
 **Scope:** L (~3–4 h wall) — split session OK if checkpointed
@@ -324,8 +324,8 @@ LOOP|initiative=NWL23-MACONDO-ELITE|phase=S-RUNG13-LEAD-CONFIRM|status=ACTIVE|op
 ### Task M-55: Backup SC-RUN + confirm EX-173 — if M-52 crushed **or** M-53/M-54 fail to clear
 
 **Acceptance criteria:**
-- [ ] EX-173 SC-RUN; 10g if SC-RUN pass; results md with **mean spread (95% CI)**
-- [ ] **significant_win** → **M-60** CLEAR with EX-165 court
+- [x] EX-173 SC-RUN; 10g if SC-RUN pass; results md with **mean spread (95% CI)**
+- [x] **significant_win** → **M-60** CLEAR with EX-165 court *(not met — **ambiguous**)*
 
 **Dependencies:** Contingency branch per plan  
 **Scope:** M
@@ -335,7 +335,7 @@ LOOP|initiative=NWL23-MACONDO-ELITE|phase=S-RUNG13-LEAD-CONFIRM|status=ACTIVE|op
 ### Task M-56: Optional EX-174 SC-RUN (trials 6) — if M-55 **ambiguous** only
 
 **Acceptance criteria:**
-- [ ] Prereg + SC-RUN JSON + results md (probe only; no ladder clear)
+- [x] Prereg + SC-RUN JSON + results md (probe only; no ladder clear)
 
 **Dependencies:** M-55 ambiguous  
 **Scope:** S
@@ -345,9 +345,9 @@ LOOP|initiative=NWL23-MACONDO-ELITE|phase=S-RUNG13-LEAD-CONFIRM|status=ACTIVE|op
 ### Task M-57: Halt memo — if lead + backup both fail clear bar
 
 **Acceptance criteria:**
-- [ ] `DECISION_LOG` or disposition note **D-NWL23-SIM-HALT-*** candidate
-- [ ] `STRENGTH_CROSS_DISCIPLINE_NOTES.md` bullet: nested-sampling asymmetry
-- [ ] Rung 13 stays **BLOCKED**; **no** new ms/trials knob without owner/new initiative
+- [x] `DECISION_LOG` or disposition note **D-NWL23-SIM-HALT-*** candidate
+- [x] `STRENGTH_CROSS_DISCIPLINE_NOTES.md` bullet: nested-sampling asymmetry
+- [x] Rung 13 stays **BLOCKED**; **no** new ms/trials knob without owner/new initiative
 
 **Dependencies:** Contingency terminal branch  
 **Scope:** XS
@@ -367,19 +367,182 @@ LOOP|initiative=NWL23-MACONDO-ELITE|phase=S-RUNG13-LEAD-CONFIRM|status=ACTIVE|op
 ### Task M-60: Rung 13 disposition + routing
 
 **Acceptance criteria:**
-- [ ] `S4_ladder_state.md` updated (**CLEARED** or **BLOCKED** + next EX id)
-- [ ] If **CLEARED**: `NWL23_BOT_POLICY_ALIGNMENT.md` simming row = winning court (EX-166 or EX-165 or EX-172 main)
-- [ ] `session_checkpoints/*-session75-*.md` + `AGENT_CURRENT.md`
-- [ ] Unblocks **M-18** / **M-20** only on **CLEARED**
+- [x] `S4_ladder_state.md` updated (**CLEARED** or **BLOCKED** + next EX id)
+- [x] If **CLEARED**: `NWL23_BOT_POLICY_ALIGNMENT.md` simming row = winning court (EX-166 or EX-165 or EX-172 main) *(N/A — **BLOCKED**)*
+- [x] `session_checkpoints/*-session75-*.md` + `AGENT_CURRENT.md`
+- [x] Unblocks **M-18** / **M-20** only on **CLEARED** *(still gated)*
 
 **Dependencies:** M-53 and/or M-54 and/or M-55 outcome  
 **Scope:** XS
 
 ### Checkpoint: After S-RUNG13-LEAD-CONFIRM
 
-- [ ] Contingency tree fully walked or terminal **M-57**
-- [ ] **Mean spread (95% CI)** cited for every panel run
+- [x] Contingency tree fully walked or terminal **M-57**
+- [x] **Mean spread (95% CI)** cited for every panel run
+- [x] `CONSTRAINTS.md` not weakened
+
+---
+
+## Phase S-POMDP-THROUGHPUT — engineering (active)
+
+**Plan:** [`tasks/plan.md`](plan.md) § *Phase S-POMDP-THROUGHPUT*. **Do not** start **M-20** until **M-85**.
+
+### Task M-70: Baseline profile — union court path
+
+**Description:** Document on frozen EX-166 kwargs whether decisions use rust or Python depth-2; sample `depth2_cap_hit` rate from `SearchAgent.last_stats` over a short scripted replay or 1 simming game.
+
+**Acceptance criteria:**
+- [x] Vault note or `experiments/EX-POMDP-profile_baseline.md` cites code path (`_rust_rollout_eligible` + union)
+- [x] At least one measured cap-hit fraction (even rough)
+
+**Verification:** Repro command in note; no bench JSON required
+
+**Dependencies:** None  
+**Scope:** S
+
+---
+
+### Task M-71: Panel diagnostics in bench JSON
+
+**Description:** Extend `ex043_macondo_panel.py` / match wrapper to aggregate per-game search stats (e.g. fraction of turns with `depth2_cap_hit`, mean rollout ms) into `games_detail` or top-level summary.
+
+**Acceptance criteria:**
+- [ ] New fields documented in `bench-external-protocol.md` or results template
+- [ ] One smoke panel JSON shows non-null diagnostics
+
+**Verification:** `python -m pytest tests/ -k ex043 -q` or focused test if added
+
+**Dependencies:** M-70  
+**Scope:** M
+
+---
+
+### Task M-72: Union candidate parity tests
+
+**Description:** Fixture tests: Python `_rank_search_candidates(..., equity_score_union)` matches intended set vs future rust ranking (stable ordering on ties).
+
+**Acceptance criteria:**
+- [x] `tests/test_rust_union_candidate_parity.py` (or extend `test_search_candidate_pool.py`) with ≥2 fixtures
+- [x] Fails before rust implementation (red) or documents rust not wired yet
+
+**Verification:** `python -m pytest tests/test_search_candidate_pool.py tests/test_rust_union_candidate_parity.py -q`
+
+**Dependencies:** M-70  
+**Scope:** S
+
+---
+
+### Task M-73: Rust — union candidate set in search
+
+**Description:** Implement `equity_score_union` candidate shortlist in `scrabble_native` search path (mirror Python union logic).
+
+**Acceptance criteria:**
+- [x] Rust unit/integration tests pass for union shortlist
+- [x] M-72 tests **PASS**
+
+**Verification:** `maturin develop` + pytest parity tests
+
+**Dependencies:** M-72  
+**Scope:** M
+
+---
+
+### Task M-74: Wire rust depth-2 for union pool
+
+**Description:** Extend `_rust_rollout_eligible()` for `equity_score_union` + depth-2; update `test_rust_search_kwargs_matrix` documentation.
+
+**Acceptance criteria:**
+- [x] With `SCRABBLE_ENGINE=rust`, SearchAgent union d=2 uses native `search_choose_depth2`
+- [x] Full pytest exit 0
+
+**Verification:** `cd ai-vault-scrabble` → `python -m pytest --tb=line --override-ini addopts= -q`
+
+**Dependencies:** M-73  
+**Scope:** S
+
+---
+
+### Task M-75: Micro-benchmark artifact
+
+**Description:** Script `scripts/bench_search_wall.py` (or extend existing probe): N decisions, EX-166 kwargs, reports median ms/decision Python vs rust union path.
+
+**Acceptance criteria:**
+- [ ] Results md under `AI_Vault/experiments/` with before/after or python-only baseline if M-74 incomplete
+- [ ] Micro-bench **≥1.3×** ms/decision **and** projected whole-game gain (see plan OQ-T1) or documents why not
+
+**Verification:** Command block in results md
+
+**Dependencies:** M-74  
+**Scope:** S
+
+---
+
+### Task M-76: Preregister EX-175 parity SC-RUN
+
+**Description:** Prereg md + `benchmark-seeds.md` row `20263351+`; engineering success criteria (wall + not crushed).
+
+**Acceptance criteria:**
+- [ ] `EX-175_*_preregistration.md` exists before JSON
+- [ ] `EXPERIMENT_REGISTRY.md` stub
+
+**Dependencies:** M-75 (speedup documented)  
+**Scope:** XS
+
+---
+
+### Task M-77: Run EX-175 SC-RUN (4 games)
+
+**Acceptance criteria:**
+- [ ] `bench-external/EX-175_scrun_*` JSON + results md with **mean spread (95% CI)** and **median wall/game** vs EX-171 SC-RUN (~209 s/game; plan target ≤167 s if micro gate met)
+- [ ] Diagnostics fields from M-71 present in JSON
+
+**Verification:** `.venv` + `MACONDO_CGP_BOT_TIMEOUT_SIM=1200`
+
+**Dependencies:** M-76, M-71  
+**Scope:** S (~15–25 min wall)
+
+---
+
+### Task M-78: Pytest gate
+
+**Acceptance criteria:**
+- [ ] `cd ai-vault-scrabble` → `python -m pytest --tb=line --override-ini addopts= -q` exit 0
+
+**Dependencies:** M-74–M-77 (any code touched)  
+**Scope:** XS
+
+---
+
+### Task M-79: Throughput phase checkpoint
+
+**Acceptance criteria:**
+- [ ] `session_checkpoints/*-pomdp-throughput-*.md` with speedup table + EX-175 spread
+- [ ] `AGENT_CURRENT.md` → **M-85** (**EX-176** prereg) if OQ-T1 pass; else document fail + backlog
 - [ ] `CONSTRAINTS.md` not weakened
+
+**Dependencies:** M-77, M-78  
+**Scope:** XS
+
+### Checkpoint: After M-70–M-79
+
+- [ ] Rust union depth-2 is default path for simming court kwargs
+- [ ] EX-175 SC-RUN complete; ladder still **BLOCKED** until **M-85**
+
+---
+
+## Phase S-Rung13-resume — gated (do not start until M-79)
+
+### Task M-85: Preregister + SC-RUN **EX-176** (iso-wall trials=12)
+
+**Description:** Default hypothesis per plan OQ-T3: **`search_trials=12`**, else frozen **EX-175** court; SC-RUN on `20263361+`; goal is more rack samples **without** exceeding EX-175 median wall/game.
+
+**Acceptance criteria:**
+- [ ] `EX-176_*_preregistration.md` + `benchmark-seeds.md` row before JSON
+- [ ] SC-RUN JSON + results md: **mean spread (95% CI)**, wall/game vs EX-175, M-71 diagnostics
+- [ ] **M-20** still blocked until optional **10g confirm** prereg + **M-60**-style **significant_win**
+
+**Dependencies:** M-79 (EX-175 engineering pass per OQ-T1)  
+**Scope:** S
 
 ---
 
@@ -388,7 +551,7 @@ LOOP|initiative=NWL23-MACONDO-ELITE|phase=S-RUNG13-LEAD-CONFIRM|status=ACTIVE|op
 ### Task M-20: EX-154 `macondo-simming-no-eg`
 
 **Acceptance criteria:** Same slice as M-10–M-13 pattern; seeds `20263121+`; court = adopted simming package from **M-60**  
-**Dependencies:** M-60 (**rung 13 CLEARED**)  
+**Dependencies:** M-85 + rung 13 **CLEARED** on new confirm  
 **Scope:** M
 
 ---
@@ -459,7 +622,8 @@ LOOP|initiative=NWL23-MACONDO-ELITE|phase=S-RUNG13-LEAD-CONFIRM|status=ACTIVE|op
 
 ## Completed (archive)
 
-- [x] **S-Long-8H-panels** — EX-163–169 JSON; lead **EX-166**; closeout **M-48/M-50** pending
+- [x] **S-RUNG13-LEAD-CONFIRM** — EX-171–174; **D-NWL23-SIM-HALT-CONFIRM**; M-50–M-60 complete
+- [x] **S-Long-8H-panels** — EX-163–170; lead **EX-166**
 - [x] **S-Rung13-probe** — EX-153 formal crushed; EX-159/160 SC-RUN STOP; EX-162 union **ambiguous** (session 73)
 - [x] **R-L12-RESUME** — EX-151/152; rung 12 **CLEARED** (session 72)
 - [x] **R-L12-MODEL** — EX-147–150; sessions 69–71

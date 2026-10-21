@@ -1,0 +1,71 @@
+﻿{
+  "git_head": "60a68cb",
+  "scrabble_engine": "rust",
+  "lexicon": "nwl23",
+  "frozen_court": "EX-166",
+  "kwargs": {
+    "search_candidates": 8,
+    "search_trials": 8,
+    "search_rollout_depth": 2,
+    "search_rollout_depth_ms_cap": 1200.0,
+    "search_candidate_pool": "equity_score_union"
+  },
+  "code_audit": {
+    "rust_rollout_eligible_with_union": false,
+    "blocking_predicate": "candidate_pool == 'equity' required in SearchAgent._rust_rollout_eligible()",
+    "effective_depth2_path": "python _evaluate_depth2"
+  },
+  "fixtures_one_shot": {
+    "positions": 3,
+    "depth2_cap_hit_fraction": 1.0,
+    "rows": [
+      {
+        "name": "opening_seed7",
+        "exact_eligible": false,
+        "root_legal_moves": 924,
+        "chosen_notation": "8D PIBAL 24",
+        "depth2_cap_hit": true,
+        "depth2_trials_full": 0,
+        "depth2_trials_fallback_depth1": 112,
+        "rollout_elapsed_ms": 4038.76,
+        "rust_rollout_eligible": false,
+        "search_path": "python"
+      },
+      {
+        "name": "after_one_greedy_opening",
+        "exact_eligible": false,
+        "root_legal_moves": 393,
+        "chosen_notation": "E5 ANCIENT 36",
+        "depth2_cap_hit": true,
+        "depth2_trials_full": 35,
+        "depth2_trials_fallback_depth1": 77,
+        "rollout_elapsed_ms": 2318.677,
+        "rust_rollout_eligible": false,
+        "search_path": "python"
+      },
+      {
+        "name": "empty_bag_8_rack_tiles",
+        "exact_eligible": false,
+        "root_legal_moves": 8,
+        "chosen_notation": "H8 AW 5",
+        "depth2_cap_hit": true,
+        "depth2_trials_full": 50,
+        "depth2_trials_fallback_depth1": 14,
+        "rollout_elapsed_ms": 1367.512,
+        "rust_rollout_eligible": false,
+        "search_path": "python"
+      }
+    ]
+  },
+  "self_play_opening_seed7": {
+    "decisions": 22,
+    "depth2_cap_hits": 21,
+    "depth2_cap_hit_fraction": 0.9545,
+    "rust_rollout_eligible_decisions": 0,
+    "game_over": true,
+    "final_scores": [
+      395,
+      339
+    ]
+  }
+}

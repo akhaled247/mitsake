@@ -2,14 +2,18 @@
 
 | ID | Hypothesis | Sample | Result | Record |
 | --- | --- | --- | --- | --- |
-| EX-170 | union + trials=6 vs simming | SC-RUN `20263281+` | **PENDING** | `EX-170_nwl23_simming_union_trials6_preregistration.md` |
-| EX-169 | depth-1 union vs simming | SC-RUN `20263271+` | **PENDING** | `EX-169_nwl23_simming_union_depth1_preregistration.md` |
-| EX-168 | union + ms 1500 vs simming | SC-RUN `20263261+` | **PENDING** | `EX-168_nwl23_simming_union_ms1500_preregistration.md` |
-| EX-167 | union + candidates=12 vs simming | SC-RUN `20263251+` | **PENDING** | `EX-167_nwl23_simming_union_cand12_preregistration.md` |
-| EX-166 | union + trials=8 vs simming | SC-RUN `20263241+` | **PENDING** | `EX-166_nwl23_simming_union_trials8_preregistration.md` |
-| EX-165 | union + ms 1800 vs simming | SC-RUN `20263231+` | **PENDING** | `EX-165_nwl23_simming_union_ms1800_preregistration.md` |
-| EX-164 | depth-1 + level5_mix package vs simming | SC-RUN `20263221+` | **PENDING** | `EX-164_nwl23_simming_level5_mix_package_preregistration.md` |
-| EX-163 | confirm EX-162 union court vs simming | SC-RUN `20263211+` | **PENDING** | `EX-163_nwl23_simming_union_confirm_preregistration.md` |
+| EX-174 | union + trials=6 probe (M-56) | SC-RUN `20263341+` | **crushed** **−54.8** (probe only) | `EX-174_nwl23_simming_union_trials6_probe_results.md` |
+| EX-173 | backup confirm EX-165 ms 1800 vs simming | Confirm 10 @ `20263331+` | **ambiguous** **−14.1** (95% CI **−92.2** to **+64.0**) | `EX-173_nwl23_simming_union_ms1800_confirm_results.md` |
+| EX-172 | EX-171 main 20g (ambiguous branch) | Main 20 @ `20263311+` | **ambiguous** **−31.6** (95% CI **−87.7** to **+24.6**) | `EX-172_nwl23_simming_union_trials8_main_results.md` |
+| EX-171 | confirm EX-166 trials=8 vs simming | Confirm 10 @ `20263301+` | **ambiguous** **−20.2** (95% CI **−82.9** to **+42.5**) | `EX-171_nwl23_simming_union_trials8_confirm_results.md` |
+| EX-170 | union + trials=6 vs simming | SC-RUN `20263281+` | **crushed** **−66.3** (SC-RUN only) | `EX-170_nwl23_simming_union_trials6_results.md` |
+| EX-169 | depth-1 union vs simming | SC-RUN `20263271+` | **crushed** **−70.5** | `EX-169_nwl23_simming_union_depth1_results.md` |
+| EX-168 | union + ms 1500 vs simming | SC-RUN `20263261+` | **crushed** **−65.0** (SC-RUN only) | `EX-168_nwl23_simming_union_ms1500_results.md` |
+| EX-167 | union + candidates=12 vs simming | Prefix 10 @ `20263251+` | **ambiguous** **−23.6** | `EX-167_nwl23_simming_union_cand12_results.md` |
+| EX-166 | union + trials=8 vs simming | Prefix 10 @ `20263241+` | **ambiguous** **−11.9** (long-8 lead) | `EX-166_nwl23_simming_union_trials8_results.md` |
+| EX-165 | union + ms 1800 vs simming | Prefix 10 @ `20263231+` | **ambiguous** **−35.8** | `EX-165_nwl23_simming_union_ms1800_results.md` |
+| EX-164 | depth-1 + level5_mix package vs simming | SC-RUN `20263221+` | **crushed** **−71.8** | `EX-164_nwl23_simming_level5_mix_package_results.md` |
+| EX-163 | confirm EX-162 union court vs simming | SC-RUN `20263211+` | **crushed** **−78.3** | `EX-163_nwl23_simming_union_confirm_results.md` |
 | EX-162 | rung 13 union pool vs simming | Prefix 10 @ `20263201+` | **ambiguous** **−37.1** | `EX-162_nwl23_simming_union_pool_results.md` |
 | EX-161 | level5_mix vs simming | — | **HALTED** (depth-2) | `EX-161_nwl23_simming_level5_mix_preregistration.md` |
 | EX-160 | rung 13 improve trials=8 vs simming | SC-RUN 4 @ `20263181+` | **crushed** **−50.3** | `EX-160_nwl23_simming_trials8_results.md` |

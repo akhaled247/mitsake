@@ -12,7 +12,6 @@ UNSUPPORTED = {
     "pair_trial_samples": True,
     "isolated_trial_sampling": True,
     "equity_reply_flip": True,
-    "rollout_depth": 2,
     "decision_trace": True,
 }
 
@@ -24,6 +23,17 @@ def test_champion_kwargs_use_rust_rollout(monkeypatch):
 
 
 def test_rust_matrix_documented():
-    """Rust path is depth-1 legacy max_score only; sampling flags stay Python."""
+    """Rust path: depth-1/2 legacy max_score; union pool supported (EX-178)."""
     for name, value in UNSUPPORTED.items():
-        assert value is True or value == 2
+        assert value is True
+
+
+def test_union_pool_depth2_uses_rust(monkeypatch):
+    monkeypatch.delenv("SCRABBLE_ENGINE", raising=False)
+    agent = SearchAgent(
+        rollout_depth=2,
+        candidate_pool="equity_score_union",
+        reply_eval="max_score",
+        rollout_utility="legacy",
+    )
+    assert agent._rust_rollout_eligible() is True

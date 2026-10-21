@@ -258,7 +258,7 @@ class SearchAgent:
             and self.rollout_utility == "legacy"
             and not self.decision_trace
             and self.equity_lead_floor is None
-            and self.candidate_pool == "equity"
+            and self.candidate_pool in ("equity", "equity_score_union")
         )
 
     def choose(self, view: PublicView) -> Move:

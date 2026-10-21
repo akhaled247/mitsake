@@ -150,3 +150,9 @@ Updated during autonomous P1 / OSS loop. Citations are informal; use for hypothe
 - **EX-121** dual candidate pool: mean **+5.1**, ambiguous — widens action set but insufficient alone.
 - **EX-122** `equity_lead_floor=1e9`: prefix **significant_win** **+52.8** (CI lower **+2.4**). **EX-124** 20-game main mean **+53.4**, CI lower **−0.66** (ambiguous) — prefix advance per S4.
 - **Code:** NWL23 `equity()` skips TW exposure when klv2; Rust mirrors via `klv2::is_loaded()`.
+
+## 2026-10-20 — Nested MC confirm tree (session 75)
+
+- **Opponent:** `SIMMING_BOT` runs internal MC + endgame; we use shallow depth-2 with union pool + optional trials/ms — **asymmetric sample complexity** (their hidden-state rollouts >> our fixed trial budget).
+- **EX-171–173** on fresh seeds: best confirm **−14.1** (95% CI **−92.2** to **+64.0**); **EX-172** main 20g **−31.6** (**−87.7** to **+24.6**) — CIs always cross zero.
+- **Implication:** Variance dominates; further ms/trials knobs without a new reply-model hypothesis are **low yield** (`D-NWL23-SIM-HALT-CONFIRM`). Next lever is **policy class** (rust depth-2 parity, distributional reply) not panel n alone.

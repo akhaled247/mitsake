@@ -1,6 +1,6 @@
 # S4 Macondo ladder state
 
-Updated: 2026-10-18 session 73 (rung 13 **BLOCKED** EX-153; improvement EX-159 preregistered)
+Updated: 2026-10-20 session 75 (rung 13 **BLOCKED**; confirm tree **D-NWL23-SIM-HALT-CONFIRM**)
 
 ## NWL23 re-climb (`NWL23-MACONDO-ELITE`)
 
@@ -8,7 +8,7 @@ Updated: 2026-10-18 session 73 (rung 13 **BLOCKED** EX-153; improvement EX-159 p
 | --- | --- |
 | Lexicon | NWL23 default |
 | `ladder_search_depth` | **1** (EX-091 ambiguous) |
-| **Formal ladder head** | Rung 13 **BLOCKED**; best probe **EX-162** union pool **ambiguous** **−37.1** (CI **−96.3** to **+22.1**) |
+| **Formal ladder head** | Rung 13 **BLOCKED**; best confirm-tree panel **EX-173** **−14.1** (CI **−92.2** to **+64.0**); best long-8 estimate **EX-166** **−11.9** (CI crosses 0) |
 | **Ladder court kwargs** | `equity_lead_floor=1e9` (`NWL23_EQUITY_STATIC_LEAD_FLOOR`); NWL23 klv2 equity without TW exposure |
 | Lua HASTY (non-formal) | EX-092/097/098 — historical; do not use for NWL23 formal clear |
 | Probes through level5 | EX-093–096 (several **significant_win**); do **not** substitute for clearing rung 1 |
@@ -24,7 +24,7 @@ Updated: 2026-10-18 session 73 (rung 13 **BLOCKED** EX-153; improvement EX-159 p
 | 4–7 | level1–4 common | **CLEARED** | EX-128–131 |
 | 8–11 | level1–4 prob | **CLEARED** | EX-132–134, EX-137 |
 | 12 | `macondo-level5-prob` | **CLEARED** | EX-151 **+58.7** (CI **+23.0** to **+94.4**); EX-152 confirm **+82.8** (CI **+6.4** to **+159.2**). Panel court: depth-2 @ 1200 ms, k=8, no equity floor |
-| 13 | `macondo-simming` | **BLOCKED** | EX-153 **crushed** **−72.2**; EX-162 union **ambiguous** **−37.1** (CI crosses 0); confirm **EX-163+** |
+| 13 | `macondo-simming` | **BLOCKED** | EX-153 **crushed**; union **EX-162** **−37.1** ambiguous; lead confirm **EX-171** **−20.2**, main **EX-172** **−31.6**, backup **EX-173** **−14.1** — all ambiguous (**D-NWL23-SIM-HALT-CONFIRM**) |
 | 14+ | simming variants / elite | **deferred** | Until rung 13 clear or disposition skip |
 
 ```text

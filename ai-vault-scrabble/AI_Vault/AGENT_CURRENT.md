@@ -7,15 +7,13 @@ agent_load: default
 # Agent current — routing only
 
 ```text
-LOOP|initiative=NWL23-MACONDO-ELITE|phase=S-LONG-8H|status=ACTIVE|open_tasks=13|blocked=rung13|next=M-14|queue=V1-V8
+LOOP|initiative=NWL23-MACONDO-ELITE|phase=S-POMDP-THROUGHPUT|status=ACTIVE|blocked=rung13|next=M-71|prior=EX-178-rust-union
 ```
 
 | Field | Value |
 | --- | --- |
-| SoT | `tasks/plan.md`, `tasks/todo.md` |
-| Next slice | **M-14** preregs → **M-40–M-47** eight-variation queue (`tasks/plan.md` § *Long session — 8 variations*) |
-| Prereq read | `EX-162_nwl23_simming_union_pool_results.md`, `D-NWL23-SIM-1PLY-EG` in `DECISION_LOG.md` |
-| Checkpoint | `session_checkpoints/2026-10-18-session73-nwl23-rung13-ex153-blocked.md` |
-| `rev` | `ce2e9cc` |
-| `dirty` | yes |
-| `pytest` | 348 passed (session 73 harness test) |
+| SoT | `tasks/plan.md` § *Phase S-POMDP-THROUGHPUT*, `tasks/todo.md` **M-70+** |
+| Next slice | **M-71** bench JSON diagnostics; strength follow-up **EX-178** confirm block vs main block variance |
+| Ladder | Rung 13 **BLOCKED**; **M-20** gated on **M-85** |
+| Checkpoint | `session_checkpoints/2026-10-20-session75-rung13-confirm-halt.md` |
+| `rev` | `60a68cb` (verify at session start) |

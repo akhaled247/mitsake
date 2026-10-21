@@ -248,6 +248,13 @@ Add new blocks below as panels are registered (e.g. `20261641` for the next 40-g
 | EX-168 | union + `ms_cap` 1500 vs simming | `20263261` | SC-RUN `20263261`–`20263264`; prefix `20263261`–`20263270` if SC-RUN PASS |
 | EX-169 | depth-1 union baseline (no depth-2) vs simming | `20263271` | SC-RUN `20263271`–`20263274`; prefix `20263271`–`20263280` if SC-RUN PASS |
 | EX-170 | union + `trials=6` vs simming | `20263281` | SC-RUN `20263281`–`20263284`; prefix `20263281`–`20263290` if SC-RUN PASS |
+| EX-171 | confirm EX-166 (union + trials=8) vs simming | `20263301` | SC-RUN `20263301`–`20263304`; confirm 10 (`20263301`–`20263310`) if SC-RUN PASS |
+| EX-172 | EX-171 main 20g (ambiguous branch only) | `20263311` | 20 (`20263311`–`20263330`) |
+| EX-173 | backup confirm EX-165 (ms 1800) vs simming | `20263331` | SC-RUN `20263331`–`20263334`; confirm 10 (`20263331`–`20263340`) if SC-RUN PASS |
+| EX-174 | optional: union + trials=6 probe (M-56) | `20263341` | SC-RUN `20263341`–`20263344` only if contingency tree reaches M-56 |
+| EX-178 | rust union depth-2 SC-RUN vs simming | `20263351` | SC-RUN `20263351`–`20263354` |
+| EX-179 | union + trials=12 SC-RUN vs simming | `20263361` | SC-RUN `20263361`–`20263364` |
+| EX-178 | rust union confirm + main | `20263351` / `20263371` | confirm 10 (`20263351`–`20263360`); main 20 (`20263371`–`20263390`) if ambiguous |
 | Rule | New block per probe / improvement re-test; do not reuse `20261901`–`20261940` for adoption claims |
 | Opponent | `--macondo-opponent` from `LADDER_ORDER` in `benchmark-opponents.md` |
 | Spec | `docs/spec/strength-phase-s4-macondo-ladder.md` |

@@ -459,6 +459,7 @@ fn solve_exact_endgame(
 }
 
 #[pyfunction]
+#[pyo3(signature = (board, rack_counts, cross_masks, unseen, opponent_rack_size, seed, candidates, trials, reject_score_sacrifice, rng_state, candidate_pool="equity"))]
 fn search_choose(
     py: Python<'_>,
     board: &[u8],
@@ -471,6 +472,7 @@ fn search_choose(
     trials: usize,
     reject_score_sacrifice: bool,
     rng_state: Bound<'_, PyAny>,
+    candidate_pool: &str,
 ) -> PyResult<(
     Option<(i32, String, usize, usize, String, Vec<(usize, usize, u8, bool)>, Vec<String>)>,
     Py<PyAny>,
@@ -495,6 +497,7 @@ fn search_choose(
         candidates,
         trials,
         reject_score_sacrifice,
+        candidate_pool,
         rng_state.into(),
         trie,
     )?;
@@ -502,6 +505,7 @@ fn search_choose(
 }
 
 #[pyfunction]
+#[pyo3(signature = (board, rack_counts, cross_masks, unseen, opponent_rack_size, bag_count, candidates, trials, cap_ms, reject_score_sacrifice, rng_state, candidate_pool="equity"))]
 fn search_choose_depth2(
     py: Python<'_>,
     board: &[u8],
@@ -515,6 +519,7 @@ fn search_choose_depth2(
     cap_ms: f64,
     reject_score_sacrifice: bool,
     rng_state: Bound<'_, PyAny>,
+    candidate_pool: &str,
 ) -> PyResult<(
     Option<(i32, String, usize, usize, String, Vec<(usize, usize, u8, bool)>, Vec<String>)>,
     Py<PyAny>,
@@ -540,6 +545,7 @@ fn search_choose_depth2(
         trials,
         cap_ms,
         reject_score_sacrifice,
+        candidate_pool,
         rng_state.into(),
         trie,
     )?;

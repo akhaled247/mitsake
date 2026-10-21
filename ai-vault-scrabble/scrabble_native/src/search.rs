@@ -10,9 +10,10 @@ use crate::evaluate::{cmp_play_rank, leave_value, remaining_letters};
 use crate::movegen::{generate_plays_all, generate_plays_best, generate_plays_max_score};
 use crate::py_rng::shuffle_strings;
 use crate::rules::{RACK_SIZE, Tile};
-use crate::score::ScoredPlacement;
+use crate::score::{ScoredPlacement, tie_key_gt};
 use crate::trie::Trie;
 use pyo3::prelude::*;
+use std::collections::HashSet;
 
 fn rack_counts_from_tokens(tokens: &[String]) -> [i32; 27] {
     let mut counts = [0i32; 27];
@@ -56,6 +57,67 @@ fn apply_score_sacrifice_guard(
     equity_top.clone()
 }
 
+fn cmp_score_rank(a: &ScoredPlacement, b: &ScoredPlacement) -> std::cmp::Ordering {
+    match b.score.cmp(&a.score) {
+        std::cmp::Ordering::Equal => {}
+        ord => return ord,
+    }
+    if tie_key_gt(a, b) {
+        std::cmp::Ordering::Less
+    } else if tie_key_gt(b, a) {
+        std::cmp::Ordering::Greater
+    } else {
+        std::cmp::Ordering::Equal
+    }
+}
+
+fn placement_identity(play: &ScoredPlacement) -> Vec<(usize, usize, u8, bool)> {
+    let mut placements = play.placements.clone();
+    placements.sort_by(|a, b| a.cmp(b));
+    placements
+}
+
+pub fn rank_search_candidates(
+    board: &[u8; CELLS],
+    rack_counts: &[i32; 27],
+    plays: Vec<ScoredPlacement>,
+    candidates: usize,
+    candidate_pool: &str,
+) -> Vec<ScoredPlacement> {
+    if plays.is_empty() {
+        return plays;
+    }
+    let cap = candidates.min(plays.len());
+    if candidate_pool == "equity" {
+        let mut ranked = plays;
+        ranked.sort_by(|a, b| cmp_play_rank(board, rack_counts, a, b));
+        ranked.truncate(cap);
+        return ranked;
+    }
+    if candidate_pool == "equity_score_union" {
+        let mut by_equity = plays.clone();
+        by_equity.sort_by(|a, b| cmp_play_rank(board, rack_counts, a, b));
+        by_equity.truncate(cap);
+        let mut by_score = plays;
+        by_score.sort_by(cmp_score_rank);
+        by_score.truncate(cap);
+        let mut seen: HashSet<Vec<(usize, usize, u8, bool)>> = HashSet::new();
+        let mut merged: Vec<ScoredPlacement> = Vec::new();
+        for play in by_equity.iter().chain(by_score.iter()) {
+            let id = placement_identity(play);
+            if seen.insert(id) {
+                merged.push(play.clone());
+            }
+        }
+        merged.sort_by(|a, b| cmp_play_rank(board, rack_counts, a, b));
+        return merged;
+    }
+    let mut ranked = plays;
+    ranked.sort_by(|a, b| cmp_play_rank(board, rack_counts, a, b));
+    ranked.truncate(cap);
+    ranked
+}
+
 pub fn search_choose_legacy(
     py: Python<'_>,
     board: &[u8; CELLS],
@@ -67,6 +129,7 @@ pub fn search_choose_legacy(
     candidates: usize,
     trials: usize,
     reject_sacrifice: bool,
+    candidate_pool: &str,
     rng_state: Py<PyAny>,
     trie: &Trie,
 ) -> PyResult<(Option<ScoredPlacement>, Py<PyAny>)> {
@@ -74,9 +137,13 @@ pub fn search_choose_legacy(
     if all.plays.is_empty() {
         return Ok((None, rng_state));
     }
-    let mut ranked = all.plays;
-    ranked.sort_by(|a, b| cmp_play_rank(board, rack_counts, a, b));
-    ranked.truncate(candidates.min(ranked.len()));
+    let ranked = rank_search_candidates(
+        board,
+        rack_counts,
+        all.plays,
+        candidates,
+        candidate_pool,
+    );
     let equity_top = ranked[0].clone();
 
     let mut best = equity_top.clone();
@@ -360,6 +427,7 @@ pub fn search_choose_depth2(
     trials: usize,
     cap_ms: f64,
     reject_sacrifice: bool,
+    candidate_pool: &str,
     rng_state: Py<PyAny>,
     trie: &Trie,
 ) -> PyResult<(Option<ScoredPlacement>, Py<PyAny>)> {
@@ -367,9 +435,13 @@ pub fn search_choose_depth2(
     if all.plays.is_empty() {
         return Ok((None, rng_state));
     }
-    let mut ranked = all.plays;
-    ranked.sort_by(|a, b| cmp_play_rank(board, rack_counts, a, b));
-    ranked.truncate(candidates.min(ranked.len()));
+    let ranked = rank_search_candidates(
+        board,
+        rack_counts,
+        all.plays,
+        candidates,
+        candidate_pool,
+    );
     let equity_top = ranked[0].clone();
 
     let mut afters: Vec<[u8; CELLS]> = Vec::with_capacity(ranked.len());
