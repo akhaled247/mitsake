@@ -1,6 +1,6 @@
 # S4 Macondo ladder state
 
-Updated: 2026-10-20 session 75 (rung 13 **BLOCKED**; confirm tree **D-NWL23-SIM-HALT-CONFIRM**)
+Updated: 2026-10-21 session 77 (rung 13 **BLOCKED**; rust union **EX-178** confirm **+21.9** ambiguous — not ladder clear)
 
 ## NWL23 re-climb (`NWL23-MACONDO-ELITE`)
 
@@ -24,7 +24,7 @@ Updated: 2026-10-20 session 75 (rung 13 **BLOCKED**; confirm tree **D-NWL23-SIM-
 | 4–7 | level1–4 common | **CLEARED** | EX-128–131 |
 | 8–11 | level1–4 prob | **CLEARED** | EX-132–134, EX-137 |
 | 12 | `macondo-level5-prob` | **CLEARED** | EX-151 **+58.7** (CI **+23.0** to **+94.4**); EX-152 confirm **+82.8** (CI **+6.4** to **+159.2**). Panel court: depth-2 @ 1200 ms, k=8, no equity floor |
-| 13 | `macondo-simming` | **BLOCKED** | EX-153 **crushed**; union **EX-162** **−37.1** ambiguous; lead confirm **EX-171** **−20.2**, main **EX-172** **−31.6**, backup **EX-173** **−14.1** — all ambiguous (**D-NWL23-SIM-HALT-CONFIRM**) |
+| 13 | `macondo-simming` | **BLOCKED** | Best 10g confirms: **EX-178 +21.9**, **EX-182 +15.3** (k=12), **EX-180 +6.7** — all **ambiguous**; no **`significant_win`** |
 | 14+ | simming variants / elite | **deferred** | Until rung 13 clear or disposition skip |
 
 ```text

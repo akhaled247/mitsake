@@ -22,6 +22,7 @@ from .macondo_opponents import (
 )
 from .moves import pass_move
 from .rules import IllegalMove
+from .search_diagnostics import search_agent_game_diagnostics
 
 
 def _search_agent(
@@ -105,7 +106,7 @@ def play_search_vs_macondo(
     elapsed = time.perf_counter() - started
     score_search = game.scores[search_seat]
     score_macondo = game.scores[macondo_seat]
-    return {
+    row = {
         "seed": game_seed,
         "score_search": score_search,
         "score_opponent": score_macondo,
@@ -119,6 +120,8 @@ def play_search_vs_macondo(
         "macondo_oracle": spec.oracle,
         "macondo_bot_code": spec.bot_code,
     }
+    row.update(search_agent_game_diagnostics(search))
+    return row
 
 
 class _MacondoAgent:

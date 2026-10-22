@@ -12,6 +12,7 @@ use crate::py_rng::shuffle_strings;
 use crate::rules::{RACK_SIZE, Tile};
 use crate::score::{ScoredPlacement, tie_key_gt};
 use crate::trie::Trie;
+use pyo3::exceptions::PyValueError;
 use pyo3::prelude::*;
 use std::collections::HashSet;
 
@@ -77,30 +78,53 @@ fn placement_identity(play: &ScoredPlacement) -> Vec<(usize, usize, u8, bool)> {
     placements
 }
 
+/// Stable ordering matching Python ``sorted(..., reverse=True)`` on equal keys.
+fn stable_sort_indices<F>(len: usize, mut cmp: F) -> Vec<usize>
+where
+    F: FnMut(usize, usize) -> std::cmp::Ordering,
+{
+    let mut order: Vec<usize> = (0..len).collect();
+    order.sort_by(|&i, &j| {
+        match cmp(i, j) {
+            std::cmp::Ordering::Equal => i.cmp(&j),
+            ord => ord,
+        }
+    });
+    order
+}
+
+fn take_stable_top(
+    plays: &[ScoredPlacement],
+    cap: usize,
+    cmp: impl Fn(&ScoredPlacement, &ScoredPlacement) -> std::cmp::Ordering,
+) -> Vec<ScoredPlacement> {
+    let order = stable_sort_indices(plays.len(), |i, j| cmp(&plays[i], &plays[j]));
+    order
+        .into_iter()
+        .take(cap)
+        .map(|i| plays[i].clone())
+        .collect()
+}
+
+/// Mirrors Python ``_rank_search_candidates`` (stable sort at cap boundaries).
 pub fn rank_search_candidates(
     board: &[u8; CELLS],
     rack_counts: &[i32; 27],
     plays: Vec<ScoredPlacement>,
     candidates: usize,
     candidate_pool: &str,
-) -> Vec<ScoredPlacement> {
+) -> Result<Vec<ScoredPlacement>, String> {
     if plays.is_empty() {
-        return plays;
+        return Ok(plays);
     }
     let cap = candidates.min(plays.len());
     if candidate_pool == "equity" {
-        let mut ranked = plays;
-        ranked.sort_by(|a, b| cmp_play_rank(board, rack_counts, a, b));
-        ranked.truncate(cap);
-        return ranked;
+        let ranked = take_stable_top(&plays, cap, |a, b| cmp_play_rank(board, rack_counts, a, b));
+        return Ok(ranked);
     }
     if candidate_pool == "equity_score_union" {
-        let mut by_equity = plays.clone();
-        by_equity.sort_by(|a, b| cmp_play_rank(board, rack_counts, a, b));
-        by_equity.truncate(cap);
-        let mut by_score = plays;
-        by_score.sort_by(cmp_score_rank);
-        by_score.truncate(cap);
+        let by_equity = take_stable_top(&plays, cap, |a, b| cmp_play_rank(board, rack_counts, a, b));
+        let by_score = take_stable_top(&plays, cap, cmp_score_rank);
         let mut seen: HashSet<Vec<(usize, usize, u8, bool)>> = HashSet::new();
         let mut merged: Vec<ScoredPlacement> = Vec::new();
         for play in by_equity.iter().chain(by_score.iter()) {
@@ -109,13 +133,12 @@ pub fn rank_search_candidates(
                 merged.push(play.clone());
             }
         }
-        merged.sort_by(|a, b| cmp_play_rank(board, rack_counts, a, b));
-        return merged;
+        let merged = take_stable_top(&merged, merged.len(), |a, b| {
+            cmp_play_rank(board, rack_counts, a, b)
+        });
+        return Ok(merged);
     }
-    let mut ranked = plays;
-    ranked.sort_by(|a, b| cmp_play_rank(board, rack_counts, a, b));
-    ranked.truncate(cap);
-    ranked
+    Err(candidate_pool.to_string())
 }
 
 pub fn search_choose_legacy(
@@ -143,7 +166,8 @@ pub fn search_choose_legacy(
         all.plays,
         candidates,
         candidate_pool,
-    );
+    )
+    .map_err(PyValueError::new_err)?;
     let equity_top = ranked[0].clone();
 
     let mut best = equity_top.clone();
@@ -314,13 +338,13 @@ fn legacy_trial_value(
     play: &ScoredPlacement,
     rack_counts: &[i32; 27],
     sampled: &[String],
+    reply_masks: &[u32],
     trie: &Trie,
 ) -> f64 {
     let (leave_letters, leave_blanks) = remaining_letters(rack_counts, &play.placements);
     let leave = leave_value(&leave_letters, &leave_blanks);
     let reply_counts = rack_counts_from_tokens(sampled);
-    let reply_masks = pack_cross_masks(board_after, trie);
-    let reply = generate_plays_max_score(board_after, &reply_counts, &reply_masks, trie);
+    let reply = generate_plays_max_score(board_after, &reply_counts, reply_masks, trie);
     play.score as f64 - reply.max_score as f64 + leave
 }
 
@@ -335,6 +359,7 @@ fn depth2_trial_value(
     started: Instant,
     cap_ms: f64,
     rng: Py<PyAny>,
+    root_reply_masks: &[u32],
     trie: &Trie,
 ) -> PyResult<(f64, bool, Py<PyAny>)> {
     if cap_reached(started, cap_ms) {
@@ -346,8 +371,7 @@ fn depth2_trial_value(
     }
     let (rack1_letters, rack1_blanks) = remaining_letters(rack_counts, &play.placements);
     let mut reply_counts = rack_counts_from_tokens(sampled);
-    let reply_masks = pack_cross_masks(board_after, trie);
-    let reply_search = generate_plays_best(board_after, &reply_counts, &reply_masks, trie);
+    let reply_search = generate_plays_best(board_after, &reply_counts, root_reply_masks, trie);
     if cap_reached(started, cap_ms) {
         return Ok((0.0, false, rng));
     }
@@ -441,13 +465,18 @@ pub fn search_choose_depth2(
         all.plays,
         candidates,
         candidate_pool,
-    );
+    )
+    .map_err(PyValueError::new_err)?;
     let equity_top = ranked[0].clone();
 
     let mut afters: Vec<[u8; CELLS]> = Vec::with_capacity(ranked.len());
     for play in &ranked {
         afters.push(apply_placements(board, &play.placements));
     }
+    let after_masks: Vec<Vec<u32>> = afters
+        .iter()
+        .map(|b| pack_cross_masks(b, trie))
+        .collect();
 
     let started = Instant::now();
     let mut totals = vec![0.0f64; ranked.len()];
@@ -475,6 +504,7 @@ pub fn search_choose_depth2(
                     started,
                     cap_ms,
                     rng,
+                    &after_masks[cand_index],
                     trie,
                 ) {
                     Ok((value, completed, new_rng)) => {
@@ -499,6 +529,7 @@ pub fn search_choose_depth2(
                 play,
                 rack_counts,
                 &sampled,
+                &after_masks[cand_index],
                 trie,
             );
         }

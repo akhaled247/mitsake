@@ -21,6 +21,18 @@ if str(ROOT) not in sys.path:
 
 from scrabble_engine.benchmark import empty_summary, summarize
 from scrabble_engine.benchmark_seeds import panel_game_seeds, validate_panel_seeds
+from scrabble_engine.search_diagnostics import aggregate_search_diagnostics
+
+_SEARCH_DIAG_KEYS = (
+    "search_decisions",
+    "depth2_cap_hits",
+    "depth2_cap_hit_fraction",
+    "depth2_trials_full",
+    "depth2_trials_fallback_depth1",
+    "root_playout_trials",
+    "search_rollout_elapsed_ms",
+    "mean_search_ms_per_decision",
+)
 
 CHAMPION_CANDIDATES = 6
 CHAMPION_TRIALS = 4
@@ -132,23 +144,26 @@ def merge_external_scores(
         else:
             outcomes.append(0.0)
         spreads.append(score_a - score_b)
-        records.append(
-            {
-                "index": index,
-                "seed": game_seed,
-                "pairing_key": game_seed,
-                "agent_a_starts": first_is_a,
-                "scores": [score_a, score_b] if first_is_a else [score_b, score_a],
-                "score_a": score_a,
-                "score_b": score_b,
-                "spread_a": score_a - score_b,
-                "outcome_a": outcomes[-1],
-                "end_reason": row.get("end_reason", "external"),
-                "truncated": bool(row.get("truncated", False)),
-                "wall_seconds": float(row.get("wall_seconds", 0.0)),
-                "external_source": row.get("source", "manual"),
-            }
-        )
+        detail: dict[str, Any] = {
+            "index": index,
+            "seed": game_seed,
+            "pairing_key": game_seed,
+            "agent_a_starts": first_is_a,
+            "scores": [score_a, score_b] if first_is_a else [score_b, score_a],
+            "score_a": score_a,
+            "score_b": score_b,
+            "spread_a": score_a - score_b,
+            "spread_search": score_a - score_b,
+            "outcome_a": outcomes[-1],
+            "end_reason": row.get("end_reason", "external"),
+            "truncated": bool(row.get("truncated", False)),
+            "wall_seconds": float(row.get("wall_seconds", 0.0)),
+            "external_source": row.get("source", "manual"),
+        }
+        for key in _SEARCH_DIAG_KEYS:
+            if key in row:
+                detail[key] = row[key]
+        records.append(detail)
 
     summary = summarize(outcomes, spreads) if outcomes else empty_summary()
     report: dict[str, Any] = dict(summary)
@@ -177,6 +192,9 @@ def merge_external_scores(
             "search_equity_lead_floor": search_equity_lead_floor,
         }
     )
+    diag = aggregate_search_diagnostics(records)
+    if diag:
+        report["search_diagnostics"] = diag
     return report
 
 

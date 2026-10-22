@@ -193,7 +193,7 @@ Register rows in `benchmark-seeds.md` in **M-51**. Optional **EX-174** SC-RUN-on
 
 ## Overview (active phase)
 
-**S-POMDP-THROUGHPUT:** Make simming panels **cheaper and more interpretable** (rust union depth-2, search diagnostics, optional parallelism), then preregister **EX-175** parity SC-RUN on fresh seeds. **Ladder climb (rungs 14–18)** remains **paused** until rung 13 has a new confirm path (**M-85**).
+**S-POMDP-THROUGHPUT:** Rust union depth-2 is **shipped** (session 76); close **observability + OQ-T1** (M-71, M-75, vault reconcile **EX-178** vs planned **EX-175**), then **M-79** checkpoint. **Ladder climb (rungs 14–18)** remains **paused** until rung 13 **`significant_win`** on a preregistered confirm (**M-83** optional) or owner disposition.
 
 *(Deferred)* Climb **rungs 13–17** then **rung 18** elite with artifact-backed panels once rung 13 clears.
 
@@ -239,10 +239,16 @@ Register rows in `benchmark-seeds.md` in **M-51**. Optional **EX-174** SC-RUN-on
 EX-162 ambiguous ──► long-8 / EX-171–174 ──► D-NWL23-SIM-HALT-CONFIRM (rung 13 BLOCKED)
                               │
                               ▼
-              S-POMDP-THROUGHPUT (M-70–M-79): measure → rust union depth-2 → bench → EX-175 parity SC-RUN
+              S-POMDP-THROUGHPUT (M-70–M-79): M-70–M-74 DONE → M-71 diagnostics → M-75 micro-bench
+                    → M-76 vault (EX-178≡EX-175 engineering) → M-77 OQ-T1 closure → M-79 checkpoint
                               │
-                              ▼ (optional M-85+)
-              New prereg EX-### (reply-model / sampling hypothesis) ──► M-60 retry ──► M-20 rung 14+
+              ┌───────────────┴────────────────┐
+              ▼                                ▼
+    M-83 optional EX-180 confirm (owner)     M-85 EX-176 trials=12 **HOLD** (EX-179 failed)
+    on new seeds → M-60 retry if significant_win    until M-80 / new hypothesis
+                              │
+                              ▼
+                         M-20 rung 14+ (still gated on rung 13 CLEARED)
 ```
 
 ---
@@ -251,11 +257,12 @@ EX-162 ambiguous ──► long-8 / EX-171–174 ──► D-NWL23-SIM-HALT-CONF
 
 **Goal:** In the same wall-clock budget, run **more independent games** and/or **higher-fidelity rollouts** against `macondo-simming` so ladder panels discriminate signal from noise (narrower CIs or a policy class closer to nested MC).
 
-**Problem statement (session 75 + code audit):**
+**Problem statement (updated session 76):**
 
 - Confirm tree **EX-171/172/173** all **ambiguous**; variance dominates (`STRENGTH_CROSS_DISCIPLINE_NOTES.md` 2026-10-20).
-- Simming court uses **`equity_score_union`** + depth-2, but `_rust_rollout_eligible()` requires `candidate_pool == "equity"` only → **Python** depth-2 for all union panels despite `SCRABBLE_ENGINE=rust`.
-- Bench JSON does not export **cap-hit / fallback** rates → hard to know if `trials=8` measures depth-2 or depth-1 fallback.
+- ~~Union court forced Python depth-2~~ **Fixed:** rust `equity_score_union` + `search_choose_depth2` (M-73/74); see `EX-POMDP-profile_baseline.md`.
+- Bench JSON still lacks **cap-hit / rollout** aggregates → **M-71** (blocks interpreting seed-block variance).
+- **EX-178** panels show **seed-block sensitivity**: SC-RUN **+57.75** (4g), confirm **+21.9** (10g), main **−18.2** (20g, fresh seeds) — **no `significant_win`**; rung 13 stays **BLOCKED**.
 
 **Out of scope (this phase):** Champion default changes; blind ms/trials ladder spin **without** iso-wall engineering proof; **M-20** until **M-85** + **EX-176** (or successor) outcome.
 
@@ -263,30 +270,42 @@ EX-162 ambiguous ──► long-8 / EX-171–174 ──► D-NWL23-SIM-HALT-CONF
 
 | Decision | Rationale |
 | --- | --- |
-| **Measure before optimize** | Profile path + cap-hit rate on frozen EX-166 kwargs before rust work |
-| **Rust parity for union + depth-2** | Same policy class, faster moves → more games or more trials under 1200 ms cap |
-| **EX-175 = throughput + parity SC-RUN** | One preregistered 4g panel on **new seeds**; compare wall time and spread vs session 75 baselines — not a ladder clear claim |
+| **Measure before optimize** | M-70 done; M-71 closes observability loop |
+| **Rust parity for union + depth-2** | **Done** (M-72–M-74); default simming court path in rust |
+| **EX-178 ≡ EX-175 engineering intent** | SC-RUN/confirm on `20263351+` **already run**; do not re-run as EX-175; vault must alias in **M-76** |
+| **No ladder clear on ambiguous** | EX-178 confirm **+21.9** (CI crosses 0); do not **M-60 CLEARED** without **`significant_win`** |
 | **Diagnostics in bench JSON** | Per-game `depth2_cap_hit_rate` (or equivalent) — observability only |
 | **Parallel games = separate processes** | Macondo subprocess is the bottleneck; optional worker script after single-process path is sound |
 
 ### Vertical slice (session order)
 
 ```text
-M-70 diagnostics doc → M-71 bench JSON stats → M-72–M-74 rust union depth-2 + pytest
-  → M-75 micro-bench artifact → M-76 prereg EX-175 → M-77 EX-175 SC-RUN → M-78 pytest gate → M-79 checkpoint
+M-71 diagnostics → M-75 micro-bench → M-76 vault (EX-178/179 registry)
+  → M-77 OQ-T1 closure (EX-178 wall + spread) → M-78 pytest → M-79 checkpoint
+  → [optional M-83 EX-180 confirm] → [M-85 HOLD until owner / M-80]
 ```
 
-**Indicative seeds:** `20263351+` block for **EX-175** (register in `benchmark-seeds.md` in **M-76**).
+**Seeds in use:** `20263351+` **EX-178**; `20263361+` **EX-179** (trials=12 SC-RUN, **negative**); `20263371+` **EX-178 main 20g**; next strength block **`20263391+`** reserved for **EX-180** (M-83, owner gate).
 
-### EX-175 sketch (preregister in M-76)
+### Session 76 — EX-178 evidence (rust union court)
+
+| Panel | Seeds | Mean spread (95% CI) | W-D-L | Gate |
+| --- | --- | --- | --- | --- |
+| EX-178 SC-RUN | `20263351+` 4g | **+57.75** (−21.9 to +137.4) | 3–1 | ambiguous |
+| EX-178 confirm | `20263351+` 10g | **+21.9** (−54.7 to +98.5) | 5–5 | ambiguous |
+| EX-178 main | `20263371+` 20g | **−18.2** (−70.7 to +34.3) | 5–15 | ambiguous |
+| EX-179 SC-RUN trials=12 | `20263361+` 4g | **−16.5** | 1–3 | do not promote |
+
+Artifacts: `AI_Vault/experiments/bench-external/EX-178_*.json`, `EX-179_scrun_*.json`, results md `EX-178_*_results.md`.
+
+### EX-175 / EX-178 reconciliation
 
 | Field | Value |
 | --- | --- |
-| Hypothesis | Post rust union depth-2, **same court** as EX-166 completes SC-RUN faster with **non-inferior** spread vs EX-171 SC-RUN baseline |
-| Court | Frozen EX-166 (union, d=2, 1200 ms, k=8, trials=8) |
-| Panel | SC-RUN 4g only (`20263351`–`20263354`) |
-| Success (engineering) | **Whole-game** wall improves materially vs **EX-171** SC-RUN baseline (~**209 s/game**); spread mean not **crushed** (≤ −40). See OQ-T1. |
-| Success (strength) | **None** — not a rung clear; gates **EX-176** if engineering pass |
+| Planned **EX-175** | Engineering SC-RUN on `20263351+`, same court as EX-166 |
+| **Actual** | **EX-178** executed that panel + confirm + main; treat as **EX-175 engineering successor** in **M-76** (`EXPERIMENT_REGISTRY`, `DECISION_LOG` note) |
+| Success (engineering) | SC-RUN not crushed; median wall/game **well below** ~209 s on several games — formalize in **M-77** vs OQ-T1 |
+| Success (strength) | **None** for ladder; optional **M-83** only |
 
 ### EX-176 sketch (default at **M-85** — owner deferred OQ-T3 to agent)
 
@@ -300,13 +319,23 @@ M-70 diagnostics doc → M-71 bench JSON stats → M-72–M-74 rust union depth-
 
 **Rationale (OQ-T3):** Session 75 variance dominated; `pair_trial_samples` would help statistically but **disables rust today**. Converting proven speedup into **more trials without longer games** is the first testable POMDP lever on the **same** depth-2 union policy class.
 
+### EX-180 sketch (optional **M-83** — strength, owner gate)
+
+| Field | Value |
+| --- | --- |
+| Hypothesis | Rust union court is competitive; **fresh seeds** may yield **`significant_win`** where EX-178 confirm was ambiguous |
+| Court | Frozen **EX-178** (same as EX-166 + rust path) |
+| Seeds | SC-RUN `20263391`–`20263394`; confirm `20263391`–`20263400` if SC-RUN mean **> −40** |
+| Ladder | **M-84** only on **`significant_win`**; else remain **BLOCKED** |
+
 ### Phase 2 backlog (after M-79)
 
 | Item | Notes |
 | --- | --- |
+| **M-83 / EX-180** | Optional confirm retry (see sketch); after M-79 |
 | **M-80** | Rust `pair_trial_samples` + optional `ex043` parallel workers |
-| **EX-177** | Paired trial racks on union d=2 (variance reduction) — if EX-176 SC-RUN inconclusive |
-| **M-85** | Prereg **EX-176** + SC-RUN; then optional 10g confirm only if SC-RUN promising and prereg allows |
+| **EX-177** | Paired trial racks on union d=2 — preferred over **EX-176** while trials=12 failed |
+| **M-85 / EX-176** | **HOLD** until owner reopens (EX-179 negative) |
 
 ### Risks (throughput phase)
 
@@ -323,7 +352,7 @@ M-70 diagnostics doc → M-71 bench JSON stats → M-72–M-74 rust union depth-
 | --- | --- | --- |
 | OQ-T1 | Target speedup for rust union? | **Dual gate:** (1) micro-bench **≥1.3×** median ms/decision on fixed fixture **and** (2) **whole-game** median wall/game on SC-RUN **≥20%** below **EX-171** SC-RUN (~**209 s/game** → target **≤167 s/game**) before calling EX-175 engineering pass. Owner: improvement must matter for **full games**, not micro alone. |
 | OQ-T2 | Parallel panel workers? | **Defer** to M-80 unless EX-175 still &lt;6 games/hr after (1)+(2) |
-| OQ-T3 | First POMDP hypothesis after throughput? | **EX-176** iso-wall **`trials=12`** on EX-175 court (see sketch). **EX-177** paired trials in rust if needed. |
+| OQ-T3 | First POMDP hypothesis after throughput? | **EX-176 trials=12 ON HOLD** — **EX-179** SC-RUN **−16.5** (inferior to trials=8). Revisit only after **M-80** (paired trials in rust) or owner prereg. **EX-177** backlog unchanged. |
 
 ---
 
@@ -413,7 +442,7 @@ cd ai-vault-scrabble
 ```
 
 ```text
-LOOP|initiative=NWL23-MACONDO-ELITE|phase=S-POMDP-THROUGHPUT|status=ACTIVE|open_tasks=see_todo|blocked=rung13|next=M-70
+LOOP|initiative=NWL23-MACONDO-ELITE|phase=S-POMDP-THROUGHPUT|status=ACTIVE|open_tasks=see_todo|blocked=rung13|next=M-71
 ```
 
 ---

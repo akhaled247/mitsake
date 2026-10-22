@@ -4,6 +4,7 @@ Supersede a decision by adding a new id that points at the old one. Do not rewri
 
 | ID | Decision | Rejected | Revisit |
 | --- | --- | --- | --- |
+| D-NWL23-EX175-ALIAS | Planned **EX-175** engineering SC-RUN on `20263351+` executed as **EX-178** (rust union depth-2). No duplicate EX-175 JSON; registry cites EX-178. | Re-running EX-175 as separate id | M-76 vault reconcile (session 77) |
 | D-001 | Python 3.13 standard library for the engine. Details in `STACK_DECISION.md` | Rust, C++, Go, and a mixed stack, for this milestone | Profile shows we cannot reach ~50 replies/s after a Python pass, and a compiler is available |
 | D-002 | Development lexicon is ENABLE. CSW24 is not vendored | Downloading or scraping Collins | A local path the user is allowed to use. Results must name the file |
 | D-003 | First generator is an anchor-limited trie, checked against an independent enumerator | GADDAG or a minimized DAWG before the tests existed | Simulations need more than ~10 replies/s and a profile says the walk is the cost |

@@ -64,6 +64,21 @@ python scripts/run_bench_external.py merge \
 
 `score_search` is always **our** `SearchAgent` total; `score_opponent` is the pinned engine. One row per `game_seed` in the manifest.
 
+### Search diagnostics (M-71 / EX-043 panels)
+
+When games are produced by `play_search_vs_macondo`, each `games_detail` row may include:
+
+| Field | Meaning |
+| --- | --- |
+| `search_decisions` | SearchAgent `choose` calls this game |
+| `depth2_cap_hits` | Decisions where depth-2 ms cap bound further trials |
+| `depth2_cap_hit_fraction` | `depth2_cap_hits / search_decisions` |
+| `depth2_trials_full` / `depth2_trials_fallback_depth1` | Cumulative depth-2 trial accounting |
+| `search_rollout_elapsed_ms` | Sum of per-decision rollout wall ms |
+| `mean_search_ms_per_decision` | `search_rollout_elapsed_ms / search_decisions` |
+
+Merged / EX-043 JSON may add top-level `search_diagnostics` (panel roll-up of the same fields).
+
 ## Macondo (reference pin)
 
 | Item | Value |

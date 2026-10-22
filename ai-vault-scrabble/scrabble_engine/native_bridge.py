@@ -140,6 +140,25 @@ def scored_tuple_to_move(raw) -> Move:
     )
 
 
+def native_rank_search_candidates(
+    view: PublicView,
+    *,
+    candidates: int,
+    candidate_pool: str,
+) -> list[Move]:
+    import scrabble_native
+
+    _ensure_trie(view.lexicon)
+    packed = scrabble_native.rank_search_candidates_py(
+        pack_board_cells(view.board),
+        _rack_counts(view.rack),
+        pack_cross_masks(view.board, view.lexicon),
+        candidates,
+        candidate_pool,
+    )
+    return [scored_tuple_to_move(item) for item in packed]
+
+
 def native_list_plays(board, rack: tuple[Tile, ...] | list[Tile], lexicon: Lexicon) -> list[Move]:
     import scrabble_native
 

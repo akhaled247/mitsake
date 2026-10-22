@@ -245,7 +245,16 @@ class SearchAgent:
         self.cumulative_depth2_trials_full = 0
         self.cumulative_depth2_trials_fallback_depth1 = 0
         self.cumulative_depth2_cap_hits = 0
+        self.cumulative_rollout_elapsed_ms = 0.0
         self.last_stats: SearchStats | None = None
+
+    def _accumulate_decision_stats(self, stats: SearchStats) -> None:
+        self.root_playout_trials += stats.root_playout_trials
+        self.cumulative_depth2_trials_full += stats.depth2_trials_full
+        self.cumulative_depth2_trials_fallback_depth1 += stats.depth2_trials_fallback_depth1
+        if stats.depth2_cap_hit:
+            self.cumulative_depth2_cap_hits += 1
+        self.cumulative_rollout_elapsed_ms += stats.rollout_elapsed_ms
 
     def _rust_rollout_eligible(self) -> bool:
         return (
@@ -285,6 +294,7 @@ class SearchAgent:
                 stats.root_gen_seconds = time.perf_counter() - root_started
                 stats.wall_seconds = time.perf_counter() - started
                 stats.rollout_elapsed_ms = stats.wall_seconds * 1000.0
+                self._accumulate_decision_stats(stats)
                 self.last_stats = stats
                 if result.move is not None:
                     self.last_rollout_lead = None
@@ -302,6 +312,7 @@ class SearchAgent:
                 move = native_search_choose(view, self, stats=stats)
             stats.wall_seconds = time.perf_counter() - started
             stats.rollout_elapsed_ms = stats.wall_seconds * 1000.0
+            self._accumulate_decision_stats(stats)
             self.last_stats = stats
             self.decision_index += 1
             if move is not None:
@@ -315,6 +326,7 @@ class SearchAgent:
         if not plays:
             stats.wall_seconds = time.perf_counter() - started
             stats.rollout_elapsed_ms = stats.wall_seconds * 1000.0
+            self._accumulate_decision_stats(stats)
             self.last_stats = stats
             self.decision_index += 1
             return _fallback_exchange(view)
@@ -444,11 +456,7 @@ class SearchAgent:
         stats.board_gen_context_hits = move_gen_context.context_hits
         stats.wall_seconds = time.perf_counter() - started
         stats.rollout_elapsed_ms = stats.wall_seconds * 1000.0
-        self.root_playout_trials += stats.root_playout_trials
-        self.cumulative_depth2_trials_full += stats.depth2_trials_full
-        self.cumulative_depth2_trials_fallback_depth1 += stats.depth2_trials_fallback_depth1
-        if stats.depth2_cap_hit:
-            self.cumulative_depth2_cap_hits += 1
+        self._accumulate_decision_stats(stats)
         self.last_stats = stats
         self.decision_index += 1
         return best

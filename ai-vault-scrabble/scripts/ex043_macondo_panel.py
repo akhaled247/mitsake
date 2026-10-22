@@ -25,6 +25,7 @@ from scrabble_engine.macondo_opponents import (
     require_cgp_bot_helper,
     resolve_lua_script,
 )
+from scrabble_engine.search_diagnostics import aggregate_search_diagnostics
 from scripts.run_bench_external import build_seed_manifest, merge_external_scores
 
 DEFAULT_MACONDO = Path(__file__).resolve().parents[2] / ".tools" / "macondo-v0.13.8"
@@ -201,6 +202,9 @@ def main(argv: list[str] | None = None) -> int:
     report["macondo_bot_code"] = opp.bot_code
     report["macondo_oracle"] = opp.oracle
     report["protocol"] = "macondo ToCGP(formatForBot); docs/plan/bench-external-protocol.md"
+    diag = aggregate_search_diagnostics(games)
+    if diag:
+        report["search_diagnostics"] = diag
     args.json_out.parent.mkdir(parents=True, exist_ok=True)
     args.json_out.write_text(json.dumps(report, indent=2), encoding="utf-8")
     summary = {k: v for k, v in report.items() if k != "games_detail"}

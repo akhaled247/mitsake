@@ -141,8 +141,8 @@ def main() -> None:
         },
         "code_audit": {
             "rust_rollout_eligible_with_union": probe._rust_rollout_eligible(),
-            "blocking_predicate": "candidate_pool == 'equity' required in SearchAgent._rust_rollout_eligible()",
-            "effective_depth2_path": "python _evaluate_depth2",
+            "blocking_predicate": "candidate_pool in ('equity', 'equity_score_union') for _rust_rollout_eligible()",
+            "effective_depth2_path": "rust search_choose_depth2 when eligible else python _evaluate_depth2",
         },
         "fixtures_one_shot": {
             "positions": len(fixture_rows),

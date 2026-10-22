@@ -369,6 +369,31 @@ fn play_equity(
 }
 
 #[pyfunction]
+fn rank_search_candidates_py(
+    board: &[u8],
+    rack_counts: Vec<i32>,
+    cross_masks: Vec<u32>,
+    candidates: usize,
+    candidate_pool: &str,
+) -> PyResult<Vec<(i32, String, usize, usize, String, Vec<(usize, usize, u8, bool)>, Vec<String>)>> {
+    parse_cross_masks(&cross_masks)?;
+    let board_arr = parse_board(board)?;
+    let rack = parse_rack(&rack_counts)?;
+    let plays = with_trie(|trie| {
+        generate_plays_all(&board_arr, &rack, &cross_masks, trie).plays
+    })?;
+    let ranked = search::rank_search_candidates(
+        &board_arr,
+        &rack,
+        plays,
+        candidates,
+        candidate_pool,
+    )
+    .map_err(PyValueError::new_err)?;
+    Ok(ranked.iter().map(scored_to_tuple).collect())
+}
+
+#[pyfunction]
 fn list_plays(
     board: &[u8],
     rack_counts: Vec<i32>,
@@ -565,6 +590,7 @@ fn scrabble_native(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(score_placements, m)?)?;
     m.add_function(wrap_pyfunction!(game_apply, m)?)?;
     m.add_function(wrap_pyfunction!(play_equity, m)?)?;
+    m.add_function(wrap_pyfunction!(rank_search_candidates_py, m)?)?;
     m.add_function(wrap_pyfunction!(list_plays, m)?)?;
     m.add_function(wrap_pyfunction!(heuristic_choose, m)?)?;
     m.add_function(wrap_pyfunction!(search_choose, m)?)?;

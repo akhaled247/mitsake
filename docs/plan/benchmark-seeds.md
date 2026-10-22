@@ -255,6 +255,9 @@ Add new blocks below as panels are registered (e.g. `20261641` for the next 40-g
 | EX-178 | rust union depth-2 SC-RUN vs simming | `20263351` | SC-RUN `20263351`–`20263354` |
 | EX-179 | union + trials=12 SC-RUN vs simming | `20263361` | SC-RUN `20263361`–`20263364` |
 | EX-178 | rust union confirm + main | `20263351` / `20263371` | confirm 10 (`20263351`–`20263360`); main 20 (`20263371`–`20263390`) if ambiguous |
+| EX-180 | rust union confirm retry (EX-178 court) | `20263391` | SC-RUN `20263391`–`20263394`; confirm 10 (`20263391`–`20263400`) if SC-RUN mean **> −40** |
+| EX-181 | rust union + ms cap **1800** (iso-wall POMDP) | `20263401` | SC-RUN `20263401`–`20263404`; confirm 10 if SC-RUN mean **> −40** |
+| EX-182 | rust union + candidates **12** | `20263411` | SC-RUN `20263411`–`20263414`; confirm 10 if SC-RUN mean **> −40** |
 | Rule | New block per probe / improvement re-test; do not reuse `20261901`–`20261940` for adoption claims |
 | Opponent | `--macondo-opponent` from `LADDER_ORDER` in `benchmark-opponents.md` |
 | Spec | `docs/spec/strength-phase-s4-macondo-ladder.md` |

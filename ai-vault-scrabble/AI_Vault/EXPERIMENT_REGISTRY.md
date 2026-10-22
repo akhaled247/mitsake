@@ -2,6 +2,11 @@
 
 | ID | Hypothesis | Sample | Result | Record |
 | --- | --- | --- | --- | --- |
+| EX-182 | rust union + candidates=12 vs simming | Confirm 10 @ `20263411+` | **ambiguous** **+15.3** (95% CI **−58.7** to **+89.3**) | `EX-182_confirm_results.md` |
+| EX-181 | rust union + ms 1800 vs simming | SC-RUN `20263401+` | **ambiguous** **−5.25** | `EX-181_scrun_results.md` |
+| EX-180 | rust union confirm retry vs simming | Confirm 10 @ `20263391+` | **ambiguous** **+6.7** (95% CI **−47.9** to **+61.3**) | `EX-180_confirm_results.md` |
+| EX-179 | union + trials=12 SC-RUN vs simming | SC-RUN `20263361+` | **ambiguous** **−16.5** (do not promote) | `EX-179_union_trials12_scrun_results.md` |
+| EX-178 | rust union depth-2 vs simming | SC-RUN/confirm/main `20263351+` / `20263371+` | confirm **+21.9** ambiguous; main **−18.2** ambiguous | `EX-178_rust_union_*_results.md` |
 | EX-174 | union + trials=6 probe (M-56) | SC-RUN `20263341+` | **crushed** **−54.8** (probe only) | `EX-174_nwl23_simming_union_trials6_probe_results.md` |
 | EX-173 | backup confirm EX-165 ms 1800 vs simming | Confirm 10 @ `20263331+` | **ambiguous** **−14.1** (95% CI **−92.2** to **+64.0**) | `EX-173_nwl23_simming_union_ms1800_confirm_results.md` |
 | EX-172 | EX-171 main 20g (ambiguous branch) | Main 20 @ `20263311+` | **ambiguous** **−31.6** (95% CI **−87.7** to **+24.6**) | `EX-172_nwl23_simming_union_trials8_main_results.md` |

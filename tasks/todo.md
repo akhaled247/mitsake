@@ -6,10 +6,10 @@
 **Agent skill:** `.cursor/skills/scrabble-gated-dev/SKILL.md`
 
 ```text
-LOOP|initiative=NWL23-MACONDO-ELITE|phase=S-POMDP-THROUGHPUT|status=ACTIVE|blocked=rung13|next=M-71|prior=M-70
+LOOP|initiative=NWL23-MACONDO-ELITE|phase=S-POMDP-THROUGHPUT|status=ACTIVE|blocked=rung13|next=M-71|prior=plan-session76
 ```
 
-**Tone:** Rung 13 confirm tree **halted** — invest in **throughput + observability** (rust union depth-2, panel diagnostics) so the next simming `EX-###` buys more information per hour. **M-20** gated on **M-85**, not raw ms/trials knobs.
+**Tone:** Rust union depth-2 **landed** (EX-178). Finish **M-71–M-79** (diagnostics, micro-bench, vault reconcile, OQ-T1). Rung 13 still **BLOCKED** — EX-178 confirm **+21.9** ambiguous; **no** `significant_win`. Optional **M-83** confirm on `20263391+` only after **M-79** + owner OK. **M-85 / trials=12** on **HOLD** (EX-179 failed). **M-20** gated on rung 13 clear, not M-85 alone.
 
 **Rules:** One knob per strength `EX-###`; preregister before JSON; simming: `.venv` + `MACONDO_CGP_BOT_TIMEOUT_SIM` **1200**; report **mean spread (95% CI)** on any panel.
 
@@ -407,8 +407,8 @@ LOOP|initiative=NWL23-MACONDO-ELITE|phase=S-POMDP-THROUGHPUT|status=ACTIVE|block
 **Description:** Extend `ex043_macondo_panel.py` / match wrapper to aggregate per-game search stats (e.g. fraction of turns with `depth2_cap_hit`, mean rollout ms) into `games_detail` or top-level summary.
 
 **Acceptance criteria:**
-- [ ] New fields documented in `bench-external-protocol.md` or results template
-- [ ] One smoke panel JSON shows non-null diagnostics
+- [x] New fields documented in `bench-external-protocol.md` or results template
+- [x] One smoke panel JSON shows non-null diagnostics
 
 **Verification:** `python -m pytest tests/ -k ex043 -q` or focused test if added
 
@@ -467,8 +467,8 @@ LOOP|initiative=NWL23-MACONDO-ELITE|phase=S-POMDP-THROUGHPUT|status=ACTIVE|block
 **Description:** Script `scripts/bench_search_wall.py` (or extend existing probe): N decisions, EX-166 kwargs, reports median ms/decision Python vs rust union path.
 
 **Acceptance criteria:**
-- [ ] Results md under `AI_Vault/experiments/` with before/after or python-only baseline if M-74 incomplete
-- [ ] Micro-bench **≥1.3×** ms/decision **and** projected whole-game gain (see plan OQ-T1) or documents why not
+- [x] Results md under `AI_Vault/experiments/` with before/after or python-only baseline if M-74 incomplete
+- [x] Micro-bench **≥1.3×** ms/decision **and** projected whole-game gain (see plan OQ-T1) or documents why not
 
 **Verification:** Command block in results md
 
@@ -477,36 +477,44 @@ LOOP|initiative=NWL23-MACONDO-ELITE|phase=S-POMDP-THROUGHPUT|status=ACTIVE|block
 
 ---
 
-### Task M-76: Preregister EX-175 parity SC-RUN
+### Task M-76: Vault reconcile EX-178 vs EX-175
 
-**Description:** Prereg md + `benchmark-seeds.md` row `20263351+`; engineering success criteria (wall + not crushed).
+**Description:** **EX-178** already ran the planned **EX-175** engineering SC-RUN on `20263351+`. Alias in vault; register **EX-179** (negative trials=12 probe); footnote **S4_ladder_state** (best post-rust panel EX-178 confirm **+21.9**, not a clear).
 
 **Acceptance criteria:**
-- [ ] `EX-175_*_preregistration.md` exists before JSON
-- [ ] `EXPERIMENT_REGISTRY.md` stub
+- [x] `EXPERIMENT_REGISTRY.md` rows for **EX-178**, **EX-179** (not PENDING where JSON exists)
+- [x] `DECISION_LOG` or note: EX-175 superseded by EX-178 on same seed block; **no** duplicate EX-175 JSON
+- [x] `benchmark-seeds.md` rows consistent with plan § EX-178 reconciliation
+- [x] `S4_ladder_state.md` footnote: rung 13 still **BLOCKED**; cite EX-178 vs session 75 bests
 
-**Dependencies:** M-75 (speedup documented)  
-**Scope:** XS
+**Verification:** Table in `tasks/plan.md` § *Session 76* matches artifacts
+
+**Dependencies:** None (artifacts exist)  
+**Files likely touched:** `AI_Vault/EXPERIMENT_REGISTRY.md`, `S4_ladder_state.md`, `DECISION_LOG.md`  
+**Scope:** S
 
 ---
 
-### Task M-77: Run EX-175 SC-RUN (4 games)
+### Task M-77: Close OQ-T1 (engineering) from EX-178
+
+**Description:** Write `EX-178_*_throughput_closure.md` (or extend results md): median wall/game SC-RUN vs **EX-171** (~209 s/game); micro-bench cross-ref from **M-75**; **PASS/FAIL** OQ-T1 dual gate; **mean spread (95% CI)** on SC-RUN only (strength label, not ladder).
 
 **Acceptance criteria:**
-- [ ] `bench-external/EX-175_scrun_*` JSON + results md with **mean spread (95% CI)** and **median wall/game** vs EX-171 SC-RUN (~209 s/game; plan target ≤167 s if micro gate met)
-- [ ] Diagnostics fields from M-71 present in JSON
+- [x] OQ-T1 table with cited JSON paths (`EX-178_scrun_*`, `EX-171_scrun_*`)
+- [x] Explicit: ladder still **BLOCKED** regardless of positive SC-RUN mean
+- [x] If M-71 done: note whether future panels must include diagnostics fields
 
-**Verification:** `.venv` + `MACONDO_CGP_BOT_TIMEOUT_SIM=1200`
+**Verification:** Owner-readable md under `AI_Vault/experiments/`
 
-**Dependencies:** M-76, M-71  
-**Scope:** S (~15–25 min wall)
+**Dependencies:** M-75, M-76  
+**Scope:** XS
 
 ---
 
 ### Task M-78: Pytest gate
 
 **Acceptance criteria:**
-- [ ] `cd ai-vault-scrabble` → `python -m pytest --tb=line --override-ini addopts= -q` exit 0
+- [x] `cd ai-vault-scrabble` → `python -m pytest --tb=line --override-ini addopts= -q` exit 0
 
 **Dependencies:** M-74–M-77 (any code touched)  
 **Scope:** XS
@@ -516,32 +524,61 @@ LOOP|initiative=NWL23-MACONDO-ELITE|phase=S-POMDP-THROUGHPUT|status=ACTIVE|block
 ### Task M-79: Throughput phase checkpoint
 
 **Acceptance criteria:**
-- [ ] `session_checkpoints/*-pomdp-throughput-*.md` with speedup table + EX-175 spread
-- [ ] `AGENT_CURRENT.md` → **M-85** (**EX-176** prereg) if OQ-T1 pass; else document fail + backlog
-- [ ] `CONSTRAINTS.md` not weakened
+- [x] `session_checkpoints/*-pomdp-throughput-*.md` with speedup table + **EX-178** SC-RUN spread + OQ-T1 label
+- [x] `AGENT_CURRENT.md` → **M-83** (optional strength) or **M-80** backlog; **not** auto **M-85** while EX-179 negative
+- [x] `CONSTRAINTS.md` not weakened
 
 **Dependencies:** M-77, M-78  
 **Scope:** XS
 
 ### Checkpoint: After M-70–M-79
 
-- [ ] Rust union depth-2 is default path for simming court kwargs
-- [ ] EX-175 SC-RUN complete; ladder still **BLOCKED** until **M-85**
+- [x] Rust union depth-2 is default path for simming court kwargs (M-74)
+- [x] M-71–M-79 complete; ladder still **BLOCKED** until **`significant_win`** (M-83 or successor)
 
 ---
 
-## Phase S-Rung13-resume — gated (do not start until M-79)
+## Phase S-STRENGTH-OPTIONAL — rung 13 retry (owner gate; after M-79)
 
-### Task M-85: Preregister + SC-RUN **EX-176** (iso-wall trials=12)
+**Plan:** [`tasks/plan.md`](plan.md) § *Session 76* + § *EX-175 / EX-178 reconciliation*. **Do not** start without owner approval or explicit unattended brief.
 
-**Description:** Default hypothesis per plan OQ-T3: **`search_trials=12`**, else frozen **EX-175** court; SC-RUN on `20263361+`; goal is more rack samples **without** exceeding EX-175 median wall/game.
+### Task M-83: Preregister + SC-RUN **EX-180** (confirm retry)
+
+**Description:** One **fresh** 10g confirm vs `macondo-simming`, frozen **EX-178** court (rust union, trials=8), seeds **`20263391+`**; SC-RUN 4g first; STOP if crushed.
 
 **Acceptance criteria:**
-- [ ] `EX-176_*_preregistration.md` + `benchmark-seeds.md` row before JSON
-- [ ] SC-RUN JSON + results md: **mean spread (95% CI)**, wall/game vs EX-175, M-71 diagnostics
-- [ ] **M-20** still blocked until optional **10g confirm** prereg + **M-60**-style **significant_win**
+- [ ] `EX-180_*_preregistration.md` + `benchmark-seeds.md` row before JSON
+- [ ] SC-RUN JSON + results md with **mean spread (95% CI)**
+- [ ] If SC-RUN mean **> −40**: 10g confirm JSON + gate label
+- [ ] If **`significant_win`**: trigger **M-84** disposition (not automatic in unattended mode)
 
-**Dependencies:** M-79 (EX-175 engineering pass per OQ-T1)  
+**Dependencies:** M-79  
+**Scope:** M
+
+---
+
+### Task M-84: Rung 13 disposition (only if M-83 **significant_win**)
+
+**Acceptance criteria:**
+- [ ] `S4_ladder_state.md` rung 13 **CLEARED** + court row in `NWL23_BOT_POLICY_ALIGNMENT.md`
+- [ ] Session checkpoint + unblocks **M-18** / **M-20** path per plan
+
+**Dependencies:** M-83 **significant_win** only  
+**Scope:** XS
+
+---
+
+## Phase S-Rung13-resume — gated (do not start until M-79; EX-176 on HOLD)
+
+### Task M-85: Preregister + SC-RUN **EX-176** (iso-wall trials=12) — **HOLD**
+
+**Description:** Plan OQ-T3 default; **EX-179** SC-RUN **−16.5** → do **not** run until owner reopens or **M-80** enables paired trials + new prereg.
+
+**Acceptance criteria:**
+- [ ] Owner or `DECISION_LOG` entry reopening trials=12 hypothesis **or** task explicitly cancelled with rationale
+- [ ] If reopened: `EX-176_*_preregistration.md` + SC-RUN on **new** seeds (not `20263361+` reuse for adoption)
+
+**Dependencies:** M-79; **blocked** on EX-179 negative unless owner overrides  
 **Scope:** S
 
 ---

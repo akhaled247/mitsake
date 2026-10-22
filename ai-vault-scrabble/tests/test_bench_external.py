@@ -6,6 +6,7 @@ import sys
 from pathlib import Path
 
 from scripts.run_bench_external import build_seed_manifest, merge_external_scores
+from scrabble_engine.search_diagnostics import aggregate_search_diagnostics
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -150,6 +151,40 @@ def test_macondo_match_search_reply_rollout_override():
     )
     assert agent.reply_eval == "max_equity"
     assert agent.rollout_utility == "equity_minus_reply_score"
+
+
+def test_merge_external_search_diagnostics_roundtrip():
+    manifest = build_seed_manifest(
+        experiment_id="EX-POMDP",
+        base_seed=20261681,
+        games=2,
+        opponent="macondo",
+        opponent_version="v0.13.8",
+        lexicon_label="nwl23",
+    )
+    games = [
+        {
+            "seed": 20261681,
+            "score_search": 400,
+            "score_opponent": 350,
+            "search_decisions": 10,
+            "depth2_cap_hits": 2,
+            "search_rollout_elapsed_ms": 1000.0,
+        },
+        {
+            "seed": 20261682,
+            "score_search": 300,
+            "score_opponent": 320,
+            "search_decisions": 8,
+            "depth2_cap_hits": 0,
+            "search_rollout_elapsed_ms": 800.0,
+        },
+    ]
+    report = merge_external_scores(manifest, games, git_revision=None, wall_seconds=1.0)
+    assert report["games_detail"][0]["search_decisions"] == 10
+    assert report["search_diagnostics"]["search_decisions_total"] == 18
+    assert report["search_diagnostics"]["depth2_cap_hits_total"] == 2
+    assert aggregate_search_diagnostics(games)["mean_search_ms_per_decision"] == 100.0
 
 
 def test_merge_external_records_reply_rollout_kwargs():
