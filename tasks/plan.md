@@ -1,9 +1,9 @@
 # Implementation plan: NWL23 ladder — simming rungs + elite exit
 
 **Initiative id:** `NWL23-MACONDO-ELITE`  
-**Active phase:** **`S-POMDP-THROUGHPUT`** (engineering — more POMDP information per wall hour)  
-**Prior phase:** **`S-RUNG13-LEAD-CONFIRM`** **HALTED** (`D-NWL23-SIM-HALT-CONFIRM`, session 75)  
-**Status:** rung 12 **CLEARED**; rung 13 **BLOCKED**; ladder **M-20+** still gated until **M-85** re-opens rung 13 with a preregistered strength `EX-###` after throughput slice lands  
+**Active phase:** **`S-RUNG13-EXPLOIT-EXPLORE`** (strength + policy class vs nested MC; exploit EX-182 then explore reply/belief)  
+**Prior phase:** **`S-POMDP-THROUGHPUT`** **complete** (M-71–M-79; rust union shipped); **`S-RUNG13-LEAD-CONFIRM`** **HALTED** (`D-NWL23-SIM-HALT-CONFIRM`)  
+**Status:** rung 12 **CLEARED**; rung 13 **BLOCKED**; best 10g confirms **EX-178 +21.9**, **EX-182 +15.3**; **M-20+** gated on **`significant_win`**  
 **Quality contract:** [`CONSTRAINTS.md`](../CONSTRAINTS.md)  
 **Task list:** [`tasks/todo.md`](todo.md)  
 **Specs:** [`docs/spec/strength-phase-s4-macondo-ladder.md`](../docs/spec/strength-phase-s4-macondo-ladder.md), [`docs/plan/benchmark-opponents.md`](../docs/plan/benchmark-opponents.md), [`docs/plan/benchmark-seeds.md`](../docs/plan/benchmark-seeds.md)
@@ -356,6 +356,78 @@ Artifacts: `AI_Vault/experiments/bench-external/EX-178_*.json`, `EX-179_scrun_*.
 
 ---
 
+## Phase S-RUNG13-EXPLOIT-EXPLORE (active)
+
+**Goal:** Close rung 13 with **`significant_win`** on a preregistered court, or produce a **single** next policy-class hypothesis with evidence — without ms/trials fishing (`D-NWL23-SIM-HALT-CONFIRM`).
+
+**Lead court (exploit):** **EX-182** — rust union depth-2, k=**12**, trials=8, ms=1200, `equity_score_union` (10g confirm **+15.3**, 95% CI **−58.7** to **+89.3**). **EX-178** remains backup confirm (**+21.9**).
+
+**Discipline map (ideas → theory):**
+
+| # | Idea | Lens | Task |
+| --- | --- | --- | --- |
+| 1 | EX-182 **main 20g** | Statistics / optional stopping | **M-90** |
+| 2 | Rust **depth-2 telemetry** (cap-hit truth) | Anytime algorithms (CS) | **M-91** |
+| 3 | **`pair_trial_samples` in rust** (M-80) | CRN / variance reduction (probability) | **M-92** |
+| 4 | **Reply model + depth-2** court package | Level-k / POMDP bias | **M-93** |
+| 5 | **Simming loss audit** (EX-147 pattern) | Inverse optimal control | **M-94** |
+| 6 | **Selective depth-2 gating** | Cognitive effort allocation | **M-95** |
+| 7 | **k=12 + ms 1500** iso-wall | Resource-constrained MDP | **M-96** |
+| 8 | **`macondo-simming-infer` SC-RUN** | Belief-state POMDP | **M-97** (after rung 13 or owner) |
+| 9 | **Endgame / negamax parity** note | Hierarchical control | **M-98** |
+| 10 | **Offline reply calibration** | Fictitious play / opponent modeling | **M-99** (multi-session) |
+
+### Composer 2.5 agent sessions (one prompt ≈ one chunk)
+
+Load **only** this section + the listed tasks in `tasks/todo.md` + `scrabble-gated-dev` bootstrap. Do **not** load full vault history or completed M-1–M-79 bodies.
+
+| Session | Tasks | Scope | Typical load | Wall / compute |
+| --- | --- | --- | --- | --- |
+| **A — Exploit** | **M-90** | Prereg **EX-184** main 20g; panel; results; **M-84** if `significant_win` | XS vault + unattended panel | **~60–120 min** panel |
+| **B — Measure** | **M-91** | Native→Python `depth2_cap_hit` + trial counters; pytest | S–M code | **~30–60 min** dev |
+| **C — Variance** | **M-92** | Rust depth-2 + `pair_trial_samples`; parity tests; no strength panel | M code | **1–2 prompts** if rust-heavy |
+| **D — Reply explore** | **M-93** | Spike: d=2 + `level5_mix` eligibility; prereg **EX-185**; SC-RUN only | M code + S panel | **1 prompt** + **~20–40 min** SC-RUN |
+| **E — Diagnose** | **M-94** | Harvest simming losses; parity/equity table; results md | S research | **1 prompt**, no panel |
+| **F — Gating** | **M-95** | Prereg + minimal selective d=2 gate (one heuristic); micro-bench | M code | **1 prompt** |
+| **G — Iso-wall** | **M-96** | Prereg **EX-186** ms=1500, frozen EX-182 else; SC-RUN → 10g if PASS | S prereg + panel | **1–2 prompts** |
+| **H — Infer probe** | **M-97** | Prereg + SC-RUN vs `macondo-simming-infer` (diagnostic, not ladder clear) | S panel | **1 prompt**; defer if A clears rung |
+| **I — Endgame** | **M-98** | Document NWL23 simming EG path vs `solve_exact`; smoke counts | XS | **1 prompt** |
+| **J — Calibration** | **M-99** | Spec + trace harvest plan; **no** champion change | L research | **≥2 prompts**; after E |
+
+**Recommended order:** **A → B → C** (exploit + observability + CRN), then **E** before more knobs; **D / F / G** one at a time; **H** only if 13 stays blocked; **J** last.
+
+### EX sketches (strength)
+
+| EX | Hypothesis | Seeds (indicative) | Knob |
+| --- | --- | --- | --- |
+| **EX-184** | EX-182 court main 20g | `20263421`–`20263440` | none (frozen EX-182) |
+| **EX-185** | Stochastic / level-5-mix reply **with** depth-2 | `20263451+` SC-RUN | `search_reply_eval` package |
+| **EX-186** | Rust speed → ms **1500** at k=12 | `20263461+` SC-RUN | `search_rollout_depth_ms_cap` only |
+
+**Forbidden without new decision:** EX-176 trials=12; bare ms/trials on EX-166 court alone; `level5_mix` at depth-1 only (EX-164 crushed).
+
+### Dependency graph (this phase)
+
+```text
+M-90 EX-184 main ──► M-84 if significant_win ──► M-20 path
+        │
+        ├─ ambiguous ──► M-91 telemetry ──► M-92 pair trials ──► M-93|96 (one EX each)
+        │
+        └─ M-94 audit informs M-93 / M-95 / M-99
+```
+
+### Checkpoint: after Session A (M-90)
+
+- [ ] **EX-184** results md with **mean spread (95% CI)** and gate label
+- [ ] Rung 13 **CLEARED** or explicit next session id in `AGENT_CURRENT.md`
+
+### Checkpoint: after Sessions B–C (M-91–M-92)
+
+- [ ] `pytest` exit 0; bench JSON shows non-zero cap-hit when applicable
+- [ ] No strength EX until telemetry merged
+
+---
+
 ## Phase S-Infra — before first simming formal
 
 **Goal:** Confidence that harness + policy docs match simming rungs.
@@ -442,7 +514,7 @@ cd ai-vault-scrabble
 ```
 
 ```text
-LOOP|initiative=NWL23-MACONDO-ELITE|phase=S-POMDP-THROUGHPUT|status=ACTIVE|open_tasks=see_todo|blocked=rung13|next=M-71
+LOOP|initiative=NWL23-MACONDO-ELITE|phase=S-RUNG13-EXPLOIT-EXPLORE|status=ACTIVE|blocked=rung13|next=M-90|prior=throughput+M-83-partial
 ```
 
 ---

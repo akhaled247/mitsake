@@ -2,8 +2,8 @@
 
 **Active work (only these files):**
 
-- [`plan.md`](plan.md) — `NWL23-MACONDO-ELITE` / phase `R-L12-MODEL`  
-- [`todo.md`](todo.md) — open tasks (see `LOOP|...` header); quality contract [`CONSTRAINTS.md`](../CONSTRAINTS.md)
+- [`plan.md`](plan.md) — `NWL23-MACONDO-ELITE` / phase **`S-RUNG13-EXPLOIT-EXPLORE`**  
+- [`todo.md`](todo.md) — open tasks **M-90+** (see `LOOP|...` header); quality contract [`CONSTRAINTS.md`](../CONSTRAINTS.md)
 
 **History:** [`archive/`](archive/) — completed or superseded initiatives (do not treat as open work).
 

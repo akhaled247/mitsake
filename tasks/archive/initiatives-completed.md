@@ -8,8 +8,9 @@
 | **P2-ENGINE-STRENGTH** | COMPLETE | EX-070 P0 +4.0; EX-071 trials=8 **NO_ADOPT**; EX-070 level5 stress ambiguous |
 | **MITSAKE-STRONGEST** | SUPERSEDED | ENABLE simming unblock + EX-080 depth compare **ambiguous**; replaced by **NWL23-MACONDO-ELITE** |
 
-| **NWL23-MACONDO-ELITE** | **HALTED** (infra done) | NWL23 default lexicon + Macondo v0.13.8; guardrail EX-090; formal ladder blocked at `macondo-hasty-cgp` (EX-099–104). **D-NWL23-LADDER-HALT**. Ladder tasks: [`todo-nwl23-ladder-open.md`](todo-nwl23-ladder-open.md) |
+| **NWL23-MACONDO-ELITE** (early ladder) | **HALTED** | EX-099–104; **D-NWL23-LADDER-HALT**. [`todo-nwl23-ladder-open.md`](todo-nwl23-ladder-open.md) |
+| **NWL23-MACONDO-ELITE** (simming phases) | **ARCHIVED tasks** | M-1–M-89 + session 77 panels; rung 12 **CLEARED**; rung 13 **BLOCKED**. [`todo-nwl23-simming-elite-completed.md`](todo-nwl23-simming-elite-completed.md) — **active:** [`../todo.md`](../todo.md) M-90+ |
 
-**North star (paused):** elite `significant_win` on NWL23 — resume only after new rung-1 improvement EX.
+**North star:** rung 13 `significant_win` then rungs 14–18 / elite (deferred tasks in simming archive).
 
 Older loop todos: [`p1-oss-todo-done.md`](p1-oss-todo-done.md), [`sc1-close-todo-done.md`](sc1-close-todo-done.md).
