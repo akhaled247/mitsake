@@ -1,11 +1,11 @@
 # Todo archive: NWL23 simming + elite (completed / superseded)
 
 **Parent:** `NWL23-MACONDO-ELITE`  
-**Superseded by:** active `tasks/todo.md` phase **`S-RUNG13-EXPLOIT-EXPLORE`** (M-90+)  
+**Superseded by:** `tasks/todo.md` — explore + closeout **complete** (M-90–M-105); no active phase until owner picks **EX-189** or deferred **M-20+**  
 **Plan history:** `tasks/plan.md` (full narrative); checkpoints under `ai-vault-scrabble/AI_Vault/session_checkpoints/`
 
 ```text
-ARCHIVE|initiative=NWL23-MACONDO-ELITE|tasks=M-1..M-89,M-83-partial|disposition=rung13=BLOCKED
+ARCHIVE|initiative=NWL23-MACONDO-ELITE|tasks=M-1..M-89,M-83-partial,M-90..M-105|disposition=rung13=BLOCKED|closeout=DONE-session85
 ```
 
 ## S-Infra (M-1–M-3)
@@ -51,6 +51,20 @@ ARCHIVE|initiative=NWL23-MACONDO-ELITE|tasks=M-1..M-89,M-83-partial|disposition=
 - [x] EX-182 SC-RUN **+61.25**, 10g confirm **+15.3** ambiguous — **lead court** for M-90  
 
 **Best 10g confirms (rung 13):** EX-178 **+21.9**, EX-182 **+15.3**, EX-180 **+6.7** — no **`significant_win`**.
+
+## S-RUNG13-EXPLOIT-EXPLORE + CLOSEOUT (M-90–M-105, sessions A–P)
+
+- [x] **M-90** EX-184 main 20g **−20.6** ambiguous; M-84 N/A  
+- [x] **M-91–M-92** rust depth-2 telemetry + pair trials  
+- [x] **M-93** EX-185 SC-RUN **+56.8** (4g)  
+- [x] **M-94** simming loss audit; **M-101** scale-up **0.875** vs **0.90** FAIL  
+- [x] **M-95** equity-gap gate; **M-96** EX-186 **−29.8** ambiguous  
+- [x] **M-97** EX-187 infer diagnostic **−34.3**; **M-98** EG note; **M-99** calibration spec  
+- [x] **M-100** synthesis memo  
+- [x] **M-102** EX-188 **+84.3** ambiguous (Python + gap gate)  
+- [x] **M-103** EX-189 prereg only (no JSON)  
+- [x] **M-104** cross-discipline notes refresh  
+- [x] **M-105** pytest + closeout checkpoint session 85  
 
 ## Deferred / HOLD (not open — do not start from this file)
 

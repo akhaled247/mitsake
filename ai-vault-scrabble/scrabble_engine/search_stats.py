@@ -18,6 +18,7 @@ class SearchStats:
     our_counter_generations: int = 0
     rollout_elapsed_ms: float = 0.0
     depth2_cap_hit: bool = False
+    depth2_equity_gated: bool = False
     depth2_trials_full: int = 0
     depth2_trials_fallback_depth1: int = 0
     root_playout_trials: int = 0
@@ -51,6 +52,7 @@ class SearchStats:
             "our_counter_generations": self.our_counter_generations,
             "rollout_elapsed_ms": round(self.rollout_elapsed_ms, 3),
             "depth2_cap_hit": self.depth2_cap_hit,
+            "depth2_equity_gated": self.depth2_equity_gated,
             "depth2_trials_full": self.depth2_trials_full,
             "depth2_trials_fallback_depth1": self.depth2_trials_fallback_depth1,
             "root_playout_trials": self.root_playout_trials,

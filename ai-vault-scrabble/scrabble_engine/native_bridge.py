@@ -238,7 +238,7 @@ def native_search_choose_depth2(view: PublicView, agent, stats=None) -> Move | N
     _ensure_trie(view.lexicon)
     unseen = [(letter, int(count)) for letter, count in view.unseen.items()]
     started = time.perf_counter()
-    packed, new_rng = scrabble_native.search_choose_depth2(
+    packed, new_rng, cap_hit, trials_full, trials_fallback = scrabble_native.search_choose_depth2(
         pack_board_cells(view.board),
         _rack_counts(view.rack),
         pack_cross_masks(view.board, view.lexicon),
@@ -251,6 +251,7 @@ def native_search_choose_depth2(view: PublicView, agent, stats=None) -> Move | N
         agent.reject_score_sacrifice_override,
         agent.rng.getstate(),
         agent.candidate_pool,
+        agent.pair_trial_samples,
     )
     elapsed = time.perf_counter() - started
     agent.rng.setstate(_normalize_rng_state(new_rng))
@@ -258,10 +259,16 @@ def native_search_choose_depth2(view: PublicView, agent, stats=None) -> Move | N
         stats.root_generations += 1
         stats.root_gen_seconds += elapsed
         stats.simulations = agent.candidates * agent.trials
+        stats.depth2_cap_hit = bool(cap_hit)
+        stats.depth2_trials_full = int(trials_full)
+        stats.depth2_trials_fallback_depth1 = int(trials_fallback)
     elif agent.last_stats is not None:
         agent.last_stats.root_generations += 1
         agent.last_stats.root_gen_seconds += elapsed
         agent.last_stats.simulations = agent.candidates * agent.trials
+        agent.last_stats.depth2_cap_hit = bool(cap_hit)
+        agent.last_stats.depth2_trials_full = int(trials_full)
+        agent.last_stats.depth2_trials_fallback_depth1 = int(trials_fallback)
     if packed is None:
         return None
     return scored_tuple_to_move(packed)

@@ -530,7 +530,7 @@ fn search_choose(
 }
 
 #[pyfunction]
-#[pyo3(signature = (board, rack_counts, cross_masks, unseen, opponent_rack_size, bag_count, candidates, trials, cap_ms, reject_score_sacrifice, rng_state, candidate_pool="equity"))]
+#[pyo3(signature = (board, rack_counts, cross_masks, unseen, opponent_rack_size, bag_count, candidates, trials, cap_ms, reject_score_sacrifice, rng_state, candidate_pool="equity", pair_trial_samples=false))]
 fn search_choose_depth2(
     py: Python<'_>,
     board: &[u8],
@@ -545,9 +545,13 @@ fn search_choose_depth2(
     reject_score_sacrifice: bool,
     rng_state: Bound<'_, PyAny>,
     candidate_pool: &str,
+    pair_trial_samples: bool,
 ) -> PyResult<(
     Option<(i32, String, usize, usize, String, Vec<(usize, usize, u8, bool)>, Vec<String>)>,
     Py<PyAny>,
+    bool,
+    u32,
+    u32,
 )> {
     parse_cross_masks(&cross_masks)?;
     let board_arr = parse_board(board)?;
@@ -558,7 +562,7 @@ fn search_choose_depth2(
     let trie = trie_guard
         .as_ref()
         .ok_or_else(|| PyValueError::new_err("call init_trie first"))?;
-    let (play, new_rng) = search::search_choose_depth2(
+    let (play, new_rng, diag) = search::search_choose_depth2(
         py,
         &board_arr,
         &rack,
@@ -571,10 +575,17 @@ fn search_choose_depth2(
         cap_ms,
         reject_score_sacrifice,
         candidate_pool,
+        pair_trial_samples,
         rng_state.into(),
         trie,
     )?;
-    Ok((play.map(|p| scored_to_tuple(&p)), new_rng))
+    Ok((
+        play.map(|p| scored_to_tuple(&p)),
+        new_rng,
+        diag.depth2_cap_hit,
+        diag.depth2_trials_full,
+        diag.depth2_trials_fallback_depth1,
+    ))
 }
 
 #[pymodule]

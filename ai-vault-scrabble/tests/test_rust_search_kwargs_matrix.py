@@ -9,7 +9,7 @@ from scrabble_engine.agents import SearchAgent
 pytest.importorskip("scrabble_native")
 
 UNSUPPORTED = {
-    "pair_trial_samples": True,
+    "pair_trial_samples_depth1": True,
     "isolated_trial_sampling": True,
     "equity_reply_flip": True,
     "decision_trace": True,
@@ -37,3 +37,26 @@ def test_union_pool_depth2_uses_rust(monkeypatch):
         rollout_utility="legacy",
     )
     assert agent._rust_rollout_eligible() is True
+
+
+def test_pair_trial_samples_depth2_uses_rust(monkeypatch):
+    monkeypatch.delenv("SCRABBLE_ENGINE", raising=False)
+    agent = SearchAgent(
+        rollout_depth=2,
+        pair_trial_samples=True,
+        candidate_pool="equity_score_union",
+        reply_eval="max_score",
+        rollout_utility="legacy",
+    )
+    assert agent._rust_rollout_eligible() is True
+
+
+def test_pair_trial_samples_depth1_not_rust(monkeypatch):
+    monkeypatch.delenv("SCRABBLE_ENGINE", raising=False)
+    agent = SearchAgent(
+        rollout_depth=1,
+        pair_trial_samples=True,
+        reply_eval="max_score",
+        rollout_utility="legacy",
+    )
+    assert agent._rust_rollout_eligible() is False

@@ -7,14 +7,14 @@ agent_load: default
 # Agent current — routing only
 
 ```text
-LOOP|initiative=NWL23-MACONDO-ELITE|phase=S-RUNG13-EXPLOIT-EXPLORE|status=ACTIVE|blocked=rung13|next=M-90|prior=plan-session77-chunks
+LOOP|initiative=NWL23-MACONDO-ELITE|phase=S-RUNG13-EXPLOIT-CLOSEOUT|status=DONE|blocked=rung13|next=owner-EX-189-or-deferred-M-20|last_slice=M-105|last_gate=PASS
 ```
 
 | Field | Value |
 | --- | --- |
-| SoT | `tasks/plan.md` § *Phase S-RUNG13-EXPLOIT-EXPLORE*, `tasks/todo.md` **M-90+** |
-| Next slice | **Agent session A:** **M-90** / **EX-184** main 20g (EX-182 court); then **B–C** telemetry + paired trials |
-| Plan | `tasks/plan.md` § *Composer 2.5 agent sessions* (one prompt per row) |
-| Ladder | Rung 13 **BLOCKED**; best rust confirm **EX-178 +21.9** (ambiguous) |
-| Checkpoint | `session_checkpoints/2026-10-21-session77-pomdp-throughput-ex180.md` |
-| `rev` | `d55ce37` (verify at session start) |
+| SoT | `tasks/plan.md` closeout **DONE**; `tasks/todo.md` no open phase tasks |
+| Next slice | **Owner:** approve **EX-189** 10g (`EX-189_nwl23_ex185_10g_confirm_preregistration.md`) — or pause until rung-13 clear hypothesis |
+| Plan | `tasks/plan.md` § *S-RUNG13-EXPLOIT-CLOSEOUT* (complete) |
+| Ladder | Rung 13 **BLOCKED**; lead court **EX-182** (+15.3 10g ambiguous) |
+| Checkpoint | `session_checkpoints/2026-10-22-session85-nop-closeout-exit.md` |
+| `rev` | `663343e` dirty |

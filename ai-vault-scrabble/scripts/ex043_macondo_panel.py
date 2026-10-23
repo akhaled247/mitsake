@@ -90,6 +90,12 @@ def main(argv: list[str] | None = None) -> int:
         default=None,
         help="Keep non-equity rollout only if lead >= floor (EX-122 equity-static probe)",
     )
+    parser.add_argument(
+        "--search-depth2-equity-gap-max",
+        type=float,
+        default=None,
+        help="Skip depth-2 when equity(#1)-equity(#2) > max (M-95 / EX-188); disables rust path",
+    )
     args = parser.parse_args(argv)
     ex_id = args.experiment_id
 
@@ -155,6 +161,7 @@ def main(argv: list[str] | None = None) -> int:
     search_rollout_utility = "legacy" if args.search_rollout_utility is None else args.search_rollout_utility
     search_candidate_pool = "equity" if args.search_candidate_pool is None else args.search_candidate_pool
     search_equity_lead_floor = args.search_equity_lead_floor
+    search_depth2_equity_gap_max = args.search_depth2_equity_gap_max
     started = time.perf_counter()
     games: list[dict] = []
     for index, game_seed in enumerate(panel_game_seeds(args.base_seed, args.games)):
@@ -176,6 +183,7 @@ def main(argv: list[str] | None = None) -> int:
             search_rollout_utility=search_rollout_utility,
             search_candidate_pool=search_candidate_pool,
             search_equity_lead_floor=search_equity_lead_floor,
+            search_depth2_equity_gap_max=search_depth2_equity_gap_max,
         )
         games.append(row)
         print(
@@ -196,6 +204,7 @@ def main(argv: list[str] | None = None) -> int:
         search_rollout_utility=search_rollout_utility,
         search_candidate_pool=search_candidate_pool,
         search_equity_lead_floor=search_equity_lead_floor,
+        search_depth2_equity_gap_max=search_depth2_equity_gap_max,
     )
     report["experiment_id"] = ex_id
     report["opponent_bot"] = opp.opponent_id

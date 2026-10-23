@@ -120,6 +120,7 @@ def merge_external_scores(
     search_rollout_utility: str = "legacy",
     search_candidate_pool: str = "equity",
     search_equity_lead_floor: float | None = None,
+    search_depth2_equity_gap_max: float | None = None,
 ) -> dict[str, Any]:
     """Build match_eval-shaped report: agent_a=search (us), agent_b=external opponent."""
     by_seed = {int(g["seed"]): g for g in external_games}
@@ -190,6 +191,7 @@ def merge_external_scores(
             "search_reject_score_sacrifice_override": True,
             "search_candidate_pool": search_candidate_pool,
             "search_equity_lead_floor": search_equity_lead_floor,
+            "search_depth2_equity_gap_max": search_depth2_equity_gap_max,
         }
     )
     diag = aggregate_search_diagnostics(records)

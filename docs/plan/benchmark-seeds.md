@@ -258,6 +258,12 @@ Add new blocks below as panels are registered (e.g. `20261641` for the next 40-g
 | EX-180 | rust union confirm retry (EX-178 court) | `20263391` | SC-RUN `20263391`–`20263394`; confirm 10 (`20263391`–`20263400`) if SC-RUN mean **> −40** |
 | EX-181 | rust union + ms cap **1800** (iso-wall POMDP) | `20263401` | SC-RUN `20263401`–`20263404`; confirm 10 if SC-RUN mean **> −40** |
 | EX-182 | rust union + candidates **12** | `20263411` | SC-RUN `20263411`–`20263414`; confirm 10 if SC-RUN mean **> −40** |
+| EX-184 | EX-182 court main 20g vs simming | `20263421` | main 20 (`20263421`–`20263440`) — frozen EX-182 kwargs |
+| EX-185 | EX-182 court + `level5_mix` reply (depth-2 package) | `20263451` | SC-RUN `20263451`–`20263454` only (M-93) |
+| EX-186 | EX-182 court + ms cap **1500** | `20263461` | SC-RUN `20263461`–`20263464` (M-96) |
+| EX-187 | EX-182 court vs `macondo-simming-infer` (diagnostic) | `20263471` | SC-RUN `20263471`–`20263474` (M-97) — register before panel |
+| EX-188 | EX-182 + `depth2_equity_gap_max` (M-102) | `20263481` | SC-RUN `20263481`–`20263484` — prereg before panel |
+| EX-189 | EX-185 court 10g confirm (owner-gated) | `20263491` | `20263491`–`20263500` — **no JSON until owner OK** (M-103) |
 | Rule | New block per probe / improvement re-test; do not reuse `20261901`–`20261940` for adoption claims |
 | Opponent | `--macondo-opponent` from `LADDER_ORDER` in `benchmark-opponents.md` |
 | Spec | `docs/spec/strength-phase-s4-macondo-ladder.md` |

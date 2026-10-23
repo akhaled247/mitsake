@@ -1,9 +1,9 @@
 # Implementation plan: NWL23 ladder — simming rungs + elite exit
 
 **Initiative id:** `NWL23-MACONDO-ELITE`  
-**Active phase:** **`S-RUNG13-EXPLOIT-EXPLORE`** (strength + policy class vs nested MC; exploit EX-182 then explore reply/belief)  
-**Prior phase:** **`S-POMDP-THROUGHPUT`** **complete** (M-71–M-79; rust union shipped); **`S-RUNG13-LEAD-CONFIRM`** **HALTED** (`D-NWL23-SIM-HALT-CONFIRM`)  
-**Status:** rung 12 **CLEARED**; rung 13 **BLOCKED**; best 10g confirms **EX-178 +21.9**, **EX-182 +15.3**; **M-20+** gated on **`significant_win`**  
+**Active phase:** none — **`S-RUNG13-EXPLOIT-CLOSEOUT`** **DONE** (M-100–M-105, session 85); **`S-RUNG13-EXPLOIT-EXPLORE`** **complete** (M-90–M-99)  
+**Prior phase:** **`S-POMDP-THROUGHPUT`** **complete** (M-71–M-79); **`S-RUNG13-LEAD-CONFIRM`** **HALTED** (`D-NWL23-SIM-HALT-CONFIRM`)  
+**Status:** rung 12 **CLEARED**; rung 13 **BLOCKED**; lead court **EX-182** (+15.3 10g ambiguous); **EX-189** prereg only (owner-gated 10g); **M-20+** deferred until **`significant_win`**  
 **Quality contract:** [`CONSTRAINTS.md`](../CONSTRAINTS.md)  
 **Task list:** [`tasks/todo.md`](todo.md)  
 **Specs:** [`docs/spec/strength-phase-s4-macondo-ladder.md`](../docs/spec/strength-phase-s4-macondo-ladder.md), [`docs/plan/benchmark-opponents.md`](../docs/plan/benchmark-opponents.md), [`docs/plan/benchmark-seeds.md`](../docs/plan/benchmark-seeds.md)
@@ -390,11 +390,30 @@ Load **only** this section + the listed tasks in `tasks/todo.md` + `scrabble-gat
 | **E — Diagnose** | **M-94** | Harvest simming losses; parity/equity table; results md | S research | **1 prompt**, no panel |
 | **F — Gating** | **M-95** | Prereg + minimal selective d=2 gate (one heuristic); micro-bench | M code | **1 prompt** |
 | **G — Iso-wall** | **M-96** | Prereg **EX-186** ms=1500, frozen EX-182 else; SC-RUN → 10g if PASS | S prereg + panel | **1–2 prompts** |
-| **H — Infer probe** | **M-97** | Prereg + SC-RUN vs `macondo-simming-infer` (diagnostic, not ladder clear) | S panel | **1 prompt**; defer if A clears rung |
+| **H — Infer probe** | **M-97** | Prereg **EX-187** + SC-RUN vs `macondo-simming-infer` (diagnostic) | S panel | **1 prompt** |
 | **I — Endgame** | **M-98** | Document NWL23 simming EG path vs `solve_exact`; smoke counts | XS | **1 prompt** |
 | **J — Calibration** | **M-99** | Spec + trace harvest plan; **no** champion change | L research | **≥2 prompts**; after E |
+| **K — Synthesis** | **M-100** | Vault memo: EX-184/185/186 + M-94/95 read for owner | XS vault | **1 prompt** |
+| **L — Audit scale** | **M-101** | M-94 on 4 loss games; update results md | S research | **~15–30 min** |
+| **M — Gate court** | **M-102** | Optional **EX-188** `depth2_equity_gap_max` SC-RUN | S panel | **1 prompt**; if M-100 recommends |
+| **N — EX-185 fork** | **M-103** | Prereg **EX-189** 10g confirm; **owner gate** before JSON | XS prereg | **owner ASK** |
+| **O — Notes** | **M-104** | `STRENGTH_CROSS_DISCIPLINE_NOTES.md` simming refresh | XS | **1 prompt** |
+| **P — Exit** | **M-105** | pytest + CONSTRAINTS + archive + halt/continue disposition | S | **1 prompt** |
 
-**Recommended order:** **A → B → C** (exploit + observability + CRN), then **E** before more knobs; **D / F / G** one at a time; **H** only if 13 stays blocked; **J** last.
+**Recommended order:** **H → I → J**, then **K → L**; **M / N** only per M-100 + owner; **O → P** last.
+
+### Phase S-RUNG13-EXPLOIT-CLOSEOUT
+
+**Goal:** Close the explore initiative with evidence-backed synthesis — not another ms/trials ladder without a new preregistered hypothesis (`D-NWL23-SIM-HALT-CONFIRM`).
+
+| Task | Depends on | Outcome |
+| --- | --- | --- |
+| **M-100** | M-90–M-96 | Single owner-facing memo: which courts are dead, live, or owner-gated |
+| **M-101** | M-94 | Stronger L1 audit sample on simming losses |
+| **M-102** | M-95, M-100 | At most one strength SC-RUN for equity-gap gate |
+| **M-103** | M-93, M-100 | EX-185 10g prereg only; JSON only after owner OK |
+| **M-104** | M-100 | Cross-discipline vault aligned with panels |
+| **M-105** | M-97–M-104 (or explicit skip) | Phase exit artifact + archive |
 
 ### EX sketches (strength)
 
@@ -403,8 +422,13 @@ Load **only** this section + the listed tasks in `tasks/todo.md` + `scrabble-gat
 | **EX-184** | EX-182 court main 20g | `20263421`–`20263440` | none (frozen EX-182) |
 | **EX-185** | Stochastic / level-5-mix reply **with** depth-2 | `20263451+` SC-RUN | `search_reply_eval` package |
 | **EX-186** | Rust speed → ms **1500** at k=12 | `20263461+` SC-RUN | `search_rollout_depth_ms_cap` only |
+| **EX-187** | EX-182 court vs `macondo-simming-infer` (diagnostic) | `20263471+` SC-RUN | opponent id only |
+| **EX-188** | EX-182 + `depth2_equity_gap_max` (M-95) | `20263481+` SC-RUN | one gate threshold in prereg |
+| **EX-189** | EX-185 court 10g confirm (owner-gated) | `20263491+` | frozen EX-185 kwargs; prereg before owner OK |
 
-**Forbidden without new decision:** EX-176 trials=12; bare ms/trials on EX-166 court alone; `level5_mix` at depth-1 only (EX-164 crushed).
+**Forbidden without new decision:** EX-176 trials=12; bare ms/trials on EX-166 court alone; `level5_mix` at depth-1 only (EX-164 crushed); **EX-189** JSON without owner approval.
+
+**Completed explore (evidence):** EX-184 main **−20.6** (ambiguous); EX-185 SC-RUN **+56.8** (4g, 100% cap hits); EX-186 SC-RUN **−29.8** (ambiguous).
 
 ### Dependency graph (this phase)
 
@@ -418,13 +442,23 @@ M-90 EX-184 main ──► M-84 if significant_win ──► M-20 path
 
 ### Checkpoint: after Session A (M-90)
 
-- [ ] **EX-184** results md with **mean spread (95% CI)** and gate label
-- [ ] Rung 13 **CLEARED** or explicit next session id in `AGENT_CURRENT.md`
+- [x] **EX-184** results md with **mean spread (95% CI)** and gate label
+- [x] Rung 13 stays **BLOCKED**; next session in `AGENT_CURRENT.md`
 
 ### Checkpoint: after Sessions B–C (M-91–M-92)
 
-- [ ] `pytest` exit 0; bench JSON shows non-zero cap-hit when applicable
-- [ ] No strength EX until telemetry merged
+- [x] `pytest` exit 0; bench JSON shows non-zero cap-hit when applicable
+- [x] Strength EX after telemetry (sessions D–G)
+
+### Checkpoint: after Sessions D–G (M-93–M-96)
+
+- [x] EX-185/186 SC-RUN results; M-94/M-95 vault artifacts
+- [x] Tail **H–J** documented in **M-100** + session 84 checkpoint
+
+### Checkpoint: after CLOSEOUT (M-105)
+
+- [x] Full pytest (`.venv`) **363 passed**, 1 skipped (session 85)
+- [x] Closeout **DONE**; initiative **blocked** on rung 13; optional strength path **EX-189** (owner OK) in `AGENT_CURRENT.md`
 
 ---
 
@@ -514,7 +548,7 @@ cd ai-vault-scrabble
 ```
 
 ```text
-LOOP|initiative=NWL23-MACONDO-ELITE|phase=S-RUNG13-EXPLOIT-EXPLORE|status=ACTIVE|blocked=rung13|next=M-90|prior=throughput+M-83-partial
+LOOP|initiative=NWL23-MACONDO-ELITE|phase=S-RUNG13-EXPLOIT-CLOSEOUT|status=DONE|blocked=rung13|next=owner-EX-189-or-deferred-M-20|last_slice=M-105
 ```
 
 ---

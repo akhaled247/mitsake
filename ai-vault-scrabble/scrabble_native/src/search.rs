@@ -439,6 +439,81 @@ fn depth2_trial_value(
     Ok((value, true, rng))
 }
 
+pub struct Depth2DecisionStats {
+    pub depth2_cap_hit: bool,
+    pub depth2_trials_full: u32,
+    pub depth2_trials_fallback_depth1: u32,
+}
+
+fn evaluate_depth2_candidate_trial(
+    py: Python<'_>,
+    rng: &mut Py<PyAny>,
+    cap_hit: &mut bool,
+    trials_full: &mut u32,
+    trials_fallback: &mut u32,
+    totals: &mut [f64],
+    started: Instant,
+    cap_ms: f64,
+    cand_index: usize,
+    play: &ScoredPlacement,
+    sampled: &[String],
+    afters: &[[u8; CELLS]],
+    after_masks: &[Vec<u32>],
+    rack_counts: &[i32; 27],
+    unseen: &[(String, u32)],
+    bag_count: usize,
+    opponent_rack_size: usize,
+    trie: &Trie,
+) -> PyResult<()> {
+    let legal = sampled.len() == opponent_rack_size
+        && multiset_legal_sample(unseen, sampled);
+    let use_depth1 = *cap_hit || !legal || cap_reached(started, cap_ms);
+    if !use_depth1 {
+        let rng_before = rng.clone_ref(py);
+        match depth2_trial_value(
+            py,
+            &afters[cand_index],
+            play,
+            rack_counts,
+            unseen,
+            bag_count,
+            sampled,
+            started,
+            cap_ms,
+            rng.clone_ref(py),
+            &after_masks[cand_index],
+            trie,
+        ) {
+            Ok((value, completed, new_rng)) => {
+                if completed {
+                    *rng = new_rng;
+                    totals[cand_index] += value;
+                    *trials_full += 1;
+                    return Ok(());
+                }
+                *rng = rng_before;
+                *cap_hit = true;
+            }
+            Err(_) => {
+                *rng = rng_before;
+                *cap_hit = true;
+            }
+        }
+    } else if cap_reached(started, cap_ms) || *cap_hit {
+        *cap_hit = true;
+    }
+    *trials_fallback += 1;
+    totals[cand_index] += legacy_trial_value(
+        &afters[cand_index],
+        play,
+        rack_counts,
+        sampled,
+        &after_masks[cand_index],
+        trie,
+    );
+    Ok(())
+}
+
 pub fn search_choose_depth2(
     py: Python<'_>,
     board: &[u8; CELLS],
@@ -452,12 +527,21 @@ pub fn search_choose_depth2(
     cap_ms: f64,
     reject_sacrifice: bool,
     candidate_pool: &str,
+    pair_trial_samples: bool,
     rng_state: Py<PyAny>,
     trie: &Trie,
-) -> PyResult<(Option<ScoredPlacement>, Py<PyAny>)> {
+) -> PyResult<(Option<ScoredPlacement>, Py<PyAny>, Depth2DecisionStats)> {
     let all = generate_plays_all(board, rack_counts, cross_masks, trie);
     if all.plays.is_empty() {
-        return Ok((None, rng_state));
+        return Ok((
+            None,
+            rng_state,
+            Depth2DecisionStats {
+                depth2_cap_hit: false,
+                depth2_trials_full: 0,
+                depth2_trials_fallback_depth1: 0,
+            },
+        ));
     }
     let ranked = rank_search_candidates(
         board,
@@ -481,57 +565,75 @@ pub fn search_choose_depth2(
     let started = Instant::now();
     let mut totals = vec![0.0f64; ranked.len()];
     let mut cap_hit = false;
+    let mut trials_full = 0u32;
+    let mut trials_fallback = 0u32;
     let mut rng = rng_state;
 
-    for _trial in 0..trials {
-        for (cand_index, play) in ranked.iter().enumerate() {
+    let trial_samples: Vec<Vec<String>> = if pair_trial_samples {
+        let mut samples = Vec::with_capacity(trials);
+        for _ in 0..trials {
             let (sampled, new_rng) =
                 sample_opponent(py, unseen, opponent_rack_size, rng.bind(py))?;
             rng = new_rng;
-            let legal = sampled.len() == opponent_rack_size
-                && multiset_legal_sample(unseen, &sampled);
-            let use_depth1 = cap_hit || !legal || cap_reached(started, cap_ms);
-            if !use_depth1 {
-                let rng_before = rng.clone_ref(py);
-                match depth2_trial_value(
+            samples.push(sampled);
+        }
+        samples
+    } else {
+        Vec::new()
+    };
+
+    if pair_trial_samples {
+        for sampled in &trial_samples {
+            for (cand_index, play) in ranked.iter().enumerate() {
+                evaluate_depth2_candidate_trial(
                     py,
-                    &afters[cand_index],
+                    &mut rng,
+                    &mut cap_hit,
+                    &mut trials_full,
+                    &mut trials_fallback,
+                    &mut totals,
+                    started,
+                    cap_ms,
+                    cand_index,
                     play,
+                    sampled,
+                    &afters,
+                    &after_masks,
                     rack_counts,
                     unseen,
                     bag_count,
-                    &sampled,
+                    opponent_rack_size,
+                    trie,
+                )?;
+            }
+        }
+    } else {
+        for _trial in 0..trials {
+            for (cand_index, play) in ranked.iter().enumerate() {
+                let (sampled, new_rng) =
+                    sample_opponent(py, unseen, opponent_rack_size, rng.bind(py))?;
+                rng = new_rng;
+                evaluate_depth2_candidate_trial(
+                    py,
+                    &mut rng,
+                    &mut cap_hit,
+                    &mut trials_full,
+                    &mut trials_fallback,
+                    &mut totals,
                     started,
                     cap_ms,
-                    rng,
-                    &after_masks[cand_index],
+                    cand_index,
+                    play,
+                    &sampled,
+                    &afters,
+                    &after_masks,
+                    rack_counts,
+                    unseen,
+                    bag_count,
+                    opponent_rack_size,
                     trie,
-                ) {
-                    Ok((value, completed, new_rng)) => {
-                        if completed {
-                            rng = new_rng;
-                            totals[cand_index] += value;
-                            continue;
-                        }
-                        rng = rng_before;
-                        cap_hit = true;
-                    }
-                    Err(_) => {
-                        rng = rng_before;
-                        cap_hit = true;
-                    }
-                }
-            } else if cap_reached(started, cap_ms) || cap_hit {
-                cap_hit = true;
+                )?;
             }
-            totals[cand_index] += legacy_trial_value(
-                &afters[cand_index],
-                play,
-                rack_counts,
-                &sampled,
-                &after_masks[cand_index],
-                trie,
-            );
         }
     }
 
@@ -545,5 +647,13 @@ pub fn search_choose_depth2(
         }
     }
     let chosen = apply_score_sacrifice_guard(&best, &equity_top, reject_sacrifice);
-    Ok((Some(chosen), rng))
+    Ok((
+        Some(chosen),
+        rng,
+        Depth2DecisionStats {
+            depth2_cap_hit: cap_hit,
+            depth2_trials_full: trials_full,
+            depth2_trials_fallback_depth1: trials_fallback,
+        },
+    ))
 }

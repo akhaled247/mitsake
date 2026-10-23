@@ -200,6 +200,7 @@ class SearchAgent:
         decision_trace: bool = False,
         reject_score_sacrifice_override: bool = True,
         candidate_pool: str = "equity",
+        depth2_equity_gap_max: float | None = None,
     ) -> None:
         if reply_eval not in ("max_score", "max_equity", "level5_mix"):
             raise ValueError(reply_eval)
@@ -209,10 +210,12 @@ class SearchAgent:
             raise ValueError(rollout_utility)
         if rollout_depth not in (1, 2):
             raise ValueError(rollout_depth)
-        if rollout_depth == 2 and (reply_eval != "max_score" or rollout_utility != "legacy"):
-            raise ValueError("depth-2 rollout requires reply_eval=max_score and rollout_utility=legacy")
-        if reply_eval == "level5_mix" and rollout_depth != 1:
-            raise ValueError("level5_mix reply requires rollout_depth=1")
+        if rollout_depth == 2 and (
+            reply_eval not in ("max_score", "level5_mix") or rollout_utility != "legacy"
+        ):
+            raise ValueError(
+                "depth-2 rollout requires rollout_utility=legacy and reply_eval=max_score or level5_mix"
+            )
         if equity_lead_floor is not None and rollout_depth != 1:
             raise ValueError("equity_lead_floor requires rollout_depth=1")
         if equity_reply_scope not in ("all", "narrow"):
@@ -221,6 +224,10 @@ class SearchAgent:
             raise ValueError("equity_reply_flip requires rollout_depth=1 and legacy utility")
         if rollout_depth_ms_cap < 0:
             raise ValueError(rollout_depth_ms_cap)
+        if depth2_equity_gap_max is not None and rollout_depth != 2:
+            raise ValueError("depth2_equity_gap_max requires rollout_depth=2")
+        if depth2_equity_gap_max is not None and depth2_equity_gap_max < 0:
+            raise ValueError(depth2_equity_gap_max)
         self.rng = random.Random(seed)
         self._search_seed = seed
         self.candidates = candidates
@@ -238,6 +245,7 @@ class SearchAgent:
         self.decision_trace = decision_trace
         self.reject_score_sacrifice_override = reject_score_sacrifice_override
         self.candidate_pool = candidate_pool
+        self.depth2_equity_gap_max = depth2_equity_gap_max
         self.last_decision_trace: DecisionTrace | None = None
         self.last_rollout_lead: float | None = None
         self.decision_index = 0
@@ -257,16 +265,18 @@ class SearchAgent:
         self.cumulative_rollout_elapsed_ms += stats.rollout_elapsed_ms
 
     def _rust_rollout_eligible(self) -> bool:
+        pair_ok = not self.pair_trial_samples or self.rollout_depth == 2
         return (
             rust_engine_enabled()
             and self.rollout_depth in (1, 2)
-            and not self.pair_trial_samples
+            and pair_ok
             and not self.isolated_trial_sampling
             and not self.equity_reply_flip
             and self.reply_eval == "max_score"
             and self.rollout_utility == "legacy"
             and not self.decision_trace
             and self.equity_lead_floor is None
+            and self.depth2_equity_gap_max is None
             and self.candidate_pool in ("equity", "equity_score_union")
         )
 
@@ -336,6 +346,14 @@ class SearchAgent:
             candidates=self.candidates,
             candidate_pool=self.candidate_pool,
         )
+        rollout_depth = self.rollout_depth
+        if (
+            rollout_depth == 2
+            and self.depth2_equity_gap_max is not None
+            and _equity_gap_top2(view, ranked) > self.depth2_equity_gap_max
+        ):
+            rollout_depth = 1
+            stats.depth2_equity_gated = True
         best = ranked[0]
         best_value = -10**18
         trial_samples: list[list[Tile]] | None = None
@@ -357,9 +375,9 @@ class SearchAgent:
                 _sample_tiles(view.unseen, view.opponent_rack_size, self.rng)
                 for _ in range(self.trials)
             ]
-        if self.rollout_depth == 1 and self.equity_reply_flip:
+        if rollout_depth == 1 and self.equity_reply_flip:
             best = self._evaluate_equity_reply_flip(view, ranked, trial_samples, decision_seed, stats)
-        elif self.rollout_depth == 1:
+        elif rollout_depth == 1:
             equity_value: float | None = None
             trace_candidates: list[CandidateRecord] | None = [] if self.decision_trace else None
             for move in ranked:
@@ -582,6 +600,7 @@ class SearchAgent:
                             stats,
                             started=started,
                             cap_ms=self.rollout_depth_ms_cap,
+                            reply_eval=self.reply_eval,
                         )
                     except (Exception, IllegalMove) as exc:
                         self.rng.setstate(rng_after_sample)
@@ -810,6 +829,15 @@ def _is_root_playout(view: PublicView, move: Move, sampled: list[Tile]) -> bool:
     return len(sampled) == view.opponent_rack_size
 
 
+def _equity_gap_top2(view: PublicView, ranked: list[Move]) -> float:
+    if len(ranked) < 2:
+        return 0.0
+    lex = view.lexicon.name
+    top = equity(view.board, view.rack, ranked[0], lexicon_name=lex)
+    second = equity(view.board, view.rack, ranked[1], lexicon_name=lex)
+    return top - second
+
+
 def _level5_mix_pick(rack_key: tuple[tuple[str, bool], ...], n_choices: int, weights: tuple[float, ...]) -> int:
     """Deterministic mixed reply among top equity lines (approximates LEVEL5 mixing)."""
     rng = random.Random(hash(rack_key) & 0xFFFFFFFF)
@@ -956,6 +984,56 @@ def _max_score_play(plays: list[Move]) -> Move | None:
     return max(plays, key=lambda item: (item.score, tie_key(item)))
 
 
+def _opponent_reply_after_our_move(
+    after,
+    sampled: list[Tile],
+    lexicon,
+    *,
+    reply_eval: str,
+    stats: SearchStats,
+) -> tuple[Move | None, int]:
+    """Opponent reply at ply 1 of a depth-2 trial (max_score or level5_mix)."""
+    reply_started = time.perf_counter()
+    if reply_eval == "level5_mix":
+        reply_plays = generate_plays(after, sampled, lexicon)
+        stats.reply_seconds += time.perf_counter() - reply_started
+        stats.opponent_reply_generations += 1
+        count = len(reply_plays)
+        stats.opponent_legal_moves_total += count
+        if count > stats.opponent_legal_moves_max:
+            stats.opponent_legal_moves_max = count
+        if not reply_plays:
+            return None, 0
+        ranked = sorted(
+            reply_plays,
+            key=lambda reply: (
+                equity(after, sampled, reply, lexicon_name=lexicon.name),
+                reply.score,
+                tie_key(reply),
+            ),
+            reverse=True,
+        )
+        top = ranked[:3]
+        weights = (0.5, 0.3, 0.2)[: len(top)]
+        rack_key = tuple((tile.letter, tile.is_blank) for tile in sampled)
+        pick = _level5_mix_pick(rack_key, len(top), weights)
+        reply = top[pick]
+        reply_score = reply.score if reply.kind == "play" else 0
+        return reply, reply_score
+    reply_search = generate_plays_best(after, sampled, lexicon)
+    stats.reply_seconds += time.perf_counter() - reply_started
+    stats.opponent_reply_generations += 1
+    stats.opponent_reply_play_generations += 1
+    count = reply_search.count
+    stats.opponent_legal_moves_total += count
+    if count > stats.opponent_legal_moves_max:
+        stats.opponent_legal_moves_max = count
+    reply = reply_search.best
+    if reply is None:
+        return None, 0
+    return reply, reply.score
+
+
 def _depth2_trial_value(
     view: PublicView,
     move: Move,
@@ -966,6 +1044,7 @@ def _depth2_trial_value(
     *,
     started: float,
     cap_ms: float,
+    reply_eval: str = "max_score",
 ) -> tuple[float, bool]:
     """One full depth-2 trial. ``(value, False)`` means the cap discarded it.
 
@@ -978,24 +1057,22 @@ def _depth2_trial_value(
     bag: Counter = Counter(view.unseen)
     _subtract_keys(bag, [_tile_key(tile) for tile in sampled])
     rack1 = _tiles_after_play(list(view.rack), move.placements)
-    reply_started = time.perf_counter()
-    reply_search = generate_plays_best(after, sampled, view.lexicon)
-    stats.reply_seconds += time.perf_counter() - reply_started
-    stats.opponent_reply_generations += 1
-    stats.opponent_reply_play_generations += 1
-    stats.opponent_legal_moves_total += reply_search.count
-    if reply_search.count > stats.opponent_legal_moves_max:
-        stats.opponent_legal_moves_max = reply_search.count
     if _cap_reached(started, cap_ms):
         return 0.0, False
-    reply = reply_search.best
+    reply, reply_score = _opponent_reply_after_our_move(
+        after,
+        sampled,
+        view.lexicon,
+        reply_eval=reply_eval,
+        stats=stats,
+    )
+    if _cap_reached(started, cap_ms):
+        return 0.0, False
     board = after
     sim_rack = list(sampled)
-    reply_score = 0
     if reply is not None:
         board = _board_after(after, reply)
         sim_rack = _tiles_after_play(sim_rack, reply.placements)
-        reply_score = reply.score
     if len(sim_rack) < RACK_SIZE and sum(bag.values()) > 0:
         sim_rack.extend(_draw_tiles(bag, min(RACK_SIZE - len(sim_rack), sum(bag.values())), rng))
     if _cap_reached(started, cap_ms):

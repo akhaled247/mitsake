@@ -53,3 +53,29 @@ def test_depth2_search_matches_python_opening(monkeypatch):
     monkeypatch.setenv("SCRABBLE_ENGINE", "rust")
     rust_move = _depth2_agent().choose(view)
     assert py_move.placement_key() == rust_move.placement_key()
+
+
+def test_depth2_pair_trial_samples_matches_python(monkeypatch):
+    """M-92: paired racks across candidates in rust depth-2."""
+    rack = [Tile("A"), Tile("T"), Tile("E"), Tile("S"), Tile("R"), Tile("I"), Tile("N")]
+    view = _view(Board(), rack)
+    kwargs = dict(
+        seed=11,
+        candidates=4,
+        trials=3,
+        exact_endgame=False,
+        reply_eval="max_score",
+        rollout_utility="legacy",
+        rollout_depth=2,
+        rollout_depth_ms_cap=2500.0,
+        reject_score_sacrifice_override=True,
+        pair_trial_samples=True,
+        candidate_pool="equity_score_union",
+    )
+    monkeypatch.setenv("SCRABBLE_ENGINE", "python")
+    py_move = SearchAgent(**kwargs).choose(view)
+    monkeypatch.setenv("SCRABBLE_ENGINE", "rust")
+    rust_agent = SearchAgent(**kwargs)
+    assert rust_agent._rust_rollout_eligible()
+    rust_move = rust_agent.choose(view)
+    assert py_move.placement_key() == rust_move.placement_key()

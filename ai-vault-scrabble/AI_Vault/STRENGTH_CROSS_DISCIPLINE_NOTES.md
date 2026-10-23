@@ -156,3 +156,42 @@ Updated during autonomous P1 / OSS loop. Citations are informal; use for hypothe
 - **Opponent:** `SIMMING_BOT` runs internal MC + endgame; we use shallow depth-2 with union pool + optional trials/ms — **asymmetric sample complexity** (their hidden-state rollouts >> our fixed trial budget).
 - **EX-171–173** on fresh seeds: best confirm **−14.1** (95% CI **−92.2** to **+64.0**); **EX-172** main 20g **−31.6** (**−87.7** to **+24.6**) — CIs always cross zero.
 - **Implication:** Variance dominates; further ms/trials knobs without a new reply-model hypothesis are **low yield** (`D-NWL23-SIM-HALT-CONFIRM`). Next lever is **policy class** (rust depth-2 parity, distributional reply) not panel n alone.
+
+## 2026-10-22 — Rung 13 explore closeout (sessions A–P / M-90–M-105)
+
+**Synthesis:** `M-100_rung13_explore_synthesis.md`. Rung 13 remains **BLOCKED** — no 10g **`significant_win`** on the lead **EX-182** court (+15.3, CI crosses zero).
+
+### Panel courts (mean spread, 95% CI)
+
+| EX | n | Opponent | Mean (95% CI) | Read |
+| --- | --- | --- | --- | --- |
+| **EX-182** | 10g | simming | **+15.3** (−58.7 to +89.3) | **Lead court** (rust path) |
+| **EX-184** | 20g | simming | **−20.6** (−68.2 to +27.1) | Main confirm — high variance |
+| **EX-185** | 4g | simming | **+56.8** (+23.8 to +89.7) | 4g `significant_win`; **Python** depth-2 + `level5_mix`; **100%** depth-2 cap hits |
+| **EX-186** | 4g | simming | **−29.8** (−154.3 to +94.8) | ms=1500 only — ambiguous |
+| **EX-187** | 4g | simming-infer | **−34.3** (−94.7 to +26.2) | **Diagnostic** — do not ladder-clear |
+| **EX-188** | 4g | simming | **+84.3** (−46.5 to +215.0) | `depth2_equity_gap_max=10` — **disables rust**; ambiguous |
+
+### Mechanism / audit
+
+- **Rust vs Python:** Union rust depth-2 (**EX-184**) had **0%** cap hits in main; **EX-185**/**EX-188** force Python rollouts via reply package or equity-gap gate — spreads are **not comparable** to EX-182 without labeling the search backend.
+- **Cap pressure:** Opponent- and path-dependent (EX-187 infer: **54.5%** depth-2 cap hits vs EX-184 **0%**).
+- **M-94 / M-101:** Simming loss replay pass rate **0.875** vs **0.90** bar — **FAIL**; L1 movegen unlikely primary simming loss story.
+- **M-95 / EX-188:** Selective depth-2 skip when rank-1 leads rank-2 by >10 equity — shipped; strength unproven on rust court.
+- **M-98:** Endgame asymmetry — our `solve_exact` vs Macondo negamax / harness `SIMMING_BOT_NO_EG` fallback.
+- **M-99:** Offline reply calibration spec — no champion.
+
+### Live vs dead vs owner-gated
+
+| Bucket | Items |
+| --- | --- |
+| **Live panel kwargs** | **EX-182** lead; **EX-178** backup |
+| **Dead / hold** | Bare ms/trials on EX-166 court; **EX-176** trials=12 **HOLD**; depth-1 `level5_mix` alone (EX-164 crushed) |
+| **Owner-gated** | **EX-189** 10g confirm of EX-185 (`EX-189_nwl23_ex185_10g_confirm_preregistration.md`) — JSON only after owner OK |
+| **Diagnostic only** | **EX-187** vs infer |
+
+### POMDP / game-theory read
+
+- **Nested MC asymmetry** (session 75 note) still binds: simming runs internal MC + EG; our court is shallow depth-2 with fixed trial budget.
+- **EX-185** positive 4g under **full cap hit** suggests reply-model + fallback mix can move spread — but **effort allocation** (Python, cap-bound) differs from rust lead court; promoting without **EX-189** 10g or rust parity would conflate backends.
+- **Do not** interpret EX-188 wide positive CI as adoption signal — n=4, Python-only, CI crosses zero on lower bound in standard ladder sense for 10g confirm.

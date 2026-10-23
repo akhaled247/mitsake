@@ -41,6 +41,20 @@ def test_search_agent_accepts_level5_mix():
     assert agent.reply_eval == "level5_mix"
 
 
+def test_search_agent_accepts_level5_mix_depth2():
+    agent = SearchAgent(
+        seed=9,
+        candidates=4,
+        trials=2,
+        reply_eval="level5_mix",
+        rollout_depth=2,
+        rollout_depth_ms_cap=1200.0,
+        candidate_pool="equity_score_union",
+    )
+    assert agent.reply_eval == "level5_mix"
+    assert agent.rollout_depth == 2
+
+
 def test_rollout_level5_mix_returns_finite():
     lex = load_wordlist(default_lexicon_path())
     board = Board()

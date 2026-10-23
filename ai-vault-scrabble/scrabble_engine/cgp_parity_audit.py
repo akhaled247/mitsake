@@ -175,11 +175,13 @@ def harvest_search_turns(
     cgp_bot_exe: Path | None,
     max_positions: int = 10,
     max_turns: int = 80,
+    search: SearchAgent | None = None,
 ) -> list[tuple[Game, int, int]]:
     """Replay; return (frozen game copy, search seat, turn_index) before each search move."""
     game = Game.new(lexicon, seed=game_seed)
     search_seat = 0 if game_index % 2 == 0 else 1
-    search = _search_agent(game_seed, equity_lead_floor=1e9)
+    if search is None:
+        search = _search_agent(game_seed, equity_lead_floor=1e9)
     captures: list[tuple[Game, int, int]] = []
     turn_index = 0
 
@@ -257,3 +259,28 @@ def level5_opponent_setup(macondo_dir: Path) -> tuple[MacondoOpponentSpec, Path 
     else:
         cgp_bot = cgp_bot_helper_path(macondo_dir)
     return spec, lua, cgp_bot
+
+
+def simming_opponent_setup(macondo_dir: Path) -> tuple[MacondoOpponentSpec, Path | None, Path | None]:
+    spec = get_macondo_opponent("macondo-simming")
+    lua = None
+    cgp_bot = None
+    if spec.oracle == CGP_BOT_ORACLE:
+        cgp_bot = require_cgp_bot_helper(macondo_dir)
+    else:
+        cgp_bot = cgp_bot_helper_path(macondo_dir)
+    return spec, lua, cgp_bot
+
+
+def ex182_search_agent(game_seed: int) -> SearchAgent:
+    """Frozen EX-182 court for simming replays (rust-eligible kwargs; L1 audit is static-only)."""
+    return SearchAgent(
+        seed=game_seed,
+        candidates=12,
+        trials=8,
+        rollout_depth=2,
+        rollout_depth_ms_cap=1200.0,
+        candidate_pool="equity_score_union",
+        reply_eval="max_score",
+        rollout_utility="legacy",
+    )
