@@ -1,7 +1,7 @@
 # EX-189 — EX-185 court 10g confirm vs `macondo-simming` (owner-gated)
 
 **Preregistered:** 2026-10-22 (session N / M-103)  
-**Status:** **prereg only** — **no bench JSON** until owner explicitly approves this 10g panel.
+**Status:** **complete** — `EX-189_10g_confirm_results.md` + bench JSON (owner approved 2026-10-22).
 
 ## Why this exists
 
@@ -53,5 +53,5 @@ $env:MACONDO_CGP_BOT_TIMEOUT_SIM='1200'
 
 ## Owner gate (M-103)
 
-- [ ] Owner reads cap-hit + Python-path notes above and approves 10g wall budget.
-- [ ] Agent runs command only after explicit OK; then add `EX-189_*_results.md` (not part of M-103).
+- [x] Owner reads cap-hit + Python-path notes above and approves 10g wall budget.
+- [x] `EX-189_10g_confirm_results.md` + `bench-external/EX-189_nwl23_ex185_10g_20263491_10games.json`

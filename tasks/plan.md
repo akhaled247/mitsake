@@ -1,14 +1,53 @@
 # Implementation plan: NWL23 ladder — simming rungs + elite exit
 
 **Initiative id:** `NWL23-MACONDO-ELITE`  
-**Active phase:** none — **`S-RUNG13-EXPLOIT-CLOSEOUT`** **DONE** (M-100–M-105, session 85); **`S-RUNG13-EXPLOIT-EXPLORE`** **complete** (M-90–M-99)  
-**Prior phase:** **`S-POMDP-THROUGHPUT`** **complete** (M-71–M-79); **`S-RUNG13-LEAD-CONFIRM`** **HALTED** (`D-NWL23-SIM-HALT-CONFIRM`)  
-**Status:** rung 12 **CLEARED**; rung 13 **BLOCKED**; lead court **EX-182** (+15.3 10g ambiguous); **EX-189** prereg only (owner-gated 10g); **M-20+** deferred until **`significant_win`**  
+**Active phase:** *(none — **S-ENGINE-CORE-V2** **DONE** 2026-10-23)*  
+**Last phase:** **`S-ENGINE-CORE-V2`** (M-110–M-117) — general strength + throughput; simming = regression only  
+**Prior phase:** **`S-RUNG13-EXPLOIT-CLOSEOUT`** **DONE** (M-100–M-105); explore **M-90–M-99** complete  
+**Status:** rung 12 **CLEARED**; rung 13 **BLOCKED** (EX-182 lead **+15.3** ambiguous; EX-189 **+19.4** ambiguous); **M-20+** deferred  
 **Quality contract:** [`CONSTRAINTS.md`](../CONSTRAINTS.md)  
 **Task list:** [`tasks/todo.md`](todo.md)  
-**Specs:** [`docs/spec/strength-phase-s4-macondo-ladder.md`](../docs/spec/strength-phase-s4-macondo-ladder.md), [`docs/plan/benchmark-opponents.md`](../docs/plan/benchmark-opponents.md), [`docs/plan/benchmark-seeds.md`](../docs/plan/benchmark-seeds.md)
+**Specs:** [`docs/spec/SPEC-engine-core-v2.md`](../docs/spec/SPEC-engine-core-v2.md), [`CAPABILITY-MAP-engine-core-v2.md`](../CAPABILITY-MAP-engine-core-v2.md), [`docs/spec/strength-phase-s4-macondo-ladder.md`](../docs/spec/strength-phase-s4-macondo-ladder.md), [`docs/plan/benchmark-opponents.md`](../docs/plan/benchmark-opponents.md), [`docs/plan/benchmark-seeds.md`](../docs/plan/benchmark-seeds.md)
 
 **Victory so far:** EX-151/152 cleared `macondo-level5-prob` with depth-2 @ 1200 ms and `search_candidates=8` (panel court). See `session_checkpoints/2026-10-18-session72-nwl23-rung12-clear-ex151-152.md`.
+
+---
+
+## Phase S-ENGINE-CORE-V2 (**DONE** 2026-10-23)
+
+**Goal:** Improve **general** strength and search **per millisecond** under existing caps—profile first, then throughput + one general search hypothesis, then **multi-rung** regression. **Not** another simming-only exploit tail.
+
+**Spec / map:** [`docs/spec/SPEC-engine-core-v2.md`](../docs/spec/SPEC-engine-core-v2.md) · [`CAPABILITY-MAP-engine-core-v2.md`](../CAPABILITY-MAP-engine-core-v2.md)
+
+**Profiling baseline court (EX-182-class):** rust, depth-2 @ 1200 ms, `candidates=12`, `equity_score_union`, `trials=8`, `max_score` / `legacy`.
+
+**Seed block:** `20263501+` (**EX-190**); simming diagnostic `20263511+` (**EX-190-D**) — see `benchmark-seeds.md`.
+
+### Session table (one prompt ≈ one task)
+
+| Session | Task | Summary | Module |
+| --- | --- | --- | --- |
+| **1** | **M-110** | Profile EX-182 court: cap-hit, ms/decision, gen vs rollout; vault memo | measure |
+| **2** | **M-111** | GADDAG go/no-go memo vs D-003/D-008 from M-110 | measure |
+| **3** | **M-112** | Throughput slice A (highest ROI from M-111) + tests | throughput |
+| **4** | **M-113** | Throughput slice B or micro-bench + whole-game wall vs baseline | throughput |
+| **5** | **M-114** | Prereg **EX-190** — one **general** search knob (not simming reply clone) | search-core |
+| **6** | **M-115** | SC-RUN 4g promotion rung (`macondo-hasty-cgp` default); optional simming diagnostic | ladder-regression |
+| **7** | **M-116** | 10g confirm on promotion rung if SC-RUN mean **> −40** | ladder-regression |
+| **8** | **M-117** | pytest, synthesis, checkpoint, phase exit | exit |
+
+### Out of scope (this phase)
+
+- M-99 offline calibration implementation
+- Root depth-N for N > 2
+- Champion default promotion without adoption bar
+- M-20 rung 14+ unless owner reopens
+
+### Exit (M-117)
+
+- [x] M-110–M-116 artifacts per task acceptance in `tasks/todo.md`
+- [x] `python -m pytest` exit 0 (**363 passed**, 1 skipped)
+- [x] `session_checkpoints/2026-10-23-session94-m117-engine-core-v2-exit.md` + `AGENT_CURRENT.md`
 
 ---
 
@@ -548,7 +587,7 @@ cd ai-vault-scrabble
 ```
 
 ```text
-LOOP|initiative=NWL23-MACONDO-ELITE|phase=S-RUNG13-EXPLOIT-CLOSEOUT|status=DONE|blocked=rung13|next=owner-EX-189-or-deferred-M-20|last_slice=M-105
+LOOP|initiative=NWL23-MACONDO-ELITE|phase=S-ENGINE-CORE-V2|status=DONE|blocked=rung13|next=owner|last_slice=M-117|last_gate=PASS
 ```
 
 ---

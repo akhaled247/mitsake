@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NWL23 — What next? Owner brief</title>
+  <style>
+    :root {
+      --bg: #f6f4ef;
+      --surface: #fff;
+      --ink: #1a1a1a;
+      --muted: #5c5a54;
+      --accent: #1e4d3a;
+      --accent-soft: #e8f2ec;
+      --warn: #8a4b12;
+      --warn-soft: #faf0e4;
+      --border: #ddd8ce;
+      --radius: 10px;
+      --font: "Segoe UI", system-ui, -apple-system, sans-serif;
+      --mono: ui-monospace, "Cascadia Code", Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--font);
+      font-size: 1.05rem;
+      line-height: 1.55;
+      color: var(--ink);
+      background: var(--bg);
+    }
+    .wrap {
+      max-width: 52rem;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 4rem;
+    }
+    header {
+      margin-bottom: 2rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 2px solid var(--border);
+    }
+    h1 {
+      font-size: 1.75rem;
+      font-weight: 650;
+      letter-spacing: -0.02em;
+      margin: 0 0 0.5rem;
+    }
+    .meta {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    h2 {
+      font-size: 1.25rem;
+      margin: 2rem 0 0.75rem;
+      color: var(--accent);
+    }
+    h3 {
+      font-size: 1.05rem;
+      margin: 1.25rem 0 0.5rem;
+    }
+    p { margin: 0.6rem 0; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.35rem;
+      margin: 1rem 0;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+    }
+    .card.recommended {
+      border-color: var(--accent);
+      background: linear-gradient(180deg, var(--accent-soft) 0%, var(--surface) 120px);
+    }
+    .tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 0.2rem 0.5rem;
+      border-radius: 4px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+    .tag.warn {
+      background: var(--warn-soft);
+      color: var(--warn);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+      margin: 0.75rem 0;
+    }
+    th, td {
+      text-align: left;
+      padding: 0.55rem 0.65rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th { font-weight: 600; color: var(--muted); font-size: 0.85rem; }
+    ul, ol { margin: 0.5rem 0; padding-left: 1.35rem; }
+    li { margin: 0.35rem 0; }
+    code, .mono {
+      font-family: var(--mono);
+      font-size: 0.88em;
+      background: #eee9df;
+      padding: 0.1em 0.35em;
+      border-radius: 4px;
+    }
+    .rec-box {
+      background: var(--accent);
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 1.35rem 1.5rem;
+      margin: 1.5rem 0;
+    }
+    .rec-box h2 {
+      color: #fff;
+      margin-top: 0;
+      font-size: 1.15rem;
+    }
+    .rec-box p, .rec-box li { color: rgba(255,255,255,0.95); }
+    .rec-box strong { color: #fff; }
+    footer {
+      margin-top: 2.5rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    a { color: var(--accent); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>What should we do next?</h1>
+      <p class="meta">
+        Initiative <code>NWL23-MACONDO-ELITE</code> · Phase <strong>S-ENGINE-CORE-V2</strong> complete (2026-10-23) ·
+        Rung 13 <strong>blocked</strong> · No active task phase until you choose a track
+      </p>
+    </header>
+
+    <section aria-labelledby="situation">
+      <h2 id="situation">Where things stand</h2>
+      <div class="card">
+        <p>
+          You finished a full <strong>engine core v2</strong> arc: profile the EX-182-class court, defer GADDAG,
+          ship faster rust depth-2 rollouts, and test one general knob (<code>trials=10</code>) on the
+          <strong>promotion</strong> opponent <code>macondo-hasty-cgp</code> (formal NWL23 rung 1), not simming.
+        </p>
+        <table>
+          <thead>
+            <tr>
+              <th>Panel</th>
+              <th>Mean spread (95% CI)</th>
+              <th>Gate</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>EX-190 SC-RUN (4g, hasty-cgp)</td>
+              <td><strong>−18.0</strong> (−93.5 to +57.5)</td>
+              <td>ambiguous</td>
+            </tr>
+            <tr>
+              <td>EX-190 confirm (10g, hasty-cgp)</td>
+              <td><strong>−24.6</strong> (−112.3 to +63.1)</td>
+              <td>ambiguous</td>
+            </tr>
+            <tr>
+              <td>EX-190-D diagnostic (4g, simming)</td>
+              <td><strong>−140.5</strong> (−301.9 to +20.9)</td>
+              <td>crushed</td>
+            </tr>
+            <tr>
+              <td>Lead simming court (EX-182, prior)</td>
+              <td><strong>+15.3</strong> (ambiguous on 10g)</td>
+              <td>rung 13 still <strong>blocked</strong></td>
+            </tr>
+          </tbody>
+        </table>
+        <p>
+          <strong>Throughput wins are real</strong> in-process (fixtures ~7–27% faster after M-112).
+          <strong>Macondo panel wall</strong> is still mostly external opponent time — so promotion panels
+          won’t feel much faster until you change protocol or parallelism, not just search micro-opts.
+        </p>
+      </div>
+    </section>
+
+    <section aria-labelledby="questions">
+      <h2 id="questions">Questions you need to answer</h2>
+      <ol>
+        <li>
+          <strong>What is the primary goal for the next month?</strong>
+          Clear <strong>rung 13 simming</strong> (ladder), improve <strong>rung 1 hasty-cgp</strong> (formal court),
+          or invest in <strong>engineering</strong> (rust path, equity gap, movegen) without a strength bet yet?
+        </li>
+        <li>
+          <strong>Are you willing to run long simming panels?</strong>
+          Simming 4g diagnostic was ~10 minutes wall; full confirm paths can be hours. Budget drives SC-RUN vs 10g vs 20g.
+        </li>
+        <li>
+          <strong>Do you want another “one knob” experiment or a new phase plan?</strong>
+          Vault discipline favors one <code>EX-###</code> per hypothesis with fresh seeds; ad-hoc retries burn seed blocks.
+        </li>
+        <li>
+          <strong>Is EX-189 still on the table?</strong>
+          That path is <strong>owner-gated</strong> in vault (level5_mix / EX-185 court family) — separate from EX-190.
+        </li>
+        <li>
+          <strong>When do rungs 14–18 (M-20+) matter?</strong>
+          Plan says: only after rung 13 <strong>cleared</strong> with confirm <code>significant_win</code> (CI lower &gt; 0).
+        </li>
+      </ol>
+    </section>
+
+    <section aria-labelledby="options">
+      <h2 id="options">Your options (tracks)</h2>
+
+      <div class="card recommended">
+        <span class="tag">Option A — recommended if ladder is the mission</span>
+        <h3>Rung 13 simming — new <code>EX-###</code>, fresh knob</h3>
+        <p>
+          Stay on the <strong>EX-182 lead court</strong> (rust, depth-2 @ 1200 ms, k=12, union, trials=8 baseline)
+          and preregister <strong>one</strong> new change aimed at simming cap-hit / reply modeling — not
+          <code>trials=10</code> (already tested on hasty-cgp) and not <code>level5_mix</code> unless you
+          explicitly reopen that package (EX-189 gate).
+        </p>
+        <p><strong>Examples of distinct hypotheses:</strong></p>
+        <ul>
+          <li>Rust-native <code>depth2_equity_gap_max</code> (EX-188 used Python-only gap gate — ambiguous + slow).</li>
+          <li>Ms-cap or candidate pool tweak <strong>on simming only</strong> with mechanism memo tied to M-110 cap-hit stats.</li>
+          <li>Confirm retry on <strong>new seeds</strong> only if prereg documents why variance should shrink (usually weak alone).</li>
+        </ul>
+        <p><strong>Success bar:</strong> 10g confirm <code>significant_win</code> per <code>classify_prefix_panel</code>.</p>
+        <p><strong>Cost:</strong> High wall time; highest ladder payoff if it works.</p>
+      </div>
+
+      <div class="card">
+        <span class="tag">Option B</span>
+        <h3>Promotion court — improve vs <code>macondo-hasty-cgp</code></h3>
+        <p>
+          EX-190 showed <code>trials=10</code> does <strong>not</strong> lift hasty-cgp (ambiguous negative mean).
+          A new promotion experiment needs a <strong>different</strong> knob and new seeds (e.g. <code>20263521+</code>
+          registered in <code>benchmark-seeds.md</code> first).
+        </p>
+        <p><strong>When this makes sense:</strong> You care about formal rung 1 strength even while simming is blocked.</p>
+        <p><strong>Risk:</strong> Diverges effort from rung 13; doesn’t unblock M-20+.</p>
+      </div>
+
+      <div class="card">
+        <span class="tag">Option C</span>
+        <h3>Engineering slice — no strength panel</h3>
+        <p>
+          Implement <strong>depth2 equity gap in rust</strong> so gap gating doesn’t force Python depth-2 (EX-188 lesson).
+          Or continue throughput (movegen, panel parallelism). Ship with pytest + fixture profiles only.
+        </p>
+        <p><strong>When this makes sense:</strong> You believe the next simming <code>EX-###</code> will fail without rust gap or more ms-cap headroom.</p>
+        <p><strong>Risk:</strong> No spread evidence until a follow-on experiment.</p>
+      </div>
+
+      <div class="card">
+        <span class="tag warn">Option D — gated</span>
+        <h3>EX-189 10g confirm (EX-185 / level5_mix court)</h3>
+        <p>
+          Vault marks this <strong>owner-gated</strong>. Only choose if you still want that simming exploit tail;
+          it’s a different hypothesis family from engine core v2 (reply mixing, cap-hit-heavy).
+        </p>
+        <p><strong>When this makes sense:</strong> You explicitly accept policy-mixed depth-1 under cap and long runtimes.</p>
+      </div>
+
+      <div class="card">
+        <span class="tag warn">Option E — do not do yet</span>
+        <h3>M-20+ rungs 14–18 / elite</h3>
+        <p>
+          Deferred until rung 13 <strong>cleared</strong>. Climbing now violates plan and wastes seeds against stronger opponents while simming court isn’t settled.
+        </p>
+      </div>
+
+      <div class="card">
+        <span class="tag">Option F</span>
+        <h3>M-99 offline calibration</h3>
+        <p>Separate initiative; needs traces and scope in spec. Not a shortcut past rung 13.</p>
+      </div>
+    </section>
+
+    <div class="rec-box" role="region" aria-labelledby="recommendation">
+      <h2 id="recommendation">Recommendation</h2>
+      <p><strong>Primary:</strong> Option A — one new preregistered <code>EX-###</code> on <strong>rung 13 simming</strong>, with a hypothesis that engine core v2 actually enables:</p>
+      <ol>
+        <li>
+          <strong>Short engineering prep (optional, 1 session):</strong> Rust <code>depth2_equity_gap_max</code> parity
+          so the next simming panel keeps <code>SCRABBLE_ENGINE=rust</code> (EX-188 disabled rust).
+        </li>
+        <li>
+          <strong>Strength bet:</strong> Preregister <strong>one</strong> knob — e.g. gap threshold on EX-182 court
+          <em>or</em> a cap-aware trial policy — SC-RUN 4g on a <strong>new</strong> seed block; STOP at −40; 10g only if SC-RUN mean &gt; −40 and CI worth pursuing.
+        </li>
+        <li>
+          <strong>Do not</strong> reopen <code>trials=10</code> as “the” answer; EX-190 already falsified it on promotion court.
+        </li>
+      </ol>
+      <p>
+        <strong>Secondary (if you’re tired of simming wall clock):</strong> Option C for one session, then Option A —
+        avoids another ambiguous 10g on hasty-cgp (Option B) while simming remains the binding ladder constraint.
+      </p>
+      <p>
+        <strong>Decline for now:</strong> EX-189 unless you deliberately want the level5_mix tail; M-20+ until rung 13 clears.
+      </p>
+    </div>
+
+    <section aria-labelledby="howto">
+      <h2 id="howto">How to start the next agent session</h2>
+      <div class="card">
+        <ol>
+          <li>Pick a track (A–F above) and, if strength, the <strong>one-sentence hypothesis</strong>.</li>
+          <li>
+            Ask the agent to add a phase or single task in <code>tasks/todo.md</code> + register seeds in
+            <code>docs/plan/benchmark-seeds.md</code> before any JSON.
+          </li>
+          <li>
+            Point at artifacts:
+            <code>tasks/archive/todo-engine-core-v2-completed.md</code>,
+            <code>AI_Vault/session_checkpoints/2026-10-23-session94-m117-engine-core-v2-exit.md</code>,
+            <code>M-110_profile_bottleneck_memo.md</code>.
+          </li>
+        </ol>
+        <p>
+          Example owner message: <em>“Open phase S-RUNG13-RETRY-2: prereg EX-191 rust equity gap 10.0 on EX-182 simming court, seeds 20263521+.”</em>
+        </p>
+      </div>
+    </section>
+
+    <footer>
+      Generated 2026-10-23 after M-117 phase exit. Source of truth remains vault JSON, prereg md, and
+      <a href="../../tasks/todo.md">tasks/todo.md</a> (paths relative to repo root:
+      <code>docs/plan/nwl23-next-steps-owner-brief.html</code>).
+    </footer>
+  </div>
+</body>
+</html>

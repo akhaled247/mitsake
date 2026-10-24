@@ -171,6 +171,7 @@ Updated during autonomous P1 / OSS loop. Citations are informal; use for hypothe
 | **EX-186** | 4g | simming | **−29.8** (−154.3 to +94.8) | ms=1500 only — ambiguous |
 | **EX-187** | 4g | simming-infer | **−34.3** (−94.7 to +26.2) | **Diagnostic** — do not ladder-clear |
 | **EX-188** | 4g | simming | **+84.3** (−46.5 to +215.0) | `depth2_equity_gap_max=10` — **disables rust**; ambiguous |
+| **EX-189** | 10g | simming | **+19.4** (−34.7 to +73.5) | EX-185 court confirm — **ambiguous**; 4g win did not hold |
 
 ### Mechanism / audit
 
@@ -187,7 +188,7 @@ Updated during autonomous P1 / OSS loop. Citations are informal; use for hypothe
 | --- | --- |
 | **Live panel kwargs** | **EX-182** lead; **EX-178** backup |
 | **Dead / hold** | Bare ms/trials on EX-166 court; **EX-176** trials=12 **HOLD**; depth-1 `level5_mix` alone (EX-164 crushed) |
-| **Owner-gated** | **EX-189** 10g confirm of EX-185 (`EX-189_nwl23_ex185_10g_confirm_preregistration.md`) — JSON only after owner OK |
+| **Owner-gated (ran)** | **EX-189** 10g **+19.4** ambiguous — do **not** promote EX-185 path over **EX-182** rust court |
 | **Diagnostic only** | **EX-187** vs infer |
 
 ### POMDP / game-theory read

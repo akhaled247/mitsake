@@ -18,7 +18,7 @@ from scrabble_engine.agents import SearchAgent
 from scrabble_engine.board import Board
 from scrabble_engine.endgame import public_view_exact_eligible
 from scrabble_engine.game import ENDGAME_DOUBLE, Game
-from scrabble_engine.lexicon import get_cached_lexicon
+from scrabble_engine.lexicon import default_lexicon_path, get_cached_lexicon
 from scrabble_engine.moves import generate_plays, notation
 from scrabble_engine.search_benchmark import build_after_one_greedy_opening
 from scrabble_engine.tiles import Tile, make_bag
@@ -104,6 +104,7 @@ def profile_one(
     isolated_trial_sampling: bool = False,
     rollout_depth: int = 1,
     rollout_depth_ms_cap: float = 2500.0,
+    candidate_pool: str = "equity",
 ) -> dict:
     view = game.public_view(0)
     agent = SearchAgent(
@@ -114,6 +115,9 @@ def profile_one(
         isolated_trial_sampling=isolated_trial_sampling,
         rollout_depth=rollout_depth,
         rollout_depth_ms_cap=rollout_depth_ms_cap,
+        candidate_pool=candidate_pool,
+        reply_eval="max_score",
+        rollout_utility="legacy",
     )
     chosen = agent.choose(view)
     stats = agent.last_stats
@@ -166,6 +170,9 @@ def main() -> None:
     parser.add_argument("--isolated-trial-sampling", action="store_true")
     parser.add_argument("--rollout-depth", type=int, choices=(1, 2), default=1)
     parser.add_argument("--rollout-depth-ms-cap", type=float, default=2500.0)
+    parser.add_argument("--candidates", type=int, default=6)
+    parser.add_argument("--trials", type=int, default=4)
+    parser.add_argument("--search-candidate-pool", default="equity")
     parser.add_argument(
         "--overwrite",
         action="store_true",
@@ -176,14 +183,16 @@ def main() -> None:
     if out.exists() and not args.overwrite:
         print(f"refusing to overwrite {out}; pass --overwrite", file=sys.stderr)
         raise SystemExit(2)
-    lexicon = get_cached_lexicon(str(ROOT / "lexicons" / "enable1.txt"))
+    lexicon = get_cached_lexicon(str(default_lexicon_path()))
     opening_path = ROOT / "AI_Vault" / "experiments" / "sample_opening.json"
     games = {
         "opening_seed7": Game.load(str(opening_path), lexicon),
         "after_one_greedy_opening": build_after_one_greedy_opening(opening_path, lexicon),
         "empty_bag_8_rack_tiles": _empty_bag_above_exact_cap(lexicon),
     }
-    seed, candidates, trials = 0, 6, 4
+    seed = 0
+    candidates = args.candidates
+    trials = args.trials
     # Warm lexicon / trie
     generate_plays(games["opening_seed7"].public_view().board, games["opening_seed7"].public_view().rack, lexicon)
 
@@ -198,6 +207,7 @@ def main() -> None:
             isolated_trial_sampling=args.isolated_trial_sampling,
             rollout_depth=args.rollout_depth,
             rollout_depth_ms_cap=args.rollout_depth_ms_cap,
+            candidate_pool=args.search_candidate_pool,
         )
         for name, game in games.items()
     ]
@@ -206,11 +216,14 @@ def main() -> None:
         "git_head": _git_head(),
         "agents_py_sha256": _agents_sha256(),
         "movegen_backend": "native" if os.environ.get("SCRABBLE_NATIVE") == "1" else "python",
+        "scrabble_engine": os.environ.get("SCRABBLE_ENGINE", "rust"),
+        "frozen_court": "EX-182" if args.candidates == 12 and args.trials == 8 else None,
         "lexicon": lexicon.name,
         "lexicon_size": len(lexicon),
         "seed": seed,
         "candidates": candidates,
         "trials": trials,
+        "search_candidate_pool": args.search_candidate_pool,
         "pair_trial_samples": args.pair_trial_samples,
         "isolated_trial_sampling": args.isolated_trial_sampling,
         "rollout_depth": args.rollout_depth,

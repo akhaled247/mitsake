@@ -1,4 +1,4 @@
-"""Profile EX-166 simming court: rust eligibility vs Python depth-2 and cap-hit rate."""
+"""Profile EX-182 lead court: rust eligibility vs Python depth-2 and cap-hit rate."""
 
 from __future__ import annotations
 
@@ -20,12 +20,13 @@ from scrabble_engine.moves import notation
 from scrabble_engine.search_benchmark import build_after_one_greedy_opening
 from scripts.profile_search_three_positions import _empty_bag_above_exact_cap
 
-# Frozen EX-166 panel kwargs (union + depth-2 @ 1200 ms, trials=8).
-EX166_CANDIDATES = 8
-EX166_TRIALS = 8
-EX166_ROLLOUT_DEPTH = 2
-EX166_MS_CAP = 1200.0
-EX166_POOL = "equity_score_union"
+# Frozen EX-182 lead court (union + depth-2 @ 1200 ms, k=12, trials=8).
+EX182_CANDIDATES = 12
+EX182_TRIALS = 8
+EX182_ROLLOUT_DEPTH = 2
+EX182_MS_CAP = 1200.0
+EX182_POOL = "equity_score_union"
+FROZEN_COURT = "EX-182"
 
 
 def _git_head() -> str | None:
@@ -44,14 +45,14 @@ def _git_head() -> str | None:
     return None
 
 
-def _ex166_agent(seed: int) -> SearchAgent:
+def _ex182_agent(seed: int) -> SearchAgent:
     return SearchAgent(
         seed=seed,
-        candidates=EX166_CANDIDATES,
-        trials=EX166_TRIALS,
-        rollout_depth=EX166_ROLLOUT_DEPTH,
-        rollout_depth_ms_cap=EX166_MS_CAP,
-        candidate_pool=EX166_POOL,
+        candidates=EX182_CANDIDATES,
+        trials=EX182_TRIALS,
+        rollout_depth=EX182_ROLLOUT_DEPTH,
+        rollout_depth_ms_cap=EX182_MS_CAP,
+        candidate_pool=EX182_POOL,
         reply_eval="max_score",
         rollout_utility="legacy",
     )
@@ -59,7 +60,7 @@ def _ex166_agent(seed: int) -> SearchAgent:
 
 def _profile_fixture(name: str, game: Game, *, seed: int) -> dict:
     view = game.public_view(0)
-    agent = _ex166_agent(seed)
+    agent = _ex182_agent(seed)
     chosen = agent.choose(view)
     stats = agent.last_stats
     assert stats is not None
@@ -67,6 +68,7 @@ def _profile_fixture(name: str, game: Game, *, seed: int) -> dict:
         "name": name,
         "exact_eligible": public_view_exact_eligible(view),
         "root_legal_moves": stats.root_legal_moves,
+        "wall_seconds": round(stats.wall_seconds, 6),
         "chosen_notation": notation(view.board, chosen),
         "depth2_cap_hit": stats.depth2_cap_hit,
         "depth2_trials_full": stats.depth2_trials_full,
@@ -78,10 +80,14 @@ def _profile_fixture(name: str, game: Game, *, seed: int) -> dict:
 
 
 def _self_play_decisions(game: Game, *, base_seed: int, max_decisions: int) -> dict:
-    agents = [_ex166_agent(base_seed), _ex166_agent(base_seed + 1)]
+    import time
+
+    agents = [_ex182_agent(base_seed), _ex182_agent(base_seed + 1)]
     cap_hits = 0
     decisions = 0
     rust_eligible_decisions = 0
+    rollout_ms_sum = 0.0
+    started = time.perf_counter()
     while not game.over and decisions < max_decisions:
         player = game.turn
         agent = agents[player]
@@ -93,13 +99,17 @@ def _self_play_decisions(game: Game, *, base_seed: int, max_decisions: int) -> d
         assert stats is not None
         if stats.depth2_cap_hit:
             cap_hits += 1
+        rollout_ms_sum += stats.rollout_elapsed_ms
         game.apply(move)
         decisions += 1
+    wall_seconds = time.perf_counter() - started
     return {
         "decisions": decisions,
         "depth2_cap_hits": cap_hits,
         "depth2_cap_hit_fraction": round(cap_hits / decisions, 4) if decisions else None,
         "rust_rollout_eligible_decisions": rust_eligible_decisions,
+        "wall_seconds": round(wall_seconds, 4),
+        "mean_rollout_elapsed_ms_per_decision": round(rollout_ms_sum / decisions, 3) if decisions else None,
         "game_over": game.over,
         "final_scores": list(game.scores),
     }
@@ -126,18 +136,18 @@ def main() -> None:
         base_seed=20263241,
         max_decisions=36,
     )
-    probe = _ex166_agent(0)
+    probe = _ex182_agent(0)
     report = {
         "git_head": _git_head(),
         "scrabble_engine": os.environ.get("SCRABBLE_ENGINE", "rust"),
         "lexicon": lexicon.name,
-        "frozen_court": "EX-166",
+        "frozen_court": FROZEN_COURT,
         "kwargs": {
-            "search_candidates": EX166_CANDIDATES,
-            "search_trials": EX166_TRIALS,
-            "search_rollout_depth": EX166_ROLLOUT_DEPTH,
-            "search_rollout_depth_ms_cap": EX166_MS_CAP,
-            "search_candidate_pool": EX166_POOL,
+            "search_candidates": EX182_CANDIDATES,
+            "search_trials": EX182_TRIALS,
+            "search_rollout_depth": EX182_ROLLOUT_DEPTH,
+            "search_rollout_depth_ms_cap": EX182_MS_CAP,
+            "search_candidate_pool": EX182_POOL,
         },
         "code_audit": {
             "rust_rollout_eligible_with_union": probe._rust_rollout_eligible(),

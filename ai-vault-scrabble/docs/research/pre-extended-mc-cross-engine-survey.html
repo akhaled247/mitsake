@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mitsake — architecture, benchmarks, and pre–extended MC survey</title>
+  <style>
+    :root {
+      --bg: #0f1419;
+      --surface: #1a2332;
+      --border: #2d3a4f;
+      --text: #e7ecf3;
+      --muted: #9aa8bc;
+      --accent: #6cb6ff;
+      --ok: #3fb950;
+      --warn: #d29922;
+      --no: #f85149;
+      --partial: #a371f7;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: "Segoe UI", system-ui, sans-serif;
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      font-size: 16px;
+    }
+    header {
+      padding: 2rem 1.5rem 1.5rem;
+      max-width: 52rem;
+      margin: 0 auto;
+      border-bottom: 1px solid var(--border);
+    }
+    header h1 { font-size: 1.65rem; margin: 0 0 0.5rem; font-weight: 600; }
+    header .meta { color: var(--muted); font-size: 0.9rem; }
+    main {
+      max-width: 52rem;
+      margin: 0 auto;
+      padding: 1.5rem;
+      padding-bottom: 4rem;
+    }
+    nav.toc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem 1.25rem;
+      margin-bottom: 2rem;
+    }
+    nav.toc h2 { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin: 0 0 0.75rem; }
+    nav.toc ol { margin: 0; padding-left: 1.25rem; }
+    nav.toc a { color: var(--accent); text-decoration: none; }
+    nav.toc a:hover { text-decoration: underline; }
+    section { margin-bottom: 2.5rem; }
+    h2 { font-size: 1.35rem; margin: 2rem 0 1rem; padding-top: 0.5rem; border-top: 1px solid var(--border); }
+    h2:first-of-type { border-top: none; margin-top: 0; }
+    h3 { font-size: 1.05rem; margin: 1.25rem 0 0.5rem; color: var(--accent); }
+    p { margin: 0.6rem 0; }
+    .lead { font-size: 1.05rem; color: var(--muted); }
+    .verdict {
+      border-left: 4px solid var(--accent);
+      padding: 0.75rem 1rem;
+      background: var(--surface);
+      border-radius: 0 8px 8px 0;
+      margin: 1rem 0;
+    }
+    .verdict strong { color: var(--text); }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      margin: 1rem 0;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 0.5rem 0.65rem;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: var(--surface); color: var(--muted); font-weight: 600; }
+    tr:nth-child(even) td { background: rgba(26, 35, 50, 0.5); }
+    code, .mono { font-family: ui-monospace, Consolas, monospace; font-size: 0.88em; }
+    .badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.15rem 0.45rem;
+      border-radius: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .b-yes { background: rgba(63, 185, 80, 0.2); color: var(--ok); }
+    .b-part { background: rgba(163, 113, 247, 0.2); color: var(--partial); }
+    .b-no { background: rgba(248, 81, 73, 0.15); color: var(--no); }
+    .b-warn { background: rgba(210, 153, 34, 0.2); color: var(--warn); }
+    .engine-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem 1.15rem;
+      margin: 1rem 0;
+    }
+    .engine-card header {
+      border: none;
+      padding: 0;
+      margin: 0 0 0.5rem;
+      max-width: none;
+    }
+    .engine-card h3 { margin: 0; color: var(--text); font-size: 1.1rem; }
+    .engine-card .sub { color: var(--muted); font-size: 0.85rem; margin-bottom: 0.75rem; }
+    dl.grid {
+      display: grid;
+      grid-template-columns: 7.5rem 1fr;
+      gap: 0.35rem 1rem;
+      margin: 0.75rem 0 0;
+      font-size: 0.9rem;
+    }
+    dl.grid dt { color: var(--muted); margin: 0; }
+    dl.grid dd { margin: 0; }
+    ul.compact { margin: 0.4rem 0; padding-left: 1.2rem; }
+    ul.compact li { margin: 0.25rem 0; }
+    ol.steps { margin: 0.5rem 0; padding-left: 1.35rem; }
+    ol.steps li { margin: 0.35rem 0; }
+    pre.diagram {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem 1.1rem;
+      font-size: 0.78rem;
+      line-height: 1.45;
+      overflow-x: auto;
+      color: var(--muted);
+    }
+    .part-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin: 2rem 0 0.25rem;
+    }
+    footer {
+      max-width: 52rem;
+      margin: 0 auto;
+      padding: 1rem 1.5rem 2rem;
+      color: var(--muted);
+      font-size: 0.8rem;
+      border-top: 1px solid var(--border);
+    }
+    @media (max-width: 600px) {
+      dl.grid { grid-template-columns: 1fr; }
+      dl.grid dt { font-weight: 600; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Mitsake — architecture, Scrabble benchmarks, and the simming MC question</h1>
+    <p class="meta">
+      <strong>mitsake</strong> (ai-vault-scrabble) · Part I: how the engine works and how OSS opponents compare ·
+      Part II: Macondo <code>macondo-simming</code> (rung 13) spreads and cross-discipline ideas ·
+      Evidence through <strong>EX-189</strong> (2026-10-22)
+    </p>
+  </header>
+
+  <main>
+    <nav class="toc" aria-label="Contents">
+      <h2>Contents</h2>
+      <ol>
+        <li><a href="#architecture">Mitsake architecture (plain language)</a></li>
+        <li><a href="#scrabble-peers">Other Scrabble engines</a></li>
+        <li><a href="#comparability">Why comparisons are not apples-to-apples</a></li>
+        <li><a href="#question">The MC assumption in plain language</a></li>
+        <li><a href="#spreads">What spreads actually say</a></li>
+        <li><a href="#binding">MC count vs policy class</a></li>
+        <li><a href="#before-mc">Levers before long MC panels</a></li>
+        <li><a href="#engines">Cross-engine lessons (chess / Go / RL)</a></li>
+        <li><a href="#summary-matrix">Summary matrix</a></li>
+        <li><a href="#recommend">Practical ordering</a></li>
+      </ol>
+    </nav>
+
+    <p class="part-label">Part I — Mitsake and Scrabble OSS</p>
+
+    <section id="architecture">
+      <h2>1. Mitsake architecture (plain language)</h2>
+      <p class="lead">
+        Mitsake is a <strong>research Scrabble engine</strong>: Python core, optional <strong>Rust</strong> crate
+        (<code>scrabble_native</code>) on hot paths. It plays legal WESPA-style games, runs reproducible self-play and strength panels,
+        and faces <strong>Macondo as an external opponent</strong>—it does not embed Quackle or Macondo source.
+      </p>
+
+      <h3>1.1 Rules and game state</h3>
+      <p>
+        The bottom layer is a <strong>game simulator</strong>: board, bag, racks, scoring, exchanges, passes, 50-point bingo,
+        six zero-score turns, and WESPA-style <strong>going-out</strong> scoring (default: the player who goes out adds twice the opponent’s leftover rack value).
+        Games are <strong>seeded</strong> so tile order and internal randomness are reproducible.
+      </p>
+      <p>
+        Each side only sees a <strong>public view</strong>: board, your rack, how many tiles are unseen (bag + opponent’s hidden rack), and the lexicon.
+        <strong>No agent reads the opponent’s true rack</strong>—that is the imperfect-information contract.
+      </p>
+
+      <h3>1.2 Lexicon and move generation</h3>
+      <p>
+        Legal words come from a <strong>lexicon</strong> (formal ladder work uses <strong>NWL23</strong>, exported from Macondo’s word graph for alignment).
+        Move generation uses an <strong>anchor-limited trie</strong> walk, validated against an independent enumerator—not a GADDAG like Quackle/Macondo
+        (decision <strong>D-003</strong>: correctness before raw speed).
+      </p>
+      <p>The engine lists legal plays (and exchanges when stuck), scores them, and can rank them.</p>
+
+      <h3>1.3 Evaluation (static move quality)</h3>
+      <p>
+        Moves get a <strong>static equity</strong> score: immediate points plus <strong>leave value</strong> (tiles kept on the rack).
+        For NWL23, leaves can load from Macondo-compatible <code>.klv2</code> tables; older work used a small handcrafted placeholder table in
+        <code>evaluate.py</code>. Equity can include an <strong>opening triple-word exposure</strong> penalty when aligned to a given Macondo static bot.
+      </p>
+      <p>
+        This is <strong>not</strong> a trained neural net—it is table/heuristic evaluation, similar in <em>role</em> to Quackle/Macondo static equity,
+        but not copied from their strategy files.
+      </p>
+
+      <h3>1.4 Agents</h3>
+      <p>Several agents share <code>choose(public_view) → move</code>:</p>
+      <table>
+        <thead>
+          <tr><th>Agent</th><th>Behavior (simplified)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>random</code> / <code>greedy</code></td><td>Baselines for tests.</td></tr>
+          <tr><td><code>heuristic</code></td><td>Best <strong>equity</strong> among all legal plays (fast internal reference).</td></tr>
+          <tr><td><code>search</code></td><td><strong>Champion</strong> path: lookahead under hidden information (<code>SearchAgent</code>).</td></tr>
+        </tbody>
+      </table>
+
+      <h3>1.5 SearchAgent — champion decision loop</h3>
+      <ol class="steps">
+        <li><strong>Exact endgame (optional):</strong> If eligible, <code>solve_exact</code> (Rust or Python) may return the move without MC.</li>
+        <li><strong>Generate</strong> legal plays (Rust or Python).</li>
+        <li><strong>Shortlist</strong> top <em>k</em> candidates (usually by equity; sometimes equity ∪ top-score union pool).</li>
+        <li>For each candidate, run <strong>Monte Carlo trials</strong>: sample a possible <strong>opponent rack</strong> from the unseen multiset (bag + hidden rack—you only know combined counts).</li>
+        <li>Simulate a <strong>reply</strong> via <code>reply_eval</code> (<code>max_score</code>, <code>max_equity</code>, <code>level5_mix</code>, …).</li>
+        <li>Optional <strong>depth-2</strong>: after reply, a counter-play and a simple spread + leave score—not nested sim like Macondo simming.</li>
+        <li><strong>Aggregate</strong> trial means; pick winner with guards (e.g. equity rank-1 unless rollout clearly wins; score-sacrifice guard EX-041).</li>
+        <li>Honor <strong>per-decision ms cap</strong> (<code>rollout_depth_ms_cap</code>); on timeout, fall back to shallower search (cap-hit telemetry in panel JSON).</li>
+      </ol>
+      <p>
+        So Mitsake search is <strong>“equity shortlist + sample hidden racks + shallow rollout”</strong>, not a deep tree of nested Monte Carlo across the game.
+        <code>SCRABBLE_ENGINE=rust</code> (default) accelerates movegen/rollouts when kwargs match the native bridge; some courts force Python depth-2 (different cap-hit behavior—label backends when reading spreads).
+      </p>
+
+      <h3>1.6 Matches, harness, and vault</h3>
+      <ul class="compact">
+        <li><strong>Internal:</strong> <code>match_eval</code>, self-play, strength panels on fixed seed blocks (<code>docs/plan/benchmark-seeds.md</code>).</li>
+        <li><strong>External:</strong> spawn Macondo / CGP-bot helpers, exchange <strong>CGP</strong> positions, record spreads in <code>AI_Vault/experiments/bench-external/</code>.</li>
+        <li><strong>Discipline:</strong> frozen kwargs per <code>EX-###</code>, preregistered panels, 95% CI on mean spread—not ad hoc “max strength” settings.</li>
+      </ul>
+
+      <h3>1.7 Data flow (sketch)</h3>
+      <pre class="diagram">Public view (board, rack, unseen counts)
+        │
+        ├─► Movegen + lexicon ──► Equity / klv2
+        │
+        ├─► Exact endgame eligible? ──► solve_exact ──► move
+        │
+        └─► SearchAgent: top-k candidates
+                 │
+                 └─► MC trials → sample opponent rack → reply policy → (depth-2 counter)
+                          │
+                          └─► pick move ──► full game vs Macondo (CGP harness)</pre>
+    </section>
+
+    <section id="scrabble-peers">
+      <h2>2. Other Scrabble engines (how they relate)</h2>
+      <table>
+        <thead>
+          <tr><th>Engine</th><th>Rough idea</th><th>Relation to Mitsake</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Quackle</strong></td>
+            <td>Classic OSS; GADDAG movegen; tiered <strong>simulation</strong> and equity</td>
+            <td>External benchmark only (<strong>D-S3-Q</strong> HALT: no fair ENABLE binary in tree). No shared code.</td>
+          </tr>
+          <tr>
+            <td><strong>Macondo</strong></td>
+            <td>Modern OSS; <code>kwg</code> lexicon; bot <strong>ladder</strong> HASTY → levels → <strong>simming</strong> + negamax EG</td>
+            <td>Primary <strong>ladder opponent</strong>; CGP <code>BestPlay</code> oracle for static bots.</td>
+          </tr>
+          <tr>
+            <td><strong>BestBot / proprietary</strong></td>
+            <td>Strong club/commercial engines</td>
+            <td>Out of repo; often Collins/CSW and undisclosed sim depth—not current north star.</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        README ambition: strongest <strong>open-source</strong> engine on reproducible <strong>Macondo ladder</strong> benchmarks—not “same binary as Quackle on ENABLE.”
+      </p>
+    </section>
+
+    <section id="comparability">
+      <h2>3. Why comparisons are not apples-to-apples</h2>
+      <p class="lead">A fair read needs the same lexicon, opponent id, oracle path, time limits, and frozen court kwargs—not “Mitsake vs Macondo” in the abstract.</p>
+
+      <h3>Lexicon and word judge</h3>
+      <ul class="compact">
+        <li>Formal Mitsake ladder: <strong>NWL23</strong>; legacy panels: <strong>ENABLE</strong>.</li>
+        <li>Quackle ships Collins/NASPA binaries; Macondo defaults <strong>NWL23</strong> + <code>.kwg</code>.</li>
+        <li>Wins on one list do not transfer (<strong>D-NWL23-SUPERSEDE</strong>).</li>
+      </ul>
+
+      <h3>Which “engine” (bot tier)</h3>
+      <p>
+        Macondo is a <strong>ladder of bot codes</strong> (<code>HASTY_BOT</code>, <code>NO_LEAVE_BOT</code>, level bots, <code>SIMMING_BOT</code>, …)—each is a different <strong>policy class</strong>.
+        Beating static HASTY/CGP rungs does not imply clearing <code>macondo-simming</code> (nested MC + endgame inside Macondo).
+      </p>
+
+      <h3>Search architecture</h3>
+      <table>
+        <thead>
+          <tr><th>Dimension</th><th>Quackle / Macondo simming (typical)</th><th>Mitsake champion</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Hidden rack</td><td>MC / inference inside their sim stack</td><td>Small fixed <strong>trial count</strong> at root</td></tr>
+          <tr><td>Depth</td><td>Nested sim plies, many candidates</td><td><strong>1–2 ply</strong> rollout + ms cap</td></tr>
+          <tr><td>Reply</td><td>Bot-specific equity / mixtures</td><td>Approximations (<code>level5_mix</code>, …)</td></tr>
+          <tr><td>Endgame</td><td>Macondo <strong>negamax</strong> on simming path</td><td><code>solve_exact</code> (different algorithm; harness <code>SIMMING_BOT_NO_EG</code> when &lt;2 plies—<strong>M-98</strong>)</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Macondo oracle path</h3>
+      <p>
+        Static bots: <strong>Lua <code>gen</code></strong> vs <strong>CGP <code>BestPlay</code></strong> diverge on a meaningful fraction of positions.
+        Formal NWL23 rungs use CGP; lua panels are diagnostic only—spreads are not interchangeable across oracles.
+      </p>
+
+      <h3>Randomness and seating</h3>
+      <ul class="compact">
+        <li>Mitsake owns bag order via <code>Game.new(seed)</code>; Macondo does <strong>not</strong> share the same PRNG (<code>docs/plan/bench-external-protocol.md</code>).</li>
+        <li>Cross-engine play is paired by <strong>CGP protocol</strong> and documented seeds, not identical tile streams unless engineered.</li>
+        <li>Search sits on <strong>even</strong> game index in <code>match_eval</code> / external panels—seat alternation matters.</li>
+      </ul>
+
+      <h3>Movegen, evaluation, time, integration</h3>
+      <ul class="compact">
+        <li><strong>Movegen:</strong> GADDAG (peers) vs trie enumerator (Mitsake)—parity audits (EX-147, M-94) suggest losses are usually not wholesale illegal tops, but candidate caps still differ.</li>
+        <li><strong>Equity:</strong> even with <code>NWL23.klv2</code>, exposure and bot-alignment choices move spread; static rungs need <strong>policy alignment</strong> (EX-122, EX-150).</li>
+        <li><strong>Time:</strong> simming may use long CGP timeouts (e.g. 600 s class) while Mitsake panels use ~<strong>1200 ms</strong> decision caps with fallback—same calendar time ≠ same search.</li>
+        <li><strong>Integration:</strong> external process only—two binaries, two config stacks, two lexicon files.</li>
+        <li><strong>Product:</strong> Mitsake targets WESPA going-out; CSW24 / clocks / resignation are roadmap (<strong>RESEARCH_ROADMAP</strong> F), not parity today.</li>
+      </ul>
+
+      <div class="verdict">
+        <strong>Checklist for a defensible panel:</strong> lexicon label on both sides · <code>--macondo-opponent</code> id / BotCode ·
+        CGP oracle documented · both sides’ think limits · frozen <code>SearchAgent</code> kwargs · preregistered seed block.
+        Even then you measure <strong>spread under asymmetric POMDP search</strong>, not abstract “strength.”
+      </div>
+    </section>
+
+    <p class="part-label">Part II — Simming spreads and cross-discipline ideas</p>
+
+    <section id="question">
+      <h2>4. The assumption in plain language</h2>
+      <p class="lead">
+        You are asking: given current ladder spreads vs Macondo’s <em>simming</em> bot, is it reasonable to believe that
+        only much heavier Monte Carlo (more trials, longer think time, bigger panels) can close the gap—or are there still
+        techniques from other game-AI traditions worth trying first?
+      </p>
+      <div class="verdict">
+        <strong>Short answer:</strong> Spreads do <em>not</em> show a stable blowout loss at the simming rung; they show
+        <strong>small positive means with very wide confidence intervals</strong> and a structural
+        <strong>policy-class mismatch</strong> (Macondo runs nested MC + endgame; Mitsake runs shallow depth-2 with a fixed trial budget).
+        So “we must run enormous MC” is <strong>partly</strong> fair as a <em>time-budget</em> story, but
+        <strong>unfair</strong> as a claim that <em>only</em> more MC trials—without changing reply model, rollout speed, or hierarchy—are left on the table.
+        Vault decision <code>D-NWL23-SIM-HALT-CONFIRM</code> already labels bare ms/trials fishing as low yield; that is consistent with the spread picture, not contradictory to it.
+      </div>
+    </section>
+
+    <section id="spreads">
+      <h2>5. What spreads actually say (vs <code>macondo-simming</code>)</h2>
+      <p>
+        Ladder gates use <strong>mean game spread</strong> with <strong>95% CI</strong> on preregistered panels.
+        Rung 13 remains <strong>BLOCKED</strong>: no confirm panel has achieved <code>significant_win</code> (CI lower &gt; 0).
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>Panel</th>
+            <th>n</th>
+            <th>Mean spread (95% CI)</th>
+            <th>Read</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>EX-182</strong> (lead court, rust path)</td>
+            <td>10g</td>
+            <td><strong>+15.3</strong> (−58.7 to +89.3)</td>
+            <td>Ambiguous; best rust-aligned court</td>
+          </tr>
+          <tr>
+            <td><strong>EX-189</strong> (EX-185 confirm)</td>
+            <td>10g</td>
+            <td><strong>+19.4</strong> (−34.7 to +73.5)</td>
+            <td>4g optimism (+56.8) did not hold; still ambiguous</td>
+          </tr>
+          <tr>
+            <td><strong>EX-184</strong> (main)</td>
+            <td>20g</td>
+            <td><strong>−20.6</strong> (−68.2 to +27.1)</td>
+            <td>High variance; mean slightly negative but CI crosses zero</td>
+          </tr>
+          <tr>
+            <td><strong>EX-185</strong> SC-RUN</td>
+            <td>4g</td>
+            <td><strong>+56.8</strong> (+23.8 to +89.7)</td>
+            <td>Prefix-only win; Python depth-2, ~100% cap hits</td>
+          </tr>
+          <tr>
+            <td>EX-171–173 confirm tree</td>
+            <td>10–20g</td>
+            <td>Best ~<strong>−14</strong> to <strong>−32</strong> (CIs always cross 0)</td>
+            <td>Variance-dominated; halted ms/trials confirms</td>
+          </tr>
+        </tbody>
+      </table>
+      <h3>Contrast: weaker Macondo rungs (not simming)</h3>
+      <p>
+        Against static/heuristic opponents, Mitsake has cleared panels (e.g. <strong>EX-048</strong> vs HASTY: main mean
+        <strong>+24.1</strong>; <strong>EX-151/152</strong> depth-2 + k=8 vs level-style bots: significant wins).
+        The simming rung is a <strong>different opponent class</strong>, not a small incremental step.
+      </p>
+      <h3>Statistical read</h3>
+      <ul class="compact">
+        <li><strong>Not evidence of a fixed −50 pt deficit.</strong> Point estimates are often slightly positive; uncertainty is huge (fat-tailed losses in single games).</li>
+        <li><strong>Not evidence of parity.</strong> No panel has met the ladder’s <code>significant_win</code> bar at n=10+.</li>
+        <li><strong>Extended MC panels</strong> (more games) mainly <em>narrow CIs</em>; they do not fix <em>model bias</em> if rollouts use the wrong opponent reply (see EX-071: more trials hurt vs near-deterministic HASTY).</li>
+      </ul>
+    </section>
+
+    <section id="binding">
+      <h2>6. What is binding: MC count vs policy class</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Factor</th>
+            <th>Macondo simming</th>
+            <th>Mitsake (typical rung-13 court)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Hidden rack</td>
+            <td>MC over unseen tiles</td>
+            <td>MC trials (e.g. 4–8) in depth-2 rollout</td>
+          </tr>
+          <tr>
+            <td>Search depth</td>
+            <td>Nested sim + optional <strong>negamax endgame</strong></td>
+            <td>Depth-2 @ ms cap; <strong>no nested MC</strong></td>
+          </tr>
+          <tr>
+            <td>Reply in rollout</td>
+            <td>Elite / level-k mixture inside Macondo</td>
+            <td><code>level5_mix</code>, <code>max_equity</code>, etc.—approximations</td>
+          </tr>
+          <tr>
+            <td>Wall clock</td>
+            <td>External process; opponent think not paired to our cap</td>
+            <td>Paired study caps (~1200 ms/decision class); cap hits force depth-1 fallback</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        Cross-discipline framing in the vault: this is <strong>level-k vs best-response asymmetry</strong> and
+        <strong>POMDP particle budget</strong> under misspecified transition (reply) model—not merely “we need √N more samples.”
+        Simming loss audit (<strong>M-94/M-101</strong>): L1 movegen aligns ~87.5% on loss trajectories—primary gap is unlikely wholesale illegal tops; reply/rollout and effort allocation matter more.
+      </p>
+    </section>
+
+    <section id="before-mc">
+      <h2>7. Levers before committing to long MC panels</h2>
+      <p>These are <em>possible</em> next steps grounded in repo state and experiments—not promises of ladder clear.</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Lever</th>
+            <th>Status in mitsake</th>
+            <th>Feasibility</th>
+            <th>Why it might move spread without “extensive MC”</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Rust depth-2 parity</strong> (same policy, faster rollouts)</td>
+            <td><span class="badge b-part">Partial</span> EX-184 rust main; Python forced for some courts</td>
+            <td><span class="badge b-yes">High</span></td>
+            <td>More effective trials per ms cap (EX-048 analogy: implementation speed changed outcome vs HASTY)</td>
+          </tr>
+          <tr>
+            <td><strong>Offline reply calibration</strong> (M-99)</td>
+            <td><span class="badge b-no">Spec only</span></td>
+            <td><span class="badge b-yes">High</span></td>
+            <td>Fit reply distribution from Macondo CGP traces; reduces bias vs raising trial count</td>
+          </tr>
+          <tr>
+            <td><strong>Selective depth-2</strong> (<code>depth2_equity_gap_max</code>, M-95)</td>
+            <td><span class="badge b-yes">Shipped</span> EX-188 probe</td>
+            <td><span class="badge b-warn">Medium</span></td>
+            <td>Cuts cap-hit mass; currently disables rust for whole game—engineering tradeoff</td>
+          </tr>
+          <tr>
+            <td><strong>Endgame module alignment</strong> (M-98)</td>
+            <td><span class="badge b-part">Both strong, different</span> <code>solve_exact</code> vs Macondo negamax</td>
+            <td><span class="badge b-warn">Medium</span></td>
+            <td>Hierarchical “options” fix; harness falls back when &lt;2 EG plies</td>
+          </tr>
+          <tr>
+            <td><strong>Opponent-policy alignment</strong> (equity-static vs rollout reply)</td>
+            <td><span class="badge b-part">Learned per rung</span> EX-122, EX-150</td>
+            <td><span class="badge b-yes">High</span> for static bots; <span class="badge b-warn">Medium</span> for simming</td>
+            <td>Beating HASTY needed alignment more than depth; simming needs distributional reply</td>
+          </tr>
+          <tr>
+            <td><strong>Neural value / policy net</strong> (AlphaZero-style)</td>
+            <td><span class="badge b-no">Not started</span> RESEARCH_ROADMAP milestone E</td>
+            <td><span class="badge b-no">Low near-term</span></td>
+            <td>Data path and training budget absent; search still slower than heuristic baseline</td>
+          </tr>
+          <tr>
+            <td><strong>More ladder games only</strong></td>
+            <td>Ongoing panels</td>
+            <td><span class="badge b-yes">High cost</span></td>
+            <td>Discriminates signal from noise <em>if</em> policy class is stable; vault halted knob-only confirms</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="engines">
+      <h2>8. Cross-engine lessons (chess / Go / RL — what we could possibly learn)</h2>
+      <p class="lead">
+        Each block: <strong>idea</strong> → <strong>mitsake today</strong> → <strong>feasibility</strong> for beating Macondo simming
+        <em>before</em> betting everything on multi-hour MC panels.
+        “Torch” is read as the <strong>PyTorch / deep-learning training stack</strong> used by many modern engines—not a separate Scrabble bot.
+      </p>
+
+      <article class="engine-card" id="stockfish">
+        <header><h3>Stockfish</h3></header>
+        <p class="sub">Chess · alpha–beta + NNUE + huge move pruning · perfect information</p>
+        <dl class="grid">
+          <dt>Learn</dt>
+          <dd>
+            <ul class="compact">
+              <li><strong>Anytime search:</strong> iterative deepening, aspiration windows, fail-soft extensions—maximize value per millisecond.</li>
+              <li><strong>Evaluation split:</strong> fast NNUE for leaf/static vs slow search for tactics—analogous to equity+klv2 vs rollout.</li>
+              <li><strong>Transposition tables &amp; move ordering:</strong> reuse subtrees; killer/history heuristics—critical when branching factor is large.</li>
+              <li><strong>Syzygy endgame tables:</strong> replace search in terminal region—like exact endgame solver when eligible.</li>
+            </ul>
+          </dd>
+          <dt>In mitsake?</dt>
+          <dd><span class="badge b-part">Partial</span> Rust movegen/search speedup; exact endgame; no TT at Scrabble scale; no NNUE.</dd>
+          <dt>Feasible?</dt>
+          <dd><span class="badge b-yes">Yes (selective)</span> Speed + selective depth-2 + EG module parity are the Stockfish-shaped wins. Full chess-style alpha–beta on Scrabble move DAG is non-trivial (chance nodes, bag).</dd>
+        </dl>
+      </article>
+
+      <article class="engine-card" id="alphazero">
+        <header><h3>AlphaZero / AlphaGo Zero</h3></header>
+        <p class="sub">MCTS + policy/value network · self-play · perfect / sampled imperfection</p>
+        <dl class="grid">
+          <dt>Learn</dt>
+          <dd>
+            <ul class="compact">
+              <li><strong>Learned prior:</strong> network proposes moves; MCTS refines—reduces need for brute-force width.</li>
+              <li><strong>Value head:</strong> truncate rollouts early with V(s)—Scrabble analogue: learned equity beyond klv2.</li>
+              <li><strong>Self-play curriculum:</strong> distribution shifts toward hardest errors.</li>
+            </ul>
+          </dd>
+          <dt>In mitsake?</dt>
+          <dd><span class="badge b-no">No</span> Roadmap milestone E not started; no self-play dataset.</dd>
+          <dt>Feasible?</dt>
+          <dd><span class="badge b-warn">Medium–long</span> Theoretically strongest long-term “Stockfish-of-Scrabble” path per README ambition—but <em>not</em> a short pre-MC bet; needs infrastructure Macondo/Quackle don’t require for ladder panels.</dd>
+        </dl>
+      </article>
+
+      <article class="engine-card" id="torch">
+        <header><h3>PyTorch / “Torch” stack</h3></header>
+        <p class="sub">Training infra for nets used by Leela, KataGo, many reimplementations</p>
+        <dl class="grid">
+          <dt>Learn</dt>
+          <dd>
+            <ul class="compact">
+              <li><strong>Batch self-play workers</strong> + GPU inference for leaf evaluation.</li>
+              <li><strong>Distillation:</strong> train small net to mimic Macondo simming replies (offline, M-99++).</li>
+              <li><strong>ONNX/runtime</strong> for fast inference inside Rust search loop.</li>
+            </ul>
+          </dd>
+          <dt>In mitsake?</dt>
+          <dd><span class="badge b-no">No</span> No training pipeline in repo.</dd>
+          <dt>Feasible?</dt>
+          <dd><span class="badge b-part">Hybrid feasible</span> <em>Reply distillation</em> from CGP traces is smaller than full AlphaZero; full GPU self-play is a program, not a knob.</dd>
+        </dl>
+      </article>
+
+      <article class="engine-card" id="quackle">
+        <header><h3>Quackle</h3></header>
+        <p class="sub">Scrabble · GADDAG movegen · static equity · simulation tiers</p>
+        <dl class="grid">
+          <dt>Learn</dt>
+          <dd>
+            <ul class="compact">
+              <li><strong>Domain-native move representation</strong> and equity layers—what to copy before reinventing.</li>
+              <li><strong>Simulation knobs</strong> (plies, candidates)—benchmark opponent only here (D-S3-Q HALT: no fair ENABLE binary yet).</li>
+              <li><strong>Leave models &amp; inference</strong> as frozen tables—mitsake already uses klv2 alignment work (EX-105/112).</li>
+            </ul>
+          </dd>
+          <dt>In mitsake?</dt>
+          <dd><span class="badge b-part">Conceptual</span> Independent equity/leave; external bench spike halted.</dd>
+          <dt>Feasible?</dt>
+          <dd><span class="badge b-yes">Yes for ideas</span> Audit Quackle simulation policy vs Macondo simming for <em>reply-model</em> hypotheses—not for importing code (repo rule).</dd>
+        </dl>
+      </article>
+
+      <article class="engine-card" id="macondo">
+        <header><h3>Macondo</h3></header>
+        <p class="sub">Scrabble · kwg lexicon · bot ladder · elite simming + endgame</p>
+        <dl class="grid">
+          <dt>Learn</dt>
+          <dd>
+            <ul class="compact">
+              <li><strong>Ground-truth opponent:</strong> CGP <code>BestPlay</code> oracle for static bots; simming as nested MC reference.</li>
+              <li><strong>Hierarchical controller:</strong> sim opening/midgame, negamax when bag small—mitsake mirrors with <code>solve_exact</code> but not same algorithm (M-98).</li>
+              <li><strong>Leave files (.klv2)</strong> as part of MDP spec—vendor/fallback lessons (ENABLE1/NWL23).</li>
+              <li><strong>What not to copy blindly:</strong> Lua HASTY gen ≠ CGP BestPlay (~14% smoke); ladder uses CGP for formal rungs.</li>
+            </ul>
+          </dd>
+          <dt>In mitsake?</dt>
+          <dd><span class="badge b-yes">Yes</span> External opponent + policy alignment docs; simming panels ongoing.</dd>
+          <dt>Feasible?</dt>
+          <dd><span class="badge b-yes">Yes</span> Closest “textbook” for rung 13: match <em>policy class</em> or accept asymmetric sample complexity.</dd>
+        </dl>
+      </article>
+
+      <article class="engine-card" id="katago">
+        <header><h3>KataGo</h3></header>
+        <p class="sub">Go · MCTS + neural net · ownership / score belief · distributed training</p>
+        <dl class="grid">
+          <dt>Learn</dt>
+          <dd>
+            <ul class="compact">
+              <li><strong>Playout policy:</strong> net-guided sampling beats uniform random rollouts.</li>
+              <li><strong>Uncertainty-aware targets:</strong> predict score margin distributions—fits fat-tailed Scrabble spreads.</li>
+              <li><strong>Human SL pretrain</strong> then RL—data-efficient warm start.</li>
+              <li><strong>Efficient MCTS:</strong> virtual loss, tree reuse—if Mitsake ever runs true tree search over chance.</li>
+            </ul>
+          </dd>
+          <dt>In mitsake?</dt>
+          <dd><span class="badge b-no">No</span> Flat MC over candidate roots, not KataGo-style tree.</dd>
+          <dt>Feasible?</dt>
+          <dd><span class="badge b-part">Ideas yes, full stack no</span> Offline reply model + entropy-aware reply mixture is the lightweight KataGo-shaped step.</dd>
+        </dl>
+      </article>
+
+      <article class="engine-card" id="leela">
+        <header><h3>Leela Zero / Leela Chess</h3></header>
+        <p class="sub">Open distributed self-play · policy/value CNNs</p>
+        <dl class="grid">
+          <dt>Learn</dt>
+          <dd>
+            <ul class="compact">
+              <li><strong>Community training loops</strong> and gating matches for promotion—analogous to EX-### ladder discipline.</li>
+              <li><strong>Open weights + engine wrapper</strong>— reproducibility culture aligned with vault artifacts.</li>
+            </ul>
+          </dd>
+          <dt>In mitsake?</dt>
+          <dd><span class="badge b-part">Process only</span> Prereg panels, seeds, JSON artifacts mirror this culture.</dd>
+          <dt>Feasible?</dt>
+          <dd><span class="badge b-warn">Long horizon</span> Unless scope expands to learning milestone E.</dd>
+        </dl>
+      </article>
+
+      <article class="engine-card" id="deepmind">
+        <header><h3>Google DeepMind (general)</h3></header>
+        <p class="sub">AlphaGo, MuZero, Player of Games, stochastic / imperfect-info research</p>
+        <dl class="grid">
+          <dt>Learn</dt>
+          <dd>
+            <ul class="compact">
+              <li><strong>Imperfect information:</strong> belief states, IS-MCTS, opponent modeling—directly relevant to hidden rack.</li>
+              <li><strong>MuZero:</strong> learn dynamics model—extreme for Scrabble lexicon size but inspires <em>learned reply model</em> instead of full physics.</li>
+              <li><strong>Policy-space response oracles</strong> (academic)—fit empirical Macondo reply (M-99 fictitious-play scope).</li>
+            </ul>
+          </dd>
+          <dt>In mitsake?</dt>
+          <dd><span class="badge b-part">Framing</span> POMDP notes in vault; no IS-MCTS implementation.</dd>
+          <dt>Feasible?</dt>
+          <dd><span class="badge b-part">Medium</span> Empirical opponent modeling is feasible; full MuZero is not a pre-MC shortcut.</dd>
+        </dl>
+      </article>
+
+      <article class="engine-card" id="openai">
+        <header><h3>OpenAI (game AI lineage)</h3></header>
+        <p class="sub">Dota 2 team (Five), rubik’s cube, large-scale RL engineering</p>
+        <dl class="grid">
+          <dt>Learn</dt>
+          <dd>
+            <ul class="compact">
+              <li><strong>Scale engineering:</strong> rollouts/sec, async actors—mitsake’s rust path and paired caps are the local version.</li>
+              <li><strong>Human preference / critique</strong>—not applicable to ladder spread gates.</li>
+              <li><strong>Do not over-index:</strong> team-scale RL is not the constraint on a research repo vs Macondo exe.</li>
+            </ul>
+          </dd>
+          <dt>In mitsake?</dt>
+          <dd><span class="badge b-part">Throughput focus</span> M-72–74, pair trials blocked on rust parity.</dd>
+          <dt>Feasible?</dt>
+          <dd><span class="badge b-yes">Yes (engineering)</span> Faster rollouts → same wall clock, richer MC <em>effective</em> sample size.</dd>
+        </dl>
+      </article>
+
+      <article class="engine-card" id="alphago">
+        <header><h3>AlphaGo (classic)</h3></header>
+        <p class="sub">MCTS + supervised policy + value + rollouts</p>
+        <dl class="grid">
+          <dt>Learn</dt>
+          <dd>
+            <ul class="compact">
+              <li><strong>Hybrid pipeline:</strong> human/kifu bootstrapping before pure self-play—could bootstrap from Macondo/Quackle game logs or CGP traces.</li>
+              <li><strong>Rapid rollouts</strong> with playout policies weaker than main net—like depth-1 fallback when cap hits.</li>
+            </ul>
+          </dd>
+          <dt>In mitsake?</dt>
+          <dd><span class="badge b-part">Analog</span> depth-1 fallback + depth-2 when budget allows (EX-185 cap-hit story).</dd>
+          <dt>Feasible?</dt>
+          <dd><span class="badge b-warn">Medium</span> Improve fallback policy quality (calibrated depth-1) before doubling trial count.</dd>
+        </dl>
+      </article>
+    </section>
+
+    <section id="summary-matrix">
+      <h2>9. Summary matrix</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Source</th>
+            <th>Pre–extended-MC leverage</th>
+            <th>Implemented?</th>
+            <th>Feasibility</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Stockfish</td><td>Speed, anytime search, EG tables</td><td>Partial</td><td>High (engineering)</td></tr>
+          <tr><td>Macondo</td><td>Opponent oracle, hierarchy, klv2</td><td>Yes (external)</td><td>High (alignment)</td></tr>
+          <tr><td>Quackle</td><td>Scrabble-specific sim/equity ideas</td><td>Spike halted</td><td>High (research)</td></tr>
+          <tr><td>AlphaGo / AlphaZero</td><td>MCTS+net, self-play</td><td>No</td><td>Low short-term</td></tr>
+          <tr><td>KataGo / Leela</td><td>Net-guided playouts, distributed train</td><td>No</td><td>Low–medium</td></tr>
+          <tr><td>PyTorch stack</td><td>Distill reply / value</td><td>No</td><td>Medium (offline)</td></tr>
+          <tr><td>DeepMind (IS/MuZero)</td><td>Belief/opponent model</td><td>Framing only</td><td>Medium (M-99)</td></tr>
+          <tr><td>OpenAI-scale RL</td><td>Rollout throughput</td><td>Partial (rust)</td><td>High</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="recommend">
+      <h2>10. Practical ordering (if avoiding “only more MC”)</h2>
+      <ol>
+        <li><strong>Accept spread semantics:</strong> you are variance-limited and policy-mismatched, not clearly mean-limited at −40 pts.</li>
+        <li><strong>Policy class:</strong> offline reply calibration (M-99) + validate one knob on fresh seeds—addresses bias EX-071 style failures.</li>
+        <li><strong>Implementation class:</strong> rust depth-2 at EX-182 court without forcing Python except where preregistered—more trials per cap without longer games.</li>
+        <li><strong>Hierarchical EG:</strong> quantify M-98 asymmetry on simming losses; preregister EG-only probe if spread hinge is late-game.</li>
+        <li><strong>Selective search:</strong> equity-gap gate (M-95) on rust path if engineering unblocks “gate without disabling rust.”</li>
+        <li><strong>Extended panels:</strong> run after a <em>single</em> new hypothesis (above), not as the first lever—consistent with <code>D-NWL23-SIM-HALT-CONFIRM</code>.</li>
+        <li><strong>Learning milestone E:</strong> AlphaZero/KataGo/Leela path remains the long-horizon play if hand-crafted sim never matches Macondo nested MC.</li>
+      </ol>
+      <div class="verdict">
+        <strong>Bottom line:</strong> Assuming simming cannot be beaten without “long and drawn-out MC” is
+        <strong>overstated</strong> given +15 to +19 mean spreads and failed movegen-primary story—but assuming
+        <strong>another 10-game panel with the same kwargs</strong> will clear the ladder is also unsupported.
+        The credible middle path is <strong>cheaper bias reduction + faster rollouts</strong> (Stockfish/Macondo/OpenAI engineering + DeepMind opponent modeling), then targeted MC confirms—not MC volume alone.
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>
+      Vault / docs:
+      <code>README.md</code>,
+      <code>scrabble_engine/agents.py</code> (<code>SearchAgent</code>),
+      <code>docs/plan/benchmark-opponents.md</code>,
+      <code>docs/plan/bench-external-protocol.md</code>,
+      <code>AI_Vault/DECISION_LOG.md</code> (D-003, D-NWL23-SUPERSEDE, D-S3-Q),
+      <code>AI_Vault/STRENGTH_CROSS_DISCIPLINE_NOTES.md</code>,
+      <code>AI_Vault/experiments/M-100_rung13_explore_synthesis.md</code>,
+      <code>AI_Vault/experiments/EX-189_10g_confirm_results.md</code>,
+      <code>AI_Vault/experiments/M-98_endgame_negamax_parity_note.md</code>,
+      <code>AI_Vault/experiments/M-99_offline_reply_calibration_spec.md</code>,
+      <code>AI_Vault/RESEARCH_ROADMAP.md</code>.
+      File: <code>ai-vault-scrabble/docs/research/pre-extended-mc-cross-engine-survey.html</code>
+    </p>
+  </footer>
+</body>
+</html>

@@ -218,6 +218,11 @@ fn unseen_to_bag(unseen: &[(String, u32)]) -> BagVec {
     unseen.iter().cloned().collect()
 }
 
+fn reset_bag_from_unseen(bag: &mut BagVec, unseen: &[(String, u32)]) {
+    bag.clear();
+    bag.extend(unseen.iter().cloned());
+}
+
 fn bag_total(bag: &BagVec) -> u32 {
     bag.iter().map(|(_, c)| *c).sum()
 }
@@ -354,6 +359,7 @@ fn depth2_trial_value(
     play: &ScoredPlacement,
     rack_counts: &[i32; 27],
     unseen: &[(String, u32)],
+    bag_scratch: &mut BagVec,
     bag_count: usize,
     sampled: &[String],
     started: Instant,
@@ -365,8 +371,8 @@ fn depth2_trial_value(
     if cap_reached(started, cap_ms) {
         return Ok((0.0, false, rng));
     }
-    let mut bag = unseen_to_bag(unseen);
-    if !subtract_keys_bag(&mut bag, sampled) {
+    reset_bag_from_unseen(bag_scratch, unseen);
+    if !subtract_keys_bag(bag_scratch, sampled) {
         return Ok((0.0, false, rng));
     }
     let (rack1_letters, rack1_blanks) = remaining_letters(rack_counts, &play.placements);
@@ -388,10 +394,10 @@ fn depth2_trial_value(
     let rack1_total: usize = rack1_letters.len();
     let reply_total: usize = reply_counts.iter().map(|&c| c as usize).sum();
     let mut rng = rng;
-    let mut remaining = bag_total(&bag);
+    let mut remaining = bag_total(bag_scratch);
     if reply_total < RACK_SIZE && remaining > 0 {
         let need = (RACK_SIZE - reply_total).min(remaining as usize);
-        let (drawn, new_rng) = draw_tiles(py, &mut bag, need, rng)?;
+        let (drawn, new_rng) = draw_tiles(py, bag_scratch, need, rng)?;
         rng = new_rng;
         for token in drawn {
             if let Some(tile) = Tile::from_token(&token) {
@@ -408,10 +414,10 @@ fn depth2_trial_value(
     }
     let mut rack2_counts = letters_to_rack_counts(&rack1_letters, &rack1_blanks);
     let rack2_total: usize = rack2_counts.iter().map(|&c| c as usize).sum();
-    remaining = bag_total(&bag);
+    remaining = bag_total(bag_scratch);
     if bag_count > 0 && rack2_total < RACK_SIZE && remaining > 0 {
         let need = (RACK_SIZE - rack2_total).min(remaining as usize);
-        let (drawn, new_rng) = draw_tiles(py, &mut bag, need, rng)?;
+        let (drawn, new_rng) = draw_tiles(py, bag_scratch, need, rng)?;
         rng = new_rng;
         for token in drawn {
             if let Some(tile) = Tile::from_token(&token) {
@@ -461,29 +467,66 @@ fn evaluate_depth2_candidate_trial(
     after_masks: &[Vec<u32>],
     rack_counts: &[i32; 27],
     unseen: &[(String, u32)],
+    bag_scratch: &mut BagVec,
     bag_count: usize,
     opponent_rack_size: usize,
     trie: &Trie,
 ) -> PyResult<()> {
-    let legal = sampled.len() == opponent_rack_size
-        && multiset_legal_sample(unseen, sampled);
-    let use_depth1 = *cap_hit || !legal || cap_reached(started, cap_ms);
-    if !use_depth1 {
-        let rng_before = rng.clone_ref(py);
-        match depth2_trial_value(
-            py,
+    if *cap_hit {
+        *trials_fallback += 1;
+        totals[cand_index] += legacy_trial_value(
             &afters[cand_index],
             play,
             rack_counts,
-            unseen,
-            bag_count,
             sampled,
-            started,
-            cap_ms,
-            rng.clone_ref(py),
             &after_masks[cand_index],
             trie,
-        ) {
+        );
+        return Ok(());
+    }
+    if cap_reached(started, cap_ms) {
+        *cap_hit = true;
+        *trials_fallback += 1;
+        totals[cand_index] += legacy_trial_value(
+            &afters[cand_index],
+            play,
+            rack_counts,
+            sampled,
+            &after_masks[cand_index],
+            trie,
+        );
+        return Ok(());
+    }
+    let legal = sampled.len() == opponent_rack_size
+        && multiset_legal_sample(unseen, sampled);
+    if !legal {
+        *trials_fallback += 1;
+        totals[cand_index] += legacy_trial_value(
+            &afters[cand_index],
+            play,
+            rack_counts,
+            sampled,
+            &after_masks[cand_index],
+            trie,
+        );
+        return Ok(());
+    }
+    let rng_before = rng.clone_ref(py);
+    match depth2_trial_value(
+        py,
+        &afters[cand_index],
+        play,
+        rack_counts,
+        unseen,
+        bag_scratch,
+        bag_count,
+        sampled,
+        started,
+        cap_ms,
+        rng.clone_ref(py),
+        &after_masks[cand_index],
+        trie,
+    ) {
             Ok((value, completed, new_rng)) => {
                 if completed {
                     *rng = new_rng;
@@ -499,9 +542,6 @@ fn evaluate_depth2_candidate_trial(
                 *cap_hit = true;
             }
         }
-    } else if cap_reached(started, cap_ms) || *cap_hit {
-        *cap_hit = true;
-    }
     *trials_fallback += 1;
     totals[cand_index] += legacy_trial_value(
         &afters[cand_index],
@@ -568,6 +608,7 @@ pub fn search_choose_depth2(
     let mut trials_full = 0u32;
     let mut trials_fallback = 0u32;
     let mut rng = rng_state;
+    let mut bag_scratch = unseen_to_bag(unseen);
 
     let trial_samples: Vec<Vec<String>> = if pair_trial_samples {
         let mut samples = Vec::with_capacity(trials);
@@ -601,6 +642,7 @@ pub fn search_choose_depth2(
                     &after_masks,
                     rack_counts,
                     unseen,
+                    &mut bag_scratch,
                     bag_count,
                     opponent_rack_size,
                     trie,
@@ -629,6 +671,7 @@ pub fn search_choose_depth2(
                     &after_masks,
                     rack_counts,
                     unseen,
+                    &mut bag_scratch,
                     bag_count,
                     opponent_rack_size,
                     trie,

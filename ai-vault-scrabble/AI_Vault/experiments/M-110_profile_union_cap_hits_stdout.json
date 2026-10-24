@@ -1,0 +1,71 @@
+﻿{
+  "git_head": "4a22c28",
+  "scrabble_engine": "rust",
+  "lexicon": "nwl23",
+  "frozen_court": "EX-182",
+  "kwargs": {
+    "search_candidates": 12,
+    "search_trials": 8,
+    "search_rollout_depth": 2,
+    "search_rollout_depth_ms_cap": 1200.0,
+    "search_candidate_pool": "equity_score_union"
+  },
+  "code_audit": {
+    "rust_rollout_eligible_with_union": true,
+    "blocking_predicate": "candidate_pool in ('equity', 'equity_score_union') for _rust_rollout_eligible()",
+    "effective_depth2_path": "rust search_choose_depth2 when eligible else python _evaluate_depth2"
+  },
+  "fixtures_one_shot": {
+    "positions": 3,
+    "depth2_cap_hit_fraction": 0.3333,
+    "rows": [
+      {
+        "name": "opening_seed7",
+        "exact_eligible": false,
+        "root_legal_moves": 0,
+        "chosen_notation": "8D PIBAL 24",
+        "depth2_cap_hit": true,
+        "depth2_trials_full": 101,
+        "depth2_trials_fallback_depth1": 75,
+        "rollout_elapsed_ms": 2799.814,
+        "rust_rollout_eligible": true,
+        "search_path": "rust"
+      },
+      {
+        "name": "after_one_greedy_opening",
+        "exact_eligible": false,
+        "root_legal_moves": 0,
+        "chosen_notation": "E5 ANCIENT 36",
+        "depth2_cap_hit": false,
+        "depth2_trials_full": 144,
+        "depth2_trials_fallback_depth1": 0,
+        "rollout_elapsed_ms": 1103.504,
+        "rust_rollout_eligible": true,
+        "search_path": "rust"
+      },
+      {
+        "name": "empty_bag_8_rack_tiles",
+        "exact_eligible": false,
+        "root_legal_moves": 0,
+        "chosen_notation": "H8 AW 5",
+        "depth2_cap_hit": false,
+        "depth2_trials_full": 64,
+        "depth2_trials_fallback_depth1": 0,
+        "rollout_elapsed_ms": 29.77,
+        "rust_rollout_eligible": true,
+        "search_path": "rust"
+      }
+    ]
+  },
+  "self_play_opening_seed7": {
+    "decisions": 24,
+    "depth2_cap_hits": 17,
+    "depth2_cap_hit_fraction": 0.7083,
+    "rust_rollout_eligible_decisions": 24,
+    "game_over": true,
+    "final_scores": [
+      355,
+      442
+    ]
+  }
+}
