@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NWL23 ops dashboard</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body class="loading">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="shell" id="main">
+    <header class="top">
+      <div>
+        <p class="live-pill" id="live-pill">Live</p>
+        <h1 id="title-phase">Loading…</h1>
+        <p class="subtitle" id="subtitle-init"></p>
+        <div class="chips" id="header-chips"></div>
+        <p class="muted" id="updated-at"></p>
+      </div>
+      <div class="toolbar">
+        <button type="button" id="btn-refresh">Refresh now</button>
+        <button
+          type="button"
+          id="btn-ladder-spec"
+          data-path="docs/spec/SPEC-mitsake-ladder-supremacy.md"
+        >Ladder roadmap</button>
+        <a href="/api/catalog" id="btn-catalog" target="_blank" rel="noopener">Cap-hit catalog</a>
+      </div>
+    </header>
+
+    <div id="errors" class="error-banner" hidden></div>
+
+    <section class="panel preview-panel" id="preview-panel" hidden aria-labelledby="preview-heading">
+      <div class="preview-head">
+        <div>
+          <h2 id="preview-heading">Preview</h2>
+          <p class="muted" id="preview-kind"></p>
+          <p class="preview-path mono" id="reader-title"></p>
+        </div>
+        <button type="button" class="preview-close" id="btn-close-preview" aria-label="Close preview">Close</button>
+      </div>
+      <div class="reader" id="reader" tabindex="0">
+        <p class="muted">Select a vault note or panel JSON below to read it here.</p>
+      </div>
+    </section>
+
+    <div class="layout">
+      <section class="panel span-full" aria-labelledby="roadmap-heading">
+        <h2 id="roadmap-heading">Ladder roadmap</h2>
+        <p class="muted">Draft spec for post–rung 13 work (minor vs major overhauls). Capability map:
+          <code>docs/spec/CAPABILITY-MAP-mitsake-ladder-supremacy.md</code></p>
+        <button
+          type="button"
+          class="linkish"
+          id="btn-ladder-spec-panel"
+          data-path="docs/spec/SPEC-mitsake-ladder-supremacy.md"
+        >Open SPEC-mitsake-ladder-supremacy.md</button>
+      </section>
+
+      <section class="panel span-full" aria-labelledby="court-heading">
+        <h2 id="court-heading">What is being tested</h2>
+        <div id="court-body"></div>
+        <div id="run-progress" hidden>
+          <p id="run-label"></p>
+          <div class="progress-bar" aria-hidden="true"><span id="run-bar" style="width:0%"></span></div>
+          <p class="muted" id="run-spread"></p>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="tasks-heading">
+        <h2 id="tasks-heading">Task track</h2>
+        <p class="muted" id="phase-label"></p>
+        <p id="task-progress-label"></p>
+        <div class="progress-bar" aria-hidden="true"><span id="task-progress-bar" style="width:0%"></span></div>
+        <div id="now-task"></div>
+        <h3>Queue</h3>
+        <ul class="task-list" id="task-queue"></ul>
+      </section>
+
+      <section class="panel" aria-labelledby="ops-heading">
+        <h2 id="ops-heading">Terminal activity</h2>
+        <div id="terminals"></div>
+      </section>
+
+      <section class="panel" aria-labelledby="bench-heading">
+        <h2 id="bench-heading">Recent strength panels</h2>
+        <p class="muted">Macondo vs search games saved as JSON under <code>bench-external/</code>. Click a row to open scores, cap-hit, and per-game detail in the preview panel above.</p>
+        <table class="data">
+          <thead>
+            <tr>
+              <th>Experiment</th>
+              <th>Games</th>
+              <th>Spread</th>
+              <th>Saved</th>
+            </tr>
+          </thead>
+          <tbody id="bench-rows"></tbody>
+        </table>
+      </section>
+
+      <section class="panel" aria-labelledby="notes-heading">
+        <h2 id="notes-heading">Vault notes</h2>
+        <p class="muted"><strong>checkpoint</strong> = end-of-session handoff for the agent (what finished, pytest, ladder status, next step). <strong>memo</strong> / <strong>prereg</strong> = experiment write-ups. Click any row; preview opens at the top of the page.</p>
+        <div class="toolbar">
+          <button type="button" id="btn-latest-checkpoint">Open latest checkpoint</button>
+        </div>
+        <ul class="note-list" id="note-list"></ul>
+      </section>
+    </div>
+  </div>
+  <script src="/static/app.js?v=20261024" defer></script>
+</body>
+</html>

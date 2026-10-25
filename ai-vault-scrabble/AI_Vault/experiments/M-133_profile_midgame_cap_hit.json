@@ -1,0 +1,348 @@
+{
+  "git_head": "4818b79",
+  "scrabble_engine": "rust",
+  "movegen_backend": "python",
+  "lexicon": "nwl23",
+  "frozen_court": "EX-182",
+  "kwargs": {
+    "search_candidates": 12,
+    "search_trials": 8,
+    "search_rollout_depth": 2,
+    "search_rollout_depth_ms_cap": 1200.0,
+    "search_candidate_pool": "equity_score_union"
+  },
+  "protocol": {
+    "opening_json": "AI_Vault\\experiments\\sample_opening.json",
+    "self_play_base_seed": 20263241,
+    "trace_decisions": 23,
+    "midgame_fixture_plies": 12
+  },
+  "m110_baseline_self_play_opening_only": {
+    "note": "M-110 profile_union_court_cap_hits.py \u2014 full 24 decisions undifferentiated",
+    "depth2_cap_hit_fraction": 0.7083,
+    "decisions": 24
+  },
+  "trace_segments_at_1200ms": {
+    "ms_cap": 1200.0,
+    "segment_rule": "opening=decision_index<[0,8); midgame=rest",
+    "opening": {
+      "decisions": 8,
+      "depth2_cap_hits": 8,
+      "depth2_cap_hit_fraction": 1.0,
+      "rust_rollout_eligible_decisions": 8,
+      "rust_path_fraction": 1.0,
+      "mean_rollout_elapsed_ms_per_decision": 4941.151
+    },
+    "midgame": {
+      "decisions": 15,
+      "depth2_cap_hits": 14,
+      "depth2_cap_hit_fraction": 0.9333,
+      "rust_rollout_eligible_decisions": 15,
+      "rust_path_fraction": 1.0,
+      "mean_rollout_elapsed_ms_per_decision": 7651.371
+    },
+    "all_decisions": {
+      "decisions": 23,
+      "depth2_cap_hits": 22,
+      "depth2_cap_hit_fraction": 0.9565,
+      "rust_rollout_eligible_decisions": 23,
+      "rust_path_fraction": 1.0,
+      "mean_rollout_elapsed_ms_per_decision": 6708.686
+    },
+    "wall_seconds": 154.301,
+    "per_decision": [
+      {
+        "index": 0,
+        "segment": "opening",
+        "bag_count": 86,
+        "placed_tiles": 0,
+        "depth2_cap_hit": true,
+        "rollout_elapsed_ms": 4655.813,
+        "rust_rollout_eligible": true,
+        "search_path": "rust"
+      },
+      {
+        "index": 1,
+        "segment": "opening",
+        "bag_count": 81,
+        "placed_tiles": 5,
+        "depth2_cap_hit": true,
+        "rollout_elapsed_ms": 6530.369,
+        "rust_rollout_eligible": true,
+        "search_path": "rust"
+      },
+      {
+        "index": 2,
+        "segment": "opening",
+        "bag_count": 78,
+        "placed_tiles": 8,
+        "depth2_cap_hit": true,
+        "rollout_elapsed_ms": 4140.524,
+        "rust_rollout_eligible": true,
+        "search_path": "rust"
+      },
+      {
+        "index": 3,
+        "segment": "opening",
+        "bag_count": 75,
+        "placed_tiles": 11,
+        "depth2_cap_hit": true,
+        "rollout_elapsed_ms": 4659.045,
+        "rust_rollout_eligible": true,
+        "search_path": "rust"
+      },
+      {
+        "index": 4,
+        "segment": "opening",
+        "bag_count": 73,
+        "placed_tiles": 13,
+        "depth2_cap_hit": true,
+        "rollout_elapsed_ms": 4532.114,
+        "rust_rollout_eligible": true,
+        "search_path": "rust"
+      },
+      {
+        "index": 5,
+        "segment": "opening",
+        "bag_count": 68,
+        "placed_tiles": 18,
+        "depth2_cap_hit": true,
+        "rollout_elapsed_ms": 5308.727,
+        "rust_rollout_eligible": true,
+        "search_path": "rust"
+      },
+      {
+        "index": 6,
+        "segment": "opening",
+        "bag_count": 61,
+        "placed_tiles": 25,
+        "depth2_cap_hit": true,
+        "rollout_elapsed_ms": 4627.408,
+        "rust_rollout_eligible": true,
+        "search_path": "rust"
+      },
+      {
+        "index": 7,
+        "segment": "opening",
+        "bag_count": 58,
+        "placed_tiles": 28,
+        "depth2_cap_hit": true,
+        "rollout_elapsed_ms": 5075.21,
+        "rust_rollout_eligible": true,
+        "search_path": "rust"
+      },
+      {
+        "index": 8,
+        "segment": "midgame",
+        "bag_count": 53,
+        "placed_tiles": 33,
+        "depth2_cap_hit": true,
+        "rollout_elapsed_ms": 8348.663,
+        "rust_rollout_eligible": true,
+        "search_path": "rust"
+      },
+      {
+        "index": 9,
+        "segment": "midgame",
+        "bag_count": 49,
+        "placed_tiles": 37,
+        "depth2_cap_hit": true,
+        "rollout_elapsed_ms": 9466.098,
+        "rust_rollout_eligible": true,
+        "search_path": "rust"
+      },
+      {
+        "index": 10,
+        "segment": "midgame",
+        "bag_count": 46,
+        "placed_tiles": 40,
+        "depth2_cap_hit": true,
+        "rollout_elapsed_ms": 6532.468,
+        "rust_rollout_eligible": true,
+        "search_path": "rust"
+      },
+      {
+        "index": 11,
+        "segment": "midgame",
+        "bag_count": 42,
+        "placed_tiles": 44,
+        "depth2_cap_hit": true,
+        "rollout_elapsed_ms": 7326.065,
+        "rust_rollout_eligible": true,
+        "search_path": "rust"
+      },
+      {
+        "index": 12,
+        "segment": "midgame",
+        "bag_count": 38,
+        "placed_tiles": 48,
+        "depth2_cap_hit": true,
+        "rollout_elapsed_ms": 6231.09,
+        "rust_rollout_eligible": true,
+        "search_path": "rust"
+      },
+      {
+        "index": 13,
+        "segment": "midgame",
+        "bag_count": 34,
+        "placed_tiles": 52,
+        "depth2_cap_hit": true,
+        "rollout_elapsed_ms": 10741.849,
+        "rust_rollout_eligible": true,
+        "search_path": "rust"
+      },
+      {
+        "index": 14,
+        "segment": "midgame",
+        "bag_count": 31,
+        "placed_tiles": 55,
+        "depth2_cap_hit": true,
+        "rollout_elapsed_ms": 6882.523,
+        "rust_rollout_eligible": true,
+        "search_path": "rust"
+      },
+      {
+        "index": 15,
+        "segment": "midgame",
+        "bag_count": 29,
+        "placed_tiles": 57,
+        "depth2_cap_hit": true,
+        "rollout_elapsed_ms": 7751.318,
+        "rust_rollout_eligible": true,
+        "search_path": "rust"
+      },
+      {
+        "index": 16,
+        "segment": "midgame",
+        "bag_count": 27,
+        "placed_tiles": 59,
+        "depth2_cap_hit": true,
+        "rollout_elapsed_ms": 6448.739,
+        "rust_rollout_eligible": true,
+        "search_path": "rust"
+      },
+      {
+        "index": 17,
+        "segment": "midgame",
+        "bag_count": 24,
+        "placed_tiles": 62,
+        "depth2_cap_hit": true,
+        "rollout_elapsed_ms": 8961.08,
+        "rust_rollout_eligible": true,
+        "search_path": "rust"
+      },
+      {
+        "index": 18,
+        "segment": "midgame",
+        "bag_count": 18,
+        "placed_tiles": 68,
+        "depth2_cap_hit": true,
+        "rollout_elapsed_ms": 7912.702,
+        "rust_rollout_eligible": true,
+        "search_path": "rust"
+      },
+      {
+        "index": 19,
+        "segment": "midgame",
+        "bag_count": 11,
+        "placed_tiles": 75,
+        "depth2_cap_hit": true,
+        "rollout_elapsed_ms": 6718.332,
+        "rust_rollout_eligible": true,
+        "search_path": "rust"
+      },
+      {
+        "index": 20,
+        "segment": "midgame",
+        "bag_count": 4,
+        "placed_tiles": 82,
+        "depth2_cap_hit": true,
+        "rollout_elapsed_ms": 8509.345,
+        "rust_rollout_eligible": true,
+        "search_path": "rust"
+      },
+      {
+        "index": 21,
+        "segment": "midgame",
+        "bag_count": 2,
+        "placed_tiles": 84,
+        "depth2_cap_hit": true,
+        "rollout_elapsed_ms": 11228.822,
+        "rust_rollout_eligible": true,
+        "search_path": "rust"
+      },
+      {
+        "index": 22,
+        "segment": "midgame",
+        "bag_count": 0,
+        "placed_tiles": 90,
+        "depth2_cap_hit": false,
+        "rollout_elapsed_ms": 1711.476,
+        "rust_rollout_eligible": true,
+        "search_path": "rust"
+      }
+    ]
+  },
+  "midgame_fixture_one_shot": {
+    "name": "midgame_after_12_plies_ex182",
+    "exact_eligible": false,
+    "rack_len": 7,
+    "opponent_rack_size": 7,
+    "bag_count": 38,
+    "root_legal_moves": 0,
+    "chosen_notation": "B12 GOTH 37",
+    "wall_seconds": 6.62958,
+    "exact_seconds": 0.0,
+    "root_gen_seconds": 6.316149,
+    "reply_seconds": 0.0,
+    "sampling_seconds": 0.0,
+    "sample_draws": 0,
+    "pair_trial_samples": false,
+    "isolated_trial_sampling": false,
+    "rollout_depth": 2,
+    "rollout_depth_ms_cap": 1200.0,
+    "root_generations": 1,
+    "opponent_reply_max_score_calls": 0,
+    "opponent_reply_play_generations": 0,
+    "our_counter_generations": 0,
+    "depth2_trials_full": 10,
+    "depth2_trials_fallback_depth1": 110,
+    "depth2_cap_hit": true,
+    "rollout_elapsed_ms": 6629.58,
+    "other_seconds": 0.31343,
+    "reply_fraction": 0.0,
+    "opponent_reply_generations": 0,
+    "replies_per_second": 0.0,
+    "stats": {
+      "root_legal_moves": 0,
+      "candidates": 12,
+      "trials": 8,
+      "simulations": 96,
+      "opponent_reply_generations": 0,
+      "root_generations": 1,
+      "opponent_reply_max_score_calls": 0,
+      "opponent_reply_play_generations": 0,
+      "our_counter_generations": 0,
+      "rollout_elapsed_ms": 6629.58,
+      "depth2_cap_hit": true,
+      "depth2_equity_gated": false,
+      "depth2_trials_full": 10,
+      "depth2_trials_fallback_depth1": 110,
+      "root_playout_trials": 0,
+      "opponent_legal_moves_total": 0,
+      "opponent_legal_moves_max": 0,
+      "board_gen_context_lookups": 0,
+      "board_gen_context_hits": 0,
+      "exact_seconds": 0.0,
+      "root_gen_seconds": 6.316149,
+      "sampling_seconds": 0.0,
+      "reply_seconds": 0.0,
+      "sample_draws": 0,
+      "wall_seconds": 6.62958,
+      "opponent_reply_generations_per_second": 0.0
+    },
+    "rust_rollout_eligible": true,
+    "search_path": "rust",
+    "placed_tiles": 48
+  }
+}

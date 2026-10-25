@@ -20,3 +20,23 @@ pub fn shuffle_strings(
     *items = out;
     Ok(rnd.call_method0("getstate")?.unbind())
 }
+
+pub fn weighted_index(
+    py: Python<'_>,
+    rng_state: &Bound<'_, PyAny>,
+    weights: &[f64],
+) -> PyResult<(usize, Py<PyAny>)> {
+    if weights.is_empty() {
+        return Err(pyo3::exceptions::PyValueError::new_err("empty weights"));
+    }
+    let random = py.import_bound("random")?;
+    let rnd = random.getattr("Random")?.call0()?;
+    rnd.call_method1("setstate", (rng_state,))?;
+    let population = PyList::new_bound(py, (0..weights.len()).collect::<Vec<usize>>());
+    let kwargs = pyo3::types::PyDict::new_bound(py);
+    kwargs.set_item("weights", PyList::new_bound(py, weights))?;
+    kwargs.set_item("k", 1usize)?;
+    let picked = rnd.call_method("choices", (population,), Some(&kwargs))?;
+    let idx = picked.get_item(0)?.extract::<usize>()?;
+    Ok((idx, rnd.call_method0("getstate")?.unbind()))
+}

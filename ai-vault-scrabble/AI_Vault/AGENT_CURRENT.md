@@ -7,15 +7,15 @@ agent_load: default
 # Agent current — routing only
 
 ```text
-LOOP|initiative=NWL23-MACONDO-ELITE|phase=S-ENGINE-CORE-V2|status=DONE|open_tasks=0|blocked=rung13|next=owner|last_slice=M-117|last_gate=PASS
+LOOP|initiative=NWL23-MACONDO-ELITE|phase=S-TIER-B-SEARCH|status=DONE|open_tasks=0|blocked=rung13|next=owner_pick|last_slice=M-169|last_gate=PASS
 ```
 
 | Field | Value |
 | --- | --- |
-| SoT | `tasks/todo.md` — **no active phase**; `tasks/plan.md` § *S-ENGINE-CORE-V2* (DONE) |
-| Last phase | **S-ENGINE-CORE-V2** M-110–M-117 — archive `tasks/archive/todo-engine-core-v2-completed.md` |
-| Ladder | Rung 13 **BLOCKED**; EX-182 simming **+15.3** ambiguous; EX-190 promotion **ambiguous** (−24.6 10g) |
-| Checkpoint | `session_checkpoints/2026-10-23-session94-m117-engine-core-v2-exit.md` |
-| `rev` | `4a22c28` (dirty) — run `git status` at session start |
+| SoT | `tasks/todo.md` — **S-TIER-B-SEARCH complete** |
+| Synthesis | [`M-169_tier_b_search_synthesis.md`](experiments/M-169_tier_b_search_synthesis.md) |
+| Ladder | Rung 13 **BLOCKED** |
+| Checkpoint | `session_checkpoints/2026-10-24-session103-m169-tier-b-search-exit.md` |
+| `rev` | dirty (`4818b79` base) |
 
-**Next agent:** Owner must pick track (new EX on rung 13, EX-189 owner gate, or new phase in `tasks/plan.md`). Do not start M-20+ until rung 13 **CLEARED**.
+**Next agent:** Owner opens next LOOP (calibration scale, endgame-parity, or owner-gated rust reply). Lead court remains **EX-182**.

@@ -1,15 +1,484 @@
 # Implementation plan: NWL23 ladder — simming rungs + elite exit
 
 **Initiative id:** `NWL23-MACONDO-ELITE`  
-**Active phase:** *(none — **S-ENGINE-CORE-V2** **DONE** 2026-10-23)*  
-**Last phase:** **`S-ENGINE-CORE-V2`** (M-110–M-117) — general strength + throughput; simming = regression only  
-**Prior phase:** **`S-RUNG13-EXPLOIT-CLOSEOUT`** **DONE** (M-100–M-105); explore **M-90–M-99** complete  
-**Status:** rung 12 **CLEARED**; rung 13 **BLOCKED** (EX-182 lead **+15.3** ambiguous; EX-189 **+19.4** ambiguous); **M-20+** deferred  
+**Active phase:** **`S-TIER-B-POMDP-CORE`** (M-170–M-188) — **GADDAG GO** (owner undefer), rust reply + belief, PV/deepening, endgame parity; serial **EX-200** → **EX-201**  
+**Last phase:** **`S-TIER-B-SEARCH`** (M-154–M-169) **DONE** 2026-10-24 — margin + trial rebalance **falsified** on simming 5g (`M-169`)  
+**Prior phase:** **`S-TIER-A-MINOR`** (M-145–M-153) **DONE** 2026-10-24 — rung 13 **BLOCKED**; observability + trace v2 shipped  
+**Prior phase:** **`S-RUNG13-SERIAL-B`** (M-130–M-144) **DONE** 2026-10-24 — rung 13 **BLOCKED** (EX-196/197 ambiguous)  
+**Prior phase:** **`S-RUNG13-RUST-COURT`** (M-118–M-129) **DONE** 2026-10-23  
+**Prior phase:** **`S-ENGINE-CORE-V2`** (M-110–M-117) **DONE** 2026-10-23  
+**Prior phase:** **`S-RUNG13-EXPLOIT-CLOSEOUT`** **DONE** (M-100–M-105)  
+**Status:** rung 12 **CLEARED**; rung 13 **BLOCKED** (EX-182 **+15.3** ambiguous); **M-20+** deferred until rung 13 confirm **`significant_win`**  
 **Quality contract:** [`CONSTRAINTS.md`](../CONSTRAINTS.md)  
 **Task list:** [`tasks/todo.md`](todo.md)  
-**Specs:** [`docs/spec/SPEC-engine-core-v2.md`](../docs/spec/SPEC-engine-core-v2.md), [`CAPABILITY-MAP-engine-core-v2.md`](../CAPABILITY-MAP-engine-core-v2.md), [`docs/spec/strength-phase-s4-macondo-ladder.md`](../docs/spec/strength-phase-s4-macondo-ladder.md), [`docs/plan/benchmark-opponents.md`](../docs/plan/benchmark-opponents.md), [`docs/plan/benchmark-seeds.md`](../docs/plan/benchmark-seeds.md)
+**Specs:** [`docs/spec/SPEC-rung13-rust-court.md`](../docs/spec/SPEC-rung13-rust-court.md), [`CAPABILITY-MAP-rung13-rust-court.md`](../CAPABILITY-MAP-rung13-rust-court.md), [`docs/spec/SPEC-engine-core-v2.md`](../docs/spec/SPEC-engine-core-v2.md), [`docs/spec/strength-phase-s4-macondo-ladder.md`](../docs/spec/strength-phase-s4-macondo-ladder.md), [`docs/plan/benchmark-opponents.md`](../docs/plan/benchmark-opponents.md), [`docs/plan/benchmark-seeds.md`](../docs/plan/benchmark-seeds.md)  
+**Roadmap (post–rung 13 draft):** [`docs/spec/SPEC-mitsake-ladder-supremacy.md`](../docs/spec/SPEC-mitsake-ladder-supremacy.md) · ops dashboard `python ai-vault-scrabble/scripts/ops_dashboard/server.py` → http://127.0.0.1:8766/ (**Ladder roadmap** in toolbar + top panel)
 
 **Victory so far:** EX-151/152 cleared `macondo-level5-prob` with depth-2 @ 1200 ms and `search_candidates=8` (panel court). See `session_checkpoints/2026-10-18-session72-nwl23-rung12-clear-ex151-152.md`.
+
+---
+
+## Phase S-TIER-B-POMDP-CORE (**ACTIVE**)
+
+**Goal:** Close remaining spec gaps after **S-TIER-B-SEARCH**: **GADDAG** (owner **GO** — supersedes M-111 DEFER for this LOOP), **rust stochastic reply**, **explicit belief**, **progressive deepening / PV reuse**, **endgame parity**. Margin-weight + trial-rebalance are **done**.
+
+**Lead court:** **EX-182** frozen unless a preregistered court package says otherwise.
+
+**Exit:** At least one **rust-eligible** simming SC-RUN with mechanism traces **or** documented HALT per track; **B3** delivers fixture-level EG parity tests + late-game audit memo (full ladder clear still gated on rung 13 **`significant_win`**).
+
+### Architecture decisions
+
+| Decision | Rationale |
+| --- | --- |
+| **GADDAG owner GO** | M-171 undefer supersedes M-111 for this phase; spike M-187–M-188 before reply EX-200 |
+| **Belief before reply EX** | M-172 contract bounds rack belief; M-174 implements minimal surface for EX-200 |
+| **M-122 discipline** | Full `level5_mix` rust port only if M-173 **go**; else HALT with EX-200 alternate (belief-only knob) |
+| **PV/deepening separate EX** | **EX-201** one knob; no combo with EX-200 in one JSON |
+| **EG before simming EG panel** | M-178–M-180 fixture/trace audit; optional **EX-202** diagnostic only if M-179 tests green |
+| **Serial panels** | EX-200 → EX-201; EG diagnostic last |
+
+### EX sketches (register in M-170)
+
+| EX | Hypothesis | Seeds (indicative) | Single knob |
+| --- | --- | --- | --- |
+| **EX-200** | EX-182 + **rust stochastic reply** and/or **belief** package from M-172–M-175 | `20263621` SC-RUN **5g** | one `search_*` reply/belief knob |
+| **EX-201** | EX-200 engineering + **PV / progressive deepening** from M-177 | `20263631` SC-RUN **5g** | one effort knob |
+| **EX-202** | (Optional) **late-game EG diagnostic** vs simming | `20263641` **3g** | diagnostic only; no adoption |
+| **M-185** | EX-182 hasty guardrail | `20263651` **5g** | guard |
+
+### Dependency graph
+
+```text
+M-170 seeds ──► M-171 GADDAG GO design ──► M-187 spike ──► M-188 profile/parity
+M-172 belief design ──► M-173 reply go/no-go ──► M-174 ──► M-175 parity
+M-176 PV go/no-go ──► M-177 implement
+M-178 EG spec ──► M-179 solve_exact slice ──► M-180 late-game audit
+M-175|M-177 ──► M-181 prereg EX-200 ──► M-182 SC-RUN
+M-182 ──► M-183 prereg EX-201 ──► M-184 SC-RUN
+M-179 ──► M-180 ──► (optional EX-202 prereg in M-186 if green)
+M-184 ──► M-185 guard ──► M-186 synthesis
+```
+
+### Session table
+
+| # | Task | Summary |
+| --- | --- | --- |
+| 1 | **M-170** | Seed block `20263621+`; phase charter |
+| 2 | **M-171** | Owner undefer + GADDAG spike design (`M-171_owner_gaddag_undefer.md`) |
+| 3 | **M-187** | GADDAG rust spike (build/load + fixture `generate_plays` parity) |
+| 4 | **M-188** | GADDAG profile delta (crowded midgame root-gen vs M-110/M-118) |
+| 5 | **M-172** | Explicit belief rollout design (infer-style scope) |
+| 6 | **M-173** | Go/no-go: rust stochastic reply (`level5_mix` class) |
+| 7 | **M-174** | Implement rust reply + belief hook **or** HALT |
+| 8 | **M-175** | Reply/belief parity tests |
+| 9 | **M-176** | Go/no-go: progressive deepening / PV reuse |
+| 10 | **M-177** | Implement PV/deepening lever **or** HALT |
+| 11 | **M-178** | Endgame parity implementation spec (M-98 → code) |
+| 12 | **M-179** | `solve_exact` / `native_solve_exact` alignment slice + tests |
+| 13 | **M-180** | Late-game trace/fixture audit (M-146 `phase=late`) |
+| 14 | **M-181** | Prereg **EX-200** |
+| 15 | **M-182** | **EX-200** SC-RUN **5g** |
+| 16 | **M-183** | Prereg **EX-201** |
+| 17 | **M-184** | **EX-201** SC-RUN **5g** |
+| 18 | **M-185** | Hasty-cgp guardrail **5g** |
+| 19 | **M-186** | Synthesis, pytest, checkpoint |
+
+### Checkpoint: GADDAG spike (after M-188)
+
+- [ ] M-171 **GO** on disk; M-187 parity tests pass or documented gap
+- [ ] M-188 profile memo vs M-110/M-118 crowded midgame
+
+### Checkpoint: design (after M-172)
+
+- [ ] Belief + reply contracts written; EX-182 defaults unchanged
+
+### Checkpoint: engineering (after M-175)
+
+- [ ] Pytest green; rust eligibility documented for EX-200 court shape
+
+### Checkpoint: endgame (after M-180)
+
+- [ ] M-179 tests cite M-98; late-game memo cites ≥3 M-146 late plies
+
+### Checkpoint: phase exit (M-186)
+
+- [ ] EX-200/201 results md + JSON with **mean spread (95% CI)**
+- [ ] Rung 13 **BLOCKED** unless separate confirm LOOP
+- [ ] `M-186_tier_b_pomdp_core_synthesis.md`
+
+### Risks
+
+| Risk | Impact | Mitigation |
+| --- | --- | --- |
+| Rust reply worsens cap-hit | High | M-173 narrow port; profile before SC-RUN |
+| GADDAG scope creep | High | Slice 1 only in M-187; no court default; optional EX-203 |
+| EG parity needs Macondo subprocess | Med | Fixture-first M-179; defer EX-202 |
+| Belief state too large | High | M-172 caps representation |
+
+### Open questions
+
+| ID | Question | Default |
+| --- | --- | --- |
+| OQ-PC1 | GADDAG strength panel? | **No** unless M-188 shows ≥20% root-gen win on fixture; else engineering only |
+| OQ-PC2 | EX-200 knob: reply vs belief only? | M-173 outcome picks one |
+| OQ-PC3 | Run EX-202 EG diagnostic? | Only if M-179 tests **PASS** |
+
+---
+
+## Phase S-TIER-B-SEARCH (**DONE** — 2026-10-24)
+
+**Goal:** Deliver [`SPEC-mitsake-ladder-supremacy.md`](../docs/spec/SPEC-mitsake-ladder-supremacy.md) Tier B **search** work in one LOOP: **belief-aware simulation** (rust-unified stochastic reply / explicit rack belief in rollouts, match-stage utility) and **clock-smart search** (cap-aware trial budget, progressive deepening on critical plies, ordering / PV reuse within rust depth-2). Tier A observability (M-145–M-153) is prerequisite — use M-146 inflection + M-150 v2 traces for targeting and mechanism claims.
+
+**Lead court (frozen baseline):** **EX-182** — rust union depth-2, k=**12**, trials=**8**, ms=**1200**, `equity_score_union`, `max_score` / `legacy`. New court packages ship only via preregistered **EX-198** / **EX-199** (one knob each).
+
+**Capability map:** [`CAPABILITY-MAP-mitsake-ladder-supremacy.md`](../docs/spec/CAPABILITY-MAP-mitsake-ladder-supremacy.md) (`search-core` → `effort-allocation` build order reflected in task order below).
+
+**Exit (phase):** Rust-eligible court package(s) with **visible mechanism** in traces/timelines; **EX-198** SC-RUN beats EX-182 spread on simming **or** documents falsification; **EX-199** lowers cap-hit on inflection-linked plies **or** improves decisions on replay without fixture-only wins. Rung 13 **CLEARED** only on separate owner **`significant_win`** confirm — this phase may end **BLOCKED** with synthesis.
+
+### Architecture decisions
+
+| Decision | Rationale |
+| --- | --- |
+| **Revisit M-122 with narrow scope** | Full rust `level5_mix` clone was **NO-GO**; M-157 scopes a **minimal** stochastic reply port (e.g. M-150-calibrated weights) before any EX-198 court. |
+| **Effort after reply surface exists** | Clock-smart scheduling assumes trial/reply path is stable for profiling (M-160+). |
+| **Serial strength EX** | One engineering knob per `EX-###`; **EX-198** (reply/belief package) before **EX-199** (effort knob) — same discipline as Serial B (M-144). |
+| **Rust eligibility invariant** | Panels on lead court require `_rust_rollout_eligible()` true; no Python-only promotion (EX-185/188). |
+| **Inflection-first effort** | M-156 ties trial budget to M-146 high-drop plies, not self-play cap-hit alone (M-130/M-133). |
+| **No champion default change** | Diagnostic SC-RUN only until owner adoption bar. |
+
+### EX sketches (register in M-154 before prereg JSON)
+
+| EX | Hypothesis | Seeds (indicative) | Single knob |
+| --- | --- | --- | --- |
+| **EX-198** | EX-182 + **rust belief/stochastic reply** court package from M-155/M-158 | `20263591` SC-RUN **5g** `20263591`–`20263595`; confirm 10 if SC-RUN mean **> −40** | prereg names one `search_*` reply/belief knob |
+| **EX-199** | EX-182 + **clock-smart effort** lever from M-161 | `20263601` SC-RUN **5g** `20263601`–`20263605`; confirm 10 if SC-RUN mean **> −40** | one scheduling / budget / ordering knob |
+| **M-166** | EX-182 guardrail vs `macondo-hasty-cgp` post engineering | `20263611` **5g** | guardrail only |
+
+### Dependency graph
+
+```text
+M-154 seeds ──► M-155 belief design ──► M-157 reply go/no-go ──► M-158 ──► M-159 parity
+M-156 inflection targets ──► M-160 effort go/no-go ──► M-161 implement
+M-158|M-161 ──► M-162 profile ──► M-163 mechanism traces
+M-163 ──► M-164 prereg EX-198 ──► M-165 SC-RUN
+M-165 ──► M-166 prereg EX-199 ──► M-167 SC-RUN
+M-167 ──► M-168 guard (optional) ──► M-169 phase exit
+```
+
+### Session table
+
+| # | Task | Summary |
+| --- | --- | --- |
+| 1 | **M-154** | Register `20263591+` / `20263601+` blocks; phase charter memo |
+| 2 | **M-155** | Belief-aware rollout design memo (rust contract, utility staging) |
+| 3 | **M-156** | Inflection ∩ cap-hit targeting memo (M-146 + profiles) |
+| 4 | **M-157** | Go/no-go: narrow rust stochastic reply port |
+| 5 | **M-158** | Implement reply/belief slice in rust + bridge **or** HALT |
+| 6 | **M-159** | Python/rust parity tests on fixed fixtures |
+| 7 | **M-160** | Go/no-go: one clock-smart effort lever |
+| 8 | **M-161** | Implement effort lever in `search.rs` **or** HALT |
+| 9 | **M-162** | Profile delta vs M-130/M-133 on inflection seed subset |
+| 10 | **M-163** | Timeline/trace mechanism fields + smoke |
+| 11 | **M-164** | Prereg **EX-198** |
+| 12 | **M-165** | **EX-198** SC-RUN **5g** vs `macondo-simming` |
+| 13 | **M-166** | Prereg **EX-199** |
+| 14 | **M-167** | **EX-199** SC-RUN **5g** vs simming |
+| 15 | **M-168** | Hasty-cgp guardrail **5g** (EX-182 baseline) |
+| 16 | **M-169** | Synthesis, pytest, checkpoint, `AGENT_CURRENT` |
+
+### Checkpoint: design (after M-156)
+
+- [ ] `benchmark-seeds.md` rows for EX-198/EX-199 (or documented skip)
+- [ ] M-155 + M-156 memos cite ≥3 M-146 inflection seeds
+- [ ] No code change to EX-182 champion defaults
+
+### Checkpoint: engineering (after M-159)
+
+- [ ] `python -m pytest --tb=line --override-ini addopts= -q` exit 0
+- [ ] M-157 **no-go** → M-158 skipped with vault HALT; EX-198 court package revised in M-164 prereg
+- [ ] If **go**: `_rust_rollout_eligible()` true for new reply mode on EX-182-class kwargs
+
+### Checkpoint: effort (after M-162)
+
+- [ ] M-160 **no-go** → M-161 skipped; EX-199 prereg documents alternate or HALT
+- [ ] Profile memo cites cap-hit or decision proxy on inflection plies
+
+### Checkpoint: phase exit (M-169)
+
+- [ ] `M-169_tier_b_search_synthesis.md` — mechanism + spread + cap-hit vs EX-182 / EX-196
+- [ ] EX-198/EX-199 results md + JSON with **mean spread (95% CI)**
+- [ ] Rung 13 status explicit (**BLOCKED** unless owner opens ladder confirm LOOP)
+- [ ] `session_checkpoints/*-m169-tier-b-search-exit.md`
+
+### Risks
+
+| Risk | Impact | Mitigation |
+| --- | --- | --- |
+| Stochastic reply worsens cap-hit (EX-185 lesson) | High | M-157 narrow port; M-162 profile before SC-RUN |
+| Belief state scope creep | High | M-155 caps belief representation; defer infer-full port |
+| Two knobs in one EX | High | Serial EX-198 then EX-199 |
+| M-147 nondeterminism | Med | Single-run artifacts; label replay vs panel |
+| EX-198 positive, n=5 only | Med | Confirm 10g gate if mean **> −40** (owner pattern) |
+
+### Open questions
+
+| ID | Question | Default |
+| --- | --- | --- |
+| OQ-TB1 | Reply port: calibrated top-k weights vs equity-gap mixture | M-157 picks one path; cite M-150 v2 batch |
+| OQ-TB2 | Effort lever: ply-aware trials vs progressive ms within move | M-160 picks one; no ms-cap ladder widen |
+| OQ-TB3 | Combine EX-198 court kwargs into EX-199 baseline? | **Yes** — EX-199 builds on frozen EX-198 **engineering** package only if EX-198 shipped; else EX-182 |
+| OQ-TB4 | Skip EX-199 if EX-198 falsified? | **Yes** — document in M-169; no fishing |
+
+---
+
+## Phase S-TIER-A-MINOR (**DONE** — 2026-10-24)
+
+**Goal:** Ship **Tier A** from [`SPEC-mitsake-ladder-supremacy.md`](../docs/spec/SPEC-mitsake-ladder-supremacy.md) — diagnostics and pipeline upgrades **necessary but not sufficient** for rung 13 clear. **No** new simming SC-RUN strength panels in this phase unless a task explicitly says diagnostic-only. **No** GADDAG (M-111 DEFER). **No** Tier B search-core work.
+
+**Lead court (unchanged, read-only panels):** **EX-182** rust union depth-2.
+
+**Capability modules in scope:** `observability`, `calibration-pipeline` (v2), `bench-velocity` (memo), `effort-allocation` (pair-trial parity only), `endgame-parity` (memo extension).
+
+### Architecture decisions
+
+| Decision | Rationale |
+| --- | --- |
+| **Observability before Tier B** | EX-196 JSON lacks turn timeline; inflection analysis blocks search-core bets. |
+| **Determinism contract before large harvests** | Same-seed drift falsifies offline fit. |
+| **M-99 v2 before next online knob** | M-140 used cap-hit proxy only; spec requires top-k + reply fields. |
+| **`pair_trial_samples` = parity + docs only** | Rust path exists; court flip is strength EX (out of Tier A). |
+| **Bench velocity = go/no-go memo** | M-110: Macondo subprocess dominates wall; parallel workers need owner-safe scope. |
+
+### Dependency graph
+
+```text
+M-145 timeline schema ──► M-146 EX-196 timeline batch ──► M-152 EG tags from timeline (memo)
+        └─► M-147 determinism contract + smoke
+M-148 bench velocity memo (parallel)
+M-149 trace v2 schema ──► M-150 v2 harvest smoke
+M-151 pair_trial rust parity tests + eligibility doc
+        └─► M-153 phase exit
+```
+
+### Session table
+
+| # | Task | Summary |
+| --- | --- | --- |
+| 1 | **M-145** | Game timeline JSONL schema + replay script smoke |
+| 2 | **M-146** | Timeline batch (EX-196 panel seeds) + inflection memo |
+| 3 | **M-147** | Determinism replay contract + dual-run smoke |
+| 4 | **M-148** | Bench velocity go/no-go memo |
+| 5 | **M-149** | M-99 trace schema v2 + harvest extension |
+| 6 | **M-150** | M-99 v2 harvest smoke (2 loss games) |
+| 7 | **M-151** | `pair_trial_samples` rust parity + `_rust_rollout_eligible` doc |
+| 8 | **M-152** | Endgame parity memo (timeline-informed, extends M-98) |
+| 9 | **M-153** | Tier A synthesis, pytest, checkpoint, `AGENT_CURRENT` |
+
+### Checkpoint: observability (after M-147)
+
+- [ ] `python -m pytest --tb=line --override-ini addopts= -q` exit 0
+- [ ] Timeline JSONL exists for ≥3 EX-196 seeds with spread per turn
+- [ ] Determinism memo states pass/fail criteria for dual replay
+
+### Checkpoint: calibration v2 (after M-150)
+
+- [ ] Trace v2 schema documented; ≥1 row with top-k + reply field populated or explicit `null` rationale
+- [ ] No validation-seed peek beyond preregistered replay seeds
+
+### Checkpoint: phase exit (M-153)
+
+- [ ] `M-153_tier_a_minor_synthesis.md` — what Tier B should target next
+- [ ] Rung 13 remains **BLOCKED** unless owner opens separate strength LOOP
+- [ ] `session_checkpoints/*-m153-tier-a-exit.md`
+
+### Risks
+
+| Risk | Impact | Mitigation |
+| --- | --- | --- |
+| Timeline script too slow (full Macondo replay) | Med | Cap seeds (EX-196 10g list); async owner runs |
+| Determinism irreducible | Med | Document env pins; do not claim panel reproducibility |
+| Trace v2 needs CGP reply per turn | High | Phase v2a: top-k only; v2b: reply in follow-up task |
+| Scope creep into Tier B | High | Halt at M-153; no `level5_mix` / belief rollout in Tier A |
+
+### Open questions
+
+| ID | Question | Default |
+| --- | --- | --- |
+| OQ-TA1 | Timeline default seed set | EX-196 confirm JSON seeds `20263571`–`20263580` |
+| OQ-TA2 | Parallel `ex043` workers in M-148 | Memo only unless go + separate prereg |
+| OQ-TA3 | Enable `pair_trial_samples` on EX-182 for diagnostic panel | **No** in Tier A |
+
+---
+
+## Phase S-RUNG13-SERIAL-B (**DONE** — owner Option B, 2026-10-24)
+
+**Goal:** Serial forward progress on rung 13 without violating research discipline: **(1)** one rust **throughput** cycle on frozen **EX-182 @ 1200 ms** with measured cap-hit reduction, then **one** simming SC-RUN; **(2)** **M-99** offline reply calibration through harvest → fit → **one** preregistered online knob and SC-RUN. **No** ms-cap fishing, **no** Python-only promotion paths, **no** combined strength EX mixing throughput code + calibration knob.
+
+**Lead court (unchanged):** **EX-182** — rust union depth-2, k=**12**, trials=**8**, ms=**1200**, `equity_score_union`, `max_score`.
+
+**References:** [`M-99_offline_reply_calibration_spec.md`](../ai-vault-scrabble/AI_Vault/experiments/M-99_offline_reply_calibration_spec.md), [`M-111_gaddag_go_no_go.md`](../ai-vault-scrabble/AI_Vault/experiments/M-111_gaddag_go_no_go.md), [`M-118_midgame_cap_hit_memo.md`](../ai-vault-scrabble/AI_Vault/experiments/M-118_midgame_cap_hit_memo.md), [`diagnostics/cap_hit_runs_catalog.html`](../ai-vault-scrabble/AI_Vault/experiments/diagnostics/cap_hit_runs_catalog.html).
+
+### Architecture decisions
+
+| Decision | Rationale |
+| --- | --- |
+| **Serial phases** | Owner Option B — attribute simming move to throughput **or** calibration, not both in one EX. |
+| **Throughput = rust depth-2 only** | M-111 **DEFER** GADDAG; M-112/113 shipped slice A/B — slice **C** picks next ROI from same memo scope. |
+| **Strength EX after engineering** | **EX-196** tests frozen EX-182 kwargs after slice C (code revision is not a search knob in JSON). |
+| **M-99 fit block** | Exploratory fit on `20263421`–`20263430` per M-99 spec; validation on **fresh** registered block only. |
+| **Forbidden without new decision** | ms cap widen for ladder; trials=10/12 on simming lead court; rust `level5_mix`; multi-knob EX. |
+
+### EX sketches (register seeds before JSON)
+
+| EX | Hypothesis | Seeds (indicative) | Knob |
+| --- | --- | --- | --- |
+| **EX-196** | Post–slice-C **EX-182** court vs `macondo-simming` (throughput validation) | `20263571` | SC-RUN **5g** `20263571`–`20263575`; confirm 10 if SC-RUN mean **> −40** |
+| **EX-197** | **One** online knob from M-99 fit (prereg names knob) | `20263581` | SC-RUN **5g** `20263581`–`20263585`; confirm 10 if SC-RUN mean **> −40** |
+
+### Dependency graph
+
+```text
+M-130 baseline ──► M-131 spike ──► M-132 slice C ──► M-133 profile delta
+        └──────────────────────────────────────────────► M-134 prereg EX-196 ──► M-135 SC-RUN
+                                                              └─► M-136 hasty guard (optional)
+                                                              └─► M-137 phase-1 synthesis
+M-137 ──► M-138 harvest tooling ──► M-139 harvest batch ──► M-140 offline fit
+        └─► M-141 prereg EX-197 ──► M-142 online knob ──► M-143 SC-RUN ──► M-144 phase exit
+```
+
+### Session table (one prompt ≈ one task)
+
+| Session | Task | Summary |
+| --- | --- | --- |
+| 1 | **M-130** | Re-baseline cap-hit (trace + midgame + fixtures) |
+| 2 | **M-131** | Slice C go/no-go memo (one lever) |
+| 3 | **M-132** | Implement slice C + pytest |
+| 4 | **M-133** | Post-slice profile vs M-130 |
+| 5 | **M-134** | Register seeds + prereg **EX-196** |
+| 6 | **M-135** | **EX-196** SC-RUN **5g** simming |
+| 7 | **M-136** | Hasty-cgp guardrail **5g** (EX-182 court) |
+| 8 | **M-137** | Phase-1 synthesis + checkpoint |
+| 9 | **M-138** | Trace JSONL schema + harvest script |
+| 10 | **M-139** | Harvest ≥ M-101 scale |
+| 11 | **M-140** | Offline fit (exploratory block only) |
+| 12 | **M-141** | Prereg **EX-197** + one knob declaration |
+| 13 | **M-142** | Wire knob + tests |
+| 14 | **M-143** | **EX-197** SC-RUN 4g |
+| 15 | **M-144** | pytest, vault synthesis, `AGENT_CURRENT`, loop disposition |
+
+### Checkpoint: after M-133 (throughput)
+
+- [ ] `python -m pytest --tb=line --override-ini addopts= -q` exit 0
+- [ ] Cap-hit **≤ M-130** on self-play trace **or** documented no-go with no SC-RUN
+- [ ] Proceed to **EX-196** only if profile shows **meaningful** cap-hit or wall improvement (owner threshold: ≥5 relative points on trace fraction **or** ≥10% fixture wall reduction vs M-130)
+
+### Checkpoint: after M-137 (phase 1 complete)
+
+- [ ] **EX-196** results md + JSON; **mean spread (95% CI)** reported
+- [ ] Rung 13 **CLEARED** only if confirm **`significant_win`** — else remain **BLOCKED**
+- [ ] Phase-1 memo states whether M-99 track proceeds unchanged
+
+### Checkpoint: phase exit (M-144)
+
+- [ ] **EX-197** results md + JSON (or explicit skip with vault reason)
+- [ ] No champion default change without adoption bar
+- [ ] `session_checkpoints/*-m144-rung13-serial-b-exit.md` + `AGENT_CURRENT.md`
+
+### Risks
+
+| Risk | Impact | Mitigation |
+| --- | --- | --- |
+| Throughput improves cap-hit but not simming spread | Med | EX-196 still falsifies “speed alone clears rung”; proceed to M-99 |
+| M-99 fit overfits calibration block | High | Held-out **EX-197** seeds; one knob only |
+| Slice C scope creep | Med | M-131 go/no-go; halt if >2 sessions |
+| Bench wall dominated by Macondo subprocess | Low | M-110 binding; in-process wins are still valid for cap-hit |
+
+### Open questions
+
+| ID | Question | Default |
+| --- | --- | --- |
+| OQ-SB1 | **EX-196** 10g confirm if 4g ambiguous but mean **> −40**? | Owner gate in M-135 results (same as M-127 skip pattern) |
+| OQ-SB2 | Online knob class for **EX-197** | Prereg in M-141 after M-140 fit (mixture weights vs gap threshold) |
+
+---
+
+## Phase S-RUNG13-RUST-COURT (**DONE** 2026-10-23)
+
+**Goal:** Improve rung 13 **on the rust EX-182 court** — effort allocation under the 1200 ms cap and (if feasible) **stochastic reply** in rust depth-2 — without Python-only promotion paths (EX-185/188 lesson).
+
+**Spec / map:** [`docs/spec/SPEC-rung13-rust-court.md`](../docs/spec/SPEC-rung13-rust-court.md) · [`CAPABILITY-MAP-rung13-rust-court.md`](../CAPABILITY-MAP-rung13-rust-court.md)
+
+**Profiling context:** [`AI_Vault/experiments/diagnostics/ms_cap_sweep_depth2_cap_hits.html`](../ai-vault-scrabble/AI_Vault/experiments/diagnostics/ms_cap_sweep_depth2_cap_hits.html) — cap hits remain material at 1200 ms; prefer **per-ms** gains over raising cap.
+
+### Architecture decisions
+
+| Decision | Rationale |
+| --- | --- |
+| **Two engineering tracks, one panel each** | Equity-gap gate (small, localized) vs `level5_mix` in rust (larger; spike before implement). |
+| **Rust eligibility must stay true** for lead court panels | `_rust_rollout_eligible()` today requires `reply_eval=max_score` and `depth2_equity_gap_max is None` — both blockers addressed in M-120–M-124. |
+| **Simming primary panel opponent** | `macondo-simming`; hasty-cgp 4g guardrail only (M-128). |
+| **Forbidden without new decision** | ms-cap widen, `trials=10` replay, EX-176 trials=12, champion default change. |
+
+### EX sketches (register seeds in M-119 before prereg JSON)
+
+| EX | Hypothesis | Seeds | Single knob |
+| --- | --- | --- | --- |
+| **EX-191** | EX-182 + rust **`depth2_equity_gap_max=10.0`** | `20263521` SC-RUN 4g; 10g `20263521`–`20263530` if SC-RUN mean **> −40** | `search_depth2_equity_gap_max` |
+| **EX-192** | EX-182 + rust **`level5_mix`** reply in depth-2 | `20263531` SC-RUN 4g; 10g if SC-RUN PASS | `search_reply_eval=level5_mix` |
+| **EX-193** | (Optional) Midgame cap-hit follow-up throughput | TBD after M-118 | one rust scheduling knob only |
+
+### Session table (one prompt ≈ one task)
+
+| Session | Task | Summary |
+| --- | --- | --- |
+| 1 | **M-118** | Midgame fixture profile + cap-hit memo (extend M-110) |
+| 2 | **M-119** | Register EX-191/192 seeds; phase checkpoint in vault |
+| 3 | **M-120** | Rust depth-2 equity-gap gate (TDD) |
+| 4 | **M-121** | pytest + profile: rust stays eligible when gap set |
+| 5 | **M-122** | Go/no-go memo: `level5_mix` in `search.rs` depth-2 trial |
+| 6 | **M-123** | Implement rust `level5_mix` reply **or** HALT with blocker doc |
+| 7 | **M-124** | Parity tests Python vs rust on fixed fixtures (`level5_mix`) |
+| 8 | **M-125** | Prereg **EX-191** + SC-RUN 4g simming |
+| 9 | **M-126** | Prereg **EX-192** (if M-123 go) + SC-RUN 4g simming |
+| 10 | **M-127** | 10g confirm for whichever EX passed SC-RUN gate |
+| 11 | **M-128** | Guardrail: EX-182 4g vs `macondo-hasty-cgp` (no regression) |
+| 12 | **M-129** | pytest, synthesis memo, checkpoint, phase exit |
+
+### Dependency graph
+
+```text
+M-118 measure ──► M-119 seeds
+M-120 rust-gate ──► M-121 ──► M-125 EX-191
+M-122 spike ──► M-123 ──► M-124 ──► M-126 EX-192
+M-125|M-126 ──► M-127 confirm (at most one primary)
+M-127 ──► M-128 guard ──► M-129 exit
+```
+
+### Checkpoint: after M-121 (rust-gate)
+
+- [ ] `pytest` exit 0
+- [ ] Profile shows `search_path=rust` with `depth2_equity_gap_max` set on fixture
+- [ ] Proceed to EX-191 prereg only if gate behavior matches M-95 intent
+
+### Checkpoint: after M-124 (rust-reply)
+
+- [ ] Go: parity tests pass **or** HALT: `AI_Vault/experiments/M-122_level5_mix_rust_go_no_go.md` with **no-go**
+- [ ] If no-go, skip M-126–M-127 for EX-192; still run EX-191 track
+
+### Phase exit (M-129)
+
+- [ ] EX-191 results md + JSON; EX-192 if applicable
+- [ ] Rung 13 **CLEARED** only if confirm **`significant_win`** — otherwise **BLOCKED** with next hypothesis in synthesis
+- [ ] `session_checkpoints/*-m129-rung13-rust-court-exit.md` + `AGENT_CURRENT.md`
+
+### Risks
+
+| Risk | Impact | Mitigation |
+| --- | --- | --- |
+| Rust `level5_mix` scope creep | High | M-122 spike; HALT M-123 if >2 sessions |
+| Gap gate changes move choice | Med | Fixture diff + hasty guard M-128 |
+| Wall-clock cap nondeterminism | Med | Fixed-trace profiling; report CI honestly |
+| EX-191 positive but n=4 only | Med | M-127 10g confirm; no champion promotion |
 
 ---
 

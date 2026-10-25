@@ -266,6 +266,21 @@ Add new blocks below as panels are registered (e.g. `20261641` for the next 40-g
 | EX-189 | EX-185 court 10g confirm (owner-gated) | `20263491` | `20263491`–`20263500` — **no JSON until owner OK** (M-103) |
 | EX-190 | EX-182 court + **`trials=10`** vs `macondo-hasty-cgp` (M-114) | `20263501` | SC-RUN 4g `20263501`–`20263504`; confirm 10 (`20263501`–`20263510`) if SC-RUN mean **> −40** — `EX-190_nwl23_hasty_cgp_trials10_preregistration.md` |
 | EX-190-D | Engine core v2 — simming diagnostic (optional M-115) | `20263511` | SC-RUN 4g `20263511`–`20263514` vs `macondo-simming` only if non-simming SC-RUN not crushed |
+| EX-191 | EX-182 + rust **`depth2_equity_gap_max=10.0`** vs `macondo-simming` (M-125) | `20263521` | SC-RUN 4g `20263521`–`20263524`; confirm 10 (`20263521`–`20263530`) if SC-RUN mean **> −40** — prereg before panel |
+| EX-192 | EX-182 + **`level5_mix`** reply on rust depth-2 vs simming (M-126) | `20263531` | SC-RUN 4g `20263531`–`20263534`; confirm 10 (`20263531`–`20263540`) if SC-RUN mean **> −40** — only if M-122 **go** |
+| M-128 | EX-182 guardrail vs `macondo-hasty-cgp` (no adoption) | `20263541` | 4g `20263541`–`20263544` — `M-128_hasty_cgp_guardrail_preregistration.md` |
+| EX-194 | EX-185 court + ms cap **2000** vs `macondo-simming` (owner diagnostic) | `20263551` | 4g `20263551`–`20263554` — `EX-194_ex185_ms2000_owner_diagnostic_preregistration.md` |
+| EX-195 | EX-182 rust court + ms cap **2000** vs `macondo-simming` (owner diagnostic) | `20263561` | 4g `20263561`–`20263564` — `EX-195_ex182_ms2000_owner_diagnostic_preregistration.md` |
+| EX-196 | Post–slice C **EX-182** rust vs `macondo-simming` (M-134/M-135) | `20263571` | SC-RUN **5g** `20263571`–`20263575`; confirm 10 (`20263571`–`20263580`) if SC-RUN mean **> −40** — `EX-196_nwl23_ex182_throughput_scrun_preregistration.md` |
+| M-136 | EX-182 guardrail vs `macondo-hasty-cgp` post–slice C (M-136) | `20263576` | **5g** `20263576`–`20263580` — `M-136_hasty_cgp_guardrail_preregistration.md` |
+| EX-197 | EX-182 rust + M-99 fit **`depth2_equity_gap_max=8.0`** vs `macondo-simming` (M-141) | `20263581` | SC-RUN **5g** `20263581`–`20263585`; confirm 10 (`20263581`–`20263590`) if SC-RUN mean **> −40** — `EX-197_nwl23_m99_gap8_scrun_preregistration.md` |
+| EX-198 | EX-182 rust + **match-margin rollout bias** (`search_match_margin_weight`) vs `macondo-simming` (M-164) | `20263591` | SC-RUN **5g** `20263591`–`20263595`; confirm 10 (`20263591`–`20263600`) if SC-RUN mean **> −40** — prereg in M-164 |
+| EX-199 | EX-182 + EX-198 engineering + **`search_depth2_trial_rebalance_top_k`** vs `macondo-simming` (M-166) | `20263601` | SC-RUN **5g** `20263601`–`20263605`; confirm 10 (`20263601`–`20263610`) if SC-RUN mean **> −40** — prereg in M-166 |
+| M-168 | EX-182 guardrail vs `macondo-hasty-cgp` post Tier B engineering (S-TIER-B-SEARCH) | `20263611` | **5g** `20263611`–`20263615` — `M-168_hasty_cgp_guardrail_preregistration.md` |
+| EX-200 | EX-182 + **belief / reply** package from M-172–M-175 vs `macondo-simming` (S-TIER-B-POMDP-CORE) | `20263621` | SC-RUN **5g** `20263621`–`20263625`; confirm 10 (`20263621`–`20263630`) if SC-RUN mean **> −40** — prereg in M-181 |
+| EX-201 | EX-200 engineering + **PV / progressive deepening** from M-177 vs `macondo-simming` | `20263631` | SC-RUN **5g** `20263631`–`20263635`; confirm 10 (`20263631`–`20263640`) if SC-RUN mean **> −40** — prereg in M-183 |
+| EX-202 | (Optional) **late-game EG diagnostic** vs simming (M-179 green) | `20263641` | Diagnostic **3g** `20263641`–`20263643` — no adoption |
+| M-185 | EX-182 guardrail vs `macondo-hasty-cgp` post POMDP-core engineering | `20263651` | **5g** `20263651`–`20263655` — prereg in M-185 |
 | Rule | New block per probe / improvement re-test; do not reuse `20261901`–`20261940` for adoption claims |
 | Opponent | `--macondo-opponent` from `LADDER_ORDER` in `benchmark-opponents.md` |
 | Spec | `docs/spec/strength-phase-s4-macondo-ladder.md` |

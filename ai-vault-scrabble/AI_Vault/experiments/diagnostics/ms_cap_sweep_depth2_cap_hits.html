@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Depth-2 cap-hit rate vs ms cap (EX-182 court)</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 24px; color: #111; max-width: 900px; }
+    h1 { font-size: 1.25rem; }
+    .meta { font-size: 0.875rem; color: #555; margin-bottom: 16px; }
+    table { border-collapse: collapse; margin-top: 20px; font-size: 0.875rem; }
+    th, td { border: 1px solid #ddd; padding: 6px 10px; text-align: right; }
+    th:first-child, td:first-child { text-align: left; }
+    th { background: #f3f4f6; }
+  </style>
+</head>
+<body>
+  <h1>Depth-2 cap-hit rate vs rollout time cap</h1>
+  <p class="meta">
+    Court: EX-182 (k=12, trials=8, depth-2, equity_score_union). Fixed trace of
+    24 decisions from self-play on
+    <code>sample_opening.json</code> (reference cap 1200.0 ms, base_seed=20263241).
+    Each ms cap re-runs search on the same positions. Engine: <code>rust</code>, git <code>4818b79</code>.
+  </p>
+  <svg width="720" height="420" role="img" aria-label="Cap hit percent vs ms cap">
+    <line x1="50" y1="372.0" x2="56" y2="372.0" stroke="#666"/><text x="46" y="376.0" text-anchor="end" font-size="11" fill="#444">0%</text><line x1="56" y1="372.0" x2="696" y2="372.0" stroke="#e5e7eb"/><line x1="50" y1="285.0" x2="56" y2="285.0" stroke="#666"/><text x="46" y="289.0" text-anchor="end" font-size="11" fill="#444">25%</text><line x1="56" y1="285.0" x2="696" y2="285.0" stroke="#e5e7eb"/><line x1="50" y1="198.0" x2="56" y2="198.0" stroke="#666"/><text x="46" y="202.0" text-anchor="end" font-size="11" fill="#444">50%</text><line x1="56" y1="198.0" x2="696" y2="198.0" stroke="#e5e7eb"/><line x1="50" y1="111.0" x2="56" y2="111.0" stroke="#666"/><text x="46" y="115.0" text-anchor="end" font-size="11" fill="#444">75%</text><line x1="56" y1="111.0" x2="696" y2="111.0" stroke="#e5e7eb"/><line x1="50" y1="24.0" x2="56" y2="24.0" stroke="#666"/><text x="46" y="28.0" text-anchor="end" font-size="11" fill="#444">100%</text><line x1="56" y1="24.0" x2="696" y2="24.0" stroke="#e5e7eb"/>
+    <line x1="56.0" y1="372" x2="56.0" y2="378" stroke="#666"/><text x="56.0" y="412" text-anchor="middle" font-size="11" fill="#444">500</text><line x1="127.1" y1="372" x2="127.1" y2="378" stroke="#666"/><text x="127.1" y="412" text-anchor="middle" font-size="11" fill="#444">1000</text><line x1="198.2" y1="372" x2="198.2" y2="378" stroke="#666"/><text x="198.2" y="412" text-anchor="middle" font-size="11" fill="#444">1500</text><line x1="269.3" y1="372" x2="269.3" y2="378" stroke="#666"/><text x="269.3" y="412" text-anchor="middle" font-size="11" fill="#444">2000</text><line x1="340.4" y1="372" x2="340.4" y2="378" stroke="#666"/><text x="340.4" y="412" text-anchor="middle" font-size="11" fill="#444">2500</text><line x1="411.6" y1="372" x2="411.6" y2="378" stroke="#666"/><text x="411.6" y="412" text-anchor="middle" font-size="11" fill="#444">3000</text><line x1="482.7" y1="372" x2="482.7" y2="378" stroke="#666"/><text x="482.7" y="412" text-anchor="middle" font-size="11" fill="#444">3500</text><line x1="553.8" y1="372" x2="553.8" y2="378" stroke="#666"/><text x="553.8" y="412" text-anchor="middle" font-size="11" fill="#444">4000</text><line x1="624.9" y1="372" x2="624.9" y2="378" stroke="#666"/><text x="624.9" y="412" text-anchor="middle" font-size="11" fill="#444">4500</text><line x1="696.0" y1="372" x2="696.0" y2="378" stroke="#666"/><text x="696.0" y="412" text-anchor="middle" font-size="11" fill="#444">5000</text>
+    <polyline fill="none" stroke="#2563eb" stroke-width="2" points="56.0,53.0 91.6,82.0 127.1,140.0 155.6,241.5 162.7,270.5 198.2,299.5 233.8,314.0 269.3,357.5 304.9,372.0 340.4,372.0 376.0,372.0 411.6,372.0 447.1,372.0 482.7,372.0 518.2,372.0 553.8,372.0 589.3,372.0 624.9,372.0 660.4,372.0 696.0,372.0" />
+      <circle cx="56.0" cy="53.0" r="4" fill="#2563eb" /><title>500.0 ms: 91.7%</title>
+  <circle cx="91.6" cy="82.0" r="4" fill="#2563eb" /><title>750.0 ms: 83.3%</title>
+  <circle cx="127.1" cy="140.0" r="4" fill="#2563eb" /><title>1000.0 ms: 66.7%</title>
+  <circle cx="155.6" cy="241.5" r="4" fill="#2563eb" /><title>1200.0 ms: 37.5%</title>
+  <circle cx="162.7" cy="270.5" r="4" fill="#2563eb" /><title>1250.0 ms: 29.2%</title>
+  <circle cx="198.2" cy="299.5" r="4" fill="#2563eb" /><title>1500.0 ms: 20.8%</title>
+  <circle cx="233.8" cy="314.0" r="4" fill="#2563eb" /><title>1750.0 ms: 16.7%</title>
+  <circle cx="269.3" cy="357.5" r="4" fill="#2563eb" /><title>2000.0 ms: 4.2%</title>
+  <circle cx="304.9" cy="372.0" r="4" fill="#2563eb" /><title>2250.0 ms: 0.0%</title>
+  <circle cx="340.4" cy="372.0" r="4" fill="#2563eb" /><title>2500.0 ms: 0.0%</title>
+  <circle cx="376.0" cy="372.0" r="4" fill="#2563eb" /><title>2750.0 ms: 0.0%</title>
+  <circle cx="411.6" cy="372.0" r="4" fill="#2563eb" /><title>3000.0 ms: 0.0%</title>
+  <circle cx="447.1" cy="372.0" r="4" fill="#2563eb" /><title>3250.0 ms: 0.0%</title>
+  <circle cx="482.7" cy="372.0" r="4" fill="#2563eb" /><title>3500.0 ms: 0.0%</title>
+  <circle cx="518.2" cy="372.0" r="4" fill="#2563eb" /><title>3750.0 ms: 0.0%</title>
+  <circle cx="553.8" cy="372.0" r="4" fill="#2563eb" /><title>4000.0 ms: 0.0%</title>
+  <circle cx="589.3" cy="372.0" r="4" fill="#2563eb" /><title>4250.0 ms: 0.0%</title>
+  <circle cx="624.9" cy="372.0" r="4" fill="#2563eb" /><title>4500.0 ms: 0.0%</title>
+  <circle cx="660.4" cy="372.0" r="4" fill="#2563eb" /><title>4750.0 ms: 0.0%</title>
+  <circle cx="696.0" cy="372.0" r="4" fill="#2563eb" /><title>5000.0 ms: 0.0%</title>
+    <text x="376" y="392" text-anchor="middle" font-size="12" fill="#333">
+      rollout_depth_ms_cap (ms)
+    </text>
+    <text x="16" y="198" text-anchor="middle" font-size="12" fill="#333"
+          transform="rotate(-90 16 198)">% searches with depth2_cap_hit</text>
+  </svg>
+  <table>
+    <thead><tr><th>ms cap</th><th>cap hit %</th><th>hits / searches</th><th>wall (s)</th></tr></thead>
+    <tbody>
+    <tr><td>500.0</td><td>91.67</td><td>22/24</td><td>21.166</td></tr>
+<tr><td>750.0</td><td>83.33</td><td>20/24</td><td>23.587</td></tr>
+<tr><td>1000.0</td><td>66.67</td><td>16/24</td><td>25.875</td></tr>
+<tr><td>1200.0</td><td>37.5</td><td>9/24</td><td>26.455</td></tr>
+<tr><td>1250.0</td><td>29.17</td><td>7/24</td><td>26.475</td></tr>
+<tr><td>1500.0</td><td>20.83</td><td>5/24</td><td>27.53</td></tr>
+<tr><td>1750.0</td><td>16.67</td><td>4/24</td><td>28.097</td></tr>
+<tr><td>2000.0</td><td>4.17</td><td>1/24</td><td>27.723</td></tr>
+<tr><td>2250.0</td><td>0.0</td><td>0/24</td><td>27.948</td></tr>
+<tr><td>2500.0</td><td>0.0</td><td>0/24</td><td>28.278</td></tr>
+<tr><td>2750.0</td><td>0.0</td><td>0/24</td><td>27.741</td></tr>
+<tr><td>3000.0</td><td>0.0</td><td>0/24</td><td>29.347</td></tr>
+<tr><td>3250.0</td><td>0.0</td><td>0/24</td><td>29.674</td></tr>
+<tr><td>3500.0</td><td>0.0</td><td>0/24</td><td>28.439</td></tr>
+<tr><td>3750.0</td><td>0.0</td><td>0/24</td><td>28.709</td></tr>
+<tr><td>4000.0</td><td>0.0</td><td>0/24</td><td>29.313</td></tr>
+<tr><td>4250.0</td><td>0.0</td><td>0/24</td><td>28.267</td></tr>
+<tr><td>4500.0</td><td>0.0</td><td>0/24</td><td>28.259</td></tr>
+<tr><td>4750.0</td><td>0.0</td><td>0/24</td><td>28.235</td></tr>
+<tr><td>5000.0</td><td>0.0</td><td>0/24</td><td>30.116</td></tr>
+    </tbody>
+  </table>
+</body>
+</html>

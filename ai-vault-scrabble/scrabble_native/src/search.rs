@@ -6,9 +6,10 @@ use std::time::Instant;
 
 use crate::board::CELLS;
 use crate::board::{pack_cross_masks, BOARD_SIZE};
-use crate::evaluate::{cmp_play_rank, leave_value, remaining_letters};
+use crate::evaluate::{cmp_play_rank, equity, leave_value, remaining_letters};
 use crate::movegen::{generate_plays_all, generate_plays_best, generate_plays_max_score};
-use crate::py_rng::shuffle_strings;
+use crate::klv2;
+use crate::py_rng::{shuffle_strings, weighted_index};
 use crate::rules::{RACK_SIZE, Tile};
 use crate::score::{ScoredPlacement, tie_key_gt};
 use crate::trie::Trie;
@@ -30,21 +31,113 @@ fn rack_counts_from_tokens(tokens: &[String]) -> [i32; 27] {
     counts
 }
 
-fn sample_opponent(
-    py: Python<'_>,
-    unseen: &[(String, u32)],
-    size: usize,
-    rng_state: &Bound<'_, PyAny>,
-) -> PyResult<(Vec<String>, Py<PyAny>)> {
+fn expand_unseen_pool(unseen: &[(String, u32)]) -> Vec<String> {
     let mut pool = Vec::new();
     for (letter, count) in unseen {
         for _ in 0..*count {
             pool.push(letter.clone());
         }
     }
+    pool
+}
+
+/// Independent opponent rack draw: shuffle full bag pool, take ``size`` tiles (M-132 hoist).
+fn sample_opponent_from_pool(
+    py: Python<'_>,
+    pool_template: &[String],
+    size: usize,
+    rng_state: &Bound<'_, PyAny>,
+) -> PyResult<(Vec<String>, Py<PyAny>)> {
+    let mut pool = pool_template.to_vec();
     let new_state = shuffle_strings(py, rng_state, &mut pool)?;
     let take = size.min(pool.len());
     Ok((pool.into_iter().take(take).collect(), new_state))
+}
+
+fn sample_opponent(
+    py: Python<'_>,
+    unseen: &[(String, u32)],
+    size: usize,
+    rng_state: &Bound<'_, PyAny>,
+) -> PyResult<(Vec<String>, Py<PyAny>)> {
+    sample_opponent_from_pool(py, &expand_unseen_pool(unseen), size, rng_state)
+}
+
+fn token_to_rack_letter(token: &str) -> Option<(u8, bool)> {
+    if token == "?" {
+        return Some((0, true));
+    }
+    if token.len() == 1 {
+        let c = token.as_bytes()[0];
+        if c.is_ascii_uppercase() {
+            return Some((c - b'A', false));
+        }
+    }
+    None
+}
+
+fn sample_opponent_leave_weighted(
+    py: Python<'_>,
+    pool_template: &[String],
+    size: usize,
+    weight_scale: f64,
+    rng_state: &Bound<'_, PyAny>,
+) -> PyResult<(Vec<String>, Py<PyAny>)> {
+    if weight_scale <= 0.0 || !klv2::is_loaded() || size == 0 {
+        return sample_opponent_from_pool(py, pool_template, size, rng_state);
+    }
+    let mut remaining = pool_template.to_vec();
+    let mut partial_letters: Vec<u8> = Vec::new();
+    let mut partial_blanks: Vec<bool> = Vec::new();
+    let mut out: Vec<String> = Vec::with_capacity(size);
+    let mut rng = rng_state.clone().unbind();
+    for _ in 0..size {
+        if remaining.is_empty() {
+            break;
+        }
+        let weights: Vec<f64> = remaining
+            .iter()
+            .map(|token| {
+                let (letter_idx, is_blank) = token_to_rack_letter(token).unwrap_or((0, true));
+                let mut letters = partial_letters.clone();
+                let mut blanks = partial_blanks.clone();
+                letters.push(letter_idx);
+                blanks.push(is_blank);
+                let lv = klv2::leave_value_macondo(&letters, &blanks).unwrap_or(0.0);
+                (weight_scale * lv).exp()
+            })
+            .collect();
+        let (idx, new_rng) = weighted_index(py, rng.bind(py), &weights)?;
+        rng = new_rng;
+        let picked = remaining.remove(idx);
+        if let Some((letter_idx, is_blank)) = token_to_rack_letter(&picked) {
+            partial_letters.push(letter_idx);
+            partial_blanks.push(is_blank);
+        }
+        out.push(picked);
+    }
+    Ok((out, rng))
+}
+
+fn reorder_pv_first(
+    ranked: &mut Vec<ScoredPlacement>,
+    pv_key: &[(usize, usize, u8, bool)],
+) {
+    if pv_key.is_empty() || ranked.len() < 2 {
+        return;
+    }
+    let mut key = pv_key.to_vec();
+    key.sort_by(|a, b| a.cmp(b));
+    if let Some(pos) = ranked.iter().position(|play| {
+        let mut placements = play.placements.clone();
+        placements.sort_by(|a, b| a.cmp(b));
+        placements == key
+    }) {
+        if pos > 0 {
+            let chosen = ranked.remove(pos);
+            ranked.insert(0, chosen);
+        }
+    }
 }
 
 fn apply_score_sacrifice_guard(
@@ -449,6 +542,60 @@ pub struct Depth2DecisionStats {
     pub depth2_cap_hit: bool,
     pub depth2_trials_full: u32,
     pub depth2_trials_fallback_depth1: u32,
+    pub depth2_equity_gated: bool,
+}
+
+fn depth2_trial_allocation(
+    board: &[u8; CELLS],
+    rack_counts: &[i32; 27],
+    ranked: &[ScoredPlacement],
+    trials: usize,
+    rebalance_top_k: usize,
+) -> Vec<usize> {
+    let n = ranked.len();
+    let total = trials * n;
+    if rebalance_top_k == 0 || n == 0 {
+        return vec![trials; n];
+    }
+    let k = rebalance_top_k.min(n);
+    let leader_eq = equity(board, rack_counts, &ranked[0]);
+    let mut weights: Vec<f64> = Vec::with_capacity(n);
+    for i in 0..k {
+        let eq = equity(board, rack_counts, &ranked[i]);
+        let gap = (leader_eq - eq).max(0.0);
+        weights.push(1.0 / (gap + 1.0));
+    }
+    for _ in k..n {
+        weights.push(1.0);
+    }
+    let wsum: f64 = weights.iter().sum();
+    let mut alloc: Vec<usize> = weights
+        .iter()
+        .map(|w| ((total as f64) * (*w) / wsum).round() as usize)
+        .map(|c| c.max(1))
+        .collect();
+    while alloc.iter().sum::<usize>() > total {
+        let idx = alloc
+            .iter()
+            .enumerate()
+            .max_by_key(|(i, &c)| (c, usize::MAX - *i))
+            .map(|(i, _)| i)
+            .unwrap();
+        if alloc[idx] <= 1 {
+            break;
+        }
+        alloc[idx] -= 1;
+    }
+    while alloc.iter().sum::<usize>() < total {
+        let idx = weights
+            .iter()
+            .enumerate()
+            .max_by(|a, b| a.1.partial_cmp(b.1).unwrap_or(std::cmp::Ordering::Equal))
+            .map(|(i, _)| i)
+            .unwrap();
+        alloc[idx] += 1;
+    }
+    alloc
 }
 
 fn evaluate_depth2_candidate_trial(
@@ -471,6 +618,7 @@ fn evaluate_depth2_candidate_trial(
     bag_count: usize,
     opponent_rack_size: usize,
     trie: &Trie,
+    margin_bias: f64,
 ) -> PyResult<()> {
     if *cap_hit {
         *trials_fallback += 1;
@@ -481,7 +629,7 @@ fn evaluate_depth2_candidate_trial(
             sampled,
             &after_masks[cand_index],
             trie,
-        );
+        ) + margin_bias;
         return Ok(());
     }
     if cap_reached(started, cap_ms) {
@@ -494,7 +642,7 @@ fn evaluate_depth2_candidate_trial(
             sampled,
             &after_masks[cand_index],
             trie,
-        );
+        ) + margin_bias;
         return Ok(());
     }
     let legal = sampled.len() == opponent_rack_size
@@ -508,7 +656,7 @@ fn evaluate_depth2_candidate_trial(
             sampled,
             &after_masks[cand_index],
             trie,
-        );
+        ) + margin_bias;
         return Ok(());
     }
     let rng_before = rng.clone_ref(py);
@@ -530,7 +678,7 @@ fn evaluate_depth2_candidate_trial(
             Ok((value, completed, new_rng)) => {
                 if completed {
                     *rng = new_rng;
-                    totals[cand_index] += value;
+                    totals[cand_index] += value + margin_bias;
                     *trials_full += 1;
                     return Ok(());
                 }
@@ -550,7 +698,7 @@ fn evaluate_depth2_candidate_trial(
         sampled,
         &after_masks[cand_index],
         trie,
-    );
+    ) + margin_bias;
     Ok(())
 }
 
@@ -568,6 +716,12 @@ pub fn search_choose_depth2(
     reject_sacrifice: bool,
     candidate_pool: &str,
     pair_trial_samples: bool,
+    depth2_equity_gap_max: Option<f64>,
+    match_margin_bias: f64,
+    trial_rebalance_top_k: usize,
+    leave_weighted_rack_sample: f64,
+    pv_placement_key: &[(usize, usize, u8, bool)],
+    pv_candidate_first: bool,
     rng_state: Py<PyAny>,
     trie: &Trie,
 ) -> PyResult<(Option<ScoredPlacement>, Py<PyAny>, Depth2DecisionStats)> {
@@ -580,10 +734,11 @@ pub fn search_choose_depth2(
                 depth2_cap_hit: false,
                 depth2_trials_full: 0,
                 depth2_trials_fallback_depth1: 0,
+                depth2_equity_gated: false,
             },
         ));
     }
-    let ranked = rank_search_candidates(
+    let mut ranked = rank_search_candidates(
         board,
         rack_counts,
         all.plays,
@@ -591,6 +746,42 @@ pub fn search_choose_depth2(
         candidate_pool,
     )
     .map_err(PyValueError::new_err)?;
+    if pv_candidate_first {
+        reorder_pv_first(&mut ranked, pv_placement_key);
+    }
+    if let Some(gap_max) = depth2_equity_gap_max {
+        if ranked.len() >= 2 {
+            let top_eq = crate::evaluate::equity(board, rack_counts, &ranked[0]);
+            let second_eq = crate::evaluate::equity(board, rack_counts, &ranked[1]);
+            if top_eq - second_eq > gap_max {
+                let (play, new_rng) = search_choose_legacy(
+                    py,
+                    board,
+                    rack_counts,
+                    cross_masks,
+                    unseen,
+                    opponent_rack_size,
+                    0,
+                    candidates,
+                    trials,
+                    reject_sacrifice,
+                    candidate_pool,
+                    rng_state,
+                    trie,
+                )?;
+                return Ok((
+                    play,
+                    new_rng,
+                    Depth2DecisionStats {
+                        depth2_cap_hit: false,
+                        depth2_trials_full: 0,
+                        depth2_trials_fallback_depth1: 0,
+                        depth2_equity_gated: true,
+                    },
+                ));
+            }
+        }
+    }
     let equity_top = ranked[0].clone();
 
     let mut afters: Vec<[u8; CELLS]> = Vec::with_capacity(ranked.len());
@@ -609,12 +800,33 @@ pub fn search_choose_depth2(
     let mut trials_fallback = 0u32;
     let mut rng = rng_state;
     let mut bag_scratch = unseen_to_bag(unseen);
+    let opponent_pool = expand_unseen_pool(unseen);
+    let use_leave_weight = leave_weighted_rack_sample > 0.0 && klv2::is_loaded();
+    let trial_alloc = if pair_trial_samples {
+        vec![trials; ranked.len()]
+    } else {
+        depth2_trial_allocation(board, rack_counts, &ranked, trials, trial_rebalance_top_k)
+    };
 
     let trial_samples: Vec<Vec<String>> = if pair_trial_samples {
         let mut samples = Vec::with_capacity(trials);
         for _ in 0..trials {
-            let (sampled, new_rng) =
-                sample_opponent(py, unseen, opponent_rack_size, rng.bind(py))?;
+            let (sampled, new_rng) = if use_leave_weight {
+                sample_opponent_leave_weighted(
+                    py,
+                    &opponent_pool,
+                    opponent_rack_size,
+                    leave_weighted_rack_sample,
+                    rng.bind(py),
+                )?
+            } else {
+                sample_opponent_from_pool(
+                    py,
+                    &opponent_pool,
+                    opponent_rack_size,
+                    rng.bind(py),
+                )?
+            };
             rng = new_rng;
             samples.push(sampled);
         }
@@ -646,14 +858,29 @@ pub fn search_choose_depth2(
                     bag_count,
                     opponent_rack_size,
                     trie,
+                    match_margin_bias,
                 )?;
             }
         }
-    } else {
+    } else if trial_rebalance_top_k == 0 {
         for _trial in 0..trials {
             for (cand_index, play) in ranked.iter().enumerate() {
-                let (sampled, new_rng) =
-                    sample_opponent(py, unseen, opponent_rack_size, rng.bind(py))?;
+                let (sampled, new_rng) = if use_leave_weight {
+                    sample_opponent_leave_weighted(
+                        py,
+                        &opponent_pool,
+                        opponent_rack_size,
+                        leave_weighted_rack_sample,
+                        rng.bind(py),
+                    )?
+                } else {
+                    sample_opponent_from_pool(
+                        py,
+                        &opponent_pool,
+                        opponent_rack_size,
+                        rng.bind(py),
+                    )?
+                };
                 rng = new_rng;
                 evaluate_depth2_candidate_trial(
                     py,
@@ -675,6 +902,51 @@ pub fn search_choose_depth2(
                     bag_count,
                     opponent_rack_size,
                     trie,
+                    match_margin_bias,
+                )?;
+            }
+        }
+    } else {
+        for (cand_index, play) in ranked.iter().enumerate() {
+            for _ in 0..trial_alloc[cand_index] {
+                let (sampled, new_rng) = if use_leave_weight {
+                    sample_opponent_leave_weighted(
+                        py,
+                        &opponent_pool,
+                        opponent_rack_size,
+                        leave_weighted_rack_sample,
+                        rng.bind(py),
+                    )?
+                } else {
+                    sample_opponent_from_pool(
+                        py,
+                        &opponent_pool,
+                        opponent_rack_size,
+                        rng.bind(py),
+                    )?
+                };
+                rng = new_rng;
+                evaluate_depth2_candidate_trial(
+                    py,
+                    &mut rng,
+                    &mut cap_hit,
+                    &mut trials_full,
+                    &mut trials_fallback,
+                    &mut totals,
+                    started,
+                    cap_ms,
+                    cand_index,
+                    play,
+                    &sampled,
+                    &afters,
+                    &after_masks,
+                    rack_counts,
+                    unseen,
+                    &mut bag_scratch,
+                    bag_count,
+                    opponent_rack_size,
+                    trie,
+                    match_margin_bias,
                 )?;
             }
         }
@@ -683,7 +955,7 @@ pub fn search_choose_depth2(
     let mut best = equity_top.clone();
     let mut best_value = -1e18f64;
     for (cand_index, play) in ranked.iter().enumerate() {
-        let mean = totals[cand_index] / trials as f64;
+        let mean = totals[cand_index] / trial_alloc[cand_index] as f64;
         if mean > best_value {
             best_value = mean;
             best = play.clone();
@@ -697,6 +969,7 @@ pub fn search_choose_depth2(
             depth2_cap_hit: cap_hit,
             depth2_trials_full: trials_full,
             depth2_trials_fallback_depth1: trials_fallback,
+            depth2_equity_gated: false,
         },
     ))
 }

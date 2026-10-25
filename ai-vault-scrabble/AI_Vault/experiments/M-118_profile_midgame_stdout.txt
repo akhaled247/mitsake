@@ -1,0 +1,14 @@
+﻿.\.venv\Scripts\python.exe : Traceback (most recent call last):
+At C:\Users\abdul\AppData\Local\Temp\ps-script-5e1fa08f-39fd-4705-9ef3-c88616ee0e7c.ps1:76 char:71
++ ... INE='rust'; .\.venv\Scripts\python.exe scripts/profile_midgame_cap_hi ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Traceback (most recent call last)::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  File "C:\GitHub\scrabble\ai-vault-scrabble\scripts\profile_midgame_cap_hit_m118.py", line 245, in <module>
+    main()
+    ~~~~^^
+  File "C:\GitHub\scrabble\ai-vault-scrabble\scripts\profile_midgame_cap_hit_m118.py", line 211, in main
+    fixture_row["placed_tiles"] = midgame_view.board.placed_count
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'Board' object has no attribute 'placed_count'. Did you mean: 'sync_placed_count'?

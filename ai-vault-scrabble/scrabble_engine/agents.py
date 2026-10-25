@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import logging
+import math
 import os
 import random
 import time
@@ -201,6 +202,10 @@ class SearchAgent:
         reject_score_sacrifice_override: bool = True,
         candidate_pool: str = "equity",
         depth2_equity_gap_max: float | None = None,
+        match_margin_weight: float | None = None,
+        depth2_trial_rebalance_top_k: int = 0,
+        leave_weighted_rack_sample: float = 0.0,
+        depth2_pv_candidate_first: bool = False,
     ) -> None:
         if reply_eval not in ("max_score", "max_equity", "level5_mix"):
             raise ValueError(reply_eval)
@@ -228,6 +233,14 @@ class SearchAgent:
             raise ValueError("depth2_equity_gap_max requires rollout_depth=2")
         if depth2_equity_gap_max is not None and depth2_equity_gap_max < 0:
             raise ValueError(depth2_equity_gap_max)
+        if depth2_trial_rebalance_top_k < 0:
+            raise ValueError(depth2_trial_rebalance_top_k)
+        if depth2_trial_rebalance_top_k > 0 and rollout_depth != 2:
+            raise ValueError("depth2_trial_rebalance_top_k requires rollout_depth=2")
+        if pair_trial_samples and depth2_trial_rebalance_top_k > 0:
+            raise ValueError("depth2_trial_rebalance_top_k incompatible with pair_trial_samples")
+        if leave_weighted_rack_sample < 0:
+            raise ValueError(leave_weighted_rack_sample)
         self.rng = random.Random(seed)
         self._search_seed = seed
         self.candidates = candidates
@@ -246,6 +259,11 @@ class SearchAgent:
         self.reject_score_sacrifice_override = reject_score_sacrifice_override
         self.candidate_pool = candidate_pool
         self.depth2_equity_gap_max = depth2_equity_gap_max
+        self.match_margin_weight = match_margin_weight
+        self.depth2_trial_rebalance_top_k = depth2_trial_rebalance_top_k
+        self.leave_weighted_rack_sample = float(leave_weighted_rack_sample)
+        self.depth2_pv_candidate_first = depth2_pv_candidate_first
+        self._last_chosen_placement_key: tuple | None = None
         self.last_decision_trace: DecisionTrace | None = None
         self.last_rollout_lead: float | None = None
         self.decision_index = 0
@@ -276,7 +294,6 @@ class SearchAgent:
             and self.rollout_utility == "legacy"
             and not self.decision_trace
             and self.equity_lead_floor is None
-            and self.depth2_equity_gap_max is None
             and self.candidate_pool in ("equity", "equity_score_union")
         )
 
@@ -309,6 +326,7 @@ class SearchAgent:
                 if result.move is not None:
                     self.last_rollout_lead = None
                     self.decision_index += 1
+                    _remember_placement_key(self, result.move)
                     return result.move
             except (ValueError, FuturesTimeoutError):
                 stats.exact_seconds = time.perf_counter() - exact_started
@@ -326,6 +344,7 @@ class SearchAgent:
             self.last_stats = stats
             self.decision_index += 1
             if move is not None:
+                _remember_placement_key(self, move)
                 return move
             return _fallback_exchange(view)
         root_started = time.perf_counter()
@@ -346,6 +365,8 @@ class SearchAgent:
             candidates=self.candidates,
             candidate_pool=self.candidate_pool,
         )
+        if self.rollout_depth == 2 and self.depth2_pv_candidate_first:
+            ranked = _reorder_pv_candidate_first(ranked, self._last_chosen_placement_key)
         rollout_depth = self.rollout_depth
         if (
             rollout_depth == 2
@@ -477,6 +498,7 @@ class SearchAgent:
         self._accumulate_decision_stats(stats)
         self.last_stats = stats
         self.decision_index += 1
+        _remember_placement_key(self, best)
         return best
 
     def _evaluate_equity_reply_flip(self, view, ranked, trial_samples, decision_seed, stats) -> Move:
@@ -552,6 +574,18 @@ class SearchAgent:
             stats.sampling_seconds += time.perf_counter() - sample_started
             stats.sample_draws += 1
             return sampled
+        weight = self.leave_weighted_rack_sample
+        if weight > 0:
+            from .klv2_reader import lexicon_uses_klv2
+
+            if lexicon_uses_klv2(view.lexicon.name):
+                return _sample_tiles_leave_weighted(
+                    view.unseen,
+                    view.opponent_rack_size,
+                    self.rng,
+                    weight,
+                    lexicon_name=view.lexicon.name,
+                )
         return _sample_tiles(view.unseen, view.opponent_rack_size, self.rng)
 
     def _evaluate_depth2(
@@ -573,66 +607,82 @@ class SearchAgent:
             afters.append(after)
             candidate_ids.append(stable_candidate_id(move) if self.isolated_trial_sampling else 0)
         totals = [0.0] * len(ranked)
+        margin_bias = _match_margin_bias(view, self.match_margin_weight)
+        trial_alloc = _depth2_trial_allocation(
+            view, ranked, self.trials, self.depth2_trial_rebalance_top_k
+        )
         cap_hit = False
         logged_failure = False
-        for trial_index in range(self.trials):
-            for cand_index, move in enumerate(ranked):
-                stats.simulations += 1
-                sampled = self._sample_trial(
-                    view,
-                    stats,
-                    trial_samples,
-                    decision_seed,
-                    candidate_ids[cand_index],
-                    trial_index,
-                )
-                legal = len(sampled) == view.opponent_rack_size and multiset_legal_sample(view.unseen, sampled)
-                use_depth1 = cap_hit or not legal or _cap_reached(started, self.rollout_depth_ms_cap)
-                if not use_depth1:
-                    rng_after_sample = self.rng.getstate()
-                    try:
-                        value, completed = _depth2_trial_value(
-                            view,
-                            move,
-                            afters[cand_index],
-                            sampled,
-                            self.rng,
-                            stats,
-                            started=started,
-                            cap_ms=self.rollout_depth_ms_cap,
-                            reply_eval=self.reply_eval,
-                        )
-                    except (Exception, IllegalMove) as exc:
-                        self.rng.setstate(rng_after_sample)
-                        completed = False
-                        value = 0.0
-                        if not logged_failure:
-                            logger.warning("depth-2 rollout failed; falling back to depth-1: %s", exc)
-                            logged_failure = True
-                    if completed:
-                        stats.depth2_trials_full += 1
-                        totals[cand_index] += value
-                        continue
+
+        def _run_one_trial(cand_index: int, move: Move, trial_index: int) -> None:
+            nonlocal cap_hit, logged_failure
+            stats.simulations += 1
+            sampled = self._sample_trial(
+                view,
+                stats,
+                trial_samples,
+                decision_seed,
+                candidate_ids[cand_index],
+                trial_index,
+            )
+            legal = len(sampled) == view.opponent_rack_size and multiset_legal_sample(view.unseen, sampled)
+            use_depth1 = cap_hit or not legal or _cap_reached(started, self.rollout_depth_ms_cap)
+            if not use_depth1:
+                rng_after_sample = self.rng.getstate()
+                try:
+                    value, completed = _depth2_trial_value(
+                        view,
+                        move,
+                        afters[cand_index],
+                        sampled,
+                        self.rng,
+                        stats,
+                        started=started,
+                        cap_ms=self.rollout_depth_ms_cap,
+                        reply_eval=self.reply_eval,
+                        margin_bias=margin_bias,
+                    )
+                except (Exception, IllegalMove) as exc:
                     self.rng.setstate(rng_after_sample)
-                    cap_hit = True
-                    stats.depth2_cap_hit = True
-                elif _cap_reached(started, self.rollout_depth_ms_cap) or cap_hit:
-                    cap_hit = True
-                    stats.depth2_cap_hit = True
-                stats.depth2_trials_fallback_depth1 += 1
-                totals[cand_index] += _rollout_trial_value(
-                    view,
-                    move,
-                    afters[cand_index],
-                    sampled,
-                    reply_eval=self.reply_eval,
-                    rollout_utility=self.rollout_utility,
-                    stats=stats,
-                )
+                    completed = False
+                    value = 0.0
+                    if not logged_failure:
+                        logger.warning("depth-2 rollout failed; falling back to depth-1: %s", exc)
+                        logged_failure = True
+                if completed:
+                    stats.depth2_trials_full += 1
+                    totals[cand_index] += value
+                    return
+                self.rng.setstate(rng_after_sample)
+                cap_hit = True
+                stats.depth2_cap_hit = True
+            elif _cap_reached(started, self.rollout_depth_ms_cap) or cap_hit:
+                cap_hit = True
+                stats.depth2_cap_hit = True
+            stats.depth2_trials_fallback_depth1 += 1
+            totals[cand_index] += _rollout_trial_value(
+                view,
+                move,
+                afters[cand_index],
+                sampled,
+                reply_eval=self.reply_eval,
+                rollout_utility=self.rollout_utility,
+                stats=stats,
+                margin_bias=margin_bias,
+            )
+
+        if self.depth2_trial_rebalance_top_k <= 0:
+            for trial_index in range(self.trials):
+                for cand_index, move in enumerate(ranked):
+                    _run_one_trial(cand_index, move, trial_index)
+        else:
+            for cand_index, move in enumerate(ranked):
+                for trial_index in range(trial_alloc[cand_index]):
+                    _run_one_trial(cand_index, move, trial_index)
         best = ranked[0]
         best_value = -10**18
         for cand_index, move in enumerate(ranked):
-            mean = totals[cand_index] / self.trials
+            mean = totals[cand_index] / trial_alloc[cand_index]
             if mean > best_value:
                 best_value = mean
                 best = move
@@ -853,6 +903,7 @@ def _rollout_trial_value(
     reply_eval: str,
     rollout_utility: str = "legacy",
     stats: SearchStats,
+    margin_bias: float = 0.0,
 ) -> float:
     if reply_eval == "level5_mix":
         reply_started = time.perf_counter()
@@ -886,7 +937,7 @@ def _rollout_trial_value(
             remaining_letters(view.rack, move.placements),
             lexicon_name=view.lexicon.name,
         )
-        return move.score - reply_score + leave
+        return move.score - reply_score + leave + margin_bias
     if reply_eval == "max_equity":
         reply_started = time.perf_counter()
         reply_plays = generate_plays(after, sampled, view.lexicon)
@@ -922,11 +973,50 @@ def _rollout_trial_value(
         remaining_letters(view.rack, move.placements),
         lexicon_name=view.lexicon.name,
     )
-    return move.score - reply_score + leave
+    return move.score - reply_score + leave + margin_bias
 
 
 def _cap_reached(started: float, cap_ms: float) -> bool:
     return (time.perf_counter() - started) * 1000.0 >= cap_ms
+
+
+def _match_margin_bias(view: PublicView, weight: float | None) -> float:
+    if weight is None or weight == 0.0:
+        return 0.0
+    spread = view.scores[view.player] - view.scores[1 - view.player]
+    return weight * spread
+
+
+def _depth2_trial_allocation(
+    view: PublicView,
+    ranked: list[Move],
+    trials: int,
+    rebalance_top_k: int,
+) -> list[int]:
+    n = len(ranked)
+    total = trials * n
+    if rebalance_top_k <= 0 or n == 0:
+        return [trials] * n
+    lex = view.lexicon.name
+    k = min(rebalance_top_k, n)
+    leader_eq = equity(view.board, view.rack, ranked[0], lexicon_name=lex)
+    weights: list[float] = []
+    for i in range(k):
+        eq = equity(view.board, view.rack, ranked[i], lexicon_name=lex)
+        gap = max(0.0, leader_eq - eq)
+        weights.append(1.0 / (gap + 1.0))
+    weights.extend(1.0 for _ in range(k, n))
+    wsum = sum(weights)
+    alloc = [max(1, int(round(total * w / wsum))) for w in weights]
+    while sum(alloc) > total:
+        idx = max(range(n), key=lambda i: (alloc[i], -i))
+        if alloc[idx] <= 1:
+            break
+        alloc[idx] -= 1
+    while sum(alloc) < total:
+        idx = max(range(n), key=lambda i: weights[i])
+        alloc[idx] += 1
+    return alloc
 
 
 def _tile_key(tile: Tile) -> str:
@@ -1045,6 +1135,7 @@ def _depth2_trial_value(
     started: float,
     cap_ms: float,
     reply_eval: str = "max_score",
+    margin_bias: float = 0.0,
 ) -> tuple[float, bool]:
     """One full depth-2 trial. ``(value, False)`` means the cap discarded it.
 
@@ -1096,7 +1187,7 @@ def _depth2_trial_value(
             lexicon_name=view.lexicon.name,
         )
         counter_score = counter.score
-    return move.score - reply_score + counter_score + leave2, True
+    return move.score - reply_score + counter_score + leave2 + margin_bias, True
 
 
 def _keep_rollout_override(lead: float | None, floor: float | None, chosen_is_equity: bool) -> bool:
@@ -1153,6 +1244,59 @@ def _fallback_exchange(view: PublicView) -> Move:
     if letters not in legal:
         return pass_move()
     return Move(kind="exchange", exchange=letters)
+
+
+def _reorder_pv_candidate_first(ranked: list[Move], key: tuple | None) -> list[Move]:
+    if not key or len(ranked) < 2:
+        return ranked
+    for index, move in enumerate(ranked):
+        if move.placement_key() == key:
+            if index == 0:
+                return ranked
+            return [move] + ranked[:index] + ranked[index + 1 :]
+    return ranked
+
+
+def _remember_placement_key(agent: SearchAgent, move: Move) -> None:
+    if move.kind == "play" and move.placements:
+        agent._last_chosen_placement_key = move.placement_key()
+
+
+def _sample_tiles_leave_weighted(
+    unseen: dict,
+    size: int,
+    rng: random.Random,
+    weight: float,
+    *,
+    lexicon_name: str | None,
+) -> list[Tile]:
+    from .klv2_reader import klv2_leave
+
+    pool: list[str] = []
+    for letter, count in unseen.items():
+        pool.extend([letter] * count)
+    remaining = list(pool)
+    partial: list[str] = []
+    out_tokens: list[str] = []
+    for _ in range(size):
+        if not remaining:
+            break
+        weights: list[float] = []
+        for letter in remaining:
+            trial = partial + [letter]
+            lv = klv2_leave(trial, lexicon_name=lexicon_name) or 0.0
+            weights.append(math.exp(weight * lv))
+        pick = rng.choices(range(len(remaining)), weights=weights, k=1)[0]
+        token = remaining.pop(pick)
+        partial.append(token)
+        out_tokens.append(token)
+    tiles: list[Tile] = []
+    for letter in out_tokens:
+        if letter == "?":
+            tiles.append(Tile("?", True))
+        else:
+            tiles.append(Tile(letter, False))
+    return tiles
 
 
 def _sample_tiles(unseen: dict, size: int, rng: random.Random) -> list[Tile]:

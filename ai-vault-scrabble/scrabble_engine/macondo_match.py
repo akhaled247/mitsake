@@ -37,6 +37,10 @@ def _search_agent(
     candidate_pool: str = "equity",
     equity_lead_floor: float | None = None,
     depth2_equity_gap_max: float | None = None,
+    match_margin_weight: float | None = None,
+    depth2_trial_rebalance_top_k: int = 0,
+    leave_weighted_rack_sample: float = 0.0,
+    depth2_pv_candidate_first: bool = False,
 ) -> SearchAgent:
     return SearchAgent(
         seed=game_seed,
@@ -50,6 +54,10 @@ def _search_agent(
         candidate_pool=candidate_pool,
         equity_lead_floor=equity_lead_floor,
         depth2_equity_gap_max=depth2_equity_gap_max,
+        match_margin_weight=match_margin_weight,
+        depth2_trial_rebalance_top_k=depth2_trial_rebalance_top_k,
+        leave_weighted_rack_sample=leave_weighted_rack_sample,
+        depth2_pv_candidate_first=depth2_pv_candidate_first,
     )
 
 
@@ -74,6 +82,10 @@ def play_search_vs_macondo(
     search_candidate_pool: str = "equity",
     search_equity_lead_floor: float | None = None,
     search_depth2_equity_gap_max: float | None = None,
+    search_match_margin_weight: float | None = None,
+    search_depth2_trial_rebalance_top_k: int = 0,
+    search_leave_weighted_rack_sample: float = 0.0,
+    search_depth2_pv_candidate_first: bool = False,
 ) -> dict:
     """Search sits on even ``game_index`` (match_eval seat rule)."""
     spec = opponent_spec or get_macondo_opponent(opponent_id)
@@ -91,6 +103,10 @@ def play_search_vs_macondo(
         candidate_pool=search_candidate_pool,
         equity_lead_floor=search_equity_lead_floor,
         depth2_equity_gap_max=search_depth2_equity_gap_max,
+        match_margin_weight=search_match_margin_weight,
+        depth2_trial_rebalance_top_k=search_depth2_trial_rebalance_top_k,
+        leave_weighted_rack_sample=search_leave_weighted_rack_sample,
+        depth2_pv_candidate_first=search_depth2_pv_candidate_first,
     )
     started = time.perf_counter()
 

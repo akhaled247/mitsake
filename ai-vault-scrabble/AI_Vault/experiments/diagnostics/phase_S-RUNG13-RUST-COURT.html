@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Phase S-RUNG13-RUST-COURT — task map</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 24px; max-width: 880px; line-height: 1.5; color: #111; }
+    h1 { font-size: 1.35rem; }
+    .meta { color: #555; font-size: 0.9rem; }
+    table { border-collapse: collapse; width: 100%; font-size: 0.875rem; margin: 16px 0; }
+    th, td { border: 1px solid #ddd; padding: 8px 10px; text-align: left; vertical-align: top; }
+    th { background: #f3f4f6; }
+    code { background: #f3f4f6; padding: 1px 5px; border-radius: 4px; font-size: 0.85em; }
+    a { color: #2563eb; }
+    .phase { background: #eff6ff; border: 1px solid #bfdbfe; padding: 12px 14px; border-radius: 8px; margin: 16px 0; }
+  </style>
+</head>
+<body>
+  <h1>Active phase: S-RUNG13-RUST-COURT</h1>
+  <p class="meta">
+    Source of truth: <code>tasks/todo.md</code> + <code>tasks/plan.md</code> ·
+    Spec: <code>docs/spec/SPEC-rung13-rust-court.md</code>
+  </p>
+  <div class="phase">
+    <strong>Goal:</strong> Improve simming (rung 13) on the <strong>rust EX-182 court</strong> (1200&nbsp;ms cap) via
+    rust-native <code>depth2_equity_gap_max</code> and optional <code>level5_mix</code> reply — not Python-only courts (EX-185/188).
+  </div>
+
+  <h2>Task order (M-118 → M-129)</h2>
+  <table>
+    <thead><tr><th>Task</th><th>Deliverable</th><th>EX</th></tr></thead>
+    <tbody>
+      <tr><td>M-118</td><td>Midgame cap-hit memo</td><td>—</td></tr>
+      <tr><td>M-119</td><td>Seeds registered (EX-191/192)</td><td>—</td></tr>
+      <tr><td>M-120–M-121</td><td>Rust equity-gap gate + profile</td><td>prep EX-191</td></tr>
+      <tr><td>M-122–M-124</td><td>level5_mix rust spike → implement → parity</td><td>prep EX-192</td></tr>
+      <tr><td>M-125</td><td>Prereg + SC-RUN simming</td><td><strong>EX-191</strong></td></tr>
+      <tr><td>M-126</td><td>Prereg + SC-RUN (if go)</td><td><strong>EX-192</strong></td></tr>
+      <tr><td>M-127</td><td>10g confirm if SC-RUN &gt; −40</td><td>EX-191 or 192</td></tr>
+      <tr><td>M-128</td><td>Hasty-cgp 4g guardrail</td><td>—</td></tr>
+      <tr><td>M-129</td><td>pytest + phase exit checkpoint</td><td>—</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Panels (frozen court + one knob)</h2>
+  <table>
+    <thead><tr><th>EX</th><th>Knob</th><th>Seeds</th></tr></thead>
+    <tbody>
+      <tr><td>EX-191</td><td><code>depth2_equity_gap_max=10.0</code> (rust)</td><td>SC-RUN <code>20263521</code>–<code>20263524</code></td></tr>
+      <tr><td>EX-192</td><td><code>reply_eval=level5_mix</code> (rust)</td><td>SC-RUN <code>20263531</code>–<code>20263534</code></td></tr>
+    </tbody>
+  </table>
+
+  <h2>Related</h2>
+  <ul>
+    <li><a href="ms_cap_sweep_depth2_cap_hits.html">Ms cap vs cap-hit % sweep</a></li>
+    <li><code>CAPABILITY-MAP-rung13-rust-court.md</code> (repo root)</li>
+  </ul>
+  <p class="meta">Open via <code>file:///</code> path to this file in your browser.</p>
+</body>
+</html>

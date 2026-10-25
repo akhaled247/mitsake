@@ -1,9 +1,11 @@
 mod board;
 mod endgame;
 mod evaluate;
+mod gaddag;
 mod klv2;
 mod game;
 mod heuristic;
+mod kwg;
 mod movegen;
 mod parity;
 mod py_rng;
@@ -22,8 +24,10 @@ pub(crate) fn trie_generation() -> u64 {
 
 use board::CELLS;
 use game::{apply_exchange, apply_pass, apply_play, snapshot_from_python, snapshot_to_dict, IllegalMove};
+use gaddag::generate_plays_all_kwg;
 use movegen::{generate_plays_all, generate_plays_best, generate_plays_max_score};
 use score::{placement_scored_play, ScoredPlacement};
+use kwg::Kwg;
 use pyo3::exceptions::PyValueError;
 use pyo3::prelude::*;
 use pyo3::types::PyBytes;
@@ -31,6 +35,20 @@ use std::sync::Mutex;
 use trie::Trie;
 
 static TRIE: Mutex<Option<Trie>> = Mutex::new(None);
+static KWG: Mutex<Option<Kwg>> = Mutex::new(None);
+
+fn with_kwg<F, R>(f: F) -> PyResult<R>
+where
+    F: FnOnce(&Kwg) -> R,
+{
+    let kwg_guard = KWG
+        .lock()
+        .map_err(|_| PyValueError::new_err("kwg lock poisoned"))?;
+    let kwg = kwg_guard
+        .as_ref()
+        .ok_or_else(|| PyValueError::new_err("call init_kwg first"))?;
+    Ok(f(kwg))
+}
 
 fn with_trie<F, R>(f: F) -> PyResult<R>
 where
@@ -111,6 +129,14 @@ fn trie_contains(word: &str) -> PyResult<bool> {
         return Ok(false);
     }
     Ok(trie.contains_word(upper.as_bytes()))
+}
+
+#[pyfunction]
+fn init_kwg(kwg_bytes: &Bound<'_, PyBytes>) -> PyResult<()> {
+    let kwg = Kwg::from_bytes(kwg_bytes.as_bytes()).map_err(PyValueError::new_err)?;
+    let mut slot = KWG.lock().map_err(|_| PyValueError::new_err("kwg lock poisoned"))?;
+    *slot = Some(kwg);
+    Ok(())
 }
 
 #[pyfunction]
@@ -409,6 +435,27 @@ fn list_plays(
 }
 
 #[pyfunction]
+fn list_plays_kwg(
+    board: &[u8],
+    rack_counts: Vec<i32>,
+    cross_masks: Vec<u32>,
+) -> PyResult<Vec<(i32, String, usize, usize, String, Vec<(usize, usize, u8, bool)>, Vec<String>)>> {
+    parse_cross_masks(&cross_masks)?;
+    let board_arr = parse_board(board)?;
+    let rack = parse_rack(&rack_counts)?;
+    let trie_guard = TRIE
+        .lock()
+        .map_err(|_| PyValueError::new_err("trie lock poisoned"))?;
+    let trie = trie_guard
+        .as_ref()
+        .ok_or_else(|| PyValueError::new_err("call init_trie before list_plays_kwg"))?;
+    with_kwg(|kwg| {
+        let all = generate_plays_all_kwg(&board_arr, &rack, &cross_masks, kwg, trie);
+        all.plays.iter().map(scored_to_tuple).collect()
+    })
+}
+
+#[pyfunction]
 fn heuristic_choose(
     board: &[u8],
     rack_counts: Vec<i32>,
@@ -530,7 +577,7 @@ fn search_choose(
 }
 
 #[pyfunction]
-#[pyo3(signature = (board, rack_counts, cross_masks, unseen, opponent_rack_size, bag_count, candidates, trials, cap_ms, reject_score_sacrifice, rng_state, candidate_pool="equity", pair_trial_samples=false))]
+#[pyo3(signature = (board, rack_counts, cross_masks, unseen, opponent_rack_size, bag_count, candidates, trials, cap_ms, reject_score_sacrifice, rng_state, candidate_pool="equity", pair_trial_samples=false, depth2_equity_gap_max=None, match_margin_bias=0.0, trial_rebalance_top_k=0, leave_weighted_rack_sample=0.0, pv_placement_key=None, pv_candidate_first=false))]
 fn search_choose_depth2(
     py: Python<'_>,
     board: &[u8],
@@ -546,12 +593,19 @@ fn search_choose_depth2(
     rng_state: Bound<'_, PyAny>,
     candidate_pool: &str,
     pair_trial_samples: bool,
+    depth2_equity_gap_max: Option<f64>,
+    match_margin_bias: f64,
+    trial_rebalance_top_k: usize,
+    leave_weighted_rack_sample: f64,
+    pv_placement_key: Option<Vec<(usize, usize, u8, bool)>>,
+    pv_candidate_first: bool,
 ) -> PyResult<(
     Option<(i32, String, usize, usize, String, Vec<(usize, usize, u8, bool)>, Vec<String>)>,
     Py<PyAny>,
     bool,
     u32,
     u32,
+    bool,
 )> {
     parse_cross_masks(&cross_masks)?;
     let board_arr = parse_board(board)?;
@@ -576,6 +630,12 @@ fn search_choose_depth2(
         reject_score_sacrifice,
         candidate_pool,
         pair_trial_samples,
+        depth2_equity_gap_max,
+        match_margin_bias,
+        trial_rebalance_top_k,
+        leave_weighted_rack_sample,
+        pv_placement_key.as_deref().unwrap_or(&[]),
+        pv_candidate_first,
         rng_state.into(),
         trie,
     )?;
@@ -585,6 +645,7 @@ fn search_choose_depth2(
         diag.depth2_cap_hit,
         diag.depth2_trials_full,
         diag.depth2_trials_fallback_depth1,
+        diag.depth2_equity_gated,
     ))
 }
 
@@ -592,6 +653,7 @@ fn search_choose_depth2(
 fn scrabble_native(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(trie_contains, m)?)?;
     m.add_function(wrap_pyfunction!(init_trie, m)?)?;
+    m.add_function(wrap_pyfunction!(init_kwg, m)?)?;
     m.add_function(wrap_pyfunction!(init_nwl23_klv2, m)?)?;
     m.add_function(wrap_pyfunction!(nwl23_klv2_loaded, m)?)?;
     m.add_function(wrap_pyfunction!(clear_nwl23_klv2, m)?)?;
@@ -603,6 +665,7 @@ fn scrabble_native(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(play_equity, m)?)?;
     m.add_function(wrap_pyfunction!(rank_search_candidates_py, m)?)?;
     m.add_function(wrap_pyfunction!(list_plays, m)?)?;
+    m.add_function(wrap_pyfunction!(list_plays_kwg, m)?)?;
     m.add_function(wrap_pyfunction!(heuristic_choose, m)?)?;
     m.add_function(wrap_pyfunction!(search_choose, m)?)?;
     m.add_function(wrap_pyfunction!(search_choose_depth2, m)?)?;

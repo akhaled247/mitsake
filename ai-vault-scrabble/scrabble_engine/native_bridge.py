@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from pathlib import Path
+
 from .board import BOARD_SIZE
 from .lexicon import Lexicon, serialize_trie_for_native
 from .move_gen_context import get_board_gen_context
@@ -11,6 +13,18 @@ from .rules import Placement, ScoredPlay
 from .tiles import Tile
 
 _TRIE_KEY: int | None = None
+_KWG_PATH: Path | None = None
+
+
+def _placement_key_for_native(key: tuple | None) -> list[tuple[int, int, int, bool]] | None:
+    if not key:
+        return None
+    from .tiles import LETTERS
+
+    out: list[tuple[int, int, int, bool]] = []
+    for row, col, letter, is_blank in key:
+        out.append((row, col, LETTERS.index(letter), is_blank))
+    return out
 
 
 def _sync_macondo_klv2(lexicon: Lexicon) -> None:
@@ -171,6 +185,37 @@ def native_list_plays(board, rack: tuple[Tile, ...] | list[Tile], lexicon: Lexic
     return [scored_tuple_to_move(item) for item in packed]
 
 
+def init_kwg_from_path(path: Path | str) -> None:
+    """Load Macondo ``.kwg`` bytes into the native GADDAG static."""
+    global _KWG_PATH
+    import scrabble_native
+
+    resolved = Path(path).resolve()
+    if _KWG_PATH == resolved:
+        return
+    scrabble_native.init_kwg(resolved.read_bytes())
+    _KWG_PATH = resolved
+
+
+def native_list_plays_kwg(
+    board,
+    rack: tuple[Tile, ...] | list[Tile],
+    lexicon: Lexicon,
+    *,
+    kwg_path: Path | str,
+) -> list[Move]:
+    import scrabble_native
+
+    _ensure_trie(lexicon)
+    init_kwg_from_path(kwg_path)
+    packed = scrabble_native.list_plays_kwg(
+        pack_board_cells(board),
+        _rack_counts(rack),
+        pack_cross_masks(board, lexicon),
+    )
+    return [scored_tuple_to_move(item) for item in packed]
+
+
 def native_heuristic_choose(view: PublicView) -> Move | None:
     from .evaluate import equity
     from .moves import tie_key
@@ -237,21 +282,36 @@ def native_search_choose_depth2(view: PublicView, agent, stats=None) -> Move | N
 
     _ensure_trie(view.lexicon)
     unseen = [(letter, int(count)) for letter, count in view.unseen.items()]
+    weight = agent.match_margin_weight
+    if weight is None or weight == 0.0:
+        margin_bias = 0.0
+    else:
+        spread = view.scores[view.player] - view.scores[1 - view.player]
+        margin_bias = weight * spread
     started = time.perf_counter()
-    packed, new_rng, cap_hit, trials_full, trials_fallback = scrabble_native.search_choose_depth2(
-        pack_board_cells(view.board),
-        _rack_counts(view.rack),
-        pack_cross_masks(view.board, view.lexicon),
-        unseen,
-        view.opponent_rack_size,
-        view.bag_count,
-        agent.candidates,
-        agent.trials,
-        agent.rollout_depth_ms_cap,
-        agent.reject_score_sacrifice_override,
-        agent.rng.getstate(),
-        agent.candidate_pool,
-        agent.pair_trial_samples,
+    pv_key = _placement_key_for_native(agent._last_chosen_placement_key)
+    packed, new_rng, cap_hit, trials_full, trials_fallback, equity_gated = (
+        scrabble_native.search_choose_depth2(
+            pack_board_cells(view.board),
+            _rack_counts(view.rack),
+            pack_cross_masks(view.board, view.lexicon),
+            unseen,
+            view.opponent_rack_size,
+            view.bag_count,
+            agent.candidates,
+            agent.trials,
+            agent.rollout_depth_ms_cap,
+            agent.reject_score_sacrifice_override,
+            agent.rng.getstate(),
+            agent.candidate_pool,
+            agent.pair_trial_samples,
+            agent.depth2_equity_gap_max,
+            margin_bias,
+            agent.depth2_trial_rebalance_top_k,
+            agent.leave_weighted_rack_sample,
+            pv_key,
+            agent.depth2_pv_candidate_first,
+        )
     )
     elapsed = time.perf_counter() - started
     agent.rng.setstate(_normalize_rng_state(new_rng))
@@ -262,6 +322,7 @@ def native_search_choose_depth2(view: PublicView, agent, stats=None) -> Move | N
         stats.depth2_cap_hit = bool(cap_hit)
         stats.depth2_trials_full = int(trials_full)
         stats.depth2_trials_fallback_depth1 = int(trials_fallback)
+        stats.depth2_equity_gated = bool(equity_gated)
     elif agent.last_stats is not None:
         agent.last_stats.root_generations += 1
         agent.last_stats.root_gen_seconds += elapsed
@@ -269,6 +330,7 @@ def native_search_choose_depth2(view: PublicView, agent, stats=None) -> Move | N
         agent.last_stats.depth2_cap_hit = bool(cap_hit)
         agent.last_stats.depth2_trials_full = int(trials_full)
         agent.last_stats.depth2_trials_fallback_depth1 = int(trials_fallback)
+        agent.last_stats.depth2_equity_gated = bool(equity_gated)
     if packed is None:
         return None
     return scored_tuple_to_move(packed)

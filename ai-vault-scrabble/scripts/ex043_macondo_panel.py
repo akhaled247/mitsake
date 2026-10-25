@@ -96,6 +96,29 @@ def main(argv: list[str] | None = None) -> int:
         default=None,
         help="Skip depth-2 when equity(#1)-equity(#2) > max (M-95 / EX-188); disables rust path",
     )
+    parser.add_argument(
+        "--search-match-margin-weight",
+        type=float,
+        default=None,
+        help="Add weight×spread to each depth-2 trial (EX-198)",
+    )
+    parser.add_argument(
+        "--search-depth2-trial-rebalance-top-k",
+        type=int,
+        default=None,
+        help="Reallocate trials among top-k equity candidates (EX-199)",
+    )
+    parser.add_argument(
+        "--search-leave-weighted-rack-sample",
+        type=float,
+        default=None,
+        help="Leave-weighted opponent rack sampling scale (EX-200)",
+    )
+    parser.add_argument(
+        "--search-depth2-pv-candidate-first",
+        action="store_true",
+        help="Reorder depth-2 candidates to prior ply PV first (EX-201)",
+    )
     args = parser.parse_args(argv)
     ex_id = args.experiment_id
 
@@ -162,6 +185,16 @@ def main(argv: list[str] | None = None) -> int:
     search_candidate_pool = "equity" if args.search_candidate_pool is None else args.search_candidate_pool
     search_equity_lead_floor = args.search_equity_lead_floor
     search_depth2_equity_gap_max = args.search_depth2_equity_gap_max
+    search_match_margin_weight = args.search_match_margin_weight
+    search_depth2_trial_rebalance_top_k = (
+        0 if args.search_depth2_trial_rebalance_top_k is None else int(args.search_depth2_trial_rebalance_top_k)
+    )
+    search_leave_weighted_rack_sample = (
+        0.0
+        if args.search_leave_weighted_rack_sample is None
+        else float(args.search_leave_weighted_rack_sample)
+    )
+    search_depth2_pv_candidate_first = bool(args.search_depth2_pv_candidate_first)
     started = time.perf_counter()
     games: list[dict] = []
     for index, game_seed in enumerate(panel_game_seeds(args.base_seed, args.games)):
@@ -184,6 +217,10 @@ def main(argv: list[str] | None = None) -> int:
             search_candidate_pool=search_candidate_pool,
             search_equity_lead_floor=search_equity_lead_floor,
             search_depth2_equity_gap_max=search_depth2_equity_gap_max,
+            search_match_margin_weight=search_match_margin_weight,
+            search_depth2_trial_rebalance_top_k=search_depth2_trial_rebalance_top_k,
+            search_leave_weighted_rack_sample=search_leave_weighted_rack_sample,
+            search_depth2_pv_candidate_first=search_depth2_pv_candidate_first,
         )
         games.append(row)
         print(
@@ -205,6 +242,10 @@ def main(argv: list[str] | None = None) -> int:
         search_candidate_pool=search_candidate_pool,
         search_equity_lead_floor=search_equity_lead_floor,
         search_depth2_equity_gap_max=search_depth2_equity_gap_max,
+        search_match_margin_weight=search_match_margin_weight,
+        search_depth2_trial_rebalance_top_k=search_depth2_trial_rebalance_top_k,
+        search_leave_weighted_rack_sample=search_leave_weighted_rack_sample,
+        search_depth2_pv_candidate_first=search_depth2_pv_candidate_first,
     )
     report["experiment_id"] = ex_id
     report["opponent_bot"] = opp.opponent_id
