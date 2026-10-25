@@ -1,6 +1,7 @@
 # Spec: mitsake ladder supremacy (“Stockfish of Scrabble”)
 
-**Status:** Draft v1 (2026-10-24) — owner review before new initiative LOOP  
+**Status:** Draft v1.1 (2026-10-25) — Tier A + Tier B **search** + Tier B **POMDP-core** engineering complete; rung 13 **BLOCKED**  
+**Last phase exit:** `S-TIER-B-POMDP-CORE` (`M-186_tier_b_pomdp_core_synthesis.md`)  
 **Intent:** [`docs/intent/scrabble-ai.md`](../intent/scrabble-ai.md)  
 **Active ladder plan:** [`tasks/plan.md`](../../tasks/plan.md) (`NWL23-MACONDO-ELITE`)  
 **Quality contract:** [`CONSTRAINTS.md`](../../CONSTRAINTS.md)  
@@ -19,13 +20,61 @@ Close **rung 13** with **`significant_win`**, then execute **rungs 14–17** and
 
 ### Initiative success criteria
 
-| Milestone | Criterion |
-| --- | --- |
-| Rung 13 | **`significant_win`** on confirm vs `macondo-simming` (95% CI lower **> 0**, preregistered court) |
-| Rungs 14–17 | Each **CLEARED** per `docs/spec/strength-phase-s4-macondo-ladder.md` |
-| Rung 18 | Elite panel passed or owner-documented SKIP |
-| Engineering | One **rust-eligible** lead court for simming strength claims |
-| Regression | `.\.venv\Scripts\python.exe -m pytest --tb=line --override-ini addopts= -q` exit 0 |
+| Milestone | Criterion | Status |
+| --- | --- | --- |
+| Rung 13 | **`significant_win`** on confirm vs `macondo-simming` (95% CI lower **> 0**, preregistered court) | ⬜ **BLOCKED** |
+| Rungs 14–17 | Each **CLEARED** per `docs/spec/strength-phase-s4-macondo-ladder.md` | ⬜ deferred |
+| Rung 18 | Elite panel passed or owner-documented SKIP | ⬜ deferred |
+| Engineering | One **rust-eligible** lead court for simming strength claims | ✅ **EX-182** |
+| Regression | `.\.venv\Scripts\python.exe -m pytest --tb=line --override-ini addopts= -q` exit 0 | ✅ (388 pass @ M-186) |
+
+### Completion checklist (engineering delivered)
+
+Use this as the spec-level “done” ledger; strength rows cite vault `EX-###_scrun_results.md` / synthesis memos.
+
+**Tier A (`S-TIER-A-MINOR`, M-153)**
+
+- [x] Turn-level replay + spread timeline (M-145–M-146)
+- [x] Determinism / replay contract documented (M-147; dual-run **FAIL** recorded)
+- [x] `pair_trial_samples` rust parity (M-151)
+- [x] Endgame parity **memo** (M-152)
+- [x] Bench velocity go/no-go (M-148)
+- [x] M-99 trace v2 harvest (M-149–M-150)
+
+**Tier B — search (`S-TIER-B-SEARCH`, M-169)**
+
+- [x] `search_match_margin_weight` + **EX-198** SC-RUN (spread **falsified**)
+- [x] `search_depth2_trial_rebalance_top_k` + **EX-199** SC-RUN (spread **falsified**)
+- [x] **M-168** hasty-cgp guardrail post search engineering
+- [x] Rust `level5_mix` reply port — **NO-GO** (M-157; unchanged in POMDP-core)
+
+**Tier B — POMDP-core (`S-TIER-B-POMDP-CORE`, M-186)**
+
+- [x] Phase charter + seeds `20263621+` (M-170, `benchmark-seeds.md`)
+- [x] GADDAG owner **GO** (M-171)
+- [x] GADDAG rust spike + crowded parity test (M-187, `test_gaddag_parity.py`)
+- [x] GADDAG profile memo; **default wiring NO-GO** (M-188)
+- [x] Explicit belief design (M-172)
+- [x] Rust stochastic reply revisit — **NO-GO** (M-173)
+- [x] `search_leave_weighted_rack_sample` shipped (M-174–M-175)
+- [x] PV / deepening go/no-go — **GO** on PV-first reorder (M-176)
+- [x] `search_depth2_pv_candidate_first` shipped (M-177)
+- [x] Endgame implementation spec (M-178)
+- [x] Endgame alignment tests + results stub (M-179)
+- [x] Late-game audit memo ≥3 seeds (M-180)
+- [x] **EX-200** prereg + SC-RUN 5g (leave-weight **0.25**)
+- [x] **EX-201** prereg + SC-RUN 5g (PV-first on EX-200 package)
+- [x] **M-185** hasty-cgp guardrail 5g
+- [x] Phase synthesis + pytest gate (M-186)
+
+**Still open (not checked)**
+
+- [ ] Rung 13 **`significant_win`** on preregistered confirm panel
+- [ ] Rust-native **`level5_mix`** / full stochastic reply (owner override of M-122/M-173)
+- [ ] GADDAG wired into **default** rust root gen (needs new profile + prereg)
+- [ ] Macondo negamax **move-by-move** EG parity vs our `solve_exact`
+- [ ] **EX-200** optional 10g confirm (`20263621`–`20263630`; eligible when SC-RUN mean **> −40**)
+- [ ] Rungs 14–18 ladder execution (gated on rung 13)
 
 ### Evidence baseline (why incremental knobs stalled)
 
@@ -35,6 +84,10 @@ Close **rung 13** with **`significant_win`**, then execute **rungs 14–17** and
 | EX-196 SC-RUN 5g | **+115.6** (−21.7 to +252.9) | ambiguous (tail-driven) |
 | EX-196 confirm 10g | **−3.1** (−72.6 to +66.4) | ambiguous — optimistic 5g did not hold |
 | EX-197 (gap 8.0) 5g | **+10.4** (−62.8 to +83.6) | ambiguous — cap-hit ↓, spread not ↑ |
+| EX-198 (margin weight 0.05) 5g | **−81.0** (−173.2 to +11.2) | **loss-leaning** — falsified (`M-169`) |
+| EX-199 (trial rebalance k=4) 5g | **−59.6** (−114.1 to −5.1) | **loss-leaning** — falsified (`M-169`) |
+| EX-200 (leave-weight rack 0.25) 5g | **−5.0** (−70.5 to +60.5) | **ambiguous** — best recent simming 5g; not promoted (`M-186`) |
+| EX-201 (+ PV candidate-first) 5g | **−33.2** (−122.9 to +56.5) | **ambiguous** — worse than EX-200 on 5g (`M-186`) |
 
 Serial B (throughput + M-99 gap) **falsified** “small change alone clears rung 13.” See `AI_Vault/experiments/M-144_rung13_serial_b_synthesis.md`.
 
@@ -60,7 +113,7 @@ Scrabble is a **POMDP**: simming runs **nested MC + EG**; our court is **shallow
 | ✅ Endgame parity work | endgame-parity | M-152 memo | Late-game losses (memo; no EG impl) |
 | ✅ Bench velocity | bench-velocity | M-148 | Faster R&D (memo **GO** parallel games) |
 | ✅ M-99 trace v2 (top-k + Macondo reply) | calibration-pipeline | M-149–M-150 | Better one-knob fits (v2a; `macondo_reply` still null) |
-| 🔄 GADDAG | movegen | M-171 owner **GO**; M-187–M-188 (supersedes M-111 DEFER for `S-TIER-B-POMDP-CORE`) | Root-gen throughput on crowded boards |
+| ✅ GADDAG spike (not default) | movegen | M-187–M-188; owner **GO** M-171 | Parity on crowded fixture; **NO-GO** champion default (`M-188`) |
 
 **Falsified as sufficient alone:** ms cap widen, trials=12 (EX-176 HOLD), gap-only (EX-191/197), throughput slice C alone (EX-196 10g).
 
@@ -68,24 +121,27 @@ Scrabble is a **POMDP**: simming runs **nested MC + EG**; our court is **shallow
 
 ### B1 — search-core: belief-aware simulation
 
-- **Rust-native stochastic reply** aligned with simming (not Python-only `level5_mix` — M-122 NO-GO until rust port + parity).
-- **Explicit belief** in rollouts (infer-style), not only hidden-rack CGP for opponent.
+- ⬜ **Rust-native stochastic reply** aligned with simming (M-122 / M-173 **NO-GO**; Python-only `level5_mix` not ported).
+- ✅ **Explicit belief (narrow)** — `search_leave_weighted_rack_sample` + klv2-weighted opponent draws (M-172–M-175; **EX-200** 5g **ambiguous**, not promoted).
 - ✅ **Utility aligned with match outcome** — `search_match_margin_weight` (M-158; **EX-198** 5g **falsified**).
 
-**Exit:** ~~New preregistered **court package**~~ — **EX-198** run; did **not** beat EX-182 spread; mechanism in JSON/traces (M-163).
+**Exit:** **EX-198** + **EX-200** run; neither clears rung 13; mechanism fields in JSON/traces (M-163). Full infer-style belief remains **open**.
 
 ### B2 — effort-allocation: clock-smart search
 
 - ✅ **Critical-position trial budget** — `search_depth2_trial_rebalance_top_k` (M-161; **EX-199** cap-hit ↓ vs EX-198, spread still **falsified**).
-- Progressive deepening / move ordering and PV-style reuse within rust depth-2.
+- ✅ **PV candidate-first reorder** — `search_depth2_pv_candidate_first` (M-177; **EX-201** 5g **ambiguous**, worse mean than EX-200 on 5g).
+- ⬜ Wall-clock progressive deepening across plies (not shipped; M-176 rejected alternatives).
 
-**Exit:** Partial on cap-hit/ms only; simming spread **not** improved vs EX-196 baseline (`M-169_tier_b_search_synthesis.md`).
+**Exit:** Cap-hit/ms improved on some panels; simming spread **not** improved vs EX-196 baseline (`M-169`, `M-186`).
 
 ### B3 — endgame-parity
 
-- Align our `solve_exact` path with Macondo simming / harness EG (M-98 → implementation).
+- ✅ **Implementation spec** (M-178) + **fixture/oracle slice** (M-179, `test_m179_endgame_alignment.py`).
+- ✅ **Late-game audit** memo linking timeline seeds + cap-hit (M-180).
+- ⬜ Full Macondo simming / negamax **move agreement** on held-out CGPs (M-98 scope beyond slice).
 
-**Exit:** Fewer late inflection losses; rung 14 `simming-no-eg` diagnostic support.
+**Exit:** Diagnostic support for rung 14; **not** a ladder clear. Optional **EX-202** diagnostic remains unrun.
 
 ### B4 — calibration-pipeline at scale
 
@@ -128,9 +184,9 @@ $env:MACONDO_CGP_BOT_TIMEOUT_SIM='1200'
 
 ## Testing strategy
 
-- Pytest gate on every code slice; rust parity when touching search/movegen.
-- Strength: prereg → JSON → results md with **mean spread (95% CI)**.
-- Observability: replay scripts tested on fixed seed smoke (no strength claim).
+- ✅ Pytest gate on every code slice; rust parity when touching search/movegen (incl. `test_gaddag_parity.py`, `test_m174_m177_pomdp_knobs.py`, `test_m179_endgame_alignment.py`).
+- ✅ Strength: prereg → JSON → results md with **mean spread (95% CI)** (EX-198–EX-201, M-185 guard).
+- ✅ Observability: replay scripts tested on fixed seed smoke (no strength claim).
 
 ## Boundaries
 
@@ -144,11 +200,13 @@ $env:MACONDO_CGP_BOT_TIMEOUT_SIM='1200'
 
 1. **Rung 13 strategy:** Double down on **EX-182 rust + search-core** vs owner-gated **EX-185 Python bridge** (EX-189 10g ambiguous)?
 2. **Clock:** Stay **1200 ms** for ladder equity vs iso-wall ms for engineering proofs only?
-3. **Next LOOP id:** e.g. `S-RUNG13-POMDP-CORE` vs post–M-144 ad-hoc tasks?
+3. ~~**Next LOOP id:**~~ **`S-TIER-B-POMDP-CORE` DONE** (M-186) — owner picks next (confirm EX-200 10g vs ladder confirm vs calibration scale).
 4. **Human track:** Parallel P4 or strictly after rung 17/18?
 
 ## Related vault syntheses
 
 - `AI_Vault/experiments/M-100_rung13_explore_synthesis.md` — explore map M-93–M-99
 - `AI_Vault/experiments/M-144_rung13_serial_b_synthesis.md` — serial B exit
+- `AI_Vault/experiments/M-169_tier_b_search_synthesis.md` — Tier B search exit (EX-198/199)
+- `AI_Vault/experiments/M-186_tier_b_pomdp_core_synthesis.md` — Tier B POMDP-core exit (EX-200/201)
 - `AI_Vault/STRENGTH_CROSS_DISCIPLINE_NOTES.md` — mechanism table

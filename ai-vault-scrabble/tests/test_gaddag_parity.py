@@ -6,7 +6,6 @@ from pathlib import Path
 
 import pytest
 
-from scrabble_engine.game import Game
 from scrabble_engine.lexicon import default_lexicon_path, load_wordlist
 from scrabble_engine.moves import generate_plays
 from scrabble_engine.native_bridge import native_list_plays_kwg

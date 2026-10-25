@@ -7,7 +7,7 @@
 **Spec:** [`docs/spec/SPEC-mitsake-ladder-supremacy.md`](../docs/spec/SPEC-mitsake-ladder-supremacy.md) Tier B (remaining)
 
 ```text
-LOOP|initiative=NWL23-MACONDO-ELITE|phase=S-TIER-B-POMDP-CORE|status=ACTIVE|open_tasks=18|blocked=rung13|next=M-170|last_slice=M-169|last_gate=PASS|gaddag=GO
+LOOP|initiative=NWL23-MACONDO-ELITE|phase=S-TIER-B-POMDP-CORE|status=DONE|open_tasks=0|blocked=rung13|next=owner_pick|last_slice=M-186|last_gate=PASS|gaddag=GO
 ```
 
 **Context:** Rung 13 **BLOCKED**; **EX-182** lead court. **GADDAG owner GO** (M-171 undefer; supersedes M-111 DEFER this LOOP). Then rust reply/belief, PV/deepening, endgame parity; serial **EX-200** → **EX-201**.
@@ -22,8 +22,8 @@ LOOP|initiative=NWL23-MACONDO-ELITE|phase=S-TIER-B-POMDP-CORE|status=ACTIVE|open
 
 **Acceptance criteria:**
 
-- [ ] `benchmark-seeds.md` rows for EX-200, EX-201, EX-202 (optional), M-185 guard
-- [ ] `M-170_tier_b_pomdp_core_charter.md`
+- [x] `benchmark-seeds.md` rows for EX-200, EX-201, EX-202 (optional), M-185 guard
+- [x] `M-170_tier_b_pomdp_core_charter.md`
 
 **Verification:**
 
@@ -55,12 +55,12 @@ LOOP|initiative=NWL23-MACONDO-ELITE|phase=S-TIER-B-POMDP-CORE|status=ACTIVE|open
 
 **Acceptance criteria:**
 
-- [ ] `scrabble_native` GADDAG module + `maturin develop` clean
-- [ ] Pytest parity test(s) cited in `M-187_gaddag_spike_results.md`
+- [x] `scrabble_native` GADDAG module + `maturin develop` clean
+- [x] Pytest parity test(s) cited in `M-187_gaddag_spike_results.md`
 
 **Verification:**
 
-- [ ] `python -m pytest --tb=line --override-ini addopts= -q` exit 0
+- [x] `python -m pytest --tb=line --override-ini addopts= -q` exit 0
 
 **Dependencies:** M-171
 
@@ -79,7 +79,7 @@ LOOP|initiative=NWL23-MACONDO-ELITE|phase=S-TIER-B-POMDP-CORE|status=ACTIVE|open
 
 **Acceptance criteria:**
 
-- [ ] `M-188_gaddag_profile_delta.md` + JSON or cited profile command output
+- [x] `M-188_gaddag_profile_delta.md` + JSON or cited profile command output
 
 **Dependencies:** M-187
 
@@ -93,7 +93,7 @@ LOOP|initiative=NWL23-MACONDO-ELITE|phase=S-TIER-B-POMDP-CORE|status=ACTIVE|open
 
 **Acceptance criteria:**
 
-- [ ] `M-172_explicit_belief_rollout_design.md` references M-98, M-150 v2, M-157
+- [x] `M-172_explicit_belief_rollout_design.md` references M-98, M-150 v2, M-157
 
 **Dependencies:** M-170
 
@@ -107,7 +107,7 @@ LOOP|initiative=NWL23-MACONDO-ELITE|phase=S-TIER-B-POMDP-CORE|status=ACTIVE|open
 
 **Acceptance criteria:**
 
-- [ ] `M-173_rust_stochastic_reply_go_no_go.md` with **go** or **no-go**
+- [x] `M-173_rust_stochastic_reply_go_no_go.md` with **go** or **no-go**
 
 **Dependencies:** M-172
 
@@ -121,11 +121,11 @@ LOOP|initiative=NWL23-MACONDO-ELITE|phase=S-TIER-B-POMDP-CORE|status=ACTIVE|open
 
 **Acceptance criteria:**
 
-- [ ] Code + pytest **or** skip memo
+- [x] Code + pytest **or** skip memo
 
 **Verification:**
 
-- [ ] `python -m pytest --tb=line --override-ini addopts= -q` exit 0
+- [x] `python -m pytest --tb=line --override-ini addopts= -q` exit 0
 
 **Dependencies:** M-173 (**go** for code)
 
@@ -143,7 +143,7 @@ LOOP|initiative=NWL23-MACONDO-ELITE|phase=S-TIER-B-POMDP-CORE|status=ACTIVE|open
 
 **Acceptance criteria:**
 
-- [ ] Tests in `tests/` cited in vault note
+- [x] Tests in `tests/` cited in vault note (`test_m174_m177_pomdp_knobs.py`)
 
 **Dependencies:** M-174 (**go** path)
 
@@ -157,7 +157,7 @@ LOOP|initiative=NWL23-MACONDO-ELITE|phase=S-TIER-B-POMDP-CORE|status=ACTIVE|open
 
 **Acceptance criteria:**
 
-- [ ] `M-176_pv_progressive_deepening_go_no_go.md` with **go** or **no-go**
+- [x] `M-176_pv_progressive_deepening_go_no_go.md` with **go** or **no-go**
 
 **Dependencies:** M-170
 
@@ -171,7 +171,7 @@ LOOP|initiative=NWL23-MACONDO-ELITE|phase=S-TIER-B-POMDP-CORE|status=ACTIVE|open
 
 **Acceptance criteria:**
 
-- [ ] Scoped code + pytest green
+- [x] Scoped code + pytest green
 
 **Dependencies:** M-176 (**go** only)
 
@@ -185,7 +185,7 @@ LOOP|initiative=NWL23-MACONDO-ELITE|phase=S-TIER-B-POMDP-CORE|status=ACTIVE|open
 
 **Acceptance criteria:**
 
-- [ ] `M-178_endgame_parity_implementation_spec.md`
+- [x] `M-178_endgame_parity_implementation_spec.md`
 
 **Dependencies:** M-170
 
@@ -199,7 +199,7 @@ LOOP|initiative=NWL23-MACONDO-ELITE|phase=S-TIER-B-POMDP-CORE|status=ACTIVE|open
 
 **Acceptance criteria:**
 
-- [ ] Code + tests; results stub `M-179_endgame_alignment_results.md`
+- [x] Code + tests; results stub `M-179_endgame_alignment_results.md`
 
 **Dependencies:** M-178
 
@@ -213,7 +213,7 @@ LOOP|initiative=NWL23-MACONDO-ELITE|phase=S-TIER-B-POMDP-CORE|status=ACTIVE|open
 
 **Acceptance criteria:**
 
-- [ ] `M-180_late_game_parity_audit.md` cites ≥3 seeds
+- [x] `M-180_late_game_parity_audit.md` cites ≥3 seeds
 
 **Dependencies:** M-179
 
@@ -227,7 +227,7 @@ LOOP|initiative=NWL23-MACONDO-ELITE|phase=S-TIER-B-POMDP-CORE|status=ACTIVE|open
 
 **Acceptance criteria:**
 
-- [ ] `EX-200_*_preregistration.md`
+- [x] `EX-200_*_preregistration.md`
 
 **Dependencies:** M-175, M-172
 
@@ -241,7 +241,7 @@ LOOP|initiative=NWL23-MACONDO-ELITE|phase=S-TIER-B-POMDP-CORE|status=ACTIVE|open
 
 **Acceptance criteria:**
 
-- [ ] `EX-200_scrun_results.md` + `bench-external/EX-200_*.json`
+- [x] `EX-200_scrun_results.md` + `bench-external/EX-200_*.json`
 
 **Dependencies:** M-181
 
@@ -255,7 +255,7 @@ LOOP|initiative=NWL23-MACONDO-ELITE|phase=S-TIER-B-POMDP-CORE|status=ACTIVE|open
 
 **Acceptance criteria:**
 
-- [ ] `EX-201_*_preregistration.md`
+- [x] `EX-201_*_preregistration.md`
 
 **Dependencies:** M-182
 
@@ -269,7 +269,7 @@ LOOP|initiative=NWL23-MACONDO-ELITE|phase=S-TIER-B-POMDP-CORE|status=ACTIVE|open
 
 **Acceptance criteria:**
 
-- [ ] `EX-201_scrun_results.md` + JSON
+- [x] `EX-201_scrun_results.md` + JSON
 
 **Dependencies:** M-183
 
@@ -283,7 +283,7 @@ LOOP|initiative=NWL23-MACONDO-ELITE|phase=S-TIER-B-POMDP-CORE|status=ACTIVE|open
 
 **Acceptance criteria:**
 
-- [ ] `M-185_guardrail_results.md` + JSON
+- [x] `M-185_guardrail_results.md` + JSON
 
 **Dependencies:** M-184
 
@@ -297,8 +297,8 @@ LOOP|initiative=NWL23-MACONDO-ELITE|phase=S-TIER-B-POMDP-CORE|status=ACTIVE|open
 
 **Acceptance criteria:**
 
-- [ ] Synthesis + `session_checkpoints/*-m186-tier-b-pomdp-core-exit.md`
-- [ ] Full pytest exit 0
+- [x] Synthesis + `session_checkpoints/*-m186-tier-b-pomdp-core-exit.md`
+- [x] Full pytest exit 0
 
 **Dependencies:** M-185
 
@@ -309,26 +309,26 @@ LOOP|initiative=NWL23-MACONDO-ELITE|phase=S-TIER-B-POMDP-CORE|status=ACTIVE|open
 ## Checkpoint: After M-188 (GADDAG)
 
 - [x] M-171 **GO** on disk
-- [ ] M-187 parity + M-188 profile memo
+- [x] M-187 parity + M-188 profile memo
 
 ## Checkpoint: After M-172 (design)
 
-- [ ] M-172 belief design on disk
+- [x] M-172 belief design on disk
 
 ## Checkpoint: After M-175 (reply engineering)
 
-- [ ] Pytest green
-- [ ] EX-200 court shape documented
+- [x] Pytest green
+- [x] EX-200 court shape documented
 
 ## Checkpoint: After M-180 (endgame)
 
-- [ ] M-179 tests pass
-- [ ] Late-game audit memo complete
+- [x] M-179 tests pass
+- [x] Late-game audit memo complete
 
 ## Checkpoint: After M-186 (exit)
 
-- [ ] EX-200/201 artifacts or HALT
-- [ ] Rung 13 **BLOCKED** stated
+- [x] EX-200/201 artifacts or HALT
+- [x] Rung 13 **BLOCKED** stated
 
 ---
 

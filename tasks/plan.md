@@ -1,8 +1,9 @@
 # Implementation plan: NWL23 ladder — simming rungs + elite exit
 
 **Initiative id:** `NWL23-MACONDO-ELITE`  
-**Active phase:** **`S-TIER-B-POMDP-CORE`** (M-170–M-188) — **GADDAG GO** (owner undefer), rust reply + belief, PV/deepening, endgame parity; serial **EX-200** → **EX-201**  
-**Last phase:** **`S-TIER-B-SEARCH`** (M-154–M-169) **DONE** 2026-10-24 — margin + trial rebalance **falsified** on simming 5g (`M-169`)  
+**Active phase:** *(none — owner pick next LOOP)*  
+**Last phase:** **`S-TIER-B-POMDP-CORE`** (M-170–M-186) **DONE** 2026-10-25 — EX-200 **−5.0** ambiguous 5g; GADDAG spike; belief + PV knobs (`M-186`)  
+**Prior phase:** **`S-TIER-B-SEARCH`** (M-154–M-169) **DONE** 2026-10-24 — margin + trial rebalance **falsified** on simming 5g (`M-169`)  
 **Prior phase:** **`S-TIER-A-MINOR`** (M-145–M-153) **DONE** 2026-10-24 — rung 13 **BLOCKED**; observability + trace v2 shipped  
 **Prior phase:** **`S-RUNG13-SERIAL-B`** (M-130–M-144) **DONE** 2026-10-24 — rung 13 **BLOCKED** (EX-196/197 ambiguous)  
 **Prior phase:** **`S-RUNG13-RUST-COURT`** (M-118–M-129) **DONE** 2026-10-23  
@@ -18,7 +19,7 @@
 
 ---
 
-## Phase S-TIER-B-POMDP-CORE (**ACTIVE**)
+## Phase S-TIER-B-POMDP-CORE (**DONE** 2026-10-25)
 
 **Goal:** Close remaining spec gaps after **S-TIER-B-SEARCH**: **GADDAG** (owner **GO** — supersedes M-111 DEFER for this LOOP), **rust stochastic reply**, **explicit belief**, **progressive deepening / PV reuse**, **endgame parity**. Margin-weight + trial-rebalance are **done**.
 
