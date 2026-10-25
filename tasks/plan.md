@@ -1,7 +1,7 @@
 # Implementation plan: NWL23 ladder — simming rungs + elite exit
 
 **Initiative id:** `NWL23-MACONDO-ELITE`  
-**Active phase:** *(none — owner pick next LOOP)*  
+**Active phase:** **`S-RUNG13-SIMMING-CLOSE`** (M-189–M-204) — harness + EX-200 confirm + reply/EG/calibration vertical slices  
 **Last phase:** **`S-TIER-B-POMDP-CORE`** (M-170–M-186) **DONE** 2026-10-25 — EX-200 **−5.0** ambiguous 5g; GADDAG spike; belief + PV knobs (`M-186`)  
 **Prior phase:** **`S-TIER-B-SEARCH`** (M-154–M-169) **DONE** 2026-10-24 — margin + trial rebalance **falsified** on simming 5g (`M-169`)  
 **Prior phase:** **`S-TIER-A-MINOR`** (M-145–M-153) **DONE** 2026-10-24 — rung 13 **BLOCKED**; observability + trace v2 shipped  
@@ -16,6 +16,114 @@
 **Roadmap (post–rung 13 draft):** [`docs/spec/SPEC-mitsake-ladder-supremacy.md`](../docs/spec/SPEC-mitsake-ladder-supremacy.md) · ops dashboard `python ai-vault-scrabble/scripts/ops_dashboard/server.py` → http://127.0.0.1:8766/ (**Ladder roadmap** in toolbar + top panel)
 
 **Victory so far:** EX-151/152 cleared `macondo-level5-prob` with depth-2 @ 1200 ms and `search_candidates=8` (panel court). See `session_checkpoints/2026-10-18-session72-nwl23-rung12-clear-ex151-152.md`.
+
+---
+
+## Phase S-RUNG13-SIMMING-CLOSE (**ACTIVE**)
+
+**Goal:** Close the **binding simming gaps** identified after EX-196 / Tier B synthesis: unreliable forensics (M-147), missing calibration labels (M-99 v2b), shallow reply model (M-173 **NO-GO** revisit), late-game divergence (M-152/M-179), and unconfirmed **EX-200** belief signal. **Not in scope:** GADDAG default, gap-only knobs, margin-weight / trial-rebalance / PV-first (falsified), throughput-only slices.
+
+**Lead court:** **EX-182** frozen; **EX-200** court package for confirm only (`search_leave_weighted_rack_sample=0.25` per M-181). No multi-knob JSON.
+
+**Exit:** Determinism harness **PASS** or documented pin list; **EX-200** 10g confirm with **mean spread (95% CI)**; ≥1 of {narrow reply **EX-204**, endgame wired in search, **EX-203** calibration SC-RUN} delivered with vault artifacts; phase synthesis states rung 13 disposition.
+
+### Architecture decisions
+
+| Decision | Rationale |
+| --- | --- |
+| **Harness before harvests** | M-147 **FAIL** blocks trusting inflection-only bets; dual-run gate before large JSONL |
+| **EX-200 confirm before new knobs** | Best recent 5g (**−5.0**); prereg seeds `20263621`–`20263630` already registered |
+| **Reply = narrow rust port** | Full `level5_mix` remains out; M-192 bounds scope; M-193 **GO/HALT**; separate **EX-204** if shipped |
+| **Endgame = search integration** | M-179 tests exist; M-197 wires eligibility into depth-2 path (not EG strength panel) |
+| **Calibration = v2b + one EX** | Populate `macondo_reply`; offline fit → **single** online knob **EX-203** |
+| **Inflection effort = design only** | M-199/M-200 avoid repeating EX-199 falsified rebalance; profile or HALT, no mandatory EX-205 |
+| **Serial strength panels** | EX-200 confirm → (optional **EX-204**) → **EX-203**; no combo courts |
+
+### EX / panel table
+
+| ID | Hypothesis | Seeds | Panel |
+| --- | --- | --- | --- |
+| **EX-200 confirm** | EX-200 5g court (`leave_weight` **0.25**) vs simming | `20263621` | Confirm **10g** `20263621`–`20263630` if SC-RUN mean **> −40** (already met on 5g) |
+| **EX-204** (conditional) | EX-182 + **one** narrow rust reply knob from M-192 | `20263671` | SC-RUN **5g** `20263671`–`20263675`; confirm 10 if mean **> −40** |
+| **EX-203** | EX-182 + **one** knob from M-201 offline fit (held-out block) | `20263661` | SC-RUN **5g** `20263661`–`20263665`; confirm 10 if mean **> −40** |
+
+### Dependency graph
+
+```text
+M-189 charter/seeds
+    ├── M-190 determinism harness v2 ──┬── M-191 macondo_reply harvest (v2b)
+    │                                  └── M-198 late-position harvest batch
+    ├── M-192 reply charter ──► M-193 implement|HALT ──► M-194 parity
+    │         └── (GO) prereg **EX-204** in M-202; run in M-203 after **EX-203**
+    ├── M-195 prereg EX-200 confirm ──► M-196 EX-200 confirm 10g
+    ├── M-197 endgame wire in search ──► M-198 (uses stable replay when possible)
+    ├── M-199 inflection effort go/no-go ──► M-200 implement|HALT (profile only)
+    └── M-201 offline fit v2 ──► M-202 prereg EX-203 ──► M-203 EX-203 SC-RUN 5g
+M-196|M-203 ──► M-204 synthesis
+```
+
+### Session table
+
+| # | Task | Summary |
+| --- | --- | --- |
+| 1 | **M-189** | Phase charter + seed rows (`20263661+`, `20263671+`) |
+| 2 | **M-190** | Determinism harness v2 + M-147 contract update |
+| 3 | **M-191** | Trace harvest **v2b** (`macondo_reply` populated) |
+| 4 | **M-192** | Narrow rust stochastic reply charter (revisit M-173) |
+| 5 | **M-193** | Implement reply slice **or** HALT memo |
+| 6 | **M-194** | Reply parity tests (if M-193 GO) |
+| 7 | **M-195** | Prereg **EX-200** confirm 10g |
+| 8 | **M-196** | **EX-200** confirm 10g run + results md |
+| 9 | **M-197** | Wire M-179 endgame eligibility into rust search |
+| 10 | **M-198** | Late-phase trace harvest (EX-196 loss / late plies) |
+| 11 | **M-199** | Inflection effort go/no-go (not trial-rebalance) |
+| 12 | **M-200** | Effort lever implement **or** HALT + profile memo |
+| 13 | **M-201** | Offline reply fit v2 (`m140` on v2b JSONL) |
+| 14 | **M-202** | Prereg **EX-203** (+ **EX-204** if reply shipped) |
+| 15 | **M-203** | **EX-203** SC-RUN 5g (+ **EX-204** 5g if preregistered) |
+| 16 | **M-204** | Phase synthesis, pytest, checkpoint |
+
+*Note:* M-202/M-203 split **EX-203** and **EX-204** into separate prereg tasks in `todo.md` when both are GO (one knob each).
+
+### Checkpoint A: Science inputs (after M-191)
+
+- [ ] Dual-run harness documented; rerun on `20263571` with outcome recorded
+- [ ] ≥1 v2b JSONL row with non-null `macondo_reply` on a loss path
+- [ ] `python -m pytest --tb=line --override-ini addopts= -q` exit 0
+
+### Checkpoint B: Reply slice (after M-194)
+
+- [ ] M-192 charter on disk; M-193 **GO** or **HALT** memo
+- [ ] If **GO**: parity tests pass; rust eligibility for one reply knob
+
+### Checkpoint C: Strength + EG (after M-196, M-197)
+
+- [ ] **EX-200** confirm JSON + results md with **mean spread (95% CI)**
+- [ ] M-197 integration tests green; EX-182 default unchanged
+
+### Checkpoint D: Phase exit (M-204)
+
+- [ ] **EX-203** (and **EX-204** if run) artifacts with **mean spread (95% CI)**
+- [ ] `M-204_rung13_simming_close_synthesis.md`
+- [ ] Rung 13 disposition explicit (`BLOCKED` unless confirm **`significant_win`**)
+
+### Risks
+
+| Risk | Impact | Mitigation |
+| --- | --- | --- |
+| Determinism still fails after harness v2 | High | Document Macondo/opponent pins; stub opponent for calibration-only harvest |
+| EX-200 confirm regresses vs 5g | Med | Expected per EX-196 lesson; do not promote on 5g alone |
+| Reply port widens scope | High | M-192 single mechanism; M-193 HALT default if >1 session |
+| EX-203 repeats EX-197 (cap-hit ↓, spread flat) | Med | Held-out seeds; fit uses reply error not cap-hit proxy only |
+| Endgame wiring breaks rust parity | Med | M-179 fixtures first; no simming EG panel in phase |
+
+### Open questions
+
+| ID | Question | Default |
+| --- | --- | --- |
+| OQ-SC1 | Run **EX-204** if M-193 HALT? | **No** — skip EX-204 prereg |
+| OQ-SC2 | **EX-203** knob family | M-201 proposes one; owner approves in prereg |
+| OQ-SC3 | Parallel `ex043` workers for confirm? | M-148 memo **GO**; optional env doc in M-189 |
 
 ---
 

@@ -38,3 +38,9 @@ def test_build_state_links_ladder_supremacy_spec():
     state = build_state(None)
     assert state.ladder_supremacy_spec
     assert "SPEC-mitsake-ladder-supremacy.md" in state.ladder_supremacy_spec
+
+
+def test_build_state_includes_blog_posts():
+    state = build_state(None)
+    assert state.blog_posts
+    assert any(p.id == "after-ex-196" for p in state.blog_posts)

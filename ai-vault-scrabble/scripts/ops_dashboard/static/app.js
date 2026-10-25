@@ -193,6 +193,30 @@
     });
   }
 
+  function renderBlog(s) {
+    const list = $("#blog-list");
+    if (!list) return;
+    list.innerHTML = "";
+    const posts = s.blog_posts || [];
+    if (!posts.length) {
+      list.innerHTML = `<li class="empty">No posts in blog/manifest.json yet.</li>`;
+      return;
+    }
+    for (const post of posts) {
+      const li = document.createElement("li");
+      const btn = document.createElement("button");
+      btn.type = "button";
+      const dateLine = post.date ? `<span class="muted">${escapeHtml(post.date)}</span> · ` : "";
+      btn.innerHTML = `${dateLine}<strong>${escapeHtml(post.title)}</strong><br><span class="muted blog-teaser">${escapeHtml(
+        post.summary || ""
+      )}</span>`;
+      btn.addEventListener("click", () => loadPreview(post.path, "blog"));
+      if (post.path === selectedPath) btn.setAttribute("aria-current", "true");
+      li.appendChild(btn);
+      list.appendChild(li);
+    }
+  }
+
   function renderNotes(s) {
     const list = $("#note-list");
     list.innerHTML = "";
@@ -239,6 +263,7 @@
     renderTasks(s);
     renderTerminals(s);
     renderBenches(s);
+    renderBlog(s);
     renderNotes(s);
     renderErrors(s);
   }
@@ -252,6 +277,7 @@
       memo: "Vault memo",
       note: "Vault note",
       spec: "Initiative spec (roadmap / capability map)",
+      blog: "Dashboard blog post",
     };
     return labels[kind] || "File preview";
   }
@@ -304,7 +330,9 @@
         continue;
       }
       flushTable();
-      if (line.startsWith("## ")) {
+      if (line.startsWith("# ")) {
+        html += `<h1>${inlineMd(escapeHtml(line.slice(2)))}</h1>`;
+      } else if (line.startsWith("## ")) {
         html += `<h2>${inlineMd(escapeHtml(line.slice(3)))}</h2>`;
       } else if (line.startsWith("### ")) {
         html += `<h3>${inlineMd(escapeHtml(line.slice(4)))}</h3>`;
@@ -431,6 +459,12 @@
     const ck = lastState?.latest_checkpoint;
     if (ck?.path) loadPreview(ck.path, "checkpoint");
     else $("#reader").innerHTML = `<p class="muted">No checkpoint file found under AI_Vault/session_checkpoints/.</p>`;
+  });
+
+  $("#btn-blog")?.addEventListener("click", () => {
+    document.getElementById("blog-section")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    const first = lastState?.blog_posts?.[0];
+    if (first?.path) loadPreview(first.path, "blog");
   });
 
   connect();

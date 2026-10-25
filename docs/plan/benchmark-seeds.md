@@ -281,6 +281,8 @@ Add new blocks below as panels are registered (e.g. `20261641` for the next 40-g
 | EX-201 | EX-200 engineering + **PV / progressive deepening** from M-177 vs `macondo-simming` | `20263631` | SC-RUN **5g** `20263631`–`20263635`; confirm 10 (`20263631`–`20263640`) if SC-RUN mean **> −40** — prereg in M-183 |
 | EX-202 | (Optional) **late-game EG diagnostic** vs simming (M-179 green) | `20263641` | Diagnostic **3g** `20263641`–`20263643` — no adoption |
 | M-185 | EX-182 guardrail vs `macondo-hasty-cgp` post POMDP-core engineering | `20263651` | **5g** `20263651`–`20263655` — prereg in M-185 |
+| EX-203 | EX-182 + **one** M-201 offline-fit knob vs `macondo-simming` (S-RUNG13-SIMMING-CLOSE) | `20263661` | SC-RUN **5g** `20263661`–`20263665`; confirm 10 (`20263661`–`20263670`) if SC-RUN mean **> −40** — prereg in M-202 |
+| EX-204 | (Conditional) EX-182 + **one** narrow rust reply knob (M-192/M-193 **GO** only) vs `macondo-simming` | `20263671` | SC-RUN **5g** `20263671`–`20263675`; confirm 10 (`20263671`–`20263680`) if SC-RUN mean **> −40** — prereg in M-202; **skip** if M-193 HALT |
 | Rule | New block per probe / improvement re-test; do not reuse `20261901`–`20261940` for adoption claims |
 | Opponent | `--macondo-opponent` from `LADDER_ORDER` in `benchmark-opponents.md` |
 | Spec | `docs/spec/strength-phase-s4-macondo-ladder.md` |

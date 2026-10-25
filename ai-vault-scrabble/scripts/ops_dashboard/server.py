@@ -46,6 +46,7 @@ WATCH_PATHS = [
     REPO_ROOT / "ai-vault-scrabble" / "AI_Vault" / "session_checkpoints",
     REPO_ROOT / "ai-vault-scrabble" / "AI_Vault" / "experiments" / "bench-external",
     REPO_ROOT / "docs" / "spec" / "SPEC-mitsake-ladder-supremacy.md",
+    SCRIPT_DIR / "blog" / "manifest.json",
 ]
 
 
@@ -247,7 +248,7 @@ def main() -> int:
 
     httpd = ThreadingHTTPServer((args.host, args.port), Handler)
     print(f"Ops dashboard: http://{args.host}:{args.port}/  (repo: {REPO_ROOT})")
-    print("  Toolbar: Ladder roadmap | Cap-hit catalog")
+    print("  Toolbar: Ladder roadmap | Blog | Cap-hit catalog")
     if not td:
         print("Note: terminals folder not found; set OPS_DASHBOARD_TERMINALS for live CLI view.")
     try:

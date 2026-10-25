@@ -1,20 +1,328 @@
 # Todo: NWL23 Macondo elite
 
 **Initiative:** `NWL23-MACONDO-ELITE`  
-**Plan:** [`tasks/plan.md`](plan.md) § *S-TIER-B-POMDP-CORE*  
+**Plan:** [`tasks/plan.md`](plan.md) § *S-RUNG13-SIMMING-CLOSE*  
 **Constraints:** [`CONSTRAINTS.md`](../CONSTRAINTS.md)  
 **Agent skill:** `.cursor/skills/scrabble-gated-dev/SKILL.md`  
 **Spec:** [`docs/spec/SPEC-mitsake-ladder-supremacy.md`](../docs/spec/SPEC-mitsake-ladder-supremacy.md) Tier B (remaining)
 
 ```text
-LOOP|initiative=NWL23-MACONDO-ELITE|phase=S-TIER-B-POMDP-CORE|status=DONE|open_tasks=0|blocked=rung13|next=owner_pick|last_slice=M-186|last_gate=PASS|gaddag=GO
+LOOP|initiative=NWL23-MACONDO-ELITE|phase=S-RUNG13-SIMMING-CLOSE|status=ACTIVE|open_tasks=16|blocked=rung13|next=M-189|last_slice=M-186|last_gate=PASS
 ```
 
-**Context:** Rung 13 **BLOCKED**; **EX-182** lead court. **GADDAG owner GO** (M-171 undefer; supersedes M-111 DEFER this LOOP). Then rust reply/belief, PV/deepening, endgame parity; serial **EX-200** → **EX-201**.
+**Context:** Rung 13 **BLOCKED**; **EX-182** lead court. Post–EX-196 / M-186 synthesis: target **harness**, **EX-200 confirm**, **narrow rust reply**, **endgame in search**, **M-99 v2b calibration** (**EX-203**). GADDAG default **NO-GO** (M-188). Falsified levers out of scope (margin, rebalance, PV-first, gap-only).
 
 ---
 
-## Phase S-TIER-B-POMDP-CORE (active)
+## Phase S-RUNG13-SIMMING-CLOSE (active)
+
+### Task M-189: Phase charter + seed block
+
+**Description:** Register `20263661+` (**EX-203**) and `20263671+` (**EX-204** conditional) in `benchmark-seeds.md`; vault charter citing M-186, M-147, M-152, spec Tier B open items.
+
+**Acceptance criteria:**
+
+- [ ] `benchmark-seeds.md` rows for EX-203, EX-204 (conditional note)
+- [ ] `M-189_rung13_simming_close_charter.md`
+
+**Verification:**
+
+- [ ] No bench JSON before prereg md for new EX ids
+
+**Dependencies:** None
+
+**Estimated scope:** XS
+
+---
+
+### Task M-190: Determinism harness v2
+
+**Description:** Extend `determinism_replay_smoke.py` / contract: pin Macondo build hints, emit diff artifact; rerun M-147 smoke on `20263571`; update `M-147_determinism_replay_contract.md` with v2 pass/fail.
+
+**Acceptance criteria:**
+
+- [ ] JSON smoke artifact with `pass` boolean and move-level diff on fail
+- [ ] Contract doc cites pins required for **PASS**
+
+**Verification:**
+
+- [ ] `python scripts/determinism_replay_smoke.py --seed 20263571 --game-index 0` exit 0 or documented **FAIL** with owner pin list
+
+**Dependencies:** M-189
+
+**Files likely touched:**
+
+- `ai-vault-scrabble/scripts/determinism_replay_smoke.py`
+- `ai-vault-scrabble/AI_Vault/experiments/M-147_determinism_replay_contract.md`
+
+**Estimated scope:** M
+
+---
+
+### Task M-191: Trace harvest v2b (`macondo_reply`)
+
+**Description:** Implement v2b in `m99_trace_harvest.py`: populate `macondo_reply` per harvested position (CGP/simming opponent move on public view); update `M-149_trace_jsonl_schema_v2.md` v2b section.
+
+**Acceptance criteria:**
+
+- [ ] Schema doc describes `macondo_reply` shape
+- [ ] Smoke JSONL ≥3 rows with non-null `macondo_reply` on EX-196 confirm panel
+
+**Verification:**
+
+- [ ] `python -m pytest tests/ -k m99 -q` exit 0 if tests exist; else cited harvest command in results md
+
+**Dependencies:** M-190
+
+**Files likely touched:**
+
+- `ai-vault-scrabble/scripts/m99_trace_harvest.py`
+- `ai-vault-scrabble/AI_Vault/experiments/traces/M-149_trace_jsonl_schema_v2.md`
+
+**Estimated scope:** M
+
+---
+
+### Task M-192: Narrow rust stochastic reply charter
+
+**Description:** Revisit M-173 **NO-GO** with bounded scope: one reply mechanism, fixture set, parity bar, single `search_*` knob for optional **EX-204**; no `level5_mix` full port.
+
+**Acceptance criteria:**
+
+- [ ] `M-192_narrow_rust_reply_charter.md` with in/out table and HALT line
+
+**Dependencies:** M-189
+
+**Estimated scope:** S
+
+---
+
+### Task M-193: Rust reply slice (conditional)
+
+**Description:** If M-192 **GO**: implement narrow reply in `scrabble_native` + court kwargs wiring. If **NO-GO**: `M-193_rust_reply_halt.md` only (no search.rs churn).
+
+**Acceptance criteria:**
+
+- [ ] **GO:** code + eligibility doc; **HALT:** halt memo cites M-192 bounds
+
+**Verification:**
+
+- [ ] `maturin develop` clean on GO path
+
+**Dependencies:** M-192
+
+**Estimated scope:** L (GO) / XS (HALT)
+
+---
+
+### Task M-194: Reply parity tests
+
+**Description:** Pytest parity for M-193 reply slice on fixed fixtures; skip with documented N/A if M-193 HALT.
+
+**Acceptance criteria:**
+
+- [ ] `tests/test_*reply*` or cited parity module passes **or** HALT skip note in results md
+
+**Verification:**
+
+- [ ] `python -m pytest --tb=line --override-ini addopts= -q` exit 0
+
+**Dependencies:** M-193
+
+**Estimated scope:** M
+
+---
+
+### Task M-195: Prereg EX-200 confirm 10g
+
+**Description:** Prereg confirm panel for **EX-200** court (`search_leave_weighted_rack_sample=0.25`); seeds `20263621`–`20263630`; STOP rules per M-181.
+
+**Acceptance criteria:**
+
+- [ ] `EX-200_nwl23_leave_weighted_rack_confirm10_preregistration.md` (or amend M-181 with confirm section)
+
+**Dependencies:** M-189
+
+**Estimated scope:** XS
+
+---
+
+### Task M-196: EX-200 confirm 10g
+
+**Description:** Run confirm panel vs `macondo-simming`; vault results md + `bench-external/` JSON; report **mean spread (95% CI)**.
+
+**Acceptance criteria:**
+
+- [ ] `EX-200_confirm10_results.md` + JSON artifact
+- [ ] `classify_prefix_panel` gate recorded
+
+**Verification:**
+
+- [ ] Prereg md exists before JSON write
+
+**Dependencies:** M-195
+
+**Estimated scope:** M (wall-clock; may run async)
+
+---
+
+### Task M-197: Endgame eligibility in rust search
+
+**Description:** Wire M-178/M-179 eligibility into `search_choose_depth2` (or documented call path); use `solve_exact` / native oracle when armed; EX-182 default off until EX.
+
+**Acceptance criteria:**
+
+- [ ] Integration tests extend `test_m179_endgame_alignment.py` or sibling
+- [ ] No change to EX-182 champion defaults
+
+**Dependencies:** M-194
+
+**Files likely touched:**
+
+- `ai-vault-scrabble/scrabble_native/src/search.rs`
+- `ai-vault-scrabble/tests/test_m179_endgame_alignment.py`
+
+**Estimated scope:** M
+
+---
+
+### Task M-198: Late-phase trace harvest batch
+
+**Description:** Harvest v2b on ≥2 loss games × ≥4 positions from EX-196 confirm panel, prioritizing `phase=late` plies per M-152; JSONL under `traces/`.
+
+**Acceptance criteria:**
+
+- [ ] `M-198-late-batch.jsonl` with ≥8 rows
+- [ ] Results md cites seeds and ply filter rule
+
+**Dependencies:** M-191, M-197
+
+**Estimated scope:** S
+
+---
+
+### Task M-199: Inflection effort go/no-go
+
+**Description:** Design memo for **critical-ply** ms/trial budget (not `search_depth2_trial_rebalance_top_k`); cite M-146 inflection + M-156; pick one lever or **HALT**.
+
+**Acceptance criteria:**
+
+- [ ] `M-199_inflection_effort_go_no_go.md` with **GO** or **HALT**
+
+**Dependencies:** M-198
+
+**Estimated scope:** S
+
+---
+
+### Task M-200: Inflection effort slice (conditional)
+
+**Description:** Implement M-199 **GO** lever behind off-by-default kwargs + profile on trace subset; **HALT** → profile-only memo.
+
+**Acceptance criteria:**
+
+- [ ] Code + tests **or** `M-200_inflection_effort_halt.md`
+- [ ] No new strength EX in this task (profile only)
+
+**Verification:**
+
+- [ ] Full pytest exit 0
+
+**Dependencies:** M-199
+
+**Estimated scope:** M
+
+---
+
+### Task M-201: Offline reply fit v2
+
+**Description:** Run `m140_offline_reply_fit.py` (or v2 script) on M-191/M-198 JSONL; propose **one** online knob for **EX-203** on held-out seed block (no peek at `20263661+` games).
+
+**Acceptance criteria:**
+
+- [ ] `M-201_offline_reply_fit_v2_memo.md` with proposed knob + value
+- [ ] Fit uses `macondo_reply` when present
+
+**Dependencies:** M-198
+
+**Estimated scope:** S
+
+---
+
+### Task M-202: Prereg EX-203 (+ EX-204 conditional)
+
+**Description:** Prereg **EX-203** with M-201 knob on `20263661` SC-RUN 5g. If M-193 **GO**, add **EX-204** prereg on `20263671` with reply knob only.
+
+**Acceptance criteria:**
+
+- [ ] `EX-203_*_preregistration.md`
+- [ ] `EX-204_*_preregistration.md` if reply shipped
+
+**Dependencies:** M-201, M-194
+
+**Estimated scope:** S
+
+---
+
+### Task M-203: EX-203 SC-RUN 5g (+ EX-204 conditional)
+
+**Description:** Run preregistered SC-RUN panels; vault results md + JSON; **mean spread (95% CI)** each.
+
+**Acceptance criteria:**
+
+- [ ] `EX-203_scrun_results.md` + bench JSON
+- [ ] `EX-204_scrun_results.md` + JSON if preregistered
+
+**Dependencies:** M-202, M-196
+
+**Estimated scope:** M
+
+---
+
+### Task M-204: Phase exit
+
+**Description:** `M-204_rung13_simming_close_synthesis.md`; full pytest; session checkpoint; update `AGENT_CURRENT.md` LOOP line.
+
+**Acceptance criteria:**
+
+- [ ] Synthesis cites EX-200 confirm + EX-203/204 + harness outcome
+- [ ] Rung 13 disposition explicit
+- [ ] `session_checkpoints/*-m204-rung13-simming-close-exit.md`
+
+**Verification:**
+
+- [ ] `python -m pytest --tb=line --override-ini addopts= -q` exit 0
+
+**Dependencies:** M-203, M-200
+
+**Estimated scope:** S
+
+---
+
+## Checkpoint: After M-191 (science inputs)
+
+- [ ] Determinism v2 artifact recorded
+- [ ] v2b JSONL with non-null `macondo_reply`
+- [ ] Pytest green
+
+## Checkpoint: After M-194 (reply slice)
+
+- [ ] M-192/M-193 on disk
+- [ ] Parity pass or HALT documented
+
+## Checkpoint: After M-196 + M-197
+
+- [ ] EX-200 confirm **mean spread (95% CI)**
+- [ ] Endgame integration tests green
+
+## Checkpoint: After M-204 (exit)
+
+- [ ] EX-203 (and EX-204 if any) with **mean spread (95% CI)**
+- [ ] Phase synthesis on disk
+
+---
+
+## Phase S-TIER-B-POMDP-CORE (complete — 2026-10-25)
 
 ### Task M-170: Seed block + phase charter
 

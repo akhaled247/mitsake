@@ -71,6 +71,15 @@ class BenchSummary:
 
 
 @dataclass
+class BlogPostRow:
+    id: str
+    title: str
+    date: str
+    summary: str
+    path: str
+
+
+@dataclass
 class DashboardState:
     generated_at: str
     loop: LoopFields | None
@@ -86,10 +95,12 @@ class DashboardState:
     latest_benches: list[BenchSummary]
     catalog_html: str | None
     ladder_supremacy_spec: str | None
+    blog_posts: list[BlogPostRow]
     errors: list[str] = field(default_factory=list)
 
 
 LADDER_SUPREMACY_SPEC = REPO_ROOT / "docs" / "spec" / "SPEC-mitsake-ladder-supremacy.md"
+BLOG_MANIFEST = Path(__file__).resolve().parent / "blog" / "manifest.json"
 
 
 def _read_text(path: Path) -> str | None:
@@ -328,6 +339,42 @@ def latest_bench_json(limit: int = 5) -> list[BenchSummary]:
     return out
 
 
+def load_blog_posts() -> list[BlogPostRow]:
+    if not BLOG_MANIFEST.is_file():
+        return []
+    try:
+        raw = json.loads(BLOG_MANIFEST.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return []
+    if not isinstance(raw, list):
+        return []
+    rows: list[BlogPostRow] = []
+    for item in raw:
+        if not isinstance(item, dict):
+            continue
+        path = str(item.get("path") or "").replace("\\", "/")
+        if not path:
+            continue
+        full = (REPO_ROOT / path).resolve()
+        try:
+            full.relative_to(REPO_ROOT.resolve())
+        except ValueError:
+            continue
+        if not full.is_file():
+            continue
+        rows.append(
+            BlogPostRow(
+                id=str(item.get("id") or full.stem),
+                title=str(item.get("title") or full.stem),
+                date=str(item.get("date") or ""),
+                summary=str(item.get("summary") or ""),
+                path=path,
+            )
+        )
+    rows.sort(key=lambda r: r.date, reverse=True)
+    return rows
+
+
 def load_ops_status() -> dict[str, Any] | None:
     path = AI_VAULT / "ops" / "status.json"
     if not path.is_file():
@@ -414,6 +461,7 @@ def build_state(terminals_dir: Path | None) -> DashboardState:
         latest_benches=latest_bench_json(),
         catalog_html=catalog_rel,
         ladder_supremacy_spec=ladder_spec_rel,
+        blog_posts=load_blog_posts(),
         errors=errors,
     )
 
