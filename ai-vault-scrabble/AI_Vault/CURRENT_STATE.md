@@ -1,3 +1,9 @@
+---
+title: Current state (ENABLE legacy)
+audience: agent
+agent_load: skip
+---
+
 # Current state
 
 Updated: 2026-10-14 — session 34. EX-035 **INCONCLUSIVE** (D-035): frozen score filter on held-out seeds, mean **−0.112**, 95% CI **−0.444 to 0.118**, 232 positions, 10 games. Not adopted. Not a win rate. Defaults unchanged: depth 1, legacy, max_score, floor off, flip off, `decision_trace` off, `pair_trial_samples` false, `isolated_trial_sampling` false, candidates 6, trials 4.

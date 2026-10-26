@@ -9,7 +9,7 @@
 | **MITSAKE-STRONGEST** | SUPERSEDED | ENABLE simming unblock + EX-080 depth compare **ambiguous**; replaced by **NWL23-MACONDO-ELITE** |
 
 | **NWL23-MACONDO-ELITE** (early ladder) | **HALTED** | EX-099–104; **D-NWL23-LADDER-HALT**. [`todo-nwl23-ladder-open.md`](todo-nwl23-ladder-open.md) |
-| **NWL23-MACONDO-ELITE** (simming phases) | **ARCHIVED tasks** | M-1–M-89 + session 77 panels; rung 12 **CLEARED**; rung 13 **BLOCKED**. [`todo-nwl23-simming-elite-completed.md`](todo-nwl23-simming-elite-completed.md) — **active:** [`../todo.md`](../todo.md) M-90+ |
+| **NWL23-MACONDO-ELITE** (simming phases) | **ARCHIVED tasks** | M-1–M-89: [`todo-nwl23-simming-elite-completed.md`](todo-nwl23-simming-elite-completed.md); M-118–M-204: [`todo-nwl23-m118-m204-completed.md`](todo-nwl23-m118-m204-completed.md); plan narrative: [`plan-nwl23-phases-historical.md`](plan-nwl23-phases-historical.md) — **open:** [`../todo.md`](../todo.md) |
 
 **North star:** rung 13 `significant_win` then rungs 14–18 / elite (deferred tasks in simming archive).
 

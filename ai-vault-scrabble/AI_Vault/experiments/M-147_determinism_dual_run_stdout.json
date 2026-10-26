@@ -1,51 +1,95 @@
-﻿{
+{
+  "harness_version": 2,
   "seed": 20263571,
   "game_index": 0,
   "court": "EX-182",
+  "opponent": "macondo-simming",
+  "git_revision": "17f058f",
+  "env_pins": {},
+  "macondo_build_hints": {
+    "macondo_exe": "C:\\GitHub\\scrabble\\.tools\\macondo-v0.13.8\\macondo.exe",
+    "macondo_cwd": "C:\\GitHub\\scrabble\\.tools\\macondo-v0.13.8",
+    "macondo_exe_mtime": 1789811436
+  },
   "run_a": {
-    "spread_search": -125,
+    "spread_search": 19,
     "scores": [
-      404,
-      529
+      460,
+      441
     ],
     "search_moves": [
-      "H4 WORRIT 26",
-      "11E TAGLIKE 48",
-      "6D INvIRILE 59",
-      "4H WAVINESS 80",
-      "D4 DJIN 24",
-      "14J CAUSER 47",
-      "F14 HO 34",
-      "3K GED 21",
-      "F2 QI 35",
-      "B10 MULCT 30"
+      "8D WORRIT 26",
+      "K5 TAGLIKE 48",
+      "F4 INvIRILE 59",
+      "D8 WAVINESS 80",
+      "4D DJIN 24",
+      "N10 CAUSER 47",
+      "6N HO 34",
+      "E11 CEDI 31",
+      "J3 FLUMP 30",
+      "9K IGG 22",
+      "1H QaT 36",
+      "C11 NOT 23"
     ],
-    "turns": 20,
+    "turns": 24,
     "end_reason": "playout"
   },
   "run_b": {
-    "spread_search": 6,
+    "spread_search": 14,
     "scores": [
-      444,
-      438
+      459,
+      445
     ],
     "search_moves": [
-      "H4 WORRIT 26",
-      "11E TAGLIKE 48",
-      "6D INvIRILE 59",
-      "4H WAVINESS 80",
-      "D4 DJIN 24",
-      "14J CAUSER 47",
-      "F14 HO 34",
-      "O1 CIGS 21",
-      "13C QUETZAL 58",
-      "10D DAMP 27",
-      "D12 HUNG 20"
+      "8D WORRIT 26",
+      "K5 TAGLIKE 48",
+      "F4 INvIRILE 59",
+      "D8 WAVINESS 80",
+      "4D DJIN 24",
+      "N10 CAUSER 47",
+      "6N HO 34",
+      "15A CIGS 21",
+      "M3 QUETZAL 58",
+      "J4 GAMP 27",
+      "H1 THiN 35"
     ],
     "turns": 22,
     "end_reason": "playout"
   },
   "spread_match": false,
   "search_moves_match": false,
-  "pass": false
+  "move_diff": [
+    {
+      "ply": 7,
+      "run_a": "E11 CEDI 31",
+      "run_b": "15A CIGS 21"
+    },
+    {
+      "ply": 8,
+      "run_a": "J3 FLUMP 30",
+      "run_b": "M3 QUETZAL 58"
+    },
+    {
+      "ply": 9,
+      "run_a": "9K IGG 22",
+      "run_b": "J4 GAMP 27"
+    },
+    {
+      "ply": 10,
+      "run_a": "1H QaT 36",
+      "run_b": "H1 THiN 35"
+    },
+    {
+      "ply": 11,
+      "run_a": "C11 NOT 23",
+      "run_b": null
+    }
+  ],
+  "pass": false,
+  "owner_pin_list_on_fail": [
+    "Rebuild Macondo + cgp_bot from pinned commit",
+    "maturin develop in ai-vault-scrabble/.venv",
+    "Set MACONDO_CGP_BOT_TIMEOUT_SIM if CGP subprocess races",
+    "Use stub opponent for calibration-only harvest when dual-run FAIL persists"
+  ]
 }

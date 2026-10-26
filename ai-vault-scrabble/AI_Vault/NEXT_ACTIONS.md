@@ -1,3 +1,9 @@
+---
+title: Next actions (ENABLE legacy)
+audience: agent
+agent_load: skip
+---
+
 # Next actions
 
 Do not retune HY-001 on the existing 30 games. Do not rerun EX-013 or EX-014. Do not vendor CSW. Do not raise `EXACT_ENDGAME_TILE_THRESHOLD`. Do not change `reply_eval`. Do not change the default `rollout_utility` (D-016).

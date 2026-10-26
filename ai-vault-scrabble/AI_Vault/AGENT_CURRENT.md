@@ -7,15 +7,17 @@ agent_load: default
 # Agent current — routing only
 
 ```text
-LOOP|initiative=NWL23-MACONDO-ELITE|phase=S-RUNG13-SIMMING-CLOSE|status=ACTIVE|open_tasks=16|blocked=rung13|next=M-189|last_slice=M-186|last_gate=PASS
+LOOP|initiative=NWL23-MACONDO-ELITE|phase=S-SEARCH-CORE-REPLY-CAL|status=DONE|open_tasks=0|blocked=rung13|next=na|last_slice=M-215|last_gate=PASS
 ```
 
 | Field | Value |
 | --- | --- |
-| SoT | `tasks/todo.md` — **S-RUNG13-SIMMING-CLOSE** (M-189–M-204) **ACTIVE** |
-| Synthesis | [`M-186_tier_b_pomdp_core_synthesis.md`](experiments/M-186_tier_b_pomdp_core_synthesis.md) (prior); exit → `M-204_*` |
+| Load rules | [`AGENT_LOAD_RULES.md`](AGENT_LOAD_RULES.md) |
+| SoT | `tasks/todo.md` — no **active** phase; see **No open phase** |
+| Plan | `tasks/plan.md` snapshot only |
+| Exit synthesis | [`M-215_search_core_reply_cal_synthesis.md`](experiments/M-215_search_core_reply_cal_synthesis.md) |
 | Ladder | Rung 13 **BLOCKED** |
-| Checkpoint | `session_checkpoints/2026-10-24-session104-m186-tier-b-pomdp-core-exit.md` |
-| `rev` | dirty |
 
-**Next agent:** **M-189** charter + seeds; then harness (M-190–M-191). Plan: `tasks/plan.md` § S-RUNG13-SIMMING-CLOSE. Lead court **EX-182**.
+**Checkpoint:** [`session_checkpoints/2026-10-25-session109-m215-search-reply-cal-exit.md`](session_checkpoints/2026-10-25-session109-m215-search-reply-cal-exit.md)
+
+**Next agent:** Owner — open next LOOP in `tasks/plan.md` / `tasks/todo.md` (rung 13 still **BLOCKED**; no **`significant_win`**).

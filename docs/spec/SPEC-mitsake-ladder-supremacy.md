@@ -200,7 +200,7 @@ $env:MACONDO_CGP_BOT_TIMEOUT_SIM='1200'
 
 1. **Rung 13 strategy:** Double down on **EX-182 rust + search-core** vs owner-gated **EX-185 Python bridge** (EX-189 10g ambiguous)?
 2. **Clock:** Stay **1200 ms** for ladder equity vs iso-wall ms for engineering proofs only?
-3. ~~**Next LOOP id:**~~ **`S-TIER-B-POMDP-CORE` DONE** (M-186) — owner picks next (confirm EX-200 10g vs ladder confirm vs calibration scale).
+3. **Active LOOP:** [`SPEC-search-core-reply-calibration.md`](SPEC-search-core-reply-calibration.md) — `S-SEARCH-CORE-REPLY-CAL` (M-205–M-215); **EX-204** strength panel; tasks in `tasks/todo.md`.
 4. **Human track:** Parallel P4 or strictly after rung 17/18?
 
 ## Related vault syntheses

@@ -1,3 +1,9 @@
+---
+title: Communication protocol v1
+audience: agent
+agent_load: skip
+---
+
 # Communication protocol v1
 
 Token-minimal, loss-resistant status between Cursor sessions and external reviewers. **Canonical definitions live here.** Cursor rule `.cursor/rules/scrabble-comms.mdc` points agents here; do not duplicate the full schema in chat.
@@ -10,12 +16,15 @@ Token-minimal, loss-resistant status between Cursor sessions and external review
 | `DEVELOPMENT_IMPROVEMENT_PROTOCOL.md` | What to measure, when not to change defaults |
 | `MEMORY_SCHEMA.md` | `D-###`, `EX-###`, artifact fields |
 | **This file** | Compact message schema, loading order, handoff packets |
+| `AGENT_LOAD_RULES.md` | **Task track** bootstrap caps + on-demand map (NWL23 / `tasks/todo.md`) |
 
 If this protocol and another vault file disagree on *research* rules, follow the vault decision log and preregistrations. If they disagree on *message format*, follow this file.
 
 ## Context loading (session start)
 
-Load only:
+**Task track** (active initiative in `tasks/todo.md`): follow `AGENT_LOAD_RULES.md` + `.cursor/rules/scrabble-comms.mdc` — **do not** load this full protocol on bootstrap.
+
+**Legacy vault track** — load only:
 
 1. This protocol (`COMMS_PROTOCOL.md`).
 2. `CURRENT_STATE.md`.

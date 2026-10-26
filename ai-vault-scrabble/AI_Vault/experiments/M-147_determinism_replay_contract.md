@@ -36,6 +36,27 @@ Artifact: `M-147_determinism_dual_run_stdout.json` (JSON report, exit 0 = pass).
 
 Not a same-seed bug: **5g** and **confirm 10g** are **different seed lists** (`20263571`–`75` vs `71`–`80`). Spread shift is **sampling / panel variance**, not proof of RNG drift on one seed. Dual replay falsifies single-seed drift.
 
+## Harness v2 (M-190)
+
+| Field | Purpose |
+| --- | --- |
+| `harness_version` | **2** |
+| `git_revision`, `env_pins`, `macondo_build_hints` | Pins required for **PASS** attempts |
+| `move_diff` | Ply-level `{ply, run_a, run_b}` when search move lists diverge |
+| `owner_pin_list_on_fail` | Owner actions when dual-run still **FAIL** |
+
+Artifact path default: `M-147_determinism_dual_run_stdout.json` (`--artifact-out`).
+
+**PASS** still requires identical `spread_search` and search-seat move list; **FAIL** is acceptable when documented pins are listed (stub opponent for calibration-only harvest per charter).
+
+## Search-isolated (M-210, harness v3)
+
+Flag `--search-isolated` on `determinism_replay_smoke.py`:
+
+- **PASS** when search-seat move lists match across dual run (`search_moves_stable`).
+- Spread / turn-count divergence does **not** fail the gate (`opponent_variance_quarantined`).
+- See [`M-210_search_isolated_replay_contract.md`](M-210_search_isolated_replay_contract.md).
+
 ## Smoke result (2026-10-24)
 
 **Harness:** `determinism_replay_smoke.py --seed 20263571 --game-index 0`  

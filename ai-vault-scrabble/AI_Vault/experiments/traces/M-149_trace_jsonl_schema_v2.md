@@ -13,6 +13,18 @@
 | `top_candidates[].equity` | float | Static equity before rollout |
 | `macondo_reply` | null | **v2a:** reserved; per-turn CGP reply deferred to v2b |
 
+## v2b (`--schema-v2b`)
+
+Same as v2; `macondo_reply` is populated on harvested rows:
+
+| Field | Type | Notes |
+| --- | --- | --- |
+| `macondo_reply` | object | Opponent CGP move **after** our harvested `chosen` move |
+| `macondo_reply.notation` | str | CGP-style |
+| `macondo_reply.score` | int | Move score |
+
+Producer flag: `scripts/m99_trace_harvest.py --schema-v2b`.
+
 ## Smoke
 
 ```text

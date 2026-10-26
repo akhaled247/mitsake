@@ -1,0 +1,29 @@
+﻿.\.venv\Scripts\python.exe : Traceback (most recent call last):
+At C:\Users\abdul\AppData\Local\Temp\ps-script-c9123713-79f9-44cd-aa7c-efdf5c516328.ps1:81 char:42
++ ... t-scrabble; .\.venv\Scripts\python.exe scripts/m140_offline_reply_fit ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Traceback (most recent call last)::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  File "C:\GitHub\scrabble\ai-vault-scrabble\scripts\m140_offline_reply_fit.py", line 183, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "C:\GitHub\scrabble\ai-vault-scrabble\scripts\m140_offline_reply_fit.py", line 175, in main
+    summary = fit_v3_summary(rows, held_out_rows=held)
+  File "C:\GitHub\scrabble\ai-vault-scrabble\scripts\m140_offline_reply_fit.py", line 111, in fit_v3_summary
+    _, summary = fit_v3_reply_rows(
+                 ~~~~~~~~~~~~~~~~~^
+        train,
+        ^^^^^^
+    ...<2 lines>...
+        require_seeds=TRAIN_SEEDS,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\GitHub\scrabble\ai-vault-scrabble\scrabble_engine\calibration_reply.py", line 261, in fit_v3_reply_rows
+    cache[key] = replay_reply_ply_labels(row, timeline=timeline, lexicon=lexicon)
+                 ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\GitHub\scrabble\ai-vault-scrabble\scrabble_engine\calibration_reply.py", line 148, in 
+replay_reply_ply_labels
+    raise IllegalMove(f"chosen move not legal: {chosen_notation}")
+scrabble_engine.rules.IllegalMove: chosen move not legal: E11 CEDI 31

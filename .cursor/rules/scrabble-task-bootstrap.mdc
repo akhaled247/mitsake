@@ -1,6 +1,6 @@
 ---
-description: Task-track agent bootstrap — tasks/plan + todo supersede stale vault CURRENT/NEXT
-globs: tasks/**,CONSTRAINTS.md
+description: Token-minimal task-track bootstrap for NWL23 constraint-gated work
+globs: tasks/**/*
 alwaysApply: false
 ---
 
@@ -10,22 +10,23 @@ When `tasks/todo.md` or `tasks/plan.md` is in scope, use the **task track** befo
 
 ## Read order
 
-0. `ai-vault-scrabble/AI_Vault/AGENT_CURRENT.md`
-1. `CONSTRAINTS.md`
-2. `tasks/todo.md` — `LOOP|...` line; **only the active phase** (skip completed archive and far-future phases until unblocked)
-3. `tasks/plan.md` — phase index, dependency graph, frozen court table, active phase section
-4. Latest `ai-vault-scrabble/AI_Vault/session_checkpoints/*.md`
-5. `git status` + short `rev` (dirty flag)
+0. `ai-vault-scrabble/AI_Vault/AGENT_LOAD_RULES.md` (caps + on-demand map)
+1. `ai-vault-scrabble/AI_Vault/AGENT_CURRENT.md`
+2. `CONSTRAINTS.md`
+3. `tasks/todo.md` — `LOOP|...`; **only `## Phase … (active)`** (skip `## No open phase` and `tasks/archive/` unless tracing history)
+4. `tasks/plan.md` — header + **Operational snapshot** section (stop before archive links unless needed)
+5. Checkpoint named in `AGENT_CURRENT.md`
+6. `git status` + short `rev`
 
-## Skip by default (task track)
+## Skip by default
 
-- `AI_Vault/CURRENT_STATE.md` and `NEXT_ACTIONS.md` unless the user explicitly asks for vault history or no ACTIVE `LOOP` in todo
-- Full `COMMS_PROTOCOL.md` unless composing complex `STAT`/`DONE` fields — use `.cursor/rules/scrabble-comms.mdc`
+- `tasks/archive/plan-nwl23-phases-historical.md`, `tasks/archive/todo-*.md` (except the one linked for the active slice)
+- `AI_Vault/CURRENT_STATE.md`, `NEXT_ACTIONS.md`, full `COMMS_PROTOCOL.md`
 
 ## Orchestration
 
-Follow project skill `.cursor/skills/scrabble-gated-dev/SKILL.md` instead of attaching generic constraint-gated-development-loop and test-driven-development skills for routine slices.
+`.cursor/skills/scrabble-gated-dev/SKILL.md` — do not attach generic CGDL/TDD skills for routine slices.
 
 ## Integrity
 
-Do not treat `tasks/README.md` archive pointers as open work if root `todo.md` lists an ACTIVE initiative.
+Root `tasks/todo.md` is SoT for open work; `tasks/archive/` is historical only.

@@ -1,35 +1,9 @@
-# ai-vault-scrabble
+# AI Vault (agent memory)
 
-Local English Scrabble research engine (**mitsake**). Project goal: **strongest open-source Scrabble engine** on reproducible Macondo ladder benchmarks (Stockfish-of-Scrabble ambition), then progress toward elite human play. The rules follow WESPA tournament play where this version implements them: 15×15 premiums, the English 100-tile set, a 50-point bingo, exchanges only when at least seven tiles remain in the bag, six consecutive zero scores, and the WESPA-recommended going-out adjustment (the player who goes out adds twice the opponent's rack value; the opponent's score stays put). The alternative transfer adjustment is available with `--endgame transfer`.
+Cursor agent memory for the Scrabble / **mitsake** strength initiative: checkpoints, experiments, comms protocol, and routing index.
 
-This is not a CSW24 engine. The default lexicon is **NWL23** (`lexicons/nwl23.txt`, exported from Macondo `NWL23.kwg`). See `lexicons/NWL23_ATTRIBUTION.txt`. Legacy ENABLE word lists remain for optional regression panels.
+**Engine code** lives in [`../mitsake/`](../mitsake/) (`scrabble_engine`, `scrabble_native`, scripts, tests).
 
-## Run
+**Bootstrap:** [`AI_Vault/AGENT_LOAD_RULES.md`](AI_Vault/AGENT_LOAD_RULES.md) → [`AI_Vault/AGENT_CURRENT.md`](AI_Vault/AGENT_CURRENT.md).
 
-From this directory, with Python 3.11+:
-
-```text
-python -m pytest
-python -m scrabble_engine new --seed 1 --out game.json
-python -m scrabble_engine show --game game.json
-python -m scrabble_engine moves --game game.json
-python -m scrabble_engine best --game game.json --agent heuristic
-python -m scrabble_engine play --game game.json --at 8H --word HELLO
-python -m scrabble_engine exchange --game game.json --tiles AE
-python -m scrabble_engine pass --game game.json
-python -m scrabble_engine analyze --game game.json --candidates 5 --trials 4
-python -m scrabble_engine selfplay --games 20 --seed 20261010 --agent-a heuristic --agent-b greedy
-python -m scrabble_engine.match_eval --agent-a search --agent-b heuristic --games 20 --seed 20261010 --json-out match_report.json
-```
-
-Optional: set `SCRABBLE_NATIVE=1` when the `scrabble_native` wheel is installed to use the Rust movegen backend for max-score / best-play helpers. Champion panels: `python scripts/run_strength_panel.py --base-seed 20261601 --games 40 --search-engine rust` — this sets `SCRABBLE_ENGINE=rust`, which enables native movegen on the champion path without also passing `--native-movegen` (use `--native-movegen` only when you need `SCRABBLE_NATIVE=1` while search stays on Python).
-
-A lowercase letter in `--word` is a blank. Coordinates use the usual convention: `8H` is horizontal from row 8 column H, and `H8` is vertical from that square. The word is the whole main word, including letters already on the board.
-
-Agents: `random`, `uniform`, `greedy`, `heuristic`, `search`.
-
-`search` is a seeded two-ply sample. It draws the opponent's rack from the combined unseen tiles. It does not see the real hidden rack.
-
-Project memory for the next session is in `AI_Vault/README.md`.
-
-Product intent, spec, and six-month strength plan: [`../docs/intent/scrabble-ai.md`](../docs/intent/scrabble-ai.md) (see also `docs/spec/` and `docs/plan/`).
+**Do not** add Python/Rust engine sources here — only vault artifacts and agent-facing markdown.

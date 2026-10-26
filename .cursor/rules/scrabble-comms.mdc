@@ -9,13 +9,13 @@ Full schema, glossary, and examples: `ai-vault-scrabble/AI_Vault/COMMS_PROTOCOL.
 
 ## Session start
 
-1. Read `ai-vault-scrabble/AI_Vault/AGENT_CURRENT.md` (routing index).
-2. **Task track** (`LOOP|status=ACTIVE` in `tasks/todo.md` or AGENT_CURRENT): `CONSTRAINTS.md`, `tasks/todo.md` + `tasks/plan.md`, latest `session_checkpoints/*.md` named there; follow `.cursor/skills/scrabble-gated-dev/SKILL.md`. Skip `CURRENT_STATE.md` and `NEXT_ACTIONS.md` unless vault history is the task.
-3. **Legacy vault track** (no active task LOOP): `COMMS_PROTOCOL.md`, `CURRENT_STATE.md`, `NEXT_ACTIONS.md`, latest checkpoint.
-4. Run `git status` and note `rev` + whether the tree is `dirty`. Do not reset, clean, stash, or discard uncommitted work.
-5. Load other vault or source files only as the task requires.
+1. Read `ai-vault-scrabble/AI_Vault/AGENT_LOAD_RULES.md` then `AGENT_CURRENT.md` (routing only).
+2. **Task track** (NWL23 or `LOOP` in todo): per load rules — slim `tasks/todo.md` + `tasks/plan.md` snapshot, `CONSTRAINTS.md`, one checkpoint; skill `scrabble-gated-dev`. Do **not** load `tasks/archive/plan-nwl23-phases-historical.md` or bulk todo archives on bootstrap.
+3. **Legacy vault track** (no task initiative): `COMMS_PROTOCOL.md`, `CURRENT_STATE.md`, `NEXT_ACTIONS.md`, latest checkpoint.
+4. `git status` + short `rev` (dirty flag); never reset/clean/stash.
+5. Other files only per `AGENT_LOAD_RULES.md` on-demand table.
 
-Research discipline stays in `README.md` and `DEVELOPMENT_IMPROVEMENT_PROTOCOL.md` — follow those for experiments and defaults.
+Research discipline: `DEVELOPMENT_IMPROVEMENT_PROTOCOL.md` when running experiments (not session bootstrap).
 
 ## While working
 
