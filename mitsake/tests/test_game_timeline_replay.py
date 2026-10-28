@@ -5,6 +5,8 @@ from pathlib import Path
 
 from scrabble_engine.agents import SearchAgent, SearchStats
 from scripts.game_timeline_replay import (
+    _court_record,
+    _court_agent,
     _phase_heuristic,
     _stats_record,
     resolve_panel_game,
@@ -48,3 +50,28 @@ def test_stats_record_mechanism_knobs_m163():
     assert rec["match_margin_weight"] == 0.05
     assert rec["depth2_trial_rebalance_top_k"] == 4
     assert rec["depth2_cap_hit"] is True
+
+
+def test_stats_record_includes_exact_endgame_telemetry():
+    agent = SearchAgent()
+    agent.last_stats = SearchStats(exact_solves=1, exact_nodes=123, exact_seconds=0.25)
+    rec = _stats_record(agent)
+    assert rec["exact_endgame_solves"] == 1
+    assert rec["exact_endgame_nodes"] == 123
+    assert rec["exact_endgame_seconds"] == 0.25
+
+
+def test_court_record_echoes_exact_endgame_threshold_override():
+    record = _court_record({"exact_endgame_tile_threshold": 10})
+    assert record["search_exact_endgame_tile_threshold"] == 10
+    assert record["overrides"]["exact_endgame_tile_threshold"] == 10
+
+
+def test_paired_complete_world_override_reaches_court_agent():
+    agent = _court_agent(27, {"pair_trial_samples": True})
+    assert agent.pair_trial_samples is True
+
+
+def test_exact_endgame_threshold_override_reaches_court_agent():
+    agent = _court_agent(27, {"exact_endgame_tile_threshold": 10})
+    assert agent.exact_endgame_tile_threshold == 10

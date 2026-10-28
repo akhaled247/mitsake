@@ -27,6 +27,13 @@ class SearchStats:
     board_gen_context_lookups: int = 0
     board_gen_context_hits: int = 0
     exact_seconds: float = 0.0
+    exact_solves: int = 0
+    exact_nodes: int = 0
+    posterior_updates: int = 0
+    posterior_particles: int = 0
+    posterior_effective_sample_size: float = 0.0
+    posterior_sampling_seconds: float = 0.0
+    posterior_fallbacks: int = 0
     root_gen_seconds: float = 0.0
     sampling_seconds: float = 0.0
     reply_seconds: float = 0.0
@@ -61,6 +68,13 @@ class SearchStats:
             "board_gen_context_lookups": self.board_gen_context_lookups,
             "board_gen_context_hits": self.board_gen_context_hits,
             "exact_seconds": round(self.exact_seconds, 6),
+            "exact_solves": self.exact_solves,
+            "exact_nodes": self.exact_nodes,
+            "posterior_updates": self.posterior_updates,
+            "posterior_particles": self.posterior_particles,
+            "posterior_effective_sample_size": round(self.posterior_effective_sample_size, 4),
+            "posterior_sampling_seconds": round(self.posterior_sampling_seconds, 6),
+            "posterior_fallbacks": self.posterior_fallbacks,
             "root_gen_seconds": round(self.root_gen_seconds, 6),
             "sampling_seconds": round(self.sampling_seconds, 6),
             "reply_seconds": round(self.reply_seconds, 6),

@@ -67,6 +67,18 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--search-rollout-depth", type=int, default=None)
     parser.add_argument("--search-rollout-depth-ms-cap", type=float, default=None)
     parser.add_argument(
+        "--search-exact-endgame-tile-threshold",
+        type=int,
+        default=6,
+        help="Expand exact empty-bag solve to this total rack-tile threshold (EX-221)",
+    )
+    parser.add_argument(
+        "--search-opponent-rack-model",
+        choices=("uniform", "observed_play_posterior"),
+        default="uniform",
+        help="Opponent rack prior model (EX-222 public-play posterior)",
+    )
+    parser.add_argument(
         "--search-reply-eval",
         default=None,
         choices=("max_score", "max_equity", "level5_mix"),
@@ -83,6 +95,11 @@ def main(argv: list[str] | None = None) -> int:
         default=None,
         choices=("equity", "equity_score_union"),
         help="Root candidate set: equity top-k or union with top-k by score (EX-121)",
+    )
+    parser.add_argument(
+        "--search-pair-trial-samples",
+        action="store_true",
+        help="Share sampled opponent racks and residual draw worlds across candidates (EX-220)",
     )
     parser.add_argument(
         "--search-equity-lead-floor",
@@ -228,6 +245,8 @@ def main(argv: list[str] | None = None) -> int:
     search_rollout_depth_ms_cap = (
         2500.0 if args.search_rollout_depth_ms_cap is None else float(args.search_rollout_depth_ms_cap)
     )
+    search_exact_endgame_tile_threshold = int(args.search_exact_endgame_tile_threshold)
+    search_opponent_rack_model = str(args.search_opponent_rack_model)
     search_reply_eval = "max_score" if args.search_reply_eval is None else args.search_reply_eval
     search_rollout_utility = "legacy" if args.search_rollout_utility is None else args.search_rollout_utility
     search_candidate_pool = "equity" if args.search_candidate_pool is None else args.search_candidate_pool
@@ -256,6 +275,7 @@ def main(argv: list[str] | None = None) -> int:
     search_depth2_reply_score_uniform = bool(args.search_depth2_reply_score_uniform)
     search_consider_exchanges = bool(args.search_consider_exchanges)
     search_depth2_pure_trials = bool(args.search_depth2_pure_trials)
+    search_pair_trial_samples = bool(args.search_pair_trial_samples)
     started = time.perf_counter()
     games: list[dict] = []
     for index, game_seed in enumerate(panel_game_seeds(args.base_seed, args.games)):
@@ -273,6 +293,8 @@ def main(argv: list[str] | None = None) -> int:
             search_candidates=search_candidates,
             search_rollout_depth=search_rollout_depth,
             search_rollout_depth_ms_cap=search_rollout_depth_ms_cap,
+            search_exact_endgame_tile_threshold=search_exact_endgame_tile_threshold,
+            search_opponent_rack_model=search_opponent_rack_model,
             search_reply_eval=search_reply_eval,
             search_rollout_utility=search_rollout_utility,
             search_candidate_pool=search_candidate_pool,
@@ -289,6 +311,7 @@ def main(argv: list[str] | None = None) -> int:
             search_depth2_reply_topk=search_depth2_reply_topk,
             search_depth2_reply_tau=search_depth2_reply_tau,
             search_depth2_reply_score_uniform=search_depth2_reply_score_uniform,
+            search_pair_trial_samples=search_pair_trial_samples,
             search_consider_exchanges=search_consider_exchanges,
             search_depth2_pure_trials=search_depth2_pure_trials,
         )
@@ -307,6 +330,8 @@ def main(argv: list[str] | None = None) -> int:
         search_candidates=search_candidates,
         search_rollout_depth=search_rollout_depth,
         search_rollout_depth_ms_cap=search_rollout_depth_ms_cap,
+        search_exact_endgame_tile_threshold=search_exact_endgame_tile_threshold,
+        search_opponent_rack_model=search_opponent_rack_model,
         search_reply_eval=search_reply_eval,
         search_rollout_utility=search_rollout_utility,
         search_candidate_pool=search_candidate_pool,
@@ -323,6 +348,7 @@ def main(argv: list[str] | None = None) -> int:
         search_depth2_reply_topk=search_depth2_reply_topk,
         search_depth2_reply_tau=search_depth2_reply_tau,
         search_depth2_reply_score_uniform=search_depth2_reply_score_uniform,
+        search_pair_trial_samples=search_pair_trial_samples,
         search_consider_exchanges=search_consider_exchanges,
         search_depth2_pure_trials=search_depth2_pure_trials,
     )

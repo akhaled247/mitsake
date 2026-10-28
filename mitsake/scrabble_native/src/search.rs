@@ -44,6 +44,16 @@ fn expand_unseen_pool(unseen: &[(String, u32)]) -> Vec<String> {
     pool
 }
 
+fn expand_bag_pool(bag: &BagVec) -> Vec<String> {
+    let mut pool = Vec::new();
+    for (letter, count) in bag {
+        for _ in 0..*count {
+            pool.push(letter.clone());
+        }
+    }
+    pool
+}
+
 /// Independent opponent rack draw: shuffle full bag pool, take ``size`` tiles (M-132 hoist).
 fn sample_opponent_from_pool(
     py: Python<'_>,
@@ -64,6 +74,33 @@ fn sample_opponent(
     rng_state: &Bound<'_, PyAny>,
 ) -> PyResult<(Vec<String>, Py<PyAny>)> {
     sample_opponent_from_pool(py, &expand_unseen_pool(unseen), size, rng_state)
+}
+
+fn sample_opponent_for_trial(
+    py: Python<'_>,
+    pool_template: &[String],
+    size: usize,
+    leave_weight: f64,
+    posterior: Option<&[(Vec<String>, f64)]>,
+    rng_state: &Bound<'_, PyAny>,
+) -> PyResult<(Vec<String>, Py<PyAny>)> {
+    if let Some(particles) = posterior.filter(|items| !items.is_empty()) {
+        let weights: Vec<f64> = particles.iter().map(|(_, weight)| *weight).collect();
+        let (index, new_rng) = weighted_index(py, rng_state, &weights)?;
+        let rack = particles[index].0.clone();
+        if rack.len() != size {
+            return Err(PyValueError::new_err(format!(
+                "posterior rack has {} tiles; expected {size}",
+                rack.len()
+            )));
+        }
+        return Ok((rack, new_rng));
+    }
+    if leave_weight > 0.0 {
+        sample_opponent_leave_weighted(py, pool_template, size, leave_weight, rng_state)
+    } else {
+        sample_opponent_from_pool(py, pool_template, size, rng_state)
+    }
 }
 
 fn token_to_rack_letter(token: &str) -> Option<(u8, bool)> {
@@ -434,6 +471,23 @@ fn draw_tiles(
     Ok((chosen, new_rng))
 }
 
+fn draw_tiles_from_world(
+    bag: &mut BagVec,
+    world_order: &[String],
+    cursor: &mut usize,
+    count: usize,
+) -> PyResult<Vec<String>> {
+    let take = count.min(world_order.len().saturating_sub(*cursor));
+    let chosen = world_order[*cursor..*cursor + take].to_vec();
+    if !subtract_keys_bag(bag, &chosen) {
+        return Err(pyo3::exceptions::PyValueError::new_err(
+            "paired world draw underflow",
+        ));
+    }
+    *cursor += take;
+    Ok(chosen)
+}
+
 fn legacy_trial_value(
     board_after: &[u8; CELLS],
     play: &ScoredPlacement,
@@ -458,6 +512,7 @@ fn depth2_trial_value(
     bag_scratch: &mut BagVec,
     bag_count: usize,
     sampled: &[String],
+    common_draw_order: Option<&[String]>,
     inner_select_equity: bool,
     inner_charge_opp: bool,
     depth: usize,
@@ -484,6 +539,7 @@ fn depth2_trial_value(
     let mut masks: Vec<u32> = root_reply_masks.to_vec();
     let mut value = play.score as f64;
     let mut rng = rng;
+    let mut common_draw_cursor = 0usize;
     for ply in 0..depth {
         if cap_reached(started, cap_ms) {
             return Ok((0.0, false, rng));
@@ -526,8 +582,18 @@ fn depth2_trial_value(
             let remaining = bag_total(bag_scratch);
             if opp_total < RACK_SIZE && remaining > 0 {
                 let need = (RACK_SIZE - opp_total).min(remaining as usize);
-                let (drawn, new_rng) = draw_tiles(py, bag_scratch, need, rng)?;
-                rng = new_rng;
+                let drawn = if let Some(world_order) = common_draw_order {
+                    draw_tiles_from_world(
+                        bag_scratch,
+                        world_order,
+                        &mut common_draw_cursor,
+                        need,
+                    )?
+                } else {
+                    let (drawn, new_rng) = draw_tiles(py, bag_scratch, need, rng)?;
+                    rng = new_rng;
+                    drawn
+                };
                 for token in drawn {
                     if let Some(tile) = Tile::from_token(&token) {
                         if tile.rack_blank {
@@ -543,8 +609,18 @@ fn depth2_trial_value(
             let remaining = bag_total(bag_scratch);
             if bag_count > 0 && our_total < RACK_SIZE && remaining > 0 {
                 let need = (RACK_SIZE - our_total).min(remaining as usize);
-                let (drawn, new_rng) = draw_tiles(py, bag_scratch, need, rng)?;
-                rng = new_rng;
+                let drawn = if let Some(world_order) = common_draw_order {
+                    draw_tiles_from_world(
+                        bag_scratch,
+                        world_order,
+                        &mut common_draw_cursor,
+                        need,
+                    )?
+                } else {
+                    let (drawn, new_rng) = draw_tiles(py, bag_scratch, need, rng)?;
+                    rng = new_rng;
+                    drawn
+                };
                 for token in drawn {
                     if let Some(tile) = Tile::from_token(&token) {
                         if tile.rack_blank {
@@ -645,7 +721,7 @@ fn depth2_trial_allocation(
     alloc
 }
 
-fn evaluate_depth2_candidate_trial(
+fn evaluate_depth2_candidate_trial_world(
     py: Python<'_>,
     rng: &mut Py<PyAny>,
     cap_hit: &mut bool,
@@ -657,6 +733,7 @@ fn evaluate_depth2_candidate_trial(
     cand_index: usize,
     play: &ScoredPlacement,
     sampled: &[String],
+    common_draw_order: Option<&[String]>,
     afters: &[[u8; CELLS]],
     after_masks: &[Vec<u32>],
     rack_counts: &[i32; 27],
@@ -722,6 +799,7 @@ fn evaluate_depth2_candidate_trial(
         bag_scratch,
         bag_count,
         sampled,
+        common_draw_order,
         inner_select_equity,
         inner_charge_opp,
         depth,
@@ -761,6 +839,65 @@ fn evaluate_depth2_candidate_trial(
     Ok(())
 }
 
+fn evaluate_depth2_candidate_trial(
+    py: Python<'_>,
+    rng: &mut Py<PyAny>,
+    cap_hit: &mut bool,
+    trials_full: &mut u32,
+    trials_fallback: &mut u32,
+    totals: &mut [f64],
+    started: Instant,
+    cap_ms: f64,
+    cand_index: usize,
+    play: &ScoredPlacement,
+    sampled: &[String],
+    afters: &[[u8; CELLS]],
+    after_masks: &[Vec<u32>],
+    rack_counts: &[i32; 27],
+    unseen: &[(String, u32)],
+    bag_scratch: &mut BagVec,
+    bag_count: usize,
+    inner_select_equity: bool,
+    inner_charge_opp: bool,
+    depth: usize,
+    reply_topk: usize,
+    reply_tau: f64,
+    reply_score_uniform: bool,
+    opponent_rack_size: usize,
+    trie: &Trie,
+    margin_bias: f64,
+) -> PyResult<()> {
+    evaluate_depth2_candidate_trial_world(
+        py,
+        rng,
+        cap_hit,
+        trials_full,
+        trials_fallback,
+        totals,
+        started,
+        cap_ms,
+        cand_index,
+        play,
+        sampled,
+        None,
+        afters,
+        after_masks,
+        rack_counts,
+        unseen,
+        bag_scratch,
+        bag_count,
+        inner_select_equity,
+        inner_charge_opp,
+        depth,
+        reply_topk,
+        reply_tau,
+        reply_score_uniform,
+        opponent_rack_size,
+        trie,
+        margin_bias,
+    )
+}
+
 pub fn search_choose_depth2(
     py: Python<'_>,
     board: &[u8; CELLS],
@@ -790,6 +927,7 @@ pub fn search_choose_depth2(
     reply_tau: f64,
     reply_score_uniform: bool,
     pure_depth2: bool,
+    posterior_racks: Option<&[(Vec<String>, f64)]>,
     rng_state: Py<PyAny>,
     trie: &Trie,
 ) -> PyResult<(Option<ScoredPlacement>, Py<PyAny>, Depth2DecisionStats)> {
@@ -887,7 +1025,7 @@ pub fn search_choose_depth2(
         depth2_trial_allocation(board, rack_counts, &ranked, trials, trial_rebalance_top_k)
     };
 
-    let trial_samples: Vec<Vec<String>> = if pair_trial_samples {
+    let trial_samples: Vec<(Vec<String>, Vec<String>)> = if pair_trial_samples {
         let mut samples = Vec::with_capacity(trials);
         for _ in 0..trials {
             let (sampled, new_rng) = if use_leave_weight {
@@ -907,7 +1045,14 @@ pub fn search_choose_depth2(
                 )?
             };
             rng = new_rng;
-            samples.push(sampled);
+            let mut residual = unseen_to_bag(unseen);
+            if !subtract_keys_bag(&mut residual, &sampled) {
+                samples.push((sampled, Vec::new()));
+                continue;
+            }
+            let mut draw_order = expand_bag_pool(&residual);
+            rng = shuffle_strings(py, rng.bind(py), &mut draw_order)?;
+            samples.push((sampled, draw_order));
         }
         samples
     } else {
@@ -972,17 +1117,14 @@ pub fn search_choose_depth2(
                 cap_hit = true;
                 break;
             }
-            let (sampled, new_rng) = if use_leave_weight {
-                sample_opponent_leave_weighted(
-                    py,
-                    &opponent_pool,
-                    opponent_rack_size,
-                    leave_weighted_rack_sample,
-                    rng.bind(py),
-                )?
-            } else {
-                sample_opponent_from_pool(py, &opponent_pool, opponent_rack_size, rng.bind(py))?
-            };
+            let (sampled, new_rng) = sample_opponent_for_trial(
+                py,
+                &opponent_pool,
+                opponent_rack_size,
+                leave_weighted_rack_sample,
+                posterior_racks,
+                rng.bind(py),
+            )?;
             rng = new_rng;
             evaluate_depth2_candidate_trial(
                 py,
@@ -1029,17 +1171,14 @@ pub fn search_choose_depth2(
                     cap_hit = true;
                     break;
                 }
-                let (sampled, new_rng) = if use_leave_weight {
-                    sample_opponent_leave_weighted(
-                        py,
-                        &opponent_pool,
-                        opponent_rack_size,
-                        leave_weighted_rack_sample,
-                        rng.bind(py),
-                    )?
-                } else {
-                    sample_opponent_from_pool(py, &opponent_pool, opponent_rack_size, rng.bind(py))?
-                };
+                let (sampled, new_rng) = sample_opponent_for_trial(
+                    py,
+                    &opponent_pool,
+                    opponent_rack_size,
+                    leave_weighted_rack_sample,
+                    posterior_racks,
+                    rng.bind(py),
+                )?;
                 rng = new_rng;
                 let play = ranked[cand_index].clone();
                 evaluate_depth2_candidate_trial(
@@ -1094,17 +1233,14 @@ pub fn search_choose_depth2(
                 break;
             }
             for _ in 0..round_trials {
-                let (sampled, new_rng) = if use_leave_weight {
-                    sample_opponent_leave_weighted(
-                        py,
-                        &opponent_pool,
-                        opponent_rack_size,
-                        leave_weighted_rack_sample,
-                        rng.bind(py),
-                    )?
-                } else {
-                    sample_opponent_from_pool(py, &opponent_pool, opponent_rack_size, rng.bind(py))?
-                };
+                let (sampled, new_rng) = sample_opponent_for_trial(
+                    py,
+                    &opponent_pool,
+                    opponent_rack_size,
+                    leave_weighted_rack_sample,
+                    posterior_racks,
+                    rng.bind(py),
+                )?;
                 rng = new_rng;
                 for &cand_index in survivors.clone().iter() {
                     let play = ranked[cand_index].clone();
@@ -1166,22 +1302,14 @@ pub fn search_choose_depth2(
                     cap_hit = true;
                     break 'rounds;
                 }
-                let (sampled, new_rng) = if use_leave_weight {
-                    sample_opponent_leave_weighted(
-                        py,
-                        &opponent_pool,
-                        opponent_rack_size,
-                        leave_weighted_rack_sample,
-                        rng.bind(py),
-                    )?
-                } else {
-                    sample_opponent_from_pool(
-                        py,
-                        &opponent_pool,
-                        opponent_rack_size,
-                        rng.bind(py),
-                    )?
-                };
+                let (sampled, new_rng) = sample_opponent_for_trial(
+                    py,
+                    &opponent_pool,
+                    opponent_rack_size,
+                    leave_weighted_rack_sample,
+                    posterior_racks,
+                    rng.bind(py),
+                )?;
                 rng = new_rng;
                 let rng_before = rng.clone_ref(py);
                 match depth2_trial_value(
@@ -1193,6 +1321,7 @@ pub fn search_choose_depth2(
                     &mut bag_scratch,
                     bag_count,
                     &sampled,
+                    None,
                     inner_select_equity,
                     inner_charge_opp,
                     rollout_depth,
@@ -1221,9 +1350,9 @@ pub fn search_choose_depth2(
         }
         pure_counts = counts;
     } else if pair_trial_samples {
-        for sampled in &trial_samples {
+        for (sampled, draw_order) in &trial_samples {
             for (cand_index, play) in ranked.iter().enumerate() {
-                evaluate_depth2_candidate_trial(
+                evaluate_depth2_candidate_trial_world(
                     py,
                     &mut rng,
                     &mut cap_hit,
@@ -1235,6 +1364,7 @@ pub fn search_choose_depth2(
                     cand_index,
                     play,
                     sampled,
+                    Some(draw_order),
                     &afters,
                     &after_masks,
                     rack_counts,
@@ -1256,22 +1386,14 @@ pub fn search_choose_depth2(
     } else if trial_rebalance_top_k == 0 {
         for _trial in 0..trials {
             for (cand_index, play) in ranked.iter().enumerate() {
-                let (sampled, new_rng) = if use_leave_weight {
-                    sample_opponent_leave_weighted(
-                        py,
-                        &opponent_pool,
-                        opponent_rack_size,
-                        leave_weighted_rack_sample,
-                        rng.bind(py),
-                    )?
-                } else {
-                    sample_opponent_from_pool(
-                        py,
-                        &opponent_pool,
-                        opponent_rack_size,
-                        rng.bind(py),
-                    )?
-                };
+                let (sampled, new_rng) = sample_opponent_for_trial(
+                    py,
+                    &opponent_pool,
+                    opponent_rack_size,
+                    leave_weighted_rack_sample,
+                    posterior_racks,
+                    rng.bind(py),
+                )?;
                 rng = new_rng;
                 evaluate_depth2_candidate_trial(
                     py,
@@ -1306,22 +1428,14 @@ pub fn search_choose_depth2(
     } else {
         for (cand_index, play) in ranked.iter().enumerate() {
             for _ in 0..trial_alloc[cand_index] {
-                let (sampled, new_rng) = if use_leave_weight {
-                    sample_opponent_leave_weighted(
-                        py,
-                        &opponent_pool,
-                        opponent_rack_size,
-                        leave_weighted_rack_sample,
-                        rng.bind(py),
-                    )?
-                } else {
-                    sample_opponent_from_pool(
-                        py,
-                        &opponent_pool,
-                        opponent_rack_size,
-                        rng.bind(py),
-                    )?
-                };
+                let (sampled, new_rng) = sample_opponent_for_trial(
+                    py,
+                    &opponent_pool,
+                    opponent_rack_size,
+                    leave_weighted_rack_sample,
+                    posterior_racks,
+                    rng.bind(py),
+                )?;
                 rng = new_rng;
                 evaluate_depth2_candidate_trial(
                     py,
@@ -1389,4 +1503,33 @@ pub fn search_choose_depth2(
             depth2_equity_gated: false,
         },
     ))
+}
+
+#[cfg(test)]
+mod paired_world_tests {
+    use super::{bag_total, draw_tiles_from_world, BagVec};
+
+    #[test]
+    fn candidates_consume_the_same_world_draw_order_without_replacement() {
+        let order = vec!["A".to_owned(), "?".to_owned(), "E".to_owned()];
+        let mut bag_a: BagVec = vec![
+            ("A".to_owned(), 1),
+            ("?".to_owned(), 1),
+            ("E".to_owned(), 1),
+        ];
+        let mut bag_b = bag_a.clone();
+        let (mut cursor_a, mut cursor_b) = (0, 0);
+
+        let a_first = draw_tiles_from_world(&mut bag_a, &order, &mut cursor_a, 2).unwrap();
+        let b_first = draw_tiles_from_world(&mut bag_b, &order, &mut cursor_b, 2).unwrap();
+        let a_last = draw_tiles_from_world(&mut bag_a, &order, &mut cursor_a, 2).unwrap();
+        let b_last = draw_tiles_from_world(&mut bag_b, &order, &mut cursor_b, 2).unwrap();
+
+        assert_eq!(a_first, b_first);
+        assert_eq!(a_last, b_last);
+        assert_eq!(a_first, vec!["A", "?"]);
+        assert_eq!(a_last, vec!["E"]);
+        assert_eq!(bag_total(&bag_a), 0);
+        assert_eq!(bag_total(&bag_b), 0);
+    }
 }

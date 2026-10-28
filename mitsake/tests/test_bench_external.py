@@ -64,9 +64,13 @@ def test_merge_external_records_search_kwargs():
         search_rollout_depth_ms_cap=1200.0,
         search_trials=4,
         search_candidates=6,
+        search_pair_trial_samples=True,
+        search_exact_endgame_tile_threshold=10,
     )
     assert report["search_rollout_depth"] == 2
     assert report["search_rollout_depth_ms_cap"] == 1200.0
+    assert report["search_pair_trial_samples"] is True
+    assert report["search_exact_endgame_tile_threshold"] == 10
 
 
 def test_ex043_manifest_experiment_id_default():

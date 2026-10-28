@@ -7,7 +7,7 @@ agent_load: default
 # Agent current — routing only
 
 ```text
-LOOP|initiative=NWL23-MACONDO-ELITE|phase=S-BELIEF-SEARCH-CORE|status=ACTIVE|open_tasks=8|blocked=rung13|next=M-216|last_slice=M-215|last_gate=PASS
+LOOP|initiative=NWL23-MACONDO-ELITE|phase=S-BELIEF-SEARCH-CORE|status=ACTIVE|open_tasks=4|blocked=rung13|next=M-226|last_slice=M-225|last_gate=PASS
 ```
 
 | Field | Value |
@@ -18,6 +18,6 @@ LOOP|initiative=NWL23-MACONDO-ELITE|phase=S-BELIEF-SEARCH-CORE|status=ACTIVE|ope
 | Exit synthesis | [`M-215_search_core_reply_cal_synthesis.md`](experiments/M-215_search_core_reply_cal_synthesis.md) |
 | Ladder | Rung 13 **BLOCKED** |
 
-**Checkpoint:** [`session_checkpoints/2026-10-26-session110-s-belief-search-core-ex206-207.md`](session_checkpoints/2026-10-26-session110-s-belief-search-core-ex206-207.md)
+**Checkpoint:** [`session113 EX-220/221`](session_checkpoints/2026-10-27-session113-ex220-ex221-paired-worlds-endgame.md)
 
-**Next:** Rung 13 **BLOCKED**. Latest panels, all vs `macondo-simming`: EX-217 frozen EX-182 20g **−50.4 (−105.5..+4.7)**; EX-218 exchanges **−85.0 significant loss**; EX-219 pure depth-2 10g **−45.9, score_rate 0.10, crushed**. Do not promote any of these. Next work has to change the rollout model, not add another default-off flag on the same depth-2 mean.
+**Next:** EX-220 and EX-221 were crushed; no promotion. M-226 implements the preregistered EX-222 public-play-conditioned rack posterior on fresh seeds `20263901`-`20263920`.

@@ -322,6 +322,12 @@ def native_search_choose_depth2(view: PublicView, agent, stats=None) -> Move | N
         margin_bias = weight * spread
     started = time.perf_counter()
     pv_key = _placement_key_for_native(agent._last_chosen_placement_key)
+    posterior = getattr(agent, "_current_rack_posterior", None)
+    posterior_racks = (
+        [(list(rack), float(weight)) for rack, weight in posterior.particles]
+        if posterior is not None and posterior.updated
+        else None
+    )
     packed, new_rng, cap_hit, trials_full, trials_fallback, equity_gated = (
         scrabble_native.search_choose_depth2(
             pack_board_cells(view.board),
@@ -352,6 +358,7 @@ def native_search_choose_depth2(view: PublicView, agent, stats=None) -> Move | N
             float(agent.depth2_reply_tau),
             bool(agent.depth2_reply_score_uniform),
             bool(agent.depth2_pure_trials),
+            posterior_racks,
         )
     )
     elapsed = time.perf_counter() - started
@@ -377,7 +384,9 @@ def native_search_choose_depth2(view: PublicView, agent, stats=None) -> Move | N
     return scored_tuple_to_move(packed)
 
 
-def native_solve_exact(game, *, root_player: int | None = None):
+def native_solve_exact(
+    game, *, root_player: int | None = None, max_rack_tiles: int = 6
+):
     """Rust exact endgame; mirrors ``endgame.solve_exact`` (R1-22)."""
     import scrabble_native
 
@@ -400,6 +409,7 @@ def native_solve_exact(game, *, root_player: int | None = None):
         rng_state,
         game.end_reason,
         root_player,
+        max_rack_tiles,
     )
     if is_pass or play_raw is None:
         move = pass_move()

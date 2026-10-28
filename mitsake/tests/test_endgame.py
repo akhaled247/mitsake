@@ -84,3 +84,22 @@ def test_exact_solver_when_only_pass_plays():
     )
     result = solve_exact(game)
     assert result.move is not None
+
+
+def test_expanded_threshold_solves_eight_rack_tiles():
+    from scrabble_engine.agents import SearchAgent
+
+    game = _game_with_tiles(
+        Lexicon([]),
+        [],
+        [[Tile("E")] * 4, [Tile("R")] * 4],
+    )
+    assert not bag_empty_exact_eligible(game)
+    assert bag_empty_exact_eligible(game, 10)
+    result = solve_exact(game, tile_threshold=10)
+    assert result.nodes > 0
+
+    agent = SearchAgent(exact_endgame_tile_threshold=10)
+    assert agent.choose(game.public_view()) is not None
+    assert agent.last_stats is not None
+    assert agent.last_stats.exact_seconds > 0

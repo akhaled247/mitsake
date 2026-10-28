@@ -7,7 +7,7 @@
 **Skill:** `.cursor/skills/scrabble-gated-dev/SKILL.md`
 
 ```text
-LOOP|initiative=NWL23-MACONDO-ELITE|phase=S-BELIEF-SEARCH-CORE|status=ACTIVE|open_tasks=8|blocked=rung13|next=M-216|last_slice=M-215|last_gate=PASS
+LOOP|initiative=NWL23-MACONDO-ELITE|phase=S-BELIEF-SEARCH-CORE|status=ACTIVE|open_tasks=4|blocked=rung13|next=M-226|last_slice=M-225|last_gate=PASS
 ```
 
 **Context:** Rung 13 **BLOCKED**; lead court **EX-182**. Last phase **HALT** Track C ([`M-215`](../ai-vault-scrabble/AI_Vault/experiments/M-215_search_core_reply_cal_synthesis.md)).
@@ -76,16 +76,58 @@ All tasks **M-205–M-215** checked; M-209 **HALT** (Track C). Full task bodies:
 **Acceptance criteria:**
 - [x] SC-RUN 5g JSONs (EX-206, EX-207, EX-209) + confirm 10g JSONs (EX-207, EX-209)
 - [x] Results mds with mean spread (95% CI) + gate classification (EX-206 crushed; EX-207 ambiguous; EX-209 SC-RUN +78.8 / confirm −15.7 ambiguous)
-- [ ] Timeline-script knob passthrough + knob-court timelines (owed)
+- [x] Timeline-script knob passthrough delivered; EX-220 matching timeline recorded. EX-221 matching individual seed traces recorded; five-game replay stopped at ~3.8 GB exact-search memory and limitation documented.
 **Dependencies:** M-221.
 
 ### Task M-223: Disposition + routing
 
 **Description:** Adopt, revise, or reject from evidence; update ladder/task/checkpoint state and open the next mechanism or rung.
 **Acceptance criteria:**
-- [ ] Gate classified per S4 thresholds; rung state updated
-- [ ] Checkpoint + DONE/HALT routing per protocol
+- [x] EX-220 classified **crushed** (−56.0, 95% CI −120.0..+8.0; score rate .20); no confirm or promotion
+- [x] EX-221 classified **crushed** (−101.4, 95% CI −161.9..−40.9; score rate 0.00); no confirm or promotion; rung 13 remains blocked
+- [x] Checkpoint + DONE routing recorded; EX-222 opens a public-play-conditioned rack posterior experiment
 **Dependencies:** M-222.
+
+### Task M-225: EX-222 package and preregistration
+
+**Description:** Use Macondo's public inference findings to define a new stateful public-play-conditioned rack posterior, register fresh seeds, and freeze one policy package.
+**Acceptance criteria:**
+- [x] M-218 addendum records Macondo PR #480/#531 mechanisms and GPL provenance; no source code copied
+- [x] EX-222 preregistration written and seeds `20263901`–`20263920` registered before implementation/panel
+**Dependencies:** M-223.
+
+### Task M-226: Public-play rack posterior implementation
+
+**Description:** Implement the preregistered particle posterior and residual refill-count sampling, then pass weighted rack particles into Rust depth-2 search. The model must use only public information and fall back to uniform sampling on unsupported transitions.
+**Acceptance criteria:**
+- [ ] Python/Rust parity and legality tests for posterior samples and refill transitions
+- [ ] Telemetry reports posterior updates, particle count, ESS, fallbacks, and sampling time
+**Dependencies:** M-225.
+
+### Task M-227: EX-222 quality gates
+
+**Description:** Rebuild Rust bindings; pass focused and full pytest before panel execution; run a solved-rung guardrail after substantive engine changes.
+**Acceptance criteria:**
+- [ ] `maturin develop --release` succeeds
+- [ ] Full pytest green with no weakened floors
+- [ ] `macondo-hasty-cgp` guardrail recorded
+**Dependencies:** M-226.
+
+### Task M-228: EX-222 panel + timelines
+
+**Description:** Run the registered SC-RUN against `macondo-simming`; if not crushed, run the registered 20-game confirm. Replay matching seed timelines and publish full diagnostics.
+**Acceptance criteria:**
+- [ ] JSON and results md with mean spread, 95% CI, score rate, cap-hit, posterior diagnostics, and loss patterns
+- [ ] Gate classified per S4; no promotion unless significant-win confirm
+**Dependencies:** M-227.
+
+### Task M-229: EX-222 disposition + routing
+
+**Description:** Adopt or reject the belief package and open the next mechanism or advance the rung only if the confirm clears.
+**Acceptance criteria:**
+- [ ] Update ladder state, plan snapshot, checkpoint, and routing index
+- [ ] Keep rung 13 blocked on crushed, loss, or ambiguous evidence
+**Dependencies:** M-228.
 
 **Task bodies archived:** M-118–M-204 → [`archive/todo-nwl23-m118-m204-completed.md`](archive/todo-nwl23-m118-m204-completed.md).
 

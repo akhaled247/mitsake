@@ -20,11 +20,11 @@ pub struct EndgameSolveResult {
     pub nodes: u64,
 }
 
-pub fn bag_empty_exact_eligible(snap: &GameSnapshot) -> bool {
+pub fn bag_empty_exact_eligible(snap: &GameSnapshot, max_rack_tiles: usize) -> bool {
     if snap.over || !snap.bag.is_empty() {
         return false;
     }
-    snap.racks[0].len() + snap.racks[1].len() <= EXACT_ENDGAME_TILE_THRESHOLD
+    snap.racks[0].len() + snap.racks[1].len() <= max_rack_tiles
 }
 
 fn clone_for_search(snap: &GameSnapshot) -> GameSnapshot {
@@ -179,8 +179,9 @@ pub fn solve_exact(
     root_player: usize,
     lex_generation: u64,
     trie: &Trie,
+    max_rack_tiles: usize,
 ) -> Result<EndgameSolveResult, String> {
-    if !bag_empty_exact_eligible(snap) {
+    if !bag_empty_exact_eligible(snap, max_rack_tiles) {
         return Err(
             "exact solver requires an unfinished position with an empty bag".to_string(),
         );

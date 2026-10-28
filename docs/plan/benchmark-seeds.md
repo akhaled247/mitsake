@@ -301,6 +301,12 @@ Add new blocks below as panels are registered (e.g. `20261641` for the next 40-g
 | EX-216 | EX-182 + **uniform top-4 score reply** (`reply_topk=4`, `reply_score_uniform`) vs `macondo-simming` | `20263841` | SC-RUN **5g** `20263841`–`20263845`; confirm 10 (`20263841`–`20263850`) if SC-RUN mean **> −40** |
 | EX-218 | EX-182 + **`search_consider_exchanges`** vs `macondo-simming` | `20263851` | SC-RUN **5g** `20263851`–`20263855`; confirm 10 (`20263851`–`20263860`) if SC-RUN mean **> −40** |
 | EX-219 | EX-182 + **pure depth-2 trials** (no depth-1 values mixed in after the cap) vs `macondo-simming` | `20263861` | SC-RUN **5g** `20263861`–`20263865`; confirm 10 (`20263861`–`20263870`) if SC-RUN mean **> −40** |
+| EX-220 | EX-182 + **paired complete rollout worlds** (same opponent rack and residual draw order per candidate) vs `macondo-simming` | `20263871` | SC-RUN **5g** `20263871`–`20263875`; confirm 10 (`20263871`–`20263880`) for classification; same-seed 10g timelines |
+| EX-221 | EX-182 + **expanded exact empty-bag endgame** (solve when total known rack tiles ≤10; baseline threshold 6) vs `macondo-simming` | `20263881` | SC-RUN **5g** `20263881`–`20263885`; preregistered **20g confirm** `20263881`–`20263900` if SC-RUN is not crushed; 20g same-seed timelines |
+| EX-222 | EX-182 + **public-play-conditioned opponent rack posterior** (likelihood-weighted rack particles propagated through observed refills) vs `macondo-simming` | `20263901` | SC-RUN **5g** `20263901`–`20263905`; preregistered **20g confirm** `20263901`–`20263920` if SC-RUN is not crushed; same-seed timelines; prereg `EX-222_observed_play_rack_posterior_preregistration.md` |
+| EX-220 guardrail | EX-220 paired complete-world court vs `macondo-hasty-cgp` | `20263921` | **5g** `20263921`–`20263925`; post-change regression guardrail |
+| EX-221 guardrail | EX-221 threshold-10 exact-endgame court vs `macondo-hasty-cgp` | `20263926` | **Attempted, incomplete** `20263926`–`20263930`; stopped in first exact solve near 3.7 GB; no panel artifact/classification; block consumed and never reuse |
+| EX-222 guardrail | EX-222 public-play-conditioned opponent rack posterior vs `macondo-hasty-cgp` | `20263931` | **5g** `20263931`–`20263935`; post-change regression guardrail |
 | Rule | New block per probe / improvement re-test; do not reuse `20261901`–`20261940` for adoption claims |
 | Opponent | `--macondo-opponent` from `LADDER_ORDER` in `benchmark-opponents.md` |
 | Spec | `docs/spec/strength-phase-s4-macondo-ladder.md` |

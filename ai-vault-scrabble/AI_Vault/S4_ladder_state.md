@@ -1,6 +1,6 @@
 # S4 Macondo ladder state
 
-Updated: 2026-10-21 session 77 (rung 13 **BLOCKED**; rust union **EX-178** confirm **+21.9** ambiguous — not ladder clear)
+Updated: 2026-10-27 session 113 (rung 13 remains **BLOCKED**; EX-220/221 screens crushed, no promotion)
 
 ## NWL23 re-climb (`NWL23-MACONDO-ELITE`)
 
@@ -8,12 +8,12 @@ Updated: 2026-10-21 session 77 (rung 13 **BLOCKED**; rust union **EX-178** confi
 | --- | --- |
 | Lexicon | NWL23 default |
 | `ladder_search_depth` | **1** (EX-091 ambiguous) |
-| **Formal ladder head** | Rung 13 **BLOCKED**; best confirm-tree panel **EX-173** **−14.1** (CI **−92.2** to **+64.0**); best long-8 estimate **EX-166** **−11.9** (CI crosses 0) |
+| **Formal ladder head** | Rung 13 **BLOCKED**; best 10g confirms EX-178 **+21.9** / EX-182 **+15.3** remain ambiguous. EX-220/221 5g screens crushed; neither promotes. |
 | **Ladder court kwargs** | `equity_lead_floor=1e9` (`NWL23_EQUITY_STATIC_LEAD_FLOOR`); NWL23 klv2 equity without TW exposure |
 | Lua HASTY (non-formal) | EX-092/097/098 — historical; do not use for NWL23 formal clear |
 | Probes through level5 | EX-093–096 (several **significant_win**); do **not** substitute for clearing rung 1 |
 | Level5-prob | EX-096 **ambiguous** (+2.2); formal re-probe deferred until rung 1 cleared |
-| Next | Resume only via new `EX-###` after **D-NWL23-LADDER-HALT**; harness: `--search-reply-eval` / `--search-rollout-utility` |
+| Next | EX-222 public-play-conditioned rack posterior; preregistered seeds `20263901`-`20263920` |
 
 | Rung | Opponent | NWL23 status | Evidence |
 | --- | --- | --- | --- |
@@ -24,7 +24,7 @@ Updated: 2026-10-21 session 77 (rung 13 **BLOCKED**; rust union **EX-178** confi
 | 4–7 | level1–4 common | **CLEARED** | EX-128–131 |
 | 8–11 | level1–4 prob | **CLEARED** | EX-132–134, EX-137 |
 | 12 | `macondo-level5-prob` | **CLEARED** | EX-151 **+58.7** (CI **+23.0** to **+94.4**); EX-152 confirm **+82.8** (CI **+6.4** to **+159.2**). Panel court: depth-2 @ 1200 ms, k=8, no equity floor |
-| 13 | `macondo-simming` | **BLOCKED** | Best 10g confirms: **EX-178 +21.9**, **EX-182 +15.3** (k=12), **EX-180 +6.7** — all **ambiguous**; no **`significant_win`** |
+| 13 | `macondo-simming` | **BLOCKED** | Best 10g confirms remain EX-178 +21.9 / EX-182 +15.3 (ambiguous); EX-220 5g −56.0 crushed; EX-221 5g −101.4 crushed. No `significant_win`. |
 | 14+ | simming variants / elite | **deferred** | Until rung 13 clear or disposition skip |
 
 ```text
@@ -35,7 +35,7 @@ LOOP|initiative=NWL23-LADDER|cleared_through=level5-prob|formal_head=rung13|cour
 
 ## ENABLE legacy (`S4-CLIMB-IMPROVE`)
 
-Updated: 2026-10-18 (`S4-CLIMB-IMPROVE` session)
+Updated: 2026-10-27 session 113 (rung 13 remains **BLOCKED**; EX-220/221 screens crushed, no promotion)
 
 ## Summary
 

@@ -51,11 +51,13 @@ SCHEMA_VERSION = 1
 COURT = {
     "search_rollout_depth": 2,
     "search_rollout_depth_ms_cap": 1200.0,
+    "search_exact_endgame_tile_threshold": 6,
     "search_candidates": 12,
     "search_trials": 8,
     "search_candidate_pool": "equity_score_union",
     "search_reply_eval": "max_score",
     "search_rollout_utility": "legacy",
+    "search_opponent_rack_model": "uniform",
 }
 
 
@@ -71,6 +73,8 @@ def _court_agent(game_seed: int, overrides: dict[str, Any]) -> "SearchAgent":
         trials=int(overrides.get("trials", 8)),
         rollout_depth=int(overrides.get("rollout_depth", 2)),
         rollout_depth_ms_cap=float(overrides.get("ms_cap", 1200.0)),
+        exact_endgame_tile_threshold=int(overrides.get("exact_endgame_tile_threshold", 6)),
+        opponent_rack_model=str(overrides.get("opponent_rack_model", "uniform")),
         candidate_pool="equity_score_union",
         reply_eval="max_score",
         rollout_utility="legacy",
@@ -80,6 +84,7 @@ def _court_agent(game_seed: int, overrides: dict[str, Any]) -> "SearchAgent":
         depth2_stop99=bool(overrides.get("stop99", False)),
         depth2_reply_topk=int(overrides.get("reply_topk", 0)),
         depth2_reply_tau=float(overrides.get("reply_tau", 10.0)),
+        pair_trial_samples=bool(overrides.get("pair_trial_samples", False)),
     )
 
 
@@ -117,6 +122,14 @@ def _stats_record(agent) -> dict[str, Any]:
         "depth2_trials_fallback_depth1": int(stats.depth2_trials_fallback_depth1),
         "rollout_elapsed_ms": float(stats.rollout_elapsed_ms),
         "depth2_equity_gated": bool(getattr(stats, "depth2_equity_gated", False)),
+        "exact_endgame_solves": int(stats.exact_solves),
+        "exact_endgame_nodes": int(stats.exact_nodes),
+        "exact_endgame_seconds": float(stats.exact_seconds),
+        "posterior_updates": int(stats.posterior_updates),
+        "posterior_particles": int(stats.posterior_particles),
+        "posterior_effective_sample_size": float(stats.posterior_effective_sample_size),
+        "posterior_sampling_seconds": float(stats.posterior_sampling_seconds),
+        "posterior_fallbacks": int(stats.posterior_fallbacks),
     }
     weight = getattr(agent, "match_margin_weight", None)
     if weight is not None and weight != 0.0:
@@ -125,6 +138,22 @@ def _stats_record(agent) -> dict[str, Any]:
     if top_k > 0:
         out["depth2_trial_rebalance_top_k"] = top_k
     return out
+
+
+def _court_record(overrides: dict[str, Any] | None) -> dict[str, Any]:
+    record = dict(COURT)
+    if overrides:
+        record["search_exact_endgame_tile_threshold"] = int(
+            overrides.get(
+                "exact_endgame_tile_threshold",
+                record["search_exact_endgame_tile_threshold"],
+            )
+        )
+        record["overrides"] = overrides
+        record["search_opponent_rack_model"] = str(
+            overrides.get("opponent_rack_model", record["search_opponent_rack_model"])
+        )
+    return record
 
 
 def resolve_panel_game(
@@ -359,7 +388,7 @@ def run_timeline_replay(
                 "game_index": g_index,
                 "search_seat": 0 if g_index % 2 == 0 else 1,
                 "opponent_id": opponent_id,
-                "court": {**COURT, **({"overrides": court_overrides} if court_overrides else {})},
+                "court": _court_record(court_overrides),
             }
             rows = replay_game_timeline(
                 lex,
@@ -423,9 +452,16 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--trials", type=int, default=None)
     parser.add_argument("--candidates", type=int, default=None)
     parser.add_argument("--ms-cap", type=float, default=None)
+    parser.add_argument("--exact-endgame-tile-threshold", type=int, default=None)
+    parser.add_argument(
+        "--opponent-rack-model",
+        choices=("uniform", "observed_play_posterior"),
+        default=None,
+    )
     parser.add_argument("--reply-topk", type=int, default=None, help="EX-215 stochastic reply K")
     parser.add_argument("--reply-tau", type=float, default=None)
     parser.add_argument("--stop99", action="store_true", help="EX-214")
+    parser.add_argument("--pair-trial-samples", action="store_true", help="EX-220 paired complete worlds")
     args = parser.parse_args(argv)
     overrides: dict[str, Any] = {}
     if args.inner_eval:
@@ -442,12 +478,18 @@ def main(argv: list[str] | None = None) -> int:
         overrides["candidates"] = args.candidates
     if args.ms_cap is not None:
         overrides["ms_cap"] = args.ms_cap
+    if args.exact_endgame_tile_threshold is not None:
+        overrides["exact_endgame_tile_threshold"] = args.exact_endgame_tile_threshold
+    if args.opponent_rack_model is not None:
+        overrides["opponent_rack_model"] = args.opponent_rack_model
     if args.reply_topk is not None:
         overrides["reply_topk"] = args.reply_topk
     if args.reply_tau is not None:
         overrides["reply_tau"] = args.reply_tau
     if args.stop99:
         overrides["stop99"] = True
+    if args.pair_trial_samples:
+        overrides["pair_trial_samples"] = True
     out = args.jsonl_out or (
         AI_VAULT_ROOT / "experiments" / "traces" / f"{args.timeline_id}.jsonl"
     )

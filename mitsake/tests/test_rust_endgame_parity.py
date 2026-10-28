@@ -11,6 +11,7 @@ from tests.test_endgame_oracle import (
     HOOK_WORDS,
     WIDE_WORDS,
     finished_game,
+    finished_game,
     oracle_choice,
 )
 from scrabble_engine.tiles import Tile
@@ -80,5 +81,20 @@ def test_root_player_override_matches_python():
     )
     py = solve_exact(game, root_player=1)
     rust = native_solve_exact(game, root_player=1)
+    assert py.score_diff == rust.score_diff
+    assert _label(py.move) == _label(rust.move)
+
+
+def test_expanded_rack_threshold_matches_python():
+    from scrabble_engine.endgame import bag_empty_exact_eligible
+
+    game = finished_game(
+        Lexicon([]), [], [[Tile("E")] * 4, [Tile("R")] * 4], (12, 9), 0
+    )
+
+    assert not bag_empty_exact_eligible(game)
+    assert bag_empty_exact_eligible(game, 10)
+    py = solve_exact(game, tile_threshold=10)
+    rust = native_solve_exact(game, max_rack_tiles=10)
     assert py.score_diff == rust.score_diff
     assert _label(py.move) == _label(rust.move)

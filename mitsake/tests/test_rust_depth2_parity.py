@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import pytest
 
-from scrabble_engine.agents import SearchAgent
+from scrabble_engine.agents import SearchAgent, generate_plays
 from scrabble_engine.board import Board
 from scrabble_engine.game import ENDGAME_DOUBLE, PublicView
 from scrabble_engine.lexicon import Lexicon
@@ -55,8 +55,8 @@ def test_depth2_search_matches_python_opening(monkeypatch):
     assert py_move.placement_key() == rust_move.placement_key()
 
 
-def test_depth2_pair_trial_samples_matches_python(monkeypatch):
-    """M-92: paired racks across candidates in rust depth-2."""
+def test_depth2_pair_trial_samples_rust_is_deterministic_and_legal(monkeypatch):
+    """Paired complete worlds intentionally change the Rust pair-sampling policy."""
     rack = [Tile("A"), Tile("T"), Tile("E"), Tile("S"), Tile("R"), Tile("I"), Tile("N")]
     view = _view(Board(), rack)
     kwargs = dict(
@@ -72,10 +72,11 @@ def test_depth2_pair_trial_samples_matches_python(monkeypatch):
         pair_trial_samples=True,
         candidate_pool="equity_score_union",
     )
-    monkeypatch.setenv("SCRABBLE_ENGINE", "python")
-    py_move = SearchAgent(**kwargs).choose(view)
     monkeypatch.setenv("SCRABBLE_ENGINE", "rust")
     rust_agent = SearchAgent(**kwargs)
     assert rust_agent._rust_rollout_eligible()
     rust_move = rust_agent.choose(view)
-    assert py_move.placement_key() == rust_move.placement_key()
+    repeated_move = SearchAgent(**kwargs).choose(view)
+    legal_keys = {move.placement_key() for move in generate_plays(view.board, view.rack, view.lexicon)}
+    assert rust_move.placement_key() in legal_keys
+    assert rust_move.placement_key() == repeated_move.placement_key()

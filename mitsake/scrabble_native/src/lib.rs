@@ -539,6 +539,7 @@ fn heuristic_choose(
     rng_state,
     end_reason = None,
     root_player = None,
+    max_rack_tiles = 6,
 ))]
 fn solve_exact_endgame(
     py: Python<'_>,
@@ -554,6 +555,7 @@ fn solve_exact_endgame(
     rng_state: Bound<'_, PyAny>,
     end_reason: Option<String>,
     root_player: Option<usize>,
+    max_rack_tiles: usize,
 ) -> PyResult<(i32, u64, Option<(i32, String, usize, usize, String, Vec<(usize, usize, u8, bool)>, Vec<String>)>, bool)> {
     let trie_guard = TRIE
         .lock()
@@ -577,7 +579,7 @@ fn solve_exact_endgame(
     )
     .map_err(|e| e.into_pyerr())?;
     let root = root_player.unwrap_or(turn);
-    let result = endgame::solve_exact(&snap, root, trie_generation(), trie)
+    let result = endgame::solve_exact(&snap, root, trie_generation(), trie, max_rack_tiles)
         .map_err(PyValueError::new_err)?;
     let play_tuple = result.best_play.as_ref().map(scored_to_tuple);
     Ok((result.score_diff, result.nodes, play_tuple, result.is_pass))
@@ -630,7 +632,7 @@ fn search_choose(
 }
 
 #[pyfunction]
-#[pyo3(signature = (board, rack_counts, cross_masks, unseen, opponent_rack_size, bag_count, candidates, trials, cap_ms, reject_score_sacrifice, rng_state, candidate_pool="equity", pair_trial_samples=false, depth2_equity_gap_max=None, match_margin_bias=0.0, trial_rebalance_top_k=0, leave_weighted_rack_sample=0.0, pv_placement_key=None, pv_candidate_first=false, depth2_inner_eval="score", sequential_halving=false, peg1_worlds=false, rollout_depth=2, stop99=false, reply_topk=0, reply_tau=10.0, reply_score_uniform=false, pure_depth2=false))]
+#[pyo3(signature = (board, rack_counts, cross_masks, unseen, opponent_rack_size, bag_count, candidates, trials, cap_ms, reject_score_sacrifice, rng_state, candidate_pool="equity", pair_trial_samples=false, depth2_equity_gap_max=None, match_margin_bias=0.0, trial_rebalance_top_k=0, leave_weighted_rack_sample=0.0, pv_placement_key=None, pv_candidate_first=false, depth2_inner_eval="score", sequential_halving=false, peg1_worlds=false, rollout_depth=2, stop99=false, reply_topk=0, reply_tau=10.0, reply_score_uniform=false, pure_depth2=false, posterior_racks=None))]
 fn search_choose_depth2(
     py: Python<'_>,
     board: &[u8],
@@ -661,6 +663,7 @@ fn search_choose_depth2(
     reply_tau: f64,
     reply_score_uniform: bool,
     pure_depth2: bool,
+    posterior_racks: Option<Vec<(Vec<String>, f64)>>,
 ) -> PyResult<(
     Option<(i32, String, usize, usize, String, Vec<(usize, usize, u8, bool)>, Vec<String>)>,
     Py<PyAny>,
@@ -678,6 +681,19 @@ fn search_choose_depth2(
     let trie = trie_guard
         .as_ref()
         .ok_or_else(|| PyValueError::new_err("call init_trie first"))?;
+    if let Some(particles) = posterior_racks.as_ref() {
+        if pair_trial_samples || particles.is_empty() {
+            return Err(PyValueError::new_err(
+                "posterior_racks requires non-empty particles and pair_trial_samples=false",
+            ));
+        }
+        if particles.iter().any(|(rack, weight)| {
+            rack.len() != opponent_rack_size || !weight.is_finite() || *weight < 0.0
+        }) || particles.iter().map(|(_, weight)| *weight).sum::<f64>() <= 0.0
+        {
+            return Err(PyValueError::new_err("invalid posterior_racks"));
+        }
+    }
     let (play, new_rng, diag) = search::search_choose_depth2(
         py,
         &board_arr,
@@ -707,6 +723,7 @@ fn search_choose_depth2(
         reply_tau,
         reply_score_uniform,
         pure_depth2,
+        posterior_racks.as_deref(),
         rng_state.into(),
         trie,
     )?;

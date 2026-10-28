@@ -32,6 +32,14 @@ _SEARCH_DIAG_KEYS = (
     "root_playout_trials",
     "search_rollout_elapsed_ms",
     "mean_search_ms_per_decision",
+    "exact_endgame_solves",
+    "exact_endgame_nodes",
+    "exact_endgame_seconds",
+    "posterior_updates",
+    "posterior_particles",
+    "posterior_effective_sample_size_sum",
+    "posterior_sampling_seconds",
+    "posterior_fallbacks",
 )
 
 CHAMPION_CANDIDATES = 6
@@ -116,6 +124,8 @@ def merge_external_scores(
     search_candidates: int = CHAMPION_CANDIDATES,
     search_rollout_depth: int = 1,
     search_rollout_depth_ms_cap: float = 2500.0,
+    search_exact_endgame_tile_threshold: int = 6,
+    search_opponent_rack_model: str = "uniform",
     search_reply_eval: str = "max_score",
     search_rollout_utility: str = "legacy",
     search_candidate_pool: str = "equity",
@@ -132,6 +142,7 @@ def merge_external_scores(
     search_depth2_reply_topk: int = 0,
     search_depth2_reply_tau: float = 10.0,
     search_depth2_reply_score_uniform: bool = False,
+    search_pair_trial_samples: bool = False,
     search_consider_exchanges: bool = False,
     search_depth2_pure_trials: bool = False,
 ) -> dict[str, Any]:
@@ -201,6 +212,8 @@ def merge_external_scores(
             "search_rollout_utility": search_rollout_utility,
             "search_rollout_depth": search_rollout_depth,
             "search_rollout_depth_ms_cap": search_rollout_depth_ms_cap,
+            "search_exact_endgame_tile_threshold": search_exact_endgame_tile_threshold,
+            "search_opponent_rack_model": search_opponent_rack_model,
             "search_reject_score_sacrifice_override": True,
             "search_candidate_pool": search_candidate_pool,
             "search_equity_lead_floor": search_equity_lead_floor,
@@ -216,6 +229,7 @@ def merge_external_scores(
             "search_depth2_reply_topk": search_depth2_reply_topk,
             "search_depth2_reply_tau": search_depth2_reply_tau,
             "search_depth2_reply_score_uniform": search_depth2_reply_score_uniform,
+            "search_pair_trial_samples": search_pair_trial_samples,
             "search_consider_exchanges": search_consider_exchanges,
             "search_depth2_pure_trials": search_depth2_pure_trials,
         }

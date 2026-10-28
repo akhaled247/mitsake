@@ -33,7 +33,13 @@ from .search_sampling import (
     stable_candidate_id,
 )
 from .search_stats import SearchStats
-from .endgame import game_from_public_view, public_view_exact_eligible, solve_exact
+from .opponent_belief import RackPosterior, update_rack_posterior
+from .endgame import (
+    EXACT_ENDGAME_TILE_THRESHOLD,
+    game_from_public_view,
+    public_view_exact_eligible,
+    solve_exact,
+)
 
 # NWL23 formal ladder vs static Macondo bots (EX-122): keep equity rank-1 among root candidates.
 NWL23_EQUITY_STATIC_LEAD_FLOOR = 1e9
@@ -189,6 +195,8 @@ class SearchAgent:
         trials: int = 4,
         *,
         exact_endgame: bool = True,
+        exact_endgame_tile_threshold: int = EXACT_ENDGAME_TILE_THRESHOLD,
+        opponent_rack_model: str = "uniform",
         reply_eval: str = "max_score",
         rollout_utility: str = "legacy",
         pair_trial_samples: bool = False,
@@ -218,12 +226,18 @@ class SearchAgent:
     ) -> None:
         if reply_eval not in ("max_score", "max_equity", "level5_mix"):
             raise ValueError(reply_eval)
+        if not 0 <= exact_endgame_tile_threshold <= 14:
+            raise ValueError(exact_endgame_tile_threshold)
         if candidate_pool not in ("equity", "equity_score_union"):
             raise ValueError(candidate_pool)
         if rollout_utility not in ("legacy", "equity_minus_reply_score", "root_playout_spread"):
             raise ValueError(rollout_utility)
         if rollout_depth not in (1, 2, 4):
             raise ValueError(rollout_depth)
+        if opponent_rack_model not in ("uniform", "observed_play_posterior"):
+            raise ValueError(opponent_rack_model)
+        if opponent_rack_model != "uniform" and rollout_depth != 2:
+            raise ValueError("observed_play_posterior requires rollout_depth=2")
         if rollout_depth == 2 and (
             reply_eval not in ("max_score", "level5_mix") or rollout_utility != "legacy"
         ):
@@ -284,6 +298,8 @@ class SearchAgent:
             raise ValueError("depth2_reply_topk requires rollout_depth=2")
         if depth2_reply_tau <= 0:
             raise ValueError("depth2_reply_tau must be positive")
+        if depth2_reply_score_uniform and depth2_reply_topk <= 0:
+            raise ValueError("depth2_reply_score_uniform requires depth2_reply_topk > 0")
         if depth2_pure_trials and rollout_depth != 2:
             raise ValueError("depth2_pure_trials requires rollout_depth=2")
         if depth2_pure_trials and (
@@ -295,6 +311,8 @@ class SearchAgent:
         self.candidates = candidates
         self.trials = trials
         self.exact_endgame = exact_endgame
+        self.exact_endgame_tile_threshold = int(exact_endgame_tile_threshold)
+        self.opponent_rack_model = opponent_rack_model
         self.reply_eval = reply_eval
         self.rollout_utility = rollout_utility
         self.pair_trial_samples = pair_trial_samples
@@ -330,6 +348,17 @@ class SearchAgent:
         self.cumulative_depth2_trials_fallback_depth1 = 0
         self.cumulative_depth2_cap_hits = 0
         self.cumulative_rollout_elapsed_ms = 0.0
+        self.cumulative_exact_endgame_solves = 0
+        self.cumulative_exact_endgame_nodes = 0
+        self.cumulative_exact_endgame_seconds = 0.0
+        self.cumulative_posterior_updates = 0
+        self.cumulative_posterior_fallbacks = 0
+        self.cumulative_posterior_particles = 0
+        self.cumulative_posterior_ess_sum = 0.0
+        self.cumulative_posterior_sampling_seconds = 0.0
+        self._belief_previous_view: PublicView | None = None
+        self._belief_previous_move: Move | None = None
+        self._current_rack_posterior: RackPosterior | None = None
         self.last_stats: SearchStats | None = None
 
     def _accumulate_decision_stats(self, stats: SearchStats) -> None:
@@ -339,6 +368,12 @@ class SearchAgent:
         if stats.depth2_cap_hit:
             self.cumulative_depth2_cap_hits += 1
         self.cumulative_rollout_elapsed_ms += stats.rollout_elapsed_ms
+        self.cumulative_exact_endgame_solves += stats.exact_solves
+        self.cumulative_exact_endgame_nodes += stats.exact_nodes
+        self.cumulative_exact_endgame_seconds += stats.exact_seconds
+        self.cumulative_posterior_particles += stats.posterior_particles
+        self.cumulative_posterior_ess_sum += stats.posterior_effective_sample_size
+        self.cumulative_posterior_sampling_seconds += stats.posterior_sampling_seconds
 
     def _rust_rollout_eligible(self) -> bool:
         pair_ok = not self.pair_trial_samples or self.rollout_depth in (2, 4)
@@ -356,22 +391,67 @@ class SearchAgent:
         )
 
     def choose(self, view: PublicView) -> Move:
+        if self.opponent_rack_model == "observed_play_posterior":
+            posterior_rng = random.Random(
+                mix_seed(self._search_seed, self.decision_index, 0x0222)
+            )
+            self._current_rack_posterior = update_rack_posterior(
+                self._belief_previous_view,
+                self._belief_previous_move,
+                view,
+                rng=posterior_rng,
+                particle_budget=256,
+                temperature=6.0,
+            )
+        else:
+            self._current_rack_posterior = None
+        move = self._choose_impl(view)
+        if self.opponent_rack_model == "observed_play_posterior":
+            self._belief_previous_view = view
+            self._belief_previous_move = move
+        return move
+
+    def _choose_impl(self, view: PublicView) -> Move:
         started = time.perf_counter()
         self.last_rollout_lead = None
         self.last_decision_trace = None
         move_gen_context.clear_board_gen_context_cache()
         stats = SearchStats(candidates=self.candidates, trials=self.trials)
-        if self.exact_endgame and public_view_exact_eligible(view):
+        posterior = self._current_rack_posterior
+        if posterior is not None:
+            started -= posterior.sampling_seconds
+            stats.posterior_updates = int(posterior.updated)
+            stats.posterior_particles = posterior.particle_count
+            stats.posterior_effective_sample_size = posterior.effective_sample_size
+            stats.posterior_sampling_seconds = posterior.sampling_seconds
+            stats.posterior_fallbacks = int(not posterior.updated)
+            self.cumulative_posterior_updates += int(posterior.updated)
+            self.cumulative_posterior_fallbacks += int(not posterior.updated)
+        if self.opponent_rack_model != "uniform" and not self._rust_rollout_eligible():
+            raise ValueError("observed_play_posterior requires the Rust depth-2 court")
+        if self.exact_endgame and public_view_exact_eligible(
+            view, self.exact_endgame_tile_threshold
+        ):
             exact_started = time.perf_counter()
             try:
                 game = game_from_public_view(view)
                 if rust_engine_enabled():
                     from .native_bridge import native_solve_exact
 
-                    result = native_solve_exact(game, root_player=view.player)
+                    result = native_solve_exact(
+                        game,
+                        root_player=view.player,
+                        max_rack_tiles=self.exact_endgame_tile_threshold,
+                    )
                 else:
-                    result = solve_exact(game, root_player=view.player)
+                    result = solve_exact(
+                        game,
+                        root_player=view.player,
+                        tile_threshold=self.exact_endgame_tile_threshold,
+                    )
                 stats.exact_seconds = time.perf_counter() - exact_started
+                stats.exact_solves = 1
+                stats.exact_nodes = result.nodes
                 root_started = time.perf_counter()
                 root_plays = generate_plays(view.board, view.rack, view.lexicon)
                 stats.root_generations += 1

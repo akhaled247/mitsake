@@ -28,17 +28,21 @@ class EndgameResult:
 EXACT_ENDGAME_TILE_THRESHOLD = 6
 
 
-def bag_empty_exact_eligible(game: Game) -> bool:
+def bag_empty_exact_eligible(
+    game: Game, tile_threshold: int = EXACT_ENDGAME_TILE_THRESHOLD
+) -> bool:
     if game.over or len(game.bag) != 0:
         return False
     rack_tiles = len(game.racks[0]) + len(game.racks[1])
-    return rack_tiles <= EXACT_ENDGAME_TILE_THRESHOLD
+    return rack_tiles <= tile_threshold
 
 
-def public_view_exact_eligible(view: PublicView) -> bool:
+def public_view_exact_eligible(
+    view: PublicView, tile_threshold: int = EXACT_ENDGAME_TILE_THRESHOLD
+) -> bool:
     if view.bag_count != 0:
         return False
-    return len(view.rack) + view.opponent_rack_size <= EXACT_ENDGAME_TILE_THRESHOLD
+    return len(view.rack) + view.opponent_rack_size <= tile_threshold
 
 
 def tiles_from_unseen(unseen: Counter) -> list[Tile]:
@@ -134,9 +138,10 @@ def solve_exact(
     *,
     root_player: int | None = None,
     memo: dict | None = None,
+    tile_threshold: int = EXACT_ENDGAME_TILE_THRESHOLD,
 ) -> EndgameResult:
     """Return optimal score difference (root_player minus opponent) and best move."""
-    if not bag_empty_exact_eligible(game):
+    if not bag_empty_exact_eligible(game, tile_threshold):
         raise ValueError("exact solver requires an unfinished position with an empty bag")
     if root_player is None:
         root_player = game.turn
