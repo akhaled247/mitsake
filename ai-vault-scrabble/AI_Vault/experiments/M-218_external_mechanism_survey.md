@@ -1,0 +1,50 @@
+---
+title: M-218 external mechanism survey
+agent_load: optional
+---
+
+# M-218 — External engine mechanism survey (S-BELIEF-SEARCH-CORE)
+
+Date: 2026-10-26. Rev 5d166e3. Purpose: pick the first search-core package vs `macondo-simming` (rung 13).
+
+## Macondo v0.13.8 (opponent; GPL-3.0 — mechanism borrowing only, no code copies)
+
+- `SIMMING_BOT` = bot code 11; `SIMMING_INFER_BOT` = 13; no-EG variants 17/18. Ladder rungs 13/15 map to these. Source: https://github.com/domino14/macondo/blob/v0.13.1/gen/api/proto/macondo/macondo.pb.go
+- Truncated Monte Carlo sim: sample opp rack from unseen, play out plies where BOTH sides play best STATIC play (score + leave equity), terminal value = spread + leave corrections. Deep dive: https://domino14.github.io/macondo/howitworks.html#monte-carlo
+- v0.13.0 changelog: up to 4x faster sims; Bayesian rack inference (PR #480, https://github.com/domino14/macondo/pull/480); n-peg pre-endgame exhaustive solve; ~20% faster endgame. http://domino14.github.io/macondo/changelog.html
+- Bayesian inference (rung-15 opponent): P(leave|play) ∝ P(play|leave) × P(leave); softmax over log-odds, tau=0.05, 20 s budget, 200 mini-sim iters, maxEnumeratedLeaves=750. https://www.cesardelsolar.com/posts/2026-04-26-bayesian-inference-scrabble/
+- Simming bot handoff: pre-endgame (n-peg) + exact endgame solver inside its move loop.
+
+## Quackle (GPL — mechanism reference)
+
+- Simulator: batched sim over equity-ranked candidates; partial opp-rack inference input ("Specify partial oppo rack"). https://github.com/quackle/quackle/blob/master/computerplayer.cpp
+- Endgame: exact solver with optimistic-bound pruning (EndgameMoveList::optimisticComparator). https://github.com/quackle/quackle/blob/master/endgame.cpp
+- O'Laughlin on inference vs engines: valid inference tightens the posterior; engine opponents are the best inference targets.
+
+## MIT Rust crate `scrabble` (pranavgundu, MIT — direct borrowing OK with attribution)
+
+- https://crates.io/crates/scrabble — sim.rs: sequential halving over candidates (halve field per round, double iterations); per-ply move selection = max static equity (score + leave); terminal value = spread + own_leave − opp_leave; deterministic per-(round, iteration) seeds. https://docs.rs/scrabble/latest/src/scrabble/sim.rs.html
+
+## Diagnosis against mitsake EX-182 court (evidence)
+
+- Our rust depth-2 inner plies select reply AND counter by max SCORE (`generate_plays_best` = score incumbent; search.rs `depth2_trial_value`), and the value never charges the opponent's kept/post-draw rack. Macondo's sim selects inner moves by static equity and charges both leaves at the horizon.
+- Consequence: rollouts systematically underestimate an opponent that keeps strong leaves (simming does) → root overvalues open/prep plays → late-midgame spread bleed. M-208: `rollout_max_equity_reply_match_rate` 4.55% vs max_score 0.0% vs actual Macondo replies.
+- EX-205 owner ms-sweep (this session, read from `bench-external/EX-178-ms10000_20263701_10games.json`): cap 10000, all depth-2 trials full (1184/game), mean **−35.4** (CI −112.6..+41.8) vs EX-182 +15.3 at 1200 ms. More compute on the same model makes it WORSE → the rollout model is mis-specified, not starved. One-knob time fishing is dead (confirms D-NWL23-SIM-HALT-CONFIRM).
+
+## Decision (feeds M-219)
+
+First package = **depth-2 inner static-equity alignment** (rust-native, one named mechanism):
+1. Inner reply + counter select by `score + klv2 leave(remaining rack)` instead of max score.
+2. Terminal value adds `− klv2(opponent rack after post-reply draw)` (horizon leave correction, mirroring Macondo/crate-sim).
+Not shipped: falsified margin weight (EX-198), offline reply-weight (M-209 HALT), more trials/ms (EX-205). Sequential halving parked for a later effort-allocation EX. Inference-style belief sampling parked until this model fix lands (rung-15 prep).
+
+## Addendum (2026-10-27, source-verified by survey agent)
+
+Corrections and confirmations against upstream source (Macondo commit `d69baf9`, Quackle `35e11bb`, Wolges `2452ea3`):
+
+- **Confirmed the core mismatch:** Macondo's sim picks one opponent rack per iteration shared across all root candidates, inner moves use **best static equity** (`GenBestStaticTurn`), and the horizon value includes **both** leaves — the design EX-206 mirrored.
+- **Opponent depth quantified:** the cgp court wrapper sets `MinSimPlies: 5` and `UseOppRacksInAnalysis: true` — Macondo sims ≥5 plies, up to 100 roots, with `Stop99` early stopping (check every 128 iters, ceiling `2000 + 625×plies`, UCB/LCB pruning after ≥128, similar-root pruning at 750). Our court: depth-2, k=12. Also: **the opponent's sims see our true rack.**
+- **Provenance corrections:** the MIT `scrabble` crate's declared GitHub repo 404s — cite the [published crate](https://crates.io/crates/scrabble/0.1.0), not the repo. Quackle's rack-inference block is a **TODO**, not an implemented posterior (only partial-rack input exists).
+- **MIT borrowable mechanisms (Wolges, `scrabble` crate):** lane-cached reply regeneration (only rows/columns touched by the root's footprint re-gen opponent replies) and **paired-world best-arm racing** (common-random sampled worlds cloned per candidate; schedule `12×4 → 6×4 → 3×8` = 96 trials). Our EX-209 SH already shares sampled racks across survivors per round; the refinement is the 3×8 final round + updating stats only after complete batches.
+- **Phase routing parity target (rung 14+):** Macondo goes exact-endgame at unseen ≤ 7, 1-PEG at 8, rollout-to-unseen at 9–14. A one-in-bag enumerator (1-PEG-lite) is the next phase-specific mechanism for our court; full Bayesian inference is NOT top-two under 1200 ms (upstream budgets 20 s/turn).
+

@@ -206,6 +206,15 @@ class SearchAgent:
         depth2_trial_rebalance_top_k: int = 0,
         leave_weighted_rack_sample: float = 0.0,
         depth2_pv_candidate_first: bool = False,
+        depth2_inner_eval: str = "score",
+        depth2_sequential_halving: bool = False,
+        depth2_peg1_worlds: bool = False,
+        depth2_stop99: bool = False,
+        depth2_reply_topk: int = 0,
+        depth2_reply_tau: float = 10.0,
+        depth2_reply_score_uniform: bool = False,
+        consider_exchanges: bool = False,
+        depth2_pure_trials: bool = False,
     ) -> None:
         if reply_eval not in ("max_score", "max_equity", "level5_mix"):
             raise ValueError(reply_eval)
@@ -213,7 +222,7 @@ class SearchAgent:
             raise ValueError(candidate_pool)
         if rollout_utility not in ("legacy", "equity_minus_reply_score", "root_playout_spread"):
             raise ValueError(rollout_utility)
-        if rollout_depth not in (1, 2):
+        if rollout_depth not in (1, 2, 4):
             raise ValueError(rollout_depth)
         if rollout_depth == 2 and (
             reply_eval not in ("max_score", "level5_mix") or rollout_utility != "legacy"
@@ -241,6 +250,46 @@ class SearchAgent:
             raise ValueError("depth2_trial_rebalance_top_k incompatible with pair_trial_samples")
         if leave_weighted_rack_sample < 0:
             raise ValueError(leave_weighted_rack_sample)
+        if depth2_inner_eval not in ("score", "static_equity", "equity_select", "equity_charge"):
+            raise ValueError(depth2_inner_eval)
+        if depth2_inner_eval != "score" and rollout_depth not in (2, 4):
+            raise ValueError("depth2_inner_eval requires rollout_depth=2 or 4")
+        if depth2_sequential_halving and rollout_depth != 2:
+            raise ValueError("depth2_sequential_halving requires rollout_depth=2")
+        if depth2_sequential_halving and pair_trial_samples:
+            raise ValueError("depth2_sequential_halving incompatible with pair_trial_samples")
+        if depth2_sequential_halving and depth2_trial_rebalance_top_k > 0:
+            raise ValueError("depth2_sequential_halving incompatible with depth2_trial_rebalance_top_k")
+        if depth2_peg1_worlds and rollout_depth != 2:
+            raise ValueError("depth2_peg1_worlds requires rollout_depth=2")
+        if depth2_peg1_worlds and pair_trial_samples:
+            raise ValueError("depth2_peg1_worlds incompatible with pair_trial_samples")
+        if depth2_peg1_worlds and depth2_trial_rebalance_top_k > 0:
+            raise ValueError("depth2_peg1_worlds incompatible with depth2_trial_rebalance_top_k")
+        if depth2_peg1_worlds and depth2_sequential_halving:
+            raise ValueError("depth2_peg1_worlds incompatible with depth2_sequential_halving")
+        if depth2_stop99 and rollout_depth != 2:
+            raise ValueError("depth2_stop99 requires rollout_depth=2")
+        if depth2_stop99 and pair_trial_samples:
+            raise ValueError("depth2_stop99 incompatible with pair_trial_samples")
+        if depth2_stop99 and depth2_trial_rebalance_top_k > 0:
+            raise ValueError("depth2_stop99 incompatible with depth2_trial_rebalance_top_k")
+        if depth2_stop99 and depth2_sequential_halving:
+            raise ValueError("depth2_stop99 incompatible with depth2_sequential_halving")
+        if depth2_stop99 and depth2_peg1_worlds:
+            raise ValueError("depth2_stop99 incompatible with depth2_peg1_worlds")
+        if depth2_reply_topk < 0:
+            raise ValueError(depth2_reply_topk)
+        if depth2_reply_topk > 0 and rollout_depth != 2:
+            raise ValueError("depth2_reply_topk requires rollout_depth=2")
+        if depth2_reply_tau <= 0:
+            raise ValueError("depth2_reply_tau must be positive")
+        if depth2_pure_trials and rollout_depth != 2:
+            raise ValueError("depth2_pure_trials requires rollout_depth=2")
+        if depth2_pure_trials and (
+            depth2_sequential_halving or depth2_stop99 or depth2_peg1_worlds or pair_trial_samples
+        ):
+            raise ValueError("depth2_pure_trials is incompatible with other depth-2 allocators")
         self.rng = random.Random(seed)
         self._search_seed = seed
         self.candidates = candidates
@@ -263,6 +312,15 @@ class SearchAgent:
         self.depth2_trial_rebalance_top_k = depth2_trial_rebalance_top_k
         self.leave_weighted_rack_sample = float(leave_weighted_rack_sample)
         self.depth2_pv_candidate_first = depth2_pv_candidate_first
+        self.depth2_inner_eval = depth2_inner_eval
+        self.depth2_sequential_halving = depth2_sequential_halving
+        self.depth2_peg1_worlds = depth2_peg1_worlds
+        self.depth2_stop99 = depth2_stop99
+        self.depth2_reply_topk = int(depth2_reply_topk)
+        self.depth2_reply_tau = float(depth2_reply_tau)
+        self.depth2_reply_score_uniform = bool(depth2_reply_score_uniform)
+        self.consider_exchanges = bool(consider_exchanges)
+        self.depth2_pure_trials = bool(depth2_pure_trials)
         self._last_chosen_placement_key: tuple | None = None
         self.last_decision_trace: DecisionTrace | None = None
         self.last_rollout_lead: float | None = None
@@ -283,10 +341,10 @@ class SearchAgent:
         self.cumulative_rollout_elapsed_ms += stats.rollout_elapsed_ms
 
     def _rust_rollout_eligible(self) -> bool:
-        pair_ok = not self.pair_trial_samples or self.rollout_depth == 2
+        pair_ok = not self.pair_trial_samples or self.rollout_depth in (2, 4)
         return (
             rust_engine_enabled()
-            and self.rollout_depth in (1, 2)
+            and self.rollout_depth in (1, 2, 4)
             and pair_ok
             and not self.isolated_trial_sampling
             and not self.equity_reply_flip
@@ -330,6 +388,33 @@ class SearchAgent:
                     return result.move
             except (ValueError, FuturesTimeoutError):
                 stats.exact_seconds = time.perf_counter() - exact_started
+        if self.depth2_inner_eval != "score" and not self._rust_rollout_eligible():
+            raise ValueError(
+                "depth2_inner_eval=static_equity requires the rust depth-2 court "
+                "(SCRABBLE_ENGINE=rust, reply_eval=max_score, rollout_utility=legacy)"
+            )
+        if self.depth2_sequential_halving and not self._rust_rollout_eligible():
+            raise ValueError(
+                "depth2_sequential_halving requires the rust depth-2 court "
+                "(SCRABBLE_ENGINE=rust, reply_eval=max_score, rollout_utility=legacy)"
+            )
+        if self.depth2_peg1_worlds and not self._rust_rollout_eligible():
+            raise ValueError(
+                "depth2_peg1_worlds requires the rust depth-2 court "
+                "(SCRABBLE_ENGINE=rust, reply_eval=max_score, rollout_utility=legacy)"
+            )
+        if self.depth2_stop99 and not self._rust_rollout_eligible():
+            raise ValueError(
+                "depth2_stop99 requires the rust depth-2 court "
+                "(SCRABBLE_ENGINE=rust, reply_eval=max_score, rollout_utility=legacy)"
+            )
+        if self.depth2_reply_topk > 0 and not self._rust_rollout_eligible():
+            raise ValueError(
+                "depth2_reply_topk requires the rust depth-2 court "
+                "(SCRABBLE_ENGINE=rust, reply_eval=max_score, rollout_utility=legacy)"
+            )
+        if self.depth2_pure_trials and not self._rust_rollout_eligible():
+            raise ValueError("depth2_pure_trials requires the rust depth-2 court")
         if self._rust_rollout_eligible():
             from .native_bridge import _ensure_trie, native_search_choose, native_search_choose_depth2
 
@@ -344,6 +429,10 @@ class SearchAgent:
             self.last_stats = stats
             self.decision_index += 1
             if move is not None:
+                if self.consider_exchanges and move.kind == "play":
+                    exchanged = _exchange_if_strictly_better(view, move)
+                    if exchanged is not None:
+                        move = exchanged
                 _remember_placement_key(self, move)
                 return move
             return _fallback_exchange(view)
@@ -1230,6 +1319,38 @@ def _equity_reply_score(board, rack, lexicon, stats: SearchStats) -> int:
         return 0
     reply = max(reply_plays, key=lambda move: (equity(board, rack, move), move.score, tie_key(move)))
     return reply.score
+
+
+def _exchange_keep_letters(rack: list[Tile] | tuple[Tile, ...], exchanged: tuple[str, ...]) -> list[str]:
+    counts = Counter("?" if tile.is_blank else tile.letter for tile in rack)
+    for letter in exchanged:
+        counts[letter] -= 1
+        if counts[letter] < 0:
+            raise ValueError(letter)
+    kept: list[str] = []
+    for letter, count in sorted(counts.items()):
+        kept.extend([letter] * count)
+    return kept
+
+
+def _exchange_if_strictly_better(view: PublicView, play: Move) -> Move | None:
+    """Exchange when the kept-tile leave beats the chosen play's equity.
+
+    Exchange equity is ``leave(kept tiles)`` (score 0, replacement tiles at the
+    leave table's mean). Same scale as ``equity`` for a play.
+    """
+    if play.kind != "play" or view.bag_count < EXCHANGE_MIN_BAG:
+        return None
+    play_equity = equity(view.board, view.rack, play, lexicon_name=view.lexicon.name)
+    best: Move | None = None
+    best_value = play_equity
+    for candidate in generate_exchanges(view.rack, view.bag_count):
+        kept = _exchange_keep_letters(view.rack, candidate.exchange)
+        value = leave_value(kept, lexicon_name=view.lexicon.name)
+        if value > best_value:
+            best_value = value
+            best = candidate
+    return best
 
 
 def _fallback_exchange(view: PublicView) -> Move:

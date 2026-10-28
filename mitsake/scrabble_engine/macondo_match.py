@@ -41,6 +41,15 @@ def _search_agent(
     depth2_trial_rebalance_top_k: int = 0,
     leave_weighted_rack_sample: float = 0.0,
     depth2_pv_candidate_first: bool = False,
+    depth2_inner_eval: str = "score",
+    depth2_sequential_halving: bool = False,
+    depth2_peg1_worlds: bool = False,
+    depth2_stop99: bool = False,
+    depth2_reply_topk: int = 0,
+    depth2_reply_tau: float = 10.0,
+    depth2_reply_score_uniform: bool = False,
+    consider_exchanges: bool = False,
+    depth2_pure_trials: bool = False,
 ) -> SearchAgent:
     return SearchAgent(
         seed=game_seed,
@@ -58,6 +67,15 @@ def _search_agent(
         depth2_trial_rebalance_top_k=depth2_trial_rebalance_top_k,
         leave_weighted_rack_sample=leave_weighted_rack_sample,
         depth2_pv_candidate_first=depth2_pv_candidate_first,
+        depth2_inner_eval=depth2_inner_eval,
+        depth2_sequential_halving=depth2_sequential_halving,
+        depth2_peg1_worlds=depth2_peg1_worlds,
+        depth2_stop99=depth2_stop99,
+        depth2_reply_topk=depth2_reply_topk,
+        depth2_reply_tau=depth2_reply_tau,
+        depth2_reply_score_uniform=depth2_reply_score_uniform,
+        consider_exchanges=consider_exchanges,
+        depth2_pure_trials=depth2_pure_trials,
     )
 
 
@@ -86,6 +104,15 @@ def play_search_vs_macondo(
     search_depth2_trial_rebalance_top_k: int = 0,
     search_leave_weighted_rack_sample: float = 0.0,
     search_depth2_pv_candidate_first: bool = False,
+    search_depth2_inner_eval: str = "score",
+    search_depth2_sequential_halving: bool = False,
+    search_depth2_peg1_worlds: bool = False,
+    search_depth2_stop99: bool = False,
+    search_depth2_reply_topk: int = 0,
+    search_depth2_reply_tau: float = 10.0,
+    search_depth2_reply_score_uniform: bool = False,
+    search_consider_exchanges: bool = False,
+    search_depth2_pure_trials: bool = False,
 ) -> dict:
     """Search sits on even ``game_index`` (match_eval seat rule)."""
     spec = opponent_spec or get_macondo_opponent(opponent_id)
@@ -107,6 +134,15 @@ def play_search_vs_macondo(
         depth2_trial_rebalance_top_k=search_depth2_trial_rebalance_top_k,
         leave_weighted_rack_sample=search_leave_weighted_rack_sample,
         depth2_pv_candidate_first=search_depth2_pv_candidate_first,
+        depth2_inner_eval=search_depth2_inner_eval,
+        depth2_sequential_halving=search_depth2_sequential_halving,
+        depth2_peg1_worlds=search_depth2_peg1_worlds,
+        depth2_stop99=search_depth2_stop99,
+        depth2_reply_topk=search_depth2_reply_topk,
+        depth2_reply_tau=search_depth2_reply_tau,
+        depth2_reply_score_uniform=search_depth2_reply_score_uniform,
+        consider_exchanges=search_consider_exchanges,
+        depth2_pure_trials=search_depth2_pure_trials,
     )
     started = time.perf_counter()
 

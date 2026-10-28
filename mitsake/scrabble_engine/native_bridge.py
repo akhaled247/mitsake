@@ -129,6 +129,38 @@ def native_best_play(board, rack: tuple[Tile, ...] | list[Tile], lexicon: Lexico
     return BestPlayResult(best=move, count=count)
 
 
+def native_best_play_static_equity(
+    board, rack: tuple[Tile, ...] | list[Tile], lexicon: Lexicon
+) -> BestPlayResult:
+    """Best play by score + leave(remaining rack) (EX-206 inner static-equity)."""
+    import scrabble_native
+
+    _ensure_trie(lexicon)
+    counts = _rack_counts(rack)
+    packed = scrabble_native.best_play_static_equity(
+        pack_board_cells(board),
+        counts,
+        pack_cross_masks(board, lexicon),
+    )
+    if packed is None:
+        return BestPlayResult(best=None, count=0)
+    score, main_word, row, col, direction, placements_raw, count = packed
+    placements = tuple(
+        Placement(row_i, col_i, chr(ord("A") + letter_idx), is_blank)
+        for row_i, col_i, letter_idx, is_blank in placements_raw
+    )
+    move = Move(
+        kind="play",
+        placements=placements,
+        score=score,
+        main_word=main_word,
+        direction=direction,
+        row=row,
+        col=col,
+    )
+    return BestPlayResult(best=move, count=count)
+
+
 def _normalize_rng_state(rng_state):
     if isinstance(rng_state, list) and len(rng_state) == 3:
         version, state, gauss = rng_state
@@ -311,6 +343,15 @@ def native_search_choose_depth2(view: PublicView, agent, stats=None) -> Move | N
             agent.leave_weighted_rack_sample,
             pv_key,
             agent.depth2_pv_candidate_first,
+            agent.depth2_inner_eval,
+            agent.depth2_sequential_halving,
+            agent.depth2_peg1_worlds,
+            int(agent.rollout_depth),
+            agent.depth2_stop99,
+            int(agent.depth2_reply_topk),
+            float(agent.depth2_reply_tau),
+            bool(agent.depth2_reply_score_uniform),
+            bool(agent.depth2_pure_trials),
         )
     )
     elapsed = time.perf_counter() - started

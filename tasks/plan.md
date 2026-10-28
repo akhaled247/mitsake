@@ -1,10 +1,10 @@
 # Implementation plan: NWL23 ladder — simming rungs + elite exit
 
 **Initiative id:** `NWL23-MACONDO-ELITE`  
-**Active phase:** *(none — pick next LOOP in `tasks/todo.md`)*  
+**Active phase:** **`S-BELIEF-SEARCH-CORE`** (M-216–M-223)  
 **Last phase:** **`S-SEARCH-CORE-REPLY-CAL`** (M-205–M-215) **DONE** 2026-10-25 — M-209 **HALT**; **EX-204** not run  
 **Earlier phases:** M-1–M-204 **DONE** — see [phase index](#phase-index-detail-in-archive) and [`archive/plan-nwl23-phases-historical.md`](archive/plan-nwl23-phases-historical.md)  
-**Status:** rung 12 **CLEARED**; rung 13 **BLOCKED** (EX-182 **+15.3** ambiguous); **M-20+** deferred until rung 13 confirm **`significant_win`**  
+**Status:** rung 12 **CLEARED**; rung 13 **BLOCKED** (EX-182 **+15.3** ambiguous); M-216 active  
 **Quality contract:** [`CONSTRAINTS.md`](../CONSTRAINTS.md)  
 **Task list:** [`tasks/todo.md`](todo.md)  
 **Specs:** [`docs/spec/SPEC-rung13-rust-court.md`](../docs/spec/SPEC-rung13-rust-court.md), [`CAPABILITY-MAP-rung13-rust-court.md`](../CAPABILITY-MAP-rung13-rust-court.md), [`docs/spec/SPEC-engine-core-v2.md`](../docs/spec/SPEC-engine-core-v2.md), [`docs/spec/strength-phase-s4-macondo-ladder.md`](../docs/spec/strength-phase-s4-macondo-ladder.md), [`docs/plan/benchmark-opponents.md`](../docs/plan/benchmark-opponents.md), [`docs/plan/benchmark-seeds.md`](../docs/plan/benchmark-seeds.md)  
@@ -20,8 +20,9 @@
 | --- | --- |
 | Rung 12 | **CLEARED** (EX-151/152) |
 | Rung 13 | **BLOCKED** — need **`significant_win`** confirm; lead panel court **EX-182** (+15.3 ambiguous 5g) |
+| Active phase | **S-BELIEF-SEARCH-CORE** — M-216–M-222 done; panels EX-206–EX-213 run and classified (depth-2 family ≈ +15 ± 55 ambiguous; depth-4 family falsified); M-224 microbench + M-222 determinism memo |
 | Last phase | **S-SEARCH-CORE-REPLY-CAL** DONE — M-209 **HALT** Track C; **EX-204** not run |
-| Next seeds (indicative) | **EX-204** block `20263671+` if owner reopens reply cal; else owner picks new LOOP per [`SPEC-mitsake-ladder-supremacy.md`](../docs/spec/SPEC-mitsake-ladder-supremacy.md) |
+| Next seeds | Next free block `20263801+` (Stop99-lite EX / registry panel) |
 | Frozen simming court (panel) | **EX-182** — rust depth-2 @ 1200 ms, `search_candidates=8` (see vault **EX-182** prereg) |
 | Static rung 12 court | **EX-151** package |
 | Deferred | Rungs 14–18, **M-20+** until rung 13 clear |
@@ -48,6 +49,14 @@
 2. Add matching `## Phase <ID>` section to this file (goal, exit, dependency graph) **or** short pointer to spec.
 3. Update `LOOP|...|status=ACTIVE|phase=<ID>|next=M-###` in todo header + [`AGENT_CURRENT.md`](../ai-vault-scrabble/AI_Vault/AGENT_CURRENT.md).
 4. Register seeds in [`benchmark-seeds.md`](../docs/plan/benchmark-seeds.md) before bench JSON.
+
+## Phase S-BELIEF-SEARCH-CORE (active)
+
+**Goal:** clear rung 13 by changing the search mechanism, not by tuning trials, time caps, or equity gaps on the stalled policy class.
+
+**Ordered slices:** M-216 environment/baseline → M-217 EX-182 replay audit → M-218 upstream mechanism survey → M-219 package design/preregistration → M-220 test-first Rust implementation → M-221 gates/guardrail → M-222 rung panel/timelines/results → M-223 disposition and next-loop routing.
+
+**Exit:** one preregistered search-core package receives a documented go/no-go decision from a full 10-game rung-13 panel, with pytest green and same-seed timeline evidence. A rung clear requires mean spread ≥ +8 and 95% CI lower > 0.
 
 ### Verification
 

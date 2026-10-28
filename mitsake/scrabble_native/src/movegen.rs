@@ -2,6 +2,7 @@ use crate::board::{
     anchors, board_empty, cell_letter, coord, cross_mask_index, BLANK_RACK_IDX, BOARD_SIZE,
     CENTER, CELLS,
 };
+use crate::evaluate::remaining_letters;
 use crate::score::{beats_incumbent, placement_score_total, placement_scored_play, ScoredPlacement};
 use crate::trie::Trie;
 
@@ -26,6 +27,14 @@ struct ScanAcc {
     best: Option<ScoredPlacement>,
     track_best: bool,
     track_all: bool,
+    /// EX-206: track best by score + leave(remaining rack) instead of score.
+    track_equity: bool,
+    best_equity: f64,
+    orig_counts: [i32; 27],
+    /// EX-215: also keep the top-K static-equity plays (empty Vec when off).
+    topk: Vec<(f64, ScoredPlacement)>,
+    topk_k: usize,
+    topk_by_score: bool,
     all: Vec<ScoredPlacement>,
 }
 
@@ -50,6 +59,12 @@ pub fn generate_plays_max_score(
         best: None,
         track_best: false,
         track_all: false,
+        track_equity: false,
+        best_equity: 0.0,
+        orig_counts: [0i32; 27],
+        topk: Vec::new(),
+        topk_k: 0,
+        topk_by_score: false,
         all: Vec::new(),
     };
     let mut counts = *rack_counts;
@@ -105,6 +120,12 @@ pub fn generate_plays_best(
         best: None,
         track_best: true,
         track_all: false,
+        track_equity: false,
+        best_equity: 0.0,
+        orig_counts: [0i32; 27],
+        topk: Vec::new(),
+        topk_k: 0,
+        topk_by_score: false,
         all: Vec::new(),
     };
     let mut counts = *rack_counts;
@@ -139,6 +160,192 @@ pub fn generate_plays_best(
     }
 }
 
+/// Best play by static equity: score + leave(remaining rack) (EX-206 inner-eval).
+///
+/// Mirrors Macondo's truncated-MC inner move model: both simulated sides pick
+/// the best static play, not the max-scoring one. Leave scale follows the
+/// active leave table (klv2 when loaded, coarse fallback otherwise).
+pub fn generate_plays_best_static_equity(
+    board: &[u8; CELLS],
+    rack_counts: &[i32; 27],
+    cross_masks: &[u32],
+    trie: &Trie,
+) -> BestPlayResult {
+    let anchor_set = anchors(board);
+    if anchor_set.is_empty() {
+        return BestPlayResult {
+            best: None,
+            count: 0,
+        };
+    }
+    let anchor_set: std::collections::HashSet<(usize, usize)> = anchor_set.into_iter().collect();
+    let mut acc = ScanAcc {
+        running_max: 0,
+        running_count: 0,
+        seen: std::collections::HashSet::new(),
+        best: None,
+        track_best: false,
+        track_all: false,
+        track_equity: true,
+        best_equity: f64::NEG_INFINITY,
+        orig_counts: *rack_counts,
+        topk: Vec::new(),
+        topk_k: 0,
+        topk_by_score: false,
+        all: Vec::new(),
+    };
+    let mut counts = *rack_counts;
+
+    for horizontal in [true, false] {
+        for fixed in 0..BOARD_SIZE {
+            let anchor_indexes: Vec<usize> = (0..BOARD_SIZE)
+                .filter(|&index| {
+                    let (row, col) = coord(fixed, index, horizontal);
+                    anchor_set.contains(&(row, col))
+                })
+                .collect();
+            if anchor_indexes.is_empty() {
+                continue;
+            }
+            scan_line(
+                board,
+                trie,
+                &mut counts,
+                &anchor_set,
+                horizontal,
+                fixed,
+                &anchor_indexes,
+                &mut acc,
+                cross_masks,
+            );
+        }
+    }
+    BestPlayResult {
+        best: acc.best,
+        count: acc.running_count,
+    }
+}
+
+/// Top-K plays by static equity: score + leave(remaining rack), with their
+/// equity values (EX-215 stochastic reply distribution).
+pub fn generate_plays_topk_static_equity(
+    board: &[u8; CELLS],
+    rack_counts: &[i32; 27],
+    cross_masks: &[u32],
+    trie: &Trie,
+    k: usize,
+) -> Vec<(f64, ScoredPlacement)> {
+    if k == 0 {
+        return Vec::new();
+    }
+    let anchor_set = anchors(board);
+    if anchor_set.is_empty() {
+        return Vec::new();
+    }
+    let anchor_set: std::collections::HashSet<(usize, usize)> = anchor_set.into_iter().collect();
+    let mut acc = ScanAcc {
+        running_max: 0,
+        running_count: 0,
+        seen: std::collections::HashSet::new(),
+        best: None,
+        track_best: false,
+        track_all: false,
+        track_equity: true,
+        best_equity: f64::NEG_INFINITY,
+        orig_counts: *rack_counts,
+        topk: Vec::new(),
+        topk_k: k,
+        topk_by_score: false,
+        all: Vec::new(),
+    };
+    let mut counts = *rack_counts;
+
+    for horizontal in [true, false] {
+        for fixed in 0..BOARD_SIZE {
+            let anchor_indexes: Vec<usize> = (0..BOARD_SIZE)
+                .filter(|&index| {
+                    let (row, col) = coord(fixed, index, horizontal);
+                    anchor_set.contains(&(row, col))
+                })
+                .collect();
+            if anchor_indexes.is_empty() {
+                continue;
+            }
+            scan_line(
+                board,
+                trie,
+                &mut counts,
+                &anchor_set,
+                horizontal,
+                fixed,
+                &anchor_indexes,
+                &mut acc,
+                cross_masks,
+            );
+        }
+    }
+    acc.topk
+}
+
+/// Top-K plays by score only (EX-216). No leave lookup.
+pub fn generate_plays_topk_score(
+    board: &[u8; CELLS],
+    rack_counts: &[i32; 27],
+    cross_masks: &[u32],
+    trie: &Trie,
+    k: usize,
+) -> Vec<(f64, ScoredPlacement)> {
+    if k == 0 {
+        return Vec::new();
+    }
+    let anchor_set = anchors(board);
+    if anchor_set.is_empty() {
+        return Vec::new();
+    }
+    let anchor_set: std::collections::HashSet<(usize, usize)> = anchor_set.into_iter().collect();
+    let mut acc = ScanAcc {
+        running_max: 0,
+        running_count: 0,
+        seen: std::collections::HashSet::new(),
+        best: None,
+        track_best: false,
+        track_all: false,
+        track_equity: false,
+        best_equity: f64::NEG_INFINITY,
+        orig_counts: *rack_counts,
+        topk: Vec::new(),
+        topk_k: k,
+        topk_by_score: true,
+        all: Vec::new(),
+    };
+    let mut counts = *rack_counts;
+    for horizontal in [true, false] {
+        for fixed in 0..BOARD_SIZE {
+            let anchor_indexes: Vec<usize> = (0..BOARD_SIZE)
+                .filter(|&index| {
+                    let (row, col) = coord(fixed, index, horizontal);
+                    anchor_set.contains(&(row, col))
+                })
+                .collect();
+            if anchor_indexes.is_empty() {
+                continue;
+            }
+            scan_line(
+                board,
+                trie,
+                &mut counts,
+                &anchor_set,
+                horizontal,
+                fixed,
+                &anchor_indexes,
+                &mut acc,
+                cross_masks,
+            );
+        }
+    }
+    acc.topk
+}
+
 pub fn generate_plays_all(
     board: &[u8; CELLS],
     rack_counts: &[i32; 27],
@@ -157,6 +364,12 @@ pub fn generate_plays_all(
         best: None,
         track_best: false,
         track_all: true,
+        track_equity: false,
+        best_equity: 0.0,
+        orig_counts: [0i32; 27],
+        topk: Vec::new(),
+        topk_k: 0,
+        topk_by_score: false,
         all: Vec::new(),
     };
     let mut counts = *rack_counts;
@@ -229,6 +442,37 @@ fn scan_line(
             k
         };
         if acc.seen.contains(&key) {
+            return;
+        }
+        if acc.topk_by_score {
+            if let Some(scored) = placement_scored_play(board, placed, horizontal, trie) {
+                acc.seen.insert(key);
+                acc.running_count += 1;
+                acc.topk.push((scored.score as f64, scored));
+                acc.topk.sort_by(|a, b| b.0.partial_cmp(&a.0).unwrap_or(std::cmp::Ordering::Equal));
+                acc.topk.truncate(acc.topk_k);
+            }
+            return;
+        }
+        if acc.track_equity {
+            if let Some(scored) = placement_scored_play(board, placed, horizontal, trie) {
+                acc.seen.insert(key);
+                acc.running_count += 1;
+                let (leave_letters, leave_blanks) = remaining_letters(&acc.orig_counts, placed);
+                let static_equity =
+                    scored.score as f64 + crate::evaluate::leave_value(&leave_letters, &leave_blanks);
+                if acc.best.is_none() || static_equity > acc.best_equity {
+                    acc.best_equity = static_equity;
+                    acc.best = Some(scored.clone());
+                }
+                if acc.topk_k > 0 {
+                    acc.topk.push((static_equity, scored));
+                    acc.topk.sort_by(|a, b| {
+                        b.0.partial_cmp(&a.0).unwrap_or(std::cmp::Ordering::Equal)
+                    });
+                    acc.topk.truncate(acc.topk_k);
+                }
+            }
             return;
         }
         if acc.track_best {

@@ -25,7 +25,7 @@ pub(crate) fn trie_generation() -> u64 {
 use board::CELLS;
 use game::{apply_exchange, apply_pass, apply_play, snapshot_from_python, snapshot_to_dict, IllegalMove};
 use gaddag::generate_plays_all_kwg;
-use movegen::{generate_plays_all, generate_plays_best, generate_plays_max_score};
+use movegen::{generate_plays_all, generate_plays_best, generate_plays_best_static_equity, generate_plays_max_score};
 use score::{placement_scored_play, ScoredPlacement};
 use kwg::Kwg;
 use pyo3::exceptions::PyValueError;
@@ -258,6 +258,59 @@ fn best_play(
         rack[i] = c;
     }
     let result = generate_plays_best(&board_arr, &rack, &cross_masks, trie);
+    Ok(result.best.map(|play| {
+        let direction = if play.horizontal {
+            "H".to_string()
+        } else {
+            "V".to_string()
+        };
+        (
+            play.score,
+            play.main_word,
+            play.row,
+            play.col,
+            direction,
+            play.placements,
+            result.count,
+        )
+    }))
+}
+
+#[pyfunction]
+fn best_play_static_equity(
+    board: &[u8],
+    rack_counts: Vec<i32>,
+    cross_masks: Vec<u32>,
+) -> PyResult<Option<(i32, String, usize, usize, String, Vec<(usize, usize, u8, bool)>, i32)>> {
+    if board.len() != CELLS {
+        return Err(PyValueError::new_err(format!(
+            "board must be {} bytes, got {}",
+            CELLS,
+            board.len()
+        )));
+    }
+    if rack_counts.len() != 27 {
+        return Err(PyValueError::new_err("rack_counts must have length 27"));
+    }
+    if cross_masks.len() != CELLS * 2 {
+        return Err(PyValueError::new_err(format!(
+            "cross_masks must have length {}",
+            CELLS * 2
+        )));
+    }
+    let trie_guard = TRIE
+        .lock()
+        .map_err(|_| PyValueError::new_err("trie lock poisoned"))?;
+    let trie = trie_guard
+        .as_ref()
+        .ok_or_else(|| PyValueError::new_err("call init_trie first"))?;
+    let mut board_arr = [0u8; CELLS];
+    board_arr.copy_from_slice(board);
+    let mut rack = [0i32; 27];
+    for (i, &c) in rack_counts.iter().enumerate() {
+        rack[i] = c;
+    }
+    let result = generate_plays_best_static_equity(&board_arr, &rack, &cross_masks, trie);
     Ok(result.best.map(|play| {
         let direction = if play.horizontal {
             "H".to_string()
@@ -577,7 +630,7 @@ fn search_choose(
 }
 
 #[pyfunction]
-#[pyo3(signature = (board, rack_counts, cross_masks, unseen, opponent_rack_size, bag_count, candidates, trials, cap_ms, reject_score_sacrifice, rng_state, candidate_pool="equity", pair_trial_samples=false, depth2_equity_gap_max=None, match_margin_bias=0.0, trial_rebalance_top_k=0, leave_weighted_rack_sample=0.0, pv_placement_key=None, pv_candidate_first=false))]
+#[pyo3(signature = (board, rack_counts, cross_masks, unseen, opponent_rack_size, bag_count, candidates, trials, cap_ms, reject_score_sacrifice, rng_state, candidate_pool="equity", pair_trial_samples=false, depth2_equity_gap_max=None, match_margin_bias=0.0, trial_rebalance_top_k=0, leave_weighted_rack_sample=0.0, pv_placement_key=None, pv_candidate_first=false, depth2_inner_eval="score", sequential_halving=false, peg1_worlds=false, rollout_depth=2, stop99=false, reply_topk=0, reply_tau=10.0, reply_score_uniform=false, pure_depth2=false))]
 fn search_choose_depth2(
     py: Python<'_>,
     board: &[u8],
@@ -599,6 +652,15 @@ fn search_choose_depth2(
     leave_weighted_rack_sample: f64,
     pv_placement_key: Option<Vec<(usize, usize, u8, bool)>>,
     pv_candidate_first: bool,
+    depth2_inner_eval: &str,
+    sequential_halving: bool,
+    peg1_worlds: bool,
+    rollout_depth: usize,
+    stop99: bool,
+    reply_topk: usize,
+    reply_tau: f64,
+    reply_score_uniform: bool,
+    pure_depth2: bool,
 ) -> PyResult<(
     Option<(i32, String, usize, usize, String, Vec<(usize, usize, u8, bool)>, Vec<String>)>,
     Py<PyAny>,
@@ -636,6 +698,15 @@ fn search_choose_depth2(
         leave_weighted_rack_sample,
         pv_placement_key.as_deref().unwrap_or(&[]),
         pv_candidate_first,
+        depth2_inner_eval,
+        sequential_halving,
+        peg1_worlds,
+        rollout_depth,
+        stop99,
+        reply_topk,
+        reply_tau,
+        reply_score_uniform,
+        pure_depth2,
         rng_state.into(),
         trie,
     )?;
@@ -660,6 +731,7 @@ fn scrabble_native(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(nwl23_macondo_leave, m)?)?;
     m.add_function(wrap_pyfunction!(max_play_score, m)?)?;
     m.add_function(wrap_pyfunction!(best_play, m)?)?;
+    m.add_function(wrap_pyfunction!(best_play_static_equity, m)?)?;
     m.add_function(wrap_pyfunction!(score_placements, m)?)?;
     m.add_function(wrap_pyfunction!(game_apply, m)?)?;
     m.add_function(wrap_pyfunction!(play_equity, m)?)?;

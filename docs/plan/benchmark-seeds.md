@@ -285,6 +285,22 @@ Add new blocks below as panels are registered (e.g. `20261641` for the next 40-g
 | EX-204 | EX-182 + **one** `search_depth2_macondo_reply_weight` (M-192; M-205 owner reopen) vs `macondo-simming` | `20263671` | SC-RUN **5g** `20263671`–`20263675`; confirm 10 (`20263671`–`20263680`) if SC-RUN mean **> −40** — prereg **M-212**; **no** leave-weight |
 | M-207 cal train | v2b harvest only (`S-SEARCH-CORE-REPLY-CAL`) | `20263571`–`20263574` | Train JSONL — not strength |
 | M-208 cal hold-out | v2b reply metric only | `20263575` | No knob tuning |
+| EX-205 (owner diag) | EX-178 court ms-cap sweep vs `macondo-simming` | `20263681` / `20263691` / `20263701` | Arms A 2500 / B 5000 / C 10000, 10g each — measure-only; prereg `EX-205_ex178_ms_sweep_owner_diagnostic_preregistration.md` |
+| EX-206 | EX-182 court + **`search_depth2_inner_eval=static_equity`** vs `macondo-simming` (S-BELIEF-SEARCH-CORE, M-219) | `20263711` | SC-RUN **5g** `20263711`–`20263715`; confirm 10 (`20263711`–`20263720`) if SC-RUN mean **> −40** |
+| M-221 | EX-206 court guardrail vs `macondo-hasty-cgp` (knob on, no adoption) | `20263721` | **5g** `20263721`–`20263725` |
+| EX-207 | EX-182 court + `search_depth2_inner_eval=equity_select` (selection-only isolation) vs `macondo-simming` | `20263731` | SC-RUN **5g** `20263731`–`20263735`; confirm 10 (`20263731`–`20263740`) if SC-RUN mean **> −40** |
+| EX-208 | EX-182 court + `search_depth2_inner_eval=equity_charge` (charge-only isolation) vs `macondo-simming` | `20263741` | SC-RUN **5g** `20263741`–`20263745`; confirm 10 (`20263741`–`20263750`) if SC-RUN mean **> −40** |
+| EX-209 | EX-182 court + `search_depth2_sequential_halving` (effort allocation) vs `macondo-simming` | `20263751` | SC-RUN **5g** `20263751`–`20263755`; confirm 10 (`20263751`–`20263760`) if SC-RUN mean **> −40** |
+| EX-210 | EX-182 court + `search_depth2_peg1_worlds` (one-in-bag enumerator) vs `macondo-simming` | `20263761` | SC-RUN **5g** `20263761`–`20263765`; confirm 10 (`20263761`–`20263770`) if SC-RUN mean **> −40** |
+| EX-211 | EX-182 court with **`search_rollout_depth=4`, trials=4** vs `macondo-simming` | `20263771` | SC-RUN **5g** `20263771`–`20263775`; confirm 10 (`20263771`–`20263780`) if SC-RUN mean **> −40** |
+| EX-212 | **depth-4, trials=8** (wall-parity with depth-2 court) vs `macondo-simming` | `20263781` | SC-RUN **5g** `20263781`–`20263785`; confirm 10 (`20263781`–`20263790`) if SC-RUN mean **> −40** |
+| EX-213 | **depth-4, trials=4 + `search_depth2_inner_eval=equity_select`** (Macondo inner model at 4 plies) vs `macondo-simming` | `20263791` | SC-RUN **5g** `20263791`–`20263795`; confirm 10 (`20263791`–`20263800`) if SC-RUN mean **> −40** |
+| EX-214 | **Stop99-lite** wide-root adaptive early-stopping depth-2 court (k≈100, batch UCB/LCB stop) vs `macondo-simming` | `20263801` | SC-RUN **5g** `20263801`–`20263805`; confirm 10 (`20263801`–`20263810`) if SC-RUN mean **> −40** |
+| EX-215 | EX-182 court + **stochastic top-K equity reply** (`search_depth2_reply_topk=4, tau=10`) vs `macondo-simming` | `20263811` | SC-RUN **5g** `20263811`–`20263815`; confirm 10 (`20263811`–`20263820`) if SC-RUN mean **> −40** |
+| M-115 / EX-217 | Frozen EX-182 court **20g widen** vs `macondo-simming` | `20263821` | **20g** `20263821`–`20263840` — prereg `EX-217_ex182_widen20_preregistration.md` |
+| EX-216 | EX-182 + **uniform top-4 score reply** (`reply_topk=4`, `reply_score_uniform`) vs `macondo-simming` | `20263841` | SC-RUN **5g** `20263841`–`20263845`; confirm 10 (`20263841`–`20263850`) if SC-RUN mean **> −40** |
+| EX-218 | EX-182 + **`search_consider_exchanges`** vs `macondo-simming` | `20263851` | SC-RUN **5g** `20263851`–`20263855`; confirm 10 (`20263851`–`20263860`) if SC-RUN mean **> −40** |
+| EX-219 | EX-182 + **pure depth-2 trials** (no depth-1 values mixed in after the cap) vs `macondo-simming` | `20263861` | SC-RUN **5g** `20263861`–`20263865`; confirm 10 (`20263861`–`20263870`) if SC-RUN mean **> −40** |
 | Rule | New block per probe / improvement re-test; do not reuse `20261901`–`20261940` for adoption claims |
 | Opponent | `--macondo-opponent` from `LADDER_ORDER` in `benchmark-opponents.md` |
 | Spec | `docs/spec/strength-phase-s4-macondo-ladder.md` |

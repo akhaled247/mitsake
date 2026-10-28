@@ -125,6 +125,15 @@ def merge_external_scores(
     search_depth2_trial_rebalance_top_k: int = 0,
     search_leave_weighted_rack_sample: float = 0.0,
     search_depth2_pv_candidate_first: bool = False,
+    search_depth2_inner_eval: str = "score",
+    search_depth2_sequential_halving: bool = False,
+    search_depth2_peg1_worlds: bool = False,
+    search_depth2_stop99: bool = False,
+    search_depth2_reply_topk: int = 0,
+    search_depth2_reply_tau: float = 10.0,
+    search_depth2_reply_score_uniform: bool = False,
+    search_consider_exchanges: bool = False,
+    search_depth2_pure_trials: bool = False,
 ) -> dict[str, Any]:
     """Build match_eval-shaped report: agent_a=search (us), agent_b=external opponent."""
     by_seed = {int(g["seed"]): g for g in external_games}
@@ -200,6 +209,15 @@ def merge_external_scores(
             "search_depth2_trial_rebalance_top_k": search_depth2_trial_rebalance_top_k,
             "search_leave_weighted_rack_sample": search_leave_weighted_rack_sample,
             "search_depth2_pv_candidate_first": search_depth2_pv_candidate_first,
+            "search_depth2_inner_eval": search_depth2_inner_eval,
+            "search_depth2_sequential_halving": search_depth2_sequential_halving,
+            "search_depth2_peg1_worlds": search_depth2_peg1_worlds,
+            "search_depth2_stop99": search_depth2_stop99,
+            "search_depth2_reply_topk": search_depth2_reply_topk,
+            "search_depth2_reply_tau": search_depth2_reply_tau,
+            "search_depth2_reply_score_uniform": search_depth2_reply_score_uniform,
+            "search_consider_exchanges": search_consider_exchanges,
+            "search_depth2_pure_trials": search_depth2_pure_trials,
         }
     )
     diag = aggregate_search_diagnostics(records)

@@ -119,6 +119,54 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
         help="Reorder depth-2 candidates to prior ply PV first (EX-201)",
     )
+    parser.add_argument(
+        "--search-depth2-inner-eval",
+        default=None,
+        choices=("score", "static_equity", "equity_select", "equity_charge"),
+        help="Depth-2 inner reply/counter selection policy (EX-206)",
+    )
+    parser.add_argument(
+        "--search-depth2-sequential-halving",
+        action="store_true",
+        help="Depth-2 sequential halving effort allocation (EX-209)",
+    )
+    parser.add_argument(
+        "--search-depth2-peg1-worlds",
+        action="store_true",
+        help="One-in-bag deterministic world enumeration (EX-210)",
+    )
+    parser.add_argument(
+        "--search-depth2-stop99",
+        action="store_true",
+        help="Stop99-lite wide-root screen+confirm allocation (EX-214)",
+    )
+    parser.add_argument(
+        "--search-depth2-reply-topk",
+        type=int,
+        default=None,
+        help="Stochastic reply: softmax over top-K static-equity replies (EX-215)",
+    )
+    parser.add_argument(
+        "--search-depth2-reply-tau",
+        type=float,
+        default=None,
+        help="Softmax temperature for --search-depth2-reply-topk (EX-215, default 10.0)",
+    )
+    parser.add_argument(
+        "--search-depth2-reply-score-uniform",
+        action="store_true",
+        help="Uniform sample over top-K by score, not equity softmax (EX-216)",
+    )
+    parser.add_argument(
+        "--search-consider-exchanges",
+        action="store_true",
+        help="Take an exchange when its kept-leave beats the chosen play equity",
+    )
+    parser.add_argument(
+        "--search-depth2-pure-trials",
+        action="store_true",
+        help="Do not mix depth-1 fallback values into depth-2 means (EX-219)",
+    )
     args = parser.parse_args(argv)
     ex_id = args.experiment_id
 
@@ -195,6 +243,19 @@ def main(argv: list[str] | None = None) -> int:
         else float(args.search_leave_weighted_rack_sample)
     )
     search_depth2_pv_candidate_first = bool(args.search_depth2_pv_candidate_first)
+    search_depth2_inner_eval = (
+        "score" if args.search_depth2_inner_eval is None else args.search_depth2_inner_eval
+    )
+    search_depth2_sequential_halving = bool(args.search_depth2_sequential_halving)
+    search_depth2_peg1_worlds = bool(args.search_depth2_peg1_worlds)
+    search_depth2_stop99 = bool(args.search_depth2_stop99)
+    search_depth2_reply_topk = 0 if args.search_depth2_reply_topk is None else int(args.search_depth2_reply_topk)
+    search_depth2_reply_tau = (
+        10.0 if args.search_depth2_reply_tau is None else float(args.search_depth2_reply_tau)
+    )
+    search_depth2_reply_score_uniform = bool(args.search_depth2_reply_score_uniform)
+    search_consider_exchanges = bool(args.search_consider_exchanges)
+    search_depth2_pure_trials = bool(args.search_depth2_pure_trials)
     started = time.perf_counter()
     games: list[dict] = []
     for index, game_seed in enumerate(panel_game_seeds(args.base_seed, args.games)):
@@ -221,6 +282,15 @@ def main(argv: list[str] | None = None) -> int:
             search_depth2_trial_rebalance_top_k=search_depth2_trial_rebalance_top_k,
             search_leave_weighted_rack_sample=search_leave_weighted_rack_sample,
             search_depth2_pv_candidate_first=search_depth2_pv_candidate_first,
+            search_depth2_inner_eval=search_depth2_inner_eval,
+            search_depth2_sequential_halving=search_depth2_sequential_halving,
+            search_depth2_peg1_worlds=search_depth2_peg1_worlds,
+            search_depth2_stop99=search_depth2_stop99,
+            search_depth2_reply_topk=search_depth2_reply_topk,
+            search_depth2_reply_tau=search_depth2_reply_tau,
+            search_depth2_reply_score_uniform=search_depth2_reply_score_uniform,
+            search_consider_exchanges=search_consider_exchanges,
+            search_depth2_pure_trials=search_depth2_pure_trials,
         )
         games.append(row)
         print(
@@ -246,6 +316,15 @@ def main(argv: list[str] | None = None) -> int:
         search_depth2_trial_rebalance_top_k=search_depth2_trial_rebalance_top_k,
         search_leave_weighted_rack_sample=search_leave_weighted_rack_sample,
         search_depth2_pv_candidate_first=search_depth2_pv_candidate_first,
+        search_depth2_inner_eval=search_depth2_inner_eval,
+        search_depth2_sequential_halving=search_depth2_sequential_halving,
+        search_depth2_peg1_worlds=search_depth2_peg1_worlds,
+        search_depth2_stop99=search_depth2_stop99,
+        search_depth2_reply_topk=search_depth2_reply_topk,
+        search_depth2_reply_tau=search_depth2_reply_tau,
+        search_depth2_reply_score_uniform=search_depth2_reply_score_uniform,
+        search_consider_exchanges=search_consider_exchanges,
+        search_depth2_pure_trials=search_depth2_pure_trials,
     )
     report["experiment_id"] = ex_id
     report["opponent_bot"] = opp.opponent_id

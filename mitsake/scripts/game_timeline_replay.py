@@ -24,7 +24,6 @@ Output: ``AI_Vault/experiments/traces/<timeline_id>.jsonl`` (append unless ``--o
 
 
 from __future__ import annotations
-from scrabble_engine.repo_layout import AI_VAULT_ROOT, ENGINE_ROOT, REPO_ROOT
 
 import argparse
 import json
@@ -37,6 +36,8 @@ ROOT = Path(__file__).resolve().parents[1]
 REPO = ROOT.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
+
+from scrabble_engine.repo_layout import AI_VAULT_ROOT, ENGINE_ROOT, REPO_ROOT
 
 from scrabble_engine.cgp_parity_audit import default_macondo_paths, ex182_search_agent
 from scrabble_engine.game import Game, play_match
@@ -56,6 +57,30 @@ COURT = {
     "search_reply_eval": "max_score",
     "search_rollout_utility": "legacy",
 }
+
+
+def _court_agent(game_seed: int, overrides: dict[str, Any]) -> "SearchAgent":
+    """EX-182 frozen court, optionally overridden for knob-court timelines (M-224)."""
+    from scrabble_engine.agents import SearchAgent
+
+    if not overrides:
+        return ex182_search_agent(game_seed)
+    return SearchAgent(
+        seed=game_seed,
+        candidates=int(overrides.get("candidates", 12)),
+        trials=int(overrides.get("trials", 8)),
+        rollout_depth=int(overrides.get("rollout_depth", 2)),
+        rollout_depth_ms_cap=float(overrides.get("ms_cap", 1200.0)),
+        candidate_pool="equity_score_union",
+        reply_eval="max_score",
+        rollout_utility="legacy",
+        depth2_inner_eval=overrides.get("inner_eval", "score"),
+        depth2_sequential_halving=bool(overrides.get("sequential_halving", False)),
+        depth2_peg1_worlds=bool(overrides.get("peg1_worlds", False)),
+        depth2_stop99=bool(overrides.get("stop99", False)),
+        depth2_reply_topk=int(overrides.get("reply_topk", 0)),
+        depth2_reply_tau=float(overrides.get("reply_tau", 10.0)),
+    )
 
 
 def _git_rev() -> str:
@@ -191,6 +216,7 @@ def replay_game_timeline(
     lua_script: Path | None,
     cgp_bot_exe: Path | None,
     base_meta: dict[str, Any],
+    court_overrides: dict[str, Any] | None = None,
     max_turns: int = 120,
 ) -> list[dict[str, Any]]:
     search_seat = 0 if game_index % 2 == 0 else 1
@@ -206,7 +232,7 @@ def replay_game_timeline(
     )
 
     spec = get_macondo_opponent(opponent_id)
-    agent = ex182_search_agent(game_seed)
+    agent = _court_agent(game_seed, court_overrides or {})
 
     class _TraceSearch:
         def choose(self, view):  # noqa: ANN001
@@ -265,6 +291,7 @@ def run_timeline_replay(
     overwrite: bool,
     dry_run: bool,
     max_turns: int,
+    court_overrides: dict[str, Any] | None = None,
 ) -> int:
     panel_json = panel_json.resolve()
     if not panel_json.is_file():
@@ -332,7 +359,7 @@ def run_timeline_replay(
                 "game_index": g_index,
                 "search_seat": 0 if g_index % 2 == 0 else 1,
                 "opponent_id": opponent_id,
-                "court": COURT,
+                "court": {**COURT, **({"overrides": court_overrides} if court_overrides else {})},
             }
             rows = replay_game_timeline(
                 lex,
@@ -344,6 +371,7 @@ def run_timeline_replay(
                 lua_script=lua_script,
                 cgp_bot_exe=cgp_bot,
                 base_meta=base_meta,
+                court_overrides=court_overrides,
                 max_turns=max_turns,
             )
             for record in rows:
@@ -383,7 +411,43 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--max-turns", type=int, default=120)
     parser.add_argument("--overwrite", action="store_true")
     parser.add_argument("--dry-run", action="store_true")
+    parser.add_argument(
+        "--inner-eval",
+        default=None,
+        choices=("score", "static_equity", "equity_select", "equity_charge"),
+        help="search_depth2_inner_eval override (EX-206 family)",
+    )
+    parser.add_argument("--sequential-halving", action="store_true", help="EX-209")
+    parser.add_argument("--peg1-worlds", action="store_true", help="EX-210")
+    parser.add_argument("--rollout-depth", type=int, default=None, help="1 | 2 | 4")
+    parser.add_argument("--trials", type=int, default=None)
+    parser.add_argument("--candidates", type=int, default=None)
+    parser.add_argument("--ms-cap", type=float, default=None)
+    parser.add_argument("--reply-topk", type=int, default=None, help="EX-215 stochastic reply K")
+    parser.add_argument("--reply-tau", type=float, default=None)
+    parser.add_argument("--stop99", action="store_true", help="EX-214")
     args = parser.parse_args(argv)
+    overrides: dict[str, Any] = {}
+    if args.inner_eval:
+        overrides["inner_eval"] = args.inner_eval
+    if args.sequential_halving:
+        overrides["sequential_halving"] = True
+    if args.peg1_worlds:
+        overrides["peg1_worlds"] = True
+    if args.rollout_depth is not None:
+        overrides["rollout_depth"] = args.rollout_depth
+    if args.trials is not None:
+        overrides["trials"] = args.trials
+    if args.candidates is not None:
+        overrides["candidates"] = args.candidates
+    if args.ms_cap is not None:
+        overrides["ms_cap"] = args.ms_cap
+    if args.reply_topk is not None:
+        overrides["reply_topk"] = args.reply_topk
+    if args.reply_tau is not None:
+        overrides["reply_tau"] = args.reply_tau
+    if args.stop99:
+        overrides["stop99"] = True
     out = args.jsonl_out or (
         AI_VAULT_ROOT / "experiments" / "traces" / f"{args.timeline_id}.jsonl"
     )
@@ -397,6 +461,7 @@ def main(argv: list[str] | None = None) -> int:
         overwrite=args.overwrite,
         dry_run=args.dry_run,
         max_turns=args.max_turns,
+        court_overrides=overrides or None,
     )
 
 
