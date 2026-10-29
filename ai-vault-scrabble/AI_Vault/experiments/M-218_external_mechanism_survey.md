@@ -54,3 +54,16 @@ Corrections and confirmations against upstream source (Macondo commit `d69baf9`,
 - Macondo PR [#480](https://github.com/domino14/macondo/pull/480) describes Bayesian importance weighting of opponent-rack hypotheses by `P(observed play | rack)`, with a softmax likelihood built from a mini-sim and cumulative-weight sampling. The rack prior is already hypergeometric, so the prior must not be multiplied a second time. It also deduplicates inferred racks by sorted leave. This is a mechanism reference only; Macondo is GPL-3.0 and no code is copied.
 - Macondo PR [#531](https://github.com/domino14/macondo/pull/531) records a reproducible inference replay harness and a calibrated static-leave imputation for six-tile leaves. Its diagnostics distinguish a posterior ranking error from proposal coverage failure, and its reported findings warn that exchange observations need their own transition model. This suggests a new generation: maintain a public-history-conditioned posterior over the opponent's current rack and residual refill tiles, validate posterior calibration on replayed public actions, and only then feed weighted worlds into Rust search. Do not simply tune `leave_weighted_rack_sample`; that would repeat an exhausted marginal-weighting family.
 
+## Addendum (2026-10-28, EX-222 disposition and win-probability objective)
+
+Read from the local Macondo tree `.tools/macondo-src` (GPL-3.0, mechanism only):
+
+- `Simmer.WinningPlay` sorts by mean win probability, then by mean equity when win probabilities are indistinguishable (`winPctSortEpsilon` 1e-9, or both above 0.995, or both below 0.005). Equity is recorded as `(final_spread - initial_spread) + leftover`, but it is the tie-break, not the sort key.
+- Each iteration's win probability comes from absolute spread plus leftover and `tiles_unseen = bag + opponent rack`. Even ply counts flip the lookup because the opponent is to move. Game-over or zero unseen tiles is a hard 0 / 0.5 / 1.
+- Inner plies are still `bestStaticTurn`. That selector was already tested as `equity_select` / `static_equity` (EX-206 crushed, EX-207 ambiguous) and as stochastic top-K (EX-215/216, no clear). Do not make it the next primary knob.
+- EX-222's confirm is ambiguous at **+5.2** (95% CI **−28.5 to +38.9**). Mean ESS was about 140 of 256, so the public-play likelihood did not concentrate. A temperature retune is not the next package.
+- Lambda's `UseOppRacksInAnalysis: true` is not what `ai/bot/elite.go` uses for the shell simming config (`shell.go` sets it false). The cgp helper's flag was not re-verified in this pass. Do not give mitsake the opponent's hidden rack.
+- BestBot's public write-up (https://blog.woogles.io/posts/2025-05-04-the-mathematics-and-algorithms-behind-bestbot/) uses the same truncated Monte Carlo family, at least 5 plies, and a win-percentage model. Five-ply equity rollouts were already crushed here (EX-213).
+
+**Next package (EX-223):** rank the existing depth-2 trial values by a fixed normal-cdf win probability of the absolute margin. No Macondo win-percentage table is copied. Constants are frozen in the preregistration.
+

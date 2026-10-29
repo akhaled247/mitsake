@@ -359,6 +359,8 @@ def native_search_choose_depth2(view: PublicView, agent, stats=None) -> Move | N
             bool(agent.depth2_reply_score_uniform),
             bool(agent.depth2_pure_trials),
             posterior_racks,
+            str(getattr(agent, "depth2_objective", "spread")),
+            float(view.scores[view.player] - view.scores[1 - view.player]),
         )
     )
     elapsed = time.perf_counter() - started

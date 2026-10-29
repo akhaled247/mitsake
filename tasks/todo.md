@@ -7,7 +7,7 @@
 **Skill:** `.cursor/skills/scrabble-gated-dev/SKILL.md`
 
 ```text
-LOOP|initiative=NWL23-MACONDO-ELITE|phase=S-BELIEF-SEARCH-CORE|status=ACTIVE|open_tasks=4|blocked=rung13|next=M-226|last_slice=M-225|last_gate=PASS
+LOOP|initiative=NWL23-MACONDO-ELITE|phase=S-BELIEF-SEARCH-CORE|status=ACTIVE|open_tasks=0|blocked=rung13|next=EX-224|last_slice=M-231|last_gate=PASS
 ```
 
 **Context:** Rung 13 **BLOCKED**; lead court **EX-182**. Last phase **HALT** Track C ([`M-215`](../ai-vault-scrabble/AI_Vault/experiments/M-215_search_core_reply_cal_synthesis.md)).
@@ -100,34 +100,50 @@ All tasks **M-205–M-215** checked; M-209 **HALT** (Track C). Full task bodies:
 
 **Description:** Implement the preregistered particle posterior and residual refill-count sampling, then pass weighted rack particles into Rust depth-2 search. The model must use only public information and fall back to uniform sampling on unsupported transitions.
 **Acceptance criteria:**
-- [ ] Python/Rust parity and legality tests for posterior samples and refill transitions
-- [ ] Telemetry reports posterior updates, particle count, ESS, fallbacks, and sampling time
+- [x] Python/Rust parity and legality tests for posterior samples and refill transitions
+- [x] Telemetry reports posterior updates, particle count, ESS, fallbacks, and sampling time
 **Dependencies:** M-225.
 
 ### Task M-227: EX-222 quality gates
 
 **Description:** Rebuild Rust bindings; pass focused and full pytest before panel execution; run a solved-rung guardrail after substantive engine changes.
 **Acceptance criteria:**
-- [ ] `maturin develop --release` succeeds
-- [ ] Full pytest green with no weakened floors
-- [ ] `macondo-hasty-cgp` guardrail recorded
+- [x] `maturin develop --release` succeeds
+- [x] Full pytest green with no weakened floors (425 passed, 1 skipped on `cdac583` before EX-223)
+- [x] `macondo-hasty-cgp` guardrail recorded
 **Dependencies:** M-226.
 
 ### Task M-228: EX-222 panel + timelines
 
 **Description:** Run the registered SC-RUN against `macondo-simming`; if not crushed, run the registered 20-game confirm. Replay matching seed timelines and publish full diagnostics.
 **Acceptance criteria:**
-- [ ] JSON and results md with mean spread, 95% CI, score rate, cap-hit, posterior diagnostics, and loss patterns
-- [ ] Gate classified per S4; no promotion unless significant-win confirm
+- [x] JSON and results md with mean spread, 95% CI, score rate, cap-hit, posterior diagnostics, and loss patterns
+- [x] Gate classified per S4; no promotion unless significant-win confirm
 **Dependencies:** M-227.
 
 ### Task M-229: EX-222 disposition + routing
 
 **Description:** Adopt or reject the belief package and open the next mechanism or advance the rung only if the confirm clears.
 **Acceptance criteria:**
-- [ ] Update ladder state, plan snapshot, checkpoint, and routing index
-- [ ] Keep rung 13 blocked on crushed, loss, or ambiguous evidence
+- [x] Update ladder state, plan snapshot, checkpoint, and routing index
+- [x] Keep rung 13 blocked on crushed, loss, or ambiguous evidence
 **Dependencies:** M-228.
+
+### Task M-230: EX-223 win-probability objective
+
+**Description:** Rank existing depth-2 trial values by a fixed normal-cdf win probability of the absolute margin. Constants are frozen in the EX-223 preregistration. No Macondo win-percentage table is copied.
+**Acceptance criteria:**
+- [x] Rust unit tests for the cdf and the saturation tie-break
+- [x] `search_depth2_objective=win_prob` reaches Rust search and is rejected with incompatible allocators
+**Dependencies:** M-229.
+
+### Task M-231: EX-223 screen, confirm, and disposition
+
+**Description:** Run the replacement SC-RUN on `20263961`–`20263965` after the `20263936` block aborted. Confirm on `20263961`–`20263980` because the screen was not crushed.
+**Acceptance criteria:**
+- [x] SC-RUN JSON plus results md with mean spread and 95% CI (screen +93.4, 95% CI +32.1..+154.7, not a clear)
+- [x] Confirm classified ambiguous (−10.5, 95% CI −48.9..+27.9); no rung promotion
+**Dependencies:** M-230.
 
 **Task bodies archived:** M-118–M-204 → [`archive/todo-nwl23-m118-m204-completed.md`](archive/todo-nwl23-m118-m204-completed.md).
 

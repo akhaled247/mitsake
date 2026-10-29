@@ -223,6 +223,7 @@ class SearchAgent:
         depth2_reply_score_uniform: bool = False,
         consider_exchanges: bool = False,
         depth2_pure_trials: bool = False,
+        depth2_objective: str = "spread",
     ) -> None:
         if reply_eval not in ("max_score", "max_equity", "level5_mix"):
             raise ValueError(reply_eval)
@@ -306,6 +307,16 @@ class SearchAgent:
             depth2_sequential_halving or depth2_stop99 or depth2_peg1_worlds or pair_trial_samples
         ):
             raise ValueError("depth2_pure_trials is incompatible with other depth-2 allocators")
+        if depth2_objective not in ("spread", "win_prob"):
+            raise ValueError(depth2_objective)
+        if depth2_objective == "win_prob" and rollout_depth != 2:
+            raise ValueError("depth2_objective=win_prob requires rollout_depth=2")
+        if depth2_objective == "win_prob" and (
+            depth2_sequential_halving or depth2_stop99 or depth2_pure_trials
+        ):
+            raise ValueError(
+                "depth2_objective=win_prob is incompatible with sequential_halving, stop99, and pure_depth2"
+            )
         self.rng = random.Random(seed)
         self._search_seed = seed
         self.candidates = candidates
@@ -339,6 +350,7 @@ class SearchAgent:
         self.depth2_reply_score_uniform = bool(depth2_reply_score_uniform)
         self.consider_exchanges = bool(consider_exchanges)
         self.depth2_pure_trials = bool(depth2_pure_trials)
+        self.depth2_objective = depth2_objective
         self._last_chosen_placement_key: tuple | None = None
         self.last_decision_trace: DecisionTrace | None = None
         self.last_rollout_lead: float | None = None
@@ -495,6 +507,11 @@ class SearchAgent:
             )
         if self.depth2_pure_trials and not self._rust_rollout_eligible():
             raise ValueError("depth2_pure_trials requires the rust depth-2 court")
+        if self.depth2_objective == "win_prob" and not self._rust_rollout_eligible():
+            raise ValueError(
+                "depth2_objective=win_prob requires the rust depth-2 court "
+                "(SCRABBLE_ENGINE=rust, reply_eval=max_score, rollout_utility=legacy)"
+            )
         if self._rust_rollout_eligible():
             from .native_bridge import _ensure_trie, native_search_choose, native_search_choose_depth2
 

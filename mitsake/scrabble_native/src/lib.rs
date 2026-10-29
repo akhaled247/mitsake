@@ -632,7 +632,7 @@ fn search_choose(
 }
 
 #[pyfunction]
-#[pyo3(signature = (board, rack_counts, cross_masks, unseen, opponent_rack_size, bag_count, candidates, trials, cap_ms, reject_score_sacrifice, rng_state, candidate_pool="equity", pair_trial_samples=false, depth2_equity_gap_max=None, match_margin_bias=0.0, trial_rebalance_top_k=0, leave_weighted_rack_sample=0.0, pv_placement_key=None, pv_candidate_first=false, depth2_inner_eval="score", sequential_halving=false, peg1_worlds=false, rollout_depth=2, stop99=false, reply_topk=0, reply_tau=10.0, reply_score_uniform=false, pure_depth2=false, posterior_racks=None))]
+#[pyo3(signature = (board, rack_counts, cross_masks, unseen, opponent_rack_size, bag_count, candidates, trials, cap_ms, reject_score_sacrifice, rng_state, candidate_pool="equity", pair_trial_samples=false, depth2_equity_gap_max=None, match_margin_bias=0.0, trial_rebalance_top_k=0, leave_weighted_rack_sample=0.0, pv_placement_key=None, pv_candidate_first=false, depth2_inner_eval="score", sequential_halving=false, peg1_worlds=false, rollout_depth=2, stop99=false, reply_topk=0, reply_tau=10.0, reply_score_uniform=false, pure_depth2=false, posterior_racks=None, depth2_objective="spread", initial_spread=0.0))]
 fn search_choose_depth2(
     py: Python<'_>,
     board: &[u8],
@@ -664,6 +664,8 @@ fn search_choose_depth2(
     reply_score_uniform: bool,
     pure_depth2: bool,
     posterior_racks: Option<Vec<(Vec<String>, f64)>>,
+    depth2_objective: &str,
+    initial_spread: f64,
 ) -> PyResult<(
     Option<(i32, String, usize, usize, String, Vec<(usize, usize, u8, bool)>, Vec<String>)>,
     Py<PyAny>,
@@ -724,6 +726,8 @@ fn search_choose_depth2(
         reply_score_uniform,
         pure_depth2,
         posterior_racks.as_deref(),
+        depth2_objective,
+        initial_spread,
         rng_state.into(),
         trie,
     )?;

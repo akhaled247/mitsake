@@ -721,6 +721,72 @@ fn depth2_trial_allocation(
     alloc
 }
 
+const WIN_PROB_TEMPO: f64 = 8.0;
+const WIN_PROB_SATURATION: f64 = 0.005;
+const WIN_PROB_TIE_EPS: f64 = 1e-9;
+
+fn erf_approx(x: f64) -> f64 {
+    // Abramowitz and Stegun 7.1.26. Public numerical approximation, not a copied table.
+    let sign = if x < 0.0 { -1.0 } else { 1.0 };
+    let x = x.abs();
+    let t = 1.0 / (1.0 + 0.3275911 * x);
+    let y = 1.0
+        - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t
+            + 0.254829592)
+            * t
+            * (-x * x).exp();
+    sign * y
+}
+
+fn win_prob_from_margin(margin: f64, tiles_unseen: usize) -> f64 {
+    if tiles_unseen == 0 {
+        if margin > 0.0 {
+            1.0
+        } else if margin < 0.0 {
+            0.0
+        } else {
+            0.5
+        }
+    } else {
+        let sigma = (18.0 + 8.0 * (tiles_unseen as f64).sqrt()).max(12.0);
+        let z = (margin - WIN_PROB_TEMPO) / sigma;
+        0.5 * (1.0 + erf_approx(z / std::f64::consts::SQRT_2))
+    }
+}
+
+fn win_probs_indistinguishable(left: f64, right: f64) -> bool {
+    if (left - right).abs() <= WIN_PROB_TIE_EPS {
+        return true;
+    }
+    let certain = 1.0 - WIN_PROB_SATURATION;
+    (left > certain && right > certain) || (left < WIN_PROB_SATURATION && right < WIN_PROB_SATURATION)
+}
+
+fn win_prob_beats(win: f64, equity: f64, best_win: f64, best_equity: f64) -> bool {
+    if win_probs_indistinguishable(win, best_win) {
+        equity > best_equity
+    } else {
+        win > best_win
+    }
+}
+
+fn accumulate_trial(
+    totals: &mut [f64],
+    equity_totals: &mut [f64],
+    index: usize,
+    legacy_value: f64,
+    win_prob: bool,
+    initial_spread: f64,
+    tiles_unseen: usize,
+) {
+    equity_totals[index] += legacy_value;
+    totals[index] += if win_prob {
+        win_prob_from_margin(initial_spread + legacy_value, tiles_unseen)
+    } else {
+        legacy_value
+    };
+}
+
 fn evaluate_depth2_candidate_trial_world(
     py: Python<'_>,
     rng: &mut Py<PyAny>,
@@ -749,44 +815,72 @@ fn evaluate_depth2_candidate_trial_world(
     opponent_rack_size: usize,
     trie: &Trie,
     margin_bias: f64,
+    win_prob: bool,
+    initial_spread: f64,
+    tiles_unseen: usize,
+    equity_totals: &mut [f64],
 ) -> PyResult<()> {
     if *cap_hit {
         *trials_fallback += 1;
-        totals[cand_index] += legacy_trial_value(
-            &afters[cand_index],
-            play,
-            rack_counts,
-            sampled,
-            &after_masks[cand_index],
-            trie,
-        ) + margin_bias;
+        accumulate_trial(
+            totals,
+            equity_totals,
+            cand_index,
+            legacy_trial_value(
+                &afters[cand_index],
+                play,
+                rack_counts,
+                sampled,
+                &after_masks[cand_index],
+                trie,
+            ) + margin_bias,
+            win_prob,
+            initial_spread,
+            tiles_unseen,
+        );
         return Ok(());
     }
     if cap_reached(started, cap_ms) {
         *cap_hit = true;
         *trials_fallback += 1;
-        totals[cand_index] += legacy_trial_value(
-            &afters[cand_index],
-            play,
-            rack_counts,
-            sampled,
-            &after_masks[cand_index],
-            trie,
-        ) + margin_bias;
+        accumulate_trial(
+            totals,
+            equity_totals,
+            cand_index,
+            legacy_trial_value(
+                &afters[cand_index],
+                play,
+                rack_counts,
+                sampled,
+                &after_masks[cand_index],
+                trie,
+            ) + margin_bias,
+            win_prob,
+            initial_spread,
+            tiles_unseen,
+        );
         return Ok(());
     }
     let legal = sampled.len() == opponent_rack_size
         && multiset_legal_sample(unseen, sampled);
     if !legal {
         *trials_fallback += 1;
-        totals[cand_index] += legacy_trial_value(
-            &afters[cand_index],
-            play,
-            rack_counts,
-            sampled,
-            &after_masks[cand_index],
-            trie,
-        ) + margin_bias;
+        accumulate_trial(
+            totals,
+            equity_totals,
+            cand_index,
+            legacy_trial_value(
+                &afters[cand_index],
+                play,
+                rack_counts,
+                sampled,
+                &after_masks[cand_index],
+                trie,
+            ) + margin_bias,
+            win_prob,
+            initial_spread,
+            tiles_unseen,
+        );
         return Ok(());
     }
     let rng_before = rng.clone_ref(py);
@@ -815,7 +909,15 @@ fn evaluate_depth2_candidate_trial_world(
             Ok((value, completed, new_rng)) => {
                 if completed {
                     *rng = new_rng;
-                    totals[cand_index] += value + margin_bias;
+                    accumulate_trial(
+                        totals,
+                        equity_totals,
+                        cand_index,
+                        value + margin_bias,
+                        win_prob,
+                        initial_spread,
+                        tiles_unseen,
+                    );
                     *trials_full += 1;
                     return Ok(());
                 }
@@ -828,14 +930,22 @@ fn evaluate_depth2_candidate_trial_world(
             }
         }
     *trials_fallback += 1;
-    totals[cand_index] += legacy_trial_value(
-        &afters[cand_index],
-        play,
-        rack_counts,
-        sampled,
-        &after_masks[cand_index],
-        trie,
-    ) + margin_bias;
+    accumulate_trial(
+        totals,
+        equity_totals,
+        cand_index,
+        legacy_trial_value(
+            &afters[cand_index],
+            play,
+            rack_counts,
+            sampled,
+            &after_masks[cand_index],
+            trie,
+        ) + margin_bias,
+        win_prob,
+        initial_spread,
+        tiles_unseen,
+    );
     Ok(())
 }
 
@@ -866,6 +976,10 @@ fn evaluate_depth2_candidate_trial(
     opponent_rack_size: usize,
     trie: &Trie,
     margin_bias: f64,
+    win_prob: bool,
+    initial_spread: f64,
+    tiles_unseen: usize,
+    equity_totals: &mut [f64],
 ) -> PyResult<()> {
     evaluate_depth2_candidate_trial_world(
         py,
@@ -895,6 +1009,10 @@ fn evaluate_depth2_candidate_trial(
         opponent_rack_size,
         trie,
         margin_bias,
+        win_prob,
+        initial_spread,
+        tiles_unseen,
+        equity_totals,
     )
 }
 
@@ -928,6 +1046,8 @@ pub fn search_choose_depth2(
     reply_score_uniform: bool,
     pure_depth2: bool,
     posterior_racks: Option<&[(Vec<String>, f64)]>,
+    depth2_objective: &str,
+    initial_spread: f64,
     rng_state: Py<PyAny>,
     trie: &Trie,
 ) -> PyResult<(Option<ScoredPlacement>, Py<PyAny>, Depth2DecisionStats)> {
@@ -942,6 +1062,21 @@ pub fn search_choose_depth2(
             )))
         }
     };
+    let win_prob = match depth2_objective {
+        "spread" => false,
+        "win_prob" => true,
+        other => {
+            return Err(PyValueError::new_err(format!(
+                "unknown depth2_objective: {other}"
+            )))
+        }
+    };
+    if win_prob && (sequential_halving || stop99 || pure_depth2) {
+        return Err(PyValueError::new_err(
+            "win_prob objective is incompatible with sequential_halving, stop99, and pure_depth2",
+        ));
+    }
+    let tiles_unseen = bag_count.saturating_add(opponent_rack_size);
     let all = generate_plays_all(board, rack_counts, cross_masks, trie);
     if all.plays.is_empty() {
         return Ok((
@@ -1012,6 +1147,7 @@ pub fn search_choose_depth2(
 
     let started = Instant::now();
     let mut totals = vec![0.0f64; ranked.len()];
+    let mut equity_totals = vec![0.0f64; ranked.len()];
     let mut cap_hit = false;
     let mut trials_full = 0u32;
     let mut trials_fallback = 0u32;
@@ -1101,6 +1237,10 @@ pub fn search_choose_depth2(
                     opponent_rack_size,
                     trie,
                     match_margin_bias,
+                    win_prob,
+                    initial_spread,
+                    tiles_unseen,
+                    &mut equity_totals,
                 )?;
             }
         }
@@ -1153,6 +1293,10 @@ pub fn search_choose_depth2(
                 opponent_rack_size,
                 trie,
                 match_margin_bias,
+                win_prob,
+                initial_spread,
+                tiles_unseen,
+                &mut equity_totals,
             )?;
             counts[cand_index] = 1;
         }
@@ -1208,6 +1352,10 @@ pub fn search_choose_depth2(
                     opponent_rack_size,
                     trie,
                     match_margin_bias,
+                    win_prob,
+                    initial_spread,
+                    tiles_unseen,
+                    &mut equity_totals,
                 )?;
                 counts[cand_index] += 1;
             }
@@ -1271,6 +1419,10 @@ pub fn search_choose_depth2(
                         opponent_rack_size,
                         trie,
                         match_margin_bias,
+                        win_prob,
+                        initial_spread,
+                        tiles_unseen,
+                        &mut equity_totals,
                     )?;
                     counts[cand_index] += 1;
                 }
@@ -1380,6 +1532,10 @@ pub fn search_choose_depth2(
                     opponent_rack_size,
                     trie,
                     match_margin_bias,
+                    win_prob,
+                    initial_spread,
+                    tiles_unseen,
+                    &mut equity_totals,
                 )?;
             }
         }
@@ -1422,6 +1578,10 @@ pub fn search_choose_depth2(
                     opponent_rack_size,
                     trie,
                     match_margin_bias,
+                    win_prob,
+                    initial_spread,
+                    tiles_unseen,
+                    &mut equity_totals,
                 )?;
             }
         }
@@ -1464,6 +1624,10 @@ pub fn search_choose_depth2(
                     opponent_rack_size,
                     trie,
                     match_margin_bias,
+                    win_prob,
+                    initial_spread,
+                    tiles_unseen,
+                    &mut equity_totals,
                 )?;
             }
         }
@@ -1471,6 +1635,7 @@ pub fn search_choose_depth2(
 
     let mut best = equity_top.clone();
     let mut best_value = -1e18f64;
+    let mut best_equity = -1e18f64;
     for (cand_index, play) in ranked.iter().enumerate() {
         let n_eval = if sequential_halving {
             sh_counts[cand_index]
@@ -1487,8 +1652,17 @@ pub fn search_choose_depth2(
             continue;
         }
         let mean = totals[cand_index] / n_eval as f64;
-        if mean > best_value {
+        let mean_equity = equity_totals[cand_index] / n_eval as f64;
+        let replace = if !win_prob {
+            mean > best_value
+        } else if best_value < -1.0 {
+            true
+        } else {
+            win_prob_beats(mean, mean_equity, best_value, best_equity)
+        };
+        if replace {
             best_value = mean;
+            best_equity = mean_equity;
             best = play.clone();
         }
     }
@@ -1507,7 +1681,9 @@ pub fn search_choose_depth2(
 
 #[cfg(test)]
 mod paired_world_tests {
-    use super::{bag_total, draw_tiles_from_world, BagVec};
+    use super::{
+        bag_total, draw_tiles_from_world, win_prob_beats, win_prob_from_margin, BagVec,
+    };
 
     #[test]
     fn candidates_consume_the_same_world_draw_order_without_replacement() {
@@ -1531,5 +1707,26 @@ mod paired_world_tests {
         assert_eq!(a_last, vec!["E"]);
         assert_eq!(bag_total(&bag_a), 0);
         assert_eq!(bag_total(&bag_b), 0);
+    }
+
+    #[test]
+    fn win_prob_margin_is_monotone_and_hard_at_zero_tiles() {
+        assert_eq!(win_prob_from_margin(0.0, 0), 0.5);
+        assert_eq!(win_prob_from_margin(3.0, 0), 1.0);
+        assert_eq!(win_prob_from_margin(-3.0, 0), 0.0);
+        let low = win_prob_from_margin(-40.0, 40);
+        let mid = win_prob_from_margin(0.0, 40);
+        let high = win_prob_from_margin(80.0, 40);
+        assert!(low < mid && mid < high);
+        assert!(low < 0.5 && high > 0.7);
+        assert!(win_prob_from_margin(400.0, 8) > 0.99);
+    }
+
+    #[test]
+    fn saturated_win_probs_break_ties_by_equity() {
+        assert!(!win_prob_beats(0.999, 10.0, 0.997, 40.0));
+        assert!(win_prob_beats(0.998, 55.0, 0.997, 40.0));
+        assert!(!win_prob_beats(0.2, 50.0, 0.6, 1.0));
+        assert!(win_prob_beats(0.61, 1.0, 0.60, 80.0));
     }
 }

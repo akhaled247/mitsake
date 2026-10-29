@@ -85,6 +85,7 @@ def _court_agent(game_seed: int, overrides: dict[str, Any]) -> "SearchAgent":
         depth2_reply_topk=int(overrides.get("reply_topk", 0)),
         depth2_reply_tau=float(overrides.get("reply_tau", 10.0)),
         pair_trial_samples=bool(overrides.get("pair_trial_samples", False)),
+        depth2_objective=str(overrides.get("depth2_objective", "spread")),
     )
 
 
@@ -462,6 +463,12 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--reply-tau", type=float, default=None)
     parser.add_argument("--stop99", action="store_true", help="EX-214")
     parser.add_argument("--pair-trial-samples", action="store_true", help="EX-220 paired complete worlds")
+    parser.add_argument(
+        "--depth2-objective",
+        choices=("spread", "win_prob"),
+        default=None,
+        help="EX-223 win-probability ranking",
+    )
     args = parser.parse_args(argv)
     overrides: dict[str, Any] = {}
     if args.inner_eval:
@@ -490,6 +497,8 @@ def main(argv: list[str] | None = None) -> int:
         overrides["stop99"] = True
     if args.pair_trial_samples:
         overrides["pair_trial_samples"] = True
+    if args.depth2_objective is not None:
+        overrides["depth2_objective"] = args.depth2_objective
     out = args.jsonl_out or (
         AI_VAULT_ROOT / "experiments" / "traces" / f"{args.timeline_id}.jsonl"
     )

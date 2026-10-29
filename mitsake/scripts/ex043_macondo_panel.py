@@ -73,6 +73,12 @@ def main(argv: list[str] | None = None) -> int:
         help="Expand exact empty-bag solve to this total rack-tile threshold (EX-221)",
     )
     parser.add_argument(
+        "--search-depth2-objective",
+        choices=("spread", "win_prob"),
+        default="spread",
+        help="Rank depth-2 trials by mean spread or mean win probability (EX-223)",
+    )
+    parser.add_argument(
         "--search-opponent-rack-model",
         choices=("uniform", "observed_play_posterior"),
         default="uniform",
@@ -275,6 +281,7 @@ def main(argv: list[str] | None = None) -> int:
     search_depth2_reply_score_uniform = bool(args.search_depth2_reply_score_uniform)
     search_consider_exchanges = bool(args.search_consider_exchanges)
     search_depth2_pure_trials = bool(args.search_depth2_pure_trials)
+    search_depth2_objective = str(args.search_depth2_objective)
     search_pair_trial_samples = bool(args.search_pair_trial_samples)
     started = time.perf_counter()
     games: list[dict] = []
@@ -314,6 +321,7 @@ def main(argv: list[str] | None = None) -> int:
             search_pair_trial_samples=search_pair_trial_samples,
             search_consider_exchanges=search_consider_exchanges,
             search_depth2_pure_trials=search_depth2_pure_trials,
+            search_depth2_objective=search_depth2_objective,
         )
         games.append(row)
         print(
@@ -352,6 +360,7 @@ def main(argv: list[str] | None = None) -> int:
         search_consider_exchanges=search_consider_exchanges,
         search_depth2_pure_trials=search_depth2_pure_trials,
     )
+    report["search_depth2_objective"] = search_depth2_objective
     report["experiment_id"] = ex_id
     report["opponent_bot"] = opp.opponent_id
     report["macondo_bot_code"] = opp.bot_code

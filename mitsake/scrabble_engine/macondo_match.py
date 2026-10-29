@@ -53,6 +53,7 @@ def _search_agent(
     pair_trial_samples: bool = False,
     consider_exchanges: bool = False,
     depth2_pure_trials: bool = False,
+    depth2_objective: str = "spread",
 ) -> SearchAgent:
     return SearchAgent(
         seed=game_seed,
@@ -82,6 +83,7 @@ def _search_agent(
         pair_trial_samples=pair_trial_samples,
         consider_exchanges=consider_exchanges,
         depth2_pure_trials=depth2_pure_trials,
+        depth2_objective=depth2_objective,
     )
 
 
@@ -122,6 +124,7 @@ def play_search_vs_macondo(
     search_pair_trial_samples: bool = False,
     search_consider_exchanges: bool = False,
     search_depth2_pure_trials: bool = False,
+    search_depth2_objective: str = "spread",
 ) -> dict:
     """Search sits on even ``game_index`` (match_eval seat rule)."""
     spec = opponent_spec or get_macondo_opponent(opponent_id)
@@ -155,6 +158,7 @@ def play_search_vs_macondo(
         pair_trial_samples=search_pair_trial_samples,
         consider_exchanges=search_consider_exchanges,
         depth2_pure_trials=search_depth2_pure_trials,
+        depth2_objective=search_depth2_objective,
     )
     started = time.perf_counter()
 

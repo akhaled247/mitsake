@@ -7,7 +7,7 @@ agent_load: default
 # Agent current — routing only
 
 ```text
-LOOP|initiative=NWL23-MACONDO-ELITE|phase=S-BELIEF-SEARCH-CORE|status=ACTIVE|open_tasks=4|blocked=rung13|next=M-226|last_slice=M-225|last_gate=PASS
+LOOP|initiative=NWL23-MACONDO-ELITE|phase=S-BELIEF-SEARCH-CORE|status=ACTIVE|open_tasks=0|blocked=rung13|next=EX-224|last_slice=M-231|last_gate=PASS
 ```
 
 | Field | Value |
@@ -18,6 +18,6 @@ LOOP|initiative=NWL23-MACONDO-ELITE|phase=S-BELIEF-SEARCH-CORE|status=ACTIVE|ope
 | Exit synthesis | [`M-215_search_core_reply_cal_synthesis.md`](experiments/M-215_search_core_reply_cal_synthesis.md) |
 | Ladder | Rung 13 **BLOCKED** |
 
-**Checkpoint:** [`session113 EX-220/221`](session_checkpoints/2026-10-27-session113-ex220-ex221-paired-worlds-endgame.md)
+**Checkpoint:** [`session114 EX-222/223`](session_checkpoints/2026-10-28-session114-ex222-disposition-ex223-winprob.md)
 
-**Next:** EX-220 and EX-221 were crushed; no promotion. M-226 implements the preregistered EX-222 public-play-conditioned rack posterior on fresh seeds `20263901`-`20263920`.
+**Next:** EX-223 confirm is ambiguous (−10.5, 95% CI −48.9..+27.9). The +93.4 screen did not hold. Rung 13 stays blocked. Do not retune the win-probability constants. Next fresh seeds start at `20263981`.

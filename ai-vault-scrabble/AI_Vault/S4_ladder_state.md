@@ -1,6 +1,6 @@
 # S4 Macondo ladder state
 
-Updated: 2026-10-27 session 113 (rung 13 remains **BLOCKED**; EX-220/221 screens crushed, no promotion)
+Updated: 2026-10-28 session 114 (rung 13 remains **BLOCKED**; EX-223 confirm ambiguous, no promotion)
 
 ## NWL23 re-climb (`NWL23-MACONDO-ELITE`)
 
@@ -8,12 +8,12 @@ Updated: 2026-10-27 session 113 (rung 13 remains **BLOCKED**; EX-220/221 screens
 | --- | --- |
 | Lexicon | NWL23 default |
 | `ladder_search_depth` | **1** (EX-091 ambiguous) |
-| **Formal ladder head** | Rung 13 **BLOCKED**; best 10g confirms EX-178 **+21.9** / EX-182 **+15.3** remain ambiguous. EX-220/221 5g screens crushed; neither promotes. |
+| **Formal ladder head** | Rung 13 **BLOCKED**. EX-223 20g confirm **−10.5** (95% CI **−48.9 to +27.9**), score rate 0.35, ambiguous. Screen +93.4 did not hold. |
 | **Ladder court kwargs** | `equity_lead_floor=1e9` (`NWL23_EQUITY_STATIC_LEAD_FLOOR`); NWL23 klv2 equity without TW exposure |
 | Lua HASTY (non-formal) | EX-092/097/098 — historical; do not use for NWL23 formal clear |
 | Probes through level5 | EX-093–096 (several **significant_win**); do **not** substitute for clearing rung 1 |
 | Level5-prob | EX-096 **ambiguous** (+2.2); formal re-probe deferred until rung 1 cleared |
-| Next | EX-222 public-play-conditioned rack posterior; preregistered seeds `20263901`-`20263920` |
+| Next | New mechanism on seeds from `20263981`. Do not retune EX-223 win-probability constants. |
 
 | Rung | Opponent | NWL23 status | Evidence |
 | --- | --- | --- | --- |
@@ -24,7 +24,7 @@ Updated: 2026-10-27 session 113 (rung 13 remains **BLOCKED**; EX-220/221 screens
 | 4–7 | level1–4 common | **CLEARED** | EX-128–131 |
 | 8–11 | level1–4 prob | **CLEARED** | EX-132–134, EX-137 |
 | 12 | `macondo-level5-prob` | **CLEARED** | EX-151 **+58.7** (CI **+23.0** to **+94.4**); EX-152 confirm **+82.8** (CI **+6.4** to **+159.2**). Panel court: depth-2 @ 1200 ms, k=8, no equity floor |
-| 13 | `macondo-simming` | **BLOCKED** | Best 10g confirms remain EX-178 +21.9 / EX-182 +15.3 (ambiguous); EX-220 5g −56.0 crushed; EX-221 5g −101.4 crushed. No `significant_win`. |
+| 13 | `macondo-simming` | **BLOCKED** | EX-223 20g **−10.5** (95% CI **−48.9 to +27.9**), ambiguous. EX-222 20g +5.2 ambiguous. No `significant_win`. |
 | 14+ | simming variants / elite | **deferred** | Until rung 13 clear or disposition skip |
 
 ```text

@@ -4,7 +4,7 @@
 **Active phase:** **`S-BELIEF-SEARCH-CORE`** (M-216-M-229)
 **Last phase:** **`S-SEARCH-CORE-REPLY-CAL`** (M-205–M-215) **DONE** 2026-10-25 — M-209 **HALT**; **EX-204** not run  
 **Earlier phases:** M-1–M-204 **DONE** — see [phase index](#phase-index-detail-in-archive) and [`archive/plan-nwl23-phases-historical.md`](archive/plan-nwl23-phases-historical.md)  
-**Status:** rung 12 **CLEARED**; rung 13 **BLOCKED** (EX-221 −101.4, 95% CI −161.9..−40.9, crushed); M-226 active
+**Status:** rung 12 **CLEARED**; rung 13 **BLOCKED** (EX-223 confirm −10.5, 95% CI −48.9..+27.9, ambiguous; screen +93.4 did not hold)
 **Quality contract:** [`CONSTRAINTS.md`](../CONSTRAINTS.md)  
 **Task list:** [`tasks/todo.md`](todo.md)  
 **Specs:** [`docs/spec/SPEC-rung13-rust-court.md`](../docs/spec/SPEC-rung13-rust-court.md), [`CAPABILITY-MAP-rung13-rust-court.md`](../CAPABILITY-MAP-rung13-rust-court.md), [`docs/spec/SPEC-engine-core-v2.md`](../docs/spec/SPEC-engine-core-v2.md), [`docs/spec/strength-phase-s4-macondo-ladder.md`](../docs/spec/strength-phase-s4-macondo-ladder.md), [`docs/plan/benchmark-opponents.md`](../docs/plan/benchmark-opponents.md), [`docs/plan/benchmark-seeds.md`](../docs/plan/benchmark-seeds.md)  
@@ -19,10 +19,10 @@
 | Item | Value |
 | --- | --- |
 | Rung 12 | **CLEARED** (EX-151/152) |
-| Rung 13 | **BLOCKED** -- need **`significant_win`** confirm; EX-220 paired worlds **crushed** (−56.0, 95% CI −120.0..+8.0); EX-221 expanded exact endgame **crushed** (−101.4, 95% CI −161.9..−40.9) |
-| Active phase | **S-BELIEF-SEARCH-CORE** -- M-216-M-225 dispositions/prereg complete; EX-221 activated in 4/5 games (5 solves, 669,717 nodes, 42.13s), but the worst screen loss happened before exact search and a replay solve took 7.76s; M-226 public-play-conditioned rack posterior is next |
+| Rung 13 | **BLOCKED** -- need **`significant_win`** confirm. EX-223 20g **−10.5** (95% CI **−48.9..+27.9**), score rate 0.35, ambiguous. Screen was +93.4 (95% CI +32.1..+154.7) and did not hold. EX-222 20g +5.2 ambiguous. |
+| Active phase | **S-BELIEF-SEARCH-CORE** -- M-226-M-231 closed. `search_depth2_objective=win_prob` stays default-off. Do not retune its sigma or tempo. |
 | Last phase | **S-SEARCH-CORE-REPLY-CAL** DONE — M-209 **HALT** Track C; **EX-204** not run |
-| Next seeds | EX-222 registered `20263901`-`20263920`; guardrail blocks `20263921`-`20263930` consumed; next new block begins `20263931` |
+| Next seeds | EX-223 confirm `20263961`-`20263980` consumed. Aborted block `20263936`-`20263940` consumed. Guardrail `20263956`-`20263960` still unused. Next fresh block begins `20263981`. |
 | Frozen simming court (panel) | **EX-182** — rust depth-2 @ 1200 ms, `search_candidates=8` (see vault **EX-182** prereg) |
 | Static rung 12 court | **EX-151** package |
 | Deferred | Rungs 14–18, **M-20+** until rung 13 clear |

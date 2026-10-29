@@ -307,6 +307,9 @@ Add new blocks below as panels are registered (e.g. `20261641` for the next 40-g
 | EX-220 guardrail | EX-220 paired complete-world court vs `macondo-hasty-cgp` | `20263921` | **5g** `20263921`–`20263925`; post-change regression guardrail |
 | EX-221 guardrail | EX-221 threshold-10 exact-endgame court vs `macondo-hasty-cgp` | `20263926` | **Attempted, incomplete** `20263926`–`20263930`; stopped in first exact solve near 3.7 GB; no panel artifact/classification; block consumed and never reuse |
 | EX-222 guardrail | EX-222 public-play-conditioned opponent rack posterior vs `macondo-hasty-cgp` | `20263931` | **5g** `20263931`–`20263935`; post-change regression guardrail |
+| EX-223 attempt 1 | EX-182 + **`search_depth2_objective=win_prob`** vs `macondo-simming` | `20263936` | **Aborted, no JSON.** Game 1 seed `20263936` finished spread +65; game 2 hit a 1200s Macondo subprocess timeout while a full pytest shared the machine. Block consumed. Not a strength result. |
+| EX-223 | Same court, replacement screen after the operational abort | `20263961` | SC-RUN **5g** `20263961`–`20263965`; preregistered **20g confirm** `20263961`–`20263980` if SC-RUN is not crushed; same-seed timelines; prereg `EX-223_depth2_win_prob_preregistration.md` |
+| EX-223 guardrail | EX-223 win-probability court vs `macondo-hasty-cgp` | `20263956` | **5g** `20263956`–`20263960`; post-change regression guardrail |
 | Rule | New block per probe / improvement re-test; do not reuse `20261901`–`20261940` for adoption claims |
 | Opponent | `--macondo-opponent` from `LADDER_ORDER` in `benchmark-opponents.md` |
 | Spec | `docs/spec/strength-phase-s4-macondo-ladder.md` |
