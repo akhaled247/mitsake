@@ -56,7 +56,7 @@ def _t_interval(values: list[float]) -> list[float] | None:
 
 def audit(panel_path: Path, trace_path: Path, experiment_id: str) -> dict:
     panel, valid, excluded, raw_count = load_source(
-        experiment_id, panel_path, trace_path, allow_search_rack=True
+        experiment_id, panel_path.resolve(), trace_path.resolve(), allow_search_rack=True
     )
     games = []
     total_search_turns = 0
