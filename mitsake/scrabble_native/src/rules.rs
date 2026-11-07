@@ -7,7 +7,7 @@ pub const TILE_COUNT: usize = 100;
 pub const ENDGAME_DOUBLE: &str = "wespa_double";
 pub const ENDGAME_TRANSFER: &str = "transfer";
 
-static LETTER_VALUES: [i32; 26] = [
+pub const LETTER_VALUES: [i32; 26] = [
     1, 3, 3, 2, 1, 4, 2, 4, 1, 8, 5, 1, 3, 1, 1, 3, 10, 1, 1, 1, 1, 4, 4, 8, 4, 10,
 ];
 

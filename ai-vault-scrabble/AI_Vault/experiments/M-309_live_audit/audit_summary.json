@@ -1,0 +1,729 @@
+{
+  "audit": {
+    "EX-263": {
+      "panel_json": "bench-external/EX-263_live_telemetry_20265486_5games.json",
+      "live_trace": "traces/EX-263_live_telemetry_20265486.jsonl",
+      "panel_scheduled_games": 5,
+      "panel_truncated_games": 0,
+      "trace_rows_total": 120,
+      "trace_rows_for_experiment": 120,
+      "valid_games": 5,
+      "excluded_games": [],
+      "court": {
+        "candidates": 12,
+        "trials": 8,
+        "search_rollout_depth": 2,
+        "search_rollout_depth_ms_cap": 1200.0,
+        "search_candidate_pool": "equity_score_union",
+        "search_opponent_rack_model": "uniform",
+        "search_depth2_objective": "spread"
+      }
+    },
+    "EX-264": {
+      "panel_json": "bench-external/EX-264_live_reply_exposure_20265491_20games.json",
+      "live_trace": "traces/EX-264_live_reply_exposure_20265491.jsonl",
+      "panel_scheduled_games": 20,
+      "panel_truncated_games": 0,
+      "trace_rows_total": 516,
+      "trace_rows_for_experiment": 516,
+      "valid_games": 20,
+      "excluded_games": [],
+      "court": {
+        "candidates": 12,
+        "trials": 48,
+        "search_rollout_depth": 2,
+        "search_rollout_depth_ms_cap": 6000.0,
+        "search_candidate_pool": "equity_score_union",
+        "search_opponent_rack_model": "uniform",
+        "search_depth2_objective": "spread"
+      }
+    }
+  },
+  "valid_games_total": 25,
+  "excluded_games_total": 0,
+  "valid_turns_total": 636,
+  "excluded_turns_total": 0,
+  "by_experiment": {
+    "EX-263": {
+      "valid_games": 5,
+      "valid_turns": 120,
+      "search_decisions": 60,
+      "actual_replies": 58,
+      "loss_games": 3,
+      "final_spread_mean": 37.6,
+      "final_spread_game_bootstrap_95_ci": [
+        -49.4,
+        137.0
+      ],
+      "late_entry_ahead_games": 3,
+      "late_entry_behind_games": 2,
+      "late_entry_ahead_losses": 1,
+      "late_entry_behind_losses": 2,
+      "reply_score": {
+        "mean": 33.034,
+        "median": 29.0,
+        "p75": 41.25,
+        "p90": 72.0,
+        "p95": 76.75,
+        "max": 99,
+        "ge70_count": 7,
+        "ge70_rate": 0.1207
+      },
+      "consecutive_two_reply_sum": {
+        "count": 53,
+        "mean": 65.189,
+        "median": 55.0,
+        "p90": 105.2,
+        "max": 130
+      },
+      "lead_flips": {
+        "count": 14,
+        "rate": 0.2414
+      },
+      "reply_score_percentile_by_game_mean_bootstrap_95_ci": [
+        28.714,
+        38.302
+      ],
+      "spread_by_actor": {
+        "search": {
+          "moves": 60,
+          "before": {
+            "mean": 14.233,
+            "median": -2.0,
+            "p10": -64.2,
+            "p90": 164.5
+          },
+          "after": {
+            "mean": 49.833,
+            "median": 24.5,
+            "p10": -23.6,
+            "p90": 218.5
+          },
+          "move_delta": {
+            "mean": 35.6,
+            "median": 29.0,
+            "p10": 15.9,
+            "p90": 70.2
+          }
+        },
+        "macondo-simming": {
+          "moves": 60,
+          "before": {
+            "mean": 48.4,
+            "median": 22.5,
+            "p10": -23.6,
+            "p90": 218.5
+          },
+          "after": {
+            "mean": 15.933,
+            "median": -4.5,
+            "p10": -66.5,
+            "p90": 196.9
+          },
+          "move_delta": {
+            "mean": -32.467,
+            "median": -27.5,
+            "p10": -72.0,
+            "p90": -10.8
+          }
+        }
+      },
+      "by_phase": {
+        "late": {
+          "replies": 13,
+          "mean_reply_score": 34.615,
+          "ge70": 2,
+          "lead_flips": 2,
+          "mean_spread_before": 47.231,
+          "mean_spread_after": 12.615,
+          "mean_spread_delta": -34.615,
+          "loss_games": 3
+        },
+        "midgame": {
+          "replies": 29,
+          "mean_reply_score": 32.69,
+          "ge70": 2,
+          "lead_flips": 7,
+          "mean_spread_before": 65.69,
+          "mean_spread_after": 33,
+          "mean_spread_delta": -32.69,
+          "loss_games": 3
+        },
+        "opening": {
+          "replies": 16,
+          "mean_reply_score": 32.375,
+          "ge70": 3,
+          "lead_flips": 5,
+          "mean_spread_before": 24.062,
+          "mean_spread_after": -8.312,
+          "mean_spread_delta": -32.375,
+          "loss_games": 3
+        }
+      },
+      "by_bag_bin": {
+        "0-14": {
+          "replies": 13,
+          "mean_reply_score": 34.615,
+          "ge70": 2,
+          "lead_flips": 2,
+          "mean_spread_before": 47.231,
+          "mean_spread_after": 12.615,
+          "mean_spread_delta": -34.615,
+          "loss_games": 3
+        },
+        "15-30": {
+          "replies": 10,
+          "mean_reply_score": 37.5,
+          "ge70": 2,
+          "lead_flips": 2,
+          "mean_spread_before": 92,
+          "mean_spread_after": 54.5,
+          "mean_spread_delta": -37.5,
+          "loss_games": 3
+        },
+        "31-60": {
+          "replies": 19,
+          "mean_reply_score": 30.158,
+          "ge70": 0,
+          "lead_flips": 5,
+          "mean_spread_before": 51.842,
+          "mean_spread_after": 21.684,
+          "mean_spread_delta": -30.158,
+          "loss_games": 3
+        },
+        "61+": {
+          "replies": 16,
+          "mean_reply_score": 32.375,
+          "ge70": 3,
+          "lead_flips": 5,
+          "mean_spread_before": 24.062,
+          "mean_spread_after": -8.312,
+          "mean_spread_delta": -32.375,
+          "loss_games": 3
+        }
+      },
+      "by_score_margin": {
+        "-50..-1": {
+          "replies": 14,
+          "mean_reply_score": 32.357,
+          "ge70": 2,
+          "lead_flips": 0,
+          "mean_spread_before": -18.5,
+          "mean_spread_after": -50.857,
+          "mean_spread_delta": -32.357,
+          "loss_games": 2
+        },
+        "-99..-51": {
+          "replies": 3,
+          "mean_reply_score": 26,
+          "ge70": 0,
+          "lead_flips": 0,
+          "mean_spread_before": -71,
+          "mean_spread_after": -97,
+          "mean_spread_delta": -26,
+          "loss_games": 1
+        },
+        "1..49": {
+          "replies": 21,
+          "mean_reply_score": 30.905,
+          "ge70": 2,
+          "lead_flips": 11,
+          "mean_spread_before": 22.19,
+          "mean_spread_after": -8.714,
+          "mean_spread_delta": -30.905,
+          "loss_games": 3
+        },
+        "100+": {
+          "replies": 11,
+          "mean_reply_score": 27.273,
+          "ge70": 1,
+          "lead_flips": 0,
+          "mean_spread_before": 205.818,
+          "mean_spread_after": 178.545,
+          "mean_spread_delta": -27.273,
+          "loss_games": 0
+        },
+        "50..99": {
+          "replies": 9,
+          "mean_reply_score": 48.444,
+          "ge70": 2,
+          "lead_flips": 3,
+          "mean_spread_before": 71.778,
+          "mean_spread_after": 23.333,
+          "mean_spread_delta": -48.444,
+          "loss_games": 2
+        }
+      },
+      "associations": {
+        "single_reply_drop_ge70": 7,
+        "cumulative_two_reply_sum_ge100": 10,
+        "lead_lost_on_reply": 14,
+        "games_with_single_reply_ge70": 5,
+        "games_with_two_reply_sum_ge100": 5,
+        "games_with_lead_lost": 4,
+        "late_reply_turns": 13,
+        "late_reply_games_final_loss": 3,
+        "single_70plus_game_rate_ci95": [
+          0.5655,
+          1.0
+        ],
+        "lead_lost_game_rate_ci95": [
+          0.3755,
+          0.9638
+        ],
+        "cumulative_100plus_game_rate_ci95": [
+          0.5655,
+          1.0
+        ],
+        "late_loss_game_rate_ci95": [
+          0.2307,
+          0.8824
+        ]
+      }
+    },
+    "EX-264": {
+      "valid_games": 20,
+      "valid_turns": 516,
+      "search_decisions": 255,
+      "actual_replies": 251,
+      "loss_games": 13,
+      "final_spread_mean": -18.8,
+      "final_spread_game_bootstrap_95_ci": [
+        -52.25,
+        16.851
+      ],
+      "late_entry_ahead_games": 6,
+      "late_entry_behind_games": 14,
+      "late_entry_ahead_losses": 1,
+      "late_entry_behind_losses": 12,
+      "reply_score": {
+        "mean": 32.773,
+        "median": 26.0,
+        "p75": 41.0,
+        "p90": 76.0,
+        "p95": 84.0,
+        "max": 116,
+        "ge70_count": 33,
+        "ge70_rate": 0.1315
+      },
+      "consecutive_two_reply_sum": {
+        "count": 231,
+        "mean": 66.147,
+        "median": 57.0,
+        "p90": 109.0,
+        "max": 192
+      },
+      "lead_flips": {
+        "count": 69,
+        "rate": 0.2749
+      },
+      "reply_score_percentile_by_game_mean_bootstrap_95_ci": [
+        30.686,
+        36.315
+      ],
+      "spread_by_actor": {
+        "search": {
+          "moves": 255,
+          "before": {
+            "mean": -8.098,
+            "median": -10.0,
+            "p10": -78.0,
+            "p90": 62.6
+          },
+          "after": {
+            "mean": 23.675,
+            "median": 20.0,
+            "p10": -50.0,
+            "p90": 103.6
+          },
+          "move_delta": {
+            "mean": 31.773,
+            "median": 28.0,
+            "p10": 12.4,
+            "p90": 67.6
+          }
+        },
+        "macondo-simming": {
+          "moves": 261,
+          "before": {
+            "mean": 23.506,
+            "median": 17.0,
+            "p10": -48.0,
+            "p90": 103.0
+          },
+          "after": {
+            "mean": -8.977,
+            "median": -12.0,
+            "p10": -80.0,
+            "p90": 66.0
+          },
+          "move_delta": {
+            "mean": -32.483,
+            "median": -26.0,
+            "p10": -76.0,
+            "p90": -10.0
+          }
+        }
+      },
+      "by_phase": {
+        "late": {
+          "replies": 80,
+          "mean_reply_score": 26.413,
+          "ge70": 7,
+          "lead_flips": 9,
+          "mean_spread_before": 17.65,
+          "mean_spread_after": -8.762,
+          "mean_spread_delta": -26.413,
+          "loss_games": 13
+        },
+        "midgame": {
+          "replies": 113,
+          "mean_reply_score": 38.195,
+          "ge70": 18,
+          "lead_flips": 39,
+          "mean_spread_before": 30.743,
+          "mean_spread_after": -7.451,
+          "mean_spread_delta": -38.195,
+          "loss_games": 13
+        },
+        "opening": {
+          "replies": 58,
+          "mean_reply_score": 30.983,
+          "ge70": 8,
+          "lead_flips": 21,
+          "mean_spread_before": 21.534,
+          "mean_spread_after": -9.448,
+          "mean_spread_delta": -30.983,
+          "loss_games": 13
+        }
+      },
+      "by_bag_bin": {
+        "0-14": {
+          "replies": 80,
+          "mean_reply_score": 26.413,
+          "ge70": 7,
+          "lead_flips": 9,
+          "mean_spread_before": 17.65,
+          "mean_spread_after": -8.762,
+          "mean_spread_delta": -26.413,
+          "loss_games": 13
+        },
+        "15-30": {
+          "replies": 39,
+          "mean_reply_score": 44.615,
+          "ge70": 10,
+          "lead_flips": 15,
+          "mean_spread_before": 33.692,
+          "mean_spread_after": -10.923,
+          "mean_spread_delta": -44.615,
+          "loss_games": 13
+        },
+        "31-60": {
+          "replies": 74,
+          "mean_reply_score": 34.811,
+          "ge70": 8,
+          "lead_flips": 24,
+          "mean_spread_before": 29.189,
+          "mean_spread_after": -5.622,
+          "mean_spread_delta": -34.811,
+          "loss_games": 13
+        },
+        "61+": {
+          "replies": 58,
+          "mean_reply_score": 30.983,
+          "ge70": 8,
+          "lead_flips": 21,
+          "mean_spread_before": 21.534,
+          "mean_spread_after": -9.448,
+          "mean_spread_delta": -30.983,
+          "loss_games": 13
+        }
+      },
+      "by_score_margin": {
+        "-50..-1": {
+          "replies": 56,
+          "mean_reply_score": 27.768,
+          "ge70": 5,
+          "lead_flips": 0,
+          "mean_spread_before": -23.339,
+          "mean_spread_after": -51.107,
+          "mean_spread_delta": -27.768,
+          "loss_games": 11
+        },
+        "-99..-51": {
+          "replies": 21,
+          "mean_reply_score": 23.286,
+          "ge70": 1,
+          "lead_flips": 0,
+          "mean_spread_before": -62.857,
+          "mean_spread_after": -86.143,
+          "mean_spread_delta": -23.286,
+          "loss_games": 7
+        },
+        "0": {
+          "replies": 2,
+          "mean_reply_score": 22.5,
+          "ge70": 0,
+          "lead_flips": 0,
+          "mean_spread_before": 0,
+          "mean_spread_after": -22.5,
+          "mean_spread_delta": -22.5,
+          "loss_games": 2
+        },
+        "1..49": {
+          "replies": 100,
+          "mean_reply_score": 37.15,
+          "ge70": 17,
+          "lead_flips": 65,
+          "mean_spread_before": 23.11,
+          "mean_spread_after": -14.04,
+          "mean_spread_delta": -37.15,
+          "loss_games": 13
+        },
+        "100+": {
+          "replies": 28,
+          "mean_reply_score": 30.036,
+          "ge70": 4,
+          "lead_flips": 0,
+          "mean_spread_before": 133.75,
+          "mean_spread_after": 103.714,
+          "mean_spread_delta": -30.036,
+          "loss_games": 0
+        },
+        "50..99": {
+          "replies": 42,
+          "mean_reply_score": 36.952,
+          "ge70": 6,
+          "lead_flips": 4,
+          "mean_spread_before": 69.524,
+          "mean_spread_after": 32.571,
+          "mean_spread_delta": -36.952,
+          "loss_games": 5
+        },
+        "<=-100": {
+          "replies": 2,
+          "mean_reply_score": 14.5,
+          "ge70": 0,
+          "lead_flips": 0,
+          "mean_spread_before": -107,
+          "mean_spread_after": -121.5,
+          "mean_spread_delta": -14.5,
+          "loss_games": 1
+        }
+      },
+      "associations": {
+        "single_reply_drop_ge70": 33,
+        "cumulative_two_reply_sum_ge100": 41,
+        "lead_lost_on_reply": 69,
+        "games_with_single_reply_ge70": 16,
+        "games_with_two_reply_sum_ge100": 16,
+        "games_with_lead_lost": 17,
+        "late_reply_turns": 80,
+        "late_reply_games_final_loss": 13,
+        "single_70plus_game_rate_ci95": [
+          0.584,
+          0.9193
+        ],
+        "lead_lost_game_rate_ci95": [
+          0.6396,
+          0.9476
+        ],
+        "cumulative_100plus_game_rate_ci95": [
+          0.584,
+          0.9193
+        ],
+        "late_loss_game_rate_ci95": [
+          0.4329,
+          0.8188
+        ]
+      }
+    }
+  },
+  "representative_live_examples": [
+    {
+      "experiment": "EX-264",
+      "seed": 20265500,
+      "game_index": 9,
+      "turn_index": 6,
+      "move_score": 116,
+      "move_notation": "12A ZYMOGEn 116",
+      "preceding_mitsake_move": "L2 FAH 32",
+      "preceding_mitsake_move_score": 32,
+      "spread_search_before": 13,
+      "spread_search_after": -103,
+      "bag_count_before": 57,
+      "phase": "midgame",
+      "position_after_mitsake_sha256": "cce5340290c25d7e463697f0bc0eaaa057d86982363e5a4d3a904f7adb9d2712"
+    },
+    {
+      "experiment": "EX-264",
+      "seed": 20265494,
+      "game_index": 3,
+      "turn_index": 18,
+      "move_score": 104,
+      "move_notation": "K5 PAWNEEs 104",
+      "preceding_mitsake_move": "J10 WE 28",
+      "preceding_mitsake_move_score": 28,
+      "spread_search_before": 34,
+      "spread_search_after": -70,
+      "bag_count_before": 18,
+      "phase": "midgame",
+      "position_after_mitsake_sha256": "a11dcfd5b8eb5a873ecf9009de94b792c97b5a10f8473e2c3fc733449ae3306c"
+    },
+    {
+      "experiment": "EX-264",
+      "seed": 20265491,
+      "game_index": 0,
+      "turn_index": 7,
+      "move_score": 101,
+      "move_notation": "15G SPAVINS 101",
+      "preceding_mitsake_move": "M8 TRAMCAR 24",
+      "preceding_mitsake_move_score": 24,
+      "spread_search_before": 65,
+      "spread_search_after": -36,
+      "bag_count_before": 54,
+      "phase": "midgame",
+      "position_after_mitsake_sha256": "b5c78eeb24e137ae520d8c1a72806fcf7ac9c4c6753c074c5177d51b8706b4e2"
+    },
+    {
+      "experiment": "EX-263",
+      "seed": 20265486,
+      "game_index": 0,
+      "turn_index": 17,
+      "move_score": 99,
+      "move_notation": "1C TOXINES 99",
+      "preceding_mitsake_move": "3B BOYO 25",
+      "preceding_mitsake_move_score": 25,
+      "spread_search_before": 65,
+      "spread_search_after": -34,
+      "bag_count_before": 8,
+      "phase": "late",
+      "position_after_mitsake_sha256": "920c079c0b8318aab526f82771afd7bcef752847f4afc8b65c3e4b480c4aaa6c"
+    },
+    {
+      "experiment": "EX-264",
+      "seed": 20265498,
+      "game_index": 7,
+      "turn_index": 4,
+      "move_score": 98,
+      "move_notation": "4G EXTENDE 98",
+      "preceding_mitsake_move": "J4 ENCASED 84",
+      "preceding_mitsake_move_score": 84,
+      "spread_search_before": 4,
+      "spread_search_after": -94,
+      "bag_count_before": 64,
+      "phase": "opening",
+      "position_after_mitsake_sha256": "2d641a7a920077cad78d854bb6ea6daba9f47934803e13abd97bebf6063c9c4c"
+    },
+    {
+      "experiment": "EX-264",
+      "seed": 20265500,
+      "game_index": 9,
+      "turn_index": 16,
+      "move_score": 90,
+      "move_notation": "15C RUINATE 90",
+      "preceding_mitsake_move": "H1 ShALLOWED 89",
+      "preceding_mitsake_move_score": 89,
+      "spread_search_before": 70,
+      "spread_search_after": -20,
+      "bag_count_before": 19,
+      "phase": "midgame",
+      "position_after_mitsake_sha256": "7dec66fa7295866b5ef86a2ef3f0ee6e4672506b8e7460f81be0a6d27c1272b9"
+    },
+    {
+      "experiment": "EX-264",
+      "seed": 20265493,
+      "game_index": 2,
+      "turn_index": 25,
+      "move_score": 89,
+      "move_notation": "A9 ALETING 89",
+      "preceding_mitsake_move": "7M BIZ 17",
+      "preceding_mitsake_move_score": 17,
+      "spread_search_before": 169,
+      "spread_search_after": 80,
+      "bag_count_before": 3,
+      "phase": "late",
+      "position_after_mitsake_sha256": "140e2b82d864bd76f3d07e62bac578db23bb49019403b4dbdf1540ca1f207afa"
+    },
+    {
+      "experiment": "EX-264",
+      "seed": 20265498,
+      "game_index": 7,
+      "turn_index": 16,
+      "move_score": 89,
+      "move_notation": "A6 THONGIE 89",
+      "preceding_mitsake_move": "13A ROUSInG 79",
+      "preceding_mitsake_move_score": 79,
+      "spread_search_before": 30,
+      "spread_search_after": -59,
+      "bag_count_before": 21,
+      "phase": "midgame",
+      "position_after_mitsake_sha256": "dc255a51357c9389b9d6dac39238aa9bee1b320eada864aa22d4ac83caf236a7"
+    },
+    {
+      "experiment": "EX-264",
+      "seed": 20265492,
+      "game_index": 1,
+      "turn_index": 18,
+      "move_score": 87,
+      "move_notation": "O3 IRISING 87",
+      "preceding_mitsake_move": "4J DAUBE 24",
+      "preceding_mitsake_move_score": 24,
+      "spread_search_before": 35,
+      "spread_search_after": -52,
+      "bag_count_before": 22,
+      "phase": "midgame",
+      "position_after_mitsake_sha256": "dfb6945e978876bd726e7abb89638b7b7a5b15951d5a925727e4fbed4871e6d1"
+    },
+    {
+      "experiment": "EX-264",
+      "seed": 20265506,
+      "game_index": 15,
+      "turn_index": 18,
+      "move_score": 87,
+      "move_notation": "12G ISOPhOT 87",
+      "preceding_mitsake_move": "A7 CINQ 45",
+      "preceding_mitsake_move_score": 45,
+      "spread_search_before": 2,
+      "spread_search_after": -85,
+      "bag_count_before": 20,
+      "phase": "midgame",
+      "position_after_mitsake_sha256": "652bb3ba4da8e79e4365fa3df2dc4fe006a0302cd29ed887c234f5a2fb005905"
+    },
+    {
+      "experiment": "EX-263",
+      "seed": 20265488,
+      "game_index": 2,
+      "turn_index": 1,
+      "move_score": 86,
+      "move_notation": "5E DATELIN 86",
+      "preceding_mitsake_move": "H4 CERIA 20",
+      "preceding_mitsake_move_score": 20,
+      "spread_search_before": 20,
+      "spread_search_after": -66,
+      "bag_count_before": 81,
+      "phase": "opening",
+      "position_after_mitsake_sha256": "44fe486c4097f9ff222802888fb8e2a55beb917e2fd691555f45378c78c5658a"
+    },
+    {
+      "experiment": "EX-264",
+      "seed": 20265491,
+      "game_index": 0,
+      "turn_index": 17,
+      "move_score": 86,
+      "move_notation": "A8 TREADIN 86",
+      "preceding_mitsake_move": "13E FEW 41",
+      "preceding_mitsake_move_score": 41,
+      "spread_search_before": 8,
+      "spread_search_after": -78,
+      "bag_count_before": 9,
+      "phase": "late",
+      "position_after_mitsake_sha256": "5f4aacf36cfbf35e40a45c919a356813f6d7702620f7bfa4d90db1c07dd4f14c"
+    }
+  ],
+  "alternatives": {
+    "available": false,
+    "reason": "EX-263/264 actual-turn telemetry records chosen move and state but no candidate list, alternative scores, search values, sampled-world identifiers, or equal-compute per-alternative evaluations. No live choice reconstruction from replay performed."
+  },
+  "interpretation": "Observational associations only. Replay traces excluded. EX-263 and EX-264 courts are reported separately; turn-level rows are not treated as independent for uncertainty. No strength claim or rung promotion."
+}

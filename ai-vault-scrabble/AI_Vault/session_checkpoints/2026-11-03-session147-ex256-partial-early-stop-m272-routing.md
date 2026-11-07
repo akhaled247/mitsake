@@ -1,0 +1,11 @@
+# Session 147 — EX-256 early-stop disposition; M-272 exploration routing
+
+Date: 2026-11-03
+
+EX-256 implemented the preregistered separate implicit-minimax response backup in Rust. Rust release tests passed 45/45 serially; maturin release build succeeded; the pre-panel full suite passed 473 passed / 1 skipped. The first treatment screen was stopped after two completed losses: seed 20265011 spread -22 (152.1 s), seed 20265012 spread -170 (1,027.7 s), mean -96 and 0-2. This was an approved early harm stop, not a complete five-game screen and not a formal crushed or rung decision. The panel emitted no official JSON. No matched control, confirm, or guardrail was run.
+
+A partial replay manifest was created and the two games replayed under the mirrored 6,000 ms EX-256 court. Replay spreads were -41 and +52, materially different from live. Replay activation was 11/13 and 6/11 decisions, but these replay diagnostics do not establish live activation. The replay serializer initially omitted EX-256 mechanism telemetry; it was corrected and covered by a regression test. Focused tests passed 11/11 and the post-fix full suite passed 474 passed / 1 skipped in 398.33 s. The updated replay trace contains the legacy, heuristic, and mixed channel values, coverage, activation, and fallback.
+
+All EX-256 seed reservations `20265011-20265045` are retired. Do not reuse them. The next fresh seed is `20265046`. Rung 13 remains blocked; formal promotion still requires a separately preregistered EX-182 significant win. Next task M-272 surveys a distinct mechanism under the owner-approved post-EX-239 exploration lane. Consider integrated hypotheses and the 6,000 ms decision budget within the 8-hour effort, 2-hour screen, and 4-hour combined confirm caps; preserve full quality floors and compare at matched compute. Register new seeds before the next preregistration.
+
+Artifacts: `EX-256_implicit_minimax_backup_results.md`, `bench-external/EX-256_treatment_partial_manifest.json`, `traces/EX-256-treatment-partial.jsonl`.

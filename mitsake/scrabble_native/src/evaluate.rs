@@ -42,9 +42,17 @@ pub fn leave_value(letters: &[u8], blanks: &[bool]) -> f64 {
     let mut value = 0.0;
     let mut counts = [0u32; 27];
     for (i, &letter_idx) in letters.iter().enumerate() {
-        let idx = if blanks[i] { 26usize } else { letter_idx as usize };
+        let idx = if blanks[i] {
+            26usize
+        } else {
+            letter_idx as usize
+        };
         counts[idx] += 1;
-        value += if blanks[i] { BLANK_LEAVE } else { TILE_LEAVE[letter_idx as usize] };
+        value += if blanks[i] {
+            BLANK_LEAVE
+        } else {
+            TILE_LEAVE[letter_idx as usize]
+        };
     }
     for idx in 0..27 {
         let count = counts[idx];
@@ -56,7 +64,13 @@ pub fn leave_value(letters: &[u8], blanks: &[bool]) -> f64 {
         } else {
             (b'A' + idx as u8) as char
         };
-        if letter != 'S' && letter != 'E' && letter != 'A' && letter != 'I' && letter != 'O' && letter != '?' {
+        if letter != 'S'
+            && letter != 'E'
+            && letter != 'A'
+            && letter != 'I'
+            && letter != 'O'
+            && letter != '?'
+        {
             value -= 1.5 * (count - 1) as f64;
         }
         if (letter == 'S' || letter == 'E') && count > 2 {
@@ -93,10 +107,7 @@ pub fn leave_value(letters: &[u8], blanks: &[bool]) -> f64 {
     value
 }
 
-pub fn exposure_penalty(
-    board: &[u8; CELLS],
-    placements: &[(usize, usize, u8, bool)],
-) -> f64 {
+pub fn exposure_penalty(board: &[u8; CELLS], placements: &[(usize, usize, u8, bool)]) -> f64 {
     let new_squares: std::collections::HashSet<(usize, usize)> =
         placements.iter().map(|&(r, c, _, _)| (r, c)).collect();
     let mut opened = 0u32;
@@ -154,11 +165,7 @@ pub fn remaining_letters(
     (letters, blanks)
 }
 
-pub fn equity(
-    board: &[u8; CELLS],
-    rack_counts: &[i32; 27],
-    play: &ScoredPlacement,
-) -> f64 {
+pub fn equity(board: &[u8; CELLS], rack_counts: &[i32; 27], play: &ScoredPlacement) -> f64 {
     let (letters, blanks) = remaining_letters(rack_counts, &play.placements);
     let leave = leave_value(&letters, &blanks);
     let exposure = if crate::klv2::is_loaded() {
@@ -179,7 +186,15 @@ pub fn compare_equity(a: f64, b: f64, play_a: &ScoredPlacement, play_b: &ScoredP
     crate::score::tie_key_gt(play_a, play_b)
 }
 
-fn placement_tie_tuple(play: &ScoredPlacement) -> (String, usize, usize, String, Vec<(usize, usize, char, bool)>) {
+fn placement_tie_tuple(
+    play: &ScoredPlacement,
+) -> (
+    String,
+    usize,
+    usize,
+    String,
+    Vec<(usize, usize, char, bool)>,
+) {
     let dir = if play.horizontal { "H" } else { "V" }.to_string();
     let placements = play
         .placements
@@ -201,7 +216,17 @@ pub fn play_sort_key(
     board: &[u8; CELLS],
     rack_counts: &[i32; 27],
     play: &ScoredPlacement,
-) -> (f64, i32, (String, usize, usize, String, Vec<(usize, usize, char, bool)>)) {
+) -> (
+    f64,
+    i32,
+    (
+        String,
+        usize,
+        usize,
+        String,
+        Vec<(usize, usize, char, bool)>,
+    ),
+) {
     (
         equity(board, rack_counts, play),
         play.score,

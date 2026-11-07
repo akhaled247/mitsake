@@ -1,0 +1,106 @@
+{
+  "collection_id": "M-300",
+  "errors": [],
+  "holdout_eligibility": {
+    "original_test": "retired_due_to_pre-freeze_aggregate_access",
+    "replacement_test_seeds": [
+      20265956,
+      20265963
+    ],
+    "training": "eligible_for_training_only_after_replacement_test_collection",
+    "validation": "eligible_for_model_selection"
+  },
+  "schema_version": 1,
+  "splits": {
+    "test": {
+      "candidate_actions": 1826,
+      "cap_hit_decisions": 0,
+      "decision_rows": 104,
+      "depth1_fallback_trials": 0,
+      "distinct_teacher_configs": 1,
+      "games": 8,
+      "latency_ms": {
+        "max": 3817.954,
+        "over_6000": 0,
+        "p50": 897.77,
+        "p99": 3516.834
+      },
+      "out_of_pool_actions": 1,
+      "seeds": [
+        20265948,
+        20265949,
+        20265950,
+        20265951,
+        20265952,
+        20265953,
+        20265954,
+        20265955
+      ],
+      "teacher_chosen_labels": 103
+    },
+    "training": {
+      "candidate_actions": 3922,
+      "cap_hit_decisions": 2,
+      "decision_rows": 223,
+      "depth1_fallback_trials": 24,
+      "distinct_teacher_configs": 1,
+      "games": 19,
+      "latency_ms": {
+        "max": 5778.442,
+        "over_6000": 0,
+        "p50": 1031.888,
+        "p99": 5428.978
+      },
+      "out_of_pool_actions": 1,
+      "seeds": [
+        20265921,
+        20265922,
+        20265923,
+        20265924,
+        20265925,
+        20265926,
+        20265927,
+        20265928,
+        20265929,
+        20265930,
+        20265931,
+        20265932,
+        20265933,
+        20265934,
+        20265935,
+        20265936,
+        20265937,
+        20265938,
+        20265939
+      ],
+      "teacher_chosen_labels": 222
+    },
+    "validation": {
+      "candidate_actions": 1694,
+      "cap_hit_decisions": 1,
+      "decision_rows": 101,
+      "depth1_fallback_trials": 35,
+      "distinct_teacher_configs": 1,
+      "games": 8,
+      "latency_ms": {
+        "max": 5776.859,
+        "over_6000": 0,
+        "p50": 1222.389,
+        "p99": 5676.721
+      },
+      "out_of_pool_actions": 5,
+      "seeds": [
+        20265940,
+        20265941,
+        20265942,
+        20265943,
+        20265944,
+        20265945,
+        20265946,
+        20265947
+      ],
+      "teacher_chosen_labels": 96
+    }
+  },
+  "status": "pass"
+}

@@ -39,6 +39,17 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--games", type=int, default=10)
     parser.add_argument("--macondo-dir", type=Path, default=DEFAULT_MACONDO)
     parser.add_argument("--json-out", type=Path, required=True)
+    parser.add_argument(
+        "--turn-jsonl-out",
+        type=Path,
+        default=None,
+        help="optional JSONL stream of actual post-transition turn events",
+    )
+    parser.add_argument(
+        "--include-search-rack-in-turns",
+        action="store_true",
+        help="include only the acting Mitsake rack on its own search-seat turns (requires --turn-jsonl-out)",
+    )
     parser.add_argument("--overwrite", action="store_true")
     parser.add_argument("--lexicon", default=str(default_lexicon_path()))
     parser.add_argument("--smoke-compat", action="store_true", help="run 3-game compat gate first")
@@ -66,6 +77,9 @@ def main(argv: list[str] | None = None) -> int:
     )
     parser.add_argument("--search-rollout-depth", type=int, default=None)
     parser.add_argument("--search-rollout-depth-ms-cap", type=float, default=None)
+    parser.add_argument("--search-total-decision-deadline-ms", type=float, default=None)
+    parser.add_argument("--search-cooperative-movegen-deadline", action="store_true")
+    parser.add_argument("--search-decision-deadline-reserve-ms", type=float, default=0.0)
     parser.add_argument(
         "--search-exact-endgame-tile-threshold",
         type=int,
@@ -74,15 +88,38 @@ def main(argv: list[str] | None = None) -> int:
     )
     parser.add_argument(
         "--search-depth2-objective",
-        choices=("spread", "win_prob"),
+        choices=("spread", "win_prob", "empirical_win_prob", "cvar25", "despot", "despot_bound", "imm_backup"),
         default="spread",
-        help="Rank depth-2 trials by mean spread or mean win probability (EX-223)",
+        help="Rank depth-2 trials by spread, parametric or empirical win probability, CVaR, or policy value",
     )
+    parser.add_argument("--search-depth2-transition", choices=("legacy", "legal_state"), default="legacy")
+    parser.add_argument("--search-depth2-rack-sampling", choices=("uniform", "bingo_stratified", "board_bingo_stratified"), default="uniform")
+    parser.add_argument("--search-clock-policy", choices=("flat", "branch_complexity", "move_stability"), default="flat")
+    parser.add_argument("--search-depth2-allocator", choices=("uniform", "puct_root", "progressive_widening", "uniform_total", "ucbv_root"), default="uniform")
+    parser.add_argument("--search-bingo-quiescence-extension", action="store_true")
+    parser.add_argument("--search-bingo-threat-extension", action="store_true")
+    parser.add_argument("--search-lead-flip-extension", action="store_true")
+    parser.add_argument("--search-incremental-cross-masks", action="store_true")
+    parser.add_argument("--search-depth2-rave-rack-leave", action="store_true")
+    parser.add_argument("--search-parallel-rollouts", action="store_true")
+    parser.add_argument("--search-parallel-root-policy", choices=("legacy_fixed", "fixed", "wu_uct", "top_two_thompson"), default="legacy_fixed")
+    parser.add_argument("--search-parallel-root-movegen", action="store_true")
+    parser.add_argument("--search-rack-point-control-variate", action="store_true")
+    parser.add_argument("--search-antithetic-rack-pairs", action="store_true")
+    parser.add_argument("--search-complete-game-rollouts", action="store_true")
+    parser.add_argument("--search-depth2-mccfr-rack-response", action="store_true")
+    parser.add_argument("--search-depth2-ismcts-rack-response", action="store_true")
+    parser.add_argument("--search-depth2-movegen-context-cache", action="store_true")
+    parser.add_argument("--search-gumbel-root-policy-improvement", action="store_true")
     parser.add_argument(
         "--search-opponent-rack-model",
-        choices=("uniform", "observed_play_posterior"),
+        choices=(
+            "uniform", "observed_play_posterior", "counterfactual_choice_filter",
+            "persistent_observed_play_smc", "resample_move_observed_play",
+            "draw_conditioned_observed_play",
+        ),
         default="uniform",
-        help="Opponent rack prior model (EX-222 public-play posterior)",
+        help="Opponent rack prior model (EX-222 one-step, EX-243 persistent SMC, or EX-257 resample-move)",
     )
     parser.add_argument(
         "--search-reply-eval",
@@ -99,8 +136,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--search-candidate-pool",
         default=None,
-        choices=("equity", "equity_score_union"),
-        help="Root candidate set: equity top-k or union with top-k by score (EX-121)",
+        choices=("equity", "equity_score_union", "strategic_action_abstraction"),
+        help="Root candidates: equity, equity-score union, or strategic action abstraction",
     )
     parser.add_argument(
         "--search-pair-trial-samples",
@@ -145,7 +182,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--search-depth2-inner-eval",
         default=None,
-        choices=("score", "static_equity", "equity_select", "equity_charge"),
+        choices=("score", "static_equity", "equity_select", "equity_charge", "counter_search"),
         help="Depth-2 inner reply/counter selection policy (EX-206)",
     )
     parser.add_argument(
@@ -157,6 +194,36 @@ def main(argv: list[str] | None = None) -> int:
         "--search-depth2-peg1-worlds",
         action="store_true",
         help="One-in-bag deterministic world enumeration (EX-210)",
+    )
+    parser.add_argument(
+        "--search-depth2-peg1-preendgame",
+        action="store_true",
+        help="Staged one-bag minimax pre-endgame continuation (EX-246)",
+    )
+    parser.add_argument(
+        "--search-depth2-peg1-iterative-tt",
+        action="store_true",
+        help="Budgeted transposition-table iterative PEG continuation (EX-247)",
+    )
+    parser.add_argument(
+        "--search-depth2-peg1-shared-tt",
+        action="store_true",
+        help="Share bag-aware PEG TT entries across final-draw worlds and finalists (EX-252)",
+    )
+    parser.add_argument(
+        "--search-depth2-peg1-lmr",
+        action="store_true",
+        help="Budgeted one-bag PEG with chess-derived late-move reductions (EX-248)",
+    )
+    parser.add_argument(
+        "--search-depth2-peg1-aspiration",
+        action="store_true",
+        help="Budgeted one-bag PEG with score-centered aspiration windows (EX-249)",
+    )
+    parser.add_argument(
+        "--search-depth2-peg1-pvs",
+        action="store_true",
+        help="Budgeted one-bag PEG with PVS scout searches (EX-250)",
     )
     parser.add_argument(
         "--search-depth2-stop99",
@@ -199,6 +266,16 @@ def main(argv: list[str] | None = None) -> int:
         return 2
     if args.json_out.exists() and not args.overwrite:
         print(f"refusing to overwrite {args.json_out}", file=sys.stderr)
+        return 2
+    if args.turn_jsonl_out is not None:
+        if args.turn_jsonl_out.resolve() == args.json_out.resolve():
+            print("turn JSONL and panel JSON outputs must be different files", file=sys.stderr)
+            return 2
+        if args.turn_jsonl_out.exists() and not args.overwrite:
+            print(f"refusing to overwrite {args.turn_jsonl_out}", file=sys.stderr)
+            return 2
+    if args.include_search_rack_in_turns and args.turn_jsonl_out is None:
+        print("--include-search-rack-in-turns requires --turn-jsonl-out", file=sys.stderr)
         return 2
 
     macondo_dir = args.macondo_dir
@@ -251,6 +328,9 @@ def main(argv: list[str] | None = None) -> int:
     search_rollout_depth_ms_cap = (
         2500.0 if args.search_rollout_depth_ms_cap is None else float(args.search_rollout_depth_ms_cap)
     )
+    search_total_decision_deadline_ms = args.search_total_decision_deadline_ms
+    search_cooperative_movegen_deadline = bool(args.search_cooperative_movegen_deadline)
+    search_decision_deadline_reserve_ms = float(args.search_decision_deadline_reserve_ms)
     search_exact_endgame_tile_threshold = int(args.search_exact_endgame_tile_threshold)
     search_opponent_rack_model = str(args.search_opponent_rack_model)
     search_reply_eval = "max_score" if args.search_reply_eval is None else args.search_reply_eval
@@ -273,6 +353,12 @@ def main(argv: list[str] | None = None) -> int:
     )
     search_depth2_sequential_halving = bool(args.search_depth2_sequential_halving)
     search_depth2_peg1_worlds = bool(args.search_depth2_peg1_worlds)
+    search_depth2_peg1_preendgame = bool(args.search_depth2_peg1_preendgame)
+    search_depth2_peg1_iterative_tt = bool(args.search_depth2_peg1_iterative_tt)
+    search_depth2_peg1_shared_tt = bool(args.search_depth2_peg1_shared_tt)
+    search_depth2_peg1_lmr = bool(args.search_depth2_peg1_lmr)
+    search_depth2_peg1_aspiration = bool(args.search_depth2_peg1_aspiration)
+    search_depth2_peg1_pvs = bool(args.search_depth2_peg1_pvs)
     search_depth2_stop99 = bool(args.search_depth2_stop99)
     search_depth2_reply_topk = 0 if args.search_depth2_reply_topk is None else int(args.search_depth2_reply_topk)
     search_depth2_reply_tau = (
@@ -282,10 +368,44 @@ def main(argv: list[str] | None = None) -> int:
     search_consider_exchanges = bool(args.search_consider_exchanges)
     search_depth2_pure_trials = bool(args.search_depth2_pure_trials)
     search_depth2_objective = str(args.search_depth2_objective)
+    search_depth2_transition = str(args.search_depth2_transition)
+    search_depth2_rack_sampling = str(args.search_depth2_rack_sampling)
+    search_clock_policy = str(args.search_clock_policy)
+    search_depth2_allocator = str(args.search_depth2_allocator)
+    search_bingo_quiescence_extension = bool(args.search_bingo_quiescence_extension)
+    search_bingo_threat_extension = bool(args.search_bingo_threat_extension)
+    search_lead_flip_extension = bool(args.search_lead_flip_extension)
+    search_incremental_cross_masks = bool(args.search_incremental_cross_masks)
+    search_depth2_rave_rack_leave = bool(args.search_depth2_rave_rack_leave)
+    search_parallel_rollouts = bool(args.search_parallel_rollouts)
+    search_parallel_root_policy = str(args.search_parallel_root_policy)
+    search_parallel_root_movegen = bool(args.search_parallel_root_movegen)
+    search_rack_point_control_variate = bool(args.search_rack_point_control_variate)
+    search_antithetic_rack_pairs = bool(args.search_antithetic_rack_pairs)
+    search_complete_game_rollouts = bool(args.search_complete_game_rollouts)
+    search_depth2_mccfr_rack_response = bool(args.search_depth2_mccfr_rack_response)
+    search_depth2_ismcts_rack_response = bool(args.search_depth2_ismcts_rack_response)
+    search_depth2_movegen_context_cache = bool(args.search_depth2_movegen_context_cache)
+    search_gumbel_root_policy_improvement = bool(args.search_gumbel_root_policy_improvement)
     search_pair_trial_samples = bool(args.search_pair_trial_samples)
     started = time.perf_counter()
     games: list[dict] = []
+    turn_handle = None
+    if args.turn_jsonl_out is not None:
+        args.turn_jsonl_out.parent.mkdir(parents=True, exist_ok=True)
+        turn_handle = args.turn_jsonl_out.open("w", encoding="utf-8")
     for index, game_seed in enumerate(panel_game_seeds(args.base_seed, args.games)):
+        turn_observer = None
+        if turn_handle is not None:
+            def turn_observer(event: dict) -> None:
+                row = {
+                    "schema_version": 1,
+                    "experiment_id": ex_id,
+                    **event,
+                }
+                turn_handle.write(json.dumps(row, separators=(",", ":")) + "\n")
+                turn_handle.flush()
+
         row = play_search_vs_macondo(
             lexicon,
             game_seed,
@@ -300,6 +420,9 @@ def main(argv: list[str] | None = None) -> int:
             search_candidates=search_candidates,
             search_rollout_depth=search_rollout_depth,
             search_rollout_depth_ms_cap=search_rollout_depth_ms_cap,
+            total_decision_deadline_ms=search_total_decision_deadline_ms,
+            search_cooperative_movegen_deadline=search_cooperative_movegen_deadline,
+            search_decision_deadline_reserve_ms=search_decision_deadline_reserve_ms,
             search_exact_endgame_tile_threshold=search_exact_endgame_tile_threshold,
             search_opponent_rack_model=search_opponent_rack_model,
             search_reply_eval=search_reply_eval,
@@ -314,6 +437,12 @@ def main(argv: list[str] | None = None) -> int:
             search_depth2_inner_eval=search_depth2_inner_eval,
             search_depth2_sequential_halving=search_depth2_sequential_halving,
             search_depth2_peg1_worlds=search_depth2_peg1_worlds,
+            search_depth2_peg1_preendgame=search_depth2_peg1_preendgame,
+            search_depth2_peg1_iterative_tt=search_depth2_peg1_iterative_tt,
+            search_depth2_peg1_shared_tt=search_depth2_peg1_shared_tt,
+            search_depth2_peg1_lmr=search_depth2_peg1_lmr,
+            search_depth2_peg1_aspiration=search_depth2_peg1_aspiration,
+            search_depth2_peg1_pvs=search_depth2_peg1_pvs,
             search_depth2_stop99=search_depth2_stop99,
             search_depth2_reply_topk=search_depth2_reply_topk,
             search_depth2_reply_tau=search_depth2_reply_tau,
@@ -322,11 +451,35 @@ def main(argv: list[str] | None = None) -> int:
             search_consider_exchanges=search_consider_exchanges,
             search_depth2_pure_trials=search_depth2_pure_trials,
             search_depth2_objective=search_depth2_objective,
+            search_depth2_transition=search_depth2_transition,
+            search_depth2_rack_sampling=search_depth2_rack_sampling,
+            search_clock_policy=search_clock_policy,
+            search_depth2_allocator=search_depth2_allocator,
+            search_bingo_quiescence_extension=search_bingo_quiescence_extension,
+            search_bingo_threat_extension=search_bingo_threat_extension,
+            search_lead_flip_extension=search_lead_flip_extension,
+            search_incremental_cross_masks=search_incremental_cross_masks,
+            search_depth2_rave_rack_leave=search_depth2_rave_rack_leave,
+            search_parallel_rollouts=search_parallel_rollouts,
+            search_parallel_root_policy=search_parallel_root_policy,
+            search_parallel_root_movegen=search_parallel_root_movegen,
+            search_rack_point_control_variate=search_rack_point_control_variate,
+            search_antithetic_rack_pairs=search_antithetic_rack_pairs,
+            search_complete_game_rollouts=search_complete_game_rollouts,
+            search_depth2_mccfr_rack_response=search_depth2_mccfr_rack_response,
+            search_depth2_ismcts_rack_response=search_depth2_ismcts_rack_response,
+            search_depth2_movegen_context_cache=search_depth2_movegen_context_cache,
+            search_gumbel_root_policy_improvement=search_gumbel_root_policy_improvement,
+            turn_observer=turn_observer,
+            turn_observer_capture_search_rack=args.include_search_rack_in_turns,
         )
         games.append(row)
         print(
             f"game {index + 1}/{args.games} seed={game_seed} spread={row['spread_search']} wall={row['wall_seconds']:.1f}s"
         )
+
+    if turn_handle is not None:
+        turn_handle.close()
 
     wall = time.perf_counter() - started
     report = merge_external_scores(
@@ -352,6 +505,12 @@ def main(argv: list[str] | None = None) -> int:
         search_depth2_inner_eval=search_depth2_inner_eval,
         search_depth2_sequential_halving=search_depth2_sequential_halving,
         search_depth2_peg1_worlds=search_depth2_peg1_worlds,
+        search_depth2_peg1_preendgame=search_depth2_peg1_preendgame,
+        search_depth2_peg1_iterative_tt=search_depth2_peg1_iterative_tt,
+        search_depth2_peg1_shared_tt=search_depth2_peg1_shared_tt,
+        search_depth2_peg1_lmr=search_depth2_peg1_lmr,
+        search_depth2_peg1_aspiration=search_depth2_peg1_aspiration,
+        search_depth2_peg1_pvs=search_depth2_peg1_pvs,
         search_depth2_stop99=search_depth2_stop99,
         search_depth2_reply_topk=search_depth2_reply_topk,
         search_depth2_reply_tau=search_depth2_reply_tau,
@@ -361,11 +520,42 @@ def main(argv: list[str] | None = None) -> int:
         search_depth2_pure_trials=search_depth2_pure_trials,
     )
     report["search_depth2_objective"] = search_depth2_objective
+    report["search_depth2_transition"] = search_depth2_transition
+    report["search_depth2_rack_sampling"] = search_depth2_rack_sampling
+    report["search_clock_policy"] = search_clock_policy
+    report["search_depth2_allocator"] = search_depth2_allocator
+    report["search_total_decision_deadline_ms"] = search_total_decision_deadline_ms
+    report["search_cooperative_movegen_deadline"] = search_cooperative_movegen_deadline
+    report["search_decision_deadline_reserve_ms"] = search_decision_deadline_reserve_ms
+    report["search_bingo_quiescence_extension"] = search_bingo_quiescence_extension
+    report["search_bingo_threat_extension"] = search_bingo_threat_extension
+    report["search_lead_flip_extension"] = search_lead_flip_extension
+    report["search_incremental_cross_masks"] = search_incremental_cross_masks
+    report["search_depth2_rave_rack_leave"] = search_depth2_rave_rack_leave
+    report["search_parallel_rollouts"] = search_parallel_rollouts
+    report["search_parallel_root_policy"] = search_parallel_root_policy
+    report["search_parallel_root_movegen"] = search_parallel_root_movegen
+    report["search_rack_point_control_variate"] = search_rack_point_control_variate
+    report["search_antithetic_rack_pairs"] = search_antithetic_rack_pairs
+    report["search_complete_game_rollouts"] = search_complete_game_rollouts
+    report["search_depth2_mccfr_rack_response"] = search_depth2_mccfr_rack_response
+    report["search_depth2_ismcts_rack_response"] = search_depth2_ismcts_rack_response
+    report["search_depth2_movegen_context_cache"] = search_depth2_movegen_context_cache
+    report["search_gumbel_root_policy_improvement"] = search_gumbel_root_policy_improvement
+    report["search_depth2_peg1_preendgame"] = search_depth2_peg1_preendgame
+    report["search_depth2_peg1_iterative_tt"] = search_depth2_peg1_iterative_tt
+    report["search_depth2_peg1_shared_tt"] = search_depth2_peg1_shared_tt
+    report["search_depth2_peg1_lmr"] = search_depth2_peg1_lmr
+    report["search_depth2_peg1_aspiration"] = search_depth2_peg1_aspiration
+    report["search_depth2_peg1_pvs"] = search_depth2_peg1_pvs
     report["experiment_id"] = ex_id
     report["opponent_bot"] = opp.opponent_id
     report["macondo_bot_code"] = opp.bot_code
     report["macondo_oracle"] = opp.oracle
     report["protocol"] = "macondo ToCGP(formatForBot); docs/plan/bench-external-protocol.md"
+    if args.turn_jsonl_out is not None:
+        report["turn_telemetry_jsonl"] = str(args.turn_jsonl_out)
+        report["turn_telemetry_includes_search_rack"] = bool(args.include_search_rack_in_turns)
     diag = aggregate_search_diagnostics(games)
     if diag:
         report["search_diagnostics"] = diag

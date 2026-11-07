@@ -131,6 +131,56 @@ def test_peg1_worlds_validation():
         SearchAgent(rollout_depth=2, depth2_sequential_halving=True, depth2_peg1_worlds=True)
 
 
+def test_iterative_tt_peg_requires_registered_exploration_court():
+    with pytest.raises(ValueError, match="registered exploration court"):
+        SearchAgent(depth2_peg1_iterative_tt=True)
+    agent = SearchAgent(
+        rollout_depth=2,
+        candidates=12,
+        trials=64,
+        rollout_depth_ms_cap=6000.0,
+        candidate_pool="equity_score_union",
+        depth2_peg1_iterative_tt=True,
+    )
+    assert agent.depth2_peg1_iterative_tt is True
+
+
+def test_lmr_peg_requires_registered_exploration_court_and_is_exclusive():
+    with pytest.raises(ValueError, match="registered exploration court"):
+        SearchAgent(depth2_peg1_lmr=True)
+    kwargs = dict(
+        rollout_depth=2,
+        candidates=12,
+        trials=64,
+        rollout_depth_ms_cap=6000.0,
+        candidate_pool="equity_score_union",
+    )
+    agent = SearchAgent(**kwargs, depth2_peg1_lmr=True)
+    assert agent.depth2_peg1_lmr is True
+    with pytest.raises(ValueError, match="mutually exclusive"):
+        SearchAgent(**kwargs, depth2_peg1_lmr=True, depth2_peg1_iterative_tt=True)
+
+
+def test_aspiration_and_pvs_peg_require_registered_exploration_court_and_standalone_mode():
+    with pytest.raises(ValueError, match="registered exploration court"):
+        SearchAgent(depth2_peg1_aspiration=True)
+    kwargs = dict(
+        rollout_depth=2,
+        candidates=12,
+        trials=64,
+        rollout_depth_ms_cap=6000.0,
+        candidate_pool="equity_score_union",
+    )
+    agent = SearchAgent(**kwargs, depth2_peg1_aspiration=True)
+    assert agent.depth2_peg1_aspiration is True
+    with pytest.raises(ValueError, match="standalone iterative PEG mode"):
+        SearchAgent(**kwargs, depth2_peg1_aspiration=True, depth2_peg1_lmr=True)
+    pvs_agent = SearchAgent(**kwargs, depth2_peg1_pvs=True)
+    assert pvs_agent.depth2_peg1_pvs is True
+    with pytest.raises(ValueError, match="standalone iterative PEG mode"):
+        SearchAgent(**kwargs, depth2_peg1_pvs=True, depth2_peg1_aspiration=True)
+
+
 def test_peg1_worlds_native_enumeration(monkeypatch):
     """One-in-bag: deterministic worlds replace MC sampling (EX-210)."""
     pytest.importorskip("scrabble_native")
@@ -151,7 +201,7 @@ def test_peg1_worlds_native_enumeration(monkeypatch):
     view = game.public_view(0)
     _ensure_trie(view.lexicon)
     rng = game.rng if hasattr(game, "rng") else __import__("random").Random(5)
-    packed, new_rng, cap_hit, full, fallback, gated = scrabble_native.search_choose_depth2(
+    packed, new_rng, cap_hit, full, fallback, gated, effective_cap_ms, candidate_visits, bingo_extensions, cross_mask_updates, _board_bingo_diagnostics, _peg1_preendgame_diagnostics = scrabble_native.search_choose_depth2(
         pack_board_cells(view.board),
         _rack_counts(view.rack),
         pack_cross_masks(view.board, view.lexicon),
@@ -176,6 +226,9 @@ def test_peg1_worlds_native_enumeration(monkeypatch):
         True,  # peg1_worlds
     )
     _ = _normalize_rng_state(new_rng)
+    assert len(_peg1_preendgame_diagnostics[0]) == 8
+    assert len(_peg1_preendgame_diagnostics[1]) == 12
+    assert effective_cap_ms == 1200.0
     move = scored_tuple_to_move(packed)
     assert move is not None
     assert full + fallback >= 9  # 3 worlds × 3 candidates evaluated
@@ -318,7 +371,7 @@ def test_depth4_native_smoke(monkeypatch):
 
     rng = random.Random(21)
     unseen = [(k, v) for k, v in view.unseen.items()]
-    packed, new_rng, cap_hit, full, fallback, gated = scrabble_native.search_choose_depth2(
+    packed, new_rng, cap_hit, full, fallback, gated, effective_cap_ms, candidate_visits, bingo_extensions, cross_mask_updates, _board_bingo_diagnostics, _peg1_preendgame_diagnostics = scrabble_native.search_choose_depth2(
         pack_board_cells(view.board),
         _rack_counts(view.rack),
         pack_cross_masks(view.board, view.lexicon),
@@ -344,9 +397,54 @@ def test_depth4_native_smoke(monkeypatch):
         4,  # rollout_depth = 4
     )
     _ = new_rng
+    assert effective_cap_ms == 60000.0
     move = scored_tuple_to_move(packed)
     assert move is not None
     assert full + fallback >= 8  # 4 candidates × 2 trials
+
+
+@pytest.mark.parametrize("mechanism", ["aspiration", "pvs", "iterative_tt"])
+def test_iterative_peg_native_wiring_returns_search_diagnostics(monkeypatch, mechanism):
+    pytest.importorskip("scrabble_native")
+    monkeypatch.setenv("SCRABBLE_ENGINE", "rust")
+    import random
+    import scrabble_native
+
+    from scrabble_engine.native_bridge import _ensure_trie, pack_board_cells, pack_cross_masks
+    from scrabble_engine.moves import _rack_counts
+
+    lex = load_wordlist(default_lexicon_path())
+    game = build_after_one_greedy_opening(OPENING, lex)
+    view = game.public_view(0)
+    _ensure_trie(view.lexicon)
+    result = scrabble_native.search_choose_depth2(
+        pack_board_cells(view.board),
+        _rack_counts(view.rack),
+        pack_cross_masks(view.board, view.lexicon),
+        [("E", 1), ("S", 1), ("I", 1)],
+        2,
+        1,
+        12,
+        64,
+        6000.0,
+        True,
+        random.Random(31).getstate(),
+        candidate_pool="equity_score_union",
+        peg1_shared_tt=mechanism == "iterative_tt",
+        **{f"peg1_{mechanism}": True},
+    )
+    assert len(result) == 12
+    base_diag, iterative_diag, lmr_diag, aspiration_diag, pvs_diag, cvar_diag = result[-1]
+    assert len(base_diag) == 8
+    assert len(iterative_diag) == 12
+    assert len(lmr_diag) == 2
+    assert len(aspiration_diag) == 3
+    assert len(pvs_diag) == 2
+    assert cvar_diag == (False, 0, False)
+    if mechanism == "iterative_tt":
+        expansions, bound_updates, proof_terms, invalid_intervals = iterative_diag[8:]
+        assert min(expansions, bound_updates, proof_terms, invalid_intervals) >= 0
+        assert invalid_intervals == 0
 
 
 def test_depth4_agent_smoke(monkeypatch):

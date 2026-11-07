@@ -89,9 +89,7 @@ fn score_word(
     for &(row, col) in span {
         let occ = occupant_at(board, placed, row, col).expect("gap in word");
         let mut value = face_value(occ.letter_idx, occ.is_blank);
-        let is_new = new_squares
-            .iter()
-            .any(|&(r, c, _, _)| r == row && c == col);
+        let is_new = new_squares.iter().any(|&(r, c, _, _)| r == row && c == col);
         if is_new {
             match premium_at(row, col) {
                 1 => value *= 2,

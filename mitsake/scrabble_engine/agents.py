@@ -33,7 +33,13 @@ from .search_sampling import (
     stable_candidate_id,
 )
 from .search_stats import SearchStats
-from .opponent_belief import RackPosterior, update_rack_posterior
+from .opponent_belief import (
+    RackPosterior,
+    update_draw_conditioned_rack_posterior,
+    update_persistent_rack_posterior,
+    update_rack_posterior,
+    update_resample_move_rack_posterior,
+)
 from .endgame import (
     EXACT_ENDGAME_TILE_THRESHOLD,
     game_from_public_view,
@@ -139,7 +145,70 @@ def _rank_search_candidates(
             seen.add(cid)
             merged.append(move)
         return sorted(merged, key=equity_key, reverse=True)
+    if candidate_pool == "strategic_action_abstraction":
+        discovery_cap = min(4 * candidates, len(plays))
+        by_equity = sorted(plays, key=equity_key, reverse=True)[:discovery_cap]
+        by_score = sorted(plays, key=lambda move: (move.score, tie_key(move)), reverse=True)[:discovery_cap]
+        seen: set[tuple] = set()
+        pool: list[Move] = []
+        for move in by_equity + by_score:
+            identity = move.placement_key()
+            if identity not in seen:
+                seen.add(identity)
+                pool.append(move)
+        pool.sort(key=equity_key, reverse=True)
+        target = min(2 * candidates, len(pool))
+        if len(pool) <= target:
+            return pool
+
+        features = [
+            _strategic_action_features(view, move, lexicon_name=lex)
+            for move in pool
+        ]
+        selected = [0]  # Preserve the top-equity action.
+        top_score = max(
+            range(len(pool)), key=lambda i: (pool[i].score, tie_key(pool[i]))
+        )
+        if top_score != selected[0]:
+            selected.append(top_score)
+        while len(selected) < target:
+            best_index = None
+            best_distance = -1.0
+            for index in range(len(pool)):
+                if index in selected:
+                    continue
+                min_distance = min(
+                    sum((left - right) ** 2 for left, right in zip(features[index], features[chosen]))
+                    for chosen in selected
+                )
+                # Pool order is equity rank, then stable placement order.
+                if min_distance > best_distance:
+                    best_index = index
+                    best_distance = min_distance
+            if best_index is None:
+                break
+            selected.append(best_index)
+        return [pool[index] for index in sorted(selected)]
     raise ValueError(candidate_pool)
+
+
+def _strategic_action_features(
+    view: PublicView, move: Move, *, lexicon_name: str
+) -> tuple[float, ...]:
+    leave = remaining_letters(view.rack, move.placements)
+    counts = Counter(leave)
+    values = [
+        move.score / 20.0,
+        equity(view.board, view.rack, move, lexicon_name=lexicon_name) / 20.0,
+        len(move.placements) / 3.5,
+        len(move.main_word) / 7.0,
+        1.0 if move.direction == "H" else 0.0,
+        move.row / 7.0,
+        move.col / 7.0,
+    ]
+    values.extend(counts.get(chr(ord("A") + index), 0) / 2.0 for index in range(26))
+    values.append(counts.get("?", 0) / 2.0)
+    return tuple(values)
 
 
 class HeuristicAgent:
@@ -217,6 +286,12 @@ class SearchAgent:
         depth2_inner_eval: str = "score",
         depth2_sequential_halving: bool = False,
         depth2_peg1_worlds: bool = False,
+        depth2_peg1_preendgame: bool = False,
+        depth2_peg1_iterative_tt: bool = False,
+        depth2_peg1_shared_tt: bool = False,
+        depth2_peg1_lmr: bool = False,
+        depth2_peg1_aspiration: bool = False,
+        depth2_peg1_pvs: bool = False,
         depth2_stop99: bool = False,
         depth2_reply_topk: int = 0,
         depth2_reply_tau: float = 10.0,
@@ -224,18 +299,44 @@ class SearchAgent:
         consider_exchanges: bool = False,
         depth2_pure_trials: bool = False,
         depth2_objective: str = "spread",
+        depth2_transition: str = "legacy",
+        depth2_rack_sampling: str = "uniform",
+        search_clock_policy: str = "flat",
+        search_depth2_allocator: str = "uniform",
+        bingo_quiescence_extension: bool = False,
+        bingo_threat_extension: bool = False,
+        lead_flip_extension: bool = False,
+        incremental_cross_masks: bool = False,
+        search_depth2_rave_rack_leave: bool = False,
+        search_parallel_rollouts: bool = False,
+        search_parallel_root_policy: str = "legacy_fixed",
+        search_parallel_root_movegen: bool = False,
+        search_rack_point_control_variate: bool = False,
+        search_antithetic_rack_pairs: bool = False,
+        search_complete_game_rollouts: bool = False,
+        search_depth2_mccfr_rack_response: bool = False,
+        search_depth2_ismcts_rack_response: bool = False,
+        search_depth2_movegen_context_cache: bool = False,
+        search_gumbel_root_policy_improvement: bool = False,
+        search_cooperative_movegen_deadline: bool = False,
+        search_decision_deadline_reserve_ms: float = 0.0,
+        total_decision_deadline_ms: float | None = None,
     ) -> None:
         if reply_eval not in ("max_score", "max_equity", "level5_mix"):
             raise ValueError(reply_eval)
         if not 0 <= exact_endgame_tile_threshold <= 14:
             raise ValueError(exact_endgame_tile_threshold)
-        if candidate_pool not in ("equity", "equity_score_union"):
+        if candidate_pool not in ("equity", "equity_score_union", "strategic_action_abstraction"):
             raise ValueError(candidate_pool)
         if rollout_utility not in ("legacy", "equity_minus_reply_score", "root_playout_spread"):
             raise ValueError(rollout_utility)
         if rollout_depth not in (1, 2, 4):
             raise ValueError(rollout_depth)
-        if opponent_rack_model not in ("uniform", "observed_play_posterior"):
+        if opponent_rack_model not in (
+            "uniform", "observed_play_posterior", "counterfactual_choice_filter",
+            "persistent_observed_play_smc", "resample_move_observed_play",
+            "draw_conditioned_observed_play",
+        ):
             raise ValueError(opponent_rack_model)
         if opponent_rack_model != "uniform" and rollout_depth != 2:
             raise ValueError("observed_play_posterior requires rollout_depth=2")
@@ -253,6 +354,71 @@ class SearchAgent:
             raise ValueError("equity_reply_flip requires rollout_depth=1 and legacy utility")
         if rollout_depth_ms_cap < 0:
             raise ValueError(rollout_depth_ms_cap)
+        if total_decision_deadline_ms is not None and (
+            total_decision_deadline_ms <= 0.0 or rollout_depth != 2
+        ):
+            raise ValueError("total_decision_deadline_ms requires a positive deadline and rollout_depth=2")
+        if search_decision_deadline_reserve_ms < 0.0:
+            raise ValueError("search_decision_deadline_reserve_ms must be nonnegative")
+        if search_decision_deadline_reserve_ms > 0.0 and (
+            total_decision_deadline_ms is None
+            or search_decision_deadline_reserve_ms >= total_decision_deadline_ms
+        ):
+            raise ValueError("a positive decision reserve must be smaller than a configured total deadline")
+        if search_depth2_mccfr_rack_response and (
+            rollout_depth != 2 or candidates != 12 or rollout_depth_ms_cap != 6000.0
+            or candidate_pool != "equity_score_union" or depth2_inner_eval != "score"
+            or depth2_objective != "spread" or depth2_transition != "legacy"
+            or search_depth2_allocator != "uniform" or pair_trial_samples
+            or depth2_sequential_halving or depth2_peg1_worlds or depth2_stop99
+            or depth2_pure_trials or depth2_reply_topk > 0
+            or opponent_rack_model != "uniform" or search_complete_game_rollouts
+            or search_parallel_rollouts or search_antithetic_rack_pairs
+            or search_depth2_rave_rack_leave or bingo_quiescence_extension
+            or incremental_cross_masks or depth2_equity_gap_max is not None
+            or depth2_trial_rebalance_top_k > 0 or leave_weighted_rack_sample > 0.0
+            or search_clock_policy != "flat" or depth2_pv_candidate_first
+            or depth2_rack_sampling != "uniform" or match_margin_weight is not None
+        ):
+            raise ValueError("search_depth2_mccfr_rack_response requires the registered EX-241 court")
+        if search_depth2_ismcts_rack_response and (
+            search_depth2_mccfr_rack_response or rollout_depth != 2 or candidates != 12 or trials != 64
+            or rollout_depth_ms_cap != 6000.0 or candidate_pool != "equity_score_union"
+            or depth2_inner_eval != "score" or depth2_objective != "spread"
+            or depth2_transition != "legacy" or search_depth2_allocator != "uniform"
+            or pair_trial_samples or depth2_sequential_halving or depth2_peg1_worlds
+            or depth2_stop99 or depth2_pure_trials or depth2_reply_topk > 0
+            or depth2_reply_score_uniform or depth2_reply_tau != 10.0
+            or opponent_rack_model != "uniform" or search_complete_game_rollouts
+            or search_parallel_rollouts or search_antithetic_rack_pairs
+            or search_depth2_rave_rack_leave or bingo_quiescence_extension
+            or incremental_cross_masks or depth2_equity_gap_max is not None
+            or depth2_trial_rebalance_top_k > 0 or leave_weighted_rack_sample > 0.0
+            or search_clock_policy != "flat" or depth2_pv_candidate_first
+            or depth2_rack_sampling != "uniform" or match_margin_weight is not None
+        ):
+            raise ValueError("search_depth2_ismcts_rack_response requires the registered EX-242 court")
+        if search_depth2_movegen_context_cache and (rollout_depth != 2 or search_parallel_rollouts):
+            raise ValueError("search_depth2_movegen_context_cache requires serial depth-2 rollouts")
+        if search_gumbel_root_policy_improvement and (
+            rollout_depth != 2 or candidates != 12 or trials != 64
+            or rollout_depth_ms_cap != 6000.0 or candidate_pool != "equity_score_union"
+            or depth2_objective != "spread" or depth2_transition != "legacy"
+            or search_depth2_allocator != "uniform" or opponent_rack_model != "uniform"
+            or depth2_inner_eval != "score" or pair_trial_samples or depth2_sequential_halving
+            or search_parallel_rollouts or search_antithetic_rack_pairs
+            or search_complete_game_rollouts or search_depth2_mccfr_rack_response
+            or search_depth2_ismcts_rack_response or search_depth2_movegen_context_cache
+            or search_depth2_rave_rack_leave or bingo_quiescence_extension
+            or bingo_threat_extension or lead_flip_extension or incremental_cross_masks
+            or depth2_peg1_worlds or depth2_peg1_preendgame or depth2_peg1_iterative_tt
+            or depth2_peg1_lmr or depth2_peg1_aspiration or depth2_peg1_pvs
+            or depth2_stop99 or depth2_pure_trials or depth2_reply_topk > 0
+            or depth2_equity_gap_max is not None or depth2_trial_rebalance_top_k > 0
+            or leave_weighted_rack_sample > 0.0 or depth2_pv_candidate_first
+            or depth2_rack_sampling != "uniform" or search_clock_policy != "flat"
+        ):
+            raise ValueError("search_gumbel_root_policy_improvement requires the registered EX-266 court")
         if depth2_equity_gap_max is not None and rollout_depth != 2:
             raise ValueError("depth2_equity_gap_max requires rollout_depth=2")
         if depth2_equity_gap_max is not None and depth2_equity_gap_max < 0:
@@ -265,8 +431,10 @@ class SearchAgent:
             raise ValueError("depth2_trial_rebalance_top_k incompatible with pair_trial_samples")
         if leave_weighted_rack_sample < 0:
             raise ValueError(leave_weighted_rack_sample)
-        if depth2_inner_eval not in ("score", "static_equity", "equity_select", "equity_charge"):
+        if depth2_inner_eval not in ("score", "static_equity", "equity_select", "equity_charge", "counter_search"):
             raise ValueError(depth2_inner_eval)
+        if depth2_inner_eval == "counter_search" and (rollout_depth != 2 or depth2_reply_topk > 0):
+            raise ValueError("counter_search requires depth 2 and no stochastic reply overlay")
         if depth2_inner_eval != "score" and rollout_depth not in (2, 4):
             raise ValueError("depth2_inner_eval requires rollout_depth=2 or 4")
         if depth2_sequential_halving and rollout_depth != 2:
@@ -283,6 +451,56 @@ class SearchAgent:
             raise ValueError("depth2_peg1_worlds incompatible with depth2_trial_rebalance_top_k")
         if depth2_peg1_worlds and depth2_sequential_halving:
             raise ValueError("depth2_peg1_worlds incompatible with depth2_sequential_halving")
+        if depth2_peg1_preendgame and (
+            rollout_depth != 2 or candidates != 12 or trials != 64
+            or rollout_depth_ms_cap != 6000.0
+            or candidate_pool != "equity_score_union"
+            or depth2_inner_eval != "score" or depth2_objective != "spread"
+            or depth2_transition != "legacy" or depth2_rack_sampling != "uniform"
+            or opponent_rack_model != "uniform" or search_depth2_allocator != "uniform"
+            or pair_trial_samples or depth2_sequential_halving or depth2_peg1_worlds
+            or depth2_stop99 or depth2_pure_trials or depth2_reply_topk > 0
+            or depth2_equity_gap_max is not None or depth2_trial_rebalance_top_k > 0
+            or leave_weighted_rack_sample > 0.0 or depth2_reply_score_uniform
+            or depth2_pv_candidate_first or bingo_quiescence_extension
+            or incremental_cross_masks or search_depth2_rave_rack_leave
+            or search_parallel_rollouts or search_antithetic_rack_pairs
+            or search_complete_game_rollouts or search_depth2_mccfr_rack_response
+            or search_depth2_ismcts_rack_response or search_depth2_movegen_context_cache
+            or search_clock_policy != "flat" or consider_exchanges
+            or match_margin_weight not in (None, 0, 0.0)
+        ):
+            raise ValueError("depth2_peg1_preendgame requires the registered EX-246 court")
+        if (depth2_peg1_iterative_tt or depth2_peg1_lmr or depth2_peg1_aspiration or depth2_peg1_pvs) and (
+            rollout_depth != 2 or candidates != 12 or trials != 64
+            or exact_endgame_tile_threshold != 6
+            or rollout_depth_ms_cap != 6000.0
+            or reply_eval != "max_score" or rollout_utility != "legacy"
+            or candidate_pool != "equity_score_union"
+            or depth2_inner_eval != "score" or depth2_objective != "spread"
+            or depth2_transition != "legacy" or depth2_rack_sampling != "uniform"
+            or opponent_rack_model != "uniform" or search_depth2_allocator != "uniform"
+            or pair_trial_samples or depth2_sequential_halving or depth2_peg1_worlds
+            or depth2_peg1_preendgame or depth2_stop99 or depth2_pure_trials
+            or depth2_reply_topk > 0 or depth2_equity_gap_max is not None
+            or depth2_trial_rebalance_top_k > 0 or leave_weighted_rack_sample > 0.0
+            or depth2_reply_score_uniform or depth2_pv_candidate_first
+            or bingo_quiescence_extension or incremental_cross_masks
+            or search_depth2_rave_rack_leave or search_parallel_rollouts
+            or search_antithetic_rack_pairs or search_complete_game_rollouts
+            or search_depth2_mccfr_rack_response or search_depth2_ismcts_rack_response
+            or search_depth2_movegen_context_cache or search_clock_policy != "flat"
+            or consider_exchanges or match_margin_weight not in (None, 0, 0.0)
+        ):
+            raise ValueError("PEG iterative refinement requires the registered exploration court")
+        if depth2_peg1_iterative_tt and depth2_peg1_lmr:
+            raise ValueError("depth2_peg1_iterative_tt and depth2_peg1_lmr are mutually exclusive")
+        if depth2_peg1_aspiration and (depth2_peg1_iterative_tt or depth2_peg1_lmr):
+            raise ValueError("depth2_peg1_aspiration is a standalone iterative PEG mode")
+        if depth2_peg1_pvs and (depth2_peg1_iterative_tt or depth2_peg1_lmr or depth2_peg1_aspiration):
+            raise ValueError("depth2_peg1_pvs is a standalone iterative PEG mode")
+        if depth2_peg1_shared_tt and not depth2_peg1_iterative_tt:
+            raise ValueError("depth2_peg1_shared_tt requires depth2_peg1_iterative_tt")
         if depth2_stop99 and rollout_depth != 2:
             raise ValueError("depth2_stop99 requires rollout_depth=2")
         if depth2_stop99 and pair_trial_samples:
@@ -307,16 +525,325 @@ class SearchAgent:
             depth2_sequential_halving or depth2_stop99 or depth2_peg1_worlds or pair_trial_samples
         ):
             raise ValueError("depth2_pure_trials is incompatible with other depth-2 allocators")
-        if depth2_objective not in ("spread", "win_prob"):
+        if depth2_objective not in ("spread", "win_prob", "empirical_win_prob", "cvar25", "despot", "despot_bound", "imm_backup"):
             raise ValueError(depth2_objective)
+        if depth2_transition not in ("legacy", "legal_state"):
+            raise ValueError(depth2_transition)
+        if depth2_rack_sampling not in ("uniform", "bingo_stratified", "board_bingo_stratified"):
+            raise ValueError(depth2_rack_sampling)
+        if depth2_rack_sampling == "bingo_stratified" and depth2_transition != "legal_state":
+            raise ValueError("bingo_stratified rack sampling requires legal_state transitions")
+        if depth2_rack_sampling == "bingo_stratified" and trials != 8:
+            raise ValueError("bingo_stratified rack sampling requires the preregistered eight trials")
+        if depth2_rack_sampling == "board_bingo_stratified" and (
+            trials < 8 or trials % 2 != 0 or rollout_depth != 2 or depth2_transition != "legacy"
+            or search_depth2_allocator != "uniform" or candidates != 12
+            or candidate_pool != "equity_score_union" or depth2_inner_eval != "score"
+            or depth2_objective not in ("spread", "empirical_win_prob")
+            or opponent_rack_model != "uniform"
+            or pair_trial_samples or depth2_sequential_halving or depth2_peg1_worlds
+            or depth2_stop99 or depth2_pure_trials or depth2_reply_topk
+            or depth2_trial_rebalance_top_k or leave_weighted_rack_sample > 0
+            or depth2_reply_score_uniform or consider_exchanges or depth2_pv_candidate_first
+            or search_clock_policy != "flat" or bingo_quiescence_extension
+            or incremental_cross_masks or depth2_equity_gap_max is not None
+            or match_margin_weight not in (None, 0, 0.0)
+        ):
+            raise ValueError("board_bingo_stratified requires the EX-182 court and an even trial count >= 8")
+        if search_clock_policy not in ("flat", "branch_complexity", "move_stability"):
+            raise ValueError(search_clock_policy)
+        if search_clock_policy == "branch_complexity" and rollout_depth != 2:
+            raise ValueError("branch_complexity clock policy requires rollout_depth=2")
+        if search_clock_policy == "move_stability" and (
+            rollout_depth != 2 or candidates != 12 or trials != 64
+            or rollout_depth_ms_cap != 6000.0
+            or candidate_pool != "equity_score_union"
+            or depth2_inner_eval != "score" or depth2_objective != "spread"
+            or depth2_transition != "legacy" or depth2_rack_sampling != "uniform"
+            or search_depth2_allocator != "uniform" or opponent_rack_model != "uniform"
+            or search_parallel_rollouts or search_parallel_root_policy != "legacy_fixed"
+            or pair_trial_samples or depth2_trial_rebalance_top_k > 0
+            or depth2_sequential_halving or depth2_peg1_worlds or depth2_stop99
+            or depth2_pure_trials or depth2_reply_topk > 0 or depth2_reply_score_uniform
+            or depth2_pv_candidate_first or depth2_equity_gap_max is not None
+            or leave_weighted_rack_sample > 0.0 or search_depth2_rave_rack_leave
+            or search_antithetic_rack_pairs or search_complete_game_rollouts
+            or search_depth2_mccfr_rack_response or search_depth2_ismcts_rack_response
+            or search_depth2_movegen_context_cache or search_gumbel_root_policy_improvement
+            or bingo_quiescence_extension or bingo_threat_extension or lead_flip_extension
+            or incremental_cross_masks or search_cooperative_movegen_deadline
+            or total_decision_deadline_ms is not None
+            or match_margin_weight is not None
+        ):
+            raise ValueError("move_stability requires the serial 12x64, 6000 ms spread court")
+        if search_depth2_allocator not in (
+            "uniform", "puct_root", "progressive_widening", "uniform_total", "ucbv_root"
+        ):
+            raise ValueError(search_depth2_allocator)
+        if search_depth2_rave_rack_leave and (
+            rollout_depth != 2 or candidates != 12 or trials != 8
+            or candidate_pool != "equity_score_union" or depth2_inner_eval != "score"
+            or depth2_objective != "spread" or depth2_transition != "legacy"
+            or depth2_rack_sampling != "uniform" or opponent_rack_model != "uniform"
+            or search_depth2_allocator != "uniform" or pair_trial_samples
+            or depth2_sequential_halving or depth2_peg1_worlds or depth2_stop99
+            or depth2_pure_trials or depth2_reply_topk > 0
+            or depth2_equity_gap_max is not None or depth2_trial_rebalance_top_k > 0
+            or leave_weighted_rack_sample > 0 or bingo_quiescence_extension
+            or incremental_cross_masks or search_clock_policy != "flat"
+            or depth2_pv_candidate_first
+        ):
+            raise ValueError("search_depth2_rave_rack_leave requires the frozen EX-182 depth-2 court")
+        if search_parallel_rollouts and (
+            reply_eval != "max_score" or rollout_utility != "legacy"
+            or rollout_depth != 2
+            or (candidates != 12 and not (search_parallel_root_policy == "top_two_thompson" and candidates == 24))
+            or trials < 8
+            or candidate_pool != "equity_score_union" or depth2_inner_eval != "score"
+            or depth2_objective != "spread" or depth2_transition != "legacy"
+            or exact_endgame_tile_threshold != 6
+            or depth2_rack_sampling not in ("uniform", "board_bingo_stratified")
+            or opponent_rack_model != "uniform" or equity_lead_floor is not None
+            or search_depth2_allocator != "uniform" or pair_trial_samples
+            or depth2_sequential_halving or depth2_peg1_worlds or depth2_stop99
+            or depth2_pure_trials or depth2_reply_topk > 0 or bingo_quiescence_extension
+            or incremental_cross_masks or search_depth2_rave_rack_leave
+            or depth2_equity_gap_max is not None or depth2_trial_rebalance_top_k > 0
+            or leave_weighted_rack_sample > 0 or search_clock_policy != "flat"
+            or depth2_pv_candidate_first or depth2_reply_score_uniform
+            or depth2_reply_tau != 10.0 or consider_exchanges
+            or match_margin_weight not in (None, 0, 0.0)
+        ):
+            raise ValueError("search_parallel_rollouts requires the frozen EX-182 depth-2 court")
+        if search_rack_point_control_variate and not search_parallel_rollouts:
+            raise ValueError("search_rack_point_control_variate requires search_parallel_rollouts")
+        if search_rack_point_control_variate and depth2_rack_sampling != "uniform":
+            raise ValueError("search_rack_point_control_variate requires uniform rack sampling")
+        if search_parallel_root_policy not in ("legacy_fixed", "fixed", "wu_uct", "top_two_thompson"):
+            raise ValueError(search_parallel_root_policy)
+        if search_parallel_root_policy in ("fixed", "wu_uct") and (
+            not search_parallel_rollouts or candidates != 12 or trials != 64
+            or depth2_rack_sampling != "uniform" or opponent_rack_model != "uniform"
+            or depth2_objective != "spread" or depth2_transition != "legacy"
+        ):
+            raise ValueError("fixed and WU-UCT root policies require the uniform 12x64 parallel court")
+        if search_parallel_root_policy == "top_two_thompson" and (
+            not search_parallel_rollouts or candidates != 24 or trials != 32
+            or depth2_rack_sampling != "uniform" or opponent_rack_model != "uniform"
+            or depth2_objective != "spread" or depth2_transition != "legacy"
+        ):
+            raise ValueError("top_two_thompson requires the uniform 24x32, 768-job parallel court")
+        if search_parallel_root_movegen and (
+            not search_parallel_rollouts or search_parallel_root_policy != "fixed"
+            or candidates != 12 or trials != 64
+        ):
+            raise ValueError("parallel root movegen requires the fixed 12x64 parallel court")
+        if search_antithetic_rack_pairs and (
+            reply_eval != "max_score" or rollout_utility != "legacy"
+            or rollout_depth != 2 or candidates != 12 or trials != 8
+            or candidate_pool != "equity_score_union" or depth2_inner_eval != "score"
+            or depth2_objective != "spread" or depth2_transition != "legacy"
+            or exact_endgame_tile_threshold != 6 or depth2_rack_sampling != "uniform"
+            or opponent_rack_model != "uniform" or equity_lead_floor is not None
+            or search_depth2_allocator != "uniform" or pair_trial_samples
+            or depth2_sequential_halving or depth2_peg1_worlds or depth2_stop99
+            or depth2_pure_trials or depth2_reply_topk > 0 or bingo_quiescence_extension
+            or incremental_cross_masks or search_depth2_rave_rack_leave or search_parallel_rollouts
+            or depth2_equity_gap_max is not None or depth2_trial_rebalance_top_k > 0
+            or leave_weighted_rack_sample > 0 or search_clock_policy != "flat"
+            or depth2_pv_candidate_first or depth2_reply_score_uniform
+            or depth2_reply_tau != 10.0 or consider_exchanges
+            or match_margin_weight not in (None, 0, 0.0)
+        ):
+            raise ValueError("search_antithetic_rack_pairs requires the serial frozen EX-182 depth-2 court")
+        if search_complete_game_rollouts and (
+            reply_eval != "max_score" or rollout_utility != "legacy"
+            or rollout_depth != 2 or candidates != 12 or trials != 8
+            or rollout_depth_ms_cap != 6000.0 or candidate_pool != "equity_score_union"
+            or depth2_inner_eval != "score" or depth2_objective != "spread"
+            or depth2_transition != "legacy" or depth2_rack_sampling != "uniform"
+            or opponent_rack_model != "uniform" or search_depth2_allocator != "uniform"
+            or pair_trial_samples or depth2_sequential_halving or depth2_peg1_worlds
+            or depth2_stop99 or depth2_pure_trials or depth2_reply_topk > 0
+            or depth2_equity_gap_max is not None or depth2_trial_rebalance_top_k > 0
+            or leave_weighted_rack_sample > 0 or depth2_reply_score_uniform
+            or bingo_quiescence_extension or incremental_cross_masks
+            or search_depth2_rave_rack_leave or search_parallel_rollouts
+            or search_antithetic_rack_pairs or search_clock_policy != "flat"
+            or depth2_pv_candidate_first or consider_exchanges
+            or match_margin_weight not in (None, 0, 0.0)
+        ):
+            raise ValueError("search_complete_game_rollouts requires the registered EX-240 court")
+        if bingo_quiescence_extension and (
+            rollout_depth != 2 or candidates != 12 or trials != 8
+            or candidate_pool != "equity_score_union" or depth2_inner_eval != "score" or depth2_transition != "legacy"
+            or pair_trial_samples or depth2_sequential_halving or depth2_peg1_worlds
+            or depth2_stop99 or depth2_pure_trials or depth2_reply_topk > 0
+            or opponent_rack_model != "uniform" or search_depth2_allocator != "uniform"
+            or depth2_objective != "spread" or depth2_rack_sampling != "uniform"
+            or search_clock_policy != "flat" or depth2_trial_rebalance_top_k > 0
+            or depth2_equity_gap_max is not None or leave_weighted_rack_sample > 0
+            or depth2_pv_candidate_first or depth2_sequential_halving
+            or depth2_peg1_worlds or depth2_stop99
+        ):
+            raise ValueError("bingo_quiescence_extension requires the EX-182 depth-2 court")
+        if incremental_cross_masks and (
+            rollout_depth != 2 or candidates != 12 or trials != 8
+            or candidate_pool != "equity_score_union" or depth2_inner_eval != "score"
+            or depth2_transition != "legacy" or pair_trial_samples or depth2_sequential_halving
+            or depth2_peg1_worlds or depth2_stop99 or depth2_pure_trials
+            or depth2_reply_topk > 0 or opponent_rack_model != "uniform"
+            or search_depth2_allocator != "uniform" or depth2_objective != "spread"
+            or depth2_rack_sampling != "uniform" or search_clock_policy != "flat"
+            or depth2_trial_rebalance_top_k > 0 or depth2_equity_gap_max is not None
+            or leave_weighted_rack_sample > 0 or depth2_pv_candidate_first
+        ):
+            raise ValueError("incremental_cross_masks requires the EX-182 depth-2 court")
+        if search_depth2_allocator in ("ucbv_root", "uniform_total"):
+            if (
+                rollout_depth != 2 or candidates != 12 or trials != 48
+                or rollout_depth_ms_cap not in (5000.0, 6000.0) or exact_endgame_tile_threshold != 6
+                or candidate_pool != "equity_score_union" or depth2_inner_eval != "score"
+                or depth2_objective != "spread" or depth2_transition != "legacy"
+                or depth2_rack_sampling != "uniform"
+                or opponent_rack_model != "draw_conditioned_observed_play"
+                or reply_eval != "max_score" or rollout_utility != "legacy"
+                or depth2_reply_topk or depth2_trial_rebalance_top_k or pair_trial_samples
+                or depth2_sequential_halving or depth2_peg1_worlds or depth2_stop99
+                or depth2_pure_trials or leave_weighted_rack_sample > 0
+                or depth2_reply_score_uniform or search_clock_policy != "flat"
+                or search_parallel_rollouts or search_antithetic_rack_pairs
+                or search_complete_game_rollouts or search_depth2_mccfr_rack_response
+                or search_depth2_ismcts_rack_response or search_depth2_rave_rack_leave
+                or bingo_quiescence_extension or incremental_cross_masks
+            ):
+                raise ValueError("ucbv_root and uniform_total require the preregistered EX-260 court")
+        if bingo_threat_extension and (
+            rollout_depth != 2 or candidates != 12 or trials != 48
+            or rollout_depth_ms_cap != 6000.0 or exact_endgame_tile_threshold != 6
+            or candidate_pool != "equity_score_union" or depth2_inner_eval != "score"
+            or depth2_objective != "spread" or depth2_transition != "legacy"
+            or depth2_rack_sampling != "uniform"
+            or opponent_rack_model != "draw_conditioned_observed_play"
+            or search_depth2_allocator != "uniform_total"
+            or reply_eval != "max_score" or rollout_utility != "legacy"
+            or pair_trial_samples or depth2_reply_topk or depth2_trial_rebalance_top_k
+            or depth2_sequential_halving or depth2_peg1_worlds or depth2_stop99
+            or depth2_pure_trials or depth2_reply_score_uniform
+            or depth2_peg1_preendgame or depth2_peg1_iterative_tt or depth2_peg1_lmr
+            or depth2_peg1_aspiration or depth2_peg1_pvs or depth2_peg1_shared_tt
+            or search_clock_policy != "flat" or bingo_quiescence_extension
+            or incremental_cross_masks or search_depth2_rave_rack_leave
+            or search_parallel_rollouts or search_antithetic_rack_pairs
+            or search_complete_game_rollouts or search_depth2_mccfr_rack_response
+            or search_depth2_ismcts_rack_response or search_depth2_movegen_context_cache
+            or depth2_equity_gap_max is not None or leave_weighted_rack_sample > 0.0
+            or depth2_pv_candidate_first or consider_exchanges
+            or match_margin_weight not in (None, 0, 0.0)
+        ):
+            raise ValueError("bingo_threat_extension requires the preregistered EX-261 court")
+        if lead_flip_extension and (
+            rollout_depth != 2 or candidates != 12 or trials != 48
+            or rollout_depth_ms_cap != 6000.0 or exact_endgame_tile_threshold != 6
+            or candidate_pool != "equity_score_union" or depth2_inner_eval != "score"
+            or depth2_objective != "spread" or depth2_transition != "legacy"
+            or depth2_rack_sampling != "uniform" or opponent_rack_model != "uniform"
+            or search_depth2_allocator != "uniform" or reply_eval != "max_score"
+            or rollout_utility != "legacy" or depth2_reply_topk
+            or depth2_trial_rebalance_top_k or pair_trial_samples
+            or depth2_sequential_halving or depth2_peg1_worlds or depth2_stop99
+            or depth2_pure_trials or depth2_reply_score_uniform or depth2_peg1_preendgame
+            or depth2_peg1_iterative_tt or depth2_peg1_shared_tt or depth2_peg1_lmr
+            or depth2_peg1_aspiration or depth2_peg1_pvs or bingo_quiescence_extension
+            or bingo_threat_extension or incremental_cross_masks or search_depth2_rave_rack_leave
+            or search_parallel_rollouts or search_antithetic_rack_pairs
+            or search_complete_game_rollouts or search_depth2_mccfr_rack_response
+            or search_depth2_ismcts_rack_response or search_depth2_movegen_context_cache
+            or depth2_equity_gap_max is not None or equity_lead_floor is not None
+            or leave_weighted_rack_sample > 0.0 or depth2_pv_candidate_first
+            or consider_exchanges or search_clock_policy != "flat"
+            or match_margin_weight not in (None, 0, 0.0)
+        ):
+            raise ValueError("lead_flip_extension requires the preregistered EX-265 court")
+        if search_depth2_allocator not in ("uniform", "ucbv_root", "uniform_total") and (
+            rollout_depth != 2 or candidates != 12 or trials != 8
+            or candidate_pool != "equity_score_union" or depth2_inner_eval != "score"
+            or depth2_objective != "spread" or depth2_transition != "legacy"
+            or depth2_rack_sampling != "uniform" or depth2_reply_topk
+            or depth2_trial_rebalance_top_k or pair_trial_samples
+            or depth2_sequential_halving or depth2_peg1_worlds or depth2_stop99
+            or depth2_pure_trials or opponent_rack_model != "uniform"
+            or leave_weighted_rack_sample > 0
+        ):
+            if search_depth2_allocator == "puct_root":
+                raise ValueError("puct_root requires the EX-228 depth-2 court")
+            raise ValueError("progressive_widening requires the EX-182 depth-2 court")
+        if depth2_transition == "legal_state" and (
+            rollout_depth != 2 or depth2_inner_eval != "score" or depth2_objective != "spread"
+            or pair_trial_samples or depth2_sequential_halving or depth2_peg1_worlds
+            or depth2_stop99 or depth2_pure_trials or depth2_reply_topk > 0
+            or depth2_trial_rebalance_top_k > 0 or leave_weighted_rack_sample > 0
+            or opponent_rack_model != "uniform"
+        ):
+            raise ValueError("legal_state requires the EX-225 depth-2 court")
         if depth2_objective == "win_prob" and rollout_depth != 2:
             raise ValueError("depth2_objective=win_prob requires rollout_depth=2")
+        if depth2_objective == "empirical_win_prob" and (
+            rollout_depth != 2 or depth2_sequential_halving or depth2_stop99
+            or depth2_pure_trials or pair_trial_samples
+            or search_depth2_allocator != "uniform"
+        ):
+            raise ValueError(
+                "depth2_objective=empirical_win_prob requires depth 2 with uniform independent trial allocation"
+            )
         if depth2_objective == "win_prob" and (
             depth2_sequential_halving or depth2_stop99 or depth2_pure_trials
         ):
             raise ValueError(
                 "depth2_objective=win_prob is incompatible with sequential_halving, stop99, and pure_depth2"
             )
+        if depth2_objective == "cvar25" and (
+            rollout_depth != 2 or trials < 16 or candidates < 2
+            or depth2_sequential_halving or depth2_stop99 or depth2_pure_trials
+            or pair_trial_samples or depth2_trial_rebalance_top_k > 0
+            or search_depth2_allocator != "uniform"
+        ):
+            raise ValueError("depth2_objective=cvar25 requires depth 2, at least 16 trials, and uniform allocation")
+        if depth2_objective in ("despot", "despot_bound") and (
+            rollout_depth != 2 or trials < 1 or depth2_inner_eval != "score"
+            or depth2_transition != "legacy" or opponent_rack_model != "uniform"
+            or search_depth2_allocator != "uniform" or pair_trial_samples
+            or depth2_sequential_halving or depth2_stop99 or depth2_pure_trials
+            or depth2_reply_topk > 0 or depth2_peg1_worlds
+            or depth2_peg1_preendgame or depth2_peg1_iterative_tt
+            or depth2_peg1_lmr or depth2_peg1_aspiration or depth2_peg1_pvs
+            or depth2_rack_sampling != "uniform" or search_clock_policy != "flat"
+            or depth2_trial_rebalance_top_k > 0 or leave_weighted_rack_sample > 0
+            or depth2_equity_gap_max is not None or depth2_pv_candidate_first
+        ):
+            raise ValueError("DESPOT objectives require the uniform legacy depth-2 scenario-policy court")
+        if depth2_objective == "imm_backup" and (
+            rollout_depth != 2 or rollout_depth_ms_cap != 6000.0
+            or candidates != 12 or trials != 64 or candidate_pool != "equity_score_union"
+            or depth2_inner_eval != "score" or depth2_transition != "legacy"
+            or reply_eval != "max_score" or rollout_utility != "legacy"
+            or exact_endgame_tile_threshold != 6 or match_margin_weight is not None
+            or not reject_score_sacrifice_override
+            or depth2_reply_score_uniform
+            or opponent_rack_model != "uniform" or search_depth2_allocator != "uniform"
+            or pair_trial_samples or depth2_sequential_halving or depth2_stop99 or depth2_pure_trials
+            or depth2_reply_topk > 0 or depth2_peg1_worlds or depth2_peg1_preendgame
+            or depth2_peg1_iterative_tt or depth2_peg1_lmr or depth2_peg1_aspiration
+            or depth2_peg1_pvs or depth2_peg1_shared_tt or depth2_rack_sampling != "uniform"
+            or search_clock_policy != "flat" or depth2_trial_rebalance_top_k > 0
+            or leave_weighted_rack_sample > 0 or depth2_equity_gap_max is not None
+            or depth2_pv_candidate_first or search_depth2_mccfr_rack_response
+            or search_depth2_ismcts_rack_response or search_complete_game_rollouts
+            or bingo_quiescence_extension or incremental_cross_masks
+            or search_depth2_rave_rack_leave or search_parallel_rollouts
+            or search_antithetic_rack_pairs or search_depth2_movegen_context_cache
+        ):
+            raise ValueError("depth2_objective=imm_backup requires the preregistered Rust exploration court")
         self.rng = random.Random(seed)
         self._search_seed = seed
         self.candidates = candidates
@@ -344,6 +871,12 @@ class SearchAgent:
         self.depth2_inner_eval = depth2_inner_eval
         self.depth2_sequential_halving = depth2_sequential_halving
         self.depth2_peg1_worlds = depth2_peg1_worlds
+        self.depth2_peg1_preendgame = bool(depth2_peg1_preendgame)
+        self.depth2_peg1_iterative_tt = bool(depth2_peg1_iterative_tt)
+        self.depth2_peg1_shared_tt = bool(depth2_peg1_shared_tt)
+        self.depth2_peg1_lmr = bool(depth2_peg1_lmr)
+        self.depth2_peg1_aspiration = bool(depth2_peg1_aspiration)
+        self.depth2_peg1_pvs = bool(depth2_peg1_pvs)
         self.depth2_stop99 = depth2_stop99
         self.depth2_reply_topk = int(depth2_reply_topk)
         self.depth2_reply_tau = float(depth2_reply_tau)
@@ -351,6 +884,31 @@ class SearchAgent:
         self.consider_exchanges = bool(consider_exchanges)
         self.depth2_pure_trials = bool(depth2_pure_trials)
         self.depth2_objective = depth2_objective
+        self.depth2_transition = depth2_transition
+        self.depth2_rack_sampling = depth2_rack_sampling
+        self.search_clock_policy = search_clock_policy
+        self.search_depth2_allocator = search_depth2_allocator
+        self.bingo_quiescence_extension = bool(bingo_quiescence_extension)
+        self.bingo_threat_extension = bool(bingo_threat_extension)
+        self.lead_flip_extension = bool(lead_flip_extension)
+        self.incremental_cross_masks = bool(incremental_cross_masks)
+        self.search_depth2_rave_rack_leave = bool(search_depth2_rave_rack_leave)
+        self.search_parallel_rollouts = bool(search_parallel_rollouts)
+        self.search_parallel_root_policy = str(search_parallel_root_policy)
+        self.search_parallel_root_movegen = bool(search_parallel_root_movegen)
+        self.search_rack_point_control_variate = bool(search_rack_point_control_variate)
+        self.search_antithetic_rack_pairs = bool(search_antithetic_rack_pairs)
+        self.search_complete_game_rollouts = bool(search_complete_game_rollouts)
+        self.search_depth2_mccfr_rack_response = bool(search_depth2_mccfr_rack_response)
+        self.search_depth2_ismcts_rack_response = bool(search_depth2_ismcts_rack_response)
+        self.search_depth2_movegen_context_cache = bool(search_depth2_movegen_context_cache)
+        self.search_gumbel_root_policy_improvement = bool(search_gumbel_root_policy_improvement)
+        self.search_cooperative_movegen_deadline = bool(search_cooperative_movegen_deadline)
+        self.total_decision_deadline_ms = (
+            None if total_decision_deadline_ms is None else float(total_decision_deadline_ms)
+        )
+        self.search_decision_deadline_reserve_ms = float(search_decision_deadline_reserve_ms)
+        self._active_decision_started: float | None = None
         self._last_chosen_placement_key: tuple | None = None
         self.last_decision_trace: DecisionTrace | None = None
         self.last_rollout_lead: float | None = None
@@ -359,33 +917,378 @@ class SearchAgent:
         self.cumulative_depth2_trials_full = 0
         self.cumulative_depth2_trials_fallback_depth1 = 0
         self.cumulative_depth2_cap_hits = 0
+        self.cumulative_move_stability_rounds = 0
+        self.cumulative_move_stability_leader_changes = 0
+        self.cumulative_move_stability_early_stops = 0
+        self.cumulative_effective_caps_ms: list[float] = []
         self.cumulative_rollout_elapsed_ms = 0.0
+        self.cumulative_root_gen_seconds_by_decision: list[float] = []
         self.cumulative_exact_endgame_solves = 0
         self.cumulative_exact_endgame_nodes = 0
         self.cumulative_exact_endgame_seconds = 0.0
         self.cumulative_posterior_updates = 0
         self.cumulative_posterior_fallbacks = 0
         self.cumulative_posterior_particles = 0
+        self.cumulative_posterior_choice_survivors = 0
+        self.cumulative_bingo_extension_trials = 0
+        self.cumulative_bingo_threat_tests = 0
+        self.cumulative_bingo_threats_found = 0
+        self.cumulative_bingo_threat_extension_trials = 0
+        self.cumulative_bingo_threats_closed = 0
+        self.cumulative_bingo_threat_opponent_bingos = 0
+        self.cumulative_lead_flip_extension_trials = 0
+        self.cumulative_cross_mask_entries_updated = 0
+        self.cumulative_movegen_contexts_built = 0
+        self.cumulative_movegen_contexts_reused = 0
+        self.cumulative_movegen_deadline_interruptions = 0
+        self.cumulative_peg1_preendgame_finalists = 0
+        self.cumulative_peg1_preendgame_worlds_completed = 0
+        self.cumulative_peg1_preendgame_nodes = 0
+        self.cumulative_peg1_preendgame_terminal_leaves = 0
+        self.cumulative_peg1_preendgame_greedy_leaves = 0
+        self.cumulative_peg1_preendgame_fallbacks = 0
+        self.cumulative_peg1_preendgame_elapsed_ms = 0.0
+        self.cumulative_peg1_preendgame_stage0_ranks: list[list[int]] = []
+        self.cumulative_peg1_iterative_tt_stage0_candidates = 0
+        self.cumulative_peg1_iterative_tt_stage0_worlds_per_candidate = 0
+        self.cumulative_peg1_iterative_tt_probes = 0
+        self.cumulative_peg1_iterative_tt_hits = 0
+        self.cumulative_peg1_iterative_tt_cutoffs = 0
+        self.cumulative_peg1_iterative_tt_cross_world_probes = 0
+        self.cumulative_peg1_iterative_tt_cross_world_hits = 0
+        self.cumulative_peg1_iterative_tt_max_completed_depth = 0
+        self.cumulative_peg1_lmr_reductions = 0
+        self.cumulative_peg1_lmr_researches = 0
+        self.cumulative_peg1_aspiration_fail_low = 0
+        self.cumulative_peg1_aspiration_fail_high = 0
+        self.cumulative_peg1_aspiration_researches = 0
+        self.cumulative_peg1_pvs_scouts = 0
+        self.cumulative_peg1_pvs_researches = 0
+        self.cumulative_peg1_bstar_expansions = 0
+        self.cumulative_peg1_bstar_bound_updates = 0
+        self.cumulative_peg1_bstar_proof_terminations = 0
+        self.cumulative_peg1_bstar_invalid_intervals = 0
+        self.cumulative_board_bingo_probabilities: list[list[float]] = []
+        self.cumulative_board_bingo_support_fallbacks = 0
+        self.cumulative_board_bingo_stratum_trials = 0
+        self.cumulative_rave_shared_roots = 0
+        self.cumulative_rave_shared_samples = 0
+        self.cumulative_rave_adjustment_sum = 0.0
+        self.cumulative_rave_adjustment_decisions = 0
+        self.cumulative_parallel_worker_jobs = [0, 0, 0, 0]
+        self.cumulative_parallel_root_visits = [0] * 12
+        self.cumulative_parallel_root_peak_in_flight = 0
+        self.cumulative_rack_point_cv_samples = 0
+        self.cumulative_rack_point_cv_raw_variance_weighted = 0.0
+        self.cumulative_rack_point_cv_adjusted_variance_weighted = 0.0
+        self.cumulative_rack_point_cv_covariance_weighted = 0.0
+        self.cumulative_antithetic_pair_count = 0
+        self.cumulative_antithetic_covariance_sum = 0.0
+        self.cumulative_antithetic_correlation_sum = 0.0
+        self.cumulative_antithetic_pair_decisions = 0
+        self.cumulative_full_game_rollouts_completed = 0
+        self.cumulative_full_game_rollouts_incomplete = 0
+        self.cumulative_full_game_rollout_decisions = 0
+        self.cumulative_full_game_rollouts_won = 0
+        self.cumulative_full_game_rollout_spread_sum = 0.0
+        self.cumulative_full_game_rollout_elapsed_ms = 0.0
+        self.cumulative_mccfr_iterations = 0
+        self.cumulative_mccfr_response_visits = 0
+        self.cumulative_mccfr_information_sets = 0
+        self.cumulative_mccfr_fallback_decisions = 0
+        self.cumulative_mccfr_entropy_sum = 0.0
+        self.cumulative_mccfr_strategy_probabilities = [0.0] * 12
+        self.cumulative_mccfr_strategy_decisions = 0
+        self.cumulative_ismcts_iterations = 0
+        self.cumulative_ismcts_response_visits = 0
+        self.cumulative_ismcts_response_availability = 0
+        self.cumulative_ismcts_information_sets = 0
+        self.cumulative_ismcts_sampled_rack_worlds = 0
+        self.cumulative_ismcts_fallback_decisions = 0
+        self.cumulative_ismcts_entropy_sum = 0.0
+        self.cumulative_ismcts_strategy_decisions = 0
+        self.cumulative_ismcts_root_visits = [0] * 12
+        self.cumulative_ismcts_root_value_sums = [0.0] * 12
+        self.cumulative_despot_scenarios = 0
+        self.cumulative_despot_observation_branches = 0
+        self.cumulative_despot_merged_scenarios = 0
+        self.cumulative_despot_policy_nodes = 0
+        self.cumulative_despot_selected_policy_size = 0
+        self.cumulative_despot_branch_penalty = 0.0
+        self.cumulative_despot_candidate_coverage = [0] * 12
+        self.cumulative_despot_bound_expansions = 0
+        self.cumulative_despot_bound_updates = 0
+        self.cumulative_despot_bound_prunes = 0
+        self.cumulative_despot_bound_invalid = 0
+        self.cumulative_despot_bound_lower_sum = 0.0
+        self.cumulative_despot_bound_upper_sum = 0.0
+        self.cumulative_despot_bound_gap_sum = 0.0
+        self.cumulative_despot_bound_decisions = 0
+        self.cumulative_despot_fidelity_decisions = 0
+        self.cumulative_despot_policy_decisions = 0
+        self.cumulative_depth2_candidate_visits: list[int] = []
+        self.cumulative_gumbel_selected_roots = [0] * 16
+        self.cumulative_gumbel_q_rank_sums = [0.0] * 12
+        self.cumulative_gumbel_policy_decisions = 0
+        self.cumulative_cvar_active_decisions = 0
+        self.cumulative_cvar_eligible_candidates = 0
+        self.cumulative_cvar_mean_fallback_decisions = 0
+        self.cumulative_imm_backup_active_decisions = 0
+        self.cumulative_imm_backup_fallback_decisions = 0
+        self.cumulative_imm_backup_candidate_coverage = [0] * 12
+        self.cumulative_imm_backup_legacy_sums = [0.0] * 12
+        self.cumulative_imm_backup_heuristic_sums = [0.0] * 12
+        self.cumulative_imm_backup_mixed_sums = [0.0] * 12
+        self.cumulative_imm_backup_channel_decisions = 0
+        self.max_depth2_active_roots = 0
         self.cumulative_posterior_ess_sum = 0.0
         self.cumulative_posterior_sampling_seconds = 0.0
+        self.cumulative_decision_deadline_overrun_ms = 0.0
+        self.cumulative_decision_deadline_overrun_count = 0
+        self.cumulative_decision_deadline_overrun_gt100_count = 0
+        self.max_decision_deadline_overrun_ms = 0.0
+        self.cumulative_posterior_resampling_events = 0
+        self.cumulative_posterior_proposal_normalizer = 0.0
+        self.cumulative_posterior_valid_particles = 0
+        self.cumulative_posterior_history_length = 0
+        self.cumulative_posterior_fallback_reasons: dict[str, int] = {}
+        self.cumulative_resample_move_attempted = 0
+        self.cumulative_resample_move_accepted = 0
+        self.cumulative_resample_move_unique_before_sum = 0
+        self.cumulative_resample_move_unique_after_sum = 0
+        self.cumulative_resample_move_ess_before_sum = 0.0
+        self.cumulative_resample_move_ess_after_sum = 0.0
+        self.cumulative_resample_move_complete_updates = 0
+        self.cumulative_resample_move_updates = 0
+        self.cumulative_draw_conditioned_updates = 0
+        self.cumulative_draw_conditioned_full_updates = 0
+        self._persistent_rack_particles = None
+        self._persistent_rack_history_length = 0
         self._belief_previous_view: PublicView | None = None
         self._belief_previous_move: Move | None = None
         self._current_rack_posterior: RackPosterior | None = None
         self.last_stats: SearchStats | None = None
 
+    @staticmethod
+    def _remaining_decision_budget_ms(
+        configured_cap_ms: float,
+        deadline_ms: float | None,
+        elapsed_ms: float,
+        reserve_ms: float = 0.0,
+    ) -> float:
+        if deadline_ms is None:
+            return max(0.0, float(configured_cap_ms))
+        return max(
+            0.0,
+            min(
+                float(configured_cap_ms),
+                float(deadline_ms) - max(0.0, float(elapsed_ms)) - max(0.0, float(reserve_ms)),
+            ),
+        )
+
     def _accumulate_decision_stats(self, stats: SearchStats) -> None:
         self.root_playout_trials += stats.root_playout_trials
+        self.cumulative_cvar_active_decisions += int(stats.cvar_active)
+        self.cumulative_cvar_eligible_candidates += int(stats.cvar_eligible_candidates)
+        self.cumulative_cvar_mean_fallback_decisions += int(stats.cvar_mean_fallback)
+        self.cumulative_imm_backup_active_decisions += int(stats.imm_backup_active)
+        self.cumulative_imm_backup_fallback_decisions += int(stats.imm_backup_fallback)
+        for index, coverage in enumerate(stats.imm_backup_candidate_coverage[:12]):
+            self.cumulative_imm_backup_candidate_coverage[index] += int(coverage)
+        if stats.imm_backup_legacy_means:
+            for index, value in enumerate(stats.imm_backup_legacy_means[:12]):
+                self.cumulative_imm_backup_legacy_sums[index] += float(value)
+            for index, value in enumerate(stats.imm_backup_heuristic_means[:12]):
+                self.cumulative_imm_backup_heuristic_sums[index] += float(value)
+            for index, value in enumerate(stats.imm_backup_mixed_means[:12]):
+                self.cumulative_imm_backup_mixed_sums[index] += float(value)
+            self.cumulative_imm_backup_channel_decisions += 1
         self.cumulative_depth2_trials_full += stats.depth2_trials_full
         self.cumulative_depth2_trials_fallback_depth1 += stats.depth2_trials_fallback_depth1
+        self.cumulative_move_stability_rounds += stats.move_stability_rounds
+        self.cumulative_move_stability_leader_changes += stats.move_stability_leader_changes
+        self.cumulative_move_stability_early_stops += int(stats.move_stability_early_stop)
+        if stats.depth2_effective_cap_ms > 0.0:
+            self.cumulative_effective_caps_ms.append(stats.depth2_effective_cap_ms)
         if stats.depth2_cap_hit:
             self.cumulative_depth2_cap_hits += 1
         self.cumulative_rollout_elapsed_ms += stats.rollout_elapsed_ms
+        self.cumulative_root_gen_seconds_by_decision.append(float(stats.root_gen_seconds))
         self.cumulative_exact_endgame_solves += stats.exact_solves
         self.cumulative_exact_endgame_nodes += stats.exact_nodes
         self.cumulative_exact_endgame_seconds += stats.exact_seconds
         self.cumulative_posterior_particles += stats.posterior_particles
+        self.cumulative_posterior_choice_survivors += stats.posterior_choice_survivors
+        self.cumulative_bingo_extension_trials += stats.depth2_bingo_extension_trials
+        self.cumulative_bingo_threat_tests += stats.bingo_threat_tests
+        self.cumulative_bingo_threats_found += stats.bingo_threats_found
+        self.cumulative_bingo_threat_extension_trials += stats.bingo_threat_extension_trials
+        self.cumulative_bingo_threats_closed += stats.bingo_threats_closed
+        self.cumulative_bingo_threat_opponent_bingos += stats.bingo_threat_opponent_bingos
+        self.cumulative_lead_flip_extension_trials += stats.lead_flip_extension_trials
+        self.cumulative_cross_mask_entries_updated += stats.depth2_cross_mask_entries_updated
+        self.cumulative_movegen_contexts_built += stats.depth2_movegen_contexts_built
+        self.cumulative_movegen_contexts_reused += stats.depth2_movegen_contexts_reused
+        self.cumulative_movegen_deadline_interruptions += int(
+            stats.movegen_deadline_interrupted
+        )
+        self.cumulative_peg1_preendgame_finalists += stats.peg1_preendgame_finalists
+        self.cumulative_peg1_preendgame_worlds_completed += stats.peg1_preendgame_worlds_completed
+        self.cumulative_peg1_preendgame_nodes += stats.peg1_preendgame_nodes
+        self.cumulative_peg1_preendgame_terminal_leaves += stats.peg1_preendgame_terminal_leaves
+        self.cumulative_peg1_preendgame_greedy_leaves += stats.peg1_preendgame_greedy_leaves
+        self.cumulative_peg1_preendgame_fallbacks += int(stats.peg1_preendgame_fallback)
+        self.cumulative_peg1_preendgame_elapsed_ms += stats.peg1_preendgame_elapsed_ms
+        if stats.peg1_preendgame_stage0_ranks:
+            self.cumulative_peg1_preendgame_stage0_ranks.append(
+                list(stats.peg1_preendgame_stage0_ranks)
+            )
+        self.cumulative_peg1_iterative_tt_stage0_candidates += stats.peg1_iterative_tt_stage0_candidates
+        self.cumulative_peg1_iterative_tt_stage0_worlds_per_candidate = max(
+            self.cumulative_peg1_iterative_tt_stage0_worlds_per_candidate,
+            stats.peg1_iterative_tt_stage0_worlds_per_candidate,
+        )
+        self.cumulative_peg1_iterative_tt_probes += stats.peg1_iterative_tt_probes
+        self.cumulative_peg1_iterative_tt_hits += stats.peg1_iterative_tt_hits
+        self.cumulative_peg1_iterative_tt_cutoffs += stats.peg1_iterative_tt_cutoffs
+        self.cumulative_peg1_iterative_tt_cross_world_probes += stats.peg1_iterative_tt_cross_world_probes
+        self.cumulative_peg1_iterative_tt_cross_world_hits += stats.peg1_iterative_tt_cross_world_hits
+        self.cumulative_peg1_iterative_tt_max_completed_depth = max(
+            self.cumulative_peg1_iterative_tt_max_completed_depth,
+            stats.peg1_iterative_tt_max_completed_depth,
+        )
+        self.cumulative_peg1_lmr_reductions += stats.peg1_lmr_reductions
+        self.cumulative_peg1_lmr_researches += stats.peg1_lmr_researches
+        self.cumulative_peg1_aspiration_fail_low += stats.peg1_aspiration_fail_low
+        self.cumulative_peg1_aspiration_fail_high += stats.peg1_aspiration_fail_high
+        self.cumulative_peg1_aspiration_researches += stats.peg1_aspiration_researches
+        self.cumulative_peg1_pvs_scouts += stats.peg1_pvs_scouts
+        self.cumulative_peg1_pvs_researches += stats.peg1_pvs_researches
+        self.cumulative_peg1_bstar_expansions += stats.peg1_bstar_expansions
+        self.cumulative_peg1_bstar_bound_updates += stats.peg1_bstar_bound_updates
+        self.cumulative_peg1_bstar_proof_terminations += stats.peg1_bstar_proof_terminations
+        self.cumulative_peg1_bstar_invalid_intervals += stats.peg1_bstar_invalid_intervals
+        if stats.board_bingo_probabilities:
+            self.cumulative_board_bingo_probabilities.append(list(stats.board_bingo_probabilities))
+        self.cumulative_board_bingo_support_fallbacks += stats.board_bingo_support_fallbacks
+        self.cumulative_board_bingo_stratum_trials += stats.board_bingo_stratum_trials
+        self.cumulative_rave_shared_roots += stats.rave_shared_roots
+        self.cumulative_rave_shared_samples += stats.rave_shared_samples
+        if stats.rave_shared_roots > 0:
+            self.cumulative_rave_adjustment_sum += stats.rave_mean_abs_adjustment
+            self.cumulative_rave_adjustment_decisions += 1
+        for index, jobs in enumerate(stats.parallel_worker_jobs[:4]):
+            self.cumulative_parallel_worker_jobs[index] += int(jobs)
+        for index, visits in enumerate(stats.parallel_root_visits[:12]):
+            self.cumulative_parallel_root_visits[index] += int(visits)
+        self.cumulative_parallel_root_peak_in_flight = max(
+            self.cumulative_parallel_root_peak_in_flight, int(stats.parallel_root_peak_in_flight)
+        )
+        cv_samples = int(stats.rack_point_cv_samples)
+        self.cumulative_rack_point_cv_samples += cv_samples
+        self.cumulative_rack_point_cv_raw_variance_weighted += stats.rack_point_cv_raw_variance * cv_samples
+        self.cumulative_rack_point_cv_adjusted_variance_weighted += stats.rack_point_cv_adjusted_variance * cv_samples
+        self.cumulative_rack_point_cv_covariance_weighted += stats.rack_point_cv_covariance * cv_samples
+        if stats.antithetic_pair_count > 0:
+            self.cumulative_antithetic_pair_count += stats.antithetic_pair_count
+            self.cumulative_antithetic_covariance_sum += stats.antithetic_pair_covariance
+            self.cumulative_antithetic_correlation_sum += stats.antithetic_pair_correlation
+            self.cumulative_antithetic_pair_decisions += 1
+        self.cumulative_full_game_rollouts_completed += stats.full_game_rollouts_completed
+        self.cumulative_full_game_rollouts_incomplete += stats.full_game_rollouts_incomplete
+        self.cumulative_full_game_rollout_decisions += stats.full_game_rollout_decisions
+        self.cumulative_full_game_rollouts_won += stats.full_game_rollouts_won
+        self.cumulative_full_game_rollout_spread_sum += stats.full_game_rollout_spread_sum
+        self.cumulative_full_game_rollout_elapsed_ms += stats.full_game_rollout_elapsed_ms
+        self.cumulative_mccfr_iterations += stats.mccfr_iterations
+        self.cumulative_mccfr_response_visits += stats.mccfr_response_visits
+        self.cumulative_mccfr_information_sets += stats.mccfr_information_sets
+        self.cumulative_mccfr_fallback_decisions += int(stats.mccfr_fallback)
+        if stats.mccfr_root_strategy:
+            self.cumulative_mccfr_entropy_sum += stats.mccfr_root_entropy
+            self.cumulative_mccfr_strategy_decisions += 1
+            for index, probability in enumerate(stats.mccfr_root_strategy[:12]):
+                self.cumulative_mccfr_strategy_probabilities[index] += probability
+        if self.depth2_objective in ("despot", "despot_bound"):
+            self.cumulative_despot_scenarios += stats.despot_scenarios
+            self.cumulative_despot_observation_branches += stats.despot_observation_branches
+            self.cumulative_despot_merged_scenarios += stats.despot_merged_scenarios
+            self.cumulative_despot_policy_nodes += stats.despot_policy_nodes
+            self.cumulative_despot_selected_policy_size += stats.despot_selected_policy_size
+            self.cumulative_despot_branch_penalty += stats.despot_branch_penalty
+            if self.depth2_objective == "despot_bound":
+                self.cumulative_despot_bound_expansions += stats.despot_bound_expansions
+                self.cumulative_despot_bound_updates += stats.despot_bound_updates
+                self.cumulative_despot_bound_prunes += stats.despot_bound_prunes
+                self.cumulative_despot_bound_invalid += stats.despot_bound_invalid
+                self.cumulative_despot_bound_lower_sum += stats.despot_bound_lower
+                self.cumulative_despot_bound_upper_sum += stats.despot_bound_upper
+                self.cumulative_despot_bound_gap_sum += stats.despot_bound_gap
+                self.cumulative_despot_bound_decisions += 1
+            if stats.despot_scenarios or stats.despot_observation_branches:
+                self.cumulative_despot_policy_decisions += 1
+                if (
+                    stats.despot_observation_branches >= 2
+                    and sum(1 for count in stats.despot_candidate_coverage if count >= 16) >= 2
+                ):
+                    self.cumulative_despot_fidelity_decisions += 1
+            for index, count in enumerate(stats.despot_candidate_coverage[:12]):
+                self.cumulative_despot_candidate_coverage[index] += int(count)
+        else:
+            self.cumulative_ismcts_iterations += stats.ismcts_iterations
+            self.cumulative_ismcts_response_visits += stats.ismcts_response_visits
+            self.cumulative_ismcts_response_availability += stats.ismcts_response_availability
+            self.cumulative_ismcts_information_sets += stats.ismcts_information_sets
+            self.cumulative_ismcts_sampled_rack_worlds += stats.ismcts_sampled_rack_worlds
+            self.cumulative_ismcts_fallback_decisions += int(stats.ismcts_fallback)
+            if stats.ismcts_root_visits:
+                self.cumulative_ismcts_entropy_sum += stats.ismcts_root_entropy
+                self.cumulative_ismcts_strategy_decisions += 1
+                for index, visits in enumerate(stats.ismcts_root_visits[:12]):
+                    self.cumulative_ismcts_root_visits[index] += visits
+                for index, value in enumerate(stats.ismcts_root_values[:12]):
+                    self.cumulative_ismcts_root_value_sums[index] += value
+        if stats.depth2_candidate_visits:
+            if len(self.cumulative_depth2_candidate_visits) < len(stats.depth2_candidate_visits):
+                self.cumulative_depth2_candidate_visits.extend(
+                    [0] * (len(stats.depth2_candidate_visits) - len(self.cumulative_depth2_candidate_visits))
+                )
+            for index, visits in enumerate(stats.depth2_candidate_visits):
+                self.cumulative_depth2_candidate_visits[index] += int(visits)
+            self.max_depth2_active_roots = max(
+                self.max_depth2_active_roots,
+                sum(1 for visits in stats.depth2_candidate_visits if visits > 0),
+            )
+        if stats.gumbel_selected_roots:
+            self.cumulative_gumbel_policy_decisions += 1
+            for root_rank in stats.gumbel_selected_roots:
+                if 1 <= root_rank <= len(self.cumulative_gumbel_selected_roots):
+                    self.cumulative_gumbel_selected_roots[root_rank - 1] += 1
+            for index, q_rank in enumerate(stats.gumbel_q_ranks[:12]):
+                self.cumulative_gumbel_q_rank_sums[index] += float(q_rank)
         self.cumulative_posterior_ess_sum += stats.posterior_effective_sample_size
         self.cumulative_posterior_sampling_seconds += stats.posterior_sampling_seconds
+        self.cumulative_posterior_resampling_events += stats.posterior_resampling_events
+        self.cumulative_posterior_proposal_normalizer += stats.posterior_proposal_normalizer
+        self.cumulative_posterior_valid_particles += stats.posterior_valid_particles
+        self.cumulative_resample_move_attempted += stats.resample_move_attempted
+        self.cumulative_resample_move_accepted += stats.resample_move_accepted
+        self.cumulative_resample_move_unique_before_sum += stats.resample_move_unique_before
+        self.cumulative_resample_move_unique_after_sum += stats.resample_move_unique_after
+        self.cumulative_resample_move_ess_before_sum += stats.resample_move_ess_before
+        self.cumulative_resample_move_ess_after_sum += stats.resample_move_ess_after
+        self.cumulative_resample_move_complete_updates += int(stats.resample_move_complete)
+        self.cumulative_resample_move_updates += int(stats.resample_move_eligible)
+        self.cumulative_draw_conditioned_updates += int(stats.draw_conditioned_eligible)
+        self.cumulative_draw_conditioned_full_updates += int(stats.draw_conditioned_full_update)
+        self.cumulative_posterior_history_length = max(
+            self.cumulative_posterior_history_length, stats.posterior_history_length
+        )
+        if stats.posterior_fallback_reason:
+            reason = stats.posterior_fallback_reason
+            self.cumulative_posterior_fallback_reasons[reason] = (
+                self.cumulative_posterior_fallback_reasons.get(reason, 0) + 1
+            )
 
     def _rust_rollout_eligible(self) -> bool:
         pair_ok = not self.pair_trial_samples or self.rollout_depth in (2, 4)
@@ -399,11 +1302,61 @@ class SearchAgent:
             and self.rollout_utility == "legacy"
             and not self.decision_trace
             and self.equity_lead_floor is None
-            and self.candidate_pool in ("equity", "equity_score_union")
+            and self.candidate_pool in ("equity", "equity_score_union", "strategic_action_abstraction")
         )
 
     def choose(self, view: PublicView) -> Move:
-        if self.opponent_rack_model == "observed_play_posterior":
+        decision_started = (
+            time.perf_counter() if self.total_decision_deadline_ms is not None else None
+        )
+        self._active_decision_started = decision_started
+        if self.opponent_rack_model == "draw_conditioned_observed_play":
+            posterior_rng = random.Random(
+                mix_seed(self._search_seed, self.decision_index, 0x0258)
+            )
+            self._current_rack_posterior = update_draw_conditioned_rack_posterior(
+                self._belief_previous_view,
+                self._belief_previous_move,
+                view,
+                rng=posterior_rng,
+                particle_budget=128,
+                temperature=6.0,
+                inference_budget_seconds=3.5,
+            )
+        elif self.opponent_rack_model == "resample_move_observed_play":
+            posterior_rng = random.Random(
+                mix_seed(self._search_seed, self.decision_index, 0x0257)
+            )
+            self._current_rack_posterior = update_resample_move_rack_posterior(
+                self._belief_previous_view,
+                self._belief_previous_move,
+                view,
+                rng=posterior_rng,
+                particle_budget=128,
+                temperature=6.0,
+                move_proposals_per_particle=1,
+                inference_budget_seconds=4.0,
+            )
+        elif self.opponent_rack_model == "persistent_observed_play_smc":
+            posterior_rng = random.Random(
+                mix_seed(self._search_seed, self.decision_index, 0x0243)
+            )
+            self._current_rack_posterior = update_persistent_rack_posterior(
+                self._belief_previous_view,
+                self._belief_previous_move,
+                view,
+                self._persistent_rack_particles,
+                rng=posterior_rng,
+                particle_budget=256,
+                temperature=6.0,
+                resample_below_ess=128.0,
+                history_length=self._persistent_rack_history_length,
+            )
+            self._persistent_rack_particles = (
+                self._current_rack_posterior.persistent_states or None
+            )
+            self._persistent_rack_history_length = self._current_rack_posterior.history_length
+        elif self.opponent_rack_model in ("observed_play_posterior", "counterfactual_choice_filter"):
             posterior_rng = random.Random(
                 mix_seed(self._search_seed, self.decision_index, 0x0222)
             )
@@ -414,11 +1367,68 @@ class SearchAgent:
                 rng=posterior_rng,
                 particle_budget=256,
                 temperature=6.0,
+                counterfactual_choice_filter=self.opponent_rack_model == "counterfactual_choice_filter",
             )
         else:
             self._current_rack_posterior = None
-        move = self._choose_impl(view)
-        if self.opponent_rack_model == "observed_play_posterior":
+        rollout_cap = self.rollout_depth_ms_cap
+        reserve_ms = self.search_decision_deadline_reserve_ms
+        if reserve_ms > 0.0 and self.total_decision_deadline_ms is not None:
+            elapsed_ms = (time.perf_counter() - decision_started) * 1000.0
+            self.rollout_depth_ms_cap = self._remaining_decision_budget_ms(
+                rollout_cap,
+                self.total_decision_deadline_ms,
+                elapsed_ms,
+                reserve_ms,
+            )
+        if (
+            self.opponent_rack_model in (
+                "resample_move_observed_play",
+                "draw_conditioned_observed_play",
+            )
+            and self._current_rack_posterior is not None
+        ):
+            if self.total_decision_deadline_ms is not None:
+                elapsed_ms = (time.perf_counter() - decision_started) * 1000.0
+                self.rollout_depth_ms_cap = self._remaining_decision_budget_ms(
+                    rollout_cap,
+                    self.total_decision_deadline_ms,
+                    elapsed_ms,
+                    reserve_ms,
+                )
+            else:
+                self.rollout_depth_ms_cap = max(
+                    0.0,
+                    rollout_cap - self._current_rack_posterior.sampling_seconds * 1000.0,
+                )
+        try:
+            move = self._choose_impl(view)
+        finally:
+            self.rollout_depth_ms_cap = rollout_cap
+            self._active_decision_started = None
+        if (
+            self.total_decision_deadline_ms is not None
+            and decision_started is not None
+            and self.last_stats is not None
+        ):
+            elapsed_ms = (time.perf_counter() - decision_started) * 1000.0
+            self.last_stats.decision_deadline_overrun_ms = max(
+                0.0, elapsed_ms - self.total_decision_deadline_ms
+            )
+            self.cumulative_decision_deadline_overrun_ms += (
+                self.last_stats.decision_deadline_overrun_ms
+            )
+            self.cumulative_decision_deadline_overrun_count += int(
+                self.last_stats.decision_deadline_overrun_ms > 0.0
+            )
+            self.cumulative_decision_deadline_overrun_gt100_count += int(
+                self.last_stats.decision_deadline_overrun_ms > 100.0
+            )
+            self.max_decision_deadline_overrun_ms = max(
+                self.max_decision_deadline_overrun_ms,
+                self.last_stats.decision_deadline_overrun_ms,
+            )
+        if self.opponent_rack_model != "uniform":
             self._belief_previous_view = view
             self._belief_previous_move = move
         return move
@@ -435,12 +1445,40 @@ class SearchAgent:
             stats.posterior_updates = int(posterior.updated)
             stats.posterior_particles = posterior.particle_count
             stats.posterior_effective_sample_size = posterior.effective_sample_size
+            stats.posterior_choice_survivors = posterior.choice_survivors
             stats.posterior_sampling_seconds = posterior.sampling_seconds
             stats.posterior_fallbacks = int(not posterior.updated)
+            stats.posterior_resampling_events = posterior.resampling_events
+            stats.posterior_history_length = posterior.history_length
+            stats.posterior_valid_particles = posterior.valid_particle_count
+            stats.posterior_proposal_normalizer = posterior.proposal_normalizer_mean
+            stats.posterior_fallback_reason = posterior.fallback_reason
+            stats.resample_move_attempted = posterior.resample_move_attempted
+            stats.resample_move_accepted = posterior.resample_move_accepted
+            stats.resample_move_unique_before = posterior.resample_move_unique_before
+            stats.resample_move_unique_after = posterior.resample_move_unique_after
+            stats.resample_move_ess_before = posterior.resample_move_ess_before
+            stats.resample_move_ess_after = posterior.resample_move_ess_after
+            stats.resample_move_complete = posterior.resample_move_complete
+            stats.resample_move_eligible = posterior.resample_move_eligible
+            stats.draw_conditioned_eligible = posterior.draw_conditioned_eligible
+            stats.draw_conditioned_full_update = posterior.draw_conditioned_full_update
             self.cumulative_posterior_updates += int(posterior.updated)
             self.cumulative_posterior_fallbacks += int(not posterior.updated)
         if self.opponent_rack_model != "uniform" and not self._rust_rollout_eligible():
-            raise ValueError("observed_play_posterior requires the Rust depth-2 court")
+            raise ValueError("opponent rack belief requires the Rust depth-2 court")
+        if self.search_depth2_mccfr_rack_response and not self._rust_rollout_eligible():
+            raise ValueError("search_depth2_mccfr_rack_response requires the Rust depth-2 court")
+        if self.search_depth2_ismcts_rack_response and not self._rust_rollout_eligible():
+            raise ValueError("search_depth2_ismcts_rack_response requires the Rust depth-2 court")
+        if self.search_depth2_movegen_context_cache and not self._rust_rollout_eligible():
+            raise ValueError("search_depth2_movegen_context_cache requires the Rust depth-2 court")
+        if self.search_gumbel_root_policy_improvement and not self._rust_rollout_eligible():
+            raise ValueError("search_gumbel_root_policy_improvement requires the Rust depth-2 court")
+        if self.depth2_peg1_preendgame and not self._rust_rollout_eligible():
+            raise ValueError("depth2_peg1_preendgame requires the Rust depth-2 court")
+        if (self.depth2_peg1_iterative_tt or self.depth2_peg1_lmr or self.depth2_peg1_aspiration or self.depth2_peg1_pvs) and not self._rust_rollout_eligible():
+            raise ValueError("depth2_peg1_iterative_tt requires the Rust depth-2 court")
         if self.exact_endgame and public_view_exact_eligible(
             view, self.exact_endgame_tile_threshold
         ):
@@ -485,6 +1523,10 @@ class SearchAgent:
                 "depth2_inner_eval=static_equity requires the rust depth-2 court "
                 "(SCRABBLE_ENGINE=rust, reply_eval=max_score, rollout_utility=legacy)"
             )
+        if self.depth2_transition == "legal_state" and not self._rust_rollout_eligible():
+            raise ValueError("legal_state requires the rust depth-2 court")
+        if self.search_clock_policy != "flat" and not self._rust_rollout_eligible():
+            raise ValueError("non-flat clock policies require the Rust depth-2 court")
         if self.depth2_sequential_halving and not self._rust_rollout_eligible():
             raise ValueError(
                 "depth2_sequential_halving requires the rust depth-2 court "
@@ -512,16 +1554,42 @@ class SearchAgent:
                 "depth2_objective=win_prob requires the rust depth-2 court "
                 "(SCRABBLE_ENGINE=rust, reply_eval=max_score, rollout_utility=legacy)"
             )
+        if self.depth2_objective == "cvar25" and not self._rust_rollout_eligible():
+            raise ValueError(
+                "depth2_objective=cvar25 requires the rust depth-2 court "
+                "(SCRABBLE_ENGINE=rust, reply_eval=max_score, rollout_utility=legacy)"
+            )
+        if self.depth2_objective in ("despot", "despot_bound") and not self._rust_rollout_eligible():
+            raise ValueError(
+                "depth2_objective=despot requires the rust depth-2 court "
+                "(SCRABBLE_ENGINE=rust, reply_eval=max_score, rollout_utility=legacy)"
+            )
+        if self.depth2_objective == "imm_backup" and not self._rust_rollout_eligible():
+            raise ValueError("depth2_objective=imm_backup requires SCRABBLE_ENGINE=rust depth-2 rollouts")
         if self._rust_rollout_eligible():
             from .native_bridge import _ensure_trie, native_search_choose, native_search_choose_depth2
 
             _ensure_trie(view.lexicon)
             if self.rollout_depth == 2:
+                if (
+                    self.total_decision_deadline_ms is not None
+                    and self._active_decision_started is not None
+                ):
+                    elapsed_ms = (time.perf_counter() - self._active_decision_started) * 1000.0
+                    self.rollout_depth_ms_cap = self._remaining_decision_budget_ms(
+                        self.rollout_depth_ms_cap,
+                        self.total_decision_deadline_ms,
+                        elapsed_ms,
+                    )
                 move = native_search_choose_depth2(view, self, stats=stats)
             else:
                 move = native_search_choose(view, self, stats=stats)
             stats.wall_seconds = time.perf_counter() - started
             stats.rollout_elapsed_ms = stats.wall_seconds * 1000.0
+            if self.total_decision_deadline_ms is not None:
+                stats.decision_deadline_overrun_ms = max(
+                    0.0, stats.rollout_elapsed_ms - self.total_decision_deadline_ms
+                )
             self._accumulate_decision_stats(stats)
             self.last_stats = stats
             self.decision_index += 1

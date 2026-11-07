@@ -1,0 +1,49 @@
+{
+  "batches": [
+    {
+      "batch_id": "m301-test-01",
+      "data_path": "C:\\GitHub\\scrabble\\ai-vault-scrabble\\AI_Vault\\experiments\\traces\\M-301_test_replacement_01.jsonl",
+      "data_sha256": "ab05ad0f821deb66804abadf58bdf32c03630a6fd0c441c525a45e04e44a3ef4",
+      "decision_rows": 58,
+      "elapsed_seconds": 830.179,
+      "games_completed": 5,
+      "games_requested": 5,
+      "seeds": [
+        20265956,
+        20265960
+      ],
+      "status": "complete"
+    },
+    {
+      "batch_id": "m301-test-02",
+      "data_path": "C:\\GitHub\\scrabble\\ai-vault-scrabble\\AI_Vault\\experiments\\traces\\M-301_test_replacement_02.jsonl",
+      "data_sha256": "a9feb8e3f2445de2658ef26df5c5f8ecadbf9389628cc01b3a6c1f03bd4ef783",
+      "decision_rows": 38,
+      "elapsed_seconds": 375.404,
+      "games_completed": 3,
+      "games_requested": 3,
+      "seeds": [
+        20265961,
+        20265963
+      ],
+      "status": "complete"
+    }
+  ],
+  "collection_id": "M-301",
+  "contents_opened_for_model_or_outcome_review": false,
+  "decision_rows": 96,
+  "elapsed_seconds_total": 1205.583,
+  "games_completed": 8,
+  "holdout_status": "sealed_until_model_and_evaluation_freeze",
+  "per_batch_wall_cap_seconds": 7200,
+  "protocol": "M-301_teacher_test_replacement_preregistration.md",
+  "registered_seed_range": [
+    20265956,
+    20265963
+  ],
+  "source_collector": "scripts/m300_teacher_data_corpus.py",
+  "split": "replacement_test",
+  "status": "complete",
+  "total_wall_cap_seconds": 28800,
+  "usage": "replacement held-out data only; no model fitting or selection"
+}

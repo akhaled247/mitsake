@@ -1,0 +1,75 @@
+{
+  "abort_reason": null,
+  "batch_cap_seconds": 7200.0,
+  "batch_id": "test-02",
+  "collection_id": "M-300",
+  "collector_sha256": "fffcd587a1e7984172c0568853c9c68a775474b469ba785796d5f00d677ee666",
+  "data_path": "C:\\GitHub\\scrabble\\ai-vault-scrabble\\AI_Vault\\experiments\\traces\\M-300_test-02.jsonl",
+  "data_sha256": "254660ca9cb66a21de2a4ca1e84016b1d08ac499a15cc3095fcca2d575483fe9",
+  "decision_rows": 38,
+  "elapsed_seconds": 270.35,
+  "error_detail": null,
+  "games": [
+    {
+      "complete": true,
+      "decisions": 12,
+      "end_reason": "playout",
+      "game_index": 0,
+      "score_macondo": 424,
+      "score_search": 394,
+      "seed": 20265953
+    },
+    {
+      "complete": true,
+      "decisions": 11,
+      "end_reason": "playout",
+      "game_index": 1,
+      "score_macondo": 392,
+      "score_search": 394,
+      "seed": 20265954
+    },
+    {
+      "complete": true,
+      "decisions": 15,
+      "end_reason": "playout",
+      "game_index": 2,
+      "score_macondo": 423,
+      "score_search": 385,
+      "seed": 20265955
+    }
+  ],
+  "games_completed": 3,
+  "games_requested": 3,
+  "games_started": 3,
+  "git_revision": "24f491e",
+  "lexicon": "nwl23",
+  "opponent_id": "macondo-simming",
+  "opponent_version": "macondo-v0.13.8",
+  "seed_start": 20265953,
+  "seeds": [
+    20265953,
+    20265954,
+    20265955
+  ],
+  "split": "test",
+  "status": "complete",
+  "teacher_config": {
+    "engine": "rust",
+    "search_candidate_pool": "equity_score_union",
+    "search_candidates": 12,
+    "search_cooperative_movegen_deadline": true,
+    "search_decision_deadline_reserve_ms": 250.0,
+    "search_depth2_objective": "spread",
+    "search_exact_endgame": true,
+    "search_exact_endgame_tile_threshold": 6,
+    "search_opponent_rack_model": "uniform",
+    "search_reply_eval": "max_score",
+    "search_rollout_depth": 2,
+    "search_rollout_depth_ms_cap": 5750.0,
+    "search_rollout_utility": "legacy",
+    "search_total_decision_deadline_ms": 6000.0,
+    "search_trials": 8
+  },
+  "usage": "collection only; no model fitting, strength panel, or rung inference",
+  "worktree_dirty": true
+}

@@ -37,6 +37,65 @@ def test_six_passes_end_under_the_guard():
     assert game.adjustment["mode"] == "six_zeros"
 
 
+def test_optional_turn_observer_records_actual_transitions_without_hidden_tiles():
+    game = Game.new(Lexicon(["AT", "TA"]), seed=17)
+    rows = []
+    play_match(
+        game,
+        lambda _player: _Pass(),
+        max_turns=2,
+        turn_observer=rows.append,
+    )
+
+    assert [row["turn_index"] for row in rows] == [0, 1]
+    assert [row["player"] for row in rows] == [0, 1]
+    assert all(row["move_kind"] == "pass" for row in rows)
+    assert rows[0]["scores_after"] == rows[1]["scores_before"]
+    assert rows[0]["board_after"] == rows[1]["board_before"]
+    assert all(row["move_score"] == 0 for row in rows)
+    assert all(len(row["board_after"]) == 15 for row in rows)
+    assert not any("rack" in key.lower() and "size" not in key.lower() for row in rows for key in row)
+    assert not any("bag_tiles" in key.lower() or "opponent_rack" in key.lower() for row in rows for key in row)
+
+
+def test_turn_observer_can_capture_only_selected_actors_rack():
+    from scrabble_engine.tiles import rack_token
+
+    game = Game.new(Lexicon(["AT", "TA"]), seed=17)
+    expected_rack = rack_token(game.racks[0])
+    rows = []
+    play_match(
+        game,
+        lambda _player: _Pass(),
+        max_turns=2,
+        turn_observer=rows.append,
+        rack_capture_player=0,
+    )
+
+    assert "acting_rack_before" in rows[0]
+    assert rows[0]["acting_rack_before"] == expected_rack
+    assert "acting_rack_before" not in rows[1]
+    assert not any("opponent_rack" in key.lower() for row in rows for key in row)
+
+
+def test_turn_observer_does_not_change_game_transitions():
+    from scrabble_engine.agents import GreedyAgent
+
+    lexicon = Lexicon(["AT", "TA", "ATE", "EAT", "TEA"])
+    baseline = Game.new(lexicon, seed=31)
+    observed = Game.new(lexicon, seed=31)
+    play_match(baseline, lambda _player: GreedyAgent())
+    events = []
+    play_match(observed, lambda _player: GreedyAgent(), turn_observer=events.append)
+
+    assert events
+    assert baseline.history == observed.history
+    assert baseline.scores == observed.scores
+    assert baseline.board.fingerprint() == observed.board.fingerprint()
+    assert baseline.racks == observed.racks
+    assert baseline.bag == observed.bag
+
+
 def test_truncated_games_stay_out_of_the_aggregate(tmp_path, monkeypatch):
     monkeypatch.delenv("SCRABBLE_NATIVE", raising=False)
     path = tmp_path / "tiny.txt"

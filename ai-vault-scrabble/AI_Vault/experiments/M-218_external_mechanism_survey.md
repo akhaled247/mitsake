@@ -67,3 +67,17 @@ Read from the local Macondo tree `.tools/macondo-src` (GPL-3.0, mechanism only):
 
 **Next package (EX-223):** rank the existing depth-2 trial values by a fixed normal-cdf win probability of the absolute margin. No Macondo win-percentage table is copied. Constants are frozen in the preregistration.
 
+## Addendum (2026-10-29, EX-224)
+
+Source facts: [Quackle's original AI explanation](https://people.csail.mit.edu/jasonkb/quackle/doc/how_quackle_plays_scrabble.html) evaluates a candidate through an opponent reply and our counter; inner selection is static. [Richards and Amir, Opponent Modeling in Scrabble](https://eyalamir.ai/wp-content/uploads/2023/01/scrabble-ijcai07.pdf) motivate public-action inference and explain the computational approximation. Local mitsake EX-222 reconstructs a particle posterior from the last transition rather than recursively carrying a full history posterior. Sharpening that likelihood alone is too close to the closed package.
+
+New package: deterministic counter-search inside reply selection. Generate three high-score replies, search our immediate counter against each using one shared sampled refill, then select the opponent reply minimizing counter-score minus reply-score. Unlike EX-215/216, no probability distribution chooses among replies; their consequences are searched. Unlike EX-213, the path is still reply/counter, with branching inside opponent selection. This is an original bounded minimax extension of the Scrabble simulation mechanism. It targets replies that deny our bingos. Known risks: strategy fusion from giving the simulated opponent the sampled refill, and more cap fallbacks. No GPL code or external data copied. Freeze width three in EX-224; no post-panel width tuning.
+
+Harness verification: wrapper `mitsake/cmd/macondo-cgp-bot/main.go` sets `UseOppRacksInAnalysis=true`, but `MacondoAgent` exports CGP via `game_to_cgp` with its default `hide_opponent_rack=true`. Therefore the wrapper flag alone does not establish that the opponent sees mitsake's actual hidden rack. Do not repeat the earlier addendum's unconditional true-rack claim.
+
+### Terminal transitions found during the frozen EX-224 confirm
+
+Local Macondo source commit `d69baf9821d3a954c6da968e5daca20d8e20f07d`, `montecarlo/montecarlo.go` `simSingleIteration` loop: moves use the game transition engine, and the inner-ply loop stops once play state is no longer PLAYING (near line 1050). GPL mechanism only; no code copied. Mitsake's existing Rust/Python depth-2 trial loops lack an equivalent terminal stop. The Python legacy loop also gives opponent refill priority over our root refill; EX-224 reserves our root refill but still lacks terminal stopping.
+
+Independent rules witness `M-232_terminal_transition_witness.py/.json` reconstructs a legal 100-tile, two-blank last-tile refill branch. COOEES 19 draws I, then MALTOSE 81 goes out with a 26-point settlement: root-player spread delta -88. Python legacy trial returns -39.176, an optimistic discrepancy of 48.824. Game.apply rejects a geometric RIFELY 40 after the go-out. Native numerical regression remains pending; source inspection establishes the same absent terminal checks, not its exact numerical error. This motivates a legal-state transition package (root refill priority and stopping/settlement at any ply), rather than an EX-014 root-only scalar bonus or another exact-EG threshold increase. No strength conclusion follows from this witness; current panel stays frozen.
+

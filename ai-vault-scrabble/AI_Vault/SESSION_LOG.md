@@ -273,3 +273,137 @@
 
 - Opponent score box on the analyze page overflowed the sidebar. Number inputs keep a ~220px minimum, so the right-hand field crossed a 380px sidebar by 89px at 1280px wide.
 - Field inputs now fill their column and the score row can shrink. Headless Chrome: `#score-b` is 20px inside `.sidebar` at 1280, 1000, 860, 720, and 480. No engine change. No commit.
+
+## 2026-11-04 (session 154 — EX-262 disposition)
+
+- EX-262 treatment confirm: −26.35 (95% CI −71.74..+19.04), score rate .30, 6–14; matched control: +16.25 (−30.06..+62.56), .60, 12–8. Treatment-control −42.60 (approx. Welch CI −109.6..+24.4), inconclusive, no promotion or adoption.
+- Treatment mean search time was 7,074.7ms/decision versus 5,494.4ms control; compute match failed. All confirms replayed; live/replay mean absolute divergence was 73.00 and 65.05 points/game.
+- Retired conditional guardrail seeds `20265481–20265485`; next fresh seed `20265486`. Updated EX-262 results, seed ledger, todo, plan, AGENT_CURRENT, and ladder state. Open M-280 for live move/reply telemetry. No tests or engine changes this session; no commit.
+## 2026-11-04 (session 155 — EX-264 actual reply exposure)
+
+- EX-264 completed all 20 live games in 3,570.2s with no truncations. Mean spread −18.8 (95% CI −54.54..+16.94), score rate .35, 7–13; observational only.
+- Validated all 516 live turn events: no continuity, seat, score-delta, board-shape, or final-score errors; no hidden tile identities. 251 actual replies averaged 32.77; 33 scored ≥70, and 69 crossed the search-side lead.
+- Replayed all 20 seeds (500 turns). Move agreement 23.6%; matched-turn spread MAE 29.00; final spread MAE 51.45; sign mismatches 5/20. Replay is diagnostic only.
+- Wrote EX-264 results and registered EX-265 fresh blocks `20265511–20265565`; next seed `20265566`. M-282 surveys a distinct counterplay mechanism and preregisters EX-265 under the post-EX-239 6,000ms/8h/2h/4h exploration policy. Formal promotion remains frozen on EX-182.
+- Focused EX-263 telemetry tests had passed 7/7 earlier. No tests ran alongside the panel/replay; no code changed in this disposition slice; no commit.
+
+## 2026-11-04 (session 156 — EX-265 disposition and EX-266 Gumbel route)
+
+- EX-265 treatment/control screens and 20-game exploration confirms all completed without truncation. Treatment confirm −27.50 (95% CI −80.18..+25.18), control −7.45 (−46.29..+31.39); treatment-control −20.05 (approx. −85.50..+45.40). Ambiguous; rung 13 remains blocked.
+- Confirm panel wall was 9,205.4 seconds combined, under the paired four-hour cap. Replays completed all 50 games; lead-flip extension counts were 8,418 in treatment screen and 20,946 in treatment confirm, zero in controls. Replay divergence was material and recorded as diagnostic only.
+- Wrote EX-265 results and closed M-282. No conditional hasty guardrail; its registered block remains unused under the preregistered substantive-evidence gate.
+- Surveyed Gumbel-Top-k root policy improvement in M-283; indexed the ICLR 2022 primary source as R-49. Registered EX-266 blocks `20265566–20265620` before preregistration/code; preregistered shared-Gumbel root selection in EX-266. Next seed `20265621`.
+- Updated todo, plan, AGENT_CURRENT, S4 ladder state, seed ledger, and checkpoint. M-284 is active. EX-266 pre-change pytest/build/code work remains to be done. No commit.
+
+## 2026-11-04 (session 157 ? EX-266 crushed screen and next survey)
+
+- Closed EX-266 from live panel JSON/results: treatment ?62.4 (95% CI ?165.24..+40.44; score rate .40), crushed; control ?7.8 (?149.26..+133.66). No confirms or guardrail; rung 13 remains blocked.
+- Reconciled the seed ledger: EX-266 screens consumed, conditional blocks `20265576?20265620` reserved; corrected the inaccurate sequential-halving label to uniform per-root allocation.
+- Updated todo, plan, AGENT_CURRENT, and S4 ladder routing. M-285 is active; next fresh seed is `20265621`. No commit.
+
+## 2026-11-04 (session 157 continued - EX-267 registered)
+
+- Surveyed anytime Monte Carlo and particle cascade; recorded why their full algorithms do not transfer directly to Mitsake single-process rack inference.
+- Registered EX-267 fresh seeds `20265621-20265675` before preregistration/code; preregistered independent EX-259 replication with hard combined 6,000ms deadline.
+- M-286 active: implement, validate, run serial panels/replays under the 8h/2h/4h post-EX-239 caps. Formal promotion remains EX-182 only.
+## 2026-11-04 (session 159 — EX-268 deadline gate failure and EX-269 reserve)
+
+- Implemented EX-268 cooperative cancellation in Rust GADDAG root/reply traversal, separate treatment opt-in, diagnostic counters, and replay metadata. Release build succeeded; focused native tests 4/4, focused Python tests 25/25, full pytest 502 passed / 1 existing skip.
+- EX-268 treatment screen: +40.2 (95% CI -24.21..+104.61), 3-2; 6/55 decisions >100ms late (10.9%), p99 6155ms, max overrun 155.1ms. Deadline gate failed; screen was not crushed.
+- Cooperative no-reserve control: -6.2 (95% CI -173.04..+160.64), 2-3; 37/62 decisions >100ms late (59.7%), p99 21193ms, max overrun 15192.9ms. Treatment-control estimate +46.4 (approx. CI -132.4..+225.2) is compute-mismatched and diagnostic only.
+- Replayed all ten games. Treatment: 115 turns, 20.4% normalized move agreement on 54 aligned search decisions, spread MAE 31.0. Control: 113 turns, 12.5% agreement on 56 search decisions, MAE 87.3. Wrote [EX-268 results](experiments/EX-268_cooperative_deadline_movegen_results.md); no confirms/guardrail, conditional seeds retired.
+- The first treatment launch failed before a game due to a Python keyword mismatch; its seed block `20265676-20265680` was consumed under the preregistered any-start rule. Replacement `20265731-20265735` was registered before retry.
+- Surveyed Stockfish's soft optimum / hard maximum time management, mechanism and attribution only. Registered EX-269 blocks `20265736-20265790` and preregistered a 250ms finalization reserve under the same 6,000ms end-to-end deadline. M-291 active; next seed `20265791`.
+- Updated todo, plan, AGENT_CURRENT, S4 ladder state, seed ledger, and checkpoint. No rung advancement or champion change. No commit.
+
+## 2026-11-04 (session 160 — EX-269 treatment crushed; timing gate passes)
+
+- EX-269 treatment screen `20265736-20265740`: mean −73.4 (95% CI −96.41..−50.39), score rate 0.00, 0-5. Crushed by both strength screen gates.
+- Its 250ms reserve passed the deadline gate: 0/52 decisions >100ms late, p99 6089.8ms. Control screen `20265741-20265745`: +43.6 (95% CI −44.83..+132.03), score rate .60, 3-2; 3/61 >100ms late, p99 6116.3ms. Difference −117.0 (approx. independent-normal 95% CI −208.3..−25.7) is unpaired small-screen diagnostic only.
+- Search compute averaged 5177.9ms/decision treatment and 5172.3ms control. Cap hits were 40/52 and 46/61. All five games per arm completed.
+- Replayed all ten completed games. Treatment: 110 turns, 105 common live/replay keys, 16/52 exact aligned search moves, MAE 37.85. Control: 121 turns, 116 common keys, 22/57 exact moves, MAE 33.79. Loss traces contain repeated high-scoring opponent seven-letter plays; replay remains nondeterministic under wall-clock caps.
+- Retired conditional confirms `20265746-20265785` and guardrail `20265786-20265790` unused. Next fresh seed `20265791`. M-292 active to survey and preregister a distinct integrated EX-270 package using the post-EX-239 exploration tools; do not retune EX-269 reserve.
+- Wrote [EX-269 results](experiments/EX-269_soft_hard_deadline_reserve_results.md) and [session160 checkpoint](session_checkpoints/2026-11-04-session160-ex269-crushed-ex270-route.md); updated todo, plan, seed ledger, AGENT_CURRENT, and S4 ladder state. No rung advancement, champion change, or commit.
+
+
+## 2026-11-05 (session 162 ? EX-270 crushed; compute gate failed)
+
+- Implemented combined four-worker parallel rollouts and exact candidate-board bingo strata at 64 trials/candidate. Added Rust coverage for 64-trial 32/32 allocation, zero/one-mass support, stable result reduction, lazy capped fallback, and tiny-bag exact weighting; added a Python/Rust combined-court integration test.
+- Pre-change pytest: 503 passed, 1 skipped. Native Rust bingo tests: 3 passed. Release extension built. Post-change pytest: 504 passed, 1 skipped in 422.36s.
+- Treatment screen `20265791-20265795`: mean ?58.4 (95% CI ?141.24..+24.44), score rate .20, 1?4; crushed. Uniform control on the same seeds: ?108.8 (95% CI ?227.68..+10.08), rate .20, 1?4. Paired delta +50.4 (95% CI ?133.32..+234.12), diagnostic only.
+- Timing/compute gate failed: treatment mean search 7,441.9ms/decision vs 2,895.1ms control; p99 15,194.7ms; 39/60 decisions >100ms late. Treatment had 55/60 cap hits, 2,560 completed parallel jobs, 62,848 depth-1 fallbacks, and 55 movegen interruptions. Control had 7/60 cap hits and 60,005 completed jobs.
+- Replayed all ten games. Treatment replay MAD was 70.0 points/game with 2/5 sign disagreements; control MAD 36.8 with 1/5. Actual panel traces remain the source for loss patterns.
+- Wrote [EX-270 results](experiments/EX-270_parallel_board_bingo_results.md) and [session162 checkpoint](session_checkpoints/2026-11-05-session162-ex270-crushed.md); retired conditional confirm `20265801-20265820` and guardrail `20265821-20265825` unused. Next fresh seed `20265826`.
+- M-293 closed; M-294 active to survey a distinct external mechanism and preregister the next package under the post-EX-239 policy. Rung 13 remains blocked; no champion change, advancement, or commit.
+
+## 2026-11-05 (session 164 — EX-271 crushed; M-296 routed)
+
+- Implemented the EX-271 rack-point control variate in Rust with panel/replay wiring and per-decision/per-panel variance and covariance telemetry. Release build succeeded; exact tiny-bag expectation/unbiasedness plus synthetic variance tests passed. Focused panel/replay integration checks: 26 passed; full post-change pytest: 505 passed, 1 skipped.
+- Paired treatment/control screens on seeds `20265826-20265830` completed serially. Treatment mean −46.4 (95% CI −102.82..+10.02; score rate .20), crushed. Control mean +7.4 (95% CI −63.82..+78.62; score rate .40). Paired delta −53.8 (95% CI −151.81..+44.21).
+- Treatment mean search compute 2,580.6ms/decision vs control 2,169.7ms (+18.9%, outside ±5% gate). Treatment variance ratio 1.0323 (raw 677.043; adjusted 698.894; covariance +2.415). No confirm or guardrail eligible.
+- Replayed all ten games. Replay mean absolute spread divergence: 30.2 treatment, 70.2 control. Losses retained recurring opponent bingo sequences. See [EX-271 results](experiments/EX-271_rack_point_control_variate_results.md).
+- Retired conditional confirms `20265831-20265850` and hasty guardrail `20265851-20265855` unused; next fresh seed `20265856`. M-295 closed; M-296 active to survey and preregister a distinct package. Rung 13 remains blocked; promotion stays frozen on EX-182. No champion change or commit.
+
+
+## 2026-11-05 (session 163 ? EX-271 preregistered)
+
+- Closed EX-270: treatment ?58.4 (95% CI ?141.24..+24.44; rate .20), crushed; control ?108.8 (95% CI ?227.68..+10.08). Treatment failed timing/compute: mean search 7,441.9ms vs 2,895.1ms, 39/60 decisions >100ms late. All ten games replayed; conditional seeds retired unused.
+- Surveyed Monte Carlo control variates in Veness et al. (NeurIPS 2011) and Scrabble point-differential simulation in Heuri/Quackle.
+- Registered EX-271 paired screen seeds `20265826-20265830`, conditional paired confirm `20265831-20265850`, and guardrail `20265851-20265855` before preregistration or code.
+- Preregistered fixed-coefficient, exact-mean opponent-rack face-point control variate on the same uniform four-worker 64-trial court. No additional move generation or samples. See [M-294 survey](experiments/M-294_control_variate_survey.md) and [EX-271 preregistration](experiments/EX-271_rack_point_control_variate_preregistration.md).
+- M-294 closed; M-295 active. Next fresh seed after EX-271 reservations: `20265856`. Rung 13 remains blocked; promotion stays frozen on EX-182. No code changed in this slice; no commit.
+
+## 2026-11-05 (session 165 — EX-272 preregistered)
+
+- Completed M-296 survey of WU-UCT parallel root allocation and registered paired screens 20265856-20265860, conditional confirms 20265861-20265880, and guardrail 20265881-20265885 before preregistration or code.
+- Preregistered EX-272: dynamic four-worker candidate allocation with completed and in-flight counts; 8 initial visits/candidate, 768 total jobs, 128 maximum/candidate, fixed beta 26. Matched control uses 64/candidate and the same pre-sampled pools. See [M-296 survey](experiments/M-296_unobserved_parallel_root_survey.md) and [EX-272 preregistration](experiments/EX-272_wu_uct_parallel_root_preregistration.md).
+- M-296 closed; M-297 active. Next fresh seed 20265886. Rung 13 remains blocked; promotion remains frozen on EX-182. No code changed in this slice; no commit.
+
+
+## 2026-11-05 (session 166 ? EX-272 early stop; M-298 routed)
+
+- EX-272 initial screens were invalid for matched compute: `equity_score_union` returned more than 12 roots. WU-UCT completed 46,080 jobs, fixed control 63,859; mean compute differed by 37.4%, and control had 3/58 decisions >100ms late. Initial means (?34.6 treatment, +18.2 control) are diagnostic only. Replayed all ten games.
+- Registered replacement seeds `20265886-20265890` and conditional blocks before correcting code. Capped both parallel root policies at exactly 12 roots; focused tests (including exact 768-job accounting), Rust scheduler unit, release build, and full pytest passed (507 passed, 1 skipped).
+- Corrected WU-UCT treatment lost three games (?171, ?16, ?64; partial mean ?83.7, 0?3), then began seed `20265889` and wrote six incomplete turns. Stopped under the exploration early-stop allowance. No five-game classification, paired control, confirm, guardrail, or promotion. Retired conditional blocks; next fresh seed `20265916`.
+- Wrote [EX-272 results](experiments/EX-272_wu_uct_parallel_root_results.md) and [session166 checkpoint](session_checkpoints/2026-11-05-session166-ex272-early-stop-next-survey.md). M-297 closed; M-298 active to survey a distinct mechanism under the expanded exploration policy. Rung 13 remains blocked; promotion remains frozen on EX-182. No champion change or commit.
+
+## 2026-11-05 (session 167 — M-298 data audit closed; M-299 routed)
+
+- Audited M-207 and EX-263/264 artifacts: only five overlapping candidate-data seed groups, no independent teacher values, and insufficient grouped volume for train/validation/test. No forbidden hidden fields were found in the selected inputs.
+- Added the deterministic `rl_data_audit.py` inventory and integrity tests; full pytest passed (510 passed, 1 skipped in 415.20s). No model or strength panel was run.
+- Closed M-298 and routed M-299 to a bounded public-state teacher-ranked data pilot. Registered collection-only seeds `20265916-20265920`; they are not held-out evaluation or promotion seeds. Freeze labels, schema, teacher budget, and leakage checks before collection.
+- Rung 13 remains blocked; the post-EX-239 exploration policy and frozen EX-182 promotion court remain in effect. See [session167 checkpoint](session_checkpoints/2026-11-05-session167-m298-data-audit-m299-route.md). No commit.
+
+## 2026-11-05 (session 169 — M-300 corpus collected; M-301 holdout replacement registered)
+
+- Collected all 35 M-300 games in eight serial batches: training 19, validation 8, test 8. All completed in 6,621.782s total; all batch hashes and row validations passed, zero hidden-field leaks, and no teacher decision exceeded 6,000ms.
+- Aggregate audit accidentally read label and latency counts from the reserved test split `20265948-20265955` before model/config freeze. No model was trained or selected using these values. Retire those seeds from all model use and disclose the deviation in [M-300 results](experiments/M-300_teacher_data_corpus_results.md).
+- Registered replacement test seeds `20265956-20265963` before [M-301 preregistration](experiments/M-301_teacher_test_replacement_preregistration.md). Keep replacement outputs sealed until the full model/evaluation pipeline is frozen. Next fresh seed: `20265964`.
+- Updated tasks, plan, S4 ladder state, AGENT_CURRENT, and seed registry. Rung 13 remains blocked; official promotion remains frozen on EX-182. No code changes and no commit.
+- See [session169 checkpoint](session_checkpoints/2026-11-05-session169-m300-corpus-holdout-deviation.md).
+
+## 2026-11-05 (session 170 — M-301 replacement test collected and sealed)
+
+- M-300 collected all 35 registered games in eight complete batches (6,621.782s total) with schema/parity checks, matching hashes, and zero hidden-field paths.
+- Disclosed holdout deviation: M-300 test seeds `20265948-20265955` were included in aggregate label/latency audit before model freeze. No model training or selection used them; they are permanently retired from all model use.
+- Collected replacement seeds `20265956-20265963` in two complete batches (8 games, 96 decision records; 1,205.583s). Only completion metadata and hashes were reviewed; JSONL content remains sealed. Next fresh seed `20265964`.
+- M-302 is active to preregister offline ranker evaluation. For later strength trials, use the approved post-EX-239 integrated exploration policy while keeping formal promotion frozen on EX-182.
+- Updated routing and state files. No code changes, no pytest during Macondo collection, no commit. See [session170 checkpoint](session_checkpoints/2026-11-05-session170-m301-test-sealed.md).
+# Session 171 — M-303 transformer feasibility review (2026-11-05)
+
+Verified EX-239's ambiguous confirm and M-302's validation no-go. Corrected stale M-302 routing in `AGENT_CURRENT.md` and the `tasks/plan.md` operational snapshot. Surveyed the 2026 Macondo transformer report and confirmed that EX-214 already tested Stop99-lite wide-root allocation. Recorded the clean-room transformer data/runtime feasibility limits in `experiments/M-303_transformer_evaluator_feasibility.md` and checkpoint `session171-m303-transformer-feasibility.md`. M-301 replacement test remains sealed. No code, panel, or tests run; M-303 remains active.
+
+# Session 172 — EX-275 disposition and EX-276 implementation (2026-11-06)
+
+Closed EX-275 as ambiguous: replacement-confirm treatment -5.70 (95% CI [-58.98, +47.58]), control -35.35 ([-89.80, +19.10]), paired +29.65 ([-25.21, +84.51]); treatment compute was 12.85% higher, failing its ±5% match gate. Replayed every completed screen, confirm, and guardrail game; move agreement was low, so replays remain forensic only. Wrote [EX-275 results](experiments/EX-275_empirical_win_rate_results.md), retired no additional seeds, and left the objective default-off. Reconciled M-304 / EX-274 as closed no-go because its result artifacts showed a crushed screen and failed root-generation speed gate.
+
+Surveyed a coherent combination of candidate-board bingo rack stratification and direct empirical WDL using Heuri's board-conditioned bingo mechanism and Go Monte Carlo outcome selection as mechanism sources. Registered fresh EX-276 blocks `20266079-20266083`, `20266084-20266103`, and `20266104-20266108` before preregistration and code. Implemented exact hypergeometric post-stratification of WDL, draw=0.5, mean-spread tie break, and supported-stratum fallback. Rust focused tests passed 3/3; release build succeeded; focused Python tests passed 6/6. One test initially expected the wrong existing error text; corrected the assertion and reran successfully. No full pytest was run under the post-EX-239 policy. Rung 13 remains blocked; the paired EX-276 screen is next. See [session172 checkpoint](session_checkpoints/2026-11-06-session172-ex275-ex276-implementation.md). No commit.
+
+
+# Session 173 — EX-276 paired screen disposition (2026-11-06)
+
+Completed treatment and control screens serially, each under the two-hour wall cap, and replayed all ten games. Treatment was not crushed but failed the preregistered ±5% compute-match gate: treatment +35.4 (95% CI [-57.05, +127.85]), control -17.2 ([-46.43, +12.03]), paired +52.6 ([-80.86, +186.06]); treatment used 73.90% more search time per decision. No confirm or guardrail ran, and conditional blocks `20266084-20266108` were retired. Replay exact move agreement was 34/56 treatment and 28/57 control common moves. Wrote [EX-276 results](experiments/EX-276_bingo_aware_empirical_win_results.md), updated seed/task/plan/ladder routing, and opened M-308 for the next distinct mechanism. Rung 13 remains blocked; formal promotion stays frozen on EX-182. No quality floor was weakened and no commit was made. See [session173 checkpoint](session_checkpoints/2026-11-06-session173-ex276-screen-disposition.md).
+
+# Session 174 — EX-277 paired screen disposition (2026-11-06)
+
+Applied the owner-approved post-EX-239 exploration policy: EX-277 used a paired treatment/control 5-game screen, the 6,000ms per-decision allowance, focused validation, release build, and full screen replays. The move-stability treatment averaged +9.0 (95% CI [-64.41, +82.41]); flat control averaged +59.8 ([-24.01, +143.61]); paired mean -50.8 (95% paired CI [-193.33, +91.73]). Treatment measured 4,374.144ms/search decision versus control 6,015.112ms (-27.28%), so the preregistered +/-5% compute gate failed. No confirm or guardrail ran; conditional seeds `20266114-20266138` were retired. Replayed all ten games; exact live/replay move agreement was 33/59 treatment and 17/58 control. Wrote [EX-277 results](experiments/EX-277_move_instability_clock_results.md), updated seed/task/plan/ladder/routing state, and opened M-309 for the next integrated package survey. Rung 13 remains blocked and formal promotion remains frozen on EX-182. Focused Rust/Python checks and release build passed; no quality floor was weakened and no commit was made. See [session174 checkpoint](session_checkpoints/2026-11-06-session174-ex277-screen-disposition.md).

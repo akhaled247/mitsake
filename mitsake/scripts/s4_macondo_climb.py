@@ -46,7 +46,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--search-candidate-pool",
         default=None,
-        choices=("equity", "equity_score_union"),
+        choices=("equity", "equity_score_union", "strategic_action_abstraction"),
     )
     parser.add_argument("--search-equity-lead-floor", type=float, default=None)
     args = parser.parse_args(argv)

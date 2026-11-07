@@ -1,8 +1,7 @@
 //! GADDAG move generation (Gordon algorithm) using Macondo KWG.
 
 use crate::board::{
-    board_empty, cell_letter, coord, cross_mask_index, BLANK_RACK_IDX, BOARD_SIZE, CELLS,
-    CENTER,
+    board_empty, cell_letter, coord, cross_mask_index, BLANK_RACK_IDX, BOARD_SIZE, CELLS, CENTER,
 };
 use crate::kwg::{Kwg, ACCEPTS, ARC_MASK, IS_END};
 use crate::movegen::AllPlaysResult;
@@ -51,15 +50,9 @@ fn gordon_anchors(board: &[u8; CELLS]) -> ([bool; CELLS], [bool; CELLS]) {
                 if !tile_below {
                     v[pos] = true;
                 }
-            } else if !tile_left
-                && !tile_right
-                && (tile_above || tile_below)
-            {
+            } else if !tile_left && !tile_right && (tile_above || tile_below) {
                 h[pos] = true;
-            } else if !tile_above
-                && !tile_below
-                && (tile_left || tile_right)
-            {
+            } else if !tile_above && !tile_below && (tile_left || tile_right) {
                 v[pos] = true;
             }
         }
@@ -131,8 +124,8 @@ fn go_on(
         }
         let leftstrip = cur_col;
 
-        let no_letter_directly_left = cur_col == 0
-            || cell_at(ctx.board, ctx.fixed, cur_col - 1, ctx.horizontal) == 0;
+        let no_letter_directly_left =
+            cur_col == 0 || cell_at(ctx.board, ctx.fixed, cur_col - 1, ctx.horizontal) == 0;
 
         if accepts && no_letter_directly_left {
             record_play(ctx, leftstrip, rightstrip, unique_play);
@@ -152,10 +145,7 @@ fn go_on(
             );
         }
         let separation = ctx.kwg.next_node_idx(new_node_idx, 0);
-        if separation != 0
-            && no_letter_directly_left
-            && ctx.cur_anchor_col < BOARD_SIZE - 1
-        {
+        if separation != 0 && no_letter_directly_left && ctx.cur_anchor_col < BOARD_SIZE - 1 {
             recursive_gen(
                 ctx,
                 ctx.cur_anchor_col + 1,
@@ -321,15 +311,7 @@ fn recursive_gen(
 fn gen_for_anchor(ctx: &mut GordonCtx<'_>, rack: &mut [i32; 27]) {
     let col = ctx.cur_anchor_col;
     let unique_play = !ctx.horizontal;
-    recursive_gen(
-        ctx,
-        col,
-        rack,
-        ctx.kwg.gaddag_root(),
-        col,
-        col,
-        unique_play,
-    );
+    recursive_gen(ctx, col, rack, ctx.kwg.gaddag_root(), col, col, unique_play);
 }
 
 fn gen_by_orientation(

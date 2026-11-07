@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import json
 import random
+import time
 from collections import Counter
 from dataclasses import dataclass
 from pathlib import Path
@@ -354,7 +355,24 @@ def _load_rng(data: list, rng: random.Random) -> None:
 TURN_GUARD = 120
 
 
-def play_match(game: Game, agent_for_turn, *, max_turns: int = TURN_GUARD) -> Game:
+def _telemetry_board(game: Game) -> list[str]:
+    return [
+        "".join(
+            "." if tile is None else tile.letter.lower() if tile.is_blank else tile.letter
+            for tile in row
+        )
+        for row in game.board.grid
+    ]
+
+
+def play_match(
+    game: Game,
+    agent_for_turn,
+    *,
+    max_turns: int = TURN_GUARD,
+    turn_observer=None,
+    rack_capture_player: int | None = None,
+) -> Game:
     """Play until a rules end. `agent_for_turn(player_index)` returns an agent.
 
     `max_turns` stops a non-terminating agent. It does not apply rack
@@ -364,8 +382,46 @@ def play_match(game: Game, agent_for_turn, *, max_turns: int = TURN_GUARD) -> Ga
         raise ValueError("max_turns must be positive")
     guard = 0
     while not game.over and guard < max_turns:
-        agent = agent_for_turn(game.turn)
-        game.apply(agent.choose(game.public_view()))
+        if turn_observer is None:
+            agent = agent_for_turn(game.turn)
+            game.apply(agent.choose(game.public_view()))
+        else:
+            player = game.turn
+            scores_before = tuple(game.scores)
+            board_before = _telemetry_board(game)
+            bag_before = len(game.bag)
+            racks_before = [len(rack) for rack in game.racks]
+            acting_rack_before = (
+                rack_token(game.racks[player]) if rack_capture_player == player else None
+            )
+            agent = agent_for_turn(player)
+            started = time.perf_counter()
+            move = agent.choose(game.public_view())
+            decision_elapsed_ms = (time.perf_counter() - started) * 1000.0
+            move_notation = notation(game.board, move)
+            game.apply(move)
+            event = {
+                "turn_index": guard,
+                "player": player,
+                "move_kind": move.kind,
+                "move_notation": move_notation,
+                "move_words": list(move.words),
+                "move_score": game.scores[player] - scores_before[player],
+                "decision_elapsed_ms": round(decision_elapsed_ms, 3),
+                "scores_before": list(scores_before),
+                "scores_after": list(game.scores),
+                "bag_count_before": bag_before,
+                "bag_count_after": len(game.bag),
+                "rack_sizes_before": racks_before,
+                "rack_sizes_after": [len(rack) for rack in game.racks],
+                "board_before": board_before,
+                "board_after": _telemetry_board(game),
+                "game_over": game.over,
+                "end_reason": game.end_reason,
+            }
+            if acting_rack_before is not None:
+                event["acting_rack_before"] = acting_rack_before
+            turn_observer(event)
         guard += 1
     if not game.over:
         game.over = True

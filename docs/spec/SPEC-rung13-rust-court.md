@@ -1,20 +1,20 @@
 # Spec: Rung 13 rust court improvements
 
-**Status:** Draft v1 (2026-10-23) — owner-approved via planning session  
+**Status:** Owner-amended v2 (2026-10-31) — separate exploration and promotion lanes
 **Initiative:** `NWL23-MACONDO-ELITE` · **Phase:** `S-RUNG13-RUST-COURT`  
 **Quality contract:** [`CONSTRAINTS.md`](../../CONSTRAINTS.md)  
 **Plan:** [`tasks/plan.md`](../../tasks/plan.md) § *S-RUNG13-RUST-COURT*
 
 ## Objective
 
-Improve **simming (rung 13) strength** while keeping the **EX-182 rust lead court** (depth-2 @ **1200 ms**, k=12, trials=8, `equity_score_union`, `max_score` reply unless a prereg explicitly changes reply). Close the gap between **Python-only** experiments (EX-185/188) and **production rust** search.
+Improve **simming (rung 13) strength**. Keep EX-182 as the frozen **promotion reference court** while allowing broader, higher-budget exploration under [`RESEARCH-EXPLORATION-POLICY.md`](RESEARCH-EXPLORATION-POLICY.md). Close the gap between **Python-only** experiments (EX-185/188) and **production Rust** search.
 
 ## Assumptions
 
-1. **Frozen ms cap** remains **1200** for paired panels unless this spec is amended.
-2. **One knob per `EX-###`**; fresh seeds registered before prereg.
-3. **No** bare ms/trials fishing on EX-166-class courts (`D-NWL23-SIM-HALT-CONFIRM`).
-4. **M-20+** (rungs 14–18) stays deferred until rung 13 **`significant_win`** on confirm.
+1. The **promotion reference court** remains EX-182 at **1200 ms**; exploration may use up to **6000 ms** and alter depth, candidate/trial allocation, and multiple coordinated policy components.
+2. Each experiment states one coherent hypothesis and its component package; fresh seeds are registered before use.
+3. Exploration compute sweeps are allowed. Report treatment and control at the same compute budget and label high-budget-only gains.
+4. **M-20+** (rungs 14–18) stays deferred until rung 13 **`significant_win`** on the promotion confirm.
 5. Simming panels: `$env:MACONDO_CGP_BOT_TIMEOUT_SIM='1200'` (or 900 if timeouts recur).
 
 ## Success (phase exit)
@@ -25,14 +25,14 @@ Improve **simming (rung 13) strength** while keeping the **EX-182 rust lead cour
 - Optional **EX-192** if rust reply ships; else documented blocker.
 - `python -m pytest` exit 0; vault checkpoint; rung 13 status updated (CLEARED only on adoption bar — not required for phase exit).
 
-## Out of scope
+## Out of scope for the promotion court
 
 - Champion default promotion without adoption criteria
 - M-99 offline calibration implementation
 - GADDAG / root depth N > 2
-- Raising `search_rollout_depth_ms_cap` as primary hypothesis
+- Treating a high-budget exploration result as an EX-182 promotion result
 
-## Frozen lead court (baseline)
+## Frozen promotion reference court (baseline)
 
 | Parameter | Value |
 | --- | --- |
@@ -44,6 +44,12 @@ Improve **simming (rung 13) strength** while keeping the **EX-182 rust lead cour
 | `search_candidate_pool` | `equity_score_union` |
 | `search_reply_eval` | `max_score` (unless EX prereg changes) |
 | `search_rollout_utility` | `legacy` |
+
+The reference values above are frozen for formal promotion comparisons. They do not restrict the exploration lane. EX-239 remains governed by its own frozen preregistration because it predates this amendment.
+
+## Exploration budget and timebox
+
+Follow [`RESEARCH-EXPLORATION-POLICY.md`](RESEARCH-EXPLORATION-POLICY.md): up to 6,000 ms per Mitsake decision, up to 8 hours of agent effort per hypothesis, a five-game screen capped at 2 hours, and an eligible 20-game exploration confirm capped at 4 hours. Partial panels are incomplete evidence. The unchanged promotion gate remains mean spread ≥ +8 with 95% CI lower bound > 0 on the registered confirm.
 
 ## Verification
 

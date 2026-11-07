@@ -1,3 +1,4 @@
+use std::collections::BTreeSet;
 use std::io::{Cursor, Read};
 
 #[derive(Clone)]
@@ -8,6 +9,44 @@ pub struct Trie {
 }
 
 impl Trie {
+    pub fn bingo_rack_patterns(&self) -> BTreeSet<[u8; 27]> {
+        fn visit(
+            trie: &Trie,
+            node: u32,
+            depth: usize,
+            letters: &mut Vec<u8>,
+            out: &mut BTreeSet<[u8; 27]>,
+        ) {
+            if depth == 7 {
+                if trie.is_terminal(node) {
+                    let mut counts = [0u8; 27];
+                    for &letter in letters.iter() {
+                        counts[letter as usize] += 1;
+                    }
+                    out.insert(counts);
+                    for &letter in letters.iter() {
+                        let i = letter as usize;
+                        counts[i] -= 1;
+                        counts[26] = 1;
+                        out.insert(counts);
+                        counts[26] = 0;
+                        counts[i] += 1;
+                    }
+                }
+                return;
+            }
+            let (edge_letters, children) = trie.edges(node);
+            for (&letter, &child) in edge_letters.iter().zip(children.iter()) {
+                letters.push(letter);
+                visit(trie, child, depth + 1, letters, out);
+                letters.pop();
+            }
+        }
+        let mut out = BTreeSet::new();
+        visit(self, 0, 0, &mut Vec::with_capacity(7), &mut out);
+        out
+    }
+
     pub fn from_bytes(data: &[u8]) -> Result<Self, String> {
         let mut cur = Cursor::new(data);
         let mut count_buf = [0u8; 4];
@@ -22,18 +61,22 @@ impl Trie {
         let mut edges_child = Vec::with_capacity(n);
         for _ in 0..n {
             let mut tb = [0u8; 1];
-            cur.read_exact(&mut tb).map_err(|e| format!("trie node: {e}"))?;
+            cur.read_exact(&mut tb)
+                .map_err(|e| format!("trie node: {e}"))?;
             terminal.push(tb[0] != 0);
             let mut eb = [0u8; 1];
-            cur.read_exact(&mut eb).map_err(|e| format!("trie edges: {e}"))?;
+            cur.read_exact(&mut eb)
+                .map_err(|e| format!("trie edges: {e}"))?;
             let ec = eb[0] as usize;
             let mut letters = Vec::with_capacity(ec);
             let mut children = Vec::with_capacity(ec);
             for _ in 0..ec {
                 let mut lb = [0u8; 1];
-                cur.read_exact(&mut lb).map_err(|e| format!("trie letter: {e}"))?;
+                cur.read_exact(&mut lb)
+                    .map_err(|e| format!("trie letter: {e}"))?;
                 let mut cb = [0u8; 4];
-                cur.read_exact(&mut cb).map_err(|e| format!("trie child: {e}"))?;
+                cur.read_exact(&mut cb)
+                    .map_err(|e| format!("trie child: {e}"))?;
                 letters.push(lb[0]);
                 children.push(u32::from_le_bytes(cb));
             }
@@ -128,5 +171,63 @@ impl Trie {
             };
         }
         self.is_terminal(node)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::Trie;
+
+    fn trie(words: &[&str]) -> Trie {
+        let mut nodes: Vec<(bool, Vec<(u8, usize)>)> = vec![(false, Vec::new())];
+        for word in words {
+            let mut node = 0usize;
+            for byte in word.bytes() {
+                let letter = byte - b'A';
+                let child =
+                    if let Some((_, child)) = nodes[node].1.iter().find(|(l, _)| *l == letter) {
+                        *child
+                    } else {
+                        let child = nodes.len();
+                        nodes.push((false, Vec::new()));
+                        nodes[node].1.push((letter, child));
+                        child
+                    };
+                node = child;
+            }
+            nodes[node].0 = true;
+        }
+        let mut bytes = (nodes.len() as u32).to_le_bytes().to_vec();
+        for (terminal, edges) in nodes {
+            bytes.push(u8::from(terminal));
+            bytes.push(edges.len() as u8);
+            for (letter, child) in edges {
+                bytes.push(letter);
+                bytes.extend_from_slice(&(child as u32).to_le_bytes());
+            }
+        }
+        Trie::from_bytes(&bytes).unwrap()
+    }
+
+    #[test]
+    fn seven_letter_words_generate_canonical_racks_with_blank_substitutions() {
+        let patterns = trie(&["ABCDEFG", "AAAAAAA"]).bingo_rack_patterns();
+        let mut base = [0u8; 27];
+        for i in 0..7 {
+            base[i] = 1;
+        }
+        assert!(patterns.contains(&base));
+        for i in 0..7 {
+            let mut with_blank = base;
+            with_blank[i] -= 1;
+            with_blank[26] = 1;
+            assert!(patterns.contains(&with_blank));
+        }
+        let mut repeated = [0u8; 27];
+        repeated[0] = 7;
+        assert!(patterns.contains(&repeated));
+        repeated[0] = 6;
+        repeated[26] = 1;
+        assert!(patterns.contains(&repeated));
     }
 }

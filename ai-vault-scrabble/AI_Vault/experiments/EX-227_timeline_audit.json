@@ -1,0 +1,26 @@
+{
+  "experiment": "EX-227",
+  "screen": {
+    "timeline": "traces/EX-227-screen.jsonl",
+    "seeds": [20264056, 20264057, 20264058, 20264059, 20264060],
+    "games": 5,
+    "turns": 117,
+    "all_terminal": true,
+    "clock_policy_override_match": true,
+    "panel_spreads": [44, -75, -17, -157, -20],
+    "replay_spreads": [94, -85, -23, -156, -82],
+    "panel_replay_match_count": 0
+  },
+  "guardrail": {
+    "timeline": "traces/EX-227-guardrail.jsonl",
+    "seeds": [20264076, 20264077, 20264078, 20264079, 20264080],
+    "games": 5,
+    "turns": 119,
+    "all_terminal": true,
+    "clock_policy_override_match": true,
+    "panel_spreads": [8, 46, 11, 59, -34],
+    "replay_spreads": [8, 64, 11, 59, -6],
+    "panel_replay_match_count": 3,
+    "divergent_seeds": [20264077, 20264080]
+  }
+}

@@ -1,6 +1,6 @@
 # Spec: mitsake ladder supremacy (“Stockfish of Scrabble”)
 
-**Status:** Draft v1.1 (2026-10-25) — Tier A + Tier B **search** + Tier B **POMDP-core** engineering complete; rung 13 **BLOCKED**  
+**Status:** Owner-amended v1.2 (2026-10-31) — exploration lane broadened; rung 13 **BLOCKED**
 **Last phase exit:** `S-TIER-B-POMDP-CORE` (`M-186_tier_b_pomdp_core_synthesis.md`)  
 **Intent:** [`docs/intent/scrabble-ai.md`](../intent/scrabble-ai.md)  
 **Active ladder plan:** [`tasks/plan.md`](../../tasks/plan.md) (`NWL23-MACONDO-ELITE`)  
@@ -10,9 +10,10 @@
 ## Assumptions (proceed unless corrected)
 
 1. **North star:** Strongest **open-source** engine on the **Macondo ladder** (simming → elite), fair harness — not “beat humans in six months” without a separate human track.
-2. **NWL23** formal lexicon; no importing Quackle/Macondo source into mitsake.
+2. **NWL23** formal lexicon; no importing Quackle/Macondo source into mitsake. Independent implementation of studied mechanisms is allowed.
 3. **Rung 13** (`macondo-simming`) remains the critical gate; **M-20+** (rungs 14–18) stays deferred until preregistered **`significant_win`**.
-4. Strength claims on **rust lead court** (EX-182-class); Python-only promotion paths are not ladder clears.
+4. Exploration may use Python prototypes or broader Rust courts; formal ladder claims still require a locked Rust implementation on the promotion reference court.
+5. New experiments follow the two-lane policy in [`RESEARCH-EXPLORATION-POLICY.md`](RESEARCH-EXPLORATION-POLICY.md). EX-239 remains frozen under its preregistration.
 
 ## Objective
 
@@ -190,11 +191,11 @@ $env:MACONDO_CGP_BOT_TIMEOUT_SIM='1200'
 
 ## Boundaries
 
-**Always:** One knob per `EX-###`; register seeds; pair spread with 95% CI; label rust vs Python on panels.
+**Always:** State one coherent hypothesis per `EX-###`; register fresh seeds; pair spread with 95% CI; label backend and compute budget on panels; distinguish exploration from promotion.
 
-**Ask first:** New initiative LOOP in `tasks/todo.md`, champion default, ms-cap ladder changes, multi-knob courts, EX-185-class Python promotion over EX-182 rust. (**GADDAG:** owner undefer in `S-TIER-B-POMDP-CORE` — see `M-171_owner_gaddag_undefer.md`.)
+**Ask first:** New initiative LOOP in `tasks/todo.md`; champion-default changes still require adoption review. The owner has authorized multi-component exploration packages and exploration budgets up to 6000 ms; those no longer need separate approval. A higher-budget or Python result cannot substitute for the formal Rust promotion panel.
 
-**Never:** Claim rung 13 cleared on ambiguous CI; tune on held-out validation seeds; weaken `CONSTRAINTS.md` without owner decision.
+**Never:** Claim rung 13 cleared on ambiguous CI; tune on held-out promotion seeds; present a high-budget-only result as an EX-182 court clear; weaken the quality floor in `CONSTRAINTS.md`.
 
 ## Open questions (owner)
 

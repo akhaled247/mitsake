@@ -2,10 +2,12 @@ mod board;
 mod endgame;
 mod evaluate;
 mod gaddag;
-mod klv2;
 mod game;
 mod heuristic;
+mod ismcts;
+mod klv2;
 mod kwg;
+mod mccfr;
 mod movegen;
 mod parity;
 mod py_rng;
@@ -23,14 +25,19 @@ pub(crate) fn trie_generation() -> u64 {
 }
 
 use board::CELLS;
-use game::{apply_exchange, apply_pass, apply_play, snapshot_from_python, snapshot_to_dict, IllegalMove};
 use gaddag::generate_plays_all_kwg;
-use movegen::{generate_plays_all, generate_plays_best, generate_plays_best_static_equity, generate_plays_max_score};
-use score::{placement_scored_play, ScoredPlacement};
+use game::{
+    apply_exchange, apply_pass, apply_play, snapshot_from_python, snapshot_to_dict, IllegalMove,
+};
 use kwg::Kwg;
+use movegen::{
+    generate_plays_all, generate_plays_best, generate_plays_best_static_equity,
+    generate_plays_max_score, generate_plays_topk_static_equity,
+};
 use pyo3::exceptions::PyValueError;
 use pyo3::prelude::*;
 use pyo3::types::PyBytes;
+use score::{placement_scored_play, ScoredPlacement};
 use std::sync::Mutex;
 use trie::Trie;
 
@@ -99,7 +106,15 @@ fn parse_cross_masks(cross_masks: &[u32]) -> PyResult<()> {
 
 fn scored_to_tuple(
     play: &ScoredPlacement,
-) -> (i32, String, usize, usize, String, Vec<(usize, usize, u8, bool)>, Vec<String>) {
+) -> (
+    i32,
+    String,
+    usize,
+    usize,
+    String,
+    Vec<(usize, usize, u8, bool)>,
+    Vec<String>,
+) {
     let direction = if play.horizontal {
         "H".to_string()
     } else {
@@ -134,7 +149,9 @@ fn trie_contains(word: &str) -> PyResult<bool> {
 #[pyfunction]
 fn init_kwg(kwg_bytes: &Bound<'_, PyBytes>) -> PyResult<()> {
     let kwg = Kwg::from_bytes(kwg_bytes.as_bytes()).map_err(PyValueError::new_err)?;
-    let mut slot = KWG.lock().map_err(|_| PyValueError::new_err("kwg lock poisoned"))?;
+    let mut slot = KWG
+        .lock()
+        .map_err(|_| PyValueError::new_err("kwg lock poisoned"))?;
     *slot = Some(kwg);
     Ok(())
 }
@@ -142,7 +159,9 @@ fn init_kwg(kwg_bytes: &Bound<'_, PyBytes>) -> PyResult<()> {
 #[pyfunction]
 fn init_trie(trie_bytes: &Bound<'_, PyBytes>) -> PyResult<()> {
     let trie = Trie::from_bytes(trie_bytes.as_bytes()).map_err(PyValueError::new_err)?;
-    let mut slot = TRIE.lock().map_err(|_| PyValueError::new_err("trie lock poisoned"))?;
+    let mut slot = TRIE
+        .lock()
+        .map_err(|_| PyValueError::new_err("trie lock poisoned"))?;
     *slot = Some(trie);
     TRIE_GENERATION.fetch_add(1, Ordering::SeqCst);
     Ok(())
@@ -178,7 +197,9 @@ fn nwl23_macondo_leave(rack: Vec<String>) -> PyResult<f64> {
             }
             machine.push((c - b'A' + 1) as u32);
         } else {
-            return Err(PyValueError::new_err(format!("expected single-letter token, got {s}")));
+            return Err(PyValueError::new_err(format!(
+                "expected single-letter token, got {s}"
+            )));
         }
     }
     machine.sort_unstable();
@@ -228,7 +249,17 @@ fn best_play(
     board: &[u8],
     rack_counts: Vec<i32>,
     cross_masks: Vec<u32>,
-) -> PyResult<Option<(i32, String, usize, usize, String, Vec<(usize, usize, u8, bool)>, i32)>> {
+) -> PyResult<
+    Option<(
+        i32,
+        String,
+        usize,
+        usize,
+        String,
+        Vec<(usize, usize, u8, bool)>,
+        i32,
+    )>,
+> {
     if board.len() != CELLS {
         return Err(PyValueError::new_err(format!(
             "board must be {} bytes, got {}",
@@ -281,7 +312,17 @@ fn best_play_static_equity(
     board: &[u8],
     rack_counts: Vec<i32>,
     cross_masks: Vec<u32>,
-) -> PyResult<Option<(i32, String, usize, usize, String, Vec<(usize, usize, u8, bool)>, i32)>> {
+) -> PyResult<
+    Option<(
+        i32,
+        String,
+        usize,
+        usize,
+        String,
+        Vec<(usize, usize, u8, bool)>,
+        i32,
+    )>,
+> {
     if board.len() != CELLS {
         return Err(PyValueError::new_err(format!(
             "board must be {} bytes, got {}",
@@ -327,6 +368,72 @@ fn best_play_static_equity(
             result.count,
         )
     }))
+}
+
+#[pyfunction]
+fn topk_plays_static_equity(
+    board: &[u8],
+    rack_counts: Vec<i32>,
+    cross_masks: Vec<u32>,
+    k: usize,
+) -> PyResult<
+    Vec<(
+        f64,
+        i32,
+        String,
+        usize,
+        usize,
+        String,
+        Vec<(usize, usize, u8, bool)>,
+    )>,
+> {
+    if board.len() != CELLS {
+        return Err(PyValueError::new_err(format!(
+            "board must be {} bytes, got {}",
+            CELLS,
+            board.len()
+        )));
+    }
+    if rack_counts.len() != 27 {
+        return Err(PyValueError::new_err("rack_counts must have length 27"));
+    }
+    if cross_masks.len() != CELLS * 2 {
+        return Err(PyValueError::new_err(format!(
+            "cross_masks must have length {}",
+            CELLS * 2
+        )));
+    }
+    let trie_guard = TRIE
+        .lock()
+        .map_err(|_| PyValueError::new_err("trie lock poisoned"))?;
+    let trie = trie_guard
+        .as_ref()
+        .ok_or_else(|| PyValueError::new_err("call init_trie first"))?;
+    let mut board_arr = [0u8; CELLS];
+    board_arr.copy_from_slice(board);
+    let mut rack = [0i32; 27];
+    for (i, &c) in rack_counts.iter().enumerate() {
+        rack[i] = c;
+    }
+    let result = generate_plays_topk_static_equity(&board_arr, &rack, &cross_masks, trie, k);
+    Ok(result
+        .into_iter()
+        .map(|(value, play)| {
+            (
+                value,
+                play.score,
+                play.main_word,
+                play.row,
+                play.col,
+                if play.horizontal {
+                    "H".to_string()
+                } else {
+                    "V".to_string()
+                },
+                play.placements,
+            )
+        })
+        .collect())
 }
 
 #[pyfunction]
@@ -454,21 +561,24 @@ fn rank_search_candidates_py(
     cross_masks: Vec<u32>,
     candidates: usize,
     candidate_pool: &str,
-) -> PyResult<Vec<(i32, String, usize, usize, String, Vec<(usize, usize, u8, bool)>, Vec<String>)>> {
+) -> PyResult<
+    Vec<(
+        i32,
+        String,
+        usize,
+        usize,
+        String,
+        Vec<(usize, usize, u8, bool)>,
+        Vec<String>,
+    )>,
+> {
     parse_cross_masks(&cross_masks)?;
     let board_arr = parse_board(board)?;
     let rack = parse_rack(&rack_counts)?;
-    let plays = with_trie(|trie| {
-        generate_plays_all(&board_arr, &rack, &cross_masks, trie).plays
-    })?;
-    let ranked = search::rank_search_candidates(
-        &board_arr,
-        &rack,
-        plays,
-        candidates,
-        candidate_pool,
-    )
-    .map_err(PyValueError::new_err)?;
+    let plays = with_trie(|trie| generate_plays_all(&board_arr, &rack, &cross_masks, trie).plays)?;
+    let ranked =
+        search::rank_search_candidates(&board_arr, &rack, plays, candidates, candidate_pool)
+            .map_err(PyValueError::new_err)?;
     Ok(ranked.iter().map(scored_to_tuple).collect())
 }
 
@@ -477,7 +587,17 @@ fn list_plays(
     board: &[u8],
     rack_counts: Vec<i32>,
     cross_masks: Vec<u32>,
-) -> PyResult<Vec<(i32, String, usize, usize, String, Vec<(usize, usize, u8, bool)>, Vec<String>)>> {
+) -> PyResult<
+    Vec<(
+        i32,
+        String,
+        usize,
+        usize,
+        String,
+        Vec<(usize, usize, u8, bool)>,
+        Vec<String>,
+    )>,
+> {
     parse_cross_masks(&cross_masks)?;
     let board_arr = parse_board(board)?;
     let rack = parse_rack(&rack_counts)?;
@@ -492,7 +612,17 @@ fn list_plays_kwg(
     board: &[u8],
     rack_counts: Vec<i32>,
     cross_masks: Vec<u32>,
-) -> PyResult<Vec<(i32, String, usize, usize, String, Vec<(usize, usize, u8, bool)>, Vec<String>)>> {
+) -> PyResult<
+    Vec<(
+        i32,
+        String,
+        usize,
+        usize,
+        String,
+        Vec<(usize, usize, u8, bool)>,
+        Vec<String>,
+    )>,
+> {
     parse_cross_masks(&cross_masks)?;
     let board_arr = parse_board(board)?;
     let rack = parse_rack(&rack_counts)?;
@@ -514,7 +644,15 @@ fn heuristic_choose(
     rack_counts: Vec<i32>,
     cross_masks: Vec<u32>,
 ) -> PyResult<
-    Option<(i32, String, usize, usize, String, Vec<(usize, usize, u8, bool)>, Vec<String>)>,
+    Option<(
+        i32,
+        String,
+        usize,
+        usize,
+        String,
+        Vec<(usize, usize, u8, bool)>,
+        Vec<String>,
+    )>,
 > {
     parse_cross_masks(&cross_masks)?;
     let board_arr = parse_board(board)?;
@@ -556,7 +694,20 @@ fn solve_exact_endgame(
     end_reason: Option<String>,
     root_player: Option<usize>,
     max_rack_tiles: usize,
-) -> PyResult<(i32, u64, Option<(i32, String, usize, usize, String, Vec<(usize, usize, u8, bool)>, Vec<String>)>, bool)> {
+) -> PyResult<(
+    i32,
+    u64,
+    Option<(
+        i32,
+        String,
+        usize,
+        usize,
+        String,
+        Vec<(usize, usize, u8, bool)>,
+        Vec<String>,
+    )>,
+    bool,
+)> {
     let trie_guard = TRIE
         .lock()
         .map_err(|_| PyValueError::new_err("trie lock poisoned"))?;
@@ -601,7 +752,15 @@ fn search_choose(
     rng_state: Bound<'_, PyAny>,
     candidate_pool: &str,
 ) -> PyResult<(
-    Option<(i32, String, usize, usize, String, Vec<(usize, usize, u8, bool)>, Vec<String>)>,
+    Option<(
+        i32,
+        String,
+        usize,
+        usize,
+        String,
+        Vec<(usize, usize, u8, bool)>,
+        Vec<String>,
+    )>,
     Py<PyAny>,
 )> {
     parse_cross_masks(&cross_masks)?;
@@ -632,7 +791,7 @@ fn search_choose(
 }
 
 #[pyfunction]
-#[pyo3(signature = (board, rack_counts, cross_masks, unseen, opponent_rack_size, bag_count, candidates, trials, cap_ms, reject_score_sacrifice, rng_state, candidate_pool="equity", pair_trial_samples=false, depth2_equity_gap_max=None, match_margin_bias=0.0, trial_rebalance_top_k=0, leave_weighted_rack_sample=0.0, pv_placement_key=None, pv_candidate_first=false, depth2_inner_eval="score", sequential_halving=false, peg1_worlds=false, rollout_depth=2, stop99=false, reply_topk=0, reply_tau=10.0, reply_score_uniform=false, pure_depth2=false, posterior_racks=None, depth2_objective="spread", initial_spread=0.0))]
+#[pyo3(signature = (board, rack_counts, cross_masks, unseen, opponent_rack_size, bag_count, candidates, trials, cap_ms, reject_score_sacrifice, rng_state, candidate_pool="equity", pair_trial_samples=false, depth2_equity_gap_max=None, match_margin_bias=0.0, trial_rebalance_top_k=0, leave_weighted_rack_sample=0.0, pv_placement_key=None, pv_candidate_first=false, depth2_inner_eval="score", sequential_halving=false, peg1_worlds=false, rollout_depth=2, stop99=false, reply_topk=0, reply_tau=10.0, reply_score_uniform=false, pure_depth2=false, posterior_racks=None, depth2_objective="spread", initial_spread=0.0, depth2_transition="legacy", endgame_mode="wespa_double", consecutive_zeros=0, bingo_stratified=false, board_bingo_stratified=false, clock_policy="flat", depth2_allocator="uniform", bingo_quiescence_extension=false, incremental_cross_masks=false, rave_rack_leave=false, parallel_rollouts=false, parallel_root_policy="legacy_fixed", parallel_root_movegen=false, rack_point_control_variate=false, antithetic_rack_pairs=false, complete_game_rollouts=false, mccfr_rack_response=false, ismcts_rack_response=false, movegen_context_cache=false, peg1_preendgame=false, peg1_iterative_tt=false, peg1_shared_tt=false, peg1_lmr=false, peg1_aspiration=false, peg1_pvs=false, bingo_threat_extension=false, lead_flip_extension=false, gumbel_root_policy_improvement=false, include_root_gen_in_cap=false, cooperative_movegen_deadline=false))]
 fn search_choose_depth2(
     py: Python<'_>,
     board: &[u8],
@@ -666,13 +825,87 @@ fn search_choose_depth2(
     posterior_racks: Option<Vec<(Vec<String>, f64)>>,
     depth2_objective: &str,
     initial_spread: f64,
+    depth2_transition: &str,
+    endgame_mode: &str,
+    consecutive_zeros: u32,
+    bingo_stratified: bool,
+    board_bingo_stratified: bool,
+    clock_policy: &str,
+    depth2_allocator: &str,
+    bingo_quiescence_extension: bool,
+    incremental_cross_masks: bool,
+    rave_rack_leave: bool,
+    parallel_rollouts: bool,
+    parallel_root_policy: &str,
+    parallel_root_movegen: bool,
+    rack_point_control_variate: bool,
+    antithetic_rack_pairs: bool,
+    complete_game_rollouts: bool,
+    mccfr_rack_response: bool,
+    ismcts_rack_response: bool,
+    movegen_context_cache: bool,
+    peg1_preendgame: bool,
+    peg1_iterative_tt: bool,
+    peg1_shared_tt: bool,
+    peg1_lmr: bool,
+    peg1_aspiration: bool,
+    peg1_pvs: bool,
+    bingo_threat_extension: bool,
+    lead_flip_extension: bool,
+    gumbel_root_policy_improvement: bool,
+    include_root_gen_in_cap: bool,
+    cooperative_movegen_deadline: bool,
 ) -> PyResult<(
-    Option<(i32, String, usize, usize, String, Vec<(usize, usize, u8, bool)>, Vec<String>)>,
+    Option<(
+        i32,
+        String,
+        usize,
+        usize,
+        String,
+        Vec<(usize, usize, u8, bool)>,
+        Vec<String>,
+    )>,
     Py<PyAny>,
     bool,
     u32,
     u32,
     bool,
+    f64,
+    Vec<u32>,
+    u32,
+    u64,
+    (
+        (
+            Vec<f64>,
+            u32,
+            u32,
+            u32,
+            u64,
+            f64,
+            Vec<u32>,
+            u32,
+            f64,
+            f64,
+            ((u32, f64, f64, f64), (Vec<u32>, u32)),
+            (u32, u32, u32, u32, u32, u32, Vec<u32>, Vec<u32>, Vec<f64>),
+        ),
+        (u32, u32, bool, (u32, u32, bool)),
+        (
+            (u32, u32, u32, u32, f64, f64),
+            (
+                (u32, Vec<f64>, f64, u64, u32, bool),
+                (u32, Vec<u32>, Vec<f64>, f64, u64, u64, u32, u32, bool),
+            ),
+        ),
+    ),
+    (
+        (u32, u32, u64, u64, u64, bool, f64, Vec<u32>),
+        (u32, u32, u64, u64, u64, u64, u64, u8, u32, u32, u32, u32),
+        (u64, u64),
+        (u64, u64, u64),
+        (u64, u64),
+        (bool, u32, bool),
+    ),
 )> {
     parse_cross_masks(&cross_masks)?;
     let board_arr = parse_board(board)?;
@@ -719,6 +952,12 @@ fn search_choose_depth2(
         depth2_inner_eval,
         sequential_halving,
         peg1_worlds,
+        peg1_preendgame,
+        peg1_iterative_tt,
+        peg1_shared_tt,
+        peg1_lmr,
+        peg1_aspiration,
+        peg1_pvs,
         rollout_depth,
         stop99,
         reply_topk,
@@ -728,6 +967,30 @@ fn search_choose_depth2(
         posterior_racks.as_deref(),
         depth2_objective,
         initial_spread,
+        depth2_transition,
+        endgame_mode,
+        consecutive_zeros,
+        bingo_stratified,
+        board_bingo_stratified,
+        clock_policy,
+        depth2_allocator,
+        bingo_quiescence_extension,
+        bingo_threat_extension,
+        lead_flip_extension,
+        incremental_cross_masks,
+        rave_rack_leave,
+        parallel_rollouts,
+        parallel_root_policy,
+        parallel_root_movegen,
+        rack_point_control_variate,
+        antithetic_rack_pairs,
+        complete_game_rollouts,
+        mccfr_rack_response,
+        ismcts_rack_response,
+        movegen_context_cache,
+        gumbel_root_policy_improvement,
+        include_root_gen_in_cap,
+        cooperative_movegen_deadline,
         rng_state.into(),
         trie,
     )?;
@@ -738,11 +1001,130 @@ fn search_choose_depth2(
         diag.depth2_trials_full,
         diag.depth2_trials_fallback_depth1,
         diag.depth2_equity_gated,
+        diag.effective_cap_ms,
+        diag.candidate_visits,
+        diag.bingo_extension_trials,
+        diag.cross_mask_entries_updated,
+        (
+            (
+                diag.board_bingo_probabilities,
+                diag.board_bingo_support_fallbacks,
+                diag.board_bingo_stratum_trials,
+                diag.rave_shared_roots,
+                diag.rave_shared_samples,
+                diag.rave_mean_abs_adjustment,
+                diag.parallel_worker_jobs,
+                diag.antithetic_pair_count,
+                diag.antithetic_pair_covariance,
+                diag.antithetic_pair_correlation,
+                (
+                    (
+                        diag.rack_point_cv_samples,
+                        diag.rack_point_cv_raw_variance,
+                        diag.rack_point_cv_adjusted_variance,
+                        diag.rack_point_cv_covariance,
+                    ),
+                    (diag.parallel_root_visits, diag.parallel_root_peak_in_flight),
+                ),
+                (
+                    diag.bingo_threat_tests,
+                    diag.bingo_threats_found,
+                    diag.bingo_threat_extension_trials,
+                    diag.bingo_threats_closed,
+                    diag.bingo_threat_opponent_bingos,
+                    diag.lead_flip_extension_trials,
+                    diag.gumbel_pool_ranks,
+                    diag.gumbel_selected_roots,
+                    diag.gumbel_q_ranks,
+                ),
+            ),
+            (
+                diag.movegen_contexts_built,
+                diag.movegen_contexts_reused,
+                diag.movegen_deadline_interrupted,
+                (
+                    diag.move_stability_rounds,
+                    diag.move_stability_leader_changes,
+                    diag.move_stability_early_stop,
+                ),
+            ),
+            (
+                (
+                    diag.full_game_rollouts_completed,
+                    diag.full_game_rollouts_incomplete,
+                    diag.full_game_rollout_decisions,
+                    diag.full_game_rollouts_won,
+                    diag.full_game_rollout_spread_sum,
+                    diag.full_game_rollout_elapsed_ms,
+                ),
+                (
+                    (
+                        diag.mccfr_iterations,
+                        diag.mccfr_root_strategy,
+                        diag.mccfr_root_entropy,
+                        diag.mccfr_response_visits,
+                        diag.mccfr_information_sets,
+                        diag.mccfr_fallback,
+                    ),
+                    (
+                        diag.ismcts_iterations,
+                        diag.ismcts_root_visits,
+                        diag.ismcts_root_values,
+                        diag.ismcts_root_entropy,
+                        diag.ismcts_response_visits,
+                        diag.ismcts_response_availability,
+                        diag.ismcts_information_sets,
+                        diag.ismcts_sampled_rack_worlds,
+                        diag.ismcts_fallback,
+                    ),
+                ),
+            ),
+        ),
+        (
+            (
+                diag.peg1_preendgame_finalists,
+                diag.peg1_preendgame_worlds_completed,
+                diag.peg1_preendgame_nodes,
+                diag.peg1_preendgame_terminal_leaves,
+                diag.peg1_preendgame_greedy_leaves,
+                diag.peg1_preendgame_fallback,
+                diag.peg1_preendgame_elapsed_ms,
+                diag.peg1_preendgame_stage0_ranks,
+            ),
+            (
+                diag.peg1_iterative_tt_stage0_candidates,
+                diag.peg1_iterative_tt_stage0_worlds_per_candidate,
+                diag.peg1_iterative_tt_probes,
+                diag.peg1_iterative_tt_hits,
+                diag.peg1_iterative_tt_cutoffs,
+                diag.peg1_iterative_tt_cross_world_probes,
+                diag.peg1_iterative_tt_cross_world_hits,
+                diag.peg1_iterative_tt_max_completed_depth,
+                diag.peg1_bstar_expansions,
+                diag.peg1_bstar_bound_updates,
+                diag.peg1_bstar_proof_terminations,
+                diag.peg1_bstar_invalid_intervals,
+            ),
+            (diag.peg1_lmr_reductions, diag.peg1_lmr_researches),
+            (
+                diag.peg1_aspiration_fail_low,
+                diag.peg1_aspiration_fail_high,
+                diag.peg1_aspiration_researches,
+            ),
+            (diag.peg1_pvs_scouts, diag.peg1_pvs_researches),
+            (
+                diag.cvar_active,
+                diag.cvar_eligible_candidates,
+                diag.cvar_mean_fallback,
+            ),
+        ),
     ))
 }
 
 #[pymodule]
 fn scrabble_native(m: &Bound<'_, PyModule>) -> PyResult<()> {
+    m.add_function(wrap_pyfunction!(diagnostic_depth2_trial_value, m)?)?;
+    m.add_function(wrap_pyfunction!(counter_search_reply, m)?)?;
     m.add_function(wrap_pyfunction!(trie_contains, m)?)?;
     m.add_function(wrap_pyfunction!(init_trie, m)?)?;
     m.add_function(wrap_pyfunction!(init_kwg, m)?)?;
@@ -753,6 +1135,7 @@ fn scrabble_native(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(max_play_score, m)?)?;
     m.add_function(wrap_pyfunction!(best_play, m)?)?;
     m.add_function(wrap_pyfunction!(best_play_static_equity, m)?)?;
+    m.add_function(wrap_pyfunction!(topk_plays_static_equity, m)?)?;
     m.add_function(wrap_pyfunction!(score_placements, m)?)?;
     m.add_function(wrap_pyfunction!(game_apply, m)?)?;
     m.add_function(wrap_pyfunction!(play_equity, m)?)?;
@@ -764,4 +1147,102 @@ fn scrabble_native(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(search_choose_depth2, m)?)?;
     m.add_function(wrap_pyfunction!(solve_exact_endgame, m)?)?;
     Ok(())
+}
+
+/// Research-only fixed-world native legacy trial value for EX-225 regression.
+#[pyfunction]
+#[pyo3(signature = (board, rack_counts, unseen, sampled, root_placements, rng_state, transition="legacy", endgame_mode="wespa_double", consecutive_zeros=0))]
+fn diagnostic_depth2_trial_value(
+    py: Python<'_>,
+    board: &[u8],
+    rack_counts: Vec<i32>,
+    unseen: Vec<(String, u32)>,
+    sampled: Vec<String>,
+    root_placements: Vec<(usize, usize, u8, bool)>,
+    rng_state: Bound<'_, PyAny>,
+    transition: &str,
+    endgame_mode: &str,
+    consecutive_zeros: u32,
+) -> PyResult<f64> {
+    let cells = parse_board(board)?;
+    let rack = parse_rack(&rack_counts)?;
+    let guard = TRIE
+        .lock()
+        .map_err(|_| PyValueError::new_err("trie lock poisoned"))?;
+    let trie = guard
+        .as_ref()
+        .ok_or_else(|| PyValueError::new_err("call init_trie first"))?;
+    search::diagnostic_depth2_trial_value(
+        py,
+        &cells,
+        &rack,
+        &unseen,
+        &sampled,
+        &root_placements,
+        rng_state.into(),
+        trie,
+        transition,
+        endgame_mode,
+        consecutive_zeros,
+    )
+}
+
+type CounterSearchPlay = (
+    i32,
+    String,
+    usize,
+    usize,
+    String,
+    Vec<(usize, usize, u8, bool)>,
+    Vec<String>,
+);
+
+/// Diagnostic entry point: compare bounded replies on a specified sampled rack.
+#[pyfunction]
+fn counter_search_reply(
+    board: &[u8],
+    opponent: Vec<i32>,
+    own: Vec<i32>,
+    cross_masks: Vec<u32>,
+) -> PyResult<(Option<CounterSearchPlay>, Option<CounterSearchPlay>)> {
+    if board.len() != CELLS
+        || opponent.len() != 27
+        || own.len() != 27
+        || cross_masks.len() != CELLS * 2
+    {
+        return Err(PyValueError::new_err(
+            "invalid board, rack, or cross-mask length",
+        ));
+    }
+    if opponent.iter().chain(own.iter()).any(|&c| c < 0)
+        || opponent.iter().sum::<i32>() > 7
+        || own.iter().sum::<i32>() > 7
+    {
+        return Err(PyValueError::new_err("invalid rack counts"));
+    }
+    let guard = TRIE
+        .lock()
+        .map_err(|_| PyValueError::new_err("trie lock poisoned"))?;
+    let trie = guard
+        .as_ref()
+        .ok_or_else(|| PyValueError::new_err("call init_trie first"))?;
+    let mut cells = [0; CELLS];
+    cells.copy_from_slice(board);
+    let mut opp = [0; 27];
+    let mut us = [0; 27];
+    opp.copy_from_slice(&opponent);
+    us.copy_from_slice(&own);
+    let (reply, counter, _) = search::counter_search_reply(
+        &cells,
+        &opp,
+        &us,
+        &cross_masks,
+        trie,
+        std::time::Instant::now(),
+        f64::INFINITY,
+    );
+    Ok((
+        reply.as_ref().map(scored_to_tuple),
+        counter.as_ref().map(scored_to_tuple),
+    ))
 }

@@ -2,8 +2,8 @@
 
 use crate::board::{BOARD_SIZE, CELLS};
 use crate::rules::{
-    ENDGAME_DOUBLE, ENDGAME_TRANSFER, EXCHANGE_MIN_BAG, RACK_SIZE, TILE_COUNT, Tile,
-    ZERO_TURNS_TO_END, rack_value,
+    rack_value, Tile, ENDGAME_DOUBLE, ENDGAME_TRANSFER, EXCHANGE_MIN_BAG, RACK_SIZE, TILE_COUNT,
+    ZERO_TURNS_TO_END,
 };
 use crate::score::placement_scored_play;
 use crate::trie::Trie;
@@ -69,7 +69,11 @@ fn blank_total(board: &[u8; CELLS], racks: &[Vec<Tile>; 2], bag: &[Tile]) -> usi
     n
 }
 
-fn assert_invariant(board: &[u8; CELLS], racks: &[Vec<Tile>; 2], bag: &[Tile]) -> Result<(), IllegalMove> {
+fn assert_invariant(
+    board: &[u8; CELLS],
+    racks: &[Vec<Tile>; 2],
+    bag: &[Tile],
+) -> Result<(), IllegalMove> {
     let total = tile_total(board, racks, bag);
     let blanks = blank_total(board, racks, bag);
     if total != TILE_COUNT || blanks != 2 {
@@ -80,7 +84,11 @@ fn assert_invariant(board: &[u8; CELLS], racks: &[Vec<Tile>; 2], bag: &[Tile]) -
     Ok(())
 }
 
-fn py_shuffle_bag(py: Python<'_>, rng_state: &Bound<'_, PyAny>, bag: &mut Vec<Tile>) -> Result<Py<PyAny>, PyErr> {
+fn py_shuffle_bag(
+    py: Python<'_>,
+    rng_state: &Bound<'_, PyAny>,
+    bag: &mut Vec<Tile>,
+) -> Result<Py<PyAny>, PyErr> {
     let random = py.import("random")?;
     let rnd = random.getattr("Random")?.call0()?;
     rnd.call_method1("setstate", (rng_state,))?;
@@ -90,16 +98,18 @@ fn py_shuffle_bag(py: Python<'_>, rng_state: &Bound<'_, PyAny>, bag: &mut Vec<Ti
     let mut new_bag = Vec::with_capacity(py_bag.len());
     for item in py_bag.iter() {
         let s: String = item.extract()?;
-        new_bag.push(
-            Tile::from_token(&s).ok_or_else(|| PyValueError::new_err("bad shuffled token"))?,
-        );
+        new_bag
+            .push(Tile::from_token(&s).ok_or_else(|| PyValueError::new_err("bad shuffled token"))?);
     }
     *bag = new_bag;
     let new_state = rnd.call_method0("getstate")?.unbind();
     Ok(new_state)
 }
 
-fn take_placements(rack: &mut Vec<Tile>, placements: &[(usize, usize, u8, bool)]) -> Result<(), IllegalMove> {
+fn take_placements(
+    rack: &mut Vec<Tile>,
+    placements: &[(usize, usize, u8, bool)],
+) -> Result<(), IllegalMove> {
     let mut used = vec![false; rack.len()];
     for &(row, col, letter_idx, is_blank) in placements {
         let _ = (row, col);
@@ -154,7 +164,9 @@ fn take_letters(rack: &mut Vec<Tile>, letters: &[String]) -> Result<Vec<Tile>, I
             }
         }
         if found.is_none() {
-            return Err(IllegalMove(format!("rack does not have {letter} to exchange")));
+            return Err(IllegalMove(format!(
+                "rack does not have {letter} to exchange"
+            )));
         }
         removed.push(rack.remove(found.unwrap()));
     }
@@ -254,8 +266,8 @@ pub fn apply_exchange(
     snap.racks[player].extend(drawn);
     snap.bag.extend(removed);
     let rng = snap.rng_state.bind(py);
-    snap.rng_state = py_shuffle_bag(py, rng, &mut snap.bag)
-        .map_err(|e| IllegalMove(e.to_string()))?;
+    snap.rng_state =
+        py_shuffle_bag(py, rng, &mut snap.bag).map_err(|e| IllegalMove(e.to_string()))?;
     finish_turn(snap, 0)?;
     assert_invariant(&snap.board, &snap.racks, &snap.bag)?;
     Ok(())

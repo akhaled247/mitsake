@@ -161,6 +161,27 @@ def native_best_play_static_equity(
     return BestPlayResult(best=move, count=count)
 
 
+def native_topk_static_equity(board, rack: tuple[Tile, ...] | list[Tile], lexicon: Lexicon, k: int = 3):
+    """Return deterministic top-k plays by static equity for opponent belief filtering."""
+    import scrabble_native
+
+    _ensure_trie(lexicon)
+    raw = scrabble_native.topk_plays_static_equity(
+        pack_board_cells(board), _rack_counts(rack), pack_cross_masks(board, lexicon), int(k)
+    )
+    out = []
+    for value, score, main_word, row, col, direction, placements_raw in raw:
+        placements = tuple(
+            Placement(row_i, col_i, chr(ord("A") + letter_idx), is_blank)
+            for row_i, col_i, letter_idx, is_blank in placements_raw
+        )
+        out.append((float(value), Move(
+            kind="play", placements=placements, score=score, main_word=main_word,
+            direction=direction, row=row, col=col,
+        )))
+    return out
+
+
 def _normalize_rng_state(rng_state):
     if isinstance(rng_state, list) and len(rng_state) == 3:
         version, state, gauss = rng_state
@@ -215,6 +236,34 @@ def native_list_plays(board, rack: tuple[Tile, ...] | list[Tile], lexicon: Lexic
         pack_cross_masks(board, lexicon),
     )
     return [scored_tuple_to_move(item) for item in packed]
+
+
+def native_diagnostic_depth2_trial_value(view: PublicView, move: Move, sampled, *, seed: int) -> float:
+    """Evaluate one fixed public-consistent opponent world with the Rust depth-2 model."""
+    import random
+    import scrabble_native
+
+    from .tiles import LETTERS
+
+    _ensure_trie(view.lexicon)
+    root_placements = [
+        (p.row, p.col, LETTERS.index(p.letter), bool(p.is_blank))
+        for p in move.placements
+    ]
+    unseen = sorted((str(token), int(count)) for token, count in view.unseen.items() if count)
+    return float(
+        scrabble_native.diagnostic_depth2_trial_value(
+            pack_board_cells(view.board),
+            _rack_counts(view.rack),
+            unseen,
+            [tile.token() if isinstance(tile, Tile) else str(tile) for tile in sampled],
+            root_placements,
+            random.Random(int(seed)).getstate(),
+            "legal_state",
+            "wespa_double",
+            0,
+        )
+    )
 
 
 def init_kwg_from_path(path: Path | str) -> None:
@@ -328,7 +377,7 @@ def native_search_choose_depth2(view: PublicView, agent, stats=None) -> Move | N
         if posterior is not None and posterior.updated
         else None
     )
-    packed, new_rng, cap_hit, trials_full, trials_fallback, equity_gated = (
+    packed, new_rng, cap_hit, trials_full, trials_fallback, equity_gated, effective_cap_ms, candidate_visits, bingo_extension_trials, cross_mask_entries_updated, diagnostics, peg1_preendgame_diagnostics = (
         scrabble_native.search_choose_depth2(
             pack_board_cells(view.board),
             _rack_counts(view.rack),
@@ -361,8 +410,139 @@ def native_search_choose_depth2(view: PublicView, agent, stats=None) -> Move | N
             posterior_racks,
             str(getattr(agent, "depth2_objective", "spread")),
             float(view.scores[view.player] - view.scores[1 - view.player]),
+            str(getattr(agent, "depth2_transition", "legacy")),
+            view.endgame_mode,
+            int(view.consecutive_zeros),
+            bool(getattr(agent, "depth2_rack_sampling", "uniform") == "bingo_stratified"),
+            bool(getattr(agent, "depth2_rack_sampling", "uniform") == "board_bingo_stratified"),
+            str(getattr(agent, "search_clock_policy", "flat")),
+            str(getattr(agent, "search_depth2_allocator", "uniform")),
+            bool(getattr(agent, "bingo_quiescence_extension", False)),
+            bool(getattr(agent, "incremental_cross_masks", False)),
+            bool(getattr(agent, "search_depth2_rave_rack_leave", False)),
+            bool(getattr(agent, "search_parallel_rollouts", False)),
+            str(getattr(agent, "search_parallel_root_policy", "legacy_fixed")),
+            bool(getattr(agent, "search_parallel_root_movegen", False)),
+            bool(getattr(agent, "search_rack_point_control_variate", False)),
+            bool(getattr(agent, "search_antithetic_rack_pairs", False)),
+            bool(getattr(agent, "search_complete_game_rollouts", False)),
+            bool(getattr(agent, "search_depth2_mccfr_rack_response", False)),
+            bool(getattr(agent, "search_depth2_ismcts_rack_response", False)),
+            bool(getattr(agent, "search_depth2_movegen_context_cache", False)),
+            bool(getattr(agent, "depth2_peg1_preendgame", False)),
+            bool(getattr(agent, "depth2_peg1_iterative_tt", False)),
+            bool(getattr(agent, "depth2_peg1_shared_tt", False)),
+            bool(getattr(agent, "depth2_peg1_lmr", False)),
+            bool(getattr(agent, "depth2_peg1_aspiration", False)),
+            bool(getattr(agent, "depth2_peg1_pvs", False)),
+            bool(getattr(agent, "bingo_threat_extension", False)),
+            bool(getattr(agent, "lead_flip_extension", False)),
+            bool(getattr(agent, "search_gumbel_root_policy_improvement", False)),
+            bool(getattr(agent, "total_decision_deadline_ms", None) is not None),
+            bool(getattr(agent, "search_cooperative_movegen_deadline", False)),
         )
     )
+    peg1_base_diagnostics, peg1_iterative_tt_diagnostics, peg1_lmr_diagnostics, peg1_aspiration_diagnostics, peg1_pvs_diagnostics, cvar_diagnostics = peg1_preendgame_diagnostics
+    cvar_active, cvar_eligible_candidates, cvar_mean_fallback = cvar_diagnostics
+    (
+        peg1_preendgame_finalists,
+        peg1_preendgame_worlds_completed,
+        peg1_preendgame_nodes,
+        peg1_preendgame_terminal_leaves,
+        peg1_preendgame_greedy_leaves,
+        peg1_preendgame_fallback,
+        peg1_preendgame_elapsed_ms,
+        peg1_preendgame_stage0_ranks,
+    ) = peg1_base_diagnostics
+    (
+        peg1_iterative_tt_stage0_candidates,
+        peg1_iterative_tt_stage0_worlds_per_candidate,
+        peg1_iterative_tt_probes,
+        peg1_iterative_tt_hits,
+        peg1_iterative_tt_cutoffs,
+        peg1_iterative_tt_cross_world_probes,
+        peg1_iterative_tt_cross_world_hits,
+        peg1_iterative_tt_max_completed_depth,
+        peg1_bstar_expansions,
+        peg1_bstar_bound_updates,
+        peg1_bstar_proof_terminations,
+        peg1_bstar_invalid_intervals,
+    ) = peg1_iterative_tt_diagnostics
+    peg1_lmr_reductions, peg1_lmr_researches = peg1_lmr_diagnostics
+    peg1_aspiration_fail_low, peg1_aspiration_fail_high, peg1_aspiration_researches = peg1_aspiration_diagnostics
+    peg1_pvs_scouts, peg1_pvs_researches = peg1_pvs_diagnostics
+    (
+        board_bingo_probabilities,
+        board_bingo_support_fallbacks,
+        board_bingo_stratum_trials,
+        rave_shared_roots,
+        rave_shared_samples,
+        rave_mean_abs_adjustment,
+        parallel_worker_jobs,
+        antithetic_pair_count,
+        antithetic_pair_covariance,
+        antithetic_pair_correlation,
+        parallel_estimator_diagnostics,
+        bingo_threat_diagnostics,
+    ), movegen_context_diagnostics, (full_game_diagnostics, mccfr_diagnostics) = diagnostics
+    rack_point_cv_diagnostics, parallel_root_diagnostics = parallel_estimator_diagnostics
+    (
+        rack_point_cv_samples,
+        rack_point_cv_raw_variance,
+        rack_point_cv_adjusted_variance,
+        rack_point_cv_covariance,
+    ) = rack_point_cv_diagnostics
+    parallel_root_visits, parallel_root_peak_in_flight = parallel_root_diagnostics
+    (
+        bingo_threat_tests,
+        bingo_threats_found,
+        bingo_threat_extension_trials,
+        bingo_threats_closed,
+        bingo_threat_opponent_bingos,
+        lead_flip_extension_trials,
+        gumbel_pool_ranks,
+        gumbel_selected_roots,
+        gumbel_q_ranks,
+    ) = bingo_threat_diagnostics
+    (
+        movegen_contexts_built,
+        movegen_contexts_reused,
+        movegen_deadline_interrupted,
+        move_stability_diagnostics,
+    ) = movegen_context_diagnostics
+    (
+        move_stability_rounds,
+        move_stability_leader_changes,
+        move_stability_early_stop,
+    ) = move_stability_diagnostics
+    (
+        full_game_rollouts_completed,
+        full_game_rollouts_incomplete,
+        full_game_rollout_decisions,
+        full_game_rollouts_won,
+        full_game_rollout_spread_sum,
+        full_game_rollout_elapsed_ms,
+    ) = full_game_diagnostics
+    mccfr_diagnostics, ismcts_diagnostics = mccfr_diagnostics
+    (
+        mccfr_iterations,
+        mccfr_root_strategy,
+        mccfr_root_entropy,
+        mccfr_response_visits,
+        mccfr_information_sets,
+        mccfr_fallback,
+    ) = mccfr_diagnostics
+    (
+        ismcts_iterations,
+        ismcts_root_visits,
+        ismcts_root_values,
+        ismcts_root_entropy,
+        ismcts_response_visits,
+        ismcts_response_availability,
+        ismcts_information_sets,
+        ismcts_sampled_rack_worlds,
+        ismcts_fallback,
+    ) = ismcts_diagnostics
     elapsed = time.perf_counter() - started
     agent.rng.setstate(_normalize_rng_state(new_rng))
     if stats is not None:
@@ -370,6 +550,92 @@ def native_search_choose_depth2(view: PublicView, agent, stats=None) -> Move | N
         stats.root_gen_seconds += elapsed
         stats.simulations = agent.candidates * agent.trials
         stats.depth2_cap_hit = bool(cap_hit)
+        stats.depth2_effective_cap_ms = float(effective_cap_ms)
+        stats.move_stability_rounds = int(move_stability_rounds)
+        stats.move_stability_leader_changes = int(move_stability_leader_changes)
+        stats.move_stability_early_stop = bool(move_stability_early_stop)
+        stats.depth2_candidate_visits = list(candidate_visits)
+        stats.gumbel_pool_ranks = list(gumbel_pool_ranks)
+        stats.gumbel_selected_roots = list(gumbel_selected_roots)
+        stats.gumbel_q_ranks = list(gumbel_q_ranks)
+        stats.cvar_active = bool(cvar_active)
+        stats.cvar_eligible_candidates = int(cvar_eligible_candidates)
+        stats.cvar_mean_fallback = bool(cvar_mean_fallback)
+        stats.depth2_bingo_extension_trials = int(bingo_extension_trials)
+        stats.bingo_threat_tests = int(bingo_threat_tests)
+        stats.bingo_threats_found = int(bingo_threats_found)
+        stats.bingo_threat_extension_trials = int(bingo_threat_extension_trials)
+        stats.bingo_threats_closed = int(bingo_threats_closed)
+        stats.bingo_threat_opponent_bingos = int(bingo_threat_opponent_bingos)
+        stats.lead_flip_extension_trials = int(lead_flip_extension_trials)
+        stats.depth2_cross_mask_entries_updated = int(cross_mask_entries_updated)
+        stats.depth2_movegen_contexts_built = int(movegen_contexts_built)
+        stats.depth2_movegen_contexts_reused = int(movegen_contexts_reused)
+        stats.movegen_deadline_interrupted = bool(movegen_deadline_interrupted)
+        stats.board_bingo_probabilities = list(board_bingo_probabilities)
+        stats.board_bingo_support_fallbacks = int(board_bingo_support_fallbacks)
+        stats.board_bingo_stratum_trials = int(board_bingo_stratum_trials)
+        stats.rave_shared_roots = int(rave_shared_roots)
+        stats.rave_shared_samples = int(rave_shared_samples)
+        stats.rave_mean_abs_adjustment = float(rave_mean_abs_adjustment)
+        stats.parallel_worker_jobs = [int(value) for value in parallel_worker_jobs]
+        stats.parallel_root_visits = [int(value) for value in parallel_root_visits]
+        stats.parallel_root_peak_in_flight = int(parallel_root_peak_in_flight)
+        stats.rack_point_cv_samples = int(rack_point_cv_samples)
+        stats.rack_point_cv_raw_variance = float(rack_point_cv_raw_variance)
+        stats.rack_point_cv_adjusted_variance = float(rack_point_cv_adjusted_variance)
+        stats.rack_point_cv_covariance = float(rack_point_cv_covariance)
+        stats.antithetic_pair_count = int(antithetic_pair_count)
+        stats.antithetic_pair_covariance = float(antithetic_pair_covariance)
+        stats.antithetic_pair_correlation = float(antithetic_pair_correlation)
+        stats.full_game_rollouts_completed = int(full_game_rollouts_completed)
+        stats.full_game_rollouts_incomplete = int(full_game_rollouts_incomplete)
+        stats.full_game_rollout_decisions = int(full_game_rollout_decisions)
+        stats.full_game_rollouts_won = int(full_game_rollouts_won)
+        stats.full_game_rollout_spread_sum = float(full_game_rollout_spread_sum)
+        stats.full_game_rollout_elapsed_ms = float(full_game_rollout_elapsed_ms)
+        stats.mccfr_iterations = int(mccfr_iterations)
+        stats.mccfr_root_strategy = [float(value) for value in mccfr_root_strategy]
+        stats.mccfr_root_entropy = float(mccfr_root_entropy)
+        stats.mccfr_response_visits = int(mccfr_response_visits)
+        stats.mccfr_information_sets = int(mccfr_information_sets)
+        stats.mccfr_fallback = bool(mccfr_fallback)
+        stats.ismcts_iterations = int(ismcts_iterations)
+        stats.ismcts_root_visits = [int(value) for value in ismcts_root_visits]
+        stats.ismcts_root_values = [float(value) for value in ismcts_root_values]
+        stats.ismcts_root_entropy = float(ismcts_root_entropy)
+        stats.ismcts_response_visits = int(ismcts_response_visits)
+        stats.ismcts_response_availability = int(ismcts_response_availability)
+        stats.ismcts_information_sets = int(ismcts_information_sets)
+        stats.ismcts_sampled_rack_worlds = int(ismcts_sampled_rack_worlds)
+        stats.ismcts_fallback = bool(ismcts_fallback)
+        stats.peg1_preendgame_finalists = int(peg1_preendgame_finalists)
+        stats.peg1_preendgame_worlds_completed = int(peg1_preendgame_worlds_completed)
+        stats.peg1_preendgame_nodes = int(peg1_preendgame_nodes)
+        stats.peg1_preendgame_terminal_leaves = int(peg1_preendgame_terminal_leaves)
+        stats.peg1_preendgame_greedy_leaves = int(peg1_preendgame_greedy_leaves)
+        stats.peg1_preendgame_fallback = bool(peg1_preendgame_fallback)
+        stats.peg1_preendgame_elapsed_ms = float(peg1_preendgame_elapsed_ms)
+        stats.peg1_preendgame_stage0_ranks = [int(v) for v in peg1_preendgame_stage0_ranks]
+        stats.peg1_iterative_tt_stage0_candidates = int(peg1_iterative_tt_stage0_candidates)
+        stats.peg1_iterative_tt_stage0_worlds_per_candidate = int(peg1_iterative_tt_stage0_worlds_per_candidate)
+        stats.peg1_iterative_tt_probes = int(peg1_iterative_tt_probes)
+        stats.peg1_iterative_tt_hits = int(peg1_iterative_tt_hits)
+        stats.peg1_iterative_tt_cutoffs = int(peg1_iterative_tt_cutoffs)
+        stats.peg1_iterative_tt_cross_world_probes = int(peg1_iterative_tt_cross_world_probes)
+        stats.peg1_iterative_tt_cross_world_hits = int(peg1_iterative_tt_cross_world_hits)
+        stats.peg1_iterative_tt_max_completed_depth = int(peg1_iterative_tt_max_completed_depth)
+        stats.peg1_bstar_expansions = int(peg1_bstar_expansions)
+        stats.peg1_bstar_bound_updates = int(peg1_bstar_bound_updates)
+        stats.peg1_bstar_proof_terminations = int(peg1_bstar_proof_terminations)
+        stats.peg1_bstar_invalid_intervals = int(peg1_bstar_invalid_intervals)
+        stats.peg1_lmr_reductions = int(peg1_lmr_reductions)
+        stats.peg1_lmr_researches = int(peg1_lmr_researches)
+        stats.peg1_aspiration_fail_low = int(peg1_aspiration_fail_low)
+        stats.peg1_aspiration_fail_high = int(peg1_aspiration_fail_high)
+        stats.peg1_aspiration_researches = int(peg1_aspiration_researches)
+        stats.peg1_pvs_scouts = int(peg1_pvs_scouts)
+        stats.peg1_pvs_researches = int(peg1_pvs_researches)
         stats.depth2_trials_full = int(trials_full)
         stats.depth2_trials_fallback_depth1 = int(trials_fallback)
         stats.depth2_equity_gated = bool(equity_gated)
@@ -378,9 +644,142 @@ def native_search_choose_depth2(view: PublicView, agent, stats=None) -> Move | N
         agent.last_stats.root_gen_seconds += elapsed
         agent.last_stats.simulations = agent.candidates * agent.trials
         agent.last_stats.depth2_cap_hit = bool(cap_hit)
+        agent.last_stats.depth2_effective_cap_ms = float(effective_cap_ms)
+        agent.last_stats.depth2_candidate_visits = list(candidate_visits)
+        agent.last_stats.gumbel_pool_ranks = list(gumbel_pool_ranks)
+        agent.last_stats.gumbel_selected_roots = list(gumbel_selected_roots)
+        agent.last_stats.gumbel_q_ranks = list(gumbel_q_ranks)
+        agent.last_stats.cvar_active = bool(cvar_active)
+        agent.last_stats.cvar_eligible_candidates = int(cvar_eligible_candidates)
+        agent.last_stats.cvar_mean_fallback = bool(cvar_mean_fallback)
+        agent.last_stats.depth2_bingo_extension_trials = int(bingo_extension_trials)
+        agent.last_stats.bingo_threat_tests = int(bingo_threat_tests)
+        agent.last_stats.bingo_threats_found = int(bingo_threats_found)
+        agent.last_stats.bingo_threat_extension_trials = int(bingo_threat_extension_trials)
+        agent.last_stats.bingo_threats_closed = int(bingo_threats_closed)
+        agent.last_stats.bingo_threat_opponent_bingos = int(bingo_threat_opponent_bingos)
+        agent.last_stats.lead_flip_extension_trials = int(lead_flip_extension_trials)
+        agent.last_stats.depth2_cross_mask_entries_updated = int(cross_mask_entries_updated)
+        agent.last_stats.depth2_movegen_contexts_built = int(movegen_contexts_built)
+        agent.last_stats.depth2_movegen_contexts_reused = int(movegen_contexts_reused)
+        agent.last_stats.movegen_deadline_interrupted = bool(movegen_deadline_interrupted)
         agent.last_stats.depth2_trials_full = int(trials_full)
         agent.last_stats.depth2_trials_fallback_depth1 = int(trials_fallback)
         agent.last_stats.depth2_equity_gated = bool(equity_gated)
+        agent.last_stats.rave_shared_roots = int(rave_shared_roots)
+        agent.last_stats.rave_shared_samples = int(rave_shared_samples)
+        agent.last_stats.rave_mean_abs_adjustment = float(rave_mean_abs_adjustment)
+        agent.last_stats.parallel_worker_jobs = [int(value) for value in parallel_worker_jobs]
+        agent.last_stats.antithetic_pair_count = int(antithetic_pair_count)
+        agent.last_stats.antithetic_pair_covariance = float(antithetic_pair_covariance)
+        agent.last_stats.antithetic_pair_correlation = float(antithetic_pair_correlation)
+        agent.last_stats.full_game_rollouts_completed = int(full_game_rollouts_completed)
+        agent.last_stats.full_game_rollouts_incomplete = int(full_game_rollouts_incomplete)
+        agent.last_stats.full_game_rollout_decisions = int(full_game_rollout_decisions)
+        agent.last_stats.full_game_rollouts_won = int(full_game_rollouts_won)
+        agent.last_stats.full_game_rollout_spread_sum = float(full_game_rollout_spread_sum)
+        agent.last_stats.full_game_rollout_elapsed_ms = float(full_game_rollout_elapsed_ms)
+        agent.last_stats.mccfr_iterations = int(mccfr_iterations)
+        agent.last_stats.mccfr_root_strategy = [float(value) for value in mccfr_root_strategy]
+        agent.last_stats.mccfr_root_entropy = float(mccfr_root_entropy)
+        agent.last_stats.mccfr_response_visits = int(mccfr_response_visits)
+        agent.last_stats.mccfr_information_sets = int(mccfr_information_sets)
+        agent.last_stats.mccfr_fallback = bool(mccfr_fallback)
+        agent.last_stats.ismcts_iterations = int(ismcts_iterations)
+        agent.last_stats.ismcts_root_visits = [int(value) for value in ismcts_root_visits]
+        agent.last_stats.ismcts_root_values = [float(value) for value in ismcts_root_values]
+        agent.last_stats.ismcts_root_entropy = float(ismcts_root_entropy)
+        agent.last_stats.ismcts_response_visits = int(ismcts_response_visits)
+        agent.last_stats.ismcts_response_availability = int(ismcts_response_availability)
+        agent.last_stats.ismcts_information_sets = int(ismcts_information_sets)
+        agent.last_stats.ismcts_sampled_rack_worlds = int(ismcts_sampled_rack_worlds)
+        agent.last_stats.ismcts_fallback = bool(ismcts_fallback)
+        agent.last_stats.peg1_preendgame_finalists = int(peg1_preendgame_finalists)
+        agent.last_stats.peg1_preendgame_worlds_completed = int(peg1_preendgame_worlds_completed)
+        agent.last_stats.peg1_preendgame_nodes = int(peg1_preendgame_nodes)
+        agent.last_stats.peg1_preendgame_terminal_leaves = int(peg1_preendgame_terminal_leaves)
+        agent.last_stats.peg1_preendgame_greedy_leaves = int(peg1_preendgame_greedy_leaves)
+        agent.last_stats.peg1_preendgame_fallback = bool(peg1_preendgame_fallback)
+        agent.last_stats.peg1_preendgame_elapsed_ms = float(peg1_preendgame_elapsed_ms)
+        agent.last_stats.peg1_preendgame_stage0_ranks = [int(v) for v in peg1_preendgame_stage0_ranks]
+        agent.last_stats.peg1_iterative_tt_stage0_candidates = int(peg1_iterative_tt_stage0_candidates)
+        agent.last_stats.peg1_iterative_tt_stage0_worlds_per_candidate = int(peg1_iterative_tt_stage0_worlds_per_candidate)
+        agent.last_stats.peg1_iterative_tt_probes = int(peg1_iterative_tt_probes)
+        agent.last_stats.peg1_iterative_tt_hits = int(peg1_iterative_tt_hits)
+        agent.last_stats.peg1_iterative_tt_cutoffs = int(peg1_iterative_tt_cutoffs)
+        agent.last_stats.peg1_iterative_tt_cross_world_probes = int(peg1_iterative_tt_cross_world_probes)
+        agent.last_stats.peg1_iterative_tt_cross_world_hits = int(peg1_iterative_tt_cross_world_hits)
+        agent.last_stats.peg1_iterative_tt_max_completed_depth = int(peg1_iterative_tt_max_completed_depth)
+        agent.last_stats.peg1_bstar_expansions = int(peg1_bstar_expansions)
+        agent.last_stats.peg1_bstar_bound_updates = int(peg1_bstar_bound_updates)
+        agent.last_stats.peg1_bstar_proof_terminations = int(peg1_bstar_proof_terminations)
+        agent.last_stats.peg1_bstar_invalid_intervals = int(peg1_bstar_invalid_intervals)
+        agent.last_stats.peg1_lmr_reductions = int(peg1_lmr_reductions)
+        agent.last_stats.peg1_lmr_researches = int(peg1_lmr_researches)
+        agent.last_stats.peg1_aspiration_fail_low = int(peg1_aspiration_fail_low)
+        agent.last_stats.peg1_aspiration_fail_high = int(peg1_aspiration_fail_high)
+        agent.last_stats.peg1_aspiration_researches = int(peg1_aspiration_researches)
+        agent.last_stats.peg1_pvs_scouts = int(peg1_pvs_scouts)
+        agent.last_stats.peg1_pvs_researches = int(peg1_pvs_researches)
+    objective = str(getattr(agent, "depth2_objective", "spread"))
+    if objective == "imm_backup":
+        coverage = [int(value) for value in ismcts_root_visits]
+        candidate_count = len(coverage)
+        packed_values = [float(value) for value in ismcts_root_values]
+        legacy_means = packed_values[:candidate_count]
+        heuristic_means = packed_values[candidate_count : 2 * candidate_count]
+        mixed_means = packed_values[2 * candidate_count : 3 * candidate_count]
+        targets = [target for target in (agent.last_stats,) if target is not None]
+        if stats is not None and stats is not agent.last_stats:
+            targets.append(stats)
+        for target in targets:
+            target.imm_backup_active = bool(ismcts_iterations)
+            target.imm_backup_fallback = bool(ismcts_fallback)
+            target.imm_backup_candidate_coverage = coverage
+            target.imm_backup_legacy_means = legacy_means
+            target.imm_backup_heuristic_means = heuristic_means
+            target.imm_backup_mixed_means = mixed_means
+            target.ismcts_iterations = 0
+            target.ismcts_root_visits = []
+            target.ismcts_root_values = []
+            target.ismcts_fallback = False
+    if objective in ("despot", "despot_bound"):
+        targets = [target for target in (agent.last_stats,) if target is not None]
+        if stats is not None and stats is not agent.last_stats:
+            targets.append(stats)
+        for target in targets:
+            target.despot_scenarios = int(ismcts_sampled_rack_worlds)
+            target.despot_observation_branches = int(ismcts_information_sets)
+            target.despot_merged_scenarios = int(ismcts_response_visits)
+            target.despot_policy_nodes = int(ismcts_information_sets)
+            target.despot_selected_policy_size = int(ismcts_response_availability)
+            target.despot_branch_penalty = 2.0 * target.despot_selected_policy_size
+            target.despot_candidate_coverage = [int(v) for v in candidate_visits]
+            if objective == "despot_bound":
+                bounds = [float(value) for value in ismcts_root_values]
+                if len(bounds) >= 3:
+                    target.despot_bound_lower = bounds[0]
+                    target.despot_bound_upper = bounds[1]
+                    target.despot_bound_gap = bounds[2]
+                target.despot_bound_expansions = int(peg1_bstar_expansions)
+                target.despot_bound_updates = int(peg1_bstar_bound_updates)
+                target.despot_bound_prunes = int(peg1_bstar_proof_terminations)
+                target.despot_bound_invalid = int(peg1_bstar_invalid_intervals)
+                # These stable tuple slots transport the DESPOT-bound counters;
+                # this objective cannot run the PEG1 pre-endgame search.
+                target.peg1_bstar_expansions = 0
+                target.peg1_bstar_bound_updates = 0
+                target.peg1_bstar_proof_terminations = 0
+                target.peg1_bstar_invalid_intervals = 0
+            target.ismcts_iterations = 0
+            target.ismcts_root_visits = []
+            target.ismcts_root_values = []
+            target.ismcts_root_entropy = 0.0
+            target.ismcts_response_visits = 0
+            target.ismcts_response_availability = 0
+            target.ismcts_information_sets = 0
+            target.ismcts_sampled_rack_worlds = 0
+            target.ismcts_fallback = False
     if packed is None:
         return None
     return scored_tuple_to_move(packed)

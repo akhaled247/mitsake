@@ -18,6 +18,122 @@ class SearchStats:
     our_counter_generations: int = 0
     rollout_elapsed_ms: float = 0.0
     depth2_cap_hit: bool = False
+    depth2_effective_cap_ms: float = 0.0
+    move_stability_rounds: int = 0
+    move_stability_leader_changes: int = 0
+    move_stability_early_stop: bool = False
+    depth2_candidate_visits: list[int] = field(default_factory=list)
+    gumbel_pool_ranks: list[int] = field(default_factory=list)
+    gumbel_selected_roots: list[int] = field(default_factory=list)
+    gumbel_q_ranks: list[float] = field(default_factory=list)
+    cvar_active: bool = False
+    cvar_eligible_candidates: int = 0
+    cvar_mean_fallback: bool = False
+    imm_backup_active: bool = False
+    imm_backup_fallback: bool = False
+    imm_backup_candidate_coverage: list[int] = field(default_factory=list)
+    imm_backup_legacy_means: list[float] = field(default_factory=list)
+    imm_backup_heuristic_means: list[float] = field(default_factory=list)
+    imm_backup_mixed_means: list[float] = field(default_factory=list)
+    resample_move_attempted: int = 0
+    resample_move_accepted: int = 0
+    resample_move_unique_before: int = 0
+    resample_move_unique_after: int = 0
+    resample_move_ess_before: float = 0.0
+    resample_move_ess_after: float = 0.0
+    resample_move_complete: bool = False
+    resample_move_eligible: bool = False
+    draw_conditioned_eligible: bool = False
+    draw_conditioned_full_update: bool = False
+    depth2_bingo_extension_trials: int = 0
+    bingo_threat_tests: int = 0
+    bingo_threats_found: int = 0
+    bingo_threat_extension_trials: int = 0
+    bingo_threats_closed: int = 0
+    bingo_threat_opponent_bingos: int = 0
+    lead_flip_extension_trials: int = 0
+    depth2_cross_mask_entries_updated: int = 0
+    depth2_movegen_contexts_built: int = 0
+    depth2_movegen_contexts_reused: int = 0
+    movegen_deadline_interrupted: bool = False
+    board_bingo_probabilities: list[float] = field(default_factory=list)
+    board_bingo_support_fallbacks: int = 0
+    board_bingo_stratum_trials: int = 0
+    rave_shared_roots: int = 0
+    rave_shared_samples: int = 0
+    rave_mean_abs_adjustment: float = 0.0
+    parallel_worker_jobs: list[int] = field(default_factory=list)
+    parallel_root_visits: list[int] = field(default_factory=list)
+    parallel_root_peak_in_flight: int = 0
+    rack_point_cv_samples: int = 0
+    rack_point_cv_raw_variance: float = 0.0
+    rack_point_cv_adjusted_variance: float = 0.0
+    rack_point_cv_covariance: float = 0.0
+    antithetic_pair_count: int = 0
+    antithetic_pair_covariance: float = 0.0
+    antithetic_pair_correlation: float = 0.0
+    full_game_rollouts_completed: int = 0
+    full_game_rollouts_incomplete: int = 0
+    full_game_rollout_decisions: int = 0
+    full_game_rollouts_won: int = 0
+    full_game_rollout_spread_sum: float = 0.0
+    full_game_rollout_elapsed_ms: float = 0.0
+    mccfr_iterations: int = 0
+    mccfr_root_strategy: list[float] = field(default_factory=list)
+    mccfr_root_entropy: float = 0.0
+    mccfr_response_visits: int = 0
+    mccfr_information_sets: int = 0
+    mccfr_fallback: bool = False
+    ismcts_iterations: int = 0
+    ismcts_root_visits: list[int] = field(default_factory=list)
+    ismcts_root_values: list[float] = field(default_factory=list)
+    ismcts_root_entropy: float = 0.0
+    ismcts_response_visits: int = 0
+    ismcts_response_availability: int = 0
+    ismcts_information_sets: int = 0
+    ismcts_sampled_rack_worlds: int = 0
+    ismcts_fallback: bool = False
+    despot_scenarios: int = 0
+    despot_observation_branches: int = 0
+    despot_merged_scenarios: int = 0
+    despot_policy_nodes: int = 0
+    despot_selected_policy_size: int = 0
+    despot_branch_penalty: float = 0.0
+    despot_candidate_coverage: list[int] = field(default_factory=list)
+    despot_bound_lower: float = 0.0
+    despot_bound_upper: float = 0.0
+    despot_bound_gap: float = 0.0
+    despot_bound_expansions: int = 0
+    despot_bound_updates: int = 0
+    despot_bound_prunes: int = 0
+    despot_bound_invalid: int = 0
+    peg1_preendgame_finalists: int = 0
+    peg1_preendgame_worlds_completed: int = 0
+    peg1_preendgame_nodes: int = 0
+    peg1_preendgame_terminal_leaves: int = 0
+    peg1_preendgame_greedy_leaves: int = 0
+    peg1_preendgame_fallback: bool = False
+    peg1_preendgame_elapsed_ms: float = 0.0
+    peg1_preendgame_stage0_ranks: list[int] = field(default_factory=list)
+    peg1_iterative_tt_stage0_candidates: int = 0
+    peg1_iterative_tt_stage0_worlds_per_candidate: int = 0
+    peg1_iterative_tt_probes: int = 0
+    peg1_iterative_tt_hits: int = 0
+    peg1_iterative_tt_cutoffs: int = 0
+    peg1_iterative_tt_cross_world_probes: int = 0
+    peg1_iterative_tt_cross_world_hits: int = 0
+    peg1_iterative_tt_max_completed_depth: int = 0
+    peg1_lmr_reductions: int = 0
+    peg1_lmr_researches: int = 0
+    peg1_aspiration_fail_low: int = 0
+    peg1_aspiration_fail_high: int = 0
+    peg1_aspiration_researches: int = 0
+    peg1_pvs_scouts: int = 0
+    peg1_pvs_researches: int = 0
+    peg1_bstar_expansions: int = 0
+    peg1_bstar_bound_updates: int = 0
+    peg1_bstar_proof_terminations: int = 0
+    peg1_bstar_invalid_intervals: int = 0
     depth2_equity_gated: bool = False
     depth2_trials_full: int = 0
     depth2_trials_fallback_depth1: int = 0
@@ -32,8 +148,15 @@ class SearchStats:
     posterior_updates: int = 0
     posterior_particles: int = 0
     posterior_effective_sample_size: float = 0.0
+    posterior_choice_survivors: int = 0
     posterior_sampling_seconds: float = 0.0
+    decision_deadline_overrun_ms: float = 0.0
     posterior_fallbacks: int = 0
+    posterior_resampling_events: int = 0
+    posterior_history_length: int = 0
+    posterior_valid_particles: int = 0
+    posterior_proposal_normalizer: float = 0.0
+    posterior_fallback_reason: str | None = None
     root_gen_seconds: float = 0.0
     sampling_seconds: float = 0.0
     reply_seconds: float = 0.0
@@ -59,6 +182,112 @@ class SearchStats:
             "our_counter_generations": self.our_counter_generations,
             "rollout_elapsed_ms": round(self.rollout_elapsed_ms, 3),
             "depth2_cap_hit": self.depth2_cap_hit,
+            "depth2_effective_cap_ms": round(self.depth2_effective_cap_ms, 3),
+            "move_stability_rounds": self.move_stability_rounds,
+            "move_stability_leader_changes": self.move_stability_leader_changes,
+            "move_stability_early_stop": self.move_stability_early_stop,
+            "depth2_candidate_visits": list(self.depth2_candidate_visits),
+            "gumbel_pool_ranks": list(self.gumbel_pool_ranks),
+            "gumbel_selected_roots": list(self.gumbel_selected_roots),
+            "gumbel_q_ranks": list(self.gumbel_q_ranks),
+            "cvar_active": self.cvar_active,
+            "cvar_eligible_candidates": self.cvar_eligible_candidates,
+            "cvar_mean_fallback": self.cvar_mean_fallback,
+            "imm_backup_active": self.imm_backup_active,
+            "imm_backup_fallback": self.imm_backup_fallback,
+            "imm_backup_candidate_coverage": list(self.imm_backup_candidate_coverage),
+            "imm_backup_legacy_means": [round(value, 3) for value in self.imm_backup_legacy_means],
+            "imm_backup_heuristic_means": [round(value, 3) for value in self.imm_backup_heuristic_means],
+            "imm_backup_mixed_means": [round(value, 3) for value in self.imm_backup_mixed_means],
+            "depth2_bingo_extension_trials": self.depth2_bingo_extension_trials,
+            "bingo_threat_tests": self.bingo_threat_tests,
+            "bingo_threats_found": self.bingo_threats_found,
+            "bingo_threat_extension_trials": self.bingo_threat_extension_trials,
+            "bingo_threats_closed": self.bingo_threats_closed,
+            "bingo_threat_opponent_bingos": self.bingo_threat_opponent_bingos,
+            "lead_flip_extension_trials": self.lead_flip_extension_trials,
+            "depth2_movegen_contexts_built": self.depth2_movegen_contexts_built,
+            "depth2_movegen_contexts_reused": self.depth2_movegen_contexts_reused,
+            "movegen_deadline_interrupted": self.movegen_deadline_interrupted,
+            "board_bingo_probabilities": list(self.board_bingo_probabilities),
+            "board_bingo_support_fallbacks": self.board_bingo_support_fallbacks,
+            "board_bingo_stratum_trials": self.board_bingo_stratum_trials,
+            "rave_shared_roots": self.rave_shared_roots,
+            "rave_shared_samples": self.rave_shared_samples,
+            "rave_mean_abs_adjustment": round(self.rave_mean_abs_adjustment, 6),
+            "parallel_worker_jobs": list(self.parallel_worker_jobs),
+            "parallel_root_visits": list(self.parallel_root_visits),
+            "parallel_root_peak_in_flight": self.parallel_root_peak_in_flight,
+            "rack_point_cv_samples": self.rack_point_cv_samples,
+            "rack_point_cv_raw_variance": round(self.rack_point_cv_raw_variance, 6),
+            "rack_point_cv_adjusted_variance": round(self.rack_point_cv_adjusted_variance, 6),
+            "rack_point_cv_covariance": round(self.rack_point_cv_covariance, 6),
+            "antithetic_pair_count": self.antithetic_pair_count,
+            "antithetic_pair_covariance": round(self.antithetic_pair_covariance, 6),
+            "antithetic_pair_correlation": round(self.antithetic_pair_correlation, 6),
+            "full_game_rollouts_completed": self.full_game_rollouts_completed,
+            "full_game_rollouts_incomplete": self.full_game_rollouts_incomplete,
+            "full_game_rollout_decisions": self.full_game_rollout_decisions,
+            "full_game_rollouts_won": self.full_game_rollouts_won,
+            "full_game_rollout_mean_spread": (
+                round(self.full_game_rollout_spread_sum / self.full_game_rollouts_completed, 3)
+                if self.full_game_rollouts_completed else None
+            ),
+            "full_game_rollout_elapsed_ms": round(self.full_game_rollout_elapsed_ms, 3),
+            "mccfr_iterations": self.mccfr_iterations,
+            "mccfr_root_strategy": [round(value, 6) for value in self.mccfr_root_strategy],
+            "mccfr_root_entropy": round(self.mccfr_root_entropy, 6),
+            "mccfr_response_visits": self.mccfr_response_visits,
+            "mccfr_information_sets": self.mccfr_information_sets,
+            "mccfr_fallback": self.mccfr_fallback,
+            "ismcts_iterations": self.ismcts_iterations,
+            "ismcts_root_visits": list(self.ismcts_root_visits),
+            "ismcts_root_values": [round(value, 3) for value in self.ismcts_root_values],
+            "ismcts_root_entropy": round(self.ismcts_root_entropy, 6),
+            "ismcts_response_visits": self.ismcts_response_visits,
+            "ismcts_response_availability": self.ismcts_response_availability,
+            "ismcts_information_sets": self.ismcts_information_sets,
+            "ismcts_sampled_rack_worlds": self.ismcts_sampled_rack_worlds,
+            "ismcts_fallback": self.ismcts_fallback,
+            "despot_scenarios": self.despot_scenarios,
+            "despot_observation_branches": self.despot_observation_branches,
+            "despot_merged_scenarios": self.despot_merged_scenarios,
+            "despot_policy_nodes": self.despot_policy_nodes,
+            "despot_selected_policy_size": self.despot_selected_policy_size,
+            "despot_branch_penalty": round(self.despot_branch_penalty, 3),
+            "despot_candidate_coverage": list(self.despot_candidate_coverage),
+            "despot_bound_lower": round(self.despot_bound_lower, 3),
+            "despot_bound_upper": round(self.despot_bound_upper, 3),
+            "despot_bound_gap": round(self.despot_bound_gap, 3),
+            "despot_bound_expansions": self.despot_bound_expansions,
+            "despot_bound_updates": self.despot_bound_updates,
+            "despot_bound_prunes": self.despot_bound_prunes,
+            "despot_bound_invalid": self.despot_bound_invalid,
+            "peg1_preendgame_finalists": self.peg1_preendgame_finalists,
+            "peg1_preendgame_worlds_completed": self.peg1_preendgame_worlds_completed,
+            "peg1_preendgame_nodes": self.peg1_preendgame_nodes,
+            "peg1_preendgame_terminal_leaves": self.peg1_preendgame_terminal_leaves,
+            "peg1_preendgame_greedy_leaves": self.peg1_preendgame_greedy_leaves,
+            "peg1_preendgame_fallback": self.peg1_preendgame_fallback,
+            "peg1_preendgame_elapsed_ms": round(self.peg1_preendgame_elapsed_ms, 3),
+            "peg1_preendgame_stage0_ranks": list(self.peg1_preendgame_stage0_ranks),
+            "peg1_iterative_tt_stage0_candidates": self.peg1_iterative_tt_stage0_candidates,
+            "peg1_iterative_tt_stage0_worlds_per_candidate": self.peg1_iterative_tt_stage0_worlds_per_candidate,
+            "peg1_iterative_tt_probes": self.peg1_iterative_tt_probes,
+            "peg1_iterative_tt_hits": self.peg1_iterative_tt_hits,
+            "peg1_iterative_tt_cutoffs": self.peg1_iterative_tt_cutoffs,
+            "peg1_iterative_tt_max_completed_depth": self.peg1_iterative_tt_max_completed_depth,
+            "peg1_lmr_reductions": self.peg1_lmr_reductions,
+            "peg1_lmr_researches": self.peg1_lmr_researches,
+            "peg1_aspiration_fail_low": self.peg1_aspiration_fail_low,
+            "peg1_aspiration_fail_high": self.peg1_aspiration_fail_high,
+            "peg1_aspiration_researches": self.peg1_aspiration_researches,
+            "peg1_pvs_scouts": self.peg1_pvs_scouts,
+            "peg1_pvs_researches": self.peg1_pvs_researches,
+            "peg1_bstar_expansions": self.peg1_bstar_expansions,
+            "peg1_bstar_bound_updates": self.peg1_bstar_bound_updates,
+            "peg1_bstar_proof_terminations": self.peg1_bstar_proof_terminations,
+            "peg1_bstar_invalid_intervals": self.peg1_bstar_invalid_intervals,
             "depth2_equity_gated": self.depth2_equity_gated,
             "depth2_trials_full": self.depth2_trials_full,
             "depth2_trials_fallback_depth1": self.depth2_trials_fallback_depth1,
@@ -73,8 +302,15 @@ class SearchStats:
             "posterior_updates": self.posterior_updates,
             "posterior_particles": self.posterior_particles,
             "posterior_effective_sample_size": round(self.posterior_effective_sample_size, 4),
+            "posterior_choice_survivors": self.posterior_choice_survivors,
             "posterior_sampling_seconds": round(self.posterior_sampling_seconds, 6),
+            "decision_deadline_overrun_ms": round(self.decision_deadline_overrun_ms, 3),
             "posterior_fallbacks": self.posterior_fallbacks,
+            "posterior_resampling_events": self.posterior_resampling_events,
+            "posterior_history_length": self.posterior_history_length,
+            "posterior_valid_particles": self.posterior_valid_particles,
+            "posterior_proposal_normalizer": self.posterior_proposal_normalizer,
+            "posterior_fallback_reason": self.posterior_fallback_reason,
             "root_gen_seconds": round(self.root_gen_seconds, 6),
             "sampling_seconds": round(self.sampling_seconds, 6),
             "reply_seconds": round(self.reply_seconds, 6),

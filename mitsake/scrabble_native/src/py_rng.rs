@@ -40,3 +40,22 @@ pub fn weighted_index(
     let idx = picked.get_item(0)?.extract::<usize>()?;
     Ok((idx, rnd.call_method0("getstate")?.unbind()))
 }
+
+/// Draw standard Gumbel variates from the caller's Python ``random.Random`` stream.
+pub fn standard_gumbels(
+    py: Python<'_>,
+    rng_state: &Bound<'_, PyAny>,
+    count: usize,
+) -> PyResult<(Vec<f64>, Py<PyAny>)> {
+    let random = py.import("random")?;
+    let rnd = random.getattr("Random")?.call0()?;
+    rnd.call_method1("setstate", (rng_state,))?;
+    let mut values = Vec::with_capacity(count);
+    for _ in 0..count {
+        let u = rnd.call_method0("random")?.extract::<f64>()?;
+        // CPython random() is in [0, 1); guard the exact endpoints for log safety.
+        let u = u.clamp(f64::MIN_POSITIVE, 1.0 - f64::EPSILON);
+        values.push(-(-u.ln()).ln());
+    }
+    Ok((values, rnd.call_method0("getstate")?.unbind()))
+}

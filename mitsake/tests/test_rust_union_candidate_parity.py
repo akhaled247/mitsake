@@ -12,6 +12,8 @@ from scrabble_engine.agents import SearchAgent, _rank_search_candidates
 from scrabble_engine.game import Game
 from scrabble_engine.lexicon import default_lexicon_path, get_cached_lexicon
 from scrabble_engine.native_bridge import native_list_plays, native_rank_search_candidates
+from scrabble_engine.moves import tie_key
+from scrabble_engine.evaluate import equity
 from scrabble_engine.search_benchmark import build_after_one_greedy_opening
 
 pytest.importorskip("scrabble_native")
@@ -80,6 +82,39 @@ def test_union_rank_parity_opening_and_midgame():
         candidate_pool=EX166["candidate_pool"],
     )
     assert len(keys) >= 2
+
+
+def test_union_rank_parity_for_top_two_24_root_pool():
+    lexicon = get_cached_lexicon(str(default_lexicon_path()))
+    opening = Game.load(str(OPENING), lexicon)
+    keys = _rank_keys(
+        opening.public_view(0), candidates=24, candidate_pool="equity_score_union"
+    )
+    # The union may return more than the requested count; the native search
+    # freezes the shared policy prefix at 24 before rollout allocation.
+    assert len(keys) >= 24
+    assert len(set(keys[:24])) == 24
+
+
+def test_strategic_abstraction_rank_parity_and_anchor_coverage():
+    lexicon = get_cached_lexicon(str(default_lexicon_path()))
+    opening = Game.load(str(OPENING), lexicon)
+    view = opening.public_view(0)
+    keys = _rank_keys(view, candidates=12, candidate_pool="strategic_action_abstraction")
+    plays = native_list_plays(view.board, view.rack, view.lexicon)
+    ranked = _rank_search_candidates(
+        plays, view, candidates=12, candidate_pool="strategic_action_abstraction"
+    )
+    assert len(keys) == 24
+    assert len(set(keys)) == len(keys)
+    assert {move.placement_key() for move in ranked} == set(keys)
+    score_anchor = max(plays, key=lambda move: (move.score, tie_key(move)))
+    assert score_anchor.placement_key() in set(keys)
+    equity_anchor = max(
+        plays,
+        key=lambda move: (equity(view.board, view.rack, move, lexicon_name=view.lexicon.name), move.score, tie_key(move)),
+    )
+    assert ranked[0].placement_key() == equity_anchor.placement_key()
 
 
 def test_equity_rank_parity_midgame():

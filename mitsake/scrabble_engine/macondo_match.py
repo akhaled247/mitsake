@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import time
+from collections.abc import Callable
 from pathlib import Path
 
 from .agents import SearchAgent
@@ -32,6 +33,9 @@ def _search_agent(
     trials: int = 4,
     rollout_depth: int = 1,
     rollout_depth_ms_cap: float = 2500.0,
+    total_decision_deadline_ms: float | None = None,
+    cooperative_movegen_deadline: bool = False,
+    decision_deadline_reserve_ms: float = 0.0,
     exact_endgame_tile_threshold: int = 6,
     opponent_rack_model: str = "uniform",
     reply_eval: str = "max_score",
@@ -46,6 +50,12 @@ def _search_agent(
     depth2_inner_eval: str = "score",
     depth2_sequential_halving: bool = False,
     depth2_peg1_worlds: bool = False,
+    depth2_peg1_preendgame: bool = False,
+    depth2_peg1_iterative_tt: bool = False,
+    depth2_peg1_shared_tt: bool = False,
+    depth2_peg1_lmr: bool = False,
+    depth2_peg1_aspiration: bool = False,
+    depth2_peg1_pvs: bool = False,
     depth2_stop99: bool = False,
     depth2_reply_topk: int = 0,
     depth2_reply_tau: float = 10.0,
@@ -54,6 +64,25 @@ def _search_agent(
     consider_exchanges: bool = False,
     depth2_pure_trials: bool = False,
     depth2_objective: str = "spread",
+    depth2_transition: str = "legacy",
+    depth2_rack_sampling: str = "uniform",
+    search_clock_policy: str = "flat",
+    search_depth2_allocator: str = "uniform",
+    bingo_quiescence_extension: bool = False,
+    bingo_threat_extension: bool = False,
+    lead_flip_extension: bool = False,
+    incremental_cross_masks: bool = False,
+    search_depth2_rave_rack_leave: bool = False,
+    search_parallel_rollouts: bool = False,
+    search_parallel_root_policy: str = "legacy_fixed",
+    search_parallel_root_movegen: bool = False,
+    search_rack_point_control_variate: bool = False,
+    search_antithetic_rack_pairs: bool = False,
+    search_complete_game_rollouts: bool = False,
+    search_depth2_mccfr_rack_response: bool = False,
+    search_depth2_ismcts_rack_response: bool = False,
+    search_depth2_movegen_context_cache: bool = False,
+    search_gumbel_root_policy_improvement: bool = False,
 ) -> SearchAgent:
     return SearchAgent(
         seed=game_seed,
@@ -76,6 +105,12 @@ def _search_agent(
         depth2_inner_eval=depth2_inner_eval,
         depth2_sequential_halving=depth2_sequential_halving,
         depth2_peg1_worlds=depth2_peg1_worlds,
+        depth2_peg1_preendgame=depth2_peg1_preendgame,
+        depth2_peg1_iterative_tt=depth2_peg1_iterative_tt,
+        depth2_peg1_shared_tt=depth2_peg1_shared_tt,
+        depth2_peg1_lmr=depth2_peg1_lmr,
+        depth2_peg1_aspiration=depth2_peg1_aspiration,
+        depth2_peg1_pvs=depth2_peg1_pvs,
         depth2_stop99=depth2_stop99,
         depth2_reply_topk=depth2_reply_topk,
         depth2_reply_tau=depth2_reply_tau,
@@ -84,6 +119,28 @@ def _search_agent(
         consider_exchanges=consider_exchanges,
         depth2_pure_trials=depth2_pure_trials,
         depth2_objective=depth2_objective,
+        depth2_transition=depth2_transition,
+        depth2_rack_sampling=depth2_rack_sampling,
+        search_clock_policy=search_clock_policy,
+        search_depth2_allocator=search_depth2_allocator,
+        bingo_quiescence_extension=bingo_quiescence_extension,
+        bingo_threat_extension=bingo_threat_extension,
+        lead_flip_extension=lead_flip_extension,
+        incremental_cross_masks=incremental_cross_masks,
+        search_depth2_rave_rack_leave=search_depth2_rave_rack_leave,
+        search_parallel_rollouts=search_parallel_rollouts,
+        search_parallel_root_policy=search_parallel_root_policy,
+        search_parallel_root_movegen=search_parallel_root_movegen,
+        search_rack_point_control_variate=search_rack_point_control_variate,
+        search_antithetic_rack_pairs=search_antithetic_rack_pairs,
+        search_complete_game_rollouts=search_complete_game_rollouts,
+        search_depth2_mccfr_rack_response=search_depth2_mccfr_rack_response,
+        search_depth2_ismcts_rack_response=search_depth2_ismcts_rack_response,
+        search_depth2_movegen_context_cache=search_depth2_movegen_context_cache,
+        search_gumbel_root_policy_improvement=search_gumbel_root_policy_improvement,
+        total_decision_deadline_ms=total_decision_deadline_ms,
+        search_cooperative_movegen_deadline=cooperative_movegen_deadline,
+        search_decision_deadline_reserve_ms=decision_deadline_reserve_ms,
     )
 
 
@@ -103,6 +160,9 @@ def play_search_vs_macondo(
     search_trials: int = 4,
     search_rollout_depth: int = 1,
     search_rollout_depth_ms_cap: float = 2500.0,
+    total_decision_deadline_ms: float | None = None,
+    search_cooperative_movegen_deadline: bool = False,
+    search_decision_deadline_reserve_ms: float = 0.0,
     search_exact_endgame_tile_threshold: int = 6,
     search_opponent_rack_model: str = "uniform",
     search_reply_eval: str = "max_score",
@@ -117,6 +177,12 @@ def play_search_vs_macondo(
     search_depth2_inner_eval: str = "score",
     search_depth2_sequential_halving: bool = False,
     search_depth2_peg1_worlds: bool = False,
+    search_depth2_peg1_preendgame: bool = False,
+    search_depth2_peg1_iterative_tt: bool = False,
+    search_depth2_peg1_shared_tt: bool = False,
+    search_depth2_peg1_lmr: bool = False,
+    search_depth2_peg1_aspiration: bool = False,
+    search_depth2_peg1_pvs: bool = False,
     search_depth2_stop99: bool = False,
     search_depth2_reply_topk: int = 0,
     search_depth2_reply_tau: float = 10.0,
@@ -125,6 +191,27 @@ def play_search_vs_macondo(
     search_consider_exchanges: bool = False,
     search_depth2_pure_trials: bool = False,
     search_depth2_objective: str = "spread",
+    search_depth2_transition: str = "legacy",
+    search_depth2_rack_sampling: str = "uniform",
+    search_clock_policy: str = "flat",
+    search_depth2_allocator: str = "uniform",
+    search_bingo_quiescence_extension: bool = False,
+    search_bingo_threat_extension: bool = False,
+    search_lead_flip_extension: bool = False,
+    search_incremental_cross_masks: bool = False,
+    search_depth2_rave_rack_leave: bool = False,
+    search_parallel_rollouts: bool = False,
+    search_parallel_root_policy: str = "legacy_fixed",
+    search_parallel_root_movegen: bool = False,
+    search_rack_point_control_variate: bool = False,
+    search_antithetic_rack_pairs: bool = False,
+    search_complete_game_rollouts: bool = False,
+    search_depth2_mccfr_rack_response: bool = False,
+    search_depth2_ismcts_rack_response: bool = False,
+    search_depth2_movegen_context_cache: bool = False,
+    search_gumbel_root_policy_improvement: bool = False,
+    turn_observer: Callable[[dict], None] | None = None,
+    turn_observer_capture_search_rack: bool = False,
 ) -> dict:
     """Search sits on even ``game_index`` (match_eval seat rule)."""
     spec = opponent_spec or get_macondo_opponent(opponent_id)
@@ -151,6 +238,12 @@ def play_search_vs_macondo(
         depth2_inner_eval=search_depth2_inner_eval,
         depth2_sequential_halving=search_depth2_sequential_halving,
         depth2_peg1_worlds=search_depth2_peg1_worlds,
+        depth2_peg1_preendgame=search_depth2_peg1_preendgame,
+        depth2_peg1_iterative_tt=search_depth2_peg1_iterative_tt,
+        depth2_peg1_shared_tt=search_depth2_peg1_shared_tt,
+        depth2_peg1_lmr=search_depth2_peg1_lmr,
+        depth2_peg1_aspiration=search_depth2_peg1_aspiration,
+        depth2_peg1_pvs=search_depth2_peg1_pvs,
         depth2_stop99=search_depth2_stop99,
         depth2_reply_topk=search_depth2_reply_topk,
         depth2_reply_tau=search_depth2_reply_tau,
@@ -159,6 +252,28 @@ def play_search_vs_macondo(
         consider_exchanges=search_consider_exchanges,
         depth2_pure_trials=search_depth2_pure_trials,
         depth2_objective=search_depth2_objective,
+        depth2_transition=search_depth2_transition,
+        depth2_rack_sampling=search_depth2_rack_sampling,
+        search_clock_policy=search_clock_policy,
+        search_depth2_allocator=search_depth2_allocator,
+        bingo_quiescence_extension=search_bingo_quiescence_extension,
+        bingo_threat_extension=search_bingo_threat_extension,
+        lead_flip_extension=search_lead_flip_extension,
+        incremental_cross_masks=search_incremental_cross_masks,
+        search_depth2_rave_rack_leave=search_depth2_rave_rack_leave,
+        search_parallel_rollouts=search_parallel_rollouts,
+        search_parallel_root_policy=search_parallel_root_policy,
+        search_parallel_root_movegen=search_parallel_root_movegen,
+        search_rack_point_control_variate=search_rack_point_control_variate,
+        search_antithetic_rack_pairs=search_antithetic_rack_pairs,
+        search_complete_game_rollouts=search_complete_game_rollouts,
+        search_depth2_mccfr_rack_response=search_depth2_mccfr_rack_response,
+        search_depth2_ismcts_rack_response=search_depth2_ismcts_rack_response,
+        search_depth2_movegen_context_cache=search_depth2_movegen_context_cache,
+        search_gumbel_root_policy_improvement=search_gumbel_root_policy_improvement,
+        cooperative_movegen_deadline=search_cooperative_movegen_deadline,
+        decision_deadline_reserve_ms=search_decision_deadline_reserve_ms,
+        total_decision_deadline_ms=total_decision_deadline_ms,
     )
     started = time.perf_counter()
 
@@ -174,7 +289,34 @@ def play_search_vs_macondo(
             cgp_bot_exe=cgp_bot_exe,
         )
 
-    play_match(game, agent_for_turn, max_turns=max_turns)
+    def observe_turn(event: dict) -> None:
+        if turn_observer is None:
+            return
+        before = event["scores_before"]
+        after = event["scores_after"]
+        turn_observer(
+            {
+                **event,
+                "seed": game_seed,
+                "game_index": game_index,
+                "search_seat": search_seat,
+                "agent_id": "search" if event["player"] == search_seat else spec.opponent_id,
+                "spread_search_before": before[search_seat] - before[macondo_seat],
+                "spread_search_after": after[search_seat] - after[macondo_seat],
+            }
+        )
+
+    play_match(
+        game,
+        agent_for_turn,
+        max_turns=max_turns,
+        turn_observer=observe_turn if turn_observer is not None else None,
+        rack_capture_player=(
+            search_seat
+            if turn_observer is not None and turn_observer_capture_search_rack
+            else None
+        ),
+    )
     elapsed = time.perf_counter() - started
     score_search = game.scores[search_seat]
     score_macondo = game.scores[macondo_seat]

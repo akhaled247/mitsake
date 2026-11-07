@@ -93,11 +93,7 @@ impl Kwg {
                 break;
             }
             let node = nodes[node_idx];
-            f(
-                Self::tile(node),
-                Self::arc(node),
-                Self::accepts(node),
-            );
+            f(Self::tile(node), Self::arc(node), Self::accepts(node));
             if Self::is_end(node) {
                 break;
             }

@@ -1,0 +1,26 @@
+{
+  "experiment": "EX-226",
+  "screen": {
+    "timeline": "traces/EX-226-screen.jsonl",
+    "seeds": [20264031, 20264032, 20264033, 20264034, 20264035],
+    "games": 5,
+    "turns": 131,
+    "all_terminal": true,
+    "court_overrides_match": true,
+    "panel_spreads": [-42, -8, -16, -88, -111],
+    "replay_spreads": [111, -49, 131, -285, -194],
+    "panel_replay_match": false,
+    "note": "Macondo simming replay diverged from panel outcomes; panel is authoritative."
+  },
+  "guardrail": {
+    "timeline": "traces/EX-226-guardrail.jsonl",
+    "seeds": [20264051, 20264052, 20264053, 20264054, 20264055],
+    "games": 5,
+    "turns": 121,
+    "all_terminal": true,
+    "court_overrides_match": true,
+    "panel_spreads": [-12, -16, 104, 21, -42],
+    "replay_spreads": [-12, -16, 104, 21, -42],
+    "panel_replay_match": true
+  }
+}
