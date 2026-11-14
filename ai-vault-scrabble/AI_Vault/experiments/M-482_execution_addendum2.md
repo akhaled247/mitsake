@@ -1,0 +1,5 @@
+# M482 execution addendum 2: exclude opening states from grouped validation
+
+The first completed analysis runner produced leverage records for all 20 M310 positions. Its cross-validation helper filtered only for non-null leverage, so it mistakenly included the five opening states even though M482 excludes openings with no prior opponent play. The pilot runtime summary already used only the 15 posterior-updated states, but the RMSE and rank correlation incorrectly used all 20. Thus the M482 hypothesis outcome is not valid from that JSON.
+
+Correction: reuse the frozen pilot/reference values and recompute the same leave-one-game-out folds on rows with `posterior_updated=true` only. No posterior/action values are regenerated, no threshold or metric changes, and the original JSON remains archived and marked invalid for the primary analysis. A read-only recomputation on the 15 eligible states gives RMSE skill -0.122 and Spearman 0.351, still below the preregistered prediction gates; the frozen pilot runtime gate also fails. The corrected analysis artifact supersedes only the invalid CV summary.

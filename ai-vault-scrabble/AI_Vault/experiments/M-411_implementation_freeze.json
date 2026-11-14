@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "experiment_id": "M-411",
+  "revision": "pre-measurement source/input freeze",
+  "selected_seeds": [
+    20266819,
+    20266820,
+    20266821,
+    20266822,
+    20266823,
+    20266824,
+    20266825,
+    20266826,
+    20266827,
+    20266828
+  ],
+  "phases": [
+    {
+      "name": "early",
+      "min_bag": 46,
+      "max_bag": 200,
+      "roots": 10,
+      "bag_range": [
+        79,
+        86
+      ]
+    },
+    {
+      "name": "middle",
+      "min_bag": 21,
+      "max_bag": 45,
+      "roots": 10,
+      "bag_range": [
+        37,
+        44
+      ]
+    },
+    {
+      "name": "late",
+      "min_bag": 1,
+      "max_bag": 10,
+      "roots": 10,
+      "bag_range": [
+        3,
+        10
+      ]
+    }
+  ],
+  "methods": [
+    "independent_uniform",
+    "paired_uniform",
+    "paired_sequential"
+  ],
+  "discovery_evaluations_each": 96,
+  "holdout_worlds": 128,
+  "root_cap_seconds": 180,
+  "whole_run_cap_seconds": 1800,
+  "files": [
+    {
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-411_multiphase_paired_racing_interaction_preregistration.md",
+      "sha256": "62be5957c1b8787debd5ea6916d4abe15921dc6dfd2992db0302ee8fa5eda66b"
+    },
+    {
+      "path": "mitsake/scripts/m411_multiphase_paired_racing_interaction.py",
+      "sha256": "b9436fb183883dd3296b516d0b0204e2e902ceb60d41388cb33a86d582f633cf"
+    },
+    {
+      "path": "mitsake/scripts/m410_early_phase_paired_racing_transfer.py",
+      "sha256": "cbd9b3bef290cab6af56b159c16f26d7c66551606d2cac67ce3920b0cf07ac69"
+    },
+    {
+      "path": "mitsake/scripts/m386_fresh_position_paired_racing.py",
+      "sha256": "bbfa64a8e0207c7a6a65c7019e5760bc35d2057385157f9c4cbac1df1488bbc7"
+    },
+    {
+      "path": "mitsake/scripts/m377_paired_sequential_move_identification.py",
+      "sha256": "dade1e601c7a97f926c8f9894b7d6849b81e3500e8e8d522dcf92bc5a25ecd17"
+    },
+    {
+      "path": "mitsake/scripts/m310_candidate_audit.py",
+      "sha256": "bf6af16954ffb99bebd02ad61e1ded91dacc4fa785228ed4aeea69dd08163f7a"
+    },
+    {
+      "path": "ai-vault-scrabble/AI_Vault/experiments/traces/M-386_observation_20266819.jsonl",
+      "sha256": "9e19b76bc058db0492570418110d33b795d4e131732f626ffaeb346e50ba2ea6"
+    },
+    {
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-310_live_data_audit_20266819_M386.json",
+      "sha256": "b443fbc18e7cc006d8b00dc75c75da3c6c31195943d432bade5a3d7183ed3345"
+    },
+    {
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-386_fresh_position_paired_racing_results.md",
+      "sha256": "f1427ccf976dbae7a278c2209cd2b18b79b7a4aabc1afbf841953ece5d5262d1"
+    },
+    {
+      "path": "mitsake/lexicons/nwl23.txt",
+      "sha256": "fe303b9bee29cfe56415913e8c16bdc7c457631297bb1b74d242b16461dd540b"
+    },
+    {
+      "path": "mitsake/.venv/Lib/site-packages/scrabble_native/scrabble_native.cp313-win_amd64.pyd",
+      "sha256": "4a8c8d90d618f52f7b3fd1d076f0d2079f8f51ae81b2186901d2c65ac8fb8422"
+    }
+  ],
+  "outputs_confirmed_absent": [
+    "ai-vault-scrabble/AI_Vault/experiments/M-411_multiphase_paired_racing_results.json",
+    "ai-vault-scrabble/AI_Vault/experiments/M-411_multiphase_paired_racing_results.json.progress.jsonl"
+  ]
+}\n

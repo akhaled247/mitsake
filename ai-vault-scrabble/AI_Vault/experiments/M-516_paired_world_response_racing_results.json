@@ -1,0 +1,2338 @@
+{
+  "experiment_id": "M-516",
+  "status": "DIAGNOSTIC_GATES_PASSED",
+  "interpretation": "Mechanism-isolation result only; no competitive strength inference.",
+  "seeds": [
+    5071320,
+    5071321,
+    5071322,
+    5071323,
+    5071324,
+    5071325,
+    5071326,
+    5071327
+  ],
+  "plies": [
+    6,
+    18
+  ],
+  "reference_worlds": 512,
+  "wall_cap_seconds": 300.0,
+  "completed_states": 16,
+  "mean_racer_regret": 0.0,
+  "game_cluster_bootstrap_mean_regret_ci95": [
+    0.0,
+    0.0
+  ],
+  "racer_agreement": 1,
+  "mean_candidate_world_evaluations_racer": 13.6875,
+  "mean_candidate_world_evaluations_fixed8": 24,
+  "candidate_world_evaluation_reduction_vs_fixed8": 0.4296875,
+  "mean_racer_worlds": 4.9375,
+  "mean_projected_racer_kernel_ms": 32.6650375,
+  "mean_fixed8_projected_kernel_ms": 57.46326875,
+  "mean_full_reference_native_call_seconds": 3.2602675562666263,
+  "fixed_metrics": {
+    "2": {
+      "mean_regret": 0.30615234375,
+      "agreement": 0.875,
+      "mean_candidate_world_evaluations": 6,
+      "mean_projected_kernel_ms": 12.56434375
+    },
+    "4": {
+      "mean_regret": 0.194091796875,
+      "agreement": 0.9375,
+      "mean_candidate_world_evaluations": 12,
+      "mean_projected_kernel_ms": 23.6231
+    },
+    "8": {
+      "mean_regret": 0.332763671875,
+      "agreement": 0.9375,
+      "mean_candidate_world_evaluations": 24,
+      "mean_projected_kernel_ms": 57.46326875
+    }
+  },
+  "bootstrap_seed": 5162027,
+  "bootstrap_replicates": 10000,
+  "elapsed_seconds": 68.45899579999968,
+  "states": [
+    {
+      "game_index": 0,
+      "seed": 5071320,
+      "ply": 6,
+      "root_action_score": 24,
+      "candidate_count": 3,
+      "candidate_keys": [
+        [
+          [
+            1,
+            10,
+            "J",
+            false
+          ],
+          [
+            2,
+            10,
+            "E",
+            false
+          ],
+          [
+            4,
+            10,
+            "K",
+            false
+          ]
+        ],
+        [
+          [
+            2,
+            1,
+            "J",
+            false
+          ],
+          [
+            2,
+            2,
+            "I",
+            false
+          ],
+          [
+            2,
+            4,
+            "E",
+            false
+          ],
+          [
+            2,
+            5,
+            "R",
+            false
+          ]
+        ],
+        [
+          [
+            6,
+            1,
+            "U",
+            false
+          ],
+          [
+            7,
+            1,
+            "I",
+            false
+          ],
+          [
+            8,
+            1,
+            "R",
+            false
+          ],
+          [
+            9,
+            1,
+            "K",
+            false
+          ]
+        ]
+      ],
+      "reference_means": [
+        -0.09375,
+        -1.77734375,
+        2.03515625
+      ],
+      "reference_selected_index": 1,
+      "fixed_world_counts": {
+        "2": {
+          "selected_index": 1,
+          "regret": 0.0,
+          "agreement": true,
+          "candidate_world_evaluations": 6,
+          "projected_kernel_ms": 4.8186
+        },
+        "4": {
+          "selected_index": 1,
+          "regret": 0.0,
+          "agreement": true,
+          "candidate_world_evaluations": 12,
+          "projected_kernel_ms": 8.2388
+        },
+        "8": {
+          "selected_index": 1,
+          "regret": 0.0,
+          "agreement": true,
+          "candidate_world_evaluations": 24,
+          "projected_kernel_ms": 41.5208
+        }
+      },
+      "racer": {
+        "selected_index": 1,
+        "worlds_used": 8,
+        "active_at_stop": [
+          0,
+          1,
+          2
+        ],
+        "candidate_world_evaluations": 24,
+        "regret": 0.0,
+        "agreement": true,
+        "projected_kernel_ms": 41.5208
+      },
+      "reference_kernel_ms": 1577.4651,
+      "reference_native_call_seconds": 1.5874622000847012,
+      "board_rows": [
+        "    A B C D E F G H I J K L M N O",
+        " 1  # . . 2 . . . R . . . 2 . . #",
+        " 2  . + . . . 3 . E . 3 . . . + .",
+        " 3  . . + B . . 2 P 2 . . . + . .",
+        " 4  2 . . O . . A P I A R Y . . 2",
+        " 5  . . . W H I M . . . + . . . .",
+        " 6  . Q I S . F U R L S . . . 3 .",
+        " 7  . . 2 A . . 2 . 2 . . . 2 . .",
+        " 8  # . . W H E N S . . . 2 . . #",
+        " 9  . . 2 . . . 2 . 2 . . . 2 . .",
+        "10  . 3 . . . 3 . . . 3 . . . 3 .",
+        "11  . . . . + . . . . . + . . . .",
+        "12  2 . . + . . . 2 . . . + . . 2",
+        "13  . . + . . . 2 . 2 . . . + . .",
+        "14  . + . . . 3 . . . 3 . . . + .",
+        "15  # . . 2 . . . # . . . 2 . . #"
+      ]
+    },
+    {
+      "game_index": 0,
+      "seed": 5071320,
+      "ply": 18,
+      "root_action_score": 45,
+      "candidate_count": 3,
+      "candidate_keys": [
+        [
+          [
+            12,
+            11,
+            "G",
+            false
+          ],
+          [
+            12,
+            12,
+            "O",
+            false
+          ],
+          [
+            12,
+            13,
+            "N",
+            false
+          ]
+        ],
+        [
+          [
+            12,
+            11,
+            "T",
+            false
+          ],
+          [
+            12,
+            12,
+            "O",
+            false
+          ],
+          [
+            12,
+            13,
+            "N",
+            false
+          ]
+        ],
+        [
+          [
+            4,
+            8,
+            "L",
+            false
+          ],
+          [
+            4,
+            9,
+            "O",
+            false
+          ],
+          [
+            4,
+            10,
+            "G",
+            false
+          ]
+        ]
+      ],
+      "reference_means": [
+        -12.0,
+        -9.0,
+        -7.0
+      ],
+      "reference_selected_index": 0,
+      "fixed_world_counts": {
+        "2": {
+          "selected_index": 0,
+          "regret": 0.0,
+          "agreement": true,
+          "candidate_world_evaluations": 6,
+          "projected_kernel_ms": 4.6774
+        },
+        "4": {
+          "selected_index": 0,
+          "regret": 0.0,
+          "agreement": true,
+          "candidate_world_evaluations": 12,
+          "projected_kernel_ms": 9.3532
+        },
+        "8": {
+          "selected_index": 0,
+          "regret": 0.0,
+          "agreement": true,
+          "candidate_world_evaluations": 24,
+          "projected_kernel_ms": 16.7849
+        }
+      },
+      "racer": {
+        "selected_index": 0,
+        "worlds_used": 2,
+        "active_at_stop": [
+          0
+        ],
+        "candidate_world_evaluations": 6,
+        "regret": 0.0,
+        "agreement": true,
+        "projected_kernel_ms": 4.6774
+      },
+      "reference_kernel_ms": 1069.7122,
+      "reference_native_call_seconds": 1.076702200109139,
+      "board_rows": [
+        "    A B C D E F G H I J K L M N O",
+        " 1  # . . 2 . . . R . . . 2 . U M",
+        " 2  . + R . . 3 . E . 3 . . . m E",
+        " 3  . . A B . . 2 P 2 T O O N I E",
+        " 4  2 . J O . . A P I A R Y . A D",
+        " 5  . . . W H I M . . . + . . C .",
+        " 6  . Q I S . F U R L S . . . K .",
+        " 7  . . 2 A . . 2 U 2 . . . 2 . .",
+        " 8  # . . W H E N S . . T 2 . . U",
+        " 9  . . 2 . . . 2 S 2 . O . 2 . B",
+        "10  . 3 . . . 3 . I . 3 L . . 3 I",
+        "11  . . . . + . . F . . E . . . E",
+        "12  2 . . V O G . I N T R A N E T",
+        "13  . . + . D O N E E . A . + . Y",
+        "14  . + . V A X E D . 3 T . . + .",
+        "15  # . . 2 . . . # . D E Z I n C"
+      ]
+    },
+    {
+      "game_index": 1,
+      "seed": 5071321,
+      "ply": 6,
+      "root_action_score": 27,
+      "candidate_count": 3,
+      "candidate_keys": [
+        [
+          [
+            5,
+            5,
+            "P",
+            false
+          ],
+          [
+            5,
+            6,
+            "O",
+            false
+          ],
+          [
+            5,
+            8,
+            "R",
+            false
+          ],
+          [
+            5,
+            9,
+            "S",
+            false
+          ]
+        ],
+        [
+          [
+            13,
+            1,
+            "P",
+            false
+          ],
+          [
+            13,
+            2,
+            "L",
+            false
+          ],
+          [
+            13,
+            3,
+            "O",
+            false
+          ],
+          [
+            13,
+            4,
+            "P",
+            false
+          ]
+        ],
+        [
+          [
+            13,
+            1,
+            "P",
+            false
+          ],
+          [
+            13,
+            2,
+            "R",
+            false
+          ],
+          [
+            13,
+            3,
+            "O",
+            false
+          ],
+          [
+            13,
+            4,
+            "P",
+            false
+          ]
+        ]
+      ],
+      "reference_means": [
+        -2.7890625,
+        2.73828125,
+        2.626953125
+      ],
+      "reference_selected_index": 0,
+      "fixed_world_counts": {
+        "2": {
+          "selected_index": 0,
+          "regret": 0.0,
+          "agreement": true,
+          "candidate_world_evaluations": 6,
+          "projected_kernel_ms": 7.0629
+        },
+        "4": {
+          "selected_index": 0,
+          "regret": 0.0,
+          "agreement": true,
+          "candidate_world_evaluations": 12,
+          "projected_kernel_ms": 16.8552
+        },
+        "8": {
+          "selected_index": 0,
+          "regret": 0.0,
+          "agreement": true,
+          "candidate_world_evaluations": 24,
+          "projected_kernel_ms": 33.1361
+        }
+      },
+      "racer": {
+        "selected_index": 0,
+        "worlds_used": 6,
+        "active_at_stop": [
+          0
+        ],
+        "candidate_world_evaluations": 18,
+        "regret": 0.0,
+        "agreement": true,
+        "projected_kernel_ms": 13.3852
+      },
+      "reference_kernel_ms": 2993.6669,
+      "reference_native_call_seconds": 3.0012489000800997,
+      "board_rows": [
+        "    A B C D E F G H I J K L M N O",
+        " 1  # . . 2 . . . # . . . 2 . . #",
+        " 2  . + . . . 3 . . . 3 . . . + .",
+        " 3  . . + . . . 2 . 2 . . . + . .",
+        " 4  2 . . + . . . 2 . . . + . . 2",
+        " 5  . . . . + . . . . . + . . . .",
+        " 6  . 3 . . . 3 . U . 3 . . . 3 .",
+        " 7  . . B E T A 2 N 2 . . . 2 . .",
+        " 8  # . O M E N E D . . . 2 . . #",
+        " 9  . R O U G E 2 E 2 . . . 2 . .",
+        "10  . 3 . . . 3 . R . 3 . . . 3 .",
+        "11  . . . . Y E E T S . + . . . .",
+        "12  2 . . + . . . A H . . + . . 2",
+        "13  . . + . . . 2 X I . . . + . .",
+        "14  . + . . . 3 . . V 3 . . . + .",
+        "15  # . . F A C E T E . . 2 . . #"
+      ]
+    },
+    {
+      "game_index": 1,
+      "seed": 5071321,
+      "ply": 18,
+      "root_action_score": 22,
+      "candidate_count": 3,
+      "candidate_keys": [
+        [
+          [
+            3,
+            6,
+            "R",
+            false
+          ],
+          [
+            3,
+            7,
+            "H",
+            true
+          ],
+          [
+            3,
+            8,
+            "I",
+            false
+          ],
+          [
+            3,
+            9,
+            "Z",
+            false
+          ],
+          [
+            3,
+            10,
+            "O",
+            false
+          ],
+          [
+            3,
+            11,
+            "P",
+            false
+          ]
+        ],
+        [
+          [
+            1,
+            13,
+            "Z",
+            false
+          ],
+          [
+            2,
+            13,
+            "I",
+            false
+          ],
+          [
+            3,
+            13,
+            "N",
+            true
+          ]
+        ],
+        [
+          [
+            1,
+            13,
+            "Z",
+            false
+          ],
+          [
+            2,
+            13,
+            "I",
+            false
+          ],
+          [
+            3,
+            13,
+            "T",
+            true
+          ]
+        ]
+      ],
+      "reference_means": [
+        -7.708984375,
+        -8.5859375,
+        -8.2734375
+      ],
+      "reference_selected_index": 1,
+      "fixed_world_counts": {
+        "2": {
+          "selected_index": 0,
+          "regret": 0.876953125,
+          "agreement": false,
+          "candidate_world_evaluations": 6,
+          "projected_kernel_ms": 13.6224
+        },
+        "4": {
+          "selected_index": 1,
+          "regret": 0.0,
+          "agreement": true,
+          "candidate_world_evaluations": 12,
+          "projected_kernel_ms": 22.3378
+        },
+        "8": {
+          "selected_index": 1,
+          "regret": 0.0,
+          "agreement": true,
+          "candidate_world_evaluations": 24,
+          "projected_kernel_ms": 32.2861
+        }
+      },
+      "racer": {
+        "selected_index": 1,
+        "worlds_used": 8,
+        "active_at_stop": [
+          0,
+          1,
+          2
+        ],
+        "candidate_world_evaluations": 24,
+        "regret": 0.0,
+        "agreement": true,
+        "projected_kernel_ms": 32.286100000000005
+      },
+      "reference_kernel_ms": 1545.1118999999999,
+      "reference_native_call_seconds": 1.5655318999197334,
+      "board_rows": [
+        "    A B C D E F G H I J K L M N O",
+        " 1  # . . 2 . . . # . . . 2 . . #",
+        " 2  . + . . . 3 . . . 3 . . . + .",
+        " 3  . . + . . . 2 . 2 . . . Q . .",
+        " 4  2 . . + . . . 2 . . . + I . 2",
+        " 5  . . . . + . . . . . + . N . N",
+        " 6  . 3 . . . V a U . 3 . . T 3 A",
+        " 7  . . B E T A 2 N 2 . . . A . N",
+        " 8  # . O M E N E D . . R 2 R A N",
+        " 9  . R O U G E 2 E 2 . U . 2 T I",
+        "10  . 3 . . . 3 . R . 3 B . K A E",
+        "11  . . . . Y E E T S . R . O P .",
+        "12  2 . . + . . D A H L I A S . 2",
+        "13  T E G G . . 2 X I . C . S H .",
+        "14  . L O I D 3 . . V 3 S . . A Y",
+        "15  O F . F A C E T E . . 2 . J O"
+      ]
+    },
+    {
+      "game_index": 2,
+      "seed": 5071322,
+      "ply": 6,
+      "root_action_score": 36,
+      "candidate_count": 3,
+      "candidate_keys": [
+        [
+          [
+            7,
+            0,
+            "E",
+            false
+          ],
+          [
+            7,
+            1,
+            "A",
+            false
+          ],
+          [
+            7,
+            2,
+            "R",
+            false
+          ],
+          [
+            7,
+            4,
+            "I",
+            false
+          ],
+          [
+            7,
+            5,
+            "G",
+            false
+          ]
+        ],
+        [
+          [
+            7,
+            0,
+            "G",
+            false
+          ],
+          [
+            7,
+            1,
+            "R",
+            false
+          ],
+          [
+            7,
+            2,
+            "E",
+            false
+          ]
+        ],
+        [
+          [
+            7,
+            2,
+            "A",
+            false
+          ],
+          [
+            8,
+            2,
+            "G",
+            false
+          ]
+        ]
+      ],
+      "reference_means": [
+        11.857421875,
+        17.181640625,
+        24.201171875
+      ],
+      "reference_selected_index": 0,
+      "fixed_world_counts": {
+        "2": {
+          "selected_index": 0,
+          "regret": 0.0,
+          "agreement": true,
+          "candidate_world_evaluations": 6,
+          "projected_kernel_ms": 10.0352
+        },
+        "4": {
+          "selected_index": 0,
+          "regret": 0.0,
+          "agreement": true,
+          "candidate_world_evaluations": 12,
+          "projected_kernel_ms": 31.2695
+        },
+        "8": {
+          "selected_index": 1,
+          "regret": 5.32421875,
+          "agreement": false,
+          "candidate_world_evaluations": 24,
+          "projected_kernel_ms": 56.7577
+        }
+      },
+      "racer": {
+        "selected_index": 0,
+        "worlds_used": 2,
+        "active_at_stop": [
+          0
+        ],
+        "candidate_world_evaluations": 6,
+        "regret": 0.0,
+        "agreement": true,
+        "projected_kernel_ms": 10.0352
+      },
+      "reference_kernel_ms": 5336.2292,
+      "reference_native_call_seconds": 5.34412520006299,
+      "board_rows": [
+        "    A B C D E F G H I J K L M N O",
+        " 1  # . . 2 . . . # . . . 2 . . #",
+        " 2  . + . . . 3 . . . 3 . . . + .",
+        " 3  . . + . . . 2 . 2 . . . + . .",
+        " 4  2 . . + . . . 2 . . . + . . 2",
+        " 5  . . . . + . . . . . + . . . .",
+        " 6  . 3 . U . 3 . . . 3 . . . 3 .",
+        " 7  . . 2 N . . 2 . 2 . . . 2 . .",
+        " 8  # . . W . . . C . D . 2 . . #",
+        " 9  . . 2 I . . 2 O 2 I . . 2 . .",
+        "10  . 3 . S E X . t . G . . . 3 .",
+        "11  . . . E + U N I F I C . . . .",
+        "12  2 . . R . . . J O T . + . . 2",
+        "13  . . + . . . Z A G S . . + . .",
+        "14  . + . . . 3 O . S 3 . . . + .",
+        "15  # . . 2 . . O # . . . 2 . . #"
+      ]
+    },
+    {
+      "game_index": 2,
+      "seed": 5071322,
+      "ply": 18,
+      "root_action_score": 21,
+      "candidate_count": 3,
+      "candidate_keys": [
+        [
+          [
+            10,
+            1,
+            "O",
+            false
+          ],
+          [
+            11,
+            1,
+            "H",
+            false
+          ],
+          [
+            12,
+            1,
+            "M",
+            false
+          ]
+        ],
+        [
+          [
+            8,
+            11,
+            "I",
+            false
+          ],
+          [
+            8,
+            12,
+            "O",
+            false
+          ],
+          [
+            8,
+            13,
+            "M",
+            false
+          ]
+        ],
+        [
+          [
+            9,
+            1,
+            "H",
+            false
+          ],
+          [
+            10,
+            1,
+            "A",
+            false
+          ]
+        ]
+      ],
+      "reference_means": [
+        30.427734375,
+        12.513671875,
+        41.62109375
+      ],
+      "reference_selected_index": 1,
+      "fixed_world_counts": {
+        "2": {
+          "selected_index": 1,
+          "regret": 0.0,
+          "agreement": true,
+          "candidate_world_evaluations": 6,
+          "projected_kernel_ms": 9.7735
+        },
+        "4": {
+          "selected_index": 1,
+          "regret": 0.0,
+          "agreement": true,
+          "candidate_world_evaluations": 12,
+          "projected_kernel_ms": 58.9657
+        },
+        "8": {
+          "selected_index": 1,
+          "regret": 0.0,
+          "agreement": true,
+          "candidate_world_evaluations": 24,
+          "projected_kernel_ms": 98.7486
+        }
+      },
+      "racer": {
+        "selected_index": 1,
+        "worlds_used": 6,
+        "active_at_stop": [
+          1
+        ],
+        "candidate_world_evaluations": 14,
+        "regret": 0.0,
+        "agreement": true,
+        "projected_kernel_ms": 24.799000000000003
+      },
+      "reference_kernel_ms": 6758.4367999999995,
+      "reference_native_call_seconds": 6.766079500084743,
+      "board_rows": [
+        "    A B C D E F G H I J K L M N O",
+        " 1  # . . D . . . F . . . 2 . . #",
+        " 2  . + L I . 3 . I . B . . . + .",
+        " 3  . . A R . . 2 T H E N . + . .",
+        " 4  2 . W E N . . 2 E G O + . . 2",
+        " 5  . . I . A . . . L E T . . . .",
+        " 6  . 3 N U B 3 . . O M A . . 3 .",
+        " 7  . . E N . . 2 . 2 . T . 2 . .",
+        " 8  # . . W . . . C . D E A L E R",
+        " 9  . . Q I . . 2 O 2 I D . 2 . .",
+        "10  . 3 . S E X . t . G . . . 3 .",
+        "11  . . P E + U N I F I C . . . .",
+        "12  2 . E R . . . J O T . + . . 2",
+        "13  . . O . . . Z A G S . . + . .",
+        "14  . + N . . K O S S 3 . . . + .",
+        "15  T R Y 2 . . O # . . . 2 . . #"
+      ]
+    },
+    {
+      "game_index": 3,
+      "seed": 5071323,
+      "ply": 6,
+      "root_action_score": 26,
+      "candidate_count": 3,
+      "candidate_keys": [
+        [
+          [
+            10,
+            7,
+            "J",
+            false
+          ],
+          [
+            10,
+            9,
+            "S",
+            false
+          ],
+          [
+            10,
+            10,
+            "T",
+            false
+          ]
+        ],
+        [
+          [
+            6,
+            6,
+            "F",
+            false
+          ],
+          [
+            8,
+            6,
+            "J",
+            false
+          ],
+          [
+            9,
+            6,
+            "I",
+            false
+          ],
+          [
+            10,
+            6,
+            "S",
+            false
+          ]
+        ],
+        [
+          [
+            10,
+            7,
+            "F",
+            false
+          ],
+          [
+            10,
+            9,
+            "S",
+            false
+          ],
+          [
+            10,
+            10,
+            "I",
+            false
+          ],
+          [
+            10,
+            11,
+            "L",
+            false
+          ]
+        ]
+      ],
+      "reference_means": [
+        -3.01953125,
+        5.568359375,
+        4.01953125
+      ],
+      "reference_selected_index": 0,
+      "fixed_world_counts": {
+        "2": {
+          "selected_index": 0,
+          "regret": 0.0,
+          "agreement": true,
+          "candidate_world_evaluations": 6,
+          "projected_kernel_ms": 5.2176
+        },
+        "4": {
+          "selected_index": 0,
+          "regret": 0.0,
+          "agreement": true,
+          "candidate_world_evaluations": 12,
+          "projected_kernel_ms": 17.5771
+        },
+        "8": {
+          "selected_index": 0,
+          "regret": 0.0,
+          "agreement": true,
+          "candidate_world_evaluations": 24,
+          "projected_kernel_ms": 48.420700000000004
+        }
+      },
+      "racer": {
+        "selected_index": 0,
+        "worlds_used": 2,
+        "active_at_stop": [
+          0
+        ],
+        "candidate_world_evaluations": 6,
+        "regret": 0.0,
+        "agreement": true,
+        "projected_kernel_ms": 5.2176
+      },
+      "reference_kernel_ms": 4861.4227,
+      "reference_native_call_seconds": 4.870519200107083,
+      "board_rows": [
+        "    A B C D E F G H I J K L M N O",
+        " 1  # . . 2 . . . # . . . 2 . . #",
+        " 2  . + . . . 3 . . . 3 . . . + .",
+        " 3  . . + . . . 2 . 2 . . . + . .",
+        " 4  2 . . + . . . 2 . . . + . . 2",
+        " 5  . . . . + . . . . . T . . . .",
+        " 6  . 3 . . . 3 . . . Y A . . 3 .",
+        " 7  . . 2 . . . 2 . 2 O M . 2 . .",
+        " 8  # . . 2 . . U N A G E D . . #",
+        " 9  . . 2 . . . 2 . B E D . 2 . .",
+        "10  . 3 . . . 3 . . R E . . . 3 .",
+        "11  . . . . + . . . U . + . . . .",
+        "12  2 . . + . . . 2 P . . + . . 2",
+        "13  . . V I N O 2 . T . . . + . .",
+        "14  . + . . A W . . l 3 . . . + .",
+        "15  # . . C H E R T Y . . 2 . . #"
+      ]
+    },
+    {
+      "game_index": 3,
+      "seed": 5071323,
+      "ply": 18,
+      "root_action_score": 22,
+      "candidate_count": 3,
+      "candidate_keys": [
+        [
+          [
+            9,
+            13,
+            "M",
+            false
+          ],
+          [
+            10,
+            13,
+            "O",
+            false
+          ],
+          [
+            12,
+            13,
+            "E",
+            false
+          ],
+          [
+            13,
+            13,
+            "R",
+            false
+          ]
+        ],
+        [
+          [
+            9,
+            13,
+            "M",
+            false
+          ],
+          [
+            10,
+            13,
+            "O",
+            false
+          ],
+          [
+            12,
+            13,
+            "I",
+            false
+          ],
+          [
+            13,
+            13,
+            "E",
+            false
+          ]
+        ],
+        [
+          [
+            6,
+            2,
+            "M",
+            false
+          ],
+          [
+            6,
+            3,
+            "I",
+            false
+          ],
+          [
+            6,
+            4,
+            "R",
+            false
+          ],
+          [
+            6,
+            5,
+            "E",
+            false
+          ],
+          [
+            6,
+            6,
+            "X",
+            false
+          ]
+        ]
+      ],
+      "reference_means": [
+        -4.0,
+        -4.0,
+        -6.0
+      ],
+      "reference_selected_index": 2,
+      "fixed_world_counts": {
+        "2": {
+          "selected_index": 2,
+          "regret": 0.0,
+          "agreement": true,
+          "candidate_world_evaluations": 6,
+          "projected_kernel_ms": 9.2228
+        },
+        "4": {
+          "selected_index": 2,
+          "regret": 0.0,
+          "agreement": true,
+          "candidate_world_evaluations": 12,
+          "projected_kernel_ms": 16.9732
+        },
+        "8": {
+          "selected_index": 2,
+          "regret": 0.0,
+          "agreement": true,
+          "candidate_world_evaluations": 24,
+          "projected_kernel_ms": 29.9694
+        }
+      },
+      "racer": {
+        "selected_index": 2,
+        "worlds_used": 2,
+        "active_at_stop": [
+          2
+        ],
+        "candidate_world_evaluations": 6,
+        "regret": 0.0,
+        "agreement": true,
+        "projected_kernel_ms": 9.2228
+      },
+      "reference_kernel_ms": 1994.6891,
+      "reference_native_call_seconds": 2.0021623999346048,
+      "board_rows": [
+        "    A B C D E F G H I J K L M N O",
+        " 1  # . . O A R L I k E . C A F E",
+        " 2  . + . . . 3 . . . F E U D A L",
+        " 3  . . + I N T O N E S . L O G .",
+        " 4  E T U D E . . 2 . . . L . . 2",
+        " 5  . . . . + . . . . . T I . . .",
+        " 6  . 3 . . . 3 . . . Y A S . 3 P",
+        " 7  . . 2 . . . 2 . 2 O M . 2 . A",
+        " 8  # . . 2 . . U N A G E D . . R",
+        " 9  . . 2 . . . 2 . B E D . 2 . B",
+        "10  . 3 . . . Q I . R E . . . 3 A",
+        "11  . . . . + I N R U S H . . . K",
+        "12  2 . . Z . . . 2 P . O G I V E",
+        "13  . . V I N O 2 . T . . . + . .",
+        "14  . + . N A W . . l 3 . . . + .",
+        "15  # . . C H E R T Y . . 2 . . #"
+      ]
+    },
+    {
+      "game_index": 4,
+      "seed": 5071324,
+      "ply": 6,
+      "root_action_score": 29,
+      "candidate_count": 3,
+      "candidate_keys": [
+        [
+          [
+            9,
+            13,
+            "V",
+            false
+          ],
+          [
+            10,
+            13,
+            "I",
+            false
+          ],
+          [
+            11,
+            13,
+            "R",
+            false
+          ],
+          [
+            13,
+            13,
+            "L",
+            false
+          ],
+          [
+            14,
+            13,
+            "E",
+            false
+          ]
+        ],
+        [
+          [
+            10,
+            10,
+            "V",
+            false
+          ],
+          [
+            10,
+            11,
+            "E",
+            false
+          ],
+          [
+            10,
+            12,
+            "R",
+            false
+          ],
+          [
+            10,
+            13,
+            "B",
+            false
+          ]
+        ],
+        [
+          [
+            10,
+            10,
+            "V",
+            false
+          ],
+          [
+            10,
+            11,
+            "I",
+            false
+          ],
+          [
+            10,
+            12,
+            "B",
+            false
+          ],
+          [
+            10,
+            13,
+            "E",
+            false
+          ]
+        ]
+      ],
+      "reference_means": [
+        -1.923828125,
+        -5.9453125,
+        -2.83984375
+      ],
+      "reference_selected_index": 1,
+      "fixed_world_counts": {
+        "2": {
+          "selected_index": 0,
+          "regret": 4.021484375,
+          "agreement": false,
+          "candidate_world_evaluations": 6,
+          "projected_kernel_ms": 8.0901
+        },
+        "4": {
+          "selected_index": 2,
+          "regret": 3.10546875,
+          "agreement": false,
+          "candidate_world_evaluations": 12,
+          "projected_kernel_ms": 15.1196
+        },
+        "8": {
+          "selected_index": 1,
+          "regret": 0.0,
+          "agreement": true,
+          "candidate_world_evaluations": 24,
+          "projected_kernel_ms": 22.9374
+        }
+      },
+      "racer": {
+        "selected_index": 1,
+        "worlds_used": 8,
+        "active_at_stop": [
+          0,
+          1,
+          2
+        ],
+        "candidate_world_evaluations": 24,
+        "regret": 0.0,
+        "agreement": true,
+        "projected_kernel_ms": 22.937399999999997
+      },
+      "reference_kernel_ms": 1720.9661,
+      "reference_native_call_seconds": 1.7305031998548657,
+      "board_rows": [
+        "    A B C D E F G H I J K L M N O",
+        " 1  # . . 2 . . . # . . . 2 . . #",
+        " 2  . + . . . 3 . . . 3 . . . + .",
+        " 3  . . + . . . 2 . 2 . . . + . .",
+        " 4  2 . . + . . . 2 . . . + . . 2",
+        " 5  . . . . + . . . . . + . . . .",
+        " 6  . 3 . . . 3 . . . 3 . . . 3 .",
+        " 7  . . 2 . . . 2 . 2 . . . 2 . .",
+        " 8  # . . 2 . . . I . A . 2 . . #",
+        " 9  . . 2 . . . P O W s . . 2 . .",
+        "10  . 3 . . . Q A D I S . . . 3 .",
+        "11  . . . . + . T I T . + . . . .",
+        "12  2 . . + . v I N E G A R . . 2",
+        "13  . . + . . . O E 2 . R E O I L",
+        "14  . + . . . 3 . . . 3 . . . + .",
+        "15  # . . 2 . . . # . . . 2 . . #"
+      ]
+    },
+    {
+      "game_index": 4,
+      "seed": 5071324,
+      "ply": 18,
+      "root_action_score": 20,
+      "candidate_count": 3,
+      "candidate_keys": [
+        [
+          [
+            5,
+            11,
+            "M",
+            false
+          ],
+          [
+            6,
+            11,
+            "O",
+            false
+          ],
+          [
+            7,
+            11,
+            "T",
+            false
+          ],
+          [
+            8,
+            11,
+            "H",
+            false
+          ]
+        ],
+        [
+          [
+            5,
+            5,
+            "O",
+            false
+          ],
+          [
+            5,
+            6,
+            "H",
+            false
+          ]
+        ],
+        [
+          [
+            5,
+            11,
+            "H",
+            false
+          ],
+          [
+            6,
+            11,
+            "O",
+            false
+          ],
+          [
+            7,
+            11,
+            "T",
+            false
+          ]
+        ]
+      ],
+      "reference_means": [
+        2.255859375,
+        8.5390625,
+        4.255859375
+      ],
+      "reference_selected_index": 0,
+      "fixed_world_counts": {
+        "2": {
+          "selected_index": 0,
+          "regret": 0.0,
+          "agreement": true,
+          "candidate_world_evaluations": 6,
+          "projected_kernel_ms": 5.4058
+        },
+        "4": {
+          "selected_index": 0,
+          "regret": 0.0,
+          "agreement": true,
+          "candidate_world_evaluations": 12,
+          "projected_kernel_ms": 7.8586
+        },
+        "8": {
+          "selected_index": 0,
+          "regret": 0.0,
+          "agreement": true,
+          "candidate_world_evaluations": 24,
+          "projected_kernel_ms": 13.8247
+        }
+      },
+      "racer": {
+        "selected_index": 0,
+        "worlds_used": 5,
+        "active_at_stop": [
+          0
+        ],
+        "candidate_world_evaluations": 12,
+        "regret": 0.0,
+        "agreement": true,
+        "projected_kernel_ms": 6.7612
+      },
+      "reference_kernel_ms": 853.5219000000001,
+      "reference_native_call_seconds": 0.8610147999133915,
+      "board_rows": [
+        "    A B C D E F G H I J K L M N O",
+        " 1  # . . 2 . . . F . R A C E M E",
+        " 2  . + . . . 3 L I N E Y . X E D",
+        " 3  . . + . . . 2 V 2 . . . + D .",
+        " 4  2 . . + . . . E . . . S L I D",
+        " 5  . . . . C H U R L . P . . A .",
+        " 6  . 3 . . . 3 . . . 3 U . . N .",
+        " 7  . . 2 . . . 2 . 2 . N . 2 T A",
+        " 8  # . . 2 . . . I . A T 2 . . V",
+        " 9  . . 2 . . . P O W s . . 2 . I",
+        "10  . 3 . . . Q A D I S . . . Z A",
+        "11  . . . . + . T I T . Y E . O N",
+        "12  2 . . + . v I N E G A R . O 2",
+        "13  . . + . . . O E 2 . R E O I L",
+        "14  . + . . . 3 . . . 3 . . . E .",
+        "15  # . . 2 . . . # . R E B A R S"
+      ]
+    },
+    {
+      "game_index": 5,
+      "seed": 5071325,
+      "ply": 6,
+      "root_action_score": 88,
+      "candidate_count": 3,
+      "candidate_keys": [
+        [
+          [
+            10,
+            10,
+            "M",
+            false
+          ],
+          [
+            11,
+            10,
+            "I",
+            false
+          ],
+          [
+            12,
+            10,
+            "A",
+            false
+          ],
+          [
+            13,
+            10,
+            "U",
+            false
+          ],
+          [
+            14,
+            10,
+            "L",
+            false
+          ]
+        ],
+        [
+          [
+            0,
+            9,
+            "L",
+            false
+          ],
+          [
+            0,
+            11,
+            "B",
+            false
+          ],
+          [
+            0,
+            12,
+            "I",
+            false
+          ],
+          [
+            0,
+            13,
+            "U",
+            false
+          ],
+          [
+            0,
+            14,
+            "M",
+            false
+          ]
+        ],
+        [
+          [
+            10,
+            10,
+            "M",
+            false
+          ],
+          [
+            11,
+            10,
+            "I",
+            false
+          ],
+          [
+            12,
+            10,
+            "B",
+            false
+          ]
+        ]
+      ],
+      "reference_means": [
+        4.443359375,
+        1.8828125,
+        12.0859375
+      ],
+      "reference_selected_index": 1,
+      "fixed_world_counts": {
+        "2": {
+          "selected_index": 1,
+          "regret": 0.0,
+          "agreement": true,
+          "candidate_world_evaluations": 6,
+          "projected_kernel_ms": 69.3926
+        },
+        "4": {
+          "selected_index": 1,
+          "regret": 0.0,
+          "agreement": true,
+          "candidate_world_evaluations": 12,
+          "projected_kernel_ms": 74.4489
+        },
+        "8": {
+          "selected_index": 1,
+          "regret": 0.0,
+          "agreement": true,
+          "candidate_world_evaluations": 24,
+          "projected_kernel_ms": 201.9535
+        }
+      },
+      "racer": {
+        "selected_index": 1,
+        "worlds_used": 8,
+        "active_at_stop": [
+          0,
+          1
+        ],
+        "candidate_world_evaluations": 18,
+        "regret": 0.0,
+        "agreement": true,
+        "projected_kernel_ms": 156.1676
+      },
+      "reference_kernel_ms": 7373.7939,
+      "reference_native_call_seconds": 7.387821700191125,
+      "board_rows": [
+        "    A B C D E F G H I J K L M N O",
+        " 1  # . . 2 . . . # . . A 2 . . #",
+        " 2  . + . . . 3 . . . 3 D . . + .",
+        " 3  . . + . . . 2 . 2 . W . + . .",
+        " 4  2 . . + . . . 2 . . A + . . 2",
+        " 5  . . . . + . . . . . r . . . .",
+        " 6  . 3 . . B L I N T Z E . . 3 .",
+        " 7  . . 2 . . O 2 . 2 . S . 2 . .",
+        " 8  # . . 2 . A . G . . . 2 . . #",
+        " 9  . . 2 . . C 2 O Y . . . 2 . .",
+        "10  . 3 . . . H O N E R . . . 3 .",
+        "11  . . . . + . T O T E + . . . .",
+        "12  2 . . + . . I F . T . + . . 2",
+        "13  . . + . . . C . 2 A . . + . .",
+        "14  . + . . . 3 . . . X . . . + .",
+        "15  # . . 2 . . . # . . . 2 . . #"
+      ]
+    },
+    {
+      "game_index": 5,
+      "seed": 5071325,
+      "ply": 18,
+      "root_action_score": 31,
+      "candidate_count": 3,
+      "candidate_keys": [
+        [
+          [
+            3,
+            2,
+            "A",
+            false
+          ],
+          [
+            3,
+            3,
+            "H",
+            false
+          ],
+          [
+            3,
+            4,
+            "S",
+            false
+          ]
+        ],
+        [
+          [
+            8,
+            1,
+            "E",
+            false
+          ],
+          [
+            9,
+            1,
+            "A",
+            false
+          ],
+          [
+            10,
+            1,
+            "S",
+            false
+          ],
+          [
+            11,
+            1,
+            "H",
+            false
+          ],
+          [
+            12,
+            1,
+            "E",
+            false
+          ],
+          [
+            13,
+            1,
+            "D",
+            false
+          ]
+        ],
+        [
+          [
+            12,
+            1,
+            "D",
+            false
+          ],
+          [
+            12,
+            2,
+            "H",
+            false
+          ],
+          [
+            12,
+            3,
+            "A",
+            false
+          ]
+        ]
+      ],
+      "reference_means": [
+        7.400390625,
+        5.703125,
+        7.43359375
+      ],
+      "reference_selected_index": 1,
+      "fixed_world_counts": {
+        "2": {
+          "selected_index": 1,
+          "regret": 0.0,
+          "agreement": true,
+          "candidate_world_evaluations": 6,
+          "projected_kernel_ms": 4.3945
+        },
+        "4": {
+          "selected_index": 1,
+          "regret": 0.0,
+          "agreement": true,
+          "candidate_world_evaluations": 12,
+          "projected_kernel_ms": 11.1882
+        },
+        "8": {
+          "selected_index": 1,
+          "regret": 0.0,
+          "agreement": true,
+          "candidate_world_evaluations": 24,
+          "projected_kernel_ms": 20.0553
+        }
+      },
+      "racer": {
+        "selected_index": 1,
+        "worlds_used": 8,
+        "active_at_stop": [
+          0,
+          1
+        ],
+        "candidate_world_evaluations": 19,
+        "regret": 0.0,
+        "agreement": true,
+        "projected_kernel_ms": 14.4444
+      },
+      "reference_kernel_ms": 1177.5101,
+      "reference_native_call_seconds": 1.1827215999364853,
+      "board_rows": [
+        "    A B C D E F G H I J K L M N O",
+        " 1  W . . 2 . . . L . R A R I T Y",
+        " 2  i + . . . 3 . E . 3 D . N A E",
+        " 3  R . + . . . 2 A V O W I N G .",
+        " 4  E . . + . . . F . . A R . . 2",
+        " 5  L O G I A . . . . . r E . . .",
+        " 6  I 3 . . B L I N T Z E S . 3 .",
+        " 7  N . 2 . . O 2 . 2 . S . 2 . .",
+        " 8  E L U V I A . G . . . 2 . . #",
+        " 9  . . 2 . . C 2 O Y . . . 2 . .",
+        "10  . 3 . . P H O N E R . . . 3 .",
+        "11  . . . . E . T O T E M . . . .",
+        "12  2 . . + A . I F . T I + . . 2",
+        "13  . . + . K . C . D A B . + . .",
+        "14  . + . . . 3 . . O X . . . + .",
+        "15  # . . P U R I S M . . 2 . . #"
+      ]
+    },
+    {
+      "game_index": 6,
+      "seed": 5071326,
+      "ply": 6,
+      "root_action_score": 36,
+      "candidate_count": 3,
+      "candidate_keys": [
+        [
+          [
+            9,
+            3,
+            "V",
+            false
+          ],
+          [
+            9,
+            4,
+            "A",
+            false
+          ],
+          [
+            9,
+            5,
+            "W",
+            false
+          ]
+        ],
+        [
+          [
+            9,
+            3,
+            "D",
+            false
+          ],
+          [
+            9,
+            4,
+            "A",
+            false
+          ],
+          [
+            9,
+            5,
+            "W",
+            false
+          ]
+        ],
+        [
+          [
+            9,
+            3,
+            "D",
+            false
+          ],
+          [
+            9,
+            4,
+            "E",
+            false
+          ],
+          [
+            9,
+            5,
+            "W",
+            false
+          ]
+        ]
+      ],
+      "reference_means": [
+        -7.01171875,
+        -3.298828125,
+        -3.794921875
+      ],
+      "reference_selected_index": 0,
+      "fixed_world_counts": {
+        "2": {
+          "selected_index": 0,
+          "regret": 0.0,
+          "agreement": true,
+          "candidate_world_evaluations": 6,
+          "projected_kernel_ms": 24.813399999999998
+        },
+        "4": {
+          "selected_index": 0,
+          "regret": 0.0,
+          "agreement": true,
+          "candidate_world_evaluations": 12,
+          "projected_kernel_ms": 41.8512
+        },
+        "8": {
+          "selected_index": 0,
+          "regret": 0.0,
+          "agreement": true,
+          "candidate_world_evaluations": 24,
+          "projected_kernel_ms": 69.2838
+        }
+      },
+      "racer": {
+        "selected_index": 0,
+        "worlds_used": 2,
+        "active_at_stop": [
+          0
+        ],
+        "candidate_world_evaluations": 6,
+        "regret": 0.0,
+        "agreement": true,
+        "projected_kernel_ms": 24.813399999999998
+      },
+      "reference_kernel_ms": 3540.1913000000004,
+      "reference_native_call_seconds": 3.5512926999945194,
+      "board_rows": [
+        "    A B C D E F G H I J K L M N O",
+        " 1  # . . 2 . . . # . . . 2 . . #",
+        " 2  . + . . . 3 . . . 3 . . . + .",
+        " 3  . . + . . . 2 . 2 . . . + . .",
+        " 4  2 . . + . . . 2 . . . + . . 2",
+        " 5  . . . . + . . . . . T . . . .",
+        " 6  . 3 . . . S E I G N O R Y 3 .",
+        " 7  . . 2 . . . 2 . U . U . 2 . .",
+        " 8  # . . F E D O R A . g 2 . . #",
+        " 9  . . C a R O M . R . H . 2 . .",
+        "10  . 3 . . . 3 . . D 3 I . . 3 .",
+        "11  . . . . + . . . I . E . . . .",
+        "12  2 . . + . . . K A . . + . . 2",
+        "13  . . S T E E V I N G . . + . .",
+        "14  . + . . . 3 . N . 3 . . . + .",
+        "15  # . . 2 . . . O . . . 2 . . #"
+      ]
+    },
+    {
+      "game_index": 6,
+      "seed": 5071326,
+      "ply": 18,
+      "root_action_score": 32,
+      "candidate_count": 3,
+      "candidate_keys": [
+        [
+          [
+            4,
+            0,
+            "A",
+            false
+          ],
+          [
+            5,
+            0,
+            "L",
+            false
+          ],
+          [
+            6,
+            0,
+            "W",
+            false
+          ],
+          [
+            7,
+            0,
+            "A",
+            false
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            "W",
+            false
+          ],
+          [
+            1,
+            0,
+            "A",
+            false
+          ],
+          [
+            2,
+            0,
+            "A",
+            false
+          ]
+        ],
+        [
+          [
+            4,
+            0,
+            "E",
+            false
+          ],
+          [
+            5,
+            0,
+            "N",
+            false
+          ],
+          [
+            6,
+            0,
+            "N",
+            false
+          ],
+          [
+            7,
+            0,
+            "A",
+            false
+          ]
+        ]
+      ],
+      "reference_means": [
+        -17.0,
+        -14.0,
+        -8.0
+      ],
+      "reference_selected_index": 0,
+      "fixed_world_counts": {
+        "2": {
+          "selected_index": 0,
+          "regret": 0.0,
+          "agreement": true,
+          "candidate_world_evaluations": 6,
+          "projected_kernel_ms": 2.2979000000000003
+        },
+        "4": {
+          "selected_index": 0,
+          "regret": 0.0,
+          "agreement": true,
+          "candidate_world_evaluations": 12,
+          "projected_kernel_ms": 4.2168
+        },
+        "8": {
+          "selected_index": 0,
+          "regret": 0.0,
+          "agreement": true,
+          "candidate_world_evaluations": 24,
+          "projected_kernel_ms": 9.0083
+        }
+      },
+      "racer": {
+        "selected_index": 0,
+        "worlds_used": 2,
+        "active_at_stop": [
+          0
+        ],
+        "candidate_world_evaluations": 6,
+        "regret": 0.0,
+        "agreement": true,
+        "projected_kernel_ms": 2.2979000000000003
+      },
+      "reference_kernel_ms": 591.8832,
+      "reference_native_call_seconds": 0.5984517000615597,
+      "board_rows": [
+        "    A B C D E F G H I J K L M N O",
+        " 1  # . . 2 . . . # . . . 2 . . Z",
+        " 2  . + . . . 3 . . . 3 . . . Q I",
+        " 3  . . + . . . 2 . 2 . . . P I G",
+        " 4  H A L V A . . 2 . . . + L . 2",
+        " 5  . . . . T U F A . . T . O . .",
+        " 6  . 3 . . . S E I G N O R Y 3 .",
+        " 7  . . 2 . . . 2 . U . U . E W .",
+        " 8  # . . F E D O R A . g 2 . O N",
+        " 9  . . C a R O M . R . H . 2 M E",
+        "10  . 3 . . A X . . D 3 I . . B O",
+        "11  . . . . + . . . I . E . J E T",
+        "12  2 . . + . . . K A . S T U D Y",
+        "13  . . S T E E V I N G . . I . P",
+        "14  . + . . . 3 . N . 3 L O C I E",
+        "15  # . . 2 . . . O . B I D E T S"
+      ]
+    },
+    {
+      "game_index": 7,
+      "seed": 5071327,
+      "ply": 6,
+      "root_action_score": 24,
+      "candidate_count": 3,
+      "candidate_keys": [
+        [
+          [
+            3,
+            10,
+            "Q",
+            false
+          ],
+          [
+            4,
+            10,
+            "I",
+            false
+          ]
+        ],
+        [
+          [
+            10,
+            9,
+            "I",
+            false
+          ],
+          [
+            10,
+            10,
+            "E",
+            false
+          ],
+          [
+            10,
+            11,
+            "R",
+            false
+          ]
+        ],
+        [
+          [
+            13,
+            5,
+            "O",
+            false
+          ],
+          [
+            13,
+            6,
+            "I",
+            false
+          ],
+          [
+            13,
+            7,
+            "L",
+            false
+          ],
+          [
+            13,
+            8,
+            "E",
+            false
+          ],
+          [
+            13,
+            9,
+            "R",
+            false
+          ]
+        ]
+      ],
+      "reference_means": [
+        14.26171875,
+        18.111328125,
+        24.30859375
+      ],
+      "reference_selected_index": 0,
+      "fixed_world_counts": {
+        "2": {
+          "selected_index": 0,
+          "regret": 0.0,
+          "agreement": true,
+          "candidate_world_evaluations": 6,
+          "projected_kernel_ms": 14.7824
+        },
+        "4": {
+          "selected_index": 0,
+          "regret": 0.0,
+          "agreement": true,
+          "candidate_world_evaluations": 12,
+          "projected_kernel_ms": 27.3475
+        },
+        "8": {
+          "selected_index": 0,
+          "regret": 0.0,
+          "agreement": true,
+          "candidate_world_evaluations": 24,
+          "projected_kernel_ms": 85.4328
+        }
+      },
+      "racer": {
+        "selected_index": 0,
+        "worlds_used": 2,
+        "active_at_stop": [
+          0
+        ],
+        "candidate_world_evaluations": 6,
+        "regret": 0.0,
+        "agreement": true,
+        "projected_kernel_ms": 14.7824
+      },
+      "reference_kernel_ms": 5709.6882,
+      "reference_native_call_seconds": 5.7184701999649405,
+      "board_rows": [
+        "    A B C D E F G H I J K L M N O",
+        " 1  # . . 2 . . . U . . . 2 . . #",
+        " 2  . + . . . 3 . R . 3 . . . + .",
+        " 3  . . + . F U Z E D . . . + . .",
+        " 4  2 . . + . . . A . . . + . . 2",
+        " 5  . . . . + . I S . G + . . . .",
+        " 6  . 3 . . . 3 M E N U . . . 3 .",
+        " 7  . . 2 . . . P . O Y . . 2 . .",
+        " 8  # . . 2 . . L O P . . 2 . . #",
+        " 9  . . 2 . . . E W E . . . 2 . .",
+        "10  . 3 . . . 3 A I . 3 . . . 3 .",
+        "11  . . . . + . D E W . + . . . .",
+        "12  2 . . + . . . S O . . + . . 2",
+        "13  . . + . . . 2 . K . . . + . .",
+        "14  . + . . . 3 . . . 3 . . . + .",
+        "15  # . . 2 . . . # . . . 2 . . #"
+      ]
+    },
+    {
+      "game_index": 7,
+      "seed": 5071327,
+      "ply": 18,
+      "root_action_score": 36,
+      "candidate_count": 3,
+      "candidate_keys": [
+        [
+          [
+            0,
+            14,
+            "R",
+            false
+          ],
+          [
+            1,
+            14,
+            "A",
+            false
+          ],
+          [
+            2,
+            14,
+            "D",
+            true
+          ],
+          [
+            3,
+            14,
+            "I",
+            false
+          ],
+          [
+            4,
+            14,
+            "X",
+            false
+          ]
+        ],
+        [
+          [
+            0,
+            14,
+            "R",
+            false
+          ],
+          [
+            1,
+            14,
+            "E",
+            false
+          ],
+          [
+            2,
+            14,
+            "F",
+            true
+          ],
+          [
+            3,
+            14,
+            "I",
+            false
+          ],
+          [
+            4,
+            14,
+            "X",
+            false
+          ]
+        ],
+        [
+          [
+            0,
+            14,
+            "R",
+            false
+          ],
+          [
+            1,
+            14,
+            "E",
+            false
+          ],
+          [
+            2,
+            14,
+            "L",
+            true
+          ],
+          [
+            3,
+            14,
+            "A",
+            false
+          ],
+          [
+            4,
+            14,
+            "X",
+            false
+          ]
+        ]
+      ],
+      "reference_means": [
+        -6.048828125,
+        -5.599609375,
+        -5.599609375
+      ],
+      "reference_selected_index": 0,
+      "fixed_world_counts": {
+        "2": {
+          "selected_index": 0,
+          "regret": 0.0,
+          "agreement": true,
+          "candidate_world_evaluations": 6,
+          "projected_kernel_ms": 7.4224
+        },
+        "4": {
+          "selected_index": 0,
+          "regret": 0.0,
+          "agreement": true,
+          "candidate_world_evaluations": 12,
+          "projected_kernel_ms": 14.3683
+        },
+        "8": {
+          "selected_index": 0,
+          "regret": 0.0,
+          "agreement": true,
+          "candidate_world_evaluations": 24,
+          "projected_kernel_ms": 139.2922
+        }
+      },
+      "racer": {
+        "selected_index": 0,
+        "worlds_used": 8,
+        "active_at_stop": [
+          0,
+          1,
+          2
+        ],
+        "candidate_world_evaluations": 24,
+        "regret": 0.0,
+        "agreement": true,
+        "projected_kernel_ms": 139.2922
+      },
+      "reference_kernel_ms": 4886.6734,
+      "reference_native_call_seconds": 4.92017349996604,
+      "board_rows": [
+        "    A B C D E F G H I J K L M N O",
+        " 1  # . . T . . . U . . . 2 . . #",
+        " 2  . + . R . H . R . 3 . . . + .",
+        " 3  . . D E F U Z E D . . . + . .",
+        " 4  2 . . T U N . A . . . + . . 2",
+        " 5  . . . . E G I S . G + . . A .",
+        " 6  . 3 . . L 3 M E N U . . . C .",
+        " 7  . . 2 . . . P . O Y . . 2 E .",
+        " 8  # . . 2 . C L O P S . 2 . T #",
+        " 9  . . 2 . . . E W E . . . 2 I .",
+        "10  . 3 . . . 3 A I . 3 . . . F .",
+        "11  . . . . + . D E W . + . . I .",
+        "12  2 . . + . . . S O . Y A J E 2",
+        "13  . . + . . . 2 . K E A . O R T",
+        "14  . + . . . 3 . . E H . . . S O",
+        "15  # . . 2 . T O R N . . 2 . . #"
+      ]
+    }
+  ]
+}

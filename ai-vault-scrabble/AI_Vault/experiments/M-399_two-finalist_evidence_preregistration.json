@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "experiment_id": "M-399",
+  "hypothesis": "On fresh M-357 public roots, concentrating the protected policy final stage on the incumbent and one screened challenger with 12 shared final worlds (rather than three challengers with six worlds) will reduce holdout regret versus the same 96-call unconditional protected selection by at least 2 points, with root-bootstrap upper endpoint below zero.",
+  "purpose": "fresh-position move-regret diagnostic; no game-strength or promotion claim",
+  "collection": {
+    "experiment_id": "M-399-observation",
+    "opponent": "unchanged M-357 macondo-simming",
+    "seeds": [
+      20266980,
+      20267019
+    ],
+    "games": 40,
+    "balanced_seats": true,
+    "serial": true,
+    "watchdog": {
+      "per_game_seconds": 1200,
+      "whole_run_seconds": 14400,
+      "kill_reap_seconds": 5
+    },
+    "no_retries_or_replacements": true,
+    "purpose": "public-position acquisition; game outcomes forbidden as method inputs"
+  },
+  "integrity": "Run M-310 after all games; require all 40 valid, zero exclusions and privacy violations before extracting roots. Use the earliest eligible bag-positive full-rack root/game under the frozen M-377 eligibility rule. Any collection timeout retires the whole block.",
+  "arms": [
+    "narrow12 paired sequential, 96 discovery calls",
+    "protected 12-core/8-scout schedule, unconditional final-mean choice",
+    "same protected schedule with one challenger and 12-world paired displacement gate; shares scout/final values with unconditional arm"
+  ],
+  "protected_budget": {
+    "core_candidates": 12,
+    "core_worlds_each": 4,
+    "core_calls": 48,
+    "scout_challengers": 8,
+    "scout_worlds_each": 3,
+    "scout_calls": 24,
+    "finalists": 2,
+    "final_worlds_each": 12,
+    "final_calls": 24,
+    "total_calls": 96
+  },
+  "gate": {
+    "paired_comparison": "single screened challenger minus protected incumbent on the same 12 newly drawn finalist worlds",
+    "criterion": "displace only if paired mean difference - 3.106 * sample SD / sqrt(12) > 0",
+    "threshold": "one-sided t11 0.995 quantile (approximately alpha .005), conservative development heuristic; independent approximately normal world-level paired differences assumed",
+    "static_arm": "select higher 12-world mean between the same incumbent/challenger pair; ties favor incumbent"
+  },
+  "holdout": {
+    "candidate_universe": 48,
+    "worlds": 64,
+    "same_worlds_for_all_candidates_and_selectors": true,
+    "stream": "M399:holdout:wide48; distinct from M-397/M-398 streams"
+  },
+  "primary": "gated protected minus unconditional protected holdout regret on identical 64-world holdout; root mean; 10,000 root-bootstrap resamples seed 3990001; signal requires mean <= -2 and 95% upper endpoint < 0",
+  "secondary": "gated versus narrow12 regret descriptive; no adoption/promotion decision",
+  "minimum_complete_roots": 30,
+  "analysis_caps": {
+    "per_root_seconds": 120,
+    "kill_reap_seconds": 5,
+    "whole_analysis_seconds": 7200,
+    "retries": 0
+  },
+  "privacy": "analysis reads only M-399 public turn trace and M-310 audit for integrity/root eligibility; never panel outcome, game score, winner, opponent rack, future draw, or M-398/M-397 root returns. Persist numeric regrets/timing only; no move identities.",
+  "falsification": "primary gate fails; fewer than 30 complete roots inconclusive; any M-310, candidate legality/parity, RNG separation, exact 3,264-call accounting, finite value, worker reap, or artifact integrity failure invalidates",
+  "interpretation": "Even a positive result is move-regret evidence, not competitive strength. Fresh strength comparison remains subject to unchanged Macondo ladder and promotion court. No defaults/champion changes.",
+  "external_transfer": "Paired common-random-number contrasts reduce noise in simulation selection when assumptions hold; see M-398 source-level method notes. M-399 changes finalist sample size and contender count, not the critical threshold based on reused outcomes.",
+  "freeze": "Register this protocol and next seed pointer before implementation/collection. Freeze watchdog, collector, analysis runner/worker/method/tests, native binary and panel configuration before starting collection. After M-310 passes, hash trace/audit and freeze final inputs before evaluator calls."
+}

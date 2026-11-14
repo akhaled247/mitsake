@@ -1,0 +1,51 @@
+{
+  "experiment_id": "M-420",
+  "frozen_before_final_replay": true,
+  "amendment": "Artifact review found prior fallback timer was post-exact Python root movegen, not native-call time. Final frozen runner records exact_seconds/exact_solves directly and separates post-exact root generation from native timers. Earlier valid timing rows are retained only as preliminary and replaced by this final replay.",
+  "protocol": {
+    "path": "ai-vault-scrabble/AI_Vault/experiments/M-420_root_generation_cap_diagnostic_preregistration.md",
+    "sha256": "9937b40446b795a50e3842eb2fa1bc17c8145f955d6fc9fa930002d0a68dcefb",
+    "bytes": 3395
+  },
+  "runner": {
+    "path": "mitsake/scripts/m420_root_generation_cap_diagnostic.py",
+    "sha256": "22d079c37545e9c2539851ce19b546b5a2871f4eb327bf549275e84e148788e3",
+    "bytes": 4348
+  },
+  "runtime": {
+    "python": "3.13.14 (tags/v3.13.14:fd17997, Jun 10 2026, 13:03:48) [MSC v.1944 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "SCRABBLE_ENGINE": "rust"
+  },
+  "data_policy": {
+    "allowed_splits": [
+      "training",
+      "validation"
+    ],
+    "forbidden_split": "test",
+    "expected_outlier_states": 3,
+    "repetitions_per_state": 3
+  },
+  "source_files": [
+    {
+      "path": "mitsake/scrabble_engine/agents.py",
+      "sha256": "e883e647e6ca28fa4c1567bb1ac512a72c716b6bc19d08d8c29697da841fecaa",
+      "bytes": 137549
+    },
+    {
+      "path": "mitsake/scrabble_engine/native_bridge.py",
+      "sha256": "4a4633a3e59c9ee7a8db2fbc357c2a3939b1edeee0070c8fb62c65580eccd114",
+      "bytes": 52964
+    },
+    {
+      "path": "mitsake/scrabble_native/src/lib.rs",
+      "sha256": "e58210f271fe32b844e9b3b923e4f44cc7f775527df31d6970b3401fe5cd6091",
+      "bytes": 67198
+    },
+    {
+      "path": "mitsake/scrabble_native/src/search.rs",
+      "sha256": "d8f0bb12b5d1d7d74942f423b00aab0be1e201f219b7a0fb511b60af5ef04332",
+      "bytes": 337152
+    }
+  ]
+}

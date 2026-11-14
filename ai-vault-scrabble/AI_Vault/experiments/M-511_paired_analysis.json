@@ -1,0 +1,98 @@
+{
+  "experiment_id": "M-511",
+  "status": "EXPLORATORY_SCREEN_COMPLETE",
+  "interpretation": "The preregistered paired-mean-positive continuation rule failed; do not run a 20-game confirmation on this treatment as-is.",
+  "seeds": [
+    20269583,
+    20269584,
+    20269585,
+    20269586,
+    20269587
+  ],
+  "paired_spread_differences_treatment_minus_control": [
+    -13.0,
+    -25.0,
+    -212.0,
+    -6.0,
+    -23.0
+  ],
+  "paired_mean_difference": -55.8,
+  "paired_spread_difference_ci95_t": [
+    -164.6401894502024,
+    53.040189450202405
+  ],
+  "paired_positive_count": 0,
+  "paired_negative_count": 5,
+  "paired_tie_count": 0,
+  "arms": {
+    "control": {
+      "spreads_by_seed": {
+        "20269583": 159,
+        "20269584": 3,
+        "20269585": 62,
+        "20269586": 169,
+        "20269587": -5
+      },
+      "mean_spread": 77.6,
+      "spread_ci95_t": [
+        -25.561282878609006,
+        180.761282878609
+      ],
+      "wins_draws_losses": [
+        4,
+        0,
+        1
+      ],
+      "score_rate": 0.8,
+      "completed_games": 5,
+      "truncated_games": 0,
+      "search_turns": 56,
+      "search_decision_median_ms": 923.338,
+      "search_decision_max_ms": 1097.773,
+      "macondo_decision_median_ms": 3106.061,
+      "macondo_decision_max_ms": 3294.5,
+      "depth2_full_trials": 6123,
+      "depth2_fallback_trials": 28,
+      "depth2_cap_hits": 28,
+      "search_decision_deadline_overruns": 0,
+      "total_wall_seconds": 208.46224719984457,
+      "panel_wall_seconds": 208.46224719984457
+    },
+    "treatment": {
+      "spreads_by_seed": {
+        "20269583": 146,
+        "20269584": -22,
+        "20269585": -150,
+        "20269586": 163,
+        "20269587": -28
+      },
+      "mean_spread": 21.8,
+      "spread_ci95_t": [
+        -141.60600137948677,
+        185.2060013794868
+      ],
+      "wins_draws_losses": [
+        2,
+        0,
+        3
+      ],
+      "score_rate": 0.4,
+      "completed_games": 5,
+      "truncated_games": 0,
+      "search_turns": 62,
+      "search_decision_median_ms": 927.877,
+      "search_decision_max_ms": 1086.572,
+      "macondo_decision_median_ms": 3104.349,
+      "macondo_decision_max_ms": 3348.507,
+      "depth2_full_trials": 1433,
+      "depth2_fallback_trials": 58,
+      "depth2_cap_hits": 58,
+      "search_decision_deadline_overruns": 0,
+      "total_wall_seconds": 238.24376920005307,
+      "panel_wall_seconds": 238.24376920005307
+    }
+  },
+  "combined_supervisor_wall_seconds": 456.36592289991677,
+  "macondo_context_seconds": 3.0,
+  "macondo_sim_threads": 1
+}

@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "experiment_id": "M-479",
+  "status": "FROZEN_BEFORE_MEASURED_REPETITIONS",
+  "files": {
+    "ai-vault-scrabble/AI_Vault/experiments/M-479_paired_posterior_worlds_preregistration.md": "c10db0228659dfc80b6282950e02682d173b0c06105c26c6a32f0aa51319c4fa",
+    "mitsake/scripts/m479_paired_posterior_worlds_diagnostic.py": "0b53227a07474b7d28d994792a0fa3a19dbbbedbfdbfa0c0c9923c5b9cb294a9",
+    "mitsake/scripts/m478_posterior_decision_value_diagnostic.py": "61e7ad980a538c731365f4c0bb22d75e7608d484676019437a53f99b74be42b3",
+    "mitsake/scrabble_engine/agents.py": "10ac059f8810e7b51ec7181d1df4b5f1c71c75cc3d4e04ba50db5010e9b1da7e",
+    "mitsake/scrabble_engine/native_bridge.py": "70dfeeaab9e4edecf65cf694833abd7bc711c51ee32c50930b2943719972bacb",
+    "mitsake/scrabble_engine/opponent_belief.py": "f4693d1f83384151ee78b7c9b0eab71ae914477e2a4861f82f8fec6037a4b94b",
+    "mitsake/scrabble_engine/moves.py": "8306a58d39e1cc090d46ddec0078e81c67e4e233ec37ac188a3574d8579f5a22",
+    "mitsake/scrabble_native/src/search.rs": "2f4b5bbbc4155c04422d67d6964ab78dfcb52bf74af8c61a744adffa84d0d71c",
+    "mitsake/scrabble_native/src/lib.rs": "24e06c22bb7c2a99a16cd0cf87b8d59d82590527de1dc153172d737e52235039",
+    "mitsake/tests/test_m479_paired_posterior_worlds.py": "4cdfd743cfa30ed8962f968d73e5a2842d0ac8db21a426a9e993e94d60f2ee91",
+    "mitsake/tests/test_paired_trial_samples.py": "04caf240e0121be56012debe2999b41fcf7f9120b7b547c2b2df4cfecd1f09ca",
+    "mitsake/tests/test_rust_depth2_parity.py": "ea6525fc281174a208b66331eeab2239f17aa3ed2f98b2464f66ae4bf558e08e",
+    "mitsake/.venv/Lib/site-packages/scrabble_native/scrabble_native.cp313-win_amd64.pyd": "a5b81507c8f93edaca4066c6be657781384fbe221c5170c8b2b362073f2faed7",
+    "ai-vault-scrabble/AI_Vault/experiments/M-476-panel/M-476_control.jsonl": "b2f47c3241653ba7e610fc792d489a0f86046091ea508e419b336880795f5fab",
+    "ai-vault-scrabble/AI_Vault/experiments/M-476_control_M310_audit.json": "96d64c49e1c7b22ddfaadca52fbcb27b44fc0c9b52c45c62b4c2eb51f493055f",
+    "ai-vault-scrabble/AI_Vault/experiments/M-478_decision_value_diagnostic_retry2.json": "24d5d1b4c296e8ec74a1daa26522b08033e84b32b3909368644847ec74f6ba78"
+  },
+  "protocol": {
+    "states": 5,
+    "measured_repetitions_per_state": 5,
+    "warmup_pairs_per_state": 1,
+    "candidate_pool": "equity_score_union",
+    "requested_candidates": 12,
+    "trials": 48,
+    "posterior_particles": 64,
+    "temperature": 3.0,
+    "posterior_budget_seconds": 0.5,
+    "total_decision_deadline_ms": 6000,
+    "reserve_ms": 250,
+    "reference_racks_each": 256,
+    "whole_run_cap_seconds": 900,
+    "same_search_seed_per_pair": true,
+    "arm_order": "alternate by state/repetition",
+    "reference_metric": "shared one-reply legacy max-score regret, posterior-weighted primary, uniform secondary",
+    "seed_derivation": "SHA-256 M479:<game seed>:<game index>:<turn>:<rep>:<purpose>; no new Macondo game seeds"
+  }
+}

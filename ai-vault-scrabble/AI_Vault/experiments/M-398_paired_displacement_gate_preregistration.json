@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "experiment_id": "M-398",
+  "hypothesis": "M-397 showed that unconditional final-mean selection displaced the incumbent too often with noisy challengers. On the audited M-396 development roots, a paired finalist displacement gate will reduce holdout regret by at least 2 points versus the same protected scout schedule with unconditional final-mean choice, at the same 96-call discovery budget.",
+  "purpose": "development-mechanism diagnostic only; no strength or independent confirmation claim",
+  "data_source": {
+    "trace": "M-396_observation_20266940.jsonl",
+    "audit": "M-310_live_data_audit_20266940_M396.json",
+    "source_integrity": "M-310 passed 40/40",
+    "reuse_status": "M-396 public positions are development roots already analyzed in M-397. Use new M-398 discovery/holdout RNG labels; do not use any M-397 per-root returns for M-398 selection or evaluation. This is not independent confirmation.",
+    "new_collection_seeds": []
+  },
+  "arms": [
+    "narrow12 paired sequential baseline, 96 discovery calls",
+    "protected scout with unconditional final-mean final selection, 96 discovery calls",
+    "protected scout with paired displacement gate, 96 discovery calls; shares the scout/final observations with unconditional arm"
+  ],
+  "protected_budget": {
+    "core_candidates": 12,
+    "core_worlds_each": 4,
+    "challengers": 8,
+    "challenger_worlds_each": 3,
+    "finalists": 4,
+    "final_worlds": 6,
+    "total_discovery_calls": 96
+  },
+  "gate": {
+    "paired_observation": "For each finalist challenger, compare its value with the protected incumbent on the same six final-stage worlds. Challenger value is challenger minus incumbent.",
+    "criterion": "Displace incumbent only if paired sample mean minus 4.032 * sample standard deviation / sqrt(6) is > 0. The 4.032 critical value is a conservative one-sided t5 threshold (per-comparison alpha approximately 0.005), with three challenger comparisons. If multiple pass, choose the passing challenger with highest final-stage mean; otherwise retain incumbent.",
+    "assumptions": "Studentized paired differences are approximately normal and independent across the six newly drawn final-stage worlds. The sample is small; this is a conservative development heuristic, not a guaranteed 95% procedure for Scrabble returns. Common worlds induce correlation across candidates and are required for the paired contrast."
+  },
+  "holdout": {
+    "candidate_universe": 48,
+    "worlds": 64,
+    "same_worlds_for_all_candidates_and_selections": true,
+    "stream": "M398:holdout:wide48, disjoint from all M-397 streams"
+  },
+  "primary": "paired-gated protected holdout regret minus unconditional protected holdout regret, root average over the same finite 48-candidate/64-world oracle",
+  "bootstrap": {
+    "resamples": 10000,
+    "seed": 3980001
+  },
+  "development_signal_rule": "mean <= -2 points and root-bootstrap 95% upper endpoint < 0",
+  "secondary": "gated protected minus narrow12 regret on the same holdout; descriptive/noninferiority margin +1 point only, no adoption decision",
+  "minimum_complete_roots": 30,
+  "compute": {
+    "root_process_timeout_seconds": 120,
+    "kill_reap_seconds": 5,
+    "whole_analysis_seconds": 7200,
+    "no_retries": true
+  },
+  "privacy_boundary": "Load only M-396 turn trace and M-310 audit. Do not load panel JSON, watchdog output, or M-397 per-root returns/results. No scores/winners, opponent racks or future draws are method inputs. Persist numeric regret and timing only; no candidate move identities.",
+  "falsification": "Primary development gate fails; fewer than 30 roots is inconclusive. Any call budget, legality/parity, finite-value, stream separation, or output integrity error invalidates.",
+  "interpretation": "Any positive result is a development signal on reused M-396 roots. It does not confirm independent fresh-root performance or general playing strength; next confirmation must use new public roots and the unchanged competitive court.",
+  "external_sources": [
+    {
+      "title": "Yang & Nelson (1989), Optimization Using Common Random Numbers, Control Variates and Multiple Comparisons with the Best",
+      "url": "https://informs-sim.org/wsc89papers/1989_0057.pdf",
+      "transfer": "Simultaneous comparison to the best with common-random-number paired contrasts; model assumptions do not directly certify six Scrabble rollouts."
+    },
+    {
+      "title": "Bubeck, Wang & Viswanathan (2013), Multiple Identifications in Multi-Armed Bandits",
+      "url": "https://proceedings.mlr.press/v28/bubeck13.html",
+      "transfer": "Top-m successive accepts/rejects suggests plausible finalist sets; M-398 isolates a final displacement gate."
+    },
+    {
+      "title": "Wang, Tzeng & Proutiere (2023), Best Arm Identification with Fixed Budget: A Large Deviation Perspective",
+      "url": "https://arxiv.org/abs/2312.12137",
+      "transfer": "Continuous Rejects uses empirical gaps to decide rejection; independence assumptions differ from common-world correlated candidate values."
+    }
+  ],
+  "freeze": "Freeze M-398 code/tests/prereg before root extraction and evaluator calls; verify M-396 trace/audit hashes. No production default or promotion change."
+}

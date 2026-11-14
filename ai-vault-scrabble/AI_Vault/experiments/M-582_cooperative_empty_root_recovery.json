@@ -1,0 +1,1717 @@
+{
+  "schema_version": 1,
+  "experiment_id": "M-582",
+  "purpose": "opt-in recovery from cooperative empty-root cutoff; no strength claim",
+  "status": "COMPLETE",
+  "trace_sha256": "04a67353f47b6f26a0bd62a6238c4bb1d8cba9839d83bab6f1b7a5d408b6e0a9",
+  "m576_profile_sha256": "569cac2cc416bd5be722441c62269b72cc14660ffcc06dbf4768519b21847b3d",
+  "m581_baseline_sha256": "027bfc143104ea5eeadba2d18ec2f7775349537126f22fd94bb8214f93a5fb16",
+  "implementation": "on cooperative interruption plus native None, regenerate legal Python plays and rank with the existing equity-score union ranker",
+  "cooperative_empty_root_fallbacks_in_baseline": 3,
+  "all_actions_legal": true,
+  "controls_match_m581": true,
+  "every_prior_fallback_recovers_static_top": false,
+  "zero_treatment_fallbacks_with_legal_plays": true,
+  "max_decision_ms": 576.0777001269162,
+  "all_decisions_within_6000ms": true,
+  "quality_gate_passed": false,
+  "states": [
+    {
+      "key": "333049:9:12",
+      "exact_legal_play_count": 7942,
+      "expected_from_m581": {
+        "key": "333049:9:12",
+        "exact_legal_play_count": 7942,
+        "bag_count": 38,
+        "off": {
+          "wall_ms": 52.696699975058436,
+          "native_search_call_ms": 31.26009996049106,
+          "root_movegen_ms": 27.8558,
+          "movegen_interrupted": false,
+          "cap_hit": true,
+          "completed_trials": 0,
+          "decision_overrun_ms": 0.0,
+          "action": [
+            "play",
+            [],
+            [
+              [
+                0,
+                3,
+                "A",
+                false
+              ],
+              [
+                0,
+                4,
+                "B",
+                false
+              ]
+            ],
+            12,
+            "WAB",
+            [
+              "WAB",
+              "AT"
+            ]
+          ],
+          "action_legal": true,
+          "fallback_with_legal_plays": false
+        },
+        "on": {
+          "wall_ms": 26.920400094240904,
+          "native_search_call_ms": 4.808499943464994,
+          "root_movegen_ms": 1.013,
+          "movegen_interrupted": true,
+          "cap_hit": true,
+          "completed_trials": 0,
+          "decision_overrun_ms": 0.0,
+          "action": [
+            "play",
+            [],
+            [
+              [
+                0,
+                3,
+                "A",
+                false
+              ],
+              [
+                0,
+                4,
+                "B",
+                false
+              ]
+            ],
+            12,
+            "WAB",
+            [
+              "WAB",
+              "AT"
+            ]
+          ],
+          "action_legal": true,
+          "fallback_with_legal_plays": false
+        }
+      },
+      "expected_static_equity_top": [
+        "play",
+        [],
+        [
+          [
+            5,
+            0,
+            "P",
+            false
+          ],
+          [
+            6,
+            0,
+            "E",
+            false
+          ],
+          [
+            7,
+            0,
+            "A",
+            false
+          ],
+          [
+            8,
+            0,
+            "G",
+            false
+          ]
+        ],
+        36,
+        "PEAG",
+        [
+          "PEAG",
+          "PO",
+          "EN",
+          "AT",
+          "GI"
+        ]
+      ],
+      "off": {
+        "wall_ms": 48.89849992468953,
+        "root_movegen_ms": 24.3665,
+        "movegen_interrupted": false,
+        "root_legal_moves_stat": 0,
+        "cap_hit": true,
+        "action": [
+          "play",
+          [],
+          [
+            [
+              0,
+              3,
+              "A",
+              false
+            ],
+            [
+              0,
+              4,
+              "B",
+              false
+            ]
+          ],
+          12,
+          "WAB",
+          [
+            "WAB",
+            "AT"
+          ]
+        ],
+        "action_legal": true,
+        "fallback_with_legal_plays": false
+      },
+      "on": {
+        "wall_ms": 24.9010999687016,
+        "root_movegen_ms": 1.0150000000000001,
+        "movegen_interrupted": true,
+        "root_legal_moves_stat": 0,
+        "cap_hit": true,
+        "action": [
+          "play",
+          [],
+          [
+            [
+              0,
+              3,
+              "A",
+              false
+            ],
+            [
+              0,
+              4,
+              "B",
+              false
+            ]
+          ],
+          12,
+          "WAB",
+          [
+            "WAB",
+            "AT"
+          ]
+        ],
+        "action_legal": true,
+        "fallback_with_legal_plays": false
+      },
+      "control_matches_m581": true,
+      "previous_treatment_was_fallback": false,
+      "recovered_to_static_top": true
+    },
+    {
+      "key": "333059:19:12",
+      "exact_legal_play_count": 4848,
+      "expected_from_m581": {
+        "key": "333059:19:12",
+        "exact_legal_play_count": 4848,
+        "bag_count": 24,
+        "off": {
+          "wall_ms": 39.08250015228987,
+          "native_search_call_ms": 14.932200079783797,
+          "root_movegen_ms": 12.6944,
+          "movegen_interrupted": false,
+          "cap_hit": true,
+          "completed_trials": 0,
+          "decision_overrun_ms": 0.0,
+          "action": [
+            "play",
+            [],
+            [
+              [
+                1,
+                0,
+                "T",
+                false
+              ],
+              [
+                1,
+                1,
+                "R",
+                true
+              ],
+              [
+                1,
+                2,
+                "I",
+                false
+              ],
+              [
+                1,
+                3,
+                "V",
+                false
+              ],
+              [
+                1,
+                4,
+                "I",
+                false
+              ],
+              [
+                1,
+                5,
+                "A",
+                false
+              ]
+            ],
+            25,
+            "TRIVIA",
+            [
+              "TRIVIA",
+              "DA"
+            ]
+          ],
+          "action_legal": true,
+          "fallback_with_legal_plays": false
+        },
+        "on": {
+          "wall_ms": 25.940899970009923,
+          "native_search_call_ms": 3.1331998761743307,
+          "root_movegen_ms": 1.0097,
+          "movegen_interrupted": true,
+          "cap_hit": true,
+          "completed_trials": 0,
+          "decision_overrun_ms": 0.0,
+          "action": [
+            "play",
+            [],
+            [
+              [
+                1,
+                0,
+                "T",
+                false
+              ],
+              [
+                1,
+                1,
+                "R",
+                true
+              ],
+              [
+                1,
+                2,
+                "I",
+                false
+              ],
+              [
+                1,
+                3,
+                "V",
+                false
+              ],
+              [
+                1,
+                4,
+                "I",
+                false
+              ],
+              [
+                1,
+                5,
+                "A",
+                false
+              ]
+            ],
+            25,
+            "TRIVIA",
+            [
+              "TRIVIA",
+              "DA"
+            ]
+          ],
+          "action_legal": true,
+          "fallback_with_legal_plays": false
+        }
+      },
+      "expected_static_equity_top": [
+        "play",
+        [],
+        [
+          [
+            8,
+            14,
+            "I",
+            false
+          ],
+          [
+            9,
+            14,
+            "X",
+            false
+          ],
+          [
+            10,
+            14,
+            "A",
+            false
+          ],
+          [
+            11,
+            14,
+            "T",
+            false
+          ],
+          [
+            12,
+            14,
+            "I",
+            false
+          ],
+          [
+            13,
+            14,
+            "V",
+            false
+          ],
+          [
+            14,
+            14,
+            "E",
+            true
+          ]
+        ],
+        113,
+        "FIXATIVE",
+        [
+          "FIXATIVE"
+        ]
+      ],
+      "off": {
+        "wall_ms": 36.68730007484555,
+        "root_movegen_ms": 12.985399999999998,
+        "movegen_interrupted": false,
+        "root_legal_moves_stat": 0,
+        "cap_hit": true,
+        "action": [
+          "play",
+          [],
+          [
+            [
+              1,
+              0,
+              "T",
+              false
+            ],
+            [
+              1,
+              1,
+              "R",
+              true
+            ],
+            [
+              1,
+              2,
+              "I",
+              false
+            ],
+            [
+              1,
+              3,
+              "V",
+              false
+            ],
+            [
+              1,
+              4,
+              "I",
+              false
+            ],
+            [
+              1,
+              5,
+              "A",
+              false
+            ]
+          ],
+          25,
+          "TRIVIA",
+          [
+            "TRIVIA",
+            "DA"
+          ]
+        ],
+        "action_legal": true,
+        "fallback_with_legal_plays": false
+      },
+      "on": {
+        "wall_ms": 25.186199927702546,
+        "root_movegen_ms": 1.0065,
+        "movegen_interrupted": true,
+        "root_legal_moves_stat": 0,
+        "cap_hit": true,
+        "action": [
+          "play",
+          [],
+          [
+            [
+              1,
+              0,
+              "T",
+              false
+            ],
+            [
+              1,
+              1,
+              "R",
+              true
+            ],
+            [
+              1,
+              2,
+              "I",
+              false
+            ],
+            [
+              1,
+              3,
+              "V",
+              false
+            ],
+            [
+              1,
+              4,
+              "I",
+              false
+            ],
+            [
+              1,
+              5,
+              "A",
+              false
+            ]
+          ],
+          25,
+          "TRIVIA",
+          [
+            "TRIVIA",
+            "DA"
+          ]
+        ],
+        "action_legal": true,
+        "fallback_with_legal_plays": false
+      },
+      "control_matches_m581": true,
+      "previous_treatment_was_fallback": false,
+      "recovered_to_static_top": true
+    },
+    {
+      "key": "333058:18:12",
+      "exact_legal_play_count": 4451,
+      "expected_from_m581": {
+        "key": "333058:18:12",
+        "exact_legal_play_count": 4451,
+        "bag_count": 32,
+        "off": {
+          "wall_ms": 54.00580004788935,
+          "native_search_call_ms": 33.74630003236234,
+          "root_movegen_ms": 29.9334,
+          "movegen_interrupted": false,
+          "cap_hit": true,
+          "completed_trials": 0,
+          "decision_overrun_ms": 0.0,
+          "action": [
+            "play",
+            [],
+            [
+              [
+                1,
+                1,
+                "O",
+                false
+              ],
+              [
+                1,
+                2,
+                "R",
+                false
+              ],
+              [
+                1,
+                3,
+                "E",
+                false
+              ],
+              [
+                1,
+                4,
+                "I",
+                false
+              ],
+              [
+                1,
+                5,
+                "D",
+                true
+              ],
+              [
+                1,
+                6,
+                "E",
+                false
+              ]
+            ],
+            15,
+            "OREIDE",
+            [
+              "OREIDE",
+              "FE"
+            ]
+          ],
+          "action_legal": true,
+          "fallback_with_legal_plays": false
+        },
+        "on": {
+          "wall_ms": 24.647400015965104,
+          "native_search_call_ms": 2.942899940535426,
+          "root_movegen_ms": 1.0182,
+          "movegen_interrupted": true,
+          "cap_hit": true,
+          "completed_trials": 0,
+          "decision_overrun_ms": 0.0,
+          "action": [
+            "exchange",
+            [
+              "W"
+            ],
+            [],
+            0,
+            "",
+            []
+          ],
+          "action_legal": true,
+          "fallback_with_legal_plays": true
+        }
+      },
+      "expected_static_equity_top": [
+        "play",
+        [],
+        [
+          [
+            8,
+            3,
+            "O",
+            false
+          ],
+          [
+            9,
+            3,
+            "W",
+            false
+          ],
+          [
+            10,
+            3,
+            "I",
+            false
+          ],
+          [
+            11,
+            3,
+            "E",
+            false
+          ]
+        ],
+        21,
+        "OWIE",
+        [
+          "OWIE",
+          "OI",
+          "WE"
+        ]
+      ],
+      "off": {
+        "wall_ms": 45.51420011557639,
+        "root_movegen_ms": 22.276600000000002,
+        "movegen_interrupted": false,
+        "root_legal_moves_stat": 0,
+        "cap_hit": true,
+        "action": [
+          "play",
+          [],
+          [
+            [
+              1,
+              1,
+              "O",
+              false
+            ],
+            [
+              1,
+              2,
+              "R",
+              false
+            ],
+            [
+              1,
+              3,
+              "E",
+              false
+            ],
+            [
+              1,
+              4,
+              "I",
+              false
+            ],
+            [
+              1,
+              5,
+              "D",
+              true
+            ],
+            [
+              1,
+              6,
+              "E",
+              false
+            ]
+          ],
+          15,
+          "OREIDE",
+          [
+            "OREIDE",
+            "FE"
+          ]
+        ],
+        "action_legal": true,
+        "fallback_with_legal_plays": false
+      },
+      "on": {
+        "wall_ms": 576.0777001269162,
+        "root_movegen_ms": 1.0044,
+        "movegen_interrupted": true,
+        "root_legal_moves_stat": 4451,
+        "cap_hit": true,
+        "action": [
+          "play",
+          [],
+          [
+            [
+              8,
+              3,
+              "O",
+              false
+            ],
+            [
+              9,
+              3,
+              "W",
+              false
+            ],
+            [
+              10,
+              3,
+              "I",
+              false
+            ],
+            [
+              11,
+              3,
+              "E",
+              false
+            ]
+          ],
+          21,
+          "OWIE",
+          [
+            "OWIE",
+            "OI",
+            "WE"
+          ]
+        ],
+        "action_legal": true,
+        "fallback_with_legal_plays": false
+      },
+      "control_matches_m581": true,
+      "previous_treatment_was_fallback": true,
+      "recovered_to_static_top": true
+    },
+    {
+      "key": "333047:7:12",
+      "exact_legal_play_count": 4270,
+      "expected_from_m581": {
+        "key": "333047:7:12",
+        "exact_legal_play_count": 4270,
+        "bag_count": 36,
+        "off": {
+          "wall_ms": 38.421599892899394,
+          "native_search_call_ms": 15.020800055935979,
+          "root_movegen_ms": 12.6839,
+          "movegen_interrupted": false,
+          "cap_hit": true,
+          "completed_trials": 0,
+          "decision_overrun_ms": 0.0,
+          "action": [
+            "play",
+            [],
+            [
+              [
+                1,
+                5,
+                "A",
+                false
+              ],
+              [
+                1,
+                6,
+                "A",
+                true
+              ]
+            ],
+            9,
+            "AA",
+            [
+              "AA",
+              "AA",
+              "AG"
+            ]
+          ],
+          "action_legal": true,
+          "fallback_with_legal_plays": false
+        },
+        "on": {
+          "wall_ms": 26.872700080275536,
+          "native_search_call_ms": 2.6118000969290733,
+          "root_movegen_ms": 1.0025,
+          "movegen_interrupted": true,
+          "cap_hit": true,
+          "completed_trials": 0,
+          "decision_overrun_ms": 0.0,
+          "action": [
+            "exchange",
+            [
+              "U"
+            ],
+            [],
+            0,
+            "",
+            []
+          ],
+          "action_legal": true,
+          "fallback_with_legal_plays": true
+        }
+      },
+      "expected_static_equity_top": [
+        "play",
+        [],
+        [
+          [
+            5,
+            10,
+            "A",
+            false
+          ],
+          [
+            6,
+            10,
+            "T",
+            false
+          ],
+          [
+            7,
+            10,
+            "T",
+            false
+          ],
+          [
+            8,
+            10,
+            "U",
+            false
+          ],
+          [
+            9,
+            10,
+            "N",
+            true
+          ],
+          [
+            10,
+            10,
+            "E",
+            false
+          ],
+          [
+            11,
+            10,
+            "S",
+            false
+          ]
+        ],
+        67,
+        "ATTUNES",
+        [
+          "ATTUNES",
+          "HA"
+        ]
+      ],
+      "off": {
+        "wall_ms": 33.01630006171763,
+        "root_movegen_ms": 10.791,
+        "movegen_interrupted": false,
+        "root_legal_moves_stat": 0,
+        "cap_hit": true,
+        "action": [
+          "play",
+          [],
+          [
+            [
+              1,
+              5,
+              "A",
+              false
+            ],
+            [
+              1,
+              6,
+              "A",
+              true
+            ]
+          ],
+          9,
+          "AA",
+          [
+            "AA",
+            "AA",
+            "AG"
+          ]
+        ],
+        "action_legal": true,
+        "fallback_with_legal_plays": false
+      },
+      "on": {
+        "wall_ms": 305.74729992076755,
+        "root_movegen_ms": 1.0027,
+        "movegen_interrupted": true,
+        "root_legal_moves_stat": 4270,
+        "cap_hit": true,
+        "action": [
+          "play",
+          [],
+          [
+            [
+              5,
+              10,
+              "A",
+              false
+            ],
+            [
+              6,
+              10,
+              "T",
+              false
+            ],
+            [
+              7,
+              10,
+              "T",
+              false
+            ],
+            [
+              8,
+              10,
+              "U",
+              false
+            ],
+            [
+              9,
+              10,
+              "N",
+              true
+            ],
+            [
+              10,
+              10,
+              "E",
+              false
+            ],
+            [
+              11,
+              10,
+              "S",
+              false
+            ]
+          ],
+          67,
+          "ATTUNES",
+          [
+            "ATTUNES",
+            "HA"
+          ]
+        ],
+        "action_legal": true,
+        "fallback_with_legal_plays": false
+      },
+      "control_matches_m581": true,
+      "previous_treatment_was_fallback": true,
+      "recovered_to_static_top": true
+    },
+    {
+      "key": "333040:0:12",
+      "exact_legal_play_count": 3793,
+      "expected_from_m581": {
+        "key": "333040:0:12",
+        "exact_legal_play_count": 3793,
+        "bag_count": 26,
+        "off": {
+          "wall_ms": 39.24189996905625,
+          "native_search_call_ms": 18.205299973487854,
+          "root_movegen_ms": 15.5856,
+          "movegen_interrupted": false,
+          "cap_hit": true,
+          "completed_trials": 0,
+          "decision_overrun_ms": 0.0,
+          "action": [
+            "play",
+            [],
+            [
+              [
+                0,
+                0,
+                "B",
+                false
+              ],
+              [
+                0,
+                1,
+                "A",
+                false
+              ],
+              [
+                0,
+                2,
+                "R",
+                true
+              ]
+            ],
+            21,
+            "BARB",
+            [
+              "BARB"
+            ]
+          ],
+          "action_legal": true,
+          "fallback_with_legal_plays": false
+        },
+        "on": {
+          "wall_ms": 23.384099826216698,
+          "native_search_call_ms": 2.4725000839680433,
+          "root_movegen_ms": 1.0145,
+          "movegen_interrupted": true,
+          "cap_hit": true,
+          "completed_trials": 0,
+          "decision_overrun_ms": 0.0,
+          "action": [
+            "play",
+            [],
+            [
+              [
+                0,
+                0,
+                "B",
+                false
+              ],
+              [
+                0,
+                1,
+                "A",
+                false
+              ],
+              [
+                0,
+                2,
+                "R",
+                true
+              ]
+            ],
+            21,
+            "BARB",
+            [
+              "BARB"
+            ]
+          ],
+          "action_legal": true,
+          "fallback_with_legal_plays": false
+        }
+      },
+      "expected_static_equity_top": [
+        "play",
+        [],
+        [
+          [
+            14,
+            0,
+            "C",
+            true
+          ],
+          [
+            14,
+            1,
+            "A",
+            false
+          ],
+          [
+            14,
+            2,
+            "N",
+            false
+          ],
+          [
+            14,
+            3,
+            "N",
+            false
+          ],
+          [
+            14,
+            4,
+            "I",
+            false
+          ],
+          [
+            14,
+            5,
+            "B",
+            false
+          ],
+          [
+            14,
+            6,
+            "A",
+            false
+          ]
+        ],
+        80,
+        "CANNIBAL",
+        [
+          "CANNIBAL"
+        ]
+      ],
+      "off": {
+        "wall_ms": 39.78680004365742,
+        "root_movegen_ms": 15.951699999999999,
+        "movegen_interrupted": false,
+        "root_legal_moves_stat": 0,
+        "cap_hit": true,
+        "action": [
+          "play",
+          [],
+          [
+            [
+              0,
+              0,
+              "B",
+              false
+            ],
+            [
+              0,
+              1,
+              "A",
+              false
+            ],
+            [
+              0,
+              2,
+              "R",
+              true
+            ]
+          ],
+          21,
+          "BARB",
+          [
+            "BARB"
+          ]
+        ],
+        "action_legal": true,
+        "fallback_with_legal_plays": false
+      },
+      "on": {
+        "wall_ms": 25.484499987214804,
+        "root_movegen_ms": 1.0283,
+        "movegen_interrupted": true,
+        "root_legal_moves_stat": 0,
+        "cap_hit": true,
+        "action": [
+          "play",
+          [],
+          [
+            [
+              0,
+              0,
+              "B",
+              false
+            ],
+            [
+              0,
+              1,
+              "A",
+              false
+            ],
+            [
+              0,
+              2,
+              "R",
+              true
+            ]
+          ],
+          21,
+          "BARB",
+          [
+            "BARB"
+          ]
+        ],
+        "action_legal": true,
+        "fallback_with_legal_plays": false
+      },
+      "control_matches_m581": true,
+      "previous_treatment_was_fallback": false,
+      "recovered_to_static_top": true
+    },
+    {
+      "key": "333053:13:12",
+      "exact_legal_play_count": 3605,
+      "expected_from_m581": {
+        "key": "333053:13:12",
+        "exact_legal_play_count": 3605,
+        "bag_count": 26,
+        "off": {
+          "wall_ms": 37.05479996278882,
+          "native_search_call_ms": 16.876700101420283,
+          "root_movegen_ms": 14.7494,
+          "movegen_interrupted": false,
+          "cap_hit": true,
+          "completed_trials": 0,
+          "decision_overrun_ms": 0.0,
+          "action": [
+            "play",
+            [],
+            [
+              [
+                0,
+                10,
+                "D",
+                false
+              ],
+              [
+                0,
+                11,
+                "A",
+                false
+              ]
+            ],
+            12,
+            "DA",
+            [
+              "DA",
+              "DEL",
+              "ANA"
+            ]
+          ],
+          "action_legal": true,
+          "fallback_with_legal_plays": false
+        },
+        "on": {
+          "wall_ms": 23.08159996755421,
+          "native_search_call_ms": 2.5033000856637955,
+          "root_movegen_ms": 1.0061,
+          "movegen_interrupted": true,
+          "cap_hit": true,
+          "completed_trials": 0,
+          "decision_overrun_ms": 0.0,
+          "action": [
+            "exchange",
+            [
+              "U",
+              "W",
+              "Y"
+            ],
+            [],
+            0,
+            "",
+            []
+          ],
+          "action_legal": true,
+          "fallback_with_legal_plays": true
+        }
+      },
+      "expected_static_equity_top": [
+        "play",
+        [],
+        [
+          [
+            1,
+            1,
+            "A",
+            false
+          ],
+          [
+            3,
+            1,
+            "W",
+            false
+          ],
+          [
+            4,
+            1,
+            "A",
+            false
+          ],
+          [
+            5,
+            1,
+            "Y",
+            false
+          ]
+        ],
+        38,
+        "ALWAY",
+        [
+          "ALWAY"
+        ]
+      ],
+      "off": {
+        "wall_ms": 33.48179999738932,
+        "root_movegen_ms": 10.7808,
+        "movegen_interrupted": false,
+        "root_legal_moves_stat": 0,
+        "cap_hit": true,
+        "action": [
+          "play",
+          [],
+          [
+            [
+              0,
+              10,
+              "D",
+              false
+            ],
+            [
+              0,
+              11,
+              "A",
+              false
+            ]
+          ],
+          12,
+          "DA",
+          [
+            "DA",
+            "DEL",
+            "ANA"
+          ]
+        ],
+        "action_legal": true,
+        "fallback_with_legal_plays": false
+      },
+      "on": {
+        "wall_ms": 24.779600091278553,
+        "root_movegen_ms": 1.0065,
+        "movegen_interrupted": true,
+        "root_legal_moves_stat": 0,
+        "cap_hit": true,
+        "action": [
+          "play",
+          [],
+          [
+            [
+              0,
+              10,
+              "D",
+              false
+            ],
+            [
+              0,
+              11,
+              "A",
+              false
+            ]
+          ],
+          12,
+          "DA",
+          [
+            "DA",
+            "DEL",
+            "ANA"
+          ]
+        ],
+        "action_legal": true,
+        "fallback_with_legal_plays": false
+      },
+      "control_matches_m581": true,
+      "previous_treatment_was_fallback": true,
+      "recovered_to_static_top": false
+    },
+    {
+      "key": "333046:6:10",
+      "exact_legal_play_count": 1433,
+      "expected_from_m581": {
+        "key": "333046:6:10",
+        "exact_legal_play_count": 1433,
+        "bag_count": 34,
+        "off": {
+          "wall_ms": 32.502799993380904,
+          "native_search_call_ms": 8.24639992788434,
+          "root_movegen_ms": 5.6709000000000005,
+          "movegen_interrupted": false,
+          "cap_hit": true,
+          "completed_trials": 0,
+          "decision_overrun_ms": 0.0,
+          "action": [
+            "play",
+            [],
+            [
+              [
+                1,
+                1,
+                "D",
+                false
+              ]
+            ],
+            12,
+            "DE",
+            [
+              "DE",
+              "ED"
+            ]
+          ],
+          "action_legal": true,
+          "fallback_with_legal_plays": false
+        },
+        "on": {
+          "wall_ms": 27.72120013833046,
+          "native_search_call_ms": 3.1298999674618244,
+          "root_movegen_ms": 1.004,
+          "movegen_interrupted": true,
+          "cap_hit": true,
+          "completed_trials": 0,
+          "decision_overrun_ms": 0.0,
+          "action": [
+            "play",
+            [],
+            [
+              [
+                1,
+                1,
+                "D",
+                false
+              ]
+            ],
+            12,
+            "DE",
+            [
+              "DE",
+              "ED"
+            ]
+          ],
+          "action_legal": true,
+          "fallback_with_legal_plays": false
+        }
+      },
+      "expected_static_equity_top": [
+        "play",
+        [],
+        [
+          [
+            14,
+            3,
+            "L",
+            false
+          ],
+          [
+            14,
+            4,
+            "O",
+            false
+          ],
+          [
+            14,
+            5,
+            "R",
+            false
+          ],
+          [
+            14,
+            6,
+            "I",
+            false
+          ],
+          [
+            14,
+            7,
+            "D",
+            false
+          ]
+        ],
+        33,
+        "FLORID",
+        [
+          "FLORID"
+        ]
+      ],
+      "off": {
+        "wall_ms": 26.92229999229312,
+        "root_movegen_ms": 3.9183999999999997,
+        "movegen_interrupted": false,
+        "root_legal_moves_stat": 0,
+        "cap_hit": true,
+        "action": [
+          "play",
+          [],
+          [
+            [
+              1,
+              1,
+              "D",
+              false
+            ]
+          ],
+          12,
+          "DE",
+          [
+            "DE",
+            "ED"
+          ]
+        ],
+        "action_legal": true,
+        "fallback_with_legal_plays": false
+      },
+      "on": {
+        "wall_ms": 25.68390010856092,
+        "root_movegen_ms": 1.0109,
+        "movegen_interrupted": true,
+        "root_legal_moves_stat": 0,
+        "cap_hit": true,
+        "action": [
+          "play",
+          [],
+          [
+            [
+              1,
+              1,
+              "D",
+              false
+            ]
+          ],
+          12,
+          "DE",
+          [
+            "DE",
+            "ED"
+          ]
+        ],
+        "action_legal": true,
+        "fallback_with_legal_plays": false
+      },
+      "control_matches_m581": true,
+      "previous_treatment_was_fallback": false,
+      "recovered_to_static_top": true
+    },
+    {
+      "key": "333054:14:12",
+      "exact_legal_play_count": 903,
+      "expected_from_m581": {
+        "key": "333054:14:12",
+        "exact_legal_play_count": 903,
+        "bag_count": 36,
+        "off": {
+          "wall_ms": 27.527299942448735,
+          "native_search_call_ms": 4.140099976211786,
+          "root_movegen_ms": 2.6744999999999997,
+          "movegen_interrupted": false,
+          "cap_hit": true,
+          "completed_trials": 0,
+          "decision_overrun_ms": 0.0,
+          "action": [
+            "play",
+            [],
+            [
+              [
+                0,
+                0,
+                "A",
+                false
+              ],
+              [
+                0,
+                1,
+                "N",
+                false
+              ]
+            ],
+            8,
+            "AN",
+            [
+              "AN",
+              "NA"
+            ]
+          ],
+          "action_legal": true,
+          "fallback_with_legal_plays": false
+        },
+        "on": {
+          "wall_ms": 23.371499963104725,
+          "native_search_call_ms": 2.372399903833866,
+          "root_movegen_ms": 0.9751,
+          "movegen_interrupted": true,
+          "cap_hit": true,
+          "completed_trials": 0,
+          "decision_overrun_ms": 0.0,
+          "action": [
+            "play",
+            [],
+            [
+              [
+                0,
+                0,
+                "A",
+                false
+              ],
+              [
+                0,
+                1,
+                "N",
+                false
+              ]
+            ],
+            8,
+            "AN",
+            [
+              "AN",
+              "NA"
+            ]
+          ],
+          "action_legal": true,
+          "fallback_with_legal_plays": false
+        }
+      },
+      "expected_static_equity_top": [
+        "play",
+        [],
+        [
+          [
+            0,
+            12,
+            "G",
+            false
+          ],
+          [
+            1,
+            12,
+            "R",
+            false
+          ],
+          [
+            2,
+            12,
+            "A",
+            false
+          ],
+          [
+            3,
+            12,
+            "T",
+            false
+          ],
+          [
+            5,
+            12,
+            "N",
+            false
+          ],
+          [
+            6,
+            12,
+            "G",
+            false
+          ],
+          [
+            7,
+            12,
+            "S",
+            false
+          ]
+        ],
+        74,
+        "GRATINGS",
+        [
+          "GRATINGS"
+        ]
+      ],
+      "off": {
+        "wall_ms": 26.22430003248155,
+        "root_movegen_ms": 2.9014,
+        "movegen_interrupted": false,
+        "root_legal_moves_stat": 0,
+        "cap_hit": true,
+        "action": [
+          "play",
+          [],
+          [
+            [
+              0,
+              0,
+              "A",
+              false
+            ],
+            [
+              0,
+              1,
+              "N",
+              false
+            ]
+          ],
+          8,
+          "AN",
+          [
+            "AN",
+            "NA"
+          ]
+        ],
+        "action_legal": true,
+        "fallback_with_legal_plays": false
+      },
+      "on": {
+        "wall_ms": 23.945000022649765,
+        "root_movegen_ms": 1.0038,
+        "movegen_interrupted": true,
+        "root_legal_moves_stat": 0,
+        "cap_hit": true,
+        "action": [
+          "play",
+          [],
+          [
+            [
+              0,
+              0,
+              "A",
+              false
+            ],
+            [
+              0,
+              1,
+              "N",
+              false
+            ]
+          ],
+          8,
+          "AN",
+          [
+            "AN",
+            "NA"
+          ]
+        ],
+        "action_legal": true,
+        "fallback_with_legal_plays": false
+      },
+      "control_matches_m581": true,
+      "previous_treatment_was_fallback": false,
+      "recovered_to_static_top": true
+    }
+  ]
+}

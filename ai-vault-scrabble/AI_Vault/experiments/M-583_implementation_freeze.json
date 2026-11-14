@@ -1,0 +1,29 @@
+{
+  "experiment_id": "M-583",
+  "status": "FROZEN_AFTER_INTERFACE_TYPE_FIX_BEFORE_COLLECTION",
+  "head": "d274889",
+  "treatment": "carry root_movegen_interrupted immediately after native root generation; when cooperative mode is on and root generation was interrupted, regenerate full legal plays in Python and choose the existing equity-score union top",
+  "states": "exact eight M581 states in frozen order",
+  "conditions": [
+    {"name": "stress", "native_cap_ms": 1, "total_decision_deadline_ms": 6000, "reserve_ms": 0},
+    {"name": "live", "native_cap_ms": 1200, "total_decision_deadline_ms": 1200, "reserve_ms": 300}
+  ],
+  "per_state_condition": {"warmups_per_arm": 1, "measured_calls_per_arm": 1, "arms": ["cooperative off", "cooperative on"]},
+  "common_configuration": {"candidates": 12, "trials": 8, "rollout_depth": 2, "candidate_pool": "equity_score_union", "opponent_rack_model": "uniform", "consider_exchanges": false},
+  "hashes": {
+    "mitsake/scripts/m583_partial_root_fallback.py": "060629c4260ec06435d7b14e9f8458cddf480ba451d931f0323910c573744c58",
+    "mitsake/scrabble_engine/agents.py": "214b90498c4b56faf985640e2111268af4ca78cf62e3948f431fa2a290125418",
+    "mitsake/scrabble_engine/native_bridge.py": "337a742c0795526a0f0f3adc85967d2b4a122e9dd149e2e396db093c589f0d72",
+    "mitsake/scrabble_engine/search_stats.py": "c06bc3b1cfab75e4abef368f366092bc8f3b0181019897bd9e2eadd4f75b979f",
+    "mitsake/scrabble_native/src/lib.rs": "86dc7d862c85a945b3d3a8f31a94cbf1a77e0a92304fa12edbd494a605d8c087",
+    "mitsake/scrabble_native/src/search.rs": "7a49c7f5db86c54ccd0b5e1f07243af78afcb5b5867c1e5d8cc23dfcb3b588cc",
+    "mitsake/scripts/m312_posterior_phase_audit.py": "e12797b1845ed3c29bd8093e94c2c26fa8c5ad239e38e79c96139982653fd37d",
+    "mitsake/scripts/m333_adaptive_posterior.py": "24bbe9387d280c3d20cd77cd32f12545e76c59c25921bcad7b26f740f618e36d",
+    "ai-vault-scrabble/AI_Vault/experiments/M-581_cooperative_empty_root_fallback.json": "027bfc143104ea5eeadba2d18ec2f7775349537126f22fd94bb8214f93a5fb16",
+    "ai-vault-scrabble/AI_Vault/experiments/M-576_capped_native_stage_attribution.json": "569cac2cc416bd5be722441c62269b72cc14660ffcc06dbf4768519b21847b3d",
+    "ai-vault-scrabble/AI_Vault/experiments/traces/M-335_local_softmax_states_333040.jsonl": "04a67353f47b6f26a0bd62a6238c4bb1d8cba9839d83bab6f1b7a5d408b6e0a9",
+    "ai-vault-scrabble/AI_Vault/experiments/M-583_partial_root_fallback_preregistration.md": "14016d9afda6ca7a8ac28994c547e972b4a8eb87796c36303d0af874e785556c"
+  },
+  "preregistration": "ai-vault-scrabble/AI_Vault/experiments/M-583_partial_root_fallback_preregistration.md",
+  "freeze_amendment": "ai-vault-scrabble/AI_Vault/experiments/M-583_implementation_freeze_amendment.md"
+}

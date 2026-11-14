@@ -1,0 +1,209 @@
+{
+  "batch_hashes": {
+    "test": [
+      {
+        "batch_id": "test-01",
+        "rows": 67,
+        "trace_sha256": "481d730502811107d080bd3baab9f2486c80d71c5248cbfff3f4ab219ad42edb"
+      },
+      {
+        "batch_id": "test-02",
+        "rows": 63,
+        "trace_sha256": "fd7c6eb807dcaf5ca189ae211c07f67f171cc1312728dd8800496b777920759e"
+      },
+      {
+        "batch_id": "test-03",
+        "rows": 58,
+        "trace_sha256": "d9e8aef88c4389291f5acca9dde1825851ce0fc811c186a17448941576d3c1a4"
+      }
+    ],
+    "training": [
+      {
+        "batch_id": "training-01",
+        "rows": 57,
+        "trace_sha256": "2ddc4fdb2f9afec4448f2da09f195df7cfea19b7214a5bfddd1aa1e4d53f25d9"
+      },
+      {
+        "batch_id": "training-02",
+        "rows": 55,
+        "trace_sha256": "4584782e66ba6f34476aae452b51fe9c97db9366b9624f7bfe6fb0f7bc7a2b99"
+      },
+      {
+        "batch_id": "training-03",
+        "rows": 64,
+        "trace_sha256": "3be273f9be2509a76578ac8537483c80f09406110c1898104f5435ea55ac4c0b"
+      },
+      {
+        "batch_id": "training-04",
+        "rows": 63,
+        "trace_sha256": "09102e9a80446b6212ca6ae52dff385b6a0fae307a016b2d746e1a4556725010"
+      },
+      {
+        "batch_id": "training-05",
+        "rows": 59,
+        "trace_sha256": "d34e4bf2581f360de8d93f6f5545ef7aa34cac8561ee2fc748bde13da3989823"
+      },
+      {
+        "batch_id": "training-06",
+        "rows": 61,
+        "trace_sha256": "98d65ae1af90da6a7503a2730c38f37d228b2339fb73b35b19d051a37e53251f"
+      },
+      {
+        "batch_id": "training-07",
+        "rows": 56,
+        "trace_sha256": "52eef521f49a11f74371b4a97021b7d15d5d515c9a41c610c36143adec1bd2fd"
+      },
+      {
+        "batch_id": "training-08",
+        "rows": 61,
+        "trace_sha256": "acc093a9a2ab416ca9ee71c2def8cffdc7b333906e0ca9a1648bc7ee1f9ea371"
+      },
+      {
+        "batch_id": "training-09",
+        "rows": 56,
+        "trace_sha256": "33f0cb750528260e1fea6027ca1fe8217b39bf439eb04ef4496ff1c20a4510d1"
+      },
+      {
+        "batch_id": "training-10",
+        "rows": 58,
+        "trace_sha256": "d386f317475c9e0f7a2193fa7e23ba643bff1490c09879392c7364f8cd32dc3f"
+      },
+      {
+        "batch_id": "training-11",
+        "rows": 58,
+        "trace_sha256": "c6eec7c3b8fc10a2376ef8762d94e65281bf8d4f54191c6888a65827b90f3aa3"
+      },
+      {
+        "batch_id": "training-12",
+        "rows": 60,
+        "trace_sha256": "7fda0044ea0842effe7d0d193d0258b4f19bb9ad8c46e581ec0697ee932bb2cf"
+      }
+    ]
+  },
+  "experiment_id": "M-419",
+  "feasibility_signal_gate": false,
+  "game_cluster_bootstrap_95": [
+    -0.00016788579155532896,
+    -0.00012397375513192242
+  ],
+  "limitations": [
+    "Only 15 independent test game groups.",
+    "The CNN is trained on Mitsake's 60-game teacher corpus, far smaller than the external transformer corpus.",
+    "Spatial predictability is not move value or playing strength.",
+    "M-417 test is retired after this one evaluation."
+  ],
+  "model": {
+    "batch_size": 64,
+    "bootstrap_draws": 10000,
+    "bootstrap_seed": 4190001,
+    "d4_augmentations": 8,
+    "device": "cpu",
+    "dtype": "float32",
+    "epochs": 50,
+    "input_planes": 91,
+    "kind": "two-layer 16-channel spatial CNN with per-square logits",
+    "learning_rate": 0.001,
+    "optimizer": "Adam",
+    "parameters": 15457,
+    "seed": 419001,
+    "torch_version": "2.13.0+cpu",
+    "weight_decay": 0.001
+  },
+  "primary_model_minus_constant_game_macro_brier": -0.00014534868436969888,
+  "protocol": "M-419_board_convolution_spatial_test_preregistration.md",
+  "schema_version": 1,
+  "status": "COMPLETE",
+  "strength_evaluation": false,
+  "test_data_opened": true,
+  "test_game_brier": {
+    "(20267240, 0)": {
+      "constant": 0.01817564662390699,
+      "difference": -9.180725707361864e-05,
+      "model": 0.01808383936683337
+    },
+    "(20267241, 1)": {
+      "constant": 0.018240525810555977,
+      "difference": -0.00017024017870426178,
+      "model": 0.018070285631851715
+    },
+    "(20267242, 2)": {
+      "constant": 0.016144430000657357,
+      "difference": -9.685308368016787e-05,
+      "model": 0.01604757691697719
+    },
+    "(20267243, 3)": {
+      "constant": 0.019174785260111092,
+      "difference": -0.00012239105999469618,
+      "model": 0.019052394200116396
+    },
+    "(20267244, 4)": {
+      "constant": 0.018120748514775187,
+      "difference": -7.967807603283597e-05,
+      "model": 0.01804107043874235
+    },
+    "(20267245, 0)": {
+      "constant": 0.017818810728689034,
+      "difference": -0.00013775859648982453,
+      "model": 0.01768105213219921
+    },
+    "(20267246, 1)": {
+      "constant": 0.019408350514078684,
+      "difference": -0.00024349830875342732,
+      "model": 0.019164852205325256
+    },
+    "(20267247, 2)": {
+      "constant": 0.018629800485955042,
+      "difference": -0.00014325070448896818,
+      "model": 0.018486549781466074
+    },
+    "(20267248, 3)": {
+      "constant": 0.01901907545768402,
+      "difference": -0.00012836960906332379,
+      "model": 0.018890705848620695
+    },
+    "(20267249, 4)": {
+      "constant": 0.017132589257716272,
+      "difference": -0.0001047694554122576,
+      "model": 0.017027819802304014
+    },
+    "(20267250, 0)": {
+      "constant": 0.01888931666811307,
+      "difference": -0.00019773913340435934,
+      "model": 0.018691577534708712
+    },
+    "(20267251, 1)": {
+      "constant": 0.018240525979887356,
+      "difference": -0.0001541279595006599,
+      "model": 0.018086398020386696
+    },
+    "(20267252, 2)": {
+      "constant": 0.01707270100649277,
+      "difference": -0.0001800239287232143,
+      "model": 0.016892677077769556
+    },
+    "(20267253, 3)": {
+      "constant": 0.020887595042586325,
+      "difference": -0.00019228663295507362,
+      "model": 0.02069530840963125
+    },
+    "(20267254, 4)": {
+      "constant": 0.016034634861474235,
+      "difference": -0.00013743628126879417,
+      "model": 0.01589719858020544
+    }
+  },
+  "test_game_groups": 15,
+  "test_integrity": {
+    "skipped_out_of_pool_transitions": 3
+  },
+  "test_rows": 188,
+  "test_transitions": 170,
+  "training_game_groups": 60,
+  "training_integrity": {
+    "skipped_out_of_pool_transitions": 1
+  },
+  "training_rows": 708,
+  "training_target_prevalence": 0.018272368237376213,
+  "training_transitions": 647,
+  "validation_data_opened": false
+}

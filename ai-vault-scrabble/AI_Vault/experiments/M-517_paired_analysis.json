@@ -1,0 +1,63 @@
+{
+  "experiment_id": "M-517",
+  "status": "INVALID_SCREEN_INTEGRITY_FAILURE",
+  "interpretation": "Exploration screen only; no strength or promotion claim.",
+  "seeds": [
+    20269633,
+    20269634,
+    20269635,
+    20269636,
+    20269637
+  ],
+  "paired_spread_differences_treatment_minus_control": [
+    38.0,
+    -266.0,
+    -20.0,
+    -212.0,
+    180.0
+  ],
+  "paired_mean_difference": -56.0,
+  "paired_t95_df4": [
+    -283.4855860808706,
+    171.4855860808706
+  ],
+  "paired_signs": [
+    2,
+    3,
+    0
+  ],
+  "integrity_valid": false,
+  "arms": {
+    "control": {
+      "mean_spread": 113.8,
+      "wins_draws_losses": [
+        5,
+        0,
+        0
+      ],
+      "search_decision_median_ms": 932.96,
+      "search_decision_max_ms": 1153.837,
+      "macondo_decision_median_ms": 3139.2070000000003,
+      "depth2_full_trials": 6241,
+      "depth2_cap_hits": 37,
+      "decision_deadline_overruns": 0,
+      "truncated_games": 0
+    },
+    "treatment": {
+      "mean_spread": 57.8,
+      "wins_draws_losses": [
+        3,
+        0,
+        2
+      ],
+      "search_decision_median_ms": 934.0035,
+      "search_decision_max_ms": 1244.497,
+      "macondo_decision_median_ms": 3117.657,
+      "depth2_full_trials": 1338,
+      "depth2_cap_hits": 54,
+      "decision_deadline_overruns": 1,
+      "truncated_games": 0
+    }
+  },
+  "combined_wall_seconds": 462.49144919984974
+}

@@ -174,6 +174,9 @@ def cgp_bot_timeout_seconds(spec: MacondoOpponentSpec) -> float:
 
 
 def cgp_bot_helper_path(macondo_dir: Path) -> Path:
+    override = os.environ.get("MACONDO_CGP_BOT_EXE")
+    if override:
+        return Path(override).expanduser().resolve()
     return macondo_dir.parent / "macondo-cgp-bot.exe"
 
 

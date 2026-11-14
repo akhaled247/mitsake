@@ -1,0 +1,15 @@
+{
+  "experiment_id": "M-537",
+  "attempt": "retry2",
+  "status": "OUTER_TIMEOUT_NO_RESULT_CAPTURE",
+  "registered_outer_timeout_seconds": 15,
+  "observed_tool_result": "subprocess.run raised subprocess.TimeoutExpired after 15 seconds; runner terminated before writing probe JSON. No inference telemetry or parity result captured.",
+  "command": [
+    ".tools/macondo-cgp-bot-v0.13.9-history-aware.exe",
+    "M-537_retry1_target.cgp",
+    "SIMMING_INFER_BOT",
+    "M-537_retry1_history.gcg"
+  ],
+  "process_control": "Python subprocess timeout killed child; no persistent process was left running.",
+  "interpretation": "No claim about parity or inference outcome."
+}

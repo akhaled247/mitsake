@@ -1,0 +1,137 @@
+{
+  "schema_version": 1,
+  "experiment_id": "M-400",
+  "phase": "precollection implementation/configuration freeze",
+  "seeds": [
+    20267020,
+    20267059
+  ],
+  "collector_command": [
+    ".\\.venv\\Scripts\\python.exe",
+    "-u",
+    "scripts/m396_watchdog.py",
+    "--trace",
+    "..\\ai-vault-scrabble\\AI_Vault\\experiments\\traces\\M-400_observation_20267020.jsonl",
+    "--progress",
+    "..\\ai-vault-scrabble\\AI_Vault\\experiments\\M-400_watchdog_progress.jsonl",
+    "--games",
+    "40",
+    "--per-game-timeout",
+    "1200",
+    "--whole-run-cap",
+    "14400",
+    "--kill-reap",
+    "5",
+    "--",
+    ".\\.venv\\Scripts\\python.exe",
+    "-u",
+    "scripts/ex043_macondo_panel.py",
+    "--base-seed",
+    "20267020",
+    "--games",
+    "40",
+    "--experiment-id",
+    "M-400-observation",
+    "--macondo-opponent",
+    "macondo-simming",
+    "--json-out",
+    "..\\ai-vault-scrabble\\AI_Vault\\experiments\\bench-external\\M-400_observation_20267020_40games.json",
+    "--turn-jsonl-out",
+    "..\\ai-vault-scrabble\\AI_Vault\\experiments\\traces\\M-400_observation_20267020.jsonl",
+    "--include-search-rack-in-turns",
+    "--search-trials",
+    "48",
+    "--search-candidates",
+    "12",
+    "--search-rollout-depth",
+    "2",
+    "--search-rollout-depth-ms-cap",
+    "6000",
+    "--search-exact-endgame-tile-threshold",
+    "6",
+    "--search-depth2-objective",
+    "spread",
+    "--search-depth2-transition",
+    "legacy",
+    "--search-depth2-rack-sampling",
+    "uniform",
+    "--search-clock-policy",
+    "flat",
+    "--search-depth2-allocator",
+    "uniform"
+  ],
+  "serial_games": 40,
+  "watchdog": {
+    "per_game_seconds": 1200,
+    "whole_seconds": 14400,
+    "kill_reap_seconds": 5
+  },
+  "hashes": {
+    "prereg_json": {
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-400_two-finalist_evidence_preregistration.json",
+      "sha256": "cb092a47838407655250d5ba5415c3e082ac16459a78f7be11da8a51910a5000"
+    },
+    "prereg_md": {
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-400_two-finalist_evidence_preregistration.md",
+      "sha256": "90e5e495f8eefc70763f06c26733f211a1a3bf1cf472ba215a3015e7921cc701"
+    },
+    "runner": {
+      "path": "mitsake/scripts/m400_fresh_trace_analysis.py",
+      "sha256": "589c61fc9233ef8b13d031b593f4e0d18bb4d84354abf4b672dc995d1db0fd47"
+    },
+    "worker": {
+      "path": "mitsake/scripts/m400_protected_worker.py",
+      "sha256": "10a37d57e5d9ff53a12a2b1378322adbd42fd2d3b9d1cf093b0312810acf918e"
+    },
+    "method": {
+      "path": "mitsake/scripts/m400_two_finalist_method.py",
+      "sha256": "99bb097bc8d71986bfbe0c2fe833b5ea2472ec050229392f6277384728de98be"
+    },
+    "tests": {
+      "path": "mitsake/tests/test_m400_two_finalist_gate.py",
+      "sha256": "8c9d75d541b697084bf5905b4610299904cb2ef0343b0e423c1469dbaa4c9795"
+    },
+    "watchdog": {
+      "path": "mitsake/scripts/m396_watchdog.py",
+      "sha256": "7b5429acdbaf697f013ed713354559da278a6183576996213266e5dec95560b6"
+    },
+    "watchdog_helper": {
+      "path": "mitsake/scripts/m395_bounded_panel_probe.py",
+      "sha256": "d383f9833629523b32fe29890d8f101de259ba7302d4776b4ade82197b3c32aa"
+    },
+    "collector": {
+      "path": "mitsake/scripts/ex043_macondo_panel.py",
+      "sha256": "87ca68fc46079ede4c3342a56f4a1548cf06f20205f67b7018f597f1a71fcfef"
+    },
+    "bench_wrapper": {
+      "path": "mitsake/scripts/run_bench_external.py",
+      "sha256": "ba9769a6dbacef1d8a5a6ebc33c31046cb4c1e8a979e741d4124fc06648001ff"
+    },
+    "audit": {
+      "path": "mitsake/scripts/m310_live_data_audit.py",
+      "sha256": "719c2135d712ccce5a6983ea4010f6dc2c3a812dd6dccfb309c1fc9204b5a124"
+    },
+    "candidate_support": {
+      "path": "mitsake/scripts/m388_candidate_support.py",
+      "sha256": "413de08b2703a160b76ba1f8bfb4de486c9be0e5da8f5f38ba36b9f834490d73"
+    },
+    "root_support": {
+      "path": "mitsake/scripts/m377_paired_sequential_move_identification.py",
+      "sha256": "dade1e601c7a97f926c8f9894b7d6849b81e3500e8e8d522dcf92bc5a25ecd17"
+    },
+    "native_bridge": {
+      "path": "mitsake/scrabble_engine/native_bridge.py",
+      "sha256": "f8ed4f05178ad4ecaaf8ec7dff5f3edab844a424ff33c20f262340c349098a84"
+    },
+    "native_extension": {
+      "path": "mitsake/.venv/Lib/site-packages/scrabble_native/scrabble_native.cp313-win_amd64.pyd",
+      "sha256": "13f62979015b316690c8fc185604088da9539d24dd5907c5963cb0794cc5ae26"
+    },
+    "native_release_dll": {
+      "path": "mitsake/scrabble_native/target/release/scrabble_native.dll",
+      "sha256": "13f62979015b316690c8fc185604088da9539d24dd5907c5963cb0794cc5ae26"
+    }
+  },
+  "no_retries": true,
+  "environment": "All Python commands use mitsake/.venv; verified scrabble_native export last_depth2_root_movegen_ms is present."
+}

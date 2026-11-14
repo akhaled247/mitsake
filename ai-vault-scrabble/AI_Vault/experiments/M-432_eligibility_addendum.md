@@ -1,0 +1,7 @@
+# M-432 eligibility addendum, preregistered before move-level analysis
+
+The frozen public-trace audit found six eligible `bag_count=0` / combined-rack-tiles-≤6 decisions in training (across three game groups) and zero in validation. Validation has five bag-empty rows, but each has at least seven combined rack tiles. Per the original M-432 preregistration, this is a validation feasibility failure; do not inspect move choices or report a validation treatment effect.
+
+One training-only diagnostic is authorized to extract mechanism information from the six eligible states. Compare the already frozen default-off baseline and M431 opt-in treatment on every eligible training row, once each, using 5,750ms solver and 6,000ms decision budgets. Score both returned moves by exact continuation from the actual side to move. Apply a one-hour total analysis cap and stop without a complete summary if reached. No tuning, row exclusion, or change to M432 validation criteria. This training result is descriptive only and cannot validate generalization or competitive strength. Preserve validation traces unopened at the action/candidate-value level.
+
+The low validation eligibility is consistent with the current exact threshold being restrictive: all five validation games reached an empty bag, but their two rack sizes summed to 7–10 tiles. M433 or later must use a separately preregistered mechanism and fresh seeds if exploring a wider/targeted exact-solving regime.

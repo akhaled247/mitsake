@@ -1,0 +1,2233 @@
+{
+  "schema_version": 1,
+  "experiment_id": "M-333",
+  "purpose": "held-out ESS-triggered sequential posterior mechanism screen; no strength claim",
+  "trace_path": "ai-vault-scrabble\\AI_Vault\\experiments\\traces\\M-333_local_softmax_states_333000.jsonl",
+  "selected_positions": 40,
+  "completed_positions": 40,
+  "errors": [],
+  "threshold": 45.0,
+  "batch_size": 16,
+  "start_budget": 64,
+  "max_budget": 128,
+  "complete": true,
+  "adaptive_root_agreements_vs_128": 37,
+  "adaptive_root_agreement_rate_vs_128": 0.925,
+  "adaptive_root_agreements_vs_64": 33,
+  "mean_particles": {
+    "fixed64": 64,
+    "adaptive": 103.2,
+    "fixed128": 128
+  },
+  "mean_inference_ms": {
+    "fixed64": 238.40778748271987,
+    "adaptive": 244.27446000627242,
+    "fixed128": 296.1477274715435
+  },
+  "adaptive_update_savings_vs_128": 0.17516010643794488,
+  "adaptive_fallbacks": 0,
+  "adaptive_cap_parity_failures": 0,
+  "screen_passed": false,
+  "positions": [
+    {
+      "key": "333000:0:9",
+      "game_seed": 333000,
+      "game_index": 0,
+      "reply_turn_index": 9,
+      "order": [
+        "fixed64",
+        "adaptive",
+        "fixed128"
+      ],
+      "errors": null,
+      "particles": {
+        "fixed64": 64,
+        "adaptive": 128,
+        "fixed128": 128
+      },
+      "ess": {
+        "fixed64": 8.299449235064113,
+        "adaptive": 18.920030240325637,
+        "fixed128": 18.920030240325637
+      },
+      "adaptive_batches": 5,
+      "adaptive_stop_reason": "max_particle_budget",
+      "fallbacks": {
+        "fixed64": null,
+        "adaptive": null,
+        "fixed128": null
+      },
+      "inference_ms": {
+        "fixed64": 3456.9924999959767,
+        "adaptive": 125.45690010301769,
+        "fixed128": 82.03030005097389
+      },
+      "decision_ms": {
+        "fixed64": 7003.655900014564,
+        "adaptive": 5127.057299949229,
+        "fixed128": 5011.509200092405
+      },
+      "root_gen_ms": {
+        "fixed64": 3525.257800007239,
+        "adaptive": 4980.551999993622,
+        "fixed128": 4908.626699820161
+      },
+      "root_action": {
+        "fixed64": "Move(kind='play', placements=(Placement(row=8, col=14, letter='F', is_blank=False), Placement(row=9, col=14, letter='O', is_blank=False), Placement(row=10, col=14, letter='H', is_blank=False)), score=17, words=('FOH', 'GO', 'AH'), main_word='FOH', direction='V', row=8, col=14, exchange=())",
+        "adaptive": "Move(kind='play', placements=(Placement(row=8, col=14, letter='F', is_blank=False), Placement(row=9, col=14, letter='O', is_blank=False), Placement(row=10, col=14, letter='H', is_blank=False)), score=17, words=('FOH', 'GO', 'AH'), main_word='FOH', direction='V', row=8, col=14, exchange=())",
+        "fixed128": "Move(kind='play', placements=(Placement(row=8, col=14, letter='F', is_blank=False), Placement(row=9, col=14, letter='O', is_blank=False), Placement(row=10, col=14, letter='H', is_blank=False)), score=17, words=('FOH', 'GO', 'AH'), main_word='FOH', direction='V', row=8, col=14, exchange=())"
+      },
+      "adaptive_agrees_64": true,
+      "adaptive_agrees_128": true,
+      "posterior_tv_adaptive_vs_128": 0.0,
+      "adaptive_vs_128_weight_max_abs_error": 0.0,
+      "adaptive_cap_parity_required": true,
+      "adaptive_cap_parity_passed": true
+    },
+    {
+      "key": "333000:0:11",
+      "game_seed": 333000,
+      "game_index": 0,
+      "reply_turn_index": 11,
+      "order": [
+        "fixed128",
+        "adaptive",
+        "fixed64"
+      ],
+      "errors": null,
+      "particles": {
+        "fixed64": 64,
+        "adaptive": 128,
+        "fixed128": 128
+      },
+      "ess": {
+        "fixed64": 20.483562528972826,
+        "adaptive": 36.11380986848578,
+        "fixed128": 36.11380986848578
+      },
+      "adaptive_batches": 5,
+      "adaptive_stop_reason": "max_particle_budget",
+      "fallbacks": {
+        "fixed64": null,
+        "adaptive": null,
+        "fixed128": null
+      },
+      "inference_ms": {
+        "fixed64": 39.498299825936556,
+        "adaptive": 106.75210016779602,
+        "fixed128": 66.9927999842912
+      },
+      "decision_ms": {
+        "fixed64": 6186.722100013867,
+        "adaptive": 6222.818400012329,
+        "fixed128": 6417.960899882019
+      },
+      "root_gen_ms": {
+        "fixed64": 6124.528200132772,
+        "adaptive": 6095.687499968335,
+        "fixed128": 6330.598099855706
+      },
+      "root_action": {
+        "fixed64": "Move(kind='play', placements=(Placement(row=14, col=6, letter='F', is_blank=False), Placement(row=14, col=7, letter='E', is_blank=False)), score=35, words=('FE', 'EF', 'WE'), main_word='FE', direction='H', row=14, col=6, exchange=())",
+        "adaptive": "Move(kind='play', placements=(Placement(row=14, col=6, letter='F', is_blank=False), Placement(row=14, col=7, letter='E', is_blank=False)), score=35, words=('FE', 'EF', 'WE'), main_word='FE', direction='H', row=14, col=6, exchange=())",
+        "fixed128": "Move(kind='play', placements=(Placement(row=14, col=6, letter='F', is_blank=False), Placement(row=14, col=7, letter='E', is_blank=False)), score=35, words=('FE', 'EF', 'WE'), main_word='FE', direction='H', row=14, col=6, exchange=())"
+      },
+      "adaptive_agrees_64": true,
+      "adaptive_agrees_128": true,
+      "posterior_tv_adaptive_vs_128": 0.0,
+      "adaptive_vs_128_weight_max_abs_error": 0.0,
+      "adaptive_cap_parity_required": true,
+      "adaptive_cap_parity_passed": true
+    },
+    {
+      "key": "333001:1:9",
+      "game_seed": 333001,
+      "game_index": 1,
+      "reply_turn_index": 9,
+      "order": [
+        "fixed64",
+        "adaptive",
+        "fixed128"
+      ],
+      "errors": null,
+      "particles": {
+        "fixed64": 64,
+        "adaptive": 128,
+        "fixed128": 128
+      },
+      "ess": {
+        "fixed64": 5.164586900475113,
+        "adaptive": 12.289532028340483,
+        "fixed128": 12.289532028340483
+      },
+      "adaptive_batches": 5,
+      "adaptive_stop_reason": "max_particle_budget",
+      "fallbacks": {
+        "fixed64": null,
+        "adaptive": null,
+        "fixed128": null
+      },
+      "inference_ms": {
+        "fixed64": 63.560100039467216,
+        "adaptive": 171.61850002594292,
+        "fixed128": 122.61970015242696
+      },
+      "decision_ms": {
+        "fixed64": 5109.231299953535,
+        "adaptive": 5392.436999827623,
+        "fixed128": 5357.758999802172
+      },
+      "root_gen_ms": {
+        "fixed64": 5025.063100038096,
+        "adaptive": 5197.5408999715,
+        "fixed128": 5213.51999999024
+      },
+      "root_action": {
+        "fixed64": "Move(kind='play', placements=(Placement(row=7, col=0, letter='F', is_blank=False), Placement(row=8, col=0, letter='I', is_blank=False), Placement(row=10, col=0, letter='T', is_blank=False), Placement(row=11, col=0, letter='I', is_blank=False), Placement(row=12, col=0, letter='O', is_blank=False), Placement(row=13, col=0, letter='N', is_blank=False), Placement(row=14, col=0, letter='S', is_blank=False)), score=176, words=('FICTIONS',), main_word='FICTIONS', direction='V', row=7, col=0, exchange=())",
+        "adaptive": "Move(kind='play', placements=(Placement(row=7, col=0, letter='F', is_blank=False), Placement(row=8, col=0, letter='I', is_blank=False), Placement(row=10, col=0, letter='T', is_blank=False), Placement(row=11, col=0, letter='I', is_blank=False), Placement(row=12, col=0, letter='O', is_blank=False), Placement(row=13, col=0, letter='N', is_blank=False), Placement(row=14, col=0, letter='S', is_blank=False)), score=176, words=('FICTIONS',), main_word='FICTIONS', direction='V', row=7, col=0, exchange=())",
+        "fixed128": "Move(kind='play', placements=(Placement(row=7, col=0, letter='F', is_blank=False), Placement(row=8, col=0, letter='I', is_blank=False), Placement(row=10, col=0, letter='T', is_blank=False), Placement(row=11, col=0, letter='I', is_blank=False), Placement(row=12, col=0, letter='O', is_blank=False), Placement(row=13, col=0, letter='N', is_blank=False), Placement(row=14, col=0, letter='S', is_blank=False)), score=176, words=('FICTIONS',), main_word='FICTIONS', direction='V', row=7, col=0, exchange=())"
+      },
+      "adaptive_agrees_64": true,
+      "adaptive_agrees_128": true,
+      "posterior_tv_adaptive_vs_128": 0.0,
+      "adaptive_vs_128_weight_max_abs_error": 0.0,
+      "adaptive_cap_parity_required": true,
+      "adaptive_cap_parity_passed": true
+    },
+    {
+      "key": "333001:1:11",
+      "game_seed": 333001,
+      "game_index": 1,
+      "reply_turn_index": 11,
+      "order": [
+        "fixed128",
+        "adaptive",
+        "fixed64"
+      ],
+      "errors": null,
+      "particles": {
+        "fixed64": 64,
+        "adaptive": 64,
+        "fixed128": 128
+      },
+      "ess": {
+        "fixed64": 64.0,
+        "adaptive": 64.0,
+        "fixed128": 128.0
+      },
+      "adaptive_batches": 1,
+      "adaptive_stop_reason": "ess_threshold",
+      "fallbacks": {
+        "fixed64": null,
+        "adaptive": null,
+        "fixed128": null
+      },
+      "inference_ms": {
+        "fixed64": 135.84429980255663,
+        "adaptive": 138.7109998613596,
+        "fixed128": 275.1120999455452
+      },
+      "decision_ms": {
+        "fixed64": 4808.852500049397,
+        "adaptive": 4766.232500085607,
+        "fixed128": 5032.256999984384
+      },
+      "root_gen_ms": {
+        "fixed64": 4650.907600065693,
+        "adaptive": 4606.037899851799,
+        "fixed128": 4735.666599823162
+      },
+      "root_action": {
+        "fixed64": "Move(kind='play', placements=(Placement(row=9, col=13, letter='H', is_blank=False), Placement(row=10, col=13, letter='I', is_blank=False), Placement(row=11, col=13, letter='D', is_blank=False), Placement(row=12, col=13, letter='E', is_blank=False), Placement(row=13, col=13, letter='R', is_blank=False)), score=58, words=('HIDER', 'HI', 'IN', 'DA', 'ES', 'RE'), main_word='HIDER', direction='V', row=9, col=13, exchange=())",
+        "adaptive": "Move(kind='play', placements=(Placement(row=9, col=13, letter='H', is_blank=False), Placement(row=10, col=13, letter='I', is_blank=False), Placement(row=11, col=13, letter='D', is_blank=False), Placement(row=12, col=13, letter='E', is_blank=False), Placement(row=13, col=13, letter='R', is_blank=False)), score=58, words=('HIDER', 'HI', 'IN', 'DA', 'ES', 'RE'), main_word='HIDER', direction='V', row=9, col=13, exchange=())",
+        "fixed128": "Move(kind='play', placements=(Placement(row=9, col=13, letter='H', is_blank=False), Placement(row=10, col=13, letter='I', is_blank=False), Placement(row=11, col=13, letter='D', is_blank=False), Placement(row=12, col=13, letter='E', is_blank=False), Placement(row=13, col=13, letter='R', is_blank=False)), score=58, words=('HIDER', 'HI', 'IN', 'DA', 'ES', 'RE'), main_word='HIDER', direction='V', row=9, col=13, exchange=())"
+      },
+      "adaptive_agrees_64": true,
+      "adaptive_agrees_128": true,
+      "posterior_tv_adaptive_vs_128": 0.5,
+      "adaptive_vs_128_weight_max_abs_error": 0.0078125,
+      "adaptive_cap_parity_required": false,
+      "adaptive_cap_parity_passed": true
+    },
+    {
+      "key": "333002:2:9",
+      "game_seed": 333002,
+      "game_index": 2,
+      "reply_turn_index": 9,
+      "order": [
+        "fixed64",
+        "adaptive",
+        "fixed128"
+      ],
+      "errors": null,
+      "particles": {
+        "fixed64": 64,
+        "adaptive": 128,
+        "fixed128": 128
+      },
+      "ess": {
+        "fixed64": 25.084286019375355,
+        "adaptive": 45.40018073647396,
+        "fixed128": 45.40018073647396
+      },
+      "adaptive_batches": 5,
+      "adaptive_stop_reason": "ess_threshold",
+      "fallbacks": {
+        "fixed64": null,
+        "adaptive": null,
+        "fixed128": null
+      },
+      "inference_ms": {
+        "fixed64": 120.88779988698661,
+        "adaptive": 256.90839998424053,
+        "fixed128": 214.19069985859096
+      },
+      "decision_ms": {
+        "fixed64": 3492.7443000487983,
+        "adaptive": 3583.5757001768798,
+        "fixed128": 3506.6035999916494
+      },
+      "root_gen_ms": {
+        "fixed64": 3350.6376000586897,
+        "adaptive": 3303.7878000177443,
+        "fixed128": 3270.1499999966472
+      },
+      "root_action": {
+        "fixed64": "Move(kind='play', placements=(Placement(row=4, col=10, letter='H', is_blank=False), Placement(row=5, col=10, letter='E', is_blank=False)), score=22, words=('HE', 'UH', 'TE'), main_word='HE', direction='V', row=4, col=10, exchange=())",
+        "adaptive": "Move(kind='play', placements=(Placement(row=10, col=7, letter='H', is_blank=False), Placement(row=11, col=7, letter='E', is_blank=False), Placement(row=12, col=7, letter='A', is_blank=False), Placement(row=13, col=7, letter='L', is_blank=False)), score=21, words=('HEAL', 'EH', 'RE', 'YA'), main_word='HEAL', direction='V', row=10, col=7, exchange=())",
+        "fixed128": "Move(kind='play', placements=(Placement(row=10, col=7, letter='H', is_blank=False), Placement(row=11, col=7, letter='E', is_blank=False), Placement(row=12, col=7, letter='A', is_blank=False), Placement(row=13, col=7, letter='L', is_blank=False)), score=21, words=('HEAL', 'EH', 'RE', 'YA'), main_word='HEAL', direction='V', row=10, col=7, exchange=())"
+      },
+      "adaptive_agrees_64": false,
+      "adaptive_agrees_128": true,
+      "posterior_tv_adaptive_vs_128": 0.0,
+      "adaptive_vs_128_weight_max_abs_error": 0.0,
+      "adaptive_cap_parity_required": true,
+      "adaptive_cap_parity_passed": true
+    },
+    {
+      "key": "333002:2:11",
+      "game_seed": 333002,
+      "game_index": 2,
+      "reply_turn_index": 11,
+      "order": [
+        "fixed128",
+        "adaptive",
+        "fixed64"
+      ],
+      "errors": null,
+      "particles": {
+        "fixed64": 64,
+        "adaptive": 64,
+        "fixed128": 128
+      },
+      "ess": {
+        "fixed64": 64.0,
+        "adaptive": 64.0,
+        "fixed128": 128.0
+      },
+      "adaptive_batches": 1,
+      "adaptive_stop_reason": "ess_threshold",
+      "fallbacks": {
+        "fixed64": null,
+        "adaptive": null,
+        "fixed128": null
+      },
+      "inference_ms": {
+        "fixed64": 130.9303999878466,
+        "adaptive": 137.41800002753735,
+        "fixed128": 257.57739995606244
+      },
+      "decision_ms": {
+        "fixed64": 3022.504399996251,
+        "adaptive": 3186.461800010875,
+        "fixed128": 3250.58629992418
+      },
+      "root_gen_ms": {
+        "fixed64": 2870.4691999591887,
+        "adaptive": 3028.3940001390874,
+        "fixed128": 2971.466700080782
+      },
+      "root_action": {
+        "fixed64": "Move(kind='play', placements=(Placement(row=0, col=11, letter='B', is_blank=False), Placement(row=0, col=12, letter='E', is_blank=False), Placement(row=0, col=13, letter='A', is_blank=False), Placement(row=0, col=14, letter='L', is_blank=False)), score=39, words=('BEAL', 'BI', 'EN', 'AG'), main_word='BEAL', direction='H', row=0, col=11, exchange=())",
+        "adaptive": "Move(kind='play', placements=(Placement(row=0, col=11, letter='B', is_blank=False), Placement(row=0, col=12, letter='E', is_blank=False), Placement(row=0, col=13, letter='A', is_blank=False), Placement(row=0, col=14, letter='L', is_blank=False)), score=39, words=('BEAL', 'BI', 'EN', 'AG'), main_word='BEAL', direction='H', row=0, col=11, exchange=())",
+        "fixed128": "Move(kind='play', placements=(Placement(row=0, col=11, letter='B', is_blank=False), Placement(row=0, col=12, letter='E', is_blank=False), Placement(row=0, col=13, letter='A', is_blank=False), Placement(row=0, col=14, letter='L', is_blank=False)), score=39, words=('BEAL', 'BI', 'EN', 'AG'), main_word='BEAL', direction='H', row=0, col=11, exchange=())"
+      },
+      "adaptive_agrees_64": true,
+      "adaptive_agrees_128": true,
+      "posterior_tv_adaptive_vs_128": 0.5,
+      "adaptive_vs_128_weight_max_abs_error": 0.0078125,
+      "adaptive_cap_parity_required": false,
+      "adaptive_cap_parity_passed": true
+    },
+    {
+      "key": "333003:3:9",
+      "game_seed": 333003,
+      "game_index": 3,
+      "reply_turn_index": 9,
+      "order": [
+        "fixed64",
+        "adaptive",
+        "fixed128"
+      ],
+      "errors": null,
+      "particles": {
+        "fixed64": 64,
+        "adaptive": 96,
+        "fixed128": 128
+      },
+      "ess": {
+        "fixed64": 33.65219512463067,
+        "adaptive": 49.42388369858673,
+        "fixed128": 66.78277939703038
+      },
+      "adaptive_batches": 3,
+      "adaptive_stop_reason": "ess_threshold",
+      "fallbacks": {
+        "fixed64": null,
+        "adaptive": null,
+        "fixed128": null
+      },
+      "inference_ms": {
+        "fixed64": 115.18209986388683,
+        "adaptive": 207.04129990190268,
+        "fixed128": 233.0984000582248
+      },
+      "decision_ms": {
+        "fixed64": 6020.524200052023,
+        "adaptive": 6017.105200095102,
+        "fixed128": 5941.633500158787
+      },
+      "root_gen_ms": {
+        "fixed64": 5884.767699986696,
+        "adaptive": 5789.83290004544,
+        "fixed128": 5685.546899912879
+      },
+      "root_action": {
+        "fixed64": "Move(kind='play', placements=(Placement(row=1, col=13, letter='B', is_blank=False), Placement(row=3, col=13, letter='A', is_blank=False), Placement(row=4, col=13, letter='L', is_blank=False), Placement(row=5, col=13, letter='Y', is_blank=False)), score=49, words=('BIALY', 'BI', 'AY'), main_word='BIALY', direction='V', row=1, col=13, exchange=())",
+        "adaptive": "Move(kind='play', placements=(Placement(row=1, col=13, letter='B', is_blank=False), Placement(row=3, col=13, letter='A', is_blank=False), Placement(row=4, col=13, letter='L', is_blank=False), Placement(row=5, col=13, letter='Y', is_blank=False)), score=49, words=('BIALY', 'BI', 'AY'), main_word='BIALY', direction='V', row=1, col=13, exchange=())",
+        "fixed128": "Move(kind='play', placements=(Placement(row=1, col=13, letter='B', is_blank=False), Placement(row=3, col=13, letter='A', is_blank=False), Placement(row=4, col=13, letter='L', is_blank=False), Placement(row=5, col=13, letter='Y', is_blank=False)), score=49, words=('BIALY', 'BI', 'AY'), main_word='BIALY', direction='V', row=1, col=13, exchange=())"
+      },
+      "adaptive_agrees_64": true,
+      "adaptive_agrees_128": true,
+      "posterior_tv_adaptive_vs_128": 0.2804663581101895,
+      "adaptive_vs_128_weight_max_abs_error": 0.03265781739832651,
+      "adaptive_cap_parity_required": false,
+      "adaptive_cap_parity_passed": true
+    },
+    {
+      "key": "333003:3:11",
+      "game_seed": 333003,
+      "game_index": 3,
+      "reply_turn_index": 11,
+      "order": [
+        "fixed128",
+        "adaptive",
+        "fixed64"
+      ],
+      "errors": null,
+      "particles": {
+        "fixed64": 64,
+        "adaptive": 128,
+        "fixed128": 128
+      },
+      "ess": {
+        "fixed64": 28.373056751136733,
+        "adaptive": 50.35609020887379,
+        "fixed128": 50.35609020887379
+      },
+      "adaptive_batches": 5,
+      "adaptive_stop_reason": "ess_threshold",
+      "fallbacks": {
+        "fixed64": null,
+        "adaptive": null,
+        "fixed128": null
+      },
+      "inference_ms": {
+        "fixed64": 108.10680012218654,
+        "adaptive": 369.31369989179075,
+        "fixed128": 324.75929986685514
+      },
+      "decision_ms": {
+        "fixed64": 6053.539599990472,
+        "adaptive": 6583.54949997738,
+        "fixed128": 6681.84269987978
+      },
+      "root_gen_ms": {
+        "fixed64": 5923.727100016549,
+        "adaptive": 6192.964599933475,
+        "fixed128": 6336.12440014258
+      },
+      "root_action": {
+        "fixed64": "Move(kind='play', placements=(Placement(row=11, col=0, letter='R', is_blank=False), Placement(row=11, col=1, letter='U', is_blank=False), Placement(row=11, col=2, letter='I', is_blank=False), Placement(row=11, col=3, letter='N', is_blank=False)), score=22, words=('RUIN', 'WEN'), main_word='RUIN', direction='H', row=11, col=0, exchange=())",
+        "adaptive": "Move(kind='play', placements=(Placement(row=11, col=0, letter='R', is_blank=False), Placement(row=11, col=1, letter='U', is_blank=False), Placement(row=11, col=2, letter='I', is_blank=False), Placement(row=11, col=3, letter='N', is_blank=False)), score=22, words=('RUIN', 'WEN'), main_word='RUIN', direction='H', row=11, col=0, exchange=())",
+        "fixed128": "Move(kind='play', placements=(Placement(row=11, col=0, letter='R', is_blank=False), Placement(row=11, col=1, letter='U', is_blank=False), Placement(row=11, col=2, letter='I', is_blank=False), Placement(row=11, col=3, letter='N', is_blank=False)), score=22, words=('RUIN', 'WEN'), main_word='RUIN', direction='H', row=11, col=0, exchange=())"
+      },
+      "adaptive_agrees_64": true,
+      "adaptive_agrees_128": true,
+      "posterior_tv_adaptive_vs_128": 0.0,
+      "adaptive_vs_128_weight_max_abs_error": 0.0,
+      "adaptive_cap_parity_required": true,
+      "adaptive_cap_parity_passed": true
+    },
+    {
+      "key": "333004:4:9",
+      "game_seed": 333004,
+      "game_index": 4,
+      "reply_turn_index": 9,
+      "order": [
+        "fixed64",
+        "adaptive",
+        "fixed128"
+      ],
+      "errors": null,
+      "particles": {
+        "fixed64": 64,
+        "adaptive": 128,
+        "fixed128": 128
+      },
+      "ess": {
+        "fixed64": 20.501617298609343,
+        "adaptive": 34.11470167885918,
+        "fixed128": 34.11470167885918
+      },
+      "adaptive_batches": 5,
+      "adaptive_stop_reason": "max_particle_budget",
+      "fallbacks": {
+        "fixed64": null,
+        "adaptive": null,
+        "fixed128": null
+      },
+      "inference_ms": {
+        "fixed64": 99.08150020055473,
+        "adaptive": 247.21250007860363,
+        "fixed128": 194.67750005424023
+      },
+      "decision_ms": {
+        "fixed64": 5452.731300145388,
+        "adaptive": 5627.024800051004,
+        "fixed128": 5646.055599907413
+      },
+      "root_gen_ms": {
+        "fixed64": 5332.401999970898,
+        "adaptive": 5356.978900032118,
+        "fixed128": 5428.526799893007
+      },
+      "root_action": {
+        "fixed64": "Move(kind='play', placements=(Placement(row=9, col=13, letter='G', is_blank=False), Placement(row=10, col=13, letter='E', is_blank=False), Placement(row=11, col=13, letter='S', is_blank=False), Placement(row=12, col=13, letter='S', is_blank=False), Placement(row=13, col=13, letter='O', is_blank=False)), score=41, words=('GESSO', 'EFS', 'BOTAS', 'BO'), main_word='GESSO', direction='V', row=9, col=13, exchange=())",
+        "adaptive": "Move(kind='play', placements=(Placement(row=9, col=13, letter='G', is_blank=False), Placement(row=10, col=13, letter='E', is_blank=False), Placement(row=11, col=13, letter='S', is_blank=False), Placement(row=12, col=13, letter='S', is_blank=False), Placement(row=13, col=13, letter='O', is_blank=False)), score=41, words=('GESSO', 'EFS', 'BOTAS', 'BO'), main_word='GESSO', direction='V', row=9, col=13, exchange=())",
+        "fixed128": "Move(kind='play', placements=(Placement(row=9, col=13, letter='G', is_blank=False), Placement(row=10, col=13, letter='E', is_blank=False), Placement(row=11, col=13, letter='S', is_blank=False), Placement(row=12, col=13, letter='S', is_blank=False), Placement(row=13, col=13, letter='O', is_blank=False)), score=41, words=('GESSO', 'EFS', 'BOTAS', 'BO'), main_word='GESSO', direction='V', row=9, col=13, exchange=())"
+      },
+      "adaptive_agrees_64": true,
+      "adaptive_agrees_128": true,
+      "posterior_tv_adaptive_vs_128": 0.0,
+      "adaptive_vs_128_weight_max_abs_error": 0.0,
+      "adaptive_cap_parity_required": true,
+      "adaptive_cap_parity_passed": true
+    },
+    {
+      "key": "333004:4:11",
+      "game_seed": 333004,
+      "game_index": 4,
+      "reply_turn_index": 11,
+      "order": [
+        "fixed128",
+        "adaptive",
+        "fixed64"
+      ],
+      "errors": null,
+      "particles": {
+        "fixed64": 64,
+        "adaptive": 128,
+        "fixed128": 128
+      },
+      "ess": {
+        "fixed64": 22.205593377138317,
+        "adaptive": 37.78323494204841,
+        "fixed128": 37.78323494204841
+      },
+      "adaptive_batches": 5,
+      "adaptive_stop_reason": "max_particle_budget",
+      "fallbacks": {
+        "fixed64": null,
+        "adaptive": null,
+        "fixed128": null
+      },
+      "inference_ms": {
+        "fixed64": 51.24150007031858,
+        "adaptive": 127.03590001910925,
+        "fixed128": 80.64329996705055
+      },
+      "decision_ms": {
+        "fixed64": 6609.96749997139,
+        "adaptive": 6686.038899933919,
+        "fixed128": 6639.814299996942
+      },
+      "root_gen_ms": {
+        "fixed64": 6538.1216001696885,
+        "adaptive": 6535.575499990955,
+        "fixed128": 6536.50930011645
+      },
+      "root_action": {
+        "fixed64": "Move(kind='play', placements=(Placement(row=12, col=13, letter='S', is_blank=False), Placement(row=13, col=13, letter='O', is_blank=False)), score=19, words=('SO', 'BOTAS', 'BO'), main_word='SO', direction='V', row=12, col=13, exchange=())",
+        "adaptive": "Move(kind='play', placements=(Placement(row=12, col=13, letter='S', is_blank=False), Placement(row=13, col=13, letter='O', is_blank=False)), score=19, words=('SO', 'BOTAS', 'BO'), main_word='SO', direction='V', row=12, col=13, exchange=())",
+        "fixed128": "Move(kind='play', placements=(Placement(row=12, col=13, letter='S', is_blank=False), Placement(row=13, col=13, letter='O', is_blank=False)), score=19, words=('SO', 'BOTAS', 'BO'), main_word='SO', direction='V', row=12, col=13, exchange=())"
+      },
+      "adaptive_agrees_64": true,
+      "adaptive_agrees_128": true,
+      "posterior_tv_adaptive_vs_128": 0.0,
+      "adaptive_vs_128_weight_max_abs_error": 0.0,
+      "adaptive_cap_parity_required": true,
+      "adaptive_cap_parity_passed": true
+    },
+    {
+      "key": "333005:5:9",
+      "game_seed": 333005,
+      "game_index": 5,
+      "reply_turn_index": 9,
+      "order": [
+        "fixed64",
+        "adaptive",
+        "fixed128"
+      ],
+      "errors": null,
+      "particles": {
+        "fixed64": 64,
+        "adaptive": 64,
+        "fixed128": 128
+      },
+      "ess": {
+        "fixed64": 48.64567869711894,
+        "adaptive": 48.64567869711894,
+        "fixed128": 94.13828051677291
+      },
+      "adaptive_batches": 1,
+      "adaptive_stop_reason": "ess_threshold",
+      "fallbacks": {
+        "fixed64": null,
+        "adaptive": null,
+        "fixed128": null
+      },
+      "inference_ms": {
+        "fixed64": 81.03919983841479,
+        "adaptive": 78.00169987604022,
+        "fixed128": 162.98520006239414
+      },
+      "decision_ms": {
+        "fixed64": 3482.037700014189,
+        "adaptive": 3534.8752001300454,
+        "fixed128": 3729.795499937609
+      },
+      "root_gen_ms": {
+        "fixed64": 3380.4996001999825,
+        "adaptive": 3435.63159997575,
+        "fixed128": 3545.4948998522013
+      },
+      "root_action": {
+        "fixed64": "Move(kind='play', placements=(Placement(row=7, col=14, letter='J', is_blank=False), Placement(row=8, col=14, letter='A', is_blank=False), Placement(row=9, col=14, letter='N', is_blank=False), Placement(row=10, col=14, letter='T', is_blank=False)), score=45, words=('JANTY',), main_word='JANTY', direction='V', row=7, col=14, exchange=())",
+        "adaptive": "Move(kind='play', placements=(Placement(row=7, col=14, letter='J', is_blank=False), Placement(row=8, col=14, letter='A', is_blank=False), Placement(row=9, col=14, letter='N', is_blank=False), Placement(row=10, col=14, letter='T', is_blank=False)), score=45, words=('JANTY',), main_word='JANTY', direction='V', row=7, col=14, exchange=())",
+        "fixed128": "Move(kind='play', placements=(Placement(row=7, col=14, letter='J', is_blank=False), Placement(row=8, col=14, letter='A', is_blank=False), Placement(row=9, col=14, letter='N', is_blank=False), Placement(row=10, col=14, letter='T', is_blank=False)), score=45, words=('JANTY',), main_word='JANTY', direction='V', row=7, col=14, exchange=())"
+      },
+      "adaptive_agrees_64": true,
+      "adaptive_agrees_128": true,
+      "posterior_tv_adaptive_vs_128": 0.482480721750808,
+      "adaptive_vs_128_weight_max_abs_error": 0.014417679545455017,
+      "adaptive_cap_parity_required": false,
+      "adaptive_cap_parity_passed": true
+    },
+    {
+      "key": "333005:5:11",
+      "game_seed": 333005,
+      "game_index": 5,
+      "reply_turn_index": 11,
+      "order": [
+        "fixed128",
+        "adaptive",
+        "fixed64"
+      ],
+      "errors": null,
+      "particles": {
+        "fixed64": 64,
+        "adaptive": 128,
+        "fixed128": 128
+      },
+      "ess": {
+        "fixed64": 6.0633890383405475,
+        "adaptive": 9.70110105982122,
+        "fixed128": 9.70110105982122
+      },
+      "adaptive_batches": 5,
+      "adaptive_stop_reason": "max_particle_budget",
+      "fallbacks": {
+        "fixed64": null,
+        "adaptive": null,
+        "fixed128": null
+      },
+      "inference_ms": {
+        "fixed64": 89.6987000014633,
+        "adaptive": 199.2456999141723,
+        "fixed128": 151.3408999890089
+      },
+      "decision_ms": {
+        "fixed64": 5352.425999939442,
+        "adaptive": 5208.339300006628,
+        "fixed128": 5138.016300043091
+      },
+      "root_gen_ms": {
+        "fixed64": 5240.816700039431,
+        "adaptive": 4987.070899922401,
+        "fixed128": 4965.2343997731805
+      },
+      "root_action": {
+        "fixed64": "Move(kind='play', placements=(Placement(row=12, col=2, letter='R', is_blank=False), Placement(row=12, col=4, letter='L', is_blank=False), Placement(row=12, col=5, letter='L', is_blank=False)), score=12, words=('GRILL',), main_word='GRILL', direction='H', row=12, col=1, exchange=())",
+        "adaptive": "Move(kind='play', placements=(Placement(row=12, col=2, letter='R', is_blank=False), Placement(row=12, col=4, letter='L', is_blank=False), Placement(row=12, col=5, letter='L', is_blank=False)), score=12, words=('GRILL',), main_word='GRILL', direction='H', row=12, col=1, exchange=())",
+        "fixed128": "Move(kind='play', placements=(Placement(row=12, col=2, letter='R', is_blank=False), Placement(row=12, col=4, letter='L', is_blank=False), Placement(row=12, col=5, letter='L', is_blank=False)), score=12, words=('GRILL',), main_word='GRILL', direction='H', row=12, col=1, exchange=())"
+      },
+      "adaptive_agrees_64": true,
+      "adaptive_agrees_128": true,
+      "posterior_tv_adaptive_vs_128": 0.0,
+      "adaptive_vs_128_weight_max_abs_error": 0.0,
+      "adaptive_cap_parity_required": true,
+      "adaptive_cap_parity_passed": true
+    },
+    {
+      "key": "333006:6:9",
+      "game_seed": 333006,
+      "game_index": 6,
+      "reply_turn_index": 9,
+      "order": [
+        "fixed64",
+        "adaptive",
+        "fixed128"
+      ],
+      "errors": null,
+      "particles": {
+        "fixed64": 64,
+        "adaptive": 128,
+        "fixed128": 128
+      },
+      "ess": {
+        "fixed64": 16.894377502328172,
+        "adaptive": 37.62918221538011,
+        "fixed128": 37.62918221538011
+      },
+      "adaptive_batches": 5,
+      "adaptive_stop_reason": "max_particle_budget",
+      "fallbacks": {
+        "fixed64": null,
+        "adaptive": null,
+        "fixed128": null
+      },
+      "inference_ms": {
+        "fixed64": 105.83360004238784,
+        "adaptive": 242.3797999508679,
+        "fixed128": 177.46689985506237
+      },
+      "decision_ms": {
+        "fixed64": 4452.022899873555,
+        "adaptive": 5824.326900066808,
+        "fixed128": 5927.404700079933
+      },
+      "root_gen_ms": {
+        "fixed64": 4322.27039989084,
+        "adaptive": 5559.764600126073,
+        "fixed128": 5728.0466998927295
+      },
+      "root_action": {
+        "fixed64": "Move(kind='play', placements=(Placement(row=5, col=0, letter='W', is_blank=False), Placement(row=5, col=1, letter='I', is_blank=False), Placement(row=5, col=2, letter='L', is_blank=False), Placement(row=5, col=3, letter='T', is_blank=False)), score=29, words=('WILT', 'QI', 'AL', 'BIT'), main_word='WILT', direction='H', row=5, col=0, exchange=())",
+        "adaptive": "Move(kind='play', placements=(Placement(row=5, col=0, letter='W', is_blank=False), Placement(row=5, col=1, letter='I', is_blank=False), Placement(row=5, col=2, letter='L', is_blank=False), Placement(row=5, col=3, letter='T', is_blank=False)), score=29, words=('WILT', 'QI', 'AL', 'BIT'), main_word='WILT', direction='H', row=5, col=0, exchange=())",
+        "fixed128": "Move(kind='play', placements=(Placement(row=5, col=0, letter='W', is_blank=False), Placement(row=5, col=1, letter='I', is_blank=False), Placement(row=5, col=2, letter='L', is_blank=False), Placement(row=5, col=3, letter='T', is_blank=False)), score=29, words=('WILT', 'QI', 'AL', 'BIT'), main_word='WILT', direction='H', row=5, col=0, exchange=())"
+      },
+      "adaptive_agrees_64": true,
+      "adaptive_agrees_128": true,
+      "posterior_tv_adaptive_vs_128": 0.0,
+      "adaptive_vs_128_weight_max_abs_error": 0.0,
+      "adaptive_cap_parity_required": true,
+      "adaptive_cap_parity_passed": true
+    },
+    {
+      "key": "333006:6:11",
+      "game_seed": 333006,
+      "game_index": 6,
+      "reply_turn_index": 11,
+      "order": [
+        "fixed128",
+        "adaptive",
+        "fixed64"
+      ],
+      "errors": null,
+      "particles": {
+        "fixed64": 64,
+        "adaptive": 128,
+        "fixed128": 128
+      },
+      "ess": {
+        "fixed64": 26.29197475010181,
+        "adaptive": 51.39084534788857,
+        "fixed128": 51.39084534788857
+      },
+      "adaptive_batches": 5,
+      "adaptive_stop_reason": "ess_threshold",
+      "fallbacks": {
+        "fixed64": null,
+        "adaptive": null,
+        "fixed128": null
+      },
+      "inference_ms": {
+        "fixed64": 54.78230002336204,
+        "adaptive": 140.06360014900565,
+        "fixed128": 119.84500009566545
+      },
+      "decision_ms": {
+        "fixed64": 7373.004500055686,
+        "adaptive": 7628.781300038099,
+        "fixed128": 7662.548799999058
+      },
+      "root_gen_ms": {
+        "fixed64": 7296.633800026029,
+        "adaptive": 7467.4559000413865,
+        "fixed128": 7515.809899894521
+      },
+      "root_action": {
+        "fixed64": "Move(kind='play', placements=(Placement(row=3, col=10, letter='A', is_blank=False), Placement(row=4, col=10, letter='V', is_blank=False), Placement(row=5, col=10, letter='O', is_blank=False), Placement(row=6, col=10, letter='W', is_blank=False)), score=34, words=('AVOW', 'JO', 'EW'), main_word='AVOW', direction='V', row=3, col=10, exchange=())",
+        "adaptive": "Move(kind='play', placements=(Placement(row=3, col=10, letter='A', is_blank=False), Placement(row=4, col=10, letter='V', is_blank=False), Placement(row=5, col=10, letter='O', is_blank=False), Placement(row=6, col=10, letter='W', is_blank=False)), score=34, words=('AVOW', 'JO', 'EW'), main_word='AVOW', direction='V', row=3, col=10, exchange=())",
+        "fixed128": "Move(kind='play', placements=(Placement(row=3, col=10, letter='A', is_blank=False), Placement(row=4, col=10, letter='V', is_blank=False), Placement(row=5, col=10, letter='O', is_blank=False), Placement(row=6, col=10, letter='W', is_blank=False)), score=34, words=('AVOW', 'JO', 'EW'), main_word='AVOW', direction='V', row=3, col=10, exchange=())"
+      },
+      "adaptive_agrees_64": true,
+      "adaptive_agrees_128": true,
+      "posterior_tv_adaptive_vs_128": 0.0,
+      "adaptive_vs_128_weight_max_abs_error": 0.0,
+      "adaptive_cap_parity_required": true,
+      "adaptive_cap_parity_passed": true
+    },
+    {
+      "key": "333007:7:9",
+      "game_seed": 333007,
+      "game_index": 7,
+      "reply_turn_index": 9,
+      "order": [
+        "fixed64",
+        "adaptive",
+        "fixed128"
+      ],
+      "errors": null,
+      "particles": {
+        "fixed64": 64,
+        "adaptive": 128,
+        "fixed128": 128
+      },
+      "ess": {
+        "fixed64": 6.21245552007133,
+        "adaptive": 9.971453509644517,
+        "fixed128": 9.971453509644517
+      },
+      "adaptive_batches": 5,
+      "adaptive_stop_reason": "max_particle_budget",
+      "fallbacks": {
+        "fixed64": null,
+        "adaptive": null,
+        "fixed128": null
+      },
+      "inference_ms": {
+        "fixed64": 59.71900001168251,
+        "adaptive": 148.55020004324615,
+        "fixed128": 113.29319979995489
+      },
+      "decision_ms": {
+        "fixed64": 2372.551399981603,
+        "adaptive": 2529.767599888146,
+        "fixed128": 2494.245400186628
+      },
+      "root_gen_ms": {
+        "fixed64": 2289.347399957478,
+        "adaptive": 2357.326800003648,
+        "fixed128": 2359.1586998663843
+      },
+      "root_action": {
+        "fixed64": "Move(kind='play', placements=(Placement(row=12, col=5, letter='C', is_blank=False), Placement(row=12, col=6, letter='U', is_blank=False), Placement(row=12, col=7, letter='I', is_blank=False), Placement(row=12, col=8, letter='F', is_blank=False)), score=27, words=('CUIF', 'MI', 'OF'), main_word='CUIF', direction='H', row=12, col=5, exchange=())",
+        "adaptive": "Move(kind='play', placements=(Placement(row=12, col=5, letter='C', is_blank=False), Placement(row=12, col=6, letter='U', is_blank=False), Placement(row=12, col=7, letter='I', is_blank=False), Placement(row=12, col=8, letter='F', is_blank=False)), score=27, words=('CUIF', 'MI', 'OF'), main_word='CUIF', direction='H', row=12, col=5, exchange=())",
+        "fixed128": "Move(kind='play', placements=(Placement(row=12, col=5, letter='C', is_blank=False), Placement(row=12, col=6, letter='U', is_blank=False), Placement(row=12, col=7, letter='I', is_blank=False), Placement(row=12, col=8, letter='F', is_blank=False)), score=27, words=('CUIF', 'MI', 'OF'), main_word='CUIF', direction='H', row=12, col=5, exchange=())"
+      },
+      "adaptive_agrees_64": true,
+      "adaptive_agrees_128": true,
+      "posterior_tv_adaptive_vs_128": 0.0,
+      "adaptive_vs_128_weight_max_abs_error": 0.0,
+      "adaptive_cap_parity_required": true,
+      "adaptive_cap_parity_passed": true
+    },
+    {
+      "key": "333007:7:11",
+      "game_seed": 333007,
+      "game_index": 7,
+      "reply_turn_index": 11,
+      "order": [
+        "fixed128",
+        "adaptive",
+        "fixed64"
+      ],
+      "errors": null,
+      "particles": {
+        "fixed64": 64,
+        "adaptive": 128,
+        "fixed128": 128
+      },
+      "ess": {
+        "fixed64": 15.01151067531787,
+        "adaptive": 21.606919697651605,
+        "fixed128": 21.606919697651605
+      },
+      "adaptive_batches": 5,
+      "adaptive_stop_reason": "max_particle_budget",
+      "fallbacks": {
+        "fixed64": null,
+        "adaptive": null,
+        "fixed128": null
+      },
+      "inference_ms": {
+        "fixed64": 48.370599979534745,
+        "adaptive": 132.3979999870062,
+        "fixed128": 82.5690000783652
+      },
+      "decision_ms": {
+        "fixed64": 4244.281999999657,
+        "adaptive": 4511.908899992704,
+        "fixed128": 4524.468099931255
+      },
+      "root_gen_ms": {
+        "fixed64": 4175.497899996117,
+        "adaptive": 4358.124299906194,
+        "fixed128": 4420.57350021787
+      },
+      "root_action": {
+        "fixed64": "Move(kind='play', placements=(Placement(row=4, col=10, letter='E', is_blank=False), Placement(row=6, col=10, letter='E', is_blank=False)), score=14, words=('EVE', 'RE'), main_word='EVE', direction='V', row=4, col=10, exchange=())",
+        "adaptive": "Move(kind='play', placements=(Placement(row=4, col=10, letter='E', is_blank=False), Placement(row=6, col=10, letter='E', is_blank=False)), score=14, words=('EVE', 'RE'), main_word='EVE', direction='V', row=4, col=10, exchange=())",
+        "fixed128": "Move(kind='play', placements=(Placement(row=4, col=10, letter='E', is_blank=False), Placement(row=6, col=10, letter='E', is_blank=False)), score=14, words=('EVE', 'RE'), main_word='EVE', direction='V', row=4, col=10, exchange=())"
+      },
+      "adaptive_agrees_64": true,
+      "adaptive_agrees_128": true,
+      "posterior_tv_adaptive_vs_128": 0.0,
+      "adaptive_vs_128_weight_max_abs_error": 0.0,
+      "adaptive_cap_parity_required": true,
+      "adaptive_cap_parity_passed": true
+    },
+    {
+      "key": "333008:8:9",
+      "game_seed": 333008,
+      "game_index": 8,
+      "reply_turn_index": 9,
+      "order": [
+        "fixed64",
+        "adaptive",
+        "fixed128"
+      ],
+      "errors": null,
+      "particles": {
+        "fixed64": 64,
+        "adaptive": 64,
+        "fixed128": 128
+      },
+      "ess": {
+        "fixed64": 49.127427067501955,
+        "adaptive": 49.127427067501955,
+        "fixed128": 100.29800134265824
+      },
+      "adaptive_batches": 1,
+      "adaptive_stop_reason": "ess_threshold",
+      "fallbacks": {
+        "fixed64": null,
+        "adaptive": null,
+        "fixed128": null
+      },
+      "inference_ms": {
+        "fixed64": 90.73100006207824,
+        "adaptive": 87.77500013820827,
+        "fixed128": 166.929499944672
+      },
+      "decision_ms": {
+        "fixed64": 2766.408700030297,
+        "adaptive": 2709.8437999375165,
+        "fixed128": 2823.6187999136746
+      },
+      "root_gen_ms": {
+        "fixed64": 2654.9614001996815,
+        "adaptive": 2601.5648001339287,
+        "fixed128": 2635.8745999168605
+      },
+      "root_action": {
+        "fixed64": "Move(kind='play', placements=(Placement(row=13, col=6, letter='N', is_blank=False), Placement(row=13, col=8, letter='O', is_blank=False), Placement(row=13, col=9, letter='Z', is_blank=False), Placement(row=13, col=10, letter='O', is_blank=False), Placement(row=13, col=11, letter='A', is_blank=False), Placement(row=13, col=12, letter='L', is_blank=False)), score=36, words=('ENTOZOAL',), main_word='ENTOZOAL', direction='H', row=13, col=5, exchange=())",
+        "adaptive": "Move(kind='play', placements=(Placement(row=13, col=6, letter='N', is_blank=False), Placement(row=13, col=8, letter='O', is_blank=False), Placement(row=13, col=9, letter='Z', is_blank=False), Placement(row=13, col=10, letter='O', is_blank=False), Placement(row=13, col=11, letter='A', is_blank=False), Placement(row=13, col=12, letter='L', is_blank=False)), score=36, words=('ENTOZOAL',), main_word='ENTOZOAL', direction='H', row=13, col=5, exchange=())",
+        "fixed128": "Move(kind='play', placements=(Placement(row=13, col=6, letter='N', is_blank=False), Placement(row=13, col=8, letter='O', is_blank=False), Placement(row=13, col=9, letter='Z', is_blank=False), Placement(row=13, col=10, letter='O', is_blank=False), Placement(row=13, col=11, letter='A', is_blank=False), Placement(row=13, col=12, letter='L', is_blank=False)), score=36, words=('ENTOZOAL',), main_word='ENTOZOAL', direction='H', row=13, col=5, exchange=())"
+      },
+      "adaptive_agrees_64": true,
+      "adaptive_agrees_128": true,
+      "posterior_tv_adaptive_vs_128": 0.480449861564227,
+      "adaptive_vs_128_weight_max_abs_error": 0.013977211614730119,
+      "adaptive_cap_parity_required": false,
+      "adaptive_cap_parity_passed": true
+    },
+    {
+      "key": "333008:8:11",
+      "game_seed": 333008,
+      "game_index": 8,
+      "reply_turn_index": 11,
+      "order": [
+        "fixed128",
+        "adaptive",
+        "fixed64"
+      ],
+      "errors": null,
+      "particles": {
+        "fixed64": 64,
+        "adaptive": 64,
+        "fixed128": 128
+      },
+      "ess": {
+        "fixed64": 45.81050794306274,
+        "adaptive": 45.81050794306274,
+        "fixed128": 90.3676303721357
+      },
+      "adaptive_batches": 1,
+      "adaptive_stop_reason": "ess_threshold",
+      "fallbacks": {
+        "fixed64": null,
+        "adaptive": null,
+        "fixed128": null
+      },
+      "inference_ms": {
+        "fixed64": 68.90339986421168,
+        "adaptive": 72.62249989435077,
+        "fixed128": 127.66420003026724
+      },
+      "decision_ms": {
+        "fixed64": 4219.630799954757,
+        "adaptive": 4235.4161001276225,
+        "fixed128": 4334.967200178653
+      },
+      "root_gen_ms": {
+        "fixed64": 4129.8092000652105,
+        "adaptive": 4140.484499977902,
+        "fixed128": 4185.636599780992
+      },
+      "root_action": {
+        "fixed64": "Move(kind='play', placements=(Placement(row=10, col=3, letter='I', is_blank=False), Placement(row=10, col=4, letter='D', is_blank=False), Placement(row=10, col=6, letter='O', is_blank=False), Placement(row=10, col=8, letter='E', is_blank=False), Placement(row=10, col=9, letter='C', is_blank=False), Placement(row=10, col=10, letter='T', is_blank=False)), score=44, words=('IDIOLECT',), main_word='IDIOLECT', direction='H', row=10, col=3, exchange=())",
+        "adaptive": "Move(kind='play', placements=(Placement(row=10, col=3, letter='I', is_blank=False), Placement(row=10, col=4, letter='D', is_blank=False), Placement(row=10, col=6, letter='O', is_blank=False), Placement(row=10, col=8, letter='E', is_blank=False), Placement(row=10, col=9, letter='C', is_blank=False), Placement(row=10, col=10, letter='T', is_blank=False)), score=44, words=('IDIOLECT',), main_word='IDIOLECT', direction='H', row=10, col=3, exchange=())",
+        "fixed128": "Move(kind='play', placements=(Placement(row=10, col=3, letter='I', is_blank=False), Placement(row=10, col=4, letter='D', is_blank=False), Placement(row=10, col=6, letter='O', is_blank=False), Placement(row=10, col=8, letter='E', is_blank=False), Placement(row=10, col=9, letter='C', is_blank=False), Placement(row=10, col=10, letter='T', is_blank=False)), score=44, words=('IDIOLECT',), main_word='IDIOLECT', direction='H', row=10, col=3, exchange=())"
+      },
+      "adaptive_agrees_64": true,
+      "adaptive_agrees_128": true,
+      "posterior_tv_adaptive_vs_128": 0.482673804508558,
+      "adaptive_vs_128_weight_max_abs_error": 0.012259711459126061,
+      "adaptive_cap_parity_required": false,
+      "adaptive_cap_parity_passed": true
+    },
+    {
+      "key": "333009:9:9",
+      "game_seed": 333009,
+      "game_index": 9,
+      "reply_turn_index": 9,
+      "order": [
+        "fixed64",
+        "adaptive",
+        "fixed128"
+      ],
+      "errors": null,
+      "particles": {
+        "fixed64": 64,
+        "adaptive": 64,
+        "fixed128": 128
+      },
+      "ess": {
+        "fixed64": 49.50419459420811,
+        "adaptive": 49.50419459420811,
+        "fixed128": 98.28172265506319
+      },
+      "adaptive_batches": 1,
+      "adaptive_stop_reason": "ess_threshold",
+      "fallbacks": {
+        "fixed64": null,
+        "adaptive": null,
+        "fixed128": null
+      },
+      "inference_ms": {
+        "fixed64": 176.5592999290675,
+        "adaptive": 186.98769994080067,
+        "fixed128": 250.19080005586147
+      },
+      "decision_ms": {
+        "fixed64": 6458.138199988753,
+        "adaptive": 6333.480699919164,
+        "fixed128": 5731.343699852005
+      },
+      "root_gen_ms": {
+        "fixed64": 6260.216000024229,
+        "adaptive": 6126.02400011383,
+        "fixed128": 5457.749800058082
+      },
+      "root_action": {
+        "fixed64": "Move(kind='play', placements=(Placement(row=12, col=0, letter='M', is_blank=False), Placement(row=12, col=1, letter='A', is_blank=False), Placement(row=12, col=2, letter='E', is_blank=False), Placement(row=12, col=3, letter='S', is_blank=False)), score=44, words=('MAES', 'HM', 'YA', 'TE', 'BIZES'), main_word='MAES', direction='H', row=12, col=0, exchange=())",
+        "adaptive": "Move(kind='play', placements=(Placement(row=12, col=0, letter='M', is_blank=False), Placement(row=12, col=1, letter='A', is_blank=False), Placement(row=12, col=2, letter='E', is_blank=False), Placement(row=12, col=3, letter='S', is_blank=False)), score=44, words=('MAES', 'HM', 'YA', 'TE', 'BIZES'), main_word='MAES', direction='H', row=12, col=0, exchange=())",
+        "fixed128": "Move(kind='play', placements=(Placement(row=12, col=0, letter='M', is_blank=False), Placement(row=12, col=1, letter='A', is_blank=False), Placement(row=12, col=2, letter='E', is_blank=False), Placement(row=12, col=3, letter='S', is_blank=False)), score=44, words=('MAES', 'HM', 'YA', 'TE', 'BIZES'), main_word='MAES', direction='H', row=12, col=0, exchange=())"
+      },
+      "adaptive_agrees_64": true,
+      "adaptive_agrees_128": true,
+      "posterior_tv_adaptive_vs_128": 0.5087823513461628,
+      "adaptive_vs_128_weight_max_abs_error": 0.013882720363807862,
+      "adaptive_cap_parity_required": false,
+      "adaptive_cap_parity_passed": true
+    },
+    {
+      "key": "333009:9:11",
+      "game_seed": 333009,
+      "game_index": 9,
+      "reply_turn_index": 11,
+      "order": [
+        "fixed128",
+        "adaptive",
+        "fixed64"
+      ],
+      "errors": null,
+      "particles": {
+        "fixed64": 64,
+        "adaptive": 96,
+        "fixed128": 128
+      },
+      "ess": {
+        "fixed64": 34.150805800346745,
+        "adaptive": 50.7381972342663,
+        "fixed128": 67.60164989571481
+      },
+      "adaptive_batches": 3,
+      "adaptive_stop_reason": "ess_threshold",
+      "fallbacks": {
+        "fixed64": null,
+        "adaptive": null,
+        "fixed128": null
+      },
+      "inference_ms": {
+        "fixed64": 112.49119997955859,
+        "adaptive": 206.48429985158145,
+        "fixed128": 247.75930005125701
+      },
+      "decision_ms": {
+        "fixed64": 4674.254199955612,
+        "adaptive": 5286.145999794826,
+        "fixed128": 5826.420799829066
+      },
+      "root_gen_ms": {
+        "fixed64": 4540.574599988759,
+        "adaptive": 5058.115700026974,
+        "fixed128": 5558.31789993681
+      },
+      "root_action": {
+        "fixed64": "Move(kind='play', placements=(Placement(row=4, col=10, letter='X', is_blank=False), Placement(row=5, col=10, letter='I', is_blank=False)), score=38, words=('XI', 'AX', 'LI'), main_word='XI', direction='V', row=4, col=10, exchange=())",
+        "adaptive": "Move(kind='play', placements=(Placement(row=4, col=10, letter='X', is_blank=False), Placement(row=5, col=10, letter='I', is_blank=False)), score=38, words=('XI', 'AX', 'LI'), main_word='XI', direction='V', row=4, col=10, exchange=())",
+        "fixed128": "Move(kind='play', placements=(Placement(row=4, col=10, letter='X', is_blank=False), Placement(row=5, col=10, letter='I', is_blank=False)), score=38, words=('XI', 'AX', 'LI'), main_word='XI', direction='V', row=4, col=10, exchange=())"
+      },
+      "adaptive_agrees_64": true,
+      "adaptive_agrees_128": true,
+      "posterior_tv_adaptive_vs_128": 0.2516957825488981,
+      "adaptive_vs_128_weight_max_abs_error": 0.02348506566607589,
+      "adaptive_cap_parity_required": false,
+      "adaptive_cap_parity_passed": true
+    },
+    {
+      "key": "333010:10:9",
+      "game_seed": 333010,
+      "game_index": 10,
+      "reply_turn_index": 9,
+      "order": [
+        "fixed64",
+        "adaptive",
+        "fixed128"
+      ],
+      "errors": null,
+      "particles": {
+        "fixed64": 64,
+        "adaptive": 64,
+        "fixed128": 128
+      },
+      "ess": {
+        "fixed64": 64.0,
+        "adaptive": 64.0,
+        "fixed128": 126.03076923076924
+      },
+      "adaptive_batches": 1,
+      "adaptive_stop_reason": "ess_threshold",
+      "fallbacks": {
+        "fixed64": null,
+        "adaptive": null,
+        "fixed128": null
+      },
+      "inference_ms": {
+        "fixed64": 147.0532000530511,
+        "adaptive": 152.47490000911057,
+        "fixed128": 286.42189991660416
+      },
+      "decision_ms": {
+        "fixed64": 4166.905000107363,
+        "adaptive": 4150.032100034878,
+        "fixed128": 4319.877499947324
+      },
+      "root_gen_ms": {
+        "fixed64": 3998.490999918431,
+        "adaptive": 3975.8214000612497,
+        "fixed128": 4011.894299881533
+      },
+      "root_action": {
+        "fixed64": "Move(kind='play', placements=(Placement(row=8, col=12, letter='V', is_blank=False), Placement(row=9, col=12, letter='E', is_blank=False), Placement(row=10, col=12, letter='R', is_blank=False), Placement(row=11, col=12, letter='S', is_blank=False), Placement(row=12, col=12, letter='E', is_blank=False), Placement(row=13, col=12, letter='D', is_blank=False)), score=45, words=('VERSED', 'LIQUIDS'), main_word='VERSED', direction='V', row=8, col=12, exchange=())",
+        "adaptive": "Move(kind='play', placements=(Placement(row=8, col=12, letter='V', is_blank=False), Placement(row=9, col=12, letter='E', is_blank=False), Placement(row=10, col=12, letter='R', is_blank=False), Placement(row=11, col=12, letter='S', is_blank=False), Placement(row=12, col=12, letter='E', is_blank=False), Placement(row=13, col=12, letter='D', is_blank=False)), score=45, words=('VERSED', 'LIQUIDS'), main_word='VERSED', direction='V', row=8, col=12, exchange=())",
+        "fixed128": "Move(kind='play', placements=(Placement(row=8, col=12, letter='V', is_blank=False), Placement(row=9, col=12, letter='E', is_blank=False), Placement(row=10, col=12, letter='R', is_blank=False), Placement(row=11, col=12, letter='S', is_blank=False), Placement(row=12, col=12, letter='E', is_blank=False), Placement(row=13, col=12, letter='D', is_blank=False)), score=45, words=('VERSED', 'LIQUIDS'), main_word='VERSED', direction='V', row=8, col=12, exchange=())"
+      },
+      "adaptive_agrees_64": true,
+      "adaptive_agrees_128": true,
+      "posterior_tv_adaptive_vs_128": 0.5,
+      "adaptive_vs_128_weight_max_abs_error": 0.015625,
+      "adaptive_cap_parity_required": false,
+      "adaptive_cap_parity_passed": true
+    },
+    {
+      "key": "333010:10:11",
+      "game_seed": 333010,
+      "game_index": 10,
+      "reply_turn_index": 11,
+      "order": [
+        "fixed128",
+        "adaptive",
+        "fixed64"
+      ],
+      "errors": null,
+      "particles": {
+        "fixed64": 64,
+        "adaptive": 128,
+        "fixed128": 128
+      },
+      "ess": {
+        "fixed64": 18.527393189210695,
+        "adaptive": 39.86680619911291,
+        "fixed128": 39.86680619911291
+      },
+      "adaptive_batches": 5,
+      "adaptive_stop_reason": "max_particle_budget",
+      "fallbacks": {
+        "fixed64": null,
+        "adaptive": null,
+        "fixed128": null
+      },
+      "inference_ms": {
+        "fixed64": 116.34900001809001,
+        "adaptive": 242.03229998238385,
+        "fixed128": 194.69729997217655
+      },
+      "decision_ms": {
+        "fixed64": 4115.916899871081,
+        "adaptive": 4178.495100000873,
+        "fixed128": 4135.038400068879
+      },
+      "root_gen_ms": {
+        "fixed64": 3969.783900072798,
+        "adaptive": 3915.4460998252034,
+        "fixed128": 3918.6819999013096
+      },
+      "root_action": {
+        "fixed64": "Move(kind='play', placements=(Placement(row=8, col=12, letter='V', is_blank=False), Placement(row=9, col=12, letter='E', is_blank=False), Placement(row=10, col=12, letter='R', is_blank=False), Placement(row=11, col=12, letter='S', is_blank=False), Placement(row=12, col=12, letter='E', is_blank=False)), score=41, words=('VERSE', 'LIQUIDS'), main_word='VERSE', direction='V', row=8, col=12, exchange=())",
+        "adaptive": "Move(kind='play', placements=(Placement(row=8, col=12, letter='V', is_blank=False), Placement(row=9, col=12, letter='E', is_blank=False), Placement(row=10, col=12, letter='R', is_blank=False), Placement(row=11, col=12, letter='S', is_blank=False), Placement(row=12, col=12, letter='E', is_blank=False)), score=41, words=('VERSE', 'LIQUIDS'), main_word='VERSE', direction='V', row=8, col=12, exchange=())",
+        "fixed128": "Move(kind='play', placements=(Placement(row=8, col=12, letter='V', is_blank=False), Placement(row=9, col=12, letter='E', is_blank=False), Placement(row=10, col=12, letter='R', is_blank=False), Placement(row=11, col=12, letter='S', is_blank=False), Placement(row=12, col=12, letter='E', is_blank=False)), score=41, words=('VERSE', 'LIQUIDS'), main_word='VERSE', direction='V', row=8, col=12, exchange=())"
+      },
+      "adaptive_agrees_64": true,
+      "adaptive_agrees_128": true,
+      "posterior_tv_adaptive_vs_128": 0.0,
+      "adaptive_vs_128_weight_max_abs_error": 0.0,
+      "adaptive_cap_parity_required": true,
+      "adaptive_cap_parity_passed": true
+    },
+    {
+      "key": "333011:11:9",
+      "game_seed": 333011,
+      "game_index": 11,
+      "reply_turn_index": 9,
+      "order": [
+        "fixed64",
+        "adaptive",
+        "fixed128"
+      ],
+      "errors": null,
+      "particles": {
+        "fixed64": 64,
+        "adaptive": 128,
+        "fixed128": 128
+      },
+      "ess": {
+        "fixed64": 10.61199036298482,
+        "adaptive": 17.190108596987475,
+        "fixed128": 17.190108596987475
+      },
+      "adaptive_batches": 5,
+      "adaptive_stop_reason": "max_particle_budget",
+      "fallbacks": {
+        "fixed64": null,
+        "adaptive": null,
+        "fixed128": null
+      },
+      "inference_ms": {
+        "fixed64": 154.65470007620752,
+        "adaptive": 373.48750000819564,
+        "fixed128": 326.34119992144406
+      },
+      "decision_ms": {
+        "fixed64": 12622.527699917555,
+        "adaptive": 8993.464600061998,
+        "fixed128": 9939.453800208867
+      },
+      "root_gen_ms": {
+        "fixed64": 12447.657299926504,
+        "adaptive": 8598.487500101328,
+        "fixed128": 9591.79489989765
+      },
+      "root_action": {
+        "fixed64": "Move(kind='play', placements=(Placement(row=2, col=11, letter='O', is_blank=False), Placement(row=3, col=11, letter='K', is_blank=False), Placement(row=4, col=11, letter='A', is_blank=False)), score=49, words=('OKA', 'OPE', 'KEX', 'AN'), main_word='OKA', direction='V', row=2, col=11, exchange=())",
+        "adaptive": "Move(kind='play', placements=(Placement(row=2, col=11, letter='O', is_blank=False), Placement(row=3, col=11, letter='K', is_blank=False), Placement(row=4, col=11, letter='A', is_blank=False)), score=49, words=('OKA', 'OPE', 'KEX', 'AN'), main_word='OKA', direction='V', row=2, col=11, exchange=())",
+        "fixed128": "Move(kind='play', placements=(Placement(row=2, col=11, letter='O', is_blank=False), Placement(row=3, col=11, letter='K', is_blank=False), Placement(row=4, col=11, letter='A', is_blank=False)), score=49, words=('OKA', 'OPE', 'KEX', 'AN'), main_word='OKA', direction='V', row=2, col=11, exchange=())"
+      },
+      "adaptive_agrees_64": true,
+      "adaptive_agrees_128": true,
+      "posterior_tv_adaptive_vs_128": 0.0,
+      "adaptive_vs_128_weight_max_abs_error": 0.0,
+      "adaptive_cap_parity_required": true,
+      "adaptive_cap_parity_passed": true
+    },
+    {
+      "key": "333011:11:11",
+      "game_seed": 333011,
+      "game_index": 11,
+      "reply_turn_index": 11,
+      "order": [
+        "fixed128",
+        "adaptive",
+        "fixed64"
+      ],
+      "errors": null,
+      "particles": {
+        "fixed64": 64,
+        "adaptive": 128,
+        "fixed128": 128
+      },
+      "ess": {
+        "fixed64": 12.371899774716073,
+        "adaptive": 23.63237090282527,
+        "fixed128": 23.63237090282527
+      },
+      "adaptive_batches": 5,
+      "adaptive_stop_reason": "max_particle_budget",
+      "fallbacks": {
+        "fixed64": null,
+        "adaptive": null,
+        "fixed128": null
+      },
+      "inference_ms": {
+        "fixed64": 118.90469980426133,
+        "adaptive": 310.62939995899796,
+        "fixed128": 261.62919984199107
+      },
+      "decision_ms": {
+        "fixed64": 11429.129400057718,
+        "adaptive": 13499.961900059134,
+        "fixed128": 13506.372099975124
+      },
+      "root_gen_ms": {
+        "fixed64": 11288.421100005507,
+        "adaptive": 13167.816899949685,
+        "fixed128": 13223.033000016585
+      },
+      "root_action": {
+        "fixed64": "Move(kind='play', placements=(Placement(row=2, col=3, letter='A', is_blank=False), Placement(row=3, col=3, letter='U', is_blank=False), Placement(row=4, col=3, letter='D', is_blank=False), Placement(row=5, col=3, letter='I', is_blank=False), Placement(row=6, col=3, letter='O', is_blank=False)), score=17, words=('AUDIO', 'OW'), main_word='AUDIO', direction='V', row=2, col=3, exchange=())",
+        "adaptive": "Move(kind='play', placements=(Placement(row=2, col=3, letter='A', is_blank=False), Placement(row=3, col=3, letter='U', is_blank=False), Placement(row=4, col=3, letter='D', is_blank=False), Placement(row=5, col=3, letter='I', is_blank=False), Placement(row=6, col=3, letter='O', is_blank=False)), score=17, words=('AUDIO', 'OW'), main_word='AUDIO', direction='V', row=2, col=3, exchange=())",
+        "fixed128": "Move(kind='play', placements=(Placement(row=2, col=3, letter='A', is_blank=False), Placement(row=3, col=3, letter='U', is_blank=False), Placement(row=4, col=3, letter='D', is_blank=False), Placement(row=5, col=3, letter='I', is_blank=False), Placement(row=6, col=3, letter='O', is_blank=False)), score=17, words=('AUDIO', 'OW'), main_word='AUDIO', direction='V', row=2, col=3, exchange=())"
+      },
+      "adaptive_agrees_64": true,
+      "adaptive_agrees_128": true,
+      "posterior_tv_adaptive_vs_128": 0.0,
+      "adaptive_vs_128_weight_max_abs_error": 0.0,
+      "adaptive_cap_parity_required": true,
+      "adaptive_cap_parity_passed": true
+    },
+    {
+      "key": "333012:12:9",
+      "game_seed": 333012,
+      "game_index": 12,
+      "reply_turn_index": 9,
+      "order": [
+        "fixed64",
+        "adaptive",
+        "fixed128"
+      ],
+      "errors": null,
+      "particles": {
+        "fixed64": 64,
+        "adaptive": 96,
+        "fixed128": 128
+      },
+      "ess": {
+        "fixed64": 32.767850338182924,
+        "adaptive": 46.8524145347073,
+        "fixed128": 63.76667561292286
+      },
+      "adaptive_batches": 3,
+      "adaptive_stop_reason": "ess_threshold",
+      "fallbacks": {
+        "fixed64": null,
+        "adaptive": null,
+        "fixed128": null
+      },
+      "inference_ms": {
+        "fixed64": 307.9638001509011,
+        "adaptive": 450.8692999370396,
+        "fixed128": 594.0783999394625
+      },
+      "decision_ms": {
+        "fixed64": 7328.21900001727,
+        "adaptive": 6769.2382000386715,
+        "fixed128": 7312.096599955112
+      },
+      "root_gen_ms": {
+        "fixed64": 6998.0067000724375,
+        "adaptive": 6296.314200153574,
+        "fixed128": 6695.268699899316
+      },
+      "root_action": {
+        "fixed64": "Move(kind='play', placements=(Placement(row=1, col=9, letter='P', is_blank=False), Placement(row=2, col=9, letter='U', is_blank=False), Placement(row=3, col=9, letter='P', is_blank=True), Placement(row=4, col=9, letter='P', is_blank=False), Placement(row=5, col=9, letter='I', is_blank=False), Placement(row=6, col=9, letter='N', is_blank=False), Placement(row=7, col=9, letter='G', is_blank=False)), score=81, words=('PUPPING', 'TI', 'UN', 'BIG'), main_word='PUPPING', direction='V', row=1, col=9, exchange=())",
+        "adaptive": "Move(kind='play', placements=(Placement(row=1, col=9, letter='P', is_blank=False), Placement(row=2, col=9, letter='U', is_blank=False), Placement(row=3, col=9, letter='L', is_blank=True), Placement(row=4, col=9, letter='P', is_blank=False), Placement(row=5, col=9, letter='I', is_blank=False), Placement(row=6, col=9, letter='N', is_blank=False), Placement(row=7, col=9, letter='G', is_blank=False)), score=81, words=('PULPING', 'TI', 'UN', 'BIG'), main_word='PULPING', direction='V', row=1, col=9, exchange=())",
+        "fixed128": "Move(kind='play', placements=(Placement(row=1, col=9, letter='P', is_blank=False), Placement(row=2, col=9, letter='U', is_blank=False), Placement(row=3, col=9, letter='P', is_blank=True), Placement(row=4, col=9, letter='P', is_blank=False), Placement(row=5, col=9, letter='I', is_blank=False), Placement(row=6, col=9, letter='N', is_blank=False), Placement(row=7, col=9, letter='G', is_blank=False)), score=81, words=('PUPPING', 'TI', 'UN', 'BIG'), main_word='PUPPING', direction='V', row=1, col=9, exchange=())"
+      },
+      "adaptive_agrees_64": false,
+      "adaptive_agrees_128": false,
+      "posterior_tv_adaptive_vs_128": 0.2753765304667347,
+      "adaptive_vs_128_weight_max_abs_error": 0.018006324674724194,
+      "adaptive_cap_parity_required": false,
+      "adaptive_cap_parity_passed": true
+    },
+    {
+      "key": "333012:12:11",
+      "game_seed": 333012,
+      "game_index": 12,
+      "reply_turn_index": 11,
+      "order": [
+        "fixed128",
+        "adaptive",
+        "fixed64"
+      ],
+      "errors": null,
+      "particles": {
+        "fixed64": 64,
+        "adaptive": 64,
+        "fixed128": 128
+      },
+      "ess": {
+        "fixed64": 45.024894939158685,
+        "adaptive": 45.024894939158685,
+        "fixed128": 83.93168671504718
+      },
+      "adaptive_batches": 1,
+      "adaptive_stop_reason": "ess_threshold",
+      "fallbacks": {
+        "fixed64": null,
+        "adaptive": null,
+        "fixed128": null
+      },
+      "inference_ms": {
+        "fixed64": 102.80379978939891,
+        "adaptive": 99.37980002723634,
+        "fixed128": 236.2085001077503
+      },
+      "decision_ms": {
+        "fixed64": 9760.444200132042,
+        "adaptive": 9535.408099880442,
+        "fixed128": 9007.66050000675
+      },
+      "root_gen_ms": {
+        "fixed64": 9636.358000105247,
+        "adaptive": 9411.562300054356,
+        "fixed128": 8750.104599865153
+      },
+      "root_action": {
+        "fixed64": "Move(kind='play', placements=(Placement(row=12, col=8, letter='W', is_blank=False), Placement(row=12, col=9, letter='O', is_blank=False)), score=25, words=('WO', 'WAG', 'COR'), main_word='WO', direction='H', row=12, col=8, exchange=())",
+        "adaptive": "Move(kind='play', placements=(Placement(row=2, col=8, letter='Q', is_blank=False), Placement(row=2, col=10, letter='A', is_blank=False), Placement(row=2, col=11, letter='G', is_blank=False)), score=24, words=('QUAG',), main_word='QUAG', direction='H', row=2, col=8, exchange=())",
+        "fixed128": "Move(kind='play', placements=(Placement(row=2, col=8, letter='Q', is_blank=False), Placement(row=2, col=10, letter='A', is_blank=False), Placement(row=2, col=11, letter='G', is_blank=False)), score=24, words=('QUAG',), main_word='QUAG', direction='H', row=2, col=8, exchange=())"
+      },
+      "adaptive_agrees_64": false,
+      "adaptive_agrees_128": true,
+      "posterior_tv_adaptive_vs_128": 0.4461902181738049,
+      "adaptive_vs_128_weight_max_abs_error": 0.024634468139535674,
+      "adaptive_cap_parity_required": false,
+      "adaptive_cap_parity_passed": true
+    },
+    {
+      "key": "333013:13:9",
+      "game_seed": 333013,
+      "game_index": 13,
+      "reply_turn_index": 9,
+      "order": [
+        "fixed64",
+        "adaptive",
+        "fixed128"
+      ],
+      "errors": null,
+      "particles": {
+        "fixed64": 64,
+        "adaptive": 128,
+        "fixed128": 128
+      },
+      "ess": {
+        "fixed64": 21.486528474323567,
+        "adaptive": 40.498131054266125,
+        "fixed128": 40.498131054266125
+      },
+      "adaptive_batches": 5,
+      "adaptive_stop_reason": "max_particle_budget",
+      "fallbacks": {
+        "fixed64": null,
+        "adaptive": null,
+        "fixed128": null
+      },
+      "inference_ms": {
+        "fixed64": 78.44099984504282,
+        "adaptive": 192.64820008538663,
+        "fixed128": 150.4246999975294
+      },
+      "decision_ms": {
+        "fixed64": 6725.555999903008,
+        "adaptive": 6434.722099918872,
+        "fixed128": 6419.8376999702305
+      },
+      "root_gen_ms": {
+        "fixed64": 6626.8192999996245,
+        "adaptive": 6221.652399981394,
+        "fixed128": 6247.523299884051
+      },
+      "root_action": {
+        "fixed64": "Move(kind='play', placements=(Placement(row=5, col=12, letter='P', is_blank=False), Placement(row=6, col=12, letter='U', is_blank=False), Placement(row=7, col=12, letter='R', is_blank=False), Placement(row=8, col=12, letter='L', is_blank=False)), score=16, words=('PURL', 'PHI'), main_word='PURL', direction='V', row=5, col=12, exchange=())",
+        "adaptive": "Move(kind='play', placements=(Placement(row=5, col=12, letter='P', is_blank=False), Placement(row=6, col=12, letter='U', is_blank=False), Placement(row=7, col=12, letter='L', is_blank=False), Placement(row=8, col=12, letter='E', is_blank=False), Placement(row=9, col=12, letter='R', is_blank=False)), score=17, words=('PULER', 'PHI'), main_word='PULER', direction='V', row=5, col=12, exchange=())",
+        "fixed128": "Move(kind='play', placements=(Placement(row=5, col=12, letter='P', is_blank=False), Placement(row=6, col=12, letter='U', is_blank=False), Placement(row=7, col=12, letter='L', is_blank=False), Placement(row=8, col=12, letter='E', is_blank=False), Placement(row=9, col=12, letter='R', is_blank=False)), score=17, words=('PULER', 'PHI'), main_word='PULER', direction='V', row=5, col=12, exchange=())"
+      },
+      "adaptive_agrees_64": false,
+      "adaptive_agrees_128": true,
+      "posterior_tv_adaptive_vs_128": 0.0,
+      "adaptive_vs_128_weight_max_abs_error": 0.0,
+      "adaptive_cap_parity_required": true,
+      "adaptive_cap_parity_passed": true
+    },
+    {
+      "key": "333013:13:11",
+      "game_seed": 333013,
+      "game_index": 13,
+      "reply_turn_index": 11,
+      "order": [
+        "fixed128",
+        "adaptive",
+        "fixed64"
+      ],
+      "errors": null,
+      "particles": {
+        "fixed64": 64,
+        "adaptive": 128,
+        "fixed128": 128
+      },
+      "ess": {
+        "fixed64": 27.476314030600715,
+        "adaptive": 48.93317841239519,
+        "fixed128": 48.93317841239519
+      },
+      "adaptive_batches": 5,
+      "adaptive_stop_reason": "ess_threshold",
+      "fallbacks": {
+        "fixed64": null,
+        "adaptive": null,
+        "fixed128": null
+      },
+      "inference_ms": {
+        "fixed64": 59.988100081682205,
+        "adaptive": 168.89380011707544,
+        "fixed128": 107.78079996816814
+      },
+      "decision_ms": {
+        "fixed64": 3055.2319998387247,
+        "adaptive": 3031.3824000768363,
+        "fixed128": 2936.540500028059
+      },
+      "root_gen_ms": {
+        "fixed64": 2970.3132999129593,
+        "adaptive": 2842.3613000195473,
+        "fixed128": 2806.9936002139
+      },
+      "root_action": {
+        "fixed64": "Move(kind='play', placements=(Placement(row=1, col=1, letter='D', is_blank=False), Placement(row=1, col=2, letter='R', is_blank=False), Placement(row=1, col=3, letter='E', is_blank=False), Placement(row=1, col=4, letter='A', is_blank=False), Placement(row=1, col=5, letter='M', is_blank=False)), score=42, words=('DREAM', 'AM', 'ME'), main_word='DREAM', direction='H', row=1, col=1, exchange=())",
+        "adaptive": "Move(kind='play', placements=(Placement(row=1, col=1, letter='D', is_blank=False), Placement(row=1, col=2, letter='R', is_blank=False), Placement(row=1, col=3, letter='E', is_blank=False), Placement(row=1, col=4, letter='A', is_blank=False), Placement(row=1, col=5, letter='M', is_blank=False)), score=42, words=('DREAM', 'AM', 'ME'), main_word='DREAM', direction='H', row=1, col=1, exchange=())",
+        "fixed128": "Move(kind='play', placements=(Placement(row=1, col=1, letter='D', is_blank=False), Placement(row=1, col=2, letter='R', is_blank=False), Placement(row=1, col=3, letter='E', is_blank=False), Placement(row=1, col=4, letter='A', is_blank=False), Placement(row=1, col=5, letter='M', is_blank=False)), score=42, words=('DREAM', 'AM', 'ME'), main_word='DREAM', direction='H', row=1, col=1, exchange=())"
+      },
+      "adaptive_agrees_64": true,
+      "adaptive_agrees_128": true,
+      "posterior_tv_adaptive_vs_128": 0.0,
+      "adaptive_vs_128_weight_max_abs_error": 0.0,
+      "adaptive_cap_parity_required": true,
+      "adaptive_cap_parity_passed": true
+    },
+    {
+      "key": "333014:14:9",
+      "game_seed": 333014,
+      "game_index": 14,
+      "reply_turn_index": 9,
+      "order": [
+        "fixed64",
+        "adaptive",
+        "fixed128"
+      ],
+      "errors": null,
+      "particles": {
+        "fixed64": 64,
+        "adaptive": 128,
+        "fixed128": 128
+      },
+      "ess": {
+        "fixed64": 13.035979009727305,
+        "adaptive": 35.783722553047,
+        "fixed128": 35.783722553047
+      },
+      "adaptive_batches": 5,
+      "adaptive_stop_reason": "max_particle_budget",
+      "fallbacks": {
+        "fixed64": null,
+        "adaptive": null,
+        "fixed128": null
+      },
+      "inference_ms": {
+        "fixed64": 208.54080002754927,
+        "adaptive": 454.1239000391215,
+        "fixed128": 405.5983000434935
+      },
+      "decision_ms": {
+        "fixed64": 7097.477099858224,
+        "adaptive": 6652.122100116685,
+        "fixed128": 6575.294400099665
+      },
+      "root_gen_ms": {
+        "fixed64": 6868.1343998759985,
+        "adaptive": 6177.076899912208,
+        "fixed128": 6148.29139993526
+      },
+      "root_action": {
+        "fixed64": "Move(kind='play', placements=(Placement(row=8, col=3, letter='O', is_blank=False), Placement(row=9, col=3, letter='D', is_blank=False), Placement(row=10, col=3, letter='I', is_blank=False), Placement(row=11, col=3, letter='E', is_blank=False)), score=16, words=('GOODIE',), main_word='GOODIE', direction='V', row=6, col=3, exchange=())",
+        "adaptive": "Move(kind='play', placements=(Placement(row=8, col=3, letter='O', is_blank=False), Placement(row=9, col=3, letter='D', is_blank=False), Placement(row=10, col=3, letter='I', is_blank=False), Placement(row=11, col=3, letter='E', is_blank=False)), score=16, words=('GOODIE',), main_word='GOODIE', direction='V', row=6, col=3, exchange=())",
+        "fixed128": "Move(kind='play', placements=(Placement(row=8, col=3, letter='O', is_blank=False), Placement(row=9, col=3, letter='D', is_blank=False), Placement(row=10, col=3, letter='I', is_blank=False), Placement(row=11, col=3, letter='E', is_blank=False)), score=16, words=('GOODIE',), main_word='GOODIE', direction='V', row=6, col=3, exchange=())"
+      },
+      "adaptive_agrees_64": true,
+      "adaptive_agrees_128": true,
+      "posterior_tv_adaptive_vs_128": 0.0,
+      "adaptive_vs_128_weight_max_abs_error": 0.0,
+      "adaptive_cap_parity_required": true,
+      "adaptive_cap_parity_passed": true
+    },
+    {
+      "key": "333014:14:11",
+      "game_seed": 333014,
+      "game_index": 14,
+      "reply_turn_index": 11,
+      "order": [
+        "fixed128",
+        "adaptive",
+        "fixed64"
+      ],
+      "errors": null,
+      "particles": {
+        "fixed64": 64,
+        "adaptive": 128,
+        "fixed128": 128
+      },
+      "ess": {
+        "fixed64": 18.696510329514243,
+        "adaptive": 38.77050682785644,
+        "fixed128": 38.77050682785644
+      },
+      "adaptive_batches": 5,
+      "adaptive_stop_reason": "max_particle_budget",
+      "fallbacks": {
+        "fixed64": null,
+        "adaptive": null,
+        "fixed128": null
+      },
+      "inference_ms": {
+        "fixed64": 165.8314000815153,
+        "adaptive": 344.3062000442296,
+        "fixed128": 286.4711000584066
+      },
+      "decision_ms": {
+        "fixed64": 6723.375100176781,
+        "adaptive": 6620.171499904245,
+        "fixed128": 6421.17919982411
+      },
+      "root_gen_ms": {
+        "fixed64": 6537.110000150278,
+        "adaptive": 6254.604700021446,
+        "fixed128": 6112.243799958378
+      },
+      "root_action": {
+        "fixed64": "Move(kind='play', placements=(Placement(row=8, col=0, letter='D', is_blank=False), Placement(row=9, col=0, letter='E', is_blank=False), Placement(row=10, col=0, letter='N', is_blank=False), Placement(row=11, col=0, letter='I', is_blank=False), Placement(row=12, col=0, letter='N', is_blank=False), Placement(row=13, col=0, letter='E', is_blank=False), Placement(row=14, col=0, letter='S', is_blank=False)), score=80, words=('ADENINES',), main_word='ADENINES', direction='V', row=7, col=0, exchange=())",
+        "adaptive": "Move(kind='play', placements=(Placement(row=8, col=0, letter='D', is_blank=False), Placement(row=9, col=0, letter='E', is_blank=False), Placement(row=10, col=0, letter='N', is_blank=False), Placement(row=11, col=0, letter='I', is_blank=False), Placement(row=12, col=0, letter='N', is_blank=False), Placement(row=13, col=0, letter='E', is_blank=False), Placement(row=14, col=0, letter='S', is_blank=False)), score=80, words=('ADENINES',), main_word='ADENINES', direction='V', row=7, col=0, exchange=())",
+        "fixed128": "Move(kind='play', placements=(Placement(row=8, col=0, letter='D', is_blank=False), Placement(row=9, col=0, letter='E', is_blank=False), Placement(row=10, col=0, letter='N', is_blank=False), Placement(row=11, col=0, letter='I', is_blank=False), Placement(row=12, col=0, letter='N', is_blank=False), Placement(row=13, col=0, letter='E', is_blank=False), Placement(row=14, col=0, letter='S', is_blank=False)), score=80, words=('ADENINES',), main_word='ADENINES', direction='V', row=7, col=0, exchange=())"
+      },
+      "adaptive_agrees_64": true,
+      "adaptive_agrees_128": true,
+      "posterior_tv_adaptive_vs_128": 0.0,
+      "adaptive_vs_128_weight_max_abs_error": 0.0,
+      "adaptive_cap_parity_required": true,
+      "adaptive_cap_parity_passed": true
+    },
+    {
+      "key": "333015:15:9",
+      "game_seed": 333015,
+      "game_index": 15,
+      "reply_turn_index": 9,
+      "order": [
+        "fixed64",
+        "adaptive",
+        "fixed128"
+      ],
+      "errors": null,
+      "particles": {
+        "fixed64": 64,
+        "adaptive": 64,
+        "fixed128": 128
+      },
+      "ess": {
+        "fixed64": 55.363311505314016,
+        "adaptive": 55.363311505314016,
+        "fixed128": 114.4901214487407
+      },
+      "adaptive_batches": 1,
+      "adaptive_stop_reason": "ess_threshold",
+      "fallbacks": {
+        "fixed64": null,
+        "adaptive": null,
+        "fixed128": null
+      },
+      "inference_ms": {
+        "fixed64": 148.99619994685054,
+        "adaptive": 144.0558999311179,
+        "fixed128": 243.47319989465177
+      },
+      "decision_ms": {
+        "fixed64": 3358.8217000942677,
+        "adaptive": 3383.0256001092494,
+        "fixed128": 3803.0707000289112
+      },
+      "root_gen_ms": {
+        "fixed64": 3189.364799996838,
+        "adaptive": 3217.3848999664187,
+        "fixed128": 3538.603400113061
+      },
+      "root_action": {
+        "fixed64": "Move(kind='play', placements=(Placement(row=5, col=0, letter='E', is_blank=False), Placement(row=5, col=1, letter='Y', is_blank=False), Placement(row=5, col=2, letter='E', is_blank=False), Placement(row=5, col=3, letter='N', is_blank=False)), score=41, words=('EYEN', 'FE', 'AY', 'TE', 'AWN'), main_word='EYEN', direction='H', row=5, col=0, exchange=())",
+        "adaptive": "Move(kind='play', placements=(Placement(row=5, col=0, letter='E', is_blank=False), Placement(row=5, col=1, letter='Y', is_blank=False), Placement(row=5, col=2, letter='E', is_blank=False), Placement(row=5, col=3, letter='N', is_blank=False)), score=41, words=('EYEN', 'FE', 'AY', 'TE', 'AWN'), main_word='EYEN', direction='H', row=5, col=0, exchange=())",
+        "fixed128": "Move(kind='play', placements=(Placement(row=5, col=0, letter='E', is_blank=False), Placement(row=5, col=1, letter='Y', is_blank=False), Placement(row=5, col=2, letter='E', is_blank=False), Placement(row=5, col=3, letter='N', is_blank=False)), score=41, words=('EYEN', 'FE', 'AY', 'TE', 'AWN'), main_word='EYEN', direction='H', row=5, col=0, exchange=())"
+      },
+      "adaptive_agrees_64": true,
+      "adaptive_agrees_128": true,
+      "posterior_tv_adaptive_vs_128": 0.5299365567585776,
+      "adaptive_vs_128_weight_max_abs_error": 0.013674482585045796,
+      "adaptive_cap_parity_required": false,
+      "adaptive_cap_parity_passed": true
+    },
+    {
+      "key": "333015:15:11",
+      "game_seed": 333015,
+      "game_index": 15,
+      "reply_turn_index": 11,
+      "order": [
+        "fixed128",
+        "adaptive",
+        "fixed64"
+      ],
+      "errors": null,
+      "particles": {
+        "fixed64": 64,
+        "adaptive": 80,
+        "fixed128": 128
+      },
+      "ess": {
+        "fixed64": 44.182217938858976,
+        "adaptive": 56.05232763011306,
+        "fixed128": 87.61901612544101
+      },
+      "adaptive_batches": 2,
+      "adaptive_stop_reason": "ess_threshold",
+      "fallbacks": {
+        "fixed64": null,
+        "adaptive": null,
+        "fixed128": null
+      },
+      "inference_ms": {
+        "fixed64": 102.13110013864934,
+        "adaptive": 167.28150006383657,
+        "fixed128": 246.46169994957745
+      },
+      "decision_ms": {
+        "fixed64": 4188.604400027543,
+        "adaptive": 4656.772900139913,
+        "fixed128": 4719.469100004062
+      },
+      "root_gen_ms": {
+        "fixed64": 4065.9355998504907,
+        "adaptive": 4468.981500016525,
+        "fixed128": 4451.744300080463
+      },
+      "root_action": {
+        "fixed64": "Move(kind='play', placements=(Placement(row=2, col=8, letter='U', is_blank=False), Placement(row=2, col=9, letter='M', is_blank=False), Placement(row=2, col=10, letter='I', is_blank=False), Placement(row=2, col=11, letter='A', is_blank=False), Placement(row=2, col=12, letter='K', is_blank=False)), score=33, words=('UMIAK', 'US', 'MI', 'IS'), main_word='UMIAK', direction='H', row=2, col=8, exchange=())",
+        "adaptive": "Move(kind='play', placements=(Placement(row=5, col=8, letter='U', is_blank=False), Placement(row=5, col=9, letter='K', is_blank=False), Placement(row=5, col=10, letter='I', is_blank=False), Placement(row=5, col=11, letter='N', is_blank=False), Placement(row=5, col=12, letter='G', is_blank=False)), score=30, words=('JUKING', 'UN'), main_word='JUKING', direction='H', row=5, col=7, exchange=())",
+        "fixed128": "Move(kind='play', placements=(Placement(row=5, col=8, letter='U', is_blank=False), Placement(row=5, col=9, letter='K', is_blank=False), Placement(row=5, col=10, letter='I', is_blank=False), Placement(row=5, col=11, letter='N', is_blank=False), Placement(row=5, col=12, letter='G', is_blank=False)), score=30, words=('JUKING', 'UN'), main_word='JUKING', direction='H', row=5, col=7, exchange=())"
+      },
+      "adaptive_agrees_64": false,
+      "adaptive_agrees_128": true,
+      "posterior_tv_adaptive_vs_128": 0.3680522714246515,
+      "adaptive_vs_128_weight_max_abs_error": 0.0147873676734826,
+      "adaptive_cap_parity_required": false,
+      "adaptive_cap_parity_passed": true
+    },
+    {
+      "key": "333016:16:9",
+      "game_seed": 333016,
+      "game_index": 16,
+      "reply_turn_index": 9,
+      "order": [
+        "fixed64",
+        "adaptive",
+        "fixed128"
+      ],
+      "errors": null,
+      "particles": {
+        "fixed64": 64,
+        "adaptive": 112,
+        "fixed128": 128
+      },
+      "ess": {
+        "fixed64": 30.97209590565675,
+        "adaptive": 52.84508050469212,
+        "fixed128": 58.47783887614015
+      },
+      "adaptive_batches": 4,
+      "adaptive_stop_reason": "ess_threshold",
+      "fallbacks": {
+        "fixed64": null,
+        "adaptive": null,
+        "fixed128": null
+      },
+      "inference_ms": {
+        "fixed64": 64.59189997985959,
+        "adaptive": 129.94139990769327,
+        "fixed128": 106.44519980996847
+      },
+      "decision_ms": {
+        "fixed64": 7960.192800033838,
+        "adaptive": 7157.290099887177,
+        "fixed128": 7157.333200098947
+      },
+      "root_gen_ms": {
+        "fixed64": 7874.424600042403,
+        "adaptive": 7006.063200067729,
+        "fixed128": 7028.9421998895705
+      },
+      "root_action": {
+        "fixed64": "Move(kind='play', placements=(Placement(row=5, col=6, letter='P', is_blank=False), Placement(row=5, col=7, letter='R', is_blank=False), Placement(row=5, col=8, letter='I', is_blank=False), Placement(row=5, col=9, letter='V', is_blank=False), Placement(row=5, col=10, letter='Y', is_blank=False)), score=29, words=('PRIVY', 'POW'), main_word='PRIVY', direction='H', row=5, col=6, exchange=())",
+        "adaptive": "Move(kind='play', placements=(Placement(row=5, col=6, letter='P', is_blank=False), Placement(row=5, col=7, letter='R', is_blank=False), Placement(row=5, col=8, letter='I', is_blank=False), Placement(row=5, col=9, letter='V', is_blank=False), Placement(row=5, col=10, letter='Y', is_blank=False)), score=29, words=('PRIVY', 'POW'), main_word='PRIVY', direction='H', row=5, col=6, exchange=())",
+        "fixed128": "Move(kind='play', placements=(Placement(row=5, col=6, letter='V', is_blank=False), Placement(row=5, col=7, letter='I', is_blank=False), Placement(row=5, col=8, letter='N', is_blank=False), Placement(row=5, col=9, letter='Y', is_blank=False)), score=27, words=('VINY', 'VOW'), main_word='VINY', direction='H', row=5, col=6, exchange=())"
+      },
+      "adaptive_agrees_64": true,
+      "adaptive_agrees_128": false,
+      "posterior_tv_adaptive_vs_128": 0.06543454931137006,
+      "adaptive_vs_128_weight_max_abs_error": 0.01398745467010774,
+      "adaptive_cap_parity_required": false,
+      "adaptive_cap_parity_passed": true
+    },
+    {
+      "key": "333016:16:11",
+      "game_seed": 333016,
+      "game_index": 16,
+      "reply_turn_index": 11,
+      "order": [
+        "fixed128",
+        "adaptive",
+        "fixed64"
+      ],
+      "errors": null,
+      "particles": {
+        "fixed64": 64,
+        "adaptive": 128,
+        "fixed128": 128
+      },
+      "ess": {
+        "fixed64": 32.3924697813761,
+        "adaptive": 50.272054997012866,
+        "fixed128": 50.272054997012866
+      },
+      "adaptive_batches": 5,
+      "adaptive_stop_reason": "ess_threshold",
+      "fallbacks": {
+        "fixed64": null,
+        "adaptive": null,
+        "fixed128": null
+      },
+      "inference_ms": {
+        "fixed64": 146.8122999649495,
+        "adaptive": 288.96809997968376,
+        "fixed128": 246.46329996176064
+      },
+      "decision_ms": {
+        "fixed64": 7318.834599805996,
+        "adaptive": 7597.339800093323,
+        "fixed128": 7723.438100190833
+      },
+      "root_gen_ms": {
+        "fixed64": 7148.531200131401,
+        "adaptive": 7287.308000028133,
+        "fixed128": 7456.824799999595
+      },
+      "root_action": {
+        "fixed64": "Move(kind='play', placements=(Placement(row=12, col=2, letter='S', is_blank=False), Placement(row=12, col=4, letter='Q', is_blank=False)), score=24, words=('SUQ',), main_word='SUQ', direction='H', row=12, col=2, exchange=())",
+        "adaptive": "Move(kind='play', placements=(Placement(row=4, col=7, letter='Q', is_blank=False), Placement(row=4, col=8, letter='I', is_blank=False)), score=24, words=('QI', 'QI', 'IN'), main_word='QI', direction='H', row=4, col=7, exchange=())",
+        "fixed128": "Move(kind='play', placements=(Placement(row=4, col=7, letter='Q', is_blank=False), Placement(row=4, col=8, letter='I', is_blank=False)), score=24, words=('QI', 'QI', 'IN'), main_word='QI', direction='H', row=4, col=7, exchange=())"
+      },
+      "adaptive_agrees_64": false,
+      "adaptive_agrees_128": true,
+      "posterior_tv_adaptive_vs_128": 0.0,
+      "adaptive_vs_128_weight_max_abs_error": 0.0,
+      "adaptive_cap_parity_required": true,
+      "adaptive_cap_parity_passed": true
+    },
+    {
+      "key": "333017:17:9",
+      "game_seed": 333017,
+      "game_index": 17,
+      "reply_turn_index": 9,
+      "order": [
+        "fixed64",
+        "adaptive",
+        "fixed128"
+      ],
+      "errors": null,
+      "particles": {
+        "fixed64": 64,
+        "adaptive": 64,
+        "fixed128": 128
+      },
+      "ess": {
+        "fixed64": 64.0,
+        "adaptive": 64.0,
+        "fixed128": 128.0
+      },
+      "adaptive_batches": 1,
+      "adaptive_stop_reason": "ess_threshold",
+      "fallbacks": {
+        "fixed64": null,
+        "adaptive": null,
+        "fixed128": null
+      },
+      "inference_ms": {
+        "fixed64": 134.02660004794598,
+        "adaptive": 125.04920014180243,
+        "fixed128": 245.96139998175204
+      },
+      "decision_ms": {
+        "fixed64": 13601.25910001807,
+        "adaptive": 13693.707600003108,
+        "fixed128": 11179.63010002859
+      },
+      "root_gen_ms": {
+        "fixed64": 13446.425499860197,
+        "adaptive": 13546.500900061801,
+        "fixed128": 10912.471799878404
+      },
+      "root_action": {
+        "fixed64": "Move(kind='play', placements=(Placement(row=7, col=0, letter='Z', is_blank=False), Placement(row=7, col=1, letter='E', is_blank=False)), score=36, words=('ZEN',), main_word='ZEN', direction='H', row=7, col=0, exchange=())",
+        "adaptive": "Move(kind='play', placements=(Placement(row=7, col=0, letter='Z', is_blank=False), Placement(row=7, col=1, letter='E', is_blank=False)), score=36, words=('ZEN',), main_word='ZEN', direction='H', row=7, col=0, exchange=())",
+        "fixed128": "Move(kind='play', placements=(Placement(row=7, col=0, letter='Z', is_blank=False), Placement(row=7, col=1, letter='E', is_blank=False)), score=36, words=('ZEN',), main_word='ZEN', direction='H', row=7, col=0, exchange=())"
+      },
+      "adaptive_agrees_64": true,
+      "adaptive_agrees_128": true,
+      "posterior_tv_adaptive_vs_128": 0.5,
+      "adaptive_vs_128_weight_max_abs_error": 0.0078125,
+      "adaptive_cap_parity_required": false,
+      "adaptive_cap_parity_passed": true
+    },
+    {
+      "key": "333017:17:11",
+      "game_seed": 333017,
+      "game_index": 17,
+      "reply_turn_index": 11,
+      "order": [
+        "fixed128",
+        "adaptive",
+        "fixed64"
+      ],
+      "errors": null,
+      "particles": {
+        "fixed64": 64,
+        "adaptive": 80,
+        "fixed128": 128
+      },
+      "ess": {
+        "fixed64": 39.62510851514067,
+        "adaptive": 49.66852432534026,
+        "fixed128": 82.68507448581268
+      },
+      "adaptive_batches": 2,
+      "adaptive_stop_reason": "ess_threshold",
+      "fallbacks": {
+        "fixed64": null,
+        "adaptive": null,
+        "fixed128": null
+      },
+      "inference_ms": {
+        "fixed64": 114.08660002052784,
+        "adaptive": 140.53129986859858,
+        "fixed128": 217.354099964723
+      },
+      "decision_ms": {
+        "fixed64": 8052.465199958533,
+        "adaptive": 8267.39119994454,
+        "fixed128": 8359.171300195158
+      },
+      "root_gen_ms": {
+        "fixed64": 7918.144800001755,
+        "adaptive": 8105.248300125822,
+        "fixed128": 8117.463799891993
+      },
+      "root_action": {
+        "fixed64": "Move(kind='play', placements=(Placement(row=0, col=8, letter='R', is_blank=False), Placement(row=0, col=9, letter='E', is_blank=False), Placement(row=0, col=10, letter='T', is_blank=False), Placement(row=0, col=11, letter='A', is_blank=False), Placement(row=0, col=12, letter='S', is_blank=True), Placement(row=0, col=13, letter='T', is_blank=False), Placement(row=0, col=14, letter='E', is_blank=False)), score=80, words=('RETASTE', 'SUNROOF'), main_word='RETASTE', direction='H', row=0, col=8, exchange=())",
+        "adaptive": "Move(kind='play', placements=(Placement(row=0, col=8, letter='R', is_blank=False), Placement(row=0, col=9, letter='E', is_blank=False), Placement(row=0, col=10, letter='T', is_blank=False), Placement(row=0, col=11, letter='A', is_blank=False), Placement(row=0, col=12, letter='S', is_blank=True), Placement(row=0, col=13, letter='T', is_blank=False), Placement(row=0, col=14, letter='E', is_blank=False)), score=80, words=('RETASTE', 'SUNROOF'), main_word='RETASTE', direction='H', row=0, col=8, exchange=())",
+        "fixed128": "Move(kind='play', placements=(Placement(row=0, col=8, letter='R', is_blank=False), Placement(row=0, col=9, letter='E', is_blank=False), Placement(row=0, col=10, letter='T', is_blank=False), Placement(row=0, col=11, letter='A', is_blank=False), Placement(row=0, col=12, letter='S', is_blank=True), Placement(row=0, col=13, letter='T', is_blank=False), Placement(row=0, col=14, letter='E', is_blank=False)), score=80, words=('RETASTE', 'SUNROOF'), main_word='RETASTE', direction='H', row=0, col=8, exchange=())"
+      },
+      "adaptive_agrees_64": true,
+      "adaptive_agrees_128": true,
+      "posterior_tv_adaptive_vs_128": 0.4034612180406255,
+      "adaptive_vs_128_weight_max_abs_error": 0.01265725053711075,
+      "adaptive_cap_parity_required": false,
+      "adaptive_cap_parity_passed": true
+    },
+    {
+      "key": "333018:18:9",
+      "game_seed": 333018,
+      "game_index": 18,
+      "reply_turn_index": 9,
+      "order": [
+        "fixed64",
+        "adaptive",
+        "fixed128"
+      ],
+      "errors": null,
+      "particles": {
+        "fixed64": 64,
+        "adaptive": 64,
+        "fixed128": 128
+      },
+      "ess": {
+        "fixed64": 64.0,
+        "adaptive": 64.0,
+        "fixed128": 128.0
+      },
+      "adaptive_batches": 1,
+      "adaptive_stop_reason": "ess_threshold",
+      "fallbacks": {
+        "fixed64": null,
+        "adaptive": null,
+        "fixed128": null
+      },
+      "inference_ms": {
+        "fixed64": 1650.5416999571025,
+        "adaptive": 1634.3837000895292,
+        "fixed128": 3251.196599798277
+      },
+      "decision_ms": {
+        "fixed64": 6732.886400073767,
+        "adaptive": 6656.924600014463,
+        "fixed128": 7423.674400197342
+      },
+      "root_gen_ms": {
+        "fixed64": 5061.489100102335,
+        "adaptive": 5001.4067001175135,
+        "fixed128": 4150.603499962017
+      },
+      "root_action": {
+        "fixed64": "Move(kind='play', placements=(Placement(row=0, col=7, letter='U', is_blank=False), Placement(row=0, col=8, letter='R', is_blank=False), Placement(row=0, col=10, letter='L', is_blank=False), Placement(row=0, col=11, letter='I', is_blank=False), Placement(row=0, col=12, letter='T', is_blank=False), Placement(row=0, col=13, letter='E', is_blank=False), Placement(row=0, col=14, letter='S', is_blank=False)), score=131, words=('URALITES',), main_word='URALITES', direction='H', row=0, col=7, exchange=())",
+        "adaptive": "Move(kind='play', placements=(Placement(row=0, col=7, letter='U', is_blank=False), Placement(row=0, col=8, letter='R', is_blank=False), Placement(row=0, col=10, letter='L', is_blank=False), Placement(row=0, col=11, letter='I', is_blank=False), Placement(row=0, col=12, letter='T', is_blank=False), Placement(row=0, col=13, letter='E', is_blank=False), Placement(row=0, col=14, letter='S', is_blank=False)), score=131, words=('URALITES',), main_word='URALITES', direction='H', row=0, col=7, exchange=())",
+        "fixed128": "Move(kind='play', placements=(Placement(row=0, col=7, letter='U', is_blank=False), Placement(row=0, col=8, letter='R', is_blank=False), Placement(row=0, col=10, letter='L', is_blank=False), Placement(row=0, col=11, letter='I', is_blank=False), Placement(row=0, col=12, letter='T', is_blank=False), Placement(row=0, col=13, letter='E', is_blank=False), Placement(row=0, col=14, letter='S', is_blank=False)), score=131, words=('URALITES',), main_word='URALITES', direction='H', row=0, col=7, exchange=())"
+      },
+      "adaptive_agrees_64": true,
+      "adaptive_agrees_128": true,
+      "posterior_tv_adaptive_vs_128": 0.5,
+      "adaptive_vs_128_weight_max_abs_error": 0.0078125,
+      "adaptive_cap_parity_required": false,
+      "adaptive_cap_parity_passed": true
+    },
+    {
+      "key": "333018:18:11",
+      "game_seed": 333018,
+      "game_index": 18,
+      "reply_turn_index": 11,
+      "order": [
+        "fixed128",
+        "adaptive",
+        "fixed64"
+      ],
+      "errors": null,
+      "particles": {
+        "fixed64": 64,
+        "adaptive": 128,
+        "fixed128": 128
+      },
+      "ess": {
+        "fixed64": 11.97259743349607,
+        "adaptive": 21.813326776296805,
+        "fixed128": 21.813326776296805
+      },
+      "adaptive_batches": 5,
+      "adaptive_stop_reason": "max_particle_budget",
+      "fallbacks": {
+        "fixed64": null,
+        "adaptive": null,
+        "fixed128": null
+      },
+      "inference_ms": {
+        "fixed64": 159.1015998274088,
+        "adaptive": 469.61380005814135,
+        "fixed128": 323.61239986494184
+      },
+      "decision_ms": {
+        "fixed64": 4663.229200057685,
+        "adaptive": 4967.686899937689,
+        "fixed128": 4874.762699939311
+      },
+      "root_gen_ms": {
+        "fixed64": 4481.152300024405,
+        "adaptive": 4475.00850004144,
+        "fixed128": 4529.3163000606
+      },
+      "root_action": {
+        "fixed64": "Move(kind='play', placements=(Placement(row=3, col=11, letter='W', is_blank=False), Placement(row=4, col=11, letter='I', is_blank=False), Placement(row=5, col=11, letter='N', is_blank=False), Placement(row=6, col=11, letter='K', is_blank=False)), score=24, words=('WINKS',), main_word='WINKS', direction='V', row=3, col=11, exchange=())",
+        "adaptive": "Move(kind='play', placements=(Placement(row=3, col=11, letter='W', is_blank=False), Placement(row=4, col=11, letter='I', is_blank=False), Placement(row=5, col=11, letter='N', is_blank=False), Placement(row=6, col=11, letter='K', is_blank=False)), score=24, words=('WINKS',), main_word='WINKS', direction='V', row=3, col=11, exchange=())",
+        "fixed128": "Move(kind='play', placements=(Placement(row=3, col=11, letter='W', is_blank=False), Placement(row=4, col=11, letter='I', is_blank=False), Placement(row=5, col=11, letter='N', is_blank=False), Placement(row=6, col=11, letter='K', is_blank=False)), score=24, words=('WINKS',), main_word='WINKS', direction='V', row=3, col=11, exchange=())"
+      },
+      "adaptive_agrees_64": true,
+      "adaptive_agrees_128": true,
+      "posterior_tv_adaptive_vs_128": 0.0,
+      "adaptive_vs_128_weight_max_abs_error": 0.0,
+      "adaptive_cap_parity_required": true,
+      "adaptive_cap_parity_passed": true
+    },
+    {
+      "key": "333019:19:9",
+      "game_seed": 333019,
+      "game_index": 19,
+      "reply_turn_index": 9,
+      "order": [
+        "fixed64",
+        "adaptive",
+        "fixed128"
+      ],
+      "errors": null,
+      "particles": {
+        "fixed64": 64,
+        "adaptive": 112,
+        "fixed128": 128
+      },
+      "ess": {
+        "fixed64": 29.765305663391736,
+        "adaptive": 47.207499024163496,
+        "fixed128": 52.9723096103209
+      },
+      "adaptive_batches": 4,
+      "adaptive_stop_reason": "ess_threshold",
+      "fallbacks": {
+        "fixed64": null,
+        "adaptive": null,
+        "fixed128": null
+      },
+      "inference_ms": {
+        "fixed64": 190.6192998867482,
+        "adaptive": 347.82370016910136,
+        "fixed128": 355.73099995963275
+      },
+      "decision_ms": {
+        "fixed64": 6638.173599960282,
+        "adaptive": 6606.345399981365,
+        "fixed128": 6513.751300051808
+      },
+      "root_gen_ms": {
+        "fixed64": 6425.90789985843,
+        "adaptive": 6237.610399955884,
+        "fixed128": 6135.430400026962
+      },
+      "root_action": {
+        "fixed64": "Move(kind='play', placements=(Placement(row=11, col=11, letter='W', is_blank=False), Placement(row=11, col=12, letter='O', is_blank=False), Placement(row=11, col=13, letter='V', is_blank=False), Placement(row=11, col=14, letter='E', is_blank=False)), score=34, words=('WOVE', 'OW', 'NO'), main_word='WOVE', direction='H', row=11, col=11, exchange=())",
+        "adaptive": "Move(kind='play', placements=(Placement(row=11, col=11, letter='M', is_blank=False), Placement(row=11, col=12, letter='E', is_blank=False), Placement(row=11, col=13, letter='O', is_blank=False), Placement(row=11, col=14, letter='W', is_blank=False)), score=36, words=('MEOW', 'OM', 'NE'), main_word='MEOW', direction='H', row=11, col=11, exchange=())",
+        "fixed128": "Move(kind='play', placements=(Placement(row=11, col=11, letter='W', is_blank=False), Placement(row=11, col=12, letter='O', is_blank=False), Placement(row=11, col=13, letter='V', is_blank=False), Placement(row=11, col=14, letter='E', is_blank=False)), score=34, words=('WOVE', 'OW', 'NO'), main_word='WOVE', direction='H', row=11, col=11, exchange=())"
+      },
+      "adaptive_agrees_64": false,
+      "adaptive_agrees_128": false,
+      "posterior_tv_adaptive_vs_128": 0.07602476510481336,
+      "adaptive_vs_128_weight_max_abs_error": 0.015278473424501456,
+      "adaptive_cap_parity_required": false,
+      "adaptive_cap_parity_passed": true
+    },
+    {
+      "key": "333019:19:11",
+      "game_seed": 333019,
+      "game_index": 19,
+      "reply_turn_index": 11,
+      "order": [
+        "fixed128",
+        "adaptive",
+        "fixed64"
+      ],
+      "errors": null,
+      "particles": {
+        "fixed64": 64,
+        "adaptive": 64,
+        "fixed128": 128
+      },
+      "ess": {
+        "fixed64": 64.0,
+        "adaptive": 64.0,
+        "fixed128": 128.0
+      },
+      "adaptive_batches": 1,
+      "adaptive_stop_reason": "ess_threshold",
+      "fallbacks": {
+        "fixed64": null,
+        "adaptive": null,
+        "fixed128": null
+      },
+      "inference_ms": {
+        "fixed64": 155.42010008357465,
+        "adaptive": 152.5077000260353,
+        "fixed128": 307.8133000526577
+      },
+      "decision_ms": {
+        "fixed64": 6616.842999821529,
+        "adaptive": 6515.993400011212,
+        "fixed128": 6677.918900037184
+      },
+      "root_gen_ms": {
+        "fixed64": 6440.9379998687655,
+        "adaptive": 6341.448000166565,
+        "fixed128": 6348.330500070006
+      },
+      "root_action": {
+        "fixed64": "Move(kind='play', placements=(Placement(row=3, col=14, letter='G', is_blank=False), Placement(row=4, col=14, letter='N', is_blank=False), Placement(row=5, col=14, letter='O', is_blank=False), Placement(row=6, col=14, letter='M', is_blank=False), Placement(row=7, col=14, letter='E', is_blank=False)), score=45, words=('GNOME', 'WE'), main_word='GNOME', direction='V', row=3, col=14, exchange=())",
+        "adaptive": "Move(kind='play', placements=(Placement(row=3, col=14, letter='G', is_blank=False), Placement(row=4, col=14, letter='N', is_blank=False), Placement(row=5, col=14, letter='O', is_blank=False), Placement(row=6, col=14, letter='M', is_blank=False), Placement(row=7, col=14, letter='E', is_blank=False)), score=45, words=('GNOME', 'WE'), main_word='GNOME', direction='V', row=3, col=14, exchange=())",
+        "fixed128": "Move(kind='play', placements=(Placement(row=3, col=14, letter='G', is_blank=False), Placement(row=4, col=14, letter='N', is_blank=False), Placement(row=5, col=14, letter='O', is_blank=False), Placement(row=6, col=14, letter='M', is_blank=False), Placement(row=7, col=14, letter='E', is_blank=False)), score=45, words=('GNOME', 'WE'), main_word='GNOME', direction='V', row=3, col=14, exchange=())"
+      },
+      "adaptive_agrees_64": true,
+      "adaptive_agrees_128": true,
+      "posterior_tv_adaptive_vs_128": 0.5,
+      "adaptive_vs_128_weight_max_abs_error": 0.0078125,
+      "adaptive_cap_parity_required": false,
+      "adaptive_cap_parity_passed": true
+    }
+  ]
+}

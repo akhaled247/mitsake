@@ -1,0 +1,126 @@
+{
+  "experiment_id": "M-594",
+  "integrity_passed": true,
+  "primary_adaptive_minus_control": {
+    "mean": 16.45,
+    "median": 9.0,
+    "ci95_percentile": [
+      -17.75,
+      49.50124999999989
+    ],
+    "positive_pairs": 13,
+    "negative_pairs": 7,
+    "per_seed": {
+      "20270213": -14.0,
+      "20270214": 139.0,
+      "20270215": 50.0,
+      "20270216": 11.0,
+      "20270217": 7.0,
+      "20270218": -71.0,
+      "20270219": 74.0,
+      "20270220": 38.0,
+      "20270221": 38.0,
+      "20270222": -14.0,
+      "20270223": 147.0,
+      "20270224": 12.0,
+      "20270225": -47.0,
+      "20270226": -191.0,
+      "20270227": -47.0,
+      "20270228": 7.0,
+      "20270229": 7.0,
+      "20270230": 159.0,
+      "20270231": -10.0,
+      "20270232": 34.0
+    }
+  },
+  "primary_gate_pass": false,
+  "secondary_adaptive_minus_fixed": {
+    "mean": 29.8,
+    "median": 70.0,
+    "ci95_percentile": [
+      -45.35,
+      91.25124999999989
+    ],
+    "positive_pairs": 12,
+    "negative_pairs": 6,
+    "per_seed": {
+      "20270213": -69.0,
+      "20270214": 237.0,
+      "20270215": 187.0,
+      "20270216": 0.0,
+      "20270217": 30.0,
+      "20270218": 78.0,
+      "20270219": 104.0,
+      "20270220": -5.0,
+      "20270221": 85.0,
+      "20270222": -24.0,
+      "20270223": 188.0,
+      "20270224": -191.0,
+      "20270225": 81.0,
+      "20270226": 111.0,
+      "20270227": 62.0,
+      "20270228": 138.0,
+      "20270229": 133.0,
+      "20270230": -36.0,
+      "20270231": -513.0,
+      "20270232": 0.0
+    }
+  },
+  "secondary_gate_pass": false,
+  "arms": {
+    "control": {
+      "wins": 10,
+      "draws": 0,
+      "losses": 10,
+      "score_rate": 0.5,
+      "mean_spread": 34.45,
+      "spread_ci95": [
+        -17.79700440468485,
+        86.69700440468486
+      ],
+      "full_trials": 22428,
+      "fallback_trials": 152,
+      "cap_hits": 153,
+      "decisions": 250,
+      "mean_search_ms_per_decision": 675.383,
+      "panel_wall_seconds": 930.2911589001305
+    },
+    "fixed": {
+      "wins": 9,
+      "draws": 1,
+      "losses": 10,
+      "score_rate": 0.475,
+      "mean_spread": 21.1,
+      "spread_ci95": [
+        -37.49606424002428,
+        79.69606424002428
+      ],
+      "full_trials": 15310,
+      "fallback_trials": 69,
+      "cap_hits": 69,
+      "decisions": 242,
+      "mean_search_ms_per_decision": 509.055,
+      "panel_wall_seconds": 900.9655059000943
+    },
+    "adaptive": {
+      "wins": 13,
+      "draws": 0,
+      "losses": 7,
+      "score_rate": 0.65,
+      "mean_spread": 50.9,
+      "spread_ci95": [
+        4.291611245229802,
+        97.5083887547702
+      ],
+      "full_trials": 18467,
+      "fallback_trials": 107,
+      "cap_hits": 107,
+      "decisions": 234,
+      "mean_search_ms_per_decision": 603.05,
+      "panel_wall_seconds": 877.7836251000408
+    }
+  },
+  "bootstrap_replicates": 20000,
+  "bootstrap_seed": 594,
+  "promotion_claim": false
+}

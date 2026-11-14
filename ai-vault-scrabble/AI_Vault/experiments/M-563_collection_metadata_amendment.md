@@ -1,0 +1,5 @@
+# M563 collection amendment: stale opponent-version label
+
+Recorded before rank analysis. The panel JSON labels the opponent `v0.13.8+NWL23.kwg+cgp-bot`, because `EX043_OPPONENT_VERSION` was not set and the script's generic default is stale. The frozen run command explicitly selected `.tools/macondo-v0.13.9` and `.tools/macondo-cgp-bot-v0.13.9-cgo-1p2.exe`; the Macondo executable itself reports `v0.13.9`. All 27 implementation, native-extension, helper, model, lexicon, and source hashes in the pre-run freeze match after collection. The version-label discrepancy is metadata-only; the actual binary/version and its hash are pinned. No turns are filtered or replaced because of the label.
+
+The panel's game-score summary was emitted by the collector, but it is outside the registered M563 analysis and will not be used. M563 will analyze only the frozen post-choice turn stream, legal board transitions, actual Macondo racks, and action ranks. This amendment was recorded before those ranks were calculated.

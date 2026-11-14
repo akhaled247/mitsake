@@ -1,0 +1,379 @@
+{"kind": "start", "pid": 21200, "timeout_seconds": 1200.0, "command": ["python", "-u", "scripts/ex043_macondo_panel.py", "--base-seed", "20266939", "--games", "1", "--experiment-id", "M-395-observation", "--macondo-opponent", "macondo-simming", "--json-out", "..\\ai-vault-scrabble\\AI_Vault\\experiments\\bench-external\\M-395_observation_20266939.json", "--turn-jsonl-out", "..\\ai-vault-scrabble\\AI_Vault\\experiments\\traces\\M-395_observation_20266939.jsonl", "--include-search-rack-in-turns", "--search-trials", "48", "--search-candidates", "12", "--search-rollout-depth", "2", "--search-rollout-depth-ms-cap", "6000", "--search-exact-endgame-tile-threshold", "6", "--search-depth2-objective", "spread", "--search-depth2-transition", "legacy", "--search-depth2-rack-sampling", "uniform", "--search-clock-policy", "flat", "--search-depth2-allocator", "uniform"]}
+{"kind": "trace_growth", "bytes": 1096, "delta_bytes": 1096, "elapsed_seconds": 10.080674600088969}
+{"kind": "trace_growth", "bytes": 2172, "delta_bytes": 1076, "elapsed_seconds": 13.100708100013435}
+{"kind": "trace_growth", "bytes": 3284, "delta_bytes": 1112, "elapsed_seconds": 20.155139200156555}
+{"kind": "trace_growth", "bytes": 4357, "delta_bytes": 1073, "elapsed_seconds": 23.181130200158805}
+{"kind": "trace_growth", "bytes": 5464, "delta_bytes": 1107, "elapsed_seconds": 29.22480580001138}
+{"kind": "trace_growth", "bytes": 6541, "delta_bytes": 1077, "elapsed_seconds": 52.38274880009703}
+{"kind": "trace_growth", "bytes": 7665, "delta_bytes": 1124, "elapsed_seconds": 59.444014800013974}
+{"kind": "trace_growth", "bytes": 8745, "delta_bytes": 1080, "elapsed_seconds": 60.45187890017405}
+{"kind": "trace_growth", "bytes": 9857, "delta_bytes": 1112, "elapsed_seconds": 67.50385380000807}
+{"kind": "trace_growth", "bytes": 10936, "delta_bytes": 1079, "elapsed_seconds": 77.58067860011943}
+{"kind": "trace_growth", "bytes": 12049, "delta_bytes": 1113, "elapsed_seconds": 83.63961360021494}
+{"kind": "trace_growth", "bytes": 13129, "delta_bytes": 1080, "elapsed_seconds": 92.70100520015694}
+{"kind": "trace_growth", "bytes": 14244, "delta_bytes": 1115, "elapsed_seconds": 97.73731640004553}
+{"kind": "trace_growth", "bytes": 15320, "delta_bytes": 1076, "elapsed_seconds": 106.80066450010054}
+{"kind": "trace_growth", "bytes": 16435, "delta_bytes": 1115, "elapsed_seconds": 113.8622117000632}
+{"kind": "trace_growth", "bytes": 17514, "delta_bytes": 1079, "elapsed_seconds": 125.94763810001314}
+{"kind": "trace_growth", "bytes": 18629, "delta_bytes": 1115, "elapsed_seconds": 126.97334000002593}
+{"kind": "trace_growth", "bytes": 19709, "delta_bytes": 1080, "elapsed_seconds": 128.98110410012305}
+{"kind": "trace_growth", "bytes": 20830, "delta_bytes": 1121, "elapsed_seconds": 129.9846141000744}
+{"kind": "trace_growth", "bytes": 23021, "delta_bytes": 2191, "elapsed_seconds": 137.041987700155}
+{"kind": "trace_growth", "bytes": 25214, "delta_bytes": 2193, "elapsed_seconds": 142.0820424000267}
+{"kind": "output", "stream": "stdout", "line": "game 1/1 seed=20266939 spread=-143 wall=140.3s", "elapsed_seconds": 142.08212330006063}
+{"kind": "trace_growth", "bytes": 26294, "delta_bytes": 1080, "elapsed_seconds": 142.2048179002013}
+{"kind": "output", "stream": "stdout", "line": "{", "elapsed_seconds": 142.20485830004327}
+{"kind": "output", "stream": "stdout", "line": "  \"games\": 1,", "elapsed_seconds": 142.26037230016664}
+{"kind": "output", "stream": "stdout", "line": "  \"wins\": 0,", "elapsed_seconds": 142.2605253001675}
+{"kind": "output", "stream": "stdout", "line": "  \"draws\": 0,", "elapsed_seconds": 142.26065040007234}
+{"kind": "output", "stream": "stdout", "line": "  \"losses\": 1,", "elapsed_seconds": 142.2607675001491}
+{"kind": "output", "stream": "stdout", "line": "  \"score_rate\": 0.0,", "elapsed_seconds": 142.2609387000557}
+{"kind": "output", "stream": "stdout", "line": "  \"score_rate_se\": null,", "elapsed_seconds": 142.261051800102}
+{"kind": "output", "stream": "stdout", "line": "  \"score_rate_ci95\": null,", "elapsed_seconds": 142.26116010011174}
+{"kind": "output", "stream": "stdout", "line": "  \"mean_spread\": -143.0,", "elapsed_seconds": 142.26128170010634}
+{"kind": "output", "stream": "stdout", "line": "  \"spread_se\": null,", "elapsed_seconds": 142.2614963001106}
+{"kind": "output", "stream": "stdout", "line": "  \"spread_ci95\": null,", "elapsed_seconds": 142.2616068001371}
+{"kind": "output", "stream": "stdout", "line": "  \"agent_a\": \"search\",", "elapsed_seconds": 142.2617002001498}
+{"kind": "output", "stream": "stdout", "line": "  \"agent_b\": \"macondo\",", "elapsed_seconds": 142.26178790000267}
+{"kind": "output", "stream": "stdout", "line": "  \"seed\": 20266939,", "elapsed_seconds": 142.2618929001037}
+{"kind": "output", "stream": "stdout", "line": "  \"lexicon\": \"nwl23\",", "elapsed_seconds": 142.2619904000312}
+{"kind": "output", "stream": "stdout", "line": "  \"experiment_id\": \"M-395-observation\",", "elapsed_seconds": 142.26207910012454}
+{"kind": "output", "stream": "stdout", "line": "  \"opponent_version\": \"v0.13.8+NWL23.kwg+cgp-bot\",", "elapsed_seconds": 142.26216580020264}
+{"kind": "output", "stream": "stdout", "line": "  \"scheduled_games\": 1,", "elapsed_seconds": 142.26225210004486}
+{"kind": "output", "stream": "stdout", "line": "  \"truncated_games\": 0,", "elapsed_seconds": 142.26234600017779}
+{"kind": "output", "stream": "stdout", "line": "  \"git_revision\": \"d27488954d531b90a8911a65254953400e0b6239\",", "elapsed_seconds": 142.26243190001696}
+{"kind": "output", "stream": "stdout", "line": "  \"total_wall_seconds\": 140.34801059984602,", "elapsed_seconds": 142.26251780008897}
+{"kind": "output", "stream": "stdout", "line": "  \"bench_external\": true,", "elapsed_seconds": 142.26260320004076}
+{"kind": "output", "stream": "stdout", "line": "  \"candidates\": 12,", "elapsed_seconds": 142.2627244000323}
+{"kind": "output", "stream": "stdout", "line": "  \"trials\": 48,", "elapsed_seconds": 142.2628559002187}
+{"kind": "output", "stream": "stdout", "line": "  \"search_reply_eval\": \"max_score\",", "elapsed_seconds": 142.26295630005188}
+{"kind": "output", "stream": "stdout", "line": "  \"search_rollout_utility\": \"legacy\",", "elapsed_seconds": 142.26304600015283}
+{"kind": "output", "stream": "stdout", "line": "  \"search_rollout_depth\": 2,", "elapsed_seconds": 142.26313230022788}
+{"kind": "output", "stream": "stdout", "line": "  \"search_rollout_depth_ms_cap\": 6000.0,", "elapsed_seconds": 142.2632176000625}
+{"kind": "output", "stream": "stdout", "line": "  \"search_exact_endgame_tile_threshold\": 6,", "elapsed_seconds": 142.26330230012536}
+{"kind": "output", "stream": "stdout", "line": "  \"search_opponent_rack_model\": \"uniform\",", "elapsed_seconds": 142.26340220007114}
+{"kind": "output", "stream": "stdout", "line": "  \"search_reject_score_sacrifice_override\": true,", "elapsed_seconds": 142.26348730013706}
+{"kind": "output", "stream": "stdout", "line": "  \"search_candidate_pool\": \"equity\",", "elapsed_seconds": 142.26357090007514}
+{"kind": "output", "stream": "stdout", "line": "  \"search_equity_lead_floor\": null,", "elapsed_seconds": 142.263655600138}
+{"kind": "output", "stream": "stdout", "line": "  \"search_depth2_equity_gap_max\": null,", "elapsed_seconds": 142.2637402000837}
+{"kind": "output", "stream": "stdout", "line": "  \"search_match_margin_weight\": null,", "elapsed_seconds": 142.2638256000355}
+{"kind": "output", "stream": "stdout", "line": "  \"search_depth2_trial_rebalance_top_k\": 0,", "elapsed_seconds": 142.2639288001228}
+{"kind": "output", "stream": "stdout", "line": "  \"search_leave_weighted_rack_sample\": 0.0,", "elapsed_seconds": 142.26401870022528}
+{"kind": "output", "stream": "stdout", "line": "  \"search_depth2_pv_candidate_first\": false,", "elapsed_seconds": 142.26410410017706}
+{"kind": "output", "stream": "stdout", "line": "  \"search_depth2_inner_eval\": \"score\",", "elapsed_seconds": 142.26418980001472}
+{"kind": "output", "stream": "stdout", "line": "  \"search_depth2_sequential_halving\": false,", "elapsed_seconds": 142.2642722001765}
+{"kind": "output", "stream": "stdout", "line": "  \"search_depth2_peg1_worlds\": false,", "elapsed_seconds": 142.26436500018463}
+{"kind": "output", "stream": "stdout", "line": "  \"search_depth2_peg1_preendgame\": false,", "elapsed_seconds": 142.26445770007558}
+{"kind": "output", "stream": "stdout", "line": "  \"search_depth2_peg1_iterative_tt\": false,", "elapsed_seconds": 142.26454660017043}
+{"kind": "output", "stream": "stdout", "line": "  \"search_depth2_peg1_shared_tt\": false,", "elapsed_seconds": 142.26463170000352}
+{"kind": "output", "stream": "stdout", "line": "  \"search_depth2_peg1_lmr\": false,", "elapsed_seconds": 142.26471680006944}
+{"kind": "output", "stream": "stdout", "line": "  \"search_depth2_peg1_aspiration\": false,", "elapsed_seconds": 142.2648038000334}
+{"kind": "output", "stream": "stdout", "line": "  \"search_depth2_peg1_pvs\": false,", "elapsed_seconds": 142.26488620019518}
+{"kind": "output", "stream": "stdout", "line": "  \"search_depth2_stop99\": false,", "elapsed_seconds": 142.26497060013935}
+{"kind": "output", "stream": "stdout", "line": "  \"search_depth2_reply_topk\": 0,", "elapsed_seconds": 142.26505570020527}
+{"kind": "output", "stream": "stdout", "line": "  \"search_depth2_reply_tau\": 10.0,", "elapsed_seconds": 142.26513930014335}
+{"kind": "output", "stream": "stdout", "line": "  \"search_depth2_reply_score_uniform\": false,", "elapsed_seconds": 142.26522650010884}
+{"kind": "output", "stream": "stdout", "line": "  \"search_pair_trial_samples\": false,", "elapsed_seconds": 142.26531360018998}
+{"kind": "output", "stream": "stdout", "line": "  \"search_consider_exchanges\": false,", "elapsed_seconds": 142.26539750001393}
+{"kind": "output", "stream": "stdout", "line": "  \"search_depth2_pure_trials\": false,", "elapsed_seconds": 142.26548030017875}
+{"kind": "output", "stream": "stdout", "line": "  \"search_diagnostics\": {", "elapsed_seconds": 142.2655653001275}
+{"kind": "output", "stream": "stdout", "line": "    \"games_with_search_diagnostics\": 1,", "elapsed_seconds": 142.26567069999874}
+{"kind": "output", "stream": "stdout", "line": "    \"search_decisions_total\": 12,", "elapsed_seconds": 142.26577040017582}
+{"kind": "output", "stream": "stdout", "line": "    \"depth2_cap_hits_total\": 7,", "elapsed_seconds": 142.26585360011086}
+{"kind": "output", "stream": "stdout", "line": "    \"depth2_cap_hit_fraction\": 0.5833,", "elapsed_seconds": 142.26595390005969}
+{"kind": "output", "stream": "stdout", "line": "    \"depth2_trials_full_total\": 4827,", "elapsed_seconds": 142.2660413000267}
+{"kind": "output", "stream": "stdout", "line": "    \"depth2_trials_fallback_depth1_total\": 2085,", "elapsed_seconds": 142.26612760010175}
+{"kind": "output", "stream": "stdout", "line": "    \"depth2_bingo_extension_trials_total\": 0,", "elapsed_seconds": 142.2662111001555}
+{"kind": "output", "stream": "stdout", "line": "    \"depth2_cross_mask_entries_updated_total\": 0,", "elapsed_seconds": 142.26630010013469}
+{"kind": "output", "stream": "stdout", "line": "    \"depth2_movegen_contexts_built_total\": 0,", "elapsed_seconds": 142.2663878002204}
+{"kind": "output", "stream": "stdout", "line": "    \"depth2_movegen_contexts_reused_total\": 0,", "elapsed_seconds": 142.26647110003978}
+{"kind": "output", "stream": "stdout", "line": "    \"movegen_deadline_interruptions_total\": 0,", "elapsed_seconds": 142.26655500009656}
+{"kind": "output", "stream": "stdout", "line": "    \"move_stability_rounds_total\": 0,", "elapsed_seconds": 142.2666385001503}
+{"kind": "output", "stream": "stdout", "line": "    \"move_stability_leader_changes_total\": 0,", "elapsed_seconds": 142.266733400058}
+{"kind": "output", "stream": "stdout", "line": "    \"move_stability_early_stops_total\": 0,", "elapsed_seconds": 142.2668209001422}
+{"kind": "output", "stream": "stdout", "line": "    \"decision_deadline_overrun_ms_total\": 0.0,", "elapsed_seconds": 142.26690460019745}
+{"kind": "output", "stream": "stdout", "line": "    \"decision_deadline_overrun_count\": 0,", "elapsed_seconds": 142.26698910002597}
+{"kind": "output", "stream": "stdout", "line": "    \"decision_deadline_overrun_gt100ms_count\": 0,", "elapsed_seconds": 142.26707320008427}
+{"kind": "output", "stream": "stdout", "line": "    \"decision_deadline_overrun_ms_max\": 0.0,", "elapsed_seconds": 142.26716740010306}
+{"kind": "output", "stream": "stdout", "line": "    \"peg1_preendgame_finalists_total\": 0,", "elapsed_seconds": 142.26725730020553}
+{"kind": "output", "stream": "stdout", "line": "    \"peg1_preendgame_worlds_completed_total\": 0,", "elapsed_seconds": 142.267350200098}
+{"kind": "output", "stream": "stdout", "line": "    \"peg1_preendgame_nodes_total\": 0,", "elapsed_seconds": 142.26744170021266}
+{"kind": "output", "stream": "stdout", "line": "    \"peg1_preendgame_terminal_leaves_total\": 0,", "elapsed_seconds": 142.26752890017815}
+{"kind": "output", "stream": "stdout", "line": "    \"peg1_preendgame_greedy_leaves_total\": 0,", "elapsed_seconds": 142.26761400001124}
+{"kind": "output", "stream": "stdout", "line": "    \"peg1_preendgame_fallbacks_total\": 0,", "elapsed_seconds": 142.26769620017149}
+{"kind": "output", "stream": "stdout", "line": "    \"peg1_preendgame_elapsed_ms_total\": 0.0,", "elapsed_seconds": 142.26777810021304}
+{"kind": "output", "stream": "stdout", "line": "    \"peg1_preendgame_stage0_ranks\": [],", "elapsed_seconds": 142.26786010013893}
+{"kind": "output", "stream": "stdout", "line": "    \"peg1_iterative_tt_stage0_candidates_total\": 0,", "elapsed_seconds": 142.2679637002293}
+{"kind": "output", "stream": "stdout", "line": "    \"peg1_iterative_tt_stage0_worlds_per_candidate_max\": 0,", "elapsed_seconds": 142.26805040007457}
+{"kind": "output", "stream": "stdout", "line": "    \"peg1_iterative_tt_probes_total\": 0,", "elapsed_seconds": 142.2681461002212}
+{"kind": "output", "stream": "stdout", "line": "    \"peg1_iterative_tt_hits_total\": 0,", "elapsed_seconds": 142.2682289001532}
+{"kind": "output", "stream": "stdout", "line": "    \"peg1_iterative_tt_cutoffs_total\": 0,", "elapsed_seconds": 142.26832080003805}
+{"kind": "output", "stream": "stdout", "line": "    \"peg1_iterative_tt_cross_world_probes_total\": 0,", "elapsed_seconds": 142.26840440020896}
+{"kind": "output", "stream": "stdout", "line": "    \"peg1_iterative_tt_cross_world_hits_total\": 0,", "elapsed_seconds": 142.2684873000253}
+{"kind": "output", "stream": "stdout", "line": "    \"peg1_iterative_tt_max_completed_depth\": 0,", "elapsed_seconds": 142.26857490022667}
+{"kind": "output", "stream": "stdout", "line": "    \"peg1_lmr_reductions_total\": 0,", "elapsed_seconds": 142.26865930017084}
+{"kind": "output", "stream": "stdout", "line": "    \"peg1_lmr_researches_total\": 0,", "elapsed_seconds": 142.26874210010283}
+{"kind": "output", "stream": "stdout", "line": "    \"peg1_aspiration_fail_low_total\": 0,", "elapsed_seconds": 142.26882560015656}
+{"kind": "output", "stream": "stdout", "line": "    \"peg1_aspiration_fail_high_total\": 0,", "elapsed_seconds": 142.2689142001327}
+{"kind": "output", "stream": "stdout", "line": "    \"peg1_aspiration_researches_total\": 0,", "elapsed_seconds": 142.26899870019406}
+{"kind": "output", "stream": "stdout", "line": "    \"peg1_pvs_scouts_total\": 0,", "elapsed_seconds": 142.26908210013062}
+{"kind": "output", "stream": "stdout", "line": "    \"peg1_pvs_researches_total\": 0,", "elapsed_seconds": 142.2691657000687}
+{"kind": "output", "stream": "stdout", "line": "    \"peg1_bstar_expansions_total\": 0,", "elapsed_seconds": 142.26924940012395}
+{"kind": "output", "stream": "stdout", "line": "    \"peg1_bstar_bound_updates_total\": 0,", "elapsed_seconds": 142.2694785001222}
+{"kind": "output", "stream": "stdout", "line": "    \"peg1_bstar_proof_terminations_total\": 0,", "elapsed_seconds": 142.26964330021292}
+{"kind": "output", "stream": "stdout", "line": "    \"peg1_bstar_invalid_intervals_total\": 0,", "elapsed_seconds": 142.26977080013603}
+{"kind": "output", "stream": "stdout", "line": "    \"depth2_candidate_visits_total\": [],", "elapsed_seconds": 142.2698612001259}
+{"kind": "output", "stream": "stdout", "line": "    \"gumbel_policy_decisions_total\": 0,", "elapsed_seconds": 142.2699667001143}
+{"kind": "output", "stream": "stdout", "line": "    \"gumbel_selected_root_rank_counts_total\": [", "elapsed_seconds": 142.27011430007406}
+{"kind": "output", "stream": "stdout", "line": "      0,", "elapsed_seconds": 142.27021060022525}
+{"kind": "output", "stream": "stdout", "line": "      0,", "elapsed_seconds": 142.2703018002212}
+{"kind": "output", "stream": "stdout", "line": "      0,", "elapsed_seconds": 142.27039040019736}
+{"kind": "output", "stream": "stdout", "line": "      0,", "elapsed_seconds": 142.2704738001339}
+{"kind": "output", "stream": "stdout", "line": "      0,", "elapsed_seconds": 142.27055720007047}
+{"kind": "output", "stream": "stdout", "line": "      0,", "elapsed_seconds": 142.2706404000055}
+{"kind": "output", "stream": "stdout", "line": "      0,", "elapsed_seconds": 142.27072330005467}
+{"kind": "output", "stream": "stdout", "line": "      0,", "elapsed_seconds": 142.27080880012363}
+{"kind": "output", "stream": "stdout", "line": "      0,", "elapsed_seconds": 142.27089460007846}
+{"kind": "output", "stream": "stdout", "line": "      0,", "elapsed_seconds": 142.27097720000893}
+{"kind": "output", "stream": "stdout", "line": "      0,", "elapsed_seconds": 142.27106160018593}
+{"kind": "output", "stream": "stdout", "line": "      0,", "elapsed_seconds": 142.2711438999977}
+{"kind": "output", "stream": "stdout", "line": "      0,", "elapsed_seconds": 142.271226500161}
+{"kind": "output", "stream": "stdout", "line": "      0,", "elapsed_seconds": 142.2713111001067}
+{"kind": "output", "stream": "stdout", "line": "      0,", "elapsed_seconds": 142.27139380015433}
+{"kind": "output", "stream": "stdout", "line": "      0", "elapsed_seconds": 142.2714759001974}
+{"kind": "output", "stream": "stdout", "line": "    ],", "elapsed_seconds": 142.2715567999985}
+{"kind": "output", "stream": "stdout", "line": "    \"gumbel_q_rank_sums_total\": [", "elapsed_seconds": 142.2716412001755}
+{"kind": "output", "stream": "stdout", "line": "      0.0,", "elapsed_seconds": 142.2717248001136}
+{"kind": "output", "stream": "stdout", "line": "      0.0,", "elapsed_seconds": 142.27180790016428}
+{"kind": "output", "stream": "stdout", "line": "      0.0,", "elapsed_seconds": 142.2718901000917}
+{"kind": "output", "stream": "stdout", "line": "      0.0,", "elapsed_seconds": 142.27199500007555}
+{"kind": "output", "stream": "stdout", "line": "      0.0,", "elapsed_seconds": 142.2720826000441}
+{"kind": "output", "stream": "stdout", "line": "      0.0,", "elapsed_seconds": 142.272166200215}
+{"kind": "output", "stream": "stdout", "line": "      0.0,", "elapsed_seconds": 142.27224930003285}
+{"kind": "output", "stream": "stdout", "line": "      0.0,", "elapsed_seconds": 142.2723405000288}
+{"kind": "output", "stream": "stdout", "line": "      0.0,", "elapsed_seconds": 142.27245810022578}
+{"kind": "output", "stream": "stdout", "line": "      0.0,", "elapsed_seconds": 142.27254200004973}
+{"kind": "output", "stream": "stdout", "line": "      0.0,", "elapsed_seconds": 142.27264050021768}
+{"kind": "output", "stream": "stdout", "line": "      0.0", "elapsed_seconds": 142.27272310014814}
+{"kind": "output", "stream": "stdout", "line": "    ],", "elapsed_seconds": 142.27280530007556}
+{"kind": "output", "stream": "stdout", "line": "    \"cvar_active_decisions\": 0,", "elapsed_seconds": 142.27288870001212}
+{"kind": "output", "stream": "stdout", "line": "    \"cvar_eligible_candidates_total\": 0,", "elapsed_seconds": 142.2729726000689}
+{"kind": "output", "stream": "stdout", "line": "    \"cvar_mean_fallback_decisions\": 0,", "elapsed_seconds": 142.27305390010588}
+{"kind": "output", "stream": "stdout", "line": "    \"cvar_candidate_samples_total\": [],", "elapsed_seconds": 142.2731361000333}
+{"kind": "output", "stream": "stdout", "line": "    \"imm_backup_active_decisions\": 0,", "elapsed_seconds": 142.27321830019355}
+{"kind": "output", "stream": "stdout", "line": "    \"imm_backup_active_fraction\": 0.0,", "elapsed_seconds": 142.2732995999977}
+{"kind": "output", "stream": "stdout", "line": "    \"imm_backup_fallback_decisions\": 0,", "elapsed_seconds": 142.27339750016108}
+{"kind": "output", "stream": "stdout", "line": "    \"imm_backup_candidate_coverage_total\": [", "elapsed_seconds": 142.27349820011295}
+{"kind": "output", "stream": "stdout", "line": "      0,", "elapsed_seconds": 142.27358650020324}
+{"kind": "output", "stream": "stdout", "line": "      0,", "elapsed_seconds": 142.27367010014132}
+{"kind": "output", "stream": "stdout", "line": "      0,", "elapsed_seconds": 142.27375260018744}
+{"kind": "output", "stream": "stdout", "line": "      0,", "elapsed_seconds": 142.27384320017882}
+{"kind": "output", "stream": "stdout", "line": "      0,", "elapsed_seconds": 142.2739390002098}
+{"kind": "output", "stream": "stdout", "line": "      0,", "elapsed_seconds": 142.27402550005354}
+{"kind": "output", "stream": "stdout", "line": "      0,", "elapsed_seconds": 142.2741079002153}
+{"kind": "output", "stream": "stdout", "line": "      0,", "elapsed_seconds": 142.2741904000286}
+{"kind": "output", "stream": "stdout", "line": "      0,", "elapsed_seconds": 142.2743087001145}
+{"kind": "output", "stream": "stdout", "line": "      0,", "elapsed_seconds": 142.27443740004674}
+{"kind": "output", "stream": "stdout", "line": "      0,", "elapsed_seconds": 142.2745307001751}
+{"kind": "output", "stream": "stdout", "line": "      0", "elapsed_seconds": 142.27461570012383}
+{"kind": "output", "stream": "stdout", "line": "    ],", "elapsed_seconds": 142.27470320020802}
+{"kind": "output", "stream": "stdout", "line": "    \"imm_backup_channel_decisions\": 0,", "elapsed_seconds": 142.2747891000472}
+{"kind": "output", "stream": "stdout", "line": "    \"imm_backup_legacy_mean_by_candidate\": [],", "elapsed_seconds": 142.2748725002166}
+{"kind": "output", "stream": "stdout", "line": "    \"imm_backup_heuristic_mean_by_candidate\": [],", "elapsed_seconds": 142.27495500002988}
+{"kind": "output", "stream": "stdout", "line": "    \"imm_backup_mixed_mean_by_candidate\": [],", "elapsed_seconds": 142.27503760019317}
+{"kind": "output", "stream": "stdout", "line": "    \"depth2_active_roots_max\": 0,", "elapsed_seconds": 142.2751185002271}
+{"kind": "output", "stream": "stdout", "line": "    \"board_bingo_candidate_probability_mean\": [],", "elapsed_seconds": 142.2752023001667}
+{"kind": "output", "stream": "stdout", "line": "    \"board_bingo_support_fallbacks_total\": 0,", "elapsed_seconds": 142.27528520021588}
+{"kind": "output", "stream": "stdout", "line": "    \"board_bingo_stratum_trials_total\": 0,", "elapsed_seconds": 142.27537470008247}
+{"kind": "output", "stream": "stdout", "line": "    \"rave_shared_roots_total\": 0,", "elapsed_seconds": 142.27545680012554}
+{"kind": "output", "stream": "stdout", "line": "    \"rave_shared_samples_total\": 0,", "elapsed_seconds": 142.27553990017623}
+{"kind": "output", "stream": "stdout", "line": "    \"rave_mean_abs_adjustment\": 0.0,", "elapsed_seconds": 142.27566660009325}
+{"kind": "output", "stream": "stdout", "line": "    \"parallel_worker_jobs_total\": [", "elapsed_seconds": 142.2758235000074}
+{"kind": "output", "stream": "stdout", "line": "      0,", "elapsed_seconds": 142.27593050012365}
+{"kind": "output", "stream": "stdout", "line": "      0,", "elapsed_seconds": 142.27602410013787}
+{"kind": "output", "stream": "stdout", "line": "      0,", "elapsed_seconds": 142.2761094002053}
+{"kind": "output", "stream": "stdout", "line": "      0", "elapsed_seconds": 142.27619330002926}
+{"kind": "output", "stream": "stdout", "line": "    ],", "elapsed_seconds": 142.276275300188}
+{"kind": "output", "stream": "stdout", "line": "    \"parallel_jobs_completed_total\": 0,", "elapsed_seconds": 142.27636200003326}
+{"kind": "output", "stream": "stdout", "line": "    \"parallel_root_visits_total\": [", "elapsed_seconds": 142.27644510008395}
+{"kind": "output", "stream": "stdout", "line": "      0,", "elapsed_seconds": 142.27652790001594}
+{"kind": "output", "stream": "stdout", "line": "      0,", "elapsed_seconds": 142.27661050017923}
+{"kind": "output", "stream": "stdout", "line": "      0,", "elapsed_seconds": 142.2766935999971}
+{"kind": "output", "stream": "stdout", "line": "      0,", "elapsed_seconds": 142.27678260020912}
+{"kind": "output", "stream": "stdout", "line": "      0,", "elapsed_seconds": 142.27686840016395}
+{"kind": "output", "stream": "stdout", "line": "      0,", "elapsed_seconds": 142.27695090021007}
+{"kind": "output", "stream": "stdout", "line": "      0,", "elapsed_seconds": 142.27703320002183}
+{"kind": "output", "stream": "stdout", "line": "      0,", "elapsed_seconds": 142.27711370005272}
+{"kind": "output", "stream": "stdout", "line": "      0,", "elapsed_seconds": 142.27719490020536}
+{"kind": "output", "stream": "stdout", "line": "      0,", "elapsed_seconds": 142.27727570012212}
+{"kind": "output", "stream": "stdout", "line": "      0,", "elapsed_seconds": 142.27736130007543}
+{"kind": "output", "stream": "stdout", "line": "      0", "elapsed_seconds": 142.27744360012002}
+{"kind": "output", "stream": "stdout", "line": "    ],", "elapsed_seconds": 142.2775262000505}
+{"kind": "output", "stream": "stdout", "line": "    \"parallel_root_peak_in_flight_max\": 0,", "elapsed_seconds": 142.27760710008442}
+{"kind": "output", "stream": "stdout", "line": "    \"rack_point_cv_samples_total\": 0,", "elapsed_seconds": 142.2776889000088}
+{"kind": "output", "stream": "stdout", "line": "    \"rack_point_cv_raw_variance\": 0.0,", "elapsed_seconds": 142.27777020004578}
+{"kind": "output", "stream": "stdout", "line": "    \"rack_point_cv_adjusted_variance\": 0.0,", "elapsed_seconds": 142.27785230008885}
+{"kind": "output", "stream": "stdout", "line": "    \"rack_point_cv_covariance\": 0.0,", "elapsed_seconds": 142.2779492000118}
+{"kind": "output", "stream": "stdout", "line": "    \"rack_point_cv_variance_ratio\": null,", "elapsed_seconds": 142.2780377001036}
+{"kind": "output", "stream": "stdout", "line": "    \"antithetic_pair_count_total\": 0,", "elapsed_seconds": 142.27812010003254}
+{"kind": "output", "stream": "stdout", "line": "    \"antithetic_pair_decisions_total\": 0,", "elapsed_seconds": 142.2782022000756}
+{"kind": "output", "stream": "stdout", "line": "    \"antithetic_pair_covariance_mean\": 0.0,", "elapsed_seconds": 142.2782853001263}
+{"kind": "output", "stream": "stdout", "line": "    \"antithetic_pair_correlation_mean\": 0.0,", "elapsed_seconds": 142.27837490011007}
+{"kind": "output", "stream": "stdout", "line": "    \"full_game_rollouts_completed_total\": 0,", "elapsed_seconds": 142.2784584001638}
+{"kind": "output", "stream": "stdout", "line": "    \"full_game_rollouts_incomplete_total\": 0,", "elapsed_seconds": 142.27857830002904}
+{"kind": "output", "stream": "stdout", "line": "    \"full_game_rollout_decisions_total\": 0,", "elapsed_seconds": 142.27866210020147}
+{"kind": "output", "stream": "stdout", "line": "    \"full_game_rollouts_won_total\": 0,", "elapsed_seconds": 142.2787440000102}
+{"kind": "output", "stream": "stdout", "line": "    \"full_game_rollout_mean_spread\": null,", "elapsed_seconds": 142.27882560016587}
+{"kind": "output", "stream": "stdout", "line": "    \"full_game_rollout_elapsed_ms_total\": 0.0,", "elapsed_seconds": 142.27890670020133}
+{"kind": "output", "stream": "stdout", "line": "    \"mccfr_iterations_total\": 0,", "elapsed_seconds": 142.27898830012418}
+{"kind": "output", "stream": "stdout", "line": "    \"mccfr_response_visits_total\": 0,", "elapsed_seconds": 142.27907040016726}
+{"kind": "output", "stream": "stdout", "line": "    \"mccfr_information_sets_total\": 0,", "elapsed_seconds": 142.27915150020272}
+{"kind": "output", "stream": "stdout", "line": "    \"mccfr_information_set_coverage_fraction\": 0.0,", "elapsed_seconds": 142.2792343001347}
+{"kind": "output", "stream": "stdout", "line": "    \"mccfr_fallback_decisions_total\": 0,", "elapsed_seconds": 142.27931560017169}
+{"kind": "output", "stream": "stdout", "line": "    \"mccfr_strategy_decisions_total\": 0,", "elapsed_seconds": 142.27943660016172}
+{"kind": "output", "stream": "stdout", "line": "    \"mccfr_root_entropy_mean\": 0.0,", "elapsed_seconds": 142.2795494000893}
+{"kind": "output", "stream": "stdout", "line": "    \"mccfr_root_strategy_mean\": [],", "elapsed_seconds": 142.2796436001081}
+{"kind": "output", "stream": "stdout", "line": "    \"ismcts_iterations_total\": 0,", "elapsed_seconds": 142.27973200008273}
+{"kind": "output", "stream": "stdout", "line": "    \"ismcts_response_visits_total\": 0,", "elapsed_seconds": 142.2798167001456}
+{"kind": "output", "stream": "stdout", "line": "    \"ismcts_response_availability_total\": 0,", "elapsed_seconds": 142.2798990001902}
+{"kind": "output", "stream": "stdout", "line": "    \"ismcts_information_sets_total\": 0,", "elapsed_seconds": 142.27999970014207}
+{"kind": "output", "stream": "stdout", "line": "    \"ismcts_sampled_rack_worlds_total\": 0,", "elapsed_seconds": 142.28009640006348}
+{"kind": "output", "stream": "stdout", "line": "    \"ismcts_fallback_decisions_total\": 0,", "elapsed_seconds": 142.2801804000046}
+{"kind": "output", "stream": "stdout", "line": "    \"ismcts_strategy_decisions_total\": 0,", "elapsed_seconds": 142.28026290005073}
+{"kind": "output", "stream": "stdout", "line": "    \"ismcts_root_entropy_mean\": 0.0,", "elapsed_seconds": 142.2803520001471}
+{"kind": "output", "stream": "stdout", "line": "    \"ismcts_root_visits_total\": [", "elapsed_seconds": 142.28043560008518}
+{"kind": "output", "stream": "stdout", "line": "      0,", "elapsed_seconds": 142.28052190016024}
+{"kind": "output", "stream": "stdout", "line": "      0,", "elapsed_seconds": 142.28060650010593}
+{"kind": "output", "stream": "stdout", "line": "      0,", "elapsed_seconds": 142.28068920015357}
+{"kind": "output", "stream": "stdout", "line": "      0,", "elapsed_seconds": 142.2807696000673}
+{"kind": "output", "stream": "stdout", "line": "      0,", "elapsed_seconds": 142.28085420001298}
+{"kind": "output", "stream": "stdout", "line": "      0,", "elapsed_seconds": 142.28093760018237}
+{"kind": "output", "stream": "stdout", "line": "      0,", "elapsed_seconds": 142.2810190001037}
+{"kind": "output", "stream": "stdout", "line": "      0,", "elapsed_seconds": 142.28110110014677}
+{"kind": "output", "stream": "stdout", "line": "      0,", "elapsed_seconds": 142.28118320018984}
+{"kind": "output", "stream": "stdout", "line": "      0,", "elapsed_seconds": 142.28126509999856}
+{"kind": "output", "stream": "stdout", "line": "      0,", "elapsed_seconds": 142.28135160007514}
+{"kind": "output", "stream": "stdout", "line": "      0", "elapsed_seconds": 142.2814342000056}
+{"kind": "output", "stream": "stdout", "line": "    ],", "elapsed_seconds": 142.28151520015672}
+{"kind": "output", "stream": "stdout", "line": "    \"ismcts_root_values_sum\": [", "elapsed_seconds": 142.28159740008414}
+{"kind": "output", "stream": "stdout", "line": "      0.0,", "elapsed_seconds": 142.2816803001333}
+{"kind": "output", "stream": "stdout", "line": "      0.0,", "elapsed_seconds": 142.28176300018094}
+{"kind": "output", "stream": "stdout", "line": "      0.0,", "elapsed_seconds": 142.28184500010684}
+{"kind": "output", "stream": "stdout", "line": "      0.0,", "elapsed_seconds": 142.28192740003578}
+{"kind": "output", "stream": "stdout", "line": "      0.0,", "elapsed_seconds": 142.28202870022506}
+{"kind": "output", "stream": "stdout", "line": "      0.0,", "elapsed_seconds": 142.28211460006423}
+{"kind": "output", "stream": "stdout", "line": "      0.0,", "elapsed_seconds": 142.282198500121}
+{"kind": "output", "stream": "stdout", "line": "      0.0,", "elapsed_seconds": 142.28228090004995}
+{"kind": "output", "stream": "stdout", "line": "      0.0,", "elapsed_seconds": 142.2823716001585}
+{"kind": "output", "stream": "stdout", "line": "      0.0,", "elapsed_seconds": 142.2824544000905}
+{"kind": "output", "stream": "stdout", "line": "      0.0,", "elapsed_seconds": 142.28253610013053}
+{"kind": "output", "stream": "stdout", "line": "      0.0", "elapsed_seconds": 142.282618700061}
+{"kind": "output", "stream": "stdout", "line": "    ],", "elapsed_seconds": 142.2827010001056}
+{"kind": "output", "stream": "stdout", "line": "    \"despot_scenarios_total\": 0,", "elapsed_seconds": 142.282783200033}
+{"kind": "output", "stream": "stdout", "line": "    \"despot_observation_branches_total\": 0,", "elapsed_seconds": 142.2829372000415}
+{"kind": "output", "stream": "stdout", "line": "    \"despot_merged_scenarios_total\": 0,", "elapsed_seconds": 142.28303360007703}
+{"kind": "output", "stream": "stdout", "line": "    \"despot_policy_nodes_total\": 0,", "elapsed_seconds": 142.28312040003948}
+{"kind": "output", "stream": "stdout", "line": "    \"despot_selected_policy_size_total\": 0,", "elapsed_seconds": 142.28320520021953}
+{"kind": "output", "stream": "stdout", "line": "    \"despot_branch_penalty_total\": 0.0,", "elapsed_seconds": 142.28328920016065}
+{"kind": "output", "stream": "stdout", "line": "    \"despot_candidate_coverage_total\": [", "elapsed_seconds": 142.28338100016117}
+{"kind": "output", "stream": "stdout", "line": "      0,", "elapsed_seconds": 142.28347580018453}
+{"kind": "output", "stream": "stdout", "line": "      0,", "elapsed_seconds": 142.28355970000848}
+{"kind": "output", "stream": "stdout", "line": "      0,", "elapsed_seconds": 142.28364160005003}
+{"kind": "output", "stream": "stdout", "line": "      0,", "elapsed_seconds": 142.28372340020724}
+{"kind": "output", "stream": "stdout", "line": "      0,", "elapsed_seconds": 142.28380560013466}
+{"kind": "output", "stream": "stdout", "line": "      0,", "elapsed_seconds": 142.2838883001823}
+{"kind": "output", "stream": "stdout", "line": "      0,", "elapsed_seconds": 142.28398750000633}
+{"kind": "output", "stream": "stdout", "line": "      0,", "elapsed_seconds": 142.28407440008596}
+{"kind": "output", "stream": "stdout", "line": "      0,", "elapsed_seconds": 142.28415660001338}
+{"kind": "output", "stream": "stdout", "line": "      0,", "elapsed_seconds": 142.2842386001721}
+{"kind": "output", "stream": "stdout", "line": "      0,", "elapsed_seconds": 142.28432110021822}
+{"kind": "output", "stream": "stdout", "line": "      0", "elapsed_seconds": 142.28446500003338}
+{"kind": "output", "stream": "stdout", "line": "    ],", "elapsed_seconds": 142.2845511001069}
+{"kind": "output", "stream": "stdout", "line": "    \"despot_fidelity_decisions_total\": 0,", "elapsed_seconds": 142.28463380015455}
+{"kind": "output", "stream": "stdout", "line": "    \"despot_policy_decisions_total\": 0,", "elapsed_seconds": 142.28471680008806}
+{"kind": "output", "stream": "stdout", "line": "    \"despot_bound_expansions_total\": 0,", "elapsed_seconds": 142.28479900001548}
+{"kind": "output", "stream": "stdout", "line": "    \"despot_bound_updates_total\": 0,", "elapsed_seconds": 142.28488300018944}
+{"kind": "output", "stream": "stdout", "line": "    \"despot_bound_prunes_total\": 0,", "elapsed_seconds": 142.28496540011838}
+{"kind": "output", "stream": "stdout", "line": "    \"despot_bound_invalid_total\": 0,", "elapsed_seconds": 142.28504780004732}
+{"kind": "output", "stream": "stdout", "line": "    \"despot_bound_lower_mean\": null,", "elapsed_seconds": 142.2851320002228}
+{"kind": "output", "stream": "stdout", "line": "    \"despot_bound_upper_mean\": null,", "elapsed_seconds": 142.28521510004066}
+{"kind": "output", "stream": "stdout", "line": "    \"despot_bound_gap_mean\": null,", "elapsed_seconds": 142.2852989002131}
+{"kind": "output", "stream": "stdout", "line": "    \"search_rollout_elapsed_ms_total\": 57904.791,", "elapsed_seconds": 142.28553520003334}
+{"kind": "output", "stream": "stdout", "line": "    \"mean_search_ms_per_decision\": 4825.399,", "elapsed_seconds": 142.28572820010595}
+{"kind": "output", "stream": "stdout", "line": "    \"root_gen_seconds_total\": 56.360262,", "elapsed_seconds": 142.28587030014023}
+{"kind": "output", "stream": "stdout", "line": "    \"mean_root_gen_ms_per_decision\": 4696.688,", "elapsed_seconds": 142.28602350014262}
+{"kind": "output", "stream": "stdout", "line": "    \"median_root_gen_ms_per_decision\": 6409.223,", "elapsed_seconds": 142.28614840004593}
+{"kind": "output", "stream": "stdout", "line": "    \"root_movegen_ms_total\": 102.42,", "elapsed_seconds": 142.28626560000703}
+{"kind": "output", "stream": "stdout", "line": "    \"root_movegen_ms_per_decision\": 8.535,", "elapsed_seconds": 142.2863984000869}
+{"kind": "output", "stream": "stdout", "line": "    \"native_search_call_ms_total\": 56359.981,", "elapsed_seconds": 142.28651790018193}
+{"kind": "output", "stream": "stdout", "line": "    \"native_search_call_ms_per_decision\": 4696.665,", "elapsed_seconds": 142.28663260000758}
+{"kind": "output", "stream": "stdout", "line": "    \"full_decision_wall_ms_total\": 57905.355,", "elapsed_seconds": 142.28675660002045}
+{"kind": "output", "stream": "stdout", "line": "    \"full_decision_wall_ms_per_decision\": 4825.446,", "elapsed_seconds": 142.28687619999982}
+{"kind": "output", "stream": "stdout", "line": "    \"native_post_root_ms_total\": 56257.561,", "elapsed_seconds": 142.28699850011617}
+{"kind": "output", "stream": "stdout", "line": "    \"native_post_root_ms_per_decision\": 4688.13,", "elapsed_seconds": 142.28712340001948}
+{"kind": "output", "stream": "stdout", "line": "    \"python_and_outer_ms_total\": 1545.373,", "elapsed_seconds": 142.28726020012982}
+{"kind": "output", "stream": "stdout", "line": "    \"python_and_outer_ms_per_decision\": 128.781,", "elapsed_seconds": 142.28740110015497}
+{"kind": "output", "stream": "stdout", "line": "    \"effective_cap_decisions\": 12,", "elapsed_seconds": 142.28752430016175}
+{"kind": "output", "stream": "stdout", "line": "    \"effective_cap_ms_min\": 6000.0,", "elapsed_seconds": 142.2876460000407}
+{"kind": "output", "stream": "stdout", "line": "    \"effective_cap_ms_p50\": 6000.0,", "elapsed_seconds": 142.28776830015704}
+{"kind": "output", "stream": "stdout", "line": "    \"effective_cap_ms_p90\": 6000.0,", "elapsed_seconds": 142.28789060004056}
+{"kind": "output", "stream": "stdout", "line": "    \"effective_cap_ms_max\": 6000.0,", "elapsed_seconds": 142.28803460020572}
+{"kind": "output", "stream": "stdout", "line": "    \"exact_endgame_solves_total\": 0,", "elapsed_seconds": 142.28816180001013}
+{"kind": "output", "stream": "stdout", "line": "    \"exact_endgame_nodes_total\": 0,", "elapsed_seconds": 142.28828630014323}
+{"kind": "output", "stream": "stdout", "line": "    \"exact_endgame_seconds_total\": 0.0,", "elapsed_seconds": 142.2884181002155}
+{"kind": "output", "stream": "stdout", "line": "    \"posterior_updates_total\": 0,", "elapsed_seconds": 142.28854170022532}
+{"kind": "output", "stream": "stdout", "line": "    \"posterior_particles_total\": 0,", "elapsed_seconds": 142.2886651000008}
+{"kind": "output", "stream": "stdout", "line": "    \"posterior_choice_survivors_total\": 0,", "elapsed_seconds": 142.28878690022975}
+{"kind": "output", "stream": "stdout", "line": "    \"posterior_effective_sample_size_sum\": 0.0,", "elapsed_seconds": 142.28891360014677}
+{"kind": "output", "stream": "stdout", "line": "    \"posterior_sampling_seconds_total\": 0.0,", "elapsed_seconds": 142.2890576000791}
+{"kind": "output", "stream": "stdout", "line": "    \"posterior_fallbacks_total\": 0,", "elapsed_seconds": 142.2891854001209}
+{"kind": "output", "stream": "stdout", "line": "    \"posterior_resampling_events_total\": 0,", "elapsed_seconds": 142.28931580018252}
+{"kind": "output", "stream": "stdout", "line": "    \"posterior_proposal_normalizer_sum\": 0.0,", "elapsed_seconds": 142.2894643000327}
+{"kind": "output", "stream": "stdout", "line": "    \"posterior_history_length_max\": 0,", "elapsed_seconds": 142.2895867000334}
+{"kind": "output", "stream": "stdout", "line": "    \"posterior_valid_particles_total\": 0,", "elapsed_seconds": 142.28970900014974}
+{"kind": "output", "stream": "stdout", "line": "    \"posterior_fallback_reasons\": {},", "elapsed_seconds": 142.29036850016564}
+{"kind": "output", "stream": "stdout", "line": "    \"resample_move_updates_total\": 0,", "elapsed_seconds": 142.29095440008678}
+{"kind": "output", "stream": "stdout", "line": "    \"resample_move_complete_updates_total\": 0,", "elapsed_seconds": 142.2911192001775}
+{"kind": "output", "stream": "stdout", "line": "    \"resample_move_completion_fraction\": null,", "elapsed_seconds": 142.2912679000292}
+{"kind": "output", "stream": "stdout", "line": "    \"resample_move_attempted_total\": 0,", "elapsed_seconds": 142.29140230012126}
+{"kind": "output", "stream": "stdout", "line": "    \"resample_move_accepted_total\": 0,", "elapsed_seconds": 142.2915313001722}
+{"kind": "output", "stream": "stdout", "line": "    \"resample_move_acceptance_fraction\": null,", "elapsed_seconds": 142.29166680015624}
+{"kind": "output", "stream": "stdout", "line": "    \"resample_move_unique_before_mean\": null,", "elapsed_seconds": 142.29180540004745}
+{"kind": "output", "stream": "stdout", "line": "    \"resample_move_unique_after_mean\": null,", "elapsed_seconds": 142.29193160007708}
+{"kind": "output", "stream": "stdout", "line": "    \"resample_move_ess_before_mean\": null,", "elapsed_seconds": 142.2920783001464}
+{"kind": "output", "stream": "stdout", "line": "    \"resample_move_ess_after_mean\": null,", "elapsed_seconds": 142.29220600007102}
+{"kind": "output", "stream": "stdout", "line": "    \"draw_conditioned_updates_total\": 0,", "elapsed_seconds": 142.29233060008846}
+{"kind": "output", "stream": "stdout", "line": "    \"draw_conditioned_full_updates_total\": 0,", "elapsed_seconds": 142.29245540010743}
+{"kind": "output", "stream": "stdout", "line": "    \"draw_conditioned_full_update_fraction\": null", "elapsed_seconds": 142.29258490004577}
+{"kind": "output", "stream": "stdout", "line": "  },", "elapsed_seconds": 142.29271150007844}
+{"kind": "output", "stream": "stdout", "line": "  \"search_depth2_objective\": \"spread\",", "elapsed_seconds": 142.29283500020392}
+{"kind": "output", "stream": "stdout", "line": "  \"search_depth2_transition\": \"legacy\",", "elapsed_seconds": 142.2929597001057}
+{"kind": "output", "stream": "stdout", "line": "  \"search_depth2_rack_sampling\": \"uniform\",", "elapsed_seconds": 142.293081600219}
+{"kind": "output", "stream": "stdout", "line": "  \"search_clock_policy\": \"flat\",", "elapsed_seconds": 142.29320700000972}
+{"kind": "output", "stream": "stdout", "line": "  \"search_depth2_allocator\": \"uniform\",", "elapsed_seconds": 142.29333180002868}
+{"kind": "output", "stream": "stdout", "line": "  \"search_total_decision_deadline_ms\": null,", "elapsed_seconds": 142.29345380002633}
+{"kind": "output", "stream": "stdout", "line": "  \"search_cooperative_movegen_deadline\": false,", "elapsed_seconds": 142.29357880004682}
+{"kind": "output", "stream": "stdout", "line": "  \"search_decision_deadline_reserve_ms\": 0.0,", "elapsed_seconds": 142.29371550003998}
+{"kind": "output", "stream": "stdout", "line": "  \"search_bingo_quiescence_extension\": false,", "elapsed_seconds": 142.29383720015176}
+{"kind": "output", "stream": "stdout", "line": "  \"search_bingo_threat_extension\": false,", "elapsed_seconds": 142.29396030004136}
+{"kind": "output", "stream": "stdout", "line": "  \"search_lead_flip_extension\": false,", "elapsed_seconds": 142.29411360016093}
+{"kind": "output", "stream": "stdout", "line": "  \"search_incremental_cross_masks\": false,", "elapsed_seconds": 142.2942428002134}
+{"kind": "output", "stream": "stdout", "line": "  \"search_depth2_rave_rack_leave\": false,", "elapsed_seconds": 142.2943652002141}
+{"kind": "output", "stream": "stdout", "line": "  \"search_parallel_rollouts\": false,", "elapsed_seconds": 142.2944893001113}
+{"kind": "output", "stream": "stdout", "line": "  \"search_parallel_root_policy\": \"legacy_fixed\",", "elapsed_seconds": 142.29461780004203}
+{"kind": "output", "stream": "stdout", "line": "  \"search_parallel_root_movegen\": false,", "elapsed_seconds": 142.2947434000671}
+{"kind": "output", "stream": "stdout", "line": "  \"search_rack_point_control_variate\": false,", "elapsed_seconds": 142.29486930021085}
+{"kind": "output", "stream": "stdout", "line": "  \"search_antithetic_rack_pairs\": false,", "elapsed_seconds": 142.29499190021306}
+{"kind": "output", "stream": "stdout", "line": "  \"search_complete_game_rollouts\": false,", "elapsed_seconds": 142.2951152001042}
+{"kind": "output", "stream": "stdout", "line": "  \"search_depth2_mccfr_rack_response\": false,", "elapsed_seconds": 142.29524280014448}
+{"kind": "output", "stream": "stdout", "line": "  \"search_depth2_ismcts_rack_response\": false,", "elapsed_seconds": 142.2953780000098}
+{"kind": "output", "stream": "stdout", "line": "  \"search_depth2_movegen_context_cache\": false,", "elapsed_seconds": 142.2955082000699}
+{"kind": "output", "stream": "stdout", "line": "  \"search_gumbel_root_policy_improvement\": false,", "elapsed_seconds": 142.2956303001847}
+{"kind": "output", "stream": "stdout", "line": "  \"opponent_bot\": \"macondo-simming\",", "elapsed_seconds": 142.2957646001596}
+{"kind": "output", "stream": "stdout", "line": "  \"macondo_bot_code\": \"SIMMING_BOT\",", "elapsed_seconds": 142.29588840017095}
+{"kind": "output", "stream": "stdout", "line": "  \"macondo_oracle\": \"cgp_bot\",", "elapsed_seconds": 142.29601130005904}
+{"kind": "output", "stream": "stdout", "line": "  \"protocol\": \"macondo ToCGP(formatForBot); docs/plan/bench-external-protocol.md\",", "elapsed_seconds": 142.29616360017098}
+{"kind": "output", "stream": "stdout", "line": "  \"turn_telemetry_jsonl\": \"..\\\\ai-vault-scrabble\\\\AI_Vault\\\\experiments\\\\traces\\\\M-395_observation_20266939.jsonl\",", "elapsed_seconds": 142.29629490012303}
+{"kind": "output", "stream": "stdout", "line": "  \"turn_telemetry_includes_search_rack\": true", "elapsed_seconds": 142.2964298001025}
+{"kind": "output", "stream": "stdout", "line": "}", "elapsed_seconds": 142.29655510000885}
+{"kind": "complete", "status": "complete", "returncode": 0, "elapsed_seconds": 144.78052080003545, "reaped": true, "trace_bytes": 26294, "completed_line": "game 1/1 seed=20266939 spread=-143 wall=140.3s", "stdout_tail": ["  \"search_depth2_objective\": \"spread\",", "  \"search_depth2_transition\": \"legacy\",", "  \"search_depth2_rack_sampling\": \"uniform\",", "  \"search_clock_policy\": \"flat\",", "  \"search_depth2_allocator\": \"uniform\",", "  \"search_total_decision_deadline_ms\": null,", "  \"search_cooperative_movegen_deadline\": false,", "  \"search_decision_deadline_reserve_ms\": 0.0,", "  \"search_bingo_quiescence_extension\": false,", "  \"search_bingo_threat_extension\": false,", "  \"search_lead_flip_extension\": false,", "  \"search_incremental_cross_masks\": false,", "  \"search_depth2_rave_rack_leave\": false,", "  \"search_parallel_rollouts\": false,", "  \"search_parallel_root_policy\": \"legacy_fixed\",", "  \"search_parallel_root_movegen\": false,", "  \"search_rack_point_control_variate\": false,", "  \"search_antithetic_rack_pairs\": false,", "  \"search_complete_game_rollouts\": false,", "  \"search_depth2_mccfr_rack_response\": false,", "  \"search_depth2_ismcts_rack_response\": false,", "  \"search_depth2_movegen_context_cache\": false,", "  \"search_gumbel_root_policy_improvement\": false,", "  \"opponent_bot\": \"macondo-simming\",", "  \"macondo_bot_code\": \"SIMMING_BOT\",", "  \"macondo_oracle\": \"cgp_bot\",", "  \"protocol\": \"macondo ToCGP(formatForBot); docs/plan/bench-external-protocol.md\",", "  \"turn_telemetry_jsonl\": \"..\\\\ai-vault-scrabble\\\\AI_Vault\\\\experiments\\\\traces\\\\M-395_observation_20266939.jsonl\",", "  \"turn_telemetry_includes_search_rack\": true", "}"], "stderr_tail": []}

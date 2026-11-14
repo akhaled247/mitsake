@@ -1,0 +1,55 @@
+{
+  "experiment_id": "M-606",
+  "status": "FROZEN_PRE_PROBE",
+  "classification": "fixed_position_helper_feasibility_only",
+  "sha256": {
+    "ai-vault-scrabble/AI_Vault/experiments/M-606_bounded_inference_helper_preregistration.md": "e5e8f74e87ed0f63de685844c3712473a9cd865b173f55f508d955e36a53d896",
+    "ai-vault-scrabble/AI_Vault/experiments/M-531_implementation_freeze.json": "333c981de635fa8a7c1f58a413a3c843ef7fe229fea48a7647c8e8590535c105",
+    "ai-vault-scrabble/AI_Vault/experiments/M-530_panel.jsonl": "e765bbc3cfc99e8a043d676ac609289049d6ac145cf7babb1b049bc91d1835ec",
+    "mitsake/cmd/macondo-cgp-bot-v0.13.9-bounded/main.go": "52278338a6b3171190d67fb471c92e8ec6bec68c6e4d09dfb61e12bc1075f2c4",
+    "mitsake/cmd/macondo-cgp-bot-v0.13.9-bounded/go.mod": "d1ada8dca24d32238a54c25421ccae08443ef68db0e014103d216156abd27edf",
+    "mitsake/cmd/macondo-cgp-bot-v0.13.9-bounded/go.sum": "792fdf1ff165a87c6623f6bae02b668adf33e60aacd80dfedb92d18c783ca620",
+    "mitsake/scripts/m531_macondo_bot_inventory_audit.py": "8b851ed961cccb50d4da513abbbb25178036d89dfcf47c28e4a8c6107beb9ec7",
+    "mitsake/scripts/m606_bounded_macondo_inference_probe.py": "f6f9470f3a7bd32824c8d4b54013d036c210b5a183f6c7851a56a1e9f21e179f",
+    "mitsake/scripts/m606_freeze_helper_inputs.py": "85f7d446ad23251abfe5669976dc04cd286bded7064af80b917d22932d83e966",
+    ".tools/macondo-cgp-bot-v0.13.9-cgo-1p2.exe": "7cae5b03766c291a93920b665a79f4739d152a55a9d3b2e58f86de6dcebf2169",
+    ".tools/macondo-cgp-bot-v0.13.9-bounded.exe": "798455337b72b59a7e8111bdbe5a301af165b7acb26686394e8f09dc88b9a984",
+    ".tools/macondo-v0.13.9/macondo.exe": "25d0cca69144b2f309fdb80ae1d56c311f6a996b06c41b1c1bd52d2c8220e070",
+    ".tools/onnxruntime-v1.29.1/onnxruntime-win-x64-1.29.1/lib/onnxruntime.dll": "69661b4cd486730c1b3daeff339bbedd5cb894658ccc88886474b815fbe23e8b"
+  },
+  "position": {
+    "game_index": 0,
+    "seed": 20269678,
+    "turn_index": 5,
+    "search_plays_before": 3,
+    "bag_count": 65,
+    "cgp_sha256": "cbde549f48c708872d1c7e579e6b1ff5357b8d45727e328c437adfc710dbb60e"
+  },
+  "settings": {
+    "bot_codes": [
+      "SIMMING_BOT",
+      "SIMMING_INFER_BOT"
+    ],
+    "unset_control_repeats": 3,
+    "inference_budgets": [
+      50,
+      100,
+      200
+    ],
+    "repeats_per_budget": 3,
+    "inference_sim_iters": 200,
+    "max_enumerated_leaves": 1,
+    "tau": 0.05,
+    "decision_context_seconds": 6,
+    "outer_process_timeout_seconds": 12,
+    "total_wall_cap_seconds": 240,
+    "sim_threads": 1,
+    "helper_seed": "2fa13e9be3008246a0f0a50758986be0721844adc317cb0313e69f549ae0f6be"
+  },
+  "build": {
+    "go_version": "go version go1.27.2 windows/amd64",
+    "metadata": "C:\\GitHub\\scrabble\\.tools\\macondo-cgp-bot-v0.13.9-bounded.exe: go1.27.2\n\tpath\tgithub.com/scrabble-ai/macondo-cgp-bot\n\tmod\tgithub.com/scrabble-ai/macondo-cgp-bot\t(devel)\t\n\tdep\tgithub.com/domino14/macondo\tv0.13.9\th1:zpTq7osjP3oau3C9Y4v3iP/oqaHpZHNqHBDpjJ/KCrU=\n\tdep\tgithub.com/domino14/word-golib\tv0.3.0\th1:SN/kO141U8/jnSxFUTQgrZuQJ9CXgO2uO2cbxeZ6Dgg=\n\tdep\tgithub.com/fsnotify/fsnotify\tv1.10.1\th1:b0/UzAf9yR5rhf3RPm9gf3ehBPpf0oZKIjtpKrx59Ho=\n\tdep\tgithub.com/go-viper/mapstructure/v2\tv2.5.0\th1:vM5IJoUAy3d7zRSVtIwQgBj7BiWtMPfmPEgAXnvj1Ro=\n\tdep\tgithub.com/mattn/go-colorable\tv0.1.15\th1:+u9SLTRGnXv73cEsnsmoZBom+dMU88B2M0aDcWy0/jY=\n\tdep\tgithub.com/mattn/go-isatty\tv0.0.24\th1:tGZZoVgT/KiqK1c8ocVLeDS8BSWMRd47J3Lbz7vsReI=\n\tdep\tgithub.com/pbnjay/memory\tv0.0.0-20210728143218-7b4eea64cf58\th1:onHthvaw9LFnH4t2DcNVpwGmV9E1BkGknEliJkfwQj0=\n\tdep\tgithub.com/pelletier/go-toml/v2\tv2.4.3\th1:GTRvJQutkOSftxIFD5xw9aepkYNuPWmVJpffdDPYVpY=\n\tdep\tgithub.com/rs/zerolog\tv1.35.1\th1:m7xQeoiLIiV0BCEY4Hs+j2NG4Gp2o2KPKmhnnLiazKI=\n\tdep\tgithub.com/sagikazarmark/locafero\tv0.12.0\th1:/NQhBAkUb4+fH1jivKHWusDYFjMOOKU88eegjfxfHb4=\n\tdep\tgithub.com/samber/lo\tv1.53.0\th1:t975lj2py4kJPQ6haz1QMgtId2gtmfktACxIXArw3HM=\n\tdep\tgithub.com/spf13/afero\tv1.15.0\th1:b/YBCLWAJdFWJTN9cLhiXXcD7mzKn9Dm86dNnfyQw1I=\n\tdep\tgithub.com/spf13/cast\tv1.10.0\th1:h2x0u2shc1QuLHfxi+cTJvs30+ZAHOGRic8uyGTDWxY=\n\tdep\tgithub.com/spf13/pflag\tv1.0.10\th1:4EBh2KAYBwaONj6b2Ye1GiHfwjqyROoF4RwYO+vPwFk=\n\tdep\tgithub.com/spf13/viper\tv1.21.0\th1:x5S+0EU27Lbphp4UKm1C+1oQO+rKx36vfCoaVebLFSU=\n\tdep\tgithub.com/subosito/gotenv\tv1.6.0\th1:9NlTDc1FTs4qu0DDq7AEtTPNw6SVm7uBMsUCUjABIf8=\n\tdep\tgithub.com/yalue/onnxruntime_go\tv1.36.0\th1:iH1Q++DcsyT9sWtN26KYimESlI5hhXpKaChHDS44oV4=\n\tdep\tgo.yaml.in/yaml/v3\tv3.0.5\th1:N6y/pJk8buWs9NY5ERU2HSMfm+IuD/OtfdAnq6kESPw=\n\tdep\tgolang.org/x/net\tv0.57.0\th1:K5+3DljvIuDG9/Jv9rvyMywYNFCQ9RSUY6OOTTkT+tE=\n\tdep\tgolang.org/x/sync\tv0.22.0\th1:SZjpbeLmrCk4xhRSZFNZW5gFUeCeFgjekvI/+gfScek=\n\tdep\tgolang.org/x/sys\tv0.47.0\th1:o7XGOvZQCADBQQ4Y7VNq2dRWQR7JmOUW8Kxx4ZsNgWs=\n\tdep\tgolang.org/x/text\tv0.40.0\th1:Ub2Z6/xjgF1WrYQz2nuITOEegKFtiIy+rieRJ5lHZKs=\n\tdep\tgonum.org/v1/gonum\tv0.17.0\th1:VbpOemQlsSMrYmn7T2OUvQ4dqxQXU+ouZFQsZOx50z4=\n\tdep\tgoogle.golang.org/genproto/googleapis/rpc\tv0.0.0-20260807164820-c8921c73eeea\th1:kVhQEPTpKQahD5+JSBTfBB19wcgQTTjAIn45MBqnyHk=\n\tdep\tgoogle.golang.org/grpc\tv1.83.0\th1:JeNZEKJFbQxArAMl+hiytHauacDNqJUllNfmIMmpqnQ=\n\tdep\tgoogle.golang.org/protobuf\tv1.36.12\th1:pJOKDDOyeXErUroCihFAd5LQuwXBSpVnKGrj5o/fwxc=\n\tdep\tgopkg.in/yaml.v3\tv3.0.1\th1:fxVm/GzAzEWqLHuvctI91KS9hhNmmWOoWu0XTYJS7CA=\n\tdep\tlukechampine.com/frand\tv1.5.1\n\t=>\t../../../mitsake/third_party/frand-seedable\t(devel)\t\n\t\n\tbuild\t-buildmode=exe\n\tbuild\t-compiler=gc\n\tbuild\tDefaultGODEBUG=tracebacklabels=0,x509sslcertoverrideplatform=0\n\tbuild\tCGO_ENABLED=1\n\tbuild\tCGO_CFLAGS=\n\tbuild\tCGO_CPPFLAGS=\n\tbuild\tCGO_CXXFLAGS=\n\tbuild\tCGO_LDFLAGS=\n\tbuild\tGOARCH=amd64\n\tbuild\tGOOS=windows\n\tbuild\tGOAMD64=v1\n\tbuild\tvcs=git\n\tbuild\tvcs.revision=d27488954d531b90a8911a65254953400e0b6239\n\tbuild\tvcs.time=2026-11-07T02:36:31Z\n\tbuild\tvcs.modified=true\n"
+  },
+  "macondo_data_dir": "C:\\GitHub\\scrabble\\.tools\\macondo-v0.13.9",
+  "onnxruntime": "C:\\GitHub\\scrabble\\.tools\\onnxruntime-v1.29.1\\onnxruntime-win-x64-1.29.1\\lib\\onnxruntime.dll"
+}

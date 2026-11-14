@@ -4,6 +4,7 @@ Supersede a decision by adding a new id that points at the old one. Do not rewri
 
 | ID | Decision | Rejected | Revisit |
 | --- | --- | --- | --- |
+| D-M412 | Reject the tested pooled-variance, flat-normal paired knowledge-gradient allocator; it increased regret vs paired sequential on the registered reused-root diagnostic. Keep all production defaults/champion unchanged. | No tuning on M-411 roots; no strength claim or fresh screen for this configuration | A materially different selection rule on new development roots; distinguish query-model failure from broader value-of-information failure |
 | D-NWL23-EX175-ALIAS | Planned **EX-175** engineering SC-RUN on `20263351+` executed as **EX-178** (rust union depth-2). No duplicate EX-175 JSON; registry cites EX-178. | Re-running EX-175 as separate id | M-76 vault reconcile (session 77) |
 | D-001 | Python 3.13 standard library for the engine. Details in `STACK_DECISION.md` | Rust, C++, Go, and a mixed stack, for this milestone | Profile shows we cannot reach ~50 replies/s after a Python pass, and a compiler is available |
 | D-002 | Development lexicon is ENABLE. CSW24 is not vendored | Downloading or scraping Collins | A local path the user is allowed to use. Results must name the file |
@@ -78,3 +79,515 @@ Supersede a decision by adding a new id that points at the old one. Do not rewri
 | D-NWL23-SIM-HALT-CONFIRM | **Session 75:** Rung 13 **confirm tree exhausted** without `significant_win`. **EX-171** confirm **−20.2** (95% CI **−82.9** to **+42.5**); **EX-172** main 20g **−31.6** (**−87.7** to **+24.6**); **EX-173** backup **−14.1** (**−92.2** to **+64.0**). Best long-8 point estimate remains **EX-166** **−11.9** (held-out seeds). **No** simming court adoption; **no** fourth ms/trials knob without new hypothesis. | Clearing rung 13 on ambiguous CIs; promoting EX-166 kwargs to champion | Engineering (rust depth-2 cost parity, reply-model fit to nested MC) or owner review; **M-20** still gated |
 
 Argument worth keeping: the domain notes wanted a GADDAG immediately because Quackle and Macondo use one. The skeptic's point was that an unchecked fast generator is worse than a checked slower one. The enumerator tests passed, and 40 ms is enough to play baseline games, so D-003 stands. It should fall once simulation, not correctness, is the bottleneck.
+
+## M-376: shared-world covariance signal on bag-positive full-rack roots
+
+M-376 completed the frozen 40-game cohort on seeds `20266639-20266678`. The corrected M-310 audit passed all games and 470/470 unseen-multiset checks with zero privacy violations. Forty roots completed 64 shared-world evaluations each. The preregistered median pair variance-saving fraction was 1.00 (root bootstrap 95% interval `[1.00,1.00]`); median mean paired/independent variance ratio was 0.513. This supports shared-world covariance as a mechanism for a later paired sequential-search experiment; it does not validate stopping, choice quality, compute savings, or playing strength. See [M-376 results](../experiments/M-376_bag_positive_return_covariance_results.md) and the frozen JSON analysis.
+
+The first M-310 call used experiment id `M-376` although the panel/trace id is `M-376-observation`; it matched zero games. The failed audit is preserved, the filter was corrected to the recorded identifier, and the integrity gate passed before candidate analysis. A duplicate analyzer process was also stopped; the single completed output records its frozen input hashes. No production defaults, champion, M-301 seal, EX-182 court, or Git history changed.
+
+## M-377: paired sequential selection-regret diagnostic
+
+M-377 passed its preregistered diagnostic threshold on fresh seeds `20266679-20266718`: M-310 passed 40/40 games and 515/515 unseen checks with zero privacy violations; 36/40 roots completed, meeting the minimum of 30. Paired sequential halving minus independent uniform had mean holdout-regret difference −2.068 points (10,000-root-bootstrap 95% interval [−3.629, −0.635]); each method used 384 discovery evaluations/root, and the holdout used 256 fresh common worlds. Four roots timed out at the registered 240-second cap and were excluded without retries.
+
+Descriptive means were 0.765 paired sequential, 1.241 independent sequential, 1.529 paired uniform, and 2.833 independent uniform. This suggests both pairing and allocation may contribute, but secondary comparisons were not inferentially tested. The evidence concerns selection under the existing depth-2 evaluator, not game outcomes, actual online compute, or strength. Route a fresh experiment to determine whether an integrated equal-compute online policy improves general play before considering any production change. No champion/default/EX-182/M-301 change.
+
+
+## D-M387 ? Paired racing remains diagnostic; candidate support is next (2026-11-09)
+
+M-387 met the registered legacy regret gate on 31 reused public roots (?3.847, bootstrap 95% [?6.318, ?1.633]); nine roots timed out. The evaluator interaction CI crossed zero. Keep the result scoped to shortlist-conditional move identification. Do not reopen M-380, change the champion/default, or infer competitive strength. Next test whether the 12-move candidate pool omits valuable legal moves before another allocator study.
+
+
+## D-M389/390 ? Do not widen candidates blindly; fix the execution boundary (2026-11-09)
+
+M-389 failed to show a gain from 48-way candidate support at a fixed 96-call budget (32 roots; +1.451 regret, 95% CI [?0.618,+3.730]). This does not establish general harm. M-390 had zero complete roots before the 2h cap, so protected-incumbent scouting is unresolved. The next effort must diagnose native-call tail latency and enforce hard process-level root caps. Measure scalar/batched throughput before preregistering another cohort. No strength/default/promotion claim.
+
+
+## D-M414 ? Reject independent-start KG initialization (2026-11-10)
+
+M-414 completed 30 fresh public roots at five methods x 96 discovery evaluations and 128 holdouts/root. Independent-start KG minus common-start KG regret was +2.710 points (game-cluster bootstrap 95% [+1.281,+4.214]), the opposite of the registered prediction. Reject independent per-challenger warm starts for this KG rule. All seeds 20267145-20267154 are spent. This is move-identification evidence only; champion/default/EX-182 and M-380/M-407 gates are unchanged. Next: evaluate top-two probability sampling at equal budget on fresh roots with independent holdouts.
+
+
+## D-M415 ? Top-Two Probability gate failed (2026-11-11)
+
+M-415 completed 30 fresh public roots at equal 96-call budgets with 128 holdout worlds/root. TTP minus paired-sequential mean regret was +0.350; game-cluster bootstrap 95% [-1.579,+2.153]. The registered improvement gate failed and uncertainty remains broad. Do not promote or tune on this cohort; no playing-strength inference. Seeds 20267155-20267164 are spent. Next work should test a different uncertainty model or search paradigm, not another posterior best-arm rule by default. Champion/default/EX-182 unchanged.
+
+
+## D-M416 — Small-corpus spatial head signal not demonstrated (2026-11-11)
+
+M-416 used only M-300 training and validation groups. The compact spatial logistic model did not beat a constant occupancy prevalence baseline: game-macro Brier delta +0.0000260, game-cluster 95% [-0.0001209,+0.0001678]. Eight validation groups are too few for strong conclusions. Record the exact small-model/small-corpus result as no signal; do not tune on the same validation set, open M-301 test, run a strength panel, or integrate the model. The label pipeline is reconstructable. Next assess the cost and diversity of a larger project-owned corpus with a new untouched test split. Champion/default/EX-182 unchanged.
+
+
+## D-M417 registration — Expand spatial corpus under frozen split (2026-11-11)
+
+Register fresh seeds 20267165-20267254 for 90 project-owned games with 60 training, 15 validation, and 15 sealed test groups. The unchanged M-300 teacher/schema collector is source/runtime frozen, with 18 serial five-game batches, 7,200s/batch and 8h total wall caps. M300 measured throughput projects ~5.15h collection. No retries/substitutions; any batch failure retires the full block. M-301 and M-417 test data remain sealed. Data collection only; no engine, champion/default, EX-182, strength, or ladder change.
+
+
+## D-M417?419 ? Corpus audit passed; spatial signal remains below useful gate (2026-11-11)
+
+M417 completed all 90 frozen games in 18,120.265s and passed the train/validation audit. Three >6s decisions show a telemetry gap: reported trial counters do not account for wall time, and root-generation instrumentation was absent. M418's transferred compact model failed its gate on train/validation. M419's frozen CNN showed a statistically separated but very small Brier reduction on the one-shot test (-0.00014535; CI [-0.00016789,-0.00012397]), far below required ?0.002; retire that split. Do not integrate or infer playing strength. Diagnose root-generation deadline accounting before another model direction. Champion/default/EX-182/rung 13 unchanged.
+
+
+## D-M420 ? M417 latency outliers arise before capped depth-2 search (2026-11-11)
+
+All three outlier states were exact-endgame eligible at threshold 6. Final frozen replays recorded exact solve medians 9.282, 10.527, and 14.117s, accounting for full decision medians 9,363, 10,628, and 14,121ms. Native depth-2 was not called; post-exact Python root generation was 3.6?105.1ms. Exact solving precedes the capped depth-2 branch, and its time directly accounts for the overrun. Route to M421 exact-solver budget diagnostic. No champion/default/EX-182/rung change.
+
+## D-M444 — Count-only native rack mobility clears synthetic gate (2026-11-12)
+
+The count-only Rust movegen path preserved the exhaustive M441 mobility choice on all six fixtures and sampled Python/Rust legal-move sets on all 36 checks, at 55.428 seconds against the frozen 60-second cap. This is a narrow synthetic feasibility pass only. It licenses a preregistered source-feasibility pilot; it does not establish general strength or authorize a default/champion change. Keep M431 opt-in and preserve EX-182.
+
+## D-M445 — Rack mobility passes source-feasibility screen (2026-11-12)
+
+Five paired fresh seeds completed for greedy, static equity, and count-only rack mobility. Mobility qualified 4/5 game groups versus 2/5 greedy and 1/5 equity; the batch took 97.320s. The preregistered exploratory gate passed. This does not establish statistical superiority or move quality. Proceed to M446 with the existing M439 confirmation criteria unchanged; keep M431 opt-in/default-off and preserve EX-182/champion.
+
+## D-M446 registration — Independent rack-mobility source confirmation (2026-11-12)
+
+Reserve 30 fresh paired seeds and retain M439's >=12/30 source-yield floor and exact paired McNemar/Holm significance gate without changes. The M445 pilot only informs feasibility; it does not supply confirmation evidence. Keep public-only telemetry and preserve the M431/EX-182/champion gates.
+
+## D-M446 — Rack-mobility source confirmation passes (2026-11-12)
+
+Mobility reached 20/30 qualifying groups versus 4/30 greedy and 11/30 equity. Paired exact McNemar tests with Holm correction yielded p=.000145 and .03178, passing the unchanged M439 source gate. This is source-distribution evidence only. Preregister a new M431 cohort with public eligibility audit before validation regret access; keep M431 opt-in/default-off and preserve EX-182/champion.
+
+## D-M447 ? Public M431 cohort gate passes (2026-11-12)
+
+The fresh mobility cohort passed public integrity/privacy checks. Eleven of fifteen validation groups contain one or more bag-empty, combined-rack<=6, slate>=16 states (22 rows). The preregistered five-group threshold is met, so run M448 on validation only. No move values or actions were opened in M447. M431 stays opt-in/default-off.
+
+
+## D-M448 ? M431 timeout mechanism not activated (2026-11-12)
+
+All 22 validation positions solved exactly in both arms with identical actions and zero regret delta; the slowest decision took 1.449s. Classify under the preregistered rule as no signal, not as evidence against the incumbent on positions that time out. Do not reuse slate width >=16 as the sole complexity filter. Preserve M431 opt-in/default-off and EX-182/champion. Route to rack-specific exact-complexity discovery.
+
+## D-M449 — Development descriptor signal only (2026-11-12)
+
+On nine M447 training states from five games, summed native opponent reply counts across legal root plays correlated with exact nodes at Spearman rho=.650, above slate width rho=.353. The sample is small and clustered; rack size had similar correlation (.685), and one-ply branching does not explain all runtime variation. Record an exploratory signal only. No predictor threshold, strength claim, or production change. Next preregister a fresh held-out public-state diagnostic before examining any new exact-cost outcomes.
+
+## D-M450 — Reply-sum descriptor does not replicate (2026-11-12)
+
+On 19 fresh positions across 13 game groups, reply-sum rho=.460 was slightly below slate-width rho=.467 and far below the preregistered +.10 difference. Do not use reply sum as a timeout predictor. Exact node count is not explained by one-ply branch volume alone.
+
+## D-M451 — Root ordering mechanism on development states (2026-11-12)
+
+On nine M447 training positions, actor-favorable immediate-score-first root ordering preserved exact utilities/legal actions and produced 9/9 lower node counts (geometric mean ratio .427). Reversed ordering worsened nodes. This is a development mechanism signal only; preserve root-order mode 0 as default and validate before any strength use.
+
+## D-M452 — Root-only ordering misses held-out gate (2026-11-12)
+
+On 19 fresh positions across 13 groups, actor-score-first preserved exact utility but achieved only a 3.2% geometric-mean node reduction and improved 6/13 groups; both preregistered thresholds failed. Root order affects alpha-beta work, but this static root-only rule is not a reliable general speedup. Do not tune a contextual switch on M452. Next test fresh development positions with shallow/PV-informed internal ordering.
+
+
+## D-M456 ? Public opportunity gate closed (2026-11-12)
+
+M456's audit passed schema/privacy checks but found only seven eligible high-branch positions across four of ten games, below its five-game-group analysis minimum. No exact values or actions were opened. This is data feasibility, not an algorithm result. Keep its fixed cohort closed.
+
+## D-M457 ? Invalid launch before collection (2026-11-12)
+
+The copied supervisor invoked the M456 worker; its output guard rejected the existing M456 trace path. No M457 game was collected. Preserve the incomplete manifest and freeze. Do not reuse M457 seeds; corrected M458 uses a new reservation and validates the worker path during preflight.
+
+## D-M458 ? Two-ply prefix ordering fails tail gate (2026-11-12)
+
+On 36 exact positions across 18 fresh training games, every mode preserved legal moves and exact utilities. K=8/16/32 wall GM ratios were .894/.843/.812, but worst-group ratios were 2.865/2.287/2.303; no arm met the registered 2.0 tail ceiling. Full two-ply was slower (wall GM 1.033). Retain the node-saving signal and position-specific failures; do not promote or seek held-out confirmation from this no-go.
+
+## D-M459 ? Fixed displacement limits erase gains (2026-11-12)
+
+On reused M458 development states, D2/D4 limited the worst group ratio to 1.186/1.304 but produced node GM 1.037/1.068 and wall GM 1.032/1.083. Both missed the frozen gate. Reject fixed displacement limiting; next investigate a selective trigger whose screening cost is bounded before applying broad two-ply ordering. Mode 0 stays the default.
+
+## D-M460 — Baseline-first utility screen fails (2026-11-12)
+
+On reused M458 development positions, the gated K=8 trigger preserved legal moves and exact utility but did not reduce nodes relative to ungated K=8 (GM .761 for both). Gated wall GM was .925, only 12/18 groups improved, and worst group was 3.163x; all gates failed. Reject this specific trigger; no threshold tuning. Next test keeping the baseline-first action fixed, then reordering only remaining root actions. Production default remains mode 0.
+
+## D-M461 — Baseline-first preservation remains insufficient (2026-11-12)
+
+On reused M458 development positions, preserving the first root action reduced K=32 nodes (GM .819) but wall GM was .915 and the worst group ratio 2.32; K=8 was neutral. Reject both for promotion. Next test a different search procedure, not another rank threshold.
+
+## D-M462 — Root PVS advances to fresh validation (2026-11-12)
+
+Root-level PVS preserved legal moves and exact utility across all 36 reused M458 positions. Wall GM=.766, node GM=.735, 15/18 groups improved, worst group=1.299; the frozen development gate passed. Advance only to an independent fresh validation cohort. No promotion or strength claim yet; production mode 0 remains unchanged.
+
+
+## D-M463 ? Fresh root-PVS timing validation passes (2026-11-12)
+
+On 19 eligible exact positions across 14 fresh validation games, root PVS preserved exact utility and legal choices; wall GM=.851, node GM=.823, 12/14 groups improved, worst group=1.089. The registered timing gate passed. This confirms search-cost reduction only, not game strength. Continue by testing PVS in deadline-bounded exact solves under equal budgets; do not change default or claim a Macondo ladder gain.
+
+
+## D-M464 ? Bounded PVS joint gate fails (2026-11-12)
+
+On 36 M458 development positions, bounded PVS completed 23/36 vs 20/36 at 100ms; 31/36 vs 27/36 at 300ms; and 33/36 each at 1000ms. All completed utilities matched exact oracle and all moves were legal. Node GM ratios among paired completions were .934/.845/.687. The preregistered gate failed because the 300ms median-node condition and 1000ms completion-gain condition were missed. Retain the completion signal as exploratory only; do not change the gate. Next preregister an independent fresh multi-budget validation with game-group inference and multiplicity control.
+
+## D-M465 — Bounded PVS signal remains unconfirmed (2026-11-12)
+
+M465's fresh cohort passed legality and exact-utility parity on 94 positions across 45 game groups. PVS completed 50/48, 67/63, and 83/80 positions at 100/300/1000ms. Only 2/4/3 groups favored PVS and none favored baseline, but 43/41/42 groups tied; Holm-adjusted positive sign-test p-values were .250/.1875/.250. The preregistered validation gate failed. Do not call this a strength gain or advance to Macondo screening. Keep mode 13 opt-in and production defaults/champion/EX-182 unchanged. M464's bounded-completion signal is unconfirmed; one larger fresh replication is reasonable only with the same fixed candidate, budgets, endpoints, and multiplicity procedure. See `experiments/M-465_bounded_pvs_validation_results.md`.
+
+## D-M466 — Bounded root PVS replicates; advance to exploration screen (2026-11-12)
+
+M466 completed 360 fresh games and audited 533 eligible exact positions across 267 groups. Every bounded result was legal and matched exact oracle utility. PVS completions were 312/284, 410/380, and 484/471 at 100/300/1000ms. Group-level Holm-adjusted positive p-values were 1.94e-6, 2.79e-9, and 1.22e-4; no significant harm appeared. The frozen validation gate passed. This establishes a small-endgame compute benefit, not move-quality or whole-game strength. Advance only to the preregistered five-game matched-budget Macondo exploration screen; preserve defaults, champion, and EX-182. See `experiments/M-466_bounded_pvs_replication_results.md`.
+
+## D-M467 � screen stopped at frozen compute gate (2026-11-12)
+
+M467 control telemetry exceeded the preregistered 1,200 ms total Mitsake decision ceiling in 9 of its first 16 search-seat turns (maximum 1,459.917 ms). Stop before treatment; retain the partial trace and retire all five reserved seeds without replacement. This invalidates the screen's feasibility gate and provides no evidence about mode 13's playing strength. Before another Macondo panel, isolate fixed-state decision timing and determine whether the intended cap is enforceable under the configuration. M466's bounded exact completion replication remains valid. No champion/default/EX-182 change. See experiments/M-467_matched_budget_pvs_macondo_screen_results.md.
+
+## D-M468 to D-M470 � Establish warmed deadline slack (2026-11-12)
+
+M468 showed reserve 250ms reduced observed fixed-state deadline overruns from 8/16 to 1/16 but failed its zero-overrun gate; one cold first control call was confounding. M469 warmed the native bridge and got 0/16 treatment overruns at 300ms, but only 2/16 control overruns, below the exposure threshold. M470 widened to 32 states across four fresh trajectories: 0/64 treatment over 1,200ms at 300ms reserve (maximum 1,084.0ms), versus 10/64 control overruns. This passes a timing-feasibility gate only. Advance to M471's frozen five-game screen with warmup and equal reserve in both arms. No move-quality, strength, default, or promotion inference from M468-M470.
+
+
+## D-M474 ? bounded-PVS screen does not advance (2026-11-12)
+
+M474 completed the preregistered five-game paired screen under the frozen seeded Macondo helper. All ten games completed; no illegal moves, harness failures, or Mitsake decision overruns. Treatment compute was 0.5% lower per game than control. Seven exact-eligible decisions occurred, but treatment completed 1 exact solve versus 6 control, failing the required treatment >= control + 1 gate. Paired mean spread delta was -9.4 (per-seed +122, -97, -47, +30, -55), which passes only the non-crushing screen. Do not advance to confirmation; no strength, champion, default, or EX-182 inference. Because eligibility arose on divergent trajectories, next isolate solver completion conditionally on identical endgame states before deciding whether the mechanism itself regressed. See `experiments/M-474_seeded_pvs_screen_results.md`.
+
+
+## D-M475 ? bounded-PVS conditional timing does not explain M474 exposure (2026-11-12)
+
+On seven identical M474 endgames, mode 13 completed one additional state at 300ms (6/7 vs 5/7), tied at 100ms (5/7), and tied at 900ms (7/7). All completed pairs agreed on exact score; all returned actions were legal. This is a small retrospective diagnostic, not strength evidence. It suggests the M474 1-vs-6 whole-game solve count is primarily opportunity exposure; the solver has no completion advantage at the matched 900ms budget on these states. Do not repeat this set or advance the solver branch. See `experiments/M-475_identical_endgame_pvs_replay_results.md`.
+
+
+## D-M476 ? optimized rack posterior still misses compute matching (2026-11-12)
+
+The M406 deadline-aware native posterior completed a fresh seeded five-game screen and passed the non-crushing gates (treatment mean -23.4, score rate .20; control -1.6, .60). All ten games completed with no illegal moves or >6,000ms Mitsake decisions. However treatment mean total decision compute/game was 58,188ms versus 52,570ms control (+10.69%), beyond the frozen ?5% gate. M310 selected 20 states/arm and reported no data-integrity errors; 3 control and 1 treatment positions hit its 6s analysis cap. Do not run confirmation; retire conditional seed blocks 20268153-177. No strength/default/champion/EX-182 inference. The per-game spread comparison is not equal-compute evidence. See `experiments/M-476_native_deadline_posterior_screen_results.md`.
+
+
+## D-M477 - deadline-truncated likelihood prefixes carry no demonstrated signal (2026-11-12)
+
+On the frozen high-cost M403 state, five 500ms calls completed 3, 3, 4, 4, and 4 of 64 rack likelihoods. Weighted-prefix TVD to the full-64 posterior exactly matched unweighted-prefix TVD in all five repetitions (0/5 weighted closer). Raw-prefix salvage is falsified; do not pass partial rack weights to search. Ordinary states completed all 64 calls, and states 1 and 2 showed weighted posteriors closer than their unweighted proposals, suggesting the next diagnostic should test impact on root action values and regret. This development replay makes no strength claim and changes no defaults. See `experiments/M-477_deadline_partial_posterior_diagnostic_results.md`.
+
+
+## D-M478 - no demonstrated one-reply decision value from posterior sampling (2026-11-12)
+
+On 25 paired decisions across five reused M476 public states, posterior sampling changed 5 moves. Under the independent shared-rack one-reply reference, per-state median regret delta was exactly 0.000 in all five states; the mean of these medians was zero, falsifying the preregistered hypothesis. The per-state mean delta was slightly negative in state 2 (-0.020 points) and positive in state 4 (+1.749); the changed moves were mixed. All 25 posteriors completed. This is development-only and does not test full depth-2 utility or generalize to new games. Keep defaults unchanged. See `experiments/M-478_posterior_decision_value_results.md`.
+
+## D-M479-D-M481 - retire common posterior worlds as a general regret improvement (2026-11-12)
+
+M479 was invalid as an equal-budget comparison: its paired-world loop continued dispatching fallback trials after deadline (18/25 overruns, maximum 5,386ms). M480 isolated and fixed that loop-boundary defect; on the same pairs it reduced fallback evaluations 7,725 to 226 and maximum overrun to 193ms while preserving equal root coverage per admitted world. M481 then reran the regret comparison with the repaired loop. It passed the preregistered median-compute tolerance (+24ms paired median) but improved median regret in only one of five states; the equal-weighted mean was -0.209 points. Retire this specific CRN approach. The state-4 improvement is a narrow lead only, not a strength result. No defaults or champion change. See M479-M481 experiment reports and raw artifacts.
+
+
+## D-M482 - do not use the 8-world leverage pilot for compute allocation (2026-11-12)
+
+Corrected analysis excludes five opening states per preregistration. On 15 eligible states/five games, LO game-out RMSE skill was -0.1216, Spearman .3509, runtime median/p90 595.31/1,996.67ms. Both predictive and runtime gates failed. Keep all defaults/champion unchanged; do not retune this sample count on M482. The correction uses stored values only and supersedes only the original attempt-2 CV. Next pursue a fresh descriptor diagnostic for sparse action sensitivity with held-out games; no strength inference. See `experiments/M-482_decision_leverage_results.md`.
+
+
+## D-M483 - use the full-depth-2 reference before building proxy predictors (2026-11-12)
+
+The M482 one-reply proxy changed its selected action in only 1/15 states, but source review found that proxy does not match Mitsake's production depth-2 search. M483 established that fixed-world native depth-2 values are feasible: 768 candidate/world calls completed in 18.45s on one development state. Defer descriptors aimed at the one-reply proxy. Register a fresh-state full-depth-2 posterior-versus-uniform regret diagnostic; no strength inference. See `experiments/M-483_depth2_reference_feasibility_results.md`.
+
+
+## D-M484 - no posterior decision-value screen signal (2026-11-12)
+
+M484 completed 15 eligible states/5 fresh groups using 32-world pilot selection and independent 128-world full-depth-2 references. Mean posterior-reference advantage was -0.153 points/state; game-cluster bootstrap 95% [-2.069,+1.971]; only 2/5 groups positive. Preregistered mean, group-consistency, and interval gates all failed. Posterior/uniform reference best actions differed in 5/13 updated states (M482 one-reply: 1/15), so evaluator mismatch mattered, but no average benefit was demonstrated. Two updates used uniform fallback. No 20-game confirm, no strength inference/default/champion/EX-182 change. The runner failed to persist individual reference-world returns, so the preregistered paired-world uncertainty is missing; record as a reporting deviation and retain only the already-failed primary disposition. See `experiments/M-484_full_depth2_posterior_regret_results.md`.
+
+
+## D-M489 ? reject 1.2s inference-simming panel as infeasible (2026-11-12)
+
+The opponent helper exceeded its 1.2s context during an endgame and panicked; M489 block 20268228?20268247 is retired by its preregistered rule. Do not interpret its seven completed games as strength. Run M490 at a matched 3,000ms cap on both engines to test feasibility before considering any larger characterization. No official ladder, default, or champion change.
+
+## D-M491 ? no evidence of inference-simming strength gap at 3s (2026-11-12)
+
+Twenty fresh games produced mean EX-182 spread +1.6 with t95 [-48.7,+51.9], 8?12. The interval is inconclusive; predicted negative Mitsake spread is unsupported, not falsified. Next isolate inference in paired common-seed ablation M492. No ladder/default/champion change.
+
+## D-M492 ? retire paired inference ablation after Macondo endgame panic (2026-11-12)
+
+Macondo v0.13.9 SIMMING_BOT timed out and panicked in endGameBest on an empty candidate list at a 3s context. The plain arm stopped after nine complete games and a partial tenth; the inference arm never ran. Retire all paired seeds and make no strength inference. First establish runtime feasibility at 10s on fresh seeds (M493).
+
+## D-M493 ? 10s Macondo contexts pass feasibility (2026-11-12)
+
+Both SIMMING_BOT and SIMMING_INFER_BOT completed five common-seed games at 10s contexts with zero truncations or panics. This is feasibility only, not strength evidence. Proceed to fresh 20-pair rack-inference ablation M494; exclude all M493 games from strength analysis.
+
+## D-M494 ? no supported Macondo inference effect at 10s (2026-11-12)
+
+Twenty common-seed pairs yielded inference-minus-plain Mitsake spread +15.55, paired t95 [-17.61,+48.71]. The criteria for benefit and harm both fail. Keep the hypothesis unresolved and run an independent 40-pair replication on fresh seeds; do not pool the prior sample into the primary estimate. No ladder/default/champion change.
+
+## D-M495 ? inference ablation has no stable effect (2026-11-12)
+
+M495 estimate was -15.50 with t95 [-43.54,+12.54], inconclusive; M494's independent 20-pair estimate was +15.55 with a wide interval. Opposite signs and broad intervals do not support a stable inference effect. Do not repeat the identical ablation. Shift to M496 transformer-model transfer replication. No ladder/default/champion change.
+
+## D-M496 ? retire transformer comparison after runtime setup failure (2026-11-12)
+
+M496 Macondo used ONNX Runtime 1.17.1 because the launcher omitted `MACONDO_ONNX_RUNTIME_LIB`; Mitsake made its opening move, then Macondo failed before any game completed. Retire the full block; no strength data. Set the pinned 1.29.1 DLL explicitly and repeat only on fresh M497 seeds.
+
+## D-M497 ? do not rerun transformer panel until ORT path is diagnosed (2026-11-12)
+
+The helper continued to use ORT 1.17.1 despite MACONDO_ONNX_RUNTIME_LIB pointing at the pinned 1.29.1 DLL; Mitsake's opening turn was recorded before Macondo failed. Retire all M497 seeds. Source suggests the config key should bind, but effective path selection is unverified. Use a standalone config/ORT probe before any fresh model comparison.
+
+## D-M498 ? transformer model effect remains unconfirmed (2026-11-12)
+
+Forty paired seeds gave selfplay-minus-default +4.975, 95% paired t [-27.68,+37.63], inconclusive. This fresh estimate reverses M487's small-sample direction. Run one 100-pair independent replication, with no pooling or criteria change, then retire the model-transfer direction absent a clear signal.
+
+## D-M499 ? retire self-play transfer prediction for Mitsake matchup (2026-11-12)
+
+M499's 100-pair estimate was +19.61 selfplay-minus-default Mitsake spread, paired t95 [+2.93,+36.29]. Default `macondo-tf` is measurably tougher for EX-182 than `macondo-tf-selfplay` at the tested budget. Do not repeat model-transfer exploration in the same direction; characterize EX-182 against default on fresh M500 seeds. No official promotion/default/champion change.
+
+## D-M500 - direct transformer matchup remains unresolved (2026-11-12)
+
+M500 completed all 200 fresh games with no truncations. Mitsake mean spread was -7.73 (95% t interval [-20.71,+5.25]), W/D/L 88/2/110. This meets neither side's preregistered strength criterion. Seat-stratified means were +9.78 when Mitsake started and -25.24 when second (100 games each); treat the gap as a diagnostic observation pending independent replication. Do not change defaults, champion, or promotion status. Next: source-audit seed/deal reproducibility under reversed seats, then preregister a fresh seat-swap diagnostic if pairing assumptions hold. Do not pool M500 into it.
+
+## D-M501 - retire paired-seat block after thread-setting mismatch (2026-11-12)
+
+M501 used `GOMAXPROCS=1` but omitted the helper's actual `MACONDO_BOT_SIM_THREADS=1`; observed per-turn runtime departed materially from M500. Stop and retire all seeds 20268778-20268877. Five games completed, one was partial; preserve the 140-row turn file and do no score analysis. No strength inference. Continue the seat-swap hypothesis only on fresh M502 seeds after explicitly freezing the helper's thread control. See `experiments/M-501_seat_swap_diagnostic_failure.md`.
+
+## D-M502 - retire seat-swap block after wrong helper selection (2026-11-12)
+
+M502 selected the default helper because `MACONDO_CGP_BOT_EXE` was not set; the default binary ignored the frozen 1.2-second decision override. The correct helper is `.tools/macondo-cgp-bot-v0.13.9-cgo-1p2.exe`. Retire seeds 20268878-20268977 after one complete and one partial game; preserve 32 turn rows and do no analysis. M503 uses fresh seeds and explicitly freezes the helper path. No strength inference. See `experiments/M-502_seat_swap_diagnostic_failure.md`.
+
+## D-M503 - retire seat-swap block after data-path mismatch (2026-11-12)
+
+M503 selected the correct cgo-1p2 helper but inherited `data-path` from the user's v0.13.8 config; `MACONDO_DIR` did not override Viper's `MACONDO_DATA_PATH`. The first game failed before completion. Retire all seeds 20268978-20269077 and preserve partial telemetry without analysis. M504 explicitly binds the frozen v0.13.9 data directory. No strength inference. See `experiments/M-503_seat_swap_diagnostic_failure.md`.
+
+## D-M504 - seat-assignment signal is unresolved (2026-11-12)
+
+M504 completed 100 same-deal seat-swap pairs. Search-start minus search-second spread was +31.27, paired t95 df99 [-0.70,+63.24]; the preregistered lower-bound gate failed. Pair-averaged spread was -3.63, 95% CI [-15.89,+8.64], W/D/L 94/0/106. This does not support a seat effect or overall advantage, though the point direction matches M500's exploratory split. Do not pool M500/M504. Run one larger independent 200-pair confirmation to resolve the large but uncertain seat-assignment contrast; retain all M504 criteria and no promotion inference.
+
+## D-M505 - joint seat assignment effect replicates; overall edge remains unresolved (2026-11-13)
+
+On 200 fresh same-deal pairs (400 games), start-seat minus second-seat spread was +26.66, paired t95 df199 [+4.79,+48.53], passing the preregistered lower-bound gate. Pair-average spread was -3.45, 95% CI [-11.93,+5.04], W/D/L 179/1/220; this does not establish general or pooled strength superiority. The confirmed contrast is the joint seat assignment, including which initial rack each engine receives, not an isolated move-order effect. M500/M504 are not pooled. Next isolate move order while holding the initial rack assigned to each agent fixed in M506. No official EX-182 promotion/default/champion change.
+
+
+## 2026-11-13 ? M506 disposition
+
+Retain the M506 seat-reversal result as an attrition-affected diagnostic only. It estimates a positive conditional start-minus-second contrast with 199 complete pairs, but one process interruption retired seed 20269518; no retry/replacement was made. The exact 200-pair confirmation gate is incomplete. The +5.45 M505-minus-M506 rack-assignment component is inconclusive, and the M506 pair-average spread is negative. Do not change the champion, EX-182 defaults, or strength claims. Next research should test a preregistered opening-rack-quality ? move-order interaction on fresh seeds or first establish an exact counterexample to hidden-information leakage in deeper reply search.
+
+
+## D-M507 - retain information-set repair as opt-in; no strength inference (2026-11-13)
+
+M507 passed the deterministic oracle (101/101), confirmed the legacy future-refill visibility leak by source audit, and passed legal-move/court and fixed-state native feasibility checks (two full depth-2 trials in 1.417s). Retain the new `counter_search_expected` as an opt-in research mode. Eight worlds remain an approximation and one-state timing does not establish practical competitiveness. Do not change defaults, champion, EX-182, or make a strength claim. Next preregister a bounded, public-state comparison of eight-world response estimates/runtime against a larger fixed-world reference; only then consider a fresh-seed, compute-matched exploratory strength panel.
+
+
+### M507 preregistration deviation
+
+Native runtime feasibility and legal root output passed, but the planned fixed-Scrabble-position native reply/value parity check was not completed. The synthetic oracle validates the decision rule independently and the source audit validates draw order; neither proves the native selector returns the exact expected reply on a controlled tile fixture. Keep all strength testing gated. Next add a reproducible native fixed-world seam and exhaustively compare reply choice/value against the independent reference.
+
+
+## M515: close fixed-four-world response package
+
+M515 completed its frozen 20-pair panel, but the 1,200ms Mitsake decision limit was exceeded four times (3 control, 1 treatment), invalidating paired strength inference under the registered compute condition. The mechanically computed paired mean was -51.4 (nominal t95 df19 [-109.2,+6.4]) and failed the preregistered confirmation rule; report it as descriptive only. Do not repeat unchanged K4 or pool with M513/M514. Redirect to selective compute allocation, with hard deadline enforcement and fresh public-state diagnostics. No production default, champion, or EX-182 court changes.
+
+
+## M516: response-racing mechanism passes discovery gates
+
+On 16 fresh public states (8 game clusters), paired-world elimination achieved 0.000 mean regret, 100% agreement with the 512-world reference, and 42.97% fewer candidate-world evaluations than fixed K8. Game-cluster bootstrap 95% regret interval [0,0]. All gates passed; this supports a separate, fresh-seed Macondo screen only after integrating the same rule into the full-search path. Projected per-world kernel timings are not production search timings. No strength/default/champion/EX-182 claim.
+
+
+## M517: paired-world racing not confirmed
+
+M517 completed five fresh pairs but one racing-treatment decision exceeded the frozen 1,200ms limit (1,244.5ms), invalidating paired strength inference. The nominal paired mean was -56.0 (t95 df4 [-283.5,+171.5]), 2/3 positive/negative; no confirmation. Treatment completed 1,338 full depth-2 trials vs 6,241 control at similar median latency. M516 racing's candidate-work advantage was against K8 only; its mean candidate-world cost exceeded fixed K4. Do not rerun unchanged or promote. Next investigate selective root-action allocation of expensive reply computation with a fresh public-state diagnostic. Defaults/champion/EX-182 unchanged.
+
+
+## M518: parametric win-probability objective does not pass screen
+
+The five-pair screen was valid: no truncations or deadline overruns; all hashes matched. Win-probability minus spread paired mean was -3.2 (t95 df4 [-136.5,+130.1]), 2/5 positive; W-D-L was 2-0-3 treatment vs 3-0-2 control. The preregistered positive-mean continuation rule failed. Treatment completed slightly more trials and was faster, but no strength benefit is supported. Close this unchanged parametric objective as a strength candidate; no pooling/promotion/default change. Next test the distinct direct empirical win/loss objective only after its own fresh-seed preregistration.
+
+
+### Research dispositions M519-M524 (2026-11-13)
+
+No champion or default changes. M519's empirical-W/L screen was valid but did not pass its continuation gate. M520-M522 did not establish root-level impact of the information-set correction; M520 was insensitive and M521/M522 missed sensitivity gates. M523 verified the Macondo timeout override on one fixed opening state only. M524 failed paired integrity (one Mitsake overrun; Macondo helper endgame panic at 1.2s), so its seed block is retired without replacement and no strength inference is valid. Next research candidate: test safe equal 3s clocks before a fresh game comparison; official EX-182 court remains unchanged.
+
+
+## D-M530 - close temperature-only rack posterior; audit stronger Macondo baselines (2026-11-13)
+
+M530 met game, exposure, replay, and runtime integrity gates, but its preregistered tau=6 calibration gate failed: game-equal Brier 0.003325 vs uniform 0.003313, bootstrap 95% tau6-uniform [-0.000039,+0.000058], 5/20 game clusters favored tau6. Close scalar temperature recalibration and do not promote any model. The result does not reject all hidden-rack modeling or establish no strategic value. A separate audit found v0.13.9 exposes inference and ML-simming bot codes that deserve verification before selecting the strongest Macondo challenge. Next H531: inspect source/config/runtime for `SIMMING_INFER_BOT` and `SIMMING_WITH_ML_EVAL_BOT`, identify any gap in the pinned local ladder inventory, then preregister a fresh matched-budget characterization against the strongest runnable bot. Keep EX-182 and champion unchanged.
+
+
+## D-M531 - verify Macondo inference settings before strength challenge (2026-11-13)
+
+Source and bounded fixed-position audit found `SIMMING_INFER_BOT` is runnable but the current helper does not expose the v0.13.9 inference leaf budget, tau, or sim-iteration settings. Its default inference timeout is 20s and is created independently of the helper's outer move context; one 1.193s response is not a hard-budget guarantee. `FAST_ML_BOT` failed due ONNX API mismatch (29 requested, 17 loaded). `SIMMING_WITH_ML_EVAL_BOT` is not a simming code in source. No strongest-opponent ranking can be claimed. Next M532: add opt-in helper controls for deterministic inference budget/settings and verify bounded behavior before preregistering fresh competitive seeds. Do not alter the ladder inventory, EX-182, champion, or defaults yet.
+
+
+## 2026-11-13 - M532/M533 Macondo inference helper gates
+
+M532 and the CGO-enabled M533 replication both failed the frozen 3.000s budgeted-call process-wall gate on a reused fixed position. Preserve the threshold and both failures. M533's copied runner emitted incorrect CGO-disabled metadata; the raw JSON stays immutable, with the deviation explained in its result report and integrity audit. No competitive seed, opponent ranking, default, champion, or EX-182 change. Require internal timing instrumentation and broader phase coverage before considering an inference strength comparison.
+
+
+## 2026-11-13 - M534/M535 inference execution diagnostics
+
+M534 showed BestPlay consumes essentially the full move context on the first diagnostic state; only about 70ms median is outside BestPlay. Context expired 9/9. M535's preregistered later state produced zero inferred racks in 9/9 and failed the >=8 gate. These results do not reveal whether rangefinder preparation failed or inference returned no support. Do not use M532/M533 as inference performance evidence, and do not create a strength panel. Next action is direct pinned-source rangefinder instrumentation. No seeds, champion, defaults, or EX-182 gate changed.
+
+
+## 2026-11-13 - M536-M539 history-aware inference correction
+
+Invalidate M532-M535 as inference-budget/posterior evidence: their CGP snapshots had no event history, so Macondo took the simming fallback. Preserve their raw records only as fallback timing. M536 direct telemetry exposed `PrepareFinder: no events`; M537 proved a GCG history can reconstruct exact public state; M538 had three serializer parity failures; M539 corrected serialization and passed all five. M539 budget10 directional LiftBits gate passed 3/5, but 15/15 decisions expired their 3s context. Treat as an opened-trace mechanism signal only. Do not change production defaults, champion, seeds or EX-182. Next investigate deadline-aware inference and use fresh unopened history for confirmation.
+
+
+## 2026-11-13 - M540 inference deadline propagation
+
+M540 froze an isolated one-line treatment deriving inference cancellation from BestPlay ctx. Exact parity passed at all deadlines. At 3s, inference stopped at 5/10 simulations and wall was 3.24s; at 6/12s all ten completed. This confirms the source-level cause of M539 overruns. It does not demonstrate stronger choices. Continue with M541 fixed 3s diagnostic on the same five opened positions; no production changes or seeds.
+
+
+## 2026-11-13 - M541 bounded-inference feasibility
+
+M541 exact parity/inference gates passed 5/5, no process timeouts, but wall feasibility failed (only 1/5 <=3.5s). Inference completed 4-7/10 mini-sims; true-leave LiftBits positive 2/5. This is mixed opened-state posterior evidence, not strength. Do not use budget10 context-bound inference as a feasible 3s policy. Next use fresh unopened game histories; any treatment must preregister stricter adaptive work allocation and a clock gate. No production change or promotion.
+
+
+## 2026-11-13 - M542 collection incident
+
+Retire seeds 20269698-20269702 without replacement. A missing source path caused the M542 freeze step to fail, but the shell continued to collection; Macondo helper exited 3221225794 after 7 partial turns on the first game. Zero terminal games, no valid frozen dataset, no strength inference. Partial JSONL/log retained. The helper binary matches M530's known-good frozen hash, so cause remains unresolved. Next action: diagnose helper/orchestrator using a non-seed fixture; enforce fail-fast sequential freeze gating before reserving a fresh block.
+
+
+## 2026-11-13 - M543 helper fault isolation
+
+Five direct non-seed launches of the frozen cgo helper all passed with identical move output (median 3.1s). This rules out general startup incompatibility for the diagnostic CGP but does not resolve M542. Raw calls completed; the runner then hit a summary-only TypeError after writing JSON. No seed, no retry. Proceed with new seed block only after pre-run hashes verify and collection launch is gated in one fail-fast process.
+
+
+## 2026-11-13 - M544 fresh history collection
+
+Seeds 20269703-20269707 spent. All five games completed; 120 turn records replayed exactly; no truncation, deadline overrun, or helper failure. This is a fresh public-history discovery cohort only; do not infer strength from the incidental panel score. Next register first-eligible state extraction and history-aware inference diagnostic. Next fresh seed 20269708.
+
+
+## 2026-11-13 - M545 fresh posterior signal
+
+On five first-eligible M544 states, context-bound RangeFinder budget10/cap3s produced positive true-leave LiftBits 5/5; all exact parity/inference gates passed, no helper timeouts. Inference completed 4-7 mini-sims. All five contexts expired; only 2/5 process walls <=3.5s. Treat as fresh but small mechanism confirmation only, not move-quality/strength evidence. Proceed with independent larger cohort and action-value test; no default/champion changes.
+
+
+## 2026-11-13 - M546 collection failure
+
+Retire seeds 20269708-20269717 without replacement. Freeze passed. Macondo v0.13.9 `endGameBest` hit context deadline and indexed an empty move list after four completed games and a partial fifth. Preregistered 10/10 collection gate failed; do not analyze partial cohort. Next fresh seed 20269718. For a new cohort, increase only Macondo decision allowance to 6s and freeze before collection; this is history data collection, not strength evaluation.
+
+
+## 2026-11-13 - M547 collection robustness
+
+Seeds 20269718-20269727 spent. At Macondo decision context6s, all ten games completed; 227 turn records exact replay; zero truncations/helper failures/Mitsake overruns. This resolves the M546 collection failure for this cohort, not a playing-strength question. Next M548 applies the predeclared first-eligible-state inference protocol to the fresh ten-game cohort.
+
+
+## 2026-11-13 - M548 posterior replication failed
+
+Independent M547 cohort yielded nine qualifying states (game 9 ineligible, skipped without replacement). Exact parity and inference ran 9/9; no process timeouts. True-leave LiftBits positive 5/9 (55.6%), below preregistered 70% gate. Context expired 9/9. M545 5/5 direction did not replicate; do not claim robust posterior utility, action quality, or strength. No tuning/production change. Next classify variability via frozen descriptors and form a new mechanism before further candidate evaluation.
+
+
+## 2026-11-13 - M549 descriptive state dependence
+
+Across 14 already evaluated states, sim_count/LiftBits Spearman rho +0.525; infer time rho -0.029; bag count +0.067; posterior support size -0.152. No thresholds or p-values. Treat only as a hypothesis lead. Run one paired 3s-vs-6s within-state diagnostic on the same nine M548 fixtures to test whether extra complete inference sims explain mixed lifts. No strength/default conclusion.
+
+
+## 2026-11-13 - M550 paired inference compute
+
+On nine opened M548 states, 6s context increased mini-sim count in 9/9 (median +4), but LiftBits improved only 5/9, failing the preregistered 7/9 gate. Positive count rose 5 to 8, while per-state changes were mixed. All contexts expired at 6s. Do not tune/promote a larger fixed inference budget or claim action strength. Next investigate posterior variance/robust aggregation or shift to other search bottlenecks; new hypothesis and held-out data required.
+
+
+## 2026-11-13 - M551 posterior ensemble diagnostic
+
+On nine opened states and 45 independent inference calls, exact parity passed and no process timed out. Five-seed mixture LiftBits were positive7/9, but exceeded M548 single-run lift only5/9, failing the registered 7/9 comparison. Signs varied across seeds in several states; median within-state lift SD recorded in M551 audit. This supports estimation noise but not ensemble policy quality. No fixed-budget/production change. Next seek action sensitivity/uncertainty-aware compute control on new held-out states.
+
+
+## 2026-11-13 - M552 tactical proxy disposition
+
+Reject the preregistered immediate defensive action-value hypothesis on opened M548 data. Exact history parity 9/9; treatment proxy better 2/9 versus required 6/9, mean delta -17.67. No production/default/champion changes. The gap is diagnostic only and not general strength evidence. Next isolate own-score contribution and opponent-reply exposure on fresh positions under a frozen state rule.
+
+
+## 2026-11-13 - M553 fresh action-value replication
+
+Independent fresh cohort replicated M552's tactical gate failure: inference treatment better than uniform control in 2/9, mean proxy delta -25.78. Own immediate score was lower by 19.44 on average and exact-rack opponent best reply higher by 6.33. Replay/frozen hash checks passed. No production/default/champion changes. Retire M552/M553 cohorts from tuning; shift research toward Mitsake's own rack-belief action-value interface.
+
+
+## 2026-11-13 - M554 narrow signaling solver disposition
+
+Retain the mixed pre-endgame signaling mechanism as a high-risk research lead, not a production change. Source position passed 27 transcript score checks and move legality; matrix equilibrium and exploitability passed. The authors' objective ignores spread and the position is constructed. EX-241's broad MCCFR response package remains rejected; do not revive it unchanged. Next audit the exact bag-empty boundary and prototype an information-set solver only for naturally arising low-bag states, with spread-valued oracle comparisons.
+
+## 2026-11-13 - M555 matrix solver decision
+
+Keep M555 as research infrastructure only. The exact matrix LP primitive is verified on analytic and seeded games, but no candidate payoffs are compiled from Scrabble. Do not change champion/defaults or route to another generic CFR/ISMCTS/one-bag panel. Proceed with a tiny perfect-recall Scrabble extensive-form compiler feasibility test; require independent legal-policy enumeration and real spread-valued terminal scoring.
+
+## 2026-11-13 - M556 sequence-form compiler decision
+
+Keep the extensive-form solver as a high-upside research candidate. M556 verifies only physical chance and information-set grouping on a legal Scrabble prefix. Before sequence-form implementation, measure exact terminal-spread oracle cost on the actual rack branches and prove leaf utilities independently. Do not reuse the published win/tie payoff matrix as if it were Mitsake spread utility; do not run a strength panel until legal-policy oracle parity passes.
+
+## 2026-11-13 - M557/M558 continuation decision
+
+Do not run a higher-budget repetition of the same 12-tile exact search. M557 found no completed exact tails at the approved 6-second exploration cap. M558 extracted exact score-spread values for immediate terminal plays in 24/96 states; leave 72 nonterminal values explicitly unknown. Next test payoff-interval sensitivity for the type-conditioned signaling policy. No equilibrium or promotion claim until missing values are bounded or independently evaluated.
+
+## 2026-11-13 - M559 partial payoff disposition
+
+M559 passed matrix feasibility but did not support the preregistered >=0.05 cross-completion policy-separation signal. Every rack's equilibrium H11 interval remained [0,1]; the partial game therefore leaves policy unidentified. The rule-derived envelope was intentionally loose (unknown spreads -130,593 to +130,290), and common completion does not certify arbitrary branchwise uncertainty. Close the constructed signaling fixture; do not spend more exact-search budget on the same 12-tile tail after M557's 0/8 at 6s. Next: audit the currently authoritative frozen Macondo baseline, actual production configuration, and recent evidence to locate a broad, measurable strength gap. No defaults/champion/EX-182 changes.
+
+
+## 2026-11-13 - M561 reply proxy disposition
+The max-score immediate-reply proxy is materially misaligned with Macondo SIMMING_BOT's actual score choices on this fresh cohort. Registered alternative passed: median regret 9 and lower game-cluster 95% bound for >=15-point regret 26.7%. Actual actions rank highly under static equity in secondary analysis, which motivates M562 but does not prove the equity proxy is strategically better. Keep the current max_score court, champion/defaults, and promotion gate unchanged until independent calibration and strength tests.
+
+
+## 2026-11-13 - M563 rank result and M564 model selection
+M563's fresh 12-second cohort showed only a +4.63 percentile-point static-equity rank shift over score (95% cluster CI +3.21 to +6.20); the registered lower-bound >5-point gate did not pass. Do not conclude max-score is a good policy model. M564 grouped CV then found that a softmax of static equity predicted the 239 actions +0.490 nats/play better than score-only softmax (cluster CI +0.290 to +0.693). It is exploratory due family selection and overlapping CV training. Proceed only to fixed-parameter independent M565 on new seeds; no implementation/default/champion/promotion changes before confirmation.
+
+
+## 2026-11-13 - M565 fixed action model confirmation
+The fixed static-equity softmax (temperature 4) outperformed score-only softmax (temperature 8) by +0.483 nats/play on 237 actual Macondo plays from 20 independent fresh games; game-cluster 95% CI [+0.301,+0.655], positive on 17/20 clusters. The test confirms policy-action likelihood for one pinned Macondo build at 12s, not hidden-rack quality or game strength. Next M566 tests direct rack-composition Brier against current temperature 3 and uniform. No production/default/champion/promotion change.
+
+## 2026-11-13 - M567 disposition
+The half-uniform shrinkage treatment had favorable mean Brier but its game-cluster 95% interval crossed zero on 20 fresh states. Keep it unconfirmed. M568 will use a fixed 40-game fresh cohort, same state selector, compute, treatment, and threshold; report only the independent primary result. Do not pool or tune on M567 outcomes. No production/default/champion/promotion change.
+
+## 2026-11-13 - M568 posterior shrinkage confirmation
+Independent 40-game confirmation passed: fixed half T4/half uniform improved Brier over raw T4 by 0.00025412, game-cluster 95% CI for raw delta [-0.00033817,-0.00017342]. Uniform remained better than blend by 0.00011476. Keep production posterior settings and champion unchanged. Next M569 compares this fixed blend directly with uniform on fresh data to test whether rack history adds value over the prior.
+
+## 2026-11-13 - M569 blend versus uniform
+The direct 40-game blend-vs-uniform comparison was inconclusive: mean delta -0.00005800, game-cluster 95% CI [-0.00019670,+0.00005468]. Keep the default posterior unchanged. Since M566-M569 show cohort-dependent Brier relationships, do not fit another global temperature or mixture. Next inspect preregisterable state-information descriptors and test one heterogeneity mechanism on fresh seeds; no strength inference.
+
+## 2026-11-13 - M570 reply support
+M570 found that small top-K equity reply sets omit most observed Macondo actions: K4 coverage 44.9%, K32 77.1% on M569 development traces. This is an exploratory support diagnostic, not a strength result. Do not retune EX-215 constants unchanged; pursue a tail-preserving response representation and fresh validation before equal-compute strength testing.
+
+## 2026-11-13 - M571 collection disposition
+Retire the complete M571 seed block after Macondo panicked at the late-endgame transition following six complete games. The cohort is below both minima; no metrics and no replacements. Before any new Macondo-SIMMING_BOT panel, audit the v0.13.9 endgame path and helper behavior. Preserve opponent identity and policy; do not silently substitute another bot or resume the old cohort.
+
+
+## 2026-11-13 - M576-M579 deadline mechanism disposition
+M576 found heterogeneous capped-search costs: response generation was >=60% of trial time in 4/8 selected states, while opponent reply generation also consumed 44-55% in the other four. M577 falsified cooperative movegen as a work-throughput improvement at 1200ms: it interrupted in all 8 states, reduced completed trials by >10% in 7/8, and improved none. Keep the feature opt-in; do not enable it as a general throughput fix. M578's first fixture failed because available plays tied. M579 then demonstrated a legal partial reply score of 6 against exhaustive max 20. Do not interpret an interrupted best-reply result as exhaustive. Next investigate propagating incomplete status and discarding incomplete reply trials or explicitly estimating them; retain EX-182 and promotion gates unchanged.
+
+
+## 2026-11-13 - M579 source-audit correction and M580-M582 fallback decision
+The M579 partial-reply fixture is not evidence that depth-2 search scores an incomplete best reply as complete: its caller checks the same cap, marks the trial incomplete, and substitutes the depth-1 fallback. M580's root-count proxy was invalid. M581 independently demonstrated the empty-root exchange fallback under a 1ms stress cap in 3/8 held-out states. Keep the M582 recovery opt-in: it regenerates the full legal Python root list only when cooperative interruption coincides with native returning None. Its two actual trigger cases selected exact static top; no strength evidence. The recovery does not catch partial-but-nonempty root lists. Next M583 add root-stage-specific interruption telemetry and safe complete-list fallback, then test at stress and live diagnostic budgets. Champion/default/EX-182 remain unchanged.
+
+
+## 2026-11-13 - M583 root interruption control
+Root-stage interruption is now distinguished from aggregate reply/response interruptions. M583 passed the paired functional screen at 1ms and 1200ms/300ms: all interrupted stress roots recovered to the exact full-list static top; reply-only live interruptions did not trigger root fallback; no overruns. Keep the cooperative feature disabled by default. Since M575 support analysis is still sealed by two timing failures, test a 400ms reserve on a fresh ten-game feasibility block before registering another 40-game support cohort.
+
+## 2026-11-13 - M584 reserve feasibility and M585 route
+A fresh ten-game cohort at a 400ms Mitsake reserve passed the strict 1200ms timing gate (122 decisions, max 959.686ms; 10/10 terminal games; 35/35 hashes; 488.38s). This is a feasibility signal only and does not isolate the cause of M575 overruns. Keep reserve settings experimental. M575 action-support hypothesis is still untested; M585 should repeat its frozen action-support estimand on fresh seeds 20270048-20270087 at 400ms, with the unchanged 24s Macondo cap and all integrity/replay gates. No outcome or strength inference.
+
+## 2026-11-13 - M585 timing-gate failure and M586 test
+The fresh 40-game 400ms-reserve cohort had one 1200ms overrun (seed 20270062; 1251.756ms maximum). Timing attributes it to a 1223.587ms native search call, with only 1.268ms root generation; the inner stage is not instrumented precisely. Do not run or interpret M585 support analysis. This falsifies zero-overrun feasibility for 400ms reserve alone on this cohort, not the support hypothesis or an overrun-rate claim. M586 tests cooperative movegen plus the already-safe complete-root fallback as a single opt-in timing mechanism on ten fresh games. Preserve M577's completed-work loss as a known tradeoff.
+
+## 2026-11-13 - M586 cooperative deadline feasibility
+With cooperative movegen enabled and the 400ms reserve, a fresh ten-game cohort had 88 movegen interruptions and zero >1200ms decisions (126 decisions, maximum 832.532ms); all 41 hashes and game-integrity gates passed in 504.07s. This supports live-clock feasibility of the opt-in path, not strength or full-cohort rare-event reliability. Keep the feature off by default; preserve M577's completed-trial cost. Proceed to M587 fresh action-support diagnostic using this exact configuration and unchanged M585 estimand; require full timing/replay integrity before analysis.
+
+## 2026-11-13 - M587 support result and M588 breadth question
+On a fresh 40-game cohort under the M586 opt-in clock configuration, E4+S4 covered +4.98 percentage points more Macondo actions than E4 alone; game-cluster CI [+2.90,+7.28]pp. This interval supports a positive difference, but the registered material criterion (lower CI >+5pp) was not met. No strength claim or promotion. The near-threshold mean motivates an independent test of whether widening score support to eight moves buys additional coverage within the 12-candidate ceiling.
+
+## 2026-11-13 - M588 score-support breadth result
+On 467 exact-replayed Macondo plays across 40 fresh games, widening score support from S4 to S8 with E4 retained increased game-equal action coverage by +4.05pp (cluster CI +2.62 to +5.48pp), passing the preregistered +2pp gate. The wider deduplicated set averaged 9.29 roots and maxed at 12; its conditional expected equity/score were lower than E4+S4. Treat this as candidate-support evidence only. Next add an opt-in E4+S8 candidate-pool mechanism, then compare it under identical wall-clock decision limits with the current E12+S12 union on a small exploratory panel before any confirmation.
+
+## 2026-11-13 - M589 implementation and M590 screen
+The new opt-in `equity4_score8` candidate pool passed focused exact-set/order/legality tests; native and Python search saw the same root IDs, panel/replay CLIs accept it, and the release build succeeds. This implements a support set with demonstrated opponent-action coverage, not a proven strategic improvement. M590 compares it with current E12+S12 on five paired fresh seeds under identical 1200ms per-decision caps and cooperative 400ms reserve. It is exploratory only; no promotion from this sample.
+
+## 2026-11-13 - M590 invalidates first M589 gate; correction verified
+M590 is invalid because treatment failed at startup with native `ValueError: equity4_score8`. The control arm was not analyzed. Retire seeds 20270178?20270182. Audit found M589 test inherited Python-mode fixture despite a Rust environment claim. Implemented Rust candidate ranking and added explicit native-path regression/parity checks; release extension rebuilt and two focused tests passed. Amend M589 correctness status; do not treat M590 as a comparison. Next fresh paired screen may use 20270183?20270187 after new preregistration/freeze. No defaults/champion/promotion change.
+
+## 2026-11-13 - M591 exploratory result and follow-up
+M591?s fresh 5-pair equal-clock screen passed integrity. Mean paired spread delta was +38.4; 3/5 pairs favored E4+S8, while both policies had identical 4?0?1 and 0.80 score rate. Treatment had fewer completed full depth-2 trials (3809 vs 5058). This is inconclusive descriptive evidence only; no default/champion change. Authorize a new independent 20-pair EX-182-court confirmation with the canonical strength metric/threshold preregistered before collection.
+
+## 2026-11-13 - M592 paired confirmation did not confirm E4+S8
+The 20-pair integrity gate passed. Primary paired delta +20.15 had game-pair bootstrap 95% CI [-25.4,+63.0], so the registered lower-bound test failed. Both arms were 11-9. Treatment completed 15,403 vs 20,418 full depth-2 trials and used less search time per decision. Do not promote or change defaults; preserve E4+S8 opt-in. Next run a bounded fixed-state instrumentation diagnostic to test root-count/compute-utilization explanations; do not repeat M592 unchanged.
+
+## 2026-11-13 - M593 validated candidate-aware E4+S8 allocation
+The opt-in `equity4_score8_budget96` mode preserved E4+S8 root ranking and increased completed full depth-2 trials by 21.16% over fixed-8 in a 5-game-per-arm screen, passing the preregistered mechanism gate at equal max clock. No strength inference from the screen. Proceed to independent 20-pair exploration confirmation; keep feature and defaults unchanged pending results and the separate official court.
+
+## 2026-11-14 - M594 paired gates inconclusive; run exact-court follow-up
+M594 passed integrity but neither paired comparison cleared zero: adaptive-control +16.45 [?17.75,+49.50]; adaptive-fixed +29.80 [?45.35,+91.25]. Adaptive absolute spread was +50.90 [4.29,97.51] on the exploration timing setup, which is not an official EX-182 result. This promising but nonconfirmatory absolute signal warrants a new fresh-seed exact-court test. No rung/default/champion change yet.
+
+## 2026-11-14 - M595 official rung gate passed; champion retained
+M595 passed integrity on 20 fresh paired EX-182 seeds. Adaptive E4+S8 scored +58.4 (95% CI [+11.33,+105.47], W?L 12?8), meeting the registered absolute significant-win criterion; record rung 13 CLEARED for this tested package. The current union control also passed (+85.25 [24.36,146.14], 13?7). Paired mean treatment-control was -26.85, but that contrast was descriptive and had no preregistered comparative CI/adoption bar. Preserve current champion/defaults; next run a fresh, preregistered paired superiority test before any adoption review. Full interpretation: M595 results and amendment.
+
+## 2026-11-14 - M596 relative comparison disposition
+M596 integrity passed, but adaptive E4+S8 did not meet the preregistered comparative superiority rule: paired delta -40.30, t95 df=19 [-92.39,+11.79]. This interval is inconclusive, not evidence of statistically supported harm. No champion/default change; retain M595's rung clear for its tested package. Close unchanged E4+S8 adoption claim and next isolate root-shortlist displacement from compute allocation on fresh positions before any new panel.
+
+
+## M597 mechanism screen disposition (2026-11-14)
+M597 passed its registered work-use gates on fresh seeds 20270273-20270277: cap-fill vs fixed96 produced 308.22 vs 94.78 full trials/search decision (+225.2%), +53.7% mean search time, and median root visit range 1. Corrected integrity passed after a documented analyzer predicate fix; frozen implementation and inputs were unchanged. Capfill-minus-union was +84.0 across five pairs, 5/5 positive, descriptive only. Each of 57 cap-hit records had one accounted in-flight fallback; actual native call timing and overruns are archived. Proceed to fresh M598 paired EX-182 relative confirmation; no strength claim or default change from M597.
+
+
+## M598 cap-fill relative confirmation (2026-11-14)
+Integrity passed on 20 fresh paired EX-182 seeds. Capfill minus union averaged +32.40 with paired t95 df=19 [-39.57,+104.37], 11 positive/8 negative/1 tie; relative gate inconclusive. Capfill passed its absolute rung criterion (+95.45, 95% CI [+38.84,+152.06], W/D/L 15/1/4); union also passed absolutely (+63.05 [+4.73,+121.37], 12/0/8). No comparative adoption evidence or default change. Capfill used 42.27s exact-endgame work vs 0.89s for control; one full decision reached 29.4s because the fixed endgame solver completed 30.7s across four solves. Timing/compute is archived, not filtered. Next run the preregistered five-pair cross-opponent screen vs `macondo-level5-prob`; no M598 pooling.
+
+
+## M600 union-root cap-fill mechanism and M601 confirmation (2026-11-14)
+M600 integrity passed on five fresh pairs. The treatment kept union root support/order and increased full trials per decision 3.445x and rollout time 24.6%; median root-visit range was 1. Paired spread delta -18.4 was descriptive only, and the five-pair harm stop did not trigger. Mechanism gates pass; no strength claim. M601 reserves fresh seeds 20270308-20270327 for independent 20-pair EX-182 paired t95 confirmation; require mean >=+8 and lower endpoint >0. Freeze verified; panel pending. No default/champion change.
+
+## M602 full-support softmax reply disposition (2026-11-14)
+M602 passed frozen integrity on five fresh EX-182 pairs. The preregistered harmfulness boundary triggered: all five treatment-control pair spreads were negative (-86,-14,-30,-58,-44), mean -46.4. Treat this as a descriptive stop for the exact `softmax(static_equity/4)` full-support policy, not general strength evidence. It also doubled rollout time (1822.6 vs 910.0ms/decision), completed fewer full trials (68.49 vs 113.89 per decision), and reached a 20.67s full decision. Retire this candidate unchanged; preserve implementation as opt-in research artifact. Do not change champion/default or repeat on fresh seeds. Next isolate response-model calibration from full-support compute cost on controlled reply sets before considering another panel.
+
+## M603 streaming softmax reply sampler (2026-11-14)
+The native online weighted reservoir passed legal-support, seeded repeatability, no-play, and 100,000-draw T4 probability checks (TV <=0.02). On 12 fixed board/rack fixtures (127?4,211 legal replies), all position medians improved and retained replies fell from N to one. However, the frozen harness's median of per-position ratios was 0.7765, missing the required <=0.75 runtime ratio. Pooled sample medians show 25.05% reduction but are secondary and do not replace the frozen rule. Keep the mode opt-in; no game panel or strength inference. Full Python suite had one task-key-format failure (`M603` vs `M-603`), corrected and rerun green; the initial full Rust run lacked `PYTHONHOME` and could not import `encodings`; rerunning with `PYTHONHOME` set to `sys.base_prefix` passed all 84 tests. Next evaluate hidden-rack-conditioned action prediction offline before another competitive experiment.
+
+## M604 hidden-rack predictive likelihood pilot (2026-11-14)
+M604 replayed 40 reused M569 games, froze 40 predictive states before target scoring, and scored 38 target plays. Posterior-mixture minus uniform-mixture log likelihood was -1.136 nats/play, game-cluster CI [-108.096,+90.517], inconclusive. Both 64-rack mixtures assigned nonzero probability to only 42.1% of target actions; posterior mean ESS 21.54 and mean inference time 345.8ms. The registered support criterion failed, so this does not reject or confirm history-conditioned inference. No strength panel/default change. Next diagnose particle support with controlled alternatives and fresh held-out data.

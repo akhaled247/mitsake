@@ -1,0 +1,148 @@
+{
+  "schema_version": 1,
+  "experiment_id": "M-381",
+  "status": "PREREGISTERED_IMPLEMENTATION_NOT_STARTED",
+  "question": "Does adding paired sequential candidate-world evaluations to compensate for its lower runtime improve fresh Macondo match spread at matched elapsed search compute?",
+  "hypothesis": "Under the same stable 12-root pool, paired sequential halving at 144 calls per eligible decision will approximately match uniform_fixed12 at 96 calls in elapsed search compute and improve fresh paired spread.",
+  "prior": {
+    "experiment": "M-380",
+    "screen_paired_mean_delta": -57.6,
+    "screen_continuation_gate": "> -40; failed",
+    "control_mean_search_ms_per_decision": 1037.834,
+    "treatment_mean_search_ms_per_decision": 673.850,
+    "control_mean_root_gen_ms_per_decision": 715.130,
+    "treatment_mean_root_gen_ms_per_decision": 628.273,
+    "runtime_comparison": "96 calls were not equal elapsed compute; paired treatment used less elapsed search time",
+    "projected_12_trial_treatment_control_time_ratio": 0.935,
+    "M380_outcome_cohort_used_for_move_tuning": false
+  },
+  "hypothesis_pool": [
+    {
+      "id": "M-381A",
+      "mechanism": "Spend paired-world runtime savings on 50% more candidate evaluations",
+      "status": "selected for fresh screen"
+    },
+    {
+      "id": "M-382B",
+      "mechanism": "Allocate paired evaluations from online paired-difference uncertainty and score gaps",
+      "status": "archived future candidate; not combined"
+    },
+    {
+      "id": "M-383C",
+      "mechanism": "Protect a preregistered strong incumbent from early elimination",
+      "status": "archived future candidate; not combined"
+    }
+  ],
+  "sources": [
+    {
+      "citation": "Liu and Bubeck, COLT 2014, Most Correlated Arms Identification",
+      "version": "2014-04-23 paper",
+      "url": "https://www.microsoft.com/en-us/research/wp-content/uploads/2017/01/LB14.pdf",
+      "mechanism": "Adaptive subset sampling and difference-based correlation estimation",
+      "assumptions": "iid Gaussian vectors, unit marginal variance, nonnegative arm correlations",
+      "transfer_limit": "Scrabble returns are bounded/discrete and position-dependent; no theorem transfers"
+    },
+    {
+      "citation": "Cao et al., A Budget-Adaptive Allocation Rule for OCBA",
+      "version": "arXiv:2304.02377v4, revised 2025-04-11; EJOR 2025",
+      "url": "https://arxiv.org/html/2304.02377v4",
+      "mechanism": "Finite total budget size changes optimal simulation allocation ratios",
+      "assumptions": "Independent design observations and normal sampling in the analysis",
+      "transfer_limit": "Use only the finite-budget insight; do not copy independent-arm formula into common-world sampling"
+    },
+    {
+      "citation": "Yang, Tan, and Jin, Best Arm Identification with Minimal Regret",
+      "version": "JMLR 27(86), 2026",
+      "url": "https://www.jmlr.org/beta/papers/v27/24-1612.html",
+      "mechanism": "Formalizes tension between best-arm identification and cumulative regret; Double KL-UCB uses two bounds",
+      "assumptions": "Single-parameter exponential families",
+      "transfer_limit": "Conceptual source for future incumbent protection; not part of M-381"
+    }
+  ],
+  "common_settings": {
+    "lexicon": "NWL23",
+    "opponent": "M-357 macondo-simming",
+    "candidate_pool": "equity_score_union; stable top 12 roots per state",
+    "rollout_depth": 2,
+    "rollout_depth_ms_cap": 6000,
+    "transition": "legacy",
+    "utility": "legacy",
+    "rack_sampling": "uniform",
+    "opponent_rack_model": "uniform",
+    "reply_eval": "max_score",
+    "objective": "spread",
+    "exact_endgame_tile_threshold": 6,
+    "parallel_rollouts": false
+  },
+  "control": {
+    "allocator": "uniform_fixed12",
+    "trials": 8,
+    "eligible_roots": 12,
+    "calls_per_eligible_decision": 96,
+    "visits": [8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8]
+  },
+  "treatment": {
+    "allocator": "paired_sequential_halving",
+    "trials": 12,
+    "eligible_roots": 12,
+    "calls_per_eligible_decision": 144,
+    "active_roots_by_stage": [12, 6, 3, 2],
+    "additional_shared_world_rounds": [3, 6, 12, 18],
+    "cumulative_visit_multiset": [3, 3, 3, 3, 3, 3, 9, 9, 9, 21, 39, 39]
+  },
+  "screen": {
+    "seed_range": [20266794, 20266798],
+    "pairs": 5,
+    "order": "control then treatment",
+    "total_wall_cap_seconds": 7200,
+    "continue_if": "both M310 pass; panels complete; eligible root/call/visit/fallback/cap gates pass; combined mean search plus root-generation time ratio treatment/control in [0.90,1.10]; cap-hit fraction gap <=0.05; paired mean spread delta > -40",
+    "elapsed_compute_metric": "search_diagnostics.mean_search_ms_per_decision + search_diagnostics.mean_root_gen_ms_per_decision"
+  },
+  "conditional_confirm": {
+    "seed_range": [20266799, 20266818],
+    "pairs": 20,
+    "order": "treatment then control",
+    "wall_cap_seconds": 14400,
+    "metric": "paired final-spread delta treatment minus control",
+    "bootstrap_resamples": 10000,
+    "bootstrap_seed": 3810001,
+    "signal": "mean >= +8 and lower 95% endpoint > 0, with M310, exact budgets, elapsed-compute ratio, and cap gates",
+    "harm": "mean <= -8 or upper 95% endpoint < 0"
+  },
+  "seed_provenance": {
+    "M380_screen_consumed": [20266769, 20266773],
+    "M380_conditional_confirm_retired_unused": [20266774, 20266793],
+    "M381_screen_reserved": [20266794, 20266798],
+    "M381_conditional_confirm_reserved": [20266799, 20266818],
+    "next_unreserved_seed": 20266819
+  },
+  "implementation_scope": [
+    "permit paired_sequential_halving at 12 trials while preserving its 8-trial M380 behavior",
+    "add M381 analyzer for 96-call control, 144-call treatment, and elapsed-compute parity",
+    "add native same-state roots/schedule test and synthetic merged-panel analyzer tests",
+    "no production default or M380 source changes"
+  ],
+  "precollection_gates": [
+    "Rust schedule test confirms 144 calls and cumulative visit multiset [3x6,9x3,21,39x2]",
+    "M380 8-trial control and 96-call schedule remain unchanged",
+    "same-state root identity parity passes",
+    "synthetic M381 screen and confirm analyzer tests pass, including elapsed-time rejection and bootstrap",
+    "release build, Rust tests, cargo fmt, focused Python, and full quality floor pass",
+    "seed manifest and paths validated; M381 implementation/opponent/native hashes frozen"
+  ],
+  "promotion": "exploration only; no champion/default/EX-182 change",
+  "registered_utc": "2026-11-09T06:50:15Z",
+  "implementation_freeze_utc": "2026-11-09T07:07:24Z",
+  "precollection_validation": {
+    "release_build": "passed; CPython 3.13 Windows wheel",
+    "rust_library_tests": "75 passed",
+    "cargo_fmt_check": "passed",
+    "focused_m381_m378_m379_tests": "13 passed",
+    "full_python_suite": "completed at 100%; no failures observed; one skip shown",
+    "same_state_root_identity": "passed",
+    "native_12_trial_calls_and_schedule": "passed; 144 completed evaluations; [3x6,9x3,21,39x2] visits",
+    "synthetic_analyzer": "passed; exact call schedules, low-root records, cap/fallback rejection, compute parity/rejection, deterministic confirm bootstrap, and exact seed cohorts",
+    "production_defaults_changed": false
+  },
+  "implementation_freeze_manifest": "M-381_implementation_freeze.json"
+}

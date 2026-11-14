@@ -1,0 +1,566 @@
+{
+  "experiment_id": "M-453",
+  "status": "COMPLETE",
+  "split": "fresh-training-development",
+  "rows": 16,
+  "game_groups": 7,
+  "correctness_pass": true,
+  "elapsed_seconds": 110.98,
+  "modes": {
+    "baseline": 0,
+    "history_then_actor_score": 1,
+    "actor_score_then_history": 2,
+    "history_then_actor_score_inverted": 3
+  },
+  "freeze_sha256": "9cdf8f202e0fe3c3f25df5c7e8755e8a1fb8484ac0bb4f80739a635a4ec03fd7",
+  "input_sha256": {
+    "ai-vault-scrabble/AI_Vault/experiments/M-453_internal_move_ordering_preregistration.md": "6fee43dbde6a584e98b9c1c201ac4830c8f82960682f378830743fdc19eb15b2",
+    "docs/plan/benchmark-seeds.md": "f8bc2f25a08ec37767d6a07b41a6d6f06d1b98c806292dad08d4dfee5b4a522d",
+    "mitsake/scripts/m453_mobility_public_cohort.py": "ee6bcc81bb2978ae31c0a06c147b3045637d6a41ded181ddd1e2b1a469109926",
+    "mitsake/scripts/m453_public_audit.py": "80d451b2951e22cd57cef15962dd03df8e9c9f7cd7e1fe9c3f54d21ef19042b9",
+    "mitsake/scripts/m453_generator_supervisor.py": "0722ef0a950946c76ad363395350553fac64ded0c617edcc7d9cd2df999d6f27",
+    "mitsake/scripts/m453_internal_order_analysis.py": "ed8fd253346b8c2724c28c4754a3a7c7ddf9957b104c48f1a50b978aaf7ab6c1",
+    "mitsake/scrabble_engine/agents.py": "87f5004037de016609cd09ea36c0b14cef488eedd600f5ee57137a20181dda28",
+    "mitsake/scrabble_engine/board.py": "418dbf7b346bc37321d3b7d883c233fb1f8f5961874b16e3bc5844b625630d5b",
+    "mitsake/scrabble_engine/endgame.py": "efd8db65ff944e588b03dacb43190fade7ab548c85029d80213b5b1d3d9a4795",
+    "mitsake/scrabble_engine/evaluate.py": "aaa145b5650485ad823ea919c128fece1544033eb1c53b6dd27b9b5bc10f58c2",
+    "mitsake/scrabble_engine/game.py": "67c2c7c0abf4aaf7b029b617668a827097591eb0b5c823d78710f23a8367b96c",
+    "mitsake/scrabble_engine/lexicon.py": "2c7366125387af1aee779e4f392153e4126d158a0a2b90a1cbce62020082d0e0",
+    "mitsake/scrabble_engine/moves.py": "8306a58d39e1cc090d46ddec0078e81c67e4e233ec37ac188a3574d8579f5a22",
+    "mitsake/scrabble_engine/native_bridge.py": "2770ecd219cc75311df97c81f862a2739f3daefaec64fb6ca2aed5b9d91e0a12",
+    "mitsake/scrabble_engine/rules.py": "d4284c0ae98ebebbe6a230c1cc7c10be33f346cd12859af99a052e146b336f68",
+    "mitsake/scrabble_engine/tiles.py": "84e67115f418dc058b718207ab5c11ba550745a053bf5b90450b6c75e0166c36",
+    "mitsake/scrabble_native/src/endgame.rs": "65753456648eb443948f3de5a8f2c7c6af6cd5f1a80733c58039d5ddf0d875ad",
+    "mitsake/scrabble_native/src/lib.rs": "c10fa4142a06b36c96316b967f199f6d2a753a87f7c5b5f5f01a66d9da7c4b7d",
+    "mitsake/scrabble_native/src/movegen.rs": "4dace0c3416bd1641ed7f302adc0e1d4a1701ee2c19afbc0540444e05c9ddb87",
+    "mitsake/.venv/Scripts/python.exe": "b70275ad94210fce7548761143be5e177769721045e287bb6c80aac3f928c65b",
+    "mitsake/.venv/Lib/site-packages/scrabble_native/scrabble_native.cp313-win_amd64.pyd": "fe1880473c6a54d43e6f48c5f12e5cb94899d5746d3f88b5e6f92a92edf892e5",
+    "mitsake/lexicons/nwl23.txt": "fe303b9bee29cfe56415913e8c16bdc7c457631297bb1b74d242b16461dd540b"
+  },
+  "summary": {
+    "history_then_actor_score": {
+      "median_node_ratio": 2.287410267623812,
+      "geometric_mean_node_ratio": 2.6405475679091146,
+      "improving_groups": 0,
+      "group_log_node_ratios": {
+        "20267600": 1.6812070286001344,
+        "20267602": 1.1875129287077295,
+        "20267604": 1.5084053004036975,
+        "20267605": 0.1411829059818797,
+        "20267606": 0.008485707977478607,
+        "20267607": 0.4697811845779291,
+        "20267608": 0.7312425049908968
+      }
+    },
+    "actor_score_then_history": {
+      "median_node_ratio": 16.758167912875596,
+      "geometric_mean_node_ratio": 30.482602211440224,
+      "improving_groups": 0,
+      "group_log_node_ratios": {
+        "20267600": 2.6354756835022632,
+        "20267602": 3.168248020560476,
+        "20267604": 3.7349374208696027,
+        "20267605": 4.185777709874447,
+        "20267606": 2.6267946381480174,
+        "20267607": 6.727099238360385,
+        "20267608": 3.402866026605243
+      }
+    },
+    "history_then_actor_score_inverted": {
+      "median_node_ratio": 0.9987999063341528,
+      "geometric_mean_node_ratio": 0.754467421223042,
+      "improving_groups": 6,
+      "group_log_node_ratios": {
+        "20267600": -0.1905870620954675,
+        "20267602": -0.27062725725130243,
+        "20267604": -0.4370846953329762,
+        "20267605": -0.06505212134554915,
+        "20267606": -0.9538353734879363,
+        "20267607": 0.04522509800493581,
+        "20267608": -0.033470796768135545
+      }
+    }
+  },
+  "measurements": [
+    {
+      "seed": 20267600,
+      "turn_index": 50,
+      "arms": {
+        "baseline": {
+          "utility": -88,
+          "nodes": 1170,
+          "elapsed_ms": 1554.698,
+          "legal": true
+        },
+        "history_then_actor_score": {
+          "utility": -88,
+          "nodes": 25849,
+          "elapsed_ms": 1380.625,
+          "legal": true
+        },
+        "actor_score_then_history": {
+          "utility": -88,
+          "nodes": 32136,
+          "elapsed_ms": 3342.546,
+          "legal": true
+        },
+        "history_then_actor_score_inverted": {
+          "utility": -88,
+          "nodes": 6244,
+          "elapsed_ms": 566.742,
+          "legal": true
+        }
+      }
+    },
+    {
+      "seed": 20267600,
+      "turn_index": 51,
+      "arms": {
+        "baseline": {
+          "utility": 124,
+          "nodes": 10100,
+          "elapsed_ms": 674.053,
+          "legal": true
+        },
+        "history_then_actor_score": {
+          "utility": 124,
+          "nodes": 30696,
+          "elapsed_ms": 1666.908,
+          "legal": true
+        },
+        "actor_score_then_history": {
+          "utility": 124,
+          "nodes": 51562,
+          "elapsed_ms": 2963.129,
+          "legal": true
+        },
+        "history_then_actor_score_inverted": {
+          "utility": 124,
+          "nodes": 883,
+          "elapsed_ms": 138.537,
+          "legal": true
+        }
+      }
+    },
+    {
+      "seed": 20267600,
+      "turn_index": 52,
+      "arms": {
+        "baseline": {
+          "utility": -88,
+          "nodes": 46,
+          "elapsed_ms": 32.278,
+          "legal": true
+        },
+        "history_then_actor_score": {
+          "utility": -88,
+          "nodes": 234,
+          "elapsed_ms": 57.034,
+          "legal": true
+        },
+        "actor_score_then_history": {
+          "utility": -88,
+          "nodes": 719,
+          "elapsed_ms": 107.198,
+          "legal": true
+        },
+        "history_then_actor_score_inverted": {
+          "utility": -88,
+          "nodes": 46,
+          "elapsed_ms": 40.603,
+          "legal": true
+        }
+      }
+    },
+    {
+      "seed": 20267600,
+      "turn_index": 53,
+      "arms": {
+        "baseline": {
+          "utility": 120,
+          "nodes": 413,
+          "elapsed_ms": 29.161,
+          "legal": true
+        },
+        "history_then_actor_score": {
+          "utility": 120,
+          "nodes": 1007,
+          "elapsed_ms": 45.649,
+          "legal": true
+        },
+        "actor_score_then_history": {
+          "utility": 120,
+          "nodes": 7136,
+          "elapsed_ms": 146.143,
+          "legal": true
+        },
+        "history_then_actor_score_inverted": {
+          "utility": 120,
+          "nodes": 413,
+          "elapsed_ms": 35.06,
+          "legal": true
+        }
+      }
+    },
+    {
+      "seed": 20267602,
+      "turn_index": 49,
+      "arms": {
+        "baseline": {
+          "utility": -35,
+          "nodes": 20783,
+          "elapsed_ms": 1211.209,
+          "legal": true
+        },
+        "history_then_actor_score": {
+          "utility": -35,
+          "nodes": 21689,
+          "elapsed_ms": 948.949,
+          "legal": true
+        },
+        "actor_score_then_history": {
+          "utility": -35,
+          "nodes": 119190,
+          "elapsed_ms": 5059.163,
+          "legal": true
+        },
+        "history_then_actor_score_inverted": {
+          "utility": -35,
+          "nodes": 6593,
+          "elapsed_ms": 465.067,
+          "legal": true
+        }
+      }
+    },
+    {
+      "seed": 20267602,
+      "turn_index": 50,
+      "arms": {
+        "baseline": {
+          "utility": 53,
+          "nodes": 85,
+          "elapsed_ms": 59.266,
+          "legal": true
+        },
+        "history_then_actor_score": {
+          "utility": 53,
+          "nodes": 563,
+          "elapsed_ms": 111.927,
+          "legal": true
+        },
+        "actor_score_then_history": {
+          "utility": 53,
+          "nodes": 12519,
+          "elapsed_ms": 1219.588,
+          "legal": true
+        },
+        "history_then_actor_score_inverted": {
+          "utility": 53,
+          "nodes": 142,
+          "elapsed_ms": 73.174,
+          "legal": true
+        }
+      }
+    },
+    {
+      "seed": 20267602,
+      "turn_index": 51,
+      "arms": {
+        "baseline": {
+          "utility": -31,
+          "nodes": 370,
+          "elapsed_ms": 34.971,
+          "legal": true
+        },
+        "history_then_actor_score": {
+          "utility": -31,
+          "nodes": 1887,
+          "elapsed_ms": 63.765,
+          "legal": true
+        },
+        "actor_score_then_history": {
+          "utility": -31,
+          "nodes": 5880,
+          "elapsed_ms": 188.685,
+          "legal": true
+        },
+        "history_then_actor_score_inverted": {
+          "utility": -31,
+          "nodes": 310,
+          "elapsed_ms": 31.932,
+          "legal": true
+        }
+      }
+    },
+    {
+      "seed": 20267604,
+      "turn_index": 40,
+      "arms": {
+        "baseline": {
+          "utility": -63,
+          "nodes": 2615,
+          "elapsed_ms": 174.185,
+          "legal": true
+        },
+        "history_then_actor_score": {
+          "utility": -63,
+          "nodes": 25000,
+          "elapsed_ms": 1052.313,
+          "legal": true
+        },
+        "actor_score_then_history": {
+          "utility": -63,
+          "nodes": 282532,
+          "elapsed_ms": 7777.111,
+          "legal": true
+        },
+        "history_then_actor_score_inverted": {
+          "utility": -63,
+          "nodes": 1091,
+          "elapsed_ms": 153.312,
+          "legal": true
+        }
+      }
+    },
+    {
+      "seed": 20267604,
+      "turn_index": 42,
+      "arms": {
+        "baseline": {
+          "utility": -75,
+          "nodes": 454,
+          "elapsed_ms": 29.561,
+          "legal": true
+        },
+        "history_then_actor_score": {
+          "utility": -75,
+          "nodes": 970,
+          "elapsed_ms": 43.808,
+          "legal": true
+        },
+        "actor_score_then_history": {
+          "utility": -75,
+          "nodes": 7372,
+          "elapsed_ms": 136.669,
+          "legal": true
+        },
+        "history_then_actor_score_inverted": {
+          "utility": -75,
+          "nodes": 454,
+          "elapsed_ms": 30.102,
+          "legal": true
+        }
+      }
+    },
+    {
+      "seed": 20267605,
+      "turn_index": 48,
+      "arms": {
+        "baseline": {
+          "utility": -6,
+          "nodes": 3001,
+          "elapsed_ms": 228.554,
+          "legal": true
+        },
+        "history_then_actor_score": {
+          "utility": -6,
+          "nodes": 2506,
+          "elapsed_ms": 194.946,
+          "legal": true
+        },
+        "actor_score_then_history": {
+          "utility": -6,
+          "nodes": 262438,
+          "elapsed_ms": 12506.412,
+          "legal": true
+        },
+        "history_then_actor_score_inverted": {
+          "utility": -6,
+          "nodes": 2405,
+          "elapsed_ms": 133.719,
+          "legal": true
+        }
+      }
+    },
+    {
+      "seed": 20267605,
+      "turn_index": 50,
+      "arms": {
+        "baseline": {
+          "utility": 3,
+          "nodes": 136,
+          "elapsed_ms": 22.393,
+          "legal": true
+        },
+        "history_then_actor_score": {
+          "utility": 3,
+          "nodes": 216,
+          "elapsed_ms": 24.503,
+          "legal": true
+        },
+        "actor_score_then_history": {
+          "utility": 3,
+          "nodes": 6722,
+          "elapsed_ms": 241.691,
+          "legal": true
+        },
+        "history_then_actor_score_inverted": {
+          "utility": 3,
+          "nodes": 149,
+          "elapsed_ms": 23.636,
+          "legal": true
+        }
+      }
+    },
+    {
+      "seed": 20267606,
+      "turn_index": 50,
+      "arms": {
+        "baseline": {
+          "utility": -123,
+          "nodes": 4229,
+          "elapsed_ms": 263.52,
+          "legal": true
+        },
+        "history_then_actor_score": {
+          "utility": -123,
+          "nodes": 1460,
+          "elapsed_ms": 107.981,
+          "legal": true
+        },
+        "actor_score_then_history": {
+          "utility": -123,
+          "nodes": 56257,
+          "elapsed_ms": 2617.027,
+          "legal": true
+        },
+        "history_then_actor_score_inverted": {
+          "utility": -123,
+          "nodes": 544,
+          "elapsed_ms": 52.573,
+          "legal": true
+        }
+      }
+    },
+    {
+      "seed": 20267606,
+      "turn_index": 52,
+      "arms": {
+        "baseline": {
+          "utility": -131,
+          "nodes": 130,
+          "elapsed_ms": 19.301,
+          "legal": true
+        },
+        "history_then_actor_score": {
+          "utility": -131,
+          "nodes": 383,
+          "elapsed_ms": 27.692,
+          "legal": true
+        },
+        "actor_score_then_history": {
+          "utility": -131,
+          "nodes": 1869,
+          "elapsed_ms": 122.082,
+          "legal": true
+        },
+        "history_then_actor_score_inverted": {
+          "utility": -131,
+          "nodes": 150,
+          "elapsed_ms": 32.152,
+          "legal": true
+        }
+      }
+    },
+    {
+      "seed": 20267607,
+      "turn_index": 43,
+      "arms": {
+        "baseline": {
+          "utility": 63,
+          "nodes": 562,
+          "elapsed_ms": 49.968,
+          "legal": true
+        },
+        "history_then_actor_score": {
+          "utility": 63,
+          "nodes": 899,
+          "elapsed_ms": 67.592,
+          "legal": true
+        },
+        "actor_score_then_history": {
+          "utility": 63,
+          "nodes": 469114,
+          "elapsed_ms": 11757.894,
+          "legal": true
+        },
+        "history_then_actor_score_inverted": {
+          "utility": 63,
+          "nodes": 588,
+          "elapsed_ms": 62.755,
+          "legal": true
+        }
+      }
+    },
+    {
+      "seed": 20267608,
+      "turn_index": 39,
+      "arms": {
+        "baseline": {
+          "utility": 63,
+          "nodes": 17082,
+          "elapsed_ms": 775.381,
+          "legal": true
+        },
+        "history_then_actor_score": {
+          "utility": 63,
+          "nodes": 35085,
+          "elapsed_ms": 1536.79,
+          "legal": true
+        },
+        "actor_score_then_history": {
+          "utility": 63,
+          "nodes": 24709,
+          "elapsed_ms": 1478.008,
+          "legal": true
+        },
+        "history_then_actor_score_inverted": {
+          "utility": 63,
+          "nodes": 17041,
+          "elapsed_ms": 987.979,
+          "legal": true
+        }
+      }
+    },
+    {
+      "seed": 20267608,
+      "turn_index": 40,
+      "arms": {
+        "baseline": {
+          "utility": -24,
+          "nodes": 1072,
+          "elapsed_ms": 143.678,
+          "legal": true
+        },
+        "history_then_actor_score": {
+          "utility": -24,
+          "nodes": 2253,
+          "elapsed_ms": 302.296,
+          "legal": true
+        },
+        "actor_score_then_history": {
+          "utility": -24,
+          "nodes": 669222,
+          "elapsed_ms": 42598.996,
+          "legal": true
+        },
+        "history_then_actor_score_inverted": {
+          "utility": -24,
+          "nodes": 1005,
+          "elapsed_ms": 194.577,
+          "legal": true
+        }
+      }
+    }
+  ]
+}

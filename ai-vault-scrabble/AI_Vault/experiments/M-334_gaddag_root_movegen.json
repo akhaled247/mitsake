@@ -1,0 +1,448 @@
+{
+  "schema_version": 1,
+  "experiment_id": "M-334",
+  "purpose": "wide-GADDAG root movegen exact parity/latency diagnostic; no strength claim",
+  "trace_path": "ai-vault-scrabble\\AI_Vault\\experiments\\traces\\M-334_local_softmax_states_333020.jsonl",
+  "selected_positions": 20,
+  "completed_positions": 20,
+  "errors": [],
+  "trie_build_seconds": 1.9500297999475151,
+  "gaddag_build_seconds": 2.922904600156471,
+  "process_memory_after_index_build": {
+    "working_set_bytes": 470237184,
+    "peak_working_set_bytes": 683298816,
+    "private_bytes": 454602752,
+    "peak_private_bytes": 765661184
+  },
+  "trie_p50_ms": 20.83805005531758,
+  "trie_p90_ms": 71.04220008477569,
+  "trie_max_ms": 100.67429998889565,
+  "gaddag_p50_ms": 19.27130005788058,
+  "gaddag_p90_ms": 44.62990001775324,
+  "gaddag_max_ms": 107.88839985616505,
+  "paired_median_speedup_fraction": 0.048810421206839774,
+  "exact_action_parity_all_20": true,
+  "screen_passed": false,
+  "states": [
+    {
+      "key": "333020:0:9",
+      "seed": 333020,
+      "game_index": 0,
+      "reply_turn_index": 9,
+      "action_count": 466,
+      "exact_action_parity": true,
+      "trie_times_ms": [
+        20.479799946770072,
+        19.816499901935458,
+        18.226300133392215
+      ],
+      "gaddag_times_ms": [
+        19.2370000295341,
+        16.843399964272976,
+        20.442599896341562
+      ],
+      "trie_median_ms": 19.816499901935458,
+      "gaddag_median_ms": 19.2370000295341,
+      "paired_speedup_fraction": 0.029243301050593577
+    },
+    {
+      "key": "333021:1:9",
+      "seed": 333021,
+      "game_index": 1,
+      "reply_turn_index": 9,
+      "action_count": 2490,
+      "exact_action_parity": true,
+      "trie_times_ms": [
+        60.80640014261007,
+        71.04220008477569,
+        80.13110002502799
+      ],
+      "gaddag_times_ms": [
+        43.1808999273926,
+        42.14580007828772,
+        41.82369983755052
+      ],
+      "trie_median_ms": 71.04220008477569,
+      "gaddag_median_ms": 42.14580007828772,
+      "paired_speedup_fraction": 0.4067497905752563
+    },
+    {
+      "key": "333022:2:9",
+      "seed": 333022,
+      "game_index": 2,
+      "reply_turn_index": 9,
+      "action_count": 325,
+      "exact_action_parity": true,
+      "trie_times_ms": [
+        21.817800123244524,
+        15.147199854254723,
+        17.339600017294288
+      ],
+      "gaddag_times_ms": [
+        16.537000192329288,
+        14.89490014500916,
+        14.487500069662929
+      ],
+      "trie_median_ms": 17.339600017294288,
+      "gaddag_median_ms": 14.89490014500916,
+      "paired_speedup_fraction": 0.14098940401432652
+    },
+    {
+      "key": "333023:3:9",
+      "seed": 333023,
+      "game_index": 3,
+      "reply_turn_index": 9,
+      "action_count": 525,
+      "exact_action_parity": true,
+      "trie_times_ms": [
+        21.634400123730302,
+        20.795700140297413,
+        17.448200145736337
+      ],
+      "gaddag_times_ms": [
+        19.646999891847372,
+        21.079899976029992,
+        20.183600019663572
+      ],
+      "trie_median_ms": 20.795700140297413,
+      "gaddag_median_ms": 20.183600019663572,
+      "paired_speedup_fraction": 0.02943397512487341
+    },
+    {
+      "key": "333024:4:9",
+      "seed": 333024,
+      "game_index": 4,
+      "reply_turn_index": 9,
+      "action_count": 493,
+      "exact_action_parity": true,
+      "trie_times_ms": [
+        24.309299886226654,
+        21.587600000202656,
+        18.98990012705326
+      ],
+      "gaddag_times_ms": [
+        25.134900119155645,
+        21.126499865204096,
+        20.199300022795796
+      ],
+      "trie_median_ms": 21.587600000202656,
+      "gaddag_median_ms": 21.126499865204096,
+      "paired_speedup_fraction": 0.021359490401630165
+    },
+    {
+      "key": "333025:5:9",
+      "seed": 333025,
+      "game_index": 5,
+      "reply_turn_index": 9,
+      "action_count": 385,
+      "exact_action_parity": true,
+      "trie_times_ms": [
+        17.919600009918213,
+        19.431499997153878,
+        16.336600063368678
+      ],
+      "gaddag_times_ms": [
+        20.125900162383914,
+        18.2948000729084,
+        17.917099874466658
+      ],
+      "trie_median_ms": 17.919600009918213,
+      "gaddag_median_ms": 18.2948000729084,
+      "paired_speedup_fraction": -0.020937970868910097
+    },
+    {
+      "key": "333026:6:9",
+      "seed": 333026,
+      "game_index": 6,
+      "reply_turn_index": 9,
+      "action_count": 316,
+      "exact_action_parity": true,
+      "trie_times_ms": [
+        15.286100097000599,
+        16.33940008468926,
+        16.201499849557877
+      ],
+      "gaddag_times_ms": [
+        16.454400029033422,
+        16.562699805945158,
+        15.554000157862902
+      ],
+      "trie_median_ms": 16.201499849557877,
+      "gaddag_median_ms": 16.454400029033422,
+      "paired_speedup_fraction": -0.015609676994346131
+    },
+    {
+      "key": "333027:7:9",
+      "seed": 333027,
+      "game_index": 7,
+      "reply_turn_index": 9,
+      "action_count": 471,
+      "exact_action_parity": true,
+      "trie_times_ms": [
+        16.878800000995398,
+        20.88039997033775,
+        23.953899974003434
+      ],
+      "gaddag_times_ms": [
+        15.672400128096342,
+        17.96399988234043,
+        20.128200063481927
+      ],
+      "trie_median_ms": 20.88039997033775,
+      "gaddag_median_ms": 17.96399988234043,
+      "paired_speedup_fraction": 0.13967165821250038
+    },
+    {
+      "key": "333028:8:9",
+      "seed": 333028,
+      "game_index": 8,
+      "reply_turn_index": 9,
+      "action_count": 6359,
+      "exact_action_parity": true,
+      "trie_times_ms": [
+        100.67429998889565,
+        96.82660014368594,
+        104.45020021870732
+      ],
+      "gaddag_times_ms": [
+        107.88839985616505,
+        622.8807000443339,
+        102.19380003400147
+      ],
+      "trie_median_ms": 100.67429998889565,
+      "gaddag_median_ms": 107.88839985616505,
+      "paired_speedup_fraction": -0.07165781006736685
+    },
+    {
+      "key": "333029:9:9",
+      "seed": 333029,
+      "game_index": 9,
+      "reply_turn_index": 9,
+      "action_count": 631,
+      "exact_action_parity": true,
+      "trie_times_ms": [
+        24.265200132504106,
+        21.85830008238554,
+        22.499899845570326
+      ],
+      "gaddag_times_ms": [
+        25.468099862337112,
+        21.32329996675253,
+        20.59699990786612
+      ],
+      "trie_median_ms": 22.499899845570326,
+      "gaddag_median_ms": 21.32329996675253,
+      "paired_speedup_fraction": 0.052293560722202065
+    },
+    {
+      "key": "333030:10:9",
+      "seed": 333030,
+      "game_index": 10,
+      "reply_turn_index": 9,
+      "action_count": 261,
+      "exact_action_parity": true,
+      "trie_times_ms": [
+        17.318000085651875,
+        15.78520005568862,
+        13.933000154793262
+      ],
+      "gaddag_times_ms": [
+        14.88699996843934,
+        16.095199855044484,
+        15.069699846208096
+      ],
+      "trie_median_ms": 15.78520005568862,
+      "gaddag_median_ms": 15.069699846208096,
+      "paired_speedup_fraction": 0.045327281691477476
+    },
+    {
+      "key": "333031:11:9",
+      "seed": 333031,
+      "game_index": 11,
+      "reply_turn_index": 9,
+      "action_count": 376,
+      "exact_action_parity": true,
+      "trie_times_ms": [
+        19.48309992440045,
+        14.696799917146564,
+        23.728600004687905
+      ],
+      "gaddag_times_ms": [
+        14.457999961450696,
+        16.37020008638501,
+        18.605399876832962
+      ],
+      "trie_median_ms": 19.48309992440045,
+      "gaddag_median_ms": 16.37020008638501,
+      "paired_speedup_fraction": 0.15977436086117236
+    },
+    {
+      "key": "333032:12:9",
+      "seed": 333032,
+      "game_index": 12,
+      "reply_turn_index": 9,
+      "action_count": 226,
+      "exact_action_parity": true,
+      "trie_times_ms": [
+        16.278200084343553,
+        15.70939994417131,
+        14.758500037714839
+      ],
+      "gaddag_times_ms": [
+        14.05150000937283,
+        15.017000027000904,
+        17.451399937272072
+      ],
+      "trie_median_ms": 15.70939994417131,
+      "gaddag_median_ms": 15.017000027000904,
+      "paired_speedup_fraction": 0.044075516546213334
+    },
+    {
+      "key": "333033:13:9",
+      "seed": 333033,
+      "game_index": 13,
+      "reply_turn_index": 9,
+      "action_count": 241,
+      "exact_action_parity": true,
+      "trie_times_ms": [
+        17.359500052407384,
+        15.896399971097708,
+        15.231699915602803
+      ],
+      "gaddag_times_ms": [
+        14.11089999601245,
+        15.489900019019842,
+        12.734699994325638
+      ],
+      "trie_median_ms": 15.896399971097708,
+      "gaddag_median_ms": 14.11089999601245,
+      "paired_speedup_fraction": 0.11232102729747576
+    },
+    {
+      "key": "333034:14:9",
+      "seed": 333034,
+      "game_index": 14,
+      "reply_turn_index": 9,
+      "action_count": 468,
+      "exact_action_parity": true,
+      "trie_times_ms": [
+        20.35859995521605,
+        22.116299951449037,
+        18.58870009891689
+      ],
+      "gaddag_times_ms": [
+        20.821799989789724,
+        17.88490009494126,
+        17.98669993877411
+      ],
+      "trie_median_ms": 20.35859995521605,
+      "gaddag_median_ms": 17.98669993877411,
+      "paired_speedup_fraction": 0.11650604764863705
+    },
+    {
+      "key": "333035:15:9",
+      "seed": 333035,
+      "game_index": 15,
+      "reply_turn_index": 9,
+      "action_count": 881,
+      "exact_action_parity": true,
+      "trie_times_ms": [
+        30.40069993585348,
+        25.39879991672933,
+        27.645499911159277
+      ],
+      "gaddag_times_ms": [
+        25.737099815160036,
+        24.632300017401576,
+        27.235399931669235
+      ],
+      "trie_median_ms": 27.645499911159277,
+      "gaddag_median_ms": 25.737099815160036,
+      "paired_speedup_fraction": 0.06903112991741935
+    },
+    {
+      "key": "333036:16:9",
+      "seed": 333036,
+      "game_index": 16,
+      "reply_turn_index": 9,
+      "action_count": 665,
+      "exact_action_parity": true,
+      "trie_times_ms": [
+        23.34730001166463,
+        24.148999946191907,
+        20.735400030389428
+      ],
+      "gaddag_times_ms": [
+        23.3472001273185,
+        19.2370000295341,
+        19.30560008622706
+      ],
+      "trie_median_ms": 23.34730001166463,
+      "gaddag_median_ms": 19.30560008622706,
+      "paired_speedup_fraction": 0.17311209105199665
+    },
+    {
+      "key": "333037:17:9",
+      "seed": 333037,
+      "game_index": 17,
+      "reply_turn_index": 9,
+      "action_count": 1010,
+      "exact_action_parity": true,
+      "trie_times_ms": [
+        29.437500052154064,
+        29.404500033706427,
+        28.360800119116902
+      ],
+      "gaddag_times_ms": [
+        23.144799983128905,
+        29.887299984693527,
+        34.718899987638
+      ],
+      "trie_median_ms": 29.404500033706427,
+      "gaddag_median_ms": 29.887299984693527,
+      "paired_speedup_fraction": -0.016419253870450654
+    },
+    {
+      "key": "333038:18:9",
+      "seed": 333038,
+      "game_index": 18,
+      "reply_turn_index": 9,
+      "action_count": 2256,
+      "exact_action_parity": true,
+      "trie_times_ms": [
+        39.05609995126724,
+        39.56790012307465,
+        39.813000010326505
+      ],
+      "gaddag_times_ms": [
+        40.893400087952614,
+        47.555399825796485,
+        44.62990001775324
+      ],
+      "trie_median_ms": 39.56790012307465,
+      "gaddag_median_ms": 44.62990001775324,
+      "paired_speedup_fraction": -0.12793198221117139
+    },
+    {
+      "key": "333039:19:9",
+      "seed": 333039,
+      "game_index": 19,
+      "reply_turn_index": 9,
+      "action_count": 579,
+      "exact_action_parity": true,
+      "trie_times_ms": [
+        19.264600006863475,
+        24.804700165987015,
+        26.668000034987926
+      ],
+      "gaddag_times_ms": [
+        22.080000024288893,
+        18.827399937435985,
+        19.519099965691566
+      ],
+      "trie_median_ms": 24.804700165987015,
+      "gaddag_median_ms": 19.519099965691566,
+      "paired_speedup_fraction": 0.2130886551712175
+    }
+  ]
+}

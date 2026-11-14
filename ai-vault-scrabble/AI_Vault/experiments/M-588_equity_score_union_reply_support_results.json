@@ -1,0 +1,44 @@
+{
+  "experiment_id": "M-588",
+  "status": "PASS_FULL_COHORT",
+  "interpretation": "fresh support-breadth diagnostic only; no strength claim",
+  "dataset": "M588 fresh cohort; Macondo v0.13.9 SIMMING_BOT 24s cap; Mitsake 400ms reserve and cooperative movegen deadline",
+  "turn_stream_sha256": "7f8045820dbae637f27d6d23de5e6e102342245f3181fa04acfe82da0e113b52",
+  "plays": 467,
+  "exchanges_excluded": 32,
+  "terminal_playout_settlements_separated": 31,
+  "games": 40,
+  "primary": {
+    "mean_game_coverage_E4S8_minus_E4S4": 0.040519619269619264,
+    "game_cluster_bootstrap_ci95": [
+      0.02617715617715618,
+      0.05484083624708624
+    ],
+    "support_lower_ci_gt_0_02": true,
+    "falsification_upper_ci_le_0": false
+  },
+  "descriptives": {
+    "E4S4_action_coverage": 0.5931477516059958,
+    "E4S8_action_coverage": 0.6338329764453962,
+    "mean_E4S4_softmax_mass": 0.640327403610368,
+    "mean_E4S8_softmax_mass": 0.6773311252643998,
+    "mean_softmax_mass_gain": 0.03658554242554449,
+    "mean_full_expected_equity": 39.72574259672629,
+    "mean_E4S4_expected_equity": 43.645503493078074,
+    "mean_E4S8_expected_equity": 43.240413256015536,
+    "mean_E4S4_expected_score": 39.60229979526636,
+    "mean_E4S8_expected_score": 39.409534079398874,
+    "mean_wide_support_size": 9.289079229122056,
+    "max_wide_support_size": 12
+  },
+  "support": {
+    "equity_top4": 4,
+    "score_top4_base": 4,
+    "score_top8_wide": 8,
+    "wide_union_max": 12,
+    "deduplicated": true
+  },
+  "bootstrap_replicates": 20000,
+  "bootstrap_seed": 588,
+  "elapsed_seconds": 73.33476840006188
+}

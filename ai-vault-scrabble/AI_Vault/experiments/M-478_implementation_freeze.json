@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "experiment_id": "M-478",
+  "status": "FROZEN_BEFORE_MEASURED_REPETITIONS",
+  "files": {
+    "ai-vault-scrabble/AI_Vault/experiments/M-478_posterior_decision_value_diagnostic_preregistration.md": "cf163ba37502547489ce436573006aaaad684fb3d02a43e419bf52f609c8af95",
+    "mitsake/scripts/m478_posterior_decision_value_diagnostic.py": "76e17f2df004b67f388245ba4485f9c36e33df0b174255b6a8bcdd1d46217214",
+    "mitsake/scrabble_engine/agents.py": "3082bb89bb4bcec283cfa9cadda298692ddccb455e28abe6050a5dc677ddeb30",
+    "mitsake/scrabble_engine/native_bridge.py": "ff4159c1efa3d9ef6babd38d23597e53f084200df2fefade51af86c667e3b55f",
+    "mitsake/scrabble_engine/moves.py": "8306a58d39e1cc090d46ddec0078e81c67e4e233ec37ac188a3574d8579f5a22",
+    "mitsake/scripts/m312_posterior_phase_audit.py": "e12797b1845ed3c29bd8093e94c2c26fa8c5ad239e38e79c96139982653fd37d",
+    "mitsake/scripts/m310_candidate_audit.py": "bf6af16954ffb99bebd02ad61e1ded91dacc4fa785228ed4aeea69dd08163f7a",
+    "mitsake/scrabble_native/src/search.rs": "d8f0bb12b5d1d7d74942f423b00aab0be1e201f219b7a0fb511b60af5ef04332",
+    "mitsake/scrabble_native/src/lib.rs": "63c6121f007fba26e9ce3c9f5a979d52fa948dbea2224585d26f4319c9c89187",
+    "mitsake/.venv/Lib/site-packages/scrabble_native/scrabble_native.cp313-win_amd64.pyd": "961c64b6937f34353ca1a38c83cf45e69f21aab5ba22d9ac9197d35bb1ec6b83",
+    "ai-vault-scrabble/AI_Vault/experiments/M-476-panel/M-476_control.jsonl": "b2f47c3241653ba7e610fc792d489a0f86046091ea508e419b336880795f5fab",
+    "ai-vault-scrabble/AI_Vault/experiments/M-476_control_M310_audit.json": "96d64c49e1c7b22ddfaadca52fbcb27b44fc0c9b52c45c62b4c2eb51f493055f"
+  },
+  "protocol": {
+    "states": 5,
+    "measured_repetitions_per_state": 5,
+    "warmup_pairs_per_state": 1,
+    "candidate_pool": "equity_score_union",
+    "candidate_count_requested": 12,
+    "trials": 48,
+    "posterior_particles": 64,
+    "posterior_temperature": 3.0,
+    "posterior_native_budget_seconds": 0.5,
+    "decision_deadline_ms": 6000,
+    "deadline_reserve_ms": 250,
+    "evaluation_racks_per_distribution": 256,
+    "whole_run_cap_seconds": 900,
+    "evaluation": "one-reply max-score legacy utility; shared rack sets for both arms"
+  },
+  "arms": {
+    "control": "uniform",
+    "treatment": "observed_play_softmax_native_budgeted_posterior"
+  },
+  "seeds": "sha256-derived from M478, seed, game, turn, repetition and purpose"
+}

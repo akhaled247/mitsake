@@ -1,0 +1,66 @@
+{
+  "experiment_id": "M-599",
+  "integrity_passed": true,
+  "arm_summaries": {
+    "control": {
+      "wins": 4,
+      "draws": 0,
+      "losses": 1,
+      "mean_spread": 17.2,
+      "spread_ci95": [
+        -43.14254008574713,
+        77.54254008574713
+      ],
+      "search_decisions": 61,
+      "depth2_trials_full": 6858,
+      "full_trials_per_decision": 112.42622950819673,
+      "mean_rollout_ms_per_decision": 830.1762295081967,
+      "panel_wall_seconds": 54.89082590001635,
+      "per_seed_spread": {
+        "20270298": 59.0,
+        "20270299": 76.0,
+        "20270300": 33.0,
+        "20270301": -99.0,
+        "20270302": 17.0
+      }
+    },
+    "treatment": {
+      "wins": 2,
+      "draws": 0,
+      "losses": 3,
+      "mean_spread": 0.2,
+      "spread_ci95": [
+        -81.64590144900353,
+        82.04590144900354
+      ],
+      "search_decisions": 60,
+      "depth2_trials_full": 21915,
+      "full_trials_per_decision": 365.25,
+      "mean_rollout_ms_per_decision": 1210.9295333333332,
+      "panel_wall_seconds": 76.86213339981623,
+      "per_seed_spread": {
+        "20270298": 148.0,
+        "20270299": -77.0,
+        "20270300": 36.0,
+        "20270301": -61.0,
+        "20270302": -45.0
+      }
+    }
+  },
+  "paired_differences_treatment_minus_control": {
+    "20270298": 89.0,
+    "20270299": -153.0,
+    "20270300": 3.0,
+    "20270301": 38.0,
+    "20270302": -62.0
+  },
+  "paired_mean_descriptive": -17.0,
+  "paired_positive_negative_ties": [
+    3,
+    2,
+    0
+  ],
+  "obvious_harm_gate_triggered": false,
+  "strength_significance_claim": false,
+  "champion_change_authorized": false
+}

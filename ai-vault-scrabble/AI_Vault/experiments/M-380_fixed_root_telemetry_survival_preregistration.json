@@ -1,0 +1,229 @@
+{
+  "schema_version": 1,
+  "experiment_id": "M-380",
+  "status": "SCREEN_COMPLETE_NO_GO_SPREAD_THRESHOLD",
+  "question": "Does the panel merge preserve per-decision fixed-root budget telemetry end-to-end, enabling a valid fresh online paired-sequential comparison?",
+  "hypothesis": "The new _SEARCH_DIAG_KEYS entry and regression test will preserve each SearchAgent decision-budget record unchanged into games_detail; only after this gate passes will the M-379 fixed-root strength experiment run on fresh seeds.",
+  "prior_failure": {
+    "experiment": "M-379",
+    "screen_control_games": 5,
+    "seeds": [
+      20266744,
+      20266748
+    ],
+    "m310_unseen_checks": 54,
+    "privacy_violations": 0,
+    "mean_spread_descriptive_only": 34.4,
+    "budget_records_in_games_detail": 0,
+    "cause": "scripts/run_bench_external.py merge_external_scores copies only _SEARCH_DIAG_KEYS; depth2_decision_budget_records was omitted"
+  },
+  "treatment": {
+    "allocator": "paired_sequential_halving",
+    "root_count": 12,
+    "stages_active": [
+      12,
+      6,
+      3,
+      2
+    ],
+    "shared_world_rounds": [
+      2,
+      4,
+      8,
+      12
+    ],
+    "calls_per_eligible_decision": 96
+  },
+  "control": {
+    "allocator": "uniform_fixed12",
+    "root_count": 12,
+    "independent_worlds_per_root": 8,
+    "calls_per_eligible_decision": 96
+  },
+  "implementation_scope": [
+    "add depth2_decision_budget_records to _SEARCH_DIAG_KEYS",
+    "test merge_external_scores preserves the records in games_detail",
+    "add an M-380 analyzer preserving M-379 gates while using M-380 panel IDs and bootstrap seed 3800001",
+    "reuse already frozen M-379 allocators without changes"
+  ],
+  "precollection_gates": [
+    "merge-whitelist regression test passes",
+    "synthetic merged panel and M-380 analyzer screen/confirm smokes pass, including cap/fallback and low-root dispositions",
+    "release build and full repository quality floor pass",
+    "all implementation and toolchain artifact hashes are frozen and verified",
+    "M-310 path and panel output paths verified before collection"
+  ],
+  "common_settings": {
+    "lexicon": "NWL23",
+    "opponent": "macondo-simming",
+    "rollout_depth": 2,
+    "rollout_depth_ms_cap": 6000,
+    "candidates": 12,
+    "trials": 8,
+    "candidate_pool": "equity_score_union",
+    "transition": "legacy",
+    "rack_sampling": "uniform",
+    "opponent_rack_model": "uniform",
+    "reply_eval": "max_score",
+    "objective": "spread",
+    "exact_endgame_tile_threshold": 6,
+    "parallel_rollouts": false
+  },
+  "eligible_decision": "nonterminal depth-2 decision with at least 12 legal roots and recorded allocator telemetry",
+  "screen": {
+    "seed_range": [
+      20266769,
+      20266773
+    ],
+    "games_per_arm": 5,
+    "order": "control then treatment",
+    "wall_cap_seconds": 7200,
+    "continue_if": "M310 passes; panels complete; telemetry survives; all eligible decisions have 12 unique root IDs and 96 completed calls without fallback/cap; paired mean delta > -40; cap-gap <= 0.05"
+  },
+  "conditional_confirm": {
+    "seed_range": [
+      20266774,
+      20266793
+    ],
+    "games_per_arm": 20,
+    "order": "treatment then control",
+    "wall_cap_seconds": 14400,
+    "metric": "paired final-spread difference treatment minus control",
+    "bootstrap_resamples": 10000,
+    "bootstrap_seed": 3800001,
+    "signal": "mean >= +8 and lower 95% endpoint > 0 with all compute/root/cap gates",
+    "harm": "mean <= -8 or upper 95% endpoint < 0"
+  },
+  "caps": {
+    "screen_total_effort_seconds": 28800,
+    "per_decision_ms": 6000,
+    "retries_or_replacements": 0
+  },
+  "seed_provenance": {
+    "M379_control_seeds_retired": [
+      20266744,
+      20266748
+    ],
+    "M379_unmatched_control_seed_subset_retired": [
+      20266745,
+      20266748
+    ],
+    "M379_conditional_confirm_retired": [
+      20266749,
+      20266768
+    ],
+    "M380_next_unreserved": 20266794
+  },
+  "promotion": "exploration only; no champion/default/EX-182 change",
+  "registered_utc": "2026-11-09T04:56:14Z",
+  "implementation_freeze_utc": "2026-11-09T05:30:08Z",
+  "source_freeze": {
+    "mitsake/scrabble_native/src/search.rs": "3DF6017C3F81504A11653A030D0DAB1F734CD16ECD3364116C7E27A7BF441FBC",
+    "mitsake/scrabble_native/src/lib.rs": "F31839FE4E85F7065338570F0008F5FCCDF05D93B60B98AC54C1430048528CC2",
+    "mitsake/scrabble_engine/agents.py": "423F2D4918745FB7167ECD99F1475F749038AA15647C2DF5A7E4D60EBED3D11C",
+    "mitsake/scrabble_engine/search_stats.py": "9C7FFE6A237F282B9423390A9A6F4A47ACAADEDFCEC768CB06AF483422558C92",
+    "mitsake/scrabble_engine/native_bridge.py": "9C1297019D0B4B563FD77E1C182EDA91184A8D29C9ADC5CAC7881DCE43FB1303",
+    "mitsake/scrabble_engine/search_diagnostics.py": "EB562DA886B552EB5D20365931A2D373331214F4BE519D3FD39874A19C8438F1",
+    "mitsake/scrabble_engine/macondo_match.py": "C6A938E3D70A9E23D28672220345CD2A5BA3179DB2DE744F7FF618922A1C9656",
+    "mitsake/scripts/ex043_macondo_panel.py": "87CA68FC46079EDE4C3342A56F4A1548CF06F20205F67B7018F597F1A71FCFEF",
+    "mitsake/scripts/m379_fixed_root_pair_analysis.py": "6813F8C08F365890C4605BB7301ADBD6FCB2680C6C8C85ADA776D0B7535608B3",
+    "mitsake/tests/test_depth2_rollout.py": "79D26D05231A939A0185E81826228B2BF36BE9E4E47FD14F16F01A884BB1D6FE",
+    "mitsake/tests/test_m220_depth2_inner_equity.py": "BCB2727C0078FB151973BD8D2BF6FBF2E2AB55E29B7C7447B2802D3F99D0EBEF",
+    "scrabble_native.cp313-win_amd64.pyd": "CD482EF5F4D00FB8122A6FAB765D0CE07647479823DE9622E152D384D631AD44",
+    "macondo-cgp-bot.exe": "AC5ACED7A012E834BDC17396C8F4D0B2846DF1798D6605F2A7EAEC4883B91264",
+    "mitsake/scripts/run_bench_external.py": "0B8D142FC85203E266C24AEA7F4C4CC35B94012FB220B06D1026547589746129",
+    "mitsake/tests/test_bench_external.py": "812EA18FBEBF6A6AC8F49A157CF0DC5AF3BE7F8C894B444583C58903B61B75A4",
+    "mitsake/scripts/m380_fixed_root_pair_analysis.py": "7A303159A9EE8292CB6E7D589A96B9EC8B9832B6DAFCD999EB505CB83AD08DC9",
+    "mitsake/tests/test_m380_fixed_root_telemetry.py": "B6F9C58DA502075459A720A2A3C339397F3C22CED39AB905F0C0E633FF6182E2",
+    "mitsake/scrabble_native/Cargo.toml": "EC209177AC354406C2F55EE8A5B3BD5EC730772FBA66717BAF31099308BD099E",
+    "mitsake/scrabble_native/Cargo.lock": "56331B9F3330F53BB928DE99967B68C6B67CEEC335E90E8DA6ED4617B85F5C44",
+    "mitsake/scrabble_native/target/wheels/scrabble_engine-0.1.0-cp313-cp313-win_amd64.whl": "07B639EFAA9ED4B2D332C567E0880D586D019394DD170DF3FC8E6A1280DD4BEE",
+    ".tools/macondo-v0.13.8/macondo.exe": "19EBB9088898D76BB34FA419949620E3C6AE23C718FCA008905F46B8E3435330"
+  },
+  "quality_floor": {
+    "rust_library": "74 passed",
+    "cargo_fmt": "passed",
+    "focused_python": "20 passed (bench merge and M-380 telemetry/analyzer tests)",
+    "full_python": "571 passed, 1 skipped; 427.40s",
+    "release_build": "maturin build --release passed; wheel installed into isolated temp target for tests",
+    "m380_synthetic_panel_analyzer": "screen and confirm pass through actual merge_external_scores; 12-root/96-call and low-root records preserved; cap/fallback rejected; confirm bootstrap deterministic at 3800001",
+    "environment": "maturin develop unavailable because no virtualenv exists; global Python install left unchanged; cargo test required explicit PYTHONHOME and PYO3_PYTHON"
+  },
+  "screen_result": {
+    "control_panel": "bench-external/M-380_screen_control_20266769_5games.json",
+    "treatment_panel": "bench-external/M-380_screen_treatment_20266769_5games.json",
+    "analysis": "M-380_screen_pair_analysis.json",
+    "control_integrity": {
+      "passed": true,
+      "games": 5,
+      "unseen_checks": 64,
+      "privacy_violations": 0,
+      "exclusions": 0
+    },
+    "treatment_integrity": {
+      "passed": true,
+      "games": 5,
+      "unseen_checks": 58,
+      "privacy_violations": 0,
+      "exclusions": 0
+    },
+    "eligible_decisions": {
+      "control": 59,
+      "treatment": 57,
+      "all_exact_12_root_96_call": true,
+      "fallbacks": 0,
+      "cap_hits": 0
+    },
+    "paired_spread_deltas": [
+      -53,
+      -103,
+      -30,
+      -68,
+      -34
+    ],
+    "paired_mean_delta": -57.6,
+    "registered_continuation_gate": "> -40; failed",
+    "next_fresh_seed": 20266794,
+    "strength_inference": false,
+    "conditional_confirm_seed_range_retired_unused": [
+      20266774,
+      20266793
+    ],
+    "control_wall_seconds": 1271.7591059000697,
+    "treatment_wall_seconds": 2296.578018500004,
+    "control_mean_spread": 35.4,
+    "treatment_mean_spread": -22.2,
+    "control_wins_losses": [
+      3,
+      2
+    ],
+    "treatment_wins_losses": [
+      1,
+      4
+    ],
+    "analysis_hashes": {
+      "control_panel": "4e3f39f946b72edf96821148b6db95a73250121556e0ef0e33468eb78b4e313f",
+      "treatment_panel": "c86e412351dc59c43c590d9ecc4190c7e24a601f8b83424d3c29e126811b2b7f",
+      "control_integrity": "12d349c041c765b15b8827c152f03b2c0e9e2837990b40d0e04b856d998695e4",
+      "treatment_integrity": "e3fbde780108f84a3bedf10fdd7b578bf72be2d67665e6c7b1d01d5f6f28417a"
+    },
+    "result_record": "M-380_fixed_root_telemetry_survival_results.md",
+    "runtime_diagnostic_posthoc": {
+      "status": "descriptive only; not a preregistered gate or strength inference",
+      "mean_search_ms_per_decision": {
+        "control": 1037.834,
+        "treatment": 673.85,
+        "treatment_relative_change": -0.3507
+      },
+      "mean_root_gen_ms_per_decision": {
+        "control": 715.13,
+        "treatment": 628.273
+      },
+      "eligible_record_rollout_ms_mean": {
+        "control": 807.9010677966102,
+        "treatment": 685.4090701754386
+      },
+      "interpretation": "96 calls did not equal elapsed compute; paired treatment was faster. Matched elapsed compute remains untested."
+    }
+  }
+}

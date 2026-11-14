@@ -1,0 +1,31 @@
+{
+  "experiment_id": "M-507",
+  "stage": "ROOT_REFILL_CHRONOLOGY_CORRECTED_NATIVE_PARITY",
+  "status": "PASS",
+  "supersedes": "M-507_native_reply_parity_results.json",
+  "fixture": {
+    "board": "CAT at row 7, columns 7-9",
+    "simulated_opponent_rack": "CS",
+    "root_post_play_rack": "ART",
+    "residual_bag": ["A", "E", "I", "N", "O", "R", "S", "T", "L"],
+    "world_orders": [
+      ["A", "E", "I", "N", "O", "R", "S", "T", "L"],
+      ["L", "T", "S", "R", "O", "N", "I", "E", "A"],
+      ["N", "A", "S", "I", "L", "E", "T", "O", "R"]
+    ],
+    "root_refill": "First four tiles of each shared order, before evaluating any candidate opponent reply"
+  },
+  "candidate_count": 2,
+  "native_candidates": [
+    {"reply": "S at row 7, column 10", "reply_score": 6, "expected_counter_minus_reply": 2.0},
+    {"reply": "S at row 8, column 8", "reply_score": 3, "expected_counter_minus_reply": 8.666666666666666}
+  ],
+  "selected_candidate_index": 0,
+  "world_dependent_counter_scores_verified": true,
+  "independent_reference": "Python legal move generation; root refills first from each fixed order, then each candidate reply is evaluated on that same root rack realization.",
+  "native_python_value_tolerance": 1e-9,
+  "test": "tests/test_counter_search.py::test_native_expected_reply_values_match_fixed_world_exhaustive_reference",
+  "test_result": "All candidate values matched Python within 1e-9; at least one candidate's counter score varied across worlds; native and reference selected the same minimizing reply.",
+  "source_audit": "Passed: production chooses the expected-information response before drawing the actual root refill, then draws before applying the opponent move.",
+  "strength_inference": false
+}

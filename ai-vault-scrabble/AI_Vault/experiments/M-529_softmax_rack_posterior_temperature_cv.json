@@ -1,0 +1,6904 @@
+{
+  "experiment_id": "M-529",
+  "status": "DEVELOPMENT_SIGNAL",
+  "replay_verified_games": 20,
+  "eligible_states": 232,
+  "game_traces": 20,
+  "temperatures": [
+    1.0,
+    3.0,
+    6.0
+  ],
+  "uniform_heldout_brier": 0.0032907614630623095,
+  "fixed3_heldout_brier": 0.0035235958259217256,
+  "crossvalidated_selected_heldout_brier": 0.0033671889697253973,
+  "relative_reduction_vs_fixed3": 0.04438842135233098,
+  "folds_improved_vs_fixed3": 5,
+  "fold_count": 5,
+  "selected_temperature_counts": {
+    "6.0": 5
+  },
+  "folds": [
+    {
+      "fold": 0,
+      "training_seeds": [
+        20269669,
+        20269670,
+        20269671,
+        20269672,
+        20269674,
+        20269675,
+        20269676,
+        20269677
+      ],
+      "heldout_seeds": [
+        20269668,
+        20269673
+      ],
+      "selected_temperature": 6.0,
+      "training_mean_brier_by_temperature": {
+        "1.0": 0.003974341971360346,
+        "3.0": 0.0034456142935843106,
+        "6.0": 0.003289105875175773
+      },
+      "heldout_selected_brier": 0.0036795213479238935,
+      "heldout_fixed3_brier": 0.0038355219552713856
+    },
+    {
+      "fold": 1,
+      "training_seeds": [
+        20269668,
+        20269670,
+        20269671,
+        20269672,
+        20269673,
+        20269675,
+        20269676,
+        20269677
+      ],
+      "heldout_seeds": [
+        20269669,
+        20269674
+      ],
+      "selected_temperature": 6.0,
+      "training_mean_brier_by_temperature": {
+        "1.0": 0.004052022157524707,
+        "3.0": 0.003586911554197606,
+        "6.0": 0.003432687201046283
+      },
+      "heldout_selected_brier": 0.0031051960444418544,
+      "heldout_fixed3_brier": 0.0032703329128182038
+    },
+    {
+      "fold": 2,
+      "training_seeds": [
+        20269668,
+        20269669,
+        20269671,
+        20269672,
+        20269673,
+        20269674,
+        20269676,
+        20269677
+      ],
+      "heldout_seeds": [
+        20269670,
+        20269675
+      ],
+      "selected_temperature": 6.0,
+      "training_mean_brier_by_temperature": {
+        "1.0": 0.0038923482255591025,
+        "3.0": 0.003439142555728303,
+        "6.0": 0.003288217719430913
+      },
+      "heldout_selected_brier": 0.0036830739709033345,
+      "heldout_fixed3_brier": 0.0038614089066954173
+    },
+    {
+      "fold": 3,
+      "training_seeds": [
+        20269668,
+        20269669,
+        20269670,
+        20269672,
+        20269673,
+        20269674,
+        20269675,
+        20269677
+      ],
+      "heldout_seeds": [
+        20269671,
+        20269676
+      ],
+      "selected_temperature": 6.0,
+      "training_mean_brier_by_temperature": {
+        "1.0": 0.004059647706242981,
+        "3.0": 0.0035544399032399164,
+        "6.0": 0.0033976496015640035
+      },
+      "heldout_selected_brier": 0.003245346442370973,
+      "heldout_fixed3_brier": 0.0034002195166489627
+    },
+    {
+      "fold": 4,
+      "training_seeds": [
+        20269668,
+        20269669,
+        20269670,
+        20269671,
+        20269673,
+        20269674,
+        20269675,
+        20269676
+      ],
+      "heldout_seeds": [
+        20269672,
+        20269677
+      ],
+      "selected_temperature": 6.0,
+      "training_mean_brier_by_temperature": {
+        "1.0": 0.004090889037995769,
+        "3.0": 0.0035918708228584923,
+        "6.0": 0.0034282844514100137
+      },
+      "heldout_selected_brier": 0.003122807042986931,
+      "heldout_fixed3_brier": 0.003250495838174659
+    }
+  ],
+  "registered_signal_gate_pass": true,
+  "posterior_update_rate_by_temperature": {
+    "1.0": 0.8491379310344828,
+    "3.0": 0.8405172413793104,
+    "6.0": 0.8405172413793104
+  },
+  "posterior_fallback_counts_by_temperature": {
+    "1.0": {
+      "inference_budget_exhausted": 17,
+      "no_observed_opponent_play": 13,
+      "own_action_not_play": 5
+    },
+    "3.0": {
+      "inference_budget_exhausted": 19,
+      "no_observed_opponent_play": 13,
+      "own_action_not_play": 5
+    },
+    "6.0": {
+      "inference_budget_exhausted": 19,
+      "no_observed_opponent_play": 13,
+      "own_action_not_play": 5
+    }
+  },
+  "posterior_elapsed_ms_median": 146.8858999432996,
+  "posterior_elapsed_ms_p90": 417.1996000222862,
+  "elapsed_seconds": 134.18593739997596,
+  "rows": [
+    {
+      "arm": "control",
+      "seed": 20269668,
+      "game_index": 0,
+      "turn_index": 2,
+      "bag_count": 74,
+      "opponent_tiles_played": 6,
+      "posterior_updated": {
+        "1.0": false,
+        "3.0": false,
+        "6.0": false
+      },
+      "fallback_reason": {
+        "1.0": "inference_budget_exhausted",
+        "3.0": "inference_budget_exhausted",
+        "6.0": "inference_budget_exhausted"
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 1802.8829998802394,
+        "3.0": 571.326500037685,
+        "6.0": 518.0958001874387
+      },
+      "uniform_brier": 0.005730971959987571,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.005730971959987571,
+        "3.0": 0.005730971959987571,
+        "6.0": 0.005730971959987571
+      }
+    },
+    {
+      "arm": "control",
+      "seed": 20269668,
+      "game_index": 0,
+      "turn_index": 4,
+      "bag_count": 65,
+      "opponent_tiles_played": 5,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 99.81290018185973,
+        "3.0": 91.15429990924895,
+        "6.0": 90.31390002928674
+      },
+      "uniform_brier": 0.0049226995324878915,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.005635422690193365,
+        "3.0": 0.005584345108101935,
+        "6.0": 0.005520688575837985
+      }
+    },
+    {
+      "arm": "control",
+      "seed": 20269668,
+      "game_index": 0,
+      "turn_index": 6,
+      "bag_count": 57,
+      "opponent_tiles_played": 3,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 79.47240001522005,
+        "3.0": 78.61580001190305,
+        "6.0": 78.64179997704923
+      },
+      "uniform_brier": 0.004650666690287225,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.003985239502895705,
+        "3.0": 0.004189344699561497,
+        "6.0": 0.004265048728523489
+      }
+    },
+    {
+      "arm": "control",
+      "seed": 20269668,
+      "game_index": 0,
+      "turn_index": 8,
+      "bag_count": 50,
+      "opponent_tiles_played": 1,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 77.87870010361075,
+        "3.0": 74.04219987802207,
+        "6.0": 73.18249996751547
+      },
+      "uniform_brier": 0.00788660596073866,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.008461068206089616,
+        "3.0": 0.008523504659884721,
+        "6.0": 0.008577238837741948
+      }
+    },
+    {
+      "arm": "control",
+      "seed": 20269668,
+      "game_index": 0,
+      "turn_index": 10,
+      "bag_count": 49,
+      "opponent_tiles_played": 4,
+      "posterior_updated": {
+        "1.0": false,
+        "3.0": false,
+        "6.0": false
+      },
+      "fallback_reason": {
+        "1.0": "no_observed_opponent_play",
+        "3.0": "no_observed_opponent_play",
+        "6.0": "no_observed_opponent_play"
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 0.06370013579726219,
+        "3.0": 0.04770001396536827,
+        "6.0": 0.04309997893869877
+      },
+      "uniform_brier": 0.004794973544973545,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.004794973544973545,
+        "3.0": 0.004794973544973545,
+        "6.0": 0.004794973544973545
+      }
+    },
+    {
+      "arm": "control",
+      "seed": 20269668,
+      "game_index": 0,
+      "turn_index": 12,
+      "bag_count": 39,
+      "opponent_tiles_played": 3,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 60.625200159847736,
+        "3.0": 62.04289989545941,
+        "6.0": 59.56030008383095
+      },
+      "uniform_brier": 0.004570868465008351,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.0045395249702065285,
+        "3.0": 0.004503110736156908,
+        "6.0": 0.004457699846714983
+      }
+    },
+    {
+      "arm": "control",
+      "seed": 20269668,
+      "game_index": 0,
+      "turn_index": 14,
+      "bag_count": 33,
+      "opponent_tiles_played": 2,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 97.97749994322658,
+        "3.0": 99.27279991097748,
+        "6.0": 97.62379992753267
+      },
+      "uniform_brier": 0.003743386243386243,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.004123031277497784,
+        "3.0": 0.004146806421768175,
+        "6.0": 0.004117760192213078
+      }
+    },
+    {
+      "arm": "control",
+      "seed": 20269668,
+      "game_index": 0,
+      "turn_index": 16,
+      "bag_count": 27,
+      "opponent_tiles_played": 3,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 194.67859994620085,
+        "3.0": 169.06709992326796,
+        "6.0": 170.0379999820143
+      },
+      "uniform_brier": 0.003900906767935932,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.004726016954261328,
+        "3.0": 0.0047225036787742905,
+        "6.0": 0.004612482774287271
+      }
+    },
+    {
+      "arm": "control",
+      "seed": 20269668,
+      "game_index": 0,
+      "turn_index": 18,
+      "bag_count": 22,
+      "opponent_tiles_played": 2,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 151.966999983415,
+        "3.0": 147.68469985574484,
+        "6.0": 145.78999998047948
+      },
+      "uniform_brier": 0.004456056434993075,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.010033724816801391,
+        "3.0": 0.006093391164247797,
+        "6.0": 0.004648535869417149
+      }
+    },
+    {
+      "arm": "control",
+      "seed": 20269668,
+      "game_index": 0,
+      "turn_index": 20,
+      "bag_count": 17,
+      "opponent_tiles_played": 5,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 119.54290000721812,
+        "3.0": 118.62449999898672,
+        "6.0": 119.2151999566704
+      },
+      "uniform_brier": 0.004469534727471235,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.003964018743817248,
+        "3.0": 0.0038646137168907736,
+        "6.0": 0.00431204593710655
+      }
+    },
+    {
+      "arm": "control",
+      "seed": 20269668,
+      "game_index": 0,
+      "turn_index": 22,
+      "bag_count": 10,
+      "opponent_tiles_played": 4,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 124.34959993697703,
+        "3.0": 129.33250004425645,
+        "6.0": 124.73219982348382
+      },
+      "uniform_brier": 0.004304989969844146,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.004329857529076123,
+        "3.0": 0.004449030325995636,
+        "6.0": 0.004808298167131053
+      }
+    },
+    {
+      "arm": "control",
+      "seed": 20269668,
+      "game_index": 0,
+      "turn_index": 24,
+      "bag_count": 5,
+      "opponent_tiles_played": 3,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 102.61570010334253,
+        "3.0": 100.66930018365383,
+        "6.0": 116.39029998332262
+      },
+      "uniform_brier": 0.002467036197194927,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.0037672807243812195,
+        "3.0": 0.0024774872145166865,
+        "6.0": 0.0023057181249955534
+      }
+    },
+    {
+      "arm": "control",
+      "seed": 20269668,
+      "game_index": 0,
+      "turn_index": 26,
+      "bag_count": 1,
+      "opponent_tiles_played": 3,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 132.24049983546138,
+        "3.0": 131.99090003035963,
+        "6.0": 132.31169991195202
+      },
+      "uniform_brier": 0.0006613756613756613,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.00048769736270454315,
+        "3.0": 0.0005347843447501349,
+        "6.0": 0.0005512634913023933
+      }
+    },
+    {
+      "arm": "control",
+      "seed": 20269668,
+      "game_index": 0,
+      "turn_index": 28,
+      "bag_count": 0,
+      "opponent_tiles_played": 2,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 174.6076000854373,
+        "3.0": 169.9412998277694,
+        "6.0": 183.95949993282557
+      },
+      "uniform_brier": 0.0,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.0,
+        "3.0": 0.0,
+        "6.0": 0.0
+      }
+    },
+    {
+      "arm": "control",
+      "seed": 20269668,
+      "game_index": 0,
+      "turn_index": 30,
+      "bag_count": 0,
+      "opponent_tiles_played": 1,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 100.98699992522597,
+        "3.0": 93.6070999596268,
+        "6.0": 101.76949994638562
+      },
+      "uniform_brier": 0.0,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.0,
+        "3.0": 0.0,
+        "6.0": 0.0
+      }
+    },
+    {
+      "arm": "control",
+      "seed": 20269668,
+      "game_index": 0,
+      "turn_index": 32,
+      "bag_count": 0,
+      "opponent_tiles_played": 0,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 58.379200054332614,
+        "3.0": 55.971299996599555,
+        "6.0": 54.710499942302704
+      },
+      "uniform_brier": 0.0,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.0,
+        "3.0": 0.0,
+        "6.0": 0.0
+      }
+    },
+    {
+      "arm": "control",
+      "seed": 20269668,
+      "game_index": 0,
+      "turn_index": 34,
+      "bag_count": 0,
+      "opponent_tiles_played": 0,
+      "posterior_updated": {
+        "1.0": false,
+        "3.0": false,
+        "6.0": false
+      },
+      "fallback_reason": {
+        "1.0": "own_action_not_play",
+        "3.0": "own_action_not_play",
+        "6.0": "own_action_not_play"
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 0.031099887564778328,
+        "3.0": 0.018900027498602867,
+        "6.0": 0.1431000418961048
+      },
+      "uniform_brier": 0.0,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.0,
+        "3.0": 0.0,
+        "6.0": 0.0
+      }
+    },
+    {
+      "arm": "control",
+      "seed": 20269669,
+      "game_index": 1,
+      "turn_index": 3,
+      "bag_count": 76,
+      "opponent_tiles_played": 7,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 200.66650002263486,
+        "3.0": 195.03629999235272,
+        "6.0": 198.27109994366765
+      },
+      "uniform_brier": 0.0036576105257025144,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.0032092229931273784,
+        "3.0": 0.0032749565673357785,
+        "6.0": 0.0036298776036145647
+      }
+    },
+    {
+      "arm": "control",
+      "seed": 20269669,
+      "game_index": 1,
+      "turn_index": 5,
+      "bag_count": 62,
+      "opponent_tiles_played": 6,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 211.93010010756552,
+        "3.0": 205.36680007353425,
+        "6.0": 206.65029995143414
+      },
+      "uniform_brier": 0.004049975844616826,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.004396007534958428,
+        "3.0": 0.004396007534958428,
+        "6.0": 0.004396007534958428
+      }
+    },
+    {
+      "arm": "control",
+      "seed": 20269669,
+      "game_index": 1,
+      "turn_index": 7,
+      "bag_count": 52,
+      "opponent_tiles_played": 3,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 382.55400001071393,
+        "3.0": 375.55080000311136,
+        "6.0": 368.7875000759959
+      },
+      "uniform_brier": 0.0035688826266246543,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.004013166376407292,
+        "3.0": 0.0040305226095912194,
+        "6.0": 0.004168719854800008
+      }
+    },
+    {
+      "arm": "control",
+      "seed": 20269669,
+      "game_index": 1,
+      "turn_index": 9,
+      "bag_count": 44,
+      "opponent_tiles_played": 4,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 274.16899986565113,
+        "3.0": 1025.53669991903,
+        "6.0": 283.70120003819466
+      },
+      "uniform_brier": 0.003913838592808219,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.0065174967873301674,
+        "3.0": 0.0051162974515541505,
+        "6.0": 0.004285200654422608
+      }
+    },
+    {
+      "arm": "control",
+      "seed": 20269669,
+      "game_index": 1,
+      "turn_index": 11,
+      "bag_count": 38,
+      "opponent_tiles_played": 4,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 286.10610007308424,
+        "3.0": 276.13099990412593,
+        "6.0": 273.2529998756945
+      },
+      "uniform_brier": 0.0032712783330067275,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.006258800787726333,
+        "3.0": 0.003999422661379512,
+        "6.0": 0.0034760940243392918
+      }
+    },
+    {
+      "arm": "control",
+      "seed": 20269669,
+      "game_index": 1,
+      "turn_index": 13,
+      "bag_count": 30,
+      "opponent_tiles_played": 5,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 311.02630007080734,
+        "3.0": 304.77789998985827,
+        "6.0": 291.8898998759687
+      },
+      "uniform_brier": 0.003189068826134463,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.003833579812706876,
+        "3.0": 0.0037448387457537707,
+        "6.0": 0.0035853526002360488
+      }
+    },
+    {
+      "arm": "control",
+      "seed": 20269669,
+      "game_index": 1,
+      "turn_index": 15,
+      "bag_count": 18,
+      "opponent_tiles_played": 4,
+      "posterior_updated": {
+        "1.0": false,
+        "3.0": false,
+        "6.0": false
+      },
+      "fallback_reason": {
+        "1.0": "inference_budget_exhausted",
+        "3.0": "inference_budget_exhausted",
+        "6.0": "inference_budget_exhausted"
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 549.9795000068843,
+        "3.0": 550.3262002021074,
+        "6.0": 521.6041998937726
+      },
+      "uniform_brier": 0.0036571428571428566,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.0036571428571428566,
+        "3.0": 0.0036571428571428566,
+        "6.0": 0.0036571428571428566
+      }
+    },
+    {
+      "arm": "control",
+      "seed": 20269669,
+      "game_index": 1,
+      "turn_index": 17,
+      "bag_count": 10,
+      "opponent_tiles_played": 2,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": false,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": "inference_budget_exhausted",
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 485.4454000014812,
+        "3.0": 518.3968001510948,
+        "6.0": 497.81160010024905
+      },
+      "uniform_brier": 0.0017941817249775727,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.00226268689006565,
+        "3.0": 0.0017941817249775727,
+        "6.0": 0.001428675862225016
+      }
+    },
+    {
+      "arm": "control",
+      "seed": 20269669,
+      "game_index": 1,
+      "turn_index": 19,
+      "bag_count": 4,
+      "opponent_tiles_played": 3,
+      "posterior_updated": {
+        "1.0": false,
+        "3.0": false,
+        "6.0": false
+      },
+      "fallback_reason": {
+        "1.0": "inference_budget_exhausted",
+        "3.0": "inference_budget_exhausted",
+        "6.0": "inference_budget_exhausted"
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 524.9147000722587,
+        "3.0": 530.5263001937419,
+        "6.0": 513.4999000001699
+      },
+      "uniform_brier": 0.0023862621265218664,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.0023862621265218664,
+        "3.0": 0.0023862621265218664,
+        "6.0": 0.0023862621265218664
+      }
+    },
+    {
+      "arm": "control",
+      "seed": 20269669,
+      "game_index": 1,
+      "turn_index": 21,
+      "bag_count": 0,
+      "opponent_tiles_played": 2,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 105.66439991816878,
+        "3.0": 115.67239998839796,
+        "6.0": 104.7108001075685
+      },
+      "uniform_brier": 0.0,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.0,
+        "3.0": 0.0,
+        "6.0": 0.0
+      }
+    },
+    {
+      "arm": "control",
+      "seed": 20269670,
+      "game_index": 2,
+      "turn_index": 2,
+      "bag_count": 78,
+      "opponent_tiles_played": 5,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 148.72340019792318,
+        "3.0": 139.29530000314116,
+        "6.0": 151.66779980063438
+      },
+      "uniform_brier": 0.004345581369802822,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.007207151528937777,
+        "3.0": 0.004406150726238838,
+        "6.0": 0.004291847709683706
+      }
+    },
+    {
+      "arm": "control",
+      "seed": 20269670,
+      "game_index": 2,
+      "turn_index": 4,
+      "bag_count": 69,
+      "opponent_tiles_played": 4,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 171.67489998973906,
+        "3.0": 170.8939999807626,
+        "6.0": 173.55319997295737
+      },
+      "uniform_brier": 0.005049434362849479,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.007134356047286272,
+        "3.0": 0.005311544147169615,
+        "6.0": 0.005239297743365414
+      }
+    },
+    {
+      "arm": "control",
+      "seed": 20269670,
+      "game_index": 2,
+      "turn_index": 6,
+      "bag_count": 61,
+      "opponent_tiles_played": 5,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 168.0469000712037,
+        "3.0": 170.12510006316006,
+        "6.0": 171.20369989424944
+      },
+      "uniform_brier": 0.0034007066879039195,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.003238266705628155,
+        "3.0": 0.003113869097764318,
+        "6.0": 0.003173461808883749
+      }
+    },
+    {
+      "arm": "control",
+      "seed": 20269670,
+      "game_index": 2,
+      "turn_index": 8,
+      "bag_count": 52,
+      "opponent_tiles_played": 3,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 393.2799000758678,
+        "3.0": 437.77670012786984,
+        "6.0": 389.6803001407534
+      },
+      "uniform_brier": 0.01115568957322148,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.015989657660902844,
+        "3.0": 0.014085456018020873,
+        "6.0": 0.012978619002357793
+      }
+    },
+    {
+      "arm": "control",
+      "seed": 20269670,
+      "game_index": 2,
+      "turn_index": 10,
+      "bag_count": 49,
+      "opponent_tiles_played": 5,
+      "posterior_updated": {
+        "1.0": false,
+        "3.0": false,
+        "6.0": false
+      },
+      "fallback_reason": {
+        "1.0": "no_observed_opponent_play",
+        "3.0": "no_observed_opponent_play",
+        "6.0": "no_observed_opponent_play"
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 0.07730000652372837,
+        "3.0": 0.0567000824958086,
+        "6.0": 0.053900061175227165
+      },
+      "uniform_brier": 0.003094293272864701,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.003094293272864701,
+        "3.0": 0.003094293272864701,
+        "6.0": 0.003094293272864701
+      }
+    },
+    {
+      "arm": "control",
+      "seed": 20269670,
+      "game_index": 2,
+      "turn_index": 12,
+      "bag_count": 37,
+      "opponent_tiles_played": 4,
+      "posterior_updated": {
+        "1.0": false,
+        "3.0": false,
+        "6.0": false
+      },
+      "fallback_reason": {
+        "1.0": "inference_budget_exhausted",
+        "3.0": "inference_budget_exhausted",
+        "6.0": "inference_budget_exhausted"
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 516.9933999422938,
+        "3.0": 513.15200002864,
+        "6.0": 526.2572998180985
+      },
+      "uniform_brier": 0.0045070369745694415,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.0045070369745694415,
+        "3.0": 0.0045070369745694415,
+        "6.0": 0.0045070369745694415
+      }
+    },
+    {
+      "arm": "control",
+      "seed": 20269670,
+      "game_index": 2,
+      "turn_index": 14,
+      "bag_count": 31,
+      "opponent_tiles_played": 1,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 259.0073000174016,
+        "3.0": 256.8042001221329,
+        "6.0": 255.75600005686283
+      },
+      "uniform_brier": 0.0029752744434184877,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.005634108687685426,
+        "3.0": 0.004375535162684438,
+        "6.0": 0.0034059886659144425
+      }
+    },
+    {
+      "arm": "control",
+      "seed": 20269670,
+      "game_index": 2,
+      "turn_index": 16,
+      "bag_count": 29,
+      "opponent_tiles_played": 5,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 337.2462000697851,
+        "3.0": 340.9742000512779,
+        "6.0": 328.36789987049997
+      },
+      "uniform_brier": 0.004957401341881059,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.010354336794860228,
+        "3.0": 0.006652501702194108,
+        "6.0": 0.005400015224966638
+      }
+    },
+    {
+      "arm": "control",
+      "seed": 20269670,
+      "game_index": 2,
+      "turn_index": 18,
+      "bag_count": 17,
+      "opponent_tiles_played": 2,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 100.81010009162128,
+        "3.0": 101.01350001059473,
+        "6.0": 101.94820002652705
+      },
+      "uniform_brier": 0.004033866633072982,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.004322562358276644,
+        "3.0": 0.004322562358276644,
+        "6.0": 0.004322562358276644
+      }
+    },
+    {
+      "arm": "control",
+      "seed": 20269670,
+      "game_index": 2,
+      "turn_index": 20,
+      "bag_count": 12,
+      "opponent_tiles_played": 2,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 377.761899959296,
+        "3.0": 351.8043998628855,
+        "6.0": 361.96460016071796
+      },
+      "uniform_brier": 0.002403669993697694,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.0023133803521056475,
+        "3.0": 0.002254790558078826,
+        "6.0": 0.0022602819515857154
+      }
+    },
+    {
+      "arm": "control",
+      "seed": 20269670,
+      "game_index": 2,
+      "turn_index": 22,
+      "bag_count": 5,
+      "opponent_tiles_played": 3,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 419.53390021808445,
+        "3.0": 415.4976001009345,
+        "6.0": 415.26479995809495
+      },
+      "uniform_brier": 0.001984126984126984,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.002086033490423686,
+        "3.0": 0.002080647624385772,
+        "6.0": 0.0021124868109799306
+      }
+    },
+    {
+      "arm": "control",
+      "seed": 20269670,
+      "game_index": 2,
+      "turn_index": 24,
+      "bag_count": 1,
+      "opponent_tiles_played": 3,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 160.86389985866845,
+        "3.0": 164.29780004546046,
+        "6.0": 178.3645001705736
+      },
+      "uniform_brier": 0.0006613756613756613,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.0010766580619556829,
+        "3.0": 0.000544489152724594,
+        "6.0": 0.0005134691266768939
+      }
+    },
+    {
+      "arm": "control",
+      "seed": 20269670,
+      "game_index": 2,
+      "turn_index": 26,
+      "bag_count": 0,
+      "opponent_tiles_played": 2,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 108.86720009148121,
+        "3.0": 106.72459984198213,
+        "6.0": 106.99470015242696
+      },
+      "uniform_brier": 0.0,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.0,
+        "3.0": 0.0,
+        "6.0": 0.0
+      }
+    },
+    {
+      "arm": "control",
+      "seed": 20269671,
+      "game_index": 3,
+      "turn_index": 3,
+      "bag_count": 75,
+      "opponent_tiles_played": 4,
+      "posterior_updated": {
+        "1.0": false,
+        "3.0": false,
+        "6.0": false
+      },
+      "fallback_reason": {
+        "1.0": "no_observed_opponent_play",
+        "3.0": "no_observed_opponent_play",
+        "6.0": "no_observed_opponent_play"
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 0.056999968364834785,
+        "3.0": 0.08200015872716904,
+        "6.0": 0.07139984518289566
+      },
+      "uniform_brier": 0.0029917314271865132,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.0029917314271865132,
+        "3.0": 0.0029917314271865132,
+        "6.0": 0.0029917314271865132
+      }
+    },
+    {
+      "arm": "control",
+      "seed": 20269671,
+      "game_index": 3,
+      "turn_index": 5,
+      "bag_count": 68,
+      "opponent_tiles_played": 5,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 246.51580001227558,
+        "3.0": 238.21109998971224,
+        "6.0": 245.00560015439987
+      },
+      "uniform_brier": 0.003487024439405392,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.0035555014666665144,
+        "3.0": 0.0031768531886349626,
+        "6.0": 0.0027793736348951416
+      }
+    },
+    {
+      "arm": "control",
+      "seed": 20269671,
+      "game_index": 3,
+      "turn_index": 7,
+      "bag_count": 62,
+      "opponent_tiles_played": 4,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 356.6726997960359,
+        "3.0": 355.7515998836607,
+        "6.0": 351.7535000573844
+      },
+      "uniform_brier": 0.004009968243172552,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.005017700102805771,
+        "3.0": 0.004659251468819558,
+        "6.0": 0.004116635408026037
+      }
+    },
+    {
+      "arm": "control",
+      "seed": 20269671,
+      "game_index": 3,
+      "turn_index": 9,
+      "bag_count": 51,
+      "opponent_tiles_played": 3,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 254.33150003664196,
+        "3.0": 245.971699943766,
+        "6.0": 256.0111000202596
+      },
+      "uniform_brier": 0.00530898050857283,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.005439002858087677,
+        "3.0": 0.005439002858087677,
+        "6.0": 0.005439002858087677
+      }
+    },
+    {
+      "arm": "control",
+      "seed": 20269671,
+      "game_index": 3,
+      "turn_index": 11,
+      "bag_count": 48,
+      "opponent_tiles_played": 5,
+      "posterior_updated": {
+        "1.0": false,
+        "3.0": false,
+        "6.0": false
+      },
+      "fallback_reason": {
+        "1.0": "no_observed_opponent_play",
+        "3.0": "no_observed_opponent_play",
+        "6.0": "no_observed_opponent_play"
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 0.0733998604118824,
+        "3.0": 0.0491999089717865,
+        "6.0": 0.04460010677576065
+      },
+      "uniform_brier": 0.0031103864870098636,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.0031103864870098636,
+        "3.0": 0.0031103864870098636,
+        "6.0": 0.0031103864870098636
+      }
+    },
+    {
+      "arm": "control",
+      "seed": 20269671,
+      "game_index": 3,
+      "turn_index": 13,
+      "bag_count": 36,
+      "opponent_tiles_played": 5,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 268.02029996179044,
+        "3.0": 292.44089988060296,
+        "6.0": 275.978600140661
+      },
+      "uniform_brier": 0.0020783026268616934,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.002221070719954647,
+        "3.0": 0.002221070719954647,
+        "6.0": 0.002221070719954647
+      }
+    },
+    {
+      "arm": "control",
+      "seed": 20269671,
+      "game_index": 3,
+      "turn_index": 15,
+      "bag_count": 26,
+      "opponent_tiles_played": 4,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 424.3346999865025,
+        "3.0": 427.91910003870726,
+        "6.0": 440.0348998606205
+      },
+      "uniform_brier": 0.005870565755125639,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.0070433019532698295,
+        "3.0": 0.006400897416370154,
+        "6.0": 0.006261216948593448
+      }
+    },
+    {
+      "arm": "control",
+      "seed": 20269671,
+      "game_index": 3,
+      "turn_index": 17,
+      "bag_count": 19,
+      "opponent_tiles_played": 3,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 391.2337999790907,
+        "3.0": 382.8340000472963,
+        "6.0": 390.9721998497844
+      },
+      "uniform_brier": 0.0037725806956576185,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.003342132139866417,
+        "3.0": 0.0035167049948981676,
+        "6.0": 0.003749741603769998
+      }
+    },
+    {
+      "arm": "control",
+      "seed": 20269671,
+      "game_index": 3,
+      "turn_index": 19,
+      "bag_count": 12,
+      "opponent_tiles_played": 3,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 257.89759983308613,
+        "3.0": 252.66989995725453,
+        "6.0": 252.4346001446247
+      },
+      "uniform_brier": 0.0020393506740954306,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.002496561754960891,
+        "3.0": 0.0024028783649104745,
+        "6.0": 0.0023281932824878618
+      }
+    },
+    {
+      "arm": "control",
+      "seed": 20269671,
+      "game_index": 3,
+      "turn_index": 21,
+      "bag_count": 9,
+      "opponent_tiles_played": 4,
+      "posterior_updated": {
+        "1.0": false,
+        "3.0": false,
+        "6.0": false
+      },
+      "fallback_reason": {
+        "1.0": "no_observed_opponent_play",
+        "3.0": "no_observed_opponent_play",
+        "6.0": "no_observed_opponent_play"
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 0.06880005821585655,
+        "3.0": 0.05170004442334175,
+        "6.0": 0.0475000124424696
+      },
+      "uniform_brier": 0.0025451152683295536,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.0025451152683295536,
+        "3.0": 0.0025451152683295536,
+        "6.0": 0.0025451152683295536
+      }
+    },
+    {
+      "arm": "control",
+      "seed": 20269671,
+      "game_index": 3,
+      "turn_index": 23,
+      "bag_count": 1,
+      "opponent_tiles_played": 7,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 100.15730001032352,
+        "3.0": 99.59820006042719,
+        "6.0": 91.64189989678562
+      },
+      "uniform_brier": 0.0006849962207105063,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.0008720050862029512,
+        "3.0": 0.0007034910932782997,
+        "6.0": 0.0006491949877570991
+      }
+    },
+    {
+      "arm": "control",
+      "seed": 20269671,
+      "game_index": 3,
+      "turn_index": 25,
+      "bag_count": 0,
+      "opponent_tiles_played": 1,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 67.0745000243187,
+        "3.0": 64.94150008074939,
+        "6.0": 66.15599989891052
+      },
+      "uniform_brier": 0.0,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.0,
+        "3.0": 0.0,
+        "6.0": 0.0
+      }
+    },
+    {
+      "arm": "control",
+      "seed": 20269672,
+      "game_index": 4,
+      "turn_index": 2,
+      "bag_count": 72,
+      "opponent_tiles_played": 4,
+      "posterior_updated": {
+        "1.0": false,
+        "3.0": false,
+        "6.0": false
+      },
+      "fallback_reason": {
+        "1.0": "inference_budget_exhausted",
+        "3.0": "inference_budget_exhausted",
+        "6.0": "inference_budget_exhausted"
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 518.2258998975158,
+        "3.0": 510.8851999975741,
+        "6.0": 522.0600001048297
+      },
+      "uniform_brier": 0.004839379893743891,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.004839379893743891,
+        "3.0": 0.004839379893743891,
+        "6.0": 0.004839379893743891
+      }
+    },
+    {
+      "arm": "control",
+      "seed": 20269672,
+      "game_index": 4,
+      "turn_index": 4,
+      "bag_count": 66,
+      "opponent_tiles_played": 2,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 126.89479999244213,
+        "3.0": 127.73389997892082,
+        "6.0": 129.00849990546703
+      },
+      "uniform_brier": 0.005243489360048349,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.0061950502215023205,
+        "3.0": 0.005174451938043817,
+        "6.0": 0.005129559725671501
+      }
+    },
+    {
+      "arm": "control",
+      "seed": 20269672,
+      "game_index": 4,
+      "turn_index": 6,
+      "bag_count": 59,
+      "opponent_tiles_played": 4,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 64.34040004387498,
+        "3.0": 61.67930015362799,
+        "6.0": 64.11379994824529
+      },
+      "uniform_brier": 0.004616355265705915,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.004242171648038192,
+        "3.0": 0.004289060084093612,
+        "6.0": 0.004364992139534489
+      }
+    },
+    {
+      "arm": "control",
+      "seed": 20269672,
+      "game_index": 4,
+      "turn_index": 8,
+      "bag_count": 53,
+      "opponent_tiles_played": 7,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 116.284100105986,
+        "3.0": 112.50629997812212,
+        "6.0": 113.59600001014769
+      },
+      "uniform_brier": 0.005112538842697573,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.0071573933746281685,
+        "3.0": 0.005118373549349732,
+        "6.0": 0.004791002169226796
+      }
+    },
+    {
+      "arm": "control",
+      "seed": 20269672,
+      "game_index": 4,
+      "turn_index": 10,
+      "bag_count": 43,
+      "opponent_tiles_played": 2,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 112.29530000127852,
+        "3.0": 108.02930011413991,
+        "6.0": 107.39240003749728
+      },
+      "uniform_brier": 0.00469901738473167,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.004761276011141778,
+        "3.0": 0.004829655748417988,
+        "6.0": 0.004970045954090752
+      }
+    },
+    {
+      "arm": "control",
+      "seed": 20269672,
+      "game_index": 4,
+      "turn_index": 12,
+      "bag_count": 39,
+      "opponent_tiles_played": 1,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 86.94570022635162,
+        "3.0": 85.18689987249672,
+        "6.0": 86.29039977677166
+      },
+      "uniform_brier": 0.004547292557014403,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.003697999269353416,
+        "3.0": 0.003580718757904273,
+        "6.0": 0.00362033380634075
+      }
+    },
+    {
+      "arm": "control",
+      "seed": 20269672,
+      "game_index": 4,
+      "turn_index": 14,
+      "bag_count": 31,
+      "opponent_tiles_played": 7,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 146.8483000062406,
+        "3.0": 142.9882999509573,
+        "6.0": 144.13360017351806
+      },
+      "uniform_brier": 0.0036955379258505486,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.0031828703703703698,
+        "3.0": 0.0031828703703703698,
+        "6.0": 0.0031828703703703698
+      }
+    },
+    {
+      "arm": "control",
+      "seed": 20269672,
+      "game_index": 4,
+      "turn_index": 16,
+      "bag_count": 18,
+      "opponent_tiles_played": 3,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 119.24759997054935,
+        "3.0": 105.30550009571016,
+        "6.0": 107.60069987736642
+      },
+      "uniform_brier": 0.004152985638699923,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.00468928713792892,
+        "3.0": 0.004795016949816812,
+        "6.0": 0.0048201998410872735
+      }
+    },
+    {
+      "arm": "control",
+      "seed": 20269672,
+      "game_index": 4,
+      "turn_index": 18,
+      "bag_count": 8,
+      "opponent_tiles_played": 5,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 250.66520017571747,
+        "3.0": 245.323000010103,
+        "6.0": 247.9684001300484
+      },
+      "uniform_brier": 0.002398589065255732,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.0026015831679894186,
+        "3.0": 0.0026015831679894186,
+        "6.0": 0.0026015831679894186
+      }
+    },
+    {
+      "arm": "control",
+      "seed": 20269672,
+      "game_index": 4,
+      "turn_index": 20,
+      "bag_count": 0,
+      "opponent_tiles_played": 4,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 104.08810013905168,
+        "3.0": 99.18000013567507,
+        "6.0": 98.5566999297589
+      },
+      "uniform_brier": 0.0,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.0,
+        "3.0": 0.0,
+        "6.0": 0.0
+      }
+    },
+    {
+      "arm": "control",
+      "seed": 20269672,
+      "game_index": 4,
+      "turn_index": 22,
+      "bag_count": 0,
+      "opponent_tiles_played": 2,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 111.20020016096532,
+        "3.0": 108.1886999309063,
+        "6.0": 104.4471999630332
+      },
+      "uniform_brier": 0.0,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.0,
+        "3.0": 0.0,
+        "6.0": 0.0
+      }
+    },
+    {
+      "arm": "control",
+      "seed": 20269672,
+      "game_index": 4,
+      "turn_index": 24,
+      "bag_count": 0,
+      "opponent_tiles_played": 0,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 69.36180009506643,
+        "3.0": 65.07360003888607,
+        "6.0": 66.58490002155304
+      },
+      "uniform_brier": 0.0,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.0,
+        "3.0": 0.0,
+        "6.0": 0.0
+      }
+    },
+    {
+      "arm": "control",
+      "seed": 20269672,
+      "game_index": 4,
+      "turn_index": 26,
+      "bag_count": 0,
+      "opponent_tiles_played": 0,
+      "posterior_updated": {
+        "1.0": false,
+        "3.0": false,
+        "6.0": false
+      },
+      "fallback_reason": {
+        "1.0": "own_action_not_play",
+        "3.0": "own_action_not_play",
+        "6.0": "own_action_not_play"
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 0.02529984340071678,
+        "3.0": 0.014699995517730713,
+        "6.0": 0.013299984857439995
+      },
+      "uniform_brier": 0.0,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.0,
+        "3.0": 0.0,
+        "6.0": 0.0
+      }
+    },
+    {
+      "arm": "control",
+      "seed": 20269672,
+      "game_index": 4,
+      "turn_index": 28,
+      "bag_count": 0,
+      "opponent_tiles_played": 0,
+      "posterior_updated": {
+        "1.0": false,
+        "3.0": false,
+        "6.0": false
+      },
+      "fallback_reason": {
+        "1.0": "own_action_not_play",
+        "3.0": "own_action_not_play",
+        "6.0": "own_action_not_play"
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 0.014599878340959549,
+        "3.0": 0.012800097465515137,
+        "6.0": 0.012799864634871483
+      },
+      "uniform_brier": 0.0,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.0,
+        "3.0": 0.0,
+        "6.0": 0.0
+      }
+    },
+    {
+      "arm": "control",
+      "seed": 20269672,
+      "game_index": 4,
+      "turn_index": 30,
+      "bag_count": 0,
+      "opponent_tiles_played": 0,
+      "posterior_updated": {
+        "1.0": false,
+        "3.0": false,
+        "6.0": false
+      },
+      "fallback_reason": {
+        "1.0": "own_action_not_play",
+        "3.0": "own_action_not_play",
+        "6.0": "own_action_not_play"
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 0.013799872249364853,
+        "3.0": 0.012200092896819115,
+        "6.0": 0.011699972674250603
+      },
+      "uniform_brier": 0.0,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.0,
+        "3.0": 0.0,
+        "6.0": 0.0
+      }
+    },
+    {
+      "arm": "control",
+      "seed": 20269673,
+      "game_index": 5,
+      "turn_index": 3,
+      "bag_count": 76,
+      "opponent_tiles_played": 7,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 132.95979984104633,
+        "3.0": 130.0658001564443,
+        "6.0": 124.36380004510283
+      },
+      "uniform_brier": 0.0030613945550801405,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.0074948628575982335,
+        "3.0": 0.00573123598190258,
+        "6.0": 0.0033288240592536994
+      }
+    },
+    {
+      "arm": "control",
+      "seed": 20269673,
+      "game_index": 5,
+      "turn_index": 5,
+      "bag_count": 65,
+      "opponent_tiles_played": 2,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 183.79350006580353,
+        "3.0": 234.26959989592433,
+        "6.0": 192.15999986045063
+      },
+      "uniform_brier": 0.007267550367197633,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.007116454921957937,
+        "3.0": 0.007320861431880054,
+        "6.0": 0.007492929335359958
+      }
+    },
+    {
+      "arm": "control",
+      "seed": 20269673,
+      "game_index": 5,
+      "turn_index": 7,
+      "bag_count": 63,
+      "opponent_tiles_played": 7,
+      "posterior_updated": {
+        "1.0": false,
+        "3.0": false,
+        "6.0": false
+      },
+      "fallback_reason": {
+        "1.0": "no_observed_opponent_play",
+        "3.0": "no_observed_opponent_play",
+        "6.0": "no_observed_opponent_play"
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 0.06360001862049103,
+        "3.0": 0.04639988765120506,
+        "6.0": 0.04260009154677391
+      },
+      "uniform_brier": 0.004293272864701435,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.004293272864701435,
+        "3.0": 0.004293272864701435,
+        "6.0": 0.004293272864701435
+      }
+    },
+    {
+      "arm": "control",
+      "seed": 20269673,
+      "game_index": 5,
+      "turn_index": 9,
+      "bag_count": 53,
+      "opponent_tiles_played": 7,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 242.69290012307465,
+        "3.0": 243.6720000114292,
+        "6.0": 241.90829996950924
+      },
+      "uniform_brier": 0.005059628789787519,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.00745892393057457,
+        "3.0": 0.006021707154445496,
+        "6.0": 0.005551940063053298
+      }
+    },
+    {
+      "arm": "control",
+      "seed": 20269673,
+      "game_index": 5,
+      "turn_index": 11,
+      "bag_count": 41,
+      "opponent_tiles_played": 3,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 285.7248999644071,
+        "3.0": 286.1389999743551,
+        "6.0": 285.70979996584356
+      },
+      "uniform_brier": 0.004561392458217854,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.004471744851229677,
+        "3.0": 0.004575388708249464,
+        "6.0": 0.004613562169502695
+      }
+    },
+    {
+      "arm": "control",
+      "seed": 20269673,
+      "game_index": 5,
+      "turn_index": 13,
+      "bag_count": 37,
+      "opponent_tiles_played": 4,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 100.80850007943809,
+        "3.0": 95.30330006964505,
+        "6.0": 98.31180004402995
+      },
+      "uniform_brier": 0.006798036018815239,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.007313698453377682,
+        "3.0": 0.006875464361328898,
+        "6.0": 0.00632191231827648
+      }
+    },
+    {
+      "arm": "control",
+      "seed": 20269673,
+      "game_index": 5,
+      "turn_index": 15,
+      "bag_count": 28,
+      "opponent_tiles_played": 7,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 177.79450002126396,
+        "3.0": 176.9270000513643,
+        "6.0": 181.7972999997437
+      },
+      "uniform_brier": 0.005200302343159486,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.004482730523347768,
+        "3.0": 0.005431412177648478,
+        "6.0": 0.00542532063773849
+      }
+    },
+    {
+      "arm": "control",
+      "seed": 20269673,
+      "game_index": 5,
+      "turn_index": 17,
+      "bag_count": 18,
+      "opponent_tiles_played": 2,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 150.8142000529915,
+        "3.0": 141.54590014368296,
+        "6.0": 136.7115001194179
+      },
+      "uniform_brier": 0.005398639455782312,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.00794787736008781,
+        "3.0": 0.005836703684079298,
+        "6.0": 0.005680576365557136
+      }
+    },
+    {
+      "arm": "control",
+      "seed": 20269673,
+      "game_index": 5,
+      "turn_index": 19,
+      "bag_count": 11,
+      "opponent_tiles_played": 7,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 83.13660020940006,
+        "3.0": 81.60539995878935,
+        "6.0": 78.32359988242388
+      },
+      "uniform_brier": 0.002253576327650402,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.00255112532578839,
+        "3.0": 0.0025583630604319296,
+        "6.0": 0.002542121969596997
+      }
+    },
+    {
+      "arm": "control",
+      "seed": 20269673,
+      "game_index": 5,
+      "turn_index": 21,
+      "bag_count": 1,
+      "opponent_tiles_played": 6,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 78.90400011092424,
+        "3.0": 82.45640015229583,
+        "6.0": 80.88460005819798
+      },
+      "uniform_brier": 0.0007322373393801964,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.0007478990299212673,
+        "3.0": 0.0007507010339157188,
+        "6.0": 0.000752303276294528
+      }
+    },
+    {
+      "arm": "control",
+      "seed": 20269673,
+      "game_index": 5,
+      "turn_index": 23,
+      "bag_count": 0,
+      "opponent_tiles_played": 2,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 78.55460001155734,
+        "3.0": 73.11659981496632,
+        "6.0": 77.79649994336069
+      },
+      "uniform_brier": 0.0,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.0,
+        "3.0": 0.0,
+        "6.0": 0.0
+      }
+    },
+    {
+      "arm": "control",
+      "seed": 20269674,
+      "game_index": 6,
+      "turn_index": 2,
+      "bag_count": 76,
+      "opponent_tiles_played": 7,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 158.43730000779033,
+        "3.0": 165.20299995318055,
+        "6.0": 155.39170010015368
+      },
+      "uniform_brier": 0.006796028196604683,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.007093457172715368,
+        "3.0": 0.007150743148998672,
+        "6.0": 0.007145730754088052
+      }
+    },
+    {
+      "arm": "control",
+      "seed": 20269674,
+      "game_index": 6,
+      "turn_index": 4,
+      "bag_count": 62,
+      "opponent_tiles_played": 4,
+      "posterior_updated": {
+        "1.0": false,
+        "3.0": false,
+        "6.0": false
+      },
+      "fallback_reason": {
+        "1.0": "inference_budget_exhausted",
+        "3.0": "inference_budget_exhausted",
+        "6.0": "inference_budget_exhausted"
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 517.8557999897748,
+        "3.0": 521.9412001315504,
+        "6.0": 518.7896999996156
+      },
+      "uniform_brier": 0.005375307022620011,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.005375307022620011,
+        "3.0": 0.005375307022620011,
+        "6.0": 0.005375307022620011
+      }
+    },
+    {
+      "arm": "control",
+      "seed": 20269674,
+      "game_index": 6,
+      "turn_index": 6,
+      "bag_count": 54,
+      "opponent_tiles_played": 2,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 136.74639980308712,
+        "3.0": 132.02830008231103,
+        "6.0": 134.6547999419272
+      },
+      "uniform_brier": 0.004091098650932796,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.004410794352900328,
+        "3.0": 0.00414517023427191,
+        "6.0": 0.003833444082111164
+      }
+    },
+    {
+      "arm": "control",
+      "seed": 20269674,
+      "game_index": 6,
+      "turn_index": 8,
+      "bag_count": 47,
+      "opponent_tiles_played": 7,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 125.416100025177,
+        "3.0": 123.73850005678833,
+        "6.0": 117.72649991326034
+      },
+      "uniform_brier": 0.0055362184501906225,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.006485554558902433,
+        "3.0": 0.005883147478617832,
+        "6.0": 0.0055876337440456435
+      }
+    },
+    {
+      "arm": "control",
+      "seed": 20269674,
+      "game_index": 6,
+      "turn_index": 10,
+      "bag_count": 36,
+      "opponent_tiles_played": 3,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 217.81740011647344,
+        "3.0": 222.79709996655583,
+        "6.0": 213.0845000501722
+      },
+      "uniform_brier": 0.0038630920188518886,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.004616358127176856,
+        "3.0": 0.004151045573726548,
+        "6.0": 0.004004621676986988
+      }
+    },
+    {
+      "arm": "control",
+      "seed": 20269674,
+      "game_index": 6,
+      "turn_index": 12,
+      "bag_count": 28,
+      "opponent_tiles_played": 6,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 146.92349988035858,
+        "3.0": 146.67479996569455,
+        "6.0": 146.32740011438727
+      },
+      "uniform_brier": 0.0038699924414210126,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.003915448479372704,
+        "3.0": 0.003994846785410244,
+        "6.0": 0.004048641341070343
+      }
+    },
+    {
+      "arm": "control",
+      "seed": 20269674,
+      "game_index": 6,
+      "turn_index": 14,
+      "bag_count": 20,
+      "opponent_tiles_played": 6,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 105.75259989127517,
+        "3.0": 122.26970004849136,
+        "6.0": 101.7456001136452
+      },
+      "uniform_brier": 0.002699936856315457,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.004111568671667064,
+        "3.0": 0.0028299486344472028,
+        "6.0": 0.002753562435877131
+      }
+    },
+    {
+      "arm": "control",
+      "seed": 20269674,
+      "game_index": 6,
+      "turn_index": 16,
+      "bag_count": 10,
+      "opponent_tiles_played": 2,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 100.90290009975433,
+        "3.0": 98.63770008087158,
+        "6.0": 96.32200002670288
+      },
+      "uniform_brier": 0.002683426311701151,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.004451768690720455,
+        "3.0": 0.004058472577809142,
+        "6.0": 0.0036859117052698478
+      }
+    },
+    {
+      "arm": "control",
+      "seed": 20269674,
+      "game_index": 6,
+      "turn_index": 18,
+      "bag_count": 8,
+      "opponent_tiles_played": 3,
+      "posterior_updated": {
+        "1.0": false,
+        "3.0": false,
+        "6.0": false
+      },
+      "fallback_reason": {
+        "1.0": "no_observed_opponent_play",
+        "3.0": "no_observed_opponent_play",
+        "6.0": "no_observed_opponent_play"
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 0.06969994865357876,
+        "3.0": 0.05279993638396263,
+        "6.0": 0.04810001701116562
+      },
+      "uniform_brier": 0.00169984042999916,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.00169984042999916,
+        "3.0": 0.00169984042999916,
+        "6.0": 0.00169984042999916
+      }
+    },
+    {
+      "arm": "control",
+      "seed": 20269674,
+      "game_index": 6,
+      "turn_index": 20,
+      "bag_count": 3,
+      "opponent_tiles_played": 2,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 90.3211000841111,
+        "3.0": 91.68159984983504,
+        "6.0": 94.76620005443692
+      },
+      "uniform_brier": 0.0017233560090702945,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.002273735039018113,
+        "3.0": 0.0017401618098820345,
+        "6.0": 0.001622090770592269
+      }
+    },
+    {
+      "arm": "control",
+      "seed": 20269674,
+      "game_index": 6,
+      "turn_index": 22,
+      "bag_count": 0,
+      "opponent_tiles_played": 1,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 90.59959999285638,
+        "3.0": 95.06639977917075,
+        "6.0": 103.65929990075529
+      },
+      "uniform_brier": 0.0,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.0,
+        "3.0": 0.0,
+        "6.0": 0.0
+      }
+    },
+    {
+      "arm": "control",
+      "seed": 20269675,
+      "game_index": 7,
+      "turn_index": 3,
+      "bag_count": 70,
+      "opponent_tiles_played": 7,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 167.2939001582563,
+        "3.0": 159.43390014581382,
+        "6.0": 259.7979998681694
+      },
+      "uniform_brier": 0.004347744607484867,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.005016776722266474,
+        "3.0": 0.004365950129811094,
+        "6.0": 0.004166051117890919
+      }
+    },
+    {
+      "arm": "control",
+      "seed": 20269675,
+      "game_index": 7,
+      "turn_index": 5,
+      "bag_count": 56,
+      "opponent_tiles_played": 4,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 175.34670000895858,
+        "3.0": 176.7464999575168,
+        "6.0": 159.3107001390308
+      },
+      "uniform_brier": 0.0034526842286983377,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.0032762453939909285,
+        "3.0": 0.0032762453939909285,
+        "6.0": 0.0032762453939909285
+      }
+    },
+    {
+      "arm": "control",
+      "seed": 20269675,
+      "game_index": 7,
+      "turn_index": 7,
+      "bag_count": 47,
+      "opponent_tiles_played": 5,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 255.5770999751985,
+        "3.0": 265.24559990502894,
+        "6.0": 269.4455999881029
+      },
+      "uniform_brier": 0.005049939500262839,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.005110908244585045,
+        "3.0": 0.004940227177326271,
+        "6.0": 0.004791146672470008
+      }
+    },
+    {
+      "arm": "control",
+      "seed": 20269675,
+      "game_index": 7,
+      "turn_index": 9,
+      "bag_count": 37,
+      "opponent_tiles_played": 3,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 165.62250000424683,
+        "3.0": 174.2946000304073,
+        "6.0": 182.70680005662143
+      },
+      "uniform_brier": 0.003643422474591305,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.005819567205912169,
+        "3.0": 0.0050175120682357174,
+        "6.0": 0.004539736147051882
+      }
+    },
+    {
+      "arm": "control",
+      "seed": 20269675,
+      "game_index": 7,
+      "turn_index": 11,
+      "bag_count": 31,
+      "opponent_tiles_played": 5,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 167.99760004505515,
+        "3.0": 148.70089991018176,
+        "6.0": 149.18230008333921
+      },
+      "uniform_brier": 0.0047801207278848745,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.007437328901293907,
+        "3.0": 0.006243041571320684,
+        "6.0": 0.005655892482681523
+      }
+    },
+    {
+      "arm": "control",
+      "seed": 20269675,
+      "game_index": 7,
+      "turn_index": 13,
+      "bag_count": 24,
+      "opponent_tiles_played": 3,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 183.93790000118315,
+        "3.0": 181.46029999479651,
+        "6.0": 197.1808997914195
+      },
+      "uniform_brier": 0.00521156549103628,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.003758604520496905,
+        "3.0": 0.0038563534206350475,
+        "6.0": 0.004248036399003218
+      }
+    },
+    {
+      "arm": "control",
+      "seed": 20269675,
+      "game_index": 7,
+      "turn_index": 15,
+      "bag_count": 16,
+      "opponent_tiles_played": 5,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 124.84659999608994,
+        "3.0": 141.28579990938306,
+        "6.0": 135.22560009732842
+      },
+      "uniform_brier": 0.00442369764540977,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.005922156221606891,
+        "3.0": 0.0037986895207962755,
+        "6.0": 0.003577301878623151
+      }
+    },
+    {
+      "arm": "control",
+      "seed": 20269675,
+      "game_index": 7,
+      "turn_index": 17,
+      "bag_count": 7,
+      "opponent_tiles_played": 6,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 315.77139999717474,
+        "3.0": 286.3000000361353,
+        "6.0": 290.0155000388622
+      },
+      "uniform_brier": 0.0018896447467876038,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.0017903032725947083,
+        "3.0": 0.0018057048145706748,
+        "6.0": 0.0018329600604738965
+      }
+    },
+    {
+      "arm": "control",
+      "seed": 20269675,
+      "game_index": 7,
+      "turn_index": 19,
+      "bag_count": 0,
+      "opponent_tiles_played": 4,
+      "posterior_updated": {
+        "1.0": false,
+        "3.0": false,
+        "6.0": false
+      },
+      "fallback_reason": {
+        "1.0": "inference_budget_exhausted",
+        "3.0": "inference_budget_exhausted",
+        "6.0": "inference_budget_exhausted"
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 522.9317999910563,
+        "3.0": 513.2290001492947,
+        "6.0": 514.5259001292288
+      },
+      "uniform_brier": 0.0,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.0,
+        "3.0": 0.0,
+        "6.0": 0.0
+      }
+    },
+    {
+      "arm": "control",
+      "seed": 20269676,
+      "game_index": 8,
+      "turn_index": 2,
+      "bag_count": 78,
+      "opponent_tiles_played": 7,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 124.0813999902457,
+        "3.0": 114.89180009812117,
+        "6.0": 114.49499987065792
+      },
+      "uniform_brier": 0.004602102278820024,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.0038878719025634786,
+        "3.0": 0.004082227507933627,
+        "6.0": 0.004206439067349069
+      }
+    },
+    {
+      "arm": "control",
+      "seed": 20269676,
+      "game_index": 8,
+      "turn_index": 4,
+      "bag_count": 67,
+      "opponent_tiles_played": 7,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 89.6739000454545,
+        "3.0": 84.87939997576177,
+        "6.0": 87.83510001376271
+      },
+      "uniform_brier": 0.0036329766059495783,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.005561152622590066,
+        "3.0": 0.0038790048450819802,
+        "6.0": 0.003431449395487878
+      }
+    },
+    {
+      "arm": "control",
+      "seed": 20269676,
+      "game_index": 8,
+      "turn_index": 6,
+      "bag_count": 57,
+      "opponent_tiles_played": 3,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 173.71149989776313,
+        "3.0": 178.71830007061362,
+        "6.0": 177.402000175789
+      },
+      "uniform_brier": 0.004377184901738472,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.005533845493875468,
+        "3.0": 0.003926609535535671,
+        "6.0": 0.0036861966107297355
+      }
+    },
+    {
+      "arm": "control",
+      "seed": 20269676,
+      "game_index": 8,
+      "turn_index": 8,
+      "bag_count": 50,
+      "opponent_tiles_played": 4,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 179.54250006005168,
+        "3.0": 181.30520009435713,
+        "6.0": 208.3914999384433
+      },
+      "uniform_brier": 0.005684870302554864,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.009131406342969613,
+        "3.0": 0.0077767268003237485,
+        "6.0": 0.007059244063686607
+      }
+    },
+    {
+      "arm": "control",
+      "seed": 20269676,
+      "game_index": 8,
+      "turn_index": 10,
+      "bag_count": 44,
+      "opponent_tiles_played": 5,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 206.71529998071492,
+        "3.0": 176.66930006816983,
+        "6.0": 178.66469989530742
+      },
+      "uniform_brier": 0.004789134244838095,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.005801017506652199,
+        "3.0": 0.004694092499882256,
+        "6.0": 0.004023115755988058
+      }
+    },
+    {
+      "arm": "control",
+      "seed": 20269676,
+      "game_index": 8,
+      "turn_index": 12,
+      "bag_count": 37,
+      "opponent_tiles_played": 5,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 142.22649997100234,
+        "3.0": 142.58139999583364,
+        "6.0": 141.43700012937188
+      },
+      "uniform_brier": 0.0037090134492731887,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.005174858239962574,
+        "3.0": 0.00383772909953076,
+        "6.0": 0.003127963038125522
+      }
+    },
+    {
+      "arm": "control",
+      "seed": 20269676,
+      "game_index": 8,
+      "turn_index": 14,
+      "bag_count": 29,
+      "opponent_tiles_played": 3,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 150.52110003307462,
+        "3.0": 148.8328999839723,
+        "6.0": 172.18840005807579
+      },
+      "uniform_brier": 0.003094584884708341,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.004802514826295635,
+        "3.0": 0.0030603919376633254,
+        "6.0": 0.002731639557479002
+      }
+    },
+    {
+      "arm": "control",
+      "seed": 20269676,
+      "game_index": 8,
+      "turn_index": 16,
+      "bag_count": 22,
+      "opponent_tiles_played": 2,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 143.82930006831884,
+        "3.0": 144.09049996174872,
+        "6.0": 145.84479993209243
+      },
+      "uniform_brier": 0.0035015723821567204,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.004354080572396008,
+        "3.0": 0.004163747634183002,
+        "6.0": 0.0038965956648257284
+      }
+    },
+    {
+      "arm": "control",
+      "seed": 20269676,
+      "game_index": 8,
+      "turn_index": 18,
+      "bag_count": 16,
+      "opponent_tiles_played": 7,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 56.41009984537959,
+        "3.0": 52.9167999047786,
+        "6.0": 63.240200048312545
+      },
+      "uniform_brier": 0.0035120958696438034,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.00597894901210626,
+        "3.0": 0.005071033589820104,
+        "6.0": 0.004472744707132607
+      }
+    },
+    {
+      "arm": "control",
+      "seed": 20269676,
+      "game_index": 8,
+      "turn_index": 20,
+      "bag_count": 5,
+      "opponent_tiles_played": 5,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 106.21270001865923,
+        "3.0": 101.6771998256445,
+        "6.0": 104.96599995531142
+      },
+      "uniform_brier": 0.0016166960611405056,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.0010013634295834902,
+        "3.0": 0.0011935736910108098,
+        "6.0": 0.0013201877528294247
+      }
+    },
+    {
+      "arm": "control",
+      "seed": 20269676,
+      "game_index": 8,
+      "turn_index": 22,
+      "bag_count": 0,
+      "opponent_tiles_played": 3,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 69.47200000286102,
+        "3.0": 65.03890012390912,
+        "6.0": 68.17690003663301
+      },
+      "uniform_brier": 0.0,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.0,
+        "3.0": 0.0,
+        "6.0": 0.0
+      }
+    },
+    {
+      "arm": "control",
+      "seed": 20269677,
+      "game_index": 9,
+      "turn_index": 3,
+      "bag_count": 78,
+      "opponent_tiles_played": 6,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 130.85030019283295,
+        "3.0": 132.96959991566837,
+        "6.0": 140.12769982218742
+      },
+      "uniform_brier": 0.006629579936549782,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.007639656091226221,
+        "3.0": 0.007376580829231204,
+        "6.0": 0.007096735683620217
+      }
+    },
+    {
+      "arm": "control",
+      "seed": 20269677,
+      "game_index": 9,
+      "turn_index": 5,
+      "bag_count": 72,
+      "opponent_tiles_played": 7,
+      "posterior_updated": {
+        "1.0": false,
+        "3.0": false,
+        "6.0": false
+      },
+      "fallback_reason": {
+        "1.0": "no_observed_opponent_play",
+        "3.0": "no_observed_opponent_play",
+        "6.0": "no_observed_opponent_play"
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 0.12139999307692051,
+        "3.0": 0.09109987877309322,
+        "6.0": 0.08180015720427036
+      },
+      "uniform_brier": 0.003717643656298175,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.003717643656298175,
+        "3.0": 0.003717643656298175,
+        "6.0": 0.003717643656298175
+      }
+    },
+    {
+      "arm": "control",
+      "seed": 20269677,
+      "game_index": 9,
+      "turn_index": 7,
+      "bag_count": 58,
+      "opponent_tiles_played": 5,
+      "posterior_updated": {
+        "1.0": false,
+        "3.0": true,
+        "6.0": false
+      },
+      "fallback_reason": {
+        "1.0": "inference_budget_exhausted",
+        "3.0": null,
+        "6.0": "inference_budget_exhausted"
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 512.9116999451071,
+        "3.0": 509.5093999989331,
+        "6.0": 518.9682000782341
+      },
+      "uniform_brier": 0.0025146363607902065,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.0025146363607902065,
+        "3.0": 0.002876541241496599,
+        "6.0": 0.0025146363607902065
+      }
+    },
+    {
+      "arm": "control",
+      "seed": 20269677,
+      "game_index": 9,
+      "turn_index": 9,
+      "bag_count": 46,
+      "opponent_tiles_played": 3,
+      "posterior_updated": {
+        "1.0": false,
+        "3.0": false,
+        "6.0": false
+      },
+      "fallback_reason": {
+        "1.0": "inference_budget_exhausted",
+        "3.0": "inference_budget_exhausted",
+        "6.0": "inference_budget_exhausted"
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 568.2463999837637,
+        "3.0": 576.983300037682,
+        "6.0": 573.2524001505226
+      },
+      "uniform_brier": 0.004623407054368759,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.004623407054368759,
+        "3.0": 0.004623407054368759,
+        "6.0": 0.004623407054368759
+      }
+    },
+    {
+      "arm": "control",
+      "seed": 20269677,
+      "game_index": 9,
+      "turn_index": 11,
+      "bag_count": 40,
+      "opponent_tiles_played": 3,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 211.78540005348623,
+        "3.0": 231.03480017744005,
+        "6.0": 233.06160001084208
+      },
+      "uniform_brier": 0.003873386787439687,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.0034578907646144815,
+        "3.0": 0.0032419140970203005,
+        "6.0": 0.003333399657504915
+      }
+    },
+    {
+      "arm": "control",
+      "seed": 20269677,
+      "game_index": 9,
+      "turn_index": 13,
+      "bag_count": 30,
+      "opponent_tiles_played": 3,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 305.5451000109315,
+        "3.0": 294.8196998331696,
+        "6.0": 277.52449992112815
+      },
+      "uniform_brier": 0.002179785963569747,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.0023218271683673464,
+        "3.0": 0.0023218271683673464,
+        "6.0": 0.0023218271683673464
+      }
+    },
+    {
+      "arm": "control",
+      "seed": 20269677,
+      "game_index": 9,
+      "turn_index": 15,
+      "bag_count": 24,
+      "opponent_tiles_played": 5,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 195.72839979082346,
+        "3.0": 211.49080013856292,
+        "6.0": 202.8471000958234
+      },
+      "uniform_brier": 0.0027969101850475416,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.005318598980082729,
+        "3.0": 0.004525627623517475,
+        "6.0": 0.003684314255004328
+      }
+    },
+    {
+      "arm": "control",
+      "seed": 20269677,
+      "game_index": 9,
+      "turn_index": 17,
+      "bag_count": 17,
+      "opponent_tiles_played": 3,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 133.27040011063218,
+        "3.0": 132.37310014665127,
+        "6.0": 133.26260005123913
+      },
+      "uniform_brier": 0.0027793524817334337,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.0034009598351262354,
+        "3.0": 0.0029570265537840843,
+        "6.0": 0.002741408543679134
+      }
+    },
+    {
+      "arm": "control",
+      "seed": 20269677,
+      "game_index": 9,
+      "turn_index": 19,
+      "bag_count": 7,
+      "opponent_tiles_played": 2,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 194.94040007703006,
+        "3.0": 202.70080002956092,
+        "6.0": 200.8221000432968
+      },
+      "uniform_brier": 0.0018896447467876038,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.001639414446334088,
+        "3.0": 0.0016394144463340878,
+        "6.0": 0.0016394144463340878
+      }
+    },
+    {
+      "arm": "control",
+      "seed": 20269677,
+      "game_index": 9,
+      "turn_index": 21,
+      "bag_count": 3,
+      "opponent_tiles_played": 3,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 144.16090003214777,
+        "3.0": 144.8242999613285,
+        "6.0": 153.2510998658836
+      },
+      "uniform_brier": 0.001859410430839002,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.0052245161677371196,
+        "3.0": 0.003135407618135688,
+        "6.0": 0.002518624484385065
+      }
+    },
+    {
+      "arm": "control",
+      "seed": 20269677,
+      "game_index": 9,
+      "turn_index": 23,
+      "bag_count": 0,
+      "opponent_tiles_played": 2,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 108.61789993941784,
+        "3.0": 123.06930008344352,
+        "6.0": 103.26380003243685
+      },
+      "uniform_brier": 0.0,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.0,
+        "3.0": 0.0,
+        "6.0": 0.0
+      }
+    },
+    {
+      "arm": "treatment",
+      "seed": 20269668,
+      "game_index": 0,
+      "turn_index": 2,
+      "bag_count": 74,
+      "opponent_tiles_played": 6,
+      "posterior_updated": {
+        "1.0": false,
+        "3.0": false,
+        "6.0": false
+      },
+      "fallback_reason": {
+        "1.0": "inference_budget_exhausted",
+        "3.0": "inference_budget_exhausted",
+        "6.0": "inference_budget_exhausted"
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 547.89900011383,
+        "3.0": 522.4874000996351,
+        "6.0": 538.155899848789
+      },
+      "uniform_brier": 0.005730971959987571,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.005730971959987571,
+        "3.0": 0.005730971959987571,
+        "6.0": 0.005730971959987571
+      }
+    },
+    {
+      "arm": "treatment",
+      "seed": 20269668,
+      "game_index": 0,
+      "turn_index": 4,
+      "bag_count": 65,
+      "opponent_tiles_played": 4,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 94.13799992762506,
+        "3.0": 123.38170013390481,
+        "6.0": 101.76909994333982
+      },
+      "uniform_brier": 0.0049226995324878915,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.005635422690193365,
+        "3.0": 0.005584345108101935,
+        "6.0": 0.005520688575837985
+      }
+    },
+    {
+      "arm": "treatment",
+      "seed": 20269668,
+      "game_index": 0,
+      "turn_index": 6,
+      "bag_count": 57,
+      "opponent_tiles_played": 7,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 181.33399984799325,
+        "3.0": 178.33800008520484,
+        "6.0": 188.70839988812804
+      },
+      "uniform_brier": 0.0047979261148904,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.005797544595696001,
+        "3.0": 0.004412388420218288,
+        "6.0": 0.0042141422125971575
+      }
+    },
+    {
+      "arm": "treatment",
+      "seed": 20269668,
+      "game_index": 0,
+      "turn_index": 8,
+      "bag_count": 46,
+      "opponent_tiles_played": 4,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 181.68050004169345,
+        "3.0": 162.95269993133843,
+        "6.0": 166.41399986110628
+      },
+      "uniform_brier": 0.0062782757183408155,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.005882402386544927,
+        "3.0": 0.0059589007008111665,
+        "6.0": 0.0061842684312140754
+      }
+    },
+    {
+      "arm": "treatment",
+      "seed": 20269668,
+      "game_index": 0,
+      "turn_index": 10,
+      "bag_count": 39,
+      "opponent_tiles_played": 4,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 132.83389993011951,
+        "3.0": 129.87460009753704,
+        "6.0": 126.61499995738268
+      },
+      "uniform_brier": 0.004292244097807154,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.004621623091221984,
+        "3.0": 0.004557515047860415,
+        "6.0": 0.004588431105652535
+      }
+    },
+    {
+      "arm": "treatment",
+      "seed": 20269668,
+      "game_index": 0,
+      "turn_index": 12,
+      "bag_count": 31,
+      "opponent_tiles_played": 5,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 203.60460015945137,
+        "3.0": 205.03559987992048,
+        "6.0": 187.07949994131923
+      },
+      "uniform_brier": 0.0030778701138811934,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.0036272384025576036,
+        "3.0": 0.003675512410797386,
+        "6.0": 0.0039030429687644578
+      }
+    },
+    {
+      "arm": "treatment",
+      "seed": 20269668,
+      "game_index": 0,
+      "turn_index": 14,
+      "bag_count": 25,
+      "opponent_tiles_played": 6,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 115.86109991185367,
+        "3.0": 122.47559987008572,
+        "6.0": 111.83959990739822
+      },
+      "uniform_brier": 0.0034751747921390776,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.0027411107378541234,
+        "3.0": 0.002876176692650137,
+        "6.0": 0.002808447455962392
+      }
+    },
+    {
+      "arm": "treatment",
+      "seed": 20269668,
+      "game_index": 0,
+      "turn_index": 16,
+      "bag_count": 12,
+      "opponent_tiles_played": 3,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 200.62809996306896,
+        "3.0": 200.11149998754263,
+        "6.0": 211.19339996948838
+      },
+      "uniform_brier": 0.003714382028588597,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.00394241898148148,
+        "3.0": 0.00394241898148148,
+        "6.0": 0.00394241898148148
+      }
+    },
+    {
+      "arm": "treatment",
+      "seed": 20269668,
+      "game_index": 0,
+      "turn_index": 18,
+      "bag_count": 7,
+      "opponent_tiles_played": 2,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 70.02700003795326,
+        "3.0": 72.20589998178184,
+        "6.0": 68.63150000572205
+      },
+      "uniform_brier": 0.0041572184429327285,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.003536460907131992,
+        "3.0": 0.0033968699608649695,
+        "6.0": 0.0032734503126339207
+      }
+    },
+    {
+      "arm": "treatment",
+      "seed": 20269668,
+      "game_index": 0,
+      "turn_index": 20,
+      "bag_count": 1,
+      "opponent_tiles_played": 4,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 120.28059992007911,
+        "3.0": 125.06800005212426,
+        "6.0": 130.87820005603135
+      },
+      "uniform_brier": 0.0007558578987150414,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.0010172773218455492,
+        "3.0": 0.0008386473338223545,
+        "6.0": 0.0007795680243501338
+      }
+    },
+    {
+      "arm": "treatment",
+      "seed": 20269668,
+      "game_index": 0,
+      "turn_index": 22,
+      "bag_count": 0,
+      "opponent_tiles_played": 3,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 46.67050018906593,
+        "3.0": 41.12769989296794,
+        "6.0": 44.81230000965297
+      },
+      "uniform_brier": 0.0,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.0,
+        "3.0": 0.0,
+        "6.0": 0.0
+      }
+    },
+    {
+      "arm": "treatment",
+      "seed": 20269669,
+      "game_index": 1,
+      "turn_index": 3,
+      "bag_count": 76,
+      "opponent_tiles_played": 7,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 192.94939981773496,
+        "3.0": 196.20399991981685,
+        "6.0": 190.9670999739319
+      },
+      "uniform_brier": 0.0036576105257025144,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.0032092229931273784,
+        "3.0": 0.0032749565673357785,
+        "6.0": 0.0036298776036145647
+      }
+    },
+    {
+      "arm": "treatment",
+      "seed": 20269669,
+      "game_index": 1,
+      "turn_index": 5,
+      "bag_count": 62,
+      "opponent_tiles_played": 6,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 209.9383999593556,
+        "3.0": 227.85119991749525,
+        "6.0": 200.50349994562566
+      },
+      "uniform_brier": 0.004049975844616826,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.004396007534958428,
+        "3.0": 0.004396007534958428,
+        "6.0": 0.004396007534958428
+      }
+    },
+    {
+      "arm": "treatment",
+      "seed": 20269669,
+      "game_index": 1,
+      "turn_index": 7,
+      "bag_count": 52,
+      "opponent_tiles_played": 3,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 406.6644001286477,
+        "3.0": 370.549299987033,
+        "6.0": 366.9695998542011
+      },
+      "uniform_brier": 0.0035688826266246543,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.004013166376407292,
+        "3.0": 0.0040305226095912194,
+        "6.0": 0.004168719854800008
+      }
+    },
+    {
+      "arm": "treatment",
+      "seed": 20269669,
+      "game_index": 1,
+      "turn_index": 9,
+      "bag_count": 47,
+      "opponent_tiles_played": 4,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 356.100199976936,
+        "3.0": 354.52089994214475,
+        "6.0": 351.21740004979074
+      },
+      "uniform_brier": 0.003164442121918116,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.004488749334239242,
+        "3.0": 0.004242513047579049,
+        "6.0": 0.0037646780567841074
+      }
+    },
+    {
+      "arm": "treatment",
+      "seed": 20269669,
+      "game_index": 1,
+      "turn_index": 11,
+      "bag_count": 41,
+      "opponent_tiles_played": 4,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 474.3858000729233,
+        "3.0": 457.86469988524914,
+        "6.0": 447.506400058046
+      },
+      "uniform_brier": 0.0023148148148148147,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.00492364587723431,
+        "3.0": 0.002310795488619864,
+        "6.0": 0.002173138167755575
+      }
+    },
+    {
+      "arm": "treatment",
+      "seed": 20269669,
+      "game_index": 1,
+      "turn_index": 13,
+      "bag_count": 37,
+      "opponent_tiles_played": 7,
+      "posterior_updated": {
+        "1.0": false,
+        "3.0": false,
+        "6.0": false
+      },
+      "fallback_reason": {
+        "1.0": "no_observed_opponent_play",
+        "3.0": "no_observed_opponent_play",
+        "6.0": "no_observed_opponent_play"
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 0.06640003994107246,
+        "3.0": 0.05100015550851822,
+        "6.0": 0.04630000330507755
+      },
+      "uniform_brier": 0.0022082294809567535,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.0022082294809567535,
+        "3.0": 0.0022082294809567535,
+        "6.0": 0.0022082294809567535
+      }
+    },
+    {
+      "arm": "treatment",
+      "seed": 20269669,
+      "game_index": 1,
+      "turn_index": 15,
+      "bag_count": 23,
+      "opponent_tiles_played": 7,
+      "posterior_updated": {
+        "1.0": false,
+        "3.0": false,
+        "6.0": false
+      },
+      "fallback_reason": {
+        "1.0": "inference_budget_exhausted",
+        "3.0": "inference_budget_exhausted",
+        "6.0": "inference_budget_exhausted"
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 512.5182999763638,
+        "3.0": 543.3890998829156,
+        "6.0": 536.1348998267204
+      },
+      "uniform_brier": 0.002821869488536155,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.002821869488536155,
+        "3.0": 0.002821869488536155,
+        "6.0": 0.002821869488536155
+      }
+    },
+    {
+      "arm": "treatment",
+      "seed": 20269669,
+      "game_index": 1,
+      "turn_index": 17,
+      "bag_count": 13,
+      "opponent_tiles_played": 3,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 103.23040001094341,
+        "3.0": 97.40039985626936,
+        "6.0": 98.85579999536276
+      },
+      "uniform_brier": 0.0029894179894179892,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.006046818320186454,
+        "3.0": 0.005527353688968107,
+        "6.0": 0.0037295023240895616
+      }
+    },
+    {
+      "arm": "treatment",
+      "seed": 20269669,
+      "game_index": 1,
+      "turn_index": 19,
+      "bag_count": 9,
+      "opponent_tiles_played": 7,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 89.420200092718,
+        "3.0": 83.05770019069314,
+        "6.0": 71.83000002987683
+      },
+      "uniform_brier": 0.0017774470899470898,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.0038017460535936225,
+        "3.0": 0.0022243653742320016,
+        "6.0": 0.0015666877198266284
+      }
+    },
+    {
+      "arm": "treatment",
+      "seed": 20269669,
+      "game_index": 1,
+      "turn_index": 21,
+      "bag_count": 0,
+      "opponent_tiles_played": 3,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 132.89189990609884,
+        "3.0": 127.87199998274446,
+        "6.0": 128.34149994887412
+      },
+      "uniform_brier": 0.0,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.0,
+        "3.0": 0.0,
+        "6.0": 0.0
+      }
+    },
+    {
+      "arm": "treatment",
+      "seed": 20269669,
+      "game_index": 1,
+      "turn_index": 23,
+      "bag_count": 0,
+      "opponent_tiles_played": 2,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 203.19880009628832,
+        "3.0": 183.66470001637936,
+        "6.0": 180.13100000098348
+      },
+      "uniform_brier": 0.0,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.0,
+        "3.0": 0.0,
+        "6.0": 0.0
+      }
+    },
+    {
+      "arm": "treatment",
+      "seed": 20269669,
+      "game_index": 1,
+      "turn_index": 25,
+      "bag_count": 0,
+      "opponent_tiles_played": 1,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 36.06409998610616,
+        "3.0": 34.42650008946657,
+        "6.0": 34.61469989269972
+      },
+      "uniform_brier": 0.0,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.0,
+        "3.0": 0.0,
+        "6.0": 0.0
+      }
+    },
+    {
+      "arm": "treatment",
+      "seed": 20269669,
+      "game_index": 1,
+      "turn_index": 27,
+      "bag_count": 0,
+      "opponent_tiles_played": 0,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 29.332400066778064,
+        "3.0": 28.603000100702047,
+        "6.0": 25.93280002474785
+      },
+      "uniform_brier": 0.0,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.0,
+        "3.0": 0.0,
+        "6.0": 0.0
+      }
+    },
+    {
+      "arm": "treatment",
+      "seed": 20269669,
+      "game_index": 1,
+      "turn_index": 29,
+      "bag_count": 0,
+      "opponent_tiles_played": 0,
+      "posterior_updated": {
+        "1.0": false,
+        "3.0": false,
+        "6.0": false
+      },
+      "fallback_reason": {
+        "1.0": "own_action_not_play",
+        "3.0": "own_action_not_play",
+        "6.0": "own_action_not_play"
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 0.025700079277157784,
+        "3.0": 0.015099998563528061,
+        "6.0": 0.012499978765845299
+      },
+      "uniform_brier": 0.0,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.0,
+        "3.0": 0.0,
+        "6.0": 0.0
+      }
+    },
+    {
+      "arm": "treatment",
+      "seed": 20269670,
+      "game_index": 2,
+      "turn_index": 2,
+      "bag_count": 78,
+      "opponent_tiles_played": 5,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 137.5553000252694,
+        "3.0": 135.73590014129877,
+        "6.0": 138.59479990787804
+      },
+      "uniform_brier": 0.004345581369802822,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.007207151528937777,
+        "3.0": 0.004406150726238838,
+        "6.0": 0.004291847709683706
+      }
+    },
+    {
+      "arm": "treatment",
+      "seed": 20269670,
+      "game_index": 2,
+      "turn_index": 4,
+      "bag_count": 69,
+      "opponent_tiles_played": 4,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 174.39200007356703,
+        "3.0": 172.2161998040974,
+        "6.0": 169.68280007131398
+      },
+      "uniform_brier": 0.005049434362849479,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.007134356047286272,
+        "3.0": 0.005311544147169615,
+        "6.0": 0.005239297743365414
+      }
+    },
+    {
+      "arm": "treatment",
+      "seed": 20269670,
+      "game_index": 2,
+      "turn_index": 6,
+      "bag_count": 61,
+      "opponent_tiles_played": 5,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 153.09030003845692,
+        "3.0": 179.99530001543462,
+        "6.0": 159.9559998139739
+      },
+      "uniform_brier": 0.0034007066879039195,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.003238266705628155,
+        "3.0": 0.003113869097764318,
+        "6.0": 0.003173461808883749
+      }
+    },
+    {
+      "arm": "treatment",
+      "seed": 20269670,
+      "game_index": 2,
+      "turn_index": 8,
+      "bag_count": 52,
+      "opponent_tiles_played": 3,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 350.479600019753,
+        "3.0": 350.2418000716716,
+        "6.0": 349.33120012283325
+      },
+      "uniform_brier": 0.01115568957322148,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.015989657660902844,
+        "3.0": 0.014085456018020873,
+        "6.0": 0.012978619002357793
+      }
+    },
+    {
+      "arm": "treatment",
+      "seed": 20269670,
+      "game_index": 2,
+      "turn_index": 10,
+      "bag_count": 49,
+      "opponent_tiles_played": 5,
+      "posterior_updated": {
+        "1.0": false,
+        "3.0": false,
+        "6.0": false
+      },
+      "fallback_reason": {
+        "1.0": "no_observed_opponent_play",
+        "3.0": "no_observed_opponent_play",
+        "6.0": "no_observed_opponent_play"
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 0.06560003384947777,
+        "3.0": 0.04879990592598915,
+        "6.0": 0.04479987546801567
+      },
+      "uniform_brier": 0.003094293272864701,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.003094293272864701,
+        "3.0": 0.003094293272864701,
+        "6.0": 0.003094293272864701
+      }
+    },
+    {
+      "arm": "treatment",
+      "seed": 20269670,
+      "game_index": 2,
+      "turn_index": 12,
+      "bag_count": 37,
+      "opponent_tiles_played": 4,
+      "posterior_updated": {
+        "1.0": false,
+        "3.0": false,
+        "6.0": false
+      },
+      "fallback_reason": {
+        "1.0": "inference_budget_exhausted",
+        "3.0": "inference_budget_exhausted",
+        "6.0": "inference_budget_exhausted"
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 525.4663000814617,
+        "3.0": 523.8628000952303,
+        "6.0": 526.4415999408811
+      },
+      "uniform_brier": 0.0045070369745694415,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.0045070369745694415,
+        "3.0": 0.0045070369745694415,
+        "6.0": 0.0045070369745694415
+      }
+    },
+    {
+      "arm": "treatment",
+      "seed": 20269670,
+      "game_index": 2,
+      "turn_index": 14,
+      "bag_count": 31,
+      "opponent_tiles_played": 1,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 252.48679984360933,
+        "3.0": 251.05730001814663,
+        "6.0": 254.6349000185728
+      },
+      "uniform_brier": 0.0029752744434184877,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.005634108687685426,
+        "3.0": 0.004375535162684438,
+        "6.0": 0.0034059886659144425
+      }
+    },
+    {
+      "arm": "treatment",
+      "seed": 20269670,
+      "game_index": 2,
+      "turn_index": 16,
+      "bag_count": 29,
+      "opponent_tiles_played": 5,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 333.1942001823336,
+        "3.0": 329.30149999447167,
+        "6.0": 323.33899987861514
+      },
+      "uniform_brier": 0.004957401341881059,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.010354336794860228,
+        "3.0": 0.006652501702194108,
+        "6.0": 0.005400015224966638
+      }
+    },
+    {
+      "arm": "treatment",
+      "seed": 20269670,
+      "game_index": 2,
+      "turn_index": 18,
+      "bag_count": 17,
+      "opponent_tiles_played": 2,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 99.09179992973804,
+        "3.0": 98.64740003831685,
+        "6.0": 97.9744999203831
+      },
+      "uniform_brier": 0.004033866633072982,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.004322562358276644,
+        "3.0": 0.004322562358276644,
+        "6.0": 0.004322562358276644
+      }
+    },
+    {
+      "arm": "treatment",
+      "seed": 20269670,
+      "game_index": 2,
+      "turn_index": 20,
+      "bag_count": 12,
+      "opponent_tiles_played": 2,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 354.3579999823123,
+        "3.0": 354.96529983356595,
+        "6.0": 362.8622000105679
+      },
+      "uniform_brier": 0.002403669993697694,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.0023133803521056475,
+        "3.0": 0.002254790558078826,
+        "6.0": 0.0022602819515857154
+      }
+    },
+    {
+      "arm": "treatment",
+      "seed": 20269670,
+      "game_index": 2,
+      "turn_index": 22,
+      "bag_count": 5,
+      "opponent_tiles_played": 2,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 411.83959995396435,
+        "3.0": 411.13449982367456,
+        "6.0": 417.1996000222862
+      },
+      "uniform_brier": 0.001984126984126984,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.002086033490423686,
+        "3.0": 0.002080647624385772,
+        "6.0": 0.0021124868109799306
+      }
+    },
+    {
+      "arm": "treatment",
+      "seed": 20269670,
+      "game_index": 2,
+      "turn_index": 24,
+      "bag_count": 1,
+      "opponent_tiles_played": 7,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 126.19410012848675,
+        "3.0": 122.94630007818341,
+        "6.0": 124.14490012452006
+      },
+      "uniform_brier": 0.0006613756613756613,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.001135227126858915,
+        "3.0": 0.0009149307333085733,
+        "6.0": 0.0007777668675558165
+      }
+    },
+    {
+      "arm": "treatment",
+      "seed": 20269670,
+      "game_index": 2,
+      "turn_index": 26,
+      "bag_count": 0,
+      "opponent_tiles_played": 1,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 194.51020006090403,
+        "3.0": 190.1545999571681,
+        "6.0": 187.57379986345768
+      },
+      "uniform_brier": 0.0,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.0,
+        "3.0": 0.0,
+        "6.0": 0.0
+      }
+    },
+    {
+      "arm": "treatment",
+      "seed": 20269671,
+      "game_index": 3,
+      "turn_index": 3,
+      "bag_count": 72,
+      "opponent_tiles_played": 5,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 264.97199991717935,
+        "3.0": 260.91250008903444,
+        "6.0": 274.84020008705556
+      },
+      "uniform_brier": 0.0037142525296896154,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.004970223092833438,
+        "3.0": 0.0034661338021370037,
+        "6.0": 0.0037831297819643705
+      }
+    },
+    {
+      "arm": "treatment",
+      "seed": 20269671,
+      "game_index": 3,
+      "turn_index": 5,
+      "bag_count": 63,
+      "opponent_tiles_played": 7,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 98.95479981787503,
+        "3.0": 91.51699999347329,
+        "6.0": 116.44739983603358
+      },
+      "uniform_brier": 0.004429327286470143,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.004222219419744182,
+        "3.0": 0.004202205010203398,
+        "6.0": 0.004393591177287794
+      }
+    },
+    {
+      "arm": "treatment",
+      "seed": 20269671,
+      "game_index": 3,
+      "turn_index": 7,
+      "bag_count": 52,
+      "opponent_tiles_played": 6,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 213.43540004454553,
+        "3.0": 218.16920000128448,
+        "6.0": 216.5826999116689
+      },
+      "uniform_brier": 0.004879962773835634,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.004133793040642571,
+        "3.0": 0.0043218571874873565,
+        "6.0": 0.0046140275921448546
+      }
+    },
+    {
+      "arm": "treatment",
+      "seed": 20269671,
+      "game_index": 3,
+      "turn_index": 9,
+      "bag_count": 42,
+      "opponent_tiles_played": 3,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 174.3805999867618,
+        "3.0": 172.1467999741435,
+        "6.0": 170.6034999806434
+      },
+      "uniform_brier": 0.005614944390454595,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.011937530847944314,
+        "3.0": 0.00931728041231259,
+        "6.0": 0.006440529204756733
+      }
+    },
+    {
+      "arm": "treatment",
+      "seed": 20269671,
+      "game_index": 3,
+      "turn_index": 11,
+      "bag_count": 37,
+      "opponent_tiles_played": 4,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 127.24740011617541,
+        "3.0": 121.77020008675754,
+        "6.0": 139.56460007466376
+      },
+      "uniform_brier": 0.002929730202457475,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.0032268844788736557,
+        "3.0": 0.0030525983935435746,
+        "6.0": 0.0030743959313713322
+      }
+    },
+    {
+      "arm": "treatment",
+      "seed": 20269671,
+      "game_index": 3,
+      "turn_index": 13,
+      "bag_count": 31,
+      "opponent_tiles_played": 5,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 227.11479989811778,
+        "3.0": 214.72849999554455,
+        "6.0": 192.52380006946623
+      },
+      "uniform_brier": 0.0046283210113839315,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.004609351102822708,
+        "3.0": 0.004616656496602034,
+        "6.0": 0.004642141540696281
+      }
+    },
+    {
+      "arm": "treatment",
+      "seed": 20269671,
+      "game_index": 3,
+      "turn_index": 15,
+      "bag_count": 24,
+      "opponent_tiles_played": 3,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 192.70579982548952,
+        "3.0": 212.54780003800988,
+        "6.0": 194.3829997908324
+      },
+      "uniform_brier": 0.0028739903869976708,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.005696712915560463,
+        "3.0": 0.003600342358028915,
+        "6.0": 0.003122118014618531
+      }
+    },
+    {
+      "arm": "treatment",
+      "seed": 20269671,
+      "game_index": 3,
+      "turn_index": 17,
+      "bag_count": 14,
+      "opponent_tiles_played": 5,
+      "posterior_updated": {
+        "1.0": false,
+        "3.0": false,
+        "6.0": false
+      },
+      "fallback_reason": {
+        "1.0": "inference_budget_exhausted",
+        "3.0": "inference_budget_exhausted",
+        "6.0": "inference_budget_exhausted"
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 513.6177998501807,
+        "3.0": 522.4078998435289,
+        "6.0": 514.0607999637723
+      },
+      "uniform_brier": 0.0031914000167968417,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.0031914000167968417,
+        "3.0": 0.0031914000167968417,
+        "6.0": 0.0031914000167968417
+      }
+    },
+    {
+      "arm": "treatment",
+      "seed": 20269671,
+      "game_index": 3,
+      "turn_index": 19,
+      "bag_count": 5,
+      "opponent_tiles_played": 2,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 248.4782999381423,
+        "3.0": 243.41419991105795,
+        "6.0": 250.2341999206692
+      },
+      "uniform_brier": 0.0022570756697740824,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.0031151039580661366,
+        "3.0": 0.0027254440218974136,
+        "6.0": 0.0028443446343360467
+      }
+    },
+    {
+      "arm": "treatment",
+      "seed": 20269671,
+      "game_index": 3,
+      "turn_index": 21,
+      "bag_count": 0,
+      "opponent_tiles_played": 3,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 131.2017000745982,
+        "3.0": 130.35190012305975,
+        "6.0": 135.6878001242876
+      },
+      "uniform_brier": 0.0,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.0,
+        "3.0": 0.0,
+        "6.0": 0.0
+      }
+    },
+    {
+      "arm": "treatment",
+      "seed": 20269671,
+      "game_index": 3,
+      "turn_index": 23,
+      "bag_count": 0,
+      "opponent_tiles_played": 4,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 51.08099989593029,
+        "3.0": 48.028199933469296,
+        "6.0": 46.24880012124777
+      },
+      "uniform_brier": 0.0,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.0,
+        "3.0": 0.0,
+        "6.0": 0.0
+      }
+    },
+    {
+      "arm": "treatment",
+      "seed": 20269672,
+      "game_index": 4,
+      "turn_index": 2,
+      "bag_count": 72,
+      "opponent_tiles_played": 4,
+      "posterior_updated": {
+        "1.0": false,
+        "3.0": false,
+        "6.0": false
+      },
+      "fallback_reason": {
+        "1.0": "inference_budget_exhausted",
+        "3.0": "inference_budget_exhausted",
+        "6.0": "inference_budget_exhausted"
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 511.1734999809414,
+        "3.0": 525.0005000270903,
+        "6.0": 517.6142000127584
+      },
+      "uniform_brier": 0.004839379893743891,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.004839379893743891,
+        "3.0": 0.004839379893743891,
+        "6.0": 0.004839379893743891
+      }
+    },
+    {
+      "arm": "treatment",
+      "seed": 20269672,
+      "game_index": 4,
+      "turn_index": 4,
+      "bag_count": 63,
+      "opponent_tiles_played": 5,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 127.57979985326529,
+        "3.0": 129.72400011494756,
+        "6.0": 128.4044999629259
+      },
+      "uniform_brier": 0.003854875283446712,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.003979376695071472,
+        "3.0": 0.0037677187553694547,
+        "6.0": 0.0037230744817006276
+      }
+    },
+    {
+      "arm": "treatment",
+      "seed": 20269672,
+      "game_index": 4,
+      "turn_index": 6,
+      "bag_count": 56,
+      "opponent_tiles_played": 5,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 98.64979982376099,
+        "3.0": 101.51439998298883,
+        "6.0": 95.86889995262027
+      },
+      "uniform_brier": 0.004404505286339501,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.0057021675404022865,
+        "3.0": 0.0052198167662573245,
+        "6.0": 0.004654473738438455
+      }
+    },
+    {
+      "arm": "treatment",
+      "seed": 20269672,
+      "game_index": 4,
+      "turn_index": 8,
+      "bag_count": 47,
+      "opponent_tiles_played": 4,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 193.81440011784434,
+        "3.0": 153.66529999300838,
+        "6.0": 157.41590014658868
+      },
+      "uniform_brier": 0.0039016368626401936,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.005557359308480076,
+        "3.0": 0.004894736731463837,
+        "6.0": 0.0045237394021207305
+      }
+    },
+    {
+      "arm": "treatment",
+      "seed": 20269672,
+      "game_index": 4,
+      "turn_index": 10,
+      "bag_count": 40,
+      "opponent_tiles_played": 4,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 142.4778001382947,
+        "3.0": 146.53060003183782,
+        "6.0": 142.98820006661117
+      },
+      "uniform_brier": 0.001777241252116761,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.002224227763393953,
+        "3.0": 0.0016577657758192216,
+        "6.0": 0.0016598491956992488
+      }
+    },
+    {
+      "arm": "treatment",
+      "seed": 20269672,
+      "game_index": 4,
+      "turn_index": 12,
+      "bag_count": 29,
+      "opponent_tiles_played": 3,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 302.7085999492556,
+        "3.0": 264.54999996349216,
+        "6.0": 303.2696999143809
+      },
+      "uniform_brier": 0.003438686860203615,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.003657126913265305,
+        "3.0": 0.003657126913265305,
+        "6.0": 0.003657126913265305
+      }
+    },
+    {
+      "arm": "treatment",
+      "seed": 20269672,
+      "game_index": 4,
+      "turn_index": 14,
+      "bag_count": 22,
+      "opponent_tiles_played": 5,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 200.82219992764294,
+        "3.0": 162.4797999393195,
+        "6.0": 149.56499985419214
+      },
+      "uniform_brier": 0.002139050890537216,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.00205419246594366,
+        "3.0": 0.001706238126585854,
+        "6.0": 0.0020420501366571102
+      }
+    },
+    {
+      "arm": "treatment",
+      "seed": 20269672,
+      "game_index": 4,
+      "turn_index": 16,
+      "bag_count": 15,
+      "opponent_tiles_played": 2,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 126.49649986997247,
+        "3.0": 126.03559996932745,
+        "6.0": 142.17719994485378
+      },
+      "uniform_brier": 0.002426866063229699,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.006016131956126096,
+        "3.0": 0.0037428272032257017,
+        "6.0": 0.0028987956409457856
+      }
+    },
+    {
+      "arm": "treatment",
+      "seed": 20269672,
+      "game_index": 4,
+      "turn_index": 18,
+      "bag_count": 10,
+      "opponent_tiles_played": 4,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 90.2201000135392,
+        "3.0": 87.37510000355542,
+        "6.0": 92.15259994380176
+      },
+      "uniform_brier": 0.0027828124713937864,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.0025869795603414977,
+        "3.0": 0.0026264888942690084,
+        "6.0": 0.002700489183380276
+      }
+    },
+    {
+      "arm": "treatment",
+      "seed": 20269672,
+      "game_index": 4,
+      "turn_index": 20,
+      "bag_count": 4,
+      "opponent_tiles_played": 4,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 179.86890021711588,
+        "3.0": 183.10589995235205,
+        "6.0": 170.8921999670565
+      },
+      "uniform_brier": 0.001224364860728497,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.0010631041246158609,
+        "3.0": 0.001124021510575227,
+        "6.0": 0.0012200281746283567
+      }
+    },
+    {
+      "arm": "treatment",
+      "seed": 20269672,
+      "game_index": 4,
+      "turn_index": 22,
+      "bag_count": 0,
+      "opponent_tiles_played": 2,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 94.2380998749286,
+        "3.0": 82.00399996712804,
+        "6.0": 86.06379991397262
+      },
+      "uniform_brier": 0.0,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.0,
+        "3.0": 0.0,
+        "6.0": 0.0
+      }
+    },
+    {
+      "arm": "treatment",
+      "seed": 20269673,
+      "game_index": 5,
+      "turn_index": 3,
+      "bag_count": 76,
+      "opponent_tiles_played": 7,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 126.28390011377633,
+        "3.0": 121.87959998846054,
+        "6.0": 123.21430002339184
+      },
+      "uniform_brier": 0.0030613945550801405,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.0074948628575982335,
+        "3.0": 0.00573123598190258,
+        "6.0": 0.0033288240592536994
+      }
+    },
+    {
+      "arm": "treatment",
+      "seed": 20269673,
+      "game_index": 5,
+      "turn_index": 5,
+      "bag_count": 65,
+      "opponent_tiles_played": 2,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 186.0591999720782,
+        "3.0": 179.33349986560643,
+        "6.0": 184.10379998385906
+      },
+      "uniform_brier": 0.007267550367197633,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.007116454921957937,
+        "3.0": 0.007320861431880054,
+        "6.0": 0.007492929335359958
+      }
+    },
+    {
+      "arm": "treatment",
+      "seed": 20269673,
+      "game_index": 5,
+      "turn_index": 7,
+      "bag_count": 63,
+      "opponent_tiles_played": 7,
+      "posterior_updated": {
+        "1.0": false,
+        "3.0": false,
+        "6.0": false
+      },
+      "fallback_reason": {
+        "1.0": "no_observed_opponent_play",
+        "3.0": "no_observed_opponent_play",
+        "6.0": "no_observed_opponent_play"
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 0.06340001709759235,
+        "3.0": 0.04650000482797623,
+        "6.0": 0.04219985567033291
+      },
+      "uniform_brier": 0.004293272864701435,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.004293272864701435,
+        "3.0": 0.004293272864701435,
+        "6.0": 0.004293272864701435
+      }
+    },
+    {
+      "arm": "treatment",
+      "seed": 20269673,
+      "game_index": 5,
+      "turn_index": 9,
+      "bag_count": 52,
+      "opponent_tiles_played": 7,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 215.56399995461106,
+        "3.0": 217.74280001409352,
+        "6.0": 208.23099999688566
+      },
+      "uniform_brier": 0.004883002707929863,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.004921925582331272,
+        "3.0": 0.0048888604100341205,
+        "6.0": 0.005031261551077835
+      }
+    },
+    {
+      "arm": "treatment",
+      "seed": 20269673,
+      "game_index": 5,
+      "turn_index": 11,
+      "bag_count": 41,
+      "opponent_tiles_played": 3,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 321.8215999659151,
+        "3.0": 317.20920000225306,
+        "6.0": 311.2341999076307
+      },
+      "uniform_brier": 0.0032701352145796587,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.008852997683198327,
+        "3.0": 0.0044157150221501035,
+        "6.0": 0.0036290065952696796
+      }
+    },
+    {
+      "arm": "treatment",
+      "seed": 20269673,
+      "game_index": 5,
+      "turn_index": 13,
+      "bag_count": 38,
+      "opponent_tiles_played": 7,
+      "posterior_updated": {
+        "1.0": false,
+        "3.0": false,
+        "6.0": false
+      },
+      "fallback_reason": {
+        "1.0": "no_observed_opponent_play",
+        "3.0": "no_observed_opponent_play",
+        "6.0": "no_observed_opponent_play"
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 0.06740004755556583,
+        "3.0": 0.0554998405277729,
+        "6.0": 0.04549999721348286
+      },
+      "uniform_brier": 0.0046015882347452,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.0046015882347452,
+        "3.0": 0.0046015882347452,
+        "6.0": 0.0046015882347452
+      }
+    },
+    {
+      "arm": "treatment",
+      "seed": 20269673,
+      "game_index": 5,
+      "turn_index": 15,
+      "bag_count": 29,
+      "opponent_tiles_played": 2,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 148.70510017499328,
+        "3.0": 151.73140005208552,
+        "6.0": 149.85949988476932
+      },
+      "uniform_brier": 0.0024752013288168485,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.0029222733144758845,
+        "3.0": 0.00295804677350077,
+        "6.0": 0.002755230927510649
+      }
+    },
+    {
+      "arm": "treatment",
+      "seed": 20269673,
+      "game_index": 5,
+      "turn_index": 17,
+      "bag_count": 20,
+      "opponent_tiles_played": 6,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 190.9864000044763,
+        "3.0": 159.00870016776025,
+        "6.0": 158.61969999969006
+      },
+      "uniform_brier": 0.0049084105521495286,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.005207226119614509,
+        "3.0": 0.005207226119614509,
+        "6.0": 0.005207226119614509
+      }
+    },
+    {
+      "arm": "treatment",
+      "seed": 20269673,
+      "game_index": 5,
+      "turn_index": 19,
+      "bag_count": 10,
+      "opponent_tiles_played": 3,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 113.1156999617815,
+        "3.0": 127.60499981231987,
+        "6.0": 116.00239994004369
+      },
+      "uniform_brier": 0.002270189121400194,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.0024602617132060025,
+        "3.0": 0.002426892857909696,
+        "6.0": 0.002453504760729194
+      }
+    },
+    {
+      "arm": "treatment",
+      "seed": 20269673,
+      "game_index": 5,
+      "turn_index": 21,
+      "bag_count": 2,
+      "opponent_tiles_played": 4,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 193.98380001075566,
+        "3.0": 181.84189987368882,
+        "6.0": 186.48790009319782
+      },
+      "uniform_brier": 0.0012504315855285872,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.0016186765655117738,
+        "3.0": 0.0015960634436629016,
+        "6.0": 0.0015343875860673502
+      }
+    },
+    {
+      "arm": "treatment",
+      "seed": 20269673,
+      "game_index": 5,
+      "turn_index": 23,
+      "bag_count": 0,
+      "opponent_tiles_played": 1,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 41.6985999327153,
+        "3.0": 39.42240006290376,
+        "6.0": 37.15069987811148
+      },
+      "uniform_brier": 0.0,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.0,
+        "3.0": 0.0,
+        "6.0": 0.0
+      }
+    },
+    {
+      "arm": "treatment",
+      "seed": 20269673,
+      "game_index": 5,
+      "turn_index": 25,
+      "bag_count": 0,
+      "opponent_tiles_played": 3,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 34.720499999821186,
+        "3.0": 29.893199913203716,
+        "6.0": 32.1688000112772
+      },
+      "uniform_brier": 0.0,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.0,
+        "3.0": 0.0,
+        "6.0": 0.0
+      }
+    },
+    {
+      "arm": "treatment",
+      "seed": 20269674,
+      "game_index": 6,
+      "turn_index": 2,
+      "bag_count": 76,
+      "opponent_tiles_played": 7,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 159.7241999115795,
+        "3.0": 156.81099984794855,
+        "6.0": 162.7215000335127
+      },
+      "uniform_brier": 0.006796028196604683,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.007093457172715368,
+        "3.0": 0.007150743148998672,
+        "6.0": 0.007145730754088052
+      }
+    },
+    {
+      "arm": "treatment",
+      "seed": 20269674,
+      "game_index": 6,
+      "turn_index": 4,
+      "bag_count": 62,
+      "opponent_tiles_played": 4,
+      "posterior_updated": {
+        "1.0": false,
+        "3.0": false,
+        "6.0": false
+      },
+      "fallback_reason": {
+        "1.0": "inference_budget_exhausted",
+        "3.0": "inference_budget_exhausted",
+        "6.0": "inference_budget_exhausted"
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 514.2874999437481,
+        "3.0": 524.3830000981688,
+        "6.0": 530.5274999700487
+      },
+      "uniform_brier": 0.005375307022620011,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.005375307022620011,
+        "3.0": 0.005375307022620011,
+        "6.0": 0.005375307022620011
+      }
+    },
+    {
+      "arm": "treatment",
+      "seed": 20269674,
+      "game_index": 6,
+      "turn_index": 6,
+      "bag_count": 54,
+      "opponent_tiles_played": 3,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 147.9164999909699,
+        "3.0": 137.86560017615557,
+        "6.0": 138.19670001976192
+      },
+      "uniform_brier": 0.004091098650932796,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.004410794352900328,
+        "3.0": 0.00414517023427191,
+        "6.0": 0.003833444082111164
+      }
+    },
+    {
+      "arm": "treatment",
+      "seed": 20269674,
+      "game_index": 6,
+      "turn_index": 8,
+      "bag_count": 48,
+      "opponent_tiles_played": 4,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 142.20039988867939,
+        "3.0": 136.0943999607116,
+        "6.0": 150.64250002615154
+      },
+      "uniform_brier": 0.004716053547222378,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.009232728176758923,
+        "3.0": 0.004936254063760225,
+        "6.0": 0.004428548200964297
+      }
+    },
+    {
+      "arm": "treatment",
+      "seed": 20269674,
+      "game_index": 6,
+      "turn_index": 10,
+      "bag_count": 43,
+      "opponent_tiles_played": 7,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 138.2045999635011,
+        "3.0": 133.95379995927215,
+        "6.0": 136.8060999084264
+      },
+      "uniform_brier": 0.003792592592592592,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.005598773158930416,
+        "3.0": 0.004600568569328187,
+        "6.0": 0.004187731889129237
+      }
+    },
+    {
+      "arm": "treatment",
+      "seed": 20269674,
+      "game_index": 6,
+      "turn_index": 12,
+      "bag_count": 31,
+      "opponent_tiles_played": 5,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 248.88430000282824,
+        "3.0": 240.5013998504728,
+        "6.0": 235.86290003731847
+      },
+      "uniform_brier": 0.005918095154343669,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.007447860105414659,
+        "3.0": 0.0048837662735751386,
+        "6.0": 0.004962910295897766
+      }
+    },
+    {
+      "arm": "treatment",
+      "seed": 20269674,
+      "game_index": 6,
+      "turn_index": 14,
+      "bag_count": 23,
+      "opponent_tiles_played": 3,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 139.30509984493256,
+        "3.0": 135.22089994512498,
+        "6.0": 136.25619979575276
+      },
+      "uniform_brier": 0.003421516754850088,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.007543534050682524,
+        "3.0": 0.0038498242460455055,
+        "6.0": 0.0033340718605936706
+      }
+    },
+    {
+      "arm": "treatment",
+      "seed": 20269674,
+      "game_index": 6,
+      "turn_index": 16,
+      "bag_count": 17,
+      "opponent_tiles_played": 5,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 130.96859981305897,
+        "3.0": 126.76110002212226,
+        "6.0": 125.99240010604262
+      },
+      "uniform_brier": 0.0032701352145796587,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.007528342268491651,
+        "3.0": 0.004813374488354487,
+        "6.0": 0.00392041522297291
+      }
+    },
+    {
+      "arm": "treatment",
+      "seed": 20269674,
+      "game_index": 6,
+      "turn_index": 18,
+      "bag_count": 9,
+      "opponent_tiles_played": 4,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 144.3421000149101,
+        "3.0": 142.76290009729564,
+        "6.0": 141.7371998541057
+      },
+      "uniform_brier": 0.0024388227513227508,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.0018492728213156584,
+        "3.0": 0.002179024937168735,
+        "6.0": 0.0022953725402731174
+      }
+    },
+    {
+      "arm": "treatment",
+      "seed": 20269674,
+      "game_index": 6,
+      "turn_index": 20,
+      "bag_count": 4,
+      "opponent_tiles_played": 3,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 107.92650002986193,
+        "3.0": 102.29980014264584,
+        "6.0": 109.10420003347099
+      },
+      "uniform_brier": 0.0014242611645209045,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.0009747840136463438,
+        "3.0": 0.0009064255420621751,
+        "6.0": 0.0009132285122911802
+      }
+    },
+    {
+      "arm": "treatment",
+      "seed": 20269674,
+      "game_index": 6,
+      "turn_index": 22,
+      "bag_count": 0,
+      "opponent_tiles_played": 1,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 172.62720013968647,
+        "3.0": 179.71449997276068,
+        "6.0": 179.18079998344183
+      },
+      "uniform_brier": 0.0,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.0,
+        "3.0": 0.0,
+        "6.0": 0.0
+      }
+    },
+    {
+      "arm": "treatment",
+      "seed": 20269675,
+      "game_index": 7,
+      "turn_index": 3,
+      "bag_count": 70,
+      "opponent_tiles_played": 7,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 176.11930007115006,
+        "3.0": 170.3329998999834,
+        "6.0": 160.25480022653937
+      },
+      "uniform_brier": 0.004347744607484867,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.005016776722266474,
+        "3.0": 0.004365950129811094,
+        "6.0": 0.004166051117890919
+      }
+    },
+    {
+      "arm": "treatment",
+      "seed": 20269675,
+      "game_index": 7,
+      "turn_index": 5,
+      "bag_count": 56,
+      "opponent_tiles_played": 4,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 168.14020019955933,
+        "3.0": 153.72729999944568,
+        "6.0": 165.61689996160567
+      },
+      "uniform_brier": 0.0034526842286983377,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.0032762453939909285,
+        "3.0": 0.0032762453939909285,
+        "6.0": 0.0032762453939909285
+      }
+    },
+    {
+      "arm": "treatment",
+      "seed": 20269675,
+      "game_index": 7,
+      "turn_index": 7,
+      "bag_count": 48,
+      "opponent_tiles_played": 4,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 140.84420003928244,
+        "3.0": 141.96660020388663,
+        "6.0": 141.30789996124804
+      },
+      "uniform_brier": 0.0058219798479538735,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.0057664290795445714,
+        "3.0": 0.005993757587069515,
+        "6.0": 0.006064495051131424
+      }
+    },
+    {
+      "arm": "treatment",
+      "seed": 20269675,
+      "game_index": 7,
+      "turn_index": 9,
+      "bag_count": 41,
+      "opponent_tiles_played": 5,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 112.8622000105679,
+        "3.0": 110.77750008553267,
+        "6.0": 115.6609000172466
+      },
+      "uniform_brier": 0.004649313429075334,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.004242579010605328,
+        "3.0": 0.004240063957719677,
+        "6.0": 0.004095754547359018
+      }
+    },
+    {
+      "arm": "treatment",
+      "seed": 20269675,
+      "game_index": 7,
+      "turn_index": 11,
+      "bag_count": 33,
+      "opponent_tiles_played": 5,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 145.64680005423725,
+        "3.0": 154.73100007511675,
+        "6.0": 153.39580015279353
+      },
+      "uniform_brier": 0.004091080876795163,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.005586395901725049,
+        "3.0": 0.0033384024617395,
+        "6.0": 0.0034527535533100256
+      }
+    },
+    {
+      "arm": "treatment",
+      "seed": 20269675,
+      "game_index": 7,
+      "turn_index": 13,
+      "bag_count": 24,
+      "opponent_tiles_played": 3,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 196.78539992310107,
+        "3.0": 202.03779987059534,
+        "6.0": 187.6886000391096
+      },
+      "uniform_brier": 0.004683015534806823,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.0048870872836759465,
+        "3.0": 0.005064567026291211,
+        "6.0": 0.004717128825012779
+      }
+    },
+    {
+      "arm": "treatment",
+      "seed": 20269675,
+      "game_index": 7,
+      "turn_index": 15,
+      "bag_count": 20,
+      "opponent_tiles_played": 5,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 138.55840009637177,
+        "3.0": 135.79520001076162,
+        "6.0": 138.76279979012907
+      },
+      "uniform_brier": 0.003529410544891634,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.0020600564789924306,
+        "3.0": 0.0029545622278817347,
+        "6.0": 0.0030678242695191486
+      }
+    },
+    {
+      "arm": "treatment",
+      "seed": 20269675,
+      "game_index": 7,
+      "turn_index": 17,
+      "bag_count": 8,
+      "opponent_tiles_played": 3,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 150.20429994910955,
+        "3.0": 144.02749994769692,
+        "6.0": 149.3152000475675
+      },
+      "uniform_brier": 0.002828588225413622,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.0027901785714285706,
+        "3.0": 0.0027901785714285706,
+        "6.0": 0.0027901785714285706
+      }
+    },
+    {
+      "arm": "treatment",
+      "seed": 20269675,
+      "game_index": 7,
+      "turn_index": 19,
+      "bag_count": 2,
+      "opponent_tiles_played": 3,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": false,
+        "6.0": false
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": "inference_budget_exhausted",
+        "6.0": "inference_budget_exhausted"
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 446.7693001497537,
+        "3.0": 518.3101000729948,
+        "6.0": 513.0276000127196
+      },
+      "uniform_brier": 0.0009144947416552355,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.000942614569581184,
+        "3.0": 0.0009144947416552355,
+        "6.0": 0.0009144947416552355
+      }
+    },
+    {
+      "arm": "treatment",
+      "seed": 20269675,
+      "game_index": 7,
+      "turn_index": 21,
+      "bag_count": 0,
+      "opponent_tiles_played": 3,
+      "posterior_updated": {
+        "1.0": false,
+        "3.0": false,
+        "6.0": false
+      },
+      "fallback_reason": {
+        "1.0": "inference_budget_exhausted",
+        "3.0": "inference_budget_exhausted",
+        "6.0": "inference_budget_exhausted"
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 517.8853999823332,
+        "3.0": 518.7035000417382,
+        "6.0": 512.0704001747072
+      },
+      "uniform_brier": 0.0,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.0,
+        "3.0": 0.0,
+        "6.0": 0.0
+      }
+    },
+    {
+      "arm": "treatment",
+      "seed": 20269676,
+      "game_index": 8,
+      "turn_index": 2,
+      "bag_count": 78,
+      "opponent_tiles_played": 7,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 127.58470000699162,
+        "3.0": 113.46290004439652,
+        "6.0": 111.1922999843955
+      },
+      "uniform_brier": 0.004602102278820024,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.003887871902563478,
+        "3.0": 0.004082227507933628,
+        "6.0": 0.004206439067349069
+      }
+    },
+    {
+      "arm": "treatment",
+      "seed": 20269676,
+      "game_index": 8,
+      "turn_index": 4,
+      "bag_count": 68,
+      "opponent_tiles_played": 4,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 74.69299994409084,
+        "3.0": 76.57840009778738,
+        "6.0": 74.11870011128485
+      },
+      "uniform_brier": 0.002861375661375661,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.0026746635749413743,
+        "3.0": 0.002626461425977308,
+        "6.0": 0.0026494214438934774
+      }
+    },
+    {
+      "arm": "treatment",
+      "seed": 20269676,
+      "game_index": 8,
+      "turn_index": 6,
+      "bag_count": 59,
+      "opponent_tiles_played": 7,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 96.5647001285106,
+        "3.0": 86.13039995543659,
+        "6.0": 102.93269995599985
+      },
+      "uniform_brier": 0.002939447383891828,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.003216442752676913,
+        "3.0": 0.0030920702453133774,
+        "6.0": 0.0030047171733698264
+      }
+    },
+    {
+      "arm": "treatment",
+      "seed": 20269676,
+      "game_index": 8,
+      "turn_index": 8,
+      "bag_count": 45,
+      "opponent_tiles_played": 3,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 169.38490001484752,
+        "3.0": 156.16549993865192,
+        "6.0": 134.62950009852648
+      },
+      "uniform_brier": 0.005285414626073966,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.005447860567838246,
+        "3.0": 0.005447860567838246,
+        "6.0": 0.005447860567838246
+      }
+    },
+    {
+      "arm": "treatment",
+      "seed": 20269676,
+      "game_index": 8,
+      "turn_index": 10,
+      "bag_count": 39,
+      "opponent_tiles_played": 5,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 182.3617999907583,
+        "3.0": 173.03459998220205,
+        "6.0": 159.53389997594059
+      },
+      "uniform_brier": 0.004722325813333104,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.0048553434497858395,
+        "3.0": 0.00485405352743481,
+        "6.0": 0.005021264859000707
+      }
+    },
+    {
+      "arm": "treatment",
+      "seed": 20269676,
+      "game_index": 8,
+      "turn_index": 12,
+      "bag_count": 28,
+      "opponent_tiles_played": 5,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 134.91560006514192,
+        "3.0": 134.54810017719865,
+        "6.0": 132.74980010464787
+      },
+      "uniform_brier": 0.003023431594860166,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.0034634120031730563,
+        "3.0": 0.0034486205765063217,
+        "6.0": 0.0035902154522990492
+      }
+    },
+    {
+      "arm": "treatment",
+      "seed": 20269676,
+      "game_index": 8,
+      "turn_index": 14,
+      "bag_count": 20,
+      "opponent_tiles_played": 4,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 144.67720012180507,
+        "3.0": 141.77650003693998,
+        "6.0": 138.85980006307364
+      },
+      "uniform_brier": 0.0025568526450360663,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.003433643783830459,
+        "3.0": 0.0029305131768320495,
+        "6.0": 0.0029179650761644214
+      }
+    },
+    {
+      "arm": "treatment",
+      "seed": 20269676,
+      "game_index": 8,
+      "turn_index": 16,
+      "bag_count": 11,
+      "opponent_tiles_played": 6,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 189.45050006732345,
+        "3.0": 186.34699983522296,
+        "6.0": 185.48669992014766
+      },
+      "uniform_brier": 0.003382697386224723,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.006162374464442994,
+        "3.0": 0.005205925929333315,
+        "6.0": 0.005001132918526645
+      }
+    },
+    {
+      "arm": "treatment",
+      "seed": 20269676,
+      "game_index": 8,
+      "turn_index": 18,
+      "bag_count": 2,
+      "opponent_tiles_played": 4,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 127.25140014663339,
+        "3.0": 123.83010005578399,
+        "6.0": 125.23759994655848
+      },
+      "uniform_brier": 0.0005412315817959556,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.00031631331470995566,
+        "3.0": 0.00045817844803403934,
+        "6.0": 0.00048671000167374394
+      }
+    },
+    {
+      "arm": "treatment",
+      "seed": 20269676,
+      "game_index": 8,
+      "turn_index": 20,
+      "bag_count": 0,
+      "opponent_tiles_played": 3,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 67.3664000350982,
+        "3.0": 64.17469982989132,
+        "6.0": 65.53749996237457
+      },
+      "uniform_brier": 0.0,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.0,
+        "3.0": 0.0,
+        "6.0": 0.0
+      }
+    },
+    {
+      "arm": "treatment",
+      "seed": 20269677,
+      "game_index": 9,
+      "turn_index": 3,
+      "bag_count": 78,
+      "opponent_tiles_played": 6,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 131.5534000750631,
+        "3.0": 133.65360000170767,
+        "6.0": 123.70979995466769
+      },
+      "uniform_brier": 0.006629579936549782,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.007639656091226221,
+        "3.0": 0.007376580829231204,
+        "6.0": 0.007096735683620217
+      }
+    },
+    {
+      "arm": "treatment",
+      "seed": 20269677,
+      "game_index": 9,
+      "turn_index": 5,
+      "bag_count": 72,
+      "opponent_tiles_played": 7,
+      "posterior_updated": {
+        "1.0": false,
+        "3.0": false,
+        "6.0": false
+      },
+      "fallback_reason": {
+        "1.0": "no_observed_opponent_play",
+        "3.0": "no_observed_opponent_play",
+        "6.0": "no_observed_opponent_play"
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 0.06600003689527512,
+        "3.0": 0.04830001853406429,
+        "6.0": 0.04340009763836861
+      },
+      "uniform_brier": 0.003717643656298175,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.003717643656298175,
+        "3.0": 0.003717643656298175,
+        "6.0": 0.003717643656298175
+      }
+    },
+    {
+      "arm": "treatment",
+      "seed": 20269677,
+      "game_index": 9,
+      "turn_index": 7,
+      "bag_count": 58,
+      "opponent_tiles_played": 5,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": false,
+        "6.0": false
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": "inference_budget_exhausted",
+        "6.0": "inference_budget_exhausted"
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 515.349900117144,
+        "3.0": 511.7512000724673,
+        "6.0": 512.0158998761326
+      },
+      "uniform_brier": 0.0025146363607902065,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.002876541241496599,
+        "3.0": 0.0025146363607902065,
+        "6.0": 0.0025146363607902065
+      }
+    },
+    {
+      "arm": "treatment",
+      "seed": 20269677,
+      "game_index": 9,
+      "turn_index": 9,
+      "bag_count": 46,
+      "opponent_tiles_played": 4,
+      "posterior_updated": {
+        "1.0": false,
+        "3.0": false,
+        "6.0": false
+      },
+      "fallback_reason": {
+        "1.0": "inference_budget_exhausted",
+        "3.0": "inference_budget_exhausted",
+        "6.0": "inference_budget_exhausted"
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 516.7605001479387,
+        "3.0": 573.6185999121517,
+        "6.0": 572.0167001709342
+      },
+      "uniform_brier": 0.004623407054368759,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.004623407054368759,
+        "3.0": 0.004623407054368759,
+        "6.0": 0.004623407054368759
+      }
+    },
+    {
+      "arm": "treatment",
+      "seed": 20269677,
+      "game_index": 9,
+      "turn_index": 11,
+      "bag_count": 40,
+      "opponent_tiles_played": 7,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 264.0175998676568,
+        "3.0": 282.6755999121815,
+        "6.0": 271.3973999489099
+      },
+      "uniform_brier": 0.005214700939980639,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.010832054036642988,
+        "3.0": 0.006510111382351158,
+        "6.0": 0.005891995302268035
+      }
+    },
+    {
+      "arm": "treatment",
+      "seed": 20269677,
+      "game_index": 9,
+      "turn_index": 13,
+      "bag_count": 30,
+      "opponent_tiles_played": 7,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 233.99679991416633,
+        "3.0": 215.72710014879704,
+        "6.0": 206.9392001722008
+      },
+      "uniform_brier": 0.003339246582489825,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.003518993025951386,
+        "3.0": 0.0027724391845868734,
+        "6.0": 0.002803148419003557
+      }
+    },
+    {
+      "arm": "treatment",
+      "seed": 20269677,
+      "game_index": 9,
+      "turn_index": 15,
+      "bag_count": 16,
+      "opponent_tiles_played": 5,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 338.27239996753633,
+        "3.0": 338.09949993155897,
+        "6.0": 347.6252001710236
+      },
+      "uniform_brier": 0.0030120008515903732,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.003140796249055178,
+        "3.0": 0.003140796249055178,
+        "6.0": 0.003140796249055178
+      }
+    },
+    {
+      "arm": "treatment",
+      "seed": 20269677,
+      "game_index": 9,
+      "turn_index": 17,
+      "bag_count": 7,
+      "opponent_tiles_played": 2,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 202.22719991579652,
+        "3.0": 206.33330009877682,
+        "6.0": 199.1161999758333
+      },
+      "uniform_brier": 0.0041572184429327285,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.007218446632340724,
+        "3.0": 0.004728315304306668,
+        "6.0": 0.004085789356142414
+      }
+    },
+    {
+      "arm": "treatment",
+      "seed": 20269677,
+      "game_index": 9,
+      "turn_index": 19,
+      "bag_count": 2,
+      "opponent_tiles_played": 7,
+      "posterior_updated": {
+        "1.0": true,
+        "3.0": true,
+        "6.0": true
+      },
+      "fallback_reason": {
+        "1.0": null,
+        "3.0": null,
+        "6.0": null
+      },
+      "posterior_elapsed_ms": {
+        "1.0": 144.41760000772774,
+        "3.0": 138.4292000439018,
+        "6.0": 136.6296000778675
+      },
+      "uniform_brier": 0.001325084217500443,
+      "posterior_brier_by_temperature": {
+        "1.0": 0.0015765313718172815,
+        "3.0": 0.0015996540836291189,
+        "6.0": 0.0014645791671145394
+      }
+    }
+  ]
+}

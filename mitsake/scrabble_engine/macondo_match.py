@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import time
 from collections.abc import Callable
 from pathlib import Path
@@ -24,6 +25,7 @@ from .macondo_opponents import (
 from .moves import pass_move
 from .rules import IllegalMove
 from .search_diagnostics import search_agent_game_diagnostics
+from .tiles import rack_token
 
 
 def _search_agent(
@@ -37,6 +39,8 @@ def _search_agent(
     cooperative_movegen_deadline: bool = False,
     decision_deadline_reserve_ms: float = 0.0,
     exact_endgame_tile_threshold: int = 6,
+    exact_endgame_keep_completed_action: bool = False,
+    exact_endgame_root_order: int = 0,
     opponent_rack_model: str = "uniform",
     reply_eval: str = "max_score",
     rollout_utility: str = "legacy",
@@ -93,6 +97,8 @@ def _search_agent(
         rollout_depth=rollout_depth,
         rollout_depth_ms_cap=rollout_depth_ms_cap,
         exact_endgame_tile_threshold=exact_endgame_tile_threshold,
+        exact_endgame_keep_completed_action=exact_endgame_keep_completed_action,
+        exact_endgame_root_order=exact_endgame_root_order,
         opponent_rack_model=opponent_rack_model,
         reject_score_sacrifice_override=True,
         candidate_pool=candidate_pool,
@@ -164,6 +170,8 @@ def play_search_vs_macondo(
     search_cooperative_movegen_deadline: bool = False,
     search_decision_deadline_reserve_ms: float = 0.0,
     search_exact_endgame_tile_threshold: int = 6,
+    search_exact_endgame_keep_completed_action: bool = False,
+    search_exact_endgame_root_order: int = 0,
     search_opponent_rack_model: str = "uniform",
     search_reply_eval: str = "max_score",
     search_rollout_utility: str = "legacy",
@@ -212,12 +220,35 @@ def play_search_vs_macondo(
     search_gumbel_root_policy_improvement: bool = False,
     turn_observer: Callable[[dict], None] | None = None,
     turn_observer_capture_search_rack: bool = False,
+    turn_observer_capture_macondo_rack: bool = False,
+    preserve_agent_racks_across_seat_swap: bool = False,
 ) -> dict:
     """Search sits on even ``game_index`` (match_eval seat rule)."""
     spec = opponent_spec or get_macondo_opponent(opponent_id)
+    if turn_observer_capture_search_rack and turn_observer_capture_macondo_rack:
+        raise ValueError("capture only one actor rack per turn telemetry stream")
+    if (turn_observer_capture_search_rack or turn_observer_capture_macondo_rack) and turn_observer is None:
+        raise ValueError("rack capture requires turn telemetry")
     game = Game.new(lexicon, seed=game_seed)
     search_seat = 0 if game_index % 2 == 0 else 1
+    if preserve_agent_racks_across_seat_swap and game_index % 2 == 1:
+        game.racks[0], game.racks[1] = game.racks[1], game.racks[0]
+        game.assert_tile_invariant()
     macondo_seat = 1 - search_seat
+    initial_search_rack_fingerprint = None
+    initial_opponent_rack_fingerprint = None
+    initial_remaining_bag_fingerprint = None
+    if preserve_agent_racks_across_seat_swap:
+        initial_search_rack_fingerprint = hashlib.sha256(
+            rack_token(game.racks[search_seat]).encode("ascii")
+        ).hexdigest()
+        initial_opponent_rack_fingerprint = hashlib.sha256(
+            rack_token(game.racks[macondo_seat]).encode("ascii")
+        ).hexdigest()
+        ordered_bag = "".join(tile.token() for tile in game.bag)
+        initial_remaining_bag_fingerprint = hashlib.sha256(
+            ordered_bag.encode("ascii")
+        ).hexdigest()
     search = _search_agent(
         game_seed,
         candidates=search_candidates,
@@ -225,6 +256,8 @@ def play_search_vs_macondo(
         rollout_depth=search_rollout_depth,
         rollout_depth_ms_cap=search_rollout_depth_ms_cap,
         exact_endgame_tile_threshold=search_exact_endgame_tile_threshold,
+        exact_endgame_keep_completed_action=search_exact_endgame_keep_completed_action,
+        exact_endgame_root_order=search_exact_endgame_root_order,
         opponent_rack_model=search_opponent_rack_model,
         reply_eval=search_reply_eval,
         rollout_utility=search_rollout_utility,
@@ -303,6 +336,15 @@ def play_search_vs_macondo(
                 "agent_id": "search" if event["player"] == search_seat else spec.opponent_id,
                 "spread_search_before": before[search_seat] - before[macondo_seat],
                 "spread_search_after": after[search_seat] - after[macondo_seat],
+                **(
+                    {
+                        "initial_search_rack_fingerprint": initial_search_rack_fingerprint,
+                        "initial_opponent_rack_fingerprint": initial_opponent_rack_fingerprint,
+                        "initial_remaining_bag_fingerprint": initial_remaining_bag_fingerprint,
+                    }
+                    if preserve_agent_racks_across_seat_swap
+                    else {}
+                ),
             }
         )
 
@@ -314,6 +356,8 @@ def play_search_vs_macondo(
         rack_capture_player=(
             search_seat
             if turn_observer is not None and turn_observer_capture_search_rack
+            else macondo_seat
+            if turn_observer is not None and turn_observer_capture_macondo_rack
             else None
         ),
     )

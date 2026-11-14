@@ -1,0 +1,395 @@
+{
+  "experiment_id": "M-606",
+  "classification": "helper feasibility only; no strength inference",
+  "original_block": {
+    "freeze": "M-606_implementation_freeze.json",
+    "raw": "M-606_bounded_inference_probe.json",
+    "disposition": "INVALID_FOR_INFERENCE: M531 CGP omitted move history; preserve rows; no pooling",
+    "unset_control_pairs": 3,
+    "matching_moves": 2,
+    "strict_parity_gate_pass": false,
+    "bounded_calls": 9,
+    "nonempty_posteriors": 0
+  },
+  "corrected_block": {
+    "freeze": "M-606_history_implementation_freeze.json",
+    "raw": "M-606_history_bounded_inference_probe.json",
+    "rows": [
+      {
+        "budget": 1,
+        "repeat": 0,
+        "history_parity_pass": true,
+        "return_code": 0,
+        "timed_out": false,
+        "process_wall_seconds": 3.1266369000077248,
+        "context_error": "context deadline exceeded",
+        "bestplay_elapsed_seconds": 2.9833974,
+        "infer_elapsed_seconds": 0.8644184,
+        "sim_count": 1,
+        "posterior_racks": 267,
+        "posterior_complete": true,
+        "play": "13F CENTRA.S"
+      },
+      {
+        "budget": 1,
+        "repeat": 1,
+        "history_parity_pass": true,
+        "return_code": 0,
+        "timed_out": false,
+        "process_wall_seconds": 3.1285401999484748,
+        "context_error": "context deadline exceeded",
+        "bestplay_elapsed_seconds": 3.0435453,
+        "infer_elapsed_seconds": 0.7685443,
+        "sim_count": 1,
+        "posterior_racks": 267,
+        "posterior_complete": true,
+        "play": "13F CENTRA.S"
+      },
+      {
+        "budget": 1,
+        "repeat": 2,
+        "history_parity_pass": true,
+        "return_code": 0,
+        "timed_out": false,
+        "process_wall_seconds": 3.1828065998852253,
+        "context_error": "context deadline exceeded",
+        "bestplay_elapsed_seconds": 3.1037627,
+        "infer_elapsed_seconds": 0.6955411,
+        "sim_count": 1,
+        "posterior_racks": 267,
+        "posterior_complete": true,
+        "play": "13F CENTRA.S"
+      },
+      {
+        "budget": 5,
+        "repeat": 0,
+        "history_parity_pass": true,
+        "return_code": 0,
+        "timed_out": false,
+        "process_wall_seconds": 3.162798000033945,
+        "context_error": "context deadline exceeded",
+        "bestplay_elapsed_seconds": 3.0919557,
+        "infer_elapsed_seconds": 2.9863154,
+        "sim_count": 5,
+        "posterior_racks": 267,
+        "posterior_complete": true,
+        "play": "13H CANT.E"
+      },
+      {
+        "budget": 5,
+        "repeat": 1,
+        "history_parity_pass": true,
+        "return_code": 0,
+        "timed_out": false,
+        "process_wall_seconds": 3.193643500097096,
+        "context_error": "context deadline exceeded",
+        "bestplay_elapsed_seconds": 3.1191757,
+        "infer_elapsed_seconds": 3.0123403,
+        "sim_count": 5,
+        "posterior_racks": 267,
+        "posterior_complete": true,
+        "play": "13H CANT.E"
+      },
+      {
+        "budget": 5,
+        "repeat": 2,
+        "history_parity_pass": true,
+        "return_code": 0,
+        "timed_out": false,
+        "process_wall_seconds": 3.6340747999493033,
+        "context_error": "context deadline exceeded",
+        "bestplay_elapsed_seconds": 3.5644486,
+        "infer_elapsed_seconds": 3.4396671,
+        "sim_count": 5,
+        "posterior_racks": 267,
+        "posterior_complete": true,
+        "play": "13H CANT.E"
+      },
+      {
+        "budget": 10,
+        "repeat": 0,
+        "history_parity_pass": true,
+        "return_code": 0,
+        "timed_out": false,
+        "process_wall_seconds": 7.176854700082913,
+        "context_error": "context deadline exceeded",
+        "bestplay_elapsed_seconds": 7.1002454,
+        "infer_elapsed_seconds": 6.941536,
+        "sim_count": 10,
+        "posterior_racks": 266,
+        "posterior_complete": true,
+        "play": "I8 T.N"
+      },
+      {
+        "budget": 10,
+        "repeat": 1,
+        "history_parity_pass": true,
+        "return_code": 0,
+        "timed_out": false,
+        "process_wall_seconds": 7.055278500076383,
+        "context_error": "context deadline exceeded",
+        "bestplay_elapsed_seconds": 6.9797836,
+        "infer_elapsed_seconds": 6.8518386,
+        "sim_count": 10,
+        "posterior_racks": 266,
+        "posterior_complete": true,
+        "play": "I8 T.N"
+      },
+      {
+        "budget": 10,
+        "repeat": 2,
+        "history_parity_pass": true,
+        "return_code": 0,
+        "timed_out": false,
+        "process_wall_seconds": 6.494569400092587,
+        "context_error": "context deadline exceeded",
+        "bestplay_elapsed_seconds": 6.4167298,
+        "infer_elapsed_seconds": 6.2968496,
+        "sim_count": 10,
+        "posterior_racks": 266,
+        "posterior_complete": true,
+        "play": "I8 T.N"
+      }
+    ],
+    "history_parity_all": true,
+    "nonempty_posterior_calls": 9,
+    "completion_gate_pass": true,
+    "calls_with_decision_deadline_expiry": 9,
+    "clock_feasible_budget_selected": null,
+    "reason_no_budget_selected": "all nine calls expired the registered 3-second decision context; process-returned fallback is not a completed decision"
+  },
+  "integrity": [
+    {
+      "freeze": "M-606_implementation_freeze.json",
+      "sha256": "5552681ab231db6e68abdc00b29a778b18a8e6fb2aa22e7dd9d427afa85188b4",
+      "checks": [
+        {
+          "path": "ai-vault-scrabble/AI_Vault/experiments/M-606_bounded_inference_helper_preregistration.md",
+          "expected": "e5e8f74e87ed0f63de685844c3712473a9cd865b173f55f508d955e36a53d896",
+          "actual": "e5e8f74e87ed0f63de685844c3712473a9cd865b173f55f508d955e36a53d896",
+          "match": true
+        },
+        {
+          "path": "ai-vault-scrabble/AI_Vault/experiments/M-531_implementation_freeze.json",
+          "expected": "333c981de635fa8a7c1f58a413a3c843ef7fe229fea48a7647c8e8590535c105",
+          "actual": "333c981de635fa8a7c1f58a413a3c843ef7fe229fea48a7647c8e8590535c105",
+          "match": true
+        },
+        {
+          "path": "ai-vault-scrabble/AI_Vault/experiments/M-530_panel.jsonl",
+          "expected": "e765bbc3cfc99e8a043d676ac609289049d6ac145cf7babb1b049bc91d1835ec",
+          "actual": "e765bbc3cfc99e8a043d676ac609289049d6ac145cf7babb1b049bc91d1835ec",
+          "match": true
+        },
+        {
+          "path": "mitsake/cmd/macondo-cgp-bot-v0.13.9-bounded/main.go",
+          "expected": "52278338a6b3171190d67fb471c92e8ec6bec68c6e4d09dfb61e12bc1075f2c4",
+          "actual": "52278338a6b3171190d67fb471c92e8ec6bec68c6e4d09dfb61e12bc1075f2c4",
+          "match": true
+        },
+        {
+          "path": "mitsake/cmd/macondo-cgp-bot-v0.13.9-bounded/go.mod",
+          "expected": "d1ada8dca24d32238a54c25421ccae08443ef68db0e014103d216156abd27edf",
+          "actual": "d1ada8dca24d32238a54c25421ccae08443ef68db0e014103d216156abd27edf",
+          "match": true
+        },
+        {
+          "path": "mitsake/cmd/macondo-cgp-bot-v0.13.9-bounded/go.sum",
+          "expected": "792fdf1ff165a87c6623f6bae02b668adf33e60aacd80dfedb92d18c783ca620",
+          "actual": "792fdf1ff165a87c6623f6bae02b668adf33e60aacd80dfedb92d18c783ca620",
+          "match": true
+        },
+        {
+          "path": "mitsake/scripts/m531_macondo_bot_inventory_audit.py",
+          "expected": "8b851ed961cccb50d4da513abbbb25178036d89dfcf47c28e4a8c6107beb9ec7",
+          "actual": "8b851ed961cccb50d4da513abbbb25178036d89dfcf47c28e4a8c6107beb9ec7",
+          "match": true
+        },
+        {
+          "path": "mitsake/scripts/m606_bounded_macondo_inference_probe.py",
+          "expected": "f6f9470f3a7bd32824c8d4b54013d036c210b5a183f6c7851a56a1e9f21e179f",
+          "actual": "f6f9470f3a7bd32824c8d4b54013d036c210b5a183f6c7851a56a1e9f21e179f",
+          "match": true
+        },
+        {
+          "path": "mitsake/scripts/m606_freeze_helper_inputs.py",
+          "expected": "85f7d446ad23251abfe5669976dc04cd286bded7064af80b917d22932d83e966",
+          "actual": "85f7d446ad23251abfe5669976dc04cd286bded7064af80b917d22932d83e966",
+          "match": true
+        },
+        {
+          "path": ".tools/macondo-cgp-bot-v0.13.9-cgo-1p2.exe",
+          "expected": "7cae5b03766c291a93920b665a79f4739d152a55a9d3b2e58f86de6dcebf2169",
+          "actual": "7cae5b03766c291a93920b665a79f4739d152a55a9d3b2e58f86de6dcebf2169",
+          "match": true
+        },
+        {
+          "path": ".tools/macondo-cgp-bot-v0.13.9-bounded.exe",
+          "expected": "798455337b72b59a7e8111bdbe5a301af165b7acb26686394e8f09dc88b9a984",
+          "actual": "798455337b72b59a7e8111bdbe5a301af165b7acb26686394e8f09dc88b9a984",
+          "match": true
+        },
+        {
+          "path": ".tools/macondo-v0.13.9/macondo.exe",
+          "expected": "25d0cca69144b2f309fdb80ae1d56c311f6a996b06c41b1c1bd52d2c8220e070",
+          "actual": "25d0cca69144b2f309fdb80ae1d56c311f6a996b06c41b1c1bd52d2c8220e070",
+          "match": true
+        },
+        {
+          "path": ".tools/onnxruntime-v1.29.1/onnxruntime-win-x64-1.29.1/lib/onnxruntime.dll",
+          "expected": "69661b4cd486730c1b3daeff339bbedd5cb894658ccc88886474b815fbe23e8b",
+          "actual": "69661b4cd486730c1b3daeff339bbedd5cb894658ccc88886474b815fbe23e8b",
+          "match": true
+        }
+      ],
+      "all_match": true
+    },
+    {
+      "freeze": "M-606_history_implementation_freeze.json",
+      "sha256": "e1a2d7257fba0384e54cce925745bdcaadeaeb6e6e89e429c045d44af8b2e5dd",
+      "checks": [
+        {
+          "path": "ai-vault-scrabble/AI_Vault/experiments/M-606_bounded_inference_helper_preregistration.md",
+          "expected": "e5e8f74e87ed0f63de685844c3712473a9cd865b173f55f508d955e36a53d896",
+          "actual": "e5e8f74e87ed0f63de685844c3712473a9cd865b173f55f508d955e36a53d896",
+          "match": true
+        },
+        {
+          "path": "ai-vault-scrabble/AI_Vault/experiments/M-606_fixture_correction_amendment.md",
+          "expected": "b9b3e64e291e01f00d2a5f9e2be026d5bc45c1c1a103866f5956bc271d7cee33",
+          "actual": "b9b3e64e291e01f00d2a5f9e2be026d5bc45c1c1a103866f5956bc271d7cee33",
+          "match": true
+        },
+        {
+          "path": "ai-vault-scrabble/AI_Vault/experiments/M-539_implementation_freeze.json",
+          "expected": "b862f45609c4bd70d4a4150861c8cef58a7f2941605dfcedd8773713e2690c15",
+          "actual": "b862f45609c4bd70d4a4150861c8cef58a7f2941605dfcedd8773713e2690c15",
+          "match": true
+        },
+        {
+          "path": "ai-vault-scrabble/AI_Vault/experiments/M-539_fixtures/fixture_manifest.json",
+          "expected": "71c7f3279287b4327d5d279a9b5f39cf21ef39cdb8d94c2788a0487f09a1f247",
+          "actual": "71c7f3279287b4327d5d279a9b5f39cf21ef39cdb8d94c2788a0487f09a1f247",
+          "match": true
+        },
+        {
+          "path": "ai-vault-scrabble/AI_Vault/experiments/M-539_fixtures/seed20269678_game0.cgp",
+          "expected": "60270e194fcacae9718de05d4a51a4c8ba060a1a437f2831759cbd64fd20662d",
+          "actual": "60270e194fcacae9718de05d4a51a4c8ba060a1a437f2831759cbd64fd20662d",
+          "match": true
+        },
+        {
+          "path": "ai-vault-scrabble/AI_Vault/experiments/M-539_fixtures/seed20269678_game0.gcg",
+          "expected": "3594ca8fe1f75eda4e2e77966e68b34809e53ae8e9a2056733e5f5a1d2f8b8cc",
+          "actual": "3594ca8fe1f75eda4e2e77966e68b34809e53ae8e9a2056733e5f5a1d2f8b8cc",
+          "match": true
+        },
+        {
+          "path": "ai-vault-scrabble/AI_Vault/experiments/M-539_fixtures/true_leaves.json",
+          "expected": "70d9701beb075559d4b9805e39bba9cac2f000fb4108108f0ab8e67a69767f1b",
+          "actual": "70d9701beb075559d4b9805e39bba9cac2f000fb4108108f0ab8e67a69767f1b",
+          "match": true
+        },
+        {
+          "path": "mitsake/cmd/macondo-cgp-bot-v0.13.9-budget-score/main.go",
+          "expected": "5059d9e973fe6a04b49774c051eec0a7cac6e24d832522811771b2243c587900",
+          "actual": "5059d9e973fe6a04b49774c051eec0a7cac6e24d832522811771b2243c587900",
+          "match": true
+        },
+        {
+          "path": "mitsake/cmd/macondo-cgp-bot-v0.13.9-budget-score/go.mod",
+          "expected": "6718e05ac9cb796d130c30f76c6003bf22fc082d9ae87fdff848dfc66d42a6a6",
+          "actual": "6718e05ac9cb796d130c30f76c6003bf22fc082d9ae87fdff848dfc66d42a6a6",
+          "match": true
+        },
+        {
+          "path": "mitsake/cmd/macondo-cgp-bot-v0.13.9-budget-score/go.sum",
+          "expected": "792fdf1ff165a87c6623f6bae02b668adf33e60aacd80dfedb92d18c783ca620",
+          "actual": "792fdf1ff165a87c6623f6bae02b668adf33e60aacd80dfedb92d18c783ca620",
+          "match": true
+        },
+        {
+          "path": "mitsake/cmd/macondo-cgp-bot-v0.13.9-bounded-history/main.go",
+          "expected": "0978490aaf385a8b199e4a3411aaa7c7326ae81b4e64c655178b0bd5d7d95cbd",
+          "actual": "0978490aaf385a8b199e4a3411aaa7c7326ae81b4e64c655178b0bd5d7d95cbd",
+          "match": true
+        },
+        {
+          "path": "mitsake/cmd/macondo-cgp-bot-v0.13.9-bounded-history/go.mod",
+          "expected": "6718e05ac9cb796d130c30f76c6003bf22fc082d9ae87fdff848dfc66d42a6a6",
+          "actual": "6718e05ac9cb796d130c30f76c6003bf22fc082d9ae87fdff848dfc66d42a6a6",
+          "match": true
+        },
+        {
+          "path": "mitsake/cmd/macondo-cgp-bot-v0.13.9-bounded-history/go.sum",
+          "expected": "792fdf1ff165a87c6623f6bae02b668adf33e60aacd80dfedb92d18c783ca620",
+          "actual": "792fdf1ff165a87c6623f6bae02b668adf33e60aacd80dfedb92d18c783ca620",
+          "match": true
+        },
+        {
+          "path": "mitsake/scripts/m606_bounded_macondo_inference_probe.py",
+          "expected": "f6f9470f3a7bd32824c8d4b54013d036c210b5a183f6c7851a56a1e9f21e179f",
+          "actual": "f6f9470f3a7bd32824c8d4b54013d036c210b5a183f6c7851a56a1e9f21e179f",
+          "match": true
+        },
+        {
+          "path": "mitsake/scripts/m606_freeze_helper_inputs.py",
+          "expected": "85f7d446ad23251abfe5669976dc04cd286bded7064af80b917d22932d83e966",
+          "actual": "85f7d446ad23251abfe5669976dc04cd286bded7064af80b917d22932d83e966",
+          "match": true
+        },
+        {
+          "path": "mitsake/scripts/m606_bounded_history_inference_probe.py",
+          "expected": "df7f6f595899b8177a29649389d1d4587774f48942226465ff555a0912b7d0ca",
+          "actual": "df7f6f595899b8177a29649389d1d4587774f48942226465ff555a0912b7d0ca",
+          "match": true
+        },
+        {
+          "path": "mitsake/scripts/m606_freeze_history_probe.py",
+          "expected": "33aea49bc67bd1a81910da80924403459fb4bcafad14d213c88b123178afe707",
+          "actual": "33aea49bc67bd1a81910da80924403459fb4bcafad14d213c88b123178afe707",
+          "match": true
+        },
+        {
+          "path": ".tools/macondo-v0.13.9-rangefinder-telemetry/ai/bot/elite.go",
+          "expected": "73ae82f0aacc5c00900ccfc857addeacec37ece02e64c8fb9da06469063e8303",
+          "actual": "73ae82f0aacc5c00900ccfc857addeacec37ece02e64c8fb9da06469063e8303",
+          "match": true
+        },
+        {
+          "path": ".tools/macondo-v0.13.9-rangefinder-telemetry/ai/bot/bot_player.go",
+          "expected": "e040f778d204af4f6545575404b4418f1750e3bfd65e26502fa3a6ecdf32fec6",
+          "actual": "e040f778d204af4f6545575404b4418f1750e3bfd65e26502fa3a6ecdf32fec6",
+          "match": true
+        },
+        {
+          "path": ".tools/macondo-cgp-bot-v0.13.9-budget-score.exe",
+          "expected": "a35f7eeb5162e4094208073f0044a0ddcb01338c86443787188ae3ce72b3711f",
+          "actual": "a35f7eeb5162e4094208073f0044a0ddcb01338c86443787188ae3ce72b3711f",
+          "match": true
+        },
+        {
+          "path": ".tools/macondo-v0.13.9/macondo.exe",
+          "expected": "25d0cca69144b2f309fdb80ae1d56c311f6a996b06c41b1c1bd52d2c8220e070",
+          "actual": "25d0cca69144b2f309fdb80ae1d56c311f6a996b06c41b1c1bd52d2c8220e070",
+          "match": true
+        },
+        {
+          "path": ".tools/onnxruntime-v1.29.1/onnxruntime-win-x64-1.29.1/lib/onnxruntime.dll",
+          "expected": "69661b4cd486730c1b3daeff339bbedd5cb894658ccc88886474b815fbe23e8b",
+          "actual": "69661b4cd486730c1b3daeff339bbedd5cb894658ccc88886474b815fbe23e8b",
+          "match": true
+        },
+        {
+          "path": ".tools\\macondo-cgp-bot-v0.13.9-bounded-history.exe",
+          "expected": "135f707e549e4120ce39525d6c36a53934e4355cd69dbfbc10ba269de4cd7b72",
+          "actual": "135f707e549e4120ce39525d6c36a53934e4355cd69dbfbc10ba269de4cd7b72",
+          "match": true
+        }
+      ],
+      "all_match": true
+    }
+  ],
+  "strength_inference": false,
+  "production_default_changed": false
+}

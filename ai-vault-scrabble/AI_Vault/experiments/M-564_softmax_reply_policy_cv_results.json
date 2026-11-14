@@ -1,0 +1,154 @@
+{
+  "experiment_id": "M-564",
+  "status": "EXPLORATORY_GROUPED_CV_COMPLETE",
+  "interpretation": "exploratory model selection only; no independent confirmation or strength claim",
+  "dataset": "M563 only; 20 complete Macondo v0.13.9 SIMMING_BOT 12-second-context games",
+  "turn_stream_sha256": "3c44fbe4bd14a66008a411b547e1a638169949447e5cb14123411839d22dd0d4",
+  "analysis_freeze_sha256": "7d55489f2d7906576644d9c4d8cfa6e28bc6aaee1cf079115a17422826489e8a",
+  "plays": 239,
+  "exchanges_excluded": 16,
+  "terminal_playout_settlements_separated": 17,
+  "primary": {
+    "mean_per_game_heldout_loglikelihood_gain_nats_per_play": 0.49046359604156997,
+    "game_cluster_bootstrap_ci95": [
+      0.2901488044926679,
+      0.6932828089101017
+    ],
+    "support_lower_ci_gt_0_05": true,
+    "falsification_upper_ci_le_0": false
+  },
+  "grouped_folds": [
+    {
+      "fold": 0,
+      "held_out_games": [
+        0,
+        5,
+        10,
+        15
+      ],
+      "training_plays": 195,
+      "held_out_plays": 44,
+      "score_only_model": {
+        "train_log_likelihood": -854.8445727692541,
+        "lambda": 0.0,
+        "temperature": 8.0
+      },
+      "mixed_model": {
+        "train_log_likelihood": -739.5103505914947,
+        "lambda": 1.0,
+        "temperature": 4.0
+      }
+    },
+    {
+      "fold": 1,
+      "held_out_games": [
+        1,
+        6,
+        11,
+        16
+      ],
+      "training_plays": 190,
+      "held_out_plays": 49,
+      "score_only_model": {
+        "train_log_likelihood": -805.8150555735532,
+        "lambda": 0.0,
+        "temperature": 8.0
+      },
+      "mixed_model": {
+        "train_log_likelihood": -681.6424584901533,
+        "lambda": 1.0,
+        "temperature": 4.0
+      }
+    },
+    {
+      "fold": 2,
+      "held_out_games": [
+        2,
+        7,
+        12,
+        17
+      ],
+      "training_plays": 188,
+      "held_out_plays": 51,
+      "score_only_model": {
+        "train_log_likelihood": -811.6740549369889,
+        "lambda": 0.0,
+        "temperature": 8.0
+      },
+      "mixed_model": {
+        "train_log_likelihood": -697.8776012886876,
+        "lambda": 1.0,
+        "temperature": 4.0
+      }
+    },
+    {
+      "fold": 3,
+      "held_out_games": [
+        3,
+        8,
+        13,
+        18
+      ],
+      "training_plays": 190,
+      "held_out_plays": 49,
+      "score_only_model": {
+        "train_log_likelihood": -813.0914199199656,
+        "lambda": 0.0,
+        "temperature": 8.0
+      },
+      "mixed_model": {
+        "train_log_likelihood": -719.7108562879479,
+        "lambda": 1.0,
+        "temperature": 8.0
+      }
+    },
+    {
+      "fold": 4,
+      "held_out_games": [
+        4,
+        9,
+        14,
+        19
+      ],
+      "training_plays": 193,
+      "held_out_plays": 46,
+      "score_only_model": {
+        "train_log_likelihood": -784.5170938399988,
+        "lambda": 0.0,
+        "temperature": 8.0
+      },
+      "mixed_model": {
+        "train_log_likelihood": -685.7835441533426,
+        "lambda": 1.0,
+        "temperature": 4.0
+      }
+    }
+  ],
+  "per_game_heldout_mean_loglikelihood_gain": {
+    "0": 0.6970552040549111,
+    "1": 0.0657938673526114,
+    "2": 0.6996816303177462,
+    "3": 0.3721580176677603,
+    "4": -0.4009692760256827,
+    "5": 0.610938206397309,
+    "6": 0.3905317372562511,
+    "7": -0.16062149761817074,
+    "8": 0.9556491579271845,
+    "9": 1.1232565446536193,
+    "10": -0.17100266542783607,
+    "11": 0.21279247893183376,
+    "12": 0.918009898380325,
+    "13": 0.9753373562650814,
+    "14": 1.417847879138578,
+    "15": 0.5469384502787362,
+    "16": 0.11074143825565286,
+    "17": 0.3766307435782178,
+    "18": 0.26752902109747617,
+    "19": 0.8009737283497937
+  },
+  "descriptive_mean_score_regret": 12.564853556485355,
+  "inputs_sha256": {
+    "turns": "3c44fbe4bd14a66008a411b547e1a638169949447e5cb14123411839d22dd0d4"
+  },
+  "elapsed_seconds": 39.83821430010721
+}

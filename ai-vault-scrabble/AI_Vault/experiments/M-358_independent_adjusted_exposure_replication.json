@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "experiment_id": "M-358",
+  "purpose": "independent-cohort adjusted exposure replication; not strength evidence",
+  "m357_sha256": "824ef688f83f517a81b09fc047945bc41b5e45a8c68f63f62e5cdb606a9c7e37",
+  "trace_sha256": "007e5158d41034020cbb8c9341b80e0e6f226c46219c5d532e206aaee989085a",
+  "script_sha256": "747316aaeab70308fe022edbbf7e86fde495e473fcaafd477f32024b6d18d2a7",
+  "positions": 222,
+  "game_clusters": 20,
+  "decision_elapsed_ge_6000ms_positions": 127,
+  "decision_elapsed_max_ms": 18157.064,
+  "adjusted_partial_spearman_exposure_vs_raw_reply": 0.22849665555650114,
+  "adjusted_exposure_game_cluster_bootstrap_ci95": [
+    0.07301713442455661,
+    0.3719902507277049
+  ],
+  "adjusted_partial_spearman_equity_vs_raw_reply_comparator": 0.02408687957197466,
+  "elapsed_strata": {
+    "below_6000ms": {
+      "positions": 95,
+      "spearman_exposure_vs_raw_reply": 0.3637612100733327,
+      "spearman_equity_vs_raw_reply": 0.23612754491961854
+    },
+    "at_least_6000ms": {
+      "positions": 127,
+      "spearman_exposure_vs_raw_reply": 0.23759298995861838,
+      "spearman_equity_vs_raw_reply": 0.015288674882765873
+    }
+  },
+  "elapsed_strata_exposure_spearman_difference_high_minus_low": -0.1261682201147143,
+  "bootstrap_requested": 10000,
+  "bootstrap_completed": 10000,
+  "adjusted_replication_signal": true,
+  "wall_seconds": 35.57312159985304
+}

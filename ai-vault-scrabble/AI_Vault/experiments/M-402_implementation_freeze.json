@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "experiment_id": "M-402",
+  "purpose": "precollection source/native/lexicon freeze; no panel outcomes read",
+  "preregistration": "ai-vault-scrabble/AI_Vault/experiments/M-402_batched_softmax_fresh_screen_preregistration.md",
+  "settings": {
+    "seeds": [
+      20267100,
+      20267104
+    ],
+    "games_per_arm": 5,
+    "opponent": "macondo-simming",
+    "macondo_bot_code": "SIMMING_BOT",
+    "lexicon": "nwl23",
+    "candidate_count": 12,
+    "trials": 48,
+    "depth": 2,
+    "decision_deadline_ms": 6000,
+    "reserve_ms": 250,
+    "rack_model_control": "uniform",
+    "rack_model_treatment": "observed_play_softmax_posterior",
+    "posterior_particles": 64,
+    "temperature": 3.0,
+    "normalized_all_legal_moves": true,
+    "batched_native_likelihood": true,
+    "rollout_utility": "legacy",
+    "transition": "legacy",
+    "objective": "spread",
+    "exact_endgame_tile_threshold": 6
+  },
+  "tests": "17 focused tests passed: test_ex279_softmax_posterior.py and test_observed_play_posterior.py",
+  "files": [
+    {
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-402_batched_softmax_fresh_screen_preregistration.md",
+      "sha256": "c3b9368e35326c0cccf2bec5fb7a35505471e4f5d843d4e6c6f8d0b3a2c06407"
+    },
+    {
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-402_paradigm_shift_notes.md",
+      "sha256": "20cbe4383d446087daa935a69f90e667c8fbd50c36872b6d63685edbecd36b5e"
+    },
+    {
+      "path": "mitsake/.venv/Lib/site-packages/scrabble_native/__init__.py",
+      "sha256": "b9fe3702d508f4551ff983392c5d74e5e56395e80146a298f8a1a149d9f2038b"
+    },
+    {
+      "path": "mitsake/lexicons/nwl23.txt",
+      "sha256": "fe303b9bee29cfe56415913e8c16bdc7c457631297bb1b74d242b16461dd540b"
+    },
+    {
+      "path": "mitsake/scrabble_engine/agents.py",
+      "sha256": "c5835729f82cccd3ea9b8c9c31400a6fc61c8cf632b87986881e7df099d51877"
+    },
+    {
+      "path": "mitsake/scrabble_engine/native_bridge.py",
+      "sha256": "f8ed4f05178ad4ecaaf8ec7dff5f3edab844a424ff33c20f262340c349098a84"
+    },
+    {
+      "path": "mitsake/scrabble_engine/opponent_belief.py",
+      "sha256": "4a8f43380d1ef389e795843c0499b63f82b0cc9f12aa5754e436a39c1b98f751"
+    },
+    {
+      "path": "mitsake/scrabble_native/src/lib.rs",
+      "sha256": "2e797fd1ccb1fd458c8277391319044d64faf123d22d18471a0d54212106090d"
+    },
+    {
+      "path": "mitsake/scripts/ex043_macondo_panel.py",
+      "sha256": "87ca68fc46079ede4c3342a56f4a1548cf06f20205f67b7018f597f1a71fcfef"
+    },
+    {
+      "path": "mitsake/scripts/m310_live_data_audit.py",
+      "sha256": "719c2135d712ccce5a6983ea4010f6dc2c3a812dd6dccfb309c1fc9204b5a124"
+    },
+    {
+      "path": "mitsake/scripts/m316_batched_softmax_timing.py",
+      "sha256": "64e67f65457c070ed51a11a3d3ccbb559366c3c6962397518ab3d6557b20282b"
+    },
+    {
+      "path": "mitsake/tests/test_ex279_softmax_posterior.py",
+      "sha256": "c5400793ef2506621bc47efc02fa4c771f6a0ad15d92fa3fd2102c545b84aed6"
+    },
+    {
+      "path": "mitsake/tests/test_observed_play_posterior.py",
+      "sha256": "f2b5d85cc5ca89bf48f24c41b0dde6b8974d66f3c2e46c7b467d71efefa36d92"
+    }
+  ]
+}

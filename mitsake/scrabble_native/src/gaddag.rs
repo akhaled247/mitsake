@@ -3,9 +3,9 @@
 use crate::board::{
     board_empty, cell_letter, coord, cross_mask_index, BLANK_RACK_IDX, BOARD_SIZE, CELLS, CENTER,
 };
-use crate::kwg::{Kwg, ACCEPTS, ARC_MASK, IS_END};
-use crate::movegen::AllPlaysResult;
-use crate::score::placement_scored_play;
+use crate::kwg::{Kwg, WideKwg};
+use crate::movegen::{AllPlaysResult, BestPlayResult};
+use crate::score::{beats_incumbent, placement_scored_play, ScoredPlacement};
 use crate::trie::Trie;
 use std::collections::HashSet;
 
@@ -13,9 +13,77 @@ const TRIVIAL_CROSS_MASK: u32 = (1u32 << 26) - 1;
 
 type StripCell = Option<(u8, bool)>;
 
-struct GordonCtx<'a> {
+trait GaddagAutomaton {
+    type Node: Copy;
+    fn node(&self, index: usize) -> Self::Node;
+    fn node_count(&self) -> usize;
+    fn tile(node: Self::Node) -> u64;
+    fn arc(node: Self::Node) -> usize;
+    fn is_end(node: Self::Node) -> bool;
+    fn accepts(node: Self::Node) -> bool;
+    fn root(&self) -> usize;
+    fn next(&self, node_idx: usize, machine: u64) -> usize;
+}
+
+impl GaddagAutomaton for WideKwg {
+    type Node = u64;
+    fn node(&self, index: usize) -> u64 {
+        self.nodes[index]
+    }
+    fn node_count(&self) -> usize {
+        self.nodes.len()
+    }
+    fn tile(node: u64) -> u64 {
+        WideKwg::tile(node)
+    }
+    fn arc(node: u64) -> usize {
+        WideKwg::arc(node)
+    }
+    fn is_end(node: u64) -> bool {
+        WideKwg::is_end(node)
+    }
+    fn accepts(node: u64) -> bool {
+        WideKwg::accepts(node)
+    }
+    fn root(&self) -> usize {
+        self.gaddag_root()
+    }
+    fn next(&self, node_idx: usize, machine: u64) -> usize {
+        self.next_node_idx(node_idx, machine)
+    }
+}
+
+impl GaddagAutomaton for Kwg {
+    type Node = u32;
+    fn node(&self, index: usize) -> u32 {
+        self.nodes[index]
+    }
+    fn node_count(&self) -> usize {
+        self.nodes.len()
+    }
+    fn tile(node: u32) -> u64 {
+        u64::from(Kwg::tile(node))
+    }
+    fn arc(node: u32) -> usize {
+        Kwg::arc(node)
+    }
+    fn is_end(node: u32) -> bool {
+        Kwg::is_end(node)
+    }
+    fn accepts(node: u32) -> bool {
+        Kwg::accepts(node)
+    }
+    fn root(&self) -> usize {
+        self.gaddag_root()
+    }
+    fn next(&self, node_idx: usize, machine: u64) -> usize {
+        u32::try_from(machine).map_or(0, |machine| self.next_node_idx(node_idx, machine))
+    }
+}
+
+struct GordonCtx<'a, K: GaddagAutomaton> {
     board: &'a [u8; CELLS],
-    kwg: &'a Kwg,
+    kwg: &'a K,
     trie: &'a Trie,
     cross_masks: &'a [u32],
     horizontal: bool,
@@ -24,7 +92,10 @@ struct GordonCtx<'a> {
     last_anchor_col: usize,
     strip: [StripCell; BOARD_SIZE],
     seen: &'a mut HashSet<Vec<(usize, usize, u8, bool)>>,
-    plays: &'a mut Vec<crate::score::ScoredPlacement>,
+    plays: &'a mut Vec<ScoredPlacement>,
+    best: &'a mut Option<ScoredPlacement>,
+    count: &'a mut i32,
+    best_only: bool,
     tiles_played: i32,
 }
 
@@ -32,7 +103,9 @@ fn gordon_anchors(board: &[u8; CELLS]) -> ([bool; CELLS], [bool; CELLS]) {
     let mut h = [false; CELLS];
     let mut v = [false; CELLS];
     if board_empty(board) {
-        h[CENTER * BOARD_SIZE + CENTER] = true;
+        let center = CENTER * BOARD_SIZE + CENTER;
+        h[center] = true;
+        v[center] = true;
         return (h, v);
     }
     for row in 0..BOARD_SIZE {
@@ -65,13 +138,18 @@ fn cell_at(board: &[u8; CELLS], fixed: usize, index: usize, horizontal: bool) ->
     board[row * BOARD_SIZE + col]
 }
 
-fn cross_mask_at(ctx: &GordonCtx<'_>, index: usize) -> u32 {
+fn cross_mask_at<K: GaddagAutomaton>(ctx: &GordonCtx<'_, K>, index: usize) -> u32 {
     let (row, col) = coord(ctx.fixed, index, ctx.horizontal);
     let idx = cross_mask_index(row, col, ctx.horizontal);
     ctx.cross_masks.get(idx).copied().unwrap_or(0)
 }
 
-fn record_play(ctx: &mut GordonCtx<'_>, leftstrip: usize, rightstrip: usize, unique_play: bool) {
+fn record_play<K: GaddagAutomaton>(
+    ctx: &mut GordonCtx<'_, K>,
+    leftstrip: usize,
+    rightstrip: usize,
+    unique_play: bool,
+) {
     if ctx.tiles_played <= 0 {
         return;
     }
@@ -95,13 +173,24 @@ fn record_play(ctx: &mut GordonCtx<'_>, leftstrip: usize, rightstrip: usize, uni
         let mut key = placed.clone();
         key.sort_by(|a, b| (a.0, a.1, a.2, a.3).cmp(&(b.0, b.1, b.2, b.3)));
         if ctx.seen.insert(key) {
-            ctx.plays.push(scored);
+            *ctx.count += 1;
+            if ctx.best_only {
+                if ctx
+                    .best
+                    .as_ref()
+                    .is_none_or(|incumbent| beats_incumbent(&scored, incumbent))
+                {
+                    *ctx.best = Some(scored);
+                }
+            } else {
+                ctx.plays.push(scored);
+            }
         }
     }
 }
 
-fn go_on(
-    ctx: &mut GordonCtx<'_>,
+fn go_on<K: GaddagAutomaton>(
+    ctx: &mut GordonCtx<'_, K>,
     cur_col: usize,
     letter_idx: u8,
     is_blank: bool,
@@ -144,7 +233,7 @@ fn go_on(
                 unique_play,
             );
         }
-        let separation = ctx.kwg.next_node_idx(new_node_idx, 0);
+        let separation = ctx.kwg.next(new_node_idx, 0);
         if separation != 0 && no_letter_directly_left && ctx.cur_anchor_col < BOARD_SIZE - 1 {
             recursive_gen(
                 ctx,
@@ -184,8 +273,8 @@ fn go_on(
     }
 }
 
-fn recursive_gen(
-    ctx: &mut GordonCtx<'_>,
+fn recursive_gen<K: GaddagAutomaton>(
+    ctx: &mut GordonCtx<'_, K>,
     col: usize,
     rack: &mut [i32; 27],
     node_idx: usize,
@@ -201,20 +290,20 @@ fn recursive_gen(
             Some(v) => v,
             None => return,
         };
-        let machine = (letter_idx + 1) as u32;
-        let nn_idx = ctx.kwg.next_node_idx(node_idx, machine);
+        let machine = (letter_idx + 1) as u64;
+        let nn_idx = ctx.kwg.next(node_idx, machine);
         let mut accepts = false;
         let mut i = node_idx;
         loop {
-            if i >= ctx.kwg.nodes.len() {
+            if i >= ctx.kwg.node_count() {
                 break;
             }
-            let node = ctx.kwg.nodes[i];
-            if Kwg::tile(node) == machine {
-                accepts = Kwg::accepts(node);
+            let node = ctx.kwg.node(i);
+            if K::tile(node) == machine {
+                accepts = K::accepts(node);
                 break;
             }
-            if Kwg::is_end(node) {
+            if K::is_end(node) {
                 break;
             }
             i += 1;
@@ -241,19 +330,18 @@ fn recursive_gen(
     let empty_adjacent = cross_set == TRIVIAL_CROSS_MASK;
     let n_blank = rack[BLANK_RACK_IDX];
 
-    let nodes = &ctx.kwg.nodes;
     let mut i = node_idx;
     loop {
-        if i >= nodes.len() {
+        if i >= ctx.kwg.node_count() {
             break;
         }
-        let node = nodes[i];
-        let tile = node >> 24;
+        let node = ctx.kwg.node(i);
+        let tile = K::tile(node);
         if tile != 0 {
             let letter_idx = (tile - 1) as usize;
             if letter_idx < 26 && (cross_set & (1u32 << letter_idx)) != 0 {
-                let arc = (node & ARC_MASK) as usize;
-                let accepts = node & ACCEPTS != 0;
+                let arc = K::arc(node);
+                let accepts = K::accepts(node);
                 let on_rack = rack[letter_idx];
                 if on_rack > 0 {
                     rack[letter_idx] = on_rack - 1;
@@ -301,28 +389,35 @@ fn recursive_gen(
                 }
             }
         }
-        if node & IS_END != 0 {
+        if K::is_end(node) {
             break;
         }
         i += 1;
     }
 }
 
-fn gen_for_anchor(ctx: &mut GordonCtx<'_>, rack: &mut [i32; 27]) {
+fn gen_for_anchor<K: GaddagAutomaton>(ctx: &mut GordonCtx<'_, K>, rack: &mut [i32; 27]) {
     let col = ctx.cur_anchor_col;
-    let unique_play = !ctx.horizontal;
-    recursive_gen(ctx, col, rack, ctx.kwg.gaddag_root(), col, col, unique_play);
+    // Single-tile plays can be found in either orientation when the
+    // perpendicular word is constrained by existing tiles. Deduplication in
+    // `record_play` makes allowing both traversals safe and avoids dropping
+    // cross-word-only plays.
+    let unique_play = true;
+    recursive_gen(ctx, col, rack, ctx.kwg.root(), col, col, unique_play);
 }
 
-fn gen_by_orientation(
+fn gen_by_orientation<K: GaddagAutomaton>(
     board: &[u8; CELLS],
-    kwg: &Kwg,
+    kwg: &K,
     trie: &Trie,
     cross_masks: &[u32],
     rack: &mut [i32; 27],
     horizontal: bool,
     anchors: &[bool; CELLS],
-    plays: &mut Vec<crate::score::ScoredPlacement>,
+    plays: &mut Vec<ScoredPlacement>,
+    best: &mut Option<ScoredPlacement>,
+    count: &mut i32,
+    best_only: bool,
     seen: &mut HashSet<Vec<(usize, usize, u8, bool)>>,
 ) {
     for fixed in 0..BOARD_SIZE {
@@ -345,6 +440,9 @@ fn gen_by_orientation(
                 strip: [None; BOARD_SIZE],
                 seen: &mut *seen,
                 plays: &mut *plays,
+                best: &mut *best,
+                count: &mut *count,
+                best_only,
                 tiles_played: 0,
             };
             gen_for_anchor(&mut ctx, rack);
@@ -353,17 +451,19 @@ fn gen_by_orientation(
     }
 }
 
-pub fn generate_plays_all_kwg(
+fn generate_plays_all<K: GaddagAutomaton>(
     board: &[u8; CELLS],
     rack_counts: &[i32; 27],
     cross_masks: &[u32],
-    kwg: &Kwg,
+    kwg: &K,
     trie: &Trie,
 ) -> AllPlaysResult {
     let (h_anchors, v_anchors) = gordon_anchors(board);
     let mut rack = *rack_counts;
     let mut seen = HashSet::new();
     let mut plays = Vec::new();
+    let mut best = None;
+    let mut count = 0;
     gen_by_orientation(
         board,
         kwg,
@@ -373,6 +473,9 @@ pub fn generate_plays_all_kwg(
         true,
         &h_anchors,
         &mut plays,
+        &mut best,
+        &mut count,
+        false,
         &mut seen,
     );
     gen_by_orientation(
@@ -384,7 +487,74 @@ pub fn generate_plays_all_kwg(
         false,
         &v_anchors,
         &mut plays,
+        &mut best,
+        &mut count,
+        false,
         &mut seen,
     );
     AllPlaysResult { plays }
+}
+
+pub fn generate_plays_all_wide_gaddag(
+    board: &[u8; CELLS],
+    rack_counts: &[i32; 27],
+    cross_masks: &[u32],
+    kwg: &WideKwg,
+    trie: &Trie,
+) -> AllPlaysResult {
+    generate_plays_all(board, rack_counts, cross_masks, kwg, trie)
+}
+
+pub fn generate_plays_best_wide_gaddag(
+    board: &[u8; CELLS],
+    rack_counts: &[i32; 27],
+    cross_masks: &[u32],
+    kwg: &WideKwg,
+    trie: &Trie,
+) -> BestPlayResult {
+    let (h_anchors, v_anchors) = gordon_anchors(board);
+    let mut rack = *rack_counts;
+    let mut seen = HashSet::new();
+    let mut plays = Vec::new();
+    let mut best = None;
+    let mut count = 0;
+    gen_by_orientation(
+        board,
+        kwg,
+        trie,
+        cross_masks,
+        &mut rack,
+        true,
+        &h_anchors,
+        &mut plays,
+        &mut best,
+        &mut count,
+        true,
+        &mut seen,
+    );
+    gen_by_orientation(
+        board,
+        kwg,
+        trie,
+        cross_masks,
+        &mut rack,
+        false,
+        &v_anchors,
+        &mut plays,
+        &mut best,
+        &mut count,
+        true,
+        &mut seen,
+    );
+    BestPlayResult { best, count }
+}
+
+pub fn generate_plays_all_kwg(
+    board: &[u8; CELLS],
+    rack_counts: &[i32; 27],
+    cross_masks: &[u32],
+    kwg: &Kwg,
+    trie: &Trie,
+) -> AllPlaysResult {
+    generate_plays_all(board, rack_counts, cross_masks, kwg, trie)
 }

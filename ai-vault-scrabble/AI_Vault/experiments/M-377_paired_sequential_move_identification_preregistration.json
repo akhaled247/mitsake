@@ -1,0 +1,103 @@
+{
+  "experiment_id": "M-377",
+  "hypothesis_id": "HY-M377",
+  "status": "PREREGISTERED_IMPLEMENTATION_FROZEN",
+  "registered_at_utc": "2026-11-08T22:31:48Z",
+  "seed_block": [20266679, 20266718],
+  "next_fresh_seed": 20266719,
+  "observation_panel": {
+    "experiment_id": "M-377-observation",
+    "games": 40,
+    "opponent": "macondo-simming",
+    "lexicon": "NWL23",
+    "balanced_seats": true,
+    "timeout_seconds": 14400,
+    "retries_or_replacements": 0,
+    "bag_count_range": [1, 20],
+    "combined_rack_size": 14,
+    "roots_per_game": 1,
+    "minimum_complete_roots": 30
+  },
+  "candidate_pool": {
+    "size": 12,
+    "ranking": "equity_score_union",
+    "require_python_rust_order_parity": true,
+    "require_legal_unique_candidates": true
+  },
+  "methods": {
+    "independent_uniform": {
+      "worlds_per_candidate": 32,
+      "evaluation_budget": 384,
+      "world_coupling": "independent per candidate"
+    },
+    "paired_uniform": {
+      "worlds": 32,
+      "evaluation_budget": 384,
+      "world_coupling": "same opponent rack and residual draw-bag seed across all candidates"
+    },
+    "independent_sequential": {
+      "active_candidates_by_stage": [12, 6, 3, 2],
+      "additional_world_rounds_by_stage": [8, 16, 32, 48],
+      "evaluation_budget": 384,
+      "world_coupling": "independent per candidate",
+      "elimination": "retain ceil(active/2) highest empirical means; ties by original candidate index"
+    },
+    "paired_sequential": {
+      "active_candidates_by_stage": [12, 6, 3, 2],
+      "additional_world_rounds_by_stage": [8, 16, 32, 48],
+      "evaluation_budget": 384,
+      "world_coupling": "same opponent rack and residual draw-bag seed across active candidates within each round",
+      "elimination": "retain ceil(active/2) highest empirical means; ties by original candidate index"
+    }
+  },
+  "holdout": {
+    "worlds_per_root": 256,
+    "independent_stream_from_discovery": true,
+    "common_worlds_across_candidates": true,
+    "oracle": "highest empirical mean on holdout worlds",
+    "metric": "holdout oracle mean minus selected candidate mean"
+  },
+  "primary": {
+    "contrast": "paired_sequential minus independent_uniform holdout regret",
+    "summary": "mean paired root difference",
+    "bootstrap": {"unit": "root", "replicates": 10000, "seed": 3770001},
+    "signal_threshold": {
+      "mean_regret_difference_at_most": -2.0,
+      "bootstrap_95_upper_below": 0.0
+    }
+  },
+  "secondary_contrasts": [
+    "paired_uniform vs independent_uniform",
+    "paired_sequential vs independent_sequential",
+    "paired_sequential vs paired_uniform"
+  ],
+  "caps": {
+    "effort_hours": 8,
+    "collection_hours": 4,
+    "integrity_and_analysis_hours": 3,
+    "root_seconds": 240,
+    "root_timeout_policy": "invalidate without partial metrics, retry, or replacement"
+  },
+  "no_reuse": [
+    "M-376 candidate values, roots, and holdout outcomes",
+    "M-374 partial cohort",
+    "M-375 candidate values or covariance outcomes"
+  ],
+  "implementation": {
+    "path": "mitsake/scripts/m377_paired_sequential_move_identification.py",
+    "sha256": "DADE1E601C7A97F926C8F9894B7D6849B81E3500E8E8D522DCF92BC5A25ECD17",
+    "synthetic_allocation_and_deadline_smoke_passed": true,
+    "no_m376_candidate_values_used_for_tuning": true
+  },
+  "frozen_dependencies": {
+    "panel_runner": "81F93667756AB738555C1847ED38E154941D978E6C828480099D1084E781C730",
+    "m310_audit": "719C2135D712CCCE5A6983EA4010F6DC2C3A812DD6DCCFB309C1FC9204B5A124",
+    "candidate_audit": "BF6AF16954FFB99BEBD02AD61E1DED91DACC4FA785228ED4AEEA69DD08163F7A",
+    "native_bridge": "A9AFF60EFFD551B340C77ACDB6B7A661EDA907B1334651431856F210C1964665",
+    "rust_search": "221CE104DE535CBA66688D34A200551A1B6A683E7E5AB760BBC1341183368D79",
+    "rust_lib": "D2EB36196BDF64494CB93565FBD391EDE30A9DFD9C6B72C71D1EBD45FFBC2941",
+    "loaded_native_extension": "4D01767EE1C92EE2B628F941858AB1A85520DD2A680A5CA04E3E6E869A946E9C",
+    "macondo_cgp_bot": "AC5ACED7A012E834BDC17396C8F4D0B2846DF1798D6605F2A7EAEC4883B91264"
+  },
+  "interpretation_limit": "Move-selection regret under a fixed depth-2 diagnostic only; not full-game strength, formal confidence-sequence coverage, or production evidence."
+}

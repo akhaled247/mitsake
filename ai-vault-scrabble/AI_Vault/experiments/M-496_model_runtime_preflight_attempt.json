@@ -1,0 +1,11 @@
+{
+  "experiment_id": "M-496",
+  "classification": "collection_integrity_failure_first_game_partial",
+  "games_started": 1,
+  "seed_block_used": true,
+  "failure": "Macondo helper defaulted to ONNX Runtime 1.17.1 and rejected model API v29; ONNX Runtime 1.29.1 was frozen but MACONDO_ONNX_RUNTIME_LIB was not set in the launcher.",
+  "resolution": "Set MACONDO_ONNX_RUNTIME_LIB to the frozen 1.29.1 onnxruntime.dll. No game or move was run; reserved seeds remain unused.",
+  "source": ".tools/macondo-v0.13.9/config/config.go binds onnxruntime-lib from MACONDO_ONNX_RUNTIME_LIB.",
+  "failed_seed": 20268358,
+  "details": "Mitsake recorded its legal opening turn (turn 0) before Macondo failed to load ONNX Runtime API v29; no game completed. Per M496 integrity gate, retire all 40 reserved seeds."
+}

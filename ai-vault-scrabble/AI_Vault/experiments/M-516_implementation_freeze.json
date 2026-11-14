@@ -1,0 +1,55 @@
+{
+  "experiment_id": "M-516",
+  "status": "FROZEN_PRE_EVALUATION",
+  "date": "2026-11-13",
+  "hash_algorithm": "SHA-256",
+  "files": {
+    "mitsake/scripts/m516_paired_world_response_racing.py": "0352a2979192310c53d790c8729efc9502a7e5573e27117c2af284456a450774",
+    "mitsake/scrabble_native/src/search.rs": "d8cf451e4f2e56e9d1233902f4c6d96dc1898116a33c35cb70110fffb163578b",
+    "mitsake/scrabble_native/src/lib.rs": "dc3adedca655b70f7463bc7cbccbfebbe83da124623d64a688c59a408f7b6ed5",
+    "mitsake/scrabble_native/Cargo.toml": "ec209177ac354406c2f55ee8a5b3bd5ec730772fba66717baf31099308bd099e",
+    "mitsake/scrabble_native/Cargo.lock": "56331b9f3330f53bb928de99967b68c6b67ceec335e90e8da6ed4617b85f5c44",
+    "mitsake/tests/test_counter_search.py": "0640cecfc6c69720380a744124540ef29254aa38ca29a96ecd6404fb3d80b67d",
+    "mitsake/scrabble_engine/agents.py": "f1c32fdfd54bb250c3dcec92401a0bebc6996adfc00d0706bfb061b51e9a8263",
+    "mitsake/scrabble_engine/game.py": "67c2c7c0abf4aaf7b029b617668a827097591eb0b5c823d78710f23a8367b96c",
+    "mitsake/scrabble_engine/lexicon.py": "2c7366125387af1aee779e4f392153e4126d158a0a2b90a1cbce62020082d0e0",
+    "mitsake/scrabble_engine/board.py": "418dbf7b346bc37321d3b7d883c233fb1f8f5961874b16e3bc5844b625630d5b",
+    "mitsake/scrabble_engine/moves.py": "8306a58d39e1cc090d46ddec0078e81c67e4e233ec37ac188a3574d8579f5a22",
+    "mitsake/scrabble_engine/native_bridge.py": "70dfeeaab9e4edecf65cf694833abd7bc711c51ee32c50930b2943719972bacb",
+    "mitsake/scrabble_engine/tiles.py": "84e67115f418dc058b718207ab5c11ba550745a053bf5b90450b6c75e0166c36",
+    "mitsake/lexicons/nwl23.txt": "fe303b9bee29cfe56415913e8c16bdc7c457631297bb1b74d242b16461dd540b",
+    "ai-vault-scrabble/AI_Vault/experiments/M-516_paired-world-response-racing_preregistration.md": "860d1924b16a29b94aa4525bf9edd65a1cafc9f09959b9c0126aa01e3c347977",
+    "mitsake/.venv/Lib/site-packages/scrabble_native/scrabble_native.cp313-win_amd64.pyd": "b351f0be6e5afdf74a588edbaf3aadca28901ca288217672540cee5be236a4a8",
+    "mitsake/scrabble_native/target/release/scrabble_native.dll": "b351f0be6e5afdf74a588edbaf3aadca28901ca288217672540cee5be236a4a8"
+  },
+  "seeds": [
+    5071320,
+    5071321,
+    5071322,
+    5071323,
+    5071324,
+    5071325,
+    5071326,
+    5071327
+  ],
+  "plies": [
+    6,
+    18
+  ],
+  "states_expected": 16,
+  "reference_worlds": 512,
+  "racer_world_cap": 8,
+  "racer_rule": "Start at 2 shared worlds; eliminate candidate if paired mean disadvantage exceeds 2 paired standard errors; evaluate each subsequent world only for surviving candidates.",
+  "wall_cap_seconds": 300,
+  "bootstrap_seed": 5162027,
+  "bootstrap_replicates": 10000,
+  "runtime": {
+    "python": "3.13.14 (tags/v3.13.14:fd17997, Jun 10 2026, 13:03:48) [MSC v.1944 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26200-SP0"
+  },
+  "correctness_evidence": {
+    "release_build": "maturin develop --release passed",
+    "focused_test": "pytest tests\\test_counter_search.py -q -k native_expected_reply_values passed"
+  },
+  "no_strength_inference": true
+}

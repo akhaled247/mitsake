@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "experiment_id": "M-402",
+  "status": "SCREEN_NO_GO_COMPUTE_AND_NONCRUSH_GATES_FAILED",
+  "seeds": [
+    20267100,
+    20267104
+  ],
+  "games_per_arm": 5,
+  "m310_control": {
+    "pass": true,
+    "games": 5,
+    "unseen_checks": 59,
+    "exclusions": 0,
+    "privacy_violations": 0
+  },
+  "m310_treatment": {
+    "pass": true,
+    "games": 5,
+    "unseen_checks": 66,
+    "exclusions": 0,
+    "privacy_violations": 0
+  },
+  "control": {
+    "mean_spread": -55.6,
+    "score_rate": 0.2,
+    "search_decisions": 59,
+    "full_decision_ms_per_decision": 5779.732694915254,
+    "cap_hits": 29,
+    "cap_fraction": 0.4915,
+    "full_trials": 40279,
+    "fallback_trials": 9401,
+    "deadline_overrun_count": 27,
+    "deadline_overrun_ms": 78255.592
+  },
+  "treatment": {
+    "mean_spread": -64.8,
+    "score_rate": 0.4,
+    "search_decisions": 66,
+    "full_decision_ms_per_decision": 4901.007606060607,
+    "compute_relative_difference": -0.152034,
+    "cap_hits": 31,
+    "cap_fraction": 0.4697,
+    "full_trials": 41808,
+    "fallback_trials": 9408,
+    "deadline_overrun_count": 26,
+    "deadline_overrun_ms": 57766.579,
+    "posterior_updates": 59,
+    "posterior_particles": 3776,
+    "posterior_seconds": 24.700387,
+    "posterior_fallbacks": 7
+  },
+  "paired_spread_deltas": [
+    -145,
+    181,
+    -141,
+    7,
+    52
+  ],
+  "paired_mean_spread_delta": -9.2,
+  "paired_t95_ci": [
+    -180.34796762066543,
+    161.94796762066545
+  ],
+  "conditional_confirm_run": false,
+  "conditional_seeds_retired": [
+    20267105,
+    20267129
+  ],
+  "conditional_guardrail_run": false,
+  "artifacts": [
+    {
+      "path": "ai-vault-scrabble/AI_Vault/experiments/bench-external/M-402_control_screen_20267100_5games.json",
+      "sha256": "220dc25682645ddb64e20f5f4c554412f3cbc0aa03660059785b3c0944faf301"
+    },
+    {
+      "path": "ai-vault-scrabble/AI_Vault/experiments/bench-external/M-402_treatment_screen_20267100_5games.json",
+      "sha256": "d8a5c567f6a9a260ddf8aa8f65c07c029916984764219a13d8783190440b8aa8"
+    },
+    {
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-310_live_data_audit_20267100_M402_control.json",
+      "sha256": "2ab584e27406a060b4b8a4b345be879f2c44eefaed01e3367e05eb518bf684f2"
+    },
+    {
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-310_live_data_audit_20267100_M402_treatment.json",
+      "sha256": "43e89b24bf22f6b251339f37b047432102eb571e009f610ab36e4bc0262d5a9f"
+    },
+    {
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-402_batched_softmax_fresh_screen_preregistration.md",
+      "sha256": "c3b9368e35326c0cccf2bec5fb7a35505471e4f5d843d4e6c6f8d0b3a2c06407"
+    },
+    {
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-402_batched_softmax_fresh_screen_results.md",
+      "sha256": "ce45733d522785e27d54135a9fa3c13b006103d70a7f539db4fb64cf5637db82"
+    },
+    {
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-402_implementation_freeze.json",
+      "sha256": "e34cc37bbeb2c7625d99279e7e8377dd96c63405152c335f16017baf7406f16d"
+    },
+    {
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-402_paradigm_shift_notes.md",
+      "sha256": "20cbe4383d446087daa935a69f90e667c8fbd50c36872b6d63685edbecd36b5e"
+    },
+    {
+      "path": "ai-vault-scrabble/AI_Vault/experiments/traces/M-402_control_screen_20267100.jsonl",
+      "sha256": "3b5e6370bd4705a0d7fb9a2d20eb994af3a9966db8da1322b0898b185efe94a1"
+    },
+    {
+      "path": "ai-vault-scrabble/AI_Vault/experiments/traces/M-402_treatment_screen_20267100.jsonl",
+      "sha256": "dfaa1b748722ac94fdd23d1550949a78607c014a834c506eb1db13b140665d17"
+    }
+  ]
+}

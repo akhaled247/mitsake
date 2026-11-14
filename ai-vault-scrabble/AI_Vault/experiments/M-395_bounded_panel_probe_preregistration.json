@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "experiment_id": "M-395",
+  "question": "Can the unchanged M-394/M-357 one-game public-position collection complete under a process-tree watchdog, and does the watchdog hard-stop a pathological game within its registered bound?",
+  "hypothesis": "A 1,200-second per-game process-tree watchdog with unbuffered game-completion output and a flushed trace/progress journal will either complete one registered Macondo-simming observation game or terminate and reap the collector process tree within five seconds, preventing uncontrolled compute tails.",
+  "purpose": "collector feasibility only; no algorithm or strength inference",
+  "seed": 20266939,
+  "games": 1,
+  "seed_policy": "one fresh seed, no retries or replacements; retire seed after either completion or timeout",
+  "collector_configuration": {
+    "experiment_id": "M-395-observation",
+    "opponent": "macondo-simming",
+    "search_trials": 48,
+    "search_candidates": 12,
+    "rollout_depth": 2,
+    "rollout_depth_ms_cap": 6000,
+    "exact_endgame_tile_threshold": 6,
+    "depth2_objective": "spread",
+    "depth2_transition": "legacy",
+    "depth2_rack_sampling": "uniform",
+    "clock_policy": "flat",
+    "allocator": "uniform",
+    "capture_acting_search_rack": true
+  },
+  "watchdog": {
+    "game_timeout_seconds": 1200,
+    "kill_reap_seconds": 5,
+    "process_tree_kill": "Windows taskkill /T /F; POSIX process group kill",
+    "completion_signal": "unbuffered child stdout line game 1/1",
+    "progress": "JSONL journal; trace byte-growth events",
+    "whole_probe_cap_seconds": 1500
+  },
+  "acceptance": "PASS only if child exits 0 with a game 1/1 completion line before 1200s, trace is nonempty, watchdog reaps the process, and progress log is valid JSONL; TIMEOUT-PASS if the game reaches 1200s, full process tree is killed/reaped within 5s, and bounded timeout is recorded; FAIL if tree remains, journal fails, or collection artifacts conflict. This feasibility outcome cannot validate game integrity or the protected-incumbent algorithm.",
+  "falsification": "Any uncontrolled child remains after kill/reap bound; or normal completed game lacks trace/completion evidence; or runtime exceeds registered bounds.",
+  "privacy": "Do not inspect panel outcome, score, winner, hidden rack or future draws. No M-310 audit or root analysis in this probe.",
+  "next_step": "If watchdog gate passes, preregister a new full fresh-position cohort with the same process-level per-game timeout. If timeout occurs, do not repeat the seed; use runtime evidence to redesign the collection configuration/protocol before reserving more seeds."
+}

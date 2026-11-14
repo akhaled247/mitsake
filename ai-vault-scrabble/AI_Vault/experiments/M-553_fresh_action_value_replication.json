@@ -1,0 +1,292 @@
+{
+  "experiment_id": "M-553",
+  "status": "COMPLETE",
+  "classification": "fresh-history one-reply tactical proxy replication",
+  "helper_sha256": "4dad1acd443fee263000a9ea1d7c5ac0c65cd754e924087cdf643a2a0a0fddfd",
+  "fixed_seed": "2fa13e9be3008246a0f0a50758986be0721844adc317cb0313e69f549ae0f6be",
+  "budget": 10,
+  "decision_timeout_seconds": 3,
+  "paired_states": 9,
+  "rows": [
+    {
+      "fixture": "seed20269728_game0",
+      "seed": 20269728,
+      "turn_index": 9,
+      "parity_expected": "HISTORY_PARITY: PASS events=9 onturn=0 bag=51",
+      "SIMMING_INFER_BOT_parity": "HISTORY_PARITY: PASS events=9 onturn=0 bag=51",
+      "SIMMING_BOT_parity": "HISTORY_PARITY: PASS events=9 onturn=0 bag=51",
+      "treatment_play": "M11 VIVA",
+      "control_play": "M11 VAV",
+      "same_move": false,
+      "treatment_oracle": {
+        "own_score": 40,
+        "best_reply_score": 32,
+        "proxy": 8,
+        "reply": "GNAW"
+      },
+      "control_oracle": {
+        "own_score": 36,
+        "best_reply_score": 32,
+        "proxy": 4,
+        "reply": "GNAW"
+      },
+      "delta_proxy": 4,
+      "delta_own_score": 4,
+      "delta_reply_score": 0,
+      "treatment_wall_seconds": 3.610259999986738,
+      "control_wall_seconds": 3.0592537000775337,
+      "treatment_stdout": "HISTORY_PARITY: PASS events=9 onturn=0 bag=51\nMETRICS_JSON:{\"bestplay_elapsed_ns\":3543421400,\"context_error\":\"context deadline exceeded\",\"inferred_racks\":1616,\"inference\":{\"enabled\":true,\"prepare_attempted\":true,\"infer_attempted\":true,\"infer_elapsed_nanos\":3448459700,\"sim_count\":4,\"exhaustive_total\":0,\"posterior_racks\":1616,\"posterior_complete\":true},\"details\":\"1) M11 VIVA (97.9%)  2)  M7 AkVaVIT (97.7%)  3)  M7 akVAVIT (97.6%)  4)  M9 VIVA (96.0%)  ; iters = 1\",\"true_leave_score\":{\"in_posterior\":true,\"leaves\":1616,\"lift_bits\":0.4697344238642128,\"measured\":false,\"posterior\":0.00013299923322806007,\"prior\":0.00009603841536614394,\"rank\":1242}}\nPLAY: M11 VIVA\n",
+      "control_stdout": "HISTORY_PARITY: PASS events=9 onturn=0 bag=51\nMETRICS_JSON:{\"bestplay_elapsed_ns\":2992597600,\"context_error\":\"context deadline exceeded\",\"inferred_racks\":-1,\"inference\":{\"enabled\":false,\"prepare_attempted\":false,\"infer_attempted\":false,\"infer_elapsed_nanos\":0,\"sim_count\":0,\"exhaustive_total\":0,\"posterior_racks\":0,\"posterior_complete\":false},\"details\":\"1) M11 VAV (63.4%)  2)  M9 VIVAT (63.0%)  3)  M7 AkVaVIT (56.8%)  4) M11 TAV (56.2%)  ; iters = 23\"}\nPLAY: M11 VAV\n",
+      "true_leave_hash": "ebd59a0064b4a05c4c3ae6a287ba62a9ceaafa1f464ee4fede712da9b049a701"
+    },
+    {
+      "fixture": "seed20269729_game1",
+      "seed": 20269729,
+      "turn_index": 10,
+      "parity_expected": "HISTORY_PARITY: PASS events=10 onturn=0 bag=48",
+      "SIMMING_INFER_BOT_parity": "HISTORY_PARITY: PASS events=10 onturn=0 bag=48",
+      "SIMMING_BOT_parity": "HISTORY_PARITY: PASS events=10 onturn=0 bag=48",
+      "treatment_play": "O7 SHEA",
+      "control_play": "C3 A.E",
+      "same_move": false,
+      "treatment_oracle": {
+        "own_score": 32,
+        "best_reply_score": 64,
+        "proxy": -32,
+        "reply": "ZED"
+      },
+      "control_oracle": {
+        "own_score": 21,
+        "best_reply_score": 35,
+        "proxy": -14,
+        "reply": "ZED"
+      },
+      "delta_proxy": -18,
+      "delta_own_score": 11,
+      "delta_reply_score": 29,
+      "treatment_wall_seconds": 3.3113557999022305,
+      "control_wall_seconds": 3.091398999793455,
+      "treatment_stdout": "HISTORY_PARITY: PASS events=10 onturn=0 bag=48\nMETRICS_JSON:{\"bestplay_elapsed_ns\":3235366000,\"context_error\":\"context deadline exceeded\",\"inferred_racks\":11872,\"inference\":{\"enabled\":true,\"prepare_attempted\":true,\"infer_attempted\":true,\"infer_elapsed_nanos\":3143014900,\"sim_count\":3,\"exhaustive_total\":0,\"posterior_racks\":11872,\"posterior_complete\":true},\"details\":\"1)  O7 SHEA (78.6%)  2)  8L SHES (76.3%)  3)  O5 SESH (75.1%)  4)  O7 SESH (75.1%)  ; iters = 1\",\"true_leave_score\":{\"in_posterior\":true,\"leaves\":11872,\"lift_bits\":-0.7067121307058117,\"measured\":false,\"posterior\":0.00005668038041716202,\"prior\":0.00009250693802035169,\"rank\":4881}}\nPLAY: O7 SHEA\n",
+      "control_stdout": "HISTORY_PARITY: PASS events=10 onturn=0 bag=48\nMETRICS_JSON:{\"bestplay_elapsed_ns\":3020312900,\"context_error\":\"context deadline exceeded\",\"inferred_racks\":-1,\"inference\":{\"enabled\":false,\"prepare_attempted\":false,\"infer_attempted\":false,\"infer_elapsed_nanos\":0,\"sim_count\":0,\"exhaustive_total\":0,\"posterior_racks\":0,\"posterior_complete\":false},\"details\":\"1)  C3 A(G)E (59.5%)  2) 12J SEA (51.3%)  3) 12J SAE (50.5%)  4)  4K AE (50.4%)  ; iters = 23\"}\nPLAY: C3 A.E\n",
+      "true_leave_hash": "28a21f8bbd521c0ed6a87a517975119cfb301b07968cca0d7b4fa65235409a0b"
+    },
+    {
+      "fixture": "seed20269730_game2",
+      "seed": 20269730,
+      "turn_index": 9,
+      "parity_expected": "HISTORY_PARITY: PASS events=9 onturn=0 bag=51",
+      "SIMMING_INFER_BOT_parity": "HISTORY_PARITY: PASS events=9 onturn=0 bag=51",
+      "SIMMING_BOT_parity": "HISTORY_PARITY: PASS events=9 onturn=0 bag=51",
+      "treatment_play": "14F EU.O",
+      "control_play": "M4 EO.IAN",
+      "same_move": false,
+      "treatment_oracle": {
+        "own_score": 6,
+        "best_reply_score": 108,
+        "proxy": -102,
+        "reply": "QUONDAM"
+      },
+      "control_oracle": {
+        "own_score": 17,
+        "best_reply_score": 108,
+        "proxy": -91,
+        "reply": "QUONDAM"
+      },
+      "delta_proxy": -11,
+      "delta_own_score": -11,
+      "delta_reply_score": 0,
+      "treatment_wall_seconds": 3.207476600073278,
+      "control_wall_seconds": 3.132291599875316,
+      "treatment_stdout": "HISTORY_PARITY: PASS events=9 onturn=0 bag=51\nMETRICS_JSON:{\"bestplay_elapsed_ns\":3146550000,\"context_error\":\"context deadline exceeded\",\"inferred_racks\":289,\"inference\":{\"enabled\":true,\"prepare_attempted\":true,\"infer_attempted\":true,\"infer_elapsed_nanos\":3052133000,\"sim_count\":4,\"exhaustive_total\":0,\"posterior_racks\":289,\"posterior_complete\":true},\"details\":\"1) 14F EU(R)O (71.5%)  2) 14H (R)OUE (68.6%)  3) G13 HOE (62.4%)  4)  5E HAO (56.4%)  ; iters = 1\",\"true_leave_score\":{\"in_posterior\":true,\"leaves\":289,\"lift_bits\":0.04635585682388588,\"measured\":false,\"posterior\":0.0016198481874612667,\"prior\":0.0015686274509803383,\"rank\":178}}\nPLAY: 14F EU.O\n",
+      "control_stdout": "HISTORY_PARITY: PASS events=9 onturn=0 bag=51\nMETRICS_JSON:{\"bestplay_elapsed_ns\":3063750700,\"context_error\":\"context deadline exceeded\",\"inferred_racks\":-1,\"inference\":{\"enabled\":false,\"prepare_attempted\":false,\"infer_attempted\":false,\"infer_elapsed_nanos\":0,\"sim_count\":0,\"exhaustive_total\":0,\"posterior_racks\":0,\"posterior_complete\":false},\"details\":\"1)  M4 EO(N)IAN (17.9%)  2)  1H UH (16.8%)  3)  4D AEONI(C) (15.3%)  4)  N3 AUN(T)IE (15.0%)  ; iters = 20\"}\nPLAY: M4 EO.IAN\n",
+      "true_leave_hash": "51b6d7dfb047575b454c154d5c76437fb9cf9f186386fc2044fcf62db3cd759e"
+    },
+    {
+      "fixture": "seed20269732_game4",
+      "seed": 20269732,
+      "turn_index": 9,
+      "parity_expected": "HISTORY_PARITY: PASS events=9 onturn=0 bag=49",
+      "SIMMING_INFER_BOT_parity": "HISTORY_PARITY: PASS events=9 onturn=0 bag=49",
+      "SIMMING_BOT_parity": "HISTORY_PARITY: PASS events=9 onturn=0 bag=49",
+      "treatment_play": "J4 WOOF..",
+      "control_play": "M3 GOODW.FE",
+      "same_move": false,
+      "treatment_oracle": {
+        "own_score": 15,
+        "best_reply_score": 29,
+        "proxy": -14,
+        "reply": "TAUTEN"
+      },
+      "control_oracle": {
+        "own_score": 98,
+        "best_reply_score": 30,
+        "proxy": 68,
+        "reply": "VINY"
+      },
+      "delta_proxy": -82,
+      "delta_own_score": -83,
+      "delta_reply_score": -1,
+      "treatment_wall_seconds": 3.472750599961728,
+      "control_wall_seconds": 3.102119900053367,
+      "treatment_stdout": "HISTORY_PARITY: PASS events=9 onturn=0 bag=49\nMETRICS_JSON:{\"bestplay_elapsed_ns\":3406039600,\"context_error\":\"context deadline exceeded\",\"inferred_racks\":22,\"inference\":{\"enabled\":true,\"prepare_attempted\":true,\"infer_attempted\":true,\"infer_elapsed_nanos\":3309689100,\"sim_count\":6,\"exhaustive_total\":0,\"posterior_racks\":22,\"posterior_complete\":true},\"details\":\"1)  J4 WOOF(ED) (48.6%)  2)  N4 GOOF(E)D (45.6%)  3)  L8 (M)OWED (41.3%)  4) L10 DEFOG(S) (39.8%)  ; iters = 1\",\"true_leave_score\":{\"in_posterior\":true,\"leaves\":22,\"lift_bits\":-0.06733731567465356,\"measured\":false,\"posterior\":0.01947750695624007,\"prior\":0.020408163265306332,\"rank\":11}}\nPLAY: J4 WOOF..\n",
+      "control_stdout": "HISTORY_PARITY: PASS events=9 onturn=0 bag=49\nMETRICS_JSON:{\"bestplay_elapsed_ns\":3033515100,\"context_error\":\"context deadline exceeded\",\"inferred_racks\":-1,\"inference\":{\"enabled\":false,\"prepare_attempted\":false,\"infer_attempted\":false,\"infer_elapsed_nanos\":0,\"sim_count\":0,\"exhaustive_total\":0,\"posterior_racks\":0,\"posterior_complete\":false},\"details\":\"1)  M3 GOODW(I)FE (71.8%)  2) L11 WOOF(S) (35.4%)  3) 14J GOOFED (35.3%)  4) 14K WOOF (34.9%)  ; iters = 29\"}\nPLAY: M3 GOODW.FE\n",
+      "true_leave_hash": "18f5384d58bcb1bba0bcd9e6a6781d1a6ac2cc280c330ecbab6cb7931b721552"
+    },
+    {
+      "fixture": "seed20269733_game5",
+      "seed": 20269733,
+      "turn_index": 10,
+      "parity_expected": "HISTORY_PARITY: PASS events=10 onturn=0 bag=50",
+      "SIMMING_INFER_BOT_parity": "HISTORY_PARITY: PASS events=10 onturn=0 bag=50",
+      "SIMMING_BOT_parity": "HISTORY_PARITY: PASS events=10 onturn=0 bag=50",
+      "treatment_play": "4H BHAJ.",
+      "control_play": "3A JUBA",
+      "same_move": false,
+      "treatment_oracle": {
+        "own_score": 20,
+        "best_reply_score": 41,
+        "proxy": -21,
+        "reply": "EX"
+      },
+      "control_oracle": {
+        "own_score": 29,
+        "best_reply_score": 38,
+        "proxy": -9,
+        "reply": "SEXED"
+      },
+      "delta_proxy": -12,
+      "delta_own_score": -9,
+      "delta_reply_score": 3,
+      "treatment_wall_seconds": 3.3750471000093967,
+      "control_wall_seconds": 3.098005599807948,
+      "treatment_stdout": "HISTORY_PARITY: PASS events=10 onturn=0 bag=50\nMETRICS_JSON:{\"bestplay_elapsed_ns\":3306540200,\"context_error\":\"context deadline exceeded\",\"inferred_racks\":7119,\"inference\":{\"enabled\":true,\"prepare_attempted\":true,\"infer_attempted\":true,\"infer_elapsed_nanos\":3232669700,\"sim_count\":8,\"exhaustive_total\":0,\"posterior_racks\":7119,\"posterior_complete\":true},\"details\":\"1)  4H BHAJ(I) (98.8%)  2)  3C HA (98.5%)  3)  B1 (A)D (98.4%)  4)  4K H(I)D (97.4%)  ; iters = 1\",\"true_leave_score\":{\"in_posterior\":true,\"leaves\":7119,\"lift_bits\":-0.25865452687371937,\"measured\":false,\"posterior\":0.0004573133041486726,\"prior\":0.0005471124620060757,\"rank\":470}}\nPLAY: 4H BHAJ.\n",
+      "control_stdout": "HISTORY_PARITY: PASS events=10 onturn=0 bag=50\nMETRICS_JSON:{\"bestplay_elapsed_ns\":3007643000,\"context_error\":\"context deadline exceeded\",\"inferred_racks\":-1,\"inference\":{\"enabled\":false,\"prepare_attempted\":false,\"infer_attempted\":false,\"infer_elapsed_nanos\":0,\"sim_count\":0,\"exhaustive_total\":0,\"posterior_racks\":0,\"posterior_complete\":false},\"details\":\"1)  3A JUBA (93.3%)  2)  3B BLAH (93.3%)  3)  3K D(U)B (92.2%)  4) 10D JUBA (92.1%)  ; iters = 42\"}\nPLAY: 3A JUBA\n",
+      "true_leave_hash": "8fc8e5eb9b1f104a33b88636a2aa63b899c7dc65629682142e863f71e1aac750"
+    },
+    {
+      "fixture": "seed20269734_game6",
+      "seed": 20269734,
+      "turn_index": 9,
+      "parity_expected": "HISTORY_PARITY: PASS events=9 onturn=0 bag=51",
+      "SIMMING_INFER_BOT_parity": "HISTORY_PARITY: PASS events=9 onturn=0 bag=51",
+      "SIMMING_BOT_parity": "HISTORY_PARITY: PASS events=9 onturn=0 bag=51",
+      "treatment_play": "K4 TA",
+      "control_play": "13E O.T",
+      "same_move": false,
+      "treatment_oracle": {
+        "own_score": 10,
+        "best_reply_score": 22,
+        "proxy": -12,
+        "reply": "HO"
+      },
+      "control_oracle": {
+        "own_score": 4,
+        "best_reply_score": 28,
+        "proxy": -24,
+        "reply": "HOG"
+      },
+      "delta_proxy": 12,
+      "delta_own_score": 6,
+      "delta_reply_score": -6,
+      "treatment_wall_seconds": 3.7515149998944253,
+      "control_wall_seconds": 3.089844800066203,
+      "treatment_stdout": "HISTORY_PARITY: PASS events=9 onturn=0 bag=51\nMETRICS_JSON:{\"bestplay_elapsed_ns\":3677806100,\"context_error\":\"context deadline exceeded\",\"inferred_racks\":22,\"inference\":{\"enabled\":true,\"prepare_attempted\":true,\"infer_attempted\":true,\"infer_elapsed_nanos\":3604335400,\"sim_count\":5,\"exhaustive_total\":0,\"posterior_racks\":22,\"posterior_complete\":true},\"details\":\"1)  K4 TA (11.8%)  2)  K3 AT (11.1%)  3) 11B AXIT(E) (7.6%)  4) 12D TA(R)OT (6.6%)  ; iters = 1\",\"true_leave_score\":{\"in_posterior\":true,\"leaves\":22,\"lift_bits\":0.08497755390769957,\"measured\":false,\"posterior\":0.062392425814355786,\"prior\":0.058823529411763005,\"rank\":6}}\nPLAY: K4 TA\n",
+      "control_stdout": "HISTORY_PARITY: PASS events=9 onturn=0 bag=51\nMETRICS_JSON:{\"bestplay_elapsed_ns\":3018353400,\"context_error\":\"context deadline exceeded\",\"inferred_racks\":-1,\"inference\":{\"enabled\":false,\"prepare_attempted\":false,\"infer_attempted\":false,\"infer_elapsed_nanos\":0,\"sim_count\":0,\"exhaustive_total\":0,\"posterior_racks\":0,\"posterior_complete\":false},\"details\":\"1) 13E O(A)T (10.8%)  2) 12F (R)OT (10.8%)  3) E11 OOT (10.3%)  4) 11D AX(E) (8.9%)  ; iters = 27\"}\nPLAY: 13E O.T\n",
+      "true_leave_hash": "8c2574892063f995fdf756bce07f46c1a5193e54cd52837ed91e32008ccf41ac"
+    },
+    {
+      "fixture": "seed20269735_game7",
+      "seed": 20269735,
+      "turn_index": 10,
+      "parity_expected": "HISTORY_PARITY: PASS events=10 onturn=0 bag=51",
+      "SIMMING_INFER_BOT_parity": "HISTORY_PARITY: PASS events=10 onturn=0 bag=51",
+      "SIMMING_BOT_parity": "HISTORY_PARITY: PASS events=10 onturn=0 bag=51",
+      "treatment_play": "N9 OWT",
+      "control_play": "F6 WO",
+      "same_move": false,
+      "treatment_oracle": {
+        "own_score": 16,
+        "best_reply_score": 79,
+        "proxy": -63,
+        "reply": "NAIVEST"
+      },
+      "control_oracle": {
+        "own_score": 29,
+        "best_reply_score": 80,
+        "proxy": -51,
+        "reply": "NAIVEST"
+      },
+      "delta_proxy": -12,
+      "delta_own_score": -13,
+      "delta_reply_score": -1,
+      "treatment_wall_seconds": 3.505856799893081,
+      "control_wall_seconds": 3.1120955999940634,
+      "treatment_stdout": "HISTORY_PARITY: PASS events=10 onturn=0 bag=51\nMETRICS_JSON:{\"bestplay_elapsed_ns\":3436627700,\"context_error\":\"context deadline exceeded\",\"inferred_racks\":1776,\"inference\":{\"enabled\":true,\"prepare_attempted\":true,\"infer_attempted\":true,\"infer_elapsed_nanos\":3357522400,\"sim_count\":5,\"exhaustive_total\":0,\"posterior_racks\":1776,\"posterior_complete\":true},\"details\":\"1)  N9 OWT (97.6%)  2)  K8 (R)OQUET (96.2%)  3)  9F WOT (96.2%)  4)  K8 (R)OWS (94.7%)  ; iters = 1\",\"true_leave_score\":{\"in_posterior\":true,\"leaves\":1776,\"lift_bits\":0.44963356783307395,\"measured\":false,\"posterior\":0.002098544385389388,\"prior\":0.0015366146458583062,\"rank\":104}}\nPLAY: N9 OWT\n",
+      "control_stdout": "HISTORY_PARITY: PASS events=10 onturn=0 bag=51\nMETRICS_JSON:{\"bestplay_elapsed_ns\":3046299800,\"context_error\":\"context deadline exceeded\",\"inferred_racks\":-1,\"inference\":{\"enabled\":false,\"prepare_attempted\":false,\"infer_attempted\":false,\"infer_elapsed_nanos\":0,\"sim_count\":0,\"exhaustive_total\":0,\"posterior_racks\":0,\"posterior_complete\":false},\"details\":\"1)  F6 WO (62.7%)  2)  F6 WE (56.6%)  3)  2F QU(A)TE (56.4%)  4)  2J WO (54.7%)  ; iters = 29\"}\nPLAY: F6 WO\n",
+      "true_leave_hash": "74870c636a94ebb0f6c234862081673757855d03b42d9f14a230b7b60100b60c"
+    },
+    {
+      "fixture": "seed20269736_game8",
+      "seed": 20269736,
+      "turn_index": 9,
+      "parity_expected": "HISTORY_PARITY: PASS events=9 onturn=0 bag=52",
+      "SIMMING_INFER_BOT_parity": "HISTORY_PARITY: PASS events=9 onturn=0 bag=52",
+      "SIMMING_BOT_parity": "HISTORY_PARITY: PASS events=9 onturn=0 bag=52",
+      "treatment_play": "C1 NIGH",
+      "control_play": "O5 HEA.SING",
+      "same_move": false,
+      "treatment_oracle": {
+        "own_score": 21,
+        "best_reply_score": 63,
+        "proxy": -42,
+        "reply": "NINJAS"
+      },
+      "control_oracle": {
+        "own_score": 64,
+        "best_reply_score": 30,
+        "proxy": 34,
+        "reply": "JARRING"
+      },
+      "delta_proxy": -76,
+      "delta_own_score": -43,
+      "delta_reply_score": 33,
+      "treatment_wall_seconds": 3.43711409997195,
+      "control_wall_seconds": 3.094164000125602,
+      "treatment_stdout": "HISTORY_PARITY: PASS events=9 onturn=0 bag=52\nMETRICS_JSON:{\"bestplay_elapsed_ns\":3367916400,\"context_error\":\"context deadline exceeded\",\"inferred_racks\":46847,\"inference\":{\"enabled\":true,\"prepare_attempted\":true,\"infer_attempted\":true,\"infer_elapsed_nanos\":3293226700,\"sim_count\":5,\"exhaustive_total\":0,\"posterior_racks\":46847,\"posterior_complete\":true},\"details\":\"1)  C1 NIGH (99.9%)  2)  7M (S)HA (99.8%)  3)  E8 (U)H (99.6%)  4)  7B AG(I)N (99.6%)  ; iters = 1\",\"true_leave_score\":{\"in_posterior\":true,\"leaves\":46847,\"lift_bits\":-2.233548325459839,\"measured\":false,\"posterior\":0.00005890712921089491,\"prior\":0.0002770338904792584,\"rank\":3890}}\nPLAY: C1 NIGH\n",
+      "control_stdout": "HISTORY_PARITY: PASS events=9 onturn=0 bag=52\nMETRICS_JSON:{\"bestplay_elapsed_ns\":3030853300,\"context_error\":\"context deadline exceeded\",\"inferred_racks\":-1,\"inference\":{\"enabled\":false,\"prepare_attempted\":false,\"infer_attempted\":false,\"infer_elapsed_nanos\":0,\"sim_count\":0,\"exhaustive_total\":0,\"posterior_racks\":0,\"posterior_complete\":false},\"details\":\"1)  O5 HEA(R)SING (99.6%)  2)  O4 SHEA(R)ING (99.5%)  3)  O5 HEA(R)INGS (99.4%)  4)  C3 AH (99.1%)  ; iters = 36\"}\nPLAY: O5 HEA.SING\n",
+      "true_leave_hash": "0b09d8c86cfc9b82abce2282a6e7130bdad26994446193208fd20a5613801d47"
+    },
+    {
+      "fixture": "seed20269737_game9",
+      "seed": 20269737,
+      "turn_index": 10,
+      "parity_expected": "HISTORY_PARITY: PASS events=10 onturn=0 bag=55",
+      "SIMMING_INFER_BOT_parity": "HISTORY_PARITY: PASS events=10 onturn=0 bag=55",
+      "SIMMING_BOT_parity": "HISTORY_PARITY: PASS events=10 onturn=0 bag=55",
+      "treatment_play": "I6 J..",
+      "control_play": "6J XI",
+      "same_move": false,
+      "treatment_oracle": {
+        "own_score": 13,
+        "best_reply_score": 28,
+        "proxy": -15,
+        "reply": "BABIED"
+      },
+      "control_oracle": {
+        "own_score": 50,
+        "best_reply_score": 28,
+        "proxy": 22,
+        "reply": "BABIED"
+      },
+      "delta_proxy": -37,
+      "delta_own_score": -37,
+      "delta_reply_score": 0,
+      "treatment_wall_seconds": 3.8765304998960346,
+      "control_wall_seconds": 3.079765300033614,
+      "treatment_stdout": "HISTORY_PARITY: PASS events=10 onturn=0 bag=55\nMETRICS_JSON:{\"bestplay_elapsed_ns\":3809339300,\"context_error\":\"context deadline exceeded\",\"inferred_racks\":12606,\"inference\":{\"enabled\":true,\"prepare_attempted\":true,\"infer_attempted\":true,\"infer_elapsed_nanos\":3718505300,\"sim_count\":5,\"exhaustive_total\":0,\"posterior_racks\":12606,\"posterior_complete\":true},\"details\":\"1)  I6 J(AY) (90.9%)  2) (exch J) (84.6%)  3) (exch QU) (80.0%)  4)  I6 R(AY) (79.0%)  ; iters = 1\",\"true_leave_score\":{\"in_posterior\":true,\"leaves\":12606,\"lift_bits\":-1.5179286204346782,\"measured\":false,\"posterior\":0.00003685836223787819,\"prior\":0.00010555482253595356,\"rank\":5107}}\nPLAY: I6 J..\n",
+      "control_stdout": "HISTORY_PARITY: PASS events=10 onturn=0 bag=55\nMETRICS_JSON:{\"bestplay_elapsed_ns\":3011555500,\"context_error\":\"context deadline exceeded\",\"inferred_racks\":-1,\"inference\":{\"enabled\":false,\"prepare_attempted\":false,\"infer_attempted\":false,\"infer_elapsed_nanos\":0,\"sim_count\":0,\"exhaustive_total\":0,\"posterior_racks\":0,\"posterior_complete\":false},\"details\":\"1)  6J XI (58.3%)  2)  6J XU (58.1%)  3)  7D R(E) (56.7%)  4)  K5 REX (55.2%)  ; iters = 27\"}\nPLAY: 6J XI\n",
+      "true_leave_hash": "4e3bccd2f88fb5385b462eb241a02052c257c72b03a8c245854e9fade273c44a"
+    }
+  ],
+  "elapsed_seconds": 62.27376320003532
+}

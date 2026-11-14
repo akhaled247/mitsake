@@ -36,7 +36,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--search-reply-eval",
         default=None,
-        choices=("max_score", "max_equity"),
+        choices=("max_score", "max_equity", "equity_softmax_all", "equity_softmax_stream"),
     )
     parser.add_argument(
         "--search-rollout-utility",
@@ -46,7 +46,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--search-candidate-pool",
         default=None,
-        choices=("equity", "equity_score_union", "strategic_action_abstraction"),
+        choices=("equity", "equity_score_union", "equity_score_union_capfill", "equity4_score8", "equity4_score8_budget96", "equity4_score8_capfill", "strategic_action_abstraction"),
     )
     parser.add_argument("--search-equity-lead-floor", type=float, default=None)
     args = parser.parse_args(argv)

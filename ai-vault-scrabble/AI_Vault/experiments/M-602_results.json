@@ -1,0 +1,58 @@
+{
+  "experiment_id": "M-602",
+  "integrity_passed": true,
+  "arm_summaries": {
+    "control": {
+      "wins": 2,
+      "draws": 0,
+      "losses": 3,
+      "mean_spread": 12.6,
+      "spread_ci95": [
+        -51.71249533333316,
+        76.91249533333315
+      ],
+      "search_decisions": 63,
+      "full_depth2_trials": 7175,
+      "full_trials_per_decision": 113.88888888888889,
+      "rollout_ms_per_decision": 910.0116825396825,
+      "native_call_ms_mean": 846.6683047609256,
+      "native_call_ms_max": 2157.865999964997,
+      "full_decision_wall_ms_max": 2280.132999876514,
+      "exact_endgame_solves": 5,
+      "exact_endgame_nodes": 23860,
+      "exact_endgame_seconds": 1.291652
+    },
+    "treatment": {
+      "wins": 1,
+      "draws": 0,
+      "losses": 4,
+      "mean_spread": -33.8,
+      "spread_ci95": [
+        -86.91346857436446,
+        19.313468574364457
+      ],
+      "search_decisions": 63,
+      "full_depth2_trials": 4315,
+      "full_trials_per_decision": 68.4920634920635,
+      "rollout_ms_per_decision": 1822.6195555555557,
+      "native_call_ms_mean": 1406.0232476220422,
+      "native_call_ms_max": 3915.375699987635,
+      "full_decision_wall_ms_max": 20666.2230999209,
+      "exact_endgame_solves": 6,
+      "exact_endgame_nodes": 749488,
+      "exact_endgame_seconds": 23.640428
+    }
+  },
+  "paired_differences_treatment_minus_control": {
+    "20270328": -86.0,
+    "20270329": -14.0,
+    "20270330": -30.0,
+    "20270331": -58.0,
+    "20270332": -44.0
+  },
+  "paired_mean_descriptive_only": -46.4,
+  "all_five_losses_and_mean_at_most_minus_40": true,
+  "classification": "obvious harm",
+  "strength_inference": false,
+  "default_change_authorized": false
+}

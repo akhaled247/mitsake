@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "experiment_id": "M-397",
+  "status": "FROZEN_BEFORE_ROOT_EXTRACTION_AND_EVALUATOR_CALLS",
+  "data_source": "Previously unanalyzed M-396 public trace; M-396 invalidated before evaluator calls. Exploratory reused-state diagnostic, not independent confirmation.",
+  "inputs": {
+    "trace": "536973a7d3cafafb272bb798854141bd56e58246ff634adaed95a0697c1ed3bc",
+    "audit": "71bb3160716c8c07ac768e2e891548de6394944390e8dd3d51a5055a6a59a6d5"
+  },
+  "runner_sha256": "7b9fdd72702f50f810ed44e94ce9b181a26b0885251be8685632336474941a9e",
+  "worker_sha256": "decbbfd13070a5845acf9063cf7b15043513caf920f623f29ea00242e9e340de",
+  "bootstrap_seed": 3970001,
+  "files": {
+    "ai-vault-scrabble/AI_Vault/experiments/M-397_reused_trace_protected_analysis_preregistration.json": "9fafc459f794c08cfa9fe77ebdcd838870c38227824102912bde97e20cb5eabd",
+    "ai-vault-scrabble/AI_Vault/experiments/M-397_reused_trace_protected_analysis_preregistration.md": "8a4511417216ee86adb618e97b555454e42ee4ce4a7116d99c3127a8576c58df",
+    "mitsake/scripts/m397_reused_trace_protected_analysis.py": "7b9fdd72702f50f810ed44e94ce9b181a26b0885251be8685632336474941a9e",
+    "mitsake/scripts/m397_protected_worker.py": "decbbfd13070a5845acf9063cf7b15043513caf920f623f29ea00242e9e340de",
+    "mitsake/tests/test_m397_reused_trace_protected_analysis.py": "750a7efc182b6eba025824e7b22564cc609e39a92bf95a0c4b7719606acd9ccf",
+    "mitsake/scripts/m390_protected_incumbent.py": "32d5cacff67fa75eed7066e673d69d718e27b790390e27d52b2f081be8089582",
+    "mitsake/scripts/m388_candidate_support.py": "413de08b2703a160b76ba1f8bfb4de486c9be0e5da8f5f38ba36b9f834490d73",
+    "mitsake/scripts/m377_paired_sequential_move_identification.py": "dade1e601c7a97f926c8f9894b7d6849b81e3500e8e8d522dcf92bc5a25ecd17",
+    "mitsake/scripts/m310_live_data_audit.py": "719c2135d712ccce5a6983ea4010f6dc2c3a812dd6dccfb309c1fc9204b5a124",
+    "mitsake/scripts/m310_candidate_audit.py": "bf6af16954ffb99bebd02ad61e1ded91dacc4fa785228ed4aeea69dd08163f7a",
+    "mitsake/scrabble_engine/native_bridge.py": "f8ed4f05178ad4ecaaf8ec7dff5f3edab844a424ff33c20f262340c349098a84",
+    "mitsake/scrabble_engine/agents.py": "c5835729f82cccd3ea9b8c9c31400a6fc61c8cf632b87986881e7df099d51877",
+    "mitsake/scrabble_engine/moves.py": "8306a58d39e1cc090d46ddec0078e81c67e4e233ec37ac188a3574d8579f5a22",
+    "mitsake/scrabble_native/src/lib.rs": "2e797fd1ccb1fd458c8277391319044d64faf123d22d18471a0d54212106090d",
+    "mitsake/scrabble_native/src/search.rs": "7b8c7792f87e0c4d62e6d507fad4f9ab052e63ee50ade8a9b72fe4a213c2be77",
+    "mitsake/scrabble_native/Cargo.toml": "ec209177ac354406c2f55ee8a5b3bd5ec730772fba66717baf31099308bd099e",
+    "mitsake/scrabble_native/Cargo.lock": "56331b9f3330f53bb928de99967b68c6b67ceec335e90e8da6ed4617b85f5c44",
+    "mitsake/pyproject.toml": "41c6379f3d16585bc0181850ed36b9b39c160251e55464debffe360973da23c9",
+    "mitsake/lexicons/nwl23.txt": "fe303b9bee29cfe56415913e8c16bdc7c457631297bb1b74d242b16461dd540b",
+    "mitsake/lexicons/NWL23_ATTRIBUTION.txt": "3085fe9919474a72a94fdc9c01c429114a28f647cfe0fd2604af9be65024808d",
+    "C:\\GitHub\\scrabble\\ai-vault-scrabble\\AI_Vault\\experiments\\traces\\M-396_observation_20266940.jsonl": "536973a7d3cafafb272bb798854141bd56e58246ff634adaed95a0697c1ed3bc",
+    "C:\\GitHub\\scrabble\\ai-vault-scrabble\\AI_Vault\\experiments\\M-310_live_data_audit_20266940_M396.json": "71bb3160716c8c07ac768e2e891548de6394944390e8dd3d51a5055a6a59a6d5",
+    "C:\\Users\\abdul\\AppData\\Local\\Temp\\mitsake-m383-wheel\\scrabble_native\\scrabble_native.cp313-win_amd64.pyd": "472a14791633c26d26803f6b5f16da6f14ab4d4a3208ff2dea43ac93d9a275cc"
+  },
+  "notes": "Analysis runner loads only the M-396 turn trace and M-310 audit. No panel result/watchdog file. No new collection seeds or retries.",
+  "freeze_revision": 3,
+  "pre_evaluator_amendment": "M-397 clone initially referenced the M-394 worker; corrected to the M-397 worker and isolated temp prefix. Added a regression test. Both earlier launches failed at freeze validation before roots/evaluator calls. Refreshed freeze after tests; no evaluator work occurred."
+}

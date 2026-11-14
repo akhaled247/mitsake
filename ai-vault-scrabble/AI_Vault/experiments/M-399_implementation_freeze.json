@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "experiment_id": "M-399",
+  "phase": "precollection implementation/configuration freeze",
+  "seeds": [
+    20266980,
+    20267019
+  ],
+  "collector_command": [
+    "python",
+    "-u",
+    "scripts/m396_watchdog.py",
+    "--trace",
+    "..\\ai-vault-scrabble\\AI_Vault\\experiments\\traces\\M-399_observation_20266980.jsonl",
+    "--progress",
+    "..\\ai-vault-scrabble\\AI_Vault\\experiments\\M-399_watchdog_progress.jsonl",
+    "--games",
+    "40",
+    "--per-game-timeout",
+    "1200",
+    "--whole-run-cap",
+    "14400",
+    "--kill-reap",
+    "5",
+    "--",
+    "python",
+    "-u",
+    "scripts/ex043_macondo_panel.py",
+    "--base-seed",
+    "20266980",
+    "--games",
+    "40",
+    "--experiment-id",
+    "M-399-observation",
+    "--macondo-opponent",
+    "macondo-simming",
+    "--json-out",
+    "..\\ai-vault-scrabble\\AI_Vault\\experiments\\bench-external\\M-399_observation_20266980_40games.json",
+    "--turn-jsonl-out",
+    "..\\ai-vault-scrabble\\AI_Vault\\experiments\\traces\\M-399_observation_20266980.jsonl",
+    "--include-search-rack-in-turns",
+    "--search-trials",
+    "48",
+    "--search-candidates",
+    "12",
+    "--search-rollout-depth",
+    "2",
+    "--search-rollout-depth-ms-cap",
+    "6000",
+    "--search-exact-endgame-tile-threshold",
+    "6",
+    "--search-depth2-objective",
+    "spread",
+    "--search-depth2-transition",
+    "legacy",
+    "--search-depth2-rack-sampling",
+    "uniform",
+    "--search-clock-policy",
+    "flat",
+    "--search-depth2-allocator",
+    "uniform"
+  ],
+  "serial_games": 40,
+  "watchdog": {
+    "per_game_seconds": 1200,
+    "whole_seconds": 14400,
+    "kill_reap_seconds": 5
+  },
+  "hashes": {
+    "prereg_json": {
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-399_two-finalist_evidence_preregistration.json",
+      "sha256": "6078faeef64cfaa5afbff53f0335c04ed9057a7fdc6ac32723c7fcebde280749"
+    },
+    "prereg_md": {
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-399_two-finalist_evidence_preregistration.md",
+      "sha256": "85ad7678ea07622d69f7e1e963611bf61183366c536ee153ae6233e8d8dace2e"
+    },
+    "runner": {
+      "path": "mitsake/scripts/m399_fresh_trace_analysis.py",
+      "sha256": "d6aa28915f9ca6f5b7ef2db3cbe78c7e1c2a7573695a9d36df6005a9ac6db476"
+    },
+    "worker": {
+      "path": "mitsake/scripts/m399_protected_worker.py",
+      "sha256": "096fbc4f2353638ecb8d85b278ad560c601d69272e71f1c454a22ce82ebb7427"
+    },
+    "method": {
+      "path": "mitsake/scripts/m399_two_finalist_method.py",
+      "sha256": "16a177cd8b729febfc8faa3f6ac49fbefac4bfed592780475a6695b850e50d8d"
+    },
+    "tests": {
+      "path": "mitsake/tests/test_m399_two_finalist_gate.py",
+      "sha256": "102526e66989f39cb020529a154e2c2289e015fb12465afa122332809e64238f"
+    },
+    "watchdog": {
+      "path": "mitsake/scripts/m396_watchdog.py",
+      "sha256": "7b5429acdbaf697f013ed713354559da278a6183576996213266e5dec95560b6"
+    },
+    "watchdog_helper": {
+      "path": "mitsake/scripts/m395_bounded_panel_probe.py",
+      "sha256": "d383f9833629523b32fe29890d8f101de259ba7302d4776b4ade82197b3c32aa"
+    },
+    "collector": {
+      "path": "mitsake/scripts/ex043_macondo_panel.py",
+      "sha256": "87ca68fc46079ede4c3342a56f4a1548cf06f20205f67b7018f597f1a71fcfef"
+    },
+    "bench_wrapper": {
+      "path": "mitsake/scripts/run_bench_external.py",
+      "sha256": "ba9769a6dbacef1d8a5a6ebc33c31046cb4c1e8a979e741d4124fc06648001ff"
+    },
+    "audit": {
+      "path": "mitsake/scripts/m310_live_data_audit.py",
+      "sha256": "719c2135d712ccce5a6983ea4010f6dc2c3a812dd6dccfb309c1fc9204b5a124"
+    },
+    "candidate_support": {
+      "path": "mitsake/scripts/m388_candidate_support.py",
+      "sha256": "413de08b2703a160b76ba1f8bfb4de486c9be0e5da8f5f38ba36b9f834490d73"
+    },
+    "root_support": {
+      "path": "mitsake/scripts/m377_paired_sequential_move_identification.py",
+      "sha256": "dade1e601c7a97f926c8f9894b7d6849b81e3500e8e8d522dcf92bc5a25ecd17"
+    },
+    "native_bridge": {
+      "path": "mitsake/scrabble_engine/native_bridge.py",
+      "sha256": "f8ed4f05178ad4ecaaf8ec7dff5f3edab844a424ff33c20f262340c349098a84"
+    },
+    "native_binary": {
+      "path": "mitsake/scrabble_native/target/release/scrabble_native.dll",
+      "sha256": "472a14791633c26d26803f6b5f16da6f14ab4d4a3208ff2dea43ac93d9a275cc"
+    }
+  },
+  "no_retries": true,
+  "outcome_privacy": "Do not inspect panel outcome fields for move-regret analysis; after collection M-310 checks integrity. Candidate selection may use only public trace plus audit."
+}

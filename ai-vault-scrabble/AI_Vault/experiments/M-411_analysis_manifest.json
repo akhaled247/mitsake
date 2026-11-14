@@ -1,0 +1,127 @@
+{
+  "schema_version": 1,
+  "experiment_id": "M-411",
+  "status": "PHASE_INTERACTION_GATE_FAILED",
+  "interaction_mean": 1.735930470454332,
+  "interaction_descriptive_game_bootstrap_95": [
+    -0.14582421299419365,
+    3.7197695449445747
+  ],
+  "phase_summary": {
+    "early": {
+      "mean_regret_by_method": {
+        "independent_uniform": 3.8455476545670537,
+        "paired_uniform": 2.187906246188504,
+        "paired_sequential": 2.013107037861482
+      },
+      "mean_paired_sequential_minus_independent_uniform": -1.8324406167055713,
+      "median": -1.6547734161722474,
+      "values": [
+        -5.769999990938231,
+        1.418578107986832,
+        -1.0122734310862143,
+        -2.8699843552312814,
+        3.513468752615154,
+        0.0,
+        -3.8734531085938215,
+        -6.523312500794418,
+        -2.2972734012582805,
+        -0.9101562397554517
+      ]
+    },
+    "middle": {
+      "mean_regret_by_method": {
+        "independent_uniform": 3.8787367160763098,
+        "paired_uniform": 3.945859365017168,
+        "paired_sequential": 2.5771718683681684
+      },
+      "mean_paired_sequential_minus_independent_uniform": -1.3015648477081414,
+      "median": -0.7524648455146234,
+      "values": [
+        -12.593531244725455,
+        5.1037109280332515,
+        -1.0191406272933818,
+        -2.6153593782073585,
+        0.0,
+        -3.5619374674279243,
+        -0.48578906373586506,
+        -7.26182030554628,
+        0.0,
+        9.4182186818216
+      ]
+    },
+    "late": {
+      "mean_regret_by_method": {
+        "independent_uniform": 1.3790906257840105,
+        "paired_uniform": 2.6914648427148675,
+        "paired_sequential": 1.2825804795327713
+      },
+      "mean_paired_sequential_minus_independent_uniform": -0.09651014625123935,
+      "median": 0.0,
+      "values": [
+        0.0,
+        0.0,
+        0.0,
+        -3.243999969039578,
+        1.1296797168324701,
+        0.0,
+        -4.559999993478414,
+        0.0,
+        3.7302421489730477,
+        1.9789766342000803
+      ]
+    }
+  },
+  "all_methods_exact_96_evaluations": true,
+  "source_input_hashes": [
+    {
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-411_multiphase_paired_racing_interaction_preregistration.md",
+      "sha256": "62be5957c1b8787debd5ea6916d4abe15921dc6dfd2992db0302ee8fa5eda66b"
+    },
+    {
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-411_implementation_freeze.json",
+      "sha256": "d075038e574af95452c7c58628cd2cf764cfef15dadf3116c007c7e2cf07c0b5"
+    },
+    {
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-411_multiphase_paired_racing_results.md",
+      "sha256": "cc7c424237eeee430f10a30e72ba06fd2a42b73b4c7239d6aed64190f097ae43"
+    },
+    {
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-411_multiphase_paired_racing_results.json",
+      "sha256": "610d427c8ba8d92dec09006e1d16f3bbec471eb09b2d837f78327efd00b8f719"
+    },
+    {
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-411_multiphase_paired_racing_results.json.progress.jsonl",
+      "sha256": "fa5820e5e15c11ac729d97cfe1d1ca9e023abe06efde7e93016e6633f7a25767"
+    },
+    {
+      "path": "mitsake/scripts/m411_multiphase_paired_racing_interaction.py",
+      "sha256": "b9436fb183883dd3296b516d0b0204e2e902ceb60d41388cb33a86d582f633cf"
+    },
+    {
+      "path": "mitsake/scripts/m410_early_phase_paired_racing_transfer.py",
+      "sha256": "cbd9b3bef290cab6af56b159c16f26d7c66551606d2cac67ce3920b0cf07ac69"
+    },
+    {
+      "path": "mitsake/scripts/m386_fresh_position_paired_racing.py",
+      "sha256": "bbfa64a8e0207c7a6a65c7019e5760bc35d2057385157f9c4cbac1df1488bbc7"
+    },
+    {
+      "path": "mitsake/scripts/m377_paired_sequential_move_identification.py",
+      "sha256": "dade1e601c7a97f926c8f9894b7d6849b81e3500e8e8d522dcf92bc5a25ecd17"
+    },
+    {
+      "path": "ai-vault-scrabble/AI_Vault/experiments/traces/M-386_observation_20266819.jsonl",
+      "sha256": "9e19b76bc058db0492570418110d33b795d4e131732f626ffaeb346e50ba2ea6"
+    },
+    {
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-310_live_data_audit_20266819_M386.json",
+      "sha256": "b443fbc18e7cc006d8b00dc75c75da3c6c31195943d432bade5a3d7183ed3345"
+    },
+    {
+      "path": "mitsake/.venv/Lib/site-packages/scrabble_native/scrabble_native.cp313-win_amd64.pyd",
+      "sha256": "4a8c8d90d618f52f7b3fd1d076f0d2079f8f51ae81b2186901d2c65ac8fb8422"
+    }
+  ],
+  "interpretation_limit": "Reused M-386 public observation games; move-identification interaction only, no strength inference."
+}\n

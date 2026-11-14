@@ -1,0 +1,1117 @@
+{
+  "experiment_id": "M-451",
+  "status": "COMPLETE",
+  "split": "M447-training-development-only",
+  "validation_or_test_opened": false,
+  "correctness_pass": true,
+  "elapsed_seconds": 29.413,
+  "input_sha256": {
+    "ai-vault-scrabble\\AI_Vault\\experiments\\traces\\M-447_training-01.jsonl": "dfb05d001fa68035f464e98b1511bde1fde12cb8c6026040af6bc6d91b06dc16",
+    "ai-vault-scrabble\\AI_Vault\\experiments\\M-449_exact_complexity_discovery.json": "dbbdebe972dd3125b13d76ab9e69f280d6cebd2de244294c93bda0d378df32e8"
+  },
+  "modes": {
+    "baseline": 0,
+    "actor_score_first": 1,
+    "rackout_tiles_first": 2,
+    "actor_score_last": 3
+  },
+  "summary": {
+    "actor_score_first": {
+      "median_node_ratio": 0.7455724521702726,
+      "geometric_mean_node_ratio": 0.4272705493064069,
+      "states_with_fewer_nodes": 9,
+      "ratios": [
+        0.3173943173943174,
+        0.5806988352745425,
+        0.1292834890965732,
+        0.7460516420155427,
+        0.926530612244898,
+        0.7754777070063694,
+        0.7791411042944786,
+        0.7455724521702726,
+        0.06396310155774083
+      ]
+    },
+    "rackout_tiles_first": {
+      "median_node_ratio": 0.7463023314113812,
+      "geometric_mean_node_ratio": 0.5658451128763431,
+      "states_with_fewer_nodes": 9,
+      "ratios": [
+        0.3173943173943174,
+        0.5207986688851913,
+        0.1292834890965732,
+        0.7463023314113812,
+        0.926530612244898,
+        0.7754777070063694,
+        0.656441717791411,
+        0.8097102959839165,
+        0.9763293011922374
+      ]
+    },
+    "actor_score_last": {
+      "median_node_ratio": 1.7074454750564052,
+      "geometric_mean_node_ratio": 1.5960385896763005,
+      "states_with_fewer_nodes": 2,
+      "ratios": [
+        6.980942480942481,
+        0.8685524126455907,
+        2.925233644859813,
+        1.7074454750564052,
+        1.3306122448979592,
+        5.804140127388535,
+        2.049079754601227,
+        0.09582081350876351,
+        1.4634061439387347
+      ]
+    }
+  },
+  "rows": [
+    {
+      "seed": 20267565,
+      "turn_index": 41,
+      "candidate_slate_size": 16,
+      "arms": {
+        "baseline": {
+          "utility": 306,
+          "nodes": 2886,
+          "legal": true,
+          "move": [
+            "play",
+            [
+              [
+                3,
+                13,
+                "S",
+                false
+              ],
+              [
+                3,
+                14,
+                "T",
+                false
+              ]
+            ]
+          ]
+        },
+        "actor_score_first": {
+          "utility": 306,
+          "nodes": 916,
+          "legal": true,
+          "move": [
+            "play",
+            [
+              [
+                3,
+                13,
+                "S",
+                false
+              ],
+              [
+                3,
+                14,
+                "T",
+                false
+              ]
+            ]
+          ]
+        },
+        "rackout_tiles_first": {
+          "utility": 306,
+          "nodes": 916,
+          "legal": true,
+          "move": [
+            "play",
+            [
+              [
+                3,
+                13,
+                "S",
+                false
+              ],
+              [
+                3,
+                14,
+                "T",
+                false
+              ]
+            ]
+          ]
+        },
+        "actor_score_last": {
+          "utility": 306,
+          "nodes": 20147,
+          "legal": true,
+          "move": [
+            "play",
+            [
+              [
+                3,
+                13,
+                "S",
+                false
+              ],
+              [
+                3,
+                14,
+                "T",
+                false
+              ]
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "seed": 20267565,
+      "turn_index": 42,
+      "candidate_slate_size": 19,
+      "arms": {
+        "baseline": {
+          "utility": -274,
+          "nodes": 601,
+          "legal": true,
+          "move": [
+            "play",
+            [
+              [
+                11,
+                2,
+                "E",
+                false
+              ],
+              [
+                12,
+                2,
+                "A",
+                false
+              ],
+              [
+                13,
+                2,
+                "S",
+                false
+              ],
+              [
+                14,
+                2,
+                "T",
+                false
+              ]
+            ]
+          ]
+        },
+        "actor_score_first": {
+          "utility": -274,
+          "nodes": 349,
+          "legal": true,
+          "move": [
+            "play",
+            [
+              [
+                11,
+                2,
+                "E",
+                false
+              ],
+              [
+                12,
+                2,
+                "A",
+                false
+              ],
+              [
+                13,
+                2,
+                "S",
+                false
+              ],
+              [
+                14,
+                2,
+                "T",
+                false
+              ]
+            ]
+          ]
+        },
+        "rackout_tiles_first": {
+          "utility": -274,
+          "nodes": 313,
+          "legal": true,
+          "move": [
+            "play",
+            [
+              [
+                11,
+                2,
+                "E",
+                false
+              ],
+              [
+                12,
+                2,
+                "A",
+                false
+              ],
+              [
+                13,
+                2,
+                "S",
+                false
+              ],
+              [
+                14,
+                2,
+                "T",
+                false
+              ]
+            ]
+          ]
+        },
+        "actor_score_last": {
+          "utility": -274,
+          "nodes": 522,
+          "legal": true,
+          "move": [
+            "play",
+            [
+              [
+                11,
+                2,
+                "E",
+                false
+              ],
+              [
+                12,
+                2,
+                "A",
+                false
+              ],
+              [
+                13,
+                2,
+                "S",
+                false
+              ],
+              [
+                14,
+                2,
+                "T",
+                false
+              ]
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "seed": 20267566,
+      "turn_index": 39,
+      "candidate_slate_size": 16,
+      "arms": {
+        "baseline": {
+          "utility": -122,
+          "nodes": 642,
+          "legal": true,
+          "move": [
+            "play",
+            [
+              [
+                12,
+                10,
+                "I",
+                false
+              ],
+              [
+                12,
+                11,
+                "N",
+                false
+              ],
+              [
+                12,
+                12,
+                "G",
+                false
+              ]
+            ]
+          ]
+        },
+        "actor_score_first": {
+          "utility": -122,
+          "nodes": 83,
+          "legal": true,
+          "move": [
+            "play",
+            [
+              [
+                12,
+                10,
+                "I",
+                false
+              ],
+              [
+                12,
+                11,
+                "N",
+                false
+              ],
+              [
+                12,
+                12,
+                "G",
+                false
+              ]
+            ]
+          ]
+        },
+        "rackout_tiles_first": {
+          "utility": -122,
+          "nodes": 83,
+          "legal": true,
+          "move": [
+            "play",
+            [
+              [
+                12,
+                10,
+                "I",
+                false
+              ],
+              [
+                12,
+                11,
+                "N",
+                false
+              ],
+              [
+                12,
+                12,
+                "G",
+                false
+              ]
+            ]
+          ]
+        },
+        "actor_score_last": {
+          "utility": -122,
+          "nodes": 1878,
+          "legal": true,
+          "move": [
+            "play",
+            [
+              [
+                12,
+                10,
+                "I",
+                false
+              ],
+              [
+                12,
+                11,
+                "N",
+                false
+              ],
+              [
+                12,
+                12,
+                "G",
+                false
+              ]
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "seed": 20267567,
+      "turn_index": 42,
+      "candidate_slate_size": 22,
+      "arms": {
+        "baseline": {
+          "utility": -138,
+          "nodes": 19945,
+          "legal": true,
+          "move": [
+            "play",
+            [
+              [
+                11,
+                10,
+                "T",
+                false
+              ],
+              [
+                12,
+                10,
+                "R",
+                false
+              ],
+              [
+                13,
+                10,
+                "E",
+                false
+              ],
+              [
+                14,
+                10,
+                "S",
+                false
+              ]
+            ]
+          ]
+        },
+        "actor_score_first": {
+          "utility": -138,
+          "nodes": 14880,
+          "legal": true,
+          "move": [
+            "play",
+            [
+              [
+                11,
+                10,
+                "T",
+                false
+              ],
+              [
+                12,
+                10,
+                "R",
+                false
+              ],
+              [
+                13,
+                10,
+                "E",
+                false
+              ],
+              [
+                14,
+                10,
+                "S",
+                false
+              ]
+            ]
+          ]
+        },
+        "rackout_tiles_first": {
+          "utility": -138,
+          "nodes": 14885,
+          "legal": true,
+          "move": [
+            "play",
+            [
+              [
+                11,
+                10,
+                "T",
+                false
+              ],
+              [
+                12,
+                10,
+                "R",
+                false
+              ],
+              [
+                13,
+                10,
+                "E",
+                false
+              ],
+              [
+                14,
+                10,
+                "S",
+                false
+              ]
+            ]
+          ]
+        },
+        "actor_score_last": {
+          "utility": -138,
+          "nodes": 34055,
+          "legal": true,
+          "move": [
+            "play",
+            [
+              [
+                11,
+                10,
+                "T",
+                false
+              ],
+              [
+                12,
+                10,
+                "R",
+                false
+              ],
+              [
+                13,
+                10,
+                "E",
+                false
+              ],
+              [
+                14,
+                10,
+                "S",
+                false
+              ]
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "seed": 20267567,
+      "turn_index": 44,
+      "candidate_slate_size": 21,
+      "arms": {
+        "baseline": {
+          "utility": -139,
+          "nodes": 245,
+          "legal": true,
+          "move": [
+            "play",
+            [
+              [
+                10,
+                9,
+                "T",
+                false
+              ],
+              [
+                10,
+                10,
+                "E",
+                false
+              ],
+              [
+                10,
+                11,
+                "S",
+                false
+              ]
+            ]
+          ]
+        },
+        "actor_score_first": {
+          "utility": -139,
+          "nodes": 227,
+          "legal": true,
+          "move": [
+            "play",
+            [
+              [
+                10,
+                9,
+                "T",
+                false
+              ],
+              [
+                10,
+                10,
+                "E",
+                false
+              ],
+              [
+                10,
+                11,
+                "S",
+                false
+              ]
+            ]
+          ]
+        },
+        "rackout_tiles_first": {
+          "utility": -139,
+          "nodes": 227,
+          "legal": true,
+          "move": [
+            "play",
+            [
+              [
+                10,
+                9,
+                "T",
+                false
+              ],
+              [
+                10,
+                10,
+                "E",
+                false
+              ],
+              [
+                10,
+                11,
+                "S",
+                false
+              ]
+            ]
+          ]
+        },
+        "actor_score_last": {
+          "utility": -139,
+          "nodes": 326,
+          "legal": true,
+          "move": [
+            "play",
+            [
+              [
+                10,
+                9,
+                "T",
+                false
+              ],
+              [
+                10,
+                10,
+                "E",
+                false
+              ],
+              [
+                10,
+                11,
+                "S",
+                false
+              ]
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "seed": 20267568,
+      "turn_index": 38,
+      "candidate_slate_size": 17,
+      "arms": {
+        "baseline": {
+          "utility": 128,
+          "nodes": 628,
+          "legal": true,
+          "move": [
+            "play",
+            [
+              [
+                9,
+                5,
+                "S",
+                false
+              ],
+              [
+                9,
+                7,
+                "R",
+                false
+              ]
+            ]
+          ]
+        },
+        "actor_score_first": {
+          "utility": 128,
+          "nodes": 487,
+          "legal": true,
+          "move": [
+            "play",
+            [
+              [
+                9,
+                5,
+                "S",
+                false
+              ],
+              [
+                9,
+                7,
+                "R",
+                false
+              ]
+            ]
+          ]
+        },
+        "rackout_tiles_first": {
+          "utility": 128,
+          "nodes": 487,
+          "legal": true,
+          "move": [
+            "play",
+            [
+              [
+                9,
+                5,
+                "S",
+                false
+              ],
+              [
+                9,
+                7,
+                "R",
+                false
+              ]
+            ]
+          ]
+        },
+        "actor_score_last": {
+          "utility": 128,
+          "nodes": 3645,
+          "legal": true,
+          "move": [
+            "play",
+            [
+              [
+                9,
+                5,
+                "S",
+                false
+              ],
+              [
+                9,
+                7,
+                "R",
+                false
+              ]
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "seed": 20267568,
+      "turn_index": 39,
+      "candidate_slate_size": 17,
+      "arms": {
+        "baseline": {
+          "utility": -97,
+          "nodes": 163,
+          "legal": true,
+          "move": [
+            "play",
+            [
+              [
+                0,
+                8,
+                "D",
+                false
+              ],
+              [
+                1,
+                8,
+                "I",
+                false
+              ],
+              [
+                2,
+                8,
+                "E",
+                false
+              ]
+            ]
+          ]
+        },
+        "actor_score_first": {
+          "utility": -97,
+          "nodes": 127,
+          "legal": true,
+          "move": [
+            "play",
+            [
+              [
+                0,
+                8,
+                "D",
+                false
+              ],
+              [
+                1,
+                8,
+                "I",
+                false
+              ],
+              [
+                2,
+                8,
+                "E",
+                false
+              ]
+            ]
+          ]
+        },
+        "rackout_tiles_first": {
+          "utility": -97,
+          "nodes": 107,
+          "legal": true,
+          "move": [
+            "play",
+            [
+              [
+                0,
+                8,
+                "D",
+                false
+              ],
+              [
+                1,
+                8,
+                "I",
+                false
+              ],
+              [
+                2,
+                8,
+                "E",
+                false
+              ]
+            ]
+          ]
+        },
+        "actor_score_last": {
+          "utility": -97,
+          "nodes": 334,
+          "legal": true,
+          "move": [
+            "play",
+            [
+              [
+                0,
+                8,
+                "D",
+                false
+              ],
+              [
+                1,
+                8,
+                "I",
+                false
+              ],
+              [
+                2,
+                8,
+                "E",
+                false
+              ]
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "seed": 20267569,
+      "turn_index": 40,
+      "candidate_slate_size": 23,
+      "arms": {
+        "baseline": {
+          "utility": -63,
+          "nodes": 229303,
+          "legal": true,
+          "move": [
+            "play",
+            [
+              [
+                10,
+                12,
+                "A",
+                true
+              ],
+              [
+                11,
+                12,
+                "N",
+                false
+              ],
+              [
+                12,
+                12,
+                "A",
+                false
+              ]
+            ]
+          ]
+        },
+        "actor_score_first": {
+          "utility": -63,
+          "nodes": 170962,
+          "legal": true,
+          "move": [
+            "play",
+            [
+              [
+                10,
+                12,
+                "A",
+                true
+              ],
+              [
+                11,
+                12,
+                "N",
+                false
+              ],
+              [
+                12,
+                12,
+                "A",
+                false
+              ]
+            ]
+          ]
+        },
+        "rackout_tiles_first": {
+          "utility": -63,
+          "nodes": 185669,
+          "legal": true,
+          "move": [
+            "play",
+            [
+              [
+                10,
+                12,
+                "A",
+                true
+              ],
+              [
+                11,
+                12,
+                "N",
+                false
+              ],
+              [
+                12,
+                12,
+                "A",
+                false
+              ]
+            ]
+          ]
+        },
+        "actor_score_last": {
+          "utility": -63,
+          "nodes": 21972,
+          "legal": true,
+          "move": [
+            "play",
+            [
+              [
+                10,
+                12,
+                "A",
+                true
+              ],
+              [
+                11,
+                12,
+                "N",
+                false
+              ],
+              [
+                12,
+                12,
+                "A",
+                false
+              ]
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "seed": 20267569,
+      "turn_index": 42,
+      "candidate_slate_size": 18,
+      "arms": {
+        "baseline": {
+          "utility": -61,
+          "nodes": 11491,
+          "legal": true,
+          "move": [
+            "play",
+            [
+              [
+                10,
+                1,
+                "N",
+                false
+              ],
+              [
+                11,
+                1,
+                "A",
+                true
+              ]
+            ]
+          ]
+        },
+        "actor_score_first": {
+          "utility": -61,
+          "nodes": 735,
+          "legal": true,
+          "move": [
+            "play",
+            [
+              [
+                10,
+                1,
+                "N",
+                false
+              ],
+              [
+                11,
+                1,
+                "A",
+                true
+              ]
+            ]
+          ]
+        },
+        "rackout_tiles_first": {
+          "utility": -61,
+          "nodes": 11219,
+          "legal": true,
+          "move": [
+            "play",
+            [
+              [
+                10,
+                1,
+                "N",
+                false
+              ],
+              [
+                11,
+                1,
+                "A",
+                true
+              ]
+            ]
+          ]
+        },
+        "actor_score_last": {
+          "utility": -61,
+          "nodes": 16816,
+          "legal": true,
+          "move": [
+            "play",
+            [
+              [
+                10,
+                1,
+                "N",
+                false
+              ],
+              [
+                11,
+                1,
+                "A",
+                true
+              ]
+            ]
+          ]
+        }
+      }
+    }
+  ]
+}

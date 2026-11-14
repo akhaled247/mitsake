@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "experiment_id": "M-412",
+  "revision": "pre-measurement source and input freeze",
+  "roots": 30,
+  "phases": {
+    "early": 10,
+    "middle": 10,
+    "late": 10
+  },
+  "methods": [
+    "independent_uniform",
+    "paired_uniform",
+    "paired_sequential",
+    "paired_kg"
+  ],
+  "evaluations_per_method_per_root": 96,
+  "holdout_worlds_per_root": 128,
+  "root_cap_seconds": 180,
+  "whole_run_cap_seconds": 1800,
+  "files": [
+    {
+      "role": "preregistration",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-412_paired_knowledge_gradient_allocator_preregistration.md",
+      "sha256": "953edbe75ff8fea93eda6ea938d0dbd0e20a4ca96eb43f33d5367c662883c25c"
+    },
+    {
+      "role": "runner",
+      "path": "mitsake/scripts/m412_paired_knowledge_gradient_allocator.py",
+      "sha256": "967757dd27da2f2ba57d054a95db8b1574840ec7a6477ea78464b272aa75b11f"
+    },
+    {
+      "role": "root_selector",
+      "path": "mitsake/scripts/m411_multiphase_paired_racing_interaction.py",
+      "sha256": "b9436fb183883dd3296b516d0b0204e2e902ceb60d41388cb33a86d582f633cf"
+    },
+    {
+      "role": "paired_comparators",
+      "path": "mitsake/scripts/m386_fresh_position_paired_racing.py",
+      "sha256": "bbfa64a8e0207c7a6a65c7019e5760bc35d2057385157f9c4cbac1df1488bbc7"
+    },
+    {
+      "role": "world_sampler_evaluator",
+      "path": "mitsake/scripts/m377_paired_sequential_move_identification.py",
+      "sha256": "dade1e601c7a97f926c8f9894b7d6849b81e3500e8e8d522dcf92bc5a25ecd17"
+    },
+    {
+      "role": "rank_helpers",
+      "path": "mitsake/scripts/m410_early_phase_paired_racing_transfer.py",
+      "sha256": "cbd9b3bef290cab6af56b159c16f26d7c66551606d2cac67ce3920b0cf07ac69"
+    },
+    {
+      "role": "audit_helpers",
+      "path": "mitsake/scripts/m310_candidate_audit.py",
+      "sha256": "bf6af16954ffb99bebd02ad61e1ded91dacc4fa785228ed4aeea69dd08163f7a"
+    },
+    {
+      "role": "trace",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/traces/M-386_observation_20266819.jsonl",
+      "sha256": "9e19b76bc058db0492570418110d33b795d4e131732f626ffaeb346e50ba2ea6"
+    },
+    {
+      "role": "audit",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-310_live_data_audit_20266819_M386.json",
+      "sha256": "b443fbc18e7cc006d8b00dc75c75da3c6c31195943d432bade5a3d7183ed3345"
+    },
+    {
+      "role": "lexicon",
+      "path": "mitsake/lexicons/nwl23.txt",
+      "sha256": "fe303b9bee29cfe56415913e8c16bdc7c457631297bb1b74d242b16461dd540b"
+    },
+    {
+      "role": "native_extension",
+      "path": "mitsake/.venv/Lib/site-packages/scrabble_native/scrabble_native.cp313-win_amd64.pyd",
+      "sha256": "4a8c8d90d618f52f7b3fd1d076f0d2079f8f51ae81b2186901d2c65ac8fb8422"
+    }
+  ],
+  "outputs_confirmed_absent": [
+    "ai-vault-scrabble/AI_Vault/experiments/M-412_paired_knowledge_gradient_allocator_results.json",
+    "ai-vault-scrabble/AI_Vault/experiments/M-412_paired_knowledge_gradient_allocator_results.json.progress.jsonl"
+  ]
+}

@@ -8,6 +8,7 @@ from unittest.mock import MagicMock, patch
 from scrabble_engine.game import Game
 from scrabble_engine.lexicon import default_lexicon_path, get_cached_lexicon
 from scrabble_engine.macondo_client import (
+    derive_macondo_bot_seed,
     macondo_bot_play,
     normalize_bot_short_description,
 )
@@ -16,6 +17,7 @@ from scrabble_engine.macondo_opponents import (
     CGP_BOT_ORACLE,
     LADDER_ORDER,
     MACONDO_BOT_INVENTORY,
+    cgp_bot_helper_path,
     get_macondo_opponent,
     iter_cgp_bot_opponents,
     require_cgp_bot_helper,
@@ -59,6 +61,55 @@ def test_macondo_bot_play_parses_play_line(tmp_path: Path):
             macondo_data_dir=data_dir,
         )
     assert plays == ["8D HALER"]
+
+
+def test_macondo_bot_seed_derivation_is_position_stable():
+    master = "01" * 32
+    cgp = "  15/15/15 rack/ 0/0 0 lex NWL23;  "
+
+    seed = derive_macondo_bot_seed(master, cgp)
+
+    assert seed == derive_macondo_bot_seed(master, cgp.strip())
+    assert len(seed) == 64
+    assert seed != derive_macondo_bot_seed(master, cgp + "ld english;")
+
+
+def test_macondo_bot_play_uses_position_derived_seed(tmp_path: Path, monkeypatch):
+    fake_exe = tmp_path / "macondo-cgp-bot-seeded.exe"
+    fake_exe.write_text("", encoding="utf-8")
+    data_dir = tmp_path / "macondo"
+    data_dir.mkdir()
+    master = "ab" * 32
+    cgp = "position rack/ 0/0 0 lex NWL23;"
+    captured = {}
+
+    def fake_run(cmd, **kwargs):
+        captured.update(kwargs["env"])
+        proc = MagicMock()
+        proc.returncode = 0
+        proc.stdout = "PLAY: 8D HALER\n"
+        proc.stderr = ""
+        return proc
+
+    monkeypatch.setenv("MACONDO_BOT_MASTER_SEED", master)
+    monkeypatch.delenv("MACONDO_BOT_SEED", raising=False)
+    with patch("scrabble_engine.macondo_client.subprocess.run", side_effect=fake_run):
+        macondo_bot_play(
+            cgp,
+            bot_code="SIMMING_BOT",
+            cgp_bot_exe=fake_exe,
+            macondo_data_dir=data_dir,
+        )
+
+    assert captured["MACONDO_BOT_SEED"] == derive_macondo_bot_seed(master, cgp)
+    assert "MACONDO_BOT_MASTER_SEED" not in captured
+
+
+def test_cgp_bot_helper_path_can_select_seeded_runtime(tmp_path: Path, monkeypatch):
+    helper = tmp_path / "seeded-helper.exe"
+    monkeypatch.setenv("MACONDO_CGP_BOT_EXE", str(helper))
+
+    assert cgp_bot_helper_path(tmp_path) == helper.resolve()
 
 
 def test_no_leave_opponent_uses_cgp_bot_oracle():

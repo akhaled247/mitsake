@@ -1,0 +1,7 @@
+# M512 amendment: discard v1 regret analysis and use a fresh cohort
+
+M512 v1 finished its 16 states in 71.94 seconds, but its regret implementation compared the selected action's K-world estimated value directly with the 512-world optimum. Regret must instead evaluate the K-world-selected candidate using that candidate's 512-world reference value. The v1 JSON therefore contains impossible negative reference regrets. **Discard every v1 accuracy/regret metric; do not use it to assess the preregistered gates.** Preserve `M-512_adaptive_reply_world_accuracy_results.json` and the v1 implementation freeze as an invalid-analysis record.
+
+The v2 source corrects the reference scoring expression and uses a fresh deterministic public-state cohort, seeds 5071310-5071317, and fresh domain-separated rack/world/bootstrap RNG streams. The original adaptive rule (12-point gap at K=2 then K=4, otherwise K=8), metrics, gates, and 300-second cap are unchanged. No v1 outcome informed a threshold or candidate change. The v2 run must use `M-512_v2_adaptive_reply_world_accuracy_results.json` and a separate pre-evaluation freeze.
+
+V2 correctness check: for every K in {2,4,8}, compute regret as `reference_values[selected_index] - min(reference_values)`. It must be finite and nonnegative up to floating-point tolerance. Candidate support must remain identical across all K values; incomplete or invalid v2 output does not pass.

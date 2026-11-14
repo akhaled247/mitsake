@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "experiment_id": "M-382",
+  "status": "PARTIAL_DIAGNOSTIC_SIGNAL_STAGE_METRICS_INVALID",
+  "raw_results": "M-382_same_state_compute_results.json",
+  "states": 10,
+  "timed_repetitions_per_state_arm": 3,
+  "same_root_ids_passed_all_runs": true,
+  "any_cap_or_incomplete_call": false,
+  "valid_measures": {
+    "paired96_over_uniform96_total_decision_median": 1.0307288848554932,
+    "paired96_over_uniform96_total_decision_bootstrap_95": [
+      0.918924898323045,
+      1.2309327025239698
+    ],
+    "paired144_over_uniform96_total_decision_median": 1.4503582377708852,
+    "paired144_over_uniform96_total_decision_bootstrap_95": [
+      1.115407773686824,
+      1.765136862557683
+    ]
+  },
+  "invalid_measures": {
+    "rollout_ms": {
+      "reason": "SearchStats.rollout_elapsed_ms is full decision wall time including root generation, not rollout-only time",
+      "action": "do not interpret as rollout-only time"
+    },
+    "root_gen_ms": {
+      "reason": "SearchStats.root_gen_seconds measures the entire PyO3 native search call, not root move generation",
+      "action": "do not interpret as root-movegen time"
+    }
+  },
+  "strength_inference": "none",
+  "artifact_sha256": {
+    "ai-vault-scrabble/AI_Vault/experiments/M-382_same_state_compute_results.json": "a6e8cad2b66825491051af6b7a859a1fb8d2a32af0c5f192437e18b3fcd005b1",
+    "ai-vault-scrabble/AI_Vault/experiments/M-382_same_state_compute_freeze.json": "6e0a3f496a040c64587d4886ee6d75574fa6207a2b487d44473c6b5ea2ac75ca",
+    "ai-vault-scrabble/AI_Vault/experiments/M-382_same_state_compute_decomposition_preregistration.md": "556e3ce2d8047735fab1b8bac6d49521ab2b67c2aa7a6ce67da14b3cd1008c60",
+    "ai-vault-scrabble/AI_Vault/experiments/M-382_same_state_compute_decomposition_preregistration.json": "5056aced0e07a26b9c99aef9b17414819c35bfffcb723b6978e5478d723df06d",
+    "mitsake/scripts/m382_same_state_compute_diagnostic.py": "5efaa81048a2b5989ad29966b2e6f676005d86ad9bb76829d58ddbd0b88b3c5b"
+  }
+}

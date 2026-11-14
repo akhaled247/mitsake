@@ -1,0 +1,123 @@
+{
+  "schema_version": 1,
+  "experiment_id": "M-381",
+  "status": "SCREEN_NO_GO_COMPUTE_AND_EXACT_CALL_GATES",
+  "seed_range": [
+    20266794,
+    20266798
+  ],
+  "conditional_confirm_range": [
+    20266799,
+    20266818
+  ],
+  "confirm_ran": false,
+  "confirm_seed_disposition": "retired_unused",
+  "control": {
+    "games": 5,
+    "truncated_games": 0,
+    "M310_integrity_pass": true,
+    "unseen_multiset_checks": 64,
+    "eligible_decisions": 57,
+    "all_eligible_exact_96_calls": true,
+    "cap_hit_fraction": 0.0,
+    "mean_spread": -24.4,
+    "mean_search_ms_per_decision": 878.346,
+    "mean_root_gen_ms_per_decision": 767.027,
+    "wall_seconds": 435.25940330000594
+  },
+  "treatment": {
+    "games": 5,
+    "truncated_games": 0,
+    "M310_integrity_pass": true,
+    "unseen_multiset_checks": 58,
+    "eligible_decisions": 58,
+    "exact_144_call_decisions": 57,
+    "failed_decisions": [
+      {
+        "seed": 20266798,
+        "decision_index": 3,
+        "requested_calls": 144,
+        "completed_full_calls": 143,
+        "fallback_calls": 1,
+        "cap_hit": true,
+        "candidate_visits": [
+          39,
+          3,
+          39,
+          3,
+          3,
+          3,
+          9,
+          9,
+          9,
+          21,
+          3,
+          3
+        ]
+      }
+    ],
+    "cap_hit_fraction": 0.0172,
+    "mean_spread": -61.4,
+    "mean_search_ms_per_decision": 1182.507,
+    "mean_root_gen_ms_per_decision": 1134.816,
+    "wall_seconds": 519.3472050998826
+  },
+  "paired_spreads": [
+    {
+      "seed": 20266794,
+      "control": -76,
+      "treatment": -248,
+      "delta": -172
+    },
+    {
+      "seed": 20266795,
+      "control": -121,
+      "treatment": 59,
+      "delta": 180
+    },
+    {
+      "seed": 20266796,
+      "control": -151,
+      "treatment": -39,
+      "delta": 112
+    },
+    {
+      "seed": 20266797,
+      "control": 39,
+      "treatment": -70,
+      "delta": -109
+    },
+    {
+      "seed": 20266798,
+      "control": 187,
+      "treatment": -9,
+      "delta": -196
+    }
+  ],
+  "paired_mean_delta": -37.0,
+  "spread_continuation_gate": "pass (> -40)",
+  "cap_fraction_gap": 0.0172,
+  "cap_gap_gate": "pass (<= 0.05)",
+  "elapsed_compute_ms_per_decision": {
+    "control_search_plus_root_generation": 1645.373,
+    "treatment_search_plus_root_generation": 2317.323,
+    "treatment_control_ratio": 1.408,
+    "gate": "numerically outside [0.90, 1.10], but registered metric is invalid",
+    "metric_valid": false,
+    "metric_issue": "mean_search_ms_per_decision is full _choose_impl wall time and mean_root_gen_ms_per_decision is the entire PyO3 depth-2 call; the counters overlap, so their sum double-counts native search work",
+    "full_decision_time_ratio_from_mean_search_ms": 1.346288364721875,
+    "full_decision_ratio_status": "post-hoc source-level reinterpretation; outside the target band"
+  },
+  "exact_call_gate": "fail; one eligible treatment decision capped at 143/144 with one fallback",
+  "analysis_classification": "evaluation-design failure plus exact-call failure; no matched-compute strength comparison",
+  "strength_inference": "none; compute and exact-call gates failed",
+  "artifact_sha256": {
+    "ai-vault-scrabble/AI_Vault/experiments/bench-external/M-381_screen_control_20266794_5games.json": "eb51581dc0d3d6c12b40600a5fc23e5f59f68d6ae827f39902722acb76a3cdb1",
+    "ai-vault-scrabble/AI_Vault/experiments/bench-external/M-381_screen_treatment_20266794_5games.json": "9fbb4ac2f95a03bd2c11890029d0f457eadba7ea448200b9a230d5930cd1cc0c",
+    "ai-vault-scrabble/AI_Vault/experiments/traces/M-381_screen_control_20266794.jsonl": "30dc5353c3c2d37fa12be74de97a92d8cc8a0fdc64b15076fea371439712b96b",
+    "ai-vault-scrabble/AI_Vault/experiments/traces/M-381_screen_treatment_20266794.jsonl": "983cfafab1938d57f8c112892c14562b41fbf9eebea3e04e8292ee5b4c2abd97",
+    "ai-vault-scrabble/AI_Vault/experiments/M-310_live_data_audit_20266794_M381_screen_control.json": "eb12d345d0b7be7f92e019a4b1dd764fa59d6ddfaac370d7e22fe1d0927cccef",
+    "ai-vault-scrabble/AI_Vault/experiments/M-310_live_data_audit_20266794_M381_screen_treatment.json": "17b42c97f7f6b2edf88202c2d93a56f81c8db6405abb1fddd35d168e1cb96506",
+    "ai-vault-scrabble/AI_Vault/experiments/M-381_implementation_freeze.json": "0a1da331276b6957467b4a26dd301ff9feedd19c6b90b6ea65026725b570ed5d"
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "experiment_id": "M-324-native-budget-curve",
+  "budgets": [
+    {
+      "schema_version": 1,
+      "experiment_id": "M-324-native-budget-16-vs-64",
+      "purpose": "Frozen-state native cost, posterior distance, and root-action agreement; no strength claim",
+      "trace_path": "ai-vault-scrabble\\AI_Vault\\experiments\\traces\\M-310_live_collection_20266169.jsonl",
+      "selected_positions": 20,
+      "completed_pairs": 20,
+      "errors": [],
+      "treatment_worlds": 16,
+      "treatment_native_update_ms": {
+        "median": 81.09570003580302,
+        "p90": 1079.6024000737816,
+        "max": 1426.2035000137985
+      },
+      "worlds_64_native_update_ms": {
+        "median": 225.86624999530613,
+        "p90": 2036.9206999894232,
+        "max": 4285.235800081864
+      },
+      "mean_ess_64": 34.72006689378912,
+      "root_action_agreements": 16,
+      "complete": true,
+      "screen_passed": false,
+      "median_tv_treatment_vs_64": 0.75,
+      "mean_ess_treatment": 9.422888171563192
+    },
+    {
+      "schema_version": 1,
+      "experiment_id": "M-324-native-budget-32-vs-64",
+      "purpose": "Frozen-state native cost, posterior distance, and root-action agreement; no strength claim",
+      "trace_path": "ai-vault-scrabble\\AI_Vault\\experiments\\traces\\M-310_live_collection_20266169.jsonl",
+      "selected_positions": 20,
+      "completed_pairs": 20,
+      "errors": [],
+      "treatment_worlds": 32,
+      "treatment_native_update_ms": {
+        "median": 118.26024996116757,
+        "p90": 1034.0883999597281,
+        "max": 2175.2194000873715
+      },
+      "worlds_64_native_update_ms": {
+        "median": 224.2559001315385,
+        "p90": 2081.4024000428617,
+        "max": 4279.832500033081
+      },
+      "mean_ess_64": 34.72006689378912,
+      "root_action_agreements": 16,
+      "complete": true,
+      "screen_passed": false,
+      "median_tv_treatment_vs_64": 0.5,
+      "mean_ess_treatment": 17.90137607768282
+    }
+  ]
+}

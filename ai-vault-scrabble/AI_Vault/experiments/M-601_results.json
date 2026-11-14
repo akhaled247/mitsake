@@ -1,0 +1,81 @@
+{
+  "experiment_id": "M-601",
+  "integrity_passed": true,
+  "arm_summaries": {
+    "control": {
+      "wins": 11,
+      "draws": 0,
+      "losses": 9,
+      "mean_spread": 27.4,
+      "spread_ci95": [
+        -12.409921365884351,
+        67.20992136588436
+      ],
+      "search_decisions": 242,
+      "full_depth2_trials": 28856,
+      "full_trials_per_decision": 119.2396694214876,
+      "rollout_elapsed_ms": 221161.117,
+      "rollout_ms_per_decision": 913.8889132231404,
+      "exact_endgame_solves": 7,
+      "exact_endgame_nodes": 3573,
+      "exact_endgame_seconds": 0.386786
+    },
+    "treatment": {
+      "wins": 10,
+      "draws": 0,
+      "losses": 10,
+      "mean_spread": 1.95,
+      "spread_ci95": [
+        -40.42373014150704,
+        44.32373014150705
+      ],
+      "search_decisions": 243,
+      "full_depth2_trials": 80761,
+      "full_trials_per_decision": 332.3497942386831,
+      "rollout_elapsed_ms": 298512.78,
+      "rollout_ms_per_decision": 1228.4476543209878,
+      "exact_endgame_solves": 9,
+      "exact_endgame_nodes": 39746,
+      "exact_endgame_seconds": 2.234708
+    }
+  },
+  "paired_differences_treatment_minus_control": {
+    "20270308": 114.0,
+    "20270309": -34.0,
+    "20270310": -138.0,
+    "20270311": -16.0,
+    "20270312": -125.0,
+    "20270313": -9.0,
+    "20270314": -184.0,
+    "20270315": -17.0,
+    "20270316": 6.0,
+    "20270317": -81.0,
+    "20270318": 1.0,
+    "20270319": -20.0,
+    "20270320": -110.0,
+    "20270321": 6.0,
+    "20270322": 8.0,
+    "20270323": -62.0,
+    "20270324": 74.0,
+    "20270325": 121.0,
+    "20270326": 51.0,
+    "20270327": -94.0
+  },
+  "paired_primary": {
+    "mean": -25.45,
+    "t95_df19": [
+      -63.40262112359218,
+      12.502621123592181
+    ],
+    "positive_pairs": 8,
+    "negative_pairs": 12,
+    "ties": 0,
+    "supports_registered_relative_evidence": false,
+    "evidence_against_superiority": false,
+    "classification": "inconclusive"
+  },
+  "pooling_with_prior_blocks": false,
+  "strength_inference_scope": "relative EX-182 cohort only",
+  "default_change_authorized": false,
+  "champion_change_authorized": false
+}

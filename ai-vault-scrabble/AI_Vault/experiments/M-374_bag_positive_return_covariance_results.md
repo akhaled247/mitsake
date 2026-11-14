@@ -1,0 +1,3 @@
+# M-374 disposition: interrupted before analysis
+
+The collection was interrupted by explicit user pause after 644 trace rows covering game indices 0-27 (seeds `20266559-20266586`). The 40-game cohort did not complete. No M-310 audit, root extraction, or analyzer ran. Do not infer covariance or feasibility from the partial trace. Under the frozen no-retry/no-substitution rule, retire the entire block `20266559-20266598`. Preserve partial trace `traces/M-374_paired_covariance_observation_20266559.jsonl`; it is excluded from M-375. The champion, production settings, M-301 seal, and EX-182 court are unchanged.

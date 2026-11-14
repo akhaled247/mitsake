@@ -1,0 +1,65 @@
+{
+  "experiment_id": "M-423",
+  "frozen_before_timed_replay": true,
+  "git_head": "d27488954d531b90a8911a65254953400e0b6239",
+  "worktree_preexisting_dirty": true,
+  "implementation": [
+    {
+      "path": "mitsake/scrabble_engine/agents.py",
+      "sha256": "44b78b6f2b39107971f6ef408647c7bfe3341683e60a477da618b8c93e8b38bb",
+      "bytes": 138675
+    },
+    {
+      "path": "mitsake/scrabble_native/src/endgame.rs",
+      "sha256": "4ad1ca35c4c4dec6f5cfc5afda712289605623770643530a4d05c31d21deb19b",
+      "bytes": 72613
+    },
+    {
+      "path": "mitsake/scrabble_native/src/movegen.rs",
+      "sha256": "4dace0c3416bd1641ed7f302adc0e1d4a1701ee2c19afbc0540444e05c9ddb87",
+      "bytes": 61876
+    },
+    {
+      "path": "mitsake/scripts/m423_exact_endgame_early_return.py",
+      "sha256": "ace7f2a36bb2b39df68549c46845f0b5352582bdde5083551d387d0c1f805258",
+      "bytes": 5872
+    }
+  ],
+  "preregistration": {
+    "path": "ai-vault-scrabble/AI_Vault/experiments/M-423_exact_endgame_early_return_preregistration.md",
+    "sha256": "d1c9de4531543bde917d2f51bdb37257d9cc186530028076e028f8ed1137b6c9",
+    "bytes": 2260
+  },
+  "protocol": {
+    "decision_budget_ms": 6000,
+    "reserve_ms": 250,
+    "exact_search_max_ms": 5750,
+    "states": [
+      [
+        20267171,
+        10
+      ],
+      [
+        20267202,
+        13
+      ],
+      [
+        20267238,
+        12
+      ]
+    ],
+    "repetitions": 3,
+    "allowed_splits": [
+      "training",
+      "validation"
+    ],
+    "test_split_opened": false
+  },
+  "runtime": {
+    "python": "3.13.14 (tags/v3.13.14:fd17997, Jun 10 2026, 13:03:48) [MSC v.1944 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "rustc": "rustc 1.99.0 (b940084d7 2026-09-28)",
+    "cargo": "cargo 1.99.0 (5f94df478 2026-08-27)",
+    "maturin": "1.15.0"
+  }
+}

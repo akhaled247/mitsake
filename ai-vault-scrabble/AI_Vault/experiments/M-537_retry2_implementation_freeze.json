@@ -1,0 +1,45 @@
+{
+  "experiment_id": "M-537",
+  "attempt": "retry2",
+  "status": "FROZEN_PRE_EVALUATION",
+  "date": "2026-11-13",
+  "sha256": {
+    "ai-vault-scrabble/AI_Vault/experiments/M-537_retry2_amendment.md": "2d264587e306f6e091b6e6718ee5ce87d31d78da5bf9f3740d3099ec28dd75a8",
+    "ai-vault-scrabble/AI_Vault/experiments/M-537_retry1_amendment.md": "2e05fc9ef37b4f3111669421316e180efdff636ed6ee9fbbe36175f7985919cd",
+    "ai-vault-scrabble/AI_Vault/experiments/M-537_retry1_implementation_freeze.json": "85bbf1fe0508904186c10861fdaf24952addb3812616a7db46647187310fd62c",
+    "ai-vault-scrabble/AI_Vault/experiments/M-537_retry1_history_aware_probe.json": "5a6132c8adbf790827339227c9809092de4255e2f587238e5bcf9ef532d03243",
+    "mitsake/scripts/m537_history_fixture.py": "aa873048c90ed3eb9b2e8b1b40bb1424c18272e1b656f2bb605cf06cb662934d",
+    "mitsake/scripts/m537_history_aware_probe.py": "c1788182bb38e5d3f65e2457905da60c1680ab0c84f7a16feeac5282288c7590",
+    "mitsake/cmd/macondo-cgp-bot-v0.13.9-history-aware/main.go": "ef8a90855057249ef90b55968892b1e3a70339b851badeb67f8689dd49ce7289",
+    "mitsake/cmd/macondo-cgp-bot-v0.13.9-history-aware/go.mod": "6718e05ac9cb796d130c30f76c6003bf22fc082d9ae87fdff848dfc66d42a6a6",
+    "mitsake/cmd/macondo-cgp-bot-v0.13.9-history-aware/go.sum": "792fdf1ff165a87c6623f6bae02b668adf33e60aacd80dfedb92d18c783ca620",
+    ".tools/macondo-v0.13.9-rangefinder-telemetry/ai/bot/bot_player.go": "e040f778d204af4f6545575404b4418f1750e3bfd65e26502fa3a6ecdf32fec6",
+    ".tools/macondo-v0.13.9-rangefinder-telemetry/ai/bot/elite.go": "73ae82f0aacc5c00900ccfc857addeacec37ece02e64c8fb9da06469063e8303",
+    ".tools/macondo-cgp-bot-v0.13.9-history-aware.exe": "c788c1036fb4b560bea69f68bb42fbf559bfd5d3af50aa86740b840f7f085487",
+    ".tools/onnxruntime-v1.29.1/onnxruntime-win-x64-1.29.1/lib/onnxruntime.dll": "69661b4cd486730c1b3daeff339bbedd5cb894658ccc88886474b815fbe23e8b",
+    "ai-vault-scrabble/AI_Vault/experiments/M-537_retry1_history.gcg": "3594ca8fe1f75eda4e2e77966e68b34809e53ae8e9a2056733e5f5a1d2f8b8cc",
+    "ai-vault-scrabble/AI_Vault/experiments/M-537_retry1_target.cgp": "60270e194fcacae9718de05d4a51a4c8ba060a1a437f2831759cbd64fd20662d",
+    "ai-vault-scrabble/AI_Vault/experiments/M-537_retry1_fixture_metadata.json": "7697595f8080c2bf06256b84ed478f56ae5b59b3e8ea6adf17812d6dbf539a84",
+    "ai-vault-scrabble/AI_Vault/experiments/M-530_panel.jsonl": "e765bbc3cfc99e8a043d676ac609289049d6ac145cf7babb1b049bc91d1835ec"
+  },
+  "fixture_sha256": {
+    "cgp": "d818b7779b9de8b769b69525d5874a2f2e69ec84ac921a17f7d99578ededacf2",
+    "gcg": "41049144bc2038bfa9457f959825545f6638bbabcd47c920fe46a77588a14e5e"
+  },
+  "correction": "Return only the unknown current opponent placeholder rack to the bag before parity; preserve current own rack and full history",
+  "settings": {
+    "budget": 50,
+    "threads": 1,
+    "decision_context_seconds": 3,
+    "fixed_seed": "same M532 seed"
+  },
+  "gates": [
+    "exact public board/scores/on-turn/bag/current-rack parity",
+    "history event count 9",
+    "then one inference call"
+  ],
+  "build": {
+    "CGO_ENABLED": 1,
+    "go": "go1.27.2"
+  }
+}

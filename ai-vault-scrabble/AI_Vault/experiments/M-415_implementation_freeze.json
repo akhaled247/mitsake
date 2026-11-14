@@ -1,0 +1,161 @@
+{
+  "schema_version": 1,
+  "experiment_id": "M-415",
+  "revision": "pre-observation source/input freeze; synthetic TTP allocator preflight passed",
+  "seed_block": [
+    20267155,
+    20267164
+  ],
+  "panel_games": 10,
+  "roots_expected": 30,
+  "methods": [
+    "independent_uniform",
+    "paired_uniform",
+    "paired_sequential",
+    "kg_common_start",
+    "top_two_probability"
+  ],
+  "evaluation_budget_each": 96,
+  "holdout_worlds": 128,
+  "root_cap_seconds": 240,
+  "offline_whole_run_cap_seconds": 1800,
+  "observation_cap_seconds": 14400,
+  "macondo_version": "v0.13.8",
+  "macondo_opponent": "macondo-simming",
+  "python_version": "3.13.14 (tags/v3.13.14:fd17997, Jun 10 2026, 13:03:48) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "files": [
+    {
+      "role": "preregistration",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-415_top_two_probability_sampling_preregistration.md",
+      "sha256": "72af4944523e701e990f127ca91102f1ea18c6a0a7b209422331aeb8036d4de1"
+    },
+    {
+      "role": "runner",
+      "path": "mitsake/scripts/m415_top_two_probability_sampling.py",
+      "sha256": "8ee14343f0d3616561b94cbcf4d4ca317b3ad15c307aea143e51c39a8ab7247c"
+    },
+    {
+      "role": "common_start_allocator",
+      "path": "mitsake/scripts/m412_paired_knowledge_gradient_allocator.py",
+      "sha256": "967757dd27da2f2ba57d054a95db8b1574840ec7a6477ea78464b272aa75b11f"
+    },
+    {
+      "role": "paired_comparators",
+      "path": "mitsake/scripts/m386_fresh_position_paired_racing.py",
+      "sha256": "bbfa64a8e0207c7a6a65c7019e5760bc35d2057385157f9c4cbac1df1488bbc7"
+    },
+    {
+      "role": "world_sampler_evaluator",
+      "path": "mitsake/scripts/m377_paired_sequential_move_identification.py",
+      "sha256": "dade1e601c7a97f926c8f9894b7d6849b81e3500e8e8d522dcf92bc5a25ecd17"
+    },
+    {
+      "role": "root_selector_helpers",
+      "path": "mitsake/scripts/m411_multiphase_paired_racing_interaction.py",
+      "sha256": "b9436fb183883dd3296b516d0b0204e2e902ceb60d41388cb33a86d582f633cf"
+    },
+    {
+      "role": "candidate_helpers",
+      "path": "mitsake/scripts/m310_candidate_audit.py",
+      "sha256": "bf6af16954ffb99bebd02ad61e1ded91dacc4fa785228ed4aeea69dd08163f7a"
+    },
+    {
+      "role": "panel_runner",
+      "path": "mitsake/scripts/ex043_macondo_panel.py",
+      "sha256": "bc6426b514047eb558fc2dddf62952c980af3d42a77e1642f9ef8cc6206c5405"
+    },
+    {
+      "role": "M310_audit_runner",
+      "path": "mitsake/scripts/m310_live_data_audit.py",
+      "sha256": "719c2135d712ccce5a6983ea4010f6dc2c3a812dd6dccfb309c1fc9204b5a124"
+    },
+    {
+      "role": "M309_audit_helpers",
+      "path": "mitsake/scripts/m309_live_loss_audit.py",
+      "sha256": "30edd17a63b211ecf9435dac0747628e04e70c6e980e4ac3cfd3606846cc54a1"
+    },
+    {
+      "role": "macondo_match_bridge",
+      "path": "mitsake/scrabble_engine/macondo_match.py",
+      "sha256": "c6a938e3d70a9e23d28672220345cd2a5ba3179db2de744f7ff618922a1c9656"
+    },
+    {
+      "role": "macondo_opponent_specs",
+      "path": "mitsake/scrabble_engine/macondo_opponents.py",
+      "sha256": "7e215f2b8afbd0ccd69eb3a0054bf81e7436fac8788744959a0a0f9ce7b612dc"
+    },
+    {
+      "role": "native_bridge",
+      "path": "mitsake/scrabble_engine/native_bridge.py",
+      "sha256": "4a4633a3e59c9ee7a8db2fbc357c2a3939b1edeee0070c8fb62c65580eccd114"
+    },
+    {
+      "role": "native_search_source",
+      "path": "mitsake/scrabble_native/src/search.rs",
+      "sha256": "d8f0bb12b5d1d7d74942f423b00aab0be1e201f219b7a0fb511b60af5ef04332"
+    },
+    {
+      "role": "native_lib_source",
+      "path": "mitsake/scrabble_native/src/lib.rs",
+      "sha256": "e58210f271fe32b844e9b3b923e4f44cc7f775527df31d6970b3401fe5cd6091"
+    },
+    {
+      "role": "cargo_manifest",
+      "path": "mitsake/scrabble_native/Cargo.toml",
+      "sha256": "ec209177ac354406c2f55ee8a5b3bd5ec730772fba66717baf31099308bd099e"
+    },
+    {
+      "role": "cargo_lock",
+      "path": "mitsake/scrabble_native/Cargo.lock",
+      "sha256": "56331b9f3330f53bb928de99967b68c6b67ceec335e90e8da6ed4617b85f5c44"
+    },
+    {
+      "role": "pyproject",
+      "path": "mitsake/pyproject.toml",
+      "sha256": "41c6379f3d16585bc0181850ed36b9b39c160251e55464debffe360973da23c9"
+    },
+    {
+      "role": "lexicon",
+      "path": "mitsake/lexicons/nwl23.txt",
+      "sha256": "fe303b9bee29cfe56415913e8c16bdc7c457631297bb1b74d242b16461dd540b"
+    },
+    {
+      "role": "lexicon_attribution",
+      "path": "mitsake/lexicons/NWL23_ATTRIBUTION.txt",
+      "sha256": "3085fe9919474a72a94fdc9c01c429114a28f647cfe0fd2604af9be65024808d"
+    },
+    {
+      "role": "Macondo_v0.13.8",
+      "path": ".tools/macondo-v0.13.8/macondo.exe",
+      "sha256": "19ebb9088898d76bb34fa419949620e3c6ae23c718fca008905f46b8e3435330"
+    },
+    {
+      "role": "seeded_cgp_helper",
+      "path": ".tools/macondo-cgp-bot-seeded.exe",
+      "sha256": "e068ae35a64d9536e2f6e5c3a819c891fba80630a864df64ccbe6ae3eb2eb19c"
+    },
+    {
+      "role": "native_extension",
+      "path": "mitsake/.venv/Lib/site-packages/scrabble_native/scrabble_native.cp313-win_amd64.pyd",
+      "sha256": "4a8c8d90d618f52f7b3fd1d076f0d2079f8f51ae81b2186901d2c65ac8fb8422"
+    },
+    {
+      "role": "M412_primary_result",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-412_paired_knowledge_gradient_allocator_results.json",
+      "sha256": "f551292a382a0f5270a82c8fd3c638c61d0b01fe57a16931b85e5028a35e5f5b"
+    },
+    {
+      "role": "M412_covariance_diagnostic",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-412_covariance_replay_retry1_results.json",
+      "sha256": "6f0b7f91d2d59b5ccb4963e6ff5d9d01c9aa12b711a6c4c400306375e97cc3ba"
+    }
+  ],
+  "outputs_confirmed_absent": [
+    "ai-vault-scrabble/AI_Vault/experiments/bench-external/M-415_observation_20267155_10games.json",
+    "ai-vault-scrabble/AI_Vault/experiments/traces/M-415_observation_20267155.jsonl",
+    "ai-vault-scrabble/AI_Vault/experiments/M-310_live_data_audit_20267155_M415.json",
+    "ai-vault-scrabble/AI_Vault/experiments/M-415_top_two_probability_sampling_results.json",
+    "ai-vault-scrabble/AI_Vault/experiments/M-415_top_two_probability_sampling_results.json.progress.jsonl"
+  ]
+}

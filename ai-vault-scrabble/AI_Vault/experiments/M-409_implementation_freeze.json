@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "experiment_id": "M-409",
+  "revision": "pre-measurement corrected runner freeze",
+  "trial_ceiling": {
+    "control": 48,
+    "treatment": 4096
+  },
+  "deadline_ms": 6000,
+  "reserve_ms": 250,
+  "rollout_cap_ms": 6000,
+  "repetitions_per_state": 5,
+  "whole_run_cap_seconds": 600,
+  "files": [
+    {
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-409_deadline_saturating_search_preregistration.md",
+      "sha256": "f85d89a6efd3a58ece61e841deb6f41f843b57d407057f4bb6b788e63d1a2ce0"
+    },
+    {
+      "path": "mitsake/scripts/m409_deadline_saturating_search_diagnostic.py",
+      "sha256": "fb78db4ba14909db734a637ae5dd5ff40c480bc9082505d41cc09433bdbc5725"
+    },
+    {
+      "path": "mitsake/scrabble_engine/agents.py",
+      "sha256": "e883e647e6ca28fa4c1567bb1ac512a72c716b6bc19d08d8c29697da841fecaa"
+    },
+    {
+      "path": "mitsake/scrabble_engine/native_bridge.py",
+      "sha256": "4a4633a3e59c9ee7a8db2fbc357c2a3939b1edeee0070c8fb62c65580eccd114"
+    },
+    {
+      "path": "mitsake/scrabble_native/src/search.rs",
+      "sha256": "7b8c7792f87e0c4d62e6d507fad4f9ab052e63ee50ade8a9b72fe4a213c2be77"
+    },
+    {
+      "path": "ai-vault-scrabble/AI_Vault/experiments/traces/M-407_control_20267130.jsonl",
+      "sha256": "efda8242f8cb81d07dfc28ac7e5e4e57478727d7489bd37bcb48698d8b4bf24e"
+    },
+    {
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-310_live_data_audit_20267130_M407_control.json",
+      "sha256": "5f5dfc52a4ee4c05fe2b884af6e6fc158c29092b687a08bebbc15e6e9cc29729"
+    },
+    {
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-408_m407_compute_decomposition_results.md",
+      "sha256": "ad0d533e6d74c7b427e67b69871d4c019b096b061ebcd8e3129c422e3e7abf96"
+    },
+    {
+      "path": "mitsake/lexicons/nwl23.txt",
+      "sha256": "fe303b9bee29cfe56415913e8c16bdc7c457631297bb1b74d242b16461dd540b"
+    },
+    {
+      "path": "mitsake/.venv/Lib/site-packages/scrabble_native/scrabble_native.cp313-win_amd64.pyd",
+      "sha256": "c6e32c09e231bdc2adbfdb5228a30187dd73adf0b1158410dc026991866ef56d"
+    }
+  ],
+  "outputs_confirmed_absent": [
+    "ai-vault-scrabble/AI_Vault/experiments/M-409_deadline_saturating_search_results_v2.json",
+    "ai-vault-scrabble/AI_Vault/experiments/M-409_deadline_saturating_search_results_v2.json.progress.jsonl"
+  ]
+}\n

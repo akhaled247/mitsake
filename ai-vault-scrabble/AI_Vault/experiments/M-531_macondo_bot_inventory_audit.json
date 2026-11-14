@@ -1,0 +1,52 @@
+{
+  "experiment_id": "M-531",
+  "classification": "source_and_single_position_feasibility_only",
+  "position": {
+    "game_index": 0,
+    "seed": 20269678,
+    "turn_index": 5,
+    "search_plays_before": 3,
+    "bag_count": 65,
+    "cgp_sha256": "cbde549f48c708872d1c7e579e6b1ff5357b8d45727e328c437adfc710dbb60e"
+  },
+  "runtime": {
+    "helper": "C:\\GitHub\\scrabble\\.tools\\macondo-cgp-bot-v0.13.9-cgo-1p2.exe",
+    "helper_sha256": "7cae5b03766c291a93920b665a79f4739d152a55a9d3b2e58f86de6dcebf2169",
+    "macondo_version": "v0.13.9",
+    "decision_context_seconds": 3.0,
+    "outer_timeout_per_bot_seconds": 15.0,
+    "total_cap_seconds": 90.0,
+    "sim_threads": 1,
+    "ort": "C:\\GitHub\\scrabble\\.tools\\onnxruntime-v1.29.1\\onnxruntime-win-x64-1.29.1\\lib\\onnxruntime.dll",
+    "ort_sha256": "69661b4cd486730c1b3daeff339bbedd5cb894658ccc88886474b815fbe23e8b"
+  },
+  "elapsed_seconds": 2.6089276000857353,
+  "bot_results": [
+    {
+      "bot_code": "SIMMING_BOT",
+      "status": "PLAY_RETURNED",
+      "play": "B6 FLED",
+      "elapsed_seconds": 1.2097176001407206
+    },
+    {
+      "bot_code": "SIMMING_INFER_BOT",
+      "status": "PLAY_RETURNED",
+      "play": "B6 CLEF",
+      "elapsed_seconds": 1.1932530999183655
+    },
+    {
+      "bot_code": "FAST_ML_BOT",
+      "status": "HELPER_ERROR_OR_TIMEOUT",
+      "error_type": "RuntimeError",
+      "error": "The requested API version [29] is not available, only API versions [1, 17] are supported in this build. Current ORT Version is: 1.17.1\n{\"level\":\"error\",\"error\":\"ONNX Runtime (set onnxruntime-lib to libonnxruntime's path): Platform-specific initialization failed: Error setting ORT API base: 2\",\"time\":\"2026-11-13T10:58:16-06:00\",\"message\":\"Failed to evaluate moves for fast ML bot\"}\nmacondo-cgp-bot: ONNX Runtime (set onnxruntime-lib to libonnxruntime's path): Platform-specific initialization failed: Error setting ORT API base: 2\n",
+      "elapsed_seconds": 0.07317050010897219
+    },
+    {
+      "bot_code": "SIMMING_WITH_ML_EVAL_BOT",
+      "status": "PLAY_RETURNED",
+      "play": "B6 CLEF",
+      "elapsed_seconds": 0.058825400192290545
+    }
+  ],
+  "strength_inference": false
+}

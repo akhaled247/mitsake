@@ -1,0 +1,43 @@
+{
+  "experiment_id": "M-530",
+  "audit_status": "PASS_BINARY_AND_DATA_WITH_DOCUMENTED_ANALYSIS_AND_SOURCE_PROVENANCE_DEVIATIONS",
+  "frozen_input_count": 64,
+  "original_freeze_mismatches": [
+    {
+      "path": "mitsake/scripts/m530_fresh_rack_posterior_calibration.py",
+      "expected": "754ac22bec52cd3bbab0ede5f90cb245834677336f254aeef6268d4f40321eb2",
+      "actual": "a641fa20cbb8dab74d53f1f54981368c9a56f1aaa8d881360ef2c729e9a1c46d",
+      "reason": "documented retry1 terminal-attribute correction"
+    }
+  ],
+  "retry1_amended_hash_mismatches": [],
+  "inherited_inputs_other_than_amended_analyzer_match": true,
+  "artifacts_sha256": {
+    "M-530_panel.json": "699d4248ed0ee2ef1f5832abb79478830e310205c582b44ceac1af76837488fc",
+    "M-530_panel.jsonl": "e765bbc3cfc99e8a043d676ac609289049d6ac145cf7babb1b049bc91d1835ec",
+    "M-530_panel.log": "e1e3803f61978343f0e1a533aae9155d2d76672305a7080be0912bc3728fb397",
+    "M-530_supervisor.json": "192a7cf9d71cd109b1503cddbd491ff5f2086772c127df6166624762ea3bf53f",
+    "M-530_calibration.json": "7abef5482cff78601dce7ad4f6ea9ae552b90029f8e0838b4b4e4589a7f70b34",
+    "M-530_results.md": "ec010efd52b66caf9de5831f121e90a3cafb051350793d1644599ccd1d0c658d",
+    "M-530_implementation_freeze.json": "85d8c9a3abb584375538b7a46948b7d05473fc531ce0c8b43b254d83da47aa24",
+    "M-530_retry1_implementation_freeze.json": "cee79e43c3e2850b787990a7b73d81ad53768a58bd619c26f8836d80e25507b4",
+    "M-530_analysis_amendment_retry1.md": "ba22fcc207a226b32a4ace5ec4ebd3ec1ad087d11fcac27fbbc7ee0e8fc6521b"
+  },
+  "calibration_status": "CALIBRATION_GATE_FAILED",
+  "notes": [
+    "Initial analyzer aborted before writing aggregate results due Game.game_over attribute error.",
+    "Retry1 changed only terminal flag to Game.over; no configuration, data, metrics, thresholds, or predictions changed.",
+    "The original freeze is preserved; retry1 source and amendment are frozen separately."
+  ],
+  "helper_build_provenance": {
+    "frozen_executable_sha256": "7cae5b03766c291a93920b665a79f4739d152a55a9d3b2e58f86de6dcebf2169",
+    "actual_v0_13_9_build_tree_files_hashed_postrun": {
+      ".tools/macondo-cgp-bot-v0.13.9/main.go": "af42d34097a53676069da9d56bb4c9309a0097839a74c21b0d48f5f27c1f676a",
+      ".tools/macondo-cgp-bot-v0.13.9/go.mod": "f1f26dfac3a281834a5b290ace2c6cc74cfc1ce12a40eea4246a6ebf2b83dd65",
+      ".tools/macondo-cgp-bot-v0.13.9/go.sum": "792fdf1ff165a87c6623f6bae02b668adf33e60aacd80dfedb92d18c783ca620"
+    },
+    "frozen_source_file_was_different_tree": "mitsake/cmd/macondo-cgp-bot/main.go",
+    "finding": "M530 froze and verified the exact helper executable used. Its freeze also hashed the tracked helper source, but the executable was built from the separate .tools/macondo-cgp-bot-v0.13.9 tree; that build tree was not separately hashed pre-run. The .tools source currently shows the 3s context override used by M527/M530; binary identity remains exact, but source-level rebuild provenance is incomplete.",
+    "strength_result_impact": "No impact on observed panel execution or replay: the exact helper executable hash was frozen and matched. Reproduction from source is not fully established by the original freeze; M531 freezes both build source trees."
+  }
+}

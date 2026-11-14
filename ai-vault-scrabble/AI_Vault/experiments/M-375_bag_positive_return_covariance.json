@@ -1,0 +1,85 @@
+{
+  "experiment_id": "M-375",
+  "status": "DESIGN_INFEASIBLE_NO_COVARIANCE_ANALYSIS",
+  "seed_block": [
+    20266599,
+    20266600,
+    20266601,
+    20266602,
+    20266603,
+    20266604,
+    20266605,
+    20266606,
+    20266607,
+    20266608,
+    20266609,
+    20266610,
+    20266611,
+    20266612,
+    20266613,
+    20266614,
+    20266615,
+    20266616,
+    20266617,
+    20266618,
+    20266619,
+    20266620,
+    20266621,
+    20266622,
+    20266623,
+    20266624,
+    20266625,
+    20266626,
+    20266627,
+    20266628,
+    20266629,
+    20266630,
+    20266631,
+    20266632,
+    20266633,
+    20266634,
+    20266635,
+    20266636,
+    20266637,
+    20266638
+  ],
+  "panel": {
+    "scheduled_games": 40,
+    "completed_games": 40,
+    "seats_balanced": true,
+    "wall_cap_passed": true
+  },
+  "integrity": {
+    "integrity_pass": true,
+    "trace_rows": 983,
+    "valid_search_turns": 485,
+    "unseen_multiset_checks_passed": 485,
+    "privacy_violations": 0
+  },
+  "frozen_root_filter": {
+    "bag_count_range": [
+      1,
+      20
+    ],
+    "combined_rack_size_sum": [
+      7,
+      8
+    ]
+  },
+  "frozen_filter_eligible_turns": 0,
+  "frozen_filter_eligible_games": 0,
+  "candidate_world_evaluations": 0,
+  "posthoc_support_feasibility_only": {
+    "turns_bag_1_to_20_and_combined_rack_sum_14": 107,
+    "games_with_at_least_one_such_turn": 40,
+    "games_without_one": 0
+  },
+  "classification": "The preregistered 7/8 combined-rack condition produced no bag-positive roots. M-375 is a design feasibility failure, not evidence for or against shared-world covariance. The post-hoc count used public telemetry only and was used solely to define the fresh M-376 eligibility; no candidate return, covariance, or move-quality values were computed or inspected.",
+  "next_experiment": "M-376, fresh seeds 20266639-20266678, combined rack size 14 (7+7).",
+  "artifacts": {
+    "panel": "bench-external/M-375_paired_covariance_observation_20266599_40games.json",
+    "trace": "traces/M-375_paired_covariance_observation_20266599.jsonl",
+    "m310": "M-310_live_data_audit_20266599_M375.json",
+    "preregistration": "M-375_bag_positive_return_covariance_preregistration.md"
+  }
+}

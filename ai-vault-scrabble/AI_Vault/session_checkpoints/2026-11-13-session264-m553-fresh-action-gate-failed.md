@@ -1,0 +1,7 @@
+# Session 264 - M553 fresh action-value gate failed
+
+M553 used fresh seeds 20269728-20269737. All ten games completed (773.7s), with 237/237 exact replay rows, zero truncations/deadline overruns. Frozen first-eligible selector found nine states. Context-bound `SIMMING_INFER_BOT` vs uniform `SIMMING_BOT` had exact parity on all nine. The preregistered one-reply exact-rack proxy favored inference in 2/9, below 70%, mean treatment-control -25.78. Components: own score -19.44; opponent best reply score +6.33. Frozen hashes 36/36 clean. This independently replicates M552's tactical failure; it does not measure general strength.
+
+Artifacts: `experiments/M-553_fresh_action_value_replication_preregistration.md`, `M-553_collection_implementation_freeze.json`, `M-553_panel.json/jsonl`, `M-553_trace_replay_audit.json`, `M-553_fixtures_retry1/`, `M-553_evaluation_implementation_freeze.json`, `M-553_fresh_action_value_replication.json`, `M-553_integrity_audit.json`, and results report. A first replay-audit clone had a path assertion mismatch; corrected before any treatment calls. Initial evaluation freeze attempt used the wrong generated fixture-directory name; corrected and verified before calls.
+
+Seeds are spent, no replacement. No champion/default/promotion changes. Rung 13 remains blocked. Next M554: inspect Mitsake's opponent rack belief representation and how it affects action ranking/search, then formulate a high-upside alternative before implementation. Fresh seed next: 20269738.

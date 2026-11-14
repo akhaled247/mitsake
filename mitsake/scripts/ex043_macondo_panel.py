@@ -33,10 +33,29 @@ DEFAULT_EX_ID = "EX-043"
 OPPONENT_VERSION = os.environ.get("EX043_OPPONENT_VERSION", "v0.13.8+NWL23.kwg+cgp-bot")
 
 
+def _warm_native_search(lexicon) -> float:
+    """Load the native bridge and lexicon trie before timed game decisions."""
+    started = time.perf_counter()
+    from scrabble_engine.native_bridge import _ensure_trie
+
+    _ensure_trie(lexicon)
+    return (time.perf_counter() - started) * 1000.0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="EX-043 Macondo panel (fixed CGP)")
     parser.add_argument("--base-seed", type=int, default=20261711)
     parser.add_argument("--games", type=int, default=10)
+    parser.add_argument(
+        "--seat-swap-pairs",
+        action="store_true",
+        help="run adjacent game pairs on the same seed with search assigned to opposite seats",
+    )
+    parser.add_argument(
+        "--preserve-agent-racks",
+        action="store_true",
+        help="with --seat-swap-pairs, keep each engine's initial rack fixed as seats reverse",
+    )
     parser.add_argument("--macondo-dir", type=Path, default=DEFAULT_MACONDO)
     parser.add_argument("--json-out", type=Path, required=True)
     parser.add_argument(
@@ -49,6 +68,11 @@ def main(argv: list[str] | None = None) -> int:
         "--include-search-rack-in-turns",
         action="store_true",
         help="include only the acting Mitsake rack on its own search-seat turns (requires --turn-jsonl-out)",
+    )
+    parser.add_argument(
+        "--include-macondo-rack-in-turns",
+        action="store_true",
+        help="include the actual Macondo rack only in post-choice turn telemetry (requires --turn-jsonl-out)",
     )
     parser.add_argument("--overwrite", action="store_true")
     parser.add_argument("--lexicon", default=str(default_lexicon_path()))
@@ -78,6 +102,11 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--search-rollout-depth", type=int, default=None)
     parser.add_argument("--search-rollout-depth-ms-cap", type=float, default=None)
     parser.add_argument("--search-total-decision-deadline-ms", type=float, default=None)
+    parser.add_argument(
+        "--search-warmup-native",
+        action="store_true",
+        help="load the native bridge and lexicon trie before per-decision timing",
+    )
     parser.add_argument("--search-cooperative-movegen-deadline", action="store_true")
     parser.add_argument("--search-decision-deadline-reserve-ms", type=float, default=0.0)
     parser.add_argument(
@@ -85,6 +114,18 @@ def main(argv: list[str] | None = None) -> int:
         type=int,
         default=6,
         help="Expand exact empty-bag solve to this total rack-tile threshold (EX-221)",
+    )
+    parser.add_argument(
+        "--search-exact-endgame-keep-completed-action",
+        action="store_true",
+        help="Keep the last completed legal root action when a bounded exact solve times out",
+    )
+    parser.add_argument(
+        "--search-exact-endgame-root-order",
+        type=int,
+        choices=(0, 13),
+        default=0,
+        help="Native exact root search mode: 0 baseline, 13 bounded root PVS",
     )
     parser.add_argument(
         "--search-depth2-objective",
@@ -95,7 +136,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--search-depth2-transition", choices=("legacy", "legal_state"), default="legacy")
     parser.add_argument("--search-depth2-rack-sampling", choices=("uniform", "bingo_stratified", "board_bingo_stratified"), default="uniform")
     parser.add_argument("--search-clock-policy", choices=("flat", "branch_complexity", "move_stability"), default="flat")
-    parser.add_argument("--search-depth2-allocator", choices=("uniform", "puct_root", "progressive_widening", "uniform_total", "ucbv_root"), default="uniform")
+    parser.add_argument("--search-depth2-allocator", choices=("uniform", "uniform_fixed12", "puct_root", "progressive_widening", "uniform_total", "ucbv_root", "paired_sequential_halving"), default="uniform")
     parser.add_argument("--search-bingo-quiescence-extension", action="store_true")
     parser.add_argument("--search-bingo-threat-extension", action="store_true")
     parser.add_argument("--search-lead-flip-extension", action="store_true")
@@ -116,7 +157,10 @@ def main(argv: list[str] | None = None) -> int:
         choices=(
             "uniform", "observed_play_posterior", "counterfactual_choice_filter",
             "persistent_observed_play_smc", "resample_move_observed_play",
-            "draw_conditioned_observed_play",
+            "draw_conditioned_observed_play", "observed_play_softmax_posterior",
+            "observed_play_softmax_native_budgeted_posterior",
+            "observed_play_softmax_gaddag_posterior",
+            "observed_play_softmax_adaptive_gaddag_posterior",
         ),
         default="uniform",
         help="Opponent rack prior model (EX-222 one-step, EX-243 persistent SMC, or EX-257 resample-move)",
@@ -124,7 +168,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--search-reply-eval",
         default=None,
-        choices=("max_score", "max_equity", "level5_mix"),
+        choices=("max_score", "max_equity", "level5_mix", "equity_softmax_all", "equity_softmax_stream"),
         help="SearchAgent reply_eval override (default champion max_score)",
     )
     parser.add_argument(
@@ -136,7 +180,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--search-candidate-pool",
         default=None,
-        choices=("equity", "equity_score_union", "strategic_action_abstraction"),
+        choices=("equity", "equity_score_union", "equity_score_union_capfill", "equity4_score8", "equity4_score8_budget96", "equity4_score8_capfill", "strategic_action_abstraction"),
         help="Root candidates: equity, equity-score union, or strategic action abstraction",
     )
     parser.add_argument(
@@ -182,8 +226,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--search-depth2-inner-eval",
         default=None,
-        choices=("score", "static_equity", "equity_select", "equity_charge", "counter_search"),
-        help="Depth-2 inner reply/counter selection policy (EX-206)",
+        choices=("score", "static_equity", "equity_select", "equity_charge", "counter_search", "counter_search_expected", "counter_search_expected4", "counter_search_racing"),
+        help="Depth-2 inner reply/counter selection policy (EX-206/M507/M513)",
     )
     parser.add_argument(
         "--search-depth2-sequential-halving",
@@ -260,7 +304,14 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     ex_id = args.experiment_id
 
-    err = validate_panel_seeds(args.base_seed, args.games)
+    if args.seat_swap_pairs and args.games % 2:
+        print("--seat-swap-pairs requires an even --games count", file=sys.stderr)
+        return 2
+    if args.preserve_agent_racks and not args.seat_swap_pairs:
+        print("--preserve-agent-racks requires --seat-swap-pairs", file=sys.stderr)
+        return 2
+    seed_count = args.games // 2 if args.seat_swap_pairs else args.games
+    err = validate_panel_seeds(args.base_seed, seed_count)
     if err:
         print(err, file=sys.stderr)
         return 2
@@ -276,6 +327,12 @@ def main(argv: list[str] | None = None) -> int:
             return 2
     if args.include_search_rack_in_turns and args.turn_jsonl_out is None:
         print("--include-search-rack-in-turns requires --turn-jsonl-out", file=sys.stderr)
+        return 2
+    if args.include_macondo_rack_in_turns and args.turn_jsonl_out is None:
+        print("--include-macondo-rack-in-turns requires --turn-jsonl-out", file=sys.stderr)
+        return 2
+    if args.include_search_rack_in_turns and args.include_macondo_rack_in_turns:
+        print("select only one acting rack for a turn telemetry stream", file=sys.stderr)
         return 2
 
     macondo_dir = args.macondo_dir
@@ -314,14 +371,34 @@ def main(argv: list[str] | None = None) -> int:
                 return 1
 
     lexicon = get_cached_lexicon(args.lexicon)
+    search_native_warmup_ms = (
+        _warm_native_search(lexicon) if args.search_warmup_native else None
+    )
+    if args.search_opponent_rack_model in (
+        "observed_play_softmax_gaddag_posterior",
+        "observed_play_softmax_adaptive_gaddag_posterior",
+    ):
+        from scrabble_engine.native_bridge import _ensure_gaddag, _ensure_trie
+
+        _ensure_trie(lexicon)
+        _ensure_gaddag(lexicon)
     manifest = build_seed_manifest(
         experiment_id=ex_id,
         base_seed=args.base_seed,
-        games=args.games,
+        games=seed_count,
         opponent="macondo",
         opponent_version=OPPONENT_VERSION,
         lexicon_label=lexicon.name,
     )
+    if args.seat_swap_pairs:
+        manifest["games"] = args.games
+        manifest["game_seeds"] = [args.base_seed + i // 2 for i in range(args.games)]
+        manifest["seat_swap_pairs"] = True
+        manifest["rng_contract"] = (
+            "paired seat swap: adjacent games share game seed; game_index 0/1 assigns search to seats 0/1"
+        )
+        manifest["starting_player"] = "same seeded tile deal; search seat reverses within each pair"
+        manifest["preserve_agent_racks"] = bool(args.preserve_agent_racks)
     search_trials = 4 if args.search_trials is None else int(args.search_trials)
     search_candidates = 6 if args.search_candidates is None else int(args.search_candidates)
     search_rollout_depth = 1 if args.search_rollout_depth is None else int(args.search_rollout_depth)
@@ -332,6 +409,8 @@ def main(argv: list[str] | None = None) -> int:
     search_cooperative_movegen_deadline = bool(args.search_cooperative_movegen_deadline)
     search_decision_deadline_reserve_ms = float(args.search_decision_deadline_reserve_ms)
     search_exact_endgame_tile_threshold = int(args.search_exact_endgame_tile_threshold)
+    search_exact_endgame_keep_completed_action = bool(args.search_exact_endgame_keep_completed_action)
+    search_exact_endgame_root_order = int(args.search_exact_endgame_root_order)
     search_opponent_rack_model = str(args.search_opponent_rack_model)
     search_reply_eval = "max_score" if args.search_reply_eval is None else args.search_reply_eval
     search_rollout_utility = "legacy" if args.search_rollout_utility is None else args.search_rollout_utility
@@ -394,7 +473,12 @@ def main(argv: list[str] | None = None) -> int:
     if args.turn_jsonl_out is not None:
         args.turn_jsonl_out.parent.mkdir(parents=True, exist_ok=True)
         turn_handle = args.turn_jsonl_out.open("w", encoding="utf-8")
-    for index, game_seed in enumerate(panel_game_seeds(args.base_seed, args.games)):
+    game_seeds = (
+        [args.base_seed + index // 2 for index in range(args.games)]
+        if args.seat_swap_pairs
+        else panel_game_seeds(args.base_seed, args.games)
+    )
+    for index, game_seed in enumerate(game_seeds):
         turn_observer = None
         if turn_handle is not None:
             def turn_observer(event: dict) -> None:
@@ -424,6 +508,8 @@ def main(argv: list[str] | None = None) -> int:
             search_cooperative_movegen_deadline=search_cooperative_movegen_deadline,
             search_decision_deadline_reserve_ms=search_decision_deadline_reserve_ms,
             search_exact_endgame_tile_threshold=search_exact_endgame_tile_threshold,
+            search_exact_endgame_keep_completed_action=search_exact_endgame_keep_completed_action,
+            search_exact_endgame_root_order=search_exact_endgame_root_order,
             search_opponent_rack_model=search_opponent_rack_model,
             search_reply_eval=search_reply_eval,
             search_rollout_utility=search_rollout_utility,
@@ -472,6 +558,8 @@ def main(argv: list[str] | None = None) -> int:
             search_gumbel_root_policy_improvement=search_gumbel_root_policy_improvement,
             turn_observer=turn_observer,
             turn_observer_capture_search_rack=args.include_search_rack_in_turns,
+            turn_observer_capture_macondo_rack=args.include_macondo_rack_in_turns,
+            preserve_agent_racks_across_seat_swap=args.preserve_agent_racks,
         )
         games.append(row)
         print(
@@ -525,6 +613,9 @@ def main(argv: list[str] | None = None) -> int:
     report["search_clock_policy"] = search_clock_policy
     report["search_depth2_allocator"] = search_depth2_allocator
     report["search_total_decision_deadline_ms"] = search_total_decision_deadline_ms
+    report["search_native_warmup_ms"] = search_native_warmup_ms
+    report["search_exact_endgame_keep_completed_action"] = search_exact_endgame_keep_completed_action
+    report["search_exact_endgame_root_order"] = search_exact_endgame_root_order
     report["search_cooperative_movegen_deadline"] = search_cooperative_movegen_deadline
     report["search_decision_deadline_reserve_ms"] = search_decision_deadline_reserve_ms
     report["search_bingo_quiescence_extension"] = search_bingo_quiescence_extension
@@ -553,9 +644,13 @@ def main(argv: list[str] | None = None) -> int:
     report["macondo_bot_code"] = opp.bot_code
     report["macondo_oracle"] = opp.oracle
     report["protocol"] = "macondo ToCGP(formatForBot); docs/plan/bench-external-protocol.md"
+    if args.seat_swap_pairs:
+        report["seat_swap_pairs"] = True
+        report["preserve_agent_racks"] = bool(args.preserve_agent_racks)
     if args.turn_jsonl_out is not None:
         report["turn_telemetry_jsonl"] = str(args.turn_jsonl_out)
         report["turn_telemetry_includes_search_rack"] = bool(args.include_search_rack_in_turns)
+        report["turn_telemetry_includes_macondo_rack"] = bool(args.include_macondo_rack_in_turns)
     diag = aggregate_search_diagnostics(games)
     if diag:
         report["search_diagnostics"] = diag

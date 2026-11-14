@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "experiment_id": "M-389",
+  "hypothesis": "At an equal 96-call budget, paired sequential identification over a 48-move equity-score-union pool reduces independent holdout simple regret versus the same schedule over the current 12-move pool, because shortlist truncation can exclude useful legal moves.",
+  "design": "compute-feasible same-state candidate-support diagnostic; 40 reused M-386 public roots, M-310 audit only, no competitive inference",
+  "roots": 40,
+  "pools": {
+    "narrow": 12,
+    "wide": 48,
+    "candidate_pool": "equity_score_union"
+  },
+  "discovery": {
+    "budget_each_arm_root": 96,
+    "narrow_active": [
+      12,
+      6,
+      3,
+      2
+    ],
+    "narrow_rounds": [
+      2,
+      4,
+      8,
+      12
+    ],
+    "wide_active": [
+      48,
+      24,
+      12,
+      6,
+      3
+    ],
+    "wide_rounds": [
+      1,
+      1,
+      1,
+      1,
+      2
+    ],
+    "paired_worlds_within_each_stage": true
+  },
+  "holdout_worlds": 64,
+  "holdout_calls_per_root": 3072,
+  "primary": "wide48_paired_sequential_minus_narrow12_paired_sequential mean holdout regret against best of 48 candidates",
+  "bootstrap": {
+    "resamples": 10000,
+    "seed": 3890001
+  },
+  "signal_rule": "mean <= -1 point and bootstrap 95% upper endpoint < 0",
+  "minimum_complete_roots": 30,
+  "eligibility": "exactly 48 unique legal candidates, exact Python/Rust order parity, same first 40 eligible roots in M-386 frozen trace order; no replacements",
+  "limits": {
+    "root_timeout_seconds": 120,
+    "analysis_cap_seconds": 7200,
+    "no_retries": true
+  },
+  "falsification": "mean improvement less than 1 point or bootstrap upper endpoint >=0; fewer than 30 completed roots is inconclusive; any parity, provenance, legality, exact-budget, or finite-value failure invalidates",
+  "interpretation_limit": "Only 64 holdout worlds per root; higher finite-oracle uncertainty than M-386/M-387. Mechanism-only reused-state evidence, conditional on heuristic 48-move pool and the legacy depth-2 evaluator.",
+  "input_boundary": "Read only M-386 public trace, M-310 integrity audit, frozen source/lexicon. Never load game panel, M-386/M-387 outcomes, opponent hidden racks, future draws, or prior M-388 partial evaluator outputs.",
+  "seed_policy": "No game seeds used. No retries under M-388; this is a new registered design with independently derived M-389 world streams.",
+  "freeze_requirements": [
+    "runner and tests",
+    "frozen M-388 helper/evaluator code",
+    "M-386 trace and M-310 audit hashes",
+    "NWL23 and native release extension",
+    "this preregistration"
+  ]
+}

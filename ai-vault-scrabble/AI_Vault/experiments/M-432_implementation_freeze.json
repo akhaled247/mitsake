@@ -1,0 +1,132 @@
+{
+  "schema_version": 1,
+  "experiment_id": "M-432",
+  "status": "FROZEN_BEFORE_COLLECTION",
+  "test_split": null,
+  "seed_splits": {
+    "training": [
+      20267255,
+      20267256,
+      20267257,
+      20267258,
+      20267259
+    ],
+    "validation": [
+      20267260,
+      20267261,
+      20267262,
+      20267263,
+      20267264
+    ]
+  },
+  "games": 10,
+  "batch_count": 2,
+  "batch_cap_seconds": 3600,
+  "whole_run_cap_seconds": 7200,
+  "search_defaults": {
+    "exact_endgame_keep_completed_action": false,
+    "candidate_treatment_flag": "exact_endgame_keep_completed_action",
+    "solver_budget_ms": 5750,
+    "decision_deadline_ms": 6000,
+    "decision_wall_ceiling_ms": 6250
+  },
+  "worktree_dirty_preexisting": true,
+  "git_head": "d27488954d531b90a8911a65254953400e0b6239",
+  "files": [
+    {
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-432_anytime_endgame_fresh_groups_preregistration.md",
+      "sha256": "2caff5c65011716f7340e8a23bbfca7927f3cda9f338d35996867c6dc7c895f2",
+      "bytes": 2870
+    },
+    {
+      "path": "docs/plan/benchmark-seeds.md",
+      "sha256": "23e50365975901e4981e394056a3c8a07432f25d0f147ceab38fe063012521a2",
+      "bytes": 150228
+    },
+    {
+      "path": "mitsake/scripts/m432_anytime_endgame_corpus.py",
+      "sha256": "62a76b8e6808c57f44f6a5b27c79d4e9e1ebd4a89f4c97bff53a003fb3546b11",
+      "bytes": 14845
+    },
+    {
+      "path": "mitsake/scripts/m417_teacher_data_corpus.py",
+      "sha256": "e7ea62d2b107400fb43f3574c2788a7c2a78ac5e683e510c4a4a12b61ee690a9",
+      "bytes": 15243
+    },
+    {
+      "path": "mitsake/scripts/m299_teacher_data_pilot.py",
+      "sha256": "541fcf0e85707602a7bfcbb5b161d051c35a2f2ef600a99bbee7b31e207b0f89",
+      "bytes": 15788
+    },
+    {
+      "path": "mitsake/scrabble_engine/agents.py",
+      "sha256": "87f5004037de016609cd09ea36c0b14cef488eedd600f5ee57137a20181dda28",
+      "bytes": 138928
+    },
+    {
+      "path": "mitsake/scrabble_engine/macondo_match.py",
+      "sha256": "c6a938e3d70a9e23d28672220345cd2a5ba3179db2de744f7ff618922a1c9656",
+      "bytes": 16886
+    },
+    {
+      "path": "mitsake/scrabble_engine/game.py",
+      "sha256": "67c2c7c0abf4aaf7b029b617668a827097591eb0b5c823d78710f23a8367b96c",
+      "bytes": 15541
+    },
+    {
+      "path": "mitsake/scrabble_engine/native_bridge.py",
+      "sha256": "9bad8d655fd6ad43e73a1735c06ec9bafacc2a8249dd0e77ca3e74eafdf9aeac",
+      "bytes": 54307
+    },
+    {
+      "path": "mitsake/scrabble_engine/benchmark_seeds.py",
+      "sha256": "6fe889e44dff7196b5822be2216a48832d46cccab457ee65f6ddf0e1950b6757",
+      "bytes": 1029
+    },
+    {
+      "path": "mitsake/scrabble_native/src/lib.rs",
+      "sha256": "3197ce575bcab48e52e871376152070106f2b703c9f70072a7ef55d1bea38eb0",
+      "bytes": 74048
+    },
+    {
+      "path": "mitsake/scrabble_native/src/endgame.rs",
+      "sha256": "4a24199bbdbd842977e0d278e92d0a3e6751750b1dbb50a62e1437c1ece4184b",
+      "bytes": 87892
+    },
+    {
+      "path": ".tools/macondo-v0.13.8/macondo.exe",
+      "sha256": "19ebb9088898d76bb34fa419949620e3c6ae23c718fca008905f46b8e3435330",
+      "bytes": 67495424
+    },
+    {
+      "path": ".tools/macondo-cgp-bot.exe",
+      "sha256": "ac5aced7a012e834bdc17396c8f4d0b2846df1798d6605f2a7eaec4883b91264",
+      "bytes": 39227904
+    },
+    {
+      "path": "mitsake/macondo_lua/cgp_gen_from_cgp.lua",
+      "sha256": "8f986f28fd216f03a56230a9e49c2b07b62c846160a6cbede82d6426b5d7bcf0",
+      "bytes": 393
+    },
+    {
+      "path": "mitsake/lexicons/nwl23.txt",
+      "sha256": "fe303b9bee29cfe56415913e8c16bdc7c457631297bb1b74d242b16461dd540b",
+      "bytes": 2476609
+    },
+    {
+      "path": "mitsake/.venv/Lib/site-packages/scrabble_native/scrabble_native.cp313-win_amd64.pyd",
+      "sha256": "4f6a620af17c7815b6c20a80e1855ef4ac0b03f458e9bb2fa985e61e512a9505",
+      "bytes": 2039808
+    }
+  ],
+  "runtime": {
+    "python": "3.13.14 (tags/v3.13.14:fd17997, Jun 10 2026, 13:03:48) [MSC v.1944 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "rustc": "rustc 1.99.0 (b940084d7 2026-09-28)",
+    "cargo": "cargo 1.99.0 (5f94df478 2026-08-27)",
+    "maturin": "maturin 1.15.0",
+    "macondo_version": "v0.13.8",
+    "macondo_sha256": "19ebb9088898d76bb34fa419949620e3c6ae23c718fca008905f46b8e3435330",
+    "native_extension_sha256": "4f6a620af17c7815b6c20a80e1855ef4ac0b03f458e9bb2fa985e61e512a9505"
+  }
+}

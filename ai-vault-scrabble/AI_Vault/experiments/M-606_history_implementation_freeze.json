@@ -1,0 +1,65 @@
+{
+  "experiment_id": "M-606",
+  "status": "CORRECTED_FIXTURE_FROZEN_PRE_PROBE",
+  "classification": "history_aware_reused_development_position_feasibility_only",
+  "sha256": {
+    "ai-vault-scrabble/AI_Vault/experiments/M-606_bounded_inference_helper_preregistration.md": "e5e8f74e87ed0f63de685844c3712473a9cd865b173f55f508d955e36a53d896",
+    "ai-vault-scrabble/AI_Vault/experiments/M-606_fixture_correction_amendment.md": "b9b3e64e291e01f00d2a5f9e2be026d5bc45c1c1a103866f5956bc271d7cee33",
+    "ai-vault-scrabble/AI_Vault/experiments/M-539_implementation_freeze.json": "b862f45609c4bd70d4a4150861c8cef58a7f2941605dfcedd8773713e2690c15",
+    "ai-vault-scrabble/AI_Vault/experiments/M-539_fixtures/fixture_manifest.json": "71c7f3279287b4327d5d279a9b5f39cf21ef39cdb8d94c2788a0487f09a1f247",
+    "ai-vault-scrabble/AI_Vault/experiments/M-539_fixtures/seed20269678_game0.cgp": "60270e194fcacae9718de05d4a51a4c8ba060a1a437f2831759cbd64fd20662d",
+    "ai-vault-scrabble/AI_Vault/experiments/M-539_fixtures/seed20269678_game0.gcg": "3594ca8fe1f75eda4e2e77966e68b34809e53ae8e9a2056733e5f5a1d2f8b8cc",
+    "ai-vault-scrabble/AI_Vault/experiments/M-539_fixtures/true_leaves.json": "70d9701beb075559d4b9805e39bba9cac2f000fb4108108f0ab8e67a69767f1b",
+    "mitsake/cmd/macondo-cgp-bot-v0.13.9-budget-score/main.go": "5059d9e973fe6a04b49774c051eec0a7cac6e24d832522811771b2243c587900",
+    "mitsake/cmd/macondo-cgp-bot-v0.13.9-budget-score/go.mod": "6718e05ac9cb796d130c30f76c6003bf22fc082d9ae87fdff848dfc66d42a6a6",
+    "mitsake/cmd/macondo-cgp-bot-v0.13.9-budget-score/go.sum": "792fdf1ff165a87c6623f6bae02b668adf33e60aacd80dfedb92d18c783ca620",
+    "mitsake/cmd/macondo-cgp-bot-v0.13.9-bounded-history/main.go": "0978490aaf385a8b199e4a3411aaa7c7326ae81b4e64c655178b0bd5d7d95cbd",
+    "mitsake/cmd/macondo-cgp-bot-v0.13.9-bounded-history/go.mod": "6718e05ac9cb796d130c30f76c6003bf22fc082d9ae87fdff848dfc66d42a6a6",
+    "mitsake/cmd/macondo-cgp-bot-v0.13.9-bounded-history/go.sum": "792fdf1ff165a87c6623f6bae02b668adf33e60aacd80dfedb92d18c783ca620",
+    "mitsake/scripts/m606_bounded_macondo_inference_probe.py": "f6f9470f3a7bd32824c8d4b54013d036c210b5a183f6c7851a56a1e9f21e179f",
+    "mitsake/scripts/m606_freeze_helper_inputs.py": "85f7d446ad23251abfe5669976dc04cd286bded7064af80b917d22932d83e966",
+    "mitsake/scripts/m606_bounded_history_inference_probe.py": "df7f6f595899b8177a29649389d1d4587774f48942226465ff555a0912b7d0ca",
+    "mitsake/scripts/m606_freeze_history_probe.py": "33aea49bc67bd1a81910da80924403459fb4bcafad14d213c88b123178afe707",
+    ".tools/macondo-v0.13.9-rangefinder-telemetry/ai/bot/elite.go": "73ae82f0aacc5c00900ccfc857addeacec37ece02e64c8fb9da06469063e8303",
+    ".tools/macondo-v0.13.9-rangefinder-telemetry/ai/bot/bot_player.go": "e040f778d204af4f6545575404b4418f1750e3bfd65e26502fa3a6ecdf32fec6",
+    ".tools/macondo-cgp-bot-v0.13.9-budget-score.exe": "a35f7eeb5162e4094208073f0044a0ddcb01338c86443787188ae3ce72b3711f",
+    ".tools/macondo-v0.13.9/macondo.exe": "25d0cca69144b2f309fdb80ae1d56c311f6a996b06c41b1c1bd52d2c8220e070",
+    ".tools/onnxruntime-v1.29.1/onnxruntime-win-x64-1.29.1/lib/onnxruntime.dll": "69661b4cd486730c1b3daeff339bbedd5cb894658ccc88886474b815fbe23e8b"
+  },
+  "helper_sha256": "135f707e549e4120ce39525d6c36a53934e4355cd69dbfbc10ba269de4cd7b72",
+  "fixture": {
+    "seed": 20269678,
+    "game_index": 0,
+    "turn_index": 9,
+    "search_plays_before": 5,
+    "prior_search_tiles": 5,
+    "bag_count": 47,
+    "current_player_source_index": 1,
+    "current_rack": "ACENRST",
+    "true_leave_sha256": "ca68fe3f50735b174e950c34f54dc1f4469d57f94c55f259174e8ee730ea86c4",
+    "cgp_sha256": "d818b7779b9de8b769b69525d5874a2f2e69ec84ac921a17f7d99578ededacf2",
+    "gcg_sha256": "41049144bc2038bfa9457f959825545f6638bbabcd47c920fe46a77588a14e5e"
+  },
+  "settings": {
+    "budgets": [
+      1,
+      5,
+      10
+    ],
+    "repeats": 3,
+    "sim_iters": 200,
+    "max_enumerated_leaves": 1,
+    "tau": 0.05,
+    "decision_context_seconds": 3,
+    "outer_timeout_seconds": 12,
+    "total_wall_cap_seconds": 150,
+    "sim_threads": 1,
+    "helper_seed": "2fa13e9be3008246a0f0a50758986be0721844adc317cb0313e69f549ae0f6be"
+  },
+  "build": {
+    "go_version": "go version go1.27.2 windows/amd64",
+    "metadata": "C:\\GitHub\\scrabble\\.tools\\macondo-cgp-bot-v0.13.9-bounded-history.exe: go1.27.2\n\tpath\tgithub.com/scrabble-ai/macondo-cgp-bot\n\tmod\tgithub.com/scrabble-ai/macondo-cgp-bot\t(devel)\t\n\tdep\tgithub.com/domino14/macondo\tv0.13.9\n\t=>\t../../../.tools/macondo-v0.13.9-rangefinder-telemetry\t(devel)\t\n\t\n\tdep\tgithub.com/domino14/word-golib\tv0.3.0\th1:SN/kO141U8/jnSxFUTQgrZuQJ9CXgO2uO2cbxeZ6Dgg=\n\tdep\tgithub.com/fsnotify/fsnotify\tv1.10.1\th1:b0/UzAf9yR5rhf3RPm9gf3ehBPpf0oZKIjtpKrx59Ho=\n\tdep\tgithub.com/go-viper/mapstructure/v2\tv2.5.0\th1:vM5IJoUAy3d7zRSVtIwQgBj7BiWtMPfmPEgAXnvj1Ro=\n\tdep\tgithub.com/mattn/go-colorable\tv0.1.15\th1:+u9SLTRGnXv73cEsnsmoZBom+dMU88B2M0aDcWy0/jY=\n\tdep\tgithub.com/mattn/go-isatty\tv0.0.24\th1:tGZZoVgT/KiqK1c8ocVLeDS8BSWMRd47J3Lbz7vsReI=\n\tdep\tgithub.com/pbnjay/memory\tv0.0.0-20210728143218-7b4eea64cf58\th1:onHthvaw9LFnH4t2DcNVpwGmV9E1BkGknEliJkfwQj0=\n\tdep\tgithub.com/pelletier/go-toml/v2\tv2.4.3\th1:GTRvJQutkOSftxIFD5xw9aepkYNuPWmVJpffdDPYVpY=\n\tdep\tgithub.com/rs/zerolog\tv1.35.1\th1:m7xQeoiLIiV0BCEY4Hs+j2NG4Gp2o2KPKmhnnLiazKI=\n\tdep\tgithub.com/sagikazarmark/locafero\tv0.12.0\th1:/NQhBAkUb4+fH1jivKHWusDYFjMOOKU88eegjfxfHb4=\n\tdep\tgithub.com/samber/lo\tv1.53.0\th1:t975lj2py4kJPQ6haz1QMgtId2gtmfktACxIXArw3HM=\n\tdep\tgithub.com/spf13/afero\tv1.15.0\th1:b/YBCLWAJdFWJTN9cLhiXXcD7mzKn9Dm86dNnfyQw1I=\n\tdep\tgithub.com/spf13/cast\tv1.10.0\th1:h2x0u2shc1QuLHfxi+cTJvs30+ZAHOGRic8uyGTDWxY=\n\tdep\tgithub.com/spf13/pflag\tv1.0.10\th1:4EBh2KAYBwaONj6b2Ye1GiHfwjqyROoF4RwYO+vPwFk=\n\tdep\tgithub.com/spf13/viper\tv1.21.0\th1:x5S+0EU27Lbphp4UKm1C+1oQO+rKx36vfCoaVebLFSU=\n\tdep\tgithub.com/subosito/gotenv\tv1.6.0\th1:9NlTDc1FTs4qu0DDq7AEtTPNw6SVm7uBMsUCUjABIf8=\n\tdep\tgithub.com/yalue/onnxruntime_go\tv1.36.0\th1:iH1Q++DcsyT9sWtN26KYimESlI5hhXpKaChHDS44oV4=\n\tdep\tgo.yaml.in/yaml/v3\tv3.0.5\th1:N6y/pJk8buWs9NY5ERU2HSMfm+IuD/OtfdAnq6kESPw=\n\tdep\tgolang.org/x/net\tv0.57.0\th1:K5+3DljvIuDG9/Jv9rvyMywYNFCQ9RSUY6OOTTkT+tE=\n\tdep\tgolang.org/x/sync\tv0.22.0\th1:SZjpbeLmrCk4xhRSZFNZW5gFUeCeFgjekvI/+gfScek=\n\tdep\tgolang.org/x/sys\tv0.47.0\th1:o7XGOvZQCADBQQ4Y7VNq2dRWQR7JmOUW8Kxx4ZsNgWs=\n\tdep\tgolang.org/x/text\tv0.40.0\th1:Ub2Z6/xjgF1WrYQz2nuITOEegKFtiIy+rieRJ5lHZKs=\n\tdep\tgonum.org/v1/gonum\tv0.17.0\th1:VbpOemQlsSMrYmn7T2OUvQ4dqxQXU+ouZFQsZOx50z4=\n\tdep\tgoogle.golang.org/genproto/googleapis/rpc\tv0.0.0-20260807164820-c8921c73eeea\th1:kVhQEPTpKQahD5+JSBTfBB19wcgQTTjAIn45MBqnyHk=\n\tdep\tgoogle.golang.org/grpc\tv1.83.0\th1:JeNZEKJFbQxArAMl+hiytHauacDNqJUllNfmIMmpqnQ=\n\tdep\tgoogle.golang.org/protobuf\tv1.36.12\th1:pJOKDDOyeXErUroCihFAd5LQuwXBSpVnKGrj5o/fwxc=\n\tdep\tgopkg.in/yaml.v3\tv3.0.1\th1:fxVm/GzAzEWqLHuvctI91KS9hhNmmWOoWu0XTYJS7CA=\n\tdep\tlukechampine.com/frand\tv1.5.1\n\t=>\t../../third_party/frand-seedable\t(devel)\t\n\t\n\tbuild\t-buildmode=exe\n\tbuild\t-compiler=gc\n\tbuild\tDefaultGODEBUG=tracebacklabels=0,x509sslcertoverrideplatform=0\n\tbuild\tCGO_ENABLED=1\n\tbuild\tCGO_CFLAGS=\n\tbuild\tCGO_CPPFLAGS=\n\tbuild\tCGO_CXXFLAGS=\n\tbuild\tCGO_LDFLAGS=\n\tbuild\tGOARCH=amd64\n\tbuild\tGOOS=windows\n\tbuild\tGOAMD64=v1\n\tbuild\tvcs=git\n\tbuild\tvcs.revision=d27488954d531b90a8911a65254953400e0b6239\n\tbuild\tvcs.time=2026-11-07T02:36:31Z\n\tbuild\tvcs.modified=true\n"
+  },
+  "macondo_data_dir": "C:\\GitHub\\scrabble\\.tools\\macondo-v0.13.9",
+  "onnxruntime": "C:\\GitHub\\scrabble\\.tools\\onnxruntime-v1.29.1\\onnxruntime-win-x64-1.29.1\\lib\\onnxruntime.dll"
+}

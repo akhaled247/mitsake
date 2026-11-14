@@ -1,0 +1,16 @@
+﻿{
+  "experiment_id": "M-457",
+  "status": "IMPLEMENTATION_INVALID_BEFORE_COLLECTION",
+  "failure": "Supervisor WORKER path still referenced m456_mobility_public_cohort.py. The M456 worker's output guard refused preexisting M456 traces.",
+  "games_collected": 0,
+  "seeds_reused": false,
+  "preserved_artifacts": [
+    "M-457_implementation_freeze.json",
+    "M-457_collection_manifest.json",
+    "M-457_bounded_two_ply_coverage_replication_preregistration.md",
+    "../../mitsake/scripts/m457_generator_supervisor.py",
+    "../../mitsake/scripts/m457_mobility_public_cohort.py"
+  ],
+  "next_experiment": "M-458",
+  "correction": "ID-matched worker path in supervisor; fresh seeds 20267665-20267684; verify frozen WORKER path before collection."
+}

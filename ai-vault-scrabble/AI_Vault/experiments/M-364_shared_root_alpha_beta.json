@@ -1,0 +1,1532 @@
+{
+  "schema_version": 1,
+  "experiment_id": "M-364",
+  "complete": true,
+  "purpose": "matched-compute shared-root alpha-beta development diagnostic; no strength claim",
+  "source_sha256": "4ac3f2da0e9f27a18ffd93bc1167c8fac90d005a80f6ea3ee96fa0aa8c86e265",
+  "trace_sha256": {
+    "M352": "4b9aee48b27f631e9f9f839a754b5fdf3096ec47714d7a8a1233549d6962dc2f",
+    "M357": "007e5158d41034020cbb8c9341b80e0e6f226c46219c5d532e206aaee989085a"
+  },
+  "script_sha256": "63a2aa104a6f9a631dfe6ebbb8cec9b19a5c391c3f5610b8f2a578b918908db5",
+  "candidate_policy": "top eight immediate-score legal plays plus observed play; no exact-best injection",
+  "per_action_control_budget_ms": 250,
+  "paired_positions": 12,
+  "mean_paired_shared_minus_salvage_regret": 0,
+  "game_cluster_bootstrap_95_ci": [
+    0.0,
+    0.0
+  ],
+  "mean_shared_regret": 0.4166666666666667,
+  "mean_salvage_regret": 0.4166666666666667,
+  "mean_control_regret": 4.111111111111111,
+  "shared_root_completed_iteration_fraction": 1.0,
+  "shared_root_depth_counts": {
+    "4": 12
+  },
+  "shared_root_p95_wall_ms": 1004.4819000177085,
+  "exact_calls": 20,
+  "wall_seconds": 147.6175581999123,
+  "positions": [
+    {
+      "cohort": "M352",
+      "key": [
+        20266279,
+        0,
+        22
+      ],
+      "rack_tile_total": 7,
+      "root_exact_value": 111,
+      "candidate_count": 8,
+      "candidate_top8_exact_best_coverage": true,
+      "control_completed": 8,
+      "salvage_completed": 8,
+      "shared_completed_depth": 4,
+      "shared_root_value_at_depth": 111,
+      "shared_nodes": 1014,
+      "shared_budget_ms": 2000,
+      "control_wall_ms": 272.6254998706281,
+      "salvage_wall_ms": 269.16659995913506,
+      "shared_root_wall_ms": 102.2904000710696,
+      "selected": {
+        "observed": {
+          "action_key": [
+            "V",
+            [
+              [
+                2,
+                12,
+                "R",
+                false
+              ],
+              [
+                4,
+                12,
+                "W",
+                false
+              ]
+            ]
+          ],
+          "exact_value": 96,
+          "regret": 15
+        },
+        "immediate_score": {
+          "action_key": [
+            "V",
+            [
+              [
+                12,
+                2,
+                "Z",
+                false
+              ],
+              [
+                13,
+                2,
+                "A",
+                false
+              ],
+              [
+                14,
+                2,
+                "R",
+                false
+              ]
+            ]
+          ],
+          "exact_value": 110,
+          "regret": 1
+        },
+        "control": {
+          "action_key": [
+            "H",
+            [
+              [
+                0,
+                11,
+                "Z",
+                false
+              ],
+              [
+                0,
+                12,
+                "A",
+                false
+              ]
+            ]
+          ],
+          "exact_value": 111,
+          "regret": 0
+        },
+        "salvage": {
+          "action_key": [
+            "H",
+            [
+              [
+                0,
+                11,
+                "Z",
+                false
+              ],
+              [
+                0,
+                12,
+                "A",
+                false
+              ]
+            ]
+          ],
+          "exact_value": 111,
+          "regret": 0
+        },
+        "shared_root": {
+          "action_key": [
+            "H",
+            [
+              [
+                0,
+                11,
+                "Z",
+                false
+              ],
+              [
+                0,
+                12,
+                "A",
+                false
+              ]
+            ]
+          ],
+          "exact_value": 111,
+          "regret": 0
+        }
+      },
+      "exact_errors": []
+    },
+    {
+      "cohort": "M352",
+      "key": [
+        20266280,
+        1,
+        21
+      ],
+      "rack_tile_total": 8,
+      "root_exact_value": -198,
+      "candidate_count": 8,
+      "candidate_top8_exact_best_coverage": true,
+      "control_completed": 8,
+      "salvage_completed": 8,
+      "shared_completed_depth": 4,
+      "shared_root_value_at_depth": -198,
+      "shared_nodes": 164,
+      "shared_budget_ms": 2000,
+      "control_wall_ms": 32.38180000334978,
+      "salvage_wall_ms": 30.204000184312463,
+      "shared_root_wall_ms": 20.27560002170503,
+      "selected": {
+        "observed": {
+          "action_key": [
+            "V",
+            [
+              [
+                12,
+                12,
+                "I",
+                false
+              ],
+              [
+                13,
+                12,
+                "R",
+                false
+              ],
+              [
+                14,
+                12,
+                "Y",
+                false
+              ]
+            ]
+          ],
+          "exact_value": -208,
+          "regret": 10
+        },
+        "immediate_score": {
+          "action_key": [
+            "V",
+            [
+              [
+                6,
+                1,
+                "Y",
+                false
+              ],
+              [
+                7,
+                1,
+                "I",
+                false
+              ],
+              [
+                8,
+                1,
+                "R",
+                false
+              ],
+              [
+                9,
+                1,
+                "D",
+                false
+              ]
+            ]
+          ],
+          "exact_value": -198,
+          "regret": 0
+        },
+        "control": {
+          "action_key": [
+            "V",
+            [
+              [
+                6,
+                1,
+                "Y",
+                false
+              ],
+              [
+                7,
+                1,
+                "I",
+                false
+              ],
+              [
+                8,
+                1,
+                "R",
+                false
+              ],
+              [
+                9,
+                1,
+                "D",
+                false
+              ]
+            ]
+          ],
+          "exact_value": -198,
+          "regret": 0
+        },
+        "salvage": {
+          "action_key": [
+            "V",
+            [
+              [
+                6,
+                1,
+                "Y",
+                false
+              ],
+              [
+                7,
+                1,
+                "I",
+                false
+              ],
+              [
+                8,
+                1,
+                "R",
+                false
+              ],
+              [
+                9,
+                1,
+                "D",
+                false
+              ]
+            ]
+          ],
+          "exact_value": -198,
+          "regret": 0
+        },
+        "shared_root": {
+          "action_key": [
+            "V",
+            [
+              [
+                6,
+                1,
+                "Y",
+                false
+              ],
+              [
+                7,
+                1,
+                "I",
+                false
+              ],
+              [
+                8,
+                1,
+                "R",
+                false
+              ],
+              [
+                9,
+                1,
+                "D",
+                false
+              ]
+            ]
+          ],
+          "exact_value": -198,
+          "regret": 0
+        }
+      },
+      "exact_errors": []
+    },
+    {
+      "cohort": "M352",
+      "key": [
+        20266282,
+        3,
+        21
+      ],
+      "rack_tile_total": 7,
+      "root_exact_value": 64,
+      "candidate_count": 8,
+      "candidate_top8_exact_best_coverage": true,
+      "control_completed": 1,
+      "salvage_completed": 8,
+      "shared_completed_depth": 4,
+      "shared_root_value_at_depth": 64,
+      "shared_nodes": 10037,
+      "shared_budget_ms": 2000,
+      "control_wall_ms": 1834.3209000304341,
+      "salvage_wall_ms": 1834.8884999286383,
+      "shared_root_wall_ms": 1004.4819000177085,
+      "selected": {
+        "observed": {
+          "action_key": [
+            "H",
+            [
+              [
+                8,
+                12,
+                "H",
+                false
+              ],
+              [
+                8,
+                13,
+                "I",
+                false
+              ]
+            ]
+          ],
+          "exact_value": 54,
+          "regret": 10
+        },
+        "immediate_score": {
+          "action_key": [
+            "H",
+            [
+              [
+                2,
+                8,
+                "H",
+                false
+              ]
+            ]
+          ],
+          "exact_value": 64,
+          "regret": 0
+        },
+        "control": {
+          "action_key": null,
+          "exact_value": null,
+          "regret": null
+        },
+        "salvage": {
+          "action_key": [
+            "H",
+            [
+              [
+                2,
+                8,
+                "H",
+                false
+              ]
+            ]
+          ],
+          "exact_value": 64,
+          "regret": 0
+        },
+        "shared_root": {
+          "action_key": [
+            "H",
+            [
+              [
+                2,
+                8,
+                "H",
+                false
+              ]
+            ]
+          ],
+          "exact_value": 64,
+          "regret": 0
+        }
+      },
+      "exact_errors": []
+    },
+    {
+      "cohort": "M352",
+      "key": [
+        20266288,
+        9,
+        21
+      ],
+      "rack_tile_total": 5,
+      "root_exact_value": -95,
+      "candidate_count": 8,
+      "candidate_top8_exact_best_coverage": true,
+      "control_completed": 8,
+      "salvage_completed": 8,
+      "shared_completed_depth": 4,
+      "shared_root_value_at_depth": -95,
+      "shared_nodes": 1825,
+      "shared_budget_ms": 2000,
+      "control_wall_ms": 327.3626998998225,
+      "salvage_wall_ms": 388.24960007332265,
+      "shared_root_wall_ms": 132.02060014009476,
+      "selected": {
+        "observed": {
+          "action_key": [
+            "H",
+            [
+              [
+                3,
+                12,
+                "R",
+                false
+              ],
+              [
+                3,
+                13,
+                "T",
+                false
+              ]
+            ]
+          ],
+          "exact_value": -95,
+          "regret": 0
+        },
+        "immediate_score": {
+          "action_key": [
+            "H",
+            [
+              [
+                3,
+                12,
+                "R",
+                false
+              ],
+              [
+                3,
+                13,
+                "T",
+                false
+              ]
+            ]
+          ],
+          "exact_value": -95,
+          "regret": 0
+        },
+        "control": {
+          "action_key": [
+            "H",
+            [
+              [
+                3,
+                12,
+                "R",
+                false
+              ],
+              [
+                3,
+                13,
+                "T",
+                false
+              ]
+            ]
+          ],
+          "exact_value": -95,
+          "regret": 0
+        },
+        "salvage": {
+          "action_key": [
+            "H",
+            [
+              [
+                3,
+                12,
+                "R",
+                false
+              ],
+              [
+                3,
+                13,
+                "T",
+                false
+              ]
+            ]
+          ],
+          "exact_value": -95,
+          "regret": 0
+        },
+        "shared_root": {
+          "action_key": [
+            "H",
+            [
+              [
+                3,
+                12,
+                "R",
+                false
+              ],
+              [
+                3,
+                13,
+                "T",
+                false
+              ]
+            ]
+          ],
+          "exact_value": -95,
+          "regret": 0
+        }
+      },
+      "exact_errors": []
+    },
+    {
+      "cohort": "M352",
+      "key": [
+        20266292,
+        13,
+        21
+      ],
+      "rack_tile_total": 7,
+      "root_exact_value": -19,
+      "candidate_count": 8,
+      "candidate_top8_exact_best_coverage": true,
+      "control_completed": 8,
+      "salvage_completed": 8,
+      "shared_completed_depth": 4,
+      "shared_root_value_at_depth": -19,
+      "shared_nodes": 588,
+      "shared_budget_ms": 2000,
+      "control_wall_ms": 254.34799981303513,
+      "salvage_wall_ms": 257.0717001799494,
+      "shared_root_wall_ms": 74.52569995075464,
+      "selected": {
+        "observed": {
+          "action_key": [
+            "H",
+            [
+              [
+                3,
+                0,
+                "B",
+                false
+              ],
+              [
+                3,
+                2,
+                "T",
+                false
+              ],
+              [
+                3,
+                4,
+                "L",
+                false
+              ]
+            ]
+          ],
+          "exact_value": -19,
+          "regret": 0
+        },
+        "immediate_score": {
+          "action_key": [
+            "H",
+            [
+              [
+                3,
+                0,
+                "B",
+                false
+              ],
+              [
+                3,
+                2,
+                "T",
+                false
+              ],
+              [
+                3,
+                4,
+                "L",
+                false
+              ]
+            ]
+          ],
+          "exact_value": -19,
+          "regret": 0
+        },
+        "control": {
+          "action_key": [
+            "H",
+            [
+              [
+                3,
+                0,
+                "B",
+                false
+              ],
+              [
+                3,
+                2,
+                "T",
+                false
+              ],
+              [
+                3,
+                4,
+                "L",
+                false
+              ]
+            ]
+          ],
+          "exact_value": -19,
+          "regret": 0
+        },
+        "salvage": {
+          "action_key": [
+            "H",
+            [
+              [
+                3,
+                0,
+                "B",
+                false
+              ],
+              [
+                3,
+                2,
+                "T",
+                false
+              ],
+              [
+                3,
+                4,
+                "L",
+                false
+              ]
+            ]
+          ],
+          "exact_value": -19,
+          "regret": 0
+        },
+        "shared_root": {
+          "action_key": [
+            "H",
+            [
+              [
+                3,
+                0,
+                "B",
+                false
+              ],
+              [
+                3,
+                2,
+                "T",
+                false
+              ],
+              [
+                3,
+                4,
+                "L",
+                false
+              ]
+            ]
+          ],
+          "exact_value": -19,
+          "regret": 0
+        }
+      },
+      "exact_errors": []
+    },
+    {
+      "cohort": "M357",
+      "key": [
+        20266300,
+        1,
+        21
+      ],
+      "rack_tile_total": 7,
+      "root_exact_value": -18,
+      "candidate_count": 8,
+      "candidate_top8_exact_best_coverage": false,
+      "control_completed": 8,
+      "salvage_completed": 8,
+      "shared_completed_depth": 4,
+      "shared_root_value_at_depth": -23,
+      "shared_nodes": 1081,
+      "shared_budget_ms": 2000,
+      "control_wall_ms": 131.3356999307871,
+      "salvage_wall_ms": 127.44840001687407,
+      "shared_root_wall_ms": 102.23329998552799,
+      "selected": {
+        "observed": {
+          "action_key": [
+            "V",
+            [
+              [
+                12,
+                14,
+                "O",
+                false
+              ],
+              [
+                13,
+                14,
+                "U",
+                false
+              ],
+              [
+                14,
+                14,
+                "R",
+                false
+              ]
+            ]
+          ],
+          "exact_value": -29,
+          "regret": 11
+        },
+        "immediate_score": {
+          "action_key": [
+            "V",
+            [
+              [
+                10,
+                14,
+                "O",
+                false
+              ],
+              [
+                12,
+                14,
+                "E",
+                false
+              ],
+              [
+                13,
+                14,
+                "R",
+                false
+              ],
+              [
+                14,
+                14,
+                "S",
+                false
+              ]
+            ]
+          ],
+          "exact_value": -37,
+          "regret": 19
+        },
+        "control": {
+          "action_key": [
+            "V",
+            [
+              [
+                0,
+                7,
+                "E",
+                false
+              ],
+              [
+                1,
+                7,
+                "S",
+                false
+              ]
+            ]
+          ],
+          "exact_value": -23,
+          "regret": 5
+        },
+        "salvage": {
+          "action_key": [
+            "V",
+            [
+              [
+                0,
+                7,
+                "E",
+                false
+              ],
+              [
+                1,
+                7,
+                "S",
+                false
+              ]
+            ]
+          ],
+          "exact_value": -23,
+          "regret": 5
+        },
+        "shared_root": {
+          "action_key": [
+            "V",
+            [
+              [
+                0,
+                7,
+                "E",
+                false
+              ],
+              [
+                1,
+                7,
+                "S",
+                false
+              ]
+            ]
+          ],
+          "exact_value": -23,
+          "regret": 5
+        }
+      },
+      "exact_errors": []
+    },
+    {
+      "cohort": "M357",
+      "key": [
+        20266301,
+        2,
+        20
+      ],
+      "rack_tile_total": 6,
+      "root_exact_value": -89,
+      "candidate_count": 8,
+      "candidate_top8_exact_best_coverage": true,
+      "control_completed": 8,
+      "salvage_completed": 8,
+      "shared_completed_depth": 4,
+      "shared_root_value_at_depth": -89,
+      "shared_nodes": 552,
+      "shared_budget_ms": 2000,
+      "control_wall_ms": 255.6606000289321,
+      "salvage_wall_ms": 195.4183999914676,
+      "shared_root_wall_ms": 46.49140010587871,
+      "selected": {
+        "observed": {
+          "action_key": [
+            "H",
+            [
+              [
+                2,
+                2,
+                "E",
+                false
+              ],
+              [
+                2,
+                3,
+                "N",
+                false
+              ]
+            ]
+          ],
+          "exact_value": -89,
+          "regret": 0
+        },
+        "immediate_score": {
+          "action_key": [
+            "H",
+            [
+              [
+                2,
+                2,
+                "E",
+                false
+              ],
+              [
+                2,
+                3,
+                "N",
+                false
+              ]
+            ]
+          ],
+          "exact_value": -89,
+          "regret": 0
+        },
+        "control": {
+          "action_key": [
+            "H",
+            [
+              [
+                2,
+                2,
+                "E",
+                false
+              ],
+              [
+                2,
+                3,
+                "N",
+                false
+              ]
+            ]
+          ],
+          "exact_value": -89,
+          "regret": 0
+        },
+        "salvage": {
+          "action_key": [
+            "H",
+            [
+              [
+                2,
+                2,
+                "E",
+                false
+              ],
+              [
+                2,
+                3,
+                "N",
+                false
+              ]
+            ]
+          ],
+          "exact_value": -89,
+          "regret": 0
+        },
+        "shared_root": {
+          "action_key": [
+            "H",
+            [
+              [
+                2,
+                2,
+                "E",
+                false
+              ],
+              [
+                2,
+                3,
+                "N",
+                false
+              ]
+            ]
+          ],
+          "exact_value": -89,
+          "regret": 0
+        }
+      },
+      "exact_errors": []
+    },
+    {
+      "cohort": "M357",
+      "key": [
+        20266303,
+        4,
+        22
+      ],
+      "rack_tile_total": 8,
+      "root_exact_value": 120,
+      "candidate_count": 8,
+      "candidate_top8_exact_best_coverage": true,
+      "control_completed": 0,
+      "salvage_completed": 8,
+      "shared_completed_depth": 4,
+      "shared_root_value_at_depth": 120,
+      "shared_nodes": 8663,
+      "shared_budget_ms": 2000,
+      "control_wall_ms": 2002.8217998333275,
+      "salvage_wall_ms": 2002.527000149712,
+      "shared_root_wall_ms": 969.6962998714298,
+      "selected": {
+        "observed": {
+          "action_key": [
+            "V",
+            [
+              [
+                13,
+                0,
+                "A",
+                false
+              ],
+              [
+                14,
+                0,
+                "W",
+                false
+              ]
+            ]
+          ],
+          "exact_value": 120,
+          "regret": 0
+        },
+        "immediate_score": {
+          "action_key": [
+            "V",
+            [
+              [
+                13,
+                0,
+                "A",
+                false
+              ],
+              [
+                14,
+                0,
+                "W",
+                false
+              ]
+            ]
+          ],
+          "exact_value": 120,
+          "regret": 0
+        },
+        "control": {
+          "action_key": null,
+          "exact_value": null,
+          "regret": null
+        },
+        "salvage": {
+          "action_key": [
+            "V",
+            [
+              [
+                13,
+                0,
+                "A",
+                false
+              ],
+              [
+                14,
+                0,
+                "W",
+                false
+              ]
+            ]
+          ],
+          "exact_value": 120,
+          "regret": 0
+        },
+        "shared_root": {
+          "action_key": [
+            "V",
+            [
+              [
+                13,
+                0,
+                "A",
+                false
+              ],
+              [
+                14,
+                0,
+                "W",
+                false
+              ]
+            ]
+          ],
+          "exact_value": 120,
+          "regret": 0
+        }
+      },
+      "exact_errors": []
+    },
+    {
+      "cohort": "M357",
+      "key": [
+        20266304,
+        5,
+        21
+      ],
+      "rack_tile_total": 8,
+      "root_exact_value": -122,
+      "candidate_count": 8,
+      "candidate_top8_exact_best_coverage": true,
+      "control_completed": 1,
+      "salvage_completed": 8,
+      "shared_completed_depth": 4,
+      "shared_root_value_at_depth": -122,
+      "shared_nodes": 5881,
+      "shared_budget_ms": 2000,
+      "control_wall_ms": 1996.0161000490189,
+      "salvage_wall_ms": 2002.4218000471592,
+      "shared_root_wall_ms": 757.1181999519467,
+      "selected": {
+        "observed": {
+          "action_key": [
+            "V",
+            [
+              [
+                11,
+                12,
+                "J",
+                false
+              ],
+              [
+                12,
+                12,
+                "I",
+                false
+              ]
+            ]
+          ],
+          "exact_value": -122,
+          "regret": 0
+        },
+        "immediate_score": {
+          "action_key": [
+            "H",
+            [
+              [
+                13,
+                0,
+                "R",
+                false
+              ],
+              [
+                13,
+                1,
+                "E",
+                false
+              ]
+            ]
+          ],
+          "exact_value": -132,
+          "regret": 10
+        },
+        "control": {
+          "action_key": null,
+          "exact_value": null,
+          "regret": null
+        },
+        "salvage": {
+          "action_key": [
+            "V",
+            [
+              [
+                11,
+                12,
+                "J",
+                false
+              ],
+              [
+                12,
+                12,
+                "I",
+                false
+              ]
+            ]
+          ],
+          "exact_value": -122,
+          "regret": 0
+        },
+        "shared_root": {
+          "action_key": [
+            "V",
+            [
+              [
+                11,
+                12,
+                "J",
+                false
+              ],
+              [
+                12,
+                12,
+                "I",
+                false
+              ]
+            ]
+          ],
+          "exact_value": -122,
+          "regret": 0
+        }
+      },
+      "exact_errors": []
+    },
+    {
+      "cohort": "M357",
+      "key": [
+        20266306,
+        7,
+        23
+      ],
+      "rack_tile_total": 5,
+      "root_exact_value": 94,
+      "candidate_count": 8,
+      "candidate_top8_exact_best_coverage": true,
+      "control_completed": 8,
+      "salvage_completed": 8,
+      "shared_completed_depth": 4,
+      "shared_root_value_at_depth": 94,
+      "shared_nodes": 565,
+      "shared_budget_ms": 2000,
+      "control_wall_ms": 204.4226999860257,
+      "salvage_wall_ms": 216.5343000087887,
+      "shared_root_wall_ms": 53.12890000641346,
+      "selected": {
+        "observed": {
+          "action_key": [
+            "H",
+            [
+              [
+                3,
+                5,
+                "I",
+                false
+              ]
+            ]
+          ],
+          "exact_value": 94,
+          "regret": 0
+        },
+        "immediate_score": {
+          "action_key": [
+            "H",
+            [
+              [
+                3,
+                5,
+                "I",
+                false
+              ]
+            ]
+          ],
+          "exact_value": 94,
+          "regret": 0
+        },
+        "control": {
+          "action_key": [
+            "H",
+            [
+              [
+                3,
+                5,
+                "I",
+                false
+              ]
+            ]
+          ],
+          "exact_value": 94,
+          "regret": 0
+        },
+        "salvage": {
+          "action_key": [
+            "H",
+            [
+              [
+                3,
+                5,
+                "I",
+                false
+              ]
+            ]
+          ],
+          "exact_value": 94,
+          "regret": 0
+        },
+        "shared_root": {
+          "action_key": [
+            "H",
+            [
+              [
+                3,
+                5,
+                "I",
+                false
+              ]
+            ]
+          ],
+          "exact_value": 94,
+          "regret": 0
+        }
+      },
+      "exact_errors": []
+    },
+    {
+      "cohort": "M357",
+      "key": [
+        20266310,
+        11,
+        21
+      ],
+      "rack_tile_total": 5,
+      "root_exact_value": -74,
+      "candidate_count": 8,
+      "candidate_top8_exact_best_coverage": true,
+      "control_completed": 5,
+      "salvage_completed": 8,
+      "shared_completed_depth": 4,
+      "shared_root_value_at_depth": -74,
+      "shared_nodes": 3370,
+      "shared_budget_ms": 2000,
+      "control_wall_ms": 1872.5427000317723,
+      "salvage_wall_ms": 1750.4838001914322,
+      "shared_root_wall_ms": 233.84760017506778,
+      "selected": {
+        "observed": {
+          "action_key": [
+            "H",
+            [
+              [
+                1,
+                1,
+                "J",
+                false
+              ]
+            ]
+          ],
+          "exact_value": -74,
+          "regret": 0
+        },
+        "immediate_score": {
+          "action_key": [
+            "H",
+            [
+              [
+                1,
+                1,
+                "J",
+                false
+              ]
+            ]
+          ],
+          "exact_value": -74,
+          "regret": 0
+        },
+        "control": {
+          "action_key": [
+            "H",
+            [
+              [
+                3,
+                13,
+                "T",
+                false
+              ]
+            ]
+          ],
+          "exact_value": -106,
+          "regret": 32
+        },
+        "salvage": {
+          "action_key": [
+            "H",
+            [
+              [
+                1,
+                1,
+                "J",
+                false
+              ]
+            ]
+          ],
+          "exact_value": -74,
+          "regret": 0
+        },
+        "shared_root": {
+          "action_key": [
+            "H",
+            [
+              [
+                1,
+                1,
+                "J",
+                false
+              ]
+            ]
+          ],
+          "exact_value": -74,
+          "regret": 0
+        }
+      },
+      "exact_errors": []
+    },
+    {
+      "cohort": "M357",
+      "key": [
+        20266312,
+        13,
+        25
+      ],
+      "rack_tile_total": 5,
+      "root_exact_value": -39,
+      "candidate_count": 8,
+      "candidate_top8_exact_best_coverage": true,
+      "control_completed": 8,
+      "salvage_completed": 8,
+      "shared_completed_depth": 4,
+      "shared_root_value_at_depth": -39,
+      "shared_nodes": 198,
+      "shared_budget_ms": 2000,
+      "control_wall_ms": 18.553199945017695,
+      "salvage_wall_ms": 24.34170013293624,
+      "shared_root_wall_ms": 11.87220006249845,
+      "selected": {
+        "observed": {
+          "action_key": [
+            "H",
+            [
+              [
+                14,
+                0,
+                "I",
+                false
+              ]
+            ]
+          ],
+          "exact_value": -39,
+          "regret": 0
+        },
+        "immediate_score": {
+          "action_key": [
+            "H",
+            [
+              [
+                14,
+                0,
+                "I",
+                false
+              ]
+            ]
+          ],
+          "exact_value": -39,
+          "regret": 0
+        },
+        "control": {
+          "action_key": [
+            "H",
+            [
+              [
+                14,
+                0,
+                "I",
+                false
+              ]
+            ]
+          ],
+          "exact_value": -39,
+          "regret": 0
+        },
+        "salvage": {
+          "action_key": [
+            "H",
+            [
+              [
+                14,
+                0,
+                "I",
+                false
+              ]
+            ]
+          ],
+          "exact_value": -39,
+          "regret": 0
+        },
+        "shared_root": {
+          "action_key": [
+            "H",
+            [
+              [
+                14,
+                0,
+                "I",
+                false
+              ]
+            ]
+          ],
+          "exact_value": -39,
+          "regret": 0
+        }
+      },
+      "exact_errors": []
+    }
+  ]
+}

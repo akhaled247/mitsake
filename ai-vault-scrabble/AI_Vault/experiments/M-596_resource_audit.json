@@ -1,0 +1,30 @@
+{
+  "experiment_id": "M-596",
+  "classification": "post-hoc work/utilization audit; not part of preregistered primary inference",
+  "integrity_source": "M-596_integrity_audit.json (pass)",
+  "arms": {
+    "control": {
+      "decisions": 246,
+      "full_depth2_trials": 31794,
+      "full_trials_per_decision": 129.2439024390244,
+      "decision_weighted_mean_search_ms": 782.8865528455285,
+      "cap_hit_decisions": 56,
+      "budget_records": 0
+    },
+    "treatment": {
+      "decisions": 252,
+      "full_depth2_trials": 22172,
+      "full_trials_per_decision": 87.98412698412699,
+      "decision_weighted_mean_search_ms": 643.2678492063492,
+      "cap_hit_decisions": 31,
+      "budget_records": 235,
+      "requested_calls_mean": 97.76170212765958,
+      "completed_calls_mean": 94.34893617021277,
+      "root_count_mean": 9.37872340425532,
+      "record_cap_hits": 31,
+      "record_decision_ms_median": 628.316,
+      "record_decision_ms_p90": 1248.904
+    }
+  },
+  "interpretation": "Adaptive treatment used fewer full depth-2 trials and lower decision-weighted search time than union control. Its recorded request was about 98 root calls/eligible decision with 94.35 completed over 235 records; 31 records hit cap. These observations are consistent with underusing available rollout budget on many moves, but do not establish that work difference caused the paired spread result. Control per-root request telemetry was not emitted."
+}

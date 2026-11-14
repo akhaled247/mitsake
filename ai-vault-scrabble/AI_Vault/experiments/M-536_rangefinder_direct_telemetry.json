@@ -1,0 +1,358 @@
+{
+  "experiment_id": "M-536",
+  "classification": "isolated RangeFinder instrumentation; no strength inference",
+  "positions": {
+    "early_M532": {
+      "game_index": 0,
+      "seed": 20269678,
+      "turn_index": 5,
+      "search_plays_before": 3,
+      "bag_count": 65,
+      "cgp_sha256": "cbde549f48c708872d1c7e579e6b1ff5357b8d45727e328c437adfc710dbb60e"
+    },
+    "later_M535": {
+      "seed": 20269678,
+      "game_index": 0,
+      "turn_index": 9,
+      "search_plays_before": 5,
+      "previous_search_tiles": 5,
+      "bag_count": 47,
+      "cgp_sha256": "d818b7779b9de8b769b69525d5874a2f2e69ec84ac921a17f7d99578ededacf2"
+    }
+  },
+  "helper_sha256": "291128c86a9f78ded4794ef66bc773583a09a20678d3b9a3cf572557a2960d98",
+  "budgets": [
+    50,
+    100,
+    200
+  ],
+  "repeats_per_state_budget": 2,
+  "fixed_seed": "2fa13e9be3008246a0f0a50758986be0721844adc317cb0313e69f549ae0f6be",
+  "rows": [
+    {
+      "state": "early_M532",
+      "budget": 50,
+      "repeat": 0,
+      "return_code": 0,
+      "process_wall_seconds": 3.2045303001068532,
+      "move": "C10 L.FE",
+      "stdout_tail": "METRICS_JSON:{\"bestplay_elapsed_ns\":3059016700,\"context_error\":\"context deadline exceeded\",\"inferred_racks\":0,\"inference\":{\"enabled\":true,\"prepare_attempted\":true,\"prepare_error\":\"no events\",\"infer_attempted\":false,\"infer_elapsed_nanos\":0,\"sim_count\":0,\"exhaustive_total\":0,\"posterior_racks\":0,\"posterior_complete\":false},\"details\":\"1) C10 L(I)FE (75.1%)  2)  B6 FLED (74.3%)  3)  B5 FREED (73.8%)  4)  B9 FE(Z) (73.7%)  ; iters = 32\"}\nPLAY: C10 L.FE\n",
+      "stderr_tail": "",
+      "metrics": {
+        "bestplay_elapsed_ns": 3059016700,
+        "context_error": "context deadline exceeded",
+        "inferred_racks": 0,
+        "inference": {
+          "enabled": true,
+          "prepare_attempted": true,
+          "prepare_error": "no events",
+          "infer_attempted": false,
+          "infer_elapsed_nanos": 0,
+          "sim_count": 0,
+          "exhaustive_total": 0,
+          "posterior_racks": 0,
+          "posterior_complete": false
+        },
+        "details": "1) C10 L(I)FE (75.1%)  2)  B6 FLED (74.3%)  3)  B5 FREED (73.8%)  4)  B9 FE(Z) (73.7%)  ; iters = 32"
+      }
+    },
+    {
+      "state": "early_M532",
+      "budget": 50,
+      "repeat": 1,
+      "return_code": 0,
+      "process_wall_seconds": 3.0931263000238687,
+      "move": "B9 FE.",
+      "stdout_tail": "METRICS_JSON:{\"bestplay_elapsed_ns\":3025656300,\"context_error\":\"context deadline exceeded\",\"inferred_racks\":0,\"inference\":{\"enabled\":true,\"prepare_attempted\":true,\"prepare_error\":\"no events\",\"infer_attempted\":false,\"infer_elapsed_nanos\":0,\"sim_count\":0,\"exhaustive_total\":0,\"posterior_racks\":0,\"posterior_complete\":false},\"details\":\"1)  B9 FE(Z) (74.9%)  2) C10 L(I)FE (74.6%)  3)  B6 FLED (74.4%)  4)  B5 FREED (73.3%)  ; iters = 31\"}\nPLAY: B9 FE.\n",
+      "stderr_tail": "",
+      "metrics": {
+        "bestplay_elapsed_ns": 3025656300,
+        "context_error": "context deadline exceeded",
+        "inferred_racks": 0,
+        "inference": {
+          "enabled": true,
+          "prepare_attempted": true,
+          "prepare_error": "no events",
+          "infer_attempted": false,
+          "infer_elapsed_nanos": 0,
+          "sim_count": 0,
+          "exhaustive_total": 0,
+          "posterior_racks": 0,
+          "posterior_complete": false
+        },
+        "details": "1)  B9 FE(Z) (74.9%)  2) C10 L(I)FE (74.6%)  3)  B6 FLED (74.4%)  4)  B5 FREED (73.3%)  ; iters = 31"
+      }
+    },
+    {
+      "state": "early_M532",
+      "budget": 100,
+      "repeat": 0,
+      "return_code": 0,
+      "process_wall_seconds": 3.0742830999661237,
+      "move": "B9 FE.",
+      "stdout_tail": "METRICS_JSON:{\"bestplay_elapsed_ns\":3006750500,\"context_error\":\"context deadline exceeded\",\"inferred_racks\":0,\"inference\":{\"enabled\":true,\"prepare_attempted\":true,\"prepare_error\":\"no events\",\"infer_attempted\":false,\"infer_elapsed_nanos\":0,\"sim_count\":0,\"exhaustive_total\":0,\"posterior_racks\":0,\"posterior_complete\":false},\"details\":\"1)  B9 FE(Z) (74.4%)  2) C10 L(I)FE (74.1%)  3)  B6 FLED (73.4%)  4)  B8 EF (72.6%)  ; iters = 29\"}\nPLAY: B9 FE.\n",
+      "stderr_tail": "",
+      "metrics": {
+        "bestplay_elapsed_ns": 3006750500,
+        "context_error": "context deadline exceeded",
+        "inferred_racks": 0,
+        "inference": {
+          "enabled": true,
+          "prepare_attempted": true,
+          "prepare_error": "no events",
+          "infer_attempted": false,
+          "infer_elapsed_nanos": 0,
+          "sim_count": 0,
+          "exhaustive_total": 0,
+          "posterior_racks": 0,
+          "posterior_complete": false
+        },
+        "details": "1)  B9 FE(Z) (74.4%)  2) C10 L(I)FE (74.1%)  3)  B6 FLED (73.4%)  4)  B8 EF (72.6%)  ; iters = 29"
+      }
+    },
+    {
+      "state": "early_M532",
+      "budget": 100,
+      "repeat": 1,
+      "return_code": 0,
+      "process_wall_seconds": 3.0894941000733525,
+      "move": "B9 FE.",
+      "stdout_tail": "METRICS_JSON:{\"bestplay_elapsed_ns\":3014855600,\"context_error\":\"context deadline exceeded\",\"inferred_racks\":0,\"inference\":{\"enabled\":true,\"prepare_attempted\":true,\"prepare_error\":\"no events\",\"infer_attempted\":false,\"infer_elapsed_nanos\":0,\"sim_count\":0,\"exhaustive_total\":0,\"posterior_racks\":0,\"posterior_complete\":false},\"details\":\"1)  B9 FE(Z) (74.9%)  2) C10 L(I)FE (74.6%)  3)  B6 FLED (74.4%)  4)  B5 FREED (73.3%)  ; iters = 31\"}\nPLAY: B9 FE.\n",
+      "stderr_tail": "",
+      "metrics": {
+        "bestplay_elapsed_ns": 3014855600,
+        "context_error": "context deadline exceeded",
+        "inferred_racks": 0,
+        "inference": {
+          "enabled": true,
+          "prepare_attempted": true,
+          "prepare_error": "no events",
+          "infer_attempted": false,
+          "infer_elapsed_nanos": 0,
+          "sim_count": 0,
+          "exhaustive_total": 0,
+          "posterior_racks": 0,
+          "posterior_complete": false
+        },
+        "details": "1)  B9 FE(Z) (74.9%)  2) C10 L(I)FE (74.6%)  3)  B6 FLED (74.4%)  4)  B5 FREED (73.3%)  ; iters = 31"
+      }
+    },
+    {
+      "state": "early_M532",
+      "budget": 200,
+      "repeat": 0,
+      "return_code": 0,
+      "process_wall_seconds": 3.128048700047657,
+      "move": "C10 L.FE",
+      "stdout_tail": "METRICS_JSON:{\"bestplay_elapsed_ns\":3057840100,\"context_error\":\"context deadline exceeded\",\"inferred_racks\":0,\"inference\":{\"enabled\":true,\"prepare_attempted\":true,\"prepare_error\":\"no events\",\"infer_attempted\":false,\"infer_elapsed_nanos\":0,\"sim_count\":0,\"exhaustive_total\":0,\"posterior_racks\":0,\"posterior_complete\":false},\"details\":\"1) C10 L(I)FE (75.1%)  2)  B6 FLED (74.3%)  3)  B5 FREED (73.8%)  4)  B9 FE(Z) (73.7%)  ; iters = 32\"}\nPLAY: C10 L.FE\n",
+      "stderr_tail": "",
+      "metrics": {
+        "bestplay_elapsed_ns": 3057840100,
+        "context_error": "context deadline exceeded",
+        "inferred_racks": 0,
+        "inference": {
+          "enabled": true,
+          "prepare_attempted": true,
+          "prepare_error": "no events",
+          "infer_attempted": false,
+          "infer_elapsed_nanos": 0,
+          "sim_count": 0,
+          "exhaustive_total": 0,
+          "posterior_racks": 0,
+          "posterior_complete": false
+        },
+        "details": "1) C10 L(I)FE (75.1%)  2)  B6 FLED (74.3%)  3)  B5 FREED (73.8%)  4)  B9 FE(Z) (73.7%)  ; iters = 32"
+      }
+    },
+    {
+      "state": "early_M532",
+      "budget": 200,
+      "repeat": 1,
+      "return_code": 0,
+      "process_wall_seconds": 3.1407045999076217,
+      "move": "B9 FE.",
+      "stdout_tail": "METRICS_JSON:{\"bestplay_elapsed_ns\":3055163700,\"context_error\":\"context deadline exceeded\",\"inferred_racks\":0,\"inference\":{\"enabled\":true,\"prepare_attempted\":true,\"prepare_error\":\"no events\",\"infer_attempted\":false,\"infer_elapsed_nanos\":0,\"sim_count\":0,\"exhaustive_total\":0,\"posterior_racks\":0,\"posterior_complete\":false},\"details\":\"1)  B9 FE(Z) (74.9%)  2) C10 L(I)FE (74.6%)  3)  B6 FLED (74.4%)  4)  B5 FREED (73.3%)  ; iters = 31\"}\nPLAY: B9 FE.\n",
+      "stderr_tail": "",
+      "metrics": {
+        "bestplay_elapsed_ns": 3055163700,
+        "context_error": "context deadline exceeded",
+        "inferred_racks": 0,
+        "inference": {
+          "enabled": true,
+          "prepare_attempted": true,
+          "prepare_error": "no events",
+          "infer_attempted": false,
+          "infer_elapsed_nanos": 0,
+          "sim_count": 0,
+          "exhaustive_total": 0,
+          "posterior_racks": 0,
+          "posterior_complete": false
+        },
+        "details": "1)  B9 FE(Z) (74.9%)  2) C10 L(I)FE (74.6%)  3)  B6 FLED (74.4%)  4)  B5 FREED (73.3%)  ; iters = 31"
+      }
+    },
+    {
+      "state": "later_M535",
+      "budget": 50,
+      "repeat": 0,
+      "return_code": 0,
+      "process_wall_seconds": 3.096085000084713,
+      "move": "13F CENTRA.S",
+      "stdout_tail": "METRICS_JSON:{\"bestplay_elapsed_ns\":3028001000,\"context_error\":\"context deadline exceeded\",\"inferred_racks\":0,\"inference\":{\"enabled\":true,\"prepare_attempted\":true,\"prepare_error\":\"no events\",\"infer_attempted\":false,\"infer_elapsed_nanos\":0,\"sim_count\":0,\"exhaustive_total\":0,\"posterior_racks\":0,\"posterior_complete\":false},\"details\":\"1) 13F CENTRA(L)S (61.0%)  2)  B3 TRANCES (54.2%)  3) 10L (Q)AT (38.3%)  4) 13K C(L)AN (36.9%)  ; iters = 32\"}\nPLAY: 13F CENTRA.S\n",
+      "stderr_tail": "",
+      "metrics": {
+        "bestplay_elapsed_ns": 3028001000,
+        "context_error": "context deadline exceeded",
+        "inferred_racks": 0,
+        "inference": {
+          "enabled": true,
+          "prepare_attempted": true,
+          "prepare_error": "no events",
+          "infer_attempted": false,
+          "infer_elapsed_nanos": 0,
+          "sim_count": 0,
+          "exhaustive_total": 0,
+          "posterior_racks": 0,
+          "posterior_complete": false
+        },
+        "details": "1) 13F CENTRA(L)S (61.0%)  2)  B3 TRANCES (54.2%)  3) 10L (Q)AT (38.3%)  4) 13K C(L)AN (36.9%)  ; iters = 32"
+      }
+    },
+    {
+      "state": "later_M535",
+      "budget": 50,
+      "repeat": 1,
+      "return_code": 0,
+      "process_wall_seconds": 3.0872397001367062,
+      "move": "13F CENTRA.S",
+      "stdout_tail": "METRICS_JSON:{\"bestplay_elapsed_ns\":3021349100,\"context_error\":\"context deadline exceeded\",\"inferred_racks\":0,\"inference\":{\"enabled\":true,\"prepare_attempted\":true,\"prepare_error\":\"no events\",\"infer_attempted\":false,\"infer_elapsed_nanos\":0,\"sim_count\":0,\"exhaustive_total\":0,\"posterior_racks\":0,\"posterior_complete\":false},\"details\":\"1) 13F CENTRA(L)S (61.0%)  2)  B3 TRANCES (54.2%)  3) 10L (Q)AT (38.3%)  4) 13K C(L)AN (36.9%)  ; iters = 32\"}\nPLAY: 13F CENTRA.S\n",
+      "stderr_tail": "",
+      "metrics": {
+        "bestplay_elapsed_ns": 3021349100,
+        "context_error": "context deadline exceeded",
+        "inferred_racks": 0,
+        "inference": {
+          "enabled": true,
+          "prepare_attempted": true,
+          "prepare_error": "no events",
+          "infer_attempted": false,
+          "infer_elapsed_nanos": 0,
+          "sim_count": 0,
+          "exhaustive_total": 0,
+          "posterior_racks": 0,
+          "posterior_complete": false
+        },
+        "details": "1) 13F CENTRA(L)S (61.0%)  2)  B3 TRANCES (54.2%)  3) 10L (Q)AT (38.3%)  4) 13K C(L)AN (36.9%)  ; iters = 32"
+      }
+    },
+    {
+      "state": "later_M535",
+      "budget": 100,
+      "repeat": 0,
+      "return_code": 0,
+      "process_wall_seconds": 3.0743887000717223,
+      "move": "13F CENTRA.S",
+      "stdout_tail": "METRICS_JSON:{\"bestplay_elapsed_ns\":3011271100,\"context_error\":\"context deadline exceeded\",\"inferred_racks\":0,\"inference\":{\"enabled\":true,\"prepare_attempted\":true,\"prepare_error\":\"no events\",\"infer_attempted\":false,\"infer_elapsed_nanos\":0,\"sim_count\":0,\"exhaustive_total\":0,\"posterior_racks\":0,\"posterior_complete\":false},\"details\":\"1) 13F CENTRA(L)S (61.0%)  2)  B3 TRANCES (54.2%)  3) 10L (Q)AT (38.3%)  4) 13K C(L)AN (36.9%)  ; iters = 32\"}\nPLAY: 13F CENTRA.S\n",
+      "stderr_tail": "",
+      "metrics": {
+        "bestplay_elapsed_ns": 3011271100,
+        "context_error": "context deadline exceeded",
+        "inferred_racks": 0,
+        "inference": {
+          "enabled": true,
+          "prepare_attempted": true,
+          "prepare_error": "no events",
+          "infer_attempted": false,
+          "infer_elapsed_nanos": 0,
+          "sim_count": 0,
+          "exhaustive_total": 0,
+          "posterior_racks": 0,
+          "posterior_complete": false
+        },
+        "details": "1) 13F CENTRA(L)S (61.0%)  2)  B3 TRANCES (54.2%)  3) 10L (Q)AT (38.3%)  4) 13K C(L)AN (36.9%)  ; iters = 32"
+      }
+    },
+    {
+      "state": "later_M535",
+      "budget": 100,
+      "repeat": 1,
+      "return_code": 0,
+      "process_wall_seconds": 3.108779100002721,
+      "move": "13F CENTRA.S",
+      "stdout_tail": "METRICS_JSON:{\"bestplay_elapsed_ns\":3038968600,\"context_error\":\"context deadline exceeded\",\"inferred_racks\":0,\"inference\":{\"enabled\":true,\"prepare_attempted\":true,\"prepare_error\":\"no events\",\"infer_attempted\":false,\"infer_elapsed_nanos\":0,\"sim_count\":0,\"exhaustive_total\":0,\"posterior_racks\":0,\"posterior_complete\":false},\"details\":\"1) 13F CENTRA(L)S (60.5%)  2)  B3 TRANCES (55.4%)  3) 10L (Q)AT (39.9%)  4) 13K C(L)AN (37.0%)  ; iters = 33\"}\nPLAY: 13F CENTRA.S\n",
+      "stderr_tail": "",
+      "metrics": {
+        "bestplay_elapsed_ns": 3038968600,
+        "context_error": "context deadline exceeded",
+        "inferred_racks": 0,
+        "inference": {
+          "enabled": true,
+          "prepare_attempted": true,
+          "prepare_error": "no events",
+          "infer_attempted": false,
+          "infer_elapsed_nanos": 0,
+          "sim_count": 0,
+          "exhaustive_total": 0,
+          "posterior_racks": 0,
+          "posterior_complete": false
+        },
+        "details": "1) 13F CENTRA(L)S (60.5%)  2)  B3 TRANCES (55.4%)  3) 10L (Q)AT (39.9%)  4) 13K C(L)AN (37.0%)  ; iters = 33"
+      }
+    },
+    {
+      "state": "later_M535",
+      "budget": 200,
+      "repeat": 0,
+      "return_code": 0,
+      "process_wall_seconds": 3.128216200042516,
+      "move": "13F CENTRA.S",
+      "stdout_tail": "METRICS_JSON:{\"bestplay_elapsed_ns\":3065113900,\"context_error\":\"context deadline exceeded\",\"inferred_racks\":0,\"inference\":{\"enabled\":true,\"prepare_attempted\":true,\"prepare_error\":\"no events\",\"infer_attempted\":false,\"infer_elapsed_nanos\":0,\"sim_count\":0,\"exhaustive_total\":0,\"posterior_racks\":0,\"posterior_complete\":false},\"details\":\"1) 13F CENTRA(L)S (60.5%)  2)  B3 TRANCES (55.4%)  3) 10L (Q)AT (39.9%)  4) 13K C(L)AN (37.0%)  ; iters = 33\"}\nPLAY: 13F CENTRA.S\n",
+      "stderr_tail": "",
+      "metrics": {
+        "bestplay_elapsed_ns": 3065113900,
+        "context_error": "context deadline exceeded",
+        "inferred_racks": 0,
+        "inference": {
+          "enabled": true,
+          "prepare_attempted": true,
+          "prepare_error": "no events",
+          "infer_attempted": false,
+          "infer_elapsed_nanos": 0,
+          "sim_count": 0,
+          "exhaustive_total": 0,
+          "posterior_racks": 0,
+          "posterior_complete": false
+        },
+        "details": "1) 13F CENTRA(L)S (60.5%)  2)  B3 TRANCES (55.4%)  3) 10L (Q)AT (39.9%)  4) 13K C(L)AN (37.0%)  ; iters = 33"
+      }
+    },
+    {
+      "state": "later_M535",
+      "budget": 200,
+      "repeat": 1,
+      "return_code": 0,
+      "process_wall_seconds": 3.065268100006506,
+      "move": "13F CENTRA.S",
+      "stdout_tail": "METRICS_JSON:{\"bestplay_elapsed_ns\":2996323300,\"context_error\":\"context deadline exceeded\",\"inferred_racks\":0,\"inference\":{\"enabled\":true,\"prepare_attempted\":true,\"prepare_error\":\"no events\",\"infer_attempted\":false,\"infer_elapsed_nanos\":0,\"sim_count\":0,\"exhaustive_total\":0,\"posterior_racks\":0,\"posterior_complete\":false},\"details\":\"1) 13F CENTRA(L)S (61.0%)  2)  B3 TRANCES (54.2%)  3) 10L (Q)AT (38.3%)  4) 13K C(L)AN (36.9%)  ; iters = 32\"}\nPLAY: 13F CENTRA.S\n",
+      "stderr_tail": "",
+      "metrics": {
+        "bestplay_elapsed_ns": 2996323300,
+        "context_error": "context deadline exceeded",
+        "inferred_racks": 0,
+        "inference": {
+          "enabled": true,
+          "prepare_attempted": true,
+          "prepare_error": "no events",
+          "infer_attempted": false,
+          "infer_elapsed_nanos": 0,
+          "sim_count": 0,
+          "exhaustive_total": 0,
+          "posterior_racks": 0,
+          "posterior_complete": false
+        },
+        "details": "1) 13F CENTRA(L)S (61.0%)  2)  B3 TRANCES (54.2%)  3) 10L (Q)AT (38.3%)  4) 13K C(L)AN (36.9%)  ; iters = 32"
+      }
+    }
+  ],
+  "elapsed_seconds": 37.35796070005745
+}

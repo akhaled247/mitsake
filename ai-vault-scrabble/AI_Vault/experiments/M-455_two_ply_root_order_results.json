@@ -1,0 +1,322 @@
+{
+  "experiment_id": "M-455",
+  "status": "COMPLETE",
+  "split": "fresh-training-development",
+  "rows": 15,
+  "game_groups": 8,
+  "correctness_pass": true,
+  "geometric_mean_wall_ratio": 0.9644194107307739,
+  "geometric_mean_node_ratio": 0.6574416442047859,
+  "improving_groups": 2,
+  "max_group_time_ratio": 1.8836294034152006,
+  "primary_development_gate": false,
+  "game_macro_log_time_ratios": {
+    "20267625": -1.3766081143331796,
+    "20267626": 0.633200449487977,
+    "20267627": 0.20225783678353249,
+    "20267628": 0.5118703682529325,
+    "20267630": 0.3160916452900085,
+    "20267631": 0.09114130448595772,
+    "20267632": 0.3668030528483791,
+    "20267633": -0.6526959062715011
+  },
+  "elapsed_seconds": 5.325,
+  "freeze_sha256": "0f3cbe4289bac69c4c39169eda51f7468b448bb6c41622acbd5e496266c2759d",
+  "input_sha256": {
+    "ai-vault-scrabble/AI_Vault/experiments/M-455_two_ply_root_ordering_preregistration.md": "8f60949b4760bfb9b52ecdd7f703ed435f778fc3d3e8caffb0e923bef7dbd723",
+    "ai-vault-scrabble/AI_Vault/experiments/M-454_inverted_internal_order_confirmation_results.md": "5a0031d4df55f71203c64dfa7412ff20fd01ead7f3b195638f408911571a2cc4",
+    "docs/plan/benchmark-seeds.md": "d7d3ceec51600bb8d2888b4715893130d3e2e1eba1e474c5a70654884865d26c",
+    "mitsake/scripts/m455_mobility_public_cohort.py": "f96031a4d5651ba2556128143652a3f9fa2f7c33c271d7b28fdca71c5452ee12",
+    "mitsake/scripts/m455_public_audit.py": "1f26621fc798ed0bf547647dfffba82a7c38ea15b9edd103328932af4ae9b589",
+    "mitsake/scripts/m455_generator_supervisor.py": "ece6d57cc9b289e4cce8f0a46b80d3a975a6542b7685b49049c639e071be8352",
+    "mitsake/scripts/m455_two_ply_root_order_analysis.py": "56e621e22b06acc1e2f3dc09ee7f889020fb3167ab8b8d45750bfc3ea873cb75",
+    "mitsake/scrabble_engine/agents.py": "87f5004037de016609cd09ea36c0b14cef488eedd600f5ee57137a20181dda28",
+    "mitsake/scrabble_engine/board.py": "418dbf7b346bc37321d3b7d883c233fb1f8f5961874b16e3bc5844b625630d5b",
+    "mitsake/scrabble_engine/endgame.py": "efd8db65ff944e588b03dacb43190fade7ab548c85029d80213b5b1d3d9a4795",
+    "mitsake/scrabble_engine/evaluate.py": "aaa145b5650485ad823ea919c128fece1544033eb1c53b6dd27b9b5bc10f58c2",
+    "mitsake/scrabble_engine/game.py": "67c2c7c0abf4aaf7b029b617668a827097591eb0b5c823d78710f23a8367b96c",
+    "mitsake/scrabble_engine/lexicon.py": "2c7366125387af1aee779e4f392153e4126d158a0a2b90a1cbce62020082d0e0",
+    "mitsake/scrabble_engine/moves.py": "8306a58d39e1cc090d46ddec0078e81c67e4e233ec37ac188a3574d8579f5a22",
+    "mitsake/scrabble_engine/native_bridge.py": "3e2f8a8e2d04f0bd2c3a8b643d2ff6ca7ddd5c268195913804fa862472868057",
+    "mitsake/scrabble_engine/rules.py": "d4284c0ae98ebebbe6a230c1cc7c10be33f346cd12859af99a052e146b336f68",
+    "mitsake/scrabble_engine/tiles.py": "84e67115f418dc058b718207ab5c11ba550745a053bf5b90450b6c75e0166c36",
+    "mitsake/scrabble_native/src/endgame.rs": "362e23833e6deff5acf7df5e9ba7a48185ad868c9e4b365de872a66a342adb71",
+    "mitsake/scrabble_native/src/lib.rs": "c10fa4142a06b36c96316b967f199f6d2a753a87f7c5b5f5f01a66d9da7c4b7d",
+    "mitsake/scrabble_native/src/movegen.rs": "4dace0c3416bd1641ed7f302adc0e1d4a1701ee2c19afbc0540444e05c9ddb87",
+    "mitsake/.venv/Scripts/python.exe": "b70275ad94210fce7548761143be5e177769721045e287bb6c80aac3f928c65b",
+    "mitsake/.venv/Lib/site-packages/scrabble_native/scrabble_native.cp313-win_amd64.pyd": "5ce938bf0b089430360f4908dffa545f76e356b0e9965f942237366568195e1f",
+    "mitsake/lexicons/nwl23.txt": "fe303b9bee29cfe56415913e8c16bdc7c457631297bb1b74d242b16461dd540b"
+  },
+  "results": [
+    {
+      "seed": 20267625,
+      "turn_index": 45,
+      "arms": {
+        "baseline": {
+          "utility": -161,
+          "nodes": 1924,
+          "wall_ms": 1423.945,
+          "legal": true
+        },
+        "two_ply": {
+          "utility": -161,
+          "nodes": 782,
+          "wall_ms": 86.151,
+          "legal": true
+        }
+      }
+    },
+    {
+      "seed": 20267625,
+      "turn_index": 47,
+      "arms": {
+        "two_ply": {
+          "utility": -175,
+          "nodes": 38,
+          "wall_ms": 19.032,
+          "legal": true
+        },
+        "baseline": {
+          "utility": -175,
+          "nodes": 85,
+          "wall_ms": 18.07,
+          "legal": true
+        }
+      }
+    },
+    {
+      "seed": 20267626,
+      "turn_index": 39,
+      "arms": {
+        "baseline": {
+          "utility": -13,
+          "nodes": 1412,
+          "wall_ms": 92.996,
+          "legal": true
+        },
+        "two_ply": {
+          "utility": -13,
+          "nodes": 3336,
+          "wall_ms": 175.17,
+          "legal": true
+        }
+      }
+    },
+    {
+      "seed": 20267627,
+      "turn_index": 41,
+      "arms": {
+        "two_ply": {
+          "utility": -147,
+          "nodes": 140,
+          "wall_ms": 46.879,
+          "legal": true
+        },
+        "baseline": {
+          "utility": -147,
+          "nodes": 350,
+          "wall_ms": 47.214,
+          "legal": true
+        }
+      }
+    },
+    {
+      "seed": 20267627,
+      "turn_index": 43,
+      "arms": {
+        "baseline": {
+          "utility": -152,
+          "nodes": 72,
+          "wall_ms": 18.039,
+          "legal": true
+        },
+        "two_ply": {
+          "utility": -152,
+          "nodes": 49,
+          "wall_ms": 27.226,
+          "legal": true
+        }
+      }
+    },
+    {
+      "seed": 20267628,
+      "turn_index": 32,
+      "arms": {
+        "two_ply": {
+          "utility": -86,
+          "nodes": 542,
+          "wall_ms": 101.194,
+          "legal": true
+        },
+        "baseline": {
+          "utility": -86,
+          "nodes": 580,
+          "wall_ms": 60.653,
+          "legal": true
+        }
+      }
+    },
+    {
+      "seed": 20267630,
+      "turn_index": 40,
+      "arms": {
+        "baseline": {
+          "utility": -108,
+          "nodes": 115,
+          "wall_ms": 19.112,
+          "legal": true
+        },
+        "two_ply": {
+          "utility": -108,
+          "nodes": 84,
+          "wall_ms": 26.217,
+          "legal": true
+        }
+      }
+    },
+    {
+      "seed": 20267631,
+      "turn_index": 46,
+      "arms": {
+        "two_ply": {
+          "utility": -200,
+          "nodes": 8454,
+          "wall_ms": 558.923,
+          "legal": true
+        },
+        "baseline": {
+          "utility": -200,
+          "nodes": 9290,
+          "wall_ms": 580.871,
+          "legal": true
+        }
+      }
+    },
+    {
+      "seed": 20267631,
+      "turn_index": 47,
+      "arms": {
+        "baseline": {
+          "utility": 243,
+          "nodes": 213,
+          "wall_ms": 30.497,
+          "legal": true
+        },
+        "two_ply": {
+          "utility": 243,
+          "nodes": 213,
+          "wall_ms": 38.032,
+          "legal": true
+        }
+      }
+    },
+    {
+      "seed": 20267632,
+      "turn_index": 46,
+      "arms": {
+        "two_ply": {
+          "utility": 23,
+          "nodes": 276,
+          "wall_ms": 81.934,
+          "legal": true
+        },
+        "baseline": {
+          "utility": 23,
+          "nodes": 407,
+          "wall_ms": 58.18,
+          "legal": true
+        }
+      }
+    },
+    {
+      "seed": 20267632,
+      "turn_index": 47,
+      "arms": {
+        "baseline": {
+          "utility": 12,
+          "nodes": 123,
+          "wall_ms": 26.624,
+          "legal": true
+        },
+        "two_ply": {
+          "utility": 12,
+          "nodes": 123,
+          "wall_ms": 48.401,
+          "legal": true
+        }
+      }
+    },
+    {
+      "seed": 20267632,
+      "turn_index": 48,
+      "arms": {
+        "two_ply": {
+          "utility": 23,
+          "nodes": 63,
+          "wall_ms": 23.548,
+          "legal": true
+        },
+        "baseline": {
+          "utility": 23,
+          "nodes": 63,
+          "wall_ms": 17.199,
+          "legal": true
+        }
+      }
+    },
+    {
+      "seed": 20267632,
+      "turn_index": 49,
+      "arms": {
+        "baseline": {
+          "utility": 10,
+          "nodes": 51,
+          "wall_ms": 15.174,
+          "legal": true
+        },
+        "two_ply": {
+          "utility": 10,
+          "nodes": 51,
+          "wall_ms": 18.775,
+          "legal": true
+        }
+      }
+    },
+    {
+      "seed": 20267633,
+      "turn_index": 57,
+      "arms": {
+        "two_ply": {
+          "utility": 25,
+          "nodes": 330,
+          "wall_ms": 105.687,
+          "legal": true
+        },
+        "baseline": {
+          "utility": 25,
+          "nodes": 8767,
+          "wall_ms": 621.223,
+          "legal": true
+        }
+      }
+    },
+    {
+      "seed": 20267633,
+      "turn_index": 59,
+      "arms": {
+        "baseline": {
+          "utility": 18,
+          "nodes": 187,
+          "wall_ms": 26.834,
+          "legal": true
+        },
+        "two_ply": {
+          "utility": 18,
+          "nodes": 187,
+          "wall_ms": 42.755,
+          "legal": true
+        }
+      }
+    }
+  ]
+}

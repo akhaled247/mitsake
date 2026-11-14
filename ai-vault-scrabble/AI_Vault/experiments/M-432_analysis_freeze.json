@@ -1,0 +1,105 @@
+{
+  "experiment_id": "M-432",
+  "status": "FROZEN_BEFORE_TRAINING_DIAGNOSTIC",
+  "analysis": "training-only; validation trace excluded from runner inputs",
+  "eligible_training_rows": 6,
+  "eligible_validation_rows": 0,
+  "training_groups": [
+    20267255,
+    20267257,
+    20267259
+  ],
+  "validation_group_action_values_opened": false,
+  "solver_budget_ms": 5750,
+  "decision_deadline_ms": 6000,
+  "analysis_cap_seconds": 3600,
+  "files": [
+    {
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-432_eligibility_addendum.md",
+      "sha256": "1626710ae9b9434b5d3aa80385de164c7544290cf82f90029cb473377a6005cd",
+      "bytes": 1470
+    },
+    {
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-432_public_trace_audit.json",
+      "sha256": "089c901ad281539e89eb97d3e276f4329c01b734f9527771050b117bd27ae7fd",
+      "bytes": 2070
+    },
+    {
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-432_training-01_manifest.json",
+      "sha256": "c1ab5afd315127dcff81612793a8f1e1d2dd403281c86f28449b7c8b7285eadd",
+      "bytes": 2637
+    },
+    {
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-432_validation-01_manifest.json",
+      "sha256": "1826706ef31febed423b92c5c2db9a7f3c383e0efeb73a32a90d4d7d0bc011e0",
+      "bytes": 2643
+    },
+    {
+      "path": "ai-vault-scrabble/AI_Vault/experiments/traces/M-432_training-01.jsonl",
+      "sha256": "ddcbcd1639f176d213edd225c9df189a664aa611e22a6ba84354b68b55a766c0",
+      "bytes": 629040
+    },
+    {
+      "path": "ai-vault-scrabble/AI_Vault/experiments/traces/M-432_validation-01.jsonl",
+      "sha256": "4409945a3ea14333ef7e8727925532bd7ec37dff13d2570abf5d2179609627ac",
+      "bytes": 617834
+    },
+    {
+      "path": "mitsake/scripts/m432_anytime_endgame_training_diagnostic.py",
+      "sha256": "67ddb51a00791316fa6ed7f62dd185a5f435db0c95fb6f5ae2795c5ca9c7c6cd",
+      "bytes": 7023
+    },
+    {
+      "path": "mitsake/scripts/m432_public_trace_audit.py",
+      "sha256": "8c0f5514fcefbc7961095ac354f940cc621fe2b22cee4529936e0424829d3d08",
+      "bytes": 5331
+    },
+    {
+      "path": "mitsake/scrabble_engine/agents.py",
+      "sha256": "87f5004037de016609cd09ea36c0b14cef488eedd600f5ee57137a20181dda28",
+      "bytes": 138928
+    },
+    {
+      "path": "mitsake/scrabble_engine/game.py",
+      "sha256": "67c2c7c0abf4aaf7b029b617668a827097591eb0b5c823d78710f23a8367b96c",
+      "bytes": 15541
+    },
+    {
+      "path": "mitsake/scrabble_engine/endgame.py",
+      "sha256": "efd8db65ff944e588b03dacb43190fade7ab548c85029d80213b5b1d3d9a4795",
+      "bytes": 6831
+    },
+    {
+      "path": "mitsake/scrabble_engine/native_bridge.py",
+      "sha256": "9bad8d655fd6ad43e73a1735c06ec9bafacc2a8249dd0e77ca3e74eafdf9aeac",
+      "bytes": 54307
+    },
+    {
+      "path": "mitsake/scrabble_native/src/endgame.rs",
+      "sha256": "4a24199bbdbd842977e0d278e92d0a3e6751750b1dbb50a62e1437c1ece4184b",
+      "bytes": 87892
+    },
+    {
+      "path": "mitsake/scrabble_native/src/lib.rs",
+      "sha256": "3197ce575bcab48e52e871376152070106f2b703c9f70072a7ef55d1bea38eb0",
+      "bytes": 74048
+    },
+    {
+      "path": "mitsake/.venv/Lib/site-packages/scrabble_native/scrabble_native.cp313-win_amd64.pyd",
+      "sha256": "4f6a620af17c7815b6c20a80e1855ef4ac0b03f458e9bb2fa985e61e512a9505",
+      "bytes": 2039808
+    },
+    {
+      "path": "mitsake/lexicons/nwl23.txt",
+      "sha256": "fe303b9bee29cfe56415913e8c16bdc7c457631297bb1b74d242b16461dd540b",
+      "bytes": 2476609
+    }
+  ],
+  "runtime": {
+    "python": "3.13.14 (tags/v3.13.14:fd17997, Jun 10 2026, 13:03:48) [MSC v.1944 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "rustc": "rustc 1.99.0 (b940084d7 2026-09-28)",
+    "cargo": "cargo 1.99.0 (5f94df478 2026-08-27)",
+    "git_head": "d27488954d531b90a8911a65254953400e0b6239"
+  }
+}

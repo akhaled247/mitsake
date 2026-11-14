@@ -1,0 +1,620 @@
+{
+  "experiment_id": "M-607",
+  "classification": "opened_development_position_cost_information_frontier",
+  "helper_sha256": "4dad1acd443fee263000a9ea1d7c5ac0c65cd754e924087cdf643a2a0a0fddfd",
+  "freeze_sha256": "a709537dc8cadb909580303135093f5ad9ff74e6ddc508f48d7bc7c3d219036b",
+  "budgets": [
+    2,
+    3,
+    4
+  ],
+  "decision_context_seconds": 3,
+  "per_call_timeout_seconds": 8,
+  "total_cap_seconds": 120,
+  "helper_seed": "2fa13e9be3008246a0f0a50758986be0721844adc317cb0313e69f549ae0f6be",
+  "rows": [
+    {
+      "seed": 20269678,
+      "game_index": 0,
+      "turn_index": 9,
+      "budget": 2,
+      "preflight_parity": "HISTORY_PARITY: PASS events=9 onturn=0 bag=54",
+      "preflight_pass": true,
+      "status": "RETURNED",
+      "return_code": 0,
+      "timed_out": false,
+      "process_wall_seconds": 3.059697899967432,
+      "telemetry": {
+        "bestplay_elapsed_ns": 2987357000,
+        "context_error": "context deadline exceeded",
+        "inferred_racks": 267,
+        "inference": {
+          "enabled": true,
+          "prepare_attempted": true,
+          "infer_attempted": true,
+          "infer_elapsed_nanos": 1276913300,
+          "sim_count": 2,
+          "exhaustive_total": 0,
+          "posterior_racks": 267,
+          "posterior_complete": true
+        },
+        "details": "1) 13F CENTRA(L)S (51.9%)  2)  B3 TRANCES (46.4%)  3) 10L (Q)AT (40.4%)  4) F14 T(A) (39.4%)  ; iters = 17",
+        "true_leave_score": {
+          "in_posterior": true,
+          "leaves": 267,
+          "lift_bits": 0.050057940670762524,
+          "measured": false,
+          "posterior": 0.005787877022378929,
+          "prior": 0.005590496156533881,
+          "rank": 43
+        }
+      },
+      "play": "13F CENTRA.S",
+      "stdout": "HISTORY_PARITY: PASS events=9 onturn=0 bag=54\nMETRICS_JSON:{\"bestplay_elapsed_ns\":2987357000,\"context_error\":\"context deadline exceeded\",\"inferred_racks\":267,\"inference\":{\"enabled\":true,\"prepare_attempted\":true,\"infer_attempted\":true,\"infer_elapsed_nanos\":1276913300,\"sim_count\":2,\"exhaustive_total\":0,\"posterior_racks\":267,\"posterior_complete\":true},\"details\":\"1) 13F CENTRA(L)S (51.9%)  2)  B3 TRANCES (46.4%)  3) 10L (Q)AT (40.4%)  4) F14 T(A) (39.4%)  ; iters = 17\",\"true_leave_score\":{\"in_posterior\":true,\"leaves\":267,\"lift_bits\":0.050057940670762524,\"measured\":false,\"posterior\":0.005787877022378929,\"prior\":0.005590496156533881,\"rank\":43}}\nPLAY: 13F CENTRA.S\n",
+      "stderr": ""
+    },
+    {
+      "seed": 20269678,
+      "game_index": 0,
+      "turn_index": 9,
+      "budget": 3,
+      "preflight_parity": "HISTORY_PARITY: PASS events=9 onturn=0 bag=54",
+      "preflight_pass": true,
+      "status": "RETURNED",
+      "return_code": 0,
+      "timed_out": false,
+      "process_wall_seconds": 3.122476400109008,
+      "telemetry": {
+        "bestplay_elapsed_ns": 3042505200,
+        "context_error": "context deadline exceeded",
+        "inferred_racks": 267,
+        "inference": {
+          "enabled": true,
+          "prepare_attempted": true,
+          "infer_attempted": true,
+          "infer_elapsed_nanos": 2255164900,
+          "sim_count": 3,
+          "exhaustive_total": 0,
+          "posterior_racks": 267,
+          "posterior_complete": true
+        },
+        "details": "1)  9C TEN (40.8%)  2)  B5 ACNE (39.1%)  3) 13F CENTRA(L)S (38.5%)  4) 14B (BE)N (37.3%)  ; iters = 7",
+        "true_leave_score": {
+          "in_posterior": true,
+          "leaves": 267,
+          "lift_bits": -0.6824323845123563,
+          "measured": true,
+          "posterior": 0.003483515405359761,
+          "prior": 0.005590496156533881,
+          "rank": 94
+        }
+      },
+      "play": "9C TEN",
+      "stdout": "HISTORY_PARITY: PASS events=9 onturn=0 bag=54\nMETRICS_JSON:{\"bestplay_elapsed_ns\":3042505200,\"context_error\":\"context deadline exceeded\",\"inferred_racks\":267,\"inference\":{\"enabled\":true,\"prepare_attempted\":true,\"infer_attempted\":true,\"infer_elapsed_nanos\":2255164900,\"sim_count\":3,\"exhaustive_total\":0,\"posterior_racks\":267,\"posterior_complete\":true},\"details\":\"1)  9C TEN (40.8%)  2)  B5 ACNE (39.1%)  3) 13F CENTRA(L)S (38.5%)  4) 14B (BE)N (37.3%)  ; iters = 7\",\"true_leave_score\":{\"in_posterior\":true,\"leaves\":267,\"lift_bits\":-0.6824323845123563,\"measured\":true,\"posterior\":0.003483515405359761,\"prior\":0.005590496156533881,\"rank\":94}}\nPLAY: 9C TEN\n",
+      "stderr": ""
+    },
+    {
+      "seed": 20269678,
+      "game_index": 0,
+      "turn_index": 9,
+      "budget": 4,
+      "preflight_parity": "HISTORY_PARITY: PASS events=9 onturn=0 bag=54",
+      "preflight_pass": true,
+      "status": "RETURNED",
+      "return_code": 0,
+      "timed_out": false,
+      "process_wall_seconds": 3.108085900079459,
+      "telemetry": {
+        "bestplay_elapsed_ns": 3023960400,
+        "context_error": "context deadline exceeded",
+        "inferred_racks": 267,
+        "inference": {
+          "enabled": true,
+          "prepare_attempted": true,
+          "infer_attempted": true,
+          "infer_elapsed_nanos": 2752213600,
+          "sim_count": 4,
+          "exhaustive_total": 0,
+          "posterior_racks": 267,
+          "posterior_complete": true
+        },
+        "details": "1) 13F CENTRA(L)S (44.2%)  2) 15K N(A) (42.2%)  3)  B3 TRANCES (41.6%)  4) 15J TR(A)NCE (39.1%)  ; iters = 2",
+        "true_leave_score": {
+          "in_posterior": true,
+          "leaves": 267,
+          "lift_bits": 0.2260431537059462,
+          "measured": false,
+          "posterior": 0.006538770924549984,
+          "prior": 0.005590496156533881,
+          "rank": 31
+        }
+      },
+      "play": "13F CENTRA.S",
+      "stdout": "HISTORY_PARITY: PASS events=9 onturn=0 bag=54\nMETRICS_JSON:{\"bestplay_elapsed_ns\":3023960400,\"context_error\":\"context deadline exceeded\",\"inferred_racks\":267,\"inference\":{\"enabled\":true,\"prepare_attempted\":true,\"infer_attempted\":true,\"infer_elapsed_nanos\":2752213600,\"sim_count\":4,\"exhaustive_total\":0,\"posterior_racks\":267,\"posterior_complete\":true},\"details\":\"1) 13F CENTRA(L)S (44.2%)  2) 15K N(A) (42.2%)  3)  B3 TRANCES (41.6%)  4) 15J TR(A)NCE (39.1%)  ; iters = 2\",\"true_leave_score\":{\"in_posterior\":true,\"leaves\":267,\"lift_bits\":0.2260431537059462,\"measured\":false,\"posterior\":0.006538770924549984,\"prior\":0.005590496156533881,\"rank\":31}}\nPLAY: 13F CENTRA.S\n",
+      "stderr": ""
+    },
+    {
+      "seed": 20269679,
+      "game_index": 1,
+      "turn_index": 10,
+      "budget": 2,
+      "preflight_parity": "HISTORY_PARITY: PASS events=10 onturn=0 bag=50",
+      "preflight_pass": true,
+      "status": "RETURNED",
+      "return_code": 0,
+      "timed_out": false,
+      "process_wall_seconds": 3.0644134001340717,
+      "telemetry": {
+        "bestplay_elapsed_ns": 2989638700,
+        "context_error": "context deadline exceeded",
+        "inferred_racks": 1778,
+        "inference": {
+          "enabled": true,
+          "prepare_attempted": true,
+          "infer_attempted": true,
+          "infer_elapsed_nanos": 1193012700,
+          "sim_count": 2,
+          "exhaustive_total": 0,
+          "posterior_racks": 1778,
+          "posterior_complete": true
+        },
+        "details": "1) 14D POH (18.5%)  2) 14D HOP (16.8%)  3) M11 PISH (16.8%)  4) B13 EV(E) (14.7%)  ; iters = 21",
+        "true_leave_score": {
+          "in_posterior": true,
+          "leaves": 1778,
+          "lift_bits": -0.0004129365112414142,
+          "measured": false,
+          "posterior": 0.003060348413816844,
+          "prior": 0.0030612244897959065,
+          "rank": 46
+        }
+      },
+      "play": "14D POH",
+      "stdout": "HISTORY_PARITY: PASS events=10 onturn=0 bag=50\nMETRICS_JSON:{\"bestplay_elapsed_ns\":2989638700,\"context_error\":\"context deadline exceeded\",\"inferred_racks\":1778,\"inference\":{\"enabled\":true,\"prepare_attempted\":true,\"infer_attempted\":true,\"infer_elapsed_nanos\":1193012700,\"sim_count\":2,\"exhaustive_total\":0,\"posterior_racks\":1778,\"posterior_complete\":true},\"details\":\"1) 14D POH (18.5%)  2) 14D HOP (16.8%)  3) M11 PISH (16.8%)  4) B13 EV(E) (14.7%)  ; iters = 21\",\"true_leave_score\":{\"in_posterior\":true,\"leaves\":1778,\"lift_bits\":-0.0004129365112414142,\"measured\":false,\"posterior\":0.003060348413816844,\"prior\":0.0030612244897959065,\"rank\":46}}\nPLAY: 14D POH\n",
+      "stderr": ""
+    },
+    {
+      "seed": 20269679,
+      "game_index": 1,
+      "turn_index": 10,
+      "budget": 3,
+      "preflight_parity": "HISTORY_PARITY: PASS events=10 onturn=0 bag=50",
+      "preflight_pass": true,
+      "status": "RETURNED",
+      "return_code": 0,
+      "timed_out": false,
+      "process_wall_seconds": 3.153819900006056,
+      "telemetry": {
+        "bestplay_elapsed_ns": 3083734700,
+        "context_error": "context deadline exceeded",
+        "inferred_racks": 1778,
+        "inference": {
+          "enabled": true,
+          "prepare_attempted": true,
+          "infer_attempted": true,
+          "infer_elapsed_nanos": 1581772600,
+          "sim_count": 3,
+          "exhaustive_total": 0,
+          "posterior_racks": 1778,
+          "posterior_complete": true
+        },
+        "details": "1) 14L SOPH (19.3%)  2)  1K HO(M)ES (17.6%)  3)  1K PO(M)ES (17.3%)  4) E10 SHIVE(D) (17.1%)  ; iters = 17",
+        "true_leave_score": {
+          "in_posterior": true,
+          "leaves": 1778,
+          "lift_bits": -0.004830316861195685,
+          "measured": false,
+          "posterior": 0.0030509922801790126,
+          "prior": 0.0030612244897959065,
+          "rank": 39
+        }
+      },
+      "play": "14L SOPH",
+      "stdout": "HISTORY_PARITY: PASS events=10 onturn=0 bag=50\nMETRICS_JSON:{\"bestplay_elapsed_ns\":3083734700,\"context_error\":\"context deadline exceeded\",\"inferred_racks\":1778,\"inference\":{\"enabled\":true,\"prepare_attempted\":true,\"infer_attempted\":true,\"infer_elapsed_nanos\":1581772600,\"sim_count\":3,\"exhaustive_total\":0,\"posterior_racks\":1778,\"posterior_complete\":true},\"details\":\"1) 14L SOPH (19.3%)  2)  1K HO(M)ES (17.6%)  3)  1K PO(M)ES (17.3%)  4) E10 SHIVE(D) (17.1%)  ; iters = 17\",\"true_leave_score\":{\"in_posterior\":true,\"leaves\":1778,\"lift_bits\":-0.004830316861195685,\"measured\":false,\"posterior\":0.0030509922801790126,\"prior\":0.0030612244897959065,\"rank\":39}}\nPLAY: 14L SOPH\n",
+      "stderr": ""
+    },
+    {
+      "seed": 20269679,
+      "game_index": 1,
+      "turn_index": 10,
+      "budget": 4,
+      "preflight_parity": "HISTORY_PARITY: PASS events=10 onturn=0 bag=50",
+      "preflight_pass": true,
+      "status": "RETURNED",
+      "return_code": 0,
+      "timed_out": false,
+      "process_wall_seconds": 3.142485000193119,
+      "telemetry": {
+        "bestplay_elapsed_ns": 3071234900,
+        "context_error": "context deadline exceeded",
+        "inferred_racks": 1778,
+        "inference": {
+          "enabled": true,
+          "prepare_attempted": true,
+          "infer_attempted": true,
+          "infer_elapsed_nanos": 2281094300,
+          "sim_count": 4,
+          "exhaustive_total": 0,
+          "posterior_racks": 1778,
+          "posterior_complete": true
+        },
+        "details": "1) 14D PEH (28.2%)  2) 14D HEP (27.2%)  3) 14D POH (26.2%)  4) 14D HOP (23.9%)  ; iters = 9",
+        "true_leave_score": {
+          "in_posterior": true,
+          "leaves": 1778,
+          "lift_bits": -0.34386563289026506,
+          "measured": false,
+          "posterior": 0.002412022246440098,
+          "prior": 0.0030612244897959065,
+          "rank": 58
+        }
+      },
+      "play": "14D PEH",
+      "stdout": "HISTORY_PARITY: PASS events=10 onturn=0 bag=50\nMETRICS_JSON:{\"bestplay_elapsed_ns\":3071234900,\"context_error\":\"context deadline exceeded\",\"inferred_racks\":1778,\"inference\":{\"enabled\":true,\"prepare_attempted\":true,\"infer_attempted\":true,\"infer_elapsed_nanos\":2281094300,\"sim_count\":4,\"exhaustive_total\":0,\"posterior_racks\":1778,\"posterior_complete\":true},\"details\":\"1) 14D PEH (28.2%)  2) 14D HEP (27.2%)  3) 14D POH (26.2%)  4) 14D HOP (23.9%)  ; iters = 9\",\"true_leave_score\":{\"in_posterior\":true,\"leaves\":1778,\"lift_bits\":-0.34386563289026506,\"measured\":false,\"posterior\":0.002412022246440098,\"prior\":0.0030612244897959065,\"rank\":58}}\nPLAY: 14D PEH\n",
+      "stderr": ""
+    },
+    {
+      "seed": 20269680,
+      "game_index": 2,
+      "turn_index": 9,
+      "budget": 2,
+      "preflight_parity": "HISTORY_PARITY: PASS events=9 onturn=0 bag=49",
+      "preflight_pass": true,
+      "status": "RETURNED",
+      "return_code": 0,
+      "timed_out": false,
+      "process_wall_seconds": 3.0856210000347346,
+      "telemetry": {
+        "bestplay_elapsed_ns": 3016858700,
+        "context_error": "context deadline exceeded",
+        "inferred_racks": 1577,
+        "inference": {
+          "enabled": true,
+          "prepare_attempted": true,
+          "infer_attempted": true,
+          "infer_elapsed_nanos": 1301236400,
+          "sim_count": 2,
+          "exhaustive_total": 0,
+          "posterior_racks": 1577,
+          "posterior_complete": true
+        },
+        "details": "1)  I9 YON (54.2%)  2)  I9 YIN (52.2%)  3) 13A YEU(K) (47.5%)  4) 13B YU(K) (47.3%)  ; iters = 23",
+        "true_leave_score": {
+          "in_posterior": true,
+          "leaves": 1577,
+          "lift_bits": 0.07638306229086389,
+          "measured": false,
+          "posterior": 0.00022891257952101712,
+          "prior": 0.0002171081198436823,
+          "rank": 994
+        }
+      },
+      "play": "I9 YON",
+      "stdout": "HISTORY_PARITY: PASS events=9 onturn=0 bag=49\nMETRICS_JSON:{\"bestplay_elapsed_ns\":3016858700,\"context_error\":\"context deadline exceeded\",\"inferred_racks\":1577,\"inference\":{\"enabled\":true,\"prepare_attempted\":true,\"infer_attempted\":true,\"infer_elapsed_nanos\":1301236400,\"sim_count\":2,\"exhaustive_total\":0,\"posterior_racks\":1577,\"posterior_complete\":true},\"details\":\"1)  I9 YON (54.2%)  2)  I9 YIN (52.2%)  3) 13A YEU(K) (47.5%)  4) 13B YU(K) (47.3%)  ; iters = 23\",\"true_leave_score\":{\"in_posterior\":true,\"leaves\":1577,\"lift_bits\":0.07638306229086389,\"measured\":false,\"posterior\":0.00022891257952101712,\"prior\":0.0002171081198436823,\"rank\":994}}\nPLAY: I9 YON\n",
+      "stderr": ""
+    },
+    {
+      "seed": 20269680,
+      "game_index": 2,
+      "turn_index": 9,
+      "budget": 3,
+      "preflight_parity": "HISTORY_PARITY: PASS events=9 onturn=0 bag=49",
+      "preflight_pass": true,
+      "status": "RETURNED",
+      "return_code": 0,
+      "timed_out": false,
+      "process_wall_seconds": 3.0997795001603663,
+      "telemetry": {
+        "bestplay_elapsed_ns": 3023831200,
+        "context_error": "context deadline exceeded",
+        "inferred_racks": 1577,
+        "inference": {
+          "enabled": true,
+          "prepare_attempted": true,
+          "infer_attempted": true,
+          "infer_elapsed_nanos": 1876567000,
+          "sim_count": 3,
+          "exhaustive_total": 0,
+          "posterior_racks": 1577,
+          "posterior_complete": true
+        },
+        "details": "1)  I9 YON (50.4%)  2)  I9 YIN (49.8%)  3) C13 OIL (45.9%)  4) 13A YEU(K) (45.6%)  ; iters = 17",
+        "true_leave_score": {
+          "in_posterior": true,
+          "leaves": 1577,
+          "lift_bits": 0.18389837162935763,
+          "measured": false,
+          "posterior": 0.0002466238041294512,
+          "prior": 0.0002171081198436823,
+          "rank": 988
+        }
+      },
+      "play": "I9 YON",
+      "stdout": "HISTORY_PARITY: PASS events=9 onturn=0 bag=49\nMETRICS_JSON:{\"bestplay_elapsed_ns\":3023831200,\"context_error\":\"context deadline exceeded\",\"inferred_racks\":1577,\"inference\":{\"enabled\":true,\"prepare_attempted\":true,\"infer_attempted\":true,\"infer_elapsed_nanos\":1876567000,\"sim_count\":3,\"exhaustive_total\":0,\"posterior_racks\":1577,\"posterior_complete\":true},\"details\":\"1)  I9 YON (50.4%)  2)  I9 YIN (49.8%)  3) C13 OIL (45.9%)  4) 13A YEU(K) (45.6%)  ; iters = 17\",\"true_leave_score\":{\"in_posterior\":true,\"leaves\":1577,\"lift_bits\":0.18389837162935763,\"measured\":false,\"posterior\":0.0002466238041294512,\"prior\":0.0002171081198436823,\"rank\":988}}\nPLAY: I9 YON\n",
+      "stderr": ""
+    },
+    {
+      "seed": 20269680,
+      "game_index": 2,
+      "turn_index": 9,
+      "budget": 4,
+      "preflight_parity": "HISTORY_PARITY: PASS events=9 onturn=0 bag=49",
+      "preflight_pass": true,
+      "status": "RETURNED",
+      "return_code": 0,
+      "timed_out": false,
+      "process_wall_seconds": 3.113473800010979,
+      "telemetry": {
+        "bestplay_elapsed_ns": 3038255100,
+        "context_error": "context deadline exceeded",
+        "inferred_racks": 1577,
+        "inference": {
+          "enabled": true,
+          "prepare_attempted": true,
+          "infer_attempted": true,
+          "infer_elapsed_nanos": 2285044000,
+          "sim_count": 4,
+          "exhaustive_total": 0,
+          "posterior_racks": 1577,
+          "posterior_complete": true
+        },
+        "details": "1)  8A YO(B) (55.2%)  2)  F3 YO(N) (53.9%)  3)  I9 YON (53.1%)  4) (exch EOU) (52.6%)  ; iters = 11",
+        "true_leave_score": {
+          "in_posterior": true,
+          "leaves": 1577,
+          "lift_bits": 0.05290023783050224,
+          "measured": false,
+          "posterior": 0.00022521671767167608,
+          "prior": 0.0002171081198436823,
+          "rank": 1055
+        }
+      },
+      "play": "8A YO.",
+      "stdout": "HISTORY_PARITY: PASS events=9 onturn=0 bag=49\nMETRICS_JSON:{\"bestplay_elapsed_ns\":3038255100,\"context_error\":\"context deadline exceeded\",\"inferred_racks\":1577,\"inference\":{\"enabled\":true,\"prepare_attempted\":true,\"infer_attempted\":true,\"infer_elapsed_nanos\":2285044000,\"sim_count\":4,\"exhaustive_total\":0,\"posterior_racks\":1577,\"posterior_complete\":true},\"details\":\"1)  8A YO(B) (55.2%)  2)  F3 YO(N) (53.9%)  3)  I9 YON (53.1%)  4) (exch EOU) (52.6%)  ; iters = 11\",\"true_leave_score\":{\"in_posterior\":true,\"leaves\":1577,\"lift_bits\":0.05290023783050224,\"measured\":false,\"posterior\":0.00022521671767167608,\"prior\":0.0002171081198436823,\"rank\":1055}}\nPLAY: 8A YO.\n",
+      "stderr": ""
+    },
+    {
+      "seed": 20269681,
+      "game_index": 3,
+      "turn_index": 10,
+      "budget": 2,
+      "preflight_parity": "HISTORY_PARITY: PASS events=10 onturn=0 bag=49",
+      "preflight_pass": true,
+      "status": "RETURNED",
+      "return_code": 0,
+      "timed_out": false,
+      "process_wall_seconds": 3.096432500053197,
+      "telemetry": {
+        "bestplay_elapsed_ns": 3013002200,
+        "context_error": "context deadline exceeded",
+        "inferred_racks": 37926,
+        "inference": {
+          "enabled": true,
+          "prepare_attempted": true,
+          "infer_attempted": true,
+          "infer_elapsed_nanos": 1303465800,
+          "sim_count": 2,
+          "exhaustive_total": 0,
+          "posterior_racks": 37926,
+          "posterior_complete": true
+        },
+        "details": "1) 11B ELODEAS (92.9%)  2)  D4 O(F) (90.6%)  3)  I1 (D)O(H) (90.3%)  4)  B1 (M)O (90.1%)  ; iters = 19",
+        "true_leave_score": {
+          "in_posterior": true,
+          "leaves": 37926,
+          "lift_bits": 0.06078400398738648,
+          "measured": false,
+          "posterior": 0.00041351886697208406,
+          "prior": 0.00039645830580150524,
+          "rank": 114
+        }
+      },
+      "play": "11B ELODEAS",
+      "stdout": "HISTORY_PARITY: PASS events=10 onturn=0 bag=49\nMETRICS_JSON:{\"bestplay_elapsed_ns\":3013002200,\"context_error\":\"context deadline exceeded\",\"inferred_racks\":37926,\"inference\":{\"enabled\":true,\"prepare_attempted\":true,\"infer_attempted\":true,\"infer_elapsed_nanos\":1303465800,\"sim_count\":2,\"exhaustive_total\":0,\"posterior_racks\":37926,\"posterior_complete\":true},\"details\":\"1) 11B ELODEAS (92.9%)  2)  D4 O(F) (90.6%)  3)  I1 (D)O(H) (90.3%)  4)  B1 (M)O (90.1%)  ; iters = 19\",\"true_leave_score\":{\"in_posterior\":true,\"leaves\":37926,\"lift_bits\":0.06078400398738648,\"measured\":false,\"posterior\":0.00041351886697208406,\"prior\":0.00039645830580150524,\"rank\":114}}\nPLAY: 11B ELODEAS\n",
+      "stderr": ""
+    },
+    {
+      "seed": 20269681,
+      "game_index": 3,
+      "turn_index": 10,
+      "budget": 3,
+      "preflight_parity": "HISTORY_PARITY: PASS events=10 onturn=0 bag=49",
+      "preflight_pass": true,
+      "status": "RETURNED",
+      "return_code": 0,
+      "timed_out": false,
+      "process_wall_seconds": 3.0866075998637825,
+      "telemetry": {
+        "bestplay_elapsed_ns": 2998050700,
+        "context_error": "context deadline exceeded",
+        "inferred_racks": 37926,
+        "inference": {
+          "enabled": true,
+          "prepare_attempted": true,
+          "infer_attempted": true,
+          "infer_elapsed_nanos": 1558538700,
+          "sim_count": 3,
+          "exhaustive_total": 0,
+          "posterior_racks": 37926,
+          "posterior_complete": true
+        },
+        "details": "1) 11B ELODEAS (90.3%)  2)  D5 (F)OE (88.3%)  3)  4B ODEA (88.3%)  4)  6B ODEA (88.0%)  ; iters = 17",
+        "true_leave_score": {
+          "in_posterior": true,
+          "leaves": 37926,
+          "lift_bits": -0.012430874816440972,
+          "measured": false,
+          "posterior": 0.00039305692712203775,
+          "prior": 0.00039645830580150524,
+          "rank": 123
+        }
+      },
+      "play": "11B ELODEAS",
+      "stdout": "HISTORY_PARITY: PASS events=10 onturn=0 bag=49\nMETRICS_JSON:{\"bestplay_elapsed_ns\":2998050700,\"context_error\":\"context deadline exceeded\",\"inferred_racks\":37926,\"inference\":{\"enabled\":true,\"prepare_attempted\":true,\"infer_attempted\":true,\"infer_elapsed_nanos\":1558538700,\"sim_count\":3,\"exhaustive_total\":0,\"posterior_racks\":37926,\"posterior_complete\":true},\"details\":\"1) 11B ELODEAS (90.3%)  2)  D5 (F)OE (88.3%)  3)  4B ODEA (88.3%)  4)  6B ODEA (88.0%)  ; iters = 17\",\"true_leave_score\":{\"in_posterior\":true,\"leaves\":37926,\"lift_bits\":-0.012430874816440972,\"measured\":false,\"posterior\":0.00039305692712203775,\"prior\":0.00039645830580150524,\"rank\":123}}\nPLAY: 11B ELODEAS\n",
+      "stderr": ""
+    },
+    {
+      "seed": 20269681,
+      "game_index": 3,
+      "turn_index": 10,
+      "budget": 4,
+      "preflight_parity": "HISTORY_PARITY: PASS events=10 onturn=0 bag=49",
+      "preflight_pass": true,
+      "status": "RETURNED",
+      "return_code": 0,
+      "timed_out": false,
+      "process_wall_seconds": 3.0977670000866055,
+      "telemetry": {
+        "bestplay_elapsed_ns": 3017736800,
+        "context_error": "context deadline exceeded",
+        "inferred_racks": 37926,
+        "inference": {
+          "enabled": true,
+          "prepare_attempted": true,
+          "infer_attempted": true,
+          "infer_elapsed_nanos": 2137376300,
+          "sim_count": 4,
+          "exhaustive_total": 0,
+          "posterior_racks": 37926,
+          "posterior_complete": true
+        },
+        "details": "1) 11B ELODEAS (96.1%)  2)  4A DALE (86.8%)  3)  1L (O)LEO (83.8%)  4)  4C OE (83.3%)  ; iters = 9",
+        "true_leave_score": {
+          "in_posterior": true,
+          "leaves": 37926,
+          "lift_bits": 0.027724898707173762,
+          "measured": false,
+          "posterior": 0.00040415089686165437,
+          "prior": 0.00039645830580150524,
+          "rank": 102
+        }
+      },
+      "play": "11B ELODEAS",
+      "stdout": "HISTORY_PARITY: PASS events=10 onturn=0 bag=49\nMETRICS_JSON:{\"bestplay_elapsed_ns\":3017736800,\"context_error\":\"context deadline exceeded\",\"inferred_racks\":37926,\"inference\":{\"enabled\":true,\"prepare_attempted\":true,\"infer_attempted\":true,\"infer_elapsed_nanos\":2137376300,\"sim_count\":4,\"exhaustive_total\":0,\"posterior_racks\":37926,\"posterior_complete\":true},\"details\":\"1) 11B ELODEAS (96.1%)  2)  4A DALE (86.8%)  3)  1L (O)LEO (83.8%)  4)  4C OE (83.3%)  ; iters = 9\",\"true_leave_score\":{\"in_posterior\":true,\"leaves\":37926,\"lift_bits\":0.027724898707173762,\"measured\":false,\"posterior\":0.00040415089686165437,\"prior\":0.00039645830580150524,\"rank\":102}}\nPLAY: 11B ELODEAS\n",
+      "stderr": ""
+    },
+    {
+      "seed": 20269682,
+      "game_index": 4,
+      "turn_index": 15,
+      "budget": 2,
+      "preflight_parity": "HISTORY_PARITY: PASS events=15 onturn=0 bag=32",
+      "preflight_pass": true,
+      "status": "RETURNED",
+      "return_code": 0,
+      "timed_out": false,
+      "process_wall_seconds": 3.2588617999572307,
+      "telemetry": {
+        "bestplay_elapsed_ns": 3184267300,
+        "context_error": "context deadline exceeded",
+        "inferred_racks": 669,
+        "inference": {
+          "enabled": true,
+          "prepare_attempted": true,
+          "infer_attempted": true,
+          "infer_elapsed_nanos": 2162690600,
+          "sim_count": 2,
+          "exhaustive_total": 0,
+          "posterior_racks": 669,
+          "posterior_complete": true
+        },
+        "details": "1)  2I ZIT (0.1%)  2) J14 Z(A) (0.0%)  3) 14F ZI(T) (0.0%)  4)  F9 L(UM) (0.1%)  ; iters = 4",
+        "true_leave_score": {
+          "in_posterior": true,
+          "leaves": 669,
+          "lift_bits": 0.10365605206383788,
+          "measured": false,
+          "posterior": 0.0025995797810375062,
+          "prior": 0.0024193548387097096,
+          "rank": 95
+        }
+      },
+      "play": "2I ZIT",
+      "stdout": "HISTORY_PARITY: PASS events=15 onturn=0 bag=32\nMETRICS_JSON:{\"bestplay_elapsed_ns\":3184267300,\"context_error\":\"context deadline exceeded\",\"inferred_racks\":669,\"inference\":{\"enabled\":true,\"prepare_attempted\":true,\"infer_attempted\":true,\"infer_elapsed_nanos\":2162690600,\"sim_count\":2,\"exhaustive_total\":0,\"posterior_racks\":669,\"posterior_complete\":true},\"details\":\"1)  2I ZIT (0.1%)  2) J14 Z(A) (0.0%)  3) 14F ZI(T) (0.0%)  4)  F9 L(UM) (0.1%)  ; iters = 4\",\"true_leave_score\":{\"in_posterior\":true,\"leaves\":669,\"lift_bits\":0.10365605206383788,\"measured\":false,\"posterior\":0.0025995797810375062,\"prior\":0.0024193548387097096,\"rank\":95}}\nPLAY: 2I ZIT\n",
+      "stderr": ""
+    },
+    {
+      "seed": 20269682,
+      "game_index": 4,
+      "turn_index": 15,
+      "budget": 3,
+      "preflight_parity": "HISTORY_PARITY: PASS events=15 onturn=0 bag=32",
+      "preflight_pass": true,
+      "status": "RETURNED",
+      "return_code": 0,
+      "timed_out": false,
+      "process_wall_seconds": 3.6586547000333667,
+      "telemetry": {
+        "bestplay_elapsed_ns": 3581863600,
+        "context_error": "context deadline exceeded",
+        "inferred_racks": 669,
+        "inference": {
+          "enabled": true,
+          "prepare_attempted": true,
+          "infer_attempted": true,
+          "infer_elapsed_nanos": 3419084500,
+          "sim_count": 3,
+          "exhaustive_total": 0,
+          "posterior_racks": 669,
+          "posterior_complete": true
+        },
+        "details": "1) 14F ZI(T) (0.1%)  2) 14F GI(T) (0.2%)  3) K10 (G)IG (0.1%)  4)  K9 I(G)G (0.1%)  ; iters = 1",
+        "true_leave_score": {
+          "in_posterior": true,
+          "leaves": 669,
+          "lift_bits": -0.10839134676418131,
+          "measured": false,
+          "posterior": 0.002244246326142931,
+          "prior": 0.0024193548387097096,
+          "rank": 109
+        }
+      },
+      "play": "14F ZI.",
+      "stdout": "HISTORY_PARITY: PASS events=15 onturn=0 bag=32\nMETRICS_JSON:{\"bestplay_elapsed_ns\":3581863600,\"context_error\":\"context deadline exceeded\",\"inferred_racks\":669,\"inference\":{\"enabled\":true,\"prepare_attempted\":true,\"infer_attempted\":true,\"infer_elapsed_nanos\":3419084500,\"sim_count\":3,\"exhaustive_total\":0,\"posterior_racks\":669,\"posterior_complete\":true},\"details\":\"1) 14F ZI(T) (0.1%)  2) 14F GI(T) (0.2%)  3) K10 (G)IG (0.1%)  4)  K9 I(G)G (0.1%)  ; iters = 1\",\"true_leave_score\":{\"in_posterior\":true,\"leaves\":669,\"lift_bits\":-0.10839134676418131,\"measured\":false,\"posterior\":0.002244246326142931,\"prior\":0.0024193548387097096,\"rank\":109}}\nPLAY: 14F ZI.\n",
+      "stderr": ""
+    },
+    {
+      "seed": 20269682,
+      "game_index": 4,
+      "turn_index": 15,
+      "budget": 4,
+      "preflight_parity": "HISTORY_PARITY: PASS events=15 onturn=0 bag=32",
+      "preflight_pass": true,
+      "status": "RETURNED",
+      "return_code": 0,
+      "timed_out": false,
+      "process_wall_seconds": 3.399267700035125,
+      "telemetry": {
+        "bestplay_elapsed_ns": 3328111700,
+        "context_error": "context deadline exceeded",
+        "inferred_racks": 669,
+        "inference": {
+          "enabled": true,
+          "prepare_attempted": true,
+          "infer_attempted": true,
+          "infer_elapsed_nanos": 3122520700,
+          "sim_count": 3,
+          "exhaustive_total": 0,
+          "posterior_racks": 669,
+          "posterior_complete": true
+        },
+        "details": "1) 14F ZI(T) (0.1%)  2) 14F GI(T) (0.2%)  3) K10 (G)IG (0.1%)  4)  K9 I(G)G (0.1%)  ; iters = 1",
+        "true_leave_score": {
+          "in_posterior": true,
+          "leaves": 669,
+          "lift_bits": -0.0045290700347851804,
+          "measured": false,
+          "posterior": 0.002411771637974348,
+          "prior": 0.0024193548387097096,
+          "rank": 104
+        }
+      },
+      "play": "14F ZI.",
+      "stdout": "HISTORY_PARITY: PASS events=15 onturn=0 bag=32\nMETRICS_JSON:{\"bestplay_elapsed_ns\":3328111700,\"context_error\":\"context deadline exceeded\",\"inferred_racks\":669,\"inference\":{\"enabled\":true,\"prepare_attempted\":true,\"infer_attempted\":true,\"infer_elapsed_nanos\":3122520700,\"sim_count\":3,\"exhaustive_total\":0,\"posterior_racks\":669,\"posterior_complete\":true},\"details\":\"1) 14F ZI(T) (0.1%)  2) 14F GI(T) (0.2%)  3) K10 (G)IG (0.1%)  4)  K9 I(G)G (0.1%)  ; iters = 1\",\"true_leave_score\":{\"in_posterior\":true,\"leaves\":669,\"lift_bits\":-0.0045290700347851804,\"measured\":false,\"posterior\":0.002411771637974348,\"prior\":0.0024193548387097096,\"rank\":104}}\nPLAY: 14F ZI.\n",
+      "stderr": ""
+    }
+  ],
+  "stopped_by_cap": false,
+  "elapsed_seconds": 48.284723199903965,
+  "partial": false
+}

@@ -1,0 +1,271 @@
+{
+  "experiment_id": "M-593",
+  "status": "PRE_RUN_IMPLEMENTATION_FREEZE",
+  "date": "2026-11-13",
+  "seeds": [
+    20270208,
+    20270209,
+    20270210,
+    20270211,
+    20270212
+  ],
+  "games_per_arm": 5,
+  "arms": {
+    "control": "equity_score_union",
+    "fixed": "equity4_score8",
+    "adaptive": "equity4_score8_budget96"
+  },
+  "commands": {
+    "control": [
+      "C:\\GitHub\\scrabble\\mitsake\\.venv\\Scripts\\python.exe",
+      "mitsake/scripts/ex043_macondo_panel.py",
+      "--base-seed",
+      "20270208",
+      "--games",
+      "5",
+      "--macondo-dir",
+      "C:\\GitHub\\scrabble\\.tools\\macondo-v0.13.9",
+      "--macondo-opponent",
+      "macondo-simming",
+      "--search-trials",
+      "8",
+      "--search-candidates",
+      "12",
+      "--search-rollout-depth",
+      "2",
+      "--search-rollout-depth-ms-cap",
+      "1200",
+      "--search-total-decision-deadline-ms",
+      "1200",
+      "--search-warmup-native",
+      "--search-exact-endgame-tile-threshold",
+      "6",
+      "--search-reply-eval",
+      "max_score",
+      "--search-rollout-utility",
+      "legacy",
+      "--search-exact-endgame-keep-completed-action",
+      "--search-exact-endgame-root-order",
+      "0",
+      "--include-macondo-rack-in-turns",
+      "--search-decision-deadline-reserve-ms",
+      "400",
+      "--search-cooperative-movegen-deadline",
+      "--search-candidate-pool",
+      "equity_score_union",
+      "--experiment-id",
+      "M-593-control",
+      "--json-out",
+      "C:\\GitHub\\scrabble\\ai-vault-scrabble\\AI_Vault\\experiments\\M-593_control_panel.json",
+      "--turn-jsonl-out",
+      "C:\\GitHub\\scrabble\\ai-vault-scrabble\\AI_Vault\\experiments\\M-593_control_panel.jsonl"
+    ],
+    "fixed": [
+      "C:\\GitHub\\scrabble\\mitsake\\.venv\\Scripts\\python.exe",
+      "mitsake/scripts/ex043_macondo_panel.py",
+      "--base-seed",
+      "20270208",
+      "--games",
+      "5",
+      "--macondo-dir",
+      "C:\\GitHub\\scrabble\\.tools\\macondo-v0.13.9",
+      "--macondo-opponent",
+      "macondo-simming",
+      "--search-trials",
+      "8",
+      "--search-candidates",
+      "12",
+      "--search-rollout-depth",
+      "2",
+      "--search-rollout-depth-ms-cap",
+      "1200",
+      "--search-total-decision-deadline-ms",
+      "1200",
+      "--search-warmup-native",
+      "--search-exact-endgame-tile-threshold",
+      "6",
+      "--search-reply-eval",
+      "max_score",
+      "--search-rollout-utility",
+      "legacy",
+      "--search-exact-endgame-keep-completed-action",
+      "--search-exact-endgame-root-order",
+      "0",
+      "--include-macondo-rack-in-turns",
+      "--search-decision-deadline-reserve-ms",
+      "400",
+      "--search-cooperative-movegen-deadline",
+      "--search-candidate-pool",
+      "equity4_score8",
+      "--experiment-id",
+      "M-593-fixed",
+      "--json-out",
+      "C:\\GitHub\\scrabble\\ai-vault-scrabble\\AI_Vault\\experiments\\M-593_fixed_panel.json",
+      "--turn-jsonl-out",
+      "C:\\GitHub\\scrabble\\ai-vault-scrabble\\AI_Vault\\experiments\\M-593_fixed_panel.jsonl"
+    ],
+    "adaptive": [
+      "C:\\GitHub\\scrabble\\mitsake\\.venv\\Scripts\\python.exe",
+      "mitsake/scripts/ex043_macondo_panel.py",
+      "--base-seed",
+      "20270208",
+      "--games",
+      "5",
+      "--macondo-dir",
+      "C:\\GitHub\\scrabble\\.tools\\macondo-v0.13.9",
+      "--macondo-opponent",
+      "macondo-simming",
+      "--search-trials",
+      "8",
+      "--search-candidates",
+      "12",
+      "--search-rollout-depth",
+      "2",
+      "--search-rollout-depth-ms-cap",
+      "1200",
+      "--search-total-decision-deadline-ms",
+      "1200",
+      "--search-warmup-native",
+      "--search-exact-endgame-tile-threshold",
+      "6",
+      "--search-reply-eval",
+      "max_score",
+      "--search-rollout-utility",
+      "legacy",
+      "--search-exact-endgame-keep-completed-action",
+      "--search-exact-endgame-root-order",
+      "0",
+      "--include-macondo-rack-in-turns",
+      "--search-decision-deadline-reserve-ms",
+      "400",
+      "--search-cooperative-movegen-deadline",
+      "--search-candidate-pool",
+      "equity4_score8_budget96",
+      "--experiment-id",
+      "M-593-adaptive",
+      "--json-out",
+      "C:\\GitHub\\scrabble\\ai-vault-scrabble\\AI_Vault\\experiments\\M-593_adaptive_panel.json",
+      "--turn-jsonl-out",
+      "C:\\GitHub\\scrabble\\ai-vault-scrabble\\AI_Vault\\experiments\\M-593_adaptive_panel.jsonl"
+    ]
+  },
+  "environment": {
+    "SCRABBLE_ENGINE": "rust",
+    "EX043_OPPONENT_VERSION": "v0.13.9+NWL23.kwg+cgp-bot",
+    "MACONDO_DEFAULT_LEXICON": "NWL23",
+    "MACONDO_CGP_BOT_EXE": ".tools/macondo-cgp-bot-v0.13.9-cgo-1p2.exe",
+    "MACONDO_CGP_BOT_TIMEOUT_SIM": "24",
+    "MACONDO_BOT_SIM_THREADS": "1",
+    "MACONDO_BOT_MASTER_SEED": "db4631ec4107cabeb55b5869592f9445dc65858ef3184f1b77919cd86a8eebfe",
+    "MACONDO_ONNXRUNTIME_LIB": ".tools/onnxruntime-v1.29.1/onnxruntime-win-x64-1.29.1/lib/onnxruntime.dll"
+  },
+  "integrity_gate": {
+    "five_terminal_games_each": true,
+    "exact_seed_coverage": true,
+    "zero_truncation_helper_illegal_or_overrun": true,
+    "max_total_wall_seconds": 7200,
+    "no_outcome_analysis_unless_all_three_arms_pass": true
+  },
+  "mechanism_gate": {
+    "adaptive_vs_fixed_full_depth2_trials_per_decision_relative_increase_at_least": 0.15,
+    "adaptive_median_full_trials_per_decision_greater": true,
+    "same_candidate_root_set_and_order": true
+  },
+  "files": [
+    {
+      "path": "mitsake/scrabble_engine/agents.py",
+      "sha256": "a16c0f6cabeefaaffdb6f8e0783d7fd315fa4ed7ecdad0ad94c2441eea52b4a4",
+      "bytes": 142757
+    },
+    {
+      "path": "mitsake/scrabble_engine/native_bridge.py",
+      "sha256": "337a742c0795526a0f0f3adc85967d2b4a122e9dd149e2e396db093c589f0d72",
+      "bytes": 55605
+    },
+    {
+      "path": "mitsake/scrabble_native/src/search.rs",
+      "sha256": "3815dfc466a651c7980281f96b7436f7cd7b369af5bf783aa743129726fcbcd9",
+      "bytes": 350381
+    },
+    {
+      "path": "mitsake/tests/test_depth2_rollout.py",
+      "sha256": "b31ce537429711b4c29fa9816c5365857feb8a25a665801d342aed7cd48f2b1c",
+      "bytes": 51640
+    },
+    {
+      "path": "mitsake/tests/test_rust_union_candidate_parity.py",
+      "sha256": "31724b72aa003e87661701194f98a1a56410a53ab12e8c57ac0893eb28114e67",
+      "bytes": 7680
+    },
+    {
+      "path": "mitsake/scripts/ex043_macondo_panel.py",
+      "sha256": "647200b5ebf2b907c5b2d11677392b9ef17d06d897f8ecaaf37afb63d0371dc1",
+      "bytes": 33359
+    },
+    {
+      "path": "mitsake/scripts/game_timeline_replay.py",
+      "sha256": "18293d69d4ee3a8072ea9ec28aafd5942e4be36cd02a95d54643a9197337bc0a",
+      "bytes": 36301
+    },
+    {
+      "path": "mitsake/scripts/s4_macondo_climb.py",
+      "sha256": "bd16c129e1dc087addd06aed7f02c13683125db92aaf9b9da01f9a003cb11286",
+      "bytes": 4103
+    },
+    {
+      "path": "mitsake/scripts/m593_candidate_budget_screen.py",
+      "sha256": "09820cd1be51ded9316a66d068aabc8af7fc4af6fb793ceb79a87fdff72e5995",
+      "bytes": 4338
+    },
+    {
+      "path": "mitsake/scripts/m592_e4s8_confirmation_analysis.py",
+      "sha256": "c1f3c16d08124aef11ae1db7eae26887350c90744b39269f1f233a27c7e8fad8",
+      "bytes": 2534
+    },
+    {
+      "path": "mitsake/.venv/Lib/site-packages/scrabble_native/scrabble_native.cp313-win_amd64.pyd",
+      "sha256": "e23e440a902eb87339e91d08952aa6cb5b1e678c2f0befc47d6d5fcc59daebb6",
+      "bytes": 2240000
+    },
+    {
+      "path": ".tools/macondo-v0.13.9/macondo.exe",
+      "sha256": "25d0cca69144b2f309fdb80ae1d56c311f6a996b06c41b1c1bd52d2c8220e070",
+      "bytes": 81399353
+    },
+    {
+      "path": ".tools/macondo-cgp-bot-v0.13.9-cgo-1p2.exe",
+      "sha256": "7cae5b03766c291a93920b665a79f4739d152a55a9d3b2e58f86de6dcebf2169",
+      "bytes": 40247202
+    },
+    {
+      "path": ".tools/macondo-v0.13.9/data/lexica/gaddag/NWL23.kwg",
+      "sha256": "3e74af981fdd974e107283f686da0fe4b7ec84ad0d825d444330c338c33b91ba",
+      "bytes": 4719596
+    },
+    {
+      "path": ".tools/macondo-v0.13.9/data/lexica/gaddag/NWL23.klv2",
+      "sha256": "37dea945c29c3773eb4cd5a4117f3d3256c8b548cd3bf3b5ce8a219cb5e0a3fa",
+      "bytes": 3667340
+    },
+    {
+      "path": ".tools/macondo-v0.13.9/data/strategy/default/models/macondo-tf/1/model.onnx",
+      "sha256": "0f7f59060f30f3c0f075f628da73d4a0ee01600e41dda54a20c719a0377fa545",
+      "bytes": 14712508
+    },
+    {
+      "path": ".tools/onnxruntime-v1.29.1/onnxruntime-win-x64-1.29.1/lib/onnxruntime.dll",
+      "sha256": "69661b4cd486730c1b3daeff339bbedd5cb894658ccc88886474b815fbe23e8b",
+      "bytes": 16197944
+    },
+    {
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-593_candidate_budget_compensation_preregistration.md",
+      "sha256": "b67fb800c138972ba12087021dd37f6d26ae279202526bbda04c99fcf37b8619",
+      "bytes": 3528
+    },
+    {
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-589_correction_freeze.json",
+      "sha256": "3057fc9fb4849b0b4f08b6ecb8f6ad1bd1e8c6ffbc3c16f4d997f5de6cbc00c3",
+      "bytes": 1939
+    }
+  ]
+}

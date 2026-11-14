@@ -78,6 +78,36 @@ def test_turn_observer_can_capture_only_selected_actors_rack():
     assert not any("opponent_rack" in key.lower() for row in rows for key in row)
 
 
+def test_turn_observer_can_capture_macondo_actor_rack_without_exposing_it_to_agent():
+    from scrabble_engine.game import PublicView
+    from scrabble_engine.tiles import rack_token
+
+    game = Game.new(Lexicon(["AT", "TA"]), seed=19)
+    expected_rack = rack_token(game.racks[1])
+    rows = []
+    received_views = []
+
+    class _ViewCheckingPass:
+        def choose(self, view):
+            received_views.append(view)
+            assert isinstance(view, PublicView)
+            assert not hasattr(view, "opponent_rack")
+            return pass_move()
+
+    play_match(
+        game,
+        lambda _player: _ViewCheckingPass(),
+        max_turns=2,
+        turn_observer=rows.append,
+        rack_capture_player=1,
+    )
+
+    assert len(received_views) == 2
+    assert "acting_rack_before" not in rows[0]
+    assert rows[1]["acting_rack_before"] == expected_rack
+    assert not any("opponent_rack" in key.lower() for row in rows for key in row)
+
+
 def test_turn_observer_does_not_change_game_transitions():
     from scrabble_engine.agents import GreedyAgent
 

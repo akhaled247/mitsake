@@ -3,8 +3,10 @@ use crate::board::{
     CENTER,
 };
 use crate::evaluate::remaining_letters;
+use crate::rules::RACK_SIZE;
 use crate::score::{
-    beats_incumbent, placement_score_total, placement_scored_play, ScoredPlacement,
+    beats_incumbent, face_value, placement_score_total, placement_scored_play, premium_at,
+    ScoredPlacement,
 };
 use crate::trie::Trie;
 use std::cell::{Cell, RefCell};
@@ -71,6 +73,8 @@ thread_local! {
     static MOVEGEN_CONTEXTS_REUSED: Cell<u32> = const { Cell::new(0) };
     static MOVEGEN_DEADLINE: Cell<Option<Instant>> = const { Cell::new(None) };
     static MOVEGEN_DEADLINE_INTERRUPTED: Cell<bool> = const { Cell::new(false) };
+    static MOVEGEN_NODE_COUNT_ENABLED: Cell<bool> = const { Cell::new(false) };
+    static MOVEGEN_NODE_COUNT: Cell<u64> = const { Cell::new(0) };
     #[cfg(test)]
     static MOVEGEN_TEST_VISIT_BUDGET: Cell<Option<usize>> = const { Cell::new(None) };
     #[cfg(test)]
@@ -82,6 +86,26 @@ thread_local! {
 pub struct MovegenDeadlineGuard {
     previous_deadline: Option<Instant>,
     previous_interrupted: bool,
+}
+
+struct MovegenNodeCountGuard;
+
+impl MovegenNodeCountGuard {
+    fn new() -> Self {
+        MOVEGEN_NODE_COUNT.with(|count| count.set(0));
+        MOVEGEN_NODE_COUNT_ENABLED.with(|enabled| enabled.set(true));
+        Self
+    }
+
+    fn count(&self) -> u64 {
+        MOVEGEN_NODE_COUNT.with(Cell::get)
+    }
+}
+
+impl Drop for MovegenNodeCountGuard {
+    fn drop(&mut self) {
+        MOVEGEN_NODE_COUNT_ENABLED.with(|enabled| enabled.set(false));
+    }
 }
 
 impl MovegenDeadlineGuard {
@@ -169,6 +193,16 @@ struct ScanAcc {
     track_all: bool,
     /// EX-206: track best by score + leave(remaining rack) instead of score.
     track_equity: bool,
+    track_softmax: bool,
+    softmax_compact_dedup: bool,
+    softmax_temperature: f64,
+    softmax_max: f64,
+    softmax_sum: f64,
+    softmax_observed_value: Option<f64>,
+    softmax_observed_key: u128,
+    softmax_seen: std::collections::HashSet<u128>,
+    softmax_sample_rng: Option<u64>,
+    softmax_sampled: Option<(f64, ScoredPlacement)>,
     best_equity: f64,
     orig_counts: [i32; 27],
     /// EX-215: also keep the top-K static-equity plays (empty Vec when off).
@@ -202,6 +236,16 @@ pub fn generate_plays_max_score(
         track_best: false,
         track_all: false,
         track_equity: false,
+        track_softmax: false,
+        softmax_compact_dedup: false,
+        softmax_temperature: 1.0,
+        softmax_max: f64::NEG_INFINITY,
+        softmax_sum: 0.0,
+        softmax_observed_value: None,
+        softmax_observed_key: 0,
+        softmax_seen: std::collections::HashSet::new(),
+        softmax_sample_rng: None,
+        softmax_sampled: None,
         best_equity: 0.0,
         orig_counts: [0i32; 27],
         topk: Vec::new(),
@@ -473,6 +517,47 @@ mod movegen_context_tests {
         assert!(partial_reply.unwrap().score > 0);
         assert!(reply_checks <= reply_budget + 1);
     }
+
+    #[test]
+    fn interrupted_best_reply_can_underestimate_exhaustive_maximum_m579() {
+        let lexicon = trie(&["AT", "ATE", "JAR"]);
+        let board = [0u8; CELLS];
+        let mut rack = [0i32; 27];
+        rack[0] = 1;
+        rack[4] = 1;
+        rack[9] = 1;
+        rack[17] = 1;
+        rack[19] = 1;
+        let masks = vec![u32::MAX; 2 * CELLS];
+        let exhaustive = generate_plays_best(&board, &rack, &masks, &lexicon)
+            .best
+            .expect("fixture has a legal reply");
+
+        let mut counterexample = None;
+        for budget in 1..128 {
+            MOVEGEN_TEST_VISIT_BUDGET.with(|slot| slot.set(Some(budget)));
+            MOVEGEN_TEST_VISIT_COUNT.with(|count| count.set(0));
+            let deadline_guard = MovegenDeadlineGuard::new(None);
+            let partial = generate_plays_best(&board, &rack, &masks, &lexicon).best;
+            let checks = MOVEGEN_TEST_VISIT_COUNT.with(Cell::get);
+            MOVEGEN_TEST_VISIT_BUDGET.with(|slot| slot.set(None));
+            if deadline_guard.was_interrupted()
+                && partial.as_ref().is_some_and(|play| play.score < exhaustive.score)
+            {
+                counterexample = Some((partial.unwrap(), budget, checks));
+                break;
+            }
+        }
+        let (partial, budget, checks) = counterexample
+            .expect("bounded-prefix best reply should be below the exhaustive maximum");
+        println!(
+            "M579 partial_score={} exhaustive_score={} visit_budget={} visited={}",
+            partial.score, exhaustive.score, budget, checks
+        );
+        assert!(partial.score > 0);
+        assert!(partial.score < exhaustive.score);
+        assert!(checks <= budget + 1);
+    }
 }
 
 pub fn generate_plays_best_with_context(
@@ -500,6 +585,16 @@ pub fn generate_plays_best_with_context(
         track_best: true,
         track_all: false,
         track_equity: false,
+        track_softmax: false,
+        softmax_compact_dedup: false,
+        softmax_temperature: 1.0,
+        softmax_max: f64::NEG_INFINITY,
+        softmax_sum: 0.0,
+        softmax_observed_value: None,
+        softmax_observed_key: 0,
+        softmax_seen: std::collections::HashSet::new(),
+        softmax_sample_rng: None,
+        softmax_sampled: None,
         best_equity: 0.0,
         orig_counts: [0i32; 27],
         topk: Vec::new(),
@@ -536,6 +631,442 @@ pub fn generate_plays_best_with_context(
     }
 }
 
+struct ShadowLaneTask {
+    anchors: std::collections::HashSet<(usize, usize)>,
+    anchor_indexes: Vec<usize>,
+    horizontal: bool,
+    fixed: usize,
+    upper_bound: i32,
+}
+
+#[derive(Default, Clone)]
+pub struct BestPlayAuditStats {
+    pub nodes: u64,
+    pub anchor_tasks_total: u32,
+    pub anchor_tasks_visited: u32,
+    pub intervals_screened: u32,
+    pub exact_interval_assignments: u32,
+    pub anchor_bounds: Vec<(usize, usize, bool, i32)>,
+    pub bound_ms: f64,
+    pub search_ms: f64,
+}
+
+fn premium_multipliers(row: usize, col: usize) -> (i32, i32) {
+    match premium_at(row, col) {
+        1 => (2, 1), // double letter
+        2 => (3, 1), // triple letter
+        3 => (1, 2), // double word
+        4 => (1, 3), // triple word
+        _ => (1, 1),
+    }
+}
+
+fn max_rack_assignment(
+    coefficients: &[i32],
+    allowed_masks: &[u32],
+    rack_tiles: &[(u8, i32, bool)],
+) -> Option<i32> {
+    let n = coefficients.len();
+    if n == 0 || n > rack_tiles.len() || n > 7 || rack_tiles.len() > 7 {
+        return None;
+    }
+    let states = 1usize << rack_tiles.len();
+    const NEG: i32 = i32::MIN / 4;
+    let mut dp = [NEG; 128];
+    dp[0] = 0;
+    for cell in 0..n {
+        let mut next = [NEG; 128];
+        for used in 0..states {
+            if dp[used] == NEG || used.count_ones() as usize != cell {
+                continue;
+            }
+            for (tile_idx, &(letter_idx, value, is_blank)) in rack_tiles.iter().enumerate() {
+                let bit = 1usize << tile_idx;
+                if used & bit != 0 || (!is_blank && allowed_masks[cell] & (1u32 << letter_idx) == 0)
+                {
+                    continue;
+                }
+                let score = dp[used] + value * coefficients[cell];
+                let slot = &mut next[used | bit];
+                *slot = (*slot).max(score);
+            }
+        }
+        dp = next;
+    }
+    dp.iter()
+        .enumerate()
+        .filter(|(mask, score)| mask.count_ones() as usize == n && **score != NEG)
+        .map(|(_, score)| *score)
+        .max()
+}
+
+#[derive(Clone, Copy)]
+struct ShadowIntervalData {
+    start: usize,
+    end: usize,
+    base_score: i32,
+    quick_bound: i32,
+    tile_count: usize,
+    coefficients: [i32; 7],
+    allowed_masks: [u32; 7],
+}
+
+fn shadow_interval_data(
+    board: &[u8; CELLS],
+    rack_tiles: &[(u8, i32, bool)],
+    cross_masks: &[u32],
+    horizontal: bool,
+    fixed: usize,
+    start: usize,
+    end: usize,
+) -> Option<ShadowIntervalData> {
+    let cell_at = |index: usize| {
+        let (row, col) = coord(fixed, index, horizontal);
+        (row, col, board[row * BOARD_SIZE + col])
+    };
+    if (start > 0 && cell_at(start - 1).2 != 0) || (end + 1 < BOARD_SIZE && cell_at(end + 1).2 != 0)
+    {
+        return None;
+    }
+
+    let mut main_existing = 0;
+    let mut word_multiplier = 1;
+    let mut cross_existing = 0;
+    let mut tile_count = 0usize;
+    let mut letter_multipliers = [0; 7];
+    let mut cross_word_multipliers = [0; 7];
+    let mut has_cross_words = [false; 7];
+    let mut max_values = [0; 7];
+    let mut allowed_masks = [0; 7];
+    for index in start..=end {
+        let (row, col, cell) = cell_at(index);
+        if cell != 0 {
+            if let Some((letter, blank)) = cell_letter(cell) {
+                main_existing += face_value(letter, blank);
+            }
+            continue;
+        }
+        if tile_count == 7 || tile_count >= rack_tiles.len() {
+            return None;
+        }
+        let (letter_multiplier, square_word_multiplier) = premium_multipliers(row, col);
+        word_multiplier *= square_word_multiplier;
+
+        let (dr, dc) = if horizontal { (1i32, 0i32) } else { (0, 1) };
+        let mut adjacent_score = 0;
+        let mut has_cross_word = false;
+        for sign in [-1i32, 1] {
+            let (mut r, mut c) = (row as i32 + sign * dr, col as i32 + sign * dc);
+            while r >= 0 && c >= 0 && r < BOARD_SIZE as i32 && c < BOARD_SIZE as i32 {
+                let adjacent = board[r as usize * BOARD_SIZE + c as usize];
+                if adjacent == 0 {
+                    break;
+                }
+                has_cross_word = true;
+                if let Some((letter, blank)) = cell_letter(adjacent) {
+                    adjacent_score += face_value(letter, blank);
+                }
+                r += sign * dr;
+                c += sign * dc;
+            }
+        }
+        cross_existing += adjacent_score * square_word_multiplier;
+        let mask_index = cross_mask_index(row, col, horizontal);
+        let allowed = cross_masks.get(mask_index).copied().unwrap_or(0);
+        if allowed == 0 {
+            return None;
+        }
+        let max_compatible_value = rack_tiles
+            .iter()
+            .filter(|&&(letter, _, is_blank)| is_blank || allowed & (1u32 << letter) != 0)
+            .map(|&(_, value, _)| value)
+            .max()?;
+        letter_multipliers[tile_count] = letter_multiplier;
+        cross_word_multipliers[tile_count] = square_word_multiplier;
+        has_cross_words[tile_count] = has_cross_word;
+        allowed_masks[tile_count] = allowed;
+        // This relaxed per-square maximum is a safe, cheap upper bound. It
+        // may reuse a physical rack tile and is used only to screen intervals.
+        max_values[tile_count] = max_compatible_value;
+        tile_count += 1;
+    }
+
+    if tile_count == 0 {
+        return None;
+    }
+    let mut coefficients = [0; 7];
+    let mut quick_tile_score = 0;
+    for index in 0..tile_count {
+        let cross_multiplier = if has_cross_words[index] {
+            letter_multipliers[index] * cross_word_multipliers[index]
+        } else {
+            0
+        };
+        coefficients[index] = letter_multipliers[index] * word_multiplier + cross_multiplier;
+        quick_tile_score += max_values[index] * coefficients[index];
+    }
+    let base_score =
+        main_existing * word_multiplier + cross_existing + if tile_count == 7 { 50 } else { 0 };
+    Some(ShadowIntervalData {
+        start,
+        end,
+        base_score,
+        quick_bound: base_score + quick_tile_score,
+        tile_count,
+        coefficients,
+        allowed_masks,
+    })
+}
+
+fn shadow_lane_anchor_bounds(
+    board: &[u8; CELLS],
+    rack_tiles: &[(u8, i32, bool)],
+    cross_masks: &[u32],
+    horizontal: bool,
+    fixed: usize,
+    anchor_indexes: &[usize],
+) -> ([i32; BOARD_SIZE], u32, u32) {
+    let mut best_by_anchor = [0; BOARD_SIZE];
+    let mut anchor_prefix = [0usize; BOARD_SIZE + 1];
+    for index in 0..BOARD_SIZE {
+        anchor_prefix[index + 1] =
+            anchor_prefix[index] + usize::from(anchor_indexes.binary_search(&index).is_ok());
+    }
+    let mut intervals = Vec::new();
+    for start in 0..BOARD_SIZE {
+        for end in start..BOARD_SIZE {
+            if anchor_prefix[end + 1] == anchor_prefix[start] {
+                continue;
+            }
+            if let Some(data) = shadow_interval_data(
+                board,
+                rack_tiles,
+                cross_masks,
+                horizontal,
+                fixed,
+                start,
+                end,
+            ) {
+                intervals.push(data);
+            }
+        }
+    }
+    intervals.sort_by(|a, b| b.quick_bound.cmp(&a.quick_bound));
+    let interval_count = intervals.len() as u32;
+    let mut exact_assignments = 0u32;
+    for interval in intervals {
+        if !anchor_indexes.iter().any(|&index| {
+            index >= interval.start
+                && index <= interval.end
+                && interval.quick_bound > best_by_anchor[index]
+        }) {
+            continue;
+        }
+        exact_assignments += 1;
+        let assigned = max_rack_assignment(
+            &interval.coefficients[..interval.tile_count],
+            &interval.allowed_masks[..interval.tile_count],
+            rack_tiles,
+        );
+        let Some(assigned) = assigned else { continue };
+        let bound = interval.base_score + assigned;
+        for &index in anchor_indexes {
+            if index >= interval.start && index <= interval.end {
+                best_by_anchor[index] = best_by_anchor[index].max(bound);
+            }
+        }
+    }
+    (best_by_anchor, interval_count, exact_assignments)
+}
+
+fn new_best_scan_acc() -> ScanAcc {
+    ScanAcc {
+        running_max: 0,
+        running_count: 0,
+        seen: std::collections::HashSet::new(),
+        best: None,
+        track_best: true,
+        track_all: false,
+        track_equity: false,
+        track_softmax: false,
+        softmax_compact_dedup: false,
+        softmax_temperature: 1.0,
+        softmax_max: f64::NEG_INFINITY,
+        softmax_sum: 0.0,
+        softmax_observed_value: None,
+        softmax_observed_key: 0,
+        softmax_seen: std::collections::HashSet::new(),
+        softmax_sample_rng: None,
+        softmax_sampled: None,
+        best_equity: 0.0,
+        orig_counts: [0; 27],
+        topk: Vec::new(),
+        topk_k: 0,
+        topk_by_score: false,
+        all: Vec::new(),
+        track_bingo_patterns: false,
+        bingo_patterns: std::collections::BTreeSet::new(),
+    }
+}
+
+/// Best-play shadow-bound audit path. This is diagnostic-only and leaves the
+/// exhaustive generator/default path untouched.
+pub fn generate_plays_best_shadow_audit(
+    board: &[u8; CELLS],
+    rack_counts: &[i32; 27],
+    cross_masks: &[u32],
+    trie: &Trie,
+) -> (BestPlayResult, BestPlayAuditStats) {
+    let started = Instant::now();
+    let anchor_list = anchors(board);
+    if anchor_list.is_empty() {
+        return (
+            BestPlayResult {
+                best: None,
+                count: 0,
+            },
+            BestPlayAuditStats::default(),
+        );
+    }
+    let mut rack_tiles = Vec::with_capacity(RACK_SIZE);
+    for letter in 0..26 {
+        for _ in 0..rack_counts[letter].max(0) {
+            rack_tiles.push((letter as u8, face_value(letter as u8, false), false));
+        }
+    }
+    for _ in 0..rack_counts[26].max(0) {
+        rack_tiles.push((0, 0, true));
+    }
+    rack_tiles.truncate(RACK_SIZE);
+
+    let mut tasks = Vec::with_capacity(2 * BOARD_SIZE);
+    let mut intervals_screened = 0u32;
+    let mut exact_interval_assignments = 0u32;
+    let mut all_anchor_bounds = Vec::with_capacity(anchor_list.len() * 2);
+    for horizontal in [true, false] {
+        for fixed in 0..BOARD_SIZE {
+            let mut lane_anchors = std::collections::HashSet::new();
+            let mut anchor_indexes: Vec<usize> = Vec::new();
+            for &(row, col) in &anchor_list {
+                if (horizontal && row != fixed) || (!horizontal && col != fixed) {
+                    continue;
+                }
+                let index = if horizontal { col } else { row };
+                lane_anchors.insert((row, col));
+                anchor_indexes.push(index);
+            }
+            if !anchor_indexes.is_empty() {
+                anchor_indexes.sort_unstable();
+                let (bounds, lane_intervals, lane_exact_assignments) = shadow_lane_anchor_bounds(
+                    board,
+                    &rack_tiles,
+                    cross_masks,
+                    horizontal,
+                    fixed,
+                    &anchor_indexes,
+                );
+                intervals_screened = intervals_screened.saturating_add(lane_intervals);
+                exact_interval_assignments =
+                    exact_interval_assignments.saturating_add(lane_exact_assignments);
+                let upper_bound = anchor_indexes
+                    .iter()
+                    .map(|&index| bounds[index])
+                    .max()
+                    .unwrap_or(0);
+                for &index in &anchor_indexes {
+                    let (row, col) = coord(fixed, index, horizontal);
+                    all_anchor_bounds.push((row, col, horizontal, bounds[index]));
+                }
+                tasks.push(ShadowLaneTask {
+                    anchors: lane_anchors,
+                    anchor_indexes,
+                    horizontal,
+                    fixed,
+                    upper_bound,
+                });
+            }
+        }
+    }
+    let bound_ms = started.elapsed().as_secs_f64() * 1000.0;
+    tasks.sort_by(|a, b| {
+        b.upper_bound
+            .cmp(&a.upper_bound)
+            .then_with(|| a.horizontal.cmp(&b.horizontal))
+            .then_with(|| a.fixed.cmp(&b.fixed))
+    });
+
+    let mut acc = new_best_scan_acc();
+    let mut counts = *rack_counts;
+    let mut tasks_visited = 0u32;
+    let search_started = Instant::now();
+    for task in &tasks {
+        if acc
+            .best
+            .as_ref()
+            .is_some_and(|best| task.upper_bound < best.score)
+        {
+            break;
+        }
+        scan_line(
+            board,
+            trie,
+            &mut counts,
+            &task.anchors,
+            task.horizontal,
+            task.fixed,
+            &task.anchor_indexes,
+            &mut acc,
+            cross_masks,
+        );
+        tasks_visited += 1;
+    }
+    let search_ms = search_started.elapsed().as_secs_f64() * 1000.0;
+    (
+        BestPlayResult {
+            best: acc.best,
+            count: acc.running_count,
+        },
+        BestPlayAuditStats {
+            nodes: 0,
+            anchor_tasks_total: tasks.len() as u32,
+            anchor_tasks_visited: tasks_visited,
+            intervals_screened,
+            exact_interval_assignments,
+            anchor_bounds: all_anchor_bounds,
+            bound_ms,
+            search_ms,
+        },
+    )
+}
+
+/// Run either exact exhaustive or shadow-ordered best-play generation while
+/// counting traversal nodes for the local M-346 mechanism audit.
+pub fn generate_plays_best_audited(
+    board: &[u8; CELLS],
+    rack_counts: &[i32; 27],
+    cross_masks: &[u32],
+    trie: &Trie,
+    shadow: bool,
+) -> (BestPlayResult, BestPlayAuditStats) {
+    let node_guard = MovegenNodeCountGuard::new();
+    let (result, mut stats) = if shadow {
+        generate_plays_best_shadow_audit(board, rack_counts, cross_masks, trie)
+    } else {
+        let started = Instant::now();
+        let result = generate_plays_best(board, rack_counts, cross_masks, trie);
+        (
+            result,
+            BestPlayAuditStats {
+                search_ms: started.elapsed().as_secs_f64() * 1000.0,
+                ..BestPlayAuditStats::default()
+            },
+        )
+    };
+    stats.nodes = node_guard.count();
+    drop(node_guard);
+    (result, stats)
+}
+
 /// Best play by static equity: score + leave(remaining rack) (EX-206 inner-eval).
 ///
 /// Mirrors Macondo's truncated-MC inner move model: both simulated sides pick
@@ -563,6 +1094,16 @@ pub fn generate_plays_best_static_equity(
         track_best: false,
         track_all: false,
         track_equity: true,
+        track_softmax: false,
+        softmax_compact_dedup: false,
+        softmax_temperature: 1.0,
+        softmax_max: f64::NEG_INFINITY,
+        softmax_sum: 0.0,
+        softmax_observed_value: None,
+        softmax_observed_key: 0,
+        softmax_seen: std::collections::HashSet::new(),
+        softmax_sample_rng: None,
+        softmax_sampled: None,
         best_equity: f64::NEG_INFINITY,
         orig_counts: *rack_counts,
         topk: Vec::new(),
@@ -606,6 +1147,152 @@ pub fn generate_plays_best_static_equity(
 
 /// Top-K plays by static equity: score + leave(remaining rack), with their
 /// equity values (EX-215 stochastic reply distribution).
+pub fn generate_plays_softmax_probability(
+    board: &[u8; CELLS],
+    rack_counts: &[i32; 27],
+    cross_masks: &[u32],
+    trie: &Trie,
+    observed_key: &[(usize, usize, u8, bool)],
+    temperature: f64,
+    compact_dedup: bool,
+) -> (f64, usize) {
+    let anchor_set = anchors(board);
+    if anchor_set.is_empty() {
+        return (0.0, 0);
+    }
+    let anchor_set: std::collections::HashSet<(usize, usize)> = anchor_set.into_iter().collect();
+    let observed_compact_key = compact_placement_key(observed_key);
+    let mut acc = ScanAcc {
+        running_max: 0,
+        running_count: 0,
+        seen: std::collections::HashSet::new(),
+        best: None,
+        track_best: false,
+        track_all: false,
+        track_equity: false,
+        track_softmax: true,
+        softmax_compact_dedup: compact_dedup,
+        softmax_temperature: temperature,
+        softmax_max: f64::NEG_INFINITY,
+        softmax_sum: 0.0,
+        softmax_observed_value: None,
+        softmax_observed_key: observed_compact_key,
+        softmax_seen: std::collections::HashSet::new(),
+        softmax_sample_rng: None,
+        softmax_sampled: None,
+        best_equity: f64::NEG_INFINITY,
+        orig_counts: *rack_counts,
+        topk: Vec::new(),
+        topk_k: 0,
+        topk_by_score: false,
+        all: Vec::new(),
+        track_bingo_patterns: false,
+        bingo_patterns: std::collections::BTreeSet::new(),
+    };
+    let mut counts = *rack_counts;
+    for horizontal in [true, false] {
+        for fixed in 0..BOARD_SIZE {
+            let anchor_indexes: Vec<usize> = (0..BOARD_SIZE)
+                .filter(|&index| {
+                    let (row, col) = coord(fixed, index, horizontal);
+                    anchor_set.contains(&(row, col))
+                })
+                .collect();
+            if anchor_indexes.is_empty() {
+                continue;
+            }
+            scan_line(
+                board,
+                trie,
+                &mut counts,
+                &anchor_set,
+                horizontal,
+                fixed,
+                &anchor_indexes,
+                &mut acc,
+                cross_masks,
+            );
+        }
+    }
+    let probability = acc.softmax_observed_value.map_or(0.0, |value| {
+        ((value - acc.softmax_max) / temperature).exp() / acc.softmax_sum
+    });
+    (probability, acc.running_count as usize)
+}
+
+/// Sample one legal play from the full static-equity softmax support in one scan.
+/// The online weighted reservoir keeps O(1) reply storage and never ranks the list.
+pub fn generate_plays_softmax_sample(
+    board: &[u8; CELLS],
+    rack_counts: &[i32; 27],
+    cross_masks: &[u32],
+    trie: &Trie,
+    temperature: f64,
+    seed: u64,
+) -> (Option<ScoredPlacement>, usize) {
+    if !temperature.is_finite() || temperature <= 0.0 {
+        return (None, 0);
+    }
+    let anchor_set = anchors(board);
+    if anchor_set.is_empty() {
+        return (None, 0);
+    }
+    let anchor_set: std::collections::HashSet<(usize, usize)> = anchor_set.into_iter().collect();
+    let mut acc = ScanAcc {
+        running_max: 0,
+        running_count: 0,
+        seen: std::collections::HashSet::new(),
+        best: None,
+        track_best: false,
+        track_all: false,
+        track_equity: false,
+        track_softmax: true,
+        softmax_compact_dedup: true,
+        softmax_temperature: temperature,
+        softmax_max: f64::NEG_INFINITY,
+        softmax_sum: 0.0,
+        softmax_observed_value: None,
+        softmax_observed_key: 0,
+        softmax_seen: std::collections::HashSet::new(),
+        softmax_sample_rng: Some(seed),
+        softmax_sampled: None,
+        best_equity: f64::NEG_INFINITY,
+        orig_counts: *rack_counts,
+        topk: Vec::new(),
+        topk_k: 0,
+        topk_by_score: false,
+        all: Vec::new(),
+        track_bingo_patterns: false,
+        bingo_patterns: std::collections::BTreeSet::new(),
+    };
+    let mut counts = *rack_counts;
+    for horizontal in [true, false] {
+        for fixed in 0..BOARD_SIZE {
+            let anchor_indexes: Vec<usize> = (0..BOARD_SIZE)
+                .filter(|&index| {
+                    let (row, col) = coord(fixed, index, horizontal);
+                    anchor_set.contains(&(row, col))
+                })
+                .collect();
+            if anchor_indexes.is_empty() {
+                continue;
+            }
+            scan_line(
+                board,
+                trie,
+                &mut counts,
+                &anchor_set,
+                horizontal,
+                fixed,
+                &anchor_indexes,
+                &mut acc,
+                cross_masks,
+            );
+        }
+    }
+    (acc.softmax_sampled.map(|(_, play)| play), acc.running_count as usize)
+}
+
 pub fn generate_plays_topk_static_equity(
     board: &[u8; CELLS],
     rack_counts: &[i32; 27],
@@ -629,6 +1316,16 @@ pub fn generate_plays_topk_static_equity(
         track_best: false,
         track_all: false,
         track_equity: true,
+        track_softmax: false,
+        softmax_compact_dedup: false,
+        softmax_temperature: 1.0,
+        softmax_max: f64::NEG_INFINITY,
+        softmax_sum: 0.0,
+        softmax_observed_value: None,
+        softmax_observed_key: 0,
+        softmax_seen: std::collections::HashSet::new(),
+        softmax_sample_rng: None,
+        softmax_sampled: None,
         best_equity: f64::NEG_INFINITY,
         orig_counts: *rack_counts,
         topk: Vec::new(),
@@ -691,6 +1388,16 @@ pub fn generate_plays_topk_score(
         track_best: false,
         track_all: false,
         track_equity: false,
+        track_softmax: false,
+        softmax_compact_dedup: false,
+        softmax_temperature: 1.0,
+        softmax_max: f64::NEG_INFINITY,
+        softmax_sum: 0.0,
+        softmax_observed_value: None,
+        softmax_observed_key: 0,
+        softmax_seen: std::collections::HashSet::new(),
+        softmax_sample_rng: None,
+        softmax_sampled: None,
         best_equity: f64::NEG_INFINITY,
         orig_counts: *rack_counts,
         topk: Vec::new(),
@@ -836,6 +1543,16 @@ fn all_plays_acc() -> ScanAcc {
         track_best: false,
         track_all: true,
         track_equity: false,
+        track_softmax: false,
+        softmax_compact_dedup: false,
+        softmax_temperature: 1.0,
+        softmax_max: f64::NEG_INFINITY,
+        softmax_sum: 0.0,
+        softmax_observed_value: None,
+        softmax_observed_key: 0,
+        softmax_seen: std::collections::HashSet::new(),
+        softmax_sample_rng: None,
+        softmax_sampled: None,
         best_equity: 0.0,
         orig_counts: [0i32; 27],
         topk: Vec::new(),
@@ -888,6 +1605,16 @@ pub fn generate_bingo_letter_patterns(
         track_best: false,
         track_all: false,
         track_equity: false,
+        track_softmax: false,
+        softmax_compact_dedup: false,
+        softmax_temperature: 1.0,
+        softmax_max: f64::NEG_INFINITY,
+        softmax_sum: 0.0,
+        softmax_observed_value: None,
+        softmax_observed_key: 0,
+        softmax_seen: std::collections::HashSet::new(),
+        softmax_sample_rng: None,
+        softmax_sampled: None,
         best_equity: 0.0,
         orig_counts: [0i32; 27],
         topk: Vec::new(),
@@ -923,6 +1650,21 @@ pub fn generate_bingo_letter_patterns(
         }
     }
     acc.bingo_patterns
+}
+
+fn compact_placement_key(placed: &[(usize, usize, u8, bool)]) -> u128 {
+    let count = placed.len().min(7);
+    let mut items = [0u16; 7];
+    for (index, &(row, col, letter, blank)) in placed.iter().take(count).enumerate() {
+        let cell = row * BOARD_SIZE + col;
+        items[index] = ((cell as u16) << 6) | ((letter as u16) << 1) | u16::from(blank);
+    }
+    items[..count].sort_unstable();
+    let mut key = (count as u128) << 98;
+    for (index, item) in items[..count].iter().enumerate() {
+        key |= (*item as u128) << (index * 14);
+    }
+    key
 }
 
 fn scan_line(
@@ -966,6 +1708,55 @@ fn scan_line(
                     pattern[letter as usize] += 1;
                 }
                 acc.bingo_patterns.insert(pattern);
+            }
+            return;
+        }
+        if acc.track_softmax {
+            let compact_key = compact_placement_key(placed);
+            if acc.softmax_compact_dedup {
+                if !acc.softmax_seen.insert(compact_key) {
+                    return;
+                }
+            } else {
+                let mut legacy_key = placed.to_vec();
+                legacy_key.sort_unstable();
+                if acc.seen.contains(&legacy_key) {
+                    return;
+                }
+                acc.seen.insert(legacy_key);
+            }
+            if let Some(scored) = placement_scored_play(board, placed, horizontal, trie) {
+                acc.running_count += 1;
+                let value = crate::evaluate::equity(board, &acc.orig_counts, &scored);
+                if compact_key == acc.softmax_observed_key {
+                    acc.softmax_observed_value = Some(value);
+                }
+                if acc.softmax_sum == 0.0 {
+                    acc.softmax_max = value;
+                    acc.softmax_sum = 1.0;
+                } else if value > acc.softmax_max {
+                    acc.softmax_sum = acc.softmax_sum
+                        * ((acc.softmax_max - value) / acc.softmax_temperature).exp()
+                        + 1.0;
+                    acc.softmax_max = value;
+                } else {
+                    acc.softmax_sum += ((value - acc.softmax_max) / acc.softmax_temperature).exp();
+                }
+                if let Some(state) = acc.softmax_sample_rng.as_mut() {
+                    // SplitMix64 supplies a deterministic, independent-looking uniform
+                    // for this unique move key without retaining or sorting all replies.
+                    let mut z = *state ^ compact_key as u64 ^ (compact_key >> 64) as u64;
+                    z = z.wrapping_add(0x9E3779B97F4A7C15);
+                    z = (z ^ (z >> 30)).wrapping_mul(0xBF58476D1CE4E5B9);
+                    z = (z ^ (z >> 27)).wrapping_mul(0x94D049BB133111EB);
+                    z ^= z >> 31;
+                    *state = state.wrapping_add(0x9E3779B97F4A7C15);
+                    let uniform = ((z >> 11) as f64 + 0.5) / ((1u64 << 53) as f64);
+                    let weight = ((value - acc.softmax_max) / acc.softmax_temperature).exp();
+                    if uniform * acc.softmax_sum <= weight {
+                        acc.softmax_sampled = Some((value, scored));
+                    }
+                }
             }
             return;
         }
@@ -1052,6 +1843,9 @@ fn scan_line(
         mask_at: &dyn Fn(usize) -> u32,
         record: &mut dyn FnMut(&[(usize, usize, u8, bool)]),
     ) {
+        if MOVEGEN_NODE_COUNT_ENABLED.with(Cell::get) {
+            MOVEGEN_NODE_COUNT.with(|count| count.set(count.get().saturating_add(1)));
+        }
         if movegen_deadline_expired() {
             return;
         }
@@ -1161,5 +1955,166 @@ fn scan_line(
             &mask_at,
             &mut record,
         );
+    }
+}
+
+#[cfg(test)]
+mod compact_placement_key_tests {
+    use super::compact_placement_key;
+
+    #[test]
+    fn compact_keys_are_order_independent_and_distinguish_legal_fields() {
+        let a = vec![(7, 7, 0, false), (7, 8, 4, true), (7, 9, 19, false)];
+        let mut reversed = a.clone();
+        reversed.reverse();
+        assert_eq!(compact_placement_key(&a), compact_placement_key(&reversed));
+        assert_ne!(
+            compact_placement_key(&a),
+            compact_placement_key(&[(7, 7, 0, false)])
+        );
+        assert_ne!(
+            compact_placement_key(&[(7, 7, 0, false)]),
+            compact_placement_key(&[(7, 7, 0, true)])
+        );
+        assert_ne!(
+            compact_placement_key(&[(0, 0, 0, false)]),
+            compact_placement_key(&[(14, 14, 0, false)])
+        );
+        let seven = (0..7)
+            .map(|i| (i, 14 - i, i as u8, i == 6))
+            .collect::<Vec<_>>();
+        assert_ne!(
+            compact_placement_key(&seven),
+            compact_placement_key(&seven[..6])
+        );
+    }
+}
+
+#[cfg(test)]
+mod softmax_stream_tests {
+    use super::{generate_plays_all, generate_plays_softmax_sample};
+    use crate::board::{CELLS};
+    use crate::trie::Trie;
+
+    fn trie(words: &[&str]) -> Trie {
+        let mut nodes: Vec<(bool, Vec<(u8, usize)>)> = vec![(false, Vec::new())];
+        for word in words {
+            let mut node = 0usize;
+            for byte in word.bytes() {
+                let letter = byte - b'A';
+                let child = if let Some((_, child)) = nodes[node].1.iter().find(|(l, _)| *l == letter) {
+                    *child
+                } else {
+                    let child = nodes.len();
+                    nodes.push((false, Vec::new()));
+                    nodes[node].1.push((letter, child));
+                    child
+                };
+                node = child;
+            }
+            nodes[node].0 = true;
+        }
+        let mut bytes = (nodes.len() as u32).to_le_bytes().to_vec();
+        for (terminal, edges) in nodes {
+            bytes.push(u8::from(terminal));
+            bytes.push(edges.len() as u8);
+            for (letter, child) in edges {
+                bytes.push(letter);
+                bytes.extend_from_slice(&(child as u32).to_le_bytes());
+            }
+        }
+        Trie::from_bytes(&bytes).unwrap()
+    }
+
+    #[test]
+    fn streaming_softmax_returns_only_unique_legal_full_support_actions() {
+        let lexicon = trie(&["A", "AT", "TA", "ATE", "EAT", "TEA", "CAT", "ACT"]);
+        let board = [0u8; CELLS];
+        let mut rack = [0i32; 27];
+        rack[0] = 1;
+        rack[19] = 1;
+        rack[4] = 1;
+        let masks = vec![u32::MAX; 2 * CELLS];
+        let all = generate_plays_all(&board, &rack, &masks, &lexicon);
+        assert!(!all.plays.is_empty());
+        let mut sampled = std::collections::HashSet::new();
+        for seed in 0..256u64 {
+            let (play, count) = generate_plays_softmax_sample(
+                &board, &rack, &masks, &lexicon, 4.0, seed,
+            );
+            let play = play.expect("playable rack must yield a reply");
+            assert_eq!(count, all.plays.len());
+            assert!(all.plays.iter().any(|candidate| {
+                candidate.placements == play.placements && candidate.horizontal == play.horizontal
+            }));
+            let (again, _) = generate_plays_softmax_sample(
+                &board, &rack, &masks, &lexicon, 4.0, seed,
+            );
+            assert_eq!(
+                play.placements,
+                again.expect("same seed is deterministic").placements
+            );
+            sampled.insert((play.placements, play.horizontal));
+        }
+        assert!(sampled.len() > 1);
+    }
+
+    #[test]
+    fn streaming_softmax_preserves_no_play_result() {
+        let lexicon = trie(&["AT"]);
+        let board = [0u8; CELLS];
+        let mut rack = [0i32; 27];
+        rack[25] = 1;
+        let masks = vec![u32::MAX; 2 * CELLS];
+        let (play, count) = generate_plays_softmax_sample(&board, &rack, &masks, &lexicon, 4.0, 9);
+        assert!(play.is_none());
+        assert_eq!(count, 0);
+    }
+
+    #[test]
+    fn streaming_softmax_matches_full_support_probabilities() {
+        let lexicon = trie(&["A", "AT", "TA", "ATE", "EAT", "TEA", "CAT", "ACT"]);
+        let board = [0u8; CELLS];
+        let mut rack = [0i32; 27];
+        rack[0] = 1;
+        rack[19] = 1;
+        rack[4] = 1;
+        let masks = vec![u32::MAX; 2 * CELLS];
+        let all = generate_plays_all(&board, &rack, &masks, &lexicon).plays;
+        let utilities = all
+            .iter()
+            .map(|play| crate::evaluate::equity(&board, &rack, play))
+            .collect::<Vec<_>>();
+        let maximum = utilities.iter().copied().fold(f64::NEG_INFINITY, f64::max);
+        let weights = utilities
+            .iter()
+            .map(|value| ((value - maximum) / 4.0).exp())
+            .collect::<Vec<_>>();
+        let total: f64 = weights.iter().sum();
+        let expected = weights.iter().map(|weight| weight / total).collect::<Vec<_>>();
+        let mut observed = vec![0usize; all.len()];
+        const DRAWS: usize = 100_000;
+        for seed in 0..DRAWS as u64 {
+            let (picked, count) = generate_plays_softmax_sample(
+                &board, &rack, &masks, &lexicon, 4.0, seed,
+            );
+            assert_eq!(count, all.len());
+            let picked = picked.unwrap();
+            let index = all
+                .iter()
+                .position(|candidate| {
+                    candidate.placements == picked.placements
+                        && candidate.horizontal == picked.horizontal
+                })
+                .expect("sample must belong to the complete legal set");
+            observed[index] += 1;
+        }
+        let total_variation = observed
+            .iter()
+            .zip(expected.iter())
+            .map(|(count, probability)| ((*count as f64 / DRAWS as f64) - probability).abs())
+            .sum::<f64>()
+            / 2.0;
+        assert!(total_variation <= 0.02, "TV distance {total_variation}");
     }
 }

@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "experiment_id": "M-393",
+  "status": "INVALID_COLLECTION_FREEZE_MISSING",
+  "interpretation_limit": "No valid observation cohort; no M-310 audit, root extraction, evaluator calls, regret statistic, or strength inference.",
+  "seed_block": [
+    20266859,
+    20266898
+  ],
+  "partial_trace_rows": 5,
+  "partial_seed_game_pairs": [
+    [
+      20266859,
+      0
+    ]
+  ],
+  "complete_panel_result_exists": false,
+  "analysis_performed": false,
+  "reason": "The preregistered implementation freeze was not written before the panel command started. The command was stopped; its partial trace contains only seed 20266859, game index 0. Retire the full seed block; no retries/replacements.",
+  "provenance": {
+    "partial_trace_sha256": "2bbba37b83727ce791fd3378e7b4f618ad975029c00d9543f62d6157d6027774",
+    "preregistration_json_sha256": "e101866a57a129b8b80b310a73342d1dba451a1c205818917cd2ef7ec3c947b8",
+    "preregistration_markdown_sha256": "4de7d8e341f3eba5c18df8254ce085e9edde36f28cec4d29a4ed848a08fa2aac",
+    "collector_sha256": "87ca68fc46079ede4c3342a56f4a1548cf06f20205f67b7018f597f1a71fcfef",
+    "analyzer_sha256": "c930f16e755d04c5211b5c3cb46668b8dfd9640800d2e909453eda7b9d743b70",
+    "worker_sha256": "b4774c16eb54ff01a46e8b3d8f96eef8ea7b843be672c5b08869f75ce610352a"
+  }
+}

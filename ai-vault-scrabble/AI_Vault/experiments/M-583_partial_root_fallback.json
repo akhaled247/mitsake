@@ -1,0 +1,2822 @@
+{
+  "schema_version": 1,
+  "experiment_id": "M-583",
+  "purpose": "root-specific cooperative interruption fallback screen; no strength claim",
+  "status": "COMPLETE",
+  "trace_sha256": "04a67353f47b6f26a0bd62a6238c4bb1d8cba9839d83bab6f1b7a5d408b6e0a9",
+  "m581_baseline_sha256": "027bfc143104ea5eeadba2d18ec2f7775349537126f22fd94bb8214f93a5fb16",
+  "m576_profile_sha256": "569cac2cc416bd5be722441c62269b72cc14660ffcc06dbf4768519b21847b3d",
+  "all_actions_legal": true,
+  "stress_controls_match_m581": true,
+  "stress_root_interruptions": 8,
+  "stress_all_interrupted_roots_recovered_to_static_top": true,
+  "live_root_interruptions": 0,
+  "live_aggregate_only_interruptions": 8,
+  "live_timing_and_fallback_gate": true,
+  "root_stage_isolated_from_aggregate_reply_interruptions": true,
+  "quality_gate_passed": true,
+  "maximum_live_decision_ms": 1046.6396999545395,
+  "states": [
+    {
+      "key": "333049:9:12",
+      "exact_legal_play_count": 7942,
+      "frozen_m581_control_action": [
+        "play",
+        [],
+        [
+          [
+            0,
+            3,
+            "A",
+            false
+          ],
+          [
+            0,
+            4,
+            "B",
+            false
+          ]
+        ],
+        12,
+        "WAB",
+        [
+          "WAB",
+          "AT"
+        ]
+      ],
+      "stress": {
+        "cap_ms": 1.0,
+        "total_ms": 6000.0,
+        "reserve_ms": 0.0,
+        "static_top": [
+          "play",
+          [],
+          [
+            [
+              5,
+              0,
+              "P",
+              false
+            ],
+            [
+              6,
+              0,
+              "E",
+              false
+            ],
+            [
+              7,
+              0,
+              "A",
+              false
+            ],
+            [
+              8,
+              0,
+              "G",
+              false
+            ]
+          ],
+          36,
+          "PEAG",
+          [
+            "PEAG",
+            "PO",
+            "EN",
+            "AT",
+            "GI"
+          ]
+        ],
+        "off": {
+          "wall_ms": 49.99800003133714,
+          "native_call_ms": 25.163200218230486,
+          "root_movegen_ms": 22.1509,
+          "root_movegen_interrupted": false,
+          "movegen_interrupted": false,
+          "root_legal_moves_stat": 0,
+          "cap_hit": true,
+          "action": [
+            "play",
+            [],
+            [
+              [
+                0,
+                3,
+                "A",
+                false
+              ],
+              [
+                0,
+                4,
+                "B",
+                false
+              ]
+            ],
+            12,
+            "WAB",
+            [
+              "WAB",
+              "AT"
+            ]
+          ],
+          "action_legal": true,
+          "static_top_match": false,
+          "root_fallback_applied": false
+        },
+        "on": {
+          "wall_ms": 611.8206998798996,
+          "native_call_ms": 2.460600109770894,
+          "root_movegen_ms": 1.0084,
+          "root_movegen_interrupted": true,
+          "movegen_interrupted": true,
+          "root_legal_moves_stat": 7942,
+          "cap_hit": true,
+          "action": [
+            "play",
+            [],
+            [
+              [
+                5,
+                0,
+                "P",
+                false
+              ],
+              [
+                6,
+                0,
+                "E",
+                false
+              ],
+              [
+                7,
+                0,
+                "A",
+                false
+              ],
+              [
+                8,
+                0,
+                "G",
+                false
+              ]
+            ],
+            36,
+            "PEAG",
+            [
+              "PEAG",
+              "PO",
+              "EN",
+              "AT",
+              "GI"
+            ]
+          ],
+          "action_legal": true,
+          "static_top_match": true,
+          "root_fallback_applied": true
+        }
+      },
+      "live": {
+        "cap_ms": 1200.0,
+        "total_ms": 1200.0,
+        "reserve_ms": 300.0,
+        "static_top": [
+          "play",
+          [],
+          [
+            [
+              5,
+              0,
+              "P",
+              false
+            ],
+            [
+              6,
+              0,
+              "E",
+              false
+            ],
+            [
+              7,
+              0,
+              "A",
+              false
+            ],
+            [
+              8,
+              0,
+              "G",
+              false
+            ]
+          ],
+          36,
+          "PEAG",
+          [
+            "PEAG",
+            "PO",
+            "EN",
+            "AT",
+            "GI"
+          ]
+        ],
+        "off": {
+          "wall_ms": 945.0413999147713,
+          "native_call_ms": 922.239099862054,
+          "root_movegen_ms": 24.320899999999998,
+          "root_movegen_interrupted": false,
+          "movegen_interrupted": false,
+          "root_legal_moves_stat": 0,
+          "cap_hit": true,
+          "action": [
+            "play",
+            [],
+            [
+              [
+                5,
+                0,
+                "P",
+                false
+              ],
+              [
+                6,
+                0,
+                "E",
+                false
+              ],
+              [
+                7,
+                0,
+                "A",
+                false
+              ],
+              [
+                8,
+                0,
+                "G",
+                false
+              ]
+            ],
+            36,
+            "PEAG",
+            [
+              "PEAG",
+              "PO",
+              "EN",
+              "AT",
+              "GI"
+            ]
+          ],
+          "action_legal": true,
+          "static_top_match": true,
+          "root_fallback_applied": false
+        },
+        "on": {
+          "wall_ms": 926.0254001710564,
+          "native_call_ms": 901.8735999707133,
+          "root_movegen_ms": 26.6285,
+          "root_movegen_interrupted": false,
+          "movegen_interrupted": true,
+          "root_legal_moves_stat": 0,
+          "cap_hit": true,
+          "action": [
+            "play",
+            [],
+            [
+              [
+                5,
+                0,
+                "P",
+                false
+              ],
+              [
+                6,
+                0,
+                "E",
+                false
+              ],
+              [
+                7,
+                0,
+                "A",
+                false
+              ],
+              [
+                8,
+                0,
+                "G",
+                false
+              ]
+            ],
+            36,
+            "PEAG",
+            [
+              "PEAG",
+              "PO",
+              "EN",
+              "AT",
+              "GI"
+            ]
+          ],
+          "action_legal": true,
+          "static_top_match": true,
+          "root_fallback_applied": false
+        }
+      },
+      "stress_control_matches_m581": true
+    },
+    {
+      "key": "333059:19:12",
+      "exact_legal_play_count": 4848,
+      "frozen_m581_control_action": [
+        "play",
+        [],
+        [
+          [
+            1,
+            0,
+            "T",
+            false
+          ],
+          [
+            1,
+            1,
+            "R",
+            true
+          ],
+          [
+            1,
+            2,
+            "I",
+            false
+          ],
+          [
+            1,
+            3,
+            "V",
+            false
+          ],
+          [
+            1,
+            4,
+            "I",
+            false
+          ],
+          [
+            1,
+            5,
+            "A",
+            false
+          ]
+        ],
+        25,
+        "TRIVIA",
+        [
+          "TRIVIA",
+          "DA"
+        ]
+      ],
+      "stress": {
+        "cap_ms": 1.0,
+        "total_ms": 6000.0,
+        "reserve_ms": 0.0,
+        "static_top": [
+          "play",
+          [],
+          [
+            [
+              8,
+              14,
+              "I",
+              false
+            ],
+            [
+              9,
+              14,
+              "X",
+              false
+            ],
+            [
+              10,
+              14,
+              "A",
+              false
+            ],
+            [
+              11,
+              14,
+              "T",
+              false
+            ],
+            [
+              12,
+              14,
+              "I",
+              false
+            ],
+            [
+              13,
+              14,
+              "V",
+              false
+            ],
+            [
+              14,
+              14,
+              "E",
+              true
+            ]
+          ],
+          113,
+          "FIXATIVE",
+          [
+            "FIXATIVE"
+          ]
+        ],
+        "off": {
+          "wall_ms": 45.00239994376898,
+          "native_call_ms": 16.35099994018674,
+          "root_movegen_ms": 14.0698,
+          "root_movegen_interrupted": false,
+          "movegen_interrupted": false,
+          "root_legal_moves_stat": 0,
+          "cap_hit": true,
+          "action": [
+            "play",
+            [],
+            [
+              [
+                1,
+                0,
+                "T",
+                false
+              ],
+              [
+                1,
+                1,
+                "R",
+                true
+              ],
+              [
+                1,
+                2,
+                "I",
+                false
+              ],
+              [
+                1,
+                3,
+                "V",
+                false
+              ],
+              [
+                1,
+                4,
+                "I",
+                false
+              ],
+              [
+                1,
+                5,
+                "A",
+                false
+              ]
+            ],
+            25,
+            "TRIVIA",
+            [
+              "TRIVIA",
+              "DA"
+            ]
+          ],
+          "action_legal": true,
+          "static_top_match": false,
+          "root_fallback_applied": false
+        },
+        "on": {
+          "wall_ms": 435.1017998997122,
+          "native_call_ms": 2.563500078395009,
+          "root_movegen_ms": 1.0071999999999999,
+          "root_movegen_interrupted": true,
+          "movegen_interrupted": true,
+          "root_legal_moves_stat": 4848,
+          "cap_hit": true,
+          "action": [
+            "play",
+            [],
+            [
+              [
+                8,
+                14,
+                "I",
+                false
+              ],
+              [
+                9,
+                14,
+                "X",
+                false
+              ],
+              [
+                10,
+                14,
+                "A",
+                false
+              ],
+              [
+                11,
+                14,
+                "T",
+                false
+              ],
+              [
+                12,
+                14,
+                "I",
+                false
+              ],
+              [
+                13,
+                14,
+                "V",
+                false
+              ],
+              [
+                14,
+                14,
+                "E",
+                true
+              ]
+            ],
+            113,
+            "FIXATIVE",
+            [
+              "FIXATIVE"
+            ]
+          ],
+          "action_legal": true,
+          "static_top_match": true,
+          "root_fallback_applied": true
+        }
+      },
+      "live": {
+        "cap_ms": 1200.0,
+        "total_ms": 1200.0,
+        "reserve_ms": 300.0,
+        "static_top": [
+          "play",
+          [],
+          [
+            [
+              8,
+              14,
+              "I",
+              false
+            ],
+            [
+              9,
+              14,
+              "X",
+              false
+            ],
+            [
+              10,
+              14,
+              "A",
+              false
+            ],
+            [
+              11,
+              14,
+              "T",
+              false
+            ],
+            [
+              12,
+              14,
+              "I",
+              false
+            ],
+            [
+              13,
+              14,
+              "V",
+              false
+            ],
+            [
+              14,
+              14,
+              "E",
+              true
+            ]
+          ],
+          113,
+          "FIXATIVE",
+          [
+            "FIXATIVE"
+          ]
+        ],
+        "off": {
+          "wall_ms": 1046.6396999545395,
+          "native_call_ms": 1021.9133999198675,
+          "root_movegen_ms": 21.035800000000002,
+          "root_movegen_interrupted": false,
+          "movegen_interrupted": false,
+          "root_legal_moves_stat": 0,
+          "cap_hit": true,
+          "action": [
+            "play",
+            [],
+            [
+              [
+                8,
+                14,
+                "I",
+                false
+              ],
+              [
+                9,
+                14,
+                "X",
+                false
+              ],
+              [
+                10,
+                14,
+                "A",
+                false
+              ],
+              [
+                11,
+                14,
+                "T",
+                false
+              ],
+              [
+                12,
+                14,
+                "I",
+                false
+              ],
+              [
+                13,
+                14,
+                "V",
+                false
+              ],
+              [
+                14,
+                14,
+                "E",
+                true
+              ]
+            ],
+            113,
+            "FIXATIVE",
+            [
+              "FIXATIVE"
+            ]
+          ],
+          "action_legal": true,
+          "static_top_match": true,
+          "root_fallback_applied": false
+        },
+        "on": {
+          "wall_ms": 925.4325998481363,
+          "native_call_ms": 901.7526998650283,
+          "root_movegen_ms": 15.4269,
+          "root_movegen_interrupted": false,
+          "movegen_interrupted": true,
+          "root_legal_moves_stat": 0,
+          "cap_hit": true,
+          "action": [
+            "play",
+            [],
+            [
+              [
+                8,
+                14,
+                "I",
+                false
+              ],
+              [
+                9,
+                14,
+                "X",
+                false
+              ],
+              [
+                10,
+                14,
+                "A",
+                false
+              ],
+              [
+                11,
+                14,
+                "T",
+                false
+              ],
+              [
+                12,
+                14,
+                "I",
+                false
+              ],
+              [
+                13,
+                14,
+                "V",
+                false
+              ],
+              [
+                14,
+                14,
+                "E",
+                true
+              ]
+            ],
+            113,
+            "FIXATIVE",
+            [
+              "FIXATIVE"
+            ]
+          ],
+          "action_legal": true,
+          "static_top_match": true,
+          "root_fallback_applied": false
+        }
+      },
+      "stress_control_matches_m581": true
+    },
+    {
+      "key": "333058:18:12",
+      "exact_legal_play_count": 4451,
+      "frozen_m581_control_action": [
+        "play",
+        [],
+        [
+          [
+            1,
+            1,
+            "O",
+            false
+          ],
+          [
+            1,
+            2,
+            "R",
+            false
+          ],
+          [
+            1,
+            3,
+            "E",
+            false
+          ],
+          [
+            1,
+            4,
+            "I",
+            false
+          ],
+          [
+            1,
+            5,
+            "D",
+            true
+          ],
+          [
+            1,
+            6,
+            "E",
+            false
+          ]
+        ],
+        15,
+        "OREIDE",
+        [
+          "OREIDE",
+          "FE"
+        ]
+      ],
+      "stress": {
+        "cap_ms": 1.0,
+        "total_ms": 6000.0,
+        "reserve_ms": 0.0,
+        "static_top": [
+          "play",
+          [],
+          [
+            [
+              8,
+              3,
+              "O",
+              false
+            ],
+            [
+              9,
+              3,
+              "W",
+              false
+            ],
+            [
+              10,
+              3,
+              "I",
+              false
+            ],
+            [
+              11,
+              3,
+              "E",
+              false
+            ]
+          ],
+          21,
+          "OWIE",
+          [
+            "OWIE",
+            "OI",
+            "WE"
+          ]
+        ],
+        "off": {
+          "wall_ms": 54.77599985897541,
+          "native_call_ms": 26.280999882146716,
+          "root_movegen_ms": 23.9961,
+          "root_movegen_interrupted": false,
+          "movegen_interrupted": false,
+          "root_legal_moves_stat": 0,
+          "cap_hit": true,
+          "action": [
+            "play",
+            [],
+            [
+              [
+                1,
+                1,
+                "O",
+                false
+              ],
+              [
+                1,
+                2,
+                "R",
+                false
+              ],
+              [
+                1,
+                3,
+                "E",
+                false
+              ],
+              [
+                1,
+                4,
+                "I",
+                false
+              ],
+              [
+                1,
+                5,
+                "D",
+                true
+              ],
+              [
+                1,
+                6,
+                "E",
+                false
+              ]
+            ],
+            15,
+            "OREIDE",
+            [
+              "OREIDE",
+              "FE"
+            ]
+          ],
+          "action_legal": true,
+          "static_top_match": false,
+          "root_fallback_applied": false
+        },
+        "on": {
+          "wall_ms": 609.7572001162916,
+          "native_call_ms": 2.7748998254537582,
+          "root_movegen_ms": 1.0031,
+          "root_movegen_interrupted": true,
+          "movegen_interrupted": true,
+          "root_legal_moves_stat": 4451,
+          "cap_hit": true,
+          "action": [
+            "play",
+            [],
+            [
+              [
+                8,
+                3,
+                "O",
+                false
+              ],
+              [
+                9,
+                3,
+                "W",
+                false
+              ],
+              [
+                10,
+                3,
+                "I",
+                false
+              ],
+              [
+                11,
+                3,
+                "E",
+                false
+              ]
+            ],
+            21,
+            "OWIE",
+            [
+              "OWIE",
+              "OI",
+              "WE"
+            ]
+          ],
+          "action_legal": true,
+          "static_top_match": true,
+          "root_fallback_applied": true
+        }
+      },
+      "live": {
+        "cap_ms": 1200.0,
+        "total_ms": 1200.0,
+        "reserve_ms": 300.0,
+        "static_top": [
+          "play",
+          [],
+          [
+            [
+              8,
+              3,
+              "O",
+              false
+            ],
+            [
+              9,
+              3,
+              "W",
+              false
+            ],
+            [
+              10,
+              3,
+              "I",
+              false
+            ],
+            [
+              11,
+              3,
+              "E",
+              false
+            ]
+          ],
+          21,
+          "OWIE",
+          [
+            "OWIE",
+            "OI",
+            "WE"
+          ]
+        ],
+        "off": {
+          "wall_ms": 948.3289001509547,
+          "native_call_ms": 922.4400999955833,
+          "root_movegen_ms": 20.7223,
+          "root_movegen_interrupted": false,
+          "movegen_interrupted": false,
+          "root_legal_moves_stat": 0,
+          "cap_hit": true,
+          "action": [
+            "play",
+            [],
+            [
+              [
+                8,
+                3,
+                "O",
+                false
+              ],
+              [
+                9,
+                3,
+                "W",
+                false
+              ],
+              [
+                10,
+                3,
+                "I",
+                false
+              ],
+              [
+                11,
+                3,
+                "E",
+                false
+              ]
+            ],
+            21,
+            "OWIE",
+            [
+              "OWIE",
+              "OI",
+              "WE"
+            ]
+          ],
+          "action_legal": true,
+          "static_top_match": true,
+          "root_fallback_applied": false
+        },
+        "on": {
+          "wall_ms": 926.5697000082582,
+          "native_call_ms": 902.4191000498831,
+          "root_movegen_ms": 27.7959,
+          "root_movegen_interrupted": false,
+          "movegen_interrupted": true,
+          "root_legal_moves_stat": 0,
+          "cap_hit": true,
+          "action": [
+            "play",
+            [],
+            [
+              [
+                8,
+                3,
+                "O",
+                false
+              ],
+              [
+                9,
+                3,
+                "W",
+                false
+              ],
+              [
+                10,
+                3,
+                "I",
+                false
+              ],
+              [
+                11,
+                3,
+                "E",
+                false
+              ]
+            ],
+            21,
+            "OWIE",
+            [
+              "OWIE",
+              "OI",
+              "WE"
+            ]
+          ],
+          "action_legal": true,
+          "static_top_match": true,
+          "root_fallback_applied": false
+        }
+      },
+      "stress_control_matches_m581": true
+    },
+    {
+      "key": "333047:7:12",
+      "exact_legal_play_count": 4270,
+      "frozen_m581_control_action": [
+        "play",
+        [],
+        [
+          [
+            1,
+            5,
+            "A",
+            false
+          ],
+          [
+            1,
+            6,
+            "A",
+            true
+          ]
+        ],
+        9,
+        "AA",
+        [
+          "AA",
+          "AA",
+          "AG"
+        ]
+      ],
+      "stress": {
+        "cap_ms": 1.0,
+        "total_ms": 6000.0,
+        "reserve_ms": 0.0,
+        "static_top": [
+          "play",
+          [],
+          [
+            [
+              5,
+              10,
+              "A",
+              false
+            ],
+            [
+              6,
+              10,
+              "T",
+              false
+            ],
+            [
+              7,
+              10,
+              "T",
+              false
+            ],
+            [
+              8,
+              10,
+              "U",
+              false
+            ],
+            [
+              9,
+              10,
+              "N",
+              true
+            ],
+            [
+              10,
+              10,
+              "E",
+              false
+            ],
+            [
+              11,
+              10,
+              "S",
+              false
+            ]
+          ],
+          67,
+          "ATTUNES",
+          [
+            "ATTUNES",
+            "HA"
+          ]
+        ],
+        "off": {
+          "wall_ms": 36.65729984641075,
+          "native_call_ms": 13.308699941262603,
+          "root_movegen_ms": 11.3186,
+          "root_movegen_interrupted": false,
+          "movegen_interrupted": false,
+          "root_legal_moves_stat": 0,
+          "cap_hit": true,
+          "action": [
+            "play",
+            [],
+            [
+              [
+                1,
+                5,
+                "A",
+                false
+              ],
+              [
+                1,
+                6,
+                "A",
+                true
+              ]
+            ],
+            9,
+            "AA",
+            [
+              "AA",
+              "AA",
+              "AG"
+            ]
+          ],
+          "action_legal": true,
+          "static_top_match": false,
+          "root_fallback_applied": false
+        },
+        "on": {
+          "wall_ms": 322.7920001372695,
+          "native_call_ms": 2.4631000123918056,
+          "root_movegen_ms": 1.0032999999999999,
+          "root_movegen_interrupted": true,
+          "movegen_interrupted": true,
+          "root_legal_moves_stat": 4270,
+          "cap_hit": true,
+          "action": [
+            "play",
+            [],
+            [
+              [
+                5,
+                10,
+                "A",
+                false
+              ],
+              [
+                6,
+                10,
+                "T",
+                false
+              ],
+              [
+                7,
+                10,
+                "T",
+                false
+              ],
+              [
+                8,
+                10,
+                "U",
+                false
+              ],
+              [
+                9,
+                10,
+                "N",
+                true
+              ],
+              [
+                10,
+                10,
+                "E",
+                false
+              ],
+              [
+                11,
+                10,
+                "S",
+                false
+              ]
+            ],
+            67,
+            "ATTUNES",
+            [
+              "ATTUNES",
+              "HA"
+            ]
+          ],
+          "action_legal": true,
+          "static_top_match": true,
+          "root_fallback_applied": true
+        }
+      },
+      "live": {
+        "cap_ms": 1200.0,
+        "total_ms": 1200.0,
+        "reserve_ms": 300.0,
+        "static_top": [
+          "play",
+          [],
+          [
+            [
+              5,
+              10,
+              "A",
+              false
+            ],
+            [
+              6,
+              10,
+              "T",
+              false
+            ],
+            [
+              7,
+              10,
+              "T",
+              false
+            ],
+            [
+              8,
+              10,
+              "U",
+              false
+            ],
+            [
+              9,
+              10,
+              "N",
+              true
+            ],
+            [
+              10,
+              10,
+              "E",
+              false
+            ],
+            [
+              11,
+              10,
+              "S",
+              false
+            ]
+          ],
+          67,
+          "ATTUNES",
+          [
+            "ATTUNES",
+            "HA"
+          ]
+        ],
+        "off": {
+          "wall_ms": 927.5687001645565,
+          "native_call_ms": 903.474000049755,
+          "root_movegen_ms": 15.4722,
+          "root_movegen_interrupted": false,
+          "movegen_interrupted": false,
+          "root_legal_moves_stat": 0,
+          "cap_hit": true,
+          "action": [
+            "play",
+            [],
+            [
+              [
+                5,
+                10,
+                "A",
+                false
+              ],
+              [
+                6,
+                10,
+                "T",
+                false
+              ],
+              [
+                7,
+                10,
+                "T",
+                false
+              ],
+              [
+                8,
+                10,
+                "U",
+                false
+              ],
+              [
+                9,
+                10,
+                "N",
+                true
+              ],
+              [
+                10,
+                10,
+                "E",
+                false
+              ],
+              [
+                11,
+                10,
+                "S",
+                false
+              ]
+            ],
+            67,
+            "ATTUNES",
+            [
+              "ATTUNES",
+              "HA"
+            ]
+          ],
+          "action_legal": true,
+          "static_top_match": true,
+          "root_fallback_applied": false
+        },
+        "on": {
+          "wall_ms": 923.6586999613792,
+          "native_call_ms": 901.5110000036657,
+          "root_movegen_ms": 12.7364,
+          "root_movegen_interrupted": false,
+          "movegen_interrupted": true,
+          "root_legal_moves_stat": 0,
+          "cap_hit": true,
+          "action": [
+            "play",
+            [],
+            [
+              [
+                5,
+                10,
+                "A",
+                false
+              ],
+              [
+                6,
+                10,
+                "T",
+                false
+              ],
+              [
+                7,
+                10,
+                "T",
+                false
+              ],
+              [
+                8,
+                10,
+                "U",
+                false
+              ],
+              [
+                9,
+                10,
+                "N",
+                true
+              ],
+              [
+                10,
+                10,
+                "E",
+                false
+              ],
+              [
+                11,
+                10,
+                "S",
+                false
+              ]
+            ],
+            67,
+            "ATTUNES",
+            [
+              "ATTUNES",
+              "HA"
+            ]
+          ],
+          "action_legal": true,
+          "static_top_match": true,
+          "root_fallback_applied": false
+        }
+      },
+      "stress_control_matches_m581": true
+    },
+    {
+      "key": "333040:0:12",
+      "exact_legal_play_count": 3793,
+      "frozen_m581_control_action": [
+        "play",
+        [],
+        [
+          [
+            0,
+            0,
+            "B",
+            false
+          ],
+          [
+            0,
+            1,
+            "A",
+            false
+          ],
+          [
+            0,
+            2,
+            "R",
+            true
+          ]
+        ],
+        21,
+        "BARB",
+        [
+          "BARB"
+        ]
+      ],
+      "stress": {
+        "cap_ms": 1.0,
+        "total_ms": 6000.0,
+        "reserve_ms": 0.0,
+        "static_top": [
+          "play",
+          [],
+          [
+            [
+              14,
+              0,
+              "C",
+              true
+            ],
+            [
+              14,
+              1,
+              "A",
+              false
+            ],
+            [
+              14,
+              2,
+              "N",
+              false
+            ],
+            [
+              14,
+              3,
+              "N",
+              false
+            ],
+            [
+              14,
+              4,
+              "I",
+              false
+            ],
+            [
+              14,
+              5,
+              "B",
+              false
+            ],
+            [
+              14,
+              6,
+              "A",
+              false
+            ]
+          ],
+          80,
+          "CANNIBAL",
+          [
+            "CANNIBAL"
+          ]
+        ],
+        "off": {
+          "wall_ms": 44.026900082826614,
+          "native_call_ms": 20.1598999556154,
+          "root_movegen_ms": 17.8425,
+          "root_movegen_interrupted": false,
+          "movegen_interrupted": false,
+          "root_legal_moves_stat": 0,
+          "cap_hit": true,
+          "action": [
+            "play",
+            [],
+            [
+              [
+                0,
+                0,
+                "B",
+                false
+              ],
+              [
+                0,
+                1,
+                "A",
+                false
+              ],
+              [
+                0,
+                2,
+                "R",
+                true
+              ]
+            ],
+            21,
+            "BARB",
+            [
+              "BARB"
+            ]
+          ],
+          "action_legal": true,
+          "static_top_match": false,
+          "root_fallback_applied": false
+        },
+        "on": {
+          "wall_ms": 425.31249998137355,
+          "native_call_ms": 2.555999904870987,
+          "root_movegen_ms": 1.0149,
+          "root_movegen_interrupted": true,
+          "movegen_interrupted": true,
+          "root_legal_moves_stat": 3793,
+          "cap_hit": true,
+          "action": [
+            "play",
+            [],
+            [
+              [
+                14,
+                0,
+                "C",
+                true
+              ],
+              [
+                14,
+                1,
+                "A",
+                false
+              ],
+              [
+                14,
+                2,
+                "N",
+                false
+              ],
+              [
+                14,
+                3,
+                "N",
+                false
+              ],
+              [
+                14,
+                4,
+                "I",
+                false
+              ],
+              [
+                14,
+                5,
+                "B",
+                false
+              ],
+              [
+                14,
+                6,
+                "A",
+                false
+              ]
+            ],
+            80,
+            "CANNIBAL",
+            [
+              "CANNIBAL"
+            ]
+          ],
+          "action_legal": true,
+          "static_top_match": true,
+          "root_fallback_applied": true
+        }
+      },
+      "live": {
+        "cap_ms": 1200.0,
+        "total_ms": 1200.0,
+        "reserve_ms": 300.0,
+        "static_top": [
+          "play",
+          [],
+          [
+            [
+              14,
+              0,
+              "C",
+              true
+            ],
+            [
+              14,
+              1,
+              "A",
+              false
+            ],
+            [
+              14,
+              2,
+              "N",
+              false
+            ],
+            [
+              14,
+              3,
+              "N",
+              false
+            ],
+            [
+              14,
+              4,
+              "I",
+              false
+            ],
+            [
+              14,
+              5,
+              "B",
+              false
+            ],
+            [
+              14,
+              6,
+              "A",
+              false
+            ]
+          ],
+          80,
+          "CANNIBAL",
+          [
+            "CANNIBAL"
+          ]
+        ],
+        "off": {
+          "wall_ms": 934.9282998591661,
+          "native_call_ms": 911.6895999759436,
+          "root_movegen_ms": 13.6056,
+          "root_movegen_interrupted": false,
+          "movegen_interrupted": false,
+          "root_legal_moves_stat": 0,
+          "cap_hit": true,
+          "action": [
+            "play",
+            [],
+            [
+              [
+                14,
+                0,
+                "B",
+                false
+              ],
+              [
+                14,
+                1,
+                "I",
+                false
+              ],
+              [
+                14,
+                2,
+                "A",
+                false
+              ],
+              [
+                14,
+                3,
+                "N",
+                false
+              ],
+              [
+                14,
+                4,
+                "N",
+                false
+              ],
+              [
+                14,
+                5,
+                "U",
+                true
+              ],
+              [
+                14,
+                6,
+                "A",
+                false
+              ]
+            ],
+            80,
+            "BIANNUAL",
+            [
+              "BIANNUAL"
+            ]
+          ],
+          "action_legal": true,
+          "static_top_match": false,
+          "root_fallback_applied": false
+        },
+        "on": {
+          "wall_ms": 923.5707998741418,
+          "native_call_ms": 901.6798997763544,
+          "root_movegen_ms": 19.9811,
+          "root_movegen_interrupted": false,
+          "movegen_interrupted": true,
+          "root_legal_moves_stat": 0,
+          "cap_hit": true,
+          "action": [
+            "play",
+            [],
+            [
+              [
+                14,
+                0,
+                "C",
+                true
+              ],
+              [
+                14,
+                1,
+                "A",
+                false
+              ],
+              [
+                14,
+                2,
+                "N",
+                false
+              ],
+              [
+                14,
+                3,
+                "N",
+                false
+              ],
+              [
+                14,
+                4,
+                "I",
+                false
+              ],
+              [
+                14,
+                5,
+                "B",
+                false
+              ],
+              [
+                14,
+                6,
+                "A",
+                false
+              ]
+            ],
+            80,
+            "CANNIBAL",
+            [
+              "CANNIBAL"
+            ]
+          ],
+          "action_legal": true,
+          "static_top_match": true,
+          "root_fallback_applied": false
+        }
+      },
+      "stress_control_matches_m581": true
+    },
+    {
+      "key": "333053:13:12",
+      "exact_legal_play_count": 3605,
+      "frozen_m581_control_action": [
+        "play",
+        [],
+        [
+          [
+            0,
+            10,
+            "D",
+            false
+          ],
+          [
+            0,
+            11,
+            "A",
+            false
+          ]
+        ],
+        12,
+        "DA",
+        [
+          "DA",
+          "DEL",
+          "ANA"
+        ]
+      ],
+      "stress": {
+        "cap_ms": 1.0,
+        "total_ms": 6000.0,
+        "reserve_ms": 0.0,
+        "static_top": [
+          "play",
+          [],
+          [
+            [
+              1,
+              1,
+              "A",
+              false
+            ],
+            [
+              3,
+              1,
+              "W",
+              false
+            ],
+            [
+              4,
+              1,
+              "A",
+              false
+            ],
+            [
+              5,
+              1,
+              "Y",
+              false
+            ]
+          ],
+          38,
+          "ALWAY",
+          [
+            "ALWAY"
+          ]
+        ],
+        "off": {
+          "wall_ms": 35.69879988208413,
+          "native_call_ms": 12.847100151702762,
+          "root_movegen_ms": 10.6689,
+          "root_movegen_interrupted": false,
+          "movegen_interrupted": false,
+          "root_legal_moves_stat": 0,
+          "cap_hit": true,
+          "action": [
+            "play",
+            [],
+            [
+              [
+                0,
+                10,
+                "D",
+                false
+              ],
+              [
+                0,
+                11,
+                "A",
+                false
+              ]
+            ],
+            12,
+            "DA",
+            [
+              "DA",
+              "DEL",
+              "ANA"
+            ]
+          ],
+          "action_legal": true,
+          "static_top_match": false,
+          "root_fallback_applied": false
+        },
+        "on": {
+          "wall_ms": 338.20180012844503,
+          "native_call_ms": 2.560000168159604,
+          "root_movegen_ms": 1.0062,
+          "root_movegen_interrupted": true,
+          "movegen_interrupted": true,
+          "root_legal_moves_stat": 3605,
+          "cap_hit": true,
+          "action": [
+            "play",
+            [],
+            [
+              [
+                1,
+                1,
+                "A",
+                false
+              ],
+              [
+                3,
+                1,
+                "W",
+                false
+              ],
+              [
+                4,
+                1,
+                "A",
+                false
+              ],
+              [
+                5,
+                1,
+                "Y",
+                false
+              ]
+            ],
+            38,
+            "ALWAY",
+            [
+              "ALWAY"
+            ]
+          ],
+          "action_legal": true,
+          "static_top_match": true,
+          "root_fallback_applied": true
+        }
+      },
+      "live": {
+        "cap_ms": 1200.0,
+        "total_ms": 1200.0,
+        "reserve_ms": 300.0,
+        "static_top": [
+          "play",
+          [],
+          [
+            [
+              1,
+              1,
+              "A",
+              false
+            ],
+            [
+              3,
+              1,
+              "W",
+              false
+            ],
+            [
+              4,
+              1,
+              "A",
+              false
+            ],
+            [
+              5,
+              1,
+              "Y",
+              false
+            ]
+          ],
+          38,
+          "ALWAY",
+          [
+            "ALWAY"
+          ]
+        ],
+        "off": {
+          "wall_ms": 939.8427000269294,
+          "native_call_ms": 911.3719000015408,
+          "root_movegen_ms": 15.1647,
+          "root_movegen_interrupted": false,
+          "movegen_interrupted": false,
+          "root_legal_moves_stat": 0,
+          "cap_hit": true,
+          "action": [
+            "play",
+            [],
+            [
+              [
+                1,
+                1,
+                "A",
+                false
+              ],
+              [
+                3,
+                1,
+                "W",
+                false
+              ],
+              [
+                4,
+                1,
+                "A",
+                false
+              ],
+              [
+                5,
+                1,
+                "Y",
+                false
+              ]
+            ],
+            38,
+            "ALWAY",
+            [
+              "ALWAY"
+            ]
+          ],
+          "action_legal": true,
+          "static_top_match": true,
+          "root_fallback_applied": false
+        },
+        "on": {
+          "wall_ms": 923.4553999267519,
+          "native_call_ms": 901.688399957493,
+          "root_movegen_ms": 12.7539,
+          "root_movegen_interrupted": false,
+          "movegen_interrupted": true,
+          "root_legal_moves_stat": 0,
+          "cap_hit": true,
+          "action": [
+            "play",
+            [],
+            [
+              [
+                1,
+                1,
+                "A",
+                false
+              ],
+              [
+                3,
+                1,
+                "W",
+                false
+              ],
+              [
+                4,
+                1,
+                "A",
+                false
+              ],
+              [
+                5,
+                1,
+                "Y",
+                false
+              ]
+            ],
+            38,
+            "ALWAY",
+            [
+              "ALWAY"
+            ]
+          ],
+          "action_legal": true,
+          "static_top_match": true,
+          "root_fallback_applied": false
+        }
+      },
+      "stress_control_matches_m581": true
+    },
+    {
+      "key": "333046:6:10",
+      "exact_legal_play_count": 1433,
+      "frozen_m581_control_action": [
+        "play",
+        [],
+        [
+          [
+            1,
+            1,
+            "D",
+            false
+          ]
+        ],
+        12,
+        "DE",
+        [
+          "DE",
+          "ED"
+        ]
+      ],
+      "stress": {
+        "cap_ms": 1.0,
+        "total_ms": 6000.0,
+        "reserve_ms": 0.0,
+        "static_top": [
+          "play",
+          [],
+          [
+            [
+              14,
+              3,
+              "L",
+              false
+            ],
+            [
+              14,
+              4,
+              "O",
+              false
+            ],
+            [
+              14,
+              5,
+              "R",
+              false
+            ],
+            [
+              14,
+              6,
+              "I",
+              false
+            ],
+            [
+              14,
+              7,
+              "D",
+              false
+            ]
+          ],
+          33,
+          "FLORID",
+          [
+            "FLORID"
+          ]
+        ],
+        "off": {
+          "wall_ms": 29.784400016069412,
+          "native_call_ms": 5.367799894884229,
+          "root_movegen_ms": 3.7049000000000003,
+          "root_movegen_interrupted": false,
+          "movegen_interrupted": false,
+          "root_legal_moves_stat": 0,
+          "cap_hit": true,
+          "action": [
+            "play",
+            [],
+            [
+              [
+                1,
+                1,
+                "D",
+                false
+              ]
+            ],
+            12,
+            "DE",
+            [
+              "DE",
+              "ED"
+            ]
+          ],
+          "action_legal": true,
+          "static_top_match": false,
+          "root_fallback_applied": false
+        },
+        "on": {
+          "wall_ms": 123.75289993360639,
+          "native_call_ms": 2.6178997941315174,
+          "root_movegen_ms": 1.0109,
+          "root_movegen_interrupted": true,
+          "movegen_interrupted": true,
+          "root_legal_moves_stat": 1433,
+          "cap_hit": true,
+          "action": [
+            "play",
+            [],
+            [
+              [
+                14,
+                3,
+                "L",
+                false
+              ],
+              [
+                14,
+                4,
+                "O",
+                false
+              ],
+              [
+                14,
+                5,
+                "R",
+                false
+              ],
+              [
+                14,
+                6,
+                "I",
+                false
+              ],
+              [
+                14,
+                7,
+                "D",
+                false
+              ]
+            ],
+            33,
+            "FLORID",
+            [
+              "FLORID"
+            ]
+          ],
+          "action_legal": true,
+          "static_top_match": true,
+          "root_fallback_applied": true
+        }
+      },
+      "live": {
+        "cap_ms": 1200.0,
+        "total_ms": 1200.0,
+        "reserve_ms": 300.0,
+        "static_top": [
+          "play",
+          [],
+          [
+            [
+              14,
+              3,
+              "L",
+              false
+            ],
+            [
+              14,
+              4,
+              "O",
+              false
+            ],
+            [
+              14,
+              5,
+              "R",
+              false
+            ],
+            [
+              14,
+              6,
+              "I",
+              false
+            ],
+            [
+              14,
+              7,
+              "D",
+              false
+            ]
+          ],
+          33,
+          "FLORID",
+          [
+            "FLORID"
+          ]
+        ],
+        "off": {
+          "wall_ms": 927.2928999271244,
+          "native_call_ms": 904.4147999957204,
+          "root_movegen_ms": 3.9463,
+          "root_movegen_interrupted": false,
+          "movegen_interrupted": false,
+          "root_legal_moves_stat": 0,
+          "cap_hit": true,
+          "action": [
+            "play",
+            [],
+            [
+              [
+                14,
+                3,
+                "L",
+                false
+              ],
+              [
+                14,
+                4,
+                "O",
+                false
+              ],
+              [
+                14,
+                5,
+                "R",
+                false
+              ],
+              [
+                14,
+                6,
+                "I",
+                false
+              ],
+              [
+                14,
+                7,
+                "D",
+                false
+              ]
+            ],
+            33,
+            "FLORID",
+            [
+              "FLORID"
+            ]
+          ],
+          "action_legal": true,
+          "static_top_match": true,
+          "root_fallback_applied": false
+        },
+        "on": {
+          "wall_ms": 924.079000018537,
+          "native_call_ms": 901.6017999965698,
+          "root_movegen_ms": 4.5507,
+          "root_movegen_interrupted": false,
+          "movegen_interrupted": true,
+          "root_legal_moves_stat": 0,
+          "cap_hit": true,
+          "action": [
+            "play",
+            [],
+            [
+              [
+                0,
+                13,
+                "D",
+                false
+              ],
+              [
+                1,
+                13,
+                "O",
+                false
+              ],
+              [
+                2,
+                13,
+                "S",
+                false
+              ]
+            ],
+            38,
+            "DOS",
+            [
+              "DOS",
+              "JO",
+              "ZAS"
+            ]
+          ],
+          "action_legal": true,
+          "static_top_match": false,
+          "root_fallback_applied": false
+        }
+      },
+      "stress_control_matches_m581": true
+    },
+    {
+      "key": "333054:14:12",
+      "exact_legal_play_count": 903,
+      "frozen_m581_control_action": [
+        "play",
+        [],
+        [
+          [
+            0,
+            0,
+            "A",
+            false
+          ],
+          [
+            0,
+            1,
+            "N",
+            false
+          ]
+        ],
+        8,
+        "AN",
+        [
+          "AN",
+          "NA"
+        ]
+      ],
+      "stress": {
+        "cap_ms": 1.0,
+        "total_ms": 6000.0,
+        "reserve_ms": 0.0,
+        "static_top": [
+          "play",
+          [],
+          [
+            [
+              0,
+              12,
+              "G",
+              false
+            ],
+            [
+              1,
+              12,
+              "R",
+              false
+            ],
+            [
+              2,
+              12,
+              "A",
+              false
+            ],
+            [
+              3,
+              12,
+              "T",
+              false
+            ],
+            [
+              5,
+              12,
+              "N",
+              false
+            ],
+            [
+              6,
+              12,
+              "G",
+              false
+            ],
+            [
+              7,
+              12,
+              "S",
+              false
+            ]
+          ],
+          74,
+          "GRATINGS",
+          [
+            "GRATINGS"
+          ]
+        ],
+        "off": {
+          "wall_ms": 27.421799954026937,
+          "native_call_ms": 6.165300030261278,
+          "root_movegen_ms": 2.6607,
+          "root_movegen_interrupted": false,
+          "movegen_interrupted": false,
+          "root_legal_moves_stat": 0,
+          "cap_hit": true,
+          "action": [
+            "play",
+            [],
+            [
+              [
+                0,
+                0,
+                "A",
+                false
+              ],
+              [
+                0,
+                1,
+                "N",
+                false
+              ]
+            ],
+            8,
+            "AN",
+            [
+              "AN",
+              "NA"
+            ]
+          ],
+          "action_legal": true,
+          "static_top_match": false,
+          "root_fallback_applied": false
+        },
+        "on": {
+          "wall_ms": 94.08019995316863,
+          "native_call_ms": 2.41469987668097,
+          "root_movegen_ms": 1.0099,
+          "root_movegen_interrupted": true,
+          "movegen_interrupted": true,
+          "root_legal_moves_stat": 903,
+          "cap_hit": true,
+          "action": [
+            "play",
+            [],
+            [
+              [
+                0,
+                12,
+                "G",
+                false
+              ],
+              [
+                1,
+                12,
+                "R",
+                false
+              ],
+              [
+                2,
+                12,
+                "A",
+                false
+              ],
+              [
+                3,
+                12,
+                "T",
+                false
+              ],
+              [
+                5,
+                12,
+                "N",
+                false
+              ],
+              [
+                6,
+                12,
+                "G",
+                false
+              ],
+              [
+                7,
+                12,
+                "S",
+                false
+              ]
+            ],
+            74,
+            "GRATINGS",
+            [
+              "GRATINGS"
+            ]
+          ],
+          "action_legal": true,
+          "static_top_match": true,
+          "root_fallback_applied": true
+        }
+      },
+      "live": {
+        "cap_ms": 1200.0,
+        "total_ms": 1200.0,
+        "reserve_ms": 300.0,
+        "static_top": [
+          "play",
+          [],
+          [
+            [
+              0,
+              12,
+              "G",
+              false
+            ],
+            [
+              1,
+              12,
+              "R",
+              false
+            ],
+            [
+              2,
+              12,
+              "A",
+              false
+            ],
+            [
+              3,
+              12,
+              "T",
+              false
+            ],
+            [
+              5,
+              12,
+              "N",
+              false
+            ],
+            [
+              6,
+              12,
+              "G",
+              false
+            ],
+            [
+              7,
+              12,
+              "S",
+              false
+            ]
+          ],
+          74,
+          "GRATINGS",
+          [
+            "GRATINGS"
+          ]
+        ],
+        "off": {
+          "wall_ms": 938.9404999092221,
+          "native_call_ms": 916.9912999495864,
+          "root_movegen_ms": 2.656,
+          "root_movegen_interrupted": false,
+          "movegen_interrupted": false,
+          "root_legal_moves_stat": 0,
+          "cap_hit": true,
+          "action": [
+            "play",
+            [],
+            [
+              [
+                0,
+                12,
+                "G",
+                false
+              ],
+              [
+                1,
+                12,
+                "R",
+                false
+              ],
+              [
+                2,
+                12,
+                "A",
+                false
+              ],
+              [
+                3,
+                12,
+                "T",
+                false
+              ],
+              [
+                5,
+                12,
+                "N",
+                false
+              ],
+              [
+                6,
+                12,
+                "G",
+                false
+              ],
+              [
+                7,
+                12,
+                "S",
+                false
+              ]
+            ],
+            74,
+            "GRATINGS",
+            [
+              "GRATINGS"
+            ]
+          ],
+          "action_legal": true,
+          "static_top_match": true,
+          "root_fallback_applied": false
+        },
+        "on": {
+          "wall_ms": 923.9088001195341,
+          "native_call_ms": 901.6239000484347,
+          "root_movegen_ms": 3.1943,
+          "root_movegen_interrupted": false,
+          "movegen_interrupted": true,
+          "root_legal_moves_stat": 0,
+          "cap_hit": true,
+          "action": [
+            "play",
+            [],
+            [
+              [
+                0,
+                12,
+                "G",
+                false
+              ],
+              [
+                1,
+                12,
+                "R",
+                false
+              ],
+              [
+                2,
+                12,
+                "A",
+                false
+              ],
+              [
+                3,
+                12,
+                "T",
+                false
+              ],
+              [
+                5,
+                12,
+                "N",
+                false
+              ],
+              [
+                6,
+                12,
+                "G",
+                false
+              ],
+              [
+                7,
+                12,
+                "S",
+                false
+              ]
+            ],
+            74,
+            "GRATINGS",
+            [
+              "GRATINGS"
+            ]
+          ],
+          "action_legal": true,
+          "static_top_match": true,
+          "root_fallback_applied": false
+        }
+      },
+      "stress_control_matches_m581": true
+    }
+  ]
+}

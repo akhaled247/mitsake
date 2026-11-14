@@ -1,0 +1,81 @@
+{
+  "experiment_id": "M-375",
+  "hypothesis_id": "HY-M375",
+  "status": "PREREGISTERED_IMPLEMENTATION_FROZEN",
+  "seed_block": [
+    20266599,
+    20266600,
+    20266601,
+    20266602,
+    20266603,
+    20266604,
+    20266605,
+    20266606,
+    20266607,
+    20266608,
+    20266609,
+    20266610,
+    20266611,
+    20266612,
+    20266613,
+    20266614,
+    20266615,
+    20266616,
+    20266617,
+    20266618,
+    20266619,
+    20266620,
+    20266621,
+    20266622,
+    20266623,
+    20266624,
+    20266625,
+    20266626,
+    20266627,
+    20266628,
+    20266629,
+    20266630,
+    20266631,
+    20266632,
+    20266633,
+    20266634,
+    20266635,
+    20266636,
+    20266637,
+    20266638
+  ],
+  "worlds_per_root": 64,
+  "minimum_complete_roots": 8,
+  "bag_count_range": [
+    1,
+    20
+  ],
+  "combined_rack_sizes": [
+    7,
+    8
+  ],
+  "selected_roots_per_game": 1,
+  "no_reuse": [
+    "M-374 partial trace/panel/roots/outcomes",
+    "M-373 roots/outcomes"
+  ],
+  "primary": "Median over complete roots of fraction of candidate pairs with Var(shared difference) < Var(i)+Var(j); threshold >0.5; descriptive only",
+  "bootstrap": {
+    "replicates": 10000,
+    "seed": 3750001
+  },
+  "files": {
+    "preregistration": "M-375_bag_positive_return_covariance_preregistration.md",
+    "analyzer": "mitsake/scripts/m375_bag_positive_return_covariance.py"
+  },
+  "frozen_sha256": {
+    "analyzer": "c9eae75ca01dfef3c8545a4a8cc9ff20c8ee6b42dbe84b032a8c352924fa6da3",
+    "panel_runner": "81f93667756ab738555c1847ed38e154941d978e6c828480099d1084e781c730",
+    "m310_live_audit": "719c2135d712ccce5a6983ea4010f6dc2c3a812dd6dccfb309c1fc9204b5a124",
+    "m310_candidate_audit": "bf6af16954ffb99bebd02ad61e1ded91dacc4fa785228ed4aeea69dd08163f7a",
+    "native_bridge": "a9aff60effd551b340c77acdb6b7a661eda907b1334651431856f210c1964665",
+    "native_search": "221ce104de535cba66688d34a200551a1b6a683e7e5ab760bbc1341183368d79",
+    "native_lib": "d2eb36196bdf64494cb93565fbd391ede30a9dfd9c6b72c71d1ebd45ffbc2941",
+    "macondo": "ac5aced7a012e834bdc17396c8f4d0b2846df1798d6605f2a7eaec4883b91264"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "experiment_id": "M-430",
+  "status": "passed",
+  "test_split_opened": false,
+  "baseline_failures": {
+    "python_override_score": 19,
+    "oracle_expected": 5,
+    "rust_fixture_value_before_fix": 1,
+    "rust_oracle_expected": -9
+  },
+  "treatment": "Python and Rust root loops now maximize/minimize according to (state.turn == root_player); bounded Rust and diagnostic root probe aligned.",
+  "verification": {
+    "rust_opposite_perspective_oracle_test": "passed",
+    "rust_bounded_exact_tests": "3/3 passed",
+    "python_endgame_oracle_and_rust_parity": "8/8 passed after release rebuild",
+    "normal_side_to_move_exact_path": "included in passing parity/oracle suites"
+  },
+  "promotion": "none",
+  "champion_or_default_changed": false
+}

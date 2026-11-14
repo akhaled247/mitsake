@@ -1,0 +1,88 @@
+{
+  "experiment_id": "M-427",
+  "state": [
+    20267171,
+    10
+  ],
+  "target_move": [
+    "play",
+    [
+      [
+        1,
+        3,
+        "E",
+        false
+      ],
+      [
+        3,
+        3,
+        "O",
+        true
+      ]
+    ],
+    22
+  ],
+  "root_score": -38,
+  "root_nodes": 172004,
+  "root_elapsed_seconds": 9.194856100017205,
+  "root_best_move": [
+    19,
+    "NETS",
+    6,
+    2,
+    "H",
+    [
+      [
+        6,
+        2,
+        13,
+        false
+      ],
+      [
+        6,
+        3,
+        4,
+        false
+      ],
+      [
+        6,
+        4,
+        19,
+        false
+      ],
+      [
+        6,
+        5,
+        18,
+        true
+      ]
+    ],
+    [
+      "NETS",
+      "WE",
+      "KIT",
+      "IDS"
+    ]
+  ],
+  "root_is_pass": false,
+  "probe": {
+    "action_found": true,
+    "action_index": 887,
+    "apply_succeeded": true,
+    "alpha_in": -38,
+    "beta_in": 1000000000,
+    "alpha_after_probe": -38,
+    "beta_after_probe": 1000000000,
+    "memo_value": null,
+    "memo_bound": null,
+    "returned_value": -57,
+    "root_best_before": -38,
+    "root_best_after": -38
+  },
+  "fresh_child_value": -24,
+  "fresh_child_nodes": 928,
+  "consistency": "INCONSISTENT",
+  "reproduction_note": "Initial unfrozen launch is excluded. Identical result reproduced after implementation, runner, preregistration and source hashes were frozen and verified.",
+  "status": "root_search_consistent_with_correct_child_value",
+  "correction": "M-427 fresh_child_value -24 was computed by maximizing for the original player while the opponent was to move. M-428 correct child value is -58. Root-window return -57 is a valid upper bound for a minimizing child under alpha -38; it is not evidence of bound corruption."
+}

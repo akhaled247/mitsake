@@ -1,0 +1,30 @@
+{
+  "experiment_id": "M-507",
+  "freeze_version": 2,
+  "status": "CORRECTED_TRANSITION_PARITY_AND_FEASIBILITY_PASS_NO_STRENGTH_EVIDENCE",
+  "date": "2026-11-13",
+  "supersedes": "M-507_native_parity_freeze.json",
+  "hash_algorithm": "SHA-256",
+  "files": {
+    "mitsake/scrabble_native/src/search.rs": "f67f991eb8f891b268ba5fdc25b17e60dd965b463470929d4379d5ec4bd0e755",
+    "mitsake/scrabble_native/src/lib.rs": "e3b74e27687bb820fd0908de556b19908a0a75ca635d5b2b3aa5fb1b757df78b",
+    "mitsake/tests/test_counter_search.py": "77b53131b727d6d9d50542cc7ee12697f5e873f9bd3d3814f1c1a520c833112d",
+    "mitsake/scripts/m507_counter_search_source_audit.py": "80ecaef9ade8f0ae864633e20f84170f38672f8ebad432461bcc3ca8b1fd9dc3",
+    "mitsake/scripts/m507_expected_counter_smoke.py": "f65597ababc05a407335e69ee895f4d0c2b23165155a8438ab521509638bd073",
+    "ai-vault-scrabble/AI_Vault/experiments/M-507_root_refill_order_amendment.md": "d7a7d0f97b3d9b7581f3cb3dabe4cfa34a766adc3978ecbd87ca599e214e6ec2",
+    "ai-vault-scrabble/AI_Vault/experiments/M-507_counter_search_information_set_repair_preregistration.md": "4d604aafcc0576af967cdfd03aff8d0469010b85cc8ada60156e0a8484c8d87c",
+    "ai-vault-scrabble/AI_Vault/experiments/M-507_native_reply_parity_results_v2.json": "49b1b2b00ba49a04d165acf1e4eec79c88a88b67de8cb0d64fdf0fb7558ad32d",
+    "ai-vault-scrabble/AI_Vault/experiments/M-507_source_audit.json": "638c85453913adaa648931c80808633a73af48bc94f19aff77c54f1ca45f30f5",
+    "ai-vault-scrabble/AI_Vault/experiments/M-507_expected_counter_smoke.json": "ede07023eddb456811c7ec17d23528b9581fa507667e2ea459f816e0164b710c"
+  },
+  "native_extension_binary_sha256": "582a23aa3ef998f6716cbbf20c175e424f1c388d1e854ce787c1ec34a0b66846",
+  "verification": {
+    "cargo_check_release": "passed",
+    "maturin_develop_release": "passed",
+    "native_python_fixed_world_parity": "passed at 1e-9",
+    "source_order_audit": "passed",
+    "focused_tests": "3 passed",
+    "fixed_state_smoke": "2 full trials; 0 fallback; no cap hit"
+  },
+  "interpretation": "All evidence is transition correctness/feasibility only; no competitive strength inference."
+}

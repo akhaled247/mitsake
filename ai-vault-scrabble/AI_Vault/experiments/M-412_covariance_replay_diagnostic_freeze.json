@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "experiment_id": "M-412-COVARIANCE-REPLAY",
+  "revision": "pre-replay source and input freeze",
+  "roots": 30,
+  "holdout_worlds_per_root": 128,
+  "root_cap_seconds": 180,
+  "whole_run_cap_seconds": 1800,
+  "interpretation_limit": "post hoc descriptive replay only",
+  "files": [
+    {
+      "role": "diagnostic_preregistration",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-412_covariance_replay_diagnostic_preregistration.md",
+      "sha256": "0984190fa717b40fda8ff287d4f4bdb2810b557848eb8378ef834b20e77d778e"
+    },
+    {
+      "role": "diagnostic_runner",
+      "path": "mitsake/scripts/m412_covariance_replay_diagnostic.py",
+      "sha256": "0b15d3c3979b6783e8fe7b3b59b7cc9b3161cae316b171de35f7d02313f3624e"
+    },
+    {
+      "role": "holdout_seed_runner",
+      "path": "mitsake/scripts/m412_paired_knowledge_gradient_allocator.py",
+      "sha256": "967757dd27da2f2ba57d054a95db8b1574840ec7a6477ea78464b272aa75b11f"
+    },
+    {
+      "role": "root_selector",
+      "path": "mitsake/scripts/m411_multiphase_paired_racing_interaction.py",
+      "sha256": "b9436fb183883dd3296b516d0b0204e2e902ceb60d41388cb33a86d582f633cf"
+    },
+    {
+      "role": "evaluator_sampler",
+      "path": "mitsake/scripts/m377_paired_sequential_move_identification.py",
+      "sha256": "dade1e601c7a97f926c8f9894b7d6849b81e3500e8e8d522dcf92bc5a25ecd17"
+    },
+    {
+      "role": "root_helpers",
+      "path": "mitsake/scripts/m410_early_phase_paired_racing_transfer.py",
+      "sha256": "cbd9b3bef290cab6af56b159c16f26d7c66551606d2cac67ce3920b0cf07ac69"
+    },
+    {
+      "role": "audit_helpers",
+      "path": "mitsake/scripts/m310_candidate_audit.py",
+      "sha256": "bf6af16954ffb99bebd02ad61e1ded91dacc4fa785228ed4aeea69dd08163f7a"
+    },
+    {
+      "role": "primary_result",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-412_paired_knowledge_gradient_allocator_results.json",
+      "sha256": "f551292a382a0f5270a82c8fd3c638c61d0b01fe57a16931b85e5028a35e5f5b"
+    },
+    {
+      "role": "trace",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/traces/M-386_observation_20266819.jsonl",
+      "sha256": "9e19b76bc058db0492570418110d33b795d4e131732f626ffaeb346e50ba2ea6"
+    },
+    {
+      "role": "audit",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-310_live_data_audit_20266819_M386.json",
+      "sha256": "b443fbc18e7cc006d8b00dc75c75da3c6c31195943d432bade5a3d7183ed3345"
+    },
+    {
+      "role": "lexicon",
+      "path": "mitsake/lexicons/nwl23.txt",
+      "sha256": "fe303b9bee29cfe56415913e8c16bdc7c457631297bb1b74d242b16461dd540b"
+    },
+    {
+      "role": "native_extension",
+      "path": "mitsake/.venv/Lib/site-packages/scrabble_native/scrabble_native.cp313-win_amd64.pyd",
+      "sha256": "4a8c8d90d618f52f7b3fd1d076f0d2079f8f51ae81b2186901d2c65ac8fb8422"
+    }
+  ],
+  "outputs_confirmed_absent": [
+    "ai-vault-scrabble/AI_Vault/experiments/M-412_covariance_replay_diagnostic_results.json",
+    "ai-vault-scrabble/AI_Vault/experiments/M-412_covariance_replay_diagnostic_results.json.progress.jsonl"
+  ],
+  "pre_measurement_failures": [
+    {
+      "stage": "launcher import",
+      "cause": "direct script invocation omitted repository root from sys.path",
+      "evaluations": 0,
+      "output_created": false,
+      "resolution": "add repository root to sys.path; re-freeze before replay"
+    }
+  ]
+}

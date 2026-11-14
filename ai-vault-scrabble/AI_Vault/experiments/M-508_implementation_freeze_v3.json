@@ -1,0 +1,55 @@
+{
+  "experiment_id": "M-508",
+  "freeze_version": 3,
+  "status": "FROZEN_PRE_CORRECTED_WITH_REPLACEMENT_RUN",
+  "date": "2026-11-13",
+  "supersedes": "M-508_implementation_freeze_v2.json",
+  "hash_algorithm": "SHA-256",
+  "files": {
+    "mitsake/scripts/m508_eight_world_accuracy.py": "3040c4aa586e6a28859dba6177e5f191ce12bc59f95bbec2c3fb9d5365d25967",
+    "mitsake/scrabble_engine/game.py": "67c2c7c0abf4aaf7b029b617668a827097591eb0b5c823d78710f23a8367b96c",
+    "mitsake/scrabble_engine/agents.py": "3c6ac4d59f6c54a2173da5d4f2e1ce2f533dd66b03f47cbd117e89d671231d1c",
+    "mitsake/scrabble_engine/board.py": "418dbf7b346bc37321d3b7d883c233fb1f8f5961874b16e3bc5844b625630d5b",
+    "mitsake/scrabble_engine/moves.py": "8306a58d39e1cc090d46ddec0078e81c67e4e233ec37ac188a3574d8579f5a22",
+    "mitsake/scrabble_engine/tiles.py": "84e67115f418dc058b718207ab5c11ba550745a053bf5b90450b6c75e0166c36",
+    "mitsake/scrabble_engine/lexicon.py": "2c7366125387af1aee779e4f392153e4126d158a0a2b90a1cbce62020082d0e0",
+    "mitsake/scrabble_native/src/search.rs": "284c9e4a13a3e5f7caf61963db8821858ce394874ed0e23c76a0d6652b7f2ca6",
+    "mitsake/scrabble_native/src/lib.rs": "e3b74e27687bb820fd0908de556b19908a0a75ca635d5b2b3aa5fb1b757df78b",
+    "mitsake/scrabble_native/Cargo.toml": "ec209177ac354406c2f55ee8a5b3bd5ec730772fba66717baf31099308bd099e",
+    "mitsake/scrabble_native/Cargo.lock": "56331b9f3330f53bb928de99967b68c6b67ceec335e90e8da6ed4617b85f5c44",
+    "mitsake/lexicons/nwl23.txt": "fe303b9bee29cfe56415913e8c16bdc7c457631297bb1b74d242b16461dd540b",
+    "ai-vault-scrabble/AI_Vault/experiments/M-508_eight_world_response_accuracy_preregistration.md": "b064d92697249d2531678d5272fabb51e53a392f03074b28243e36df53b8390f",
+    "ai-vault-scrabble/AI_Vault/experiments/M-508_sampling_support_amendment.md": "7e230f33fb09502d7c8e9a9ff04991025eef21cbd43853fed3d23ebc9fe34157",
+    "ai-vault-scrabble/AI_Vault/experiments/M-508_runtime_control_deviation.md": "8ec34a49da5991455de43129ff87e1c00128f4a117b47dfbdca25736cebbf1a2",
+    "ai-vault-scrabble/AI_Vault/experiments/M-508_eight_world_accuracy_results.json": "7107ddff600c28ec0fc582d6f01dab173e273085e899870121be887fa9825a66",
+    "ai-vault-scrabble/AI_Vault/experiments/M-509_retirement.md": "12d6fe8137f7de541123b0b22b9aef042055d40328069558f2f66576592785fc"
+  },
+  "native_extension_binary_sha256": "a723d45a6c0bda2a407ff9d2a114ac09e78a944dc8214c2b66ed6b197238af9f",
+  "runtime": {
+    "python": "3.13.14 (tags/v3.13.14:fd17997, Jun 10 2026, 13:03:48) [MSC v.1944 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26200-SP0"
+  },
+  "procedure": {
+    "seeds": [
+      5071000,
+      5071001,
+      5071002,
+      5071003,
+      5071004,
+      5071005,
+      5071006,
+      5071007
+    ],
+    "plies": [
+      6,
+      18
+    ],
+    "public_states": 16,
+    "worlds_per_state": 512,
+    "world_sampling": "independent uniform permutations with replacement across trials; sequential tile draws without replacement within each world",
+    "eight_world_arm": "first 8 shared orders",
+    "reference_arm": "all 512 shared orders",
+    "wall_cap_seconds": 300,
+    "no_partial_accuracy_aggregation": true
+  }
+}

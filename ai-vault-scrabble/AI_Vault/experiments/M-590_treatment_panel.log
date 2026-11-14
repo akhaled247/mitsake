@@ -1,0 +1,37 @@
+Traceback (most recent call last):
+  File "C:\GitHub\scrabble\mitsake\scripts\ex043_macondo_panel.py", line 681, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "C:\GitHub\scrabble\mitsake\scripts\ex043_macondo_panel.py", line 493, in main
+    row = play_search_vs_macondo(
+        lexicon,
+    ...<67 lines>...
+        preserve_agent_racks_across_seat_swap=args.preserve_agent_racks,
+    )
+  File "C:\GitHub\scrabble\mitsake\scrabble_engine\macondo_match.py", line 351, in play_search_vs_macondo
+    play_match(
+    ~~~~~~~~~~^
+        game,
+        ^^^^^
+    ...<9 lines>...
+        ),
+        ^^
+    )
+    ^
+  File "C:\GitHub\scrabble\mitsake\scrabble_engine\game.py", line 399, in play_match
+    move = agent.choose(game.public_view())
+  File "C:\GitHub\scrabble\mitsake\scrabble_engine\agents.py", line 1516, in choose
+    move = self._choose_impl(view)
+  File "C:\GitHub\scrabble\mitsake\scrabble_engine\agents.py", line 1731, in _choose_impl
+    move = native_search_choose_depth2(view, self, stats=stats)
+  File "C:\GitHub\scrabble\mitsake\scrabble_engine\native_bridge.py", line 664, in native_search_choose_depth2
+    scrabble_native.search_choose_depth2(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        pack_board_cells(view.board),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<61 lines>...
+        bool(getattr(agent, "diagnostic_response_cache_probe", False)),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+ValueError: equity4_score8

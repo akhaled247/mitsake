@@ -1,0 +1,7 @@
+# Session 265 - M554 signaling mechanism reproduction
+
+M554 reproduced a published NWL2023 pre-endgame signaling example. Mitsake replayed 27 GCG moves with all scores matching; the exact board had 84 played tiles. Both DITZ roots at 8K/H11, the Z placements at N8/H14, and the N2/14B JELL replies were checked; legal continuation placements were generated. Solving the source's 2x2 matrix produced 2/3 probabilities, value -1/3, and equilibrium gap 1.1e-16. The source matrix is encoded from the paper's continuation analysis, not independently derived by a full game-tree solver.
+
+Primary sources: https://timothychow.net/scrabble.pdf (Aug 2025), https://timothychow.net/EquilibriumPuzzle_extended.pdf. The source uses a constructed final-round position, perfect play, and prize equity; it explicitly ignores spread. No general strength claim. The broader EX-241 MCCFR response package was a significant loss (-54.8 paired treatment/control mean), and remains closed. The existing exact solver requires bag empty; that boundary is the next source audit. No defaults/champion changes.
+
+Artifacts: M554 preregistration, implementation freeze + retry1 freeze/amendment, script, raw JSON, integrity audit, and results report under `experiments/`. No new seeds consumed. Next route: M555 low-bag information-set solver discovery; compare against spread-valued exact references before any competitive panel.

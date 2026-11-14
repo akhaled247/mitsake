@@ -35,11 +35,25 @@ _SEARCH_DIAG_KEYS = (
     "decision_deadline_overrun_count",
     "decision_deadline_overrun_gt100ms_count",
     "decision_deadline_overrun_ms_max",
+    "depth2_decision_budget_records",
     "root_playout_trials",
     "search_rollout_elapsed_ms",
     "mean_search_ms_per_decision",
     "root_gen_seconds_total",
     "root_gen_seconds_by_decision",
+    "root_movegen_ms_by_decision",
+    "native_search_call_ms_by_decision",
+    "full_decision_wall_ms_by_decision",
+    "root_movegen_ms_total",
+    "root_movegen_ms_per_decision",
+    "native_search_call_ms_total",
+    "native_search_call_ms_per_decision",
+    "full_decision_wall_ms_total",
+    "full_decision_wall_ms_per_decision",
+    "native_post_root_ms_total",
+    "native_post_root_ms_per_decision",
+    "python_and_outer_ms_total",
+    "python_and_outer_ms_per_decision",
     "exact_endgame_solves",
     "exact_endgame_nodes",
     "exact_endgame_seconds",
@@ -168,18 +182,23 @@ def merge_external_scores(
     search_depth2_pure_trials: bool = False,
 ) -> dict[str, Any]:
     """Build match_eval-shaped report: agent_a=search (us), agent_b=external opponent."""
-    by_seed = {int(g["seed"]): g for g in external_games}
     seeds = manifest["game_seeds"]
-    if set(by_seed) != set(seeds):
-        missing = sorted(set(seeds) - set(by_seed))
-        extra = sorted(set(by_seed) - set(seeds))
-        raise ValueError(f"seed mismatch missing={missing} extra={extra}")
+    if manifest.get("seat_swap_pairs"):
+        if len(external_games) != len(seeds) or [int(g["seed"]) for g in external_games] != seeds:
+            raise ValueError("paired seat-swap result seeds do not match manifest order")
+        indexed_games = zip(seeds, external_games)
+    else:
+        by_seed = {int(g["seed"]): g for g in external_games}
+        if set(by_seed) != set(seeds):
+            missing = sorted(set(seeds) - set(by_seed))
+            extra = sorted(set(by_seed) - set(seeds))
+            raise ValueError(f"seed mismatch missing={missing} extra={extra}")
+        indexed_games = ((seed, by_seed[seed]) for seed in seeds)
 
     outcomes: list[float] = []
     spreads: list[int] = []
     records: list[dict[str, Any]] = []
-    for index, game_seed in enumerate(seeds):
-        row = by_seed[game_seed]
+    for index, (game_seed, row) in enumerate(indexed_games):
         score_a = int(row["score_search"])
         score_b = int(row["score_opponent"])
         first_is_a = index % 2 == 0
@@ -261,6 +280,9 @@ def merge_external_scores(
             "search_depth2_pure_trials": search_depth2_pure_trials,
         }
     )
+    if manifest.get("seat_swap_pairs"):
+        report["seat_swap_pairs"] = True
+        report["rng_contract"] = manifest["rng_contract"]
     diag = aggregate_search_diagnostics(records)
     if diag:
         report["search_diagnostics"] = diag

@@ -1,0 +1,32 @@
+{
+  "experiment_id": "M-576",
+  "status": "FROZEN_BEFORE_COLLECTION",
+  "purpose": "capped native stage attribution on eight reused local states; diagnostic only",
+  "head": "d274889",
+  "configuration": {
+    "state_selection": "top eight M341 median_response_ms, descending",
+    "repeats_per_state": 3,
+    "warmups_per_state": 1,
+    "candidates": 12,
+    "trials": 8,
+    "rollout_depth": 2,
+    "rollout_depth_ms_cap": 1200,
+    "total_decision_deadline_ms": 1200,
+    "search_decision_deadline_reserve_ms": 300,
+    "candidate_pool": "equity_score_union",
+    "opponent_rack_model": "uniform",
+    "search_cooperative_movegen_deadline": false,
+    "diagnostic_depth2_stage_timing": true
+  },
+  "hashes": {
+    "mitsake/scripts/m576_deadline_stage_profile.py": "8854eaae0a8dad337e69f61984ce6807519cd8352abf2ff981b31b58b9dc7453",
+    "mitsake/scrabble_engine/agents.py": "e5d58960c62294afed553c4a8f89e7ad435247327f80c83f72f160de95f5dc97",
+    "mitsake/scrabble_engine/native_bridge.py": "70dfeeaab9e4edecf65cf694833abd7bc711c51ee32c50930b2943719972bacb",
+    "mitsake/scrabble_engine/search_stats.py": "3cafda4fbc85a87d210a3bfbf7267fd860d0d7c20d686ceeb56531d20eb40605",
+    "mitsake/scrabble_native/src/lib.rs": "02f2c078f23eb6bf7e75991204cfd33d0e9a931f0fcc61c78cd659ca97597fef",
+    "mitsake/scrabble_native/src/search.rs": "1191ac64555c670b6584d43d9ebdf2e813774264e842a6c1fd817eadce64c22c",
+    "mitsake/scripts/m312_posterior_phase_audit.py": "e12797b1845ed3c29bd8093e94c2c26fa8c5ad239e38e79c96139982653fd37d",
+    "mitsake/scripts/m333_adaptive_posterior.py": "24bbe9387d280c3cd20cd77cd32f12545e76c59c25921bcad7b26f740f618e36d"
+  },
+  "preregistration": "ai-vault-scrabble/AI_Vault/experiments/M-576_capped_native_stage_attribution_preregistration.md"
+}

@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "experiment_id": "M-386",
+  "status": "POSITION_CONFIRMATION_SIGNAL",
+  "interpretation_limit": "Fresh-position move-identification evidence only; not playing-strength or promotion evidence.",
+  "completion": {
+    "seed_block": [
+      20266819,
+      20266858
+    ],
+    "selected_roots": 40,
+    "complete_roots": 40,
+    "incomplete_roots": [],
+    "unique_root_ids": 40,
+    "all_methods_exact_96_calls": true,
+    "root_analysis_elapsed_seconds_sum": 3417.810759099433,
+    "analysis_cap_seconds": 10800
+  },
+  "audit": {
+    "integrity_pass": true,
+    "scheduled_games": 40,
+    "completed_valid_games": 40,
+    "unseen_multiset_checks_passed": 477,
+    "privacy_violations": 0,
+    "excluded_games": 0
+  },
+  "primary": {
+    "contrast": "paired_sequential_minus_independent_uniform_mean_holdout_regret",
+    "mean": -3.1960294931979205,
+    "bootstrap_95": [
+      -4.957105661212063,
+      -1.5338540042723707
+    ],
+    "bootstrap_resamples": 10000,
+    "bootstrap_seed": 3860001,
+    "signal_rule": "mean <= -2 and bootstrap upper < 0",
+    "signal_observed": true
+  },
+  "methods": {
+    "independent_uniform": {
+      "mean_holdout_regret": 4.40765693136841,
+      "median_holdout_regret": 1.4784277330400073,
+      "oracle_match_rate": 0.425,
+      "mean_evaluations": 96.0,
+      "mean_elapsed_seconds": 2.383074279996799
+    },
+    "paired_uniform": {
+      "mean_holdout_regret": 2.4086794900376844,
+      "median_holdout_regret": 0.0,
+      "oracle_match_rate": 0.625,
+      "mean_evaluations": 96.0,
+      "mean_elapsed_seconds": 2.336149979988113
+    },
+    "independent_sequential": {
+      "mean_holdout_regret": 2.719304783228199,
+      "median_holdout_regret": 0.0,
+      "oracle_match_rate": 0.575,
+      "mean_evaluations": 96.0,
+      "mean_elapsed_seconds": 2.3478115125151815
+    },
+    "paired_sequential": {
+      "mean_holdout_regret": 1.2116274381704897,
+      "median_holdout_regret": 0.0,
+      "oracle_match_rate": 0.7,
+      "mean_evaluations": 96.0,
+      "mean_elapsed_seconds": 2.271118174993899
+    }
+  },
+  "verification": {
+    "integrity_audit_passed": true,
+    "audit_scheduled_and_valid_games_40": true,
+    "audit_unseen_checks_477": true,
+    "audit_privacy_violations_zero": true,
+    "selected_and_complete_roots_40": true,
+    "incomplete_roots_zero": true,
+    "unique_root_ids_40": true,
+    "all_methods_exactly_96_calls_per_root": true,
+    "preregistered_signal_gate_passed": true,
+    "frozen_inputs_present": true
+  },
+  "provenance": {
+    "trace_sha256": "9e19b76bc058db0492570418110d33b795d4e131732f626ffaeb346e50ba2ea6",
+    "panel_sha256": "836213bd8576db9de47219b6cade789a0b6b99ab40bd73a008f454a44097899b",
+    "audit_sha256": "b443fbc18e7cc006d8b00dc75c75da3c6c31195943d432bade5a3d7183ed3345",
+    "raw_results_sha256": "fc17eb613a6319910b60c04314c5fc85cd9ce80af6d82d4234793bb3d8d6ddde",
+    "progress_journal_sha256": "826d132ce9d2f2799af21623a023a95b8139806d2bdfe2e3af1289e592b321f5",
+    "freeze_sha256": "792863c0ed1860e3a6b1506ecc8ded955ed2669164d91ed49c87e97ef345d11e",
+    "preregistration_markdown_sha256": "7893e80a56cead3a9eabc1ff63453b5bd4c4023243e35b7912d0724552f47893",
+    "preregistration_json_sha256": "f5acb1b76ceb00cc0828f3af86d5bb05c9a78b764e913dbbfb9a60dcb171311b"
+  },
+  "interpretation": "Fresh public-position move-identification result only. The panel/audit outcomes were not input to root candidate choice or regret calculations. No opponent hidden rack or future draw information was used.",
+  "reproduction": "From mitsake/: python scripts/m386_fresh_position_paired_racing.py --trace ..\\ai-vault-scrabble\\AI_Vault\\experiments\\traces\\M-386_observation_20266819.jsonl --audit ..\\ai-vault-scrabble\\AI_Vault\\experiments\\M-310_live_data_audit_20266819_M386.json --output ..\\ai-vault-scrabble\\AI_Vault\\experiments\\M-386_fresh_position_paired_racing_results.json"
+}

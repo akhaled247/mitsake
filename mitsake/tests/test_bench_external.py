@@ -5,6 +5,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+import pytest
+
 from scripts.run_bench_external import build_seed_manifest, merge_external_scores
 from scrabble_engine.search_diagnostics import aggregate_search_diagnostics
 
@@ -77,6 +79,22 @@ def test_ex043_manifest_experiment_id_default():
     from scripts.ex043_macondo_panel import DEFAULT_EX_ID
 
     assert DEFAULT_EX_ID == "EX-043"
+
+
+def test_ex043_native_warmup_loads_trie_and_reports_elapsed(monkeypatch):
+    import scrabble_engine.native_bridge as native_bridge
+    import scripts.ex043_macondo_panel as panel
+
+    seen = []
+    clock = iter((10.0, 10.0125))
+    monkeypatch.setattr(native_bridge, "_ensure_trie", lambda lexicon: seen.append(lexicon))
+    monkeypatch.setattr(panel.time, "perf_counter", lambda: next(clock))
+    lexicon = object()
+
+    elapsed_ms = panel._warm_native_search(lexicon)
+
+    assert seen == [lexicon]
+    assert abs(elapsed_ms - 12.5) < 1e-8
 
 
 def test_cli_manifest_rejects_forbidden_seed():
@@ -223,6 +241,93 @@ def test_merge_external_search_diagnostics_roundtrip():
     assert report["search_diagnostics"]["decision_deadline_overrun_gt100ms_count"] == 1
     assert report["search_diagnostics"]["decision_deadline_overrun_ms_max"] == 110.0
     assert aggregate_search_diagnostics(games)["mean_search_ms_per_decision"] == 100.0
+
+
+def test_m383_timer_residuals_and_external_merge_roundtrip():
+    games = [{
+        "seed": 20268301,
+        "score_search": 400,
+        "score_opponent": 350,
+        "search_decisions": 2,
+        "root_movegen_ms_by_decision": [10.0, 20.0],
+        "native_search_call_ms_by_decision": [40.0, 70.0],
+        "full_decision_wall_ms_by_decision": [50.0, 90.0],
+    }]
+    manifest = build_seed_manifest(
+        experiment_id="M-383-TIMER-TELEMETRY-TEST",
+        base_seed=20268301,
+        games=1,
+        opponent="macondo-simming",
+        opponent_version="test",
+        lexicon_label="nwl23",
+    )
+    report = merge_external_scores(manifest, games, git_revision=None, wall_seconds=1.0)
+    diagnostics = report["search_diagnostics"]
+    assert report["games_detail"][0]["root_movegen_ms_by_decision"] == [10.0, 20.0]
+    assert diagnostics["root_movegen_ms_total"] == 30.0
+    assert diagnostics["native_search_call_ms_total"] == 110.0
+    assert diagnostics["full_decision_wall_ms_total"] == 140.0
+    assert diagnostics["native_post_root_ms_total"] == 80.0
+    assert diagnostics["python_and_outer_ms_total"] == 30.0
+
+
+def test_m383_nested_timing_aggregation_rejects_overlap_beyond_tolerance():
+    with pytest.raises(ValueError, match="2 ms tolerance"):
+        aggregate_search_diagnostics([{
+            "search_decisions": 1,
+            "root_movegen_ms_by_decision": [20.0],
+            "native_search_call_ms_by_decision": [10.0],
+            "full_decision_wall_ms_by_decision": [30.0],
+        }])
+
+
+def test_merge_external_preserves_depth2_decision_budget_records():
+    manifest = build_seed_manifest(
+        experiment_id="M-380-TELEMETRY-TEST",
+        base_seed=20266769,
+        games=1,
+        opponent="macondo-simming",
+        opponent_version="test",
+        lexicon_label="nwl23",
+    )
+    records = [
+        {
+            "allocator": "uniform_fixed12",
+            "root_count": 12,
+            "eligible": True,
+            "root_ids": list(range(12)),
+            "candidate_visits": [8] * 12,
+            "requested_calls": 96,
+            "completed_full_calls": 96,
+            "fallback_calls": 0,
+            "cap_hit": False,
+            "decision_ms": 521.25,
+        },
+        {
+            "allocator": "uniform_fixed12",
+            "root_count": 5,
+            "eligible": False,
+            "root_ids": list(range(5)),
+            "candidate_visits": [8] * 5,
+            "requested_calls": 40,
+            "completed_full_calls": 40,
+            "fallback_calls": 0,
+            "cap_hit": False,
+            "decision_ms": 90.0,
+        },
+    ]
+    games = [
+        {
+            "seed": 20266769,
+            "score_search": 400,
+            "score_opponent": 350,
+            "depth2_decision_budget_records": records,
+        }
+    ]
+
+    report = merge_external_scores(manifest, games, git_revision=None, wall_seconds=1.0)
+
+    assert report["games_detail"][0]["depth2_decision_budget_records"] == records
 
 
 def test_merge_external_records_reply_rollout_kwargs():

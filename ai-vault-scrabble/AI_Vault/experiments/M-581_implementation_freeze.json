@@ -1,0 +1,44 @@
+{
+  "experiment_id": "M-581",
+  "status": "FROZEN_BEFORE_COLLECTION",
+  "head": "d274889",
+  "selection_rule": "exclude M576/M580 eight states; among remaining eligible states select eight largest independently reconstructed Python legal-play counts, tie by key ascending",
+  "selected_states": [
+    {"key": "333049:9:12", "legal_plays": 7942},
+    {"key": "333059:19:12", "legal_plays": 4848},
+    {"key": "333058:18:12", "legal_plays": 4451},
+    {"key": "333047:7:12", "legal_plays": 4270},
+    {"key": "333040:0:12", "legal_plays": 3793},
+    {"key": "333053:13:12", "legal_plays": 3605},
+    {"key": "333046:6:10", "legal_plays": 1433},
+    {"key": "333054:14:12", "legal_plays": 903}
+  ],
+  "configuration": {
+    "warmups_per_arm_state": 1,
+    "measured_calls_per_arm_state": 1,
+    "arms": ["cooperative movegen disabled", "cooperative movegen enabled"],
+    "candidates": 12,
+    "trials": 8,
+    "rollout_depth": 2,
+    "rollout_depth_ms_cap": 1,
+    "total_decision_deadline_ms": 6000,
+    "reserve_ms": 0,
+    "candidate_pool": "equity_score_union",
+    "opponent_rack_model": "uniform",
+    "consider_exchanges": false
+  },
+  "hashes": {
+    "mitsake/scripts/m581_cooperative_empty_root_fallback.py": "42f9ae707964acbe10183ec03be3db6587234293ab37ed4ecce056aac4830539",
+    "mitsake/scrabble_engine/agents.py": "e5d58960c62294afed553c4a8f89e7ad435247327f80c83f72f160de95f5dc97",
+    "mitsake/scrabble_engine/native_bridge.py": "70dfeeaab9e4edecf65cf694833abd7bc711c51ee32c50930b2943719972bacb",
+    "mitsake/scrabble_native/src/lib.rs": "02f2c078f23eb6bf7e75991204cfd33d0e9a931f0fcc61c78cd659ca97597fef",
+    "mitsake/scrabble_native/src/search.rs": "1191ac64555c670b6584d43d9ebdf2e813774264e842a6c1fd817eadce64c22c",
+    "mitsake/scrabble_native/src/movegen.rs": "4ba97fa98daa00c39139859e370bac62e9e84dcd1befb8df69a1d3cdf917f1f9",
+    "mitsake/scripts/m312_posterior_phase_audit.py": "e12797b1845ed3c29bd8093e94c2c26fa8c5ad239e38e79c96139982653fd37d",
+    "mitsake/scripts/m333_adaptive_posterior.py": "24bbe9387d280c3d20cd77cd32f12545e76c59c25921bcad7b26f740f618e36d",
+    "ai-vault-scrabble/AI_Vault/experiments/M-335_local_softmax_states_333040.jsonl": "04a67353f47b6f26a0bd62a6238c4bb1d8cba9839d83bab6f1b7a5d408b6e0a9",
+    "ai-vault-scrabble/AI_Vault/experiments/M-576_capped_native_stage_attribution.json": "569cac2cc416bd5be722441c62269b72cc14660ffcc06dbf4768519b21847b3d",
+    "ai-vault-scrabble/AI_Vault/experiments/M-581_cooperative_empty-root-fallback_preregistration.md": "a018d381febd5c3398e57791db39b5cef4fabe5a06443079a3a7ffb9be0fdac8"
+  },
+  "preregistration": "ai-vault-scrabble/AI_Vault/experiments/M-581_cooperative_empty-root-fallback_preregistration.md"
+}

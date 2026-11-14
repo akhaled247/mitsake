@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "experiment_id": "M-409",
+  "revision": "post-fix pre-measurement freeze",
+  "trial_ceiling": {
+    "control": 48,
+    "treatment": 4096
+  },
+  "deadline_ms": 6000,
+  "reserve_ms": 250,
+  "rollout_cap_ms": 6000,
+  "repetitions_per_state": 5,
+  "whole_run_cap_seconds": 600,
+  "native_loop_fix": "check deadline before each legacy uniform candidate trial and break when cap_hit",
+  "prior_failed_attempts": [
+    "M-409_deadline_saturating_search_results.json.progress.jsonl",
+    "M-409_deadline_saturating_search_results_v2.json.progress.jsonl",
+    "M-409_deadline_saturating_search_results_v3.json.progress.jsonl"
+  ],
+  "focused_treatment_warmup": {
+    "full_decision_wall_ms": 5782.4661,
+    "full_depth2_calls": 1435,
+    "depth1_fallback_calls": 1,
+    "cap_hit": true,
+    "deadline_overrun_ms": 0
+  },
+  "files": [
+    {
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-409_deadline_saturating_search_preregistration.md",
+      "sha256": "73c2fc19fb0aed1d6eeb900727f46d393ad414db1860de23e75f2af86ce6d9d2"
+    },
+    {
+      "path": "mitsake/scripts/m409_deadline_saturating_search_diagnostic.py",
+      "sha256": "23b9e6fbd2dbe91d63693406e2786158f34f19f575960ce437cebd9b2b65f11e"
+    },
+    {
+      "path": "mitsake/scrabble_engine/agents.py",
+      "sha256": "e883e647e6ca28fa4c1567bb1ac512a72c716b6bc19d08d8c29697da841fecaa"
+    },
+    {
+      "path": "mitsake/scrabble_engine/native_bridge.py",
+      "sha256": "4a4633a3e59c9ee7a8db2fbc357c2a3939b1edeee0070c8fb62c65580eccd114"
+    },
+    {
+      "path": "mitsake/scrabble_native/src/search.rs",
+      "sha256": "d8f0bb12b5d1d7d74942f423b00aab0be1e201f219b7a0fb511b60af5ef04332"
+    },
+    {
+      "path": "ai-vault-scrabble/AI_Vault/experiments/traces/M-407_control_20267130.jsonl",
+      "sha256": "efda8242f8cb81d07dfc28ac7e5e4e57478727d7489bd37bcb48698d8b4bf24e"
+    },
+    {
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-310_live_data_audit_20267130_M407_control.json",
+      "sha256": "5f5dfc52a4ee4c05fe2b884af6e6fc158c29092b687a08bebbc15e6e9cc29729"
+    },
+    {
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-408_m407_compute_decomposition_results.md",
+      "sha256": "ad0d533e6d74c7b427e67b69871d4c019b096b061ebcd8e3129c422e3e7abf96"
+    },
+    {
+      "path": "mitsake/lexicons/nwl23.txt",
+      "sha256": "fe303b9bee29cfe56415913e8c16bdc7c457631297bb1b74d242b16461dd540b"
+    },
+    {
+      "path": "mitsake/.venv/Lib/site-packages/scrabble_native/scrabble_native.cp313-win_amd64.pyd",
+      "sha256": "4a8c8d90d618f52f7b3fd1d076f0d2079f8f51ae81b2186901d2c65ac8fb8422"
+    }
+  ],
+  "outputs_confirmed_absent": [
+    "ai-vault-scrabble/AI_Vault/experiments/M-409_deadline_saturating_search_results_v4.json",
+    "ai-vault-scrabble/AI_Vault/experiments/M-409_deadline_saturating_search_results_v4.json.progress.jsonl"
+  ]
+}\n

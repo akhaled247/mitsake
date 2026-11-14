@@ -1,0 +1,37 @@
+{
+  "experiment_id": "M-566",
+  "status": "ANALYSIS_FREEZE_BEFORE_POSTERIOR_METRIC_EVALUATION",
+  "metric_input": "completed 20-game turn JSONL; panel summary frozen for provenance only",
+  "models": {
+    "control": "update_rack_posterior temperature 3.0",
+    "treatment": "update_rack_posterior temperature 4.0",
+    "reference": "uniform unseen-tile composition"
+  },
+  "files": [
+    {
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-566_calibrated_choice_likelihood_rack_brier_preregistration.md",
+      "sha256": "48fa86fac9c540764bd1334ba34e86b1305c34dd6240a60b5e910fcb11191981",
+      "bytes": 3831
+    },
+    {
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-566_implementation_freeze.json",
+      "sha256": "371a821c616372c1d11b8ce3bd8368f555fd2a91e0cd516b7ee4fd2734aa848c",
+      "bytes": 6854
+    },
+    {
+      "path": "ai-vault-scrabble/AI_Vault/experiments/bench-external/M-566_macondo_simming_20269818_20games.json",
+      "sha256": "c3dc35f421cd1c5b5e7e485172fc2fe4ff932b4c8fb405a1c017403f8e23ce21",
+      "bytes": 77136
+    },
+    {
+      "path": "ai-vault-scrabble/AI_Vault/experiments/bench-external/M-566_macondo_simming_20269818_20games_turns.jsonl",
+      "sha256": "c2cb80d43d0fdfe82564c830bbe18ae5b62c5a041a9dc6acdcec32ee93e8129a",
+      "bytes": 559330
+    },
+    {
+      "path": "mitsake/scripts/m566_choice_likelihood_rack_brier.py",
+      "sha256": "22abb2bd7794345dbf2acca3248ba2e21f7e115885d807f8cf1ba12049ff0853",
+      "bytes": 14246
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "experiment_id": "M-537",
+  "attempt": "retry1",
+  "status": "FROZEN_PRE_EVALUATION",
+  "date": "2026-11-13",
+  "sha256": {
+    "ai-vault-scrabble/AI_Vault/experiments/M-537_history_aware_macondo_reconstruction_preregistration.md": "8c42268cf526ab9e371649e238daf4f2c94e28838b271fa057ad49810e3daeaf",
+    "ai-vault-scrabble/AI_Vault/experiments/M-537_retry1_amendment.md": "2e05fc9ef37b4f3111669421316e180efdff636ed6ee9fbbe36175f7985919cd",
+    "ai-vault-scrabble/AI_Vault/experiments/M-537_implementation_freeze.json": "e94385ae8fdfd06b7195f47727faf413c61a7522db31c0090d02ee670bff15db",
+    "ai-vault-scrabble/AI_Vault/experiments/M-537_history_aware_probe.json": "24b507b16b0bd80c9a99fd8de49f8cc8f91b5e024e5b4864ffd3c13d8f15ba6c",
+    "mitsake/scripts/m537_history_fixture.py": "aa873048c90ed3eb9b2e8b1b40bb1424c18272e1b656f2bb605cf06cb662934d",
+    "mitsake/scripts/m537_history_aware_probe.py": "35901bff8aaeaafce7ad646949dd0d7eaf90225307c413e5f5049de06cf4c4cb",
+    "mitsake/cmd/macondo-cgp-bot-v0.13.9-history-aware/main.go": "1f30829ada8b22699e1a1da5f472389f910118ec25b15197369f4ee7bfd40218",
+    "mitsake/cmd/macondo-cgp-bot-v0.13.9-history-aware/go.mod": "6718e05ac9cb796d130c30f76c6003bf22fc082d9ae87fdff848dfc66d42a6a6",
+    "mitsake/cmd/macondo-cgp-bot-v0.13.9-history-aware/go.sum": "792fdf1ff165a87c6623f6bae02b668adf33e60aacd80dfedb92d18c783ca620",
+    ".tools/macondo-v0.13.9-rangefinder-telemetry/ai/bot/bot_player.go": "e040f778d204af4f6545575404b4418f1750e3bfd65e26502fa3a6ecdf32fec6",
+    ".tools/macondo-v0.13.9-rangefinder-telemetry/ai/bot/elite.go": "73ae82f0aacc5c00900ccfc857addeacec37ece02e64c8fb9da06469063e8303",
+    ".tools/macondo-cgp-bot-v0.13.9-history-aware.exe": "83f96aea9cf747a761f9a75feb08364d182649b92030ba428233d7baadc7940c",
+    ".tools/onnxruntime-v1.29.1/onnxruntime-win-x64-1.29.1/lib/onnxruntime.dll": "69661b4cd486730c1b3daeff339bbedd5cb894658ccc88886474b815fbe23e8b",
+    "ai-vault-scrabble/AI_Vault/experiments/M-537_retry1_history.gcg": "3594ca8fe1f75eda4e2e77966e68b34809e53ae8e9a2056733e5f5a1d2f8b8cc",
+    "ai-vault-scrabble/AI_Vault/experiments/M-537_retry1_target.cgp": "60270e194fcacae9718de05d4a51a4c8ba060a1a437f2831759cbd64fd20662d",
+    "ai-vault-scrabble/AI_Vault/experiments/M-537_retry1_fixture_metadata.json": "7697595f8080c2bf06256b84ed478f56ae5b59b3e8ea6adf17812d6dbf539a84"
+  },
+  "fixture": {
+    "seed": 20269678,
+    "game_index": 0,
+    "target_turn": 9,
+    "history_events": 9,
+    "current_player_source_index": 1,
+    "normalized_current_player_index": 0,
+    "current_rack": "ACENRST",
+    "scores_normalized": [
+      132,
+      190
+    ],
+    "bag_count_source": 47,
+    "cgpsha256": "d818b7779b9de8b769b69525d5874a2f2e69ec84ac921a17f7d99578ededacf2",
+    "gcg_sha256": "41049144bc2038bfa9457f959825545f6638bbabcd47c920fe46a77588a14e5e",
+    "prior_move_kind": "play",
+    "prior_move_tiles": 5
+  },
+  "correction": "Serialize GCG main word from board deltas, including dots for existing through tiles; no state/settings changes",
+  "pre_run_gates": [
+    "history parse succeeds",
+    "event count 9",
+    "board/blank/score/on-turn/bag/current-rack parity",
+    "then exactly one budget-50 call"
+  ],
+  "build": {
+    "CGO_ENABLED": 1,
+    "go": "go1.27.2"
+  }
+}

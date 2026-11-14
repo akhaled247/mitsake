@@ -1,0 +1,32 @@
+{"kind":"manifest","pid":35728,"games":40,"per_game_timeout":1200.0,"whole_timeout":14400.0,"command":["python","-u","scripts/ex043_macondo_panel.py","--base-seed","20266980","--games","40","--experiment-id","M-399-observation","--macondo-opponent","macondo-simming","--json-out","..\\ai-vault-scrabble\\AI_Vault\\experiments\\bench-external\\M-399_observation_20266980_40games.json","--turn-jsonl-out","..\\ai-vault-scrabble\\AI_Vault\\experiments\\traces\\M-399_observation_20266980.jsonl","--include-search-rack-in-turns","--search-trials","48","--search-candidates","12","--search-rollout-depth","2","--search-rollout-depth-ms-cap","6000","--search-exact-endgame-tile-threshold","6","--search-depth2-objective","spread","--search-depth2-transition","legacy","--search-depth2-rack-sampling","uniform","--search-clock-policy","flat","--search-depth2-allocator","uniform"]}
+{"kind":"output","stream":"stderr","line":"Traceback (most recent call last):","elapsed_seconds":7.700925700133666}
+{"kind":"output","stream":"stderr","line":"  File \"C:\\GitHub\\scrabble\\mitsake\\scripts\\ex043_macondo_panel.py\", line 596, in <module>","elapsed_seconds":7.703248500125483}
+{"kind":"output","stream":"stderr","line":"    raise SystemExit(main())","elapsed_seconds":7.703632100019604}
+{"kind":"output","stream":"stderr","line":"                     ~~~~^^","elapsed_seconds":7.703792000189424}
+{"kind":"output","stream":"stderr","line":"  File \"C:\\GitHub\\scrabble\\mitsake\\scripts\\ex043_macondo_panel.py\", line 419, in main","elapsed_seconds":7.703942500054836}
+{"kind":"output","stream":"stderr","line":"    row = play_search_vs_macondo(","elapsed_seconds":7.704079200048}
+{"kind":"output","stream":"stderr","line":"        lexicon,","elapsed_seconds":7.70420220005326}
+{"kind":"output","stream":"stderr","line":"    ...<63 lines>...","elapsed_seconds":7.7043200000189245}
+{"kind":"output","stream":"stderr","line":"        turn_observer_capture_search_rack=args.include_search_rack_in_turns,","elapsed_seconds":7.704439599998295}
+{"kind":"output","stream":"stderr","line":"    )","elapsed_seconds":7.704559399979189}
+{"kind":"output","stream":"stderr","line":"  File \"C:\\GitHub\\scrabble\\mitsake\\scrabble_engine\\macondo_match.py\", line 309, in play_search_vs_macondo","elapsed_seconds":7.7046817999798805}
+{"kind":"output","stream":"stderr","line":"    play_match(","elapsed_seconds":7.704810200026259}
+{"kind":"output","stream":"stderr","line":"    ~~~~~~~~~~^","elapsed_seconds":7.704927300103009}
+{"kind":"output","stream":"stderr","line":"        game,","elapsed_seconds":7.7050428001675755}
+{"kind":"output","stream":"stderr","line":"        ^^^^^","elapsed_seconds":7.705156299984083}
+{"kind":"output","stream":"stderr","line":"    ...<7 lines>...","elapsed_seconds":7.705310800112784}
+{"kind":"output","stream":"stderr","line":"        ),","elapsed_seconds":7.70542660006322}
+{"kind":"output","stream":"stderr","line":"        ^^","elapsed_seconds":7.705539500107989}
+{"kind":"output","stream":"stderr","line":"    )","elapsed_seconds":7.705650300020352}
+{"kind":"output","stream":"stderr","line":"    ^","elapsed_seconds":7.705765299964696}
+{"kind":"output","stream":"stderr","line":"  File \"C:\\GitHub\\scrabble\\mitsake\\scrabble_engine\\game.py\", line 399, in play_match","elapsed_seconds":7.705876199994236}
+{"kind":"output","stream":"stderr","line":"    move = agent.choose(game.public_view())","elapsed_seconds":7.705989000154659}
+{"kind":"output","stream":"stderr","line":"  File \"C:\\GitHub\\scrabble\\mitsake\\scrabble_engine\\agents.py\", line 1469, in choose","elapsed_seconds":7.7061036000959575}
+{"kind":"output","stream":"stderr","line":"    move = self._choose_impl(view)","elapsed_seconds":7.706218400038779}
+{"kind":"output","stream":"stderr","line":"  File \"C:\\GitHub\\scrabble\\mitsake\\scrabble_engine\\agents.py\", line 1661, in _choose_impl","elapsed_seconds":7.706331399967894}
+{"kind":"output","stream":"stderr","line":"    move = native_search_choose_depth2(view, self, stats=stats)","elapsed_seconds":7.706452100072056}
+{"kind":"output","stream":"stderr","line":"  File \"C:\\GitHub\\scrabble\\mitsake\\scrabble_engine\\native_bridge.py\", line 690, in native_search_choose_depth2","elapsed_seconds":7.70656600012444}
+{"kind":"output","stream":"stderr","line":"    root_movegen_ms = float(scrabble_native.last_depth2_root_movegen_ms())","elapsed_seconds":7.70679820002988}
+{"kind":"output","stream":"stderr","line":"                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^","elapsed_seconds":7.707024700008333}
+{"kind":"output","stream":"stderr","line":"AttributeError: module 'scrabble_native' has no attribute 'last_depth2_root_movegen_ms'","elapsed_seconds":7.707426300039515}
+{"kind":"incomplete","returncode":1,"completed_games":0,"elapsed_seconds":10.640225399984047,"reaped":true}

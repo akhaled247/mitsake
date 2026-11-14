@@ -1,0 +1,36 @@
+{
+  "experiment_id": "M-507",
+  "status": "FROZEN_IMPLEMENTATION_MECHANISM_AND_FEASIBILITY_ONLY",
+  "freeze_date": "2026-11-13",
+  "strength_evaluation_authorized": false,
+  "production_default_change": false,
+  "hash_algorithm": "SHA-256",
+  "files": {
+    "mitsake/scrabble_native/src/search.rs": "0b8ad2b6963956cfafbeab4dd83833f14a461f4322563b4466864d5d42852fa6",
+    "mitsake/scrabble_engine/agents.py": "3c6ac4d59f6c54a2173da5d4f2e1ce2f533dd66b03f47cbd117e89d671231d1c",
+    "mitsake/scripts/ex043_macondo_panel.py": "84f82b05d72fe51cca9119f026957170cb068fdf1f049945970c8fb0a2914d4b",
+    "mitsake/tests/test_counter_search.py": "ac7d994a40546571784e0328be5022ccd9a6a93479b8f0160269810de774589f",
+    "mitsake/scripts/m507_information_set_oracle.py": "182a1e2105faf637c6feb4d557b5ace088196e169f3ec464092b769e6b9d728e",
+    "mitsake/scripts/m507_counter_search_source_audit.py": "9f81366d7473e110d09ecea2fe64d0532a9fa6e815c72ac1c99371f95f4f4260",
+    "mitsake/scripts/m507_expected_counter_smoke.py": "f65597ababc05a407335e69ee895f4d0c2b23165155a8438ab521509638bd073",
+    "ai-vault-scrabble/AI_Vault/experiments/M-507_counter_search_information_set_repair_preregistration.md": "4d604aafcc0576af967cdfd03aff8d0469010b85cc8ada60156e0a8484c8d87c",
+    "ai-vault-scrabble/AI_Vault/experiments/M-507_oracle_results.json": "6d5ff62204f3fc5f122a4c8d7befcd985ef70615f7207f346d9815dbd77a30bb",
+    "ai-vault-scrabble/AI_Vault/experiments/M-507_source_audit.json": "c721653d3e93a1d6ae577d933525faf6d93fc5aa2d4e1c1fa9d99b241baf63d9",
+    "ai-vault-scrabble/AI_Vault/experiments/M-507_expected_counter_smoke.json": "1da328fab8d737e035c9e7f5e897671771d0bd03de8f1a2bea9bc472e6a17055"
+  },
+  "runtime_evidence": {
+    "focused_pytest": "2 passed",
+    "native_smoke_wall_seconds": 1.4174172000493854,
+    "native_rollout_ms": 1417.2952000517398,
+    "full_depth2_trials": 2,
+    "fallback_trials": 0,
+    "cap_hit": false,
+    "cargo_check_release": "passed",
+    "maturin_develop_release": "passed"
+  },
+  "known_limitations": [
+    "Eight residual worlds are an approximate response belief.",
+    "No Macondo competitive panel has been run.",
+    "The working tree contains unrelated pre-existing changes; file hashes freeze whole files, not isolated hunks."
+  ]
+}

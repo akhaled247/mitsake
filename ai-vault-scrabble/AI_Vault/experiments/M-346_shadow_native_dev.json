@@ -1,0 +1,4395 @@
+{
+  "schema_version": 1,
+  "experiment_id": "M-346-shadow-native",
+  "purpose": "diagnostic-only exact best-play parity and work/time comparison",
+  "selected_positions": 20,
+  "completed_positions": 20,
+  "errors": [],
+  "overall_wall_seconds": 3.096230899915099,
+  "all_action_matches": true,
+  "median_node_reduction": -0.5038909754639614,
+  "median_wall_reduction": -1.795656692198485,
+  "states_node_gate_20pct": 1,
+  "states_wall_positive": 1,
+  "quality_gate_passed": true,
+  "node_compute_gate_passed": false,
+  "wall_compute_gate_passed": false,
+  "states": [
+    {
+      "key": "333040:0:10",
+      "pairs": [
+        {
+          "baseline": {
+            "wall_ms": 20.07590001448989,
+            "move": [
+              34,
+              "EFS",
+              8,
+              13,
+              "V",
+              [
+                [
+                  8,
+                  13,
+                  4,
+                  true
+                ],
+                [
+                  9,
+                  13,
+                  5,
+                  false
+                ]
+              ],
+              [
+                "EFS",
+                "TEETHE",
+                "IF"
+              ]
+            ],
+            "nodes": 172688,
+            "anchor_tasks_total": 0,
+            "anchor_tasks_visited": 0,
+            "bound_ms": 0.0,
+            "search_ms": 20.0473
+          },
+          "shadow": {
+            "wall_ms": 38.70120015926659,
+            "move": [
+              34,
+              "EFS",
+              8,
+              13,
+              "V",
+              [
+                [
+                  8,
+                  13,
+                  4,
+                  true
+                ],
+                [
+                  9,
+                  13,
+                  5,
+                  false
+                ]
+              ],
+              [
+                "EFS",
+                "TEETHE",
+                "IF"
+              ]
+            ],
+            "nodes": 381457,
+            "anchor_tasks_total": 122,
+            "anchor_tasks_visited": 72,
+            "bound_ms": 6.078799999999999,
+            "search_ms": 32.4499
+          },
+          "action_match": true,
+          "node_reduction": -1.2089375057907903,
+          "wall_reduction": -0.9277442172621796
+        },
+        {
+          "baseline": {
+            "wall_ms": 18.72129994444549,
+            "move": [
+              34,
+              "EFS",
+              8,
+              13,
+              "V",
+              [
+                [
+                  8,
+                  13,
+                  4,
+                  true
+                ],
+                [
+                  9,
+                  13,
+                  5,
+                  false
+                ]
+              ],
+              [
+                "EFS",
+                "TEETHE",
+                "IF"
+              ]
+            ],
+            "nodes": 172688,
+            "anchor_tasks_total": 0,
+            "anchor_tasks_visited": 0,
+            "bound_ms": 0.0,
+            "search_ms": 18.6979
+          },
+          "shadow": {
+            "wall_ms": 39.149299962446094,
+            "move": [
+              34,
+              "EFS",
+              8,
+              13,
+              "V",
+              [
+                [
+                  8,
+                  13,
+                  4,
+                  true
+                ],
+                [
+                  9,
+                  13,
+                  5,
+                  false
+                ]
+              ],
+              [
+                "EFS",
+                "TEETHE",
+                "IF"
+              ]
+            ],
+            "nodes": 381457,
+            "anchor_tasks_total": 122,
+            "anchor_tasks_visited": 72,
+            "bound_ms": 3.9829000000000003,
+            "search_ms": 34.9944
+          },
+          "action_match": true,
+          "node_reduction": -1.2089375057907903,
+          "wall_reduction": -1.0911635451928903
+        }
+      ],
+      "action_match": true,
+      "median_node_reduction": -1.2089375057907903,
+      "median_wall_reduction": -1.0094538812275349,
+      "median_baseline_nodes": 172688.0,
+      "median_shadow_nodes": 381457.0,
+      "median_shadow_tasks_total": 122.0,
+      "median_shadow_tasks_visited": 72.0,
+      "median_shadow_bound_ms": 5.03085,
+      "median_baseline_ms": 19.39859997946769,
+      "median_shadow_ms": 38.92525006085634
+    },
+    {
+      "key": "333041:1:10",
+      "pairs": [
+        {
+          "baseline": {
+            "wall_ms": 0.1729000359773636,
+            "move": [
+              29,
+              "FEZ",
+              6,
+              8,
+              "V",
+              [
+                [
+                  6,
+                  8,
+                  5,
+                  false
+                ],
+                [
+                  8,
+                  8,
+                  25,
+                  false
+                ]
+              ],
+              [
+                "FEZ"
+              ]
+            ],
+            "nodes": 1514,
+            "anchor_tasks_total": 0,
+            "anchor_tasks_visited": 0,
+            "bound_ms": 0.0,
+            "search_ms": 0.1607
+          },
+          "shadow": {
+            "wall_ms": 3.6770999431610107,
+            "move": [
+              29,
+              "FEZ",
+              6,
+              8,
+              "V",
+              [
+                [
+                  6,
+                  8,
+                  5,
+                  false
+                ],
+                [
+                  8,
+                  8,
+                  25,
+                  false
+                ]
+              ],
+              [
+                "FEZ"
+              ]
+            ],
+            "nodes": 2304,
+            "anchor_tasks_total": 110,
+            "anchor_tasks_visited": 52,
+            "bound_ms": 3.3133,
+            "search_ms": 0.34190000000000004
+          },
+          "action_match": true,
+          "node_reduction": -0.5217965653896962,
+          "wall_reduction": -20.26720172367358
+        },
+        {
+          "baseline": {
+            "wall_ms": 0.1596999354660511,
+            "move": [
+              29,
+              "FEZ",
+              6,
+              8,
+              "V",
+              [
+                [
+                  6,
+                  8,
+                  5,
+                  false
+                ],
+                [
+                  8,
+                  8,
+                  25,
+                  false
+                ]
+              ],
+              [
+                "FEZ"
+              ]
+            ],
+            "nodes": 1514,
+            "anchor_tasks_total": 0,
+            "anchor_tasks_visited": 0,
+            "bound_ms": 0.0,
+            "search_ms": 0.1486
+          },
+          "shadow": {
+            "wall_ms": 3.651699982583523,
+            "move": [
+              29,
+              "FEZ",
+              6,
+              8,
+              "V",
+              [
+                [
+                  6,
+                  8,
+                  5,
+                  false
+                ],
+                [
+                  8,
+                  8,
+                  25,
+                  false
+                ]
+              ],
+              [
+                "FEZ"
+              ]
+            ],
+            "nodes": 2304,
+            "anchor_tasks_total": 110,
+            "anchor_tasks_visited": 52,
+            "bound_ms": 3.4284,
+            "search_ms": 0.1986
+          },
+          "action_match": true,
+          "node_reduction": -0.5217965653896962,
+          "wall_reduction": -21.8660078786306
+        }
+      ],
+      "action_match": true,
+      "median_node_reduction": -0.5217965653896962,
+      "median_wall_reduction": -21.06660480115209,
+      "median_baseline_nodes": 1514.0,
+      "median_shadow_nodes": 2304.0,
+      "median_shadow_tasks_total": 110.0,
+      "median_shadow_tasks_visited": 52.0,
+      "median_shadow_bound_ms": 3.37085,
+      "median_baseline_ms": 0.16629998572170734,
+      "median_shadow_ms": 3.6643999628722668
+    },
+    {
+      "key": "333042:2:10",
+      "pairs": [
+        {
+          "baseline": {
+            "wall_ms": 1.9127000123262405,
+            "move": [
+              61,
+              "NEEDLERS",
+              5,
+              13,
+              "V",
+              [
+                [
+                  5,
+                  13,
+                  13,
+                  false
+                ],
+                [
+                  6,
+                  13,
+                  4,
+                  false
+                ],
+                [
+                  7,
+                  13,
+                  4,
+                  false
+                ],
+                [
+                  8,
+                  13,
+                  3,
+                  false
+                ],
+                [
+                  10,
+                  13,
+                  4,
+                  false
+                ],
+                [
+                  11,
+                  13,
+                  17,
+                  false
+                ],
+                [
+                  12,
+                  13,
+                  18,
+                  false
+                ]
+              ],
+              [
+                "NEEDLERS"
+              ]
+            ],
+            "nodes": 6746,
+            "anchor_tasks_total": 0,
+            "anchor_tasks_visited": 0,
+            "bound_ms": 0.0,
+            "search_ms": 1.8928
+          },
+          "shadow": {
+            "wall_ms": 8.59070010483265,
+            "move": [
+              61,
+              "NEEDLERS",
+              5,
+              13,
+              "V",
+              [
+                [
+                  5,
+                  13,
+                  13,
+                  false
+                ],
+                [
+                  6,
+                  13,
+                  4,
+                  false
+                ],
+                [
+                  7,
+                  13,
+                  4,
+                  false
+                ],
+                [
+                  8,
+                  13,
+                  3,
+                  false
+                ],
+                [
+                  10,
+                  13,
+                  4,
+                  false
+                ],
+                [
+                  11,
+                  13,
+                  17,
+                  false
+                ],
+                [
+                  12,
+                  13,
+                  18,
+                  false
+                ]
+              ],
+              [
+                "NEEDLERS"
+              ]
+            ],
+            "nodes": 12539,
+            "anchor_tasks_total": 152,
+            "anchor_tasks_visited": 67,
+            "bound_ms": 6.8436,
+            "search_ms": 1.696
+          },
+          "action_match": true,
+          "node_reduction": -0.8587310999110584,
+          "wall_reduction": -3.491399618063772
+        },
+        {
+          "baseline": {
+            "wall_ms": 1.621800009161234,
+            "move": [
+              61,
+              "NEEDLERS",
+              5,
+              13,
+              "V",
+              [
+                [
+                  5,
+                  13,
+                  13,
+                  false
+                ],
+                [
+                  6,
+                  13,
+                  4,
+                  false
+                ],
+                [
+                  7,
+                  13,
+                  4,
+                  false
+                ],
+                [
+                  8,
+                  13,
+                  3,
+                  false
+                ],
+                [
+                  10,
+                  13,
+                  4,
+                  false
+                ],
+                [
+                  11,
+                  13,
+                  17,
+                  false
+                ],
+                [
+                  12,
+                  13,
+                  18,
+                  false
+                ]
+              ],
+              [
+                "NEEDLERS"
+              ]
+            ],
+            "nodes": 6746,
+            "anchor_tasks_total": 0,
+            "anchor_tasks_visited": 0,
+            "bound_ms": 0.0,
+            "search_ms": 1.6087
+          },
+          "shadow": {
+            "wall_ms": 7.211099844425917,
+            "move": [
+              61,
+              "NEEDLERS",
+              5,
+              13,
+              "V",
+              [
+                [
+                  5,
+                  13,
+                  13,
+                  false
+                ],
+                [
+                  6,
+                  13,
+                  4,
+                  false
+                ],
+                [
+                  7,
+                  13,
+                  4,
+                  false
+                ],
+                [
+                  8,
+                  13,
+                  3,
+                  false
+                ],
+                [
+                  10,
+                  13,
+                  4,
+                  false
+                ],
+                [
+                  11,
+                  13,
+                  17,
+                  false
+                ],
+                [
+                  12,
+                  13,
+                  18,
+                  false
+                ]
+              ],
+              [
+                "NEEDLERS"
+              ]
+            ],
+            "nodes": 12539,
+            "anchor_tasks_total": 152,
+            "anchor_tasks_visited": 67,
+            "bound_ms": 5.4860999999999995,
+            "search_ms": 1.6808999999999998
+          },
+          "action_match": true,
+          "node_reduction": -0.8587310999110584,
+          "wall_reduction": -3.446355779807505
+        }
+      ],
+      "action_match": true,
+      "median_node_reduction": -0.8587310999110584,
+      "median_wall_reduction": -3.4688776989356382,
+      "median_baseline_nodes": 6746.0,
+      "median_shadow_nodes": 12539.0,
+      "median_shadow_tasks_total": 152.0,
+      "median_shadow_tasks_visited": 67.0,
+      "median_shadow_bound_ms": 6.1648499999999995,
+      "median_baseline_ms": 1.7672500107437372,
+      "median_shadow_ms": 7.900899974629283
+    },
+    {
+      "key": "333043:3:10",
+      "pairs": [
+        {
+          "baseline": {
+            "wall_ms": 2.134700072929263,
+            "move": [
+              73,
+              "COTTONS",
+              13,
+              4,
+              "H",
+              [
+                [
+                  13,
+                  4,
+                  2,
+                  false
+                ],
+                [
+                  13,
+                  5,
+                  14,
+                  false
+                ],
+                [
+                  13,
+                  6,
+                  19,
+                  false
+                ],
+                [
+                  13,
+                  7,
+                  19,
+                  false
+                ],
+                [
+                  13,
+                  8,
+                  14,
+                  false
+                ],
+                [
+                  13,
+                  9,
+                  13,
+                  false
+                ],
+                [
+                  13,
+                  10,
+                  18,
+                  false
+                ]
+              ],
+              [
+                "COTTONS",
+                "PO",
+                "ON",
+                "OS"
+              ]
+            ],
+            "nodes": 19446,
+            "anchor_tasks_total": 0,
+            "anchor_tasks_visited": 0,
+            "bound_ms": 0.0,
+            "search_ms": 2.1197999999999997
+          },
+          "shadow": {
+            "wall_ms": 6.606200011447072,
+            "move": [
+              73,
+              "COTTONS",
+              13,
+              4,
+              "H",
+              [
+                [
+                  13,
+                  4,
+                  2,
+                  false
+                ],
+                [
+                  13,
+                  5,
+                  14,
+                  false
+                ],
+                [
+                  13,
+                  6,
+                  19,
+                  false
+                ],
+                [
+                  13,
+                  7,
+                  19,
+                  false
+                ],
+                [
+                  13,
+                  8,
+                  14,
+                  false
+                ],
+                [
+                  13,
+                  9,
+                  13,
+                  false
+                ],
+                [
+                  13,
+                  10,
+                  18,
+                  false
+                ]
+              ],
+              [
+                "COTTONS",
+                "PO",
+                "ON",
+                "OS"
+              ]
+            ],
+            "nodes": 21629,
+            "anchor_tasks_total": 122,
+            "anchor_tasks_visited": 46,
+            "bound_ms": 4.271299999999999,
+            "search_ms": 2.2973999999999997
+          },
+          "action_match": true,
+          "node_reduction": -0.11225959066131852,
+          "wall_reduction": -2.094673624282009
+        },
+        {
+          "baseline": {
+            "wall_ms": 2.0638001151382923,
+            "move": [
+              73,
+              "COTTONS",
+              13,
+              4,
+              "H",
+              [
+                [
+                  13,
+                  4,
+                  2,
+                  false
+                ],
+                [
+                  13,
+                  5,
+                  14,
+                  false
+                ],
+                [
+                  13,
+                  6,
+                  19,
+                  false
+                ],
+                [
+                  13,
+                  7,
+                  19,
+                  false
+                ],
+                [
+                  13,
+                  8,
+                  14,
+                  false
+                ],
+                [
+                  13,
+                  9,
+                  13,
+                  false
+                ],
+                [
+                  13,
+                  10,
+                  18,
+                  false
+                ]
+              ],
+              [
+                "COTTONS",
+                "PO",
+                "ON",
+                "OS"
+              ]
+            ],
+            "nodes": 19446,
+            "anchor_tasks_total": 0,
+            "anchor_tasks_visited": 0,
+            "bound_ms": 0.0,
+            "search_ms": 2.0500000000000003
+          },
+          "shadow": {
+            "wall_ms": 6.365899927914143,
+            "move": [
+              73,
+              "COTTONS",
+              13,
+              4,
+              "H",
+              [
+                [
+                  13,
+                  4,
+                  2,
+                  false
+                ],
+                [
+                  13,
+                  5,
+                  14,
+                  false
+                ],
+                [
+                  13,
+                  6,
+                  19,
+                  false
+                ],
+                [
+                  13,
+                  7,
+                  19,
+                  false
+                ],
+                [
+                  13,
+                  8,
+                  14,
+                  false
+                ],
+                [
+                  13,
+                  9,
+                  13,
+                  false
+                ],
+                [
+                  13,
+                  10,
+                  18,
+                  false
+                ]
+              ],
+              [
+                "COTTONS",
+                "PO",
+                "ON",
+                "OS"
+              ]
+            ],
+            "nodes": 21629,
+            "anchor_tasks_total": 122,
+            "anchor_tasks_visited": 46,
+            "bound_ms": 4.2837,
+            "search_ms": 2.0433
+          },
+          "action_match": true,
+          "node_reduction": -0.11225959066131852,
+          "wall_reduction": -2.0845525597267316
+        }
+      ],
+      "action_match": true,
+      "median_node_reduction": -0.11225959066131852,
+      "median_wall_reduction": -2.0896130920043703,
+      "median_baseline_nodes": 19446.0,
+      "median_shadow_nodes": 21629.0,
+      "median_shadow_tasks_total": 122.0,
+      "median_shadow_tasks_visited": 46.0,
+      "median_shadow_bound_ms": 4.2775,
+      "median_baseline_ms": 2.0992500940337777,
+      "median_shadow_ms": 6.486049969680607
+    },
+    {
+      "key": "333044:4:10",
+      "pairs": [
+        {
+          "baseline": {
+            "wall_ms": 1.672100042924285,
+            "move": [
+              74,
+              "QUERY",
+              9,
+              13,
+              "V",
+              [
+                [
+                  9,
+                  13,
+                  16,
+                  false
+                ],
+                [
+                  10,
+                  13,
+                  20,
+                  false
+                ],
+                [
+                  12,
+                  13,
+                  17,
+                  false
+                ],
+                [
+                  13,
+                  13,
+                  24,
+                  false
+                ]
+              ],
+              [
+                "QUERY"
+              ]
+            ],
+            "nodes": 17093,
+            "anchor_tasks_total": 0,
+            "anchor_tasks_visited": 0,
+            "bound_ms": 0.0,
+            "search_ms": 1.6581000000000001
+          },
+          "shadow": {
+            "wall_ms": 5.958500085398555,
+            "move": [
+              74,
+              "QUERY",
+              9,
+              13,
+              "V",
+              [
+                [
+                  9,
+                  13,
+                  16,
+                  false
+                ],
+                [
+                  10,
+                  13,
+                  20,
+                  false
+                ],
+                [
+                  12,
+                  13,
+                  17,
+                  false
+                ],
+                [
+                  13,
+                  13,
+                  24,
+                  false
+                ]
+              ],
+              [
+                "QUERY"
+              ]
+            ],
+            "nodes": 25356,
+            "anchor_tasks_total": 128,
+            "anchor_tasks_visited": 51,
+            "bound_ms": 3.9827999999999997,
+            "search_ms": 1.9373
+          },
+          "action_match": true,
+          "node_reduction": -0.4834142631486573,
+          "wall_reduction": -2.5634830048672894
+        },
+        {
+          "baseline": {
+            "wall_ms": 1.6798998694866896,
+            "move": [
+              74,
+              "QUERY",
+              9,
+              13,
+              "V",
+              [
+                [
+                  9,
+                  13,
+                  16,
+                  false
+                ],
+                [
+                  10,
+                  13,
+                  20,
+                  false
+                ],
+                [
+                  12,
+                  13,
+                  17,
+                  false
+                ],
+                [
+                  13,
+                  13,
+                  24,
+                  false
+                ]
+              ],
+              [
+                "QUERY"
+              ]
+            ],
+            "nodes": 17093,
+            "anchor_tasks_total": 0,
+            "anchor_tasks_visited": 0,
+            "bound_ms": 0.0,
+            "search_ms": 1.6669
+          },
+          "shadow": {
+            "wall_ms": 6.054900120943785,
+            "move": [
+              74,
+              "QUERY",
+              9,
+              13,
+              "V",
+              [
+                [
+                  9,
+                  13,
+                  16,
+                  false
+                ],
+                [
+                  10,
+                  13,
+                  20,
+                  false
+                ],
+                [
+                  12,
+                  13,
+                  17,
+                  false
+                ],
+                [
+                  13,
+                  13,
+                  24,
+                  false
+                ]
+              ],
+              [
+                "QUERY"
+              ]
+            ],
+            "nodes": 25356,
+            "anchor_tasks_total": 128,
+            "anchor_tasks_visited": 51,
+            "bound_ms": 4.1953,
+            "search_ms": 1.8214
+          },
+          "action_match": true,
+          "node_reduction": -0.4834142631486573,
+          "wall_reduction": -2.604322037833077
+        }
+      ],
+      "action_match": true,
+      "median_node_reduction": -0.4834142631486573,
+      "median_wall_reduction": -2.583902521350183,
+      "median_baseline_nodes": 17093.0,
+      "median_shadow_nodes": 25356.0,
+      "median_shadow_tasks_total": 128.0,
+      "median_shadow_tasks_visited": 51.0,
+      "median_shadow_bound_ms": 4.089049999999999,
+      "median_baseline_ms": 1.6759999562054873,
+      "median_shadow_ms": 6.00670010317117
+    },
+    {
+      "key": "333045:5:10",
+      "pairs": [
+        {
+          "baseline": {
+            "wall_ms": 1.9588000141084194,
+            "move": [
+              30,
+              "GLACIS",
+              12,
+              9,
+              "H",
+              [
+                [
+                  12,
+                  9,
+                  6,
+                  false
+                ],
+                [
+                  12,
+                  10,
+                  11,
+                  false
+                ],
+                [
+                  12,
+                  11,
+                  0,
+                  false
+                ],
+                [
+                  12,
+                  12,
+                  2,
+                  false
+                ],
+                [
+                  12,
+                  13,
+                  8,
+                  false
+                ],
+                [
+                  12,
+                  14,
+                  18,
+                  false
+                ]
+              ],
+              [
+                "GLACIS",
+                "WHOLES"
+              ]
+            ],
+            "nodes": 20164,
+            "anchor_tasks_total": 0,
+            "anchor_tasks_visited": 0,
+            "bound_ms": 0.0,
+            "search_ms": 1.9426
+          },
+          "shadow": {
+            "wall_ms": 4.970500012859702,
+            "move": [
+              30,
+              "GLACIS",
+              12,
+              9,
+              "H",
+              [
+                [
+                  12,
+                  9,
+                  6,
+                  false
+                ],
+                [
+                  12,
+                  10,
+                  11,
+                  false
+                ],
+                [
+                  12,
+                  11,
+                  0,
+                  false
+                ],
+                [
+                  12,
+                  12,
+                  2,
+                  false
+                ],
+                [
+                  12,
+                  13,
+                  8,
+                  false
+                ],
+                [
+                  12,
+                  14,
+                  18,
+                  false
+                ]
+              ],
+              [
+                "GLACIS",
+                "WHOLES"
+              ]
+            ],
+            "nodes": 26013,
+            "anchor_tasks_total": 94,
+            "anchor_tasks_visited": 45,
+            "bound_ms": 3.2193,
+            "search_ms": 1.7217
+          },
+          "action_match": true,
+          "node_reduction": -0.29007141440190437,
+          "wall_reduction": -1.5375229615373003
+        },
+        {
+          "baseline": {
+            "wall_ms": 1.7506000585854053,
+            "move": [
+              30,
+              "GLACIS",
+              12,
+              9,
+              "H",
+              [
+                [
+                  12,
+                  9,
+                  6,
+                  false
+                ],
+                [
+                  12,
+                  10,
+                  11,
+                  false
+                ],
+                [
+                  12,
+                  11,
+                  0,
+                  false
+                ],
+                [
+                  12,
+                  12,
+                  2,
+                  false
+                ],
+                [
+                  12,
+                  13,
+                  8,
+                  false
+                ],
+                [
+                  12,
+                  14,
+                  18,
+                  false
+                ]
+              ],
+              [
+                "GLACIS",
+                "WHOLES"
+              ]
+            ],
+            "nodes": 20164,
+            "anchor_tasks_total": 0,
+            "anchor_tasks_visited": 0,
+            "bound_ms": 0.0,
+            "search_ms": 1.7348999999999999
+          },
+          "shadow": {
+            "wall_ms": 5.041000200435519,
+            "move": [
+              30,
+              "GLACIS",
+              12,
+              9,
+              "H",
+              [
+                [
+                  12,
+                  9,
+                  6,
+                  false
+                ],
+                [
+                  12,
+                  10,
+                  11,
+                  false
+                ],
+                [
+                  12,
+                  11,
+                  0,
+                  false
+                ],
+                [
+                  12,
+                  12,
+                  2,
+                  false
+                ],
+                [
+                  12,
+                  13,
+                  8,
+                  false
+                ],
+                [
+                  12,
+                  14,
+                  18,
+                  false
+                ]
+              ],
+              [
+                "GLACIS",
+                "WHOLES"
+              ]
+            ],
+            "nodes": 26013,
+            "anchor_tasks_total": 94,
+            "anchor_tasks_visited": 45,
+            "bound_ms": 3.2426999999999997,
+            "search_ms": 1.7693999999999999
+          },
+          "action_match": true,
+          "node_reduction": -0.29007141440190437,
+          "wall_reduction": -1.8795841607071369
+        }
+      ],
+      "action_match": true,
+      "median_node_reduction": -0.29007141440190437,
+      "median_wall_reduction": -1.7085535611222187,
+      "median_baseline_nodes": 20164.0,
+      "median_shadow_nodes": 26013.0,
+      "median_shadow_tasks_total": 94.0,
+      "median_shadow_tasks_visited": 45.0,
+      "median_shadow_bound_ms": 3.231,
+      "median_baseline_ms": 1.8547000363469124,
+      "median_shadow_ms": 5.005750106647611
+    },
+    {
+      "key": "333046:6:10",
+      "pairs": [
+        {
+          "baseline": {
+            "wall_ms": 3.4944999497383833,
+            "move": [
+              40,
+              "MOS",
+              0,
+              13,
+              "V",
+              [
+                [
+                  0,
+                  13,
+                  12,
+                  false
+                ],
+                [
+                  1,
+                  13,
+                  14,
+                  false
+                ],
+                [
+                  2,
+                  13,
+                  18,
+                  false
+                ]
+              ],
+              [
+                "MOS",
+                "JO",
+                "ZAS"
+              ]
+            ],
+            "nodes": 17596,
+            "anchor_tasks_total": 0,
+            "anchor_tasks_visited": 0,
+            "bound_ms": 0.0,
+            "search_ms": 3.4776
+          },
+          "shadow": {
+            "wall_ms": 10.077700018882751,
+            "move": [
+              40,
+              "MOS",
+              0,
+              13,
+              "V",
+              [
+                [
+                  0,
+                  13,
+                  12,
+                  false
+                ],
+                [
+                  1,
+                  13,
+                  14,
+                  false
+                ],
+                [
+                  2,
+                  13,
+                  18,
+                  false
+                ]
+              ],
+              [
+                "MOS",
+                "JO",
+                "ZAS"
+              ]
+            ],
+            "nodes": 33437,
+            "anchor_tasks_total": 132,
+            "anchor_tasks_visited": 70,
+            "bound_ms": 4.7587,
+            "search_ms": 5.2509999999999994
+          },
+          "action_match": true,
+          "node_reduction": -0.9002614230506933,
+          "wall_reduction": -1.8838747070628006
+        },
+        {
+          "baseline": {
+            "wall_ms": 3.657700028270483,
+            "move": [
+              40,
+              "MOS",
+              0,
+              13,
+              "V",
+              [
+                [
+                  0,
+                  13,
+                  12,
+                  false
+                ],
+                [
+                  1,
+                  13,
+                  14,
+                  false
+                ],
+                [
+                  2,
+                  13,
+                  18,
+                  false
+                ]
+              ],
+              [
+                "MOS",
+                "JO",
+                "ZAS"
+              ]
+            ],
+            "nodes": 17596,
+            "anchor_tasks_total": 0,
+            "anchor_tasks_visited": 0,
+            "bound_ms": 0.0,
+            "search_ms": 3.6402
+          },
+          "shadow": {
+            "wall_ms": 9.016199968755245,
+            "move": [
+              40,
+              "MOS",
+              0,
+              13,
+              "V",
+              [
+                [
+                  0,
+                  13,
+                  12,
+                  false
+                ],
+                [
+                  1,
+                  13,
+                  14,
+                  false
+                ],
+                [
+                  2,
+                  13,
+                  18,
+                  false
+                ]
+              ],
+              [
+                "MOS",
+                "JO",
+                "ZAS"
+              ]
+            ],
+            "nodes": 33437,
+            "anchor_tasks_total": 132,
+            "anchor_tasks_visited": 70,
+            "bound_ms": 4.8935,
+            "search_ms": 4.051500000000001
+          },
+          "action_match": true,
+          "node_reduction": -0.9002614230506933,
+          "wall_reduction": -1.4649916338323923
+        }
+      ],
+      "action_match": true,
+      "median_node_reduction": -0.9002614230506933,
+      "median_wall_reduction": -1.6744331704475965,
+      "median_baseline_nodes": 17596.0,
+      "median_shadow_nodes": 33437.0,
+      "median_shadow_tasks_total": 132.0,
+      "median_shadow_tasks_visited": 70.0,
+      "median_shadow_bound_ms": 4.8261,
+      "median_baseline_ms": 3.576099989004433,
+      "median_shadow_ms": 9.546949993818998
+    },
+    {
+      "key": "333047:7:10",
+      "pairs": [
+        {
+          "baseline": {
+            "wall_ms": 0.7486001122742891,
+            "move": [
+              22,
+              "DITHERS",
+              10,
+              0,
+              "H",
+              [
+                [
+                  10,
+                  0,
+                  3,
+                  false
+                ],
+                [
+                  10,
+                  2,
+                  19,
+                  false
+                ],
+                [
+                  10,
+                  3,
+                  7,
+                  false
+                ],
+                [
+                  10,
+                  4,
+                  4,
+                  false
+                ],
+                [
+                  10,
+                  5,
+                  17,
+                  false
+                ],
+                [
+                  10,
+                  6,
+                  18,
+                  false
+                ]
+              ],
+              [
+                "DITHERS"
+              ]
+            ],
+            "nodes": 2901,
+            "anchor_tasks_total": 0,
+            "anchor_tasks_visited": 0,
+            "bound_ms": 0.0,
+            "search_ms": 0.7361
+          },
+          "shadow": {
+            "wall_ms": 2.8808999340981245,
+            "move": [
+              22,
+              "DITHERS",
+              10,
+              0,
+              "H",
+              [
+                [
+                  10,
+                  0,
+                  3,
+                  false
+                ],
+                [
+                  10,
+                  2,
+                  19,
+                  false
+                ],
+                [
+                  10,
+                  3,
+                  7,
+                  false
+                ],
+                [
+                  10,
+                  4,
+                  4,
+                  false
+                ],
+                [
+                  10,
+                  5,
+                  17,
+                  false
+                ],
+                [
+                  10,
+                  6,
+                  18,
+                  false
+                ]
+              ],
+              [
+                "DITHERS"
+              ]
+            ],
+            "nodes": 3571,
+            "anchor_tasks_total": 100,
+            "anchor_tasks_visited": 48,
+            "bound_ms": 2.2115,
+            "search_ms": 0.6374
+          },
+          "action_match": true,
+          "node_reduction": -0.2309548431575319,
+          "wall_reduction": -2.8483829842688495
+        },
+        {
+          "baseline": {
+            "wall_ms": 0.7965001277625561,
+            "move": [
+              22,
+              "DITHERS",
+              10,
+              0,
+              "H",
+              [
+                [
+                  10,
+                  0,
+                  3,
+                  false
+                ],
+                [
+                  10,
+                  2,
+                  19,
+                  false
+                ],
+                [
+                  10,
+                  3,
+                  7,
+                  false
+                ],
+                [
+                  10,
+                  4,
+                  4,
+                  false
+                ],
+                [
+                  10,
+                  5,
+                  17,
+                  false
+                ],
+                [
+                  10,
+                  6,
+                  18,
+                  false
+                ]
+              ],
+              [
+                "DITHERS"
+              ]
+            ],
+            "nodes": 2901,
+            "anchor_tasks_total": 0,
+            "anchor_tasks_visited": 0,
+            "bound_ms": 0.0,
+            "search_ms": 0.7767
+          },
+          "shadow": {
+            "wall_ms": 3.6807998549193144,
+            "move": [
+              22,
+              "DITHERS",
+              10,
+              0,
+              "H",
+              [
+                [
+                  10,
+                  0,
+                  3,
+                  false
+                ],
+                [
+                  10,
+                  2,
+                  19,
+                  false
+                ],
+                [
+                  10,
+                  3,
+                  7,
+                  false
+                ],
+                [
+                  10,
+                  4,
+                  4,
+                  false
+                ],
+                [
+                  10,
+                  5,
+                  17,
+                  false
+                ],
+                [
+                  10,
+                  6,
+                  18,
+                  false
+                ]
+              ],
+              [
+                "DITHERS"
+              ]
+            ],
+            "nodes": 3571,
+            "anchor_tasks_total": 100,
+            "anchor_tasks_visited": 48,
+            "bound_ms": 2.8926999999999996,
+            "search_ms": 0.7491000000000001
+          },
+          "action_match": true,
+          "node_reduction": -0.2309548431575319,
+          "wall_reduction": -3.621216904583591
+        }
+      ],
+      "action_match": true,
+      "median_node_reduction": -0.2309548431575319,
+      "median_wall_reduction": -3.2347999444262205,
+      "median_baseline_nodes": 2901.0,
+      "median_shadow_nodes": 3571.0,
+      "median_shadow_tasks_total": 100.0,
+      "median_shadow_tasks_visited": 48.0,
+      "median_shadow_bound_ms": 2.5521,
+      "median_baseline_ms": 0.7725501200184226,
+      "median_shadow_ms": 3.2808498945087194
+    },
+    {
+      "key": "333048:8:10",
+      "pairs": [
+        {
+          "baseline": {
+            "wall_ms": 0.7565999403595924,
+            "move": [
+              30,
+              "UNFITS",
+              0,
+              14,
+              "V",
+              [
+                [
+                  0,
+                  14,
+                  20,
+                  false
+                ],
+                [
+                  2,
+                  14,
+                  5,
+                  false
+                ],
+                [
+                  3,
+                  14,
+                  8,
+                  false
+                ],
+                [
+                  4,
+                  14,
+                  19,
+                  false
+                ],
+                [
+                  5,
+                  14,
+                  18,
+                  false
+                ]
+              ],
+              [
+                "UNFITS"
+              ]
+            ],
+            "nodes": 5794,
+            "anchor_tasks_total": 0,
+            "anchor_tasks_visited": 0,
+            "bound_ms": 0.0,
+            "search_ms": 0.7454999999999999
+          },
+          "shadow": {
+            "wall_ms": 3.715300001204014,
+            "move": [
+              30,
+              "UNFITS",
+              0,
+              14,
+              "V",
+              [
+                [
+                  0,
+                  14,
+                  20,
+                  false
+                ],
+                [
+                  2,
+                  14,
+                  5,
+                  false
+                ],
+                [
+                  3,
+                  14,
+                  8,
+                  false
+                ],
+                [
+                  4,
+                  14,
+                  19,
+                  false
+                ],
+                [
+                  5,
+                  14,
+                  18,
+                  false
+                ]
+              ],
+              [
+                "UNFITS"
+              ]
+            ],
+            "nodes": 6906,
+            "anchor_tasks_total": 106,
+            "anchor_tasks_visited": 47,
+            "bound_ms": 2.9985,
+            "search_ms": 0.6822
+          },
+          "action_match": true,
+          "node_reduction": -0.1919226786330687,
+          "wall_reduction": -3.9105211393992807
+        },
+        {
+          "baseline": {
+            "wall_ms": 0.7267000619322062,
+            "move": [
+              30,
+              "UNFITS",
+              0,
+              14,
+              "V",
+              [
+                [
+                  0,
+                  14,
+                  20,
+                  false
+                ],
+                [
+                  2,
+                  14,
+                  5,
+                  false
+                ],
+                [
+                  3,
+                  14,
+                  8,
+                  false
+                ],
+                [
+                  4,
+                  14,
+                  19,
+                  false
+                ],
+                [
+                  5,
+                  14,
+                  18,
+                  false
+                ]
+              ],
+              [
+                "UNFITS"
+              ]
+            ],
+            "nodes": 5794,
+            "anchor_tasks_total": 0,
+            "anchor_tasks_visited": 0,
+            "bound_ms": 0.0,
+            "search_ms": 0.7148
+          },
+          "shadow": {
+            "wall_ms": 3.624300006777048,
+            "move": [
+              30,
+              "UNFITS",
+              0,
+              14,
+              "V",
+              [
+                [
+                  0,
+                  14,
+                  20,
+                  false
+                ],
+                [
+                  2,
+                  14,
+                  5,
+                  false
+                ],
+                [
+                  3,
+                  14,
+                  8,
+                  false
+                ],
+                [
+                  4,
+                  14,
+                  19,
+                  false
+                ],
+                [
+                  5,
+                  14,
+                  18,
+                  false
+                ]
+              ],
+              [
+                "UNFITS"
+              ]
+            ],
+            "nodes": 6906,
+            "anchor_tasks_total": 106,
+            "anchor_tasks_visited": 47,
+            "bound_ms": 2.944,
+            "search_ms": 0.6539
+          },
+          "action_match": true,
+          "node_reduction": -0.1919226786330687,
+          "wall_reduction": -3.9873396145591067
+        }
+      ],
+      "action_match": true,
+      "median_node_reduction": -0.1919226786330687,
+      "median_wall_reduction": -3.9489303769791935,
+      "median_baseline_nodes": 5794.0,
+      "median_shadow_nodes": 6906.0,
+      "median_shadow_tasks_total": 106.0,
+      "median_shadow_tasks_visited": 47.0,
+      "median_shadow_bound_ms": 2.97125,
+      "median_baseline_ms": 0.7416500011458993,
+      "median_shadow_ms": 3.669800003990531
+    },
+    {
+      "key": "333049:9:10",
+      "pairs": [
+        {
+          "baseline": {
+            "wall_ms": 3.1763999722898006,
+            "move": [
+              39,
+              "PEGGED",
+              9,
+              0,
+              "V",
+              [
+                [
+                  9,
+                  0,
+                  15,
+                  false
+                ],
+                [
+                  10,
+                  0,
+                  4,
+                  false
+                ],
+                [
+                  11,
+                  0,
+                  6,
+                  false
+                ],
+                [
+                  12,
+                  0,
+                  6,
+                  false
+                ],
+                [
+                  13,
+                  0,
+                  4,
+                  false
+                ],
+                [
+                  14,
+                  0,
+                  3,
+                  true
+                ]
+              ],
+              [
+                "PEGGED",
+                "PE",
+                "ER"
+              ]
+            ],
+            "nodes": 13824,
+            "anchor_tasks_total": 0,
+            "anchor_tasks_visited": 0,
+            "bound_ms": 0.0,
+            "search_ms": 3.161
+          },
+          "shadow": {
+            "wall_ms": 8.790200110524893,
+            "move": [
+              39,
+              "PEGGED",
+              9,
+              0,
+              "V",
+              [
+                [
+                  9,
+                  0,
+                  15,
+                  false
+                ],
+                [
+                  10,
+                  0,
+                  4,
+                  false
+                ],
+                [
+                  11,
+                  0,
+                  6,
+                  false
+                ],
+                [
+                  12,
+                  0,
+                  6,
+                  false
+                ],
+                [
+                  13,
+                  0,
+                  4,
+                  false
+                ],
+                [
+                  14,
+                  0,
+                  3,
+                  true
+                ]
+              ],
+              [
+                "PEGGED",
+                "PE",
+                "ER"
+              ]
+            ],
+            "nodes": 33298,
+            "anchor_tasks_total": 106,
+            "anchor_tasks_visited": 71,
+            "bound_ms": 4.2844,
+            "search_ms": 4.44
+          },
+          "action_match": true,
+          "node_reduction": -1.4087094907407407,
+          "wall_reduction": -1.7673467407154713
+        },
+        {
+          "baseline": {
+            "wall_ms": 5.059299990534782,
+            "move": [
+              39,
+              "PEGGED",
+              9,
+              0,
+              "V",
+              [
+                [
+                  9,
+                  0,
+                  15,
+                  false
+                ],
+                [
+                  10,
+                  0,
+                  4,
+                  false
+                ],
+                [
+                  11,
+                  0,
+                  6,
+                  false
+                ],
+                [
+                  12,
+                  0,
+                  6,
+                  false
+                ],
+                [
+                  13,
+                  0,
+                  4,
+                  false
+                ],
+                [
+                  14,
+                  0,
+                  3,
+                  true
+                ]
+              ],
+              [
+                "PEGGED",
+                "PE",
+                "ER"
+              ]
+            ],
+            "nodes": 13824,
+            "anchor_tasks_total": 0,
+            "anchor_tasks_visited": 0,
+            "bound_ms": 0.0,
+            "search_ms": 5.0401
+          },
+          "shadow": {
+            "wall_ms": 10.598599910736084,
+            "move": [
+              39,
+              "PEGGED",
+              9,
+              0,
+              "V",
+              [
+                [
+                  9,
+                  0,
+                  15,
+                  false
+                ],
+                [
+                  10,
+                  0,
+                  4,
+                  false
+                ],
+                [
+                  11,
+                  0,
+                  6,
+                  false
+                ],
+                [
+                  12,
+                  0,
+                  6,
+                  false
+                ],
+                [
+                  13,
+                  0,
+                  4,
+                  false
+                ],
+                [
+                  14,
+                  0,
+                  3,
+                  true
+                ]
+              ],
+              [
+                "PEGGED",
+                "PE",
+                "ER"
+              ]
+            ],
+            "nodes": 33298,
+            "anchor_tasks_total": 106,
+            "anchor_tasks_visited": 71,
+            "bound_ms": 5.8135,
+            "search_ms": 4.6394
+          },
+          "action_match": true,
+          "node_reduction": -1.4087094907407407,
+          "wall_reduction": -1.0948747713249916
+        }
+      ],
+      "action_match": true,
+      "median_node_reduction": -1.4087094907407407,
+      "median_wall_reduction": -1.4311107560202314,
+      "median_baseline_nodes": 13824.0,
+      "median_shadow_nodes": 33298.0,
+      "median_shadow_tasks_total": 106.0,
+      "median_shadow_tasks_visited": 71.0,
+      "median_shadow_bound_ms": 5.04895,
+      "median_baseline_ms": 4.1178499814122915,
+      "median_shadow_ms": 9.694400010630488
+    },
+    {
+      "key": "333050:10:10",
+      "pairs": [
+        {
+          "baseline": {
+            "wall_ms": 8.497899863868952,
+            "move": [
+              87,
+              "STAIDER",
+              14,
+              6,
+              "H",
+              [
+                [
+                  14,
+                  6,
+                  18,
+                  false
+                ],
+                [
+                  14,
+                  7,
+                  19,
+                  false
+                ],
+                [
+                  14,
+                  8,
+                  0,
+                  false
+                ],
+                [
+                  14,
+                  9,
+                  8,
+                  false
+                ],
+                [
+                  14,
+                  10,
+                  3,
+                  false
+                ],
+                [
+                  14,
+                  11,
+                  4,
+                  false
+                ],
+                [
+                  14,
+                  12,
+                  17,
+                  false
+                ]
+              ],
+              [
+                "STAIDER",
+                "ORDINATES"
+              ]
+            ],
+            "nodes": 62832,
+            "anchor_tasks_total": 0,
+            "anchor_tasks_visited": 0,
+            "bound_ms": 0.0,
+            "search_ms": 8.4758
+          },
+          "shadow": {
+            "wall_ms": 4.74689994007349,
+            "move": [
+              87,
+              "STAIDER",
+              14,
+              6,
+              "H",
+              [
+                [
+                  14,
+                  6,
+                  18,
+                  false
+                ],
+                [
+                  14,
+                  7,
+                  19,
+                  false
+                ],
+                [
+                  14,
+                  8,
+                  0,
+                  false
+                ],
+                [
+                  14,
+                  9,
+                  8,
+                  false
+                ],
+                [
+                  14,
+                  10,
+                  3,
+                  false
+                ],
+                [
+                  14,
+                  11,
+                  4,
+                  false
+                ],
+                [
+                  14,
+                  12,
+                  17,
+                  false
+                ]
+              ],
+              [
+                "STAIDER",
+                "ORDINATES"
+              ]
+            ],
+            "nodes": 8832,
+            "anchor_tasks_total": 104,
+            "anchor_tasks_visited": 11,
+            "bound_ms": 3.7826,
+            "search_ms": 0.928
+          },
+          "action_match": true,
+          "node_reduction": 0.8594346829640948,
+          "wall_reduction": 0.441403168298537
+        },
+        {
+          "baseline": {
+            "wall_ms": 8.162599988281727,
+            "move": [
+              87,
+              "STAIDER",
+              14,
+              6,
+              "H",
+              [
+                [
+                  14,
+                  6,
+                  18,
+                  false
+                ],
+                [
+                  14,
+                  7,
+                  19,
+                  false
+                ],
+                [
+                  14,
+                  8,
+                  0,
+                  false
+                ],
+                [
+                  14,
+                  9,
+                  8,
+                  false
+                ],
+                [
+                  14,
+                  10,
+                  3,
+                  false
+                ],
+                [
+                  14,
+                  11,
+                  4,
+                  false
+                ],
+                [
+                  14,
+                  12,
+                  17,
+                  false
+                ]
+              ],
+              [
+                "STAIDER",
+                "ORDINATES"
+              ]
+            ],
+            "nodes": 62832,
+            "anchor_tasks_total": 0,
+            "anchor_tasks_visited": 0,
+            "bound_ms": 0.0,
+            "search_ms": 8.1319
+          },
+          "shadow": {
+            "wall_ms": 4.799599992111325,
+            "move": [
+              87,
+              "STAIDER",
+              14,
+              6,
+              "H",
+              [
+                [
+                  14,
+                  6,
+                  18,
+                  false
+                ],
+                [
+                  14,
+                  7,
+                  19,
+                  false
+                ],
+                [
+                  14,
+                  8,
+                  0,
+                  false
+                ],
+                [
+                  14,
+                  9,
+                  8,
+                  false
+                ],
+                [
+                  14,
+                  10,
+                  3,
+                  false
+                ],
+                [
+                  14,
+                  11,
+                  4,
+                  false
+                ],
+                [
+                  14,
+                  12,
+                  17,
+                  false
+                ]
+              ],
+              [
+                "STAIDER",
+                "ORDINATES"
+              ]
+            ],
+            "nodes": 8832,
+            "anchor_tasks_total": 104,
+            "anchor_tasks_visited": 11,
+            "bound_ms": 3.9363,
+            "search_ms": 0.8299
+          },
+          "action_match": true,
+          "node_reduction": 0.8594346829640948,
+          "wall_reduction": 0.4120010782101711
+        }
+      ],
+      "action_match": true,
+      "median_node_reduction": 0.8594346829640948,
+      "median_wall_reduction": 0.4267021232543541,
+      "median_baseline_nodes": 62832.0,
+      "median_shadow_nodes": 8832.0,
+      "median_shadow_tasks_total": 104.0,
+      "median_shadow_tasks_visited": 11.0,
+      "median_shadow_bound_ms": 3.85945,
+      "median_baseline_ms": 8.33024992607534,
+      "median_shadow_ms": 4.773249966092408
+    },
+    {
+      "key": "333051:11:10",
+      "pairs": [
+        {
+          "baseline": {
+            "wall_ms": 1.639799913391471,
+            "move": [
+              42,
+              "RAJ",
+              1,
+              12,
+              "H",
+              [
+                [
+                  1,
+                  12,
+                  17,
+                  false
+                ],
+                [
+                  1,
+                  13,
+                  0,
+                  false
+                ],
+                [
+                  1,
+                  14,
+                  9,
+                  false
+                ]
+              ],
+              [
+                "RAJ",
+                "RID",
+                "AX"
+              ]
+            ],
+            "nodes": 9193,
+            "anchor_tasks_total": 0,
+            "anchor_tasks_visited": 0,
+            "bound_ms": 0.0,
+            "search_ms": 1.6218000000000001
+          },
+          "shadow": {
+            "wall_ms": 5.456299986690283,
+            "move": [
+              42,
+              "RAJ",
+              1,
+              12,
+              "H",
+              [
+                [
+                  1,
+                  12,
+                  17,
+                  false
+                ],
+                [
+                  1,
+                  13,
+                  0,
+                  false
+                ],
+                [
+                  1,
+                  14,
+                  9,
+                  false
+                ]
+              ],
+              [
+                "RAJ",
+                "RID",
+                "AX"
+              ]
+            ],
+            "nodes": 14701,
+            "anchor_tasks_total": 124,
+            "anchor_tasks_visited": 55,
+            "bound_ms": 3.7613999999999996,
+            "search_ms": 1.6397
+          },
+          "action_match": true,
+          "node_reduction": -0.599151528336778,
+          "wall_reduction": -2.327418145428146
+        },
+        {
+          "baseline": {
+            "wall_ms": 1.517200144007802,
+            "move": [
+              42,
+              "RAJ",
+              1,
+              12,
+              "H",
+              [
+                [
+                  1,
+                  12,
+                  17,
+                  false
+                ],
+                [
+                  1,
+                  13,
+                  0,
+                  false
+                ],
+                [
+                  1,
+                  14,
+                  9,
+                  false
+                ]
+              ],
+              [
+                "RAJ",
+                "RID",
+                "AX"
+              ]
+            ],
+            "nodes": 9193,
+            "anchor_tasks_total": 0,
+            "anchor_tasks_visited": 0,
+            "bound_ms": 0.0,
+            "search_ms": 1.4970999999999999
+          },
+          "shadow": {
+            "wall_ms": 5.9587000869214535,
+            "move": [
+              42,
+              "RAJ",
+              1,
+              12,
+              "H",
+              [
+                [
+                  1,
+                  12,
+                  17,
+                  false
+                ],
+                [
+                  1,
+                  13,
+                  0,
+                  false
+                ],
+                [
+                  1,
+                  14,
+                  9,
+                  false
+                ]
+              ],
+              [
+                "RAJ",
+                "RID",
+                "AX"
+              ]
+            ],
+            "nodes": 14701,
+            "anchor_tasks_total": 124,
+            "anchor_tasks_visited": 55,
+            "bound_ms": 3.6014,
+            "search_ms": 2.3104
+          },
+          "action_match": true,
+          "node_reduction": -0.599151528336778,
+          "wall_reduction": -2.9274317962962253
+        }
+      ],
+      "action_match": true,
+      "median_node_reduction": -0.599151528336778,
+      "median_wall_reduction": -2.6274249708621857,
+      "median_baseline_nodes": 9193.0,
+      "median_shadow_nodes": 14701.0,
+      "median_shadow_tasks_total": 124.0,
+      "median_shadow_tasks_visited": 55.0,
+      "median_shadow_bound_ms": 3.6814,
+      "median_baseline_ms": 1.5785000286996365,
+      "median_shadow_ms": 5.707500036805868
+    },
+    {
+      "key": "333052:12:10",
+      "pairs": [
+        {
+          "baseline": {
+            "wall_ms": 2.559599932283163,
+            "move": [
+              72,
+              "EVASION",
+              5,
+              10,
+              "V",
+              [
+                [
+                  5,
+                  10,
+                  4,
+                  false
+                ],
+                [
+                  6,
+                  10,
+                  21,
+                  false
+                ],
+                [
+                  7,
+                  10,
+                  0,
+                  false
+                ],
+                [
+                  8,
+                  10,
+                  18,
+                  false
+                ],
+                [
+                  9,
+                  10,
+                  8,
+                  false
+                ],
+                [
+                  10,
+                  10,
+                  14,
+                  false
+                ],
+                [
+                  11,
+                  10,
+                  13,
+                  false
+                ]
+              ],
+              [
+                "EVASION",
+                "TE"
+              ]
+            ],
+            "nodes": 14180,
+            "anchor_tasks_total": 0,
+            "anchor_tasks_visited": 0,
+            "bound_ms": 0.0,
+            "search_ms": 2.5431999999999997
+          },
+          "shadow": {
+            "wall_ms": 6.374299991875887,
+            "move": [
+              72,
+              "EVASION",
+              5,
+              10,
+              "V",
+              [
+                [
+                  5,
+                  10,
+                  4,
+                  false
+                ],
+                [
+                  6,
+                  10,
+                  21,
+                  false
+                ],
+                [
+                  7,
+                  10,
+                  0,
+                  false
+                ],
+                [
+                  8,
+                  10,
+                  18,
+                  false
+                ],
+                [
+                  9,
+                  10,
+                  8,
+                  false
+                ],
+                [
+                  10,
+                  10,
+                  14,
+                  false
+                ],
+                [
+                  11,
+                  10,
+                  13,
+                  false
+                ]
+              ],
+              [
+                "EVASION",
+                "TE"
+              ]
+            ],
+            "nodes": 15822,
+            "anchor_tasks_total": 94,
+            "anchor_tasks_visited": 46,
+            "bound_ms": 3.872,
+            "search_ms": 2.4537
+          },
+          "action_match": true,
+          "node_reduction": -0.11579689703808181,
+          "wall_reduction": -1.490350117406829
+        },
+        {
+          "baseline": {
+            "wall_ms": 3.237699856981635,
+            "move": [
+              72,
+              "EVASION",
+              5,
+              10,
+              "V",
+              [
+                [
+                  5,
+                  10,
+                  4,
+                  false
+                ],
+                [
+                  6,
+                  10,
+                  21,
+                  false
+                ],
+                [
+                  7,
+                  10,
+                  0,
+                  false
+                ],
+                [
+                  8,
+                  10,
+                  18,
+                  false
+                ],
+                [
+                  9,
+                  10,
+                  8,
+                  false
+                ],
+                [
+                  10,
+                  10,
+                  14,
+                  false
+                ],
+                [
+                  11,
+                  10,
+                  13,
+                  false
+                ]
+              ],
+              [
+                "EVASION",
+                "TE"
+              ]
+            ],
+            "nodes": 14180,
+            "anchor_tasks_total": 0,
+            "anchor_tasks_visited": 0,
+            "bound_ms": 0.0,
+            "search_ms": 3.2201999999999997
+          },
+          "shadow": {
+            "wall_ms": 5.1865000277757645,
+            "move": [
+              72,
+              "EVASION",
+              5,
+              10,
+              "V",
+              [
+                [
+                  5,
+                  10,
+                  4,
+                  false
+                ],
+                [
+                  6,
+                  10,
+                  21,
+                  false
+                ],
+                [
+                  7,
+                  10,
+                  0,
+                  false
+                ],
+                [
+                  8,
+                  10,
+                  18,
+                  false
+                ],
+                [
+                  9,
+                  10,
+                  8,
+                  false
+                ],
+                [
+                  10,
+                  10,
+                  14,
+                  false
+                ],
+                [
+                  11,
+                  10,
+                  13,
+                  false
+                ]
+              ],
+              [
+                "EVASION",
+                "TE"
+              ]
+            ],
+            "nodes": 15822,
+            "anchor_tasks_total": 94,
+            "anchor_tasks_visited": 46,
+            "bound_ms": 3.3898,
+            "search_ms": 1.7574
+          },
+          "action_match": true,
+          "node_reduction": -0.11579689703808181,
+          "wall_reduction": -0.6019088417327572
+        }
+      ],
+      "action_match": true,
+      "median_node_reduction": -0.11579689703808181,
+      "median_wall_reduction": -1.046129479569793,
+      "median_baseline_nodes": 14180.0,
+      "median_shadow_nodes": 15822.0,
+      "median_shadow_tasks_total": 94.0,
+      "median_shadow_tasks_visited": 46.0,
+      "median_shadow_bound_ms": 3.6309,
+      "median_baseline_ms": 2.898649894632399,
+      "median_shadow_ms": 5.780400009825826
+    },
+    {
+      "key": "333053:13:10",
+      "pairs": [
+        {
+          "baseline": {
+            "wall_ms": 13.767800061032176,
+            "move": [
+              57,
+              "DOUX",
+              0,
+              0,
+              "V",
+              [
+                [
+                  0,
+                  0,
+                  3,
+                  false
+                ],
+                [
+                  1,
+                  0,
+                  14,
+                  true
+                ],
+                [
+                  3,
+                  0,
+                  23,
+                  false
+                ]
+              ],
+              [
+                "DOUX"
+              ]
+            ],
+            "nodes": 71625,
+            "anchor_tasks_total": 0,
+            "anchor_tasks_visited": 0,
+            "bound_ms": 0.0,
+            "search_ms": 13.7402
+          },
+          "shadow": {
+            "wall_ms": 22.6197000592947,
+            "move": [
+              57,
+              "DOUX",
+              0,
+              0,
+              "V",
+              [
+                [
+                  0,
+                  0,
+                  3,
+                  false
+                ],
+                [
+                  1,
+                  0,
+                  14,
+                  true
+                ],
+                [
+                  3,
+                  0,
+                  23,
+                  false
+                ]
+              ],
+              [
+                "DOUX"
+              ]
+            ],
+            "nodes": 178486,
+            "anchor_tasks_total": 150,
+            "anchor_tasks_visited": 82,
+            "bound_ms": 5.165900000000001,
+            "search_ms": 17.2845
+          },
+          "action_match": true,
+          "node_reduction": -1.4919511343804537,
+          "wall_reduction": -0.6429422245400399
+        },
+        {
+          "baseline": {
+            "wall_ms": 10.590400081127882,
+            "move": [
+              57,
+              "DOUX",
+              0,
+              0,
+              "V",
+              [
+                [
+                  0,
+                  0,
+                  3,
+                  false
+                ],
+                [
+                  1,
+                  0,
+                  14,
+                  true
+                ],
+                [
+                  3,
+                  0,
+                  23,
+                  false
+                ]
+              ],
+              [
+                "DOUX"
+              ]
+            ],
+            "nodes": 71625,
+            "anchor_tasks_total": 0,
+            "anchor_tasks_visited": 0,
+            "bound_ms": 0.0,
+            "search_ms": 10.5672
+          },
+          "shadow": {
+            "wall_ms": 23.643799824640155,
+            "move": [
+              57,
+              "DOUX",
+              0,
+              0,
+              "V",
+              [
+                [
+                  0,
+                  0,
+                  3,
+                  false
+                ],
+                [
+                  1,
+                  0,
+                  14,
+                  true
+                ],
+                [
+                  3,
+                  0,
+                  23,
+                  false
+                ]
+              ],
+              [
+                "DOUX"
+              ]
+            ],
+            "nodes": 178486,
+            "anchor_tasks_total": 150,
+            "anchor_tasks_visited": 82,
+            "bound_ms": 6.2276,
+            "search_ms": 17.1977
+          },
+          "action_match": true,
+          "node_reduction": -1.4919511343804537,
+          "wall_reduction": -1.2325690855412972
+        }
+      ],
+      "action_match": true,
+      "median_node_reduction": -1.4919511343804537,
+      "median_wall_reduction": -0.9377556550406685,
+      "median_baseline_nodes": 71625.0,
+      "median_shadow_nodes": 178486.0,
+      "median_shadow_tasks_total": 150.0,
+      "median_shadow_tasks_visited": 82.0,
+      "median_shadow_bound_ms": 5.69675,
+      "median_baseline_ms": 12.179100071080029,
+      "median_shadow_ms": 23.131749941967428
+    },
+    {
+      "key": "333054:14:10",
+      "pairs": [
+        {
+          "baseline": {
+            "wall_ms": 1.9827999640256166,
+            "move": [
+              30,
+              "BAS",
+              12,
+              6,
+              "V",
+              [
+                [
+                  12,
+                  6,
+                  1,
+                  false
+                ],
+                [
+                  13,
+                  6,
+                  0,
+                  false
+                ],
+                [
+                  14,
+                  6,
+                  18,
+                  false
+                ]
+              ],
+              [
+                "BAS",
+                "LIB",
+                "NA",
+                "PEEWITS"
+              ]
+            ],
+            "nodes": 15386,
+            "anchor_tasks_total": 0,
+            "anchor_tasks_visited": 0,
+            "bound_ms": 0.0,
+            "search_ms": 1.9694999999999998
+          },
+          "shadow": {
+            "wall_ms": 5.086599849164486,
+            "move": [
+              30,
+              "BAS",
+              12,
+              6,
+              "V",
+              [
+                [
+                  12,
+                  6,
+                  1,
+                  false
+                ],
+                [
+                  13,
+                  6,
+                  0,
+                  false
+                ],
+                [
+                  14,
+                  6,
+                  18,
+                  false
+                ]
+              ],
+              [
+                "BAS",
+                "LIB",
+                "NA",
+                "PEEWITS"
+              ]
+            ],
+            "nodes": 19365,
+            "anchor_tasks_total": 98,
+            "anchor_tasks_visited": 41,
+            "bound_ms": 2.9962,
+            "search_ms": 2.0496999999999996
+          },
+          "action_match": true,
+          "node_reduction": -0.258611724944755,
+          "wall_reduction": -1.5653620846539262
+        },
+        {
+          "baseline": {
+            "wall_ms": 1.9667001906782389,
+            "move": [
+              30,
+              "BAS",
+              12,
+              6,
+              "V",
+              [
+                [
+                  12,
+                  6,
+                  1,
+                  false
+                ],
+                [
+                  13,
+                  6,
+                  0,
+                  false
+                ],
+                [
+                  14,
+                  6,
+                  18,
+                  false
+                ]
+              ],
+              [
+                "BAS",
+                "LIB",
+                "NA",
+                "PEEWITS"
+              ]
+            ],
+            "nodes": 15386,
+            "anchor_tasks_total": 0,
+            "anchor_tasks_visited": 0,
+            "bound_ms": 0.0,
+            "search_ms": 1.9543
+          },
+          "shadow": {
+            "wall_ms": 4.876400111243129,
+            "move": [
+              30,
+              "BAS",
+              12,
+              6,
+              "V",
+              [
+                [
+                  12,
+                  6,
+                  1,
+                  false
+                ],
+                [
+                  13,
+                  6,
+                  0,
+                  false
+                ],
+                [
+                  14,
+                  6,
+                  18,
+                  false
+                ]
+              ],
+              [
+                "BAS",
+                "LIB",
+                "NA",
+                "PEEWITS"
+              ]
+            ],
+            "nodes": 19365,
+            "anchor_tasks_total": 98,
+            "anchor_tasks_visited": 41,
+            "bound_ms": 2.9225000000000003,
+            "search_ms": 1.916
+          },
+          "action_match": true,
+          "node_reduction": -0.258611724944755,
+          "wall_reduction": -1.479483214755497
+        }
+      ],
+      "action_match": true,
+      "median_node_reduction": -0.258611724944755,
+      "median_wall_reduction": -1.5224226497047115,
+      "median_baseline_nodes": 15386.0,
+      "median_shadow_nodes": 19365.0,
+      "median_shadow_tasks_total": 98.0,
+      "median_shadow_tasks_visited": 41.0,
+      "median_shadow_bound_ms": 2.95935,
+      "median_baseline_ms": 1.9747500773519278,
+      "median_shadow_ms": 4.981499980203807
+    },
+    {
+      "key": "333055:15:10",
+      "pairs": [
+        {
+          "baseline": {
+            "wall_ms": 1.1557000689208508,
+            "move": [
+              36,
+              "HIVE",
+              9,
+              1,
+              "V",
+              [
+                [
+                  9,
+                  1,
+                  7,
+                  false
+                ],
+                [
+                  10,
+                  1,
+                  8,
+                  false
+                ],
+                [
+                  11,
+                  1,
+                  21,
+                  false
+                ],
+                [
+                  12,
+                  1,
+                  4,
+                  false
+                ]
+              ],
+              [
+                "HIVE",
+                "SH",
+                "HI"
+              ]
+            ],
+            "nodes": 12401,
+            "anchor_tasks_total": 0,
+            "anchor_tasks_visited": 0,
+            "bound_ms": 0.0,
+            "search_ms": 1.1415
+          },
+          "shadow": {
+            "wall_ms": 6.294799968600273,
+            "move": [
+              36,
+              "HIVE",
+              9,
+              1,
+              "V",
+              [
+                [
+                  9,
+                  1,
+                  7,
+                  false
+                ],
+                [
+                  10,
+                  1,
+                  8,
+                  false
+                ],
+                [
+                  11,
+                  1,
+                  21,
+                  false
+                ],
+                [
+                  12,
+                  1,
+                  4,
+                  false
+                ]
+              ],
+              [
+                "HIVE",
+                "SH",
+                "HI"
+              ]
+            ],
+            "nodes": 19357,
+            "anchor_tasks_total": 122,
+            "anchor_tasks_visited": 58,
+            "bound_ms": 4.878699999999999,
+            "search_ms": 1.3809
+          },
+          "action_match": true,
+          "node_reduction": -0.560922506249496,
+          "wall_reduction": -4.446741882154702
+        },
+        {
+          "baseline": {
+            "wall_ms": 1.107499934732914,
+            "move": [
+              36,
+              "HIVE",
+              9,
+              1,
+              "V",
+              [
+                [
+                  9,
+                  1,
+                  7,
+                  false
+                ],
+                [
+                  10,
+                  1,
+                  8,
+                  false
+                ],
+                [
+                  11,
+                  1,
+                  21,
+                  false
+                ],
+                [
+                  12,
+                  1,
+                  4,
+                  false
+                ]
+              ],
+              [
+                "HIVE",
+                "SH",
+                "HI"
+              ]
+            ],
+            "nodes": 12401,
+            "anchor_tasks_total": 0,
+            "anchor_tasks_visited": 0,
+            "bound_ms": 0.0,
+            "search_ms": 1.0945
+          },
+          "shadow": {
+            "wall_ms": 5.288699874654412,
+            "move": [
+              36,
+              "HIVE",
+              9,
+              1,
+              "V",
+              [
+                [
+                  9,
+                  1,
+                  7,
+                  false
+                ],
+                [
+                  10,
+                  1,
+                  8,
+                  false
+                ],
+                [
+                  11,
+                  1,
+                  21,
+                  false
+                ],
+                [
+                  12,
+                  1,
+                  4,
+                  false
+                ]
+              ],
+              [
+                "HIVE",
+                "SH",
+                "HI"
+              ]
+            ],
+            "nodes": 19357,
+            "anchor_tasks_total": 122,
+            "anchor_tasks_visited": 58,
+            "bound_ms": 3.9944,
+            "search_ms": 1.2624
+          },
+          "action_match": true,
+          "node_reduction": -0.560922506249496,
+          "wall_reduction": -3.775350055374804
+        }
+      ],
+      "action_match": true,
+      "median_node_reduction": -0.560922506249496,
+      "median_wall_reduction": -4.111045968764753,
+      "median_baseline_nodes": 12401.0,
+      "median_shadow_nodes": 19357.0,
+      "median_shadow_tasks_total": 122.0,
+      "median_shadow_tasks_visited": 58.0,
+      "median_shadow_bound_ms": 4.4365499999999995,
+      "median_baseline_ms": 1.1316000018268824,
+      "median_shadow_ms": 5.791749921627343
+    },
+    {
+      "key": "333056:16:10",
+      "pairs": [
+        {
+          "baseline": {
+            "wall_ms": 2.5250001344829798,
+            "move": [
+              25,
+              "BOTT",
+              5,
+              13,
+              "V",
+              [
+                [
+                  5,
+                  13,
+                  1,
+                  false
+                ],
+                [
+                  6,
+                  13,
+                  14,
+                  false
+                ],
+                [
+                  8,
+                  13,
+                  19,
+                  false
+                ]
+              ],
+              [
+                "BOTT",
+                "BE",
+                "OD"
+              ]
+            ],
+            "nodes": 24581,
+            "anchor_tasks_total": 0,
+            "anchor_tasks_visited": 0,
+            "bound_ms": 0.0,
+            "search_ms": 2.5081
+          },
+          "shadow": {
+            "wall_ms": 7.186900125816464,
+            "move": [
+              25,
+              "BOTT",
+              5,
+              13,
+              "V",
+              [
+                [
+                  5,
+                  13,
+                  1,
+                  false
+                ],
+                [
+                  6,
+                  13,
+                  14,
+                  false
+                ],
+                [
+                  8,
+                  13,
+                  19,
+                  false
+                ]
+              ],
+              [
+                "BOTT",
+                "BE",
+                "OD"
+              ]
+            ],
+            "nodes": 42706,
+            "anchor_tasks_total": 118,
+            "anchor_tasks_visited": 65,
+            "bound_ms": 4.338,
+            "search_ms": 2.8123
+          },
+          "action_match": true,
+          "node_reduction": -0.7373581221268459,
+          "wall_reduction": -1.8462969279358306
+        },
+        {
+          "baseline": {
+            "wall_ms": 3.3325999975204468,
+            "move": [
+              25,
+              "BOTT",
+              5,
+              13,
+              "V",
+              [
+                [
+                  5,
+                  13,
+                  1,
+                  false
+                ],
+                [
+                  6,
+                  13,
+                  14,
+                  false
+                ],
+                [
+                  8,
+                  13,
+                  19,
+                  false
+                ]
+              ],
+              [
+                "BOTT",
+                "BE",
+                "OD"
+              ]
+            ],
+            "nodes": 24581,
+            "anchor_tasks_total": 0,
+            "anchor_tasks_visited": 0,
+            "bound_ms": 0.0,
+            "search_ms": 3.3129
+          },
+          "shadow": {
+            "wall_ms": 8.190799970179796,
+            "move": [
+              25,
+              "BOTT",
+              5,
+              13,
+              "V",
+              [
+                [
+                  5,
+                  13,
+                  1,
+                  false
+                ],
+                [
+                  6,
+                  13,
+                  14,
+                  false
+                ],
+                [
+                  8,
+                  13,
+                  19,
+                  false
+                ]
+              ],
+              [
+                "BOTT",
+                "BE",
+                "OD"
+              ]
+            ],
+            "nodes": 42706,
+            "anchor_tasks_total": 118,
+            "anchor_tasks_visited": 65,
+            "bound_ms": 5.235799999999999,
+            "search_ms": 2.9154
+          },
+          "action_match": true,
+          "node_reduction": -0.7373581221268459,
+          "wall_reduction": -1.4577807046372184
+        }
+      ],
+      "action_match": true,
+      "median_node_reduction": -0.7373581221268459,
+      "median_wall_reduction": -1.6520388162865245,
+      "median_baseline_nodes": 24581.0,
+      "median_shadow_nodes": 42706.0,
+      "median_shadow_tasks_total": 118.0,
+      "median_shadow_tasks_visited": 65.0,
+      "median_shadow_bound_ms": 4.786899999999999,
+      "median_baseline_ms": 2.9288000660017133,
+      "median_shadow_ms": 7.68885004799813
+    },
+    {
+      "key": "333057:17:10",
+      "pairs": [
+        {
+          "baseline": {
+            "wall_ms": 1.1686000507324934,
+            "move": [
+              38,
+              "REX",
+              12,
+              8,
+              "H",
+              [
+                [
+                  12,
+                  8,
+                  17,
+                  false
+                ],
+                [
+                  12,
+                  9,
+                  4,
+                  false
+                ],
+                [
+                  12,
+                  10,
+                  23,
+                  false
+                ]
+              ],
+              [
+                "REX",
+                "KINE",
+                "ZAX"
+              ]
+            ],
+            "nodes": 9169,
+            "anchor_tasks_total": 0,
+            "anchor_tasks_visited": 0,
+            "bound_ms": 0.0,
+            "search_ms": 1.1552
+          },
+          "shadow": {
+            "wall_ms": 5.216600140556693,
+            "move": [
+              38,
+              "REX",
+              12,
+              8,
+              "H",
+              [
+                [
+                  12,
+                  8,
+                  17,
+                  false
+                ],
+                [
+                  12,
+                  9,
+                  4,
+                  false
+                ],
+                [
+                  12,
+                  10,
+                  23,
+                  false
+                ]
+              ],
+              [
+                "REX",
+                "KINE",
+                "ZAX"
+              ]
+            ],
+            "nodes": 13625,
+            "anchor_tasks_total": 118,
+            "anchor_tasks_visited": 48,
+            "bound_ms": 4.0263,
+            "search_ms": 1.1563999999999999
+          },
+          "action_match": true,
+          "node_reduction": -0.4859853855382266,
+          "wall_reduction": -3.4639739124492266
+        },
+        {
+          "baseline": {
+            "wall_ms": 1.086199888959527,
+            "move": [
+              38,
+              "REX",
+              12,
+              8,
+              "H",
+              [
+                [
+                  12,
+                  8,
+                  17,
+                  false
+                ],
+                [
+                  12,
+                  9,
+                  4,
+                  false
+                ],
+                [
+                  12,
+                  10,
+                  23,
+                  false
+                ]
+              ],
+              [
+                "REX",
+                "KINE",
+                "ZAX"
+              ]
+            ],
+            "nodes": 9169,
+            "anchor_tasks_total": 0,
+            "anchor_tasks_visited": 0,
+            "bound_ms": 0.0,
+            "search_ms": 1.0744
+          },
+          "shadow": {
+            "wall_ms": 5.0345000345259905,
+            "move": [
+              38,
+              "REX",
+              12,
+              8,
+              "H",
+              [
+                [
+                  12,
+                  8,
+                  17,
+                  false
+                ],
+                [
+                  12,
+                  9,
+                  4,
+                  false
+                ],
+                [
+                  12,
+                  10,
+                  23,
+                  false
+                ]
+              ],
+              [
+                "REX",
+                "KINE",
+                "ZAX"
+              ]
+            ],
+            "nodes": 13625,
+            "anchor_tasks_total": 118,
+            "anchor_tasks_visited": 48,
+            "bound_ms": 3.8335,
+            "search_ms": 1.1676
+          },
+          "action_match": true,
+          "node_reduction": -0.4859853855382266,
+          "wall_reduction": -3.6349664419028325
+        }
+      ],
+      "action_match": true,
+      "median_node_reduction": -0.4859853855382266,
+      "median_wall_reduction": -3.5494701771760298,
+      "median_baseline_nodes": 9169.0,
+      "median_shadow_nodes": 13625.0,
+      "median_shadow_tasks_total": 118.0,
+      "median_shadow_tasks_visited": 48.0,
+      "median_shadow_bound_ms": 3.9299,
+      "median_baseline_ms": 1.1273999698460102,
+      "median_shadow_ms": 5.125550087541342
+    },
+    {
+      "key": "333058:18:10",
+      "pairs": [
+        {
+          "baseline": {
+            "wall_ms": 1.908699981868267,
+            "move": [
+              46,
+              "EMPRIZE",
+              8,
+              5,
+              "V",
+              [
+                [
+                  8,
+                  5,
+                  4,
+                  false
+                ],
+                [
+                  9,
+                  5,
+                  12,
+                  false
+                ],
+                [
+                  11,
+                  5,
+                  17,
+                  false
+                ],
+                [
+                  12,
+                  5,
+                  8,
+                  false
+                ],
+                [
+                  13,
+                  5,
+                  25,
+                  false
+                ],
+                [
+                  14,
+                  5,
+                  4,
+                  false
+                ]
+              ],
+              [
+                "EMPRIZE"
+              ]
+            ],
+            "nodes": 18827,
+            "anchor_tasks_total": 0,
+            "anchor_tasks_visited": 0,
+            "bound_ms": 0.0,
+            "search_ms": 1.8878
+          },
+          "shadow": {
+            "wall_ms": 4.864000016823411,
+            "move": [
+              46,
+              "EMPRIZE",
+              8,
+              5,
+              "V",
+              [
+                [
+                  8,
+                  5,
+                  4,
+                  false
+                ],
+                [
+                  9,
+                  5,
+                  12,
+                  false
+                ],
+                [
+                  11,
+                  5,
+                  17,
+                  false
+                ],
+                [
+                  12,
+                  5,
+                  8,
+                  false
+                ],
+                [
+                  13,
+                  5,
+                  25,
+                  false
+                ],
+                [
+                  14,
+                  5,
+                  4,
+                  false
+                ]
+              ],
+              [
+                "EMPRIZE"
+              ]
+            ],
+            "nodes": 18449,
+            "anchor_tasks_total": 110,
+            "anchor_tasks_visited": 35,
+            "bound_ms": 3.6151,
+            "search_ms": 1.2198
+          },
+          "action_match": true,
+          "node_reduction": 0.02007754820205025,
+          "wall_reduction": -1.5483313580075835
+        },
+        {
+          "baseline": {
+            "wall_ms": 1.6069000121206045,
+            "move": [
+              46,
+              "EMPRIZE",
+              8,
+              5,
+              "V",
+              [
+                [
+                  8,
+                  5,
+                  4,
+                  false
+                ],
+                [
+                  9,
+                  5,
+                  12,
+                  false
+                ],
+                [
+                  11,
+                  5,
+                  17,
+                  false
+                ],
+                [
+                  12,
+                  5,
+                  8,
+                  false
+                ],
+                [
+                  13,
+                  5,
+                  25,
+                  false
+                ],
+                [
+                  14,
+                  5,
+                  4,
+                  false
+                ]
+              ],
+              [
+                "EMPRIZE"
+              ]
+            ],
+            "nodes": 18827,
+            "anchor_tasks_total": 0,
+            "anchor_tasks_visited": 0,
+            "bound_ms": 0.0,
+            "search_ms": 1.5927
+          },
+          "shadow": {
+            "wall_ms": 5.169699899852276,
+            "move": [
+              46,
+              "EMPRIZE",
+              8,
+              5,
+              "V",
+              [
+                [
+                  8,
+                  5,
+                  4,
+                  false
+                ],
+                [
+                  9,
+                  5,
+                  12,
+                  false
+                ],
+                [
+                  11,
+                  5,
+                  17,
+                  false
+                ],
+                [
+                  12,
+                  5,
+                  8,
+                  false
+                ],
+                [
+                  13,
+                  5,
+                  25,
+                  false
+                ],
+                [
+                  14,
+                  5,
+                  4,
+                  false
+                ]
+              ],
+              [
+                "EMPRIZE"
+              ]
+            ],
+            "nodes": 18449,
+            "anchor_tasks_total": 110,
+            "anchor_tasks_visited": 35,
+            "bound_ms": 3.5844,
+            "search_ms": 1.5548
+          },
+          "action_match": true,
+          "node_reduction": 0.02007754820205025,
+          "wall_reduction": -2.2171882885419185
+        }
+      ],
+      "action_match": true,
+      "median_node_reduction": 0.02007754820205025,
+      "median_wall_reduction": -1.882759823274751,
+      "median_baseline_nodes": 18827.0,
+      "median_shadow_nodes": 18449.0,
+      "median_shadow_tasks_total": 110.0,
+      "median_shadow_tasks_visited": 35.0,
+      "median_shadow_bound_ms": 3.5997500000000002,
+      "median_baseline_ms": 1.7577999969944358,
+      "median_shadow_ms": 5.016849958337843
+    },
+    {
+      "key": "333059:19:10",
+      "pairs": [
+        {
+          "baseline": {
+            "wall_ms": 18.214999930933118,
+            "move": [
+              54,
+              "RETAX",
+              13,
+              1,
+              "H",
+              [
+                [
+                  13,
+                  1,
+                  17,
+                  true
+                ],
+                [
+                  13,
+                  2,
+                  4,
+                  false
+                ],
+                [
+                  13,
+                  4,
+                  0,
+                  false
+                ],
+                [
+                  13,
+                  5,
+                  23,
+                  false
+                ]
+              ],
+              [
+                "RETAX"
+              ]
+            ],
+            "nodes": 83260,
+            "anchor_tasks_total": 0,
+            "anchor_tasks_visited": 0,
+            "bound_ms": 0.0,
+            "search_ms": 18.1802
+          },
+          "shadow": {
+            "wall_ms": 25.25590010918677,
+            "move": [
+              54,
+              "RETAX",
+              13,
+              1,
+              "H",
+              [
+                [
+                  13,
+                  1,
+                  17,
+                  true
+                ],
+                [
+                  13,
+                  2,
+                  4,
+                  false
+                ],
+                [
+                  13,
+                  4,
+                  0,
+                  false
+                ],
+                [
+                  13,
+                  5,
+                  23,
+                  false
+                ]
+              ],
+              [
+                "RETAX"
+              ]
+            ],
+            "nodes": 201953,
+            "anchor_tasks_total": 138,
+            "anchor_tasks_visited": 74,
+            "bound_ms": 4.8663,
+            "search_ms": 20.110300000000002
+          },
+          "action_match": true,
+          "node_reduction": -1.4255705020417968,
+          "wall_reduction": -0.3865440683475731
+        },
+        {
+          "baseline": {
+            "wall_ms": 15.522000147029757,
+            "move": [
+              54,
+              "RETAX",
+              13,
+              1,
+              "H",
+              [
+                [
+                  13,
+                  1,
+                  17,
+                  true
+                ],
+                [
+                  13,
+                  2,
+                  4,
+                  false
+                ],
+                [
+                  13,
+                  4,
+                  0,
+                  false
+                ],
+                [
+                  13,
+                  5,
+                  23,
+                  false
+                ]
+              ],
+              [
+                "RETAX"
+              ]
+            ],
+            "nodes": 83260,
+            "anchor_tasks_total": 0,
+            "anchor_tasks_visited": 0,
+            "bound_ms": 0.0,
+            "search_ms": 15.492799999999999
+          },
+          "shadow": {
+            "wall_ms": 26.705200085416436,
+            "move": [
+              54,
+              "RETAX",
+              13,
+              1,
+              "H",
+              [
+                [
+                  13,
+                  1,
+                  17,
+                  true
+                ],
+                [
+                  13,
+                  2,
+                  4,
+                  false
+                ],
+                [
+                  13,
+                  4,
+                  0,
+                  false
+                ],
+                [
+                  13,
+                  5,
+                  23,
+                  false
+                ]
+              ],
+              [
+                "RETAX"
+              ]
+            ],
+            "nodes": 201953,
+            "anchor_tasks_total": 138,
+            "anchor_tasks_visited": 74,
+            "bound_ms": 4.965599999999999,
+            "search_ms": 21.531000000000002
+          },
+          "action_match": true,
+          "node_reduction": -1.4255705020417968,
+          "wall_reduction": -0.7204741549062967
+        }
+      ],
+      "action_match": true,
+      "median_node_reduction": -1.4255705020417968,
+      "median_wall_reduction": -0.553509111626935,
+      "median_baseline_nodes": 83260.0,
+      "median_shadow_nodes": 201953.0,
+      "median_shadow_tasks_total": 138.0,
+      "median_shadow_tasks_visited": 74.0,
+      "median_shadow_bound_ms": 4.91595,
+      "median_baseline_ms": 16.868500038981438,
+      "median_shadow_ms": 25.980550097301602
+    }
+  ]
+}

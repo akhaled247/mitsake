@@ -1,0 +1,5 @@
+# M608 fixture debug amendment
+
+After collection integrity passed and before any inference prediction, the first fixture-builder implementation failed its rack-truth invariant for seed 20270439. Diagnosis found a local multiset-string construction bug: it repeated each remaining tile count twice. The raw collection remains valid; no prediction was run. The partial derived files in `M-608_retry1_fixtures/` are retained and retired as a failed fixture build.
+
+During this integrity diagnosis, the true leave for the selected seed 20270439 was displayed while comparing reconstructed and telemetry-derived rack contents. To prevent any label exposure from affecting confirmation, exclude this one game group from all M608 prediction and scoring. Do not replace it. The remaining 19 seed groups are eligible, above the preregistered minimum of 15. Keep the original 20-game collection and all seed reservations unchanged; freeze the corrected fixture builder and new clean output directory before predictions.

@@ -1,0 +1,176 @@
+{
+  "schema_version": 1,
+  "experiment_id": "M-412-COVARIANCE-REPLAY",
+  "status": "COMPLETE_POST_HOC_DESCRIPTIVE",
+  "interpretation_limit": "Post hoc descriptive replay on M-412 holdout worlds; no policy comparison or strength inference.",
+  "all_30_root_holdout_means_reproduced_within_1e-8": true,
+  "overall_summary": {
+    "mean_challenger_delta_correlation": {
+      "mean": 0.5036458533034173,
+      "median": 0.519113716439314,
+      "range": [
+        0.27293074008149026,
+        0.7072366733771319
+      ],
+      "defined_roots": 30
+    },
+    "mean_challenger_baseline_correlation": {
+      "mean": 0.5338216094053115,
+      "median": 0.5298145679085254,
+      "range": [
+        0.3059073790901547,
+        0.8164411067331359
+      ],
+      "defined_roots": 30
+    },
+    "mean_paired_to_independent_variance_ratio": {
+      "mean": 0.473179577687219,
+      "median": 0.47202343345936926,
+      "range": [
+        0.18454692058489633,
+        0.7030963609886175
+      ],
+      "defined_roots": 30
+    }
+  },
+  "phase_summary": {
+    "early": {
+      "mean_challenger_delta_correlation": {
+        "mean": 0.5198672422902616,
+        "median": 0.500753588450527,
+        "range": [
+          0.44585379160722255,
+          0.7072366733771319
+        ],
+        "defined_roots": 10
+      },
+      "mean_challenger_baseline_correlation": {
+        "mean": 0.6316137050863256,
+        "median": 0.6126609758193775,
+        "range": [
+          0.3435062117162517,
+          0.8164411067331359
+        ],
+        "defined_roots": 10
+      },
+      "mean_paired_to_independent_variance_ratio": {
+        "mean": 0.37099568015778656,
+        "median": 0.3886387749685849,
+        "range": [
+          0.18454692058489633,
+          0.6608389471472388
+        ],
+        "defined_roots": 10
+      }
+    },
+    "middle": {
+      "mean_challenger_delta_correlation": {
+        "mean": 0.5099188455458687,
+        "median": 0.5282265242623695,
+        "range": [
+          0.35343357561802957,
+          0.6176545526135463
+        ],
+        "defined_roots": 10
+      },
+      "mean_challenger_baseline_correlation": {
+        "mean": 0.49929175520527264,
+        "median": 0.5380735359176816,
+        "range": [
+          0.3059073790901547,
+          0.5866036634167556
+        ],
+        "defined_roots": 10
+      },
+      "mean_paired_to_independent_variance_ratio": {
+        "mean": 0.5064043524909704,
+        "median": 0.46509493043216643,
+        "range": [
+          0.41644588595272525,
+          0.7030963609886175
+        ],
+        "defined_roots": 10
+      }
+    },
+    "late": {
+      "mean_challenger_delta_correlation": {
+        "mean": 0.48115147207412134,
+        "median": 0.5142613195432295,
+        "range": [
+          0.27293074008149026,
+          0.6540549694471133
+        ],
+        "defined_roots": 10
+      },
+      "mean_challenger_baseline_correlation": {
+        "mean": 0.47055936792433617,
+        "median": 0.4563961331192192,
+        "range": [
+          0.33485077636254207,
+          0.6865066851381484
+        ],
+        "defined_roots": 10
+      },
+      "mean_paired_to_independent_variance_ratio": {
+        "mean": 0.5421387004129001,
+        "median": 0.5582812549078828,
+        "range": [
+          0.3269570195829276,
+          0.6878333178162654
+        ],
+        "defined_roots": 10
+      }
+    }
+  },
+  "sum_root_seconds": 1016.5661756005138,
+  "prior_failures_preserved": [
+    "launcher import failure before evaluation, zero evaluations",
+    "root-0 correlation statistic failure after 1536 evaluations and successful mean reproduction; first run progress retained"
+  ],
+  "external_sources": [
+    "https://doi.org/10.1287/ijoc.1080.0314",
+    "https://proceedings.mlr.press/v49/carpentier16.pdf"
+  ],
+  "files": [
+    {
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-412_covariance_replay_diagnostic_preregistration.md",
+      "sha256": "2d1f733546cb9462c6c748fca85d537f264fe1b89ee3f76c5e34f693cd91284e"
+    },
+    {
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-412_covariance_replay_diagnostic_freeze.json",
+      "sha256": "5dd77cc4ed55984c541f680b5964814466c802e0c0357bbadb9bc0e7e55db56e"
+    },
+    {
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-412_covariance_replay_freeze_retry1.json",
+      "sha256": "f9256032acb0f21ae447c39b56fe3d054486281a5e9a0e9f860234e9a954a3c6"
+    },
+    {
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-412_covariance_replay_diagnostic_results.json.progress.jsonl",
+      "sha256": "bb0048a55c1a955d8009d24008650638377b1ec03391758272ff0acfa03fa73d"
+    },
+    {
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-412_covariance_replay_retry1_results.json",
+      "sha256": "6f0b7f91d2d59b5ccb4963e6ff5d9d01c9aa12b711a6c4c400306375e97cc3ba"
+    },
+    {
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-412_covariance_replay_retry1_results.json.progress.jsonl",
+      "sha256": "8175b5dfba56a3946cb26f993e4096fac61d7a4af9c28e954405da79895c1332"
+    },
+    {
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-412_covariance_replay_diagnostic_results.md",
+      "sha256": "73edf0e75aafa80cc7aa1f169c04b957dc394fd3e75d29533b81e64bf0bed26a"
+    },
+    {
+      "path": "mitsake/scripts/m412_covariance_replay_diagnostic.py",
+      "sha256": "1729d8a989760514c1c8892ae10c30698f66c76ed6e4bb0a802dd0c772a9737b"
+    },
+    {
+      "path": "mitsake/scripts/m412_paired_knowledge_gradient_allocator.py",
+      "sha256": "967757dd27da2f2ba57d054a95db8b1574840ec7a6477ea78464b272aa75b11f"
+    },
+    {
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-412_paired_knowledge_gradient_allocator_results.json",
+      "sha256": "f551292a382a0f5270a82c8fd3c638c61d0b01fe57a16931b85e5028a35e5f5b"
+    }
+  ]
+}

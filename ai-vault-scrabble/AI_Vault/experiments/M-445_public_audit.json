@@ -1,0 +1,65 @@
+{
+  "action_value_outcome_analysis": false,
+  "experiment_id": "M-445",
+  "paired_counts": {
+    "equity": {
+      "both": 1,
+      "control_only": 0,
+      "mobility_only": 3,
+      "neither": 1
+    },
+    "greedy": {
+      "both": 1,
+      "control_only": 1,
+      "mobility_only": 3,
+      "neither": 0
+    }
+  },
+  "policies": {
+    "equity": {
+      "eligible_exact_rows": 6,
+      "games": 5,
+      "high_branch_rows": 2,
+      "max_exact_slate": 19,
+      "paired_qualifying_seeds": [
+        20267534
+      ],
+      "qualifying_game_groups": 1,
+      "trace_sha256": "78d72b9503215c322ea903edaccf4c2a8657aa50de13de1b37dc1cab9a948661"
+    },
+    "greedy": {
+      "eligible_exact_rows": 8,
+      "games": 5,
+      "high_branch_rows": 2,
+      "max_exact_slate": 18,
+      "paired_qualifying_seeds": [
+        20267531,
+        20267533
+      ],
+      "qualifying_game_groups": 2,
+      "trace_sha256": "66f296360c6e72235cb58be666c3f99646218351684b7d7b2348ed3bfadf5364"
+    },
+    "mobility": {
+      "eligible_exact_rows": 13,
+      "games": 5,
+      "high_branch_rows": 5,
+      "max_exact_slate": 20,
+      "paired_qualifying_seeds": [
+        20267530,
+        20267532,
+        20267533,
+        20267534
+      ],
+      "qualifying_game_groups": 4,
+      "trace_sha256": "4c71600cd063d2b40f6512d7096fccc94afdef5811d0eb67ab0e6a79a405ce6c"
+    }
+  },
+  "screen_gate": {
+    "all_policies_complete": true,
+    "mobility_at_least_2_of_5": true,
+    "mobility_exceeds_greedy_by_at_least_one": true,
+    "pass": true
+  },
+  "status": "PASS",
+  "validation_test_opened": false
+}

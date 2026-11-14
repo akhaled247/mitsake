@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "experiment_id": "M-378",
+  "phase": "screen",
+  "status": "NO_GO_COMPUTE_PARITY_FAILURE_ANALYZER_SCHEMA_FAILURE",
+  "sources": {
+    "M-378_screen_control_20266719_5games.json": "9596bc5eba33808444be77554d2014ee2239f847f59acd8391a00b6ed9a7e7c9",
+    "M-378_screen_treatment_20266719_5games.json": "d18c8ba4962c181ff6869af06e647bbd72dde1e01594a5c3d7b650fcebd90e12",
+    "M-310_live_data_audit_20266719_M378_screen_control.json": "4f1d97a80acb1fee74aad3bb8e56a615cace18b12aaa25f55b447d4cd662103d",
+    "M-310_live_data_audit_20266719_M378_screen_treatment.json": "2aebe906d49320084532eba2e76ec15bcb984da22841038bc4f0510b90d8ef3c"
+  },
+  "integrity": {
+    "control_pass": true,
+    "treatment_pass": true,
+    "control_unseen_checks": 58,
+    "treatment_unseen_checks": 57,
+    "privacy_violations": 0,
+    "excluded_games": 0,
+    "control_valid_search_turns": 58,
+    "treatment_valid_search_turns": 57
+  },
+  "paired_spreads": [
+    {
+      "seed": 20266719,
+      "control": 80.0,
+      "treatment": -2.0,
+      "delta": -82.0,
+      "same_seat": true
+    },
+    {
+      "seed": 20266720,
+      "control": -7.0,
+      "treatment": 70.0,
+      "delta": 77.0,
+      "same_seat": true
+    },
+    {
+      "seed": 20266721,
+      "control": 52.0,
+      "treatment": 143.0,
+      "delta": 91.0,
+      "same_seat": true
+    },
+    {
+      "seed": 20266722,
+      "control": 55.0,
+      "treatment": 60.0,
+      "delta": 5.0,
+      "same_seat": true
+    },
+    {
+      "seed": 20266723,
+      "control": -18.0,
+      "treatment": -84.0,
+      "delta": -66.0,
+      "same_seat": true
+    }
+  ],
+  "paired_mean_spread_delta": 5.0,
+  "control_mean_spread": 32.4,
+  "treatment_mean_spread": 37.4,
+  "completed_trial_counters": {
+    "control": 7784,
+    "treatment": 5376,
+    "relative_difference_denominator_larger": 0.30935251798561153,
+    "pass_5pct": false
+  },
+  "cap_hit_fraction": {
+    "control": 0.0,
+    "treatment": 0.0,
+    "absolute_gap": 0.0,
+    "pass_5pp": true
+  },
+  "mean_search_ms_per_decision": {
+    "control": 1188.3211999999999,
+    "treatment": 873.4566000000001
+  },
+  "panel_wall_seconds": {
+    "control": 1408.804999700049,
+    "treatment": 496.47605029982515
+  },
+  "analyzer_error": "Frozen analyzer rejects output because it looks for search_candidates/search_trials while panel schema provides candidates/trials.",
+  "disposition": "No conditional confirmation: completed trial counter parity fails the frozen 5% gate. Do not use the small exploratory spread delta as a strength signal."
+}

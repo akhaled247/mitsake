@@ -1,0 +1,64 @@
+{
+  "experiment_id": "M-537",
+  "status": "FROZEN_PRE_EVALUATION",
+  "date": "2026-11-13",
+  "sha256": {
+    "ai-vault-scrabble/AI_Vault/experiments/M-537_history_aware_macondo_reconstruction_preregistration.md": "8c42268cf526ab9e371649e238daf4f2c94e28838b271fa057ad49810e3daeaf",
+    "mitsake/scripts/m537_history_fixture.py": "1ea74422800fea56fe0dbbcfdea639f8e946130deb7efa56b0093c2785548e12",
+    "mitsake/scripts/m537_history_aware_probe.py": "331a795ba071048eb92dd348263e2db4bcf35887bd7a567190323a82cf8e0060",
+    "mitsake/cmd/macondo-cgp-bot-v0.13.9-history-aware/main.go": "1f30829ada8b22699e1a1da5f472389f910118ec25b15197369f4ee7bfd40218",
+    "mitsake/cmd/macondo-cgp-bot-v0.13.9-history-aware/go.mod": "6718e05ac9cb796d130c30f76c6003bf22fc082d9ae87fdff848dfc66d42a6a6",
+    "mitsake/cmd/macondo-cgp-bot-v0.13.9-history-aware/go.sum": "792fdf1ff165a87c6623f6bae02b668adf33e60aacd80dfedb92d18c783ca620",
+    "mitsake/cmd/macondo-cgp-bot-v0.13.9-history-aware/main_test.go": "5fd4aa6ff6f025e981490723e09aed476357ffda21020bbdd7c2d9046275b28d",
+    ".tools/macondo-v0.13.9-rangefinder-telemetry/ai/bot/bot_player.go": "e040f778d204af4f6545575404b4418f1750e3bfd65e26502fa3a6ecdf32fec6",
+    ".tools/macondo-v0.13.9-rangefinder-telemetry/ai/bot/elite.go": "73ae82f0aacc5c00900ccfc857addeacec37ece02e64c8fb9da06469063e8303",
+    ".tools/macondo-v0.13.9-rangefinder-telemetry/go.mod": "941acc1f885426ea1624b74848063140909fa83f08612edec9e85542eb602956",
+    ".tools/macondo-cgp-bot-v0.13.9-history-aware.exe": "83f96aea9cf747a761f9a75feb08364d182649b92030ba428233d7baadc7940c",
+    ".tools/onnxruntime-v1.29.1/onnxruntime-win-x64-1.29.1/lib/onnxruntime.dll": "69661b4cd486730c1b3daeff339bbedd5cb894658ccc88886474b815fbe23e8b",
+    "ai-vault-scrabble/AI_Vault/experiments/M-537_history.gcg": "0c82c99e4a354e4fd1a2c35f4d9eef37ebc3ae802ef153e4e2435cae1f7f0e82",
+    "ai-vault-scrabble/AI_Vault/experiments/M-537_target.cgp": "60270e194fcacae9718de05d4a51a4c8ba060a1a437f2831759cbd64fd20662d",
+    "ai-vault-scrabble/AI_Vault/experiments/M-537_fixture_metadata.json": "a8e140c91dd71c825526e84eeebd12219ee6a2e76ef53cf886a91cdae1633e3e",
+    "ai-vault-scrabble/AI_Vault/experiments/M-536_rangefinder_direct_telemetry_results.md": "edbe00bd4f8645976f18412e48733b6438329aff1d449905878f9ffb35001877",
+    "ai-vault-scrabble/AI_Vault/experiments/M-530_panel.jsonl": "e765bbc3cfc99e8a043d676ac609289049d6ac145cf7babb1b049bc91d1835ec"
+  },
+  "module": {
+    "module": "github.com/domino14/macondo@v0.13.9",
+    "tag_commit": "8a2a24b89445e52162b37ff850e2c1f944fca797"
+  },
+  "fixture": {
+    "seed": 20269678,
+    "game_index": 0,
+    "target_turn": 9,
+    "history_events": 9,
+    "current_player_source_index": 1,
+    "normalized_current_player_index": 0,
+    "current_rack": "ACENRST",
+    "scores_normalized": [
+      132,
+      190
+    ],
+    "bag_count_source": 47,
+    "cgpsha256": "d818b7779b9de8b769b69525d5874a2f2e69ec84ac921a17f7d99578ededacf2",
+    "gcg_sha256": "8436ef4f1b93a973fb557f76f2dbc0cbcd8db90a73415b2b247873f60fbd43ed",
+    "prior_move_kind": "play",
+    "prior_move_tiles": 5
+  },
+  "inference_budget": 50,
+  "fixed_seed": "same M532 SHA256-derived seed",
+  "threads": 1,
+  "decision_context_seconds": 3,
+  "outer_timeout_seconds": 15,
+  "verification": {
+    "go_test": "passed",
+    "python_py_compile": "passed",
+    "cgo_build": "passed"
+  },
+  "pre_run_gates": [
+    "CGP/GCG public board-square parity",
+    "scores",
+    "on-turn",
+    "bag count",
+    "current own rack",
+    "history event count=9"
+  ]
+}

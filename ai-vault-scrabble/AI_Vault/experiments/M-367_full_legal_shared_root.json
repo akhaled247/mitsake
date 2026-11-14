@@ -1,0 +1,1090 @@
+{
+  "schema_version": 1,
+  "experiment_id": "M-367",
+  "complete": true,
+  "purpose": "fresh diagnostic of full-legal candidate coverage against top-eight shared-root at matched clock; no strength claim",
+  "collection_checks": {
+    "macondo_trace_rows": 479,
+    "trace_games": 40,
+    "eligible_positions": 12,
+    "eligible_by_tiles": {
+      "7": 5,
+      "8": 7
+    }
+  },
+  "input_sha256": {
+    "trace": "ec8e31526c6c58b617e344fd30ab334b8b16451775010730fbeb4b7b6f287509",
+    "panel": "ed7ed2438436f0e851c62e06ea56cc6de102f19dae5c1c3d9e0c922f9e24ab35",
+    "integrity": "5dd14749d884fb23327da1aef4142351872d0664360cbf9a4b2d6f4073f10107",
+    "script": "018b2f23b29326db23767d506c9ecc993a5188cb78ba6428584510442308700e"
+  },
+  "candidate_policy": "top-eight immediate-score plays plus observed action versus all legal plays, same score/tie order",
+  "max_depth": 4,
+  "per_control_action_budget_ms": 250,
+  "max_shared_budget_ms": 2250,
+  "minimum_paired_positions": 8,
+  "bootstrap_seed": 3670001,
+  "eligible_positions": 12,
+  "eligible_by_tiles": {
+    "7": 5,
+    "8": 7
+  },
+  "results_by_tile_total": {
+    "7": {
+      "positions": 5,
+      "paired_evaluable": 4,
+      "mean_control_regret": 0,
+      "mean_treatment_regret": 0,
+      "mean_treatment_minus_control_regret": 0,
+      "top8_exact_best_coverage": 1
+    },
+    "8": {
+      "positions": 7,
+      "paired_evaluable": 6,
+      "mean_control_regret": 0.3333333333333333,
+      "mean_treatment_regret": 0,
+      "mean_treatment_minus_control_regret": -0.3333333333333333,
+      "top8_exact_best_coverage": 0.8333333333333334
+    }
+  },
+  "paired_evaluable_positions": 10,
+  "mean_control_regret": 0.2,
+  "mean_treatment_regret": 0,
+  "mean_paired_treatment_minus_control_regret": -0.2,
+  "game_cluster_bootstrap_95_ci": [
+    -0.6,
+    0.0
+  ],
+  "treatment_iteration_completion_fraction": 0.9166666666666666,
+  "treatment_depth_counts": {
+    "2": 5,
+    "4": 1,
+    "3": 3,
+    "0": 1,
+    "1": 2
+  },
+  "control_depth_counts": {
+    "4": 11,
+    "0": 1
+  },
+  "mean_top8_exact_best_coverage": 0.9,
+  "mean_full_exact_best_coverage": 1,
+  "treatment_p95_wall_ms": 2250.66260015592,
+  "treatment_p95_wall_to_budget_ratio": 1.0008314000442624,
+  "p95_matched_budget_ms": 2250,
+  "exact_calls": 24,
+  "exact_errors": {
+    "exact_timeout_60s": 2
+  },
+  "continuation_gate": {
+    "at_least_8_paired": true,
+    "treatment_iteration_completion_at_least_90pct": true,
+    "mean_regret_improvement_at_least_2": false,
+    "cluster_ci_upper_below_zero": false,
+    "p95_wall_within_110pct_budget": true
+  },
+  "gate_pass": false,
+  "wall_seconds": 332.1012937000487,
+  "positions": [
+    {
+      "seed": 20266401,
+      "game_index": 2,
+      "turn_index": 22,
+      "rack_tile_total": 7,
+      "legal_count": 308,
+      "control_candidate_count": 8,
+      "matched_budget_ms": 2000,
+      "top8_exact_best_coverage": true,
+      "full_list_exact_best_coverage": true,
+      "control_depth": 4,
+      "treatment_depth": 2,
+      "control_nodes": 239,
+      "treatment_nodes": 25813,
+      "control_wall_ms": 18.867499893531203,
+      "treatment_wall_ms": 2000.577999977395,
+      "root_exact_value": 13,
+      "root_exact_error": null,
+      "root_exact_seconds": 4.7201831000857055,
+      "selected": {
+        "control": {
+          "action_key": [
+            "V",
+            [
+              [
+                12,
+                12,
+                "K",
+                false
+              ],
+              [
+                13,
+                12,
+                "O",
+                false
+              ],
+              [
+                14,
+                12,
+                "P",
+                false
+              ]
+            ]
+          ],
+          "exact_value": 13,
+          "regret": 0,
+          "fallback": false
+        },
+        "treatment": {
+          "action_key": [
+            "V",
+            [
+              [
+                12,
+                12,
+                "K",
+                false
+              ],
+              [
+                13,
+                12,
+                "O",
+                false
+              ],
+              [
+                14,
+                12,
+                "P",
+                false
+              ]
+            ]
+          ],
+          "exact_value": 13,
+          "regret": 0,
+          "fallback": false
+        }
+      },
+      "forced_pass_only": false,
+      "selected_score_rank": {
+        "control": 1,
+        "treatment": 1
+      },
+      "selected_exact_errors": {}
+    },
+    {
+      "seed": 20266406,
+      "game_index": 7,
+      "turn_index": 23,
+      "rack_tile_total": 7,
+      "legal_count": 605,
+      "control_candidate_count": 8,
+      "matched_budget_ms": 2000,
+      "top8_exact_best_coverage": true,
+      "full_list_exact_best_coverage": true,
+      "control_depth": 4,
+      "treatment_depth": 2,
+      "control_nodes": 4489,
+      "treatment_nodes": 15925,
+      "control_wall_ms": 475.46240012161434,
+      "treatment_wall_ms": 2001.5467999037355,
+      "root_exact_value": -165,
+      "root_exact_error": null,
+      "root_exact_seconds": 28.148468900006264,
+      "selected": {
+        "control": {
+          "action_key": [
+            "H",
+            [
+              [
+                3,
+                8,
+                "P",
+                false
+              ],
+              [
+                3,
+                9,
+                "T",
+                true
+              ],
+              [
+                3,
+                10,
+                "I",
+                false
+              ],
+              [
+                3,
+                11,
+                "C",
+                false
+              ]
+            ]
+          ],
+          "exact_value": -165,
+          "regret": 0,
+          "fallback": false
+        },
+        "treatment": {
+          "action_key": [
+            "H",
+            [
+              [
+                3,
+                8,
+                "P",
+                false
+              ],
+              [
+                3,
+                9,
+                "T",
+                true
+              ],
+              [
+                3,
+                10,
+                "I",
+                false
+              ],
+              [
+                3,
+                11,
+                "C",
+                false
+              ]
+            ]
+          ],
+          "exact_value": -165,
+          "regret": 0,
+          "fallback": false
+        }
+      },
+      "forced_pass_only": false,
+      "selected_score_rank": {
+        "control": 2,
+        "treatment": 2
+      },
+      "selected_exact_errors": {}
+    },
+    {
+      "seed": 20266407,
+      "game_index": 8,
+      "turn_index": 20,
+      "rack_tile_total": 8,
+      "legal_count": 262,
+      "control_candidate_count": 8,
+      "matched_budget_ms": 2000,
+      "top8_exact_best_coverage": false,
+      "full_list_exact_best_coverage": true,
+      "control_depth": 4,
+      "treatment_depth": 2,
+      "control_nodes": 1747,
+      "treatment_nodes": 23098,
+      "control_wall_ms": 146.74210012890399,
+      "treatment_wall_ms": 2000.7325999904424,
+      "root_exact_value": -205,
+      "root_exact_error": null,
+      "root_exact_seconds": 26.53273029997945,
+      "selected": {
+        "control": {
+          "action_key": [
+            "H",
+            [
+              [
+                12,
+                7,
+                "R",
+                false
+              ],
+              [
+                12,
+                8,
+                "U",
+                false
+              ],
+              [
+                12,
+                9,
+                "G",
+                false
+              ],
+              [
+                12,
+                10,
+                "A",
+                false
+              ],
+              [
+                12,
+                12,
+                "E",
+                false
+              ]
+            ]
+          ],
+          "exact_value": -207,
+          "regret": 2,
+          "fallback": false
+        },
+        "treatment": {
+          "action_key": [
+            "H",
+            [
+              [
+                12,
+                8,
+                "U",
+                false
+              ],
+              [
+                12,
+                9,
+                "R",
+                false
+              ],
+              [
+                12,
+                10,
+                "A",
+                false
+              ],
+              [
+                12,
+                12,
+                "E",
+                false
+              ]
+            ]
+          ],
+          "exact_value": -205,
+          "regret": 0,
+          "fallback": false
+        }
+      },
+      "forced_pass_only": false,
+      "selected_score_rank": {
+        "control": 4,
+        "treatment": 26
+      },
+      "selected_exact_errors": {}
+    },
+    {
+      "seed": 20266411,
+      "game_index": 12,
+      "turn_index": 26,
+      "rack_tile_total": 8,
+      "legal_count": 95,
+      "control_candidate_count": 9,
+      "matched_budget_ms": 2250,
+      "top8_exact_best_coverage": true,
+      "full_list_exact_best_coverage": true,
+      "control_depth": 4,
+      "treatment_depth": 4,
+      "control_nodes": 128,
+      "treatment_nodes": 11545,
+      "control_wall_ms": 10.54759998805821,
+      "treatment_wall_ms": 1075.3676998429,
+      "root_exact_value": -207,
+      "root_exact_error": null,
+      "root_exact_seconds": 4.695155099965632,
+      "selected": {
+        "control": {
+          "action_key": [
+            "H",
+            [
+              [
+                9,
+                3,
+                "G",
+                false
+              ],
+              [
+                9,
+                4,
+                "A",
+                false
+              ],
+              [
+                9,
+                6,
+                "E",
+                false
+              ]
+            ]
+          ],
+          "exact_value": -207,
+          "regret": 0,
+          "fallback": false
+        },
+        "treatment": {
+          "action_key": [
+            "H",
+            [
+              [
+                9,
+                3,
+                "G",
+                false
+              ],
+              [
+                9,
+                4,
+                "A",
+                false
+              ],
+              [
+                9,
+                6,
+                "E",
+                false
+              ]
+            ]
+          ],
+          "exact_value": -207,
+          "regret": 0,
+          "fallback": false
+        }
+      },
+      "forced_pass_only": false,
+      "selected_score_rank": {
+        "control": 1,
+        "treatment": 1
+      },
+      "selected_exact_errors": {}
+    },
+    {
+      "seed": 20266413,
+      "game_index": 14,
+      "turn_index": 22,
+      "rack_tile_total": 7,
+      "legal_count": 97,
+      "control_candidate_count": 8,
+      "matched_budget_ms": 2000,
+      "top8_exact_best_coverage": true,
+      "full_list_exact_best_coverage": true,
+      "control_depth": 4,
+      "treatment_depth": 3,
+      "control_nodes": 1283,
+      "treatment_nodes": 23171,
+      "control_wall_ms": 118.044100003317,
+      "treatment_wall_ms": 2000.7468999829143,
+      "root_exact_value": -53,
+      "root_exact_error": null,
+      "root_exact_seconds": 5.6433476998936385,
+      "selected": {
+        "control": {
+          "action_key": [
+            "V",
+            [
+              [
+                3,
+                1,
+                "O",
+                false
+              ],
+              [
+                4,
+                1,
+                "L",
+                false
+              ],
+              [
+                5,
+                1,
+                "E",
+                false
+              ]
+            ]
+          ],
+          "exact_value": -53,
+          "regret": 0,
+          "fallback": false
+        },
+        "treatment": {
+          "action_key": [
+            "V",
+            [
+              [
+                3,
+                1,
+                "O",
+                false
+              ],
+              [
+                4,
+                1,
+                "L",
+                false
+              ],
+              [
+                5,
+                1,
+                "E",
+                false
+              ]
+            ]
+          ],
+          "exact_value": -53,
+          "regret": 0,
+          "fallback": false
+        }
+      },
+      "forced_pass_only": false,
+      "selected_score_rank": {
+        "control": 1,
+        "treatment": 1
+      },
+      "selected_exact_errors": {}
+    },
+    {
+      "seed": 20266421,
+      "game_index": 22,
+      "turn_index": 24,
+      "rack_tile_total": 8,
+      "legal_count": 47,
+      "control_candidate_count": 8,
+      "matched_budget_ms": 2000,
+      "top8_exact_best_coverage": true,
+      "full_list_exact_best_coverage": true,
+      "control_depth": 4,
+      "treatment_depth": 2,
+      "control_nodes": 18398,
+      "treatment_nodes": 18667,
+      "control_wall_ms": 1588.2451999932528,
+      "treatment_wall_ms": 2001.0671999771148,
+      "root_exact_value": -33,
+      "root_exact_error": null,
+      "root_exact_seconds": 6.880600300151855,
+      "selected": {
+        "control": {
+          "action_key": [
+            "V",
+            [
+              [
+                7,
+                14,
+                "A",
+                false
+              ],
+              [
+                8,
+                14,
+                "E",
+                false
+              ]
+            ]
+          ],
+          "exact_value": -33,
+          "regret": 0,
+          "fallback": false
+        },
+        "treatment": {
+          "action_key": [
+            "V",
+            [
+              [
+                7,
+                14,
+                "A",
+                false
+              ],
+              [
+                8,
+                14,
+                "E",
+                false
+              ]
+            ]
+          ],
+          "exact_value": -33,
+          "regret": 0,
+          "fallback": false
+        }
+      },
+      "forced_pass_only": false,
+      "selected_score_rank": {
+        "control": 1,
+        "treatment": 1
+      },
+      "selected_exact_errors": {}
+    },
+    {
+      "seed": 20266422,
+      "game_index": 23,
+      "turn_index": 23,
+      "rack_tile_total": 8,
+      "legal_count": 81,
+      "control_candidate_count": 8,
+      "matched_budget_ms": 2000,
+      "top8_exact_best_coverage": null,
+      "full_list_exact_best_coverage": null,
+      "control_depth": 4,
+      "treatment_depth": 2,
+      "control_nodes": 9111,
+      "treatment_nodes": 14515,
+      "control_wall_ms": 857.0112001616508,
+      "treatment_wall_ms": 2000.614000018686,
+      "root_exact_value": null,
+      "root_exact_error": "exact_timeout_60s",
+      "root_exact_seconds": 60.02713920013048,
+      "selected": {
+        "control": {
+          "action_key": [
+            "V",
+            [
+              [
+                10,
+                13,
+                "Y",
+                false
+              ],
+              [
+                11,
+                13,
+                "A",
+                false
+              ],
+              [
+                12,
+                13,
+                "G",
+                false
+              ]
+            ]
+          ],
+          "exact_value": -59,
+          "regret": null,
+          "fallback": false
+        },
+        "treatment": {
+          "action_key": [
+            "V",
+            [
+              [
+                10,
+                13,
+                "Y",
+                false
+              ],
+              [
+                11,
+                13,
+                "A",
+                false
+              ],
+              [
+                12,
+                13,
+                "G",
+                false
+              ]
+            ]
+          ],
+          "exact_value": -59,
+          "regret": null,
+          "fallback": false
+        }
+      },
+      "forced_pass_only": false,
+      "selected_score_rank": {
+        "control": 2,
+        "treatment": 2
+      },
+      "selected_exact_errors": {}
+    },
+    {
+      "seed": 20266424,
+      "game_index": 25,
+      "turn_index": 21,
+      "rack_tile_total": 7,
+      "legal_count": 0,
+      "control_candidate_count": 1,
+      "matched_budget_ms": 250,
+      "top8_exact_best_coverage": null,
+      "full_list_exact_best_coverage": null,
+      "control_depth": 0,
+      "treatment_depth": 0,
+      "control_nodes": 0,
+      "treatment_nodes": 0,
+      "control_wall_ms": 0.0,
+      "treatment_wall_ms": 0.0,
+      "root_exact_value": null,
+      "root_exact_error": "exact_timeout_60s",
+      "root_exact_seconds": 60.028184599941596,
+      "selected": {
+        "control": {
+          "action_key": [
+            "PASS",
+            []
+          ],
+          "exact_value": null,
+          "regret": null,
+          "fallback": true
+        },
+        "treatment": {
+          "action_key": [
+            "PASS",
+            []
+          ],
+          "exact_value": null,
+          "regret": null,
+          "fallback": true
+        }
+      },
+      "selected_score_rank": {
+        "control": null,
+        "treatment": null
+      },
+      "forced_pass_only": true,
+      "selected_exact_errors": {}
+    },
+    {
+      "seed": 20266428,
+      "game_index": 29,
+      "turn_index": 23,
+      "rack_tile_total": 7,
+      "legal_count": 70,
+      "control_candidate_count": 8,
+      "matched_budget_ms": 2000,
+      "top8_exact_best_coverage": true,
+      "full_list_exact_best_coverage": true,
+      "control_depth": 4,
+      "treatment_depth": 3,
+      "control_nodes": 4400,
+      "treatment_nodes": 16034,
+      "control_wall_ms": 535.4383999947459,
+      "treatment_wall_ms": 2001.6628000885248,
+      "root_exact_value": 100,
+      "root_exact_error": null,
+      "root_exact_seconds": 12.81650079996325,
+      "selected": {
+        "control": {
+          "action_key": [
+            "H",
+            [
+              [
+                10,
+                9,
+                "Q",
+                false
+              ]
+            ]
+          ],
+          "exact_value": 100,
+          "regret": 0,
+          "fallback": false
+        },
+        "treatment": {
+          "action_key": [
+            "H",
+            [
+              [
+                10,
+                9,
+                "Q",
+                false
+              ]
+            ]
+          ],
+          "exact_value": 100,
+          "regret": 0,
+          "fallback": false
+        }
+      },
+      "forced_pass_only": false,
+      "selected_score_rank": {
+        "control": 2,
+        "treatment": 2
+      },
+      "selected_exact_errors": {}
+    },
+    {
+      "seed": 20266433,
+      "game_index": 34,
+      "turn_index": 20,
+      "rack_tile_total": 8,
+      "legal_count": 308,
+      "control_candidate_count": 8,
+      "matched_budget_ms": 2000,
+      "top8_exact_best_coverage": true,
+      "full_list_exact_best_coverage": true,
+      "control_depth": 4,
+      "treatment_depth": 1,
+      "control_nodes": 1025,
+      "treatment_nodes": 14680,
+      "control_wall_ms": 108.86579984799027,
+      "treatment_wall_ms": 2000.5079000256956,
+      "root_exact_value": 47,
+      "root_exact_error": null,
+      "root_exact_seconds": 15.749908500118181,
+      "selected": {
+        "control": {
+          "action_key": [
+            "H",
+            [
+              [
+                4,
+                0,
+                "E",
+                false
+              ],
+              [
+                4,
+                2,
+                "E",
+                false
+              ],
+              [
+                4,
+                4,
+                "I",
+                false
+              ],
+              [
+                4,
+                5,
+                "E",
+                false
+              ],
+              [
+                4,
+                6,
+                "S",
+                false
+              ]
+            ]
+          ],
+          "exact_value": 47,
+          "regret": 0,
+          "fallback": false
+        },
+        "treatment": {
+          "action_key": [
+            "H",
+            [
+              [
+                4,
+                0,
+                "E",
+                false
+              ],
+              [
+                4,
+                2,
+                "E",
+                false
+              ],
+              [
+                4,
+                4,
+                "I",
+                false
+              ],
+              [
+                4,
+                5,
+                "E",
+                false
+              ],
+              [
+                4,
+                6,
+                "S",
+                false
+              ]
+            ]
+          ],
+          "exact_value": 47,
+          "regret": 0,
+          "fallback": false
+        }
+      },
+      "forced_pass_only": false,
+      "selected_score_rank": {
+        "control": 2,
+        "treatment": 2
+      },
+      "selected_exact_errors": {}
+    },
+    {
+      "seed": 20266435,
+      "game_index": 36,
+      "turn_index": 22,
+      "rack_tile_total": 8,
+      "legal_count": 270,
+      "control_candidate_count": 8,
+      "matched_budget_ms": 2000,
+      "top8_exact_best_coverage": true,
+      "full_list_exact_best_coverage": true,
+      "control_depth": 4,
+      "treatment_depth": 1,
+      "control_nodes": 1284,
+      "treatment_nodes": 13002,
+      "control_wall_ms": 118.86869999580085,
+      "treatment_wall_ms": 2001.3488999102265,
+      "root_exact_value": -35,
+      "root_exact_error": null,
+      "root_exact_seconds": 12.134444100083783,
+      "selected": {
+        "control": {
+          "action_key": [
+            "V",
+            [
+              [
+                12,
+                1,
+                "M",
+                false
+              ],
+              [
+                13,
+                1,
+                "O",
+                false
+              ],
+              [
+                14,
+                1,
+                "A",
+                false
+              ]
+            ]
+          ],
+          "exact_value": -35,
+          "regret": 0,
+          "fallback": false
+        },
+        "treatment": {
+          "action_key": [
+            "V",
+            [
+              [
+                12,
+                1,
+                "M",
+                false
+              ],
+              [
+                13,
+                1,
+                "O",
+                false
+              ],
+              [
+                14,
+                1,
+                "A",
+                false
+              ]
+            ]
+          ],
+          "exact_value": -35,
+          "regret": 0,
+          "fallback": false
+        }
+      },
+      "forced_pass_only": false,
+      "selected_score_rank": {
+        "control": 1,
+        "treatment": 1
+      },
+      "selected_exact_errors": {}
+    },
+    {
+      "seed": 20266438,
+      "game_index": 39,
+      "turn_index": 23,
+      "rack_tile_total": 8,
+      "legal_count": 192,
+      "control_candidate_count": 9,
+      "matched_budget_ms": 2250,
+      "top8_exact_best_coverage": true,
+      "full_list_exact_best_coverage": true,
+      "control_depth": 4,
+      "treatment_depth": 3,
+      "control_nodes": 768,
+      "treatment_nodes": 22100,
+      "control_wall_ms": 71.91219995729625,
+      "treatment_wall_ms": 2250.66260015592,
+      "root_exact_value": -51,
+      "root_exact_error": null,
+      "root_exact_seconds": 7.607126000104472,
+      "selected": {
+        "control": {
+          "action_key": [
+            "H",
+            [
+              [
+                3,
+                10,
+                "W",
+                false
+              ],
+              [
+                3,
+                11,
+                "E",
+                false
+              ],
+              [
+                3,
+                12,
+                "N",
+                false
+              ],
+              [
+                3,
+                13,
+                "S",
+                false
+              ]
+            ]
+          ],
+          "exact_value": -51,
+          "regret": 0,
+          "fallback": false
+        },
+        "treatment": {
+          "action_key": [
+            "H",
+            [
+              [
+                3,
+                10,
+                "W",
+                false
+              ],
+              [
+                3,
+                11,
+                "E",
+                false
+              ],
+              [
+                3,
+                12,
+                "N",
+                false
+              ],
+              [
+                3,
+                13,
+                "S",
+                false
+              ]
+            ]
+          ],
+          "exact_value": -51,
+          "regret": 0,
+          "fallback": false
+        }
+      },
+      "forced_pass_only": false,
+      "selected_score_rank": {
+        "control": 1,
+        "treatment": 1
+      },
+      "selected_exact_errors": {}
+    }
+  ]
+}

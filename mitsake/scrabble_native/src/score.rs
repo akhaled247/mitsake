@@ -26,7 +26,7 @@ static PREMIUM_ROWS: [&str; 15] = [
 ];
 
 #[inline]
-fn premium_at(row: usize, col: usize) -> u8 {
+pub(crate) fn premium_at(row: usize, col: usize) -> u8 {
     let ch = PREMIUM_ROWS[row].as_bytes()[col];
     match ch {
         b'.' => 0,
@@ -44,7 +44,7 @@ struct Occupant {
     is_blank: bool,
 }
 
-fn face_value(letter_idx: u8, is_blank: bool) -> i32 {
+pub(crate) fn face_value(letter_idx: u8, is_blank: bool) -> i32 {
     if is_blank {
         0
     } else {

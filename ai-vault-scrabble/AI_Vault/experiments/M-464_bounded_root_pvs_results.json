@@ -1,0 +1,2278 @@
+{
+  "experiment_id": "M-464",
+  "status": "COMPLETE",
+  "split": "reused-M458-development",
+  "rows": 36,
+  "game_groups": 18,
+  "correctness_pass": true,
+  "elapsed_seconds": 33.398,
+  "budgets_ms": [
+    100,
+    300,
+    1000
+  ],
+  "primary_development_gate": false,
+  "summary_by_budget": {
+    "100": {
+      "baseline_completions": 20,
+      "pvs_completions": 23,
+      "pvs_completion_gain": 3,
+      "pvs_only_completions": 3,
+      "baseline_only_completions": 0,
+      "paired_completed_count": 20,
+      "paired_completed_node_geometric_ratio": 0.9337371462072908,
+      "paired_completed_node_medians": {
+        "baseline": 254,
+        "root_pvs": 260
+      },
+      "all_completed_utilities_exact": true
+    },
+    "300": {
+      "baseline_completions": 27,
+      "pvs_completions": 31,
+      "pvs_completion_gain": 4,
+      "pvs_only_completions": 4,
+      "baseline_only_completions": 0,
+      "paired_completed_count": 27,
+      "paired_completed_node_geometric_ratio": 0.8450547838108218,
+      "paired_completed_node_medians": {
+        "baseline": 270,
+        "root_pvs": 295
+      },
+      "all_completed_utilities_exact": true
+    },
+    "1000": {
+      "baseline_completions": 33,
+      "pvs_completions": 33,
+      "pvs_completion_gain": 0,
+      "pvs_only_completions": 0,
+      "baseline_only_completions": 0,
+      "paired_completed_count": 33,
+      "paired_completed_node_geometric_ratio": 0.6873290389705384,
+      "paired_completed_node_medians": {
+        "baseline": 496,
+        "root_pvs": 386
+      },
+      "all_completed_utilities_exact": true
+    }
+  },
+  "freeze_sha256": "eb53e591e1948fce5ae7f258c0e1a2bb17525a4052a645121c07b880f080ed39",
+  "input_sha256": {
+    "ai-vault-scrabble/AI_Vault/experiments/M-464_bounded_root_pvs_preregistration.md": "5c7d7d118bb4d47c1f924b4b8fbd2d84142d400667c4128fb9c7ce433e9c2099",
+    "ai-vault-scrabble/AI_Vault/experiments/M-458_public_audit.json": "7477165d384b2bd95bd0c27a112f63c3ed2db14d3b97180289304c542466ff0a",
+    "ai-vault-scrabble/AI_Vault/experiments/M-458_bounded_two_ply_results.json": "01e0781d8e549c3c78cdd72a201a602ff6d4c9301d808225408c75845de37f50",
+    "ai-vault-scrabble/AI_Vault/experiments/M-458_implementation_freeze.json": "fe7819e41df30e8369f63c419e5a0eb513f284dca39cad40eb3f01240fde50a7",
+    "mitsake/scripts/m464_bounded_root_pvs_analysis.py": "17de11f03f58411c60f1e2ef34612081863bf62aada2cb6e90f110ae8b82aee1",
+    "mitsake/scrabble_native/src/endgame.rs": "9186105a2b85e982aeaf40a42d20cc798554f2749098db8f7413009281c4a654",
+    "mitsake/scrabble_native/src/lib.rs": "63c6121f007fba26e9ce3c9f5a979d52fa948dbea2224585d26f4319c9c89187",
+    "mitsake/scrabble_engine/native_bridge.py": "ff4159c1efa3d9ef6babd38d23597e53f084200df2fefade51af86c667e3b55f",
+    "mitsake/.venv/Lib/site-packages/scrabble_native/scrabble_native.cp313-win_amd64.pyd": "7f42c09047b2e087953f905aed3026f0244f3fb033993dc487d70dfb05597b24",
+    "mitsake/lexicons/nwl23.txt": "fe303b9bee29cfe56415913e8c16bdc7c457631297bb1b74d242b16461dd540b",
+    "ai-vault-scrabble/AI_Vault/experiments/traces/M-458_training-01.jsonl": "bddd4bc1522aeddcfb3f177c27036e1ad3fd0297db2aafe1e3260ab15274babc",
+    "ai-vault-scrabble/AI_Vault/experiments/M-458_training-01_manifest.json": "9e7f69ba60986f2e6085e993983e53190a0706042766a686e38fb127f18bd259",
+    "ai-vault-scrabble/AI_Vault/experiments/traces/M-458_training-02.jsonl": "5f52be77e600153e33e3f77328e4741ab67ca4655f9788ad5314bd3314703f12",
+    "ai-vault-scrabble/AI_Vault/experiments/M-458_training-02_manifest.json": "109736fe32ff7f6976d58f5750a28bde4e472825d1315486dfaf917087d6c8e3",
+    "ai-vault-scrabble/AI_Vault/experiments/traces/M-458_training-03.jsonl": "795183f1011bfc2a76183a650b1b524a3e0504e84bbe086a1ad8217558ac4fbd",
+    "ai-vault-scrabble/AI_Vault/experiments/M-458_training-03_manifest.json": "36def8eed5e741c17e52cb8a8ebb8a5a7ff745cabda2288b07cb6ee9870a11ce",
+    "ai-vault-scrabble/AI_Vault/experiments/traces/M-458_training-04.jsonl": "7d530b8996fb074c16522f440f5bd51d9bc863557fee85a908e07b4402ccbd04",
+    "ai-vault-scrabble/AI_Vault/experiments/M-458_training-04_manifest.json": "724c2ce3230a99290349677f51cc0a061a8fabff2346c4bfebc235b275a2e931"
+  },
+  "results": [
+    {
+      "seed": 20267665,
+      "turn_index": 43,
+      "oracle_utility": -51,
+      "budgets": {
+        "100": {
+          "baseline": {
+            "complete": false,
+            "utility": -60,
+            "nodes": 1410,
+            "wall_ms": 100.038,
+            "legal": true,
+            "matches_exact_if_complete": true
+          },
+          "root_pvs": {
+            "complete": true,
+            "utility": -51,
+            "nodes": 784,
+            "wall_ms": 64.591,
+            "legal": true,
+            "matches_exact_if_complete": true
+          }
+        },
+        "300": {
+          "root_pvs": {
+            "complete": true,
+            "utility": -51,
+            "nodes": 784,
+            "wall_ms": 64.728,
+            "legal": true,
+            "matches_exact_if_complete": true
+          },
+          "baseline": {
+            "complete": false,
+            "utility": -60,
+            "nodes": 3865,
+            "wall_ms": 300.086,
+            "legal": true,
+            "matches_exact_if_complete": true
+          }
+        },
+        "1000": {
+          "baseline": {
+            "complete": true,
+            "utility": -51,
+            "nodes": 9168,
+            "wall_ms": 644.415,
+            "legal": true,
+            "matches_exact_if_complete": true
+          },
+          "root_pvs": {
+            "complete": true,
+            "utility": -51,
+            "nodes": 784,
+            "wall_ms": 84.703,
+            "legal": true,
+            "matches_exact_if_complete": true
+          }
+        }
+      }
+    },
+    {
+      "seed": 20267665,
+      "turn_index": 45,
+      "oracle_utility": -55,
+      "budgets": {
+        "100": {
+          "root_pvs": {
+            "complete": true,
+            "utility": -55,
+            "nodes": 151,
+            "wall_ms": 19.046,
+            "legal": true,
+            "matches_exact_if_complete": true
+          },
+          "baseline": {
+            "complete": true,
+            "utility": -55,
+            "nodes": 151,
+            "wall_ms": 19.187,
+            "legal": true,
+            "matches_exact_if_complete": true
+          }
+        },
+        "300": {
+          "baseline": {
+            "complete": true,
+            "utility": -55,
+            "nodes": 151,
+            "wall_ms": 20.914,
+            "legal": true,
+            "matches_exact_if_complete": true
+          },
+          "root_pvs": {
+            "complete": true,
+            "utility": -55,
+            "nodes": 151,
+            "wall_ms": 20.239,
+            "legal": true,
+            "matches_exact_if_complete": true
+          }
+        },
+        "1000": {
+          "root_pvs": {
+            "complete": true,
+            "utility": -55,
+            "nodes": 151,
+            "wall_ms": 19.05,
+            "legal": true,
+            "matches_exact_if_complete": true
+          },
+          "baseline": {
+            "complete": true,
+            "utility": -55,
+            "nodes": 151,
+            "wall_ms": 19.987,
+            "legal": true,
+            "matches_exact_if_complete": true
+          }
+        }
+      }
+    },
+    {
+      "seed": 20267666,
+      "turn_index": 41,
+      "oracle_utility": -171,
+      "budgets": {
+        "100": {
+          "baseline": {
+            "complete": false,
+            "utility": -171,
+            "nodes": 902,
+            "wall_ms": 100.003,
+            "legal": true,
+            "matches_exact_if_complete": true
+          },
+          "root_pvs": {
+            "complete": true,
+            "utility": -171,
+            "nodes": 386,
+            "wall_ms": 49.279,
+            "legal": true,
+            "matches_exact_if_complete": true
+          }
+        },
+        "300": {
+          "root_pvs": {
+            "complete": true,
+            "utility": -171,
+            "nodes": 386,
+            "wall_ms": 53.048,
+            "legal": true,
+            "matches_exact_if_complete": true
+          },
+          "baseline": {
+            "complete": true,
+            "utility": -171,
+            "nodes": 926,
+            "wall_ms": 98.999,
+            "legal": true,
+            "matches_exact_if_complete": true
+          }
+        },
+        "1000": {
+          "baseline": {
+            "complete": true,
+            "utility": -171,
+            "nodes": 926,
+            "wall_ms": 89.277,
+            "legal": true,
+            "matches_exact_if_complete": true
+          },
+          "root_pvs": {
+            "complete": true,
+            "utility": -171,
+            "nodes": 386,
+            "wall_ms": 56.069,
+            "legal": true,
+            "matches_exact_if_complete": true
+          }
+        }
+      }
+    },
+    {
+      "seed": 20267666,
+      "turn_index": 43,
+      "oracle_utility": -175,
+      "budgets": {
+        "100": {
+          "root_pvs": {
+            "complete": true,
+            "utility": -175,
+            "nodes": 154,
+            "wall_ms": 17.116,
+            "legal": true,
+            "matches_exact_if_complete": true
+          },
+          "baseline": {
+            "complete": true,
+            "utility": -175,
+            "nodes": 154,
+            "wall_ms": 15.307,
+            "legal": true,
+            "matches_exact_if_complete": true
+          }
+        },
+        "300": {
+          "baseline": {
+            "complete": true,
+            "utility": -175,
+            "nodes": 154,
+            "wall_ms": 15.622,
+            "legal": true,
+            "matches_exact_if_complete": true
+          },
+          "root_pvs": {
+            "complete": true,
+            "utility": -175,
+            "nodes": 154,
+            "wall_ms": 16.816,
+            "legal": true,
+            "matches_exact_if_complete": true
+          }
+        },
+        "1000": {
+          "root_pvs": {
+            "complete": true,
+            "utility": -175,
+            "nodes": 154,
+            "wall_ms": 20.099,
+            "legal": true,
+            "matches_exact_if_complete": true
+          },
+          "baseline": {
+            "complete": true,
+            "utility": -175,
+            "nodes": 154,
+            "wall_ms": 12.739,
+            "legal": true,
+            "matches_exact_if_complete": true
+          }
+        }
+      }
+    },
+    {
+      "seed": 20267667,
+      "turn_index": 46,
+      "oracle_utility": -101,
+      "budgets": {
+        "100": {
+          "baseline": {
+            "complete": true,
+            "utility": -101,
+            "nodes": 165,
+            "wall_ms": 14.223,
+            "legal": true,
+            "matches_exact_if_complete": true
+          },
+          "root_pvs": {
+            "complete": true,
+            "utility": -101,
+            "nodes": 165,
+            "wall_ms": 19.818,
+            "legal": true,
+            "matches_exact_if_complete": true
+          }
+        },
+        "300": {
+          "root_pvs": {
+            "complete": true,
+            "utility": -101,
+            "nodes": 165,
+            "wall_ms": 15.053,
+            "legal": true,
+            "matches_exact_if_complete": true
+          },
+          "baseline": {
+            "complete": true,
+            "utility": -101,
+            "nodes": 165,
+            "wall_ms": 21.348,
+            "legal": true,
+            "matches_exact_if_complete": true
+          }
+        },
+        "1000": {
+          "baseline": {
+            "complete": true,
+            "utility": -101,
+            "nodes": 165,
+            "wall_ms": 19.572,
+            "legal": true,
+            "matches_exact_if_complete": true
+          },
+          "root_pvs": {
+            "complete": true,
+            "utility": -101,
+            "nodes": 165,
+            "wall_ms": 18.399,
+            "legal": true,
+            "matches_exact_if_complete": true
+          }
+        }
+      }
+    },
+    {
+      "seed": 20267668,
+      "turn_index": 50,
+      "oracle_utility": -124,
+      "budgets": {
+        "100": {
+          "root_pvs": {
+            "complete": false,
+            "utility": -161,
+            "nodes": 1182,
+            "wall_ms": 100.145,
+            "legal": true,
+            "matches_exact_if_complete": true
+          },
+          "baseline": {
+            "complete": false,
+            "utility": -161,
+            "nodes": 1593,
+            "wall_ms": 100.047,
+            "legal": true,
+            "matches_exact_if_complete": true
+          }
+        },
+        "300": {
+          "baseline": {
+            "complete": false,
+            "utility": -159,
+            "nodes": 4135,
+            "wall_ms": 300.061,
+            "legal": true,
+            "matches_exact_if_complete": true
+          },
+          "root_pvs": {
+            "complete": true,
+            "utility": -124,
+            "nodes": 3340,
+            "wall_ms": 296.174,
+            "legal": true,
+            "matches_exact_if_complete": true
+          }
+        },
+        "1000": {
+          "root_pvs": {
+            "complete": true,
+            "utility": -124,
+            "nodes": 3340,
+            "wall_ms": 273.096,
+            "legal": true,
+            "matches_exact_if_complete": true
+          },
+          "baseline": {
+            "complete": true,
+            "utility": -124,
+            "nodes": 12775,
+            "wall_ms": 775.426,
+            "legal": true,
+            "matches_exact_if_complete": true
+          }
+        }
+      }
+    },
+    {
+      "seed": 20267668,
+      "turn_index": 51,
+      "oracle_utility": 168,
+      "budgets": {
+        "100": {
+          "baseline": {
+            "complete": false,
+            "utility": 164,
+            "nodes": 1296,
+            "wall_ms": 100.023,
+            "legal": true,
+            "matches_exact_if_complete": true
+          },
+          "root_pvs": {
+            "complete": true,
+            "utility": 168,
+            "nodes": 466,
+            "wall_ms": 54.617,
+            "legal": true,
+            "matches_exact_if_complete": true
+          }
+        },
+        "300": {
+          "root_pvs": {
+            "complete": true,
+            "utility": 168,
+            "nodes": 466,
+            "wall_ms": 47.755,
+            "legal": true,
+            "matches_exact_if_complete": true
+          },
+          "baseline": {
+            "complete": true,
+            "utility": 168,
+            "nodes": 2690,
+            "wall_ms": 198.51,
+            "legal": true,
+            "matches_exact_if_complete": true
+          }
+        },
+        "1000": {
+          "baseline": {
+            "complete": true,
+            "utility": 168,
+            "nodes": 2690,
+            "wall_ms": 216.177,
+            "legal": true,
+            "matches_exact_if_complete": true
+          },
+          "root_pvs": {
+            "complete": true,
+            "utility": 168,
+            "nodes": 466,
+            "wall_ms": 40.074,
+            "legal": true,
+            "matches_exact_if_complete": true
+          }
+        }
+      }
+    },
+    {
+      "seed": 20267668,
+      "turn_index": 52,
+      "oracle_utility": -130,
+      "budgets": {
+        "100": {
+          "root_pvs": {
+            "complete": true,
+            "utility": -130,
+            "nodes": 38,
+            "wall_ms": 6.322,
+            "legal": true,
+            "matches_exact_if_complete": true
+          },
+          "baseline": {
+            "complete": true,
+            "utility": -130,
+            "nodes": 84,
+            "wall_ms": 6.923,
+            "legal": true,
+            "matches_exact_if_complete": true
+          }
+        },
+        "300": {
+          "baseline": {
+            "complete": true,
+            "utility": -130,
+            "nodes": 84,
+            "wall_ms": 7.235,
+            "legal": true,
+            "matches_exact_if_complete": true
+          },
+          "root_pvs": {
+            "complete": true,
+            "utility": -130,
+            "nodes": 38,
+            "wall_ms": 5.802,
+            "legal": true,
+            "matches_exact_if_complete": true
+          }
+        },
+        "1000": {
+          "root_pvs": {
+            "complete": true,
+            "utility": -130,
+            "nodes": 38,
+            "wall_ms": 5.841,
+            "legal": true,
+            "matches_exact_if_complete": true
+          },
+          "baseline": {
+            "complete": true,
+            "utility": -130,
+            "nodes": 84,
+            "wall_ms": 8.568,
+            "legal": true,
+            "matches_exact_if_complete": true
+          }
+        }
+      }
+    },
+    {
+      "seed": 20267668,
+      "turn_index": 53,
+      "oracle_utility": 161,
+      "budgets": {
+        "100": {
+          "baseline": {
+            "complete": true,
+            "utility": 161,
+            "nodes": 38,
+            "wall_ms": 3.857,
+            "legal": true,
+            "matches_exact_if_complete": true
+          },
+          "root_pvs": {
+            "complete": true,
+            "utility": 161,
+            "nodes": 38,
+            "wall_ms": 4.119,
+            "legal": true,
+            "matches_exact_if_complete": true
+          }
+        },
+        "300": {
+          "root_pvs": {
+            "complete": true,
+            "utility": 161,
+            "nodes": 38,
+            "wall_ms": 3.516,
+            "legal": true,
+            "matches_exact_if_complete": true
+          },
+          "baseline": {
+            "complete": true,
+            "utility": 161,
+            "nodes": 38,
+            "wall_ms": 4.372,
+            "legal": true,
+            "matches_exact_if_complete": true
+          }
+        },
+        "1000": {
+          "baseline": {
+            "complete": true,
+            "utility": 161,
+            "nodes": 38,
+            "wall_ms": 3.491,
+            "legal": true,
+            "matches_exact_if_complete": true
+          },
+          "root_pvs": {
+            "complete": true,
+            "utility": 161,
+            "nodes": 38,
+            "wall_ms": 4.278,
+            "legal": true,
+            "matches_exact_if_complete": true
+          }
+        }
+      }
+    },
+    {
+      "seed": 20267669,
+      "turn_index": 46,
+      "oracle_utility": -377,
+      "budgets": {
+        "100": {
+          "root_pvs": {
+            "complete": false,
+            "utility": -386,
+            "nodes": 1179,
+            "wall_ms": 100.122,
+            "legal": true,
+            "matches_exact_if_complete": true
+          },
+          "baseline": {
+            "complete": false,
+            "utility": -386,
+            "nodes": 1222,
+            "wall_ms": 100.033,
+            "legal": true,
+            "matches_exact_if_complete": true
+          }
+        },
+        "300": {
+          "baseline": {
+            "complete": false,
+            "utility": -386,
+            "nodes": 3223,
+            "wall_ms": 300.141,
+            "legal": true,
+            "matches_exact_if_complete": true
+          },
+          "root_pvs": {
+            "complete": false,
+            "utility": -385,
+            "nodes": 3282,
+            "wall_ms": 300.039,
+            "legal": true,
+            "matches_exact_if_complete": true
+          }
+        },
+        "1000": {
+          "root_pvs": {
+            "complete": true,
+            "utility": -377,
+            "nodes": 6315,
+            "wall_ms": 533.237,
+            "legal": true,
+            "matches_exact_if_complete": true
+          },
+          "baseline": {
+            "complete": true,
+            "utility": -377,
+            "nodes": 11948,
+            "wall_ms": 871.576,
+            "legal": true,
+            "matches_exact_if_complete": true
+          }
+        }
+      }
+    },
+    {
+      "seed": 20267669,
+      "turn_index": 48,
+      "oracle_utility": -388,
+      "budgets": {
+        "100": {
+          "baseline": {
+            "complete": true,
+            "utility": -388,
+            "nodes": 169,
+            "wall_ms": 13.891,
+            "legal": true,
+            "matches_exact_if_complete": true
+          },
+          "root_pvs": {
+            "complete": true,
+            "utility": -388,
+            "nodes": 169,
+            "wall_ms": 13.828,
+            "legal": true,
+            "matches_exact_if_complete": true
+          }
+        },
+        "300": {
+          "root_pvs": {
+            "complete": true,
+            "utility": -388,
+            "nodes": 169,
+            "wall_ms": 14.182,
+            "legal": true,
+            "matches_exact_if_complete": true
+          },
+          "baseline": {
+            "complete": true,
+            "utility": -388,
+            "nodes": 169,
+            "wall_ms": 17.039,
+            "legal": true,
+            "matches_exact_if_complete": true
+          }
+        },
+        "1000": {
+          "baseline": {
+            "complete": true,
+            "utility": -388,
+            "nodes": 169,
+            "wall_ms": 15.129,
+            "legal": true,
+            "matches_exact_if_complete": true
+          },
+          "root_pvs": {
+            "complete": true,
+            "utility": -388,
+            "nodes": 169,
+            "wall_ms": 14.79,
+            "legal": true,
+            "matches_exact_if_complete": true
+          }
+        }
+      }
+    },
+    {
+      "seed": 20267670,
+      "turn_index": 43,
+      "oracle_utility": 122,
+      "budgets": {
+        "100": {
+          "root_pvs": {
+            "complete": false,
+            "utility": 95,
+            "nodes": 2229,
+            "wall_ms": 100.05,
+            "legal": true,
+            "matches_exact_if_complete": true
+          },
+          "baseline": {
+            "complete": false,
+            "utility": 95,
+            "nodes": 2650,
+            "wall_ms": 100.087,
+            "legal": true,
+            "matches_exact_if_complete": true
+          }
+        },
+        "300": {
+          "baseline": {
+            "complete": false,
+            "utility": 95,
+            "nodes": 10110,
+            "wall_ms": 300.088,
+            "legal": true,
+            "matches_exact_if_complete": true
+          },
+          "root_pvs": {
+            "complete": false,
+            "utility": 96,
+            "nodes": 9086,
+            "wall_ms": 300.037,
+            "legal": true,
+            "matches_exact_if_complete": true
+          }
+        },
+        "1000": {
+          "root_pvs": {
+            "complete": false,
+            "utility": 122,
+            "nodes": 23390,
+            "wall_ms": 1000.974,
+            "legal": true,
+            "matches_exact_if_complete": true
+          },
+          "baseline": {
+            "complete": false,
+            "utility": 96,
+            "nodes": 23071,
+            "wall_ms": 1000.056,
+            "legal": true,
+            "matches_exact_if_complete": true
+          }
+        }
+      }
+    },
+    {
+      "seed": 20267670,
+      "turn_index": 45,
+      "oracle_utility": 113,
+      "budgets": {
+        "100": {
+          "baseline": {
+            "complete": true,
+            "utility": 113,
+            "nodes": 295,
+            "wall_ms": 24.896,
+            "legal": true,
+            "matches_exact_if_complete": true
+          },
+          "root_pvs": {
+            "complete": true,
+            "utility": 113,
+            "nodes": 295,
+            "wall_ms": 25.495,
+            "legal": true,
+            "matches_exact_if_complete": true
+          }
+        },
+        "300": {
+          "root_pvs": {
+            "complete": true,
+            "utility": 113,
+            "nodes": 295,
+            "wall_ms": 26.393,
+            "legal": true,
+            "matches_exact_if_complete": true
+          },
+          "baseline": {
+            "complete": true,
+            "utility": 113,
+            "nodes": 295,
+            "wall_ms": 26.273,
+            "legal": true,
+            "matches_exact_if_complete": true
+          }
+        },
+        "1000": {
+          "baseline": {
+            "complete": true,
+            "utility": 113,
+            "nodes": 295,
+            "wall_ms": 29.931,
+            "legal": true,
+            "matches_exact_if_complete": true
+          },
+          "root_pvs": {
+            "complete": true,
+            "utility": 113,
+            "nodes": 295,
+            "wall_ms": 24.351,
+            "legal": true,
+            "matches_exact_if_complete": true
+          }
+        }
+      }
+    },
+    {
+      "seed": 20267671,
+      "turn_index": 57,
+      "oracle_utility": -111,
+      "budgets": {
+        "100": {
+          "root_pvs": {
+            "complete": false,
+            "utility": -111,
+            "nodes": 1365,
+            "wall_ms": 100.073,
+            "legal": true,
+            "matches_exact_if_complete": true
+          },
+          "baseline": {
+            "complete": false,
+            "utility": -111,
+            "nodes": 1410,
+            "wall_ms": 100.038,
+            "legal": true,
+            "matches_exact_if_complete": true
+          }
+        },
+        "300": {
+          "baseline": {
+            "complete": true,
+            "utility": -111,
+            "nodes": 2372,
+            "wall_ms": 171.106,
+            "legal": true,
+            "matches_exact_if_complete": true
+          },
+          "root_pvs": {
+            "complete": true,
+            "utility": -111,
+            "nodes": 1727,
+            "wall_ms": 140.01,
+            "legal": true,
+            "matches_exact_if_complete": true
+          }
+        },
+        "1000": {
+          "root_pvs": {
+            "complete": true,
+            "utility": -111,
+            "nodes": 1727,
+            "wall_ms": 141.777,
+            "legal": true,
+            "matches_exact_if_complete": true
+          },
+          "baseline": {
+            "complete": true,
+            "utility": -111,
+            "nodes": 2372,
+            "wall_ms": 166.429,
+            "legal": true,
+            "matches_exact_if_complete": true
+          }
+        }
+      }
+    },
+    {
+      "seed": 20267671,
+      "turn_index": 58,
+      "oracle_utility": 147,
+      "budgets": {
+        "100": {
+          "baseline": {
+            "complete": true,
+            "utility": 147,
+            "nodes": 266,
+            "wall_ms": 29.442,
+            "legal": true,
+            "matches_exact_if_complete": true
+          },
+          "root_pvs": {
+            "complete": true,
+            "utility": 147,
+            "nodes": 304,
+            "wall_ms": 28.62,
+            "legal": true,
+            "matches_exact_if_complete": true
+          }
+        },
+        "300": {
+          "root_pvs": {
+            "complete": true,
+            "utility": 147,
+            "nodes": 304,
+            "wall_ms": 28.19,
+            "legal": true,
+            "matches_exact_if_complete": true
+          },
+          "baseline": {
+            "complete": true,
+            "utility": 147,
+            "nodes": 266,
+            "wall_ms": 26.229,
+            "legal": true,
+            "matches_exact_if_complete": true
+          }
+        },
+        "1000": {
+          "baseline": {
+            "complete": true,
+            "utility": 147,
+            "nodes": 266,
+            "wall_ms": 29.24,
+            "legal": true,
+            "matches_exact_if_complete": true
+          },
+          "root_pvs": {
+            "complete": true,
+            "utility": 147,
+            "nodes": 304,
+            "wall_ms": 28.269,
+            "legal": true,
+            "matches_exact_if_complete": true
+          }
+        }
+      }
+    },
+    {
+      "seed": 20267671,
+      "turn_index": 59,
+      "oracle_utility": -125,
+      "budgets": {
+        "100": {
+          "root_pvs": {
+            "complete": true,
+            "utility": -125,
+            "nodes": 44,
+            "wall_ms": 6.506,
+            "legal": true,
+            "matches_exact_if_complete": true
+          },
+          "baseline": {
+            "complete": true,
+            "utility": -125,
+            "nodes": 60,
+            "wall_ms": 6.676,
+            "legal": true,
+            "matches_exact_if_complete": true
+          }
+        },
+        "300": {
+          "baseline": {
+            "complete": true,
+            "utility": -125,
+            "nodes": 60,
+            "wall_ms": 6.365,
+            "legal": true,
+            "matches_exact_if_complete": true
+          },
+          "root_pvs": {
+            "complete": true,
+            "utility": -125,
+            "nodes": 44,
+            "wall_ms": 5.95,
+            "legal": true,
+            "matches_exact_if_complete": true
+          }
+        },
+        "1000": {
+          "root_pvs": {
+            "complete": true,
+            "utility": -125,
+            "nodes": 44,
+            "wall_ms": 6.853,
+            "legal": true,
+            "matches_exact_if_complete": true
+          },
+          "baseline": {
+            "complete": true,
+            "utility": -125,
+            "nodes": 60,
+            "wall_ms": 6.301,
+            "legal": true,
+            "matches_exact_if_complete": true
+          }
+        }
+      }
+    },
+    {
+      "seed": 20267672,
+      "turn_index": 49,
+      "oracle_utility": -171,
+      "budgets": {
+        "100": {
+          "baseline": {
+            "complete": true,
+            "utility": -171,
+            "nodes": 683,
+            "wall_ms": 84.789,
+            "legal": true,
+            "matches_exact_if_complete": true
+          },
+          "root_pvs": {
+            "complete": true,
+            "utility": -171,
+            "nodes": 588,
+            "wall_ms": 67.009,
+            "legal": true,
+            "matches_exact_if_complete": true
+          }
+        },
+        "300": {
+          "root_pvs": {
+            "complete": true,
+            "utility": -171,
+            "nodes": 588,
+            "wall_ms": 62.241,
+            "legal": true,
+            "matches_exact_if_complete": true
+          },
+          "baseline": {
+            "complete": true,
+            "utility": -171,
+            "nodes": 683,
+            "wall_ms": 74.838,
+            "legal": true,
+            "matches_exact_if_complete": true
+          }
+        },
+        "1000": {
+          "baseline": {
+            "complete": true,
+            "utility": -171,
+            "nodes": 683,
+            "wall_ms": 65.978,
+            "legal": true,
+            "matches_exact_if_complete": true
+          },
+          "root_pvs": {
+            "complete": true,
+            "utility": -171,
+            "nodes": 588,
+            "wall_ms": 60.722,
+            "legal": true,
+            "matches_exact_if_complete": true
+          }
+        }
+      }
+    },
+    {
+      "seed": 20267672,
+      "turn_index": 51,
+      "oracle_utility": -175,
+      "budgets": {
+        "100": {
+          "root_pvs": {
+            "complete": true,
+            "utility": -175,
+            "nodes": 108,
+            "wall_ms": 9.323,
+            "legal": true,
+            "matches_exact_if_complete": true
+          },
+          "baseline": {
+            "complete": true,
+            "utility": -175,
+            "nodes": 108,
+            "wall_ms": 9.473,
+            "legal": true,
+            "matches_exact_if_complete": true
+          }
+        },
+        "300": {
+          "baseline": {
+            "complete": true,
+            "utility": -175,
+            "nodes": 108,
+            "wall_ms": 10.174,
+            "legal": true,
+            "matches_exact_if_complete": true
+          },
+          "root_pvs": {
+            "complete": true,
+            "utility": -175,
+            "nodes": 108,
+            "wall_ms": 11.303,
+            "legal": true,
+            "matches_exact_if_complete": true
+          }
+        },
+        "1000": {
+          "root_pvs": {
+            "complete": true,
+            "utility": -175,
+            "nodes": 108,
+            "wall_ms": 9.679,
+            "legal": true,
+            "matches_exact_if_complete": true
+          },
+          "baseline": {
+            "complete": true,
+            "utility": -175,
+            "nodes": 108,
+            "wall_ms": 9.291,
+            "legal": true,
+            "matches_exact_if_complete": true
+          }
+        }
+      }
+    },
+    {
+      "seed": 20267673,
+      "turn_index": 37,
+      "oracle_utility": 57,
+      "budgets": {
+        "100": {
+          "baseline": {
+            "complete": false,
+            "utility": 56,
+            "nodes": 1819,
+            "wall_ms": 100.022,
+            "legal": true,
+            "matches_exact_if_complete": true
+          },
+          "root_pvs": {
+            "complete": false,
+            "utility": 56,
+            "nodes": 1821,
+            "wall_ms": 100.266,
+            "legal": true,
+            "matches_exact_if_complete": true
+          }
+        },
+        "300": {
+          "root_pvs": {
+            "complete": true,
+            "utility": 57,
+            "nodes": 2219,
+            "wall_ms": 180.114,
+            "legal": true,
+            "matches_exact_if_complete": true
+          },
+          "baseline": {
+            "complete": true,
+            "utility": 57,
+            "nodes": 2211,
+            "wall_ms": 186.255,
+            "legal": true,
+            "matches_exact_if_complete": true
+          }
+        },
+        "1000": {
+          "baseline": {
+            "complete": true,
+            "utility": 57,
+            "nodes": 2211,
+            "wall_ms": 184.283,
+            "legal": true,
+            "matches_exact_if_complete": true
+          },
+          "root_pvs": {
+            "complete": true,
+            "utility": 57,
+            "nodes": 2219,
+            "wall_ms": 177.982,
+            "legal": true,
+            "matches_exact_if_complete": true
+          }
+        }
+      }
+    },
+    {
+      "seed": 20267674,
+      "turn_index": 48,
+      "oracle_utility": -15,
+      "budgets": {
+        "100": {
+          "root_pvs": {
+            "complete": true,
+            "utility": -15,
+            "nodes": 780,
+            "wall_ms": 68.767,
+            "legal": true,
+            "matches_exact_if_complete": true
+          },
+          "baseline": {
+            "complete": true,
+            "utility": -15,
+            "nodes": 780,
+            "wall_ms": 70.171,
+            "legal": true,
+            "matches_exact_if_complete": true
+          }
+        },
+        "300": {
+          "baseline": {
+            "complete": true,
+            "utility": -15,
+            "nodes": 780,
+            "wall_ms": 72.482,
+            "legal": true,
+            "matches_exact_if_complete": true
+          },
+          "root_pvs": {
+            "complete": true,
+            "utility": -15,
+            "nodes": 780,
+            "wall_ms": 72.071,
+            "legal": true,
+            "matches_exact_if_complete": true
+          }
+        },
+        "1000": {
+          "root_pvs": {
+            "complete": true,
+            "utility": -15,
+            "nodes": 780,
+            "wall_ms": 69.437,
+            "legal": true,
+            "matches_exact_if_complete": true
+          },
+          "baseline": {
+            "complete": true,
+            "utility": -15,
+            "nodes": 780,
+            "wall_ms": 68.85,
+            "legal": true,
+            "matches_exact_if_complete": true
+          }
+        }
+      }
+    },
+    {
+      "seed": 20267675,
+      "turn_index": 45,
+      "oracle_utility": -43,
+      "budgets": {
+        "100": {
+          "baseline": {
+            "complete": true,
+            "utility": -43,
+            "nodes": 496,
+            "wall_ms": 40.295,
+            "legal": true,
+            "matches_exact_if_complete": true
+          },
+          "root_pvs": {
+            "complete": true,
+            "utility": -43,
+            "nodes": 504,
+            "wall_ms": 37.226,
+            "legal": true,
+            "matches_exact_if_complete": true
+          }
+        },
+        "300": {
+          "root_pvs": {
+            "complete": true,
+            "utility": -43,
+            "nodes": 504,
+            "wall_ms": 36.907,
+            "legal": true,
+            "matches_exact_if_complete": true
+          },
+          "baseline": {
+            "complete": true,
+            "utility": -43,
+            "nodes": 496,
+            "wall_ms": 39.687,
+            "legal": true,
+            "matches_exact_if_complete": true
+          }
+        },
+        "1000": {
+          "baseline": {
+            "complete": true,
+            "utility": -43,
+            "nodes": 496,
+            "wall_ms": 43.5,
+            "legal": true,
+            "matches_exact_if_complete": true
+          },
+          "root_pvs": {
+            "complete": true,
+            "utility": -43,
+            "nodes": 504,
+            "wall_ms": 38.98,
+            "legal": true,
+            "matches_exact_if_complete": true
+          }
+        }
+      }
+    },
+    {
+      "seed": 20267676,
+      "turn_index": 38,
+      "oracle_utility": 170,
+      "budgets": {
+        "100": {
+          "root_pvs": {
+            "complete": false,
+            "utility": 168,
+            "nodes": 699,
+            "wall_ms": 100.047,
+            "legal": true,
+            "matches_exact_if_complete": true
+          },
+          "baseline": {
+            "complete": false,
+            "utility": 135,
+            "nodes": 536,
+            "wall_ms": 100.072,
+            "legal": true,
+            "matches_exact_if_complete": true
+          }
+        },
+        "300": {
+          "baseline": {
+            "complete": false,
+            "utility": 170,
+            "nodes": 3626,
+            "wall_ms": 300.009,
+            "legal": true,
+            "matches_exact_if_complete": true
+          },
+          "root_pvs": {
+            "complete": false,
+            "utility": 168,
+            "nodes": 4405,
+            "wall_ms": 300.014,
+            "legal": true,
+            "matches_exact_if_complete": true
+          }
+        },
+        "1000": {
+          "root_pvs": {
+            "complete": false,
+            "utility": 170,
+            "nodes": 17883,
+            "wall_ms": 1000.026,
+            "legal": true,
+            "matches_exact_if_complete": true
+          },
+          "baseline": {
+            "complete": false,
+            "utility": 170,
+            "nodes": 14721,
+            "wall_ms": 1000.078,
+            "legal": true,
+            "matches_exact_if_complete": true
+          }
+        }
+      }
+    },
+    {
+      "seed": 20267676,
+      "turn_index": 39,
+      "oracle_utility": -136,
+      "budgets": {
+        "100": {
+          "baseline": {
+            "complete": false,
+            "utility": -175,
+            "nodes": 2546,
+            "wall_ms": 100.099,
+            "legal": true,
+            "matches_exact_if_complete": true
+          },
+          "root_pvs": {
+            "complete": false,
+            "utility": -175,
+            "nodes": 2597,
+            "wall_ms": 100.125,
+            "legal": true,
+            "matches_exact_if_complete": true
+          }
+        },
+        "300": {
+          "root_pvs": {
+            "complete": true,
+            "utility": -136,
+            "nodes": 3400,
+            "wall_ms": 227.206,
+            "legal": true,
+            "matches_exact_if_complete": true
+          },
+          "baseline": {
+            "complete": false,
+            "utility": -136,
+            "nodes": 4009,
+            "wall_ms": 300.149,
+            "legal": true,
+            "matches_exact_if_complete": true
+          }
+        },
+        "1000": {
+          "baseline": {
+            "complete": true,
+            "utility": -136,
+            "nodes": 4816,
+            "wall_ms": 480.818,
+            "legal": true,
+            "matches_exact_if_complete": true
+          },
+          "root_pvs": {
+            "complete": true,
+            "utility": -136,
+            "nodes": 3400,
+            "wall_ms": 219.5,
+            "legal": true,
+            "matches_exact_if_complete": true
+          }
+        }
+      }
+    },
+    {
+      "seed": 20267676,
+      "turn_index": 40,
+      "oracle_utility": 166,
+      "budgets": {
+        "100": {
+          "root_pvs": {
+            "complete": true,
+            "utility": 166,
+            "nodes": 302,
+            "wall_ms": 53.342,
+            "legal": true,
+            "matches_exact_if_complete": true
+          },
+          "baseline": {
+            "complete": true,
+            "utility": 166,
+            "nodes": 311,
+            "wall_ms": 52.236,
+            "legal": true,
+            "matches_exact_if_complete": true
+          }
+        },
+        "300": {
+          "baseline": {
+            "complete": true,
+            "utility": 166,
+            "nodes": 311,
+            "wall_ms": 47.823,
+            "legal": true,
+            "matches_exact_if_complete": true
+          },
+          "root_pvs": {
+            "complete": true,
+            "utility": 166,
+            "nodes": 302,
+            "wall_ms": 51.214,
+            "legal": true,
+            "matches_exact_if_complete": true
+          }
+        },
+        "1000": {
+          "root_pvs": {
+            "complete": true,
+            "utility": 166,
+            "nodes": 302,
+            "wall_ms": 48.068,
+            "legal": true,
+            "matches_exact_if_complete": true
+          },
+          "baseline": {
+            "complete": true,
+            "utility": 166,
+            "nodes": 311,
+            "wall_ms": 50.851,
+            "legal": true,
+            "matches_exact_if_complete": true
+          }
+        }
+      }
+    },
+    {
+      "seed": 20267676,
+      "turn_index": 41,
+      "oracle_utility": -131,
+      "budgets": {
+        "100": {
+          "baseline": {
+            "complete": true,
+            "utility": -131,
+            "nodes": 171,
+            "wall_ms": 19.267,
+            "legal": true,
+            "matches_exact_if_complete": true
+          },
+          "root_pvs": {
+            "complete": true,
+            "utility": -131,
+            "nodes": 171,
+            "wall_ms": 17.068,
+            "legal": true,
+            "matches_exact_if_complete": true
+          }
+        },
+        "300": {
+          "root_pvs": {
+            "complete": true,
+            "utility": -131,
+            "nodes": 171,
+            "wall_ms": 16.619,
+            "legal": true,
+            "matches_exact_if_complete": true
+          },
+          "baseline": {
+            "complete": true,
+            "utility": -131,
+            "nodes": 171,
+            "wall_ms": 15.51,
+            "legal": true,
+            "matches_exact_if_complete": true
+          }
+        },
+        "1000": {
+          "baseline": {
+            "complete": true,
+            "utility": -131,
+            "nodes": 171,
+            "wall_ms": 21.132,
+            "legal": true,
+            "matches_exact_if_complete": true
+          },
+          "root_pvs": {
+            "complete": true,
+            "utility": -131,
+            "nodes": 171,
+            "wall_ms": 15.787,
+            "legal": true,
+            "matches_exact_if_complete": true
+          }
+        }
+      }
+    },
+    {
+      "seed": 20267677,
+      "turn_index": 43,
+      "oracle_utility": -141,
+      "budgets": {
+        "100": {
+          "root_pvs": {
+            "complete": false,
+            "utility": -141,
+            "nodes": 789,
+            "wall_ms": 100.015,
+            "legal": true,
+            "matches_exact_if_complete": true
+          },
+          "baseline": {
+            "complete": false,
+            "utility": -145,
+            "nodes": 803,
+            "wall_ms": 100.021,
+            "legal": true,
+            "matches_exact_if_complete": true
+          }
+        },
+        "300": {
+          "baseline": {
+            "complete": true,
+            "utility": -141,
+            "nodes": 1650,
+            "wall_ms": 169.389,
+            "legal": true,
+            "matches_exact_if_complete": true
+          },
+          "root_pvs": {
+            "complete": true,
+            "utility": -141,
+            "nodes": 1529,
+            "wall_ms": 157.987,
+            "legal": true,
+            "matches_exact_if_complete": true
+          }
+        },
+        "1000": {
+          "root_pvs": {
+            "complete": true,
+            "utility": -141,
+            "nodes": 1529,
+            "wall_ms": 155.174,
+            "legal": true,
+            "matches_exact_if_complete": true
+          },
+          "baseline": {
+            "complete": true,
+            "utility": -141,
+            "nodes": 1650,
+            "wall_ms": 160.67,
+            "legal": true,
+            "matches_exact_if_complete": true
+          }
+        }
+      }
+    },
+    {
+      "seed": 20267677,
+      "turn_index": 45,
+      "oracle_utility": -139,
+      "budgets": {
+        "100": {
+          "baseline": {
+            "complete": true,
+            "utility": -139,
+            "nodes": 270,
+            "wall_ms": 25.305,
+            "legal": true,
+            "matches_exact_if_complete": true
+          },
+          "root_pvs": {
+            "complete": true,
+            "utility": -139,
+            "nodes": 270,
+            "wall_ms": 27.131,
+            "legal": true,
+            "matches_exact_if_complete": true
+          }
+        },
+        "300": {
+          "root_pvs": {
+            "complete": true,
+            "utility": -139,
+            "nodes": 270,
+            "wall_ms": 24.547,
+            "legal": true,
+            "matches_exact_if_complete": true
+          },
+          "baseline": {
+            "complete": true,
+            "utility": -139,
+            "nodes": 270,
+            "wall_ms": 28.712,
+            "legal": true,
+            "matches_exact_if_complete": true
+          }
+        },
+        "1000": {
+          "baseline": {
+            "complete": true,
+            "utility": -139,
+            "nodes": 270,
+            "wall_ms": 27.862,
+            "legal": true,
+            "matches_exact_if_complete": true
+          },
+          "root_pvs": {
+            "complete": true,
+            "utility": -139,
+            "nodes": 270,
+            "wall_ms": 26.969,
+            "legal": true,
+            "matches_exact_if_complete": true
+          }
+        }
+      }
+    },
+    {
+      "seed": 20267678,
+      "turn_index": 37,
+      "oracle_utility": 128,
+      "budgets": {
+        "100": {
+          "root_pvs": {
+            "complete": false,
+            "utility": 110,
+            "nodes": 730,
+            "wall_ms": 100.111,
+            "legal": true,
+            "matches_exact_if_complete": true
+          },
+          "baseline": {
+            "complete": false,
+            "utility": 107,
+            "nodes": 2299,
+            "wall_ms": 100.05,
+            "legal": true,
+            "matches_exact_if_complete": true
+          }
+        },
+        "300": {
+          "baseline": {
+            "complete": false,
+            "utility": 110,
+            "nodes": 13187,
+            "wall_ms": 300.132,
+            "legal": true,
+            "matches_exact_if_complete": true
+          },
+          "root_pvs": {
+            "complete": true,
+            "utility": 128,
+            "nodes": 1898,
+            "wall_ms": 248.106,
+            "legal": true,
+            "matches_exact_if_complete": true
+          }
+        },
+        "1000": {
+          "root_pvs": {
+            "complete": true,
+            "utility": 128,
+            "nodes": 1898,
+            "wall_ms": 245.506,
+            "legal": true,
+            "matches_exact_if_complete": true
+          },
+          "baseline": {
+            "complete": true,
+            "utility": 128,
+            "nodes": 35147,
+            "wall_ms": 831.845,
+            "legal": true,
+            "matches_exact_if_complete": true
+          }
+        }
+      }
+    },
+    {
+      "seed": 20267679,
+      "turn_index": 45,
+      "oracle_utility": -81,
+      "budgets": {
+        "100": {
+          "baseline": {
+            "complete": false,
+            "utility": -83,
+            "nodes": 1275,
+            "wall_ms": 100.162,
+            "legal": true,
+            "matches_exact_if_complete": true
+          },
+          "root_pvs": {
+            "complete": false,
+            "utility": -83,
+            "nodes": 1561,
+            "wall_ms": 100.334,
+            "legal": true,
+            "matches_exact_if_complete": true
+          }
+        },
+        "300": {
+          "root_pvs": {
+            "complete": false,
+            "utility": -82,
+            "nodes": 4380,
+            "wall_ms": 300.047,
+            "legal": true,
+            "matches_exact_if_complete": true
+          },
+          "baseline": {
+            "complete": false,
+            "utility": -83,
+            "nodes": 5444,
+            "wall_ms": 300.03,
+            "legal": true,
+            "matches_exact_if_complete": true
+          }
+        },
+        "1000": {
+          "baseline": {
+            "complete": false,
+            "utility": -81,
+            "nodes": 16742,
+            "wall_ms": 1000.059,
+            "legal": true,
+            "matches_exact_if_complete": true
+          },
+          "root_pvs": {
+            "complete": false,
+            "utility": -81,
+            "nodes": 16209,
+            "wall_ms": 1000.081,
+            "legal": true,
+            "matches_exact_if_complete": true
+          }
+        }
+      }
+    },
+    {
+      "seed": 20267679,
+      "turn_index": 46,
+      "oracle_utility": 109,
+      "budgets": {
+        "100": {
+          "root_pvs": {
+            "complete": false,
+            "utility": 109,
+            "nodes": 843,
+            "wall_ms": 100.041,
+            "legal": true,
+            "matches_exact_if_complete": true
+          },
+          "baseline": {
+            "complete": false,
+            "utility": 109,
+            "nodes": 845,
+            "wall_ms": 100.055,
+            "legal": true,
+            "matches_exact_if_complete": true
+          }
+        },
+        "300": {
+          "baseline": {
+            "complete": true,
+            "utility": 109,
+            "nodes": 880,
+            "wall_ms": 125.441,
+            "legal": true,
+            "matches_exact_if_complete": true
+          },
+          "root_pvs": {
+            "complete": true,
+            "utility": 109,
+            "nodes": 880,
+            "wall_ms": 136.702,
+            "legal": true,
+            "matches_exact_if_complete": true
+          }
+        },
+        "1000": {
+          "root_pvs": {
+            "complete": true,
+            "utility": 109,
+            "nodes": 880,
+            "wall_ms": 127.856,
+            "legal": true,
+            "matches_exact_if_complete": true
+          },
+          "baseline": {
+            "complete": true,
+            "utility": 109,
+            "nodes": 880,
+            "wall_ms": 132.098,
+            "legal": true,
+            "matches_exact_if_complete": true
+          }
+        }
+      }
+    },
+    {
+      "seed": 20267679,
+      "turn_index": 47,
+      "oracle_utility": -76,
+      "budgets": {
+        "100": {
+          "baseline": {
+            "complete": false,
+            "utility": -76,
+            "nodes": 2011,
+            "wall_ms": 100.049,
+            "legal": true,
+            "matches_exact_if_complete": true
+          },
+          "root_pvs": {
+            "complete": false,
+            "utility": -76,
+            "nodes": 1607,
+            "wall_ms": 100.061,
+            "legal": true,
+            "matches_exact_if_complete": true
+          }
+        },
+        "300": {
+          "root_pvs": {
+            "complete": true,
+            "utility": -76,
+            "nodes": 1791,
+            "wall_ms": 106.077,
+            "legal": true,
+            "matches_exact_if_complete": true
+          },
+          "baseline": {
+            "complete": true,
+            "utility": -76,
+            "nodes": 2094,
+            "wall_ms": 104.695,
+            "legal": true,
+            "matches_exact_if_complete": true
+          }
+        },
+        "1000": {
+          "baseline": {
+            "complete": true,
+            "utility": -76,
+            "nodes": 2094,
+            "wall_ms": 107.815,
+            "legal": true,
+            "matches_exact_if_complete": true
+          },
+          "root_pvs": {
+            "complete": true,
+            "utility": -76,
+            "nodes": 1791,
+            "wall_ms": 107.49,
+            "legal": true,
+            "matches_exact_if_complete": true
+          }
+        }
+      }
+    },
+    {
+      "seed": 20267679,
+      "turn_index": 48,
+      "oracle_utility": 118,
+      "budgets": {
+        "100": {
+          "root_pvs": {
+            "complete": true,
+            "utility": 118,
+            "nodes": 59,
+            "wall_ms": 14.825,
+            "legal": true,
+            "matches_exact_if_complete": true
+          },
+          "baseline": {
+            "complete": true,
+            "utility": 118,
+            "nodes": 59,
+            "wall_ms": 15.572,
+            "legal": true,
+            "matches_exact_if_complete": true
+          }
+        },
+        "300": {
+          "baseline": {
+            "complete": true,
+            "utility": 118,
+            "nodes": 59,
+            "wall_ms": 20.093,
+            "legal": true,
+            "matches_exact_if_complete": true
+          },
+          "root_pvs": {
+            "complete": true,
+            "utility": 118,
+            "nodes": 59,
+            "wall_ms": 16.283,
+            "legal": true,
+            "matches_exact_if_complete": true
+          }
+        },
+        "1000": {
+          "root_pvs": {
+            "complete": true,
+            "utility": 118,
+            "nodes": 59,
+            "wall_ms": 14.649,
+            "legal": true,
+            "matches_exact_if_complete": true
+          },
+          "baseline": {
+            "complete": true,
+            "utility": 118,
+            "nodes": 59,
+            "wall_ms": 16.241,
+            "legal": true,
+            "matches_exact_if_complete": true
+          }
+        }
+      }
+    },
+    {
+      "seed": 20267680,
+      "turn_index": 45,
+      "oracle_utility": 283,
+      "budgets": {
+        "100": {
+          "baseline": {
+            "complete": true,
+            "utility": 283,
+            "nodes": 1449,
+            "wall_ms": 74.986,
+            "legal": true,
+            "matches_exact_if_complete": true
+          },
+          "root_pvs": {
+            "complete": true,
+            "utility": 283,
+            "nodes": 1095,
+            "wall_ms": 71.345,
+            "legal": true,
+            "matches_exact_if_complete": true
+          }
+        },
+        "300": {
+          "root_pvs": {
+            "complete": true,
+            "utility": 283,
+            "nodes": 1095,
+            "wall_ms": 73.469,
+            "legal": true,
+            "matches_exact_if_complete": true
+          },
+          "baseline": {
+            "complete": true,
+            "utility": 283,
+            "nodes": 1449,
+            "wall_ms": 76.619,
+            "legal": true,
+            "matches_exact_if_complete": true
+          }
+        },
+        "1000": {
+          "baseline": {
+            "complete": true,
+            "utility": 283,
+            "nodes": 1449,
+            "wall_ms": 77.956,
+            "legal": true,
+            "matches_exact_if_complete": true
+          },
+          "root_pvs": {
+            "complete": true,
+            "utility": 283,
+            "nodes": 1095,
+            "wall_ms": 72.167,
+            "legal": true,
+            "matches_exact_if_complete": true
+          }
+        }
+      }
+    },
+    {
+      "seed": 20267680,
+      "turn_index": 46,
+      "oracle_utility": -255,
+      "budgets": {
+        "100": {
+          "root_pvs": {
+            "complete": true,
+            "utility": -255,
+            "nodes": 260,
+            "wall_ms": 18.31,
+            "legal": true,
+            "matches_exact_if_complete": true
+          },
+          "baseline": {
+            "complete": true,
+            "utility": -255,
+            "nodes": 254,
+            "wall_ms": 14.934,
+            "legal": true,
+            "matches_exact_if_complete": true
+          }
+        },
+        "300": {
+          "baseline": {
+            "complete": true,
+            "utility": -255,
+            "nodes": 254,
+            "wall_ms": 16.726,
+            "legal": true,
+            "matches_exact_if_complete": true
+          },
+          "root_pvs": {
+            "complete": true,
+            "utility": -255,
+            "nodes": 260,
+            "wall_ms": 17.231,
+            "legal": true,
+            "matches_exact_if_complete": true
+          }
+        },
+        "1000": {
+          "root_pvs": {
+            "complete": true,
+            "utility": -255,
+            "nodes": 260,
+            "wall_ms": 15.521,
+            "legal": true,
+            "matches_exact_if_complete": true
+          },
+          "baseline": {
+            "complete": true,
+            "utility": -255,
+            "nodes": 254,
+            "wall_ms": 16.687,
+            "legal": true,
+            "matches_exact_if_complete": true
+          }
+        }
+      }
+    },
+    {
+      "seed": 20267683,
+      "turn_index": 35,
+      "oracle_utility": 0,
+      "budgets": {
+        "100": {
+          "baseline": {
+            "complete": true,
+            "utility": 0,
+            "nodes": 267,
+            "wall_ms": 24.858,
+            "legal": true,
+            "matches_exact_if_complete": true
+          },
+          "root_pvs": {
+            "complete": true,
+            "utility": 0,
+            "nodes": 272,
+            "wall_ms": 21.426,
+            "legal": true,
+            "matches_exact_if_complete": true
+          }
+        },
+        "300": {
+          "root_pvs": {
+            "complete": true,
+            "utility": 0,
+            "nodes": 272,
+            "wall_ms": 24.854,
+            "legal": true,
+            "matches_exact_if_complete": true
+          },
+          "baseline": {
+            "complete": true,
+            "utility": 0,
+            "nodes": 267,
+            "wall_ms": 24.818,
+            "legal": true,
+            "matches_exact_if_complete": true
+          }
+        },
+        "1000": {
+          "baseline": {
+            "complete": true,
+            "utility": 0,
+            "nodes": 267,
+            "wall_ms": 19.947,
+            "legal": true,
+            "matches_exact_if_complete": true
+          },
+          "root_pvs": {
+            "complete": true,
+            "utility": 0,
+            "nodes": 272,
+            "wall_ms": 22.915,
+            "legal": true,
+            "matches_exact_if_complete": true
+          }
+        }
+      }
+    },
+    {
+      "seed": 20267684,
+      "turn_index": 34,
+      "oracle_utility": -178,
+      "budgets": {
+        "100": {
+          "root_pvs": {
+            "complete": false,
+            "utility": -182,
+            "nodes": 1083,
+            "wall_ms": 100.02,
+            "legal": true,
+            "matches_exact_if_complete": true
+          },
+          "baseline": {
+            "complete": false,
+            "utility": -182,
+            "nodes": 1068,
+            "wall_ms": 100.049,
+            "legal": true,
+            "matches_exact_if_complete": true
+          }
+        },
+        "300": {
+          "baseline": {
+            "complete": false,
+            "utility": -182,
+            "nodes": 3511,
+            "wall_ms": 300.017,
+            "legal": true,
+            "matches_exact_if_complete": true
+          },
+          "root_pvs": {
+            "complete": false,
+            "utility": -182,
+            "nodes": 3595,
+            "wall_ms": 300.02,
+            "legal": true,
+            "matches_exact_if_complete": true
+          }
+        },
+        "1000": {
+          "root_pvs": {
+            "complete": true,
+            "utility": -178,
+            "nodes": 10805,
+            "wall_ms": 846.1,
+            "legal": true,
+            "matches_exact_if_complete": true
+          },
+          "baseline": {
+            "complete": true,
+            "utility": -178,
+            "nodes": 12212,
+            "wall_ms": 905.032,
+            "legal": true,
+            "matches_exact_if_complete": true
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "experiment_id": "M-384",
+  "status": "DIAGNOSTIC_COMPLETE_NO_STRENGTH_INFERENCE",
+  "states_selected": 10,
+  "timed_repetitions_per_state_arm": 3,
+  "warmups_excluded": 3,
+  "same_root_ids_passed_all_runs": true,
+  "any_cap_or_incomplete_call": false,
+  "state_level_ratio_summary": {
+    "paired8_root_movegen_ms_ratio": {
+      "median": 0.9913224316938188,
+      "bootstrap_95": [
+        0.9565880032137791,
+        1.075947786890086
+      ],
+      "states": 10
+    },
+    "paired8_native_post_root_ms_ratio": {
+      "median": 0.9589361662657037,
+      "bootstrap_95": [
+        0.9127219286561601,
+        1.0493935944362698
+      ],
+      "states": 10
+    },
+    "paired8_native_search_call_ms_ratio": {
+      "median": 0.9591707102604039,
+      "bootstrap_95": [
+        0.9128195272468765,
+        1.0485638870843883
+      ],
+      "states": 10
+    },
+    "paired8_full_decision_wall_ms_ratio": {
+      "median": 0.9523798892217554,
+      "bootstrap_95": [
+        0.9164419023886774,
+        1.0231150626368364
+      ],
+      "states": 10
+    },
+    "paired12_root_movegen_ms_ratio": {
+      "median": 0.9842913564356144,
+      "bootstrap_95": [
+        0.94751615902625,
+        1.0116436259367783
+      ],
+      "states": 10
+    },
+    "paired12_native_post_root_ms_ratio": {
+      "median": 1.5144052670680124,
+      "bootstrap_95": [
+        1.3981102351340469,
+        1.5673979471942392
+      ],
+      "states": 10
+    },
+    "paired12_native_search_call_ms_ratio": {
+      "median": 1.5086992366377767,
+      "bootstrap_95": [
+        1.3948358451487524,
+        1.5600249480139163
+      ],
+      "states": 10
+    },
+    "paired12_full_decision_wall_ms_ratio": {
+      "median": 1.4622111479661015,
+      "bootstrap_95": [
+        1.3653760890718376,
+        1.5142729691141585
+      ],
+      "states": 10
+    }
+  },
+  "interpretation": "The 96-call paired arm had similar measured time to uniform96. The 144-call paired arm used about 1.46x full decision time, with the increase in native post-root work; root movegen stayed near parity. Timing-only result; no strength inference.",
+  "strength_inference": "none",
+  "promotion": "none",
+  "artifact_sha256": {
+    "ai-vault-scrabble/AI_Vault/experiments/M-384_held_state_nested_timing_results.json": "faaec4aff7810d43f813498a182be485f9bf6495c2e51a67c00edf730e7c4c0c",
+    "ai-vault-scrabble/AI_Vault/experiments/M-384_implementation_freeze.json": "563c8460f6d86a05cce254ad0be66df0041b8d7a5ff9f21e0eb7048217b0fc80",
+    "ai-vault-scrabble/AI_Vault/experiments/M-384_held_state_nested_timing_preregistration.md": "0779882a41fab0386391dd02775003b0f9380a8b868156a02716b248f7af27f3",
+    "ai-vault-scrabble/AI_Vault/experiments/M-384_held_state_nested_timing_preregistration.json": "8d5d53d336a970311683531d9a31017093fe00aee9756df5b2b89376a1183779",
+    "mitsake/scripts/m384_held_state_nested_timing_diagnostic.py": "5b0e87f302c82b8c76700b4760a5e589877afb381fff4ed4564b9adbf0e6f8e1",
+    "ai-vault-scrabble/AI_Vault/experiments/traces/M-377_paired_sequential_observation_20266679.jsonl": "6aebc5fa013377c1cb6107c260b42703deeb8a1411d67b5da0201bad6e2bbd73",
+    "ai-vault-scrabble/AI_Vault/experiments/M-310_live_data_audit_20266679_M377.json": "13cae90f2f9900ed4f0a3d6e663ad631ffa7cd4cd6cc0ceb26c1558eb7d9f43a",
+    "ai-vault-scrabble/AI_Vault/experiments/M-383_implementation_freeze.json": "178e98d58cf68fbf16239de741fd899c1aabc1502681dbbdcf6fd115e1587287",
+    "mitsake/lexicons/nwl23.txt": "fe303b9bee29cfe56415913e8c16bdc7c457631297bb1b74d242b16461dd540b",
+    "mitsake/scrabble_native/target/wheels/scrabble_native-0.1.0-cp313-cp313-win_amd64.whl": "fead573f9d7a592a72a2e5002fdbc566e0ae79c333c367a7e4707913de0db80c",
+    "C:\\Users\\abdul\\AppData\\Local\\Temp\\mitsake-m383-wheel\\scrabble_native\\scrabble_native.cp313-win_amd64.pyd": "472a14791633c26d26803f6b5f16da6f14ab4d4a3208ff2dea43ac93d9a275cc"
+  }
+}

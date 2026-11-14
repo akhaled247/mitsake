@@ -1,0 +1,113 @@
+{
+  "experiment_id": "M-554",
+  "status": "PASS_SOURCE_POSITION_AND_EQUILIBRIUM_REPRODUCTION",
+  "lexicon": "NWL23",
+  "transcript_plays": 27,
+  "board_tiles": 84,
+  "transcript_score_checks": 27,
+  "ditz_checks": [
+    {
+      "root": "8K",
+      "score": 14,
+      "z_square": "N8",
+      "responses": [
+        {
+          "response": "N2",
+          "score": 32,
+          "continuations": [
+            {
+              "move": "15C DONKEYS",
+              "score": 106,
+              "legal_geometry": true
+            },
+            {
+              "move": "O3 MONKEYS",
+              "score": null,
+              "legal_geometry": false,
+              "reason": "cross-word BACTERIALO is not in the lexicon"
+            }
+          ]
+        },
+        {
+          "response": "14B",
+          "score": 35,
+          "continuations": [
+            {
+              "move": "15C DONKEYS",
+              "score": null,
+              "legal_geometry": false,
+              "reason": "cross-word BRONCHIALO is not in the lexicon"
+            },
+            {
+              "move": "O3 MONKEYS",
+              "score": 165,
+              "legal_geometry": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "root": "H11",
+      "score": 14,
+      "z_square": "H14",
+      "responses": [
+        {
+          "response": "N2",
+          "score": 32,
+          "continuations": [
+            {
+              "move": "15C DONKEYS",
+              "score": 160,
+              "legal_geometry": true
+            },
+            {
+              "move": "O3 MONKEYS",
+              "score": null,
+              "legal_geometry": false,
+              "reason": "cross-word BACTERIALO is not in the lexicon"
+            }
+          ]
+        },
+        {
+          "response": "14B",
+          "score": 35,
+          "continuations": [
+            {
+              "move": "15C DONKEYS",
+              "score": null,
+              "legal_geometry": false,
+              "reason": "cross-word BRONCHIALO is not in the lexicon"
+            },
+            {
+              "move": "O3 MONKEYS",
+              "score": 111,
+              "legal_geometry": true
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "payoff_matrix": [
+    [
+      0.0,
+      -1.0
+    ],
+    [
+      -1.0,
+      1.0
+    ]
+  ],
+  "equilibrium": {
+    "row0_probability": 0.6666666666666666,
+    "column0_probability": 0.6666666666666666,
+    "value": -0.33333333333333337,
+    "row_guarantee": -0.33333333333333337,
+    "column_cap": -0.33333333333333326,
+    "equilibrium_gap": 1.1102230246251565e-16,
+    "pure_row_maximin": -1.0,
+    "pure_row_exploitability": 0.6666666666666666
+  },
+  "scope": "published constructed position; spread ignored; no strength evidence"
+}

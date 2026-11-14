@@ -133,9 +133,25 @@ def _rank_search_candidates(
 
     if candidate_pool == "equity":
         return sorted(plays, key=equity_key, reverse=True)[:candidates]
-    if candidate_pool == "equity_score_union":
+    if candidate_pool in ("equity_score_union", "equity_score_union_capfill"):
         by_equity = sorted(plays, key=equity_key, reverse=True)[:candidates]
         by_score = sorted(plays, key=lambda move: (move.score, tie_key(move)), reverse=True)[:candidates]
+        seen: set[int] = set()
+        merged: list[Move] = []
+        for move in by_equity + by_score:
+            cid = stable_candidate_id(move)
+            if cid in seen:
+                continue
+            seen.add(cid)
+            merged.append(move)
+        return sorted(merged, key=equity_key, reverse=True)
+    if candidate_pool in (
+        "equity4_score8",
+        "equity4_score8_budget96",
+        "equity4_score8_capfill",
+    ):
+        by_equity = sorted(plays, key=equity_key, reverse=True)[:4]
+        by_score = sorted(plays, key=lambda move: (move.score, tie_key(move)), reverse=True)[:8]
         seen: set[int] = set()
         merged: list[Move] = []
         for move in by_equity + by_score:
@@ -190,6 +206,14 @@ def _rank_search_candidates(
             selected.append(best_index)
         return [pool[index] for index in sorted(selected)]
     raise ValueError(candidate_pool)
+
+
+def _candidate_adaptive_trials(candidate_pool: str, candidates: int, trials: int, root_count: int) -> int:
+    """Preserve a 12x8 requested root-trial budget for the bounded E4+S8 pool."""
+    if candidate_pool != "equity4_score8_budget96" or root_count <= 0:
+        return trials
+    target = max(0, candidates) * max(0, trials)
+    return max(1, (target + root_count - 1) // root_count)
 
 
 def _strategic_action_features(
@@ -265,6 +289,8 @@ class SearchAgent:
         *,
         exact_endgame: bool = True,
         exact_endgame_tile_threshold: int = EXACT_ENDGAME_TILE_THRESHOLD,
+        exact_endgame_keep_completed_action: bool = False,
+        exact_endgame_root_order: int = 0,
         opponent_rack_model: str = "uniform",
         reply_eval: str = "max_score",
         rollout_utility: str = "legacy",
@@ -322,11 +348,17 @@ class SearchAgent:
         search_decision_deadline_reserve_ms: float = 0.0,
         total_decision_deadline_ms: float | None = None,
     ) -> None:
-        if reply_eval not in ("max_score", "max_equity", "level5_mix"):
+        if reply_eval not in ("max_score", "max_equity", "level5_mix", "equity_softmax_all", "equity_softmax_stream"):
             raise ValueError(reply_eval)
         if not 0 <= exact_endgame_tile_threshold <= 14:
             raise ValueError(exact_endgame_tile_threshold)
-        if candidate_pool not in ("equity", "equity_score_union", "strategic_action_abstraction"):
+        if exact_endgame_root_order not in (0, 13):
+            raise ValueError("exact_endgame_root_order must be 0 or 13")
+        if candidate_pool not in (
+            "equity", "equity_score_union", "equity4_score8", "equity4_score8_budget96",
+            "equity4_score8_capfill", "equity_score_union_capfill",
+            "strategic_action_abstraction"
+        ):
             raise ValueError(candidate_pool)
         if rollout_utility not in ("legacy", "equity_minus_reply_score", "root_playout_spread"):
             raise ValueError(rollout_utility)
@@ -335,16 +367,21 @@ class SearchAgent:
         if opponent_rack_model not in (
             "uniform", "observed_play_posterior", "counterfactual_choice_filter",
             "persistent_observed_play_smc", "resample_move_observed_play",
-            "draw_conditioned_observed_play",
+            "draw_conditioned_observed_play", "observed_play_softmax_posterior",
+            "observed_play_softmax_budgeted_posterior",
+            "observed_play_softmax_budgeted_chunk4_posterior",
+            "observed_play_softmax_native_budgeted_posterior",
+            "observed_play_softmax_gaddag_posterior",
+            "observed_play_softmax_adaptive_gaddag_posterior",
         ):
             raise ValueError(opponent_rack_model)
         if opponent_rack_model != "uniform" and rollout_depth != 2:
-            raise ValueError("observed_play_posterior requires rollout_depth=2")
+            raise ValueError("observed-play rack models require rollout_depth=2")
         if rollout_depth == 2 and (
-            reply_eval not in ("max_score", "level5_mix") or rollout_utility != "legacy"
+            reply_eval not in ("max_score", "level5_mix", "equity_softmax_all", "equity_softmax_stream") or rollout_utility != "legacy"
         ):
             raise ValueError(
-                "depth-2 rollout requires rollout_utility=legacy and reply_eval=max_score or level5_mix"
+                "depth-2 rollout requires legacy utility and a supported depth-2 reply policy"
             )
         if equity_lead_floor is not None and rollout_depth != 1:
             raise ValueError("equity_lead_floor requires rollout_depth=1")
@@ -427,14 +464,28 @@ class SearchAgent:
             raise ValueError(depth2_trial_rebalance_top_k)
         if depth2_trial_rebalance_top_k > 0 and rollout_depth != 2:
             raise ValueError("depth2_trial_rebalance_top_k requires rollout_depth=2")
+        if candidate_pool in ("equity4_score8_capfill", "equity_score_union_capfill") and (
+            rollout_depth != 2
+            or pair_trial_samples
+            or depth2_sequential_halving
+            or depth2_stop99
+            or depth2_pure_trials
+            or depth2_peg1_worlds
+            or depth2_trial_rebalance_top_k > 0
+            or search_depth2_allocator != "uniform"
+            or opponent_rack_model != "uniform"
+            or depth2_inner_eval != "score"
+            or depth2_transition != "legacy"
+        ):
+            raise ValueError(f"{candidate_pool} requires the serial legacy depth-2 court")
         if pair_trial_samples and depth2_trial_rebalance_top_k > 0:
             raise ValueError("depth2_trial_rebalance_top_k incompatible with pair_trial_samples")
         if leave_weighted_rack_sample < 0:
             raise ValueError(leave_weighted_rack_sample)
-        if depth2_inner_eval not in ("score", "static_equity", "equity_select", "equity_charge", "counter_search"):
+        if depth2_inner_eval not in ("score", "static_equity", "equity_select", "equity_charge", "counter_search", "counter_search_expected", "counter_search_expected4", "counter_search_racing"):
             raise ValueError(depth2_inner_eval)
-        if depth2_inner_eval == "counter_search" and (rollout_depth != 2 or depth2_reply_topk > 0):
-            raise ValueError("counter_search requires depth 2 and no stochastic reply overlay")
+        if depth2_inner_eval in ("counter_search", "counter_search_expected", "counter_search_expected4", "counter_search_racing") and (rollout_depth != 2 or depth2_reply_topk > 0):
+            raise ValueError("counter_search modes require depth 2 and no stochastic reply overlay")
         if depth2_inner_eval != "score" and rollout_depth not in (2, 4):
             raise ValueError("depth2_inner_eval requires rollout_depth=2 or 4")
         if depth2_sequential_halving and rollout_depth != 2:
@@ -519,6 +570,40 @@ class SearchAgent:
             raise ValueError("depth2_reply_tau must be positive")
         if depth2_reply_score_uniform and depth2_reply_topk <= 0:
             raise ValueError("depth2_reply_score_uniform requires depth2_reply_topk > 0")
+        if reply_eval == "equity_softmax_all" and (
+            rollout_depth != 2
+            or candidate_pool != "equity_score_union"
+            or depth2_inner_eval != "score"
+            or opponent_rack_model != "uniform"
+            or depth2_transition != "legacy"
+            or search_depth2_allocator != "uniform"
+            or depth2_reply_topk != 0
+            or depth2_reply_score_uniform
+            or pair_trial_samples
+            or depth2_sequential_halving
+            or depth2_peg1_worlds
+            or depth2_stop99
+            or depth2_pure_trials
+            or depth2_trial_rebalance_top_k > 0
+        ):
+            raise ValueError("equity_softmax_all requires the serial EX-182 depth-2 court")
+        if reply_eval == "equity_softmax_stream" and (
+            rollout_depth != 2
+            or candidate_pool != "equity_score_union"
+            or depth2_inner_eval != "score"
+            or opponent_rack_model != "uniform"
+            or depth2_transition != "legacy"
+            or search_depth2_allocator != "uniform"
+            or depth2_reply_topk != 0
+            or depth2_reply_score_uniform
+            or pair_trial_samples
+            or depth2_sequential_halving
+            or depth2_peg1_worlds
+            or depth2_stop99
+            or depth2_pure_trials
+            or depth2_trial_rebalance_top_k > 0
+        ):
+            raise ValueError("equity_softmax_stream requires the serial EX-182 depth-2 court")
         if depth2_pure_trials and rollout_depth != 2:
             raise ValueError("depth2_pure_trials requires rollout_depth=2")
         if depth2_pure_trials and (
@@ -577,7 +662,8 @@ class SearchAgent:
         ):
             raise ValueError("move_stability requires the serial 12x64, 6000 ms spread court")
         if search_depth2_allocator not in (
-            "uniform", "puct_root", "progressive_widening", "uniform_total", "ucbv_root"
+            "uniform", "puct_root", "progressive_widening", "uniform_total", "ucbv_root",
+            "paired_sequential_halving", "uniform_fixed12",
         ):
             raise ValueError(search_depth2_allocator)
         if search_depth2_rave_rack_leave and (
@@ -766,7 +852,10 @@ class SearchAgent:
         ):
             raise ValueError("lead_flip_extension requires the preregistered EX-265 court")
         if search_depth2_allocator not in ("uniform", "ucbv_root", "uniform_total") and (
-            rollout_depth != 2 or candidates != 12 or trials != 8
+            rollout_depth != 2 or candidates != 12
+            or (trials != 8 and not (
+                search_depth2_allocator == "paired_sequential_halving" and trials == 12
+            ))
             or candidate_pool != "equity_score_union" or depth2_inner_eval != "score"
             or depth2_objective != "spread" or depth2_transition != "legacy"
             or depth2_rack_sampling != "uniform" or depth2_reply_topk
@@ -777,6 +866,10 @@ class SearchAgent:
         ):
             if search_depth2_allocator == "puct_root":
                 raise ValueError("puct_root requires the EX-228 depth-2 court")
+            if search_depth2_allocator == "paired_sequential_halving":
+                raise ValueError("paired_sequential_halving requires the M-378 depth-2 court")
+            if search_depth2_allocator == "uniform_fixed12":
+                raise ValueError("uniform_fixed12 requires the M-379 depth-2 court")
             raise ValueError("progressive_widening requires the EX-182 depth-2 court")
         if depth2_transition == "legal_state" and (
             rollout_depth != 2 or depth2_inner_eval != "score" or depth2_objective != "spread"
@@ -850,6 +943,8 @@ class SearchAgent:
         self.trials = trials
         self.exact_endgame = exact_endgame
         self.exact_endgame_tile_threshold = int(exact_endgame_tile_threshold)
+        self.exact_endgame_keep_completed_action = bool(exact_endgame_keep_completed_action)
+        self.exact_endgame_root_order = int(exact_endgame_root_order)
         self.opponent_rack_model = opponent_rack_model
         self.reply_eval = reply_eval
         self.rollout_utility = rollout_utility
@@ -923,6 +1018,9 @@ class SearchAgent:
         self.cumulative_effective_caps_ms: list[float] = []
         self.cumulative_rollout_elapsed_ms = 0.0
         self.cumulative_root_gen_seconds_by_decision: list[float] = []
+        self.cumulative_root_movegen_ms_by_decision: list[float] = []
+        self.cumulative_native_search_call_ms_by_decision: list[float] = []
+        self.cumulative_full_decision_wall_ms_by_decision: list[float] = []
         self.cumulative_exact_endgame_solves = 0
         self.cumulative_exact_endgame_nodes = 0
         self.cumulative_exact_endgame_seconds = 0.0
@@ -1027,6 +1125,7 @@ class SearchAgent:
         self.cumulative_despot_fidelity_decisions = 0
         self.cumulative_despot_policy_decisions = 0
         self.cumulative_depth2_candidate_visits: list[int] = []
+        self.depth2_decision_budget_records: list[dict[str, object]] = []
         self.cumulative_gumbel_selected_roots = [0] * 16
         self.cumulative_gumbel_q_rank_sums = [0.0] * 12
         self.cumulative_gumbel_policy_decisions = 0
@@ -1088,6 +1187,22 @@ class SearchAgent:
 
     def _accumulate_decision_stats(self, stats: SearchStats) -> None:
         self.root_playout_trials += stats.root_playout_trials
+        if stats.depth2_candidate_visits:
+            visits = [int(value) for value in stats.depth2_candidate_visits]
+            self.depth2_decision_budget_records.append(
+                {
+                    "allocator": self.search_depth2_allocator,
+                    "root_count": len(visits),
+                    "eligible": len(visits) == 12,
+                    "root_ids": list(stats.depth2_candidate_root_ids),
+                    "candidate_visits": visits,
+                    "requested_calls": sum(visits),
+                    "completed_full_calls": int(stats.depth2_trials_full),
+                    "fallback_calls": int(stats.depth2_trials_fallback_depth1),
+                    "cap_hit": bool(stats.depth2_cap_hit),
+                    "decision_ms": round(float(stats.rollout_elapsed_ms), 3),
+                }
+            )
         self.cumulative_cvar_active_decisions += int(stats.cvar_active)
         self.cumulative_cvar_eligible_candidates += int(stats.cvar_eligible_candidates)
         self.cumulative_cvar_mean_fallback_decisions += int(stats.cvar_mean_fallback)
@@ -1295,17 +1410,24 @@ class SearchAgent:
         return (
             rust_engine_enabled()
             and self.rollout_depth in (1, 2, 4)
+            and (self.reply_eval not in ("equity_softmax_all", "equity_softmax_stream") or self.rollout_depth == 2)
             and pair_ok
             and not self.isolated_trial_sampling
             and not self.equity_reply_flip
-            and self.reply_eval == "max_score"
+            and self.reply_eval in ("max_score", "equity_softmax_all", "equity_softmax_stream")
             and self.rollout_utility == "legacy"
             and not self.decision_trace
             and self.equity_lead_floor is None
-            and self.candidate_pool in ("equity", "equity_score_union", "strategic_action_abstraction")
+            and self.candidate_pool in (
+                "equity", "equity_score_union", "equity4_score8", "equity4_score8_budget96",
+                "equity4_score8_capfill", "equity_score_union_capfill",
+                "strategic_action_abstraction"
+            )
         )
 
     def choose(self, view: PublicView) -> Move:
+        full_decision_started = time.perf_counter()
+        initial_decision_index = self.decision_index
         decision_started = (
             time.perf_counter() if self.total_decision_deadline_ms is not None else None
         )
@@ -1369,6 +1491,60 @@ class SearchAgent:
                 temperature=6.0,
                 counterfactual_choice_filter=self.opponent_rack_model == "counterfactual_choice_filter",
             )
+        elif self.opponent_rack_model in (
+            "observed_play_softmax_posterior",
+            "observed_play_softmax_budgeted_posterior",
+            "observed_play_softmax_budgeted_chunk4_posterior",
+            "observed_play_softmax_native_budgeted_posterior",
+            "observed_play_softmax_gaddag_posterior",
+            "observed_play_softmax_adaptive_gaddag_posterior",
+        ):
+            posterior_rng = random.Random(
+                mix_seed(self._search_seed, self.decision_index, 0x0279)
+            )
+            self._current_rack_posterior = update_rack_posterior(
+                self._belief_previous_view,
+                self._belief_previous_move,
+                view,
+                rng=posterior_rng,
+                particle_budget=64,
+                temperature=3.0,
+                normalized_softmax=True,
+                batch_normalized_softmax=True,
+                gaddag_movegen=self.opponent_rack_model in (
+                    "observed_play_softmax_gaddag_posterior",
+                    "observed_play_softmax_adaptive_gaddag_posterior",
+                ),
+                adaptive_ess_threshold=(
+                    45.0
+                    if self.opponent_rack_model
+                    == "observed_play_softmax_adaptive_gaddag_posterior"
+                    else None
+                ),
+                adaptive_batch_size=16,
+                max_particle_budget=(
+                    128
+                    if self.opponent_rack_model
+                    == "observed_play_softmax_adaptive_gaddag_posterior"
+                    else None
+                ),
+                max_inference_seconds=(
+                    0.500
+                    if self.opponent_rack_model in (
+                        "observed_play_softmax_budgeted_posterior",
+                        "observed_play_softmax_budgeted_chunk4_posterior",
+                        "observed_play_softmax_native_budgeted_posterior",
+                    )
+                    else None
+                ),
+                inference_batch_size=(
+                    64 if self.opponent_rack_model == "observed_play_softmax_native_budgeted_posterior"
+                    else 4 if self.opponent_rack_model == "observed_play_softmax_budgeted_chunk4_posterior"
+                    else 1
+                ),
+                deadline_aware_batch=self.opponent_rack_model
+                == "observed_play_softmax_native_budgeted_posterior",
+            )
         else:
             self._current_rack_posterior = None
         rollout_cap = self.rollout_depth_ms_cap
@@ -1431,6 +1607,19 @@ class SearchAgent:
         if self.opponent_rack_model != "uniform":
             self._belief_previous_view = view
             self._belief_previous_move = move
+        full_decision_wall_ms = (time.perf_counter() - full_decision_started) * 1000.0
+        completed_stats = (
+            self.last_stats if self.decision_index > initial_decision_index else None
+        )
+        if completed_stats is not None:
+            completed_stats.full_decision_wall_ms = full_decision_wall_ms
+        self.cumulative_root_movegen_ms_by_decision.append(
+            float(completed_stats.root_movegen_ms) if completed_stats is not None else 0.0
+        )
+        self.cumulative_native_search_call_ms_by_decision.append(
+            float(completed_stats.native_search_call_ms) if completed_stats is not None else 0.0
+        )
+        self.cumulative_full_decision_wall_ms_by_decision.append(full_decision_wall_ms)
         return move
 
     def _choose_impl(self, view: PublicView) -> Move:
@@ -1486,27 +1675,50 @@ class SearchAgent:
             try:
                 game = game_from_public_view(view)
                 if rust_engine_enabled():
-                    from .native_bridge import native_solve_exact
+                    if (
+                        self.total_decision_deadline_ms is not None
+                        and self._active_decision_started is not None
+                    ):
+                        from .native_bridge import native_solve_exact_bounded
 
-                    result = native_solve_exact(
-                        game,
-                        root_player=view.player,
-                        max_rack_tiles=self.exact_endgame_tile_threshold,
-                    )
+                        elapsed_ms = (time.perf_counter() - self._active_decision_started) * 1000.0
+                        exact_budget_ms = self._remaining_decision_budget_ms(
+                            self.total_decision_deadline_ms,
+                            self.total_decision_deadline_ms,
+                            elapsed_ms,
+                            self.search_decision_deadline_reserve_ms,
+                        )
+                        result, completed, exact_elapsed_ms = native_solve_exact_bounded(
+                            game,
+                            time_budget_ms=int(exact_budget_ms),
+                            root_player=view.player,
+                            max_rack_tiles=self.exact_endgame_tile_threshold,
+                            preserve_completed_root_action=self.exact_endgame_keep_completed_action,
+                            root_order=self.exact_endgame_root_order,
+                        )
+                        stats.exact_seconds = exact_elapsed_ms / 1000.0
+                        stats.exact_solves = int(completed)
+                        stats.exact_endgame_fallback = not completed
+                    else:
+                        from .native_bridge import native_solve_exact
+
+                        result = native_solve_exact(
+                            game,
+                            root_player=view.player,
+                            max_rack_tiles=self.exact_endgame_tile_threshold,
+                            root_order=self.exact_endgame_root_order,
+                        )
+                        stats.exact_seconds = time.perf_counter() - exact_started
+                        stats.exact_solves = 1
                 else:
                     result = solve_exact(
                         game,
                         root_player=view.player,
                         tile_threshold=self.exact_endgame_tile_threshold,
                     )
-                stats.exact_seconds = time.perf_counter() - exact_started
-                stats.exact_solves = 1
+                    stats.exact_seconds = time.perf_counter() - exact_started
+                    stats.exact_solves = 1
                 stats.exact_nodes = result.nodes
-                root_started = time.perf_counter()
-                root_plays = generate_plays(view.board, view.rack, view.lexicon)
-                stats.root_generations += 1
-                stats.root_legal_moves = len(root_plays)
-                stats.root_gen_seconds = time.perf_counter() - root_started
                 stats.wall_seconds = time.perf_counter() - started
                 stats.rollout_elapsed_ms = stats.wall_seconds * 1000.0
                 self._accumulate_decision_stats(stats)
@@ -1584,6 +1796,22 @@ class SearchAgent:
                 move = native_search_choose_depth2(view, self, stats=stats)
             else:
                 move = native_search_choose(view, self, stats=stats)
+            if self.search_cooperative_movegen_deadline and stats.root_movegen_interrupted:
+                # Native root movegen may return an incomplete candidate list.
+                # Rebuild the full legal list so search never ranks a prefix.
+                root_started = time.perf_counter()
+                plays = generate_plays(view.board, view.rack, view.lexicon)
+                stats.root_generations += 1
+                stats.root_legal_moves = len(plays)
+                stats.root_gen_seconds += time.perf_counter() - root_started
+                if plays:
+                    ranked = _rank_search_candidates(
+                        plays,
+                        view,
+                        candidates=self.candidates,
+                        candidate_pool=self.candidate_pool,
+                    )
+                    move = ranked[0]
             stats.wall_seconds = time.perf_counter() - started
             stats.rollout_elapsed_ms = stats.wall_seconds * 1000.0
             if self.total_decision_deadline_ms is not None:
@@ -1621,6 +1849,8 @@ class SearchAgent:
         )
         if self.rollout_depth == 2 and self.depth2_pv_candidate_first:
             ranked = _reorder_pv_candidate_first(ranked, self._last_chosen_placement_key)
+        if self.search_depth2_allocator in ("uniform_fixed12", "paired_sequential_halving"):
+            stats.depth2_candidate_root_ids = [stable_candidate_id(move) for move in ranked]
         rollout_depth = self.rollout_depth
         if (
             rollout_depth == 2
@@ -1629,6 +1859,13 @@ class SearchAgent:
         ):
             rollout_depth = 1
             stats.depth2_equity_gated = True
+        depth2_trials_per_root = (
+            _candidate_adaptive_trials(
+                self.candidate_pool, self.candidates, self.trials, len(ranked)
+            )
+            if rollout_depth == 2
+            else self.trials
+        )
         best = ranked[0]
         best_value = -10**18
         trial_samples: list[list[Tile]] | None = None
@@ -1640,15 +1877,15 @@ class SearchAgent:
                 trial_samples = paired_trial_racks(
                     view.unseen,
                     view.opponent_rack_size,
-                    self.trials,
+                    depth2_trials_per_root,
                     decision_seed,
                 )
                 stats.sampling_seconds += time.perf_counter() - sampling_started
-                stats.sample_draws = self.trials
-        elif self.pair_trial_samples:
+                stats.sample_draws = depth2_trials_per_root
+        elif self.pair_trial_samples and self._current_rack_posterior is None:
             trial_samples = [
                 _sample_tiles(view.unseen, view.opponent_rack_size, self.rng)
-                for _ in range(self.trials)
+                for _ in range(depth2_trials_per_root)
             ]
         if rollout_depth == 1 and self.equity_reply_flip:
             best = self._evaluate_equity_reply_flip(view, ranked, trial_samples, decision_seed, stats)
@@ -1743,6 +1980,7 @@ class SearchAgent:
                 decision_seed,
                 stats,
                 started,
+                depth2_trials_per_root,
             )
             best = _apply_score_sacrifice_guard(best, ranked[0], self.reject_score_sacrifice_override)
         stats.board_gen_context_lookups = move_gen_context.context_lookups
@@ -1850,8 +2088,11 @@ class SearchAgent:
         decision_seed: int,
         stats: SearchStats,
         started: float,
+        trials_per_root: int,
     ) -> Move:
         """Trial-major legacy depth-2. Partial depth-2 utilities are discarded."""
+        if self.search_depth2_allocator in ("uniform_fixed12", "paired_sequential_halving"):
+            stats.depth2_candidate_root_ids = [stable_candidate_id(move) for move in ranked]
         afters = []
         candidate_ids: list[int] = []
         for move in ranked:
@@ -1863,8 +2104,13 @@ class SearchAgent:
         totals = [0.0] * len(ranked)
         margin_bias = _match_margin_bias(view, self.match_margin_weight)
         trial_alloc = _depth2_trial_allocation(
-            view, ranked, self.trials, self.depth2_trial_rebalance_top_k
+            view, ranked, trials_per_root, self.depth2_trial_rebalance_top_k
         )
+        if self.candidate_pool in (
+            "equity4_score8", "equity4_score8_budget96", "equity4_score8_capfill",
+            "equity_score_union_capfill",
+        ):
+            stats.depth2_candidate_visits = list(trial_alloc)
         cap_hit = False
         logged_failure = False
 
@@ -1925,8 +2171,22 @@ class SearchAgent:
                 margin_bias=margin_bias,
             )
 
-        if self.depth2_trial_rebalance_top_k <= 0:
-            for trial_index in range(self.trials):
+        if self.candidate_pool in ("equity4_score8_capfill", "equity_score_union_capfill"):
+            actual_counts = [0] * len(ranked)
+            stats.depth2_candidate_visits = actual_counts
+            while not cap_hit:
+                for cand_index, move in enumerate(ranked):
+                    if _cap_reached(started, self.rollout_depth_ms_cap):
+                        cap_hit = True
+                        stats.depth2_cap_hit = True
+                        break
+                    _run_one_trial(cand_index, move, actual_counts[cand_index])
+                    actual_counts[cand_index] += 1
+                    if cap_hit:
+                        break
+            stats.depth2_candidate_visits = list(actual_counts)
+        elif self.depth2_trial_rebalance_top_k <= 0:
+            for trial_index in range(trials_per_root):
                 for cand_index, move in enumerate(ranked):
                     _run_one_trial(cand_index, move, trial_index)
         else:
@@ -1936,7 +2196,14 @@ class SearchAgent:
         best = ranked[0]
         best_value = -10**18
         for cand_index, move in enumerate(ranked):
-            mean = totals[cand_index] / trial_alloc[cand_index]
+            denominator = (
+                stats.depth2_candidate_visits[cand_index]
+                if self.candidate_pool in ("equity4_score8_capfill", "equity_score_union_capfill")
+                else trial_alloc[cand_index]
+            )
+            if denominator <= 0:
+                continue
+            mean = totals[cand_index] / denominator
             if mean > best_value:
                 best_value = mean
                 best = move
@@ -2096,6 +2363,23 @@ def evaluate_candidates_on_racks(
     """Mean champion utility of each move on one shared rack list. No RNG draws."""
     if not racks:
         raise ValueError("racks")
+    if reply_eval == "max_score" and rollout_utility == "legacy" and rust_engine_enabled():
+        from .native_bridge import native_max_play_score_batch
+
+        values = []
+        for move in moves:
+            after = view.board.copy()
+            for placement in move.placements:
+                after.place(placement.row, placement.col, Tile(placement.letter, placement.is_blank))
+            replies = native_max_play_score_batch(after, racks, view.lexicon)
+            leave = leave_value(
+                remaining_letters(view.rack, move.placements),
+                lexicon_name=view.lexicon.name,
+            )
+            values.append(
+                move.score + leave - sum(reply.max_score for reply in replies) / len(replies)
+            )
+        return values
     stats = SearchStats(candidates=len(moves), trials=len(racks))
     means: list[float] = []
     for move in moves:
@@ -2334,11 +2618,12 @@ def _opponent_reply_after_our_move(
     lexicon,
     *,
     reply_eval: str,
+    rng: random.Random,
     stats: SearchStats,
 ) -> tuple[Move | None, int]:
-    """Opponent reply at ply 1 of a depth-2 trial (max_score or level5_mix)."""
+    """Choose the opponent's ply-1 reply under the configured policy."""
     reply_started = time.perf_counter()
-    if reply_eval == "level5_mix":
+    if reply_eval in ("level5_mix", "equity_softmax_all", "equity_softmax_stream"):
         reply_plays = generate_plays(after, sampled, lexicon)
         stats.reply_seconds += time.perf_counter() - reply_started
         stats.opponent_reply_generations += 1
@@ -2348,20 +2633,33 @@ def _opponent_reply_after_our_move(
             stats.opponent_legal_moves_max = count
         if not reply_plays:
             return None, 0
-        ranked = sorted(
-            reply_plays,
-            key=lambda reply: (
-                equity(after, sampled, reply, lexicon_name=lexicon.name),
-                reply.score,
-                tie_key(reply),
-            ),
-            reverse=True,
-        )
-        top = ranked[:3]
-        weights = (0.5, 0.3, 0.2)[: len(top)]
-        rack_key = tuple((tile.letter, tile.is_blank) for tile in sampled)
-        pick = _level5_mix_pick(rack_key, len(top), weights)
-        reply = top[pick]
+        if reply_eval == "level5_mix":
+            ranked = sorted(
+                reply_plays,
+                key=lambda reply: (
+                    equity(after, sampled, reply, lexicon_name=lexicon.name),
+                    reply.score,
+                    tie_key(reply),
+                ),
+                reverse=True,
+            )
+            top = ranked[:3]
+            weights = (0.5, 0.3, 0.2)[: len(top)]
+            rack_key = tuple((tile.letter, tile.is_blank) for tile in sampled)
+            pick = _level5_mix_pick(rack_key, len(top), weights)
+            reply = top[pick]
+        else:
+            utilities = [equity(after, sampled, play, lexicon_name=lexicon.name) for play in reply_plays]
+            maximum = max(utilities)
+            weights = [math.exp((value - maximum) / 4.0) for value in utilities]
+            threshold = rng.random() * sum(weights)
+            pick = len(reply_plays) - 1
+            for index, weight in enumerate(weights):
+                threshold -= weight
+                if threshold <= 0.0:
+                    pick = index
+                    break
+            reply = reply_plays[pick]
         reply_score = reply.score if reply.kind == "play" else 0
         return reply, reply_score
     reply_search = generate_plays_best(after, sampled, lexicon)
@@ -2409,6 +2707,7 @@ def _depth2_trial_value(
         sampled,
         view.lexicon,
         reply_eval=reply_eval,
+        rng=rng,
         stats=stats,
     )
     if _cap_reached(started, cap_ms):

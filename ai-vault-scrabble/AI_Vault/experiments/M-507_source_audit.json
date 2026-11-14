@@ -1,0 +1,19 @@
+{
+  "experiment_id": "M-507",
+  "status": "SAMPLED_FUTURE_REFILL_VISIBILITY_CONFIRMED",
+  "source": "mitsake/scrabble_native/src/search.rs",
+  "expected_mode_dispatch_line": 5181,
+  "future_refill_sample_line": 1518,
+  "response_selection_call_line": 1545,
+  "reply_selector_line": 1294,
+  "expected_reply_selector_line": 1336,
+  "findings": [
+    "Legacy EX-224 counter_search draws our hypothetical refill before selecting the reply and passes that rack into the opponent reply minimizer.",
+    "The separate counter_search_expected mode does not pre-draw our refill before the reply.",
+    "Its selector samples exactly eight residual-bag orders, draws the root's post-play refill first in every shared world, and selects one reply by expected counter-score minus reply-score.",
+    "After the reply is selected without seeing that refill, the actual trial draws the root refill before applying the opponent move; cached clairvoyant counter reuse remains restricted to legacy mode.",
+    "A deterministic native fixed-world diagnostic calls the same per-reply evaluator and selection helper used by the production mode.",
+    "Default score-mode depth2 enters neither special counter-search branch."
+  ],
+  "limitations": "Mechanical source-order audit; does not measure competitive impact or prove that the approximate eight-world belief matches opponent beliefs in live play."
+}

@@ -1,0 +1,2620 @@
+{
+  "experiment_id": "M-512",
+  "status": "DIAGNOSTIC_COMPLETE",
+  "interpretation": "Public-state accuracy/cost diagnostic only; no competitive-strength inference.",
+  "seeds": [
+    5071310,
+    5071311,
+    5071312,
+    5071313,
+    5071314,
+    5071315,
+    5071316,
+    5071317
+  ],
+  "plies": [
+    6,
+    18
+  ],
+  "leader_gap_threshold": 12.0,
+  "reference_worlds": 512,
+  "wall_cap_seconds": 300.0,
+  "elapsed_seconds": 68.57069949992001,
+  "completed_states": 16,
+  "expected_states": 16,
+  "error": null,
+  "summary": {
+    "adaptive_mean_regret": 0.1627197265625,
+    "adaptive_top_reply_agreement": 0.875,
+    "adaptive_selected_world_counts": {
+      "8": 16
+    },
+    "adaptive_median_projected_seconds": 0.0381825000513345,
+    "fixed_8_median_seconds": 0.0381825000513345,
+    "fixed_metrics": {
+      "2": {
+        "mean_regret": 0.3016357421875,
+        "agreement": 0.8125,
+        "median_seconds": 0.00953004986513406
+      },
+      "4": {
+        "mean_regret": 0.179931640625,
+        "agreement": 0.875,
+        "median_seconds": 0.01663795008789748
+      },
+      "8": {
+        "mean_regret": 0.1627197265625,
+        "agreement": 0.875,
+        "median_seconds": 0.0381825000513345
+      }
+    },
+    "cluster_bootstrap_mean_regret_ci95": [
+      0.0,
+      0.4725341796875
+    ],
+    "bootstrap_seed": 5122027,
+    "bootstrap_replicates": 10000
+  },
+  "states": [
+    {
+      "game_index": 0,
+      "seed": 5071310,
+      "ply": 6,
+      "root_action_kind": "play",
+      "root_action_score": 86,
+      "root_post_play_rack": "",
+      "public_unseen_count": 61,
+      "hypothetical_opponent_rack": "SRNNYFN",
+      "candidate_count": 3,
+      "reference_selected_index": 1,
+      "reference_values": [
+        16.708984375,
+        16.70703125,
+        19.185546875
+      ],
+      "fixed_world_counts": {
+        "2": {
+          "selected_index": 2,
+          "selected_key": [
+            [
+              9,
+              3,
+              "S",
+              false
+            ],
+            [
+              10,
+              3,
+              "Y",
+              false
+            ],
+            [
+              11,
+              3,
+              "N",
+              false
+            ]
+          ],
+          "reference_regret": 2.478515625,
+          "agreement": false,
+          "mean_absolute_value_error": 5.799479166666667,
+          "leader_gap": 5.0,
+          "elapsed_seconds": 0.007474000100046396,
+          "values": [
+            25.0,
+            25.0,
+            20.0
+          ]
+        },
+        "4": {
+          "selected_index": 2,
+          "selected_key": [
+            [
+              9,
+              3,
+              "S",
+              false
+            ],
+            [
+              10,
+              3,
+              "Y",
+              false
+            ],
+            [
+              11,
+              3,
+              "N",
+              false
+            ]
+          ],
+          "reference_regret": 2.478515625,
+          "agreement": false,
+          "mean_absolute_value_error": 2.0065104166666665,
+          "leader_gap": 2.75,
+          "elapsed_seconds": 0.03704699990339577,
+          "values": [
+            17.5,
+            17.5,
+            14.75
+          ]
+        },
+        "8": {
+          "selected_index": 2,
+          "selected_key": [
+            [
+              9,
+              3,
+              "S",
+              false
+            ],
+            [
+              10,
+              3,
+              "Y",
+              false
+            ],
+            [
+              11,
+              3,
+              "N",
+              false
+            ]
+          ],
+          "reference_regret": 2.478515625,
+          "agreement": false,
+          "mean_absolute_value_error": 3.0338541666666665,
+          "leader_gap": 1.5,
+          "elapsed_seconds": 0.0648209999781102,
+          "values": [
+            15.0,
+            15.0,
+            13.5
+          ]
+        }
+      },
+      "adaptive_gap_threshold": 12.0,
+      "adaptive_world_count": 8,
+      "adaptive_selected_index": 2,
+      "adaptive_reference_regret": 2.478515625,
+      "adaptive_agreement": false,
+      "adaptive_projected_elapsed_seconds": 0.0648209999781102,
+      "board_rows": [
+        "    A B C D E F G H I J K L M N O",
+        " 1  # . . 2 . . . # . . . 2 . . #",
+        " 2  . + . . . 3 . . . 3 . . . + .",
+        " 3  . . L . . . 2 . 2 . . . + . .",
+        " 4  2 . E + . . . 2 . . . + . . 2",
+        " 5  . . V . + . . . . . + . . . .",
+        " 6  A 3 I . . J . . . 3 . . . 3 .",
+        " 7  P . G . . A 2 . 2 . . . 2 . .",
+        " 8  O . A M M I N O . . . 2 . . #",
+        " 9  G . T . . L 2 U 2 . . . 2 . .",
+        "10  E W E . . 3 . T . 3 . . . 3 .",
+        "11  A R . . + . . D . . + . . . .",
+        "12  L I . + . . . R . . . + . . 2",
+        "13  . T + . . . 2 O 2 . . . + . .",
+        "14  . S W i T H . P . 3 . . . + .",
+        "15  # . . 2 . . . S . . . 2 . . #"
+      ]
+    },
+    {
+      "game_index": 0,
+      "seed": 5071310,
+      "ply": 18,
+      "root_action_kind": "play",
+      "root_action_score": 24,
+      "root_post_play_rack": "TU",
+      "public_unseen_count": 15,
+      "hypothetical_opponent_rack": "KOEIAQZ",
+      "candidate_count": 3,
+      "reference_selected_index": 0,
+      "reference_values": [
+        -21.888671875,
+        -20.15625,
+        -0.255859375
+      ],
+      "fixed_world_counts": {
+        "2": {
+          "selected_index": 0,
+          "selected_key": [
+            [
+              14,
+              3,
+              "Z",
+              false
+            ],
+            [
+              14,
+              4,
+              "A",
+              false
+            ]
+          ],
+          "reference_regret": 0.0,
+          "agreement": true,
+          "mean_absolute_value_error": 5.399739583333333,
+          "leader_gap": 1.0,
+          "elapsed_seconds": 0.005174299934878945,
+          "values": [
+            -27.5,
+            -26.5,
+            -4.5
+          ]
+        },
+        "4": {
+          "selected_index": 0,
+          "selected_key": [
+            [
+              14,
+              3,
+              "Z",
+              false
+            ],
+            [
+              14,
+              4,
+              "A",
+              false
+            ]
+          ],
+          "reference_regret": 0.0,
+          "agreement": true,
+          "mean_absolute_value_error": 4.483072916666667,
+          "leader_gap": 2.5,
+          "elapsed_seconds": 0.010709400055930018,
+          "values": [
+            -26.75,
+            -24.25,
+            -4.75
+          ]
+        },
+        "8": {
+          "selected_index": 0,
+          "selected_key": [
+            [
+              14,
+              3,
+              "Z",
+              false
+            ],
+            [
+              14,
+              4,
+              "A",
+              false
+            ]
+          ],
+          "reference_regret": 0.0,
+          "agreement": true,
+          "mean_absolute_value_error": 3.6080729166666665,
+          "leader_gap": 3.25,
+          "elapsed_seconds": 0.021052599884569645,
+          "values": [
+            -26.125,
+            -22.875,
+            -4.125
+          ]
+        }
+      },
+      "adaptive_gap_threshold": 12.0,
+      "adaptive_world_count": 8,
+      "adaptive_selected_index": 0,
+      "adaptive_reference_regret": 0.0,
+      "adaptive_agreement": true,
+      "adaptive_projected_elapsed_seconds": 0.021052599884569645,
+      "board_rows": [
+        "    A B C D E F G H I J K L M N O",
+        " 1  # . . 2 . . F E . . . 2 . . #",
+        " 2  . + . . . F A N O 3 . . . + .",
+        " 3  . . L . R A D . 2 . . . + . .",
+        " 4  2 . E Y E B O L T . . + . . 2",
+        " 5  . . V E X . . . . . + . . . .",
+        " 6  A H I . . J . . . 3 . . . 3 .",
+        " 7  P I G . . A 2 . 2 . . . 2 . .",
+        " 8  O . A M M I N O . . . 2 . . #",
+        " 9  G . T . . L 2 U 2 . . . 2 . .",
+        "10  E W E . . 3 . T . 3 . . . 3 .",
+        "11  A R D E N t . D . D E V I C E",
+        "12  L I . + . . . R . . . E . . 2",
+        "13  . T A B U . C O N G O E S . .",
+        "14  . S W i T H . P . 3 . R . + .",
+        "15  # . . 2 . . . S . . . Y A R N"
+      ]
+    },
+    {
+      "game_index": 1,
+      "seed": 5071311,
+      "ply": 6,
+      "root_action_kind": "play",
+      "root_action_score": 30,
+      "root_post_play_rack": "ALOU",
+      "public_unseen_count": 63,
+      "hypothetical_opponent_rack": "NIKPEJT",
+      "candidate_count": 3,
+      "reference_selected_index": 0,
+      "reference_values": [
+        -1.375,
+        0.2734375,
+        1.814453125
+      ],
+      "fixed_world_counts": {
+        "2": {
+          "selected_index": 0,
+          "selected_key": [
+            [
+              0,
+              7,
+              "K",
+              false
+            ],
+            [
+              1,
+              7,
+              "E",
+              false
+            ],
+            [
+              2,
+              7,
+              "P",
+              false
+            ]
+          ],
+          "reference_regret": 0.0,
+          "agreement": true,
+          "mean_absolute_value_error": 13.237630208333334,
+          "leader_gap": 4.5,
+          "elapsed_seconds": 0.010692099807783961,
+          "values": [
+            -16.0,
+            -11.5,
+            -11.5
+          ]
+        },
+        "4": {
+          "selected_index": 0,
+          "selected_key": [
+            [
+              0,
+              7,
+              "K",
+              false
+            ],
+            [
+              1,
+              7,
+              "E",
+              false
+            ],
+            [
+              2,
+              7,
+              "P",
+              false
+            ]
+          ],
+          "reference_regret": 0.0,
+          "agreement": true,
+          "mean_absolute_value_error": 8.820963541666666,
+          "leader_gap": 3.5,
+          "elapsed_seconds": 0.016815900104120374,
+          "values": [
+            -11.0,
+            -7.5,
+            -7.25
+          ]
+        },
+        "8": {
+          "selected_index": 0,
+          "selected_key": [
+            [
+              0,
+              7,
+              "K",
+              false
+            ],
+            [
+              1,
+              7,
+              "E",
+              false
+            ],
+            [
+              2,
+              7,
+              "P",
+              false
+            ]
+          ],
+          "reference_regret": 0.0,
+          "agreement": true,
+          "mean_absolute_value_error": 6.820963541666667,
+          "leader_gap": 1.875,
+          "elapsed_seconds": 0.03611010010354221,
+          "values": [
+            -8.5,
+            -6.625,
+            -4.625
+          ]
+        }
+      },
+      "adaptive_gap_threshold": 12.0,
+      "adaptive_world_count": 8,
+      "adaptive_selected_index": 0,
+      "adaptive_reference_regret": 0.0,
+      "adaptive_agreement": true,
+      "adaptive_projected_elapsed_seconds": 0.03611010010354221,
+      "board_rows": [
+        "    A B C D E F G H I J K L M N O",
+        " 1  # . . 2 . . . # . . . 2 . . #",
+        " 2  . + . . . 3 . . . 3 . . . + .",
+        " 3  . . + . . . 2 . O . . . + . .",
+        " 4  2 . . R E C E I v E S + . . 2",
+        " 5  . . . . + . . . E . + . . . .",
+        " 6  . 3 . . . 3 . . R 3 . . . 3 .",
+        " 7  . . 2 . . . 2 . A . . . 2 . .",
+        " 8  # . . 2 . . . O R . . 2 . . #",
+        " 9  . . 2 . . . Y O M . . . 2 . .",
+        "10  . 3 . . . D A H . 3 . . . 3 .",
+        "11  . . . . + E Y E . . + . . . .",
+        "12  2 . . + . E . D . . . + . . 2",
+        "13  . Q U I R T 2 . 2 . . . + . .",
+        "14  A I T . . 3 . . . 3 . . . + .",
+        "15  # . . 2 . . . # . . . 2 . . #"
+      ]
+    },
+    {
+      "game_index": 1,
+      "seed": 5071311,
+      "ply": 18,
+      "root_action_kind": "play",
+      "root_action_score": 24,
+      "root_post_play_rack": "AEGI",
+      "public_unseen_count": 15,
+      "hypothetical_opponent_rack": "VMSEDND",
+      "candidate_count": 3,
+      "reference_selected_index": 0,
+      "reference_values": [
+        9.150390625,
+        19.861328125,
+        20.36328125
+      ],
+      "fixed_world_counts": {
+        "2": {
+          "selected_index": 0,
+          "selected_key": [
+            [
+              10,
+              8,
+              "N",
+              false
+            ],
+            [
+              11,
+              8,
+              "E",
+              false
+            ],
+            [
+              12,
+              8,
+              "V",
+              false
+            ],
+            [
+              14,
+              8,
+              "S",
+              false
+            ]
+          ],
+          "reference_regret": 0.0,
+          "agreement": true,
+          "mean_absolute_value_error": 3.7916666666666665,
+          "leader_gap": 10.0,
+          "elapsed_seconds": 0.007608799962326884,
+          "values": [
+            6.0,
+            16.0,
+            16.0
+          ]
+        },
+        "4": {
+          "selected_index": 0,
+          "selected_key": [
+            [
+              10,
+              8,
+              "N",
+              false
+            ],
+            [
+              11,
+              8,
+              "E",
+              false
+            ],
+            [
+              12,
+              8,
+              "V",
+              false
+            ],
+            [
+              14,
+              8,
+              "S",
+              false
+            ]
+          ],
+          "reference_regret": 0.0,
+          "agreement": true,
+          "mean_absolute_value_error": 4.041666666666667,
+          "leader_gap": 10.0,
+          "elapsed_seconds": 0.01261129998601973,
+          "values": [
+            5.75,
+            15.75,
+            15.75
+          ]
+        },
+        "8": {
+          "selected_index": 0,
+          "selected_key": [
+            [
+              10,
+              8,
+              "N",
+              false
+            ],
+            [
+              11,
+              8,
+              "E",
+              false
+            ],
+            [
+              12,
+              8,
+              "V",
+              false
+            ],
+            [
+              14,
+              8,
+              "S",
+              false
+            ]
+          ],
+          "reference_regret": 0.0,
+          "agreement": true,
+          "mean_absolute_value_error": 2.7916666666666665,
+          "leader_gap": 14.0,
+          "elapsed_seconds": 0.027365499874576926,
+          "values": [
+            4.25,
+            18.5,
+            18.25
+          ]
+        }
+      },
+      "adaptive_gap_threshold": 12.0,
+      "adaptive_world_count": 8,
+      "adaptive_selected_index": 0,
+      "adaptive_reference_regret": 0.0,
+      "adaptive_agreement": true,
+      "adaptive_projected_elapsed_seconds": 0.027365499874576926,
+      "board_rows": [
+        "    A B C D E F G H I J K L M N O",
+        " 1  # . . 2 . . . # . . . 2 . . #",
+        " 2  P O O . . 3 . . . 3 . . . + .",
+        " 3  . K N O W . 2 J O T . . + . .",
+        " 4  2 . . R E C E I v E S + . . 2",
+        " 5  . F L A B . . B E L + . . . .",
+        " 6  . 3 . . . 3 . . R E . . . 3 .",
+        " 7  . . 2 . . . 2 . A S . . 2 . .",
+        " 8  # . . 2 . . . O R . . W O L F",
+        " 9  . . 2 . . . Y O M . . R 2 . .",
+        "10  . 3 . . . D A H . 3 . E . 3 .",
+        "11  N . . . + E Y E . . + N . . .",
+        "12  A . O G E E . D . . . T . . 2",
+        "13  S Q U I R T 2 . 2 . P i X . .",
+        "14  A I T . . 3 . A U G I T I C .",
+        "15  L . A N U R I A . . . 2 . . #"
+      ]
+    },
+    {
+      "game_index": 2,
+      "seed": 5071312,
+      "ply": 6,
+      "root_action_kind": "play",
+      "root_action_score": 73,
+      "root_post_play_rack": "ABEO",
+      "public_unseen_count": 59,
+      "hypothetical_opponent_rack": "TUAWINI",
+      "candidate_count": 3,
+      "reference_selected_index": 0,
+      "reference_values": [
+        9.763671875,
+        18.4609375,
+        16.037109375
+      ],
+      "fixed_world_counts": {
+        "2": {
+          "selected_index": 0,
+          "selected_key": [
+            [
+              12,
+              11,
+              "A",
+              false
+            ],
+            [
+              12,
+              12,
+              "W",
+              false
+            ]
+          ],
+          "reference_regret": 0.0,
+          "agreement": true,
+          "mean_absolute_value_error": 2.61328125,
+          "leader_gap": 6.0,
+          "elapsed_seconds": 0.019482200033962727,
+          "values": [
+            8.5,
+            23.5,
+            14.5
+          ]
+        },
+        "4": {
+          "selected_index": 0,
+          "selected_key": [
+            [
+              12,
+              11,
+              "A",
+              false
+            ],
+            [
+              12,
+              12,
+              "W",
+              false
+            ]
+          ],
+          "reference_regret": 0.0,
+          "agreement": true,
+          "mean_absolute_value_error": 2.6705729166666665,
+          "leader_gap": 6.0,
+          "elapsed_seconds": 0.03466979996301234,
+          "values": [
+            6.0,
+            18.25,
+            12.0
+          ]
+        },
+        "8": {
+          "selected_index": 0,
+          "selected_key": [
+            [
+              12,
+              11,
+              "A",
+              false
+            ],
+            [
+              12,
+              12,
+              "W",
+              false
+            ]
+          ],
+          "reference_regret": 0.0,
+          "agreement": true,
+          "mean_absolute_value_error": 5.62890625,
+          "leader_gap": 6.0,
+          "elapsed_seconds": 0.06884320010431111,
+          "values": [
+            3.75,
+            13.875,
+            9.75
+          ]
+        }
+      },
+      "adaptive_gap_threshold": 12.0,
+      "adaptive_world_count": 8,
+      "adaptive_selected_index": 0,
+      "adaptive_reference_regret": 0.0,
+      "adaptive_agreement": true,
+      "adaptive_projected_elapsed_seconds": 0.06884320010431111,
+      "board_rows": [
+        "    A B C D E F G H I J K L M N O",
+        " 1  # . . 2 . . . # . . . 2 . . #",
+        " 2  . + . . . 3 . . . 3 . . . + .",
+        " 3  . . + . . . 2 . 2 . . . + . .",
+        " 4  2 . . + . . . 2 . . . + . . 2",
+        " 5  . . . . + . . . . . + . . . .",
+        " 6  . 3 . . . 3 . . . 3 A . . 3 .",
+        " 7  . . F R O T H . 2 . N . 2 . .",
+        " 8  # . . 2 . . U N I T I V E . #",
+        " 9  . . 2 . . . M O N O S . 2 . .",
+        "10  . 3 . . T E S T S 3 O . . 3 .",
+        "11  . . . . + . . . . . G . . . .",
+        "12  2 . . + . . . 2 . . A + . . 2",
+        "13  . . + . . . 2 . 2 . m . + . .",
+        "14  . + . . . 3 . . . G Y R A T E",
+        "15  # . . 2 . . . # . . . 2 W A X"
+      ]
+    },
+    {
+      "game_index": 2,
+      "seed": 5071312,
+      "ply": 18,
+      "root_action_kind": "play",
+      "root_action_score": 30,
+      "root_post_play_rack": "DORUU",
+      "public_unseen_count": 11,
+      "hypothetical_opponent_rack": "ALIENEC",
+      "candidate_count": 3,
+      "reference_selected_index": 0,
+      "reference_values": [
+        -1.6171875,
+        -1.6171875,
+        -0.30859375
+      ],
+      "fixed_world_counts": {
+        "2": {
+          "selected_index": 0,
+          "selected_key": [
+            [
+              5,
+              4,
+              "L",
+              false
+            ],
+            [
+              5,
+              5,
+              "A",
+              false
+            ],
+            [
+              5,
+              6,
+              "C",
+              false
+            ],
+            [
+              5,
+              7,
+              "E",
+              false
+            ]
+          ],
+          "reference_regret": 0.0,
+          "agreement": true,
+          "mean_absolute_value_error": 2.1809895833333335,
+          "leader_gap": 0.0,
+          "elapsed_seconds": 0.01273419987410307,
+          "values": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "4": {
+          "selected_index": 0,
+          "selected_key": [
+            [
+              5,
+              4,
+              "L",
+              false
+            ],
+            [
+              5,
+              5,
+              "A",
+              false
+            ],
+            [
+              5,
+              6,
+              "C",
+              false
+            ],
+            [
+              5,
+              7,
+              "E",
+              false
+            ]
+          ],
+          "reference_regret": 0.0,
+          "agreement": true,
+          "mean_absolute_value_error": 1.34765625,
+          "leader_gap": 0.0,
+          "elapsed_seconds": 0.016460000071674585,
+          "values": [
+            0.0,
+            0.0,
+            0.5
+          ]
+        },
+        "8": {
+          "selected_index": 0,
+          "selected_key": [
+            [
+              5,
+              4,
+              "L",
+              false
+            ],
+            [
+              5,
+              5,
+              "A",
+              false
+            ],
+            [
+              5,
+              6,
+              "C",
+              false
+            ],
+            [
+              5,
+              7,
+              "E",
+              false
+            ]
+          ],
+          "reference_regret": 0.0,
+          "agreement": true,
+          "mean_absolute_value_error": 0.9309895833333334,
+          "leader_gap": 0.0,
+          "elapsed_seconds": 0.0315374000929296,
+          "values": [
+            -0.5,
+            -0.5,
+            0.25
+          ]
+        }
+      },
+      "adaptive_gap_threshold": 12.0,
+      "adaptive_world_count": 8,
+      "adaptive_selected_index": 0,
+      "adaptive_reference_regret": 0.0,
+      "adaptive_agreement": true,
+      "adaptive_projected_elapsed_seconds": 0.0315374000929296,
+      "board_rows": [
+        "    A B C D E F G H I J K L M N O",
+        " 1  # . . 2 . . . # . . . 2 . . B",
+        " 2  . + . . . 3 . . . 3 . . . + E",
+        " 3  . . + . . . 2 . 2 . . . D . B",
+        " 4  2 . . + . . . 2 . . . + R . O",
+        " 5  . . . . + . . . . . + . I . P",
+        " 6  . Q I . . 3 . . . J A U N T S",
+        " 7  . . F R O T H . V a N . K . .",
+        " 8  R I F E . . U N I T I V E L Y",
+        " 9  . . 2 . . . M O N O S . R . .",
+        "10  . 3 . . T E S T S 3 O . . 3 .",
+        "11  . . . . + . . . . . G . . . .",
+        "12  G . . + . . . 2 . . A + . . 2",
+        "13  E . E N E M A . 2 . m . P E H",
+        "14  E I D O L A . . . G Y R A T E",
+        "15  Z . . 2 . W I L C O . 2 W A X"
+      ]
+    },
+    {
+      "game_index": 3,
+      "seed": 5071313,
+      "ply": 6,
+      "root_action_kind": "play",
+      "root_action_score": 24,
+      "root_post_play_rack": "EEINN",
+      "public_unseen_count": 66,
+      "hypothetical_opponent_rack": "TE?IOSG",
+      "candidate_count": 3,
+      "reference_selected_index": 0,
+      "reference_values": [
+        -50.720703125,
+        -50.716796875,
+        -48.7734375
+      ],
+      "fixed_world_counts": {
+        "2": {
+          "selected_index": 2,
+          "selected_key": [
+            [
+              10,
+              4,
+              "A",
+              true
+            ],
+            [
+              10,
+              5,
+              "T",
+              false
+            ],
+            [
+              10,
+              6,
+              "I",
+              false
+            ],
+            [
+              10,
+              7,
+              "G",
+              false
+            ],
+            [
+              10,
+              8,
+              "O",
+              false
+            ],
+            [
+              10,
+              9,
+              "E",
+              false
+            ],
+            [
+              10,
+              10,
+              "S",
+              false
+            ]
+          ],
+          "reference_regret": 1.947265625,
+          "agreement": false,
+          "mean_absolute_value_error": 4.388020833333333,
+          "leader_gap": 7.0,
+          "elapsed_seconds": 0.037390599958598614,
+          "values": [
+            -46.5,
+            -46.5,
+            -53.5
+          ]
+        },
+        "4": {
+          "selected_index": 0,
+          "selected_key": [
+            [
+              10,
+              4,
+              "O",
+              false
+            ],
+            [
+              10,
+              5,
+              "G",
+              false
+            ],
+            [
+              10,
+              6,
+              "G",
+              true
+            ],
+            [
+              10,
+              7,
+              "I",
+              false
+            ],
+            [
+              10,
+              8,
+              "E",
+              false
+            ],
+            [
+              10,
+              9,
+              "S",
+              false
+            ],
+            [
+              10,
+              10,
+              "T",
+              false
+            ]
+          ],
+          "reference_regret": 0.0,
+          "agreement": true,
+          "mean_absolute_value_error": 1.3463541666666667,
+          "leader_gap": 0.0,
+          "elapsed_seconds": 0.0401248000562191,
+          "values": [
+            -51.75,
+            -51.75,
+            -50.75
+          ]
+        },
+        "8": {
+          "selected_index": 0,
+          "selected_key": [
+            [
+              10,
+              4,
+              "O",
+              false
+            ],
+            [
+              10,
+              5,
+              "G",
+              false
+            ],
+            [
+              10,
+              6,
+              "G",
+              true
+            ],
+            [
+              10,
+              7,
+              "I",
+              false
+            ],
+            [
+              10,
+              8,
+              "E",
+              false
+            ],
+            [
+              10,
+              9,
+              "S",
+              false
+            ],
+            [
+              10,
+              10,
+              "T",
+              false
+            ]
+          ],
+          "reference_regret": 0.0,
+          "agreement": true,
+          "mean_absolute_value_error": 5.221354166666667,
+          "leader_gap": 0.0,
+          "elapsed_seconds": 0.05073800007812679,
+          "values": [
+            -56.0,
+            -56.0,
+            -53.875
+          ]
+        }
+      },
+      "adaptive_gap_threshold": 12.0,
+      "adaptive_world_count": 8,
+      "adaptive_selected_index": 0,
+      "adaptive_reference_regret": 0.0,
+      "adaptive_agreement": true,
+      "adaptive_projected_elapsed_seconds": 0.05073800007812679,
+      "board_rows": [
+        "    A B C D E F G H I J K L M N O",
+        " 1  # . . U . . . # . . . 2 . . #",
+        " 2  . + U T . 3 . . . 3 . . . + .",
+        " 3  . . H I N . 2 . 2 . . . + . .",
+        " 4  2 . . L A . . 2 . . . + . . 2",
+        " 5  . . . E N . . . . . + . . . .",
+        " 6  . 3 . . O Y E Z . 3 . . . 3 .",
+        " 7  . . 2 . . . W A C K S . 2 . .",
+        " 8  # . . F I C E S . . . 2 . . #",
+        " 9  . . 2 U . . 2 . 2 . . . 2 . .",
+        "10  . 3 . E . 3 . . . 3 . . . 3 .",
+        "11  . . . L + . . . . . + . . . .",
+        "12  2 . . E . . . 2 . . . + . . 2",
+        "13  . . + R . . 2 . 2 . . . + . .",
+        "14  . + . . . 3 . . . 3 . . . + .",
+        "15  # . . 2 . . . # . . . 2 . . #"
+      ]
+    },
+    {
+      "game_index": 3,
+      "seed": 5071313,
+      "ply": 18,
+      "root_action_kind": "play",
+      "root_action_score": 8,
+      "root_post_play_rack": "BNNR",
+      "public_unseen_count": 11,
+      "hypothetical_opponent_rack": "AGIOFOI",
+      "candidate_count": 3,
+      "reference_selected_index": 0,
+      "reference_values": [
+        0.169921875,
+        5.74609375,
+        13.169921875
+      ],
+      "fixed_world_counts": {
+        "2": {
+          "selected_index": 0,
+          "selected_key": [
+            [
+              14,
+              0,
+              "O",
+              false
+            ],
+            [
+              14,
+              1,
+              "O",
+              false
+            ],
+            [
+              14,
+              2,
+              "F",
+              false
+            ]
+          ],
+          "reference_regret": 0.0,
+          "agreement": true,
+          "mean_absolute_value_error": 3.3046875,
+          "leader_gap": 4.0,
+          "elapsed_seconds": 0.00610000011511147,
+          "values": [
+            4.0,
+            8.0,
+            17.0
+          ]
+        },
+        "4": {
+          "selected_index": 0,
+          "selected_key": [
+            [
+              14,
+              0,
+              "O",
+              false
+            ],
+            [
+              14,
+              1,
+              "O",
+              false
+            ],
+            [
+              14,
+              2,
+              "F",
+              false
+            ]
+          ],
+          "reference_regret": 0.0,
+          "agreement": true,
+          "mean_absolute_value_error": 1.9713541666666667,
+          "leader_gap": 3.0,
+          "elapsed_seconds": 0.009903999976813793,
+          "values": [
+            3.0,
+            6.0,
+            16.0
+          ]
+        },
+        "8": {
+          "selected_index": 0,
+          "selected_key": [
+            [
+              14,
+              0,
+              "O",
+              false
+            ],
+            [
+              14,
+              1,
+              "O",
+              false
+            ],
+            [
+              14,
+              2,
+              "F",
+              false
+            ]
+          ],
+          "reference_regret": 0.0,
+          "agreement": true,
+          "mean_absolute_value_error": 3.1953125,
+          "leader_gap": 5.5,
+          "elapsed_seconds": 0.017517099855467677,
+          "values": [
+            -3.0,
+            2.5,
+            10.0
+          ]
+        }
+      },
+      "adaptive_gap_threshold": 12.0,
+      "adaptive_world_count": 8,
+      "adaptive_selected_index": 0,
+      "adaptive_reference_regret": 0.0,
+      "adaptive_agreement": true,
+      "adaptive_projected_elapsed_seconds": 0.017517099855467677,
+      "board_rows": [
+        "    A B C D E F G H I J K L M N O",
+        " 1  # t H U M P E R s . . T O P O",
+        " 2  . + U T . 3 . . . 3 . . . E .",
+        " 3  . . H I N . 2 . 2 W A G O N .",
+        " 4  2 . . L A . . 2 . . L A B I A",
+        " 5  . . . E N . . . Q U A L I T Y",
+        " 6  . T . . O Y E Z . 3 . . . E .",
+        " 7  D E X . . . W A C K S . 2 N .",
+        " 8  O R I F I C E S . . O V A T E",
+        " 9  . R 2 U . . 2 . 2 . . . 2 . .",
+        "10  D I V E R G E D . 3 . . . 3 .",
+        "11  . T . L + . . . . . + . . . .",
+        "12  2 . . E . . . 2 . . . + . . 2",
+        "13  . . + R . . 2 . 2 . . . + . .",
+        "14  . J I S M 3 . . . 3 . . . + .",
+        "15  # . . 2 . . . # . . . 2 . . #"
+      ]
+    },
+    {
+      "game_index": 4,
+      "seed": 5071314,
+      "ply": 6,
+      "root_action_kind": "play",
+      "root_action_score": 31,
+      "root_post_play_rack": "IJLP",
+      "public_unseen_count": 62,
+      "hypothetical_opponent_rack": "IRORYOO",
+      "candidate_count": 3,
+      "reference_selected_index": 0,
+      "reference_values": [
+        12.3046875,
+        15.6328125,
+        12.921875
+      ],
+      "fixed_world_counts": {
+        "2": {
+          "selected_index": 0,
+          "selected_key": [
+            [
+              10,
+              10,
+              "O",
+              false
+            ],
+            [
+              10,
+              11,
+              "Y",
+              false
+            ]
+          ],
+          "reference_regret": 0.0,
+          "agreement": true,
+          "mean_absolute_value_error": 7.286458333333333,
+          "leader_gap": 3.5,
+          "elapsed_seconds": 0.00836799992248416,
+          "values": [
+            3.5,
+            8.5,
+            7.0
+          ]
+        },
+        "4": {
+          "selected_index": 0,
+          "selected_key": [
+            [
+              10,
+              10,
+              "O",
+              false
+            ],
+            [
+              10,
+              11,
+              "Y",
+              false
+            ]
+          ],
+          "reference_regret": 0.0,
+          "agreement": true,
+          "mean_absolute_value_error": 8.619791666666666,
+          "leader_gap": 1.0,
+          "elapsed_seconds": 0.012597599998116493,
+          "values": [
+            3.0,
+            8.0,
+            4.0
+          ]
+        },
+        "8": {
+          "selected_index": 0,
+          "selected_key": [
+            [
+              10,
+              10,
+              "O",
+              false
+            ],
+            [
+              10,
+              11,
+              "Y",
+              false
+            ]
+          ],
+          "reference_regret": 0.0,
+          "agreement": true,
+          "mean_absolute_value_error": 0.8385416666666666,
+          "leader_gap": 2.25,
+          "elapsed_seconds": 0.07321369997225702,
+          "values": [
+            10.75,
+            14.75,
+            13.0
+          ]
+        }
+      },
+      "adaptive_gap_threshold": 12.0,
+      "adaptive_world_count": 8,
+      "adaptive_selected_index": 0,
+      "adaptive_reference_regret": 0.0,
+      "adaptive_agreement": true,
+      "adaptive_projected_elapsed_seconds": 0.07321369997225702,
+      "board_rows": [
+        "    A B C D E F G H I J K L M N O",
+        " 1  # . . 2 . . . # . . . 2 . . #",
+        " 2  . + . . . 3 . . . 3 . . . + .",
+        " 3  . . + . . . 2 . 2 . . . + . .",
+        " 4  2 . . + . . . 2 . . . + . . 2",
+        " 5  . . . . + . . . . . + . . . .",
+        " 6  . 3 . . . 3 . . . 3 . . . 3 .",
+        " 7  . . 2 . . . 2 . F . . . 2 . .",
+        " 8  # . . 2 . . . N E . . 2 . . #",
+        " 9  . . 2 . . . B O W . . . 2 . .",
+        "10  . 3 . . . 3 A N . 3 . . . 3 .",
+        "11  . . . . + . L A . . + . . . .",
+        "12  2 . . + . T I G H T w A D . 2",
+        "13  . . + . . . N E 2 . . W E P T",
+        "14  . + . . . 3 G . . 3 E N V O I",
+        "15  # . . 2 . . S # . . . 2 A D Z"
+      ]
+    },
+    {
+      "game_index": 4,
+      "seed": 5071314,
+      "ply": 18,
+      "root_action_kind": "play",
+      "root_action_score": 35,
+      "root_post_play_rack": "IV",
+      "public_unseen_count": 11,
+      "hypothetical_opponent_rack": "RYAIISR",
+      "candidate_count": 3,
+      "reference_selected_index": 0,
+      "reference_values": [
+        0.0,
+        1.0,
+        2.0
+      ],
+      "fixed_world_counts": {
+        "2": {
+          "selected_index": 0,
+          "selected_key": [
+            [
+              8,
+              11,
+              "R",
+              false
+            ],
+            [
+              8,
+              12,
+              "Y",
+              false
+            ],
+            [
+              8,
+              13,
+              "A",
+              false
+            ],
+            [
+              8,
+              14,
+              "S",
+              false
+            ]
+          ],
+          "reference_regret": 0.0,
+          "agreement": true,
+          "mean_absolute_value_error": 0.0,
+          "leader_gap": 1.0,
+          "elapsed_seconds": 0.013942000223323703,
+          "values": [
+            0.0,
+            1.0,
+            2.0
+          ]
+        },
+        "4": {
+          "selected_index": 0,
+          "selected_key": [
+            [
+              8,
+              11,
+              "R",
+              false
+            ],
+            [
+              8,
+              12,
+              "Y",
+              false
+            ],
+            [
+              8,
+              13,
+              "A",
+              false
+            ],
+            [
+              8,
+              14,
+              "S",
+              false
+            ]
+          ],
+          "reference_regret": 0.0,
+          "agreement": true,
+          "mean_absolute_value_error": 0.0,
+          "leader_gap": 1.0,
+          "elapsed_seconds": 0.0213703999761492,
+          "values": [
+            0.0,
+            1.0,
+            2.0
+          ]
+        },
+        "8": {
+          "selected_index": 0,
+          "selected_key": [
+            [
+              8,
+              11,
+              "R",
+              false
+            ],
+            [
+              8,
+              12,
+              "Y",
+              false
+            ],
+            [
+              8,
+              13,
+              "A",
+              false
+            ],
+            [
+              8,
+              14,
+              "S",
+              false
+            ]
+          ],
+          "reference_regret": 0.0,
+          "agreement": true,
+          "mean_absolute_value_error": 0.0,
+          "leader_gap": 1.0,
+          "elapsed_seconds": 0.04025489999912679,
+          "values": [
+            0.0,
+            1.0,
+            2.0
+          ]
+        }
+      },
+      "adaptive_gap_threshold": 12.0,
+      "adaptive_world_count": 8,
+      "adaptive_selected_index": 0,
+      "adaptive_reference_regret": 0.0,
+      "adaptive_agreement": true,
+      "adaptive_projected_elapsed_seconds": 0.04025489999912679,
+      "board_rows": [
+        "    A B C D E F G H I J K L M N O",
+        " 1  # . E X O N U M I A . 2 . . #",
+        " 2  . C R U S E . A . 3 . . . + .",
+        " 3  . . + . . . 2 L O R D o T I C",
+        " 4  2 . . + . . . I . . I + . . O",
+        " 5  . . . . + . . N . . D . . . Q",
+        " 6  . 3 . . . 3 . E . B Y . . 3 U",
+        " 7  . . 2 . . . 2 . F E . . 2 . E",
+        " 8  # . . 2 . . . N E G . 2 . . T",
+        " 9  . . 2 . . . B O W . . . 2 . .",
+        "10  . 3 . . . F A N . P . . . 3 .",
+        "11  . . . . + A L A . A + . . . .",
+        "12  2 . . + . T I G H T w A D . 2",
+        "13  . . + . . . N E 2 E . W E P T",
+        "14  J E L L O 3 G . . R E N V O I",
+        "15  O H O 2 M U S K . . . 2 A D Z"
+      ]
+    },
+    {
+      "game_index": 5,
+      "seed": 5071315,
+      "ply": 6,
+      "root_action_kind": "play",
+      "root_action_score": 70,
+      "root_post_play_rack": "",
+      "public_unseen_count": 69,
+      "hypothetical_opponent_rack": "RIUOEEW",
+      "candidate_count": 3,
+      "reference_selected_index": 2,
+      "reference_values": [
+        9.498046875,
+        9.22265625,
+        9.09765625
+      ],
+      "fixed_world_counts": {
+        "2": {
+          "selected_index": 0,
+          "selected_key": [
+            [
+              13,
+              6,
+              "E",
+              false
+            ],
+            [
+              13,
+              8,
+              "E",
+              false
+            ],
+            [
+              13,
+              9,
+              "W",
+              false
+            ]
+          ],
+          "reference_regret": 0.400390625,
+          "agreement": false,
+          "mean_absolute_value_error": 8.272786458333334,
+          "leader_gap": 0.0,
+          "elapsed_seconds": 0.007007199805229902,
+          "values": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "4": {
+          "selected_index": 0,
+          "selected_key": [
+            [
+              13,
+              6,
+              "E",
+              false
+            ],
+            [
+              13,
+              8,
+              "E",
+              false
+            ],
+            [
+              13,
+              9,
+              "W",
+              false
+            ]
+          ],
+          "reference_regret": 0.400390625,
+          "agreement": false,
+          "mean_absolute_value_error": 6.022786458333333,
+          "leader_gap": 0.0,
+          "elapsed_seconds": 0.01783860009163618,
+          "values": [
+            3.25,
+            3.25,
+            3.25
+          ]
+        },
+        "8": {
+          "selected_index": 1,
+          "selected_key": [
+            [
+              13,
+              9,
+              "W",
+              false
+            ],
+            [
+              13,
+              10,
+              "E",
+              false
+            ],
+            [
+              13,
+              11,
+              "R",
+              false
+            ]
+          ],
+          "reference_regret": 0.125,
+          "agreement": false,
+          "mean_absolute_value_error": 3.0227864583333335,
+          "leader_gap": 0.0,
+          "elapsed_seconds": 0.051209500059485435,
+          "values": [
+            6.5,
+            6.125,
+            6.125
+          ]
+        }
+      },
+      "adaptive_gap_threshold": 12.0,
+      "adaptive_world_count": 8,
+      "adaptive_selected_index": 1,
+      "adaptive_reference_regret": 0.125,
+      "adaptive_agreement": false,
+      "adaptive_projected_elapsed_seconds": 0.051209500059485435,
+      "board_rows": [
+        "    A B C D E F G H I J K L M N O",
+        " 1  # . . 2 . . . # . . . 2 . . #",
+        " 2  . + . . . 3 . . . 3 . . . + .",
+        " 3  . . + . . . 2 . 2 . . . + . .",
+        " 4  2 . . + . . . 2 . . . + . . 2",
+        " 5  . . . . + . . . . . + . . . .",
+        " 6  . 3 . . . 3 . . . 3 . . . 3 .",
+        " 7  . . 2 . . . 2 . Z . . . 2 . .",
+        " 8  # . . 2 . . . Q I . . 2 R . #",
+        " 9  . . 2 . . . M I G . . . E . .",
+        "10  . 3 . . . Y O . . 3 . . T 3 .",
+        "11  . . . . + O D D . . + . A . .",
+        "12  2 . . + . N . O . . . + I . 2",
+        "13  . . + . . D 2 N 2 . . . N . .",
+        "14  . + . . . 3 . E . 3 . . E + .",
+        "15  # . . 2 . S T E N O S E D . #"
+      ]
+    },
+    {
+      "game_index": 5,
+      "seed": 5071315,
+      "ply": 18,
+      "root_action_kind": "play",
+      "root_action_score": 19,
+      "root_post_play_rack": "CIINV",
+      "public_unseen_count": 17,
+      "hypothetical_opponent_rack": "UTARBOR",
+      "candidate_count": 3,
+      "reference_selected_index": 0,
+      "reference_values": [
+        -5.380859375,
+        -1.134765625,
+        -2.744140625
+      ],
+      "fixed_world_counts": {
+        "2": {
+          "selected_index": 0,
+          "selected_key": [
+            [
+              0,
+              4,
+              "R",
+              false
+            ],
+            [
+              0,
+              5,
+              "U",
+              false
+            ],
+            [
+              0,
+              6,
+              "B",
+              false
+            ],
+            [
+              0,
+              7,
+              "A",
+              false
+            ],
+            [
+              0,
+              8,
+              "T",
+              false
+            ],
+            [
+              0,
+              9,
+              "O",
+              false
+            ]
+          ],
+          "reference_regret": 0.0,
+          "agreement": true,
+          "mean_absolute_value_error": 0.4967447916666667,
+          "leader_gap": 2.0,
+          "elapsed_seconds": 0.007915799971669912,
+          "values": [
+            -4.5,
+            -1.5,
+            -2.5
+          ]
+        },
+        "4": {
+          "selected_index": 0,
+          "selected_key": [
+            [
+              0,
+              4,
+              "R",
+              false
+            ],
+            [
+              0,
+              5,
+              "U",
+              false
+            ],
+            [
+              0,
+              6,
+              "B",
+              false
+            ],
+            [
+              0,
+              7,
+              "A",
+              false
+            ],
+            [
+              0,
+              8,
+              "T",
+              false
+            ],
+            [
+              0,
+              9,
+              "O",
+              false
+            ]
+          ],
+          "reference_regret": 0.0,
+          "agreement": true,
+          "mean_absolute_value_error": 3.5865885416666665,
+          "leader_gap": 3.25,
+          "elapsed_seconds": 0.011563099920749664,
+          "values": [
+            -2.0,
+            2.25,
+            1.25
+          ]
+        },
+        "8": {
+          "selected_index": 0,
+          "selected_key": [
+            [
+              0,
+              4,
+              "R",
+              false
+            ],
+            [
+              0,
+              5,
+              "U",
+              false
+            ],
+            [
+              0,
+              6,
+              "B",
+              false
+            ],
+            [
+              0,
+              7,
+              "A",
+              false
+            ],
+            [
+              0,
+              8,
+              "T",
+              false
+            ],
+            [
+              0,
+              9,
+              "O",
+              false
+            ]
+          ],
+          "reference_regret": 0.0,
+          "agreement": true,
+          "mean_absolute_value_error": 4.128255208333333,
+          "leader_gap": 4.5,
+          "elapsed_seconds": 0.027136800112202764,
+          "values": [
+            -2.375,
+            3.375,
+            2.125
+          ]
+        }
+      },
+      "adaptive_gap_threshold": 12.0,
+      "adaptive_world_count": 8,
+      "adaptive_selected_index": 0,
+      "adaptive_reference_regret": 0.0,
+      "adaptive_agreement": true,
+      "adaptive_projected_elapsed_seconds": 0.027136800112202764,
+      "board_rows": [
+        "    A B C D E F G H I J K L M N O",
+        " 1  # . . 2 . . . # . . . 2 . . #",
+        " 2  . + . . . 3 . . . O B A . + .",
+        " 3  . . + . . . 2 . 2 F E H + . .",
+        " 4  2 . . + . . . 2 . . L I . . 2",
+        " 5  . . . . + . . . . . L . . . .",
+        " 6  . 3 . . . 3 . . . W E . . 3 .",
+        " 7  T . 2 . . . 2 . Z A . . 2 . .",
+        " 8  A W . C . . . Q I S . 2 R . #",
+        " 9  T A 2 O . . M I G . . F E . .",
+        "10  . X . R . Y O . . 3 P I T 3 .",
+        "11  O Y . U + O D D . . A N A . .",
+        "12  V . . L . N . O . . . K I . 2",
+        "13  U n h E E D I N G . . . N . .",
+        "14  L + . R . 3 . E . P A T E S .",
+        "15  E . . 2 . S T E N O S E D . #"
+      ]
+    },
+    {
+      "game_index": 6,
+      "seed": 5071316,
+      "ply": 6,
+      "root_action_kind": "play",
+      "root_action_score": 34,
+      "root_post_play_rack": "TTU",
+      "public_unseen_count": 69,
+      "hypothetical_opponent_rack": "DIILOMR",
+      "candidate_count": 3,
+      "reference_selected_index": 0,
+      "reference_values": [
+        4.447265625,
+        6.5390625,
+        6.7265625
+      ],
+      "fixed_world_counts": {
+        "2": {
+          "selected_index": 0,
+          "selected_key": [
+            [
+              0,
+              5,
+              "I",
+              false
+            ],
+            [
+              0,
+              6,
+              "M",
+              false
+            ],
+            [
+              0,
+              7,
+              "I",
+              false
+            ],
+            [
+              0,
+              8,
+              "D",
+              false
+            ],
+            [
+              0,
+              9,
+              "O",
+              false
+            ]
+          ],
+          "reference_regret": 0.0,
+          "agreement": true,
+          "mean_absolute_value_error": 16.595703125,
+          "leader_gap": 3.0,
+          "elapsed_seconds": 0.010963300010189414,
+          "values": [
+            20.5,
+            23.5,
+            23.5
+          ]
+        },
+        "4": {
+          "selected_index": 0,
+          "selected_key": [
+            [
+              0,
+              5,
+              "I",
+              false
+            ],
+            [
+              0,
+              6,
+              "M",
+              false
+            ],
+            [
+              0,
+              7,
+              "I",
+              false
+            ],
+            [
+              0,
+              8,
+              "D",
+              false
+            ],
+            [
+              0,
+              9,
+              "O",
+              false
+            ]
+          ],
+          "reference_regret": 0.0,
+          "agreement": true,
+          "mean_absolute_value_error": 1.595703125,
+          "leader_gap": 2.5,
+          "elapsed_seconds": 0.011713000014424324,
+          "values": [
+            4.5,
+            11.0,
+            7.0
+          ]
+        },
+        "8": {
+          "selected_index": 0,
+          "selected_key": [
+            [
+              0,
+              5,
+              "I",
+              false
+            ],
+            [
+              0,
+              6,
+              "M",
+              false
+            ],
+            [
+              0,
+              7,
+              "I",
+              false
+            ],
+            [
+              0,
+              8,
+              "D",
+              false
+            ],
+            [
+              0,
+              9,
+              "O",
+              false
+            ]
+          ],
+          "reference_regret": 0.0,
+          "agreement": true,
+          "mean_absolute_value_error": 2.4876302083333335,
+          "leader_gap": 2.25,
+          "elapsed_seconds": 0.050751400180161,
+          "values": [
+            1.25,
+            5.5,
+            3.5
+          ]
+        }
+      },
+      "adaptive_gap_threshold": 12.0,
+      "adaptive_world_count": 8,
+      "adaptive_selected_index": 0,
+      "adaptive_reference_regret": 0.0,
+      "adaptive_agreement": true,
+      "adaptive_projected_elapsed_seconds": 0.050751400180161,
+      "board_rows": [
+        "    A B C D E F G H I J K L M N O",
+        " 1  # . . 2 . . . # . . . R . . #",
+        " 2  . + . . . 3 . . . F L A P s .",
+        " 3  . . + . . . 2 . 2 . . W + . .",
+        " 4  2 . . + . . . 2 . . Q I . . 2",
+        " 5  . . . . + . . . . . U N . . .",
+        " 6  . 3 . . . 3 . . . H A . . 3 .",
+        " 7  . . 2 . . . 2 . 2 O . . 2 . .",
+        " 8  # . . 2 . . . A . L I G U L A",
+        " 9  . . 2 . . . 2 D O E . . 2 . .",
+        "10  . 3 . . . 3 . Z A S . . . 3 .",
+        "11  . . . . + . . . K . + . . . .",
+        "12  2 . . + . . . 2 . . . + . . 2",
+        "13  . . + . . . 2 . 2 . . . + . .",
+        "14  . + . . . 3 . . . 3 . . . + .",
+        "15  # . . 2 . . . # . . . 2 . . #"
+      ]
+    },
+    {
+      "game_index": 6,
+      "seed": 5071316,
+      "ply": 18,
+      "root_action_kind": "play",
+      "root_action_score": 24,
+      "root_post_play_rack": "EEOO",
+      "public_unseen_count": 25,
+      "hypothetical_opponent_rack": "SARNETJ",
+      "candidate_count": 3,
+      "reference_selected_index": 0,
+      "reference_values": [
+        -18.404296875,
+        -15.205078125,
+        -11.578125
+      ],
+      "fixed_world_counts": {
+        "2": {
+          "selected_index": 0,
+          "selected_key": [
+            [
+              3,
+              0,
+              "N",
+              false
+            ],
+            [
+              4,
+              0,
+              "J",
+              false
+            ],
+            [
+              5,
+              0,
+              "E",
+              false
+            ],
+            [
+              6,
+              0,
+              "R",
+              false
+            ],
+            [
+              7,
+              0,
+              "A",
+              false
+            ],
+            [
+              8,
+              0,
+              "S",
+              false
+            ]
+          ],
+          "reference_regret": 0.0,
+          "agreement": true,
+          "mean_absolute_value_error": 7.270833333333333,
+          "leader_gap": 2.0,
+          "elapsed_seconds": 0.004816900007426739,
+          "values": [
+            -24.0,
+            -21.0,
+            -22.0
+          ]
+        },
+        "4": {
+          "selected_index": 0,
+          "selected_key": [
+            [
+              3,
+              0,
+              "N",
+              false
+            ],
+            [
+              4,
+              0,
+              "J",
+              false
+            ],
+            [
+              5,
+              0,
+              "E",
+              false
+            ],
+            [
+              6,
+              0,
+              "R",
+              false
+            ],
+            [
+              7,
+              0,
+              "A",
+              false
+            ],
+            [
+              8,
+              0,
+              "S",
+              false
+            ]
+          ],
+          "reference_regret": 0.0,
+          "agreement": true,
+          "mean_absolute_value_error": 4.354166666666667,
+          "leader_gap": 3.0,
+          "elapsed_seconds": 0.009013200178742409,
+          "values": [
+            -22.75,
+            -19.75,
+            -15.75
+          ]
+        },
+        "8": {
+          "selected_index": 0,
+          "selected_key": [
+            [
+              3,
+              0,
+              "N",
+              false
+            ],
+            [
+              4,
+              0,
+              "J",
+              false
+            ],
+            [
+              5,
+              0,
+              "E",
+              false
+            ],
+            [
+              6,
+              0,
+              "R",
+              false
+            ],
+            [
+              7,
+              0,
+              "A",
+              false
+            ],
+            [
+              8,
+              0,
+              "S",
+              false
+            ]
+          ],
+          "reference_regret": 0.0,
+          "agreement": true,
+          "mean_absolute_value_error": 1.6458333333333333,
+          "leader_gap": 2.75,
+          "elapsed_seconds": 0.015266599832102656,
+          "values": [
+            -20.375,
+            -17.625,
+            -12.125
+          ]
+        }
+      },
+      "adaptive_gap_threshold": 12.0,
+      "adaptive_world_count": 8,
+      "adaptive_selected_index": 0,
+      "adaptive_reference_regret": 0.0,
+      "adaptive_agreement": true,
+      "adaptive_projected_elapsed_seconds": 0.015266599832102656,
+      "board_rows": [
+        "    A B C D E F G H I J K L M N O",
+        " 1  F e W 2 . B U T T E . R . . #",
+        " 2  . R E C O A T . . F L A P s .",
+        " 3  I N N . . P E R V . . W + . .",
+        " 4  2 . . + . . . 2 . . Q I . . 2",
+        " 5  . . . . + . . . . D U N . . .",
+        " 6  . 3 . . . 3 . . . H A . D 3 .",
+        " 7  . . 2 . . . 2 . 2 O . . O . .",
+        " 8  # . . 2 . . . A . L I G U L A",
+        " 9  . . 2 . . . 2 D O E . . X I .",
+        "10  . 3 . . . 3 . Z A S . . . M .",
+        "11  . . . . + . L E K . + . G I .",
+        "12  2 . . + . . . 2 . . . G E T 2",
+        "13  . . + . . . 2 . 2 . . E Y E .",
+        "14  . + . . . 3 . . . 3 . A . R .",
+        "15  # . . 2 . . . # . . . R U S H"
+      ]
+    },
+    {
+      "game_index": 7,
+      "seed": 5071317,
+      "ply": 6,
+      "root_action_kind": "play",
+      "root_action_score": 26,
+      "root_post_play_rack": "LNNS",
+      "public_unseen_count": 62,
+      "hypothetical_opponent_rack": "KSHREUW",
+      "candidate_count": 3,
+      "reference_selected_index": 0,
+      "reference_values": [
+        -13.521484375,
+        -7.23046875,
+        -2.181640625
+      ],
+      "fixed_world_counts": {
+        "2": {
+          "selected_index": 0,
+          "selected_key": [
+            [
+              10,
+              3,
+              "W",
+              false
+            ],
+            [
+              11,
+              3,
+              "H",
+              false
+            ],
+            [
+              12,
+              3,
+              "E",
+              false
+            ],
+            [
+              14,
+              3,
+              "K",
+              false
+            ]
+          ],
+          "reference_regret": 0.0,
+          "agreement": true,
+          "mean_absolute_value_error": 3.0364583333333335,
+          "leader_gap": 0.0,
+          "elapsed_seconds": 0.016961400164291263,
+          "values": [
+            -13.5,
+            -13.5,
+            -5.0
+          ]
+        },
+        "4": {
+          "selected_index": 0,
+          "selected_key": [
+            [
+              10,
+              3,
+              "W",
+              false
+            ],
+            [
+              11,
+              3,
+              "H",
+              false
+            ],
+            [
+              12,
+              3,
+              "E",
+              false
+            ],
+            [
+              14,
+              3,
+              "K",
+              false
+            ]
+          ],
+          "reference_regret": 0.0,
+          "agreement": true,
+          "mean_absolute_value_error": 2.10546875,
+          "leader_gap": 3.75,
+          "elapsed_seconds": 0.02534069982357323,
+          "values": [
+            -13.75,
+            -10.0,
+            -5.5
+          ]
+        },
+        "8": {
+          "selected_index": 0,
+          "selected_key": [
+            [
+              10,
+              3,
+              "W",
+              false
+            ],
+            [
+              11,
+              3,
+              "H",
+              false
+            ],
+            [
+              12,
+              3,
+              "E",
+              false
+            ],
+            [
+              14,
+              3,
+              "K",
+              false
+            ]
+          ],
+          "reference_regret": 0.0,
+          "agreement": true,
+          "mean_absolute_value_error": 1.4388020833333333,
+          "leader_gap": 5.125,
+          "elapsed_seconds": 0.04435910005122423,
+          "values": [
+            -15.0,
+            -9.875,
+            -2.375
+          ]
+        }
+      },
+      "adaptive_gap_threshold": 12.0,
+      "adaptive_world_count": 8,
+      "adaptive_selected_index": 0,
+      "adaptive_reference_regret": 0.0,
+      "adaptive_agreement": true,
+      "adaptive_projected_elapsed_seconds": 0.04435910005122423,
+      "board_rows": [
+        "    A B C D E F G H I J K L M N O",
+        " 1  # . . 2 . . . # . . . 2 . . #",
+        " 2  . + . . . 3 . . . 3 . . . + .",
+        " 3  . . + . . . 2 . 2 . . . + . .",
+        " 4  2 . . + . . . 2 . . . + . . 2",
+        " 5  . . . . + . . . . . + . . . .",
+        " 6  . 3 . . . 3 . . . 3 . . . 3 .",
+        " 7  . . 2 . . . 2 . 2 . . . 2 . .",
+        " 8  # . . 2 . . . O . . . 2 . . #",
+        " 9  . . 2 . . . L U X . . . 2 . .",
+        "10  . 3 . . . 3 . T . 3 . . . 3 .",
+        "11  . . . . + . . V E E R . . . .",
+        "12  2 . . + . . . I . . O N I U M",
+        "13  . . + . . . M E T O P O N . .",
+        "14  . I N L A C E S . F E R N S .",
+        "15  # . . 2 . . . # . . . 2 . . #"
+      ]
+    },
+    {
+      "game_index": 7,
+      "seed": 5071317,
+      "ply": 18,
+      "root_action_kind": "play",
+      "root_action_score": 28,
+      "root_post_play_rack": "III",
+      "public_unseen_count": 16,
+      "hypothetical_opponent_rack": "EEOWTG?",
+      "candidate_count": 3,
+      "reference_selected_index": 1,
+      "reference_values": [
+        -3.79296875,
+        -6.671875,
+        -5.681640625
+      ],
+      "fixed_world_counts": {
+        "2": {
+          "selected_index": 1,
+          "selected_key": [
+            [
+              1,
+              2,
+              "G",
+              false
+            ],
+            [
+              2,
+              2,
+              "O",
+              false
+            ],
+            [
+              3,
+              2,
+              "A",
+              true
+            ],
+            [
+              4,
+              2,
+              "T",
+              false
+            ],
+            [
+              5,
+              2,
+              "E",
+              false
+            ],
+            [
+              6,
+              2,
+              "E",
+              false
+            ]
+          ],
+          "reference_regret": 0.0,
+          "agreement": true,
+          "mean_absolute_value_error": 0.572265625,
+          "leader_gap": 2.5,
+          "elapsed_seconds": 0.015941499965265393,
+          "values": [
+            -4.0,
+            -8.0,
+            -5.5
+          ]
+        },
+        "4": {
+          "selected_index": 1,
+          "selected_key": [
+            [
+              1,
+              2,
+              "G",
+              false
+            ],
+            [
+              2,
+              2,
+              "O",
+              false
+            ],
+            [
+              3,
+              2,
+              "A",
+              true
+            ],
+            [
+              4,
+              2,
+              "T",
+              false
+            ],
+            [
+              5,
+              2,
+              "E",
+              false
+            ],
+            [
+              6,
+              2,
+              "E",
+              false
+            ]
+          ],
+          "reference_regret": 0.0,
+          "agreement": true,
+          "mean_absolute_value_error": 3.3678385416666665,
+          "leader_gap": 1.75,
+          "elapsed_seconds": 0.020748700015246868,
+          "values": [
+            -8.0,
+            -10.0,
+            -8.25
+          ]
+        },
+        "8": {
+          "selected_index": 1,
+          "selected_key": [
+            [
+              1,
+              2,
+              "G",
+              false
+            ],
+            [
+              2,
+              2,
+              "O",
+              false
+            ],
+            [
+              3,
+              2,
+              "A",
+              true
+            ],
+            [
+              4,
+              2,
+              "T",
+              false
+            ],
+            [
+              5,
+              2,
+              "E",
+              false
+            ],
+            [
+              6,
+              2,
+              "E",
+              false
+            ]
+          ],
+          "reference_regret": 0.0,
+          "agreement": true,
+          "mean_absolute_value_error": 2.1178385416666665,
+          "leader_gap": 2.375,
+          "elapsed_seconds": 0.02680359990336001,
+          "values": [
+            -5.625,
+            -9.625,
+            -7.25
+          ]
+        }
+      },
+      "adaptive_gap_threshold": 12.0,
+      "adaptive_world_count": 8,
+      "adaptive_selected_index": 1,
+      "adaptive_reference_regret": 0.0,
+      "adaptive_agreement": true,
+      "adaptive_projected_elapsed_seconds": 0.02680359990336001,
+      "board_rows": [
+        "    A B C D E F G H I J K L M N O",
+        " 1  # . . 2 . . . # . G R E A S E",
+        " 2  . + . . . 3 . . . 3 . . . H .",
+        " 3  . G + . . . 2 . 2 . . . + A .",
+        " 4  2 n . + . . . 2 . . . T U R F",
+        " 5  . A . . + . . . . . + . . E .",
+        " 6  O W . . . 3 . . . V . . . C .",
+        " 7  R . 2 . . . 2 . 2 I . . 2 R .",
+        " 8  Z . . 2 . . . O . D . 2 . O H",
+        " 9  O D Y L . . L U X E . . 2 P A",
+        "10  . J . . . Q A T . 3 . . . 3 U",
+        "11  K I D D Y . . V E E R . . . L",
+        "12  2 N . + . . . I . . O N I U M",
+        "13  . N + . . . M E T O P O N . S",
+        "14  . I N L A C E S . F E R N S .",
+        "15  # . . 2 . . . # . . . 2 . . #"
+      ]
+    }
+  ]
+}

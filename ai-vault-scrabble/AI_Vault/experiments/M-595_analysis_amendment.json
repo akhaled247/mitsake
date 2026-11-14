@@ -1,0 +1,42 @@
+{
+  "experiment_id": "M-595",
+  "amendment_date": "2026-11-14",
+  "purpose": "Clarify registered absolute gate versus champion adoption; no outcome or threshold changed.",
+  "official_rung_gate": "PASS",
+  "criterion": {
+    "mean_spread_at_least": 8,
+    "spread_ci95_lower_greater_than": 0
+  },
+  "treatment": {
+    "mean_spread": 58.4,
+    "spread_ci95": [
+      11.329835987002063,
+      105.47016401299794
+    ],
+    "wins": 12,
+    "draws": 0,
+    "losses": 8
+  },
+  "control": {
+    "mean_spread": 85.25,
+    "spread_ci95": [
+      24.36037977143438,
+      146.1396202285656
+    ],
+    "wins": 13,
+    "draws": 0,
+    "losses": 7
+  },
+  "paired_treatment_minus_control": {
+    "mean": -26.85,
+    "positive_pairs": 6,
+    "negative_pairs": 12,
+    "ties": 2,
+    "inferential_status": "descriptive only; comparative CI and adoption rule were not preregistered"
+  },
+  "disposition": {
+    "rung13": "CLEARED for the tested package under EX-182 significant_win rule",
+    "champion_and_defaults": "unchanged; M-595 does not establish comparative superiority or satisfy a separate adoption review",
+    "promotion_claim_field": "false means no champion/default promotion claim; it does not mean the registered absolute rung gate failed"
+  }
+}

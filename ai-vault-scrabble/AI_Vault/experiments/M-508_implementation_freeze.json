@@ -1,0 +1,52 @@
+{
+  "experiment_id": "M-508",
+  "status": "FROZEN_PRE_EVALUATION",
+  "freeze_date": "2026-11-13",
+  "hash_algorithm": "SHA-256",
+  "files": {
+    "mitsake/scripts/m508_eight_world_accuracy.py": "fc155a6d05b8ab8db5057d12e6f73b19fb381e0c0a55479c415f4a65558b581a",
+    "mitsake/scrabble_engine/game.py": "67c2c7c0abf4aaf7b029b617668a827097591eb0b5c823d78710f23a8367b96c",
+    "mitsake/scrabble_engine/agents.py": "3c6ac4d59f6c54a2173da5d4f2e1ce2f533dd66b03f47cbd117e89d671231d1c",
+    "mitsake/scrabble_engine/board.py": "418dbf7b346bc37321d3b7d883c233fb1f8f5961874b16e3bc5844b625630d5b",
+    "mitsake/scrabble_engine/moves.py": "8306a58d39e1cc090d46ddec0078e81c67e4e233ec37ac188a3574d8579f5a22",
+    "mitsake/scrabble_engine/tiles.py": "84e67115f418dc058b718207ab5c11ba550745a053bf5b90450b6c75e0166c36",
+    "mitsake/scrabble_engine/lexicon.py": "2c7366125387af1aee779e4f392153e4126d158a0a2b90a1cbce62020082d0e0",
+    "mitsake/scrabble_native/src/search.rs": "284c9e4a13a3e5f7caf61963db8821858ce394874ed0e23c76a0d6652b7f2ca6",
+    "mitsake/scrabble_native/src/lib.rs": "e3b74e27687bb820fd0908de556b19908a0a75ca635d5b2b3aa5fb1b757df78b",
+    "mitsake/scrabble_native/Cargo.toml": "ec209177ac354406c2f55ee8a5b3bd5ec730772fba66717baf31099308bd099e",
+    "mitsake/scrabble_native/Cargo.lock": "56331b9f3330f53bb928de99967b68c6b67ceec335e90e8da6ed4617b85f5c44",
+    "mitsake/lexicons/nwl23.txt": "fe303b9bee29cfe56415913e8c16bdc7c457631297bb1b74d242b16461dd540b",
+    "ai-vault-scrabble/AI_Vault/experiments/M-508_eight_world_response_accuracy_preregistration.md": "b064d92697249d2531678d5272fabb51e53a392f03074b28243e36df53b8390f",
+    "ai-vault-scrabble/AI_Vault/experiments/M-507_native_reply_parity_results.json": "efbdd1ca9a7e0768f0bda47f1d400c695896dbfd3d5ab5bfde0947a3182961f2"
+  },
+  "runtime": {
+    "python": "3.13.14 (tags/v3.13.14:fd17997, Jun 10 2026, 13:03:48) [MSC v.1944 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "native_extension_binary_path": "C:\\GitHub\\scrabble\\mitsake\\.venv\\Lib\\site-packages\\scrabble_native\\scrabble_native.cp313-win_amd64.pyd",
+    "native_extension_binary_sha256": "a723d45a6c0bda2a407ff9d2a114ac09e78a944dc8214c2b66ed6b197238af9f"
+  },
+  "frozen_procedure": {
+    "seeds": [
+      5071000,
+      5071001,
+      5071002,
+      5071003,
+      5071004,
+      5071005,
+      5071006,
+      5071007
+    ],
+    "ply_indices": [
+      6,
+      18
+    ],
+    "positions": 16,
+    "hypothetical_opponent_racks_per_position": 1,
+    "worlds_per_position": 512,
+    "eight_world_arm": "first 8 fixed permutations",
+    "reference_arm": "all 512 fixed permutations",
+    "wall_cap_seconds": 300,
+    "bootstrap_clusters": "8 games",
+    "bootstrap_replicates": 10000
+  }
+}

@@ -1,0 +1,2376 @@
+{
+  "schema_version": 1,
+  "experiment_id": "M-337",
+  "purpose": "diagnostic native depth-2 stage timing/reproducibility; no strength claim",
+  "trace_path": "..\\ai-vault-scrabble\\AI_Vault\\experiments\\traces\\M-335_local_softmax_states_333040.jsonl",
+  "selected_positions": 20,
+  "completed_positions": 20,
+  "errors": [],
+  "timing_source": "full native_bridge root_gen_seconds field; this field times the complete native call and surrounding pack/unpack work",
+  "instrumentation_baseline_available": false,
+  "overall_wall_seconds": 123.78305860003456,
+  "median_movegen_fraction": 0.0021286237043451972,
+  "median_ranking_fraction": 0.008236082327648879,
+  "median_residual_fraction": 0.9896982665657129,
+  "states_residual_over_80pct": 20,
+  "states_movegen_plus_ranking_over_35pct": 0,
+  "stable_action_states": 20,
+  "action_stability_passed": true,
+  "fixed_work_passed": true,
+  "baseline_paired_states": 20,
+  "median_paired_overhead_fraction_vs_baseline": 0.0019352802061623157,
+  "baseline_action_match_all_states": true,
+  "median_reply_fraction_of_trial": 0.5048067318651588,
+  "states_reply_fraction_at_least_60pct": 4,
+  "states_reply_fraction_below_30pct": 4,
+  "instrumentation_overhead_verified": true,
+  "timing_sanity_passed": true,
+  "stage_share_condition_met": true,
+  "hypothesis_supported": false,
+  "screen_passed": false,
+  "disposition": "quality gates passed; reply-generation share was mixed/inconclusive (median 50.5%, >=60% on 4/20 states and <30% on 4/20). Continue to profile the remaining trial body before choosing an optimization.",
+  "hypothesis_falsified": false,
+  "states": [
+    {
+      "key": "333040:0:10",
+      "seed": 333040,
+      "game_index": 0,
+      "turn_index": 10,
+      "samples": [
+        {
+          "wall_ms": 2897.9456000961363,
+          "total_ms": 2875.3737001679838,
+          "movegen_ms": 19.1299,
+          "ranking_ms": 106.01950000000001,
+          "residual_ms": 2750.224300167984,
+          "trial_body_ms": 2729.0130999999988,
+          "reply_generation_ms": 380.74360000000024,
+          "trial_remainder_ms": 2348.2694999999985,
+          "action": [
+            "play",
+            [
+              [
+                0,
+                7,
+                "F",
+                false
+              ],
+              [
+                1,
+                7,
+                "I",
+                false
+              ],
+              [
+                3,
+                7,
+                "O",
+                false
+              ]
+            ],
+            21,
+            "FIDO",
+            [
+              "FIDO"
+            ]
+          ],
+          "cap_hit": false,
+          "trials_full": 192
+        },
+        {
+          "wall_ms": 2879.702600184828,
+          "total_ms": 2856.9376999512315,
+          "movegen_ms": 20.3856,
+          "ranking_ms": 106.42649999999999,
+          "residual_ms": 2730.1255999512314,
+          "trial_body_ms": 2708.5965000000006,
+          "reply_generation_ms": 373.6794,
+          "trial_remainder_ms": 2334.9171000000006,
+          "action": [
+            "play",
+            [
+              [
+                0,
+                7,
+                "F",
+                false
+              ],
+              [
+                1,
+                7,
+                "I",
+                false
+              ],
+              [
+                3,
+                7,
+                "O",
+                false
+              ]
+            ],
+            21,
+            "FIDO",
+            [
+              "FIDO"
+            ]
+          ],
+          "cap_hit": false,
+          "trials_full": 192
+        }
+      ],
+      "action_stable": true,
+      "warmup_action_matches": true,
+      "median_total_ms": 2866.1557000596076,
+      "median_movegen_ms": 19.75775,
+      "median_ranking_ms": 106.223,
+      "median_trial_body_ms": 2718.8048,
+      "median_reply_generation_ms": 377.2115000000001,
+      "median_residual_ms": 2740.174950059608,
+      "movegen_fraction": 0.006893467092380605,
+      "ranking_fraction": 0.03706114081582898,
+      "residual_fraction": 0.9560453920917905,
+      "reply_fraction_of_trial": 0.13874166324849807
+    },
+    {
+      "key": "333041:1:10",
+      "seed": 333041,
+      "game_index": 1,
+      "turn_index": 10,
+      "samples": [
+        {
+          "wall_ms": 295.5401998478919,
+          "total_ms": 274.65540007688105,
+          "movegen_ms": 0.34959999999999997,
+          "ranking_ms": 0.5699000000000001,
+          "residual_ms": 273.735900076881,
+          "trial_body_ms": 261.6001,
+          "reply_generation_ms": 167.2558999999999,
+          "trial_remainder_ms": 94.34420000000009,
+          "action": [
+            "play",
+            [
+              [
+                5,
+                1,
+                "F",
+                false
+              ],
+              [
+                6,
+                1,
+                "U",
+                false
+              ],
+              [
+                7,
+                1,
+                "N",
+                false
+              ]
+            ],
+            27,
+            "FUN",
+            [
+              "FUN",
+              "EF"
+            ]
+          ],
+          "cap_hit": false,
+          "trials_full": 136
+        },
+        {
+          "wall_ms": 284.2941000126302,
+          "total_ms": 262.23839982412755,
+          "movegen_ms": 0.2859,
+          "ranking_ms": 0.5467,
+          "residual_ms": 261.40579982412754,
+          "trial_body_ms": 250.34699999999998,
+          "reply_generation_ms": 158.84269999999987,
+          "trial_remainder_ms": 91.50430000000011,
+          "action": [
+            "play",
+            [
+              [
+                5,
+                1,
+                "F",
+                false
+              ],
+              [
+                6,
+                1,
+                "U",
+                false
+              ],
+              [
+                7,
+                1,
+                "N",
+                false
+              ]
+            ],
+            27,
+            "FUN",
+            [
+              "FUN",
+              "EF"
+            ]
+          ],
+          "cap_hit": false,
+          "trials_full": 136
+        }
+      ],
+      "action_stable": true,
+      "warmup_action_matches": true,
+      "median_total_ms": 268.4468999505043,
+      "median_movegen_ms": 0.31775,
+      "median_ranking_ms": 0.5583,
+      "median_trial_body_ms": 255.97355,
+      "median_reply_generation_ms": 163.0492999999999,
+      "median_residual_ms": 267.5708499505043,
+      "movegen_fraction": 0.0011836605304758076,
+      "ranking_fraction": 0.002079740910038217,
+      "residual_fraction": 0.9967365985594859,
+      "reply_fraction_of_trial": 0.6369771408022427
+    },
+    {
+      "key": "333042:2:10",
+      "seed": 333042,
+      "game_index": 2,
+      "turn_index": 10,
+      "samples": [
+        {
+          "wall_ms": 732.4957000091672,
+          "total_ms": 710.265199886635,
+          "movegen_ms": 3.1416,
+          "ranking_ms": 14.241399999999999,
+          "residual_ms": 692.8821998866349,
+          "trial_body_ms": 674.8633999999995,
+          "reply_generation_ms": 293.3431999999999,
+          "trial_remainder_ms": 381.5201999999996,
+          "action": [
+            "play",
+            [
+              [
+                5,
+                13,
+                "N",
+                false
+              ],
+              [
+                6,
+                13,
+                "E",
+                false
+              ],
+              [
+                7,
+                13,
+                "E",
+                false
+              ],
+              [
+                8,
+                13,
+                "D",
+                false
+              ],
+              [
+                10,
+                13,
+                "E",
+                false
+              ],
+              [
+                11,
+                13,
+                "R",
+                false
+              ],
+              [
+                12,
+                13,
+                "S",
+                false
+              ]
+            ],
+            61,
+            "NEEDLERS",
+            [
+              "NEEDLERS"
+            ]
+          ],
+          "cap_hit": false,
+          "trials_full": 184
+        },
+        {
+          "wall_ms": 720.6902001053095,
+          "total_ms": 699.0817000623792,
+          "movegen_ms": 2.1421,
+          "ranking_ms": 12.1308,
+          "residual_ms": 684.8088000623792,
+          "trial_body_ms": 667.3689999999998,
+          "reply_generation_ms": 291.80480000000006,
+          "trial_remainder_ms": 375.56419999999974,
+          "action": [
+            "play",
+            [
+              [
+                5,
+                13,
+                "N",
+                false
+              ],
+              [
+                6,
+                13,
+                "E",
+                false
+              ],
+              [
+                7,
+                13,
+                "E",
+                false
+              ],
+              [
+                8,
+                13,
+                "D",
+                false
+              ],
+              [
+                10,
+                13,
+                "E",
+                false
+              ],
+              [
+                11,
+                13,
+                "R",
+                false
+              ],
+              [
+                12,
+                13,
+                "S",
+                false
+              ]
+            ],
+            61,
+            "NEEDLERS",
+            [
+              "NEEDLERS"
+            ]
+          ],
+          "cap_hit": false,
+          "trials_full": 184
+        }
+      ],
+      "action_stable": true,
+      "warmup_action_matches": true,
+      "median_total_ms": 704.6734499745071,
+      "median_movegen_ms": 2.64185,
+      "median_ranking_ms": 13.1861,
+      "median_trial_body_ms": 671.1161999999997,
+      "median_reply_generation_ms": 292.57399999999996,
+      "median_residual_ms": 688.845499974507,
+      "movegen_fraction": 0.003749041488785442,
+      "ranking_fraction": 0.01871235534768201,
+      "residual_fraction": 0.9775386031635324,
+      "reply_fraction_of_trial": 0.43595133003792796
+    },
+    {
+      "key": "333043:3:10",
+      "seed": 333043,
+      "game_index": 3,
+      "turn_index": 10,
+      "samples": [
+        {
+          "wall_ms": 1782.8260001260787,
+          "total_ms": 1760.4781000409275,
+          "movegen_ms": 3.1373,
+          "ranking_ms": 10.2632,
+          "residual_ms": 1747.0776000409273,
+          "trial_body_ms": 1729.7244,
+          "reply_generation_ms": 788.0717999999998,
+          "trial_remainder_ms": 941.6526000000002,
+          "action": [
+            "play",
+            [
+              [
+                13,
+                4,
+                "C",
+                false
+              ],
+              [
+                13,
+                5,
+                "O",
+                false
+              ],
+              [
+                13,
+                6,
+                "T",
+                false
+              ],
+              [
+                13,
+                7,
+                "T",
+                false
+              ],
+              [
+                13,
+                8,
+                "O",
+                false
+              ],
+              [
+                13,
+                9,
+                "N",
+                false
+              ],
+              [
+                13,
+                10,
+                "S",
+                false
+              ]
+            ],
+            73,
+            "COTTONS",
+            [
+              "COTTONS",
+              "PO",
+              "ON",
+              "OS"
+            ]
+          ],
+          "cap_hit": false,
+          "trials_full": 152
+        },
+        {
+          "wall_ms": 1749.6857999358326,
+          "total_ms": 1725.3260998986661,
+          "movegen_ms": 2.4261,
+          "ranking_ms": 9.1172,
+          "residual_ms": 1713.7827998986663,
+          "trial_body_ms": 1697.270500000001,
+          "reply_generation_ms": 772.7396000000001,
+          "trial_remainder_ms": 924.5309000000009,
+          "action": [
+            "play",
+            [
+              [
+                13,
+                4,
+                "C",
+                false
+              ],
+              [
+                13,
+                5,
+                "O",
+                false
+              ],
+              [
+                13,
+                6,
+                "T",
+                false
+              ],
+              [
+                13,
+                7,
+                "T",
+                false
+              ],
+              [
+                13,
+                8,
+                "O",
+                false
+              ],
+              [
+                13,
+                9,
+                "N",
+                false
+              ],
+              [
+                13,
+                10,
+                "S",
+                false
+              ]
+            ],
+            73,
+            "COTTONS",
+            [
+              "COTTONS",
+              "PO",
+              "ON",
+              "OS"
+            ]
+          ],
+          "cap_hit": false,
+          "trials_full": 152
+        }
+      ],
+      "action_stable": true,
+      "warmup_action_matches": true,
+      "median_total_ms": 1742.9020999697968,
+      "median_movegen_ms": 2.7817,
+      "median_ranking_ms": 9.6902,
+      "median_trial_body_ms": 1713.4974500000005,
+      "median_reply_generation_ms": 780.4057,
+      "median_residual_ms": 1730.4301999697968,
+      "movegen_fraction": 0.0015960162077079398,
+      "ranking_fraction": 0.005559807404080771,
+      "residual_fraction": 0.9928441763882113,
+      "reply_fraction_of_trial": 0.45544608193026476
+    },
+    {
+      "key": "333044:4:10",
+      "seed": 333044,
+      "game_index": 4,
+      "turn_index": 10,
+      "samples": [
+        {
+          "wall_ms": 1496.6488999780267,
+          "total_ms": 1473.8161000423133,
+          "movegen_ms": 2.3741,
+          "ranking_ms": 8.7761,
+          "residual_ms": 1462.6659000423133,
+          "trial_body_ms": 1448.809,
+          "reply_generation_ms": 828.9219999999996,
+          "trial_remainder_ms": 619.8870000000004,
+          "action": [
+            "play",
+            [
+              [
+                9,
+                13,
+                "Q",
+                false
+              ],
+              [
+                10,
+                13,
+                "U",
+                false
+              ],
+              [
+                12,
+                13,
+                "R",
+                false
+              ],
+              [
+                13,
+                13,
+                "Y",
+                false
+              ]
+            ],
+            74,
+            "QUERY",
+            [
+              "QUERY"
+            ]
+          ],
+          "cap_hit": false,
+          "trials_full": 120
+        },
+        {
+          "wall_ms": 1479.5621999073774,
+          "total_ms": 1454.0148999076337,
+          "movegen_ms": 2.3196,
+          "ranking_ms": 10.3307,
+          "residual_ms": 1441.3645999076336,
+          "trial_body_ms": 1426.5294000000008,
+          "reply_generation_ms": 800.8853999999997,
+          "trial_remainder_ms": 625.6440000000011,
+          "action": [
+            "play",
+            [
+              [
+                9,
+                13,
+                "Q",
+                false
+              ],
+              [
+                10,
+                13,
+                "U",
+                false
+              ],
+              [
+                12,
+                13,
+                "R",
+                false
+              ],
+              [
+                13,
+                13,
+                "Y",
+                false
+              ]
+            ],
+            74,
+            "QUERY",
+            [
+              "QUERY"
+            ]
+          ],
+          "cap_hit": false,
+          "trials_full": 120
+        }
+      ],
+      "action_stable": true,
+      "warmup_action_matches": true,
+      "median_total_ms": 1463.9154999749735,
+      "median_movegen_ms": 2.34685,
+      "median_ranking_ms": 9.5534,
+      "median_trial_body_ms": 1437.6692000000003,
+      "median_reply_generation_ms": 814.9036999999996,
+      "median_residual_ms": 1452.0152499749734,
+      "movegen_fraction": 0.0016031321480236534,
+      "ranking_fraction": 0.006525923115209396,
+      "residual_fraction": 0.9918709447367668,
+      "reply_fraction_of_trial": 0.5668228129252539
+    },
+    {
+      "key": "333045:5:10",
+      "seed": 333045,
+      "game_index": 5,
+      "turn_index": 10,
+      "samples": [
+        {
+          "wall_ms": 2552.0419999957085,
+          "total_ms": 2528.161299880594,
+          "movegen_ms": 1.9097000000000002,
+          "ranking_ms": 4.893800000000001,
+          "residual_ms": 2521.357799880594,
+          "trial_body_ms": 2504.5058999999987,
+          "reply_generation_ms": 1580.3876000000002,
+          "trial_remainder_ms": 924.1182999999985,
+          "action": [
+            "play",
+            [
+              [
+                3,
+                7,
+                "G",
+                false
+              ],
+              [
+                3,
+                8,
+                "I",
+                false
+              ]
+            ],
+            15,
+            "GI",
+            [
+              "GI",
+              "GELDER"
+            ]
+          ],
+          "cap_hit": false,
+          "trials_full": 152
+        },
+        {
+          "wall_ms": 2591.5469999890774,
+          "total_ms": 2564.63579996489,
+          "movegen_ms": 1.9300000000000002,
+          "ranking_ms": 5.3861,
+          "residual_ms": 2557.31969996489,
+          "trial_body_ms": 2540.9545999999987,
+          "reply_generation_ms": 1604.1177000000005,
+          "trial_remainder_ms": 936.8368999999982,
+          "action": [
+            "play",
+            [
+              [
+                3,
+                7,
+                "G",
+                false
+              ],
+              [
+                3,
+                8,
+                "I",
+                false
+              ]
+            ],
+            15,
+            "GI",
+            [
+              "GI",
+              "GELDER"
+            ]
+          ],
+          "cap_hit": false,
+          "trials_full": 152
+        }
+      ],
+      "action_stable": true,
+      "warmup_action_matches": true,
+      "median_total_ms": 2546.398549922742,
+      "median_movegen_ms": 1.9198500000000003,
+      "median_ranking_ms": 5.139950000000001,
+      "median_trial_body_ms": 2522.7302499999987,
+      "median_reply_generation_ms": 1592.2526500000004,
+      "median_residual_ms": 2539.338749922742,
+      "movegen_fraction": 0.0007539471776946498,
+      "ranking_fraction": 0.0020185174862575803,
+      "residual_fraction": 0.9972275353360478,
+      "reply_fraction_of_trial": 0.6311624677271782
+    },
+    {
+      "key": "333046:6:10",
+      "seed": 333046,
+      "game_index": 6,
+      "turn_index": 10,
+      "samples": [
+        {
+          "wall_ms": 1392.0713998377323,
+          "total_ms": 1366.6319998446852,
+          "movegen_ms": 3.7366,
+          "ranking_ms": 22.7593,
+          "residual_ms": 1340.1360998446853,
+          "trial_body_ms": 1325.4694999999997,
+          "reply_generation_ms": 762.8898999999998,
+          "trial_remainder_ms": 562.5795999999999,
+          "action": [
+            "play",
+            [
+              [
+                0,
+                13,
+                "D",
+                false
+              ],
+              [
+                1,
+                13,
+                "O",
+                false
+              ],
+              [
+                2,
+                13,
+                "S",
+                false
+              ]
+            ],
+            38,
+            "DOS",
+            [
+              "DOS",
+              "JO",
+              "ZAS"
+            ]
+          ],
+          "cap_hit": false,
+          "trials_full": 152
+        },
+        {
+          "wall_ms": 1398.3861000742763,
+          "total_ms": 1376.517300028354,
+          "movegen_ms": 6.3087,
+          "ranking_ms": 22.2873,
+          "residual_ms": 1347.921300028354,
+          "trial_body_ms": 1332.1242,
+          "reply_generation_ms": 756.0525000000005,
+          "trial_remainder_ms": 576.0716999999995,
+          "action": [
+            "play",
+            [
+              [
+                0,
+                13,
+                "D",
+                false
+              ],
+              [
+                1,
+                13,
+                "O",
+                false
+              ],
+              [
+                2,
+                13,
+                "S",
+                false
+              ]
+            ],
+            38,
+            "DOS",
+            [
+              "DOS",
+              "JO",
+              "ZAS"
+            ]
+          ],
+          "cap_hit": false,
+          "trials_full": 152
+        }
+      ],
+      "action_stable": true,
+      "warmup_action_matches": false,
+      "median_total_ms": 1371.5746499365196,
+      "median_movegen_ms": 5.0226500000000005,
+      "median_ranking_ms": 22.5233,
+      "median_trial_body_ms": 1328.7968499999997,
+      "median_reply_generation_ms": 759.4712000000002,
+      "median_residual_ms": 1344.0286999365196,
+      "movegen_fraction": 0.0036619589026615964,
+      "ranking_fraction": 0.01642149043877593,
+      "residual_fraction": 0.9799165506585625,
+      "reply_fraction_of_trial": 0.571548013528178
+    },
+    {
+      "key": "333047:7:10",
+      "seed": 333047,
+      "game_index": 7,
+      "turn_index": 10,
+      "samples": [
+        {
+          "wall_ms": 1204.1438000742346,
+          "total_ms": 1180.5982000660151,
+          "movegen_ms": 1.002,
+          "ranking_ms": 5.087000000000001,
+          "residual_ms": 1174.5092000660152,
+          "trial_body_ms": 1158.3221,
+          "reply_generation_ms": 594.3577999999999,
+          "trial_remainder_ms": 563.9643000000002,
+          "action": [
+            "play",
+            [
+              [
+                10,
+                0,
+                "T",
+                false
+              ],
+              [
+                10,
+                2,
+                "T",
+                false
+              ],
+              [
+                10,
+                3,
+                "H",
+                false
+              ],
+              [
+                10,
+                4,
+                "E",
+                false
+              ],
+              [
+                10,
+                5,
+                "D",
+                false
+              ]
+            ],
+            20,
+            "TITHED",
+            [
+              "TITHED"
+            ]
+          ],
+          "cap_hit": false,
+          "trials_full": 176
+        },
+        {
+          "wall_ms": 1198.8058001734316,
+          "total_ms": 1171.2177998851985,
+          "movegen_ms": 1.3016,
+          "ranking_ms": 5.0751,
+          "residual_ms": 1164.8410998851984,
+          "trial_body_ms": 1148.3009999999997,
+          "reply_generation_ms": 591.0047999999998,
+          "trial_remainder_ms": 557.2961999999999,
+          "action": [
+            "play",
+            [
+              [
+                10,
+                0,
+                "T",
+                false
+              ],
+              [
+                10,
+                2,
+                "T",
+                false
+              ],
+              [
+                10,
+                3,
+                "H",
+                false
+              ],
+              [
+                10,
+                4,
+                "E",
+                false
+              ],
+              [
+                10,
+                5,
+                "D",
+                false
+              ]
+            ],
+            20,
+            "TITHED",
+            [
+              "TITHED"
+            ]
+          ],
+          "cap_hit": false,
+          "trials_full": 176
+        }
+      ],
+      "action_stable": true,
+      "warmup_action_matches": true,
+      "median_total_ms": 1175.9079999756068,
+      "median_movegen_ms": 1.1518000000000002,
+      "median_ranking_ms": 5.08105,
+      "median_trial_body_ms": 1153.31155,
+      "median_reply_generation_ms": 592.6812999999999,
+      "median_residual_ms": 1169.675149975607,
+      "movegen_fraction": 0.0009794983961533498,
+      "ranking_fraction": 0.004320958782579421,
+      "residual_fraction": 0.9946995428212674,
+      "reply_fraction_of_trial": 0.5138952263159073
+    },
+    {
+      "key": "333048:8:10",
+      "seed": 333048,
+      "game_index": 8,
+      "turn_index": 10,
+      "samples": [
+        {
+          "wall_ms": 1064.7196997888386,
+          "total_ms": 1043.0908999405801,
+          "movegen_ms": 1.5569,
+          "ranking_ms": 3.202,
+          "residual_ms": 1038.33199994058,
+          "trial_body_ms": 1024.0335999999998,
+          "reply_generation_ms": 585.6684000000001,
+          "trial_remainder_ms": 438.3651999999996,
+          "action": [
+            "play",
+            [
+              [
+                0,
+                14,
+                "U",
+                false
+              ],
+              [
+                2,
+                14,
+                "F",
+                false
+              ],
+              [
+                3,
+                14,
+                "I",
+                false
+              ],
+              [
+                4,
+                14,
+                "T",
+                false
+              ],
+              [
+                5,
+                14,
+                "S",
+                false
+              ]
+            ],
+            30,
+            "UNFITS",
+            [
+              "UNFITS"
+            ]
+          ],
+          "cap_hit": false,
+          "trials_full": 152
+        },
+        {
+          "wall_ms": 1084.0339998248965,
+          "total_ms": 1062.4682998750359,
+          "movegen_ms": 0.9798000000000001,
+          "ranking_ms": 3.3001,
+          "residual_ms": 1058.1883998750359,
+          "trial_body_ms": 1042.6037999999996,
+          "reply_generation_ms": 591.5797999999999,
+          "trial_remainder_ms": 451.0239999999998,
+          "action": [
+            "play",
+            [
+              [
+                0,
+                14,
+                "U",
+                false
+              ],
+              [
+                2,
+                14,
+                "F",
+                false
+              ],
+              [
+                3,
+                14,
+                "I",
+                false
+              ],
+              [
+                4,
+                14,
+                "T",
+                false
+              ],
+              [
+                5,
+                14,
+                "S",
+                false
+              ]
+            ],
+            30,
+            "UNFITS",
+            [
+              "UNFITS"
+            ]
+          ],
+          "cap_hit": false,
+          "trials_full": 152
+        }
+      ],
+      "action_stable": true,
+      "warmup_action_matches": true,
+      "median_total_ms": 1052.779599907808,
+      "median_movegen_ms": 1.26835,
+      "median_ranking_ms": 3.25105,
+      "median_trial_body_ms": 1033.3186999999998,
+      "median_reply_generation_ms": 588.6241,
+      "median_residual_ms": 1048.2601999078079,
+      "movegen_fraction": 0.0012047630863203178,
+      "ranking_fraction": 0.0030880632568152868,
+      "residual_fraction": 0.9957071736568642,
+      "reply_fraction_of_trial": 0.5696442927046613
+    },
+    {
+      "key": "333049:9:10",
+      "seed": 333049,
+      "game_index": 9,
+      "turn_index": 10,
+      "samples": [
+        {
+          "wall_ms": 1549.8399999924004,
+          "total_ms": 1520.5548000521958,
+          "movegen_ms": 4.4337,
+          "ranking_ms": 32.2992,
+          "residual_ms": 1483.8219000521958,
+          "trial_body_ms": 1464.2840999999992,
+          "reply_generation_ms": 410.04949999999974,
+          "trial_remainder_ms": 1054.2345999999993,
+          "action": [
+            "play",
+            [
+              [
+                4,
+                0,
+                "E",
+                false
+              ],
+              [
+                5,
+                0,
+                "P",
+                false
+              ],
+              [
+                6,
+                0,
+                "E",
+                false
+              ],
+              [
+                7,
+                0,
+                "E",
+                false
+              ]
+            ],
+            32,
+            "EPEE",
+            [
+              "EPEE",
+              "ER",
+              "PO",
+              "EN",
+              "ET"
+            ]
+          ],
+          "cap_hit": false,
+          "trials_full": 176
+        },
+        {
+          "wall_ms": 1511.4698000252247,
+          "total_ms": 1489.2426999285817,
+          "movegen_ms": 3.9013,
+          "ranking_ms": 31.0211,
+          "residual_ms": 1454.3202999285818,
+          "trial_body_ms": 1436.2577000000003,
+          "reply_generation_ms": 412.4656,
+          "trial_remainder_ms": 1023.7921000000003,
+          "action": [
+            "play",
+            [
+              [
+                4,
+                0,
+                "E",
+                false
+              ],
+              [
+                5,
+                0,
+                "P",
+                false
+              ],
+              [
+                6,
+                0,
+                "E",
+                false
+              ],
+              [
+                7,
+                0,
+                "E",
+                false
+              ]
+            ],
+            32,
+            "EPEE",
+            [
+              "EPEE",
+              "ER",
+              "PO",
+              "EN",
+              "ET"
+            ]
+          ],
+          "cap_hit": false,
+          "trials_full": 176
+        }
+      ],
+      "action_stable": true,
+      "warmup_action_matches": true,
+      "median_total_ms": 1504.8987499903888,
+      "median_movegen_ms": 4.1675,
+      "median_ranking_ms": 31.66015,
+      "median_trial_body_ms": 1450.2708999999998,
+      "median_reply_generation_ms": 411.25754999999987,
+      "median_residual_ms": 1469.0710999903888,
+      "movegen_fraction": 0.0027692892960583674,
+      "ranking_fraction": 0.02103805986961063,
+      "residual_fraction": 0.976192650834331,
+      "reply_fraction_of_trial": 0.28357291730806977
+    },
+    {
+      "key": "333050:10:10",
+      "seed": 333050,
+      "game_index": 10,
+      "turn_index": 10,
+      "samples": [
+        {
+          "wall_ms": 755.1041999831796,
+          "total_ms": 732.5508999638259,
+          "movegen_ms": 9.24,
+          "ranking_ms": 13.6933,
+          "residual_ms": 709.6175999638259,
+          "trial_body_ms": 694.1035,
+          "reply_generation_ms": 274.26700000000005,
+          "trial_remainder_ms": 419.8365,
+          "action": [
+            "play",
+            [
+              [
+                14,
+                6,
+                "S",
+                false
+              ],
+              [
+                14,
+                7,
+                "T",
+                false
+              ],
+              [
+                14,
+                8,
+                "A",
+                false
+              ],
+              [
+                14,
+                9,
+                "I",
+                false
+              ],
+              [
+                14,
+                10,
+                "D",
+                false
+              ],
+              [
+                14,
+                11,
+                "E",
+                false
+              ],
+              [
+                14,
+                12,
+                "R",
+                false
+              ]
+            ],
+            87,
+            "STAIDER",
+            [
+              "STAIDER",
+              "ORDINATES"
+            ]
+          ],
+          "cap_hit": false,
+          "trials_full": 168
+        },
+        {
+          "wall_ms": 740.1850000023842,
+          "total_ms": 718.2946999091655,
+          "movegen_ms": 6.8601,
+          "ranking_ms": 15.6344,
+          "residual_ms": 695.8001999091655,
+          "trial_body_ms": 680.1006,
+          "reply_generation_ms": 259.3008,
+          "trial_remainder_ms": 420.7998,
+          "action": [
+            "play",
+            [
+              [
+                14,
+                6,
+                "S",
+                false
+              ],
+              [
+                14,
+                7,
+                "T",
+                false
+              ],
+              [
+                14,
+                8,
+                "A",
+                false
+              ],
+              [
+                14,
+                9,
+                "I",
+                false
+              ],
+              [
+                14,
+                10,
+                "D",
+                false
+              ],
+              [
+                14,
+                11,
+                "E",
+                false
+              ],
+              [
+                14,
+                12,
+                "R",
+                false
+              ]
+            ],
+            87,
+            "STAIDER",
+            [
+              "STAIDER",
+              "ORDINATES"
+            ]
+          ],
+          "cap_hit": false,
+          "trials_full": 168
+        }
+      ],
+      "action_stable": true,
+      "warmup_action_matches": true,
+      "median_total_ms": 725.4227999364957,
+      "median_movegen_ms": 8.05005,
+      "median_ranking_ms": 14.66385,
+      "median_trial_body_ms": 687.10205,
+      "median_reply_generation_ms": 266.7839,
+      "median_residual_ms": 702.7088999364958,
+      "movegen_fraction": 0.011097045751394512,
+      "ranking_fraction": 0.020214211631180725,
+      "residual_fraction": 0.9686887426174248,
+      "reply_fraction_of_trial": 0.3882740562337138
+    },
+    {
+      "key": "333051:11:10",
+      "seed": 333051,
+      "game_index": 11,
+      "turn_index": 10,
+      "samples": [
+        {
+          "wall_ms": 401.2724000494927,
+          "total_ms": 380.5627999827266,
+          "movegen_ms": 1.7524000000000002,
+          "ranking_ms": 9.0907,
+          "residual_ms": 369.7196999827265,
+          "trial_body_ms": 358.6771000000002,
+          "reply_generation_ms": 188.39319999999998,
+          "trial_remainder_ms": 170.28390000000024,
+          "action": [
+            "play",
+            [
+              [
+                1,
+                12,
+                "F",
+                false
+              ],
+              [
+                1,
+                13,
+                "O",
+                false
+              ],
+              [
+                1,
+                14,
+                "G",
+                false
+              ]
+            ],
+            39,
+            "FOG",
+            [
+              "FOG",
+              "FID",
+              "OX"
+            ]
+          ],
+          "cap_hit": false,
+          "trials_full": 120
+        },
+        {
+          "wall_ms": 387.71299994550645,
+          "total_ms": 366.7862999718636,
+          "movegen_ms": 2.4116,
+          "ranking_ms": 11.9622,
+          "residual_ms": 352.4124999718636,
+          "trial_body_ms": 341.06640000000004,
+          "reply_generation_ms": 179.13729999999998,
+          "trial_remainder_ms": 161.92910000000006,
+          "action": [
+            "play",
+            [
+              [
+                1,
+                12,
+                "F",
+                false
+              ],
+              [
+                1,
+                13,
+                "O",
+                false
+              ],
+              [
+                1,
+                14,
+                "G",
+                false
+              ]
+            ],
+            39,
+            "FOG",
+            [
+              "FOG",
+              "FID",
+              "OX"
+            ]
+          ],
+          "cap_hit": false,
+          "trials_full": 120
+        }
+      ],
+      "action_stable": true,
+      "warmup_action_matches": true,
+      "median_total_ms": 373.6745499772951,
+      "median_movegen_ms": 2.082,
+      "median_ranking_ms": 10.52645,
+      "median_trial_body_ms": 349.87175000000013,
+      "median_reply_generation_ms": 183.76524999999998,
+      "median_residual_ms": 361.06609997729504,
+      "movegen_fraction": 0.005571693336157104,
+      "ranking_fraction": 0.028170101497786242,
+      "residual_fraction": 0.9662582051660565,
+      "reply_fraction_of_trial": 0.5252360329177761
+    },
+    {
+      "key": "333052:12:10",
+      "seed": 333052,
+      "game_index": 12,
+      "turn_index": 10,
+      "samples": [
+        {
+          "wall_ms": 1687.970699975267,
+          "total_ms": 1663.8152999803424,
+          "movegen_ms": 3.18,
+          "ranking_ms": 15.425899999999999,
+          "residual_ms": 1645.2093999803424,
+          "trial_body_ms": 1627.5355,
+          "reply_generation_ms": 797.6912999999996,
+          "trial_remainder_ms": 829.8442000000003,
+          "action": [
+            "play",
+            [
+              [
+                5,
+                10,
+                "E",
+                false
+              ],
+              [
+                6,
+                10,
+                "V",
+                false
+              ],
+              [
+                7,
+                10,
+                "A",
+                false
+              ],
+              [
+                8,
+                10,
+                "S",
+                false
+              ],
+              [
+                9,
+                10,
+                "I",
+                false
+              ],
+              [
+                10,
+                10,
+                "O",
+                false
+              ],
+              [
+                11,
+                10,
+                "N",
+                false
+              ]
+            ],
+            72,
+            "EVASION",
+            [
+              "EVASION",
+              "TE"
+            ]
+          ],
+          "cap_hit": false,
+          "trials_full": 152
+        },
+        {
+          "wall_ms": 1430.4648998659104,
+          "total_ms": 1407.1231000125408,
+          "movegen_ms": 3.4674,
+          "ranking_ms": 13.3529,
+          "residual_ms": 1390.3028000125407,
+          "trial_body_ms": 1375.6508999999996,
+          "reply_generation_ms": 682.7797999999999,
+          "trial_remainder_ms": 692.8710999999997,
+          "action": [
+            "play",
+            [
+              [
+                5,
+                10,
+                "E",
+                false
+              ],
+              [
+                6,
+                10,
+                "V",
+                false
+              ],
+              [
+                7,
+                10,
+                "A",
+                false
+              ],
+              [
+                8,
+                10,
+                "S",
+                false
+              ],
+              [
+                9,
+                10,
+                "I",
+                false
+              ],
+              [
+                10,
+                10,
+                "O",
+                false
+              ],
+              [
+                11,
+                10,
+                "N",
+                false
+              ]
+            ],
+            72,
+            "EVASION",
+            [
+              "EVASION",
+              "TE"
+            ]
+          ],
+          "cap_hit": false,
+          "trials_full": 152
+        }
+      ],
+      "action_stable": true,
+      "warmup_action_matches": true,
+      "median_total_ms": 1535.4691999964416,
+      "median_movegen_ms": 3.3237,
+      "median_ranking_ms": 14.389399999999998,
+      "median_trial_body_ms": 1501.5931999999998,
+      "median_reply_generation_ms": 740.2355499999998,
+      "median_residual_ms": 1517.7560999964417,
+      "movegen_fraction": 0.0021646152199000165,
+      "ranking_fraction": 0.009371337438766825,
+      "residual_fraction": 0.9884640473413332,
+      "reply_fraction_of_trial": 0.49296677022778196
+    },
+    {
+      "key": "333053:13:10",
+      "seed": 333053,
+      "game_index": 13,
+      "turn_index": 10,
+      "samples": [
+        {
+          "wall_ms": 2162.0638000313193,
+          "total_ms": 2140.9692999441177,
+          "movegen_ms": 13.4234,
+          "ranking_ms": 95.14999999999999,
+          "residual_ms": 2032.3958999441174,
+          "trial_body_ms": 2008.3296999999998,
+          "reply_generation_ms": 373.60310000000004,
+          "trial_remainder_ms": 1634.7265999999997,
+          "action": [
+            "play",
+            [
+              [
+                1,
+                8,
+                "W",
+                false
+              ],
+              [
+                1,
+                9,
+                "Y",
+                false
+              ],
+              [
+                1,
+                10,
+                "E",
+                false
+              ]
+            ],
+            37,
+            "WYE",
+            [
+              "WYE",
+              "WE",
+              "YA",
+              "EL"
+            ]
+          ],
+          "cap_hit": false,
+          "trials_full": 184
+        },
+        {
+          "wall_ms": 1984.9976999685168,
+          "total_ms": 1959.3083998188376,
+          "movegen_ms": 12.2447,
+          "ranking_ms": 109.2918,
+          "residual_ms": 1837.7718998188377,
+          "trial_body_ms": 1815.6766000000011,
+          "reply_generation_ms": 360.01449999999994,
+          "trial_remainder_ms": 1455.6621000000011,
+          "action": [
+            "play",
+            [
+              [
+                1,
+                8,
+                "W",
+                false
+              ],
+              [
+                1,
+                9,
+                "Y",
+                false
+              ],
+              [
+                1,
+                10,
+                "E",
+                false
+              ]
+            ],
+            37,
+            "WYE",
+            [
+              "WYE",
+              "WE",
+              "YA",
+              "EL"
+            ]
+          ],
+          "cap_hit": false,
+          "trials_full": 184
+        }
+      ],
+      "action_stable": true,
+      "warmup_action_matches": true,
+      "median_total_ms": 2050.1388498814777,
+      "median_movegen_ms": 12.834050000000001,
+      "median_ranking_ms": 102.2209,
+      "median_trial_body_ms": 1912.0031500000005,
+      "median_reply_generation_ms": 366.8088,
+      "median_residual_ms": 1935.0838998814775,
+      "movegen_fraction": 0.0062600881890228855,
+      "ranking_fraction": 0.04986047652621654,
+      "residual_fraction": 0.9438794352847605,
+      "reply_fraction_of_trial": 0.19184529063145106
+    },
+    {
+      "key": "333054:14:10",
+      "seed": 333054,
+      "game_index": 14,
+      "turn_index": 10,
+      "samples": [
+        {
+          "wall_ms": 1287.4170998111367,
+          "total_ms": 1263.6949999723583,
+          "movegen_ms": 2.3261000000000003,
+          "ranking_ms": 10.753499999999999,
+          "residual_ms": 1250.6153999723583,
+          "trial_body_ms": 1232.7918999999995,
+          "reply_generation_ms": 571.7348000000001,
+          "trial_remainder_ms": 661.0570999999994,
+          "action": [
+            "play",
+            [
+              [
+                8,
+                5,
+                "A",
+                false
+              ],
+              [
+                9,
+                5,
+                "B",
+                false
+              ]
+            ],
+            28,
+            "CAB",
+            [
+              "CAB",
+              "TA",
+              "BOB"
+            ]
+          ],
+          "cap_hit": false,
+          "trials_full": 168
+        },
+        {
+          "wall_ms": 1249.2051001172513,
+          "total_ms": 1227.2967998869717,
+          "movegen_ms": 2.6334,
+          "ranking_ms": 10.0208,
+          "residual_ms": 1214.6425998869718,
+          "trial_body_ms": 1197.6996000000001,
+          "reply_generation_ms": 545.9901,
+          "trial_remainder_ms": 651.7095000000002,
+          "action": [
+            "play",
+            [
+              [
+                8,
+                5,
+                "A",
+                false
+              ],
+              [
+                9,
+                5,
+                "B",
+                false
+              ]
+            ],
+            28,
+            "CAB",
+            [
+              "CAB",
+              "TA",
+              "BOB"
+            ]
+          ],
+          "cap_hit": false,
+          "trials_full": 168
+        }
+      ],
+      "action_stable": true,
+      "warmup_action_matches": true,
+      "median_total_ms": 1245.495899929665,
+      "median_movegen_ms": 2.47975,
+      "median_ranking_ms": 10.387149999999998,
+      "median_trial_body_ms": 1215.2457499999998,
+      "median_reply_generation_ms": 558.8624500000001,
+      "median_residual_ms": 1232.628999929665,
+      "movegen_fraction": 0.0019909740370402146,
+      "ranking_fraction": 0.008339770528820348,
+      "residual_fraction": 0.9896692554341394,
+      "reply_fraction_of_trial": 0.4598760785627106
+    },
+    {
+      "key": "333055:15:10",
+      "seed": 333055,
+      "game_index": 15,
+      "turn_index": 10,
+      "samples": [
+        {
+          "wall_ms": 1795.7648001611233,
+          "total_ms": 1774.4849999435246,
+          "movegen_ms": 1.6038999999999999,
+          "ranking_ms": 5.200200000000001,
+          "residual_ms": 1767.6808999435245,
+          "trial_body_ms": 1754.5148000000004,
+          "reply_generation_ms": 1248.1246999999996,
+          "trial_remainder_ms": 506.39010000000076,
+          "action": [
+            "play",
+            [
+              [
+                9,
+                1,
+                "H",
+                false
+              ],
+              [
+                10,
+                1,
+                "I",
+                false
+              ],
+              [
+                11,
+                1,
+                "V",
+                false
+              ],
+              [
+                12,
+                1,
+                "E",
+                false
+              ]
+            ],
+            36,
+            "HIVE",
+            [
+              "HIVE",
+              "SH",
+              "HI"
+            ]
+          ],
+          "cap_hit": false,
+          "trials_full": 120
+        },
+        {
+          "wall_ms": 1715.5947999563068,
+          "total_ms": 1693.0626998655498,
+          "movegen_ms": 1.3848,
+          "ranking_ms": 5.1576,
+          "residual_ms": 1686.5202998655498,
+          "trial_body_ms": 1675.1780999999996,
+          "reply_generation_ms": 1194.2795999999994,
+          "trial_remainder_ms": 480.89850000000024,
+          "action": [
+            "play",
+            [
+              [
+                9,
+                1,
+                "H",
+                false
+              ],
+              [
+                10,
+                1,
+                "I",
+                false
+              ],
+              [
+                11,
+                1,
+                "V",
+                false
+              ],
+              [
+                12,
+                1,
+                "E",
+                false
+              ]
+            ],
+            36,
+            "HIVE",
+            [
+              "HIVE",
+              "SH",
+              "HI"
+            ]
+          ],
+          "cap_hit": false,
+          "trials_full": 120
+        }
+      ],
+      "action_stable": true,
+      "warmup_action_matches": true,
+      "median_total_ms": 1733.7738499045372,
+      "median_movegen_ms": 1.4943499999999998,
+      "median_ranking_ms": 5.1789000000000005,
+      "median_trial_body_ms": 1714.84645,
+      "median_reply_generation_ms": 1221.2021499999996,
+      "median_residual_ms": 1727.1005999045371,
+      "movegen_fraction": 0.0008619059516223987,
+      "ranking_fraction": 0.0029870677771989436,
+      "residual_fraction": 0.9961510262711786,
+      "reply_fraction_of_trial": 0.7121349844471495
+    },
+    {
+      "key": "333056:16:10",
+      "seed": 333056,
+      "game_index": 16,
+      "turn_index": 10,
+      "samples": [
+        {
+          "wall_ms": 1567.641899921,
+          "total_ms": 1546.0765999741852,
+          "movegen_ms": 2.6582,
+          "ranking_ms": 9.2187,
+          "residual_ms": 1534.1996999741853,
+          "trial_body_ms": 1518.3792999999996,
+          "reply_generation_ms": 759.1588,
+          "trial_remainder_ms": 759.2204999999996,
+          "action": [
+            "play",
+            [
+              [
+                5,
+                13,
+                "B",
+                false
+              ],
+              [
+                6,
+                13,
+                "O",
+                false
+              ],
+              [
+                8,
+                13,
+                "T",
+                false
+              ]
+            ],
+            25,
+            "BOTT",
+            [
+              "BOTT",
+              "BE",
+              "OD"
+            ]
+          ],
+          "cap_hit": false,
+          "trials_full": 152
+        },
+        {
+          "wall_ms": 1561.1539001110941,
+          "total_ms": 1536.1382998526096,
+          "movegen_ms": 3.8666,
+          "ranking_ms": 9.5484,
+          "residual_ms": 1522.7232998526097,
+          "trial_body_ms": 1506.2862999999995,
+          "reply_generation_ms": 740.2230999999996,
+          "trial_remainder_ms": 766.0631999999999,
+          "action": [
+            "play",
+            [
+              [
+                5,
+                13,
+                "B",
+                false
+              ],
+              [
+                6,
+                13,
+                "O",
+                false
+              ],
+              [
+                8,
+                13,
+                "T",
+                false
+              ]
+            ],
+            25,
+            "BOTT",
+            [
+              "BOTT",
+              "BE",
+              "OD"
+            ]
+          ],
+          "cap_hit": false,
+          "trials_full": 152
+        }
+      ],
+      "action_stable": true,
+      "warmup_action_matches": false,
+      "median_total_ms": 1541.1074499133974,
+      "median_movegen_ms": 3.2624,
+      "median_ranking_ms": 9.38355,
+      "median_trial_body_ms": 1512.3327999999997,
+      "median_reply_generation_ms": 749.6909499999998,
+      "median_residual_ms": 1528.4614999133973,
+      "movegen_fraction": 0.002116919232454123,
+      "ranking_fraction": 0.006088835661995734,
+      "residual_fraction": 0.9917942451055501,
+      "reply_fraction_of_trial": 0.49571823741441035
+    },
+    {
+      "key": "333057:17:10",
+      "seed": 333057,
+      "game_index": 17,
+      "turn_index": 10,
+      "samples": [
+        {
+          "wall_ms": 739.363299915567,
+          "total_ms": 718.049299903214,
+          "movegen_ms": 1.5468000000000002,
+          "ranking_ms": 6.337899999999999,
+          "residual_ms": 710.164599903214,
+          "trial_body_ms": 698.1276000000001,
+          "reply_generation_ms": 414.92789999999974,
+          "trial_remainder_ms": 283.1997000000004,
+          "action": [
+            "play",
+            [
+              [
+                12,
+                9,
+                "E",
+                false
+              ],
+              [
+                12,
+                10,
+                "X",
+                false
+              ]
+            ],
+            36,
+            "EX",
+            [
+              "EX",
+              "KINE",
+              "ZAX"
+            ]
+          ],
+          "cap_hit": false,
+          "trials_full": 128
+        },
+        {
+          "wall_ms": 733.7964000180364,
+          "total_ms": 712.2921000700444,
+          "movegen_ms": 1.5146000000000002,
+          "ranking_ms": 5.2942,
+          "residual_ms": 705.4833000700444,
+          "trial_body_ms": 693.8632999999995,
+          "reply_generation_ms": 408.87919999999997,
+          "trial_remainder_ms": 284.98409999999956,
+          "action": [
+            "play",
+            [
+              [
+                12,
+                9,
+                "E",
+                false
+              ],
+              [
+                12,
+                10,
+                "X",
+                false
+              ]
+            ],
+            36,
+            "EX",
+            [
+              "EX",
+              "KINE",
+              "ZAX"
+            ]
+          ],
+          "cap_hit": false,
+          "trials_full": 128
+        }
+      ],
+      "action_stable": true,
+      "warmup_action_matches": false,
+      "median_total_ms": 715.1706999866292,
+      "median_movegen_ms": 1.5307000000000002,
+      "median_ranking_ms": 5.81605,
+      "median_trial_body_ms": 695.9954499999999,
+      "median_reply_generation_ms": 411.9035499999999,
+      "median_residual_ms": 707.8239499866293,
+      "movegen_fraction": 0.002140328176236272,
+      "ranking_fraction": 0.008132394126477408,
+      "residual_fraction": 0.9897272776972864,
+      "reply_fraction_of_trial": 0.5918193143360347
+    },
+    {
+      "key": "333058:18:10",
+      "seed": 333058,
+      "game_index": 18,
+      "turn_index": 10,
+      "samples": [
+        {
+          "wall_ms": 2041.3182000629604,
+          "total_ms": 2017.2971999272704,
+          "movegen_ms": 1.8550000000000002,
+          "ranking_ms": 3.4927,
+          "residual_ms": 2011.9494999272704,
+          "trial_body_ms": 1999.5453,
+          "reply_generation_ms": 1274.2953,
+          "trial_remainder_ms": 725.25,
+          "action": [
+            "play",
+            [
+              [
+                8,
+                5,
+                "E",
+                false
+              ],
+              [
+                9,
+                5,
+                "M",
+                false
+              ],
+              [
+                11,
+                5,
+                "R",
+                false
+              ],
+              [
+                12,
+                5,
+                "I",
+                false
+              ],
+              [
+                13,
+                5,
+                "Z",
+                false
+              ],
+              [
+                14,
+                5,
+                "E",
+                false
+              ]
+            ],
+            46,
+            "EMPRIZE",
+            [
+              "EMPRIZE"
+            ]
+          ],
+          "cap_hit": false,
+          "trials_full": 104
+        },
+        {
+          "wall_ms": 2055.0071999896318,
+          "total_ms": 2033.7680000811815,
+          "movegen_ms": 1.8400999999999998,
+          "ranking_ms": 3.4488000000000003,
+          "residual_ms": 2028.4791000811817,
+          "trial_body_ms": 2016.3611000000003,
+          "reply_generation_ms": 1308.3244000000002,
+          "trial_remainder_ms": 708.0367000000001,
+          "action": [
+            "play",
+            [
+              [
+                8,
+                5,
+                "E",
+                false
+              ],
+              [
+                9,
+                5,
+                "M",
+                false
+              ],
+              [
+                11,
+                5,
+                "R",
+                false
+              ],
+              [
+                12,
+                5,
+                "I",
+                false
+              ],
+              [
+                13,
+                5,
+                "Z",
+                false
+              ],
+              [
+                14,
+                5,
+                "E",
+                false
+              ]
+            ],
+            46,
+            "EMPRIZE",
+            [
+              "EMPRIZE"
+            ]
+          ],
+          "cap_hit": false,
+          "trials_full": 104
+        }
+      ],
+      "action_stable": true,
+      "warmup_action_matches": true,
+      "median_total_ms": 2025.532600004226,
+      "median_movegen_ms": 1.84755,
+      "median_ranking_ms": 3.4707500000000002,
+      "median_trial_body_ms": 2007.9532000000002,
+      "median_reply_generation_ms": 1291.30985,
+      "median_residual_ms": 2020.214300004226,
+      "movegen_fraction": 0.000912130468794304,
+      "ranking_fraction": 0.001713499945640351,
+      "residual_fraction": 0.9973743695855654,
+      "reply_fraction_of_trial": 0.6430975831508423
+    },
+    {
+      "key": "333059:19:10",
+      "seed": 333059,
+      "game_index": 19,
+      "turn_index": 10,
+      "samples": [
+        {
+          "wall_ms": 3801.920299883932,
+          "total_ms": 3778.7776000332087,
+          "movegen_ms": 16.2694,
+          "ranking_ms": 145.5181,
+          "residual_ms": 3616.9901000332084,
+          "trial_body_ms": 3596.6297000000027,
+          "reply_generation_ms": 1040.8554000000001,
+          "trial_remainder_ms": 2555.7743000000028,
+          "action": [
+            "play",
+            [
+              [
+                7,
+                0,
+                "E",
+                false
+              ],
+              [
+                7,
+                1,
+                "X",
+                false
+              ],
+              [
+                7,
+                2,
+                "I",
+                false
+              ],
+              [
+                7,
+                4,
+                "E",
+                false
+              ]
+            ],
+            36,
+            "EXINE",
+            [
+              "EXINE"
+            ]
+          ],
+          "cap_hit": false,
+          "trials_full": 184
+        },
+        {
+          "wall_ms": 3846.4931999333203,
+          "total_ms": 3825.1841999590397,
+          "movegen_ms": 17.2053,
+          "ranking_ms": 143.7771,
+          "residual_ms": 3664.20179995904,
+          "trial_body_ms": 3643.0144000000014,
+          "reply_generation_ms": 1023.9860999999995,
+          "trial_remainder_ms": 2619.0283000000018,
+          "action": [
+            "play",
+            [
+              [
+                7,
+                0,
+                "E",
+                false
+              ],
+              [
+                7,
+                1,
+                "X",
+                false
+              ],
+              [
+                7,
+                2,
+                "I",
+                false
+              ],
+              [
+                7,
+                4,
+                "E",
+                false
+              ]
+            ],
+            36,
+            "EXINE",
+            [
+              "EXINE"
+            ]
+          ],
+          "cap_hit": false,
+          "trials_full": 184
+        }
+      ],
+      "action_stable": true,
+      "warmup_action_matches": true,
+      "median_total_ms": 3801.980899996124,
+      "median_movegen_ms": 16.73735,
+      "median_ranking_ms": 144.6476,
+      "median_trial_body_ms": 3619.822050000002,
+      "median_reply_generation_ms": 1032.4207499999998,
+      "median_residual_ms": 3640.595949996124,
+      "movegen_fraction": 0.004402270931981026,
+      "ranking_fraction": 0.03804532526719097,
+      "residual_fraction": 0.957552403800828,
+      "reply_fraction_of_trial": 0.28521312256219866
+    }
+  ],
+  "quality_gate_passed": true
+}

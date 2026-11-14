@@ -5,12 +5,12 @@ use std::collections::HashMap;
 
 use crate::board::{pack_cross_masks, CELLS};
 use crate::game::{apply_pass, apply_play, GameSnapshot};
-use crate::movegen::generate_plays_all;
+use crate::movegen::{generate_plays_all, MovegenDeadlineGuard};
 use crate::rules::Tile;
 use crate::score::ScoredPlacement;
 use crate::trie::Trie;
 use pyo3::Python;
-use std::time::Instant;
+use std::time::{Duration, Instant};
 
 pub const EXACT_ENDGAME_TILE_THRESHOLD: usize = 6;
 
@@ -20,6 +20,32 @@ pub struct EndgameSolveResult {
     pub best_play: Option<ScoredPlacement>,
     pub is_pass: bool,
     pub nodes: u64,
+}
+
+#[derive(Clone, Debug, Default)]
+pub struct ExactRootActionProbe {
+    pub action_found: bool,
+    pub action_index: Option<usize>,
+    pub apply_succeeded: Option<bool>,
+    pub alpha_in: Option<i32>,
+    pub beta_in: Option<i32>,
+    pub alpha_after_probe: Option<i32>,
+    pub beta_after_probe: Option<i32>,
+    pub memo_value: Option<i32>,
+    pub memo_bound: Option<String>,
+    pub returned_value: Option<i32>,
+    pub root_best_before: Option<i32>,
+    pub root_best_after: Option<i32>,
+}
+
+#[derive(Clone, Debug, Default)]
+pub struct ExactChildWindowStats {
+    pub nodes: u64,
+    pub tt_probes: u64,
+    pub tt_hits: u64,
+    pub tt_cutoffs: u64,
+    pub maximizing_cutoffs: u64,
+    pub minimizing_cutoffs: u64,
 }
 
 #[derive(Clone, Copy, Debug, Default)]
@@ -120,6 +146,7 @@ fn state_key(snap: &GameSnapshot, root_player: usize, lex_generation: u64) -> St
     }
 }
 
+#[derive(Clone)]
 enum Action {
     Play(ScoredPlacement),
     Pass,
@@ -194,6 +221,63 @@ fn order_actions(actions: &mut [Action], player: usize, history: &HashMap<Histor
     });
 }
 
+fn order_root_actions(actions: &mut [Action], maximizing: bool, rack_len: usize, mode: u8) {
+    if mode == 0 {
+        return;
+    }
+    actions.sort_by(|a, b| {
+        let actor_score_order = |left: &Action, right: &Action, favorable_first: bool| {
+            let left_score = action_score(left);
+            let right_score = action_score(right);
+            let cmp = left_score.cmp(&right_score);
+            if favorable_first ^ !maximizing { cmp.reverse() } else { cmp }
+        };
+        match mode {
+            1 => actor_score_order(a, b, true),
+            2 => {
+                let left_out = matches!(a, Action::Play(play) if play.placements.len() == rack_len);
+                let right_out = matches!(b, Action::Play(play) if play.placements.len() == rack_len);
+                right_out.cmp(&left_out)
+                    .then_with(|| {
+                        let left_tiles = match a { Action::Play(play) => play.placements.len(), Action::Pass => 0 };
+                        let right_tiles = match b { Action::Play(play) => play.placements.len(), Action::Pass => 0 };
+                        right_tiles.cmp(&left_tiles)
+                    })
+                    .then_with(|| actor_score_order(a, b, true))
+            }
+            3 => actor_score_order(a, b, false),
+            _ => std::cmp::Ordering::Equal,
+        }
+    });
+}
+
+fn order_internal_actions(
+    actions: &mut [Action],
+    player: usize,
+    root_player: usize,
+    history: &HashMap<HistoryKey, u64>,
+    mode: u8,
+) {
+    if mode == 0 {
+        order_actions(actions, player, history);
+        return;
+    }
+    let maximizing = player == root_player;
+    actions.sort_by(|a, b| {
+        let ah = history_key(a, player).and_then(|key| history.get(&key).copied()).unwrap_or(0);
+        let bh = history_key(b, player).and_then(|key| history.get(&key).copied()).unwrap_or(0);
+        let history_order = bh.cmp(&ah);
+        let score_cmp = action_score(a).cmp(&action_score(b));
+        let favorable_score_order = if maximizing { score_cmp.reverse() } else { score_cmp };
+        match mode {
+            1 => history_order.then(favorable_score_order),
+            2 => favorable_score_order.then(history_order),
+            3 => history_order.then(favorable_score_order.reverse()),
+            _ => history_order,
+        }
+    });
+}
+
 fn record_cutoff(
     action: &Action,
     player: usize,
@@ -208,13 +292,24 @@ fn record_cutoff(
 }
 
 fn legal_actions(snap: &GameSnapshot, trie: &Trie) -> Vec<Action> {
+    legal_actions_until(snap, trie, None).0
+}
+
+fn legal_actions_until(
+    snap: &GameSnapshot,
+    trie: &Trie,
+    deadline: Option<Instant>,
+) -> (Vec<Action>, bool) {
     let player = snap.turn;
+    let deadline_guard = MovegenDeadlineGuard::new(deadline);
     let masks = pack_cross_masks(&snap.board, trie);
     let counts = rack_counts(&snap.racks[player]);
     let all = generate_plays_all(&snap.board, &counts, &masks, trie);
     let mut out: Vec<Action> = all.plays.into_iter().map(Action::Play).collect();
     out.push(Action::Pass);
-    out
+    let complete = !deadline_guard.was_interrupted();
+    drop(deadline_guard);
+    (out, complete)
 }
 
 fn apply_action(snap: &mut GameSnapshot, action: &Action, trie: &Trie) -> Result<(), String> {
@@ -233,6 +328,7 @@ fn alphabeta(
     trie: &Trie,
     memo: &mut HashMap<StateKey, TranspositionEntry>,
     history: &mut HashMap<HistoryKey, u64>,
+    internal_order: u8,
     mut alpha: i32,
     mut beta: i32,
     nodes: &mut u64,
@@ -261,7 +357,7 @@ fn alphabeta(
         return value;
     }
     let mut actions = legal_actions(snap, trie);
-    order_actions(&mut actions, snap.turn, history);
+    order_internal_actions(&mut actions, snap.turn, root_player, history, internal_order);
     let remaining_tiles = snap.racks[0].len() + snap.racks[1].len();
     let value = if snap.turn == root_player {
         let mut best = -1_000_000_000;
@@ -278,6 +374,7 @@ fn alphabeta(
                 trie,
                 memo,
                 history,
+                internal_order,
                 a,
                 beta,
                 nodes,
@@ -305,6 +402,7 @@ fn alphabeta(
                 trie,
                 memo,
                 history,
+                internal_order,
                 alpha,
                 b,
                 nodes,
@@ -328,12 +426,324 @@ fn alphabeta(
     value
 }
 
+fn alphabeta_until(
+    snap: &GameSnapshot,
+    root_player: usize,
+    lex_generation: u64,
+    trie: &Trie,
+    memo: &mut HashMap<StateKey, TranspositionEntry>,
+    history: &mut HashMap<HistoryKey, u64>,
+    mut alpha: i32,
+    mut beta: i32,
+    nodes: &mut u64,
+    deadline: Instant,
+) -> Option<i32> {
+    if Instant::now() >= deadline {
+        return None;
+    }
+    *nodes += 1;
+    let key = state_key(snap, root_player, lex_generation);
+    let alpha_original = alpha;
+    let beta_original = beta;
+    if let Some(&cached) = memo.get(&key) {
+        if let Some(value) = probe_entry(cached, &mut alpha, &mut beta) {
+            return Some(value);
+        }
+        if alpha >= beta {
+            return Some(alpha);
+        }
+    }
+    if snap.over {
+        let value = utility(snap, root_player);
+        memo.insert(
+            key,
+            TranspositionEntry {
+                value,
+                bound: BoundKind::Exact,
+            },
+        );
+        return Some(value);
+    }
+    let (mut actions, generation_complete) = legal_actions_until(snap, trie, Some(deadline));
+    if !generation_complete {
+        return None;
+    }
+    order_actions(&mut actions, snap.turn, history);
+    let remaining_tiles = snap.racks[0].len() + snap.racks[1].len();
+    let value = if snap.turn == root_player {
+        let mut best = -1_000_000_000;
+        let mut a = alpha;
+        for action in &actions {
+            if Instant::now() >= deadline {
+                return None;
+            }
+            let mut child = clone_for_search(snap);
+            if apply_action(&mut child, action, trie).is_err() {
+                continue;
+            }
+            let v = alphabeta_until(
+                &child,
+                root_player,
+                lex_generation,
+                trie,
+                memo,
+                history,
+                a,
+                beta,
+                nodes,
+                deadline,
+            )?;
+            best = best.max(v);
+            a = a.max(best);
+            if a >= beta {
+                record_cutoff(action, snap.turn, remaining_tiles, history);
+                break;
+            }
+        }
+        best
+    } else {
+        let mut best = 1_000_000_000;
+        let mut b = beta;
+        for action in &actions {
+            if Instant::now() >= deadline {
+                return None;
+            }
+            let mut child = clone_for_search(snap);
+            if apply_action(&mut child, action, trie).is_err() {
+                continue;
+            }
+            let v = alphabeta_until(
+                &child,
+                root_player,
+                lex_generation,
+                trie,
+                memo,
+                history,
+                alpha,
+                b,
+                nodes,
+                deadline,
+            )?;
+            best = best.min(v);
+            b = b.min(best);
+            if alpha >= b {
+                record_cutoff(action, snap.turn, remaining_tiles, history);
+                break;
+            }
+        }
+        best
+    };
+    if Instant::now() >= deadline {
+        return None;
+    }
+    memo.insert(
+        key,
+        TranspositionEntry {
+            value,
+            bound: classify_bound(value, alpha_original, beta_original),
+        },
+    );
+    Some(value)
+}
+
+fn incomplete_root_result(
+    fallback: &Action,
+    incumbent: Option<&Action>,
+    incumbent_value: i32,
+    nodes: u64,
+) -> EndgameSolveResult {
+    let action = incumbent.unwrap_or(fallback);
+    let (best_play, is_pass) = match action {
+        Action::Pass => (None, true),
+        Action::Play(play) => (Some(play.clone()), false),
+    };
+    EndgameSolveResult {
+        score_diff: if incumbent.is_some() {
+            incumbent_value
+        } else {
+            0
+        },
+        best_play,
+        is_pass,
+        nodes,
+    }
+}
+
+/// Deadline-bounded exact minimax. Incomplete searches return a deterministic
+/// legal immediate-score fallback and are explicitly marked incomplete.
+pub fn solve_exact_bounded(
+    snap: &GameSnapshot,
+    root_player: usize,
+    lex_generation: u64,
+    trie: &Trie,
+    max_rack_tiles: usize,
+    budget: Duration,
+    preserve_completed_root_action: bool,
+    root_order: u8,
+) -> Result<(EndgameSolveResult, bool, f64), String> {
+    let started = Instant::now();
+    let deadline = started + budget;
+    if !bag_empty_exact_eligible(snap, max_rack_tiles) {
+        return Err("exact solver requires an unfinished position with an empty bag".to_string());
+    }
+    let (actions, generation_complete) = legal_actions_until(snap, trie, Some(deadline));
+    let fallback = actions
+        .iter()
+        .max_by_key(|action| action_score(action))
+        .cloned()
+        .unwrap_or(Action::Pass);
+    if !generation_complete || Instant::now() >= deadline {
+        return Ok((
+            incomplete_root_result(&fallback, None, 0, 0),
+            false,
+            started.elapsed().as_secs_f64() * 1000.0,
+        ));
+    }
+
+    let mut memo: HashMap<StateKey, TranspositionEntry> = HashMap::new();
+    let mut history: HashMap<HistoryKey, u64> = HashMap::new();
+    let mut nodes = 0u64;
+    let maximizing = snap.turn == root_player;
+    let mut best_value = if maximizing {
+        -1_000_000_000
+    } else {
+        1_000_000_000
+    };
+    let mut best_play: Option<ScoredPlacement> = None;
+    let mut best_is_pass = true;
+    let mut best_action: Option<Action> = None;
+    let mut alpha: i32 = -1_000_000_000;
+    let mut beta: i32 = 1_000_000_000;
+    for (action_index, action) in actions.iter().enumerate() {
+        if Instant::now() >= deadline {
+            return Ok((
+                incomplete_root_result(
+                    &fallback,
+                    preserve_completed_root_action
+                        .then_some(best_action.as_ref())
+                        .flatten(),
+                    best_value,
+                    nodes,
+                ),
+                false,
+                started.elapsed().as_secs_f64() * 1000.0,
+            ));
+        }
+        let mut child = clone_for_search(snap);
+        if apply_action(&mut child, action, trie).is_err() {
+            continue;
+        }
+        let value = if child.over {
+            Some(utility(&child, root_player))
+        } else if root_order == 13 && action_index > 0 {
+            let (probe_alpha, probe_beta) = if maximizing {
+                (alpha, alpha.saturating_add(1))
+            } else {
+                (beta.saturating_sub(1), beta)
+            };
+            let probe = alphabeta_until(
+                &child, root_player, lex_generation, trie, &mut memo, &mut history,
+                probe_alpha, probe_beta, &mut nodes, deadline,
+            );
+            if let Some(probe_value) = probe {
+                let requires_full_window = if maximizing {
+                    probe_value > alpha && probe_value < beta
+                } else {
+                    probe_value < beta && probe_value > alpha
+                };
+                if requires_full_window {
+                    alphabeta_until(
+                        &child, root_player, lex_generation, trie, &mut memo, &mut history,
+                        alpha, beta, &mut nodes, deadline,
+                    )
+                } else {
+                    Some(probe_value)
+                }
+            } else {
+                None
+            }
+        } else {
+            alphabeta_until(
+                &child,
+                root_player,
+                lex_generation,
+                trie,
+                &mut memo,
+                &mut history,
+                alpha,
+                beta,
+                &mut nodes,
+                deadline,
+            )
+        };
+        let Some(value) = value else {
+            return Ok((
+                incomplete_root_result(
+                    &fallback,
+                    preserve_completed_root_action
+                        .then_some(best_action.as_ref())
+                        .flatten(),
+                    best_value,
+                    nodes,
+                ),
+                false,
+                started.elapsed().as_secs_f64() * 1000.0,
+            ));
+        };
+        if (maximizing && value > best_value) || (!maximizing && value < best_value) {
+            best_value = value;
+            best_action = Some(action.clone());
+            match action {
+                Action::Pass => {
+                    best_is_pass = true;
+                    best_play = None;
+                }
+                Action::Play(play) => {
+                    best_is_pass = false;
+                    best_play = Some(play.clone());
+                }
+            }
+        }
+        if maximizing {
+            alpha = alpha.max(best_value);
+        } else {
+            beta = beta.min(best_value);
+        }
+    }
+    if Instant::now() >= deadline {
+        return Ok((
+            incomplete_root_result(
+                &fallback,
+                preserve_completed_root_action
+                    .then_some(best_action.as_ref())
+                    .flatten(),
+                best_value,
+                nodes,
+            ),
+            false,
+            started.elapsed().as_secs_f64() * 1000.0,
+        ));
+    }
+    Ok((
+        EndgameSolveResult {
+            score_diff: best_value,
+            best_play,
+            is_pass: best_is_pass,
+            nodes,
+        },
+        true,
+        started.elapsed().as_secs_f64() * 1000.0,
+    ))
+}
+
 pub fn solve_exact(
     snap: &GameSnapshot,
     root_player: usize,
     lex_generation: u64,
     trie: &Trie,
     max_rack_tiles: usize,
+    root_order: u8,
+    internal_order: u8,
 ) -> Result<EndgameSolveResult, String> {
     if !bag_empty_exact_eligible(snap, max_rack_tiles) {
         return Err("exact solver requires an unfinished position with an empty bag".to_string());
@@ -342,29 +752,70 @@ pub fn solve_exact(
     let mut history: HashMap<HistoryKey, u64> = HashMap::new();
     let mut actions = legal_actions(snap, trie);
     order_actions(&mut actions, snap.turn, &history);
+    if root_order == 4 {
+        order_root_actions_two_ply(&mut actions, snap, root_player, trie)?;
+    } else if (5..=7).contains(&root_order) {
+        let limit = match root_order { 5 => 8, 6 => 16, _ => 32 };
+        order_root_actions_two_ply_prefix(&mut actions, snap, root_player, trie, limit)?;
+    } else if root_order == 8 || root_order == 9 {
+        let displacement = if root_order == 8 { 2 } else { 4 };
+        order_root_actions_two_ply_bounded_displacement(
+            &mut actions, snap, root_player, trie, 32, displacement,
+        )?;
+    } else if root_order == 10 {
+        order_root_actions_two_ply_gated_prefix(&mut actions, snap, root_player, trie, 8)?;
+    } else if root_order == 11 || root_order == 12 {
+        let limit = if root_order == 11 { 8 } else { 32 };
+        order_root_actions_two_ply_after_baseline(&mut actions, snap, root_player, trie, limit)?;
+    } else if root_order != 13 {
+        order_root_actions(&mut actions, snap.turn == root_player, snap.racks[snap.turn].len(), root_order);
+    }
     let mut nodes = 0u64;
-    let mut best_value = -1_000_000_000;
+    let maximizing = snap.turn == root_player;
+    let mut best_value = if maximizing {
+        -1_000_000_000
+    } else {
+        1_000_000_000
+    };
     let mut best_play: Option<ScoredPlacement> = None;
     let mut best_is_pass = true;
-    let mut alpha = -1_000_000_000;
-    let beta = 1_000_000_000;
-    for action in &actions {
+    let mut alpha: i32 = -1_000_000_000;
+    let mut beta: i32 = 1_000_000_000;
+    for (action_index, action) in actions.iter().enumerate() {
         let mut child = clone_for_search(snap);
         if apply_action(&mut child, action, trie).is_err() {
             continue;
         }
-        let value = alphabeta(
-            &child,
-            root_player,
-            lex_generation,
-            trie,
-            &mut memo,
-            &mut history,
-            alpha,
-            beta,
-            &mut nodes,
-        );
-        if value > best_value {
+        let value = if root_order == 13 && action_index > 0 {
+            let (probe_alpha, probe_beta) = if maximizing {
+                (alpha, alpha.saturating_add(1))
+            } else {
+                (beta.saturating_sub(1), beta)
+            };
+            let probe = alphabeta(
+                &child, root_player, lex_generation, trie, &mut memo, &mut history,
+                internal_order, probe_alpha, probe_beta, &mut nodes,
+            );
+            let requires_full_window = if maximizing {
+                probe > alpha && probe < beta
+            } else {
+                probe < beta && probe > alpha
+            };
+            if requires_full_window {
+                alphabeta(
+                    &child, root_player, lex_generation, trie, &mut memo, &mut history,
+                    internal_order, alpha, beta, &mut nodes,
+                )
+            } else {
+                probe
+            }
+        } else {
+            alphabeta(
+                &child, root_player, lex_generation, trie, &mut memo, &mut history,
+                internal_order, alpha, beta, &mut nodes,
+            )
+        };
+        if (maximizing && value > best_value) || (!maximizing && value < best_value) {
             best_value = value;
             match action {
                 Action::Pass => {
@@ -377,7 +828,11 @@ pub fn solve_exact(
                 }
             }
         }
-        alpha = alpha.max(best_value);
+        if maximizing {
+            alpha = alpha.max(best_value);
+        } else {
+            beta = beta.min(best_value);
+        }
     }
     Ok(EndgameSolveResult {
         score_diff: best_value,
@@ -385,6 +840,554 @@ pub fn solve_exact(
         is_pass: best_is_pass,
         nodes,
     })
+}
+
+fn order_root_actions_two_ply(
+    actions: &mut Vec<Action>,
+    snap: &GameSnapshot,
+    root_player: usize,
+    trie: &Trie,
+) -> Result<(), String> {
+    let maximizing_root = snap.turn == root_player;
+    let mut scored = Vec::with_capacity(actions.len());
+    for (index, action) in actions.iter().enumerate() {
+        let value = two_ply_root_action_value(snap, action, root_player, trie)?;
+        scored.push((index, value));
+    }
+    scored.sort_by(|a, b| {
+        let ordering = a.1.cmp(&b.1);
+        if maximizing_root { ordering.reverse() } else { ordering }
+    });
+    let original = std::mem::take(actions);
+    *actions = scored.into_iter().map(|(index, _)| original[index].clone()).collect();
+    Ok(())
+}
+
+fn two_ply_root_action_value(
+    snap: &GameSnapshot,
+    action: &Action,
+    root_player: usize,
+    trie: &Trie,
+) -> Result<i32, String> {
+    let mut child = clone_for_search(snap);
+    apply_action(&mut child, action, trie)?;
+    if child.over {
+        return Ok(utility(&child, root_player));
+    }
+    let replies = legal_actions(&child, trie);
+    let maximizing_reply = child.turn == root_player;
+    let mut best = if maximizing_reply { i32::MIN } else { i32::MAX };
+    for reply in &replies {
+        let mut grandchild = clone_for_search(&child);
+        apply_action(&mut grandchild, reply, trie)?;
+        let reply_value = utility(&grandchild, root_player);
+        if maximizing_reply {
+            best = best.max(reply_value);
+        } else {
+            best = best.min(reply_value);
+        }
+    }
+    Ok(best)
+}
+
+fn order_root_actions_two_ply_prefix(
+    actions: &mut Vec<Action>,
+    snap: &GameSnapshot,
+    root_player: usize,
+    trie: &Trie,
+    limit: usize,
+) -> Result<(), String> {
+    let maximizing_root = snap.turn == root_player;
+    let mut score_order: Vec<usize> = (0..actions.len()).collect();
+    score_order.sort_by(|&a, &b| {
+        let cmp = action_score(&actions[a]).cmp(&action_score(&actions[b]));
+        if maximizing_root { cmp.reverse() } else { cmp }
+    });
+    let mut evaluated = Vec::with_capacity(limit.min(actions.len()));
+    let mut selected = vec![false; actions.len()];
+    for index in score_order.into_iter().take(limit) {
+        selected[index] = true;
+        evaluated.push((index, two_ply_root_action_value(snap, &actions[index], root_player, trie)?));
+    }
+    evaluated.sort_by(|a, b| {
+        let cmp = a.1.cmp(&b.1);
+        if maximizing_root { cmp.reverse() } else { cmp }
+    });
+    let original = std::mem::take(actions);
+    let mut ordered: Vec<Action> = evaluated.into_iter().map(|(index, _)| original[index].clone()).collect();
+    ordered.extend(original.into_iter().enumerate().filter_map(|(i, action)| (!selected[i]).then_some(action)));
+    *actions = ordered;
+    Ok(())
+}
+
+fn order_root_actions_two_ply_bounded_displacement(
+    actions: &mut Vec<Action>,
+    snap: &GameSnapshot,
+    root_player: usize,
+    trie: &Trie,
+    limit: usize,
+    max_displacement: usize,
+) -> Result<(), String> {
+    let maximizing_root = snap.turn == root_player;
+    let mut score_order: Vec<usize> = (0..actions.len()).collect();
+    score_order.sort_by(|&a, &b| {
+        let cmp = action_score(&actions[a]).cmp(&action_score(&actions[b]));
+        if maximizing_root { cmp.reverse() } else { cmp }
+    });
+    let selected: Vec<usize> = score_order.into_iter().take(limit).collect();
+    let mut evaluated = Vec::with_capacity(selected.len());
+    for &index in &selected {
+        evaluated.push((index, two_ply_root_action_value(snap, &actions[index], root_player, trie)?));
+    }
+    evaluated.sort_by(|a, b| {
+        let cmp = a.1.cmp(&b.1);
+        if maximizing_root { cmp.reverse() } else { cmp }
+    });
+
+    let mut selected_slots = selected;
+    selected_slots.sort_unstable();
+    let mut current = selected_slots.clone();
+    for (desired, _) in evaluated {
+        let mut pos = current.iter().position(|&index| index == desired).unwrap();
+        while pos > 0 {
+            let left_slot = selected_slots[pos - 1];
+            let right_slot = selected_slots[pos];
+            let left_action = current[pos - 1];
+            let right_action = current[pos];
+            if left_slot.abs_diff(right_action) > max_displacement
+                || right_slot.abs_diff(left_action) > max_displacement
+            {
+                break;
+            }
+            current.swap(pos - 1, pos);
+            pos -= 1;
+        }
+    }
+
+    let original = std::mem::take(actions);
+    let mut ordered: Vec<Action> = original.iter().cloned().collect();
+    for (slot, index) in selected_slots.into_iter().zip(current) {
+        ordered[slot] = original[index].clone();
+    }
+    *actions = ordered;
+    Ok(())
+}
+
+fn order_root_actions_two_ply_gated_prefix(
+    actions: &mut Vec<Action>,
+    snap: &GameSnapshot,
+    root_player: usize,
+    trie: &Trie,
+    limit: usize,
+) -> Result<(), String> {
+    if actions.is_empty() {
+        return Ok(());
+    }
+    let maximizing_root = snap.turn == root_player;
+    let mut score_order: Vec<usize> = (0..actions.len()).collect();
+    score_order.sort_by(|&a, &b| {
+        let cmp = action_score(&actions[a]).cmp(&action_score(&actions[b]));
+        if maximizing_root { cmp.reverse() } else { cmp }
+    });
+    let selected: Vec<usize> = score_order.into_iter().take(limit).collect();
+    let baseline_value = two_ply_root_action_value(snap, &actions[0], root_player, trie)?;
+    let mut evaluated = Vec::with_capacity(selected.len());
+    for &index in &selected {
+        let value = if index == 0 {
+            baseline_value
+        } else {
+            two_ply_root_action_value(snap, &actions[index], root_player, trie)?
+        };
+        evaluated.push((index, value));
+    }
+    let best_screened = evaluated.iter().map(|item| item.1)
+        .reduce(|a, b| if maximizing_root { a.max(b) } else { a.min(b) })
+        .unwrap_or(baseline_value);
+    let improves_baseline = if maximizing_root {
+        best_screened > baseline_value
+    } else {
+        best_screened < baseline_value
+    };
+    if !improves_baseline {
+        return Ok(());
+    }
+    evaluated.sort_by(|a, b| {
+        let cmp = a.1.cmp(&b.1);
+        if maximizing_root { cmp.reverse() } else { cmp }
+    });
+    let mut selected_mask = vec![false; actions.len()];
+    for &(index, _) in &evaluated {
+        selected_mask[index] = true;
+    }
+    let original = std::mem::take(actions);
+    let mut ordered: Vec<Action> = evaluated.into_iter()
+        .map(|(index, _)| original[index].clone()).collect();
+    ordered.extend(original.into_iter().enumerate()
+        .filter_map(|(index, action)| (!selected_mask[index]).then_some(action)));
+    *actions = ordered;
+    Ok(())
+}
+
+fn order_root_actions_two_ply_after_baseline(
+    actions: &mut Vec<Action>,
+    snap: &GameSnapshot,
+    root_player: usize,
+    trie: &Trie,
+    limit: usize,
+) -> Result<(), String> {
+    if actions.len() <= 1 {
+        return Ok(());
+    }
+    let maximizing_root = snap.turn == root_player;
+    let mut score_order: Vec<usize> = (1..actions.len()).collect();
+    score_order.sort_by(|&a, &b| {
+        let cmp = action_score(&actions[a]).cmp(&action_score(&actions[b]));
+        if maximizing_root { cmp.reverse() } else { cmp }
+    });
+    let selected: Vec<usize> = score_order.into_iter().take(limit).collect();
+    let mut evaluated = Vec::with_capacity(selected.len());
+    for &index in &selected {
+        evaluated.push((index, two_ply_root_action_value(snap, &actions[index], root_player, trie)?));
+    }
+    evaluated.sort_by(|a, b| {
+        let cmp = a.1.cmp(&b.1);
+        if maximizing_root { cmp.reverse() } else { cmp }
+    });
+    let mut selected_mask = vec![false; actions.len()];
+    for &(index, _) in &evaluated {
+        selected_mask[index] = true;
+    }
+    let original = std::mem::take(actions);
+    let mut ordered = Vec::with_capacity(original.len());
+    ordered.push(original[0].clone());
+    ordered.extend(evaluated.into_iter().map(|(index, _)| original[index].clone()));
+    ordered.extend(original.into_iter().enumerate().skip(1)
+        .filter_map(|(index, action)| (!selected_mask[index]).then_some(action)));
+    *actions = ordered;
+    Ok(())
+}
+
+/// Diagnostic-only exact root replay that captures one action's value under
+/// the ordinary root alpha and shared transposition table.
+pub fn solve_exact_root_action_probe(
+    snap: &GameSnapshot,
+    root_player: usize,
+    lex_generation: u64,
+    trie: &Trie,
+    max_rack_tiles: usize,
+    target_placements: &[(usize, usize, u8, bool)],
+    target_horizontal: bool,
+) -> Result<(EndgameSolveResult, ExactRootActionProbe), String> {
+    if !bag_empty_exact_eligible(snap, max_rack_tiles) {
+        return Err("exact solver requires an unfinished position with an empty bag".to_string());
+    }
+    let mut target = target_placements.to_vec();
+    target.sort_unstable();
+    let mut probe = ExactRootActionProbe::default();
+    let mut memo: HashMap<StateKey, TranspositionEntry> = HashMap::new();
+    let mut history: HashMap<HistoryKey, u64> = HashMap::new();
+    let mut actions = legal_actions(snap, trie);
+    order_actions(&mut actions, snap.turn, &history);
+    let mut nodes = 0u64;
+    let maximizing = snap.turn == root_player;
+    let mut best_value = if maximizing {
+        -1_000_000_000
+    } else {
+        1_000_000_000
+    };
+    let mut best_play: Option<ScoredPlacement> = None;
+    let mut best_is_pass = true;
+    let mut alpha = -1_000_000_000;
+    let mut beta = 1_000_000_000;
+    for (index, action) in actions.iter().enumerate() {
+        let is_target = matches!(action, Action::Play(play)
+        if play.horizontal == target_horizontal && {
+            let mut placements = play.placements.clone();
+            placements.sort_unstable();
+            placements == target
+        });
+        let best_before = best_value;
+        let mut child = clone_for_search(snap);
+        if apply_action(&mut child, action, trie).is_err() {
+            if is_target {
+                probe.action_found = true;
+                probe.action_index = Some(index);
+                probe.apply_succeeded = Some(false);
+            }
+            continue;
+        }
+        let value = if child.over {
+            utility(&child, root_player)
+        } else if is_target {
+            probe.action_found = true;
+            probe.action_index = Some(index);
+            probe.apply_succeeded = Some(true);
+            probe.alpha_in = Some(alpha);
+            probe.beta_in = Some(beta);
+            let key = state_key(&child, root_player, lex_generation);
+            let mut probe_alpha = alpha;
+            let mut probe_beta = beta;
+            if let Some(entry) = memo.get(&key).copied() {
+                probe.memo_value = Some(entry.value);
+                probe.memo_bound = Some(
+                    match entry.bound {
+                        BoundKind::Exact => "exact",
+                        BoundKind::Lower => "lower",
+                        BoundKind::Upper => "upper",
+                    }
+                    .to_string(),
+                );
+                if let Some(cached_value) = probe_entry(entry, &mut probe_alpha, &mut probe_beta) {
+                    probe.alpha_after_probe = Some(probe_alpha);
+                    probe.beta_after_probe = Some(probe_beta);
+                    cached_value
+                } else if probe_alpha >= probe_beta {
+                    probe.alpha_after_probe = Some(probe_alpha);
+                    probe.beta_after_probe = Some(probe_beta);
+                    probe_alpha
+                } else {
+                    probe.alpha_after_probe = Some(probe_alpha);
+                    probe.beta_after_probe = Some(probe_beta);
+                    alphabeta(
+                        &child,
+                        root_player,
+                        lex_generation,
+                        trie,
+                        &mut memo,
+                        &mut history,
+                        0,
+                        probe_alpha,
+                        probe_beta,
+                        &mut nodes,
+                    )
+                }
+            } else {
+                probe.alpha_after_probe = Some(probe_alpha);
+                probe.beta_after_probe = Some(probe_beta);
+                alphabeta(
+                    &child,
+                    root_player,
+                    lex_generation,
+                    trie,
+                    &mut memo,
+                    &mut history,
+                    0,
+                    probe_alpha,
+                    probe_beta,
+                    &mut nodes,
+                )
+            }
+        } else {
+            alphabeta(
+                &child,
+                root_player,
+                lex_generation,
+                trie,
+                &mut memo,
+                &mut history,
+                0,
+                alpha,
+                beta,
+                &mut nodes,
+            )
+        };
+        if is_target {
+            probe.returned_value = Some(value);
+            probe.root_best_before = Some(best_before);
+        }
+        if (maximizing && value > best_value) || (!maximizing && value < best_value) {
+            best_value = value;
+            match action {
+                Action::Pass => {
+                    best_is_pass = true;
+                    best_play = None;
+                }
+                Action::Play(play) => {
+                    best_is_pass = false;
+                    best_play = Some(play.clone());
+                }
+            }
+        }
+        if is_target {
+            probe.root_best_after = Some(best_value);
+        }
+        if maximizing {
+            alpha = alpha.max(best_value);
+        } else {
+            beta = beta.min(best_value);
+        }
+    }
+    if !probe.action_found {
+        return Err("target root action was not generated".to_string());
+    }
+    Ok((
+        EndgameSolveResult {
+            score_diff: best_value,
+            best_play,
+            is_pass: best_is_pass,
+            nodes,
+        },
+        probe,
+    ))
+}
+
+fn alphabeta_with_diagnostic_counts(
+    snap: &GameSnapshot,
+    root_player: usize,
+    lex_generation: u64,
+    trie: &Trie,
+    memo: &mut HashMap<StateKey, TranspositionEntry>,
+    history: &mut HashMap<HistoryKey, u64>,
+    mut alpha: i32,
+    mut beta: i32,
+    stats: &mut ExactChildWindowStats,
+) -> i32 {
+    stats.nodes += 1;
+    stats.tt_probes += 1;
+    let key = state_key(snap, root_player, lex_generation);
+    let alpha_original = alpha;
+    let beta_original = beta;
+    if let Some(&cached) = memo.get(&key) {
+        stats.tt_hits += 1;
+        if let Some(value) = probe_entry(cached, &mut alpha, &mut beta) {
+            stats.tt_cutoffs += 1;
+            return value;
+        }
+        if alpha >= beta {
+            stats.tt_cutoffs += 1;
+            return alpha;
+        }
+    }
+    if snap.over {
+        let value = utility(snap, root_player);
+        memo.insert(
+            key,
+            TranspositionEntry {
+                value,
+                bound: BoundKind::Exact,
+            },
+        );
+        return value;
+    }
+    let mut actions = legal_actions(snap, trie);
+    order_actions(&mut actions, snap.turn, history);
+    let remaining_tiles = snap.racks[0].len() + snap.racks[1].len();
+    let value = if snap.turn == root_player {
+        let mut best = -1_000_000_000;
+        let mut a = alpha;
+        for action in &actions {
+            let mut child = clone_for_search(snap);
+            if apply_action(&mut child, action, trie).is_err() {
+                continue;
+            }
+            let value = alphabeta_with_diagnostic_counts(
+                &child,
+                root_player,
+                lex_generation,
+                trie,
+                memo,
+                history,
+                a,
+                beta,
+                stats,
+            );
+            best = best.max(value);
+            a = a.max(best);
+            if a >= beta {
+                stats.maximizing_cutoffs += 1;
+                record_cutoff(action, snap.turn, remaining_tiles, history);
+                break;
+            }
+        }
+        best
+    } else {
+        let mut best = 1_000_000_000;
+        let mut b = beta;
+        for action in &actions {
+            let mut child = clone_for_search(snap);
+            if apply_action(&mut child, action, trie).is_err() {
+                continue;
+            }
+            let value = alphabeta_with_diagnostic_counts(
+                &child,
+                root_player,
+                lex_generation,
+                trie,
+                memo,
+                history,
+                alpha,
+                b,
+                stats,
+            );
+            best = best.min(value);
+            b = b.min(best);
+            if alpha >= b {
+                stats.minimizing_cutoffs += 1;
+                record_cutoff(action, snap.turn, remaining_tiles, history);
+                break;
+            }
+        }
+        best
+    };
+    memo.insert(
+        key,
+        TranspositionEntry {
+            value,
+            bound: classify_bound(value, alpha_original, beta_original),
+        },
+    );
+    value
+}
+
+/// Diagnostic fresh-table search for one legal root action under a supplied
+/// window. The ordinary exact solver does not call this function.
+pub fn solve_exact_child_window_probe(
+    snap: &GameSnapshot,
+    root_player: usize,
+    lex_generation: u64,
+    trie: &Trie,
+    max_rack_tiles: usize,
+    target_placements: &[(usize, usize, u8, bool)],
+    target_horizontal: bool,
+    alpha: i32,
+    beta: i32,
+) -> Result<(i32, ExactChildWindowStats), String> {
+    if !bag_empty_exact_eligible(snap, max_rack_tiles) {
+        return Err("exact solver requires an unfinished position with an empty bag".to_string());
+    }
+    let mut target = target_placements.to_vec();
+    target.sort_unstable();
+    let mut selected = None;
+    for action in legal_actions(snap, trie) {
+        if let Action::Play(play) = &action {
+            let mut placements = play.placements.clone();
+            placements.sort_unstable();
+            if play.horizontal == target_horizontal && placements == target {
+                selected = Some(action);
+                break;
+            }
+        }
+    }
+    let action = selected.ok_or_else(|| "target root action was not generated".to_string())?;
+    let mut child = clone_for_search(snap);
+    apply_action(&mut child, &action, trie)?;
+    let mut stats = ExactChildWindowStats::default();
+    let value = if child.over {
+        utility(&child, root_player)
+    } else {
+        alphabeta_with_diagnostic_counts(
+            &child,
+            root_player,
+            lex_generation,
+            trie,
+            &mut HashMap::new(),
+            &mut HashMap::new(),
+            alpha,
+            beta,
+            &mut stats,
+        )
+    };
+    Ok((value, stats))
 }
 
 fn action_score(action: &Action) -> i32 {
@@ -834,6 +1837,374 @@ fn bounded_peg_iterative_tt(
     final_value
 }
 
+/// Diagnostic variant that preserves the last fully completed iterative depth.
+fn bounded_peg_iterative_tt_salvage(
+    snap: &GameSnapshot,
+    root_player: usize,
+    trie: &Trie,
+    max_depth: u8,
+    deadline: Instant,
+    table: &mut HashMap<StateKey, PegTtEntry>,
+    world_id: u32,
+    stats: &mut Peg1ContinuationStats,
+) -> Option<i32> {
+    let mut final_value = None;
+    for depth in 1..=max_depth {
+        if Instant::now() >= deadline {
+            break;
+        }
+        let value = bounded_peg_alphabeta_tt(
+            snap,
+            root_player,
+            0,
+            trie,
+            depth,
+            i32::MIN / 2,
+            i32::MAX / 2,
+            deadline,
+            table,
+            world_id,
+            false,
+            false,
+            stats,
+        );
+        let Some(value) = value else {
+            break;
+        };
+        final_value = Some(value);
+        stats.completed_depth = depth;
+    }
+    final_value
+}
+
+/// Evaluate a fixed set of root actions with PEG1's bounded continuation.
+/// This diagnostic seam returns no partial value when an action misses its deadline.
+pub fn evaluate_bounded_peg_actions(
+    snap: &GameSnapshot,
+    candidate_keys: &[(bool, Vec<(usize, usize, u8, bool)>)],
+    per_action_budget: Duration,
+    preserve_last_completed: bool,
+    trie: &Trie,
+) -> Vec<(
+    bool,
+    bool,
+    Vec<(usize, usize, u8, bool)>,
+    Option<i32>,
+    u8,
+    u64,
+    f64,
+)> {
+    let root_player = snap.turn;
+    let actions = legal_actions(snap, trie);
+    let mut results = Vec::with_capacity(candidate_keys.len());
+    for (horizontal, placements) in candidate_keys {
+        let action_started = Instant::now();
+        let matched = actions.iter().find(|action| match action {
+            Action::Play(play) => play.horizontal == *horizontal && play.placements == *placements,
+            Action::Pass => false,
+        });
+        let Some(action) = matched else {
+            results.push((false, *horizontal, placements.clone(), None, 0, 0, 0.0));
+            continue;
+        };
+        let mut child = clone_for_search(snap);
+        if apply_action(&mut child, action, trie).is_err() {
+            results.push((false, *horizontal, placements.clone(), None, 0, 0, 0.0));
+            continue;
+        }
+        let mut stats = Peg1ContinuationStats::default();
+        let value = if child.over {
+            stats.terminal_leaves += 1;
+            Some(utility(&child, root_player))
+        } else if preserve_last_completed {
+            bounded_peg_iterative_tt_salvage(
+                &child,
+                root_player,
+                trie,
+                3,
+                Instant::now() + per_action_budget,
+                &mut HashMap::new(),
+                0,
+                &mut stats,
+            )
+        } else {
+            bounded_peg_iterative_tt(
+                &child,
+                root_player,
+                trie,
+                3,
+                Instant::now() + per_action_budget,
+                &mut HashMap::new(),
+                0,
+                false,
+                false,
+                false,
+                &mut stats,
+            )
+        };
+        results.push((
+            true,
+            *horizontal,
+            placements.clone(),
+            value,
+            stats.completed_depth,
+            stats.nodes,
+            action_started.elapsed().as_secs_f64() * 1000.0,
+        ));
+    }
+    results
+}
+
+/// Search a restricted root candidate set under one clock and one shared TT.
+/// The previous iteration's best action is searched first in the next iteration.
+pub fn evaluate_bounded_peg_root_candidates(
+    snap: &GameSnapshot,
+    candidate_keys: &[(bool, Vec<(usize, usize, u8, bool)>)],
+    total_budget: Duration,
+    max_depth: u8,
+    trie: &Trie,
+) -> (
+    Vec<bool>,
+    Option<(bool, Vec<(usize, usize, u8, bool)>)>,
+    Option<i32>,
+    u8,
+    u64,
+    f64,
+) {
+    let (valid, selected, value, depth, nodes, elapsed, _) =
+        evaluate_bounded_peg_root_candidates_impl(
+            snap,
+            candidate_keys,
+            total_budget,
+            max_depth,
+            None,
+            None,
+            trie,
+        );
+    (valid, selected, value, depth, nodes, elapsed)
+}
+
+/// Screen every root candidate at depth one, then deepen only the best `deep_width`
+/// candidates while retaining the screen's TT and the original decision deadline.
+pub fn evaluate_bounded_peg_root_candidates_broad_screen(
+    snap: &GameSnapshot,
+    candidate_keys: &[(bool, Vec<(usize, usize, u8, bool)>)],
+    total_budget: Duration,
+    max_depth: u8,
+    deep_width: usize,
+    trie: &Trie,
+) -> (
+    Vec<bool>,
+    Option<(bool, Vec<(usize, usize, u8, bool)>)>,
+    Option<i32>,
+    u8,
+    u64,
+    f64,
+) {
+    let (valid, selected, value, depth, nodes, elapsed, _) =
+        evaluate_bounded_peg_root_candidates_impl(
+            snap,
+            candidate_keys,
+            total_budget,
+            max_depth,
+            Some(deep_width.max(1)),
+            None,
+            trie,
+        );
+    (valid, selected, value, depth, nodes, elapsed)
+}
+
+/// Screen every root candidate at depth one, then deepen the PEG top set plus
+/// a set of protected candidates supplied by the caller.
+pub fn evaluate_bounded_peg_root_candidates_protected_broad_screen(
+    snap: &GameSnapshot,
+    candidate_keys: &[(bool, Vec<(usize, usize, u8, bool)>)],
+    protected_keys: &[(bool, Vec<(usize, usize, u8, bool)>)],
+    total_budget: Duration,
+    max_depth: u8,
+    deep_width: usize,
+    trie: &Trie,
+) -> (
+    Vec<bool>,
+    Option<(bool, Vec<(usize, usize, u8, bool)>)>,
+    Option<i32>,
+    u8,
+    u64,
+    f64,
+    usize,
+) {
+    evaluate_bounded_peg_root_candidates_impl(
+        snap,
+        candidate_keys,
+        total_budget,
+        max_depth,
+        Some(deep_width.max(1)),
+        Some(protected_keys),
+        trie,
+    )
+}
+
+fn screened_root_indices(
+    mut iteration_values: Vec<(usize, i32)>,
+    score_order: &[usize],
+    deep_width: usize,
+    protected_indices: &[usize],
+) -> Vec<usize> {
+    iteration_values.sort_by(|(index_a, value_a), (index_b, value_b)| {
+        value_b.cmp(value_a).then_with(|| index_a.cmp(index_b))
+    });
+    let mut selected: Vec<usize> = iteration_values
+        .iter()
+        .take(deep_width.max(1))
+        .map(|(index, _)| *index)
+        .collect();
+    for index in protected_indices {
+        if score_order.contains(index) && !selected.contains(index) {
+            selected.push(*index);
+        }
+    }
+    selected
+}
+
+fn evaluate_bounded_peg_root_candidates_impl(
+    snap: &GameSnapshot,
+    candidate_keys: &[(bool, Vec<(usize, usize, u8, bool)>)],
+    total_budget: Duration,
+    max_depth: u8,
+    screen_width: Option<usize>,
+    protected_keys: Option<&[(bool, Vec<(usize, usize, u8, bool)>)]>,
+    trie: &Trie,
+) -> (
+    Vec<bool>,
+    Option<(bool, Vec<(usize, usize, u8, bool)>)>,
+    Option<i32>,
+    u8,
+    u64,
+    f64,
+    usize,
+) {
+    let started = Instant::now();
+    let deadline = started + total_budget;
+    let root_player = snap.turn;
+    let legal = legal_actions(snap, trie);
+    let mut candidates = Vec::with_capacity(candidate_keys.len());
+    let mut valid = Vec::with_capacity(candidate_keys.len());
+    for (horizontal, placements) in candidate_keys {
+        let matched = legal.iter().find_map(|action| match action {
+            Action::Play(play)
+                if play.horizontal == *horizontal && play.placements == *placements =>
+            {
+                Some(play.clone())
+            }
+            _ => None,
+        });
+        valid.push(matched.is_some());
+        candidates.push(matched);
+    }
+    let protected_indices: Vec<usize> = protected_keys
+        .into_iter()
+        .flatten()
+        .filter_map(|key| candidate_keys.iter().position(|candidate| candidate == key))
+        .collect();
+    let first_valid = valid.iter().position(|x| *x);
+    let mut selected = first_valid.map(|i| candidate_keys[i].clone());
+    let mut selected_value = None;
+    let mut completed_depth = 0;
+    let mut stats = Peg1ContinuationStats::default();
+    let mut table = HashMap::new();
+    let mut order: Vec<usize> = (0..candidates.len()).filter(|i| valid[*i]).collect();
+    let mut shortlist_width = if screen_width.is_some() {
+        0
+    } else {
+        order.len()
+    };
+
+    for depth in 1..=max_depth {
+        if Instant::now() >= deadline || order.is_empty() {
+            break;
+        }
+        let mut alpha = i32::MIN / 2;
+        let beta = i32::MAX / 2;
+        let mut best_value = i32::MIN / 2;
+        let mut best_index = None;
+        let mut iteration_values = Vec::with_capacity(order.len());
+        let mut iteration_complete = true;
+        for &index in &order {
+            if Instant::now() >= deadline {
+                iteration_complete = false;
+                break;
+            }
+            let Some(play) = candidates[index].as_ref() else {
+                iteration_complete = false;
+                break;
+            };
+            let action = Action::Play(play.clone());
+            let mut child = clone_for_search(snap);
+            if apply_action(&mut child, &action, trie).is_err() {
+                iteration_complete = false;
+                break;
+            }
+            let value = if child.over {
+                Some(utility(&child, root_player))
+            } else {
+                bounded_peg_alphabeta_tt(
+                    &child,
+                    root_player,
+                    0,
+                    trie,
+                    depth.saturating_sub(1),
+                    alpha,
+                    beta,
+                    deadline,
+                    &mut table,
+                    0,
+                    false,
+                    false,
+                    &mut stats,
+                )
+            };
+            let Some(value) = value else {
+                iteration_complete = false;
+                break;
+            };
+            iteration_values.push((index, value));
+            if best_index.is_none() || value > best_value {
+                best_value = value;
+                best_index = Some(index);
+            }
+            alpha = alpha.max(best_value);
+        }
+        if !iteration_complete {
+            break;
+        }
+        let Some(best_index) = best_index else {
+            break;
+        };
+        selected = Some(candidate_keys[best_index].clone());
+        selected_value = Some(best_value);
+        completed_depth = depth;
+        stats.completed_depth = depth;
+        if depth == 1 {
+            if let Some(width) = screen_width {
+                order = screened_root_indices(iteration_values, &order, width, &protected_indices);
+                shortlist_width = order.len();
+            }
+        }
+        order.retain(|index| *index != best_index);
+        order.insert(0, best_index);
+    }
+
+    (
+        valid,
+        selected,
+        selected_value,
+        completed_depth,
+        stats.nodes,
+        started.elapsed().as_secs_f64() * 1000.0,
+        shortlist_width,
+    )
+}
+
 /// Evaluate one candidate on all physical final-draw worlds using the decision-scoped
 /// transposition table. Partial depths/worlds are never returned.
 pub fn evaluate_peg1_candidate_iterative_tt(
@@ -1013,10 +2384,13 @@ pub fn evaluate_peg1_candidate(
 #[cfg(test)]
 mod tests {
     use super::{
-        alphabeta, bounded_peg_alphabeta, bounded_peg_iterative_tt, classify_bound,
-        clone_for_search, history_key, legal_actions, order_actions, probe_entry, solve_exact,
-        state_key, utility, Action, BoundKind, HistoryKey, Peg1ContinuationStats,
-        Peg1TranspositionTable, TranspositionEntry,
+        action_score, alphabeta, alphabeta_until, apply_action, bounded_peg_alphabeta,
+        bounded_peg_iterative_tt, classify_bound, clone_for_search, evaluate_bounded_peg_actions,
+        evaluate_bounded_peg_root_candidates, evaluate_bounded_peg_root_candidates_broad_screen,
+        evaluate_bounded_peg_root_candidates_protected_broad_screen, history_key,
+        incomplete_root_result, legal_actions, order_actions, probe_entry, screened_root_indices,
+        solve_exact, solve_exact_bounded, state_key, utility, Action, BoundKind, HistoryKey,
+        Peg1ContinuationStats, Peg1TranspositionTable, TranspositionEntry,
     };
     use crate::board::CELLS;
     use crate::game::apply_pass;
@@ -1024,6 +2398,7 @@ mod tests {
     use crate::rules::{Tile, ENDGAME_DOUBLE};
     use crate::trie::Trie;
     use pyo3::Python;
+    use std::cmp::Reverse;
     use std::collections::HashMap;
     use std::time::{Duration, Instant};
 
@@ -1221,6 +2596,7 @@ mod tests {
             &trie,
             &mut memo,
             &mut history,
+            0,
             1000,
             1001,
             &mut nodes,
@@ -1234,6 +2610,7 @@ mod tests {
             &trie,
             &mut memo,
             &mut history,
+            0,
             -1_000_000_000,
             1_000_000_000,
             &mut nodes,
@@ -1252,6 +2629,7 @@ mod tests {
             &trie,
             &mut memo,
             &mut history,
+            0,
             -1001,
             -1000,
             &mut nodes,
@@ -1264,6 +2642,7 @@ mod tests {
             &trie,
             &mut memo,
             &mut history,
+            0,
             -1_000_000_000,
             1_000_000_000,
             &mut nodes,
@@ -1271,8 +2650,30 @@ mod tests {
         assert!(narrow >= -1000);
         assert_eq!(cached_search, oracle);
 
-        let result = solve_exact(&state, 0, lex_generation, &trie, 6).unwrap();
+        let result = solve_exact(&state, 0, lex_generation, &trie, 6, 0, 0).unwrap();
         assert_eq!(result.score_diff, oracle);
+    }
+
+    #[test]
+    fn exact_root_minimizes_when_requested_perspective_is_not_to_move() {
+        Python::initialize();
+        let trie = test_trie(&[
+            "AT", "TA", "AS", "SA", "AR", "RA", "TEA", "EAT", "ATE", "TAR", "RAT", "ART",
+        ]);
+        let state = snapshot();
+        assert_ne!(state.turn, 1);
+        let expected = oracle_value(&state, 1, &trie);
+        let result = solve_exact(&state, 1, 17, &trie, 6, 0, 0).unwrap();
+        assert_eq!(result.score_diff, expected);
+        let (bounded, complete, _) =
+            solve_exact_bounded(&state, 1, 17, &trie, 6, Duration::from_secs(30), false, 0).unwrap();
+        assert!(complete);
+        assert_eq!(bounded.score_diff, expected);
+        let (pvs_bounded, pvs_complete, _) = solve_exact_bounded(
+            &state, 1, 17, &trie, 6, Duration::from_secs(30), true, 13,
+        ).unwrap();
+        assert!(pvs_complete);
+        assert_eq!(pvs_bounded.score_diff, expected);
     }
 
     #[test]
@@ -1310,6 +2711,7 @@ mod tests {
             &trie,
             &mut memo,
             &mut cutoff_history,
+            0,
             1000,
             1001,
             &mut nodes,
@@ -1327,6 +2729,7 @@ mod tests {
             &trie,
             &mut fresh_memo,
             &mut fresh_history,
+            0,
             -1_000_000_000,
             1_000_000_000,
             &mut fresh_nodes,
@@ -1341,7 +2744,7 @@ mod tests {
             "AT", "TA", "AS", "SA", "AR", "RA", "TEA", "EAT", "ATE", "TAR", "RAT", "ART",
         ]);
         let state = snapshot();
-        let exact = solve_exact(&state, 0, 19, &trie, 6).unwrap();
+        let exact = solve_exact(&state, 0, 19, &trie, 6, 0, 0).unwrap();
         let mut stats = Peg1ContinuationStats::default();
         let bounded = bounded_peg_alphabeta(
             &state,
@@ -1497,5 +2900,314 @@ mod tests {
         assert_eq!(state.board, original.board);
         assert_eq!(state.racks, original.racks);
         assert_eq!(state.scores, original.scores);
+    }
+
+    #[test]
+    fn bounded_peg_diagnostic_returns_only_a_completed_action_value() {
+        Python::initialize();
+        let trie = test_trie(&[
+            "AT", "TA", "AS", "SA", "AR", "RA", "TEA", "EAT", "ATE", "TAR", "RAT", "ART",
+        ]);
+        let state = snapshot();
+        let action = legal_actions(&state, &trie)
+            .into_iter()
+            .find_map(|action| match action {
+                Action::Play(play) => Some(play),
+                Action::Pass => None,
+            })
+            .unwrap();
+        let key = (action.horizontal, action.placements.clone());
+        let result = evaluate_bounded_peg_actions(
+            &state,
+            &[key.clone()],
+            Duration::from_secs(30),
+            false,
+            &trie,
+        );
+        assert_eq!(result.len(), 1);
+        assert!(result[0].0);
+        assert_eq!(result[0].1, key.0);
+        assert_eq!(result[0].2, key.1);
+        assert!(result[0].3.is_some());
+        assert_eq!(result[0].4, 3);
+        assert!(result[0].6 > 0.0);
+        let salvage =
+            evaluate_bounded_peg_actions(&state, &[key], Duration::from_secs(30), true, &trie);
+        assert_eq!(salvage[0].3, result[0].3);
+        assert_eq!(salvage[0].4, 3);
+    }
+
+    #[test]
+    fn shared_root_alpha_beta_matches_independent_candidate_searches() {
+        Python::initialize();
+        let trie = test_trie(&[
+            "AT", "TA", "AS", "SA", "AR", "RA", "TEA", "EAT", "ATE", "TAR", "RAT", "ART",
+        ]);
+        let state = snapshot();
+        let candidates: Vec<_> = legal_actions(&state, &trie)
+            .into_iter()
+            .filter_map(|action| match action {
+                Action::Play(play) => Some((play.horizontal, play.placements)),
+                Action::Pass => None,
+            })
+            .take(4)
+            .collect();
+        let (valid, selected, root_value, depth, nodes, elapsed_ms) =
+            evaluate_bounded_peg_root_candidates(
+                &state,
+                &candidates,
+                Duration::from_secs(30),
+                4,
+                &trie,
+            );
+        assert!(valid.iter().all(|x| *x));
+        assert_eq!(depth, 4);
+        assert!(nodes > 0);
+        assert!(elapsed_ms > 0.0);
+        let mut independent = Vec::new();
+        let all_actions = legal_actions(&state, &trie);
+        for (index, (horizontal, placements)) in candidates.iter().enumerate() {
+            let mut child = clone_for_search(&state);
+            let play = all_actions
+                .iter()
+                .find_map(|action| match action {
+                    Action::Play(play)
+                        if play.horizontal == *horizontal && play.placements == *placements =>
+                    {
+                        Some(play.clone())
+                    }
+                    _ => None,
+                })
+                .unwrap();
+            apply_action(&mut child, &Action::Play(play), &trie).unwrap();
+            let mut table = HashMap::new();
+            let mut stats = Peg1ContinuationStats::default();
+            let value = if child.over {
+                utility(&child, state.turn)
+            } else {
+                bounded_peg_iterative_tt(
+                    &child,
+                    state.turn,
+                    &trie,
+                    3,
+                    Instant::now() + Duration::from_secs(30),
+                    &mut table,
+                    0,
+                    false,
+                    false,
+                    false,
+                    &mut stats,
+                )
+                .unwrap()
+            };
+            independent.push((value, index));
+        }
+        let (expected_value, expected_index) = independent
+            .into_iter()
+            .max_by_key(|(value, index)| (*value, Reverse(*index)))
+            .unwrap();
+        assert_eq!(root_value, Some(expected_value));
+        assert_eq!(selected, Some(candidates[expected_index].clone()));
+        let (fallback_valid, fallback_action, fallback_value, fallback_depth, _, _) =
+            evaluate_bounded_peg_root_candidates(&state, &candidates, Duration::ZERO, 4, &trie);
+        assert!(fallback_valid.iter().all(|x| *x));
+        assert_eq!(fallback_action, Some(candidates[0].clone()));
+        assert_eq!(fallback_value, None);
+        assert_eq!(fallback_depth, 0);
+
+        let (screen_valid, screen_action, screen_value, screen_depth, screen_nodes, _) =
+            evaluate_bounded_peg_root_candidates_broad_screen(
+                &state,
+                &candidates,
+                Duration::from_secs(30),
+                4,
+                candidates.len(),
+                &trie,
+            );
+        assert!(screen_valid.iter().all(|x| *x));
+        assert_eq!(screen_depth, 4);
+        assert!(screen_nodes > 0);
+        assert_eq!(screen_value, root_value);
+        assert_eq!(screen_action, selected);
+
+        let protected_keys = candidates.iter().take(1).cloned().collect::<Vec<_>>();
+        let (protected_valid, _, _, protected_depth, protected_nodes, _, protected_width) =
+            evaluate_bounded_peg_root_candidates_protected_broad_screen(
+                &state,
+                &candidates,
+                &protected_keys,
+                Duration::from_secs(30),
+                4,
+                2,
+                &trie,
+            );
+        assert!(protected_valid.iter().all(|x| *x));
+        assert_eq!(protected_depth, 4);
+        assert!(protected_nodes > 0);
+        assert!((2..=3).contains(&protected_width));
+
+        let (narrow_valid, narrow_action, _, narrow_depth, narrow_nodes, _) =
+            evaluate_bounded_peg_root_candidates_broad_screen(
+                &state,
+                &candidates,
+                Duration::from_secs(30),
+                4,
+                2,
+                &trie,
+            );
+        assert!(narrow_valid.iter().all(|x| *x));
+        assert!((1..=4).contains(&narrow_depth));
+        assert!(narrow_nodes > 0);
+        assert!(candidates.contains(&narrow_action.unwrap()));
+    }
+
+    #[test]
+    fn protected_screen_keeps_prefix_and_deduplicates_union() {
+        let selected = screened_root_indices(
+            vec![(0, 1), (1, 10), (2, 9), (3, 8), (4, 7)],
+            &[0, 1, 2, 3, 4],
+            2,
+            &[0, 1],
+        );
+        assert_eq!(selected, vec![1, 2, 0]);
+        assert_eq!(selected.iter().filter(|&&index| index == 1).count(), 1);
+
+        let all_overlap =
+            screened_root_indices(vec![(0, 10), (1, 9), (2, 8)], &[0, 1, 2], 2, &[0, 1]);
+        assert_eq!(all_overlap, vec![0, 1]);
+    }
+
+    #[test]
+    fn incomplete_result_prefers_completed_incumbent_and_keeps_safe_fallback() {
+        Python::initialize();
+        let trie = test_trie(&[
+            "AT", "TA", "AS", "SA", "AR", "RA", "TEA", "EAT", "ATE", "TAR", "RAT", "ART",
+        ]);
+        let state = snapshot();
+        let actions = legal_actions(&state, &trie);
+        let fallback_index = actions
+            .iter()
+            .enumerate()
+            .max_by_key(|(_, action)| action_score(action))
+            .map(|(index, _)| index)
+            .unwrap();
+        let fallback = &actions[fallback_index];
+        let incumbent = actions
+            .iter()
+            .enumerate()
+            .find(|(index, _)| *index != fallback_index)
+            .map(|(_, action)| action)
+            .unwrap();
+
+        let retained = incomplete_root_result(fallback, Some(incumbent), 37, 12);
+        assert_eq!(retained.score_diff, 37);
+        assert_eq!(
+            retained.best_play.as_ref().map(|p| &p.placements),
+            match incumbent {
+                Action::Play(play) => Some(&play.placements),
+                Action::Pass => None,
+            }
+        );
+        let safe = incomplete_root_result(fallback, None, 0, 0);
+        assert_eq!(safe.score_diff, 0);
+        assert_eq!(
+            safe.best_play.as_ref().map(|p| &p.placements),
+            match fallback {
+                Action::Play(play) => Some(&play.placements),
+                Action::Pass => None,
+            }
+        );
+    }
+
+    #[test]
+    fn bounded_exact_zero_budget_returns_a_legal_inexact_fallback() {
+        Python::initialize();
+        let trie = test_trie(&[
+            "AT", "TA", "AS", "SA", "AR", "RA", "TEA", "EAT", "ATE", "TAR", "RAT", "ART",
+        ]);
+        let state = snapshot();
+        let legal = legal_actions(&state, &trie);
+        let (result, complete, elapsed_ms) =
+            solve_exact_bounded(&state, 0, 1, &trie, 6, Duration::ZERO, false, 0).unwrap();
+        assert!(!complete);
+        assert!(elapsed_ms >= 0.0);
+        assert!(legal
+            .iter()
+            .any(|action| match (action, &result.best_play) {
+                (Action::Pass, None) => result.is_pass,
+                (Action::Play(play), Some(chosen)) => {
+                    !result.is_pass
+                        && play.horizontal == chosen.horizontal
+                        && play.placements == chosen.placements
+                }
+                _ => false,
+            }));
+        let (repeat, repeat_complete, _) =
+            solve_exact_bounded(&state, 0, 1, &trie, 6, Duration::ZERO, false, 0).unwrap();
+        assert!(!repeat_complete);
+        assert_eq!(
+            result
+                .best_play
+                .as_ref()
+                .map(|p| (&p.placements, p.horizontal)),
+            repeat
+                .best_play
+                .as_ref()
+                .map(|p| (&p.placements, p.horizontal)),
+        );
+    }
+
+    #[test]
+    fn bounded_exact_timeout_does_not_memoize_an_incomplete_node() {
+        Python::initialize();
+        let trie = test_trie(&[
+            "AT", "TA", "AS", "SA", "AR", "RA", "TEA", "EAT", "ATE", "TAR", "RAT", "ART",
+        ]);
+        let state = snapshot();
+        let action = legal_actions(&state, &trie).into_iter().next().unwrap();
+        let mut child = clone_for_search(&state);
+        apply_action(&mut child, &action, &trie).unwrap();
+        let mut memo = HashMap::new();
+        let mut nodes = 0;
+        let value = alphabeta_until(
+            &child,
+            0,
+            1,
+            &trie,
+            &mut memo,
+            &mut HashMap::new(),
+            i32::MIN / 2,
+            i32::MAX / 2,
+            &mut nodes,
+            Instant::now(),
+        );
+        assert!(value.is_none());
+        assert!(memo.is_empty());
+    }
+
+    #[test]
+    fn bounded_exact_completion_matches_uncapped_solver() {
+        Python::initialize();
+        let trie = test_trie(&[
+            "AT", "TA", "AS", "SA", "AR", "RA", "TEA", "EAT", "ATE", "TAR", "RAT", "ART",
+        ]);
+        let state = snapshot();
+        let exact = solve_exact(&state, 0, 1, &trie, 6, 0, 0).unwrap();
+        let (bounded, complete, elapsed_ms) =
+            solve_exact_bounded(&state, 0, 1, &trie, 6, Duration::from_secs(30), false, 0).unwrap();
+        assert!(complete);
+        assert!(elapsed_ms > 0.0);
+        assert_eq!(bounded.score_diff, exact.score_diff);
+        assert_eq!(bounded.is_pass, exact.is_pass);
+        assert_eq!(
+            bounded
+                .best_play
+                .as_ref()
+                .map(|p| (&p.placements, p.horizontal)),
+            exact
+                .best_play
+                .as_ref()
+                .map(|p| (&p.placements, p.horizontal)),
+        );
     }
 }

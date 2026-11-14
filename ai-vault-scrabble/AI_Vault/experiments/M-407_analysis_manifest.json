@@ -1,0 +1,154 @@
+{
+  "schema_version": 1,
+  "experiment_id": "M-407",
+  "status": "NO_GO_COMPUTE_GATE_FAILED",
+  "interpretation_limit": "Five-game screen; positive paired result is not strength evidence because the frozen compute-matching gate failed.",
+  "seeds": [
+    20267130,
+    20267131,
+    20267132,
+    20267133,
+    20267134
+  ],
+  "m310": {
+    "control_pass": true,
+    "control_games": 5,
+    "control_unseen_checks": 56,
+    "treatment_pass": true,
+    "treatment_games": 5,
+    "treatment_unseen_checks": 59
+  },
+  "control": {
+    "mean_spread": -16.8,
+    "score_rate": 0.4,
+    "wdl": [
+      2,
+      0,
+      3
+    ],
+    "decision_ms_per_decision": 5448.704,
+    "depth2_full_trials": 40161,
+    "depth2_fallback_trials": 9711,
+    "deadline_overruns": 27,
+    "deadline_overrun_ms": 33957.627
+  },
+  "treatment": {
+    "mean_spread": 35.8,
+    "score_rate": 0.6,
+    "wdl": [
+      3,
+      0,
+      2
+    ],
+    "decision_ms_per_decision": 4804.723,
+    "posterior_updates": 48,
+    "posterior_fallbacks": 11,
+    "posterior_particles": 3224,
+    "posterior_seconds": 11.836362,
+    "depth2_full_trials": 40490,
+    "depth2_fallback_trials": 7222,
+    "deadline_overruns": 23,
+    "deadline_overrun_ms": 25376.123
+  },
+  "compute_relative_difference": -0.11818975668342413,
+  "frozen_compute_gate_abs_max": 0.05,
+  "paired_spread_deltas": [
+    11,
+    1,
+    30,
+    41,
+    180
+  ],
+  "paired_mean_spread_delta": 52.6,
+  "paired_t95_ci": [
+    -37.941913982426705,
+    143.1419139824267
+  ],
+  "noncrushing_pass": true,
+  "compute_gate_pass": false,
+  "conditional_followup_run": false,
+  "next_seed_pointer": 20267135,
+  "lexicon_path_alias_resolved_equal": true,
+  "files": [
+    {
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-407_native_budgeted_posterior_fresh_screen_preregistration.md",
+      "sha256": "ab97d08b18e7eeed1cba1309be7d1380090baca0ae6b4517c7e3081baa888c30"
+    },
+    {
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-407_implementation_freeze.json",
+      "sha256": "30825c237af7403119e14eae10670e7c58f287d2a2ea2ecae47daffcf8123e36"
+    },
+    {
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-407_native_budgeted_posterior_fresh_screen_results.md",
+      "sha256": "ade8cbc11c21d6eb845b18838ffabb06fbb9c0fd187b80144175daa6c1db04fe"
+    },
+    {
+      "path": "ai-vault-scrabble/AI_Vault/experiments/bench-external/M-407_control_20267130_5games.json",
+      "sha256": "92be6f1951062e1ff6a9366d119cdf05f17455f46f4c788b6509be31a83da83d"
+    },
+    {
+      "path": "ai-vault-scrabble/AI_Vault/experiments/bench-external/M-407_treatment_20267130_5games.json",
+      "sha256": "72a0acbe5c7424a542702b4e7c6672156ba4533256cfe3556b6a4b08d20d6df0"
+    },
+    {
+      "path": "ai-vault-scrabble/AI_Vault/experiments/traces/M-407_control_20267130.jsonl",
+      "sha256": "efda8242f8cb81d07dfc28ac7e5e4e57478727d7489bd37bcb48698d8b4bf24e"
+    },
+    {
+      "path": "ai-vault-scrabble/AI_Vault/experiments/traces/M-407_treatment_20267130.jsonl",
+      "sha256": "3ab752cd2b5ba8c62ab4048d8cf312bfc7b7132e63e58851f2a9bd4c94bc659f"
+    },
+    {
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-310_live_data_audit_20267130_M407_control.json",
+      "sha256": "5f5dfc52a4ee4c05fe2b884af6e6fc158c29092b687a08bebbc15e6e9cc29729"
+    },
+    {
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-310_live_data_audit_20267130_M407_treatment.json",
+      "sha256": "4786e07bb1467031a0fc940d2b33cbc85026f5bee944d9f2c6ab595100ba6ed4"
+    },
+    {
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-402_batched_softmax_fresh_screen_preregistration.md",
+      "sha256": "c3b9368e35326c0cccf2bec5fb7a35505471e4f5d843d4e6c6f8d0b3a2c06407"
+    },
+    {
+      "path": "mitsake/scripts/ex043_macondo_panel.py",
+      "sha256": "bc6426b514047eb558fc2dddf62952c980af3d42a77e1642f9ef8cc6206c5405"
+    },
+    {
+      "path": "mitsake/scripts/m310_live_data_audit.py",
+      "sha256": "719c2135d712ccce5a6983ea4010f6dc2c3a812dd6dccfb309c1fc9204b5a124"
+    },
+    {
+      "path": "mitsake/scrabble_engine/agents.py",
+      "sha256": "e883e647e6ca28fa4c1567bb1ac512a72c716b6bc19d08d8c29697da841fecaa"
+    },
+    {
+      "path": "mitsake/scrabble_engine/opponent_belief.py",
+      "sha256": "577debe4fe507f40b7fcefd097e2c0d3c5f2e6e7a502b4fae8efbafd80479306"
+    },
+    {
+      "path": "mitsake/scrabble_engine/native_bridge.py",
+      "sha256": "4a4633a3e59c9ee7a8db2fbc357c2a3939b1edeee0070c8fb62c65580eccd114"
+    },
+    {
+      "path": "mitsake/scrabble_native/src/lib.rs",
+      "sha256": "e58210f271fe32b844e9b3b923e4f44cc7f775527df31d6970b3401fe5cd6091"
+    },
+    {
+      "path": "mitsake/.venv/Lib/site-packages/scrabble_native/scrabble_native.cp313-win_amd64.pyd",
+      "sha256": "c6e32c09e231bdc2adbfdb5228a30187dd73adf0b1158410dc026991866ef56d"
+    },
+    {
+      "path": "mitsake/lexicons/nwl23.txt",
+      "sha256": "fe303b9bee29cfe56415913e8c16bdc7c457631297bb1b74d242b16461dd540b"
+    },
+    {
+      "path": ".tools/macondo-v0.13.8/macondo.exe",
+      "sha256": "19ebb9088898d76bb34fa419949620e3c6ae23c718fca008905f46b8e3435330"
+    },
+    {
+      "path": ".tools/macondo-cgp-bot.exe",
+      "sha256": "ac5aced7a012e834bdc17396c8f4d0b2846df1798d6605f2a7eaec4883b91264"
+    }
+  ]
+}

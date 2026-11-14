@@ -1,0 +1,399 @@
+{
+  "schema_version": 1,
+  "experiment_id": "M-402-control-screen",
+  "integrity_pass": true,
+  "summary": {
+    "games_with_lead_erased_reply": {
+      "successes": 4,
+      "games": 5,
+      "rate": 0.8,
+      "wilson_95_ci": [
+        0.3755,
+        0.9638
+      ]
+    },
+    "games_with_70plus_reply": {
+      "successes": 3,
+      "games": 5,
+      "rate": 0.6,
+      "wilson_95_ci": [
+        0.2307,
+        0.8824
+      ]
+    },
+    "games_with_adjacent_reply_sum_100plus": {
+      "successes": 4,
+      "games": 5,
+      "rate": 0.8,
+      "wilson_95_ci": [
+        0.3755,
+        0.9638
+      ]
+    },
+    "scheduled_games": 5,
+    "completed_valid_games": 5,
+    "excluded_games": [],
+    "trace_rows": 120,
+    "valid_search_turns": 59,
+    "unseen_multiset_checks_passed": 59,
+    "privacy_violations": [],
+    "final_spread_mean": -55.6,
+    "final_spread_t_95_ci": [
+      -192.9000732037678,
+      81.7000732037678
+    ],
+    "score_rate": 0.2,
+    "game_losses": 4,
+    "reply_score_count": 59,
+    "reply_scores": [
+      74,
+      98,
+      30,
+      16,
+      20,
+      33,
+      86,
+      30,
+      35,
+      18,
+      22,
+      37,
+      70,
+      36,
+      17,
+      87,
+      32,
+      27,
+      26,
+      77,
+      36,
+      38,
+      15,
+      44,
+      11,
+      10,
+      11,
+      35,
+      26,
+      20,
+      0,
+      30,
+      17,
+      15,
+      69,
+      24,
+      93,
+      45,
+      22,
+      13,
+      71,
+      19,
+      93,
+      26,
+      28,
+      32,
+      36,
+      63,
+      45,
+      31,
+      19,
+      39,
+      49,
+      36,
+      0,
+      19,
+      22,
+      67,
+      16
+    ],
+    "reply_scores_by_bag_bin": {
+      "61+": [
+        74,
+        98,
+        37,
+        70,
+        15,
+        44,
+        11,
+        10,
+        93,
+        45,
+        63,
+        45
+      ],
+      "31-60": [
+        30,
+        16,
+        20,
+        36,
+        17,
+        87,
+        32,
+        11,
+        35,
+        26,
+        20,
+        22,
+        13,
+        71,
+        19,
+        31,
+        19,
+        39,
+        49
+      ],
+      "15-30": [
+        33,
+        86,
+        27,
+        26,
+        0,
+        30,
+        17,
+        93,
+        26,
+        36,
+        0,
+        19
+      ],
+      "0-14": [
+        30,
+        35,
+        18,
+        22,
+        77,
+        36,
+        38,
+        15,
+        69,
+        24,
+        28,
+        32,
+        36,
+        22,
+        67,
+        16
+      ]
+    },
+    "games": [
+      {
+        "seed": 20267100,
+        "game_index": 0,
+        "final_spread": -32,
+        "reply_scores": [
+          74,
+          98,
+          30,
+          16,
+          20,
+          33,
+          86,
+          30,
+          35,
+          18,
+          22
+        ],
+        "lead_erased": true,
+        "reply_ge70": true,
+        "adjacent_reply_sum_ge100": true,
+        "bag_bin_reply_scores": {
+          "61+": [
+            74,
+            98
+          ],
+          "31-60": [
+            30,
+            16,
+            20
+          ],
+          "15-30": [
+            33,
+            86
+          ],
+          "0-14": [
+            30,
+            35,
+            18,
+            22
+          ]
+        }
+      },
+      {
+        "seed": 20267101,
+        "game_index": 1,
+        "final_spread": -85,
+        "reply_scores": [
+          37,
+          70,
+          36,
+          17,
+          87,
+          32,
+          27,
+          26,
+          77,
+          36,
+          38
+        ],
+        "lead_erased": true,
+        "reply_ge70": true,
+        "adjacent_reply_sum_ge100": true,
+        "bag_bin_reply_scores": {
+          "61+": [
+            37,
+            70
+          ],
+          "31-60": [
+            36,
+            17,
+            87,
+            32
+          ],
+          "15-30": [
+            27,
+            26
+          ],
+          "0-14": [
+            77,
+            36,
+            38
+          ]
+        }
+      },
+      {
+        "seed": 20267102,
+        "game_index": 2,
+        "final_spread": 92,
+        "reply_scores": [
+          15,
+          44,
+          11,
+          10,
+          11,
+          35,
+          26,
+          20,
+          0,
+          30,
+          17,
+          15,
+          69,
+          24
+        ],
+        "lead_erased": true,
+        "reply_ge70": false,
+        "adjacent_reply_sum_ge100": false,
+        "bag_bin_reply_scores": {
+          "61+": [
+            15,
+            44,
+            11,
+            10
+          ],
+          "31-60": [
+            11,
+            35,
+            26,
+            20
+          ],
+          "15-30": [
+            0,
+            30,
+            17
+          ],
+          "0-14": [
+            15,
+            69,
+            24
+          ]
+        }
+      },
+      {
+        "seed": 20267103,
+        "game_index": 3,
+        "final_spread": -215,
+        "reply_scores": [
+          93,
+          45,
+          22,
+          13,
+          71,
+          19,
+          93,
+          26,
+          28,
+          32,
+          36
+        ],
+        "lead_erased": false,
+        "reply_ge70": true,
+        "adjacent_reply_sum_ge100": true,
+        "bag_bin_reply_scores": {
+          "61+": [
+            93,
+            45
+          ],
+          "31-60": [
+            22,
+            13,
+            71,
+            19
+          ],
+          "15-30": [
+            93,
+            26
+          ],
+          "0-14": [
+            28,
+            32,
+            36
+          ]
+        }
+      },
+      {
+        "seed": 20267104,
+        "game_index": 4,
+        "final_spread": -38,
+        "reply_scores": [
+          63,
+          45,
+          31,
+          19,
+          39,
+          49,
+          36,
+          0,
+          19,
+          22,
+          67,
+          16
+        ],
+        "lead_erased": true,
+        "reply_ge70": false,
+        "adjacent_reply_sum_ge100": true,
+        "bag_bin_reply_scores": {
+          "61+": [
+            63,
+            45
+          ],
+          "31-60": [
+            31,
+            19,
+            39,
+            49
+          ],
+          "15-30": [
+            36,
+            0,
+            19
+          ],
+          "0-14": [
+            22,
+            67,
+            16
+          ]
+        }
+      }
+    ]
+  }
+}

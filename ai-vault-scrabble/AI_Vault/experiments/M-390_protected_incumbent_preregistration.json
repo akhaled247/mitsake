@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "experiment_id": "M-390",
+  "hypothesis": "Protecting the best incumbent among the current 12 candidates while scouting eight immediately adjacent outside-pool challengers can capture occasional candidate-support gains without diluting the 96-call budget across 48 candidates.",
+  "design": "same-state mechanism diagnostic on M-386 public roots; legacy depth-2 evaluator; no panel/hidden information inputs",
+  "roots": 40,
+  "candidate_pool": "first 48 equity_score_union moves, narrow core first12, challengers ranks13-20",
+  "arms": [
+    "narrow12 paired sequential baseline",
+    "protected incumbent plus 8 challengers"
+  ],
+  "budget_per_arm": 96,
+  "baseline_schedule": {
+    "active": [
+      12,
+      6,
+      3,
+      2
+    ],
+    "rounds": [
+      2,
+      4,
+      8,
+      12
+    ]
+  },
+  "protected_schedule": {
+    "core_candidates": 12,
+    "core_rounds": 4,
+    "core_calls": 48,
+    "challengers": 8,
+    "challenger_rounds": 3,
+    "challenger_calls": 24,
+    "protected_finalists": "best core incumbent plus best 3 challengers",
+    "final_rounds": 6,
+    "finalists": 4,
+    "final_calls": 24
+  },
+  "holdout_worlds": 64,
+  "holdout_candidates": 48,
+  "primary": "protected minus narrow paired-sequential mean holdout simple regret against 48-candidate oracle",
+  "bootstrap": {
+    "resamples": 10000,
+    "seed": 3900001
+  },
+  "signal_rule": "mean <= -1 point and bootstrap 95% upper endpoint < 0",
+  "minimum_complete_roots": 30,
+  "limits": {
+    "root_timeout_seconds": 120,
+    "analysis_cap_seconds": 7200,
+    "no_retries": true
+  },
+  "falsification": "primary gate fails; <30 complete roots inconclusive; candidate parity/legality, exact budget, stream independence or provenance failure invalidates",
+  "inputs": "M-386 public trace plus M-310 audit only; no panel results, hidden racks, future draws or M-389 root outcomes. All M-390 random streams independently derived.",
+  "interpretation_limit": "Mechanism-only evidence on reused positions; 64-world finite holdout; no strength or promotion inference. Fresh-position confirmation required before any competitive screen.",
+  "freeze_requirements": [
+    "runner/tests",
+    "M-388 helper and frozen evaluator sources",
+    "M-386 trace/audit hashes",
+    "NWL23/release extension",
+    "this protocol"
+  ]
+}

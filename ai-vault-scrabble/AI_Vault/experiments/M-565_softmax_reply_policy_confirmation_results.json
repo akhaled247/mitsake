@@ -1,0 +1,56 @@
+{
+  "experiment_id": "M-565",
+  "status": "PASS_MINIMUM_COHORT",
+  "interpretation": "prospective action-likelihood confirmation only; no strength claim",
+  "dataset": "M565 fresh cohort; Macondo v0.13.9 SIMMING_BOT 12-second context",
+  "turn_stream_sha256": "6813417710fb86113b9005d658436a324dad97b7459388ed8eeeb3309ec16318",
+  "plays": 237,
+  "exchanges_excluded": 17,
+  "terminal_playout_settlements_separated": 14,
+  "fixed_models": {
+    "treatment": "softmax(static_equity / 4)",
+    "control": "softmax(score / 8)"
+  },
+  "primary": {
+    "mean_per_game_heldout_loglikelihood_gain_nats_per_play": 0.483393979368997,
+    "game_cluster_bootstrap_ci95": [
+      0.30101701418771737,
+      0.6548423594123983
+    ],
+    "support_lower_ci_gt_0_05": true,
+    "falsification_upper_ci_le_0": false
+  },
+  "descriptives": {
+    "mean_treatment_log_probability": -3.809986856762884,
+    "mean_control_log_probability": -4.293779843035409,
+    "mean_immediate_score_regret": 13.784810126582279,
+    "median_immediate_score_regret": 9.0,
+    "games_with_positive_mean_gain": 17
+  },
+  "per_game_mean_loglikelihood_gain": {
+    "0": 0.34987266584588544,
+    "1": 0.12508665350403914,
+    "2": 0.4562709126941368,
+    "3": 0.7052847522229225,
+    "4": 0.6696747736504576,
+    "5": 0.8276017103062449,
+    "6": 0.7353517279702779,
+    "7": 0.9552026945117122,
+    "8": 0.3522026260382703,
+    "9": 0.6430397371946265,
+    "10": 0.052249981476850386,
+    "11": 1.019926808224976,
+    "12": -0.11333933920899208,
+    "13": -0.04265410079291124,
+    "14": 1.073321967545935,
+    "15": 0.5966285007668237,
+    "16": 0.033259811011632334,
+    "17": 0.7173117017090526,
+    "18": -0.3891271522773613,
+    "19": 0.9007131549853616
+  },
+  "inputs_sha256": {
+    "turns": "6813417710fb86113b9005d658436a324dad97b7459388ed8eeeb3309ec16318"
+  },
+  "elapsed_seconds": 36.92638700013049
+}

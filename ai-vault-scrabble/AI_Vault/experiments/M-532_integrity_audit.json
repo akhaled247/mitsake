@@ -1,0 +1,20 @@
+{
+  "experiment_id": "M-532",
+  "audit_status": "PASS",
+  "frozen_inputs": 52,
+  "mismatches": [],
+  "result_status": "BUDGETED_HELPER_GATE_FAILED",
+  "registered_timing_gate_passed": false,
+  "artifact_sha256": {
+    "M-532_implementation_freeze.json": "fd9f770ec5f3bf0a29f107d0ff6aad34bbf7ec3380e97e7dba537183a9f19674",
+    "M-532_macondo_inference_budget_probe.json": "266a6686cda9b284b5237b38037061519afdba55dc2640b5feb4b17f647e3387",
+    "M-532_macondo_inference_budget_probe_results.md": "bc78dae34e8fdf4db7ba4d0f4efcb546efba34dc77a6b9b7f284776d47b3ca7f",
+    "M-532_macondo_inference_budget_helper_preregistration.md": "5bdb776aaea7434f959ec9c95cdb7c33535407035cc74e65a7ccaa2e764b5acd"
+  },
+  "notes": [
+    "All 52 frozen inputs matched before run.",
+    "CGO_ENABLED=0 isolated helper; no C compiler was discoverable.",
+    "All budgeted calls returned, but all nine exceeded the preregistered 3.000s process-wall cutoff. Do not reinterpret the gate.",
+    "No competitive seed block consumed; fixed state reused by preregistration."
+  ]
+}

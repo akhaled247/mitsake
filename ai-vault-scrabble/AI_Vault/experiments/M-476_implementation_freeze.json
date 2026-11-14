@@ -1,0 +1,179 @@
+{
+  "schema_version": 1,
+  "experiment_id": "M-476",
+  "status": "FROZEN_BEFORE_GAME_COLLECTION",
+  "procedure": {
+    "screen_seeds": [
+      20268148,
+      20268149,
+      20268150,
+      20268151,
+      20268152
+    ],
+    "confirm_seeds_reserved_conditional": [
+      20268153,
+      20268154,
+      20268155,
+      20268156,
+      20268157,
+      20268158,
+      20268159,
+      20268160,
+      20268161,
+      20268162,
+      20268163,
+      20268164,
+      20268165,
+      20268166,
+      20268167,
+      20268168,
+      20268169,
+      20268170,
+      20268171,
+      20268172
+    ],
+    "guardrail_seeds_reserved_conditional": [
+      20268173,
+      20268174,
+      20268175,
+      20268176,
+      20268177
+    ],
+    "games_per_arm": 5,
+    "combined_cap_seconds": 7200,
+    "control": "uniform opponent rack",
+    "treatment": "observed_play_softmax_native_budgeted_posterior",
+    "particles": 64,
+    "temperature": 3.0,
+    "posterior_budget_ms": 500,
+    "decision_deadline_ms": 6000,
+    "reserve_ms": 250,
+    "rollout_cap_ms": 6000,
+    "trials": 48,
+    "candidates": 12,
+    "seeded_macondo_threads": 16,
+    "macondo_master_seed": "4d34373600000000000000000000000000000000000000000000000000000000"
+  },
+  "preflight": {
+    "focused_tests": "tests/test_ex279_softmax_posterior.py tests/test_observed_play_posterior.py",
+    "focused_test_result": "20 passed",
+    "py_compile": "passed",
+    "panel_and_supervisor_cli": "passed",
+    "helper_override_and_seeded_provenance": "verified in M472/M473; M476 helper binary frozen",
+    "no_game_outputs_at_freeze": true
+  },
+  "runtime": {
+    "python": "3.13.14 (tags/v3.13.14:fd17997, Jun 10 2026, 13:03:48) [MSC v.1944 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "processor": "AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD",
+    "macondo_version": "v0.13.8",
+    "opponent": "macondo-simming/SIMMING_BOT"
+  },
+  "files": [
+    {
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-476_native_deadline_posterior_screen_preregistration.md",
+      "sha256": "f33aa74d23b8cd941ae156cb7bd00b9f0635626fe15d3a779cebd81741fa9b24",
+      "size_bytes": 4860
+    },
+    {
+      "path": "mitsake/scripts/m476_seeded_posterior_screen_supervisor.py",
+      "sha256": "33c4c46b5cdcfa60ee08b6b53e7044f17d32266fab3bc6bba59db0c10d51ed60",
+      "size_bytes": 5717
+    },
+    {
+      "path": "mitsake/scripts/ex043_macondo_panel.py",
+      "sha256": "cbb6b919adc71c347fb294367dbeafc9468ab5e3afc7462448847539f766a1e9",
+      "size_bytes": 30801
+    },
+    {
+      "path": "mitsake/scripts/m310_candidate_audit.py",
+      "sha256": "bf6af16954ffb99bebd02ad61e1ded91dacc4fa785228ed4aeea69dd08163f7a",
+      "size_bytes": 13072
+    },
+    {
+      "path": "mitsake/scrabble_engine/agents.py",
+      "sha256": "3082bb89bb4bcec283cfa9cadda298692ddccb455e28abe6050a5dc677ddeb30",
+      "size_bytes": 139306
+    },
+    {
+      "path": "mitsake/scrabble_engine/opponent_belief.py",
+      "sha256": "577debe4fe507f40b7fcefd097e2c0d3c5f2e6e7a502b4fae8efbafd80479306",
+      "size_bytes": 60723
+    },
+    {
+      "path": "mitsake/scrabble_engine/native_bridge.py",
+      "sha256": "ff4159c1efa3d9ef6babd38d23597e53f084200df2fefade51af86c667e3b55f",
+      "size_bytes": 54803
+    },
+    {
+      "path": "mitsake/scrabble_native/src/lib.rs",
+      "sha256": "63c6121f007fba26e9ce3c9f5a979d52fa948dbea2224585d26f4319c9c89187",
+      "size_bytes": 74239
+    },
+    {
+      "path": "mitsake/scrabble_native/src/search.rs",
+      "sha256": "d8f0bb12b5d1d7d74942f423b00aab0be1e201f219b7a0fb511b60af5ef04332",
+      "size_bytes": 337152
+    },
+    {
+      "path": "mitsake/tests/test_ex279_softmax_posterior.py",
+      "sha256": "7b7c0bb82755a32ef8cc7878385187068d7648dd73aae86a0bb89451b8714294",
+      "size_bytes": 12867
+    },
+    {
+      "path": "mitsake/tests/test_observed_play_posterior.py",
+      "sha256": "f2b5d85cc5ca89bf48f24c41b0dde6b8974d66f3c2e46c7b467d71efefa36d92",
+      "size_bytes": 10624
+    },
+    {
+      "path": "mitsake/.venv/Lib/site-packages/scrabble_native/scrabble_native.cp313-win_amd64.pyd",
+      "sha256": "961c64b6937f34353ca1a38c83cf45e69f21aab5ba22d9ac9197d35bb1ec6b83",
+      "size_bytes": 2159616
+    },
+    {
+      "path": "mitsake/lexicons/nwl23.txt",
+      "sha256": "fe303b9bee29cfe56415913e8c16bdc7c457631297bb1b74d242b16461dd540b",
+      "size_bytes": 2476609
+    },
+    {
+      "path": ".tools/macondo-cgp-bot-seeded.exe",
+      "sha256": "e068ae35a64d9536e2f6e5c3a819c891fba80630a864df64ccbe6ae3eb2eb19c",
+      "size_bytes": 39232512
+    },
+    {
+      "path": ".tools/macondo-v0.13.8/macondo.exe",
+      "sha256": "19ebb9088898d76bb34fa419949620e3c6ae23c718fca008905f46b8e3435330",
+      "size_bytes": 67495424
+    },
+    {
+      "path": ".tools/macondo-v0.13.8/data/lexica/NWL23.wmp",
+      "sha256": "214a46d74fb6540fec309c4181b14ebd8f1c019cec76d7373d3c412cb08fc187",
+      "size_bytes": 128361169
+    },
+    {
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-402_batched_softmax_fresh_screen_preregistration.md",
+      "sha256": "c3b9368e35326c0cccf2bec5fb7a35505471e4f5d843d4e6c6f8d0b3a2c06407",
+      "size_bytes": 5113
+    },
+    {
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-402_batched_softmax_fresh_screen_results.md",
+      "sha256": "ce45733d522785e27d54135a9fa3c13b006103d70a7f539db4fb64cf5637db82",
+      "size_bytes": 2743
+    },
+    {
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-406_native_deadline_posterior_preregistration.md",
+      "sha256": "9f2ff98b9065b3e8f249ec2b6b68202bb7261985bd22159994cd8f1532c65462",
+      "size_bytes": 3376
+    },
+    {
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-406_native_deadline_posterior_results.md",
+      "sha256": "af7a2b5fe4e8bc54624155bedce63151e3cddc3e5701007af470a6fc5b67adfc",
+      "size_bytes": 3103
+    },
+    {
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-406_implementation_freeze.json",
+      "sha256": "af2a15d2c8c76d964538ce498847dc8e5711de8ef2657f2b59b8699c7e4be32a",
+      "size_bytes": 3648
+    }
+  ]
+}

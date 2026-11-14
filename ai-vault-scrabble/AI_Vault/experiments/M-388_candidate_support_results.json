@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "experiment_id": "M-388",
+  "status": "INCONCLUSIVE_EXECUTION_FEASIBILITY_FAILURE",
+  "interpretation_limit": "No candidate-support estimate; registered completion and minimum-root gate were not met.",
+  "selected_roots": 40,
+  "complete_roots": 0,
+  "incomplete_roots": [
+    {
+      "kind": "timeout",
+      "root_index": 1,
+      "seed": 20266819,
+      "game_index": 0,
+      "reason": "M-388 root exceeded the frozen 120-second cap"
+    },
+    {
+      "kind": "timeout",
+      "root_index": 2,
+      "seed": 20266820,
+      "game_index": 1,
+      "reason": "M-388 root exceeded the frozen 120-second cap"
+    },
+    {
+      "kind": "interrupted",
+      "root_index": 2,
+      "reason": "execution stopped after root 1 hit frozen 120-second cap; no retry"
+    }
+  ],
+  "not_started_roots": 38,
+  "root1_elapsed_capped_seconds": 120,
+  "root1_kind": "timeout",
+  "root2_kind": "interrupted",
+  "per_root_expected_holdout_evaluations": 12288,
+  "registered_root_cap_seconds": 120,
+  "minimum_complete_roots": 30,
+  "primary_mean_regret_delta": null,
+  "primary_bootstrap_95": null,
+  "primary_signal_observed": false,
+  "reason": "M-387 measured 6,912 native fixed-world evaluations in 181.936 seconds for one comparable root. M-388 requires 12,288 holdout evaluations plus 192 discovery evaluations per root. The first registered root timed out at 120 seconds. The run was stopped without retry rather than spend the two-hour cap on a design that cannot reach 30 complete roots at observed cost.",
+  "provenance": {
+    "trace_sha256": "9e19b76bc058db0492570418110d33b795d4e131732f626ffaeb346e50ba2ea6",
+    "audit_sha256": "b443fbc18e7cc006d8b00dc75c75da3c6c31195943d432bade5a3d7183ed3345",
+    "progress_sha256": "ce611e33ac0cb3b08af5a5c59856f41b7d400da6ac9ba00973e1afde9b776842",
+    "freeze_sha256": "b5b4457993f6cb9b43c16bb92626a29b50581dc837d00ac56f07540d8957cae1",
+    "preregistration_json_sha256": "98b157df79ca9a29bd220708cca056ea6cd75f873431eaad60e546206644bb74",
+    "preregistration_markdown_sha256": "7e8c6fa593e5f81349176ca4087853af6f1a8fadc9fcff666959ea94d384f2e7",
+    "runner_sha256": "413de08b2703a160b76ba1f8bfb4de486c9be0e5da8f5f38ba36b9f834490d73",
+    "test_sha256": "f4c6ae55c94a060b208655d272677a87271689033c3ef732e072afc440c56099"
+  }
+}

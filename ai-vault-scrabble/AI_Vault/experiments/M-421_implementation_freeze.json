@@ -1,0 +1,85 @@
+{
+  "experiment_id": "M-421",
+  "frozen_before_tests_and_replay": true,
+  "git_head": "d27488954d531b90a8911a65254953400e0b6239",
+  "worktree_preexisting_dirty": true,
+  "preregistration": {
+    "path": "ai-vault-scrabble/AI_Vault/experiments/M-421_deadline_aware_exact_endgame_preregistration.md",
+    "sha256": "baa65ca5cf7729cb1462779f770b6a9738b5f69e11933cde6f2737eae57ef206",
+    "bytes": 4148
+  },
+  "implementation": [
+    {
+      "path": "mitsake/scrabble_native/src/endgame.rs",
+      "sha256": "54e9e5ead82892e394d4fd5c1eb2060b7fd273b6f705c80fd1d0a1929242b5f4",
+      "bytes": 72093
+    },
+    {
+      "path": "mitsake/scrabble_native/src/lib.rs",
+      "sha256": "6ff52cdc85ffaecd55ce096094e885acb025c96e5cac9593f80e30df3cad2ffb",
+      "bytes": 69231
+    },
+    {
+      "path": "mitsake/scrabble_engine/agents.py",
+      "sha256": "41b010e10c0715aa704b4825579a1e2159ac416299f37f4f710a86a2ff19a456",
+      "bytes": 138984
+    },
+    {
+      "path": "mitsake/scrabble_engine/native_bridge.py",
+      "sha256": "2b9e1f27936e71e2c56a1bfba7e3dadc828a633bb372017fa7e18edbce7e675d",
+      "bytes": 54217
+    },
+    {
+      "path": "mitsake/scrabble_engine/search_stats.py",
+      "sha256": "3cafda4fbc85a87d210a3bfbf7267fd860d0d7c20d686ceeb56531d20eb40605",
+      "bytes": 18182
+    },
+    {
+      "path": "mitsake/scripts/m421_deadline_aware_exact_endgame.py",
+      "sha256": "04345f05194e020048c64198bcdab86fe792ec37b4593247beae9ec50e70e467",
+      "bytes": 5721
+    }
+  ],
+  "source_and_protocol": [
+    {
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-421_timed_search_source_note.md",
+      "sha256": "73c41d02fa97d8b56500e38a138d87fc2cc27062b31eb61afee931f8913eb01e",
+      "bytes": 1409
+    }
+  ],
+  "runtime": {
+    "python": "3.13.14 (tags/v3.13.14:fd17997, Jun 10 2026, 13:03:48) [MSC v.1944 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "rustc": "rustc 1.99.0 (b940084d7 2026-09-28)",
+    "cargo": "cargo 1.99.0 (5f94df478 2026-08-27)",
+    "maturin": "maturin 1.15.0",
+    "external_source_commit": "def601cc156f7d41f9ddea76d74515eddf232aaf",
+    "embedded_pythonhome": "C:/Program Files/WindowsApps/PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0"
+  },
+  "protocol": {
+    "decision_budget_ms": 6000,
+    "reserve_ms": 250,
+    "exact_search_max_ms": 5750,
+    "states": [
+      [
+        20267171,
+        10
+      ],
+      [
+        20267202,
+        13
+      ],
+      [
+        20267238,
+        12
+      ]
+    ],
+    "repetitions": 3,
+    "allowed_splits": [
+      "training",
+      "validation"
+    ],
+    "test_split_opened": false
+  },
+  "amendment": "Runner now asserts the registered 6.25s wall ceiling, consistency of exact/fallback flags, and exact-oracle equality for completed results; it records actual total wall time. These checks were added before any M421 replay."
+}

@@ -1,0 +1,18 @@
+{
+  "experiment_id": "M-446",
+  "status": "SOURCE_CONFIRMATION_PASS",
+  "games_per_policy": 30,
+  "seeds": [20267535, 20267564],
+  "elapsed_seconds": {"total": 810.537, "greedy": 104.701, "equity": 118.119, "mobility": 583.146},
+  "qualifying_game_groups": {"greedy": "4/30", "equity": "11/30", "mobility": "20/30"},
+  "high_branch_rows": {"greedy": 4, "equity": 13, "mobility": 47},
+  "paired_tests": {
+    "mobility_vs_greedy": {"mobility_only": 17, "control_only": 1, "p_one_sided_exact_mcnemar": 0.000072479248046875, "p_holm_adjusted": 0.00014495849609375},
+    "mobility_vs_equity": {"mobility_only": 14, "control_only": 5, "p_one_sided_exact_mcnemar": 0.0317840576171875, "p_holm_adjusted": 0.0317840576171875}
+  },
+  "confirmation_gate": {"mobility_groups_at_least_12_of_30": true, "significant_vs_both_controls_after_holm": true, "pass": true},
+  "validation_test_opened": false,
+  "action_value_outcome_analysis": false,
+  "strength_claim": false,
+  "decision": "Confirmed a source-generation effect only. Proceed to fresh M431 public-state cohort collection and audit; unlock move-regret evaluation only if the preregistered validation group minimum is met. No engine, champion, default, or EX-182 change."
+}

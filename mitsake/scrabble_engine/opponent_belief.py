@@ -42,6 +42,12 @@ class RackPosterior:
     resample_move_eligible: bool = False
     draw_conditioned_eligible: bool = False
     draw_conditioned_full_update: bool = False
+    adaptive_batches: int = 0
+    adaptive_stop_reason: str | None = None
+    # Populated only by explicitly opted-in diagnostics. These are never a
+    # valid posterior unless `updated` is true (deadline partials stay false).
+    diagnostic_partial_particles: tuple[tuple[tuple[str, ...], float], ...] = ()
+    diagnostic_proposal_counts: tuple[tuple[tuple[str, ...], int], ...] = ()
 
 
 @dataclass(frozen=True)
@@ -668,8 +674,32 @@ def _move_likelihood(
     *,
     lexicon,
     temperature: float,
+    normalized_softmax: bool = False,
 ) -> float:
-    """Softmax likelihood against this rack's best static-equity alternative."""
+    """Likelihood of an observed action under this rack and a static-equity policy."""
+    if normalized_softmax:
+        from .native_bridge import native_softmax_action_probability
+        from .agents import rust_engine_enabled
+
+        if rust_engine_enabled():
+            probability, _ = native_softmax_action_probability(
+                board, rack, observed_move, lexicon, temperature
+            )
+            return probability
+        from .moves import generate_plays
+
+        plays = generate_plays(board, rack, lexicon)
+        if not plays:
+            return 0.0
+        values = [equity(board, rack, move, lexicon_name=lexicon.name) for move in plays]
+        observed_key = _move_key(observed_move)
+        actual = next((i for i, move in enumerate(plays) if _move_key(move) == observed_key), None)
+        if actual is None:
+            return 0.0
+        maximum = max(values)
+        denominator = sum(math.exp((value - maximum) / temperature) for value in values)
+        return math.exp((values[actual] - maximum) / temperature) / denominator
+
     from .native_bridge import native_best_play_static_equity
     from .agents import rust_engine_enabled
 
@@ -689,6 +719,61 @@ def _move_likelihood(
     observed_value = equity(board, rack, observed_move, lexicon_name=lexicon.name)
     best_value = equity(board, rack, best, lexicon_name=lexicon.name)
     return math.exp(min(0.0, (observed_value - best_value) / temperature))
+
+
+def _move_likelihood_batch(
+    board: Board,
+    racks: list[list[Tile]],
+    observed_move: Move,
+    *,
+    lexicon,
+    temperature: float,
+    gaddag_movegen: bool = False,
+) -> list[float]:
+    """Evaluate normalized all-legal action likelihoods for a rack batch."""
+    from .agents import rust_engine_enabled
+
+    if rust_engine_enabled():
+        from .native_bridge import (
+            native_gaddag_softmax_action_probabilities,
+            native_softmax_action_probabilities,
+        )
+
+        likelihood_fn = (
+            native_gaddag_softmax_action_probabilities
+            if gaddag_movegen else native_softmax_action_probabilities
+        )
+
+        return [
+            probability
+            for probability, _ in likelihood_fn(
+                board, racks, observed_move, lexicon, temperature
+            )
+        ]
+    return [
+        _move_likelihood(
+            board, rack, observed_move, lexicon=lexicon,
+            temperature=temperature, normalized_softmax=True,
+        )
+        for rack in racks
+    ]
+
+
+def _move_likelihood_batch_budgeted(
+    board: Board,
+    racks: list[list[Tile]],
+    observed_move: Move,
+    *,
+    lexicon,
+    temperature: float,
+    budget_seconds: float,
+) -> tuple[list[float], bool]:
+    from .native_bridge import native_softmax_action_probabilities_budgeted
+
+    values, complete = native_softmax_action_probabilities_budgeted(
+        board, racks, observed_move, lexicon, temperature, budget_seconds
+    )
+    return ([probability for probability, _ in values], complete)
 
 
 def _move_key(move: Move) -> tuple:
@@ -717,6 +802,16 @@ def update_rack_posterior(
     particle_budget: int = 256,
     temperature: float = 6.0,
     counterfactual_choice_filter: bool = False,
+    normalized_softmax: bool = False,
+    batch_normalized_softmax: bool = False,
+    gaddag_movegen: bool = False,
+    adaptive_ess_threshold: float | None = None,
+    adaptive_batch_size: int = 16,
+    max_particle_budget: int | None = None,
+    max_inference_seconds: float | None = None,
+    inference_batch_size: int = 1,
+    deadline_aware_batch: bool = False,
+    diagnostic_expose_partial: bool = False,
 ) -> RackPosterior:
     """Infer current opponent racks from the last observed public play.
 
@@ -739,6 +834,15 @@ def update_rack_posterior(
         return fallback("own_action_not_play")
     if particle_budget <= 0 or temperature <= 0:
         return fallback("invalid_configuration")
+    if (
+        max_inference_seconds is not None
+        and (not math.isfinite(max_inference_seconds) or max_inference_seconds < 0.0)
+    ) or inference_batch_size <= 0:
+        return fallback("invalid_inference_budget_configuration")
+    if deadline_aware_batch and (
+        max_inference_seconds is None or not batch_normalized_softmax or not normalized_softmax
+    ):
+        return fallback("invalid_deadline_aware_configuration")
 
     board_before_opponent = previous_view.board.copy()
     for placement in previous_move.placements:
@@ -803,51 +907,170 @@ def update_rack_posterior(
         col=scored.col,
     )
 
+    if adaptive_ess_threshold is not None:
+        if (
+            adaptive_ess_threshold <= 0.0
+            or adaptive_batch_size <= 0
+            or max_particle_budget is None
+            or max_particle_budget < particle_budget
+        ):
+            return fallback("invalid_adaptive_configuration")
+        proposal_batches = [particle_budget]
+        remaining_budget = max_particle_budget - particle_budget
+        while remaining_budget > 0:
+            next_batch = min(adaptive_batch_size, remaining_budget)
+            proposal_batches.append(next_batch)
+            remaining_budget -= next_batch
+    else:
+        batch_size = inference_batch_size if max_inference_seconds is not None else particle_budget
+        proposal_batches = []
+        remaining = particle_budget
+        while remaining > 0:
+            batch_count = min(batch_size, remaining)
+            proposal_batches.append(batch_count)
+            remaining -= batch_count
+
     weighted: dict[tuple[str, ...], float] = {}
+    diagnostic_proposals: Counter[tuple[str, ...]] = Counter()
     processed = 0
     survivor_count = 0
-    for _ in range(particle_budget):
-        additional = _sample_tokens(pool_for_old_rack, remaining_size, rng)
-        if additional is None:
-            continue
-        old_rack_tokens = [token for token, amount in sorted(played.items()) for _ in range(amount)]
-        old_rack_tokens.extend(additional)
-        old_rack = [Tile("?", True) if token == "?" else Tile(token) for token in old_rack_tokens]
-        old_rack_counts = Counter(old_rack_tokens)
-        residual_bag = _subtract(after_our_draw, old_rack_counts)
-        if residual_bag is None:
-            continue
-        refill = _sample_tokens(residual_bag, opponent_draw_count, rng)
-        if refill is None:
-            continue
-        current_rack_counts = _subtract(old_rack_counts, played)
-        if current_rack_counts is None:
-            continue
-        current_rack_counts.update(refill)
-        if sum(current_rack_counts.values()) != current_view.opponent_rack_size:
-            continue
-        if _subtract(current_unseen, current_rack_counts) is None:
-            continue
-        if counterfactual_choice_filter:
-            weight = 1.0 if _counterfactual_choice_supported(
-                board_before_opponent, old_rack, observed_move, current_view.lexicon
-            ) else 0.0
-        else:
-            weight = _move_likelihood(
-                board_before_opponent,
-                old_rack,
-                observed_move,
-                lexicon=current_view.lexicon,
-                temperature=temperature,
-            )
-        processed += 1
-        if weight <= 0.0 or not math.isfinite(weight):
-            continue
-        survivor_count += 1
-        current_key = tuple(sorted(current_rack_counts.elements()))
-        weighted[current_key] = weighted.get(current_key, 0.0) + weight
+    adaptive_batches = 0
+    adaptive_stop_reason = None
+    inference_budget_exhausted = False
+    for batch_index, batch_count in enumerate(proposal_batches):
+        if (
+            max_inference_seconds is not None
+            and time.perf_counter() - started >= max_inference_seconds
+        ):
+            inference_budget_exhausted = True
+            break
+        pending_batch: list[tuple[tuple[str, ...], list[Tile]]] = []
+        for _ in range(batch_count):
+            additional = _sample_tokens(pool_for_old_rack, remaining_size, rng)
+            if additional is None:
+                continue
+            old_rack_tokens = [token for token, amount in sorted(played.items()) for _ in range(amount)]
+            old_rack_tokens.extend(additional)
+            old_rack = [Tile("?", True) if token == "?" else Tile(token) for token in old_rack_tokens]
+            old_rack_counts = Counter(old_rack_tokens)
+            residual_bag = _subtract(after_our_draw, old_rack_counts)
+            if residual_bag is None:
+                continue
+            refill = _sample_tokens(residual_bag, opponent_draw_count, rng)
+            if refill is None:
+                continue
+            current_rack_counts = _subtract(old_rack_counts, played)
+            if current_rack_counts is None:
+                continue
+            current_rack_counts.update(refill)
+            if sum(current_rack_counts.values()) != current_view.opponent_rack_size:
+                continue
+            if _subtract(current_unseen, current_rack_counts) is None:
+                continue
+            current_key = tuple(sorted(current_rack_counts.elements()))
+            if normalized_softmax and batch_normalized_softmax and not counterfactual_choice_filter:
+                pending_batch.append((current_key, old_rack))
+                processed += 1
+                continue
+            if counterfactual_choice_filter:
+                weight = 1.0 if _counterfactual_choice_supported(
+                    board_before_opponent, old_rack, observed_move, current_view.lexicon
+                ) else 0.0
+            else:
+                weight = _move_likelihood(
+                    board_before_opponent,
+                    old_rack,
+                    observed_move,
+                    lexicon=current_view.lexicon,
+                    temperature=temperature,
+                    normalized_softmax=normalized_softmax,
+                )
+            processed += 1
+            if weight <= 0.0 or not math.isfinite(weight):
+                continue
+            survivor_count += 1
+            weighted[current_key] = weighted.get(current_key, 0.0) + weight
+
+        if pending_batch:
+            if deadline_aware_batch:
+                remaining_seconds = max(
+                    0.0,
+                    max_inference_seconds - (time.perf_counter() - started),
+                )
+                likelihoods, batch_complete = _move_likelihood_batch_budgeted(
+                    board_before_opponent,
+                    [rack for _, rack in pending_batch],
+                    observed_move,
+                    lexicon=current_view.lexicon,
+                    temperature=temperature,
+                    budget_seconds=remaining_seconds,
+                )
+            else:
+                likelihoods = _move_likelihood_batch(
+                    board_before_opponent,
+                    [rack for _, rack in pending_batch],
+                    observed_move,
+                    lexicon=current_view.lexicon,
+                    temperature=temperature,
+                    gaddag_movegen=gaddag_movegen,
+                )
+                batch_complete = True
+            if len(likelihoods) != len(pending_batch):
+                if not deadline_aware_batch or len(likelihoods) > len(pending_batch):
+                    raise RuntimeError("batched likelihood count differs from rack proposal count")
+                processed -= len(pending_batch) - len(likelihoods)
+            for (current_key, _), weight in zip(pending_batch, likelihoods):
+                if diagnostic_expose_partial:
+                    diagnostic_proposals[current_key] += 1
+                if weight <= 0.0 or not math.isfinite(weight):
+                    continue
+                survivor_count += 1
+                weighted[current_key] = weighted.get(current_key, 0.0) + weight
+            if not batch_complete:
+                inference_budget_exhausted = True
+                break
+
+        adaptive_batches += 1
+        if (
+            max_inference_seconds is not None
+            and batch_index + 1 < len(proposal_batches)
+            and time.perf_counter() - started >= max_inference_seconds
+        ):
+            inference_budget_exhausted = True
+            break
+        if adaptive_ess_threshold is not None and weighted:
+            batch_total = sum(weighted.values())
+            batch_square_sum = sum(weight * weight for weight in weighted.values())
+            batch_ess = batch_total * batch_total / batch_square_sum if batch_square_sum > 0.0 else 0.0
+            if batch_ess >= adaptive_ess_threshold:
+                adaptive_stop_reason = "ess_threshold"
+                break
+    if adaptive_ess_threshold is not None and adaptive_stop_reason is None:
+        adaptive_stop_reason = "max_particle_budget"
 
     total_weight = sum(weighted.values())
+    if inference_budget_exhausted:
+        result = fallback("inference_budget_exhausted", processed)
+        if diagnostic_expose_partial and total_weight > 0.0:
+            partial = tuple(
+                (rack, weight / total_weight)
+                for rack, weight in sorted(weighted.items())
+            )
+            return RackPosterior(
+                **{
+                    **result.__dict__,
+                    "diagnostic_partial_particles": partial,
+                    "diagnostic_proposal_counts": tuple(sorted(diagnostic_proposals.items())),
+                }
+            )
+        if diagnostic_expose_partial:
+            return RackPosterior(
+                **{
+                    **result.__dict__,
+                    "diagnostic_proposal_counts": tuple(sorted(diagnostic_proposals.items())),
+                }
+            )
+        return result
     if counterfactual_choice_filter and survivor_count < 16:
         return fallback("counterfactual_support_below_16", processed)
     if not weighted or total_weight <= 0.0:
@@ -865,6 +1088,14 @@ def update_rack_posterior(
         time.perf_counter() - started,
         True,
         choice_survivors=survivor_count if counterfactual_choice_filter else 0,
+        adaptive_batches=adaptive_batches if adaptive_ess_threshold is not None else 0,
+        adaptive_stop_reason=adaptive_stop_reason,
+        diagnostic_partial_particles=(
+            normalized if diagnostic_expose_partial else ()
+        ),
+        diagnostic_proposal_counts=(
+            tuple(sorted(diagnostic_proposals.items())) if diagnostic_expose_partial else ()
+        ),
     )
 
 

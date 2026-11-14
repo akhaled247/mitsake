@@ -1,0 +1,20 @@
+{
+  "experiment_id": "M-531",
+  "audit_status": "PASS",
+  "frozen_input_count": 48,
+  "mismatches": [],
+  "result_status": "source_and_single_position_feasibility_only",
+  "artifact_sha256": {
+    "M-531_implementation_freeze.json": "333c981de635fa8a7c1f58a413a3c843ef7fe229fea48a7647c8e8590535c105",
+    "M-531_macondo_bot_inventory_audit.json": "226052991ccebc1726a35732b23d0a541d93910bae1ca75075bf8315cb126aa0",
+    "M-531_macondo_v0139_bot_inventory_audit_preregistration.md": "91cfcb732d7ad393ab4a049d99b0f76ee18904d3d06d53b2d29a80c10e22a499",
+    "M-531_macondo_bot_inventory_audit_results.md": "eb682dfc03233ebff13981b54438e94342b997332904a560dada0f0ec402211f",
+    "M-530_panel.jsonl": "e765bbc3cfc99e8a043d676ac609289049d6ac145cf7babb1b049bc91d1835ec"
+  },
+  "findings": [
+    "SIMMING_INFER_BOT is a distinct runnable simming+inference code on the single probe, but default inference timing is not constrained by the helper outer move context.",
+    "FAST_ML_BOT did not run because ONNX API 29 was requested but runtime 1.17.1 was loaded.",
+    "SIMMING_WITH_ML_EVAL_BOT is exposed by the enum but source excludes it from HasSimming.",
+    "M530 froze its exact helper executable; the separate actual build source copy was not frozen until this audit, so source-level rebuild provenance of M530 remains incomplete."
+  ]
+}

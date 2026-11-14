@@ -1,0 +1,41 @@
+{
+  "experiment_id": "M-534",
+  "status": "FROZEN_PRE_EVALUATION",
+  "date": "2026-11-13",
+  "sha256": {
+    "ai-vault-scrabble/AI_Vault/experiments/M-534_macondo_internal_timing_preregistration.md": "2a03f78fac872e0a4cc6c637ff10a622800c44a9baac335fe5012dedadfdb117",
+    "mitsake/scripts/m534_macondo_internal_timing.py": "f2d351c238b8bcf2f801388887ee58e1fb5bb8ef7083cf0320475fae64d528e2",
+    "mitsake/scripts/m531_macondo_bot_inventory_audit.py": "8b851ed961cccb50d4da513abbbb25178036d89dfcf47c28e4a8c6107beb9ec7",
+    "mitsake/cmd/macondo-cgp-bot-v0.13.9-instrumented/main.go": "68bdb46b3bbec7e4c8f6c1bb14345a8b698137a8ee5709645bf4e33d04b0dcd5",
+    "mitsake/cmd/macondo-cgp-bot-v0.13.9-instrumented/go.mod": "953223d728cc6af93cf00fadda1e962cd0dd034e31f327073ad144a0330aa472",
+    "mitsake/cmd/macondo-cgp-bot-v0.13.9-instrumented/go.sum": "792fdf1ff165a87c6623f6bae02b668adf33e60aacd80dfedb92d18c783ca620",
+    "mitsake/cmd/macondo-cgp-bot-v0.13.9-instrumented/main_test.go": "5fd4aa6ff6f025e981490723e09aed476357ffda21020bbdd7c2d9046275b28d",
+    ".tools/macondo-cgp-bot-v0.13.9-instrumented.exe": "7838ace1d0a429910b199498ef6cd0abbb2afc3009f6822648f679f41ed9053b",
+    ".tools/onnxruntime-v1.29.1/onnxruntime-win-x64-1.29.1/lib/onnxruntime.dll": "69661b4cd486730c1b3daeff339bbedd5cb894658ccc88886474b815fbe23e8b",
+    "ai-vault-scrabble/AI_Vault/experiments/M-532_macondo_inference_budget_probe.json": "266a6686cda9b284b5237b38037061519afdba55dc2640b5feb4b17f647e3387"
+  },
+  "position_cgp_sha256": "cbde549f48c708872d1c7e579e6b1ff5357b8d45727e328c437adfc710dbb60e",
+  "position_seed": 20269678,
+  "position_game_index": 0,
+  "position_turn_index": 5,
+  "budgets": [
+    50,
+    100,
+    200
+  ],
+  "repeats_per_budget": 3,
+  "helper_seed": "same M532 SHA256-derived seed",
+  "decision_context_seconds": 3,
+  "per_call_timeout_seconds": 15,
+  "combined_wall_cap_seconds": 240,
+  "build": {
+    "go": "go1.27.2",
+    "CGO_ENABLED": 1,
+    "compiler": "MSYS2 UCRT64 GCC 16.2"
+  },
+  "verification": {
+    "go_test": "passed",
+    "python_py_compile": "passed",
+    "go_build": "passed"
+  }
+}

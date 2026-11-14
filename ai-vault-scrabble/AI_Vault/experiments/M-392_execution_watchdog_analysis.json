@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "experiment_id": "M-392",
+  "status": "WATCHDOG_FEASIBILITY_PASSED",
+  "interpretation_limit": "Runtime feasibility only; no algorithm outcome or strength inference.",
+  "completion": {
+    "requested_roots": 10,
+    "complete": 9,
+    "timeouts": 1,
+    "errors": 0,
+    "whole_probe_seconds": 712.0369935999624,
+    "root_timeout_seconds": 120,
+    "minimum_complete": 8,
+    "all_timed_out_workers_reaped": true
+  },
+  "timing": {
+    "root_elapsed_mean": 63.83686944441352,
+    "root_elapsed_median": 60.683291899971664,
+    "root_elapsed_max": 89.14163349987939,
+    "native_call_mean_over_complete_roots": 0.018386157234139743,
+    "native_call_median_range": [
+      0.014505299972370267,
+      0.024243549909442663
+    ],
+    "native_call_p95_max": 0.04362579993903637,
+    "native_call_max_max": 0.07554270001128316,
+    "timeout_root": 16,
+    "timeout_kill_reap_seconds": 0.04596389993093908,
+    "timeout_last_completed_call_count": 1536,
+    "timeout_last_heartbeat_elapsed_seconds": 115.97587199998088
+  },
+  "verification": {
+    "all_successful_workers_exactly_3264_calls": true,
+    "required_timing_files_exist_for_all_successes": true,
+    "timeout_child_reaped": true,
+    "synthetic_kill_reap_tests_passed": true,
+    "move_values_or_regrets_persisted": false
+  },
+  "provenance": {
+    "trace_sha256": "9e19b76bc058db0492570418110d33b795d4e131732f626ffaeb346e50ba2ea6",
+    "audit_sha256": "b443fbc18e7cc006d8b00dc75c75da3c6c31195943d432bade5a3d7183ed3345",
+    "raw_result_sha256": "dbf166008555ecd2a9cdb4195a1c9ee6b677137eeb01b99dba20c7924c2cd481",
+    "progress_sha256": "eb95cff34b6be07291520b868c6eb3548d12ea2e94fba4da2ee3ddbb0b66ac72",
+    "freeze_sha256": "3e8dfb7dfda3e4d1fb2cf385cdb41cb5e3baccdbc6af2ea5194fa9e9971399f5",
+    "preregistration_json_sha256": "5b3a8ae22124d7f21e76521c3b2d867f570dd5eaa54203b69d43da7f0e7e4eee",
+    "preregistration_markdown_sha256": "f5592e61b0d37045dbfbdd32279f10f71eb51888c5b6cdd5fe1002c86e305e83",
+    "runner_sha256": "c263a444dd7d5ced4951c3bf51d5630068abb0dd625af2cf3e9dde14aa90d4d8",
+    "worker_sha256": "f4c43ad51852d872dd039bb3069aa4051a855021474a4487f8e336fe39b34468",
+    "tests_sha256": "f48fd5f89782986d3e1175673e383716761d08a616e2e75e8962ccc4d434f2d1"
+  },
+  "interpretation": "Process-level hard timeouts made the protected-root workload proceed after a pathological root. Nine of ten roots completed within 52?89 seconds; one was killed/reaped in 46ms after 1,536 calls. Runtime-only evidence; no conclusion about protected-incumbent efficacy or strength."
+}

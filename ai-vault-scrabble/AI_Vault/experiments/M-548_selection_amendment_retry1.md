@@ -1,0 +1,3 @@
+# M548 selection implementation amendment retry1
+
+The frozen selector correctly found no eligible state in game index 9, but its generator aborted before it wrote the manifest for the nine states already selected. No inference call was run and no candidate result was opened. This amendment changes only error handling: skip and record any game with no state satisfying the original selector, without replacement; preserve the first qualifying state in every eligible game. The registered gate already requires >=8 eligible states. The exact eligibility rule and cohort remain unchanged. A separate retry1 output directory preserves the failed attempt artifacts. Freeze this corrected selector and output before running inference.

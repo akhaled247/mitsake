@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "experiment_id": "M-388",
+  "hypothesis": "At an equal 96-call budget, paired sequential identification over a 48-move equity-score-union pool reduces independent holdout simple regret versus the same schedule over the current 12-move pool, because shortlist truncation can exclude useful legal moves.",
+  "design": "same-state candidate-support diagnostic on the 40 M-386 public trace roots; no game outcome or opponent hidden rack inputs; no strength inference",
+  "source_experiment": "M-386 public trace and M-310 audit only",
+  "roots": 40,
+  "candidate_pools": {
+    "narrow": 12,
+    "wide": 48,
+    "generator": "equity_score_union"
+  },
+  "discovery": {
+    "budget_each_arm_root": 96,
+    "narrow_active_counts": [
+      12,
+      6,
+      3,
+      2
+    ],
+    "narrow_rounds": [
+      2,
+      4,
+      8,
+      12
+    ],
+    "wide_active_counts": [
+      48,
+      24,
+      12,
+      6,
+      3
+    ],
+    "wide_rounds": [
+      1,
+      1,
+      1,
+      1,
+      2
+    ],
+    "coupling": "common world across candidates within each stage; independent stage streams across arms"
+  },
+  "holdout_worlds_per_root": 256,
+  "holdout": "evaluate all 48 wide-pool candidates on the same independent worlds; compare chosen actions against the finite 48-candidate holdout oracle",
+  "primary_contrast": "wide48_paired_sequential_minus_narrow12_paired_sequential_mean_holdout_regret",
+  "bootstrap_resamples": 10000,
+  "bootstrap_seed": 3880001,
+  "signal_rule": "mean contrast <= -1 point and bootstrap 95% upper endpoint < 0",
+  "eligibility": "same 40 M-386 roots in frozen order; require exactly 48 distinct legal wide candidates and Python/Rust candidate-order parity; no replacement; at least 30 complete roots",
+  "limits": {
+    "root_timeout_seconds": 120,
+    "analysis_cap_seconds": 7200,
+    "no_retries": true
+  },
+  "falsification": "primary contrast is above -1 or its bootstrap upper endpoint is not below zero; fewer than 30 complete eligible roots; parity, legality, exact-budget, finite-value, or provenance gate fails",
+  "interpretation": "Mechanism-only evidence. The wide pool is still a heuristic subset, and the finite 48-candidate oracle is not full-game or game-theoretic truth. Any positive result requires independent-position confirmation and then a separately gated online strength screen.",
+  "routing": "No seeds are used. M-386 panel outcomes, hidden racks, future draws, and game scores are forbidden inputs. Keep M-380 configuration stopped; no production default/champion/EX-182 changes.",
+  "freeze_requirements": [
+    "runner and focused tests",
+    "M-386 public trace and M-310 audit hashes",
+    "NWL23 and source candidate rankers",
+    "native release extension used for evaluator calls",
+    "preregistration markdown/json"
+  ]
+}

@@ -1,0 +1,971 @@
+{
+  "experiment_id": "M-409",
+  "status": "complete",
+  "trace_sha256": "efda8242f8cb81d07dfc28ac7e5e4e57478727d7489bd37bcb48698d8b4bf24e",
+  "audit_sha256": "5f5dfc52a4ee4c05fe2b884af6e6fc158c29092b687a08bebbc15e6e9cc29729",
+  "pairs": 25,
+  "states": [
+    {
+      "state_index": 0,
+      "seed": 20267130,
+      "game_index": 0,
+      "turn_index": 2,
+      "candidate_count": 18,
+      "candidate_hash": "c22f25be324081d1784dd685040ffccd742e9ecb767f9426ca4e3481560b9221",
+      "control_median_full_calls": 864,
+      "treatment_median_full_calls": 1470,
+      "median_relative_full_call_change": 0.7013888888888888
+    },
+    {
+      "state_index": 1,
+      "seed": 20267131,
+      "game_index": 1,
+      "turn_index": 3,
+      "candidate_count": 16,
+      "candidate_hash": "ed75fac01d1bc51e6133e9d4f2a04d84ad340fc06a4939a0fc33757852031665",
+      "control_median_full_calls": 566,
+      "treatment_median_full_calls": 581,
+      "median_relative_full_call_change": 0.016051364365971106
+    },
+    {
+      "state_index": 2,
+      "seed": 20267132,
+      "game_index": 2,
+      "turn_index": 2,
+      "candidate_count": 18,
+      "candidate_hash": "9124f8c0ab5f5fe8e0e3200c92e9474e9c2fb88e97bbf7e19b9d5baa8c510f65",
+      "control_median_full_calls": 479,
+      "treatment_median_full_calls": 484,
+      "median_relative_full_call_change": 0.0
+    },
+    {
+      "state_index": 3,
+      "seed": 20267133,
+      "game_index": 3,
+      "turn_index": 3,
+      "candidate_count": 18,
+      "candidate_hash": "ca2cf01d81a4ce50b1c8fcc416edd3d47ff13a7d96beb2539e3412205e5736b6",
+      "control_median_full_calls": 550,
+      "treatment_median_full_calls": 561,
+      "median_relative_full_call_change": 0.0018181818181818182
+    },
+    {
+      "state_index": 4,
+      "seed": 20267134,
+      "game_index": 4,
+      "turn_index": 2,
+      "candidate_count": 21,
+      "candidate_hash": "607b5fa1dfa76e01f389fba3ff613ebdd6c888ca1c3a4be6da7ed1d105964aa7",
+      "control_median_full_calls": 678,
+      "treatment_median_full_calls": 665,
+      "median_relative_full_call_change": 0.004398826979472141
+    }
+  ],
+  "treatment_cap_hit_rate": 1.0,
+  "treatment_p90_overrun_ms": 0.0,
+  "states_with_at_least_20pct_median_full_call_gain": 1,
+  "mechanism_gate_pass": false,
+  "interpretation_limit": "Compute/search-control feasibility only; no move-quality or strength claim.",
+  "raw_pairs": [
+    {
+      "state_index": 0,
+      "repetition": 0,
+      "order": [
+        "control",
+        "treatment"
+      ],
+      "candidate_count": 18,
+      "candidate_hash": "c22f25be324081d1784dd685040ffccd742e9ecb767f9426ca4e3481560b9221",
+      "arms": {
+        "control": {
+          "requested_trials": 48,
+          "full_decision_wall_ms": 4351.633199956268,
+          "outer_wall_ms": 4351.636199979112,
+          "root_movegen_ms": 0.6938,
+          "native_search_call_ms": 4329.414499923587,
+          "full_depth2_calls": 864,
+          "depth1_fallback_calls": 0,
+          "cap_hit": false,
+          "effective_cap_ms": 5749.998699873686,
+          "deadline_overrun_ms": 0.0
+        },
+        "treatment": {
+          "requested_trials": 4096,
+          "full_decision_wall_ms": 5775.3113999497145,
+          "outer_wall_ms": 5775.314199971035,
+          "root_movegen_ms": 0.7139,
+          "native_search_call_ms": 5753.440400119871,
+          "full_depth2_calls": 1453,
+          "depth1_fallback_calls": 1,
+          "cap_hit": true,
+          "effective_cap_ms": 5749.998499872163,
+          "deadline_overrun_ms": 0.0
+        }
+      }
+    },
+    {
+      "state_index": 0,
+      "repetition": 1,
+      "order": [
+        "treatment",
+        "control"
+      ],
+      "candidate_count": 18,
+      "candidate_hash": "c22f25be324081d1784dd685040ffccd742e9ecb767f9426ca4e3481560b9221",
+      "arms": {
+        "treatment": {
+          "requested_trials": 4096,
+          "full_decision_wall_ms": 5775.925399968401,
+          "outer_wall_ms": 5775.928599992767,
+          "root_movegen_ms": 0.756,
+          "native_search_call_ms": 5754.4154999777675,
+          "full_depth2_calls": 1474,
+          "depth1_fallback_calls": 1,
+          "cap_hit": true,
+          "effective_cap_ms": 5749.99859998934,
+          "deadline_overrun_ms": 0.0
+        },
+        "control": {
+          "requested_trials": 48,
+          "full_decision_wall_ms": 3454.581200145185,
+          "outer_wall_ms": 3454.583900049329,
+          "root_movegen_ms": 1.0994,
+          "native_search_call_ms": 3426.162000047043,
+          "full_depth2_calls": 864,
+          "depth1_fallback_calls": 0,
+          "cap_hit": false,
+          "effective_cap_ms": 5749.998199986294,
+          "deadline_overrun_ms": 0.0
+        }
+      }
+    },
+    {
+      "state_index": 0,
+      "repetition": 2,
+      "order": [
+        "control",
+        "treatment"
+      ],
+      "candidate_count": 18,
+      "candidate_hash": "c22f25be324081d1784dd685040ffccd742e9ecb767f9426ca4e3481560b9221",
+      "arms": {
+        "control": {
+          "requested_trials": 48,
+          "full_decision_wall_ms": 3298.6721999477595,
+          "outer_wall_ms": 3298.675199970603,
+          "root_movegen_ms": 0.8442999999999999,
+          "native_search_call_ms": 3277.195999864489,
+          "full_depth2_calls": 864,
+          "depth1_fallback_calls": 0,
+          "cap_hit": false,
+          "effective_cap_ms": 5749.99859998934,
+          "deadline_overrun_ms": 0.0
+        },
+        "treatment": {
+          "requested_trials": 4096,
+          "full_decision_wall_ms": 5782.266300171614,
+          "outer_wall_ms": 5782.26920007728,
+          "root_movegen_ms": 0.7456,
+          "native_search_call_ms": 5761.159500107169,
+          "full_depth2_calls": 1470,
+          "depth1_fallback_calls": 1,
+          "cap_hit": true,
+          "effective_cap_ms": 5749.998799990863,
+          "deadline_overrun_ms": 0.0
+        }
+      }
+    },
+    {
+      "state_index": 0,
+      "repetition": 3,
+      "order": [
+        "treatment",
+        "control"
+      ],
+      "candidate_count": 18,
+      "candidate_hash": "c22f25be324081d1784dd685040ffccd742e9ecb767f9426ca4e3481560b9221",
+      "arms": {
+        "treatment": {
+          "requested_trials": 4096,
+          "full_decision_wall_ms": 5774.889199994504,
+          "outer_wall_ms": 5774.892100133002,
+          "root_movegen_ms": 0.8704999999999999,
+          "native_search_call_ms": 5752.252700040117,
+          "full_depth2_calls": 1504,
+          "depth1_fallback_calls": 1,
+          "cap_hit": true,
+          "effective_cap_ms": 5749.99859998934,
+          "deadline_overrun_ms": 0.0
+        },
+        "control": {
+          "requested_trials": 48,
+          "full_decision_wall_ms": 3327.11479999125,
+          "outer_wall_ms": 3327.1177001297474,
+          "root_movegen_ms": 0.8855,
+          "native_search_call_ms": 3303.986599901691,
+          "full_depth2_calls": 864,
+          "depth1_fallback_calls": 0,
+          "cap_hit": false,
+          "effective_cap_ms": 5749.99859998934,
+          "deadline_overrun_ms": 0.0
+        }
+      }
+    },
+    {
+      "state_index": 0,
+      "repetition": 4,
+      "order": [
+        "control",
+        "treatment"
+      ],
+      "candidate_count": 18,
+      "candidate_hash": "c22f25be324081d1784dd685040ffccd742e9ecb767f9426ca4e3481560b9221",
+      "arms": {
+        "control": {
+          "requested_trials": 48,
+          "full_decision_wall_ms": 3689.338699914515,
+          "outer_wall_ms": 3689.3416999373585,
+          "root_movegen_ms": 0.7512000000000001,
+          "native_search_call_ms": 3666.9966999907047,
+          "full_depth2_calls": 864,
+          "depth1_fallback_calls": 0,
+          "cap_hit": false,
+          "effective_cap_ms": 5749.99859998934,
+          "deadline_overrun_ms": 0.0
+        },
+        "treatment": {
+          "requested_trials": 4096,
+          "full_decision_wall_ms": 5825.107800075784,
+          "outer_wall_ms": 5825.11269999668,
+          "root_movegen_ms": 0.7966,
+          "native_search_call_ms": 5798.835499910638,
+          "full_depth2_calls": 1302,
+          "depth1_fallback_calls": 1,
+          "cap_hit": true,
+          "effective_cap_ms": 5749.99859998934,
+          "deadline_overrun_ms": 0.0
+        }
+      }
+    },
+    {
+      "state_index": 1,
+      "repetition": 0,
+      "order": [
+        "treatment",
+        "control"
+      ],
+      "candidate_count": 16,
+      "candidate_hash": "ed75fac01d1bc51e6133e9d4f2a04d84ad340fc06a4939a0fc33757852031665",
+      "arms": {
+        "treatment": {
+          "requested_trials": 4096,
+          "full_decision_wall_ms": 5775.264599826187,
+          "outer_wall_ms": 5775.267600081861,
+          "root_movegen_ms": 3.2593,
+          "native_search_call_ms": 5753.0982999596745,
+          "full_depth2_calls": 591,
+          "depth1_fallback_calls": 1,
+          "cap_hit": true,
+          "effective_cap_ms": 5749.998099869117,
+          "deadline_overrun_ms": 0.0
+        },
+        "control": {
+          "requested_trials": 48,
+          "full_decision_wall_ms": 5807.136000134051,
+          "outer_wall_ms": 5807.1386001538485,
+          "root_movegen_ms": 3.6146,
+          "native_search_call_ms": 5784.397299867123,
+          "full_depth2_calls": 506,
+          "depth1_fallback_calls": 1,
+          "cap_hit": true,
+          "effective_cap_ms": 5749.998799990863,
+          "deadline_overrun_ms": 0.0
+        }
+      }
+    },
+    {
+      "state_index": 1,
+      "repetition": 1,
+      "order": [
+        "control",
+        "treatment"
+      ],
+      "candidate_count": 16,
+      "candidate_hash": "ed75fac01d1bc51e6133e9d4f2a04d84ad340fc06a4939a0fc33757852031665",
+      "arms": {
+        "control": {
+          "requested_trials": 48,
+          "full_decision_wall_ms": 5783.588599879295,
+          "outer_wall_ms": 5783.591399900615,
+          "root_movegen_ms": 4.738700000000001,
+          "native_search_call_ms": 5753.295199945569,
+          "full_depth2_calls": 566,
+          "depth1_fallback_calls": 1,
+          "cap_hit": true,
+          "effective_cap_ms": 5749.9987001065165,
+          "deadline_overrun_ms": 0.0
+        },
+        "treatment": {
+          "requested_trials": 4096,
+          "full_decision_wall_ms": 5774.208599934354,
+          "outer_wall_ms": 5774.211700074375,
+          "root_movegen_ms": 3.3669,
+          "native_search_call_ms": 5752.464400138706,
+          "full_depth2_calls": 581,
+          "depth1_fallback_calls": 1,
+          "cap_hit": true,
+          "effective_cap_ms": 5749.9987001065165,
+          "deadline_overrun_ms": 0.0
+        }
+      }
+    },
+    {
+      "state_index": 1,
+      "repetition": 2,
+      "order": [
+        "treatment",
+        "control"
+      ],
+      "candidate_count": 16,
+      "candidate_hash": "ed75fac01d1bc51e6133e9d4f2a04d84ad340fc06a4939a0fc33757852031665",
+      "arms": {
+        "treatment": {
+          "requested_trials": 4096,
+          "full_decision_wall_ms": 5776.3416999951005,
+          "outer_wall_ms": 5776.345800142735,
+          "root_movegen_ms": 3.4489,
+          "native_search_call_ms": 5752.839799970388,
+          "full_depth2_calls": 580,
+          "depth1_fallback_calls": 1,
+          "cap_hit": true,
+          "effective_cap_ms": 5749.99859998934,
+          "deadline_overrun_ms": 0.0
+        },
+        "control": {
+          "requested_trials": 48,
+          "full_decision_wall_ms": 5780.338000040501,
+          "outer_wall_ms": 5780.341099947691,
+          "root_movegen_ms": 3.6763,
+          "native_search_call_ms": 5757.826799992472,
+          "full_depth2_calls": 587,
+          "depth1_fallback_calls": 1,
+          "cap_hit": true,
+          "effective_cap_ms": 5749.99829987064,
+          "deadline_overrun_ms": 0.0
+        }
+      }
+    },
+    {
+      "state_index": 1,
+      "repetition": 3,
+      "order": [
+        "control",
+        "treatment"
+      ],
+      "candidate_count": 16,
+      "candidate_hash": "ed75fac01d1bc51e6133e9d4f2a04d84ad340fc06a4939a0fc33757852031665",
+      "arms": {
+        "control": {
+          "requested_trials": 48,
+          "full_decision_wall_ms": 5810.899500036612,
+          "outer_wall_ms": 5810.902600176632,
+          "root_movegen_ms": 3.3704,
+          "native_search_call_ms": 5788.226400036365,
+          "full_depth2_calls": 525,
+          "depth1_fallback_calls": 1,
+          "cap_hit": true,
+          "effective_cap_ms": 5749.998699873686,
+          "deadline_overrun_ms": 0.0
+        },
+        "treatment": {
+          "requested_trials": 4096,
+          "full_decision_wall_ms": 5820.502900052816,
+          "outer_wall_ms": 5820.5075999721885,
+          "root_movegen_ms": 3.431,
+          "native_search_call_ms": 5798.226600047201,
+          "full_depth2_calls": 516,
+          "depth1_fallback_calls": 1,
+          "cap_hit": true,
+          "effective_cap_ms": 5749.9987001065165,
+          "deadline_overrun_ms": 0.0
+        }
+      }
+    },
+    {
+      "state_index": 1,
+      "repetition": 4,
+      "order": [
+        "treatment",
+        "control"
+      ],
+      "candidate_count": 16,
+      "candidate_hash": "ed75fac01d1bc51e6133e9d4f2a04d84ad340fc06a4939a0fc33757852031665",
+      "arms": {
+        "treatment": {
+          "requested_trials": 4096,
+          "full_decision_wall_ms": 5807.004400063306,
+          "outer_wall_ms": 5807.007399853319,
+          "root_movegen_ms": 4.1736,
+          "native_search_call_ms": 5782.325400039554,
+          "full_depth2_calls": 633,
+          "depth1_fallback_calls": 1,
+          "cap_hit": true,
+          "effective_cap_ms": 5749.996500089765,
+          "deadline_overrun_ms": 0.0
+        },
+        "control": {
+          "requested_trials": 48,
+          "full_decision_wall_ms": 5803.326100111008,
+          "outer_wall_ms": 5803.329000016674,
+          "root_movegen_ms": 4.2678,
+          "native_search_call_ms": 5781.931099947542,
+          "full_depth2_calls": 623,
+          "depth1_fallback_calls": 1,
+          "cap_hit": true,
+          "effective_cap_ms": 5749.998799990863,
+          "deadline_overrun_ms": 0.0
+        }
+      }
+    },
+    {
+      "state_index": 2,
+      "repetition": 0,
+      "order": [
+        "control",
+        "treatment"
+      ],
+      "candidate_count": 18,
+      "candidate_hash": "9124f8c0ab5f5fe8e0e3200c92e9474e9c2fb88e97bbf7e19b9d5baa8c510f65",
+      "arms": {
+        "control": {
+          "requested_trials": 48,
+          "full_decision_wall_ms": 6099.3172999005765,
+          "outer_wall_ms": 6099.32060004212,
+          "root_movegen_ms": 2.332,
+          "native_search_call_ms": 6075.624999823049,
+          "full_depth2_calls": 463,
+          "depth1_fallback_calls": 1,
+          "cap_hit": true,
+          "effective_cap_ms": 5749.998100101948,
+          "deadline_overrun_ms": 99.31520000100136
+        },
+        "treatment": {
+          "requested_trials": 4096,
+          "full_decision_wall_ms": 6115.563499974087,
+          "outer_wall_ms": 6115.56649999693,
+          "root_movegen_ms": 2.2989,
+          "native_search_call_ms": 6094.029400032014,
+          "full_depth2_calls": 463,
+          "depth1_fallback_calls": 1,
+          "cap_hit": true,
+          "effective_cap_ms": 5749.9987001065165,
+          "deadline_overrun_ms": 115.5614999588579
+        }
+      }
+    },
+    {
+      "state_index": 2,
+      "repetition": 1,
+      "order": [
+        "treatment",
+        "control"
+      ],
+      "candidate_count": 18,
+      "candidate_hash": "9124f8c0ab5f5fe8e0e3200c92e9474e9c2fb88e97bbf7e19b9d5baa8c510f65",
+      "arms": {
+        "treatment": {
+          "requested_trials": 4096,
+          "full_decision_wall_ms": 5776.111099869013,
+          "outer_wall_ms": 5776.114200009033,
+          "root_movegen_ms": 2.3281,
+          "native_search_call_ms": 5753.017999930307,
+          "full_depth2_calls": 484,
+          "depth1_fallback_calls": 1,
+          "cap_hit": true,
+          "effective_cap_ms": 5749.998699873686,
+          "deadline_overrun_ms": 0.0
+        },
+        "control": {
+          "requested_trials": 48,
+          "full_decision_wall_ms": 5778.792000142857,
+          "outer_wall_ms": 5778.795199934393,
+          "root_movegen_ms": 2.1993,
+          "native_search_call_ms": 5756.210700143129,
+          "full_depth2_calls": 515,
+          "depth1_fallback_calls": 1,
+          "cap_hit": true,
+          "effective_cap_ms": 5749.9989999923855,
+          "deadline_overrun_ms": 0.0
+        }
+      }
+    },
+    {
+      "state_index": 2,
+      "repetition": 2,
+      "order": [
+        "control",
+        "treatment"
+      ],
+      "candidate_count": 18,
+      "candidate_hash": "9124f8c0ab5f5fe8e0e3200c92e9474e9c2fb88e97bbf7e19b9d5baa8c510f65",
+      "arms": {
+        "control": {
+          "requested_trials": 48,
+          "full_decision_wall_ms": 5778.865200001746,
+          "outer_wall_ms": 5778.868099907413,
+          "root_movegen_ms": 2.4833,
+          "native_search_call_ms": 5756.822600029409,
+          "full_depth2_calls": 479,
+          "depth1_fallback_calls": 1,
+          "cap_hit": true,
+          "effective_cap_ms": 5749.998300103471,
+          "deadline_overrun_ms": 0.0
+        },
+        "treatment": {
+          "requested_trials": 4096,
+          "full_decision_wall_ms": 5810.84689986892,
+          "outer_wall_ms": 5810.849499888718,
+          "root_movegen_ms": 3.3693,
+          "native_search_call_ms": 5787.81979996711,
+          "full_depth2_calls": 485,
+          "depth1_fallback_calls": 1,
+          "cap_hit": true,
+          "effective_cap_ms": 5749.998799990863,
+          "deadline_overrun_ms": 0.0
+        }
+      }
+    },
+    {
+      "state_index": 2,
+      "repetition": 3,
+      "order": [
+        "treatment",
+        "control"
+      ],
+      "candidate_count": 18,
+      "candidate_hash": "9124f8c0ab5f5fe8e0e3200c92e9474e9c2fb88e97bbf7e19b9d5baa8c510f65",
+      "arms": {
+        "treatment": {
+          "requested_trials": 4096,
+          "full_decision_wall_ms": 5777.694599935785,
+          "outer_wall_ms": 5777.697500074282,
+          "root_movegen_ms": 3.4299999999999997,
+          "native_search_call_ms": 5756.092899944633,
+          "full_depth2_calls": 447,
+          "depth1_fallback_calls": 1,
+          "cap_hit": true,
+          "effective_cap_ms": 5749.9987001065165,
+          "deadline_overrun_ms": 0.0
+        },
+        "control": {
+          "requested_trials": 48,
+          "full_decision_wall_ms": 5786.35870013386,
+          "outer_wall_ms": 5786.36149992235,
+          "root_movegen_ms": 2.2192000000000003,
+          "native_search_call_ms": 5764.757400145754,
+          "full_depth2_calls": 416,
+          "depth1_fallback_calls": 1,
+          "cap_hit": true,
+          "effective_cap_ms": 5749.998699873686,
+          "deadline_overrun_ms": 0.0
+        }
+      }
+    },
+    {
+      "state_index": 2,
+      "repetition": 4,
+      "order": [
+        "control",
+        "treatment"
+      ],
+      "candidate_count": 18,
+      "candidate_hash": "9124f8c0ab5f5fe8e0e3200c92e9474e9c2fb88e97bbf7e19b9d5baa8c510f65",
+      "arms": {
+        "control": {
+          "requested_trials": 48,
+          "full_decision_wall_ms": 5807.568000163883,
+          "outer_wall_ms": 5807.5713000725955,
+          "root_movegen_ms": 2.3935,
+          "native_search_call_ms": 5783.955999882892,
+          "full_depth2_calls": 491,
+          "depth1_fallback_calls": 1,
+          "cap_hit": true,
+          "effective_cap_ms": 5749.998699873686,
+          "deadline_overrun_ms": 0.0
+        },
+        "treatment": {
+          "requested_trials": 4096,
+          "full_decision_wall_ms": 5776.0686001274735,
+          "outer_wall_ms": 5776.071799919009,
+          "root_movegen_ms": 2.6603,
+          "native_search_call_ms": 5753.310800064355,
+          "full_depth2_calls": 487,
+          "depth1_fallback_calls": 1,
+          "cap_hit": true,
+          "effective_cap_ms": 5749.998699873686,
+          "deadline_overrun_ms": 0.0
+        }
+      }
+    },
+    {
+      "state_index": 3,
+      "repetition": 0,
+      "order": [
+        "treatment",
+        "control"
+      ],
+      "candidate_count": 18,
+      "candidate_hash": "ca2cf01d81a4ce50b1c8fcc416edd3d47ff13a7d96beb2539e3412205e5736b6",
+      "arms": {
+        "treatment": {
+          "requested_trials": 4096,
+          "full_decision_wall_ms": 5795.8358998876065,
+          "outer_wall_ms": 5795.838600024581,
+          "root_movegen_ms": 11.975299999999999,
+          "native_search_call_ms": 5774.015499977395,
+          "full_depth2_calls": 529,
+          "depth1_fallback_calls": 1,
+          "cap_hit": true,
+          "effective_cap_ms": 5749.998799990863,
+          "deadline_overrun_ms": 0.0
+        },
+        "control": {
+          "requested_trials": 48,
+          "full_decision_wall_ms": 5808.488000184298,
+          "outer_wall_ms": 5808.490900089964,
+          "root_movegen_ms": 12.7773,
+          "native_search_call_ms": 5787.156400037929,
+          "full_depth2_calls": 550,
+          "depth1_fallback_calls": 1,
+          "cap_hit": true,
+          "effective_cap_ms": 5749.99859998934,
+          "deadline_overrun_ms": 0.0
+        }
+      }
+    },
+    {
+      "state_index": 3,
+      "repetition": 1,
+      "order": [
+        "control",
+        "treatment"
+      ],
+      "candidate_count": 18,
+      "candidate_hash": "ca2cf01d81a4ce50b1c8fcc416edd3d47ff13a7d96beb2539e3412205e5736b6",
+      "arms": {
+        "control": {
+          "requested_trials": 48,
+          "full_decision_wall_ms": 5775.986799970269,
+          "outer_wall_ms": 5775.98959999159,
+          "root_movegen_ms": 11.5759,
+          "native_search_call_ms": 5753.543499857187,
+          "full_depth2_calls": 550,
+          "depth1_fallback_calls": 1,
+          "cap_hit": true,
+          "effective_cap_ms": 5749.99859998934,
+          "deadline_overrun_ms": 0.0
+        },
+        "treatment": {
+          "requested_trials": 4096,
+          "full_decision_wall_ms": 5782.774299848825,
+          "outer_wall_ms": 5782.777499873191,
+          "root_movegen_ms": 16.6394,
+          "native_search_call_ms": 5758.716200012714,
+          "full_depth2_calls": 551,
+          "depth1_fallback_calls": 1,
+          "cap_hit": true,
+          "effective_cap_ms": 5749.99859998934,
+          "deadline_overrun_ms": 0.0
+        }
+      }
+    },
+    {
+      "state_index": 3,
+      "repetition": 2,
+      "order": [
+        "treatment",
+        "control"
+      ],
+      "candidate_count": 18,
+      "candidate_hash": "ca2cf01d81a4ce50b1c8fcc416edd3d47ff13a7d96beb2539e3412205e5736b6",
+      "arms": {
+        "treatment": {
+          "requested_trials": 4096,
+          "full_decision_wall_ms": 5776.76140004769,
+          "outer_wall_ms": 5776.764400070533,
+          "root_movegen_ms": 11.1343,
+          "native_search_call_ms": 5755.419499939308,
+          "full_depth2_calls": 597,
+          "depth1_fallback_calls": 1,
+          "cap_hit": true,
+          "effective_cap_ms": 5749.998799990863,
+          "deadline_overrun_ms": 0.0
+        },
+        "control": {
+          "requested_trials": 48,
+          "full_decision_wall_ms": 5781.630600104108,
+          "outer_wall_ms": 5781.633400125429,
+          "root_movegen_ms": 11.1362,
+          "native_search_call_ms": 5759.781999979168,
+          "full_depth2_calls": 586,
+          "depth1_fallback_calls": 1,
+          "cap_hit": true,
+          "effective_cap_ms": 5749.998799990863,
+          "deadline_overrun_ms": 0.0
+        }
+      }
+    },
+    {
+      "state_index": 3,
+      "repetition": 3,
+      "order": [
+        "control",
+        "treatment"
+      ],
+      "candidate_count": 18,
+      "candidate_hash": "ca2cf01d81a4ce50b1c8fcc416edd3d47ff13a7d96beb2539e3412205e5736b6",
+      "arms": {
+        "control": {
+          "requested_trials": 48,
+          "full_decision_wall_ms": 5775.939600076526,
+          "outer_wall_ms": 5775.942699983716,
+          "root_movegen_ms": 13.903799999999999,
+          "native_search_call_ms": 5752.91040004231,
+          "full_depth2_calls": 544,
+          "depth1_fallback_calls": 1,
+          "cap_hit": true,
+          "effective_cap_ms": 5749.99859998934,
+          "deadline_overrun_ms": 0.0
+        },
+        "treatment": {
+          "requested_trials": 4096,
+          "full_decision_wall_ms": 5801.844100002199,
+          "outer_wall_ms": 5801.847300026566,
+          "root_movegen_ms": 13.3457,
+          "native_search_call_ms": 5772.518699988723,
+          "full_depth2_calls": 561,
+          "depth1_fallback_calls": 1,
+          "cap_hit": true,
+          "effective_cap_ms": 5749.998399987817,
+          "deadline_overrun_ms": 0.0
+        }
+      }
+    },
+    {
+      "state_index": 3,
+      "repetition": 4,
+      "order": [
+        "treatment",
+        "control"
+      ],
+      "candidate_count": 18,
+      "candidate_hash": "ca2cf01d81a4ce50b1c8fcc416edd3d47ff13a7d96beb2539e3412205e5736b6",
+      "arms": {
+        "treatment": {
+          "requested_trials": 4096,
+          "full_decision_wall_ms": 5779.269600054249,
+          "outer_wall_ms": 5779.273400083184,
+          "root_movegen_ms": 11.4894,
+          "native_search_call_ms": 5756.5448000095785,
+          "full_depth2_calls": 575,
+          "depth1_fallback_calls": 1,
+          "cap_hit": true,
+          "effective_cap_ms": 5749.998399987817,
+          "deadline_overrun_ms": 0.0
+        },
+        "control": {
+          "requested_trials": 48,
+          "full_decision_wall_ms": 5812.652500113472,
+          "outer_wall_ms": 5812.655300134793,
+          "root_movegen_ms": 12.4121,
+          "native_search_call_ms": 5790.422700112686,
+          "full_depth2_calls": 582,
+          "depth1_fallback_calls": 1,
+          "cap_hit": true,
+          "effective_cap_ms": 5749.998399987817,
+          "deadline_overrun_ms": 0.0
+        }
+      }
+    },
+    {
+      "state_index": 4,
+      "repetition": 0,
+      "order": [
+        "control",
+        "treatment"
+      ],
+      "candidate_count": 21,
+      "candidate_hash": "607b5fa1dfa76e01f389fba3ff613ebdd6c888ca1c3a4be6da7ed1d105964aa7",
+      "arms": {
+        "control": {
+          "requested_trials": 48,
+          "full_decision_wall_ms": 5835.454000160098,
+          "outer_wall_ms": 5835.457100067288,
+          "root_movegen_ms": 3.0195,
+          "native_search_call_ms": 5812.977799912915,
+          "full_depth2_calls": 678,
+          "depth1_fallback_calls": 1,
+          "cap_hit": true,
+          "effective_cap_ms": 5749.998699873686,
+          "deadline_overrun_ms": 0.0
+        },
+        "treatment": {
+          "requested_trials": 4096,
+          "full_decision_wall_ms": 5778.773199999705,
+          "outer_wall_ms": 5778.776399791241,
+          "root_movegen_ms": 3.0691,
+          "native_search_call_ms": 5754.470200045034,
+          "full_depth2_calls": 665,
+          "depth1_fallback_calls": 1,
+          "cap_hit": true,
+          "effective_cap_ms": 5749.9987001065165,
+          "deadline_overrun_ms": 0.0
+        }
+      }
+    },
+    {
+      "state_index": 4,
+      "repetition": 1,
+      "order": [
+        "treatment",
+        "control"
+      ],
+      "candidate_count": 21,
+      "candidate_hash": "607b5fa1dfa76e01f389fba3ff613ebdd6c888ca1c3a4be6da7ed1d105964aa7",
+      "arms": {
+        "treatment": {
+          "requested_trials": 4096,
+          "full_decision_wall_ms": 5804.19659987092,
+          "outer_wall_ms": 5804.1992001235485,
+          "root_movegen_ms": 3.2464999999999997,
+          "native_search_call_ms": 5782.045800006017,
+          "full_depth2_calls": 618,
+          "depth1_fallback_calls": 1,
+          "cap_hit": true,
+          "effective_cap_ms": 5749.99859998934,
+          "deadline_overrun_ms": 0.0
+        },
+        "control": {
+          "requested_trials": 48,
+          "full_decision_wall_ms": 5774.283999809995,
+          "outer_wall_ms": 5774.286999832839,
+          "root_movegen_ms": 3.4902,
+          "native_search_call_ms": 5752.23909993656,
+          "full_depth2_calls": 498,
+          "depth1_fallback_calls": 1,
+          "cap_hit": true,
+          "effective_cap_ms": 5749.998799990863,
+          "deadline_overrun_ms": 0.0
+        }
+      }
+    },
+    {
+      "state_index": 4,
+      "repetition": 2,
+      "order": [
+        "control",
+        "treatment"
+      ],
+      "candidate_count": 21,
+      "candidate_hash": "607b5fa1dfa76e01f389fba3ff613ebdd6c888ca1c3a4be6da7ed1d105964aa7",
+      "arms": {
+        "control": {
+          "requested_trials": 48,
+          "full_decision_wall_ms": 5817.76040000841,
+          "outer_wall_ms": 5817.763400031254,
+          "root_movegen_ms": 2.8930000000000002,
+          "native_search_call_ms": 5793.075900059193,
+          "full_depth2_calls": 682,
+          "depth1_fallback_calls": 1,
+          "cap_hit": true,
+          "effective_cap_ms": 5749.998799990863,
+          "deadline_overrun_ms": 0.0
+        },
+        "treatment": {
+          "requested_trials": 4096,
+          "full_decision_wall_ms": 5775.037600193173,
+          "outer_wall_ms": 5775.04019998014,
+          "root_movegen_ms": 2.9877,
+          "native_search_call_ms": 5752.6475000195205,
+          "full_depth2_calls": 685,
+          "depth1_fallback_calls": 1,
+          "cap_hit": true,
+          "effective_cap_ms": 5749.998499872163,
+          "deadline_overrun_ms": 0.0
+        }
+      }
+    },
+    {
+      "state_index": 4,
+      "repetition": 3,
+      "order": [
+        "treatment",
+        "control"
+      ],
+      "candidate_count": 21,
+      "candidate_hash": "607b5fa1dfa76e01f389fba3ff613ebdd6c888ca1c3a4be6da7ed1d105964aa7",
+      "arms": {
+        "treatment": {
+          "requested_trials": 4096,
+          "full_decision_wall_ms": 5775.526699842885,
+          "outer_wall_ms": 5775.529500097036,
+          "root_movegen_ms": 3.0119000000000002,
+          "native_search_call_ms": 5752.745699835941,
+          "full_depth2_calls": 728,
+          "depth1_fallback_calls": 1,
+          "cap_hit": true,
+          "effective_cap_ms": 5749.99859998934,
+          "deadline_overrun_ms": 0.0
+        },
+        "control": {
+          "requested_trials": 48,
+          "full_decision_wall_ms": 5775.261800037697,
+          "outer_wall_ms": 5775.2650999464095,
+          "root_movegen_ms": 3.3279,
+          "native_search_call_ms": 5753.726500086486,
+          "full_depth2_calls": 717,
+          "depth1_fallback_calls": 1,
+          "cap_hit": true,
+          "effective_cap_ms": 5749.99859998934,
+          "deadline_overrun_ms": 0.0
+        }
+      }
+    },
+    {
+      "state_index": 4,
+      "repetition": 4,
+      "order": [
+        "control",
+        "treatment"
+      ],
+      "candidate_count": 21,
+      "candidate_hash": "607b5fa1dfa76e01f389fba3ff613ebdd6c888ca1c3a4be6da7ed1d105964aa7",
+      "arms": {
+        "control": {
+          "requested_trials": 48,
+          "full_decision_wall_ms": 5792.1567999292165,
+          "outer_wall_ms": 5792.159599950537,
+          "root_movegen_ms": 3.6989,
+          "native_search_call_ms": 5768.280999967828,
+          "full_depth2_calls": 630,
+          "depth1_fallback_calls": 1,
+          "cap_hit": true,
+          "effective_cap_ms": 5749.99859998934,
+          "deadline_overrun_ms": 0.0
+        },
+        "treatment": {
+          "requested_trials": 4096,
+          "full_decision_wall_ms": 5779.167199973017,
+          "outer_wall_ms": 5779.1701999958605,
+          "root_movegen_ms": 3.2752,
+          "native_search_call_ms": 5753.0801999382675,
+          "full_depth2_calls": 617,
+          "depth1_fallback_calls": 1,
+          "cap_hit": true,
+          "effective_cap_ms": 5749.9987001065165,
+          "deadline_overrun_ms": 0.0
+        }
+      }
+    }
+  ]
+}

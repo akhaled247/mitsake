@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "experiment_id": "M-383",
+  "status": "PREREGISTERED_IMPLEMENTATION_NOT_STARTED",
+  "question": "Can root movegen, native search call, and full decision time be measured as nested intervals and reported without double counting?",
+  "hypothesis": "Rust root movegen time <= the native PyO3 call duration <= full SearchAgent.choose duration within a 2 ms clock-boundary tolerance, with derived non-overlapping residuals accounting for remaining time.",
+  "measurements_ms": {
+    "root_movegen": "Rust timer around initial full legal root move generation only",
+    "native_search_call": "Python timer around only scrabble_native.search_choose_depth2 invocation",
+    "full_decision_wall": "Python timer from SearchAgent.choose entry to successful _choose_impl return",
+    "native_post_root": "native_search_call - root_movegen",
+    "python_and_outer": "full_decision_wall - native_search_call"
+  },
+  "compatibility": {
+    "legacy_rollout_elapsed_ms": "unchanged; full _choose_impl wall time",
+    "legacy_wall_seconds": "unchanged",
+    "legacy_root_gen_seconds": "unchanged; bridge elapsed, not root movegen",
+    "legacy_panel_keys": "unchanged"
+  },
+  "correctness_gates": [
+    "synthetic residual arithmetic, finite/nonnegative validation, 2 ms boundary tolerance",
+    "native depth-2 positive timers and nested boundary inequalities",
+    "capped decision timer validity",
+    "per-game and panel aggregation correctness",
+    "merge_external_scores telemetry preservation",
+    "release build, Rust library tests, focused/full Python suite, cargo fmt --check"
+  ],
+  "falsification": "Any nested timing inequality beyond 2 ms or telemetry aggregation mismatch blocks later compute comparisons.",
+  "scope": "timing instrumentation only; no strength endpoint, move-value analysis, production search-policy change, or seed reservation",
+  "promotion": "none",
+  "registered_utc": "2026-11-09T07:55:37Z"
+}

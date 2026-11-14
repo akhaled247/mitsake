@@ -1,0 +1,2963 @@
+{
+  "schema_version": 1,
+  "experiment_id": "M-384",
+  "status": "DIAGNOSTIC_COMPLETE_NO_STRENGTH_INFERENCE",
+  "source_trace_sha256": "6aebc5fa013377c1cb6107c260b42703deeb8a1411d67b5da0201bad6e2bbd73",
+  "source_audit_sha256": "13cae90f2f9900ed4f0a3d6e663ad631ffa7cd4cd6cc0ceb26c1558eb7d9f43a",
+  "states_selected": 10,
+  "states": {
+    "0": {
+      "source_seed": 20266679,
+      "turn_index": 16,
+      "all_arms_complete": true,
+      "arm_medians": {
+        "uniform_fixed12:8": {
+          "root_movegen_ms": 0.5794,
+          "native_post_root_ms": 261.2489000791639,
+          "native_search_call_ms": 261.8591000791639,
+          "full_decision_wall_ms": 283.07490004226565,
+          "python_and_outer_ms": 20.86970000527799
+        },
+        "paired_sequential_halving:8": {
+          "root_movegen_ms": 0.6794,
+          "native_post_root_ms": 238.44759993955492,
+          "native_search_call_ms": 239.03009993955493,
+          "full_decision_wall_ms": 259.4216999132186,
+          "python_and_outer_ms": 21.589600015431643
+        },
+        "paired_sequential_halving:12": {
+          "root_movegen_ms": 0.5759,
+          "native_post_root_ms": 364.2286001144409,
+          "native_search_call_ms": 364.8175001144409,
+          "full_decision_wall_ms": 386.50369993411005,
+          "python_and_outer_ms": 21.686199819669127
+        }
+      },
+      "paired8_root_movegen_ms_ratio": 1.1725923369002416,
+      "paired8_native_post_root_ms_ratio": 0.9127219286561601,
+      "paired8_native_search_call_ms_ratio": 0.9128195272468765,
+      "paired8_full_decision_wall_ms_ratio": 0.9164419023886774,
+      "paired12_root_movegen_ms_ratio": 0.9939592682084915,
+      "paired12_native_post_root_ms_ratio": 1.3941823295871179,
+      "paired12_native_search_call_ms_ratio": 1.3931824404962483,
+      "paired12_full_decision_wall_ms_ratio": 1.3653760890718376
+    },
+    "1": {
+      "source_seed": 20266680,
+      "turn_index": 17,
+      "all_arms_complete": true,
+      "arm_medians": {
+        "uniform_fixed12:8": {
+          "root_movegen_ms": 1.8324,
+          "native_post_root_ms": 273.25140002599954,
+          "native_search_call_ms": 275.07680002599955,
+          "full_decision_wall_ms": 300.578499911353,
+          "python_and_outer_ms": 23.803799878805876
+        },
+        "paired_sequential_halving:8": {
+          "root_movegen_ms": 1.8059,
+          "native_post_root_ms": 263.6099000368625,
+          "native_search_call_ms": 265.4158000368625,
+          "full_decision_wall_ms": 286.58830001950264,
+          "python_and_outer_ms": 21.037900121882558
+        },
+        "paired_sequential_halving:12": {
+          "root_movegen_ms": 1.7859,
+          "native_post_root_ms": 420.9010000121951,
+          "native_search_call_ms": 422.6869000121951,
+          "full_decision_wall_ms": 443.72640014626086,
+          "python_and_outer_ms": 21.039500134065747
+        }
+      },
+      "paired8_root_movegen_ms_ratio": 0.9855380921196245,
+      "paired8_native_post_root_ms_ratio": 0.9647156428540908,
+      "paired8_native_search_call_ms_ratio": 0.9648788993174855,
+      "paired8_full_decision_wall_ms_ratio": 0.9534557531693838,
+      "paired12_root_movegen_ms_ratio": 0.9746234446627374,
+      "paired12_native_post_root_ms_ratio": 1.5403434345520164,
+      "paired12_native_search_call_ms_ratio": 1.5366141382051988,
+      "paired12_full_decision_wall_ms_ratio": 1.4762413155868608
+    },
+    "2": {
+      "source_seed": 20266681,
+      "turn_index": 16,
+      "all_arms_complete": true,
+      "arm_medians": {
+        "uniform_fixed12:8": {
+          "root_movegen_ms": 4.687,
+          "native_post_root_ms": 535.0021999480933,
+          "native_search_call_ms": 540.1105999480933,
+          "full_decision_wall_ms": 561.3373001106083,
+          "python_and_outer_ms": 21.78610023111105
+        },
+        "paired_sequential_halving:8": {
+          "root_movegen_ms": 4.543,
+          "native_post_root_ms": 580.8837999518603,
+          "native_search_call_ms": 585.2278999518603,
+          "full_decision_wall_ms": 606.7062998190522,
+          "python_and_outer_ms": 22.13499997742474
+        },
+        "paired_sequential_halving:12": {
+          "root_movegen_ms": 4.4837,
+          "native_post_root_ms": 823.7776001141846,
+          "native_search_call_ms": 827.8648001141846,
+          "full_decision_wall_ms": 850.0179001130164,
+          "python_and_outer_ms": 24.121199967339635
+        }
+      },
+      "paired8_root_movegen_ms_ratio": 0.9692767228504373,
+      "paired8_native_post_root_ms_ratio": 1.0857596473588678,
+      "paired8_native_search_call_ms_ratio": 1.0835334466831479,
+      "paired8_full_decision_wall_ms_ratio": 1.0808230625321071,
+      "paired12_root_movegen_ms_ratio": 0.9566247066353744,
+      "paired12_native_post_root_ms_ratio": 1.5397648835726445,
+      "paired12_native_search_call_ms_ratio": 1.5327690295168168,
+      "paired12_full_decision_wall_ms_ratio": 1.5142729691141585
+    },
+    "3": {
+      "source_seed": 20266682,
+      "turn_index": 19,
+      "all_arms_complete": true,
+      "arm_medians": {
+        "uniform_fixed12:8": {
+          "root_movegen_ms": 3.2321,
+          "native_post_root_ms": 389.1729998604357,
+          "native_search_call_ms": 392.3189998604357,
+          "full_decision_wall_ms": 415.1067999191582,
+          "python_and_outer_ms": 22.091699996963143
+        },
+        "paired_sequential_halving:8": {
+          "root_movegen_ms": 3.4464,
+          "native_post_root_ms": 389.67000000827613,
+          "native_search_call_ms": 392.6289000082761,
+          "full_decision_wall_ms": 414.4725000951439,
+          "python_and_outer_ms": 21.84360008686781
+        },
+        "paired_sequential_halving:12": {
+          "root_movegen_ms": 2.8268999999999997,
+          "native_post_root_ms": 599.8054999941587,
+          "native_search_call_ms": 602.9529999941587,
+          "full_decision_wall_ms": 624.2328998632729,
+          "python_and_outer_ms": 21.68920007534325
+        }
+      },
+      "paired8_root_movegen_ms_ratio": 1.0663036415952478,
+      "paired8_native_post_root_ms_ratio": 1.0012770673916707,
+      "paired8_native_search_call_ms_ratio": 1.0007899187853524,
+      "paired8_full_decision_wall_ms_ratio": 0.9984719599290163,
+      "paired12_root_movegen_ms_ratio": 0.874632591813372,
+      "paired12_native_post_root_ms_ratio": 1.541231021189187,
+      "paired12_native_search_call_ms_ratio": 1.536894721409502,
+      "paired12_full_decision_wall_ms_ratio": 1.50378866350742
+    },
+    "4": {
+      "source_seed": 20266683,
+      "turn_index": 16,
+      "all_arms_complete": true,
+      "arm_medians": {
+        "uniform_fixed12:8": {
+          "root_movegen_ms": 0.9585,
+          "native_post_root_ms": 465.5524000634402,
+          "native_search_call_ms": 466.5109000634402,
+          "full_decision_wall_ms": 489.9823998566717,
+          "python_and_outer_ms": 21.03389985859394
+        },
+        "paired_sequential_halving:8": {
+          "root_movegen_ms": 0.9312,
+          "native_post_root_ms": 420.64300003786684,
+          "native_search_call_ms": 421.57420003786683,
+          "full_decision_wall_ms": 442.0531999785453,
+          "python_and_outer_ms": 22.133899852633476
+        },
+        "paired_sequential_halving:12": {
+          "root_movegen_ms": 1.2444000000000002,
+          "native_post_root_ms": 662.3169998879314,
+          "native_search_call_ms": 663.6196998879313,
+          "full_decision_wall_ms": 685.6029001064599,
+          "python_and_outer_ms": 21.98320021852851
+        }
+      },
+      "paired8_root_movegen_ms_ratio": 0.9715179968701095,
+      "paired8_native_post_root_ms_ratio": 0.9035352411040012,
+      "paired8_native_search_call_ms_ratio": 0.9036749194510514,
+      "paired8_full_decision_wall_ms_ratio": 0.9021817928722613,
+      "paired12_root_movegen_ms_ratio": 1.2982785602503915,
+      "paired12_native_post_root_ms_ratio": 1.4226475898259323,
+      "paired12_native_search_call_ms_ratio": 1.4225170297150325,
+      "paired12_full_decision_wall_ms_ratio": 1.399239850874257
+    },
+    "5": {
+      "source_seed": 20266684,
+      "turn_index": 19,
+      "all_arms_complete": true,
+      "arm_medians": {
+        "uniform_fixed12:8": {
+          "root_movegen_ms": 1.7973,
+          "native_post_root_ms": 256.4870001000583,
+          "native_search_call_ms": 258.2843001000583,
+          "full_decision_wall_ms": 281.6968001425266,
+          "python_and_outer_ms": 23.41250004246831
+        },
+        "paired_sequential_halving:8": {
+          "root_movegen_ms": 1.7921,
+          "native_post_root_ms": 244.4722999606371,
+          "native_search_call_ms": 246.2643999606371,
+          "full_decision_wall_ms": 267.97929988242686,
+          "python_and_outer_ms": 21.714899921789765
+        },
+        "paired_sequential_halving:12": {
+          "root_movegen_ms": 1.6865999999999999,
+          "native_post_root_ms": 358.59710001871883,
+          "native_search_call_ms": 360.26420001871884,
+          "full_decision_wall_ms": 383.5822001565248,
+          "python_and_outer_ms": 22.81619980931282
+        }
+      },
+      "paired8_root_movegen_ms_ratio": 0.9971067712680132,
+      "paired8_native_post_root_ms_ratio": 0.9531566896773164,
+      "paired8_native_search_call_ms_ratio": 0.9534625212033222,
+      "paired8_full_decision_wall_ms_ratio": 0.951304025274127,
+      "paired12_root_movegen_ms_ratio": 0.9384076114171257,
+      "paired12_native_post_root_ms_ratio": 1.3981102351340469,
+      "paired12_native_search_call_ms_ratio": 1.3948358451487524,
+      "paired12_full_decision_wall_ms_ratio": 1.3616846196422836
+    },
+    "6": {
+      "source_seed": 20266685,
+      "turn_index": 16,
+      "all_arms_complete": true,
+      "arm_medians": {
+        "uniform_fixed12:8": {
+          "root_movegen_ms": 19.4163,
+          "native_post_root_ms": 945.573900009197,
+          "native_search_call_ms": 964.990200009197,
+          "full_decision_wall_ms": 986.4068001043051,
+          "python_and_outer_ms": 22.626499878242612
+        },
+        "paired_sequential_halving:8": {
+          "root_movegen_ms": 19.9713,
+          "native_post_root_ms": 631.5178000176847,
+          "native_search_call_ms": 651.2988000176847,
+          "full_decision_wall_ms": 673.6468998715281,
+          "python_and_outer_ms": 22.34809985384345
+        },
+        "paired_sequential_halving:12": {
+          "root_movegen_ms": 19.938000000000002,
+          "native_post_root_ms": 1031.483099922791,
+          "native_search_call_ms": 1050.7175999227911,
+          "full_decision_wall_ms": 1073.157199891284,
+          "python_and_outer_ms": 22.35399978235364
+        }
+      },
+      "paired8_root_movegen_ms_ratio": 1.0285842307751734,
+      "paired8_native_post_root_ms_ratio": 0.6678672074298395,
+      "paired8_native_search_call_ms_ratio": 0.6749278904712995,
+      "paired8_full_decision_wall_ms_ratio": 0.6829301053077645,
+      "paired12_root_movegen_ms_ratio": 1.026869176928663,
+      "paired12_native_post_root_ms_ratio": 1.0908540304599763,
+      "paired12_native_search_call_ms_ratio": 1.088837586032249,
+      "paired12_full_decision_wall_ms_ratio": 1.0879458655169507
+    },
+    "7": {
+      "source_seed": 20266686,
+      "turn_index": 15,
+      "all_arms_complete": true,
+      "arm_medians": {
+        "uniform_fixed12:8": {
+          "root_movegen_ms": 1.0888,
+          "native_post_root_ms": 274.20160001457333,
+          "native_search_call_ms": 275.74800001457334,
+          "full_decision_wall_ms": 297.46800009161234,
+          "python_and_outer_ms": 21.720000077039003
+        },
+        "paired_sequential_halving:8": {
+          "root_movegen_ms": 1.0134,
+          "native_post_root_ms": 258.06259990209344,
+          "native_search_call_ms": 259.0685999020934,
+          "full_decision_wall_ms": 280.4777999408543,
+          "python_and_outer_ms": 21.655399817973375
+        },
+        "paired_sequential_halving:12": {
+          "root_movegen_ms": 1.0849,
+          "native_post_root_ms": 408.2986998792201,
+          "native_search_call_ms": 409.3835998792201,
+          "full_decision_wall_ms": 430.78749999403954,
+          "python_and_outer_ms": 21.968699991703033
+        }
+      },
+      "paired8_root_movegen_ms_ratio": 0.930749448934607,
+      "paired8_native_post_root_ms_ratio": 0.9411418455923592,
+      "paired8_native_search_call_ms_ratio": 0.9395121628748044,
+      "paired8_full_decision_wall_ms_ratio": 0.942883939968247,
+      "paired12_root_movegen_ms_ratio": 0.9964180749448934,
+      "paired12_native_post_root_ms_ratio": 1.4890456505633802,
+      "paired12_native_search_call_ms_ratio": 1.4846294437587366,
+      "paired12_full_decision_wall_ms_ratio": 1.4481809803453423
+    },
+    "8": {
+      "source_seed": 20266687,
+      "turn_index": 18,
+      "all_arms_complete": true,
+      "arm_medians": {
+        "uniform_fixed12:8": {
+          "root_movegen_ms": 2.4065,
+          "native_post_root_ms": 596.1540998863935,
+          "native_search_call_ms": 598.1534998863935,
+          "full_decision_wall_ms": 621.8046001158655,
+          "python_and_outer_ms": 22.326699923723936
+        },
+        "paired_sequential_halving:8": {
+          "root_movegen_ms": 2.2661000000000002,
+          "native_post_root_ms": 667.2143001201332,
+          "native_search_call_ms": 669.7045001201332,
+          "full_decision_wall_ms": 691.489800112322,
+          "python_and_outer_ms": 21.887700306251645
+        },
+        "paired_sequential_halving:12": {
+          "root_movegen_ms": 2.2822,
+          "native_post_root_ms": 1062.2414000558108,
+          "native_search_call_ms": 1065.1064000558108,
+          "full_decision_wall_ms": 1086.6537999827415,
+          "python_and_outer_ms": 21.547399926930666
+        }
+      },
+      "paired8_root_movegen_ms_ratio": 0.9416580095574487,
+      "paired8_native_post_root_ms_ratio": 1.1191977044983525,
+      "paired8_native_search_call_ms_ratio": 1.1196197970041624,
+      "paired8_full_decision_wall_ms_ratio": 1.1120692899079092,
+      "paired12_root_movegen_ms_ratio": 0.9483482235611885,
+      "paired12_native_post_root_ms_ratio": 1.7818235255921875,
+      "paired12_native_search_call_ms_ratio": 1.7806573066246456,
+      "paired12_full_decision_wall_ms_ratio": 1.7475808313097994
+    },
+    "9": {
+      "source_seed": 20266688,
+      "turn_index": 17,
+      "all_arms_complete": true,
+      "arm_medians": {
+        "uniform_fixed12:8": {
+          "root_movegen_ms": 2.6113,
+          "native_post_root_ms": 329.4900998107791,
+          "native_search_call_ms": 333.4205998107791,
+          "full_decision_wall_ms": 363.00139990635216,
+          "python_and_outer_ms": 22.230700124055147
+        },
+        "paired_sequential_halving:8": {
+          "root_movegen_ms": 3.0155,
+          "native_post_root_ms": 345.7648001715988,
+          "native_search_call_ms": 349.6128001715988,
+          "full_decision_wall_ms": 371.39220000244677,
+          "python_and_outer_ms": 21.825400181114674
+        },
+        "paired_sequential_halving:12": {
+          "root_movegen_ms": 2.6086,
+          "native_post_root_ms": 525.3563001350582,
+          "native_search_call_ms": 527.9501001350582,
+          "full_decision_wall_ms": 549.8200000729412,
+          "python_and_outer_ms": 21.86989993788302
+        }
+      },
+      "paired8_root_movegen_ms_ratio": 1.1547888025121587,
+      "paired8_native_post_root_ms_ratio": 1.0493935944362698,
+      "paired8_native_search_call_ms_ratio": 1.0485638870843883,
+      "paired8_full_decision_wall_ms_ratio": 1.0231150626368364,
+      "paired12_root_movegen_ms_ratio": 0.998966032244476,
+      "paired12_native_post_root_ms_ratio": 1.5944524598364622,
+      "paired12_native_search_call_ms_ratio": 1.583435757822634,
+      "paired12_full_decision_wall_ms_ratio": 1.5146498063500164
+    }
+  },
+  "timed_repetitions_per_state_arm": 3,
+  "warmups_excluded": 3,
+  "same_root_ids_passed_all_runs": true,
+  "any_cap_or_incomplete_call": false,
+  "state_level_ratio_summary": {
+    "paired8_root_movegen_ms_ratio": {
+      "median": 0.9913224316938188,
+      "bootstrap_95": [
+        0.9565880032137791,
+        1.075947786890086
+      ],
+      "states": 10
+    },
+    "paired8_native_post_root_ms_ratio": {
+      "median": 0.9589361662657037,
+      "bootstrap_95": [
+        0.9127219286561601,
+        1.0493935944362698
+      ],
+      "states": 10
+    },
+    "paired8_native_search_call_ms_ratio": {
+      "median": 0.9591707102604039,
+      "bootstrap_95": [
+        0.9128195272468765,
+        1.0485638870843883
+      ],
+      "states": 10
+    },
+    "paired8_full_decision_wall_ms_ratio": {
+      "median": 0.9523798892217554,
+      "bootstrap_95": [
+        0.9164419023886774,
+        1.0231150626368364
+      ],
+      "states": 10
+    },
+    "paired12_root_movegen_ms_ratio": {
+      "median": 0.9842913564356144,
+      "bootstrap_95": [
+        0.94751615902625,
+        1.0116436259367783
+      ],
+      "states": 10
+    },
+    "paired12_native_post_root_ms_ratio": {
+      "median": 1.5144052670680124,
+      "bootstrap_95": [
+        1.3981102351340469,
+        1.5673979471942392
+      ],
+      "states": 10
+    },
+    "paired12_native_search_call_ms_ratio": {
+      "median": 1.5086992366377767,
+      "bootstrap_95": [
+        1.3948358451487524,
+        1.5600249480139163
+      ],
+      "states": 10
+    },
+    "paired12_full_decision_wall_ms_ratio": {
+      "median": 1.4622111479661015,
+      "bootstrap_95": [
+        1.3653760890718376,
+        1.5142729691141585
+      ],
+      "states": 10
+    }
+  },
+  "run_records": [
+    {
+      "state_index": 0,
+      "seed": 20266679,
+      "turn_index": 16,
+      "repetition": 0,
+      "same_root_ids_across_arms": true,
+      "measurements": {
+        "uniform_fixed12:8": {
+          "root_ids": [
+            "[(5, 8, 3, false), (5, 9, 20, false), (5, 10, 8, false)]",
+            "[(7, 10, 3, false), (8, 10, 20, false), (9, 10, 8, false)]",
+            "[(9, 10, 20, false), (9, 11, 8, false), (9, 12, 3, false)]",
+            "[(7, 12, 3, false), (8, 12, 20, false), (9, 12, 8, false)]",
+            "[(0, 5, 6, false), (1, 5, 20, false), (2, 5, 8, false), (3, 5, 3, false)]",
+            "[(6, 9, 6, false), (6, 10, 20, false), (6, 11, 8, false), (6, 12, 3, false)]",
+            "[(8, 10, 6, false), (9, 10, 8, false)]",
+            "[(1, 2, 3, false), (2, 2, 20, false), (3, 2, 8, false)]",
+            "[(1, 6, 3, false), (1, 8, 20, false), (1, 9, 23, false)]",
+            "[(8, 12, 6, false), (9, 12, 8, false), (10, 12, 3, false)]",
+            "[(8, 10, 23, false), (9, 10, 8, false)]",
+            "[(2, 2, 23, false), (3, 2, 8, false)]"
+          ],
+          "root_movegen_ms": 0.6102,
+          "native_search_call_ms": 261.8591000791639,
+          "full_decision_wall_ms": 283.6925000883639,
+          "native_post_root_ms": 261.2489000791639,
+          "python_and_outer_ms": 21.833400009199977,
+          "requested_calls": 96,
+          "completed_calls": 96,
+          "fallback_calls": 0,
+          "cap_hit": false
+        },
+        "paired_sequential_halving:8": {
+          "root_ids": [
+            "[(5, 8, 3, false), (5, 9, 20, false), (5, 10, 8, false)]",
+            "[(7, 10, 3, false), (8, 10, 20, false), (9, 10, 8, false)]",
+            "[(9, 10, 20, false), (9, 11, 8, false), (9, 12, 3, false)]",
+            "[(7, 12, 3, false), (8, 12, 20, false), (9, 12, 8, false)]",
+            "[(0, 5, 6, false), (1, 5, 20, false), (2, 5, 8, false), (3, 5, 3, false)]",
+            "[(6, 9, 6, false), (6, 10, 20, false), (6, 11, 8, false), (6, 12, 3, false)]",
+            "[(8, 10, 6, false), (9, 10, 8, false)]",
+            "[(1, 2, 3, false), (2, 2, 20, false), (3, 2, 8, false)]",
+            "[(1, 6, 3, false), (1, 8, 20, false), (1, 9, 23, false)]",
+            "[(8, 12, 6, false), (9, 12, 8, false), (10, 12, 3, false)]",
+            "[(8, 10, 23, false), (9, 10, 8, false)]",
+            "[(2, 2, 23, false), (3, 2, 8, false)]"
+          ],
+          "root_movegen_ms": 0.5825,
+          "native_search_call_ms": 239.03009993955493,
+          "full_decision_wall_ms": 259.4216999132186,
+          "native_post_root_ms": 238.44759993955492,
+          "python_and_outer_ms": 20.391599973663688,
+          "requested_calls": 96,
+          "completed_calls": 96,
+          "fallback_calls": 0,
+          "cap_hit": false
+        },
+        "paired_sequential_halving:12": {
+          "root_ids": [
+            "[(5, 8, 3, false), (5, 9, 20, false), (5, 10, 8, false)]",
+            "[(7, 10, 3, false), (8, 10, 20, false), (9, 10, 8, false)]",
+            "[(9, 10, 20, false), (9, 11, 8, false), (9, 12, 3, false)]",
+            "[(7, 12, 3, false), (8, 12, 20, false), (9, 12, 8, false)]",
+            "[(0, 5, 6, false), (1, 5, 20, false), (2, 5, 8, false), (3, 5, 3, false)]",
+            "[(6, 9, 6, false), (6, 10, 20, false), (6, 11, 8, false), (6, 12, 3, false)]",
+            "[(8, 10, 6, false), (9, 10, 8, false)]",
+            "[(1, 2, 3, false), (2, 2, 20, false), (3, 2, 8, false)]",
+            "[(1, 6, 3, false), (1, 8, 20, false), (1, 9, 23, false)]",
+            "[(8, 12, 6, false), (9, 12, 8, false), (10, 12, 3, false)]",
+            "[(8, 10, 23, false), (9, 10, 8, false)]",
+            "[(2, 2, 23, false), (3, 2, 8, false)]"
+          ],
+          "root_movegen_ms": 0.5624,
+          "native_search_call_ms": 359.77700003422797,
+          "full_decision_wall_ms": 383.41529993340373,
+          "native_post_root_ms": 359.21460003422794,
+          "python_and_outer_ms": 23.638299899175763,
+          "requested_calls": 144,
+          "completed_calls": 144,
+          "fallback_calls": 0,
+          "cap_hit": false
+        }
+      }
+    },
+    {
+      "state_index": 0,
+      "seed": 20266679,
+      "turn_index": 16,
+      "repetition": 1,
+      "same_root_ids_across_arms": true,
+      "measurements": {
+        "paired_sequential_halving:8": {
+          "root_ids": [
+            "[(5, 8, 3, false), (5, 9, 20, false), (5, 10, 8, false)]",
+            "[(7, 10, 3, false), (8, 10, 20, false), (9, 10, 8, false)]",
+            "[(9, 10, 20, false), (9, 11, 8, false), (9, 12, 3, false)]",
+            "[(7, 12, 3, false), (8, 12, 20, false), (9, 12, 8, false)]",
+            "[(0, 5, 6, false), (1, 5, 20, false), (2, 5, 8, false), (3, 5, 3, false)]",
+            "[(6, 9, 6, false), (6, 10, 20, false), (6, 11, 8, false), (6, 12, 3, false)]",
+            "[(8, 10, 6, false), (9, 10, 8, false)]",
+            "[(1, 2, 3, false), (2, 2, 20, false), (3, 2, 8, false)]",
+            "[(1, 6, 3, false), (1, 8, 20, false), (1, 9, 23, false)]",
+            "[(8, 12, 6, false), (9, 12, 8, false), (10, 12, 3, false)]",
+            "[(8, 10, 23, false), (9, 10, 8, false)]",
+            "[(2, 2, 23, false), (3, 2, 8, false)]"
+          ],
+          "root_movegen_ms": 0.6794,
+          "native_search_call_ms": 243.7624998856336,
+          "full_decision_wall_ms": 265.35209990106523,
+          "native_post_root_ms": 243.0830998856336,
+          "python_and_outer_ms": 21.589600015431643,
+          "requested_calls": 96,
+          "completed_calls": 96,
+          "fallback_calls": 0,
+          "cap_hit": false
+        },
+        "paired_sequential_halving:12": {
+          "root_ids": [
+            "[(5, 8, 3, false), (5, 9, 20, false), (5, 10, 8, false)]",
+            "[(7, 10, 3, false), (8, 10, 20, false), (9, 10, 8, false)]",
+            "[(9, 10, 20, false), (9, 11, 8, false), (9, 12, 3, false)]",
+            "[(7, 12, 3, false), (8, 12, 20, false), (9, 12, 8, false)]",
+            "[(0, 5, 6, false), (1, 5, 20, false), (2, 5, 8, false), (3, 5, 3, false)]",
+            "[(6, 9, 6, false), (6, 10, 20, false), (6, 11, 8, false), (6, 12, 3, false)]",
+            "[(8, 10, 6, false), (9, 10, 8, false)]",
+            "[(1, 2, 3, false), (2, 2, 20, false), (3, 2, 8, false)]",
+            "[(1, 6, 3, false), (1, 8, 20, false), (1, 9, 23, false)]",
+            "[(8, 12, 6, false), (9, 12, 8, false), (10, 12, 3, false)]",
+            "[(8, 10, 23, false), (9, 10, 8, false)]",
+            "[(2, 2, 23, false), (3, 2, 8, false)]"
+          ],
+          "root_movegen_ms": 0.5759,
+          "native_search_call_ms": 371.91840005107224,
+          "full_decision_wall_ms": 392.5731999333948,
+          "native_post_root_ms": 371.34250005107225,
+          "python_and_outer_ms": 20.65479988232255,
+          "requested_calls": 144,
+          "completed_calls": 144,
+          "fallback_calls": 0,
+          "cap_hit": false
+        },
+        "uniform_fixed12:8": {
+          "root_ids": [
+            "[(5, 8, 3, false), (5, 9, 20, false), (5, 10, 8, false)]",
+            "[(7, 10, 3, false), (8, 10, 20, false), (9, 10, 8, false)]",
+            "[(9, 10, 20, false), (9, 11, 8, false), (9, 12, 3, false)]",
+            "[(7, 12, 3, false), (8, 12, 20, false), (9, 12, 8, false)]",
+            "[(0, 5, 6, false), (1, 5, 20, false), (2, 5, 8, false), (3, 5, 3, false)]",
+            "[(6, 9, 6, false), (6, 10, 20, false), (6, 11, 8, false), (6, 12, 3, false)]",
+            "[(8, 10, 6, false), (9, 10, 8, false)]",
+            "[(1, 2, 3, false), (2, 2, 20, false), (3, 2, 8, false)]",
+            "[(1, 6, 3, false), (1, 8, 20, false), (1, 9, 23, false)]",
+            "[(8, 12, 6, false), (9, 12, 8, false), (10, 12, 3, false)]",
+            "[(8, 10, 23, false), (9, 10, 8, false)]",
+            "[(2, 2, 23, false), (3, 2, 8, false)]"
+          ],
+          "root_movegen_ms": 0.5794,
+          "native_search_call_ms": 262.45340006425977,
+          "full_decision_wall_ms": 283.07490004226565,
+          "native_post_root_ms": 261.87400006425975,
+          "python_and_outer_ms": 20.621499978005886,
+          "requested_calls": 96,
+          "completed_calls": 96,
+          "fallback_calls": 0,
+          "cap_hit": false
+        }
+      }
+    },
+    {
+      "state_index": 0,
+      "seed": 20266679,
+      "turn_index": 16,
+      "repetition": 2,
+      "same_root_ids_across_arms": true,
+      "measurements": {
+        "paired_sequential_halving:12": {
+          "root_ids": [
+            "[(5, 8, 3, false), (5, 9, 20, false), (5, 10, 8, false)]",
+            "[(7, 10, 3, false), (8, 10, 20, false), (9, 10, 8, false)]",
+            "[(9, 10, 20, false), (9, 11, 8, false), (9, 12, 3, false)]",
+            "[(7, 12, 3, false), (8, 12, 20, false), (9, 12, 8, false)]",
+            "[(0, 5, 6, false), (1, 5, 20, false), (2, 5, 8, false), (3, 5, 3, false)]",
+            "[(6, 9, 6, false), (6, 10, 20, false), (6, 11, 8, false), (6, 12, 3, false)]",
+            "[(8, 10, 6, false), (9, 10, 8, false)]",
+            "[(1, 2, 3, false), (2, 2, 20, false), (3, 2, 8, false)]",
+            "[(1, 6, 3, false), (1, 8, 20, false), (1, 9, 23, false)]",
+            "[(8, 12, 6, false), (9, 12, 8, false), (10, 12, 3, false)]",
+            "[(8, 10, 23, false), (9, 10, 8, false)]",
+            "[(2, 2, 23, false), (3, 2, 8, false)]"
+          ],
+          "root_movegen_ms": 0.5889,
+          "native_search_call_ms": 364.8175001144409,
+          "full_decision_wall_ms": 386.50369993411005,
+          "native_post_root_ms": 364.2286001144409,
+          "python_and_outer_ms": 21.686199819669127,
+          "requested_calls": 144,
+          "completed_calls": 144,
+          "fallback_calls": 0,
+          "cap_hit": false
+        },
+        "uniform_fixed12:8": {
+          "root_ids": [
+            "[(5, 8, 3, false), (5, 9, 20, false), (5, 10, 8, false)]",
+            "[(7, 10, 3, false), (8, 10, 20, false), (9, 10, 8, false)]",
+            "[(9, 10, 20, false), (9, 11, 8, false), (9, 12, 3, false)]",
+            "[(7, 12, 3, false), (8, 12, 20, false), (9, 12, 8, false)]",
+            "[(0, 5, 6, false), (1, 5, 20, false), (2, 5, 8, false), (3, 5, 3, false)]",
+            "[(6, 9, 6, false), (6, 10, 20, false), (6, 11, 8, false), (6, 12, 3, false)]",
+            "[(8, 10, 6, false), (9, 10, 8, false)]",
+            "[(1, 2, 3, false), (2, 2, 20, false), (3, 2, 8, false)]",
+            "[(1, 6, 3, false), (1, 8, 20, false), (1, 9, 23, false)]",
+            "[(8, 12, 6, false), (9, 12, 8, false), (10, 12, 3, false)]",
+            "[(8, 10, 23, false), (9, 10, 8, false)]",
+            "[(2, 2, 23, false), (3, 2, 8, false)]"
+          ],
+          "root_movegen_ms": 0.5747,
+          "native_search_call_ms": 258.68379999883473,
+          "full_decision_wall_ms": 279.5535000041127,
+          "native_post_root_ms": 258.1090999988347,
+          "python_and_outer_ms": 20.86970000527799,
+          "requested_calls": 96,
+          "completed_calls": 96,
+          "fallback_calls": 0,
+          "cap_hit": false
+        },
+        "paired_sequential_halving:8": {
+          "root_ids": [
+            "[(5, 8, 3, false), (5, 9, 20, false), (5, 10, 8, false)]",
+            "[(7, 10, 3, false), (8, 10, 20, false), (9, 10, 8, false)]",
+            "[(9, 10, 20, false), (9, 11, 8, false), (9, 12, 3, false)]",
+            "[(7, 12, 3, false), (8, 12, 20, false), (9, 12, 8, false)]",
+            "[(0, 5, 6, false), (1, 5, 20, false), (2, 5, 8, false), (3, 5, 3, false)]",
+            "[(6, 9, 6, false), (6, 10, 20, false), (6, 11, 8, false), (6, 12, 3, false)]",
+            "[(8, 10, 6, false), (9, 10, 8, false)]",
+            "[(1, 2, 3, false), (2, 2, 20, false), (3, 2, 8, false)]",
+            "[(1, 6, 3, false), (1, 8, 20, false), (1, 9, 23, false)]",
+            "[(8, 12, 6, false), (9, 12, 8, false), (10, 12, 3, false)]",
+            "[(8, 10, 23, false), (9, 10, 8, false)]",
+            "[(2, 2, 23, false), (3, 2, 8, false)]"
+          ],
+          "root_movegen_ms": 0.9808,
+          "native_search_call_ms": 233.03900007158518,
+          "full_decision_wall_ms": 255.89059991762042,
+          "native_post_root_ms": 232.0582000715852,
+          "python_and_outer_ms": 22.851599846035242,
+          "requested_calls": 96,
+          "completed_calls": 96,
+          "fallback_calls": 0,
+          "cap_hit": false
+        }
+      }
+    },
+    {
+      "state_index": 1,
+      "seed": 20266680,
+      "turn_index": 17,
+      "repetition": 0,
+      "same_root_ids_across_arms": true,
+      "measurements": {
+        "paired_sequential_halving:8": {
+          "root_ids": [
+            "[(0, 3, 14, false), (1, 3, 20, false), (2, 3, 19, false), (3, 3, 8, false), (4, 3, 4, false)]",
+            "[(0, 3, 14, false), (1, 3, 20, false), (2, 3, 17, false), (3, 3, 8, false), (4, 3, 4, false)]",
+            "[(0, 3, 14, false), (1, 3, 20, false), (2, 3, 19, false), (3, 3, 17, false), (4, 3, 14, false)]",
+            "[(9, 1, 19, false), (10, 1, 14, false), (11, 1, 20, false), (13, 1, 8, false), (14, 1, 4, false)]",
+            "[(10, 3, 14, false), (11, 3, 20, false), (13, 3, 8, false), (14, 3, 4, false)]",
+            "[(10, 3, 14, false), (11, 3, 20, false), (13, 3, 17, false), (14, 3, 14, false)]",
+            "[(2, 2, 17, false), (3, 2, 4, false), (4, 2, 19, false), (5, 2, 14, false), (6, 2, 14, false)]",
+            "[(0, 3, 14, false), (1, 3, 14, false), (2, 3, 17, false), (3, 3, 8, false), (4, 3, 4, false)]",
+            "[(0, 13, 14, false), (1, 13, 20, false), (2, 13, 19, false), (3, 13, 8, false), (4, 13, 4, false)]",
+            "[(0, 5, 14, false), (1, 5, 20, false), (2, 5, 19, false), (3, 5, 8, false), (4, 5, 4, false)]",
+            "[(0, 3, 17, false), (1, 3, 14, false), (2, 3, 20, false), (3, 3, 19, false), (4, 3, 4, false)]",
+            "[(0, 3, 14, false), (1, 3, 20, false), (2, 3, 19, false), (3, 3, 17, false), (4, 3, 4, false)]"
+          ],
+          "root_movegen_ms": 1.8059,
+          "native_search_call_ms": 265.4158000368625,
+          "full_decision_wall_ms": 286.58830001950264,
+          "native_post_root_ms": 263.6099000368625,
+          "python_and_outer_ms": 21.172499982640147,
+          "requested_calls": 96,
+          "completed_calls": 96,
+          "fallback_calls": 0,
+          "cap_hit": false
+        },
+        "paired_sequential_halving:12": {
+          "root_ids": [
+            "[(0, 3, 14, false), (1, 3, 20, false), (2, 3, 19, false), (3, 3, 8, false), (4, 3, 4, false)]",
+            "[(0, 3, 14, false), (1, 3, 20, false), (2, 3, 17, false), (3, 3, 8, false), (4, 3, 4, false)]",
+            "[(0, 3, 14, false), (1, 3, 20, false), (2, 3, 19, false), (3, 3, 17, false), (4, 3, 14, false)]",
+            "[(9, 1, 19, false), (10, 1, 14, false), (11, 1, 20, false), (13, 1, 8, false), (14, 1, 4, false)]",
+            "[(10, 3, 14, false), (11, 3, 20, false), (13, 3, 8, false), (14, 3, 4, false)]",
+            "[(10, 3, 14, false), (11, 3, 20, false), (13, 3, 17, false), (14, 3, 14, false)]",
+            "[(2, 2, 17, false), (3, 2, 4, false), (4, 2, 19, false), (5, 2, 14, false), (6, 2, 14, false)]",
+            "[(0, 3, 14, false), (1, 3, 14, false), (2, 3, 17, false), (3, 3, 8, false), (4, 3, 4, false)]",
+            "[(0, 13, 14, false), (1, 13, 20, false), (2, 13, 19, false), (3, 13, 8, false), (4, 13, 4, false)]",
+            "[(0, 5, 14, false), (1, 5, 20, false), (2, 5, 19, false), (3, 5, 8, false), (4, 5, 4, false)]",
+            "[(0, 3, 17, false), (1, 3, 14, false), (2, 3, 20, false), (3, 3, 19, false), (4, 3, 4, false)]",
+            "[(0, 3, 14, false), (1, 3, 20, false), (2, 3, 19, false), (3, 3, 17, false), (4, 3, 4, false)]"
+          ],
+          "root_movegen_ms": 1.7859,
+          "native_search_call_ms": 422.6869000121951,
+          "full_decision_wall_ms": 443.72640014626086,
+          "native_post_root_ms": 420.9010000121951,
+          "python_and_outer_ms": 21.039500134065747,
+          "requested_calls": 144,
+          "completed_calls": 144,
+          "fallback_calls": 0,
+          "cap_hit": false
+        },
+        "uniform_fixed12:8": {
+          "root_ids": [
+            "[(0, 3, 14, false), (1, 3, 20, false), (2, 3, 19, false), (3, 3, 8, false), (4, 3, 4, false)]",
+            "[(0, 3, 14, false), (1, 3, 20, false), (2, 3, 17, false), (3, 3, 8, false), (4, 3, 4, false)]",
+            "[(0, 3, 14, false), (1, 3, 20, false), (2, 3, 19, false), (3, 3, 17, false), (4, 3, 14, false)]",
+            "[(9, 1, 19, false), (10, 1, 14, false), (11, 1, 20, false), (13, 1, 8, false), (14, 1, 4, false)]",
+            "[(10, 3, 14, false), (11, 3, 20, false), (13, 3, 8, false), (14, 3, 4, false)]",
+            "[(10, 3, 14, false), (11, 3, 20, false), (13, 3, 17, false), (14, 3, 14, false)]",
+            "[(2, 2, 17, false), (3, 2, 4, false), (4, 2, 19, false), (5, 2, 14, false), (6, 2, 14, false)]",
+            "[(0, 3, 14, false), (1, 3, 14, false), (2, 3, 17, false), (3, 3, 8, false), (4, 3, 4, false)]",
+            "[(0, 13, 14, false), (1, 13, 20, false), (2, 13, 19, false), (3, 13, 8, false), (4, 13, 4, false)]",
+            "[(0, 5, 14, false), (1, 5, 20, false), (2, 5, 19, false), (3, 5, 8, false), (4, 5, 4, false)]",
+            "[(0, 3, 17, false), (1, 3, 14, false), (2, 3, 20, false), (3, 3, 19, false), (4, 3, 4, false)]",
+            "[(0, 3, 14, false), (1, 3, 20, false), (2, 3, 19, false), (3, 3, 17, false), (4, 3, 4, false)]"
+          ],
+          "root_movegen_ms": 1.8254000000000001,
+          "native_search_call_ms": 275.07680002599955,
+          "full_decision_wall_ms": 300.578499911353,
+          "native_post_root_ms": 273.25140002599954,
+          "python_and_outer_ms": 25.501699885353446,
+          "requested_calls": 96,
+          "completed_calls": 96,
+          "fallback_calls": 0,
+          "cap_hit": false
+        }
+      }
+    },
+    {
+      "state_index": 1,
+      "seed": 20266680,
+      "turn_index": 17,
+      "repetition": 1,
+      "same_root_ids_across_arms": true,
+      "measurements": {
+        "paired_sequential_halving:12": {
+          "root_ids": [
+            "[(0, 3, 14, false), (1, 3, 20, false), (2, 3, 19, false), (3, 3, 8, false), (4, 3, 4, false)]",
+            "[(0, 3, 14, false), (1, 3, 20, false), (2, 3, 17, false), (3, 3, 8, false), (4, 3, 4, false)]",
+            "[(0, 3, 14, false), (1, 3, 20, false), (2, 3, 19, false), (3, 3, 17, false), (4, 3, 14, false)]",
+            "[(9, 1, 19, false), (10, 1, 14, false), (11, 1, 20, false), (13, 1, 8, false), (14, 1, 4, false)]",
+            "[(10, 3, 14, false), (11, 3, 20, false), (13, 3, 8, false), (14, 3, 4, false)]",
+            "[(10, 3, 14, false), (11, 3, 20, false), (13, 3, 17, false), (14, 3, 14, false)]",
+            "[(2, 2, 17, false), (3, 2, 4, false), (4, 2, 19, false), (5, 2, 14, false), (6, 2, 14, false)]",
+            "[(0, 3, 14, false), (1, 3, 14, false), (2, 3, 17, false), (3, 3, 8, false), (4, 3, 4, false)]",
+            "[(0, 13, 14, false), (1, 13, 20, false), (2, 13, 19, false), (3, 13, 8, false), (4, 13, 4, false)]",
+            "[(0, 5, 14, false), (1, 5, 20, false), (2, 5, 19, false), (3, 5, 8, false), (4, 5, 4, false)]",
+            "[(0, 3, 17, false), (1, 3, 14, false), (2, 3, 20, false), (3, 3, 19, false), (4, 3, 4, false)]",
+            "[(0, 3, 14, false), (1, 3, 20, false), (2, 3, 19, false), (3, 3, 17, false), (4, 3, 4, false)]"
+          ],
+          "root_movegen_ms": 1.8444,
+          "native_search_call_ms": 398.859899956733,
+          "full_decision_wall_ms": 421.2227000389248,
+          "native_post_root_ms": 397.015499956733,
+          "python_and_outer_ms": 22.362800082191825,
+          "requested_calls": 144,
+          "completed_calls": 144,
+          "fallback_calls": 0,
+          "cap_hit": false
+        },
+        "uniform_fixed12:8": {
+          "root_ids": [
+            "[(0, 3, 14, false), (1, 3, 20, false), (2, 3, 19, false), (3, 3, 8, false), (4, 3, 4, false)]",
+            "[(0, 3, 14, false), (1, 3, 20, false), (2, 3, 17, false), (3, 3, 8, false), (4, 3, 4, false)]",
+            "[(0, 3, 14, false), (1, 3, 20, false), (2, 3, 19, false), (3, 3, 17, false), (4, 3, 14, false)]",
+            "[(9, 1, 19, false), (10, 1, 14, false), (11, 1, 20, false), (13, 1, 8, false), (14, 1, 4, false)]",
+            "[(10, 3, 14, false), (11, 3, 20, false), (13, 3, 8, false), (14, 3, 4, false)]",
+            "[(10, 3, 14, false), (11, 3, 20, false), (13, 3, 17, false), (14, 3, 14, false)]",
+            "[(2, 2, 17, false), (3, 2, 4, false), (4, 2, 19, false), (5, 2, 14, false), (6, 2, 14, false)]",
+            "[(0, 3, 14, false), (1, 3, 14, false), (2, 3, 17, false), (3, 3, 8, false), (4, 3, 4, false)]",
+            "[(0, 13, 14, false), (1, 13, 20, false), (2, 13, 19, false), (3, 13, 8, false), (4, 13, 4, false)]",
+            "[(0, 5, 14, false), (1, 5, 20, false), (2, 5, 19, false), (3, 5, 8, false), (4, 5, 4, false)]",
+            "[(0, 3, 17, false), (1, 3, 14, false), (2, 3, 20, false), (3, 3, 19, false), (4, 3, 4, false)]",
+            "[(0, 3, 14, false), (1, 3, 20, false), (2, 3, 19, false), (3, 3, 17, false), (4, 3, 4, false)]"
+          ],
+          "root_movegen_ms": 1.8324,
+          "native_search_call_ms": 273.9941000472754,
+          "full_decision_wall_ms": 297.7978999260813,
+          "native_post_root_ms": 272.1617000472754,
+          "python_and_outer_ms": 23.803799878805876,
+          "requested_calls": 96,
+          "completed_calls": 96,
+          "fallback_calls": 0,
+          "cap_hit": false
+        },
+        "paired_sequential_halving:8": {
+          "root_ids": [
+            "[(0, 3, 14, false), (1, 3, 20, false), (2, 3, 19, false), (3, 3, 8, false), (4, 3, 4, false)]",
+            "[(0, 3, 14, false), (1, 3, 20, false), (2, 3, 17, false), (3, 3, 8, false), (4, 3, 4, false)]",
+            "[(0, 3, 14, false), (1, 3, 20, false), (2, 3, 19, false), (3, 3, 17, false), (4, 3, 14, false)]",
+            "[(9, 1, 19, false), (10, 1, 14, false), (11, 1, 20, false), (13, 1, 8, false), (14, 1, 4, false)]",
+            "[(10, 3, 14, false), (11, 3, 20, false), (13, 3, 8, false), (14, 3, 4, false)]",
+            "[(10, 3, 14, false), (11, 3, 20, false), (13, 3, 17, false), (14, 3, 14, false)]",
+            "[(2, 2, 17, false), (3, 2, 4, false), (4, 2, 19, false), (5, 2, 14, false), (6, 2, 14, false)]",
+            "[(0, 3, 14, false), (1, 3, 14, false), (2, 3, 17, false), (3, 3, 8, false), (4, 3, 4, false)]",
+            "[(0, 13, 14, false), (1, 13, 20, false), (2, 13, 19, false), (3, 13, 8, false), (4, 13, 4, false)]",
+            "[(0, 5, 14, false), (1, 5, 20, false), (2, 5, 19, false), (3, 5, 8, false), (4, 5, 4, false)]",
+            "[(0, 3, 17, false), (1, 3, 14, false), (2, 3, 20, false), (3, 3, 19, false), (4, 3, 4, false)]",
+            "[(0, 3, 14, false), (1, 3, 20, false), (2, 3, 19, false), (3, 3, 17, false), (4, 3, 4, false)]"
+          ],
+          "root_movegen_ms": 1.7637,
+          "native_search_call_ms": 269.3008000496775,
+          "full_decision_wall_ms": 289.56009983085096,
+          "native_post_root_ms": 267.5371000496775,
+          "python_and_outer_ms": 20.259299781173468,
+          "requested_calls": 96,
+          "completed_calls": 96,
+          "fallback_calls": 0,
+          "cap_hit": false
+        }
+      }
+    },
+    {
+      "state_index": 1,
+      "seed": 20266680,
+      "turn_index": 17,
+      "repetition": 2,
+      "same_root_ids_across_arms": true,
+      "measurements": {
+        "uniform_fixed12:8": {
+          "root_ids": [
+            "[(0, 3, 14, false), (1, 3, 20, false), (2, 3, 19, false), (3, 3, 8, false), (4, 3, 4, false)]",
+            "[(0, 3, 14, false), (1, 3, 20, false), (2, 3, 17, false), (3, 3, 8, false), (4, 3, 4, false)]",
+            "[(0, 3, 14, false), (1, 3, 20, false), (2, 3, 19, false), (3, 3, 17, false), (4, 3, 14, false)]",
+            "[(9, 1, 19, false), (10, 1, 14, false), (11, 1, 20, false), (13, 1, 8, false), (14, 1, 4, false)]",
+            "[(10, 3, 14, false), (11, 3, 20, false), (13, 3, 8, false), (14, 3, 4, false)]",
+            "[(10, 3, 14, false), (11, 3, 20, false), (13, 3, 17, false), (14, 3, 14, false)]",
+            "[(2, 2, 17, false), (3, 2, 4, false), (4, 2, 19, false), (5, 2, 14, false), (6, 2, 14, false)]",
+            "[(0, 3, 14, false), (1, 3, 14, false), (2, 3, 17, false), (3, 3, 8, false), (4, 3, 4, false)]",
+            "[(0, 13, 14, false), (1, 13, 20, false), (2, 13, 19, false), (3, 13, 8, false), (4, 13, 4, false)]",
+            "[(0, 5, 14, false), (1, 5, 20, false), (2, 5, 19, false), (3, 5, 8, false), (4, 5, 4, false)]",
+            "[(0, 3, 17, false), (1, 3, 14, false), (2, 3, 20, false), (3, 3, 19, false), (4, 3, 4, false)]",
+            "[(0, 3, 14, false), (1, 3, 20, false), (2, 3, 19, false), (3, 3, 17, false), (4, 3, 4, false)]"
+          ],
+          "root_movegen_ms": 2.5676,
+          "native_search_call_ms": 293.05900004692376,
+          "full_decision_wall_ms": 314.9087999481708,
+          "native_post_root_ms": 290.49140004692373,
+          "python_and_outer_ms": 21.849799901247025,
+          "requested_calls": 96,
+          "completed_calls": 96,
+          "fallback_calls": 0,
+          "cap_hit": false
+        },
+        "paired_sequential_halving:8": {
+          "root_ids": [
+            "[(0, 3, 14, false), (1, 3, 20, false), (2, 3, 19, false), (3, 3, 8, false), (4, 3, 4, false)]",
+            "[(0, 3, 14, false), (1, 3, 20, false), (2, 3, 17, false), (3, 3, 8, false), (4, 3, 4, false)]",
+            "[(0, 3, 14, false), (1, 3, 20, false), (2, 3, 19, false), (3, 3, 17, false), (4, 3, 14, false)]",
+            "[(9, 1, 19, false), (10, 1, 14, false), (11, 1, 20, false), (13, 1, 8, false), (14, 1, 4, false)]",
+            "[(10, 3, 14, false), (11, 3, 20, false), (13, 3, 8, false), (14, 3, 4, false)]",
+            "[(10, 3, 14, false), (11, 3, 20, false), (13, 3, 17, false), (14, 3, 14, false)]",
+            "[(2, 2, 17, false), (3, 2, 4, false), (4, 2, 19, false), (5, 2, 14, false), (6, 2, 14, false)]",
+            "[(0, 3, 14, false), (1, 3, 14, false), (2, 3, 17, false), (3, 3, 8, false), (4, 3, 4, false)]",
+            "[(0, 13, 14, false), (1, 13, 20, false), (2, 13, 19, false), (3, 13, 8, false), (4, 13, 4, false)]",
+            "[(0, 5, 14, false), (1, 5, 20, false), (2, 5, 19, false), (3, 5, 8, false), (4, 5, 4, false)]",
+            "[(0, 3, 17, false), (1, 3, 14, false), (2, 3, 20, false), (3, 3, 19, false), (4, 3, 4, false)]",
+            "[(0, 3, 14, false), (1, 3, 20, false), (2, 3, 19, false), (3, 3, 17, false), (4, 3, 4, false)]"
+          ],
+          "root_movegen_ms": 1.8716,
+          "native_search_call_ms": 245.59940001927316,
+          "full_decision_wall_ms": 266.6373001411557,
+          "native_post_root_ms": 243.72780001927316,
+          "python_and_outer_ms": 21.037900121882558,
+          "requested_calls": 96,
+          "completed_calls": 96,
+          "fallback_calls": 0,
+          "cap_hit": false
+        },
+        "paired_sequential_halving:12": {
+          "root_ids": [
+            "[(0, 3, 14, false), (1, 3, 20, false), (2, 3, 19, false), (3, 3, 8, false), (4, 3, 4, false)]",
+            "[(0, 3, 14, false), (1, 3, 20, false), (2, 3, 17, false), (3, 3, 8, false), (4, 3, 4, false)]",
+            "[(0, 3, 14, false), (1, 3, 20, false), (2, 3, 19, false), (3, 3, 17, false), (4, 3, 14, false)]",
+            "[(9, 1, 19, false), (10, 1, 14, false), (11, 1, 20, false), (13, 1, 8, false), (14, 1, 4, false)]",
+            "[(10, 3, 14, false), (11, 3, 20, false), (13, 3, 8, false), (14, 3, 4, false)]",
+            "[(10, 3, 14, false), (11, 3, 20, false), (13, 3, 17, false), (14, 3, 14, false)]",
+            "[(2, 2, 17, false), (3, 2, 4, false), (4, 2, 19, false), (5, 2, 14, false), (6, 2, 14, false)]",
+            "[(0, 3, 14, false), (1, 3, 14, false), (2, 3, 17, false), (3, 3, 8, false), (4, 3, 4, false)]",
+            "[(0, 13, 14, false), (1, 13, 20, false), (2, 13, 19, false), (3, 13, 8, false), (4, 13, 4, false)]",
+            "[(0, 5, 14, false), (1, 5, 20, false), (2, 5, 19, false), (3, 5, 8, false), (4, 5, 4, false)]",
+            "[(0, 3, 17, false), (1, 3, 14, false), (2, 3, 20, false), (3, 3, 19, false), (4, 3, 4, false)]",
+            "[(0, 3, 14, false), (1, 3, 20, false), (2, 3, 19, false), (3, 3, 17, false), (4, 3, 4, false)]"
+          ],
+          "root_movegen_ms": 1.7538,
+          "native_search_call_ms": 436.09259999357164,
+          "full_decision_wall_ms": 457.0677001029253,
+          "native_post_root_ms": 434.3387999935716,
+          "python_and_outer_ms": 20.97510010935366,
+          "requested_calls": 144,
+          "completed_calls": 144,
+          "fallback_calls": 0,
+          "cap_hit": false
+        }
+      }
+    },
+    {
+      "state_index": 2,
+      "seed": 20266681,
+      "turn_index": 16,
+      "repetition": 0,
+      "same_root_ids_across_arms": true,
+      "measurements": {
+        "paired_sequential_halving:12": {
+          "root_ids": [
+            "[(13, 4, 13, false), (13, 5, 14, false), (13, 6, 4, false)]",
+            "[(1, 13, 13, false), (2, 13, 4, false)]",
+            "[(12, 10, 4, false), (13, 10, 11, false), (14, 10, 3, false)]",
+            "[(2, 6, 11, false), (2, 7, 4, false), (2, 8, 13, false), (2, 9, 14, false)]",
+            "[(2, 8, 13, false), (2, 9, 14, false)]",
+            "[(12, 10, 4, false), (13, 10, 13, false), (14, 10, 3, false)]",
+            "[(1, 13, 11, false), (2, 13, 4, false)]",
+            "[(2, 8, 11, false), (2, 9, 14, false)]",
+            "[(2, 13, 4, false), (3, 13, 13, false)]",
+            "[(8, 8, 4, false), (9, 8, 14, false), (10, 8, 13, false)]",
+            "[(1, 13, 3, false), (1, 14, 4, false)]",
+            "[(9, 5, 3, false), (9, 6, 4, false), (9, 8, 14, false), (9, 9, 13, false)]"
+          ],
+          "root_movegen_ms": 4.4837,
+          "native_search_call_ms": 851.1169999837875,
+          "full_decision_wall_ms": 875.7849000394344,
+          "native_post_root_ms": 846.6332999837875,
+          "python_and_outer_ms": 24.667900055646896,
+          "requested_calls": 144,
+          "completed_calls": 144,
+          "fallback_calls": 0,
+          "cap_hit": false
+        },
+        "uniform_fixed12:8": {
+          "root_ids": [
+            "[(13, 4, 13, false), (13, 5, 14, false), (13, 6, 4, false)]",
+            "[(1, 13, 13, false), (2, 13, 4, false)]",
+            "[(12, 10, 4, false), (13, 10, 11, false), (14, 10, 3, false)]",
+            "[(2, 6, 11, false), (2, 7, 4, false), (2, 8, 13, false), (2, 9, 14, false)]",
+            "[(2, 8, 13, false), (2, 9, 14, false)]",
+            "[(12, 10, 4, false), (13, 10, 13, false), (14, 10, 3, false)]",
+            "[(1, 13, 11, false), (2, 13, 4, false)]",
+            "[(2, 8, 11, false), (2, 9, 14, false)]",
+            "[(2, 13, 4, false), (3, 13, 13, false)]",
+            "[(8, 8, 4, false), (9, 8, 14, false), (10, 8, 13, false)]",
+            "[(1, 13, 3, false), (1, 14, 4, false)]",
+            "[(9, 5, 3, false), (9, 6, 4, false), (9, 8, 14, false), (9, 9, 13, false)]"
+          ],
+          "root_movegen_ms": 5.1084,
+          "native_search_call_ms": 540.1105999480933,
+          "full_decision_wall_ms": 561.3373001106083,
+          "native_post_root_ms": 535.0021999480933,
+          "python_and_outer_ms": 21.226700162515044,
+          "requested_calls": 96,
+          "completed_calls": 96,
+          "fallback_calls": 0,
+          "cap_hit": false
+        },
+        "paired_sequential_halving:8": {
+          "root_ids": [
+            "[(13, 4, 13, false), (13, 5, 14, false), (13, 6, 4, false)]",
+            "[(1, 13, 13, false), (2, 13, 4, false)]",
+            "[(12, 10, 4, false), (13, 10, 11, false), (14, 10, 3, false)]",
+            "[(2, 6, 11, false), (2, 7, 4, false), (2, 8, 13, false), (2, 9, 14, false)]",
+            "[(2, 8, 13, false), (2, 9, 14, false)]",
+            "[(12, 10, 4, false), (13, 10, 13, false), (14, 10, 3, false)]",
+            "[(1, 13, 11, false), (2, 13, 4, false)]",
+            "[(2, 8, 11, false), (2, 9, 14, false)]",
+            "[(2, 13, 4, false), (3, 13, 13, false)]",
+            "[(8, 8, 4, false), (9, 8, 14, false), (10, 8, 13, false)]",
+            "[(1, 13, 3, false), (1, 14, 4, false)]",
+            "[(9, 5, 3, false), (9, 6, 4, false), (9, 8, 14, false), (9, 9, 13, false)]"
+          ],
+          "root_movegen_ms": 4.3441,
+          "native_search_call_ms": 585.2278999518603,
+          "full_decision_wall_ms": 606.7062998190522,
+          "native_post_root_ms": 580.8837999518603,
+          "python_and_outer_ms": 21.47839986719191,
+          "requested_calls": 96,
+          "completed_calls": 96,
+          "fallback_calls": 0,
+          "cap_hit": false
+        }
+      }
+    },
+    {
+      "state_index": 2,
+      "seed": 20266681,
+      "turn_index": 16,
+      "repetition": 1,
+      "same_root_ids_across_arms": true,
+      "measurements": {
+        "uniform_fixed12:8": {
+          "root_ids": [
+            "[(13, 4, 13, false), (13, 5, 14, false), (13, 6, 4, false)]",
+            "[(1, 13, 13, false), (2, 13, 4, false)]",
+            "[(12, 10, 4, false), (13, 10, 11, false), (14, 10, 3, false)]",
+            "[(2, 6, 11, false), (2, 7, 4, false), (2, 8, 13, false), (2, 9, 14, false)]",
+            "[(2, 8, 13, false), (2, 9, 14, false)]",
+            "[(12, 10, 4, false), (13, 10, 13, false), (14, 10, 3, false)]",
+            "[(1, 13, 11, false), (2, 13, 4, false)]",
+            "[(2, 8, 11, false), (2, 9, 14, false)]",
+            "[(2, 13, 4, false), (3, 13, 13, false)]",
+            "[(8, 8, 4, false), (9, 8, 14, false), (10, 8, 13, false)]",
+            "[(1, 13, 3, false), (1, 14, 4, false)]",
+            "[(9, 5, 3, false), (9, 6, 4, false), (9, 8, 14, false), (9, 9, 13, false)]"
+          ],
+          "root_movegen_ms": 4.687,
+          "native_search_call_ms": 554.5979999005795,
+          "full_decision_wall_ms": 577.2597999311984,
+          "native_post_root_ms": 549.9109999005794,
+          "python_and_outer_ms": 22.661800030618906,
+          "requested_calls": 96,
+          "completed_calls": 96,
+          "fallback_calls": 0,
+          "cap_hit": false
+        },
+        "paired_sequential_halving:8": {
+          "root_ids": [
+            "[(13, 4, 13, false), (13, 5, 14, false), (13, 6, 4, false)]",
+            "[(1, 13, 13, false), (2, 13, 4, false)]",
+            "[(12, 10, 4, false), (13, 10, 11, false), (14, 10, 3, false)]",
+            "[(2, 6, 11, false), (2, 7, 4, false), (2, 8, 13, false), (2, 9, 14, false)]",
+            "[(2, 8, 13, false), (2, 9, 14, false)]",
+            "[(12, 10, 4, false), (13, 10, 13, false), (14, 10, 3, false)]",
+            "[(1, 13, 11, false), (2, 13, 4, false)]",
+            "[(2, 8, 11, false), (2, 9, 14, false)]",
+            "[(2, 13, 4, false), (3, 13, 13, false)]",
+            "[(8, 8, 4, false), (9, 8, 14, false), (10, 8, 13, false)]",
+            "[(1, 13, 3, false), (1, 14, 4, false)]",
+            "[(9, 5, 3, false), (9, 6, 4, false), (9, 8, 14, false), (9, 9, 13, false)]"
+          ],
+          "root_movegen_ms": 4.543,
+          "native_search_call_ms": 561.2602001056075,
+          "full_decision_wall_ms": 583.3952000830323,
+          "native_post_root_ms": 556.7172001056075,
+          "python_and_outer_ms": 22.13499997742474,
+          "requested_calls": 96,
+          "completed_calls": 96,
+          "fallback_calls": 0,
+          "cap_hit": false
+        },
+        "paired_sequential_halving:12": {
+          "root_ids": [
+            "[(13, 4, 13, false), (13, 5, 14, false), (13, 6, 4, false)]",
+            "[(1, 13, 13, false), (2, 13, 4, false)]",
+            "[(12, 10, 4, false), (13, 10, 11, false), (14, 10, 3, false)]",
+            "[(2, 6, 11, false), (2, 7, 4, false), (2, 8, 13, false), (2, 9, 14, false)]",
+            "[(2, 8, 13, false), (2, 9, 14, false)]",
+            "[(12, 10, 4, false), (13, 10, 13, false), (14, 10, 3, false)]",
+            "[(1, 13, 11, false), (2, 13, 4, false)]",
+            "[(2, 8, 11, false), (2, 9, 14, false)]",
+            "[(2, 13, 4, false), (3, 13, 13, false)]",
+            "[(8, 8, 4, false), (9, 8, 14, false), (10, 8, 13, false)]",
+            "[(1, 13, 3, false), (1, 14, 4, false)]",
+            "[(9, 5, 3, false), (9, 6, 4, false), (9, 8, 14, false), (9, 9, 13, false)]"
+          ],
+          "root_movegen_ms": 4.0872,
+          "native_search_call_ms": 827.8648001141846,
+          "full_decision_wall_ms": 850.0179001130164,
+          "native_post_root_ms": 823.7776001141846,
+          "python_and_outer_ms": 22.15309999883175,
+          "requested_calls": 144,
+          "completed_calls": 144,
+          "fallback_calls": 0,
+          "cap_hit": false
+        }
+      }
+    },
+    {
+      "state_index": 2,
+      "seed": 20266681,
+      "turn_index": 16,
+      "repetition": 2,
+      "same_root_ids_across_arms": true,
+      "measurements": {
+        "paired_sequential_halving:8": {
+          "root_ids": [
+            "[(13, 4, 13, false), (13, 5, 14, false), (13, 6, 4, false)]",
+            "[(1, 13, 13, false), (2, 13, 4, false)]",
+            "[(12, 10, 4, false), (13, 10, 11, false), (14, 10, 3, false)]",
+            "[(2, 6, 11, false), (2, 7, 4, false), (2, 8, 13, false), (2, 9, 14, false)]",
+            "[(2, 8, 13, false), (2, 9, 14, false)]",
+            "[(12, 10, 4, false), (13, 10, 13, false), (14, 10, 3, false)]",
+            "[(1, 13, 11, false), (2, 13, 4, false)]",
+            "[(2, 8, 11, false), (2, 9, 14, false)]",
+            "[(2, 13, 4, false), (3, 13, 13, false)]",
+            "[(8, 8, 4, false), (9, 8, 14, false), (10, 8, 13, false)]",
+            "[(1, 13, 3, false), (1, 14, 4, false)]",
+            "[(9, 5, 3, false), (9, 6, 4, false), (9, 8, 14, false), (9, 9, 13, false)]"
+          ],
+          "root_movegen_ms": 5.9801,
+          "native_search_call_ms": 590.7337001990527,
+          "full_decision_wall_ms": 617.1370001975447,
+          "native_post_root_ms": 584.7536001990527,
+          "python_and_outer_ms": 26.403299998492002,
+          "requested_calls": 96,
+          "completed_calls": 96,
+          "fallback_calls": 0,
+          "cap_hit": false
+        },
+        "paired_sequential_halving:12": {
+          "root_ids": [
+            "[(13, 4, 13, false), (13, 5, 14, false), (13, 6, 4, false)]",
+            "[(1, 13, 13, false), (2, 13, 4, false)]",
+            "[(12, 10, 4, false), (13, 10, 11, false), (14, 10, 3, false)]",
+            "[(2, 6, 11, false), (2, 7, 4, false), (2, 8, 13, false), (2, 9, 14, false)]",
+            "[(2, 8, 13, false), (2, 9, 14, false)]",
+            "[(12, 10, 4, false), (13, 10, 13, false), (14, 10, 3, false)]",
+            "[(1, 13, 11, false), (2, 13, 4, false)]",
+            "[(2, 8, 11, false), (2, 9, 14, false)]",
+            "[(2, 13, 4, false), (3, 13, 13, false)]",
+            "[(8, 8, 4, false), (9, 8, 14, false), (10, 8, 13, false)]",
+            "[(1, 13, 3, false), (1, 14, 4, false)]",
+            "[(9, 5, 3, false), (9, 6, 4, false), (9, 8, 14, false), (9, 9, 13, false)]"
+          ],
+          "root_movegen_ms": 4.5265,
+          "native_search_call_ms": 819.7232000529766,
+          "full_decision_wall_ms": 843.8444000203162,
+          "native_post_root_ms": 815.1967000529766,
+          "python_and_outer_ms": 24.121199967339635,
+          "requested_calls": 144,
+          "completed_calls": 144,
+          "fallback_calls": 0,
+          "cap_hit": false
+        },
+        "uniform_fixed12:8": {
+          "root_ids": [
+            "[(13, 4, 13, false), (13, 5, 14, false), (13, 6, 4, false)]",
+            "[(1, 13, 13, false), (2, 13, 4, false)]",
+            "[(12, 10, 4, false), (13, 10, 11, false), (14, 10, 3, false)]",
+            "[(2, 6, 11, false), (2, 7, 4, false), (2, 8, 13, false), (2, 9, 14, false)]",
+            "[(2, 8, 13, false), (2, 9, 14, false)]",
+            "[(12, 10, 4, false), (13, 10, 13, false), (14, 10, 3, false)]",
+            "[(1, 13, 11, false), (2, 13, 4, false)]",
+            "[(2, 8, 11, false), (2, 9, 14, false)]",
+            "[(2, 13, 4, false), (3, 13, 13, false)]",
+            "[(8, 8, 4, false), (9, 8, 14, false), (10, 8, 13, false)]",
+            "[(1, 13, 3, false), (1, 14, 4, false)]",
+            "[(9, 5, 3, false), (9, 6, 4, false), (9, 8, 14, false), (9, 9, 13, false)]"
+          ],
+          "root_movegen_ms": 3.7878,
+          "native_search_call_ms": 536.1813998315483,
+          "full_decision_wall_ms": 557.9675000626594,
+          "native_post_root_ms": 532.3935998315484,
+          "python_and_outer_ms": 21.78610023111105,
+          "requested_calls": 96,
+          "completed_calls": 96,
+          "fallback_calls": 0,
+          "cap_hit": false
+        }
+      }
+    },
+    {
+      "state_index": 3,
+      "seed": 20266682,
+      "turn_index": 19,
+      "repetition": 0,
+      "same_root_ids_across_arms": true,
+      "measurements": {
+        "uniform_fixed12:8": {
+          "root_ids": [
+            "[(0, 14, 3, false), (1, 14, 17, false), (2, 14, 8, false), (3, 14, 21, false), (4, 14, 4, false), (5, 14, 18, false)]",
+            "[(0, 14, 3, false), (1, 14, 8, false), (2, 14, 21, false), (3, 14, 4, false), (4, 14, 17, false), (5, 14, 18, false)]",
+            "[(0, 14, 17, false), (1, 14, 8, false), (2, 14, 21, false), (3, 14, 4, false), (4, 14, 19, false), (5, 14, 18, false)]",
+            "[(0, 7, 18, false), (1, 7, 19, false), (2, 7, 4, false), (3, 7, 21, false), (4, 7, 8, false)]",
+            "[(11, 13, 3, false)]",
+            "[(6, 11, 3, false)]",
+            "[(3, 3, 18, false), (4, 3, 19, false), (5, 3, 17, false), (6, 3, 8, false), (7, 3, 21, false), (8, 3, 4, false)]",
+            "[(9, 7, 21, false), (9, 8, 8, false), (9, 11, 3, false)]",
+            "[(8, 12, 3, false), (9, 12, 8, false), (10, 12, 21, false)]",
+            "[(1, 9, 21, false), (2, 9, 8, false), (3, 9, 3, false), (4, 9, 4, false)]",
+            "[(12, 0, 21, false), (12, 1, 4, false), (12, 5, 3, false)]",
+            "[(3, 14, 21, false), (4, 14, 8, false), (5, 14, 18, false)]"
+          ],
+          "root_movegen_ms": 3.2675,
+          "native_search_call_ms": 397.62470009736717,
+          "full_decision_wall_ms": 419.3417001515627,
+          "native_post_root_ms": 394.3572000973672,
+          "python_and_outer_ms": 21.717000054195523,
+          "requested_calls": 96,
+          "completed_calls": 96,
+          "fallback_calls": 0,
+          "cap_hit": false
+        },
+        "paired_sequential_halving:8": {
+          "root_ids": [
+            "[(0, 14, 3, false), (1, 14, 17, false), (2, 14, 8, false), (3, 14, 21, false), (4, 14, 4, false), (5, 14, 18, false)]",
+            "[(0, 14, 3, false), (1, 14, 8, false), (2, 14, 21, false), (3, 14, 4, false), (4, 14, 17, false), (5, 14, 18, false)]",
+            "[(0, 14, 17, false), (1, 14, 8, false), (2, 14, 21, false), (3, 14, 4, false), (4, 14, 19, false), (5, 14, 18, false)]",
+            "[(0, 7, 18, false), (1, 7, 19, false), (2, 7, 4, false), (3, 7, 21, false), (4, 7, 8, false)]",
+            "[(11, 13, 3, false)]",
+            "[(6, 11, 3, false)]",
+            "[(3, 3, 18, false), (4, 3, 19, false), (5, 3, 17, false), (6, 3, 8, false), (7, 3, 21, false), (8, 3, 4, false)]",
+            "[(9, 7, 21, false), (9, 8, 8, false), (9, 11, 3, false)]",
+            "[(8, 12, 3, false), (9, 12, 8, false), (10, 12, 21, false)]",
+            "[(1, 9, 21, false), (2, 9, 8, false), (3, 9, 3, false), (4, 9, 4, false)]",
+            "[(12, 0, 21, false), (12, 1, 4, false), (12, 5, 3, false)]",
+            "[(3, 14, 21, false), (4, 14, 8, false), (5, 14, 18, false)]"
+          ],
+          "root_movegen_ms": 2.9589,
+          "native_search_call_ms": 392.6289000082761,
+          "full_decision_wall_ms": 414.4725000951439,
+          "native_post_root_ms": 389.67000000827613,
+          "python_and_outer_ms": 21.84360008686781,
+          "requested_calls": 96,
+          "completed_calls": 96,
+          "fallback_calls": 0,
+          "cap_hit": false
+        },
+        "paired_sequential_halving:12": {
+          "root_ids": [
+            "[(0, 14, 3, false), (1, 14, 17, false), (2, 14, 8, false), (3, 14, 21, false), (4, 14, 4, false), (5, 14, 18, false)]",
+            "[(0, 14, 3, false), (1, 14, 8, false), (2, 14, 21, false), (3, 14, 4, false), (4, 14, 17, false), (5, 14, 18, false)]",
+            "[(0, 14, 17, false), (1, 14, 8, false), (2, 14, 21, false), (3, 14, 4, false), (4, 14, 19, false), (5, 14, 18, false)]",
+            "[(0, 7, 18, false), (1, 7, 19, false), (2, 7, 4, false), (3, 7, 21, false), (4, 7, 8, false)]",
+            "[(11, 13, 3, false)]",
+            "[(6, 11, 3, false)]",
+            "[(3, 3, 18, false), (4, 3, 19, false), (5, 3, 17, false), (6, 3, 8, false), (7, 3, 21, false), (8, 3, 4, false)]",
+            "[(9, 7, 21, false), (9, 8, 8, false), (9, 11, 3, false)]",
+            "[(8, 12, 3, false), (9, 12, 8, false), (10, 12, 21, false)]",
+            "[(1, 9, 21, false), (2, 9, 8, false), (3, 9, 3, false), (4, 9, 4, false)]",
+            "[(12, 0, 21, false), (12, 1, 4, false), (12, 5, 3, false)]",
+            "[(3, 14, 21, false), (4, 14, 8, false), (5, 14, 18, false)]"
+          ],
+          "root_movegen_ms": 3.1475,
+          "native_search_call_ms": 602.9529999941587,
+          "full_decision_wall_ms": 624.2328998632729,
+          "native_post_root_ms": 599.8054999941587,
+          "python_and_outer_ms": 21.27989986911416,
+          "requested_calls": 144,
+          "completed_calls": 144,
+          "fallback_calls": 0,
+          "cap_hit": false
+        }
+      }
+    },
+    {
+      "state_index": 3,
+      "seed": 20266682,
+      "turn_index": 19,
+      "repetition": 1,
+      "same_root_ids_across_arms": true,
+      "measurements": {
+        "paired_sequential_halving:8": {
+          "root_ids": [
+            "[(0, 14, 3, false), (1, 14, 17, false), (2, 14, 8, false), (3, 14, 21, false), (4, 14, 4, false), (5, 14, 18, false)]",
+            "[(0, 14, 3, false), (1, 14, 8, false), (2, 14, 21, false), (3, 14, 4, false), (4, 14, 17, false), (5, 14, 18, false)]",
+            "[(0, 14, 17, false), (1, 14, 8, false), (2, 14, 21, false), (3, 14, 4, false), (4, 14, 19, false), (5, 14, 18, false)]",
+            "[(0, 7, 18, false), (1, 7, 19, false), (2, 7, 4, false), (3, 7, 21, false), (4, 7, 8, false)]",
+            "[(11, 13, 3, false)]",
+            "[(6, 11, 3, false)]",
+            "[(3, 3, 18, false), (4, 3, 19, false), (5, 3, 17, false), (6, 3, 8, false), (7, 3, 21, false), (8, 3, 4, false)]",
+            "[(9, 7, 21, false), (9, 8, 8, false), (9, 11, 3, false)]",
+            "[(8, 12, 3, false), (9, 12, 8, false), (10, 12, 21, false)]",
+            "[(1, 9, 21, false), (2, 9, 8, false), (3, 9, 3, false), (4, 9, 4, false)]",
+            "[(12, 0, 21, false), (12, 1, 4, false), (12, 5, 3, false)]",
+            "[(3, 14, 21, false), (4, 14, 8, false), (5, 14, 18, false)]"
+          ],
+          "root_movegen_ms": 3.5617,
+          "native_search_call_ms": 380.9545000549406,
+          "full_decision_wall_ms": 403.2829001080245,
+          "native_post_root_ms": 377.3928000549406,
+          "python_and_outer_ms": 22.328400053083897,
+          "requested_calls": 96,
+          "completed_calls": 96,
+          "fallback_calls": 0,
+          "cap_hit": false
+        },
+        "paired_sequential_halving:12": {
+          "root_ids": [
+            "[(0, 14, 3, false), (1, 14, 17, false), (2, 14, 8, false), (3, 14, 21, false), (4, 14, 4, false), (5, 14, 18, false)]",
+            "[(0, 14, 3, false), (1, 14, 8, false), (2, 14, 21, false), (3, 14, 4, false), (4, 14, 17, false), (5, 14, 18, false)]",
+            "[(0, 14, 17, false), (1, 14, 8, false), (2, 14, 21, false), (3, 14, 4, false), (4, 14, 19, false), (5, 14, 18, false)]",
+            "[(0, 7, 18, false), (1, 7, 19, false), (2, 7, 4, false), (3, 7, 21, false), (4, 7, 8, false)]",
+            "[(11, 13, 3, false)]",
+            "[(6, 11, 3, false)]",
+            "[(3, 3, 18, false), (4, 3, 19, false), (5, 3, 17, false), (6, 3, 8, false), (7, 3, 21, false), (8, 3, 4, false)]",
+            "[(9, 7, 21, false), (9, 8, 8, false), (9, 11, 3, false)]",
+            "[(8, 12, 3, false), (9, 12, 8, false), (10, 12, 21, false)]",
+            "[(1, 9, 21, false), (2, 9, 8, false), (3, 9, 3, false), (4, 9, 4, false)]",
+            "[(12, 0, 21, false), (12, 1, 4, false), (12, 5, 3, false)]",
+            "[(3, 14, 21, false), (4, 14, 8, false), (5, 14, 18, false)]"
+          ],
+          "root_movegen_ms": 2.8268999999999997,
+          "native_search_call_ms": 536.8172000162303,
+          "full_decision_wall_ms": 558.5064000915736,
+          "native_post_root_ms": 533.9903000162303,
+          "python_and_outer_ms": 21.68920007534325,
+          "requested_calls": 144,
+          "completed_calls": 144,
+          "fallback_calls": 0,
+          "cap_hit": false
+        },
+        "uniform_fixed12:8": {
+          "root_ids": [
+            "[(0, 14, 3, false), (1, 14, 17, false), (2, 14, 8, false), (3, 14, 21, false), (4, 14, 4, false), (5, 14, 18, false)]",
+            "[(0, 14, 3, false), (1, 14, 8, false), (2, 14, 21, false), (3, 14, 4, false), (4, 14, 17, false), (5, 14, 18, false)]",
+            "[(0, 14, 17, false), (1, 14, 8, false), (2, 14, 21, false), (3, 14, 4, false), (4, 14, 19, false), (5, 14, 18, false)]",
+            "[(0, 7, 18, false), (1, 7, 19, false), (2, 7, 4, false), (3, 7, 21, false), (4, 7, 8, false)]",
+            "[(11, 13, 3, false)]",
+            "[(6, 11, 3, false)]",
+            "[(3, 3, 18, false), (4, 3, 19, false), (5, 3, 17, false), (6, 3, 8, false), (7, 3, 21, false), (8, 3, 4, false)]",
+            "[(9, 7, 21, false), (9, 8, 8, false), (9, 11, 3, false)]",
+            "[(8, 12, 3, false), (9, 12, 8, false), (10, 12, 21, false)]",
+            "[(1, 9, 21, false), (2, 9, 8, false), (3, 9, 3, false), (4, 9, 4, false)]",
+            "[(12, 0, 21, false), (12, 1, 4, false), (12, 5, 3, false)]",
+            "[(3, 14, 21, false), (4, 14, 8, false), (5, 14, 18, false)]"
+          ],
+          "root_movegen_ms": 3.2321,
+          "native_search_call_ms": 379.7877000179142,
+          "full_decision_wall_ms": 401.8794000148773,
+          "native_post_root_ms": 376.5556000179142,
+          "python_and_outer_ms": 22.091699996963143,
+          "requested_calls": 96,
+          "completed_calls": 96,
+          "fallback_calls": 0,
+          "cap_hit": false
+        }
+      }
+    },
+    {
+      "state_index": 3,
+      "seed": 20266682,
+      "turn_index": 19,
+      "repetition": 2,
+      "same_root_ids_across_arms": true,
+      "measurements": {
+        "paired_sequential_halving:12": {
+          "root_ids": [
+            "[(0, 14, 3, false), (1, 14, 17, false), (2, 14, 8, false), (3, 14, 21, false), (4, 14, 4, false), (5, 14, 18, false)]",
+            "[(0, 14, 3, false), (1, 14, 8, false), (2, 14, 21, false), (3, 14, 4, false), (4, 14, 17, false), (5, 14, 18, false)]",
+            "[(0, 14, 17, false), (1, 14, 8, false), (2, 14, 21, false), (3, 14, 4, false), (4, 14, 19, false), (5, 14, 18, false)]",
+            "[(0, 7, 18, false), (1, 7, 19, false), (2, 7, 4, false), (3, 7, 21, false), (4, 7, 8, false)]",
+            "[(11, 13, 3, false)]",
+            "[(6, 11, 3, false)]",
+            "[(3, 3, 18, false), (4, 3, 19, false), (5, 3, 17, false), (6, 3, 8, false), (7, 3, 21, false), (8, 3, 4, false)]",
+            "[(9, 7, 21, false), (9, 8, 8, false), (9, 11, 3, false)]",
+            "[(8, 12, 3, false), (9, 12, 8, false), (10, 12, 21, false)]",
+            "[(1, 9, 21, false), (2, 9, 8, false), (3, 9, 3, false), (4, 9, 4, false)]",
+            "[(12, 0, 21, false), (12, 1, 4, false), (12, 5, 3, false)]",
+            "[(3, 14, 21, false), (4, 14, 8, false), (5, 14, 18, false)]"
+          ],
+          "root_movegen_ms": 2.7837,
+          "native_search_call_ms": 677.3240000475198,
+          "full_decision_wall_ms": 700.1058999449015,
+          "native_post_root_ms": 674.5403000475198,
+          "python_and_outer_ms": 22.781899897381663,
+          "requested_calls": 144,
+          "completed_calls": 144,
+          "fallback_calls": 0,
+          "cap_hit": false
+        },
+        "uniform_fixed12:8": {
+          "root_ids": [
+            "[(0, 14, 3, false), (1, 14, 17, false), (2, 14, 8, false), (3, 14, 21, false), (4, 14, 4, false), (5, 14, 18, false)]",
+            "[(0, 14, 3, false), (1, 14, 8, false), (2, 14, 21, false), (3, 14, 4, false), (4, 14, 17, false), (5, 14, 18, false)]",
+            "[(0, 14, 17, false), (1, 14, 8, false), (2, 14, 21, false), (3, 14, 4, false), (4, 14, 19, false), (5, 14, 18, false)]",
+            "[(0, 7, 18, false), (1, 7, 19, false), (2, 7, 4, false), (3, 7, 21, false), (4, 7, 8, false)]",
+            "[(11, 13, 3, false)]",
+            "[(6, 11, 3, false)]",
+            "[(3, 3, 18, false), (4, 3, 19, false), (5, 3, 17, false), (6, 3, 8, false), (7, 3, 21, false), (8, 3, 4, false)]",
+            "[(9, 7, 21, false), (9, 8, 8, false), (9, 11, 3, false)]",
+            "[(8, 12, 3, false), (9, 12, 8, false), (10, 12, 21, false)]",
+            "[(1, 9, 21, false), (2, 9, 8, false), (3, 9, 3, false), (4, 9, 4, false)]",
+            "[(12, 0, 21, false), (12, 1, 4, false), (12, 5, 3, false)]",
+            "[(3, 14, 21, false), (4, 14, 8, false), (5, 14, 18, false)]"
+          ],
+          "root_movegen_ms": 3.146,
+          "native_search_call_ms": 392.3189998604357,
+          "full_decision_wall_ms": 415.1067999191582,
+          "native_post_root_ms": 389.1729998604357,
+          "python_and_outer_ms": 22.787800058722496,
+          "requested_calls": 96,
+          "completed_calls": 96,
+          "fallback_calls": 0,
+          "cap_hit": false
+        },
+        "paired_sequential_halving:8": {
+          "root_ids": [
+            "[(0, 14, 3, false), (1, 14, 17, false), (2, 14, 8, false), (3, 14, 21, false), (4, 14, 4, false), (5, 14, 18, false)]",
+            "[(0, 14, 3, false), (1, 14, 8, false), (2, 14, 21, false), (3, 14, 4, false), (4, 14, 17, false), (5, 14, 18, false)]",
+            "[(0, 14, 17, false), (1, 14, 8, false), (2, 14, 21, false), (3, 14, 4, false), (4, 14, 19, false), (5, 14, 18, false)]",
+            "[(0, 7, 18, false), (1, 7, 19, false), (2, 7, 4, false), (3, 7, 21, false), (4, 7, 8, false)]",
+            "[(11, 13, 3, false)]",
+            "[(6, 11, 3, false)]",
+            "[(3, 3, 18, false), (4, 3, 19, false), (5, 3, 17, false), (6, 3, 8, false), (7, 3, 21, false), (8, 3, 4, false)]",
+            "[(9, 7, 21, false), (9, 8, 8, false), (9, 11, 3, false)]",
+            "[(8, 12, 3, false), (9, 12, 8, false), (10, 12, 21, false)]",
+            "[(1, 9, 21, false), (2, 9, 8, false), (3, 9, 3, false), (4, 9, 4, false)]",
+            "[(12, 0, 21, false), (12, 1, 4, false), (12, 5, 3, false)]",
+            "[(3, 14, 21, false), (4, 14, 8, false), (5, 14, 18, false)]"
+          ],
+          "root_movegen_ms": 3.4464,
+          "native_search_call_ms": 394.2815000191331,
+          "full_decision_wall_ms": 415.36320000886917,
+          "native_post_root_ms": 390.8351000191331,
+          "python_and_outer_ms": 21.08169998973608,
+          "requested_calls": 96,
+          "completed_calls": 96,
+          "fallback_calls": 0,
+          "cap_hit": false
+        }
+      }
+    },
+    {
+      "state_index": 4,
+      "seed": 20266683,
+      "turn_index": 16,
+      "repetition": 0,
+      "same_root_ids_across_arms": true,
+      "measurements": {
+        "paired_sequential_halving:8": {
+          "root_ids": [
+            "[(11, 6, 10, false), (12, 6, 8, false), (13, 6, 11, false), (14, 6, 19, false)]",
+            "[(11, 6, 10, false), (12, 6, 8, false), (13, 6, 11, false), (14, 6, 11, false)]",
+            "[(8, 9, 11, false), (8, 10, 0, false), (8, 11, 23, false)]",
+            "[(13, 1, 10, false), (13, 2, 0, false)]",
+            "[(8, 11, 10, false), (10, 11, 11, false), (11, 11, 19, false)]",
+            "[(8, 11, 10, false), (10, 11, 11, false), (11, 11, 11, false)]",
+            "[(7, 10, 10, false), (8, 10, 8, false), (10, 10, 11, false)]",
+            "[(8, 11, 19, false), (10, 11, 11, false), (11, 11, 0, false), (12, 11, 10, false)]",
+            "[(8, 9, 19, false), (8, 10, 0, false), (8, 11, 23, false), (8, 12, 8, false)]",
+            "[(2, 6, 10, false), (2, 9, 11, false), (2, 10, 19, false)]",
+            "[(10, 11, 11, false), (11, 11, 10, false)]",
+            "[(2, 6, 10, false), (2, 9, 11, false), (2, 10, 11, false)]"
+          ],
+          "root_movegen_ms": 0.9312,
+          "native_search_call_ms": 421.57420003786683,
+          "full_decision_wall_ms": 442.0531999785453,
+          "native_post_root_ms": 420.64300003786684,
+          "python_and_outer_ms": 20.478999940678477,
+          "requested_calls": 96,
+          "completed_calls": 96,
+          "fallback_calls": 0,
+          "cap_hit": false
+        },
+        "paired_sequential_halving:12": {
+          "root_ids": [
+            "[(11, 6, 10, false), (12, 6, 8, false), (13, 6, 11, false), (14, 6, 19, false)]",
+            "[(11, 6, 10, false), (12, 6, 8, false), (13, 6, 11, false), (14, 6, 11, false)]",
+            "[(8, 9, 11, false), (8, 10, 0, false), (8, 11, 23, false)]",
+            "[(13, 1, 10, false), (13, 2, 0, false)]",
+            "[(8, 11, 10, false), (10, 11, 11, false), (11, 11, 19, false)]",
+            "[(8, 11, 10, false), (10, 11, 11, false), (11, 11, 11, false)]",
+            "[(7, 10, 10, false), (8, 10, 8, false), (10, 10, 11, false)]",
+            "[(8, 11, 19, false), (10, 11, 11, false), (11, 11, 0, false), (12, 11, 10, false)]",
+            "[(8, 9, 19, false), (8, 10, 0, false), (8, 11, 23, false), (8, 12, 8, false)]",
+            "[(2, 6, 10, false), (2, 9, 11, false), (2, 10, 19, false)]",
+            "[(10, 11, 11, false), (11, 11, 10, false)]",
+            "[(2, 6, 10, false), (2, 9, 11, false), (2, 10, 11, false)]"
+          ],
+          "root_movegen_ms": 1.3027,
+          "native_search_call_ms": 663.6196998879313,
+          "full_decision_wall_ms": 685.6029001064599,
+          "native_post_root_ms": 662.3169998879314,
+          "python_and_outer_ms": 21.98320021852851,
+          "requested_calls": 144,
+          "completed_calls": 144,
+          "fallback_calls": 0,
+          "cap_hit": false
+        },
+        "uniform_fixed12:8": {
+          "root_ids": [
+            "[(11, 6, 10, false), (12, 6, 8, false), (13, 6, 11, false), (14, 6, 19, false)]",
+            "[(11, 6, 10, false), (12, 6, 8, false), (13, 6, 11, false), (14, 6, 11, false)]",
+            "[(8, 9, 11, false), (8, 10, 0, false), (8, 11, 23, false)]",
+            "[(13, 1, 10, false), (13, 2, 0, false)]",
+            "[(8, 11, 10, false), (10, 11, 11, false), (11, 11, 19, false)]",
+            "[(8, 11, 10, false), (10, 11, 11, false), (11, 11, 11, false)]",
+            "[(7, 10, 10, false), (8, 10, 8, false), (10, 10, 11, false)]",
+            "[(8, 11, 19, false), (10, 11, 11, false), (11, 11, 0, false), (12, 11, 10, false)]",
+            "[(8, 9, 19, false), (8, 10, 0, false), (8, 11, 23, false), (8, 12, 8, false)]",
+            "[(2, 6, 10, false), (2, 9, 11, false), (2, 10, 19, false)]",
+            "[(10, 11, 11, false), (11, 11, 10, false)]",
+            "[(2, 6, 10, false), (2, 9, 11, false), (2, 10, 11, false)]"
+          ],
+          "root_movegen_ms": 0.9585,
+          "native_search_call_ms": 466.5109000634402,
+          "full_decision_wall_ms": 489.9823998566717,
+          "native_post_root_ms": 465.5524000634402,
+          "python_and_outer_ms": 23.471499793231487,
+          "requested_calls": 96,
+          "completed_calls": 96,
+          "fallback_calls": 0,
+          "cap_hit": false
+        }
+      }
+    },
+    {
+      "state_index": 4,
+      "seed": 20266683,
+      "turn_index": 16,
+      "repetition": 1,
+      "same_root_ids_across_arms": true,
+      "measurements": {
+        "paired_sequential_halving:12": {
+          "root_ids": [
+            "[(11, 6, 10, false), (12, 6, 8, false), (13, 6, 11, false), (14, 6, 19, false)]",
+            "[(11, 6, 10, false), (12, 6, 8, false), (13, 6, 11, false), (14, 6, 11, false)]",
+            "[(8, 9, 11, false), (8, 10, 0, false), (8, 11, 23, false)]",
+            "[(13, 1, 10, false), (13, 2, 0, false)]",
+            "[(8, 11, 10, false), (10, 11, 11, false), (11, 11, 19, false)]",
+            "[(8, 11, 10, false), (10, 11, 11, false), (11, 11, 11, false)]",
+            "[(7, 10, 10, false), (8, 10, 8, false), (10, 10, 11, false)]",
+            "[(8, 11, 19, false), (10, 11, 11, false), (11, 11, 0, false), (12, 11, 10, false)]",
+            "[(8, 9, 19, false), (8, 10, 0, false), (8, 11, 23, false), (8, 12, 8, false)]",
+            "[(2, 6, 10, false), (2, 9, 11, false), (2, 10, 19, false)]",
+            "[(10, 11, 11, false), (11, 11, 10, false)]",
+            "[(2, 6, 10, false), (2, 9, 11, false), (2, 10, 11, false)]"
+          ],
+          "root_movegen_ms": 1.2444000000000002,
+          "native_search_call_ms": 569.8490000795573,
+          "full_decision_wall_ms": 593.41109986417,
+          "native_post_root_ms": 568.6046000795573,
+          "python_and_outer_ms": 23.562099784612656,
+          "requested_calls": 144,
+          "completed_calls": 144,
+          "fallback_calls": 0,
+          "cap_hit": false
+        },
+        "uniform_fixed12:8": {
+          "root_ids": [
+            "[(11, 6, 10, false), (12, 6, 8, false), (13, 6, 11, false), (14, 6, 19, false)]",
+            "[(11, 6, 10, false), (12, 6, 8, false), (13, 6, 11, false), (14, 6, 11, false)]",
+            "[(8, 9, 11, false), (8, 10, 0, false), (8, 11, 23, false)]",
+            "[(13, 1, 10, false), (13, 2, 0, false)]",
+            "[(8, 11, 10, false), (10, 11, 11, false), (11, 11, 19, false)]",
+            "[(8, 11, 10, false), (10, 11, 11, false), (11, 11, 11, false)]",
+            "[(7, 10, 10, false), (8, 10, 8, false), (10, 10, 11, false)]",
+            "[(8, 11, 19, false), (10, 11, 11, false), (11, 11, 0, false), (12, 11, 10, false)]",
+            "[(8, 9, 19, false), (8, 10, 0, false), (8, 11, 23, false), (8, 12, 8, false)]",
+            "[(2, 6, 10, false), (2, 9, 11, false), (2, 10, 19, false)]",
+            "[(10, 11, 11, false), (11, 11, 10, false)]",
+            "[(2, 6, 10, false), (2, 9, 11, false), (2, 10, 11, false)]"
+          ],
+          "root_movegen_ms": 0.9186,
+          "native_search_call_ms": 415.78330006450415,
+          "full_decision_wall_ms": 436.8171999230981,
+          "native_post_root_ms": 414.8647000645041,
+          "python_and_outer_ms": 21.03389985859394,
+          "requested_calls": 96,
+          "completed_calls": 96,
+          "fallback_calls": 0,
+          "cap_hit": false
+        },
+        "paired_sequential_halving:8": {
+          "root_ids": [
+            "[(11, 6, 10, false), (12, 6, 8, false), (13, 6, 11, false), (14, 6, 19, false)]",
+            "[(11, 6, 10, false), (12, 6, 8, false), (13, 6, 11, false), (14, 6, 11, false)]",
+            "[(8, 9, 11, false), (8, 10, 0, false), (8, 11, 23, false)]",
+            "[(13, 1, 10, false), (13, 2, 0, false)]",
+            "[(8, 11, 10, false), (10, 11, 11, false), (11, 11, 19, false)]",
+            "[(8, 11, 10, false), (10, 11, 11, false), (11, 11, 11, false)]",
+            "[(7, 10, 10, false), (8, 10, 8, false), (10, 10, 11, false)]",
+            "[(8, 11, 19, false), (10, 11, 11, false), (11, 11, 0, false), (12, 11, 10, false)]",
+            "[(8, 9, 19, false), (8, 10, 0, false), (8, 11, 23, false), (8, 12, 8, false)]",
+            "[(2, 6, 10, false), (2, 9, 11, false), (2, 10, 19, false)]",
+            "[(10, 11, 11, false), (11, 11, 10, false)]",
+            "[(2, 6, 10, false), (2, 9, 11, false), (2, 10, 11, false)]"
+          ],
+          "root_movegen_ms": 0.9259999999999999,
+          "native_search_call_ms": 511.979800183326,
+          "full_decision_wall_ms": 534.1137000359595,
+          "native_post_root_ms": 511.053800183326,
+          "python_and_outer_ms": 22.133899852633476,
+          "requested_calls": 96,
+          "completed_calls": 96,
+          "fallback_calls": 0,
+          "cap_hit": false
+        }
+      }
+    },
+    {
+      "state_index": 4,
+      "seed": 20266683,
+      "turn_index": 16,
+      "repetition": 2,
+      "same_root_ids_across_arms": true,
+      "measurements": {
+        "uniform_fixed12:8": {
+          "root_ids": [
+            "[(11, 6, 10, false), (12, 6, 8, false), (13, 6, 11, false), (14, 6, 19, false)]",
+            "[(11, 6, 10, false), (12, 6, 8, false), (13, 6, 11, false), (14, 6, 11, false)]",
+            "[(8, 9, 11, false), (8, 10, 0, false), (8, 11, 23, false)]",
+            "[(13, 1, 10, false), (13, 2, 0, false)]",
+            "[(8, 11, 10, false), (10, 11, 11, false), (11, 11, 19, false)]",
+            "[(8, 11, 10, false), (10, 11, 11, false), (11, 11, 11, false)]",
+            "[(7, 10, 10, false), (8, 10, 8, false), (10, 10, 11, false)]",
+            "[(8, 11, 19, false), (10, 11, 11, false), (11, 11, 0, false), (12, 11, 10, false)]",
+            "[(8, 9, 19, false), (8, 10, 0, false), (8, 11, 23, false), (8, 12, 8, false)]",
+            "[(2, 6, 10, false), (2, 9, 11, false), (2, 10, 19, false)]",
+            "[(10, 11, 11, false), (11, 11, 10, false)]",
+            "[(2, 6, 10, false), (2, 9, 11, false), (2, 10, 11, false)]"
+          ],
+          "root_movegen_ms": 1.0656999999999999,
+          "native_search_call_ms": 528.4915999509394,
+          "full_decision_wall_ms": 549.3926999624819,
+          "native_post_root_ms": 527.4258999509394,
+          "python_and_outer_ms": 20.90110001154244,
+          "requested_calls": 96,
+          "completed_calls": 96,
+          "fallback_calls": 0,
+          "cap_hit": false
+        },
+        "paired_sequential_halving:8": {
+          "root_ids": [
+            "[(11, 6, 10, false), (12, 6, 8, false), (13, 6, 11, false), (14, 6, 19, false)]",
+            "[(11, 6, 10, false), (12, 6, 8, false), (13, 6, 11, false), (14, 6, 11, false)]",
+            "[(8, 9, 11, false), (8, 10, 0, false), (8, 11, 23, false)]",
+            "[(13, 1, 10, false), (13, 2, 0, false)]",
+            "[(8, 11, 10, false), (10, 11, 11, false), (11, 11, 19, false)]",
+            "[(8, 11, 10, false), (10, 11, 11, false), (11, 11, 11, false)]",
+            "[(7, 10, 10, false), (8, 10, 8, false), (10, 10, 11, false)]",
+            "[(8, 11, 19, false), (10, 11, 11, false), (11, 11, 0, false), (12, 11, 10, false)]",
+            "[(8, 9, 19, false), (8, 10, 0, false), (8, 11, 23, false), (8, 12, 8, false)]",
+            "[(2, 6, 10, false), (2, 9, 11, false), (2, 10, 19, false)]",
+            "[(10, 11, 11, false), (11, 11, 10, false)]",
+            "[(2, 6, 10, false), (2, 9, 11, false), (2, 10, 11, false)]"
+          ],
+          "root_movegen_ms": 1.3083,
+          "native_search_call_ms": 351.0185999330133,
+          "full_decision_wall_ms": 377.72160000167787,
+          "native_post_root_ms": 349.71029993301335,
+          "python_and_outer_ms": 26.70300006866455,
+          "requested_calls": 96,
+          "completed_calls": 96,
+          "fallback_calls": 0,
+          "cap_hit": false
+        },
+        "paired_sequential_halving:12": {
+          "root_ids": [
+            "[(11, 6, 10, false), (12, 6, 8, false), (13, 6, 11, false), (14, 6, 19, false)]",
+            "[(11, 6, 10, false), (12, 6, 8, false), (13, 6, 11, false), (14, 6, 11, false)]",
+            "[(8, 9, 11, false), (8, 10, 0, false), (8, 11, 23, false)]",
+            "[(13, 1, 10, false), (13, 2, 0, false)]",
+            "[(8, 11, 10, false), (10, 11, 11, false), (11, 11, 19, false)]",
+            "[(8, 11, 10, false), (10, 11, 11, false), (11, 11, 11, false)]",
+            "[(7, 10, 10, false), (8, 10, 8, false), (10, 10, 11, false)]",
+            "[(8, 11, 19, false), (10, 11, 11, false), (11, 11, 0, false), (12, 11, 10, false)]",
+            "[(8, 9, 19, false), (8, 10, 0, false), (8, 11, 23, false), (8, 12, 8, false)]",
+            "[(2, 6, 10, false), (2, 9, 11, false), (2, 10, 19, false)]",
+            "[(10, 11, 11, false), (11, 11, 10, false)]",
+            "[(2, 6, 10, false), (2, 9, 11, false), (2, 10, 11, false)]"
+          ],
+          "root_movegen_ms": 0.9150999999999999,
+          "native_search_call_ms": 711.8724999018013,
+          "full_decision_wall_ms": 732.6002002228051,
+          "native_post_root_ms": 710.9573999018013,
+          "python_and_outer_ms": 20.727700321003795,
+          "requested_calls": 144,
+          "completed_calls": 144,
+          "fallback_calls": 0,
+          "cap_hit": false
+        }
+      }
+    },
+    {
+      "state_index": 5,
+      "seed": 20266684,
+      "turn_index": 19,
+      "repetition": 0,
+      "same_root_ids_across_arms": true,
+      "measurements": {
+        "paired_sequential_halving:12": {
+          "root_ids": [
+            "[(5, 12, 0, false), (5, 13, 22, false), (5, 14, 0, false)]",
+            "[(5, 12, 0, false), (5, 13, 22, false)]",
+            "[(5, 12, 14, false), (5, 13, 22, false)]",
+            "[(5, 13, 22, false), (5, 14, 14, false)]",
+            "[(5, 11, 13, false), (5, 12, 0, false), (5, 13, 22, false)]",
+            "[(5, 11, 13, false), (5, 12, 14, false), (5, 13, 22, false)]",
+            "[(5, 11, 18, false), (5, 12, 0, false), (5, 13, 22, false)]",
+            "[(5, 10, 13, false), (5, 11, 18, false), (5, 12, 0, false), (5, 13, 22, false)]",
+            "[(5, 11, 18, false), (5, 12, 14, false), (5, 13, 22, false)]",
+            "[(3, 14, 6, false), (5, 14, 14, false), (6, 14, 22, false), (7, 14, 18, false)]",
+            "[(1, 12, 22, false), (2, 12, 14, false), (3, 12, 0, false)]",
+            "[(9, 3, 22, false), (10, 3, 14, false)]"
+          ],
+          "root_movegen_ms": 1.6865999999999999,
+          "native_search_call_ms": 371.77020008675754,
+          "full_decision_wall_ms": 394.58639989607036,
+          "native_post_root_ms": 370.08360008675754,
+          "python_and_outer_ms": 22.81619980931282,
+          "requested_calls": 144,
+          "completed_calls": 144,
+          "fallback_calls": 0,
+          "cap_hit": false
+        },
+        "uniform_fixed12:8": {
+          "root_ids": [
+            "[(5, 12, 0, false), (5, 13, 22, false), (5, 14, 0, false)]",
+            "[(5, 12, 0, false), (5, 13, 22, false)]",
+            "[(5, 12, 14, false), (5, 13, 22, false)]",
+            "[(5, 13, 22, false), (5, 14, 14, false)]",
+            "[(5, 11, 13, false), (5, 12, 0, false), (5, 13, 22, false)]",
+            "[(5, 11, 13, false), (5, 12, 14, false), (5, 13, 22, false)]",
+            "[(5, 11, 18, false), (5, 12, 0, false), (5, 13, 22, false)]",
+            "[(5, 10, 13, false), (5, 11, 18, false), (5, 12, 0, false), (5, 13, 22, false)]",
+            "[(5, 11, 18, false), (5, 12, 14, false), (5, 13, 22, false)]",
+            "[(3, 14, 6, false), (5, 14, 14, false), (6, 14, 22, false), (7, 14, 18, false)]",
+            "[(1, 12, 22, false), (2, 12, 14, false), (3, 12, 0, false)]",
+            "[(9, 3, 22, false), (10, 3, 14, false)]"
+          ],
+          "root_movegen_ms": 1.9506000000000001,
+          "native_search_call_ms": 257.3969999793917,
+          "full_decision_wall_ms": 279.5545000117272,
+          "native_post_root_ms": 255.44639997939169,
+          "python_and_outer_ms": 22.15750003233552,
+          "requested_calls": 96,
+          "completed_calls": 96,
+          "fallback_calls": 0,
+          "cap_hit": false
+        },
+        "paired_sequential_halving:8": {
+          "root_ids": [
+            "[(5, 12, 0, false), (5, 13, 22, false), (5, 14, 0, false)]",
+            "[(5, 12, 0, false), (5, 13, 22, false)]",
+            "[(5, 12, 14, false), (5, 13, 22, false)]",
+            "[(5, 13, 22, false), (5, 14, 14, false)]",
+            "[(5, 11, 13, false), (5, 12, 0, false), (5, 13, 22, false)]",
+            "[(5, 11, 13, false), (5, 12, 14, false), (5, 13, 22, false)]",
+            "[(5, 11, 18, false), (5, 12, 0, false), (5, 13, 22, false)]",
+            "[(5, 10, 13, false), (5, 11, 18, false), (5, 12, 0, false), (5, 13, 22, false)]",
+            "[(5, 11, 18, false), (5, 12, 14, false), (5, 13, 22, false)]",
+            "[(3, 14, 6, false), (5, 14, 14, false), (6, 14, 22, false), (7, 14, 18, false)]",
+            "[(1, 12, 22, false), (2, 12, 14, false), (3, 12, 0, false)]",
+            "[(9, 3, 22, false), (10, 3, 14, false)]"
+          ],
+          "root_movegen_ms": 1.6766,
+          "native_search_call_ms": 252.404399914667,
+          "full_decision_wall_ms": 273.4763000626117,
+          "native_post_root_ms": 250.727799914667,
+          "python_and_outer_ms": 21.07190014794469,
+          "requested_calls": 96,
+          "completed_calls": 96,
+          "fallback_calls": 0,
+          "cap_hit": false
+        }
+      }
+    },
+    {
+      "state_index": 5,
+      "seed": 20266684,
+      "turn_index": 19,
+      "repetition": 1,
+      "same_root_ids_across_arms": true,
+      "measurements": {
+        "uniform_fixed12:8": {
+          "root_ids": [
+            "[(5, 12, 0, false), (5, 13, 22, false), (5, 14, 0, false)]",
+            "[(5, 12, 0, false), (5, 13, 22, false)]",
+            "[(5, 12, 14, false), (5, 13, 22, false)]",
+            "[(5, 13, 22, false), (5, 14, 14, false)]",
+            "[(5, 11, 13, false), (5, 12, 0, false), (5, 13, 22, false)]",
+            "[(5, 11, 13, false), (5, 12, 14, false), (5, 13, 22, false)]",
+            "[(5, 11, 18, false), (5, 12, 0, false), (5, 13, 22, false)]",
+            "[(5, 10, 13, false), (5, 11, 18, false), (5, 12, 0, false), (5, 13, 22, false)]",
+            "[(5, 11, 18, false), (5, 12, 14, false), (5, 13, 22, false)]",
+            "[(3, 14, 6, false), (5, 14, 14, false), (6, 14, 22, false), (7, 14, 18, false)]",
+            "[(1, 12, 22, false), (2, 12, 14, false), (3, 12, 0, false)]",
+            "[(9, 3, 22, false), (10, 3, 14, false)]"
+          ],
+          "root_movegen_ms": 1.7973,
+          "native_search_call_ms": 258.2843001000583,
+          "full_decision_wall_ms": 281.6968001425266,
+          "native_post_root_ms": 256.4870001000583,
+          "python_and_outer_ms": 23.41250004246831,
+          "requested_calls": 96,
+          "completed_calls": 96,
+          "fallback_calls": 0,
+          "cap_hit": false
+        },
+        "paired_sequential_halving:8": {
+          "root_ids": [
+            "[(5, 12, 0, false), (5, 13, 22, false), (5, 14, 0, false)]",
+            "[(5, 12, 0, false), (5, 13, 22, false)]",
+            "[(5, 12, 14, false), (5, 13, 22, false)]",
+            "[(5, 13, 22, false), (5, 14, 14, false)]",
+            "[(5, 11, 13, false), (5, 12, 0, false), (5, 13, 22, false)]",
+            "[(5, 11, 13, false), (5, 12, 14, false), (5, 13, 22, false)]",
+            "[(5, 11, 18, false), (5, 12, 0, false), (5, 13, 22, false)]",
+            "[(5, 10, 13, false), (5, 11, 18, false), (5, 12, 0, false), (5, 13, 22, false)]",
+            "[(5, 11, 18, false), (5, 12, 14, false), (5, 13, 22, false)]",
+            "[(3, 14, 6, false), (5, 14, 14, false), (6, 14, 22, false), (7, 14, 18, false)]",
+            "[(1, 12, 22, false), (2, 12, 14, false), (3, 12, 0, false)]",
+            "[(9, 3, 22, false), (10, 3, 14, false)]"
+          ],
+          "root_movegen_ms": 1.7921,
+          "native_search_call_ms": 246.2643999606371,
+          "full_decision_wall_ms": 267.97929988242686,
+          "native_post_root_ms": 244.4722999606371,
+          "python_and_outer_ms": 21.714899921789765,
+          "requested_calls": 96,
+          "completed_calls": 96,
+          "fallback_calls": 0,
+          "cap_hit": false
+        },
+        "paired_sequential_halving:12": {
+          "root_ids": [
+            "[(5, 12, 0, false), (5, 13, 22, false), (5, 14, 0, false)]",
+            "[(5, 12, 0, false), (5, 13, 22, false)]",
+            "[(5, 12, 14, false), (5, 13, 22, false)]",
+            "[(5, 13, 22, false), (5, 14, 14, false)]",
+            "[(5, 11, 13, false), (5, 12, 0, false), (5, 13, 22, false)]",
+            "[(5, 11, 13, false), (5, 12, 14, false), (5, 13, 22, false)]",
+            "[(5, 11, 18, false), (5, 12, 0, false), (5, 13, 22, false)]",
+            "[(5, 10, 13, false), (5, 11, 18, false), (5, 12, 0, false), (5, 13, 22, false)]",
+            "[(5, 11, 18, false), (5, 12, 14, false), (5, 13, 22, false)]",
+            "[(3, 14, 6, false), (5, 14, 14, false), (6, 14, 22, false), (7, 14, 18, false)]",
+            "[(1, 12, 22, false), (2, 12, 14, false), (3, 12, 0, false)]",
+            "[(9, 3, 22, false), (10, 3, 14, false)]"
+          ],
+          "root_movegen_ms": 1.6671,
+          "native_search_call_ms": 360.26420001871884,
+          "full_decision_wall_ms": 383.5822001565248,
+          "native_post_root_ms": 358.59710001871883,
+          "python_and_outer_ms": 23.31800013780594,
+          "requested_calls": 144,
+          "completed_calls": 144,
+          "fallback_calls": 0,
+          "cap_hit": false
+        }
+      }
+    },
+    {
+      "state_index": 5,
+      "seed": 20266684,
+      "turn_index": 19,
+      "repetition": 2,
+      "same_root_ids_across_arms": true,
+      "measurements": {
+        "paired_sequential_halving:8": {
+          "root_ids": [
+            "[(5, 12, 0, false), (5, 13, 22, false), (5, 14, 0, false)]",
+            "[(5, 12, 0, false), (5, 13, 22, false)]",
+            "[(5, 12, 14, false), (5, 13, 22, false)]",
+            "[(5, 13, 22, false), (5, 14, 14, false)]",
+            "[(5, 11, 13, false), (5, 12, 0, false), (5, 13, 22, false)]",
+            "[(5, 11, 13, false), (5, 12, 14, false), (5, 13, 22, false)]",
+            "[(5, 11, 18, false), (5, 12, 0, false), (5, 13, 22, false)]",
+            "[(5, 10, 13, false), (5, 11, 18, false), (5, 12, 0, false), (5, 13, 22, false)]",
+            "[(5, 11, 18, false), (5, 12, 14, false), (5, 13, 22, false)]",
+            "[(3, 14, 6, false), (5, 14, 14, false), (6, 14, 22, false), (7, 14, 18, false)]",
+            "[(1, 12, 22, false), (2, 12, 14, false), (3, 12, 0, false)]",
+            "[(9, 3, 22, false), (10, 3, 14, false)]"
+          ],
+          "root_movegen_ms": 1.8915,
+          "native_search_call_ms": 235.11340003460646,
+          "full_decision_wall_ms": 258.673100033775,
+          "native_post_root_ms": 233.22190003460645,
+          "python_and_outer_ms": 23.559699999168515,
+          "requested_calls": 96,
+          "completed_calls": 96,
+          "fallback_calls": 0,
+          "cap_hit": false
+        },
+        "paired_sequential_halving:12": {
+          "root_ids": [
+            "[(5, 12, 0, false), (5, 13, 22, false), (5, 14, 0, false)]",
+            "[(5, 12, 0, false), (5, 13, 22, false)]",
+            "[(5, 12, 14, false), (5, 13, 22, false)]",
+            "[(5, 13, 22, false), (5, 14, 14, false)]",
+            "[(5, 11, 13, false), (5, 12, 0, false), (5, 13, 22, false)]",
+            "[(5, 11, 13, false), (5, 12, 14, false), (5, 13, 22, false)]",
+            "[(5, 11, 18, false), (5, 12, 0, false), (5, 13, 22, false)]",
+            "[(5, 10, 13, false), (5, 11, 18, false), (5, 12, 0, false), (5, 13, 22, false)]",
+            "[(5, 11, 18, false), (5, 12, 14, false), (5, 13, 22, false)]",
+            "[(3, 14, 6, false), (5, 14, 14, false), (6, 14, 22, false), (7, 14, 18, false)]",
+            "[(1, 12, 22, false), (2, 12, 14, false), (3, 12, 0, false)]",
+            "[(9, 3, 22, false), (10, 3, 14, false)]"
+          ],
+          "root_movegen_ms": 2.0111,
+          "native_search_call_ms": 346.62809991277754,
+          "full_decision_wall_ms": 367.4588999710977,
+          "native_post_root_ms": 344.61699991277754,
+          "python_and_outer_ms": 20.830800058320165,
+          "requested_calls": 144,
+          "completed_calls": 144,
+          "fallback_calls": 0,
+          "cap_hit": false
+        },
+        "uniform_fixed12:8": {
+          "root_ids": [
+            "[(5, 12, 0, false), (5, 13, 22, false), (5, 14, 0, false)]",
+            "[(5, 12, 0, false), (5, 13, 22, false)]",
+            "[(5, 12, 14, false), (5, 13, 22, false)]",
+            "[(5, 13, 22, false), (5, 14, 14, false)]",
+            "[(5, 11, 13, false), (5, 12, 0, false), (5, 13, 22, false)]",
+            "[(5, 11, 13, false), (5, 12, 14, false), (5, 13, 22, false)]",
+            "[(5, 11, 18, false), (5, 12, 0, false), (5, 13, 22, false)]",
+            "[(5, 10, 13, false), (5, 11, 18, false), (5, 12, 0, false), (5, 13, 22, false)]",
+            "[(5, 11, 18, false), (5, 12, 14, false), (5, 13, 22, false)]",
+            "[(3, 14, 6, false), (5, 14, 14, false), (6, 14, 22, false), (7, 14, 18, false)]",
+            "[(1, 12, 22, false), (2, 12, 14, false), (3, 12, 0, false)]",
+            "[(9, 3, 22, false), (10, 3, 14, false)]"
+          ],
+          "root_movegen_ms": 1.6521000000000001,
+          "native_search_call_ms": 265.25940001010895,
+          "full_decision_wall_ms": 291.3764000404626,
+          "native_post_root_ms": 263.60730001010893,
+          "python_and_outer_ms": 26.117000030353665,
+          "requested_calls": 96,
+          "completed_calls": 96,
+          "fallback_calls": 0,
+          "cap_hit": false
+        }
+      }
+    },
+    {
+      "state_index": 6,
+      "seed": 20266685,
+      "turn_index": 16,
+      "repetition": 0,
+      "same_root_ids_across_arms": true,
+      "measurements": {
+        "uniform_fixed12:8": {
+          "root_ids": [
+            "[(5, 1, 12, false), (6, 1, 8, false), (7, 1, 11, false), (8, 1, 19, false), (9, 1, 8, false), (10, 1, 4, false), (11, 1, 17, true)]",
+            "[(5, 1, 3, true), (6, 1, 4, false), (7, 1, 11, false), (8, 1, 8, false), (9, 1, 12, false), (10, 1, 8, false), (11, 1, 19, false)]",
+            "[(1, 0, 3, true), (1, 1, 4, false), (1, 2, 11, false), (1, 3, 8, false), (1, 4, 12, false), (1, 5, 8, false), (1, 6, 19, false)]",
+            "[(1, 0, 11, false), (1, 1, 8, false), (1, 2, 12, false), (1, 3, 8, false), (1, 4, 19, false), (1, 5, 4, false), (1, 6, 18, true)]",
+            "[(1, 0, 4, false), (1, 1, 11, false), (1, 2, 8, false), (1, 3, 19, false), (1, 4, 8, false), (1, 5, 18, true), (1, 6, 12, false)]",
+            "[(5, 1, 11, false), (6, 1, 8, false), (7, 1, 12, false), (8, 1, 8, false), (9, 1, 19, false), (10, 1, 4, false), (11, 1, 17, true)]",
+            "[(5, 1, 11, false), (6, 1, 8, false), (7, 1, 12, false), (8, 1, 8, false), (9, 1, 19, false), (10, 1, 4, false), (11, 1, 3, true)]",
+            "[(1, 0, 11, false), (1, 1, 8, false), (1, 2, 12, false), (1, 3, 8, false), (1, 4, 4, false), (1, 5, 18, true), (1, 6, 19, false)]",
+            "[(7, 0, 19, false), (7, 1, 8, false), (7, 2, 12, false), (7, 3, 8, false)]",
+            "[(7, 0, 19, false), (7, 1, 8, false), (7, 2, 12, false), (7, 3, 4, false)]",
+            "[(7, 0, 11, false), (7, 1, 8, false), (7, 2, 12, false), (7, 3, 4, false)]",
+            "[(9, 13, 12, false), (9, 14, 8, false)]"
+          ],
+          "root_movegen_ms": 20.6371,
+          "native_search_call_ms": 948.8324001431465,
+          "full_decision_wall_ms": 972.222400130704,
+          "native_post_root_ms": 928.1953001431465,
+          "python_and_outer_ms": 23.38999998755753,
+          "requested_calls": 96,
+          "completed_calls": 96,
+          "fallback_calls": 0,
+          "cap_hit": false
+        },
+        "paired_sequential_halving:8": {
+          "root_ids": [
+            "[(5, 1, 12, false), (6, 1, 8, false), (7, 1, 11, false), (8, 1, 19, false), (9, 1, 8, false), (10, 1, 4, false), (11, 1, 17, true)]",
+            "[(5, 1, 3, true), (6, 1, 4, false), (7, 1, 11, false), (8, 1, 8, false), (9, 1, 12, false), (10, 1, 8, false), (11, 1, 19, false)]",
+            "[(1, 0, 3, true), (1, 1, 4, false), (1, 2, 11, false), (1, 3, 8, false), (1, 4, 12, false), (1, 5, 8, false), (1, 6, 19, false)]",
+            "[(1, 0, 11, false), (1, 1, 8, false), (1, 2, 12, false), (1, 3, 8, false), (1, 4, 19, false), (1, 5, 4, false), (1, 6, 18, true)]",
+            "[(1, 0, 4, false), (1, 1, 11, false), (1, 2, 8, false), (1, 3, 19, false), (1, 4, 8, false), (1, 5, 18, true), (1, 6, 12, false)]",
+            "[(5, 1, 11, false), (6, 1, 8, false), (7, 1, 12, false), (8, 1, 8, false), (9, 1, 19, false), (10, 1, 4, false), (11, 1, 17, true)]",
+            "[(5, 1, 11, false), (6, 1, 8, false), (7, 1, 12, false), (8, 1, 8, false), (9, 1, 19, false), (10, 1, 4, false), (11, 1, 3, true)]",
+            "[(1, 0, 11, false), (1, 1, 8, false), (1, 2, 12, false), (1, 3, 8, false), (1, 4, 4, false), (1, 5, 18, true), (1, 6, 19, false)]",
+            "[(7, 0, 19, false), (7, 1, 8, false), (7, 2, 12, false), (7, 3, 8, false)]",
+            "[(7, 0, 19, false), (7, 1, 8, false), (7, 2, 12, false), (7, 3, 4, false)]",
+            "[(7, 0, 11, false), (7, 1, 8, false), (7, 2, 12, false), (7, 3, 4, false)]",
+            "[(9, 13, 12, false), (9, 14, 8, false)]"
+          ],
+          "root_movegen_ms": 19.781,
+          "native_search_call_ms": 651.2988000176847,
+          "full_decision_wall_ms": 673.6468998715281,
+          "native_post_root_ms": 631.5178000176847,
+          "python_and_outer_ms": 22.34809985384345,
+          "requested_calls": 96,
+          "completed_calls": 96,
+          "fallback_calls": 0,
+          "cap_hit": false
+        },
+        "paired_sequential_halving:12": {
+          "root_ids": [
+            "[(5, 1, 12, false), (6, 1, 8, false), (7, 1, 11, false), (8, 1, 19, false), (9, 1, 8, false), (10, 1, 4, false), (11, 1, 17, true)]",
+            "[(5, 1, 3, true), (6, 1, 4, false), (7, 1, 11, false), (8, 1, 8, false), (9, 1, 12, false), (10, 1, 8, false), (11, 1, 19, false)]",
+            "[(1, 0, 3, true), (1, 1, 4, false), (1, 2, 11, false), (1, 3, 8, false), (1, 4, 12, false), (1, 5, 8, false), (1, 6, 19, false)]",
+            "[(1, 0, 11, false), (1, 1, 8, false), (1, 2, 12, false), (1, 3, 8, false), (1, 4, 19, false), (1, 5, 4, false), (1, 6, 18, true)]",
+            "[(1, 0, 4, false), (1, 1, 11, false), (1, 2, 8, false), (1, 3, 19, false), (1, 4, 8, false), (1, 5, 18, true), (1, 6, 12, false)]",
+            "[(5, 1, 11, false), (6, 1, 8, false), (7, 1, 12, false), (8, 1, 8, false), (9, 1, 19, false), (10, 1, 4, false), (11, 1, 17, true)]",
+            "[(5, 1, 11, false), (6, 1, 8, false), (7, 1, 12, false), (8, 1, 8, false), (9, 1, 19, false), (10, 1, 4, false), (11, 1, 3, true)]",
+            "[(1, 0, 11, false), (1, 1, 8, false), (1, 2, 12, false), (1, 3, 8, false), (1, 4, 4, false), (1, 5, 18, true), (1, 6, 19, false)]",
+            "[(7, 0, 19, false), (7, 1, 8, false), (7, 2, 12, false), (7, 3, 8, false)]",
+            "[(7, 0, 19, false), (7, 1, 8, false), (7, 2, 12, false), (7, 3, 4, false)]",
+            "[(7, 0, 11, false), (7, 1, 8, false), (7, 2, 12, false), (7, 3, 4, false)]",
+            "[(9, 13, 12, false), (9, 14, 8, false)]"
+          ],
+          "root_movegen_ms": 19.938000000000002,
+          "native_search_call_ms": 948.1558001134545,
+          "full_decision_wall_ms": 969.247099943459,
+          "native_post_root_ms": 928.2178001134545,
+          "python_and_outer_ms": 21.091299830004573,
+          "requested_calls": 144,
+          "completed_calls": 144,
+          "fallback_calls": 0,
+          "cap_hit": false
+        }
+      }
+    },
+    {
+      "state_index": 6,
+      "seed": 20266685,
+      "turn_index": 16,
+      "repetition": 1,
+      "same_root_ids_across_arms": true,
+      "measurements": {
+        "paired_sequential_halving:8": {
+          "root_ids": [
+            "[(5, 1, 12, false), (6, 1, 8, false), (7, 1, 11, false), (8, 1, 19, false), (9, 1, 8, false), (10, 1, 4, false), (11, 1, 17, true)]",
+            "[(5, 1, 3, true), (6, 1, 4, false), (7, 1, 11, false), (8, 1, 8, false), (9, 1, 12, false), (10, 1, 8, false), (11, 1, 19, false)]",
+            "[(1, 0, 3, true), (1, 1, 4, false), (1, 2, 11, false), (1, 3, 8, false), (1, 4, 12, false), (1, 5, 8, false), (1, 6, 19, false)]",
+            "[(1, 0, 11, false), (1, 1, 8, false), (1, 2, 12, false), (1, 3, 8, false), (1, 4, 19, false), (1, 5, 4, false), (1, 6, 18, true)]",
+            "[(1, 0, 4, false), (1, 1, 11, false), (1, 2, 8, false), (1, 3, 19, false), (1, 4, 8, false), (1, 5, 18, true), (1, 6, 12, false)]",
+            "[(5, 1, 11, false), (6, 1, 8, false), (7, 1, 12, false), (8, 1, 8, false), (9, 1, 19, false), (10, 1, 4, false), (11, 1, 17, true)]",
+            "[(5, 1, 11, false), (6, 1, 8, false), (7, 1, 12, false), (8, 1, 8, false), (9, 1, 19, false), (10, 1, 4, false), (11, 1, 3, true)]",
+            "[(1, 0, 11, false), (1, 1, 8, false), (1, 2, 12, false), (1, 3, 8, false), (1, 4, 4, false), (1, 5, 18, true), (1, 6, 19, false)]",
+            "[(7, 0, 19, false), (7, 1, 8, false), (7, 2, 12, false), (7, 3, 8, false)]",
+            "[(7, 0, 19, false), (7, 1, 8, false), (7, 2, 12, false), (7, 3, 4, false)]",
+            "[(7, 0, 11, false), (7, 1, 8, false), (7, 2, 12, false), (7, 3, 4, false)]",
+            "[(9, 13, 12, false), (9, 14, 8, false)]"
+          ],
+          "root_movegen_ms": 19.9713,
+          "native_search_call_ms": 1023.2674998696893,
+          "full_decision_wall_ms": 1044.9425000697374,
+          "native_post_root_ms": 1003.2961998696893,
+          "python_and_outer_ms": 21.67500020004809,
+          "requested_calls": 96,
+          "completed_calls": 96,
+          "fallback_calls": 0,
+          "cap_hit": false
+        },
+        "paired_sequential_halving:12": {
+          "root_ids": [
+            "[(5, 1, 12, false), (6, 1, 8, false), (7, 1, 11, false), (8, 1, 19, false), (9, 1, 8, false), (10, 1, 4, false), (11, 1, 17, true)]",
+            "[(5, 1, 3, true), (6, 1, 4, false), (7, 1, 11, false), (8, 1, 8, false), (9, 1, 12, false), (10, 1, 8, false), (11, 1, 19, false)]",
+            "[(1, 0, 3, true), (1, 1, 4, false), (1, 2, 11, false), (1, 3, 8, false), (1, 4, 12, false), (1, 5, 8, false), (1, 6, 19, false)]",
+            "[(1, 0, 11, false), (1, 1, 8, false), (1, 2, 12, false), (1, 3, 8, false), (1, 4, 19, false), (1, 5, 4, false), (1, 6, 18, true)]",
+            "[(1, 0, 4, false), (1, 1, 11, false), (1, 2, 8, false), (1, 3, 19, false), (1, 4, 8, false), (1, 5, 18, true), (1, 6, 12, false)]",
+            "[(5, 1, 11, false), (6, 1, 8, false), (7, 1, 12, false), (8, 1, 8, false), (9, 1, 19, false), (10, 1, 4, false), (11, 1, 17, true)]",
+            "[(5, 1, 11, false), (6, 1, 8, false), (7, 1, 12, false), (8, 1, 8, false), (9, 1, 19, false), (10, 1, 4, false), (11, 1, 3, true)]",
+            "[(1, 0, 11, false), (1, 1, 8, false), (1, 2, 12, false), (1, 3, 8, false), (1, 4, 4, false), (1, 5, 18, true), (1, 6, 19, false)]",
+            "[(7, 0, 19, false), (7, 1, 8, false), (7, 2, 12, false), (7, 3, 8, false)]",
+            "[(7, 0, 19, false), (7, 1, 8, false), (7, 2, 12, false), (7, 3, 4, false)]",
+            "[(7, 0, 11, false), (7, 1, 8, false), (7, 2, 12, false), (7, 3, 4, false)]",
+            "[(9, 13, 12, false), (9, 14, 8, false)]"
+          ],
+          "root_movegen_ms": 21.0148,
+          "native_search_call_ms": 1277.36290008761,
+          "full_decision_wall_ms": 1299.7168998699635,
+          "native_post_root_ms": 1256.34810008761,
+          "python_and_outer_ms": 22.35399978235364,
+          "requested_calls": 144,
+          "completed_calls": 144,
+          "fallback_calls": 0,
+          "cap_hit": false
+        },
+        "uniform_fixed12:8": {
+          "root_ids": [
+            "[(5, 1, 12, false), (6, 1, 8, false), (7, 1, 11, false), (8, 1, 19, false), (9, 1, 8, false), (10, 1, 4, false), (11, 1, 17, true)]",
+            "[(5, 1, 3, true), (6, 1, 4, false), (7, 1, 11, false), (8, 1, 8, false), (9, 1, 12, false), (10, 1, 8, false), (11, 1, 19, false)]",
+            "[(1, 0, 3, true), (1, 1, 4, false), (1, 2, 11, false), (1, 3, 8, false), (1, 4, 12, false), (1, 5, 8, false), (1, 6, 19, false)]",
+            "[(1, 0, 11, false), (1, 1, 8, false), (1, 2, 12, false), (1, 3, 8, false), (1, 4, 19, false), (1, 5, 4, false), (1, 6, 18, true)]",
+            "[(1, 0, 4, false), (1, 1, 11, false), (1, 2, 8, false), (1, 3, 19, false), (1, 4, 8, false), (1, 5, 18, true), (1, 6, 12, false)]",
+            "[(5, 1, 11, false), (6, 1, 8, false), (7, 1, 12, false), (8, 1, 8, false), (9, 1, 19, false), (10, 1, 4, false), (11, 1, 17, true)]",
+            "[(5, 1, 11, false), (6, 1, 8, false), (7, 1, 12, false), (8, 1, 8, false), (9, 1, 19, false), (10, 1, 4, false), (11, 1, 3, true)]",
+            "[(1, 0, 11, false), (1, 1, 8, false), (1, 2, 12, false), (1, 3, 8, false), (1, 4, 4, false), (1, 5, 18, true), (1, 6, 19, false)]",
+            "[(7, 0, 19, false), (7, 1, 8, false), (7, 2, 12, false), (7, 3, 8, false)]",
+            "[(7, 0, 19, false), (7, 1, 8, false), (7, 2, 12, false), (7, 3, 4, false)]",
+            "[(7, 0, 11, false), (7, 1, 8, false), (7, 2, 12, false), (7, 3, 4, false)]",
+            "[(9, 13, 12, false), (9, 14, 8, false)]"
+          ],
+          "root_movegen_ms": 19.4163,
+          "native_search_call_ms": 964.990200009197,
+          "full_decision_wall_ms": 986.4068001043051,
+          "native_post_root_ms": 945.573900009197,
+          "python_and_outer_ms": 21.41660009510815,
+          "requested_calls": 96,
+          "completed_calls": 96,
+          "fallback_calls": 0,
+          "cap_hit": false
+        }
+      }
+    },
+    {
+      "state_index": 6,
+      "seed": 20266685,
+      "turn_index": 16,
+      "repetition": 2,
+      "same_root_ids_across_arms": true,
+      "measurements": {
+        "paired_sequential_halving:12": {
+          "root_ids": [
+            "[(5, 1, 12, false), (6, 1, 8, false), (7, 1, 11, false), (8, 1, 19, false), (9, 1, 8, false), (10, 1, 4, false), (11, 1, 17, true)]",
+            "[(5, 1, 3, true), (6, 1, 4, false), (7, 1, 11, false), (8, 1, 8, false), (9, 1, 12, false), (10, 1, 8, false), (11, 1, 19, false)]",
+            "[(1, 0, 3, true), (1, 1, 4, false), (1, 2, 11, false), (1, 3, 8, false), (1, 4, 12, false), (1, 5, 8, false), (1, 6, 19, false)]",
+            "[(1, 0, 11, false), (1, 1, 8, false), (1, 2, 12, false), (1, 3, 8, false), (1, 4, 19, false), (1, 5, 4, false), (1, 6, 18, true)]",
+            "[(1, 0, 4, false), (1, 1, 11, false), (1, 2, 8, false), (1, 3, 19, false), (1, 4, 8, false), (1, 5, 18, true), (1, 6, 12, false)]",
+            "[(5, 1, 11, false), (6, 1, 8, false), (7, 1, 12, false), (8, 1, 8, false), (9, 1, 19, false), (10, 1, 4, false), (11, 1, 17, true)]",
+            "[(5, 1, 11, false), (6, 1, 8, false), (7, 1, 12, false), (8, 1, 8, false), (9, 1, 19, false), (10, 1, 4, false), (11, 1, 3, true)]",
+            "[(1, 0, 11, false), (1, 1, 8, false), (1, 2, 12, false), (1, 3, 8, false), (1, 4, 4, false), (1, 5, 18, true), (1, 6, 19, false)]",
+            "[(7, 0, 19, false), (7, 1, 8, false), (7, 2, 12, false), (7, 3, 8, false)]",
+            "[(7, 0, 19, false), (7, 1, 8, false), (7, 2, 12, false), (7, 3, 4, false)]",
+            "[(7, 0, 11, false), (7, 1, 8, false), (7, 2, 12, false), (7, 3, 4, false)]",
+            "[(9, 13, 12, false), (9, 14, 8, false)]"
+          ],
+          "root_movegen_ms": 19.2345,
+          "native_search_call_ms": 1050.7175999227911,
+          "full_decision_wall_ms": 1073.157199891284,
+          "native_post_root_ms": 1031.483099922791,
+          "python_and_outer_ms": 22.439599968492985,
+          "requested_calls": 144,
+          "completed_calls": 144,
+          "fallback_calls": 0,
+          "cap_hit": false
+        },
+        "uniform_fixed12:8": {
+          "root_ids": [
+            "[(5, 1, 12, false), (6, 1, 8, false), (7, 1, 11, false), (8, 1, 19, false), (9, 1, 8, false), (10, 1, 4, false), (11, 1, 17, true)]",
+            "[(5, 1, 3, true), (6, 1, 4, false), (7, 1, 11, false), (8, 1, 8, false), (9, 1, 12, false), (10, 1, 8, false), (11, 1, 19, false)]",
+            "[(1, 0, 3, true), (1, 1, 4, false), (1, 2, 11, false), (1, 3, 8, false), (1, 4, 12, false), (1, 5, 8, false), (1, 6, 19, false)]",
+            "[(1, 0, 11, false), (1, 1, 8, false), (1, 2, 12, false), (1, 3, 8, false), (1, 4, 19, false), (1, 5, 4, false), (1, 6, 18, true)]",
+            "[(1, 0, 4, false), (1, 1, 11, false), (1, 2, 8, false), (1, 3, 19, false), (1, 4, 8, false), (1, 5, 18, true), (1, 6, 12, false)]",
+            "[(5, 1, 11, false), (6, 1, 8, false), (7, 1, 12, false), (8, 1, 8, false), (9, 1, 19, false), (10, 1, 4, false), (11, 1, 17, true)]",
+            "[(5, 1, 11, false), (6, 1, 8, false), (7, 1, 12, false), (8, 1, 8, false), (9, 1, 19, false), (10, 1, 4, false), (11, 1, 3, true)]",
+            "[(1, 0, 11, false), (1, 1, 8, false), (1, 2, 12, false), (1, 3, 8, false), (1, 4, 4, false), (1, 5, 18, true), (1, 6, 19, false)]",
+            "[(7, 0, 19, false), (7, 1, 8, false), (7, 2, 12, false), (7, 3, 8, false)]",
+            "[(7, 0, 19, false), (7, 1, 8, false), (7, 2, 12, false), (7, 3, 4, false)]",
+            "[(7, 0, 11, false), (7, 1, 8, false), (7, 2, 12, false), (7, 3, 4, false)]",
+            "[(9, 13, 12, false), (9, 14, 8, false)]"
+          ],
+          "root_movegen_ms": 19.1327,
+          "native_search_call_ms": 986.3800001330674,
+          "full_decision_wall_ms": 1009.00650001131,
+          "native_post_root_ms": 967.2473001330674,
+          "python_and_outer_ms": 22.626499878242612,
+          "requested_calls": 96,
+          "completed_calls": 96,
+          "fallback_calls": 0,
+          "cap_hit": false
+        },
+        "paired_sequential_halving:8": {
+          "root_ids": [
+            "[(5, 1, 12, false), (6, 1, 8, false), (7, 1, 11, false), (8, 1, 19, false), (9, 1, 8, false), (10, 1, 4, false), (11, 1, 17, true)]",
+            "[(5, 1, 3, true), (6, 1, 4, false), (7, 1, 11, false), (8, 1, 8, false), (9, 1, 12, false), (10, 1, 8, false), (11, 1, 19, false)]",
+            "[(1, 0, 3, true), (1, 1, 4, false), (1, 2, 11, false), (1, 3, 8, false), (1, 4, 12, false), (1, 5, 8, false), (1, 6, 19, false)]",
+            "[(1, 0, 11, false), (1, 1, 8, false), (1, 2, 12, false), (1, 3, 8, false), (1, 4, 19, false), (1, 5, 4, false), (1, 6, 18, true)]",
+            "[(1, 0, 4, false), (1, 1, 11, false), (1, 2, 8, false), (1, 3, 19, false), (1, 4, 8, false), (1, 5, 18, true), (1, 6, 12, false)]",
+            "[(5, 1, 11, false), (6, 1, 8, false), (7, 1, 12, false), (8, 1, 8, false), (9, 1, 19, false), (10, 1, 4, false), (11, 1, 17, true)]",
+            "[(5, 1, 11, false), (6, 1, 8, false), (7, 1, 12, false), (8, 1, 8, false), (9, 1, 19, false), (10, 1, 4, false), (11, 1, 3, true)]",
+            "[(1, 0, 11, false), (1, 1, 8, false), (1, 2, 12, false), (1, 3, 8, false), (1, 4, 4, false), (1, 5, 18, true), (1, 6, 19, false)]",
+            "[(7, 0, 19, false), (7, 1, 8, false), (7, 2, 12, false), (7, 3, 8, false)]",
+            "[(7, 0, 19, false), (7, 1, 8, false), (7, 2, 12, false), (7, 3, 4, false)]",
+            "[(7, 0, 11, false), (7, 1, 8, false), (7, 2, 12, false), (7, 3, 4, false)]",
+            "[(9, 13, 12, false), (9, 14, 8, false)]"
+          ],
+          "root_movegen_ms": 20.517799999999998,
+          "native_search_call_ms": 602.7756999246776,
+          "full_decision_wall_ms": 626.1543999426067,
+          "native_post_root_ms": 582.2578999246776,
+          "python_and_outer_ms": 23.378700017929077,
+          "requested_calls": 96,
+          "completed_calls": 96,
+          "fallback_calls": 0,
+          "cap_hit": false
+        }
+      }
+    },
+    {
+      "state_index": 7,
+      "seed": 20266686,
+      "turn_index": 15,
+      "repetition": 0,
+      "same_root_ids_across_arms": true,
+      "measurements": {
+        "paired_sequential_halving:8": {
+          "root_ids": [
+            "[(11, 11, 16, false), (12, 11, 8, false)]",
+            "[(12, 12, 16, false)]",
+            "[(4, 9, 17, false), (4, 10, 8, false), (4, 11, 25, false)]",
+            "[(12, 7, 25, false), (12, 8, 0, false)]",
+            "[(5, 9, 25, false), (5, 10, 0, false), (5, 11, 17, false)]",
+            "[(7, 10, 13, false), (7, 11, 8, false), (7, 12, 16, false), (7, 13, 0, false)]",
+            "[(9, 11, 8, false), (10, 11, 25, false), (11, 11, 0, false), (12, 11, 17, false)]",
+            "[(10, 11, 25, false), (11, 11, 8, false), (12, 11, 13, false)]",
+            "[(13, 2, 8, false), (13, 3, 25, false)]",
+            "[(9, 11, 13, false), (10, 11, 0, false), (11, 11, 25, false), (12, 11, 8, false)]",
+            "[(0, 4, 16, false), (0, 5, 8, false), (0, 6, 13, false), (0, 8, 0, false), (0, 9, 17, false)]",
+            "[(11, 6, 8, false), (11, 7, 25, false), (11, 8, 8, false), (11, 9, 17, false)]"
+          ],
+          "root_movegen_ms": 1.0819,
+          "native_search_call_ms": 321.53670000843704,
+          "full_decision_wall_ms": 343.1920998264104,
+          "native_post_root_ms": 320.454800008437,
+          "python_and_outer_ms": 21.655399817973375,
+          "requested_calls": 96,
+          "completed_calls": 96,
+          "fallback_calls": 0,
+          "cap_hit": false
+        },
+        "paired_sequential_halving:12": {
+          "root_ids": [
+            "[(11, 11, 16, false), (12, 11, 8, false)]",
+            "[(12, 12, 16, false)]",
+            "[(4, 9, 17, false), (4, 10, 8, false), (4, 11, 25, false)]",
+            "[(12, 7, 25, false), (12, 8, 0, false)]",
+            "[(5, 9, 25, false), (5, 10, 0, false), (5, 11, 17, false)]",
+            "[(7, 10, 13, false), (7, 11, 8, false), (7, 12, 16, false), (7, 13, 0, false)]",
+            "[(9, 11, 8, false), (10, 11, 25, false), (11, 11, 0, false), (12, 11, 17, false)]",
+            "[(10, 11, 25, false), (11, 11, 8, false), (12, 11, 13, false)]",
+            "[(13, 2, 8, false), (13, 3, 25, false)]",
+            "[(9, 11, 13, false), (10, 11, 0, false), (11, 11, 25, false), (12, 11, 8, false)]",
+            "[(0, 4, 16, false), (0, 5, 8, false), (0, 6, 13, false), (0, 8, 0, false), (0, 9, 17, false)]",
+            "[(11, 6, 8, false), (11, 7, 25, false), (11, 8, 8, false), (11, 9, 17, false)]"
+          ],
+          "root_movegen_ms": 1.4038,
+          "native_search_call_ms": 449.65169997885823,
+          "full_decision_wall_ms": 471.92850010469556,
+          "native_post_root_ms": 448.24789997885824,
+          "python_and_outer_ms": 22.276800125837326,
+          "requested_calls": 144,
+          "completed_calls": 144,
+          "fallback_calls": 0,
+          "cap_hit": false
+        },
+        "uniform_fixed12:8": {
+          "root_ids": [
+            "[(11, 11, 16, false), (12, 11, 8, false)]",
+            "[(12, 12, 16, false)]",
+            "[(4, 9, 17, false), (4, 10, 8, false), (4, 11, 25, false)]",
+            "[(12, 7, 25, false), (12, 8, 0, false)]",
+            "[(5, 9, 25, false), (5, 10, 0, false), (5, 11, 17, false)]",
+            "[(7, 10, 13, false), (7, 11, 8, false), (7, 12, 16, false), (7, 13, 0, false)]",
+            "[(9, 11, 8, false), (10, 11, 25, false), (11, 11, 0, false), (12, 11, 17, false)]",
+            "[(10, 11, 25, false), (11, 11, 8, false), (12, 11, 13, false)]",
+            "[(13, 2, 8, false), (13, 3, 25, false)]",
+            "[(9, 11, 13, false), (10, 11, 0, false), (11, 11, 25, false), (12, 11, 8, false)]",
+            "[(0, 4, 16, false), (0, 5, 8, false), (0, 6, 13, false), (0, 8, 0, false), (0, 9, 17, false)]",
+            "[(11, 6, 8, false), (11, 7, 25, false), (11, 8, 8, false), (11, 9, 17, false)]"
+          ],
+          "root_movegen_ms": 1.5464,
+          "native_search_call_ms": 275.74800001457334,
+          "full_decision_wall_ms": 297.46800009161234,
+          "native_post_root_ms": 274.20160001457333,
+          "python_and_outer_ms": 21.720000077039003,
+          "requested_calls": 96,
+          "completed_calls": 96,
+          "fallback_calls": 0,
+          "cap_hit": false
+        }
+      }
+    },
+    {
+      "state_index": 7,
+      "seed": 20266686,
+      "turn_index": 15,
+      "repetition": 1,
+      "same_root_ids_across_arms": true,
+      "measurements": {
+        "paired_sequential_halving:12": {
+          "root_ids": [
+            "[(11, 11, 16, false), (12, 11, 8, false)]",
+            "[(12, 12, 16, false)]",
+            "[(4, 9, 17, false), (4, 10, 8, false), (4, 11, 25, false)]",
+            "[(12, 7, 25, false), (12, 8, 0, false)]",
+            "[(5, 9, 25, false), (5, 10, 0, false), (5, 11, 17, false)]",
+            "[(7, 10, 13, false), (7, 11, 8, false), (7, 12, 16, false), (7, 13, 0, false)]",
+            "[(9, 11, 8, false), (10, 11, 25, false), (11, 11, 0, false), (12, 11, 17, false)]",
+            "[(10, 11, 25, false), (11, 11, 8, false), (12, 11, 13, false)]",
+            "[(13, 2, 8, false), (13, 3, 25, false)]",
+            "[(9, 11, 13, false), (10, 11, 0, false), (11, 11, 25, false), (12, 11, 8, false)]",
+            "[(0, 4, 16, false), (0, 5, 8, false), (0, 6, 13, false), (0, 8, 0, false), (0, 9, 17, false)]",
+            "[(11, 6, 8, false), (11, 7, 25, false), (11, 8, 8, false), (11, 9, 17, false)]"
+          ],
+          "root_movegen_ms": 1.0849,
+          "native_search_call_ms": 409.3835998792201,
+          "full_decision_wall_ms": 430.78749999403954,
+          "native_post_root_ms": 408.2986998792201,
+          "python_and_outer_ms": 21.403900114819407,
+          "requested_calls": 144,
+          "completed_calls": 144,
+          "fallback_calls": 0,
+          "cap_hit": false
+        },
+        "uniform_fixed12:8": {
+          "root_ids": [
+            "[(11, 11, 16, false), (12, 11, 8, false)]",
+            "[(12, 12, 16, false)]",
+            "[(4, 9, 17, false), (4, 10, 8, false), (4, 11, 25, false)]",
+            "[(12, 7, 25, false), (12, 8, 0, false)]",
+            "[(5, 9, 25, false), (5, 10, 0, false), (5, 11, 17, false)]",
+            "[(7, 10, 13, false), (7, 11, 8, false), (7, 12, 16, false), (7, 13, 0, false)]",
+            "[(9, 11, 8, false), (10, 11, 25, false), (11, 11, 0, false), (12, 11, 17, false)]",
+            "[(10, 11, 25, false), (11, 11, 8, false), (12, 11, 13, false)]",
+            "[(13, 2, 8, false), (13, 3, 25, false)]",
+            "[(9, 11, 13, false), (10, 11, 0, false), (11, 11, 25, false), (12, 11, 8, false)]",
+            "[(0, 4, 16, false), (0, 5, 8, false), (0, 6, 13, false), (0, 8, 0, false), (0, 9, 17, false)]",
+            "[(11, 6, 8, false), (11, 7, 25, false), (11, 8, 8, false), (11, 9, 17, false)]"
+          ],
+          "root_movegen_ms": 1.0888,
+          "native_search_call_ms": 274.32340011000633,
+          "full_decision_wall_ms": 296.7332999687642,
+          "native_post_root_ms": 273.23460011000634,
+          "python_and_outer_ms": 22.409899858757854,
+          "requested_calls": 96,
+          "completed_calls": 96,
+          "fallback_calls": 0,
+          "cap_hit": false
+        },
+        "paired_sequential_halving:8": {
+          "root_ids": [
+            "[(11, 11, 16, false), (12, 11, 8, false)]",
+            "[(12, 12, 16, false)]",
+            "[(4, 9, 17, false), (4, 10, 8, false), (4, 11, 25, false)]",
+            "[(12, 7, 25, false), (12, 8, 0, false)]",
+            "[(5, 9, 25, false), (5, 10, 0, false), (5, 11, 17, false)]",
+            "[(7, 10, 13, false), (7, 11, 8, false), (7, 12, 16, false), (7, 13, 0, false)]",
+            "[(9, 11, 8, false), (10, 11, 25, false), (11, 11, 0, false), (12, 11, 17, false)]",
+            "[(10, 11, 25, false), (11, 11, 8, false), (12, 11, 13, false)]",
+            "[(13, 2, 8, false), (13, 3, 25, false)]",
+            "[(9, 11, 13, false), (10, 11, 0, false), (11, 11, 25, false), (12, 11, 8, false)]",
+            "[(0, 4, 16, false), (0, 5, 8, false), (0, 6, 13, false), (0, 8, 0, false), (0, 9, 17, false)]",
+            "[(11, 6, 8, false), (11, 7, 25, false), (11, 8, 8, false), (11, 9, 17, false)]"
+          ],
+          "root_movegen_ms": 1.0134,
+          "native_search_call_ms": 248.1662998907268,
+          "full_decision_wall_ms": 270.8489999640733,
+          "native_post_root_ms": 247.15289989072681,
+          "python_and_outer_ms": 22.682700073346496,
+          "requested_calls": 96,
+          "completed_calls": 96,
+          "fallback_calls": 0,
+          "cap_hit": false
+        }
+      }
+    },
+    {
+      "state_index": 7,
+      "seed": 20266686,
+      "turn_index": 15,
+      "repetition": 2,
+      "same_root_ids_across_arms": true,
+      "measurements": {
+        "uniform_fixed12:8": {
+          "root_ids": [
+            "[(11, 11, 16, false), (12, 11, 8, false)]",
+            "[(12, 12, 16, false)]",
+            "[(4, 9, 17, false), (4, 10, 8, false), (4, 11, 25, false)]",
+            "[(12, 7, 25, false), (12, 8, 0, false)]",
+            "[(5, 9, 25, false), (5, 10, 0, false), (5, 11, 17, false)]",
+            "[(7, 10, 13, false), (7, 11, 8, false), (7, 12, 16, false), (7, 13, 0, false)]",
+            "[(9, 11, 8, false), (10, 11, 25, false), (11, 11, 0, false), (12, 11, 17, false)]",
+            "[(10, 11, 25, false), (11, 11, 8, false), (12, 11, 13, false)]",
+            "[(13, 2, 8, false), (13, 3, 25, false)]",
+            "[(9, 11, 13, false), (10, 11, 0, false), (11, 11, 25, false), (12, 11, 8, false)]",
+            "[(0, 4, 16, false), (0, 5, 8, false), (0, 6, 13, false), (0, 8, 0, false), (0, 9, 17, false)]",
+            "[(11, 6, 8, false), (11, 7, 25, false), (11, 8, 8, false), (11, 9, 17, false)]"
+          ],
+          "root_movegen_ms": 1.0121,
+          "native_search_call_ms": 280.23550007492304,
+          "full_decision_wall_ms": 301.0833999142051,
+          "native_post_root_ms": 279.22340007492306,
+          "python_and_outer_ms": 20.847899839282036,
+          "requested_calls": 96,
+          "completed_calls": 96,
+          "fallback_calls": 0,
+          "cap_hit": false
+        },
+        "paired_sequential_halving:8": {
+          "root_ids": [
+            "[(11, 11, 16, false), (12, 11, 8, false)]",
+            "[(12, 12, 16, false)]",
+            "[(4, 9, 17, false), (4, 10, 8, false), (4, 11, 25, false)]",
+            "[(12, 7, 25, false), (12, 8, 0, false)]",
+            "[(5, 9, 25, false), (5, 10, 0, false), (5, 11, 17, false)]",
+            "[(7, 10, 13, false), (7, 11, 8, false), (7, 12, 16, false), (7, 13, 0, false)]",
+            "[(9, 11, 8, false), (10, 11, 25, false), (11, 11, 0, false), (12, 11, 17, false)]",
+            "[(10, 11, 25, false), (11, 11, 8, false), (12, 11, 13, false)]",
+            "[(13, 2, 8, false), (13, 3, 25, false)]",
+            "[(9, 11, 13, false), (10, 11, 0, false), (11, 11, 25, false), (12, 11, 8, false)]",
+            "[(0, 4, 16, false), (0, 5, 8, false), (0, 6, 13, false), (0, 8, 0, false), (0, 9, 17, false)]",
+            "[(11, 6, 8, false), (11, 7, 25, false), (11, 8, 8, false), (11, 9, 17, false)]"
+          ],
+          "root_movegen_ms": 1.006,
+          "native_search_call_ms": 259.0685999020934,
+          "full_decision_wall_ms": 280.4777999408543,
+          "native_post_root_ms": 258.06259990209344,
+          "python_and_outer_ms": 21.4092000387609,
+          "requested_calls": 96,
+          "completed_calls": 96,
+          "fallback_calls": 0,
+          "cap_hit": false
+        },
+        "paired_sequential_halving:12": {
+          "root_ids": [
+            "[(11, 11, 16, false), (12, 11, 8, false)]",
+            "[(12, 12, 16, false)]",
+            "[(4, 9, 17, false), (4, 10, 8, false), (4, 11, 25, false)]",
+            "[(12, 7, 25, false), (12, 8, 0, false)]",
+            "[(5, 9, 25, false), (5, 10, 0, false), (5, 11, 17, false)]",
+            "[(7, 10, 13, false), (7, 11, 8, false), (7, 12, 16, false), (7, 13, 0, false)]",
+            "[(9, 11, 8, false), (10, 11, 25, false), (11, 11, 0, false), (12, 11, 17, false)]",
+            "[(10, 11, 25, false), (11, 11, 8, false), (12, 11, 13, false)]",
+            "[(13, 2, 8, false), (13, 3, 25, false)]",
+            "[(9, 11, 13, false), (10, 11, 0, false), (11, 11, 25, false), (12, 11, 8, false)]",
+            "[(0, 4, 16, false), (0, 5, 8, false), (0, 6, 13, false), (0, 8, 0, false), (0, 9, 17, false)]",
+            "[(11, 6, 8, false), (11, 7, 25, false), (11, 8, 8, false), (11, 9, 17, false)]"
+          ],
+          "root_movegen_ms": 1.0469,
+          "native_search_call_ms": 374.2933999747038,
+          "full_decision_wall_ms": 396.2620999664068,
+          "native_post_root_ms": 373.2464999747038,
+          "python_and_outer_ms": 21.968699991703033,
+          "requested_calls": 144,
+          "completed_calls": 144,
+          "fallback_calls": 0,
+          "cap_hit": false
+        }
+      }
+    },
+    {
+      "state_index": 8,
+      "seed": 20266687,
+      "turn_index": 18,
+      "repetition": 0,
+      "same_root_ids_across_arms": true,
+      "measurements": {
+        "paired_sequential_halving:12": {
+          "root_ids": [
+            "[(14, 0, 19, false), (14, 1, 14, false), (14, 2, 23, false), (14, 3, 8, false), (14, 5, 4, false)]",
+            "[(2, 11, 14, false), (2, 12, 23, false)]",
+            "[(2, 11, 14, false), (2, 12, 23, false), (2, 13, 4, false), (2, 14, 13, false)]",
+            "[(2, 11, 4, false), (2, 12, 23, false), (2, 13, 14, false), (2, 14, 13, false)]",
+            "[(11, 6, 14, false), (12, 6, 22, false), (13, 6, 19, false)]",
+            "[(14, 0, 19, false), (14, 1, 14, false), (14, 2, 23, false), (14, 3, 8, false)]",
+            "[(11, 6, 14, false), (12, 6, 22, false), (13, 6, 13, false)]",
+            "[(14, 7, 19, false), (14, 8, 22, false), (14, 10, 14, false), (14, 11, 13, false), (14, 12, 8, false), (14, 13, 4, false)]",
+            "[(14, 6, 19, false), (14, 7, 22, false), (14, 8, 14, false), (14, 10, 13, false), (14, 11, 8, false), (14, 12, 4, false)]",
+            "[(2, 11, 4, false), (2, 12, 23, false)]",
+            "[(0, 11, 14, false), (0, 12, 22, false), (0, 13, 8, false), (0, 14, 4, false)]",
+            "[(0, 11, 4, false), (0, 12, 13, false), (0, 13, 14, false), (0, 14, 22, false)]"
+          ],
+          "root_movegen_ms": 2.2822,
+          "native_search_call_ms": 1178.6753998603672,
+          "full_decision_wall_ms": 1208.1498000770807,
+          "native_post_root_ms": 1176.393199860367,
+          "python_and_outer_ms": 29.474400216713548,
+          "requested_calls": 144,
+          "completed_calls": 144,
+          "fallback_calls": 0,
+          "cap_hit": false
+        },
+        "uniform_fixed12:8": {
+          "root_ids": [
+            "[(14, 0, 19, false), (14, 1, 14, false), (14, 2, 23, false), (14, 3, 8, false), (14, 5, 4, false)]",
+            "[(2, 11, 14, false), (2, 12, 23, false)]",
+            "[(2, 11, 14, false), (2, 12, 23, false), (2, 13, 4, false), (2, 14, 13, false)]",
+            "[(2, 11, 4, false), (2, 12, 23, false), (2, 13, 14, false), (2, 14, 13, false)]",
+            "[(11, 6, 14, false), (12, 6, 22, false), (13, 6, 19, false)]",
+            "[(14, 0, 19, false), (14, 1, 14, false), (14, 2, 23, false), (14, 3, 8, false)]",
+            "[(11, 6, 14, false), (12, 6, 22, false), (13, 6, 13, false)]",
+            "[(14, 7, 19, false), (14, 8, 22, false), (14, 10, 14, false), (14, 11, 13, false), (14, 12, 8, false), (14, 13, 4, false)]",
+            "[(14, 6, 19, false), (14, 7, 22, false), (14, 8, 14, false), (14, 10, 13, false), (14, 11, 8, false), (14, 12, 4, false)]",
+            "[(2, 11, 4, false), (2, 12, 23, false)]",
+            "[(0, 11, 14, false), (0, 12, 22, false), (0, 13, 8, false), (0, 14, 4, false)]",
+            "[(0, 11, 4, false), (0, 12, 13, false), (0, 13, 14, false), (0, 14, 22, false)]"
+          ],
+          "root_movegen_ms": 2.8964,
+          "native_search_call_ms": 707.4953999835998,
+          "full_decision_wall_ms": 729.5647000428289,
+          "native_post_root_ms": 704.5989999835998,
+          "python_and_outer_ms": 22.069300059229136,
+          "requested_calls": 96,
+          "completed_calls": 96,
+          "fallback_calls": 0,
+          "cap_hit": false
+        },
+        "paired_sequential_halving:8": {
+          "root_ids": [
+            "[(14, 0, 19, false), (14, 1, 14, false), (14, 2, 23, false), (14, 3, 8, false), (14, 5, 4, false)]",
+            "[(2, 11, 14, false), (2, 12, 23, false)]",
+            "[(2, 11, 14, false), (2, 12, 23, false), (2, 13, 4, false), (2, 14, 13, false)]",
+            "[(2, 11, 4, false), (2, 12, 23, false), (2, 13, 14, false), (2, 14, 13, false)]",
+            "[(11, 6, 14, false), (12, 6, 22, false), (13, 6, 19, false)]",
+            "[(14, 0, 19, false), (14, 1, 14, false), (14, 2, 23, false), (14, 3, 8, false)]",
+            "[(11, 6, 14, false), (12, 6, 22, false), (13, 6, 13, false)]",
+            "[(14, 7, 19, false), (14, 8, 22, false), (14, 10, 14, false), (14, 11, 13, false), (14, 12, 8, false), (14, 13, 4, false)]",
+            "[(14, 6, 19, false), (14, 7, 22, false), (14, 8, 14, false), (14, 10, 13, false), (14, 11, 8, false), (14, 12, 4, false)]",
+            "[(2, 11, 4, false), (2, 12, 23, false)]",
+            "[(0, 11, 14, false), (0, 12, 22, false), (0, 13, 8, false), (0, 14, 4, false)]",
+            "[(0, 11, 4, false), (0, 12, 13, false), (0, 13, 14, false), (0, 14, 22, false)]"
+          ],
+          "root_movegen_ms": 2.4902,
+          "native_search_call_ms": 669.7045001201332,
+          "full_decision_wall_ms": 691.489800112322,
+          "native_post_root_ms": 667.2143001201332,
+          "python_and_outer_ms": 21.78529999218881,
+          "requested_calls": 96,
+          "completed_calls": 96,
+          "fallback_calls": 0,
+          "cap_hit": false
+        }
+      }
+    },
+    {
+      "state_index": 8,
+      "seed": 20266687,
+      "turn_index": 18,
+      "repetition": 1,
+      "same_root_ids_across_arms": true,
+      "measurements": {
+        "uniform_fixed12:8": {
+          "root_ids": [
+            "[(14, 0, 19, false), (14, 1, 14, false), (14, 2, 23, false), (14, 3, 8, false), (14, 5, 4, false)]",
+            "[(2, 11, 14, false), (2, 12, 23, false)]",
+            "[(2, 11, 14, false), (2, 12, 23, false), (2, 13, 4, false), (2, 14, 13, false)]",
+            "[(2, 11, 4, false), (2, 12, 23, false), (2, 13, 14, false), (2, 14, 13, false)]",
+            "[(11, 6, 14, false), (12, 6, 22, false), (13, 6, 19, false)]",
+            "[(14, 0, 19, false), (14, 1, 14, false), (14, 2, 23, false), (14, 3, 8, false)]",
+            "[(11, 6, 14, false), (12, 6, 22, false), (13, 6, 13, false)]",
+            "[(14, 7, 19, false), (14, 8, 22, false), (14, 10, 14, false), (14, 11, 13, false), (14, 12, 8, false), (14, 13, 4, false)]",
+            "[(14, 6, 19, false), (14, 7, 22, false), (14, 8, 14, false), (14, 10, 13, false), (14, 11, 8, false), (14, 12, 4, false)]",
+            "[(2, 11, 4, false), (2, 12, 23, false)]",
+            "[(0, 11, 14, false), (0, 12, 22, false), (0, 13, 8, false), (0, 14, 4, false)]",
+            "[(0, 11, 4, false), (0, 12, 13, false), (0, 13, 14, false), (0, 14, 22, false)]"
+          ],
+          "root_movegen_ms": 1.9994,
+          "native_search_call_ms": 598.1534998863935,
+          "full_decision_wall_ms": 621.8046001158655,
+          "native_post_root_ms": 596.1540998863935,
+          "python_and_outer_ms": 23.651100229471922,
+          "requested_calls": 96,
+          "completed_calls": 96,
+          "fallback_calls": 0,
+          "cap_hit": false
+        },
+        "paired_sequential_halving:8": {
+          "root_ids": [
+            "[(14, 0, 19, false), (14, 1, 14, false), (14, 2, 23, false), (14, 3, 8, false), (14, 5, 4, false)]",
+            "[(2, 11, 14, false), (2, 12, 23, false)]",
+            "[(2, 11, 14, false), (2, 12, 23, false), (2, 13, 4, false), (2, 14, 13, false)]",
+            "[(2, 11, 4, false), (2, 12, 23, false), (2, 13, 14, false), (2, 14, 13, false)]",
+            "[(11, 6, 14, false), (12, 6, 22, false), (13, 6, 19, false)]",
+            "[(14, 0, 19, false), (14, 1, 14, false), (14, 2, 23, false), (14, 3, 8, false)]",
+            "[(11, 6, 14, false), (12, 6, 22, false), (13, 6, 13, false)]",
+            "[(14, 7, 19, false), (14, 8, 22, false), (14, 10, 14, false), (14, 11, 13, false), (14, 12, 8, false), (14, 13, 4, false)]",
+            "[(14, 6, 19, false), (14, 7, 22, false), (14, 8, 14, false), (14, 10, 13, false), (14, 11, 8, false), (14, 12, 4, false)]",
+            "[(2, 11, 4, false), (2, 12, 23, false)]",
+            "[(0, 11, 14, false), (0, 12, 22, false), (0, 13, 8, false), (0, 14, 4, false)]",
+            "[(0, 11, 4, false), (0, 12, 13, false), (0, 13, 14, false), (0, 14, 22, false)]"
+          ],
+          "root_movegen_ms": 2.2661000000000002,
+          "native_search_call_ms": 696.8671998474747,
+          "full_decision_wall_ms": 718.7549001537263,
+          "native_post_root_ms": 694.6010998474746,
+          "python_and_outer_ms": 21.887700306251645,
+          "requested_calls": 96,
+          "completed_calls": 96,
+          "fallback_calls": 0,
+          "cap_hit": false
+        },
+        "paired_sequential_halving:12": {
+          "root_ids": [
+            "[(14, 0, 19, false), (14, 1, 14, false), (14, 2, 23, false), (14, 3, 8, false), (14, 5, 4, false)]",
+            "[(2, 11, 14, false), (2, 12, 23, false)]",
+            "[(2, 11, 14, false), (2, 12, 23, false), (2, 13, 4, false), (2, 14, 13, false)]",
+            "[(2, 11, 4, false), (2, 12, 23, false), (2, 13, 14, false), (2, 14, 13, false)]",
+            "[(11, 6, 14, false), (12, 6, 22, false), (13, 6, 19, false)]",
+            "[(14, 0, 19, false), (14, 1, 14, false), (14, 2, 23, false), (14, 3, 8, false)]",
+            "[(11, 6, 14, false), (12, 6, 22, false), (13, 6, 13, false)]",
+            "[(14, 7, 19, false), (14, 8, 22, false), (14, 10, 14, false), (14, 11, 13, false), (14, 12, 8, false), (14, 13, 4, false)]",
+            "[(14, 6, 19, false), (14, 7, 22, false), (14, 8, 14, false), (14, 10, 13, false), (14, 11, 8, false), (14, 12, 4, false)]",
+            "[(2, 11, 4, false), (2, 12, 23, false)]",
+            "[(0, 11, 14, false), (0, 12, 22, false), (0, 13, 8, false), (0, 14, 4, false)]",
+            "[(0, 11, 4, false), (0, 12, 13, false), (0, 13, 14, false), (0, 14, 22, false)]"
+          ],
+          "root_movegen_ms": 1.965,
+          "native_search_call_ms": 995.2436001040041,
+          "full_decision_wall_ms": 1016.7457000352442,
+          "native_post_root_ms": 993.2786001040041,
+          "python_and_outer_ms": 21.502099931240082,
+          "requested_calls": 144,
+          "completed_calls": 144,
+          "fallback_calls": 0,
+          "cap_hit": false
+        }
+      }
+    },
+    {
+      "state_index": 8,
+      "seed": 20266687,
+      "turn_index": 18,
+      "repetition": 2,
+      "same_root_ids_across_arms": true,
+      "measurements": {
+        "paired_sequential_halving:8": {
+          "root_ids": [
+            "[(14, 0, 19, false), (14, 1, 14, false), (14, 2, 23, false), (14, 3, 8, false), (14, 5, 4, false)]",
+            "[(2, 11, 14, false), (2, 12, 23, false)]",
+            "[(2, 11, 14, false), (2, 12, 23, false), (2, 13, 4, false), (2, 14, 13, false)]",
+            "[(2, 11, 4, false), (2, 12, 23, false), (2, 13, 14, false), (2, 14, 13, false)]",
+            "[(11, 6, 14, false), (12, 6, 22, false), (13, 6, 19, false)]",
+            "[(14, 0, 19, false), (14, 1, 14, false), (14, 2, 23, false), (14, 3, 8, false)]",
+            "[(11, 6, 14, false), (12, 6, 22, false), (13, 6, 13, false)]",
+            "[(14, 7, 19, false), (14, 8, 22, false), (14, 10, 14, false), (14, 11, 13, false), (14, 12, 8, false), (14, 13, 4, false)]",
+            "[(14, 6, 19, false), (14, 7, 22, false), (14, 8, 14, false), (14, 10, 13, false), (14, 11, 8, false), (14, 12, 4, false)]",
+            "[(2, 11, 4, false), (2, 12, 23, false)]",
+            "[(0, 11, 14, false), (0, 12, 22, false), (0, 13, 8, false), (0, 14, 4, false)]",
+            "[(0, 11, 4, false), (0, 12, 13, false), (0, 13, 14, false), (0, 14, 22, false)]"
+          ],
+          "root_movegen_ms": 1.9735999999999998,
+          "native_search_call_ms": 544.589800061658,
+          "full_decision_wall_ms": 568.0062999017537,
+          "native_post_root_ms": 542.616200061658,
+          "python_and_outer_ms": 23.41649984009564,
+          "requested_calls": 96,
+          "completed_calls": 96,
+          "fallback_calls": 0,
+          "cap_hit": false
+        },
+        "paired_sequential_halving:12": {
+          "root_ids": [
+            "[(14, 0, 19, false), (14, 1, 14, false), (14, 2, 23, false), (14, 3, 8, false), (14, 5, 4, false)]",
+            "[(2, 11, 14, false), (2, 12, 23, false)]",
+            "[(2, 11, 14, false), (2, 12, 23, false), (2, 13, 4, false), (2, 14, 13, false)]",
+            "[(2, 11, 4, false), (2, 12, 23, false), (2, 13, 14, false), (2, 14, 13, false)]",
+            "[(11, 6, 14, false), (12, 6, 22, false), (13, 6, 19, false)]",
+            "[(14, 0, 19, false), (14, 1, 14, false), (14, 2, 23, false), (14, 3, 8, false)]",
+            "[(11, 6, 14, false), (12, 6, 22, false), (13, 6, 13, false)]",
+            "[(14, 7, 19, false), (14, 8, 22, false), (14, 10, 14, false), (14, 11, 13, false), (14, 12, 8, false), (14, 13, 4, false)]",
+            "[(14, 6, 19, false), (14, 7, 22, false), (14, 8, 14, false), (14, 10, 13, false), (14, 11, 8, false), (14, 12, 4, false)]",
+            "[(2, 11, 4, false), (2, 12, 23, false)]",
+            "[(0, 11, 14, false), (0, 12, 22, false), (0, 13, 8, false), (0, 14, 4, false)]",
+            "[(0, 11, 4, false), (0, 12, 13, false), (0, 13, 14, false), (0, 14, 22, false)]"
+          ],
+          "root_movegen_ms": 2.8649999999999998,
+          "native_search_call_ms": 1065.1064000558108,
+          "full_decision_wall_ms": 1086.6537999827415,
+          "native_post_root_ms": 1062.2414000558108,
+          "python_and_outer_ms": 21.547399926930666,
+          "requested_calls": 144,
+          "completed_calls": 144,
+          "fallback_calls": 0,
+          "cap_hit": false
+        },
+        "uniform_fixed12:8": {
+          "root_ids": [
+            "[(14, 0, 19, false), (14, 1, 14, false), (14, 2, 23, false), (14, 3, 8, false), (14, 5, 4, false)]",
+            "[(2, 11, 14, false), (2, 12, 23, false)]",
+            "[(2, 11, 14, false), (2, 12, 23, false), (2, 13, 4, false), (2, 14, 13, false)]",
+            "[(2, 11, 4, false), (2, 12, 23, false), (2, 13, 14, false), (2, 14, 13, false)]",
+            "[(11, 6, 14, false), (12, 6, 22, false), (13, 6, 19, false)]",
+            "[(14, 0, 19, false), (14, 1, 14, false), (14, 2, 23, false), (14, 3, 8, false)]",
+            "[(11, 6, 14, false), (12, 6, 22, false), (13, 6, 13, false)]",
+            "[(14, 7, 19, false), (14, 8, 22, false), (14, 10, 14, false), (14, 11, 13, false), (14, 12, 8, false), (14, 13, 4, false)]",
+            "[(14, 6, 19, false), (14, 7, 22, false), (14, 8, 14, false), (14, 10, 13, false), (14, 11, 8, false), (14, 12, 4, false)]",
+            "[(2, 11, 4, false), (2, 12, 23, false)]",
+            "[(0, 11, 14, false), (0, 12, 22, false), (0, 13, 8, false), (0, 14, 4, false)]",
+            "[(0, 11, 4, false), (0, 12, 13, false), (0, 13, 14, false), (0, 14, 22, false)]"
+          ],
+          "root_movegen_ms": 2.4065,
+          "native_search_call_ms": 588.1825999822468,
+          "full_decision_wall_ms": 610.5092999059707,
+          "native_post_root_ms": 585.7760999822467,
+          "python_and_outer_ms": 22.326699923723936,
+          "requested_calls": 96,
+          "completed_calls": 96,
+          "fallback_calls": 0,
+          "cap_hit": false
+        }
+      }
+    },
+    {
+      "state_index": 9,
+      "seed": 20266688,
+      "turn_index": 17,
+      "repetition": 0,
+      "same_root_ids_across_arms": true,
+      "measurements": {
+        "uniform_fixed12:8": {
+          "root_ids": [
+            "[(5, 13, 12, false), (6, 13, 14, false), (7, 13, 19, false)]",
+            "[(5, 13, 12, false), (6, 13, 14, false)]",
+            "[(5, 13, 12, false), (6, 13, 14, false), (7, 13, 17, false)]",
+            "[(5, 13, 12, false)]",
+            "[(5, 13, 12, false), (6, 13, 4, false), (7, 13, 19, false)]",
+            "[(5, 13, 12, false), (6, 13, 14, false), (7, 13, 19, false), (8, 13, 4, false)]",
+            "[(5, 13, 12, false), (6, 13, 4, false)]",
+            "[(7, 1, 2, false)]",
+            "[(9, 11, 12, false), (9, 12, 14, false), (9, 13, 2, false)]",
+            "[(5, 13, 12, false), (6, 13, 14, false), (7, 13, 17, false), (8, 13, 4, false)]",
+            "[(5, 13, 19, false), (6, 13, 14, false), (7, 13, 12, false)]",
+            "[(7, 11, 2, false), (7, 12, 14, false), (7, 13, 12, false)]"
+          ],
+          "root_movegen_ms": 3.9305,
+          "native_search_call_ms": 333.4205998107791,
+          "full_decision_wall_ms": 363.00139990635216,
+          "native_post_root_ms": 329.4900998107791,
+          "python_and_outer_ms": 29.580800095573068,
+          "requested_calls": 96,
+          "completed_calls": 96,
+          "fallback_calls": 0,
+          "cap_hit": false
+        },
+        "paired_sequential_halving:8": {
+          "root_ids": [
+            "[(5, 13, 12, false), (6, 13, 14, false), (7, 13, 19, false)]",
+            "[(5, 13, 12, false), (6, 13, 14, false)]",
+            "[(5, 13, 12, false), (6, 13, 14, false), (7, 13, 17, false)]",
+            "[(5, 13, 12, false)]",
+            "[(5, 13, 12, false), (6, 13, 4, false), (7, 13, 19, false)]",
+            "[(5, 13, 12, false), (6, 13, 14, false), (7, 13, 19, false), (8, 13, 4, false)]",
+            "[(5, 13, 12, false), (6, 13, 4, false)]",
+            "[(7, 1, 2, false)]",
+            "[(9, 11, 12, false), (9, 12, 14, false), (9, 13, 2, false)]",
+            "[(5, 13, 12, false), (6, 13, 14, false), (7, 13, 17, false), (8, 13, 4, false)]",
+            "[(5, 13, 19, false), (6, 13, 14, false), (7, 13, 12, false)]",
+            "[(7, 11, 2, false), (7, 12, 14, false), (7, 13, 12, false)]"
+          ],
+          "root_movegen_ms": 2.769,
+          "native_search_call_ms": 374.9927000608295,
+          "full_decision_wall_ms": 397.4246000871062,
+          "native_post_root_ms": 372.2237000608295,
+          "python_and_outer_ms": 22.431900026276708,
+          "requested_calls": 96,
+          "completed_calls": 96,
+          "fallback_calls": 0,
+          "cap_hit": false
+        },
+        "paired_sequential_halving:12": {
+          "root_ids": [
+            "[(5, 13, 12, false), (6, 13, 14, false), (7, 13, 19, false)]",
+            "[(5, 13, 12, false), (6, 13, 14, false)]",
+            "[(5, 13, 12, false), (6, 13, 14, false), (7, 13, 17, false)]",
+            "[(5, 13, 12, false)]",
+            "[(5, 13, 12, false), (6, 13, 4, false), (7, 13, 19, false)]",
+            "[(5, 13, 12, false), (6, 13, 14, false), (7, 13, 19, false), (8, 13, 4, false)]",
+            "[(5, 13, 12, false), (6, 13, 4, false)]",
+            "[(7, 1, 2, false)]",
+            "[(9, 11, 12, false), (9, 12, 14, false), (9, 13, 2, false)]",
+            "[(5, 13, 12, false), (6, 13, 14, false), (7, 13, 17, false), (8, 13, 4, false)]",
+            "[(5, 13, 19, false), (6, 13, 14, false), (7, 13, 12, false)]",
+            "[(7, 11, 2, false), (7, 12, 14, false), (7, 13, 12, false)]"
+          ],
+          "root_movegen_ms": 2.6086,
+          "native_search_call_ms": 532.3226999025792,
+          "full_decision_wall_ms": 553.8176000118256,
+          "native_post_root_ms": 529.7140999025792,
+          "python_and_outer_ms": 21.494900109246373,
+          "requested_calls": 144,
+          "completed_calls": 144,
+          "fallback_calls": 0,
+          "cap_hit": false
+        }
+      }
+    },
+    {
+      "state_index": 9,
+      "seed": 20266688,
+      "turn_index": 17,
+      "repetition": 1,
+      "same_root_ids_across_arms": true,
+      "measurements": {
+        "paired_sequential_halving:8": {
+          "root_ids": [
+            "[(5, 13, 12, false), (6, 13, 14, false), (7, 13, 19, false)]",
+            "[(5, 13, 12, false), (6, 13, 14, false)]",
+            "[(5, 13, 12, false), (6, 13, 14, false), (7, 13, 17, false)]",
+            "[(5, 13, 12, false)]",
+            "[(5, 13, 12, false), (6, 13, 4, false), (7, 13, 19, false)]",
+            "[(5, 13, 12, false), (6, 13, 14, false), (7, 13, 19, false), (8, 13, 4, false)]",
+            "[(5, 13, 12, false), (6, 13, 4, false)]",
+            "[(7, 1, 2, false)]",
+            "[(9, 11, 12, false), (9, 12, 14, false), (9, 13, 2, false)]",
+            "[(5, 13, 12, false), (6, 13, 14, false), (7, 13, 17, false), (8, 13, 4, false)]",
+            "[(5, 13, 19, false), (6, 13, 14, false), (7, 13, 12, false)]",
+            "[(7, 11, 2, false), (7, 12, 14, false), (7, 13, 12, false)]"
+          ],
+          "root_movegen_ms": 3.848,
+          "native_search_call_ms": 349.6128001715988,
+          "full_decision_wall_ms": 371.39220000244677,
+          "native_post_root_ms": 345.7648001715988,
+          "python_and_outer_ms": 21.77939983084798,
+          "requested_calls": 96,
+          "completed_calls": 96,
+          "fallback_calls": 0,
+          "cap_hit": false
+        },
+        "paired_sequential_halving:12": {
+          "root_ids": [
+            "[(5, 13, 12, false), (6, 13, 14, false), (7, 13, 19, false)]",
+            "[(5, 13, 12, false), (6, 13, 14, false)]",
+            "[(5, 13, 12, false), (6, 13, 14, false), (7, 13, 17, false)]",
+            "[(5, 13, 12, false)]",
+            "[(5, 13, 12, false), (6, 13, 4, false), (7, 13, 19, false)]",
+            "[(5, 13, 12, false), (6, 13, 14, false), (7, 13, 19, false), (8, 13, 4, false)]",
+            "[(5, 13, 12, false), (6, 13, 4, false)]",
+            "[(7, 1, 2, false)]",
+            "[(9, 11, 12, false), (9, 12, 14, false), (9, 13, 2, false)]",
+            "[(5, 13, 12, false), (6, 13, 14, false), (7, 13, 17, false), (8, 13, 4, false)]",
+            "[(5, 13, 19, false), (6, 13, 14, false), (7, 13, 12, false)]",
+            "[(7, 11, 2, false), (7, 12, 14, false), (7, 13, 12, false)]"
+          ],
+          "root_movegen_ms": 2.5938,
+          "native_search_call_ms": 527.9501001350582,
+          "full_decision_wall_ms": 549.8200000729412,
+          "native_post_root_ms": 525.3563001350582,
+          "python_and_outer_ms": 21.86989993788302,
+          "requested_calls": 144,
+          "completed_calls": 144,
+          "fallback_calls": 0,
+          "cap_hit": false
+        },
+        "uniform_fixed12:8": {
+          "root_ids": [
+            "[(5, 13, 12, false), (6, 13, 14, false), (7, 13, 19, false)]",
+            "[(5, 13, 12, false), (6, 13, 14, false)]",
+            "[(5, 13, 12, false), (6, 13, 14, false), (7, 13, 17, false)]",
+            "[(5, 13, 12, false)]",
+            "[(5, 13, 12, false), (6, 13, 4, false), (7, 13, 19, false)]",
+            "[(5, 13, 12, false), (6, 13, 14, false), (7, 13, 19, false), (8, 13, 4, false)]",
+            "[(5, 13, 12, false), (6, 13, 4, false)]",
+            "[(7, 1, 2, false)]",
+            "[(9, 11, 12, false), (9, 12, 14, false), (9, 13, 2, false)]",
+            "[(5, 13, 12, false), (6, 13, 14, false), (7, 13, 17, false), (8, 13, 4, false)]",
+            "[(5, 13, 19, false), (6, 13, 14, false), (7, 13, 12, false)]",
+            "[(7, 11, 2, false), (7, 12, 14, false), (7, 13, 12, false)]"
+          ],
+          "root_movegen_ms": 2.6113,
+          "native_search_call_ms": 350.36759986542165,
+          "full_decision_wall_ms": 372.5982999894768,
+          "native_post_root_ms": 347.7562998654216,
+          "python_and_outer_ms": 22.230700124055147,
+          "requested_calls": 96,
+          "completed_calls": 96,
+          "fallback_calls": 0,
+          "cap_hit": false
+        }
+      }
+    },
+    {
+      "state_index": 9,
+      "seed": 20266688,
+      "turn_index": 17,
+      "repetition": 2,
+      "same_root_ids_across_arms": true,
+      "measurements": {
+        "paired_sequential_halving:12": {
+          "root_ids": [
+            "[(5, 13, 12, false), (6, 13, 14, false), (7, 13, 19, false)]",
+            "[(5, 13, 12, false), (6, 13, 14, false)]",
+            "[(5, 13, 12, false), (6, 13, 14, false), (7, 13, 17, false)]",
+            "[(5, 13, 12, false)]",
+            "[(5, 13, 12, false), (6, 13, 4, false), (7, 13, 19, false)]",
+            "[(5, 13, 12, false), (6, 13, 14, false), (7, 13, 19, false), (8, 13, 4, false)]",
+            "[(5, 13, 12, false), (6, 13, 4, false)]",
+            "[(7, 1, 2, false)]",
+            "[(9, 11, 12, false), (9, 12, 14, false), (9, 13, 2, false)]",
+            "[(5, 13, 12, false), (6, 13, 14, false), (7, 13, 17, false), (8, 13, 4, false)]",
+            "[(5, 13, 19, false), (6, 13, 14, false), (7, 13, 12, false)]",
+            "[(7, 11, 2, false), (7, 12, 14, false), (7, 13, 12, false)]"
+          ],
+          "root_movegen_ms": 2.8479,
+          "native_search_call_ms": 517.7911999635398,
+          "full_decision_wall_ms": 541.893299901858,
+          "native_post_root_ms": 514.9432999635399,
+          "python_and_outer_ms": 24.102099938318133,
+          "requested_calls": 144,
+          "completed_calls": 144,
+          "fallback_calls": 0,
+          "cap_hit": false
+        },
+        "uniform_fixed12:8": {
+          "root_ids": [
+            "[(5, 13, 12, false), (6, 13, 14, false), (7, 13, 19, false)]",
+            "[(5, 13, 12, false), (6, 13, 14, false)]",
+            "[(5, 13, 12, false), (6, 13, 14, false), (7, 13, 17, false)]",
+            "[(5, 13, 12, false)]",
+            "[(5, 13, 12, false), (6, 13, 4, false), (7, 13, 19, false)]",
+            "[(5, 13, 12, false), (6, 13, 14, false), (7, 13, 19, false), (8, 13, 4, false)]",
+            "[(5, 13, 12, false), (6, 13, 4, false)]",
+            "[(7, 1, 2, false)]",
+            "[(9, 11, 12, false), (9, 12, 14, false), (9, 13, 2, false)]",
+            "[(5, 13, 12, false), (6, 13, 14, false), (7, 13, 17, false), (8, 13, 4, false)]",
+            "[(5, 13, 19, false), (6, 13, 14, false), (7, 13, 12, false)]",
+            "[(7, 11, 2, false), (7, 12, 14, false), (7, 13, 12, false)]"
+          ],
+          "root_movegen_ms": 2.5609,
+          "native_search_call_ms": 308.09960002079606,
+          "full_decision_wall_ms": 329.5694999396801,
+          "native_post_root_ms": 305.53870002079606,
+          "python_and_outer_ms": 21.46989991888404,
+          "requested_calls": 96,
+          "completed_calls": 96,
+          "fallback_calls": 0,
+          "cap_hit": false
+        },
+        "paired_sequential_halving:8": {
+          "root_ids": [
+            "[(5, 13, 12, false), (6, 13, 14, false), (7, 13, 19, false)]",
+            "[(5, 13, 12, false), (6, 13, 14, false)]",
+            "[(5, 13, 12, false), (6, 13, 14, false), (7, 13, 17, false)]",
+            "[(5, 13, 12, false)]",
+            "[(5, 13, 12, false), (6, 13, 4, false), (7, 13, 19, false)]",
+            "[(5, 13, 12, false), (6, 13, 14, false), (7, 13, 19, false), (8, 13, 4, false)]",
+            "[(5, 13, 12, false), (6, 13, 4, false)]",
+            "[(7, 1, 2, false)]",
+            "[(9, 11, 12, false), (9, 12, 14, false), (9, 13, 2, false)]",
+            "[(5, 13, 12, false), (6, 13, 14, false), (7, 13, 17, false), (8, 13, 4, false)]",
+            "[(5, 13, 19, false), (6, 13, 14, false), (7, 13, 12, false)]",
+            "[(7, 11, 2, false), (7, 12, 14, false), (7, 13, 12, false)]"
+          ],
+          "root_movegen_ms": 3.0155,
+          "native_search_call_ms": 343.94649998284876,
+          "full_decision_wall_ms": 365.77190016396344,
+          "native_post_root_ms": 340.9309999828488,
+          "python_and_outer_ms": 21.825400181114674,
+          "requested_calls": 96,
+          "completed_calls": 96,
+          "fallback_calls": 0,
+          "cap_hit": false
+        }
+      }
+    }
+  ],
+  "interpretation": "timing mechanism only; no moves, values, or game outcomes analyzed"
+}

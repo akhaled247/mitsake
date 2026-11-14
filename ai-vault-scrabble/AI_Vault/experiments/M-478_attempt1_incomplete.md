@@ -1,0 +1,5 @@
+# M478 attempt 1: incomplete execution
+
+The first frozen implementation started five state-level shared-rack evaluations, then exceeded its 900-second run cap without producing a result artifact. The implementation recomputed both reference distributions for every arm and repetition and only checked the cap between complete pairs. It had no progress journal, so no completed pair can be recovered. The specific process was stopped after it remained CPU-active beyond the cap. No outcomes were read or analyzed; there is no M478 result from this attempt.
+
+The original runner is preserved at `mitsake/scripts/m478_posterior_decision_value_diagnostic_attempt1.py`; its contemporaneous freeze is `M-478_attempt1_implementation_freeze.json`. The next attempt keeps the preregistered estimand, computes the independent candidate-value vectors once per state, and flushes reference and pair records to a progress journal. This is an execution-efficiency and recoverability correction, not a change to the hypothesis, inputs, sample sizes, or evaluation statistic.

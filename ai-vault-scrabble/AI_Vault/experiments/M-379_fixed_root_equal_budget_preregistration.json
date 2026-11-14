@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "experiment_id": "M-379",
+  "status": "IMPLEMENTATION_FROZEN_SCREEN_READY",
+  "hypothesis": "At matched 12-root candidate lists and exactly 96 completed candidate-world evaluations per eligible decision, paired shared-world sequential elimination improves actual game spread over independent uniform allocation against macondo-simming.",
+  "motivation": {
+    "prior": "M-378 invalid comparison: equity_score_union control retained up to 24 roots while paired sequential truncated to 12; completed-trial counters differed 30.94%; frozen analyzer schema mismatch.",
+    "source": "scrabble_native/src/search.rs rank_search_candidates and non-uniform allocator root truncation"
+  },
+  "opponent": "macondo-simming",
+  "lexicon": "NWL23",
+  "control": {
+    "allocator": "uniform_fixed12",
+    "candidate_count": 12,
+    "worlds_per_root": 8,
+    "candidate_world_evaluations_per_eligible_decision": 96
+  },
+  "treatment": {
+    "allocator": "paired_sequential_halving",
+    "active_candidates_by_stage": [
+      12,
+      6,
+      3,
+      2
+    ],
+    "additional_shared_world_rounds_by_stage": [
+      2,
+      4,
+      8,
+      12
+    ],
+    "candidate_world_evaluations_by_stage": [
+      24,
+      24,
+      24,
+      24
+    ],
+    "candidate_world_evaluations_per_eligible_decision": 96
+  },
+  "common_settings": {
+    "rollout_depth": 2,
+    "rollout_depth_ms_cap": 6000,
+    "candidate_pool": "equity_score_union",
+    "candidate_truncation": "stable equity rank; exactly first 12 after union",
+    "depth2_transition": "legacy",
+    "rack_sampling": "uniform",
+    "opponent_rack_model": "uniform",
+    "reply_eval": "max_score",
+    "objective": "spread",
+    "exact_endgame_tile_threshold": 6,
+    "parallel_rollouts": false
+  },
+  "eligible_decision": "nonterminal depth-2 decision with at least 12 legal candidates where allocator runs; exact-endgame and fewer-than-12-root turns are reported separately",
+  "required_instrumentation": [
+    "frozen root count and stable root identities per decision",
+    "candidate visits per root per decision",
+    "requested candidate-world calls per decision",
+    "completed full and fallback calls per decision",
+    "cap hit and decision time per decision"
+  ],
+  "correctness_gates": [
+    "same-state root identity parity across the two allocator modes",
+    "exactly 12 roots and 96 requested calls in deterministic eligible fixture",
+    "uniform fixed-root visits exactly 8 per root",
+    "paired sequential matches frozen [12,6,3,2] allocation schedule",
+    "synthetic analyzer smoke against actual panel schema before freeze",
+    "release build and repository quality floor"
+  ],
+  "seed_blocks": {
+    "screen": [
+      20266744,
+      20266748
+    ],
+    "conditional_confirm": [
+      20266749,
+      20266768
+    ],
+    "next_unreserved": 20266769,
+    "pairing": "same seed and starting seat across arms"
+  },
+  "panel_order": {
+    "screen": "control then treatment",
+    "confirm": "treatment then control"
+  },
+  "caps": {
+    "screen_games_per_arm": 5,
+    "screen_wall_seconds": 7200,
+    "confirm_games_per_arm": 20,
+    "confirm_wall_seconds": 14400,
+    "per_decision_ms": 6000,
+    "retries_or_replacements": 0
+  },
+  "screen_gate": "M310 both arms pass; complete panels; all eligible decisions have exact 12-root and 96-completed-call parity; paired mean spread delta > -40; cap-hit fraction gap <= 0.05",
+  "confirm_primary": {
+    "metric": "paired final spread delta treatment minus control",
+    "pairs": 20,
+    "bootstrap_resamples": 10000,
+    "bootstrap_seed": 3790001,
+    "signal": "mean >= +8 and bootstrap 95% lower endpoint > 0, with exact eligible-decision root/call gates and cap-hit gap <= 0.05",
+    "harm": "mean <= -8 or bootstrap 95% upper endpoint < 0"
+  },
+  "promotion": "exploration only; no default/champion/EX-182 change",
+  "registered_utc": "2026-11-09T03:51:40Z",
+  "implementation_freeze_utc": "2026-11-09T04:35:03Z",
+  "source_freeze": {
+    "mitsake/scrabble_native/src/search.rs": "3DF6017C3F81504A11653A030D0DAB1F734CD16ECD3364116C7E27A7BF441FBC",
+    "mitsake/scrabble_native/src/lib.rs": "F31839FE4E85F7065338570F0008F5FCCDF05D93B60B98AC54C1430048528CC2",
+    "mitsake/scrabble_engine/agents.py": "423F2D4918745FB7167ECD99F1475F749038AA15647C2DF5A7E4D60EBED3D11C",
+    "mitsake/scrabble_engine/search_stats.py": "9C7FFE6A237F282B9423390A9A6F4A47ACAADEDFCEC768CB06AF483422558C92",
+    "mitsake/scrabble_engine/native_bridge.py": "9C1297019D0B4B563FD77E1C182EDA91184A8D29C9ADC5CAC7881DCE43FB1303",
+    "mitsake/scrabble_engine/search_diagnostics.py": "EB562DA886B552EB5D20365931A2D373331214F4BE519D3FD39874A19C8438F1",
+    "mitsake/scrabble_engine/macondo_match.py": "C6A938E3D70A9E23D28672220345CD2A5BA3179DB2DE744F7FF618922A1C9656",
+    "mitsake/scripts/ex043_macondo_panel.py": "87CA68FC46079EDE4C3342A56F4A1548CF06F20205F67B7018F597F1A71FCFEF",
+    "mitsake/scripts/m379_fixed_root_pair_analysis.py": "6813F8C08F365890C4605BB7301ADBD6FCB2680C6C8C85ADA776D0B7535608B3",
+    "mitsake/tests/test_depth2_rollout.py": "79D26D05231A939A0185E81826228B2BF36BE9E4E47FD14F16F01A884BB1D6FE",
+    "mitsake/tests/test_m220_depth2_inner_equity.py": "BCB2727C0078FB151973BD8D2BF6FBF2E2AB55E29B7C7447B2802D3F99D0EBEF",
+    "scrabble_native.cp313-win_amd64.pyd": "66623E0645D46921A002D4D3A8D81A2918BA968C9EA5D1E5D8687F31E93561F8",
+    "macondo-cgp-bot.exe": "AC5ACED7A012E834BDC17396C8F4D0B2846DF1798D6605F2A7EAEC4883B91264",
+    "quality_floor": {
+      "rust_library": "74 passed",
+      "focused_python": "82 passed",
+      "full_python": "566 passed, 1 skipped; 420.07s",
+      "release_build": "maturin develop --release passed",
+      "cargo_fmt": "passed",
+      "analyzer_smoke": "screen/confirm; eligible/ineligible decision schema and bootstrap passed",
+      "m379_final_focused": "6 passed",
+      "ineligible_decision_handling": "low-root records retained/reported; strict 96-call gate only on 12-root eligible decisions"
+    }
+  }
+}

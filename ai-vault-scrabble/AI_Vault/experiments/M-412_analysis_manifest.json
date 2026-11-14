@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "experiment_id": "M-412",
+  "status": "REGISTERED_GATE_FAILED_ADVERSE",
+  "primary_metric": "PKG minus paired-sequential mean independent-holdout regret; positive favors paired-sequential",
+  "primary_mean": 1.456416923573003,
+  "game_cluster_bootstrap_95": [
+    0.279242969382661,
+    2.6447130165760124
+  ],
+  "gate_pass": false,
+  "roots": 30,
+  "root_counts_by_phase": {
+    "early": 10,
+    "middle": 10,
+    "late": 10
+  },
+  "evaluations_per_method_root": 96,
+  "holdout_worlds_per_root": 128,
+  "all_exact_budget": true,
+  "maximum_root_seconds": 85.99158170004375,
+  "sum_root_seconds": 1155.5294427003246,
+  "posthoc_allocation": {
+    "mean_first_challenger_queries_of_36": 8.366666666666667,
+    "mean_root_hhi": 0.23343621399176953,
+    "uniform_hhi": 0.08333333333333333,
+    "pooled_variance_range": [
+      28.107390466278147,
+      2424.8010226271563
+    ],
+    "interpretation": "descriptive only, not causal"
+  },
+  "interpretation_limit": "Reused M-411 public roots; fixed-evaluator move-identification only, no strength inference.",
+  "external_sources": [
+    "https://epubs.siam.org/doi/10.1137/070693424",
+    "https://pubsonline.informs.org/doi/10.1287/ijoc.1080.0314"
+  ],
+  "files": [
+    {
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-412_paired_knowledge_gradient_allocator_preregistration.md",
+      "sha256": "953edbe75ff8fea93eda6ea938d0dbd0e20a4ca96eb43f33d5367c662883c25c"
+    },
+    {
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-412_implementation_freeze.json",
+      "sha256": "290fe700bd52e593a2e13cf4f3e6cb3a918967273b13945cc2c3d19d1abb8168"
+    },
+    {
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-412_paired_knowledge_gradient_allocator_results.json",
+      "sha256": "f551292a382a0f5270a82c8fd3c638c61d0b01fe57a16931b85e5028a35e5f5b"
+    },
+    {
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-412_paired_knowledge_gradient_allocator_results.json.progress.jsonl",
+      "sha256": "c13409929756b3f4d4eb83c9ae1b8c8b61cc85b4a288db39682cfadf98713121"
+    },
+    {
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-412_paired_knowledge_gradient_allocator_results.md",
+      "sha256": "bfb8c7e0a8840f7e84f8d09cdb7a628f77d90f4ab0f509e2b4b7ca366c7de2b2"
+    },
+    {
+      "path": "mitsake/scripts/m412_paired_knowledge_gradient_allocator.py",
+      "sha256": "967757dd27da2f2ba57d054a95db8b1574840ec7a6477ea78464b272aa75b11f"
+    },
+    {
+      "path": "ai-vault-scrabble/AI_Vault/experiments/traces/M-386_observation_20266819.jsonl",
+      "sha256": "9e19b76bc058db0492570418110d33b795d4e131732f626ffaeb346e50ba2ea6"
+    },
+    {
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-310_live_data_audit_20266819_M386.json",
+      "sha256": "b443fbc18e7cc006d8b00dc75c75da3c6c31195943d432bade5a3d7183ed3345"
+    }
+  ]
+}

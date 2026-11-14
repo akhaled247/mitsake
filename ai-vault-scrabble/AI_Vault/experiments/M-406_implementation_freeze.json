@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "experiment_id": "M-406",
+  "revision": "pre-timing-source-input-freeze",
+  "procedure": {
+    "states": 5,
+    "repetitions_per_state": 5,
+    "measured_pairs": 25,
+    "warmups": 2,
+    "particle_budget": 64,
+    "posterior_budget_seconds": 0.5,
+    "native_budget_check": "between rack likelihood evaluations; partial output discarded",
+    "whole_run_cap_seconds": 600,
+    "decision_deadline_ms": 6000,
+    "reserve_ms": 250,
+    "control": "observed_play_softmax_posterior",
+    "treatment": "observed_play_softmax_native_budgeted_posterior"
+  },
+  "pre_timing_checks": {
+    "focused_tests_passed": 10,
+    "py_compile_passed": true,
+    "native_release_rebuilt": true,
+    "measured_pairs": 0
+  },
+  "files": [
+    {
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-406_native_deadline_posterior_preregistration.md",
+      "sha256": "9f2ff98b9065b3e8f249ec2b6b68202bb7261985bd22159994cd8f1532c65462"
+    },
+    {
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-403_identical_state_compute_results_amended.json",
+      "sha256": "a076cfcef401d0b47ce2a9cff8c84920162b0f3b39bafe8dd111758e3fc85be1"
+    },
+    {
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-404_bounded_softmax_posterior_results.json",
+      "sha256": "66cb8e5c53c4b9861a4aec76f807d9b913858e77ae3fbd47373626d69217b522"
+    },
+    {
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-405_four_rack_batch_results.json",
+      "sha256": "514285fc22aba75047d6ec493acbb3bacd539332320574a8b2830f495946f8e8"
+    },
+    {
+      "path": "ai-vault-scrabble/AI_Vault/experiments/traces/M-402_control_screen_20267100.jsonl",
+      "sha256": "3b5e6370bd4705a0d7fb9a2d20eb994af3a9966db8da1322b0898b185efe94a1"
+    },
+    {
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-310_live_data_audit_20267100_M402_control.json",
+      "sha256": "2ab584e27406a060b4b8a4b345be879f2c44eefaed01e3367e05eb518bf684f2"
+    },
+    {
+      "path": "mitsake/scripts/m403_identical_state_compute_diagnostic.py",
+      "sha256": "0397e71dee3e7dec3ad6b928e5c5213a26f9eaf240680eb1cdec20a1e940d63e"
+    },
+    {
+      "path": "mitsake/scripts/m406_native_budgeted_posterior_diagnostic.py",
+      "sha256": "ad208d62d309e431a380b1b083c673ae9d1cfc002d6730c8648074a7e9225427"
+    },
+    {
+      "path": "mitsake/scrabble_engine/agents.py",
+      "sha256": "e883e647e6ca28fa4c1567bb1ac512a72c716b6bc19d08d8c29697da841fecaa"
+    },
+    {
+      "path": "mitsake/scrabble_engine/opponent_belief.py",
+      "sha256": "577debe4fe507f40b7fcefd097e2c0d3c5f2e6e7a502b4fae8efbafd80479306"
+    },
+    {
+      "path": "mitsake/scrabble_engine/native_bridge.py",
+      "sha256": "4a4633a3e59c9ee7a8db2fbc357c2a3939b1edeee0070c8fb62c65580eccd114"
+    },
+    {
+      "path": "mitsake/scrabble_native/src/lib.rs",
+      "sha256": "e58210f271fe32b844e9b3b923e4f44cc7f775527df31d6970b3401fe5cd6091"
+    },
+    {
+      "path": "mitsake/tests/test_ex279_softmax_posterior.py",
+      "sha256": "7b7c0bb82755a32ef8cc7878385187068d7648dd73aae86a0bb89451b8714294"
+    },
+    {
+      "path": "mitsake/.venv/Lib/site-packages/scrabble_native/__init__.py",
+      "sha256": "b9fe3702d508f4551ff983392c5d74e5e56395e80146a298f8a1a149d9f2038b"
+    },
+    {
+      "path": "mitsake/.venv/Lib/site-packages/scrabble_native/scrabble_native.cp313-win_amd64.pyd",
+      "sha256": "c6e32c09e231bdc2adbfdb5228a30187dd73adf0b1158410dc026991866ef56d"
+    },
+    {
+      "path": "mitsake/lexicons/nwl23.txt",
+      "sha256": "fe303b9bee29cfe56415913e8c16bdc7c457631297bb1b74d242b16461dd540b"
+    }
+  ]
+}

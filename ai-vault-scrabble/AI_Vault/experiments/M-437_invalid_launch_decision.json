@@ -1,0 +1,15 @@
+{
+  "experiment_id": "M-437",
+  "status": "INVALID_LAUNCH_BEFORE_FREEZE",
+  "cause": "The supervisor was invoked with --help but had no argument parser; it began collection before the implementation freeze was created.",
+  "process_tree": "Terminated with Windows taskkill /T /F after confirming the supervisor and descendant Python processes.",
+  "seed_block": [20267490, 20267494],
+  "seed_block_disposition": "RETIRED_NO_RETRY",
+  "aggregate_manifest_exists": true,
+  "partial_policy_artifacts_exist": ["M-437_greedy.jsonl", "M-437_greedy_manifest.json", "M-437_equity.jsonl"],
+  "artifact_contents_opened_or_analyzed": false,
+  "public_audit_run": false,
+  "algorithmic_inference": false,
+  "next_unreserved_seed": 20267495,
+  "next_step": "Create a fresh M438 preregistration on new seeds; implement a non-running supervisor preflight; freeze and verify every input before collection."
+}

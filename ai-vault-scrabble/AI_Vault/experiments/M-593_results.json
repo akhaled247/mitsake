@@ -1,0 +1,93 @@
+{
+  "experiment_id": "M-593",
+  "integrity_passed": true,
+  "arms": {
+    "control": {
+      "games": 5,
+      "wins": 2,
+      "draws": 0,
+      "losses": 3,
+      "score_rate": 0.4,
+      "mean_spread": 45.4,
+      "spread_ci95": [
+        -61.5082534512654,
+        152.3082534512654
+      ],
+      "decisions": 62,
+      "full_trials": 5081,
+      "fallback_trials": 39,
+      "movegen_interruptions": 39,
+      "cap_hit_fraction": 0.629,
+      "mean_search_ms_per_decision": 675.544,
+      "panel_wall_seconds": 257.66994909988716,
+      "budget_records": 0,
+      "mean_root_count": null,
+      "root_count_distribution": {},
+      "mean_requested_root_trials": null
+    },
+    "fixed": {
+      "games": 5,
+      "wins": 2,
+      "draws": 0,
+      "losses": 3,
+      "score_rate": 0.4,
+      "mean_spread": 11.6,
+      "spread_ci95": [
+        -136.21648979731592,
+        159.4164897973159
+      ],
+      "decisions": 57,
+      "full_trials": 3526,
+      "fallback_trials": 18,
+      "movegen_interruptions": 18,
+      "cap_hit_fraction": 0.3158,
+      "mean_search_ms_per_decision": 524.832,
+      "panel_wall_seconds": 221.03067000000738,
+      "budget_records": 56,
+      "mean_root_count": 9.375,
+      "root_count_distribution": {
+        "4": 1,
+        "8": 19,
+        "9": 12,
+        "10": 9,
+        "11": 9,
+        "12": 6
+      },
+      "mean_requested_root_trials": 75.0
+    },
+    "adaptive": {
+      "games": 5,
+      "wins": 3,
+      "draws": 0,
+      "losses": 2,
+      "score_rate": 0.6,
+      "mean_spread": 54.4,
+      "spread_ci95": [
+        -130.9818108013836,
+        239.7818108013836
+      ],
+      "decisions": 59,
+      "full_trials": 4422,
+      "fallback_trials": 25,
+      "movegen_interruptions": 25,
+      "cap_hit_fraction": 0.4237,
+      "mean_search_ms_per_decision": 618.459,
+      "panel_wall_seconds": 217.59136199997738,
+      "budget_records": 56,
+      "mean_root_count": 8.964285714285714,
+      "root_count_distribution": {
+        "4": 1,
+        "8": 25,
+        "9": 14,
+        "10": 8,
+        "11": 4,
+        "12": 4
+      },
+      "mean_requested_root_trials": 97.53571428571429
+    }
+  },
+  "adaptive_vs_fixed_completed_full_trials_per_decision_relative_change": 0.21160002691867685,
+  "mechanism_gate_pass": true,
+  "strategic_strength_inference": false,
+  "scope": "mechanism screen only; five games/arm; no significance or promotion claim"
+}

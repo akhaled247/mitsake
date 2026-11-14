@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "experiment_id": "M-394",
+  "status": "INVALID_COLLECTION_RUNTIME_STALL",
+  "interpretation_limit": "No valid 40-game cohort; no M-310 audit, root extraction, evaluator calls, regret estimate, or strength inference.",
+  "seed_block": [
+    20266899,
+    20266938
+  ],
+  "partial_trace_rows": 47,
+  "partial_games_started": 2,
+  "last_trace_row": {
+    "schema_version": 1,
+    "experiment_id": "M-394-observation",
+    "turn_index": 24,
+    "player": 0,
+    "move_kind": "play",
+    "move_notation": "15B I 4",
+    "move_words": [],
+    "move_score": 4,
+    "decision_elapsed_ms": 15965.553,
+    "scores_before": [
+      344,
+      405
+    ],
+    "scores_after": [
+      348,
+      405
+    ],
+    "bag_count_before": 0,
+    "bag_count_after": 0,
+    "rack_sizes_before": [
+      6,
+      1
+    ],
+    "rack_sizes_after": [
+      5,
+      1
+    ],
+    "board_before": [
+      "...GYVED.......",
+      "...A...........",
+      "...LINGIER..E..",
+      "...E....N..AVA.",
+      "..GALE.CONTRA..",
+      ".PI.....WOOED..",
+      ".ISOBARE....E..",
+      ".......TRUCKS..",
+      "..........Z....",
+      ".....J...MAN...",
+      "R..FlOUNDERED..",
+      "HOWE.....L.XI..",
+      "U.OSTIA..T.TEN.",
+      "M...IF...Y...U.",
+      "B..........POSH"
+    ],
+    "board_after": [
+      "...GYVED.......",
+      "...A...........",
+      "...LINGIER..E..",
+      "...E....N..AVA.",
+      "..GALE.CONTRA..",
+      ".PI.....WOOED..",
+      ".ISOBARE....E..",
+      ".......TRUCKS..",
+      "..........Z....",
+      ".....J...MAN...",
+      "R..FlOUNDERED..",
+      "HOWE.....L.XI..",
+      "U.OSTIA..T.TEN.",
+      "M...IF...Y...U.",
+      "BI.........POSH"
+    ],
+    "game_over": false,
+    "end_reason": null,
+    "seed": 20266900,
+    "game_index": 1,
+    "search_seat": 1,
+    "agent_id": "macondo-simming",
+    "spread_search_before": 61,
+    "spread_search_after": 57
+  },
+  "complete_panel_result_exists": false,
+  "analysis_performed": false,
+  "reason": "The preregistered public-position collector was stopped after the second game stalled for approximately ten minutes in an engine search with no trace progress. Process inspection showed the Python collector actively consuming CPU, but the frozen collector had no per-game hard watchdog; continuing risked an uncontrolled run. The complete seed block is retired with no retries or replacements.",
+  "provenance": {
+    "partial_trace_sha256": "f204123cad47ea533cf701c3a2bf39a6ffc382a752aa977163f2add28b1e66fc",
+    "implementation_freeze_sha256": "f7cbac0ee310798f748351e74c22cdd43d578a07f6f56ef0bd250f94463504a3",
+    "preregistration_json_sha256": "7ee48bd6488e6eaa72418d08fce6784ea1b93d9b110487eb5e0770f6f19a7473",
+    "preregistration_markdown_sha256": "b1fe76c9bbb00024fbf7c48766afc2eaab5f135f1bad36f53f54b5fb5e8a1a0f",
+    "collector_sha256": "87ca68fc46079ede4c3342a56f4a1548cf06f20205f67b7018f597f1a71fcfef",
+    "runner_sha256": "2aae8accd78ec4ad03ad9e10fb4af3f90532c33bfb76ec151cfbc9437dfe2c9d",
+    "worker_sha256": "ef8e766a805e3146e6c43cf2b88b929f6c16418ead2e02f9cca45780f3b8e082",
+    "python_compile_and_focused_tests": "passed: 5 tests before collection",
+    "process_terminated": true
+  }
+}

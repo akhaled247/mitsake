@@ -1,0 +1,823 @@
+{
+  "schema_version": 1,
+  "experiment_id": "M-368",
+  "complete": true,
+  "purpose": "fresh diagnostic of full-list depth-one screening followed by top-eight deepening at matched clock; no strength claim",
+  "collection_checks": {
+    "macondo_trace_rows": 484,
+    "trace_games": 40,
+    "eligible_positions": 9,
+    "eligible_by_tiles": {
+      "8": 5,
+      "7": 4
+    }
+  },
+  "input_sha256": {
+    "trace": "ebed1bdd6341092ccc3832d5b1d173c3bd9713425f21e516a4185f7a9996ed55",
+    "panel": "f4d353e842b53e8b0844db8dabbc6b8406de15b058496606a392f12fef3cad57",
+    "integrity": "349cde4559308cdbf12f1910e6b192eb5ea175dd18e3bcb0a5ee334d7791370e",
+    "script": "4c3edee94fd3500da2b4134814c437ae57bf79a976b7e1c9b4ccbab9f25cd7e8"
+  },
+  "candidate_policy": "control: top-eight plus observed; treatment: score-ordered all-legal depth-one screen, then top eight by screen value",
+  "max_depth": 4,
+  "per_control_action_budget_ms": 250,
+  "max_shared_budget_ms": 2250,
+  "minimum_paired_positions": 8,
+  "bootstrap_seed": 3680001,
+  "eligible_positions": 9,
+  "eligible_by_tiles": {
+    "8": 5,
+    "7": 4
+  },
+  "results_by_tile_total": {
+    "7": {
+      "positions": 4,
+      "paired_evaluable": 4,
+      "mean_control_regret": 0,
+      "mean_treatment_regret": 0.5,
+      "mean_treatment_minus_control_regret": 0.5,
+      "top8_exact_best_coverage": 1
+    },
+    "8": {
+      "positions": 5,
+      "paired_evaluable": 4,
+      "mean_control_regret": 0,
+      "mean_treatment_regret": 0,
+      "mean_treatment_minus_control_regret": 0,
+      "top8_exact_best_coverage": 0.75
+    }
+  },
+  "paired_evaluable_positions": 8,
+  "mean_control_regret": 0,
+  "mean_treatment_regret": 0.25,
+  "mean_paired_treatment_minus_control_regret": 0.25,
+  "game_cluster_bootstrap_95_ci": [
+    0.0,
+    0.75
+  ],
+  "treatment_iteration_completion_fraction": 1.0,
+  "treatment_depth_counts": {
+    "4": 9
+  },
+  "control_depth_counts": {
+    "4": 9
+  },
+  "mean_top8_exact_best_coverage": 0.875,
+  "mean_full_exact_best_coverage": 1,
+  "treatment_p95_wall_ms": 782.1221998892725,
+  "treatment_p95_wall_to_budget_ratio": 0.3910610999446362,
+  "p95_matched_budget_ms": 2000,
+  "exact_calls": 20,
+  "exact_errors": {
+    "exact_timeout_60s": 1
+  },
+  "continuation_gate": {
+    "at_least_8_paired": true,
+    "treatment_iteration_completion_at_least_90pct": true,
+    "mean_regret_improvement_at_least_2": false,
+    "cluster_ci_upper_below_zero": false,
+    "p95_wall_within_110pct_budget": true
+  },
+  "gate_pass": false,
+  "wall_seconds": 232.7729241999332,
+  "positions": [
+    {
+      "seed": 20266449,
+      "game_index": 10,
+      "turn_index": 26,
+      "rack_tile_total": 8,
+      "legal_count": 78,
+      "control_candidate_count": 8,
+      "matched_budget_ms": 2000,
+      "top8_exact_best_coverage": false,
+      "full_list_exact_best_coverage": true,
+      "control_depth": 4,
+      "treatment_depth": 4,
+      "control_nodes": 1978,
+      "treatment_nodes": 1434,
+      "control_wall_ms": 214.95910012163222,
+      "treatment_wall_ms": 169.73259998485446,
+      "root_exact_value": -117,
+      "root_exact_error": null,
+      "root_exact_seconds": 6.34326529991813,
+      "selected": {
+        "control": {
+          "action_key": [
+            "V",
+            [
+              [
+                4,
+                1,
+                "S",
+                false
+              ],
+              [
+                5,
+                1,
+                "L",
+                false
+              ],
+              [
+                6,
+                1,
+                "I",
+                false
+              ],
+              [
+                7,
+                1,
+                "T",
+                false
+              ]
+            ]
+          ],
+          "exact_value": -117,
+          "regret": 0,
+          "fallback": false
+        },
+        "treatment": {
+          "action_key": [
+            "V",
+            [
+              [
+                4,
+                1,
+                "S",
+                false
+              ],
+              [
+                5,
+                1,
+                "L",
+                false
+              ],
+              [
+                6,
+                1,
+                "I",
+                false
+              ],
+              [
+                7,
+                1,
+                "T",
+                false
+              ]
+            ]
+          ],
+          "exact_value": -117,
+          "regret": 0,
+          "fallback": false
+        }
+      },
+      "forced_pass_only": false,
+      "selected_score_rank": {
+        "control": 7,
+        "treatment": 7
+      },
+      "selected_exact_errors": {}
+    },
+    {
+      "seed": 20266450,
+      "game_index": 11,
+      "turn_index": 25,
+      "rack_tile_total": 7,
+      "legal_count": 53,
+      "control_candidate_count": 8,
+      "matched_budget_ms": 2000,
+      "top8_exact_best_coverage": true,
+      "full_list_exact_best_coverage": true,
+      "control_depth": 4,
+      "treatment_depth": 4,
+      "control_nodes": 1549,
+      "treatment_nodes": 1768,
+      "control_wall_ms": 130.8643000666052,
+      "treatment_wall_ms": 156.48059989325702,
+      "root_exact_value": 67,
+      "root_exact_error": null,
+      "root_exact_seconds": 5.9110552000347525,
+      "selected": {
+        "control": {
+          "action_key": [
+            "H",
+            [
+              [
+                5,
+                14,
+                "A",
+                false
+              ]
+            ]
+          ],
+          "exact_value": 67,
+          "regret": 0,
+          "fallback": false
+        },
+        "treatment": {
+          "action_key": [
+            "V",
+            [
+              [
+                1,
+                6,
+                "I",
+                false
+              ],
+              [
+                2,
+                6,
+                "E",
+                false
+              ]
+            ]
+          ],
+          "exact_value": 65,
+          "regret": 2,
+          "fallback": false
+        }
+      },
+      "forced_pass_only": false,
+      "selected_score_rank": {
+        "control": 1,
+        "treatment": 29
+      },
+      "selected_exact_errors": {}
+    },
+    {
+      "seed": 20266455,
+      "game_index": 16,
+      "turn_index": 20,
+      "rack_tile_total": 8,
+      "legal_count": 108,
+      "control_candidate_count": 8,
+      "matched_budget_ms": 2000,
+      "top8_exact_best_coverage": true,
+      "full_list_exact_best_coverage": true,
+      "control_depth": 4,
+      "treatment_depth": 4,
+      "control_nodes": 6892,
+      "treatment_nodes": 6187,
+      "control_wall_ms": 602.9183999635279,
+      "treatment_wall_ms": 567.8103999234736,
+      "root_exact_value": -69,
+      "root_exact_error": null,
+      "root_exact_seconds": 12.050248299958184,
+      "selected": {
+        "control": {
+          "action_key": [
+            "H",
+            [
+              [
+                13,
+                1,
+                "G",
+                false
+              ],
+              [
+                13,
+                2,
+                "E",
+                false
+              ],
+              [
+                13,
+                3,
+                "N",
+                false
+              ]
+            ]
+          ],
+          "exact_value": -69,
+          "regret": 0,
+          "fallback": false
+        },
+        "treatment": {
+          "action_key": [
+            "H",
+            [
+              [
+                13,
+                1,
+                "G",
+                false
+              ],
+              [
+                13,
+                2,
+                "E",
+                false
+              ],
+              [
+                13,
+                3,
+                "N",
+                false
+              ]
+            ]
+          ],
+          "exact_value": -69,
+          "regret": 0,
+          "fallback": false
+        }
+      },
+      "forced_pass_only": false,
+      "selected_score_rank": {
+        "control": 1,
+        "treatment": 1
+      },
+      "selected_exact_errors": {}
+    },
+    {
+      "seed": 20266459,
+      "game_index": 20,
+      "turn_index": 24,
+      "rack_tile_total": 8,
+      "legal_count": 125,
+      "control_candidate_count": 8,
+      "matched_budget_ms": 2000,
+      "top8_exact_best_coverage": true,
+      "full_list_exact_best_coverage": true,
+      "control_depth": 4,
+      "treatment_depth": 4,
+      "control_nodes": 3539,
+      "treatment_nodes": 6229,
+      "control_wall_ms": 391.3694000802934,
+      "treatment_wall_ms": 630.5412000510842,
+      "root_exact_value": 25,
+      "root_exact_error": null,
+      "root_exact_seconds": 55.92905959999189,
+      "selected": {
+        "control": {
+          "action_key": [
+            "H",
+            [
+              [
+                4,
+                3,
+                "O",
+                false
+              ],
+              [
+                4,
+                4,
+                "E",
+                false
+              ]
+            ]
+          ],
+          "exact_value": 25,
+          "regret": 0,
+          "fallback": false
+        },
+        "treatment": {
+          "action_key": [
+            "H",
+            [
+              [
+                4,
+                3,
+                "O",
+                false
+              ],
+              [
+                4,
+                4,
+                "E",
+                false
+              ]
+            ]
+          ],
+          "exact_value": 25,
+          "regret": 0,
+          "fallback": false
+        }
+      },
+      "forced_pass_only": false,
+      "selected_score_rank": {
+        "control": 7,
+        "treatment": 7
+      },
+      "selected_exact_errors": {}
+    },
+    {
+      "seed": 20266460,
+      "game_index": 21,
+      "turn_index": 21,
+      "rack_tile_total": 7,
+      "legal_count": 181,
+      "control_candidate_count": 8,
+      "matched_budget_ms": 2000,
+      "top8_exact_best_coverage": true,
+      "full_list_exact_best_coverage": true,
+      "control_depth": 4,
+      "treatment_depth": 4,
+      "control_nodes": 528,
+      "treatment_nodes": 893,
+      "control_wall_ms": 62.655000016093254,
+      "treatment_wall_ms": 97.99959999509156,
+      "root_exact_value": -77,
+      "root_exact_error": null,
+      "root_exact_seconds": 6.247866499936208,
+      "selected": {
+        "control": {
+          "action_key": [
+            "V",
+            [
+              [
+                11,
+                2,
+                "E",
+                false
+              ],
+              [
+                12,
+                2,
+                "B",
+                false
+              ],
+              [
+                13,
+                2,
+                "O",
+                false
+              ]
+            ]
+          ],
+          "exact_value": -77,
+          "regret": 0,
+          "fallback": false
+        },
+        "treatment": {
+          "action_key": [
+            "V",
+            [
+              [
+                11,
+                2,
+                "E",
+                false
+              ],
+              [
+                12,
+                2,
+                "B",
+                false
+              ],
+              [
+                13,
+                2,
+                "O",
+                false
+              ]
+            ]
+          ],
+          "exact_value": -77,
+          "regret": 0,
+          "fallback": false
+        }
+      },
+      "forced_pass_only": false,
+      "selected_score_rank": {
+        "control": 1,
+        "treatment": 1
+      },
+      "selected_exact_errors": {}
+    },
+    {
+      "seed": 20266463,
+      "game_index": 24,
+      "turn_index": 22,
+      "rack_tile_total": 8,
+      "legal_count": 2173,
+      "control_candidate_count": 8,
+      "matched_budget_ms": 2000,
+      "top8_exact_best_coverage": true,
+      "full_list_exact_best_coverage": true,
+      "control_depth": 4,
+      "treatment_depth": 4,
+      "control_nodes": 2459,
+      "treatment_nodes": 4497,
+      "control_wall_ms": 166.6125999763608,
+      "treatment_wall_ms": 303.6859999410808,
+      "root_exact_value": 21,
+      "root_exact_error": null,
+      "root_exact_seconds": 4.941581000108272,
+      "selected": {
+        "control": {
+          "action_key": [
+            "H",
+            [
+              [
+                4,
+                1,
+                "O",
+                false
+              ],
+              [
+                4,
+                2,
+                "P",
+                false
+              ],
+              [
+                4,
+                3,
+                "S",
+                false
+              ],
+              [
+                4,
+                4,
+                "I",
+                true
+              ],
+              [
+                4,
+                5,
+                "N",
+                false
+              ]
+            ]
+          ],
+          "exact_value": 21,
+          "regret": 0,
+          "fallback": false
+        },
+        "treatment": {
+          "action_key": [
+            "H",
+            [
+              [
+                4,
+                1,
+                "O",
+                false
+              ],
+              [
+                4,
+                2,
+                "P",
+                false
+              ],
+              [
+                4,
+                3,
+                "S",
+                false
+              ],
+              [
+                4,
+                4,
+                "I",
+                true
+              ],
+              [
+                4,
+                5,
+                "N",
+                false
+              ]
+            ]
+          ],
+          "exact_value": 21,
+          "regret": 0,
+          "fallback": false
+        }
+      },
+      "forced_pass_only": false,
+      "selected_score_rank": {
+        "control": 1,
+        "treatment": 1
+      },
+      "selected_exact_errors": {}
+    },
+    {
+      "seed": 20266470,
+      "game_index": 31,
+      "turn_index": 29,
+      "rack_tile_total": 7,
+      "legal_count": 87,
+      "control_candidate_count": 8,
+      "matched_budget_ms": 2000,
+      "top8_exact_best_coverage": true,
+      "full_list_exact_best_coverage": true,
+      "control_depth": 4,
+      "treatment_depth": 4,
+      "control_nodes": 7426,
+      "treatment_nodes": 4468,
+      "control_wall_ms": 599.4124000426382,
+      "treatment_wall_ms": 413.2782998494804,
+      "root_exact_value": 32,
+      "root_exact_error": null,
+      "root_exact_seconds": 9.981185599928722,
+      "selected": {
+        "control": {
+          "action_key": [
+            "H",
+            [
+              [
+                9,
+                3,
+                "T",
+                false
+              ],
+              [
+                9,
+                5,
+                "Y",
+                false
+              ]
+            ]
+          ],
+          "exact_value": 32,
+          "regret": 0,
+          "fallback": false
+        },
+        "treatment": {
+          "action_key": [
+            "V",
+            [
+              [
+                2,
+                1,
+                "Y",
+                false
+              ],
+              [
+                3,
+                1,
+                "A",
+                false
+              ]
+            ]
+          ],
+          "exact_value": 32,
+          "regret": 0,
+          "fallback": false
+        }
+      },
+      "forced_pass_only": false,
+      "selected_score_rank": {
+        "control": 1,
+        "treatment": 22
+      },
+      "selected_exact_errors": {}
+    },
+    {
+      "seed": 20266474,
+      "game_index": 35,
+      "turn_index": 21,
+      "rack_tile_total": 7,
+      "legal_count": 36,
+      "control_candidate_count": 8,
+      "matched_budget_ms": 2000,
+      "top8_exact_best_coverage": true,
+      "full_list_exact_best_coverage": true,
+      "control_depth": 4,
+      "treatment_depth": 4,
+      "control_nodes": 8964,
+      "treatment_nodes": 9675,
+      "control_wall_ms": 728.8835998624563,
+      "treatment_wall_ms": 782.1221998892725,
+      "root_exact_value": 105,
+      "root_exact_error": null,
+      "root_exact_seconds": 7.872401900123805,
+      "selected": {
+        "control": {
+          "action_key": [
+            "V",
+            [
+              [
+                6,
+                12,
+                "Q",
+                false
+              ],
+              [
+                8,
+                12,
+                "S",
+                false
+              ]
+            ]
+          ],
+          "exact_value": 105,
+          "regret": 0,
+          "fallback": false
+        },
+        "treatment": {
+          "action_key": [
+            "V",
+            [
+              [
+                6,
+                12,
+                "Q",
+                false
+              ],
+              [
+                8,
+                12,
+                "S",
+                false
+              ]
+            ]
+          ],
+          "exact_value": 105,
+          "regret": 0,
+          "fallback": false
+        }
+      },
+      "forced_pass_only": false,
+      "selected_score_rank": {
+        "control": 1,
+        "treatment": 1
+      },
+      "selected_exact_errors": {}
+    },
+    {
+      "seed": 20266476,
+      "game_index": 37,
+      "turn_index": 21,
+      "rack_tile_total": 8,
+      "legal_count": 130,
+      "control_candidate_count": 8,
+      "matched_budget_ms": 2000,
+      "top8_exact_best_coverage": null,
+      "full_list_exact_best_coverage": null,
+      "control_depth": 4,
+      "treatment_depth": 4,
+      "control_nodes": 2704,
+      "treatment_nodes": 3603,
+      "control_wall_ms": 314.5109999459237,
+      "treatment_wall_ms": 481.02959990501404,
+      "root_exact_value": null,
+      "root_exact_error": "exact_timeout_60s",
+      "root_exact_seconds": 60.023914600024,
+      "selected": {
+        "control": {
+          "action_key": [
+            "H",
+            [
+              [
+                13,
+                3,
+                "E",
+                false
+              ],
+              [
+                13,
+                4,
+                "E",
+                false
+              ],
+              [
+                13,
+                5,
+                "K",
+                false
+              ]
+            ]
+          ],
+          "exact_value": -194,
+          "regret": null,
+          "fallback": false
+        },
+        "treatment": {
+          "action_key": [
+            "H",
+            [
+              [
+                13,
+                3,
+                "E",
+                false
+              ],
+              [
+                13,
+                4,
+                "E",
+                false
+              ],
+              [
+                13,
+                5,
+                "K",
+                false
+              ]
+            ]
+          ],
+          "exact_value": -194,
+          "regret": null,
+          "fallback": false
+        }
+      },
+      "forced_pass_only": false,
+      "selected_score_rank": {
+        "control": 5,
+        "treatment": 5
+      },
+      "selected_exact_errors": {}
+    }
+  ]
+}

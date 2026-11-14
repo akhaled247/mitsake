@@ -627,7 +627,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--rollout-depth", type=int, default=None, help="1 | 2 | 4")
     parser.add_argument("--trials", type=int, default=None)
     parser.add_argument("--candidates", type=int, default=None)
-    parser.add_argument("--candidate-pool", choices=("equity", "equity_score_union", "strategic_action_abstraction"), default=None)
+    parser.add_argument("--candidate-pool", choices=("equity", "equity_score_union", "equity_score_union_capfill", "equity4_score8", "equity4_score8_budget96", "equity4_score8_capfill", "strategic_action_abstraction"), default=None)
     parser.add_argument("--ms-cap", type=float, default=None)
     parser.add_argument("--total-decision-deadline-ms", type=float, default=None)
     parser.add_argument("--search-decision-deadline-reserve-ms", type=float, default=None)
@@ -637,7 +637,7 @@ def main(argv: list[str] | None = None) -> int:
         choices=(
             "uniform", "observed_play_posterior", "counterfactual_choice_filter",
             "persistent_observed_play_smc", "resample_move_observed_play",
-            "draw_conditioned_observed_play",
+            "draw_conditioned_observed_play", "observed_play_softmax_posterior",
         ),
         default=None,
     )
@@ -654,7 +654,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--depth2-transition", choices=("legacy", "legal_state"), default=None)
     parser.add_argument("--depth2-rack-sampling", choices=("uniform", "bingo_stratified", "board_bingo_stratified"), default=None)
     parser.add_argument("--search-clock-policy", choices=("flat", "branch_complexity", "move_stability"), default=None)
-    parser.add_argument("--search-depth2-allocator", choices=("uniform", "puct_root", "progressive_widening", "uniform_total", "ucbv_root"), default=None)
+    parser.add_argument("--search-depth2-allocator", choices=("uniform", "puct_root", "progressive_widening", "uniform_total", "ucbv_root", "paired_sequential_halving"), default=None)
     parser.add_argument("--bingo-quiescence-extension", action="store_true")
     parser.add_argument("--bingo-threat-extension", action="store_true")
     parser.add_argument("--lead-flip-extension", action="store_true")

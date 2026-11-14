@@ -1,0 +1,29 @@
+{
+  "experiment_id": "M-439",
+  "status": "SOURCE_CONFIRMATION_NO_GO",
+  "seed_range": [20267500, 20267529],
+  "games_per_policy": 30,
+  "elapsed_seconds": 323.122,
+  "policies": {
+    "greedy": {"eligible_exact_rows": 61, "high_branch_rows": 10, "qualifying_groups": 9, "max_slate": 20},
+    "equity": {"eligible_exact_rows": 54, "high_branch_rows": 11, "qualifying_groups": 9, "max_slate": 24},
+    "frontier": {"eligible_exact_rows": 104, "high_branch_rows": 12, "qualifying_groups": 11, "max_slate": 18}
+  },
+  "paired_tests": {
+    "frontier_vs_greedy": {"frontier_only": 6, "control_only": 4, "p_one_sided_exact_mcnemar": 0.376953125, "p_holm_adjusted": 0.75390625},
+    "frontier_vs_equity": {"frontier_only": 8, "control_only": 6, "p_one_sided_exact_mcnemar": 0.395263671875, "p_holm_adjusted": 0.75390625}
+  },
+  "minimum_yield_gate": "FAIL: 11/30 < 12/30",
+  "integrity_public_summary_audit": "PASS",
+  "action_values_or_score_outcomes_analyzed": false,
+  "validation_test_accessed": false,
+  "strength_inference": false,
+  "decision": "Do not use frontier policy to generate a downstream M431 evaluation cohort. The high-branching position source remains unresolved; pursue a structurally different rack-mobility or direct state-synthesis mechanism before further collection.",
+  "artifacts": {
+    "preregistration": "M-439_frontier_source_replication_preregistration.md",
+    "implementation_freeze": "M-439_implementation_freeze.json",
+    "collection_manifest": "M-439_collection_manifest.json",
+    "public_audit": "M-439_public_audit.json",
+    "results": "M-439_frontier_source_replication_results.md"
+  }
+}

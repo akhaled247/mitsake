@@ -1,0 +1,41 @@
+{
+  "experiment_id": "M-537",
+  "attempt": "retry3",
+  "classification": "history replay parity and one-call inference feasibility only",
+  "inference_budget": 1,
+  "helper_sha256": "be2609729af20fd94bee4b2fee03f31b16ec2fba33e28a51cb2da31c69d689ca",
+  "cgp_sha256": "60270e194fcacae9718de05d4a51a4c8ba060a1a437f2831759cbd64fd20662d",
+  "gcg_sha256": "3594ca8fe1f75eda4e2e77966e68b34809e53ae8e9a2056733e5f5a1d2f8b8cc",
+  "validation": {
+    "return_code": 0,
+    "timed_out": false,
+    "elapsed_seconds": 0.11104039987549186,
+    "stdout": "HISTORY_PARITY: PASS events=9 onturn=0 bag=54\n",
+    "stderr": ""
+  },
+  "decision": {
+    "return_code": 0,
+    "timed_out": false,
+    "elapsed_seconds": 3.1093278999906033,
+    "stdout": "HISTORY_PARITY: PASS events=9 onturn=0 bag=54\nMETRICS_JSON:{\"bestplay_elapsed_ns\":3042098300,\"context_error\":\"context deadline exceeded\",\"inferred_racks\":267,\"inference\":{\"enabled\":true,\"prepare_attempted\":true,\"infer_attempted\":true,\"infer_elapsed_nanos\":694474900,\"sim_count\":1,\"exhaustive_total\":0,\"posterior_racks\":267,\"posterior_complete\":true},\"details\":\"1) 13F CENTRA(L)S (48.7%)  2) 15K N(A) (43.2%)  3) 14B (BE)N (42.1%)  4) 10L (Q)AT (41.8%)  ; iters = 23\"}\nPLAY: 13F CENTRA.S\n",
+    "stderr": ""
+  },
+  "history_parity_pass": true,
+  "telemetry": {
+    "bestplay_elapsed_ns": 3042098300,
+    "context_error": "context deadline exceeded",
+    "inferred_racks": 267,
+    "inference": {
+      "enabled": true,
+      "prepare_attempted": true,
+      "infer_attempted": true,
+      "infer_elapsed_nanos": 694474900,
+      "sim_count": 1,
+      "exhaustive_total": 0,
+      "posterior_racks": 267,
+      "posterior_complete": true
+    },
+    "details": "1) 13F CENTRA(L)S (48.7%)  2) 15K N(A) (43.2%)  3) 14B (BE)N (42.1%)  4) 10L (Q)AT (41.8%)  ; iters = 23"
+  },
+  "play": "13F CENTRA.S"
+}

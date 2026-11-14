@@ -84,6 +84,136 @@ def test_union_rank_parity_opening_and_midgame():
     assert len(keys) >= 2
 
 
+def test_union_capfill_preserves_union_root_order_opening_and_midgame():
+    lexicon = get_cached_lexicon(str(default_lexicon_path()))
+    opening = Game.load(str(OPENING), lexicon)
+    for view in (opening.public_view(0), build_after_one_greedy_opening(OPENING, lexicon).public_view(0)):
+        union_keys = _rank_keys(view, candidates=12, candidate_pool="equity_score_union")
+        capfill_keys = _rank_keys(view, candidates=12, candidate_pool="equity_score_union_capfill")
+        assert capfill_keys == union_keys
+
+
+def test_full_support_equity_reply_mode_uses_native_depth2(monkeypatch):
+    from scrabble_engine import native_bridge
+
+    lexicon = get_cached_lexicon(str(default_lexicon_path()))
+    opening = Game.load(str(OPENING), lexicon)
+    view = opening.public_view(0)
+    agent = SearchAgent(
+        seed=2026, candidates=12, trials=2, rollout_depth=2,
+        rollout_depth_ms_cap=500.0, exact_endgame=False,
+        candidate_pool="equity_score_union", reply_eval="equity_softmax_all",
+    )
+    assert agent._rust_rollout_eligible()
+    calls = []
+    native_choose = native_bridge.native_search_choose_depth2
+
+    def counted_native_choose(*args, **kwargs):
+        calls.append(True)
+        return native_choose(*args, **kwargs)
+
+    monkeypatch.setattr(native_bridge, "native_search_choose_depth2", counted_native_choose)
+    move = agent.choose(view)
+    legal = native_list_plays(view.board, view.rack, view.lexicon)
+    assert move.placement_key() in {candidate.placement_key() for candidate in legal}
+    stats = agent.last_stats
+    assert stats is not None
+    assert calls
+    assert stats.depth2_trials_full > 0
+
+
+def test_streaming_full_support_reply_mode_uses_native_depth2(monkeypatch):
+    from scrabble_engine import native_bridge
+
+    lexicon = get_cached_lexicon(str(default_lexicon_path()))
+    opening = Game.load(str(OPENING), lexicon)
+    view = opening.public_view(0)
+    agent = SearchAgent(
+        seed=203, candidates=12, trials=2, rollout_depth=2,
+        rollout_depth_ms_cap=500.0, exact_endgame=False,
+        candidate_pool="equity_score_union", reply_eval="equity_softmax_stream",
+    )
+    assert agent._rust_rollout_eligible()
+    calls = []
+    native_choose = native_bridge.native_search_choose_depth2
+
+    def counted_native_choose(*args, **kwargs):
+        calls.append(True)
+        return native_choose(*args, **kwargs)
+
+    monkeypatch.setattr(native_bridge, "native_search_choose_depth2", counted_native_choose)
+    move = agent.choose(view)
+    legal = native_list_plays(view.board, view.rack, view.lexicon)
+    assert move.placement_key() in {candidate.placement_key() for candidate in legal}
+    assert calls
+    assert agent.last_stats is not None
+    assert agent.last_stats.depth2_trials_full > 0
+
+
+def test_e4s8_pool_rank_parity_opening_and_midgame():
+    lexicon = get_cached_lexicon(str(default_lexicon_path()))
+    opening = Game.load(str(OPENING), lexicon)
+    for view in (opening.public_view(0), build_after_one_greedy_opening(OPENING, lexicon).public_view(0)):
+        keys = _rank_keys(view, candidates=12, candidate_pool="equity4_score8")
+        assert len(keys) <= 12
+        plays = native_list_plays(view.board, view.rack, view.lexicon)
+        expected = _rank_search_candidates(
+            plays, view, candidates=12, candidate_pool="equity4_score8"
+        )
+        assert keys == [move.placement_key() for move in expected]
+        adaptive_keys = _rank_keys(
+            view, candidates=12, candidate_pool="equity4_score8_budget96"
+        )
+        assert adaptive_keys == keys
+        capfill_keys = _rank_keys(
+            view, candidates=12, candidate_pool="equity4_score8_capfill"
+        )
+        assert capfill_keys == keys
+
+
+def test_budget96_native_requests_candidate_aware_trials():
+    lexicon = get_cached_lexicon(str(default_lexicon_path()))
+    view = build_after_one_greedy_opening(OPENING, lexicon).public_view(0)
+    agent = SearchAgent(
+        seed=31, candidates=12, trials=8, rollout_depth=2, exact_endgame=False,
+        candidate_pool="equity4_score8_budget96", rollout_depth_ms_cap=10_000.0,
+    )
+    move = agent.choose(view)
+    expected = native_rank_search_candidates(
+        view, candidates=12, candidate_pool="equity4_score8_budget96"
+    )
+    assert move.placement_key() in {m.placement_key() for m in native_list_plays(
+        view.board, view.rack, view.lexicon
+    )}
+    visits = agent.last_stats.depth2_candidate_visits
+    assert len(visits) == len(expected)
+    assert set(visits) == {(12 * 8 + len(expected) - 1) // len(expected)}
+
+
+@pytest.mark.parametrize("candidate_pool", ["equity4_score8_capfill", "equity_score_union_capfill"])
+def test_capfill_native_reports_actual_balanced_visits(candidate_pool):
+    lexicon = get_cached_lexicon(str(default_lexicon_path()))
+    view = build_after_one_greedy_opening(OPENING, lexicon).public_view(0)
+    agent = SearchAgent(
+        seed=32, candidates=12, trials=8, rollout_depth=2, exact_endgame=False,
+        candidate_pool=candidate_pool, rollout_depth_ms_cap=150.0,
+    )
+    move = agent.choose(view)
+    expected = native_rank_search_candidates(
+        view, candidates=12, candidate_pool=candidate_pool
+    )
+    assert move.placement_key() in {m.placement_key() for m in native_list_plays(
+        view.board, view.rack, view.lexicon
+    )}
+    stats = agent.last_stats
+    assert stats is not None
+    visits = stats.depth2_candidate_visits
+    assert len(visits) == len(expected)
+    assert sum(visits) > 0
+    assert max(visits) - min(visits) <= 1
+    assert sum(visits) == stats.depth2_trials_full + stats.depth2_trials_fallback_depth1
+
+
 def test_union_rank_parity_for_top_two_24_root_pool():
     lexicon = get_cached_lexicon(str(default_lexicon_path()))
     opening = Game.load(str(OPENING), lexicon)

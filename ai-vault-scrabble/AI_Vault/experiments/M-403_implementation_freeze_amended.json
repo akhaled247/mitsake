@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "experiment_id": "M-403",
+  "revision": "amended-resume-before-first-measured-pair",
+  "purpose": "Freeze timing diagnostic after runner telemetry failure; only treatment warmup remains, then 25 original paired decisions.",
+  "procedure": {
+    "states": 5,
+    "repetitions_per_state": 5,
+    "measured_pairs": 25,
+    "warmups_total": 2,
+    "prior_control_warmup_consumed": true,
+    "resume_treatment_warmup": true,
+    "whole_run_cap_seconds": 600,
+    "decision_deadline_ms": 6000,
+    "reserve_ms": 250,
+    "models": [
+      "uniform",
+      "observed_play_softmax_posterior"
+    ],
+    "seed_stream": "M403:seed:game_index:turn_index:repetition",
+    "candidate_pool": "equity_score_union; requested candidates=12; actual ranked pool recorded per state by count/hash",
+    "output_excludes_move_identities": true
+  },
+  "pre_evaluation_checks": {
+    "py_compile": true,
+    "valid_states": 5,
+    "candidate_metadata_preflight_calls": 0,
+    "measured_pairs_before_freeze": 0,
+    "failed_attempt_manifest_rows": 1,
+    "failed_attempt_pair_rows": 0
+  },
+  "files": [
+    {
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-403_identical_state_compute_preregistration.md",
+      "sha256": "cfc651c41a28b7937411ea820115b5e08aad001efdd87142e249a34115697918"
+    },
+    {
+      "path": "ai-vault-scrabble/AI_Vault/experiments/traces/M-402_control_screen_20267100.jsonl",
+      "sha256": "3b5e6370bd4705a0d7fb9a2d20eb994af3a9966db8da1322b0898b185efe94a1"
+    },
+    {
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-310_live_data_audit_20267100_M402_control.json",
+      "sha256": "2ab584e27406a060b4b8a4b345be879f2c44eefaed01e3367e05eb518bf684f2"
+    },
+    {
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-403_identical_state_compute_results.json.progress.jsonl",
+      "sha256": "33f4f20e287a2491de42bafe54af2b3b5769d60e27a385ab4476a08a85e89775"
+    },
+    {
+      "path": "mitsake/scripts/m403_identical_state_compute_diagnostic.py",
+      "sha256": "0397e71dee3e7dec3ad6b928e5c5213a26f9eaf240680eb1cdec20a1e940d63e"
+    },
+    {
+      "path": "mitsake/scripts/m310_candidate_audit.py",
+      "sha256": "bf6af16954ffb99bebd02ad61e1ded91dacc4fa785228ed4aeea69dd08163f7a"
+    },
+    {
+      "path": "mitsake/scripts/m312_posterior_phase_audit.py",
+      "sha256": "e12797b1845ed3c29bd8093e94c2c26fa8c5ad239e38e79c96139982653fd37d"
+    },
+    {
+      "path": "mitsake/scrabble_engine/agents.py",
+      "sha256": "c5835729f82cccd3ea9b8c9c31400a6fc61c8cf632b87986881e7df099d51877"
+    },
+    {
+      "path": "mitsake/scrabble_engine/native_bridge.py",
+      "sha256": "f8ed4f05178ad4ecaaf8ec7dff5f3edab844a424ff33c20f262340c349098a84"
+    },
+    {
+      "path": "mitsake/scrabble_engine/opponent_belief.py",
+      "sha256": "4a8f43380d1ef389e795843c0499b63f82b0cc9f12aa5754e436a39c1b98f751"
+    },
+    {
+      "path": "mitsake/scrabble_engine/search_stats.py",
+      "sha256": "40c3ad68eabfcbbe7ffcde9e23d579946aa1a99b0bce71ab39d702104f37a7e5"
+    },
+    {
+      "path": "mitsake/scrabble_engine/search_sampling.py",
+      "sha256": "a1162e138d39ff03a99397e230d144486ae7ff7a4fc7d462c4e4ca1eeec5acfc"
+    },
+    {
+      "path": "mitsake/scrabble_native/src/lib.rs",
+      "sha256": "2e797fd1ccb1fd458c8277391319044d64faf123d22d18471a0d54212106090d"
+    },
+    {
+      "path": "mitsake/.venv/Lib/site-packages/scrabble_native/__init__.py",
+      "sha256": "b9fe3702d508f4551ff983392c5d74e5e56395e80146a298f8a1a149d9f2038b"
+    },
+    {
+      "path": "mitsake/.venv/Lib/site-packages/scrabble_native/scrabble_native.cp313-win_amd64.pyd",
+      "sha256": "13f62979015b316690c8fc185604088da9539d24dd5907c5963cb0794cc5ae26"
+    },
+    {
+      "path": "mitsake/lexicons/nwl23.txt",
+      "sha256": "fe303b9bee29cfe56415913e8c16bdc7c457631297bb1b74d242b16461dd540b"
+    }
+  ]
+}

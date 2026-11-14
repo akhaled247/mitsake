@@ -1,0 +1,90 @@
+{
+    "experiment":  "M-472",
+    "frozen_at_utc":  "2026-11-12T12:26:11Z",
+    "diagnostic_only":  true,
+    "seed":  20268141,
+    "master_seed":  "4d34373200000000000000000000000000000000000000000000000000000000",
+    "helper_seed_derivation":  "SHA256(mitsake-macondo-cgp-seed-v1 NUL || master bytes || NUL || CGP.strip UTF-8)",
+    "helper":  ".tools/macondo-cgp-bot-seeded.exe",
+    "bot_code":  "SIMMING_BOT",
+    "sim_threads":  1,
+    "calls":  3,
+    "timeout_seconds":  2,
+    "artifacts":  [
+                      {
+                          "path":  "ai-vault-scrabble/AI_Vault/experiments/M-472_seeded_helper_repro_preregistration.md",
+                          "bytes":  2834,
+                          "sha256":  "af707270875bb8680923b3fc26d94acbdd2eac894513ffe9a805859071a7c3fc"
+                      },
+                      {
+                          "path":  "ai-vault-scrabble/AI_Vault/experiments/M-472_seed_reservation.md",
+                          "bytes":  408,
+                          "sha256":  "30dc9bdd83d711b964ac504bea229112b29cdf3869488cd379156e016aa79319"
+                      },
+                      {
+                          "path":  "ai-vault-scrabble/AI_Vault/experiments/M-471_runtime_provenance_erratum.md",
+                          "bytes":  2419,
+                          "sha256":  "381f9b2ce8616a61d50c627081d85c31f12d6d3f3c4399016eb141ae6a419d1c"
+                      },
+                      {
+                          "path":  "mitsake/scripts/m472_seeded_macondo_repro.py",
+                          "bytes":  3243,
+                          "sha256":  "723fd415457ce830f51049caa32b0fd8b693e386f6764c2d54ee6f3b48f0a138"
+                      },
+                      {
+                          "path":  "mitsake/scrabble_engine/macondo_client.py",
+                          "bytes":  8233,
+                          "sha256":  "3be4c206180a6614fe85f854045925b2337d16d6ce244bd7a46a67f22764fbab"
+                      },
+                      {
+                          "path":  "mitsake/scrabble_engine/macondo_opponents.py",
+                          "bytes":  8520,
+                          "sha256":  "a5e25a26516f5ea99f5e0bf65049ceec3cc68c0212409cceebd82692e8877666"
+                      },
+                      {
+                          "path":  "mitsake/tests/test_macondo_cgp_bot.py",
+                          "bytes":  6394,
+                          "sha256":  "75fd201c4d494336bb099a6c0f812132f6c08f463ac9dd0bb64e01179ed8805c"
+                      },
+                      {
+                          "path":  "mitsake/cmd/macondo-cgp-bot/main.go",
+                          "bytes":  4811,
+                          "sha256":  "174da073353673b1a7eca74342e6c16f0af1ff5cecf197b5db17680a320cab0e"
+                      },
+                      {
+                          "path":  "mitsake/cmd/macondo-cgp-bot/go.mod",
+                          "bytes":  2498,
+                          "sha256":  "48fd6c01597daa38c136841e93e6ec4e27ddb05191170b13fbf68905c0c62b73"
+                      },
+                      {
+                          "path":  "mitsake/cmd/macondo-cgp-bot/go.sum",
+                          "bytes":  47132,
+                          "sha256":  "e42baec2fea91e84a1d12b322b0d5784c91baa774f88734d635a1dd66ee8bdd0"
+                      },
+                      {
+                          "path":  "mitsake/third_party/frand-seedable/frand.go",
+                          "bytes":  7599,
+                          "sha256":  "46c9ee707ef909d0b23a5bcc098e76dfbd5e92307446206847e947a88078d94d"
+                      },
+                      {
+                          "path":  ".tools/macondo-cgp-bot.exe",
+                          "bytes":  39227904,
+                          "sha256":  "ac5aced7a012e834bdc17396c8f4d0b2846df1798d6605f2a7eaec4883b91264"
+                      },
+                      {
+                          "path":  ".tools/macondo-cgp-bot-seeded.exe",
+                          "bytes":  39232512,
+                          "sha256":  "e068ae35a64d9536e2f6e5c3a819c891fba80630a864df64ccbe6ae3eb2eb19c"
+                      },
+                      {
+                          "path":  ".tools/macondo-v0.13.8/data/lexica/NWL23.wmp",
+                          "bytes":  128361169,
+                          "sha256":  "214a46d74fb6540fec309c4181b14ebd8f1c019cec76d7373d3c412cb08fc187"
+                      },
+                      {
+                          "path":  ".tools/macondo-v0.13.8/data/lexica/gaddag/NWL23.kwg",
+                          "bytes":  4719596,
+                          "sha256":  "3e74af981fdd974e107283f686da0fe4b7ec84ad0d825d444330c338c33b91ba"
+                      }
+                  ]
+}

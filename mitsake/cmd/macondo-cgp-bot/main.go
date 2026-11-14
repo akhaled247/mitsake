@@ -4,6 +4,8 @@ package main
 
 import (
 	"context"
+	"crypto/sha256"
+	"encoding/hex"
 	"fmt"
 	"os"
 	"path/filepath"
@@ -12,6 +14,7 @@ import (
 	"time"
 
 	"github.com/rs/zerolog"
+	"lukechampine.com/frand"
 
 	aibot "github.com/domino14/macondo/ai/bot"
 	"github.com/domino14/macondo/cgp"
@@ -54,6 +57,19 @@ func run() error {
 	}
 	cgpstr := strings.TrimSpace(string(cgpBytes))
 
+	seedText := strings.TrimSpace(os.Getenv("MACONDO_BOT_SEED"))
+	var helperSeed [32]byte
+	if seedText != "" {
+		seedBytes, err := hex.DecodeString(seedText)
+		if err != nil || len(seedBytes) != len(helperSeed) {
+			return fmt.Errorf("MACONDO_BOT_SEED must be exactly 64 hex characters")
+		}
+		copy(helperSeed[:], seedBytes)
+		// Seed before loading Macondo state: global frand draws may happen during
+		// lexicon, hash-table, or bot initialization.
+		frand.SeedGlobal(helperSeed[:])
+	}
+
 	botCodeStr := strings.TrimSpace(os.Getenv("MACONDO_BOT_CODE"))
 	if botCodeStr == "" && len(os.Args) > 2 {
 		botCodeStr = os.Args[2]
@@ -83,6 +99,11 @@ func run() error {
 	g, err := cgp.ParseCGP(cfg, cgpstr)
 	if err != nil {
 		return err
+	}
+	if seedText != "" {
+		bagMaterial := append(append([]byte(nil), helperSeed[:]...), []byte("macondo-bag-v1")...)
+		bagSeed := sha256.Sum256(bagMaterial)
+		g.Game.SeedBag(bagSeed)
 	}
 
 	hardTimeLimitSec := defaultHardTimeLimitSec
@@ -114,7 +135,15 @@ func run() error {
 	ctx, cancel := context.WithTimeout(context.Background(), time.Duration(maxTime)*time.Second)
 	defer cancel()
 
-	conf := &aibot.BotConfig{Config: *cfg, MinSimPlies: 5, UseOppRacksInAnalysis: true}
+	simThreads := 0
+	if threadText := strings.TrimSpace(os.Getenv("MACONDO_BOT_SIM_THREADS")); threadText != "" {
+		threads, err := strconv.Atoi(threadText)
+		if err != nil || threads < 1 {
+			return fmt.Errorf("MACONDO_BOT_SIM_THREADS must be a positive integer")
+		}
+		simThreads = threads
+	}
+	conf := &aibot.BotConfig{Config: *cfg, MinSimPlies: 5, SimThreads: simThreads, UseOppRacksInAnalysis: true}
 	tp, err := aibot.NewBotTurnPlayerFromGame(g.Game, conf, pb.BotRequest_BotCode(botCode))
 	if err != nil {
 		return err

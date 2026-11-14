@@ -1,0 +1,4589 @@
+{
+  "schema_version": 1,
+  "experiment_id": "M-363",
+  "complete": true,
+  "purpose": "independent endgame iteration-salvage diagnostic; not full-game strength evidence",
+  "trace_sha256": "79f3639eb78eacb648f5c137f966b8a49e4c5db4d131a13941e6eb1a22d2fb1f",
+  "panel_sha256": "4d0be46cd68f2acd3d6357f3be0ff9815f520c8e80c24a6d9626ea8472a49b95",
+  "integrity_sha256": "6a71101c8702e3c20f3115f3549f135393e18b07810deae238235733733e2557",
+  "script_sha256": "2a48bcdb6c371bae5c5710c69b14cc96adea515dceda28a4a92aeaf1ea1dd534",
+  "eligible_positions": 11,
+  "eligible_by_tiles": {
+    "7": 3,
+    "8": 8
+  },
+  "eligible_games": 11,
+  "positions_with_exact_root": 10,
+  "evaluable_paired_positions": 9,
+  "treatment_mean_regret": 0.1,
+  "control_mean_regret": 0.1111111111111111,
+  "immediate_score_mean_regret": 7,
+  "mean_paired_treatment_minus_control_regret": 0,
+  "paired_game_cluster_bootstrap_95_ci": [
+    0.0,
+    0.0
+  ],
+  "mean_treatment_completed_fraction": 1.0,
+  "treatment_action_completion_fraction": 1.0,
+  "exact_calls": 29,
+  "wall_seconds": 294.4852044999134,
+  "positions": [
+    {
+      "key": [
+        20266323,
+        4,
+        24
+      ],
+      "tiles": 7,
+      "game_index": 4,
+      "exact_root_value": 75,
+      "exact_root_nodes": 12913,
+      "exact_root_seconds": 5.960576599929482,
+      "exact_best_action_key": [
+        "V",
+        [
+          [
+            0,
+            3,
+            "H",
+            false
+          ],
+          [
+            2,
+            3,
+            "E",
+            false
+          ],
+          [
+            3,
+            3,
+            "R",
+            false
+          ]
+        ]
+      ],
+      "exact_best_natural_top8": true,
+      "candidate_count": 8,
+      "observed_in_top8": true,
+      "control_completed_actions": 8,
+      "treatment_completed_actions": 8,
+      "control_completed_fraction": 1.0,
+      "treatment_completed_fraction": 1.0,
+      "control_depth_counts": {
+        "3": 6,
+        "0": 2
+      },
+      "treatment_depth_counts": {
+        "3": 6,
+        "0": 2
+      },
+      "control": {
+        "action_key": [
+          "V",
+          [
+            [
+              0,
+              3,
+              "H",
+              false
+            ],
+            [
+              2,
+              3,
+              "E",
+              false
+            ],
+            [
+              3,
+              3,
+              "R",
+              false
+            ]
+          ]
+        ],
+        "exact_value": 75,
+        "exact_nodes": 0,
+        "regret": 0
+      },
+      "treatment": {
+        "action_key": [
+          "V",
+          [
+            [
+              0,
+              3,
+              "H",
+              false
+            ],
+            [
+              2,
+              3,
+              "E",
+              false
+            ],
+            [
+              3,
+              3,
+              "R",
+              false
+            ]
+          ]
+        ],
+        "exact_value": 75,
+        "exact_nodes": 0,
+        "regret": 0
+      },
+      "immediate_score": {
+        "action_key": [
+          "H",
+          [
+            [
+              2,
+              2,
+              "E",
+              false
+            ],
+            [
+              2,
+              3,
+              "H",
+              false
+            ]
+          ]
+        ],
+        "exact_value": 55,
+        "exact_nodes": 92,
+        "regret": 20
+      },
+      "observed": {
+        "action_key": [
+          "H",
+          [
+            [
+              2,
+              2,
+              "E",
+              false
+            ],
+            [
+              2,
+              3,
+              "H",
+              false
+            ]
+          ]
+        ],
+        "exact_value": 55,
+        "exact_nodes": 92,
+        "regret": 20
+      },
+      "failed_forced_exact_solves": [],
+      "actions": [
+        {
+          "action_key": [
+            "H",
+            [
+              [
+                2,
+                2,
+                "E",
+                false
+              ],
+              [
+                2,
+                3,
+                "H",
+                false
+              ]
+            ]
+          ],
+          "score": 23,
+          "control": {
+            "value": 55,
+            "depth": 3,
+            "nodes": 796,
+            "elapsed_ms": 61.2096
+          },
+          "treatment": {
+            "value": 55,
+            "depth": 3,
+            "nodes": 796,
+            "elapsed_ms": 92.7216
+          }
+        },
+        {
+          "action_key": [
+            "V",
+            [
+              [
+                0,
+                3,
+                "H",
+                false
+              ],
+              [
+                2,
+                3,
+                "E",
+                false
+              ],
+              [
+                3,
+                3,
+                "R",
+                false
+              ]
+            ]
+          ],
+          "score": 22,
+          "control": {
+            "value": 75,
+            "depth": 0,
+            "nodes": 0,
+            "elapsed_ms": 0.0043
+          },
+          "treatment": {
+            "value": 75,
+            "depth": 0,
+            "nodes": 0,
+            "elapsed_ms": 0.0043
+          }
+        },
+        {
+          "action_key": [
+            "V",
+            [
+              [
+                13,
+                13,
+                "E",
+                false
+              ],
+              [
+                14,
+                13,
+                "H",
+                false
+              ]
+            ]
+          ],
+          "score": 20,
+          "control": {
+            "value": 52,
+            "depth": 3,
+            "nodes": 1434,
+            "elapsed_ms": 132.84570000000002
+          },
+          "treatment": {
+            "value": 52,
+            "depth": 3,
+            "nodes": 1434,
+            "elapsed_ms": 146.8587
+          }
+        },
+        {
+          "action_key": [
+            "H",
+            [
+              [
+                13,
+                13,
+                "E",
+                false
+              ],
+              [
+                13,
+                14,
+                "H",
+                false
+              ]
+            ]
+          ],
+          "score": 18,
+          "control": {
+            "value": 50,
+            "depth": 3,
+            "nodes": 1381,
+            "elapsed_ms": 115.8194
+          },
+          "treatment": {
+            "value": 50,
+            "depth": 3,
+            "nodes": 1381,
+            "elapsed_ms": 169.6479
+          }
+        },
+        {
+          "action_key": [
+            "H",
+            [
+              [
+                2,
+                7,
+                "H",
+                false
+              ],
+              [
+                2,
+                8,
+                "E",
+                false
+              ],
+              [
+                2,
+                9,
+                "R",
+                false
+              ]
+            ]
+          ],
+          "score": 15,
+          "control": {
+            "value": 68,
+            "depth": 0,
+            "nodes": 0,
+            "elapsed_ms": 0.004
+          },
+          "treatment": {
+            "value": 68,
+            "depth": 0,
+            "nodes": 0,
+            "elapsed_ms": 0.0263
+          }
+        },
+        {
+          "action_key": [
+            "H",
+            [
+              [
+                2,
+                2,
+                "E",
+                false
+              ],
+              [
+                2,
+                3,
+                "R",
+                false
+              ]
+            ]
+          ],
+          "score": 14,
+          "control": {
+            "value": 51,
+            "depth": 3,
+            "nodes": 740,
+            "elapsed_ms": 70.14529999999999
+          },
+          "treatment": {
+            "value": 51,
+            "depth": 3,
+            "nodes": 740,
+            "elapsed_ms": 93.7697
+          }
+        },
+        {
+          "action_key": [
+            "V",
+            [
+              [
+                13,
+                13,
+                "E",
+                false
+              ],
+              [
+                14,
+                13,
+                "R",
+                false
+              ]
+            ]
+          ],
+          "score": 14,
+          "control": {
+            "value": 52,
+            "depth": 3,
+            "nodes": 1440,
+            "elapsed_ms": 149.2323
+          },
+          "treatment": {
+            "value": 52,
+            "depth": 3,
+            "nodes": 1440,
+            "elapsed_ms": 164.93779999999998
+          }
+        },
+        {
+          "action_key": [
+            "H",
+            [
+              [
+                2,
+                7,
+                "H",
+                false
+              ],
+              [
+                2,
+                8,
+                "E",
+                false
+              ]
+            ]
+          ],
+          "score": 14,
+          "control": {
+            "value": 46,
+            "depth": 3,
+            "nodes": 1573,
+            "elapsed_ms": 169.7263
+          },
+          "treatment": {
+            "value": 46,
+            "depth": 3,
+            "nodes": 1573,
+            "elapsed_ms": 162.506
+          }
+        }
+      ]
+    },
+    {
+      "key": [
+        20266325,
+        6,
+        22
+      ],
+      "tiles": 8,
+      "game_index": 6,
+      "exact_root_value": -203,
+      "exact_root_nodes": 63138,
+      "exact_root_seconds": 11.397037299815565,
+      "exact_best_action_key": [
+        "V",
+        [
+          [
+            1,
+            13,
+            "U",
+            false
+          ],
+          [
+            2,
+            13,
+            "B",
+            false
+          ],
+          [
+            3,
+            13,
+            "E",
+            false
+          ]
+        ]
+      ],
+      "exact_best_natural_top8": true,
+      "candidate_count": 8,
+      "observed_in_top8": true,
+      "control_completed_actions": 0,
+      "treatment_completed_actions": 8,
+      "control_completed_fraction": 0.0,
+      "treatment_completed_fraction": 1.0,
+      "control_depth_counts": {
+        "1": 5,
+        "2": 3
+      },
+      "treatment_depth_counts": {
+        "1": 6,
+        "2": 2
+      },
+      "control": null,
+      "treatment": {
+        "action_key": [
+          "V",
+          [
+            [
+              1,
+              13,
+              "U",
+              false
+            ],
+            [
+              2,
+              13,
+              "B",
+              false
+            ],
+            [
+              3,
+              13,
+              "E",
+              false
+            ]
+          ]
+        ],
+        "exact_value": -203,
+        "exact_nodes": 560,
+        "regret": 0
+      },
+      "immediate_score": {
+        "action_key": [
+          "H",
+          [
+            [
+              0,
+              6,
+              "E",
+              false
+            ],
+            [
+              0,
+              8,
+              "B",
+              false
+            ]
+          ]
+        ],
+        "exact_value": -210,
+        "exact_nodes": 15472,
+        "regret": 7
+      },
+      "observed": {
+        "action_key": [
+          "V",
+          [
+            [
+              1,
+              13,
+              "U",
+              false
+            ],
+            [
+              2,
+              13,
+              "B",
+              false
+            ],
+            [
+              3,
+              13,
+              "E",
+              false
+            ]
+          ]
+        ],
+        "exact_value": -203,
+        "exact_nodes": 560,
+        "regret": 0
+      },
+      "failed_forced_exact_solves": [],
+      "actions": [
+        {
+          "action_key": [
+            "H",
+            [
+              [
+                0,
+                6,
+                "E",
+                false
+              ],
+              [
+                0,
+                8,
+                "B",
+                false
+              ]
+            ]
+          ],
+          "score": 16,
+          "control": {
+            "value": null,
+            "depth": 1,
+            "nodes": 1364,
+            "elapsed_ms": 250.15910000000002
+          },
+          "treatment": {
+            "value": -216,
+            "depth": 1,
+            "nodes": 1368,
+            "elapsed_ms": 250.30419999999998
+          }
+        },
+        {
+          "action_key": [
+            "V",
+            [
+              [
+                5,
+                13,
+                "B",
+                false
+              ],
+              [
+                6,
+                13,
+                "E",
+                false
+              ]
+            ]
+          ],
+          "score": 14,
+          "control": {
+            "value": null,
+            "depth": 1,
+            "nodes": 1142,
+            "elapsed_ms": 250.31300000000002
+          },
+          "treatment": {
+            "value": -218,
+            "depth": 1,
+            "nodes": 1129,
+            "elapsed_ms": 250.18629999999996
+          }
+        },
+        {
+          "action_key": [
+            "V",
+            [
+              [
+                5,
+                13,
+                "B",
+                false
+              ],
+              [
+                6,
+                13,
+                "I",
+                false
+              ]
+            ]
+          ],
+          "score": 14,
+          "control": {
+            "value": null,
+            "depth": 2,
+            "nodes": 2270,
+            "elapsed_ms": 250.38070000000002
+          },
+          "treatment": {
+            "value": -211,
+            "depth": 2,
+            "nodes": 1890,
+            "elapsed_ms": 250.22489999999996
+          }
+        },
+        {
+          "action_key": [
+            "V",
+            [
+              [
+                13,
+                13,
+                "I",
+                false
+              ],
+              [
+                14,
+                13,
+                "B",
+                false
+              ]
+            ]
+          ],
+          "score": 14,
+          "control": {
+            "value": null,
+            "depth": 2,
+            "nodes": 1793,
+            "elapsed_ms": 251.3304
+          },
+          "treatment": {
+            "value": -210,
+            "depth": 1,
+            "nodes": 1564,
+            "elapsed_ms": 250.217
+          }
+        },
+        {
+          "action_key": [
+            "V",
+            [
+              [
+                1,
+                13,
+                "U",
+                false
+              ],
+              [
+                2,
+                13,
+                "B",
+                false
+              ],
+              [
+                3,
+                13,
+                "E",
+                false
+              ]
+            ]
+          ],
+          "score": 12,
+          "control": {
+            "value": null,
+            "depth": 2,
+            "nodes": 1798,
+            "elapsed_ms": 250.38230000000001
+          },
+          "treatment": {
+            "value": -203,
+            "depth": 2,
+            "nodes": 2019,
+            "elapsed_ms": 250.33509999999998
+          }
+        },
+        {
+          "action_key": [
+            "H",
+            [
+              [
+                9,
+                11,
+                "I",
+                false
+              ]
+            ]
+          ],
+          "score": 11,
+          "control": {
+            "value": null,
+            "depth": 1,
+            "nodes": 1339,
+            "elapsed_ms": 250.3027
+          },
+          "treatment": {
+            "value": -219,
+            "depth": 1,
+            "nodes": 1303,
+            "elapsed_ms": 250.85970000000003
+          }
+        },
+        {
+          "action_key": [
+            "V",
+            [
+              [
+                1,
+                13,
+                "I",
+                false
+              ],
+              [
+                2,
+                13,
+                "B",
+                false
+              ]
+            ]
+          ],
+          "score": 10,
+          "control": {
+            "value": null,
+            "depth": 1,
+            "nodes": 1215,
+            "elapsed_ms": 250.56089999999998
+          },
+          "treatment": {
+            "value": -222,
+            "depth": 1,
+            "nodes": 1216,
+            "elapsed_ms": 250.1356
+          }
+        },
+        {
+          "action_key": [
+            "V",
+            [
+              [
+                12,
+                8,
+                "B",
+                false
+              ],
+              [
+                13,
+                8,
+                "E",
+                false
+              ]
+            ]
+          ],
+          "score": 9,
+          "control": {
+            "value": null,
+            "depth": 1,
+            "nodes": 1346,
+            "elapsed_ms": 250.36249999999998
+          },
+          "treatment": {
+            "value": -223,
+            "depth": 1,
+            "nodes": 1252,
+            "elapsed_ms": 250.2103
+          }
+        }
+      ]
+    },
+    {
+      "key": [
+        20266335,
+        16,
+        24
+      ],
+      "tiles": 7,
+      "game_index": 16,
+      "exact_root_value": -65,
+      "exact_root_nodes": 261655,
+      "exact_root_seconds": 23.828518899856135,
+      "exact_best_action_key": [
+        "H",
+        [
+          [
+            11,
+            7,
+            "S",
+            false
+          ],
+          [
+            11,
+            8,
+            "A",
+            false
+          ],
+          [
+            11,
+            9,
+            "N",
+            false
+          ]
+        ]
+      ],
+      "exact_best_natural_top8": true,
+      "candidate_count": 8,
+      "observed_in_top8": true,
+      "control_completed_actions": 6,
+      "treatment_completed_actions": 8,
+      "control_completed_fraction": 0.75,
+      "treatment_completed_fraction": 1.0,
+      "control_depth_counts": {
+        "3": 6,
+        "2": 2
+      },
+      "treatment_depth_counts": {
+        "3": 7,
+        "2": 1
+      },
+      "control": {
+        "action_key": [
+          "H",
+          [
+            [
+              11,
+              7,
+              "S",
+              false
+            ],
+            [
+              11,
+              8,
+              "A",
+              false
+            ],
+            [
+              11,
+              9,
+              "N",
+              false
+            ]
+          ]
+        ],
+        "exact_value": -65,
+        "exact_nodes": 81,
+        "regret": 0
+      },
+      "treatment": {
+        "action_key": [
+          "H",
+          [
+            [
+              11,
+              7,
+              "S",
+              false
+            ],
+            [
+              11,
+              8,
+              "A",
+              false
+            ],
+            [
+              11,
+              9,
+              "N",
+              false
+            ]
+          ]
+        ],
+        "exact_value": -65,
+        "exact_nodes": 81,
+        "regret": 0
+      },
+      "immediate_score": {
+        "action_key": [
+          "H",
+          [
+            [
+              11,
+              7,
+              "S",
+              false
+            ],
+            [
+              11,
+              8,
+              "A",
+              false
+            ],
+            [
+              11,
+              9,
+              "N",
+              false
+            ]
+          ]
+        ],
+        "exact_value": -65,
+        "exact_nodes": 81,
+        "regret": 0
+      },
+      "observed": {
+        "action_key": [
+          "H",
+          [
+            [
+              11,
+              7,
+              "S",
+              false
+            ],
+            [
+              11,
+              8,
+              "I",
+              false
+            ],
+            [
+              11,
+              9,
+              "N",
+              false
+            ]
+          ]
+        ],
+        "exact_value": -65,
+        "exact_nodes": 87,
+        "regret": 0
+      },
+      "failed_forced_exact_solves": [],
+      "actions": [
+        {
+          "action_key": [
+            "H",
+            [
+              [
+                11,
+                7,
+                "S",
+                false
+              ],
+              [
+                11,
+                8,
+                "A",
+                false
+              ],
+              [
+                11,
+                9,
+                "N",
+                false
+              ]
+            ]
+          ],
+          "score": 19,
+          "control": {
+            "value": -65,
+            "depth": 3,
+            "nodes": 536,
+            "elapsed_ms": 60.4634
+          },
+          "treatment": {
+            "value": -65,
+            "depth": 3,
+            "nodes": 536,
+            "elapsed_ms": 43.6397
+          }
+        },
+        {
+          "action_key": [
+            "H",
+            [
+              [
+                11,
+                7,
+                "S",
+                false
+              ],
+              [
+                11,
+                8,
+                "I",
+                false
+              ],
+              [
+                11,
+                9,
+                "N",
+                false
+              ]
+            ]
+          ],
+          "score": 19,
+          "control": {
+            "value": -65,
+            "depth": 3,
+            "nodes": 617,
+            "elapsed_ms": 61.3255
+          },
+          "treatment": {
+            "value": -65,
+            "depth": 3,
+            "nodes": 617,
+            "elapsed_ms": 63.914
+          }
+        },
+        {
+          "action_key": [
+            "H",
+            [
+              [
+                3,
+                14,
+                "S",
+                false
+              ]
+            ]
+          ],
+          "score": 16,
+          "control": {
+            "value": null,
+            "depth": 2,
+            "nodes": 1634,
+            "elapsed_ms": 250.22109999999998
+          },
+          "treatment": {
+            "value": -69,
+            "depth": 3,
+            "nodes": 1867,
+            "elapsed_ms": 225.866
+          }
+        },
+        {
+          "action_key": [
+            "H",
+            [
+              [
+                11,
+                7,
+                "S",
+                false
+              ],
+              [
+                11,
+                8,
+                "I",
+                false
+              ]
+            ]
+          ],
+          "score": 13,
+          "control": {
+            "value": null,
+            "depth": 2,
+            "nodes": 1754,
+            "elapsed_ms": 250.1154
+          },
+          "treatment": {
+            "value": -72,
+            "depth": 2,
+            "nodes": 2104,
+            "elapsed_ms": 250.2001
+          }
+        },
+        {
+          "action_key": [
+            "H",
+            [
+              [
+                3,
+                1,
+                "A",
+                false
+              ]
+            ]
+          ],
+          "score": 13,
+          "control": {
+            "value": -72,
+            "depth": 3,
+            "nodes": 866,
+            "elapsed_ms": 148.04
+          },
+          "treatment": {
+            "value": -72,
+            "depth": 3,
+            "nodes": 866,
+            "elapsed_ms": 148.75730000000001
+          }
+        },
+        {
+          "action_key": [
+            "V",
+            [
+              [
+                4,
+                10,
+                "S",
+                false
+              ],
+              [
+                6,
+                10,
+                "N",
+                false
+              ]
+            ]
+          ],
+          "score": 12,
+          "control": {
+            "value": -70,
+            "depth": 3,
+            "nodes": 1810,
+            "elapsed_ms": 155.1909
+          },
+          "treatment": {
+            "value": -70,
+            "depth": 3,
+            "nodes": 1810,
+            "elapsed_ms": 130.6274
+          }
+        },
+        {
+          "action_key": [
+            "V",
+            [
+              [
+                9,
+                4,
+                "N",
+                false
+              ],
+              [
+                12,
+                4,
+                "S",
+                false
+              ]
+            ]
+          ],
+          "score": 11,
+          "control": {
+            "value": -72,
+            "depth": 3,
+            "nodes": 1431,
+            "elapsed_ms": 150.1528
+          },
+          "treatment": {
+            "value": -72,
+            "depth": 3,
+            "nodes": 1431,
+            "elapsed_ms": 137.148
+          }
+        },
+        {
+          "action_key": [
+            "V",
+            [
+              [
+                12,
+                0,
+                "S",
+                false
+              ],
+              [
+                13,
+                0,
+                "A",
+                false
+              ]
+            ]
+          ],
+          "score": 11,
+          "control": {
+            "value": -72,
+            "depth": 3,
+            "nodes": 778,
+            "elapsed_ms": 73.5475
+          },
+          "treatment": {
+            "value": -72,
+            "depth": 3,
+            "nodes": 778,
+            "elapsed_ms": 68.4985
+          }
+        }
+      ]
+    },
+    {
+      "key": [
+        20266337,
+        18,
+        26
+      ],
+      "tiles": 8,
+      "game_index": 18,
+      "exact_root_value": -33,
+      "exact_root_nodes": 261643,
+      "exact_root_seconds": 17.275887799914926,
+      "exact_best_action_key": [
+        "V",
+        [
+          [
+            1,
+            9,
+            "E",
+            false
+          ],
+          [
+            2,
+            9,
+            "R",
+            false
+          ],
+          [
+            3,
+            9,
+            "E",
+            false
+          ],
+          [
+            5,
+            9,
+            "T",
+            false
+          ]
+        ]
+      ],
+      "exact_best_natural_top8": true,
+      "candidate_count": 9,
+      "observed_in_top8": false,
+      "control_completed_actions": 9,
+      "treatment_completed_actions": 9,
+      "control_completed_fraction": 1.0,
+      "treatment_completed_fraction": 1.0,
+      "control_depth_counts": {
+        "3": 7,
+        "0": 2
+      },
+      "treatment_depth_counts": {
+        "3": 7,
+        "0": 2
+      },
+      "control": {
+        "action_key": [
+          "V",
+          [
+            [
+              1,
+              9,
+              "E",
+              false
+            ],
+            [
+              2,
+              9,
+              "R",
+              false
+            ],
+            [
+              3,
+              9,
+              "E",
+              false
+            ],
+            [
+              5,
+              9,
+              "T",
+              false
+            ]
+          ]
+        ],
+        "exact_value": -33,
+        "exact_nodes": 0,
+        "regret": 0
+      },
+      "treatment": {
+        "action_key": [
+          "V",
+          [
+            [
+              1,
+              9,
+              "E",
+              false
+            ],
+            [
+              2,
+              9,
+              "R",
+              false
+            ],
+            [
+              3,
+              9,
+              "E",
+              false
+            ],
+            [
+              5,
+              9,
+              "T",
+              false
+            ]
+          ]
+        ],
+        "exact_value": -33,
+        "exact_nodes": 0,
+        "regret": 0
+      },
+      "immediate_score": {
+        "action_key": [
+          "V",
+          [
+            [
+              5,
+              6,
+              "R",
+              false
+            ],
+            [
+              6,
+              6,
+              "E",
+              false
+            ],
+            [
+              8,
+              6,
+              "T",
+              false
+            ]
+          ]
+        ],
+        "exact_value": -59,
+        "exact_nodes": 218,
+        "regret": 26
+      },
+      "observed": {
+        "action_key": [
+          "H",
+          [
+            [
+              9,
+              12,
+              "E",
+              false
+            ],
+            [
+              9,
+              13,
+              "T",
+              false
+            ]
+          ]
+        ],
+        "exact_value": -59,
+        "exact_nodes": 3476,
+        "regret": 26
+      },
+      "failed_forced_exact_solves": [],
+      "actions": [
+        {
+          "action_key": [
+            "V",
+            [
+              [
+                5,
+                6,
+                "R",
+                false
+              ],
+              [
+                6,
+                6,
+                "E",
+                false
+              ],
+              [
+                8,
+                6,
+                "T",
+                false
+              ]
+            ]
+          ],
+          "score": 13,
+          "control": {
+            "value": -59,
+            "depth": 3,
+            "nodes": 397,
+            "elapsed_ms": 40.1846
+          },
+          "treatment": {
+            "value": -59,
+            "depth": 3,
+            "nodes": 397,
+            "elapsed_ms": 48.4719
+          }
+        },
+        {
+          "action_key": [
+            "V",
+            [
+              [
+                5,
+                5,
+                "T",
+                false
+              ],
+              [
+                6,
+                5,
+                "R",
+                false
+              ],
+              [
+                8,
+                5,
+                "E",
+                false
+              ]
+            ]
+          ],
+          "score": 13,
+          "control": {
+            "value": -59,
+            "depth": 3,
+            "nodes": 426,
+            "elapsed_ms": 47.027100000000004
+          },
+          "treatment": {
+            "value": -59,
+            "depth": 3,
+            "nodes": 426,
+            "elapsed_ms": 56.4196
+          }
+        },
+        {
+          "action_key": [
+            "H",
+            [
+              [
+                8,
+                10,
+                "E",
+                false
+              ],
+              [
+                8,
+                13,
+                "E",
+                false
+              ],
+              [
+                8,
+                14,
+                "R",
+                false
+              ]
+            ]
+          ],
+          "score": 11,
+          "control": {
+            "value": -60,
+            "depth": 3,
+            "nodes": 307,
+            "elapsed_ms": 29.9082
+          },
+          "treatment": {
+            "value": -60,
+            "depth": 3,
+            "nodes": 307,
+            "elapsed_ms": 35.477599999999995
+          }
+        },
+        {
+          "action_key": [
+            "H",
+            [
+              [
+                8,
+                10,
+                "E",
+                false
+              ],
+              [
+                8,
+                13,
+                "E",
+                false
+              ],
+              [
+                8,
+                14,
+                "T",
+                false
+              ]
+            ]
+          ],
+          "score": 11,
+          "control": {
+            "value": -60,
+            "depth": 3,
+            "nodes": 303,
+            "elapsed_ms": 32.641799999999996
+          },
+          "treatment": {
+            "value": -60,
+            "depth": 3,
+            "nodes": 303,
+            "elapsed_ms": 37.7134
+          }
+        },
+        {
+          "action_key": [
+            "H",
+            [
+              [
+                9,
+                12,
+                "E",
+                false
+              ],
+              [
+                9,
+                13,
+                "R",
+                false
+              ],
+              [
+                9,
+                14,
+                "E",
+                false
+              ]
+            ]
+          ],
+          "score": 11,
+          "control": {
+            "value": -60,
+            "depth": 3,
+            "nodes": 370,
+            "elapsed_ms": 31.5581
+          },
+          "treatment": {
+            "value": -60,
+            "depth": 3,
+            "nodes": 370,
+            "elapsed_ms": 41.393
+          }
+        },
+        {
+          "action_key": [
+            "V",
+            [
+              [
+                1,
+                9,
+                "E",
+                false
+              ],
+              [
+                2,
+                9,
+                "R",
+                false
+              ],
+              [
+                3,
+                9,
+                "E",
+                false
+              ],
+              [
+                5,
+                9,
+                "T",
+                false
+              ]
+            ]
+          ],
+          "score": 11,
+          "control": {
+            "value": -33,
+            "depth": 0,
+            "nodes": 0,
+            "elapsed_ms": 0.0165
+          },
+          "treatment": {
+            "value": -33,
+            "depth": 0,
+            "nodes": 0,
+            "elapsed_ms": 0.0055
+          }
+        },
+        {
+          "action_key": [
+            "V",
+            [
+              [
+                6,
+                1,
+                "R",
+                false
+              ],
+              [
+                7,
+                1,
+                "E",
+                false
+              ],
+              [
+                8,
+                1,
+                "T",
+                false
+              ]
+            ]
+          ],
+          "score": 11,
+          "control": {
+            "value": -83,
+            "depth": 3,
+            "nodes": 273,
+            "elapsed_ms": 23.6201
+          },
+          "treatment": {
+            "value": -83,
+            "depth": 3,
+            "nodes": 273,
+            "elapsed_ms": 33.0284
+          }
+        },
+        {
+          "action_key": [
+            "V",
+            [
+              [
+                1,
+                9,
+                "T",
+                false
+              ],
+              [
+                2,
+                9,
+                "E",
+                false
+              ],
+              [
+                3,
+                9,
+                "R",
+                false
+              ],
+              [
+                5,
+                9,
+                "E",
+                false
+              ]
+            ]
+          ],
+          "score": 11,
+          "control": {
+            "value": -33,
+            "depth": 0,
+            "nodes": 0,
+            "elapsed_ms": 0.0048
+          },
+          "treatment": {
+            "value": -33,
+            "depth": 0,
+            "nodes": 0,
+            "elapsed_ms": 0.0066
+          }
+        },
+        {
+          "action_key": [
+            "H",
+            [
+              [
+                9,
+                12,
+                "E",
+                false
+              ],
+              [
+                9,
+                13,
+                "T",
+                false
+              ]
+            ]
+          ],
+          "score": 10,
+          "control": {
+            "value": -59,
+            "depth": 3,
+            "nodes": 380,
+            "elapsed_ms": 62.2985
+          },
+          "treatment": {
+            "value": -59,
+            "depth": 3,
+            "nodes": 380,
+            "elapsed_ms": 54.7001
+          }
+        }
+      ]
+    },
+    {
+      "key": [
+        20266338,
+        19,
+        19
+      ],
+      "tiles": 8,
+      "game_index": 19,
+      "exact_root_value": 37,
+      "exact_root_nodes": 786,
+      "exact_root_seconds": 5.1037455999758095,
+      "exact_best_action_key": [
+        "H",
+        [
+          [
+            0,
+            11,
+            "H",
+            false
+          ],
+          [
+            0,
+            12,
+            "O",
+            false
+          ],
+          [
+            0,
+            13,
+            "N",
+            false
+          ],
+          [
+            0,
+            14,
+            "G",
+            false
+          ]
+        ]
+      ],
+      "exact_best_natural_top8": true,
+      "candidate_count": 8,
+      "observed_in_top8": true,
+      "control_completed_actions": 8,
+      "treatment_completed_actions": 8,
+      "control_completed_fraction": 1.0,
+      "treatment_completed_fraction": 1.0,
+      "control_depth_counts": {
+        "3": 8
+      },
+      "treatment_depth_counts": {
+        "3": 8
+      },
+      "control": {
+        "action_key": [
+          "H",
+          [
+            [
+              0,
+              11,
+              "H",
+              false
+            ],
+            [
+              0,
+              12,
+              "O",
+              false
+            ],
+            [
+              0,
+              13,
+              "N",
+              false
+            ],
+            [
+              0,
+              14,
+              "G",
+              false
+            ]
+          ]
+        ],
+        "exact_value": 37,
+        "exact_nodes": 31,
+        "regret": 0
+      },
+      "treatment": {
+        "action_key": [
+          "H",
+          [
+            [
+              0,
+              11,
+              "H",
+              false
+            ],
+            [
+              0,
+              12,
+              "O",
+              false
+            ],
+            [
+              0,
+              13,
+              "N",
+              false
+            ],
+            [
+              0,
+              14,
+              "G",
+              false
+            ]
+          ]
+        ],
+        "exact_value": 37,
+        "exact_nodes": 31,
+        "regret": 0
+      },
+      "immediate_score": {
+        "action_key": [
+          "H",
+          [
+            [
+              0,
+              11,
+              "H",
+              false
+            ],
+            [
+              0,
+              12,
+              "O",
+              false
+            ],
+            [
+              0,
+              13,
+              "N",
+              false
+            ],
+            [
+              0,
+              14,
+              "G",
+              false
+            ]
+          ]
+        ],
+        "exact_value": 37,
+        "exact_nodes": 31,
+        "regret": 0
+      },
+      "observed": {
+        "action_key": [
+          "H",
+          [
+            [
+              0,
+              11,
+              "H",
+              false
+            ],
+            [
+              0,
+              12,
+              "U",
+              false
+            ],
+            [
+              0,
+              13,
+              "N",
+              false
+            ],
+            [
+              0,
+              14,
+              "G",
+              false
+            ]
+          ]
+        ],
+        "exact_value": 37,
+        "exact_nodes": 11,
+        "regret": 0
+      },
+      "failed_forced_exact_solves": [],
+      "actions": [
+        {
+          "action_key": [
+            "H",
+            [
+              [
+                0,
+                11,
+                "H",
+                false
+              ],
+              [
+                0,
+                12,
+                "O",
+                false
+              ],
+              [
+                0,
+                13,
+                "N",
+                false
+              ],
+              [
+                0,
+                14,
+                "G",
+                false
+              ]
+            ]
+          ],
+          "score": 47,
+          "control": {
+            "value": 37,
+            "depth": 3,
+            "nodes": 50,
+            "elapsed_ms": 3.5561
+          },
+          "treatment": {
+            "value": 37,
+            "depth": 3,
+            "nodes": 50,
+            "elapsed_ms": 1.7644
+          }
+        },
+        {
+          "action_key": [
+            "H",
+            [
+              [
+                0,
+                11,
+                "H",
+                false
+              ],
+              [
+                0,
+                12,
+                "U",
+                false
+              ],
+              [
+                0,
+                13,
+                "N",
+                false
+              ],
+              [
+                0,
+                14,
+                "G",
+                false
+              ]
+            ]
+          ],
+          "score": 47,
+          "control": {
+            "value": 37,
+            "depth": 3,
+            "nodes": 50,
+            "elapsed_ms": 3.8117
+          },
+          "treatment": {
+            "value": 37,
+            "depth": 3,
+            "nodes": 50,
+            "elapsed_ms": 4.107600000000001
+          }
+        },
+        {
+          "action_key": [
+            "H",
+            [
+              [
+                0,
+                11,
+                "H",
+                false
+              ],
+              [
+                0,
+                12,
+                "O",
+                false
+              ],
+              [
+                0,
+                13,
+                "R",
+                false
+              ],
+              [
+                0,
+                14,
+                "N",
+                false
+              ]
+            ]
+          ],
+          "score": 44,
+          "control": {
+            "value": 32,
+            "depth": 3,
+            "nodes": 50,
+            "elapsed_ms": 3.2644
+          },
+          "treatment": {
+            "value": 32,
+            "depth": 3,
+            "nodes": 50,
+            "elapsed_ms": 2.9872
+          }
+        },
+        {
+          "action_key": [
+            "H",
+            [
+              [
+                0,
+                11,
+                "H",
+                false
+              ],
+              [
+                0,
+                12,
+                "O",
+                false
+              ],
+              [
+                0,
+                13,
+                "U",
+                false
+              ],
+              [
+                0,
+                14,
+                "R",
+                false
+              ]
+            ]
+          ],
+          "score": 44,
+          "control": {
+            "value": 32,
+            "depth": 3,
+            "nodes": 50,
+            "elapsed_ms": 1.9927000000000001
+          },
+          "treatment": {
+            "value": 32,
+            "depth": 3,
+            "nodes": 50,
+            "elapsed_ms": 3.6603
+          }
+        },
+        {
+          "action_key": [
+            "H",
+            [
+              [
+                0,
+                9,
+                "F",
+                false
+              ],
+              [
+                0,
+                10,
+                "O",
+                false
+              ],
+              [
+                0,
+                11,
+                "H",
+                false
+              ]
+            ]
+          ],
+          "score": 29,
+          "control": {
+            "value": 21,
+            "depth": 3,
+            "nodes": 54,
+            "elapsed_ms": 2.3830999999999998
+          },
+          "treatment": {
+            "value": 21,
+            "depth": 3,
+            "nodes": 54,
+            "elapsed_ms": 4.134600000000001
+          }
+        },
+        {
+          "action_key": [
+            "H",
+            [
+              [
+                2,
+                11,
+                "F",
+                false
+              ],
+              [
+                2,
+                12,
+                "O",
+                false
+              ],
+              [
+                2,
+                13,
+                "H",
+                false
+              ],
+              [
+                2,
+                14,
+                "N",
+                false
+              ]
+            ]
+          ],
+          "score": 29,
+          "control": {
+            "value": 23,
+            "depth": 3,
+            "nodes": 48,
+            "elapsed_ms": 1.5967
+          },
+          "treatment": {
+            "value": 23,
+            "depth": 3,
+            "nodes": 48,
+            "elapsed_ms": 3.1328
+          }
+        },
+        {
+          "action_key": [
+            "V",
+            [
+              [
+                0,
+                11,
+                "F",
+                false
+              ],
+              [
+                2,
+                11,
+                "H",
+                false
+              ],
+              [
+                3,
+                11,
+                "N",
+                false
+              ]
+            ]
+          ],
+          "score": 28,
+          "control": {
+            "value": 20,
+            "depth": 3,
+            "nodes": 48,
+            "elapsed_ms": 2.2836000000000003
+          },
+          "treatment": {
+            "value": 20,
+            "depth": 3,
+            "nodes": 48,
+            "elapsed_ms": 4.1122
+          }
+        },
+        {
+          "action_key": [
+            "V",
+            [
+              [
+                0,
+                11,
+                "H",
+                false
+              ],
+              [
+                2,
+                11,
+                "O",
+                false
+              ],
+              [
+                3,
+                11,
+                "F",
+                false
+              ]
+            ]
+          ],
+          "score": 28,
+          "control": {
+            "value": 20,
+            "depth": 3,
+            "nodes": 50,
+            "elapsed_ms": 2.1523
+          },
+          "treatment": {
+            "value": 20,
+            "depth": 3,
+            "nodes": 50,
+            "elapsed_ms": 3.8697
+          }
+        }
+      ]
+    },
+    {
+      "key": [
+        20266344,
+        25,
+        23
+      ],
+      "tiles": 8,
+      "exact_error": "exact_timeout_60s",
+      "exact_root_seconds": 60.02994620008394
+    },
+    {
+      "key": [
+        20266345,
+        26,
+        26
+      ],
+      "tiles": 8,
+      "game_index": 26,
+      "exact_root_value": 7,
+      "exact_root_nodes": 3156,
+      "exact_root_seconds": 5.427332200109959,
+      "exact_best_action_key": [
+        "V",
+        [
+          [
+            2,
+            12,
+            "A",
+            false
+          ],
+          [
+            3,
+            12,
+            "I",
+            false
+          ],
+          [
+            5,
+            12,
+            "E",
+            false
+          ],
+          [
+            6,
+            12,
+            "E",
+            false
+          ]
+        ]
+      ],
+      "exact_best_natural_top8": true,
+      "candidate_count": 8,
+      "observed_in_top8": true,
+      "control_completed_actions": 8,
+      "treatment_completed_actions": 8,
+      "control_completed_fraction": 1.0,
+      "treatment_completed_fraction": 1.0,
+      "control_depth_counts": {
+        "3": 8
+      },
+      "treatment_depth_counts": {
+        "3": 8
+      },
+      "control": {
+        "action_key": [
+          "V",
+          [
+            [
+              2,
+              12,
+              "A",
+              false
+            ],
+            [
+              3,
+              12,
+              "I",
+              false
+            ],
+            [
+              5,
+              12,
+              "E",
+              false
+            ],
+            [
+              6,
+              12,
+              "E",
+              false
+            ]
+          ]
+        ],
+        "exact_value": 7,
+        "exact_nodes": 76,
+        "regret": 0
+      },
+      "treatment": {
+        "action_key": [
+          "V",
+          [
+            [
+              2,
+              12,
+              "A",
+              false
+            ],
+            [
+              3,
+              12,
+              "I",
+              false
+            ],
+            [
+              5,
+              12,
+              "E",
+              false
+            ],
+            [
+              6,
+              12,
+              "E",
+              false
+            ]
+          ]
+        ],
+        "exact_value": 7,
+        "exact_nodes": 76,
+        "regret": 0
+      },
+      "immediate_score": {
+        "action_key": [
+          "V",
+          [
+            [
+              2,
+              12,
+              "A",
+              false
+            ],
+            [
+              3,
+              12,
+              "I",
+              false
+            ],
+            [
+              5,
+              12,
+              "E",
+              false
+            ],
+            [
+              6,
+              12,
+              "E",
+              false
+            ]
+          ]
+        ],
+        "exact_value": 7,
+        "exact_nodes": 76,
+        "regret": 0
+      },
+      "observed": {
+        "action_key": [
+          "V",
+          [
+            [
+              2,
+              12,
+              "A",
+              false
+            ],
+            [
+              3,
+              12,
+              "I",
+              false
+            ],
+            [
+              5,
+              12,
+              "E",
+              false
+            ],
+            [
+              6,
+              12,
+              "E",
+              false
+            ]
+          ]
+        ],
+        "exact_value": 7,
+        "exact_nodes": 76,
+        "regret": 0
+      },
+      "failed_forced_exact_solves": [],
+      "actions": [
+        {
+          "action_key": [
+            "V",
+            [
+              [
+                2,
+                12,
+                "A",
+                false
+              ],
+              [
+                3,
+                12,
+                "I",
+                false
+              ],
+              [
+                5,
+                12,
+                "E",
+                false
+              ],
+              [
+                6,
+                12,
+                "E",
+                false
+              ]
+            ]
+          ],
+          "score": 23,
+          "control": {
+            "value": 7,
+            "depth": 3,
+            "nodes": 466,
+            "elapsed_ms": 54.2176
+          },
+          "treatment": {
+            "value": 7,
+            "depth": 3,
+            "nodes": 466,
+            "elapsed_ms": 35.2331
+          }
+        },
+        {
+          "action_key": [
+            "H",
+            [
+              [
+                3,
+                1,
+                "E",
+                false
+              ],
+              [
+                3,
+                2,
+                "D",
+                false
+              ]
+            ]
+          ],
+          "score": 19,
+          "control": {
+            "value": -5,
+            "depth": 3,
+            "nodes": 475,
+            "elapsed_ms": 60.9648
+          },
+          "treatment": {
+            "value": -5,
+            "depth": 3,
+            "nodes": 475,
+            "elapsed_ms": 47.265
+          }
+        },
+        {
+          "action_key": [
+            "H",
+            [
+              [
+                3,
+                5,
+                "I",
+                false
+              ],
+              [
+                3,
+                6,
+                "D",
+                false
+              ],
+              [
+                3,
+                7,
+                "E",
+                false
+              ],
+              [
+                3,
+                8,
+                "A",
+                false
+              ]
+            ]
+          ],
+          "score": 18,
+          "control": {
+            "value": 4,
+            "depth": 3,
+            "nodes": 458,
+            "elapsed_ms": 37.729600000000005
+          },
+          "treatment": {
+            "value": 4,
+            "depth": 3,
+            "nodes": 458,
+            "elapsed_ms": 32.4761
+          }
+        },
+        {
+          "action_key": [
+            "H",
+            [
+              [
+                1,
+                1,
+                "A",
+                false
+              ],
+              [
+                1,
+                2,
+                "D",
+                false
+              ]
+            ]
+          ],
+          "score": 17,
+          "control": {
+            "value": -1,
+            "depth": 3,
+            "nodes": 556,
+            "elapsed_ms": 59.0118
+          },
+          "treatment": {
+            "value": -1,
+            "depth": 3,
+            "nodes": 556,
+            "elapsed_ms": 41.9215
+          }
+        },
+        {
+          "action_key": [
+            "H",
+            [
+              [
+                1,
+                1,
+                "E",
+                false
+              ],
+              [
+                1,
+                2,
+                "D",
+                false
+              ]
+            ]
+          ],
+          "score": 17,
+          "control": {
+            "value": -1,
+            "depth": 3,
+            "nodes": 504,
+            "elapsed_ms": 61.4555
+          },
+          "treatment": {
+            "value": -1,
+            "depth": 3,
+            "nodes": 504,
+            "elapsed_ms": 51.5889
+          }
+        },
+        {
+          "action_key": [
+            "V",
+            [
+              [
+                3,
+                12,
+                "E",
+                false
+              ],
+              [
+                5,
+                12,
+                "E",
+                false
+              ],
+              [
+                6,
+                12,
+                "D",
+                false
+              ]
+            ]
+          ],
+          "score": 17,
+          "control": {
+            "value": 1,
+            "depth": 3,
+            "nodes": 553,
+            "elapsed_ms": 59.7124
+          },
+          "treatment": {
+            "value": 1,
+            "depth": 3,
+            "nodes": 553,
+            "elapsed_ms": 62.058299999999996
+          }
+        },
+        {
+          "action_key": [
+            "H",
+            [
+              [
+                7,
+                12,
+                "A",
+                false
+              ],
+              [
+                7,
+                13,
+                "D",
+                false
+              ],
+              [
+                7,
+                14,
+                "E",
+                false
+              ]
+            ]
+          ],
+          "score": 15,
+          "control": {
+            "value": -1,
+            "depth": 3,
+            "nodes": 569,
+            "elapsed_ms": 43.9745
+          },
+          "treatment": {
+            "value": -1,
+            "depth": 3,
+            "nodes": 569,
+            "elapsed_ms": 61.6623
+          }
+        },
+        {
+          "action_key": [
+            "H",
+            [
+              [
+                7,
+                12,
+                "A",
+                false
+              ],
+              [
+                7,
+                13,
+                "I",
+                false
+              ],
+              [
+                7,
+                14,
+                "D",
+                false
+              ]
+            ]
+          ],
+          "score": 15,
+          "control": {
+            "value": -1,
+            "depth": 3,
+            "nodes": 509,
+            "elapsed_ms": 36.275099999999995
+          },
+          "treatment": {
+            "value": -1,
+            "depth": 3,
+            "nodes": 509,
+            "elapsed_ms": 55.084
+          }
+        }
+      ]
+    },
+    {
+      "key": [
+        20266348,
+        29,
+        23
+      ],
+      "tiles": 8,
+      "game_index": 29,
+      "exact_root_value": 76,
+      "exact_root_nodes": 344114,
+      "exact_root_seconds": 30.144138399977237,
+      "exact_best_action_key": [
+        "V",
+        [
+          [
+            7,
+            3,
+            "N",
+            false
+          ],
+          [
+            8,
+            3,
+            "E",
+            false
+          ]
+        ]
+      ],
+      "exact_best_natural_top8": false,
+      "candidate_count": 8,
+      "observed_in_top8": true,
+      "control_completed_actions": 3,
+      "treatment_completed_actions": 8,
+      "control_completed_fraction": 0.375,
+      "treatment_completed_fraction": 1.0,
+      "control_depth_counts": {
+        "2": 5,
+        "3": 3
+      },
+      "treatment_depth_counts": {
+        "2": 5,
+        "3": 3
+      },
+      "control": {
+        "action_key": [
+          "V",
+          [
+            [
+              9,
+              14,
+              "D",
+              false
+            ],
+            [
+              11,
+              14,
+              "X",
+              false
+            ]
+          ]
+        ],
+        "exact_value": 75,
+        "exact_nodes": 11731,
+        "regret": 1
+      },
+      "treatment": {
+        "action_key": [
+          "V",
+          [
+            [
+              9,
+              14,
+              "D",
+              false
+            ],
+            [
+              11,
+              14,
+              "X",
+              false
+            ]
+          ]
+        ],
+        "exact_value": 75,
+        "exact_nodes": 11731,
+        "regret": 1
+      },
+      "immediate_score": {
+        "action_key": [
+          "V",
+          [
+            [
+              4,
+              4,
+              "D",
+              false
+            ],
+            [
+              5,
+              4,
+              "E",
+              false
+            ]
+          ]
+        ],
+        "exact_value": 60,
+        "exact_nodes": 14767,
+        "regret": 16
+      },
+      "observed": {
+        "action_key": [
+          "V",
+          [
+            [
+              4,
+              4,
+              "D",
+              false
+            ],
+            [
+              5,
+              4,
+              "E",
+              false
+            ]
+          ]
+        ],
+        "exact_value": 60,
+        "exact_nodes": 14767,
+        "regret": 16
+      },
+      "failed_forced_exact_solves": [],
+      "actions": [
+        {
+          "action_key": [
+            "V",
+            [
+              [
+                4,
+                4,
+                "D",
+                false
+              ],
+              [
+                5,
+                4,
+                "E",
+                false
+              ]
+            ]
+          ],
+          "score": 24,
+          "control": {
+            "value": null,
+            "depth": 2,
+            "nodes": 1881,
+            "elapsed_ms": 250.2523
+          },
+          "treatment": {
+            "value": 60,
+            "depth": 2,
+            "nodes": 1935,
+            "elapsed_ms": 250.1932
+          }
+        },
+        {
+          "action_key": [
+            "H",
+            [
+              [
+                5,
+                5,
+                "E",
+                false
+              ],
+              [
+                5,
+                6,
+                "D",
+                false
+              ]
+            ]
+          ],
+          "score": 23,
+          "control": {
+            "value": null,
+            "depth": 2,
+            "nodes": 2010,
+            "elapsed_ms": 250.26959999999997
+          },
+          "treatment": {
+            "value": 65,
+            "depth": 2,
+            "nodes": 2162,
+            "elapsed_ms": 250.18629999999996
+          }
+        },
+        {
+          "action_key": [
+            "V",
+            [
+              [
+                11,
+                14,
+                "X",
+                false
+              ],
+              [
+                12,
+                14,
+                "E",
+                false
+              ],
+              [
+                13,
+                14,
+                "D",
+                false
+              ]
+            ]
+          ],
+          "score": 20,
+          "control": {
+            "value": 74,
+            "depth": 3,
+            "nodes": 2880,
+            "elapsed_ms": 236.9771
+          },
+          "treatment": {
+            "value": 74,
+            "depth": 3,
+            "nodes": 2880,
+            "elapsed_ms": 226.094
+          }
+        },
+        {
+          "action_key": [
+            "V",
+            [
+              [
+                9,
+                14,
+                "D",
+                false
+              ],
+              [
+                11,
+                14,
+                "X",
+                false
+              ]
+            ]
+          ],
+          "score": 19,
+          "control": {
+            "value": 75,
+            "depth": 3,
+            "nodes": 1453,
+            "elapsed_ms": 159.12599999999998
+          },
+          "treatment": {
+            "value": 75,
+            "depth": 3,
+            "nodes": 1453,
+            "elapsed_ms": 161.1399
+          }
+        },
+        {
+          "action_key": [
+            "V",
+            [
+              [
+                11,
+                14,
+                "X",
+                false
+              ]
+            ]
+          ],
+          "score": 17,
+          "control": {
+            "value": null,
+            "depth": 2,
+            "nodes": 1196,
+            "elapsed_ms": 250.24420000000003
+          },
+          "treatment": {
+            "value": 69,
+            "depth": 2,
+            "nodes": 1216,
+            "elapsed_ms": 250.09890000000001
+          }
+        },
+        {
+          "action_key": [
+            "V",
+            [
+              [
+                0,
+                11,
+                "D",
+                false
+              ],
+              [
+                2,
+                11,
+                "N",
+                false
+              ]
+            ]
+          ],
+          "score": 16,
+          "control": {
+            "value": null,
+            "depth": 2,
+            "nodes": 1332,
+            "elapsed_ms": 250.1813
+          },
+          "treatment": {
+            "value": 58,
+            "depth": 2,
+            "nodes": 1839,
+            "elapsed_ms": 250.0887
+          }
+        },
+        {
+          "action_key": [
+            "H",
+            [
+              [
+                5,
+                8,
+                "D",
+                false
+              ],
+              [
+                5,
+                9,
+                "E",
+                false
+              ]
+            ]
+          ],
+          "score": 14,
+          "control": {
+            "value": null,
+            "depth": 2,
+            "nodes": 2195,
+            "elapsed_ms": 250.1278
+          },
+          "treatment": {
+            "value": 56,
+            "depth": 2,
+            "nodes": 2058,
+            "elapsed_ms": 250.1427
+          }
+        },
+        {
+          "action_key": [
+            "V",
+            [
+              [
+                9,
+                14,
+                "X",
+                false
+              ],
+              [
+                11,
+                14,
+                "D",
+                false
+              ]
+            ]
+          ],
+          "score": 13,
+          "control": {
+            "value": 69,
+            "depth": 3,
+            "nodes": 1821,
+            "elapsed_ms": 202.6879
+          },
+          "treatment": {
+            "value": 69,
+            "depth": 3,
+            "nodes": 1821,
+            "elapsed_ms": 224.44819999999999
+          }
+        }
+      ]
+    },
+    {
+      "key": [
+        20266353,
+        34,
+        20
+      ],
+      "tiles": 7,
+      "game_index": 34,
+      "exact_root_value": -115,
+      "exact_root_nodes": 61584,
+      "exact_root_seconds": 9.31196069996804,
+      "exact_best_action_key": [
+        "H",
+        [
+          [
+            2,
+            0,
+            "V",
+            false
+          ],
+          [
+            2,
+            1,
+            "A",
+            false
+          ],
+          [
+            2,
+            2,
+            "R",
+            false
+          ]
+        ]
+      ],
+      "exact_best_natural_top8": true,
+      "candidate_count": 8,
+      "observed_in_top8": true,
+      "control_completed_actions": 8,
+      "treatment_completed_actions": 8,
+      "control_completed_fraction": 1.0,
+      "treatment_completed_fraction": 1.0,
+      "control_depth_counts": {
+        "3": 8
+      },
+      "treatment_depth_counts": {
+        "3": 8
+      },
+      "control": {
+        "action_key": [
+          "H",
+          [
+            [
+              2,
+              0,
+              "V",
+              false
+            ],
+            [
+              2,
+              1,
+              "A",
+              false
+            ],
+            [
+              2,
+              2,
+              "R",
+              false
+            ]
+          ]
+        ],
+        "exact_value": -115,
+        "exact_nodes": 947,
+        "regret": 0
+      },
+      "treatment": {
+        "action_key": [
+          "H",
+          [
+            [
+              2,
+              0,
+              "V",
+              false
+            ],
+            [
+              2,
+              1,
+              "A",
+              false
+            ],
+            [
+              2,
+              2,
+              "R",
+              false
+            ]
+          ]
+        ],
+        "exact_value": -115,
+        "exact_nodes": 947,
+        "regret": 0
+      },
+      "immediate_score": {
+        "action_key": [
+          "H",
+          [
+            [
+              2,
+              0,
+              "V",
+              false
+            ],
+            [
+              2,
+              1,
+              "A",
+              false
+            ],
+            [
+              2,
+              2,
+              "R",
+              false
+            ]
+          ]
+        ],
+        "exact_value": -115,
+        "exact_nodes": 947,
+        "regret": 0
+      },
+      "observed": {
+        "action_key": [
+          "H",
+          [
+            [
+              2,
+              0,
+              "V",
+              false
+            ],
+            [
+              2,
+              1,
+              "A",
+              false
+            ],
+            [
+              2,
+              2,
+              "R",
+              false
+            ]
+          ]
+        ],
+        "exact_value": -115,
+        "exact_nodes": 947,
+        "regret": 0
+      },
+      "failed_forced_exact_solves": [],
+      "actions": [
+        {
+          "action_key": [
+            "H",
+            [
+              [
+                2,
+                0,
+                "V",
+                false
+              ],
+              [
+                2,
+                1,
+                "A",
+                false
+              ],
+              [
+                2,
+                2,
+                "R",
+                false
+              ]
+            ]
+          ],
+          "score": 23,
+          "control": {
+            "value": -115,
+            "depth": 3,
+            "nodes": 1111,
+            "elapsed_ms": 101.80069999999999
+          },
+          "treatment": {
+            "value": -115,
+            "depth": 3,
+            "nodes": 1111,
+            "elapsed_ms": 89.57469999999999
+          }
+        },
+        {
+          "action_key": [
+            "H",
+            [
+              [
+                2,
+                1,
+                "A",
+                false
+              ],
+              [
+                2,
+                2,
+                "R",
+                false
+              ],
+              [
+                2,
+                3,
+                "E",
+                false
+              ]
+            ]
+          ],
+          "score": 22,
+          "control": {
+            "value": -122,
+            "depth": 3,
+            "nodes": 734,
+            "elapsed_ms": 61.9491
+          },
+          "treatment": {
+            "value": -122,
+            "depth": 3,
+            "nodes": 734,
+            "elapsed_ms": 63.017100000000006
+          }
+        },
+        {
+          "action_key": [
+            "H",
+            [
+              [
+                2,
+                1,
+                "I",
+                false
+              ],
+              [
+                2,
+                2,
+                "R",
+                false
+              ],
+              [
+                2,
+                3,
+                "E",
+                false
+              ]
+            ]
+          ],
+          "score": 22,
+          "control": {
+            "value": -122,
+            "depth": 3,
+            "nodes": 985,
+            "elapsed_ms": 73.50370000000001
+          },
+          "treatment": {
+            "value": -122,
+            "depth": 3,
+            "nodes": 985,
+            "elapsed_ms": 97.7903
+          }
+        },
+        {
+          "action_key": [
+            "H",
+            [
+              [
+                0,
+                0,
+                "V",
+                false
+              ],
+              [
+                0,
+                1,
+                "A",
+                false
+              ],
+              [
+                0,
+                2,
+                "R",
+                false
+              ]
+            ]
+          ],
+          "score": 22,
+          "control": {
+            "value": -116,
+            "depth": 3,
+            "nodes": 1249,
+            "elapsed_ms": 102.6927
+          },
+          "treatment": {
+            "value": -116,
+            "depth": 3,
+            "nodes": 1249,
+            "elapsed_ms": 103.8224
+          }
+        },
+        {
+          "action_key": [
+            "V",
+            [
+              [
+                2,
+                4,
+                "R",
+                false
+              ],
+              [
+                4,
+                4,
+                "A",
+                false
+              ],
+              [
+                5,
+                4,
+                "E",
+                false
+              ]
+            ]
+          ],
+          "score": 18,
+          "control": {
+            "value": -126,
+            "depth": 3,
+            "nodes": 1425,
+            "elapsed_ms": 99.0999
+          },
+          "treatment": {
+            "value": -126,
+            "depth": 3,
+            "nodes": 1425,
+            "elapsed_ms": 106.3369
+          }
+        },
+        {
+          "action_key": [
+            "V",
+            [
+              [
+                4,
+                1,
+                "A",
+                false
+              ],
+              [
+                5,
+                1,
+                "V",
+                false
+              ],
+              [
+                6,
+                1,
+                "E",
+                false
+              ],
+              [
+                7,
+                1,
+                "R",
+                false
+              ]
+            ]
+          ],
+          "score": 18,
+          "control": {
+            "value": -118,
+            "depth": 3,
+            "nodes": 1127,
+            "elapsed_ms": 60.2174
+          },
+          "treatment": {
+            "value": -118,
+            "depth": 3,
+            "nodes": 1127,
+            "elapsed_ms": 81.79169999999999
+          }
+        },
+        {
+          "action_key": [
+            "H",
+            [
+              [
+                2,
+                0,
+                "A",
+                false
+              ],
+              [
+                2,
+                1,
+                "I",
+                false
+              ],
+              [
+                2,
+                2,
+                "R",
+                false
+              ]
+            ]
+          ],
+          "score": 17,
+          "control": {
+            "value": -127,
+            "depth": 3,
+            "nodes": 794,
+            "elapsed_ms": 60.640899999999995
+          },
+          "treatment": {
+            "value": -127,
+            "depth": 3,
+            "nodes": 794,
+            "elapsed_ms": 59.9671
+          }
+        },
+        {
+          "action_key": [
+            "H",
+            [
+              [
+                2,
+                0,
+                "E",
+                false
+              ],
+              [
+                2,
+                1,
+                "A",
+                false
+              ],
+              [
+                2,
+                2,
+                "R",
+                false
+              ]
+            ]
+          ],
+          "score": 17,
+          "control": {
+            "value": -127,
+            "depth": 3,
+            "nodes": 811,
+            "elapsed_ms": 52.842
+          },
+          "treatment": {
+            "value": -127,
+            "depth": 3,
+            "nodes": 811,
+            "elapsed_ms": 55.924
+          }
+        }
+      ]
+    },
+    {
+      "key": [
+        20266354,
+        35,
+        25
+      ],
+      "tiles": 8,
+      "game_index": 35,
+      "exact_root_value": -124,
+      "exact_root_nodes": 44232,
+      "exact_root_seconds": 6.615778900217265,
+      "exact_best_action_key": [
+        "H",
+        [
+          [
+            8,
+            7,
+            "L",
+            false
+          ]
+        ]
+      ],
+      "exact_best_natural_top8": true,
+      "candidate_count": 8,
+      "observed_in_top8": true,
+      "control_completed_actions": 8,
+      "treatment_completed_actions": 8,
+      "control_completed_fraction": 1.0,
+      "treatment_completed_fraction": 1.0,
+      "control_depth_counts": {
+        "3": 8
+      },
+      "treatment_depth_counts": {
+        "3": 8
+      },
+      "control": {
+        "action_key": [
+          "H",
+          [
+            [
+              12,
+              2,
+              "E",
+              false
+            ],
+            [
+              12,
+              3,
+              "L",
+              false
+            ]
+          ]
+        ],
+        "exact_value": -124,
+        "exact_nodes": 6429,
+        "regret": 0
+      },
+      "treatment": {
+        "action_key": [
+          "H",
+          [
+            [
+              12,
+              2,
+              "E",
+              false
+            ],
+            [
+              12,
+              3,
+              "L",
+              false
+            ]
+          ]
+        ],
+        "exact_value": -124,
+        "exact_nodes": 6429,
+        "regret": 0
+      },
+      "immediate_score": {
+        "action_key": [
+          "H",
+          [
+            [
+              12,
+              2,
+              "E",
+              false
+            ],
+            [
+              12,
+              3,
+              "L",
+              false
+            ]
+          ]
+        ],
+        "exact_value": -124,
+        "exact_nodes": 6429,
+        "regret": 0
+      },
+      "observed": {
+        "action_key": [
+          "H",
+          [
+            [
+              12,
+              2,
+              "E",
+              false
+            ],
+            [
+              12,
+              3,
+              "L",
+              false
+            ]
+          ]
+        ],
+        "exact_value": -124,
+        "exact_nodes": 6429,
+        "regret": 0
+      },
+      "failed_forced_exact_solves": [],
+      "actions": [
+        {
+          "action_key": [
+            "H",
+            [
+              [
+                12,
+                2,
+                "E",
+                false
+              ],
+              [
+                12,
+                3,
+                "L",
+                false
+              ]
+            ]
+          ],
+          "score": 19,
+          "control": {
+            "value": -124,
+            "depth": 3,
+            "nodes": 1657,
+            "elapsed_ms": 116.49170000000001
+          },
+          "treatment": {
+            "value": -124,
+            "depth": 3,
+            "nodes": 1657,
+            "elapsed_ms": 118.6581
+          }
+        },
+        {
+          "action_key": [
+            "V",
+            [
+              [
+                12,
+                1,
+                "E",
+                false
+              ],
+              [
+                13,
+                1,
+                "L",
+                false
+              ]
+            ]
+          ],
+          "score": 13,
+          "control": {
+            "value": -134,
+            "depth": 3,
+            "nodes": 1583,
+            "elapsed_ms": 117.86280000000001
+          },
+          "treatment": {
+            "value": -134,
+            "depth": 3,
+            "nodes": 1583,
+            "elapsed_ms": 117.80789999999999
+          }
+        },
+        {
+          "action_key": [
+            "V",
+            [
+              [
+                12,
+                1,
+                "E",
+                false
+              ],
+              [
+                13,
+                1,
+                "R",
+                false
+              ]
+            ]
+          ],
+          "score": 13,
+          "control": {
+            "value": -124,
+            "depth": 3,
+            "nodes": 1661,
+            "elapsed_ms": 126.60640000000001
+          },
+          "treatment": {
+            "value": -124,
+            "depth": 3,
+            "nodes": 1661,
+            "elapsed_ms": 125.1616
+          }
+        },
+        {
+          "action_key": [
+            "H",
+            [
+              [
+                6,
+                3,
+                "E",
+                false
+              ],
+              [
+                6,
+                4,
+                "L",
+                false
+              ]
+            ]
+          ],
+          "score": 10,
+          "control": {
+            "value": -134,
+            "depth": 3,
+            "nodes": 1485,
+            "elapsed_ms": 103.9023
+          },
+          "treatment": {
+            "value": -134,
+            "depth": 3,
+            "nodes": 1485,
+            "elapsed_ms": 109.4295
+          }
+        },
+        {
+          "action_key": [
+            "V",
+            [
+              [
+                12,
+                2,
+                "E",
+                false
+              ]
+            ]
+          ],
+          "score": 10,
+          "control": {
+            "value": -125,
+            "depth": 3,
+            "nodes": 2342,
+            "elapsed_ms": 186.1279
+          },
+          "treatment": {
+            "value": -125,
+            "depth": 3,
+            "nodes": 2342,
+            "elapsed_ms": 174.39
+          }
+        },
+        {
+          "action_key": [
+            "H",
+            [
+              [
+                8,
+                7,
+                "L",
+                false
+              ],
+              [
+                8,
+                10,
+                "E",
+                false
+              ]
+            ]
+          ],
+          "score": 10,
+          "control": {
+            "value": -133,
+            "depth": 3,
+            "nodes": 2051,
+            "elapsed_ms": 149.641
+          },
+          "treatment": {
+            "value": -133,
+            "depth": 3,
+            "nodes": 2051,
+            "elapsed_ms": 148.958
+          }
+        },
+        {
+          "action_key": [
+            "V",
+            [
+              [
+                13,
+                1,
+                "R",
+                false
+              ],
+              [
+                14,
+                1,
+                "E",
+                false
+              ]
+            ]
+          ],
+          "score": 10,
+          "control": {
+            "value": -127,
+            "depth": 3,
+            "nodes": 2084,
+            "elapsed_ms": 156.2587
+          },
+          "treatment": {
+            "value": -127,
+            "depth": 3,
+            "nodes": 2084,
+            "elapsed_ms": 155.4976
+          }
+        },
+        {
+          "action_key": [
+            "H",
+            [
+              [
+                8,
+                7,
+                "L",
+                false
+              ]
+            ]
+          ],
+          "score": 9,
+          "control": {
+            "value": -124,
+            "depth": 3,
+            "nodes": 2493,
+            "elapsed_ms": 197.3985
+          },
+          "treatment": {
+            "value": -124,
+            "depth": 3,
+            "nodes": 2493,
+            "elapsed_ms": 198.3313
+          }
+        }
+      ]
+    },
+    {
+      "key": [
+        20266355,
+        36,
+        20
+      ],
+      "tiles": 8,
+      "game_index": 36,
+      "exact_root_value": 122,
+      "exact_root_nodes": 6421,
+      "exact_root_seconds": 5.304625399876386,
+      "exact_best_action_key": [
+        "H",
+        [
+          [
+            12,
+            11,
+            "D",
+            false
+          ],
+          [
+            12,
+            12,
+            "O",
+            false
+          ],
+          [
+            12,
+            13,
+            "G",
+            false
+          ],
+          [
+            12,
+            14,
+            "Y",
+            false
+          ]
+        ]
+      ],
+      "exact_best_natural_top8": true,
+      "candidate_count": 8,
+      "observed_in_top8": true,
+      "control_completed_actions": 8,
+      "treatment_completed_actions": 8,
+      "control_completed_fraction": 1.0,
+      "treatment_completed_fraction": 1.0,
+      "control_depth_counts": {
+        "3": 8
+      },
+      "treatment_depth_counts": {
+        "3": 8
+      },
+      "control": {
+        "action_key": [
+          "H",
+          [
+            [
+              12,
+              11,
+              "D",
+              false
+            ],
+            [
+              12,
+              12,
+              "O",
+              false
+            ],
+            [
+              12,
+              13,
+              "G",
+              false
+            ],
+            [
+              12,
+              14,
+              "Y",
+              false
+            ]
+          ]
+        ],
+        "exact_value": 122,
+        "exact_nodes": 53,
+        "regret": 0
+      },
+      "treatment": {
+        "action_key": [
+          "H",
+          [
+            [
+              12,
+              11,
+              "D",
+              false
+            ],
+            [
+              12,
+              12,
+              "O",
+              false
+            ],
+            [
+              12,
+              13,
+              "G",
+              false
+            ],
+            [
+              12,
+              14,
+              "Y",
+              false
+            ]
+          ]
+        ],
+        "exact_value": 122,
+        "exact_nodes": 53,
+        "regret": 0
+      },
+      "immediate_score": {
+        "action_key": [
+          "V",
+          [
+            [
+              3,
+              12,
+              "O",
+              false
+            ],
+            [
+              4,
+              12,
+              "R",
+              false
+            ],
+            [
+              5,
+              12,
+              "G",
+              false
+            ],
+            [
+              6,
+              12,
+              "Y",
+              false
+            ]
+          ]
+        ],
+        "exact_value": 121,
+        "exact_nodes": 59,
+        "regret": 1
+      },
+      "observed": {
+        "action_key": [
+          "H",
+          [
+            [
+              12,
+              11,
+              "D",
+              false
+            ],
+            [
+              12,
+              12,
+              "O",
+              false
+            ],
+            [
+              12,
+              13,
+              "G",
+              false
+            ],
+            [
+              12,
+              14,
+              "Y",
+              false
+            ]
+          ]
+        ],
+        "exact_value": 122,
+        "exact_nodes": 53,
+        "regret": 0
+      },
+      "failed_forced_exact_solves": [],
+      "actions": [
+        {
+          "action_key": [
+            "V",
+            [
+              [
+                3,
+                12,
+                "O",
+                false
+              ],
+              [
+                4,
+                12,
+                "R",
+                false
+              ],
+              [
+                5,
+                12,
+                "G",
+                false
+              ],
+              [
+                6,
+                12,
+                "Y",
+                false
+              ]
+            ]
+          ],
+          "score": 24,
+          "control": {
+            "value": 121,
+            "depth": 3,
+            "nodes": 84,
+            "elapsed_ms": 9.1726
+          },
+          "treatment": {
+            "value": 121,
+            "depth": 3,
+            "nodes": 84,
+            "elapsed_ms": 9.117
+          }
+        },
+        {
+          "action_key": [
+            "H",
+            [
+              [
+                12,
+                11,
+                "D",
+                false
+              ],
+              [
+                12,
+                12,
+                "O",
+                false
+              ],
+              [
+                12,
+                13,
+                "G",
+                false
+              ],
+              [
+                12,
+                14,
+                "Y",
+                false
+              ]
+            ]
+          ],
+          "score": 23,
+          "control": {
+            "value": 122,
+            "depth": 3,
+            "nodes": 76,
+            "elapsed_ms": 11.5172
+          },
+          "treatment": {
+            "value": 122,
+            "depth": 3,
+            "nodes": 76,
+            "elapsed_ms": 10.513
+          }
+        },
+        {
+          "action_key": [
+            "H",
+            [
+              [
+                1,
+                0,
+                "O",
+                false
+              ],
+              [
+                1,
+                1,
+                "Y",
+                false
+              ]
+            ]
+          ],
+          "score": 23,
+          "control": {
+            "value": 114,
+            "depth": 3,
+            "nodes": 70,
+            "elapsed_ms": 10.941899999999999
+          },
+          "treatment": {
+            "value": 114,
+            "depth": 3,
+            "nodes": 70,
+            "elapsed_ms": 12.1772
+          }
+        },
+        {
+          "action_key": [
+            "V",
+            [
+              [
+                3,
+                12,
+                "O",
+                false
+              ],
+              [
+                4,
+                12,
+                "D",
+                false
+              ],
+              [
+                5,
+                12,
+                "D",
+                false
+              ],
+              [
+                6,
+                12,
+                "L",
+                true
+              ],
+              [
+                7,
+                12,
+                "Y",
+                false
+              ]
+            ]
+          ],
+          "score": 22,
+          "control": {
+            "value": 121,
+            "depth": 3,
+            "nodes": 80,
+            "elapsed_ms": 1.5681
+          },
+          "treatment": {
+            "value": 121,
+            "depth": 3,
+            "nodes": 80,
+            "elapsed_ms": 1.6238
+          }
+        },
+        {
+          "action_key": [
+            "V",
+            [
+              [
+                3,
+                12,
+                "O",
+                false
+              ],
+              [
+                4,
+                12,
+                "R",
+                false
+              ],
+              [
+                5,
+                12,
+                "B",
+                true
+              ],
+              [
+                6,
+                12,
+                "Y",
+                false
+              ]
+            ]
+          ],
+          "score": 22,
+          "control": {
+            "value": 115,
+            "depth": 3,
+            "nodes": 86,
+            "elapsed_ms": 1.7997
+          },
+          "treatment": {
+            "value": 115,
+            "depth": 3,
+            "nodes": 86,
+            "elapsed_ms": 2.6064
+          }
+        },
+        {
+          "action_key": [
+            "V",
+            [
+              [
+                3,
+                12,
+                "O",
+                false
+              ],
+              [
+                4,
+                12,
+                "R",
+                false
+              ],
+              [
+                5,
+                12,
+                "G",
+                true
+              ],
+              [
+                6,
+                12,
+                "Y",
+                false
+              ]
+            ]
+          ],
+          "score": 22,
+          "control": {
+            "value": 115,
+            "depth": 3,
+            "nodes": 86,
+            "elapsed_ms": 5.0259
+          },
+          "treatment": {
+            "value": 115,
+            "depth": 3,
+            "nodes": 86,
+            "elapsed_ms": 1.896
+          }
+        },
+        {
+          "action_key": [
+            "V",
+            [
+              [
+                3,
+                12,
+                "O",
+                false
+              ],
+              [
+                4,
+                12,
+                "R",
+                true
+              ],
+              [
+                5,
+                12,
+                "G",
+                false
+              ],
+              [
+                6,
+                12,
+                "Y",
+                false
+              ]
+            ]
+          ],
+          "score": 22,
+          "control": {
+            "value": 117,
+            "depth": 3,
+            "nodes": 86,
+            "elapsed_ms": 4.579599999999999
+          },
+          "treatment": {
+            "value": 117,
+            "depth": 3,
+            "nodes": 86,
+            "elapsed_ms": 1.8844
+          }
+        },
+        {
+          "action_key": [
+            "V",
+            [
+              [
+                3,
+                12,
+                "O",
+                true
+              ],
+              [
+                4,
+                12,
+                "R",
+                false
+              ],
+              [
+                5,
+                12,
+                "G",
+                false
+              ],
+              [
+                6,
+                12,
+                "Y",
+                false
+              ]
+            ]
+          ],
+          "score": 22,
+          "control": {
+            "value": 117,
+            "depth": 3,
+            "nodes": 86,
+            "elapsed_ms": 3.8221000000000003
+          },
+          "treatment": {
+            "value": 117,
+            "depth": 3,
+            "nodes": 86,
+            "elapsed_ms": 2.3333999999999997
+          }
+        }
+      ]
+    }
+  ]
+}

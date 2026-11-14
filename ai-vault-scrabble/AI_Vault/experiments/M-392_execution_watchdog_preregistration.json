@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "experiment_id": "M-392",
+  "question": "Does the M-390 protected-root workload execute under a process-isolated hard timeout when every worker artifact path is absolute and output files are verified?",
+  "design": "10-root runtime-only feasibility probe on M-386 public roots 8?17; worker values/choices/regrets are discarded",
+  "roots": [
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17
+  ],
+  "source_trace_sha256": "9e19b76bc058db0492570418110d33b795d4e131732f626ffaeb346e50ba2ea6",
+  "audit_sha256": "b443fbc18e7cc006d8b00dc75c75da3c6c31195943d432bade5a3d7183ed3345",
+  "worker": "frozen M-391 isolated worker; absolute input/result/event paths; verify event file exists and expected 3264 call count on normal exit",
+  "timeout_seconds_per_root": 120,
+  "kill_reap_bound_seconds": 5,
+  "whole_probe_cap_seconds": 2400,
+  "no_retries": true,
+  "completion_gate": "at least 8/10 workers exit normally, all required timing artifacts exist, evaluator-call accounting is exactly 3264, timed-out children are reaped <=5s",
+  "falsification": "fewer than 8 complete workers; worker/artifact error; wrong call count; hash/legality/parity failure; timeout child not reaped",
+  "information_boundary": "M-386 public trace and M-310 audit only. Never read M-389/M-390 results or M-391 partial result. No move values, choices, regrets or match outcomes are persisted.",
+  "interpretation": "Execution feasibility only. Does not support or reject protected incumbent or any playing-strength hypothesis. Any algorithm evaluation requires a new preregistration.",
+  "freeze_requirements": [
+    "M-392 parent and tests",
+    "frozen M-391 worker and M-390 method",
+    "frozen native extension/source and NWL23",
+    "M-386 trace/audit hashes",
+    "this protocol"
+  ]
+}

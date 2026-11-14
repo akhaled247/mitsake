@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "experiment_id": "M-477",
+  "status": "FROZEN_BEFORE_MEASURED_REPETITIONS",
+  "files": {
+    "mitsake/scrabble_engine/opponent_belief.py": "f4693d1f83384151ee78b7c9b0eab71ae914477e2a4861f82f8fec6037a4b94b",
+    "mitsake/scripts/m477_deadline_partial_posterior_diagnostic.py": "2170acf42239a5c1b5340b7da58f9dfb918ef89e5bc293da254d258b1897a4f1",
+    "mitsake/tests/test_ex279_softmax_posterior.py": "47fe7f5dc7c4232bc9707b6ba5deae013f34729a104c0831d23fe70425dcb3c0",
+    "ai-vault-scrabble/AI_Vault/experiments/M-477_deadline_partial_posterior_diagnostic_preregistration.md": "c0812aa3ac6b9e2adbb197a92ae331cc22ab50c75652234570f3e63704ac8c21",
+    "ai-vault-scrabble/AI_Vault/experiments/traces/M-402_control_screen_20267100.jsonl": "3b5e6370bd4705a0d7fb9a2d20eb994af3a9966db8da1322b0898b185efe94a1",
+    "ai-vault-scrabble/AI_Vault/experiments/M-310_live_data_audit_20267100_M402_control.json": "2ab584e27406a060b4b8a4b345be879f2c44eefaed01e3367e05eb518bf684f2"
+  },
+  "parameters": {
+    "state_count": 5,
+    "high_cost_state_index": 3,
+    "proposal_count": 64,
+    "temperature": 3.0,
+    "deadline_seconds": 0.5,
+    "measured_repetitions_per_state": 5,
+    "warmup_pairs_per_state": 1,
+    "whole_run_cap_seconds": 600
+  },
+  "invariants": [
+    "timeout result remains updated=false",
+    "timeout particles remains empty",
+    "fallback_reason=inference_budget_exhausted",
+    "diagnostic partial fields are opt-in and are not read by SearchAgent"
+  ]
+}

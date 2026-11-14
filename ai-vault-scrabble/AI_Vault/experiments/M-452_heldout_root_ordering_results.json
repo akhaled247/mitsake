@@ -1,0 +1,399 @@
+{
+  "experiment_id": "M-452",
+  "status": "COMPLETE",
+  "rows": 19,
+  "game_groups": 13,
+  "correctness_pass": true,
+  "geometric_mean_node_ratio": 0.9679793562639069,
+  "group_improvements": 6,
+  "game_macro_log_node_ratios": {
+    "20267585": 0.05406722127027579,
+    "20267586": 0.027398974188114347,
+    "20267587": 0.0,
+    "20267588": -0.1491141014926334,
+    "20267589": -0.43258404577576953,
+    "20267590": 0.5430373186743486,
+    "20267591": 0.035865913188496655,
+    "20267593": -0.1780602301996753,
+    "20267594": -0.24362208265775043,
+    "20267595": 0.14868319764512478,
+    "20267596": -0.13623044959368766,
+    "20267597": 0.08943960630149089,
+    "20267599": -0.1008316115891676
+  },
+  "primary_pass": false,
+  "elapsed_seconds": 10.93,
+  "freeze_sha256": "a4bb48701b1b169f626be8b74b83f305985beca3cf7771dbfc093c3e516b120c",
+  "input_sha256": {
+    "ai-vault-scrabble/AI_Vault/experiments/M-452_heldout_root_ordering_preregistration.md": "71eff59300a8d1e35d0a4304f9adfb2151054faabd05b4d01b6261c728a9ecad",
+    "ai-vault-scrabble/AI_Vault/experiments/M-451_exact_root_ordering_results.md": "3474b7164d6cefb8257bc7a2cf7bd4c2b0ffb134b7415b28506acb22635dd681",
+    "ai-vault-scrabble/AI_Vault/experiments/M-451_root_ordering_results.json": "303c30bdb6af1e13affd541d79a52ce438845c57a6b0209f25c66d981e5679db",
+    "ai-vault-scrabble/AI_Vault/experiments/M-450_implementation_freeze.json": "09624d280f5bf87e0feef125e94943a620ed65875c8ab014d76dcde1789bfe95",
+    "ai-vault-scrabble/AI_Vault/experiments/M-450_public_audit.json": "b423da560308061bdabbecef3e407eb9031e5b0c419a06d21f6b63de07357e28",
+    "ai-vault-scrabble/AI_Vault/experiments/M-450_collection_manifest.json": "58aa710a5418f08b4f4431a84595aa64017fc2cf1af500c5f2a71e0df80ab44b",
+    "ai-vault-scrabble/AI_Vault/experiments/M-450_heldout_complexity_analysis.json": "24ab8cb15f20ce5573519da9c12d28ab1279a109cc5e7dc7f3903f6cab85b11b",
+    "ai-vault-scrabble/AI_Vault/experiments/M-450_validation-01_manifest.json": "31316a5e825833a9574d29e8be2a6039e40fa82469e120cdad8dde497199e96f",
+    "ai-vault-scrabble/AI_Vault/experiments/M-450_validation-02_manifest.json": "5172f05e60c9b3eb8128f01ad8863fff68fead5da515aec1cc50f3a7e8cb11c9",
+    "ai-vault-scrabble/AI_Vault/experiments/M-450_validation-03_manifest.json": "21571632561bbc124adf5d461a4a8f06944b3d9ef41e925fd8e2a2473240ed4a",
+    "ai-vault-scrabble/AI_Vault/experiments/traces/M-450_validation-01.jsonl": "45ee802df48d834c5eaff0c7c7ccdc11a18f513431dcba1a51f3557df81f282b",
+    "ai-vault-scrabble/AI_Vault/experiments/traces/M-450_validation-02.jsonl": "1ed31481fd8f62f9980e9ec532b61137b6cb3b5adb156a1e7a197d39e4782e66",
+    "ai-vault-scrabble/AI_Vault/experiments/traces/M-450_validation-03.jsonl": "3dd11379a980c738cb058d4c896321e4a9a05c99aea1ab83eab12451cbaab9f3",
+    "mitsake/scripts/m452_heldout_root_ordering.py": "c532a70c22448c0d6414baca7073f33cbee5a7517f219f178ac68016355e3a4f",
+    "mitsake/scrabble_engine/native_bridge.py": "941cd3736b01306daaf67e1189afcc86b22a580510c287317ab0d6c2b2b12e22",
+    "mitsake/scrabble_engine/endgame.py": "efd8db65ff944e588b03dacb43190fade7ab548c85029d80213b5b1d3d9a4795",
+    "mitsake/scrabble_engine/game.py": "67c2c7c0abf4aaf7b029b617668a827097591eb0b5c823d78710f23a8367b96c",
+    "mitsake/scrabble_engine/board.py": "418dbf7b346bc37321d3b7d883c233fb1f8f5961874b16e3bc5844b625630d5b",
+    "mitsake/scrabble_engine/moves.py": "8306a58d39e1cc090d46ddec0078e81c67e4e233ec37ac188a3574d8579f5a22",
+    "mitsake/scrabble_engine/lexicon.py": "2c7366125387af1aee779e4f392153e4126d158a0a2b90a1cbce62020082d0e0",
+    "mitsake/scrabble_engine/tiles.py": "84e67115f418dc058b718207ab5c11ba550745a053bf5b90450b6c75e0166c36",
+    "mitsake/scrabble_native/src/endgame.rs": "4599c3ac5b10f878395fdee613a2909bd96bb7af25223ee448977aa303834d92",
+    "mitsake/scrabble_native/src/lib.rs": "24ecd1cd9821f5512e31bc2b9fdc1c87144105299bf9dd055659750b70507da1",
+    "mitsake/.venv/Scripts/python.exe": "b70275ad94210fce7548761143be5e177769721045e287bb6c80aac3f928c65b",
+    "mitsake/.venv/Lib/site-packages/scrabble_native/scrabble_native.cp313-win_amd64.pyd": "c1d8fec43f29fb003dfbb204640e9baa086aa6fe0536949e4a783c14a293d93b",
+    "mitsake/lexicons/nwl23.txt": "fe303b9bee29cfe56415913e8c16bdc7c457631297bb1b74d242b16461dd540b"
+  },
+  "results": [
+    {
+      "seed": 20267585,
+      "turn_index": 51,
+      "arms": {
+        "baseline": {
+          "utility": -57,
+          "nodes": 234,
+          "elapsed_ms": 1317.019,
+          "legal": true
+        },
+        "actor_score_first": {
+          "utility": -57,
+          "nodes": 247,
+          "elapsed_ms": 32.382,
+          "legal": true
+        }
+      }
+    },
+    {
+      "seed": 20267586,
+      "turn_index": 48,
+      "arms": {
+        "baseline": {
+          "utility": -322,
+          "nodes": 648,
+          "elapsed_ms": 67.38,
+          "legal": true
+        },
+        "actor_score_first": {
+          "utility": -322,
+          "nodes": 666,
+          "elapsed_ms": 66.783,
+          "legal": true
+        }
+      }
+    },
+    {
+      "seed": 20267587,
+      "turn_index": 45,
+      "arms": {
+        "baseline": {
+          "utility": -103,
+          "nodes": 443,
+          "elapsed_ms": 44.498,
+          "legal": true
+        },
+        "actor_score_first": {
+          "utility": -103,
+          "nodes": 443,
+          "elapsed_ms": 46.711,
+          "legal": true
+        }
+      }
+    },
+    {
+      "seed": 20267588,
+      "turn_index": 50,
+      "arms": {
+        "baseline": {
+          "utility": 28,
+          "nodes": 18666,
+          "elapsed_ms": 1377.832,
+          "legal": true
+        },
+        "actor_score_first": {
+          "utility": 28,
+          "nodes": 16961,
+          "elapsed_ms": 1186.415,
+          "legal": true
+        }
+      }
+    },
+    {
+      "seed": 20267588,
+      "turn_index": 51,
+      "arms": {
+        "baseline": {
+          "utility": 9,
+          "nodes": 1258,
+          "elapsed_ms": 155.711,
+          "legal": true
+        },
+        "actor_score_first": {
+          "utility": 9,
+          "nodes": 922,
+          "elapsed_ms": 111.255,
+          "legal": true
+        }
+      }
+    },
+    {
+      "seed": 20267588,
+      "turn_index": 52,
+      "arms": {
+        "baseline": {
+          "utility": 25,
+          "nodes": 850,
+          "elapsed_ms": 78.898,
+          "legal": true
+        },
+        "actor_score_first": {
+          "utility": 25,
+          "nodes": 816,
+          "elapsed_ms": 71.665,
+          "legal": true
+        }
+      }
+    },
+    {
+      "seed": 20267589,
+      "turn_index": 47,
+      "arms": {
+        "baseline": {
+          "utility": -166,
+          "nodes": 428,
+          "elapsed_ms": 50.618,
+          "legal": true
+        },
+        "actor_score_first": {
+          "utility": -166,
+          "nodes": 211,
+          "elapsed_ms": 35.869,
+          "legal": true
+        }
+      }
+    },
+    {
+      "seed": 20267589,
+      "turn_index": 49,
+      "arms": {
+        "baseline": {
+          "utility": -169,
+          "nodes": 89,
+          "elapsed_ms": 16.565,
+          "legal": true
+        },
+        "actor_score_first": {
+          "utility": -169,
+          "nodes": 76,
+          "elapsed_ms": 17.501,
+          "legal": true
+        }
+      }
+    },
+    {
+      "seed": 20267590,
+      "turn_index": 47,
+      "arms": {
+        "baseline": {
+          "utility": 81,
+          "nodes": 727,
+          "elapsed_ms": 61.715,
+          "legal": true
+        },
+        "actor_score_first": {
+          "utility": 81,
+          "nodes": 1054,
+          "elapsed_ms": 81.146,
+          "legal": true
+        }
+      }
+    },
+    {
+      "seed": 20267590,
+      "turn_index": 48,
+      "arms": {
+        "baseline": {
+          "utility": -59,
+          "nodes": 161,
+          "elapsed_ms": 28.711,
+          "legal": true
+        },
+        "actor_score_first": {
+          "utility": -59,
+          "nodes": 329,
+          "elapsed_ms": 30.296,
+          "legal": true
+        }
+      }
+    },
+    {
+      "seed": 20267591,
+      "turn_index": 42,
+      "arms": {
+        "baseline": {
+          "utility": -95,
+          "nodes": 356,
+          "elapsed_ms": 40.991,
+          "legal": true
+        },
+        "actor_score_first": {
+          "utility": -95,
+          "nodes": 369,
+          "elapsed_ms": 38.403,
+          "legal": true
+        }
+      }
+    },
+    {
+      "seed": 20267593,
+      "turn_index": 36,
+      "arms": {
+        "baseline": {
+          "utility": 74,
+          "nodes": 63045,
+          "elapsed_ms": 2178.002,
+          "legal": true
+        },
+        "actor_score_first": {
+          "utility": 74,
+          "nodes": 44211,
+          "elapsed_ms": 1640.219,
+          "legal": true
+        }
+      }
+    },
+    {
+      "seed": 20267593,
+      "turn_index": 38,
+      "arms": {
+        "baseline": {
+          "utility": 73,
+          "nodes": 1607,
+          "elapsed_ms": 67.263,
+          "legal": true
+        },
+        "actor_score_first": {
+          "utility": 73,
+          "nodes": 1605,
+          "elapsed_ms": 66.671,
+          "legal": true
+        }
+      }
+    },
+    {
+      "seed": 20267594,
+      "turn_index": 38,
+      "arms": {
+        "baseline": {
+          "utility": 69,
+          "nodes": 222,
+          "elapsed_ms": 28.224,
+          "legal": true
+        },
+        "actor_score_first": {
+          "utility": 69,
+          "nodes": 174,
+          "elapsed_ms": 25.059,
+          "legal": true
+        }
+      }
+    },
+    {
+      "seed": 20267595,
+      "turn_index": 48,
+      "arms": {
+        "baseline": {
+          "utility": -5,
+          "nodes": 786,
+          "elapsed_ms": 314.073,
+          "legal": true
+        },
+        "actor_score_first": {
+          "utility": -5,
+          "nodes": 912,
+          "elapsed_ms": 293.638,
+          "legal": true
+        }
+      }
+    },
+    {
+      "seed": 20267596,
+      "turn_index": 39,
+      "arms": {
+        "baseline": {
+          "utility": 17,
+          "nodes": 212,
+          "elapsed_ms": 27.398,
+          "legal": true
+        },
+        "actor_score_first": {
+          "utility": 17,
+          "nodes": 185,
+          "elapsed_ms": 25.74,
+          "legal": true
+        }
+      }
+    },
+    {
+      "seed": 20267597,
+      "turn_index": 44,
+      "arms": {
+        "baseline": {
+          "utility": -208,
+          "nodes": 194,
+          "elapsed_ms": 32.149,
+          "legal": true
+        },
+        "actor_score_first": {
+          "utility": -208,
+          "nodes": 232,
+          "elapsed_ms": 31.314,
+          "legal": true
+        }
+      }
+    },
+    {
+      "seed": 20267597,
+      "turn_index": 46,
+      "arms": {
+        "baseline": {
+          "utility": -209,
+          "nodes": 85,
+          "elapsed_ms": 15.298,
+          "legal": true
+        },
+        "actor_score_first": {
+          "utility": -209,
+          "nodes": 85,
+          "elapsed_ms": 17.043,
+          "legal": true
+        }
+      }
+    },
+    {
+      "seed": 20267599,
+      "turn_index": 38,
+      "arms": {
+        "baseline": {
+          "utility": -38,
+          "nodes": 563,
+          "elapsed_ms": 88.72,
+          "legal": true
+        },
+        "actor_score_first": {
+          "utility": -38,
+          "nodes": 509,
+          "elapsed_ms": 75.31,
+          "legal": true
+        }
+      }
+    }
+  ]
+}

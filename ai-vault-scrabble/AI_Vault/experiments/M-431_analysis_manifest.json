@@ -1,0 +1,146 @@
+{
+  "experiment_id": "M-431",
+  "status": "diagnostic_signal_pass; generalization_unconfirmed",
+  "test_split_opened": false,
+  "new_seeds_consumed": false,
+  "n_positions": 3,
+  "n_paired_decisions": 9,
+  "positions": [
+    {
+      "seed": 20267171,
+      "turn_index": 10,
+      "baseline_regret": [
+        20,
+        20,
+        20
+      ],
+      "treatment_regret": [
+        0,
+        0,
+        0
+      ],
+      "treatment_differed_from_baseline": [
+        true,
+        true,
+        true
+      ],
+      "completed_solves": 0,
+      "decision_ms": [
+        5790.26,
+        5790.211,
+        5790.911
+      ]
+    },
+    {
+      "seed": 20267202,
+      "turn_index": 13,
+      "baseline_regret": [
+        9,
+        9,
+        9
+      ],
+      "treatment_regret": [
+        5,
+        5,
+        5
+      ],
+      "treatment_differed_from_baseline": [
+        true,
+        true,
+        true
+      ],
+      "completed_solves": 0,
+      "decision_ms": [
+        5791.287,
+        5791.618,
+        5789.862
+      ]
+    },
+    {
+      "seed": 20267238,
+      "turn_index": 12,
+      "baseline_regret": [
+        0,
+        0,
+        0
+      ],
+      "treatment_regret": [
+        0,
+        0,
+        0
+      ],
+      "treatment_differed_from_baseline": [
+        false,
+        false,
+        false
+      ],
+      "completed_solves": 0,
+      "decision_ms": [
+        5781.682,
+        5782.434,
+        5782.644
+      ]
+    }
+  ],
+  "mean_baseline_regret": 9.666666666666666,
+  "mean_treatment_regret": 1.6666666666666667,
+  "paired_mean_regret_change": -8,
+  "mean_decision_ms": 5787.878833271356,
+  "max_decision_ms": 5791.61770013161,
+  "decisions_over_6250ms": 0,
+  "completed_bounded_solves": 0,
+  "completed_root_action_counts": "not instrumented",
+  "independent_sample_count": 3,
+  "inferential_interval": null,
+  "followup_verification": "M-431_opt-in_gate_verification.json; feature default disabled; 9 Python tests passed",
+  "files": [
+    {
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-431_anytime_exact_endgame_incumbent_preregistration.md",
+      "sha256": "777b5093da0bebff513bf98b2483ef288e73c3667e9dc5a3c156ebe495571872"
+    },
+    {
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-431_implementation_freeze.json",
+      "sha256": "a57e26db07a7b3965aa97ab7f99c8b0fbb6a0d27ef295ee31a47b8c0a0c9876e"
+    },
+    {
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-431_opt-in_gate_verification.json",
+      "sha256": "97bb16cff535154dae7e063f707be58d98563b77211389f695e0cdef15359c99"
+    },
+    {
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-431_anytime_exact_endgame_results.json",
+      "sha256": "14b839069cfe9d8b0a2679c451beefb0180c98c05d04c62be31a6a8d52745a6b"
+    },
+    {
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-431_anytime_exact_endgame_results.md",
+      "sha256": "b1dc6da7e927f6c3fb92ec83e9d2f4c60d27497274886e220d082e4a99413eef"
+    },
+    {
+      "path": "mitsake/scrabble_native/src/endgame.rs",
+      "sha256": "4a24199bbdbd842977e0d278e92d0a3e6751750b1dbb50a62e1437c1ece4184b"
+    },
+    {
+      "path": "mitsake/scrabble_native/src/lib.rs",
+      "sha256": "3197ce575bcab48e52e871376152070106f2b703c9f70072a7ef55d1bea38eb0"
+    },
+    {
+      "path": "mitsake/scrabble_engine/agents.py",
+      "sha256": "87f5004037de016609cd09ea36c0b14cef488eedd600f5ee57137a20181dda28"
+    },
+    {
+      "path": "mitsake/scrabble_engine/native_bridge.py",
+      "sha256": "9bad8d655fd6ad43e73a1735c06ec9bafacc2a8249dd0e77ca3e74eafdf9aeac"
+    },
+    {
+      "path": "mitsake/scripts/m431_anytime_endgame_replay.py",
+      "sha256": "ac278872136d9ed19c4bf7fe70992c8a1dc007824124eb6955f7154a360142e4"
+    },
+    {
+      "path": "mitsake/tests/test_endgame_oracle.py",
+      "sha256": "0ab96941c688bceaa781b54eb1a0459d3081df3f0d89457d563991bd575df564"
+    },
+    {
+      "path": "mitsake/tests/test_rust_endgame_parity.py",
+      "sha256": "ed188015a2ee80e62a9c47a3edf3da56acd0f26c375754a4c0a58b0156eee99b"
+    }
+  ]
+}

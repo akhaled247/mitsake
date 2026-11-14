@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "experiment_id": "M-384",
+  "status": "PREREGISTERED_IMPLEMENTATION_NOT_STARTED",
+  "question": "On held public states unused by M-381/M-382, how do allocator choices affect explicitly measured root movegen, native post-root, native-call, and full-decision wall time?",
+  "hypothesis": "Root movegen cost is allocator-independent within measurement noise on identical roots; paired96/paired144 differences occur mainly in native post-root work, while timer intervals remain nested within 2 ms.",
+  "source": {
+    "trace": "ai-vault-scrabble/AI_Vault/experiments/traces/M-377_paired_sequential_observation_20266679.jsonl",
+    "integrity_audit": "ai-vault-scrabble/AI_Vault/experiments/M-310_live_data_audit_20266679_M377.json",
+    "integrity": "M-310 passed: 515/515 unseen-multiset checks, zero privacy violations"
+  },
+  "state_filter": "Sort public search-seat rows by seed and turn; bag count 1-20; acting rack size 7; at most earliest qualifying state per seed; first 10 unique states. Never widen filter.",
+  "arms": [
+    {"allocator":"uniform_fixed12","trials_per_root":8,"requested_evaluations":96},
+    {"allocator":"paired_sequential_halving","trials_per_root":8,"requested_evaluations":96},
+    {"allocator":"paired_sequential_halving","trials_per_root":12,"requested_evaluations":144}
+  ],
+  "budget": {"states_max":10,"warmups_per_arm":1,"repetitions_per_state_arm":3,"cap_ms":6000,"no_game_seeds":true},
+  "primary_measures": ["root_movegen_ms", "native_post_root_ms", "native_search_call_ms", "full_decision_wall_ms"],
+  "analysis": {"within_state_repetition_summary":"median of three","across_state_summary":"median of state-level ratios","bootstrap_resamples":10000,"bootstrap_seed":3840001,"interval":"descriptive percentile 95%"},
+  "recording": "Root IDs, explicit timer values and residuals, requested/completed/fallback calls, cap status only; no selected move, value, spread, or outcome.",
+  "falsification": "Root-generation differs materially across allocators on identical roots, nested timers fail beyond 2 ms, or additional calls fail to increase native post-root duration on uncapped states.",
+  "scope": "timing diagnostic only; no strength inference or production change",
+  "promotion": "none",
+  "registered_utc": "2026-11-09T08:40:45Z"
+}

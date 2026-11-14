@@ -1,0 +1,55 @@
+{
+  "experiment_id": "M-512",
+  "status": "FROZEN_PRE_EVALUATION",
+  "date": "2026-11-13",
+  "hash_algorithm": "SHA-256",
+  "files": {
+    "mitsake/scripts/m512_adaptive_reply_world_accuracy.py": "95f99ae8b75b582a05f829b2b8fe78799f1fdfb92ee2173e6919021133f3f8be",
+    "mitsake/scrabble_engine/game.py": "67c2c7c0abf4aaf7b029b617668a827097591eb0b5c823d78710f23a8367b96c",
+    "mitsake/scrabble_engine/agents.py": "3c6ac4d59f6c54a2173da5d4f2e1ce2f533dd66b03f47cbd117e89d671231d1c",
+    "mitsake/scrabble_engine/board.py": "418dbf7b346bc37321d3b7d883c233fb1f8f5961874b16e3bc5844b625630d5b",
+    "mitsake/scrabble_engine/moves.py": "8306a58d39e1cc090d46ddec0078e81c67e4e233ec37ac188a3574d8579f5a22",
+    "mitsake/scrabble_engine/tiles.py": "84e67115f418dc058b718207ab5c11ba550745a053bf5b90450b6c75e0166c36",
+    "mitsake/scrabble_engine/lexicon.py": "2c7366125387af1aee779e4f392153e4126d158a0a2b90a1cbce62020082d0e0",
+    "mitsake/scrabble_engine/native_bridge.py": "70dfeeaab9e4edecf65cf694833abd7bc711c51ee32c50930b2943719972bacb",
+    "mitsake/scrabble_native/src/search.rs": "f67f991eb8f891b268ba5fdc25b17e60dd965b463470929d4379d5ec4bd0e755",
+    "mitsake/scrabble_native/src/lib.rs": "e3b74e27687bb820fd0908de556b19908a0a75ca635d5b2b3aa5fb1b757df78b",
+    "mitsake/scrabble_native/Cargo.toml": "ec209177ac354406c2f55ee8a5b3bd5ec730772fba66717baf31099308bd099e",
+    "mitsake/scrabble_native/Cargo.lock": "56331b9f3330f53bb928de99967b68c6b67ceec335e90e8da6ed4617b85f5c44",
+    "mitsake/lexicons/nwl23.txt": "fe303b9bee29cfe56415913e8c16bdc7c457631297bb1b74d242b16461dd540b",
+    "ai-vault-scrabble/AI_Vault/experiments/M-512_adaptive_reply_world_accuracy_preregistration.md": "525caa991788ab3b25b658aa5bb5279cc44a5ee27901dfc900f46fcefe5eb79a",
+    "mitsake/.venv/Lib/site-packages/scrabble_native/scrabble_native.cp313-win_amd64.pyd": "582a23aa3ef998f6716cbbf20c175e424f1c388d1e854ce787c1ec34a0b66846"
+  },
+  "runtime": {
+    "python": "3.13.14 (tags/v3.13.14:fd17997, Jun 10 2026, 13:03:48) [MSC v.1944 64 bit (AMD64)]",
+    "platform": "win32"
+  },
+  "cohort": {
+    "seeds": [
+      5071300,
+      5071301,
+      5071302,
+      5071303,
+      5071304,
+      5071305,
+      5071306,
+      5071307
+    ],
+    "plies": [
+      6,
+      18
+    ],
+    "states": 16,
+    "reference_worlds": 512,
+    "fixed_world_counts": [
+      2,
+      4,
+      8
+    ],
+    "adaptive_gap_points": 12,
+    "wall_cap_seconds": 300,
+    "bootstrap_seed": 5122026,
+    "bootstrap_replicates": 10000
+  },
+  "native_extension_sha256": "582a23aa3ef998f6716cbbf20c175e424f1c388d1e854ce787c1ec34a0b66846"
+}

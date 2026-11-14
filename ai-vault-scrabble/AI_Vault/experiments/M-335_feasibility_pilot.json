@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "experiment_id": "M-335",
+  "purpose": "diagnostic native depth-2 stage timing; no strength claim",
+  "trace_path": "..\\ai-vault-scrabble\\AI_Vault\\experiments\\traces\\M-335_local_softmax_states_333040.jsonl",
+  "selected_positions": 1,
+  "completed_positions": 0,
+  "errors": [
+    {
+      "key": "333040:0:10",
+      "error": "ValueError: not enough values to unpack (expected 13, got 12)"
+    }
+  ],
+  "timing_source": "full native_bridge root_gen_seconds field; this field times the complete native call and surrounding pack/unpack work",
+  "instrumentation_baseline_available": false,
+  "overall_wall_seconds": 5.93127919989638,
+  "median_movegen_fraction": null,
+  "median_ranking_fraction": null,
+  "median_residual_fraction": null,
+  "states_residual_over_80pct": 0,
+  "states_movegen_plus_ranking_over_35pct": 0,
+  "stable_action_states": 0,
+  "timing_sanity_passed": false,
+  "hypothesis_supported": false,
+  "hypothesis_falsified": false,
+  "states": []
+}

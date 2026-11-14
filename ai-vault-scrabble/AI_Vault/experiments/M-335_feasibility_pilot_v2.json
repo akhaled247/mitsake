@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "experiment_id": "M-335",
+  "purpose": "diagnostic native depth-2 stage timing; no strength claim",
+  "trace_path": "..\\ai-vault-scrabble\\AI_Vault\\experiments\\traces\\M-335_local_softmax_states_333040.jsonl",
+  "selected_positions": 1,
+  "completed_positions": 1,
+  "errors": [],
+  "timing_source": "full native_bridge root_gen_seconds field; this field times the complete native call and surrounding pack/unpack work",
+  "instrumentation_baseline_available": false,
+  "overall_wall_seconds": 13.406841700198129,
+  "median_movegen_fraction": 0.006271726201943089,
+  "median_ranking_fraction": 0.027768764964384064,
+  "median_residual_fraction": 0.9659595088336729,
+  "states_residual_over_80pct": 1,
+  "states_movegen_plus_ranking_over_35pct": 0,
+  "stable_action_states": 1,
+  "timing_sanity_passed": false,
+  "hypothesis_supported": false,
+  "hypothesis_falsified": false,
+  "states": [
+    {
+      "key": "333040:0:10",
+      "seed": 333040,
+      "game_index": 0,
+      "turn_index": 10,
+      "samples": [
+        {
+          "wall_ms": 3852.1484001539648,
+          "total_ms": 3828.499399824068,
+          "movegen_ms": 24.0113,
+          "ranking_ms": 106.31269999999999,
+          "residual_ms": 3698.175399824068,
+          "action": [
+            "play",
+            [
+              [
+                0,
+                7,
+                "F",
+                false
+              ],
+              [
+                1,
+                7,
+                "I",
+                false
+              ],
+              [
+                3,
+                7,
+                "O",
+                false
+              ]
+            ],
+            21,
+            "FIDO",
+            [
+              "FIDO"
+            ]
+          ],
+          "cap_hit": true,
+          "trials_full": 10
+        }
+      ],
+      "action_stable": true,
+      "warmup_action_matches": true,
+      "median_total_ms": 3828.499399824068,
+      "median_movegen_ms": 24.0113,
+      "median_ranking_ms": 106.31269999999999,
+      "median_residual_ms": 3698.175399824068,
+      "movegen_fraction": 0.006271726201943089,
+      "ranking_fraction": 0.027768764964384064,
+      "residual_fraction": 0.9659595088336729
+    }
+  ]
+}

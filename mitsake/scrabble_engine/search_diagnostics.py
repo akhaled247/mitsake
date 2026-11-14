@@ -87,6 +87,7 @@ def search_agent_game_diagnostics(agent: SearchAgent) -> dict[str, Any]:
         "peg1_bstar_proof_terminations": int(agent.cumulative_peg1_bstar_proof_terminations),
         "peg1_bstar_invalid_intervals": int(agent.cumulative_peg1_bstar_invalid_intervals),
         "depth2_candidate_visits": list(agent.cumulative_depth2_candidate_visits),
+        "depth2_decision_budget_records": list(agent.depth2_decision_budget_records),
         "gumbel_policy_decisions": int(agent.cumulative_gumbel_policy_decisions),
         "gumbel_selected_root_rank_counts": list(agent.cumulative_gumbel_selected_roots),
         "gumbel_q_rank_sums": [round(value, 6) for value in agent.cumulative_gumbel_q_rank_sums],
@@ -107,6 +108,13 @@ def search_agent_game_diagnostics(agent: SearchAgent) -> dict[str, Any]:
         "parallel_worker_jobs": list(agent.cumulative_parallel_worker_jobs),
         "root_gen_seconds_total": round(sum(agent.cumulative_root_gen_seconds_by_decision), 6),
         "root_gen_seconds_by_decision": list(agent.cumulative_root_gen_seconds_by_decision),
+        "root_movegen_ms_by_decision": list(agent.cumulative_root_movegen_ms_by_decision),
+        "native_search_call_ms_by_decision": list(
+            agent.cumulative_native_search_call_ms_by_decision
+        ),
+        "full_decision_wall_ms_by_decision": list(
+            agent.cumulative_full_decision_wall_ms_by_decision
+        ),
         "parallel_jobs_completed": sum(agent.cumulative_parallel_worker_jobs),
         "parallel_root_visits": list(agent.cumulative_parallel_root_visits),
         "parallel_root_peak_in_flight": int(agent.cumulative_parallel_root_peak_in_flight),
@@ -230,6 +238,9 @@ def aggregate_search_diagnostics(games: list[dict[str, Any]]) -> dict[str, Any]:
     rollout_ms = 0.0
     root_gen_seconds_total = 0.0
     root_gen_ms_by_decision: list[float] = []
+    root_movegen_ms_by_decision: list[float] = []
+    native_search_call_ms_by_decision: list[float] = []
+    full_decision_wall_ms_by_decision: list[float] = []
     d2_full = 0
     d2_fb = 0
     bingo_extensions = 0
@@ -382,6 +393,15 @@ def aggregate_search_diagnostics(games: list[dict[str, Any]]) -> dict[str, Any]:
         root_gen_seconds_total += float(row.get("root_gen_seconds_total", 0.0))
         root_gen_ms_by_decision.extend(
             float(value) * 1000.0 for value in row.get("root_gen_seconds_by_decision", [])
+        )
+        root_movegen_ms_by_decision.extend(
+            float(value) for value in row.get("root_movegen_ms_by_decision", [])
+        )
+        native_search_call_ms_by_decision.extend(
+            float(value) for value in row.get("native_search_call_ms_by_decision", [])
+        )
+        full_decision_wall_ms_by_decision.extend(
+            float(value) for value in row.get("full_decision_wall_ms_by_decision", [])
         )
         d2_full += int(row.get("depth2_trials_full", 0))
         d2_fb += int(row.get("depth2_trials_fallback_depth1", 0))
@@ -595,6 +615,33 @@ def aggregate_search_diagnostics(games: list[dict[str, Any]]) -> dict[str, Any]:
         )
     else:
         median_root_gen_ms = None
+    paired_timing_count = min(
+        len(root_movegen_ms_by_decision),
+        len(native_search_call_ms_by_decision),
+        len(full_decision_wall_ms_by_decision),
+    )
+    timing_lengths = (
+        len(root_movegen_ms_by_decision),
+        len(native_search_call_ms_by_decision),
+        len(full_decision_wall_ms_by_decision),
+    )
+    if any(timing_lengths) and len(set(timing_lengths)) != 1:
+        raise ValueError("nested search timing arrays must have matching lengths")
+    native_post_root_ms_by_decision: list[float] = []
+    python_and_outer_ms_by_decision: list[float] = []
+    for index in range(paired_timing_count):
+        root_ms = root_movegen_ms_by_decision[index]
+        native_ms = native_search_call_ms_by_decision[index]
+        full_ms = full_decision_wall_ms_by_decision[index]
+        if native_ms < root_ms - 2.0 or full_ms < native_ms - 2.0:
+            raise ValueError("nested search timing intervals overlap beyond 2 ms tolerance")
+        native_post_root_ms_by_decision.append(max(0.0, native_ms - root_ms))
+        python_and_outer_ms_by_decision.append(max(0.0, full_ms - native_ms))
+    root_movegen_ms_total = sum(root_movegen_ms_by_decision)
+    native_search_call_ms_total = sum(native_search_call_ms_by_decision)
+    full_decision_wall_ms_total = sum(full_decision_wall_ms_by_decision)
+    native_post_root_ms_total = sum(native_post_root_ms_by_decision)
+    python_and_outer_ms_total = sum(python_and_outer_ms_by_decision)
     return {
         "games_with_search_diagnostics": games_with,
         "search_decisions_total": decisions,
@@ -730,6 +777,26 @@ def aggregate_search_diagnostics(games: list[dict[str, Any]]) -> dict[str, Any]:
         "root_gen_seconds_total": round(root_gen_seconds_total, 6),
         "mean_root_gen_ms_per_decision": round(root_gen_seconds_total * 1000.0 / decisions, 3) if decisions else None,
         "median_root_gen_ms_per_decision": round(median_root_gen_ms, 3) if median_root_gen_ms is not None else None,
+        "root_movegen_ms_total": round(root_movegen_ms_total, 3),
+        "root_movegen_ms_per_decision": round(
+            root_movegen_ms_total / len(root_movegen_ms_by_decision), 3
+        ) if root_movegen_ms_by_decision else None,
+        "native_search_call_ms_total": round(native_search_call_ms_total, 3),
+        "native_search_call_ms_per_decision": round(
+            native_search_call_ms_total / len(native_search_call_ms_by_decision), 3
+        ) if native_search_call_ms_by_decision else None,
+        "full_decision_wall_ms_total": round(full_decision_wall_ms_total, 3),
+        "full_decision_wall_ms_per_decision": round(
+            full_decision_wall_ms_total / len(full_decision_wall_ms_by_decision), 3
+        ) if full_decision_wall_ms_by_decision else None,
+        "native_post_root_ms_total": round(native_post_root_ms_total, 3),
+        "native_post_root_ms_per_decision": round(
+            native_post_root_ms_total / len(native_post_root_ms_by_decision), 3
+        ) if native_post_root_ms_by_decision else None,
+        "python_and_outer_ms_total": round(python_and_outer_ms_total, 3),
+        "python_and_outer_ms_per_decision": round(
+            python_and_outer_ms_total / len(python_and_outer_ms_by_decision), 3
+        ) if python_and_outer_ms_by_decision else None,
         "effective_cap_decisions": len(effective_caps),
         "effective_cap_ms_min": round(effective_caps[0], 3) if effective_caps else None,
         "effective_cap_ms_p50": cap_quantile(0.5),

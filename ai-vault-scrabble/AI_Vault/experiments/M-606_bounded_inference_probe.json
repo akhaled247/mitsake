@@ -1,0 +1,176 @@
+{
+  "experiment_id": "M-606",
+  "classification": "fixed_position_helper_feasibility_only_no_strength_inference",
+  "freeze_sha256": "5552681ab231db6e68abdc00b29a778b18a8e6fb2aa22e7dd9d427afa85188b4",
+  "position": {
+    "game_index": 0,
+    "seed": 20269678,
+    "turn_index": 5,
+    "search_plays_before": 3,
+    "bag_count": 65,
+    "cgp_sha256": "cbde549f48c708872d1c7e579e6b1ff5357b8d45727e328c437adfc710dbb60e"
+  },
+  "runtime": {
+    "original_helper_sha256": "7cae5b03766c291a93920b665a79f4739d152a55a9d3b2e58f86de6dcebf2169",
+    "experimental_helper_sha256": "798455337b72b59a7e8111bdbe5a301af165b7acb26686394e8f09dc88b9a984",
+    "macondo_version": "v0.13.9",
+    "decision_context_seconds": 6,
+    "outer_timeout_seconds": 12,
+    "sim_threads": 1,
+    "helper_seed": "2fa13e9be3008246a0f0a50758986be0721844adc317cb0313e69f549ae0f6be",
+    "onnxruntime_sha256": "69661b4cd486730c1b3daeff339bbedd5cb894658ccc88886474b815fbe23e8b"
+  },
+  "rows": [
+    {
+      "label": "original_control_0",
+      "status": "RETURNED",
+      "return_code": 0,
+      "elapsed_seconds": 6.102239900035784,
+      "play": "C10 L.FE",
+      "stdout_tail": "PLAY: C10 L.FE\n",
+      "stderr_tail": "",
+      "metrics": null
+    },
+    {
+      "label": "isolated_control_0",
+      "status": "RETURNED",
+      "return_code": 0,
+      "elapsed_seconds": 6.163086500018835,
+      "play": "13B FED",
+      "stdout_tail": "METRICS: elapsed_ns=6023382200 ctx_err=context deadline exceeded inferred=-1 bot=SIMMING_BOT inference_budget=0 inference_sim_iters=0 inference_max_enumerated_leaves=0 inference_tau=0 inference_time_secs=0\nPLAY: 13B FED\n",
+      "stderr_tail": "",
+      "metrics": null
+    },
+    {
+      "label": "original_control_1",
+      "status": "RETURNED",
+      "return_code": 0,
+      "elapsed_seconds": 6.067609200021252,
+      "play": "13B FED",
+      "stdout_tail": "PLAY: 13B FED\n",
+      "stderr_tail": "",
+      "metrics": null
+    },
+    {
+      "label": "isolated_control_1",
+      "status": "RETURNED",
+      "return_code": 0,
+      "elapsed_seconds": 6.096883299993351,
+      "play": "13B FED",
+      "stdout_tail": "METRICS: elapsed_ns=6035314900 ctx_err=context deadline exceeded inferred=-1 bot=SIMMING_BOT inference_budget=0 inference_sim_iters=0 inference_max_enumerated_leaves=0 inference_tau=0 inference_time_secs=0\nPLAY: 13B FED\n",
+      "stderr_tail": "",
+      "metrics": null
+    },
+    {
+      "label": "original_control_2",
+      "status": "RETURNED",
+      "return_code": 0,
+      "elapsed_seconds": 6.132633099798113,
+      "play": "13B FED",
+      "stdout_tail": "PLAY: 13B FED\n",
+      "stderr_tail": "",
+      "metrics": null
+    },
+    {
+      "label": "isolated_control_2",
+      "status": "RETURNED",
+      "return_code": 0,
+      "elapsed_seconds": 6.069021800067276,
+      "play": "13B FED",
+      "stdout_tail": "METRICS: elapsed_ns=5999497300 ctx_err=context deadline exceeded inferred=-1 bot=SIMMING_BOT inference_budget=0 inference_sim_iters=0 inference_max_enumerated_leaves=0 inference_tau=0 inference_time_secs=0\nPLAY: 13B FED\n",
+      "stderr_tail": "",
+      "metrics": null
+    },
+    {
+      "label": "budget_50_repeat_0",
+      "status": "RETURNED",
+      "return_code": 0,
+      "elapsed_seconds": 6.098262399900705,
+      "play": "13B FED",
+      "stdout_tail": "METRICS: elapsed_ns=6017072000 ctx_err=context deadline exceeded inferred=0 bot=SIMMING_INFER_BOT inference_budget=50 inference_sim_iters=200 inference_max_enumerated_leaves=1 inference_tau=0.05 inference_time_secs=0\nPLAY: 13B FED\n",
+      "stderr_tail": "",
+      "metrics": null
+    },
+    {
+      "label": "budget_50_repeat_1",
+      "status": "RETURNED",
+      "return_code": 0,
+      "elapsed_seconds": 6.083134300075471,
+      "play": "13B FED",
+      "stdout_tail": "METRICS: elapsed_ns=6011031300 ctx_err=context deadline exceeded inferred=0 bot=SIMMING_INFER_BOT inference_budget=50 inference_sim_iters=200 inference_max_enumerated_leaves=1 inference_tau=0.05 inference_time_secs=0\nPLAY: 13B FED\n",
+      "stderr_tail": "",
+      "metrics": null
+    },
+    {
+      "label": "budget_50_repeat_2",
+      "status": "RETURNED",
+      "return_code": 0,
+      "elapsed_seconds": 6.0822518998757005,
+      "play": "13B FED",
+      "stdout_tail": "METRICS: elapsed_ns=6012160600 ctx_err=context deadline exceeded inferred=0 bot=SIMMING_INFER_BOT inference_budget=50 inference_sim_iters=200 inference_max_enumerated_leaves=1 inference_tau=0.05 inference_time_secs=0\nPLAY: 13B FED\n",
+      "stderr_tail": "",
+      "metrics": null
+    },
+    {
+      "label": "budget_100_repeat_0",
+      "status": "RETURNED",
+      "return_code": 0,
+      "elapsed_seconds": 6.130540300160646,
+      "play": "13B FED",
+      "stdout_tail": "METRICS: elapsed_ns=6056017000 ctx_err=context deadline exceeded inferred=0 bot=SIMMING_INFER_BOT inference_budget=100 inference_sim_iters=200 inference_max_enumerated_leaves=1 inference_tau=0.05 inference_time_secs=0\nPLAY: 13B FED\n",
+      "stderr_tail": "",
+      "metrics": null
+    },
+    {
+      "label": "budget_100_repeat_1",
+      "status": "RETURNED",
+      "return_code": 0,
+      "elapsed_seconds": 6.13417820003815,
+      "play": "C10 L.FE",
+      "stdout_tail": "METRICS: elapsed_ns=6055299600 ctx_err=context deadline exceeded inferred=0 bot=SIMMING_INFER_BOT inference_budget=100 inference_sim_iters=200 inference_max_enumerated_leaves=1 inference_tau=0.05 inference_time_secs=0\nPLAY: C10 L.FE\n",
+      "stderr_tail": "",
+      "metrics": null
+    },
+    {
+      "label": "budget_100_repeat_2",
+      "status": "RETURNED",
+      "return_code": 0,
+      "elapsed_seconds": 6.076540300156921,
+      "play": "C10 L.FE",
+      "stdout_tail": "METRICS: elapsed_ns=5988162600 ctx_err=context deadline exceeded inferred=0 bot=SIMMING_INFER_BOT inference_budget=100 inference_sim_iters=200 inference_max_enumerated_leaves=1 inference_tau=0.05 inference_time_secs=0\nPLAY: C10 L.FE\n",
+      "stderr_tail": "",
+      "metrics": null
+    },
+    {
+      "label": "budget_200_repeat_0",
+      "status": "RETURNED",
+      "return_code": 0,
+      "elapsed_seconds": 6.150142600061372,
+      "play": "13B FED",
+      "stdout_tail": "METRICS: elapsed_ns=6074470200 ctx_err=context deadline exceeded inferred=0 bot=SIMMING_INFER_BOT inference_budget=200 inference_sim_iters=200 inference_max_enumerated_leaves=1 inference_tau=0.05 inference_time_secs=0\nPLAY: 13B FED\n",
+      "stderr_tail": "",
+      "metrics": null
+    },
+    {
+      "label": "budget_200_repeat_1",
+      "status": "RETURNED",
+      "return_code": 0,
+      "elapsed_seconds": 6.097404500003904,
+      "play": "13B FED",
+      "stdout_tail": "METRICS: elapsed_ns=6024379400 ctx_err=context deadline exceeded inferred=0 bot=SIMMING_INFER_BOT inference_budget=200 inference_sim_iters=200 inference_max_enumerated_leaves=1 inference_tau=0.05 inference_time_secs=0\nPLAY: 13B FED\n",
+      "stderr_tail": "",
+      "metrics": null
+    },
+    {
+      "label": "budget_200_repeat_2",
+      "status": "RETURNED",
+      "return_code": 0,
+      "elapsed_seconds": 6.097723999992013,
+      "play": "13B FED",
+      "stdout_tail": "METRICS: elapsed_ns=5995013800 ctx_err=context deadline exceeded inferred=0 bot=SIMMING_INFER_BOT inference_budget=200 inference_sim_iters=200 inference_max_enumerated_leaves=1 inference_tau=0.05 inference_time_secs=0\nPLAY: 13B FED\n",
+      "stderr_tail": "",
+      "metrics": null
+    }
+  ],
+  "unset_control_parity": false
+}

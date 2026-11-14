@@ -1,0 +1,2962 @@
+{
+  "schema_version": 1,
+  "experiment_id": "M-479",
+  "status": "COMPLETE_DEVELOPMENT_DIAGNOSTIC",
+  "interpretation_limit": "Reused M476 states and one-reply reference; no strength or promotion inference.",
+  "trace_sha256": "b2f47c3241653ba7e610fc792d489a0f86046091ea508e419b336880795f5fab",
+  "audit_sha256": "96d64c49e1c7b22ddfaadca52fbcb27b44fc0c9b52c45c62b4c2eb51f493055f",
+  "states": 5,
+  "measured_repetitions_per_state": 5,
+  "warmups": 10,
+  "evaluation_racks_per_reference": 256,
+  "primary_mean_state_median_posterior_regret_delta": -1.5902873992919921,
+  "states_with_lower_paired_posterior_regret": 1,
+  "hypothesis_outcome": "FALSIFIED",
+  "state_results": [
+    {
+      "state_index": 0,
+      "seed": 20268148,
+      "game_index": 0,
+      "current_turn_index": 2,
+      "valid_pairs": 5,
+      "invalid_pairs": 0,
+      "median_posterior_regret_delta": 0.0,
+      "median_uniform_regret_delta": 0.0,
+      "posterior_better_repetitions": 0,
+      "changed_moves": 0,
+      "paired_updates": 5,
+      "paired_fallbacks": 0
+    },
+    {
+      "state_index": 1,
+      "seed": 20268149,
+      "game_index": 1,
+      "current_turn_index": 3,
+      "valid_pairs": 5,
+      "invalid_pairs": 0,
+      "median_posterior_regret_delta": 0.0,
+      "median_uniform_regret_delta": 0.0,
+      "posterior_better_repetitions": 0,
+      "changed_moves": 0,
+      "paired_updates": 5,
+      "paired_fallbacks": 0
+    },
+    {
+      "state_index": 2,
+      "seed": 20268150,
+      "game_index": 2,
+      "current_turn_index": 2,
+      "valid_pairs": 5,
+      "invalid_pairs": 0,
+      "median_posterior_regret_delta": 0.0,
+      "median_uniform_regret_delta": 0.0,
+      "posterior_better_repetitions": 0,
+      "changed_moves": 1,
+      "paired_updates": 5,
+      "paired_fallbacks": 0
+    },
+    {
+      "state_index": 3,
+      "seed": 20268151,
+      "game_index": 3,
+      "current_turn_index": 3,
+      "valid_pairs": 5,
+      "invalid_pairs": 0,
+      "median_posterior_regret_delta": 0.0,
+      "median_uniform_regret_delta": 0.0,
+      "posterior_better_repetitions": 0,
+      "changed_moves": 0,
+      "paired_updates": 5,
+      "paired_fallbacks": 0
+    },
+    {
+      "state_index": 4,
+      "seed": 20268152,
+      "game_index": 4,
+      "current_turn_index": 2,
+      "valid_pairs": 5,
+      "invalid_pairs": 0,
+      "median_posterior_regret_delta": -7.951436996459961,
+      "median_uniform_regret_delta": -7.6477813720703125,
+      "posterior_better_repetitions": 5,
+      "changed_moves": 5,
+      "paired_updates": 5,
+      "paired_fallbacks": 0
+    }
+  ],
+  "reference_evaluations": [
+    {
+      "state_index": 0,
+      "reference": "posterior",
+      "candidate_ids": [
+        21615456,
+        1027116602,
+        15202885,
+        1939824848,
+        521849645,
+        579635364,
+        1045139604,
+        1310546776,
+        1100376534,
+        1625350293,
+        945759626,
+        39230898,
+        1495488148,
+        1440321309,
+        1060311832,
+        1363560809,
+        1806993300,
+        928342703
+      ],
+      "candidate_values": [
+        -33.59375,
+        -32.5546875,
+        -39.120062470436096,
+        -35.859375,
+        -22.78515625,
+        -20.915281236171722,
+        -26.438718736171722,
+        -24.96496880054474,
+        -36.82825005054474,
+        -21.544437527656555,
+        -37.27856248617172,
+        -24.521000027656555,
+        -40.166343688964844,
+        -30.627281188964844,
+        -32.65162515640259,
+        -31.120375156402588,
+        -33.250749588012695,
+        -33.02053165435791
+      ],
+      "rack_count": 256
+    },
+    {
+      "state_index": 0,
+      "reference": "uniform",
+      "candidate_ids": [
+        21615456,
+        1027116602,
+        15202885,
+        1939824848,
+        521849645,
+        579635364,
+        1045139604,
+        1310546776,
+        1100376534,
+        1625350293,
+        945759626,
+        39230898,
+        1495488148,
+        1440321309,
+        1060311832,
+        1363560809,
+        1806993300,
+        928342703
+      ],
+      "candidate_values": [
+        -29.20703125,
+        -36.96875,
+        -37.151312470436096,
+        -37.93359375,
+        -28.4453125,
+        -27.126218736171722,
+        -30.684812486171722,
+        -29.04700005054474,
+        -32.21496880054474,
+        -28.700687527656555,
+        -32.02074998617172,
+        -28.536625027656555,
+        -35.287437438964844,
+        -36.221031188964844,
+        -36.86256265640259,
+        -36.28053140640259,
+        -39.399187088012695,
+        -38.88381290435791
+      ],
+      "rack_count": 256
+    },
+    {
+      "state_index": 1,
+      "reference": "posterior",
+      "candidate_ids": [
+        1317510234,
+        1573938406,
+        59809683,
+        1872727624,
+        543070631,
+        639309346,
+        1528052106,
+        1866542629,
+        1123969189,
+        1796774748,
+        1128807744,
+        1107271458,
+        1417581260,
+        1912214847,
+        1231997235,
+        952505049,
+        841723403,
+        729832200
+      ],
+      "candidate_values": [
+        6.831406235694885,
+        6.126874923706055,
+        6.035282135009766,
+        10.701406478881836,
+        2.790750026702881,
+        0.7264060974121094,
+        -0.4934999942779541,
+        2.3087196350097656,
+        -1.9117498397827148,
+        -8.876968383789062,
+        -3.766407012939453,
+        -5.818406105041504,
+        -5.792093753814697,
+        -7.494718790054321,
+        -11.891937494277954,
+        -9.489718794822693,
+        -10.735750198364258,
+        -17.56696891784668
+      ],
+      "rack_count": 256
+    },
+    {
+      "state_index": 1,
+      "reference": "uniform",
+      "candidate_ids": [
+        1317510234,
+        1573938406,
+        59809683,
+        1872727624,
+        543070631,
+        639309346,
+        1528052106,
+        1866542629,
+        1123969189,
+        1796774748,
+        1128807744,
+        1107271458,
+        1417581260,
+        1912214847,
+        1231997235,
+        952505049,
+        841723403,
+        729832200
+      ],
+      "candidate_values": [
+        3.3548437356948853,
+        3.3378124237060547,
+        1.8790321350097656,
+        7.783437728881836,
+        -1.3811249732971191,
+        -2.3009376525878906,
+        -5.141937494277954,
+        -0.3592491149902344,
+        -4.853156089782715,
+        -10.865249633789062,
+        -7.391407012939453,
+        -10.638718605041504,
+        -9.006937503814697,
+        -12.338468790054321,
+        -15.016937494277954,
+        -11.302218794822693,
+        -14.833406448364258,
+        -18.22321891784668
+      ],
+      "rack_count": 256
+    },
+    {
+      "state_index": 2,
+      "reference": "posterior",
+      "candidate_ids": [
+        1163135214,
+        140950728,
+        2046622277,
+        355659996,
+        1841626196,
+        741870374,
+        1344069102,
+        1978264341,
+        1104091733,
+        738860514,
+        1739453056,
+        140403063,
+        919537136,
+        1141505052,
+        81136750,
+        1358021078,
+        188205036,
+        2142391087
+      ],
+      "candidate_values": [
+        36.86328125,
+        36.9140625,
+        23.59375,
+        17.7890625,
+        22.05078125,
+        -5.517031669616699,
+        -5.938843727111816,
+        -4.923218727111816,
+        -10.11271858215332,
+        -12.223999977111816,
+        -7.768405914306641,
+        -14.861906051635742,
+        -17.044781252741814,
+        -18.603375002741814,
+        -14.490093752741814,
+        -16.267437502741814,
+        -32.638531252741814,
+        -19.86287498474121
+      ],
+      "rack_count": 256
+    },
+    {
+      "state_index": 2,
+      "reference": "uniform",
+      "candidate_ids": [
+        1163135214,
+        140950728,
+        2046622277,
+        355659996,
+        1841626196,
+        741870374,
+        1344069102,
+        1978264341,
+        1104091733,
+        738860514,
+        1739453056,
+        140403063,
+        919537136,
+        1141505052,
+        81136750,
+        1358021078,
+        188205036,
+        2142391087
+      ],
+      "candidate_values": [
+        34.95703125,
+        34.05859375,
+        25.66796875,
+        18.67578125,
+        20.4765625,
+        -8.0014066696167,
+        -7.212281227111816,
+        -7.438843727111816,
+        -8.98381233215332,
+        -8.993531227111816,
+        -7.209812164306641,
+        -11.752531051635742,
+        -17.779156252741814,
+        -19.189312502741814,
+        -17.232281252741814,
+        -19.115093752741814,
+        -26.771343752741814,
+        -20.36287498474121
+      ],
+      "rack_count": 256
+    },
+    {
+      "state_index": 3,
+      "reference": "posterior",
+      "candidate_ids": [
+        863414201,
+        339679028,
+        1753902984,
+        437912257,
+        261291734,
+        1641997096,
+        337200417,
+        1935701610,
+        1851339868,
+        1773759446,
+        1478608914,
+        1463094391,
+        2082714992,
+        276795686,
+        283792778,
+        97400711,
+        201248804
+      ],
+      "candidate_values": [
+        0.8644686937332153,
+        -27.869312524795532,
+        -25.503812551498413,
+        -32.088656306266785,
+        -26.356625020503998,
+        -26.007874965667725,
+        -34.88031244277954,
+        -26.72125005722046,
+        -32.79937505722046,
+        -23.823343753814697,
+        -23.440531253814697,
+        -32.77987504005432,
+        -31.529624938964844,
+        -29.372437477111816,
+        -30.739156246185303,
+        -29.649749994277954,
+        -33.55706262588501
+      ],
+      "rack_count": 256
+    },
+    {
+      "state_index": 3,
+      "reference": "uniform",
+      "candidate_ids": [
+        863414201,
+        339679028,
+        1753902984,
+        437912257,
+        261291734,
+        1641997096,
+        337200417,
+        1935701610,
+        1851339868,
+        1773759446,
+        1478608914,
+        1463094391,
+        2082714992,
+        276795686,
+        283792778,
+        97400711,
+        201248804
+      ],
+      "candidate_values": [
+        4.817593693733215,
+        -27.025562524795532,
+        -21.402250051498413,
+        -27.721468806266785,
+        -24.411312520503998,
+        -21.168031215667725,
+        -36.16546869277954,
+        -23.52593755722046,
+        -26.77593755722046,
+        -18.233500003814697,
+        -18.385843753814697,
+        -30.28378129005432,
+        -25.998374938964844,
+        -26.001343727111816,
+        -23.969624996185303,
+        -26.149749994277954,
+        -28.90081262588501
+      ],
+      "rack_count": 256
+    },
+    {
+      "state_index": 4,
+      "reference": "posterior",
+      "candidate_ids": [
+        1216537763,
+        749981838,
+        1629653221,
+        1518525119,
+        553225445,
+        1142006103,
+        1216305418,
+        1982948709,
+        2067865925,
+        1443365714,
+        40425800,
+        1310092907,
+        719173820,
+        187961557,
+        254295822,
+        1570751256,
+        1347435916,
+        1190580876,
+        210336092,
+        1331764538,
+        401912274,
+        171488501,
+        1499006231,
+        491842383
+      ],
+      "candidate_values": [
+        25.386314392089844,
+        17.84790802001953,
+        24.594125747680664,
+        9.816658020019531,
+        16.642688751220703,
+        14.584688186645508,
+        15.59524917602539,
+        10.333656311035156,
+        9.775125503540039,
+        3.9642486572265625,
+        3.8036575317382812,
+        9.051532745361328,
+        -1.8884687423706055,
+        -4.3500624895095825,
+        -8.77412497997284,
+        -26.16331249475479,
+        -26.46409374475479,
+        -21.75706249475479,
+        -26.58909374475479,
+        -11.07490622997284,
+        -19.63349997997284,
+        -14.33271872997284,
+        -16.98115622997284,
+        -6.236249923706055
+      ],
+      "rack_count": 256
+    },
+    {
+      "state_index": 4,
+      "reference": "uniform",
+      "candidate_ids": [
+        1216537763,
+        749981838,
+        1629653221,
+        1518525119,
+        553225445,
+        1142006103,
+        1216305418,
+        1982948709,
+        2067865925,
+        1443365714,
+        40425800,
+        1310092907,
+        719173820,
+        187961557,
+        254295822,
+        1570751256,
+        1347435916,
+        1190580876,
+        210336092,
+        1331764538,
+        401912274,
+        171488501,
+        1499006231,
+        491842383
+      ],
+      "candidate_values": [
+        26.452720642089844,
+        18.80493927001953,
+        25.875375747680664,
+        9.195564270019531,
+        19.834095001220703,
+        14.080781936645508,
+        13.79837417602539,
+        8.771156311035156,
+        10.212625503540039,
+        2.5267486572265625,
+        2.8661575317382812,
+        10.977313995361328,
+        -2.8767499923706055,
+        -5.9125624895095825,
+        -8.16084372997284,
+        -21.74143749475479,
+        -22.49143749475479,
+        -23.08909374475479,
+        -22.70237499475479,
+        -13.05928122997284,
+        -18.98506247997284,
+        -14.41084372997284,
+        -16.24287497997284,
+        -4.775312423706055
+      ],
+      "rack_count": 256
+    }
+  ],
+  "pairs": [
+    {
+      "state_index": 0,
+      "seed": 20268148,
+      "game_index": 0,
+      "current_turn_index": 2,
+      "repetition": 0,
+      "order": [
+        "independent_posterior_worlds",
+        "paired_posterior_worlds"
+      ],
+      "candidate_count": 18,
+      "candidate_ids": [
+        21615456,
+        1027116602,
+        15202885,
+        1939824848,
+        521849645,
+        579635364,
+        1045139604,
+        1310546776,
+        1100376534,
+        1625350293,
+        945759626,
+        39230898,
+        1495488148,
+        1440321309,
+        1060311832,
+        1363560809,
+        1806993300,
+        928342703
+      ],
+      "independent": {
+        "paired_worlds": false,
+        "move_id": 21615456,
+        "move_kind": "play",
+        "decision_wall_ms": 4916.510400129482,
+        "posterior_ms": 226.60019993782043,
+        "posterior_updates": 1,
+        "posterior_fallbacks": 0,
+        "posterior_fallback_reason": null,
+        "posterior_particles": 64,
+        "depth2_trials_full": 864,
+        "depth2_trials_fallback": 0,
+        "deadline_overrun_ms": 0.0
+      },
+      "paired": {
+        "paired_worlds": true,
+        "move_id": 21615456,
+        "move_kind": "play",
+        "decision_wall_ms": 5464.567600050941,
+        "posterior_ms": 222.40699990652502,
+        "posterior_updates": 1,
+        "posterior_fallbacks": 0,
+        "posterior_fallback_reason": null,
+        "posterior_particles": 64,
+        "depth2_trials_full": 864,
+        "depth2_trials_fallback": 0,
+        "deadline_overrun_ms": 0.0
+      },
+      "independent_evaluation": {
+        "posterior": {
+          "valid": true,
+          "selected_value": -33.59375,
+          "best_value": -20.915281236171722,
+          "regret": 12.678468763828278,
+          "oracle_candidate_id": 579635364
+        },
+        "uniform": {
+          "valid": true,
+          "selected_value": -29.20703125,
+          "best_value": -27.126218736171722,
+          "regret": 2.0808125138282776,
+          "oracle_candidate_id": 579635364
+        }
+      },
+      "paired_evaluation": {
+        "posterior": {
+          "valid": true,
+          "selected_value": -33.59375,
+          "best_value": -20.915281236171722,
+          "regret": 12.678468763828278,
+          "oracle_candidate_id": 579635364
+        },
+        "uniform": {
+          "valid": true,
+          "selected_value": -29.20703125,
+          "best_value": -27.126218736171722,
+          "regret": 2.0808125138282776,
+          "oracle_candidate_id": 579635364
+        }
+      },
+      "posterior_regret_delta": 0.0,
+      "uniform_regret_delta": 0.0,
+      "move_changed": false
+    },
+    {
+      "state_index": 0,
+      "seed": 20268148,
+      "game_index": 0,
+      "current_turn_index": 2,
+      "repetition": 1,
+      "order": [
+        "paired_posterior_worlds",
+        "independent_posterior_worlds"
+      ],
+      "candidate_count": 18,
+      "candidate_ids": [
+        21615456,
+        1027116602,
+        15202885,
+        1939824848,
+        521849645,
+        579635364,
+        1045139604,
+        1310546776,
+        1100376534,
+        1625350293,
+        945759626,
+        39230898,
+        1495488148,
+        1440321309,
+        1060311832,
+        1363560809,
+        1806993300,
+        928342703
+      ],
+      "independent": {
+        "paired_worlds": false,
+        "move_id": 21615456,
+        "move_kind": "play",
+        "decision_wall_ms": 5782.06460014917,
+        "posterior_ms": 151.8387000542134,
+        "posterior_updates": 1,
+        "posterior_fallbacks": 0,
+        "posterior_fallback_reason": null,
+        "posterior_particles": 64,
+        "depth2_trials_full": 829,
+        "depth2_trials_fallback": 1,
+        "deadline_overrun_ms": 0.0
+      },
+      "paired": {
+        "paired_worlds": true,
+        "move_id": 21615456,
+        "move_kind": "play",
+        "decision_wall_ms": 4913.762100040913,
+        "posterior_ms": 147.05819985829294,
+        "posterior_updates": 1,
+        "posterior_fallbacks": 0,
+        "posterior_fallback_reason": null,
+        "posterior_particles": 64,
+        "depth2_trials_full": 864,
+        "depth2_trials_fallback": 0,
+        "deadline_overrun_ms": 0.0
+      },
+      "independent_evaluation": {
+        "posterior": {
+          "valid": true,
+          "selected_value": -33.59375,
+          "best_value": -20.915281236171722,
+          "regret": 12.678468763828278,
+          "oracle_candidate_id": 579635364
+        },
+        "uniform": {
+          "valid": true,
+          "selected_value": -29.20703125,
+          "best_value": -27.126218736171722,
+          "regret": 2.0808125138282776,
+          "oracle_candidate_id": 579635364
+        }
+      },
+      "paired_evaluation": {
+        "posterior": {
+          "valid": true,
+          "selected_value": -33.59375,
+          "best_value": -20.915281236171722,
+          "regret": 12.678468763828278,
+          "oracle_candidate_id": 579635364
+        },
+        "uniform": {
+          "valid": true,
+          "selected_value": -29.20703125,
+          "best_value": -27.126218736171722,
+          "regret": 2.0808125138282776,
+          "oracle_candidate_id": 579635364
+        }
+      },
+      "posterior_regret_delta": 0.0,
+      "uniform_regret_delta": 0.0,
+      "move_changed": false
+    },
+    {
+      "state_index": 0,
+      "seed": 20268148,
+      "game_index": 0,
+      "current_turn_index": 2,
+      "repetition": 2,
+      "order": [
+        "independent_posterior_worlds",
+        "paired_posterior_worlds"
+      ],
+      "candidate_count": 18,
+      "candidate_ids": [
+        21615456,
+        1027116602,
+        15202885,
+        1939824848,
+        521849645,
+        579635364,
+        1045139604,
+        1310546776,
+        1100376534,
+        1625350293,
+        945759626,
+        39230898,
+        1495488148,
+        1440321309,
+        1060311832,
+        1363560809,
+        1806993300,
+        928342703
+      ],
+      "independent": {
+        "paired_worlds": false,
+        "move_id": 21615456,
+        "move_kind": "play",
+        "decision_wall_ms": 5776.073700049892,
+        "posterior_ms": 148.75559997744858,
+        "posterior_updates": 1,
+        "posterior_fallbacks": 0,
+        "posterior_fallback_reason": null,
+        "posterior_particles": 64,
+        "depth2_trials_full": 670,
+        "depth2_trials_fallback": 1,
+        "deadline_overrun_ms": 0.0
+      },
+      "paired": {
+        "paired_worlds": true,
+        "move_id": 21615456,
+        "move_kind": "play",
+        "decision_wall_ms": 6503.696100087836,
+        "posterior_ms": 153.46299996599555,
+        "posterior_updates": 1,
+        "posterior_fallbacks": 0,
+        "posterior_fallback_reason": null,
+        "posterior_particles": 64,
+        "depth2_trials_full": 724,
+        "depth2_trials_fallback": 140,
+        "deadline_overrun_ms": 503.6447001621127
+      },
+      "independent_evaluation": {
+        "posterior": {
+          "valid": true,
+          "selected_value": -33.59375,
+          "best_value": -20.915281236171722,
+          "regret": 12.678468763828278,
+          "oracle_candidate_id": 579635364
+        },
+        "uniform": {
+          "valid": true,
+          "selected_value": -29.20703125,
+          "best_value": -27.126218736171722,
+          "regret": 2.0808125138282776,
+          "oracle_candidate_id": 579635364
+        }
+      },
+      "paired_evaluation": {
+        "posterior": {
+          "valid": true,
+          "selected_value": -33.59375,
+          "best_value": -20.915281236171722,
+          "regret": 12.678468763828278,
+          "oracle_candidate_id": 579635364
+        },
+        "uniform": {
+          "valid": true,
+          "selected_value": -29.20703125,
+          "best_value": -27.126218736171722,
+          "regret": 2.0808125138282776,
+          "oracle_candidate_id": 579635364
+        }
+      },
+      "posterior_regret_delta": 0.0,
+      "uniform_regret_delta": 0.0,
+      "move_changed": false
+    },
+    {
+      "state_index": 0,
+      "seed": 20268148,
+      "game_index": 0,
+      "current_turn_index": 2,
+      "repetition": 3,
+      "order": [
+        "paired_posterior_worlds",
+        "independent_posterior_worlds"
+      ],
+      "candidate_count": 18,
+      "candidate_ids": [
+        21615456,
+        1027116602,
+        15202885,
+        1939824848,
+        521849645,
+        579635364,
+        1045139604,
+        1310546776,
+        1100376534,
+        1625350293,
+        945759626,
+        39230898,
+        1495488148,
+        1440321309,
+        1060311832,
+        1363560809,
+        1806993300,
+        928342703
+      ],
+      "independent": {
+        "paired_worlds": false,
+        "move_id": 21615456,
+        "move_kind": "play",
+        "decision_wall_ms": 4321.029600221664,
+        "posterior_ms": 158.78830011934042,
+        "posterior_updates": 1,
+        "posterior_fallbacks": 0,
+        "posterior_fallback_reason": null,
+        "posterior_particles": 64,
+        "depth2_trials_full": 864,
+        "depth2_trials_fallback": 0,
+        "deadline_overrun_ms": 0.0
+      },
+      "paired": {
+        "paired_worlds": true,
+        "move_id": 21615456,
+        "move_kind": "play",
+        "decision_wall_ms": 4938.406999921426,
+        "posterior_ms": 163.8752999715507,
+        "posterior_updates": 1,
+        "posterior_fallbacks": 0,
+        "posterior_fallback_reason": null,
+        "posterior_particles": 64,
+        "depth2_trials_full": 864,
+        "depth2_trials_fallback": 0,
+        "deadline_overrun_ms": 0.0
+      },
+      "independent_evaluation": {
+        "posterior": {
+          "valid": true,
+          "selected_value": -33.59375,
+          "best_value": -20.915281236171722,
+          "regret": 12.678468763828278,
+          "oracle_candidate_id": 579635364
+        },
+        "uniform": {
+          "valid": true,
+          "selected_value": -29.20703125,
+          "best_value": -27.126218736171722,
+          "regret": 2.0808125138282776,
+          "oracle_candidate_id": 579635364
+        }
+      },
+      "paired_evaluation": {
+        "posterior": {
+          "valid": true,
+          "selected_value": -33.59375,
+          "best_value": -20.915281236171722,
+          "regret": 12.678468763828278,
+          "oracle_candidate_id": 579635364
+        },
+        "uniform": {
+          "valid": true,
+          "selected_value": -29.20703125,
+          "best_value": -27.126218736171722,
+          "regret": 2.0808125138282776,
+          "oracle_candidate_id": 579635364
+        }
+      },
+      "posterior_regret_delta": 0.0,
+      "uniform_regret_delta": 0.0,
+      "move_changed": false
+    },
+    {
+      "state_index": 0,
+      "seed": 20268148,
+      "game_index": 0,
+      "current_turn_index": 2,
+      "repetition": 4,
+      "order": [
+        "independent_posterior_worlds",
+        "paired_posterior_worlds"
+      ],
+      "candidate_count": 18,
+      "candidate_ids": [
+        21615456,
+        1027116602,
+        15202885,
+        1939824848,
+        521849645,
+        579635364,
+        1045139604,
+        1310546776,
+        1100376534,
+        1625350293,
+        945759626,
+        39230898,
+        1495488148,
+        1440321309,
+        1060311832,
+        1363560809,
+        1806993300,
+        928342703
+      ],
+      "independent": {
+        "paired_worlds": false,
+        "move_id": 21615456,
+        "move_kind": "play",
+        "decision_wall_ms": 4175.221900222823,
+        "posterior_ms": 131.94039999507368,
+        "posterior_updates": 1,
+        "posterior_fallbacks": 0,
+        "posterior_fallback_reason": null,
+        "posterior_particles": 64,
+        "depth2_trials_full": 864,
+        "depth2_trials_fallback": 0,
+        "deadline_overrun_ms": 0.0
+      },
+      "paired": {
+        "paired_worlds": true,
+        "move_id": 21615456,
+        "move_kind": "play",
+        "decision_wall_ms": 5001.292000059038,
+        "posterior_ms": 139.6488999016583,
+        "posterior_updates": 1,
+        "posterior_fallbacks": 0,
+        "posterior_fallback_reason": null,
+        "posterior_particles": 64,
+        "depth2_trials_full": 864,
+        "depth2_trials_fallback": 0,
+        "deadline_overrun_ms": 0.0
+      },
+      "independent_evaluation": {
+        "posterior": {
+          "valid": true,
+          "selected_value": -33.59375,
+          "best_value": -20.915281236171722,
+          "regret": 12.678468763828278,
+          "oracle_candidate_id": 579635364
+        },
+        "uniform": {
+          "valid": true,
+          "selected_value": -29.20703125,
+          "best_value": -27.126218736171722,
+          "regret": 2.0808125138282776,
+          "oracle_candidate_id": 579635364
+        }
+      },
+      "paired_evaluation": {
+        "posterior": {
+          "valid": true,
+          "selected_value": -33.59375,
+          "best_value": -20.915281236171722,
+          "regret": 12.678468763828278,
+          "oracle_candidate_id": 579635364
+        },
+        "uniform": {
+          "valid": true,
+          "selected_value": -29.20703125,
+          "best_value": -27.126218736171722,
+          "regret": 2.0808125138282776,
+          "oracle_candidate_id": 579635364
+        }
+      },
+      "posterior_regret_delta": 0.0,
+      "uniform_regret_delta": 0.0,
+      "move_changed": false
+    },
+    {
+      "state_index": 1,
+      "seed": 20268149,
+      "game_index": 1,
+      "current_turn_index": 3,
+      "repetition": 0,
+      "order": [
+        "paired_posterior_worlds",
+        "independent_posterior_worlds"
+      ],
+      "candidate_count": 18,
+      "candidate_ids": [
+        1317510234,
+        1573938406,
+        59809683,
+        1872727624,
+        543070631,
+        639309346,
+        1528052106,
+        1866542629,
+        1123969189,
+        1796774748,
+        1128807744,
+        1107271458,
+        1417581260,
+        1912214847,
+        1231997235,
+        952505049,
+        841723403,
+        729832200
+      ],
+      "independent": {
+        "paired_worlds": false,
+        "move_id": 1317510234,
+        "move_kind": "play",
+        "decision_wall_ms": 5798.457200173289,
+        "posterior_ms": 168.73359982855618,
+        "posterior_updates": 1,
+        "posterior_fallbacks": 0,
+        "posterior_fallback_reason": null,
+        "posterior_particles": 64,
+        "depth2_trials_full": 472,
+        "depth2_trials_fallback": 1,
+        "deadline_overrun_ms": 0.0
+      },
+      "paired": {
+        "paired_worlds": true,
+        "move_id": 1317510234,
+        "move_kind": "play",
+        "decision_wall_ms": 11386.30330003798,
+        "posterior_ms": 177.40139993838966,
+        "posterior_updates": 1,
+        "posterior_fallbacks": 0,
+        "posterior_fallback_reason": null,
+        "posterior_particles": 64,
+        "depth2_trials_full": 270,
+        "depth2_trials_fallback": 594,
+        "deadline_overrun_ms": 5386.249599978328
+      },
+      "independent_evaluation": {
+        "posterior": {
+          "valid": true,
+          "selected_value": 6.831406235694885,
+          "best_value": 10.701406478881836,
+          "regret": 3.8700002431869507,
+          "oracle_candidate_id": 1872727624
+        },
+        "uniform": {
+          "valid": true,
+          "selected_value": 3.3548437356948853,
+          "best_value": 7.783437728881836,
+          "regret": 4.428593993186951,
+          "oracle_candidate_id": 1872727624
+        }
+      },
+      "paired_evaluation": {
+        "posterior": {
+          "valid": true,
+          "selected_value": 6.831406235694885,
+          "best_value": 10.701406478881836,
+          "regret": 3.8700002431869507,
+          "oracle_candidate_id": 1872727624
+        },
+        "uniform": {
+          "valid": true,
+          "selected_value": 3.3548437356948853,
+          "best_value": 7.783437728881836,
+          "regret": 4.428593993186951,
+          "oracle_candidate_id": 1872727624
+        }
+      },
+      "posterior_regret_delta": 0.0,
+      "uniform_regret_delta": 0.0,
+      "move_changed": false
+    },
+    {
+      "state_index": 1,
+      "seed": 20268149,
+      "game_index": 1,
+      "current_turn_index": 3,
+      "repetition": 1,
+      "order": [
+        "independent_posterior_worlds",
+        "paired_posterior_worlds"
+      ],
+      "candidate_count": 18,
+      "candidate_ids": [
+        1317510234,
+        1573938406,
+        59809683,
+        1872727624,
+        543070631,
+        639309346,
+        1528052106,
+        1866542629,
+        1123969189,
+        1796774748,
+        1128807744,
+        1107271458,
+        1417581260,
+        1912214847,
+        1231997235,
+        952505049,
+        841723403,
+        729832200
+      ],
+      "independent": {
+        "paired_worlds": false,
+        "move_id": 1317510234,
+        "move_kind": "play",
+        "decision_wall_ms": 5796.268800040707,
+        "posterior_ms": 158.09629997238517,
+        "posterior_updates": 1,
+        "posterior_fallbacks": 0,
+        "posterior_fallback_reason": null,
+        "posterior_particles": 64,
+        "depth2_trials_full": 638,
+        "depth2_trials_fallback": 1,
+        "deadline_overrun_ms": 0.0
+      },
+      "paired": {
+        "paired_worlds": true,
+        "move_id": 1317510234,
+        "move_kind": "play",
+        "decision_wall_ms": 6167.02919988893,
+        "posterior_ms": 162.8245001193136,
+        "posterior_updates": 1,
+        "posterior_fallbacks": 0,
+        "posterior_fallback_reason": null,
+        "posterior_particles": 64,
+        "depth2_trials_full": 695,
+        "depth2_trials_fallback": 169,
+        "deadline_overrun_ms": 166.97419993579388
+      },
+      "independent_evaluation": {
+        "posterior": {
+          "valid": true,
+          "selected_value": 6.831406235694885,
+          "best_value": 10.701406478881836,
+          "regret": 3.8700002431869507,
+          "oracle_candidate_id": 1872727624
+        },
+        "uniform": {
+          "valid": true,
+          "selected_value": 3.3548437356948853,
+          "best_value": 7.783437728881836,
+          "regret": 4.428593993186951,
+          "oracle_candidate_id": 1872727624
+        }
+      },
+      "paired_evaluation": {
+        "posterior": {
+          "valid": true,
+          "selected_value": 6.831406235694885,
+          "best_value": 10.701406478881836,
+          "regret": 3.8700002431869507,
+          "oracle_candidate_id": 1872727624
+        },
+        "uniform": {
+          "valid": true,
+          "selected_value": 3.3548437356948853,
+          "best_value": 7.783437728881836,
+          "regret": 4.428593993186951,
+          "oracle_candidate_id": 1872727624
+        }
+      },
+      "posterior_regret_delta": 0.0,
+      "uniform_regret_delta": 0.0,
+      "move_changed": false
+    },
+    {
+      "state_index": 1,
+      "seed": 20268149,
+      "game_index": 1,
+      "current_turn_index": 3,
+      "repetition": 2,
+      "order": [
+        "paired_posterior_worlds",
+        "independent_posterior_worlds"
+      ],
+      "candidate_count": 18,
+      "candidate_ids": [
+        1317510234,
+        1573938406,
+        59809683,
+        1872727624,
+        543070631,
+        639309346,
+        1528052106,
+        1866542629,
+        1123969189,
+        1796774748,
+        1128807744,
+        1107271458,
+        1417581260,
+        1912214847,
+        1231997235,
+        952505049,
+        841723403,
+        729832200
+      ],
+      "independent": {
+        "paired_worlds": false,
+        "move_id": 1317510234,
+        "move_kind": "play",
+        "decision_wall_ms": 5773.323999950662,
+        "posterior_ms": 160.93869996257126,
+        "posterior_updates": 1,
+        "posterior_fallbacks": 0,
+        "posterior_fallback_reason": null,
+        "posterior_particles": 64,
+        "depth2_trials_full": 560,
+        "depth2_trials_fallback": 1,
+        "deadline_overrun_ms": 0.0
+      },
+      "paired": {
+        "paired_worlds": true,
+        "move_id": 1317510234,
+        "move_kind": "play",
+        "decision_wall_ms": 7863.759599858895,
+        "posterior_ms": 163.22509991005063,
+        "posterior_updates": 1,
+        "posterior_fallbacks": 0,
+        "posterior_fallback_reason": null,
+        "posterior_particles": 64,
+        "depth2_trials_full": 374,
+        "depth2_trials_fallback": 490,
+        "deadline_overrun_ms": 1863.7037000153214
+      },
+      "independent_evaluation": {
+        "posterior": {
+          "valid": true,
+          "selected_value": 6.831406235694885,
+          "best_value": 10.701406478881836,
+          "regret": 3.8700002431869507,
+          "oracle_candidate_id": 1872727624
+        },
+        "uniform": {
+          "valid": true,
+          "selected_value": 3.3548437356948853,
+          "best_value": 7.783437728881836,
+          "regret": 4.428593993186951,
+          "oracle_candidate_id": 1872727624
+        }
+      },
+      "paired_evaluation": {
+        "posterior": {
+          "valid": true,
+          "selected_value": 6.831406235694885,
+          "best_value": 10.701406478881836,
+          "regret": 3.8700002431869507,
+          "oracle_candidate_id": 1872727624
+        },
+        "uniform": {
+          "valid": true,
+          "selected_value": 3.3548437356948853,
+          "best_value": 7.783437728881836,
+          "regret": 4.428593993186951,
+          "oracle_candidate_id": 1872727624
+        }
+      },
+      "posterior_regret_delta": 0.0,
+      "uniform_regret_delta": 0.0,
+      "move_changed": false
+    },
+    {
+      "state_index": 1,
+      "seed": 20268149,
+      "game_index": 1,
+      "current_turn_index": 3,
+      "repetition": 3,
+      "order": [
+        "independent_posterior_worlds",
+        "paired_posterior_worlds"
+      ],
+      "candidate_count": 18,
+      "candidate_ids": [
+        1317510234,
+        1573938406,
+        59809683,
+        1872727624,
+        543070631,
+        639309346,
+        1528052106,
+        1866542629,
+        1123969189,
+        1796774748,
+        1128807744,
+        1107271458,
+        1417581260,
+        1912214847,
+        1231997235,
+        952505049,
+        841723403,
+        729832200
+      ],
+      "independent": {
+        "paired_worlds": false,
+        "move_id": 1317510234,
+        "move_kind": "play",
+        "decision_wall_ms": 5781.508899992332,
+        "posterior_ms": 207.12459995411336,
+        "posterior_updates": 1,
+        "posterior_fallbacks": 0,
+        "posterior_fallback_reason": null,
+        "posterior_particles": 64,
+        "depth2_trials_full": 536,
+        "depth2_trials_fallback": 1,
+        "deadline_overrun_ms": 0.0
+      },
+      "paired": {
+        "paired_worlds": true,
+        "move_id": 1317510234,
+        "move_kind": "play",
+        "decision_wall_ms": 7037.609799997881,
+        "posterior_ms": 161.77470004186034,
+        "posterior_updates": 1,
+        "posterior_fallbacks": 0,
+        "posterior_fallback_reason": null,
+        "posterior_particles": 64,
+        "depth2_trials_full": 776,
+        "depth2_trials_fallback": 88,
+        "deadline_overrun_ms": 1037.5397999305278
+      },
+      "independent_evaluation": {
+        "posterior": {
+          "valid": true,
+          "selected_value": 6.831406235694885,
+          "best_value": 10.701406478881836,
+          "regret": 3.8700002431869507,
+          "oracle_candidate_id": 1872727624
+        },
+        "uniform": {
+          "valid": true,
+          "selected_value": 3.3548437356948853,
+          "best_value": 7.783437728881836,
+          "regret": 4.428593993186951,
+          "oracle_candidate_id": 1872727624
+        }
+      },
+      "paired_evaluation": {
+        "posterior": {
+          "valid": true,
+          "selected_value": 6.831406235694885,
+          "best_value": 10.701406478881836,
+          "regret": 3.8700002431869507,
+          "oracle_candidate_id": 1872727624
+        },
+        "uniform": {
+          "valid": true,
+          "selected_value": 3.3548437356948853,
+          "best_value": 7.783437728881836,
+          "regret": 4.428593993186951,
+          "oracle_candidate_id": 1872727624
+        }
+      },
+      "posterior_regret_delta": 0.0,
+      "uniform_regret_delta": 0.0,
+      "move_changed": false
+    },
+    {
+      "state_index": 1,
+      "seed": 20268149,
+      "game_index": 1,
+      "current_turn_index": 3,
+      "repetition": 4,
+      "order": [
+        "paired_posterior_worlds",
+        "independent_posterior_worlds"
+      ],
+      "candidate_count": 18,
+      "candidate_ids": [
+        1317510234,
+        1573938406,
+        59809683,
+        1872727624,
+        543070631,
+        639309346,
+        1528052106,
+        1866542629,
+        1123969189,
+        1796774748,
+        1128807744,
+        1107271458,
+        1417581260,
+        1912214847,
+        1231997235,
+        952505049,
+        841723403,
+        729832200
+      ],
+      "independent": {
+        "paired_worlds": false,
+        "move_id": 1317510234,
+        "move_kind": "play",
+        "decision_wall_ms": 5792.546999873593,
+        "posterior_ms": 158.428099937737,
+        "posterior_updates": 1,
+        "posterior_fallbacks": 0,
+        "posterior_fallback_reason": null,
+        "posterior_particles": 64,
+        "depth2_trials_full": 647,
+        "depth2_trials_fallback": 1,
+        "deadline_overrun_ms": 0.0
+      },
+      "paired": {
+        "paired_worlds": true,
+        "move_id": 1317510234,
+        "move_kind": "play",
+        "decision_wall_ms": 7348.242099862546,
+        "posterior_ms": 160.18719994463027,
+        "posterior_updates": 1,
+        "posterior_fallbacks": 0,
+        "posterior_fallback_reason": null,
+        "posterior_particles": 64,
+        "depth2_trials_full": 556,
+        "depth2_trials_fallback": 308,
+        "deadline_overrun_ms": 1348.1872000265867
+      },
+      "independent_evaluation": {
+        "posterior": {
+          "valid": true,
+          "selected_value": 6.831406235694885,
+          "best_value": 10.701406478881836,
+          "regret": 3.8700002431869507,
+          "oracle_candidate_id": 1872727624
+        },
+        "uniform": {
+          "valid": true,
+          "selected_value": 3.3548437356948853,
+          "best_value": 7.783437728881836,
+          "regret": 4.428593993186951,
+          "oracle_candidate_id": 1872727624
+        }
+      },
+      "paired_evaluation": {
+        "posterior": {
+          "valid": true,
+          "selected_value": 6.831406235694885,
+          "best_value": 10.701406478881836,
+          "regret": 3.8700002431869507,
+          "oracle_candidate_id": 1872727624
+        },
+        "uniform": {
+          "valid": true,
+          "selected_value": 3.3548437356948853,
+          "best_value": 7.783437728881836,
+          "regret": 4.428593993186951,
+          "oracle_candidate_id": 1872727624
+        }
+      },
+      "posterior_regret_delta": 0.0,
+      "uniform_regret_delta": 0.0,
+      "move_changed": false
+    },
+    {
+      "state_index": 2,
+      "seed": 20268150,
+      "game_index": 2,
+      "current_turn_index": 2,
+      "repetition": 0,
+      "order": [
+        "independent_posterior_worlds",
+        "paired_posterior_worlds"
+      ],
+      "candidate_count": 18,
+      "candidate_ids": [
+        1163135214,
+        140950728,
+        2046622277,
+        355659996,
+        1841626196,
+        741870374,
+        1344069102,
+        1978264341,
+        1104091733,
+        738860514,
+        1739453056,
+        140403063,
+        919537136,
+        1141505052,
+        81136750,
+        1358021078,
+        188205036,
+        2142391087
+      ],
+      "independent": {
+        "paired_worlds": false,
+        "move_id": 140950728,
+        "move_kind": "play",
+        "decision_wall_ms": 5812.5178997870535,
+        "posterior_ms": 167.64379991218448,
+        "posterior_updates": 1,
+        "posterior_fallbacks": 0,
+        "posterior_fallback_reason": null,
+        "posterior_particles": 64,
+        "depth2_trials_full": 487,
+        "depth2_trials_fallback": 1,
+        "deadline_overrun_ms": 0.0
+      },
+      "paired": {
+        "paired_worlds": true,
+        "move_id": 1163135214,
+        "move_kind": "play",
+        "decision_wall_ms": 7119.385799858719,
+        "posterior_ms": 165.42080021463335,
+        "posterior_updates": 1,
+        "posterior_fallbacks": 0,
+        "posterior_fallback_reason": null,
+        "posterior_particles": 64,
+        "depth2_trials_full": 536,
+        "depth2_trials_fallback": 328,
+        "deadline_overrun_ms": 1119.3206999450922
+      },
+      "independent_evaluation": {
+        "posterior": {
+          "valid": true,
+          "selected_value": 36.9140625,
+          "best_value": 36.9140625,
+          "regret": 0.0,
+          "oracle_candidate_id": 140950728
+        },
+        "uniform": {
+          "valid": true,
+          "selected_value": 34.05859375,
+          "best_value": 34.95703125,
+          "regret": 0.8984375,
+          "oracle_candidate_id": 1163135214
+        }
+      },
+      "paired_evaluation": {
+        "posterior": {
+          "valid": true,
+          "selected_value": 36.86328125,
+          "best_value": 36.9140625,
+          "regret": 0.05078125,
+          "oracle_candidate_id": 140950728
+        },
+        "uniform": {
+          "valid": true,
+          "selected_value": 34.95703125,
+          "best_value": 34.95703125,
+          "regret": 0.0,
+          "oracle_candidate_id": 1163135214
+        }
+      },
+      "posterior_regret_delta": 0.05078125,
+      "uniform_regret_delta": -0.8984375,
+      "move_changed": true
+    },
+    {
+      "state_index": 2,
+      "seed": 20268150,
+      "game_index": 2,
+      "current_turn_index": 2,
+      "repetition": 1,
+      "order": [
+        "paired_posterior_worlds",
+        "independent_posterior_worlds"
+      ],
+      "candidate_count": 18,
+      "candidate_ids": [
+        1163135214,
+        140950728,
+        2046622277,
+        355659996,
+        1841626196,
+        741870374,
+        1344069102,
+        1978264341,
+        1104091733,
+        738860514,
+        1739453056,
+        140403063,
+        919537136,
+        1141505052,
+        81136750,
+        1358021078,
+        188205036,
+        2142391087
+      ],
+      "independent": {
+        "paired_worlds": false,
+        "move_id": 140950728,
+        "move_kind": "play",
+        "decision_wall_ms": 5811.561600072309,
+        "posterior_ms": 137.5988998916,
+        "posterior_updates": 1,
+        "posterior_fallbacks": 0,
+        "posterior_fallback_reason": null,
+        "posterior_particles": 64,
+        "depth2_trials_full": 492,
+        "depth2_trials_fallback": 1,
+        "deadline_overrun_ms": 0.0
+      },
+      "paired": {
+        "paired_worlds": true,
+        "move_id": 140950728,
+        "move_kind": "play",
+        "decision_wall_ms": 7059.86290005967,
+        "posterior_ms": 139.5636999513954,
+        "posterior_updates": 1,
+        "posterior_fallbacks": 0,
+        "posterior_fallback_reason": null,
+        "posterior_particles": 64,
+        "depth2_trials_full": 536,
+        "depth2_trials_fallback": 328,
+        "deadline_overrun_ms": 1059.8094000015408
+      },
+      "independent_evaluation": {
+        "posterior": {
+          "valid": true,
+          "selected_value": 36.9140625,
+          "best_value": 36.9140625,
+          "regret": 0.0,
+          "oracle_candidate_id": 140950728
+        },
+        "uniform": {
+          "valid": true,
+          "selected_value": 34.05859375,
+          "best_value": 34.95703125,
+          "regret": 0.8984375,
+          "oracle_candidate_id": 1163135214
+        }
+      },
+      "paired_evaluation": {
+        "posterior": {
+          "valid": true,
+          "selected_value": 36.9140625,
+          "best_value": 36.9140625,
+          "regret": 0.0,
+          "oracle_candidate_id": 140950728
+        },
+        "uniform": {
+          "valid": true,
+          "selected_value": 34.05859375,
+          "best_value": 34.95703125,
+          "regret": 0.8984375,
+          "oracle_candidate_id": 1163135214
+        }
+      },
+      "posterior_regret_delta": 0.0,
+      "uniform_regret_delta": 0.0,
+      "move_changed": false
+    },
+    {
+      "state_index": 2,
+      "seed": 20268150,
+      "game_index": 2,
+      "current_turn_index": 2,
+      "repetition": 2,
+      "order": [
+        "independent_posterior_worlds",
+        "paired_posterior_worlds"
+      ],
+      "candidate_count": 18,
+      "candidate_ids": [
+        1163135214,
+        140950728,
+        2046622277,
+        355659996,
+        1841626196,
+        741870374,
+        1344069102,
+        1978264341,
+        1104091733,
+        738860514,
+        1739453056,
+        140403063,
+        919537136,
+        1141505052,
+        81136750,
+        1358021078,
+        188205036,
+        2142391087
+      ],
+      "independent": {
+        "paired_worlds": false,
+        "move_id": 1163135214,
+        "move_kind": "play",
+        "decision_wall_ms": 5858.997400151566,
+        "posterior_ms": 177.71039996296167,
+        "posterior_updates": 1,
+        "posterior_fallbacks": 0,
+        "posterior_fallback_reason": null,
+        "posterior_particles": 64,
+        "depth2_trials_full": 558,
+        "depth2_trials_fallback": 1,
+        "deadline_overrun_ms": 0.0
+      },
+      "paired": {
+        "paired_worlds": true,
+        "move_id": 1163135214,
+        "move_kind": "play",
+        "decision_wall_ms": 8801.100800046697,
+        "posterior_ms": 149.69959994778037,
+        "posterior_updates": 1,
+        "posterior_fallbacks": 0,
+        "posterior_fallback_reason": null,
+        "posterior_particles": 64,
+        "depth2_trials_full": 519,
+        "depth2_trials_fallback": 345,
+        "deadline_overrun_ms": 2801.044500200078
+      },
+      "independent_evaluation": {
+        "posterior": {
+          "valid": true,
+          "selected_value": 36.86328125,
+          "best_value": 36.9140625,
+          "regret": 0.05078125,
+          "oracle_candidate_id": 140950728
+        },
+        "uniform": {
+          "valid": true,
+          "selected_value": 34.95703125,
+          "best_value": 34.95703125,
+          "regret": 0.0,
+          "oracle_candidate_id": 1163135214
+        }
+      },
+      "paired_evaluation": {
+        "posterior": {
+          "valid": true,
+          "selected_value": 36.86328125,
+          "best_value": 36.9140625,
+          "regret": 0.05078125,
+          "oracle_candidate_id": 140950728
+        },
+        "uniform": {
+          "valid": true,
+          "selected_value": 34.95703125,
+          "best_value": 34.95703125,
+          "regret": 0.0,
+          "oracle_candidate_id": 1163135214
+        }
+      },
+      "posterior_regret_delta": 0.0,
+      "uniform_regret_delta": 0.0,
+      "move_changed": false
+    },
+    {
+      "state_index": 2,
+      "seed": 20268150,
+      "game_index": 2,
+      "current_turn_index": 2,
+      "repetition": 3,
+      "order": [
+        "paired_posterior_worlds",
+        "independent_posterior_worlds"
+      ],
+      "candidate_count": 18,
+      "candidate_ids": [
+        1163135214,
+        140950728,
+        2046622277,
+        355659996,
+        1841626196,
+        741870374,
+        1344069102,
+        1978264341,
+        1104091733,
+        738860514,
+        1739453056,
+        140403063,
+        919537136,
+        1141505052,
+        81136750,
+        1358021078,
+        188205036,
+        2142391087
+      ],
+      "independent": {
+        "paired_worlds": false,
+        "move_id": 1163135214,
+        "move_kind": "play",
+        "decision_wall_ms": 5815.091900061816,
+        "posterior_ms": 125.5600000731647,
+        "posterior_updates": 1,
+        "posterior_fallbacks": 0,
+        "posterior_fallback_reason": null,
+        "posterior_particles": 64,
+        "depth2_trials_full": 562,
+        "depth2_trials_fallback": 1,
+        "deadline_overrun_ms": 0.0
+      },
+      "paired": {
+        "paired_worlds": true,
+        "move_id": 1163135214,
+        "move_kind": "play",
+        "decision_wall_ms": 8149.983400013298,
+        "posterior_ms": 127.47790012508631,
+        "posterior_updates": 1,
+        "posterior_fallbacks": 0,
+        "posterior_fallback_reason": null,
+        "posterior_particles": 64,
+        "depth2_trials_full": 398,
+        "depth2_trials_fallback": 466,
+        "deadline_overrun_ms": 2149.9292000662535
+      },
+      "independent_evaluation": {
+        "posterior": {
+          "valid": true,
+          "selected_value": 36.86328125,
+          "best_value": 36.9140625,
+          "regret": 0.05078125,
+          "oracle_candidate_id": 140950728
+        },
+        "uniform": {
+          "valid": true,
+          "selected_value": 34.95703125,
+          "best_value": 34.95703125,
+          "regret": 0.0,
+          "oracle_candidate_id": 1163135214
+        }
+      },
+      "paired_evaluation": {
+        "posterior": {
+          "valid": true,
+          "selected_value": 36.86328125,
+          "best_value": 36.9140625,
+          "regret": 0.05078125,
+          "oracle_candidate_id": 140950728
+        },
+        "uniform": {
+          "valid": true,
+          "selected_value": 34.95703125,
+          "best_value": 34.95703125,
+          "regret": 0.0,
+          "oracle_candidate_id": 1163135214
+        }
+      },
+      "posterior_regret_delta": 0.0,
+      "uniform_regret_delta": 0.0,
+      "move_changed": false
+    },
+    {
+      "state_index": 2,
+      "seed": 20268150,
+      "game_index": 2,
+      "current_turn_index": 2,
+      "repetition": 4,
+      "order": [
+        "independent_posterior_worlds",
+        "paired_posterior_worlds"
+      ],
+      "candidate_count": 18,
+      "candidate_ids": [
+        1163135214,
+        140950728,
+        2046622277,
+        355659996,
+        1841626196,
+        741870374,
+        1344069102,
+        1978264341,
+        1104091733,
+        738860514,
+        1739453056,
+        140403063,
+        919537136,
+        1141505052,
+        81136750,
+        1358021078,
+        188205036,
+        2142391087
+      ],
+      "independent": {
+        "paired_worlds": false,
+        "move_id": 1163135214,
+        "move_kind": "play",
+        "decision_wall_ms": 5778.752600075677,
+        "posterior_ms": 182.92739987373352,
+        "posterior_updates": 1,
+        "posterior_fallbacks": 0,
+        "posterior_fallback_reason": null,
+        "posterior_particles": 64,
+        "depth2_trials_full": 361,
+        "depth2_trials_fallback": 1,
+        "deadline_overrun_ms": 0.0
+      },
+      "paired": {
+        "paired_worlds": true,
+        "move_id": 1163135214,
+        "move_kind": "play",
+        "decision_wall_ms": 9378.651199862361,
+        "posterior_ms": 204.99019999988377,
+        "posterior_updates": 1,
+        "posterior_fallbacks": 0,
+        "posterior_fallback_reason": null,
+        "posterior_particles": 64,
+        "depth2_trials_full": 295,
+        "depth2_trials_fallback": 569,
+        "deadline_overrun_ms": 3378.596399910748
+      },
+      "independent_evaluation": {
+        "posterior": {
+          "valid": true,
+          "selected_value": 36.86328125,
+          "best_value": 36.9140625,
+          "regret": 0.05078125,
+          "oracle_candidate_id": 140950728
+        },
+        "uniform": {
+          "valid": true,
+          "selected_value": 34.95703125,
+          "best_value": 34.95703125,
+          "regret": 0.0,
+          "oracle_candidate_id": 1163135214
+        }
+      },
+      "paired_evaluation": {
+        "posterior": {
+          "valid": true,
+          "selected_value": 36.86328125,
+          "best_value": 36.9140625,
+          "regret": 0.05078125,
+          "oracle_candidate_id": 140950728
+        },
+        "uniform": {
+          "valid": true,
+          "selected_value": 34.95703125,
+          "best_value": 34.95703125,
+          "regret": 0.0,
+          "oracle_candidate_id": 1163135214
+        }
+      },
+      "posterior_regret_delta": 0.0,
+      "uniform_regret_delta": 0.0,
+      "move_changed": false
+    },
+    {
+      "state_index": 3,
+      "seed": 20268151,
+      "game_index": 3,
+      "current_turn_index": 3,
+      "repetition": 0,
+      "order": [
+        "paired_posterior_worlds",
+        "independent_posterior_worlds"
+      ],
+      "candidate_count": 17,
+      "candidate_ids": [
+        863414201,
+        339679028,
+        1753902984,
+        437912257,
+        261291734,
+        1641997096,
+        337200417,
+        1935701610,
+        1851339868,
+        1773759446,
+        1478608914,
+        1463094391,
+        2082714992,
+        276795686,
+        283792778,
+        97400711,
+        201248804
+      ],
+      "independent": {
+        "paired_worlds": false,
+        "move_id": 863414201,
+        "move_kind": "play",
+        "decision_wall_ms": 4136.058500036597,
+        "posterior_ms": 145.6013999413699,
+        "posterior_updates": 1,
+        "posterior_fallbacks": 0,
+        "posterior_fallback_reason": null,
+        "posterior_particles": 64,
+        "depth2_trials_full": 816,
+        "depth2_trials_fallback": 0,
+        "deadline_overrun_ms": 0.0
+      },
+      "paired": {
+        "paired_worlds": true,
+        "move_id": 863414201,
+        "move_kind": "play",
+        "decision_wall_ms": 3703.6556000821292,
+        "posterior_ms": 141.18880010209978,
+        "posterior_updates": 1,
+        "posterior_fallbacks": 0,
+        "posterior_fallback_reason": null,
+        "posterior_particles": 64,
+        "depth2_trials_full": 816,
+        "depth2_trials_fallback": 0,
+        "deadline_overrun_ms": 0.0
+      },
+      "independent_evaluation": {
+        "posterior": {
+          "valid": true,
+          "selected_value": 0.8644686937332153,
+          "best_value": 0.8644686937332153,
+          "regret": 0.0,
+          "oracle_candidate_id": 863414201
+        },
+        "uniform": {
+          "valid": true,
+          "selected_value": 4.817593693733215,
+          "best_value": 4.817593693733215,
+          "regret": 0.0,
+          "oracle_candidate_id": 863414201
+        }
+      },
+      "paired_evaluation": {
+        "posterior": {
+          "valid": true,
+          "selected_value": 0.8644686937332153,
+          "best_value": 0.8644686937332153,
+          "regret": 0.0,
+          "oracle_candidate_id": 863414201
+        },
+        "uniform": {
+          "valid": true,
+          "selected_value": 4.817593693733215,
+          "best_value": 4.817593693733215,
+          "regret": 0.0,
+          "oracle_candidate_id": 863414201
+        }
+      },
+      "posterior_regret_delta": 0.0,
+      "uniform_regret_delta": 0.0,
+      "move_changed": false
+    },
+    {
+      "state_index": 3,
+      "seed": 20268151,
+      "game_index": 3,
+      "current_turn_index": 3,
+      "repetition": 1,
+      "order": [
+        "independent_posterior_worlds",
+        "paired_posterior_worlds"
+      ],
+      "candidate_count": 17,
+      "candidate_ids": [
+        863414201,
+        339679028,
+        1753902984,
+        437912257,
+        261291734,
+        1641997096,
+        337200417,
+        1935701610,
+        1851339868,
+        1773759446,
+        1478608914,
+        1463094391,
+        2082714992,
+        276795686,
+        283792778,
+        97400711,
+        201248804
+      ],
+      "independent": {
+        "paired_worlds": false,
+        "move_id": 863414201,
+        "move_kind": "play",
+        "decision_wall_ms": 5545.371599961072,
+        "posterior_ms": 143.85650004260242,
+        "posterior_updates": 1,
+        "posterior_fallbacks": 0,
+        "posterior_fallback_reason": null,
+        "posterior_particles": 64,
+        "depth2_trials_full": 816,
+        "depth2_trials_fallback": 0,
+        "deadline_overrun_ms": 0.0
+      },
+      "paired": {
+        "paired_worlds": true,
+        "move_id": 863414201,
+        "move_kind": "play",
+        "decision_wall_ms": 6618.639399996027,
+        "posterior_ms": 144.9635000899434,
+        "posterior_updates": 1,
+        "posterior_fallbacks": 0,
+        "posterior_fallback_reason": null,
+        "posterior_particles": 64,
+        "depth2_trials_full": 734,
+        "depth2_trials_fallback": 82,
+        "deadline_overrun_ms": 618.5858000535518
+      },
+      "independent_evaluation": {
+        "posterior": {
+          "valid": true,
+          "selected_value": 0.8644686937332153,
+          "best_value": 0.8644686937332153,
+          "regret": 0.0,
+          "oracle_candidate_id": 863414201
+        },
+        "uniform": {
+          "valid": true,
+          "selected_value": 4.817593693733215,
+          "best_value": 4.817593693733215,
+          "regret": 0.0,
+          "oracle_candidate_id": 863414201
+        }
+      },
+      "paired_evaluation": {
+        "posterior": {
+          "valid": true,
+          "selected_value": 0.8644686937332153,
+          "best_value": 0.8644686937332153,
+          "regret": 0.0,
+          "oracle_candidate_id": 863414201
+        },
+        "uniform": {
+          "valid": true,
+          "selected_value": 4.817593693733215,
+          "best_value": 4.817593693733215,
+          "regret": 0.0,
+          "oracle_candidate_id": 863414201
+        }
+      },
+      "posterior_regret_delta": 0.0,
+      "uniform_regret_delta": 0.0,
+      "move_changed": false
+    },
+    {
+      "state_index": 3,
+      "seed": 20268151,
+      "game_index": 3,
+      "current_turn_index": 3,
+      "repetition": 2,
+      "order": [
+        "paired_posterior_worlds",
+        "independent_posterior_worlds"
+      ],
+      "candidate_count": 17,
+      "candidate_ids": [
+        863414201,
+        339679028,
+        1753902984,
+        437912257,
+        261291734,
+        1641997096,
+        337200417,
+        1935701610,
+        1851339868,
+        1773759446,
+        1478608914,
+        1463094391,
+        2082714992,
+        276795686,
+        283792778,
+        97400711,
+        201248804
+      ],
+      "independent": {
+        "paired_worlds": false,
+        "move_id": 863414201,
+        "move_kind": "play",
+        "decision_wall_ms": 5675.275899935514,
+        "posterior_ms": 148.89040007255971,
+        "posterior_updates": 1,
+        "posterior_fallbacks": 0,
+        "posterior_fallback_reason": null,
+        "posterior_particles": 64,
+        "depth2_trials_full": 816,
+        "depth2_trials_fallback": 0,
+        "deadline_overrun_ms": 0.0
+      },
+      "paired": {
+        "paired_worlds": true,
+        "move_id": 863414201,
+        "move_kind": "play",
+        "decision_wall_ms": 5408.924200106412,
+        "posterior_ms": 145.53650002926588,
+        "posterior_updates": 1,
+        "posterior_fallbacks": 0,
+        "posterior_fallback_reason": null,
+        "posterior_particles": 64,
+        "depth2_trials_full": 816,
+        "depth2_trials_fallback": 0,
+        "deadline_overrun_ms": 0.0
+      },
+      "independent_evaluation": {
+        "posterior": {
+          "valid": true,
+          "selected_value": 0.8644686937332153,
+          "best_value": 0.8644686937332153,
+          "regret": 0.0,
+          "oracle_candidate_id": 863414201
+        },
+        "uniform": {
+          "valid": true,
+          "selected_value": 4.817593693733215,
+          "best_value": 4.817593693733215,
+          "regret": 0.0,
+          "oracle_candidate_id": 863414201
+        }
+      },
+      "paired_evaluation": {
+        "posterior": {
+          "valid": true,
+          "selected_value": 0.8644686937332153,
+          "best_value": 0.8644686937332153,
+          "regret": 0.0,
+          "oracle_candidate_id": 863414201
+        },
+        "uniform": {
+          "valid": true,
+          "selected_value": 4.817593693733215,
+          "best_value": 4.817593693733215,
+          "regret": 0.0,
+          "oracle_candidate_id": 863414201
+        }
+      },
+      "posterior_regret_delta": 0.0,
+      "uniform_regret_delta": 0.0,
+      "move_changed": false
+    },
+    {
+      "state_index": 3,
+      "seed": 20268151,
+      "game_index": 3,
+      "current_turn_index": 3,
+      "repetition": 3,
+      "order": [
+        "independent_posterior_worlds",
+        "paired_posterior_worlds"
+      ],
+      "candidate_count": 17,
+      "candidate_ids": [
+        863414201,
+        339679028,
+        1753902984,
+        437912257,
+        261291734,
+        1641997096,
+        337200417,
+        1935701610,
+        1851339868,
+        1773759446,
+        1478608914,
+        1463094391,
+        2082714992,
+        276795686,
+        283792778,
+        97400711,
+        201248804
+      ],
+      "independent": {
+        "paired_worlds": false,
+        "move_id": 863414201,
+        "move_kind": "play",
+        "decision_wall_ms": 5385.09689993225,
+        "posterior_ms": 158.55320007540286,
+        "posterior_updates": 1,
+        "posterior_fallbacks": 0,
+        "posterior_fallback_reason": null,
+        "posterior_particles": 64,
+        "depth2_trials_full": 816,
+        "depth2_trials_fallback": 0,
+        "deadline_overrun_ms": 0.0
+      },
+      "paired": {
+        "paired_worlds": true,
+        "move_id": 863414201,
+        "move_kind": "play",
+        "decision_wall_ms": 4855.017699999735,
+        "posterior_ms": 143.17930000834167,
+        "posterior_updates": 1,
+        "posterior_fallbacks": 0,
+        "posterior_fallback_reason": null,
+        "posterior_particles": 64,
+        "depth2_trials_full": 816,
+        "depth2_trials_fallback": 0,
+        "deadline_overrun_ms": 0.0
+      },
+      "independent_evaluation": {
+        "posterior": {
+          "valid": true,
+          "selected_value": 0.8644686937332153,
+          "best_value": 0.8644686937332153,
+          "regret": 0.0,
+          "oracle_candidate_id": 863414201
+        },
+        "uniform": {
+          "valid": true,
+          "selected_value": 4.817593693733215,
+          "best_value": 4.817593693733215,
+          "regret": 0.0,
+          "oracle_candidate_id": 863414201
+        }
+      },
+      "paired_evaluation": {
+        "posterior": {
+          "valid": true,
+          "selected_value": 0.8644686937332153,
+          "best_value": 0.8644686937332153,
+          "regret": 0.0,
+          "oracle_candidate_id": 863414201
+        },
+        "uniform": {
+          "valid": true,
+          "selected_value": 4.817593693733215,
+          "best_value": 4.817593693733215,
+          "regret": 0.0,
+          "oracle_candidate_id": 863414201
+        }
+      },
+      "posterior_regret_delta": 0.0,
+      "uniform_regret_delta": 0.0,
+      "move_changed": false
+    },
+    {
+      "state_index": 3,
+      "seed": 20268151,
+      "game_index": 3,
+      "current_turn_index": 3,
+      "repetition": 4,
+      "order": [
+        "paired_posterior_worlds",
+        "independent_posterior_worlds"
+      ],
+      "candidate_count": 17,
+      "candidate_ids": [
+        863414201,
+        339679028,
+        1753902984,
+        437912257,
+        261291734,
+        1641997096,
+        337200417,
+        1935701610,
+        1851339868,
+        1773759446,
+        1478608914,
+        1463094391,
+        2082714992,
+        276795686,
+        283792778,
+        97400711,
+        201248804
+      ],
+      "independent": {
+        "paired_worlds": false,
+        "move_id": 863414201,
+        "move_kind": "play",
+        "decision_wall_ms": 5022.643399890512,
+        "posterior_ms": 143.94439989700913,
+        "posterior_updates": 1,
+        "posterior_fallbacks": 0,
+        "posterior_fallback_reason": null,
+        "posterior_particles": 64,
+        "depth2_trials_full": 816,
+        "depth2_trials_fallback": 0,
+        "deadline_overrun_ms": 0.0
+      },
+      "paired": {
+        "paired_worlds": true,
+        "move_id": 863414201,
+        "move_kind": "play",
+        "decision_wall_ms": 6213.997900020331,
+        "posterior_ms": 147.04129984602332,
+        "posterior_updates": 1,
+        "posterior_fallbacks": 0,
+        "posterior_fallback_reason": null,
+        "posterior_particles": 64,
+        "depth2_trials_full": 708,
+        "depth2_trials_fallback": 108,
+        "deadline_overrun_ms": 213.94530008547008
+      },
+      "independent_evaluation": {
+        "posterior": {
+          "valid": true,
+          "selected_value": 0.8644686937332153,
+          "best_value": 0.8644686937332153,
+          "regret": 0.0,
+          "oracle_candidate_id": 863414201
+        },
+        "uniform": {
+          "valid": true,
+          "selected_value": 4.817593693733215,
+          "best_value": 4.817593693733215,
+          "regret": 0.0,
+          "oracle_candidate_id": 863414201
+        }
+      },
+      "paired_evaluation": {
+        "posterior": {
+          "valid": true,
+          "selected_value": 0.8644686937332153,
+          "best_value": 0.8644686937332153,
+          "regret": 0.0,
+          "oracle_candidate_id": 863414201
+        },
+        "uniform": {
+          "valid": true,
+          "selected_value": 4.817593693733215,
+          "best_value": 4.817593693733215,
+          "regret": 0.0,
+          "oracle_candidate_id": 863414201
+        }
+      },
+      "posterior_regret_delta": 0.0,
+      "uniform_regret_delta": 0.0,
+      "move_changed": false
+    },
+    {
+      "state_index": 4,
+      "seed": 20268152,
+      "game_index": 4,
+      "current_turn_index": 2,
+      "repetition": 0,
+      "order": [
+        "independent_posterior_worlds",
+        "paired_posterior_worlds"
+      ],
+      "candidate_count": 24,
+      "candidate_ids": [
+        1216537763,
+        749981838,
+        1629653221,
+        1518525119,
+        553225445,
+        1142006103,
+        1216305418,
+        1982948709,
+        2067865925,
+        1443365714,
+        40425800,
+        1310092907,
+        719173820,
+        187961557,
+        254295822,
+        1570751256,
+        1347435916,
+        1190580876,
+        210336092,
+        1331764538,
+        401912274,
+        171488501,
+        1499006231,
+        491842383
+      ],
+      "independent": {
+        "paired_worlds": false,
+        "move_id": 553225445,
+        "move_kind": "play",
+        "decision_wall_ms": 5786.495600128546,
+        "posterior_ms": 212.70809997804463,
+        "posterior_updates": 1,
+        "posterior_fallbacks": 0,
+        "posterior_fallback_reason": null,
+        "posterior_particles": 64,
+        "depth2_trials_full": 411,
+        "depth2_trials_fallback": 1,
+        "deadline_overrun_ms": 0.0
+      },
+      "paired": {
+        "paired_worlds": true,
+        "move_id": 1629653221,
+        "move_kind": "play",
+        "decision_wall_ms": 6324.145900085568,
+        "posterior_ms": 202.57130009122193,
+        "posterior_updates": 1,
+        "posterior_fallbacks": 0,
+        "posterior_fallback_reason": null,
+        "posterior_particles": 64,
+        "depth2_trials_full": 486,
+        "depth2_trials_fallback": 666,
+        "deadline_overrun_ms": 324.0936999209225
+      },
+      "independent_evaluation": {
+        "posterior": {
+          "valid": true,
+          "selected_value": 16.642688751220703,
+          "best_value": 25.386314392089844,
+          "regret": 8.74362564086914,
+          "oracle_candidate_id": 1216537763
+        },
+        "uniform": {
+          "valid": true,
+          "selected_value": 19.834095001220703,
+          "best_value": 26.452720642089844,
+          "regret": 6.618625640869141,
+          "oracle_candidate_id": 1216537763
+        }
+      },
+      "paired_evaluation": {
+        "posterior": {
+          "valid": true,
+          "selected_value": 24.594125747680664,
+          "best_value": 25.386314392089844,
+          "regret": 0.7921886444091797,
+          "oracle_candidate_id": 1216537763
+        },
+        "uniform": {
+          "valid": true,
+          "selected_value": 25.875375747680664,
+          "best_value": 26.452720642089844,
+          "regret": 0.5773448944091797,
+          "oracle_candidate_id": 1216537763
+        }
+      },
+      "posterior_regret_delta": -7.951436996459961,
+      "uniform_regret_delta": -6.041280746459961,
+      "move_changed": true
+    },
+    {
+      "state_index": 4,
+      "seed": 20268152,
+      "game_index": 4,
+      "current_turn_index": 2,
+      "repetition": 1,
+      "order": [
+        "paired_posterior_worlds",
+        "independent_posterior_worlds"
+      ],
+      "candidate_count": 24,
+      "candidate_ids": [
+        1216537763,
+        749981838,
+        1629653221,
+        1518525119,
+        553225445,
+        1142006103,
+        1216305418,
+        1982948709,
+        2067865925,
+        1443365714,
+        40425800,
+        1310092907,
+        719173820,
+        187961557,
+        254295822,
+        1570751256,
+        1347435916,
+        1190580876,
+        210336092,
+        1331764538,
+        401912274,
+        171488501,
+        1499006231,
+        491842383
+      ],
+      "independent": {
+        "paired_worlds": false,
+        "move_id": 1629653221,
+        "move_kind": "play",
+        "decision_wall_ms": 5779.368199873716,
+        "posterior_ms": 197.11080007255077,
+        "posterior_updates": 1,
+        "posterior_fallbacks": 0,
+        "posterior_fallback_reason": null,
+        "posterior_particles": 64,
+        "depth2_trials_full": 304,
+        "depth2_trials_fallback": 1,
+        "deadline_overrun_ms": 0.0
+      },
+      "paired": {
+        "paired_worlds": true,
+        "move_id": 1216537763,
+        "move_kind": "play",
+        "decision_wall_ms": 6684.5615999773145,
+        "posterior_ms": 168.87929989024997,
+        "posterior_updates": 1,
+        "posterior_fallbacks": 0,
+        "posterior_fallback_reason": null,
+        "posterior_particles": 64,
+        "depth2_trials_full": 482,
+        "depth2_trials_fallback": 670,
+        "deadline_overrun_ms": 684.5082000363618
+      },
+      "independent_evaluation": {
+        "posterior": {
+          "valid": true,
+          "selected_value": 24.594125747680664,
+          "best_value": 25.386314392089844,
+          "regret": 0.7921886444091797,
+          "oracle_candidate_id": 1216537763
+        },
+        "uniform": {
+          "valid": true,
+          "selected_value": 25.875375747680664,
+          "best_value": 26.452720642089844,
+          "regret": 0.5773448944091797,
+          "oracle_candidate_id": 1216537763
+        }
+      },
+      "paired_evaluation": {
+        "posterior": {
+          "valid": true,
+          "selected_value": 25.386314392089844,
+          "best_value": 25.386314392089844,
+          "regret": 0.0,
+          "oracle_candidate_id": 1216537763
+        },
+        "uniform": {
+          "valid": true,
+          "selected_value": 26.452720642089844,
+          "best_value": 26.452720642089844,
+          "regret": 0.0,
+          "oracle_candidate_id": 1216537763
+        }
+      },
+      "posterior_regret_delta": -0.7921886444091797,
+      "uniform_regret_delta": -0.5773448944091797,
+      "move_changed": true
+    },
+    {
+      "state_index": 4,
+      "seed": 20268152,
+      "game_index": 4,
+      "current_turn_index": 2,
+      "repetition": 2,
+      "order": [
+        "independent_posterior_worlds",
+        "paired_posterior_worlds"
+      ],
+      "candidate_count": 24,
+      "candidate_ids": [
+        1216537763,
+        749981838,
+        1629653221,
+        1518525119,
+        553225445,
+        1142006103,
+        1216305418,
+        1982948709,
+        2067865925,
+        1443365714,
+        40425800,
+        1310092907,
+        719173820,
+        187961557,
+        254295822,
+        1570751256,
+        1347435916,
+        1190580876,
+        210336092,
+        1331764538,
+        401912274,
+        171488501,
+        1499006231,
+        491842383
+      ],
+      "independent": {
+        "paired_worlds": false,
+        "move_id": 1216305418,
+        "move_kind": "play",
+        "decision_wall_ms": 6013.747000135481,
+        "posterior_ms": 212.84210006706417,
+        "posterior_updates": 1,
+        "posterior_fallbacks": 0,
+        "posterior_fallback_reason": null,
+        "posterior_particles": 64,
+        "depth2_trials_full": 385,
+        "depth2_trials_fallback": 1,
+        "deadline_overrun_ms": 13.693099841475487
+      },
+      "paired": {
+        "paired_worlds": true,
+        "move_id": 1216537763,
+        "move_kind": "play",
+        "decision_wall_ms": 6600.663000019267,
+        "posterior_ms": 159.04509997926652,
+        "posterior_updates": 1,
+        "posterior_fallbacks": 0,
+        "posterior_fallback_reason": null,
+        "posterior_particles": 64,
+        "depth2_trials_full": 409,
+        "depth2_trials_fallback": 743,
+        "deadline_overrun_ms": 600.6102000828832
+      },
+      "independent_evaluation": {
+        "posterior": {
+          "valid": true,
+          "selected_value": 15.59524917602539,
+          "best_value": 25.386314392089844,
+          "regret": 9.791065216064453,
+          "oracle_candidate_id": 1216537763
+        },
+        "uniform": {
+          "valid": true,
+          "selected_value": 13.79837417602539,
+          "best_value": 26.452720642089844,
+          "regret": 12.654346466064453,
+          "oracle_candidate_id": 1216537763
+        }
+      },
+      "paired_evaluation": {
+        "posterior": {
+          "valid": true,
+          "selected_value": 25.386314392089844,
+          "best_value": 25.386314392089844,
+          "regret": 0.0,
+          "oracle_candidate_id": 1216537763
+        },
+        "uniform": {
+          "valid": true,
+          "selected_value": 26.452720642089844,
+          "best_value": 26.452720642089844,
+          "regret": 0.0,
+          "oracle_candidate_id": 1216537763
+        }
+      },
+      "posterior_regret_delta": -9.791065216064453,
+      "uniform_regret_delta": -12.654346466064453,
+      "move_changed": true
+    },
+    {
+      "state_index": 4,
+      "seed": 20268152,
+      "game_index": 4,
+      "current_turn_index": 2,
+      "repetition": 3,
+      "order": [
+        "paired_posterior_worlds",
+        "independent_posterior_worlds"
+      ],
+      "candidate_count": 24,
+      "candidate_ids": [
+        1216537763,
+        749981838,
+        1629653221,
+        1518525119,
+        553225445,
+        1142006103,
+        1216305418,
+        1982948709,
+        2067865925,
+        1443365714,
+        40425800,
+        1310092907,
+        719173820,
+        187961557,
+        254295822,
+        1570751256,
+        1347435916,
+        1190580876,
+        210336092,
+        1331764538,
+        401912274,
+        171488501,
+        1499006231,
+        491842383
+      ],
+      "independent": {
+        "paired_worlds": false,
+        "move_id": 1216305418,
+        "move_kind": "play",
+        "decision_wall_ms": 5922.858700156212,
+        "posterior_ms": 153.33030000329018,
+        "posterior_updates": 1,
+        "posterior_fallbacks": 0,
+        "posterior_fallback_reason": null,
+        "posterior_particles": 64,
+        "depth2_trials_full": 367,
+        "depth2_trials_fallback": 1,
+        "deadline_overrun_ms": 0.0
+      },
+      "paired": {
+        "paired_worlds": true,
+        "move_id": 1216537763,
+        "move_kind": "play",
+        "decision_wall_ms": 7668.652100022882,
+        "posterior_ms": 154.76559987291694,
+        "posterior_updates": 1,
+        "posterior_fallbacks": 0,
+        "posterior_fallback_reason": null,
+        "posterior_particles": 64,
+        "depth2_trials_full": 435,
+        "depth2_trials_fallback": 717,
+        "deadline_overrun_ms": 1668.600299861282
+      },
+      "independent_evaluation": {
+        "posterior": {
+          "valid": true,
+          "selected_value": 15.59524917602539,
+          "best_value": 25.386314392089844,
+          "regret": 9.791065216064453,
+          "oracle_candidate_id": 1216537763
+        },
+        "uniform": {
+          "valid": true,
+          "selected_value": 13.79837417602539,
+          "best_value": 26.452720642089844,
+          "regret": 12.654346466064453,
+          "oracle_candidate_id": 1216537763
+        }
+      },
+      "paired_evaluation": {
+        "posterior": {
+          "valid": true,
+          "selected_value": 25.386314392089844,
+          "best_value": 25.386314392089844,
+          "regret": 0.0,
+          "oracle_candidate_id": 1216537763
+        },
+        "uniform": {
+          "valid": true,
+          "selected_value": 26.452720642089844,
+          "best_value": 26.452720642089844,
+          "regret": 0.0,
+          "oracle_candidate_id": 1216537763
+        }
+      },
+      "posterior_regret_delta": -9.791065216064453,
+      "uniform_regret_delta": -12.654346466064453,
+      "move_changed": true
+    },
+    {
+      "state_index": 4,
+      "seed": 20268152,
+      "game_index": 4,
+      "current_turn_index": 2,
+      "repetition": 4,
+      "order": [
+        "independent_posterior_worlds",
+        "paired_posterior_worlds"
+      ],
+      "candidate_count": 24,
+      "candidate_ids": [
+        1216537763,
+        749981838,
+        1629653221,
+        1518525119,
+        553225445,
+        1142006103,
+        1216305418,
+        1982948709,
+        2067865925,
+        1443365714,
+        40425800,
+        1310092907,
+        719173820,
+        187961557,
+        254295822,
+        1570751256,
+        1347435916,
+        1190580876,
+        210336092,
+        1331764538,
+        401912274,
+        171488501,
+        1499006231,
+        491842383
+      ],
+      "independent": {
+        "paired_worlds": false,
+        "move_id": 749981838,
+        "move_kind": "play",
+        "decision_wall_ms": 5777.281600050628,
+        "posterior_ms": 208.28070002608,
+        "posterior_updates": 1,
+        "posterior_fallbacks": 0,
+        "posterior_fallback_reason": null,
+        "posterior_particles": 64,
+        "depth2_trials_full": 323,
+        "depth2_trials_fallback": 1,
+        "deadline_overrun_ms": 0.0
+      },
+      "paired": {
+        "paired_worlds": true,
+        "move_id": 1216537763,
+        "move_kind": "play",
+        "decision_wall_ms": 7453.516199951991,
+        "posterior_ms": 262.02769996598363,
+        "posterior_updates": 1,
+        "posterior_fallbacks": 0,
+        "posterior_fallback_reason": null,
+        "posterior_particles": 64,
+        "depth2_trials_full": 238,
+        "depth2_trials_fallback": 914,
+        "deadline_overrun_ms": 1453.4638000186533
+      },
+      "independent_evaluation": {
+        "posterior": {
+          "valid": true,
+          "selected_value": 17.84790802001953,
+          "best_value": 25.386314392089844,
+          "regret": 7.5384063720703125,
+          "oracle_candidate_id": 1216537763
+        },
+        "uniform": {
+          "valid": true,
+          "selected_value": 18.80493927001953,
+          "best_value": 26.452720642089844,
+          "regret": 7.6477813720703125,
+          "oracle_candidate_id": 1216537763
+        }
+      },
+      "paired_evaluation": {
+        "posterior": {
+          "valid": true,
+          "selected_value": 25.386314392089844,
+          "best_value": 25.386314392089844,
+          "regret": 0.0,
+          "oracle_candidate_id": 1216537763
+        },
+        "uniform": {
+          "valid": true,
+          "selected_value": 26.452720642089844,
+          "best_value": 26.452720642089844,
+          "regret": 0.0,
+          "oracle_candidate_id": 1216537763
+        }
+      },
+      "posterior_regret_delta": -7.5384063720703125,
+      "uniform_regret_delta": -7.6477813720703125,
+      "move_changed": true
+    }
+  ],
+  "elapsed_seconds": 545.971460999921
+}

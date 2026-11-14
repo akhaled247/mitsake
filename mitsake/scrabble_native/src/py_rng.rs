@@ -41,6 +41,17 @@ pub fn weighted_index(
     Ok((idx, rnd.call_method0("getstate")?.unbind()))
 }
 
+pub fn random_u64(
+    py: Python<'_>,
+    rng_state: &Bound<'_, PyAny>,
+) -> PyResult<(u64, Py<PyAny>)> {
+    let random = py.import("random")?;
+    let rnd = random.getattr("Random")?.call0()?;
+    rnd.call_method1("setstate", (rng_state,))?;
+    let seed = rnd.call_method1("getrandbits", (64u8,))?.extract::<u64>()?;
+    Ok((seed, rnd.call_method0("getstate")?.unbind()))
+}
+
 /// Draw standard Gumbel variates from the caller's Python ``random.Random`` stream.
 pub fn standard_gumbels(
     py: Python<'_>,

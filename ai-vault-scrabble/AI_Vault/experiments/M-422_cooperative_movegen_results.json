@@ -1,0 +1,36 @@
+{
+  "experiment_id": "M-422",
+  "status": "gate_failed",
+  "test_split_opened": false,
+  "registered_total_deadline_ms": 6000,
+  "end_to_end_ceiling_ms": 6250,
+  "exact_search_budget_ms": 5750,
+  "attempts": [
+    {
+      "state": [
+        20267171,
+        10
+      ],
+      "repeat": 0,
+      "full_decision_ms": 6557.0,
+      "gate": "end_to_end_ceiling",
+      "outcome": "runner halted at first call"
+    }
+  ],
+  "diagnostic_replay": {
+    "purpose": "phase attribution only; excluded from preregistered cohort",
+    "state": [
+      20267171,
+      10
+    ],
+    "full_choose_wall_ms": 7797.0,
+    "exact_solver_seconds": 5.7492089,
+    "exact_nodes": 86112,
+    "completed": false,
+    "fallback": true,
+    "post_solver_root_generations": 1,
+    "post_solver_legal_moves": 1388,
+    "interpretation": "bounded exact solver returned at its 5.75s budget; SearchAgent then synchronously regenerated all 1,388 legal root moves in Python before returning the solver move. Source shows this list is used only for counters before the immediate return."
+  },
+  "interpretation": "Cooperative movegen cancellation bounded the exact solver, but the registered end-to-end ceiling failed due to redundant Python root move generation after the solver. No exact parity cohort or strength inference; test split untouched."
+}

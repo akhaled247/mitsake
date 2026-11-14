@@ -3,6 +3,7 @@ module github.com/scrabble-ai/macondo-cgp-bot
 go 1.26.1
 
 require (
+	lukechampine.com/frand v1.5.1
 	github.com/domino14/macondo v0.13.8
 	github.com/rs/zerolog v1.35.1
 )
@@ -52,5 +53,6 @@ require (
 	gorgonia.org/tensor v0.9.24 // indirect
 	gorgonia.org/vecf32 v0.9.0 // indirect
 	gorgonia.org/vecf64 v0.9.0 // indirect
-	lukechampine.com/frand v1.5.1 // indirect
 )
+
+replace lukechampine.com/frand => ../../third_party/frand-seedable

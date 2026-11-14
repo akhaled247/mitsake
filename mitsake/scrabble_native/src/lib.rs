@@ -25,24 +25,28 @@ pub(crate) fn trie_generation() -> u64 {
 }
 
 use board::CELLS;
-use gaddag::generate_plays_all_kwg;
+use gaddag::{
+    generate_plays_all_kwg, generate_plays_all_wide_gaddag, generate_plays_best_wide_gaddag,
+};
 use game::{
     apply_exchange, apply_pass, apply_play, snapshot_from_python, snapshot_to_dict, IllegalMove,
 };
-use kwg::Kwg;
+use kwg::{Kwg, WideKwg};
 use movegen::{
-    generate_plays_all, generate_plays_best, generate_plays_best_static_equity,
-    generate_plays_max_score, generate_plays_topk_static_equity,
+    generate_plays_all, generate_plays_best, generate_plays_best_audited,
+    generate_plays_best_static_equity, generate_plays_max_score,
+    generate_plays_softmax_probability, generate_plays_topk_static_equity,
 };
 use pyo3::exceptions::PyValueError;
 use pyo3::prelude::*;
 use pyo3::types::PyBytes;
-use score::{placement_scored_play, ScoredPlacement};
+use score::{beats_incumbent, placement_scored_play, ScoredPlacement};
 use std::sync::Mutex;
 use trie::Trie;
 
 static TRIE: Mutex<Option<Trie>> = Mutex::new(None);
 static KWG: Mutex<Option<Kwg>> = Mutex::new(None);
+static GADDAG: Mutex<Option<WideKwg>> = Mutex::new(None);
 
 fn with_kwg<F, R>(f: F) -> PyResult<R>
 where
@@ -157,6 +161,17 @@ fn init_kwg(kwg_bytes: &Bound<'_, PyBytes>) -> PyResult<()> {
 }
 
 #[pyfunction]
+fn init_gaddag_from_words(words: Vec<String>) -> PyResult<usize> {
+    let gaddag = WideKwg::from_words(&words).map_err(PyValueError::new_err)?;
+    let nodes = gaddag.nodes.len();
+    let mut slot = GADDAG
+        .lock()
+        .map_err(|_| PyValueError::new_err("GADDAG lock poisoned"))?;
+    *slot = Some(gaddag);
+    Ok(nodes)
+}
+
+#[pyfunction]
 fn init_trie(trie_bytes: &Bound<'_, PyBytes>) -> PyResult<()> {
     let trie = Trie::from_bytes(trie_bytes.as_bytes()).map_err(PyValueError::new_err)?;
     let mut slot = TRIE
@@ -245,6 +260,51 @@ fn max_play_score(
 }
 
 #[pyfunction]
+fn max_play_score_batch(
+    board: &[u8],
+    racks_counts: Vec<Vec<i32>>,
+    cross_masks: Vec<u32>,
+) -> PyResult<Vec<(i32, i32)>> {
+    if board.len() != CELLS {
+        return Err(PyValueError::new_err(format!(
+            "board must be {} bytes, got {}",
+            CELLS,
+            board.len()
+        )));
+    }
+    if cross_masks.len() != CELLS * 2 {
+        return Err(PyValueError::new_err(format!(
+            "cross_masks must have length {}",
+            CELLS * 2
+        )));
+    }
+    if racks_counts.iter().any(|rack| rack.len() != 27) {
+        return Err(PyValueError::new_err("every rack_counts entry must have length 27"));
+    }
+    let trie_guard = TRIE
+        .lock()
+        .map_err(|_| PyValueError::new_err("trie lock poisoned"))?;
+    let trie = trie_guard
+        .as_ref()
+        .ok_or_else(|| PyValueError::new_err("call init_trie before max_play_score_batch"))?;
+    let mut board_arr = [0u8; CELLS];
+    board_arr.copy_from_slice(board);
+    let mut results = Vec::with_capacity(racks_counts.len());
+    for counts in racks_counts {
+        let mut rack = [0i32; 27];
+        for (index, count) in counts.into_iter().enumerate() {
+            if count < 0 {
+                return Err(PyValueError::new_err("rack counts must be non-negative"));
+            }
+            rack[index] = count;
+        }
+        let result = generate_plays_max_score(&board_arr, &rack, &cross_masks, trie);
+        results.push((result.max_score, result.count));
+    }
+    Ok(results)
+}
+
+#[pyfunction]
 fn best_play(
     board: &[u8],
     rack_counts: Vec<i32>,
@@ -295,6 +355,106 @@ fn best_play(
         } else {
             "V".to_string()
         };
+        (
+            play.score,
+            play.main_word,
+            play.row,
+            play.col,
+            direction,
+            play.placements,
+            result.count,
+        )
+    }))
+}
+
+#[pyfunction]
+fn best_play_gaddag(
+    board: &[u8],
+    rack_counts: Vec<i32>,
+    cross_masks: Vec<u32>,
+) -> PyResult<
+    Option<(
+        i32,
+        String,
+        usize,
+        usize,
+        String,
+        Vec<(usize, usize, u8, bool)>,
+        i32,
+    )>,
+> {
+    parse_cross_masks(&cross_masks)?;
+    let board_arr = parse_board(board)?;
+    let rack = parse_rack(&rack_counts)?;
+    let trie_guard = TRIE
+        .lock()
+        .map_err(|_| PyValueError::new_err("trie lock poisoned"))?;
+    let trie = trie_guard
+        .as_ref()
+        .ok_or_else(|| PyValueError::new_err("call init_trie first"))?;
+    let gaddag_guard = GADDAG
+        .lock()
+        .map_err(|_| PyValueError::new_err("GADDAG lock poisoned"))?;
+    let gaddag = gaddag_guard.as_ref().ok_or_else(|| {
+        PyValueError::new_err("call init_gaddag_from_words before best_play_gaddag")
+    })?;
+    let all = generate_plays_all_wide_gaddag(&board_arr, &rack, &cross_masks, gaddag, trie);
+    let count = all.plays.len() as i32;
+    let best = all.plays.into_iter().reduce(|incumbent, candidate| {
+        if beats_incumbent(&candidate, &incumbent) {
+            candidate
+        } else {
+            incumbent
+        }
+    });
+    Ok(best.map(|play| {
+        let direction = if play.horizontal { "H" } else { "V" }.to_string();
+        (
+            play.score,
+            play.main_word,
+            play.row,
+            play.col,
+            direction,
+            play.placements,
+            count,
+        )
+    }))
+}
+
+#[pyfunction]
+fn best_play_gaddag_best_only(
+    board: &[u8],
+    rack_counts: Vec<i32>,
+    cross_masks: Vec<u32>,
+) -> PyResult<
+    Option<(
+        i32,
+        String,
+        usize,
+        usize,
+        String,
+        Vec<(usize, usize, u8, bool)>,
+        i32,
+    )>,
+> {
+    parse_cross_masks(&cross_masks)?;
+    let board_arr = parse_board(board)?;
+    let rack = parse_rack(&rack_counts)?;
+    let trie_guard = TRIE
+        .lock()
+        .map_err(|_| PyValueError::new_err("trie lock poisoned"))?;
+    let trie = trie_guard
+        .as_ref()
+        .ok_or_else(|| PyValueError::new_err("call init_trie first"))?;
+    let gaddag_guard = GADDAG
+        .lock()
+        .map_err(|_| PyValueError::new_err("GADDAG lock poisoned"))?;
+    let gaddag = gaddag_guard.as_ref().ok_or_else(|| {
+        PyValueError::new_err("call init_gaddag_from_words before best_play_gaddag_best_only")
+    })?;
+    let result = generate_plays_best_wide_gaddag(&board_arr, &rack, &cross_masks, gaddag, trie);
+    Ok(result.best.map(|play| {
+        let direction = if play.horizontal { "H" } else { "V" }.to_string();
         (
             play.score,
             play.main_word,
@@ -371,6 +531,416 @@ fn best_play_static_equity(
 }
 
 #[pyfunction]
+fn softmax_action_probability(
+    board: &[u8],
+    rack_counts: Vec<i32>,
+    cross_masks: Vec<u32>,
+    observed_placements: Vec<(usize, usize, u8, bool)>,
+    temperature: f64,
+) -> PyResult<(f64, usize)> {
+    if !temperature.is_finite() || temperature <= 0.0 {
+        return Err(PyValueError::new_err(
+            "temperature must be finite and positive",
+        ));
+    }
+    parse_cross_masks(&cross_masks)?;
+    let board_arr = parse_board(board)?;
+    let rack = parse_rack(&rack_counts)?;
+    let mut observed_key = observed_placements;
+    observed_key.sort_unstable();
+    let plays = with_trie(|trie| generate_plays_all(&board_arr, &rack, &cross_masks, trie).plays)?;
+    if plays.is_empty() {
+        return Ok((0.0, 0));
+    }
+    let mut observed_value = None;
+    let mut values = Vec::with_capacity(plays.len());
+    let mut maximum = f64::NEG_INFINITY;
+    for play in &plays {
+        let mut key = play.placements.clone();
+        key.sort_unstable();
+        let value = evaluate::equity(&board_arr, &rack, play);
+        if key == observed_key {
+            observed_value = Some(value);
+        }
+        maximum = maximum.max(value);
+        values.push(value);
+    }
+    let Some(observed) = observed_value else {
+        return Ok((0.0, plays.len()));
+    };
+    let denominator: f64 = values
+        .iter()
+        .map(|value| ((value - maximum) / temperature).exp())
+        .sum();
+    if !denominator.is_finite() || denominator <= 0.0 {
+        return Err(PyValueError::new_err("invalid softmax normalization"));
+    }
+    Ok((
+        ((observed - maximum) / temperature).exp() / denominator,
+        plays.len(),
+    ))
+}
+
+#[pyfunction]
+fn softmax_action_probabilities(
+    board: &[u8],
+    rack_batches: Vec<Vec<i32>>,
+    cross_masks: Vec<u32>,
+    observed_placements: Vec<(usize, usize, u8, bool)>,
+    temperature: f64,
+) -> PyResult<Vec<(f64, usize)>> {
+    if !temperature.is_finite() || temperature <= 0.0 {
+        return Err(PyValueError::new_err(
+            "temperature must be finite and positive",
+        ));
+    }
+    parse_cross_masks(&cross_masks)?;
+    let board_arr = parse_board(board)?;
+    let mut observed_key = observed_placements;
+    observed_key.sort_unstable();
+    with_trie(|trie| {
+        let mut output = Vec::with_capacity(rack_batches.len());
+        for rack_counts in &rack_batches {
+            let rack = parse_rack(rack_counts)?;
+            let plays = generate_plays_all(&board_arr, &rack, &cross_masks, trie).plays;
+            if plays.is_empty() {
+                output.push((0.0, 0));
+                continue;
+            }
+            let mut observed_value = None;
+            let mut values = Vec::with_capacity(plays.len());
+            let mut maximum = f64::NEG_INFINITY;
+            for play in &plays {
+                let mut key = play.placements.clone();
+                key.sort_unstable();
+                let value = evaluate::equity(&board_arr, &rack, play);
+                if key == observed_key {
+                    observed_value = Some(value);
+                }
+                maximum = maximum.max(value);
+                values.push(value);
+            }
+            let Some(observed) = observed_value else {
+                output.push((0.0, plays.len()));
+                continue;
+            };
+            let denominator: f64 = values
+                .iter()
+                .map(|value| ((value - maximum) / temperature).exp())
+                .sum();
+            if !denominator.is_finite() || denominator <= 0.0 {
+                return Err(PyValueError::new_err("invalid softmax normalization"));
+            }
+            output.push((
+                ((observed - maximum) / temperature).exp() / denominator,
+                plays.len(),
+            ));
+        }
+        Ok(output)
+    })?
+}
+
+#[pyfunction]
+fn softmax_action_probabilities_budgeted(
+    board: &[u8],
+    rack_batches: Vec<Vec<i32>>,
+    cross_masks: Vec<u32>,
+    observed_placements: Vec<(usize, usize, u8, bool)>,
+    temperature: f64,
+    budget_seconds: f64,
+) -> PyResult<(Vec<(f64, usize)>, bool)> {
+    if !temperature.is_finite() || temperature <= 0.0 {
+        return Err(PyValueError::new_err(
+            "temperature must be finite and positive",
+        ));
+    }
+    if !budget_seconds.is_finite() || budget_seconds < 0.0 {
+        return Err(PyValueError::new_err(
+            "budget_seconds must be finite and nonnegative",
+        ));
+    }
+    parse_cross_masks(&cross_masks)?;
+    let board_arr = parse_board(board)?;
+    let mut observed_key = observed_placements;
+    observed_key.sort_unstable();
+    let started = std::time::Instant::now();
+    with_trie(|trie| {
+        let mut output = Vec::with_capacity(rack_batches.len());
+        for rack_counts in &rack_batches {
+            if started.elapsed().as_secs_f64() >= budget_seconds {
+                return Ok((output, false));
+            }
+            let rack = parse_rack(rack_counts)?;
+            let plays = generate_plays_all(&board_arr, &rack, &cross_masks, trie).plays;
+            if plays.is_empty() {
+                output.push((0.0, 0));
+                continue;
+            }
+            let mut observed_value = None;
+            let mut values = Vec::with_capacity(plays.len());
+            let mut maximum = f64::NEG_INFINITY;
+            for play in &plays {
+                let mut key = play.placements.clone();
+                key.sort_unstable();
+                let value = evaluate::equity(&board_arr, &rack, play);
+                if key == observed_key {
+                    observed_value = Some(value);
+                }
+                maximum = maximum.max(value);
+                values.push(value);
+            }
+            let Some(observed) = observed_value else {
+                output.push((0.0, plays.len()));
+                continue;
+            };
+            let denominator: f64 = values
+                .iter()
+                .map(|value| ((value - maximum) / temperature).exp())
+                .sum();
+            if !denominator.is_finite() || denominator <= 0.0 {
+                return Err(PyValueError::new_err("invalid softmax normalization"));
+            }
+            output.push((
+                ((observed - maximum) / temperature).exp() / denominator,
+                plays.len(),
+            ));
+        }
+        Ok((output, true))
+    })?
+}
+
+#[pyfunction]
+#[pyo3(signature = (board, rack_batches, cross_masks, observed_placements, temperature, compact_dedup=false))]
+fn softmax_action_probabilities_streaming(
+    board: &[u8],
+    rack_batches: Vec<Vec<i32>>,
+    cross_masks: Vec<u32>,
+    observed_placements: Vec<(usize, usize, u8, bool)>,
+    temperature: f64,
+    compact_dedup: bool,
+) -> PyResult<Vec<(f64, usize)>> {
+    if !temperature.is_finite() || temperature <= 0.0 {
+        return Err(PyValueError::new_err(
+            "temperature must be finite and positive",
+        ));
+    }
+    parse_cross_masks(&cross_masks)?;
+    let board_arr = parse_board(board)?;
+    let mut observed_key = observed_placements;
+    observed_key.sort_unstable();
+    with_trie(|trie| {
+        rack_batches
+            .iter()
+            .map(|rack_counts| {
+                let rack = parse_rack(rack_counts)?;
+                Ok(generate_plays_softmax_probability(
+                    &board_arr,
+                    &rack,
+                    &cross_masks,
+                    trie,
+                    &observed_key,
+                    temperature,
+                    compact_dedup,
+                ))
+            })
+            .collect()
+    })?
+}
+
+#[pyfunction]
+fn softmax_action_probabilities_gaddag(
+    board: &[u8],
+    rack_batches: Vec<Vec<i32>>,
+    cross_masks: Vec<u32>,
+    observed_placements: Vec<(usize, usize, u8, bool)>,
+    temperature: f64,
+) -> PyResult<Vec<(f64, usize)>> {
+    if !temperature.is_finite() || temperature <= 0.0 {
+        return Err(PyValueError::new_err(
+            "temperature must be finite and positive",
+        ));
+    }
+    parse_cross_masks(&cross_masks)?;
+    let board_arr = parse_board(board)?;
+    let mut observed_key = observed_placements;
+    observed_key.sort_unstable();
+    let gaddag_guard = GADDAG
+        .lock()
+        .map_err(|_| PyValueError::new_err("GADDAG lock poisoned"))?;
+    let gaddag = gaddag_guard.as_ref().ok_or_else(|| {
+        PyValueError::new_err("call init_gaddag_from_words before GADDAG likelihood")
+    })?;
+    with_trie(|trie| {
+        let mut output = Vec::with_capacity(rack_batches.len());
+        for rack_counts in &rack_batches {
+            let rack = parse_rack(rack_counts)?;
+            let plays =
+                generate_plays_all_wide_gaddag(&board_arr, &rack, &cross_masks, gaddag, trie).plays;
+            if plays.is_empty() {
+                output.push((0.0, 0));
+                continue;
+            }
+            let mut observed_value = None;
+            let mut maximum = f64::NEG_INFINITY;
+            let mut values = Vec::with_capacity(plays.len());
+            for play in &plays {
+                let mut key = play.placements.clone();
+                key.sort_unstable();
+                let value = evaluate::equity(&board_arr, &rack, play);
+                if key == observed_key {
+                    observed_value = Some(value);
+                }
+                maximum = maximum.max(value);
+                values.push(value);
+            }
+            let Some(observed) = observed_value else {
+                output.push((0.0, plays.len()));
+                continue;
+            };
+            let denominator: f64 = values
+                .iter()
+                .map(|value| ((value - maximum) / temperature).exp())
+                .sum();
+            if !denominator.is_finite() || denominator <= 0.0 {
+                return Err(PyValueError::new_err("invalid softmax normalization"));
+            }
+            output.push((
+                ((observed - maximum) / temperature).exp() / denominator,
+                plays.len(),
+            ));
+        }
+        Ok(output)
+    })?
+}
+
+fn softmax_action_probability_topk_one(
+    board: &[u8; CELLS],
+    rack_counts: &[i32],
+    cross_masks: &[u32],
+    observed_placements: &[(usize, usize, u8, bool)],
+    observed_horizontal: bool,
+    temperature: f64,
+    k: usize,
+    include_observed_if_outside: bool,
+    trie: &Trie,
+) -> PyResult<(f64, usize, usize)> {
+    let rack = parse_rack(rack_counts)?;
+    let top = generate_plays_topk_static_equity(board, &rack, cross_masks, trie, k);
+    if top.is_empty() {
+        return Ok((0.0, 0, 0));
+    }
+    let Some(observed) =
+        placement_scored_play(board, observed_placements, observed_horizontal, trie)
+    else {
+        return Ok((0.0, top.len(), top.len()));
+    };
+    let observed_value = evaluate::equity(board, &rack, &observed);
+    let mut observed_key = observed.placements.clone();
+    observed_key.sort_unstable();
+    let mut observed_in_top = false;
+    let mut maximum = observed_value;
+    for (value, play) in &top {
+        maximum = maximum.max(*value);
+        let mut key = play.placements.clone();
+        key.sort_unstable();
+        if key == observed_key {
+            observed_in_top = true;
+        }
+    }
+    if !observed_in_top && !include_observed_if_outside {
+        return Ok((0.0, top.len(), 0));
+    }
+    let mut denominator: f64 = top
+        .iter()
+        .map(|(value, _)| ((value - maximum) / temperature).exp())
+        .sum();
+    if !observed_in_top && include_observed_if_outside {
+        denominator += ((observed_value - maximum) / temperature).exp();
+    }
+    if !denominator.is_finite() || denominator <= 0.0 {
+        return Err(PyValueError::new_err("invalid top-k softmax normalization"));
+    }
+    Ok((
+        ((observed_value - maximum) / temperature).exp() / denominator,
+        top.len(),
+        usize::from(observed_in_top),
+    ))
+}
+
+#[pyfunction]
+#[pyo3(signature = (board, rack_counts, cross_masks, observed_placements, observed_horizontal, temperature, k, include_observed_if_outside=false))]
+fn softmax_action_probability_topk(
+    board: &[u8],
+    rack_counts: Vec<i32>,
+    cross_masks: Vec<u32>,
+    observed_placements: Vec<(usize, usize, u8, bool)>,
+    observed_horizontal: bool,
+    temperature: f64,
+    k: usize,
+    include_observed_if_outside: bool,
+) -> PyResult<(f64, usize, usize)> {
+    if !temperature.is_finite() || temperature <= 0.0 || k == 0 {
+        return Err(PyValueError::new_err(
+            "temperature and top-k must be finite and positive",
+        ));
+    }
+    parse_cross_masks(&cross_masks)?;
+    let board_arr = parse_board(board)?;
+    with_trie(|trie| {
+        softmax_action_probability_topk_one(
+            &board_arr,
+            &rack_counts,
+            &cross_masks,
+            &observed_placements,
+            observed_horizontal,
+            temperature,
+            k,
+            include_observed_if_outside,
+            trie,
+        )
+    })?
+}
+
+#[pyfunction]
+#[pyo3(signature = (board, rack_batches, cross_masks, observed_placements, observed_horizontal, temperature, k, include_observed_if_outside=false))]
+fn softmax_action_probabilities_topk(
+    board: &[u8],
+    rack_batches: Vec<Vec<i32>>,
+    cross_masks: Vec<u32>,
+    observed_placements: Vec<(usize, usize, u8, bool)>,
+    observed_horizontal: bool,
+    temperature: f64,
+    k: usize,
+    include_observed_if_outside: bool,
+) -> PyResult<Vec<(f64, usize, usize)>> {
+    if !temperature.is_finite() || temperature <= 0.0 || k == 0 {
+        return Err(PyValueError::new_err(
+            "temperature and top-k must be finite and positive",
+        ));
+    }
+    parse_cross_masks(&cross_masks)?;
+    let board_arr = parse_board(board)?;
+    with_trie(|trie| {
+        rack_batches
+            .iter()
+            .map(|rack| {
+                softmax_action_probability_topk_one(
+                    &board_arr,
+                    rack,
+                    &cross_masks,
+                    &observed_placements,
+                    observed_horizontal,
+                    temperature,
+                    k,
+                    include_observed_if_outside,
+                    trie,
+                )
+            })
+            .collect()
+    })?
+}
+
+#[pyfunction]
 fn topk_plays_static_equity(
     board: &[u8],
     rack_counts: Vec<i32>,
@@ -434,6 +1004,44 @@ fn topk_plays_static_equity(
             )
         })
         .collect())
+}
+
+#[pyfunction]
+fn sample_softmax_play(
+    board: &[u8],
+    rack_counts: Vec<i32>,
+    cross_masks: Vec<u32>,
+    temperature: f64,
+    seed: u64,
+) -> PyResult<(
+    Option<(
+        i32,
+        String,
+        usize,
+        usize,
+        String,
+        Vec<(usize, usize, u8, bool)>,
+        Vec<String>,
+    )>,
+    usize,
+)> {
+    parse_cross_masks(&cross_masks)?;
+    let board_arr = parse_board(board)?;
+    let rack = parse_rack(&rack_counts)?;
+    if !temperature.is_finite() || temperature <= 0.0 {
+        return Err(PyValueError::new_err("temperature must be finite and positive"));
+    }
+    with_trie(|trie| {
+        let (play, count) = movegen::generate_plays_softmax_sample(
+            &board_arr,
+            &rack,
+            &cross_masks,
+            trie,
+            temperature,
+            seed,
+        );
+        (play.as_ref().map(scored_to_tuple), count)
+    })
 }
 
 #[pyfunction]
@@ -608,6 +1216,86 @@ fn list_plays(
 }
 
 #[pyfunction]
+fn best_play_movegen_audit(
+    board: &[u8],
+    rack_counts: Vec<i32>,
+    cross_masks: Vec<u32>,
+    shadow: bool,
+) -> PyResult<(
+    Option<(
+        i32,
+        String,
+        usize,
+        usize,
+        String,
+        Vec<(usize, usize, u8, bool)>,
+        Vec<String>,
+    )>,
+    u64,
+    u32,
+    u32,
+    u32,
+    u32,
+    Vec<(usize, usize, bool, i32)>,
+    f64,
+    f64,
+)> {
+    parse_cross_masks(&cross_masks)?;
+    let board = parse_board(board)?;
+    let rack = parse_rack(&rack_counts)?;
+    with_trie(|trie| {
+        let (result, stats) =
+            generate_plays_best_audited(&board, &rack, &cross_masks, trie, shadow);
+        (
+            result.best.as_ref().map(scored_to_tuple),
+            stats.nodes,
+            stats.anchor_tasks_total,
+            stats.anchor_tasks_visited,
+            stats.intervals_screened,
+            stats.exact_interval_assignments,
+            stats.anchor_bounds,
+            stats.bound_ms,
+            stats.search_ms,
+        )
+    })
+}
+
+#[pyfunction]
+fn list_plays_gaddag(
+    board: &[u8],
+    rack_counts: Vec<i32>,
+    cross_masks: Vec<u32>,
+) -> PyResult<
+    Vec<(
+        i32,
+        String,
+        usize,
+        usize,
+        String,
+        Vec<(usize, usize, u8, bool)>,
+        Vec<String>,
+    )>,
+> {
+    parse_cross_masks(&cross_masks)?;
+    let board_arr = parse_board(board)?;
+    let rack = parse_rack(&rack_counts)?;
+    let trie_guard = TRIE
+        .lock()
+        .map_err(|_| PyValueError::new_err("trie lock poisoned"))?;
+    let trie = trie_guard
+        .as_ref()
+        .ok_or_else(|| PyValueError::new_err("call init_trie before list_plays_kwg"))?;
+    let gaddag_guard = GADDAG
+        .lock()
+        .map_err(|_| PyValueError::new_err("GADDAG lock poisoned"))?;
+    let gaddag = gaddag_guard.as_ref().ok_or_else(|| {
+        PyValueError::new_err("call init_gaddag_from_words before list_plays_gaddag")
+    })?;
+    let all = generate_plays_all_wide_gaddag(&board_arr, &rack, &cross_masks, gaddag, trie);
+    Ok(all.plays.iter().map(scored_to_tuple).collect())
+}
+
+#[pyfunction]
 fn list_plays_kwg(
     board: &[u8],
     rack_counts: Vec<i32>,
@@ -636,6 +1324,50 @@ fn list_plays_kwg(
         let all = generate_plays_all_kwg(&board_arr, &rack, &cross_masks, kwg, trie);
         all.plays.iter().map(scored_to_tuple).collect()
     })
+}
+
+#[pyfunction]
+fn compare_gaddag_movegen(
+    board: &[u8],
+    rack_batches: Vec<Vec<i32>>,
+    cross_masks: Vec<u32>,
+) -> PyResult<Vec<bool>> {
+    parse_cross_masks(&cross_masks)?;
+    let board_arr = parse_board(board)?;
+    let gaddag_guard = GADDAG
+        .lock()
+        .map_err(|_| PyValueError::new_err("GADDAG lock poisoned"))?;
+    let gaddag = gaddag_guard.as_ref().ok_or_else(|| {
+        PyValueError::new_err("call init_gaddag_from_words before comparing GADDAG plays")
+    })?;
+    with_trie(|trie| {
+        rack_batches
+            .iter()
+            .map(|counts| {
+                let rack = parse_rack(counts)?;
+                let baseline = generate_plays_all(&board_arr, &rack, &cross_masks, trie).plays;
+                let candidate =
+                    generate_plays_all_wide_gaddag(&board_arr, &rack, &cross_masks, gaddag, trie)
+                        .plays;
+                let key = |play: &crate::score::ScoredPlacement| {
+                    let mut placements = play.placements.clone();
+                    placements.sort_unstable();
+                    (
+                        placements,
+                        play.score,
+                        play.main_word.clone(),
+                        play.words.clone(),
+                        play.horizontal,
+                    )
+                };
+                let mut left: Vec<_> = baseline.iter().map(key).collect();
+                let mut right: Vec<_> = candidate.iter().map(key).collect();
+                left.sort_unstable();
+                right.sort_unstable();
+                Ok(left == right)
+            })
+            .collect()
+    })?
 }
 
 #[pyfunction]
@@ -678,6 +1410,8 @@ fn heuristic_choose(
     end_reason = None,
     root_player = None,
     max_rack_tiles = 6,
+    root_order = 0,
+    internal_order = 0,
 ))]
 fn solve_exact_endgame(
     py: Python<'_>,
@@ -694,6 +1428,8 @@ fn solve_exact_endgame(
     end_reason: Option<String>,
     root_player: Option<usize>,
     max_rack_tiles: usize,
+    root_order: u8,
+    internal_order: u8,
 ) -> PyResult<(
     i32,
     u64,
@@ -730,10 +1466,533 @@ fn solve_exact_endgame(
     )
     .map_err(|e| e.into_pyerr())?;
     let root = root_player.unwrap_or(turn);
-    let result = endgame::solve_exact(&snap, root, trie_generation(), trie, max_rack_tiles)
+    let result = endgame::solve_exact(
+        &snap, root, trie_generation(), trie, max_rack_tiles, root_order, internal_order,
+    )
         .map_err(PyValueError::new_err)?;
     let play_tuple = result.best_play.as_ref().map(scored_to_tuple);
     Ok((result.score_diff, result.nodes, play_tuple, result.is_pass))
+}
+
+#[pyfunction]
+#[pyo3(signature = (
+    endgame_mode,
+    turn,
+    scores,
+    consecutive_zeros,
+    over,
+    rack0,
+    rack1,
+    bag,
+    board,
+    rng_state,
+    target_placements,
+    target_horizontal,
+    end_reason = None,
+    root_player = None,
+    max_rack_tiles = 6,
+))]
+fn solve_exact_endgame_root_probe(
+    py: Python<'_>,
+    endgame_mode: String,
+    turn: usize,
+    scores: (i32, i32),
+    consecutive_zeros: u32,
+    over: bool,
+    rack0: Vec<String>,
+    rack1: Vec<String>,
+    bag: Vec<String>,
+    board: &[u8],
+    rng_state: Bound<'_, PyAny>,
+    target_placements: Vec<(usize, usize, u8, bool)>,
+    target_horizontal: bool,
+    end_reason: Option<String>,
+    root_player: Option<usize>,
+    max_rack_tiles: usize,
+) -> PyResult<(
+    i32,
+    u64,
+    Option<(
+        i32,
+        String,
+        usize,
+        usize,
+        String,
+        Vec<(usize, usize, u8, bool)>,
+        Vec<String>,
+    )>,
+    bool,
+    (
+        bool,
+        Option<usize>,
+        Option<bool>,
+        Option<i32>,
+        Option<i32>,
+        Option<i32>,
+        Option<i32>,
+        Option<i32>,
+        Option<String>,
+        Option<i32>,
+        Option<i32>,
+        Option<i32>,
+    ),
+)> {
+    let trie_guard = TRIE
+        .lock()
+        .map_err(|_| PyValueError::new_err("trie lock poisoned"))?;
+    let trie = trie_guard.as_ref().ok_or_else(|| {
+        PyValueError::new_err("call init_trie before solve_exact_endgame_root_probe")
+    })?;
+    let snap = snapshot_from_python(
+        py,
+        endgame_mode,
+        turn,
+        [scores.0, scores.1],
+        consecutive_zeros,
+        over,
+        end_reason,
+        rack0,
+        rack1,
+        bag,
+        board,
+        rng_state,
+    )
+    .map_err(|e| e.into_pyerr())?;
+    let root = root_player.unwrap_or(turn);
+    let (result, probe) = endgame::solve_exact_root_action_probe(
+        &snap,
+        root,
+        trie_generation(),
+        trie,
+        max_rack_tiles,
+        &target_placements,
+        target_horizontal,
+    )
+    .map_err(PyValueError::new_err)?;
+    let play_tuple = result.best_play.as_ref().map(scored_to_tuple);
+    Ok((
+        result.score_diff,
+        result.nodes,
+        play_tuple,
+        result.is_pass,
+        (
+            probe.action_found,
+            probe.action_index,
+            probe.apply_succeeded,
+            probe.alpha_in,
+            probe.beta_in,
+            probe.alpha_after_probe,
+            probe.beta_after_probe,
+            probe.memo_value,
+            probe.memo_bound,
+            probe.returned_value,
+            probe.root_best_before,
+            probe.root_best_after,
+        ),
+    ))
+}
+
+#[pyfunction]
+#[pyo3(signature = (
+    endgame_mode, turn, scores, consecutive_zeros, over, rack0, rack1, bag,
+    board, rng_state, target_placements, target_horizontal, alpha, beta,
+    end_reason = None, root_player = None, max_rack_tiles = 6,
+))]
+fn solve_exact_endgame_child_window_probe(
+    py: Python<'_>,
+    endgame_mode: String,
+    turn: usize,
+    scores: (i32, i32),
+    consecutive_zeros: u32,
+    over: bool,
+    rack0: Vec<String>,
+    rack1: Vec<String>,
+    bag: Vec<String>,
+    board: &[u8],
+    rng_state: Bound<'_, PyAny>,
+    target_placements: Vec<(usize, usize, u8, bool)>,
+    target_horizontal: bool,
+    alpha: i32,
+    beta: i32,
+    end_reason: Option<String>,
+    root_player: Option<usize>,
+    max_rack_tiles: usize,
+) -> PyResult<(i32, u64, u64, u64, u64, u64, u64)> {
+    let trie_guard = TRIE
+        .lock()
+        .map_err(|_| PyValueError::new_err("trie lock poisoned"))?;
+    let trie = trie_guard.as_ref().ok_or_else(|| {
+        PyValueError::new_err("call init_trie before solve_exact_endgame_child_window_probe")
+    })?;
+    let snap = snapshot_from_python(
+        py,
+        endgame_mode,
+        turn,
+        [scores.0, scores.1],
+        consecutive_zeros,
+        over,
+        end_reason,
+        rack0,
+        rack1,
+        bag,
+        board,
+        rng_state,
+    )
+    .map_err(|e| e.into_pyerr())?;
+    let (value, stats) = endgame::solve_exact_child_window_probe(
+        &snap,
+        root_player.unwrap_or(turn),
+        trie_generation(),
+        trie,
+        max_rack_tiles,
+        &target_placements,
+        target_horizontal,
+        alpha,
+        beta,
+    )
+    .map_err(PyValueError::new_err)?;
+    Ok((
+        value,
+        stats.nodes,
+        stats.tt_probes,
+        stats.tt_hits,
+        stats.tt_cutoffs,
+        stats.maximizing_cutoffs,
+        stats.minimizing_cutoffs,
+    ))
+}
+
+#[pyfunction]
+#[pyo3(signature = (
+    endgame_mode,
+    turn,
+    scores,
+    consecutive_zeros,
+    over,
+    rack0,
+    rack1,
+    bag,
+    board,
+    rng_state,
+    time_budget_ms,
+    end_reason = None,
+    root_player = None,
+    max_rack_tiles = 6,
+    preserve_completed_root_action = false,
+    root_order = 0,
+))]
+fn solve_exact_endgame_bounded(
+    py: Python<'_>,
+    endgame_mode: String,
+    turn: usize,
+    scores: (i32, i32),
+    consecutive_zeros: u32,
+    over: bool,
+    rack0: Vec<String>,
+    rack1: Vec<String>,
+    bag: Vec<String>,
+    board: &[u8],
+    rng_state: Bound<'_, PyAny>,
+    time_budget_ms: u64,
+    end_reason: Option<String>,
+    root_player: Option<usize>,
+    max_rack_tiles: usize,
+    preserve_completed_root_action: bool,
+    root_order: u8,
+) -> PyResult<(
+    i32,
+    u64,
+    Option<(
+        i32,
+        String,
+        usize,
+        usize,
+        String,
+        Vec<(usize, usize, u8, bool)>,
+        Vec<String>,
+    )>,
+    bool,
+    bool,
+    f64,
+)> {
+    let trie_guard = TRIE
+        .lock()
+        .map_err(|_| PyValueError::new_err("trie lock poisoned"))?;
+    let trie = trie_guard.as_ref().ok_or_else(|| {
+        PyValueError::new_err("call init_trie before solve_exact_endgame_bounded")
+    })?;
+    let snap = snapshot_from_python(
+        py,
+        endgame_mode,
+        turn,
+        [scores.0, scores.1],
+        consecutive_zeros,
+        over,
+        end_reason,
+        rack0,
+        rack1,
+        bag,
+        board,
+        rng_state,
+    )
+    .map_err(|e| e.into_pyerr())?;
+    let root = root_player.unwrap_or(turn);
+    let (result, complete, elapsed_ms) = endgame::solve_exact_bounded(
+        &snap,
+        root,
+        trie_generation(),
+        trie,
+        max_rack_tiles,
+        std::time::Duration::from_millis(time_budget_ms),
+        preserve_completed_root_action,
+        root_order,
+    )
+    .map_err(PyValueError::new_err)?;
+    let play_tuple = result.best_play.as_ref().map(scored_to_tuple);
+    Ok((
+        result.score_diff,
+        result.nodes,
+        play_tuple,
+        result.is_pass,
+        complete,
+        elapsed_ms,
+    ))
+}
+
+#[pyfunction]
+#[pyo3(signature = (endgame_mode, turn, scores, consecutive_zeros, over, rack0, rack1, bag, board, rng_state, candidate_keys, per_action_budget_ms, preserve_last_completed=false))]
+fn evaluate_bounded_peg_endgame_actions(
+    py: Python<'_>,
+    endgame_mode: String,
+    turn: usize,
+    scores: (i32, i32),
+    consecutive_zeros: u32,
+    over: bool,
+    rack0: Vec<String>,
+    rack1: Vec<String>,
+    bag: Vec<String>,
+    board: &[u8],
+    rng_state: Bound<'_, PyAny>,
+    candidate_keys: Vec<(bool, Vec<(usize, usize, u8, bool)>)>,
+    per_action_budget_ms: u64,
+    preserve_last_completed: bool,
+) -> PyResult<
+    Vec<(
+        bool,
+        bool,
+        Vec<(usize, usize, u8, bool)>,
+        Option<i32>,
+        u8,
+        u64,
+        f64,
+    )>,
+> {
+    let trie_guard = TRIE
+        .lock()
+        .map_err(|_| PyValueError::new_err("trie lock poisoned"))?;
+    let trie = trie_guard.as_ref().ok_or_else(|| {
+        PyValueError::new_err("call init_trie before evaluate_bounded_peg_endgame_actions")
+    })?;
+    let snap = snapshot_from_python(
+        py,
+        endgame_mode,
+        turn,
+        [scores.0, scores.1],
+        consecutive_zeros,
+        over,
+        None,
+        rack0,
+        rack1,
+        bag,
+        board,
+        rng_state,
+    )
+    .map_err(|e| e.into_pyerr())?;
+    Ok(endgame::evaluate_bounded_peg_actions(
+        &snap,
+        &candidate_keys,
+        std::time::Duration::from_millis(per_action_budget_ms),
+        preserve_last_completed,
+        trie,
+    ))
+}
+
+#[pyfunction]
+#[pyo3(signature = (endgame_mode, turn, scores, consecutive_zeros, over, rack0, rack1, bag, board, rng_state, candidate_keys, total_budget_ms, max_depth=4))]
+fn evaluate_bounded_peg_endgame_root_candidates(
+    py: Python<'_>,
+    endgame_mode: String,
+    turn: usize,
+    scores: (i32, i32),
+    consecutive_zeros: u32,
+    over: bool,
+    rack0: Vec<String>,
+    rack1: Vec<String>,
+    bag: Vec<String>,
+    board: &[u8],
+    rng_state: Bound<'_, PyAny>,
+    candidate_keys: Vec<(bool, Vec<(usize, usize, u8, bool)>)>,
+    total_budget_ms: u64,
+    max_depth: u8,
+) -> PyResult<(
+    Vec<bool>,
+    Option<(bool, Vec<(usize, usize, u8, bool)>)>,
+    Option<i32>,
+    u8,
+    u64,
+    f64,
+)> {
+    let trie_guard = TRIE
+        .lock()
+        .map_err(|_| PyValueError::new_err("trie lock poisoned"))?;
+    let trie = trie_guard.as_ref().ok_or_else(|| {
+        PyValueError::new_err("call init_trie before evaluate_bounded_peg_endgame_root_candidates")
+    })?;
+    let snap = snapshot_from_python(
+        py,
+        endgame_mode,
+        turn,
+        [scores.0, scores.1],
+        consecutive_zeros,
+        over,
+        None,
+        rack0,
+        rack1,
+        bag,
+        board,
+        rng_state,
+    )
+    .map_err(|e| e.into_pyerr())?;
+    Ok(endgame::evaluate_bounded_peg_root_candidates(
+        &snap,
+        &candidate_keys,
+        std::time::Duration::from_millis(total_budget_ms),
+        max_depth,
+        trie,
+    ))
+}
+
+#[pyfunction]
+#[pyo3(signature = (endgame_mode, turn, scores, consecutive_zeros, over, rack0, rack1, bag, board, rng_state, candidate_keys, total_budget_ms, deep_width=8, max_depth=4))]
+fn evaluate_bounded_peg_endgame_root_candidates_broad_screen(
+    py: Python<'_>,
+    endgame_mode: String,
+    turn: usize,
+    scores: (i32, i32),
+    consecutive_zeros: u32,
+    over: bool,
+    rack0: Vec<String>,
+    rack1: Vec<String>,
+    bag: Vec<String>,
+    board: &[u8],
+    rng_state: Bound<'_, PyAny>,
+    candidate_keys: Vec<(bool, Vec<(usize, usize, u8, bool)>)>,
+    total_budget_ms: u64,
+    deep_width: usize,
+    max_depth: u8,
+) -> PyResult<(
+    Vec<bool>,
+    Option<(bool, Vec<(usize, usize, u8, bool)>)>,
+    Option<i32>,
+    u8,
+    u64,
+    f64,
+)> {
+    let trie_guard = TRIE
+        .lock()
+        .map_err(|_| PyValueError::new_err("trie lock poisoned"))?;
+    let trie = trie_guard.as_ref().ok_or_else(|| {
+        PyValueError::new_err(
+            "call init_trie before evaluate_bounded_peg_endgame_root_candidates_broad_screen",
+        )
+    })?;
+    let snap = snapshot_from_python(
+        py,
+        endgame_mode,
+        turn,
+        [scores.0, scores.1],
+        consecutive_zeros,
+        over,
+        None,
+        rack0,
+        rack1,
+        bag,
+        board,
+        rng_state,
+    )
+    .map_err(|e| e.into_pyerr())?;
+    Ok(endgame::evaluate_bounded_peg_root_candidates_broad_screen(
+        &snap,
+        &candidate_keys,
+        std::time::Duration::from_millis(total_budget_ms),
+        max_depth,
+        deep_width,
+        trie,
+    ))
+}
+
+#[pyfunction]
+#[pyo3(signature = (endgame_mode, turn, scores, consecutive_zeros, over, rack0, rack1, bag, board, rng_state, candidate_keys, protected_keys, total_budget_ms, deep_width=8, max_depth=4))]
+fn evaluate_bounded_peg_endgame_root_candidates_protected_broad_screen(
+    py: Python<'_>,
+    endgame_mode: String,
+    turn: usize,
+    scores: (i32, i32),
+    consecutive_zeros: u32,
+    over: bool,
+    rack0: Vec<String>,
+    rack1: Vec<String>,
+    bag: Vec<String>,
+    board: &[u8],
+    rng_state: Bound<'_, PyAny>,
+    candidate_keys: Vec<(bool, Vec<(usize, usize, u8, bool)>)>,
+    protected_keys: Vec<(bool, Vec<(usize, usize, u8, bool)>)>,
+    total_budget_ms: u64,
+    deep_width: usize,
+    max_depth: u8,
+) -> PyResult<(
+    Vec<bool>,
+    Option<(bool, Vec<(usize, usize, u8, bool)>)>,
+    Option<i32>,
+    u8,
+    u64,
+    f64,
+    usize,
+)> {
+    let trie_guard = TRIE
+        .lock()
+        .map_err(|_| PyValueError::new_err("trie lock poisoned"))?;
+    let trie = trie_guard.as_ref().ok_or_else(|| {
+        PyValueError::new_err(
+            "call init_trie before evaluate_bounded_peg_endgame_root_candidates_protected_broad_screen",
+        )
+    })?;
+    let snap = snapshot_from_python(
+        py,
+        endgame_mode,
+        turn,
+        [scores.0, scores.1],
+        consecutive_zeros,
+        over,
+        None,
+        rack0,
+        rack1,
+        bag,
+        board,
+        rng_state,
+    )
+    .map_err(|e| e.into_pyerr())?;
+    Ok(
+        endgame::evaluate_bounded_peg_root_candidates_protected_broad_screen(
+            &snap,
+            &candidate_keys,
+            &protected_keys,
+            std::time::Duration::from_millis(total_budget_ms),
+            max_depth,
+            deep_width,
+            trie,
+        ),
+    )
 }
 
 #[pyfunction]
@@ -791,7 +2050,7 @@ fn search_choose(
 }
 
 #[pyfunction]
-#[pyo3(signature = (board, rack_counts, cross_masks, unseen, opponent_rack_size, bag_count, candidates, trials, cap_ms, reject_score_sacrifice, rng_state, candidate_pool="equity", pair_trial_samples=false, depth2_equity_gap_max=None, match_margin_bias=0.0, trial_rebalance_top_k=0, leave_weighted_rack_sample=0.0, pv_placement_key=None, pv_candidate_first=false, depth2_inner_eval="score", sequential_halving=false, peg1_worlds=false, rollout_depth=2, stop99=false, reply_topk=0, reply_tau=10.0, reply_score_uniform=false, pure_depth2=false, posterior_racks=None, depth2_objective="spread", initial_spread=0.0, depth2_transition="legacy", endgame_mode="wespa_double", consecutive_zeros=0, bingo_stratified=false, board_bingo_stratified=false, clock_policy="flat", depth2_allocator="uniform", bingo_quiescence_extension=false, incremental_cross_masks=false, rave_rack_leave=false, parallel_rollouts=false, parallel_root_policy="legacy_fixed", parallel_root_movegen=false, rack_point_control_variate=false, antithetic_rack_pairs=false, complete_game_rollouts=false, mccfr_rack_response=false, ismcts_rack_response=false, movegen_context_cache=false, peg1_preendgame=false, peg1_iterative_tt=false, peg1_shared_tt=false, peg1_lmr=false, peg1_aspiration=false, peg1_pvs=false, bingo_threat_extension=false, lead_flip_extension=false, gumbel_root_policy_improvement=false, include_root_gen_in_cap=false, cooperative_movegen_deadline=false))]
+#[pyo3(signature = (board, rack_counts, cross_masks, unseen, opponent_rack_size, bag_count, candidates, trials, cap_ms, reject_score_sacrifice, rng_state, candidate_pool="equity", pair_trial_samples=false, depth2_equity_gap_max=None, match_margin_bias=0.0, trial_rebalance_top_k=0, leave_weighted_rack_sample=0.0, pv_placement_key=None, pv_candidate_first=false, depth2_inner_eval="score", sequential_halving=false, peg1_worlds=false, rollout_depth=2, stop99=false, reply_topk=0, reply_tau=10.0, reply_score_uniform=false, pure_depth2=false, posterior_racks=None, depth2_objective="spread", initial_spread=0.0, depth2_transition="legacy", endgame_mode="wespa_double", consecutive_zeros=0, bingo_stratified=false, board_bingo_stratified=false, clock_policy="flat", depth2_allocator="uniform", bingo_quiescence_extension=false, incremental_cross_masks=false, rave_rack_leave=false, parallel_rollouts=false, parallel_root_policy="legacy_fixed", parallel_root_movegen=false, rack_point_control_variate=false, antithetic_rack_pairs=false, complete_game_rollouts=false, mccfr_rack_response=false, ismcts_rack_response=false, movegen_context_cache=false, peg1_preendgame=false, peg1_iterative_tt=false, peg1_shared_tt=false, peg1_lmr=false, peg1_aspiration=false, peg1_pvs=false, bingo_threat_extension=false, lead_flip_extension=false, gumbel_root_policy_improvement=false, include_root_gen_in_cap=false, cooperative_movegen_deadline=false, diagnostic_stage_timing=false, diagnostic_response_cache_probe=false))]
 fn search_choose_depth2(
     py: Python<'_>,
     board: &[u8],
@@ -855,6 +2114,8 @@ fn search_choose_depth2(
     gumbel_root_policy_improvement: bool,
     include_root_gen_in_cap: bool,
     cooperative_movegen_deadline: bool,
+    diagnostic_stage_timing: bool,
+    diagnostic_response_cache_probe: bool,
 ) -> PyResult<(
     Option<(
         i32,
@@ -871,7 +2132,7 @@ fn search_choose_depth2(
     u32,
     bool,
     f64,
-    Vec<u32>,
+    (Vec<u32>, Vec<String>),
     u32,
     u64,
     (
@@ -889,7 +2150,7 @@ fn search_choose_depth2(
             ((u32, f64, f64, f64), (Vec<u32>, u32)),
             (u32, u32, u32, u32, u32, u32, Vec<u32>, Vec<u32>, Vec<f64>),
         ),
-        (u32, u32, bool, (u32, u32, bool)),
+        (u32, u32, bool, bool, (u32, u32, bool)),
         (
             (u32, u32, u32, u32, f64, f64),
             (
@@ -904,7 +2165,12 @@ fn search_choose_depth2(
         (u64, u64),
         (u64, u64, u64),
         (u64, u64),
-        (bool, u32, bool),
+        (
+            bool,
+            u32,
+            bool,
+            (f64, f64, f64, f64, f64, f64, f64, f64, u64, (u64, u64), f64),
+        ),
     ),
 )> {
     parse_cross_masks(&cross_masks)?;
@@ -917,9 +2183,9 @@ fn search_choose_depth2(
         .as_ref()
         .ok_or_else(|| PyValueError::new_err("call init_trie first"))?;
     if let Some(particles) = posterior_racks.as_ref() {
-        if pair_trial_samples || particles.is_empty() {
+        if particles.is_empty() {
             return Err(PyValueError::new_err(
-                "posterior_racks requires non-empty particles and pair_trial_samples=false",
+                "posterior_racks requires non-empty particles",
             ));
         }
         if particles.iter().any(|(rack, weight)| {
@@ -991,6 +2257,8 @@ fn search_choose_depth2(
         gumbel_root_policy_improvement,
         include_root_gen_in_cap,
         cooperative_movegen_deadline,
+        diagnostic_stage_timing,
+        diagnostic_response_cache_probe,
         rng_state.into(),
         trie,
     )?;
@@ -1002,7 +2270,7 @@ fn search_choose_depth2(
         diag.depth2_trials_fallback_depth1,
         diag.depth2_equity_gated,
         diag.effective_cap_ms,
-        diag.candidate_visits,
+        (diag.candidate_visits, diag.candidate_root_ids),
         diag.bingo_extension_trials,
         diag.cross_mask_entries_updated,
         (
@@ -1042,6 +2310,7 @@ fn search_choose_depth2(
                 diag.movegen_contexts_built,
                 diag.movegen_contexts_reused,
                 diag.movegen_deadline_interrupted,
+                diag.root_movegen_interrupted,
                 (
                     diag.move_stability_rounds,
                     diag.move_stability_leader_changes,
@@ -1116,6 +2385,22 @@ fn search_choose_depth2(
                 diag.cvar_active,
                 diag.cvar_eligible_candidates,
                 diag.cvar_mean_fallback,
+                (
+                    diag.diagnostic_movegen_ms,
+                    diag.diagnostic_ranking_ms,
+                    diag.diagnostic_trial_body_ms,
+                    diag.diagnostic_reply_generation_ms,
+                    diag.diagnostic_trial_setup_ms,
+                    diag.diagnostic_our_response_ms,
+                    diag.diagnostic_refill_draw_ms,
+                    diag.diagnostic_cross_mask_ms,
+                    diag.diagnostic_response_calls,
+                    (
+                        diag.diagnostic_response_duplicates,
+                        diag.diagnostic_response_board_duplicates,
+                    ),
+                    diag.diagnostic_response_duplicate_ms,
+                ),
             ),
         ),
     ))
@@ -1125,28 +2410,67 @@ fn search_choose_depth2(
 fn scrabble_native(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(diagnostic_depth2_trial_value, m)?)?;
     m.add_function(wrap_pyfunction!(counter_search_reply, m)?)?;
+    m.add_function(wrap_pyfunction!(counter_search_expected_reply_values, m)?)?;
+    m.add_function(wrap_pyfunction!(counter_search_expected_reply_world_values, m)?)?;
     m.add_function(wrap_pyfunction!(trie_contains, m)?)?;
     m.add_function(wrap_pyfunction!(init_trie, m)?)?;
     m.add_function(wrap_pyfunction!(init_kwg, m)?)?;
+    m.add_function(wrap_pyfunction!(init_gaddag_from_words, m)?)?;
     m.add_function(wrap_pyfunction!(init_nwl23_klv2, m)?)?;
     m.add_function(wrap_pyfunction!(nwl23_klv2_loaded, m)?)?;
     m.add_function(wrap_pyfunction!(clear_nwl23_klv2, m)?)?;
     m.add_function(wrap_pyfunction!(nwl23_macondo_leave, m)?)?;
     m.add_function(wrap_pyfunction!(max_play_score, m)?)?;
+    m.add_function(wrap_pyfunction!(max_play_score_batch, m)?)?;
     m.add_function(wrap_pyfunction!(best_play, m)?)?;
+    m.add_function(wrap_pyfunction!(best_play_gaddag, m)?)?;
+    m.add_function(wrap_pyfunction!(best_play_gaddag_best_only, m)?)?;
     m.add_function(wrap_pyfunction!(best_play_static_equity, m)?)?;
+    m.add_function(wrap_pyfunction!(softmax_action_probability, m)?)?;
+    m.add_function(wrap_pyfunction!(softmax_action_probabilities, m)?)?;
+    m.add_function(wrap_pyfunction!(softmax_action_probabilities_budgeted, m)?)?;
+    m.add_function(wrap_pyfunction!(softmax_action_probabilities_streaming, m)?)?;
+    m.add_function(wrap_pyfunction!(softmax_action_probabilities_gaddag, m)?)?;
+    m.add_function(wrap_pyfunction!(softmax_action_probability_topk, m)?)?;
+    m.add_function(wrap_pyfunction!(softmax_action_probabilities_topk, m)?)?;
     m.add_function(wrap_pyfunction!(topk_plays_static_equity, m)?)?;
+    m.add_function(wrap_pyfunction!(sample_softmax_play, m)?)?;
     m.add_function(wrap_pyfunction!(score_placements, m)?)?;
     m.add_function(wrap_pyfunction!(game_apply, m)?)?;
     m.add_function(wrap_pyfunction!(play_equity, m)?)?;
     m.add_function(wrap_pyfunction!(rank_search_candidates_py, m)?)?;
     m.add_function(wrap_pyfunction!(list_plays, m)?)?;
+    m.add_function(wrap_pyfunction!(best_play_movegen_audit, m)?)?;
     m.add_function(wrap_pyfunction!(list_plays_kwg, m)?)?;
+    m.add_function(wrap_pyfunction!(list_plays_gaddag, m)?)?;
+    m.add_function(wrap_pyfunction!(compare_gaddag_movegen, m)?)?;
     m.add_function(wrap_pyfunction!(heuristic_choose, m)?)?;
     m.add_function(wrap_pyfunction!(search_choose, m)?)?;
     m.add_function(wrap_pyfunction!(search_choose_depth2, m)?)?;
+    m.add_function(wrap_pyfunction!(last_depth2_root_movegen_ms, m)?)?;
     m.add_function(wrap_pyfunction!(solve_exact_endgame, m)?)?;
+    m.add_function(wrap_pyfunction!(solve_exact_endgame_root_probe, m)?)?;
+    m.add_function(wrap_pyfunction!(solve_exact_endgame_child_window_probe, m)?)?;
+    m.add_function(wrap_pyfunction!(solve_exact_endgame_bounded, m)?)?;
+    m.add_function(wrap_pyfunction!(evaluate_bounded_peg_endgame_actions, m)?)?;
+    m.add_function(wrap_pyfunction!(
+        evaluate_bounded_peg_endgame_root_candidates,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(
+        evaluate_bounded_peg_endgame_root_candidates_broad_screen,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(
+        evaluate_bounded_peg_endgame_root_candidates_protected_broad_screen,
+        m
+    )?)?;
     Ok(())
+}
+
+#[pyfunction]
+fn last_depth2_root_movegen_ms() -> f64 {
+    search::last_depth2_root_movegen_ms()
 }
 
 /// Research-only fixed-world native legacy trial value for EX-225 regression.
@@ -1245,4 +2569,117 @@ fn counter_search_reply(
         reply.as_ref().map(scored_to_tuple),
         counter.as_ref().map(scored_to_tuple),
     ))
+}
+
+/// Deterministic fixed-world diagnostic for M507 native expected-response parity.
+#[pyfunction(signature = (board, opponent, own, residual_bag, cross_masks, world_orders, racing=false))]
+fn counter_search_expected_reply_values(
+    board: &[u8],
+    opponent: Vec<i32>,
+    own: Vec<i32>,
+    residual_bag: Vec<(String, u32)>,
+    cross_masks: Vec<u32>,
+    world_orders: Vec<Vec<String>>,
+    racing: bool,
+) -> PyResult<(Vec<(CounterSearchPlay, f64)>, Option<usize>)> {
+    if board.len() != CELLS
+        || opponent.len() != 27
+        || own.len() != 27
+        || cross_masks.len() != CELLS * 2
+        || world_orders.is_empty()
+    {
+        return Err(PyValueError::new_err(
+            "invalid board, rack, masks, or empty world set",
+        ));
+    }
+    if opponent.iter().chain(own.iter()).any(|&c| c < 0)
+        || opponent.iter().sum::<i32>() > 7
+        || own.iter().sum::<i32>() > 7
+        || residual_bag.iter().any(|(_, count)| *count == 0)
+    {
+        return Err(PyValueError::new_err("invalid rack counts or residual bag"));
+    }
+    let guard = TRIE
+        .lock()
+        .map_err(|_| PyValueError::new_err("trie lock poisoned"))?;
+    let trie = guard
+        .as_ref()
+        .ok_or_else(|| PyValueError::new_err("call init_trie first"))?;
+    let mut cells = [0; CELLS];
+    cells.copy_from_slice(board);
+    let mut opp = [0; 27];
+    let mut us = [0; 27];
+    opp.copy_from_slice(&opponent);
+    us.copy_from_slice(&own);
+    let (values, selected) = search::diagnostic_counter_search_reply_expected(
+        &cells,
+        &opp,
+        &us,
+        &residual_bag,
+        &cross_masks,
+        &world_orders,
+        trie,
+        racing,
+    )?;
+    Ok((
+        values
+            .iter()
+            .map(|(reply, value)| (scored_to_tuple(reply), *value))
+            .collect(),
+        selected,
+    ))
+}
+
+/// Diagnostic per-world values/timing for sequential response-candidate racing.
+#[pyfunction]
+fn counter_search_expected_reply_world_values(
+    board: &[u8],
+    opponent: Vec<i32>,
+    own: Vec<i32>,
+    residual_bag: Vec<(String, u32)>,
+    cross_masks: Vec<u32>,
+    world_orders: Vec<Vec<String>>,
+) -> PyResult<Vec<(CounterSearchPlay, Vec<f64>, Vec<f64>)>> {
+    if board.len() != CELLS
+        || opponent.len() != 27
+        || own.len() != 27
+        || cross_masks.len() != CELLS * 2
+        || world_orders.is_empty()
+    {
+        return Err(PyValueError::new_err(
+            "invalid board, rack, masks, or empty world set",
+        ));
+    }
+    if opponent.iter().chain(own.iter()).any(|&c| c < 0)
+        || opponent.iter().sum::<i32>() > 7
+        || own.iter().sum::<i32>() > 7
+        || residual_bag.iter().any(|(_, count)| *count == 0)
+    {
+        return Err(PyValueError::new_err("invalid rack counts or residual bag"));
+    }
+    let guard = TRIE
+        .lock()
+        .map_err(|_| PyValueError::new_err("trie lock poisoned"))?;
+    let trie = guard
+        .as_ref()
+        .ok_or_else(|| PyValueError::new_err("call init_trie first"))?;
+    let mut cells = [0; CELLS];
+    cells.copy_from_slice(board);
+    let mut opp = [0; 27];
+    let mut us = [0; 27];
+    opp.copy_from_slice(&opponent);
+    us.copy_from_slice(&own);
+    let rows = search::diagnostic_counter_search_reply_world_values(
+        &cells,
+        &opp,
+        &us,
+        &residual_bag,
+        &cross_masks,
+        &world_orders,
+        trie,
+    )?;
+    Ok(rows
+        .iter()
+        .map(|(reply, values, timings)| (scored_to_tuple(reply), values.clone(), timings.clone()))
+        .collect())
 }

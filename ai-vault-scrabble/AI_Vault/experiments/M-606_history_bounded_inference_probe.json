@@ -1,0 +1,312 @@
+{
+  "experiment_id": "M-606",
+  "classification": "corrected_history_aware_fixed_position_feasibility_only",
+  "first_block_disposition": "fixture_invalid_for_inference; preserved separately; not pooled",
+  "freeze_sha256": "e1a2d7257fba0384e54cce925745bdcaadeaeb6e6e89e429c045d44af8b2e5dd",
+  "fixture": {
+    "seed": 20269678,
+    "game_index": 0,
+    "turn_index": 9,
+    "search_plays_before": 5,
+    "prior_search_tiles": 5,
+    "bag_count": 47,
+    "current_player_source_index": 1,
+    "current_rack": "ACENRST",
+    "true_leave_sha256": "ca68fe3f50735b174e950c34f54dc1f4469d57f94c55f259174e8ee730ea86c4",
+    "cgp_sha256": "d818b7779b9de8b769b69525d5874a2f2e69ec84ac921a17f7d99578ededacf2",
+    "gcg_sha256": "41049144bc2038bfa9457f959825545f6638bbabcd47c920fe46a77588a14e5e"
+  },
+  "helper_sha256": "135f707e549e4120ce39525d6c36a53934e4355cd69dbfbc10ba269de4cd7b72",
+  "settings": {
+    "budgets": [
+      1,
+      5,
+      10
+    ],
+    "repeats": 3,
+    "sim_iters": 200,
+    "max_enumerated_leaves": 1,
+    "tau": 0.05,
+    "decision_context_seconds": 3,
+    "outer_timeout_seconds": 12,
+    "total_cap_seconds": 150,
+    "sim_threads": 1,
+    "helper_seed": "2fa13e9be3008246a0f0a50758986be0721844adc317cb0313e69f549ae0f6be"
+  },
+  "rows": [
+    {
+      "budget": 1,
+      "repeat": 0,
+      "return_code": 0,
+      "timed_out": false,
+      "process_wall_seconds": 3.1266369000077248,
+      "history_parity": "HISTORY_PARITY: PASS events=9 onturn=0 bag=54",
+      "expected_history_parity": "HISTORY_PARITY: PASS events=9 onturn=0 bag=54",
+      "history_parity_pass": true,
+      "telemetry": {
+        "bestplay_elapsed_ns": 2983397400,
+        "context_error": "context deadline exceeded",
+        "inferred_racks": 267,
+        "inference": {
+          "enabled": true,
+          "prepare_attempted": true,
+          "infer_attempted": true,
+          "infer_elapsed_nanos": 864418400,
+          "sim_count": 1,
+          "exhaustive_total": 0,
+          "posterior_racks": 267,
+          "posterior_complete": true
+        },
+        "inference_settings": {},
+        "details": "1) 13F CENTRA(L)S (47.2%)  2) 10L (Q)AT (44.6%)  3) 15K N(A) (44.5%)  4) 11L (U)N (43.9%)  ; iters = 20"
+      },
+      "play": "13F CENTRA.S",
+      "stdout": "HISTORY_PARITY: PASS events=9 onturn=0 bag=54\nMETRICS_JSON:{\"bestplay_elapsed_ns\":2983397400,\"context_error\":\"context deadline exceeded\",\"inferred_racks\":267,\"inference\":{\"enabled\":true,\"prepare_attempted\":true,\"infer_attempted\":true,\"infer_elapsed_nanos\":864418400,\"sim_count\":1,\"exhaustive_total\":0,\"posterior_racks\":267,\"posterior_complete\":true},\"inference_settings\":{},\"details\":\"1) 13F CENTRA(L)S (47.2%)  2) 10L (Q)AT (44.6%)  3) 15K N(A) (44.5%)  4) 11L (U)N (43.9%)  ; iters = 20\"}\nPLAY: 13F CENTRA.S\n",
+      "stderr": ""
+    },
+    {
+      "budget": 1,
+      "repeat": 1,
+      "return_code": 0,
+      "timed_out": false,
+      "process_wall_seconds": 3.1285401999484748,
+      "history_parity": "HISTORY_PARITY: PASS events=9 onturn=0 bag=54",
+      "expected_history_parity": "HISTORY_PARITY: PASS events=9 onturn=0 bag=54",
+      "history_parity_pass": true,
+      "telemetry": {
+        "bestplay_elapsed_ns": 3043545300,
+        "context_error": "context deadline exceeded",
+        "inferred_racks": 267,
+        "inference": {
+          "enabled": true,
+          "prepare_attempted": true,
+          "infer_attempted": true,
+          "infer_elapsed_nanos": 768544300,
+          "sim_count": 1,
+          "exhaustive_total": 0,
+          "posterior_racks": 267,
+          "posterior_complete": true
+        },
+        "inference_settings": {},
+        "details": "1) 13F CENTRA(L)S (48.7%)  2) 15K N(A) (43.2%)  3) 14B (BE)N (42.1%)  4) 10L (Q)AT (41.8%)  ; iters = 23"
+      },
+      "play": "13F CENTRA.S",
+      "stdout": "HISTORY_PARITY: PASS events=9 onturn=0 bag=54\nMETRICS_JSON:{\"bestplay_elapsed_ns\":3043545300,\"context_error\":\"context deadline exceeded\",\"inferred_racks\":267,\"inference\":{\"enabled\":true,\"prepare_attempted\":true,\"infer_attempted\":true,\"infer_elapsed_nanos\":768544300,\"sim_count\":1,\"exhaustive_total\":0,\"posterior_racks\":267,\"posterior_complete\":true},\"inference_settings\":{},\"details\":\"1) 13F CENTRA(L)S (48.7%)  2) 15K N(A) (43.2%)  3) 14B (BE)N (42.1%)  4) 10L (Q)AT (41.8%)  ; iters = 23\"}\nPLAY: 13F CENTRA.S\n",
+      "stderr": ""
+    },
+    {
+      "budget": 1,
+      "repeat": 2,
+      "return_code": 0,
+      "timed_out": false,
+      "process_wall_seconds": 3.1828065998852253,
+      "history_parity": "HISTORY_PARITY: PASS events=9 onturn=0 bag=54",
+      "expected_history_parity": "HISTORY_PARITY: PASS events=9 onturn=0 bag=54",
+      "history_parity_pass": true,
+      "telemetry": {
+        "bestplay_elapsed_ns": 3103762700,
+        "context_error": "context deadline exceeded",
+        "inferred_racks": 267,
+        "inference": {
+          "enabled": true,
+          "prepare_attempted": true,
+          "infer_attempted": true,
+          "infer_elapsed_nanos": 695541100,
+          "sim_count": 1,
+          "exhaustive_total": 0,
+          "posterior_racks": 267,
+          "posterior_complete": true
+        },
+        "inference_settings": {},
+        "details": "1) 13F CENTRA(L)S (49.7%)  2) 15K N(A) (43.8%)  3) F14 N(A) (41.9%)  4) 10L (Q)AT (41.9%)  ; iters = 24"
+      },
+      "play": "13F CENTRA.S",
+      "stdout": "HISTORY_PARITY: PASS events=9 onturn=0 bag=54\nMETRICS_JSON:{\"bestplay_elapsed_ns\":3103762700,\"context_error\":\"context deadline exceeded\",\"inferred_racks\":267,\"inference\":{\"enabled\":true,\"prepare_attempted\":true,\"infer_attempted\":true,\"infer_elapsed_nanos\":695541100,\"sim_count\":1,\"exhaustive_total\":0,\"posterior_racks\":267,\"posterior_complete\":true},\"inference_settings\":{},\"details\":\"1) 13F CENTRA(L)S (49.7%)  2) 15K N(A) (43.8%)  3) F14 N(A) (41.9%)  4) 10L (Q)AT (41.9%)  ; iters = 24\"}\nPLAY: 13F CENTRA.S\n",
+      "stderr": ""
+    },
+    {
+      "budget": 5,
+      "repeat": 0,
+      "return_code": 0,
+      "timed_out": false,
+      "process_wall_seconds": 3.162798000033945,
+      "history_parity": "HISTORY_PARITY: PASS events=9 onturn=0 bag=54",
+      "expected_history_parity": "HISTORY_PARITY: PASS events=9 onturn=0 bag=54",
+      "history_parity_pass": true,
+      "telemetry": {
+        "bestplay_elapsed_ns": 3091955700,
+        "context_error": "context deadline exceeded",
+        "inferred_racks": 267,
+        "inference": {
+          "enabled": true,
+          "prepare_attempted": true,
+          "infer_attempted": true,
+          "infer_elapsed_nanos": 2986315400,
+          "sim_count": 5,
+          "exhaustive_total": 0,
+          "posterior_racks": 267,
+          "posterior_complete": true
+        },
+        "inference_settings": {},
+        "details": "1) 13H CANT(L)E (74.6%)  2) 15K C(A)R (65.0%)  3) 15K N(A) (62.2%)  4) 15J TR(A)NCE (59.1%)  ; iters = 1"
+      },
+      "play": "13H CANT.E",
+      "stdout": "HISTORY_PARITY: PASS events=9 onturn=0 bag=54\nMETRICS_JSON:{\"bestplay_elapsed_ns\":3091955700,\"context_error\":\"context deadline exceeded\",\"inferred_racks\":267,\"inference\":{\"enabled\":true,\"prepare_attempted\":true,\"infer_attempted\":true,\"infer_elapsed_nanos\":2986315400,\"sim_count\":5,\"exhaustive_total\":0,\"posterior_racks\":267,\"posterior_complete\":true},\"inference_settings\":{},\"details\":\"1) 13H CANT(L)E (74.6%)  2) 15K C(A)R (65.0%)  3) 15K N(A) (62.2%)  4) 15J TR(A)NCE (59.1%)  ; iters = 1\"}\nPLAY: 13H CANT.E\n",
+      "stderr": ""
+    },
+    {
+      "budget": 5,
+      "repeat": 1,
+      "return_code": 0,
+      "timed_out": false,
+      "process_wall_seconds": 3.193643500097096,
+      "history_parity": "HISTORY_PARITY: PASS events=9 onturn=0 bag=54",
+      "expected_history_parity": "HISTORY_PARITY: PASS events=9 onturn=0 bag=54",
+      "history_parity_pass": true,
+      "telemetry": {
+        "bestplay_elapsed_ns": 3119175700,
+        "context_error": "context deadline exceeded",
+        "inferred_racks": 267,
+        "inference": {
+          "enabled": true,
+          "prepare_attempted": true,
+          "infer_attempted": true,
+          "infer_elapsed_nanos": 3012340300,
+          "sim_count": 5,
+          "exhaustive_total": 0,
+          "posterior_racks": 267,
+          "posterior_complete": true
+        },
+        "inference_settings": {},
+        "details": "1) 13H CANT(L)E (74.6%)  2) 15K C(A)R (65.0%)  3) 15K N(A) (62.2%)  4) 15J TR(A)NCE (59.1%)  ; iters = 1"
+      },
+      "play": "13H CANT.E",
+      "stdout": "HISTORY_PARITY: PASS events=9 onturn=0 bag=54\nMETRICS_JSON:{\"bestplay_elapsed_ns\":3119175700,\"context_error\":\"context deadline exceeded\",\"inferred_racks\":267,\"inference\":{\"enabled\":true,\"prepare_attempted\":true,\"infer_attempted\":true,\"infer_elapsed_nanos\":3012340300,\"sim_count\":5,\"exhaustive_total\":0,\"posterior_racks\":267,\"posterior_complete\":true},\"inference_settings\":{},\"details\":\"1) 13H CANT(L)E (74.6%)  2) 15K C(A)R (65.0%)  3) 15K N(A) (62.2%)  4) 15J TR(A)NCE (59.1%)  ; iters = 1\"}\nPLAY: 13H CANT.E\n",
+      "stderr": ""
+    },
+    {
+      "budget": 5,
+      "repeat": 2,
+      "return_code": 0,
+      "timed_out": false,
+      "process_wall_seconds": 3.6340747999493033,
+      "history_parity": "HISTORY_PARITY: PASS events=9 onturn=0 bag=54",
+      "expected_history_parity": "HISTORY_PARITY: PASS events=9 onturn=0 bag=54",
+      "history_parity_pass": true,
+      "telemetry": {
+        "bestplay_elapsed_ns": 3564448600,
+        "context_error": "context deadline exceeded",
+        "inferred_racks": 267,
+        "inference": {
+          "enabled": true,
+          "prepare_attempted": true,
+          "infer_attempted": true,
+          "infer_elapsed_nanos": 3439667100,
+          "sim_count": 5,
+          "exhaustive_total": 0,
+          "posterior_racks": 267,
+          "posterior_complete": true
+        },
+        "inference_settings": {},
+        "details": "1) 13H CANT(L)E (74.6%)  2) 15K C(A)R (65.0%)  3) 15K N(A) (62.2%)  4) 15J TR(A)NCE (59.1%)  ; iters = 1"
+      },
+      "play": "13H CANT.E",
+      "stdout": "HISTORY_PARITY: PASS events=9 onturn=0 bag=54\nMETRICS_JSON:{\"bestplay_elapsed_ns\":3564448600,\"context_error\":\"context deadline exceeded\",\"inferred_racks\":267,\"inference\":{\"enabled\":true,\"prepare_attempted\":true,\"infer_attempted\":true,\"infer_elapsed_nanos\":3439667100,\"sim_count\":5,\"exhaustive_total\":0,\"posterior_racks\":267,\"posterior_complete\":true},\"inference_settings\":{},\"details\":\"1) 13H CANT(L)E (74.6%)  2) 15K C(A)R (65.0%)  3) 15K N(A) (62.2%)  4) 15J TR(A)NCE (59.1%)  ; iters = 1\"}\nPLAY: 13H CANT.E\n",
+      "stderr": ""
+    },
+    {
+      "budget": 10,
+      "repeat": 0,
+      "return_code": 0,
+      "timed_out": false,
+      "process_wall_seconds": 7.176854700082913,
+      "history_parity": "HISTORY_PARITY: PASS events=9 onturn=0 bag=54",
+      "expected_history_parity": "HISTORY_PARITY: PASS events=9 onturn=0 bag=54",
+      "history_parity_pass": true,
+      "telemetry": {
+        "bestplay_elapsed_ns": 7100245400,
+        "context_error": "context deadline exceeded",
+        "inferred_racks": 266,
+        "inference": {
+          "enabled": true,
+          "prepare_attempted": true,
+          "infer_attempted": true,
+          "infer_elapsed_nanos": 6941536000,
+          "sim_count": 10,
+          "exhaustive_total": 0,
+          "posterior_racks": 266,
+          "posterior_complete": true
+        },
+        "inference_settings": {},
+        "details": "1)  I8 T(U)N (84.0%)  2)  I8 N(U)T (84.0%)  3) 11K N(U)T (83.6%)  4) 12K T(I)N (82.3%)  ; iters = 1"
+      },
+      "play": "I8 T.N",
+      "stdout": "HISTORY_PARITY: PASS events=9 onturn=0 bag=54\nMETRICS_JSON:{\"bestplay_elapsed_ns\":7100245400,\"context_error\":\"context deadline exceeded\",\"inferred_racks\":266,\"inference\":{\"enabled\":true,\"prepare_attempted\":true,\"infer_attempted\":true,\"infer_elapsed_nanos\":6941536000,\"sim_count\":10,\"exhaustive_total\":0,\"posterior_racks\":266,\"posterior_complete\":true},\"inference_settings\":{},\"details\":\"1)  I8 T(U)N (84.0%)  2)  I8 N(U)T (84.0%)  3) 11K N(U)T (83.6%)  4) 12K T(I)N (82.3%)  ; iters = 1\"}\nPLAY: I8 T.N\n",
+      "stderr": ""
+    },
+    {
+      "budget": 10,
+      "repeat": 1,
+      "return_code": 0,
+      "timed_out": false,
+      "process_wall_seconds": 7.055278500076383,
+      "history_parity": "HISTORY_PARITY: PASS events=9 onturn=0 bag=54",
+      "expected_history_parity": "HISTORY_PARITY: PASS events=9 onturn=0 bag=54",
+      "history_parity_pass": true,
+      "telemetry": {
+        "bestplay_elapsed_ns": 6979783600,
+        "context_error": "context deadline exceeded",
+        "inferred_racks": 266,
+        "inference": {
+          "enabled": true,
+          "prepare_attempted": true,
+          "infer_attempted": true,
+          "infer_elapsed_nanos": 6851838600,
+          "sim_count": 10,
+          "exhaustive_total": 0,
+          "posterior_racks": 266,
+          "posterior_complete": true
+        },
+        "inference_settings": {},
+        "details": "1)  I8 T(U)N (84.0%)  2)  I8 N(U)T (84.0%)  3) 11K N(U)T (83.6%)  4) 12K T(I)N (82.3%)  ; iters = 1"
+      },
+      "play": "I8 T.N",
+      "stdout": "HISTORY_PARITY: PASS events=9 onturn=0 bag=54\nMETRICS_JSON:{\"bestplay_elapsed_ns\":6979783600,\"context_error\":\"context deadline exceeded\",\"inferred_racks\":266,\"inference\":{\"enabled\":true,\"prepare_attempted\":true,\"infer_attempted\":true,\"infer_elapsed_nanos\":6851838600,\"sim_count\":10,\"exhaustive_total\":0,\"posterior_racks\":266,\"posterior_complete\":true},\"inference_settings\":{},\"details\":\"1)  I8 T(U)N (84.0%)  2)  I8 N(U)T (84.0%)  3) 11K N(U)T (83.6%)  4) 12K T(I)N (82.3%)  ; iters = 1\"}\nPLAY: I8 T.N\n",
+      "stderr": ""
+    },
+    {
+      "budget": 10,
+      "repeat": 2,
+      "return_code": 0,
+      "timed_out": false,
+      "process_wall_seconds": 6.494569400092587,
+      "history_parity": "HISTORY_PARITY: PASS events=9 onturn=0 bag=54",
+      "expected_history_parity": "HISTORY_PARITY: PASS events=9 onturn=0 bag=54",
+      "history_parity_pass": true,
+      "telemetry": {
+        "bestplay_elapsed_ns": 6416729800,
+        "context_error": "context deadline exceeded",
+        "inferred_racks": 266,
+        "inference": {
+          "enabled": true,
+          "prepare_attempted": true,
+          "infer_attempted": true,
+          "infer_elapsed_nanos": 6296849600,
+          "sim_count": 10,
+          "exhaustive_total": 0,
+          "posterior_racks": 266,
+          "posterior_complete": true
+        },
+        "inference_settings": {},
+        "details": "1)  I8 T(U)N (84.0%)  2)  I8 N(U)T (84.0%)  3) 11K N(U)T (83.6%)  4) 12K T(I)N (82.3%)  ; iters = 1"
+      },
+      "play": "I8 T.N",
+      "stdout": "HISTORY_PARITY: PASS events=9 onturn=0 bag=54\nMETRICS_JSON:{\"bestplay_elapsed_ns\":6416729800,\"context_error\":\"context deadline exceeded\",\"inferred_racks\":266,\"inference\":{\"enabled\":true,\"prepare_attempted\":true,\"infer_attempted\":true,\"infer_elapsed_nanos\":6296849600,\"sim_count\":10,\"exhaustive_total\":0,\"posterior_racks\":266,\"posterior_complete\":true},\"inference_settings\":{},\"details\":\"1)  I8 T(U)N (84.0%)  2)  I8 N(U)T (84.0%)  3) 11K N(U)T (83.6%)  4) 12K T(I)N (82.3%)  ; iters = 1\"}\nPLAY: I8 T.N\n",
+      "stderr": ""
+    }
+  ],
+  "stopped_by_cap": false,
+  "elapsed_seconds": 40.20416710013524,
+  "history_parity_all": true,
+  "nonempty_posterior_calls": 9
+}

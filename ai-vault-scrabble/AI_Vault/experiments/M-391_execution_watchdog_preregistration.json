@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "experiment_id": "M-391",
+  "question": "Is the M-390 protected-incumbent root workload feasible when every root runs in a killable subprocess, and what scalar native-call tail latency dominates it?",
+  "design": "10-root technical feasibility probe on public M-386 roots 4-13 in frozen trace order; protected algorithm output values/choices are discarded",
+  "roots": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+  ],
+  "source_trace_sha256": "9e19b76bc058db0492570418110d33b795d4e131732f626ffaeb346e50ba2ea6",
+  "audit_sha256": "b443fbc18e7cc006d8b00dc75c75da3c6c31195943d432bade5a3d7183ed3345",
+  "per_root_process_timeout_seconds": 120,
+  "whole_probe_cap_seconds": 2400,
+  "no_retries": true,
+  "method": "M-390 protected 12-core plus 8-challenger schedule; 96 discovery calls, 64-world holdout across 48 candidates",
+  "per_call_telemetry": "append heartbeat every 64 completed native calls; record call duration, count, worker pid and monotonic elapsed; do not serialize move values, choices, regrets, racks, or score summaries",
+  "runtime_acceptance": "at least 8/10 subprocesses exit normally with 96+96 discovery and 3072 holdout calls logged; timeouts kill/collect child within 5s and do not prevent later roots",
+  "falsification": "fewer than 8 complete workers; hard-kill cannot reap the child; any hash/privacy/legality/budget issue; or telemetry cannot localize the stall",
+  "interpretation": "Execution/cost feasibility only, not evidence for or against the protected-incumbent algorithm or playing strength. A follow-up cohort requires a separate preregistration.",
+  "information_boundary": "M-386 public trace and M-310 audit only; M-390/M-389 result and progress files are not runtime inputs; no outcomes/hidden racks/future draws are loaded.",
+  "freeze_requirements": [
+    "runner, worker, tests",
+    "frozen M-390 algorithm and M-388 candidate helper",
+    "M-386 trace/audit hashes",
+    "NWL23 and release extension",
+    "this preregistration"
+  ]
+}

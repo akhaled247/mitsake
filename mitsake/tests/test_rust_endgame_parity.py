@@ -81,8 +81,9 @@ def test_root_player_override_matches_python():
     )
     py = solve_exact(game, root_player=1)
     rust = native_solve_exact(game, root_player=1)
-    assert py.score_diff == rust.score_diff
-    assert _label(py.move) == _label(rust.move)
+    value, word = oracle_choice(game, root_player=1)
+    assert py.score_diff == rust.score_diff == value
+    assert _label(py.move) == _label(rust.move) == word
 
 
 def test_expanded_rack_threshold_matches_python():

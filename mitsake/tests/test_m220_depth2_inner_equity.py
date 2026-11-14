@@ -201,7 +201,7 @@ def test_peg1_worlds_native_enumeration(monkeypatch):
     view = game.public_view(0)
     _ensure_trie(view.lexicon)
     rng = game.rng if hasattr(game, "rng") else __import__("random").Random(5)
-    packed, new_rng, cap_hit, full, fallback, gated, effective_cap_ms, candidate_visits, bingo_extensions, cross_mask_updates, _board_bingo_diagnostics, _peg1_preendgame_diagnostics = scrabble_native.search_choose_depth2(
+    packed, new_rng, cap_hit, full, fallback, gated, effective_cap_ms, candidate_visit_data, bingo_extensions, cross_mask_updates, _board_bingo_diagnostics, _peg1_preendgame_diagnostics = scrabble_native.search_choose_depth2(
         pack_board_cells(view.board),
         _rack_counts(view.rack),
         pack_cross_masks(view.board, view.lexicon),
@@ -371,7 +371,7 @@ def test_depth4_native_smoke(monkeypatch):
 
     rng = random.Random(21)
     unseen = [(k, v) for k, v in view.unseen.items()]
-    packed, new_rng, cap_hit, full, fallback, gated, effective_cap_ms, candidate_visits, bingo_extensions, cross_mask_updates, _board_bingo_diagnostics, _peg1_preendgame_diagnostics = scrabble_native.search_choose_depth2(
+    packed, new_rng, cap_hit, full, fallback, gated, effective_cap_ms, candidate_visit_data, bingo_extensions, cross_mask_updates, _board_bingo_diagnostics, _peg1_preendgame_diagnostics = scrabble_native.search_choose_depth2(
         pack_board_cells(view.board),
         _rack_counts(view.rack),
         pack_cross_masks(view.board, view.lexicon),
@@ -440,7 +440,11 @@ def test_iterative_peg_native_wiring_returns_search_diagnostics(monkeypatch, mec
     assert len(lmr_diag) == 2
     assert len(aspiration_diag) == 3
     assert len(pvs_diag) == 2
-    assert cvar_diag == (False, 0, False)
+    assert cvar_diag[:3] == (False, 0, False)
+    movegen_ms, ranking_ms = cvar_diag[3][:2]
+    assert movegen_ms >= 0.0
+    assert ranking_ms >= 0.0
+    assert cvar_diag[3][2:] == (0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0, (0, 0), 0.0)
     if mechanism == "iterative_tt":
         expansions, bound_updates, proof_terms, invalid_intervals = iterative_diag[8:]
         assert min(expansions, bound_updates, proof_terms, invalid_intervals) >= 0

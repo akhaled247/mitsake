@@ -1,13 +1,14 @@
 //! Champion depth-1 search (legacy rollout, max_score reply).
 //! Depth-2 legacy rollout (EX-017 / S3-D2) mirrors ``agents._depth2_trial_value``.
 
-use std::cell::Cell;
-use std::collections::{BTreeMap, BTreeSet, HashMap};
+use std::cell::{Cell, RefCell};
+use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
 use std::sync::Mutex;
 use std::thread;
 use std::time::{Duration, Instant};
 
 thread_local! {
+    static LAST_DEPTH2_ROOT_MOVEGEN_MS: Cell<f64> = const { Cell::new(0.0) };
     static BINGO_QUIESCENCE_ENABLED: Cell<bool> = const { Cell::new(false) };
     static BINGO_QUIESCENCE_EXTENSIONS: Cell<u32> = const { Cell::new(0) };
     static BINGO_THREAT_ENABLED: Cell<bool> = const { Cell::new(false) };
@@ -21,6 +22,36 @@ thread_local! {
     static LEAD_FLIP_EXTENSION_TRIALS: Cell<u32> = const { Cell::new(0) };
     static INCREMENTAL_CROSS_MASKS_ENABLED: Cell<bool> = const { Cell::new(false) };
     static CROSS_MASK_ENTRIES_UPDATED: Cell<u64> = const { Cell::new(0) };
+    static DEPTH2_STAGE_PROFILE_ENABLED: Cell<bool> = const { Cell::new(false) };
+    static DEPTH2_TRIAL_BODY_MS: Cell<f64> = const { Cell::new(0.0) };
+    static DEPTH2_REPLY_GENERATION_MS: Cell<f64> = const { Cell::new(0.0) };
+    static DEPTH2_TRIAL_SETUP_MS: Cell<f64> = const { Cell::new(0.0) };
+    static DEPTH2_OUR_RESPONSE_MS: Cell<f64> = const { Cell::new(0.0) };
+    static DEPTH2_REFILL_DRAW_MS: Cell<f64> = const { Cell::new(0.0) };
+    static DEPTH2_CROSS_MASK_MS: Cell<f64> = const { Cell::new(0.0) };
+    static DEPTH2_RESPONSE_PROBE_ENABLED: Cell<bool> = const { Cell::new(false) };
+    static DEPTH2_RESPONSE_KEYS: RefCell<HashSet<Vec<u8>>> = RefCell::new(HashSet::new());
+    static DEPTH2_RESPONSE_BOARD_KEYS: RefCell<HashSet<Vec<u8>>> = RefCell::new(HashSet::new());
+    static DEPTH2_RESPONSE_CALLS: Cell<u64> = const { Cell::new(0) };
+    static DEPTH2_RESPONSE_DUPLICATES: Cell<u64> = const { Cell::new(0) };
+    static DEPTH2_RESPONSE_BOARD_DUPLICATES: Cell<u64> = const { Cell::new(0) };
+    static DEPTH2_RESPONSE_DUPLICATE_MS: Cell<f64> = const { Cell::new(0.0) };
+}
+
+pub fn last_depth2_root_movegen_ms() -> f64 {
+    LAST_DEPTH2_ROOT_MOVEGEN_MS.with(Cell::get)
+}
+
+struct Depth2TrialProfileGuard(Option<Instant>);
+
+impl Drop for Depth2TrialProfileGuard {
+    fn drop(&mut self) {
+        if let Some(started) = self.0 {
+            DEPTH2_TRIAL_BODY_MS.with(|elapsed| {
+                elapsed.set(elapsed.get() + started.elapsed().as_secs_f64() * 1000.0)
+            });
+        }
+    }
 }
 
 fn should_extend_bingo_line(
@@ -82,16 +113,15 @@ use crate::mccfr::MccfrPlus;
 use crate::movegen::{
     generate_bingo_letter_patterns, generate_plays_all, generate_plays_all_parallel,
     generate_plays_best, generate_plays_best_static_equity, generate_plays_max_score,
-    generate_plays_topk_score, generate_plays_topk_static_equity, MovegenContextCacheGuard,
-    MovegenDeadlineGuard,
+    generate_plays_softmax_sample, generate_plays_topk_score,
+    generate_plays_topk_static_equity, MovegenContextCacheGuard, MovegenDeadlineGuard,
 };
-use crate::py_rng::{shuffle_strings, standard_gumbels, weighted_index};
+use crate::py_rng::{random_u64, shuffle_strings, standard_gumbels, weighted_index};
 use crate::rules::{Tile, LETTER_VALUES, RACK_SIZE};
 use crate::score::{tie_key_gt, ScoredPlacement};
 use crate::trie::Trie;
 use pyo3::exceptions::PyValueError;
 use pyo3::prelude::*;
-use std::collections::HashSet;
 
 fn rack_counts_from_tokens(tokens: &[String]) -> [i32; 27] {
     let mut counts = [0i32; 27];
@@ -589,10 +619,32 @@ pub fn rank_search_candidates(
         let ranked = take_stable_top(&plays, cap, |a, b| cmp_play_rank(board, rack_counts, a, b));
         return Ok(ranked);
     }
-    if candidate_pool == "equity_score_union" {
+    if candidate_pool == "equity_score_union" || candidate_pool == "equity_score_union_capfill" {
         let by_equity =
             take_stable_top(&plays, cap, |a, b| cmp_play_rank(board, rack_counts, a, b));
         let by_score = take_stable_top(&plays, cap, cmp_score_rank);
+        let mut seen: HashSet<Vec<(usize, usize, u8, bool)>> = HashSet::new();
+        let mut merged: Vec<ScoredPlacement> = Vec::new();
+        for play in by_equity.iter().chain(by_score.iter()) {
+            let id = placement_identity(play);
+            if seen.insert(id) {
+                merged.push(play.clone());
+            }
+        }
+        let merged = take_stable_top(&merged, merged.len(), |a, b| {
+            cmp_play_rank(board, rack_counts, a, b)
+        });
+        return Ok(merged);
+    }
+    if candidate_pool == "equity4_score8"
+        || candidate_pool == "equity4_score8_budget96"
+        || candidate_pool == "equity4_score8_capfill"
+        || candidate_pool == "equity_score_union_capfill"
+    {
+        let by_equity = take_stable_top(plays.as_slice(), 4, |a, b| {
+            cmp_play_rank(board, rack_counts, a, b)
+        });
+        let by_score = take_stable_top(plays.as_slice(), 8, cmp_score_rank);
         let mut seen: HashSet<Vec<(usize, usize, u8, bool)>> = HashSet::new();
         let mut merged: Vec<ScoredPlacement> = Vec::new();
         for play in by_equity.iter().chain(by_score.iter()) {
@@ -1293,6 +1345,238 @@ pub fn counter_search_reply(
     (selected, selected_counter, true)
 }
 
+fn counter_search_reply_expected_on_worlds(
+    board: &[u8; CELLS],
+    opponent: &[i32; 27],
+    own: &[i32; 27],
+    residual_bag: &BagVec,
+    masks: &[u32],
+    trie: &Trie,
+    worlds: &[Vec<String>],
+    started: Instant,
+    cap_ms: f64,
+    racing: bool,
+) -> PyResult<(Vec<(ScoredPlacement, f64)>, bool)> {
+    if worlds.is_empty() {
+        return Err(pyo3::exceptions::PyValueError::new_err(
+            "expected counter search requires at least one refill world",
+        ));
+    }
+    let replies = generate_plays_topk_score(board, opponent, masks, trie, 3);
+    if replies.is_empty() {
+        return Ok((Vec::new(), !cap_reached(started, cap_ms)));
+    }
+    let own_total: usize = own.iter().map(|&count| count.max(0) as usize).sum();
+    let own_need = RACK_SIZE
+        .saturating_sub(own_total)
+        .min(bag_total(residual_bag) as usize);
+    let mut root_racks = Vec::with_capacity(worlds.len());
+    for order in worlds {
+        if cap_reached(started, cap_ms) {
+            return Ok((Vec::new(), false));
+        }
+        let mut world_bag = residual_bag.clone();
+        let mut cursor = 0usize;
+        let mut world_own = *own;
+        for token in draw_tiles_from_world(&mut world_bag, order, &mut cursor, own_need)? {
+            if let Some(tile) = Tile::from_token(&token) {
+                if tile.rack_blank { world_own[26] += 1; }
+                else { world_own[tile.letter_idx as usize] += 1; }
+            }
+        }
+        root_racks.push(world_own);
+    }
+    let reply_plays: Vec<ScoredPlacement> = replies.into_iter().map(|(_, reply)| reply).collect();
+    let mut values_by_candidate = vec![Vec::<f64>::new(); reply_plays.len()];
+    let world_limit = if racing { worlds.len().min(8) } else { worlds.len() };
+    let mut active: Vec<usize> = (0..reply_plays.len()).collect();
+    for world_index in 0..world_limit {
+        for &candidate in &active {
+            if cap_reached(started, cap_ms) {
+                return Ok((Vec::new(), false));
+            }
+            let reply = &reply_plays[candidate];
+            let after = apply_placements(board, &reply.placements);
+            let after_masks = pack_cross_masks(&after, trie);
+            let counter_score = generate_plays_best(&after, &root_racks[world_index], &after_masks, trie)
+                .best
+                .map_or(0.0, |counter| counter.score as f64);
+            values_by_candidate[candidate].push(counter_score - reply.score as f64);
+        }
+        if racing && world_index + 1 >= 2 && active.len() > 1 {
+            let means: Vec<(usize, f64)> = active
+                .iter()
+                .map(|&candidate| (candidate, values_by_candidate[candidate].iter().sum::<f64>() / values_by_candidate[candidate].len() as f64))
+                .collect();
+            let leader = means.iter().min_by(|a, b| a.1.total_cmp(&b.1)).unwrap().0;
+            let leader_values = &values_by_candidate[leader];
+            let mut survivors = Vec::with_capacity(active.len());
+            for &candidate in &active {
+                if candidate == leader {
+                    survivors.push(candidate);
+                    continue;
+                }
+                let diffs: Vec<f64> = values_by_candidate[candidate]
+                    .iter()
+                    .zip(leader_values)
+                    .map(|(value, leader_value)| value - leader_value)
+                    .collect();
+                let mean = diffs.iter().sum::<f64>() / diffs.len() as f64;
+                let se = if diffs.len() > 1 {
+                    let variance = diffs.iter().map(|d| (d - mean).powi(2)).sum::<f64>() / (diffs.len() - 1) as f64;
+                    (variance / diffs.len() as f64).sqrt()
+                } else {
+                    f64::INFINITY
+                };
+                if mean <= 2.0 * se {
+                    survivors.push(candidate);
+                }
+            }
+            active = survivors;
+            if active.len() == 1 {
+                break;
+            }
+        }
+    }
+    let mut values = Vec::with_capacity(active.len());
+    for candidate in active {
+        let candidate_values = &values_by_candidate[candidate];
+        let mean = candidate_values.iter().sum::<f64>() / candidate_values.len() as f64;
+        values.push((reply_plays[candidate].clone(), mean));
+    }
+    Ok((values, true))
+}
+
+fn counter_search_reply_expected(
+    py: Python<'_>,
+    board: &[u8; CELLS],
+    opponent: &[i32; 27],
+    own: &[i32; 27],
+    residual_bag: &BagVec,
+    masks: &[u32],
+    trie: &Trie,
+    started: Instant,
+    cap_ms: f64,
+    rng: Py<PyAny>,
+    world_count: usize,
+    racing: bool,
+) -> PyResult<(Option<ScoredPlacement>, bool, Py<PyAny>)> {
+    let mut rng = rng;
+    let mut worlds = Vec::with_capacity(world_count);
+    for _ in 0..world_count {
+        if cap_reached(started, cap_ms) {
+            return Ok((None, false, rng));
+        }
+        let mut order = expand_bag_pool(residual_bag);
+        rng = shuffle_strings(py, rng.bind(py), &mut order)?;
+        worlds.push(order);
+    }
+    let (values, complete) = counter_search_reply_expected_on_worlds(
+        board, opponent, own, residual_bag, masks, trie, &worlds, started, cap_ms, racing,
+    )?;
+    if !complete {
+        return Ok((None, false, rng));
+    }
+    let selected = select_expected_reply_index(&values).map(|index| values[index].0.clone());
+    Ok((selected, true, rng))
+}
+
+fn select_expected_reply_index(values: &[(ScoredPlacement, f64)]) -> Option<usize> {
+    values
+        .iter()
+        .enumerate()
+        .min_by(|left, right| left.1.1.total_cmp(&right.1.1))
+        .map(|(index, _)| index)
+}
+
+/// Diagnostic entry point for deterministic expected-response parity tests.
+pub fn diagnostic_counter_search_reply_expected(
+    board: &[u8; CELLS],
+    opponent: &[i32; 27],
+    own: &[i32; 27],
+    residual_bag: &BagVec,
+    masks: &[u32],
+    worlds: &[Vec<String>],
+    trie: &Trie,
+    racing: bool,
+) -> PyResult<(Vec<(ScoredPlacement, f64)>, Option<usize>)> {
+    let (values, complete) = counter_search_reply_expected_on_worlds(
+        board,
+        opponent,
+        own,
+        residual_bag,
+        masks,
+        trie,
+        worlds,
+        Instant::now(),
+        f64::INFINITY,
+        racing,
+    )?;
+    if !complete {
+        return Err(pyo3::exceptions::PyRuntimeError::new_err(
+            "deterministic expected-response diagnostic incomplete",
+        ));
+    }
+    let selected = select_expected_reply_index(&values);
+    Ok((values, selected))
+}
+
+/// Return per-world reply values and native evaluation time for paired-world
+/// racing diagnostics. Candidate order is shared across every world.
+pub fn diagnostic_counter_search_reply_world_values(
+    board: &[u8; CELLS],
+    opponent: &[i32; 27],
+    own: &[i32; 27],
+    residual_bag: &BagVec,
+    masks: &[u32],
+    worlds: &[Vec<String>],
+    trie: &Trie,
+) -> PyResult<Vec<(ScoredPlacement, Vec<f64>, Vec<f64>)>> {
+    if worlds.is_empty() {
+        return Err(pyo3::exceptions::PyValueError::new_err(
+            "expected response racing requires at least one refill world",
+        ));
+    }
+    let replies = generate_plays_topk_score(board, opponent, masks, trie, 3);
+    if replies.is_empty() {
+        return Ok(Vec::new());
+    }
+    let own_total: usize = own.iter().map(|&count| count.max(0) as usize).sum();
+    let own_need = RACK_SIZE
+        .saturating_sub(own_total)
+        .min(bag_total(residual_bag) as usize);
+    let mut root_racks = Vec::with_capacity(worlds.len());
+    for order in worlds {
+        let mut world_bag = residual_bag.clone();
+        let mut cursor = 0usize;
+        let mut world_own = *own;
+        for token in draw_tiles_from_world(&mut world_bag, order, &mut cursor, own_need)? {
+            if let Some(tile) = Tile::from_token(&token) {
+                if tile.rack_blank { world_own[26] += 1; }
+                else { world_own[tile.letter_idx as usize] += 1; }
+            }
+        }
+        root_racks.push(world_own);
+    }
+    let mut result = Vec::with_capacity(replies.len());
+    for (_, reply) in replies {
+        let after = apply_placements(board, &reply.placements);
+        let after_masks = pack_cross_masks(&after, trie);
+        let mut world_values = Vec::with_capacity(worlds.len());
+        let mut elapsed_ms = Vec::with_capacity(worlds.len());
+        for world_own in &root_racks {
+            let started = Instant::now();
+            let counter_score = generate_plays_best(&after, world_own, &after_masks, trie)
+                .best
+                .map_or(0.0, |counter| counter.score as f64);
+            world_values.push(counter_score - reply.score as f64);
+            elapsed_ms.push(started.elapsed().as_secs_f64() * 1000.0);
+        }
+        result.push((reply, world_values, elapsed_ms));
+    }
+    Ok(result)
+}
+
 fn depth2_trial_value(
     py: Python<'_>,
     board_after: &[u8; CELLS],
@@ -1305,7 +1589,7 @@ fn depth2_trial_value(
     common_draw_order: Option<&[String]>,
     inner_select_equity: bool,
     inner_charge_opp: bool,
-    counter_search: bool,
+    counter_search_mode: u8,
     depth: usize,
     reply_topk: usize,
     reply_tau: f64,
@@ -1316,9 +1600,17 @@ fn depth2_trial_value(
     root_reply_masks: &[u32],
     trie: &Trie,
 ) -> PyResult<(f64, bool, Py<PyAny>)> {
+    let _profile_guard = Depth2TrialProfileGuard(
+        DEPTH2_STAGE_PROFILE_ENABLED
+            .with(Cell::get)
+            .then(Instant::now),
+    );
     if cap_reached(started, cap_ms) {
         return Ok((0.0, false, rng));
     }
+    let setup_started = DEPTH2_STAGE_PROFILE_ENABLED
+        .with(Cell::get)
+        .then(Instant::now);
     reset_bag_from_unseen(bag_scratch, unseen);
     if !subtract_keys_bag(bag_scratch, sampled) {
         return Ok((0.0, false, rng));
@@ -1332,7 +1624,7 @@ fn depth2_trial_value(
     let mut rng = rng;
     let mut common_draw_cursor = 0usize;
     let mut cached_counter = None;
-    if counter_search {
+    if counter_search_mode == 1 {
         // Reserve our root refill once, before comparing replies. All branches
         // see the same hypothetical rack, never the actual hidden rack.
         let own_total: usize = our_counts.iter().map(|&c| c as usize).sum();
@@ -1353,6 +1645,11 @@ fn depth2_trial_value(
             }
         }
     }
+    if let Some(setup_started) = setup_started {
+        DEPTH2_TRIAL_SETUP_MS.with(|elapsed| {
+            elapsed.set(elapsed.get() + setup_started.elapsed().as_secs_f64() * 1000.0)
+        });
+    }
     let mut effective_depth = depth;
     let mut ply = 0;
     while ply < effective_depth {
@@ -1361,7 +1658,10 @@ fn depth2_trial_value(
         }
         let mut placements_since_masks = Vec::new();
         if ply % 2 == 0 {
-            let chosen_reply: Option<ScoredPlacement> = if counter_search && ply == 0 {
+            let reply_started = DEPTH2_STAGE_PROFILE_ENABLED
+                .with(Cell::get)
+                .then(Instant::now);
+            let chosen_reply: Option<ScoredPlacement> = if counter_search_mode == 1 && ply == 0 {
                 let (reply, counter, complete) = counter_search_reply(
                     &board,
                     &opp_counts,
@@ -1376,8 +1676,34 @@ fn depth2_trial_value(
                 }
                 cached_counter = counter;
                 reply
+            } else if (counter_search_mode == 2 || counter_search_mode == 3 || counter_search_mode == 4) && ply == 0 {
+                let (reply, complete, new_rng) = counter_search_reply_expected(
+                    py,
+                    &board,
+                    &opp_counts,
+                    &our_counts,
+                    bag_scratch,
+                    &masks,
+                    trie,
+                    started,
+                    cap_ms,
+                    rng,
+                    if counter_search_mode == 3 { 4 } else { 8 },
+                    counter_search_mode == 4,
+                )?;
+                rng = new_rng;
+                if !complete {
+                    return Ok((0.0, false, rng));
+                }
+                reply
+            } else if reply_topk == usize::MAX / 2 {
+                let (seed, new_rng) = random_u64(py, rng.bind(py))?;
+                rng = new_rng;
+                generate_plays_softmax_sample(&board, &opp_counts, &masks, trie, reply_tau, seed).0
             } else if reply_topk > 0 {
                 // EX-215: softmax over top-K static equity. EX-216: uniform over top-K by score.
+                // `usize::MAX` is the opt-in full-support mode; legal play count is
+                // bounded by the finite board/rack state space, so this cannot truncate.
                 let top = if reply_score_uniform {
                     generate_plays_topk_score(&board, &opp_counts, &masks, trie, reply_topk)
                 } else {
@@ -1389,7 +1715,13 @@ fn depth2_trial_value(
                     let weights: Vec<f64> = if reply_score_uniform {
                         vec![1.0; top.len()]
                     } else {
-                        top.iter().map(|(eq, _)| (eq / reply_tau).exp()).collect()
+                        let max_equity = top
+                            .iter()
+                            .map(|(equity, _)| *equity)
+                            .fold(f64::NEG_INFINITY, f64::max);
+                        top.iter()
+                            .map(|(equity, _)| ((equity - max_equity) / reply_tau).exp())
+                            .collect()
                     };
                     let (idx, new_rng) = weighted_index(py, rng.bind(py), &weights)?;
                     rng = new_rng;
@@ -1400,6 +1732,35 @@ fn depth2_trial_value(
             } else {
                 generate_plays_best(&board, &opp_counts, &masks, trie).best
             };
+            // The root refills immediately after its preceding play, before the
+            // opponent acts. Draw only after the reply was selected over the
+            // shared hidden-rack worlds, so the opponent cannot observe it.
+            if (counter_search_mode == 2 || counter_search_mode == 3 || counter_search_mode == 4) && ply == 0 {
+                let our_total: usize = our_counts.iter().map(|&count| count.max(0) as usize).sum();
+                let need = RACK_SIZE
+                    .saturating_sub(our_total)
+                    .min(bag_total(bag_scratch) as usize);
+                if need > 0 {
+                    let drawn = if let Some(order) = common_draw_order {
+                        draw_tiles_from_world(bag_scratch, order, &mut common_draw_cursor, need)?
+                    } else {
+                        let (drawn, new_rng) = draw_tiles(py, bag_scratch, need, rng)?;
+                        rng = new_rng;
+                        drawn
+                    };
+                    for token in drawn {
+                        if let Some(tile) = Tile::from_token(&token) {
+                            if tile.rack_blank { our_counts[26] += 1; }
+                            else { our_counts[tile.letter_idx as usize] += 1; }
+                        }
+                    }
+                }
+            }
+            if let Some(started) = reply_started {
+                DEPTH2_REPLY_GENERATION_MS.with(|elapsed| {
+                    elapsed.set(elapsed.get() + started.elapsed().as_secs_f64() * 1000.0)
+                });
+            }
             if cap_reached(started, cap_ms) {
                 return Ok((0.0, false, rng));
             }
@@ -1466,6 +1827,9 @@ fn depth2_trial_value(
             let remaining = bag_total(bag_scratch);
             if bag_count > 0 && our_total < RACK_SIZE && remaining > 0 {
                 let need = (RACK_SIZE - our_total).min(remaining as usize);
+                let draw_started = DEPTH2_STAGE_PROFILE_ENABLED
+                    .with(Cell::get)
+                    .then(Instant::now);
                 let drawn = if let Some(world_order) = common_draw_order {
                     draw_tiles_from_world(bag_scratch, world_order, &mut common_draw_cursor, need)?
                 } else {
@@ -1473,6 +1837,11 @@ fn depth2_trial_value(
                     rng = new_rng;
                     drawn
                 };
+                if let Some(started) = draw_started {
+                    DEPTH2_REFILL_DRAW_MS.with(|elapsed| {
+                        elapsed.set(elapsed.get() + started.elapsed().as_secs_f64() * 1000.0)
+                    });
+                }
                 for token in drawn {
                     if let Some(tile) = Tile::from_token(&token) {
                         if tile.rack_blank {
@@ -1483,13 +1852,46 @@ fn depth2_trial_value(
                     }
                 }
             }
-            let counter = if counter_search && ply == 1 {
+            let probe_response = DEPTH2_RESPONSE_PROBE_ENABLED.with(Cell::get);
+            let is_duplicate = if probe_response {
+                let mut key = Vec::with_capacity(CELLS + 27 * 4 + masks.len() * 4);
+                key.extend_from_slice(&board);
+                for count in our_counts {
+                    key.extend_from_slice(&count.to_le_bytes());
+                }
+                for mask in &masks {
+                    key.extend_from_slice(&mask.to_le_bytes());
+                }
+                DEPTH2_RESPONSE_CALLS.with(|n| n.set(n.get() + 1));
+                let board_duplicate = DEPTH2_RESPONSE_BOARD_KEYS
+                    .with(|keys| !keys.borrow_mut().insert(board.to_vec()));
+                if board_duplicate {
+                    DEPTH2_RESPONSE_BOARD_DUPLICATES.with(|n| n.set(n.get() + 1));
+                }
+                DEPTH2_RESPONSE_KEYS.with(|keys| !keys.borrow_mut().insert(key))
+            } else {
+                false
+            };
+            let response_started = DEPTH2_STAGE_PROFILE_ENABLED
+                .with(Cell::get)
+                .then(Instant::now);
+            let counter = if counter_search_mode == 1 && ply == 1 {
                 cached_counter.take()
             } else if inner_select_equity {
                 generate_plays_best_static_equity(&board, &our_counts, &masks, trie).best
             } else {
                 generate_plays_best(&board, &our_counts, &masks, trie).best
             };
+            if let Some(started) = response_started {
+                let ms = started.elapsed().as_secs_f64() * 1000.0;
+                DEPTH2_OUR_RESPONSE_MS.with(|elapsed| elapsed.set(elapsed.get() + ms));
+                if is_duplicate {
+                    DEPTH2_RESPONSE_DUPLICATE_MS.with(|elapsed| elapsed.set(elapsed.get() + ms));
+                }
+            }
+            if is_duplicate {
+                DEPTH2_RESPONSE_DUPLICATES.with(|n| n.set(n.get() + 1));
+            }
             if cap_reached(started, cap_ms) {
                 return Ok((0.0, false, rng));
             }
@@ -1502,11 +1904,19 @@ fn depth2_trial_value(
             }
         }
         if ply + 1 < effective_depth && !placements_since_masks.is_empty() {
+            let mask_started = DEPTH2_STAGE_PROFILE_ENABLED
+                .with(Cell::get)
+                .then(Instant::now);
             if INCREMENTAL_CROSS_MASKS_ENABLED.with(Cell::get) {
                 let updated = update_cross_masks(&board, &mut masks, &placements_since_masks, trie);
                 CROSS_MASK_ENTRIES_UPDATED.with(|count| count.set(count.get() + updated as u64));
             } else {
                 masks = pack_cross_masks(&board, trie);
+            }
+            if let Some(started) = mask_started {
+                DEPTH2_CROSS_MASK_MS.with(|elapsed| {
+                    elapsed.set(elapsed.get() + started.elapsed().as_secs_f64() * 1000.0)
+                });
             }
         }
         if BINGO_THREAT_ENABLED.with(Cell::get) {
@@ -1603,7 +2013,7 @@ pub fn diagnostic_depth2_trial_value(
         None,
         false,
         false,
-        false,
+        0,
         2,
         0,
         10.0,
@@ -1709,8 +2119,22 @@ fn legal_state_trial_value(
 
 #[derive(Default)]
 pub struct Depth2DecisionStats {
+    pub root_movegen_ms: f64,
+    pub diagnostic_movegen_ms: f64,
+    pub diagnostic_ranking_ms: f64,
+    pub diagnostic_trial_body_ms: f64,
+    pub diagnostic_reply_generation_ms: f64,
+    pub diagnostic_trial_setup_ms: f64,
+    pub diagnostic_our_response_ms: f64,
+    pub diagnostic_refill_draw_ms: f64,
+    pub diagnostic_cross_mask_ms: f64,
+    pub diagnostic_response_calls: u64,
+    pub diagnostic_response_duplicates: u64,
+    pub diagnostic_response_board_duplicates: u64,
+    pub diagnostic_response_duplicate_ms: f64,
     pub depth2_cap_hit: bool,
     pub movegen_deadline_interrupted: bool,
+    pub root_movegen_interrupted: bool,
     pub depth2_trials_full: u32,
     pub depth2_trials_fallback_depth1: u32,
     pub depth2_equity_gated: bool,
@@ -1719,6 +2143,7 @@ pub struct Depth2DecisionStats {
     pub move_stability_leader_changes: u32,
     pub move_stability_early_stop: bool,
     pub candidate_visits: Vec<u32>,
+    pub candidate_root_ids: Vec<String>,
     pub gumbel_pool_ranks: Vec<u32>,
     pub gumbel_selected_roots: Vec<u32>,
     pub gumbel_q_ranks: Vec<f64>,
@@ -3381,6 +3806,32 @@ fn progressive_widening_active_roots(completed_trials: usize, root_count: usize)
     (4 + completed_trials / 8).min(root_count)
 }
 
+fn equal_budget_halving_rounds(
+    candidate_count: usize,
+    trials_per_candidate: usize,
+    active_count: usize,
+) -> Option<usize> {
+    if candidate_count == 0 || active_count <= 1 {
+        return None;
+    }
+    let mut stages = 0usize;
+    let mut remaining = candidate_count;
+    while remaining > 1 {
+        stages += 1;
+        remaining = (remaining + 1) / 2;
+    }
+    let total_budget = candidate_count.checked_mul(trials_per_candidate)?;
+    if stages == 0 || total_budget % stages != 0 {
+        return None;
+    }
+    let stage_budget = total_budget / stages;
+    if stage_budget % active_count != 0 {
+        return None;
+    }
+    let rounds = stage_budget / active_count;
+    (rounds > 0).then_some(rounds)
+}
+
 fn branch_complexity_cap(base_cap_ms: f64, legal_moves: usize, equity_gap: f64) -> f64 {
     let complexity =
         ((legal_moves.max(1) as f64) / 12.0).sqrt() / (1.0 + equity_gap.max(0.0) / 20.0);
@@ -3865,7 +4316,7 @@ fn evaluate_depth2_candidate_trial_world(
     bag_count: usize,
     inner_select_equity: bool,
     inner_charge_opp: bool,
-    counter_search: bool,
+    counter_search_mode: u8,
     depth: usize,
     reply_topk: usize,
     reply_tau: f64,
@@ -3959,7 +4410,7 @@ fn evaluate_depth2_candidate_trial_world(
         common_draw_order,
         inner_select_equity,
         inner_charge_opp,
-        counter_search,
+        counter_search_mode,
         depth,
         reply_topk,
         reply_tau,
@@ -4039,7 +4490,7 @@ fn evaluate_depth2_candidate_trial(
     bag_count: usize,
     inner_select_equity: bool,
     inner_charge_opp: bool,
-    counter_search: bool,
+    counter_search_mode: u8,
     depth: usize,
     reply_topk: usize,
     reply_tau: f64,
@@ -4081,7 +4532,7 @@ fn evaluate_depth2_candidate_trial(
         bag_count,
         inner_select_equity,
         inner_charge_opp,
-        counter_search,
+        counter_search_mode,
         depth,
         reply_topk,
         reply_tau,
@@ -4183,10 +4634,26 @@ pub fn search_choose_depth2(
     gumbel_root_policy_improvement: bool,
     include_root_gen_in_cap: bool,
     cooperative_movegen_deadline: bool,
+    diagnostic_stage_timing: bool,
+    diagnostic_response_cache_probe: bool,
     mut rng_state: Py<PyAny>,
     trie: &Trie,
 ) -> PyResult<(Option<ScoredPlacement>, Py<PyAny>, Depth2DecisionStats)> {
     let call_started = Instant::now();
+    DEPTH2_STAGE_PROFILE_ENABLED.with(|enabled| enabled.set(diagnostic_stage_timing));
+    DEPTH2_TRIAL_BODY_MS.with(|elapsed| elapsed.set(0.0));
+    DEPTH2_REPLY_GENERATION_MS.with(|elapsed| elapsed.set(0.0));
+    DEPTH2_TRIAL_SETUP_MS.with(|elapsed| elapsed.set(0.0));
+    DEPTH2_OUR_RESPONSE_MS.with(|elapsed| elapsed.set(0.0));
+    DEPTH2_REFILL_DRAW_MS.with(|elapsed| elapsed.set(0.0));
+    DEPTH2_CROSS_MASK_MS.with(|elapsed| elapsed.set(0.0));
+    DEPTH2_RESPONSE_PROBE_ENABLED.with(|enabled| enabled.set(diagnostic_response_cache_probe));
+    DEPTH2_RESPONSE_KEYS.with(|keys| keys.borrow_mut().clear());
+    DEPTH2_RESPONSE_BOARD_KEYS.with(|keys| keys.borrow_mut().clear());
+    DEPTH2_RESPONSE_CALLS.with(|n| n.set(0));
+    DEPTH2_RESPONSE_DUPLICATES.with(|n| n.set(0));
+    DEPTH2_RESPONSE_BOARD_DUPLICATES.with(|n| n.set(0));
+    DEPTH2_RESPONSE_DUPLICATE_MS.with(|n| n.set(0.0));
     let movegen_deadline = cooperative_movegen_deadline
         .then(|| call_started + Duration::from_secs_f64(cap_ms.max(0.0) / 1000.0));
     let movegen_deadline_guard = MovegenDeadlineGuard::new(movegen_deadline);
@@ -4733,6 +5200,8 @@ pub fn search_choose_depth2(
     if depth2_allocator != "uniform"
         && depth2_allocator != "puct_root"
         && depth2_allocator != "progressive_widening"
+        && depth2_allocator != "paired_sequential_halving"
+        && depth2_allocator != "uniform_fixed12"
         && depth2_allocator != "uniform_total"
         && depth2_allocator != "ucbv_root"
     {
@@ -4760,9 +5229,51 @@ pub fn search_choose_depth2(
                 "ucbv_root and uniform_total require the preregistered EX-260 court",
             ));
         }
-    } else if depth2_allocator != "uniform"
+    } else if depth2_allocator == "paired_sequential_halving"
+        && (rollout_depth != 2
+            || (trials != 8 && trials != 12)
+            || candidates != 12
+            || sequential_halving
+            || pair_trial_samples
+            || peg1_worlds
+            || stop99
+            || pure_depth2
+            || depth2_inner_eval != "score"
+            || depth2_transition != "legacy"
+            || leave_weighted_rack_sample > 0.0
+            || trial_rebalance_top_k > 0
+            || reply_topk > 0
+            || depth2_objective != "spread"
+            || bingo_stratified
+            || board_bingo_stratified)
+    {
+        return Err(PyValueError::new_err(
+            "paired_sequential_halving requires the frozen 12-candidate, 8- or 12-trial depth-2 court",
+        ));
+    } else if depth2_allocator == "uniform_fixed12"
         && (rollout_depth != 2
             || trials != 8
+            || candidates != 12
+            || sequential_halving
+            || pair_trial_samples
+            || peg1_worlds
+            || stop99
+            || pure_depth2
+            || depth2_inner_eval != "score"
+            || depth2_transition != "legacy"
+            || leave_weighted_rack_sample > 0.0
+            || trial_rebalance_top_k > 0
+            || reply_topk > 0
+            || depth2_objective != "spread"
+            || bingo_stratified
+            || board_bingo_stratified)
+    {
+        return Err(PyValueError::new_err(
+            "uniform_fixed12 requires the frozen M-379 12-candidate, 8-trial depth-2 court",
+        ));
+    } else if depth2_allocator != "uniform"
+        && (rollout_depth != 2
+            || (trials != 8 && !(depth2_allocator == "paired_sequential_halving" && trials == 12))
             || candidates != 12
             || pair_trial_samples
             || sequential_halving
@@ -4778,7 +5289,9 @@ pub fn search_choose_depth2(
             || depth2_objective != "spread"
             || bingo_stratified)
     {
-        return Err(PyValueError::new_err("puct_root requires the EX-228 court"));
+        return Err(PyValueError::new_err(
+            "root allocator requires its registered depth-2 court",
+        ));
     }
     if depth2_transition == "legal_state"
         && (depth2_inner_eval != "score"
@@ -4798,14 +5311,20 @@ pub fn search_choose_depth2(
             "legal_state requires the EX-225 depth-2 court",
         ));
     }
-    let counter_search = depth2_inner_eval == "counter_search";
-    if counter_search && (rollout_depth != 2 || reply_topk > 0) {
+    let counter_search_mode = match depth2_inner_eval {
+        "counter_search" => 1,
+        "counter_search_expected" => 2,
+        "counter_search_expected4" => 3,
+        "counter_search_racing" => 4,
+        _ => 0,
+    };
+    if counter_search_mode != 0 && (rollout_depth != 2 || reply_topk > 0) {
         return Err(PyValueError::new_err(
-            "counter_search requires depth 2 and no stochastic reply overlay",
+            "counter_search modes require depth 2 and no stochastic reply overlay",
         ));
     }
     let (inner_select_equity, inner_charge_opp) = match depth2_inner_eval {
-        "score" | "counter_search" => (false, false),
+        "score" | "counter_search" | "counter_search_expected" | "counter_search_expected4" | "counter_search_racing" => (false, false),
         "static_equity" => (true, true),
         "equity_select" => (true, false),
         "equity_charge" => (false, true),
@@ -4920,18 +5439,27 @@ pub fn search_choose_depth2(
     }
     let movegen_context_cache_guard = MovegenContextCacheGuard::new(movegen_context_cache);
     let tiles_unseen = bag_count.saturating_add(opponent_rack_size);
+    let root_movegen_started = Instant::now();
+    let movegen_started = diagnostic_stage_timing.then(Instant::now);
     let all = if parallel_root_movegen {
         generate_plays_all_parallel(board, rack_counts, cross_masks, trie, 4)
     } else {
         generate_plays_all(board, rack_counts, cross_masks, trie)
     };
+    let root_movegen_interrupted = movegen_deadline_guard.was_interrupted();
+    let diagnostic_movegen_ms =
+        movegen_started.map_or(0.0, |started| started.elapsed().as_secs_f64() * 1000.0);
+    let root_movegen_ms = root_movegen_started.elapsed().as_secs_f64() * 1000.0;
+    LAST_DEPTH2_ROOT_MOVEGEN_MS.with(|elapsed| elapsed.set(root_movegen_ms));
     if include_root_gen_in_cap && cap_reached(call_started, cap_ms) {
         return Ok((
             all.plays.first().cloned(),
             rng_state,
             Depth2DecisionStats {
+                root_movegen_ms,
                 depth2_cap_hit: true,
                 movegen_deadline_interrupted: movegen_deadline_guard.was_interrupted(),
+                root_movegen_interrupted,
                 effective_cap_ms: cap_ms,
                 ..Depth2DecisionStats::default()
             },
@@ -4959,7 +5487,10 @@ pub fn search_choose_depth2(
             None,
             rng_state,
             Depth2DecisionStats {
+                root_movegen_ms,
                 depth2_cap_hit: false,
+                movegen_deadline_interrupted: movegen_deadline_guard.was_interrupted(),
+                root_movegen_interrupted,
                 depth2_trials_full: 0,
                 depth2_trials_fallback_depth1: 0,
                 depth2_equity_gated: false,
@@ -5004,6 +5535,7 @@ pub fn search_choose_depth2(
             },
         ));
     }
+    let ranking_started = diagnostic_stage_timing.then(Instant::now);
     let mut gumbel_pool_ranks = Vec::new();
     let mut gumbel_logits = Vec::new();
     let mut gumbel_selected_roots = Vec::new();
@@ -5095,6 +5627,8 @@ pub fn search_choose_depth2(
     if depth2_allocator != "uniform" {
         ranked.truncate(candidates);
     }
+    let diagnostic_ranking_ms =
+        ranking_started.map_or(0.0, |started| started.elapsed().as_secs_f64() * 1000.0);
     if let Some(gap_max) = depth2_equity_gap_max {
         if ranked.len() >= 2 {
             let top_eq = crate::evaluate::equity(board, rack_counts, &ranked[0]);
@@ -5119,10 +5653,12 @@ pub fn search_choose_depth2(
                     play,
                     new_rng,
                     Depth2DecisionStats {
+                        root_movegen_ms,
                         depth2_cap_hit: false,
                         depth2_trials_full: 0,
                         depth2_trials_fallback_depth1: 0,
                         depth2_equity_gated: true,
+                        root_movegen_interrupted,
                         effective_cap_ms,
                         candidate_visits: Vec::new(),
                         bingo_extension_trials: 0,
@@ -5158,7 +5694,7 @@ pub fn search_choose_depth2(
     let equity_top = gumbel_equity_top.unwrap_or_else(|| ranked[0].clone());
 
     if despot {
-        return choose_despot_sparse_policy(
+        let (play, rng, mut stats) = choose_despot_sparse_policy(
             py,
             board,
             rack_counts,
@@ -5171,7 +5707,9 @@ pub fn search_choose_depth2(
             despot_bound,
             rng_state,
             trie,
-        );
+        )?;
+        stats.root_movegen_ms = root_movegen_ms;
+        return Ok((play, rng, stats));
     }
 
     if depth2_transition == "legal_state" {
@@ -5180,7 +5718,7 @@ pub fn search_choose_depth2(
         } else {
             BTreeSet::new()
         };
-        return choose_legal_state_depth2(
+        let (play, rng, mut stats) = choose_legal_state_depth2(
             py,
             board,
             rack_counts,
@@ -5196,7 +5734,9 @@ pub fn search_choose_depth2(
             &bingo_patterns,
             rng_state,
             trie,
-        );
+        )?;
+        stats.root_movegen_ms = root_movegen_ms;
+        return Ok((play, rng, stats));
     }
 
     let mut afters: Vec<[u8; CELLS]> = Vec::with_capacity(ranked.len());
@@ -5261,7 +5801,19 @@ pub fn search_choose_depth2(
     let mut bag_scratch = unseen_to_bag(unseen);
     let opponent_pool = expand_unseen_pool(unseen);
     let use_leave_weight = leave_weighted_rack_sample > 0.0 && klv2::is_loaded();
-    let trial_alloc = if pair_trial_samples {
+    let trials = if candidate_pool == "equity4_score8_budget96" && !ranked.is_empty() {
+        candidates
+            .saturating_mul(trials)
+            .div_ceil(ranked.len())
+            .max(1)
+    } else {
+        trials
+    };
+    let capfill_allocator = candidate_pool == "equity4_score8_capfill"
+        || candidate_pool == "equity_score_union_capfill";
+    let trial_alloc = if capfill_allocator {
+        vec![1usize; ranked.len()]
+    } else if pair_trial_samples {
         vec![trials; ranked.len()]
     } else {
         depth2_trial_allocation(board, rack_counts, &ranked, trials, trial_rebalance_top_k)
@@ -5270,17 +5822,14 @@ pub fn search_choose_depth2(
     let trial_samples: Vec<(Vec<String>, Vec<String>)> = if pair_trial_samples {
         let mut samples = Vec::with_capacity(trials);
         for _ in 0..trials {
-            let (sampled, new_rng) = if use_leave_weight {
-                sample_opponent_leave_weighted(
-                    py,
-                    &opponent_pool,
-                    opponent_rack_size,
-                    leave_weighted_rack_sample,
-                    rng.bind(py),
-                )?
-            } else {
-                sample_opponent_from_pool(py, &opponent_pool, opponent_rack_size, rng.bind(py))?
-            };
+            let (sampled, new_rng) = sample_opponent_for_trial(
+                py,
+                &opponent_pool,
+                opponent_rack_size,
+                if use_leave_weight { leave_weighted_rack_sample } else { 0.0 },
+                posterior_racks,
+                rng.bind(py),
+            )?;
             rng = new_rng;
             let mut residual = unseen_to_bag(unseen);
             if !subtract_keys_bag(&mut residual, &sampled) {
@@ -5297,6 +5846,11 @@ pub fn search_choose_depth2(
     };
 
     let mut sh_counts: Vec<usize> = Vec::new();
+    let mut capfill_counts: Vec<usize> = if capfill_allocator {
+        vec![0; ranked.len()]
+    } else {
+        Vec::new()
+    };
     let mut peg1_counts: Vec<usize> = Vec::new();
     let mut stop99_counts: Vec<usize> = Vec::new();
     let mut pure_counts: Vec<usize> = Vec::new();
@@ -5489,7 +6043,7 @@ pub fn search_choose_depth2(
                 bag_count,
                 false,
                 false,
-                false,
+                0,
                 rollout_depth,
                 0,
                 10.0,
@@ -5531,7 +6085,7 @@ pub fn search_choose_depth2(
                 bag_count,
                 false,
                 false,
-                false,
+                0,
                 rollout_depth,
                 0,
                 10.0,
@@ -5599,7 +6153,7 @@ pub fn search_choose_depth2(
                 bag_count,
                 inner_select_equity,
                 inner_charge_opp,
-                counter_search,
+                counter_search_mode,
                 rollout_depth,
                 reply_topk,
                 reply_tau,
@@ -5657,7 +6211,7 @@ pub fn search_choose_depth2(
                 bag_count,
                 false,
                 false,
-                false,
+                0,
                 rollout_depth,
                 0,
                 10.0,
@@ -5713,7 +6267,7 @@ pub fn search_choose_depth2(
                 bag_count,
                 false,
                 false,
-                false,
+                0,
                 rollout_depth,
                 0,
                 10.0,
@@ -5787,7 +6341,7 @@ pub fn search_choose_depth2(
                     bag_count,
                     false,
                     false,
-                    false,
+                    0,
                     rollout_depth,
                     0,
                     10.0,
@@ -5852,7 +6406,7 @@ pub fn search_choose_depth2(
                     bag_count,
                     inner_select_equity,
                     inner_charge_opp,
-                    counter_search,
+                    counter_search_mode,
                     rollout_depth,
                     reply_topk,
                     reply_tau,
@@ -5912,7 +6466,7 @@ pub fn search_choose_depth2(
                 bag_count,
                 inner_select_equity,
                 inner_charge_opp,
-                counter_search,
+                counter_search_mode,
                 rollout_depth,
                 reply_topk,
                 reply_tau,
@@ -5974,7 +6528,7 @@ pub fn search_choose_depth2(
                     bag_count,
                     inner_select_equity,
                     inner_charge_opp,
-                    counter_search,
+                    counter_search_mode,
                     rollout_depth,
                     reply_topk,
                     reply_tau,
@@ -5997,10 +6551,11 @@ pub fn search_choose_depth2(
             }
         }
         stop99_counts = counts;
-    } else if sequential_halving {
-        // EX-209: elimination rounds — same total trial budget as k×trials,
-        // concentrated on close candidates (pair-sampled racks per round).
-        let round_trials = (trials / 2).max(2);
+    } else if sequential_halving || depth2_allocator == "paired_sequential_halving" {
+        // Legacy EX-209 keeps fixed rounds; the M-378 allocator splits the
+        // exact k×trials budget evenly across the elimination stages.
+        let equal_budget = depth2_allocator == "paired_sequential_halving";
+        let legacy_round_trials = (trials / 2).max(2);
         let mut survivors: Vec<usize> = (0..ranked.len()).collect();
         let mut counts: Vec<usize> = vec![0usize; ranked.len()];
         loop {
@@ -6010,6 +6565,12 @@ pub fn search_choose_depth2(
                 }
                 break;
             }
+            let round_trials = if equal_budget {
+                equal_budget_halving_rounds(ranked.len(), trials, survivors.len())
+                    .expect("validated equal-budget sequential-halving schedule")
+            } else {
+                legacy_round_trials
+            };
             for _ in 0..round_trials {
                 let (sampled, new_rng) = sample_opponent_for_trial(
                     py,
@@ -6044,7 +6605,7 @@ pub fn search_choose_depth2(
                         bag_count,
                         inner_select_equity,
                         inner_charge_opp,
-                        counter_search,
+                        counter_search_mode,
                         rollout_depth,
                         reply_topk,
                         reply_tau,
@@ -6109,7 +6670,7 @@ pub fn search_choose_depth2(
                     None,
                     inner_select_equity,
                     inner_charge_opp,
-                    counter_search,
+                    counter_search_mode,
                     rollout_depth,
                     reply_topk,
                     reply_tau,
@@ -6136,7 +6697,11 @@ pub fn search_choose_depth2(
         }
         pure_counts = counts;
     } else if pair_trial_samples {
-        for (sampled, draw_order) in &trial_samples {
+        'paired_worlds: for (sampled, draw_order) in &trial_samples {
+            if cap_reached(started, cap_ms) {
+                cap_hit = true;
+                break 'paired_worlds;
+            }
             for (cand_index, play) in ranked.iter().enumerate() {
                 evaluate_depth2_candidate_trial_world(
                     py,
@@ -6160,7 +6725,7 @@ pub fn search_choose_depth2(
                     bag_count,
                     inner_select_equity,
                     inner_charge_opp,
-                    counter_search,
+                    counter_search_mode,
                     rollout_depth,
                     reply_topk,
                     reply_tau,
@@ -6173,6 +6738,12 @@ pub fn search_choose_depth2(
                     tiles_unseen,
                     &mut equity_totals,
                 )?;
+            }
+            // Finish every root on the admitted world so all candidates keep
+            // equal sample counts, then stop before another post-cap world.
+            if cap_hit || cap_reached(started, cap_ms) {
+                cap_hit = true;
+                break 'paired_worlds;
             }
         }
     } else if board_bingo_stratified && parallel_rollouts && opponent_rack_size == 7 {
@@ -6431,7 +7002,7 @@ pub fn search_choose_depth2(
                     bag_count,
                     inner_select_equity,
                     inner_charge_opp,
-                    counter_search,
+                    counter_search_mode,
                     rollout_depth,
                     reply_topk,
                     reply_tau,
@@ -6885,7 +7456,7 @@ pub fn search_choose_depth2(
                     bag_count,
                     false,
                     false,
-                    false,
+                    0,
                     rollout_depth,
                     0,
                     10.0,
@@ -6953,7 +7524,7 @@ pub fn search_choose_depth2(
                         bag_count,
                         false,
                         false,
-                        false,
+                        0,
                         rollout_depth,
                         0,
                         10.0,
@@ -6987,9 +7558,76 @@ pub fn search_choose_depth2(
                 break;
             }
         }
+    } else if capfill_allocator {
+        // Balanced, anytime root evaluation. Stop before starting another root
+        // after the rollout deadline; use actual visit counts for final means.
+        'capfill_rounds: loop {
+            let mut completed_any = false;
+            for (cand_index, play) in ranked.iter().enumerate() {
+                if cap_reached(started, cap_ms) {
+                    cap_hit = true;
+                    break 'capfill_rounds;
+                }
+                let (sampled, new_rng) = sample_opponent_for_trial(
+                    py,
+                    &opponent_pool,
+                    opponent_rack_size,
+                    if use_leave_weight { leave_weighted_rack_sample } else { 0.0 },
+                    posterior_racks,
+                    rng.bind(py),
+                )?;
+                rng = new_rng;
+                evaluate_depth2_candidate_trial(
+                    py,
+                    &mut rng,
+                    &mut cap_hit,
+                    &mut trials_full,
+                    &mut trials_fallback,
+                    &mut totals,
+                    &mut total_squares,
+                    &mut trial_values,
+                    started,
+                    cap_ms,
+                    cand_index,
+                    play,
+                    &sampled,
+                    &afters,
+                    &after_masks,
+                    rack_counts,
+                    unseen,
+                    &mut bag_scratch,
+                    bag_count,
+                    inner_select_equity,
+                    inner_charge_opp,
+                    counter_search_mode,
+                    rollout_depth,
+                    reply_topk,
+                    reply_tau,
+                    reply_score_uniform,
+                    opponent_rack_size,
+                    trie,
+                    match_margin_bias,
+                    win_prob,
+                    initial_spread,
+                    tiles_unseen,
+                    &mut equity_totals,
+                )?;
+                capfill_counts[cand_index] += 1;
+                completed_any = true;
+                if cap_hit {
+                    break 'capfill_rounds;
+                }
+            }
+            if !completed_any {
+                break;
+            }
+        }
     } else if trial_rebalance_top_k == 0 {
         for _trial in 0..trials {
             for (cand_index, play) in ranked.iter().enumerate() {
+                if cap_reached(started, cap_ms) {
+                    cap_hit = true;
+                }
                 let (sampled, new_rng) = sample_opponent_for_trial(
                     py,
                     &opponent_pool,
@@ -7021,7 +7659,7 @@ pub fn search_choose_depth2(
                     bag_count,
                     inner_select_equity,
                     inner_charge_opp,
-                    counter_search,
+                    counter_search_mode,
                     rollout_depth,
                     reply_topk,
                     reply_tau,
@@ -7070,7 +7708,7 @@ pub fn search_choose_depth2(
                     bag_count,
                     inner_select_equity,
                     inner_charge_opp,
-                    counter_search,
+                    counter_search_mode,
                     rollout_depth,
                     reply_topk,
                     reply_tau,
@@ -7273,7 +7911,7 @@ pub fn search_choose_depth2(
 
     let direct_counts: Vec<usize> = (0..ranked.len())
         .map(|cand_index| {
-            if sequential_halving {
+            if sequential_halving || depth2_allocator == "paired_sequential_halving" {
                 sh_counts[cand_index]
             } else if !puct_counts.is_empty() {
                 puct_counts[cand_index]
@@ -7283,6 +7921,8 @@ pub fn search_choose_depth2(
                 stop99_counts[cand_index]
             } else if !pure_counts.is_empty() {
                 pure_counts[cand_index]
+            } else if capfill_allocator {
+                capfill_counts[cand_index]
             } else {
                 trial_alloc[cand_index]
             }
@@ -7483,8 +8123,22 @@ pub fn search_choose_depth2(
         Some(chosen),
         rng,
         Depth2DecisionStats {
+            root_movegen_ms,
+            diagnostic_movegen_ms,
+            diagnostic_ranking_ms,
+            diagnostic_trial_body_ms: DEPTH2_TRIAL_BODY_MS.with(Cell::get),
+            diagnostic_reply_generation_ms: DEPTH2_REPLY_GENERATION_MS.with(Cell::get),
+            diagnostic_trial_setup_ms: DEPTH2_TRIAL_SETUP_MS.with(Cell::get),
+            diagnostic_our_response_ms: DEPTH2_OUR_RESPONSE_MS.with(Cell::get),
+            diagnostic_refill_draw_ms: DEPTH2_REFILL_DRAW_MS.with(Cell::get),
+            diagnostic_cross_mask_ms: DEPTH2_CROSS_MASK_MS.with(Cell::get),
+            diagnostic_response_calls: DEPTH2_RESPONSE_CALLS.with(Cell::get),
+            diagnostic_response_duplicates: DEPTH2_RESPONSE_DUPLICATES.with(Cell::get),
+            diagnostic_response_board_duplicates: DEPTH2_RESPONSE_BOARD_DUPLICATES.with(Cell::get),
+            diagnostic_response_duplicate_ms: DEPTH2_RESPONSE_DUPLICATE_MS.with(Cell::get),
             depth2_cap_hit: cap_hit,
             movegen_deadline_interrupted: movegen_deadline_guard.was_interrupted(),
+            root_movegen_interrupted,
             depth2_trials_full: trials_full,
             depth2_trials_fallback_depth1: trials_fallback,
             depth2_equity_gated: false,
@@ -7495,7 +8149,17 @@ pub fn search_choose_depth2(
             gumbel_pool_ranks,
             gumbel_selected_roots,
             gumbel_q_ranks,
-            candidate_visits: if gumbel_root_policy_improvement {
+            candidate_visits: if capfill_allocator {
+                direct_counts.iter().map(|&count| count as u32).collect()
+            } else if candidate_pool == "equity4_score8"
+                || candidate_pool == "equity4_score8_budget96"
+            {
+                trial_alloc.iter().map(|&count| count as u32).collect()
+            } else if gumbel_root_policy_improvement {
+                direct_counts.iter().map(|&count| count as u32).collect()
+            } else if sequential_halving || depth2_allocator == "paired_sequential_halving" {
+                direct_counts.iter().map(|&count| count as u32).collect()
+            } else if depth2_allocator == "uniform_fixed12" {
                 direct_counts.iter().map(|&count| count as u32).collect()
             } else if cvar25 {
                 trial_values
@@ -7507,6 +8171,17 @@ pub fn search_choose_depth2(
                 imm_backup_candidate_coverage.clone()
             } else {
                 puct_counts.iter().map(|&n| n as u32).collect()
+            },
+            candidate_root_ids: if capfill_allocator
+                || depth2_allocator == "uniform_fixed12"
+                || depth2_allocator == "paired_sequential_halving"
+            {
+                ranked
+                    .iter()
+                    .map(|play| format!("{:?}", placement_identity(play)))
+                    .collect()
+            } else {
+                Vec::new()
             },
             bingo_extension_trials: BINGO_QUIESCENCE_EXTENSIONS.with(Cell::get),
             bingo_threat_tests: BINGO_THREAT_TESTS.with(Cell::get),
@@ -7940,8 +8615,9 @@ mod bingo_sampling_tests {
 #[cfg(test)]
 mod clock_allocation_tests {
     use super::{
-        branch_complexity_cap, move_stability_clear_leader, move_stability_leader,
-        progressive_widening_active_roots, ucbv_next, ucbv_reward, uniform_total_next,
+        branch_complexity_cap, equal_budget_halving_rounds, move_stability_clear_leader,
+        move_stability_leader, progressive_widening_active_roots, ucbv_next, ucbv_reward,
+        uniform_total_next,
     };
 
     #[test]
@@ -8007,6 +8683,46 @@ mod clock_allocation_tests {
     fn uniform_total_breaks_visit_ties_by_candidate_order() {
         assert_eq!(uniform_total_next(&[1, 1, 0, 1]), 2);
         assert_eq!(uniform_total_next(&[2, 2, 1, 1]), 2);
+    }
+
+    #[test]
+    fn equal_budget_paired_halving_matches_twelve_by_eight_uniform_budget() {
+        let active = [12usize, 6, 3, 2];
+        let rounds: Vec<usize> = active
+            .iter()
+            .map(|&n| equal_budget_halving_rounds(12, 8, n).unwrap())
+            .collect();
+        assert_eq!(rounds, [2, 4, 8, 12]);
+        assert_eq!(
+            active
+                .iter()
+                .zip(&rounds)
+                .map(|(n, r)| n * r)
+                .sum::<usize>(),
+            96
+        );
+        assert_eq!(equal_budget_halving_rounds(12, 8, 1), None);
+    }
+
+    #[test]
+    fn equal_budget_paired_halving_twelve_trial_schedule_is_144_calls() {
+        let active = [12usize, 6, 3, 2];
+        let rounds: Vec<usize> = active
+            .iter()
+            .map(|&n| equal_budget_halving_rounds(12, 12, n).unwrap())
+            .collect();
+        assert_eq!(rounds, [3, 6, 12, 18]);
+        let mut visits = vec![0usize; 12];
+        let mut survivors: Vec<usize> = (0..12).collect();
+        for count in rounds {
+            for &root in &survivors {
+                visits[root] += count;
+            }
+            survivors.truncate((survivors.len() + 1) / 2);
+        }
+        visits.sort_unstable();
+        assert_eq!(visits, [3, 3, 3, 3, 3, 3, 9, 9, 9, 21, 39, 39]);
+        assert_eq!(visits.iter().sum::<usize>(), 144);
     }
 }
 

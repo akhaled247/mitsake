@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "experiment_id": "M-378",
+  "status": "IMPLEMENTATION_FROZEN_BEFORE_SCREEN",
+  "hypothesis": "At equal requested native evaluation count, a paired sequential-halving stage schedule transferred from M-377 improves actual game spread against macondo-simming compared with independent uniform allocation.",
+  "opponent": "macondo-simming",
+  "court_basis": "EX-182 root configuration, exploration cap 6000ms",
+  "control": {
+    "allocator": "uniform",
+    "candidate_count": 12,
+    "trials_per_candidate": 8,
+    "requested_candidate_world_evaluations_per_decision": 96
+  },
+  "treatment": {
+    "allocator": "paired_sequential_halving",
+    "active_candidate_counts_by_stage": [12, 6, 3, 2],
+    "additional_shared_world_rounds_by_stage": [2, 4, 8, 12],
+    "requested_candidate_world_evaluations_by_stage": [24, 24, 24, 24],
+    "requested_candidate_world_evaluations_per_decision": 96,
+    "tie_break": "stable original candidate order"
+  },
+  "frozen_common_settings": {
+    "rollout_depth": 2,
+    "rollout_depth_ms_cap": 6000,
+    "candidate_pool": "equity_score_union",
+    "depth2_transition": "legacy",
+    "depth2_rack_sampling": "uniform",
+    "opponent_rack_model": "uniform",
+    "reply_eval": "max_score",
+    "rollout_utility": "legacy",
+    "objective": "spread",
+    "exact_endgame_tile_threshold": 6,
+    "parallel_rollouts": false
+  },
+  "seed_blocks": {
+    "screen": [20266719, 20266723],
+    "exploration_confirm_if_screen_passes": [20266724, 20266743],
+    "next_unreserved": 20266744,
+    "pairing": "Each seed is run once in each arm; panels use identical seat assignment for corresponding seed."
+  },
+  "panel_order": {
+    "screen": "control then treatment",
+    "confirm_if_authorized": "treatment then control"
+  },
+  "caps": {
+    "screen_games_per_arm": 5,
+    "screen_wall_seconds": 7200,
+    "confirm_games_per_arm": 20,
+    "confirm_wall_seconds": 14400,
+    "total_agent_effort_seconds": 28800,
+    "per_decision_ms": 6000,
+    "retries_or_replacements": 0
+  },
+  "screen_continuation_rule": "Continue to fresh confirm only if integrity/correctness and quality floors pass, paired mean spread delta is greater than -40 points, total completed candidate-world evaluations differ by at most 5 percent, and mean cap-hit fractions differ by at most 5 percentage points.",
+  "primary_confirm": {
+    "metric": "paired final spread difference treatment minus control",
+    "pairs": 20,
+    "interval": "paired bootstrap 95 percent, 10000 resamples",
+    "bootstrap_seed": 3780001,
+    "signal": "mean delta >= +8 and bootstrap lower endpoint > 0, with completed evaluation counts within 5 percent and no material cap-hit asymmetry",
+    "harm": "paired interval upper endpoint < 0 or mean delta <= -8"
+  },
+  "required_reporting": [
+    "M310 integrity and privacy audit per arm",
+    "per-game seed, seat, and spread",
+    "per-decision Mitsake time, full/fallback evaluation counts, cap-hit rate",
+    "Macondo wall time and timeout data",
+    "requested and completed candidate-world evaluations",
+    "paired primary estimate and bootstrap interval",
+    "all exclusions and incomplete-run reasons"
+  ],
+  "promotion": "Exploration only. No champion/default change or EX-182 promotion. Any strength signal requires independent confirmation.",
+  "source_freeze": {
+    "mitsake/scrabble_native/src/search.rs": "71E7B949DDA9DC5F27F6F978CFDDA24C4112D15868E016D5EAF02EF759E9F1DD",
+    "mitsake/scrabble_native/src/lib.rs": "D2EB36196BDF64494CB93565FBD391EDE30A9DFD9C6B72C71D1EBD45FFBC2941",
+    "mitsake/scrabble_engine/agents.py": "095E22A558A7985FD767CBAFE6A52E895FFBCE842DEAD6B03B0A2ADCE00B3C0C",
+    "mitsake/scrabble_engine/native_bridge.py": "A9AFF60EFFD551B340C77ACDB6B7A661EDA907B1334651431856F210C1964665",
+    "mitsake/scripts/ex043_macondo_panel.py": "9B3726CD6F21DDD71D7857EFB410A4DDC1034CA08625055873CA64C58D29C075",
+    "mitsake/scripts/m378_online_pair_analysis.py": "A59AE5A355A460D14EFF460B422359C98728FF683AFA9A95FC2D148CCFB61696",
+    "mitsake/scripts/game_timeline_replay.py": "49882E3D2EC20BB40FC45FC331F9E18A7E202459F2F926CF0BA0586B05A607DD",
+    "mitsake/tests/test_depth2_rollout.py": "D74B1F549DFEC302B7FF57D21CDFD28B9959776D7F4561E161ACCAC16B7CD4BA",
+    "scrabble_native.cp313-win_amd64.pyd": "82538A490CD0D739D6BAB229878D90CB474DF0B0C43C6C08F8A490029362563D",
+    "macondo-cgp-bot.exe": "AC5ACED7A012E834BDC17396C8F4D0B2846DF1798D6605F2A7EAEC4883B91264",
+    "python_full_suite": "562 passed, 1 skipped; 519.98s",
+    "rust_unit_suite": "74 passed; 0 failed; PYTHONHOME set to the CPython 3.13 base prefix",
+    "release_build": "maturin develop --release passed",
+    "m378_integration_test": "2 passed; exact 96 candidate-world calls and rejected mismatched budget"
+  },
+  "analyzer": "mitsake/scripts/m378_online_pair_analysis.py",
+  "registered_local_date": "2026-11-08",
+  "implementation_freeze_utc": "2026-11-09T03:07:35Z"
+}

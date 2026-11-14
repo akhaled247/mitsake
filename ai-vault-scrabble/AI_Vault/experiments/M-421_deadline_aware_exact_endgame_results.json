@@ -1,0 +1,21 @@
+{
+  "experiment_id": "M-421",
+  "status": "gate_failed",
+  "test_split_opened": false,
+  "registered_total_deadline_ms": 6000,
+  "registered_end_to_end_ceiling_ms": 6250,
+  "registered_solver_budget_max_ms": 5750,
+  "attempts": [
+    {
+      "state": [
+        20267171,
+        10
+      ],
+      "repeat": 0,
+      "full_decision_ms": 6569.5,
+      "gate": "end_to_end_ceiling",
+      "outcome": "runner stopped immediately; no further treatment calls; exact oracle had been computed; no move/utility captured"
+    }
+  ],
+  "interpretation": "Deadline-aware alpha-beta did not meet the end-to-end bound. Source inspection identifies noninterruptible legal-action generation in legal_actions (pack_cross_masks + generate_plays_all) at the root and recursive nodes; recursive deadline checks occur only after it returns. The 250ms reserve cannot contain that phase. No strength inference."
+}

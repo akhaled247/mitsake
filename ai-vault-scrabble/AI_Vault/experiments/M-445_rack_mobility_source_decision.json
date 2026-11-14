@@ -1,0 +1,18 @@
+{
+  "experiment_id": "M-445",
+  "status": "SOURCE_FEASIBILITY_SCREEN_PASS",
+  "games_per_policy": 5,
+  "seeds": [20267530, 20267531, 20267532, 20267533, 20267534],
+  "runtime_seconds": {"total": 147.705, "greedy": 19.401, "equity": 26.485, "mobility": 97.32},
+  "qualifying_game_groups": {"greedy": "2/5", "equity": "1/5", "mobility": "4/5"},
+  "high_branch_rows": {"greedy": 2, "equity": 2, "mobility": 5},
+  "paired_counts": {
+    "mobility_vs_greedy": {"mobility_only": 3, "greedy_only": 1, "both": 1, "neither": 0},
+    "mobility_vs_equity": {"mobility_only": 3, "equity_only": 0, "both": 1, "neither": 1}
+  },
+  "pilot_gate": {"minimum_2_of_5": true, "net_paired_gain_over_greedy_at_least_1": true, "pass": true},
+  "validation_test_opened": false,
+  "action_value_outcome_analysis": false,
+  "strength_claim": false,
+  "decision": "The source-feasibility screen passed. Run a fresh 30-seed confirmation under the M439 source-yield floor (at least 12/30 groups) and exact paired McNemar tests with Holm correction against both controls. No M431 evaluation or engine/champion/default change is authorized by this result."
+}

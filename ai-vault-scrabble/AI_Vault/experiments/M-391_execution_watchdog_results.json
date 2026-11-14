@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "experiment_id": "M-391",
+  "status": "INVALID_WORKER_ARTIFACT_PATH",
+  "interpretation_limit": "Actual-root watchdog probe invalid; no runtime-feasibility conclusion. Synthetic kill/reap tests passed separately.",
+  "roots_requested": 10,
+  "roots_with_worker_error": 6,
+  "roots_started": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "roots_not_started": [
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+  ],
+  "partial_calls_per_failed_worker": 64,
+  "root4_to_root7_worker_logs": "relative event path resolved under mitsake and failed; no timing file was created",
+  "no_move_outputs_persisted": true,
+  "no_retries": true,
+  "error_excerpt": "ROW, base.ROUNDS_NARROW, deadline,\n    )\n  File \"C:\\GitHub\\scrabble\\mitsake\\scripts\\m388_candidate_support.py\", line 79, in _sequential\n    _value(view, candidates[candidate_index], world, world_seed, deadline)\n    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\GitHub\\scrabble\\mitsake\\scripts\\m391_watchdog_worker.py\", line 36, in timed_value\n    with events_path.open(\"a\", encoding=\"utf-8\") as stream:\n         ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\pathlib\\_local.py\", line 537, in open\n    return io.open(self, mode, buffering, encoding, errors, newline)\n           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: 'ai-vault-scrabble\\\\AI_Vault\\\\experiments\\\\M-391_root_04_events.jsonl'\n",
+  "provenance": {
+    "progress_sha256": "0fafa325c14fa5e142753abbe386b9be42196c58d34cba97fb6ab73d09ae4b31",
+    "freeze_sha256": "9d600243394230342a781ecab27fbb470456ffd4fcfd34077824129d1663d28f",
+    "preregistration_json_sha256": "74266e87ea4ce1f501d55bd611badd403cba9256f61d63071132e2e67cdbacdc",
+    "preregistration_markdown_sha256": "0efb0a145c1fa3253d712285ac60df3e1a26a34d48bc352ca955471548446889",
+    "runner_sha256": "1aaf210e903a86ea936c00dffcdf9a0674496117df39aa4e906201c451ac1f0d",
+    "worker_sha256": "f4c43ad51852d872dd039bb3069aa4051a855021474a4487f8e336fe39b34468",
+    "test_sha256": "0456701b3dfdbecbf90b34fd789d182b9e6b95fc799f9cd555978e0a64bb34f0",
+    "trace_sha256": "9e19b76bc058db0492570418110d33b795d4e131732f626ffaeb346e50ba2ea6",
+    "audit_sha256": "b443fbc18e7cc006d8b00dc75c75da3c6c31195943d432bade5a3d7183ed3345"
+  }
+}

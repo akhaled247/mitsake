@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "experiment_id": "M-389",
+  "status": "CANDIDATE_SUPPORT_GATE_FAILED",
+  "interpretation_limit": "64-world same-state mechanism diagnostic on reused M-386 public positions; no strength inference.",
+  "completion": {
+    "selected_roots": 40,
+    "complete_roots": 32,
+    "timeouts": 8,
+    "incomplete_roots": [
+      {
+        "kind": "timeout",
+        "root_index": 6,
+        "seed": 20266824,
+        "game_index": 5,
+        "reason": "M-388 root exceeded the frozen 120-second cap"
+      },
+      {
+        "kind": "timeout",
+        "root_index": 7,
+        "seed": 20266825,
+        "game_index": 6,
+        "reason": "M-388 root exceeded the frozen 120-second cap"
+      },
+      {
+        "kind": "timeout",
+        "root_index": 16,
+        "seed": 20266834,
+        "game_index": 15,
+        "reason": "M-388 root exceeded the frozen 120-second cap"
+      },
+      {
+        "kind": "timeout",
+        "root_index": 22,
+        "seed": 20266840,
+        "game_index": 21,
+        "reason": "M-388 root exceeded the frozen 120-second cap"
+      },
+      {
+        "kind": "timeout",
+        "root_index": 24,
+        "seed": 20266842,
+        "game_index": 23,
+        "reason": "M-388 root exceeded the frozen 120-second cap"
+      },
+      {
+        "kind": "timeout",
+        "root_index": 25,
+        "seed": 20266843,
+        "game_index": 24,
+        "reason": "M-388 root exceeded the frozen 120-second cap"
+      },
+      {
+        "kind": "timeout",
+        "root_index": 35,
+        "seed": 20266853,
+        "game_index": 34,
+        "reason": "M-388 root exceeded the frozen 120-second cap"
+      },
+      {
+        "kind": "timeout",
+        "root_index": 38,
+        "seed": 20266856,
+        "game_index": 37,
+        "reason": "M-388 root exceeded the frozen 120-second cap"
+      }
+    ],
+    "minimum_complete_roots": 30,
+    "root_cap_seconds": 120,
+    "analysis_cap_seconds": 7200,
+    "summed_root_seconds": 1966.2,
+    "all_errors_zero": true
+  },
+  "primary": {
+    "contrast": "wide48_paired_sequential_minus_narrow12_paired_sequential_mean_holdout_regret",
+    "mean": 1.451182117519238,
+    "bootstrap_95": [
+      -0.6184448499561768,
+      3.7300112174943933
+    ],
+    "resamples": 10000,
+    "seed": 3890001,
+    "gate": "mean <= -1 and bootstrap 95% upper endpoint < 0",
+    "passed": false
+  },
+  "descriptive": {
+    "mean_narrow_regret": 2.9194047985693032,
+    "mean_wide_regret": 4.370586916088541,
+    "wide_oracle_outside_narrow_rate": 0.09375,
+    "mean_root_seconds": 61.44373448751867
+  },
+  "verification": {
+    "M310_passed": true,
+    "input_hashes_match_frozen_M386": true,
+    "complete_roots_at_least_30": true,
+    "each_arm_exact_96_calls": true,
+    "holdout_worlds_64_each_root": true,
+    "python_rust_candidate_order_parity_all_complete_roots": true,
+    "candidate_legality_all_complete_roots": true,
+    "panel_outcomes_or_hidden_racks_used": false
+  },
+  "provenance": {
+    "trace_sha256": "9e19b76bc058db0492570418110d33b795d4e131732f626ffaeb346e50ba2ea6",
+    "audit_sha256": "b443fbc18e7cc006d8b00dc75c75da3c6c31195943d432bade5a3d7183ed3345",
+    "raw_results_sha256": "3a0242185ffbbefacd66fb2f4c5c9cc0a3f5f1362561e9c464a33db2b0a491e6",
+    "progress_journal_sha256": "6754609bbd3061d36ee061483eb332f28bc9dfd4b5e75dbe91e2fd8e84887e21",
+    "freeze_sha256": "4ad2018feb7f7608ff34cf853532062d78466658c4b37702971ed104b5cd683a",
+    "preregistration_json_sha256": "dbdfd91fbe867e013c3a9331bd5f3c40d970b120ad10de4c5bc24210c970ddb8",
+    "preregistration_markdown_sha256": "fe988c4b7521c2561fca6fa101c59c6a3cb36fce649541299e97c9439346a302",
+    "runner_sha256": "a82a9a0986c82102154509a0f77eb6e6b1df8e408b8675a90d84c9b9f4c657c1",
+    "helper_sha256": "413de08b2703a160b76ba1f8bfb4de486c9be0e5da8f5f38ba36b9f834490d73",
+    "test_sha256": "917472accde73bcf92d03c7806d8c134a0d703b6b566497d4bf1c0e3688f05f3"
+  },
+  "reproduction": "From repo root: set PYTHONPATH to frozen release extension; python mitsake/scripts/m389_candidate_support.py --trace ai-vault-scrabble/AI_Vault/experiments/traces/M-386_observation_20266819.jsonl --audit ai-vault-scrabble/AI_Vault/experiments/M-310_live_data_audit_20266819_M386.json --output ai-vault-scrabble/AI_Vault/experiments/M-389_candidate_support_results.json"
+}

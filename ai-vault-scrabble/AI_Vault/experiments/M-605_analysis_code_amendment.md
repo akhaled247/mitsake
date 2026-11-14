@@ -1,0 +1,5 @@
+# M605 pre-prediction analysis code amendment
+
+After corrected panel collection began, but before the turn stream or target actions were read by the M605 predictor/scorer, the M605 analysis script was updated to enforce a two-stage label analysis: calculate and retain support bits first; compute likelihood summaries only if both support gates and the treatment timing gate pass. It now verifies a pre-prediction source manifest before replay and prediction. This does not alter the estimator, selector, thresholds, particle methods, or collection. The panel runner does not import this script, so the change cannot affect collected games. Freeze this final analysis source before running `--predict`; include this amendment and the final script hash.
+
+The operational uniform fallback is applied whenever a posterior reports `updated=False` **or** yields no particles after conditioning on the known refill. This makes the implementation match the preregistered fallback rule; it does not create an additional hypothesis or alter thresholds.

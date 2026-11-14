@@ -1,0 +1,34 @@
+{
+  "experiment_id": "M-507",
+  "stage": "NATIVE_FIXED_WORLD_REPLY_VALUE_PARITY",
+  "status": "PARITY_PASS_NO_STRENGTH_EVIDENCE",
+  "freeze_date": "2026-11-13",
+  "supersedes_source_hashes_in": "M-507_implementation_freeze.json",
+  "hash_algorithm": "SHA-256",
+  "files": {
+    "mitsake/scrabble_native/src/search.rs": "284c9e4a13a3e5f7caf61963db8821858ce394874ed0e23c76a0d6652b7f2ca6",
+    "mitsake/scrabble_native/src/lib.rs": "e3b74e27687bb820fd0908de556b19908a0a75ca635d5b2b3aa5fb1b757df78b",
+    "mitsake/tests/test_counter_search.py": "07bfaa056a98390450a36bf7b5f50e171d393b834f74a20b8a97603c21efebc9",
+    "mitsake/scripts/m507_counter_search_source_audit.py": "224e85ee78d7d44a017a597c48642fb02194a0819fa0a1a985b1829c96f3b4fb",
+    "ai-vault-scrabble/AI_Vault/experiments/M-507_counter_search_information_set_repair_preregistration.md": "4d604aafcc0576af967cdfd03aff8d0469010b85cc8ada60156e0a8484c8d87c",
+    "ai-vault-scrabble/AI_Vault/experiments/M-507_native_reply_parity_results.json": "efbdd1ca9a7e0768f0bda47f1d400c695896dbfd3d5ab5bfde0947a3182961f2",
+    "ai-vault-scrabble/AI_Vault/experiments/M-507_expected_counter_smoke.json": "394a9cf46c4dba825c1c74f4b995e53f0ca754832f22f87472e382c7d9f618fa",
+    "ai-vault-scrabble/AI_Vault/experiments/M-507_source_audit.json": "9ca3d1df31e121d9d22b2bff668dc8101d8ef46a284e8a7222fd047f3f16958e"
+  },
+  "verification": {
+    "cargo_check_release": "passed",
+    "maturin_develop_release": "passed",
+    "native_reference_test": "passed",
+    "native_candidates_checked": 2,
+    "world_orders": 3,
+    "absolute_value_tolerance": 1e-09,
+    "targeted_counter_search_tests": "3 passed",
+    "counter_search_suite_without_known_zero_cap_parameter": "7 passed",
+    "legacy_positive_budget_agent_test": "passed"
+  },
+  "known_limits": [
+    "One fixed Scrabble position only.",
+    "Three deterministic world orders; production still samples eight random orders.",
+    "No competitive-strength evaluation."
+  ]
+}

@@ -1,0 +1,3119 @@
+{
+  "schema_version": 1,
+  "experiment_id": "M-361",
+  "complete": true,
+  "purpose": "bounded PEG1 exact-endgame mechanism diagnostic; not strength evidence",
+  "m360_sha256": "4ac3f2da0e9f27a18ffd93bc1167c8fac90d005a80f6ea3ee96fa0aa8c86e265",
+  "m352_sha256": "e58637f7036ca939562f6151adc83aab596e140d58ad898355a6c8590f0dcab7",
+  "m357_sha256": "824ef688f83f517a81b09fc047945bc41b5e45a8c68f63f62e5cdb606a9c7e37",
+  "trace_sha256": {
+    "M352": "4b9aee48b27f631e9f9f839a754b5fdf3096ec47714d7a8a1233549d6962dc2f",
+    "M357": "007e5158d41034020cbb8c9341b80e0e6f226c46219c5d532e206aaee989085a"
+  },
+  "script_sha256": "870284fa8b93282a04bc95685a6ae223680c0d51b80ff5a498eafb0d299a900f",
+  "per_action_budget_ms": 250,
+  "candidate_limit": 8,
+  "position_count": 12,
+  "positive_regret_positions": 4,
+  "evaluable_positions": 9,
+  "exact_best_shortlist_coverage": 12,
+  "peg1_pair_order_rate_positive_regret": 0.6666666666666666,
+  "score_pair_order_rate_positive_regret": 0.6666666666666666,
+  "mean_peg1_selected_exact_regret": 0.5555555555555556,
+  "mean_score_selected_exact_regret": 2.2222222222222223,
+  "mean_completed_action_fraction": 0.7511574074074074,
+  "wall_seconds": 156.11283589992672,
+  "positions": [
+    {
+      "cohort": "M352",
+      "seed": 20266279,
+      "game_index": 0,
+      "turn_index": 22,
+      "rack_tile_total": 7,
+      "candidate_count": 8,
+      "exact_best_in_shortlist": true,
+      "native_legal_candidate_count": 8,
+      "positive_regret": true,
+      "current_move_key": [
+        [
+          2,
+          12,
+          "R",
+          false
+        ],
+        [
+          4,
+          12,
+          "W",
+          false
+        ]
+      ],
+      "exact_best_move_key": [
+        [
+          0,
+          11,
+          "Z",
+          false
+        ],
+        [
+          0,
+          12,
+          "A",
+          false
+        ]
+      ],
+      "peg_exact_best_over_current": true,
+      "score_exact_best_over_current": true,
+      "peg1_selected_key": [
+        [
+          0,
+          11,
+          "Z",
+          false
+        ],
+        [
+          0,
+          12,
+          "A",
+          false
+        ]
+      ],
+      "immediate_score_selected_key": [
+        [
+          12,
+          2,
+          "Z",
+          false
+        ],
+        [
+          13,
+          2,
+          "A",
+          false
+        ],
+        [
+          14,
+          2,
+          "R",
+          false
+        ]
+      ],
+      "selected_exact_regret": {
+        "immediate_score": 1,
+        "peg1": 0
+      },
+      "peg1_completed_actions": 8,
+      "peg1_completed_fraction": 1.0,
+      "peg1_nodes": 2762,
+      "peg1_max_completed_depth": 3,
+      "actions": [
+        {
+          "key": [
+            [
+              12,
+              2,
+              "Z",
+              false
+            ],
+            [
+              13,
+              2,
+              "A",
+              false
+            ],
+            [
+              14,
+              2,
+              "R",
+              false
+            ]
+          ],
+          "direction": "V",
+          "score": 30,
+          "native_legal": true,
+          "peg1_value": 110,
+          "peg1_nodes": 323,
+          "peg1_depth": 3
+        },
+        {
+          "key": [
+            [
+              0,
+              11,
+              "Z",
+              false
+            ],
+            [
+              0,
+              12,
+              "A",
+              false
+            ]
+          ],
+          "direction": "H",
+          "score": 24,
+          "native_legal": true,
+          "peg1_value": 111,
+          "peg1_nodes": 386,
+          "peg1_depth": 3
+        },
+        {
+          "key": [
+            [
+              2,
+              12,
+              "R",
+              false
+            ],
+            [
+              4,
+              12,
+              "W",
+              false
+            ]
+          ],
+          "direction": "V",
+          "score": 21,
+          "native_legal": true,
+          "peg1_value": 96,
+          "peg1_nodes": 234,
+          "peg1_depth": 3
+        },
+        {
+          "key": [
+            [
+              12,
+              2,
+              "R",
+              false
+            ],
+            [
+              13,
+              2,
+              "A",
+              false
+            ],
+            [
+              14,
+              2,
+              "W",
+              false
+            ]
+          ],
+          "direction": "V",
+          "score": 18,
+          "native_legal": true,
+          "peg1_value": 86,
+          "peg1_nodes": 393,
+          "peg1_depth": 3
+        },
+        {
+          "key": [
+            [
+              3,
+              4,
+              "R",
+              false
+            ],
+            [
+              3,
+              5,
+              "A",
+              false
+            ],
+            [
+              3,
+              6,
+              "W",
+              false
+            ]
+          ],
+          "direction": "H",
+          "score": 17,
+          "native_legal": true,
+          "peg1_value": 94,
+          "peg1_nodes": 237,
+          "peg1_depth": 3
+        },
+        {
+          "key": [
+            [
+              12,
+              5,
+              "A",
+              false
+            ],
+            [
+              13,
+              5,
+              "W",
+              false
+            ]
+          ],
+          "direction": "V",
+          "score": 17,
+          "native_legal": true,
+          "peg1_value": 92,
+          "peg1_nodes": 382,
+          "peg1_depth": 3
+        },
+        {
+          "key": [
+            [
+              3,
+              5,
+              "A",
+              false
+            ],
+            [
+              3,
+              6,
+              "W",
+              false
+            ]
+          ],
+          "direction": "H",
+          "score": 16,
+          "native_legal": true,
+          "peg1_value": 91,
+          "peg1_nodes": 415,
+          "peg1_depth": 3
+        },
+        {
+          "key": [
+            [
+              12,
+              2,
+              "A",
+              false
+            ],
+            [
+              13,
+              2,
+              "W",
+              false
+            ]
+          ],
+          "direction": "V",
+          "score": 16,
+          "native_legal": true,
+          "peg1_value": 90,
+          "peg1_nodes": 392,
+          "peg1_depth": 3
+        }
+      ]
+    },
+    {
+      "cohort": "M352",
+      "seed": 20266280,
+      "game_index": 1,
+      "turn_index": 21,
+      "rack_tile_total": 8,
+      "candidate_count": 8,
+      "exact_best_in_shortlist": true,
+      "native_legal_candidate_count": 8,
+      "positive_regret": true,
+      "current_move_key": [
+        [
+          12,
+          12,
+          "I",
+          false
+        ],
+        [
+          13,
+          12,
+          "R",
+          false
+        ],
+        [
+          14,
+          12,
+          "Y",
+          false
+        ]
+      ],
+      "exact_best_move_key": [
+        [
+          6,
+          1,
+          "Y",
+          false
+        ],
+        [
+          7,
+          1,
+          "I",
+          false
+        ],
+        [
+          8,
+          1,
+          "R",
+          false
+        ],
+        [
+          9,
+          1,
+          "D",
+          false
+        ]
+      ],
+      "peg_exact_best_over_current": true,
+      "score_exact_best_over_current": true,
+      "peg1_selected_key": [
+        [
+          6,
+          1,
+          "Y",
+          false
+        ],
+        [
+          7,
+          1,
+          "I",
+          false
+        ],
+        [
+          8,
+          1,
+          "R",
+          false
+        ],
+        [
+          9,
+          1,
+          "D",
+          false
+        ]
+      ],
+      "immediate_score_selected_key": [
+        [
+          6,
+          1,
+          "Y",
+          false
+        ],
+        [
+          7,
+          1,
+          "I",
+          false
+        ],
+        [
+          8,
+          1,
+          "R",
+          false
+        ],
+        [
+          9,
+          1,
+          "D",
+          false
+        ]
+      ],
+      "selected_exact_regret": {
+        "immediate_score": 0,
+        "peg1": 0
+      },
+      "peg1_completed_actions": 8,
+      "peg1_completed_fraction": 1.0,
+      "peg1_nodes": 586,
+      "peg1_max_completed_depth": 3,
+      "actions": [
+        {
+          "key": [
+            [
+              6,
+              1,
+              "Y",
+              false
+            ],
+            [
+              7,
+              1,
+              "I",
+              false
+            ],
+            [
+              8,
+              1,
+              "R",
+              false
+            ],
+            [
+              9,
+              1,
+              "D",
+              false
+            ]
+          ],
+          "direction": "V",
+          "score": 23,
+          "native_legal": true,
+          "peg1_value": -198,
+          "peg1_nodes": 74,
+          "peg1_depth": 3
+        },
+        {
+          "key": [
+            [
+              9,
+              11,
+              "P",
+              false
+            ],
+            [
+              10,
+              11,
+              "Y",
+              false
+            ],
+            [
+              12,
+              11,
+              "I",
+              false
+            ],
+            [
+              13,
+              11,
+              "D",
+              false
+            ]
+          ],
+          "direction": "V",
+          "score": 20,
+          "native_legal": true,
+          "peg1_value": -200,
+          "peg1_nodes": 66,
+          "peg1_depth": 3
+        },
+        {
+          "key": [
+            [
+              12,
+              12,
+              "I",
+              false
+            ],
+            [
+              13,
+              12,
+              "R",
+              false
+            ],
+            [
+              14,
+              12,
+              "Y",
+              false
+            ]
+          ],
+          "direction": "V",
+          "score": 20,
+          "native_legal": true,
+          "peg1_value": -208,
+          "peg1_nodes": 78,
+          "peg1_depth": 3
+        },
+        {
+          "key": [
+            [
+              4,
+              6,
+              "R",
+              false
+            ],
+            [
+              5,
+              6,
+              "P",
+              false
+            ]
+          ],
+          "direction": "V",
+          "score": 18,
+          "native_legal": true,
+          "peg1_value": -214,
+          "peg1_nodes": 74,
+          "peg1_depth": 3
+        },
+        {
+          "key": [
+            [
+              12,
+              12,
+              "R",
+              false
+            ],
+            [
+              13,
+              12,
+              "Y",
+              false
+            ]
+          ],
+          "direction": "V",
+          "score": 18,
+          "native_legal": true,
+          "peg1_value": -212,
+          "peg1_nodes": 74,
+          "peg1_depth": 3
+        },
+        {
+          "key": [
+            [
+              10,
+              4,
+              "Y",
+              false
+            ],
+            [
+              10,
+              5,
+              "I",
+              false
+            ],
+            [
+              10,
+              6,
+              "P",
+              false
+            ]
+          ],
+          "direction": "H",
+          "score": 18,
+          "native_legal": true,
+          "peg1_value": -206,
+          "peg1_nodes": 74,
+          "peg1_depth": 3
+        },
+        {
+          "key": [
+            [
+              10,
+              3,
+              "Y",
+              false
+            ],
+            [
+              10,
+              4,
+              "I",
+              false
+            ],
+            [
+              10,
+              5,
+              "R",
+              false
+            ],
+            [
+              10,
+              6,
+              "D",
+              false
+            ]
+          ],
+          "direction": "H",
+          "score": 18,
+          "native_legal": true,
+          "peg1_value": -206,
+          "peg1_nodes": 74,
+          "peg1_depth": 3
+        },
+        {
+          "key": [
+            [
+              10,
+              3,
+              "D",
+              false
+            ],
+            [
+              10,
+              4,
+              "R",
+              false
+            ],
+            [
+              10,
+              5,
+              "I",
+              false
+            ],
+            [
+              10,
+              6,
+              "P",
+              false
+            ]
+          ],
+          "direction": "H",
+          "score": 16,
+          "native_legal": true,
+          "peg1_value": -210,
+          "peg1_nodes": 72,
+          "peg1_depth": 3
+        }
+      ]
+    },
+    {
+      "cohort": "M352",
+      "seed": 20266282,
+      "game_index": 3,
+      "turn_index": 21,
+      "rack_tile_total": 7,
+      "candidate_count": 8,
+      "exact_best_in_shortlist": true,
+      "native_legal_candidate_count": 8,
+      "positive_regret": true,
+      "current_move_key": [
+        [
+          8,
+          12,
+          "H",
+          false
+        ],
+        [
+          8,
+          13,
+          "I",
+          false
+        ]
+      ],
+      "exact_best_move_key": [
+        [
+          2,
+          8,
+          "H",
+          false
+        ]
+      ],
+      "peg_exact_best_over_current": null,
+      "score_exact_best_over_current": true,
+      "peg1_selected_key": null,
+      "immediate_score_selected_key": [
+        [
+          2,
+          8,
+          "H",
+          false
+        ]
+      ],
+      "selected_exact_regret": {
+        "immediate_score": 0,
+        "peg1": null
+      },
+      "peg1_completed_actions": 1,
+      "peg1_completed_fraction": 0.125,
+      "peg1_nodes": 876,
+      "peg1_max_completed_depth": 3,
+      "actions": [
+        {
+          "key": [
+            [
+              2,
+              8,
+              "H",
+              false
+            ]
+          ],
+          "direction": "H",
+          "score": 18,
+          "native_legal": true,
+          "peg1_value": null,
+          "peg1_nodes": 0,
+          "peg1_depth": 0
+        },
+        {
+          "key": [
+            [
+              14,
+              10,
+              "H",
+              false
+            ],
+            [
+              14,
+              11,
+              "I",
+              false
+            ]
+          ],
+          "direction": "H",
+          "score": 10,
+          "native_legal": true,
+          "peg1_value": 63,
+          "peg1_nodes": 876,
+          "peg1_depth": 3
+        },
+        {
+          "key": [
+            [
+              8,
+              12,
+              "H",
+              false
+            ],
+            [
+              8,
+              13,
+              "I",
+              false
+            ]
+          ],
+          "direction": "H",
+          "score": 10,
+          "native_legal": true,
+          "peg1_value": null,
+          "peg1_nodes": 0,
+          "peg1_depth": 0
+        },
+        {
+          "key": [
+            [
+              6,
+              10,
+              "H",
+              false
+            ]
+          ],
+          "direction": "H",
+          "score": 10,
+          "native_legal": true,
+          "peg1_value": null,
+          "peg1_nodes": 0,
+          "peg1_depth": 0
+        },
+        {
+          "key": [
+            [
+              6,
+              5,
+              "H",
+              false
+            ]
+          ],
+          "direction": "V",
+          "score": 7,
+          "native_legal": true,
+          "peg1_value": null,
+          "peg1_nodes": 0,
+          "peg1_depth": 0
+        },
+        {
+          "key": [
+            [
+              0,
+              5,
+              "H",
+              false
+            ]
+          ],
+          "direction": "V",
+          "score": 7,
+          "native_legal": true,
+          "peg1_value": null,
+          "peg1_nodes": 0,
+          "peg1_depth": 0
+        },
+        {
+          "key": [
+            [
+              9,
+              3,
+              "R",
+              false
+            ],
+            [
+              10,
+              3,
+              "I",
+              false
+            ]
+          ],
+          "direction": "V",
+          "score": 7,
+          "native_legal": true,
+          "peg1_value": null,
+          "peg1_nodes": 0,
+          "peg1_depth": 0
+        },
+        {
+          "key": [
+            [
+              2,
+              1,
+              "R",
+              false
+            ],
+            [
+              3,
+              1,
+              "I",
+              false
+            ]
+          ],
+          "direction": "V",
+          "score": 6,
+          "native_legal": true,
+          "peg1_value": null,
+          "peg1_nodes": 0,
+          "peg1_depth": 0
+        }
+      ]
+    },
+    {
+      "cohort": "M352",
+      "seed": 20266288,
+      "game_index": 9,
+      "turn_index": 21,
+      "rack_tile_total": 5,
+      "candidate_count": 8,
+      "exact_best_in_shortlist": true,
+      "native_legal_candidate_count": 8,
+      "positive_regret": false,
+      "current_move_key": [
+        [
+          3,
+          12,
+          "R",
+          false
+        ],
+        [
+          3,
+          13,
+          "T",
+          false
+        ]
+      ],
+      "exact_best_move_key": [
+        [
+          3,
+          12,
+          "R",
+          false
+        ],
+        [
+          3,
+          13,
+          "T",
+          false
+        ]
+      ],
+      "peg_exact_best_over_current": false,
+      "score_exact_best_over_current": false,
+      "peg1_selected_key": [
+        [
+          3,
+          12,
+          "R",
+          false
+        ],
+        [
+          3,
+          13,
+          "T",
+          false
+        ]
+      ],
+      "immediate_score_selected_key": [
+        [
+          3,
+          12,
+          "R",
+          false
+        ],
+        [
+          3,
+          13,
+          "T",
+          false
+        ]
+      ],
+      "selected_exact_regret": {
+        "immediate_score": 0,
+        "peg1": 0
+      },
+      "peg1_completed_actions": 8,
+      "peg1_completed_fraction": 1.0,
+      "peg1_nodes": 5464,
+      "peg1_max_completed_depth": 3,
+      "actions": [
+        {
+          "key": [
+            [
+              3,
+              12,
+              "R",
+              false
+            ],
+            [
+              3,
+              13,
+              "T",
+              false
+            ]
+          ],
+          "direction": "H",
+          "score": 8,
+          "native_legal": true,
+          "peg1_value": -95,
+          "peg1_nodes": 656,
+          "peg1_depth": 3
+        },
+        {
+          "key": [
+            [
+              3,
+              12,
+              "T",
+              false
+            ]
+          ],
+          "direction": "H",
+          "score": 7,
+          "native_legal": true,
+          "peg1_value": -98,
+          "peg1_nodes": 761,
+          "peg1_depth": 3
+        },
+        {
+          "key": [
+            [
+              9,
+              7,
+              "T",
+              false
+            ],
+            [
+              11,
+              7,
+              "R",
+              false
+            ]
+          ],
+          "direction": "V",
+          "score": 7,
+          "native_legal": true,
+          "peg1_value": -96,
+          "peg1_nodes": 581,
+          "peg1_depth": 3
+        },
+        {
+          "key": [
+            [
+              9,
+              2,
+              "L",
+              false
+            ]
+          ],
+          "direction": "V",
+          "score": 6,
+          "native_legal": true,
+          "peg1_value": -100,
+          "peg1_nodes": 694,
+          "peg1_depth": 3
+        },
+        {
+          "key": [
+            [
+              4,
+              9,
+              "L",
+              false
+            ],
+            [
+              6,
+              9,
+              "R",
+              false
+            ]
+          ],
+          "direction": "V",
+          "score": 6,
+          "native_legal": true,
+          "peg1_value": -97,
+          "peg1_nodes": 596,
+          "peg1_depth": 3
+        },
+        {
+          "key": [
+            [
+              4,
+              9,
+              "L",
+              false
+            ],
+            [
+              6,
+              9,
+              "T",
+              false
+            ]
+          ],
+          "direction": "V",
+          "score": 6,
+          "native_legal": true,
+          "peg1_value": -97,
+          "peg1_nodes": 596,
+          "peg1_depth": 3
+        },
+        {
+          "key": [
+            [
+              9,
+              2,
+              "R",
+              false
+            ]
+          ],
+          "direction": "V",
+          "score": 6,
+          "native_legal": true,
+          "peg1_value": -100,
+          "peg1_nodes": 882,
+          "peg1_depth": 3
+        },
+        {
+          "key": [
+            [
+              9,
+              2,
+              "T",
+              false
+            ]
+          ],
+          "direction": "V",
+          "score": 6,
+          "native_legal": true,
+          "peg1_value": -99,
+          "peg1_nodes": 698,
+          "peg1_depth": 3
+        }
+      ]
+    },
+    {
+      "cohort": "M352",
+      "seed": 20266292,
+      "game_index": 13,
+      "turn_index": 21,
+      "rack_tile_total": 7,
+      "candidate_count": 8,
+      "exact_best_in_shortlist": true,
+      "native_legal_candidate_count": 8,
+      "positive_regret": false,
+      "current_move_key": [
+        [
+          3,
+          0,
+          "B",
+          false
+        ],
+        [
+          3,
+          2,
+          "T",
+          false
+        ],
+        [
+          3,
+          4,
+          "L",
+          false
+        ]
+      ],
+      "exact_best_move_key": [
+        [
+          3,
+          0,
+          "B",
+          false
+        ],
+        [
+          3,
+          2,
+          "T",
+          false
+        ],
+        [
+          3,
+          4,
+          "L",
+          false
+        ]
+      ],
+      "peg_exact_best_over_current": false,
+      "score_exact_best_over_current": false,
+      "peg1_selected_key": [
+        [
+          3,
+          0,
+          "B",
+          false
+        ],
+        [
+          3,
+          2,
+          "T",
+          false
+        ],
+        [
+          3,
+          4,
+          "L",
+          false
+        ]
+      ],
+      "immediate_score_selected_key": [
+        [
+          3,
+          0,
+          "B",
+          false
+        ],
+        [
+          3,
+          2,
+          "T",
+          false
+        ],
+        [
+          3,
+          4,
+          "L",
+          false
+        ]
+      ],
+      "selected_exact_regret": {
+        "immediate_score": 0,
+        "peg1": 0
+      },
+      "peg1_completed_actions": 8,
+      "peg1_completed_fraction": 1.0,
+      "peg1_nodes": 2003,
+      "peg1_max_completed_depth": 3,
+      "actions": [
+        {
+          "key": [
+            [
+              3,
+              0,
+              "B",
+              false
+            ],
+            [
+              3,
+              2,
+              "T",
+              false
+            ],
+            [
+              3,
+              4,
+              "L",
+              false
+            ]
+          ],
+          "direction": "H",
+          "score": 19,
+          "native_legal": true,
+          "peg1_value": -19,
+          "peg1_nodes": 196,
+          "peg1_depth": 3
+        },
+        {
+          "key": [
+            [
+              12,
+              1,
+              "A",
+              false
+            ],
+            [
+              13,
+              1,
+              "B",
+              false
+            ],
+            [
+              14,
+              1,
+              "S",
+              false
+            ]
+          ],
+          "direction": "V",
+          "score": 18,
+          "native_legal": true,
+          "peg1_value": -20,
+          "peg1_nodes": 238,
+          "peg1_depth": 3
+        },
+        {
+          "key": [
+            [
+              10,
+              4,
+              "A",
+              false
+            ],
+            [
+              12,
+              4,
+              "L",
+              false
+            ],
+            [
+              13,
+              4,
+              "S",
+              false
+            ]
+          ],
+          "direction": "V",
+          "score": 16,
+          "native_legal": true,
+          "peg1_value": -26,
+          "peg1_nodes": 314,
+          "peg1_depth": 3
+        },
+        {
+          "key": [
+            [
+              10,
+              4,
+              "A",
+              false
+            ],
+            [
+              12,
+              4,
+              "T",
+              false
+            ],
+            [
+              13,
+              4,
+              "S",
+              false
+            ]
+          ],
+          "direction": "V",
+          "score": 16,
+          "native_legal": true,
+          "peg1_value": -26,
+          "peg1_nodes": 311,
+          "peg1_depth": 3
+        },
+        {
+          "key": [
+            [
+              12,
+              1,
+              "A",
+              false
+            ],
+            [
+              13,
+              1,
+              "B",
+              false
+            ]
+          ],
+          "direction": "V",
+          "score": 16,
+          "native_legal": true,
+          "peg1_value": -24,
+          "peg1_nodes": 226,
+          "peg1_depth": 3
+        },
+        {
+          "key": [
+            [
+              9,
+              9,
+              "A",
+              false
+            ],
+            [
+              11,
+              9,
+              "S",
+              false
+            ]
+          ],
+          "direction": "V",
+          "score": 15,
+          "native_legal": true,
+          "peg1_value": -21,
+          "peg1_nodes": 178,
+          "peg1_depth": 3
+        },
+        {
+          "key": [
+            [
+              3,
+              0,
+              "B",
+              false
+            ],
+            [
+              3,
+              2,
+              "S",
+              false
+            ]
+          ],
+          "direction": "H",
+          "score": 15,
+          "native_legal": true,
+          "peg1_value": -25,
+          "peg1_nodes": 267,
+          "peg1_depth": 3
+        },
+        {
+          "key": [
+            [
+              5,
+              11,
+              "S",
+              false
+            ],
+            [
+              5,
+              12,
+              "A",
+              false
+            ]
+          ],
+          "direction": "H",
+          "score": 15,
+          "native_legal": true,
+          "peg1_value": -29,
+          "peg1_nodes": 273,
+          "peg1_depth": 3
+        }
+      ]
+    },
+    {
+      "cohort": "M357",
+      "seed": 20266300,
+      "game_index": 1,
+      "turn_index": 21,
+      "rack_tile_total": 7,
+      "candidate_count": 9,
+      "exact_best_in_shortlist": true,
+      "native_legal_candidate_count": 9,
+      "positive_regret": true,
+      "current_move_key": [
+        [
+          12,
+          14,
+          "O",
+          false
+        ],
+        [
+          13,
+          14,
+          "U",
+          false
+        ],
+        [
+          14,
+          14,
+          "R",
+          false
+        ]
+      ],
+      "exact_best_move_key": [
+        [
+          12,
+          5,
+          "E",
+          false
+        ]
+      ],
+      "peg_exact_best_over_current": false,
+      "score_exact_best_over_current": false,
+      "peg1_selected_key": [
+        [
+          0,
+          7,
+          "E",
+          false
+        ],
+        [
+          1,
+          7,
+          "S",
+          false
+        ]
+      ],
+      "immediate_score_selected_key": [
+        [
+          10,
+          14,
+          "O",
+          false
+        ],
+        [
+          12,
+          14,
+          "E",
+          false
+        ],
+        [
+          13,
+          14,
+          "R",
+          false
+        ],
+        [
+          14,
+          14,
+          "S",
+          false
+        ]
+      ],
+      "selected_exact_regret": {
+        "immediate_score": 19,
+        "peg1": 5
+      },
+      "peg1_completed_actions": 8,
+      "peg1_completed_fraction": 0.8888888888888888,
+      "peg1_nodes": 2073,
+      "peg1_max_completed_depth": 3,
+      "actions": [
+        {
+          "key": [
+            [
+              10,
+              14,
+              "O",
+              false
+            ],
+            [
+              12,
+              14,
+              "E",
+              false
+            ],
+            [
+              13,
+              14,
+              "R",
+              false
+            ],
+            [
+              14,
+              14,
+              "S",
+              false
+            ]
+          ],
+          "direction": "V",
+          "score": 24,
+          "native_legal": true,
+          "peg1_value": -37,
+          "peg1_nodes": 94,
+          "peg1_depth": 3
+        },
+        {
+          "key": [
+            [
+              12,
+              14,
+              "O",
+              false
+            ],
+            [
+              13,
+              14,
+              "R",
+              false
+            ],
+            [
+              14,
+              14,
+              "E",
+              false
+            ]
+          ],
+          "direction": "V",
+          "score": 21,
+          "native_legal": true,
+          "peg1_value": -30,
+          "peg1_nodes": 169,
+          "peg1_depth": 3
+        },
+        {
+          "key": [
+            [
+              12,
+              14,
+              "O",
+              false
+            ],
+            [
+              13,
+              14,
+              "U",
+              false
+            ],
+            [
+              14,
+              14,
+              "R",
+              false
+            ]
+          ],
+          "direction": "V",
+          "score": 21,
+          "native_legal": true,
+          "peg1_value": -29,
+          "peg1_nodes": 222,
+          "peg1_depth": 3
+        },
+        {
+          "key": [
+            [
+              12,
+              14,
+              "O",
+              false
+            ],
+            [
+              13,
+              14,
+              "U",
+              false
+            ],
+            [
+              14,
+              14,
+              "S",
+              false
+            ]
+          ],
+          "direction": "V",
+          "score": 21,
+          "native_legal": true,
+          "peg1_value": -33,
+          "peg1_nodes": 182,
+          "peg1_depth": 3
+        },
+        {
+          "key": [
+            [
+              13,
+              8,
+              "R",
+              false
+            ],
+            [
+              13,
+              9,
+              "O",
+              false
+            ],
+            [
+              13,
+              11,
+              "S",
+              false
+            ]
+          ],
+          "direction": "H",
+          "score": 20,
+          "native_legal": true,
+          "peg1_value": -38,
+          "peg1_nodes": 178,
+          "peg1_depth": 3
+        },
+        {
+          "key": [
+            [
+              0,
+              7,
+              "E",
+              false
+            ],
+            [
+              1,
+              7,
+              "S",
+              false
+            ]
+          ],
+          "direction": "V",
+          "score": 18,
+          "native_legal": true,
+          "peg1_value": -23,
+          "peg1_nodes": 235,
+          "peg1_depth": 3
+        },
+        {
+          "key": [
+            [
+              0,
+              7,
+              "O",
+              false
+            ],
+            [
+              1,
+              7,
+              "S",
+              false
+            ]
+          ],
+          "direction": "V",
+          "score": 18,
+          "native_legal": true,
+          "peg1_value": -31,
+          "peg1_nodes": 278,
+          "peg1_depth": 3
+        },
+        {
+          "key": [
+            [
+              1,
+              13,
+              "S",
+              false
+            ],
+            [
+              2,
+              13,
+              "O",
+              false
+            ],
+            [
+              3,
+              13,
+              "U",
+              false
+            ],
+            [
+              4,
+              13,
+              "R",
+              false
+            ],
+            [
+              6,
+              13,
+              "E",
+              false
+            ]
+          ],
+          "direction": "V",
+          "score": 18,
+          "native_legal": true,
+          "peg1_value": null,
+          "peg1_nodes": 0,
+          "peg1_depth": 0
+        },
+        {
+          "key": [
+            [
+              12,
+              5,
+              "E",
+              false
+            ]
+          ],
+          "direction": "V",
+          "score": 3,
+          "native_legal": true,
+          "peg1_value": -29,
+          "peg1_nodes": 715,
+          "peg1_depth": 3
+        }
+      ]
+    },
+    {
+      "cohort": "M357",
+      "seed": 20266301,
+      "game_index": 2,
+      "turn_index": 20,
+      "rack_tile_total": 6,
+      "candidate_count": 8,
+      "exact_best_in_shortlist": true,
+      "native_legal_candidate_count": 8,
+      "positive_regret": false,
+      "current_move_key": [
+        [
+          2,
+          2,
+          "E",
+          false
+        ],
+        [
+          2,
+          3,
+          "N",
+          false
+        ]
+      ],
+      "exact_best_move_key": [
+        [
+          2,
+          2,
+          "E",
+          false
+        ],
+        [
+          2,
+          3,
+          "N",
+          false
+        ]
+      ],
+      "peg_exact_best_over_current": false,
+      "score_exact_best_over_current": false,
+      "peg1_selected_key": [
+        [
+          2,
+          2,
+          "E",
+          false
+        ],
+        [
+          2,
+          3,
+          "N",
+          false
+        ]
+      ],
+      "immediate_score_selected_key": [
+        [
+          2,
+          2,
+          "E",
+          false
+        ],
+        [
+          2,
+          3,
+          "N",
+          false
+        ]
+      ],
+      "selected_exact_regret": {
+        "immediate_score": 0,
+        "peg1": 0
+      },
+      "peg1_completed_actions": 8,
+      "peg1_completed_fraction": 1.0,
+      "peg1_nodes": 2101,
+      "peg1_max_completed_depth": 3,
+      "actions": [
+        {
+          "key": [
+            [
+              2,
+              2,
+              "E",
+              false
+            ],
+            [
+              2,
+              3,
+              "N",
+              false
+            ]
+          ],
+          "direction": "H",
+          "score": 23,
+          "native_legal": true,
+          "peg1_value": -89,
+          "peg1_nodes": 240,
+          "peg1_depth": 3
+        },
+        {
+          "key": [
+            [
+              2,
+              2,
+              "N",
+              false
+            ],
+            [
+              2,
+              3,
+              "E",
+              false
+            ]
+          ],
+          "direction": "H",
+          "score": 23,
+          "native_legal": true,
+          "peg1_value": -89,
+          "peg1_nodes": 240,
+          "peg1_depth": 3
+        },
+        {
+          "key": [
+            [
+              10,
+              10,
+              "E",
+              false
+            ],
+            [
+              10,
+              11,
+              "N",
+              false
+            ]
+          ],
+          "direction": "H",
+          "score": 20,
+          "native_legal": true,
+          "peg1_value": -92,
+          "peg1_nodes": 278,
+          "peg1_depth": 3
+        },
+        {
+          "key": [
+            [
+              10,
+              9,
+              "O",
+              false
+            ],
+            [
+              10,
+              10,
+              "E",
+              false
+            ]
+          ],
+          "direction": "H",
+          "score": 18,
+          "native_legal": true,
+          "peg1_value": -94,
+          "peg1_nodes": 287,
+          "peg1_depth": 3
+        },
+        {
+          "key": [
+            [
+              13,
+              0,
+              "E",
+              false
+            ],
+            [
+              14,
+              0,
+              "E",
+              false
+            ]
+          ],
+          "direction": "V",
+          "score": 17,
+          "native_legal": true,
+          "peg1_value": -95,
+          "peg1_nodes": 288,
+          "peg1_depth": 3
+        },
+        {
+          "key": [
+            [
+              13,
+              0,
+              "O",
+              false
+            ],
+            [
+              14,
+              0,
+              "E",
+              false
+            ]
+          ],
+          "direction": "V",
+          "score": 17,
+          "native_legal": true,
+          "peg1_value": -95,
+          "peg1_nodes": 240,
+          "peg1_depth": 3
+        },
+        {
+          "key": [
+            [
+              11,
+              0,
+              "E",
+              false
+            ],
+            [
+              11,
+              2,
+              "E",
+              false
+            ]
+          ],
+          "direction": "H",
+          "score": 15,
+          "native_legal": true,
+          "peg1_value": -97,
+          "peg1_nodes": 288,
+          "peg1_depth": 3
+        },
+        {
+          "key": [
+            [
+              11,
+              0,
+              "O",
+              false
+            ],
+            [
+              11,
+              2,
+              "E",
+              false
+            ]
+          ],
+          "direction": "H",
+          "score": 15,
+          "native_legal": true,
+          "peg1_value": -97,
+          "peg1_nodes": 240,
+          "peg1_depth": 3
+        }
+      ]
+    },
+    {
+      "cohort": "M357",
+      "seed": 20266303,
+      "game_index": 4,
+      "turn_index": 22,
+      "rack_tile_total": 8,
+      "candidate_count": 8,
+      "exact_best_in_shortlist": true,
+      "native_legal_candidate_count": 8,
+      "positive_regret": false,
+      "current_move_key": [
+        [
+          13,
+          0,
+          "A",
+          false
+        ],
+        [
+          14,
+          0,
+          "W",
+          false
+        ]
+      ],
+      "exact_best_move_key": [
+        [
+          4,
+          9,
+          "W",
+          false
+        ],
+        [
+          4,
+          10,
+          "A",
+          false
+        ],
+        [
+          4,
+          12,
+          "K",
+          false
+        ]
+      ],
+      "peg_exact_best_over_current": null,
+      "score_exact_best_over_current": false,
+      "peg1_selected_key": null,
+      "immediate_score_selected_key": [
+        [
+          13,
+          0,
+          "A",
+          false
+        ],
+        [
+          14,
+          0,
+          "W",
+          false
+        ]
+      ],
+      "selected_exact_regret": {
+        "immediate_score": 0,
+        "peg1": null
+      },
+      "peg1_completed_actions": 0,
+      "peg1_completed_fraction": 0.0,
+      "peg1_nodes": 0,
+      "peg1_max_completed_depth": 0,
+      "actions": [
+        {
+          "key": [
+            [
+              13,
+              0,
+              "A",
+              false
+            ],
+            [
+              14,
+              0,
+              "W",
+              false
+            ]
+          ],
+          "direction": "V",
+          "score": 32,
+          "native_legal": true,
+          "peg1_value": null,
+          "peg1_nodes": 0,
+          "peg1_depth": 0
+        },
+        {
+          "key": [
+            [
+              4,
+              9,
+              "W",
+              false
+            ],
+            [
+              4,
+              10,
+              "A",
+              false
+            ],
+            [
+              4,
+              12,
+              "K",
+              false
+            ]
+          ],
+          "direction": "H",
+          "score": 22,
+          "native_legal": true,
+          "peg1_value": null,
+          "peg1_nodes": 0,
+          "peg1_depth": 0
+        },
+        {
+          "key": [
+            [
+              6,
+              13,
+              "W",
+              false
+            ],
+            [
+              8,
+              13,
+              "A",
+              false
+            ],
+            [
+              9,
+              13,
+              "K",
+              false
+            ]
+          ],
+          "direction": "V",
+          "score": 21,
+          "native_legal": true,
+          "peg1_value": null,
+          "peg1_nodes": 0,
+          "peg1_depth": 0
+        },
+        {
+          "key": [
+            [
+              4,
+              10,
+              "A",
+              false
+            ],
+            [
+              5,
+              10,
+              "W",
+              false
+            ]
+          ],
+          "direction": "V",
+          "score": 19,
+          "native_legal": true,
+          "peg1_value": null,
+          "peg1_nodes": 0,
+          "peg1_depth": 0
+        },
+        {
+          "key": [
+            [
+              10,
+              13,
+              "A",
+              false
+            ],
+            [
+              10,
+              14,
+              "W",
+              false
+            ]
+          ],
+          "direction": "H",
+          "score": 18,
+          "native_legal": true,
+          "peg1_value": null,
+          "peg1_nodes": 0,
+          "peg1_depth": 0
+        },
+        {
+          "key": [
+            [
+              5,
+              13,
+              "K",
+              false
+            ],
+            [
+              6,
+              13,
+              "A",
+              false
+            ]
+          ],
+          "direction": "V",
+          "score": 17,
+          "native_legal": true,
+          "peg1_value": null,
+          "peg1_nodes": 0,
+          "peg1_depth": 0
+        },
+        {
+          "key": [
+            [
+              5,
+              12,
+              "A",
+              false
+            ],
+            [
+              5,
+              13,
+              "K",
+              false
+            ]
+          ],
+          "direction": "H",
+          "score": 17,
+          "native_legal": true,
+          "peg1_value": null,
+          "peg1_nodes": 0,
+          "peg1_depth": 0
+        },
+        {
+          "key": [
+            [
+              5,
+              12,
+              "I",
+              false
+            ],
+            [
+              5,
+              13,
+              "K",
+              false
+            ]
+          ],
+          "direction": "H",
+          "score": 17,
+          "native_legal": true,
+          "peg1_value": null,
+          "peg1_nodes": 0,
+          "peg1_depth": 0
+        }
+      ]
+    },
+    {
+      "cohort": "M357",
+      "seed": 20266304,
+      "game_index": 5,
+      "turn_index": 21,
+      "rack_tile_total": 8,
+      "candidate_count": 8,
+      "exact_best_in_shortlist": true,
+      "native_legal_candidate_count": 8,
+      "positive_regret": false,
+      "current_move_key": [
+        [
+          11,
+          12,
+          "J",
+          false
+        ],
+        [
+          12,
+          12,
+          "I",
+          false
+        ]
+      ],
+      "exact_best_move_key": [
+        [
+          0,
+          11,
+          "J",
+          false
+        ],
+        [
+          1,
+          11,
+          "E",
+          false
+        ],
+        [
+          2,
+          11,
+          "L",
+          false
+        ]
+      ],
+      "peg_exact_best_over_current": null,
+      "score_exact_best_over_current": false,
+      "peg1_selected_key": null,
+      "immediate_score_selected_key": [
+        [
+          13,
+          0,
+          "R",
+          false
+        ],
+        [
+          13,
+          1,
+          "E",
+          false
+        ]
+      ],
+      "selected_exact_regret": {
+        "immediate_score": 10,
+        "peg1": null
+      },
+      "peg1_completed_actions": 1,
+      "peg1_completed_fraction": 0.125,
+      "peg1_nodes": 2973,
+      "peg1_max_completed_depth": 3,
+      "actions": [
+        {
+          "key": [
+            [
+              13,
+              0,
+              "R",
+              false
+            ],
+            [
+              13,
+              1,
+              "E",
+              false
+            ]
+          ],
+          "direction": "H",
+          "score": 24,
+          "native_legal": true,
+          "peg1_value": null,
+          "peg1_nodes": 0,
+          "peg1_depth": 0
+        },
+        {
+          "key": [
+            [
+              11,
+              12,
+              "J",
+              false
+            ],
+            [
+              12,
+              12,
+              "I",
+              false
+            ]
+          ],
+          "direction": "V",
+          "score": 20,
+          "native_legal": true,
+          "peg1_value": null,
+          "peg1_nodes": 0,
+          "peg1_depth": 0
+        },
+        {
+          "key": [
+            [
+              0,
+              11,
+              "J",
+              false
+            ],
+            [
+              1,
+              11,
+              "E",
+              false
+            ],
+            [
+              2,
+              11,
+              "L",
+              false
+            ]
+          ],
+          "direction": "V",
+          "score": 18,
+          "native_legal": true,
+          "peg1_value": -122,
+          "peg1_nodes": 2973,
+          "peg1_depth": 3
+        },
+        {
+          "key": [
+            [
+              0,
+              11,
+              "J",
+              false
+            ],
+            [
+              1,
+              11,
+              "I",
+              false
+            ],
+            [
+              2,
+              11,
+              "L",
+              false
+            ]
+          ],
+          "direction": "V",
+          "score": 18,
+          "native_legal": true,
+          "peg1_value": null,
+          "peg1_nodes": 0,
+          "peg1_depth": 0
+        },
+        {
+          "key": [
+            [
+              14,
+              0,
+              "R",
+              false
+            ],
+            [
+              14,
+              1,
+              "E",
+              false
+            ],
+            [
+              14,
+              3,
+              "I",
+              false
+            ],
+            [
+              14,
+              4,
+              "L",
+              false
+            ]
+          ],
+          "direction": "H",
+          "score": 18,
+          "native_legal": true,
+          "peg1_value": null,
+          "peg1_nodes": 0,
+          "peg1_depth": 0
+        },
+        {
+          "key": [
+            [
+              5,
+              3,
+              "J",
+              false
+            ],
+            [
+              6,
+              3,
+              "I",
+              false
+            ]
+          ],
+          "direction": "V",
+          "score": 15,
+          "native_legal": true,
+          "peg1_value": null,
+          "peg1_nodes": 0,
+          "peg1_depth": 0
+        },
+        {
+          "key": [
+            [
+              5,
+              3,
+              "J",
+              false
+            ],
+            [
+              5,
+              4,
+              "I",
+              false
+            ],
+            [
+              5,
+              6,
+              "E",
+              false
+            ]
+          ],
+          "direction": "H",
+          "score": 14,
+          "native_legal": true,
+          "peg1_value": null,
+          "peg1_nodes": 0,
+          "peg1_depth": 0
+        },
+        {
+          "key": [
+            [
+              2,
+              10,
+              "I",
+              false
+            ],
+            [
+              2,
+              11,
+              "E",
+              false
+            ]
+          ],
+          "direction": "H",
+          "score": 14,
+          "native_legal": true,
+          "peg1_value": null,
+          "peg1_nodes": 0,
+          "peg1_depth": 0
+        }
+      ]
+    },
+    {
+      "cohort": "M357",
+      "seed": 20266306,
+      "game_index": 7,
+      "turn_index": 23,
+      "rack_tile_total": 5,
+      "candidate_count": 8,
+      "exact_best_in_shortlist": true,
+      "native_legal_candidate_count": 8,
+      "positive_regret": false,
+      "current_move_key": [
+        [
+          3,
+          5,
+          "I",
+          false
+        ]
+      ],
+      "exact_best_move_key": [
+        [
+          3,
+          5,
+          "I",
+          false
+        ]
+      ],
+      "peg_exact_best_over_current": false,
+      "score_exact_best_over_current": false,
+      "peg1_selected_key": [
+        [
+          3,
+          5,
+          "I",
+          false
+        ]
+      ],
+      "immediate_score_selected_key": [
+        [
+          3,
+          5,
+          "I",
+          false
+        ]
+      ],
+      "selected_exact_regret": {
+        "immediate_score": 0,
+        "peg1": 0
+      },
+      "peg1_completed_actions": 8,
+      "peg1_completed_fraction": 1.0,
+      "peg1_nodes": 2534,
+      "peg1_max_completed_depth": 3,
+      "actions": [
+        {
+          "key": [
+            [
+              3,
+              5,
+              "I",
+              false
+            ]
+          ],
+          "direction": "H",
+          "score": 14,
+          "native_legal": true,
+          "peg1_value": 94,
+          "peg1_nodes": 209,
+          "peg1_depth": 3
+        },
+        {
+          "key": [
+            [
+              4,
+              8,
+              "E",
+              false
+            ],
+            [
+              5,
+              8,
+              "E",
+              false
+            ]
+          ],
+          "direction": "V",
+          "score": 10,
+          "native_legal": true,
+          "peg1_value": 92,
+          "peg1_nodes": 188,
+          "peg1_depth": 3
+        },
+        {
+          "key": [
+            [
+              13,
+              12,
+              "E",
+              false
+            ]
+          ],
+          "direction": "V",
+          "score": 7,
+          "native_legal": true,
+          "peg1_value": 87,
+          "peg1_nodes": 453,
+          "peg1_depth": 3
+        },
+        {
+          "key": [
+            [
+              13,
+              9,
+              "E",
+              false
+            ]
+          ],
+          "direction": "V",
+          "score": 7,
+          "native_legal": true,
+          "peg1_value": 87,
+          "peg1_nodes": 387,
+          "peg1_depth": 3
+        },
+        {
+          "key": [
+            [
+              8,
+              5,
+              "E",
+              false
+            ]
+          ],
+          "direction": "H",
+          "score": 6,
+          "native_legal": true,
+          "peg1_value": 86,
+          "peg1_nodes": 389,
+          "peg1_depth": 3
+        },
+        {
+          "key": [
+            [
+              4,
+              13,
+              "E",
+              false
+            ],
+            [
+              5,
+              13,
+              "E",
+              false
+            ]
+          ],
+          "direction": "V",
+          "score": 6,
+          "native_legal": true,
+          "peg1_value": 88,
+          "peg1_nodes": 266,
+          "peg1_depth": 3
+        },
+        {
+          "key": [
+            [
+              4,
+              13,
+              "I",
+              false
+            ],
+            [
+              5,
+              13,
+              "E",
+              false
+            ]
+          ],
+          "direction": "V",
+          "score": 6,
+          "native_legal": true,
+          "peg1_value": 88,
+          "peg1_nodes": 253,
+          "peg1_depth": 3
+        },
+        {
+          "key": [
+            [
+              1,
+              6,
+              "E",
+              false
+            ]
+          ],
+          "direction": "H",
+          "score": 6,
+          "native_legal": true,
+          "peg1_value": 86,
+          "peg1_nodes": 389,
+          "peg1_depth": 3
+        }
+      ]
+    },
+    {
+      "cohort": "M357",
+      "seed": 20266310,
+      "game_index": 11,
+      "turn_index": 21,
+      "rack_tile_total": 5,
+      "candidate_count": 8,
+      "exact_best_in_shortlist": true,
+      "native_legal_candidate_count": 8,
+      "positive_regret": false,
+      "current_move_key": [
+        [
+          1,
+          1,
+          "J",
+          false
+        ]
+      ],
+      "exact_best_move_key": [
+        [
+          1,
+          1,
+          "J",
+          false
+        ]
+      ],
+      "peg_exact_best_over_current": false,
+      "score_exact_best_over_current": false,
+      "peg1_selected_key": [
+        [
+          1,
+          1,
+          "J",
+          false
+        ]
+      ],
+      "immediate_score_selected_key": [
+        [
+          1,
+          1,
+          "J",
+          false
+        ]
+      ],
+      "selected_exact_regret": {
+        "immediate_score": 0,
+        "peg1": 0
+      },
+      "peg1_completed_actions": 7,
+      "peg1_completed_fraction": 0.875,
+      "peg1_nodes": 24164,
+      "peg1_max_completed_depth": 3,
+      "actions": [
+        {
+          "key": [
+            [
+              1,
+              1,
+              "J",
+              false
+            ]
+          ],
+          "direction": "H",
+          "score": 20,
+          "native_legal": true,
+          "peg1_value": -74,
+          "peg1_nodes": 2992,
+          "peg1_depth": 3
+        },
+        {
+          "key": [
+            [
+              1,
+              1,
+              "T",
+              false
+            ]
+          ],
+          "direction": "H",
+          "score": 6,
+          "native_legal": true,
+          "peg1_value": null,
+          "peg1_nodes": 0,
+          "peg1_depth": 0
+        },
+        {
+          "key": [
+            [
+              12,
+              7,
+              "T",
+              false
+            ]
+          ],
+          "direction": "V",
+          "score": 5,
+          "native_legal": true,
+          "peg1_value": -105,
+          "peg1_nodes": 3540,
+          "peg1_depth": 3
+        },
+        {
+          "key": [
+            [
+              3,
+              13,
+              "T",
+              false
+            ]
+          ],
+          "direction": "H",
+          "score": 4,
+          "native_legal": true,
+          "peg1_value": -106,
+          "peg1_nodes": 3587,
+          "peg1_depth": 3
+        },
+        {
+          "key": [
+            [
+              12,
+              6,
+              "T",
+              false
+            ]
+          ],
+          "direction": "V",
+          "score": 3,
+          "native_legal": true,
+          "peg1_value": -107,
+          "peg1_nodes": 3499,
+          "peg1_depth": 3
+        },
+        {
+          "key": [
+            [
+              2,
+              10,
+              "T",
+              false
+            ]
+          ],
+          "direction": "H",
+          "score": 3,
+          "native_legal": true,
+          "peg1_value": -107,
+          "peg1_nodes": 3734,
+          "peg1_depth": 3
+        },
+        {
+          "key": [
+            [
+              2,
+              6,
+              "T",
+              false
+            ]
+          ],
+          "direction": "H",
+          "score": 3,
+          "native_legal": true,
+          "peg1_value": -107,
+          "peg1_nodes": 3626,
+          "peg1_depth": 3
+        },
+        {
+          "key": [
+            [
+              1,
+              6,
+              "T",
+              false
+            ]
+          ],
+          "direction": "H",
+          "score": 2,
+          "native_legal": true,
+          "peg1_value": -108,
+          "peg1_nodes": 3186,
+          "peg1_depth": 3
+        }
+      ]
+    },
+    {
+      "cohort": "M357",
+      "seed": 20266312,
+      "game_index": 13,
+      "turn_index": 25,
+      "rack_tile_total": 5,
+      "candidate_count": 8,
+      "exact_best_in_shortlist": true,
+      "native_legal_candidate_count": 8,
+      "positive_regret": false,
+      "current_move_key": [
+        [
+          14,
+          0,
+          "I",
+          false
+        ]
+      ],
+      "exact_best_move_key": [
+        [
+          14,
+          0,
+          "I",
+          false
+        ]
+      ],
+      "peg_exact_best_over_current": false,
+      "score_exact_best_over_current": false,
+      "peg1_selected_key": [
+        [
+          14,
+          0,
+          "I",
+          false
+        ]
+      ],
+      "immediate_score_selected_key": [
+        [
+          14,
+          0,
+          "I",
+          false
+        ]
+      ],
+      "selected_exact_regret": {
+        "immediate_score": 0,
+        "peg1": 0
+      },
+      "peg1_completed_actions": 8,
+      "peg1_completed_fraction": 1.0,
+      "peg1_nodes": 456,
+      "peg1_max_completed_depth": 3,
+      "actions": [
+        {
+          "key": [
+            [
+              14,
+              0,
+              "I",
+              false
+            ]
+          ],
+          "direction": "H",
+          "score": 9,
+          "native_legal": true,
+          "peg1_value": -39,
+          "peg1_nodes": 54,
+          "peg1_depth": 3
+        },
+        {
+          "key": [
+            [
+              0,
+              8,
+              "L",
+              false
+            ],
+            [
+              1,
+              8,
+              "I",
+              false
+            ]
+          ],
+          "direction": "V",
+          "score": 7,
+          "native_legal": true,
+          "peg1_value": -39,
+          "peg1_nodes": 70,
+          "peg1_depth": 3
+        },
+        {
+          "key": [
+            [
+              13,
+              6,
+              "L",
+              false
+            ],
+            [
+              13,
+              7,
+              "I",
+              false
+            ]
+          ],
+          "direction": "H",
+          "score": 6,
+          "native_legal": true,
+          "peg1_value": -40,
+          "peg1_nodes": 54,
+          "peg1_depth": 3
+        },
+        {
+          "key": [
+            [
+              9,
+              2,
+              "I",
+              false
+            ],
+            [
+              9,
+              3,
+              "N",
+              false
+            ]
+          ],
+          "direction": "H",
+          "score": 6,
+          "native_legal": true,
+          "peg1_value": -40,
+          "peg1_nodes": 58,
+          "peg1_depth": 3
+        },
+        {
+          "key": [
+            [
+              11,
+              7,
+              "I",
+              false
+            ]
+          ],
+          "direction": "V",
+          "score": 5,
+          "native_legal": true,
+          "peg1_value": -43,
+          "peg1_nodes": 50,
+          "peg1_depth": 3
+        },
+        {
+          "key": [
+            [
+              5,
+              13,
+              "I",
+              false
+            ]
+          ],
+          "direction": "H",
+          "score": 5,
+          "native_legal": true,
+          "peg1_value": -43,
+          "peg1_nodes": 54,
+          "peg1_depth": 3
+        },
+        {
+          "key": [
+            [
+              13,
+              2,
+              "N",
+              false
+            ]
+          ],
+          "direction": "H",
+          "score": 4,
+          "native_legal": true,
+          "peg1_value": -44,
+          "peg1_nodes": 58,
+          "peg1_depth": 3
+        },
+        {
+          "key": [
+            [
+              14,
+              13,
+              "L",
+              false
+            ]
+          ],
+          "direction": "H",
+          "score": 4,
+          "native_legal": true,
+          "peg1_value": -44,
+          "peg1_nodes": 58,
+          "peg1_depth": 3
+        }
+      ]
+    }
+  ]
+}

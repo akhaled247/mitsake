@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "experiment_id": "M-404",
+  "revision": "pre-timing-source-input-freeze",
+  "procedure": {
+    "states": 5,
+    "repetitions_per_state": 5,
+    "measured_pairs": 25,
+    "warmups": 2,
+    "posterior_particle_budget": 64,
+    "posterior_budget_seconds": 0.5,
+    "posterior_batch_size": 1,
+    "whole_run_cap_seconds": 600,
+    "decision_deadline_ms": 6000,
+    "reserve_ms": 250,
+    "control": "observed_play_softmax_posterior",
+    "treatment": "observed_play_softmax_budgeted_posterior"
+  },
+  "pre_timing_checks": {
+    "focused_tests_passed": 9,
+    "py_compile_passed": true,
+    "measured_pairs": 0
+  },
+  "files": [
+    {
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-404_bounded_softmax_posterior_preregistration.md",
+      "sha256": "8ba4011b3ba6c8a3596e28231dace3142c2b741f4352de735a4273a1d256ecc0"
+    },
+    {
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-403_identical_state_compute_results_amended.json",
+      "sha256": "a076cfcef401d0b47ce2a9cff8c84920162b0f3b39bafe8dd111758e3fc85be1"
+    },
+    {
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-403_identical_state_compute_results.md",
+      "sha256": "5cbdb7e8a1672ed2b7fa250858690710d9793fd0c1168968428427be7e513450"
+    },
+    {
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-403_implementation_freeze_amended.json",
+      "sha256": "6e553b9aedc887eea6f4bc21b3184729482469ef620df66a05d03b2d80d5ba6e"
+    },
+    {
+      "path": "ai-vault-scrabble/AI_Vault/experiments/traces/M-402_control_screen_20267100.jsonl",
+      "sha256": "3b5e6370bd4705a0d7fb9a2d20eb994af3a9966db8da1322b0898b185efe94a1"
+    },
+    {
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-310_live_data_audit_20267100_M402_control.json",
+      "sha256": "2ab584e27406a060b4b8a4b345be879f2c44eefaed01e3367e05eb518bf684f2"
+    },
+    {
+      "path": "mitsake/scripts/m403_identical_state_compute_diagnostic.py",
+      "sha256": "0397e71dee3e7dec3ad6b928e5c5213a26f9eaf240680eb1cdec20a1e940d63e"
+    },
+    {
+      "path": "mitsake/scripts/m404_bounded_posterior_diagnostic.py",
+      "sha256": "fbfa142cde9930e9d7c801d3977c589460742fa9a1f3e195e1f5f4e9e1a538a3"
+    },
+    {
+      "path": "mitsake/scrabble_engine/agents.py",
+      "sha256": "691a3fefe03c7e4fe953adcd4c6b0c8a1a69482dfcf45b2058979fe666b3f201"
+    },
+    {
+      "path": "mitsake/scrabble_engine/opponent_belief.py",
+      "sha256": "3761d681d261d1df5b113deec7e820d9f504c24684e7cf16995e548191975512"
+    },
+    {
+      "path": "mitsake/scrabble_engine/search_stats.py",
+      "sha256": "40c3ad68eabfcbbe7ffcde9e23d579946aa1a99b0bce71ab39d702104f37a7e5"
+    },
+    {
+      "path": "mitsake/tests/test_ex279_softmax_posterior.py",
+      "sha256": "dc8fc1305e5789510e0d4787ef6db33f44dc31530dcf29f71527096f9598bf89"
+    },
+    {
+      "path": "mitsake/.venv/Lib/site-packages/scrabble_native/__init__.py",
+      "sha256": "b9fe3702d508f4551ff983392c5d74e5e56395e80146a298f8a1a149d9f2038b"
+    },
+    {
+      "path": "mitsake/.venv/Lib/site-packages/scrabble_native/scrabble_native.cp313-win_amd64.pyd",
+      "sha256": "13f62979015b316690c8fc185604088da9539d24dd5907c5963cb0794cc5ae26"
+    },
+    {
+      "path": "mitsake/lexicons/nwl23.txt",
+      "sha256": "fe303b9bee29cfe56415913e8c16bdc7c457631297bb1b74d242b16461dd540b"
+    }
+  ]
+}

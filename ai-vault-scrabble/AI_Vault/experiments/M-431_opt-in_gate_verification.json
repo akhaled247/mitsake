@@ -1,0 +1,62 @@
+{
+  "experiment_id": "M-431",
+  "artifact_type": "post_replay_opt_in_gate_verification",
+  "candidate_default_enabled": false,
+  "candidate_flag": "exact_endgame_keep_completed_action",
+  "native_binding_default_enabled": false,
+  "rust_verification": [
+    "incomplete incumbent selection helper passed",
+    "zero-budget safe fallback passed",
+    "opposite-perspective exact regression passed"
+  ],
+  "python_verification": "tests/test_endgame_oracle.py and tests/test_rust_endgame_parity.py: 9 passed",
+  "replay_repeated": false,
+  "files": [
+    {
+      "path": "mitsake/scrabble_native/src/endgame.rs",
+      "sha256": "4a24199bbdbd842977e0d278e92d0a3e6751750b1dbb50a62e1437c1ece4184b",
+      "bytes": 87892
+    },
+    {
+      "path": "mitsake/scrabble_native/src/lib.rs",
+      "sha256": "3197ce575bcab48e52e871376152070106f2b703c9f70072a7ef55d1bea38eb0",
+      "bytes": 74048
+    },
+    {
+      "path": "mitsake/scrabble_engine/agents.py",
+      "sha256": "87f5004037de016609cd09ea36c0b14cef488eedd600f5ee57137a20181dda28",
+      "bytes": 138928
+    },
+    {
+      "path": "mitsake/scrabble_engine/native_bridge.py",
+      "sha256": "9bad8d655fd6ad43e73a1735c06ec9bafacc2a8249dd0e77ca3e74eafdf9aeac",
+      "bytes": 54307
+    },
+    {
+      "path": "mitsake/tests/test_endgame_oracle.py",
+      "sha256": "0ab96941c688bceaa781b54eb1a0459d3081df3f0d89457d563991bd575df564",
+      "bytes": 7906
+    },
+    {
+      "path": "mitsake/tests/test_rust_endgame_parity.py",
+      "sha256": "ed188015a2ee80e62a9c47a3edf3da56acd0f26c375754a4c0a58b0156eee99b",
+      "bytes": 3078
+    },
+    {
+      "path": "mitsake/scripts/m431_anytime_endgame_replay.py",
+      "sha256": "ac278872136d9ed19c4bf7fe70992c8a1dc007824124eb6955f7154a360142e4",
+      "bytes": 6894
+    },
+    {
+      "path": "mitsake\\.venv\\Lib\\site-packages\\scrabble_native\\scrabble_native.cp313-win_amd64.pyd",
+      "sha256": "4f6a620af17c7815b6c20a80e1855ef4ac0b03f458e9bb2fa985e61e512a9505",
+      "bytes": 2039808
+    }
+  ],
+  "runtime": {
+    "python": "3.13.14 (tags/v3.13.14:fd17997, Jun 10 2026, 13:03:48) [MSC v.1944 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "rustc": "rustc 1.99.0 (b940084d7 2026-09-28)",
+    "cargo": "cargo 1.99.0 (5f94df478 2026-08-27)"
+  }
+}

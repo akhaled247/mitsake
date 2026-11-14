@@ -17,12 +17,17 @@ class SearchStats:
     opponent_reply_play_generations: int = 0
     our_counter_generations: int = 0
     rollout_elapsed_ms: float = 0.0
+    root_movegen_ms: float = 0.0
+    native_search_call_ms: float = 0.0
+    full_decision_wall_ms: float = 0.0
     depth2_cap_hit: bool = False
     depth2_effective_cap_ms: float = 0.0
+    root_movegen_interrupted: bool = False
     move_stability_rounds: int = 0
     move_stability_leader_changes: int = 0
     move_stability_early_stop: bool = False
     depth2_candidate_visits: list[int] = field(default_factory=list)
+    depth2_candidate_root_ids: list[int] = field(default_factory=list)
     gumbel_pool_ranks: list[int] = field(default_factory=list)
     gumbel_selected_roots: list[int] = field(default_factory=list)
     gumbel_q_ranks: list[float] = field(default_factory=list)
@@ -145,6 +150,7 @@ class SearchStats:
     exact_seconds: float = 0.0
     exact_solves: int = 0
     exact_nodes: int = 0
+    exact_endgame_fallback: bool = False
     posterior_updates: int = 0
     posterior_particles: int = 0
     posterior_effective_sample_size: float = 0.0
@@ -181,8 +187,12 @@ class SearchStats:
             "opponent_reply_play_generations": self.opponent_reply_play_generations,
             "our_counter_generations": self.our_counter_generations,
             "rollout_elapsed_ms": round(self.rollout_elapsed_ms, 3),
+            "root_movegen_ms": round(self.root_movegen_ms, 3),
+            "native_search_call_ms": round(self.native_search_call_ms, 3),
+            "full_decision_wall_ms": round(self.full_decision_wall_ms, 3),
             "depth2_cap_hit": self.depth2_cap_hit,
             "depth2_effective_cap_ms": round(self.depth2_effective_cap_ms, 3),
+            "root_movegen_interrupted": self.root_movegen_interrupted,
             "move_stability_rounds": self.move_stability_rounds,
             "move_stability_leader_changes": self.move_stability_leader_changes,
             "move_stability_early_stop": self.move_stability_early_stop,
@@ -299,6 +309,7 @@ class SearchStats:
             "exact_seconds": round(self.exact_seconds, 6),
             "exact_solves": self.exact_solves,
             "exact_nodes": self.exact_nodes,
+            "exact_endgame_fallback": self.exact_endgame_fallback,
             "posterior_updates": self.posterior_updates,
             "posterior_particles": self.posterior_particles,
             "posterior_effective_sample_size": round(self.posterior_effective_sample_size, 4),

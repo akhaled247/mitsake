@@ -1,0 +1,53 @@
+{
+  "experiment_id": "M-429",
+  "frozen_before_reanalysis": true,
+  "git_head": "d27488954d531b90a8911a65254953400e0b6239",
+  "worktree_preexisting_dirty": true,
+  "artifacts": [
+    {
+      "path": "mitsake/scripts/m429_side_to_move_continuation_reanalysis.py",
+      "sha256": "2fddca94a89db62dbc2fee956ea48a19203f7ecc693cb38d7a99029e33123b2c",
+      "bytes": 2865
+    },
+    {
+      "path": "mitsake/scrabble_engine/endgame.py",
+      "sha256": "6d2993d13098f36e84019a30bd65e77af4f387ab2f71415a729e48e0ebb91cc3",
+      "bytes": 6624
+    },
+    {
+      "path": "mitsake/scrabble_engine/native_bridge.py",
+      "sha256": "2b9e1f27936e71e2c56a1bfba7e3dadc828a633bb372017fa7e18edbce7e675d",
+      "bytes": 54217
+    },
+    {
+      "path": "mitsake/scrabble_native/src/endgame.rs",
+      "sha256": "8baee19d6e7a2af75d95615f8f83b8e6dbf101b73234aabd0dd097dffe183b92",
+      "bytes": 83719
+    },
+    {
+      "path": "mitsake/scrabble_native/src/lib.rs",
+      "sha256": "8875e0ce3c35af72285c8ba861f9e021b4d2b3cfe19a8ea94ec17328a8dea375",
+      "bytes": 73922
+    },
+    {
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-423_deadline_aware_exact_endgame_results.json",
+      "sha256": "62e59334883524d73750a56015bdddc7b428a3454649ad7bb1d507de853e52c8",
+      "bytes": 10101
+    },
+    {
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-429_side_to_move_continuation_reanalysis_preregistration.md",
+      "sha256": "c6c9b6e6f871525f903371ee4c5ab2be44178ba2aef505286a271372c4c027ec",
+      "bytes": 1674
+    }
+  ],
+  "inputs": [
+    "M417 training/validation state records only",
+    "frozen M423 result JSON"
+  ],
+  "test_split_opened": false,
+  "runtime": {
+    "python": "3.13.14 (tags/v3.13.14:fd17997, Jun 10 2026, 13:03:48) [MSC v.1944 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "rustc": "rustc 1.99.0 (b940084d7 2026-09-28)"
+  }
+}

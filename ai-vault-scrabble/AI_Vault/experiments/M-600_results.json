@@ -1,0 +1,74 @@
+{
+  "experiment_id": "M-600",
+  "integrity_passed": true,
+  "arm_summaries": {
+    "control": {
+      "games": 5,
+      "wins": 3,
+      "draws": 0,
+      "losses": 2,
+      "mean_spread": 62.4,
+      "spread_ci95": [
+        -12.200082144726885,
+        137.0000821447269
+      ],
+      "search_decisions": 60,
+      "depth2_trials_full": 6797,
+      "full_trials_per_decision": 113.28333333333333,
+      "rollout_elapsed_ms": 60253.697,
+      "rollout_ms_per_decision": 1004.2282833333334,
+      "native_call_ms_mean": 958.3948216711482,
+      "native_call_ms_max": 2655.4689998738468,
+      "full_decision_wall_ms_max": 2676.940399920568,
+      "budget_records": 0,
+      "median_root_visit_range": null,
+      "max_root_visit_range": null,
+      "capfill_fallback_calls": 0,
+      "telemetry_errors": []
+    },
+    "treatment": {
+      "games": 5,
+      "wins": 3,
+      "draws": 0,
+      "losses": 2,
+      "mean_spread": 44.0,
+      "spread_ci95": [
+        -44.9027999559069,
+        132.90279995590691
+      ],
+      "search_decisions": 62,
+      "depth2_trials_full": 24196,
+      "full_trials_per_decision": 390.258064516129,
+      "rollout_elapsed_ms": 77581.316,
+      "rollout_ms_per_decision": 1251.3115483870968,
+      "native_call_ms_mean": 1199.7823951533064,
+      "native_call_ms_max": 1650.2787999343127,
+      "full_decision_wall_ms_max": 2529.832399915904,
+      "budget_records": 60,
+      "median_root_visit_range": 1.0,
+      "max_root_visit_range": 1,
+      "capfill_fallback_calls": 59,
+      "telemetry_errors": []
+    }
+  },
+  "paired_differences_treatment_minus_control": {
+    "20270303": 163.0,
+    "20270304": -89.0,
+    "20270305": -54.0,
+    "20270306": -183.0,
+    "20270307": 71.0
+  },
+  "paired_mean_descriptive_only": -18.4,
+  "all_five_losses_and_mean_at_most_minus_40": false,
+  "mechanism_gates": {
+    "full_trials_at_least_20pct_higher": true,
+    "rollout_elapsed_at_least_15pct_higher": true,
+    "treatment_median_root_range_at_most_1": true,
+    "telemetry_accounting_clean": true,
+    "full_trial_rate_ratio": 3.4449733516209715,
+    "rollout_time_rate_ratio": 1.2460429258511025
+  },
+  "classification": "mechanism gates pass",
+  "strength_inference": false,
+  "default_change_authorized": false
+}

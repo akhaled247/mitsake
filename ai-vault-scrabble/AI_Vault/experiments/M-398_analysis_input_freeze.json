@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "experiment_id": "M-398",
+  "purpose": "freeze all M-398 analysis inputs/code before root extraction and evaluator calls",
+  "inputs": {
+    "trace": "536973a7d3cafafb272bb798854141bd56e58246ff634adaed95a0697c1ed3bc",
+    "audit": "71bb3160716c8c07ac768e2e891548de6394944390e8dd3d51a5055a6a59a6d5"
+  },
+  "runner_sha256": "4fb16057b244a08166407087493e752e3d44f3c1239dfe64fafc201e4d206ef8",
+  "worker_sha256": "63a42387f763d82b3bff36982a83ac35c1db31a8fda291ed9c8543d8bdd45127",
+  "frozen_files": {
+    "trace": {
+      "path": "ai-vault-scrabble/AI_Vault/experiments/traces/M-396_observation_20266940.jsonl",
+      "sha256": "536973a7d3cafafb272bb798854141bd56e58246ff634adaed95a0697c1ed3bc"
+    },
+    "audit": {
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-310_live_data_audit_20266940_M396.json",
+      "sha256": "71bb3160716c8c07ac768e2e891548de6394944390e8dd3d51a5055a6a59a6d5"
+    },
+    "preregistration": {
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-398_paired_displacement_gate_preregistration.json",
+      "sha256": "04ae1cbf884c6e3da8fca57ceb94ecb25909002044645cf51026ee334e7c6e9a"
+    },
+    "runner": {
+      "path": "mitsake/scripts/m398_reused_trace_analysis.py",
+      "sha256": "4fb16057b244a08166407087493e752e3d44f3c1239dfe64fafc201e4d206ef8"
+    },
+    "worker": {
+      "path": "mitsake/scripts/m398_protected_worker.py",
+      "sha256": "63a42387f763d82b3bff36982a83ac35c1db31a8fda291ed9c8543d8bdd45127"
+    },
+    "method": {
+      "path": "mitsake/scripts/m398_paired_gate_method.py",
+      "sha256": "bb4fe3a74c6eb3dfe184daafffe4689f52e8d8ca939c15a77815594afc486d73"
+    },
+    "tests": {
+      "path": "mitsake/tests/test_m398_paired_gate.py",
+      "sha256": "0c34de2f4c9eb44fd947e1372e35daa80313a98aabbfa3445794b9c5a7d83344"
+    },
+    "candidate_support": {
+      "path": "mitsake/scripts/m388_candidate_support.py",
+      "sha256": "413de08b2703a160b76ba1f8bfb4de486c9be0e5da8f5f38ba36b9f834490d73"
+    },
+    "root_support": {
+      "path": "mitsake/scripts/m377_paired_sequential_move_identification.py",
+      "sha256": "dade1e601c7a97f926c8f9894b7d6849b81e3500e8e8d522dcf92bc5a25ecd17"
+    },
+    "native_bridge": {
+      "path": "mitsake/scrabble_engine/native_bridge.py",
+      "sha256": "f8ed4f05178ad4ecaaf8ec7dff5f3edab844a424ff33c20f262340c349098a84"
+    },
+    "native_binary": {
+      "path": "mitsake/scrabble_native/target/release/scrabble_native.dll",
+      "sha256": "472a14791633c26d26803f6b5f16da6f14ab4d4a3208ff2dea43ac93d9a275cc"
+    }
+  },
+  "privacy": "No panel metrics, watchdog output, M-397 per-root results, scores, winner, opponent racks, or future draws used."
+}

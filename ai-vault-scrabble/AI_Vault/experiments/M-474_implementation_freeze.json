@@ -1,0 +1,178 @@
+{
+    "experiment":  "M-474",
+    "frozen_at_utc":  "2026-11-12T12:31:45Z",
+    "opponent":  "Macondo v0.13.8 SIMMING_BOT; NWL23; seeded helper; 16 sim threads",
+    "seeds":  [
+                  20268143,
+                  20268144,
+                  20268145,
+                  20268146,
+                  20268147
+              ],
+    "games_per_arm":  5,
+    "root_orders":  [
+                        0,
+                        13
+                    ],
+    "decision_deadline_ms":  1200,
+    "reserve_ms":  300,
+    "warm_native":  true,
+    "master_seed":  "4d34373200000000000000000000000000000000000000000000000000000000",
+    "helper_seed_derivation":  "SHA256(mitsake-macondo-cgp-seed-v1 NUL || master bytes || NUL || CGP.strip UTF-8)",
+    "sim_threads":  16,
+    "candidate_pool":  "equity_score_union",
+    "candidates":  12,
+    "trials":  8,
+    "rollout_depth":  2,
+    "rollout_cap_ms":  1200,
+    "exact_threshold":  6,
+    "keep_completed_action":  true,
+    "combined_cap_seconds":  7200,
+    "artifacts":  [
+                      {
+                          "path":  "ai-vault-scrabble/AI_Vault/experiments/M-474_seeded_pvs_screen_preregistration.md",
+                          "bytes":  3041,
+                          "sha256":  "0de326df3fa4c3f4d6b323166822b2dd97c9892f52c5f2d1592ace589890d997"
+                      },
+                      {
+                          "path":  "ai-vault-scrabble/AI_Vault/experiments/M-474_seed_reservation.md",
+                          "bytes":  591,
+                          "sha256":  "f1d0d896192de99e7ef9c84884a74585a498ced87b66e1f56e2077d84a909e04"
+                      },
+                      {
+                          "path":  "ai-vault-scrabble/AI_Vault/experiments/M-471_warmed_pvs_macondo_screen_results.md",
+                          "bytes":  3557,
+                          "sha256":  "039f6ea2f255f889aea0a74a379e0d8b9993cfae4cf271e542573bf1f3d8add1"
+                      },
+                      {
+                          "path":  "ai-vault-scrabble/AI_Vault/experiments/M-471_runtime_provenance_erratum.md",
+                          "bytes":  2419,
+                          "sha256":  "381f9b2ce8616a61d50c627081d85c31f12d6d3f3c4399016eb141ae6a419d1c"
+                      },
+                      {
+                          "path":  "ai-vault-scrabble/AI_Vault/experiments/M-472_seeded_helper_repro_results.md",
+                          "bytes":  2228,
+                          "sha256":  "3f03c3a3098e65cc26a5410f1b94bdba7be663163aa90d5de38f37406eba7fd7"
+                      },
+                      {
+                          "path":  "ai-vault-scrabble/AI_Vault/experiments/M-473_parallel_seeded_repro_results.md",
+                          "bytes":  1270,
+                          "sha256":  "778ab2179b00c360c018c8875830c327a9b8470abece684c182c8caa2c263223"
+                      },
+                      {
+                          "path":  "ai-vault-scrabble/AI_Vault/experiments/M-472_seeded_helper_repro.json",
+                          "bytes":  871,
+                          "sha256":  "105303bc2c84d8a8aee5a7f6d094fbbb8d58f883ac53333e07c67745c67743c8"
+                      },
+                      {
+                          "path":  "ai-vault-scrabble/AI_Vault/experiments/M-473_parallel_repro.json",
+                          "bytes":  931,
+                          "sha256":  "5707255c3d52acc517ba9a85a95628dbe2586d3ff98ec16efbf058f7da7471a9"
+                      },
+                      {
+                          "path":  "mitsake/scripts/ex043_macondo_panel.py",
+                          "bytes":  30801,
+                          "sha256":  "cbb6b919adc71c347fb294367dbeafc9468ab5e3afc7462448847539f766a1e9"
+                      },
+                      {
+                          "path":  "mitsake/scripts/m474_seeded_macondo_screen_supervisor.py",
+                          "bytes":  6665,
+                          "sha256":  "9137516cdbc0e6937ef76ce6e752e2da95a2590de6c2a32c5d8d9168f2cce7df"
+                      },
+                      {
+                          "path":  "mitsake/scrabble_engine/agents.py",
+                          "bytes":  139306,
+                          "sha256":  "3082bb89bb4bcec283cfa9cadda298692ddccb455e28abe6050a5dc677ddeb30"
+                      },
+                      {
+                          "path":  "mitsake/scrabble_engine/macondo_match.py",
+                          "bytes":  17382,
+                          "sha256":  "9ad0ac5e26b2d0ac838d9d196b80c150f5568b8b61b9895cfbe365a592f802c9"
+                      },
+                      {
+                          "path":  "mitsake/scrabble_engine/macondo_client.py",
+                          "bytes":  8233,
+                          "sha256":  "3be4c206180a6614fe85f854045925b2337d16d6ce244bd7a46a67f22764fbab"
+                      },
+                      {
+                          "path":  "mitsake/scrabble_engine/macondo_opponents.py",
+                          "bytes":  8520,
+                          "sha256":  "a5e25a26516f5ea99f5e0bf65049ceec3cc68c0212409cceebd82692e8877666"
+                      },
+                      {
+                          "path":  "mitsake/scrabble_engine/native_bridge.py",
+                          "bytes":  54803,
+                          "sha256":  "ff4159c1efa3d9ef6babd38d23597e53f084200df2fefade51af86c667e3b55f"
+                      },
+                      {
+                          "path":  "mitsake/scrabble_native/src/endgame.rs",
+                          "bytes":  105418,
+                          "sha256":  "9186105a2b85e982aeaf40a42d20cc798554f2749098db8f7413009281c4a654"
+                      },
+                      {
+                          "path":  "mitsake/scrabble_native/src/search.rs",
+                          "bytes":  337152,
+                          "sha256":  "d8f0bb12b5d1d7d74942f423b00aab0be1e201f219b7a0fb511b60af5ef04332"
+                      },
+                      {
+                          "path":  "mitsake/scrabble_native/src/lib.rs",
+                          "bytes":  74239,
+                          "sha256":  "63c6121f007fba26e9ce3c9f5a979d52fa948dbea2224585d26f4319c9c89187"
+                      },
+                      {
+                          "path":  "mitsake/scrabble_native/target/release/scrabble_native.dll",
+                          "bytes":  2159616,
+                          "sha256":  "961c64b6937f34353ca1a38c83cf45e69f21aab5ba22d9ac9197d35bb1ec6b83"
+                      },
+                      {
+                          "path":  "mitsake/lexicons/nwl23.txt",
+                          "bytes":  2476609,
+                          "sha256":  "fe303b9bee29cfe56415913e8c16bdc7c457631297bb1b74d242b16461dd540b"
+                      },
+                      {
+                          "path":  "mitsake/tests/test_macondo_cgp_bot.py",
+                          "bytes":  6394,
+                          "sha256":  "75fd201c4d494336bb099a6c0f812132f6c08f463ac9dd0bb64e01179ed8805c"
+                      },
+                      {
+                          "path":  "mitsake/tests/test_bench_external.py",
+                          "bytes":  14631,
+                          "sha256":  "f965d10e2592f0039437902437dce7dff69d986d91651c19b06be8d8e60e75e5"
+                      },
+                      {
+                          "path":  ".tools/macondo-cgp-bot-seeded.exe",
+                          "bytes":  39232512,
+                          "sha256":  "e068ae35a64d9536e2f6e5c3a819c891fba80630a864df64ccbe6ae3eb2eb19c"
+                      },
+                      {
+                          "path":  ".tools/macondo-v0.13.8/macondo.exe",
+                          "bytes":  67495424,
+                          "sha256":  "19ebb9088898d76bb34fa419949620e3c6ae23c718fca008905f46b8e3435330"
+                      },
+                      {
+                          "path":  ".tools/macondo-v0.13.8/data/lexica/NWL23.wmp",
+                          "bytes":  128361169,
+                          "sha256":  "214a46d74fb6540fec309c4181b14ebd8f1c019cec76d7373d3c412cb08fc187"
+                      },
+                      {
+                          "path":  ".tools/macondo-v0.13.8/data/lexica/gaddag/NWL23.kwg",
+                          "bytes":  4719596,
+                          "sha256":  "3e74af981fdd974e107283f686da0fe4b7ec84ad0d825d444330c338c33b91ba"
+                      },
+                      {
+                          "path":  "mitsake/cmd/macondo-cgp-bot/main.go",
+                          "bytes":  4811,
+                          "sha256":  "174da073353673b1a7eca74342e6c16f0af1ff5cecf197b5db17680a320cab0e"
+                      },
+                      {
+                          "path":  "mitsake/cmd/macondo-cgp-bot/go.mod",
+                          "bytes":  2498,
+                          "sha256":  "48fd6c01597daa38c136841e93e6ec4e27ddb05191170b13fbf68905c0c62b73"
+                      },
+                      {
+                          "path":  "mitsake/third_party/frand-seedable/frand.go",
+                          "bytes":  7599,
+                          "sha256":  "46c9ee707ef909d0b23a5bcc098e76dfbd5e92307446206847e947a88078d94d"
+                      }
+                  ]
+}

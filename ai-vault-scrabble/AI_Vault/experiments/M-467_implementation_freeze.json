@@ -1,0 +1,99 @@
+{
+    "experiment":  "M-467",
+    "frozen_at_utc":  "2026-11-12T11:24:01Z",
+    "opponent":  "macondo-simming, Macondo v0.13.8, NWL23.kwg, CGP helper SIMMING_BOT",
+    "seeds":  [
+                  20268125,
+                  20268126,
+                  20268127,
+                  20268128,
+                  20268129
+              ],
+    "arms":  [
+                 {
+                     "name":  "control",
+                     "root_order":  0
+                 },
+                 {
+                     "name":  "treatment",
+                     "root_order":  13
+                 }
+             ],
+    "settings":  {
+                     "games":  5,
+                     "trials":  8,
+                     "candidates":  12,
+                     "rollout_depth":  2,
+                     "candidate_pool":  "equity_score_union",
+                     "reply_eval":  "max_score",
+                     "rollout_utility":  "legacy",
+                     "rack_model":  "uniform",
+                     "objective":  "spread",
+                     "exact_threshold":  6,
+                     "decision_deadline_ms":  1200,
+                     "keep_completed_action":  true,
+                     "combined_cap_seconds":  7200
+                 },
+    "artifacts":  [
+                      {
+                          "path":  "ai-vault-scrabble/AI_Vault/experiments/M-467_matched_budget_pvs_macondo_screen_preregistration.md",
+                          "bytes":  3498,
+                          "sha256":  "5eec55154aef78c29ff2a32f5c75c050d7bd90f9a220c30e809d78387b0c1609"
+                      },
+                      {
+                          "path":  "ai-vault-scrabble/AI_Vault/experiments/M-467_seed_reservation.md",
+                          "bytes":  514,
+                          "sha256":  "ef2ced7ef46fa436157fd25ff89ff107ea14002e27443895ac3fd25702feef13"
+                      },
+                      {
+                          "path":  "mitsake/scripts/ex043_macondo_panel.py",
+                          "bytes":  30150,
+                          "sha256":  "215a9df4270a10344f5fe6520e81bfe47c36db7a3ffd85f6dd2336d99ed0c8d3"
+                      },
+                      {
+                          "path":  "mitsake/scrabble_engine/agents.py",
+                          "bytes":  139306,
+                          "sha256":  "3082bb89bb4bcec283cfa9cadda298692ddccb455e28abe6050a5dc677ddeb30"
+                      },
+                      {
+                          "path":  "mitsake/scrabble_engine/macondo_match.py",
+                          "bytes":  17382,
+                          "sha256":  "9ad0ac5e26b2d0ac838d9d196b80c150f5568b8b61b9895cfbe365a592f802c9"
+                      },
+                      {
+                          "path":  "mitsake/scrabble_engine/native_bridge.py",
+                          "bytes":  54803,
+                          "sha256":  "ff4159c1efa3d9ef6babd38d23597e53f084200df2fefade51af86c667e3b55f"
+                      },
+                      {
+                          "path":  "mitsake/scrabble_native/src/endgame.rs",
+                          "bytes":  105418,
+                          "sha256":  "9186105a2b85e982aeaf40a42d20cc798554f2749098db8f7413009281c4a654"
+                      },
+                      {
+                          "path":  "mitsake/scrabble_native/src/lib.rs",
+                          "bytes":  74239,
+                          "sha256":  "63c6121f007fba26e9ce3c9f5a979d52fa948dbea2224585d26f4319c9c89187"
+                      },
+                      {
+                          "path":  ".tools/macondo-v0.13.8/macondo.exe",
+                          "bytes":  67495424,
+                          "sha256":  "19ebb9088898d76bb34fa419949620e3c6ae23c718fca008905f46b8e3435330"
+                      },
+                      {
+                          "path":  ".tools/macondo-cgp-bot-seeded.exe",
+                          "bytes":  39232512,
+                          "sha256":  "e068ae35a64d9536e2f6e5c3a819c891fba80630a864df64ccbe6ae3eb2eb19c"
+                      },
+                      {
+                          "path":  ".tools/macondo-v0.13.8/data/lexica/gaddag/NWL23.kwg",
+                          "bytes":  4719596,
+                          "sha256":  "3e74af981fdd974e107283f686da0fe4b7ec84ad0d825d444330c338c33b91ba"
+                      },
+                      {
+                          "path":  "mitsake/scrabble_native/target/release/scrabble_native.dll",
+                          "bytes":  2159616,
+                          "sha256":  "961c64b6937f34353ca1a38c83cf45e69f21aab5ba22d9ac9197d35bb1ec6b83"
+                      }
+                  ]
+}

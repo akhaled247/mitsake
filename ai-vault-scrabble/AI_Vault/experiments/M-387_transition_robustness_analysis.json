@@ -1,0 +1,217 @@
+{
+  "schema_version": 1,
+  "experiment_id": "M-387",
+  "status": "LEGACY_REGRET_SIGNAL",
+  "interpretation_limit": "Same-state mechanism diagnostic on reused M-386 public positions; no game-strength or promotion inference.",
+  "completion": {
+    "selected_roots": 40,
+    "complete_roots": 31,
+    "incomplete_roots": [
+      {
+        "kind": "timeout",
+        "root_index": 6,
+        "seed": 20266824,
+        "game_index": 5,
+        "turn_index": 15,
+        "reason": "M-387 root exceeded the frozen 240-second cap"
+      },
+      {
+        "kind": "timeout",
+        "root_index": 7,
+        "seed": 20266825,
+        "game_index": 6,
+        "turn_index": 14,
+        "reason": "M-387 root exceeded the frozen 240-second cap"
+      },
+      {
+        "kind": "timeout",
+        "root_index": 16,
+        "seed": 20266834,
+        "game_index": 15,
+        "turn_index": 23,
+        "reason": "M-387 root exceeded the frozen 240-second cap"
+      },
+      {
+        "kind": "timeout",
+        "root_index": 20,
+        "seed": 20266838,
+        "game_index": 19,
+        "turn_index": 15,
+        "reason": "M-387 root exceeded the frozen 240-second cap"
+      },
+      {
+        "kind": "timeout",
+        "root_index": 22,
+        "seed": 20266840,
+        "game_index": 21,
+        "turn_index": 17,
+        "reason": "M-387 root exceeded the frozen 240-second cap"
+      },
+      {
+        "kind": "timeout",
+        "root_index": 24,
+        "seed": 20266842,
+        "game_index": 23,
+        "turn_index": 15,
+        "reason": "M-387 root exceeded the frozen 240-second cap"
+      },
+      {
+        "kind": "timeout",
+        "root_index": 25,
+        "seed": 20266843,
+        "game_index": 24,
+        "turn_index": 16,
+        "reason": "M-387 root exceeded the frozen 240-second cap"
+      },
+      {
+        "kind": "timeout",
+        "root_index": 35,
+        "seed": 20266853,
+        "game_index": 34,
+        "turn_index": 18,
+        "reason": "M-387 root exceeded the frozen 240-second cap"
+      },
+      {
+        "kind": "timeout",
+        "root_index": 38,
+        "seed": 20266856,
+        "game_index": 37,
+        "turn_index": 15,
+        "reason": "M-387 root exceeded the frozen 240-second cap"
+      }
+    ],
+    "completion_count_by_root": 31,
+    "unique_root_ids": 31,
+    "analysis_elapsed_seconds_sum": 4032.471,
+    "root_cap_seconds": 240,
+    "analysis_cap_seconds": 10800,
+    "minimum_complete_roots": 30,
+    "timeout_allowance": 10
+  },
+  "primary": {
+    "contrast": "paired_sequential_minus_independent_uniform_mean_holdout_regret_under_legacy",
+    "mean": -3.8471509593269406,
+    "bootstrap_95": [
+      -6.318288178736067,
+      -1.6334523727691117
+    ],
+    "resamples": 10000,
+    "seed": 3870001,
+    "rule": "mean <= -2 and upper 95% < 0",
+    "passed": true
+  },
+  "secondary_descriptive": {
+    "legal_state_mean_regret_delta": -1.850538945720869,
+    "transition_interaction_legacy_minus_legal_state": -1.9966120136060719,
+    "interaction_bootstrap_95": [
+      -5.098943419089987,
+      0.7824330989017125
+    ]
+  },
+  "methods": {
+    "legacy": {
+      "independent_uniform": {
+        "mean_holdout_regret": 5.07922983957203,
+        "median_holdout_regret": 1.8634765806200448,
+        "oracle_match_rate": 0.3225806451612903,
+        "mean_evaluations": 96.0,
+        "mean_elapsed_seconds": 1.7693477193674734
+      },
+      "paired_uniform": {
+        "mean_holdout_regret": 4.049937246831471,
+        "median_holdout_regret": 2.4393906165350927,
+        "oracle_match_rate": 0.3870967741935484,
+        "mean_evaluations": 96.0,
+        "mean_elapsed_seconds": 1.8436766129152309
+      },
+      "independent_sequential": {
+        "mean_holdout_regret": 3.4148141397422624,
+        "median_holdout_regret": 0.842347660654923,
+        "oracle_match_rate": 0.45161290322580644,
+        "mean_evaluations": 96.0,
+        "mean_elapsed_seconds": 1.790219399995441
+      },
+      "paired_sequential": {
+        "mean_holdout_regret": 1.2320788802450895,
+        "median_holdout_regret": 0.0,
+        "oracle_match_rate": 0.6129032258064516,
+        "mean_evaluations": 96.0,
+        "mean_elapsed_seconds": 1.8039168838651911
+      }
+    },
+    "legal_state": {
+      "independent_uniform": {
+        "mean_holdout_regret": 3.718338212151784,
+        "median_holdout_regret": 0.6868516048416495,
+        "oracle_match_rate": 0.45161290322580644,
+        "mean_evaluations": 96.0,
+        "mean_elapsed_seconds": 1.8277872838455462
+      },
+      "paired_uniform": {
+        "mean_holdout_regret": 3.0753951648974533,
+        "median_holdout_regret": 0.0,
+        "oracle_match_rate": 0.5806451612903226,
+        "mean_evaluations": 96.0,
+        "mean_elapsed_seconds": 1.755235664516447
+      },
+      "independent_sequential": {
+        "mean_holdout_regret": 3.364193931971679,
+        "median_holdout_regret": 0.0587812696758192,
+        "oracle_match_rate": 0.4838709677419355,
+        "mean_evaluations": 96.0,
+        "mean_elapsed_seconds": 1.8011326806304315
+      },
+      "paired_sequential": {
+        "mean_holdout_regret": 1.867799266430915,
+        "median_holdout_regret": 0.0,
+        "oracle_match_rate": 0.5806451612903226,
+        "mean_evaluations": 96.0,
+        "mean_elapsed_seconds": 1.7785925161348837
+      }
+    }
+  },
+  "verification": {
+    "frozen_trace_audit_hashes_match": true,
+    "M310_integrity_passed": true,
+    "complete_roots_at_least_30": true,
+    "incomplete_roots_at_most_10": true,
+    "all_complete_roots_have_exact_96_calls_each_method_transition": true,
+    "holdout_worlds_each_root_transition": 256,
+    "panel_outcomes_or_hidden_racks_used": false
+  },
+  "provenance": {
+    "trace_sha256": "9e19b76bc058db0492570418110d33b795d4e131732f626ffaeb346e50ba2ea6",
+    "audit_sha256": "b443fbc18e7cc006d8b00dc75c75da3c6c31195943d432bade5a3d7183ed3345",
+    "raw_results_sha256": "75ba2f614d3afa0e2980cc03ecea8e62411e2144432e77f4895899abd33032e3",
+    "progress_journal_sha256": "63245dd92c938f5b622e098e44085331ce571b59ed64c839d4a585ef90d31594",
+    "freeze_sha256": "32caedd4f2497883669fefb29adbadec5a11ffbb38539593b48a5f583ff03a3e",
+    "preregistration_markdown_sha256": "eeb799a00b918b55f8606a6e835a6ff04ff337afc8c77b7e5aaf03255e75c134",
+    "preregistration_json_sha256": "48c2055320c93296be0413fac887a9d76eb4648e3fee00dfbb872f17abfbc289",
+    "runner_sha256": "cf7a65a4688511cfac30e346c64026a8719f9ef0effda55fc41132ac406a2148",
+    "bridge_sha256": "f8ed4f05178ad4ecaaf8ec7dff5f3edab844a424ff33c20f262340c349098a84",
+    "frozen_source_file_hashes": {
+      "mitsake/scripts/m387_transition_robustness.py": "cf7a65a4688511cfac30e346c64026a8719f9ef0effda55fc41132ac406a2148",
+      "mitsake/tests/test_m387_transition_robustness.py": "ac317c4d0da535b86ccfa3cb5a6fa1d49600d6c55245d1f6017190f199781069",
+      "mitsake/tests/test_m387_transition_bridge.py": "b2c6c6c03ed9d124cb4c08230e50f98d6312e98f7af100eb00aa0495dac1887e",
+      "mitsake/scrabble_engine/native_bridge.py": "f8ed4f05178ad4ecaaf8ec7dff5f3edab844a424ff33c20f262340c349098a84",
+      "mitsake/scripts/m377_paired_sequential_move_identification.py": "dade1e601c7a97f926c8f9894b7d6849b81e3500e8e8d522dcf92bc5a25ecd17",
+      "mitsake/scripts/m310_live_data_audit.py": "719c2135d712ccce5a6983ea4010f6dc2c3a812dd6dccfb309c1fc9204b5a124",
+      "mitsake/scripts/m310_candidate_audit.py": "bf6af16954ffb99bebd02ad61e1ded91dacc4fa785228ed4aeea69dd08163f7a",
+      "mitsake/scrabble_native/src/lib.rs": "2e797fd1ccb1fd458c8277391319044d64faf123d22d18471a0d54212106090d",
+      "mitsake/scrabble_native/src/search.rs": "7b8c7792f87e0c4d62e6d507fad4f9ab052e63ee50ade8a9b72fe4a213c2be77",
+      "mitsake/scrabble_native/Cargo.toml": "ec209177ac354406c2f55ee8a5b3bd5ec730772fba66717baf31099308bd099e",
+      "mitsake/scrabble_native/Cargo.lock": "56331b9f3330f53bb928de99967b68c6b67ceec335e90e8da6ed4617b85f5c44",
+      "mitsake/pyproject.toml": "41c6379f3d16585bc0181850ed36b9b39c160251e55464debffe360973da23c9",
+      "mitsake/lexicons/nwl23.txt": "fe303b9bee29cfe56415913e8c16bdc7c457631297bb1b74d242b16461dd540b",
+      "mitsake/lexicons/NWL23_ATTRIBUTION.txt": "3085fe9919474a72a94fdc9c01c429114a28f647cfe0fd2604af9be65024808d",
+      "ai-vault-scrabble/AI_Vault/experiments/M-387_transition_robustness_preregistration.md": "eeb799a00b918b55f8606a6e835a6ff04ff337afc8c77b7e5aaf03255e75c134",
+      "ai-vault-scrabble/AI_Vault/experiments/M-387_transition_robustness_preregistration.json": "48c2055320c93296be0413fac887a9d76eb4648e3fee00dfbb872f17abfbc289",
+      "ai-vault-scrabble/AI_Vault/experiments/traces/M-386_observation_20266819.jsonl": "9e19b76bc058db0492570418110d33b795d4e131732f626ffaeb346e50ba2ea6",
+      "ai-vault-scrabble/AI_Vault/experiments/M-310_live_data_audit_20266819_M386.json": "b443fbc18e7cc006d8b00dc75c75da3c6c31195943d432bade5a3d7183ed3345",
+      "mitsake/scrabble_native/target/wheels/scrabble_native-0.1.0-cp313-cp313-win_amd64.whl": "fead573f9d7a592a72a2e5002fdbc566e0ae79c333c367a7e4707913de0db80c",
+      "C:\\Users\\abdul\\AppData\\Local\\Temp\\mitsake-m383-wheel\\scrabble_native\\scrabble_native.cp313-win_amd64.pyd": "472a14791633c26d26803f6b5f16da6f14ab4d4a3208ff2dea43ac93d9a275cc"
+    }
+  },
+  "interpretation": "The registered equal-budget paired-sequential move-regret signal was observed under legacy on 31/40 same-state roots and met the unchanged threshold. The legal_state contrast was weaker descriptively. The bootstrap interval for the transition interaction includes zero, so the apparent transition difference is not established. M-380 remains a failed, small online screen; this result does not reverse it or support game-strength claims.",
+  "reproduction": "From mitsake/: $env:PYTHONPATH=\"C:\\Users\\abdul\\AppData\\Local\\Temp\\mitsake-m383-wheel\"; python scripts/m387_transition_robustness.py --trace ..\\ai-vault-scrabble\\AI_Vault\\experiments\\traces\\M-386_observation_20266819.jsonl --audit ..\\ai-vault-scrabble\\AI_Vault\\experiments\\M-310_live_data_audit_20266819_M386.json --output ..\\ai-vault-scrabble\\AI_Vault\\experiments\\M-387_transition_robustness_results.json"
+}

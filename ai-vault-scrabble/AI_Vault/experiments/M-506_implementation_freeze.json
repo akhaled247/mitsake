@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "experiment_id": "M-506",
+  "status": "FROZEN_BEFORE_COLLECTION",
+  "seed_block": "20269378-20269577 (200 paired seeds; 400 games across four sequential segments)",
+  "collection_cap_seconds": 14400,
+  "preflight": "PASS: corrected technical paired-game smoke on consumed seed 20268578; both games terminal, zero truncations, rack/bag fingerprints matched. Initial attempt failed before a completed game because MACONDO_DEFAULT_LEXICON was omitted; corrected NWL23 binding is frozen.",
+  "macondo_tag": "v0.13.9",
+  "macondo_commit": "8a2a24b",
+  "bot_code": "FAST_ML_BOT",
+  "lexicon": "NWL23",
+  "model": "macondo-tf",
+  "onnxruntime": "1.29.1 CPU",
+  "helper_decision_timeout_seconds": 1.2,
+  "helper_sim_threads": 1,
+  "gomaxprocs": 1,
+  "search_configuration": "M505 EX-182 unchanged: trials=8, candidates=12, rollout_depth=2, rollout_depth_ms_cap=1200, candidate_pool=equity_score_union, reply_eval=max_score, rollout_utility=legacy, depth2 transition=legacy, rack sampling=uniform, allocator=uniform, objective=spread, exact endgame threshold=6",
+  "paired_design": "seat swap plus rack swap for odd game index; hash-audit both agent opening racks and ordered remaining bag; no sample outcome inspection until full pair coverage and fingerprint verification",
+  "preflight_scores_excluded": true,
+  "files": {
+    "docs/plan/benchmark-seeds.md": {
+      "sha256": "da5220d9a5146d9cb332974bbdbf185b102d8dedd6eaaaf536681d5f13123b91",
+      "size_bytes": 187617
+    },
+    "mitsake/scripts/ex043_macondo_panel.py": {
+      "sha256": "6a2e50ff3a52008b2e5d909ad099bf03254b140e2a53d5c103cadab4c8202cd0",
+      "size_bytes": 32457
+    },
+    "mitsake/scripts/m506_analyze_move_order.py": {
+      "sha256": "07a26caeb1007624e4548d7ae3af2d6026fa3a5cf5927fbf18c9524bd53fe4c6",
+      "size_bytes": 7169
+    },
+    "mitsake/scrabble_engine/macondo_match.py": {
+      "sha256": "ac61cfadc51027ae314eb886a9ed56dc458d9b657420d5d8b77a6dc769ce7a0b",
+      "size_bytes": 18772
+    },
+    "mitsake/scrabble_engine/macondo_cgp.py": {
+      "sha256": "e168e5d8d2aa6a88594a877fdb50d8d6dd7899b73d30da553a84f29699c43ebe",
+      "size_bytes": 1679
+    },
+    "mitsake/scrabble_engine/game.py": {
+      "sha256": "67c2c7c0abf4aaf7b029b617668a827097591eb0b5c823d78710f23a8367b96c",
+      "size_bytes": 15541
+    },
+    "mitsake/scrabble_engine/agents.py": {
+      "sha256": "10ac059f8810e7b51ec7181d1df4b5f1c71c75cc3d4e04ba50db5010e9b1da7e",
+      "size_bytes": 140129
+    },
+    "mitsake/scrabble_engine/native_bridge.py": {
+      "sha256": "70dfeeaab9e4edecf65cf694833abd7bc711c51ee32c50930b2943719972bacb",
+      "size_bytes": 55416
+    },
+    "mitsake/lexicons/nwl23.txt": {
+      "sha256": "fe303b9bee29cfe56415913e8c16bdc7c457631297bb1b74d242b16461dd540b",
+      "size_bytes": 2476609
+    },
+    "ai-vault-scrabble/AI_Vault/experiments/M-506_move_order_vs_rack_assignment_preregistration.md": {
+      "sha256": "1c69e224c88888a707c561745e59120106bc3e6e1be8177fb55f3f39f16ec990",
+      "size_bytes": 4668
+    },
+    "ai-vault-scrabble/AI_Vault/experiments/M-505_results.json": {
+      "sha256": "1fbbe30fa8c575da81a85c2a3fd0d7e03741aaaf55189361f45cfff865bd1348",
+      "size_bytes": 87715
+    },
+    ".tools/macondo-v0.13.9/macondo.exe": {
+      "sha256": "25d0cca69144b2f309fdb80ae1d56c311f6a996b06c41b1c1bd52d2c8220e070",
+      "size_bytes": 81399353
+    },
+    ".tools/macondo-v0.13.9/data/lexica/gaddag/NWL23.kwg": {
+      "sha256": "3e74af981fdd974e107283f686da0fe4b7ec84ad0d825d444330c338c33b91ba",
+      "size_bytes": 4719596
+    },
+    ".tools/macondo-v0.13.9/data/lexica/gaddag/NWL23.klv2": {
+      "sha256": "37dea945c29c3773eb4cd5a4117f3d3256c8b548cd3bf3b5ce8a219cb5e0a3fa",
+      "size_bytes": 3667340
+    },
+    ".tools/macondo-v0.13.9/data/strategy/default/models/macondo-tf/1/model.onnx": {
+      "sha256": "0f7f59060f30f3c0f075f628da73d4a0ee01600e41dda54a20c719a0377fa545",
+      "size_bytes": 14712508
+    },
+    ".tools/onnxruntime-v1.29.1/onnxruntime-win-x64-1.29.1/lib/onnxruntime.dll": {
+      "sha256": "69661b4cd486730c1b3daeff339bbedd5cb894658ccc88886474b815fbe23e8b",
+      "size_bytes": 16197944
+    },
+    ".tools/macondo-cgp-bot-v0.13.9-cgo-1p2.exe": {
+      "sha256": "7cae5b03766c291a93920b665a79f4739d152a55a9d3b2e58f86de6dcebf2169",
+      "size_bytes": 40247202
+    },
+    "mitsake/.venv/Lib/site-packages/scrabble_native/scrabble_native.cp313-win_amd64.pyd": {
+      "sha256": "f97e62a186cd622e2f323a86c548a2d3e6d41726b2fe0b23668cb6858d781252",
+      "size_bytes": 2168320
+    }
+  }
+}

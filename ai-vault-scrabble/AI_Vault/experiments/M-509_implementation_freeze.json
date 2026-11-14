@@ -1,0 +1,46 @@
+{
+  "experiment_id": "M-509",
+  "status": "FROZEN_PRE_EVALUATION",
+  "date": "2026-11-13",
+  "hash_algorithm": "SHA-256",
+  "files": {
+    "mitsake/scripts/m509_late_board_cost.py": "d1ab401bda2f5451edf8013f88021524cc002b8ac0dc2567a46a94469f292b7f",
+    "mitsake/scripts/m508_eight_world_accuracy.py": "5a6f68b354aebdebce99c338997a9cfab6764ae6b008da5d2dc0c668982a6989",
+    "mitsake/scrabble_engine/game.py": "67c2c7c0abf4aaf7b029b617668a827097591eb0b5c823d78710f23a8367b96c",
+    "mitsake/scrabble_engine/agents.py": "3c6ac4d59f6c54a2173da5d4f2e1ce2f533dd66b03f47cbd117e89d671231d1c",
+    "mitsake/scrabble_engine/board.py": "418dbf7b346bc37321d3b7d883c233fb1f8f5961874b16e3bc5844b625630d5b",
+    "mitsake/scrabble_engine/moves.py": "8306a58d39e1cc090d46ddec0078e81c67e4e233ec37ac188a3574d8579f5a22",
+    "mitsake/scrabble_engine/tiles.py": "84e67115f418dc058b718207ab5c11ba550745a053bf5b90450b6c75e0166c36",
+    "mitsake/scrabble_engine/lexicon.py": "2c7366125387af1aee779e4f392153e4126d158a0a2b90a1cbce62020082d0e0",
+    "mitsake/scrabble_native/src/search.rs": "284c9e4a13a3e5f7caf61963db8821858ce394874ed0e23c76a0d6652b7f2ca6",
+    "mitsake/scrabble_native/src/lib.rs": "e3b74e27687bb820fd0908de556b19908a0a75ca635d5b2b3aa5fb1b757df78b",
+    "mitsake/scrabble_native/Cargo.toml": "ec209177ac354406c2f55ee8a5b3bd5ec730772fba66717baf31099308bd099e",
+    "mitsake/scrabble_native/Cargo.lock": "56331b9f3330f53bb928de99967b68c6b67ceec335e90e8da6ed4617b85f5c44",
+    "mitsake/lexicons/nwl23.txt": "fe303b9bee29cfe56415913e8c16bdc7c457631297bb1b74d242b16461dd540b",
+    "ai-vault-scrabble/AI_Vault/experiments/M-509_late_board_world_count_cost_preregistration.md": "fed9584474488c11b2c09a3375f4c184777238b78bf95125aa6a3ccda7ee6077",
+    "ai-vault-scrabble/AI_Vault/experiments/M-508_runtime_control_deviation.md": "d8a30675a326ae9d7cf812ef2045187f7303e52daa5858b3d20b6fb2956d1d08",
+    "ai-vault-scrabble/AI_Vault/experiments/M-508_eight_world_accuracy_results.json": "7107ddff600c28ec0fc582d6f01dab173e273085e899870121be887fa9825a66"
+  },
+  "native_extension_binary_sha256": "a723d45a6c0bda2a407ff9d2a114ac09e78a944dc8214c2b66ed6b197238af9f",
+  "runtime": {
+    "python": "3.13.14 (tags/v3.13.14:fd17997, Jun 10 2026, 13:03:48) [MSC v.1944 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26200-SP0"
+  },
+  "procedure": {
+    "state_seed": 5071004,
+    "player": 0,
+    "ply": 18,
+    "hypothetical_rack_seed": 5090009,
+    "world_order_seed": 5090109,
+    "world_counts": [
+      8,
+      16,
+      32,
+      64,
+      128,
+      256
+    ],
+    "total_wall_cap_seconds": 240,
+    "output_contains_move_values": false
+  }
+}

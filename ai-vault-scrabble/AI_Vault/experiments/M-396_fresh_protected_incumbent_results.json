@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "experiment_id": "M-396",
+  "status": "INVALID_ANALYSIS_IDENTITY_MISMATCH_BEFORE_EVALUATOR_CALLS",
+  "interpretation_limit": "No roots extracted; no evaluator calls; no move-regret statistic or strength inference. Collection/M-310 remain valid as public data acquisition only.",
+  "collection_status": "40/40 complete; M-310 pass 40/40; zero exclusions/privacy violations",
+  "failure": "The frozen cloned runner still expected experiment_id M-394 in the input-freeze JSON. The M-396 analysis input freeze correctly identifies M-396; the runner rejected it before _load_roots/evaluator calls. The runner hash from the pre-collection freeze therefore cannot be silently patched and used as M-396.",
+  "replay_policy": "No new seed reservation. The audited M-396 public trace remains available for one preregistered diagnostic replay M-397 because no candidate roots or outcomes were analyzed in M-396. Treat replay as exploratory reused-state evidence, not independent fresh confirmation. No retries or replacement seeds.",
+  "artifacts": {
+    "collection_results": "M-396_fresh_protected_incumbent_collection_results.json",
+    "analysis_input_freeze": "M-396_analysis_input_freeze.json",
+    "trace": "traces/M-396_observation_20266940.jsonl",
+    "audit": "M-310_live_data_audit_20266940_M396.json"
+  }
+}

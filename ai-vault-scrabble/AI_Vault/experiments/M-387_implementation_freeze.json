@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "experiment_id": "M-387",
+  "status": "FROZEN_BEFORE_EVALUATOR_CALLS",
+  "freeze_utc": "2026-11-09T13:07:26Z",
+  "git_revision": "d274889",
+  "source_experiment": "M-386",
+  "transitions": [
+    "legacy",
+    "legal_state"
+  ],
+  "files": {
+    "mitsake/scripts/m387_transition_robustness.py": "cf7a65a4688511cfac30e346c64026a8719f9ef0effda55fc41132ac406a2148",
+    "mitsake/tests/test_m387_transition_robustness.py": "ac317c4d0da535b86ccfa3cb5a6fa1d49600d6c55245d1f6017190f199781069",
+    "mitsake/tests/test_m387_transition_bridge.py": "b2c6c6c03ed9d124cb4c08230e50f98d6312e98f7af100eb00aa0495dac1887e",
+    "mitsake/scrabble_engine/native_bridge.py": "f8ed4f05178ad4ecaaf8ec7dff5f3edab844a424ff33c20f262340c349098a84",
+    "mitsake/scripts/m377_paired_sequential_move_identification.py": "dade1e601c7a97f926c8f9894b7d6849b81e3500e8e8d522dcf92bc5a25ecd17",
+    "mitsake/scripts/m310_live_data_audit.py": "719c2135d712ccce5a6983ea4010f6dc2c3a812dd6dccfb309c1fc9204b5a124",
+    "mitsake/scripts/m310_candidate_audit.py": "bf6af16954ffb99bebd02ad61e1ded91dacc4fa785228ed4aeea69dd08163f7a",
+    "mitsake/scrabble_native/src/lib.rs": "2e797fd1ccb1fd458c8277391319044d64faf123d22d18471a0d54212106090d",
+    "mitsake/scrabble_native/src/search.rs": "7b8c7792f87e0c4d62e6d507fad4f9ab052e63ee50ade8a9b72fe4a213c2be77",
+    "mitsake/scrabble_native/Cargo.toml": "ec209177ac354406c2f55ee8a5b3bd5ec730772fba66717baf31099308bd099e",
+    "mitsake/scrabble_native/Cargo.lock": "56331b9f3330f53bb928de99967b68c6b67ceec335e90e8da6ed4617b85f5c44",
+    "mitsake/pyproject.toml": "41c6379f3d16585bc0181850ed36b9b39c160251e55464debffe360973da23c9",
+    "mitsake/lexicons/nwl23.txt": "fe303b9bee29cfe56415913e8c16bdc7c457631297bb1b74d242b16461dd540b",
+    "mitsake/lexicons/NWL23_ATTRIBUTION.txt": "3085fe9919474a72a94fdc9c01c429114a28f647cfe0fd2604af9be65024808d",
+    "ai-vault-scrabble/AI_Vault/experiments/M-387_transition_robustness_preregistration.md": "eeb799a00b918b55f8606a6e835a6ff04ff337afc8c77b7e5aaf03255e75c134",
+    "ai-vault-scrabble/AI_Vault/experiments/M-387_transition_robustness_preregistration.json": "48c2055320c93296be0413fac887a9d76eb4648e3fee00dfbb872f17abfbc289",
+    "ai-vault-scrabble/AI_Vault/experiments/traces/M-386_observation_20266819.jsonl": "9e19b76bc058db0492570418110d33b795d4e131732f626ffaeb346e50ba2ea6",
+    "ai-vault-scrabble/AI_Vault/experiments/M-310_live_data_audit_20266819_M386.json": "b443fbc18e7cc006d8b00dc75c75da3c6c31195943d432bade5a3d7183ed3345",
+    "mitsake/scrabble_native/target/wheels/scrabble_native-0.1.0-cp313-cp313-win_amd64.whl": "fead573f9d7a592a72a2e5002fdbc566e0ae79c333c367a7e4707913de0db80c",
+    "C:\\Users\\abdul\\AppData\\Local\\Temp\\mitsake-m383-wheel\\scrabble_native\\scrabble_native.cp313-win_amd64.pyd": "472a14791633c26d26803f6b5f16da6f14ab4d4a3208ff2dea43ac93d9a275cc"
+  },
+  "missing_expected_files": [],
+  "notes": "Same-state transition/allocator diagnostic. The M-386 panel and root-result JSON are explicitly not inputs and are not included. Freeze covers only the M-386 public trace, M-310 integrity audit, selector/evaluator code, release extension, NWL23, tests, and this preregistration."
+}

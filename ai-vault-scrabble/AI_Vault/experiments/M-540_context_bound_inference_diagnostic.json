@@ -1,0 +1,125 @@
+{
+  "experiment_id": "M-540",
+  "classification": "single-opened-state source mechanism diagnostic",
+  "helper_sha256": "4dad1acd443fee263000a9ea1d7c5ac0c65cd754e924087cdf643a2a0a0fddfd",
+  "deadlines_seconds": [
+    3,
+    6,
+    12
+  ],
+  "inference_budget": 10,
+  "fixed_seed": "2fa13e9be3008246a0f0a50758986be0721844adc317cb0313e69f549ae0f6be",
+  "timeout_seconds": 20.0,
+  "combined_cap_seconds": 75.0,
+  "rows": [
+    {
+      "deadline_seconds": 3,
+      "preflight_parity": "HISTORY_PARITY: PASS events=9 onturn=0 bag=54",
+      "parity_exact": true,
+      "preflight_rc": 0,
+      "return_code": 0,
+      "timed_out": false,
+      "process_wall_seconds": 3.242153000086546,
+      "telemetry": {
+        "bestplay_elapsed_ns": 3162492700,
+        "context_error": "context deadline exceeded",
+        "inferred_racks": 265,
+        "inference": {
+          "enabled": true,
+          "prepare_attempted": true,
+          "infer_attempted": true,
+          "infer_elapsed_nanos": 3028432300,
+          "sim_count": 5,
+          "exhaustive_total": 0,
+          "posterior_racks": 265,
+          "posterior_complete": true
+        },
+        "details": "1) 12L (I)N (68.5%)  2)  B3 TRANCES (65.2%)  3) 13H CANT(L)E (60.7%)  4) 13F CENTRA(L)S (56.1%)  ; iters = 1",
+        "true_leave_score": {
+          "in_posterior": true,
+          "leaves": 265,
+          "lift_bits": -1.2785499681325425,
+          "measured": false,
+          "posterior": 0.002304456220241591,
+          "prior": 0.005590496156533881,
+          "rank": 135
+        }
+      },
+      "stdout": "HISTORY_PARITY: PASS events=9 onturn=0 bag=54\nMETRICS_JSON:{\"bestplay_elapsed_ns\":3162492700,\"context_error\":\"context deadline exceeded\",\"inferred_racks\":265,\"inference\":{\"enabled\":true,\"prepare_attempted\":true,\"infer_attempted\":true,\"infer_elapsed_nanos\":3028432300,\"sim_count\":5,\"exhaustive_total\":0,\"posterior_racks\":265,\"posterior_complete\":true},\"details\":\"1) 12L (I)N (68.5%)  2)  B3 TRANCES (65.2%)  3) 13H CANT(L)E (60.7%)  4) 13F CENTRA(L)S (56.1%)  ; iters = 1\",\"true_leave_score\":{\"in_posterior\":true,\"leaves\":265,\"lift_bits\":-1.2785499681325425,\"measured\":false,\"posterior\":0.002304456220241591,\"prior\":0.005590496156533881,\"rank\":135}}\nPLAY: 12L .N\n",
+      "stderr": ""
+    },
+    {
+      "deadline_seconds": 6,
+      "preflight_parity": "HISTORY_PARITY: PASS events=9 onturn=0 bag=54",
+      "parity_exact": true,
+      "preflight_rc": 0,
+      "return_code": 0,
+      "timed_out": false,
+      "process_wall_seconds": 6.25728529994376,
+      "telemetry": {
+        "bestplay_elapsed_ns": 6195628500,
+        "context_error": "context deadline exceeded",
+        "inferred_racks": 265,
+        "inference": {
+          "enabled": true,
+          "prepare_attempted": true,
+          "infer_attempted": true,
+          "infer_elapsed_nanos": 6065529700,
+          "sim_count": 10,
+          "exhaustive_total": 0,
+          "posterior_racks": 265,
+          "posterior_complete": true
+        },
+        "details": "1) 11K C(U)R (68.4%)  2) 15J TR(A)NCE (67.9%)  3) (exch CN) (66.2%)  4) 11J CR(U) (64.3%)  ; iters = 1",
+        "true_leave_score": {
+          "in_posterior": true,
+          "leaves": 265,
+          "lift_bits": 0.9152963654252059,
+          "measured": false,
+          "posterior": 0.010543432309627605,
+          "prior": 0.005590496156533881,
+          "rank": 15
+        }
+      },
+      "stdout": "HISTORY_PARITY: PASS events=9 onturn=0 bag=54\nMETRICS_JSON:{\"bestplay_elapsed_ns\":6195628500,\"context_error\":\"context deadline exceeded\",\"inferred_racks\":265,\"inference\":{\"enabled\":true,\"prepare_attempted\":true,\"infer_attempted\":true,\"infer_elapsed_nanos\":6065529700,\"sim_count\":10,\"exhaustive_total\":0,\"posterior_racks\":265,\"posterior_complete\":true},\"details\":\"1) 11K C(U)R (68.4%)  2) 15J TR(A)NCE (67.9%)  3) (exch CN) (66.2%)  4) 11J CR(U) (64.3%)  ; iters = 1\",\"true_leave_score\":{\"in_posterior\":true,\"leaves\":265,\"lift_bits\":0.9152963654252059,\"measured\":false,\"posterior\":0.010543432309627605,\"prior\":0.005590496156533881,\"rank\":15}}\nPLAY: 11K C.R\n",
+      "stderr": ""
+    },
+    {
+      "deadline_seconds": 12,
+      "preflight_parity": "HISTORY_PARITY: PASS events=9 onturn=0 bag=54",
+      "parity_exact": true,
+      "preflight_rc": 0,
+      "return_code": 0,
+      "timed_out": false,
+      "process_wall_seconds": 12.100092199863866,
+      "telemetry": {
+        "bestplay_elapsed_ns": 12037217300,
+        "context_error": "context deadline exceeded",
+        "inferred_racks": 265,
+        "inference": {
+          "enabled": true,
+          "prepare_attempted": true,
+          "infer_attempted": true,
+          "infer_elapsed_nanos": 6413641400,
+          "sim_count": 10,
+          "exhaustive_total": 0,
+          "posterior_racks": 265,
+          "posterior_complete": true
+        },
+        "details": "1) 13F CENTRA(L)S (54.8%)  2)  B3 TRANCES (45.1%)  3) 15K T(A)CAN (35.1%)  4) 10L (Q)AT (34.9%)  ; iters = 59",
+        "true_leave_score": {
+          "in_posterior": true,
+          "leaves": 265,
+          "lift_bits": 0.9152963654252059,
+          "measured": false,
+          "posterior": 0.010543432309627605,
+          "prior": 0.005590496156533881,
+          "rank": 15
+        }
+      },
+      "stdout": "HISTORY_PARITY: PASS events=9 onturn=0 bag=54\nMETRICS_JSON:{\"bestplay_elapsed_ns\":12037217300,\"context_error\":\"context deadline exceeded\",\"inferred_racks\":265,\"inference\":{\"enabled\":true,\"prepare_attempted\":true,\"infer_attempted\":true,\"infer_elapsed_nanos\":6413641400,\"sim_count\":10,\"exhaustive_total\":0,\"posterior_racks\":265,\"posterior_complete\":true},\"details\":\"1) 13F CENTRA(L)S (54.8%)  2)  B3 TRANCES (45.1%)  3) 15K T(A)CAN (35.1%)  4) 10L (Q)AT (34.9%)  ; iters = 59\",\"true_leave_score\":{\"in_posterior\":true,\"leaves\":265,\"lift_bits\":0.9152963654252059,\"measured\":false,\"posterior\":0.010543432309627605,\"prior\":0.005590496156533881,\"rank\":15}}\nPLAY: 13F CENTRA.S\n",
+      "stderr": ""
+    }
+  ],
+  "elapsed_seconds": 21.842039400013164
+}

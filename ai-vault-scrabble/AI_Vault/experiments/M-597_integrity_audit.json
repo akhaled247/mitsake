@@ -1,0 +1,114 @@
+{
+  "experiment_id": "M-597",
+  "analysis_correction": {
+    "script": "mitsake/scripts/m597_capfill_ex182_analysis_integrity_correction.py",
+    "sha256": "f9cd7698e4c6452a3d96569d7adf3a9f7d0c168632f79aa2086c1443f98e4bed",
+    "amendment_note": "ai-vault-scrabble/AI_Vault/experiments/M-597_integrity_analysis_correction.md",
+    "amendment_note_sha256": "88a5d1ef3344ed3f3d752fc94b3c70d0381aa13e29881576ea3c6636bcdfdf76",
+    "reason": "The frozen analyzer equated configured candidate capacity with per-position legal root count and prohibited the single in-flight cap-crossing fallback allowed by preregistration. This correction checks actual root-count/vector agreement and permits at most one accounted fallback on a cap-hit cap-fill decision; it does not change thresholds."
+  },
+  "frozen_hash_failures": [],
+  "arms": {
+    "control": {
+      "checks": {
+        "five_scheduled_games": true,
+        "exact_seed_set": true,
+        "terminal_games": true,
+        "zero_truncations": true,
+        "candidate_pool": true,
+        "official_cap": true,
+        "no_total_decision_deadline": true,
+        "no_reserve": true,
+        "no_cooperative_override": true,
+        "court_settings": true,
+        "pinned_opponent": true,
+        "clean_log": true
+      },
+      "error_log_matches": {
+        "error": 0,
+        "failed": 0,
+        "failure": 0,
+        "timeout": 0,
+        "panic": 0,
+        "traceback": 0
+      },
+      "seeds": [
+        20270273,
+        20270274,
+        20270275,
+        20270276,
+        20270277
+      ],
+      "pass": true
+    },
+    "fixed96": {
+      "checks": {
+        "five_scheduled_games": true,
+        "exact_seed_set": true,
+        "terminal_games": true,
+        "zero_truncations": true,
+        "candidate_pool": true,
+        "official_cap": true,
+        "no_total_decision_deadline": true,
+        "no_reserve": true,
+        "no_cooperative_override": true,
+        "court_settings": true,
+        "pinned_opponent": true,
+        "clean_log": true
+      },
+      "error_log_matches": {
+        "error": 0,
+        "failed": 0,
+        "failure": 0,
+        "timeout": 0,
+        "panic": 0,
+        "traceback": 0
+      },
+      "seeds": [
+        20270273,
+        20270274,
+        20270275,
+        20270276,
+        20270277
+      ],
+      "pass": true
+    },
+    "capfill": {
+      "checks": {
+        "five_scheduled_games": true,
+        "exact_seed_set": true,
+        "terminal_games": true,
+        "zero_truncations": true,
+        "candidate_pool": true,
+        "official_cap": true,
+        "no_total_decision_deadline": true,
+        "no_reserve": true,
+        "no_cooperative_override": true,
+        "court_settings": true,
+        "pinned_opponent": true,
+        "clean_log": true
+      },
+      "error_log_matches": {
+        "error": 0,
+        "failed": 0,
+        "failure": 0,
+        "timeout": 0,
+        "panic": 0,
+        "traceback": 0
+      },
+      "seeds": [
+        20270273,
+        20270274,
+        20270275,
+        20270276,
+        20270277
+      ],
+      "pass": true
+    }
+  },
+  "combined_panel_wall_seconds": 794.150921799941,
+  "combined_wall_cap_seconds": 7200,
+  "visit_accounting_clean": true,
+  "integrity_passed": true,
+  "outcome_analysis_permitted": true
+}

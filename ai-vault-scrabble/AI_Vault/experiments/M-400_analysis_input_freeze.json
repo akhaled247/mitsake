@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "experiment_id": "M-400",
+  "purpose": "post-M310 analysis input and evaluator code freeze, before root extraction/evaluator calls",
+  "inputs": {
+    "trace": "2d53c2ef7dbb3a557ccd6307ddb98adc9d42d7ac5856e01b13a3f82610cafaa6",
+    "audit": "76db20eaa0c1fb2a744523921d570399e7ce0f562e25c28aba39538ff9e9adee"
+  },
+  "runner_sha256": "589c61fc9233ef8b13d031b593f4e0d18bb4d84354abf4b672dc995d1db0fd47",
+  "worker_sha256": "10a37d57e5d9ff53a12a2b1378322adbd42fd2d3b9d1cf093b0312810acf918e",
+  "frozen_files": {
+    "trace": {
+      "path": "ai-vault-scrabble\\AI_Vault\\experiments\\traces\\M-400_observation_20267020.jsonl",
+      "sha256": "2d53c2ef7dbb3a557ccd6307ddb98adc9d42d7ac5856e01b13a3f82610cafaa6"
+    },
+    "audit": {
+      "path": "ai-vault-scrabble\\AI_Vault\\experiments\\M-310_live_data_audit_20267020_M400.json",
+      "sha256": "76db20eaa0c1fb2a744523921d570399e7ce0f562e25c28aba39538ff9e9adee"
+    },
+    "preregistration": {
+      "path": "ai-vault-scrabble\\AI_Vault\\experiments\\M-400_two-finalist_evidence_preregistration.json",
+      "sha256": "cb092a47838407655250d5ba5415c3e082ac16459a78f7be11da8a51910a5000"
+    },
+    "runner": {
+      "path": "mitsake/scripts/m400_fresh_trace_analysis.py",
+      "sha256": "589c61fc9233ef8b13d031b593f4e0d18bb4d84354abf4b672dc995d1db0fd47"
+    },
+    "worker": {
+      "path": "mitsake/scripts/m400_protected_worker.py",
+      "sha256": "10a37d57e5d9ff53a12a2b1378322adbd42fd2d3b9d1cf093b0312810acf918e"
+    },
+    "method": {
+      "path": "mitsake/scripts/m400_two_finalist_method.py",
+      "sha256": "99bb097bc8d71986bfbe0c2fe833b5ea2472ec050229392f6277384728de98be"
+    },
+    "tests": {
+      "path": "mitsake/tests/test_m400_two_finalist_gate.py",
+      "sha256": "8c9d75d541b697084bf5905b4610299904cb2ef0343b0e423c1469dbaa4c9795"
+    },
+    "candidate_support": {
+      "path": "mitsake/scripts/m388_candidate_support.py",
+      "sha256": "413de08b2703a160b76ba1f8bfb4de486c9be0e5da8f5f38ba36b9f834490d73"
+    },
+    "root_support": {
+      "path": "mitsake/scripts/m377_paired_sequential_move_identification.py",
+      "sha256": "dade1e601c7a97f926c8f9894b7d6849b81e3500e8e8d522dcf92bc5a25ecd17"
+    },
+    "native_bridge": {
+      "path": "mitsake/scrabble_engine/native_bridge.py",
+      "sha256": "f8ed4f05178ad4ecaaf8ec7dff5f3edab844a424ff33c20f262340c349098a84"
+    },
+    "native_extension": {
+      "path": "mitsake/.venv/Lib/site-packages/scrabble_native/scrabble_native.cp313-win_amd64.pyd",
+      "sha256": "13f62979015b316690c8fc185604088da9539d24dd5907c5963cb0794cc5ae26"
+    },
+    "audit_code": {
+      "path": "mitsake/scripts/m310_live_data_audit.py",
+      "sha256": "719c2135d712ccce5a6983ea4010f6dc2c3a812dd6dccfb309c1fc9204b5a124"
+    }
+  },
+  "integrity_gate": {
+    "m310_pass": true,
+    "scheduled_games": 40,
+    "valid_games": 40,
+    "excluded": 0,
+    "privacy_violations": 0
+  },
+  "privacy": "Method loads only public trace and integrity audit; panel outcomes, score/winner, hidden rack/future draw and prior experiment returns are not method inputs."
+}

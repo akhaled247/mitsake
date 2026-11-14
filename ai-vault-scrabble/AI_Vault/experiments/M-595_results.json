@@ -1,0 +1,72 @@
+{
+  "experiment_id": "M-595",
+  "integrity_passed": true,
+  "treatment": {
+    "mean_spread": 58.4,
+    "spread_ci95": [
+      11.329835987002063,
+      105.47016401299794
+    ],
+    "wins": 12,
+    "draws": 0,
+    "losses": 8,
+    "score_rate": 0.6,
+    "games": 20,
+    "depth2_trials_full_total": 21646,
+    "depth2_trials_fallback_total": 38,
+    "decisions": 233,
+    "decision_overruns": 0,
+    "max_decision_wall_ms": 1984.4867999199778,
+    "wall_seconds": 939.9769466000143
+  },
+  "control": {
+    "mean_spread": 85.25,
+    "spread_ci95": [
+      24.36037977143438,
+      146.1396202285656
+    ],
+    "wins": 13,
+    "draws": 0,
+    "losses": 7,
+    "score_rate": 0.65,
+    "games": 20,
+    "depth2_trials_full_total": 26900,
+    "decisions": 239,
+    "decision_overruns": 0,
+    "max_decision_wall_ms": 1969.1937000025064,
+    "wall_seconds": 1027.5565955999773
+  },
+  "paired_treatment_minus_control": {
+    "mean": -26.85,
+    "positive_pairs": 6,
+    "negative_pairs": 12,
+    "per_seed": {
+      "20270233": -130.0,
+      "20270234": -174.0,
+      "20270235": -181.0,
+      "20270236": -96.0,
+      "20270237": 92.0,
+      "20270238": 42.0,
+      "20270239": -102.0,
+      "20270240": 21.0,
+      "20270241": -29.0,
+      "20270242": 0.0,
+      "20270243": -38.0,
+      "20270244": -145.0,
+      "20270245": 350.0,
+      "20270246": -270.0,
+      "20270247": 217.0,
+      "20270248": 0.0,
+      "20270249": -32.0,
+      "20270250": 8.0,
+      "20270251": -46.0,
+      "20270252": -24.0
+    }
+  },
+  "official_significant_win_gate": true,
+  "official_gate_threshold": {
+    "mean_spread_at_least": 8,
+    "spread_ci95_lower_greater_than": 0
+  },
+  "promotion_claim": false
+}

@@ -1,0 +1,68 @@
+{
+  "experiment_id": "M-536",
+  "status": "FROZEN_PRE_EVALUATION",
+  "date": "2026-11-13",
+  "sha256": {
+    "ai-vault-scrabble/AI_Vault/experiments/M-536_rangefinder_direct_telemetry_preregistration.md": "854a748abeaa15a3e14e9dd93e8a74361ec4fadb1cb075ce86b3fac85c172bb0",
+    "mitsake/scripts/m536_rangefinder_direct_telemetry.py": "d59fc5eae862633e6a7078e48e3fef6e48a3552f1c59777f2facbf9d6b807de6",
+    "mitsake/scripts/m531_macondo_bot_inventory_audit.py": "8b851ed961cccb50d4da513abbbb25178036d89dfcf47c28e4a8c6107beb9ec7",
+    "mitsake/scripts/m535_later_state_inference_budget_feasibility.py": "d81d8b0ec7747760211d0edbd1ae0d989ed968141e987344e7ccc30938433806",
+    "mitsake/cmd/macondo-cgp-bot-v0.13.9-rangefinder-telemetry/main.go": "9dfd0963f6227695859cdb0652e0631a4898cb56ced323641b8dacd58cb4be8e",
+    "mitsake/cmd/macondo-cgp-bot-v0.13.9-rangefinder-telemetry/go.mod": "6718e05ac9cb796d130c30f76c6003bf22fc082d9ae87fdff848dfc66d42a6a6",
+    "mitsake/cmd/macondo-cgp-bot-v0.13.9-rangefinder-telemetry/go.sum": "792fdf1ff165a87c6623f6bae02b668adf33e60aacd80dfedb92d18c783ca620",
+    "mitsake/cmd/macondo-cgp-bot-v0.13.9-rangefinder-telemetry/main_test.go": "5fd4aa6ff6f025e981490723e09aed476357ffda21020bbdd7c2d9046275b28d",
+    ".tools/macondo-v0.13.9-rangefinder-telemetry/go.mod": "941acc1f885426ea1624b74848063140909fa83f08612edec9e85542eb602956",
+    ".tools/macondo-v0.13.9-rangefinder-telemetry/ai/bot/bot_player.go": "e040f778d204af4f6545575404b4418f1750e3bfd65e26502fa3a6ecdf32fec6",
+    ".tools/macondo-v0.13.9-rangefinder-telemetry/ai/bot/elite.go": "73ae82f0aacc5c00900ccfc857addeacec37ece02e64c8fb9da06469063e8303",
+    ".tools/macondo-cgp-bot-v0.13.9-rangefinder-telemetry.exe": "291128c86a9f78ded4794ef66bc773583a09a20678d3b9a3cf572557a2960d98",
+    ".tools/onnxruntime-v1.29.1/onnxruntime-win-x64-1.29.1/lib/onnxruntime.dll": "69661b4cd486730c1b3daeff339bbedd5cb894658ccc88886474b815fbe23e8b",
+    "ai-vault-scrabble/AI_Vault/experiments/M-530_panel.jsonl": "e765bbc3cfc99e8a043d676ac609289049d6ac145cf7babb1b049bc91d1835ec",
+    "ai-vault-scrabble/AI_Vault/experiments/M-532_macondo_inference_budget_probe.json": "266a6686cda9b284b5237b38037061519afdba55dc2640b5feb4b17f647e3387",
+    "ai-vault-scrabble/AI_Vault/experiments/M-535_later_state_inference_budget_feasibility.json": "d52321e0cae8b1d985af9993decb466cbb8084e3f6b60d5102c1d591228ce7a7",
+    "ai-vault-scrabble/AI_Vault/experiments/M-535_implementation_freeze.json": "db8485ea77da4353399fc8ca0cc1b952a98770a0844347bd12418c1a7d216e64"
+  },
+  "positions": {
+    "early": {
+      "game_index": 0,
+      "seed": 20269678,
+      "turn_index": 5,
+      "search_plays_before": 3,
+      "bag_count": 65,
+      "cgp_sha256": "cbde549f48c708872d1c7e579e6b1ff5357b8d45727e328c437adfc710dbb60e"
+    },
+    "later": {
+      "seed": 20269678,
+      "game_index": 0,
+      "turn_index": 9,
+      "search_plays_before": 5,
+      "previous_search_tiles": 5,
+      "bag_count": 47,
+      "cgp_sha256": "d818b7779b9de8b769b69525d5874a2f2e69ec84ac921a17f7d99578ededacf2"
+    }
+  },
+  "module": {
+    "path": "github.com/domino14/macondo@v0.13.9",
+    "tag_commit": "8a2a24b89445e52162b37ff850e2c1f944fca797"
+  },
+  "budgets": [
+    50,
+    100,
+    200
+  ],
+  "repeats_per_state_budget": 2,
+  "fixed_seed": "same M532 SHA256-derived seed",
+  "decision_context_seconds": 3,
+  "per_call_timeout_seconds": 15,
+  "combined_wall_cap_seconds": 240,
+  "build": {
+    "go": "go1.27.2",
+    "CGO_ENABLED": 1,
+    "compiler": "MSYS2 UCRT64 GCC 16.2"
+  },
+  "verification": {
+    "go_test": "passed",
+    "python_py_compile": "passed",
+    "go_build": "passed"
+  },
+  "integrity_gate": "all frozen hashes match and telemetry fields reconcile with LastInferenceCount"
+}

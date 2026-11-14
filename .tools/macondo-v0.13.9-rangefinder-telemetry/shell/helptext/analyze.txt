@@ -1,0 +1,96 @@
+analyze [options] - Analyze every move in a loaded game
+
+Example:
+    analyze
+    analyze -player 0
+    analyze -player "nickname"
+    analyze -force
+    analyze -json /tmp/result.json
+
+This command analyzes every move in the currently loaded game, comparing the
+played move to the optimal move using phase-appropriate analysis:
+  - Early/mid game (>7 tiles in bag): Monte Carlo simulation
+  - Early pre-endgame (2-7 tiles in bag): More thorough simulation
+  - Pre-endgame (1 tile in bag): PEG solver
+  - Endgame (0 tiles in bag): Negamax solver
+
+The analysis shows:
+  - The move that was played vs the optimal move
+  - Win probability loss (or spread loss in endgame)
+  - Phony detection and missed challenges
+  - Per-player accuracy statistics
+
+Note: This command requires a game to be loaded. Use `load` to load a GCG file
+or `load woogles <game-id>` to load a game from Woogles. To analyze many games
+at once without loading each one, use `analyze-batch`, which also accepts a
+folder and analyzes every .gcg file in it.
+
+When a game was loaded from a known source (Woogles, cross-tables, a file
+path, or a web URL), the analysis is automatically saved to the local store
+so it can be revisited later with `analyze-view` or listed with
+`analyze-browse`. If an analysis already exists for that game, you will see
+a warning; use -force to overwrite it.
+
+Options:
+
+    -player 0
+
+    Analyze only moves by player 0 (the first player). This can speed up
+    analysis if you're only interested in one player's performance.
+
+    -player 1
+
+    Analyze only moves by player 1 (the second player).
+
+    -player "name"
+
+    Analyze only moves by the named player. The name is matched, ignoring
+    case, against both the GCG nickname and the full name (a GCG player line
+    is `#player1 <nickname> <full name>`, so a name with a space in it can
+    only be the full name). If neither player matches, the command fails
+    instead of analyzing nothing.
+
+    -json <file>
+
+    Write the full analysis result as a JSON file to <file>. This is in
+    addition to (not instead of) the normal text output and store saving.
+
+    -force
+
+    Overwrite an existing stored analysis for this game. Without this flag
+    the command skips saving and prints a warning if the game was already
+    analyzed.
+
+Output:
+
+The command produces a table showing:
+  - Turn number
+  - Player name
+  - Rack
+  - Played move
+  - Optimal move
+  - Win% loss (or spread loss in endgame)
+  - Game phase (Early, EarlyPE, PEG, or Endgame)
+  - Notes (phony warnings, missed challenges, etc.)
+
+Followed by a summary table showing per-player statistics:
+  - Total turns played
+  - Number of optimal moves
+  - Average win% loss
+  - Average spread loss
+  - Mistake Index
+
+The analysis automatically detects phonies by checking words against the
+lexicon and flags unchallenged phonies and missed challenges.
+
+Mistake Index:
+
+0.2 pts for a small mistake, 0.5 pts for a medium mistake, 1.0 pts for a
+large mistake.
+
+You can read more about the Mistake Index here:
+https://nbaniac.com/odds-overview
+
+Thanks to Joey Krafchick for his methodology.
+
+See also: analyze-turn, analyze-batch, analyze-browse, analyze-view

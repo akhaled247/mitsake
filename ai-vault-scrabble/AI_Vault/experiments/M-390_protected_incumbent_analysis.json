@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "experiment_id": "M-390",
+  "status": "INCONCLUSIVE_EXECUTION_CAP",
+  "interpretation_limit": "Protected-incumbent method was not evaluated on any complete root; no estimate or hypothesis inference.",
+  "completion": {
+    "selected_roots": 40,
+    "complete_roots": 0,
+    "timeouts": 3,
+    "not_started_after_analysis_cap": 37,
+    "minimum_complete_roots": 30,
+    "root_cap_seconds": 120,
+    "analysis_cap_seconds": 7200,
+    "errors": 0
+  },
+  "primary": {
+    "mean": null,
+    "bootstrap_95": null,
+    "signal_observed": false,
+    "reason": "No complete roots."
+  },
+  "verification": {
+    "focused_tests_passed_before_freeze": true,
+    "source_inputs_hash_match": true,
+    "panel_outcomes_or_hidden_racks_used": false,
+    "primary_computable": false
+  },
+  "provenance": {
+    "trace_sha256": "9e19b76bc058db0492570418110d33b795d4e131732f626ffaeb346e50ba2ea6",
+    "audit_sha256": "b443fbc18e7cc006d8b00dc75c75da3c6c31195943d432bade5a3d7183ed3345",
+    "raw_result_sha256": "7c8c1aeec4df13df6ebe7bee761f15655ab4e75a1f97443c1a3bdb85f23a7465",
+    "progress_sha256": "e308f14984f773d0d618c2bf375105957bf03d2b67791500076b71c4f0ff6027",
+    "freeze_sha256": "ea387fff2589409d1b87b524a92e6f0eadfd1432fd503fdf33eb3c7b74d99640",
+    "preregistration_json_sha256": "2388b03185f119c4fb440323114a1adc1322660a2ef81112e4eba80c3a6e6779",
+    "preregistration_markdown_sha256": "52dedb0153bdec39242f89a7c3e168605c340c35df21fea224d681a2b326c253",
+    "runner_sha256": "32d5cacff67fa75eed7066e673d69d718e27b790390e27d52b2f081be8089582",
+    "test_sha256": "6a18f7184eff740aa4a0aa7f7d96e441cc24053bf3df8e1c5c3f3423e1d7407a"
+  },
+  "reproduction": "From repo root with the frozen extension on PYTHONPATH: python mitsake/scripts/m390_protected_incumbent.py --trace ai-vault-scrabble/AI_Vault/experiments/traces/M-386_observation_20266819.jsonl --audit ai-vault-scrabble/AI_Vault/experiments/M-310_live_data_audit_20266819_M386.json --output ai-vault-scrabble/AI_Vault/experiments/M-390_protected_incumbent_results.json"
+}

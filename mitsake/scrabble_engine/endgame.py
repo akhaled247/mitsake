@@ -140,7 +140,7 @@ def solve_exact(
     memo: dict | None = None,
     tile_threshold: int = EXACT_ENDGAME_TILE_THRESHOLD,
 ) -> EndgameResult:
-    """Return optimal score difference (root_player minus opponent) and best move."""
+    """Return root-player utility with the acting player choosing the root move."""
     if not bag_empty_exact_eligible(game, tile_threshold):
         raise ValueError("exact solver requires an unfinished position with an empty bag")
     if root_player is None:
@@ -188,16 +188,20 @@ def solve_exact(
     actions = _legal_actions(game)
     if not actions:
         actions = [pass_move()]
+    maximizing = game.turn == root_player
     best_move = actions[0]
-    best_value = -10**9
+    best_value = -10**9 if maximizing else 10**9
     alpha = -10**9
     beta = 10**9
     for move in actions:
         child = _clone_for_search(game)
         child.apply(move)
         value = alphabeta(child, alpha, beta)
-        if value > best_value:
+        if (maximizing and value > best_value) or (not maximizing and value < best_value):
             best_value = value
             best_move = move
-        alpha = max(alpha, best_value)
+        if maximizing:
+            alpha = max(alpha, best_value)
+        else:
+            beta = min(beta, best_value)
     return EndgameResult(score_diff=best_value, move=best_move, nodes=nodes, exact=True)

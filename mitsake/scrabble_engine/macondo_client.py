@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import os
 import re
 import subprocess
@@ -14,6 +15,18 @@ _GEN_LINE = re.compile(r"^\s*(\d+):\s+(\S+)\s+(\S+)")
 _GEN_TABLE = re.compile(r"GEN_TABLE_START\s*(.*?)\s*GEN_TABLE_END", re.DOTALL)
 _PLAYED_RE = re.compile(r"played\s+(\S+)\s+(\S+)\s+for", re.IGNORECASE)
 _COMMIT_REF = re.compile(r"^#\d+$")
+
+
+def derive_macondo_bot_seed(master_seed: str, cgp: str) -> str:
+    """Derive a deterministic 32-byte helper seed for one canonical CGP state."""
+    try:
+        master = bytes.fromhex(master_seed)
+    except ValueError as exc:
+        raise ValueError("MACONDO_BOT_MASTER_SEED must be 64 hexadecimal characters") from exc
+    if len(master) != 32:
+        raise ValueError("MACONDO_BOT_MASTER_SEED must be 64 hexadecimal characters")
+    material = b"mitsake-macondo-cgp-seed-v1\0" + master + b"\0" + cgp.strip().encode("utf-8")
+    return hashlib.sha256(material).hexdigest()
 
 
 def parse_gen_candidates(gen_text: str, *, limit: int = 10) -> list[str]:
@@ -179,6 +192,9 @@ def macondo_bot_play(
     env["MACONDO_BOT_CODE"] = bot_code
     env["MACONDO_DIR"] = str(macondo_data_dir)
     env["MACONDO_BOT_TIMEOUT_SEC"] = str(int(timeout))
+    master_seed = env.pop("MACONDO_BOT_MASTER_SEED", None)
+    if master_seed is not None:
+        env["MACONDO_BOT_SEED"] = derive_macondo_bot_seed(master_seed, cgp)
     try:
         result = subprocess.run(
             [str(cgp_bot_exe)],

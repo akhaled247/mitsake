@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import sys
 from pathlib import Path
 
 from .board import BOARD_SIZE
@@ -13,6 +14,7 @@ from .rules import Placement, ScoredPlay
 from .tiles import Tile
 
 _TRIE_KEY: int | None = None
+_GADDAG_KEY: int | None = None
 _KWG_PATH: Path | None = None
 
 
@@ -59,6 +61,18 @@ def _ensure_trie(lexicon: Lexicon) -> None:
     _sync_macondo_klv2(lexicon)
 
 
+def _ensure_gaddag(lexicon: Lexicon) -> None:
+    """Build the opt-in wide GADDAG when the active lexicon changes."""
+    global _GADDAG_KEY
+    key = lexicon.cache_token()
+    if _GADDAG_KEY == key:
+        return
+    import scrabble_native
+
+    scrabble_native.init_gaddag_from_words(sorted(lexicon.words))
+    _GADDAG_KEY = key
+
+
 def pack_board_cells(board) -> bytes:
     cells = bytearray(BOARD_SIZE * BOARD_SIZE)
     for row in range(BOARD_SIZE):
@@ -100,6 +114,20 @@ def native_max_play_score(board, rack: tuple[Tile, ...] | list[Tile], lexicon: L
     return PlaySearchSummary(max_score=max_score, count=count)
 
 
+def native_max_play_score_batch(
+    board, racks: list[tuple[Tile, ...] | list[Tile]], lexicon: Lexicon
+) -> list[PlaySearchSummary]:
+    """Evaluate max-score replies for many racks with one board/trie bridge call."""
+    import scrabble_native
+
+    _ensure_trie(lexicon)
+    board_cells = pack_board_cells(board)
+    cross_masks = pack_cross_masks(board, lexicon)
+    rack_counts = [_rack_counts(rack) for rack in racks]
+    results = scrabble_native.max_play_score_batch(board_cells, rack_counts, cross_masks)
+    return [PlaySearchSummary(max_score=max_score, count=count) for max_score, count in results]
+
+
 def native_best_play(board, rack: tuple[Tile, ...] | list[Tile], lexicon: Lexicon) -> BestPlayResult:
     import scrabble_native
 
@@ -109,6 +137,62 @@ def native_best_play(board, rack: tuple[Tile, ...] | list[Tile], lexicon: Lexico
         pack_board_cells(board),
         counts,
         pack_cross_masks(board, lexicon),
+    )
+    if packed is None:
+        return BestPlayResult(best=None, count=0)
+    score, main_word, row, col, direction, placements_raw, count = packed
+    placements = tuple(
+        Placement(row_i, col_i, chr(ord("A") + letter_idx), is_blank)
+        for row_i, col_i, letter_idx, is_blank in placements_raw
+    )
+    move = Move(
+        kind="play",
+        placements=placements,
+        score=score,
+        main_word=main_word,
+        direction=direction,
+        row=row,
+        col=col,
+    )
+    return BestPlayResult(best=move, count=count)
+
+
+def native_best_play_gaddag(board, rack, lexicon: Lexicon) -> BestPlayResult:
+    """Diagnostic best-score search by wide-GADDAG enumeration and exact tie reduction."""
+    import scrabble_native
+
+    _ensure_trie(lexicon)
+    _ensure_gaddag(lexicon)
+    packed = scrabble_native.best_play_gaddag(
+        pack_board_cells(board), _rack_counts(rack), pack_cross_masks(board, lexicon)
+    )
+    if packed is None:
+        return BestPlayResult(best=None, count=0)
+    score, main_word, row, col, direction, placements_raw, count = packed
+    placements = tuple(
+        Placement(row_i, col_i, chr(ord("A") + letter_idx), is_blank)
+        for row_i, col_i, letter_idx, is_blank in placements_raw
+    )
+    move = Move(
+        kind="play",
+        placements=placements,
+        score=score,
+        main_word=main_word,
+        direction=direction,
+        row=row,
+        col=col,
+    )
+    return BestPlayResult(best=move, count=count)
+
+
+def native_best_play_gaddag_best_only(board, rack, lexicon: Lexicon) -> BestPlayResult:
+    """Diagnostic best-only wide-GADDAG collector; does not materialize all plays."""
+    import scrabble_native
+
+    _ensure_trie(lexicon)
+    _ensure_gaddag(lexicon)
+    packed = scrabble_native.best_play_gaddag_best_only(
+        pack_board_cells(board), _rack_counts(rack), pack_cross_masks(board, lexicon)
     )
     if packed is None:
         return BestPlayResult(best=None, count=0)
@@ -161,6 +245,179 @@ def native_best_play_static_equity(
     return BestPlayResult(best=move, count=count)
 
 
+def native_softmax_action_probability(
+    board, rack: tuple[Tile, ...] | list[Tile], observed_move: Move, lexicon: Lexicon, temperature: float
+) -> tuple[float, int]:
+    """Probability of one observed legal action under an all-legal-move equity softmax."""
+    import scrabble_native
+
+    if observed_move.kind != "play" or not observed_move.placements:
+        return 0.0, 0
+    from .tiles import LETTERS
+
+    _ensure_trie(lexicon)
+    placements = [
+        (placement.row, placement.col, LETTERS.index(placement.letter), bool(placement.is_blank))
+        for placement in observed_move.placements
+    ]
+    probability, legal_count = scrabble_native.softmax_action_probability(
+        pack_board_cells(board),
+        _rack_counts(rack),
+        pack_cross_masks(board, lexicon),
+        placements,
+        float(temperature),
+    )
+    return float(probability), int(legal_count)
+
+
+def native_softmax_action_probabilities(
+    board, racks: list[tuple[Tile, ...] | list[Tile]], observed_move: Move,
+    lexicon: Lexicon, temperature: float
+) -> list[tuple[float, int]]:
+    """Evaluate one observed-action softmax likelihood over a rack batch."""
+    import scrabble_native
+
+    if observed_move.kind != "play" or not observed_move.placements:
+        return [(0.0, 0) for _ in racks]
+    from .tiles import LETTERS
+
+    _ensure_trie(lexicon)
+    placements = [
+        (placement.row, placement.col, LETTERS.index(placement.letter), bool(placement.is_blank))
+        for placement in observed_move.placements
+    ]
+    raw = scrabble_native.softmax_action_probabilities(
+        pack_board_cells(board),
+        [_rack_counts(rack) for rack in racks],
+        pack_cross_masks(board, lexicon),
+        placements,
+        float(temperature),
+    )
+    return [(float(probability), int(legal_count)) for probability, legal_count in raw]
+
+
+def native_softmax_action_probabilities_budgeted(
+    board, racks: list[tuple[Tile, ...] | list[Tile]], observed_move: Move,
+    lexicon: Lexicon, temperature: float, budget_seconds: float,
+) -> tuple[list[tuple[float, int]], bool]:
+    """Evaluate rack likelihoods in one native call, stopping between racks."""
+    import scrabble_native
+
+    if observed_move.kind != "play" or not observed_move.placements:
+        return ([(0.0, 0) for _ in racks], True)
+    from .tiles import LETTERS
+
+    _ensure_trie(lexicon)
+    placements = [
+        (placement.row, placement.col, LETTERS.index(placement.letter), bool(placement.is_blank))
+        for placement in observed_move.placements
+    ]
+    raw, complete = scrabble_native.softmax_action_probabilities_budgeted(
+        pack_board_cells(board),
+        [_rack_counts(rack) for rack in racks],
+        pack_cross_masks(board, lexicon),
+        placements,
+        float(temperature),
+        float(budget_seconds),
+    )
+    return ([(float(probability), int(legal_count)) for probability, legal_count in raw], bool(complete))
+
+
+def native_gaddag_softmax_action_probabilities(
+    board, racks: list[tuple[Tile, ...] | list[Tile]], observed_move: Move,
+    lexicon: Lexicon, temperature: float,
+) -> list[tuple[float, int]]:
+    """Experimental exact softmax backed by the isolated wide-pointer GADDAG."""
+    import scrabble_native
+
+    if observed_move.kind != "play" or not observed_move.placements:
+        return [(0.0, 0) for _ in racks]
+    from .tiles import LETTERS
+
+    _ensure_trie(lexicon)
+    _ensure_gaddag(lexicon)
+    placements = [
+        (p.row, p.col, LETTERS.index(p.letter), bool(p.is_blank))
+        for p in observed_move.placements
+    ]
+    raw = scrabble_native.softmax_action_probabilities_gaddag(
+        pack_board_cells(board),
+        [_rack_counts(rack) for rack in racks],
+        pack_cross_masks(board, lexicon),
+        placements,
+        float(temperature),
+    )
+    return [(float(probability), int(count)) for probability, count in raw]
+
+
+def native_compare_gaddag_plays(
+    board, racks: list[tuple[Tile, ...] | list[Tile]], lexicon: Lexicon,
+) -> list[bool]:
+    """Compare complete baseline/GADDAG action identities for each rack."""
+    import scrabble_native
+
+    _ensure_trie(lexicon)
+    _ensure_gaddag(lexicon)
+    return [
+        bool(value)
+        for value in scrabble_native.compare_gaddag_movegen(
+            pack_board_cells(board),
+            [_rack_counts(rack) for rack in racks],
+            pack_cross_masks(board, lexicon),
+        )
+    ]
+
+
+def native_softmax_action_probabilities_topk(
+    board, racks: list[tuple[Tile, ...] | list[Tile]], observed_move: Move,
+    lexicon: Lexicon, temperature: float, k: int, *,
+    include_observed_if_outside: bool = False,
+) -> list[tuple[float, int, int]]:
+    """Experimental top-K softmax; outside-K numerator inclusion is query-conditioned."""
+    import scrabble_native
+
+    if observed_move.kind != "play" or not observed_move.placements:
+        return [(0.0, 0, 0) for _ in racks]
+    from .tiles import LETTERS
+
+    _ensure_trie(lexicon)
+    placements = [
+        (p.row, p.col, LETTERS.index(p.letter), bool(p.is_blank))
+        for p in observed_move.placements
+    ]
+    raw = scrabble_native.softmax_action_probabilities_topk(
+        pack_board_cells(board), [_rack_counts(rack) for rack in racks],
+        pack_cross_masks(board, lexicon), placements,
+        observed_move.direction == "H", float(temperature), int(k),
+        bool(include_observed_if_outside),
+    )
+    return [(float(probability), int(retained), int(observed_in_top))
+            for probability, retained, observed_in_top in raw]
+
+
+def native_softmax_action_probabilities_streaming(
+    board, racks: list[tuple[Tile, ...] | list[Tile]], observed_move: Move,
+    lexicon: Lexicon, temperature: float, *, compact_dedup: bool = False,
+) -> list[tuple[float, int]]:
+    """Exact all-legal softmax accumulated during move generation."""
+    import scrabble_native
+
+    if observed_move.kind != "play" or not observed_move.placements:
+        return [(0.0, 0) for _ in racks]
+    from .tiles import LETTERS
+
+    _ensure_trie(lexicon)
+    placements = [
+        (p.row, p.col, LETTERS.index(p.letter), bool(p.is_blank))
+        for p in observed_move.placements
+    ]
+    raw = scrabble_native.softmax_action_probabilities_streaming(
+        pack_board_cells(board), [_rack_counts(rack) for rack in racks],
+        pack_cross_masks(board, lexicon), placements, float(temperature), bool(compact_dedup),
+    )
+    return [(float(probability), int(legal_count)) for probability, legal_count in raw]
+
+
 def native_topk_static_equity(board, rack: tuple[Tile, ...] | list[Tile], lexicon: Lexicon, k: int = 3):
     """Return deterministic top-k plays by static equity for opponent belief filtering."""
     import scrabble_native
@@ -180,6 +437,21 @@ def native_topk_static_equity(board, rack: tuple[Tile, ...] | list[Tile], lexico
             direction=direction, row=row, col=col,
         )))
     return out
+
+
+def native_sample_softmax_reply(board, rack, lexicon: Lexicon, *, temperature: float, seed: int):
+    """Sample one full-support native reply; returns the move and legal-action count."""
+    import scrabble_native
+
+    _ensure_trie(lexicon)
+    raw, count = scrabble_native.sample_softmax_play(
+        pack_board_cells(board),
+        _rack_counts(rack),
+        pack_cross_masks(board, lexicon),
+        float(temperature),
+        int(seed),
+    )
+    return (None if raw is None else scored_tuple_to_move(raw)), int(count)
 
 
 def _normalize_rng_state(rng_state):
@@ -238,13 +510,39 @@ def native_list_plays(board, rack: tuple[Tile, ...] | list[Tile], lexicon: Lexic
     return [scored_tuple_to_move(item) for item in packed]
 
 
-def native_diagnostic_depth2_trial_value(view: PublicView, move: Move, sampled, *, seed: int) -> float:
+def native_list_plays_gaddag(
+    board, rack: tuple[Tile, ...] | list[Tile], lexicon: Lexicon
+) -> list[Move]:
+    """Enumerate the complete legal move list through the experimental wide GADDAG."""
+    import scrabble_native
+
+    _ensure_trie(lexicon)
+    _ensure_gaddag(lexicon)
+    packed = scrabble_native.list_plays_gaddag(
+        pack_board_cells(board),
+        _rack_counts(rack),
+        pack_cross_masks(board, lexicon),
+    )
+    return [scored_tuple_to_move(item) for item in packed]
+
+
+def native_diagnostic_depth2_trial_value(
+    view: PublicView,
+    move: Move,
+    sampled,
+    *,
+    seed: int,
+    consecutive_zeros: int | None = None,
+    transition: str = "legal_state",
+) -> float:
     """Evaluate one fixed public-consistent opponent world with the Rust depth-2 model."""
     import random
     import scrabble_native
 
     from .tiles import LETTERS
 
+    if transition not in ("legacy", "legal_state"):
+        raise ValueError("transition must be 'legacy' or 'legal_state'")
     _ensure_trie(view.lexicon)
     root_placements = [
         (p.row, p.col, LETTERS.index(p.letter), bool(p.is_blank))
@@ -259,9 +557,9 @@ def native_diagnostic_depth2_trial_value(view: PublicView, move: Move, sampled, 
             [tile.token() if isinstance(tile, Tile) else str(tile) for tile in sampled],
             root_placements,
             random.Random(int(seed)).getstate(),
-            "legal_state",
+            transition,
             "wespa_double",
-            0,
+            int(view.consecutive_zeros if consecutive_zeros is None else consecutive_zeros),
         )
     )
 
@@ -377,7 +675,8 @@ def native_search_choose_depth2(view: PublicView, agent, stats=None) -> Move | N
         if posterior is not None and posterior.updated
         else None
     )
-    packed, new_rng, cap_hit, trials_full, trials_fallback, equity_gated, effective_cap_ms, candidate_visits, bingo_extension_trials, cross_mask_entries_updated, diagnostics, peg1_preendgame_diagnostics = (
+    native_call_started = time.perf_counter()
+    packed, new_rng, cap_hit, trials_full, trials_fallback, equity_gated, effective_cap_ms, candidate_visit_data, bingo_extension_trials, cross_mask_entries_updated, diagnostics, peg1_preendgame_diagnostics = (
         scrabble_native.search_choose_depth2(
             pack_board_cells(view.board),
             _rack_counts(view.rack),
@@ -403,8 +702,14 @@ def native_search_choose_depth2(view: PublicView, agent, stats=None) -> Move | N
             agent.depth2_peg1_worlds,
             int(agent.rollout_depth),
             agent.depth2_stop99,
-            int(agent.depth2_reply_topk),
-            float(agent.depth2_reply_tau),
+            (
+                (2 * sys.maxsize + 1)
+                if agent.reply_eval == "equity_softmax_all"
+                else (sys.maxsize if agent.reply_eval == "equity_softmax_stream" else
+                      int(agent.depth2_reply_topk))
+            ),
+            (sys.maxsize if agent.reply_eval == "equity_softmax_stream" else
+             (4.0 if agent.reply_eval == "equity_softmax_all" else float(agent.depth2_reply_tau))),
             bool(agent.depth2_reply_score_uniform),
             bool(agent.depth2_pure_trials),
             posterior_racks,
@@ -440,10 +745,15 @@ def native_search_choose_depth2(view: PublicView, agent, stats=None) -> Move | N
             bool(getattr(agent, "search_gumbel_root_policy_improvement", False)),
             bool(getattr(agent, "total_decision_deadline_ms", None) is not None),
             bool(getattr(agent, "search_cooperative_movegen_deadline", False)),
+            bool(getattr(agent, "diagnostic_depth2_stage_timing", False)),
+            bool(getattr(agent, "diagnostic_response_cache_probe", False)),
         )
     )
+    native_search_call_ms = (time.perf_counter() - native_call_started) * 1000.0
+    root_movegen_ms = float(scrabble_native.last_depth2_root_movegen_ms())
+    candidate_visits, candidate_root_ids = candidate_visit_data
     peg1_base_diagnostics, peg1_iterative_tt_diagnostics, peg1_lmr_diagnostics, peg1_aspiration_diagnostics, peg1_pvs_diagnostics, cvar_diagnostics = peg1_preendgame_diagnostics
-    cvar_active, cvar_eligible_candidates, cvar_mean_fallback = cvar_diagnostics
+    cvar_active, cvar_eligible_candidates, cvar_mean_fallback, diagnostic_stage_times = cvar_diagnostics
     (
         peg1_preendgame_finalists,
         peg1_preendgame_worlds_completed,
@@ -508,6 +818,7 @@ def native_search_choose_depth2(view: PublicView, agent, stats=None) -> Move | N
         movegen_contexts_built,
         movegen_contexts_reused,
         movegen_deadline_interrupted,
+        root_movegen_interrupted,
         move_stability_diagnostics,
     ) = movegen_context_diagnostics
     (
@@ -544,8 +855,26 @@ def native_search_choose_depth2(view: PublicView, agent, stats=None) -> Move | N
         ismcts_fallback,
     ) = ismcts_diagnostics
     elapsed = time.perf_counter() - started
+    (
+        diagnostic_movegen_ms,
+        diagnostic_ranking_ms,
+        diagnostic_trial_body_ms,
+        diagnostic_reply_generation_ms,
+        diagnostic_trial_setup_ms,
+        diagnostic_our_response_ms,
+        diagnostic_refill_draw_ms,
+        diagnostic_cross_mask_ms,
+        diagnostic_response_calls,
+        diagnostic_response_duplicate_counts,
+        diagnostic_response_duplicate_ms,
+    ) = diagnostic_stage_times
+    diagnostic_response_duplicates, diagnostic_response_board_duplicates = diagnostic_response_duplicate_counts
     agent.rng.setstate(_normalize_rng_state(new_rng))
     if stats is not None:
+        # Legacy root_gen_seconds remains the whole PyO3 bridge interval.
+        # M-383 uses the explicit nested timers without changing that field.
+        stats.root_movegen_ms = float(root_movegen_ms)
+        stats.native_search_call_ms = float(native_search_call_ms)
         stats.root_generations += 1
         stats.root_gen_seconds += elapsed
         stats.simulations = agent.candidates * agent.trials
@@ -555,6 +884,7 @@ def native_search_choose_depth2(view: PublicView, agent, stats=None) -> Move | N
         stats.move_stability_leader_changes = int(move_stability_leader_changes)
         stats.move_stability_early_stop = bool(move_stability_early_stop)
         stats.depth2_candidate_visits = list(candidate_visits)
+        stats.depth2_candidate_root_ids = [str(value) for value in candidate_root_ids]
         stats.gumbel_pool_ranks = list(gumbel_pool_ranks)
         stats.gumbel_selected_roots = list(gumbel_selected_roots)
         stats.gumbel_q_ranks = list(gumbel_q_ranks)
@@ -572,6 +902,7 @@ def native_search_choose_depth2(view: PublicView, agent, stats=None) -> Move | N
         stats.depth2_movegen_contexts_built = int(movegen_contexts_built)
         stats.depth2_movegen_contexts_reused = int(movegen_contexts_reused)
         stats.movegen_deadline_interrupted = bool(movegen_deadline_interrupted)
+        stats.root_movegen_interrupted = bool(root_movegen_interrupted)
         stats.board_bingo_probabilities = list(board_bingo_probabilities)
         stats.board_bingo_support_fallbacks = int(board_bingo_support_fallbacks)
         stats.board_bingo_stratum_trials = int(board_bingo_stratum_trials)
@@ -639,13 +970,28 @@ def native_search_choose_depth2(view: PublicView, agent, stats=None) -> Move | N
         stats.depth2_trials_full = int(trials_full)
         stats.depth2_trials_fallback_depth1 = int(trials_fallback)
         stats.depth2_equity_gated = bool(equity_gated)
+        stats.diagnostic_movegen_ms = float(diagnostic_movegen_ms)
+        stats.diagnostic_ranking_ms = float(diagnostic_ranking_ms)
+        stats.diagnostic_trial_body_ms = float(diagnostic_trial_body_ms)
+        stats.diagnostic_reply_generation_ms = float(diagnostic_reply_generation_ms)
+        stats.diagnostic_trial_setup_ms = float(diagnostic_trial_setup_ms)
+        stats.diagnostic_our_response_ms = float(diagnostic_our_response_ms)
+        stats.diagnostic_refill_draw_ms = float(diagnostic_refill_draw_ms)
+        stats.diagnostic_cross_mask_ms = float(diagnostic_cross_mask_ms)
+        stats.diagnostic_response_calls = int(diagnostic_response_calls)
+        stats.diagnostic_response_duplicates = int(diagnostic_response_duplicates)
+        stats.diagnostic_response_board_duplicates = int(diagnostic_response_board_duplicates)
+        stats.diagnostic_response_duplicate_ms = float(diagnostic_response_duplicate_ms)
     elif agent.last_stats is not None:
+        agent.last_stats.root_movegen_ms = float(root_movegen_ms)
+        agent.last_stats.native_search_call_ms = float(native_search_call_ms)
         agent.last_stats.root_generations += 1
         agent.last_stats.root_gen_seconds += elapsed
         agent.last_stats.simulations = agent.candidates * agent.trials
         agent.last_stats.depth2_cap_hit = bool(cap_hit)
         agent.last_stats.depth2_effective_cap_ms = float(effective_cap_ms)
         agent.last_stats.depth2_candidate_visits = list(candidate_visits)
+        agent.last_stats.depth2_candidate_root_ids = [str(value) for value in candidate_root_ids]
         agent.last_stats.gumbel_pool_ranks = list(gumbel_pool_ranks)
         agent.last_stats.gumbel_selected_roots = list(gumbel_selected_roots)
         agent.last_stats.gumbel_q_ranks = list(gumbel_q_ranks)
@@ -663,9 +1009,22 @@ def native_search_choose_depth2(view: PublicView, agent, stats=None) -> Move | N
         agent.last_stats.depth2_movegen_contexts_built = int(movegen_contexts_built)
         agent.last_stats.depth2_movegen_contexts_reused = int(movegen_contexts_reused)
         agent.last_stats.movegen_deadline_interrupted = bool(movegen_deadline_interrupted)
+        agent.last_stats.root_movegen_interrupted = bool(root_movegen_interrupted)
         agent.last_stats.depth2_trials_full = int(trials_full)
         agent.last_stats.depth2_trials_fallback_depth1 = int(trials_fallback)
         agent.last_stats.depth2_equity_gated = bool(equity_gated)
+        agent.last_stats.diagnostic_movegen_ms = float(diagnostic_movegen_ms)
+        agent.last_stats.diagnostic_ranking_ms = float(diagnostic_ranking_ms)
+        agent.last_stats.diagnostic_trial_body_ms = float(diagnostic_trial_body_ms)
+        agent.last_stats.diagnostic_reply_generation_ms = float(diagnostic_reply_generation_ms)
+        agent.last_stats.diagnostic_trial_setup_ms = float(diagnostic_trial_setup_ms)
+        agent.last_stats.diagnostic_our_response_ms = float(diagnostic_our_response_ms)
+        agent.last_stats.diagnostic_refill_draw_ms = float(diagnostic_refill_draw_ms)
+        agent.last_stats.diagnostic_cross_mask_ms = float(diagnostic_cross_mask_ms)
+        agent.last_stats.diagnostic_response_calls = int(diagnostic_response_calls)
+        agent.last_stats.diagnostic_response_duplicates = int(diagnostic_response_duplicates)
+        agent.last_stats.diagnostic_response_board_duplicates = int(diagnostic_response_board_duplicates)
+        agent.last_stats.diagnostic_response_duplicate_ms = float(diagnostic_response_duplicate_ms)
         agent.last_stats.rave_shared_roots = int(rave_shared_roots)
         agent.last_stats.rave_shared_samples = int(rave_shared_samples)
         agent.last_stats.rave_mean_abs_adjustment = float(rave_mean_abs_adjustment)
@@ -786,7 +1145,8 @@ def native_search_choose_depth2(view: PublicView, agent, stats=None) -> Move | N
 
 
 def native_solve_exact(
-    game, *, root_player: int | None = None, max_rack_tiles: int = 6
+    game, *, root_player: int | None = None, max_rack_tiles: int = 6,
+    root_order: int = 0, internal_order: int = 0,
 ):
     """Rust exact endgame; mirrors ``endgame.solve_exact`` (R1-22)."""
     import scrabble_native
@@ -795,6 +1155,10 @@ def native_solve_exact(
     from .moves import pass_move
 
     lexicon = game.lexicon
+    if root_order not in (0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13):
+        raise ValueError("root_order must be one of 0 through 13")
+    if internal_order not in (0, 1, 2, 3):
+        raise ValueError("internal_order must be one of 0, 1, 2, or 3")
     _ensure_trie(lexicon)
     rng_state = _normalize_rng_state(game.to_dict()["rng_state"])
     score_diff, nodes, play_raw, is_pass = scrabble_native.solve_exact_endgame(
@@ -811,12 +1175,53 @@ def native_solve_exact(
         game.end_reason,
         root_player,
         max_rack_tiles,
+        root_order,
+        internal_order,
     )
     if is_pass or play_raw is None:
         move = pass_move()
     else:
         move = scored_tuple_to_move(play_raw)
     return EndgameResult(score_diff=score_diff, move=move, nodes=nodes, exact=True)
+
+
+def native_solve_exact_bounded(
+    game, *, time_budget_ms: int, root_player: int | None = None,
+    max_rack_tiles: int = 6, preserve_completed_root_action: bool = False,
+    root_order: int = 0,
+):
+    """Rust exact endgame with a legal fallback when its node search times out."""
+    import scrabble_native
+
+    from .endgame import EndgameResult
+    from .moves import pass_move
+
+    if root_order not in (0, 13):
+        raise ValueError("bounded root_order must be 0 or 13")
+    _ensure_trie(game.lexicon)
+    rng_state = _normalize_rng_state(game.to_dict()["rng_state"])
+    score_diff, nodes, play_raw, is_pass, complete, elapsed_ms = (
+        scrabble_native.solve_exact_endgame_bounded(
+            game.endgame_mode,
+            game.turn,
+            (game.scores[0], game.scores[1]),
+            game.consecutive_zeros,
+            game.over,
+            [tile.token() for tile in game.racks[0]],
+            [tile.token() for tile in game.racks[1]],
+            [tile.token() for tile in game.bag],
+            pack_board_cells(game.board),
+            rng_state,
+            max(0, int(time_budget_ms)),
+            game.end_reason,
+            root_player,
+            max_rack_tiles,
+            preserve_completed_root_action,
+            root_order,
+        )
+    )
+    move = pass_move() if is_pass or play_raw is None else scored_tuple_to_move(play_raw)
+    return EndgameResult(score_diff=score_diff, move=move, nodes=nodes, exact=complete), complete, elapsed_ms
 
 
 def native_game_apply(snap: dict, move: Move, *, lexicon: Lexicon) -> dict:

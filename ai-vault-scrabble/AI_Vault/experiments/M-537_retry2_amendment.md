@@ -1,0 +1,3 @@
+# M537 retry2 amendment
+
+Retry1 parsed all nine legal events but failed the pre-call bag-count parity check: the replay carried a randomly drawn current opponent placeholder rack, while the target public CGP returns the hidden opponent rack to the unseen pool. Retry2 changes only state normalization: return that current placeholder rack to the bag before parity and bot invocation. The known current player's rack is retained, the source history and selected state are unchanged, and `UseOppRacksInAnalysis` remains false. Retry1 artifacts remain immutable. Retry2 freezes the changed helper and uses a distinct result path; no inference call occurred in earlier attempts.

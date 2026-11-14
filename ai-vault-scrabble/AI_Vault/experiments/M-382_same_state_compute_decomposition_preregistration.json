@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "experiment_id": "M-382",
+  "status": "PREREGISTERED_IMPLEMENTATION_FROZEN_PRECOLLECTION",
+  "question": "Does policy-dependent position complexity, especially root-generation cost, explain M-381's across-panel elapsed-compute mismatch?",
+  "hypothesis": "On identical legal states root-generation time is allocator-independent within measurement noise, while depth-2 rollout time increases with requested calls; across-panel state composition and cap behavior explain a substantial part of M-381's 1.408 compute ratio.",
+  "source_data": {
+    "trace": "traces/M-381_screen_control_20266794.jsonl",
+    "audit": "M-310_live_data_audit_20266794_M381_screen_control.json",
+    "use": "timing diagnostic development states only; no spread, selected move, or move value analysis",
+    "new_seed_block": null
+  },
+  "state_selection": {
+    "order": "seed ascending, then trace turn order",
+    "eligibility": "M-310-passing search-seat turn; bag_count_before>=21; acting rack size 7; reconstructible unseen multiset",
+    "per_seed_limit": 2,
+    "target_states": 10,
+    "state_key": ["board_before", "acting_rack_before", "bag_count_before", "scores_before", "player", "search_seat"],
+    "hidden_data_used": false
+  },
+  "arms": [
+    {"allocator": "uniform_fixed12", "trials": 8, "calls": 96},
+    {"allocator": "paired_sequential_halving", "trials": 8, "calls": 96},
+    {"allocator": "paired_sequential_halving", "trials": 12, "calls": 144}
+  ],
+  "common_settings": {
+    "lexicon": "NWL23",
+    "depth": 2,
+    "cap_ms": 6000,
+    "candidate_pool": "equity_score_union",
+    "candidates": 12,
+    "rack_sampling": "uniform",
+    "reply_eval": "max_score",
+    "objective": "spread",
+    "transition": "legacy",
+    "utility": "legacy",
+    "exact_endgame_tile_threshold": 6,
+    "serial": true
+  },
+  "measurement": {
+    "warmups": "one per arm on first state, excluded",
+    "timed_repetitions_per_state_arm": 3,
+    "order": "cyclically rotate arm order by (state_index+repetition) mod 3",
+    "same_rng_seed_across_arms_per_state_repetition": true,
+    "record": ["root_gen_ms", "rollout_ms", "total_decision_ms", "requested_calls", "completed_calls", "fallback_calls", "cap_hit", "root_id_equality"],
+    "exclude": ["selected move", "move value", "game outcome"],
+    "primary": ["within-state median root generation by arm", "paired state median rollout time ratios"],
+    "bootstrap_resamples": 10000,
+    "bootstrap_seed": 3820001,
+    "inference": "descriptive mechanism only; no strength claim"
+  },
+  "falsification": {
+    "weaken_hypothesis_if": "same-state root generation differs systematically by allocator or repeated timing noise is comparable to the 1.408 aggregate ratio",
+    "stop_if": "144-call arm frequently caps; investigate adaptive deadline-aware allocation before strength testing"
+  },
+  "promotion": "none; diagnostic only",
+  "registered_utc": "2026-11-09T07:32:53Z",
+  "implementation_freeze_utc": "2026-11-09T07:37:13Z",
+  "implementation": "mitsake/scripts/m382_same_state_compute_diagnostic.py",
+  "freeze_manifest": "M-382_same_state_compute_freeze.json"
+}

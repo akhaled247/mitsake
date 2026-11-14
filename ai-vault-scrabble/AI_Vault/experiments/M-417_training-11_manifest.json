@@ -1,0 +1,95 @@
+{
+  "abort_reason": null,
+  "batch_cap_seconds": 7200.0,
+  "batch_id": "training-11",
+  "collection_id": "M-417",
+  "collector_sha256": "e7ea62d2b107400fb43f3574c2788a7c2a78ac5e683e510c4a4a12b61ee690a9",
+  "data_path": "C:\\GitHub\\scrabble\\ai-vault-scrabble\\AI_Vault\\experiments\\traces\\M-417_training-11.jsonl",
+  "data_sha256": "c6eec7c3b8fc10a2376ef8762d94e65281bf8d4f54191c6888a65827b90f3aa3",
+  "decision_rows": 58,
+  "elapsed_seconds": 1592.805,
+  "error_detail": null,
+  "games": [
+    {
+      "complete": true,
+      "decisions": 12,
+      "end_reason": "playout",
+      "game_index": 0,
+      "score_macondo": 376,
+      "score_search": 359,
+      "seed": 20267215
+    },
+    {
+      "complete": true,
+      "decisions": 11,
+      "end_reason": "playout",
+      "game_index": 1,
+      "score_macondo": 474,
+      "score_search": 365,
+      "seed": 20267216
+    },
+    {
+      "complete": true,
+      "decisions": 13,
+      "end_reason": "playout",
+      "game_index": 2,
+      "score_macondo": 505,
+      "score_search": 310,
+      "seed": 20267217
+    },
+    {
+      "complete": true,
+      "decisions": 10,
+      "end_reason": "playout",
+      "game_index": 3,
+      "score_macondo": 457,
+      "score_search": 372,
+      "seed": 20267218
+    },
+    {
+      "complete": true,
+      "decisions": 12,
+      "end_reason": "playout",
+      "game_index": 4,
+      "score_macondo": 452,
+      "score_search": 342,
+      "seed": 20267219
+    }
+  ],
+  "games_completed": 5,
+  "games_requested": 5,
+  "games_started": 5,
+  "git_revision": "d274889",
+  "lexicon": "nwl23",
+  "opponent_id": "macondo-simming",
+  "opponent_version": "macondo-v0.13.8",
+  "seed_start": 20267215,
+  "seeds": [
+    20267215,
+    20267216,
+    20267217,
+    20267218,
+    20267219
+  ],
+  "split": "training",
+  "status": "complete",
+  "teacher_config": {
+    "engine": "rust",
+    "search_candidate_pool": "equity_score_union",
+    "search_candidates": 12,
+    "search_cooperative_movegen_deadline": true,
+    "search_decision_deadline_reserve_ms": 250.0,
+    "search_depth2_objective": "spread",
+    "search_exact_endgame": true,
+    "search_exact_endgame_tile_threshold": 6,
+    "search_opponent_rack_model": "uniform",
+    "search_reply_eval": "max_score",
+    "search_rollout_depth": 2,
+    "search_rollout_depth_ms_cap": 5750.0,
+    "search_rollout_utility": "legacy",
+    "search_total_decision_deadline_ms": 6000.0,
+    "search_trials": 8
+  },
+  "usage": "collection only; no model fitting, strength panel, or rung inference",
+  "worktree_dirty": true
+}

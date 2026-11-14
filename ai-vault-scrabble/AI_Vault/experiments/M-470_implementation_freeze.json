@@ -1,0 +1,88 @@
+{
+    "experiment":  "M-470",
+    "frozen_at_utc":  "2026-11-12T11:44:26Z",
+    "diagnostic_only":  true,
+    "seed_start":  20268132,
+    "seed_count":  4,
+    "trajectories":  4,
+    "states_per_trajectory":  8,
+    "repetitions_per_state":  2,
+    "control_reserve_ms":  0,
+    "treatment_reserve_ms":  300,
+    "warmup":  "native bridge + NWL23 trie, measured separately",
+    "decision_deadline_ms":  1200,
+    "decisions_per_arm":  64,
+    "max_runtime_seconds":  300,
+    "artifacts":  [
+                      {
+                          "path":  "ai-vault-scrabble/AI_Vault/experiments/M-470_multi_trajectory_deadline_preregistration.md",
+                          "bytes":  2741,
+                          "sha256":  "60816a2fead47ea08898b09ca98be43d823f38cc569194433fbe280775a571be"
+                      },
+                      {
+                          "path":  "ai-vault-scrabble/AI_Vault/experiments/M-470_seed_reservation.md",
+                          "bytes":  474,
+                          "sha256":  "d5b1fa4f3836eb6da40d6917ca30542e0ff1c7395adf3c831ba2e2184f183665"
+                      },
+                      {
+                          "path":  "mitsake/scripts/m470_multi_trajectory_deadline.py",
+                          "bytes":  4980,
+                          "sha256":  "7b35d209d01ceaa81806a5d8ec9cc4d7a71a07135c041a75baa695bfa11ab276"
+                      },
+                      {
+                          "path":  "mitsake/scrabble_engine/agents.py",
+                          "bytes":  139306,
+                          "sha256":  "3082bb89bb4bcec283cfa9cadda298692ddccb455e28abe6050a5dc677ddeb30"
+                      },
+                      {
+                          "path":  "mitsake/scrabble_engine/native_bridge.py",
+                          "bytes":  54803,
+                          "sha256":  "ff4159c1efa3d9ef6babd38d23597e53f084200df2fefade51af86c667e3b55f"
+                      },
+                      {
+                          "path":  "mitsake/scrabble_engine/search_stats.py",
+                          "bytes":  18182,
+                          "sha256":  "3cafda4fbc85a87d210a3bfbf7267fd860d0d7c20d686ceeb56531d20eb40605"
+                      },
+                      {
+                          "path":  "mitsake/scrabble_engine/game.py",
+                          "bytes":  15541,
+                          "sha256":  "67c2c7c0abf4aaf7b029b617668a827097591eb0b5c823d78710f23a8367b96c"
+                      },
+                      {
+                          "path":  "mitsake/scrabble_engine/moves.py",
+                          "bytes":  15557,
+                          "sha256":  "8306a58d39e1cc090d46ddec0078e81c67e4e233ec37ac188a3574d8579f5a22"
+                      },
+                      {
+                          "path":  "mitsake/scrabble_native/src/search.rs",
+                          "bytes":  337152,
+                          "sha256":  "d8f0bb12b5d1d7d74942f423b00aab0be1e201f219b7a0fb511b60af5ef04332"
+                      },
+                      {
+                          "path":  "mitsake/scrabble_native/src/lib.rs",
+                          "bytes":  74239,
+                          "sha256":  "63c6121f007fba26e9ce3c9f5a979d52fa948dbea2224585d26f4319c9c89187"
+                      },
+                      {
+                          "path":  "mitsake/scrabble_native/target/release/scrabble_native.dll",
+                          "bytes":  2159616,
+                          "sha256":  "961c64b6937f34353ca1a38c83cf45e69f21aab5ba22d9ac9197d35bb1ec6b83"
+                      },
+                      {
+                          "path":  "mitsake/lexicons/nwl23.txt",
+                          "bytes":  2476609,
+                          "sha256":  "fe303b9bee29cfe56415913e8c16bdc7c457631297bb1b74d242b16461dd540b"
+                      },
+                      {
+                          "path":  "ai-vault-scrabble/AI_Vault/experiments/M-469_warm_timing.json",
+                          "bytes":  14923,
+                          "sha256":  "c8de0486389c59c590ac1e982e9aefa272efe56fcc121d7ad31990b547f690d4"
+                      },
+                      {
+                          "path":  "ai-vault-scrabble/AI_Vault/experiments/M-469_warm_deadline_feasibility_results.md",
+                          "bytes":  2023,
+                          "sha256":  "1d5c9d44f153bf446bd67b243e316c97231cb7d32aad1b1d1b6b6253d6e623be"
+                      }
+                  ]
+}

@@ -1,0 +1,85 @@
+{
+  "experiment_id": "M-591",
+  "integrity_passed": true,
+  "frozen_input_hashes_match": true,
+  "seed_block": [
+    20270183,
+    20270184,
+    20270185,
+    20270186,
+    20270187
+  ],
+  "arms": {
+    "control": {
+      "wins": 4,
+      "draws": 0,
+      "losses": 1,
+      "score_rate": 0.8,
+      "mean_spread": 90.0,
+      "games": 5,
+      "decisions": 62,
+      "depth2_full_trials": 5058,
+      "fallback_depth1_trials": 47,
+      "decision_weighted_search_ms": 728.4567580645162,
+      "total_panel_wall_seconds": 240.79175570001826,
+      "actual_root_candidate_count": "not recorded by this panel telemetry",
+      "configured_candidate_limit": 12
+    },
+    "treatment": {
+      "wins": 4,
+      "draws": 0,
+      "losses": 1,
+      "score_rate": 0.8,
+      "mean_spread": 128.4,
+      "games": 5,
+      "decisions": 66,
+      "depth2_full_trials": 3809,
+      "fallback_depth1_trials": 41,
+      "decision_weighted_search_ms": 703.8216666666666,
+      "total_panel_wall_seconds": 269.4882122001145,
+      "actual_root_candidate_count": "not recorded by this panel telemetry",
+      "configured_candidate_limit": 12
+    }
+  },
+  "paired_spreads": [
+    {
+      "seed": 20270183,
+      "control_spread": 195.0,
+      "treatment_spread": 139.0,
+      "treatment_minus_control": -56.0
+    },
+    {
+      "seed": 20270184,
+      "control_spread": 216.0,
+      "treatment_spread": 193.0,
+      "treatment_minus_control": -23.0
+    },
+    {
+      "seed": 20270185,
+      "control_spread": 50.0,
+      "treatment_spread": 159.0,
+      "treatment_minus_control": 109.0
+    },
+    {
+      "seed": 20270186,
+      "control_spread": -84.0,
+      "treatment_spread": -2.0,
+      "treatment_minus_control": 82.0
+    },
+    {
+      "seed": 20270187,
+      "control_spread": 73.0,
+      "treatment_spread": 153.0,
+      "treatment_minus_control": 80.0
+    }
+  ],
+  "paired_mean_treatment_minus_control": 38.4,
+  "paired_median_treatment_minus_control": 80.0,
+  "scope": "descriptive 5-pair exploratory screen only; no inferential or promotion claim",
+  "output_hashes": {
+    "M-591_control_panel.json": "3bfc5849f29621d95c7ada20ee3a897e3c398206df541056a0ea3f3910a14ac4",
+    "M-591_control_panel.jsonl": "7852358ac5e7bb0c689441a5b537fda1446c4b5f0273a8f9ba0c9e8dd39430e0",
+    "M-591_treatment_panel.json": "ac87ca62f2a9596df49608f12898b220050f3430682ecad661d38baef70f502e",
+    "M-591_treatment_panel.jsonl": "8def1abb16b40c5779a250925bd04caa1fafca52cff6ddff1044d1e3ccaf533d"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "experiment_id": "M-399",
+  "status": "INVALID_COLLECTION_NATIVE_RUNTIME_MISMATCH",
+  "reserved_seeds": [
+    20266980,
+    20267019
+  ],
+  "started_seed": 20266980,
+  "completed_games": 0,
+  "trace_rows": 0,
+  "trace_bytes": 0,
+  "watchdog_status": "incomplete",
+  "elapsed_seconds": 10.640225399984047,
+  "process_reaped": true,
+  "cause": "Collector reached the first Mitsake move, then site-packages scrabble_native lacked last_depth2_root_movegen_ms required by frozen native_bridge.py. No M-310, root extraction, evaluator analysis, or method result. The Python 3.13 environment was importing a stale globally installed extension despite the repository release DLL containing the export.",
+  "disposition": "Retire the entire 20266980-20267019 seed block; no retries or replacements. Repair by creating mitsake/.venv with system site packages and rebuilding via maturin develop --release; the rebuilt extension exposes the required symbol. The next attempt must use the venv interpreter and a fresh seed block.",
+  "hashes": {
+    "implementation_freeze": "606b5dadbfd06a216f9a3f5129940fd4a4281b766d5ecf1c8e5fbde62c77fe58",
+    "watchdog_progress": "723e3450ee18ef5c4e12b620c6343956d8d4f6aceeec82974d43b9aaad7c8287",
+    "trace": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "last_watchdog_record": {
+    "kind": "incomplete",
+    "returncode": 1,
+    "completed_games": 0,
+    "elapsed_seconds": 10.640225399984047,
+    "reaped": true
+  }
+}

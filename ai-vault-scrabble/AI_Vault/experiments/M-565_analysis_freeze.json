@@ -1,0 +1,81 @@
+{
+  "experiment_id": "M-565",
+  "status": "ANALYSIS_FREEZE_BEFORE_FIXED_MODEL_EVALUATION",
+  "metric_input": "turn JSONL only; panel JSON frozen for provenance, game-score summary excluded",
+  "models": {
+    "treatment": "softmax(static_equity/4)",
+    "control": "softmax(score/8)"
+  },
+  "files": [
+    {
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-565_softmax_reply_policy_confirmation_preregistration.md",
+      "sha256": "84ffefd85fe8c6c5347d1a366d803d75b9c3be344e62b3e10aeb501c0af00bdb",
+      "bytes": 2616
+    },
+    {
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-564_softmax_reply_policy_cv_results.json",
+      "sha256": "0dec43e9d567d1f0f17813784e685d0f56ea54746c92f9b86de19efb4371f13a",
+      "bytes": 4051
+    },
+    {
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-565_implementation_freeze.json",
+      "sha256": "ac150ecac140f61d86998cf544c027fed45211cc280245a615e0580691e73ca1",
+      "bytes": 6445
+    },
+    {
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-565_collection_integrity.json",
+      "sha256": "fb8946031e870a1d05f18183ee4a5202821f1ee936d5eb49849beed0c5214d3e",
+      "bytes": 5700
+    },
+    {
+      "path": "ai-vault-scrabble/AI_Vault/experiments/bench-external/M-565_macondo_simming_20269798_20games.json",
+      "sha256": "4b4d1e0f6300aa92db45dc0b24198eac5f42fc1abd57a57fb81b156f3195492c",
+      "bytes": 76543
+    },
+    {
+      "path": "ai-vault-scrabble/AI_Vault/experiments/bench-external/M-565_macondo_simming_20269798_20games_turns.jsonl",
+      "sha256": "6813417710fb86113b9005d658436a324dad97b7459388ed8eeeb3309ec16318",
+      "bytes": 545344
+    },
+    {
+      "path": "mitsake/scripts/m565_softmax_reply_policy_confirmation.py",
+      "sha256": "bf49b5b0552a2c59d2156bfe7f02dd32764f9710d2288f27daaede90f1f0da0f",
+      "bytes": 9916
+    },
+    {
+      "path": "mitsake/scrabble_engine/evaluate.py",
+      "sha256": "aaa145b5650485ad823ea919c128fece1544033eb1c53b6dd27b9b5bc10f58c2",
+      "bytes": 4327
+    },
+    {
+      "path": "mitsake/scrabble_engine/moves.py",
+      "sha256": "8306a58d39e1cc090d46ddec0078e81c67e4e233ec37ac188a3574d8579f5a22",
+      "bytes": 15557
+    },
+    {
+      "path": "mitsake/scrabble_engine/rules.py",
+      "sha256": "d4284c0ae98ebebbe6a230c1cc7c10be33f346cd12859af99a052e146b336f68",
+      "bytes": 9930
+    },
+    {
+      "path": "mitsake/scrabble_engine/board.py",
+      "sha256": "418dbf7b346bc37321d3b7d883c233fb1f8f5961874b16e3bc5844b625630d5b",
+      "bytes": 3785
+    },
+    {
+      "path": "mitsake/scrabble_engine/lexicon.py",
+      "sha256": "2c7366125387af1aee779e4f392153e4126d158a0a2b90a1cbce62020082d0e0",
+      "bytes": 5520
+    },
+    {
+      "path": "mitsake/lexicons/nwl23.txt",
+      "sha256": "fe303b9bee29cfe56415913e8c16bdc7c457631297bb1b74d242b16461dd540b",
+      "bytes": 2476609
+    },
+    {
+      "path": "mitsake/.venv/Lib/site-packages/scrabble_native/scrabble_native.cp313-win_amd64.pyd",
+      "sha256": "2580dcc5fd7f27686cbcdc02060cb45a926fb5fe6e829b3fed68bea4017dda46",
+      "bytes": 2234880
+    }
+  ]
+}

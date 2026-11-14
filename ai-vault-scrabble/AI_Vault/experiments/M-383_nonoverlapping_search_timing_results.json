@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "experiment_id": "M-383",
+  "status": "CORRECTNESS_AND_QUALITY_GATES_PASSED_NO_TIMING_COLLECTION",
+  "scope": "telemetry instrumentation only",
+  "root_movegen_ms": "Rust monotonic timer around initial full root move generation; transported through thread-local getter to preserve existing PyO3 tuple shape",
+  "native_search_call_ms": "Python monotonic timer around only search_choose_depth2 invocation",
+  "full_decision_wall_ms": "Python monotonic timer around successful SearchAgent.choose call",
+  "derived_residuals": {
+    "native_post_root_ms": "native_search_call_ms - root_movegen_ms",
+    "python_and_outer_ms": "full_decision_wall_ms - native_search_call_ms",
+    "validation_tolerance_ms": 2.0
+  },
+  "verification": {
+    "release_wheel": "passed",
+    "rust_library_tests": "75 passed",
+    "focused_python_tests": "81 passed",
+    "full_python_quality_floor": "582 passed, 1 skipped",
+    "cargo_fmt_check": "passed",
+    "regular_and_capped_native_timer_inequalities": "passed",
+    "synthetic_residual_and_overlap_checks": "passed",
+    "external_merge_telemetry_roundtrip": "passed"
+  },
+  "legacy_fields_changed": false,
+  "timing_collection_performed": false,
+  "strength_inference": "none",
+  "promotion": "none",
+  "implementation_freeze": "M-383_implementation_freeze.json"
+}

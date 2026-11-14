@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "experiment_id": "M-397",
+  "hypothesis": "A protected incumbent selected from the current 12-move core, with a bounded scout allocation to eight adjacent outside-pool candidates, reduces fresh-position holdout regret versus narrow12 paired sequential selection at the same 96-call budget. M-394 is a faithful fresh-seed replication after M-393 was invalidated before integrity audit; the method and gate are unchanged. This replication uses the same algorithmic method and gate; its public collector now has a tested per-game process-tree watchdog after M-394 runtime stall and M-395 feasibility pass. M-397 is an exploratory replay of the audited M-396 public trace: M-396 made no root selections or evaluator calls because its frozen runner rejected the experiment identity before analysis.",
+  "collection": {
+    "source_experiment": "M-396-observation",
+    "source_seeds": [
+      20266940,
+      20266979
+    ],
+    "source_games": 40,
+    "source_integrity": "M-310 passed 40/40, no exclusions/privacy violations",
+    "purpose": "single diagnostic replay on already collected, previously unanalyzed public roots; not fresh independent confirmation",
+    "seed_policy": "no new collection seeds; source seed block remains consumed; no retries/replacements"
+  },
+  "integrity": "M-310 must pass 40/40 with zero exclusions/privacy violations before extracting any roots; use earliest eligible bag-positive full-rack public root/game, bag 1-20 and combined rack size14; no replacements",
+  "candidate_pools": {
+    "core": 12,
+    "challengers": 8,
+    "wide_holdout_universe": 48,
+    "ranking": "equity_score_union"
+  },
+  "arms": [
+    "narrow12 paired sequential baseline",
+    "protected best-core incumbent plus eight challengers"
+  ],
+  "budget_per_arm_root": 96,
+  "protected_schedule": {
+    "core": 12,
+    "rounds_per_core": 4,
+    "challengers": 8,
+    "rounds_per_challenger": 3,
+    "finalists": 4,
+    "final_rounds": 6
+  },
+  "holdout_worlds": 64,
+  "primary": "protected minus narrow mean holdout simple regret against same finite 48-candidate 64-world oracle",
+  "bootstrap": {
+    "resamples": 10000,
+    "seed": 3970001
+  },
+  "signal_rule": "mean <= -1 point and bootstrap 95% upper endpoint < 0",
+  "minimum_complete_roots": 30,
+  "privacy_boundary": "Analysis loads only the M-396 public turn trace and its M-310 audit. Do not load panel JSON or watchdog outputs. No scores/winners, opponent hidden racks or future draws are method inputs. This is reused-state diagnostic evidence only.",
+  "falsification": "primary gate fails; fewer than 30 complete roots inconclusive; any M310, candidate parity/legality, exact budget, output artifact, seed provenance, finite-value, worker reaping, or privacy violation invalidates",
+  "interpretation": "Exploratory move-regret diagnostic on fresh-to-M-386 public states, but reused from the invalid-before-analysis M-396 experiment; not independent confirmation and not playing-strength evidence.",
+  "freeze": "Freeze M-397 runner/worker/tests before root extraction. Verify M-396 trace/audit hashes from the completed collection and M-310 pass. Freeze inputs and code before any evaluator calls.",
+  "timeouts": {
+    "per_root_process_seconds": 120,
+    "kill_reap_seconds": 5,
+    "whole_analysis_seconds": 7200,
+    "minimum_complete_roots": 30,
+    "no_retries": true
+  },
+  "source_trace_sha256": "536973a7d3cafafb272bb798854141bd56e58246ff634adaed95a0697c1ed3bc",
+  "source_audit_sha256": "71bb3160716c8c07ac768e2e891548de6394944390e8dd3d51a5055a6a59a6d5"
+}

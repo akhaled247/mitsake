@@ -1,0 +1,41 @@
+{
+  "experiment_id": "M-598",
+  "scope": "descriptive compute/timing audit; no strength inference",
+  "script_sha256": "0b750ad6cebfb1de96146948babf3653a25802a5e518895665070a006d44f7d2",
+  "arms": {
+    "control": {
+      "panel_sha256": "87ccfc7c079be4cc106f03d396af3412e9cc1776ca0e93fd1e1e8f78ea9e67c4",
+      "search_decisions": 246,
+      "depth2_trials_full": 28313,
+      "full_trials_per_decision": 115.09349593495935,
+      "search_rollout_elapsed_ms": 273202.779,
+      "mean_rollout_ms_per_decision": 1110.5804024390243,
+      "native_search_call_ms_mean": 1079.09503455058,
+      "native_search_call_ms_max": 2133.5692000575364,
+      "native_calls_over_1200ms": 118,
+      "exact_endgame_seconds": 0.890624,
+      "exact_endgame_solves": 7,
+      "exact_endgame_nodes": 11615,
+      "full_decision_wall_ms_mean": 1110.6265654533768,
+      "full_decision_wall_ms_max": 2158.5662001743913,
+      "full_decisions_over_1200ms": 122
+    },
+    "treatment": {
+      "panel_sha256": "29f0458997ae573aaab36e5920fcc33dfddfa7c204b70dd35183dd331fceb9c6",
+      "search_decisions": 261,
+      "depth2_trials_full": 80139,
+      "full_trials_per_decision": 307.04597701149424,
+      "search_rollout_elapsed_ms": 355454.082,
+      "mean_rollout_ms_per_decision": 1361.8930344827586,
+      "native_search_call_ms_mean": 1173.028201904947,
+      "native_search_call_ms_max": 1668.8208000268787,
+      "native_calls_over_1200ms": 246,
+      "exact_endgame_seconds": 42.267373,
+      "exact_endgame_solves": 15,
+      "exact_endgame_nodes": 1801361,
+      "full_decision_wall_ms_mean": 1361.9592325571011,
+      "full_decision_wall_ms_max": 29396.529499907047,
+      "full_decisions_over_1200ms": 249
+    }
+  }
+}

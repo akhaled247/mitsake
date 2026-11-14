@@ -1,0 +1,899 @@
+{
+  "experiment_id": "M-559",
+  "status": "PASS_BOUNDED_COMMON_COMPLETION_SENSITIVITY",
+  "interpretation": "reduced partial-game diagnostic only; common-completion sensitivity does not establish arbitrary branchwise robustness or playing strength",
+  "frozen_preregistration_sha256": "2cc6823d39a7ec1cdb2c4f349b48ba70fab278c543d181058bcc9baf07738121",
+  "input_sha256": {
+    "ai-vault-scrabble\\AI_Vault\\experiments\\M-558_exact_terminal_leaf_audit.json": "79be07454819526110eced0b53c46d63378f8f5a97911d6738b098e1490b3bc8",
+    "ai-vault-scrabble\\AI_Vault\\experiments\\M-556_scrabble_signaling_tree.json": "9690899ac9d320cee55a8a7b0cda2b5e3cf6c1b3133d9c49e4a2aabcba6252d1"
+  },
+  "bound": {
+    "remaining_tiles_verified_each_branch": 12,
+    "nonterminal_leaves": 72,
+    "per_play_score_bound": 10850,
+    "future_score_bound_per_player": 130200,
+    "endgame_spread_adjustment_bound": 240,
+    "spread_radius": 130440,
+    "unknown_leaf_interval_min": -130593,
+    "unknown_leaf_interval_max": 130290,
+    "derivation": "12 tiles remain; <=12 scoring plays; each <= one main word plus seven cross-words (each <=15*10*3*3) and 50 bingo; endgame adjustment <=2*12*10"
+  },
+  "scenario_results": {
+    "lower": {
+      "common_unknown_spread": -130593,
+      "matrix_shape": [
+        4096,
+        4
+      ],
+      "row_guarantee": -97938.00139526871,
+      "column_cap": -97938.00139526871,
+      "duality_gap": 0.0,
+      "row_strategy_mass": 1.0,
+      "column_strategy_mass": 1.0,
+      "rack_type_marginal_intervals": {
+        "DEKNOSZ": {
+          "source_rack_class": "D",
+          "h11_probability_min": 0.0,
+          "h11_probability_max": 1.0,
+          "interval_width": 1.0,
+          "min_guarantee": -97938.00139527873
+        },
+        "DEKNOYZ": {
+          "source_rack_class": "D",
+          "h11_probability_min": 0.0,
+          "h11_probability_max": 1.0,
+          "interval_width": 1.0,
+          "min_guarantee": -97938.00139527873
+        },
+        "DEKNSYZ": {
+          "source_rack_class": "D",
+          "h11_probability_min": 0.0,
+          "h11_probability_max": 1.0,
+          "interval_width": 1.0,
+          "min_guarantee": -97938.00139527873
+        },
+        "DEKOSYZ": {
+          "source_rack_class": "D",
+          "h11_probability_min": 0.0,
+          "h11_probability_max": 1.0,
+          "interval_width": 1.0,
+          "min_guarantee": -97938.00139527873
+        },
+        "DENOSYZ": {
+          "source_rack_class": "D",
+          "h11_probability_min": 0.0,
+          "h11_probability_max": 1.0,
+          "interval_width": 1.0,
+          "min_guarantee": -97938.00139527873
+        },
+        "DKNOSYZ": {
+          "source_rack_class": "D",
+          "h11_probability_min": 0.0,
+          "h11_probability_max": 1.0,
+          "interval_width": 1.0,
+          "min_guarantee": -97938.00139527873
+        },
+        "MEKNOSZ": {
+          "source_rack_class": "M",
+          "h11_probability_min": 0.0,
+          "h11_probability_max": 1.0,
+          "interval_width": 1.0,
+          "min_guarantee": -97938.00139527873
+        },
+        "MEKNOYZ": {
+          "source_rack_class": "M",
+          "h11_probability_min": 0.0,
+          "h11_probability_max": 1.0,
+          "interval_width": 1.0,
+          "min_guarantee": -97938.00139527873
+        },
+        "MEKNSYZ": {
+          "source_rack_class": "M",
+          "h11_probability_min": 0.0,
+          "h11_probability_max": 1.0,
+          "interval_width": 1.0,
+          "min_guarantee": -97938.00139527873
+        },
+        "MEKOSYZ": {
+          "source_rack_class": "M",
+          "h11_probability_min": 0.0,
+          "h11_probability_max": 1.0,
+          "interval_width": 1.0,
+          "min_guarantee": -97938.00139527873
+        },
+        "MENOSYZ": {
+          "source_rack_class": "M",
+          "h11_probability_min": 0.0,
+          "h11_probability_max": 1.0,
+          "interval_width": 1.0,
+          "min_guarantee": -97938.00139527873
+        },
+        "MKNOSYZ": {
+          "source_rack_class": "M",
+          "h11_probability_min": 0.0,
+          "h11_probability_max": 1.0,
+          "interval_width": 1.0,
+          "min_guarantee": -97938.00139527873
+        }
+      }
+    },
+    "midpoint": {
+      "common_unknown_spread": -151.5,
+      "matrix_shape": [
+        4096,
+        4
+      ],
+      "row_guarantee": -107.89600840336135,
+      "column_cap": -107.89600840336134,
+      "duality_gap": 1.4210854715202004e-14,
+      "row_strategy_mass": 1.0,
+      "column_strategy_mass": 1.0,
+      "rack_type_marginal_intervals": {
+        "DEKNOSZ": {
+          "source_rack_class": "D",
+          "h11_probability_min": 0.0,
+          "h11_probability_max": 0.9999999999999999,
+          "interval_width": 0.9999999999999999,
+          "min_guarantee": -107.89600841336134
+        },
+        "DEKNOYZ": {
+          "source_rack_class": "D",
+          "h11_probability_min": 0.0,
+          "h11_probability_max": 0.9999999999999999,
+          "interval_width": 0.9999999999999999,
+          "min_guarantee": -107.89600841336134
+        },
+        "DEKNSYZ": {
+          "source_rack_class": "D",
+          "h11_probability_min": 0.0,
+          "h11_probability_max": 0.9999999999999999,
+          "interval_width": 0.9999999999999999,
+          "min_guarantee": -107.89600841336134
+        },
+        "DEKOSYZ": {
+          "source_rack_class": "D",
+          "h11_probability_min": 0.0,
+          "h11_probability_max": 0.9999999999999999,
+          "interval_width": 0.9999999999999999,
+          "min_guarantee": -107.89600841336134
+        },
+        "DENOSYZ": {
+          "source_rack_class": "D",
+          "h11_probability_min": 0.0,
+          "h11_probability_max": 0.9999999999999999,
+          "interval_width": 0.9999999999999999,
+          "min_guarantee": -107.89600841336134
+        },
+        "DKNOSYZ": {
+          "source_rack_class": "D",
+          "h11_probability_min": 0.0,
+          "h11_probability_max": 0.9999999999999999,
+          "interval_width": 0.9999999999999999,
+          "min_guarantee": -107.89600841336134
+        },
+        "MEKNOSZ": {
+          "source_rack_class": "M",
+          "h11_probability_min": 0.0,
+          "h11_probability_max": 1.0,
+          "interval_width": 1.0,
+          "min_guarantee": -107.89600841336136
+        },
+        "MEKNOYZ": {
+          "source_rack_class": "M",
+          "h11_probability_min": 0.0,
+          "h11_probability_max": 1.0,
+          "interval_width": 1.0,
+          "min_guarantee": -107.89600841336136
+        },
+        "MEKNSYZ": {
+          "source_rack_class": "M",
+          "h11_probability_min": 0.0,
+          "h11_probability_max": 1.0,
+          "interval_width": 1.0,
+          "min_guarantee": -107.89600841336136
+        },
+        "MEKOSYZ": {
+          "source_rack_class": "M",
+          "h11_probability_min": 0.0,
+          "h11_probability_max": 1.0,
+          "interval_width": 1.0,
+          "min_guarantee": -107.89600841336136
+        },
+        "MENOSYZ": {
+          "source_rack_class": "M",
+          "h11_probability_min": 0.0,
+          "h11_probability_max": 1.0,
+          "interval_width": 1.0,
+          "min_guarantee": -107.89600841336136
+        },
+        "MKNOSYZ": {
+          "source_rack_class": "M",
+          "h11_probability_min": 0.0,
+          "h11_probability_max": 1.0,
+          "interval_width": 1.0,
+          "min_guarantee": -107.89600841336136
+        }
+      }
+    },
+    "upper": {
+      "common_unknown_spread": 130290,
+      "matrix_shape": [
+        4096,
+        4
+      ],
+      "row_guarantee": 97724.2513990926,
+      "column_cap": 97724.25139909261,
+      "duality_gap": 1.4551915228366852e-11,
+      "row_strategy_mass": 1.0,
+      "column_strategy_mass": 1.0,
+      "rack_type_marginal_intervals": {
+        "DEKNOSZ": {
+          "source_rack_class": "D",
+          "h11_probability_min": 0.0,
+          "h11_probability_max": 1.0,
+          "interval_width": 1.0,
+          "min_guarantee": 97724.2513990826
+        },
+        "DEKNOYZ": {
+          "source_rack_class": "D",
+          "h11_probability_min": 0.0,
+          "h11_probability_max": 1.0,
+          "interval_width": 1.0,
+          "min_guarantee": 97724.2513990826
+        },
+        "DEKNSYZ": {
+          "source_rack_class": "D",
+          "h11_probability_min": 0.0,
+          "h11_probability_max": 1.0,
+          "interval_width": 1.0,
+          "min_guarantee": 97724.2513990826
+        },
+        "DEKOSYZ": {
+          "source_rack_class": "D",
+          "h11_probability_min": 0.0,
+          "h11_probability_max": 1.0,
+          "interval_width": 1.0,
+          "min_guarantee": 97724.2513990826
+        },
+        "DENOSYZ": {
+          "source_rack_class": "D",
+          "h11_probability_min": 0.0,
+          "h11_probability_max": 1.0,
+          "interval_width": 1.0,
+          "min_guarantee": 97724.2513990826
+        },
+        "DKNOSYZ": {
+          "source_rack_class": "D",
+          "h11_probability_min": 0.0,
+          "h11_probability_max": 1.0,
+          "interval_width": 1.0,
+          "min_guarantee": 97724.2513990826
+        },
+        "MEKNOSZ": {
+          "source_rack_class": "M",
+          "h11_probability_min": 0.0,
+          "h11_probability_max": 1.0,
+          "interval_width": 1.0,
+          "min_guarantee": 97724.2513990826
+        },
+        "MEKNOYZ": {
+          "source_rack_class": "M",
+          "h11_probability_min": 0.0,
+          "h11_probability_max": 1.0,
+          "interval_width": 1.0,
+          "min_guarantee": 97724.2513990826
+        },
+        "MEKNSYZ": {
+          "source_rack_class": "M",
+          "h11_probability_min": 0.0,
+          "h11_probability_max": 1.0,
+          "interval_width": 1.0,
+          "min_guarantee": 97724.2513990826
+        },
+        "MEKOSYZ": {
+          "source_rack_class": "M",
+          "h11_probability_min": 0.0,
+          "h11_probability_max": 1.0,
+          "interval_width": 1.0,
+          "min_guarantee": 97724.2513990826
+        },
+        "MENOSYZ": {
+          "source_rack_class": "M",
+          "h11_probability_min": 0.0,
+          "h11_probability_max": 1.0,
+          "interval_width": 1.0,
+          "min_guarantee": 97724.2513990826
+        },
+        "MKNOSYZ": {
+          "source_rack_class": "M",
+          "h11_probability_min": 0.0,
+          "h11_probability_max": 1.0,
+          "interval_width": 1.0,
+          "min_guarantee": 97724.2513990826
+        }
+      }
+    }
+  },
+  "type_interval_comparisons": {
+    "DEKNOSZ": {
+      "intervals": {
+        "lower": {
+          "source_rack_class": "D",
+          "h11_probability_min": 0.0,
+          "h11_probability_max": 1.0,
+          "interval_width": 1.0,
+          "min_guarantee": -97938.00139527873
+        },
+        "midpoint": {
+          "source_rack_class": "D",
+          "h11_probability_min": 0.0,
+          "h11_probability_max": 0.9999999999999999,
+          "interval_width": 0.9999999999999999,
+          "min_guarantee": -107.89600841336134
+        },
+        "upper": {
+          "source_rack_class": "D",
+          "h11_probability_min": 0.0,
+          "h11_probability_max": 1.0,
+          "interval_width": 1.0,
+          "min_guarantee": 97724.2513990826
+        }
+      },
+      "pairwise": [
+        {
+          "scenarios": [
+            "lower",
+            "midpoint"
+          ],
+          "interval_separation": 0.0
+        },
+        {
+          "scenarios": [
+            "lower",
+            "upper"
+          ],
+          "interval_separation": 0.0
+        },
+        {
+          "scenarios": [
+            "midpoint",
+            "upper"
+          ],
+          "interval_separation": 0.0
+        }
+      ]
+    },
+    "DEKNOYZ": {
+      "intervals": {
+        "lower": {
+          "source_rack_class": "D",
+          "h11_probability_min": 0.0,
+          "h11_probability_max": 1.0,
+          "interval_width": 1.0,
+          "min_guarantee": -97938.00139527873
+        },
+        "midpoint": {
+          "source_rack_class": "D",
+          "h11_probability_min": 0.0,
+          "h11_probability_max": 0.9999999999999999,
+          "interval_width": 0.9999999999999999,
+          "min_guarantee": -107.89600841336134
+        },
+        "upper": {
+          "source_rack_class": "D",
+          "h11_probability_min": 0.0,
+          "h11_probability_max": 1.0,
+          "interval_width": 1.0,
+          "min_guarantee": 97724.2513990826
+        }
+      },
+      "pairwise": [
+        {
+          "scenarios": [
+            "lower",
+            "midpoint"
+          ],
+          "interval_separation": 0.0
+        },
+        {
+          "scenarios": [
+            "lower",
+            "upper"
+          ],
+          "interval_separation": 0.0
+        },
+        {
+          "scenarios": [
+            "midpoint",
+            "upper"
+          ],
+          "interval_separation": 0.0
+        }
+      ]
+    },
+    "DEKNSYZ": {
+      "intervals": {
+        "lower": {
+          "source_rack_class": "D",
+          "h11_probability_min": 0.0,
+          "h11_probability_max": 1.0,
+          "interval_width": 1.0,
+          "min_guarantee": -97938.00139527873
+        },
+        "midpoint": {
+          "source_rack_class": "D",
+          "h11_probability_min": 0.0,
+          "h11_probability_max": 0.9999999999999999,
+          "interval_width": 0.9999999999999999,
+          "min_guarantee": -107.89600841336134
+        },
+        "upper": {
+          "source_rack_class": "D",
+          "h11_probability_min": 0.0,
+          "h11_probability_max": 1.0,
+          "interval_width": 1.0,
+          "min_guarantee": 97724.2513990826
+        }
+      },
+      "pairwise": [
+        {
+          "scenarios": [
+            "lower",
+            "midpoint"
+          ],
+          "interval_separation": 0.0
+        },
+        {
+          "scenarios": [
+            "lower",
+            "upper"
+          ],
+          "interval_separation": 0.0
+        },
+        {
+          "scenarios": [
+            "midpoint",
+            "upper"
+          ],
+          "interval_separation": 0.0
+        }
+      ]
+    },
+    "DEKOSYZ": {
+      "intervals": {
+        "lower": {
+          "source_rack_class": "D",
+          "h11_probability_min": 0.0,
+          "h11_probability_max": 1.0,
+          "interval_width": 1.0,
+          "min_guarantee": -97938.00139527873
+        },
+        "midpoint": {
+          "source_rack_class": "D",
+          "h11_probability_min": 0.0,
+          "h11_probability_max": 0.9999999999999999,
+          "interval_width": 0.9999999999999999,
+          "min_guarantee": -107.89600841336134
+        },
+        "upper": {
+          "source_rack_class": "D",
+          "h11_probability_min": 0.0,
+          "h11_probability_max": 1.0,
+          "interval_width": 1.0,
+          "min_guarantee": 97724.2513990826
+        }
+      },
+      "pairwise": [
+        {
+          "scenarios": [
+            "lower",
+            "midpoint"
+          ],
+          "interval_separation": 0.0
+        },
+        {
+          "scenarios": [
+            "lower",
+            "upper"
+          ],
+          "interval_separation": 0.0
+        },
+        {
+          "scenarios": [
+            "midpoint",
+            "upper"
+          ],
+          "interval_separation": 0.0
+        }
+      ]
+    },
+    "DENOSYZ": {
+      "intervals": {
+        "lower": {
+          "source_rack_class": "D",
+          "h11_probability_min": 0.0,
+          "h11_probability_max": 1.0,
+          "interval_width": 1.0,
+          "min_guarantee": -97938.00139527873
+        },
+        "midpoint": {
+          "source_rack_class": "D",
+          "h11_probability_min": 0.0,
+          "h11_probability_max": 0.9999999999999999,
+          "interval_width": 0.9999999999999999,
+          "min_guarantee": -107.89600841336134
+        },
+        "upper": {
+          "source_rack_class": "D",
+          "h11_probability_min": 0.0,
+          "h11_probability_max": 1.0,
+          "interval_width": 1.0,
+          "min_guarantee": 97724.2513990826
+        }
+      },
+      "pairwise": [
+        {
+          "scenarios": [
+            "lower",
+            "midpoint"
+          ],
+          "interval_separation": 0.0
+        },
+        {
+          "scenarios": [
+            "lower",
+            "upper"
+          ],
+          "interval_separation": 0.0
+        },
+        {
+          "scenarios": [
+            "midpoint",
+            "upper"
+          ],
+          "interval_separation": 0.0
+        }
+      ]
+    },
+    "DKNOSYZ": {
+      "intervals": {
+        "lower": {
+          "source_rack_class": "D",
+          "h11_probability_min": 0.0,
+          "h11_probability_max": 1.0,
+          "interval_width": 1.0,
+          "min_guarantee": -97938.00139527873
+        },
+        "midpoint": {
+          "source_rack_class": "D",
+          "h11_probability_min": 0.0,
+          "h11_probability_max": 0.9999999999999999,
+          "interval_width": 0.9999999999999999,
+          "min_guarantee": -107.89600841336134
+        },
+        "upper": {
+          "source_rack_class": "D",
+          "h11_probability_min": 0.0,
+          "h11_probability_max": 1.0,
+          "interval_width": 1.0,
+          "min_guarantee": 97724.2513990826
+        }
+      },
+      "pairwise": [
+        {
+          "scenarios": [
+            "lower",
+            "midpoint"
+          ],
+          "interval_separation": 0.0
+        },
+        {
+          "scenarios": [
+            "lower",
+            "upper"
+          ],
+          "interval_separation": 0.0
+        },
+        {
+          "scenarios": [
+            "midpoint",
+            "upper"
+          ],
+          "interval_separation": 0.0
+        }
+      ]
+    },
+    "MEKNOSZ": {
+      "intervals": {
+        "lower": {
+          "source_rack_class": "M",
+          "h11_probability_min": 0.0,
+          "h11_probability_max": 1.0,
+          "interval_width": 1.0,
+          "min_guarantee": -97938.00139527873
+        },
+        "midpoint": {
+          "source_rack_class": "M",
+          "h11_probability_min": 0.0,
+          "h11_probability_max": 1.0,
+          "interval_width": 1.0,
+          "min_guarantee": -107.89600841336136
+        },
+        "upper": {
+          "source_rack_class": "M",
+          "h11_probability_min": 0.0,
+          "h11_probability_max": 1.0,
+          "interval_width": 1.0,
+          "min_guarantee": 97724.2513990826
+        }
+      },
+      "pairwise": [
+        {
+          "scenarios": [
+            "lower",
+            "midpoint"
+          ],
+          "interval_separation": 0.0
+        },
+        {
+          "scenarios": [
+            "lower",
+            "upper"
+          ],
+          "interval_separation": 0.0
+        },
+        {
+          "scenarios": [
+            "midpoint",
+            "upper"
+          ],
+          "interval_separation": 0.0
+        }
+      ]
+    },
+    "MEKNOYZ": {
+      "intervals": {
+        "lower": {
+          "source_rack_class": "M",
+          "h11_probability_min": 0.0,
+          "h11_probability_max": 1.0,
+          "interval_width": 1.0,
+          "min_guarantee": -97938.00139527873
+        },
+        "midpoint": {
+          "source_rack_class": "M",
+          "h11_probability_min": 0.0,
+          "h11_probability_max": 1.0,
+          "interval_width": 1.0,
+          "min_guarantee": -107.89600841336136
+        },
+        "upper": {
+          "source_rack_class": "M",
+          "h11_probability_min": 0.0,
+          "h11_probability_max": 1.0,
+          "interval_width": 1.0,
+          "min_guarantee": 97724.2513990826
+        }
+      },
+      "pairwise": [
+        {
+          "scenarios": [
+            "lower",
+            "midpoint"
+          ],
+          "interval_separation": 0.0
+        },
+        {
+          "scenarios": [
+            "lower",
+            "upper"
+          ],
+          "interval_separation": 0.0
+        },
+        {
+          "scenarios": [
+            "midpoint",
+            "upper"
+          ],
+          "interval_separation": 0.0
+        }
+      ]
+    },
+    "MEKNSYZ": {
+      "intervals": {
+        "lower": {
+          "source_rack_class": "M",
+          "h11_probability_min": 0.0,
+          "h11_probability_max": 1.0,
+          "interval_width": 1.0,
+          "min_guarantee": -97938.00139527873
+        },
+        "midpoint": {
+          "source_rack_class": "M",
+          "h11_probability_min": 0.0,
+          "h11_probability_max": 1.0,
+          "interval_width": 1.0,
+          "min_guarantee": -107.89600841336136
+        },
+        "upper": {
+          "source_rack_class": "M",
+          "h11_probability_min": 0.0,
+          "h11_probability_max": 1.0,
+          "interval_width": 1.0,
+          "min_guarantee": 97724.2513990826
+        }
+      },
+      "pairwise": [
+        {
+          "scenarios": [
+            "lower",
+            "midpoint"
+          ],
+          "interval_separation": 0.0
+        },
+        {
+          "scenarios": [
+            "lower",
+            "upper"
+          ],
+          "interval_separation": 0.0
+        },
+        {
+          "scenarios": [
+            "midpoint",
+            "upper"
+          ],
+          "interval_separation": 0.0
+        }
+      ]
+    },
+    "MEKOSYZ": {
+      "intervals": {
+        "lower": {
+          "source_rack_class": "M",
+          "h11_probability_min": 0.0,
+          "h11_probability_max": 1.0,
+          "interval_width": 1.0,
+          "min_guarantee": -97938.00139527873
+        },
+        "midpoint": {
+          "source_rack_class": "M",
+          "h11_probability_min": 0.0,
+          "h11_probability_max": 1.0,
+          "interval_width": 1.0,
+          "min_guarantee": -107.89600841336136
+        },
+        "upper": {
+          "source_rack_class": "M",
+          "h11_probability_min": 0.0,
+          "h11_probability_max": 1.0,
+          "interval_width": 1.0,
+          "min_guarantee": 97724.2513990826
+        }
+      },
+      "pairwise": [
+        {
+          "scenarios": [
+            "lower",
+            "midpoint"
+          ],
+          "interval_separation": 0.0
+        },
+        {
+          "scenarios": [
+            "lower",
+            "upper"
+          ],
+          "interval_separation": 0.0
+        },
+        {
+          "scenarios": [
+            "midpoint",
+            "upper"
+          ],
+          "interval_separation": 0.0
+        }
+      ]
+    },
+    "MENOSYZ": {
+      "intervals": {
+        "lower": {
+          "source_rack_class": "M",
+          "h11_probability_min": 0.0,
+          "h11_probability_max": 1.0,
+          "interval_width": 1.0,
+          "min_guarantee": -97938.00139527873
+        },
+        "midpoint": {
+          "source_rack_class": "M",
+          "h11_probability_min": 0.0,
+          "h11_probability_max": 1.0,
+          "interval_width": 1.0,
+          "min_guarantee": -107.89600841336136
+        },
+        "upper": {
+          "source_rack_class": "M",
+          "h11_probability_min": 0.0,
+          "h11_probability_max": 1.0,
+          "interval_width": 1.0,
+          "min_guarantee": 97724.2513990826
+        }
+      },
+      "pairwise": [
+        {
+          "scenarios": [
+            "lower",
+            "midpoint"
+          ],
+          "interval_separation": 0.0
+        },
+        {
+          "scenarios": [
+            "lower",
+            "upper"
+          ],
+          "interval_separation": 0.0
+        },
+        {
+          "scenarios": [
+            "midpoint",
+            "upper"
+          ],
+          "interval_separation": 0.0
+        }
+      ]
+    },
+    "MKNOSYZ": {
+      "intervals": {
+        "lower": {
+          "source_rack_class": "M",
+          "h11_probability_min": 0.0,
+          "h11_probability_max": 1.0,
+          "interval_width": 1.0,
+          "min_guarantee": -97938.00139527873
+        },
+        "midpoint": {
+          "source_rack_class": "M",
+          "h11_probability_min": 0.0,
+          "h11_probability_max": 1.0,
+          "interval_width": 1.0,
+          "min_guarantee": -107.89600841336136
+        },
+        "upper": {
+          "source_rack_class": "M",
+          "h11_probability_min": 0.0,
+          "h11_probability_max": 1.0,
+          "interval_width": 1.0,
+          "min_guarantee": 97724.2513990826
+        }
+      },
+      "pairwise": [
+        {
+          "scenarios": [
+            "lower",
+            "midpoint"
+          ],
+          "interval_separation": 0.0
+        },
+        {
+          "scenarios": [
+            "lower",
+            "upper"
+          ],
+          "interval_separation": 0.0
+        },
+        {
+          "scenarios": [
+            "midpoint",
+            "upper"
+          ],
+          "interval_separation": 0.0
+        }
+      ]
+    }
+  },
+  "max_separated_distance": 0.0,
+  "material_sensitivity_at_0_05": false,
+  "elapsed_seconds": 4.095055399928242,
+  "solver": "frozen M555 independent row-maximin and column-minimax scipy HiGHS LPs; additional LP extrema over all optimal row strategies"
+}

@@ -6,11 +6,50 @@ every action has been evaluated, and the cache key includes the root player.
 """
 
 from scrabble_engine.board import Board
+from scrabble_engine.agents import SearchAgent
 from scrabble_engine.endgame import solve_exact
 from scrabble_engine.game import Game
 from scrabble_engine.lexicon import Lexicon
 from scrabble_engine.moves import generate_plays, pass_move
 from scrabble_engine.tiles import Tile, make_bag
+
+
+def test_anytime_exact_incumbent_remains_opt_in():
+    assert SearchAgent().exact_endgame_keep_completed_action is False
+    assert SearchAgent(exact_endgame_keep_completed_action=True).exact_endgame_keep_completed_action is True
+    assert SearchAgent().exact_endgame_root_order == 0
+    assert SearchAgent(exact_endgame_root_order=13).exact_endgame_root_order == 13
+
+
+def test_bounded_exact_search_receives_opt_in_root_pvs(monkeypatch):
+    from scrabble_engine import agents as agents_module
+    from scrabble_engine.endgame import EndgameResult
+    from scrabble_engine import native_bridge
+
+    game = finished_game(
+        Lexicon(["AT", "TA", "CAT", "CATS", "SAT", "ACT", "AA"]),
+        [(7, 6, "C"), (7, 7, "A"), (7, 8, "T")],
+        [[Tile("S")], [Tile("E"), Tile("E"), Tile("E"), Tile("E"), Tile("E")]],
+        (10, 5),
+        0,
+    )
+    seen = {}
+
+    def bounded(_game, **kwargs):
+        seen.update(kwargs)
+        return EndgameResult(score_diff=5, move=pass_move(), nodes=1, exact=False), False, 1.0
+
+    monkeypatch.setattr(native_bridge, "native_solve_exact_bounded", bounded)
+    monkeypatch.setattr(agents_module, "rust_engine_enabled", lambda: True)
+    agent = SearchAgent(
+        rollout_depth=2,
+        total_decision_deadline_ms=1200.0,
+        exact_endgame_keep_completed_action=True,
+        exact_endgame_root_order=13,
+    )
+    agent.choose(game.public_view())
+    assert seen["root_order"] == 13
+    assert seen["preserve_completed_root_action"] is True
 
 
 def _consume(pool: list, needed: list) -> None:
@@ -117,14 +156,15 @@ def oracle_value(game: Game, root_player: int, memo: dict) -> int:
 def oracle_choice(game: Game, root_player: int | None = None) -> tuple[int, str]:
     if root_player is None:
         root_player = game.turn
-    best_value = -10**9
+    maximizing = game.turn == root_player
+    best_value = -10**9 if maximizing else 10**9
     best_label = ""
     memo: dict = {}
     for move in _actions(game):
         child = _clone(game)
         child.apply(move)
         value = oracle_value(child, root_player, memo)
-        if value > best_value:
+        if (maximizing and value > best_value) or (not maximizing and value < best_value):
             best_value = value
             best_label = move.kind if move.kind != "play" else move.main_word
     return best_value, best_label

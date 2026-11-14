@@ -1,0 +1,31 @@
+{
+  "experiment": "M-476",
+  "status": "BOTH_PANELS_COMPLETE",
+  "cap_seconds": 7200.0,
+  "elapsed_seconds": 3743.412130499957,
+  "seed": 20268148,
+  "games_per_arm": 5,
+  "helper": "C:\\GitHub\\scrabble\\.tools\\macondo-cgp-bot-seeded.exe",
+  "helper_master_seed": "4d34373600000000000000000000000000000000000000000000000000000000",
+  "sim_threads": 16,
+  "runs": [
+    {
+      "arm": "control",
+      "opponent_rack_model": "uniform",
+      "returncode": 0,
+      "elapsed_seconds": 1474.4840646998491,
+      "panel_json": "C:\\GitHub\\scrabble\\ai-vault-scrabble\\AI_Vault\\experiments\\M-476-panel\\M-476_control.json",
+      "turn_jsonl": "C:\\GitHub\\scrabble\\ai-vault-scrabble\\AI_Vault\\experiments\\M-476-panel\\M-476_control.jsonl",
+      "log": "C:\\GitHub\\scrabble\\ai-vault-scrabble\\AI_Vault\\experiments\\M-476-panel\\M-476_control.log"
+    },
+    {
+      "arm": "treatment",
+      "opponent_rack_model": "observed_play_softmax_native_budgeted_posterior",
+      "returncode": 0,
+      "elapsed_seconds": 2268.9269788998645,
+      "panel_json": "C:\\GitHub\\scrabble\\ai-vault-scrabble\\AI_Vault\\experiments\\M-476-panel\\M-476_treatment.json",
+      "turn_jsonl": "C:\\GitHub\\scrabble\\ai-vault-scrabble\\AI_Vault\\experiments\\M-476-panel\\M-476_treatment.jsonl",
+      "log": "C:\\GitHub\\scrabble\\ai-vault-scrabble\\AI_Vault\\experiments\\M-476-panel\\M-476_treatment.log"
+    }
+  ]
+}

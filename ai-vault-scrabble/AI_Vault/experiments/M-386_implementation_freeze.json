@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "experiment_id": "M-386",
+  "status": "IMPLEMENTATION_FROZEN_BEFORE_OBSERVATION_COLLECTION",
+  "freeze_utc": "2026-11-09T10:00:58Z",
+  "git_revision": "d274889",
+  "seed_block": [
+    20266819,
+    20266858
+  ],
+  "files": {
+    "mitsake/scripts/m386_fresh_position_paired_racing.py": "bbfa64a8e0207c7a6a65c7019e5760bc35d2057385157f9c4cbac1df1488bbc7",
+    "mitsake/tests/test_m386_fresh_position_paired_racing.py": "41a1e17100e4981ebf05c08f3cdd910aa1d0a789b3c8b65058bf541c63022ada",
+    "mitsake/scripts/m385_low_budget_paired_racing.py": "2aa8413e1ea46e4089310721e3205375f821660043f16faddc185e5bc8ff57e7",
+    "mitsake/tests/test_m385_paired_racing.py": "e975864bdae9a793de8accf98a2a4ed538653c94318beebb8fd8f841bedcd1bd",
+    "mitsake/scripts/m377_paired_sequential_move_identification.py": "dade1e601c7a97f926c8f9894b7d6849b81e3500e8e8d522dcf92bc5a25ecd17",
+    "mitsake/scripts/ex043_macondo_panel.py": "87ca68fc46079ede4c3342a56f4a1548cf06f20205f67b7018f597f1a71fcfef",
+    "mitsake/scripts/m310_live_data_audit.py": "719c2135d712ccce5a6983ea4010f6dc2c3a812dd6dccfb309c1fc9204b5a124",
+    "mitsake/scripts/m310_candidate_audit.py": "bf6af16954ffb99bebd02ad61e1ded91dacc4fa785228ed4aeea69dd08163f7a",
+    "mitsake/scripts/run_bench_external.py": "ba9769a6dbacef1d8a5a6ebc33c31046cb4c1e8a979e741d4124fc06648001ff",
+    "mitsake/scrabble_engine/macondo_match.py": "c6a938e3d70a9e23d28672220345cd2a5ba3179db2de744f7ff618922a1c9656",
+    "mitsake/scrabble_engine/macondo_opponents.py": "7e215f2b8afbd0ccd69eb3a0054bf81e7436fac8788744959a0a0f9ce7b612dc",
+    "mitsake/scrabble_engine/native_bridge.py": "88e66b1ffff18590f915cde686c182841467ebb35349c60fbb6e3e028ad16b8b",
+    "mitsake/scrabble_native/src/search.rs": "7b8c7792f87e0c4d62e6d507fad4f9ab052e63ee50ade8a9b72fe4a213c2be77",
+    "mitsake/scrabble_native/src/lib.rs": "2e797fd1ccb1fd458c8277391319044d64faf123d22d18471a0d54212106090d",
+    "mitsake/scrabble_native/Cargo.toml": "ec209177ac354406c2f55ee8a5b3bd5ec730772fba66717baf31099308bd099e",
+    "mitsake/scrabble_native/Cargo.lock": "56331b9f3330f53bb928de99967b68c6b67ceec335e90e8da6ed4617b85f5c44",
+    "mitsake/pyproject.toml": "41c6379f3d16585bc0181850ed36b9b39c160251e55464debffe360973da23c9",
+    "mitsake/lexicons/nwl23.txt": "fe303b9bee29cfe56415913e8c16bdc7c457631297bb1b74d242b16461dd540b",
+    "mitsake/lexicons/NWL23_ATTRIBUTION.txt": "3085fe9919474a72a94fdc9c01c429114a28f647cfe0fd2604af9be65024808d",
+    "ai-vault-scrabble/AI_Vault/experiments/M-386_fresh_position_paired_racing_preregistration.md": "7893e80a56cead3a9eabc1ff63453b5bd4c4023243e35b7912d0724552f47893",
+    "ai-vault-scrabble/AI_Vault/experiments/M-386_fresh_position_paired_racing_preregistration.json": "f5acb1b76ceb00cc0828f3af86d5bb05c9a78b764e913dbbfb9a60dcb171311b",
+    "ai-vault-scrabble/AI_Vault/experiments/M-383_implementation_freeze.json": "178e98d58cf68fbf16239de741fd899c1aabc1502681dbbdcf6fd115e1587287",
+    "mitsake/scrabble_native/target/wheels/scrabble_native-0.1.0-cp313-cp313-win_amd64.whl": "fead573f9d7a592a72a2e5002fdbc566e0ae79c333c367a7e4707913de0db80c",
+    ".tools/macondo-v0.13.8/macondo.exe": "19ebb9088898d76bb34fa419949620e3c6ae23c718fca008905f46b8e3435330",
+    ".tools/macondo-cgp-bot-seeded.exe": "e068ae35a64d9536e2f6e5c3a819c891fba80630a864df64ccbe6ae3eb2eb19c",
+    "C:\\Users\\abdul\\AppData\\Local\\Temp\\mitsake-m383-wheel\\scrabble_native\\scrabble_native.cp313-win_amd64.pyd": "472a14791633c26d26803f6b5f16da6f14ab4d4a3208ff2dea43ac93d9a275cc"
+  },
+  "missing_expected_files": [],
+  "panel_command": "From mitsake/: python scripts/ex043_macondo_panel.py --base-seed 20266819 --games 40 --experiment-id M-386-observation --macondo-opponent macondo-simming --json-out ../ai-vault-scrabble/AI_Vault/experiments/bench-external/M-386_observation_20266819_40games.json --turn-jsonl-out ../ai-vault-scrabble/AI_Vault/experiments/traces/M-386_observation_20266819.jsonl --include-search-rack-in-turns --search-trials 48 --search-candidates 12 --search-rollout-depth 2 --search-rollout-depth-ms-cap 6000 --search-exact-endgame-tile-threshold 6 --search-depth2-objective spread --search-depth2-transition legacy --search-depth2-rack-sampling uniform --search-clock-policy flat --search-depth2-allocator uniform",
+  "audit_command": "python scripts/m310_live_data_audit.py --panel-json ../ai-vault-scrabble/AI_Vault/experiments/bench-external/M-386_observation_20266819_40games.json --turn-jsonl ../ai-vault-scrabble/AI_Vault/experiments/traces/M-386_observation_20266819.jsonl --experiment-id M-386-observation --output-json ../ai-vault-scrabble/AI_Vault/experiments/M-310_live_data_audit_20266819_M386.json",
+  "notes": "Frozen preregistration, M-386 analysis code, observation/audit tooling, NWL23/native evaluator, release extension, and Macondo/opponent binaries before collection. New seed block; no M-377 positions used. Candidate choice and outcomes are not inputs."
+}

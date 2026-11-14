@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "experiment_id": "M-385",
+  "status": "EXPLORATORY_SIGNAL",
+  "interpretation_limit": "Exploratory holdout regret on reused M-377 development states; not independent confirmation or strength evidence.",
+  "completion": {
+    "selected_roots": 40,
+    "complete_roots": 39,
+    "incomplete_roots": [
+      {
+        "kind": "timeout",
+        "root_index": 19,
+        "seed": 20266697,
+        "game_index": 18,
+        "turn_index": 20,
+        "reason": "root exceeded frozen 240-second analysis cap"
+      }
+    ],
+    "minimum_complete_roots": 30,
+    "unique_completed_root_ids": 39,
+    "all_methods_exact_96_evaluations": true,
+    "sum_recorded_root_analysis_seconds": 2800.3439712992404
+  },
+  "primary": {
+    "contrast": "paired_sequential_minus_independent_uniform_mean_holdout_regret",
+    "mean": -3.2491852925763034,
+    "bootstrap_95": [
+      -4.91746524229534,
+      -1.7127429864876598
+    ],
+    "gate": "mean <= -2 and bootstrap upper < 0",
+    "signal_observed": true,
+    "bootstrap_seed": 3850001
+  },
+  "methods": {
+    "independent_uniform": {
+      "mean_regret_recomputed": 5.025567202917302,
+      "median_regret_recomputed": 4.430371097561874,
+      "oracle_match_count": 10,
+      "exact_96_evaluations_each_root": true,
+      "mean_elapsed_seconds_recomputed": 1.9928071384783834
+    },
+    "paired_uniform": {
+      "mean_regret_recomputed": 2.9029987927485004,
+      "median_regret_recomputed": 0.0,
+      "oracle_match_count": 20,
+      "exact_96_evaluations_each_root": true,
+      "mean_elapsed_seconds_recomputed": 1.970955217931754
+    },
+    "independent_sequential": {
+      "mean_regret_recomputed": 2.1859320901824573,
+      "median_regret_recomputed": 1.4952734558173688,
+      "oracle_match_count": 15,
+      "exact_96_evaluations_each_root": true,
+      "mean_elapsed_seconds_recomputed": 2.026345746167816
+    },
+    "paired_sequential": {
+      "mean_regret_recomputed": 1.7763819103409986,
+      "median_regret_recomputed": 0.0,
+      "oracle_match_count": 24,
+      "exact_96_evaluations_each_root": true,
+      "mean_elapsed_seconds_recomputed": 1.9820019128278663
+    }
+  },
+  "provenance": {
+    "trace_sha256": "6aebc5fa013377c1cb6107c260b42703deeb8a1411d67b5da0201bad6e2bbd73",
+    "audit_sha256": "13cae90f2f9900ed4f0a3d6e663ad631ffa7cd4cd6cc0ceb26c1558eb7d9f43a",
+    "raw_results_sha256": "6eb43a83e3f0a26a02833f5e9bcfd2dcffd4b6e2e8743ef69ea5b35c8f31d1da",
+    "progress_journal_sha256": "46547e1906859bbe9801c4cfe7cdcfcdf168e9b882163fc34122b0f4dfc691b1",
+    "freeze_sha256": "c4ed8f9d4d31088b961a9190a2e0a2f005dfb165a1fe176f15f6fb788bdcbe01",
+    "preregistration_markdown_sha256": "478bb8ff637dafe1524e03c03ca79080435d766f1bab74299d7c5d20c77f1ad5",
+    "preregistration_json_sha256": "bd6846e9cc976191d26674577723eb023c57bf9709f10544b6a2326f17ec0031"
+  },
+  "reproduction": "From mitsake/: python scripts/m385_low_budget_paired_racing.py --trace ..\\ai-vault-scrabble\\AI_Vault\\experiments\\traces\\M-377_paired_sequential_observation_20266679.jsonl --audit ..\\ai-vault-scrabble\\AI_Vault\\experiments\\M-310_live_data_audit_20266679_M377.json --output ..\\ai-vault-scrabble\\AI_Vault\\experiments\\M-385_low_budget_paired_racing_results.json"
+}

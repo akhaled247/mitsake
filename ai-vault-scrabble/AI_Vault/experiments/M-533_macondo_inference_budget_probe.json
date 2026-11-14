@@ -1,0 +1,159 @@
+{
+  "experiment_id": "M-533",
+  "status": "BUDGETED_HELPER_GATE_FAILED",
+  "classification": "fixed-position helper feasibility only; no strength inference",
+  "position": {
+    "game_index": 0,
+    "seed": 20269678,
+    "turn_index": 5,
+    "search_plays_before": 3,
+    "bag_count": 65,
+    "cgp_sha256": "cbde549f48c708872d1c7e579e6b1ff5357b8d45727e328c437adfc710dbb60e"
+  },
+  "budgets": [
+    0,
+    50,
+    100,
+    200
+  ],
+  "repeats_per_budget": 3,
+  "default_control_is_absent_budget_variable": true,
+  "helper_sha256": "3c9b89e4ce339203cc4f151291fa1b1009d6fd6c288f21ee1c10554d47a2fae9",
+  "helper_seed": "2fa13e9be3008246a0f0a50758986be0721844adc317cb0313e69f549ae0f6be",
+  "decision_context_seconds": 3.0,
+  "summary_by_budget": {
+    "0": {
+      "completed": 3,
+      "move_counts": {
+        "B9 FE.": 2,
+        "C10 L.FE": 1
+      },
+      "elapsed_median_seconds": 3.1173013001680374,
+      "max_seconds": 3.1666415000800043,
+      "all_within_3s": false,
+      "repeat_agreement_gate": true
+    },
+    "50": {
+      "completed": 3,
+      "move_counts": {
+        "C10 L.FE": 3
+      },
+      "elapsed_median_seconds": 3.0925503000617027,
+      "max_seconds": 3.113226099871099,
+      "all_within_3s": false,
+      "repeat_agreement_gate": true
+    },
+    "100": {
+      "completed": 3,
+      "move_counts": {
+        "B9 FE.": 1,
+        "C10 L.FE": 2
+      },
+      "elapsed_median_seconds": 3.100531999953091,
+      "max_seconds": 3.1082927000243217,
+      "all_within_3s": false,
+      "repeat_agreement_gate": true
+    },
+    "200": {
+      "completed": 3,
+      "move_counts": {
+        "B9 FE.": 1,
+        "C10 L.FE": 2
+      },
+      "elapsed_median_seconds": 3.099325400078669,
+      "max_seconds": 3.109098699875176,
+      "all_within_3s": false,
+      "repeat_agreement_gate": true
+    }
+  },
+  "rows": [
+    {
+      "budget": 0,
+      "repeat": 0,
+      "status": "PLAY_RETURNED",
+      "move": "B9 FE.",
+      "elapsed_seconds": 3.1666415000800043
+    },
+    {
+      "budget": 0,
+      "repeat": 1,
+      "status": "PLAY_RETURNED",
+      "move": "B9 FE.",
+      "elapsed_seconds": 3.07918979995884
+    },
+    {
+      "budget": 0,
+      "repeat": 2,
+      "status": "PLAY_RETURNED",
+      "move": "C10 L.FE",
+      "elapsed_seconds": 3.1173013001680374
+    },
+    {
+      "budget": 50,
+      "repeat": 0,
+      "status": "PLAY_RETURNED",
+      "move": "C10 L.FE",
+      "elapsed_seconds": 3.113226099871099
+    },
+    {
+      "budget": 50,
+      "repeat": 1,
+      "status": "PLAY_RETURNED",
+      "move": "C10 L.FE",
+      "elapsed_seconds": 3.063966699875891
+    },
+    {
+      "budget": 50,
+      "repeat": 2,
+      "status": "PLAY_RETURNED",
+      "move": "C10 L.FE",
+      "elapsed_seconds": 3.0925503000617027
+    },
+    {
+      "budget": 100,
+      "repeat": 0,
+      "status": "PLAY_RETURNED",
+      "move": "C10 L.FE",
+      "elapsed_seconds": 3.1082927000243217
+    },
+    {
+      "budget": 100,
+      "repeat": 1,
+      "status": "PLAY_RETURNED",
+      "move": "C10 L.FE",
+      "elapsed_seconds": 3.100531999953091
+    },
+    {
+      "budget": 100,
+      "repeat": 2,
+      "status": "PLAY_RETURNED",
+      "move": "B9 FE.",
+      "elapsed_seconds": 3.057816799962893
+    },
+    {
+      "budget": 200,
+      "repeat": 0,
+      "status": "PLAY_RETURNED",
+      "move": "C10 L.FE",
+      "elapsed_seconds": 3.099325400078669
+    },
+    {
+      "budget": 200,
+      "repeat": 1,
+      "status": "PLAY_RETURNED",
+      "move": "B9 FE.",
+      "elapsed_seconds": 3.06731679989025
+    },
+    {
+      "budget": 200,
+      "repeat": 2,
+      "status": "PLAY_RETURNED",
+      "move": "C10 L.FE",
+      "elapsed_seconds": 3.109098699875176
+    }
+  ],
+  "gate_pass": false,
+  "elapsed_seconds": 37.22614139993675,
+  "cgo_enabled_for_isolated_helper": false,
+  "cgo_note": "This Windows environment has no discoverable C compiler; the isolated helper was built with CGO_ENABLED=0. Timing is feasibility evidence for this build only and is not directly comparable with the cgo-enabled pinned Macondo helper."
+}

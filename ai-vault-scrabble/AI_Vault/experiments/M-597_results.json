@@ -1,0 +1,127 @@
+{
+  "experiment_id": "M-597",
+  "analysis_correction": {
+    "script": "mitsake/scripts/m597_capfill_ex182_analysis_integrity_correction.py",
+    "sha256": "f9cd7698e4c6452a3d96569d7adf3a9f7d0c168632f79aa2086c1443f98e4bed",
+    "amendment_note": "ai-vault-scrabble/AI_Vault/experiments/M-597_integrity_analysis_correction.md",
+    "amendment_note_sha256": "88a5d1ef3344ed3f3d752fc94b3c70d0381aa13e29881576ea3c6636bcdfdf76",
+    "reason": "The frozen analyzer equated configured candidate capacity with per-position legal root count and prohibited the single in-flight cap-crossing fallback allowed by preregistration. This correction checks actual root-count/vector agreement and permits at most one accounted fallback on a cap-hit cap-fill decision; it does not change thresholds."
+  },
+  "integrity_passed": true,
+  "metrics_by_arm": {
+    "control": {
+      "games": 5,
+      "wins": 4,
+      "draws": 0,
+      "losses": 1,
+      "mean_spread": 75.0,
+      "spreads_by_seed": {
+        "20270273": 164.0,
+        "20270274": 97.0,
+        "20270275": 86.0,
+        "20270276": 81.0,
+        "20270277": -53.0
+      },
+      "paired_decision_count": 60,
+      "depth2_trials_full": 6914,
+      "full_trials_per_search_decision": 115.23333333333333,
+      "search_rollout_elapsed_ms": 61163.904,
+      "mean_search_ms_per_decision": 1019.3984,
+      "budget_records": 0,
+      "eligible_root_records": 0,
+      "per_record_visit_range_median": null,
+      "per_record_visit_range_max": null,
+      "per_record_visit_range_le_1_fraction": null,
+      "records_with_range_gt_1": 0,
+      "visit_accounting_errors": [],
+      "total_panel_wall_seconds": 258.2264012999367
+    },
+    "fixed96": {
+      "games": 5,
+      "wins": 4,
+      "draws": 0,
+      "losses": 1,
+      "mean_spread": 40.2,
+      "spreads_by_seed": {
+        "20270273": 44.0,
+        "20270274": 110.0,
+        "20270275": -120.0,
+        "20270276": 38.0,
+        "20270277": 129.0
+      },
+      "paired_decision_count": 59,
+      "depth2_trials_full": 5592,
+      "full_trials_per_search_decision": 94.77966101694915,
+      "search_rollout_elapsed_ms": 48032.522,
+      "mean_search_ms_per_decision": 814.1105423728814,
+      "budget_records": 58,
+      "eligible_root_records": 58,
+      "per_record_visit_range_median": 0.0,
+      "per_record_visit_range_max": 0,
+      "per_record_visit_range_le_1_fraction": 1.0,
+      "records_with_range_gt_1": 0,
+      "visit_accounting_errors": [],
+      "total_panel_wall_seconds": 259.9892909999471
+    },
+    "capfill": {
+      "games": 5,
+      "wins": 5,
+      "draws": 0,
+      "losses": 0,
+      "mean_spread": 159.0,
+      "spreads_by_seed": {
+        "20270273": 166.0,
+        "20270274": 194.0,
+        "20270275": 163.0,
+        "20270276": 143.0,
+        "20270277": 129.0
+      },
+      "paired_decision_count": 60,
+      "depth2_trials_full": 18493,
+      "full_trials_per_search_decision": 308.21666666666664,
+      "search_rollout_elapsed_ms": 75074.678,
+      "mean_search_ms_per_decision": 1251.2446333333332,
+      "budget_records": 57,
+      "eligible_root_records": 57,
+      "per_record_visit_range_median": 1,
+      "per_record_visit_range_max": 1,
+      "per_record_visit_range_le_1_fraction": 1.0,
+      "records_with_range_gt_1": 0,
+      "visit_accounting_errors": [],
+      "total_panel_wall_seconds": 275.9352295000572
+    }
+  },
+  "paired_spread_differences_vs_union": {
+    "fixed96": {
+      "20270273": -120.0,
+      "20270274": 13.0,
+      "20270275": -206.0,
+      "20270276": -43.0,
+      "20270277": 182.0
+    },
+    "capfill": {
+      "20270273": 2.0,
+      "20270274": 97.0,
+      "20270275": 77.0,
+      "20270276": 62.0,
+      "20270277": 182.0
+    }
+  },
+  "descriptive_paired_means_vs_union": {
+    "fixed96": -34.8,
+    "capfill": 84.0
+  },
+  "mechanism": {
+    "trials_per_decision_gain_fraction": 2.2519283500238436,
+    "trials_gate_20pct_pass": true,
+    "mean_search_time_gain_fraction": 0.5369468496088268,
+    "search_time_gate_15pct_pass": true,
+    "median_per_record_visit_range": 1,
+    "visit_balance_gate_median_range_le_1_pass": true,
+    "all_mechanism_gates_pass": true
+  },
+  "obvious_harm_gate_triggered": false,
+  "branch_advancement_justified": true,
+  "strength_significance_claim": false,
+  "champion_change_authorized": false
+}

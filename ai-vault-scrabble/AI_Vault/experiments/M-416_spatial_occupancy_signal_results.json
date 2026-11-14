@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "experiment_id": "M-416",
+  "status": "COMPLETE",
+  "protocol": "M-416_spatial_occupancy_signal_preregistration.md",
+  "test_data_opened": false,
+  "strength_evaluation": false,
+  "training_rows": 223,
+  "validation_rows": 101,
+  "training_transitions": 204,
+  "validation_transitions": 90,
+  "training_game_groups": 19,
+  "validation_game_groups": 8,
+  "training_target_prevalence": 0.018518518518518517,
+  "training_integrity": {
+    "skipped_out_of_pool_transitions": 0,
+    "in_pool_alignment_errors": 0
+  },
+  "validation_integrity": {
+    "skipped_out_of_pool_transitions": 3,
+    "in_pool_alignment_errors": 0
+  },
+  "validation_game_brier": {
+    "(20265940, 0)": {
+      "model": 0.019190734430866954,
+      "constant": 0.019407656815064223,
+      "difference": -0.00021692238419726909
+    },
+    "(20265941, 1)": {
+      "model": 0.016182307522873116,
+      "constant": 0.01629504925801222,
+      "difference": -0.00011274173513910538
+    },
+    "(20265942, 2)": {
+      "model": 0.018883073782350136,
+      "constant": 0.019174211248285323,
+      "difference": -0.0002911374659351866
+    },
+    "(20265943, 3)": {
+      "model": 0.013935722909267628,
+      "constant": 0.013571517645591722,
+      "difference": 0.00036420526367590515
+    },
+    "(20265944, 4)": {
+      "model": 0.014717284256253259,
+      "constant": 0.01449931412894376,
+      "difference": 0.00021797012730949937
+    },
+    "(20265945, 0)": {
+      "model": 0.019690584179190347,
+      "constant": 0.019602194787379974,
+      "difference": 8.838939181037356e-05
+    },
+    "(20265946, 1)": {
+      "model": 0.019466726101596398,
+      "constant": 0.019407656815064223,
+      "difference": 5.906928653217486e-05
+    },
+    "(20265947, 2)": {
+      "model": 0.016244780022492907,
+      "constant": 0.016145404663923182,
+      "difference": 9.937535856972476e-05
+    }
+  },
+  "primary_model_minus_constant_game_macro_brier": 2.602598032826458e-05,
+  "game_cluster_bootstrap_95": [
+    -0.00012090355587362654,
+    0.0001678308714852402
+  ],
+  "feasibility_signal_gate": false,
+  "model": {
+    "kind": "shared linear logistic occupancy head",
+    "features": 10,
+    "epochs": 250,
+    "learning_rate": 0.03,
+    "weight_decay": 0.001,
+    "seed": 416001,
+    "dtype": "float64",
+    "torch_version": "2.13.0+cpu"
+  },
+  "limitations": [
+    "Eight validation game groups provide weak uncertainty resolution.",
+    "Spatial targets omit hidden rack/draw identities and are not move value.",
+    "No playing-strength claim; no model deployment."
+  ]
+}

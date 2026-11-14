@@ -1,0 +1,31 @@
+{
+  "experiment_id": "M-582",
+  "status": "FROZEN_BEFORE_COLLECTION",
+  "head": "d274889",
+  "treatment": "when native returns None and cooperative movegen was interrupted, regenerate legal Python root plays and return the top move from the existing equity-score union ranker",
+  "configuration": {
+    "states": "exact eight M581 states in frozen order",
+    "warmups_per_arm_state": 1,
+    "measured_calls_per_arm_state": 1,
+    "candidates": 12,
+    "trials": 8,
+    "rollout_depth": 2,
+    "rollout_depth_ms_cap": 1,
+    "total_decision_deadline_ms": 6000,
+    "reserve_ms": 0,
+    "candidate_pool": "equity_score_union",
+    "opponent_rack_model": "uniform",
+    "cooperative_feature_default": false
+  },
+  "hashes": {
+    "mitsake/scripts/m582_cooperative_empty_root_recovery.py": "7965236d01e9a47459dd7c0b2cfd935125d24476bb34714f0960f4c4f946978e",
+    "mitsake/scrabble_engine/agents.py": "2311a037127ac647d3e1bbba0c9fc141a7c56118ffa22ddb4a791cfd6c2db0c3",
+    "mitsake/scrabble_engine/native_bridge.py": "70dfeeaab9e4edecf65cf694833abd7bc711c51ee32c50930b2943719972bacb",
+    "mitsake/scrabble_engine/search_stats.py": "3cafda4fbc85a87d210a3bfbf7267fd860d0d7c20d686ceeb56531d20eb40605",
+    "mitsake/scripts/m312_posterior_phase_audit.py": "e12797b1845ed3c29bd8093e94c2c26fa8c5ad239e38e79c96139982653fd37d",
+    "mitsake/scripts/m333_adaptive_posterior.py": "24bbe9387d280c3d20cd77cd32f12545e76c59c25921bcad7b26f740f618e36d",
+    "ai-vault-scrabble/AI_Vault/experiments/M-581_cooperative_empty_root_fallback.json": "027bfc143104ea5eeadba2d18ec2f7775349537126f22fd94bb8214f93a5fb16",
+    "ai-vault-scrabble/AI_Vault/experiments/M-582_cooperative_empty-root-recovery_preregistration.md": "1562ed47f96800b0c10572318d3aa8fff66ec5379de83d782c052f27094ddd40"
+  },
+  "preregistration": "ai-vault-scrabble/AI_Vault/experiments/M-582_cooperative_empty-root-recovery_preregistration.md"
+}

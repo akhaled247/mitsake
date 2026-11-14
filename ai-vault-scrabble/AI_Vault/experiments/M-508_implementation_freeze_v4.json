@@ -1,0 +1,60 @@
+{
+  "experiment_id": "M-508",
+  "freeze_version": 4,
+  "status": "FROZEN_PRE_EVALUATION",
+  "date": "2026-11-13",
+  "supersedes": "M-508_implementation_freeze_v3.json",
+  "hash_algorithm": "SHA-256",
+  "files": {
+    "mitsake/scripts/m508_eight_world_accuracy.py": "968af4b833981928880b9bb590aa16876f42e2f4839a9a5603ad112e53ad46b1",
+    "mitsake/scrabble_engine/game.py": "67c2c7c0abf4aaf7b029b617668a827097591eb0b5c823d78710f23a8367b96c",
+    "mitsake/scrabble_engine/agents.py": "3c6ac4d59f6c54a2173da5d4f2e1ce2f533dd66b03f47cbd117e89d671231d1c",
+    "mitsake/scrabble_engine/board.py": "418dbf7b346bc37321d3b7d883c233fb1f8f5961874b16e3bc5844b625630d5b",
+    "mitsake/scrabble_engine/moves.py": "8306a58d39e1cc090d46ddec0078e81c67e4e233ec37ac188a3574d8579f5a22",
+    "mitsake/scrabble_engine/tiles.py": "84e67115f418dc058b718207ab5c11ba550745a053bf5b90450b6c75e0166c36",
+    "mitsake/scrabble_engine/lexicon.py": "2c7366125387af1aee779e4f392153e4126d158a0a2b90a1cbce62020082d0e0",
+    "mitsake/scrabble_native/src/search.rs": "f67f991eb8f891b268ba5fdc25b17e60dd965b463470929d4379d5ec4bd0e755",
+    "mitsake/scrabble_native/src/lib.rs": "e3b74e27687bb820fd0908de556b19908a0a75ca635d5b2b3aa5fb1b757df78b",
+    "mitsake/scrabble_native/Cargo.toml": "ec209177ac354406c2f55ee8a5b3bd5ec730772fba66717baf31099308bd099e",
+    "mitsake/scrabble_native/Cargo.lock": "56331b9f3330f53bb928de99967b68c6b67ceec335e90e8da6ed4617b85f5c44",
+    "mitsake/lexicons/nwl23.txt": "fe303b9bee29cfe56415913e8c16bdc7c457631297bb1b74d242b16461dd540b",
+    "ai-vault-scrabble/AI_Vault/experiments/M-508_eight_world_response_accuracy_preregistration.md": "b064d92697249d2531678d5272fabb51e53a392f03074b28243e36df53b8390f",
+    "ai-vault-scrabble/AI_Vault/experiments/M-508_sampling_support_amendment.md": "255a1caa0bcfc4437e97afe1c40f53cbc811a21fafff237e8a44a6e4993268ed",
+    "ai-vault-scrabble/AI_Vault/experiments/M-508_root_action_fresh_cohort_amendment.md": "d2da4fcb6d795c8c6376b2a4845745bcde7d360a544c4061b6ada268682906fa",
+    "ai-vault-scrabble/AI_Vault/experiments/M-507_root_refill_order_amendment.md": "d7a7d0f97b3d9b7581f3cb3dabe4cfa34a766adc3978ecbd87ca599e214e6ec2",
+    "ai-vault-scrabble/AI_Vault/experiments/M-508_runtime_control_deviation.md": "d766ef1b9edc7c80c1f0d26abfd9fe35df3c005a2ddacbcf9f6fd42630cb8414",
+    "ai-vault-scrabble/AI_Vault/experiments/M-508_eight_world_accuracy_results.json": "7107ddff600c28ec0fc582d6f01dab173e273085e899870121be887fa9825a66",
+    "ai-vault-scrabble/AI_Vault/experiments/M-508_v3_eight_world_accuracy_results.json": "0b61d06bb1e864abfb3c54db57f817b0a387ccc0886e04b0f6be557e54b32ef5"
+  },
+  "native_extension_binary_sha256": "582a23aa3ef998f6716cbbf20c175e424f1c388d1e854ce787c1ec34a0b66846",
+  "runtime": {
+    "python": "3.13.14 (tags/v3.13.14:fd17997, Jun 10 2026, 13:03:48) [MSC v.1944 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26200-SP0"
+  },
+  "procedure": {
+    "seeds": [
+      5071200,
+      5071201,
+      5071202,
+      5071203,
+      5071204,
+      5071205,
+      5071206,
+      5071207
+    ],
+    "plies": [
+      6,
+      18
+    ],
+    "public_states": 16,
+    "root_action": "deterministic Greedy legal play from public view",
+    "native_state": "post-root board and rack remainder",
+    "root_refill_semantics": "root-first and common across candidate replies per fixed world",
+    "world_sampling": "512 Monte Carlo permutations with replacement across trials; tile draws without replacement inside each world",
+    "eight_arm": "first 8 shared orders",
+    "reference_arm": "all 512 shared orders",
+    "wall_cap_seconds": 300,
+    "result_path": "M-508_v4_eight_world_accuracy_results.json",
+    "no_partial_primary_aggregation": true
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "experiment_id": "M-385",
+  "status": "PREREGISTERED_IMPLEMENTATION_NOT_STARTED",
+  "question": "Does paired sequential halving improve 12-root holdout simple regret over independent uniform allocation at equal 96-evaluation budgets?",
+  "hypothesis": "At 96 evaluations per root, paired sequential halving has lower independent holdout regret than independent uniform allocation.",
+  "cohort": {
+    "trace": "ai-vault-scrabble/AI_Vault/experiments/traces/M-377_paired_sequential_observation_20266679.jsonl",
+    "integrity_audit": "ai-vault-scrabble/AI_Vault/experiments/M-310_live_data_audit_20266679_M377.json",
+    "roots_max": 40,
+    "root_filter": "Frozen M-377 earliest eligible root per game; bag 1-20; combined racks 14; public state reconstruction only.",
+    "reuse_classification": "Development reuse from M-377/M-384; not independent confirmation.",
+    "minimum_complete_roots": 30
+  },
+  "arms": {
+    "independent_uniform": {"evaluations":96,"schedule":"8 independent worlds per candidate"},
+    "paired_uniform": {"evaluations":96,"schedule":"8 shared worlds across candidates"},
+    "independent_sequential": {"evaluations":96,"active_counts":[12,6,3,2],"rounds":[2,4,8,12],"worlds":"independent per candidate"},
+    "paired_sequential": {"evaluations":96,"active_counts":[12,6,3,2],"rounds":[2,4,8,12],"worlds":"shared within each active-set round"}
+  },
+  "holdout": {"worlds_per_root":256,"candidates_per_world":12,"shared_across_candidates":true,"independent_from_discovery":true},
+  "primary_endpoint": "paired sequential minus independent uniform holdout simple regret",
+  "decision_rule": "Reuse M-377 threshold: mean <= -2 points and bootstrap 95% upper endpoint < 0.",
+  "bootstrap": {"resamples":10000,"seed":3850001,"unit":"complete root"},
+  "caps": {"seconds_per_root":240,"analysis_seconds":10800,"retry_or_replacement":false},
+  "scope": "exploratory move-identification diagnostic on reused development roots; not strength or confirmation",
+  "promotion": "none",
+  "registered_utc": "2026-11-09T08:47:38Z"
+}

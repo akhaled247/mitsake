@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "experiment_id": "M-303-DATA-AUDIT",
+  "scope": "M-300 training and validation only; test data was not opened",
+  "model_fitting": false,
+  "strength_evaluation": false,
+  "batches": [
+    {
+      "split": "training",
+      "batch": "training-01",
+      "manifest_games": 5,
+      "manifest_complete_games": 5,
+      "manifest_decision_rows": 61,
+      "trace_rows": 61,
+      "trace_sha256": "48ccd757e6f69b21e3dcac4117f1ea21f1301cd23ba276da84dcdebbf694c093"
+    },
+    {
+      "split": "training",
+      "batch": "training-02",
+      "manifest_games": 5,
+      "manifest_complete_games": 5,
+      "manifest_decision_rows": 62,
+      "trace_rows": 62,
+      "trace_sha256": "1b0427a5abe900e99e063f43b0f2c72fec316b6308a733235acad5cfcb3df2cf"
+    },
+    {
+      "split": "training",
+      "batch": "training-03",
+      "manifest_games": 5,
+      "manifest_complete_games": 5,
+      "manifest_decision_rows": 56,
+      "trace_rows": 56,
+      "trace_sha256": "fa8e029214d3b16ac4a6a1f15082b938107adc84e3821b613e42408c0d5a0d49"
+    },
+    {
+      "split": "training",
+      "batch": "training-04",
+      "manifest_games": 4,
+      "manifest_complete_games": 4,
+      "manifest_decision_rows": 44,
+      "trace_rows": 44,
+      "trace_sha256": "cdfb70c050fe67086b1d4cb61eb78d31614fc8ddec2dbe7b7a1a4e329e68efa4"
+    },
+    {
+      "split": "validation",
+      "batch": "validation-01",
+      "manifest_games": 5,
+      "manifest_complete_games": 5,
+      "manifest_decision_rows": 64,
+      "trace_rows": 64,
+      "trace_sha256": "1e088aa966d026e43c6df97de17c307d53373769b9d0da2c50b5e313eaf17cef"
+    },
+    {
+      "split": "validation",
+      "batch": "validation-02",
+      "manifest_games": 3,
+      "manifest_complete_games": 3,
+      "manifest_decision_rows": 37,
+      "trace_rows": 37,
+      "trace_sha256": "86c68d50ca915e6fd351178d76bbd9a9e085da9d15f91c16fec05cd0a0b62db6"
+    }
+  ],
+  "splits": {
+    "training": {
+      "complete_games": 19,
+      "decision_rows": 223,
+      "unique_game_groups": 19,
+      "unique_search_seat_sequences": 19,
+      "in_pool_teacher_action_alignment_failures": 0,
+      "teacher_action_out_of_candidate_pool": 1,
+      "nonplay_teacher_actions": 0,
+      "teacher_placement_cells_reconstructable": 925,
+      "teacher_placement_reconstruction_failures": 0,
+      "adjacent_same_seat_transition_pairs": 204,
+      "valid_opponent_spatial_targets": 204,
+      "opponent_added_cells": 850,
+      "invalid_nonmonotone_transitions": 0,
+      "transition_types": {
+        "opponent_play_added_cells": 200,
+        "opponent_pass_or_exchange": 4
+      },
+      "terminal_outcome_labeled_rows": 223,
+      "outcome_missing_rows": 0,
+      "decision_weighted_terminal_spread_mean": -6.63677130044843,
+      "terminal_spread_positive_games": 6,
+      "terminal_spread_labeled_games": 19,
+      "limitations": [
+        "Small grouped corpus; validation has only eight game groups.",
+        "Same-game rows share the same terminal outcome and are not independent samples.",
+        "Outcome is against Macondo simming and is not an unbiased state value.",
+        "Spatial opponent targets omit the intervening hidden rack and draw identities."
+      ]
+    },
+    "validation": {
+      "complete_games": 8,
+      "decision_rows": 101,
+      "unique_game_groups": 8,
+      "unique_search_seat_sequences": 8,
+      "in_pool_teacher_action_alignment_failures": 0,
+      "teacher_action_out_of_candidate_pool": 5,
+      "nonplay_teacher_actions": 5,
+      "teacher_placement_cells_reconstructable": 392,
+      "teacher_placement_reconstruction_failures": 0,
+      "adjacent_same_seat_transition_pairs": 90,
+      "valid_opponent_spatial_targets": 90,
+      "opponent_added_cells": 353,
+      "invalid_nonmonotone_transitions": 0,
+      "transition_types": {
+        "opponent_play_added_cells": 88,
+        "opponent_pass_or_exchange": 2
+      },
+      "terminal_outcome_labeled_rows": 101,
+      "outcome_missing_rows": 0,
+      "decision_weighted_terminal_spread_mean": -10.049504950495049,
+      "terminal_spread_positive_games": 4,
+      "terminal_spread_labeled_games": 8,
+      "limitations": [
+        "Small grouped corpus; validation has only eight game groups.",
+        "Same-game rows share the same terminal outcome and are not independent samples.",
+        "Outcome is against Macondo simming and is not an unbiased state value.",
+        "Spatial opponent targets omit the intervening hidden rack and draw identities."
+      ]
+    }
+  }
+}

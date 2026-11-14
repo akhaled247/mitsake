@@ -1,0 +1,154 @@
+{
+  "batch_cap_seconds": 900,
+  "confirmation_gate": {
+    "familywise_alpha": 0.05,
+    "min_frontier_groups": 12,
+    "multiple_comparisons": "Holm, two comparisons",
+    "paired_test": "one-sided exact McNemar"
+  },
+  "eligibility": {
+    "bag_count": 0,
+    "candidate_slate_min": 16,
+    "combined_rack_tiles_max": 6
+  },
+  "experiment_id": "M-439",
+  "files": [
+    {
+      "bytes": 138928,
+      "path": "mitsake/scrabble_engine/agents.py",
+      "sha256": "87f5004037de016609cd09ea36c0b14cef488eedd600f5ee57137a20181dda28"
+    },
+    {
+      "bytes": 16886,
+      "path": "mitsake/scrabble_engine/macondo_match.py",
+      "sha256": "c6a938e3d70a9e23d28672220345cd2a5ba3179db2de744f7ff618922a1c9656"
+    },
+    {
+      "bytes": 15541,
+      "path": "mitsake/scrabble_engine/game.py",
+      "sha256": "67c2c7c0abf4aaf7b029b617668a827097591eb0b5c823d78710f23a8367b96c"
+    },
+    {
+      "bytes": 54307,
+      "path": "mitsake/scrabble_engine/native_bridge.py",
+      "sha256": "9bad8d655fd6ad43e73a1735c06ec9bafacc2a8249dd0e77ca3e74eafdf9aeac"
+    },
+    {
+      "bytes": 1029,
+      "path": "mitsake/scrabble_engine/benchmark_seeds.py",
+      "sha256": "6fe889e44dff7196b5822be2216a48832d46cccab457ee65f6ddf0e1950b6757"
+    },
+    {
+      "bytes": 74048,
+      "path": "mitsake/scrabble_native/src/lib.rs",
+      "sha256": "3197ce575bcab48e52e871376152070106f2b703c9f70072a7ef55d1bea38eb0"
+    },
+    {
+      "bytes": 87892,
+      "path": "mitsake/scrabble_native/src/endgame.rs",
+      "sha256": "4a24199bbdbd842977e0d278e92d0a3e6751750b1dbb50a62e1437c1ece4184b"
+    },
+    {
+      "bytes": 2476609,
+      "path": "mitsake/lexicons/nwl23.txt",
+      "sha256": "fe303b9bee29cfe56415913e8c16bdc7c457631297bb1b74d242b16461dd540b"
+    },
+    {
+      "bytes": 2039808,
+      "path": "mitsake/.venv/Lib/site-packages/scrabble_native/scrabble_native.cp313-win_amd64.pyd",
+      "sha256": "4f6a620af17c7815b6c20a80e1855ef4ac0b03f458e9bb2fa985e61e512a9505"
+    },
+    {
+      "bytes": 8397,
+      "path": "mitsake/scrabble_engine/macondo_opponents.py",
+      "sha256": "7e215f2b8afbd0ccd69eb3a0054bf81e7436fac8788744959a0a0f9ce7b612dc"
+    },
+    {
+      "bytes": 2293,
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-439_frontier_source_replication_preregistration.md",
+      "sha256": "27d8b86248b7db4b100f8844626edc48eae761cd72806fe385caa15d542144b0"
+    },
+    {
+      "bytes": 155757,
+      "path": "docs/plan/benchmark-seeds.md",
+      "sha256": "16a875dd262c665b3aaf7c727757fb0f64b8e76a34e775679cbdd0834cd4eb9b"
+    },
+    {
+      "bytes": 7159,
+      "path": "mitsake/scripts/m439_endgame_generator_corpus.py",
+      "sha256": "47f88c8c57c05d834afa9c6489de23c8241b6911323db8857b064e1258e4e6ea"
+    },
+    {
+      "bytes": 6202,
+      "path": "mitsake/scripts/m439_generator_supervisor.py",
+      "sha256": "b3d2f120a4d83816a2b08cbf0b976d8317d741b4301d3d5161b930f08e63de85"
+    },
+    {
+      "bytes": 5569,
+      "path": "mitsake/scripts/m439_generator_public_audit.py",
+      "sha256": "37aa10a9e30e668e64dcf6a6c852c9baad0598a25396c26ff84253d0633e0989"
+    },
+    {
+      "bytes": 255200,
+      "path": "mitsake/.venv/Scripts/python.exe",
+      "sha256": "b70275ad94210fce7548761143be5e177769721045e287bb6c80aac3f928c65b"
+    }
+  ],
+  "frontier_policy": {
+    "frontier": "empty squares with an orthogonally adjacent placed tile",
+    "objective": "lexicographically maximize frontier delta, then move score, static equity, stable move key"
+  },
+  "games_per_policy": 30,
+  "git_head": "d27488954d531b90a8911a65254953400e0b6239",
+  "paired_seed_design": true,
+  "policies": [
+    "greedy",
+    "equity",
+    "frontier"
+  ],
+  "runtime": {
+    "cargo": "cargo 1.99.0 (5f94df478 2026-08-27)",
+    "macondo": "not used; generator is local self-play",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "python": "3.13.14 (tags/v3.13.14:fd17997, Jun 10 2026, 13:03:48) [MSC v.1944 64 bit (AMD64)]",
+    "rustc": "rustc 1.99.0 (b940084d7 2026-09-28)"
+  },
+  "schema_version": 1,
+  "seed_splits": {
+    "training": [
+      20267500,
+      20267501,
+      20267502,
+      20267503,
+      20267504,
+      20267505,
+      20267506,
+      20267507,
+      20267508,
+      20267509,
+      20267510,
+      20267511,
+      20267512,
+      20267513,
+      20267514,
+      20267515,
+      20267516,
+      20267517,
+      20267518,
+      20267519,
+      20267520,
+      20267521,
+      20267522,
+      20267523,
+      20267524,
+      20267525,
+      20267526,
+      20267527,
+      20267528,
+      20267529
+    ]
+  },
+  "status": "FROZEN_BEFORE_COLLECTION",
+  "whole_run_cap_seconds": 2700,
+  "worktree_dirty": true
+}

@@ -1,5 +1,6 @@
 """EX-017 opt-in depth-2 rollout. Defaults stay on the depth-1 path."""
 
+import copy
 import random
 import math
 import time
@@ -12,7 +13,10 @@ from scrabble_engine.agents import (
     SearchAgent,
     _depth2_trial_value,
     _draw_tiles,
+    _candidate_adaptive_trials,
     _max_score_play,
+    _opponent_reply_after_our_move,
+    _rank_search_candidates,
     _tile_key,
     make_agent,
 )
@@ -22,6 +26,9 @@ from scrabble_engine.lexicon import Lexicon
 from scrabble_engine.moves import Move, generate_plays, generate_plays_best, pass_move
 from scrabble_engine.rules import Placement
 from scrabble_engine.search_stats import SearchStats
+from scrabble_engine.search_sampling import stable_candidate_id
+from scrabble_engine.evaluate import equity, tie_key
+from scrabble_engine.native_bridge import native_rank_search_candidates
 from scrabble_engine.tiles import Tile
 
 WORDS = Lexicon(["AT", "TA", "AA", "ATE", "EAT", "TEA", "HAT", "CAT", "ACT", "THE", "HER", "HI"])
@@ -87,12 +94,210 @@ def test_total_decision_deadline_is_enforced_by_rust_depth2_bridge(monkeypatch):
     assert diagnostics["depth2_cap_hit"] is True
 
 
+@pytest.mark.parametrize("cap_ms", [6000.0, 0.001])
+def test_m383_nested_search_timers_cover_native_and_capped_choices(monkeypatch, cap_ms):
+    monkeypatch.setenv("SCRABBLE_ENGINE", "rust")
+    game = _playable_game()
+    agent = SearchAgent(
+        seed=383,
+        candidates=12,
+        trials=12,
+        rollout_depth=2,
+        rollout_depth_ms_cap=cap_ms,
+        candidate_pool="equity_score_union",
+        search_depth2_allocator="paired_sequential_halving",
+        exact_endgame=False,
+    )
+    assert agent.choose(game.public_view()) is not None
+    assert agent.last_stats is not None
+    stats = agent.last_stats
+    assert len(stats.depth2_candidate_visits) == 12
+    assert len(stats.depth2_candidate_root_ids) == 12
+    assert all(math.isfinite(value) and value > 0.0 for value in (
+        stats.root_movegen_ms,
+        stats.native_search_call_ms,
+        stats.full_decision_wall_ms,
+    ))
+    assert stats.root_movegen_ms <= stats.native_search_call_ms + 2.0
+    assert stats.native_search_call_ms <= stats.full_decision_wall_ms + 2.0
+    if cap_ms < 1.0:
+        assert stats.depth2_cap_hit
+
+
 def _playable_game() -> Game:
     for seed in range(40):
         game = Game.new(WORDS, seed=seed)
         if generate_plays(game.board, game.racks[0], WORDS):
             return game
     raise AssertionError("no seed produced a root play")
+
+
+def test_equity4_score8_candidate_pool_membership_and_engine_paths(monkeypatch):
+    game = _playable_game()
+    view = game.public_view()
+    plays = generate_plays(view.board, view.rack, view.lexicon)
+    equity_rank = sorted(
+        plays,
+        key=lambda move: (equity(view.board, view.rack, move, lexicon_name=view.lexicon.name), move.score, tie_key(move)),
+        reverse=True,
+    )
+    score_rank = sorted(plays, key=lambda move: (move.score, tie_key(move)), reverse=True)
+    expected = {stable_candidate_id(move) for move in equity_rank[:4] + score_rank[:8]}
+    assert {stable_candidate_id(move) for move in score_rank[:8]} - {
+        stable_candidate_id(move) for move in equity_rank[:4]
+    }
+    assert len({move.score for move in plays}) < len(plays)  # tied scores are common
+    ranked = _rank_search_candidates(
+        plays, view, candidates=12, candidate_pool="equity4_score8"
+    )
+    assert {stable_candidate_id(move) for move in ranked} == expected
+    assert len(ranked) <= 12
+    assert ranked == sorted(
+        ranked,
+        key=lambda move: (
+            equity(view.board, view.rack, move, lexicon_name=view.lexicon.name),
+            move.score,
+            tie_key(move),
+        ),
+        reverse=True,
+    )
+    blank_view = replace(view, rack=view.rack[:-1] + (Tile("?", True),))
+    blank_plays = generate_plays(blank_view.board, blank_view.rack, blank_view.lexicon)
+    blank_ranked = _rank_search_candidates(
+        blank_plays, blank_view, candidates=12, candidate_pool="equity4_score8"
+    )
+    assert {stable_candidate_id(move) for move in blank_ranked} == {
+        stable_candidate_id(move)
+        for move in sorted(
+            blank_plays,
+            key=lambda move: (equity(blank_view.board, blank_view.rack, move, lexicon_name=blank_view.lexicon.name), move.score, tie_key(move)),
+            reverse=True,
+        )[:4]
+        + sorted(blank_plays, key=lambda move: (move.score, tie_key(move)), reverse=True)[:8]
+    }
+    short_view = replace(view, rack=tuple(Tile("Z") for _ in range(7)))
+    short_plays = generate_plays(short_view.board, short_view.rack, short_view.lexicon)
+    assert len(short_plays) < 12
+    assert _rank_search_candidates(
+        short_plays, short_view, candidates=12, candidate_pool="equity4_score8"
+    ) == []
+    legacy = _rank_search_candidates(
+        plays, view, candidates=12, candidate_pool="equity_score_union"
+    )
+    legacy_expected = {
+        stable_candidate_id(move) for move in equity_rank[:12] + score_rank[:12]
+    }
+    assert {stable_candidate_id(move) for move in legacy} == legacy_expected
+    assert SearchAgent(
+        candidates=12, trials=1, rollout_depth=2, exact_endgame=False,
+        candidate_pool="equity4_score8", rollout_depth_ms_cap=1e9,
+    ).candidate_pool == "equity4_score8"
+    rust_ranked = native_rank_search_candidates(
+        view, candidates=12, candidate_pool="equity4_score8"
+    )
+    expected_ids = [stable_candidate_id(move) for move in ranked]
+    assert [stable_candidate_id(move) for move in rust_ranked] == expected_ids
+
+    observed = []
+    original_ranker = _rank_search_candidates
+
+    def recording_ranker(*args, **kwargs):
+        result = original_ranker(*args, **kwargs)
+        observed.append([stable_candidate_id(move) for move in result])
+        return result
+
+    monkeypatch.setattr("scrabble_engine.agents._rank_search_candidates", recording_ranker)
+    monkeypatch.setenv("SCRABBLE_ENGINE", "rust")
+    rust_agent = SearchAgent(
+        seed=17, candidates=12, trials=1, rollout_depth=2, exact_endgame=False,
+        candidate_pool="equity4_score8", rollout_depth_ms_cap=1e9,
+    )
+    rust_move = rust_agent.choose(view)
+    copy.deepcopy(game).apply(rust_move)
+    monkeypatch.setattr("scrabble_engine.agents.rust_engine_enabled", lambda: False)
+    python_agent = SearchAgent(
+        seed=17, candidates=12, trials=1, rollout_depth=2, exact_endgame=False,
+        candidate_pool="equity4_score8", rollout_depth_ms_cap=1e9,
+    )
+    python_move = python_agent.choose(view)
+    copy.deepcopy(game).apply(python_move)
+    assert observed == [expected_ids]
+
+
+def test_equity4_score8_budget96_preserves_pool_and_requested_call_budget(monkeypatch):
+    game = _playable_game()
+    view = game.public_view()
+    plays = generate_plays(view.board, view.rack, view.lexicon)
+    fixed = _rank_search_candidates(
+        plays, view, candidates=12, candidate_pool="equity4_score8"
+    )
+    adaptive = _rank_search_candidates(
+        plays, view, candidates=12, candidate_pool="equity4_score8_budget96"
+    )
+    assert [stable_candidate_id(m) for m in adaptive] == [
+        stable_candidate_id(m) for m in fixed
+    ]
+    for roots in range(1, 13):
+        per_root = _candidate_adaptive_trials(
+            "equity4_score8_budget96", 12, 8, roots
+        )
+        assert roots * per_root >= 96
+        assert roots * per_root <= 96 + roots - 1
+        assert _candidate_adaptive_trials("equity4_score8", 12, 8, roots) == 8
+
+    monkeypatch.setattr("scrabble_engine.agents.rust_engine_enabled", lambda: False)
+    agent = SearchAgent(
+        seed=29, candidates=12, trials=8, rollout_depth=2, exact_endgame=False,
+        candidate_pool="equity4_score8_budget96", rollout_depth_ms_cap=1e9,
+    )
+    move = agent.choose(view)
+    copy.deepcopy(game).apply(move)
+    stats = agent.last_stats
+    assert stats is not None
+    assert stats.depth2_candidate_visits == [
+        _candidate_adaptive_trials(
+            "equity4_score8_budget96", 12, 8, len(adaptive)
+        )
+    ] * len(adaptive)
+    assert stats.depth2_trials_full == sum(stats.depth2_candidate_visits)
+
+
+@pytest.mark.parametrize(
+    ("candidate_pool", "baseline_pool"),
+    [
+        ("equity4_score8_capfill", "equity4_score8_budget96"),
+        ("equity_score_union_capfill", "equity_score_union"),
+    ],
+)
+def test_capfill_python_uses_actual_balanced_visits(monkeypatch, candidate_pool, baseline_pool):
+    game = _playable_game()
+    view = game.public_view()
+    plays = generate_plays(view.board, view.rack, view.lexicon)
+    fixed = _rank_search_candidates(
+        plays, view, candidates=12, candidate_pool=baseline_pool
+    )
+    capfill = _rank_search_candidates(
+        plays, view, candidates=12, candidate_pool=candidate_pool
+    )
+    assert [stable_candidate_id(m) for m in capfill] == [
+        stable_candidate_id(m) for m in fixed
+    ]
+    monkeypatch.setattr("scrabble_engine.agents.rust_engine_enabled", lambda: False)
+    agent = SearchAgent(
+        seed=30, candidates=12, trials=8, rollout_depth=2, exact_endgame=False,
+        candidate_pool=candidate_pool, rollout_depth_ms_cap=150.0,
+    )
+    move = agent.choose(view)
+    copy.deepcopy(game).apply(move)
+    stats = agent.last_stats
+    assert stats is not None
+    assert move in capfill
+    assert len(stats.depth2_candidate_visits) == len(capfill)
+    assert sum(stats.depth2_candidate_visits) > 0
+    assert max(stats.depth2_candidate_visits) - min(stats.depth2_candidate_visits) <= 1
+    assert sum(stats.depth2_candidate_visits) == (
+        stats.depth2_trials_full + stats.depth2_trials_fallback_depth1
+    )
 
 
 def _view(board, rack, lexicon, unseen, *, bag_count, opponent_rack_size):
@@ -716,6 +921,132 @@ def test_progressive_widening_runs_within_root_budget_and_reports_exposed_roots(
     assert agent.cumulative_depth2_candidate_visits == visits
 
 
+def test_m378_paired_sequential_halving_uses_exact_96_evaluation_budget(monkeypatch):
+    monkeypatch.setenv("SCRABBLE_ENGINE", "rust")
+    game = _playable_game()
+    agent = SearchAgent(
+        seed=378,
+        candidates=12,
+        trials=8,
+        rollout_depth=2,
+        rollout_depth_ms_cap=60000.0,
+        exact_endgame=False,
+        candidate_pool="equity_score_union",
+        search_depth2_allocator="paired_sequential_halving",
+    )
+    assert agent.choose(game.public_view()).kind == "play"
+    visits = agent.last_stats.depth2_candidate_visits
+    assert len(visits) == 12
+    assert sum(visits) == 96
+    assert sorted(visits) == [2] * 6 + [6] * 3 + [14] + [26] * 2
+
+
+def test_m378_paired_sequential_halving_rejects_other_budgets():
+    with pytest.raises(ValueError, match="M-378"):
+        SearchAgent(
+            rollout_depth=2,
+            candidates=12,
+            trials=16,
+            search_depth2_allocator="paired_sequential_halving",
+        )
+
+
+def test_m381_paired_sequential_halving_uses_exact_144_evaluation_budget(monkeypatch):
+    monkeypatch.setenv("SCRABBLE_ENGINE", "rust")
+    game = _playable_game()
+    agent = SearchAgent(
+        seed=381, candidates=12, trials=12, rollout_depth=2,
+        rollout_depth_ms_cap=60000.0, exact_endgame=False,
+        candidate_pool="equity_score_union",
+        search_depth2_allocator="paired_sequential_halving",
+    )
+    assert agent.choose(game.public_view()).kind == "play"
+    stats = agent.last_stats
+    assert stats is not None
+    assert len(stats.depth2_candidate_root_ids) == 12
+    assert len(set(stats.depth2_candidate_root_ids)) == 12
+    assert sorted(stats.depth2_candidate_visits) == [3] * 6 + [9] * 3 + [21] + [39] * 2
+    assert sum(stats.depth2_candidate_visits) == 144
+    record = agent.depth2_decision_budget_records[-1]
+    assert record["requested_calls"] == record["completed_full_calls"] == 144
+    assert record["fallback_calls"] == 0
+    assert not record["cap_hit"]
+
+
+def test_m381_control_and_treatment_keep_same_roots_at_12_trial_treatment(monkeypatch):
+    monkeypatch.setenv("SCRABBLE_ENGINE", "rust")
+    game = _playable_game()
+    roots = {}
+    for allocator, trials in (("uniform_fixed12", 8), ("paired_sequential_halving", 12)):
+        agent = SearchAgent(
+            seed=381, candidates=12, trials=trials, rollout_depth=2,
+            rollout_depth_ms_cap=60000.0, exact_endgame=False,
+            candidate_pool="equity_score_union", search_depth2_allocator=allocator,
+        )
+        assert agent.choose(game.public_view()).kind == "play"
+        roots[allocator] = list(agent.last_stats.depth2_candidate_root_ids)
+    assert len(roots["uniform_fixed12"]) == 12
+    assert roots["uniform_fixed12"] == roots["paired_sequential_halving"]
+
+
+@pytest.mark.parametrize(
+    ("allocator", "expected_visits"),
+    [
+        ("uniform_fixed12", [8] * 12),
+        ("paired_sequential_halving", [2] * 6 + [6] * 3 + [14] + [26] * 2),
+    ],
+)
+def test_m379_allocators_share_fixed_root_ids_and_exact_budget(monkeypatch, allocator, expected_visits):
+    monkeypatch.setenv("SCRABBLE_ENGINE", "rust")
+    game = _playable_game()
+    agent = SearchAgent(
+        seed=379, candidates=12, trials=8, rollout_depth=2,
+        rollout_depth_ms_cap=60000.0, exact_endgame=False,
+        candidate_pool="equity_score_union", search_depth2_allocator=allocator,
+    )
+    assert agent.choose(game.public_view()).kind == "play"
+    stats = agent.last_stats
+    assert stats is not None
+    assert len(stats.depth2_candidate_root_ids) == 12
+    assert len(set(stats.depth2_candidate_root_ids)) == 12
+    assert sorted(stats.depth2_candidate_visits) == sorted(expected_visits)
+    assert sum(stats.depth2_candidate_visits) == 96
+    record = agent.depth2_decision_budget_records[-1]
+    assert record["root_count"] == 12
+    assert record["eligible"] is True
+    assert record["root_ids"] == stats.depth2_candidate_root_ids
+    assert record["requested_calls"] == 96
+    assert record["completed_full_calls"] == 96
+    assert record["fallback_calls"] == 0
+    assert not record["cap_hit"]
+
+
+def test_m379_control_and_treatment_freeze_the_same_stable_root_list(monkeypatch):
+    monkeypatch.setenv("SCRABBLE_ENGINE", "rust")
+    game = _playable_game()
+    roots = {}
+    for allocator in ("uniform_fixed12", "paired_sequential_halving"):
+        agent = SearchAgent(
+            seed=379, candidates=12, trials=8, rollout_depth=2,
+            rollout_depth_ms_cap=60000.0, exact_endgame=False,
+            candidate_pool="equity_score_union", search_depth2_allocator=allocator,
+        )
+        assert agent.choose(game.public_view()).kind == "play"
+        roots[allocator] = list(agent.last_stats.depth2_candidate_root_ids)
+    assert len(roots["uniform_fixed12"]) == 12
+    assert roots["uniform_fixed12"] == roots["paired_sequential_halving"]
+
+
+def test_m379_uniform_fixed12_rejects_other_budgets():
+    with pytest.raises(ValueError, match="M-379"):
+        SearchAgent(
+            rollout_depth=2,
+            candidates=12,
+            trials=16,
+            search_depth2_allocator="uniform_fixed12",
+        )
+
+
 def test_board_bingo_stratified_uses_frozen_court_and_reports_support(monkeypatch):
     monkeypatch.setenv("SCRABBLE_ENGINE", "rust")
     game = _playable_game()
@@ -895,7 +1226,8 @@ def test_depth2_trial_value_is_score_minus_reply_plus_counter_plus_leave(monkeyp
     assert stats.opponent_reply_max_score_calls == 0
 
 
-def test_no_legal_reply_scores_zero_and_keeps_board(monkeypatch):
+@pytest.mark.parametrize("reply_eval", ["max_score", "equity_softmax_all"])
+def test_no_legal_reply_scores_zero_and_keeps_board(monkeypatch, reply_eval):
     board = Board()
     lexicon = Lexicon(["AT"])
     view = _view(board, [Tile("A")], lexicon, Counter({"Z": 1}), bag_count=0, opponent_rack_size=1)
@@ -918,9 +1250,44 @@ def test_no_legal_reply_scores_zero_and_keeps_board(monkeypatch):
         SearchStats(),
         started=time.perf_counter(),
         cap_ms=1e9,
+        reply_eval=reply_eval,
     )
     assert completed is True
     assert value == 8
+
+
+def test_full_support_equity_softmax_reply_samples_all_legal_plays(monkeypatch):
+    from scrabble_engine import agents
+
+    lexicon = Lexicon(["AT"])
+    plays = [
+        Move(kind="play", score=score, main_word=word, direction="H", row=i, col=0)
+        for i, (word, score) in enumerate((("AT", 10), ("TA", 8), ("AA", 6), ("ATE", 4)))
+    ]
+    values = {play.main_word: float(12 - 4 * i) for i, play in enumerate(plays)}
+    monkeypatch.setattr(agents, "generate_plays", lambda *_args: list(plays))
+    monkeypatch.setattr(
+        agents, "equity", lambda _board, _rack, play, **_kwargs: values[play.main_word]
+    )
+    selected = []
+    for seed in range(256):
+        reply, score = _opponent_reply_after_our_move(
+            None, [Tile("A")], lexicon, reply_eval="equity_softmax_all",
+            rng=random.Random(seed), stats=SearchStats(),
+        )
+        assert reply in plays
+        assert score == reply.score
+        selected.append(reply.main_word)
+    assert set(selected) == {play.main_word for play in plays}
+    first, _ = _opponent_reply_after_our_move(
+        None, [Tile("A")], lexicon, reply_eval="equity_softmax_all",
+        rng=random.Random(17), stats=SearchStats(),
+    )
+    repeated, _ = _opponent_reply_after_our_move(
+        None, [Tile("A")], lexicon, reply_eval="equity_softmax_all",
+        rng=random.Random(17), stats=SearchStats(),
+    )
+    assert first == repeated
 
 
 def test_simulated_reply_prefers_higher_score_then_tie_key():

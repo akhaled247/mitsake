@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "experiment_id": "M-333-gate-recheck",
+  "source": "M-333_adaptive_ess_heldout_local.json",
+  "reason": "Runner retained the superseded EX-281 holdout count (51) in its final boolean; re-evaluate preregistered amended 40-state gates from immutable per-state rows. No observations or thresholds changed.",
+  "root_agreements_vs_128": 37,
+  "root_agreement_rate_vs_128": 0.925,
+  "mean_particles": {
+    "fixed64": 64,
+    "adaptive": 103.2,
+    "fixed128": 128
+  },
+  "mean_inference_ms": {
+    "fixed64": 238.40778748271987,
+    "adaptive": 244.27446000627242,
+    "fixed128": 296.1477274715435
+  },
+  "update_savings_vs_fixed128": 0.17516010643794488,
+  "adaptive_fallbacks": 0,
+  "cap_parity_failures": 0,
+  "checks": {
+    "exactly_40_states": true,
+    "all_complete_without_errors": true,
+    "root_agreement_at_least_36": true,
+    "mean_update_savings_at_least_15_percent": true,
+    "no_adaptive_fallbacks": true,
+    "all_cap_reached_posteriors_match_fixed128": true
+  },
+  "screen_passed": true
+}

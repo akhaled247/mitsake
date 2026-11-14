@@ -1,0 +1,93 @@
+{
+  "action_value_analysis": false,
+  "confirmation_gate": {
+    "familywise_alpha": 0.05,
+    "minimum_frontier_groups_12_of_30": false,
+    "significant_vs_both_controls_after_holm": false,
+    "source_confirmation_pass": false
+  },
+  "experiment_id": "M-439",
+  "paired_tests": {
+    "frontier_vs_equity": {
+      "both_qualify": 3,
+      "control_only_groups": 6,
+      "frontier_only_groups": 8,
+      "holm_significant_alpha_0_05": false,
+      "neither_qualifies": 13,
+      "p_holm_adjusted": 0.75390625,
+      "p_one_sided_exact_mcnemar": 0.395263671875
+    },
+    "frontier_vs_greedy": {
+      "both_qualify": 5,
+      "control_only_groups": 4,
+      "frontier_only_groups": 6,
+      "holm_significant_alpha_0_05": false,
+      "neither_qualifies": 15,
+      "p_holm_adjusted": 0.75390625,
+      "p_one_sided_exact_mcnemar": 0.376953125
+    }
+  },
+  "policies": {
+    "equity": {
+      "eligible_exact_rows": 54,
+      "games": 30,
+      "high_branch_rows": 11,
+      "max_exact_slate": 24,
+      "paired_qualifying_seeds": [
+        20267501,
+        20267503,
+        20267516,
+        20267517,
+        20267518,
+        20267519,
+        20267522,
+        20267524,
+        20267525
+      ],
+      "qualifying_game_groups": 9,
+      "trace_sha256": "b9d116c6b821fe698c1ae2ae5f7c9c72f5c387f8429f803d8ffb70c04c36c0fd"
+    },
+    "frontier": {
+      "eligible_exact_rows": 104,
+      "games": 30,
+      "high_branch_rows": 12,
+      "max_exact_slate": 18,
+      "paired_qualifying_seeds": [
+        20267504,
+        20267513,
+        20267515,
+        20267517,
+        20267520,
+        20267521,
+        20267523,
+        20267524,
+        20267525,
+        20267526,
+        20267527
+      ],
+      "qualifying_game_groups": 11,
+      "trace_sha256": "93c75e0586d980827b5149e86eaa287223df83ace96ac4e7fb9a03b64ad41859"
+    },
+    "greedy": {
+      "eligible_exact_rows": 61,
+      "games": 30,
+      "high_branch_rows": 10,
+      "max_exact_slate": 20,
+      "paired_qualifying_seeds": [
+        20267502,
+        20267504,
+        20267509,
+        20267513,
+        20267514,
+        20267518,
+        20267521,
+        20267523,
+        20267524
+      ],
+      "qualifying_game_groups": 9,
+      "trace_sha256": "942ef37fdb508c1fddc81d1e93c86fd6cbba013a21506e51c754459848a45646"
+    }
+  },
+  "status": "PASS",
+  "validation_test_opened": false
+}

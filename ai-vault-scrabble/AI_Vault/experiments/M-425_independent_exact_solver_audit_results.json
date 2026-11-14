@@ -1,0 +1,109 @@
+{
+  "experiment_id": "M-425",
+  "state": [
+    20267171,
+    10
+  ],
+  "turn": 1,
+  "root_player": 1,
+  "racks": [
+    [
+      "C",
+      "I"
+    ],
+    [
+      "?",
+      "E",
+      "N",
+      "T"
+    ]
+  ],
+  "scores": [
+    433,
+    368
+  ],
+  "results": {
+    "python": {
+      "root_value": -38,
+      "nodes": 3088,
+      "wall_seconds": 7.769293799996376,
+      "move": [
+        "play",
+        [
+          [
+            6,
+            2,
+            "N",
+            false
+          ],
+          [
+            6,
+            3,
+            "E",
+            false
+          ],
+          [
+            6,
+            4,
+            "T",
+            false
+          ],
+          [
+            6,
+            5,
+            "S",
+            true
+          ]
+        ],
+        19
+      ],
+      "root_choice_child_value": -38,
+      "root_choice_child_nodes": 0,
+      "M423_fallback_child_value": -24,
+      "M423_fallback_child_nodes": 654
+    },
+    "rust": {
+      "root_value": -38,
+      "nodes": 172087,
+      "wall_seconds": 10.789110499899834,
+      "move": [
+        "play",
+        [
+          [
+            6,
+            2,
+            "N",
+            false
+          ],
+          [
+            6,
+            3,
+            "E",
+            false
+          ],
+          [
+            6,
+            4,
+            "T",
+            false
+          ],
+          [
+            6,
+            5,
+            "S",
+            true
+          ]
+        ],
+        19
+      ],
+      "root_choice_child_value": -38,
+      "root_choice_child_nodes": 0,
+      "M423_fallback_child_value": -24,
+      "M423_fallback_child_nodes": 928
+    }
+  },
+  "interpretation": "INCONSISTENT",
+  "reproduction_note": "An initial run before valid hash freeze is exploratory and excluded. The unchanged diagnostic was rerun after M-425 freeze and SHA256 verification; the recorded results are the frozen replication.",
+  "status": "apparent_counterexample_withdrawn_wrong_child_root_perspective",
+  "correction": "Both implementations maximized at the child root despite the opponent to move. Correct side-to-move child utility is -58, not -24; both root value -38 results are consistent with choosing the immediate-out move."
+}

@@ -1,0 +1,23 @@
+{
+  "experiment_id": "M-438",
+  "status": "EXPLORATORY_SOURCE_FEASIBILITY_SIGNAL",
+  "seeds": [20267495, 20267499],
+  "policies": {
+    "greedy": {"games": 5, "eligible_exact_rows": 17, "high_branch_rows": 2, "qualifying_game_groups": 2, "qualifying_seeds": [20267495, 20267498]},
+    "equity": {"games": 5, "eligible_exact_rows": 7, "high_branch_rows": 2, "qualifying_game_groups": 2, "qualifying_seeds": [20267495, 20267499]},
+    "frontier": {"games": 5, "eligible_exact_rows": 16, "high_branch_rows": 6, "qualifying_game_groups": 4, "qualifying_seeds": [20267496, 20267497, 20267498, 20267499]}
+  },
+  "integrity_public_summary_audit": "PASS",
+  "analysis_scope": "public endgame eligibility counts only",
+  "action_values_or_score_outcomes_analyzed": false,
+  "validation_test_accessed": false,
+  "strength_inference": false,
+  "decision": "The frontier source is promising but based on only five paired seeds. Preregister a fresh source-feasibility replication before collecting any downstream M431 evaluation cohort.",
+  "artifacts": {
+    "preregistration": "M-438_endgame_generator_illumination_preregistration.md",
+    "implementation_freeze": "M-438_implementation_freeze.json",
+    "collection_manifest": "M-438_collection_manifest.json",
+    "public_audit": "M-438_public_audit.json",
+    "results": "M-438_endgame_generator_illumination_results.md"
+  }
+}

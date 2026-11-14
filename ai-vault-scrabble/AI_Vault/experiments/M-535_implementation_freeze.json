@@ -1,0 +1,41 @@
+{
+  "experiment_id": "M-535",
+  "status": "FROZEN_PRE_EVALUATION",
+  "date": "2026-11-13",
+  "sha256": {
+    "ai-vault-scrabble/AI_Vault/experiments/M-535_later_state_inference_budget_feasibility_preregistration.md": "5e16c709d48750074768aa34f4fd1a7f45244727131a745b4c5448d9d7bb92f7",
+    "mitsake/scripts/m535_later_state_inference_budget_feasibility.py": "d81d8b0ec7747760211d0edbd1ae0d989ed968141e987344e7ccc30938433806",
+    "mitsake/scripts/m531_macondo_bot_inventory_audit.py": "8b851ed961cccb50d4da513abbbb25178036d89dfcf47c28e4a8c6107beb9ec7",
+    "mitsake/cmd/macondo-cgp-bot-v0.13.9-instrumented/main.go": "68bdb46b3bbec7e4c8f6c1bb14345a8b698137a8ee5709645bf4e33d04b0dcd5",
+    "mitsake/cmd/macondo-cgp-bot-v0.13.9-instrumented/go.mod": "953223d728cc6af93cf00fadda1e962cd0dd034e31f327073ad144a0330aa472",
+    "mitsake/cmd/macondo-cgp-bot-v0.13.9-instrumented/go.sum": "792fdf1ff165a87c6623f6bae02b668adf33e60aacd80dfedb92d18c783ca620",
+    ".tools/macondo-cgp-bot-v0.13.9-instrumented.exe": "7838ace1d0a429910b199498ef6cd0abbb2afc3009f6822648f679f41ed9053b",
+    "ai-vault-scrabble/AI_Vault/experiments/M-530_panel.jsonl": "e765bbc3cfc99e8a043d676ac609289049d6ac145cf7babb1b049bc91d1835ec",
+    "ai-vault-scrabble/AI_Vault/experiments/M-534_implementation_freeze.json": "4ec2f93bd0ebee8597201222f0d83cf879a51885aca807dd95f62640b9b90089"
+  },
+  "position": {
+    "seed": 20269678,
+    "game_index": 0,
+    "turn_index": 9,
+    "search_plays_before": 5,
+    "previous_search_tiles": 5,
+    "bag_count": 47,
+    "cgp_sha256": "d818b7779b9de8b769b69525d5874a2f2e69ec84ac921a17f7d99578ededacf2"
+  },
+  "budgets": [
+    50,
+    100,
+    200
+  ],
+  "repeats_per_budget": 3,
+  "helper_seed": "same M532 SHA256-derived seed",
+  "decision_context_seconds": 3,
+  "per_call_timeout_seconds": 15,
+  "combined_wall_cap_seconds": 240,
+  "build": {
+    "go": "go1.27.2",
+    "CGO_ENABLED": 1,
+    "compiler": "MSYS2 UCRT64 GCC 16.2"
+  },
+  "primary_gate": "at least 8 of 9 calls return inferred_racks > 0"
+}

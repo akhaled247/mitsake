@@ -1,0 +1,255 @@
+﻿{
+    "schema_version":  1,
+    "experiment_id":  "M-435",
+    "status":  "FROZEN_BEFORE_COLLECTION",
+    "test_split":  null,
+    "seed_splits":  {
+                        "training":  [
+                                         20267380,
+                                         20267381,
+                                         20267382,
+                                         20267383,
+                                         20267384
+                                     ],
+                        "validation":  [
+                                           20267385,
+                                           20267386,
+                                           20267387,
+                                           20267388,
+                                           20267389,
+                                           20267390,
+                                           20267391,
+                                           20267392,
+                                           20267393,
+                                           20267394,
+                                           20267395,
+                                           20267396,
+                                           20267397,
+                                           20267398,
+                                           20267399,
+                                           20267400,
+                                           20267401,
+                                           20267402,
+                                           20267403,
+                                           20267404,
+                                           20267405,
+                                           20267406,
+                                           20267407,
+                                           20267408,
+                                           20267409,
+                                           20267410,
+                                           20267411,
+                                           20267412,
+                                           20267413,
+                                           20267414,
+                                           20267415,
+                                           20267416,
+                                           20267417,
+                                           20267418,
+                                           20267419,
+                                           20267420,
+                                           20267421,
+                                           20267422,
+                                           20267423,
+                                           20267424,
+                                           20267425,
+                                           20267426,
+                                           20267427,
+                                           20267428,
+                                           20267429,
+                                           20267430,
+                                           20267431,
+                                           20267432,
+                                           20267433,
+                                           20267434,
+                                           20267435,
+                                           20267436,
+                                           20267437,
+                                           20267438,
+                                           20267439,
+                                           20267440,
+                                           20267441,
+                                           20267442,
+                                           20267443,
+                                           20267444,
+                                           20267445,
+                                           20267446,
+                                           20267447,
+                                           20267448,
+                                           20267449,
+                                           20267450,
+                                           20267451,
+                                           20267452,
+                                           20267453,
+                                           20267454,
+                                           20267455,
+                                           20267456,
+                                           20267457,
+                                           20267458,
+                                           20267459,
+                                           20267460,
+                                           20267461,
+                                           20267462,
+                                           20267463,
+                                           20267464,
+                                           20267465,
+                                           20267466,
+                                           20267467,
+                                           20267468,
+                                           20267469,
+                                           20267470,
+                                           20267471,
+                                           20267472,
+                                           20267473,
+                                           20267474
+                                       ]
+                    },
+    "games":  95,
+    "batches":  19,
+    "batch_cap_seconds":  3600,
+    "whole_run_cap_seconds":  14400,
+    "complexity_stratum":  {
+                               "bag_count":  0,
+                               "combined_rack_tiles_max":  6,
+                               "candidate_slate_min":  16
+                           },
+    "search_defaults":  {
+                            "exact_endgame_keep_completed_action":  false,
+                            "treatment_flag":  "exact_endgame_keep_completed_action",
+                            "solver_budget_ms":  5750,
+                            "decision_deadline_ms":  6000,
+                            "decision_wall_ceiling_ms":  6250
+                        },
+    "git_head":  "d27488954d531b90a8911a65254953400e0b6239",
+    "worktree_dirty":  true,
+    "files":  [
+                  {
+                      "path":  "ai-vault-scrabble/AI_Vault/experiments/M-435_supervised_high-branching_replication_preregistration.md",
+                      "sha256":  "32dd28ea9802ae4ac33db33e77c8c66c88a5de4cb8ac37b1a50e455b936c8ee8",
+                      "bytes":  2549
+                  },
+                  {
+                      "path":  "docs/plan/benchmark-seeds.md",
+                      "sha256":  "2bb67ad6ba1b7a84fd161e2d9629267ca73ac9ab4112619aff69655f4de5e845",
+                      "bytes":  152473
+                  },
+                  {
+                      "path":  "mitsake/scripts/m435_supervised_high_branching_corpus.py",
+                      "sha256":  "9d85c5bd1668c1bfc6ff62d31d9adbdc9274800dfbe2a16c179f01ab54ef428f",
+                      "bytes":  15718
+                  },
+                  {
+                      "path":  "mitsake/scripts/m435_supervised_high_branching_audit.py",
+                      "sha256":  "7716d06eed43f95d34f17649c6b7bd0315652921c535b574355abf517655f03e",
+                      "bytes":  5993
+                  },
+                  {
+                      "path":  "mitsake/scripts/m432_anytime_endgame_corpus.py",
+                      "sha256":  "62a76b8e6808c57f44f6a5b27c79d4e9e1ebd4a89f4c97bff53a003fb3546b11",
+                      "bytes":  14845
+                  },
+                  {
+                      "path":  "mitsake/scripts/m299_teacher_data_pilot.py",
+                      "sha256":  "541fcf0e85707602a7bfcbb5b161d051c35a2f2ef600a99bbee7b31e207b0f89",
+                      "bytes":  15788
+                  },
+                  {
+                      "path":  "mitsake/scrabble_engine/agents.py",
+                      "sha256":  "87f5004037de016609cd09ea36c0b14cef488eedd600f5ee57137a20181dda28",
+                      "bytes":  138928
+                  },
+                  {
+                      "path":  "mitsake/scrabble_engine/macondo_match.py",
+                      "sha256":  "c6a938e3d70a9e23d28672220345cd2a5ba3179db2de744f7ff618922a1c9656",
+                      "bytes":  16886
+                  },
+                  {
+                      "path":  "mitsake/scrabble_engine/game.py",
+                      "sha256":  "67c2c7c0abf4aaf7b029b617668a827097591eb0b5c823d78710f23a8367b96c",
+                      "bytes":  15541
+                  },
+                  {
+                      "path":  "mitsake/scrabble_engine/native_bridge.py",
+                      "sha256":  "9bad8d655fd6ad43e73a1735c06ec9bafacc2a8249dd0e77ca3e74eafdf9aeac",
+                      "bytes":  54307
+                  },
+                  {
+                      "path":  "mitsake/scrabble_engine/benchmark_seeds.py",
+                      "sha256":  "6fe889e44dff7196b5822be2216a48832d46cccab457ee65f6ddf0e1950b6757",
+                      "bytes":  1029
+                  },
+                  {
+                      "path":  "mitsake/scrabble_native/src/lib.rs",
+                      "sha256":  "3197ce575bcab48e52e871376152070106f2b703c9f70072a7ef55d1bea38eb0",
+                      "bytes":  74048
+                  },
+                  {
+                      "path":  "mitsake/scrabble_native/src/endgame.rs",
+                      "sha256":  "4a24199bbdbd842977e0d278e92d0a3e6751750b1dbb50a62e1437c1ece4184b",
+                      "bytes":  87892
+                  },
+                  {
+                      "path":  "mitsake/lexicons/nwl23.txt",
+                      "sha256":  "fe303b9bee29cfe56415913e8c16bdc7c457631297bb1b74d242b16461dd540b",
+                      "bytes":  2476609
+                  },
+                  {
+                      "path":  ".tools/macondo-v0.13.8/macondo.exe",
+                      "sha256":  "19ebb9088898d76bb34fa419949620e3c6ae23c718fca008905f46b8e3435330",
+                      "bytes":  67495424
+                  },
+                  {
+                      "path":  ".tools/macondo-cgp-bot.exe",
+                      "sha256":  "ac5aced7a012e834bdc17396c8f4d0b2846df1798d6605f2a7eaec4883b91264",
+                      "bytes":  39227904
+                  },
+                  {
+                      "path":  "mitsake/macondo_lua/cgp_gen_from_cgp.lua",
+                      "sha256":  "8f986f28fd216f03a56230a9e49c2b07b62c846160a6cbede82d6426b5d7bcf0",
+                      "bytes":  393
+                  },
+                  {
+                      "path":  "mitsake/.venv/Lib/site-packages/scrabble_native/scrabble_native.cp313-win_amd64.pyd",
+                      "sha256":  "4f6a620af17c7815b6c20a80e1855ef4ac0b03f458e9bb2fa985e61e512a9505",
+                      "bytes":  2039808
+                  },
+                  {
+                      "path":  "mitsake/scripts/m433_high_branching_endgame_corpus.py",
+                      "sha256":  "f730446ccd76cd9a0d83e6d59cdc060aa04f698c540a76c6fec41ecf1a6f4277",
+                      "bytes":  14949
+                  },
+                  {
+                      "path":  "mitsake/scripts/m433_high_branching_public_audit.py",
+                      "sha256":  "20bb9446c9d56fe0ef1e3dad725de8381d4af3ad62da775653da87a54a8395a4",
+                      "bytes":  6030
+                  },
+                  {
+                      "path":  "mitsake/scripts/m435_supervised_collection.py",
+                      "sha256":  "501434df4977b47b2e581140a63fec54cba676af1eb0166ccdff5d8275f7988d",
+                      "bytes":  3086
+                  },
+                  {
+                      "path":  "mitsake/scripts/m434_high_branching_endgame_corpus.py",
+                      "sha256":  "b7af81b817dfec49485ad0dc37f3cec4db8b62aa4f4356123a5ec42c0f436133",
+                      "bytes":  15718
+                  },
+                  {
+                      "path":  "mitsake/scripts/m434_high_branching_public_audit.py",
+                      "sha256":  "00db564c85bc7e516175008b0b03af73a99773422b2147998b8a4287aef91aca",
+                      "bytes":  5993
+                  },
+                  {
+                      "path":  "ai-vault-scrabble/AI_Vault/experiments/M-434_cap_failure_decision.json",
+                      "sha256":  "8bd8aa2f5b60145e77f6c2f63b09a04b173a4d431d8280d518603649800aa80f",
+                      "bytes":  858
+                  }
+              ],
+    "runtime":  {
+                    "python":  "3.13.14 (tags/v3.13.14:fd17997, Jun 10 2026, 13:03:48) [MSC v.1944 64 bit (AMD64)]",
+                    "platform":  "Windows-11-10.0.26200-SP0",
+                    "rustc":  "rustc 1.99.0 (b940084d7 2026-09-28)",
+                    "cargo":  "cargo 1.99.0 (5f94df478 2026-08-27)",
+                    "maturin":  "maturin 1.15.0",
+                    "macondo_version":  "v0.13.8"
+                }
+}
