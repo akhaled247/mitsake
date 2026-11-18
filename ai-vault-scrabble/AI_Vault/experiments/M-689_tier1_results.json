@@ -1,0 +1,27 @@
+{
+  "checks": [
+    "public hidden-world invariance",
+    "native top-K value parity",
+    "progressive widening schedule",
+    "legal rollout result"
+  ],
+  "command": [
+    "C:\\GitHub\\scrabble\\mitsake\\.venv\\Scripts\\python.exe",
+    "-m",
+    "pytest",
+    "--override-ini",
+    "addopts=",
+    "-q",
+    "tests/test_m683_information_mcts.py",
+    "tests/test_m683_runtime.py",
+    "tests/test_m688_public_search.py",
+    "tests/test_m689_progressive_support.py"
+  ],
+  "expected_test_count": 16,
+  "experiment": "M689",
+  "focused_test_count": 15,
+  "log_sha256": "6e8e8409195e0e395dfe44b728e037f8a941605eec3c9ecec16b057eb7b9fd29",
+  "result_sha256": "5bffa78042604f283779757c847ae6de53c215d16e1e090226a1782310c49117",
+  "return_code": 1,
+  "status": "FAIL"
+}

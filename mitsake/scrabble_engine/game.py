@@ -372,6 +372,7 @@ def play_match(
     max_turns: int = TURN_GUARD,
     turn_observer=None,
     rack_capture_player: int | None = None,
+    public_view_capture_player: int | None = None,
 ) -> Game:
     """Play until a rules end. `agent_for_turn(player_index)` returns an agent.
 
@@ -395,8 +396,13 @@ def play_match(
                 rack_token(game.racks[player]) if rack_capture_player == player else None
             )
             agent = agent_for_turn(player)
+            public_view_before = (
+                game.public_view(player)
+                if public_view_capture_player == player
+                else None
+            )
             started = time.perf_counter()
-            move = agent.choose(game.public_view())
+            move = agent.choose(public_view_before or game.public_view())
             decision_elapsed_ms = (time.perf_counter() - started) * 1000.0
             move_notation = notation(game.board, move)
             game.apply(move)
@@ -421,6 +427,25 @@ def play_match(
             }
             if acting_rack_before is not None:
                 event["acting_rack_before"] = acting_rack_before
+            if public_view_before is not None:
+                from .m692_public_data import serialize_view
+
+                event["public_view_before"] = serialize_view(public_view_before)
+                event["move_before"] = {
+                    "kind": move.kind,
+                    "placements": [
+                        {
+                            "row": int(p.row),
+                            "col": int(p.col),
+                            "letter": str(p.letter),
+                            "is_blank": bool(p.is_blank),
+                        }
+                        for p in move.placements
+                    ],
+                    "exchange": list(move.exchange),
+                    "score": int(move.score),
+                    "words": list(move.words),
+                }
             turn_observer(event)
         guard += 1
     if not game.over:

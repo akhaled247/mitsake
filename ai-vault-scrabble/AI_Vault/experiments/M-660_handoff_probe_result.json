@@ -1,0 +1,27 @@
+{
+  "experiment": "M660 handoff probe A",
+  "probe_id": "M660-HANDOFF-20261115-A",
+  "status": "FAILED_BEFORE_ALLOCATION",
+  "classification": "Colab service availability failure; remote handoff remains untested",
+  "date_local": "2026-11-15",
+  "gpu_requested": "T4",
+  "timeout_seconds": 300,
+  "duration_seconds": 82.64,
+  "script_sha256": "6cfde9940ebf37e3adb8fe37961ed973f4d4fd1115259465611fa1e52d7864af",
+  "tool_phase": "allocate",
+  "tool_return_code": 1,
+  "service_response": "HTTP 503 Service Unavailable while POSTing Colab runtime assignment",
+  "script_executed": false,
+  "artifacts_recovered": [],
+  "cleanup_tool_flag": true,
+  "cleanup_cli_stdout": "Session not found (CLI returns exit 0 for a missing local alias; not accepted alone as cleanup evidence)",
+  "cleanup_verified_by": "Colab GPU Workbench sessions and official WSL colab sessions both returned No active sessions found on server",
+  "labels_or_game_data_accessed": false,
+  "strength_inference": false,
+  "next": "Do not rerun this frozen probe unchanged. Retry only after Colab assignment service availability is independently restored; use a newly preregistered probe ID if needed.",
+  "post_run_audit": {
+    "active_colab_assignments": 0,
+    "matching_local_processes": 0,
+    "temporary_recovery_state_exists": false
+  }
+}

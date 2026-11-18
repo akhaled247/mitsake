@@ -1,0 +1,27 @@
+{
+  "checks": [
+    "public-view serialization roundtrip and strict no-hidden-field schema",
+    "collector probe has no Game/hidden-rack/bag reference",
+    "exact posterior physical-subset oracle parity",
+    "M679 shared super-rack legal/action-likelihood parity"
+  ],
+  "command": [
+    "C:\\GitHub\\scrabble\\mitsake\\.venv\\Scripts\\python.exe",
+    "-m",
+    "pytest",
+    "--override-ini",
+    "addopts=",
+    "-q",
+    "tests/test_m692_public_data.py",
+    "tests/test_m680_exact_composition.py",
+    "tests/test_m679_shared_superrack.py"
+  ],
+  "exit_code": 1,
+  "expected_test_count": 12,
+  "experiment": "M692",
+  "kind": "pre-data public-interface and exact-oracle Tier 1",
+  "log_sha256": "f7774e70b5c1e29884d67e29f7209bf2c54d8d16b2e1bd62c07f94e8d0ad9689",
+  "observed_test_count": 2,
+  "result_sha256": "df886b4d5842e9c9816e1a249ec203994e4e2c124c5407de55aa32631f2f2738",
+  "status": "FAIL"
+}

@@ -1,0 +1,25 @@
+{
+  "experiment": "M684",
+  "primary_family": "data_generation_infrastructure",
+  "disposition": "RACK_PRESERVATION_DID_NOT_IMPROVE_ROOT_YIELD",
+  "hypothesis_status": "SPECIFIC_CAUSAL_EXPLANATION_NOT_SUPPORTED_IN_PILOT",
+  "implementation_freeze_file_sha256": "54b00857d5f00c1c463875ee26b0bcbfc6a15ec24107076a2c4bb7aa8d7a1fd3",
+  "cohort_file_sha256": "7f6992d623c71356676a7215756f688f3d22e1e8fd95901587fdef35faf52ca3",
+  "cohort_sha256": "b478473c2e603c4b23058a2f0be889564d56be0b990bed7384b9e7e43941773d",
+  "eligible_roots": {
+    "random": {"development": 1, "heldout": 7, "total": 8, "games": 40},
+    "state_directed": {"development": 5, "heldout": 2, "total": 7, "games": 40}
+  },
+  "terminal_reasons": {
+    "random": {"playout": 28, "six_zeros": 12},
+    "state_directed": {"six_zeros": 40}
+  },
+  "root_bag_counts": {
+    "random": {"2": 2, "3": 6},
+    "state_directed": {"1": 1, "2": 2, "3": 4}
+  },
+  "policy_values_computed": false,
+  "strength_claim": false,
+  "seeds_retired": [6840201, 6840280],
+  "next": "M685 fresh 200-game state-directed cohort-size feasibility study"
+}

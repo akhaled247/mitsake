@@ -1,0 +1,5 @@
+# M713 analysis integrity amendment 01
+
+The first development integrity-analysis attempt stopped before computing or exposing any score summary. Its validator incorrectly required all 256 sampled opponent-rack hands to be unique. Sampling is with replacement across independently seeded scenarios; repeated hands are valid and do not imply reused world IDs. The corrected one-shot analyzer checks complete holdout coverage and derives every registered discovery/holdout world and evaluator RNG identifier from the frozen runner's SHA256 labels, verifying uniqueness within streams and disjointness across discovery and holdout. It also keeps all original thresholds, metrics, split rules, and bootstrap procedure unchanged.
+
+No result values or development summary were opened before this correction. The cohort and frozen evaluation outputs are unchanged. The corrected analyzer is `mitsake/scripts/m713_analyze_retry1.py`; its SHA-256 and the corrected analysis artifact are recorded in the development analysis freeze. The original analyzer and failed integrity attempt remain preserved.

@@ -22,18 +22,23 @@ class SearchStats:
     full_decision_wall_ms: float = 0.0
     depth2_cap_hit: bool = False
     depth2_effective_cap_ms: float = 0.0
+    depth2_cap_meter_elapsed_ms: float = 0.0
     root_movegen_interrupted: bool = False
     move_stability_rounds: int = 0
     move_stability_leader_changes: int = 0
     move_stability_early_stop: bool = False
     depth2_candidate_visits: list[int] = field(default_factory=list)
     depth2_candidate_root_ids: list[int] = field(default_factory=list)
+    depth2_candidate_trial_elapsed_ms: list[list[float]] = field(default_factory=list)
     gumbel_pool_ranks: list[int] = field(default_factory=list)
     gumbel_selected_roots: list[int] = field(default_factory=list)
     gumbel_q_ranks: list[float] = field(default_factory=list)
     cvar_active: bool = False
     cvar_eligible_candidates: int = 0
     cvar_mean_fallback: bool = False
+    cvar_state_band: int = 0
+    cvar_lower_active: bool = False
+    cvar_upper_active: bool = False
     imm_backup_active: bool = False
     imm_backup_fallback: bool = False
     imm_backup_candidate_coverage: list[int] = field(default_factory=list)
@@ -192,17 +197,22 @@ class SearchStats:
             "full_decision_wall_ms": round(self.full_decision_wall_ms, 3),
             "depth2_cap_hit": self.depth2_cap_hit,
             "depth2_effective_cap_ms": round(self.depth2_effective_cap_ms, 3),
+            "depth2_cap_meter_elapsed_ms": round(self.depth2_cap_meter_elapsed_ms, 3),
             "root_movegen_interrupted": self.root_movegen_interrupted,
             "move_stability_rounds": self.move_stability_rounds,
             "move_stability_leader_changes": self.move_stability_leader_changes,
             "move_stability_early_stop": self.move_stability_early_stop,
             "depth2_candidate_visits": list(self.depth2_candidate_visits),
+            "depth2_candidate_trial_elapsed_ms": [list(values) for values in self.depth2_candidate_trial_elapsed_ms],
             "gumbel_pool_ranks": list(self.gumbel_pool_ranks),
             "gumbel_selected_roots": list(self.gumbel_selected_roots),
             "gumbel_q_ranks": list(self.gumbel_q_ranks),
             "cvar_active": self.cvar_active,
             "cvar_eligible_candidates": self.cvar_eligible_candidates,
             "cvar_mean_fallback": self.cvar_mean_fallback,
+            "cvar_state_band": self.cvar_state_band,
+            "cvar_lower_active": self.cvar_lower_active,
+            "cvar_upper_active": self.cvar_upper_active,
             "imm_backup_active": self.imm_backup_active,
             "imm_backup_fallback": self.imm_backup_fallback,
             "imm_backup_candidate_coverage": list(self.imm_backup_candidate_coverage),

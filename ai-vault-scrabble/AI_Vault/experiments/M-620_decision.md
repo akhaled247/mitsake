@@ -1,0 +1,3 @@
+# M620 decision
+
+The corrected source-matched simulation did not support a >5% false-superiority declaration rate under either tested independent bounded null law. Its result remains exploratory because the tie-breaking repair followed the initial output. Close this calibration hypothesis without production changes; do not claim global validity or move-strength impact. Preserve the initial invalid artifact and corrected artifacts. The M620 compute-allocation family streak is 1. The M620 three-family slate selects M621 in Other: policy-portfolio/QD adversarial state generation, addressing M619's empty target stratum with a materially different generator.

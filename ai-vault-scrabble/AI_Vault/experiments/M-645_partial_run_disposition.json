@@ -1,0 +1,20 @@
+{
+  "experiment_id": "M-645",
+  "status": "CORRECTNESS_GATE_FAILED_PARTIAL",
+  "fixtures_frozen": 12,
+  "fixtures_completed": 5,
+  "first_failure_fixture": "m645-64510006",
+  "remaining_fixtures_evaluated": false,
+  "exact_action_and_equity_parity": "5/5 completed passed; sixth fixture failed combined parity check; failure not disaggregated",
+  "runtime_gate": "NOT_EVALUATED",
+  "partial_speedups_descriptive_only": [1.492, 1.836, 1.647, 1.537, 1.697],
+  "hypothesis_interpretation": "Existing streaming method did not pass exact parity; M643 candidate-support hypothesis remains unadjudicated",
+  "no_retry_or_replacement": true,
+  "seeds_spent_and_retired": "64510001-64510012; rack root 64520001",
+  "artifacts": {
+    "fixtures_sha256": "801250e99d91f111d16217ca0ebea58f03d159592b7c738a5cce3daa75524ef8",
+    "freeze_sha256": "60e9783d53b081e3e23467246dae75e31fe56c06be16c6e4d7d7e170b503e46e",
+    "partial_results_sha256": "d351f9438774b3d4a233e4b4b484ed622f2c7383a417ee0ee82f4eff2bbd520d"
+  },
+  "root_cause_note": "Source audit found the streaming incumbent only changes on strictly greater equity, while the Python reference uses stable score/tie-key ordering for equal equities. This can cause an action mismatch, but the frozen runner did not record whether the failed combined check was identity or value; cause is unconfirmed."
+}

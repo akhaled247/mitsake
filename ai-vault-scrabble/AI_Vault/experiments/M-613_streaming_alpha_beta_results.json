@@ -1,0 +1,1224 @@
+{
+  "experiment_id": "M-613",
+  "status": "COMPLETE",
+  "arms": {
+    "A": {
+      "internal_order": 0,
+      "streaming": false
+    },
+    "B": {
+      "internal_order": 4,
+      "streaming": false
+    },
+    "C": {
+      "internal_order": 4,
+      "streaming": true
+    }
+  },
+  "time_budget_ms": 6000,
+  "repetitions_per_branch_arm": 2,
+  "branches_expected": 8,
+  "rows": [
+    {
+      "branch_index": 0,
+      "branch": [
+        "8K",
+        "D",
+        "N2"
+      ],
+      "repetition": 0,
+      "arm": "A",
+      "arm_order": [
+        "A",
+        "B",
+        "C"
+      ],
+      "complete": false,
+      "score_diff": null,
+      "best_action": null,
+      "nodes": 36319,
+      "elapsed_ms": 6000.217799999999,
+      "wall_ms": 7891.898900037631,
+      "generated_actions": 142730,
+      "alpha_beta_cutoffs": 14065,
+      "streamed_cutoff_nodes": 0,
+      "deadline_movegen_interruptions": 1
+    },
+    {
+      "branch_index": 0,
+      "branch": [
+        "8K",
+        "D",
+        "N2"
+      ],
+      "repetition": 0,
+      "arm": "B",
+      "arm_order": [
+        "A",
+        "B",
+        "C"
+      ],
+      "complete": false,
+      "score_diff": null,
+      "best_action": null,
+      "nodes": 43407,
+      "elapsed_ms": 6000.3886,
+      "wall_ms": 6037.051500054076,
+      "generated_actions": 171058,
+      "alpha_beta_cutoffs": 17827,
+      "streamed_cutoff_nodes": 0,
+      "deadline_movegen_interruptions": 1
+    },
+    {
+      "branch_index": 0,
+      "branch": [
+        "8K",
+        "D",
+        "N2"
+      ],
+      "repetition": 0,
+      "arm": "C",
+      "arm_order": [
+        "A",
+        "B",
+        "C"
+      ],
+      "complete": false,
+      "score_diff": null,
+      "best_action": null,
+      "nodes": 45082,
+      "elapsed_ms": 6000.1115,
+      "wall_ms": 6031.761500053108,
+      "generated_actions": 126470,
+      "alpha_beta_cutoffs": 18380,
+      "streamed_cutoff_nodes": 7904,
+      "deadline_movegen_interruptions": 1
+    },
+    {
+      "branch_index": 0,
+      "branch": [
+        "8K",
+        "D",
+        "N2"
+      ],
+      "repetition": 1,
+      "arm": "B",
+      "arm_order": [
+        "B",
+        "C",
+        "A"
+      ],
+      "complete": false,
+      "score_diff": null,
+      "best_action": null,
+      "nodes": 54253,
+      "elapsed_ms": 6000.3012,
+      "wall_ms": 6030.163499992341,
+      "generated_actions": 212191,
+      "alpha_beta_cutoffs": 23541,
+      "streamed_cutoff_nodes": 0,
+      "deadline_movegen_interruptions": 1
+    },
+    {
+      "branch_index": 0,
+      "branch": [
+        "8K",
+        "D",
+        "N2"
+      ],
+      "repetition": 1,
+      "arm": "C",
+      "arm_order": [
+        "B",
+        "C",
+        "A"
+      ],
+      "complete": false,
+      "score_diff": null,
+      "best_action": null,
+      "nodes": 56704,
+      "elapsed_ms": 6000.0852,
+      "wall_ms": 6057.739400072023,
+      "generated_actions": 148006,
+      "alpha_beta_cutoffs": 25190,
+      "streamed_cutoff_nodes": 14171,
+      "deadline_movegen_interruptions": 0
+    },
+    {
+      "branch_index": 0,
+      "branch": [
+        "8K",
+        "D",
+        "N2"
+      ],
+      "repetition": 1,
+      "arm": "A",
+      "arm_order": [
+        "B",
+        "C",
+        "A"
+      ],
+      "complete": false,
+      "score_diff": null,
+      "best_action": null,
+      "nodes": 52165,
+      "elapsed_ms": 6000.1756000000005,
+      "wall_ms": 6037.43979986757,
+      "generated_actions": 226074,
+      "alpha_beta_cutoffs": 23239,
+      "streamed_cutoff_nodes": 0,
+      "deadline_movegen_interruptions": 1
+    },
+    {
+      "branch_index": 1,
+      "branch": [
+        "8K",
+        "D",
+        "14B"
+      ],
+      "repetition": 0,
+      "arm": "B",
+      "arm_order": [
+        "B",
+        "C",
+        "A"
+      ],
+      "complete": false,
+      "score_diff": null,
+      "best_action": null,
+      "nodes": 55290,
+      "elapsed_ms": 6000.2724,
+      "wall_ms": 6034.759300062433,
+      "generated_actions": 222806,
+      "alpha_beta_cutoffs": 26042,
+      "streamed_cutoff_nodes": 0,
+      "deadline_movegen_interruptions": 1
+    },
+    {
+      "branch_index": 1,
+      "branch": [
+        "8K",
+        "D",
+        "14B"
+      ],
+      "repetition": 0,
+      "arm": "C",
+      "arm_order": [
+        "B",
+        "C",
+        "A"
+      ],
+      "complete": false,
+      "score_diff": null,
+      "best_action": null,
+      "nodes": 54164,
+      "elapsed_ms": 6000.1038,
+      "wall_ms": 6030.487900134176,
+      "generated_actions": 133929,
+      "alpha_beta_cutoffs": 25215,
+      "streamed_cutoff_nodes": 16352,
+      "deadline_movegen_interruptions": 1
+    },
+    {
+      "branch_index": 1,
+      "branch": [
+        "8K",
+        "D",
+        "14B"
+      ],
+      "repetition": 0,
+      "arm": "A",
+      "arm_order": [
+        "B",
+        "C",
+        "A"
+      ],
+      "complete": false,
+      "score_diff": null,
+      "best_action": null,
+      "nodes": 51873,
+      "elapsed_ms": 6000.4179,
+      "wall_ms": 6030.660399934277,
+      "generated_actions": 225951,
+      "alpha_beta_cutoffs": 22196,
+      "streamed_cutoff_nodes": 0,
+      "deadline_movegen_interruptions": 1
+    },
+    {
+      "branch_index": 1,
+      "branch": [
+        "8K",
+        "D",
+        "14B"
+      ],
+      "repetition": 1,
+      "arm": "C",
+      "arm_order": [
+        "C",
+        "A",
+        "B"
+      ],
+      "complete": false,
+      "score_diff": null,
+      "best_action": null,
+      "nodes": 57736,
+      "elapsed_ms": 6000.2128,
+      "wall_ms": 6044.4294000044465,
+      "generated_actions": 140941,
+      "alpha_beta_cutoffs": 27987,
+      "streamed_cutoff_nodes": 19113,
+      "deadline_movegen_interruptions": 1
+    },
+    {
+      "branch_index": 1,
+      "branch": [
+        "8K",
+        "D",
+        "14B"
+      ],
+      "repetition": 1,
+      "arm": "A",
+      "arm_order": [
+        "C",
+        "A",
+        "B"
+      ],
+      "complete": false,
+      "score_diff": null,
+      "best_action": null,
+      "nodes": 53970,
+      "elapsed_ms": 6000.2344,
+      "wall_ms": 6032.131199957803,
+      "generated_actions": 240253,
+      "alpha_beta_cutoffs": 23928,
+      "streamed_cutoff_nodes": 0,
+      "deadline_movegen_interruptions": 1
+    },
+    {
+      "branch_index": 1,
+      "branch": [
+        "8K",
+        "D",
+        "14B"
+      ],
+      "repetition": 1,
+      "arm": "B",
+      "arm_order": [
+        "C",
+        "A",
+        "B"
+      ],
+      "complete": false,
+      "score_diff": null,
+      "best_action": null,
+      "nodes": 57021,
+      "elapsed_ms": 6000.2014,
+      "wall_ms": 6034.198199864477,
+      "generated_actions": 233433,
+      "alpha_beta_cutoffs": 27342,
+      "streamed_cutoff_nodes": 0,
+      "deadline_movegen_interruptions": 1
+    },
+    {
+      "branch_index": 2,
+      "branch": [
+        "8K",
+        "E",
+        "N2"
+      ],
+      "repetition": 0,
+      "arm": "C",
+      "arm_order": [
+        "C",
+        "A",
+        "B"
+      ],
+      "complete": false,
+      "score_diff": null,
+      "best_action": null,
+      "nodes": 59557,
+      "elapsed_ms": 6000.0386,
+      "wall_ms": 6030.738900182769,
+      "generated_actions": 130528,
+      "alpha_beta_cutoffs": 37015,
+      "streamed_cutoff_nodes": 35317,
+      "deadline_movegen_interruptions": 1
+    },
+    {
+      "branch_index": 2,
+      "branch": [
+        "8K",
+        "E",
+        "N2"
+      ],
+      "repetition": 0,
+      "arm": "A",
+      "arm_order": [
+        "C",
+        "A",
+        "B"
+      ],
+      "complete": false,
+      "score_diff": null,
+      "best_action": null,
+      "nodes": 45321,
+      "elapsed_ms": 6000.2621,
+      "wall_ms": 6025.517900008708,
+      "generated_actions": 223169,
+      "alpha_beta_cutoffs": 24289,
+      "streamed_cutoff_nodes": 0,
+      "deadline_movegen_interruptions": 1
+    },
+    {
+      "branch_index": 2,
+      "branch": [
+        "8K",
+        "E",
+        "N2"
+      ],
+      "repetition": 0,
+      "arm": "B",
+      "arm_order": [
+        "C",
+        "A",
+        "B"
+      ],
+      "complete": false,
+      "score_diff": null,
+      "best_action": null,
+      "nodes": 48018,
+      "elapsed_ms": 6000.389700000001,
+      "wall_ms": 6030.0069998484105,
+      "generated_actions": 215356,
+      "alpha_beta_cutoffs": 29941,
+      "streamed_cutoff_nodes": 0,
+      "deadline_movegen_interruptions": 1
+    },
+    {
+      "branch_index": 2,
+      "branch": [
+        "8K",
+        "E",
+        "N2"
+      ],
+      "repetition": 1,
+      "arm": "A",
+      "arm_order": [
+        "A",
+        "B",
+        "C"
+      ],
+      "complete": false,
+      "score_diff": null,
+      "best_action": null,
+      "nodes": 47508,
+      "elapsed_ms": 6000.2341,
+      "wall_ms": 6036.633099894971,
+      "generated_actions": 234138,
+      "alpha_beta_cutoffs": 25464,
+      "streamed_cutoff_nodes": 0,
+      "deadline_movegen_interruptions": 1
+    },
+    {
+      "branch_index": 2,
+      "branch": [
+        "8K",
+        "E",
+        "N2"
+      ],
+      "repetition": 1,
+      "arm": "B",
+      "arm_order": [
+        "A",
+        "B",
+        "C"
+      ],
+      "complete": false,
+      "score_diff": null,
+      "best_action": null,
+      "nodes": 46013,
+      "elapsed_ms": 6000.542,
+      "wall_ms": 6043.890800094232,
+      "generated_actions": 204843,
+      "alpha_beta_cutoffs": 28497,
+      "streamed_cutoff_nodes": 0,
+      "deadline_movegen_interruptions": 1
+    },
+    {
+      "branch_index": 2,
+      "branch": [
+        "8K",
+        "E",
+        "N2"
+      ],
+      "repetition": 1,
+      "arm": "C",
+      "arm_order": [
+        "A",
+        "B",
+        "C"
+      ],
+      "complete": false,
+      "score_diff": null,
+      "best_action": null,
+      "nodes": 53286,
+      "elapsed_ms": 6000.034900000001,
+      "wall_ms": 6036.6309999953955,
+      "generated_actions": 115665,
+      "alpha_beta_cutoffs": 33443,
+      "streamed_cutoff_nodes": 32024,
+      "deadline_movegen_interruptions": 0
+    },
+    {
+      "branch_index": 3,
+      "branch": [
+        "8K",
+        "E",
+        "14B"
+      ],
+      "repetition": 0,
+      "arm": "A",
+      "arm_order": [
+        "A",
+        "B",
+        "C"
+      ],
+      "complete": false,
+      "score_diff": null,
+      "best_action": null,
+      "nodes": 51600,
+      "elapsed_ms": 6000.2038999999995,
+      "wall_ms": 6034.821999957785,
+      "generated_actions": 256575,
+      "alpha_beta_cutoffs": 27739,
+      "streamed_cutoff_nodes": 0,
+      "deadline_movegen_interruptions": 1
+    },
+    {
+      "branch_index": 3,
+      "branch": [
+        "8K",
+        "E",
+        "14B"
+      ],
+      "repetition": 0,
+      "arm": "B",
+      "arm_order": [
+        "A",
+        "B",
+        "C"
+      ],
+      "complete": false,
+      "score_diff": null,
+      "best_action": null,
+      "nodes": 47892,
+      "elapsed_ms": 6000.2544,
+      "wall_ms": 6033.364899922162,
+      "generated_actions": 230942,
+      "alpha_beta_cutoffs": 30490,
+      "streamed_cutoff_nodes": 0,
+      "deadline_movegen_interruptions": 1
+    },
+    {
+      "branch_index": 3,
+      "branch": [
+        "8K",
+        "E",
+        "14B"
+      ],
+      "repetition": 0,
+      "arm": "C",
+      "arm_order": [
+        "A",
+        "B",
+        "C"
+      ],
+      "complete": false,
+      "score_diff": null,
+      "best_action": null,
+      "nodes": 57868,
+      "elapsed_ms": 6000.0405,
+      "wall_ms": 6033.917200053111,
+      "generated_actions": 125334,
+      "alpha_beta_cutoffs": 36380,
+      "streamed_cutoff_nodes": 34837,
+      "deadline_movegen_interruptions": 1
+    },
+    {
+      "branch_index": 3,
+      "branch": [
+        "8K",
+        "E",
+        "14B"
+      ],
+      "repetition": 1,
+      "arm": "B",
+      "arm_order": [
+        "B",
+        "C",
+        "A"
+      ],
+      "complete": false,
+      "score_diff": null,
+      "best_action": null,
+      "nodes": 43563,
+      "elapsed_ms": 6001.097299999999,
+      "wall_ms": 6035.738100064918,
+      "generated_actions": 205838,
+      "alpha_beta_cutoffs": 27330,
+      "streamed_cutoff_nodes": 0,
+      "deadline_movegen_interruptions": 1
+    },
+    {
+      "branch_index": 3,
+      "branch": [
+        "8K",
+        "E",
+        "14B"
+      ],
+      "repetition": 1,
+      "arm": "C",
+      "arm_order": [
+        "B",
+        "C",
+        "A"
+      ],
+      "complete": false,
+      "score_diff": null,
+      "best_action": null,
+      "nodes": 49572,
+      "elapsed_ms": 6000.466399999999,
+      "wall_ms": 6052.671100012958,
+      "generated_actions": 106024,
+      "alpha_beta_cutoffs": 31629,
+      "streamed_cutoff_nodes": 30395,
+      "deadline_movegen_interruptions": 1
+    },
+    {
+      "branch_index": 3,
+      "branch": [
+        "8K",
+        "E",
+        "14B"
+      ],
+      "repetition": 1,
+      "arm": "A",
+      "arm_order": [
+        "B",
+        "C",
+        "A"
+      ],
+      "complete": false,
+      "score_diff": null,
+      "best_action": null,
+      "nodes": 48531,
+      "elapsed_ms": 6000.499,
+      "wall_ms": 6047.164099989459,
+      "generated_actions": 241516,
+      "alpha_beta_cutoffs": 26321,
+      "streamed_cutoff_nodes": 0,
+      "deadline_movegen_interruptions": 1
+    },
+    {
+      "branch_index": 4,
+      "branch": [
+        "H11",
+        "D",
+        "N2"
+      ],
+      "repetition": 0,
+      "arm": "B",
+      "arm_order": [
+        "B",
+        "C",
+        "A"
+      ],
+      "complete": false,
+      "score_diff": null,
+      "best_action": null,
+      "nodes": 54300,
+      "elapsed_ms": 6000.4104,
+      "wall_ms": 6045.396500034258,
+      "generated_actions": 213825,
+      "alpha_beta_cutoffs": 21900,
+      "streamed_cutoff_nodes": 0,
+      "deadline_movegen_interruptions": 1
+    },
+    {
+      "branch_index": 4,
+      "branch": [
+        "H11",
+        "D",
+        "N2"
+      ],
+      "repetition": 0,
+      "arm": "C",
+      "arm_order": [
+        "B",
+        "C",
+        "A"
+      ],
+      "complete": false,
+      "score_diff": null,
+      "best_action": null,
+      "nodes": 57185,
+      "elapsed_ms": 6000.079699999999,
+      "wall_ms": 6037.485599983484,
+      "generated_actions": 160246,
+      "alpha_beta_cutoffs": 23962,
+      "streamed_cutoff_nodes": 11777,
+      "deadline_movegen_interruptions": 1
+    },
+    {
+      "branch_index": 4,
+      "branch": [
+        "H11",
+        "D",
+        "N2"
+      ],
+      "repetition": 0,
+      "arm": "A",
+      "arm_order": [
+        "B",
+        "C",
+        "A"
+      ],
+      "complete": false,
+      "score_diff": null,
+      "best_action": null,
+      "nodes": 53601,
+      "elapsed_ms": 6000.4732,
+      "wall_ms": 6042.506100144237,
+      "generated_actions": 228665,
+      "alpha_beta_cutoffs": 23005,
+      "streamed_cutoff_nodes": 0,
+      "deadline_movegen_interruptions": 1
+    },
+    {
+      "branch_index": 4,
+      "branch": [
+        "H11",
+        "D",
+        "N2"
+      ],
+      "repetition": 1,
+      "arm": "C",
+      "arm_order": [
+        "C",
+        "A",
+        "B"
+      ],
+      "complete": false,
+      "score_diff": null,
+      "best_action": null,
+      "nodes": 71304,
+      "elapsed_ms": 6000.0551,
+      "wall_ms": 6052.66569997184,
+      "generated_actions": 185414,
+      "alpha_beta_cutoffs": 33973,
+      "streamed_cutoff_nodes": 21732,
+      "deadline_movegen_interruptions": 1
+    },
+    {
+      "branch_index": 4,
+      "branch": [
+        "H11",
+        "D",
+        "N2"
+      ],
+      "repetition": 1,
+      "arm": "A",
+      "arm_order": [
+        "C",
+        "A",
+        "B"
+      ],
+      "complete": false,
+      "score_diff": null,
+      "best_action": null,
+      "nodes": 53201,
+      "elapsed_ms": 6000.2128,
+      "wall_ms": 6029.492900008336,
+      "generated_actions": 226325,
+      "alpha_beta_cutoffs": 22771,
+      "streamed_cutoff_nodes": 0,
+      "deadline_movegen_interruptions": 1
+    },
+    {
+      "branch_index": 4,
+      "branch": [
+        "H11",
+        "D",
+        "N2"
+      ],
+      "repetition": 1,
+      "arm": "B",
+      "arm_order": [
+        "C",
+        "A",
+        "B"
+      ],
+      "complete": false,
+      "score_diff": null,
+      "best_action": null,
+      "nodes": 52330,
+      "elapsed_ms": 6000.4011,
+      "wall_ms": 6028.8488999940455,
+      "generated_actions": 206666,
+      "alpha_beta_cutoffs": 20890,
+      "streamed_cutoff_nodes": 0,
+      "deadline_movegen_interruptions": 1
+    },
+    {
+      "branch_index": 5,
+      "branch": [
+        "H11",
+        "D",
+        "14B"
+      ],
+      "repetition": 0,
+      "arm": "C",
+      "arm_order": [
+        "C",
+        "A",
+        "B"
+      ],
+      "complete": false,
+      "score_diff": null,
+      "best_action": null,
+      "nodes": 54620,
+      "elapsed_ms": 6000.2576,
+      "wall_ms": 6037.1901001781225,
+      "generated_actions": 141635,
+      "alpha_beta_cutoffs": 24202,
+      "streamed_cutoff_nodes": 14651,
+      "deadline_movegen_interruptions": 1
+    },
+    {
+      "branch_index": 5,
+      "branch": [
+        "H11",
+        "D",
+        "14B"
+      ],
+      "repetition": 0,
+      "arm": "A",
+      "arm_order": [
+        "C",
+        "A",
+        "B"
+      ],
+      "complete": false,
+      "score_diff": null,
+      "best_action": null,
+      "nodes": 53151,
+      "elapsed_ms": 6000.3714,
+      "wall_ms": 6034.019200131297,
+      "generated_actions": 227962,
+      "alpha_beta_cutoffs": 22286,
+      "streamed_cutoff_nodes": 0,
+      "deadline_movegen_interruptions": 1
+    },
+    {
+      "branch_index": 5,
+      "branch": [
+        "H11",
+        "D",
+        "14B"
+      ],
+      "repetition": 0,
+      "arm": "B",
+      "arm_order": [
+        "C",
+        "A",
+        "B"
+      ],
+      "complete": false,
+      "score_diff": null,
+      "best_action": null,
+      "nodes": 55039,
+      "elapsed_ms": 6000.2069,
+      "wall_ms": 6042.449600063264,
+      "generated_actions": 218712,
+      "alpha_beta_cutoffs": 24510,
+      "streamed_cutoff_nodes": 0,
+      "deadline_movegen_interruptions": 1
+    },
+    {
+      "branch_index": 5,
+      "branch": [
+        "H11",
+        "D",
+        "14B"
+      ],
+      "repetition": 1,
+      "arm": "A",
+      "arm_order": [
+        "A",
+        "B",
+        "C"
+      ],
+      "complete": false,
+      "score_diff": null,
+      "best_action": null,
+      "nodes": 53462,
+      "elapsed_ms": 6000.2372,
+      "wall_ms": 6029.032800113782,
+      "generated_actions": 230168,
+      "alpha_beta_cutoffs": 22525,
+      "streamed_cutoff_nodes": 0,
+      "deadline_movegen_interruptions": 1
+    },
+    {
+      "branch_index": 5,
+      "branch": [
+        "H11",
+        "D",
+        "14B"
+      ],
+      "repetition": 1,
+      "arm": "B",
+      "arm_order": [
+        "A",
+        "B",
+        "C"
+      ],
+      "complete": false,
+      "score_diff": null,
+      "best_action": null,
+      "nodes": 52215,
+      "elapsed_ms": 6000.2277,
+      "wall_ms": 6038.213599938899,
+      "generated_actions": 201572,
+      "alpha_beta_cutoffs": 22155,
+      "streamed_cutoff_nodes": 0,
+      "deadline_movegen_interruptions": 1
+    },
+    {
+      "branch_index": 5,
+      "branch": [
+        "H11",
+        "D",
+        "14B"
+      ],
+      "repetition": 1,
+      "arm": "C",
+      "arm_order": [
+        "A",
+        "B",
+        "C"
+      ],
+      "complete": false,
+      "score_diff": null,
+      "best_action": null,
+      "nodes": 49489,
+      "elapsed_ms": 6000.1393,
+      "wall_ms": 6038.37880003266,
+      "generated_actions": 132420,
+      "alpha_beta_cutoffs": 20307,
+      "streamed_cutoff_nodes": 10756,
+      "deadline_movegen_interruptions": 1
+    },
+    {
+      "branch_index": 6,
+      "branch": [
+        "H11",
+        "E",
+        "N2"
+      ],
+      "repetition": 0,
+      "arm": "A",
+      "arm_order": [
+        "A",
+        "B",
+        "C"
+      ],
+      "complete": false,
+      "score_diff": null,
+      "best_action": null,
+      "nodes": 38479,
+      "elapsed_ms": 6000.6699,
+      "wall_ms": 6034.111100016162,
+      "generated_actions": 199126,
+      "alpha_beta_cutoffs": 21767,
+      "streamed_cutoff_nodes": 0,
+      "deadline_movegen_interruptions": 1
+    },
+    {
+      "branch_index": 6,
+      "branch": [
+        "H11",
+        "E",
+        "N2"
+      ],
+      "repetition": 0,
+      "arm": "B",
+      "arm_order": [
+        "A",
+        "B",
+        "C"
+      ],
+      "complete": false,
+      "score_diff": null,
+      "best_action": null,
+      "nodes": 32026,
+      "elapsed_ms": 6000.3351,
+      "wall_ms": 6034.067600034177,
+      "generated_actions": 146634,
+      "alpha_beta_cutoffs": 20784,
+      "streamed_cutoff_nodes": 0,
+      "deadline_movegen_interruptions": 1
+    },
+    {
+      "branch_index": 6,
+      "branch": [
+        "H11",
+        "E",
+        "N2"
+      ],
+      "repetition": 0,
+      "arm": "C",
+      "arm_order": [
+        "A",
+        "B",
+        "C"
+      ],
+      "complete": false,
+      "score_diff": null,
+      "best_action": null,
+      "nodes": 42072,
+      "elapsed_ms": 6000.085099999999,
+      "wall_ms": 6036.439799936488,
+      "generated_actions": 103648,
+      "alpha_beta_cutoffs": 28358,
+      "streamed_cutoff_nodes": 27523,
+      "deadline_movegen_interruptions": 1
+    },
+    {
+      "branch_index": 6,
+      "branch": [
+        "H11",
+        "E",
+        "N2"
+      ],
+      "repetition": 1,
+      "arm": "B",
+      "arm_order": [
+        "B",
+        "C",
+        "A"
+      ],
+      "complete": false,
+      "score_diff": null,
+      "best_action": null,
+      "nodes": 36707,
+      "elapsed_ms": 6000.3268,
+      "wall_ms": 6031.918499851599,
+      "generated_actions": 167570,
+      "alpha_beta_cutoffs": 24469,
+      "streamed_cutoff_nodes": 0,
+      "deadline_movegen_interruptions": 1
+    },
+    {
+      "branch_index": 6,
+      "branch": [
+        "H11",
+        "E",
+        "N2"
+      ],
+      "repetition": 1,
+      "arm": "C",
+      "arm_order": [
+        "B",
+        "C",
+        "A"
+      ],
+      "complete": false,
+      "score_diff": null,
+      "best_action": null,
+      "nodes": 36196,
+      "elapsed_ms": 6000.0428,
+      "wall_ms": 6031.991399824619,
+      "generated_actions": 82890,
+      "alpha_beta_cutoffs": 24022,
+      "streamed_cutoff_nodes": 23226,
+      "deadline_movegen_interruptions": 1
+    },
+    {
+      "branch_index": 6,
+      "branch": [
+        "H11",
+        "E",
+        "N2"
+      ],
+      "repetition": 1,
+      "arm": "A",
+      "arm_order": [
+        "B",
+        "C",
+        "A"
+      ],
+      "complete": false,
+      "score_diff": null,
+      "best_action": null,
+      "nodes": 33401,
+      "elapsed_ms": 6000.226,
+      "wall_ms": 6032.030199887231,
+      "generated_actions": 177386,
+      "alpha_beta_cutoffs": 19422,
+      "streamed_cutoff_nodes": 0,
+      "deadline_movegen_interruptions": 1
+    },
+    {
+      "branch_index": 7,
+      "branch": [
+        "H11",
+        "E",
+        "14B"
+      ],
+      "repetition": 0,
+      "arm": "B",
+      "arm_order": [
+        "B",
+        "C",
+        "A"
+      ],
+      "complete": false,
+      "score_diff": null,
+      "best_action": null,
+      "nodes": 33481,
+      "elapsed_ms": 6000.2727,
+      "wall_ms": 6027.147999964654,
+      "generated_actions": 160598,
+      "alpha_beta_cutoffs": 22547,
+      "streamed_cutoff_nodes": 0,
+      "deadline_movegen_interruptions": 1
+    },
+    {
+      "branch_index": 7,
+      "branch": [
+        "H11",
+        "E",
+        "14B"
+      ],
+      "repetition": 0,
+      "arm": "C",
+      "arm_order": [
+        "B",
+        "C",
+        "A"
+      ],
+      "complete": false,
+      "score_diff": null,
+      "best_action": null,
+      "nodes": 47464,
+      "elapsed_ms": 6000.0339,
+      "wall_ms": 6040.899000130594,
+      "generated_actions": 118829,
+      "alpha_beta_cutoffs": 31856,
+      "streamed_cutoff_nodes": 30656,
+      "deadline_movegen_interruptions": 0
+    },
+    {
+      "branch_index": 7,
+      "branch": [
+        "H11",
+        "E",
+        "14B"
+      ],
+      "repetition": 0,
+      "arm": "A",
+      "arm_order": [
+        "B",
+        "C",
+        "A"
+      ],
+      "complete": false,
+      "score_diff": null,
+      "best_action": null,
+      "nodes": 47809,
+      "elapsed_ms": 6000.2889000000005,
+      "wall_ms": 6041.044099954888,
+      "generated_actions": 245561,
+      "alpha_beta_cutoffs": 26827,
+      "streamed_cutoff_nodes": 0,
+      "deadline_movegen_interruptions": 0
+    },
+    {
+      "branch_index": 7,
+      "branch": [
+        "H11",
+        "E",
+        "14B"
+      ],
+      "repetition": 1,
+      "arm": "C",
+      "arm_order": [
+        "C",
+        "A",
+        "B"
+      ],
+      "complete": false,
+      "score_diff": null,
+      "best_action": null,
+      "nodes": 47376,
+      "elapsed_ms": 6000.1941,
+      "wall_ms": 6042.816600063816,
+      "generated_actions": 118643,
+      "alpha_beta_cutoffs": 31786,
+      "streamed_cutoff_nodes": 30586,
+      "deadline_movegen_interruptions": 1
+    },
+    {
+      "branch_index": 7,
+      "branch": [
+        "H11",
+        "E",
+        "14B"
+      ],
+      "repetition": 1,
+      "arm": "A",
+      "arm_order": [
+        "C",
+        "A",
+        "B"
+      ],
+      "complete": false,
+      "score_diff": null,
+      "best_action": null,
+      "nodes": 40260,
+      "elapsed_ms": 6000.463400000001,
+      "wall_ms": 6042.711399961263,
+      "generated_actions": 216564,
+      "alpha_beta_cutoffs": 23769,
+      "streamed_cutoff_nodes": 0,
+      "deadline_movegen_interruptions": 1
+    },
+    {
+      "branch_index": 7,
+      "branch": [
+        "H11",
+        "E",
+        "14B"
+      ],
+      "repetition": 1,
+      "arm": "B",
+      "arm_order": [
+        "C",
+        "A",
+        "B"
+      ],
+      "complete": false,
+      "score_diff": null,
+      "best_action": null,
+      "nodes": 37227,
+      "elapsed_ms": 6000.6607,
+      "wall_ms": 6030.567200155929,
+      "generated_actions": 178662,
+      "alpha_beta_cutoffs": 25511,
+      "streamed_cutoff_nodes": 0,
+      "deadline_movegen_interruptions": 1
+    }
+  ],
+  "completed_calls": 48
+}

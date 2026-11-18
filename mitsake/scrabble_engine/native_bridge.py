@@ -18,6 +18,23 @@ _GADDAG_KEY: int | None = None
 _KWG_PATH: Path | None = None
 
 
+def _native_reply_policy_args(agent) -> tuple[int, float]:
+    """Return separate native mode and temperature arguments for reply sampling."""
+    mode = agent.reply_eval
+    if mode == "equity_softmax_all":
+        return 2 * sys.maxsize + 1, 4.0
+    if mode == "equity_softmax_stream":
+        return sys.maxsize, float(agent.depth2_reply_tau)
+    if mode == "equity_softmax_phase_stream":
+        # Rust resolves this private sentinel from the public projected bag.
+        return sys.maxsize, -1.0
+    if mode == "equity_softmax_hasty_stream":
+        return sys.maxsize, -2.0
+    if mode == "equity_softmax_simming_stream":
+        return sys.maxsize, -3.0
+    return int(agent.depth2_reply_topk), float(agent.depth2_reply_tau)
+
+
 def _placement_key_for_native(key: tuple | None) -> list[tuple[int, int, int, bool]] | None:
     if not key:
         return None
@@ -323,6 +340,100 @@ def native_softmax_action_probabilities_budgeted(
     return ([(float(probability), int(legal_count)) for probability, legal_count in raw], bool(complete))
 
 
+def native_leave_weighted_softmax_action_probability(
+    board, rack: tuple[Tile, ...] | list[Tile], observed_move: Move,
+    lexicon: Lexicon, temperature: float, leave_coefficient: float,
+) -> tuple[float, int]:
+    """Probability under a full legal-action softmax with an explicit leave coefficient."""
+    import scrabble_native
+
+    if observed_move.kind != "play" or not observed_move.placements:
+        return 0.0, 0
+    from .tiles import LETTERS
+
+    _ensure_trie(lexicon)
+    placements = [
+        (p.row, p.col, LETTERS.index(p.letter), bool(p.is_blank))
+        for p in observed_move.placements
+    ]
+    probability, count = scrabble_native.softmax_action_probability_leave_weighted(
+        pack_board_cells(board), _rack_counts(rack), pack_cross_masks(board, lexicon),
+        placements, float(temperature), float(leave_coefficient),
+    )
+    return float(probability), int(count)
+
+
+def native_leave_weighted_softmax_action_probabilities_multi(
+    board, rack: tuple[Tile, ...] | list[Tile], observed_move: Move,
+    lexicon: Lexicon, temperature: float, leave_coefficients: tuple[float, ...],
+) -> list[tuple[float, int]]:
+    """Evaluate several leave coefficients after one native legal-move generation."""
+    import scrabble_native
+
+    if observed_move.kind != "play" or not observed_move.placements:
+        return [(0.0, 0) for _ in leave_coefficients]
+    from .tiles import LETTERS
+
+    _ensure_trie(lexicon)
+    placements = [
+        (p.row, p.col, LETTERS.index(p.letter), bool(p.is_blank))
+        for p in observed_move.placements
+    ]
+    raw = scrabble_native.softmax_action_probability_leave_weighted_multi(
+        pack_board_cells(board), _rack_counts(rack), pack_cross_masks(board, lexicon),
+        placements, float(temperature), [float(x) for x in leave_coefficients],
+    )
+    return [(float(probability), int(count)) for probability, count in raw]
+
+
+def native_leave_weighted_softmax_action_probabilities(
+    board, racks: list[tuple[Tile, ...] | list[Tile]], observed_move: Move,
+    lexicon: Lexicon, temperature: float, leave_coefficient: float,
+) -> list[tuple[float, int]]:
+    """Evaluate explicit leave-weighted action likelihoods for a rack batch."""
+    import scrabble_native
+
+    if observed_move.kind != "play" or not observed_move.placements:
+        return [(0.0, 0) for _ in racks]
+    from .tiles import LETTERS
+
+    _ensure_trie(lexicon)
+    placements = [
+        (p.row, p.col, LETTERS.index(p.letter), bool(p.is_blank))
+        for p in observed_move.placements
+    ]
+    raw = scrabble_native.softmax_action_probabilities_leave_weighted(
+        pack_board_cells(board), [_rack_counts(rack) for rack in racks],
+        pack_cross_masks(board, lexicon), placements,
+        float(temperature), float(leave_coefficient),
+    )
+    return [(float(probability), int(count)) for probability, count in raw]
+
+
+def native_leave_weighted_softmax_action_probabilities_budgeted(
+    board, racks: list[tuple[Tile, ...] | list[Tile]], observed_move: Move,
+    lexicon: Lexicon, temperature: float, leave_coefficient: float, budget_seconds: float,
+) -> tuple[list[tuple[float, int]], bool]:
+    """Evaluate leave-weighted rack likelihoods, stopping between racks at the deadline."""
+    import scrabble_native
+
+    if observed_move.kind != "play" or not observed_move.placements:
+        return ([(0.0, 0) for _ in racks], True)
+    from .tiles import LETTERS
+
+    _ensure_trie(lexicon)
+    placements = [
+        (p.row, p.col, LETTERS.index(p.letter), bool(p.is_blank))
+        for p in observed_move.placements
+    ]
+    raw, complete = scrabble_native.softmax_action_probabilities_leave_weighted_budgeted(
+        pack_board_cells(board), [_rack_counts(rack) for rack in racks],
+        pack_cross_masks(board, lexicon), placements,
+        float(temperature), float(leave_coefficient), float(budget_seconds),
+    )
+    return ([(float(probability), int(count)) for probability, count in raw], bool(complete))
+
+
 def native_gaddag_softmax_action_probabilities(
     board, racks: list[tuple[Tile, ...] | list[Tile]], observed_move: Move,
     lexicon: Lexicon, temperature: float,
@@ -416,6 +527,85 @@ def native_softmax_action_probabilities_streaming(
         pack_cross_masks(board, lexicon), placements, float(temperature), bool(compact_dedup),
     )
     return [(float(probability), int(legal_count)) for probability, legal_count in raw]
+
+
+def native_softmax_action_probabilities_shared_superrack(
+    board, racks: list[tuple[Tile, ...] | list[Tile]], observed_move: Move,
+    lexicon: Lexicon, temperature: float,
+) -> list[tuple[float, int]]:
+    """Exact rack-batch softmax via one coordinatewise super-rack generation."""
+    import scrabble_native
+
+    if observed_move.kind != "play" or not observed_move.placements:
+        return [(0.0, 0) for _ in racks]
+    from .tiles import LETTERS
+
+    _ensure_trie(lexicon)
+    placements = [
+        (placement.row, placement.col, LETTERS.index(placement.letter), bool(placement.is_blank))
+        for placement in observed_move.placements
+    ]
+    raw = scrabble_native.softmax_action_probabilities_shared_superrack(
+        pack_board_cells(board), [_rack_counts(rack) for rack in racks],
+        pack_cross_masks(board, lexicon), placements, float(temperature),
+    )
+    return [(float(probability), int(legal_count)) for probability, legal_count in raw]
+
+
+def native_softmax_action_probabilities_shared_superrack_multi_temperature(
+    board, racks: list[tuple[Tile, ...] | list[Tile]], observed_move: Move,
+    lexicon: Lexicon, temperatures: list[float] | tuple[float, ...],
+) -> list[tuple[tuple[float, ...], int]]:
+    """Exact multi-temperature softmaxes, chunked to the 15-tile super-rack bound."""
+    import scrabble_native
+
+    if observed_move.kind != "play" or not observed_move.placements:
+        return [(tuple(0.0 for _ in temperatures), 0) for _ in racks]
+    from .tiles import LETTERS
+
+    _ensure_trie(lexicon)
+    placements = [
+        (placement.row, placement.col, LETTERS.index(placement.letter), bool(placement.is_blank))
+        for placement in observed_move.placements
+    ]
+    rack_counts = [_rack_counts(rack) for rack in racks]
+    temperature_values = [float(x) for x in temperatures]
+    board_bytes = pack_board_cells(board)
+    masks = pack_cross_masks(board, lexicon)
+    output: list[tuple[tuple[float, ...], int] | None] = [None] * len(rack_counts)
+    chunk_indices: list[int] = []
+    chunk_racks: list[list[int]] = []
+    super_rack = [0] * 27
+
+    def flush() -> None:
+        nonlocal chunk_indices, chunk_racks, super_rack
+        if not chunk_racks:
+            return
+        raw = scrabble_native.softmax_action_probabilities_shared_superrack_multi_temperature(
+            board_bytes, chunk_racks, masks, placements, temperature_values,
+        )
+        if len(raw) != len(chunk_indices):
+            raise RuntimeError("native multi-temperature rack batch length mismatch")
+        for index, (probabilities, legal_count) in zip(chunk_indices, raw):
+            output[index] = (tuple(float(value) for value in probabilities), int(legal_count))
+        chunk_indices = []
+        chunk_racks = []
+        super_rack = [0] * 27
+
+    for index, counts in enumerate(rack_counts):
+        expanded = [max(current, incoming) for current, incoming in zip(super_rack, counts)]
+        if sum(expanded) > 15 and chunk_racks:
+            flush()
+            expanded = list(counts)
+        if sum(expanded) > 15:
+            raise ValueError("one rack exceeds the native 15-tile super-rack bound")
+        chunk_indices.append(index)
+        chunk_racks.append(counts)
+        super_rack = expanded
+    flush()
+    if any(item is None for item in output):
+        raise RuntimeError("native multi-temperature chunking left missing rack rows")
+    return [item for item in output if item is not None]
 
 
 def native_topk_static_equity(board, rack: tuple[Tile, ...] | list[Tile], lexicon: Lexicon, k: int = 3):
@@ -534,6 +724,7 @@ def native_diagnostic_depth2_trial_value(
     seed: int,
     consecutive_zeros: int | None = None,
     transition: str = "legal_state",
+    reply_model: str = "max_score",
 ) -> float:
     """Evaluate one fixed public-consistent opponent world with the Rust depth-2 model."""
     import random
@@ -543,6 +734,16 @@ def native_diagnostic_depth2_trial_value(
 
     if transition not in ("legacy", "legal_state"):
         raise ValueError("transition must be 'legacy' or 'legal_state'")
+    if transition != "legacy" and reply_model != "max_score":
+        raise ValueError("diagnostic reply models are supported only for legacy depth-2")
+    if reply_model == "max_score":
+        reply_topk, reply_score_uniform, reply_tau = 0, False, 10.0
+    elif reply_model == "score_top3_uniform":
+        reply_topk, reply_score_uniform, reply_tau = 3, True, 10.0
+    elif reply_model == "equity_softmax_all":
+        reply_topk, reply_score_uniform, reply_tau = 2 * sys.maxsize + 1, False, 4.0
+    else:
+        raise ValueError(f"unsupported diagnostic reply model: {reply_model}")
     _ensure_trie(view.lexicon)
     root_placements = [
         (p.row, p.col, LETTERS.index(p.letter), bool(p.is_blank))
@@ -560,6 +761,9 @@ def native_diagnostic_depth2_trial_value(
             transition,
             "wespa_double",
             int(view.consecutive_zeros if consecutive_zeros is None else consecutive_zeros),
+            reply_topk,
+            reply_tau,
+            reply_score_uniform,
         )
     )
 
@@ -702,14 +906,7 @@ def native_search_choose_depth2(view: PublicView, agent, stats=None) -> Move | N
             agent.depth2_peg1_worlds,
             int(agent.rollout_depth),
             agent.depth2_stop99,
-            (
-                (2 * sys.maxsize + 1)
-                if agent.reply_eval == "equity_softmax_all"
-                else (sys.maxsize if agent.reply_eval == "equity_softmax_stream" else
-                      int(agent.depth2_reply_topk))
-            ),
-            (sys.maxsize if agent.reply_eval == "equity_softmax_stream" else
-             (4.0 if agent.reply_eval == "equity_softmax_all" else float(agent.depth2_reply_tau))),
+            *_native_reply_policy_args(agent),
             bool(agent.depth2_reply_score_uniform),
             bool(agent.depth2_pure_trials),
             posterior_racks,
@@ -751,9 +948,10 @@ def native_search_choose_depth2(view: PublicView, agent, stats=None) -> Move | N
     )
     native_search_call_ms = (time.perf_counter() - native_call_started) * 1000.0
     root_movegen_ms = float(scrabble_native.last_depth2_root_movegen_ms())
-    candidate_visits, candidate_root_ids = candidate_visit_data
+    candidate_visits, candidate_root_ids, cap_meter_elapsed_ms, candidate_trial_elapsed_ms = candidate_visit_data
     peg1_base_diagnostics, peg1_iterative_tt_diagnostics, peg1_lmr_diagnostics, peg1_aspiration_diagnostics, peg1_pvs_diagnostics, cvar_diagnostics = peg1_preendgame_diagnostics
     cvar_active, cvar_eligible_candidates, cvar_mean_fallback, diagnostic_stage_times = cvar_diagnostics
+    cvar_state_band, cvar_lower_active, cvar_upper_active = scrabble_native.last_depth2_cvar_diagnostics()
     (
         peg1_preendgame_finalists,
         peg1_preendgame_worlds_completed,
@@ -880,17 +1078,24 @@ def native_search_choose_depth2(view: PublicView, agent, stats=None) -> Move | N
         stats.simulations = agent.candidates * agent.trials
         stats.depth2_cap_hit = bool(cap_hit)
         stats.depth2_effective_cap_ms = float(effective_cap_ms)
+        stats.depth2_cap_meter_elapsed_ms = float(cap_meter_elapsed_ms)
         stats.move_stability_rounds = int(move_stability_rounds)
         stats.move_stability_leader_changes = int(move_stability_leader_changes)
         stats.move_stability_early_stop = bool(move_stability_early_stop)
         stats.depth2_candidate_visits = list(candidate_visits)
         stats.depth2_candidate_root_ids = [str(value) for value in candidate_root_ids]
+        stats.depth2_candidate_trial_elapsed_ms = [
+            [float(value) for value in values] for values in candidate_trial_elapsed_ms
+        ]
         stats.gumbel_pool_ranks = list(gumbel_pool_ranks)
         stats.gumbel_selected_roots = list(gumbel_selected_roots)
         stats.gumbel_q_ranks = list(gumbel_q_ranks)
         stats.cvar_active = bool(cvar_active)
         stats.cvar_eligible_candidates = int(cvar_eligible_candidates)
         stats.cvar_mean_fallback = bool(cvar_mean_fallback)
+        stats.cvar_state_band = int(cvar_state_band)
+        stats.cvar_lower_active = bool(cvar_lower_active)
+        stats.cvar_upper_active = bool(cvar_upper_active)
         stats.depth2_bingo_extension_trials = int(bingo_extension_trials)
         stats.bingo_threat_tests = int(bingo_threat_tests)
         stats.bingo_threats_found = int(bingo_threats_found)
@@ -990,14 +1195,21 @@ def native_search_choose_depth2(view: PublicView, agent, stats=None) -> Move | N
         agent.last_stats.simulations = agent.candidates * agent.trials
         agent.last_stats.depth2_cap_hit = bool(cap_hit)
         agent.last_stats.depth2_effective_cap_ms = float(effective_cap_ms)
+        agent.last_stats.depth2_cap_meter_elapsed_ms = float(cap_meter_elapsed_ms)
         agent.last_stats.depth2_candidate_visits = list(candidate_visits)
         agent.last_stats.depth2_candidate_root_ids = [str(value) for value in candidate_root_ids]
+        agent.last_stats.depth2_candidate_trial_elapsed_ms = [
+            [float(value) for value in values] for values in candidate_trial_elapsed_ms
+        ]
         agent.last_stats.gumbel_pool_ranks = list(gumbel_pool_ranks)
         agent.last_stats.gumbel_selected_roots = list(gumbel_selected_roots)
         agent.last_stats.gumbel_q_ranks = list(gumbel_q_ranks)
         agent.last_stats.cvar_active = bool(cvar_active)
         agent.last_stats.cvar_eligible_candidates = int(cvar_eligible_candidates)
         agent.last_stats.cvar_mean_fallback = bool(cvar_mean_fallback)
+        agent.last_stats.cvar_state_band = int(cvar_state_band)
+        agent.last_stats.cvar_lower_active = bool(cvar_lower_active)
+        agent.last_stats.cvar_upper_active = bool(cvar_upper_active)
         agent.last_stats.depth2_bingo_extension_trials = int(bingo_extension_trials)
         agent.last_stats.bingo_threat_tests = int(bingo_threat_tests)
         agent.last_stats.bingo_threats_found = int(bingo_threats_found)
@@ -1222,6 +1434,90 @@ def native_solve_exact_bounded(
     )
     move = pass_move() if is_pass or play_raw is None else scored_tuple_to_move(play_raw)
     return EndgameResult(score_diff=score_diff, move=move, nodes=nodes, exact=complete), complete, elapsed_ms
+
+
+def native_solve_exact_bounded_diagnostic(
+    game,
+    *,
+    time_budget_ms: int,
+    root_player: int | None = None,
+    max_rack_tiles: int = 6,
+    preserve_completed_root_action: bool = False,
+    root_order: int = 0,
+    internal_order: int = 0,
+    streaming: bool = False,
+    tt_action_ordering: bool = False,
+    fallback_policy: int = 0,
+):
+    """Research-only exact search arm with move-generation work counters."""
+    import scrabble_native
+
+    from .endgame import EndgameResult
+    from .moves import pass_move
+
+    if root_order not in (0, 13, 14):
+        raise ValueError("diagnostic bounded root_order must be 0, 13, or 14")
+    if internal_order not in (0, 4):
+        raise ValueError("diagnostic internal_order must be 0 or 4")
+    if fallback_policy not in (0, 1):
+        raise ValueError("diagnostic fallback_policy must be 0 or 1")
+    _ensure_trie(game.lexicon)
+    rng_state = _normalize_rng_state(game.to_dict()["rng_state"])
+    result = scrabble_native.solve_exact_endgame_bounded_diagnostic(
+        game.endgame_mode,
+        game.turn,
+        (game.scores[0], game.scores[1]),
+        game.consecutive_zeros,
+        game.over,
+        [tile.token() for tile in game.racks[0]],
+        [tile.token() for tile in game.racks[1]],
+        [tile.token() for tile in game.bag],
+        pack_board_cells(game.board),
+        rng_state,
+        max(0, int(time_budget_ms)),
+        game.end_reason,
+        root_player,
+        max_rack_tiles,
+        preserve_completed_root_action,
+        root_order,
+        internal_order,
+        streaming,
+        tt_action_ordering,
+        fallback_policy,
+    )
+    (
+        score_diff,
+        nodes,
+        play_raw,
+        is_pass,
+        complete,
+        elapsed_ms,
+        work_stats,
+    ) = result
+    (
+        generated_actions,
+        completed_root_actions,
+        alpha_beta_cutoffs,
+        streamed_cutoff_nodes,
+        deadline_movegen_interruptions,
+        mtdf_passes,
+        tt_action_stats,
+    ) = work_stats
+    tt_action_probes, tt_action_hits, tt_action_promotions, tt_action_misses = tt_action_stats
+    move = pass_move() if is_pass or play_raw is None else scored_tuple_to_move(play_raw)
+    stats = {
+        "generated_actions": generated_actions,
+        "completed_root_actions": completed_root_actions,
+        "alpha_beta_cutoffs": alpha_beta_cutoffs,
+        "streamed_cutoff_nodes": streamed_cutoff_nodes,
+        "deadline_movegen_interruptions": deadline_movegen_interruptions,
+        "mtdf_passes": mtdf_passes,
+        "tt_action_probes": tt_action_probes,
+        "tt_action_hits": tt_action_hits,
+        "tt_action_promotions": tt_action_promotions,
+        "tt_action_misses": tt_action_misses,
+    }
+    return EndgameResult(score_diff=score_diff, move=move, nodes=nodes, exact=complete), complete, elapsed_ms, stats
 
 
 def native_game_apply(snap: dict, move: Move, *, lexicon: Lexicon) -> dict:

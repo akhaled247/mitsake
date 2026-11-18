@@ -1,0 +1,5 @@
+# M668 timing estimator correction (before corrected rerun)
+
+The first mechanism-gate run passed key identity checks and printed a ratio of 2.1991, computed as a ratio of separately sorted baseline and compact timing samples. The preregistration explicitly requires the median of within-repetition paired ratios, so that first timing statistic is not the registered estimator and is **invalid for the mechanism gate**. Preserve the output as a transparent implementation deviation; do not use it as confirmatory evidence.
+
+Before any corrected timing rerun, the analyzer is amended to compute `baseline_ns / compact_ns` within each of the 30 alternating-order repetitions, then take the median of those 30 ratios. The fixtures, 100,000-operation budget, 20 warm-ups, 30 repetitions, 1.20 threshold, key implementation, and correctness criteria remain fixed. The corrected rerun is not a favorable-result retry: it repairs the preregistered estimator and reports the first valid registered statistic. No output from the corrected rerun will be used to alter implementation or gate.

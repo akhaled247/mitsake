@@ -1,0 +1,44 @@
+{
+  "experiment": "M713",
+  "stage": "development",
+  "integrity": "PASS",
+  "complete_roots": 20,
+  "primary_contrast": "covariance_gated_minus_paired_uniform_holdout_regret",
+  "primary_mean_delta": 0.0,
+  "root_bootstrap_95": [
+    0.0,
+    0.0
+  ],
+  "bootstrap_seed": 7130001,
+  "bootstrap_replicates": 10000,
+  "method_summaries": {
+    "independent_uniform": {
+      "mean_regret": 0.6144906308709324,
+      "median_regret": 0.0,
+      "oracle_match_rate": 0.75,
+      "mean_elapsed_seconds": 10.173831465002149
+    },
+    "paired_uniform": {
+      "mean_regret": 0.009226956369820983,
+      "median_regret": 0.0,
+      "oracle_match_rate": 0.95,
+      "mean_elapsed_seconds": 10.17350689994637
+    },
+    "covariance_gated": {
+      "mean_regret": 0.009226956369820983,
+      "median_regret": 0.0,
+      "oracle_match_rate": 0.95,
+      "mean_elapsed_seconds": 10.167965785064734
+    }
+  },
+  "adaptive_branch_counts": {
+    "shared": 17,
+    "independent": 3
+  },
+  "mean_pairwise_difference_variance_ratios": {
+    "paired_over_independent": 0.5073435677463923,
+    "adaptive_over_paired": 1.4321453186984743
+  },
+  "development_analysis_is_descriptive_only": true,
+  "heldout_gate": "INCONCLUSIVE"
+}

@@ -1,0 +1,17 @@
+{
+  "experiment": "M716",
+  "status": "PRE_RESULT_SCHEMA_REPAIR",
+  "parent_freeze_sha256": "69a987ae5d4ffdc86ecae68905fc82f6011726da202b7bcf4f878c5a87a96d95",
+  "original_runner_sha256": "6ec31b56dcb59cc64a6723378f00b03458936f4cc82f5b8e4c6751292f8db9ba",
+  "corrected_runner_sha256": "2f1442ca2be302496755b7a690f4e6160f3a05d78282a6429fe12ff8d9b8a00c",
+  "target_cohort_sha256": "88cefd2c8924b3e160986394a472a173b1f58d8eefbc8995b10462b451d3b8e2",
+  "failure": "Preflight KeyError: runner expected contextual_model_sha256 while frozen model records m716_model_embedded_sha256. A subsequent launch with global Python loaded a stale installed native extension and failed the first reference call on argument arity; no native calls completed and no metrics or labels were examined.",
+  "repair": "Align runner preflight lookup with the existing frozen model field; permit this single corrected runner digest while validating all other frozen inputs.",
+  "metrics_or_labels_examined": false,
+  "native_reference_calls": 0,
+  "criteria_changed": false,
+  "cohort_changed": false,
+  "model_changed": false,
+  "environment_repair": "Launch with the frozen mitsake/.venv interpreter, whose loaded extension matches the frozen binary.",
+  "correction_sha256": "c2a4183be95ac00506303d5d9d71c177ea8c6175294f70e6e1c48117a2b7cfa6"
+}

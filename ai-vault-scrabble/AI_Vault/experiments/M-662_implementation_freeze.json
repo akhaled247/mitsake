@@ -1,0 +1,30 @@
+{
+  "experiment": "M662",
+  "status": "FROZEN_BEFORE_TEST_EXECUTION",
+  "primary_family": "Opponent action/reply policy",
+  "secondary_family": "Evaluation/utility",
+  "family_streak_after_test": 1,
+  "algorithm": "finite_support_total_variation_robust_root_choice",
+  "delta": 0.1,
+  "support_rule": "positive nominal prior support only",
+  "tie_break": "first action in input order",
+  "oracle": "scipy.optimize.linprog(method=highs), independently formulated q and absolute-deviation LP",
+  "oracle_version": "scipy 1.17.1",
+  "random_seed": 662001,
+  "tables": 120,
+  "actions_per_table": 6,
+  "model_support_sizes": [2, 5],
+  "payoff_range_inclusive": [-200, 200],
+  "radii": [0.0, 0.1, 0.25, 0.5, 1.0],
+  "expected_lp_comparisons": 3600,
+  "max_abs_error": 1e-7,
+  "monotonicity_tolerance": 1e-9,
+  "hard_timeout_seconds": 300,
+  "macondo_seed_use": "none",
+  "frozen_sha256": {
+    "ai-vault-scrabble/AI_Vault/experiments/M-662_tv_robust_opponent_policy_preregistration.md": "ecec5adc7aefdc3e2f4b36f3cea1314fac90738aa1c46163af4624141705e628",
+    "mitsake/scrabble_engine/opponent_model_choice.py": "cce6523e1a86023f2d4df9aa6f86392f00b9d84c00f5d900944e8502519c69e9",
+    "mitsake/tests/test_opponent_model_choice.py": "e4407b44519e7544ee6563b457f7fd3ab78c921dba788e00aa88e7f27e9fa8c9",
+    "mitsake/scripts/m662_tv_robust_oracle.py": "5f90d7a86ecf233598e4b0f45e3c9dfee25c5044f37507c35be7f45eeb375d5a"
+  }
+}

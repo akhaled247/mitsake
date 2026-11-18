@@ -1,0 +1,10 @@
+{
+  "experiment": "M729-ANALYSIS-FREEZE-DISCLOSURE-AMENDMENT-01",
+  "base_analysis_freeze_sha256": "0cdfdaed27e2300a84eb31b5586ad4bac8ed841d9c5b29e7ed0484ed01e6bb06",
+  "status": "DISCLOSURE_CORRECTION_NO_CODE_CHANGE",
+  "corrected_disclosure": "The phrase outcomes_read_for_analysis_design=false in the base analysis freeze is overly broad. During collector liveness monitoring, the first max-score control panel log was inspected and its per-game spreads were visible. No treatment panel had run, no paired treatment contrast existed, and those values were not used to choose or modify the registered metric, integrity rules, bootstrap, or thresholds. The scorer implementation was based on the frozen preregistration; the scorer hash remains the one in the base analysis freeze.",
+  "analysis_script_changed": false,
+  "analysis_script_sha256": "3ff9d0e3e33de7074c9a9a12df5475d867b3cdc74f921d28827f8a494435f0bd",
+  "target_collection_status_at_amendment": "First control panel in progress; no treatment panel complete.",
+  "amendment_sha256": "c7541c222915e7a8080de24f178ada3a1f6bfe8a2320da0b36e986481aed403e"
+}

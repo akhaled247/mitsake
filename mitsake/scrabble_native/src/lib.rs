@@ -279,7 +279,9 @@ fn max_play_score_batch(
         )));
     }
     if racks_counts.iter().any(|rack| rack.len() != 27) {
-        return Err(PyValueError::new_err("every rack_counts entry must have length 27"));
+        return Err(PyValueError::new_err(
+            "every rack_counts entry must have length 27",
+        ));
     }
     let trie_guard = TRIE
         .lock()
@@ -709,6 +711,223 @@ fn softmax_action_probabilities_budgeted(
     })?
 }
 
+fn softmax_leave_weighted_probability(
+    board: &[u8; CELLS],
+    rack: &[i32; 27],
+    plays: &[ScoredPlacement],
+    observed_key: &[(usize, usize, u8, bool)],
+    temperature: f64,
+    leave_coefficient: f64,
+) -> PyResult<(f64, usize)> {
+    if plays.is_empty() {
+        return Ok((0.0, 0));
+    }
+    let mut observed_value = None;
+    let mut values = Vec::with_capacity(plays.len());
+    let mut maximum = f64::NEG_INFINITY;
+    for play in plays {
+        let mut key = play.placements.clone();
+        key.sort_unstable();
+        let (letters, blanks) = evaluate::remaining_letters(rack, &play.placements);
+        let leave = evaluate::leave_value(&letters, &blanks);
+        // The correction preserves all existing equity terms at gamma=1.
+        // On NWL23 KLv2, equity is exactly score + leave.
+        let value = evaluate::equity(board, rack, play) + (leave_coefficient - 1.0) * leave;
+        if key == observed_key {
+            observed_value = Some(value);
+        }
+        maximum = maximum.max(value);
+        values.push(value);
+    }
+    let Some(observed) = observed_value else {
+        return Ok((0.0, plays.len()));
+    };
+    let denominator: f64 = values
+        .iter()
+        .map(|value| ((value - maximum) / temperature).exp())
+        .sum();
+    if !denominator.is_finite() || denominator <= 0.0 {
+        return Err(PyValueError::new_err(
+            "invalid leave-weighted softmax normalization",
+        ));
+    }
+    Ok((
+        ((observed - maximum) / temperature).exp() / denominator,
+        plays.len(),
+    ))
+}
+
+#[pyfunction]
+fn softmax_action_probability_leave_weighted(
+    board: &[u8],
+    rack_counts: Vec<i32>,
+    cross_masks: Vec<u32>,
+    observed_placements: Vec<(usize, usize, u8, bool)>,
+    temperature: f64,
+    leave_coefficient: f64,
+) -> PyResult<(f64, usize)> {
+    if !temperature.is_finite() || temperature <= 0.0 {
+        return Err(PyValueError::new_err(
+            "temperature must be finite and positive",
+        ));
+    }
+    if !leave_coefficient.is_finite() || leave_coefficient < 0.0 {
+        return Err(PyValueError::new_err(
+            "leave_coefficient must be finite and nonnegative",
+        ));
+    }
+    parse_cross_masks(&cross_masks)?;
+    let board_arr = parse_board(board)?;
+    let rack = parse_rack(&rack_counts)?;
+    let mut observed_key = observed_placements;
+    observed_key.sort_unstable();
+    let plays = with_trie(|trie| generate_plays_all(&board_arr, &rack, &cross_masks, trie).plays)?;
+    softmax_leave_weighted_probability(
+        &board_arr,
+        &rack,
+        &plays,
+        &observed_key,
+        temperature,
+        leave_coefficient,
+    )
+}
+
+#[pyfunction]
+fn softmax_action_probabilities_leave_weighted(
+    board: &[u8],
+    rack_batches: Vec<Vec<i32>>,
+    cross_masks: Vec<u32>,
+    observed_placements: Vec<(usize, usize, u8, bool)>,
+    temperature: f64,
+    leave_coefficient: f64,
+) -> PyResult<Vec<(f64, usize)>> {
+    if !temperature.is_finite() || temperature <= 0.0 {
+        return Err(PyValueError::new_err(
+            "temperature must be finite and positive",
+        ));
+    }
+    if !leave_coefficient.is_finite() || leave_coefficient < 0.0 {
+        return Err(PyValueError::new_err(
+            "leave_coefficient must be finite and nonnegative",
+        ));
+    }
+    parse_cross_masks(&cross_masks)?;
+    let board_arr = parse_board(board)?;
+    let mut observed_key = observed_placements;
+    observed_key.sort_unstable();
+    with_trie(|trie| {
+        let mut output = Vec::with_capacity(rack_batches.len());
+        for rack_counts in &rack_batches {
+            let rack = parse_rack(rack_counts)?;
+            let plays = generate_plays_all(&board_arr, &rack, &cross_masks, trie).plays;
+            output.push(softmax_leave_weighted_probability(
+                &board_arr,
+                &rack,
+                &plays,
+                &observed_key,
+                temperature,
+                leave_coefficient,
+            )?);
+        }
+        Ok(output)
+    })?
+}
+
+#[pyfunction]
+fn softmax_action_probability_leave_weighted_multi(
+    board: &[u8],
+    rack_counts: Vec<i32>,
+    cross_masks: Vec<u32>,
+    observed_placements: Vec<(usize, usize, u8, bool)>,
+    temperature: f64,
+    leave_coefficients: Vec<f64>,
+) -> PyResult<Vec<(f64, usize)>> {
+    if !temperature.is_finite() || temperature <= 0.0 {
+        return Err(PyValueError::new_err(
+            "temperature must be finite and positive",
+        ));
+    }
+    if leave_coefficients.is_empty()
+        || leave_coefficients
+            .iter()
+            .any(|coefficient| !coefficient.is_finite() || *coefficient < 0.0)
+    {
+        return Err(PyValueError::new_err(
+            "leave coefficients must be a nonempty finite nonnegative list",
+        ));
+    }
+    parse_cross_masks(&cross_masks)?;
+    let board_arr = parse_board(board)?;
+    let rack = parse_rack(&rack_counts)?;
+    let mut observed_key = observed_placements;
+    observed_key.sort_unstable();
+    let plays = with_trie(|trie| generate_plays_all(&board_arr, &rack, &cross_masks, trie).plays)?;
+    leave_coefficients
+        .into_iter()
+        .map(|coefficient| {
+            softmax_leave_weighted_probability(
+                &board_arr,
+                &rack,
+                &plays,
+                &observed_key,
+                temperature,
+                coefficient,
+            )
+        })
+        .collect()
+}
+
+#[pyfunction]
+fn softmax_action_probabilities_leave_weighted_budgeted(
+    board: &[u8],
+    rack_batches: Vec<Vec<i32>>,
+    cross_masks: Vec<u32>,
+    observed_placements: Vec<(usize, usize, u8, bool)>,
+    temperature: f64,
+    leave_coefficient: f64,
+    budget_seconds: f64,
+) -> PyResult<(Vec<(f64, usize)>, bool)> {
+    if !temperature.is_finite() || temperature <= 0.0 {
+        return Err(PyValueError::new_err(
+            "temperature must be finite and positive",
+        ));
+    }
+    if !leave_coefficient.is_finite() || leave_coefficient < 0.0 {
+        return Err(PyValueError::new_err(
+            "leave_coefficient must be finite and nonnegative",
+        ));
+    }
+    if !budget_seconds.is_finite() || budget_seconds < 0.0 {
+        return Err(PyValueError::new_err(
+            "budget_seconds must be finite and nonnegative",
+        ));
+    }
+    parse_cross_masks(&cross_masks)?;
+    let board_arr = parse_board(board)?;
+    let mut observed_key = observed_placements;
+    observed_key.sort_unstable();
+    let started = std::time::Instant::now();
+    with_trie(|trie| {
+        let mut output = Vec::with_capacity(rack_batches.len());
+        for rack_counts in &rack_batches {
+            if started.elapsed().as_secs_f64() >= budget_seconds {
+                return Ok((output, false));
+            }
+            let rack = parse_rack(rack_counts)?;
+            let plays = generate_plays_all(&board_arr, &rack, &cross_masks, trie).plays;
+            output.push(softmax_leave_weighted_probability(
+                &board_arr,
+                &rack,
+                &plays,
+                &observed_key,
+                temperature,
+                leave_coefficient,
+            )?);
+        }
+        Ok((output, true))
+    })?
+}
+
 #[pyfunction]
 #[pyo3(signature = (board, rack_batches, cross_masks, observed_placements, temperature, compact_dedup=false))]
 fn softmax_action_probabilities_streaming(
@@ -744,6 +963,316 @@ fn softmax_action_probabilities_streaming(
                 ))
             })
             .collect()
+    })?
+}
+
+/// Generate the coordinatewise super-rack's plays once, then filter each move
+/// through exact rack-support bitsets and accumulate one softmax per rack.
+#[pyfunction]
+fn softmax_action_probabilities_shared_superrack(
+    board: &[u8],
+    rack_batches: Vec<Vec<i32>>,
+    cross_masks: Vec<u32>,
+    observed_placements: Vec<(usize, usize, u8, bool)>,
+    temperature: f64,
+) -> PyResult<Vec<(f64, usize)>> {
+    if !temperature.is_finite() || temperature <= 0.0 {
+        return Err(PyValueError::new_err(
+            "temperature must be finite and positive",
+        ));
+    }
+    if rack_batches.is_empty() {
+        return Ok(Vec::new());
+    }
+    parse_cross_masks(&cross_masks)?;
+    let board_arr = parse_board(board)?;
+    let mut observed_key = observed_placements;
+    observed_key.sort_unstable();
+
+    let mut racks = Vec::with_capacity(rack_batches.len());
+    let mut super_rack = [0i32; 27];
+    for raw in &rack_batches {
+        let rack = parse_rack(raw)?;
+        if rack.iter().any(|&count| count < 0) || rack.iter().sum::<i32>() != 7 {
+            return Err(PyValueError::new_err(
+                "shared super-rack likelihood requires nonnegative seven-tile racks",
+            ));
+        }
+        for token in 0..27 {
+            super_rack[token] = super_rack[token].max(rack[token]);
+        }
+        racks.push(rack);
+    }
+    if super_rack.iter().sum::<i32>() > 15 {
+        return Err(PyValueError::new_err(
+            "coordinatewise super-rack exceeds the 15-tile path bound",
+        ));
+    }
+
+    let support_count = racks.len();
+    let word_count = (support_count + 63) / 64;
+    let mut all_mask = vec![u64::MAX; word_count];
+    if support_count % 64 != 0 {
+        all_mask[word_count - 1] = (1u64 << (support_count % 64)) - 1;
+    }
+    let mut thresholds: Vec<Vec<Vec<u64>>> = Vec::with_capacity(27);
+    for token in 0..27 {
+        let max_required = super_rack[token] as usize;
+        let mut token_levels = Vec::with_capacity(max_required + 1);
+        token_levels.push(all_mask.clone());
+        for required in 1..=max_required {
+            let mut mask = vec![0u64; word_count];
+            for (rack_index, rack) in racks.iter().enumerate() {
+                if rack[token] as usize >= required {
+                    mask[rack_index / 64] |= 1u64 << (rack_index % 64);
+                }
+            }
+            token_levels.push(mask);
+        }
+        thresholds.push(token_levels);
+    }
+
+    with_trie(|trie| {
+        let generated = generate_plays_all(&board_arr, &super_rack, &cross_masks, trie).plays;
+        let mut maxima = vec![f64::NEG_INFINITY; support_count];
+        let mut sums = vec![0.0f64; support_count];
+        let mut observed_values = vec![None; support_count];
+        let mut legal_counts = vec![0usize; support_count];
+
+        for play in &generated {
+            if play.placements.is_empty() || play.placements.len() > 7 {
+                continue;
+            }
+            let mut requirements = [0usize; 27];
+            let mut active = all_mask.clone();
+            for &(_, _, letter, is_blank) in &play.placements {
+                let token = if is_blank { 26 } else { letter as usize };
+                requirements[token] += 1;
+                let required = requirements[token];
+                if required >= thresholds[token].len() {
+                    active.fill(0);
+                    break;
+                }
+                let supported = &thresholds[token][required];
+                for word in 0..word_count {
+                    active[word] &= supported[word];
+                }
+                if active.iter().all(|&bits| bits == 0) {
+                    break;
+                }
+            }
+            if active.iter().all(|&bits| bits == 0) {
+                continue;
+            }
+
+            let mut move_key = play.placements.clone();
+            move_key.sort_unstable();
+            let is_observed = move_key == observed_key;
+            for (word_index, &initial_bits) in active.iter().enumerate() {
+                let mut bits = initial_bits;
+                while bits != 0 {
+                    let bit = bits.trailing_zeros() as usize;
+                    let rack_index = word_index * 64 + bit;
+                    bits &= bits - 1;
+                    if rack_index >= support_count {
+                        continue;
+                    }
+                    let value = evaluate::equity(&board_arr, &racks[rack_index], play);
+                    legal_counts[rack_index] += 1;
+                    if is_observed {
+                        observed_values[rack_index] = Some(value);
+                    }
+                    if sums[rack_index] == 0.0 {
+                        maxima[rack_index] = value;
+                        sums[rack_index] = 1.0;
+                    } else if value > maxima[rack_index] {
+                        sums[rack_index] = sums[rack_index]
+                            * ((maxima[rack_index] - value) / temperature).exp()
+                            + 1.0;
+                        maxima[rack_index] = value;
+                    } else {
+                        sums[rack_index] +=
+                            ((value - maxima[rack_index]) / temperature).exp();
+                    }
+                }
+            }
+        }
+
+        let output = (0..support_count)
+            .map(|index| {
+                let probability = match observed_values[index] {
+                    Some(value) if sums[index] > 0.0 => {
+                        ((value - maxima[index]) / temperature).exp() / sums[index]
+                    }
+                    _ => 0.0,
+                };
+                (probability, legal_counts[index])
+            })
+            .collect();
+        Ok(output)
+    })?
+}
+
+/// One shared super-rack traversal accumulates several exact softmax temperatures.
+#[pyfunction]
+fn softmax_action_probabilities_shared_superrack_multi_temperature(
+    board: &[u8],
+    rack_batches: Vec<Vec<i32>>,
+    cross_masks: Vec<u32>,
+    observed_placements: Vec<(usize, usize, u8, bool)>,
+    temperatures: Vec<f64>,
+) -> PyResult<Vec<(Vec<f64>, usize)>> {
+    if temperatures.is_empty()
+        || temperatures
+            .iter()
+            .any(|temperature| !temperature.is_finite() || *temperature <= 0.0)
+    {
+        return Err(PyValueError::new_err(
+            "temperatures must be nonempty, finite, and positive",
+        ));
+    }
+    if rack_batches.is_empty() {
+        return Ok(Vec::new());
+    }
+    parse_cross_masks(&cross_masks)?;
+    let board_arr = parse_board(board)?;
+    let mut observed_key = observed_placements;
+    observed_key.sort_unstable();
+
+    let mut racks = Vec::with_capacity(rack_batches.len());
+    let mut super_rack = [0i32; 27];
+    for raw in &rack_batches {
+        let rack = parse_rack(raw)?;
+        if rack.iter().any(|&count| count < 0) || rack.iter().sum::<i32>() != 7 {
+            return Err(PyValueError::new_err(
+                "shared super-rack likelihood requires nonnegative seven-tile racks",
+            ));
+        }
+        for token in 0..27 {
+            super_rack[token] = super_rack[token].max(rack[token]);
+        }
+        racks.push(rack);
+    }
+    if super_rack.iter().sum::<i32>() > 15 {
+        return Err(PyValueError::new_err(
+            "coordinatewise super-rack exceeds the 15-tile path bound",
+        ));
+    }
+
+    let support_count = racks.len();
+    let temperature_count = temperatures.len();
+    let word_count = (support_count + 63) / 64;
+    let mut all_mask = vec![u64::MAX; word_count];
+    if support_count % 64 != 0 {
+        all_mask[word_count - 1] = (1u64 << (support_count % 64)) - 1;
+    }
+    let mut thresholds: Vec<Vec<Vec<u64>>> = Vec::with_capacity(27);
+    for token in 0..27 {
+        let max_required = super_rack[token] as usize;
+        let mut token_levels = Vec::with_capacity(max_required + 1);
+        token_levels.push(all_mask.clone());
+        for required in 1..=max_required {
+            let mut mask = vec![0u64; word_count];
+            for (rack_index, rack) in racks.iter().enumerate() {
+                if rack[token] as usize >= required {
+                    mask[rack_index / 64] |= 1u64 << (rack_index % 64);
+                }
+            }
+            token_levels.push(mask);
+        }
+        thresholds.push(token_levels);
+    }
+
+    with_trie(|trie| {
+        let generated = generate_plays_all(&board_arr, &super_rack, &cross_masks, trie).plays;
+        let mut maxima = vec![f64::NEG_INFINITY; support_count];
+        let mut sums = vec![vec![0.0f64; temperature_count]; support_count];
+        let mut observed_values = vec![None; support_count];
+        let mut legal_counts = vec![0usize; support_count];
+
+        for play in &generated {
+            if play.placements.is_empty() || play.placements.len() > 7 {
+                continue;
+            }
+            let mut requirements = [0usize; 27];
+            let mut active = all_mask.clone();
+            for &(_, _, letter, is_blank) in &play.placements {
+                let token = if is_blank { 26 } else { letter as usize };
+                requirements[token] += 1;
+                let required = requirements[token];
+                if required >= thresholds[token].len() {
+                    active.fill(0);
+                    break;
+                }
+                let supported = &thresholds[token][required];
+                for word in 0..word_count {
+                    active[word] &= supported[word];
+                }
+                if active.iter().all(|&bits| bits == 0) {
+                    break;
+                }
+            }
+            if active.iter().all(|&bits| bits == 0) {
+                continue;
+            }
+
+            let mut move_key = play.placements.clone();
+            move_key.sort_unstable();
+            let is_observed = move_key == observed_key;
+            for (word_index, &initial_bits) in active.iter().enumerate() {
+                let mut bits = initial_bits;
+                while bits != 0 {
+                    let bit = bits.trailing_zeros() as usize;
+                    let rack_index = word_index * 64 + bit;
+                    bits &= bits - 1;
+                    if rack_index >= support_count {
+                        continue;
+                    }
+                    let value = evaluate::equity(&board_arr, &racks[rack_index], play);
+                    legal_counts[rack_index] += 1;
+                    if is_observed {
+                        observed_values[rack_index] = Some(value);
+                    }
+                    if sums[rack_index][0] == 0.0 {
+                        maxima[rack_index] = value;
+                        sums[rack_index].fill(1.0);
+                    } else if value > maxima[rack_index] {
+                        let old_maximum = maxima[rack_index];
+                        for (index, temperature) in temperatures.iter().enumerate() {
+                            sums[rack_index][index] = sums[rack_index][index]
+                                * ((old_maximum - value) / temperature).exp()
+                                + 1.0;
+                        }
+                        maxima[rack_index] = value;
+                    } else {
+                        for (index, temperature) in temperatures.iter().enumerate() {
+                            sums[rack_index][index] +=
+                                ((value - maxima[rack_index]) / temperature).exp();
+                        }
+                    }
+                }
+            }
+        }
+
+        let output = (0..support_count)
+            .map(|index| {
+                let probabilities = temperatures
+                    .iter()
+                    .enumerate()
+                    .map(|(temperature_index, temperature)| {
+                        match observed_values[index] {
+                            Some(value) if sums[index][temperature_index] > 0.0 => {
+                                ((value - maxima[index]) / temperature).exp()
+                                    / sums[index][temperature_index]
+                            }
+                            _ => 0.0,
+                        }
+                    })
+                    .collect();
+                (probabilities, legal_counts[index])
+            })
+            .collect();
+        Ok(output)
     })?
 }
 
@@ -1029,7 +1558,9 @@ fn sample_softmax_play(
     let board_arr = parse_board(board)?;
     let rack = parse_rack(&rack_counts)?;
     if !temperature.is_finite() || temperature <= 0.0 {
-        return Err(PyValueError::new_err("temperature must be finite and positive"));
+        return Err(PyValueError::new_err(
+            "temperature must be finite and positive",
+        ));
     }
     with_trie(|trie| {
         let (play, count) = movegen::generate_plays_softmax_sample(
@@ -1467,9 +1998,15 @@ fn solve_exact_endgame(
     .map_err(|e| e.into_pyerr())?;
     let root = root_player.unwrap_or(turn);
     let result = endgame::solve_exact(
-        &snap, root, trie_generation(), trie, max_rack_tiles, root_order, internal_order,
+        &snap,
+        root,
+        trie_generation(),
+        trie,
+        max_rack_tiles,
+        root_order,
+        internal_order,
     )
-        .map_err(PyValueError::new_err)?;
+    .map_err(PyValueError::new_err)?;
     let play_tuple = result.best_play.as_ref().map(scored_to_tuple);
     Ok((result.score_diff, result.nodes, play_tuple, result.is_pass))
 }
@@ -1756,6 +2293,131 @@ fn solve_exact_endgame_bounded(
         result.is_pass,
         complete,
         elapsed_ms,
+    ))
+}
+
+#[pyfunction]
+#[pyo3(signature = (
+    endgame_mode,
+    turn,
+    scores,
+    consecutive_zeros,
+    over,
+    rack0,
+    rack1,
+    bag,
+    board,
+    rng_state,
+    time_budget_ms,
+    end_reason = None,
+    root_player = None,
+    max_rack_tiles = 6,
+    preserve_completed_root_action = false,
+    root_order = 0,
+    internal_order = 0,
+    streaming = false,
+    tt_action_ordering = false,
+    fallback_policy = 0,
+))]
+fn solve_exact_endgame_bounded_diagnostic(
+    py: Python<'_>,
+    endgame_mode: String,
+    turn: usize,
+    scores: (i32, i32),
+    consecutive_zeros: u32,
+    over: bool,
+    rack0: Vec<String>,
+    rack1: Vec<String>,
+    bag: Vec<String>,
+    board: &[u8],
+    rng_state: Bound<'_, PyAny>,
+    time_budget_ms: u64,
+    end_reason: Option<String>,
+    root_player: Option<usize>,
+    max_rack_tiles: usize,
+    preserve_completed_root_action: bool,
+    root_order: u8,
+    internal_order: u8,
+    streaming: bool,
+    tt_action_ordering: bool,
+    fallback_policy: u8,
+) -> PyResult<(
+    i32,
+    u64,
+    Option<(
+        i32,
+        String,
+        usize,
+        usize,
+        String,
+        Vec<(usize, usize, u8, bool)>,
+        Vec<String>,
+    )>,
+    bool,
+    bool,
+    f64,
+    (u64, u64, u64, u64, u64, u64, (u64, u64, u64, u64)),
+)> {
+    let trie_guard = TRIE
+        .lock()
+        .map_err(|_| PyValueError::new_err("trie lock poisoned"))?;
+    let trie = trie_guard.as_ref().ok_or_else(|| {
+        PyValueError::new_err("call init_trie before solve_exact_endgame_bounded_diagnostic")
+    })?;
+    let snap = snapshot_from_python(
+        py,
+        endgame_mode,
+        turn,
+        [scores.0, scores.1],
+        consecutive_zeros,
+        over,
+        end_reason,
+        rack0,
+        rack1,
+        bag,
+        board,
+        rng_state,
+    )
+    .map_err(|e| e.into_pyerr())?;
+    let root = root_player.unwrap_or(turn);
+    let (result, complete, elapsed_ms, stats) =
+        endgame::solve_exact_bounded_diagnostic_with_fallback(
+            &snap,
+            root,
+            trie_generation(),
+            trie,
+            max_rack_tiles,
+            std::time::Duration::from_millis(time_budget_ms),
+            preserve_completed_root_action,
+            root_order,
+            internal_order,
+            streaming,
+            tt_action_ordering,
+            fallback_policy,
+        )
+        .map_err(PyValueError::new_err)?;
+    let play_tuple = result.best_play.as_ref().map(scored_to_tuple);
+    Ok((
+        result.score_diff,
+        result.nodes,
+        play_tuple,
+        result.is_pass,
+        complete,
+        elapsed_ms,
+        (
+            stats.generated_actions,
+            stats.completed_root_actions,
+            stats.alpha_beta_cutoffs,
+            stats.streamed_cutoff_nodes,
+            stats.deadline_movegen_interruptions,
+            stats.mtdf_passes,
+            (
+                stats.tt_action_probes,
+                stats.tt_action_hits,
+                stats.tt_action_promotions,
+                stats.tt_action_misses,
+            ),
+        ),
     ))
 }
 
@@ -2132,7 +2794,7 @@ fn search_choose_depth2(
     u32,
     bool,
     f64,
-    (Vec<u32>, Vec<String>),
+    (Vec<u32>, Vec<String>, f64, Vec<Vec<f64>>),
     u32,
     u64,
     (
@@ -2262,6 +2924,11 @@ fn search_choose_depth2(
         rng_state.into(),
         trie,
     )?;
+    search::set_last_depth2_cvar_diagnostics(
+        diag.cvar_state_band,
+        diag.cvar_lower_active,
+        diag.cvar_upper_active,
+    );
     Ok((
         play.map(|p| scored_to_tuple(&p)),
         new_rng,
@@ -2270,7 +2937,12 @@ fn search_choose_depth2(
         diag.depth2_trials_fallback_depth1,
         diag.depth2_equity_gated,
         diag.effective_cap_ms,
-        (diag.candidate_visits, diag.candidate_root_ids),
+        (
+            diag.candidate_visits,
+            diag.candidate_root_ids,
+            diag.cap_meter_elapsed_ms,
+            diag.candidate_trial_elapsed_ms,
+        ),
         diag.bingo_extension_trials,
         diag.cross_mask_entries_updated,
         (
@@ -2411,7 +3083,10 @@ fn scrabble_native(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(diagnostic_depth2_trial_value, m)?)?;
     m.add_function(wrap_pyfunction!(counter_search_reply, m)?)?;
     m.add_function(wrap_pyfunction!(counter_search_expected_reply_values, m)?)?;
-    m.add_function(wrap_pyfunction!(counter_search_expected_reply_world_values, m)?)?;
+    m.add_function(wrap_pyfunction!(
+        counter_search_expected_reply_world_values,
+        m
+    )?)?;
     m.add_function(wrap_pyfunction!(trie_contains, m)?)?;
     m.add_function(wrap_pyfunction!(init_trie, m)?)?;
     m.add_function(wrap_pyfunction!(init_kwg, m)?)?;
@@ -2429,7 +3104,25 @@ fn scrabble_native(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(softmax_action_probability, m)?)?;
     m.add_function(wrap_pyfunction!(softmax_action_probabilities, m)?)?;
     m.add_function(wrap_pyfunction!(softmax_action_probabilities_budgeted, m)?)?;
+    m.add_function(wrap_pyfunction!(
+        softmax_action_probability_leave_weighted,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(
+        softmax_action_probability_leave_weighted_multi,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(
+        softmax_action_probabilities_leave_weighted,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(
+        softmax_action_probabilities_leave_weighted_budgeted,
+        m
+    )?)?;
     m.add_function(wrap_pyfunction!(softmax_action_probabilities_streaming, m)?)?;
+    m.add_function(wrap_pyfunction!(softmax_action_probabilities_shared_superrack, m)?)?;
+    m.add_function(wrap_pyfunction!(softmax_action_probabilities_shared_superrack_multi_temperature, m)?)?;
     m.add_function(wrap_pyfunction!(softmax_action_probabilities_gaddag, m)?)?;
     m.add_function(wrap_pyfunction!(softmax_action_probability_topk, m)?)?;
     m.add_function(wrap_pyfunction!(softmax_action_probabilities_topk, m)?)?;
@@ -2448,10 +3141,12 @@ fn scrabble_native(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(search_choose, m)?)?;
     m.add_function(wrap_pyfunction!(search_choose_depth2, m)?)?;
     m.add_function(wrap_pyfunction!(last_depth2_root_movegen_ms, m)?)?;
+    m.add_function(wrap_pyfunction!(last_depth2_cvar_diagnostics, m)?)?;
     m.add_function(wrap_pyfunction!(solve_exact_endgame, m)?)?;
     m.add_function(wrap_pyfunction!(solve_exact_endgame_root_probe, m)?)?;
     m.add_function(wrap_pyfunction!(solve_exact_endgame_child_window_probe, m)?)?;
     m.add_function(wrap_pyfunction!(solve_exact_endgame_bounded, m)?)?;
+    m.add_function(wrap_pyfunction!(solve_exact_endgame_bounded_diagnostic, m)?)?;
     m.add_function(wrap_pyfunction!(evaluate_bounded_peg_endgame_actions, m)?)?;
     m.add_function(wrap_pyfunction!(
         evaluate_bounded_peg_endgame_root_candidates,
@@ -2473,9 +3168,14 @@ fn last_depth2_root_movegen_ms() -> f64 {
     search::last_depth2_root_movegen_ms()
 }
 
+#[pyfunction]
+fn last_depth2_cvar_diagnostics() -> (i8, bool, bool) {
+    search::last_depth2_cvar_diagnostics()
+}
+
 /// Research-only fixed-world native legacy trial value for EX-225 regression.
 #[pyfunction]
-#[pyo3(signature = (board, rack_counts, unseen, sampled, root_placements, rng_state, transition="legacy", endgame_mode="wespa_double", consecutive_zeros=0))]
+#[pyo3(signature = (board, rack_counts, unseen, sampled, root_placements, rng_state, transition="legacy", endgame_mode="wespa_double", consecutive_zeros=0, reply_topk=0, reply_tau=10.0, reply_score_uniform=false))]
 fn diagnostic_depth2_trial_value(
     py: Python<'_>,
     board: &[u8],
@@ -2487,6 +3187,9 @@ fn diagnostic_depth2_trial_value(
     transition: &str,
     endgame_mode: &str,
     consecutive_zeros: u32,
+    reply_topk: usize,
+    reply_tau: f64,
+    reply_score_uniform: bool,
 ) -> PyResult<f64> {
     let cells = parse_board(board)?;
     let rack = parse_rack(&rack_counts)?;
@@ -2508,6 +3211,9 @@ fn diagnostic_depth2_trial_value(
         transition,
         endgame_mode,
         consecutive_zeros,
+        reply_topk,
+        reply_tau,
+        reply_score_uniform,
     )
 }
 

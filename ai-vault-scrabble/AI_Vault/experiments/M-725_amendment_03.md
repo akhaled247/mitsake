@@ -1,0 +1,7 @@
+# M725 amendment 03: clarify offline rack-conditioned likelihoods
+
+**Recorded before M725 fixture or target collection.** The base preregistration's sentence “No rack labels, unseen private state, or outcomes are used” was too broad for the frozen M704/M632 action-likelihood method. Its legal-action reconstruction and equity features use the Macondo actor's exact rack, recorded by the trusted panel telemetry. The search player's rack is never recorded in telemetry, and no posterior update uses unseen bag order, endgame outcome, or any information beyond the public game state plus that acting-rack-conditioned likelihood.
+
+M725 is therefore explicitly an **offline, rack-conditioned profile-identification diagnostic**. It estimates how well the two frozen policy profiles explain observed actions when supplied the actor's true rack for legal-set and feature reconstruction. This is not an online-available posterior and is not deployable as written. It does not claim prediction from public history alone. The action policy and Bayesian update remain unchanged; any later online use must marginalize over a public-information rack posterior and pass a separate equal-compute playing-value test.
+
+The label-blind support audit may verify the acting rack, replay legality and action counts, but it must not calculate, expose, or persist profile-specific likelihoods before support passes. Existing no-rack-leak checks continue to prohibit any SearchAgent rack in telemetry or scorer inputs.

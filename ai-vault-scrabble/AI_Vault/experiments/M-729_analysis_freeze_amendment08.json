@@ -1,0 +1,10 @@
+{
+  "experiment": "M729-ANALYSIS-FREEZE-AMENDMENT-08",
+  "status": "FROZEN_RESOURCE_REPORTING_AND_GATE",
+  "prior_code_amendment_sha256": "ecb0ef6939535d0e3436a0ca7c5b9feec3f19454a1fb95eb72c2332e4283df40",
+  "analysis_script_sha256": "268b0c59be1ab462fe5ec1b2d7ad0a60a4cc1c1d9b6e8e9c44c91099ec7518b7",
+  "reason": "Added per-arm full-trial counts, fallback counts, cap-hit counts, rollout time, panel wall time, and per-decision latency median/p95/max from the frozen EX043 diagnostics. The registered zero-decision-over-6000ms feasibility gate now conditions every treatment advancement/evidence-against label across all arms and profiles. Strength estimand, bootstrap, thresholds, and seed frame are unchanged.",
+  "verification": "py_compile and synthetic schema/resource summary passed; no target panel JSON or paired outcomes analyzed.",
+  "target_analysis_run": false,
+  "amendment_sha256": "d2214adae8cf066286d6b342534edd25510c3272066733715fa668354494369e"
+}

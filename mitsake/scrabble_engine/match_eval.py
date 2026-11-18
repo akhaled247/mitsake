@@ -250,7 +250,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--no-exact-endgame", action="store_true", help="disable SearchAgent exact endgame")
     parser.add_argument(
         "--search-reply-eval",
-        choices=("max_score", "max_equity", "equity_softmax_all", "equity_softmax_stream"),
+        choices=("max_score", "max_equity", "equity_softmax_all", "equity_softmax_stream", "equity_softmax_phase_stream", "equity_softmax_hasty_stream", "equity_softmax_simming_stream", "minimax_regret"),
         default="max_score",
         help="SearchAgent opponent reply model when search is in the match",
     )

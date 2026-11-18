@@ -1,0 +1,27 @@
+﻿{
+    "experiment":  "M668 full exact-solver compact-key probe",
+    "frozen_at_utc":  "2026-11-16T12:52:11Z",
+    "test":  "endgame::tests::full_exact_solver_compact_key_parity_and_timing_probe",
+    "source_and_protocol_sha256":  {
+                                       "mitsake/scrabble_native/src/endgame.rs":  "df6d3e8c186cd4526f937f741bcaa7d1077869b34343df30447f69a54e3f3d63",
+                                       "mitsake/scrabble_native/Cargo.lock":  "56331b9f3330f53bb928de99967b68c6b67ceec335e90e8da6ed4617b85f5c44",
+                                       "ai-vault-scrabble/AI_Vault/experiments/M-668_full_solver_probe_preregistration.md":  "28e9309ca1d1abed3afdfad1f785b2dd11ddee399e07dc516b9837db6a49daf9",
+                                       "ai-vault-scrabble/AI_Vault/experiments/M-668_full_solver_protocol_correction.md":  "87f472046cb3fb6664cbf1b3cf2d50f1265248f95988c71911d701772ee866cd",
+                                       "ai-vault-scrabble/AI_Vault/experiments/M-668_full_solver_launch_capture_correction.md":  "ca62ea28988b76b10b43f730f0bf414f2b67c3024183c07f932ee78860095b3d"
+                                   },
+    "rustc_verbose":  [
+                          "rustc 1.99.0 (b940084d7 2026-09-28)",
+                          "binary: rustc",
+                          "commit-hash: b940084d7eb6a299eb4bfeb8e34901bc051e7ac4",
+                          "commit-date: 2026-09-28",
+                          "host: x86_64-pc-windows-msvc",
+                          "release: 1.99.0",
+                          "LLVM version: 23.1.1"
+                      ],
+    "cargo_version":  "cargo 1.99.0 (5f94df478 2026-08-27)",
+    "profile":  "release",
+    "platform":  "Microsoft Windows 10.0.26200 ",
+    "preregistered_runtime_gate":  "median paired baseline/compact \u003e= 1.10 and every fixture median \u003e= 1/1.20",
+    "measurement":  "5 warmup pairs per 16 fixtures; 5 alternating paired repetitions per fixture; monotonic Instant; exact score/action/node parity",
+    "note":  "Freeze regenerated after fail-fast launch-capture correction; before the one valid registered timing run."
+}

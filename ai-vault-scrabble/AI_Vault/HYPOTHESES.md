@@ -145,8 +145,37 @@ The timing probe on 2026-10-10 (one greedy-vs-heuristic game, seed 2, 2.42 s, 23
 - Result: filtered mean **−0.112**, CI **−0.444 to 0.118**, 232 positions, 10 games. The sign flips if one game is dropped. Unfiltered mean on the same rows **−0.922**, CI **−2.176 to 0.610**.
 - Do not add another cutoff. The open question is the reply term, not a new rule.
 
+## HY-M717 — data-poor Box Thirding for Scrabble root actions
+
+- Status: **INCONCLUSIVE; not adopted** (M717).
+- On a frozen top-64 support with 32 native calls, B3 minus equal-call equity-top32 independent-uniform regret was +4.270 points/root (95% bootstrap [-1.059,+10.694]); paired-uniform secondary +3.629 ([-1.015,+8.401]). B3 averaged 20 unique actions and 12 repeats. Static equity-top1 mean regret was 1.884 with 55% reference matches.
+- Interpretation: this B3 schedule may spend too much of a small budget deepening a random subset and discard a strong equity prior. The interval is wide; no inferential harm or general B3 claim. Do not retune on M717 roots.
+- Next selected mechanism is M718 delayed-resolution information-set search, a different family.
+
 ## HY-004 — Exact endgame threshold
 
 - Status: partially addressed (EX-011 uses threshold 6); broader bag-empty minimax not wired.
 - Claim: below some unseen-tile count, minimax on the unseen multiset gains more points per game than the one-ply heuristic, at a time cost we can name.
 - The solver must not receive the opponent's rack as a known fact.
+
+## M718/M719 research update (2026-11-17)
+
+M718's exact two-world test supports delayed resolution in the registered toy game; its single seed-free Scrabble adapter probe exceeded 6,000ms before diagnostics. This is a feasibility failure, not a Scrabble-strength result or a falsification of the toy mechanism. Retire fixture 7180001.
+
+M719 transfers Mandi et al.'s pairwise decision-focused ranking loss (ICML 2022/PMLR 162, https://proceedings.mlr.press/v162/mandi22a.html) to fixed-support Scrabble move choice. Root-normalized soft pairwise logistic fitting uses only M714 development outcomes and removes per-root value offsets. Synthetic recovery, deterministic fitting, per-root offset invariance, and model reproduction pass. Fresh-root reference regret is not yet measured; the model is not a production candidate.
+
+M719 stopped before target evaluation because fixed seed-free fixture 7190001 did not meet the 12-40 legal-action eligibility gate. Retire the fixture without replacement; no values or fresh source seeds. Preserve the model as unadjudicated reusable work. The new slate selects M720 behavior-cell action support in the Root candidate generation family; its descriptor mechanism and equal-call test still require preregistration.
+
+M720 behavior-cell support changed the 12-action set on 14/20 fresh Random-vs-Greedy roots, but equity and treatment both selected the union-reference best action on all roots: regret delta 0.000/root (95% [0,0]). Integrity passed; registered result is inconclusive, no strength inference. M721 now tests the frozen M719 pairwise model without refit on SearchAgent-generated roots, addressing the target state distribution; this does not use M720 roots/values for training or tuning.
+
+## M726 - Fill-to-12 support and SearchAgent width cap
+
+- Status: INCONCLUSIVE; no advancement. On 20 fresh public roots both `equity_score_union` after the SearchAgent cap and `equity4_score8_fill12` selected the same move. Treatment-minus-control independent validation value was exactly 0.000/root (95% CI [0,0]); support overlap averaged 80%.
+- The registered missing-twelfth trigger cannot occur when at least 12 legal actions exist and the control is the union of two distinct top-12 lists. Future root-support studies need a different causal mechanism. This result is not a playing-strength claim.
+- Next selected family: Belief state; M727 will test fixed-work sampled rack inference with uniform and true-rack oracle controls.
+
+
+**M730 disposition (2026-11-17):** The full-phase symbolic QD transfer hypothesis remains untested. The frozen seed-free fixture yielded 2 eligible roots from 20 local games against a minimum of 5, so no labels or evolution ran. Classify as cohort/eligibility infeasibility; do not score roots or widen the gate. Proposed target frames remain unused. See M730 disposition and M731 slate.
+
+
+**M731 disposition (2026-11-17):** The exact bag-one regret hypothesis remains untested. The seed-free frame yielded only 2 eligible roots from 20 games against a minimum of 3; scorer and oracle did not run. Retire fixture seeds; proposed target ranges remain unused. The next slate selects M732 fresh competitive reproduction of the M729 profile-conditioned reply-policy mechanism after its infrastructure-only interruption.

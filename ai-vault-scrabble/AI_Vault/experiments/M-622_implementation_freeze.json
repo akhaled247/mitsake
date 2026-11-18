@@ -1,0 +1,59 @@
+{
+  "baseline": "full-window bounded exact alpha-beta, root mode 0",
+  "call_order": "per state: baseline-treatment, treatment-baseline",
+  "cohort_integrity_audit_sha256": "302af6c928e31ddcc595e8874462088dddb80ce25d935dc9e4d0b03844835bf5",
+  "cohort_integrity_status": "PASS",
+  "cohort_sha256": "9f1d29d40f46c1c1abff2119f2f8684c862689b119bf9f402a0c4e91c1ad394f",
+  "correctness_fixtures": [
+    "cargo test mtdf_matches_oracle_for_maximizing_and_forced_terminal_root --lib",
+    "cargo test exact_root_minimizes_when_requested_perspective_is_not_to_move --lib"
+  ],
+  "experiment_id": "M-622",
+  "external_search_audit_sha256": "a7a254c606e22dbd0972c526b6ef3149033ebcf2d1d86351a81ec4c23950a121",
+  "heldout_read_or_search": false,
+  "maximum_timed_solver_seconds": 96,
+  "native_extension_path": "C:\\GitHub\\scrabble\\mitsake\\.venv\\Lib\\site-packages\\scrabble_native\\__init__.py",
+  "native_extension_sha256": "b9fe3702d508f4551ff983392c5d74e5e56395e80146a298f8a1a149d9f2038b",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "preregistration_sha256": "728dfae96b18c19f12a553a64132ac9d8fd107099d3d84fafe5951a24b3e5af8",
+  "primary_family": "Search structure and endgame solving",
+  "python": "3.13.14",
+  "repetitions_per_state_arm": 2,
+  "source_sha256": {
+    "mitsake\\scrabble_engine\\native_bridge.py": "b5c3b90e61a15c73ba10ed77ff1e53823ef8a47936dcc7d053edbcf87393f8e5",
+    "mitsake\\scrabble_native\\Cargo.lock": "56331b9f3330f53bb928de99967b68c6b67ceec335e90e8da6ed4617b85f5c44",
+    "mitsake\\scrabble_native\\Cargo.toml": "ec209177ac354406c2f55ee8a5b3bd5ec730772fba66717baf31099308bd099e",
+    "mitsake\\scrabble_native\\src\\endgame.rs": "267c55d0509805e60cff1330cb4576bfa96c8e4498ca3d43ae05251a646998d5",
+    "mitsake\\scrabble_native\\src\\lib.rs": "30d6c3897b95528bc345e2ce5312467e1b78906b465777a2852d42776fba3651",
+    "mitsake\\scripts\\m622_mtdf_bounded_search.py": "7df55bc464886ff86db466a53ea4fed878773e5319c2b563b4c88fc68a80ef9e"
+  },
+  "states": {
+    "m621-dev-002": {
+      "development_cell": "rack_9-10__plays_13-32",
+      "identity_sha256": "606760d2064ac229ae047c4cde6d84723d58804e29f5e500247a9df358e51552",
+      "legal_plays": 15,
+      "state_payload_sha256": "9c5f52d6a683a833c52eba14f25a25f5363665225e1643ba159e8e2cc4da3bb9"
+    },
+    "m621-dev-005": {
+      "development_cell": "rack_7-8__plays_13-32",
+      "identity_sha256": "c8ef71b5e69c4f7a5b1eba70ce304d1a544a0b14766537c4385f65c46afb95a7",
+      "legal_plays": 29,
+      "state_payload_sha256": "da718348679fb02eb8bba4427ad84681c2a9bcd835da056d10c94746cb8530f8"
+    },
+    "m621-dev-007": {
+      "development_cell": "rack_7-8__plays_13-32",
+      "identity_sha256": "1b84e56dd08d56a18ef5a81e65be7a03fb4f209c9f3b71a36556947406e6ce85",
+      "legal_plays": 29,
+      "state_payload_sha256": "faedd6af72af511577be5cac9d58394b97556836ed1960c41e8503afee9528a6"
+    },
+    "m621-dev-008": {
+      "development_cell": "rack_9-10__plays_13-32",
+      "identity_sha256": "936febbbba499699613a15ab0cd2d709262e3e1fbe94bda2cdfaec2368a3dd1f",
+      "legal_plays": 27,
+      "state_payload_sha256": "7e874c33469bfa03dc044fbd0447164a2e211d5ea5871d2302c1f183f8be2ee7"
+    }
+  },
+  "status": "FROZEN_BEFORE_OUTCOMES",
+  "time_budget_ms_per_call": 6000,
+  "treatment": "MTD(f), root mode 14, initial guess 0, shared per-call TT"
+}

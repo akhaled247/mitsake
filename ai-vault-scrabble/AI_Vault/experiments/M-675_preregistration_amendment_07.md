@@ -1,0 +1,7 @@
+# M675 preregistration amendment 07: disjoint development-tree verification
+
+**Date:** 2026-11-16, after frozen development outputs were produced, but before any heldout values were accessed. This amendment implements the preregistered independent-oracle requirement; it does not change the question, selection, scoring, or decision criteria.
+
+The primary evaluator uses a recursive belief-state dynamic program and multiset hypergeometric chance splits. Add a separate exhaustive development verifier that enumerates physical tile-index subsets, explicitly expands the first root action, fixed GreedyAgent response, chance outcomes, and second root action, and compares exact rational values for both observation-consistent and clairvoyant policies on all five frozen development roots. This provides independent chance-support and policy-enumeration paths. It shares the underlying legal `Game.apply`, legal move generator, and frozen GreedyAgent implementation, so it is an independent search/probability oracle, not an independent Scrabble rules engine.
+
+Before heldout evaluation, the verifier and source will be frozen. If any development value disagrees, or any verifier cap fails, do not inspect heldout results; diagnose on development only and require a new prospective source freeze. If all five match, the frozen primary runner may execute the five heldout roots under the unchanged caps and selection rule.

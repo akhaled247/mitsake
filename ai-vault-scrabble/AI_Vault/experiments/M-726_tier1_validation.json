@@ -1,0 +1,36 @@
+{
+  "experiment": "M726",
+  "status": "PASS_PRE_RESERVATION",
+  "tier": 1,
+  "preregistration_sha256": "32a05d6849e8e81b341d7af969ab1ab5676553ac211c0a15cc4aa2a5211eb68c",
+  "amendment_sha256": "c458e0571a342408090d729bc1df29c42d9b82b0cf4332921d98de8f0415617e",
+  "three_family_slate_sha256": "8f7ae5bd966b8d160debac074b5aa68c45194b83c80190750eed784a6d1682ee",
+  "runtime_probe_sha256": "41a05d61560a13f1d1574d3cdf7f04174f600d42a13391066d933709b0c6fcf7",
+  "fixture_seed": 7260102,
+  "runtime_calls": 640,
+  "runtime_seconds": 10.688403599895537,
+  "support_checks": {
+    "python_legal_unique": true,
+    "rust_legal_unique": true,
+    "python_rust_legal_sets_equal": true,
+    "control_unique": true,
+    "treatment_unique": true,
+    "control_is_legal": true,
+    "treatment_is_legal": true,
+    "control_count_in_range": true,
+    "treatment_count_expected": true,
+    "passed": true,
+    "control_action_count": 12,
+    "treatment_action_count": 12,
+    "overlap_count": 10
+  },
+  "focused_test": {
+    "path": "mitsake\\tests\\test_m726_fill12_support.py",
+    "passed": "8 passed",
+    "output": "........                                                                 [100%]\n8 passed in 0.15s"
+  },
+  "target_seed_reservation_exists": false,
+  "target_cohort_exists": false,
+  "numeric_values_used_for_selection_or_tuning": false,
+  "tier1_sha256": "67132ab686ab0e47ffa6991d555c5448c217cc8596f2516c571e769cd5ffe8cf"
+}

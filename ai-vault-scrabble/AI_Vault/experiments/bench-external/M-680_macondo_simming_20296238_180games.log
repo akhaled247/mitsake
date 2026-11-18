@@ -1,0 +1,79 @@
+{"game": 1, "seed": 20296238, "game_over": null, "elapsed": 37.937474799808115}
+{"game": 2, "seed": 20296239, "game_over": null, "elapsed": 28.7184207001701}
+{"game": 3, "seed": 20296240, "game_over": null, "elapsed": 31.15739469975233}
+{"game": 4, "seed": 20296241, "game_over": null, "elapsed": 25.353429399896413}
+{"game": 5, "seed": 20296242, "game_over": null, "elapsed": 29.942873299587518}
+{"game": 6, "seed": 20296243, "game_over": null, "elapsed": 33.55318239983171}
+{"game": 7, "seed": 20296244, "game_over": null, "elapsed": 28.84515650011599}
+{"game": 8, "seed": 20296245, "game_over": null, "elapsed": 32.41300750011578}
+{"game": 9, "seed": 20296246, "game_over": null, "elapsed": 23.347350700292736}
+{"game": 10, "seed": 20296247, "game_over": null, "elapsed": 30.575522299855947}
+{"game": 11, "seed": 20296248, "game_over": null, "elapsed": 24.353946200106293}
+{"game": 12, "seed": 20296249, "game_over": null, "elapsed": 26.9503829004243}
+{"game": 13, "seed": 20296250, "game_over": null, "elapsed": 43.30848520016298}
+{"game": 14, "seed": 20296251, "game_over": null, "elapsed": 25.82700979989022}
+{"game": 15, "seed": 20296252, "game_over": null, "elapsed": 33.57082779984921}
+{"game": 16, "seed": 20296253, "game_over": null, "elapsed": 25.88505519973114}
+{"game": 17, "seed": 20296254, "game_over": null, "elapsed": 28.015995599795133}
+{"game": 18, "seed": 20296255, "game_over": null, "elapsed": 33.3622578997165}
+{"game": 19, "seed": 20296256, "game_over": null, "elapsed": 29.85364679992199}
+{"game": 20, "seed": 20296257, "game_over": null, "elapsed": 23.398713000118732}
+{"game": 21, "seed": 20296258, "game_over": null, "elapsed": 31.661163399927318}
+{"game": 22, "seed": 20296259, "game_over": null, "elapsed": 23.03605439979583}
+{"game": 23, "seed": 20296260, "game_over": null, "elapsed": 23.153778000269085}
+{"game": 24, "seed": 20296261, "game_over": null, "elapsed": 23.2655395003967}
+{"game": 25, "seed": 20296262, "game_over": null, "elapsed": 30.114802200347185}
+{"game": 26, "seed": 20296263, "game_over": null, "elapsed": 23.96905540022999}
+{"game": 27, "seed": 20296264, "game_over": null, "elapsed": 23.992645000107586}
+{"game": 28, "seed": 20296265, "game_over": null, "elapsed": 28.758833799976856}
+{"game": 29, "seed": 20296266, "game_over": null, "elapsed": 27.93743379972875}
+{"game": 30, "seed": 20296267, "game_over": null, "elapsed": 36.201027299743146}
+{"game": 31, "seed": 20296268, "game_over": null, "elapsed": 25.289551600348204}
+Traceback (most recent call last):
+  File "C:\GitHub\scrabble\mitsake\scripts\m680_collect.py", line 165, in <module>
+    main()
+    ~~~~^^
+  File "C:\GitHub\scrabble\mitsake\scripts\m680_collect.py", line 95, in main
+    worker()
+    ~~~~~~^^
+  File "C:\GitHub\scrabble\mitsake\scripts\m680_collect.py", line 73, in worker
+    row = play_search_vs_macondo(
+        lexicon, seed, game_index=index,
+    ...<7 lines>...
+        turn_observer=observe, turn_observer_capture_macondo_rack=True,
+    )
+  File "C:\GitHub\scrabble\mitsake\scrabble_engine\macondo_match.py", line 351, in play_search_vs_macondo
+    play_match(
+    ~~~~~~~~~~^
+        game,
+        ^^^^^
+    ...<9 lines>...
+        ),
+        ^^
+    )
+    ^
+  File "C:\GitHub\scrabble\mitsake\scrabble_engine\game.py", line 399, in play_match
+    move = agent.choose(game.public_view())
+  File "C:\GitHub\scrabble\mitsake\scrabble_engine\macondo_match.py", line 418, in choose
+    candidates = macondo_bot_play(
+        cgp,
+    ...<3 lines>...
+        timeout=cgp_bot_timeout_seconds(self._spec),
+    )
+  File "C:\GitHub\scrabble\mitsake\scrabble_engine\macondo_client.py", line 211, in macondo_bot_play
+    raise RuntimeError(combined[-2000:] or f"macondo-cgp-bot exit {result.returncode}")
+RuntimeError: {"level":"error","error":"context deadline exceeded","time":"2026-11-16T17:29:30-06:00","message":"abdada-error"}
+panic: runtime error: index out of range [0] with length 0
+
+goroutine 1 [running]:
+github.com/domino14/macondo/ai/bot.endGameBest({0x7ff799a0db28, 0x17ae50780230}, 0x17ae501c04b0, 0xb)
+	C:/Users/abdul/go/pkg/mod/github.com/domino14/macondo@v0.13.9/ai/bot/elite.go:166 +0x65f
+github.com/domino14/macondo/ai/bot.eliteBestPlay({0x7ff799a0db28, 0x17ae50780230}, 0x17ae501c04b0)
+	C:/Users/abdul/go/pkg/mod/github.com/domino14/macondo@v0.13.9/ai/bot/elite.go:83 +0x470
+github.com/domino14/macondo/ai/bot.(*BotTurnPlayer).BestPlay(0x17ae500e84e0?, {0x7ff799a0db28?, 0x17ae50780230?})
+	C:/Users/abdul/go/pkg/mod/github.com/domino14/macondo@v0.13.9/ai/bot/bot_player.go:339 +0x65
+main.run()
+	C:/GitHub/scrabble/.tools/macondo-cgp-bot-v0.13.9/main.go:162 +0xb45
+main.main()
+	C:/GitHub/scrabble/.tools/macondo-cgp-bot-v0.13.9/main.go:31 +0x25
+

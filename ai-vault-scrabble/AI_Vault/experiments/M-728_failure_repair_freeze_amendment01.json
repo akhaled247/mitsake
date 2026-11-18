@@ -1,0 +1,27 @@
+{
+  "experiment": "M728-REPAIR-AMENDMENT-01",
+  "status": "FROZEN_INFRASTRUCTURE_CORRECTION",
+  "supersedes_freeze_sha256": "61b7cc3fdd624675c10fd92be15996f30aeddb1514bea53924a3b17ac245cee6",
+  "scope": "Windows worker PID liveness only; no gameplay, seed, or Macondo target data",
+  "finding": "The original liveness probe used os.kill(pid, 0) on Windows; this interrupted pytest with KeyboardInterrupt during process cleanup. Replaced it with OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION) and GetExitCodeProcess, treating access denied as conservatively alive. POSIX retains os.kill(pid, 0).",
+  "files": [
+    {
+      "path": "mitsake/scrabble_engine/research_supervisor.py",
+      "bytes": 7127,
+      "sha256": "12b2c21c98a5e61de28376e1b72901b49ee1126d0eff99242654b1178c60a90e"
+    },
+    {
+      "path": "mitsake/tests/test_research_supervisor.py",
+      "bytes": 3075,
+      "sha256": "c39b4bb434ecabb542222616ed66f87ff181961eb0e3612e542e075cbe5da810"
+    }
+  ],
+  "verification": {
+    "pytest_command": "python -m pytest tests/test_m729_collection.py tests/test_research_supervisor.py tests/test_macondo_cgp_bot.py tests/test_m706_profile_reply.py -q",
+    "pytest_result": "40 passed; exit 0",
+    "py_compile": "passed for supervisor, runner, M729 scripts",
+    "cli_help": "EX043 panel and research panel runner help returned exit 0",
+    "target_data": "none; local fake child and unit tests only"
+  },
+  "amendment_sha256": "ed1657b512291e1fcfa86b13fcf50f1f8f91b1b509558a1552f09d1f124f1688"
+}

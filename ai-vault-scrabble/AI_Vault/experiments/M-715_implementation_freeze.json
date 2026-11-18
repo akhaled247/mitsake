@@ -1,0 +1,190 @@
+{
+  "experiment": "M715",
+  "status": "FROZEN_PRE_COLLECTION",
+  "primary_family": "Data, opponent characterization, or empirical behavioral models",
+  "secondary_family": "Evaluation, utility, and learned value/policy models",
+  "family_streak": 1,
+  "seed_frame": [
+    7150201,
+    7150500
+  ],
+  "root_quota": 20,
+  "max_source_games": 300,
+  "candidate_count": 12,
+  "reference_worlds_per_action": 128,
+  "root_timeout_seconds": 180,
+  "split_timeout_seconds": 14400,
+  "tier1_validation_sha256": "e37645b1fe7ce5c723c2bb465a4d1571cbe019a1267b58e13905681ccc0f0d2f",
+  "m714_model_embedded_sha256": "b5fe18b26a25c9a44a1a71d1b70b7efc14457b2db4374e61e69af097ed4c4b72",
+  "m714_model_file_sha256": "14614fbdb8241996edca427d604bde3ee6c478eaed94ea178c74cc99d3eac786",
+  "champion_configuration": {
+    "id": "champion-guarded-legacy-depth1",
+    "backend": "rust",
+    "candidates": 6,
+    "trials": 4,
+    "rollout_depth": 1,
+    "rollout_utility": "legacy",
+    "reply_eval": "max_score",
+    "exact_endgame": true,
+    "reject_score_sacrifice_override": true,
+    "candidate_pool": "equity",
+    "other_arguments": "SearchAgent defaults pinned by hashed agents.py and CHAMPION_REGISTRY"
+  },
+  "champion_registry_sha256": "c9d8575da51b524c8859f8f59748099d49c05a1842390bbe261c1cb9ed49eff7",
+  "python_executable": "C:\\GitHub\\scrabble\\mitsake\\.venv\\Scripts\\python.exe",
+  "python_version": "3.13.14 (tags/v3.13.14:fd17997, Jun 10 2026, 13:03:48) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "rustc": "rustc 1.99.0 (b940084d7 2026-09-28)",
+  "packages": {
+    "numpy": "2.5.2",
+    "pytest": "9.1.1",
+    "maturin": "1.15.0",
+    "pyo3": null
+  },
+  "lexicon_path": "C:\\GitHub\\scrabble\\mitsake\\lexicons\\nwl23.txt",
+  "loaded_native_extension": "C:\\GitHub\\scrabble\\mitsake\\.venv\\Lib\\site-packages\\scrabble_native\\scrabble_native.cp313-win_amd64.pyd",
+  "native_sha256": "119d3f0f873db3d3ca53d4ddbc492d63c293a4cc6040dc3835630d34a4966e20",
+  "git_head": "685663f5aeb27ed54b69c9550a2dd33acd90bf2d",
+  "worktree_dirty": true,
+  "frozen_files": [
+    {
+      "path": "docs/spec/RESEARCH-DIVERSITY-POLICY.md",
+      "bytes": 3640,
+      "sha256": "ec43b4132e2a18a01859e2463feae4e80cb21bc02592aace50517ffe7d119855"
+    },
+    {
+      "path": "ai-vault-scrabble/AI_Vault/CHAMPION_REGISTRY.md",
+      "bytes": 2649,
+      "sha256": "c9d8575da51b524c8859f8f59748099d49c05a1842390bbe261c1cb9ed49eff7"
+    },
+    {
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-715_frozen_value_model_policy_transfer_preregistration.md",
+      "bytes": 7006,
+      "sha256": "8541b9944b7719ee2f8e3993ceacf2ad5a25282bd29da37b32bf55c4d8c0b5c1"
+    },
+    {
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-715_external_research_audit.md",
+      "bytes": 5010,
+      "sha256": "f6ead4c5081539a35ba91012d911ecf21a86b99157a56a5322761b93057bc409"
+    },
+    {
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-715_preseed_eligibility_amendment_01.md",
+      "bytes": 2233,
+      "sha256": "c53d5185b531f16a08050f73ddfc270c36d79400653b68412a24d4e79dfea98f"
+    },
+    {
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-714_post_disposition_three_family_slate.md",
+      "bytes": 6633,
+      "sha256": "39b6a7d29699ceca5843a61e7de2fca0a31be427477ce42f56dddaaf76780f58"
+    },
+    {
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-714_implementation_freeze.json",
+      "bytes": 6021,
+      "sha256": "7be508eccb613cf11461573d49061c8faefe3eeb2c6ddafdf3b48988ac3ee6b2"
+    },
+    {
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-714_model_freeze.json",
+      "bytes": 4578,
+      "sha256": "14614fbdb8241996edca427d604bde3ee6c478eaed94ea178c74cc99d3eac786"
+    },
+    {
+      "path": "mitsake/scripts/m715_tier1.py",
+      "bytes": 5762,
+      "sha256": "edde65611e6ec7db30b39c69c5254a50e19abe2d8fd8762d656909fe349804a0"
+    },
+    {
+      "path": "mitsake/scripts/m715_freeze.py",
+      "bytes": 6886,
+      "sha256": "b5f0db159fa1e48b9e7704a9aef631ad67445322f05f54c1f810a9255ae99c3d"
+    },
+    {
+      "path": "mitsake/scripts/m715_collect_roots.py",
+      "bytes": 7228,
+      "sha256": "d844a5658d649b38ab5699f6c124ea0aafab48acdef4fb2441fdcbf0c5c4a3c2"
+    },
+    {
+      "path": "mitsake/scripts/m715_run.py",
+      "bytes": 9783,
+      "sha256": "e971e080f1759c56dd0781d6fab7d4bd5e7500dac7b018de5a611e5733e6e5e9"
+    },
+    {
+      "path": "mitsake/scripts/m715_analyze.py",
+      "bytes": 7351,
+      "sha256": "369f22611d00a4d9097cca956653a85addffe0d186176b2200647efc12276142"
+    },
+    {
+      "path": "mitsake/scripts/m310_candidate_audit.py",
+      "bytes": 13072,
+      "sha256": "bf6af16954ffb99bebd02ad61e1ded91dacc4fa785228ed4aeea69dd08163f7a"
+    },
+    {
+      "path": "mitsake/scrabble_engine/agents.py",
+      "bytes": 152576,
+      "sha256": "9c4c4ce5c1d61415a5ee0c11a4d5da1f8afdd8ab880ede6a3da27f765dad3bbc"
+    },
+    {
+      "path": "mitsake/scrabble_engine/game.py",
+      "bytes": 15541,
+      "sha256": "67c2c7c0abf4aaf7b029b617668a827097591eb0b5c823d78710f23a8367b96c"
+    },
+    {
+      "path": "mitsake/scrabble_engine/board.py",
+      "bytes": 3785,
+      "sha256": "418dbf7b346bc37321d3b7d883c233fb1f8f5961874b16e3bc5844b625630d5b"
+    },
+    {
+      "path": "mitsake/scrabble_engine/moves.py",
+      "bytes": 15557,
+      "sha256": "8306a58d39e1cc090d46ddec0078e81c67e4e233ec37ac188a3574d8579f5a22"
+    },
+    {
+      "path": "mitsake/scrabble_engine/evaluate.py",
+      "bytes": 4327,
+      "sha256": "aaa145b5650485ad823ea919c128fece1544033eb1c53b6dd27b9b5bc10f58c2"
+    },
+    {
+      "path": "mitsake/scrabble_engine/lexicon.py",
+      "bytes": 5520,
+      "sha256": "2c7366125387af1aee779e4f392153e4126d158a0a2b90a1cbce62020082d0e0"
+    },
+    {
+      "path": "mitsake/scrabble_engine/tiles.py",
+      "bytes": 2580,
+      "sha256": "84e67115f418dc058b718207ab5c11ba550745a053bf5b90450b6c75e0166c36"
+    },
+    {
+      "path": "mitsake/scrabble_engine/m714_value_distillation.py",
+      "bytes": 5458,
+      "sha256": "05fdd0882b4260b2f76ac5e7c4d86fdf64b306935a5fdbcbf7004f715e2e6b18"
+    },
+    {
+      "path": "mitsake/scrabble_engine/native_bridge.py",
+      "bytes": 68827,
+      "sha256": "2329a7b3e88457eb1399226fddb74663010aeef2fedd70f7628e6c8649f8fb93"
+    },
+    {
+      "path": "mitsake/scrabble_native/src/lib.rs",
+      "bytes": 104649,
+      "sha256": "a54915758c44c376cd82f0c2b63fc2a4842b8eb6bf378e09639ee6470aab3ca7"
+    },
+    {
+      "path": "mitsake/scrabble_native/src/search.rs",
+      "bytes": 363224,
+      "sha256": "4860c76be268b4c3679b30ace40243d749be7cc3339a6119d41f108d50f8a17e"
+    },
+    {
+      "path": "mitsake/lexicons/nwl23.txt",
+      "bytes": 2476609,
+      "sha256": "fe303b9bee29cfe56415913e8c16bdc7c457631297bb1b74d242b16461dd540b"
+    },
+    {
+      "path": "C:\\GitHub\\scrabble\\mitsake\\.venv\\Lib\\site-packages\\scrabble_native\\scrabble_native.cp313-win_amd64.pyd",
+      "bytes": 2427392,
+      "sha256": "119d3f0f873db3d3ca53d4ddbc492d63c293a4cc6040dc3835630d34a4966e20",
+      "kind": "loaded_native_extension"
+    }
+  ],
+  "no_search_agent_private_state_or_hidden_racks_serialized": true,
+  "no_model_refit_or_production_integration": true,
+  "freeze_sha256": "1143be51aa4d4533b6ee110f6d50a895c1382bbc523816c87d6e408c6c48ce41"
+}

@@ -1,0 +1,7 @@
+# M662 launch correction amendment
+
+**Date:** 2026-11-15. The original frozen oracle command stopped before entering the experiment: direct script execution placed `mitsake/scripts/` on `sys.path`, so the local `scrabble_engine` package import failed. The process made zero LP calls and produced no result JSON; no matrix values were generated or inspected. Preserve the original freeze and failure.
+
+The only correction adds the repository's `mitsake/` directory to the oracle runner's import path before importing the frozen treatment helper. It changes no algorithm, matrix generator, RNG seed, radii, thresholds, oracle formulation, or acceptance criteria. The corrected runner and tests receive a new source-hash freeze (`M-662_implementation_freeze_v2.json`) before any rerun. Run the same focused tests and 120-table LP comparison once under the original 300-second cap. No Macondo seeds or game data are involved.
+
+Before rerunning, a protocol audit found the runner reported elapsed time after completion but did not stop at the registered hard cap. No corrected execution had started. The runner now checks a monotonic deadline between tables and raises a timeout before processing another table; this bounds overshoot to one table. Freeze v2 is preserved as a pre-execution intermediate; `M-662_implementation_freeze_v3.json` freezes the final runner. Both corrections are infrastructure-only, and all algorithmic parameters and acceptance thresholds remain unchanged.

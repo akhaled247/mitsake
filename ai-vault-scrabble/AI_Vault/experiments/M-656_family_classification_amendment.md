@@ -1,0 +1,5 @@
+# M656 family classification amendment
+
+**Date:** 2026-11-15. The synthetic T4 feasibility pilot exercises model implementation and resource use only. Its synthetic inputs and targets do not test a Scrabble playing or decision mechanism. Under `docs/spec/RESEARCH-DIVERSITY-POLICY.md`, classify the pilot as infrastructure-only: it neither advances nor resets the substantive-family streak. M655's Compute-family streak therefore remains **2** after the pilot. The selected future transformer/value experiment belongs to **Evaluation, utility, and learned value or policy models** and, when it first tests fresh Scrabble data or decisions, will start that family at streak 1. No substantive evaluation result is inferred here.
+
+This amendment corrects the `family_streak: 1` annotation in the preregistration freeze artifacts as a classification of the *pilot*. Those frozen files are retained unchanged; use this note as the authoritative classification. It changes no hypothesis, resource criteria, data, or result.

@@ -1,0 +1,15 @@
+# M673 position collection and split amendment 04
+
+**Date:** 2026-11-16, after Tier-1 native and four-worker gates passed, before source freeze, seed reservation, Macondo gameplay, or position access.
+
+## Collection source
+
+Collect ten fresh one-game Macondo v0.13.9 NWL23 trajectories for each registered profile: `macondo-hasty`, `macondo-simming`, and `macondo-elite`. Use Mitsake's frozen current champion (Rust legacy depth-1, 6 candidates x 4 trials) as the other seat, alternate seats through EX-043's game-index rule, capture only the acting Mitsake rack, and write turn JSONL. Do not capture Macondo racks. Position collection is not a strength panel; do not inspect or analyze game scores/results. ELITE is a shell profile approximately backed by SIMMING_BOT BestPlay on this Macondo version; profile coverage is heterogeneous, not three independent engines.
+
+Reserve fresh source-game seeds 20296178-20296187 for HASTY, 20296188-20296197 for SIMMING, and 20296198-20296207 for ELITE. Next fresh external seed becomes 20296208. Each source game may contribute at most one position. For each game, sort acting-Mitsake turn events by `SHA256("M673|candidate|<profile>|<seed>|<turn_index>")`; take the first state with a seven-tile acting rack, internally consistent public tile counts, and at least 12 legal plays. Eligibility uses no game outcome, move score, root value, or hidden opponent rack. If any profile yields fewer than 8 eligible games, stop and classify the cohort infeasible. The 30-position target and 10-games/profile source plan remain unchanged; fewer than 30 selected positions do not authorize replacement seeds or profile substitution.
+
+Within each profile, split selected source seeds before evaluation by sorting `SHA256("M673|split|<profile>|<seed>")`: first five eligible games are development, remaining eligible games held-out. With the fixed target this produces five games/profile in each half. Freeze the resulting split and raw turn-log hashes before any utility evaluation. Evaluate only development first. Do not open held-out utility values until development analysis, treatment/evaluator sources, all input hashes, and the result reproducer are frozen. The primary held-out estimate is the unweighted mean across source games. Its 95% interval is a percentile bootstrap with 10,000 replicates, resampling source games with replacement independently within each opponent profile and then combining equally across the three profiles. Bootstrap PRNG seed is SHA-256-derived from the frozen cohort hash and the literal `M673-heldout-bootstrap`.
+
+## Budget and stop
+
+Collection wall cap stays 45 minutes combined; evaluation wall cap stays three hours across all stages and four fixed root workers. Any launch/integrity failure retires all 30 source seeds, with no retry or replacement. Preserve raw logs, manifests, and partial outputs. This amendment clarifies deterministic position/split selection; it does not change the reply-model set (amendment 02), evaluator, root support, world/call counts, regret metric, statistical gates, champion/defaults, or formal EX-182.

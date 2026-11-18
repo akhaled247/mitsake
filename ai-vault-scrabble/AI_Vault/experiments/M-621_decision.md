@@ -1,0 +1,3 @@
+# M621 decision
+
+Close M621 as a state-generation pass and reference-feasibility failure. The policy portfolio generated 16 reachable validated states across multiple descriptor cells, unlike M619's zero, but all four selected development exact searches hit 30,000 recursive calls. Keep held-out move/oracle outcomes sealed; do not claim a policy weakness or strength gain. Do not increase the oracle cap or tune on the opened development states without a separately preregistered follow-up. The Other-family streak is 1. M621's slate selects M622 in Search structure/endgame solving to test a materially different bounded exact-search/reference method on the already-open development states, with held-out M621 states excluded. No production changes.

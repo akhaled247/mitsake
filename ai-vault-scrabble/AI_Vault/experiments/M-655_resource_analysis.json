@@ -1,0 +1,101 @@
+{
+  "experiment_id": "M-655",
+  "integrity": "PASS",
+  "resource_mechanism_gate": "PASS",
+  "strength_claim": false,
+  "control": {
+    "games": 5,
+    "decisions": 20,
+    "full_trials": 626,
+    "fallback_trials": 1958,
+    "cap_hits": 20,
+    "cap_meter_elapsed_ms": 0.0,
+    "root_movegen_ms": 0.0,
+    "native_search_call_ms": 0.0,
+    "cap_overrun_decisions": 0
+  },
+  "treatment": {
+    "games": 5,
+    "decisions": 20,
+    "full_trials": 1786,
+    "fallback_trials": 449,
+    "cap_hits": 20,
+    "cap_meter_elapsed_ms": 0.0,
+    "root_movegen_ms": 0.0,
+    "native_search_call_ms": 0.0,
+    "cap_overrun_decisions": 0
+  },
+  "full_trial_ratio": 2.853035143769968,
+  "paired_game_trial_deltas": [
+    252,
+    214,
+    238,
+    229,
+    227
+  ],
+  "mean_paired_delta_trials": 232,
+  "paired_delta_range": [
+    214,
+    252
+  ],
+  "move_agreement_by_game": [
+    3,
+    4,
+    3,
+    4,
+    3
+  ],
+  "groups": [
+    {
+      "seed": 65520006,
+      "control_full_trials": 93,
+      "treatment_full_trials": 345,
+      "control_cap_meter_ms": 0.0,
+      "treatment_cap_meter_ms": 0.0,
+      "treatment_ending_balance_ms": 4800.0,
+      "move_agreement": 3
+    },
+    {
+      "seed": 65520007,
+      "control_full_trials": 132,
+      "treatment_full_trials": 346,
+      "control_cap_meter_ms": 0.0,
+      "treatment_cap_meter_ms": 0.0,
+      "treatment_ending_balance_ms": 4800.0,
+      "move_agreement": 4
+    },
+    {
+      "seed": 65520008,
+      "control_full_trials": 105,
+      "treatment_full_trials": 343,
+      "control_cap_meter_ms": 0.0,
+      "treatment_cap_meter_ms": 0.0,
+      "treatment_ending_balance_ms": 4800.0,
+      "move_agreement": 3
+    },
+    {
+      "seed": 65520009,
+      "control_full_trials": 135,
+      "treatment_full_trials": 364,
+      "control_cap_meter_ms": 0.0,
+      "treatment_cap_meter_ms": 0.0,
+      "treatment_ending_balance_ms": 4800.0,
+      "move_agreement": 4
+    },
+    {
+      "seed": 65520010,
+      "control_full_trials": 161,
+      "treatment_full_trials": 388,
+      "control_cap_meter_ms": 0.0,
+      "treatment_cap_meter_ms": 0.0,
+      "treatment_ending_balance_ms": 4800.0,
+      "move_agreement": 3
+    }
+  ],
+  "thresholds": {
+    "minimum_trial_ratio": 1.5,
+    "base_credit_ms_per_decision": 1200.0,
+    "hard_cap_ms": 6000.0
+  },
+  "interpretation": "resource/work evidence on five exogenous local root streams only; no playing-strength inference"
+}

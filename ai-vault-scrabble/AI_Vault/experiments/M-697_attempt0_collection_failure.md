@@ -1,0 +1,7 @@
+# M697 collection attempt 0: quota overfill implementation failure
+
+**Date:** 2026-11-17. The pre-collection source/runtime freeze passed and the registered local collector began. It accepted public rows while a phase quota for that bag count was already full because the selector checked only whether the bag count appeared in the quota map, not whether its remaining quota was positive. This allowed overfill and invalidated split composition. The manifest did not persist per-seed progress, so the exact final attempted seed is unavailable.
+
+The collector was stopped before prediction, label release, or scoring. Public-state and hidden-rack output files contain partial attempt-0 data; all labels remain sealed and must not be read or reused. Archive all partial files and the original freeze/manifest as immutable failed-attempt evidence. Retire the entire registered source blocks **6970201-6970700** and **6971001-6971500**, including unattempted seeds. No calibration or algorithm inference is made. The failure is implementation/protocol feasibility, not evidence for or against the joint posterior.
+
+Corrective action: require positive quota capacity in the selector, assert before decrement, persist progress after every seed, use a disjoint preregistered seed map, and issue a new retry-specific source freeze. Do not reuse any attempt-0 row or seed. Keep policy support, state quotas, calibration metric, statistical gates, and runtime thresholds unchanged.

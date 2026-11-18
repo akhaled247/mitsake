@@ -1,0 +1,94 @@
+{
+  "experiment": "M673",
+  "stage": "development",
+  "cohort_sha256": "98578df1bad8886e16606b5a5ef89a6c8be056de45b99f80bcf9516c1b93d202",
+  "cohort_freeze_sha256": "704a3e4a34570e717e064a0e9c3206dacde636fd1e06b284e980644d33ed0784",
+  "worker_count": 4,
+  "world_budget": {
+    "baseline_worlds": 96,
+    "treatment_worlds": 32,
+    "reference_worlds": 256
+  },
+  "expected_call_totals": {
+    "baseline": 17280,
+    "treatment": 17280,
+    "reference": 138240
+  },
+  "actual_call_totals": {
+    "baseline": 17280,
+    "treatment": 17280,
+    "reference": 138240
+  },
+  "wall_seconds": 1707.0900202998891,
+  "aggregate_process_cpu_seconds": 5847.25
+}
+{
+  "experiment": "M673",
+  "stage": "development",
+  "positions": 15,
+  "profile_counts": {
+    "macondo-hasty": 5,
+    "macondo-simming": 5,
+    "macondo-elite": 5
+  },
+  "mean_treatment_minus_baseline_worst_case_regret": -0.17553984532908848,
+  "game_cluster_bootstrap": {
+    "method": "stratified source-game percentile bootstrap; equal mean over profiles",
+    "replicates": 10000,
+    "seed": 7541159605100199092,
+    "ci95": [
+      -0.7614559921785258,
+      0.23959791676995035
+    ]
+  },
+  "profile_mean_deltas": {
+    "macondo-hasty": -0.8860164111421909,
+    "macondo-simming": 0.3593968751549255,
+    "macondo-elite": 0.0
+  },
+  "mean_regret_by_model": {
+    "max_score": {
+      "baseline_mean_regret": 0.4322481768850897,
+      "treatment_mean_regret": 0.42365729596106877
+    },
+    "score_top3_uniform": {
+      "baseline_mean_regret": 0.5808947944596488,
+      "treatment_mean_regret": 0.4863523392598533
+    },
+    "equity_softmax_all": {
+      "baseline_mean_regret": 0.5686458448122721,
+      "treatment_mean_regret": 0.29878333714635424
+    }
+  },
+  "selector_disagreements": 3,
+  "disposition": "DEVELOPMENT_DESCRIPTIVE_ONLY",
+  "gate": {
+    "pass": "mean <= -1.0 and bootstrap 95% CI upper < 0",
+    "evidence_against": "bootstrap 95% CI lower > 0",
+    "otherwise": "inconclusive"
+  }
+}
+{
+  "path": "C:\\GitHub\\scrabble\\ai-vault-scrabble\\AI_Vault\\experiments\\M-673_development_results_freeze.json",
+  "experiment": "M673",
+  "kind": "development_analysis_and_implementation_freeze",
+  "cohort_freeze_sha256": "704a3e4a34570e717e064a0e9c3206dacde636fd1e06b284e980644d33ed0784",
+  "files": [
+    {
+      "path": "ai-vault-scrabble\\AI_Vault\\experiments\\M-673_development_utilities.json",
+      "bytes": 187269,
+      "sha256": "2c77a1750c861a089b8f460c218b02795a2c8c6bee7d4a6b35d8efb5bfeb0690"
+    },
+    {
+      "path": "ai-vault-scrabble\\AI_Vault\\experiments\\M-673_development_analysis.json",
+      "bytes": 14889,
+      "sha256": "c5672159094d0ae1678c10335c58e5eb35acdc778f6614ebbc0d81c9e1ca4e22"
+    },
+    {
+      "path": "mitsake\\scripts\\m673_analyze.py",
+      "bytes": 8583,
+      "sha256": "fb637a0c26a5c594e20640527eebd49fab8a861c7f6de2fba90b6e03abb83cc5"
+    }
+  ],
+  "freeze_sha256": "b40ffb0388fde952b4d5c490e59b6e736268475322bbed7459390fab0e0f8884"
+}

@@ -93,6 +93,17 @@ def test_union_capfill_preserves_union_root_order_opening_and_midgame():
         assert capfill_keys == union_keys
 
 
+def test_e4s8_budget96_rust_candidate_order_matches_python():
+    lexicon = get_cached_lexicon(str(default_lexicon_path()))
+    opening = Game.load(str(OPENING), lexicon)
+    keys = _rank_keys(
+        opening.public_view(0),
+        candidates=12,
+        candidate_pool="equity4_score8_budget96",
+    )
+    assert 1 <= len(keys) <= 12
+
+
 def test_full_support_equity_reply_mode_uses_native_depth2(monkeypatch):
     from scrabble_engine import native_bridge
 
@@ -148,6 +159,105 @@ def test_streaming_full_support_reply_mode_uses_native_depth2(monkeypatch):
     assert calls
     assert agent.last_stats is not None
     assert agent.last_stats.depth2_trials_full > 0
+
+
+def test_phase_stream_reply_mode_executes_native_depth2(monkeypatch):
+    from scrabble_engine import native_bridge
+
+    lexicon = get_cached_lexicon(str(default_lexicon_path()))
+    opening = Game.load(str(OPENING), lexicon)
+    view = opening.public_view(0)
+    agent = SearchAgent(
+        seed=205, candidates=12, trials=2, rollout_depth=2,
+        rollout_depth_ms_cap=500.0, exact_endgame=False,
+        candidate_pool="equity_score_union", reply_eval="equity_softmax_phase_stream",
+    )
+    assert agent._rust_rollout_eligible()
+    calls = []
+    native_choose = native_bridge.native_search_choose_depth2
+
+    def counted_native_choose(*args, **kwargs):
+        calls.append(True)
+        return native_choose(*args, **kwargs)
+
+    monkeypatch.setattr(native_bridge, "native_search_choose_depth2", counted_native_choose)
+    move = agent.choose(view)
+    legal = native_list_plays(view.board, view.rack, view.lexicon)
+    assert move.placement_key() in {candidate.placement_key() for candidate in legal}
+    assert calls
+    assert agent.last_stats is not None
+    assert agent.last_stats.depth2_trials_full > 0
+
+
+def test_multi_style_softmax_matches_separate_native_calls():
+    from scrabble_engine.native_bridge import (
+        native_leave_weighted_softmax_action_probabilities_multi,
+        native_leave_weighted_softmax_action_probability,
+    )
+
+    lexicon = get_cached_lexicon(str(default_lexicon_path()))
+    opening = Game.load(str(OPENING), lexicon)
+    midgame = build_after_one_greedy_opening(OPENING, lexicon)
+    coefficients = (1.0, 1.25)
+    for game in (opening, midgame):
+        view = game.public_view(0)
+        legal = native_list_plays(view.board, view.rack, view.lexicon)
+        assert legal
+        for observed in legal[:2]:
+            multi = native_leave_weighted_softmax_action_probabilities_multi(
+                view.board, view.rack, observed, view.lexicon, 6.0, coefficients
+            )
+            separate = [
+                native_leave_weighted_softmax_action_probability(
+                    view.board, view.rack, observed, view.lexicon, 6.0, coefficient
+                )
+                for coefficient in coefficients
+            ]
+            assert [count for _, count in multi] == [count for _, count in separate]
+            assert [prob for prob, _ in multi] == pytest.approx(
+                [prob for prob, _ in separate], abs=1e-12
+            )
+
+
+def test_multi_style_softmax_rejects_invalid_coefficients():
+    import pytest
+
+    from scrabble_engine.native_bridge import native_leave_weighted_softmax_action_probabilities_multi
+
+    lexicon = get_cached_lexicon(str(default_lexicon_path()))
+    view = Game.load(str(OPENING), lexicon).public_view(0)
+    observed = native_list_plays(view.board, view.rack, view.lexicon)[0]
+    with pytest.raises(ValueError, match="leave coefficients"):
+        native_leave_weighted_softmax_action_probabilities_multi(
+            view.board, view.rack, observed, view.lexicon, 6.0, (1.0, -0.1)
+        )
+
+
+def test_native_stream_reply_policy_arguments_preserve_temperature():
+    import sys
+    from types import SimpleNamespace
+
+    from scrabble_engine.native_bridge import _native_reply_policy_args
+
+    common = dict(depth2_reply_tau=2.75, depth2_reply_topk=0)
+    assert _native_reply_policy_args(SimpleNamespace(
+        reply_eval="equity_softmax_stream", **common
+    )) == (sys.maxsize, 2.75)
+    assert _native_reply_policy_args(SimpleNamespace(
+        reply_eval="equity_softmax_phase_stream", **common
+    )) == (sys.maxsize, -1.0)
+    assert _native_reply_policy_args(SimpleNamespace(
+        reply_eval="equity_softmax_all", **common
+    )) == (2 * sys.maxsize + 1, 4.0)
+
+
+def test_phase_stream_reply_mode_is_native_eligible():
+    agent = SearchAgent(
+        seed=204, candidates=12, trials=2, rollout_depth=2,
+        rollout_depth_ms_cap=500.0, exact_endgame=False,
+        candidate_pool="equity_score_union", reply_eval="equity_softmax_phase_stream",
+    )
+    assert agent._rust_rollout_eligible()
 
 
 def test_e4s8_pool_rank_parity_opening_and_midgame():

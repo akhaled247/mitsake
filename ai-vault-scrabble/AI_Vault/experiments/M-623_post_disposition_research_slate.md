@@ -1,0 +1,11 @@
+# M623 post-disposition research slate
+
+M623's clean replication had a positive but imprecise paired point estimate; its frozen advancement gate was inconclusive. M616 remains exploratory due early outcome exposure. The primary-family streak is **1 in Evaluation / utility**. Three distinct candidates were compared:
+
+| Candidate | Primary family | Evidence and expected information | Potential strength impact | Cost | Uncertainty |
+|---|---|---|---|---|---|
+| M624: test the current move-stability rule under bounded temporally correlated and cross-arm dependent returns | Compute allocation / metareasoning | M620 tested only independent IID laws; the current threshold uses pointwise arm standard errors under repeated adaptive looks. A dependent-null study directly tests an unverified assumption | Medium to high if safe early stopping can allocate compute to ambiguous choices | Low to medium; deterministic source-matched simulation | Medium; synthetic dependence may not match actual Scrabble rollout structure |
+| M625: dual-bound transposition storage and value-informed MTD(f) on fresh exact states | Search structure / endgame solving | M622 correctness passed, but MTD(f) completed two fewer calls; per-state work was mixed. A dual-bound TT would address a concrete unmeasured reuse limitation | Potentially high for exact endgame feasibility | High; Rust TT and fresh hard-state cohort | High; added storage may not offset root re-search |
+| M626: one fresh 40-pair independent empirical-W/D/L objective evaluation | Evaluation / utility | M623 mean was +37.45 but CI [-12.61,+87.51], and M616 remains exploratory. This would directly seek resolution but is another look at the same treatment | High if the objective improves match outcomes | Very high; about 75 minutes or more, plus repeated-look control | High; positive M623 estimate is noisy and follow-up selection is outcome-informed |
+
+**Selection:** M624. It is the lowest-cost high-information falsification of the confidence rule's IID assumption and does not tune the M623 objective or reuse its outcome data. Keep the synthetic-vs-real limitation explicit; any calibration failure requires a later empirical validation before integration. The next task remains diagnostic only, with no change to the production allocator or EX-182 gate.

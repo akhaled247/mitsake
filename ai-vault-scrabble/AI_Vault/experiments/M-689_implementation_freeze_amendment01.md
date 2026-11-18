@@ -1,0 +1,7 @@
+# M689 implementation freeze amendment 01
+
+**Recorded:** 2026-11-16, after the one-shot runtime run; this is a retrospective artifact audit, not a prospective freeze change.
+
+The original implementation freeze hashed `scrabble_native.__file__`, which resolves to the package's small `__init__.py`, and omitted the loaded extension binary `mitsake/.venv/Lib/site-packages/scrabble_native/scrabble_native.cp313-win_amd64.pyd`. Current binary metadata: size 2,391,552 bytes; filesystem last-write UTC `2026-11-17T04:44:31.0962422Z`; SHA-256 `c177a760de1ef942af51d2299ac4f5087d906e646afa82c4325f1bc464b16a8b`. The reported last-write timestamp is later than the available service clock during this audit, so it does not establish whether the binary predated or postdated the runtime execution.
+
+Because the extension digest was not recorded before runtime, the freeze does not fully establish that the executed native binary was identical to the current inspected binary. Preserve M689 runtime outputs as observed local feasibility data with this reproducibility limitation; do not retroactively describe the binary as preregistered/frozen. This omission does not repair or erase the two directly observed treatment-gate failures. No rerun is authorized under the one-shot M689 protocol. Future native-dependent experiments must hash the actual loaded extension module (and build provenance) before data/seed use.

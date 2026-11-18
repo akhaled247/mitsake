@@ -1,0 +1,136 @@
+"""Collect the M631 paired screen with a 12-second helper cap and sealed output."""
+from __future__ import annotations
+
+import hashlib
+import json
+import os
+import signal
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+ENGINE = ROOT / "mitsake"
+EXP = ROOT / "ai-vault-scrabble" / "AI_Vault" / "experiments"
+PANEL = ENGINE / "scripts" / "ex043_macondo_panel.py"
+MACONDO = ROOT / ".tools" / "macondo-v0.13.9"
+BOT = ROOT / ".tools" / "macondo-cgp-bot-v0.13.9-cgo-1p2.exe"
+ONNX = ROOT / ".tools" / "onnxruntime-v1.29.1" / "onnxruntime-win-x64-1.29.1" / "lib" / "onnxruntime.dll"
+SEED = 20270788
+GAMES = 5
+DEADLINE_SECONDS = 7200
+FREEZE = EXP / "M-631_screen_freeze.json"
+MANIFEST = EXP / "M-631_screen_collection_manifest.json"
+
+
+def digest(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def stop_process_tree(process: subprocess.Popen) -> None:
+    if os.name == "nt":
+        subprocess.run(["taskkill", "/PID", str(process.pid), "/T", "/F"],
+                       stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=False)
+    else:
+        try:
+            os.killpg(process.pid, signal.SIGKILL)
+        except ProcessLookupError:
+            pass
+    try:
+        process.wait(timeout=10)
+    except subprocess.TimeoutExpired:
+        process.kill()
+        process.wait()
+
+
+def run_arm(label: str, objective: str, deadline: float, env: dict[str, str]) -> dict:
+    name = "spread" if label == "A_spread" else "margin_cvar25"
+    stem = f"M-631_screen_{name}_{SEED}_{GAMES}games"
+    panel = EXP / "bench-external" / f"{stem}.json"
+    turns = EXP / "bench-external" / f"{stem}_turns.jsonl"
+    log = EXP / "bench-external" / f"{stem}.log"
+    if any(path.exists() for path in (panel, turns, log)):
+        raise RuntimeError(f"refusing to overwrite existing artifacts for {label}")
+    command = [
+        sys.executable, str(PANEL), "--base-seed", str(SEED), "--games", str(GAMES),
+        "--json-out", str(panel), "--turn-jsonl-out", str(turns),
+        "--macondo-dir", str(MACONDO), "--macondo-opponent", "macondo-simming",
+        "--experiment-id", "M-631", "--search-trials", "64", "--search-candidates", "12",
+        "--search-rollout-depth", "2", "--search-rollout-depth-ms-cap", "6000",
+        "--search-candidate-pool", "equity_score_union", "--search-reply-eval", "max_score",
+        "--search-rollout-utility", "legacy", "--search-depth2-objective", objective,
+        "--search-warmup-native",
+    ]
+    remaining = deadline - time.monotonic()
+    if remaining <= 0:
+        raise TimeoutError("M631 two-hour combined deadline exhausted before arm launch")
+    print(json.dumps({"event": "arm_started", "arm": label}), flush=True)
+    with log.open("wb") as stream:
+        kwargs = {"cwd": ENGINE, "env": env, "stdout": stream, "stderr": subprocess.STDOUT}
+        if os.name == "nt":
+            kwargs["creationflags"] = subprocess.CREATE_NEW_PROCESS_GROUP
+        else:
+            kwargs["start_new_session"] = True
+        process = subprocess.Popen(command, **kwargs)
+        try:
+            code = process.wait(timeout=remaining)
+        except subprocess.TimeoutExpired:
+            stop_process_tree(process)
+            raise TimeoutError(f"M631 combined deadline expired during {label}; process tree stopped")
+    if code:
+        raise RuntimeError(f"{label} panel returned {code}; preserve outputs and stop")
+    return {
+        "arm": label, "objective": objective,
+        "panel": str(panel.relative_to(ROOT)), "panel_sha256": digest(panel),
+        "turns": str(turns.relative_to(ROOT)), "turns_sha256": digest(turns),
+        "log": str(log.relative_to(ROOT)), "log_sha256": digest(log),
+    }
+
+
+def main() -> None:
+    if not FREEZE.is_file() or MANIFEST.exists():
+        raise SystemExit("required freeze missing or manifest already exists")
+    frozen = json.loads(FREEZE.read_text(encoding="utf-8"))
+    if frozen.get("status") != "FROZEN_PRE_COLLECTION" or frozen.get("stage") != "screen":
+        raise SystemExit("M631 screen freeze is invalid")
+    mismatches = [item["path"] for item in frozen["frozen_files"]
+                  if digest(Path(item["path"]) if Path(item["path"]).is_absolute()
+                            else ROOT / item["path"]) != item["sha256"]]
+    if mismatches:
+        raise SystemExit(f"frozen input mismatch: {mismatches}")
+    if frozen.get("macondo_helper_timeout_seconds") != 12:
+        raise SystemExit("M631 requires the frozen 12-second helper context")
+    env = os.environ.copy()
+    env.update({
+        "SCRABBLE_ENGINE": "rust",
+        "EX043_OPPONENT_VERSION": "v0.13.9+NWL23.kwg+cgp-bot",
+        "MACONDO_DEFAULT_LEXICON": "NWL23",
+        "MACONDO_CGP_BOT_EXE": str(BOT),
+        "MACONDO_CGP_BOT_TIMEOUT_SIM": "12",
+        "MACONDO_BOT_SIM_THREADS": "1",
+        "MACONDO_BOT_MASTER_SEED": "db4631ec4107cabeb55b5869592f9445dc65858ef3184f1b77919cd86a8eebfe",
+        "MACONDO_ONNXRUNTIME_LIB": str(ONNX),
+    })
+    started = time.monotonic()
+    deadline = started + DEADLINE_SECONDS
+    manifest = {"experiment_id": "M-631", "stage": "screen", "status": "RUNNING", "arms": []}
+    MANIFEST.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+    try:
+        manifest["arms"].append(run_arm("A_spread", "spread", deadline, env))
+        MANIFEST.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+        manifest["arms"].append(run_arm("B_margin_cvar25", "margin_cvar25", deadline, env))
+        manifest["status"] = "COMPLETE"
+    except BaseException as exc:
+        manifest.update(status="INCOMPLETE", failure=repr(exc),
+                        elapsed_seconds=time.monotonic() - started)
+        MANIFEST.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+        raise
+    manifest["elapsed_seconds"] = time.monotonic() - started
+    MANIFEST.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+    print(json.dumps({"experiment_id": "M-631", "status": "COMPLETE",
+                      "elapsed_seconds": manifest["elapsed_seconds"], "arms": len(manifest["arms"])}), flush=True)
+
+
+if __name__ == "__main__":
+    main()

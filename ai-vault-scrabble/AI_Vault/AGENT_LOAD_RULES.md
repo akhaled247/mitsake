@@ -34,6 +34,10 @@ When `tasks/todo.md` has `NWL23-MACONDO-ELITE` (or any ACTIVE `LOOP`):
 
 **Comms:** `.cursor/rules/scrabble-comms.mdc` is always applied — do not load `COMMS_PROTOCOL.md` unless a packet field is ambiguous.
 
+## Mandatory research diversity gate
+
+Before selecting or preregistering any new hypothesis in the active task track, read [`docs/spec/RESEARCH-DIVERSITY-POLICY.md`](../../docs/spec/RESEARCH-DIVERSITY-POLICY.md). Apply its primary-family assignment, two-in-a-row guardrail, three-family candidate slate, and exception record. Existing frozen work remains governed by its preregistration.
+
 ## Legacy vault track
 
 No ACTIVE initiative in todo → `COMMS_PROTOCOL.md` + `CURRENT_STATE.md` + `NEXT_ACTIONS.md` + latest checkpoint (see `scrabble-comms.mdc`).

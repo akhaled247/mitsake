@@ -1,0 +1,9 @@
+# M696 amendment: blind EX043 panel schema correction
+
+**Date:** 2026-11-17. **Timing:** after the frozen one-shot collection completed and before rack-label scoring or metric calculation. **Status:** protocol deviation disclosed; original preregistration and pre-collection freeze remain preserved.
+
+The first label-blind integrity audit stopped because the frozen scorer required `lexicon_label == "NWL23"`. The collected EX043 merged report serializes the same value as `lexicon: "nwl23"`; the other registered identity and rack-telemetry fields are present. The original source freeze did not include this post-merge schema. No eligible action rows were scored, no temperatures or thresholds were changed, and no action-likelihood differences or game scores were inspected for candidate selection.
+
+This amendment repairs only panel metadata validation to accept the report's lowercase `lexicon` field (while retaining support for `lexicon_label`) and tests that schema. It does not alter the scoring formula, action support, temperature map, game weighting, bootstrap, thresholds, seed map, or panel. Preserve the original pre-collection freeze and record the corrected scorer's hashes in a separate post-collection scoring freeze that also binds the immutable collection manifest and its panel/turn artifact hashes. This repair is outcome-blind but occurred after collection; therefore report M696 as a protocol-deviation predictive study, not as fully preregistration-confirmatory evidence. Do not promote the model or infer playing-strength benefit from it.
+
+Before one-shot scoring, rerun label-blind panel checks for profile/version/lexicon, terminal seed coverage, alternating seat balance, turn actor/rack separation, tile conservation, legal move replay, and artifact hashes. If any check fails, retire the panel without replacements or scoring.

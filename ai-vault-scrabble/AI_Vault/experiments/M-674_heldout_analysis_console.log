@@ -1,0 +1,60 @@
+{
+  "experiment": "M674",
+  "stage": "heldout",
+  "positions": 15,
+  "profile_counts": {
+    "macondo-hasty": 5,
+    "macondo-simming": 5,
+    "macondo-elite": 5
+  },
+  "mean_treatment_minus_control_worst_case_regret": 0.529602863185816,
+  "game_cluster_bootstrap": {
+    "method": "stratified source-game percentile bootstrap; equal mean over profiles",
+    "replicates": 10000,
+    "seed": 13313746048718448713,
+    "ci95": [
+      0.05653046856750734,
+      1.137213802672098
+    ]
+  },
+  "profile_mean_deltas": {
+    "macondo-hasty": 0.48931327222526305,
+    "macondo-simming": 0.7944062516296981,
+    "macondo-elite": 0.30508906570248656
+  },
+  "mean_regret_by_model": {
+    "max_score": {
+      "control": 0.7507455722176625,
+      "treatment": 0.8636096328467829
+    },
+    "score_top3_uniform": {
+      "control": 0.9371710940984486,
+      "treatment": 0.6747460942676601
+    },
+    "equity_softmax_all": {
+      "control": 0.5449687460995241,
+      "treatment": 1.1218656244189333
+    }
+  },
+  "selector_disagreements": 5,
+  "mean_adaptive_allocation_by_action_rank": [
+    65.4,
+    37.53333333333333,
+    28.6,
+    27.666666666666668,
+    33.4,
+    29.133333333333333,
+    27.733333333333334,
+    24.266666666666666,
+    23.133333333333333,
+    25.066666666666666,
+    31.933333333333334,
+    30.133333333333333
+  ],
+  "disposition": "EVIDENCE_AGAINST",
+  "gate": {
+    "pass": "mean <= -1.0 and bootstrap 95% CI upper < 0",
+    "evidence_against": "bootstrap 95% CI lower > 0",
+    "otherwise": "inconclusive"
+  }
+}

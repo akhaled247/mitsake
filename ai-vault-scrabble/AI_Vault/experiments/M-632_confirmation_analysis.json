@@ -1,0 +1,115 @@
+{
+  "experiment_id": "M-632",
+  "stage": "confirmation",
+  "status": "CONFIRMED_PREDICTIVE_GAIN",
+  "interpretation": "independent held-out action prediction only; no strength inference",
+  "seed_range": [
+    20270843,
+    20270844,
+    20270845,
+    20270846,
+    20270847,
+    20270848,
+    20270849,
+    20270850,
+    20270851,
+    20270852,
+    20270853,
+    20270854,
+    20270855,
+    20270856,
+    20270857,
+    20270858,
+    20270859,
+    20270860,
+    20270861,
+    20270862
+  ],
+  "frozen_temperatures": {
+    "bag_count_before_ge_10": 6,
+    "bag_count_before_lt_10": 4
+  },
+  "development_analysis_sha256": "3e2d650c798d86238929ea46e261e808dfe06f815918449f6842a77dbf7ae185",
+  "confirmation": {
+    "validation_games": 20,
+    "phase_support": {
+      "high_bag": {
+        "plays": 173,
+        "games": 20
+      },
+      "low_bag": {
+        "plays": 55,
+        "games": 20
+      }
+    },
+    "support_gate_pass": true,
+    "selected_map_differs_from_t4": true,
+    "per_game_loglikelihood_gain_nats_per_play": [
+      0.2702238082091428,
+      -0.17567698459797398,
+      0.10830398133624053,
+      0.6579294265267501,
+      -0.026087900773856365,
+      0.27229255320762613,
+      0.13427284452907218,
+      0.08948180561536256,
+      0.04611537434912094,
+      0.08719775978216893,
+      0.24240231366576825,
+      0.04651944314044876,
+      -0.15632072591401514,
+      0.10300818878545304,
+      0.06470586057275485,
+      0.039079490716765974,
+      0.6951963798463066,
+      0.7342941840074753,
+      0.5526651325505316,
+      0.003671315255523222
+    ],
+    "mean_equal_game_loglikelihood_gain_nats_per_play": 0.18946371254053332,
+    "game_cluster_bootstrap_ci95": [
+      0.08111182973582438,
+      0.3079970292476748
+    ],
+    "mean_gate_pass": true,
+    "lower_bound_gate_pass": true,
+    "confirmation_lower_bound_gate_pass": true,
+    "falsification_upper_bound_nonpositive": false
+  },
+  "integrity": {
+    "games": 20,
+    "turn_rows": 497,
+    "legal_plays_replayed": 228,
+    "excluded_actions": {
+      "exchange": 22
+    },
+    "terminal_playout_settlements": 13,
+    "rack_leaks": 0,
+    "seed_by_game": {
+      "0": 20270843,
+      "1": 20270844,
+      "2": 20270845,
+      "3": 20270846,
+      "4": 20270847,
+      "5": 20270848,
+      "6": 20270849,
+      "7": 20270850,
+      "8": 20270851,
+      "9": 20270852,
+      "10": 20270853,
+      "11": 20270854,
+      "12": 20270855,
+      "13": 20270856,
+      "14": 20270857,
+      "15": 20270858,
+      "16": 20270859,
+      "17": 20270860,
+      "18": 20270861,
+      "19": 20270862
+    }
+  },
+  "panel_sha256": "18adc51e12e991853af3f469eb5c0e9be09d718b001c6baadebf78b0cc6c7517",
+  "turns_sha256": "cddbab4d73255285631a14fb2a420f91e852c24552749e9f2c31e9a0b09aaef2",
+  "collection_manifest_sha256": "fd5b7cbd2095cc8a3fda83fdd28bd4cd0aadd96d4e9f5fc832d45591f7f332c3",
+  "elapsed_seconds": 40.04487690003589
+}

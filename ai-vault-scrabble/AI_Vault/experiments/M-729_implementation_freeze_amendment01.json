@@ -1,0 +1,26 @@
+{
+  "experiment": "M729-IMPLEMENTATION-AMENDMENT-01",
+  "status": "FROZEN_PRE_COLLECTION_AMENDMENT",
+  "base_freeze_sha256": "87957eda2cd5c7c5aa30e3cfa7ae5ea6a439152d61074ab812bb042195dee220",
+  "reason": "Collector preflight compared the reservation canonical freeze hash against the serialized freeze file byte hash, so it rejected the correctly linked frozen reservation before writing a collection manifest or launching any panel. Corrected the check to validate canonical parent hashes and require a canonical implementation-and-reservation amendment chain. Original freeze and reservation remain unchanged.",
+  "scope": "Preflight provenance validation only. Same preregistered arms, budgets, game policy, runtime, seed ranges, and Tier 2 artifact. No Macondo child or target game was launched; no panel artifact or manifest exists.",
+  "frozen_files": [
+    {
+      "path": "mitsake/scripts/m729_collect.py",
+      "bytes": 14040,
+      "sha256": "b965f61faa912c7d2ad98f57c735ecf4719c2e084264437b48af69444bb48982"
+    },
+    {
+      "path": "mitsake/tests/test_m729_collection.py",
+      "bytes": 3874,
+      "sha256": "b38164b19f4476bcd6e75bdd1c4a91b46a4fbb8f701aecfce148086ad0218a57"
+    }
+  ],
+  "verification": {
+    "pytest": "tests/test_m729_collection.py -q: 5 passed, exit 0",
+    "py_compile": "scripts/m729_collect.py tests/test_m729_collection.py passed",
+    "failed_preflight": "exit 1 before manifest creation; no seeds consumed"
+  },
+  "target_data_collected": false,
+  "amendment_sha256": "19b09efb47c55030d7d74355168a768efc0527ab4228a81506e3cedf0ab7c7b4"
+}

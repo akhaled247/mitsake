@@ -7,8 +7,38 @@
 **Skill:** `.cursor/skills/scrabble-gated-dev/SKILL.md`
 
 ```text
-LOOP|initiative=NWL23-MACONDO-ELITE|phase=S-BELIEF-SEARCH-CORE|status=ACTIVE|open_tasks=1|blocked=none|next=M-605|last_slice=M604_ACTION_SUPPORT_INCONCLUSIVE|last_gate=M604_REPLAY_AND_PREDICTION_FREEZE_PASS
+LOOP|initiative=NWL23-MACONDO-ELITE|phase=M732_PROFILE_REPLY_FRESH_CONFIRMATION|status=ACTIVE|open_tasks=1|blocked=none|next=AUDIT_M729_FROZEN_CONFIGS_AND_SEED_LEDGER_THEN_PREREGISTER_M732|last_slice=M731_POST_DISPOSITION_THREE_FAMILY_SLATE|last_gate=M731_FIXTURE_ONLY_2_OF_3_ELIGIBLE_BAG_ONE_ROOTS_NO_VALUES|family_streak=Opponent_action_reply:1
 ```
+
+**Current continuation (2026-11-17; M731 disposed, M732 selected):** M729 remains incomplete; all its seed blocks are retired and no paired analysis ran. Corrected file-lock probe reproduces WinError 5 under concurrent manifest readers; never inspect a live replace-on-write manifest. M730 stopped at 2/5 fixture roots; M731 stopped at 2/3 bag-one fixture roots. Neither computed values or labels. Retire local fixture seeds 7300001-7300021 and 7310001-7310020; M730/M731 proposed target ranges remain unused/unreserved. The three-family slate selects M732 Opponent action/reply: fresh-seed competitive reproduction of M729's frozen profile-conditioned reply policy. **Next:** audit M729 configs/analysis and current seed ledger; preregister a no-live-manifest-read collector and new seed blocks before code/reservation. No M729 logs/outcomes/seeds reuse; preserve every config/gate. No strength/default/champion/EX-182 changes. See `ai-vault-scrabble/AI_Vault/session_checkpoints/2026-11-17-m731-infeasible-m732-selected.md`.
+
+**Current mission continuation (2026-11-17; M723):** M722 passed Tier1 (10/10), corrected 9,856-call runtime (146.47s), and freeze, then stopped at the first target root's bundled parity check before native depth-2 values. Retire used source seeds 7220201-7220222 and unused reserved seeds 7220223-7220500; the action-support hypothesis remains untested. M723 is preregistered as a fresh-seed correctness-level continuation using Rust full-list order as canonical and separately checking Python/native legal sets and native top-12 prefix. Four focused parity tests pass; no target seeds are reserved. **Next:** implement M723 public-only collector, pre-call result shell, runner/analyzer/Tier1; then test one full root on fixture frame 7230001-7230020 and freeze before considering 7230201-7230500. Search family streak=2; after M723 use a different primary family. No production/default/champion/EX-182 changes. See M722 disposition/slate and M723 preregistration.
+
+**Current mission continuation (2026-11-17):** M705 disposed after fresh data: 40 complete games/profile, 125 frozen states, integrity passed. Primary rack-Brier delta -0.0000127864 (stratified 95% CI [-0.0000533556,+0.0000267773]); advancement missed and upper endpoint >0 (inconclusive). HASTY harmed, SIMMING improved, and the equal-profile uniform guard failed. Retire seeds 20296538-20296617; next Macondo seed 20296618. Belief streak=1. M705 three-family slate selects M706 Opponent action/reply: test frozen M704 profile action maps as sampled depth-2 opponent replies under equal decision clocks versus current max-score and shared-T4 controls. **Next:** audit interfaces and preregister M706 before implementation or fresh seed reservation. No M705 label tuning, production/default/champion/EX-182 changes, or strength claim. See M705 disposition/slate.
+
+**Current mission continuation (2026-11-16):** M694 Tier 1 retry passed 14/14 and its corrected source freeze verified, but the fixed RandomAgent fixture 6940001 yielded no eligible root. No MCTS simulations, utility values, or source cohort were produced. Do not rerun/replace fixture or reserve source frames 6940201-6940450 and 6941001-6941250. Search family streak=1. The M694 three-family slate selects a fresh competitive test of frozen M673 minimax-regret reply selection. See `ai-vault-scrabble/AI_Vault/experiments/M-694_disposition.md` and the current checkpoint.
+
+**Next task:** audit the online SearchAgent/Macondo hook and compute parity, then preregister M695 before implementation or fresh seed reservation. Keep EX-182, defaults, and champion unchanged.
+
+**Next task:** preregister M694 per `ai-vault-scrabble/AI_Vault/experiments/M-693_post_disposition_three_family_slate.md`: fresh quota-collected public-observation MCTS vs determinization/PIMC decision value on heldout worlds, equal simulation budget, explicit runtime counters. Keep champion/defaults unchanged.
+
+**M675 complete, bounded mechanism supported:** see [disposition](../ai-vault-scrabble/AI_Vault/experiments/M-675_disposition.md). Four of five selected heldout legal roots had a positive exact clairvoyance gap; mean +5.90 spread points. Five dev roots matched the independent oracle. No strength inference. Local seeds 6750001-03 (instrumentation failure), 6750011-13, and 6750201-40 are retired; next fresh Macondo seed 20296238. M676 slate selects exact hidden-rack support contraction from opponent actions, prediction-calibration first. See M675 slate and checkpoint.
+
+**M676 preregistered:** exact finite-support action-conditioned rack posterior at bag 1–3 versus fixed 64-particle T6/gamma=1 inference, prediction-only. First Tier 1 physical-subset oracle tests; then local label-blind runtime feasibility with seeds 6760001–6760020. No seeds reserved yet. Follow [`M676 preregistration`](../ai-vault-scrabble/AI_Vault/experiments/M-676_exact_low_bag_action_conditioned_belief_preregistration.md); do not collect Macondo data until both tiers and source freeze pass.
+
+**M676 disposed as infeasible before Macondo data:** exact posterior math passed, but one of 28 local updates took 5.156s, exceeding the preregistered 2s maximum. Retire local 6760001–6760020; no Macondo seeds used. See [disposition](../ai-vault-scrabble/AI_Vault/experiments/M-676_disposition.md). M677 is selected for an infrastructure-only exact streaming softmax parity/latency test; preregister and freeze before using fresh local seeds.
+
+**M677 complete:** streaming likelihoods matched materializing likelihoods on 26 fresh local states (max delta 1.67e-16, no move-count mismatches); exact posterior max TV 4.13e-16. Absolute local runtime gates passed, but paired likelihood median ratio was 0.999 with a severe streaming tail, so no speed advantage is claimed. Retire 6770001–6770020; no Macondo data. M678 selected from a three-family slate: shared rack-support GADDAG traversal; preregister exact parity before prototype work.
+
+**M678 component complete:** five tests verified rack-compatibility bitsets exactly against a per-rack Counter oracle for duplicates, blanks, and prefix transitions. Frozen 100k-query synthetic microbenchmark: 27 rack support, 301,688 transitions, 0.196s bitset vs 19.726s naive (100.4x). Does not establish shared movegen speed. No seeds/game data. M679 selected to integrate bitsets into native GADDAG traversal; preregister and gate exact legal move/count/probability parity first.
+
+**M679 complete:** Shared super-rack GADDAG likelihood matched independent per-rack legal counts/probabilities. On 27 local bag-1-3 states it was faster 27/27, median paired ratio 0.3473, max 183.25ms; no rack prediction or strength inference. Retire local seeds 6790001-20.
+
+**M680 disposition:** Independent math audit corrected the old-rack prior from residual-pool multiplicity to full-rack physical-subset mass. Corrected exact expectation matched an independent full-rack/refill oracle; 7 focused tests passed. Local runtime passed on 35 states (median 38.08ms, max 1,554.22ms; 34/35 <=1.2s, all <=2s). The preregistered 180-game full Macondo cohort failed closed after 927.87s on helper panic `index out of range [0] with length 0`. No predictions or scoring; partial rack-label stream sealed and retired. Seeds 20296238-20296417 retired; next fresh seed 20296418. Belief family streak=2; M681 must use a different family.
+
+**M681 disposition:** Tier 1 physical-index oracle parity passed on the focused fixture (9/9 tests). The fresh local cohort had 37 eligible games and 10 frozen roots per split. All 10 selected development treatment trees hit the 60s cap; no exact treatment, baseline, or cohort oracle values were obtained. Heldout policy values remain unopened. Classify as search feasibility failure, not a strategic falsification. Retire local seeds 6810201-6810240. See the M681 disposition and frozen artifacts.
+
+**M682 disposed at development feasibility gate:** Five selected roots attempted; two completed, three exact-oracle calls hit the 60s cap, and seven remained. The registered 10/12 floor became unreachable, so no cohort regret statistics were computed and heldout values remain unopened. Retire local seeds 6820201-6820240. See [disposition](../ai-vault-scrabble/AI_Vault/experiments/M-682_disposition.md), partial/final artifacts, and continuation freeze. The three-family slate selects M683 Search structure: public-observation MCTS with shared information-state action statistics. First validate exact tiny-world observation semantics and hard worker deadlines; fresh roots only.
 
 **Context:** Rung 13 cleared for the tested M595 package; current champion/default unchanged pending comparative adoption evidence. Lead court **EX-182**. Last phase **HALT** Track C ([`M-215`](../ai-vault-scrabble/AI_Vault/experiments/M-215_search_core_reply_cal_synthesis.md)).
 
@@ -1697,9 +1727,732 @@ M556 passed the legal chance/information-set prefix gate on 12 rack worlds: 27/2
 
 ### Task M-606: Bound Macondo inference compute for fair opponent testing
 
-**Description:** M531 found `SIMMING_INFER_BOT` runnable on one probe but its pinned helper left inference time/budget settings at 20 seconds and did not expose leaf count, mini-sim iterations, or tau. Build an isolated opt-in v0.13.9 helper exposing the existing `BotConfig` controls, then verify a fixed-work inference budget and deadline behavior before any fresh strength panel.
+**Status:** [x] Closed infeasible. The isolated v0.13.9 helper exposes budget, mini-sim, enumeration, tau, and timing controls. History-aware parity and nonempty inference passed, but tested settings did not fit the 3s decision context; unset-control move parity missed its strict gate. No compute-matched setting was selected and no strength panel ran. See M606 artifacts.
 
-**Acceptance criteria:**
-- [ ] Preserve all existing helper source changes; add an isolated v0.13.9 experimental source/binary with opt-in inference budget, mini-sim count, enumeration cap, tau, and per-decision timing diagnostics. Defaults remain identical.
-- [ ] On frozen fixed positions, verify `SIMMING_BOT` parity with the pinned helper when inference options are unset, and measure `SIMMING_INFER_BOT` repeated runtime/completion under several preregistered leaf budgets.
-- [ ] Select a compute-matched setting and preregister a fresh multi-opponent strength comparison before using any new game seeds. No ladder/default/champion change from feasibility alone.
+**Acceptance:** helper controls and bounded inference diagnostics verified; no default/champion change.
+
+### Task M-607: Confirm a context-bound inference budget
+
+**Status:** [x] Complete. Budget 3 failed its frozen gates (LiftBits positive 1/5; compute 3/5). Budget 2 was a development signal only (4/5 positive) and required fresh validation. See M607 preregistration/results.
+
+### Task M-608: Fresh budget-2 rack-prediction confirmation
+
+**Status:** [x] Closed invalid. Collection and label-blind prediction freezes passed, but exact Phase A/B replay failed (move 14/19, details 8/19) and compute feasibility was 15/19 vs 16 required. Do not infer rack-prediction benefit/harm or rescore opened labels. See M608 integrity amendment.
+
+### Task M-609: Diagnose helper repeatability (development only)
+
+**Status:** [x] Complete. Inference diagnostics and true-leave scores matched 3/3 calls on two fixed development fixtures. Move/search details varied in some labelled calls. The original move comparison was invalid due a field-path bug; see corrected audit.
+
+### Task M-610: Repeatability on move-disagreement fixtures
+
+**Status:** [x] Complete. On two M608 Phase A/B move-disagreement fixtures, inference diagnostics and true-leave scores matched 3/3 calls; some deadline-limited moves/search details varied. Corrected raw-row audit supersedes the original move counts. No predictive/strength inference.
+
+### Task M-611: Fresh budget-2 predictive confirmation with inference-specific scoring gates
+
+**Status:** [x] Complete. Retry1 integrity passed on 20 fresh groups; compute passed 17/20. Mean group LiftBits +0.0191, game-cluster 95% CI [-0.1556,+0.2001]; predictive gate inconclusive. No strength/default/champion claim. See M611 report.
+
+### Task M-612: Quality-diverse root candidate generation
+
+**Status:** [x] Complete; mechanism falsified. Corrected complete cohort covered all 237 uniquely replayed Macondo actions. Fixed 12-slot descriptor cells achieved 32.49% coverage vs E4+S8 53.59%; delta -21.57pp, 95% game-cluster CI [-27.05,-16.39]. Equity/regret and runtime gates passed, but the preregistered support gate failed. The initial 235-position output is preserved as invalid; see M612 corrected results and report. Do not retune on M565 or claim strength impact.
+
+**Primary family:** Root candidate generation and action support; family streak is now 1. The next routed experiment family is search structure/endgame.
+
+### Task M-613: Stream alpha-beta cutoffs through legal-move generation
+
+**Status:** [x] Disposed. Rust correctness suite 86/86; streamed generation matched full move identity/order and the small-fixture oracle root value. C generated 2,070,622 actions vs B 3,190,706 (-35.10%), passing the action-count mechanism threshold. A/B/C completed 0/16 M557 roots each at 6s; C expanded more nodes than B (839,675 vs 748,782). The completed-branch timing condition is unavailable. No strength or default inference. See preregistration, implementation freeze, raw output, and results report.
+
+**Primary family:** Search structure and endgame solving; current consecutive-family streak is 1.
+
+**Hypothesis:** Current exact search pays to materialize and order all legal moves before it can apply alpha-beta cutoffs. A streaming GADDAG path should safely stop generating siblings once `alpha >= beta`, preserving exact values while reducing work.
+
+**Procedure:** Compare A current full-list/history order, B full-list/GADDAG emission order, and C streaming GADDAG emission with cutoff-triggered termination. Use M557 retry1's eight open development states, two repeats/arm at 6s, plus frozen small exact fixtures. Correctness parity is mandatory. Mechanism gate is >=30% fewer unique generated actions vs B or >=2 additional exact branch-repetitions within budget; median elapsed time may not be >10% slower. No seeds or strength claims; defaults remain unchanged.
+
+### Task M-614: Test fresh-state exact-search move ordering
+
+**Status:** Disposed; frozen development gate failed. Held-out searches were not run or inspected.
+
+**Primary family:** Search structure and endgame solving; streak is now 2. M614 is the second consecutive substantive experiment in this family.
+
+**Result:** Rust suite passed 86/86. A/B completed 2/16 calls each; median nodes among 14 paired incomplete calls were 35,233 vs 33,971.5 (B/A 0.9642), median elapsed ratio 1.000003, and B recorded 631 legal TT-action promotions. The frozen advancement threshold failed. Retire the development states; do not tune on them or open held-out results. No strength/default/champion change.
+
+**Artifacts:** `M-614_tt_action_ordering_results.md`, raw development rows and analysis, position/treatment freezes, preregistration, and `M-614_post_disposition_research_slate.md`.
+
+### Task M-615: Test online Bayesian reply-policy type prediction
+
+**Status:** Disposed; development failed the preregistered advancement point. Confirmation was not collected.
+
+**Primary family:** Data, opponent characterization, or empirical behavioral models. This differs from M614's Search family and resets the consecutive-family streak if completed substantively.
+
+**Result:** The frozen 20-game development set produced 245 uniquely replayed legal plays, with zero rack leaks. Adaptive mixture minus fixed T4 was +0.00979 nats/play, 95% game-cluster CI [-0.05568,+0.09683], below the +0.02 advancement point. Do not collect confirmation seeds, alter the archetypes, or tune on these games. Action prediction only; no strength inference.
+
+**Artifacts:** `M-615_bayesian_reply_type_results.md`, development freeze, 20-game panel/turn stream, and scoring result.
+
+**Next action:** Implement M616's immutable paired runner and analyzer; verify the existing empirical W/D/L objective path, then freeze sources, binary/helper/runtime, and seeds before launching either panel. No replacements, pooling, default/champion change, or strength claim.
+
+### Task M-616: Compare empirical win utility with spread utility
+
+**Status:** Disposed; integrity passed, paired numerical gate inconclusive, and a blinding protocol deviation makes the comparison exploratory only.
+
+**Primary family:** Evaluation, utility, learned value or policy models; family streak is 1.
+
+**Result:** The frozen 20-game paired EX-182 block completed with zero truncations and all integrity checks passing. B-A spread was -23.45 points (paired t 95% CI [-73.71,+26.81]); B had 14 wins and A 13, a descriptive secondary count. The frozen collector streamed A's per-game/aggregate outcomes before B finished, violating the preregistered no-inspection rule. Preserve the arithmetic as exploratory, do not tune or confirm on these seeds, and do not change objectives/default/champion.
+
+**Artifacts:** `M-616_empirical_win_objective_preregistration.md`, `M-616_implementation_freeze.json`, `M-616_collection_manifest.json`, `M-616_objective_analysis.json`, `M-616_protocol_deviation_amendment.md`, `M-616_empirical_win_objective_results.md`, and both raw panels/turn streams.
+
+**Next action:** Use the research diversity policy to compare three substantively different families and preregister M617 on fresh data/fixtures. The M616 seed block is spent; next fresh seed is 20270553. No objective/default/champion changes.
+
+### Task M-617: Test information-set strategy fusion in a finite hidden-rack fixture
+
+**Status:** Disposed; abstract mechanism confirmed; Scrabble relevance remains untested.
+
+**Primary family:** Search structure / imperfect information. This differs from M616's Evaluation/utility family.
+
+**Hypothesis:** In a multi-ply hidden-rack setting, evaluating future choices independently in each sampled full state can overstate a root action when those future states are indistinguishable to the acting player. A policy constrained to one action per information set should match the exact legal information-set value and may choose differently.
+
+**Result:** Exact enumeration matched hand calculation: clairvoyant X=1; information-set X=1/2; SAFE=3/4. The legal information-set policy chooses SAFE while per-determinization clairvoyance chooses X. This confirms only the known mechanism in an abstract toy game; it does not establish a Mitsake defect or strength gain.
+
+**Artifacts:** `M-617_strategy_fusion_fixture_preregistration.md`, `mitsake/scripts/m617_strategy_fusion_fixture.py`, and `M-617_strategy_fusion_fixture_results.md`.
+
+**Next action:** Follow `M-617_post_disposition_research_slate.md`: preregister M618's legal Scrabble mapping/horizon audit. Enumerate public-information-consistent hidden opponent racks, validate every transition and terminal value independently, and compare information-set and per-determinization choices. Stop before engine changes if no legal divergence is found. No seed use, default/champion change, or unverified code transfer.
+
+### Task M-618: Audit hidden-information fusion in a legal Scrabble endgame and depth-2 path
+
+**Status:** Disposed; no hidden-rack ambiguity in the exact-endgame path; fixed-root depth-2 source audit found no root strategy fusion.
+
+**Primary family:** Search structure / imperfect information; this continues the family streak to 2, so the next substantive experiment after M618 must use a different family.
+
+**Result:** NWL23 self-play seed 61810001 reached exact eligibility at turn 24. Bag=0; unseen count=1 exactly equaled the opponent rack; the one legal public reconstruction matched board, racks, scores, and turn. Production exact search and the separate unpruned oracle both chose LITU at score difference -146. Source audit confirmed exact search rejects a nonempty bag and standard depth-2 fixes each root candidate across sampled racks; the future own counter uses its own rack and the publicly observed reply board. The M617 mechanism is not evidenced in these current paths. This does not cover hypothetical deeper full-state search with a nonempty bag.
+
+**Artifacts:** M618 preregistration and oracle amendment, legal-state result JSON, exact and independent-oracle scripts/output, and `M-618_public_endgame_information_fixture_results.md`.
+
+**Next action:** Follow `M-618_post_disposition_research_slate.md`. M619 is routed to adversarial legal-position discovery in the **Other** family; perform external source review and preregister frozen position generation/oracle and held-out checks before search. Search-structure streak is 2; no third consecutive Search-family experiment. No benchmark threshold/default/champion changes.
+
+### Task M-619: Discover adversarial legal positions with independent reference values
+
+**Status:** Disposed; generation feasibility gate failed, zero states captured.
+
+**Primary family:** Other â€” adversarial position discovery/counterexample generation; family streak 1.
+
+**Result:** The frozen NWL23 collector completed 48 fresh greedy self-play seeds in 118.603 seconds. Zero states met the registered bag-empty, combined-rack 7â€“10, and legal-play-count 1â€“12 criteria. No baseline actions or oracle values were evaluated; held-out outcomes stayed sealed. This diagnoses a poor sampling distribution/stratum intersection, not move quality. The M619 seed block is spent; do not rerun unchanged.
+
+**Artifacts:** M619 preregistration and pre-collection repair amendment, external audit, source/runtime and cohort freezes, cohort/results JSON, report, decision, runner, and post-disposition slate.
+
+**Next action:** M620 is selected in Compute allocation / metareasoning. Inspect the current root uncertainty estimator and its past calibration fixtures, externally review dependence-aware best-arm methods, then preregister a bounded calibration diagnostic before outcome generation. No production/default/champion or official gate changes.
+
+### Task M-620: Calibrate the move-stability stopping rule under the null
+
+**Status:** Disposed; corrected simulation did not show material false superiority under the tested laws. Result is exploratory due a post-run tie-breaking repair.
+
+**Primary family:** Compute allocation / metareasoning; family streak 1.
+
+**Result:** Under 100,000 source-schedule replicates per bounded IID null law, corrected false-clear rates were 0.800% (Rademacher; Wilson 95% [0.747%,0.857%]) and 0.217% (bounded skew; [0.190%,0.248%]); both upper bounds were below the 5% gate. The first run used wrong tie-breaking and is invalidated/preserved. The corrected same-seed rerun is exploratory, not independent confirmation. Rust unit checks passed 2/2; no strength inference or policy change.
+
+**Artifacts:** M620 preregistration/amendment, external audit, original invalid and corrected freezes/results, Python runner, result report, decision, and post-disposition slate.
+
+**Next action:** M621 is selected in Other: policy-portfolio/QD adversarial state generation, using fresh diagnostic seeds and distinct reachable-state generators to address M619's zero-eligible-state result. No EX-182/default/champion changes.
+
+### Task M-621: Discover reachable endgame positions with a policy portfolio
+
+**Status:** Disposed; state coverage passed, independent exact-reference feasibility failed.
+
+**Primary family:** Other ? adversarial position discovery / quality-diversity state generation; family streak 1.
+
+**Result:** The frozen four-policy NWL23 run completed 64 fresh seeds in 111.961 seconds and retained 8 development plus 8 held-out states across 4/6 descriptor cells per split. The read-only tile/public-reconstruction/legal-count/identity audit passed on all 16. Four development states with <=32 legal root plays were evaluated; all reached the 30,000-call unpruned-oracle cap. No exact values or regrets were produced; held-out action/oracle outcomes remain sealed. This is oracle-compute infeasibility, not move-quality evidence. M621 seeds are spent.
+
+**Artifacts:** M621 preregistration/external audit, implementation/cohort freezes, cohort, integrity audit, development and sealed held-out JSON, report, decision, policy-portfolio runner, audit runner, and post-disposition slate.
+
+**Next action:** M622 is selected in Search structure/endgame solving. Test a materially different bounded exact-reference/search method on the already-open M621 development states only, after freezing independent exact fixtures and a new runtime/call cap. Do not inspect M621 held-out move or oracle outcomes. No production/default/champion/EX-182 changes.
+
+### Task M-622: Improve exact reference feasibility on open development states
+
+**Status:** Disposed; correctness passed, preregistered throughput gate failed.
+
+**Primary family:** Search structure / endgame solving. This follows M621's Other family and does not violate the diversity guardrail.
+
+**Hypothesis direction:** A structurally different bounded exact-search/reference method may finish bag-empty 7â€“10 tile states that exceeded M621's 30,000-call unpruned reference cap, while preserving exact values on independently checked small fixtures.
+
+**Data boundary:** Use only M621's already-open development states for mechanism feasibility. Do not inspect held-out M621 action/oracle outcomes. Do not treat development completions as move-strength evidence.
+
+**Next action:** Audit native exact-search internals, existing M465/M613/M614 failures, and primary source methods before choosing the mechanism. Then preregister algorithm, independent fixtures, source/runtime freeze, bounded compute schedule, parity gate, and failure classification before running. No default/champion or official benchmark changes.
+
+### M-622 disposition update
+
+M622 is disposed: small exact Rust fixtures passed, but MTD(f) completed 4/8 calls versus baseline 6/8. The development feasibility gate failed and M621 held-out outcomes remain sealed. See the M622 result report and decision.
+
+### Task M-623: Clean replication of empirical W/D/L move objective
+
+**Status:** Disposed; integrity passed, relative gate inconclusive. **Primary family:** Evaluation/utility; streak 1.
+
+**Result:** Fresh EX-182 20-pair run on seeds 20270553-20270572 passed output-isolation, frozen hashes, court parity, exact seed coverage, and terminal-game checks. Treatment-minus-control spread was +37.45, paired t95 df19 [-12.61,+87.51], so the registered advancement gate did not pass. W/D/L was 12-1-7 vs 9-0-11, descriptive. M616 remains exploratory and was not pooled. No default/champion/official benchmark change.
+
+**Artifacts:** M623 slate/preregistration, 21-file freeze, output-isolated collector, panels/turns/logs, collection manifest, analyzer output, report, and decision.
+
+**Next:** M624, selected in Compute allocation / metareasoning. Audit rollout dependence and primary methods for bounded dependent-data confidence; preregister source-matched null laws before simulation. No M623 outcomes or seeds in the calibration input.
+
+### Task M-624: Stress-test move-stability under dependent returns
+
+**Status:** Disposed; source-audited scope changed before preregistration, usefulness gate failed.
+
+**Primary family:** Compute allocation / metareasoning, differing from M623's Evaluation family. M620 found low false-clear rates under two bounded IID nulls, but its correction made that result exploratory. Test bounded temporal and cross-arm dependence under a source-matched schedule. This is a synthetic calibration diagnostic only; no production allocator or strength claim.
+
+### M624 scope correction and disposition
+
+Source review found no documented temporal or common-random-number dependence in the current `move_stability` sampling path. Before preregistration, the selected question was changed to power and compute savings under bounded IID alternatives. The preregistered gate failed: only the largest gap passed; small-gap conditional wrong-stop exceeded 5%, while medium-gap savings missed the 48-sample target. See M624 source audit and results.
+
+### Task M-625: Test look-adjusted bounded leader certification
+
+**Status:** Disposed; analytic safety preflight passed, usefulness gate failed. **Primary family:** Compute allocation / metareasoning; streak 2.
+
+**Result:** The simultaneous alpha=.025 Hoeffding treatment over 12 arms and 13 looks stopped zero times across 100,000 replicates at each of three fresh gaps. The current rule reproduced its mixed behavior. No integration or strength inference.
+
+**Artifacts:** M625 source audit/preregistration, simulator/freeze, full method-by-gap JSON, result report, decision, and slate.
+
+### Task M-626: Independent larger replication of empirical W/D/L objective
+
+**Status:** Disposed; integrity passed; preregistered relative gate inconclusive. **Primary family:** Evaluation / utility; streak 1.
+
+**Result:** On 100 fresh paired seeds, B-A spread was -8.46 with paired t99% df99 CI [-38.46,+21.54]. The +8/positive-lower-bound gate failed; the result does not exclude a positive effect. W/D/L was 73-0-27 vs 79-0-21, descriptive. No pooling with M616/M623 and no default/champion change. M626 followed the registered 12-second helper timeout; earlier runner copies used 24 seconds despite their preregistration saying 12.
+
+**Artifacts:** M626 preregistration, source audit, freeze, collection manifest, panel/turn/log artifacts, analysis JSON/report, decision, and post-disposition slate.
+
+### Task M-627: NWL23 cross-engine strength characterization against Quackle
+
+**Status:** Disposed at feasibility; the strength panel was not started.
+
+**Primary family as preregistered:** Data, opponent characterization, or empirical behavioral models. This run ended on protocol feasibility without testing a playing mechanism, so it does not advance the substantive-family streak; the streak remains Evaluation/utility = 1.
+
+**Hypothesis:** The frozen M595 tested package settings, with their 1,200 ms rollout cap and a matched 2,000 ms total-decision deadline, have positive mean paired endgame-adjusted spread against Quackle's Toronto strategy at a 2-second cap, under NWL23 and seat-balanced games. This is an external-opponent transfer diagnostic, not a Macondo ladder result, champion claim, or unchanged M595 court run. The original 1-second wording was amended before adapter implementation or match data; see `M-627_clock_budget_amendment.md`.
+
+**Design:** 20 fresh NWL23 seed pairs, 20270673-20270692, each played twice with seats swapped (40 complete games), one thread per engine, 14,400-second combined cap, no seed replacements. Quackle commit `35e11bb21a3bf362c533541d0b5fe8ad92a0c08f`. Quackle dictionary is generated temporarily from `mitsake/lexicons/nwl23.txt`; no bundled Quackle wordlist, code, or strategy data enters Mitsake. See M627 preregistration, clock amendment, and source audit.
+
+**Feasibility evidence:** WSL build succeeded for Quackle's dictionary tools and test harness, with a temporary Qt5.12 compatibility edit to an external test source file. DAWG/GADDAG generation each reported all 212,868 words encodable and identical Quackle word-set hash; direct Quackle `Generator::isAcceptableWord` membership validation passed for every source word and rejected all three invalid controls. Scored complete smoke games passed independent Mitsake-move legality. After external endgame and pre-endgame dispatch propagation patches, all four fresh smoke games still exceeded the 2,100 ms tolerance at least once; maximum Quackle turn was 3,716.5 ms. The source audit identifies non-preemptible move generation and simulation chunks. See `M-627_clock_feasibility_results.md` and `M-627_quackle_source_audit.md`.
+
+**Disposition:** The registered clock gate failed; stop before strength collection. Seeds 20270673-20270692 remain unused and are retired for this panel. All smoke seeds were outside the reserved block. Keep M621 held-out outcomes sealed. No default, champion, court, or threshold changes.
+
+**Next action:** Preregister M629, the action-conditioned one-tile-leave posterior diagnostic selected from the fresh slate. Do not reuse M615 seeds or M628 held-out outcomes; no production or champion changes are authorized by these diagnostics.
+
+### Task M-628: bounded shared-history search mechanism discovery
+
+**Status:** Disposed at cohort sensitivity; implementation, development, and held-out collection completed.
+
+**Primary family:** Search structure and endgame solving. The substantive-family streak was Evaluation/utility = 1; M628 changes family.
+
+**Question:** In a legal NWL23 state with multiple possible opponent racks, can a multi-ply search reach two hidden states with the same complete observations for Mitsake but different worldwise best future actions, and does enforcing one action for that information set change exact bounded-tree value? The current depth-2 fixed-root path is not claimed to have this flaw; M618's audit remains authoritative for that path.
+
+**Prior-work guard:** Do not reuse M520-M522 fixtures, the M507 synthetic payoff table, M621 held-out states, or the withdrawn M627 current-path strategy-fusion proposal. The new mechanism is a deeper shared-history action constraint on fresh reachable Scrabble states. M621 held-out values remain sealed.
+
+**External mechanism references:** Cowling, Powley, and Whitehouse (2012) ISMCTS pools action statistics by information-set nodes; original results are from other games. OpenSpiel marks its IS-MCTS implementation lightly tested. Sheppard (IJCAI 2007) combines a rack prior with likelihood of the observed Scrabble move. See `M-627_post_disposition_research_slate.md` for the transfer and limits.
+
+**Preregistration:** `ai-vault-scrabble/AI_Vault/experiments/M-628_shared_history_search_preregistration.md`. The development/held-out seeds are reserved in `docs/plan/benchmark-seeds.md`; no implementation or results exist yet.
+
+**Disposition:** Held-out sensitivity was 3/20 eligible groups against the 10/20 minimum; three seeds timed out. Two eligible groups had divergent best actions with gaps 1.5 and 4.375; the third gap was zero. Integrity and independent matrix recomputation passed. Sensitivity failure makes the mechanism inconclusive; no strength inference. See `M-628_shared_history_search_results.md` and frozen JSON artifacts. Search family streak is 1. No M621 held-out access or product changes.
+
+### Task M-629: action-conditioned hidden-rack posterior diagnostic
+
+**Status:** Disposed at development feasibility; no confirmation collection.
+
+**Primary family:** Belief state, rack inference, and hidden-information modeling. M628's Search-family streak was 1; M629 changes family.
+
+**Hypothesis:** For fresh Macondo NWL23 plays using six of seven rack tiles, weighting each possible one-tile leave by the probability that the observed play would be selected under a frozen static-equity choice model improves held-out predictive log score for the true leave over the hypergeometric unseen-tile prior.
+
+**Mechanism and limits:** Enumerate every possible leave tile from the exact unseen multiset after subtracting the observed play. For each candidate leave, reconstruct the candidate rack and compute the observed-play likelihood under a frozen `softmax(static_equity / 4)` over all legal plays. Normalize prior times likelihood. The only label is the actual one-tile leave captured after Macondo chooses; use it for offline scoring only. This extends M615's fixed T4 play likelihood to hidden-rack inference, but does not reuse M615 games, labels, or outcomes. Richards and Amir's 2007 Scrabble paper motivates this transfer; its TWL06/Quackle 0.91 result is not evidence for current NWL23/Macondo. See `experiments/M-628_post_disposition_research_slate.md`.
+
+**Design routing:** Reserve fresh NWL23 seeds 20270733-20270752 for development and 20270753-20270772 conditionally for independent confirmation. Freeze the one-tile-leave eligibility rule, posterior and baseline, scorer, runtime, and split before collection. Development requires >=15 complete game groups and >=50 eligible six-tile plays; if unmet, do not open confirmation. Use game-cluster mean log-score gain, fixed 20,000-resample bootstrap, and a prespecified advancement threshold in the M629 preregistration. This is a belief-prediction diagnostic, not strength evidence.
+
+**Preregistration:** `ai-vault-scrabble/AI_Vault/experiments/M-629_action_conditioned_rack_posterior_preregistration.md`. Seeds are reserved in `docs/plan/benchmark-seeds.md`. Development requires >=15 complete game groups and >=50 eligible six-tile plays; advancement requires >=+0.02 nats per play. Independent confirmation requires the game-cluster 95% lower endpoint >+0.02. This is a belief-prediction diagnostic, not strength evidence.
+
+**Disposition:** Development collection completed with 20 games/513 turns and replay, rack-label, legality, and tile-integrity checks passed. Only 6 eligible six-tile plays occurred across 4 games, below the 50-play/15-game minimum. The six-play negative statistic is descriptive; no inference on the model. Do not collect confirmation seeds 20270753-20270772; retire them unused. Belief-state family streak is 1. No strength or production change. See `M-629_action_conditioned_rack_posterior_results.md`.
+
+### Task M-630: score-margin-conditioned tail utility
+
+**Status:** Implementation correctness passed; screen disposed as infeasible after the two-hour combined timeout. Arm A completed, Arm B remained partial; no outcomes opened and no strength inference. See `M-630_screen_feasibility_disposition.md`.
+
+**Primary family:** Evaluation, utility, and learned value/policy models. M629's Belief-state family streak was 1; M630 changes family.
+
+**Hypothesis:** Use empirical lower-quartile CVaR when public normalized score margin is at least +1, upper-quartile CVaR at most -1, and mean spread between those bands. The frozen public score-state normalization reuses EX-223's `sigma=max(12,18+8*sqrt(unseen))` and 8-point tempo adjustment; tail alpha=.25 and 16-sample eligibility reuse EX-253's definitions without retuning.
+
+**Selection correction:** The initial M630 quality-diverse candidate choice was withdrawn before preregistration. M-278/EX-262 already implemented and tested feature-diverse root representatives; its confirm was inconclusive/no adoption (-42.60 treatment-control spread, approximate 95% CI [-109.6,+24.4]) and compute matching failed. Do not retune or relabel that mechanism. The fresh three-family reselection slate selects tail utility. See `M-630_reselection_after_EX262_audit.md` and the immutable `M-629_post_disposition_research_slate.md`.
+
+**Prior-work audit:** EX-253's unconditional lower-tail CVaR confirm was ambiguous; EX-223's W/D/L objective confirm was ambiguous; EX-198's linear margin bias was falsified; M626 was inconclusive. M630's only claimed distinction is its frozen state-conditioned direction switch. See `M-630_tail_utility_prior_work_audit.md`; if implementation requires tuning from those outcomes, withdraw before collection.
+
+**Preregistration:** `ai-vault-scrabble/AI_Vault/experiments/M-630_score_margin_tail_utility_preregistration.md`. Five paired screen seeds 20270773-20270777; 10 paired confirmation seeds 20270778-20270787 only if frozen screen gates pass. Same-seed pairing is a blocking device, not CRN. Exploration uses the 6,000ms court and cannot clear the official EX-182 rung. Do not use M626, M628, M629, EX-223, or EX-253 outcomes for tuning or pooling. Keep M621 held-out sealed.
+
+**Seed reservation:** The ledger reserves screen seeds 20270773-20270777 and conditional confirmation seeds 20270778-20270787. No other use, replacement, or pooling.
+
+**Correctness evidence:** Rust release tests 89/89; targeted M630 objective/state-band tests 13/13; dashboard, M630, and depth-2 compatibility tests pass. The full Python suite completed at 100% with one skip and no failures after rebuilding the release extension. The frozen 31-input screen started, but `MACONDO_CGP_BOT_TIMEOUT_SIM=1200` allowed the five-game control arm alone to consume most of the two-hour paired cap. The collector stopped during treatment, preserved artifacts, and did not run analysis. This is feasibility evidence only; scores and game outcomes remain unopened.
+
+**Disposition:** Screen timed out; retire seeds 20270773-20270787 (20270773-20270777 launched, 20270778-20270787 unused). Do not inspect, retry, replace, or pool these outcomes. No strength, default, champion, or EX-182 inference. The helper timeout function uses seconds; M630's 1200-second setting differs from the recent 12-second court. See the feasibility disposition and M631 slate.
+
+### Task M-631: corrected-runtime repeat of the score-margin tail-utility screen
+
+**Status:** Screen gates passed; conditional confirmation failed before the first game due to an incompatible global Python/native-extension import. No strength inference. See `M-631_confirmation_runtime_failure.md`.
+
+**Primary family:** Evaluation, utility, and learned value/policy. M630/M631 make the consecutive substantive family streak 2; after M631 disposition, the next hypothesis must use a different primary family. The same-family exception is documented in `M-631_reselection_after_M630_feasibility.md` and is based on the verified timeout-unit feasibility failure, not outcome data.
+
+**Hypothesis/mechanism:** Repeat the unchanged M630 margin-conditioned lower/upper empirical CVaR objective against spread selection. Change only the helper timeout context to the recent 12 seconds and use fresh seed blocks. The M630 paired strength hypothesis remains unadjudicated.
+
+**Design:** Five paired seeds 20270788-20270792, five games per arm, two-hour cap. Conditional confirmation seeds 20270793-20270802 are used only if the frozen screen gates pass. Every M630 seed is retired; no replacements, pooling, threshold changes, or outcome inspection.
+
+**Preregistration:** `M-631_margin_tail_utility_feasibility_preregistration.md`. **Selection slate:** `M-631_reselection_after_M630_feasibility.md`.
+
+**Screen disposition:** Five paired seeds completed under the 12-second helper context in 1,080.96 seconds. Integrity passed. Treatment-minus-control spread +17.6, paired t95 [-158.43,+193.63]; descriptive only. Tail activation was 28/28 clear states (100%); trial/time differences 0.87%/2.18%, passing compute match. All frozen continuation gates passed. See `M-631_screen_results.md`.
+
+**Confirmation disposition:** The freeze selected the global Python launcher and user-site `scrabble_native`, missing `last_depth2_root_movegen_ms`. Arm A failed on the first search turn; Arm B never launched; no panel JSON was created and the empty turn stream was preserved. After rebuilding `mitsake/.venv` with `maturin develop --release`, the repository venv imports the required APIs. Retire all conditional seeds 20270793-20270802; do not rerun, replace, pool, or inspect outcomes. No default/champion/EX-182 change.
+
+**Next action:** Follow the three-family slate `M-631_post_disposition_research_slate.md`; M632 is selected in Data/opponent characterization to test phase-conditioned T4 action likelihood on fresh game-grouped training/validation data. The source audit found persistent SMC, generic CRN, and exact-search drafts were previously covered and withdrew them before implementation. M632 is preregistered in `M-632_phase_conditioned_choice_preregistration.md`; fresh development seeds are now reserved. Freeze the repository venv executable with native API preflight before collection.
+
+### Task M-632: phase-conditioned opponent choice policy
+
+**Primary family:** Data, opponent characterization, empirical behavioral models. This changes family from M630/M631 Evaluation/utility streak 2; M632 starts a new family sequence.
+
+**Hypothesis:** Macondo v0.13.9's probability of selecting a legal play from `softmax(static_equity / T)` varies with public bag-size phase. A small frozen temperature map selected only on training games will improve game-weighted held-out action log score over fixed T4, while maintaining frozen support/calibration criteria.
+
+**Selection slate:** `M-631_post_disposition_research_slate.md`. **Preregistration:** `M-632_phase_conditioned_choice_preregistration.md`. M632 is prediction-only and cannot authorize a search default, strength claim, EX-182 advancement, or champion change. All M631 confirmation seeds 20270793-20270802 are retired. Development seeds 20270803-20270842 are reserved; confirmation seeds 20270843-20270862 are conditional only.
+
+**Implementation status:** M632 freeze and collector scripts now require the exact repository virtualenv, verify native exports, hash the actual imported binary extension, and isolate panel output. The scorer verifies game/seed/terminal coverage, rack isolation, tile conservation, unique move replay, and game-group separation; training-only temperature selection is fixed to the preregistered grid. `py_compile` and deterministic scorer/runtime self-checks pass. No historical game outcomes were used for fitting.
+
+**Development disposition:** The frozen 40-game block completed in 1,203.39s and integrity passed. Training selected T6 for bag>=10 and T4 for bag<10. On the disjoint 20-game validation split, phase-model minus fixed-T4 action log likelihood was +0.1495 nats/play (95% game-cluster bootstrap CI [+0.0137,+0.3067]); all support, mean, and lower-bound advancement gates passed. Top-K support is recorded as a descriptive secondary metric. See `M-632_development_results.md`; this is not strength evidence.
+
+**Confirmation disposition:** The independent 20-game block completed in 580.14s. With the frozen T6/T4 map, held-out log-likelihood gain was +0.1895 nats/play (95% game-cluster CI [+0.0811,+0.3080]); high/low phase support was 173/55 plays across 20 games each. All confirmation gates passed. Top-K action coverage was 46.1%/58.8%/70.6% at K=4/8/16. See `M-632_confirmation_results.md`. This confirms action prediction only, not strategy or strength.
+
+### Task M-633: transfer phase-conditioned opponent choices into depth-2 replies
+
+**Status:** Complete; correctness passed and runtime feasibility failed. No seeds or strength panel.
+
+**Classification:** Runtime/correctness infrastructure prerequisite; not a substantive-family count. M632's substantive Data/opponent-characterization streak remains 1.
+
+**Hypothesis:** Sampling a reply from full-support static-equity softmax using M632's frozen public phase map (T6 for bag>=10, T4 below 10) will make Mitsake's depth-2 opponent response closer to confirmed Macondo action behavior and may improve strength against pinned Macondo at matched compute.
+
+**Disposition:** Fixed stream forwards numeric `depth2_reply_tau`; opt-in phase mode uses T6 at projected public bag>=10 and T4 below 10. Python bridge tests, Rust phase-boundary tests, four frozen 100,000-draw full-support distribution conditions, and native integration smoke passed. Exact M603 12-position T4 replay reduced median runtime by 23.37% (ratio 0.76633), with all 12 fixtures faster; the frozen gate requires >=25% and >=8/12. Runtime gate failed. No M634 strength panel is allowed under this stream treatment. See `M-633_streaming_reply_bridge_correctness_results.md`, runtime freezes/results, and 11-check audit. No default/champion change.
+
+**Selection evidence:** M632's fixed phase map was independently confirmed at +0.1895 nats/play, 95% game-cluster CI [+0.0811,+0.3080]. M602's fixed-T4 response policy was harmful on its small screen with compute mismatch; M603's streaming sampler narrowly missed its isolated runtime gate. These are explicit risks. Preserve both results; M633 is a new transfer test, not a reversal of M602.
+
+**Preregistration:** `M-633_streaming_reply_bridge_correctness_preregistration.md`. **Source audit:** `M-633_stream_tau_bridge_source_audit.md`.
+
+### Task M-634: phase-likelihood hidden-rack posterior prediction
+
+**Status:** Complete; cohort infeasible; labels unopened. Seeds 20270863-20270882 retired.
+
+M634 completed 20 fresh games but stopped label-blind at 14/20 low-phase eligible groups, below the 15-group minimum; high phase was 20/20. It performed no posterior calls and did not access rack labels for scoring. Public replay passed. No Brier estimate or hypothesis inference. Preserve the 37-input freeze, collection/panel/turns/log, label-blind selection artifact, 44-check feasibility audit, and results report. No replacement states or seeds.
+
+### Task M-635: fresh phase-likelihood rack-posterior test
+
+**Status:** Collection incomplete; seeds 20270883-20270922 retired; hypothesis unadjudicated.
+
+M635 was the documented same-family exception selected after the three-family slate: M634 established only that the registered low-phase selector yields 14/20 groups, while M632's confirmed phase action model still leaves its rack-inference transfer untested. The frozen 40-game collection stopped at 425.78s during seed 20270897 after 14 complete games and 21 partial-game turn rows. Macondo v0.13.9 `SIMMING_BOT` hit its frozen 12-second context deadline and panicked in `endGameBest`; panel JSON was not produced. The predictor and scorer were not run. Retire all seeds 20270883-20270922; preserve raw partial artifacts; no retries, replacements, pooling, rack-posterior inference, or strength claim. See `M-635_phase_likelihood_rack_posterior_results.md`. The Belief-state streak remained 2 through M635; M636 changed to Compute-allocation.
+
+See `M-635_research_diversity_slate.md`, `M-635_phase_likelihood_rack_posterior_preregistration.md`, and `M-635_phase_likelihood_rack_posterior_results.md`. No default/champion/EX-182 change.
+
+### Task M-636: pilot-adaptive paired root-world sampling
+
+**Status:** Complete; synthetic mechanism gates pass; no Scrabble strength inference.
+
+**Primary family:** Compute allocation, sampling, and metareasoning. This changes from M635's Belief-state streak 2; the Compute family streak is now 1.
+
+The three-family M636 slate selected a bounded common-random-number test. The initial runner block 6360001-6360009 was retired after a cell/metric key collision; no raw output or outcome summaries were analyzed. Under the documented correction amendment, a fresh frozen block 6360010-6360018 ran all nine covariance/gap cells (100,000 replicates each); integrity audit passed 9/9. Positive-covariance regret reduction was 54.39%-60.42%, with paired 99% intervals below zero in all three gaps. Zero/adverse safety gate passed. Exploratory adverse breakdown: treatment chose the runner-up more often but lower-ranked actions less often. See `M-636_paired_root_world_sampling_results.md` and raw/audit artifacts. No production/default/champion/EX-182 change.
+
+### Task M-637: legal-state paired-world covariance and marginal audit
+
+**Status:** Complete; cohort infeasible before value evaluation.
+
+**Primary family:** Compute allocation, sampling, and metareasoning (streak 2). The M637 slate compared three distinct families and selected a fresh legal-state audit to satisfy M636's explicit transfer requirement. All 32 fixed local self-play games completed, but the preregistered 4-12 legal-play selector found zero states. It stopped before a root freeze, sampled racks, or native value calls. Preserve the 13-input implementation freeze, public-only empty cohort, and 5-check feasibility audit. Retire the entire local game seed block; do not relax the selector or replace states. The M636 actual-Scrabble transfer remains untested. No Macondo seeds, strength inference, or production change. Compute-allocation streak remains 2; next substantive family must differ.
+
+See `M-637_post_M636_research_slate.md`, `M-637_legal_state_paired_world_covariance_preregistration.md`, and `M-637_legal_state_paired_world_covariance_results.md`. No M635 artifacts or seeds are inputs; no default/champion/EX-182 change.
+
+### Task M-638: early high-phase action-likelihood rack posterior
+
+**Status:** Complete; fresh seeds 20270923-20270962 spent and retired; predictive gate passed, with no strength claim.
+
+**Primary family:** Belief state, rack inference, hidden-information modeling. M637 left Compute-allocation streak 2, so M638 changes family and begins a new Belief-state streak.
+
+The M638 three-family slate selects the still-unadjudicated M632-to-rack-posterior transfer in the high-bag phase only. M632 confirmed T6 action prediction for bag>=10; M634 had 20/20 high-phase selector coverage but stopped on low-phase infeasibility. M635 never ran prediction/scoring and its helper panic occurred near the endgame. M638 uses a fresh fixed 40-game cohort, max 16 plies/game, first eligible high-phase state only, and requires >=30 game groups before any posterior calls. Compare unchanged T3 control with frozen M632 T6 using identical 64-particle proposals and 500ms caps. Freeze public predictions before opening rack labels; retain the 95% Brier, 75% compute, and uniform-calibration gates. Any helper timeout/panic retires all seeds. No M635 data/labels or strength inference.
+
+- [x] Freeze 29 source/runtime/opponent inputs before collection; compile all four dedicated scripts and verify pinned opponent interface.
+- [x] Collect 40/40 fresh Macondo games at 16 plies with no helper failure (760.01s); retire seed block after use.
+- [x] Public replay passed all 640 turns; label-blind selector retained 39 states/39 game groups; T3/T6 prediction vectors frozen before labels.
+- [x] Rack labels verified against replay; primary Brier difference -0.00023637, game-cluster 95% CI [-0.00034647,-0.00013222], update fractions .9487/.9231, uniform guardrail passed.
+- [x] Disposition: high-phase predictive gate passed; no strength, default, champion, or EX-182 claim. Belief-family streak = 1; route M639 using fresh EX-182 data.
+
+See `M-638_post_M637_research_slate.md` and `M-638_early_high_phase_rack_posterior_preregistration.md`. No default/champion/EX-182 change.
+
+### Task M-639: phase-aware posterior in depth-2 search
+
+**Status:** Collection incomplete at the frozen 7,200-second control-arm cap; full seed block retired. No strength inference. See `M-639_phase_aware_posterior_search_results.md`.
+
+**Primary family:** Belief state, rack inference, and hidden-information modeling. M638/M639 make the consecutive substantive family streak 2. The M639 hypothesis remains unadjudicated because its frozen panel did not produce paired data.
+
+The control arm produced eight complete games and one partial in 7,200.36 seconds under the frozen 1,200-second helper context. Treatment never started. Preserve the partial trace but do not score it, restart the panel, change the helper budget, or reuse/replace seeds 20270963-20270982. No default, champion, EX-182 baseline, or promotion status changed.
+
+**Next route:** M639's three-family post-disposition slate selects M640 in Data/opponent characterization to test a held-out leave-value coefficient in Macondo action likelihood. M615's overlapping score/equity policy mixture was withdrawn before preregistration. M632 source audit confirms legal move scores and equities can be replayed, and NWL23 equity minus score yields the leave term. Freeze a fresh game split, gamma grid, coverage, and compute gates before implementation or collection. Fresh Macondo seed begins at 20270983. See `M-640_post_M639_research_slate.md`. No M640 seeds are reserved.
+
+### Task M-640: leave-value coefficient for opponent action likelihood
+
+**Status:** Complete; development predictive gate passed, independent confirmation inconclusive. Seeds 20270983-20271062 are spent and retired.
+
+**Primary family:** Data, opponent characterization, empirical behavioral models. M640 changes family from Belief state/rack inference, whose streak is 2.
+
+The M632 source audit confirmed that the scorer replays every legal move from the observed acting rack and stores move score and static equity; on NWL23's KLv2 path, equity minus score isolates leave value. M615's finite score/equity archetype mixture missed its registered advancement gate, so M640 tested a materially different continuous leave-value coefficient in `softmax((score + gamma * leave_value)/6)`, with T6 and gamma=1 as the fixed baseline.
+
+**Disposition:** Development selected gamma=1.25 and passed validation (+0.04678 nats/play; 95% game-cluster CI [+0.00531,+0.09572]). Independent confirmation gave +0.02369 nats/play but its 95% interval [-0.01139,+0.06283] crossed zero. Registered status is `INCONCLUSIVE_OR_INFEASIBLE`: neither confirmed nor falsified. Integrity passed on 149 eligible plays from 20 held-out games; no rack-inference, strategy, or strength claim. No gamma integration or default/champion/EX-182 change. Seed blocks 20270983-20271042 and 20271043-20271062 are spent and retired; next fresh Macondo seed 20271063. See `M-640_development_results.md` and `M-640_confirmation_results.md`.
+
+**Next route:** M640's primary family was Data/opponent characterization (streak 1). Select M641 from a documented slate spanning at least three distinct mechanism families; record family lineage before preregistration. The policy requires a different family after two same-family experiments. No M640 rerun, coefficient retune, seed replacement, or confirmation pooling.
+
+Preregistration: `M-640_leave_value_choice_preregistration.md`. Seed ledger: `M-640_seed_reservation.md`.
+
+### Task M-641: independent fixed leave-value replication
+
+**Status:** Complete; fixed-gamma action-prediction replication passed. Seeds 20271063-20271142 are spent and retired.
+
+**Primary family:** Data, opponent characterization, empirical behavioral models. M640/M641 make this consecutive-family streak 2; after M641 disposition, M642 must use another primary family.
+
+M640's independent confirmation point estimate passed the +0.02 nats/play gate, but the 95% game-cluster CI crossed zero. The M641 three-family slate compares (A) fixed-coefficient independent replication, (B) real-root pilot-adaptive paired sampling, and (C) information-set search. Select A for its high information value and bounded cost. Freeze gamma=1.25, temperature 6, all M640 metric/integrity definitions, and unchanged predictive gates. Collect 80 new 16-ply Macondo v0.13.9 games on seeds 20271063-20271142; 12-second helper, 7,200-second cap, no interim inspection, no retune, no M640 data reuse, no replacement or pooling. Even a pass is action prediction only.
+
+- [x] Record the three-family slate, external source notes, preregistration, and seed reservation.
+- [x] Prepare dedicated collector, scorer, and runtime/source freeze scripts; `py_compile` passes.
+- [x] Freeze 28 source/runtime inputs; collect 80/80 games in 1,437.28s; all games reached 16 plies.
+- [x] Replay/integrity passed 1,280 turn rows, 587 eligible choices/80 games, zero rack leaks; fixed gamma=1.25 gain +0.02613 nats/play, 95% game-cluster CI [+0.00133,+0.05306].
+- [x] Archive result; route M642 to Belief-state family under the post-disposition three-family slate.
+
+See `M-641_post_M640_research_slate.md` and `M-641_leave_value_replication_preregistration.md`. No default/champion/EX-182 change.
+
+### Task M-642: action-likelihood transfer to hidden-rack posterior
+
+**Status:** Closed after integrity-valid M642 collection and scoring. The predictive gate failed and the result is inconclusive; no production or strength change.
+
+**Primary family:** Belief state, rack inference, hidden-information modeling. This changes family from the completed Data streak of 2, as required by the diversity policy.
+
+Test whether M641's independently replicated `softmax((score + 1.25 * leave_value)/6)` action likelihood improves held-out rack-composition prediction when multiplied by a public unseen-tile prior. The source audit found that the current updater implements only equity softmax in scalar, batched-native, and deadline-budgeted paths; prepare an opt-in treatment and parity/runtime feasibility check without changing defaults. Compare with gamma=1 under identical particle proposals and compute budgets; use fresh NWL23 Macondo games from seeds 20271143-20271222.
+
+- [x] Preregister M642 and reserve 80 fresh seeds; freeze the rack selector, label opening, and Brier gates.
+- [x] Audit scalar, batched-native, and deadline-aware likelihood paths.
+- [x] Implement opt-in leave-weighted native likelihood, Python bridge, and updater parameter; keep default gamma=1.0.
+- [x] Verify scalar/batch/budgeted parity, gamma=1 compatibility, unsupported actions, determinism, and 64-particle runtime.
+- [x] Create and validate the implementation/source freeze before collection.
+- [x] Collect the complete frozen 80-game block and validate the public replay.
+- [x] Freeze 78 label-blind paired predictions before rack-label scoring.
+- [x] Score once under the frozen Brier/bootstrap gates; preserve the prelabel manifest correction.
+- [x] Archive the inconclusive result and route M643 from a three-family slate.
+
+M641 games/outcomes cannot be reused. A predictive pass does not establish better moves or strength and does not authorize production integration.
+
+M642 seeds 20271143-20271222 are spent and retired; next Macondo seed 20271223. Do not tune gamma or particle settings on M642 rack labels. See the result report, decision, correction note, and artifacts.
+
+## M643: protected-core Pareto fringe for root action support
+
+**Status:** Disposed incomplete due to the registered full-action oracle exceeding the 1,800-second budget. The hypothesis is unadjudicated; no engine/default/champion change.
+
+**Primary family:** Root candidate generation and action support (streak 1). M642's Belief family ended at streak 1.
+
+Test a 12-action candidate set that protects the top eight equity-ranked members of the current E4+S8 slate, then fills four slots from a continuous Pareto frontier over score, static equity/leave, and board exposure. Compare its best action under a frozen sampled-rack immediate-reply oracle with the current 12-action E4+S8 shortlist on fresh legal high-branching NWL23 positions. This changes M612's fixed-cell replacement rule: the current top-eight core is protected, and only the remaining four slots are replaced. Diagnostic only; fresh-state mechanism evidence does not establish match strength.
+
+- [x] Compare Root candidate generation, Compute allocation, and Search structure families; select Root candidate generation.
+- [x] Preregister the frontier, public state selector, rack-world oracle, simple-regret metric, local seeds, and falsification gates.
+- [x] Implement public-only state generation, Pareto shortlist, and full-action one-reply oracle; focused selector tests pass.
+- [x] Freeze sources and the 64-state cohort before oracle values; cohort minimum passed with 64 distinct games.
+- [x] Execute under the hard cap; one state completed in 81.21s. The 64-state workload projects to 13,573.6s, so stop rather than weaken the oracle or subset states.
+- [x] Preserve the single-state partial output without analyzing its values; archive as computationally infeasible, not a mechanism result.
+- [x] Route M644 to exact reply-argmax parity and runtime feasibility audit before any fresh-seed candidate-support follow-up.
+
+See `M-643_post_M642_research_slate.md`.
+
+Do not rerun M643 state seeds or inspect its partial outcome values. Details and hashes are in `M-643_protected_core_pareto_fringe_results.md` and `M-643_partial_run_disposition.json`.
+
+## M644: exact top-equity reply evaluator feasibility
+
+**Status:** Closed; exact parity passed, speed gate failed. Infrastructure-only; substantive-family streak unchanged.
+
+M644 completed on the frozen 12 fixtures. Full legal Python/Rust identity parity and native rank-one action/value parity passed 12/12, but median speedup was only 1.213x versus the 5x gate. The ranker materializes and sorts all legal moves. Archive: `M-644_exact_reply_argmax_results.md`; do not tune or repeat on its fixtures.
+
+## M645: streaming exact best-equity reply feasibility
+
+**Status:** Closed incomplete; combined exact parity failed on fixture 6 and the runner stopped. M643 remains unadjudicated.
+
+- [x] Freeze 12 fresh fixtures and source/runtime hashes before evaluation.
+- [x] Run once; five fixtures passed, sixth failed the combined identity/value gate; remaining fixtures not run.
+- [x] Preserve partial timings and outcome state without retries; archive a possible, unconfirmed tie-order diagnosis.
+- [x] Route M646 through a three-family slate; algebraic cancellation preserves the registered primary paired endpoint while eliminating the full-action reference.
+
+See `M-645_streaming_exact_reply_results.md`. Do not rerun or replace seeds 64510001-64510012.
+
+## M646: protected-core Pareto fringe with exact paired shortlist comparison
+
+**Status:** Closed inconclusive; all 64 states evaluated, primary improvement gate failed. Root candidate support streak reached 2.
+
+The common full-action optimum cancels exactly from treatment-minus-control regret. Evaluate only the unique union of both 12-action shortlists, at most 16 actions/state, using identical eight opponent-rack worlds. Primary endpoint and gates remain identical to M643. No absolute regret claim; no M643/M645 data or seeds reused.
+
+- [x] Compare Root candidate support, Compute allocation, and Runtime batching; select paired shortlist exact comparison.
+- [x] Preregister exact cancellation, fresh-state selector, paired worlds, bootstrap, gates, and compute bound.
+- [x] Implement selector/oracle/analyzer and focused identity/core/cancellation tests; 5 tests pass.
+- [x] Collect 64 fresh public states from 64 distinct games; freeze sources/cohort before rack-world values.
+- [x] Run the paired shortlist oracle in 292.21s; 6,392 reply evaluations, 98.76% fewer than M643's full-action estimate.
+- [x] Analyze once by game cluster: D=0 in all 64 states, 95% CI [0,0]; primary gate failed, comparative harm guardrails passed, interval spans zero so mechanism is inconclusive.
+- [x] Archive the result and route next to a different family under the streak-2 guardrail.
+
+See `M-646_paired_shortlist_results.md` and `M-646_decision.md`. Do not tune on M646 states or reuse its seeds.
+
+## M647: sequential-halving allocation of opponent-rack worlds
+
+**Status:** Closed before rack-world evaluation; public cohort passed, but the fixed 12-arm allocation was infeasible at the first state's eight-action E4+S8 pool. Compute-allocation streak is 1; mechanism untested.
+
+Primary family: Compute allocation, sampling, and metareasoning. Compare uniform eight-world evaluation of each E4+S8 action with a 96-call sequential-halving schedule. Select moves before 32 independent held-out rack worlds, evaluate both selected moves on common held-out worlds, and bootstrap by game. No M643/M645/M646 outcomes or seeds may be used.
+
+- [x] Compare Compute allocation, Belief state, and Search structure families; select sequential halving.
+- [x] Preregister the fixed equal-call allocation, held-out metric, gates, seeds, and resource cap.
+- [x] Collect 32 public states; the pre-value E4+S8 width audit stopped at state 1 (k=8), so no rack worlds were sampled.
+- [x] Archive as fixed-width infeasible, retire all M647 seeds, and preserve the compute-allocation hypothesis as untested.
+- [x] Preregister M648 with a width-conditional 8k equal-call schedule on fresh seeds.
+
+## M648: width-conditional sequential-halving allocation
+
+**Status:** Closed with evidence against the registered sequential-halving schedule. All 32 games completed; Compute-allocation family streak reached 2.
+
+Keep the E4+S8 selector but support its realized width k=8-12. Uniform control and sequential-halving treatment each receive exactly 8k training action/world evaluations; select before independent held-out rack worlds and compare held-out utility. This is a protocol repair for M647's pre-value width failure, with fresh seeds and no M647 data reuse.
+
+- [x] Implement allocation schedule for k=8-12; focused tests verified exact budgets for every width.
+- [x] Collect/freeze 32 fresh states from 32 games and freeze per-state E4+S8 manifests before rack worlds.
+- [x] Run equal-budget training and independent held-out evaluation in 181.36s; all widths passed integrity.
+- [x] Analyze once: mean -0.1412 points, 95% CI [-0.3866,0]; preregistered evidence-against condition met.
+- [x] Archive result and route away from Compute allocation after streak 2.
+
+See `M-648_sequential_halving_results.md` and `M-648_decision.md`. Do not retune on M648 states or reuse its seeds.
+
+## M649: phase-conditioned opponent reply policy
+
+**Status:** Complete. The frozen screen passed integrity but was inconclusive; do not run the conditional confirmation.
+
+Primary family: Opponent action/reply policy, changing family after Compute-allocation streak 2. The existing phase-conditioned softmax reply uses temperature 6 when the projected bag is >=10 and 4 otherwise; it does not use gamma=1.25. M632/M638/M641 are predictive evidence only. This fresh max-score comparison passed integrity but was inconclusive (-52.9 paired points; t95 [-189.6,+83.8]); the conditional confirmation did not pass. See M649 preregistration/results/decision. No temperature tuning or M649 outcome reuse.
+
+- [x] Compare Opponent reply policy, Belief state, and Search structure in the three-family slate; select reply policy.
+- [x] Audit the current EX-182 harness, constraints, and native mode dispatch; correct the slate's gamma=1.25 mismatch.
+- [x] Preregister paired seeds, compute/time budgets, quality floors, continuation gate, and confirmation rules.
+- [x] Implement/freeze the integrity analyzer; focused Python/native path checks pass and the 18-file input freeze verifies.
+- [x] Run both frozen paired panels; integrity passed and primary analysis ran once after the complete panels.
+- [x] Archive the inconclusive outcome, resource diagnostics, source freeze, and seed disposition; route the next hypothesis through a fresh diversity slate.
+
+## M650: persistent joint rack/style belief
+
+**Status:** Complete; exact component checks passed, predictive integration failed the registered runtime gate. No external Macondo seeds or rack labels were collected.
+
+Primary family: Belief state, rack inference, and hidden-information modeling (streak 1). Maintain game-level posterior weights over fixed action-likelihood styles while propagating hidden-rack particles through known plays and unknown without-replacement refill draws. Marginalize the fixed finite style set exactly for each rack trajectory. This is structurally different from M642's one-action fixed-gamma posterior transfer. Use no M641/M642/M649 outcome labels for tuning and no M649 seeds.
+
+- [x] Compare Search, Belief, and Compute families in the post-M649 slate; select joint rack/style belief.
+- [x] Audit the existing persistent rack filter and preregister exact-state/transition and conditional predictive gates; no external seeds reserved.
+- [x] Implement and test a standalone log-space finite-style marginalization primitive; preserve current defaults.
+- [x] Run exact style-sequence and tiny without-replacement mass fixtures; all five pass and are archived.
+- [x] Integrate the style posterior into persistent rack particles; the exact two-action joint fixture, resampling propagation, and native multi-style parity passed focused checks.
+- [x] Run the frozen runtime pilots and close after the first valid state exceeded 1.2s/update in all three variants (4.164s, 11.913s, 12.240s). Do not reserve conditional Macondo cohort or integrate into SearchAgent.
+- [x] Preserve the retired-seed reuse deviation; exclude the invalid 12.774s repeat. Keep source primitives as opt-in research stepping stones; defaults and champion unchanged.
+
+## M651: persistent opponent-model uncertainty matrix diagnostic
+
+**Status:** Complete; deterministic fixture gate passed. Archive retained as a diagnostic only.
+
+Primary family: Opponent action/reply policy (family streak 1); secondary: Search/decision rule. Compare fixed-prior posterior-predictive action values against candidatewise worst-case values on hand-calculated finite payoff tables. This tests a difference in risk criterion only; neither is presumed superior, and no strength or Scrabble-state inference follows.
+
+- [x] Compare three distinct candidate families; select the matrix diagnostic without using M649 outcomes to set its model support, prior, or thresholds.
+- [x] Preregister disagreement/control matrices, exact expected outputs, resource cap, contamination policy, and falsification conditions.
+- [x] Implement an isolated pure decision helper; do not connect it to SearchAgent or defaults.
+- [x] Run the focused eight-test suite; both exact fixtures and input validation passed. Acknowledge that the initial test preceded the source hash freeze; preserve the deviation and perform a frozen-input rerun.
+- [x] Freeze implementation/tests and rerun the focused suite; archive output, results, and decision. The pre-freeze initial run is documented as a sequencing deviation, not independent confirmation.
+
+## M652: matched-budget court fairness audit and proposal
+
+**Status:** Complete. Read-only audit, proposal, and historical-evidence correction archived; no panel preregistered or launched. The proposed 1.2s court is withdrawn as a next action because prior M523-M527/M572 work already covers it and identifies a known endgame failure.
+
+Primary family: Runtime, correctness, and measurement infrastructure (audit-only; does not advance/reset the substantive family streak). The fresh three-family slate selected a forensic comparison of EX-182 and M649 compute accounting, with a proposal for a separately preregistered, equal per-decision compute court. Retain EX-182 unchanged as the historical promotion comparator. Do not modify its court, thresholds, seeds, or defaults, and do not launch a panel.
+
+- [x] Read the active exploration policy and rung-13 court specification.
+- [x] Audit M649 per-agent turn wall time, thread settings, helper watchdog versus internal deadline, and harness wall residual.
+- [x] Record missing CPU-time evidence, source-level timeout behavior, risks, and concrete preflight gates for a future separate court.
+
+## M653: game-level bounded search-credit bank
+
+**Status:** Complete; ledger arithmetic and 14 focused tests passed. M649's 240 historical decision times were replayed for resource accounting only: 31 hypothetical zero-cap turns across 7/20 games, maximum zero-cap run 9; full decision wall exceeded the issued cap in 89/240. Because M649 uses another policy and does not isolate the existing cap-metered interval, bank feasibility is unresolved. No SearchAgent integration, strength inference, seed use, or default change. Primary family Compute, streak 1. See `M-653_game_level_search_credit_bank_results.md`.
+
+**Next:** M654 resolved the cap-meter timing interval with local instrumentation; it did not validate a game-level budget bank on representative positions. M649 has no per-turn cap-meter values and must not be retroactively imputed. Choose the next substantive hypothesis from a fresh three-family slate before any new algorithm. Current Compute-family streak = 1. EX-182 and all promotion gates remain frozen; M653/M654 used no Macondo seeds.
+
+## M654: depth-2 cap-meter timing diagnostic
+
+**Status:** Complete; exact Rust cap-meter elapsed telemetry is exported through `SearchStats.to_dict()`. Release build and 8 focused tests passed; fixed-fixture moves/counters match the pre-change baseline at zero/high caps. Ten-run timing sample is diagnostic only. No game-level bank integration, Macondo panel, strength claim, or default change. Full result and deviations: `M-654_cap_meter_timing_diagnostic_results.md`.
+
+**Next:** M655's fresh slate selects a prospective legal-root fixed-total-cap test of the game-level credit bank. No seed is reserved, no Macondo outcome is reused, and no EX-182 panel is authorized. The primary family will be Compute, so the next substantive experiment must use a different family.
+
+## M655: game-level fixed-total-cap search-credit test
+
+**Status:** Complete. First held-out run invalidly used Python fallback; preserve and supersede it. Corrected retry1 Rust run passed integrity but completed 1.303x full trials against the preregistered 1.5x threshold, and two of five sequence ledgers ended in small debt. The registered controller failed its resource mechanism gate. No playing-strength claim, Macondo seeds, EX-182 panel, default, or champion change. Compute-family streak = 2. See `M-655_game_level_credit_bank_results.md`.
+
+## M656: corrected selection â€” square-token value model feasibility
+
+**Status:** The original online reply-style posterior selection was superseded before preregistration after a prior-artifact audit found direct overlap with M615/M650. The exact low-bag alternative overlaps existing opt-in `depth2_peg1_preendgame` work and public MAGPIE PEG. The corrected three-family slate selected an independently implemented square-token transformer with outcome-conditioned spatial heads. Its synthetic T4 resource pilot passed all four frozen gates: 658.65 examples/s, 0.947x value-only throughput, 22.98ms batch-50 p95, 616.7MB peak memory; finite gradients and outputs; cleanup confirmed. One first attempt failed before metrics during result packaging and is preserved; a single correction-only rerun passed. This demonstrates resource feasibility only, not training quality or strength. No Macondo data/seeds, defaults, champion, EX-182, or ladder changes. See `M-656_transformer_feasibility_results.md`.
+
+**Family status:** M656's synthetic feasibility work and M657's collection failure/repair are infrastructure-only; M655 Compute streak remains 2. M657 generated no games or labels and did not test the Evaluation/value-model hypothesis. The full M657 seed block 20271228-20273227 is retired. The next new hypothesis requires the diversity policy's documented three-family slate and must use fresh preregistration and seeds.
+
+**Disposition:** Collection failed before autoplay because piped input was ignored by Macondo readline; exit code 0 was mistaken for success, and no data, labels, or model were produced. The runner was repaired and now rejects missing acknowledgment, game/seed mismatches, and empty turn logs. The full seed block is retired. See [`M-657_collection_runner_failure_disposition.md`](../ai-vault-scrabble/AI_Vault/experiments/M-657_collection_runner_failure_disposition.md). The substantive hypothesis remains untested; do not reuse its seeds or treat this as evidence about the model.
+
+**Next:** M658 has been selected by the fresh three-family slate, but remains unregistered. Preregister an independently authored, streaming/packed-data, scale-aware learned evaluator study with a bounded corpus/compute feasibility gate and a direct opt-in strength path. Reserve no seeds until the data representation, memory budget, resumable T4 training schedule, strength evaluator and frozen compute court are specified. If these cannot support an adequately sized corpus in bounded jobs, return to a new three-family slate before collecting data. M417's 808 transitions and consumed evaluation splits remain ineligible. No model defaults/champion change; any strength claim requires a separate equal-compute held-out court.
+
+## M657: game-grouped shared transformer and spatial auxiliary targets
+
+**Status:** Formally disposed after an invalid collection attempt before any game began. No training, labels, or hypothesis evidence. Seeds 20271228-20273227 are retired. The collector defect and corrected implementation are documented in [`M-657_collection_runner_failure_disposition.md`](../ai-vault-scrabble/AI_Vault/experiments/M-657_collection_runner_failure_disposition.md).
+
+**Next:** M658 was selected by the required three-family slate; preregister its scale-aware data/compute feasibility and direct opt-in strength path before any code or seed use. The M657 transformer hypothesis remains untested and its seed block cannot be reused.
+
+## M658 candidate: scale-aware learned evaluator
+
+**Selection status:** Selected from the three-family slate in [`M-658_post_M657_three_family_slate.md`](../ai-vault-scrabble/AI_Vault/experiments/M-658_post_M657_three_family_slate.md). Primary family Evaluation/value models; the substantive streak starts at 1 only when the mechanism is tested. Stage 0 was infrastructure-only; the substantive mechanism remains untested.
+
+**Evidence:** External source reports direct strength improvement from spatial heads, and M656 established synthetic T4 training feasibility. The local M657 design is rejected as underpowered for strength (2,000 games), and its seed block is retired. No large training corpus is present. Estimated 20M-example training cost is ~304 T4-hours for six passes, three paired initializations and two arms at M656's measured rate; a full-row 20M feature matrix exceeds available disk/RAM without a packed or streamed pipeline.
+
+**Status:** M658 Stage 0 corrected retry passed; both seed blocks 20273228-20283227 and 20283228-20293227 are retired. Corrected run: 10,000 games, exact ID/turn coverage, 586.693 games/s, 2,322.4268 raw bytes/game, 17.0447s, all frozen infrastructure gates pass. No outcomes were read; this does not advance the Evaluation family streak. See `M-658_stage0_retry1_data/pilot_result.json` and the result report.
+
+**First attempt:** invalid before game start: Macondo's source combines a Windows `filepath.Join` with URL-path paired-log naming, so the absolute output directory produced an invalid `games-C:\...` name. The validator rejected the run; no games/outcomes were read and seeds 20273228-20283227 are retired. Amendment and fresh block are in [`M-658_preregistration_amendment_windows_output_path.md`](../ai-vault-scrabble/AI_Vault/experiments/M-658_preregistration_amendment_windows_output_path.md).
+
+**M658 Stage 0B:** The frozen CPU inference feasibility sweep falsified the current 3.65M-parameter transformer for legal-candidate scoring: batch-64 p95 was 4.317s vs the preregistered 200ms gate. The 600s sweep ended incomplete at 616.28s because warm-up forwards were not cap-checked; the completed batch-64 gate remains valid evidence against this configuration. No game data or labels were read. See `M-658_cpu_inference_feasibility_results.md` and the frozen JSON; preserve the incomplete run.
+
+## M659: factorized state/action value evaluator feasibility (complete; infrastructure only)
+
+**Selection:** The post-M658 three-family slate selects Evaluation/value models, changing from full per-action transformer inference to one root-state encoding plus compact action-conditioned scoring. Family streak remains Compute 2 until a playing mechanism is actually tested. See [`M-659_post_M658_cpu_inference_three_family_slate.md`](../ai-vault-scrabble/AI_Vault/experiments/M-659_post_M658_cpu_inference_three_family_slate.md).
+
+**Result:** Final corrected freeze v9 passes the CPU gate: 41 active positions across eight local NWL23 games; exact native/Python play parity; 160,951 parameters; 584,089,600-byte Windows peak working set; complete state-to-action p95/max 139.14/210.84ms; scalar outputs finite and deterministic. The v5 Python move-generation path failed latency and stage timing identified move generation as dominant; the existing Rust enumerator passes exact parity and the final latency gate. v3-v8 failed/incomplete diagnostics are retained and excluded. No model training, outcome reading, external seed reservation, strength result, or default/champion/EX-182 change. See `M-659_factorized_cpu_feasibility_results.md`.
+
+**Next:** M660 preregisters a game-grouped factorized action-policy learning and held-out adequacy study before opening M658 pilot logs. M658's 10,000 pilot games may be training only; validation/test require fresh separate blocks. Freeze the streaming pipeline, complete-legal-action objective, sample policy, model adequacy gates, resumable training budget, held-out test and opt-in direct strength path before reserving seeds. Do not call action prediction a playing-strength gain; no default/champion/EX-182 change.
+
+## M660: factorized complete-support action policy (registered; v14 pre-execution failure)
+
+**Hypothesis:** A root-context encoder with a sparse action head trained by listwise cross-entropy over every legal action can predict HastyBot's selected move on fresh game groups better than uniform choice and the current GreedyAgent top action, while meeting M659's complete-path CPU budget. This is action-prediction adequacy only, not strategic strength.
+
+**Data state:** M658's 10,000-game pilot remains training-only. Original validation 20293228-20293527 is retired because the correctness smoke touched one root/action. Fresh validation 20293828-20294127 was prospectively reserved and ID-only collection passed (300 games, 6,926 turns; no outcomes read). The prior test block 20293528-20293827 remains sealed. Freeze v13/input v14 were superseded after a hashed-source edit; corrected freeze v14/input archive v15 bind the replacement split and pass local hashes/CRC; no training or label scoring occurred.
+
+**Execution update:** v14 was a pre-execution transport/handoff failure. The exact endpoint was IDLE after its local process exited; the notebook records upload only; official CLI and plugin session listings report no active assignments, and temporary recovery state was removed. No training, validation scoring, metrics, or checkpoint. M660 does not advance the family streak; Compute remains at streak 2. No GPU job is active.
+
+**Next:** Training freeze v13/input v14 are superseded. Current input is freeze v14 and archive v15, whose hashes/CRC passed. Colab T4 assignment returned HTTP 503 before remote execution; both session listings show no active runtime. Wait for independently confirmed service recovery, then preregister a fresh no-data probe ID and verify remote entry plus artifact recovery. Do not retry during service unavailability or start training before that gate. Keep test seeds 20293528-20293827 sealed.
+
+## M664: selected-action terminal W/D/L prediction (disposed; predictive gate failed)
+
+**Family:** Evaluation, utility, learned value models (streak 1; selected after the M663 disposition slate). **Goal:** determine whether the M659 factorized state/action model predicts eventual outcome of an actually logged HASTY_BOT action better than a simple score/phase baseline on fresh game groups. Labels are realized trajectory outcomes, not counterfactual action values; prediction adequacy is not strength evidence.
+
+**Pre-data audit and correction:** [`M-664_schema_label_feasibility_audit.md`](../ai-vault-scrabble/AI_Vault/experiments/M-664_schema_label_feasibility_audit.md) used only headers and pinned source; no M658 rows/outcomes read. Source inspection identified post-terminal score settlement, so the builder now validates both post-turn scores, summary turn counts, and runtime-extension hashes ([correction](../ai-vault-scrabble/AI_Vault/experiments/M-664_terminal_score_replay_amendment.md)). Focused implementation/protocol suite passes (28 tests). Full protocol: [`M-664_outcome_supervised_value_preregistration.md`](../ai-vault-scrabble/AI_Vault/experiments/M-664_outcome_supervised_value_preregistration.md).
+
+**Frozen allocation:** M658 seeds 20283228-20293227 training-only; validation 20294128-20294427; sealed test 20294428-20294727. Seed rules and one-attempt policy are in [`benchmark-seeds.md`](../docs/plan/benchmark-seeds.md). M660's splits are excluded. Fresh collection is not authorized until collector/source hashes are frozen and ID-only checks are implemented.
+
+**Validation failure and correction:** The frozen builder attempt stopped on Macondo `(exch â€¦)` notation. Retire the entire initial validation block `20294128-20294427`; do not use its logs, outcomes, or summaries. Exchange and parenthesized pass parsing plus rack/bag legality checks were added. Amendment [`M-664_validation_retry1_amendment.md`](../ai-vault-scrabble/AI_Vault/experiments/M-664_validation_retry1_amendment.md) reserves fresh validation `20294728-20295027` in a new directory. The original sealed test block `20294428-20294727` remained unchanged until its frozen one-shot test. Corrected training/validation/test replays passed. Sealed-test NLL gain was +0.014116 (95% CI [+0.002503,+0.025346]): positive signal but below the +0.02 point gate; overall predictive adequacy failed. Memory passed. See [`M-664_disposition.md`](../ai-vault-scrabble/AI_Vault/experiments/M-664_disposition.md). No M658 training or test data may be reopened for tuning.
+
+**Disposition/next:** M664 missed its +0.02 NLL point gate; logged-action prediction is not strength evidence. M665's exact oracle was infeasible, with held-out values unopened. M666's one-shot paired strength panel reached the 7,200-second cap after the 40-game control completed and treatment remained incomplete. Its seed block is retired without outcome comparison or strength inference; see [`M-666_disposition.md`](../ai-vault-scrabble/AI_Vault/experiments/M-666_disposition.md). The M666 post-disposition three-family slate selects M667's online Bayesian action-model mixture.
+
+## M665: threshold-8 exact endgame search (disposed; oracle compute infeasible)
+
+**Primary family:** Search structure and endgame solving (streak 1). **Hypothesis:** expanding the current bag-empty exact solver eligibility from six to eight combined rack tiles can reduce exact move regret within the existing M595 decision budget, with a legal fallback on timeout.
+
+**Frozen allocation:** 400 development seeds `20295028-20295427`; 600 held-out seeds `20295428-20296027`; Macondo v0.13.8 HASTY_BOT self-play, NWL23. Root audit found 173 development and 251 held-out primary game groups. Held-out exact/action values remain unopened.
+
+**Disposition:** the stale-reference first analysis produced 173 invalid rows; the amended compact alpha-beta oracle did not complete one root in its development attempt. No regret or strategic conclusion. Do not rerun unchanged, open held-out values, replace seeds, or use these artifacts for promotion. See [`M-665_disposition.md`](../ai-vault-scrabble/AI_Vault/experiments/M-665_disposition.md).
+
+## M666: threshold-8 compute-matched direct strength test (disposed; wall budget infeasible)
+
+**Primary family:** Search structure/endgame solving (substantive streak 2). **Hypothesis:** threshold 8 improves paired spread against Macondo by >=8 points with paired 95% CI lower >0 under a shared 2,000ms decision deadline. This bounded diagnostic is not the official EX-182 court.
+
+**Frozen allocation:** seeds 20296028-20296047; 40 seat-swapped games per arm (20 matched seed clusters); pinned Macondo v0.13.9 SIMMING_BOT / NWL23; 50ms reserve, cooperative movegen; one attempt, no replacements; 7,200-second combined cap. The corrected retry1 freeze and one-shot runner verify source/runtime hashes before execution.
+
+**Disposition:** control completed 40/40 games in about 103 minutes; treatment ran only until the combined cap, leaving no complete comparison. Do not read control outcomes, resume, replace seeds, or analyze partial logs. This is an execution-feasibility result, not evidence for or against threshold eight. All 20296028-20296047 are retired. No default/champion/EX-182 change.
+
+## M667: online Bayesian mixture of opponent action models (disposed; predictive gate failed)
+
+**Primary family:** Data/opponent characterization (new family after Search streak 2). A within-game Bayesian mixture over fixed leave coefficients `{0.75,1.0,1.25,1.5,2.0}` may improve prequential Macondo action log score over fixed gamma 1.25. Update only from earlier choices in that game and reset at game boundaries.
+
+**Evidence:** M632's phase action model independently replicated predictive gains; M640-M641 supported a fixed gamma=1.25 likelihood. M642's rack-posterior transfer was near zero, so M667 tests action-model uncertainty only; it will not claim rack inference or strategic strength. The external transfer sources, mechanisms, and assumptions are in the three-family slate.
+
+**Result:** frozen 80-game collection completed in 1,462.91s. Both 40-game splits passed replay/integrity and support (292 development and 297 held-out eligible actions; 40 groups each; no rack leaks). Held-out gain was +0.01846 nats/action, but the game-cluster 95% CI [-0.00932,+0.04131] crossed zero, so the registered CI advancement gate failed. Treat the fixed grid/prior as not advanced; do not retune or reuse held-out data. No decision-value, strength, default, champion, or EX-182 inference. Retire seeds 20296048-20296127. Full record: [`M-667_disposition.md`](../ai-vault-scrabble/AI_Vault/experiments/M-667_disposition.md).
+
+## M668: compact tile-multiset keys for exact search (disposed; full-solver speed gate failed)
+
+**Primary family:** Runtime, correctness, and measurement infrastructure (streak 1); selected from the three-family M667 post-disposition slate. **Hypothesis:** exact fixed-size tile-count fields replace allocation-heavy sorted `Vec<String>` rack/bag keys and improve TT construction/probe speed without state collisions.
+
+**Evidence:** M665's Python exact oracle did not finish a root; M666 threshold-8 treatment did not finish its panel. Local `endgame.rs` materializes sorted rack/bag strings per state-key probe. The isolated 16-snapshot Rust prototype passed identity/permutation checks. After correcting a timing-estimator implementation deviation, the preregistered median paired baseline/compact ratio was **2.0841** (70.87ms vs 33.90ms per 100k operations). The original ratio-of-marginal-medians output is invalid and preserved separately. All 18 focused Rust endgame tests passed with `PYTHONHOME` set to the Python base prefix.
+
+**Disposition:** the full-solver compact-key comparison preserved exact score/action/node parity but measured median paired baseline/compact runtime ratio 1.0012, below the 1.10 gate. The synthetic key microbenchmark did not transfer to full solves on its fixtures. No solver-throughput or strength claim; production defaults and champion remain unchanged. See [`M-668_full_solver_disposition.md`](../ai-vault-scrabble/AI_Vault/experiments/M-668_full_solver_disposition.md).
+
+**Next action:** audit/freeze M640 parser/scorer/runtime dependencies; add the full prequential label-timing fixture; then reserve seeds 20296048-20296127 and freeze the 40-development/40-held-out collector and analyzer before collection. No labels/data until hashes and one-attempt watchdog pass. A predictive pass still requires separate decision-value/strength work. No engine/default/champion change.
+
+## M669: symbolic quality-diversity search for exact endgame action values (disposed; diagnostic gate passed)
+
+**Primary family:** Evaluation, utility, and learned value models (substantive streak 1). MAP-Elites and single-objective genetic programming each evaluated 2,048 unique symbolic programs on the same 93 development positions; QD occupied all 9 registered behavior cells.
+
+**Held-out result:** On 87 frozen local bag-empty positions with at most six combined rack tiles, QD mean exact root-action regret was 1.943 points versus static equity 4.885 (improvement 2.943; game-cluster 95% bootstrap CI [1.816,4.207]). The single-objective control was slightly better at 1.874; QD superiority over GP is not established. The preregistered diagnostic gate to a later strategic diagnostic passed, but this is not Macondo match strength or a production-engine result. See [`M-669_disposition.md`](../ai-vault-scrabble/AI_Vault/experiments/M-669_disposition.md) and its source/data freezes. No held-out reuse or tuning.
+
+## M670: bounded exact-endgame timeout fallback (disposed; feasibility failed)
+
+**Primary family:** Search structure and endgame solving (streak 1; this followed M669 Evaluation/streak 1). Preregistered development feasibility gate failed: both arms had no root incumbent on 34/87 positions, but only 11 exact root references completed within 60s (minimum 25). Held-out labels were not opened. Fallback comparative value remains untested; do not expand seeds or relax the rack/oracle limits. Test-only code remains opt-in; no engine default, champion, or EX-182 change. See [`M-670_disposition.md`](../ai-vault-scrabble/AI_Vault/experiments/M-670_disposition.md). The post-M670 three-family slate selects a fresh champion-relative E4+S8 test; preregister before any seed reservation or panel.
+
+## M671: adaptive E4+S8 against production champion (disposed; launch protocol invalid)
+
+**Primary family:** Root candidate generation/action support (family streak 1 after M670 Search). Compare the M595 E4+S8 settings as implemented in the current checkout against `champion-guarded-legacy-depth1` on fresh paired NWL23 seeds against Macondo, with a common 1,200ms maximum decision budget. This is an exploration/adoption diagnostic, not the formal EX-182 court, because its control differs from frozen `equity_score_union`. M596's union control does not settle champion-relative adoption. Current source hashes differ from M595/M596 and no source snapshot is available; inference is limited to the audited, frozen current implementation. The one-shot runner passed unsupported `--search-engine rust`; argparse exited before gameplay. No panel outcomes or strength evidence exist. Retire screen and conditional confirmation seeds 20296128-20296152; preserve console/run manifest; do not retry frozen M671. The analyzer could not load the absent panel JSON. See `M-671_disposition.md`. A protocol-repair exception preserves the unchanged hypothesis as M672 on fresh seeds; implementation/freeze must pass CLI validation first. Do not retune from M595/M596/M598/M599 outcomes. No default, champion, or EX-182 change without the existing promotion review. See [`M-670_post_disposition_three_family_slate.md`](../ai-vault-scrabble/AI_Vault/experiments/M-670_post_disposition_three_family_slate.md).
+
+
+## M672: E4+S8 protocol-corrected continuation (disposed; inconclusive)
+
+M671 failed before gameplay due an unsupported runner flag. Under the documented same-family protocol-repair exception, retain the exact playing hypothesis, configurations, budget, screen futility and confirmation criteria; remove only the invalid CLI argument in new M672-specific code. Fresh screen seeds 20296153-20296157 and conditional confirmation 20296158-20296177 are reserved. No M671 seeds/outcomes reused. The 55-file implementation/runtime freeze is complete (SHA-256 `e12b11cd4205712272512ea315806d52c61c3f853845405f79369b441fd319d3`). Two focused tests passed; all four panel command vectors parse against the actual CLI; source and seed verifications passed. Rust is selected by `SCRABBLE_ENGINE=rust`. Screen passed integrity (mean +57.8), but it is only a futility check and was not pooled. Confirmation passed integrity on 20 fresh pairs: mean -1.4; paired t95 df19 CI [-76.034,+73.234]. The +8/positive-lower-bound adoption gate failed; upper bound remains positive, so classify as inconclusive. Both arms had 14-0-6 W-D-L; mean search time was 712.884ms treatment vs 155.604ms control; zero deadline overruns. No strength-superiority or promotion claim. Retire all seeds 20296153-20296177; next fresh seed 20296178. Root candidate-support family streak=1; next prepare a fresh three-family slate. No default/champion/EX-182 change. See `M-672_disposition.md`.
+
+
+## M673: ambiguity-aware minimax-regret reply selection (preregistered; Tier-1 passed)
+
+**Primary family:** Opponent action/reply policy (streak 1 after Root candidate support). M673 tests minimax regret over frozen common rack worlds. Amendment 02 uses current native `{max_score, score_top3_uniform, equity_softmax_all}` mechanisms. Amendment 03's four-process root evaluation passed exact serial/parallel parity and 1.730x throughput; release build and 23 focused tests pass. The 3,756-call local NWL23 pilot projects 2.318h serial work; four-process parity and throughput passed. Source freeze `0ac34033a885ffcfc6556c2399bbc4e487b492504b00351f93de8dc6b9f4338d` covers 39 code/test/runtime/data files. No Macondo source games or outcomes collected. Fresh source seeds are reserved: HASTY 20296178-187, SIMMING 20296188-197, ELITE 20296198-207; next fresh seed 20296208. Next run the frozen collector once under its 45-minute cap; inspect only public-root integrity, then freeze the cohort and evaluate development first under the three-hour total cap. Held-out utilities remain unopened until the dev freeze. See `M-673_frozen-source-checkpoint.md`; no strength inference/default/champion/EX-182 change.
+
+## Active mission continuation: M690 root best-arm identification
+
+M688 public MCTS missed the local timing gate. M689 tested native top-K support/progressive widening: focused Tier1 retry passed 16/16 and 24 fresh support-parity checks passed, but the one-shot local runtime treatment missed the registered p95 and latency-ratio gates. Retire 6890001-6890040; no Macondo seeds or strength evidence. The M689 runtime artifact is qualified because its freeze omitted the loaded native extension binary; no rerun. M690 is selected from a three-family slate as Compute allocation: preregister a fixed-budget root best-arm identification experiment on fresh public states and common scenarios, with explicit independent/Monte Carlo reference and cost accounting. Do not reuse M689 roots. See `ai-vault-scrabble/AI_Vault/experiments/M-689_disposition.md`, the three-family slate, and `ai-vault-scrabble/AI_Vault/session_checkpoints/2026-11-16-m689-disposition-m690-route.md`.
+
+## M696 active task: cross-profile action-model transfer
+
+**Status:** Preregistered and frozen; seeds reserved. Primary family: Data/opponent characterization (streak 1 after M695 Opponent family).
+
+**Next action:** From `mitsake/`, run `.venv/Scripts/python.exe scripts/m696_collect.py` once under the frozen 3,600-second process-tree cap. If collection completes, verify the manifest, panel identities, terminal games, seat balance, seed map and file hashes before the one-shot `.venv/Scripts/python.exe scripts/m696_score.py`. If any integrity/runtime/coverage gate fails, retire all reserved seeds without replacement and record an infeasible/inconclusive disposition. No strength inference, temperature refit, production/default/champion or EX-182 change.
+
+## M696 disposition / M697 route
+
+M696 completed with equal-profile action-likelihood gain -0.1169 nats/play (95% stratified game-cluster CI [-0.1971,-0.0317]); HASTY -0.5023, SIMMING +0.2686. Integrity/coverage passed, but two blind scorer schema corrections after collection mean the result is protocol-deviation predictive evidence, not fully confirmatory and not strength evidence. Retire 20296418-20296457; next fresh Macondo seed 20296458. Do not reuse or tune on these traces. Family streaks: Data=1 after M695 Opponent=1. **Next action:** Create the M697 three-family slate with distinct mechanisms and compare evidence, expected information value, strength potential, cost and uncertainty; include online opponent-style uncertainty as one candidate without refitting M696. See `ai-vault-scrabble/AI_Vault/session_checkpoints/2026-11-17-m696-disposition-m697-slate.md`.
+
+## M697 disposition: profile-conditioned rack belief
+
+M697's T4/T8 joint rack/style calibration hypothesis remains untested after four local collection attempts were retired (one quota overfill, three hard-latency failures). No private labels were supplied to a predictor or opened by a scorer. Do not tune/continue on M697 rows or relax its 2,000ms cap. Exact support contraction and multi-temperature native likelihoods remain reusable research components. See M697 disposition and amendments 01-08.
+
+**M697 disposition / M698 route (2026-11-17):** Four attempts retired: one quota overfill and three first-development-update hard-cap failures (2,999.47/2,931.77/2,965.74ms). All eight seed-frame blocks are retired; private labels remain sealed; no scoring or calibration inference. Exact support contraction and the shared multi-temperature kernel passed deterministic parity, with the latter's 120-rack fixture ratio 0.537. The predictive hypothesis remains untested; stop M697 without threshold relaxation or same-data tuning. The three-family slate selects M698 Search: audit whether current pre-endgame determinization exhibits strategy fusion on fresh legal low-bag roots against exact observation-consistent values. Preregister and freeze before seeds; do not reuse M675/M697 data. See M697 disposition and post-disposition slate.
+
+## M698 disposition: current depth-2 information-set audit
+
+Development source seeds 6980201-6980206 produced six frozen public roots and both SearchAgent actions, but the first exact root did not complete inside 60 seconds. No exact values were persisted; stop before heldout and retire both source frames. The depth-2 strategy-fusion hypothesis remains untested. See `M-698_disposition.md`, amendments 01-03, and the post-disposition slate.
+
+## M699 active: exact normalized-belief DAG transposition reuse
+
+Preregistered Search-family solver experiment tests whether exact memoization by normalized hidden-world distributions and public information state preserves per-action values while reducing expansions on a fresh public cohort. Require 6 development / 8 heldout roots, exact parity, 250k/60s/2GiB per root; no M675/M697/M698 data. Source frames 6990201-6990500 and 6991001-6991300 are registered but unused. **Next:** implement canonical full-state belief keys and cache, synthetic collision/normalization tests, then validation and complete source/native freeze. Do not invoke seeds before all gates pass. No strength/default/champion/EX-182 claim. See `M-699_normalized_belief_dag_preregistration.md` and amendment 01.
+
+## M700 active: compute-matched broad root action support
+
+Primary family Root candidate generation/action support (family streak 1 after M698-M699 Search=2). Preregistration compares guarded Rust depth-1 6 equity candidates x4 depth-2 trials against existing equity4_score8 12-candidate ceiling x2 trials, nominal 24 candidate-trial evaluations, on fresh NWL23 Macondo HASTY/SIMMING seed-paired seat-swap panels. Seeds 20296458-20296497 are proposed and remain unreserved. Before reservation, audit native/Python candidate pool behavior, actual simulation-count parity and differential timeouts, validate one no-seed Tier 1 smoke/configuration, and freeze source/runtime/Macondo/NWL23 inputs. No heldout or promotion data. No default/champion/EX-182 change. Preregistration and slate: i-vault-scrabble/AI_Vault/experiments/M-700_compute_matched_broad_root_support_preregistration.md, M-699_post_disposition_three_family_slate.md.
+
+## M700 disposition / M701 active
+
+M700 was stopped before Macondo data after broad candidate support failed a fair compute match. Equal rollout calls did not match observed wall time; fixed-eight breadth was still 3.54x slower on warmed local roots, and the proposed 6x16 control exceeded the frozen 6s cap on a separate fixture. M700 competitive hypothesis is untested. No Macondo seeds were reserved or used; proposed 20296458-20296497 retired unused; next fresh seed remains 20296458. M701 Compute-allocation diagnostic preregisters per-action rollout-cost predictability on 20 fresh local roots 7010201-7010220, not yet used. **Next:** instrument serial native per-candidate trial elapsed time, verify exact value/legality/full-count parity, then freeze before any local seed use. No defaults/champion/EX-182 changes. See i-vault-scrabble/AI_Vault/experiments/M-700_disposition.md, M-700_local_compute_feasibility.json, and M-701_per_action_rollout-cost_predictability_preregistration.md.
+
+
+**M701 checkpoint (2026-11-17):** Per-action native timing implementation passed focused Tier 1 (4/4) and `cargo check`; frozen before local data (SHA-256 `8f37ff32a85789aee95e0cb953c8909d55b08257a6cf1d5de27eb32d26c1ae94`). Local seeds 7010201-7010220 reserved and not yet invoked. **Next:** run the frozen Rust collector exactly once, then adjudicate using preregistered gates. No tuning on these roots; diagnostic only.
+
+
+**M701 amendment 01:** First collection call consumed seed 7010201 through a root decision, then failed while formatting candidate IDs; no cost row was saved. Retire frame 7010201-0220. Encoder fix passed retry Tier 1 (6/6) and cargo check; retry freeze SHA-256 `cfebd52328dce6422e1d44efcfbe3a2dc512b47dedda4952771ac74a4f5f648a`. Fresh seeds 7010301-0320 reserved, unused. **Next:** run frozen collector once, then adjudicate without tuning/replacements.
+
+
+**M702 active:** Context-specialized symbolic rankers versus a global GP ranker; preregistered, Tier 1 8/8, feature probe passed, frozen pre-data (SHA-256 `c5cb91c8a7b5ce7950d159433575b835d059896897e68d5b4a17aaa2f616df0a`). Fresh local frames 7020201-7020260 development / 7021001-7021060 heldout reserved, unused. **Next:** run frozen collector once with Rust; record eligibility/context floor. Do not label heldout until program freeze.
+
+
+**M702 disposed:** Integrity passed (51/57 positions; 10 independent oracle checks; equal 4,145,152 program-action evaluations), but contextual GP failed advancement. Global regret 1.474, contextual 2.684; delta global-minus-contextual -1.211 (95% CI [-3.158,+0.193]); large context breached harm guard. Retire seeds 7020201-7020260 and 7021001-7021060; no heldout reuse. Next selected M703 partial pooling on fresh groups; Evaluation streak becomes 2, so route the following experiment to a different family.
+
+
+**M703 active:** Fixed-weight partial pooling of symbolic action ranks versus global-only and hard-context controls, fresh exact endgames. Initial Tier 1 test-expectation failure preserved; retry1 passed 10/10 and source freeze SHA-256 `1874b57043e8aeea276295321ab0d7f152ebc257f68767f6bd4035567d637a32`. Reserved local frames 7030201-7030360 development and 7031001-7031160 heldout; unused. **Next:** run frozen cohort collector once; if any 50-total / 20-per-context split floor fails, dispose without expanding. No M702 heldout reuse. After this Evaluation streak=2, route next experiment to another family.
+
+
+**M703 disposed:** Fixed 0.25 rank pooling did not meet its heldout gate (+0.149 points, 95% CI [0,+0.448]); integrity passed and no context harm guard failed. Retire local frames 7030201-7030360 and 7031001-7031160. Evaluation streak=2. **Next:** M704 profile-specific behavioral models, following prior M632 signal and M696 cross-profile divergence. Audit the frozen Macondo action-model/harness paths, preregister fresh balanced HASTY/SIMMING splits, and use no Macondo seeds until source/CLI/runtime freeze is verified. Next unused seed 20296458.
+
+**M704 active:** Data/opponent-characterization family (streak 1). Profile-conditioned two-phase action-temperature maps vs equal-profile shared map. Tier1 original FAIL (expected count 6; actual 8 tests passed) is preserved and explained by correction amendment 01; retry1 passes 8/8 with compile, EX043 CLI, and native-export checks. Freeze SHA-256 `e88f0a619740fe0c0887149ed7076045b191b0fbd4c0927a75c287fcbd51ec4c`. Reserved and validated development HASTY 20296458-20296477 / SIMMING 20296478-20296497 and conditional confirmation HASTY 20296498-20296517 / SIMMING 20296518-20296537; none used yet. **Next:** run frozen M704 development collector one-shot, then scorer after integrity. Confirmation only if support and model-separation gates pass. Predictive signal only; no strength/default/champion/EX-182 change.
+
+**M704 disposed:** Fresh confirmation gate passed: profile-specific minus shared action likelihood +0.37708 nats/eligible play, 95% stratified game bootstrap [+0.28984,+0.46470]. HASTY +0.71744; SIMMING +0.03672 (profile interval spans zero). All stages passed replay/integrity, 10/10 seat balance, and zero rack-leak checks. Retire seeds 20296458-20296537. Initial Tier1 count mismatch and freeze-schema refusal both preserved/amended; Tier1 retry2 9/9, final pre-collection freeze `50fffff9b89164b9e562bf2ffa4302f93d8c60b6acd6cc24a96c79dfd7848b45`. No strength inference. M704 post-disposition slate selects M705 Belief family: use frozen profile maps inside rack posterior on fresh complete games; compare rack Brier to shared T4/T4 and current T6/T3. **Next:** audit M638 implementation, implement M705 scorer/collector, run Tier1/freeze, then reserve seeds. First fresh seed 20296538; unreserved.
+
+**M705 pre-data active:** Belief family streak 1. Preregistered profile-conditioned action-likelihood rack posterior with fresh complete games and three paired arms. Tier1 initial FAIL (fixture mixed rack sizes); retry1 passed. Retry4 then found indentation failure in freeze writer; retry5 passes 9/9, compile, CLI, native and no-collection checks. All failures/amendments preserved; final freeze `3df11868e28158e6acc34b6caaf34ee395efcfd5b1ad525c11e7fd4f515b7660`. Reserved HASTY 20296538-20296577 and SIMMING 20296578-20296617, validated and unused. **Next:** run frozen full-game collector once, then produce label-blind predictions and freeze before scoring. No strength inference.

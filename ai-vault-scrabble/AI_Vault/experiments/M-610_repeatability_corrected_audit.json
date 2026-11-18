@@ -1,0 +1,134 @@
+{
+  "classification": "corrected_descriptive_repeatability_audit",
+  "analysis_bug": "Original summaries read play from metrics although raw rows store it at the top level; original move-match counts are invalid.",
+  "corrected_analysis_script_sha256": "8303c6e80f039ec41e16f9115a08715753a0adf89557fa15c8d924076fc1ab09",
+  "experiments": {
+    "M609": {
+      "raw_sha256": "b20245161e241d688634319292d5c6b4ace395c14d9ab59c28f9506bae08a592",
+      "fixtures": {
+        "20270433": {
+          "false": {
+            "calls": 3,
+            "inference_summary_matches": 3,
+            "inferred_racks_matches": 3,
+            "move_matches": 3,
+            "details_matches": 3,
+            "true_leave_score_matches": null,
+            "moves": [
+              "J9 O.",
+              "J9 O.",
+              "J9 O."
+            ]
+          },
+          "true": {
+            "calls": 3,
+            "inference_summary_matches": 3,
+            "inferred_racks_matches": 3,
+            "move_matches": 2,
+            "details_matches": 2,
+            "true_leave_score_matches": 3,
+            "moves": [
+              "J9 O.",
+              "J9 O.",
+              "12G MOO"
+            ]
+          },
+          "label_hook_paired_inference_matches": 3
+        },
+        "20270434": {
+          "false": {
+            "calls": 3,
+            "inference_summary_matches": 3,
+            "inferred_racks_matches": 3,
+            "move_matches": 3,
+            "details_matches": 3,
+            "true_leave_score_matches": null,
+            "moves": [
+              "11A BRIDE",
+              "11A BRIDE",
+              "11A BRIDE"
+            ]
+          },
+          "true": {
+            "calls": 3,
+            "inference_summary_matches": 3,
+            "inferred_racks_matches": 3,
+            "move_matches": 3,
+            "details_matches": 1,
+            "true_leave_score_matches": 3,
+            "moves": [
+              "11A BRIDE",
+              "11A BRIDE",
+              "11A BRIDE"
+            ]
+          },
+          "label_hook_paired_inference_matches": 3
+        }
+      }
+    },
+    "M610": {
+      "raw_sha256": "f21f454e110d5c2d0a70204b67c793261a46d2b6fde7c10cf118881a9f03b700",
+      "fixtures": {
+        "20270436": {
+          "false": {
+            "calls": 3,
+            "inference_summary_matches": 3,
+            "inferred_racks_matches": 3,
+            "move_matches": 3,
+            "details_matches": 3,
+            "true_leave_score_matches": null,
+            "moves": [
+              "M3 AIS",
+              "M3 AIS",
+              "M3 AIS"
+            ]
+          },
+          "true": {
+            "calls": 3,
+            "inference_summary_matches": 3,
+            "inferred_racks_matches": 3,
+            "move_matches": 2,
+            "details_matches": 2,
+            "true_leave_score_matches": 3,
+            "moves": [
+              "M3 AIS",
+              "M2 RAIS",
+              "M3 AIS"
+            ]
+          },
+          "label_hook_paired_inference_matches": 3
+        },
+        "20270438": {
+          "false": {
+            "calls": 3,
+            "inference_summary_matches": 3,
+            "inferred_racks_matches": 3,
+            "move_matches": 2,
+            "details_matches": 2,
+            "true_leave_score_matches": null,
+            "moves": [
+              "15K .EEFY",
+              "15K .EEFY",
+              "L3 YET"
+            ]
+          },
+          "true": {
+            "calls": 3,
+            "inference_summary_matches": 3,
+            "inferred_racks_matches": 3,
+            "move_matches": 3,
+            "details_matches": 2,
+            "true_leave_score_matches": 3,
+            "moves": [
+              "15K .EEFY",
+              "15K .EEFY",
+              "15K .EEFY"
+            ]
+          },
+          "label_hook_paired_inference_matches": 3
+        }
+      }
+    }
+  },
+  "predictive_or_strength_inference": false
+}

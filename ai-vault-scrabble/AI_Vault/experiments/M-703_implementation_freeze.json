@@ -1,0 +1,61 @@
+{
+  "experiment": "M703",
+  "freeze_sha256": "1874b57043e8aeea276295321ab0d7f152ebc257f68767f6bd4035567d637a32",
+  "git_head": "685663f5aeb27ed54b69c9550a2dd33acd90bf2d",
+  "git_worktree_was_dirty": true,
+  "lexicon_path": "C:\\GitHub\\scrabble\\mitsake\\lexicons\\nwl23.txt",
+  "lexicon_sha256": "fe303b9bee29cfe56415913e8c16bdc7c457631297bb1b74d242b16461dd540b",
+  "native_extension_path": "C:\\GitHub\\scrabble\\mitsake\\.venv\\Lib\\site-packages\\scrabble_native\\scrabble_native.cp313-win_amd64.pyd",
+  "native_extension_sha256": "7f1a50d2d0f91251c63b2440a79d97d8d95a35aecc67606215df9bd66f73169c",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "program_budget_per_model": 2048,
+  "python_executable": "C:\\GitHub\\scrabble\\mitsake\\.venv\\Scripts\\python.exe",
+  "python_version": "3.13.14 (tags/v3.13.14:fd17997, Jun 10 2026, 13:03:48) [MSC v.1944 64 bit (AMD64)]",
+  "rank_pool_weight": 0.25,
+  "reproduction_commands": [
+    "python scripts/m703_contextual.py collect",
+    "python scripts/m703_contextual.py label-development",
+    "python scripts/m703_contextual.py evolve",
+    "python scripts/m703_contextual.py label-heldout",
+    "python scripts/m703_contextual.py score"
+  ],
+  "seeds": {
+    "development": [
+      7030201,
+      7030360
+    ],
+    "heldout": [
+      7031001,
+      7031160
+    ]
+  },
+  "source_sha256": {
+    "ai-vault-scrabble/AI_Vault/experiments/M-702_disposition.md": "5f9f161420d70a9e5c36561953806e81615b31fb5506c37f9669a42d538d9882",
+    "ai-vault-scrabble/AI_Vault/experiments/M-703_partial_pooling_symbolic_rankers_preregistration.md": "abd6eaba0b43786589d82f338d7fa22a897ed43ccc185f0710cbd20ec3bbb098",
+    "ai-vault-scrabble/AI_Vault/experiments/M-703_preregistration_amendment_01_rank-aggregation-source.md": "a18b98e8a998e9b19ab073fc9d31541b6e564e3176f1fe13320054338f7d3277",
+    "ai-vault-scrabble/AI_Vault/experiments/M-703_tier1_correction_amendment_01.md": "8a18c0df1988fc48f5610cf1a51bede43455d3389c8b8abef9d46ecc31d869c3",
+    "docs/spec/RESEARCH-DIVERSITY-POLICY.md": "ec43b4132e2a18a01859e2463feae4e80cb21bc02592aace50517ffe7d119855",
+    "mitsake/scrabble_engine/agents.py": "72e3b0ef7ed8ed9ba7f1870c3c385d3e8ebfaedb45e9a3eb8a513aa8f80be8e7",
+    "mitsake/scrabble_engine/board.py": "418dbf7b346bc37321d3b7d883c233fb1f8f5961874b16e3bc5844b625630d5b",
+    "mitsake/scrabble_engine/endgame.py": "efd8db65ff944e588b03dacb43190fade7ab548c85029d80213b5b1d3d9a4795",
+    "mitsake/scrabble_engine/evaluate.py": "aaa145b5650485ad823ea919c128fece1544033eb1c53b6dd27b9b5bc10f58c2",
+    "mitsake/scrabble_engine/game.py": "67c2c7c0abf4aaf7b029b617668a827097591eb0b5c823d78710f23a8367b96c",
+    "mitsake/scrabble_engine/lexicon.py": "2c7366125387af1aee779e4f392153e4126d158a0a2b90a1cbce62020082d0e0",
+    "mitsake/scrabble_engine/moves.py": "8306a58d39e1cc090d46ddec0078e81c67e4e233ec37ac188a3574d8579f5a22",
+    "mitsake/scrabble_engine/native_bridge.py": "5e6a6b39ff58ac83ed38a3ea0fcaf6c37c429a6cdd746f7af8911e3810d7c640",
+    "mitsake/scrabble_engine/rules.py": "d4284c0ae98ebebbe6a230c1cc7c10be33f346cd12859af99a052e146b336f68",
+    "mitsake/scrabble_engine/tiles.py": "84e67115f418dc058b718207ab5c11ba550745a053bf5b90450b6c75e0166c36",
+    "mitsake/scrabble_native/src/lib.rs": "a54915758c44c376cd82f0c2b63fc2a4842b8eb6bf378e09639ee6470aab3ca7",
+    "mitsake/scrabble_native/src/search.rs": "27dc1ebde29e8886d70f4a004b1c2c9bc445bd962a8f4c62109722d44067200f",
+    "mitsake/scripts/m669_collect.py": "423cc40bad49359b9b04789153b5013b59458dc26f343c226ec547b550c4776e",
+    "mitsake/scripts/m703_contextual.py": "efd816e01b80e786b9b7c2bd239acffcda01899f594055a2da3d96773abb3cd4",
+    "mitsake/scripts/m703_freeze.py": "50189fe1f3542b353e71d19f62b5516f59b519ec98f229e94eb1c0d08017fdc4",
+    "mitsake/scripts/m703_validate_tier1.py": "d5a8994219f50fbbdff1f18ba429b6620eba488971596553acec986f9613809f",
+    "mitsake/scripts/m703_validate_tier1_retry1.py": "841ba5484e7496de872f052d95c9a2a25875a5548e11dbf8b143d57748e32f20",
+    "mitsake/tests/test_m703_contextual.py": "acb64e3ac2c3c4478e481c93626274e8465ad387cf841ffcb32e662d373ec9bd"
+  },
+  "status": "FROZEN_BEFORE_LOCAL_SEED_USE",
+  "tier1_initial_failure_log_sha256": "6b4217a2d84da9405b6bf6729df518b34c1af440f56798dc4fca9b0fa7b4c268",
+  "tier1_initial_failure_result_sha256": "9372075ebc8ede1d96ed0793c908711d6f445bfb974951ed846b115f3d2f3025",
+  "tier1_result_sha256": "7d0698c03d2acf78bf345eeda8daf6655f97180a3b79ed252c86618c48092a73"
+}

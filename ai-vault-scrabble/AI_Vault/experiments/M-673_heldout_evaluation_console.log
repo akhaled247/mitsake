@@ -1,0 +1,70 @@
+{
+  "experiment": "M673",
+  "stage": "heldout",
+  "cohort_sha256": "98578df1bad8886e16606b5a5ef89a6c8be056de45b99f80bcf9516c1b93d202",
+  "cohort_freeze_sha256": "704a3e4a34570e717e064a0e9c3206dacde636fd1e06b284e980644d33ed0784",
+  "worker_count": 4,
+  "world_budget": {
+    "baseline_worlds": 96,
+    "treatment_worlds": 32,
+    "reference_worlds": 256
+  },
+  "expected_call_totals": {
+    "baseline": 17280,
+    "treatment": 17280,
+    "reference": 138240
+  },
+  "actual_call_totals": {
+    "baseline": 17280,
+    "treatment": 17280,
+    "reference": 138240
+  },
+  "wall_seconds": 2148.2401366000995,
+  "aggregate_process_cpu_seconds": 6791.984375
+}
+{
+  "experiment": "M673",
+  "stage": "heldout",
+  "positions": 15,
+  "profile_counts": {
+    "macondo-hasty": 5,
+    "macondo-simming": 5,
+    "macondo-elite": 5
+  },
+  "mean_treatment_minus_baseline_worst_case_regret": 0.5536710931570572,
+  "game_cluster_bootstrap": {
+    "method": "stratified source-game percentile bootstrap; equal mean over profiles",
+    "replicates": 10000,
+    "seed": 9938605150261068685,
+    "ci95": [
+      -0.8246669299822922,
+      2.496679688868941
+    ]
+  },
+  "profile_mean_deltas": {
+    "macondo-hasty": 2.5784671804752177,
+    "macondo-simming": -0.11566171614686027,
+    "macondo-elite": -0.801792184857186
+  },
+  "mean_regret_by_model": {
+    "max_score": {
+      "baseline_mean_regret": 0.3470570309451432,
+      "treatment_mean_regret": 1.156807552986235
+    },
+    "score_top3_uniform": {
+      "baseline_mean_regret": 0.6205052084464114,
+      "treatment_mean_regret": 0.786888020883877
+    },
+    "equity_softmax_all": {
+      "baseline_mean_regret": 0.8483890642703045,
+      "treatment_mean_regret": 1.1453033856698616
+    }
+  },
+  "selector_disagreements": 5,
+  "disposition": "INCONCLUSIVE",
+  "gate": {
+    "pass": "mean <= -1.0 and bootstrap 95% CI upper < 0",
+    "evidence_against": "bootstrap 95% CI lower > 0",
+    "otherwise": "inconclusive"
+  }
+}

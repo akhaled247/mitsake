@@ -1,0 +1,513 @@
+{
+  "experiment": "M695",
+  "stage": "label_free_local_runtime_feasibility",
+  "seed_frame": [
+    6951011,
+    6951012,
+    6951013,
+    6951014
+  ],
+  "seed_policy": "four independent NWL23 RandomAgent trajectories; inspect plies 0,6,12,18,24; skip exact-endgame-eligible states; only public views passed to search",
+  "exact_endgame_eligible_states_skipped": 0,
+  "sampled_plies": [
+    0,
+    6,
+    12,
+    18,
+    24
+  ],
+  "decision_cap_ms": 6000.0,
+  "control_decisions": 17,
+  "treatment_decisions": 17,
+  "all_moves_legal": true,
+  "treatment_full_batch_fraction": 1.0,
+  "treatment_batches": [
+    8,
+    9,
+    5,
+    9,
+    11,
+    7,
+    6,
+    6,
+    7,
+    10,
+    2,
+    11,
+    9,
+    11,
+    11,
+    9,
+    11
+  ],
+  "treatment_p99_overrun_ms": 0.0,
+  "treatment_max_overrun_ms": 0.0,
+  "control_wall_median_ms": 568.6850999481976,
+  "treatment_wall_median_ms": 5732.795900199562,
+  "elapsed_seconds": 601.5633247001097,
+  "wall_cap_seconds": 600.0,
+  "eligible_roots": 17,
+  "complete": true,
+  "row_checkpoint": "..\\ai-vault-scrabble\\AI_Vault\\experiments\\M-695_runtime_pilot_retry2.jsonl",
+  "rows": [
+    {
+      "game_seed": 6951011,
+      "ply": 0,
+      "policy": "max_score",
+      "legal_move": true,
+      "wall_ms": 1735.3827003389597,
+      "policy_stats": {}
+    },
+    {
+      "game_seed": 6951011,
+      "ply": 0,
+      "policy": "minimax_regret",
+      "legal_move": true,
+      "wall_ms": 5868.619899731129,
+      "policy_stats": {
+        "completed_batches": 8,
+        "actions_evaluated": 12,
+        "attempted_model_world_calls": 309,
+        "discarded_incomplete_batch_calls": 21,
+        "max_native_call_ms": 86.55609982088208,
+        "elapsed_ms": 5852.537899743766,
+        "deadline_overrun_ms": 0.0,
+        "fallback_used": false,
+        "action_id": "((7, 6, 'V', False), (7, 7, 'O', False), (7, 8, 'G', False))",
+        "selected_action_id": "((7, 6, 'V', False), (7, 7, 'O', False), (7, 8, 'G', False))"
+      }
+    },
+    {
+      "game_seed": 6951011,
+      "ply": 6,
+      "policy": "max_score",
+      "legal_move": true,
+      "wall_ms": 568.6850999481976,
+      "policy_stats": {}
+    },
+    {
+      "game_seed": 6951011,
+      "ply": 6,
+      "policy": "minimax_regret",
+      "legal_move": true,
+      "wall_ms": 5624.070999678224,
+      "policy_stats": {
+        "completed_batches": 9,
+        "actions_evaluated": 12,
+        "attempted_model_world_calls": 324,
+        "discarded_incomplete_batch_calls": 0,
+        "max_native_call_ms": 35.21319990977645,
+        "elapsed_ms": 5599.576800130308,
+        "deadline_overrun_ms": 0.0,
+        "fallback_used": false,
+        "action_id": "((5, 13, 'J', False), (6, 13, 'O', False), (7, 13, 'Y', False), (8, 13, 'S', False))",
+        "selected_action_id": "((5, 13, 'J', False), (6, 13, 'O', False), (7, 13, 'Y', False), (8, 13, 'S', False))"
+      }
+    },
+    {
+      "game_seed": 6951011,
+      "ply": 12,
+      "policy": "max_score",
+      "legal_move": true,
+      "wall_ms": 604.3086997233331,
+      "policy_stats": {}
+    },
+    {
+      "game_seed": 6951011,
+      "ply": 12,
+      "policy": "minimax_regret",
+      "legal_move": true,
+      "wall_ms": 5195.545699913055,
+      "policy_stats": {
+        "completed_batches": 5,
+        "actions_evaluated": 12,
+        "attempted_model_world_calls": 180,
+        "discarded_incomplete_batch_calls": 0,
+        "max_native_call_ms": 112.93580010533333,
+        "elapsed_ms": 5176.230300217867,
+        "deadline_overrun_ms": 0.0,
+        "fallback_used": false,
+        "action_id": "((12, 9, 'V', False), (12, 11, 'R', False))",
+        "selected_action_id": "((12, 9, 'V', False), (12, 11, 'R', False))"
+      }
+    },
+    {
+      "game_seed": 6951011,
+      "ply": 18,
+      "policy": "max_score",
+      "legal_move": true,
+      "wall_ms": 604.9052998423576,
+      "policy_stats": {}
+    },
+    {
+      "game_seed": 6951011,
+      "ply": 18,
+      "policy": "minimax_regret",
+      "legal_move": true,
+      "wall_ms": 5753.6431001499295,
+      "policy_stats": {
+        "completed_batches": 9,
+        "actions_evaluated": 12,
+        "attempted_model_world_calls": 324,
+        "discarded_incomplete_batch_calls": 0,
+        "max_native_call_ms": 64.80190018191934,
+        "elapsed_ms": 5738.407200202346,
+        "deadline_overrun_ms": 0.0,
+        "fallback_used": false,
+        "action_id": "((0, 5, 'V', False), (1, 5, 'I', False), (2, 5, 'V', False))",
+        "selected_action_id": "((0, 5, 'V', False), (1, 5, 'I', False), (2, 5, 'V', False))"
+      }
+    },
+    {
+      "game_seed": 6951011,
+      "ply": 24,
+      "policy": "max_score",
+      "legal_move": true,
+      "wall_ms": 222.00920013710856,
+      "policy_stats": {}
+    },
+    {
+      "game_seed": 6951011,
+      "ply": 24,
+      "policy": "minimax_regret",
+      "legal_move": true,
+      "wall_ms": 5824.422300327569,
+      "policy_stats": {
+        "completed_batches": 11,
+        "actions_evaluated": 12,
+        "attempted_model_world_calls": 396,
+        "discarded_incomplete_batch_calls": 0,
+        "max_native_call_ms": 28.518000151962042,
+        "elapsed_ms": 5809.926500078291,
+        "deadline_overrun_ms": 0.0,
+        "fallback_used": false,
+        "action_id": "((8, 2, 'F', False), (9, 2, 'O', False), (10, 2, 'N', False))",
+        "selected_action_id": "((8, 2, 'F', False), (9, 2, 'O', False), (10, 2, 'N', False))"
+      }
+    },
+    {
+      "game_seed": 6951012,
+      "ply": 0,
+      "policy": "max_score",
+      "legal_move": true,
+      "wall_ms": 758.7701003067195,
+      "policy_stats": {}
+    },
+    {
+      "game_seed": 6951012,
+      "ply": 0,
+      "policy": "minimax_regret",
+      "legal_move": true,
+      "wall_ms": 5884.754799772054,
+      "policy_stats": {
+        "completed_batches": 7,
+        "actions_evaluated": 12,
+        "attempted_model_world_calls": 282,
+        "discarded_incomplete_batch_calls": 30,
+        "max_native_call_ms": 103.52890007197857,
+        "elapsed_ms": 5874.273699708283,
+        "deadline_overrun_ms": 0.0,
+        "fallback_used": false,
+        "action_id": "((7, 7, 'D', False), (8, 7, 'A', False), (9, 7, 'R', False), (10, 7, 'B', False))",
+        "selected_action_id": "((7, 7, 'D', False), (8, 7, 'A', False), (9, 7, 'R', False), (10, 7, 'B', False))"
+      }
+    },
+    {
+      "game_seed": 6951012,
+      "ply": 6,
+      "policy": "max_score",
+      "legal_move": true,
+      "wall_ms": 704.9867999739945,
+      "policy_stats": {}
+    },
+    {
+      "game_seed": 6951012,
+      "ply": 6,
+      "policy": "minimax_regret",
+      "legal_move": true,
+      "wall_ms": 4882.878900039941,
+      "policy_stats": {
+        "completed_batches": 6,
+        "actions_evaluated": 12,
+        "attempted_model_world_calls": 216,
+        "discarded_incomplete_batch_calls": 0,
+        "max_native_call_ms": 69.89199994131923,
+        "elapsed_ms": 4842.631000094116,
+        "deadline_overrun_ms": 0.0,
+        "fallback_used": false,
+        "action_id": "((7, 11, 'T', False), (9, 11, 'N', False), (10, 11, 'F', False), (11, 11, 'O', False), (12, 11, 'L', False), (13, 11, 'D', False), (14, 11, 'S', False))",
+        "selected_action_id": "((7, 11, 'T', False), (9, 11, 'N', False), (10, 11, 'F', False), (11, 11, 'O', False), (12, 11, 'L', False), (13, 11, 'D', False), (14, 11, 'S', False))"
+      }
+    },
+    {
+      "game_seed": 6951012,
+      "ply": 12,
+      "policy": "max_score",
+      "legal_move": true,
+      "wall_ms": 725.8198000490665,
+      "policy_stats": {}
+    },
+    {
+      "game_seed": 6951012,
+      "ply": 12,
+      "policy": "minimax_regret",
+      "legal_move": true,
+      "wall_ms": 5889.110300224274,
+      "policy_stats": {
+        "completed_batches": 6,
+        "actions_evaluated": 12,
+        "attempted_model_world_calls": 248,
+        "discarded_incomplete_batch_calls": 32,
+        "max_native_call_ms": 103.7846002727747,
+        "elapsed_ms": 5841.692500282079,
+        "deadline_overrun_ms": 0.0,
+        "fallback_used": false,
+        "action_id": "((14, 11, 'F', False), (14, 13, 'A', False), (14, 14, 'T', False))",
+        "selected_action_id": "((14, 11, 'F', False), (14, 13, 'A', False), (14, 14, 'T', False))"
+      }
+    },
+    {
+      "game_seed": 6951012,
+      "ply": 18,
+      "policy": "max_score",
+      "legal_move": true,
+      "wall_ms": 1092.4777002073824,
+      "policy_stats": {}
+    },
+    {
+      "game_seed": 6951012,
+      "ply": 18,
+      "policy": "minimax_regret",
+      "legal_move": true,
+      "wall_ms": 5361.698499880731,
+      "policy_stats": {
+        "completed_batches": 7,
+        "actions_evaluated": 12,
+        "attempted_model_world_calls": 252,
+        "discarded_incomplete_batch_calls": 0,
+        "max_native_call_ms": 64.89579984918237,
+        "elapsed_ms": 5303.192399907857,
+        "deadline_overrun_ms": 0.0,
+        "fallback_used": false,
+        "action_id": "((14, 6, 'A', False), (14, 7, 'X', False), (14, 8, 'M', False), (14, 9, 'E', False), (14, 10, 'N', False))",
+        "selected_action_id": "((14, 6, 'A', False), (14, 7, 'X', False), (14, 8, 'M', False), (14, 9, 'E', False), (14, 10, 'N', False))"
+      }
+    },
+    {
+      "game_seed": 6951012,
+      "ply": 24,
+      "policy": "max_score",
+      "legal_move": true,
+      "wall_ms": 285.3263998404145,
+      "policy_stats": {}
+    },
+    {
+      "game_seed": 6951012,
+      "ply": 24,
+      "policy": "minimax_regret",
+      "legal_move": true,
+      "wall_ms": 5641.0642000846565,
+      "policy_stats": {
+        "completed_batches": 10,
+        "actions_evaluated": 12,
+        "attempted_model_world_calls": 360,
+        "discarded_incomplete_batch_calls": 0,
+        "max_native_call_ms": 26.056400034576654,
+        "elapsed_ms": 5608.429899904877,
+        "deadline_overrun_ms": 0.0,
+        "fallback_used": false,
+        "action_id": "((6, 12, 'J', False), (6, 13, 'A', False))",
+        "selected_action_id": "((6, 12, 'J', False), (6, 13, 'A', False))"
+      }
+    },
+    {
+      "game_seed": 6951013,
+      "ply": 0,
+      "policy": "max_score",
+      "legal_move": true,
+      "wall_ms": 752.1040001884103,
+      "policy_stats": {}
+    },
+    {
+      "game_seed": 6951013,
+      "ply": 0,
+      "policy": "minimax_regret",
+      "legal_move": true,
+      "wall_ms": 5916.836899705231,
+      "policy_stats": {
+        "completed_batches": 2,
+        "actions_evaluated": 12,
+        "attempted_model_world_calls": 96,
+        "discarded_incomplete_batch_calls": 24,
+        "max_native_call_ms": 374.1627000272274,
+        "elapsed_ms": 5652.008700184524,
+        "deadline_overrun_ms": 0.0,
+        "fallback_used": false,
+        "action_id": "((7, 2, 'A', False), (7, 3, 'N', False), (7, 4, 'N', False), (7, 5, 'E', False), (7, 6, 'A', False), (7, 7, 'L', False), (7, 8, 'S', True))",
+        "selected_action_id": "((7, 2, 'A', False), (7, 3, 'N', False), (7, 4, 'N', False), (7, 5, 'E', False), (7, 6, 'A', False), (7, 7, 'L', False), (7, 8, 'S', True))"
+      }
+    },
+    {
+      "game_seed": 6951013,
+      "ply": 6,
+      "policy": "max_score",
+      "legal_move": true,
+      "wall_ms": 368.0212995968759,
+      "policy_stats": {}
+    },
+    {
+      "game_seed": 6951013,
+      "ply": 6,
+      "policy": "minimax_regret",
+      "legal_move": true,
+      "wall_ms": 5732.795900199562,
+      "policy_stats": {
+        "completed_batches": 11,
+        "actions_evaluated": 12,
+        "attempted_model_world_calls": 396,
+        "discarded_incomplete_batch_calls": 0,
+        "max_native_call_ms": 28.077099937945604,
+        "elapsed_ms": 5726.725100073963,
+        "deadline_overrun_ms": 0.0,
+        "fallback_used": false,
+        "action_id": "((7, 6, 'G', False), (7, 10, 'F', False))",
+        "selected_action_id": "((7, 6, 'G', False), (7, 10, 'F', False))"
+      }
+    },
+    {
+      "game_seed": 6951013,
+      "ply": 12,
+      "policy": "max_score",
+      "legal_move": true,
+      "wall_ms": 312.9285997711122,
+      "policy_stats": {}
+    },
+    {
+      "game_seed": 6951013,
+      "ply": 12,
+      "policy": "minimax_regret",
+      "legal_move": true,
+      "wall_ms": 5307.388899847865,
+      "policy_stats": {
+        "completed_batches": 9,
+        "actions_evaluated": 12,
+        "attempted_model_world_calls": 324,
+        "discarded_incomplete_batch_calls": 0,
+        "max_native_call_ms": 25.581900030374527,
+        "elapsed_ms": 5265.30889980495,
+        "deadline_overrun_ms": 0.0,
+        "fallback_used": false,
+        "action_id": "((5, 14, 'F', False), (6, 14, 'E', False), (7, 14, 'A', False), (8, 14, 'R', False))",
+        "selected_action_id": "((5, 14, 'F', False), (6, 14, 'E', False), (7, 14, 'A', False), (8, 14, 'R', False))"
+      }
+    },
+    {
+      "game_seed": 6951013,
+      "ply": 18,
+      "policy": "max_score",
+      "legal_move": true,
+      "wall_ms": 243.00089990720153,
+      "policy_stats": {}
+    },
+    {
+      "game_seed": 6951013,
+      "ply": 18,
+      "policy": "minimax_regret",
+      "legal_move": true,
+      "wall_ms": 5853.048599790782,
+      "policy_stats": {
+        "completed_batches": 11,
+        "actions_evaluated": 12,
+        "attempted_model_world_calls": 396,
+        "discarded_incomplete_batch_calls": 0,
+        "max_native_call_ms": 25.40130028501153,
+        "elapsed_ms": 5833.027500193566,
+        "deadline_overrun_ms": 0.0,
+        "fallback_used": false,
+        "action_id": "((7, 14, 'E', False), (8, 14, 'Y', False), (9, 14, 'E', False))",
+        "selected_action_id": "((7, 14, 'E', False), (8, 14, 'Y', False), (9, 14, 'E', False))"
+      }
+    },
+    {
+      "game_seed": 6951013,
+      "ply": 24,
+      "policy": "max_score",
+      "legal_move": true,
+      "wall_ms": 236.23180016875267,
+      "policy_stats": {}
+    },
+    {
+      "game_seed": 6951013,
+      "ply": 24,
+      "policy": "minimax_regret",
+      "legal_move": true,
+      "wall_ms": 5813.146200031042,
+      "policy_stats": {
+        "completed_batches": 11,
+        "actions_evaluated": 12,
+        "attempted_model_world_calls": 396,
+        "discarded_incomplete_batch_calls": 0,
+        "max_native_call_ms": 22.073000203818083,
+        "elapsed_ms": 5777.698799967766,
+        "deadline_overrun_ms": 0.0,
+        "fallback_used": false,
+        "action_id": "((14, 6, 'D', False), (14, 7, 'E', False))",
+        "selected_action_id": "((14, 6, 'D', False), (14, 7, 'E', False))"
+      }
+    },
+    {
+      "game_seed": 6951014,
+      "ply": 0,
+      "policy": "max_score",
+      "legal_move": true,
+      "wall_ms": 401.68230002745986,
+      "policy_stats": {}
+    },
+    {
+      "game_seed": 6951014,
+      "ply": 0,
+      "policy": "minimax_regret",
+      "legal_move": true,
+      "wall_ms": 5421.241699717939,
+      "policy_stats": {
+        "completed_batches": 9,
+        "actions_evaluated": 12,
+        "attempted_model_world_calls": 324,
+        "discarded_incomplete_batch_calls": 0,
+        "max_native_call_ms": 91.06360003352165,
+        "elapsed_ms": 5413.937999866903,
+        "deadline_overrun_ms": 0.0,
+        "fallback_used": false,
+        "action_id": "((7, 7, 'K', False), (8, 7, 'I', False), (9, 7, 'L', False), (10, 7, 'L', False))",
+        "selected_action_id": "((7, 7, 'K', False), (8, 7, 'I', False), (9, 7, 'L', False), (10, 7, 'L', False))"
+      }
+    },
+    {
+      "game_seed": 6951014,
+      "ply": 6,
+      "policy": "max_score",
+      "legal_move": true,
+      "wall_ms": 329.3921002186835,
+      "policy_stats": {}
+    },
+    {
+      "game_seed": 6951014,
+      "ply": 6,
+      "policy": "minimax_regret",
+      "legal_move": true,
+      "wall_ms": 5720.2721000649035,
+      "policy_stats": {
+        "completed_batches": 11,
+        "actions_evaluated": 12,
+        "attempted_model_world_calls": 396,
+        "discarded_incomplete_batch_calls": 0,
+        "max_native_call_ms": 26.929200161248446,
+        "elapsed_ms": 5702.487000264227,
+        "deadline_overrun_ms": 0.0,
+        "fallback_used": false,
+        "action_id": "((2, 2, 'Z', False), (3, 2, 'E', False), (4, 2, 'R', False))",
+        "selected_action_id": "((2, 2, 'Z', False), (3, 2, 'E', False), (4, 2, 'R', False))"
+      }
+    }
+  ]
+}

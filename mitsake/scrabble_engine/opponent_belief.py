@@ -9,7 +9,7 @@ from dataclasses import dataclass
 from typing import Iterable
 
 from .board import Board
-from .evaluate import equity
+from .evaluate import equity, leave_value, remaining_letters
 from .game import PublicView
 from .moves import Move, tie_key
 from .rules import Placement, score_placements
@@ -48,6 +48,7 @@ class RackPosterior:
     # valid posterior unless `updated` is true (deadline partials stay false).
     diagnostic_partial_particles: tuple[tuple[tuple[str, ...], float], ...] = ()
     diagnostic_proposal_counts: tuple[tuple[tuple[str, ...], int], ...] = ()
+    diagnostic_physical_prior_particles: tuple[tuple[tuple[str, ...], float], ...] = ()
 
 
 @dataclass(frozen=True)
@@ -58,6 +59,7 @@ class PersistentRackState:
     refill_pool: tuple[tuple[str, int], ...]
     refill_count: int
     weight: float
+    style_log_posterior: tuple[float, ...] = ()
 
 
 def _tile_key(tile: Tile) -> str:
@@ -236,6 +238,97 @@ def _rack_swap_log_acceptance_from_likelihoods(
     return min(0.0, log_target_ratio + log_proposal_ratio)
 
 
+class _ConditionalHypergeomSampler:
+    """Reusable exact DP for repeated draws under identical public conditioning."""
+
+    def __init__(
+        self,
+        pool: Counter[str],
+        required: Counter[str],
+        draw_count: int,
+        followup_draw: Counter[str] | None = None,
+    ) -> None:
+        self.pool = pool.copy()
+        self.required = required.copy()
+        self.draw_count = draw_count
+        self.followup_draw = followup_draw.copy() if followup_draw else Counter()
+        self.tokens = sorted(set(self.pool) | set(self.required))
+        self.memo: dict[tuple[int, int], int] = {}
+        total = sum(self.pool.values())
+        required_count = sum(self.required.values())
+        followup_count = sum(self.followup_draw.values())
+        self.valid = (
+            draw_count >= required_count
+            and draw_count <= total
+            and followup_count <= total - draw_count
+            and all(amount >= 0 and self.pool[token] >= amount for token, amount in self.required.items())
+            and not (draw_count == 0 and required_count != 0)
+        )
+        self.probability = 0.0
+        if self.valid:
+            numerator = self._ways(0, draw_count)
+            denominator = math.comb(total, draw_count) * math.comb(total - draw_count, followup_count)
+            if numerator > 0 and denominator > 0:
+                self.probability = numerator / denominator
+            else:
+                self.valid = False
+
+    def _ways(self, index: int, remaining: int) -> int:
+        key = (index, remaining)
+        if key in self.memo:
+            return self.memo[key]
+        if index == len(self.tokens):
+            return int(remaining == 0)
+        token = self.tokens[index]
+        lower = self.required[token]
+        upper = min(self.pool[token], remaining)
+        value = sum(
+            math.comb(self.pool[token], amount)
+            * math.comb(self.pool[token] - amount, self.followup_draw[token])
+            * self._ways(index + 1, remaining - amount)
+            for amount in range(lower, upper + 1)
+            if self.followup_draw[token] <= self.pool[token] - amount
+        )
+        self.memo[key] = value
+        return value
+
+    def sample(self, rng: random.Random | None) -> tuple[Counter[str] | None, float]:
+        if not self.valid:
+            return None, 0.0
+        if rng is None:
+            return None, self.probability
+        remaining = self.draw_count
+        sampled = Counter()
+        for index, token in enumerate(self.tokens):
+            lower = self.required[token]
+            upper = min(self.pool[token], remaining)
+            choices = [
+                (
+                    amount,
+                    math.comb(self.pool[token], amount)
+                    * math.comb(self.pool[token] - amount, self.followup_draw[token])
+                    * self._ways(index + 1, remaining - amount),
+                )
+                for amount in range(lower, upper + 1)
+                if self.followup_draw[token] <= self.pool[token] - amount
+            ]
+            mass = sum(weight for _, weight in choices)
+            threshold = rng.randrange(mass)
+            cumulative = 0
+            selected = lower
+            for amount, weight in choices:
+                cumulative += weight
+                if threshold < cumulative:
+                    selected = amount
+                    break
+            if selected:
+                sampled[token] = selected
+            remaining -= selected
+        if remaining != 0:
+            return None, 0.0
+        return sampled, self.probability
+
+
 def _conditional_hypergeom_draw(
     pool: Counter[str],
     required: Counter[str],
@@ -244,84 +337,10 @@ def _conditional_hypergeom_draw(
     *,
     followup_draw: Counter[str] | None = None,
 ) -> tuple[Counter[str] | None, float]:
-    """Sample a physical draw conditioned on ``required`` and a follow-up draw.
-
-    Returns the exact event probability as the proposal normalizer. A dynamic
-    program over tile multiplicities preserves the multivariate-hypergeometric
-    distribution. If ``followup_draw`` is supplied, the proposal also accounts
-    for that known draw from the residual pool, so particles with no compatible
-    residual bag are never proposed.
-    """
-    followup_draw = followup_draw or Counter()
-    total = sum(pool.values())
-    required_count = sum(required.values())
-    followup_count = sum(followup_draw.values())
-    if draw_count < required_count or draw_count > total or followup_count > total - draw_count:
-        return None, 0.0
-    if any(amount < 0 or pool[token] < amount for token, amount in required.items()):
-        return None, 0.0
-    if draw_count == 0 and required_count != 0:
-        return None, 0.0
-
-    tokens = sorted(set(pool) | set(required))
-    memo: dict[tuple[int, int], int] = {}
-
-    def ways(index: int, remaining: int) -> int:
-        key = (index, remaining)
-        if key in memo:
-            return memo[key]
-        if index == len(tokens):
-            return int(remaining == 0)
-        token = tokens[index]
-        lower = required[token]
-        upper = min(pool[token], remaining)
-        value = sum(
-            math.comb(pool[token], amount)
-            * math.comb(pool[token] - amount, followup_draw[token])
-            * ways(index + 1, remaining - amount)
-            for amount in range(lower, upper + 1)
-            if followup_draw[token] <= pool[token] - amount
-        )
-        memo[key] = value
-        return value
-
-    numerator = ways(0, draw_count)
-    denominator = math.comb(total, draw_count) * math.comb(total - draw_count, followup_count)
-    if numerator <= 0 or denominator <= 0:
-        return None, 0.0
-    probability = numerator / denominator
-    if rng is None:
-        return None, probability
-    remaining = draw_count
-    sampled = Counter()
-    for index, token in enumerate(tokens):
-        lower = required[token]
-        upper = min(pool[token], remaining)
-        choices = [
-            (
-                amount,
-                math.comb(pool[token], amount)
-                * math.comb(pool[token] - amount, followup_draw[token])
-                * ways(index + 1, remaining - amount),
-            )
-            for amount in range(lower, upper + 1)
-            if followup_draw[token] <= pool[token] - amount
-        ]
-        mass = sum(weight for _, weight in choices)
-        threshold = rng.randrange(mass)
-        cumulative = 0
-        selected = lower
-        for amount, weight in choices:
-            cumulative += weight
-            if threshold < cumulative:
-                selected = amount
-                break
-        if selected:
-            sampled[token] = selected
-        remaining -= selected
-    if remaining != 0:
-        return None, 0.0
-    return sampled, probability
+    """Sample a physical draw with the exact conditioned hypergeometric mass."""
+    return _ConditionalHypergeomSampler(
+        pool, required, draw_count, followup_draw
+    ).sample(rng)
 
 
 def _pool_tuple(pool: Counter[str]) -> tuple[tuple[str, int], ...]:
@@ -355,6 +374,7 @@ def _resample_persistent_states(
                 state.refill_pool,
                 state.refill_count,
                 step,
+                state.style_log_posterior,
             )
         )
     return tuple(selected)
@@ -389,6 +409,8 @@ def update_persistent_rack_posterior(
     temperature: float = 6.0,
     resample_below_ess: float = 128.0,
     history_length: int = 0,
+    style_leave_coefficients: tuple[float, ...] | None = None,
+    style_prior: tuple[float, ...] | None = None,
 ) -> RackPosterior:
     """Update a delayed SMC filter using an action-conditioned refill proposal.
 
@@ -416,6 +438,25 @@ def update_persistent_rack_posterior(
 
     if particle_budget <= 0 or temperature <= 0:
         return initialize("invalid_configuration")
+    style_coefficients = tuple(float(x) for x in (style_leave_coefficients or ()))
+    if style_coefficients and (
+        len(set(style_coefficients)) != len(style_coefficients)
+        or any(not math.isfinite(x) or x < 0.0 for x in style_coefficients)
+    ):
+        return initialize("invalid_style_support")
+    if style_prior is not None and not style_coefficients:
+        return initialize("style_prior_without_support")
+    if style_coefficients:
+        from .style_belief import normalize_log_weights
+
+        raw_style_prior = tuple(float(x) for x in (style_prior or (1.0,) * len(style_coefficients)))
+        if len(raw_style_prior) != len(style_coefficients) or any(
+            not math.isfinite(x) or x <= 0.0 for x in raw_style_prior
+        ):
+            return initialize("invalid_style_prior")
+        style_prior_log = normalize_log_weights(tuple(math.log(x) for x in raw_style_prior))
+    else:
+        style_prior_log = ()
     if previous_view is None or previous_move is None:
         return initialize(None)
     if previous_view.player != current_view.player:
@@ -469,11 +510,60 @@ def update_persistent_rack_posterior(
         direction=scored.direction, row=scored.row, col=scored.col,
     )
 
+    def action_likelihood_update(
+        rack: list[Tile], prior_style_log: tuple[float, ...]
+    ) -> tuple[float, tuple[float, ...], float | None]:
+        if not style_coefficients:
+            return (
+                _move_likelihood(
+                    board_before_opponent, rack, observed_move,
+                    lexicon=current_view.lexicon, temperature=temperature,
+                ),
+                (),
+                None,
+            )
+        from .style_belief import update_style_log_posterior
+        style_logs = prior_style_log or style_prior_log
+        from .agents import rust_engine_enabled
+
+        if rust_engine_enabled():
+            from .native_bridge import native_leave_weighted_softmax_action_probabilities_multi
+
+            likelihoods = tuple(
+                probability
+                for probability, _ in native_leave_weighted_softmax_action_probabilities_multi(
+                    board_before_opponent, rack, observed_move, current_view.lexicon,
+                    temperature, style_coefficients,
+                )
+            )
+        else:
+            likelihoods = tuple(
+                _move_likelihood(
+                    board_before_opponent, rack, observed_move,
+                    lexicon=current_view.lexicon, temperature=temperature,
+                    normalized_softmax=True, leave_coefficient=coefficient,
+                )
+                for coefficient in style_coefficients
+            )
+        log_likelihoods = tuple(math.log(x) if x > 0.0 else -math.inf for x in likelihoods)
+        try:
+            posterior, log_evidence = update_style_log_posterior(style_logs, log_likelihoods)
+        except ValueError:
+            return 0.0, (), -math.inf
+        return math.exp(log_evidence), posterior, log_evidence
+
     weighted: list[tuple[PersistentRackState, float]] = []
+    log_weighted: list[tuple[PersistentRackState, float]] = []
     valid = 0
     normalizer_mass = 0.0
     states = tuple(previous_particles or ())
     persistent = bool(states) and isinstance(states[0], PersistentRackState) and history_length > 0
+    if style_coefficients and persistent and any(
+        len(state.style_log_posterior) != len(style_coefficients) for state in states
+    ):
+        return initialize("style_state_width_mismatch")
+    if not style_coefficients and any(state.style_log_posterior for state in states):
+        return initialize("style_mode_changed")
     persistent_state_valid = 0
     action_supported_ancestors = 0
     supported_ancestors = 0
@@ -482,6 +572,7 @@ def update_persistent_rack_posterior(
     if persistent:
         ancestors: list[PersistentRackState] = []
         ancestor_masses: list[float] = []
+        proposal_samplers: dict[PersistentRackState, _ConditionalHypergeomSampler] = {}
         for state in states:
             prior_weight = max(0.0, float(state.weight))
             remaining_before = Counter(state.remaining_rack)
@@ -496,21 +587,22 @@ def update_persistent_rack_posterior(
             missing = _subtract(played, remaining_before)
             if missing is None:
                 continue
-            _, action_normalizer = _conditional_hypergeom_draw(
-                refill_pool, missing, state.refill_count, None
-            )
+            action_normalizer = _ConditionalHypergeomSampler(
+                refill_pool, missing, state.refill_count
+            ).probability
             if action_normalizer > 0.0:
                 action_supported_ancestors += 1
-            _, proposal_normalizer = _conditional_hypergeom_draw(
-                refill_pool, missing, state.refill_count, None,
-                followup_draw=own_draw,
+            proposal_sampler = _ConditionalHypergeomSampler(
+                refill_pool, missing, state.refill_count, followup_draw=own_draw
             )
+            proposal_normalizer = proposal_sampler.probability
             if proposal_normalizer <= 0.0:
                 continue
             if sum(refill_pool.values()) - state.refill_count != previous_view.bag_count:
                 continue
             ancestors.append(state)
             ancestor_masses.append(prior_weight * proposal_normalizer)
+            proposal_samplers[state] = proposal_sampler
             supported_ancestors += 1
 
         normalizer_mass = sum(ancestor_masses)
@@ -523,10 +615,7 @@ def update_persistent_rack_posterior(
                 missing = _subtract(played, remaining_before)
                 if missing is None:
                     continue
-                refill, proposal_normalizer = _conditional_hypergeom_draw(
-                    refill_pool, missing, state.refill_count, rng,
-                    followup_draw=own_draw,
-                )
+                refill, proposal_normalizer = proposal_samplers[state].sample(rng)
                 if refill is None or proposal_normalizer <= 0.0:
                     continue
                 rack_before = remaining_before.copy()
@@ -539,11 +628,10 @@ def update_persistent_rack_posterior(
                 remaining_after = _subtract(rack_before, played)
                 if draw_likelihood <= 0.0 or bag_after_own is None or remaining_after is None:
                     continue
-                move_likelihood = _move_likelihood(
-                    board_before_opponent, _counter_tiles(rack_before), observed_move,
-                    lexicon=current_view.lexicon, temperature=temperature,
+                move_likelihood, style_log_posterior, log_evidence = action_likelihood_update(
+                    _counter_tiles(rack_before), state.style_log_posterior
                 )
-                if move_likelihood <= 0.0 or not math.isfinite(move_likelihood):
+                if (log_evidence == -math.inf if style_coefficients else move_likelihood <= 0.0) or not math.isfinite(move_likelihood):
                     continue
                 positive_move_children += 1
                 if remaining_after + bag_after_own != current_unseen:
@@ -553,26 +641,27 @@ def update_persistent_rack_posterior(
                 # and refill is drawn from p(refill, known_draw | required)/Z_i.
                 # The remaining importance factor is only the move likelihood.
                 weight = move_likelihood
-                weighted.append(
-                    (
-                        PersistentRackState(
-                            tuple(sorted(remaining_after.elements())),
-                            _pool_tuple(bag_after_own),
-                            opponent_draw_count,
-                            weight,
-                        ),
-                        weight,
-                    )
+                child = PersistentRackState(
+                    tuple(sorted(remaining_after.elements())),
+                    _pool_tuple(bag_after_own),
+                    opponent_draw_count,
+                    weight,
+                    style_log_posterior,
                 )
+                if style_coefficients:
+                    log_weighted.append((child, float(log_evidence)))
+                else:
+                    weighted.append((child, weight))
     else:
         # First observed opponent action: draw the initial rack from public
         # unseen tiles conditioned on containing the observed played multiset.
         # The event probability is the exact importance correction.
+        conditioned_sampler = _ConditionalHypergeomSampler(
+            previous_unseen, played, previous_view.opponent_rack_size,
+            followup_draw=own_draw,
+        )
         for _ in range(particle_budget):
-            rack, proposal_normalizer = _conditional_hypergeom_draw(
-                previous_unseen, played, previous_view.opponent_rack_size, rng,
-                followup_draw=own_draw,
-            )
+            rack, proposal_normalizer = conditioned_sampler.sample(rng)
             if rack is None or proposal_normalizer <= 0.0:
                 continue
             bag_before_own = _subtract(previous_unseen, rack)
@@ -583,12 +672,18 @@ def update_persistent_rack_posterior(
             remaining_after = _subtract(rack, played)
             if draw_likelihood <= 0.0 or bag_after_own is None or remaining_after is None:
                 continue
-            move_likelihood = _move_likelihood(
-                board_before_opponent, _counter_tiles(rack), observed_move,
-                lexicon=current_view.lexicon, temperature=temperature,
+            move_likelihood, style_log_posterior, log_evidence = action_likelihood_update(
+                _counter_tiles(rack), style_prior_log
             )
-            weight = proposal_normalizer * move_likelihood / particle_budget
-            if weight <= 0.0 or not math.isfinite(weight):
+            if style_coefficients:
+                if log_evidence == -math.inf:
+                    continue
+                log_weight = math.log(proposal_normalizer / particle_budget) + float(log_evidence)
+                weight = math.exp(log_weight) if log_weight > -745.0 else 0.0
+            else:
+                weight = proposal_normalizer * move_likelihood / particle_budget
+                log_weight = -math.inf
+            if (weight <= 0.0 and not style_coefficients) or not math.isfinite(weight):
                 continue
             if remaining_after + bag_after_own != current_unseen:
                 continue
@@ -601,10 +696,18 @@ def update_persistent_rack_posterior(
                         _pool_tuple(bag_after_own),
                         opponent_draw_count,
                         weight,
+                        style_log_posterior,
                     ),
                     weight,
                 )
             )
+
+    if log_weighted:
+        maximum_log_weight = max(log_weight for _, log_weight in log_weighted)
+        weighted = [
+            (state, math.exp(log_weight - maximum_log_weight))
+            for state, log_weight in log_weighted
+        ]
 
     total = sum(weight for _, weight in weighted)
     if valid < 16 or total <= 0.0:
@@ -625,6 +728,7 @@ def update_persistent_rack_posterior(
             state.refill_pool,
             state.refill_count,
             weight / total,
+            state.style_log_posterior,
         )
         for state, weight in weighted
     )
@@ -675,13 +779,26 @@ def _move_likelihood(
     lexicon,
     temperature: float,
     normalized_softmax: bool = False,
+    leave_coefficient: float = 1.0,
 ) -> float:
     """Likelihood of an observed action under this rack and a static-equity policy."""
+    if not math.isfinite(leave_coefficient) or leave_coefficient < 0.0:
+        raise ValueError("leave_coefficient must be finite and nonnegative")
+    if leave_coefficient != 1.0 and not normalized_softmax:
+        raise ValueError("leave_coefficient requires normalized_softmax")
     if normalized_softmax:
-        from .native_bridge import native_softmax_action_probability
+        from .native_bridge import (
+            native_leave_weighted_softmax_action_probability,
+            native_softmax_action_probability,
+        )
         from .agents import rust_engine_enabled
 
         if rust_engine_enabled():
+            if leave_coefficient != 1.0:
+                probability, _ = native_leave_weighted_softmax_action_probability(
+                    board, rack, observed_move, lexicon, temperature, leave_coefficient
+                )
+                return probability
             probability, _ = native_softmax_action_probability(
                 board, rack, observed_move, lexicon, temperature
             )
@@ -691,7 +808,12 @@ def _move_likelihood(
         plays = generate_plays(board, rack, lexicon)
         if not plays:
             return 0.0
-        values = [equity(board, rack, move, lexicon_name=lexicon.name) for move in plays]
+        values = [
+            equity(board, rack, move, lexicon_name=lexicon.name)
+            + (leave_coefficient - 1.0)
+            * leave_value(remaining_letters(rack, move.placements), lexicon_name=lexicon.name)
+            for move in plays
+        ]
         observed_key = _move_key(observed_move)
         actual = next((i for i, move in enumerate(plays) if _move_key(move) == observed_key), None)
         if actual is None:
@@ -729,15 +851,59 @@ def _move_likelihood_batch(
     lexicon,
     temperature: float,
     gaddag_movegen: bool = False,
+    leave_coefficient: float = 1.0,
+    temperature_mixture: tuple[tuple[float, float], ...] | None = None,
 ) -> list[float]:
     """Evaluate normalized all-legal action likelihoods for a rack batch."""
     from .agents import rust_engine_enabled
 
+    if temperature_mixture is not None:
+        if leave_coefficient != 1.0 or gaddag_movegen:
+            raise ValueError("temperature mixtures require standard shared-superrack equity")
+        temperatures = tuple(float(t) for t, _ in temperature_mixture)
+        weights = tuple(float(w) for _, w in temperature_mixture)
+        if (not temperatures or any(not math.isfinite(t) or t <= 0.0 for t in temperatures)
+                or any(not math.isfinite(w) or w < 0.0 for w in weights)
+                or abs(math.fsum(weights) - 1.0) > 1e-10):
+            raise ValueError("invalid normalized temperature mixture")
+        if rust_engine_enabled():
+            from .native_bridge import native_softmax_action_probabilities_shared_superrack_multi_temperature
+
+            multi = native_softmax_action_probabilities_shared_superrack_multi_temperature(
+                board, racks, observed_move, lexicon, temperatures
+            )
+            return [
+                math.fsum(probability * weight for probability, weight in zip(probabilities, weights))
+                for probabilities, _ in multi
+            ]
+        result = []
+        for rack in racks:
+            likelihoods = [
+                _move_likelihood(
+                    board, rack, observed_move, lexicon=lexicon,
+                    temperature=t, normalized_softmax=True,
+                )
+                for t in temperatures
+            ]
+            result.append(math.fsum(p * w for p, w in zip(likelihoods, weights)))
+        return result
+
     if rust_engine_enabled():
         from .native_bridge import (
             native_gaddag_softmax_action_probabilities,
+            native_leave_weighted_softmax_action_probabilities,
             native_softmax_action_probabilities,
         )
+
+        if leave_coefficient != 1.0:
+            # The M642 likelihood currently uses the standard trie path; full support
+            # and action identities are unchanged by the move-generator choice.
+            return [
+                probability
+                for probability, _ in native_leave_weighted_softmax_action_probabilities(
+                    board, racks, observed_move, lexicon, temperature, leave_coefficient
+                )
+            ]
 
         likelihood_fn = (
             native_gaddag_softmax_action_probabilities
@@ -754,9 +920,37 @@ def _move_likelihood_batch(
         _move_likelihood(
             board, rack, observed_move, lexicon=lexicon,
             temperature=temperature, normalized_softmax=True,
+            leave_coefficient=leave_coefficient,
         )
         for rack in racks
     ]
+
+
+def _physical_rack_prior_importance(
+    residual_pool: Counter,
+    played: Counter,
+    residual_rack: Counter,
+) -> float:
+    """Importance correction from residual subset proposals to full-rack prior.
+
+    Proposals draw the residual old rack uniformly as physical subsets from
+    ``residual_pool``. The target prior draws the complete pre-play rack from
+    ``residual_pool + played`` and conditions on containing ``played``. Up to
+    constants shared by every proposal, the Radon-Nikodym ratio is the full
+    rack multiset multiplicity divided by the residual proposal multiplicity.
+    """
+    tokens = set(residual_pool) | set(played) | set(residual_rack)
+    numerator = 1
+    denominator = 1
+    for token in tokens:
+        residual_count = int(residual_rack.get(token, 0))
+        played_count = int(played.get(token, 0))
+        available = int(residual_pool.get(token, 0))
+        if residual_count > available:
+            return 0.0
+        numerator *= math.comb(available + played_count, residual_count + played_count)
+        denominator *= math.comb(available, residual_count)
+    return numerator / denominator
 
 
 def _move_likelihood_batch_budgeted(
@@ -767,12 +961,22 @@ def _move_likelihood_batch_budgeted(
     lexicon,
     temperature: float,
     budget_seconds: float,
+    leave_coefficient: float = 1.0,
 ) -> tuple[list[float], bool]:
-    from .native_bridge import native_softmax_action_probabilities_budgeted
-
-    values, complete = native_softmax_action_probabilities_budgeted(
-        board, racks, observed_move, lexicon, temperature, budget_seconds
+    from .native_bridge import (
+        native_leave_weighted_softmax_action_probabilities_budgeted,
+        native_softmax_action_probabilities_budgeted,
     )
+
+    if leave_coefficient == 1.0:
+        values, complete = native_softmax_action_probabilities_budgeted(
+            board, racks, observed_move, lexicon, temperature, budget_seconds
+        )
+    else:
+        values, complete = native_leave_weighted_softmax_action_probabilities_budgeted(
+            board, racks, observed_move, lexicon, temperature,
+            leave_coefficient, budget_seconds,
+        )
     return ([probability for probability, _ in values], complete)
 
 
@@ -793,6 +997,41 @@ def _counterfactual_choice_supported(board: Board, rack: list[Tile], observed_mo
     )
 
 
+def observed_action_bag_before(
+    previous_view: PublicView | None,
+    previous_move: Move | None,
+    current_view: PublicView,
+) -> int | None:
+    """Return the public bag count immediately before the observed opponent action.
+
+    ``previous_view`` is before our own preceding move. Recover our refill from
+    the rack transition, then subtract it from that bag count. The posterior
+    updater independently validates the full board/unseen/bag transition.
+    """
+    if previous_view is None or previous_move is None or previous_move.kind != "play":
+        return None
+    old_own_rack = _counter_rack(previous_view.rack)
+    remaining_own_rack = _subtract(old_own_rack, _placement_counter(previous_move.placements))
+    if remaining_own_rack is None:
+        return None
+    own_draw = _difference(_counter_rack(current_view.rack), remaining_own_rack)
+    if own_draw is None:
+        return None
+    return max(0, int(previous_view.bag_count) - sum(own_draw.values()))
+
+
+def phase_conditioned_action_temperature(
+    previous_view: PublicView | None,
+    previous_move: Move | None,
+    current_view: PublicView,
+) -> float:
+    """M639's frozen high-phase T6 / otherwise T3 schedule."""
+    observed_bag = observed_action_bag_before(previous_view, previous_move, current_view)
+    if observed_bag is not None and observed_bag >= 10 and current_view.bag_count >= 10:
+        return 6.0
+    return 3.0
+
+
 def update_rack_posterior(
     previous_view: PublicView | None,
     previous_move: Move | None,
@@ -801,6 +1040,7 @@ def update_rack_posterior(
     rng: random.Random,
     particle_budget: int = 256,
     temperature: float = 6.0,
+    leave_coefficient: float = 1.0,
     counterfactual_choice_filter: bool = False,
     normalized_softmax: bool = False,
     batch_normalized_softmax: bool = False,
@@ -812,6 +1052,8 @@ def update_rack_posterior(
     inference_batch_size: int = 1,
     deadline_aware_batch: bool = False,
     diagnostic_expose_partial: bool = False,
+    physical_prior_correction: bool = False,
+    temperature_mixture: tuple[tuple[float, float], ...] | None = None,
 ) -> RackPosterior:
     """Infer current opponent racks from the last observed public play.
 
@@ -832,7 +1074,8 @@ def update_rack_posterior(
         return fallback("seat_changed")
     if previous_move.kind != "play" or not previous_move.placements:
         return fallback("own_action_not_play")
-    if particle_budget <= 0 or temperature <= 0:
+    if (particle_budget <= 0 or temperature <= 0
+            or not math.isfinite(leave_coefficient) or leave_coefficient < 0.0):
         return fallback("invalid_configuration")
     if (
         max_inference_seconds is not None
@@ -843,6 +1086,12 @@ def update_rack_posterior(
         max_inference_seconds is None or not batch_normalized_softmax or not normalized_softmax
     ):
         return fallback("invalid_deadline_aware_configuration")
+    if temperature_mixture is not None and (
+        not normalized_softmax or not batch_normalized_softmax
+        or counterfactual_choice_filter or leave_coefficient != 1.0
+        or deadline_aware_batch
+    ):
+        return fallback("invalid_temperature_mixture_configuration")
 
     board_before_opponent = previous_view.board.copy()
     for placement in previous_move.placements:
@@ -931,6 +1180,7 @@ def update_rack_posterior(
             remaining -= batch_count
 
     weighted: dict[tuple[str, ...], float] = {}
+    physical_prior_weighted: dict[tuple[str, ...], float] = {}
     diagnostic_proposals: Counter[tuple[str, ...]] = Counter()
     processed = 0
     survivor_count = 0
@@ -944,7 +1194,7 @@ def update_rack_posterior(
         ):
             inference_budget_exhausted = True
             break
-        pending_batch: list[tuple[tuple[str, ...], list[Tile]]] = []
+        pending_batch: list[tuple[tuple[str, ...], list[Tile], float]] = []
         for _ in range(batch_count):
             additional = _sample_tokens(pool_for_old_rack, remaining_size, rng)
             if additional is None:
@@ -968,8 +1218,22 @@ def update_rack_posterior(
             if _subtract(current_unseen, current_rack_counts) is None:
                 continue
             current_key = tuple(sorted(current_rack_counts.elements()))
+            prior_weight = (
+                _physical_rack_prior_importance(
+                    pool_for_old_rack,
+                    played,
+                    _subtract(old_rack_counts, played) or Counter(),
+                )
+                if physical_prior_correction else 1.0
+            )
+            if not math.isfinite(prior_weight) or prior_weight <= 0.0:
+                continue
+            if physical_prior_correction:
+                physical_prior_weighted[current_key] = (
+                    physical_prior_weighted.get(current_key, 0.0) + prior_weight
+                )
             if normalized_softmax and batch_normalized_softmax and not counterfactual_choice_filter:
-                pending_batch.append((current_key, old_rack))
+                pending_batch.append((current_key, old_rack, prior_weight))
                 processed += 1
                 continue
             if counterfactual_choice_filter:
@@ -977,15 +1241,18 @@ def update_rack_posterior(
                     board_before_opponent, old_rack, observed_move, current_view.lexicon
                 ) else 0.0
             else:
+                likelihood_args = {
+                    "lexicon": current_view.lexicon,
+                    "temperature": temperature,
+                    "normalized_softmax": normalized_softmax,
+                }
+                if leave_coefficient != 1.0:
+                    likelihood_args["leave_coefficient"] = leave_coefficient
                 weight = _move_likelihood(
-                    board_before_opponent,
-                    old_rack,
-                    observed_move,
-                    lexicon=current_view.lexicon,
-                    temperature=temperature,
-                    normalized_softmax=normalized_softmax,
+                    board_before_opponent, old_rack, observed_move, **likelihood_args
                 )
             processed += 1
+            weight *= prior_weight
             if weight <= 0.0 or not math.isfinite(weight):
                 continue
             survivor_count += 1
@@ -997,35 +1264,46 @@ def update_rack_posterior(
                     0.0,
                     max_inference_seconds - (time.perf_counter() - started),
                 )
+                budgeted_args = {
+                    "lexicon": current_view.lexicon,
+                    "temperature": temperature,
+                    "budget_seconds": remaining_seconds,
+                }
+                if leave_coefficient != 1.0:
+                    budgeted_args["leave_coefficient"] = leave_coefficient
                 likelihoods, batch_complete = _move_likelihood_batch_budgeted(
                     board_before_opponent,
-                    [rack for _, rack in pending_batch],
+                    [rack for _, rack, _ in pending_batch],
                     observed_move,
-                    lexicon=current_view.lexicon,
-                    temperature=temperature,
-                    budget_seconds=remaining_seconds,
+                    **budgeted_args,
                 )
             else:
                 likelihoods = _move_likelihood_batch(
                     board_before_opponent,
-                    [rack for _, rack in pending_batch],
+                    [rack for _, rack, _ in pending_batch],
                     observed_move,
                     lexicon=current_view.lexicon,
                     temperature=temperature,
                     gaddag_movegen=gaddag_movegen,
+                    leave_coefficient=leave_coefficient,
+                    temperature_mixture=temperature_mixture,
                 )
                 batch_complete = True
             if len(likelihoods) != len(pending_batch):
                 if not deadline_aware_batch or len(likelihoods) > len(pending_batch):
                     raise RuntimeError("batched likelihood count differs from rack proposal count")
                 processed -= len(pending_batch) - len(likelihoods)
-            for (current_key, _), weight in zip(pending_batch, likelihoods):
+            for (current_key, _, prior_weight), weight in zip(pending_batch, likelihoods):
                 if diagnostic_expose_partial:
                     diagnostic_proposals[current_key] += 1
                 if weight <= 0.0 or not math.isfinite(weight):
                     continue
                 survivor_count += 1
-                weighted[current_key] = weighted.get(current_key, 0.0) + weight
+                weighted[current_key] = weighted.get(current_key, 0.0) + weight * prior_weight
+            if (temperature_mixture is not None and max_inference_seconds is not None
+                    and time.perf_counter() - started >= max_inference_seconds):
+                inference_budget_exhausted = True
+                break
             if not batch_complete:
                 inference_budget_exhausted = True
                 break
@@ -1049,6 +1327,7 @@ def update_rack_posterior(
         adaptive_stop_reason = "max_particle_budget"
 
     total_weight = sum(weighted.values())
+    physical_prior_total = sum(physical_prior_weighted.values())
     if inference_budget_exhausted:
         result = fallback("inference_budget_exhausted", processed)
         if diagnostic_expose_partial and total_weight > 0.0:
@@ -1061,6 +1340,10 @@ def update_rack_posterior(
                     **result.__dict__,
                     "diagnostic_partial_particles": partial,
                     "diagnostic_proposal_counts": tuple(sorted(diagnostic_proposals.items())),
+                    "diagnostic_physical_prior_particles": tuple(
+                        (rack, weight / physical_prior_total)
+                        for rack, weight in sorted(physical_prior_weighted.items())
+                    ) if physical_prior_total > 0.0 else (),
                 }
             )
         if diagnostic_expose_partial:
@@ -1068,6 +1351,10 @@ def update_rack_posterior(
                 **{
                     **result.__dict__,
                     "diagnostic_proposal_counts": tuple(sorted(diagnostic_proposals.items())),
+                    "diagnostic_physical_prior_particles": tuple(
+                        (rack, weight / physical_prior_total)
+                        for rack, weight in sorted(physical_prior_weighted.items())
+                    ) if physical_prior_total > 0.0 else (),
                 }
             )
         return result
@@ -1095,6 +1382,14 @@ def update_rack_posterior(
         ),
         diagnostic_proposal_counts=(
             tuple(sorted(diagnostic_proposals.items())) if diagnostic_expose_partial else ()
+        ),
+        diagnostic_physical_prior_particles=(
+            tuple(
+                (rack, weight / physical_prior_total)
+                for rack, weight in sorted(physical_prior_weighted.items())
+            )
+            if diagnostic_expose_partial and physical_prior_total > 0.0
+            else ()
         ),
     )
 

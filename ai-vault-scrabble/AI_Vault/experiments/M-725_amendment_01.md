@@ -1,0 +1,7 @@
+# M725 amendment 01: feasible action support
+
+**Recorded before collection or scoring.** The original requirement of 50 scored actions per game cannot be met inside the registered turn-index window 4-40: a single player acts at most 19 times in that 37-ply interval. This is an arithmetic feasibility error, not an outcome-based change.
+
+Replace the per-game eligibility window with turns at index **4 or later through game end**, retaining the bag-size threshold `bag_count_before >= 10`, legal-move count >=12, and unique replay-verified play requirement. Require at least **8 eligible actions in each of at least 15 complete games per profile**, and at least **200 eligible actions total per profile** before predictive scoring. The profile maps, one-shot cohort, equal-game primary metric, bootstrap, effect threshold, profile guard, and all other integrity gates are unchanged. The prequential posterior still resets at each game's start and only earlier eligible actions update the next prediction.
+
+Before calculating any model likelihoods, run and persist a label-blind support audit that verifies exact seed/game coverage, terminal completion, legal replay, profile identity, rack leakage, and eligible action counts. If the support floor fails, stop without computing or persisting action log likelihoods. This amendment supersedes the turn-index and per-game support lines in the base preregistration.

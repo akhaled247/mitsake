@@ -1,0 +1,39 @@
+{
+  "cargo_check_command": [
+    "cargo",
+    "check",
+    "--manifest-path",
+    "scrabble_native/Cargo.toml"
+  ],
+  "cargo_check_output_sha256": "9e839d87ff845dcc12837b69aca982d2b78fc176626b222c723b5b8c60ee9eb4",
+  "cargo_check_return_code": 0,
+  "checks": [
+    "M700 Rust/Python fixed-eight candidate identity/order parity",
+    "native control and broad treatment legal moves and complete trial counts",
+    "per-candidate elapsed-time vector length equals completed full trials",
+    "shared-rack-world path emits per-action timing for every completed rollout",
+    "Rust crate compilation"
+  ],
+  "expected_focused_test_count": 4,
+  "experiment": "M701",
+  "focused_test_command": [
+    "C:\\GitHub\\scrabble\\mitsake\\.venv\\Scripts\\python.exe",
+    "-m",
+    "pytest",
+    "--tb=line",
+    "--override-ini",
+    "addopts=",
+    "-q",
+    "tests/test_m700_broad_root_support.py"
+  ],
+  "focused_test_count": 4,
+  "focused_test_log_sha256": "c4bb346d4e8cd832ee898e1564d09e62bdf3389b556b631cc7eaecad58f39fb6",
+  "focused_test_return_code": 0,
+  "native_extension_path": "C:\\GitHub\\scrabble\\mitsake\\.venv\\Lib\\site-packages\\scrabble_native\\scrabble_native.cp313-win_amd64.pyd",
+  "native_extension_sha256": "7f1a50d2d0f91251c63b2440a79d97d8d95a35aecc67606215df9bd66f73169c",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "python_executable": "C:\\GitHub\\scrabble\\mitsake\\.venv\\Scripts\\python.exe",
+  "python_version": "3.13.14 (tags/v3.13.14:fd17997, Jun 10 2026, 13:03:48) [MSC v.1944 64 bit (AMD64)]",
+  "result_sha256": "4d6a312ddd0237290099cd81bfbc7e639199716952b4814db4e0e6632007e555",
+  "status": "PASS"
+}

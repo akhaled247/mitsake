@@ -1,0 +1,647 @@
+{
+  "experiment": "M674",
+  "stage": "heldout",
+  "positions": 15,
+  "profile_counts": {
+    "macondo-hasty": 5,
+    "macondo-simming": 5,
+    "macondo-elite": 5
+  },
+  "mean_treatment_minus_control_worst_case_regret": 0.529602863185816,
+  "game_cluster_bootstrap": {
+    "method": "stratified source-game percentile bootstrap; equal mean over profiles",
+    "replicates": 10000,
+    "seed": 13313746048718448713,
+    "ci95": [
+      0.05653046856750734,
+      1.137213802672098
+    ]
+  },
+  "profile_mean_deltas": {
+    "macondo-hasty": 0.48931327222526305,
+    "macondo-simming": 0.7944062516296981,
+    "macondo-elite": 0.30508906570248656
+  },
+  "mean_regret_by_model": {
+    "max_score": {
+      "control": 0.7507455722176625,
+      "treatment": 0.8636096328467829
+    },
+    "score_top3_uniform": {
+      "control": 0.9371710940984486,
+      "treatment": 0.6747460942676601
+    },
+    "equity_softmax_all": {
+      "control": 0.5449687460995241,
+      "treatment": 1.1218656244189333
+    }
+  },
+  "selector_disagreements": 5,
+  "mean_adaptive_allocation_by_action_rank": [
+    65.4,
+    37.53333333333333,
+    28.6,
+    27.666666666666668,
+    33.4,
+    29.133333333333333,
+    27.733333333333334,
+    24.266666666666666,
+    23.133333333333333,
+    25.066666666666666,
+    31.933333333333334,
+    30.133333333333333
+  ],
+  "disposition": "EVIDENCE_AGAINST",
+  "gate": {
+    "pass": "mean <= -1.0 and bootstrap 95% CI upper < 0",
+    "evidence_against": "bootstrap 95% CI lower > 0",
+    "otherwise": "inconclusive"
+  },
+  "roots": [
+    {
+      "position_id": "M674-macondo-hasty-20296208-002",
+      "source_game_id": "macondo-hasty-20296208",
+      "profile": "macondo-hasty",
+      "control_action": "((3, 11, 'R', False), (4, 11, 'U', False), (5, 11, 'B', False), (6, 11, 'I', False), (7, 11, 'E', False), (8, 11, 'S', True), (9, 11, 'T', False))",
+      "treatment_action": "((5, 7, 'B', False), (9, 7, 'E', False), (10, 7, 'R', False), (11, 7, 'S', True), (12, 7, 'U', False), (13, 7, 'I', False), (14, 7, 'T', False))",
+      "selector_disagreed": true,
+      "allocation_by_action": [
+        43,
+        41,
+        39,
+        22,
+        38,
+        29,
+        35,
+        18,
+        29,
+        36,
+        26,
+        28
+      ],
+      "control_worst_case_regret": 4.28932424710365,
+      "treatment_worst_case_regret": 3.9671796996190096,
+      "paired_loss_delta": -0.3221445474846405,
+      "regret_by_model": {
+        "max_score": {
+          "control": 2.2736289192398544,
+          "treatment": 1.5426953178684926
+        },
+        "score_top3_uniform": {
+          "control": 4.28932424710365,
+          "treatment": 0.0
+        },
+        "equity_softmax_all": {
+          "control": 3.99392968176835,
+          "treatment": 3.9671796996190096
+        }
+      }
+    },
+    {
+      "position_id": "M674-macondo-hasty-20296213-011",
+      "source_game_id": "macondo-hasty-20296213",
+      "profile": "macondo-hasty",
+      "control_action": "((5, 2, 'F', False), (6, 2, 'I', False), (7, 2, 'R', False), (8, 2, 'E', False), (11, 2, 'L', False), (12, 2, 'L', False))",
+      "treatment_action": "((11, 3, 'I', False), (11, 4, 'R', False), (11, 5, 'E', False))",
+      "selector_disagreed": true,
+      "allocation_by_action": [
+        29,
+        39,
+        30,
+        40,
+        59,
+        15,
+        21,
+        32,
+        13,
+        43,
+        38,
+        25
+      ],
+      "control_worst_case_regret": 0.41119924365193583,
+      "treatment_worst_case_regret": 2.3319531237502815,
+      "paired_loss_delta": 1.9207538800983457,
+      "regret_by_model": {
+        "max_score": {
+          "control": 0.41119924365193583,
+          "treatment": 1.3245429723028792
+        },
+        "score_top3_uniform": {
+          "control": 0.2050077978929039,
+          "treatment": 2.3319531237502815
+        },
+        "equity_softmax_all": {
+          "control": 0.0,
+          "treatment": 1.422910154915371
+        }
+      }
+    },
+    {
+      "position_id": "M674-macondo-hasty-20296214-008",
+      "source_game_id": "macondo-hasty-20296214",
+      "profile": "macondo-hasty",
+      "control_action": "((12, 3, 'F', False), (13, 3, 'E', False), (14, 3, 'U', False))",
+      "treatment_action": "((6, 11, 'E', False), (6, 12, 'A', False), (6, 13, 'U', False))",
+      "selector_disagreed": true,
+      "allocation_by_action": [
+        31,
+        39,
+        26,
+        42,
+        37,
+        25,
+        30,
+        36,
+        20,
+        25,
+        33,
+        40
+      ],
+      "control_worst_case_regret": 3.9762929785065353,
+      "treatment_worst_case_regret": 4.824250007019145,
+      "paired_loss_delta": 0.8479570285126101,
+      "regret_by_model": {
+        "max_score": {
+          "control": 3.9762929785065353,
+          "treatment": 4.824250007019145
+        },
+        "score_top3_uniform": {
+          "control": 2.449652359558968,
+          "treatment": 2.106859373860061
+        },
+        "equity_softmax_all": {
+          "control": 1.8365663671283983,
+          "treatment": 1.1061210807529278
+        }
+      }
+    },
+    {
+      "position_id": "M674-macondo-hasty-20296216-020",
+      "source_game_id": "macondo-hasty-20296216",
+      "profile": "macondo-hasty",
+      "control_action": "((10, 1, 'I', False), (11, 1, 'N', False))",
+      "treatment_action": "((10, 1, 'I', False), (11, 1, 'N', False))",
+      "selector_disagreed": false,
+      "allocation_by_action": [
+        43,
+        46,
+        47,
+        30,
+        26,
+        27,
+        37,
+        15,
+        38,
+        35,
+        17,
+        23
+      ],
+      "control_worst_case_regret": 0.9365078133705538,
+      "treatment_worst_case_regret": 0.9365078133705538,
+      "paired_loss_delta": 0.0,
+      "regret_by_model": {
+        "max_score": {
+          "control": 0.9365078133705538,
+          "treatment": 0.9365078133705538
+        },
+        "score_top3_uniform": {
+          "control": 0.0,
+          "treatment": 0.0
+        },
+        "equity_softmax_all": {
+          "control": 0.0,
+          "treatment": 0.0
+        }
+      }
+    },
+    {
+      "position_id": "M674-macondo-hasty-20296217-015",
+      "source_game_id": "macondo-hasty-20296217",
+      "profile": "macondo-hasty",
+      "control_action": "((12, 10, 'O', False), (12, 11, 'D', False), (12, 12, 'D', False))",
+      "treatment_action": "((12, 10, 'O', False), (12, 11, 'D', False), (12, 12, 'D', False))",
+      "selector_disagreed": false,
+      "allocation_by_action": [
+        42,
+        27,
+        28,
+        37,
+        30,
+        29,
+        37,
+        31,
+        25,
+        31,
+        44,
+        23
+      ],
+      "control_worst_case_regret": 2.094503904285375,
+      "treatment_worst_case_regret": 2.094503904285375,
+      "paired_loss_delta": 0.0,
+      "regret_by_model": {
+        "max_score": {
+          "control": 2.0064492222154513,
+          "treatment": 2.0064492222154513
+        },
+        "score_top3_uniform": {
+          "control": 2.094503904285375,
+          "treatment": 2.094503904285375
+        },
+        "equity_softmax_all": {
+          "control": 0.5785117117338814,
+          "treatment": 0.5785117117338814
+        }
+      }
+    },
+    {
+      "position_id": "M674-macondo-simming-20296218-022",
+      "source_game_id": "macondo-simming-20296218",
+      "profile": "macondo-simming",
+      "control_action": "((11, 0, 'M', False), (11, 1, 'I', False))",
+      "treatment_action": "((11, 0, 'M', False), (11, 1, 'I', False))",
+      "selector_disagreed": false,
+      "allocation_by_action": [
+        24,
+        65,
+        58,
+        14,
+        26,
+        63,
+        19,
+        10,
+        36,
+        14,
+        39,
+        16
+      ],
+      "control_worst_case_regret": 0.0,
+      "treatment_worst_case_regret": 0.0,
+      "paired_loss_delta": 0.0,
+      "regret_by_model": {
+        "max_score": {
+          "control": 0.0,
+          "treatment": 0.0
+        },
+        "score_top3_uniform": {
+          "control": 0.0,
+          "treatment": 0.0
+        },
+        "equity_softmax_all": {
+          "control": 0.0,
+          "treatment": 0.0
+        }
+      }
+    },
+    {
+      "position_id": "M674-macondo-simming-20296221-019",
+      "source_game_id": "macondo-simming-20296221",
+      "profile": "macondo-simming",
+      "control_action": "((3, 13, 'R', False), (4, 13, 'E', False), (5, 13, 'D', False), (6, 13, 'S', False), (8, 13, 'I', False), (9, 13, 'N', False), (10, 13, 'S', False))",
+      "treatment_action": "((3, 13, 'R', False), (4, 13, 'E', False), (5, 13, 'D', False), (6, 13, 'S', False), (8, 13, 'I', False), (9, 13, 'N', False), (10, 13, 'S', False))",
+      "selector_disagreed": false,
+      "allocation_by_action": [
+        12,
+        34,
+        29,
+        51,
+        33,
+        32,
+        34,
+        29,
+        12,
+        13,
+        53,
+        52
+      ],
+      "control_worst_case_regret": 0.0,
+      "treatment_worst_case_regret": 0.0,
+      "paired_loss_delta": 0.0,
+      "regret_by_model": {
+        "max_score": {
+          "control": 0.0,
+          "treatment": 0.0
+        },
+        "score_top3_uniform": {
+          "control": 0.0,
+          "treatment": 0.0
+        },
+        "equity_softmax_all": {
+          "control": 0.0,
+          "treatment": 0.0
+        }
+      }
+    },
+    {
+      "position_id": "M674-macondo-simming-20296222-006",
+      "source_game_id": "macondo-simming-20296222",
+      "profile": "macondo-simming",
+      "control_action": "((9, 1, 'C', True), (9, 2, 'A', False), (9, 3, 'N', False), (9, 4, 'O', False), (9, 5, 'N', False), (9, 6, 'I', False), (9, 8, 'E', False))",
+      "treatment_action": "((9, 1, 'C', True), (9, 2, 'A', False), (9, 3, 'N', False), (9, 4, 'O', False), (9, 5, 'N', False), (9, 6, 'I', False), (9, 8, 'E', False))",
+      "selector_disagreed": false,
+      "allocation_by_action": [
+        35,
+        36,
+        11,
+        31,
+        44,
+        36,
+        44,
+        15,
+        34,
+        29,
+        29,
+        40
+      ],
+      "control_worst_case_regret": 0.0,
+      "treatment_worst_case_regret": 0.0,
+      "paired_loss_delta": 0.0,
+      "regret_by_model": {
+        "max_score": {
+          "control": 0.0,
+          "treatment": 0.0
+        },
+        "score_top3_uniform": {
+          "control": 0.0,
+          "treatment": 0.0
+        },
+        "equity_softmax_all": {
+          "control": 0.0,
+          "treatment": 0.0
+        }
+      }
+    },
+    {
+      "position_id": "M674-macondo-simming-20296225-001",
+      "source_game_id": "macondo-simming-20296225",
+      "profile": "macondo-simming",
+      "control_action": "((5, 5, 'F', False), (6, 5, 'U', False))",
+      "treatment_action": "((6, 5, 'E', False), (8, 5, 'U', False), (9, 5, 'V', False))",
+      "selector_disagreed": true,
+      "allocation_by_action": [
+        37,
+        34,
+        29,
+        30,
+        28,
+        28,
+        30,
+        29,
+        33,
+        26,
+        22,
+        58
+      ],
+      "control_worst_case_regret": 0.0,
+      "treatment_worst_case_regret": 3.9720312581484905,
+      "paired_loss_delta": 3.9720312581484905,
+      "regret_by_model": {
+        "max_score": {
+          "control": 0.0,
+          "treatment": 2.2512226117542014
+        },
+        "score_top3_uniform": {
+          "control": 0.0,
+          "treatment": 1.0590586112230085
+        },
+        "equity_softmax_all": {
+          "control": 0.0,
+          "treatment": 3.9720312581484905
+        }
+      }
+    },
+    {
+      "position_id": "M674-macondo-simming-20296226-002",
+      "source_game_id": "macondo-simming-20296226",
+      "profile": "macondo-simming",
+      "control_action": "((11, 2, 'C', False), (11, 3, 'E', False), (11, 5, 'A', False), (11, 6, 'T', False), (11, 7, 'O', False), (11, 8, 'I', False), (11, 9, 'D', False))",
+      "treatment_action": "((11, 2, 'C', False), (11, 3, 'E', False), (11, 5, 'A', False), (11, 6, 'T', False), (11, 7, 'O', False), (11, 8, 'I', False), (11, 9, 'D', False))",
+      "selector_disagreed": false,
+      "allocation_by_action": [
+        234,
+        12,
+        25,
+        18,
+        8,
+        9,
+        18,
+        8,
+        8,
+        12,
+        13,
+        19
+      ],
+      "control_worst_case_regret": 0.0,
+      "treatment_worst_case_regret": 0.0,
+      "paired_loss_delta": 0.0,
+      "regret_by_model": {
+        "max_score": {
+          "control": 0.0,
+          "treatment": 0.0
+        },
+        "score_top3_uniform": {
+          "control": 0.0,
+          "treatment": 0.0
+        },
+        "equity_softmax_all": {
+          "control": 0.0,
+          "treatment": 0.0
+        }
+      }
+    },
+    {
+      "position_id": "M674-macondo-elite-20296228-010",
+      "source_game_id": "macondo-elite-20296228",
+      "profile": "macondo-elite",
+      "control_action": "((12, 7, 'B', False), (13, 7, 'I', False), (14, 7, 'T', False))",
+      "treatment_action": "((12, 7, 'B', False), (13, 7, 'I', False), (14, 7, 'T', False))",
+      "selector_disagreed": false,
+      "allocation_by_action": [
+        19,
+        32,
+        28,
+        23,
+        44,
+        36,
+        26,
+        38,
+        31,
+        37,
+        29,
+        41
+      ],
+      "control_worst_case_regret": 0.0,
+      "treatment_worst_case_regret": 0.0,
+      "paired_loss_delta": 0.0,
+      "regret_by_model": {
+        "max_score": {
+          "control": 0.0,
+          "treatment": 0.0
+        },
+        "score_top3_uniform": {
+          "control": 0.0,
+          "treatment": 0.0
+        },
+        "equity_softmax_all": {
+          "control": 0.0,
+          "treatment": 0.0
+        }
+      }
+    },
+    {
+      "position_id": "M674-macondo-elite-20296229-003",
+      "source_game_id": "macondo-elite-20296229",
+      "profile": "macondo-elite",
+      "control_action": "((10, 1, 'N', False), (10, 2, 'U', False), (10, 3, 'C', False), (10, 5, 'E', False), (10, 6, 'O', False), (10, 7, 'L', False), (10, 8, 'E', False))",
+      "treatment_action": "((10, 1, 'N', False), (10, 2, 'U', False), (10, 3, 'C', False), (10, 5, 'E', False), (10, 6, 'O', False), (10, 7, 'L', False), (10, 8, 'E', False))",
+      "selector_disagreed": false,
+      "allocation_by_action": [
+        115,
+        96,
+        15,
+        9,
+        23,
+        34,
+        22,
+        11,
+        8,
+        10,
+        15,
+        26
+      ],
+      "control_worst_case_regret": 0.0,
+      "treatment_worst_case_regret": 0.0,
+      "paired_loss_delta": 0.0,
+      "regret_by_model": {
+        "max_score": {
+          "control": 0.0,
+          "treatment": 0.0
+        },
+        "score_top3_uniform": {
+          "control": 0.0,
+          "treatment": 0.0
+        },
+        "equity_softmax_all": {
+          "control": 0.0,
+          "treatment": 0.0
+        }
+      }
+    },
+    {
+      "position_id": "M674-macondo-elite-20296233-011",
+      "source_game_id": "macondo-elite-20296233",
+      "profile": "macondo-elite",
+      "control_action": "((12, 0, 'J', False), (12, 1, 'O', False), (12, 2, 'E', False))",
+      "treatment_action": "((8, 2, 'J', False), (9, 2, 'O', False), (12, 2, 'S', False))",
+      "selector_disagreed": true,
+      "allocation_by_action": [
+        36,
+        13,
+        12,
+        22,
+        54,
+        29,
+        25,
+        48,
+        22,
+        25,
+        77,
+        21
+      ],
+      "control_worst_case_regret": 2.490261701739655,
+      "treatment_worst_case_regret": 4.015707030252088,
+      "paired_loss_delta": 1.5254453285124328,
+      "regret_by_model": {
+        "max_score": {
+          "control": 1.5886288581095869,
+          "treatment": 0.0
+        },
+        "score_top3_uniform": {
+          "control": 2.490261701739655,
+          "treatment": 0.0
+        },
+        "equity_softmax_all": {
+          "control": 0.0,
+          "treatment": 4.015707030252088
+        }
+      }
+    },
+    {
+      "position_id": "M674-macondo-elite-20296234-000",
+      "source_game_id": "macondo-elite-20296234",
+      "profile": "macondo-elite",
+      "control_action": "((7, 5, 'V', False), (7, 6, 'I', False), (7, 7, 'G', False))",
+      "treatment_action": "((7, 5, 'V', False), (7, 6, 'I', False), (7, 7, 'G', False))",
+      "selector_disagreed": false,
+      "allocation_by_action": [
+        43,
+        38,
+        40,
+        34,
+        31,
+        27,
+        30,
+        26,
+        30,
+        27,
+        30,
+        28
+      ],
+      "control_worst_case_regret": 2.5288164008961758,
+      "treatment_worst_case_regret": 2.5288164008961758,
+      "paired_loss_delta": 0.0,
+      "regret_by_model": {
+        "max_score": {
+          "control": 0.06847654817102011,
+          "treatment": 0.06847654817102011
+        },
+        "score_top3_uniform": {
+          "control": 2.5288164008961758,
+          "treatment": 2.5288164008961758
+        },
+        "equity_softmax_all": {
+          "control": 1.7655234308622312,
+          "treatment": 1.7655234308622312
+        }
+      }
+    },
+    {
+      "position_id": "M674-macondo-elite-20296237-015",
+      "source_game_id": "macondo-elite-20296237",
+      "profile": "macondo-elite",
+      "control_action": "((13, 7, 'A', False), (13, 8, 'R', False), (13, 9, 'R', False), (13, 10, 'A', False), (13, 11, 'S', False), (13, 12, 'E', False), (13, 13, 'D', False))",
+      "treatment_action": "((13, 7, 'A', False), (13, 8, 'R', False), (13, 9, 'R', False), (13, 10, 'A', False), (13, 11, 'S', False), (13, 12, 'E', False), (13, 13, 'D', False))",
+      "selector_disagreed": false,
+      "allocation_by_action": [
+        238,
+        11,
+        12,
+        12,
+        20,
+        18,
+        8,
+        18,
+        8,
+        13,
+        14,
+        12
+      ],
+      "control_worst_case_regret": 0.0,
+      "treatment_worst_case_regret": 0.0,
+      "paired_loss_delta": 0.0,
+      "regret_by_model": {
+        "max_score": {
+          "control": 0.0,
+          "treatment": 0.0
+        },
+        "score_top3_uniform": {
+          "control": 0.0,
+          "treatment": 0.0
+        },
+        "equity_softmax_all": {
+          "control": 0.0,
+          "treatment": 0.0
+        }
+      }
+    }
+  ]
+}

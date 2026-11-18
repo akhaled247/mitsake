@@ -1,0 +1,742 @@
+{
+  "all_frozen_gates_pass": false,
+  "bootstrap_replicates": 20000,
+  "bootstrap_seed": 70520261117,
+  "collection_manifest_sha256": "cf801d1071eacedb3d80c8c5122b516cf8683a137e6c8286432f73b7c6af65d0",
+  "experiment_id": "M705",
+  "integrity": {
+    "macondo-hasty": {
+      "games": 40,
+      "legal_rows": 915,
+      "rack_label_checks": 458,
+      "seat_a_starts": 20,
+      "seat_b_starts": 20,
+      "selected_states": 58,
+      "turn_rows": 921
+    },
+    "macondo-simming": {
+      "games": 40,
+      "legal_rows": 988,
+      "rack_label_checks": 521,
+      "seat_a_starts": 20,
+      "seat_b_starts": 20,
+      "selected_states": 67,
+      "turn_rows": 1032
+    }
+  },
+  "interpretation": "rack-composition prediction only; no decision-value or playing-strength inference",
+  "m704_selected_model_freeze_sha256": "044768d7ed00559e5ec48f5e2d2fb154641d5133fe843e6383f623f53db14177",
+  "phase_support": {
+    "macondo-hasty": {
+      "high_bag": 39,
+      "low_bag": 19
+    },
+    "macondo-simming": {
+      "high_bag": 40,
+      "low_bag": 27
+    }
+  },
+  "prediction_freeze_sha256": "810cd5d034d5d0c62fbbb51131f12b1854ce75c5810c82a2c8929e34e2e8ff8b",
+  "primary_family": "Belief state, rack inference, and hidden-information modeling",
+  "primary_treatment_minus_shared_brier": -1.2786407868763465e-05,
+  "profile_results": {
+    "macondo-hasty": {
+      "game_count": 40,
+      "game_scores": [
+        {
+          "game_index": 0,
+          "phase_schedule": 0.0018099964568645019,
+          "shared": 0.0017381071635379775,
+          "state_count": 2,
+          "treatment": 0.0016287742703079457,
+          "uniform": 0.0021717900505779293
+        },
+        {
+          "game_index": 1,
+          "phase_schedule": 0.0030449452641278614,
+          "shared": 0.003097914390757387,
+          "state_count": 2,
+          "treatment": 0.0031758349593274853,
+          "uniform": 0.0026053042815637395
+        },
+        {
+          "game_index": 2,
+          "phase_schedule": 0.002438540495081389,
+          "shared": 0.002472173453269778,
+          "state_count": 2,
+          "treatment": 0.002434126839406539,
+          "uniform": 0.002382292406035975
+        },
+        {
+          "game_index": 3,
+          "phase_schedule": 0.005754290348830217,
+          "shared": 0.005834056324555664,
+          "state_count": 1,
+          "treatment": 0.005574251141347265,
+          "uniform": 0.00518323648904006
+        },
+        {
+          "game_index": 4,
+          "phase_schedule": 0.0048193726614720635,
+          "shared": 0.004816672403201793,
+          "state_count": 1,
+          "treatment": 0.004981361809107526,
+          "uniform": 0.005091309500480575
+        },
+        {
+          "game_index": 5,
+          "phase_schedule": 0.0010024178791680973,
+          "shared": 0.0010369871456859495,
+          "state_count": 1,
+          "treatment": 0.0009816109711563725,
+          "uniform": 0.0011757789535567313
+        },
+        {
+          "game_index": 6,
+          "phase_schedule": 0.003113737771750163,
+          "shared": 0.0030481026478271648,
+          "state_count": 1,
+          "treatment": 0.0030420455672411414,
+          "uniform": 0.002989969135802469
+        },
+        {
+          "game_index": 7,
+          "phase_schedule": 0.005477017195767196,
+          "shared": 0.005477017195767196,
+          "state_count": 1,
+          "treatment": 0.005477017195767196,
+          "uniform": 0.005648475266899673
+        },
+        {
+          "game_index": 8,
+          "phase_schedule": 0.0036121084751944057,
+          "shared": 0.0037428635881623673,
+          "state_count": 1,
+          "treatment": 0.004385421122298057,
+          "uniform": 0.003961904761904762
+        },
+        {
+          "game_index": 9,
+          "phase_schedule": 0.0024012107748397613,
+          "shared": 0.0024844535066489946,
+          "state_count": 2,
+          "treatment": 0.0025001162142748233,
+          "uniform": 0.002282264687618933
+        },
+        {
+          "game_index": 10,
+          "phase_schedule": 0.002480171582898654,
+          "shared": 0.002474723328975561,
+          "state_count": 2,
+          "treatment": 0.002508409839853387,
+          "uniform": 0.002531190802795741
+        },
+        {
+          "game_index": 11,
+          "phase_schedule": 0.0027192979156727528,
+          "shared": 0.002716949201853394,
+          "state_count": 2,
+          "treatment": 0.002722036328179125,
+          "uniform": 0.0024388409770629785
+        },
+        {
+          "game_index": 12,
+          "phase_schedule": 0.0043766116445605385,
+          "shared": 0.004441089376723662,
+          "state_count": 1,
+          "treatment": 0.004530187224212338,
+          "uniform": 0.004156276647758111
+        },
+        {
+          "game_index": 13,
+          "phase_schedule": 0.003296793281924343,
+          "shared": 0.0033066623539352294,
+          "state_count": 2,
+          "treatment": 0.0037140423411840874,
+          "uniform": 0.003345837607663259
+        },
+        {
+          "game_index": 14,
+          "phase_schedule": 0.00207200425968412,
+          "shared": 0.0020979370402867347,
+          "state_count": 2,
+          "treatment": 0.0019840538286327483,
+          "uniform": 0.002544908223920569
+        },
+        {
+          "game_index": 15,
+          "phase_schedule": 0.002498364036106226,
+          "shared": 0.0024367613883590814,
+          "state_count": 2,
+          "treatment": 0.00240266960999505,
+          "uniform": 0.0029326800611071888
+        },
+        {
+          "game_index": 16,
+          "phase_schedule": 0.0029594653576934093,
+          "shared": 0.002938389757094491,
+          "state_count": 2,
+          "treatment": 0.0029005529964353976,
+          "uniform": 0.003291204396751094
+        },
+        {
+          "game_index": 17,
+          "phase_schedule": 0.0031524327944211913,
+          "shared": 0.003458875196416935,
+          "state_count": 1,
+          "treatment": 0.0038461874305838824,
+          "uniform": 0.0026807760141093467
+        },
+        {
+          "game_index": 18,
+          "phase_schedule": 0.003835757393235071,
+          "shared": 0.003835757393235071,
+          "state_count": 1,
+          "treatment": 0.003835757393235071,
+          "uniform": 0.003947257915511883
+        },
+        {
+          "game_index": 19,
+          "phase_schedule": 0.0030766344891297284,
+          "shared": 0.0031375088873636867,
+          "state_count": 2,
+          "treatment": 0.0030932773325507575,
+          "uniform": 0.0031508987552943592
+        },
+        {
+          "game_index": 20,
+          "phase_schedule": 0.004168661861561602,
+          "shared": 0.004102225549981339,
+          "state_count": 2,
+          "treatment": 0.004103578121284421,
+          "uniform": 0.0034377386903333175
+        },
+        {
+          "game_index": 21,
+          "phase_schedule": 0.0033007340874919387,
+          "shared": 0.0033580095751070387,
+          "state_count": 2,
+          "treatment": 0.0031711786608771293,
+          "uniform": 0.002874047641779909
+        },
+        {
+          "game_index": 22,
+          "phase_schedule": 0.004899440423652645,
+          "shared": 0.004912572262221602,
+          "state_count": 1,
+          "treatment": 0.004718951458193513,
+          "uniform": 0.004125910719317312
+        },
+        {
+          "game_index": 23,
+          "phase_schedule": 0.00463880782140999,
+          "shared": 0.004826682731932384,
+          "state_count": 1,
+          "treatment": 0.004941658362630457,
+          "uniform": 0.004305366591080877
+        },
+        {
+          "game_index": 24,
+          "phase_schedule": 0.003381017702005356,
+          "shared": 0.003381017702005356,
+          "state_count": 1,
+          "treatment": 0.003381017702005356,
+          "uniform": 0.003381017702005356
+        },
+        {
+          "game_index": 25,
+          "phase_schedule": 0.0038849014541491264,
+          "shared": 0.0037806823479600415,
+          "state_count": 1,
+          "treatment": 0.003680104301942891,
+          "uniform": 0.00419249181153943
+        },
+        {
+          "game_index": 26,
+          "phase_schedule": 0.0037550833005378452,
+          "shared": 0.0037550833005378452,
+          "state_count": 1,
+          "treatment": 0.0037550833005378452,
+          "uniform": 0.0037550833005378452
+        },
+        {
+          "game_index": 27,
+          "phase_schedule": 0.002572808937835766,
+          "shared": 0.002607207736455058,
+          "state_count": 2,
+          "treatment": 0.002712512098158953,
+          "uniform": 0.0025228669238979914
+        },
+        {
+          "game_index": 28,
+          "phase_schedule": 0.0033267195767195767,
+          "shared": 0.0033267195767195767,
+          "state_count": 1,
+          "treatment": 0.0033267195767195767,
+          "uniform": 0.0033267195767195767
+        },
+        {
+          "game_index": 29,
+          "phase_schedule": 0.001544756987704351,
+          "shared": 0.0015241229865699255,
+          "state_count": 2,
+          "treatment": 0.0014819284616124642,
+          "uniform": 0.001817365835222978
+        },
+        {
+          "game_index": 30,
+          "phase_schedule": 0.004098492473029628,
+          "shared": 0.004104815328253327,
+          "state_count": 1,
+          "treatment": 0.004181110218106194,
+          "uniform": 0.004320947734256923
+        },
+        {
+          "game_index": 31,
+          "phase_schedule": 0.0021892584940541543,
+          "shared": 0.002150633195628011,
+          "state_count": 1,
+          "treatment": 0.002096135751313003,
+          "uniform": 0.0017939027462836985
+        },
+        {
+          "game_index": 32,
+          "phase_schedule": 0.004518682501387177,
+          "shared": 0.004408263384707384,
+          "state_count": 1,
+          "treatment": 0.004090503017071538,
+          "uniform": 0.0043444967384799115
+        },
+        {
+          "game_index": 33,
+          "phase_schedule": 0.0031504604525856928,
+          "shared": 0.0031938499774296233,
+          "state_count": 2,
+          "treatment": 0.0032746115772877464,
+          "uniform": 0.0027148362774465063
+        },
+        {
+          "game_index": 34,
+          "phase_schedule": 0.007582116873271625,
+          "shared": 0.007654279915925204,
+          "state_count": 1,
+          "treatment": 0.007938723532660615,
+          "uniform": 0.007157511530689374
+        },
+        {
+          "game_index": 35,
+          "phase_schedule": 0.002123679538329006,
+          "shared": 0.002133756810828159,
+          "state_count": 1,
+          "treatment": 0.0023733902579068135,
+          "uniform": 0.002525252525252525
+        },
+        {
+          "game_index": 36,
+          "phase_schedule": 0.0052042252703097085,
+          "shared": 0.005265568588084685,
+          "state_count": 1,
+          "treatment": 0.00542404576755991,
+          "uniform": 0.005211791383219954
+        },
+        {
+          "game_index": 37,
+          "phase_schedule": 0.0030031928523634056,
+          "shared": 0.0030188975421398716,
+          "state_count": 2,
+          "treatment": 0.0031168663576455124,
+          "uniform": 0.0028445675904390025
+        },
+        {
+          "game_index": 38,
+          "phase_schedule": 0.002332922881360608,
+          "shared": 0.0023439783416210674,
+          "state_count": 2,
+          "treatment": 0.002424965437046675,
+          "uniform": 0.002457056591879245
+        },
+        {
+          "game_index": 39,
+          "phase_schedule": 0.004076223961186877,
+          "shared": 0.0040578756432050845,
+          "state_count": 1,
+          "treatment": 0.004032864022788276,
+          "uniform": 0.004172335600907029
+        }
+      ],
+      "mean_phase_schedule_brier": 0.003442333938234194,
+      "mean_shared_brier": 0.003462481106024268,
+      "mean_treatment_brier": 0.003498592059961127,
+      "mean_uniform_brier": 0.003394837611168603,
+      "profile_bootstrap_ci95": [
+        -1.6022659688642553e-05,
+        9.250959264767434e-05
+      ],
+      "runtime": {
+        "calls": 174,
+        "fallbacks": 12,
+        "within_cap": 161
+      },
+      "support_by_phase": {
+        "high_bag": 39,
+        "low_bag": 19
+      },
+      "treatment_minus_phase_schedule_brier": 5.625812172693279e-05,
+      "treatment_minus_shared_brier": 3.6110953936859604e-05,
+      "treatment_minus_uniform_brier": 0.00010375444879252372,
+      "within_cap_fraction": 0.9252873563218391
+    },
+    "macondo-simming": {
+      "game_count": 40,
+      "game_scores": [
+        {
+          "game_index": 0,
+          "phase_schedule": 0.005495741653828312,
+          "shared": 0.005748244073608794,
+          "state_count": 1,
+          "treatment": 0.005495741653828312,
+          "uniform": 0.004869115856219031
+        },
+        {
+          "game_index": 1,
+          "phase_schedule": 0.0028129805929055915,
+          "shared": 0.0027057533976474982,
+          "state_count": 2,
+          "treatment": 0.0028275917953686624,
+          "uniform": 0.0028006435973468935
+        },
+        {
+          "game_index": 2,
+          "phase_schedule": 0.007933760608272764,
+          "shared": 0.008419342705836169,
+          "state_count": 1,
+          "treatment": 0.007933760608272764,
+          "uniform": 0.0069838586322102806
+        },
+        {
+          "game_index": 3,
+          "phase_schedule": 0.002931534273468465,
+          "shared": 0.0031618426646840636,
+          "state_count": 2,
+          "treatment": 0.0029856054248837433,
+          "uniform": 0.0027478596986729455
+        },
+        {
+          "game_index": 4,
+          "phase_schedule": 0.004689383768713011,
+          "shared": 0.004713476992870409,
+          "state_count": 2,
+          "treatment": 0.004674487873724832,
+          "uniform": 0.004345752782555963
+        },
+        {
+          "game_index": 5,
+          "phase_schedule": 0.003264693227685596,
+          "shared": 0.004110185253363311,
+          "state_count": 2,
+          "treatment": 0.0032962346021621833,
+          "uniform": 0.003083900226757369
+        },
+        {
+          "game_index": 6,
+          "phase_schedule": 0.0025403799425036113,
+          "shared": 0.0025034147728333566,
+          "state_count": 2,
+          "treatment": 0.0025403821231671274,
+          "uniform": 0.0023793445976032844
+        },
+        {
+          "game_index": 7,
+          "phase_schedule": 0.00470051197783102,
+          "shared": 0.004688868535236055,
+          "state_count": 2,
+          "treatment": 0.004740924626867011,
+          "uniform": 0.004295951016830136
+        },
+        {
+          "game_index": 8,
+          "phase_schedule": 0.0033844524381662347,
+          "shared": 0.0036398624465483,
+          "state_count": 2,
+          "treatment": 0.0033844524381662347,
+          "uniform": 0.0027720945869583926
+        },
+        {
+          "game_index": 9,
+          "phase_schedule": 0.0025720164609053494,
+          "shared": 0.0025720164609053494,
+          "state_count": 1,
+          "treatment": 0.0025720164609053494,
+          "uniform": 0.0025720164609053494
+        },
+        {
+          "game_index": 10,
+          "phase_schedule": 0.0023356110079696757,
+          "shared": 0.002420676078814211,
+          "state_count": 2,
+          "treatment": 0.002352986007416751,
+          "uniform": 0.0023356009070294786
+        },
+        {
+          "game_index": 11,
+          "phase_schedule": 0.003268385877274309,
+          "shared": 0.0032885198383035196,
+          "state_count": 2,
+          "treatment": 0.003322479067122493,
+          "uniform": 0.0036744431332623746
+        },
+        {
+          "game_index": 12,
+          "phase_schedule": 0.0025159207298040996,
+          "shared": 0.0024700981215531478,
+          "state_count": 2,
+          "treatment": 0.0025159207298040996,
+          "uniform": 0.0024700981215531478
+        },
+        {
+          "game_index": 13,
+          "phase_schedule": 0.00425970516377726,
+          "shared": 0.004533506065065789,
+          "state_count": 1,
+          "treatment": 0.00425970516377726,
+          "uniform": 0.004273752747501221
+        },
+        {
+          "game_index": 14,
+          "phase_schedule": 0.003574551839811856,
+          "shared": 0.0033639564220927067,
+          "state_count": 2,
+          "treatment": 0.003256737812752598,
+          "uniform": 0.0032061030777808036
+        },
+        {
+          "game_index": 15,
+          "phase_schedule": 0.002522512118802721,
+          "shared": 0.0026456229682299826,
+          "state_count": 2,
+          "treatment": 0.002522512118802721,
+          "uniform": 0.002409165922679436
+        },
+        {
+          "game_index": 16,
+          "phase_schedule": 0.003264906916046229,
+          "shared": 0.0030928578306267905,
+          "state_count": 2,
+          "treatment": 0.003270883556581759,
+          "uniform": 0.0031303539934492315
+        },
+        {
+          "game_index": 17,
+          "phase_schedule": 0.003951062685476504,
+          "shared": 0.0039329428188482896,
+          "state_count": 2,
+          "treatment": 0.003921386809851339,
+          "uniform": 0.003752807713147158
+        },
+        {
+          "game_index": 18,
+          "phase_schedule": 0.005318250145314131,
+          "shared": 0.005191380432838899,
+          "state_count": 1,
+          "treatment": 0.005318250145314131,
+          "uniform": 0.004965943529270561
+        },
+        {
+          "game_index": 19,
+          "phase_schedule": 0.0021121560677540958,
+          "shared": 0.002206880498744909,
+          "state_count": 2,
+          "treatment": 0.002141902494065064,
+          "uniform": 0.002192135399206106
+        },
+        {
+          "game_index": 20,
+          "phase_schedule": 0.002801827180579271,
+          "shared": 0.002873142175845907,
+          "state_count": 2,
+          "treatment": 0.0028577503708355836,
+          "uniform": 0.003046104847081648
+        },
+        {
+          "game_index": 21,
+          "phase_schedule": 0.0028217583647759084,
+          "shared": 0.0028093660088165835,
+          "state_count": 2,
+          "treatment": 0.002848365374017084,
+          "uniform": 0.002689786853152892
+        },
+        {
+          "game_index": 22,
+          "phase_schedule": 0.0044166755243764165,
+          "shared": 0.0044166755243764165,
+          "state_count": 1,
+          "treatment": 0.0044166755243764165,
+          "uniform": 0.004730869763528368
+        },
+        {
+          "game_index": 23,
+          "phase_schedule": 0.005398174527341105,
+          "shared": 0.005811165051147893,
+          "state_count": 1,
+          "treatment": 0.005398174527341105,
+          "uniform": 0.004266666666666667
+        },
+        {
+          "game_index": 24,
+          "phase_schedule": 0.0031747066922926327,
+          "shared": 0.0031536431079480353,
+          "state_count": 1,
+          "treatment": 0.0031747066922926327,
+          "uniform": 0.003392292986808928
+        },
+        {
+          "game_index": 25,
+          "phase_schedule": 0.003454258029656045,
+          "shared": 0.0037892164535751395,
+          "state_count": 1,
+          "treatment": 0.003454258029656045,
+          "uniform": 0.0036456104832173204
+        },
+        {
+          "game_index": 26,
+          "phase_schedule": 0.0026743590615303393,
+          "shared": 0.0026655807311056446,
+          "state_count": 2,
+          "treatment": 0.0026744380615788127,
+          "uniform": 0.002770744695460391
+        },
+        {
+          "game_index": 27,
+          "phase_schedule": 0.0024215148049025843,
+          "shared": 0.002423532208647782,
+          "state_count": 2,
+          "treatment": 0.002560836171630533,
+          "uniform": 0.0029475083684267355
+        },
+        {
+          "game_index": 28,
+          "phase_schedule": 0.0028148804146356544,
+          "shared": 0.002792647338468171,
+          "state_count": 2,
+          "treatment": 0.0028434435445128673,
+          "uniform": 0.0027218465056668517
+        },
+        {
+          "game_index": 29,
+          "phase_schedule": 0.0029891001506527266,
+          "shared": 0.002989030614678506,
+          "state_count": 2,
+          "treatment": 0.002918806789538568,
+          "uniform": 0.0025969309485793
+        },
+        {
+          "game_index": 30,
+          "phase_schedule": 0.0025357593287315275,
+          "shared": 0.0024943562776631335,
+          "state_count": 1,
+          "treatment": 0.0025357593287315275,
+          "uniform": 0.0028239549873519234
+        },
+        {
+          "game_index": 31,
+          "phase_schedule": 0.005217111682298398,
+          "shared": 0.0052873639481908164,
+          "state_count": 1,
+          "treatment": 0.005217111682298398,
+          "uniform": 0.0047529014683743605
+        },
+        {
+          "game_index": 32,
+          "phase_schedule": 0.0034531472937122565,
+          "shared": 0.0035098928688419868,
+          "state_count": 2,
+          "treatment": 0.003453628372040178,
+          "uniform": 0.0037400604686318967
+        },
+        {
+          "game_index": 33,
+          "phase_schedule": 0.003910116150062353,
+          "shared": 0.003901979615839524,
+          "state_count": 2,
+          "treatment": 0.003958011819253224,
+          "uniform": 0.00336011918307174
+        },
+        {
+          "game_index": 34,
+          "phase_schedule": 0.0033809809038340567,
+          "shared": 0.0033911880143495292,
+          "state_count": 2,
+          "treatment": 0.0033834045434523925,
+          "uniform": 0.003367271076558317
+        },
+        {
+          "game_index": 35,
+          "phase_schedule": 0.003656137072429934,
+          "shared": 0.003619322106717859,
+          "state_count": 2,
+          "treatment": 0.003587436380250916,
+          "uniform": 0.003617186084718552
+        },
+        {
+          "game_index": 36,
+          "phase_schedule": 0.004203061895369588,
+          "shared": 0.004203061895369588,
+          "state_count": 1,
+          "treatment": 0.004203061895369588,
+          "uniform": 0.004203061895369588
+        },
+        {
+          "game_index": 37,
+          "phase_schedule": 0.0025121320363660996,
+          "shared": 0.0026897388852761177,
+          "state_count": 2,
+          "treatment": 0.002760300907398561,
+          "uniform": 0.002349038380784412
+        },
+        {
+          "game_index": 38,
+          "phase_schedule": 0.004037147747462703,
+          "shared": 0.003875032633409373,
+          "state_count": 1,
+          "treatment": 0.004037147747462703,
+          "uniform": 0.0038954239103048626
+        },
+        {
+          "game_index": 39,
+          "phase_schedule": 0.0032877643678656913,
+          "shared": 0.0032670105907931673,
+          "state_count": 2,
+          "treatment": 0.0032877643678656913,
+          "uniform": 0.0028699298811902256
+        }
+      ],
+      "mean_phase_schedule_brier": 0.0035652282681296527,
+      "mean_shared_brier": 0.0036343098607428182,
+      "mean_treatment_brier": 0.0035726260910684316,
+      "mean_uniform_brier": 0.003426206286397103,
+      "profile_bootstrap_ci95": [
+        -0.0001243605684377617,
+        -6.865048188647683e-06
+      ],
+      "runtime": {
+        "calls": 201,
+        "fallbacks": 29,
+        "within_cap": 169
+      },
+      "support_by_phase": {
+        "high_bag": 40,
+        "low_bag": 27
+      },
+      "treatment_minus_phase_schedule_brier": 7.397822938778886e-06,
+      "treatment_minus_shared_brier": -6.168376967438653e-05,
+      "treatment_minus_uniform_brier": 0.00014641980467132876,
+      "within_cap_fraction": 0.8407960199004975
+    }
+  },
+  "status": "COMPLETE",
+  "stratified_game_bootstrap_ci95": [
+    -5.3355581647398404e-05,
+    2.6777282385198837e-05
+  ],
+  "uniform_guard_equal_profile_gap": 0.00012508712673192624
+}

@@ -1,0 +1,9 @@
+.F                                                                       [100%]
+================================== FAILURES ===================================
+E   AssertionError: control
+    assert 41 == 96
+     +  where 41 = SearchStats(root_legal_moves=318, candidates=6, trials=16, simulations=96, opponent_reply_generations=97, root_generat...262700289487839, sampling_seconds=0.0, reply_seconds=8.029227102641016, sample_draws=0, wall_seconds=8.068060799967498).depth2_trials_full
+C:\GitHub\scrabble\mitsake\tests\test_m700_broad_root_support.py:62: AssertionError: control
+=========================== short test summary info ===========================
+FAILED tests/test_m700_broad_root_support.py::test_m700_native_depth2_arms_are_legal_and_complete_frozen_trials
+1 failed, 1 passed in 10.43s

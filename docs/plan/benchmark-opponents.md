@@ -7,9 +7,11 @@ Open-source engines are **opponents and test harnesses only** — no importing Q
 | Opponent | Version / commit | Lexicon (target) | Status |
 | --- | --- | --- | --- |
 | Macondo | `14c080b57608` / runtime **v0.13.8** | **NWL23** (`NWL23.kwg` + `NWL23.klv2` via `vendor_macondo_nwl23_data.py`); ENABLE1 legacy for rust parity fixtures | NWL23 full CGP smoke **PASS** (2026-10-18); ENABLE ladder wins non-transferable (**D-NWL23-SUPERSEDE**) |
-| Quackle | `35e11bb21a3b` (2026-10-13; vault review) | ENABLE-fair TBD (Collins/NASPA binaries in tree) | **S3 spike HALT** — no binary in `.tools/`; see `AI_Vault/experiments/EX-S3-Q_quackle_spike.md` (**D-S3-Q**) |
+| Quackle | `35e11bb21a3b` (2026-10-13; vault review) | **NWL23**, temporary DAWG/GADDAG from Mitsake's attributed text list | S3 spike remains historical; M627 feasibility failed its clock gate, panel seeds retired unused |
 
 Owner may substitute a **release tag** built from the Macondo commit above; record the tag string in artifact JSON `opponent_version`.
+
+Quackle remains an external opponent/test harness only. M627's pinned Toronto cross-engine study stopped at feasibility: its generated temporary NWL23 dictionary and scored/legal adapter passed, but the patched Toronto profile exceeded the 2.1-second tolerance in four of four fresh clock smokes. The panel was not run and its reserved seeds were retired unused. The source-level dispatch patch and diagnostic artifacts remain external research only; this failure does not alter the NWL23 Macondo ladder or its promotion gate.
 
 ## Protocol notes
 

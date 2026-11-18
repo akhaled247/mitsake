@@ -1,0 +1,71 @@
+{
+  "data_or_seed_access": false,
+  "elapsed_seconds": 616.2792798001319,
+  "experiment_id": "M658-CPU-INFERENCE",
+  "freeze_sha256": "373da6567978119f6bddc19a2b120d6b2093eb6c6333a4ec1863af9754b57e92",
+  "gates": {
+    "batch256_p95_at_most_700ms": false,
+    "batch64_p95_at_most_200ms": false,
+    "complete_protocol": false,
+    "finite_outputs": false,
+    "peak_rss_at_most_2gib": true
+  },
+  "interpretation": "INFRASTRUCTURE_ONLY_SYNTHETIC_RANDOM_WEIGHTS",
+  "parameter_count": 3645583,
+  "peak_rss_bytes": 421740544,
+  "rows": [
+    {
+      "batch_size": 1,
+      "completed_repeats": 30,
+      "examples_per_second": 16.949968445193328,
+      "outputs_finite": true,
+      "p50_seconds": 0.056484249886125326,
+      "p95_seconds": 0.06938155493699011
+    },
+    {
+      "batch_size": 16,
+      "completed_repeats": 30,
+      "examples_per_second": 17.236470568910363,
+      "outputs_finite": true,
+      "p50_seconds": 0.9794044499285519,
+      "p95_seconds": 1.0766054600710049
+    },
+    {
+      "batch_size": 32,
+      "completed_repeats": 30,
+      "examples_per_second": 15.141481100509427,
+      "outputs_finite": true,
+      "p50_seconds": 2.102124650031328,
+      "p95_seconds": 2.2663183148950337
+    },
+    {
+      "batch_size": 64,
+      "completed_repeats": 30,
+      "examples_per_second": 15.4205136981636,
+      "outputs_finite": true,
+      "p50_seconds": 4.1323442498687655,
+      "p95_seconds": 4.316647950094193
+    },
+    {
+      "batch_size": 128,
+      "completed_repeats": 30,
+      "examples_per_second": 15.986816092370878,
+      "outputs_finite": true,
+      "p50_seconds": 7.992430550046265,
+      "p95_seconds": 8.25394261504989
+    },
+    {
+      "batch_size": 256,
+      "completed_repeats": 0,
+      "examples_per_second": null,
+      "outputs_finite": true,
+      "p50_seconds": null,
+      "p95_seconds": null
+    }
+  ],
+  "status": "INCOMPLETE",
+  "threads": {
+    "inter_op": 1,
+    "intra_op": 1
+  }
+}

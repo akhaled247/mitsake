@@ -1,0 +1,60 @@
+.FF.........                                                             [100%]
+================================== FAILURES ===================================
+__________ test_public_view_deserializer_rejects_hidden_rack_fields ___________
+
+lexicon = <scrabble_engine.lexicon.Lexicon object at 0x000001E4BACB56A0>
+
+    def test_public_view_deserializer_rejects_hidden_rack_fields(lexicon):
+        game = Game.new(lexicon, seed=1)
+        data = serialize_view(game.public_view(game.turn))
+        data["opponent_rack"] = ["A"]
+>       with pytest.raises(ValueError, match="hidden-state"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: Regex pattern did not match.
+E         Expected regex: 'hidden-state'
+E         Actual message: 'M692 public view schema mismatch'
+
+tests\test_m692_public_data.py:37: AssertionError
+__ test_public_transition_identity_is_stable_and_hidden_fields_are_rejected ___
+
+lexicon = <scrabble_engine.lexicon.Lexicon object at 0x000001E4BACB56A0>
+
+    def test_public_transition_identity_is_stable_and_hidden_fields_are_rejected(lexicon):
+        game = Game.new(lexicon, seed=2)
+        view = serialize_view(game.public_view(game.turn))
+        move = Move(kind="play", placements=(Placement(7, 7, "A", False),))
+        current = dict(view)
+        current["bag_count"] = 3
+        current["opponent_rack_size"] = 7
+        remaining = 10
+        unseen = {}
+        for token, count in sorted(view["unseen"].items()):
+            take = min(remaining, int(count))
+            if take:
+                unseen[token] = take
+                remaining -= take
+            if remaining == 0:
+                break
+        assert remaining == 0
+        current["unseen"] = unseen
+        row = {
+            "source_seed": 9, "turn_index": 10, "observer_seat": 0,
+            "previous_view": view, "previous_move": serialize_move(move),
+            "current_view": current,
+        }
+        row["current_view"]["player"] = 0
+        row["current_view"]["rack"] = list(view["rack"])
+        row["root_sha256"] = public_transition_hash(row)
+        assert_public_row(row)
+        assert public_transition_hash(row) == row["root_sha256"]
+>       with pytest.raises(ValueError, match="hidden-state"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: Regex pattern did not match.
+E         Expected regex: 'hidden-state'
+E         Actual message: 'M692 public cohort row has an unknown field'
+
+tests\test_m692_public_data.py:69: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_m692_public_data.py::test_public_view_deserializer_rejects_hidden_rack_fields
+FAILED tests/test_m692_public_data.py::test_public_transition_identity_is_stable_and_hidden_fields_are_rejected
+2 failed, 10 passed in 13.63s

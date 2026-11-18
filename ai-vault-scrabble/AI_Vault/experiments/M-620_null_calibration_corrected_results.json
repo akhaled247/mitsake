@@ -1,0 +1,64 @@
+{
+  "experiment_id": "M-620",
+  "freeze_sha256": "77ddb391d806cae1aa253304bfd33105e56b115a336cfbec852bf4314447529e",
+  "results": [
+    {
+      "distribution": "rademacher",
+      "elapsed_seconds": 4.791,
+      "false_declaration_rate": 0.008,
+      "false_superiority_declarations": 800,
+      "replicates": 100000,
+      "seed": 62014001,
+      "stops_by_round": {
+        "10": 37,
+        "11": 48,
+        "12": 18,
+        "13": 33,
+        "14": 39,
+        "15": 19,
+        "16": 32,
+        "4": 202,
+        "5": 89,
+        "6": 67,
+        "7": 100,
+        "8": 43,
+        "9": 73
+      },
+      "wilson_95": [
+        0.007466446861440251,
+        0.008571351641341464
+      ]
+    },
+    {
+      "distribution": "skew_two_point",
+      "elapsed_seconds": 4.463,
+      "false_declaration_rate": 0.00217,
+      "false_superiority_declarations": 217,
+      "replicates": 100000,
+      "seed": 62014002,
+      "stops_by_round": {
+        "10": 12,
+        "11": 11,
+        "12": 16,
+        "13": 14,
+        "14": 10,
+        "15": 9,
+        "16": 13,
+        "4": 34,
+        "5": 18,
+        "6": 25,
+        "7": 15,
+        "8": 15,
+        "9": 25
+      },
+      "wilson_95": [
+        0.0019000881369618471,
+        0.0024781582627125824
+      ]
+    }
+  ],
+  "rule": "source-matched 12-arm, 16-round, 4-observations/arm/round; three matching leaders; nominal 1.96 independent-arm SE gap",
+  "scope": "synthetic null calibration only; no Scrabble move-quality or strength inference",
+  "status": "NO_MATERIAL_FAILURE_IN_TESTED_LAWS",
+  "total_elapsed_seconds": 9.269
+}

@@ -1,0 +1,82 @@
+{
+  "experiment_id": "M-650-RUNTIME-PREFLIGHT",
+  "status": "PRE_RUN_FREEZE_REVISED_BEFORE_SEED_ACCESS",
+  "seeds": [
+    65030001,
+    65030002,
+    65030003,
+    65030004,
+    65030005
+  ],
+  "updates_per_seed": 2,
+  "particle_budget": 64,
+  "style_coefficients": [
+    1.0,
+    1.25
+  ],
+  "style_prior": [
+    0.5,
+    0.5
+  ],
+  "temperature": 6.0,
+  "per_update_cap_seconds": 1.2,
+  "total_cap_seconds": 600,
+  "command": "mitsake/.venv/Scripts/python.exe mitsake/scripts/m650_runtime_preflight.py",
+  "environment": {
+    "SCRABBLE_ENGINE": "rust"
+  },
+  "python_version": "3.13.14",
+  "files": [
+    {
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-650_runtime_preflight_amendment.md",
+      "sha256": "641e631165a8914abdc5219964ed8ae231993e8b41546c8a16bd5b382755cf92",
+      "bytes": 1129
+    },
+    {
+      "path": "mitsake/scripts/m650_runtime_preflight.py",
+      "sha256": "adc8c8cd5385ba69349d97ffd94eace7e13a48561d99cae0f72a41874fb62dc9",
+      "bytes": 4736
+    },
+    {
+      "path": "mitsake/scrabble_engine/opponent_belief.py",
+      "sha256": "065bffb08f53a943b7f86177ea5784fda5ddbe190cc4b27e2bb97d77ce85117f",
+      "bytes": 69622
+    },
+    {
+      "path": "mitsake/scrabble_engine/style_belief.py",
+      "sha256": "ba407b8d94035ad064575e74209dae1ec0b889b361c34a9a8aafa3189ac4c082",
+      "bytes": 2587
+    },
+    {
+      "path": "mitsake/tests/test_observed_play_posterior.py",
+      "sha256": "8a216316bb0e763bc4687f98a50bf2cadea4226196ea06ebfea18078e12065aa",
+      "bytes": 14006
+    },
+    {
+      "path": "mitsake/tests/test_style_belief.py",
+      "sha256": "05666319c1bbbee906919160b0566a387243ee45d76aa2ff69cc523d84c471c9",
+      "bytes": 2820
+    },
+    {
+      "path": "mitsake/scrabble_engine/native_bridge.py",
+      "sha256": "ae753738a5f27bf3fd1f2b46847f3c402023dfb97f0c79fb9ea2eb109e64987d",
+      "bytes": 62692
+    },
+    {
+      "path": "mitsake/scrabble_native/src/search.rs",
+      "sha256": "5f7079dc42e462a2d38b167e171e96a2191af0d28fb50623f99f3248be7c9c52",
+      "bytes": 359712
+    },
+    {
+      "path": "mitsake/.venv/Lib/site-packages/scrabble_native/scrabble_native.cp313-win_amd64.pyd",
+      "sha256": "6eb912310773b060d83e04c9824f6cfe9daceb38b082a458fadc7b2700ab43c0",
+      "bytes": 2353152
+    },
+    {
+      "path": "mitsake\\lexicons\\nwl23.txt",
+      "sha256": "fe303b9bee29cfe56415913e8c16bdc7c457631297bb1b74d242b16461dd540b",
+      "bytes": 2476609
+    }
+  ],
+  "pre_run_note": "Initial invocation failed at package import before Game.new or seed access; corrected script path, no outputs or protocol changes."
+}

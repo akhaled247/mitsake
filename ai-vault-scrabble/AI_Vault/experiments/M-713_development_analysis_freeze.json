@@ -1,0 +1,50 @@
+{
+  "experiment": "M713",
+  "stage": "development",
+  "integrity": "PASS",
+  "complete_roots": 20,
+  "primary_contrast": "covariance_gated_minus_paired_uniform_holdout_regret",
+  "primary_mean_delta": 0.0,
+  "root_bootstrap_95": [
+    0.0,
+    0.0
+  ],
+  "bootstrap_seed": 7130001,
+  "bootstrap_replicates": 10000,
+  "method_summaries": {
+    "independent_uniform": {
+      "mean_regret": 0.6144906308709324,
+      "median_regret": 0.0,
+      "oracle_match_rate": 0.75,
+      "mean_elapsed_seconds": 10.173831465002149
+    },
+    "paired_uniform": {
+      "mean_regret": 0.009226956369820983,
+      "median_regret": 0.0,
+      "oracle_match_rate": 0.95,
+      "mean_elapsed_seconds": 10.17350689994637
+    },
+    "covariance_gated": {
+      "mean_regret": 0.009226956369820983,
+      "median_regret": 0.0,
+      "oracle_match_rate": 0.95,
+      "mean_elapsed_seconds": 10.167965785064734
+    }
+  },
+  "adaptive_branch_counts": {
+    "shared": 17,
+    "independent": 3
+  },
+  "mean_pairwise_difference_variance_ratios": {
+    "paired_over_independent": 0.5073435677463923,
+    "adaptive_over_paired": 1.4321453186984743
+  },
+  "development_analysis_is_descriptive_only": true,
+  "heldout_gate": "INCONCLUSIVE",
+  "cohort_sha256": "42527eb5d3f8ffa6a862ed7159bf65d5ef6239c1f74bc1c9435e6f47d74532d9",
+  "results_sha256": "79fe2ced15c69600fbe0fab680b799ffd171a61eabde1ed1848cef3e6c314583",
+  "corrected_analyzer_sha256": "b0c913fbe01937d0fa7f99615428b8da6247884262e591a0e90e9df1fb49e179",
+  "integrity_amendment_sha256": "3ab8e66884ba9826236aaa03ace4f27d15c69af115f500939874dde2ad5f1673",
+  "heldout_accessed": false,
+  "freeze_sha256": "679229fc85648571f146cabef2b9559c37bf6739b965dc3ef9041506df9f10b6"
+}

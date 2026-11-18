@@ -1,0 +1,7 @@
+# M706 protocol deviation: Tier 2 preceded complete Tier 1
+
+**Date:** 2026-11-17. Before the local runtime preflight, the focused M706 tests passed temperature sentinel/configuration and native legal-move checks, but the preregistered independent probability-oracle parity test had not yet been added or run. The Tier 2 script was therefore executed before all Tier 1 criteria were complete. After the runtime data were visible, an independent native-vs-Python static-equity softmax probability check was added and the full focused suite passed 13/13. This post-run audit does not retroactively restore the required stage order or make the runtime observation confirmatory.
+
+The initial test attempt also had two failures because the test process inherited `SCRABBLE_ENGINE=python`; the native eligibility assertion was corrected to set the backend explicitly, and the retry passed. The first preflight launch exited before game construction because the script lacked the engine root on `sys.path`; that import-only failure used no local seed. Both repairs are preserved as provenance and did not change the registered algorithm or gates.
+
+Classify the completed 80-call runtime artifact as **exploratory feasibility evidence only**. Do not rerun the same runtime comparison, select different local positions, or invoke proposed Macondo seeds under M706. The registered sequence requires complete Tier 1 before Tier 2; a new preregistration is needed for any changed timing protocol.

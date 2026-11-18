@@ -28,6 +28,12 @@ pub struct AllPlaysResult {
     pub plays: Vec<ScoredPlacement>,
 }
 
+pub struct StreamingPlaysResult {
+    pub generation_complete: bool,
+    pub deadline_interrupted: bool,
+    pub generated: usize,
+}
+
 /// Immutable board-only data used by move generation. A depth-2 search asks for
 /// replies on the same post-root board with many different racks, so anchors
 /// and per-lane anchor indexes can be shared across those calls.
@@ -278,6 +284,7 @@ pub fn generate_plays_max_score(
                 &anchor_indexes,
                 &mut acc,
                 cross_masks,
+                None,
             );
         }
     }
@@ -542,7 +549,9 @@ mod movegen_context_tests {
             let checks = MOVEGEN_TEST_VISIT_COUNT.with(Cell::get);
             MOVEGEN_TEST_VISIT_BUDGET.with(|slot| slot.set(None));
             if deadline_guard.was_interrupted()
-                && partial.as_ref().is_some_and(|play| play.score < exhaustive.score)
+                && partial
+                    .as_ref()
+                    .is_some_and(|play| play.score < exhaustive.score)
             {
                 counterexample = Some((partial.unwrap(), budget, checks));
                 break;
@@ -622,6 +631,7 @@ pub fn generate_plays_best_with_context(
                 &anchor_indexes,
                 &mut acc,
                 cross_masks,
+                None,
             );
         }
     }
@@ -1017,6 +1027,7 @@ pub fn generate_plays_best_shadow_audit(
             &task.anchor_indexes,
             &mut acc,
             cross_masks,
+            None,
         );
         tasks_visited += 1;
     }
@@ -1136,6 +1147,7 @@ pub fn generate_plays_best_static_equity(
                 &anchor_indexes,
                 &mut acc,
                 cross_masks,
+                None,
             );
         }
     }
@@ -1211,6 +1223,7 @@ pub fn generate_plays_softmax_probability(
                 &anchor_indexes,
                 &mut acc,
                 cross_masks,
+                None,
             );
         }
     }
@@ -1287,10 +1300,14 @@ pub fn generate_plays_softmax_sample(
                 &anchor_indexes,
                 &mut acc,
                 cross_masks,
+                None,
             );
         }
     }
-    (acc.softmax_sampled.map(|(_, play)| play), acc.running_count as usize)
+    (
+        acc.softmax_sampled.map(|(_, play)| play),
+        acc.running_count as usize,
+    )
 }
 
 pub fn generate_plays_topk_static_equity(
@@ -1358,6 +1375,7 @@ pub fn generate_plays_topk_static_equity(
                 &anchor_indexes,
                 &mut acc,
                 cross_masks,
+                None,
             );
         }
     }
@@ -1429,6 +1447,7 @@ pub fn generate_plays_topk_score(
                 &anchor_indexes,
                 &mut acc,
                 cross_masks,
+                None,
             );
         }
     }
@@ -1460,9 +1479,73 @@ pub fn generate_plays_all(
             &anchor_indexes,
             &mut acc,
             cross_masks,
+            None,
         );
     }
     AllPlaysResult { plays: acc.all }
+}
+
+/// Stream unique legal plays in normal GADDAG lane order. The callback can
+/// stop generation after a proven search cutoff; deadline interruption is
+/// reported separately from that intentional stop.
+pub fn generate_plays_all_streaming<F>(
+    board: &[u8; CELLS],
+    rack_counts: &[i32; 27],
+    cross_masks: &[u32],
+    trie: &Trie,
+    deadline: Option<Instant>,
+    mut on_play: F,
+) -> StreamingPlaysResult
+where
+    F: FnMut(&ScoredPlacement) -> bool,
+{
+    let anchor_set: std::collections::HashSet<(usize, usize)> =
+        anchors(board).into_iter().collect();
+    if anchor_set.is_empty() {
+        return StreamingPlaysResult {
+            generation_complete: true,
+            deadline_interrupted: false,
+            generated: 0,
+        };
+    }
+    let lanes = movegen_lanes(&anchor_set);
+    let mut acc = all_plays_acc();
+    let mut counts = *rack_counts;
+    let mut generated = 0usize;
+    let mut callback = |play: &ScoredPlacement| {
+        generated += 1;
+        on_play(play)
+    };
+    let guard = MovegenDeadlineGuard::new(deadline);
+    let mut generation_complete = true;
+    for (horizontal, fixed, anchor_indexes) in lanes {
+        if scan_line(
+            board,
+            trie,
+            &mut counts,
+            &anchor_set,
+            horizontal,
+            fixed,
+            &anchor_indexes,
+            &mut acc,
+            cross_masks,
+            Some(&mut callback),
+        ) {
+            generation_complete = false;
+            break;
+        }
+        if guard.was_interrupted() {
+            generation_complete = false;
+            break;
+        }
+    }
+    let deadline_interrupted = guard.was_interrupted();
+    drop(guard);
+    StreamingPlaysResult {
+        generation_complete,
+        deadline_interrupted,
+        generated,
+    }
 }
 
 /// Generate the root play list by independent board lanes. Each lane owns its
@@ -1506,6 +1589,7 @@ pub fn generate_plays_all_parallel(
                         anchor_indexes,
                         &mut acc,
                         cross_masks,
+                        None,
                     );
                     local.push((lane_index, acc.all));
                 }
@@ -1645,6 +1729,7 @@ pub fn generate_bingo_letter_patterns(
                     &anchor_indexes,
                     &mut acc,
                     cross_masks,
+                    None,
                 );
             }
         }
@@ -1677,7 +1762,9 @@ fn scan_line(
     anchor_indexes: &[usize],
     acc: &mut ScanAcc,
     cross_masks: &[u32],
-) {
+    mut stream_callback: Option<&mut dyn FnMut(&ScoredPlacement) -> bool>,
+) -> bool {
+    let stopped = Cell::new(false);
     let board_empty = board_empty(board);
 
     let mask_at = |index: usize| -> u32 {
@@ -1813,6 +1900,10 @@ fn scan_line(
             if let Some(scored) = placement_scored_play(board, placed, horizontal, trie) {
                 acc.seen.insert(key);
                 acc.running_count += 1;
+                if let Some(callback) = stream_callback.as_deref_mut() {
+                    stopped.set(callback(&scored));
+                    return;
+                }
                 acc.all.push(scored);
             }
             return;
@@ -1842,6 +1933,7 @@ fn scan_line(
         placed: &mut Vec<(usize, usize, u8, bool)>,
         mask_at: &dyn Fn(usize) -> u32,
         record: &mut dyn FnMut(&[(usize, usize, u8, bool)]),
+        stopped: &Cell<bool>,
     ) {
         if MOVEGEN_NODE_COUNT_ENABLED.with(Cell::get) {
             MOVEGEN_NODE_COUNT.with(|count| count.set(count.get().saturating_add(1)));
@@ -1855,6 +1947,9 @@ fn scan_line(
                     index == BOARD_SIZE || cell_at(board, fixed, index, horizontal) == 0;
                 if next_empty {
                     record(placed);
+                    if stopped.get() {
+                        return;
+                    }
                 }
             }
         }
@@ -1876,6 +1971,7 @@ fn scan_line(
                         placed,
                         mask_at,
                         record,
+                        stopped,
                     );
                 }
             }
@@ -1903,9 +1999,13 @@ fn scan_line(
                     placed,
                     mask_at,
                     record,
+                    stopped,
                 );
                 placed.pop();
                 counts[letter_idx as usize] = on_rack;
+                if stopped.get() {
+                    return;
+                }
             }
         }
         let blanks = counts[BLANK_RACK_IDX];
@@ -1927,8 +2027,13 @@ fn scan_line(
                     placed,
                     mask_at,
                     record,
+                    stopped,
                 );
                 placed.pop();
+                if stopped.get() {
+                    counts[BLANK_RACK_IDX] = blanks;
+                    return;
+                }
             }
             counts[BLANK_RACK_IDX] = blanks;
         }
@@ -1954,8 +2059,13 @@ fn scan_line(
             &mut placed,
             &mask_at,
             &mut record,
+            &stopped,
         );
+        if stopped.get() {
+            return true;
+        }
     }
+    false
 }
 
 #[cfg(test)]
@@ -1993,7 +2103,7 @@ mod compact_placement_key_tests {
 #[cfg(test)]
 mod softmax_stream_tests {
     use super::{generate_plays_all, generate_plays_softmax_sample};
-    use crate::board::{CELLS};
+    use crate::board::CELLS;
     use crate::trie::Trie;
 
     fn trie(words: &[&str]) -> Trie {
@@ -2002,14 +2112,15 @@ mod softmax_stream_tests {
             let mut node = 0usize;
             for byte in word.bytes() {
                 let letter = byte - b'A';
-                let child = if let Some((_, child)) = nodes[node].1.iter().find(|(l, _)| *l == letter) {
-                    *child
-                } else {
-                    let child = nodes.len();
-                    nodes.push((false, Vec::new()));
-                    nodes[node].1.push((letter, child));
-                    child
-                };
+                let child =
+                    if let Some((_, child)) = nodes[node].1.iter().find(|(l, _)| *l == letter) {
+                        *child
+                    } else {
+                        let child = nodes.len();
+                        nodes.push((false, Vec::new()));
+                        nodes[node].1.push((letter, child));
+                        child
+                    };
                 node = child;
             }
             nodes[node].0 = true;
@@ -2039,17 +2150,15 @@ mod softmax_stream_tests {
         assert!(!all.plays.is_empty());
         let mut sampled = std::collections::HashSet::new();
         for seed in 0..256u64 {
-            let (play, count) = generate_plays_softmax_sample(
-                &board, &rack, &masks, &lexicon, 4.0, seed,
-            );
+            let (play, count) =
+                generate_plays_softmax_sample(&board, &rack, &masks, &lexicon, 4.0, seed);
             let play = play.expect("playable rack must yield a reply");
             assert_eq!(count, all.plays.len());
             assert!(all.plays.iter().any(|candidate| {
                 candidate.placements == play.placements && candidate.horizontal == play.horizontal
             }));
-            let (again, _) = generate_plays_softmax_sample(
-                &board, &rack, &masks, &lexicon, 4.0, seed,
-            );
+            let (again, _) =
+                generate_plays_softmax_sample(&board, &rack, &masks, &lexicon, 4.0, seed);
             assert_eq!(
                 play.placements,
                 again.expect("same seed is deterministic").placements
@@ -2086,35 +2195,71 @@ mod softmax_stream_tests {
             .map(|play| crate::evaluate::equity(&board, &rack, play))
             .collect::<Vec<_>>();
         let maximum = utilities.iter().copied().fold(f64::NEG_INFINITY, f64::max);
-        let weights = utilities
-            .iter()
-            .map(|value| ((value - maximum) / 4.0).exp())
-            .collect::<Vec<_>>();
-        let total: f64 = weights.iter().sum();
-        let expected = weights.iter().map(|weight| weight / total).collect::<Vec<_>>();
-        let mut observed = vec![0usize; all.len()];
         const DRAWS: usize = 100_000;
-        for seed in 0..DRAWS as u64 {
-            let (picked, count) = generate_plays_softmax_sample(
-                &board, &rack, &masks, &lexicon, 4.0, seed,
-            );
-            assert_eq!(count, all.len());
-            let picked = picked.unwrap();
-            let index = all
+        let conditions = [
+            ("fixed_t4", 4.0),
+            ("fixed_t6", 6.0),
+            (
+                "phase_high_bag",
+                crate::search::streamed_reply_temperature(-1.0, 13, 3),
+            ),
+            (
+                "phase_low_bag",
+                crate::search::streamed_reply_temperature(-1.0, 12, 3),
+            ),
+        ];
+        for (label, temperature) in conditions {
+            let weights = utilities
                 .iter()
-                .position(|candidate| {
-                    candidate.placements == picked.placements
-                        && candidate.horizontal == picked.horizontal
-                })
-                .expect("sample must belong to the complete legal set");
-            observed[index] += 1;
+                .map(|value| ((value - maximum) / temperature).exp())
+                .collect::<Vec<_>>();
+            let total: f64 = weights.iter().sum();
+            let expected = weights
+                .iter()
+                .map(|weight| weight / total)
+                .collect::<Vec<_>>();
+            let mut observed = vec![0usize; all.len()];
+            for seed in 0..DRAWS as u64 {
+                let (picked, count) = generate_plays_softmax_sample(
+                    &board,
+                    &rack,
+                    &masks,
+                    &lexicon,
+                    temperature,
+                    seed,
+                );
+                assert_eq!(count, all.len(), "{label}: legal support count");
+                let picked = picked.unwrap();
+                let index = all
+                    .iter()
+                    .position(|candidate| {
+                        candidate.placements == picked.placements
+                            && candidate.horizontal == picked.horizontal
+                    })
+                    .expect("sample must belong to the complete legal set");
+                observed[index] += 1;
+            }
+            let (replay, count) =
+                generate_plays_softmax_sample(&board, &rack, &masks, &lexicon, temperature, 17);
+            let (again, _) =
+                generate_plays_softmax_sample(&board, &rack, &masks, &lexicon, temperature, 17);
+            assert_eq!(count, all.len(), "{label}: deterministic replay support");
+            assert_eq!(
+                replay.unwrap().placements,
+                again.unwrap().placements,
+                "{label}: deterministic fixed-seed replay"
+            );
+            let total_variation = observed
+                .iter()
+                .zip(expected.iter())
+                .map(|(count, probability)| ((*count as f64 / DRAWS as f64) - probability).abs())
+                .sum::<f64>()
+                / 2.0;
+            println!("{label}: tau={temperature} total_variation={total_variation:.8}");
+            assert!(
+                total_variation <= 0.02,
+                "{label}: TV distance {total_variation}"
+            );
         }
-        let total_variation = observed
-            .iter()
-            .zip(expected.iter())
-            .map(|(count, probability)| ((*count as f64 / DRAWS as f64) - probability).abs())
-            .sum::<f64>()
-            / 2.0;
-        assert!(total_variation <= 0.02, "TV distance {total_variation}");
     }
 }

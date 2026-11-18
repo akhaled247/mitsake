@@ -1,0 +1,44 @@
+{
+  "checks": [
+    "fixed context boundaries",
+    "average tie rank normalization",
+    "fixed 0.25 blend action selection",
+    "program bounds/arithmetic",
+    "finite ten-feature extraction",
+    "existing M669 symbolic expression and operators"
+  ],
+  "expected_focused_test_count": 10,
+  "experiment": "M703",
+  "focused_test_count": 9,
+  "focused_test_return_code": 1,
+  "native_extension_path": "C:\\GitHub\\scrabble\\mitsake\\.venv\\Lib\\site-packages\\scrabble_native\\scrabble_native.cp313-win_amd64.pyd",
+  "native_extension_sha256": "7f1a50d2d0f91251c63b2440a79d97d8d95a35aecc67606215df9bd66f73169c",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "py_compile_return_code": 0,
+  "python_executable": "C:\\GitHub\\scrabble\\mitsake\\.venv\\Scripts\\python.exe",
+  "python_version": "3.13.14 (tags/v3.13.14:fd17997, Jun 10 2026, 13:03:48) [MSC v.1944 64 bit (AMD64)]",
+  "result_sha256": "72c3ed1e7bb6e8f1a5ceeabef4381f394b4aeb465f0c34864584b3974303dea1",
+  "seed_frames": {
+    "development": [
+      7030201,
+      7030360
+    ],
+    "heldout": [
+      7031001,
+      7031160
+    ]
+  },
+  "status": "FAIL",
+  "test_command": [
+    "C:\\GitHub\\scrabble\\mitsake\\.venv\\Scripts\\python.exe",
+    "-m",
+    "pytest",
+    "--tb=line",
+    "--override-ini",
+    "addopts=",
+    "-q",
+    "tests/test_m703_contextual.py",
+    "tests/test_m669_qd.py"
+  ],
+  "test_log_sha256": "6b4217a2d84da9405b6bf6729df518b34c1af440f56798dc4fca9b0fa7b4c268"
+}

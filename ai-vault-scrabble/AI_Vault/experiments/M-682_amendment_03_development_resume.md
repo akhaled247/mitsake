@@ -1,0 +1,11 @@
+# M682 Amendment 03: checkpointed development continuation
+
+**Date:** 2026-11-16. **Filed before resuming evaluation.**
+
+The first development invocation was interrupted after two root records had been durably written: seed 6820201 was marked `RESOURCE_CAP`; seed 6820202 completed its exact oracle and all 20 treatment/control repetitions. The result artifact remained `complete: false`. The process was stopped after approximately 277.7 seconds elapsed in that invocation; no heldout values were accessed, and no regret summary or advancement statistic was inspected. The development gate is not met.
+
+This amendment authorizes one checkpointed continuation over only the remaining, previously selected development roots. It changes persistence/restart handling only. The existing two root records are immutable and will be copied byte-for-byte into the final development result; neither root is rerun or replaced. The frozen selected-root order, action support, scenario-seed derivation, 256-evaluation budget, 20 repetitions, exact oracle, per-root 250,000-expansion/60-second/2-GiB oracle limits, primary endpoint, minimum completion count, and all advancement/falsification criteria remain unchanged. Each not-yet-recorded development root is evaluated once. No outcomes will be used to change code or criteria. If fewer than 10 roots complete with exact values and all repetitions, stop and classify development infeasible; heldout remains unopened.
+
+The original implementation freeze and partial result are preserved. A continuation freeze binds the amended resume runner, this amendment, the original implementation freeze, cohort freeze, and partial result before resumed computation. It does not supersede or rewrite the original freeze. No cohort seed is replaced or collected again.
+
+The interruption exposed a practical limitation: the original per-root exact-oracle deadline is checked at branch visits and does not preempt a long individual response computation; the fixed rollout workload also has no overall wall deadline. This amendment does not weaken or reinterpret the oracle cap and adds no new performance claim. Any new hard process deadline or algorithm change requires a separate prospective experiment.

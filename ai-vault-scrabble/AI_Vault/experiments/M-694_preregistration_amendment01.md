@@ -1,0 +1,13 @@
+# M694 preregistration amendment 01: correct fixture generator
+
+**Date:** 2026-11-16, before retrying the isolated fixture; before any source cohort reservation or use.
+
+## Disclosed invalid preflight attempt
+
+The first frozen fixture preflight did not implement the registered fixture policy. The preregistration specified `Game.new(seed=6940001)` with `RandomAgent(seed=6940021)` and `RandomAgent(seed=6940022)`, while `m694_fixture_preflight.py` incorrectly used the M684 `GeneratorAgent(state_directed)` source-collection policy. That run found no eligible root and exited before writing a fixture or running either search arm. The failure is an implementation/protocol mismatch, not evidence about the MCTS hypothesis or the registered RandomAgent fixture. Preserve its artifacts: implementation-freeze file SHA-256 `f9075898c6ebda6c398669050acdab1b83431415d719574fe8a8371f32cf9999` (embedded freeze digest `13fc1dca10abbea658619469e2231ac66505a7da66b2c1139f0862ce1ef58cef`); preflight result SHA-256 `85a339c23f6f7f2cf633c8a44d5703691a7d82292215e4fd92730a10b8e79163`; worker log SHA-256 `ad84ff7a9a271040b0733c595e5b4fd7c910fd755126ac4d8a2c5c27fb4ef809`; worker status SHA-256 `f598e642977588c599caa8e74fc03f6688339ab2abab561787f1faae9b31f2a2`. No eligible public root, chosen action, simulation, utility, hidden label, or source seed was produced/used.
+
+## Correction
+
+The isolated fixture collector must use exactly the registered two RandomAgents and fixed RNG seeds; it scans that one deterministic game for the first state meeting the existing public fixture eligibility and stops before applying the current move. The fixed game seed, agent seeds, public eligibility, search budgets, evaluator, thresholds, and source frames do not change. The corrected result is stored under retry-1 artifact names; the original freeze/preflight artifacts are immutable and remain available for audit. This is a protocol repair under the Research Diversity Policy's correctness/protocol exception, needed to execute the already registered fixture; it does not inspect algorithm outcomes or authorize a new fixture seed.
+
+Run the focused Tier 1 suite again and create a distinct retry-1 source freeze covering this amendment and corrected implementation before the one valid fixture attempt. If the correctly specified fixture is infeasible or any runtime/integrity gate fails, stop M694; do not replace or rerun the fixture and do not reserve source seeds **6940201-6940450** or **6941001-6941250**. The 180-second worker and 2 GiB limits, all equal simulation and heldout-world budgets, and all advancement criteria remain unchanged.

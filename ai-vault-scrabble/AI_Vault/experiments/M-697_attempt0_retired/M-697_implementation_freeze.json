@@ -1,0 +1,188 @@
+{
+  "experiment_id": "M-697",
+  "status": "FROZEN_PRE_COLLECTION",
+  "frozen_at_local": "2026-11-17",
+  "python_executable": "C:\\GitHub\\scrabble\\mitsake\\.venv\\Scripts\\python.exe",
+  "python_version": "3.13.14 (tags/v3.13.14:fd17997, Jun 10 2026, 13:03:48) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "numpy_version": "2.5.2",
+  "native_extension": "C:\\GitHub\\scrabble\\mitsake\\.venv\\Lib\\site-packages\\scrabble_native\\scrabble_native.cp313-win_amd64.pyd",
+  "native_exports_verified": [
+    "softmax_action_probabilities_shared_superrack",
+    "sample_softmax_play"
+  ],
+  "lexicon": "NWL23",
+  "lexicon_path": "C:\\GitHub\\scrabble\\mitsake\\lexicons\\nwl23.txt",
+  "policy_types": {
+    "equity_t4": 4.0,
+    "equity_t8": 8.0
+  },
+  "style_prior": [
+    0.5,
+    0.5
+  ],
+  "source_seed_frames": {
+    "development": [
+      6970201,
+      6970700
+    ],
+    "heldout": [
+      6971001,
+      6971500
+    ]
+  },
+  "state_quotas": {
+    "development": {
+      "bag_1": 13,
+      "bag_2": 13,
+      "bag_3": 14
+    },
+    "heldout": {
+      "bag_1": 20,
+      "bag_2": 20,
+      "bag_3": 20
+    }
+  },
+  "source_seeds_per_split_max": 500,
+  "candidate_legal_plays_min": 1,
+  "bag_counts": [
+    1,
+    2,
+    3
+  ],
+  "runtime_caps_ms": {
+    "hard_max": 2000,
+    "fractional_max": 1200,
+    "fraction": 0.9
+  },
+  "bootstrap_replicates": 20000,
+  "bootstrap_seed": 69720261117,
+  "frozen_files": [
+    {
+      "path": "mitsake\\scripts\\m697_freeze.py",
+      "sha256": "39fdec98e4538457d38070023a52dc74c8d5bdd6165702e73229f9ea2e97dfc8",
+      "bytes": 5269
+    },
+    {
+      "path": "mitsake\\scripts\\m697_collect_states.py",
+      "sha256": "b0b23272a9df70a4c0ea876a88904ebd2197959929dd2a2949e54d6a94084c30",
+      "bytes": 7007
+    },
+    {
+      "path": "mitsake\\scripts\\m697_generate_observations.py",
+      "sha256": "0a394c94da3df20b11a6acb742ba565a404b621f5f82264ba986e611f9602d88",
+      "bytes": 8273
+    },
+    {
+      "path": "mitsake\\scripts\\m697_predict.py",
+      "sha256": "f41efae5ecca4fa91ede17e5e90c1961741d898a44461f068e8a28ddad91fd3d",
+      "bytes": 7869
+    },
+    {
+      "path": "mitsake\\scripts\\m697_score.py",
+      "sha256": "97edf2c303b8682b55750729f4388fb0fe138763022e453ba94271fc0df32f03",
+      "bytes": 14570
+    },
+    {
+      "path": "mitsake\\scrabble_engine\\joint_policy_belief.py",
+      "sha256": "e709f421898a72c0bf918a3828bad23ddc2930b701f162c79018ec821fc65e11",
+      "bytes": 3908
+    },
+    {
+      "path": "mitsake\\scrabble_engine\\profile_rack_inference.py",
+      "sha256": "6e5e5113579952999d5335dce4ceab13c44c0cf27d592d0a082db1249a357249",
+      "bytes": 5264
+    },
+    {
+      "path": "mitsake\\scrabble_engine\\agents.py",
+      "sha256": "c82ebefc3f30f1ec574c8ff640a988282d8e3f57c5a850ef2a451a6381d3671d",
+      "bytes": 151034
+    },
+    {
+      "path": "mitsake\\scrabble_engine\\game.py",
+      "sha256": "67c2c7c0abf4aaf7b029b617668a827097591eb0b5c823d78710f23a8367b96c",
+      "bytes": 15541
+    },
+    {
+      "path": "mitsake\\scrabble_engine\\moves.py",
+      "sha256": "8306a58d39e1cc090d46ddec0078e81c67e4e233ec37ac188a3574d8579f5a22",
+      "bytes": 15557
+    },
+    {
+      "path": "mitsake\\scrabble_engine\\evaluate.py",
+      "sha256": "aaa145b5650485ad823ea919c128fece1544033eb1c53b6dd27b9b5bc10f58c2",
+      "bytes": 4327
+    },
+    {
+      "path": "mitsake\\scrabble_engine\\native_bridge.py",
+      "sha256": "d6766ee1772a481846c15d30322a62ad6692b2f0228e2f9006422445994fa175",
+      "bytes": 65839
+    },
+    {
+      "path": "mitsake\\scrabble_engine\\board.py",
+      "sha256": "418dbf7b346bc37321d3b7d883c233fb1f8f5961874b16e3bc5844b625630d5b",
+      "bytes": 3785
+    },
+    {
+      "path": "mitsake\\scrabble_engine\\tiles.py",
+      "sha256": "84e67115f418dc058b718207ab5c11ba550745a053bf5b90450b6c75e0166c36",
+      "bytes": 2580
+    },
+    {
+      "path": "mitsake\\tests\\test_m697_joint_policy_belief.py",
+      "sha256": "8fb86ee9a607bdc253f12824b6931278a97123fd2ff15785b757f4829c22da7c",
+      "bytes": 7390
+    },
+    {
+      "path": "ai-vault-scrabble\\AI_Vault\\experiments\\M-697_profile_conditioned_rack_posterior_preregistration.md",
+      "sha256": "26b2dea6c0ca62292b72d4eb574089cdb27ae8038e8c3af3eb98db5aef6370bd",
+      "bytes": 8366
+    },
+    {
+      "path": "ai-vault-scrabble\\AI_Vault\\experiments\\M-697_preregistration_amendment_01_policy_support.md",
+      "sha256": "851a1cf53d31c5b9ac1cd81871b735eb16034f00181d0ec37a8cc3ff0457fcd8",
+      "bytes": 1711
+    },
+    {
+      "path": "ai-vault-scrabble\\AI_Vault\\experiments\\M-697_preregistration_amendment_02_seed_map.md",
+      "sha256": "e7c26ee5276638e0de64e950c72af33192b3f3c0e58ea9ab9dcb300864f5c001",
+      "bytes": 969
+    },
+    {
+      "path": "ai-vault-scrabble\\AI_Vault\\experiments\\M-697_preregistration_amendment_03_phase_quotas.md",
+      "sha256": "25434d33d7f0b30620c90335b6aa86a1498596742de5ae4edb0bb2e81a50dcfb",
+      "bytes": 719
+    },
+    {
+      "path": "ai-vault-scrabble\\AI_Vault\\experiments\\M-697_preregistration_amendment_04_selection_support.md",
+      "sha256": "5431b778c7fe24914ce837924bdfe0ed2e7e93b74202d323f568933c9efd0916",
+      "bytes": 1809
+    },
+    {
+      "path": "ai-vault-scrabble\\AI_Vault\\experiments\\M-696_post_disposition_three_family_slate.md",
+      "sha256": "4a7632fe71dd15fbd9ca900968d7254848beea70ccba7c9c8091b0bd01a669c8",
+      "bytes": 9828
+    },
+    {
+      "path": "ai-vault-scrabble\\AI_Vault\\experiments\\M-615_bayesian_reply_type_preregistration.md",
+      "sha256": "6c40af35371a689381c234b4ed90fcfaaa09538e218b13fcf9e14082de372fae",
+      "bytes": 6798
+    },
+    {
+      "path": "C:\\GitHub\\scrabble\\mitsake\\.venv\\Lib\\site-packages\\scrabble_native\\scrabble_native.cp313-win_amd64.pyd",
+      "sha256": "c177a760de1ef942af51d2299ac4f5087d906e646afa82c4325f1bc464b16a8b",
+      "bytes": 2391552
+    },
+    {
+      "path": "C:\\GitHub\\scrabble\\mitsake\\lexicons\\nwl23.txt",
+      "sha256": "fe303b9bee29cfe56415913e8c16bdc7c457631297bb1b74d242b16461dd540b",
+      "bytes": 2476609
+    },
+    {
+      "path": "C:\\GitHub\\scrabble\\mitsake\\.venv\\Scripts\\python.exe",
+      "sha256": "b70275ad94210fce7548761143be5e177769721045e287bb6c80aac3f928c65b",
+      "bytes": 255200
+    }
+  ],
+  "aggregate_sha256": "a40c21c979b0531d5417a255e14d9941cf6f3154c3c253924b5fde05f28ceec5"
+}

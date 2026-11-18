@@ -1,0 +1,5 @@
+# M669 held-out label freeze correction
+
+The first held-out labeling invocation stopped at the source-freeze guard before reading the held-out cohort or writing labels. It detected that the evolutionary script had gained the preregistered parent/operator lineage fields after the original v2 source freeze. Those fields were added and tested before evolution; the change did not alter label semantics, but the shared freeze pointer made the frozen labeler reject that valid implementation update.
+
+Correction: the labeler now verifies a dedicated `M-669_label_source_freeze.json`. It retains the exact-label sources and environment from v2, records the final collector and evolution source hashes, and records the label completion audit. This reset happened before any held-out labels were read. The selected `program_freeze.json`, candidate expressions, discovery cohort, gate, and scoring implementation are unchanged. The program source freeze is refreshed to incorporate the final freeze-routing source and this correction note; the selected-program content hash remains independently verifiable.

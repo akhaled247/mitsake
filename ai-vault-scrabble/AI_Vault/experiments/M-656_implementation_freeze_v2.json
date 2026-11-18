@@ -1,0 +1,38 @@
+{
+  "experiment": "M656_transformer_feasibility_corrected_run1",
+  "classification": "synthetic resource feasibility only",
+  "date": "2026-11-15",
+  "primary_family": "Evaluation, utility, and learned value or policy models",
+  "family_streak": 1,
+  "infrastructure_amendment": {
+    "path": "M-656_preregistration_amendment_result_packaging.md",
+    "sha256": "4A7569AFF3B7D520A2DE2D05CF5421C0B6519EA3367FDDE357A8745533223C85"
+  },
+  "preregistration": {
+    "path": "M-656_transformer_feasibility_preregistration.md",
+    "sha256": "657518FF550EEC209FC4DB581679FB1B835644FA2919F0398D40494B8C0BF8A3"
+  },
+  "implementation": {
+    "path": "mitsake/scripts/m656_transformer_feasibility.py",
+    "sha256": "81884D6D6EA36AB09AFE257C1ADE5D718DC95D4B54763445962715932EDF5472"
+  },
+  "run": {
+    "retry_authorization": "One corrected result-packaging run under the documented amendment; same synthetic inputs and gates, fresh session.",
+    "accelerator": "Colab T4 only",
+    "timeout_seconds": 900,
+    "synthetic_seed": 65601,
+    "train_warmup_steps_per_arm": 100,
+    "train_timed_steps_per_arm": 1000,
+    "batch_size": 32,
+    "inference_warmup_steps": 20,
+    "inference_timed_steps": 100,
+    "inference_batch": 50,
+    "thresholds": {
+      "treatment_examples_per_second_min": 500,
+      "treatment_to_control_throughput_min": 0.8,
+      "treatment_inference_batch50_p95_ms_max": 100,
+      "treatment_peak_memory_bytes_max_exclusive": 15032385536
+    }
+  },
+  "data_policy": "Synthetic tensors only; no Scrabble data or game seeds."
+}

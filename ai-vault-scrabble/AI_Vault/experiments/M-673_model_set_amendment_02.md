@@ -1,0 +1,9 @@
+# M673 pre-data model-set amendment 02
+
+**Date:** 2026-11-16, after a runtime-only Tier-1 probe and before source edits, position collection, seed reservation, or outcome access.
+
+The frozen Python adapter evaluated one NWL23 opening fixture in 1.348 seconds for three model calls. The preregistered diagnostic requires 345,600 model-world calls across 30 roots (selection plus independent reference); direct extrapolation is about 43 hours, exceeding the fixed 3-hour evaluation cap. No Macondo position, seed, game, or outcome data was accessed.
+
+Keep the ambiguity-aware minimax-regret selector, root support, world counts, call budgets, reference, split, primary metric, gates, and stop rules unchanged. Replace the frozen reply-model set `{max_score, level5_mix, equity_softmax_all}` with `{max_score, score_top3_uniform, equity_softmax_all}`. The three modes map to existing native depth-2 mechanisms: deterministic max-score reply; uniform sampling from the top three replies by score; and full-support static-equity softmax at the existing temperature 4.0. This permits a Rust-backed fixed-world diagnostic without changing the selection question or silently approximating the Python `level5_mix` semantics. It changes the model set solely for pre-data feasibility, after measured runtime made the original model set infeasible under the registered cap.
+
+Before any positions or seeds are collected, implement and parity-check all three native modes against their existing native search branches on deterministic fixtures; establish runtime on a synthetic/local fixture. The production selector and defaults remain untouched. If exact mode dispatch, legality, equal-call accounting, or the fixed runtime cap cannot be verified, stop as a feasibility failure. This amendment supersedes amendment 01's model set; it does not alter the original diagnostic thresholds or authorize strength evaluation.

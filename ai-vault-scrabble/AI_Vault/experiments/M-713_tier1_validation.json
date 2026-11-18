@@ -1,0 +1,28 @@
+﻿{
+  "experiment": "M713",
+  "status": "TIER1_PASS_PRECOLLECTION",
+  "freeze": "M-713_implementation_freeze_retry2.json",
+  "freeze_sha256": "fa6dc74470376343955bb8991bb4f41eac6e6d2775eb5c2724a99d71ec50219d",
+  "seed_frames_invoked": false,
+  "focused_pytest": {"command": "python -m pytest mitsake/tests/test_m713_sampling.py -q", "passed": 4, "failed": 0},
+  "py_compile": "PASS",
+  "synthetic_method_schedule": {
+    "independent_uniform": "768/768 calls, independent per-action streams",
+    "paired_uniform": "768/768 calls, identical 64 worlds and evaluator seeds across 12 actions",
+    "adaptive_positive_covariance": "768/768 calls, shared continuation",
+    "adaptive_negative_covariance": "768/768 calls, independent continuation",
+    "pilot": "first 8 calls/action shared in both adaptive branches",
+    "covariance_and_variance_matrices": "12x12 finite matrices emitted"
+  },
+  "real_native_smoke_seed": 0,
+  "real_native_smoke": {
+    "candidate_count": 12,
+    "python_rust_candidate_order_parity": true,
+    "fixed_world_repeated_value_equal": true,
+    "board_unchanged": true,
+    "public_unseen_inventory_valid": true,
+    "game_tile_invariant": true
+  },
+  "native_extension": "C:\\GitHub\\scrabble\\mitsake\\.venv\\Lib\\site-packages\\scrabble_native\\scrabble_native.cp313-win_amd64.pyd",
+  "interpretation": "correctness and feasibility only; no strength or algorithmic efficacy evidence"
+}

@@ -1,0 +1,62 @@
+﻿{
+    "experiment":  "M728",
+    "status":  "INCOMPLETE",
+    "arms":  [
+                 {
+                     "profile":  "macondo-hasty",
+                     "arm":  "max-score",
+                     "seed_range":  [
+                                        20296758,
+                                        20296787
+                                    ],
+                     "status":  "INCOMPLETE",
+                     "command":  [
+                                     "C:\\GitHub\\scrabble\\mitsake\\.venv\\Scripts\\python.exe",
+                                     "C:\\GitHub\\scrabble\\mitsake\\scripts\\ex043_macondo_panel.py",
+                                     "--base-seed",
+                                     "20296758",
+                                     "--json-out",
+                                     "C:\\GitHub\\scrabble\\ai-vault-scrabble\\AI_Vault\\experiments\\bench-external\\M-728_macondo-hasty_max-score_20296758_30games.json",
+                                     "--experiment-id",
+                                     "M728",
+                                     "--macondo-dir",
+                                     "C:\\GitHub\\scrabble\\.tools\\macondo-v0.13.9",
+                                     "--macondo-opponent",
+                                     "macondo-hasty",
+                                     "--search-reply-eval",
+                                     "max_score",
+                                     "--search-depth2-reply-tau",
+                                     "10.0",
+                                     "--games",
+                                     "30",
+                                     "--search-trials",
+                                     "8",
+                                     "--search-candidates",
+                                     "12",
+                                     "--search-rollout-depth",
+                                     "2",
+                                     "--search-rollout-depth-ms-cap",
+                                     "6000",
+                                     "--search-candidate-pool",
+                                     "equity_score_union",
+                                     "--search-rollout-utility",
+                                     "legacy",
+                                     "--search-warmup-native"
+                                 ],
+                     "completed_games":  28,
+                     "failing_game_index":  29,
+                     "panel_json_created":  false,
+                     "log_path":  "ai-vault-scrabble/AI_Vault/experiments/bench-external/M-728_macondo-hasty_max-score_20296758_30games.log"
+                 }
+             ],
+    "wall_cap_seconds":  7200,
+    "implementation_freeze_sha256":  "f9782b9a4f901437a7d13fbf94516b100e23e7c43cb7b4268d87c22d5d671fb4",
+    "seed_reservation_sha256":  "9cd92758f4d4f3923022d60ba4784c4cdb5ee3fe88da47dee5a055c4f2e41195",
+    "opponent_version":  "v0.13.9+NWL23.kwg+cgp-bot",
+    "lexicon":  "NWL23",
+    "schedule":  "profile blocks; same 30 seeds across four arms; EX043 alternates search seat by game index",
+    "failure":  "Macondo subprocess exited nonzero with empty captured stdout/stderr during game 29 of HASTY max-score arm; outer runner failed to persist an INCOMPLETE state and manifest was repaired after process exit",
+    "failure_observed_at":  "2026-11-17T17:14:22-06:00",
+    "partial_data_disposition":  "Quarantined; do not analyze or reuse",
+    "seed_disposition":  "Retire entire HASTY seed block 20296758-20296787; SIMMING seed block 20296788-20296817 was never launched and is retired from M728 without replacement"
+}

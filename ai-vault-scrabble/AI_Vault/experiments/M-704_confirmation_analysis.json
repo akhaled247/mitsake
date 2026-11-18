@@ -1,0 +1,196 @@
+{
+  "advancement_gate": true,
+  "analysis_elapsed_note": "one-shot scorer; no refit or threshold change",
+  "artifacts": {
+    "macondo-hasty": {
+      "normalized_turns_sha256": "5686d6f8520f95ae5296fba03e6c230e17ec4afd1fb9093baa4031ea327acd23",
+      "panel_sha256": "919e3d7b25aa9630d751eda6df5903d40e59aa1fdebd740b83e91bcad0b9b3ce",
+      "turns_sha256": "af0aedfa6369d41454f19155220df9c9412b5f2c9fc0a859df72f6021d3f2568"
+    },
+    "macondo-simming": {
+      "normalized_turns_sha256": "eb1e60afd10c300f82b9cd2486d9f7117f105d6040d50cc51d97d93d2865c913",
+      "panel_sha256": "579c404aeeb6d095397b87881c067f3b2cd905c4521e808b6a6f0ff3139901fd",
+      "turns_sha256": "eb1e60afd10c300f82b9cd2486d9f7117f105d6040d50cc51d97d93d2865c913"
+    }
+  },
+  "confirmation_labels_used_once": true,
+  "confirmation_manifest_sha256": "af4861fef1f239ef8270674a71956906ddda9b9d2e4bfcab6b4b9b1bfe6bc559",
+  "experiment": "M704",
+  "integrity": {
+    "macondo-hasty": {
+      "excluded_actions": {
+        "exchange": 2
+      },
+      "games": 20,
+      "legal_plays_replayed": 235,
+      "rack_leaks": 0,
+      "seed_by_game": {
+        "0": 20296498,
+        "1": 20296499,
+        "2": 20296500,
+        "3": 20296501,
+        "4": 20296502,
+        "5": 20296503,
+        "6": 20296504,
+        "7": 20296505,
+        "8": 20296506,
+        "9": 20296507,
+        "10": 20296508,
+        "11": 20296509,
+        "12": 20296510,
+        "13": 20296511,
+        "14": 20296512,
+        "15": 20296513,
+        "16": 20296514,
+        "17": 20296515,
+        "18": 20296516,
+        "19": 20296517
+      },
+      "terminal_playout_settlements": 8,
+      "turn_rows": 476
+    },
+    "macondo-simming": {
+      "excluded_actions": {
+        "exchange": 13
+      },
+      "games": 20,
+      "legal_plays_replayed": 230,
+      "rack_leaks": 0,
+      "seed_by_game": {
+        "0": 20296518,
+        "1": 20296519,
+        "2": 20296520,
+        "3": 20296521,
+        "4": 20296522,
+        "5": 20296523,
+        "6": 20296524,
+        "7": 20296525,
+        "8": 20296526,
+        "9": 20296527,
+        "10": 20296528,
+        "11": 20296529,
+        "12": 20296530,
+        "13": 20296531,
+        "14": 20296532,
+        "15": 20296533,
+        "16": 20296534,
+        "17": 20296535,
+        "18": 20296536,
+        "19": 20296537
+      },
+      "terminal_playout_settlements": 15,
+      "turn_rows": 481
+    }
+  },
+  "interpretation": "action prediction only; no decision-value or strength inference",
+  "model_freeze_sha256": "044768d7ed00559e5ec48f5e2d2fb154641d5133fe843e6383f623f53db14177",
+  "primary_equal_profile_gain_nats_per_play": 0.3770824104543024,
+  "primary_family": "Data/opponent characterization",
+  "profile_results": {
+    "macondo-hasty": {
+      "bootstrap_ci95": [
+        0.6431905828538313,
+        0.7834135106106572
+      ],
+      "eligible_plays": 235,
+      "game_count": 20,
+      "game_deltas": [
+        0.8065508482191207,
+        0.7503565213418423,
+        0.6784721263984848,
+        0.9187489482416836,
+        0.6002136472499798,
+        0.8708400472031507,
+        0.6493748967354226,
+        0.8945140481940859,
+        0.712478046554035,
+        0.4801755320445109,
+        0.5141467948841187,
+        0.6671703729862619,
+        0.8536947680314418,
+        0.7106451392225325,
+        0.9439035584437913,
+        0.750439829005051,
+        0.7299730625426275,
+        0.8294952971270214,
+        0.2650197072828546,
+        0.7226634101594877
+      ],
+      "mean_gain_nats_per_play_equal_game": 0.7174438300933753,
+      "shared_temperatures": {
+        "bag_count_before_ge_10": 4,
+        "bag_count_before_lt_10": 4
+      },
+      "temperatures": {
+        "bag_count_before_ge_10": 2,
+        "bag_count_before_lt_10": 2
+      }
+    },
+    "macondo-simming": {
+      "bootstrap_ci95": [
+        -0.11731231548235158,
+        0.19326255019214378
+      ],
+      "eligible_plays": 230,
+      "game_count": 20,
+      "game_deltas": [
+        -0.3801544623672517,
+        0.23910364574482035,
+        0.22948904372396628,
+        -0.2357542542302582,
+        -0.15957875964551027,
+        -0.17493304411152177,
+        0.6715784352359213,
+        -0.6576802688847805,
+        -0.2711799536174615,
+        0.023177098486114378,
+        -0.12596811591089452,
+        0.12933947801557188,
+        0.8028224141375055,
+        0.2998560063836404,
+        0.1999194593804745,
+        -0.16079701357137122,
+        -0.45750099630252317,
+        0.1600961655070674,
+        0.1572602241560772,
+        0.44532471417500297
+      ],
+      "mean_gain_nats_per_play_equal_game": 0.03672099081522947,
+      "shared_temperatures": {
+        "bag_count_before_ge_10": 4,
+        "bag_count_before_lt_10": 4
+      },
+      "temperatures": {
+        "bag_count_before_ge_10": 6,
+        "bag_count_before_lt_10": 6
+      }
+    }
+  },
+  "status": "COMPLETE",
+  "stratified_game_bootstrap_ci95": [
+    0.28984316477864513,
+    0.4646961651345353
+  ],
+  "support": {
+    "macondo-hasty": {
+      "high_bag": {
+        "games": 20,
+        "plays": 177
+      },
+      "low_bag": {
+        "games": 20,
+        "plays": 58
+      }
+    },
+    "macondo-simming": {
+      "high_bag": {
+        "games": 20,
+        "plays": 178
+      },
+      "low_bag": {
+        "games": 20,
+        "plays": 52
+      }
+    }
+  }
+}

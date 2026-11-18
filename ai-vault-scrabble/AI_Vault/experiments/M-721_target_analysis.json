@@ -1,0 +1,43 @@
+{
+  "experiment": "M721",
+  "status": "INTEGRITY_PASS",
+  "disposition": "INCONCLUSIVE",
+  "roots": 20,
+  "total_native_calls": 30720,
+  "pairwise_minus_equity_regret_mean": 0.7650273364270106,
+  "pairwise_minus_equity_regret_median": 0.0,
+  "pairwise_minus_equity_ci95": [
+    -0.08794024017406628,
+    1.8244132649560925
+  ],
+  "pairwise_minus_ridge_regret_mean": 0.09287851006374695,
+  "pairwise_minus_ridge_ci95": [
+    -0.2734224835023633,
+    0.503850782092195
+  ],
+  "oracle_match_rates": {
+    "pairwise": 0.45,
+    "ridge": 0.55,
+    "equity": 0.6
+  },
+  "search_seats": {
+    "0": 10,
+    "1": 10
+  },
+  "opponent_profiles": {
+    "greedy": 7,
+    "random": 13
+  },
+  "model_inference_p95_ms": 0.4177251132205129,
+  "root_runtime_p95_seconds": 34.97250558987726,
+  "bootstrap_replicates": 10000,
+  "bootstrap_seed": 7210901,
+  "integrity": {
+    "freeze/cohort/result links": true,
+    "stream parity": true,
+    "exact calls and disjoint RNG streams": true,
+    "finite values": true,
+    "choices and regrets recomputed": true
+  },
+  "analysis_sha256": "aebcc6577123fb43f57f128b55f72a28ffce3fdefb73f2de0e0384d0243bc4f7"
+}

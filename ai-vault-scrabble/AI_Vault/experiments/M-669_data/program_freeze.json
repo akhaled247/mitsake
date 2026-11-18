@@ -1,0 +1,436 @@
+{
+  "collection_manifest_sha256": "e29eaf69701c913a529224fb3ba24d596f85c73c9ede9d25b41676c088d6b83d",
+  "control_programs_evaluated": 2048,
+  "development_games": 93,
+  "development_labels_sha256": "7d5272490fc30165b6168f5bfbde9da1a6c1005c3152dcc1216366ac5e503c8c",
+  "experiment": "M669",
+  "program_freeze_sha256": "6ad0baa9cb2cf010752faecf81ec9ebb779cf7919c476671ef27a1de17335623",
+  "program_grammar": {
+    "operators": [
+      "add",
+      "sub",
+      "mul",
+      "div",
+      "min",
+      "max",
+      "abs",
+      "neg"
+    ],
+    "terminals": [
+      "move_score",
+      "score_diff_after_move",
+      "leave_value",
+      "leave_tile_points",
+      "leave_count",
+      "vowel_consonant_imbalance",
+      "board_occupancy",
+      "opened_triple_word_count",
+      "opponent_rack_points",
+      "equity",
+      1.0
+    ]
+  },
+  "qd_archive": [
+    {
+      "descriptor": [
+        0,
+        0
+      ],
+      "fitness": 9.35483870967742,
+      "id": "335e40e6ae791f574b86f8eeff70cfd3680a03c7764eb82d663ae0c3ce52aee0",
+      "nodes": 11,
+      "operator": "subtree_mutation",
+      "parent_ids": [
+        "6cdb59cc874812d3bbc6ca4df27175843f837c27c5e9218891c5828668eb4992"
+      ],
+      "program": [
+        "sub",
+        "move_score",
+        [
+          "add",
+          [
+            "add",
+            [
+              "div",
+              "leave_tile_points",
+              "leave_count"
+            ],
+            [
+              "add",
+              "move_score",
+              "equity"
+            ]
+          ],
+          "leave_tile_points"
+        ]
+      ]
+    },
+    {
+      "descriptor": [
+        0,
+        1
+      ],
+      "fitness": 3.881720430107527,
+      "id": "ba5d2a69fd9cc496cb568e9baa30c3656f1d403177d92027236d6ecd516556b9",
+      "nodes": 12,
+      "operator": "structural_mutation",
+      "parent_ids": [
+        "35978ece55c305dd06a137893c6997347a67a9e86fad73ff8cc7ff4f27830c58"
+      ],
+      "program": [
+        "sub",
+        "move_score",
+        [
+          "neg",
+          [
+            "min",
+            [
+              "div",
+              "score_diff_after_move",
+              "opponent_rack_points"
+            ],
+            [
+              "sub",
+              "board_occupancy",
+              [
+                "max",
+                "leave_count",
+                "leave_tile_points"
+              ]
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "descriptor": [
+        0,
+        2
+      ],
+      "fitness": 2.3763440860215055,
+      "id": "403d39368d4587ff66be5984482a8ec94e0159cbf8f506ec60f928ff1a2661e2",
+      "nodes": 8,
+      "operator": "subtree_crossover",
+      "parent_ids": [
+        "9938e4d84de7df16499841be97b5c998ace9dea6524babc36fa77191f069a2c9",
+        "f30e6059181e1a2a00a5d19e872114c1437c8fa22161021dd99783293f58fd29"
+      ],
+      "program": [
+        "sub",
+        "move_score",
+        [
+          "div",
+          [
+            "abs",
+            [
+              "add",
+              "board_occupancy",
+              "leave_tile_points"
+            ]
+          ],
+          "opponent_rack_points"
+        ]
+      ]
+    },
+    {
+      "descriptor": [
+        1,
+        0
+      ],
+      "fitness": 2.4193548387096775,
+      "id": "f30e6059181e1a2a00a5d19e872114c1437c8fa22161021dd99783293f58fd29",
+      "nodes": 15,
+      "operator": "subtree_mutation",
+      "parent_ids": [
+        "c449336555aa8ef9d4a35def32dc6081cd223c673187556227eee320ff839b47"
+      ],
+      "program": [
+        "sub",
+        "score_diff_after_move",
+        [
+          "add",
+          [
+            "div",
+            "leave_tile_points",
+            "leave_count"
+          ],
+          [
+            "max",
+            [
+              "neg",
+              [
+                "add",
+                "board_occupancy",
+                "score_diff_after_move"
+              ]
+            ],
+            [
+              "abs",
+              [
+                "add",
+                "leave_count",
+                "leave_value"
+              ]
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "descriptor": [
+        1,
+        1
+      ],
+      "fitness": 1.6666666666666667,
+      "id": "c449336555aa8ef9d4a35def32dc6081cd223c673187556227eee320ff839b47",
+      "nodes": 15,
+      "operator": "subtree_mutation",
+      "parent_ids": [
+        "54be076a1269a005f905926cad29e738892f80a7c30fb373e5a7510269bdccbd"
+      ],
+      "program": [
+        "sub",
+        "score_diff_after_move",
+        [
+          "add",
+          [
+            "div",
+            "leave_tile_points",
+            "leave_count"
+          ],
+          [
+            "max",
+            [
+              "neg",
+              [
+                "add",
+                "board_occupancy",
+                "score_diff_after_move"
+              ]
+            ],
+            [
+              "abs",
+              [
+                "add",
+                "leave_count",
+                "opponent_rack_points"
+              ]
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "descriptor": [
+        1,
+        2
+      ],
+      "fitness": 1.967741935483871,
+      "id": "9938e4d84de7df16499841be97b5c998ace9dea6524babc36fa77191f069a2c9",
+      "nodes": 10,
+      "operator": "structural_mutation",
+      "parent_ids": [
+        "dd378db630834422b664de2c510ed57c6213ef589cb05cdbc01e8da6d4f3949d"
+      ],
+      "program": [
+        "sub",
+        "move_score",
+        [
+          "div",
+          [
+            "abs",
+            [
+              "max",
+              "leave_count",
+              [
+                "div",
+                "leave_tile_points",
+                "leave_count"
+              ]
+            ]
+          ],
+          "opponent_rack_points"
+        ]
+      ]
+    },
+    {
+      "descriptor": [
+        2,
+        0
+      ],
+      "fitness": 2.032258064516129,
+      "id": "f0712bb9b74ae829bb2d0fb8957c4c999b6519962dc3afe05ebe22f1dcd72a07",
+      "nodes": 7,
+      "operator": "subtree_crossover",
+      "parent_ids": [
+        "208fb52fcfc5ae5ad0e60b057b58953852a42ae55895bfdd7df278e873d2cb39",
+        "8f6aeee6e61a22f69867abf21759bd3baf03b544275f5724df23ee12d08ddb09"
+      ],
+      "program": [
+        "sub",
+        "move_score",
+        [
+          "add",
+          "equity",
+          [
+            "add",
+            "leave_tile_points",
+            "leave_count"
+          ]
+        ]
+      ]
+    },
+    {
+      "descriptor": [
+        2,
+        1
+      ],
+      "fitness": 1.5376344086021505,
+      "id": "6cdb59cc874812d3bbc6ca4df27175843f837c27c5e9218891c5828668eb4992",
+      "nodes": 9,
+      "operator": "subtree_crossover",
+      "parent_ids": [
+        "fdfb8222f18fb80e79ec040c2eca1739f62a5e7b21986125b9c72c4bc577de34",
+        "fb0e5d31430cabe8c4bc1a84e90ee7fbd1bc9bdda40bf52bda54ee56ad0163eb"
+      ],
+      "program": [
+        "sub",
+        "move_score",
+        [
+          "add",
+          [
+            "add",
+            [
+              "div",
+              "leave_tile_points",
+              "leave_count"
+            ],
+            "leave_tile_points"
+          ],
+          "leave_tile_points"
+        ]
+      ]
+    },
+    {
+      "descriptor": [
+        2,
+        2
+      ],
+      "fitness": 1.6129032258064515,
+      "id": "bb036fd795b79e7ea35bcc379e5b54a43d3c274bfc3d40cf70691f1c6c9d0487",
+      "nodes": 17,
+      "operator": "subtree_mutation",
+      "parent_ids": [
+        "6f12ad18f472c0f2a4267cd2c532fb2a423ed6bf7e43a97513b9e6af630953c2"
+      ],
+      "program": [
+        "sub",
+        "move_score",
+        [
+          "add",
+          [
+            "div",
+            "leave_tile_points",
+            [
+              "add",
+              "leave_tile_points",
+              "leave_count"
+            ]
+          ],
+          [
+            "max",
+            [
+              "neg",
+              [
+                "add",
+                "board_occupancy",
+                "score_diff_after_move"
+              ]
+            ],
+            [
+              "abs",
+              [
+                "add",
+                "leave_count",
+                "leave_tile_points"
+              ]
+            ]
+          ]
+        ]
+      ]
+    }
+  ],
+  "qd_occupied_cells": 9,
+  "qd_programs_evaluated": 2048,
+  "qd_winner": {
+    "descriptor": [
+      2,
+      1
+    ],
+    "fitness": 1.5376344086021505,
+    "id": "6cdb59cc874812d3bbc6ca4df27175843f837c27c5e9218891c5828668eb4992",
+    "nodes": 9,
+    "operator": "subtree_crossover",
+    "parent_ids": [
+      "fdfb8222f18fb80e79ec040c2eca1739f62a5e7b21986125b9c72c4bc577de34",
+      "fb0e5d31430cabe8c4bc1a84e90ee7fbd1bc9bdda40bf52bda54ee56ad0163eb"
+    ],
+    "program": [
+      "sub",
+      "move_score",
+      [
+        "add",
+        [
+          "add",
+          [
+            "div",
+            "leave_tile_points",
+            "leave_count"
+          ],
+          "leave_tile_points"
+        ],
+        "leave_tile_points"
+      ]
+    ]
+  },
+  "runtime_seconds": 254.4002569001168,
+  "single_objective_winner": {
+    "descriptor": [
+      2,
+      1
+    ],
+    "fitness": 1.5376344086021505,
+    "id": "c5da3a91ec628e1a140a91d53539a17165f823d073b0f6fb89c9bc2f817b9151",
+    "nodes": 13,
+    "operator": "subtree_crossover",
+    "parent_ids": [
+      "71cd72ed5581602422e2122571d220809fcb851433e3693fe7b383b7999be464",
+      "f00e9576b68fd80c12bc13d00d60e860cc911e2370168418d013693fdc547f9d"
+    ],
+    "program": [
+      "sub",
+      "move_score",
+      [
+        "add",
+        [
+          "div",
+          "leave_tile_points",
+          "leave_count"
+        ],
+        [
+          "min",
+          [
+            "add",
+            "leave_tile_points",
+            "leave_tile_points"
+          ],
+          [
+            "div",
+            "board_occupancy",
+            "opponent_rack_points"
+          ]
+        ]
+      ]
+    ]
+  }
+}

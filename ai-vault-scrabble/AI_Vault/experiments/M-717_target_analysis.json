@@ -1,0 +1,38 @@
+{
+  "experiment": "M717",
+  "status": "ANALYZED",
+  "integrity": "PASS",
+  "roots_complete": 20,
+  "native_calls_per_root": 2144,
+  "primary_contrast": "B3_regret_minus_equity_top32_independent_uniform_regret",
+  "mean_regret_delta": 4.270459366856085,
+  "root_bootstrap_95": [
+    -1.0592263895641372,
+    10.694015929986596
+  ],
+  "paired_uniform_secondary_mean_delta": 3.628803127621359,
+  "paired_uniform_secondary_bootstrap_95": [
+    -1.0148816734522188,
+    8.401192006011733
+  ],
+  "bootstrap_seed": 7170001,
+  "bootstrap_replicates": 10000,
+  "mean_regret": {
+    "b3": 16.021643742042944,
+    "equity_top32_independent_uniform": 11.751184375186858,
+    "top32_paired_uniform": 12.392840614421583,
+    "static_equity_top1": 1.8842453141085571
+  },
+  "reference_oracle_match_rate": {
+    "b3": 0.05,
+    "equity_top32_independent_uniform": 0.1,
+    "top32_paired_uniform": 0.1,
+    "static_equity_top1": 0.55
+  },
+  "mean_unique_B3_actions_sampled": 20.0,
+  "mean_B3_repeated_calls": 12.0,
+  "runtime_p95_seconds": 58.49161509005359,
+  "advance_gate": "INCONCLUSIVE",
+  "interpretation_limit": "fixed top-64 support and local depth-2 evaluator; not competitive strength",
+  "analysis_sha256": "1d1b1908e7d8852fbb804f7b815b326952c690be810345d667fa6971cf172bbe"
+}

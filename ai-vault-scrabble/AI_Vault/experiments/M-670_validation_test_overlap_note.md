@@ -1,0 +1,5 @@
+# M670 validation and inherited timed-test note
+
+The focused M670 Rust fallback tests passed (2/2). The subsequent `cargo test --release endgame::tests -- --nocapture` ran 21 tests, all passing, but the broad filter also executed M668's timed compact-key and full-solver probes. Those probe outputs were emitted by existing tests while the shared endgame source contained the new M670 diagnostic seam, so they are not frozen M668 measurements and are not used to revise M668's disposition. The valid M668 full-solver result remains 1.0012 under its original freeze. The broad run was used only to verify endgame correctness; future targeted Rust runs should exclude timed probes when possible.
+
+The rebuilt PyO3 extension accepted both diagnostic fallback policy IDs. A zero-budget native bridge smoke returned a legal incomplete fallback under each policy and rejected policy ID 2. This smoke used a synthetic tile-invariant state solely to validate the binding, not as M670 game data or a strength result.

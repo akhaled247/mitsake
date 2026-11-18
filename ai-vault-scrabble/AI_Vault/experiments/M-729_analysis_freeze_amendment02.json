@@ -1,0 +1,15 @@
+{
+  "experiment": "M729-ANALYSIS-FREEZE-AMENDMENT-02",
+  "status": "FROZEN_SCHEMA_CORRECTION_NO_OUTCOME_ANALYSIS",
+  "base_analysis_freeze_sha256": "0cdfdaed27e2300a84eb31b5586ad4bac8ed841d9c5b29e7ed0484ed01e6bb06",
+  "prior_disclosure_amendment_sha256": "c7541c222915e7a8080de24f178ada3a1f6bfe8a2320da0b36e986481aed403e",
+  "reason": "Static source audit found the scorer expected search_seat in games_detail, but the pinned EX043 merge schema records index and agent_a_starts instead. Updated scorer to verify the preregistered alternating schedule using those actual fields. No panel or score outcomes were read to select this schema mapping; no metric, inclusion threshold, bootstrap, or advancement rule changed.",
+  "analysis_script": {
+    "path": "mitsake/scripts/m729_analyze.py",
+    "bytes": 7215,
+    "sha256": "ce2455218e3cf5c00da71f6365fa72e5d15e071499876a02e3e5902c9686700a"
+  },
+  "py_compile": "passed",
+  "collection_state": "HASTY max-score complete; HASTY shared-T4 active; no paired treatment contrast analyzed.",
+  "amendment_sha256": "c2b3ec98f176f42239cb3cadc6005189cfd011b0b27b83efa378e64e4edeafdd"
+}

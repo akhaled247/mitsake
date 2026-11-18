@@ -1,0 +1,61 @@
+{
+  "command": ".venv\\Scripts\\python.exe scripts\\m680_runtime_local.py",
+  "experiment_id": "M-680",
+  "local_seed_range": [
+    6800101,
+    6800140
+  ],
+  "native_extension": "C:\\GitHub\\scrabble\\mitsake\\.venv\\Lib\\site-packages\\scrabble_native\\scrabble_native.cp313-win_amd64.pyd",
+  "native_extension_sha256": "c177a760de1ef942af51d2299ac4f5087d906e646afa82c4325f1bc464b16a8b",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "python_executable": "C:\\GitHub\\scrabble\\mitsake\\.venv\\Scripts\\python.exe",
+  "python_version": "3.13.14 (tags/v3.13.14:fd17997, Jun 10 2026, 13:03:48) [MSC v.1944 64 bit (AMD64)]",
+  "sources": [
+    {
+      "bytes": 11678,
+      "path": "mitsake\\scrabble_engine\\exact_rack_belief.py",
+      "sha256": "7cc6eb930729f9d00715e85aa3bd3ba4a43cfd2fa12ce4c5cad7290af363825c"
+    },
+    {
+      "bytes": 5269,
+      "path": "mitsake\\scrabble_engine\\m680_composition_belief.py",
+      "sha256": "086774c3e435bb1d86dac413b43d06383703f425742394f9dfd80bf07c1088dc"
+    },
+    {
+      "bytes": 65839,
+      "path": "mitsake\\scrabble_engine\\native_bridge.py",
+      "sha256": "d6766ee1772a481846c15d30322a62ad6692b2f0228e2f9006422445994fa175"
+    },
+    {
+      "bytes": 97906,
+      "path": "mitsake\\scrabble_native\\src\\lib.rs",
+      "sha256": "c1850c1960812203eafb36c4c28bd8fc81a7f5a318a9e21cba85a5d167b84b5f"
+    },
+    {
+      "bytes": 77184,
+      "path": "mitsake\\scrabble_native\\src\\movegen.rs",
+      "sha256": "338d9817bf5719dcc22009bb9f2c0c593d3796c0a9ee04068d173b44fa0c5625"
+    },
+    {
+      "bytes": 5632,
+      "path": "mitsake\\scripts\\m680_runtime_local.py",
+      "sha256": "1cbe7eccd3b99e3510cf49c24026792c833eb229a775b47065f4e43d7438d62d"
+    },
+    {
+      "bytes": 2481,
+      "path": "mitsake\\scripts\\m680_freeze_runtime.py",
+      "sha256": "d8703557eb47dbd9ecf0c13cef6a4409f25c93fe97e0431e0c6729c501337519"
+    },
+    {
+      "bytes": 4319,
+      "path": "mitsake\\tests\\test_m680_exact_composition.py",
+      "sha256": "83dce0ce7df7f984a890523a060fbcc9d8f5b0d0d42ba0603b437945a82d244a"
+    },
+    {
+      "bytes": 4147,
+      "path": "mitsake\\tests\\test_m679_shared_superrack.py",
+      "sha256": "73b57ede6f6dfba7c725c1686b75737ba8676bfe6a66a9d7d849d3a577e4c687"
+    }
+  ],
+  "status": "FROZEN_PRE_LOCAL_RUNTIME"
+}

@@ -1,0 +1,44 @@
+{
+  "experiment": "M731",
+  "stage": "seed_free_fixture_feasibility",
+  "primary_family": "Search structure and endgame solving",
+  "status": "STOP_FIXTURE_COHORT_INFEASIBLE",
+  "implementation_freeze_sha256": "e26816ecdaeb2ec1b82b44a7b8ceb4caa9320c3b9e37cf4a753cf41e147046c9",
+  "registered_gate": {
+    "source_seed_frame": [7310001, 7310020],
+    "minimum_eligible_roots": 3,
+    "required_exact_roots": 3,
+    "root_expansion_cap": 250000,
+    "root_wall_cap_seconds": 60,
+    "fixture_wall_cap_seconds": 240
+  },
+  "observed": {
+    "games_completed": 20,
+    "eligible_roots": 2,
+    "collector_status": "QUOTA_FAILURE",
+    "exact_values_computed": false,
+    "independent_oracle_run": false,
+    "target_frames_touched": false
+  },
+  "artifacts": {
+    "roots": "M-731_fixture_roots.json",
+    "roots_file_sha256": "ff64b843bd24a6e12a21a82cc3355ac0dd92229cd5bc16ef97559054660113dd",
+    "cohort_sha256": "225389e8675d76da41ac6ee6367bb0da87a66f564ef49c48a6285d384b543568"
+  },
+  "tier1": {
+    "focused_tests": "4 passed",
+    "py_compile": "passed",
+    "collector_cli_help": "passed",
+    "scorer_cli_help": "passed",
+    "analyzer_cli_help": "passed",
+    "source_freeze_sha256": "e26816ecdaeb2ec1b82b44a7b8ceb4caa9320c3b9e37cf4a753cf41e147046c9"
+  },
+  "interpretation": "The registered bag-one source frame did not provide three eligible roots. The counterexample/search hypothesis is untested; no exact action values or labels were computed. This is source-cohort feasibility evidence only.",
+  "seed_disposition": {
+    "retire_fixture": [7310001, 7310020],
+    "development": [73101001, 73101200],
+    "heldout": [73102001, 73102200],
+    "development_heldout_status": "UNRESERVED_UNUSED"
+  },
+  "promotion": "No strength, Macondo, default, champion, or EX-182 inference/change."
+}

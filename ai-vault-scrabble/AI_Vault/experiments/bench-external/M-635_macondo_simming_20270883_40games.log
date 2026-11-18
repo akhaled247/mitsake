@@ -1,0 +1,59 @@
+game 1/40 seed=20270883 spread=47 wall=20.9s
+game 2/40 seed=20270884 spread=12 wall=37.4s
+game 3/40 seed=20270885 spread=-27 wall=23.6s
+game 4/40 seed=20270886 spread=-41 wall=26.7s
+game 5/40 seed=20270887 spread=190 wall=25.0s
+game 6/40 seed=20270888 spread=115 wall=48.9s
+game 7/40 seed=20270889 spread=245 wall=28.5s
+game 8/40 seed=20270890 spread=-22 wall=24.1s
+game 9/40 seed=20270891 spread=143 wall=33.8s
+game 10/40 seed=20270892 spread=27 wall=20.6s
+game 11/40 seed=20270893 spread=-76 wall=22.3s
+game 12/40 seed=20270894 spread=174 wall=28.3s
+game 13/40 seed=20270895 spread=21 wall=21.4s
+game 14/40 seed=20270896 spread=170 wall=30.5s
+Traceback (most recent call last):
+  File "C:\GitHub\scrabble\mitsake\scripts\ex043_macondo_panel.py", line 681, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "C:\GitHub\scrabble\mitsake\scripts\ex043_macondo_panel.py", line 493, in main
+    row = play_search_vs_macondo(
+        lexicon,
+    ...<67 lines>...
+        preserve_agent_racks_across_seat_swap=args.preserve_agent_racks,
+    )
+  File "C:\GitHub\scrabble\mitsake\scrabble_engine\macondo_match.py", line 351, in play_search_vs_macondo
+    play_match(
+    ~~~~~~~~~~^
+        game,
+        ^^^^^
+    ...<9 lines>...
+        ),
+        ^^
+    )
+    ^
+  File "C:\GitHub\scrabble\mitsake\scrabble_engine\game.py", line 399, in play_match
+    move = agent.choose(game.public_view())
+  File "C:\GitHub\scrabble\mitsake\scrabble_engine\macondo_match.py", line 418, in choose
+    candidates = macondo_bot_play(
+        cgp,
+    ...<3 lines>...
+        timeout=cgp_bot_timeout_seconds(self._spec),
+    )
+  File "C:\GitHub\scrabble\mitsake\scrabble_engine\macondo_client.py", line 211, in macondo_bot_play
+    raise RuntimeError(combined[-2000:] or f"macondo-cgp-bot exit {result.returncode}")
+RuntimeError: {"level":"error","error":"context deadline exceeded","time":"2026-11-14T23:39:34-06:00","message":"abdada-error"}
+panic: runtime error: index out of range [0] with length 0
+
+goroutine 1 [running]:
+github.com/domino14/macondo/ai/bot.endGameBest({0x7ff6a4abdb28, 0x18cce4c6c230}, 0x18cce4c184b0, 0xd)
+	C:/Users/abdul/go/pkg/mod/github.com/domino14/macondo@v0.13.9/ai/bot/elite.go:166 +0x65f
+github.com/domino14/macondo/ai/bot.eliteBestPlay({0x7ff6a4abdb28, 0x18cce4c6c230}, 0x18cce4c184b0)
+	C:/Users/abdul/go/pkg/mod/github.com/domino14/macondo@v0.13.9/ai/bot/elite.go:83 +0x470
+github.com/domino14/macondo/ai/bot.(*BotTurnPlayer).BestPlay(0x18cce4ba24e0?, {0x7ff6a4abdb28?, 0x18cce4c6c230?})
+	C:/Users/abdul/go/pkg/mod/github.com/domino14/macondo@v0.13.9/ai/bot/bot_player.go:339 +0x65
+main.run()
+	C:/GitHub/scrabble/.tools/macondo-cgp-bot-v0.13.9/main.go:162 +0xb45
+main.main()
+	C:/GitHub/scrabble/.tools/macondo-cgp-bot-v0.13.9/main.go:31 +0x25
+

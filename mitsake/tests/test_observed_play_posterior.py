@@ -1,7 +1,10 @@
 from __future__ import annotations
 
 import random
+import math
 from collections import Counter
+
+import pytest
 
 from scrabble_engine.board import Board
 from scrabble_engine.game import PublicView
@@ -232,7 +235,6 @@ def test_persistent_posterior_guides_previous_refill_to_new_observed_play(monkey
     # Second observation: the prior residual rack+bag state can produce R as
     # the next play only through a refill. The proposal must condition that
     # physical refill instead of rejecting every ancestor without R in rack.
-    from scrabble_engine.board import Board
     from scrabble_engine.game import PublicView
     from scrabble_engine.tiles import Tile
     from scrabble_engine.lexicon import Lexicon
@@ -267,6 +269,86 @@ def test_persistent_posterior_guides_previous_refill_to_new_observed_play(monkey
     assert all(sum(Counter(rack).values()) == current2.opponent_rack_size for rack, _ in second.particles)
     assert all(Counter(rack) <= current2.unseen for rack, _ in second.particles)
     assert abs(sum(weight for _, weight in second.particles) - 1.0) < 1e-9
+
+
+def test_persistent_style_weights_match_two_action_exact_enumeration(monkeypatch):
+    import scrabble_engine.opponent_belief as belief
+
+    previous, own_move, current = _transition_views()
+
+    def fixed_style_likelihood(board, rack, observed_move, **kwargs):
+        coefficient = kwargs["leave_coefficient"]
+        letter = observed_move.placements[0].letter
+        if letter == "S":
+            return 0.75 if coefficient == 1.0 else 0.25
+        if letter == "R":
+            return 0.50 if coefficient == 1.0 else 0.80
+        raise AssertionError(f"unexpected observed action {letter}")
+
+    monkeypatch.setattr(belief, "_move_likelihood", fixed_style_likelihood)
+    first = update_persistent_rack_posterior(
+        previous, own_move, current, None,
+        rng=random.Random(41), particle_budget=64,
+        style_leave_coefficients=(1.0, 1.25), style_prior=(0.5, 0.5),
+    )
+    assert first.updated, first.fallback_reason
+    assert first.persistent_states
+    assert all(
+        tuple(round(math.exp(x), 12) for x in state.style_log_posterior) == (0.75, 0.25)
+        for state in first.persistent_states
+    )
+
+    from scrabble_engine.board import Board
+    from scrabble_engine.game import PublicView
+    from scrabble_engine.lexicon import Lexicon
+    from scrabble_engine.moves import Move
+    from scrabble_engine.rules import Placement
+    from scrabble_engine.tiles import Tile
+
+    lexicon = Lexicon(["CAT", "CATS", "AS", "RT"])
+    previous2 = PublicView(
+        board=current.board.copy(), rack=(Tile("S"), Tile("T")),
+        unseen=Counter({"E": 1, "R": 1, "O": 1}), opponent_rack_size=2,
+        bag_count=1, scores=current.scores, player=0, lexicon=lexicon,
+        endgame_mode="wespa_double", consecutive_zeros=0,
+    )
+    own_move2 = Move(kind="play", placements=(Placement(8, 8, "S"),))
+    board2 = previous2.board.copy()
+    board2.place(8, 8, Tile("S"))
+    board2.place(6, 9, Tile("R"))
+    current2 = PublicView(
+        board=board2, rack=(Tile("T"), Tile("E")),
+        unseen=Counter({"O": 1}), opponent_rack_size=1,
+        bag_count=0, scores=(40, 25), player=0, lexicon=lexicon,
+        endgame_mode="wespa_double", consecutive_zeros=0,
+    )
+    second = update_persistent_rack_posterior(
+        previous2, own_move2, current2, first.persistent_states,
+        rng=random.Random(43), particle_budget=64, history_length=1,
+        style_leave_coefficients=(1.0, 1.25), style_prior=(0.5, 0.5),
+    )
+    assert second.updated, second.fallback_reason
+    expected = (15.0 / 23.0, 8.0 / 23.0)
+    assert all(
+        tuple(math.exp(x) for x in state.style_log_posterior) == pytest.approx(expected, abs=1e-12)
+        for state in second.persistent_states
+    )
+    assert abs(sum(weight for _, weight in second.particles) - 1.0) < 1e-12
+
+
+def test_persistent_state_resampling_preserves_style_posterior():
+    from scrabble_engine.opponent_belief import (
+        PersistentRackState,
+        _resample_persistent_states,
+    )
+
+    states = (
+        PersistentRackState(("A",), (("B", 2),), 1, 0.25, (math.log(0.75), math.log(0.25))),
+        PersistentRackState(("B",), (("A", 2),), 1, 0.75, (math.log(0.25), math.log(0.75))),
+    )
+    sampled = _resample_persistent_states(states, 16, random.Random(53))
+    assert len(sampled) == 16
+    assert all(state.style_log_posterior in tuple(s.style_log_posterior for s in states) for state in sampled)
 
 
 def test_search_agent_accepts_persistent_smc_model():

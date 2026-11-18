@@ -1,0 +1,11 @@
+# M617 post-disposition research slate
+
+**Date:** 2026-11-14. M617 confirmed strategy fusion only in an abstract toy game. Search-structure family streak is 1. The immediate question is whether this mechanism appears in a legal Scrabble decision and is relevant to any plausible deeper search.
+
+| Family | Candidate | Upside | Cost / falsifier |
+|---|---|---|---|
+| **Search structure / imperfect information** | Map the two-hidden-state fixture to a legal Scrabble pre-endgame, enumerate hidden opponent racks consistent with public observations, and compare exact action values under legal information sets against per-determinization future choices. | Directly determines whether the confirmed mathematical failure can arise in Scrabble and whether a deeper search needs information-set constraints. | Medium-high cost. Reject relevance if no legal reachable state yields action/value divergence under exact transition and terminal scoring, or if the divergent future decision is outside every feasible search horizon. |
+| **Adversarial position discovery** | Optimize legal states for champion move regret using exact endgame/reference search, then evaluate held-out generated states. | Could uncover a larger existing weakness without relying on aggregate game averages. | High cost and benchmark-overfit risk; reject candidates that fail ordinary-play validation. |
+| **Compute allocation / metareasoning** | Audit the calibration of root confidence intervals under shared rack/draw samples before attempting best-action identification. | Could show whether current fixed allocation wastes time or whether BAI assumptions are usable. | Medium cost; previous allocation results are mixed and independent-sample assumptions may fail. Stop if nominal intervals are miscalibrated. |
+
+**Selection:** Select the legal Scrabble mapping/horizon audit as M618. It is the lowest-cost discriminating continuation of the M617 result and tests relevance before any production implementation. Use the exact transition/scoring rules and hidden-rack constraints; preserve the abstract result as a stepping stone if no relevant position exists. No seeds, production changes, or strength claim are authorized by this slate.

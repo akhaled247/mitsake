@@ -1,0 +1,25 @@
+{
+  "checks": [
+    "finite nonnegative VOC estimate",
+    "complete paired-scenario callback sequence",
+    "minimum sample count and fixed budget",
+    "invalid reward and budget rejection"
+  ],
+  "command": [
+    "C:\\GitHub\\scrabble\\mitsake\\.venv\\Scripts\\python.exe",
+    "-m",
+    "pytest",
+    "--override-ini",
+    "addopts=",
+    "-q",
+    "C:\\GitHub\\scrabble\\mitsake\\tests\\test_m691_voc.py"
+  ],
+  "exit_code": 0,
+  "expected_test_count": 6,
+  "experiment": "M691",
+  "kind": "pre-data paired-scenario VOC Tier 1",
+  "log_sha256": "51caaa066ac9325db58b19bf6fffc35003501ea47a87d608f7d5feaef95e5c8e",
+  "observed_test_count": 6,
+  "result_sha256": "526a15cd412430c200493d0796ed86db6fed3413c128dc004eb2e354462321a4",
+  "status": "PASS"
+}

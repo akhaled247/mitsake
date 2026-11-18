@@ -1,0 +1,5061 @@
+{
+  "experiment_id": "M-667",
+  "stage": "development",
+  "status": "SCORED_SUPPORT_PASS",
+  "outcomes_read": true,
+  "seed_range": [
+    20296048,
+    20296087
+  ],
+  "eligible_action_filter": "Macondo legal play and bag_count_before >= 10",
+  "model_grid": [
+    0.75,
+    1.0,
+    1.25,
+    1.5,
+    2.0
+  ],
+  "uniform_prior_reset_per_game": true,
+  "baseline_gamma": 1.25,
+  "eligible_games": 40,
+  "eligible_actions": 292,
+  "eligible_action_bag_count_strata": {
+    "10-19": {
+      "actions": 3,
+      "mean_gain_nats_per_action": 0.013603280847990007
+    },
+    "20-29": {
+      "actions": 35,
+      "mean_gain_nats_per_action": 0.04358721536304749
+    },
+    "30-39": {
+      "actions": 40,
+      "mean_gain_nats_per_action": 0.04917585137219539
+    },
+    "40+": {
+      "actions": 214,
+      "mean_gain_nats_per_action": 0.013098670431235145
+    }
+  },
+  "first_four_eligible_actions": {
+    "actions": 160,
+    "mean_mixture_log_probability": -3.478529836220119,
+    "mean_fixed_gamma_log_probability": -3.464511382101668
+  },
+  "mean_game_weighted_gain_nats_per_action": 0.020033364497716758,
+  "game_cluster_bootstrap_95_ci": null,
+  "advancement_gate_passed": false,
+  "integrity": {
+    "games": 40,
+    "turn_rows": 640,
+    "replayed_macondo_plays": 292,
+    "eligible_bag_ge_10_plays": 292,
+    "eligible_game_groups": 40,
+    "exchanges": 28,
+    "passes": 0,
+    "playout_settlement_rows": 0,
+    "mitsake_rack_leaks": 0,
+    "active_lexicon": "nwl23",
+    "klv2_active": true,
+    "seed_by_game": [
+      20296048,
+      20296049,
+      20296050,
+      20296051,
+      20296052,
+      20296053,
+      20296054,
+      20296055,
+      20296056,
+      20296057,
+      20296058,
+      20296059,
+      20296060,
+      20296061,
+      20296062,
+      20296063,
+      20296064,
+      20296065,
+      20296066,
+      20296067,
+      20296068,
+      20296069,
+      20296070,
+      20296071,
+      20296072,
+      20296073,
+      20296074,
+      20296075,
+      20296076,
+      20296077,
+      20296078,
+      20296079,
+      20296080,
+      20296081,
+      20296082,
+      20296083,
+      20296084,
+      20296085,
+      20296086,
+      20296087
+    ]
+  },
+  "turns_sha256": "95894a4a5ec4c5ac685998ed98f3f27bc3d7ca18f24107f488f14fddc6e356ac",
+  "games": {
+    "20296048": {
+      "seed": 20296048,
+      "actions": 7,
+      "mean_gain": 0.07997941769099924,
+      "action_rows": [
+        {
+          "turn_index": 3,
+          "bag_count_before": 77,
+          "legal_count": 10852,
+          "mixture_logp": -4.428942961173534,
+          "fixed_gamma_1_25_logp": -4.212194500311872,
+          "gain_fixed_minus_mixture": 0.21674846086166166,
+          "posterior_weights": [
+            0.3063302025103418,
+            0.29396188585850974,
+            0.24840632865445136,
+            0.14181544597685702,
+            0.009486136999839896
+          ],
+          "posterior_entropy_nats": 1.3894523455073413
+        },
+        {
+          "turn_index": 5,
+          "bag_count_before": 65,
+          "legal_count": 896,
+          "mixture_logp": -0.06959224959062382,
+          "fixed_gamma_1_25_logp": -0.07935196222327257,
+          "gain_fixed_minus_mixture": -0.009759712632648743,
+          "posterior_weights": [
+            0.3145347548532116,
+            0.2981251681099634,
+            0.24599374647527922,
+            0.1342761961433219,
+            0.007070134418223847
+          ],
+          "posterior_entropy_nats": 1.3742250220284835
+        },
+        {
+          "turn_index": 7,
+          "bag_count_before": 51,
+          "legal_count": 561,
+          "mixture_logp": -3.347319847142867,
+          "fixed_gamma_1_25_logp": -3.2266436980897657,
+          "gain_fixed_minus_mixture": 0.12067614905310142,
+          "posterior_weights": [
+            0.2495872522629082,
+            0.2844337457185877,
+            0.27754477286513657,
+            0.1763768143104266,
+            0.012057414842940815
+          ],
+          "posterior_entropy_nats": 1.4190766632953784
+        },
+        {
+          "turn_index": 9,
+          "bag_count_before": 44,
+          "legal_count": 710,
+          "mixture_logp": -3.45017212275347,
+          "fixed_gamma_1_25_logp": -3.304415683305166,
+          "gain_fixed_minus_mixture": 0.14575643944830396,
+          "posterior_weights": [
+            0.16811697810971135,
+            0.2598253970642961,
+            0.3210955374419671,
+            0.2359366137352602,
+            0.015025473648765482
+          ],
+          "posterior_entropy_nats": 1.4185317821124537
+        },
+        {
+          "turn_index": 11,
+          "bag_count_before": 39,
+          "legal_count": 470,
+          "mixture_logp": -4.979039230715393,
+          "fixed_gamma_1_25_logp": -4.849312876607801,
+          "gain_fixed_minus_mixture": 0.12972635410759192,
+          "posterior_weights": [
+            0.10340568045173602,
+            0.2382145583688794,
+            0.36557266065215366,
+            0.27977110438884123,
+            0.013035996138389442
+          ],
+          "posterior_entropy_nats": 1.3571927921956857
+        },
+        {
+          "turn_index": 13,
+          "bag_count_before": 34,
+          "legal_count": 448,
+          "mixture_logp": -4.123959875141417,
+          "fixed_gamma_1_25_logp": -4.424126165665714,
+          "gain_fixed_minus_mixture": -0.300166290524297,
+          "posterior_weights": [
+            0.275594782907253,
+            0.37135259148685346,
+            0.2707778564584364,
+            0.08186027803795713,
+            0.0004144911095003309
+          ],
+          "posterior_entropy_nats": 1.2849190257755394
+        },
+        {
+          "turn_index": 15,
+          "bag_count_before": 23,
+          "legal_count": 1034,
+          "mixture_logp": -4.231207265264572,
+          "fixed_gamma_1_25_logp": -3.97433274174129,
+          "gain_fixed_minus_mixture": 0.25687452352328144,
+          "posterior_weights": [
+            0.16911619994044383,
+            0.3484868964558442,
+            0.3500840576577771,
+            0.13151522590939949,
+            0.0007976200365353235
+          ],
+          "posterior_entropy_nats": 1.3078353149676984
+        }
+      ]
+    },
+    "20296049": {
+      "seed": 20296049,
+      "actions": 7,
+      "mean_gain": 0.03215377558294254,
+      "action_rows": [
+        {
+          "turn_index": 0,
+          "bag_count_before": 86,
+          "legal_count": 784,
+          "mixture_logp": -3.299333530320139,
+          "fixed_gamma_1_25_logp": -3.296712272407653,
+          "gain_fixed_minus_mixture": 0.002621257912486019,
+          "posterior_weights": [
+            0.2010588036986048,
+            0.20085726240619925,
+            0.20052493928255002,
+            0.19997823335391796,
+            0.19758076125872798
+          ],
+          "posterior_entropy_nats": 1.6094178994442916
+        },
+        {
+          "turn_index": 2,
+          "bag_count_before": 72,
+          "legal_count": 340,
+          "mixture_logp": -4.122747913021665,
+          "fixed_gamma_1_25_logp": -4.118334342262712,
+          "gain_fixed_minus_mixture": 0.004413570758952545,
+          "posterior_weights": [
+            0.12727943075446788,
+            0.1652605723400691,
+            0.20141192624101387,
+            0.2327202039366276,
+            0.2733278667278216
+          ],
+          "posterior_entropy_nats": 1.5764365364927624
+        },
+        {
+          "turn_index": 4,
+          "bag_count_before": 62,
+          "legal_count": 508,
+          "mixture_logp": -6.37810495488208,
+          "fixed_gamma_1_25_logp": -6.283321543232203,
+          "gain_fixed_minus_mixture": 0.09478341164987647,
+          "posterior_weights": [
+            0.16057496078679018,
+            0.19759251835167568,
+            0.2214364424709808,
+            0.22798823047581376,
+            0.19240784791473997
+          ],
+          "posterior_entropy_nats": 1.602124910002843
+        },
+        {
+          "turn_index": 8,
+          "bag_count_before": 51,
+          "legal_count": 692,
+          "mixture_logp": -0.12276479273030572,
+          "fixed_gamma_1_25_logp": -0.10065715666838138,
+          "gain_fixed_minus_mixture": 0.02210763606192434,
+          "posterior_weights": [
+            0.16940380335348557,
+            0.20586318190296823,
+            0.22638639299966634,
+            0.22654035144775128,
+            0.1718062702961285
+          ],
+          "posterior_entropy_nats": 1.6014386749477336
+        },
+        {
+          "turn_index": 10,
+          "bag_count_before": 39,
+          "legal_count": 377,
+          "mixture_logp": -0.15777453729442126,
+          "fixed_gamma_1_25_logp": -0.13755889852269831,
+          "gain_fixed_minus_mixture": 0.020215638771722944,
+          "posterior_weights": [
+            0.18029540589306473,
+            0.21531922845202703,
+            0.23100951073864107,
+            0.22319606358877508,
+            0.1501797913274921
+          ],
+          "posterior_entropy_nats": 1.5974808360750856
+        },
+        {
+          "turn_index": 12,
+          "bag_count_before": 31,
+          "legal_count": 381,
+          "mixture_logp": -0.7603442130479485,
+          "fixed_gamma_1_25_logp": -0.7395138285131582,
+          "gain_fixed_minus_mixture": 0.020830384534790358,
+          "posterior_weights": [
+            0.20240515818526567,
+            0.23211252400170237,
+            0.23587199557289731,
+            0.21242847936653542,
+            0.11718184287359926
+          ],
+          "posterior_entropy_nats": 1.5833808090683377
+        },
+        {
+          "turn_index": 14,
+          "bag_count_before": 24,
+          "legal_count": 476,
+          "mixture_logp": -1.7943598267432554,
+          "fixed_gamma_1_25_logp": -1.7342552973524104,
+          "gain_fixed_minus_mixture": 0.060104529390845096,
+          "posterior_weights": [
+            0.18690827046553232,
+            0.23590745396023452,
+            0.2504836867446857,
+            0.22360593420056377,
+            0.10309465462898375
+          ],
+          "posterior_entropy_nats": 1.5701304239851384
+        }
+      ]
+    },
+    "20296050": {
+      "seed": 20296050,
+      "actions": 8,
+      "mean_gain": 0.01186710695361709,
+      "action_rows": [
+        {
+          "turn_index": 1,
+          "bag_count_before": 81,
+          "legal_count": 456,
+          "mixture_logp": -5.629419313495692,
+          "fixed_gamma_1_25_logp": -5.5852724676337075,
+          "gain_fixed_minus_mixture": 0.044146845861984474,
+          "posterior_weights": [
+            0.27855567596064684,
+            0.24650877091037854,
+            0.20902716349810083,
+            0.16931491359087833,
+            0.09659347603999557
+          ],
+          "posterior_entropy_nats": 1.5548861683668458
+        },
+        {
+          "turn_index": 3,
+          "bag_count_before": 71,
+          "legal_count": 871,
+          "mixture_logp": -4.686206815013376,
+          "fixed_gamma_1_25_logp": -4.6732222792495905,
+          "gain_fixed_minus_mixture": 0.012984535763785665,
+          "posterior_weights": [
+            0.2791466253280181,
+            0.2500855431751586,
+            0.2117589814908399,
+            0.1690038470425059,
+            0.09000500296347805
+          ],
+          "posterior_entropy_nats": 1.5487005161545924
+        },
+        {
+          "turn_index": 5,
+          "bag_count_before": 64,
+          "legal_count": 666,
+          "mixture_logp": -3.0374519524879493,
+          "fixed_gamma_1_25_logp": -2.9923256005733547,
+          "gain_fixed_minus_mixture": 0.045126351914594576,
+          "posterior_weights": [
+            0.2310454148297156,
+            0.234672482911039,
+            0.22153378367472984,
+            0.19396076572136794,
+            0.11878755286314752
+          ],
+          "posterior_entropy_nats": 1.583760467503296
+        },
+        {
+          "turn_index": 7,
+          "bag_count_before": 56,
+          "legal_count": 472,
+          "mixture_logp": -4.7300421314249075,
+          "fixed_gamma_1_25_logp": -4.722358212587158,
+          "gain_fixed_minus_mixture": 0.007683918837749104,
+          "posterior_weights": [
+            0.13233809479761163,
+            0.1818530159774444,
+            0.22324258803764227,
+            0.24539368866265474,
+            0.21717261252464662
+          ],
+          "posterior_entropy_nats": 1.588757827224859
+        },
+        {
+          "turn_index": 9,
+          "bag_count_before": 46,
+          "legal_count": 255,
+          "mixture_logp": -1.0761319067996822,
+          "fixed_gamma_1_25_logp": -1.0379661235037325,
+          "gain_fixed_minus_mixture": 0.03816578329594966,
+          "posterior_weights": [
+            0.14467991757998044,
+            0.19527074049328857,
+            0.23192749522092254,
+            0.24284139444734282,
+            0.18528045225846557
+          ],
+          "posterior_entropy_nats": 1.5936377612656782
+        },
+        {
+          "turn_index": 11,
+          "bag_count_before": 37,
+          "legal_count": 535,
+          "mixture_logp": -4.917937684444443,
+          "fixed_gamma_1_25_logp": -4.878893263127917,
+          "gain_fixed_minus_mixture": 0.0390444213165253,
+          "posterior_weights": [
+            0.1545317970770306,
+            0.2082876812105817,
+            0.24116207637662362,
+            0.24044021885999795,
+            0.1555782264757659
+          ],
+          "posterior_entropy_nats": 1.5905016861092136
+        },
+        {
+          "turn_index": 13,
+          "bag_count_before": 30,
+          "legal_count": 2312,
+          "mixture_logp": -2.7373120771721022,
+          "fixed_gamma_1_25_logp": -2.7344270736058185,
+          "gain_fixed_minus_mixture": 0.0028850035662837392,
+          "posterior_weights": [
+            0.11462405860681363,
+            0.1866992847568776,
+            0.2418588344184664,
+            0.2624553721898257,
+            0.19436245002801672
+          ],
+          "posterior_entropy_nats": 1.5743622031738846
+        },
+        {
+          "turn_index": 15,
+          "bag_count_before": 24,
+          "legal_count": 3460,
+          "mixture_logp": -5.607209995512589,
+          "fixed_gamma_1_25_logp": -5.702310000440525,
+          "gain_fixed_minus_mixture": -0.0951000049279358,
+          "posterior_weights": [
+            0.013447927481550388,
+            0.07277861460864964,
+            0.21991788401031026,
+            0.362467159756757,
+            0.3313884141427323
+          ],
+          "posterior_entropy_nats": 1.3155623136699666
+        }
+      ]
+    },
+    "20296051": {
+      "seed": 20296051,
+      "actions": 7,
+      "mean_gain": 0.07358586491590928,
+      "action_rows": [
+        {
+          "turn_index": 2,
+          "bag_count_before": 82,
+          "legal_count": 218,
+          "mixture_logp": -1.840150322487005,
+          "fixed_gamma_1_25_logp": -1.8400202794060352,
+          "gain_fixed_minus_mixture": 0.00013004308096986605,
+          "posterior_weights": [
+            0.20005167705332771,
+            0.20004184528779276,
+            0.20002601030738754,
+            0.19999999320343315,
+            0.19988047414805876
+          ],
+          "posterior_entropy_nats": 1.6094378639666584
+        },
+        {
+          "turn_index": 4,
+          "bag_count_before": 70,
+          "legal_count": 2471,
+          "mixture_logp": -4.621441468311689,
+          "fixed_gamma_1_25_logp": -4.422763657589062,
+          "gain_fixed_minus_mixture": 0.1986778107226268,
+          "posterior_weights": [
+            0.09694117521860836,
+            0.1821465892421682,
+            0.24398950701988376,
+            0.2589083314419797,
+            0.21801439707735956
+          ],
+          "posterior_entropy_nats": 1.56252736667293
+        },
+        {
+          "turn_index": 6,
+          "bag_count_before": 62,
+          "legal_count": 2391,
+          "mixture_logp": -0.40314421694002767,
+          "fixed_gamma_1_25_logp": -0.4025191859233601,
+          "gain_fixed_minus_mixture": 0.0006250310166675543,
+          "posterior_weights": [
+            0.07314395219802554,
+            0.16629225429596434,
+            0.24414205569837424,
+            0.2732319250448703,
+            0.2431898127627655
+          ],
+          "posterior_entropy_nats": 1.5322162205241274
+        },
+        {
+          "turn_index": 8,
+          "bag_count_before": 56,
+          "legal_count": 2025,
+          "mixture_logp": -4.9728743424710515,
+          "fixed_gamma_1_25_logp": -5.072184231856015,
+          "gain_fixed_minus_mixture": -0.09930988938496377,
+          "posterior_weights": [
+            0.3162862240980513,
+            0.3587467338974365,
+            0.221061371482717,
+            0.093896955822472,
+            0.010008714699322886
+          ],
+          "posterior_entropy_nats": 1.3336976112565773
+        },
+        {
+          "turn_index": 10,
+          "bag_count_before": 50,
+          "legal_count": 298,
+          "mixture_logp": -3.1806463544433514,
+          "fixed_gamma_1_25_logp": -2.8898469462689205,
+          "gain_fixed_minus_mixture": 0.29079940817443095,
+          "posterior_weights": [
+            0.17708577240093387,
+            0.3241306786778057,
+            0.29566875896405515,
+            0.17307607724473234,
+            0.030038712712473218
+          ],
+          "posterior_entropy_nats": 1.4408756092418997
+        },
+        {
+          "turn_index": 12,
+          "bag_count_before": 46,
+          "legal_count": 383,
+          "mixture_logp": -3.2451612591892562,
+          "fixed_gamma_1_25_logp": -3.1002073465722164,
+          "gain_fixed_minus_mixture": 0.14495391261703983,
+          "posterior_weights": [
+            0.05192508214560419,
+            0.20253131197225901,
+            0.3417890325294583,
+            0.31430701021916874,
+            0.08944756313351007
+          ],
+          "posterior_entropy_nats": 1.4236476906905067
+        },
+        {
+          "turn_index": 14,
+          "bag_count_before": 40,
+          "legal_count": 329,
+          "mixture_logp": -5.077863465763147,
+          "fixed_gamma_1_25_logp": -5.098638727578553,
+          "gain_fixed_minus_mixture": -0.020775261815406232,
+          "posterior_weights": [
+            0.02032723856324269,
+            0.13394204136001575,
+            0.3347615277794094,
+            0.39082374986803753,
+            0.12014544242929437
+          ],
+          "posterior_entropy_nats": 1.3365755618477146
+        }
+      ]
+    },
+    "20296052": {
+      "seed": 20296052,
+      "actions": 7,
+      "mean_gain": 0.04130680262691376,
+      "action_rows": [
+        {
+          "turn_index": 1,
+          "bag_count_before": 81,
+          "legal_count": 399,
+          "mixture_logp": -5.071050947366746,
+          "fixed_gamma_1_25_logp": -5.177604104163015,
+          "gain_fixed_minus_mixture": -0.10655315679626831,
+          "posterior_weights": [
+            0.09547484174987686,
+            0.13322632527410716,
+            0.17978545255956313,
+            0.23430703570804715,
+            0.3572063447084059
+          ],
+          "posterior_entropy_nats": 1.509046862965289
+        },
+        {
+          "turn_index": 3,
+          "bag_count_before": 74,
+          "legal_count": 137,
+          "mixture_logp": -3.5780096205396097,
+          "fixed_gamma_1_25_logp": -3.7361741963438213,
+          "gain_fixed_minus_mixture": -0.15816457580421162,
+          "posterior_weights": [
+            0.052556946413988184,
+            0.0929853631948398,
+            0.15348450755413007,
+            0.23674531074746463,
+            0.46422787208957705
+          ],
+          "posterior_entropy_nats": 1.3606832071735846
+        },
+        {
+          "turn_index": 5,
+          "bag_count_before": 70,
+          "legal_count": 166,
+          "mixture_logp": -0.7720393065525957,
+          "fixed_gamma_1_25_logp": -0.7715133879471754,
+          "gain_fixed_minus_mixture": 0.0005259186054202836,
+          "posterior_weights": [
+            0.05260078326807007,
+            0.09305106526858024,
+            0.15356524914218722,
+            0.23681049945274876,
+            0.4639724028684138
+          ],
+          "posterior_entropy_nats": 1.3610174676769462
+        },
+        {
+          "turn_index": 7,
+          "bag_count_before": 60,
+          "legal_count": 469,
+          "mixture_logp": -5.097129203147125,
+          "fixed_gamma_1_25_logp": -4.908399915439908,
+          "gain_fixed_minus_mixture": 0.18872928770721664,
+          "posterior_weights": [
+            0.07538849282767757,
+            0.12380175294854909,
+            0.18546289595975962,
+            0.25352940639631644,
+            0.3618174518676968
+          ],
+          "posterior_entropy_nats": 1.4817457508612009
+        },
+        {
+          "turn_index": 11,
+          "bag_count_before": 45,
+          "legal_count": 588,
+          "mixture_logp": -5.851983132133785,
+          "fixed_gamma_1_25_logp": -5.972902858990171,
+          "gain_fixed_minus_mixture": -0.12091972685638552,
+          "posterior_weights": [
+            0.05068647079046421,
+            0.09627074753342017,
+            0.16433961559288157,
+            0.2523579748115652,
+            0.43634519127166904
+          ],
+          "posterior_entropy_nats": 1.3825940303373487
+        },
+        {
+          "turn_index": 13,
+          "bag_count_before": 36,
+          "legal_count": 985,
+          "mixture_logp": -4.202816450649388,
+          "fixed_gamma_1_25_logp": -3.7685703517701006,
+          "gain_fixed_minus_mixture": 0.4342460988792878,
+          "posterior_weights": [
+            0.18495359360722785,
+            0.23967331328306243,
+            0.253707292883292,
+            0.22099299418063992,
+            0.10067280604577784
+          ],
+          "posterior_entropy_nats": 1.5672325340832274
+        },
+        {
+          "turn_index": 15,
+          "bag_count_before": 27,
+          "legal_count": 379,
+          "mixture_logp": -3.547655035158482,
+          "fixed_gamma_1_25_logp": -3.496371262505145,
+          "gain_fixed_minus_mixture": 0.051283772653337056,
+          "posterior_weights": [
+            0.14501083156389658,
+            0.2232126248912414,
+            0.2670577654330337,
+            0.2501991703542559,
+            0.11451960775757258
+          ],
+          "posterior_entropy_nats": 1.562153935495489
+        }
+      ]
+    },
+    "20296053": {
+      "seed": 20296053,
+      "actions": 8,
+      "mean_gain": 0.04488503793374338,
+      "action_rows": [
+        {
+          "turn_index": 0,
+          "bag_count_before": 86,
+          "legal_count": 482,
+          "mixture_logp": -5.526223945509989,
+          "fixed_gamma_1_25_logp": -5.499692422367838,
+          "gain_fixed_minus_mixture": 0.026531523142151237,
+          "posterior_weights": [
+            0.1862137551089347,
+            0.1979313807532748,
+            0.20537732348885787,
+            0.20843077396639484,
+            0.2020467666825379
+          ],
+          "posterior_entropy_nats": 1.6086833791647979
+        },
+        {
+          "turn_index": 2,
+          "bag_count_before": 74,
+          "legal_count": 1144,
+          "mixture_logp": -4.306012023454918,
+          "fixed_gamma_1_25_logp": -4.341522039816447,
+          "gain_fixed_minus_mixture": -0.035510016361529395,
+          "posterior_weights": [
+            0.34796909294081335,
+            0.27616111116612185,
+            0.1982123386180195,
+            0.1307474896163425,
+            0.046909967658702714
+          ],
+          "posterior_entropy_nats": 1.453003163840742
+        },
+        {
+          "turn_index": 4,
+          "bag_count_before": 63,
+          "legal_count": 567,
+          "mixture_logp": -0.32659005850998524,
+          "fixed_gamma_1_25_logp": -0.27641400290042917,
+          "gain_fixed_minus_mixture": 0.05017605560955607,
+          "posterior_weights": [
+            0.3206176601032619,
+            0.27553688660125153,
+            0.2084115913342427,
+            0.1423453635435065,
+            0.05308849841773741
+          ],
+          "posterior_entropy_nats": 1.4800794125278407
+        },
+        {
+          "turn_index": 6,
+          "bag_count_before": 54,
+          "legal_count": 289,
+          "mixture_logp": -2.2910515345709905,
+          "fixed_gamma_1_25_logp": -2.1918621075991496,
+          "gain_fixed_minus_mixture": 0.09918942697184097,
+          "posterior_weights": [
+            0.08206549458657261,
+            0.15049980340042077,
+            0.23014380574496973,
+            0.29035438469989205,
+            0.246936511568145
+          ],
+          "posterior_entropy_nats": 1.5327307387902547
+        },
+        {
+          "turn_index": 8,
+          "bag_count_before": 49,
+          "legal_count": 928,
+          "mixture_logp": -6.386183355960185,
+          "fixed_gamma_1_25_logp": -6.990735491673046,
+          "gain_fixed_minus_mixture": -0.6045521357128614,
+          "posterior_weights": [
+            0.012104344530708222,
+            0.04328056382223855,
+            0.1257319450068594,
+            0.28545053529595366,
+            0.5334326113442405
+          ],
+          "posterior_entropy_nats": 1.143138796971146
+        },
+        {
+          "turn_index": 10,
+          "bag_count_before": 42,
+          "legal_count": 492,
+          "mixture_logp": -4.499525623351163,
+          "fixed_gamma_1_25_logp": -4.3573566752379005,
+          "gain_fixed_minus_mixture": 0.14216894811326242,
+          "posterior_weights": [
+            0.011222246007487504,
+            0.0469832783463238,
+            0.14494018909309708,
+            0.32140061320510116,
+            0.47545367334799016
+          ],
+          "posterior_entropy_nats": 1.1923061306057872
+        },
+        {
+          "turn_index": 12,
+          "bag_count_before": 38,
+          "legal_count": 549,
+          "mixture_logp": -6.289521492104703,
+          "fixed_gamma_1_25_logp": -6.279672132429789,
+          "gain_fixed_minus_mixture": 0.009849359674914737,
+          "posterior_weights": [
+            0.0041727926764829285,
+            0.031333106967707566,
+            0.14637481060075141,
+            0.3875361946033653,
+            0.43058309515169246
+          ],
+          "posterior_entropy_nats": 1.142823251393825
+        },
+        {
+          "turn_index": 14,
+          "bag_count_before": 29,
+          "legal_count": 338,
+          "mixture_logp": -4.669833837360755,
+          "fixed_gamma_1_25_logp": -3.9986066953281423,
+          "gain_fixed_minus_mixture": 0.6712271420326124,
+          "posterior_weights": [
+            0.01868690864285867,
+            0.09699901636406409,
+            0.28640235849409096,
+            0.44734364038431884,
+            0.1505680761146677
+          ],
+          "posterior_entropy_nats": 1.3037143805220364
+        }
+      ]
+    },
+    "20296054": {
+      "seed": 20296054,
+      "actions": 6,
+      "mean_gain": 0.013101665720057868,
+      "action_rows": [
+        {
+          "turn_index": 1,
+          "bag_count_before": 81,
+          "legal_count": 2889,
+          "mixture_logp": -4.542066394371835,
+          "fixed_gamma_1_25_logp": -4.773085982334509,
+          "gain_fixed_minus_mixture": -0.23101958796267397,
+          "posterior_weights": [
+            0.01852676720484421,
+            0.058938159621651505,
+            0.15874478368969647,
+            0.3090259721751033,
+            0.45476431730870487
+          ],
+          "posterior_entropy_nats": 1.2541692077988775
+        },
+        {
+          "turn_index": 3,
+          "bag_count_before": 74,
+          "legal_count": 4250,
+          "mixture_logp": -1.7837870378369054,
+          "fixed_gamma_1_25_logp": -1.9452656984953567,
+          "gain_fixed_minus_mixture": -0.1614786606584513,
+          "posterior_weights": [
+            0.003641190507280323,
+            0.028689697249909524,
+            0.13507350583519434,
+            0.3309387086787716,
+            0.501656897728844
+          ],
+          "posterior_entropy_nats": 1.104760544691745
+        },
+        {
+          "turn_index": 5,
+          "bag_count_before": 66,
+          "legal_count": 1702,
+          "mixture_logp": -1.8187201996989937,
+          "fixed_gamma_1_25_logp": -1.6016751823717854,
+          "gain_fixed_minus_mixture": 0.21704501732720827,
+          "posterior_weights": [
+            0.004580693262868712,
+            0.035990754246296566,
+            0.1678153277569034,
+            0.3977024231965821,
+            0.3939108015373494
+          ],
+          "posterior_entropy_nats": 1.1775357286144303
+        },
+        {
+          "turn_index": 7,
+          "bag_count_before": 55,
+          "legal_count": 421,
+          "mixture_logp": -5.4078080846733,
+          "fixed_gamma_1_25_logp": -5.561927074179837,
+          "gain_fixed_minus_mixture": -0.15411898950653757,
+          "posterior_weights": [
+            0.0029134787827566786,
+            0.026893842915114173,
+            0.14384626796805364,
+            0.38208211212903614,
+            0.4442642982050397
+          ],
+          "posterior_entropy_nats": 1.121229957604582
+        },
+        {
+          "turn_index": 9,
+          "bag_count_before": 45,
+          "legal_count": 1117,
+          "mixture_logp": -0.17642907657749396,
+          "fixed_gamma_1_25_logp": -0.1602093778533824,
+          "gain_fixed_minus_mixture": 0.016219698724111553,
+          "posterior_weights": [
+            0.0029514821110652807,
+            0.027346727548598244,
+            0.14619843525258294,
+            0.38636404141439745,
+            0.4371393136733561
+          ],
+          "posterior_entropy_nats": 1.1258847415840818
+        },
+        {
+          "turn_index": 13,
+          "bag_count_before": 33,
+          "legal_count": 486,
+          "mixture_logp": -6.6133773542065875,
+          "fixed_gamma_1_25_logp": -6.221414837809897,
+          "gain_fixed_minus_mixture": 0.3919625163966902,
+          "posterior_weights": [
+            0.005739925202616664,
+            0.04747873469108682,
+            0.2163564677062997,
+            0.4597442678403467,
+            0.27068060455965
+          ],
+          "posterior_entropy_nats": 1.216504482178705
+        }
+      ]
+    },
+    "20296055": {
+      "seed": 20296055,
+      "actions": 6,
+      "mean_gain": -0.05034318679835729,
+      "action_rows": [
+        {
+          "turn_index": 0,
+          "bag_count_before": 86,
+          "legal_count": 286,
+          "mixture_logp": -5.3116287055836935,
+          "fixed_gamma_1_25_logp": -5.291042103263803,
+          "gain_fixed_minus_mixture": 0.020586602319890623,
+          "posterior_weights": [
+            0.19113199972305903,
+            0.1993778372084517,
+            0.20415999361214038,
+            0.20560064327606467,
+            0.19972952618028475
+          ],
+          "posterior_entropy_nats": 1.609116522085892
+        },
+        {
+          "turn_index": 2,
+          "bag_count_before": 80,
+          "legal_count": 310,
+          "mixture_logp": -0.043674763642069125,
+          "fixed_gamma_1_25_logp": -0.03643742986470855,
+          "gain_fixed_minus_mixture": 0.007237333777360577,
+          "posterior_weights": [
+            0.19400702729483432,
+            0.20183295795396797,
+            0.2056429274004161,
+            0.20540058255774726,
+            0.1931165047930345
+          ],
+          "posterior_entropy_nats": 1.6090678632668742
+        },
+        {
+          "turn_index": 4,
+          "bag_count_before": 66,
+          "legal_count": 526,
+          "mixture_logp": -4.897968627255959,
+          "fixed_gamma_1_25_logp": -4.853776151708937,
+          "gain_fixed_minus_mixture": 0.04419247554702199,
+          "posterior_weights": [
+            0.20303056407207193,
+            0.21386981029682317,
+            0.21493459621395242,
+            0.2058335712274118,
+            0.16233145818974065
+          ],
+          "posterior_entropy_nats": 1.6045227150270363
+        },
+        {
+          "turn_index": 6,
+          "bag_count_before": 55,
+          "legal_count": 692,
+          "mixture_logp": -4.690311440880421,
+          "fixed_gamma_1_25_logp": -4.618910765907905,
+          "gain_fixed_minus_mixture": 0.07140067497251668,
+          "posterior_weights": [
+            0.25677045808544713,
+            0.26175532418570807,
+            0.23084222145835334,
+            0.1772898189457441,
+            0.07334217732474728
+          ],
+          "posterior_entropy_nats": 1.5366812609225398
+        },
+        {
+          "turn_index": 8,
+          "bag_count_before": 49,
+          "legal_count": 308,
+          "mixture_logp": -5.670133162530389,
+          "fixed_gamma_1_25_logp": -5.963822020736645,
+          "gain_fixed_minus_mixture": -0.2936888582062558,
+          "posterior_weights": [
+            0.43366590420789736,
+            0.3149213118164018,
+            0.17209481844664345,
+            0.07239120166282607,
+            0.006926763866230909
+          ],
+          "posterior_entropy_nats": 1.2535446111635509
+        },
+        {
+          "turn_index": 12,
+          "bag_count_before": 34,
+          "legal_count": 428,
+          "mixture_logp": -5.964792638391526,
+          "fixed_gamma_1_25_logp": -6.116579987592204,
+          "gain_fixed_minus_mixture": -0.15178734920067782,
+          "posterior_weights": [
+            0.48403720387068494,
+            0.31161518780142744,
+            0.14785887118620375,
+            0.05299023259668502,
+            0.0034985045449984764
+          ],
+          "posterior_entropy_nats": 1.1726372075736773
+        }
+      ]
+    },
+    "20296056": {
+      "seed": 20296056,
+      "actions": 7,
+      "mean_gain": 0.012348207191040446,
+      "action_rows": [
+        {
+          "turn_index": 1,
+          "bag_count_before": 81,
+          "legal_count": 578,
+          "mixture_logp": -0.013848921569497463,
+          "fixed_gamma_1_25_logp": -0.01080075433276484,
+          "gain_fixed_minus_mixture": 0.003048167236732624,
+          "posterior_weights": [
+            0.2010946272830554,
+            0.20092669542199137,
+            0.20061056352446696,
+            0.20005107695239363,
+            0.1973170368180925
+          ],
+          "posterior_entropy_nats": 1.6094137644724487
+        },
+        {
+          "turn_index": 3,
+          "bag_count_before": 67,
+          "legal_count": 813,
+          "mixture_logp": -0.039258702168548654,
+          "fixed_gamma_1_25_logp": -0.03492732631120887,
+          "gain_fixed_minus_mixture": 0.004331375857339781,
+          "posterior_weights": [
+            0.2029779233220546,
+            0.20246026693266797,
+            0.20148136780494644,
+            0.1998630736801331,
+            0.19321736826019786
+          ],
+          "posterior_entropy_nats": 1.6092789286031577
+        },
+        {
+          "turn_index": 7,
+          "bag_count_before": 50,
+          "legal_count": 666,
+          "mixture_logp": -2.516109096879563,
+          "fixed_gamma_1_25_logp": -2.760502779182448,
+          "gain_fixed_minus_mixture": -0.24439368230288494,
+          "posterior_weights": [
+            0.05394224079968521,
+            0.09502685030875353,
+            0.15779602647678073,
+            0.243781439203522,
+            0.4494534432112588
+          ],
+          "posterior_entropy_nats": 1.3760520440311712
+        },
+        {
+          "turn_index": 9,
+          "bag_count_before": 45,
+          "legal_count": 728,
+          "mixture_logp": -0.008601024844210547,
+          "fixed_gamma_1_25_logp": -0.004199594053416078,
+          "gain_fixed_minus_mixture": 0.004401430790794469,
+          "posterior_weights": [
+            0.05424630839224887,
+            0.09552161509594097,
+            0.15849208547041876,
+            0.24450134119028752,
+            0.44723864985110395
+          ],
+          "posterior_entropy_nats": 1.3786242954123913
+        },
+        {
+          "turn_index": 11,
+          "bag_count_before": 35,
+          "legal_count": 614,
+          "mixture_logp": -2.1950786824349398,
+          "fixed_gamma_1_25_logp": -2.1581071771508036,
+          "gain_fixed_minus_mixture": 0.036971505284136175,
+          "posterior_weights": [
+            0.053511965876369194,
+            0.0976884316834894,
+            0.1644614446018359,
+            0.2522904033275865,
+            0.43204775451071914
+          ],
+          "posterior_entropy_nats": 1.3907921487160717
+        },
+        {
+          "turn_index": 13,
+          "bag_count_before": 26,
+          "legal_count": 319,
+          "mixture_logp": -3.5762783104536098,
+          "fixed_gamma_1_25_logp": -3.4465790580576567,
+          "gain_fixed_minus_mixture": 0.12969925239595304,
+          "posterior_weights": [
+            0.06961164556092408,
+            0.11988294780831775,
+            0.18723704151495427,
+            0.2625503140659702,
+            0.3607180510498338
+          ],
+          "posterior_entropy_nats": 1.4724174575028601
+        },
+        {
+          "turn_index": 15,
+          "bag_count_before": 19,
+          "legal_count": 398,
+          "mixture_logp": -5.49903409111616,
+          "fixed_gamma_1_25_logp": -5.346654690040948,
+          "gain_fixed_minus_mixture": 0.15237940107521197,
+          "posterior_weights": [
+            0.10705257717692637,
+            0.1615000206777034,
+            0.21805663374808387,
+            0.2610387782265747,
+            0.2523519901707121
+          ],
+          "posterior_entropy_nats": 1.5638260438947997
+        }
+      ]
+    },
+    "20296057": {
+      "seed": 20296057,
+      "actions": 7,
+      "mean_gain": 0.07783847963501886,
+      "action_rows": [
+        {
+          "turn_index": 2,
+          "bag_count_before": 79,
+          "legal_count": 16170,
+          "mixture_logp": -3.177455805839677,
+          "fixed_gamma_1_25_logp": -3.053832782942729,
+          "gain_fixed_minus_mixture": 0.12362302289694771,
+          "posterior_weights": [
+            0.3545440686360922,
+            0.321971097160013,
+            0.22631784147235606,
+            0.09246457286332743,
+            0.004702419868211137
+          ],
+          "posterior_entropy_nats": 1.3141440417296926
+        },
+        {
+          "turn_index": 4,
+          "bag_count_before": 68,
+          "legal_count": 330,
+          "mixture_logp": -2.7614846831544897,
+          "fixed_gamma_1_25_logp": -2.7105996608004608,
+          "gain_fixed_minus_mixture": 0.05088502235402892,
+          "posterior_weights": [
+            0.3333746420484986,
+            0.32585232176202783,
+            0.2381320643015191,
+            0.097993584261478,
+            0.004647387626476526
+          ],
+          "posterior_entropy_nats": 1.3258806996072077
+        },
+        {
+          "turn_index": 6,
+          "bag_count_before": 60,
+          "legal_count": 186,
+          "mixture_logp": -1.5763154094304812,
+          "fixed_gamma_1_25_logp": -1.4997824042290588,
+          "gain_fixed_minus_mixture": 0.07653300520142237,
+          "posterior_weights": [
+            0.30011328585027325,
+            0.32748791366311486,
+            0.25707256959492164,
+            0.11007045390436317,
+            0.00525577698732701
+          ],
+          "posterior_entropy_nats": 1.3464674485689665
+        },
+        {
+          "turn_index": 8,
+          "bag_count_before": 50,
+          "legal_count": 192,
+          "mixture_logp": -3.835472089062929,
+          "fixed_gamma_1_25_logp": -3.651129002568414,
+          "gain_fixed_minus_mixture": 0.1843430864945148,
+          "posterior_weights": [
+            0.21021154711005455,
+            0.30766322014706726,
+            0.3091113300693586,
+            0.16247531538618779,
+            0.010538587287331522
+          ],
+          "posterior_entropy_nats": 1.396659762835254
+        },
+        {
+          "turn_index": 10,
+          "bag_count_before": 40,
+          "legal_count": 378,
+          "mixture_logp": -3.3983767413407797,
+          "fixed_gamma_1_25_logp": -3.40480820623394,
+          "gain_fixed_minus_mixture": -0.006431464893160488,
+          "posterior_weights": [
+            0.21770491456138882,
+            0.3186525902421198,
+            0.3071296707189428,
+            0.14904573671835594,
+            0.007467087759192838
+          ],
+          "posterior_entropy_nats": 1.379183483146415
+        },
+        {
+          "turn_index": 12,
+          "bag_count_before": 32,
+          "legal_count": 365,
+          "mixture_logp": -4.522959884252502,
+          "fixed_gamma_1_25_logp": -4.452814089548228,
+          "gain_fixed_minus_mixture": 0.07014579470427318,
+          "posterior_weights": [
+            0.183630613759717,
+            0.31077002369320483,
+            0.32944711269513927,
+            0.16790168053021584,
+            0.00825056932172315
+          ],
+          "posterior_entropy_nats": 1.3793999428180752
+        },
+        {
+          "turn_index": 14,
+          "bag_count_before": 23,
+          "legal_count": 517,
+          "mixture_logp": -6.051357578558832,
+          "fixed_gamma_1_25_logp": -6.005586687871727,
+          "gain_fixed_minus_mixture": 0.04577089068710549,
+          "posterior_weights": [
+            0.15611677756036768,
+            0.29371338228098326,
+            0.34487661796958635,
+            0.19387722675932903,
+            0.011415995429733889
+          ],
+          "posterior_entropy_nats": 1.3860426541815172
+        }
+      ]
+    },
+    "20296058": {
+      "seed": 20296058,
+      "actions": 7,
+      "mean_gain": 0.08525875724223529,
+      "action_rows": [
+        {
+          "turn_index": 1,
+          "bag_count_before": 82,
+          "legal_count": 186,
+          "mixture_logp": -0.003324412830738588,
+          "fixed_gamma_1_25_logp": -0.0032246357700334016,
+          "gain_fixed_minus_mixture": 9.977706070518622e-05,
+          "posterior_weights": [
+            0.19981273562375246,
+            0.19993344488030954,
+            0.20001995640772036,
+            0.20008160584710477,
+            0.20015225724111294
+          ],
+          "posterior_entropy_nats": 1.6094377380785687
+        },
+        {
+          "turn_index": 3,
+          "bag_count_before": 71,
+          "legal_count": 211,
+          "mixture_logp": -6.492231625488694,
+          "fixed_gamma_1_25_logp": -6.484072221889228,
+          "gain_fixed_minus_mixture": 0.008159403599465875,
+          "posterior_weights": [
+            0.3173208349933912,
+            0.2594013637711728,
+            0.2016586763571353,
+            0.14941949695825404,
+            0.07219962792004612
+          ],
+          "posterior_entropy_nats": 1.5109662738927152
+        },
+        {
+          "turn_index": 5,
+          "bag_count_before": 62,
+          "legal_count": 213,
+          "mixture_logp": -2.069307592374069,
+          "fixed_gamma_1_25_logp": -2.012316097638018,
+          "gain_fixed_minus_mixture": 0.05699149473605125,
+          "posterior_weights": [
+            0.262761566291914,
+            0.24422614873747864,
+            0.21348531368548324,
+            0.1762172387396077,
+            0.10330973254551636
+          ],
+          "posterior_entropy_nats": 1.5655556041393646
+        },
+        {
+          "turn_index": 7,
+          "bag_count_before": 56,
+          "legal_count": 1969,
+          "mixture_logp": -5.423885994369562,
+          "fixed_gamma_1_25_logp": -5.223301552891173,
+          "gain_fixed_minus_mixture": 0.20058444147838905,
+          "posterior_weights": [
+            0.05317187067456201,
+            0.1409760106833209,
+            0.2609039895254455,
+            0.3189131319431448,
+            0.22603499717352657
+          ],
+          "posterior_entropy_nats": 1.4833593528792635
+        },
+        {
+          "turn_index": 9,
+          "bag_count_before": 47,
+          "legal_count": 4844,
+          "mixture_logp": -1.2905511578542705,
+          "fixed_gamma_1_25_logp": -0.9656982264476284,
+          "gain_fixed_minus_mixture": 0.3248529314066422,
+          "posterior_weights": [
+            0.14770858012011892,
+            0.3300691067239245,
+            0.36104601472757974,
+            0.15510354753808434,
+            0.006072750890292458
+          ],
+          "posterior_entropy_nats": 1.3362320917040211
+        },
+        {
+          "turn_index": 13,
+          "bag_count_before": 29,
+          "legal_count": 367,
+          "mixture_logp": -2.883149346752601,
+          "fixed_gamma_1_25_logp": -2.923777474763832,
+          "gain_fixed_minus_mixture": -0.04062812801123128,
+          "posterior_weights": [
+            0.1679036086312264,
+            0.3473478595135924,
+            0.3466713755935752,
+            0.13399922589391236,
+            0.004077930367693531
+          ],
+          "posterior_entropy_nats": 1.3259182611693416
+        },
+        {
+          "turn_index": 15,
+          "bag_count_before": 20,
+          "legal_count": 123,
+          "mixture_logp": -3.4548727496863156,
+          "fixed_gamma_1_25_logp": -3.408121369260691,
+          "gain_fixed_minus_mixture": 0.04675138042562477,
+          "posterior_weights": [
+            0.14673880364399455,
+            0.33644438717868885,
+            0.3632635730147385,
+            0.1487355235357936,
+            0.004817712626784675
+          ],
+          "posterior_entropy_nats": 1.3250863344302408
+        }
+      ]
+    },
+    "20296059": {
+      "seed": 20296059,
+      "actions": 7,
+      "mean_gain": 0.0387101076198804,
+      "action_rows": [
+        {
+          "turn_index": 2,
+          "bag_count_before": 83,
+          "legal_count": 285,
+          "mixture_logp": -4.12370304305495,
+          "fixed_gamma_1_25_logp": -4.110685082435099,
+          "gain_fixed_minus_mixture": 0.013017960619850832,
+          "posterior_weights": [
+            0.22859983594589176,
+            0.21549509370740286,
+            0.20262061263107833,
+            0.18983478540885707,
+            0.16344967230676988
+          ],
+          "posterior_entropy_nats": 1.6030546691138035
+        },
+        {
+          "turn_index": 4,
+          "bag_count_before": 74,
+          "legal_count": 102,
+          "mixture_logp": -4.579233188985315,
+          "fixed_gamma_1_25_logp": -4.551445461975378,
+          "gain_fixed_minus_mixture": 0.027787727009936702,
+          "posterior_weights": [
+            0.22572770476118836,
+            0.21996085930287118,
+            0.2083299360921852,
+            0.1924704381157098,
+            0.1535110617280451
+          ],
+          "posterior_entropy_nats": 1.600692276632809
+        },
+        {
+          "turn_index": 6,
+          "bag_count_before": 66,
+          "legal_count": 186,
+          "mixture_logp": -4.112549155305828,
+          "fixed_gamma_1_25_logp": -4.101822738991925,
+          "gain_fixed_minus_mixture": 0.010726416313903364,
+          "posterior_weights": [
+            0.22890564166079203,
+            0.22364014270561094,
+            0.21057659748913962,
+            0.19179542050150022,
+            0.14508219764295766
+          ],
+          "posterior_entropy_nats": 1.5973084156820145
+        },
+        {
+          "turn_index": 8,
+          "bag_count_before": 58,
+          "legal_count": 253,
+          "mixture_logp": -5.244660499276295,
+          "fixed_gamma_1_25_logp": -5.2327371579609006,
+          "gain_fixed_minus_mixture": 0.011923341315394076,
+          "posterior_weights": [
+            0.3438924536255027,
+            0.28938593080688185,
+            0.21310240222645319,
+            0.12983564231081335,
+            0.023783571030348786
+          ],
+          "posterior_entropy_nats": 1.4093479750353122
+        },
+        {
+          "turn_index": 10,
+          "bag_count_before": 47,
+          "legal_count": 520,
+          "mixture_logp": -2.9623767349088483,
+          "fixed_gamma_1_25_logp": -2.968685355994629,
+          "gain_fixed_minus_mixture": -0.006308621085780786,
+          "posterior_weights": [
+            0.3498925465645656,
+            0.2932120832388001,
+            0.2117622516142268,
+            0.12469802991992353,
+            0.020435088662483916
+          ],
+          "posterior_entropy_nats": 1.3949855598845742
+        },
+        {
+          "turn_index": 12,
+          "bag_count_before": 37,
+          "legal_count": 538,
+          "mixture_logp": -4.062478971316982,
+          "fixed_gamma_1_25_logp": -3.9429013645769766,
+          "gain_fixed_minus_mixture": 0.1195776067400054,
+          "posterior_weights": [
+            0.28225125258133327,
+            0.281264824136157,
+            0.2386604421227937,
+            0.1631175812273778,
+            0.03470589993233845
+          ],
+          "posterior_entropy_nats": 1.4681603685348013
+        },
+        {
+          "turn_index": 14,
+          "bag_count_before": 27,
+          "legal_count": 688,
+          "mixture_logp": -4.879333323605227,
+          "fixed_gamma_1_25_logp": -4.785087001179374,
+          "gain_fixed_minus_mixture": 0.09424632242585318,
+          "posterior_weights": [
+            0.2115898904881488,
+            0.25803771162008204,
+            0.26224734410562905,
+            0.21019275806345117,
+            0.05793229572268882
+          ],
+          "posterior_entropy_nats": 1.522044525376267
+        }
+      ]
+    },
+    "20296060": {
+      "seed": 20296060,
+      "actions": 8,
+      "mean_gain": 0.03963013217989675,
+      "action_rows": [
+        {
+          "turn_index": 1,
+          "bag_count_before": 79,
+          "legal_count": 505,
+          "mixture_logp": -4.250801235189417,
+          "fixed_gamma_1_25_logp": -4.225123462116734,
+          "gain_fixed_minus_mixture": 0.025677773072683152,
+          "posterior_weights": [
+            0.18934354887748814,
+            0.19922064533167896,
+            0.20520205741202052,
+            0.20706539508607485,
+            0.19916835329273783
+          ],
+          "posterior_entropy_nats": 1.6089551497491001
+        },
+        {
+          "turn_index": 3,
+          "bag_count_before": 69,
+          "legal_count": 385,
+          "mixture_logp": -5.011947696418467,
+          "fixed_gamma_1_25_logp": -5.072504937094848,
+          "gain_fixed_minus_mixture": -0.06055724067638124,
+          "posterior_weights": [
+            0.11671069330290419,
+            0.1534670828412031,
+            0.19314436200134738,
+            0.23318561517667807,
+            0.3034922466778677
+          ],
+          "posterior_entropy_nats": 1.5573141263197254
+        },
+        {
+          "turn_index": 5,
+          "bag_count_before": 63,
+          "legal_count": 883,
+          "mixture_logp": -6.269586476578022,
+          "fixed_gamma_1_25_logp": -6.078982873301175,
+          "gain_fixed_minus_mixture": 0.19060360327684656,
+          "posterior_weights": [
+            0.1986876361303191,
+            0.23203027775878401,
+            0.23370076202131046,
+            0.208573771376675,
+            0.12700755271291186
+          ],
+          "posterior_entropy_nats": 1.5888003456508955
+        },
+        {
+          "turn_index": 7,
+          "bag_count_before": 52,
+          "legal_count": 711,
+          "mixture_logp": -4.332122711449076,
+          "fixed_gamma_1_25_logp": -4.336584747817783,
+          "gain_fixed_minus_mixture": -0.004462036368707345,
+          "posterior_weights": [
+            0.11645349075519032,
+            0.1816780809410636,
+            0.2326603037294191,
+            0.25441929113084616,
+            0.21478883344348068
+          ],
+          "posterior_entropy_nats": 1.5781292938495137
+        },
+        {
+          "turn_index": 9,
+          "bag_count_before": 44,
+          "legal_count": 906,
+          "mixture_logp": -5.971084761985947,
+          "fixed_gamma_1_25_logp": -5.8919406558802825,
+          "gain_fixed_minus_mixture": 0.07914410610566414,
+          "posterior_weights": [
+            0.11888994284858881,
+            0.19618372240877247,
+            0.2518222727826029,
+            0.2618561378900184,
+            0.1712479240700173
+          ],
+          "posterior_entropy_nats": 1.5730471635311356
+        },
+        {
+          "turn_index": 11,
+          "bag_count_before": 38,
+          "legal_count": 327,
+          "mixture_logp": -6.386440817006442,
+          "fixed_gamma_1_25_logp": -6.298464474698206,
+          "gain_fixed_minus_mixture": 0.08797634230823626,
+          "posterior_weights": [
+            0.15666908430743007,
+            0.24330016411037297,
+            0.2749804252616531,
+            0.23607299067727786,
+            0.08897733564326586
+          ],
+          "posterior_entropy_nats": 1.5453824541694012
+        },
+        {
+          "turn_index": 13,
+          "bag_count_before": 29,
+          "legal_count": 169,
+          "mixture_logp": -4.950058298719577,
+          "fixed_gamma_1_25_logp": -4.939426384962934,
+          "gain_fixed_minus_mixture": 0.01063191375664374,
+          "posterior_weights": [
+            0.09657973147280616,
+            0.19550788105500816,
+            0.27791959021566254,
+            0.2887788695351403,
+            0.1412139277213831
+          ],
+          "posterior_entropy_nats": 1.535811851005261
+        },
+        {
+          "turn_index": 15,
+          "bag_count_before": 20,
+          "legal_count": 300,
+          "mixture_logp": -2.5322542464008544,
+          "fixed_gamma_1_25_logp": -2.5442276504366657,
+          "gain_fixed_minus_mixture": -0.011973404035811264,
+          "posterior_weights": [
+            0.07675056345808944,
+            0.17545275086814405,
+            0.27461178901046,
+            0.3074350778514639,
+            0.16574981881184228
+          ],
+          "posterior_entropy_nats": 1.5178116055997875
+        }
+      ]
+    },
+    "20296061": {
+      "seed": 20296061,
+      "actions": 7,
+      "mean_gain": 0.014667186736464277,
+      "action_rows": [
+        {
+          "turn_index": 0,
+          "bag_count_before": 86,
+          "legal_count": 314,
+          "mixture_logp": -4.560040576698831,
+          "fixed_gamma_1_25_logp": -4.539946062294008,
+          "gain_fixed_minus_mixture": 0.020094514404823016,
+          "posterior_weights": [
+            0.19444205535210665,
+            0.20039650318941116,
+            0.20405955366121337,
+            0.20490791809907605,
+            0.1961939696981925
+          ],
+          "posterior_entropy_nats": 1.6092224642022144
+        },
+        {
+          "turn_index": 2,
+          "bag_count_before": 78,
+          "legal_count": 232,
+          "mixture_logp": -0.6954738351486676,
+          "fixed_gamma_1_25_logp": -0.6953053364518826,
+          "gain_fixed_minus_mixture": 0.00016849869678492446,
+          "posterior_weights": [
+            0.1945352783086844,
+            0.20046677613116395,
+            0.20409394032704464,
+            0.20489058034392138,
+            0.19601342488918572
+          ],
+          "posterior_entropy_nats": 1.6092210913829814
+        },
+        {
+          "turn_index": 4,
+          "bag_count_before": 64,
+          "legal_count": 1266,
+          "mixture_logp": -0.4241160726243274,
+          "fixed_gamma_1_25_logp": -0.42352901781776353,
+          "gain_fixed_minus_mixture": 0.000587054806563847,
+          "posterior_weights": [
+            0.19475647755814546,
+            0.20066173206389998,
+            0.20421378983137592,
+            0.20487568393284203,
+            0.19549231661373664
+          ],
+          "posterior_entropy_nats": 1.6092132547282352
+        },
+        {
+          "turn_index": 6,
+          "bag_count_before": 51,
+          "legal_count": 486,
+          "mixture_logp": -2.6619262140661304,
+          "fixed_gamma_1_25_logp": -2.6498349205325926,
+          "gain_fixed_minus_mixture": 0.012091293533537772,
+          "posterior_weights": [
+            0.2848596339288202,
+            0.24724918192033346,
+            0.20669798702093017,
+            0.16615778971575346,
+            0.09503540741416241
+          ],
+          "posterior_entropy_nats": 1.5509586813871996
+        },
+        {
+          "turn_index": 8,
+          "bag_count_before": 40,
+          "legal_count": 964,
+          "mixture_logp": -1.3257230863097038,
+          "fixed_gamma_1_25_logp": -1.3118611064895802,
+          "gain_fixed_minus_mixture": 0.013861979820123604,
+          "posterior_weights": [
+            0.2771537923680281,
+            0.24651605186910205,
+            0.20958318139889145,
+            0.1700217249062493,
+            0.09672524945772892
+          ],
+          "posterior_entropy_nats": 1.55553233873825
+        },
+        {
+          "turn_index": 12,
+          "bag_count_before": 29,
+          "legal_count": 881,
+          "mixture_logp": -5.44076867142159,
+          "fixed_gamma_1_25_logp": -5.397267762964795,
+          "gain_fixed_minus_mixture": 0.043500908456794996,
+          "posterior_weights": [
+            0.22425574607003537,
+            0.22865042936605026,
+            0.21890144731419933,
+            0.19671810177241741,
+            0.1314742754772974
+          ],
+          "posterior_entropy_nats": 1.5917977466214093
+        },
+        {
+          "turn_index": 14,
+          "bag_count_before": 21,
+          "legal_count": 450,
+          "mixture_logp": -4.031894571295199,
+          "fixed_gamma_1_25_logp": -4.019528513858577,
+          "gain_fixed_minus_mixture": 0.01236605743662178,
+          "posterior_weights": [
+            0.26125615922493955,
+            0.2522993584319736,
+            0.22162520152567972,
+            0.17750901813326497,
+            0.08731026268414242
+          ],
+          "posterior_entropy_nats": 1.5518144031639014
+        }
+      ]
+    },
+    "20296062": {
+      "seed": 20296062,
+      "actions": 6,
+      "mean_gain": 0.017342384323849973,
+      "action_rows": [
+        {
+          "turn_index": 1,
+          "bag_count_before": 82,
+          "legal_count": 633,
+          "mixture_logp": -4.444734162434609,
+          "fixed_gamma_1_25_logp": -4.408238317558905,
+          "gain_fixed_minus_mixture": 0.03649584487570401,
+          "posterior_weights": [
+            0.2632578692326511,
+            0.23691639694467098,
+            0.20743399888771064,
+            0.17634536048695246,
+            0.11604637444801491
+          ],
+          "posterior_entropy_nats": 1.57475287533815
+        },
+        {
+          "turn_index": 3,
+          "bag_count_before": 74,
+          "legal_count": 233,
+          "mixture_logp": -3.8429109539282433,
+          "fixed_gamma_1_25_logp": -3.8020520989832387,
+          "gain_fixed_minus_mixture": 0.04085885494500463,
+          "posterior_weights": [
+            0.1914383881688331,
+            0.2094566636174688,
+            0.21608504701451886,
+            0.21088332446677785,
+            0.17213657673240138
+          ],
+          "posterior_entropy_nats": 1.6060729061872385
+        },
+        {
+          "turn_index": 7,
+          "bag_count_before": 63,
+          "legal_count": 146,
+          "mixture_logp": -2.657111627027251,
+          "fixed_gamma_1_25_logp": -2.636971201005422,
+          "gain_fixed_minus_mixture": 0.020140426021828972,
+          "posterior_weights": [
+            0.21457718194389827,
+            0.22593487313647945,
+            0.22048121364989312,
+            0.20073979022073288,
+            0.13826694104899642
+          ],
+          "posterior_entropy_nats": 1.5955954835040913
+        },
+        {
+          "turn_index": 9,
+          "bag_count_before": 57,
+          "legal_count": 163,
+          "mixture_logp": -4.562678101852775,
+          "fixed_gamma_1_25_logp": -4.556934732936323,
+          "gain_fixed_minus_mixture": 0.005743368916451885,
+          "posterior_weights": [
+            0.26356069127020254,
+            0.2542899309917015,
+            0.22175116199906383,
+            0.1757534700264949,
+            0.0846447457125369
+          ],
+          "posterior_entropy_nats": 1.5482367663502705
+        },
+        {
+          "turn_index": 11,
+          "bag_count_before": 52,
+          "legal_count": 395,
+          "mixture_logp": -3.996234199483463,
+          "fixed_gamma_1_25_logp": -4.0117798027000955,
+          "gain_fixed_minus_mixture": -0.015545603216632564,
+          "posterior_weights": [
+            0.2991320191213384,
+            0.27157295086465283,
+            0.2183305629461531,
+            0.1556696411632858,
+            0.05529482590457006
+          ],
+          "posterior_entropy_nats": 1.4968902183516284
+        },
+        {
+          "turn_index": 13,
+          "bag_count_before": 44,
+          "legal_count": 329,
+          "mixture_logp": -1.669224532178128,
+          "fixed_gamma_1_25_logp": -1.6528631177773851,
+          "gain_fixed_minus_mixture": 0.016361414400742902,
+          "posterior_weights": [
+            0.2870256108035459,
+            0.26852320609662644,
+            0.22193214289019225,
+            0.16229629544684962,
+            0.06022274476278572
+          ],
+          "posterior_entropy_nats": 1.509729510094257
+        }
+      ]
+    },
+    "20296063": {
+      "seed": 20296063,
+      "actions": 8,
+      "mean_gain": 0.033960676523575595,
+      "action_rows": [
+        {
+          "turn_index": 0,
+          "bag_count_before": 86,
+          "legal_count": 3676,
+          "mixture_logp": -3.6435504874344784,
+          "fixed_gamma_1_25_logp": -3.5982724815651155,
+          "gain_fixed_minus_mixture": 0.045278005869362925,
+          "posterior_weights": [
+            0.10653094609596868,
+            0.1664000938413758,
+            0.20926374044387003,
+            0.23836616096234473,
+            0.27943905865644086
+          ],
+          "posterior_entropy_nats": 1.5623753301832877
+        },
+        {
+          "turn_index": 2,
+          "bag_count_before": 79,
+          "legal_count": 7596,
+          "mixture_logp": -3.2103780837923916,
+          "fixed_gamma_1_25_logp": -2.8750662006650938,
+          "gain_fixed_minus_mixture": 0.33531188312729787,
+          "posterior_weights": [
+            0.20974130010505126,
+            0.30150229986115795,
+            0.2926294858976849,
+            0.17696725881071176,
+            0.01915965532539418
+          ],
+          "posterior_entropy_nats": 1.4309281829840255
+        },
+        {
+          "turn_index": 4,
+          "bag_count_before": 68,
+          "legal_count": 108,
+          "mixture_logp": -1.128567295740667,
+          "fixed_gamma_1_25_logp": -1.092004655999971,
+          "gain_fixed_minus_mixture": 0.03656263974069596,
+          "posterior_weights": [
+            0.1918521742226711,
+            0.29880246028390617,
+            0.3035267956153076,
+            0.18644958414640214,
+            0.019368985731712838
+          ],
+          "posterior_entropy_nats": 1.4291420135356958
+        },
+        {
+          "turn_index": 6,
+          "bag_count_before": 59,
+          "legal_count": 191,
+          "mixture_logp": -0.906118674964278,
+          "fixed_gamma_1_25_logp": -0.899438210390838,
+          "gain_fixed_minus_mixture": 0.006680464573439959,
+          "posterior_weights": [
+            0.18829847457430118,
+            0.2980641687230016,
+            0.3055612837169911,
+            0.18850966222412602,
+            0.0195664107615801
+          ],
+          "posterior_entropy_nats": 1.4289941830027266
+        },
+        {
+          "turn_index": 8,
+          "bag_count_before": 50,
+          "legal_count": 1045,
+          "mixture_logp": -6.0832108558789,
+          "fixed_gamma_1_25_logp": -6.071371713073626,
+          "gain_fixed_minus_mixture": 0.011839142805274427,
+          "posterior_weights": [
+            0.18768555578089843,
+            0.3040894560531108,
+            0.30920036669621725,
+            0.1831924977225412,
+            0.015832123747232276
+          ],
+          "posterior_entropy_nats": 1.4154756155329018
+        },
+        {
+          "turn_index": 10,
+          "bag_count_before": 42,
+          "legal_count": 502,
+          "mixture_logp": -5.211981388645091,
+          "fixed_gamma_1_25_logp": -5.289091749617968,
+          "gain_fixed_minus_mixture": -0.07711036097287671,
+          "posterior_weights": [
+            0.23673635998468107,
+            0.33935959126898196,
+            0.28625388925444234,
+            0.13195086611006476,
+            0.005699293381829423
+          ],
+          "posterior_entropy_nats": 1.3625981271107774
+        },
+        {
+          "turn_index": 12,
+          "bag_count_before": 34,
+          "legal_count": 263,
+          "mixture_logp": -3.3352074244093384,
+          "fixed_gamma_1_25_logp": -3.515281637390973,
+          "gain_fixed_minus_mixture": -0.18007421298163484,
+          "posterior_weights": [
+            0.3129159621584588,
+            0.36260598253371135,
+            0.23908160297785078,
+            0.08348781779273687,
+            0.001908634537241865
+          ],
+          "posterior_entropy_nats": 1.292763049575202
+        },
+        {
+          "turn_index": 14,
+          "bag_count_before": 28,
+          "legal_count": 350,
+          "mixture_logp": -4.452988036798211,
+          "fixed_gamma_1_25_logp": -4.359790186771166,
+          "gain_fixed_minus_mixture": 0.09319785002704517,
+          "posterior_weights": [
+            0.27534109181856653,
+            0.360606107831809,
+            0.2624348284765396,
+            0.09910041582287936,
+            0.002517556050205147
+          ],
+          "posterior_entropy_nats": 1.31814849702633
+        }
+      ]
+    },
+    "20296064": {
+      "seed": 20296064,
+      "actions": 8,
+      "mean_gain": 0.05411721125322247,
+      "action_rows": [
+        {
+          "turn_index": 1,
+          "bag_count_before": 79,
+          "legal_count": 592,
+          "mixture_logp": -5.478669967414783,
+          "fixed_gamma_1_25_logp": -5.420283060605361,
+          "gain_fixed_minus_mixture": 0.058386906809421824,
+          "posterior_weights": [
+            0.21855168695075164,
+            0.21974462710279982,
+            0.2120250171972837,
+            0.19689078118853165,
+            0.15278788756063294
+          ],
+          "posterior_entropy_nats": 1.60120871126398
+        },
+        {
+          "turn_index": 3,
+          "bag_count_before": 70,
+          "legal_count": 4680,
+          "mixture_logp": -5.380455737439647,
+          "fixed_gamma_1_25_logp": -5.276420869802548,
+          "gain_fixed_minus_mixture": 0.10403486763709857,
+          "posterior_weights": [
+            0.045014469524994584,
+            0.12583564414977938,
+            0.23527125874544577,
+            0.3019740502816927,
+            0.2919045772980878
+          ],
+          "posterior_entropy_nats": 1.4618687040305414
+        },
+        {
+          "turn_index": 5,
+          "bag_count_before": 66,
+          "legal_count": 3027,
+          "mixture_logp": -2.128468635800931,
+          "fixed_gamma_1_25_logp": -1.6983830854204083,
+          "gain_fixed_minus_mixture": 0.43008555038052254,
+          "posterior_weights": [
+            0.10216797981819507,
+            0.2579063470884182,
+            0.36170345512574115,
+            0.24920256656305173,
+            0.02901965140459405
+          ],
+          "posterior_entropy_nats": 1.3993780204472
+        },
+        {
+          "turn_index": 7,
+          "bag_count_before": 56,
+          "legal_count": 534,
+          "mixture_logp": -4.913189856682253,
+          "fixed_gamma_1_25_logp": -4.888270425266089,
+          "gain_fixed_minus_mixture": 0.024919431416163818,
+          "posterior_weights": [
+            0.07750532908575997,
+            0.2305707748198013,
+            0.37083014322325175,
+            0.2842613463548875,
+            0.03683240651629982
+          ],
+          "posterior_entropy_nats": 1.3835322719241723
+        },
+        {
+          "turn_index": 9,
+          "bag_count_before": 50,
+          "legal_count": 421,
+          "mixture_logp": -0.6986600784356798,
+          "fixed_gamma_1_25_logp": -0.6985816076749014,
+          "gain_fixed_minus_mixture": 7.847076077838189e-05,
+          "posterior_weights": [
+            0.07749208871407781,
+            0.23057499231334325,
+            0.3708592436884628,
+            0.28426371141932494,
+            0.03680996386479125
+          ],
+          "posterior_entropy_nats": 1.3834623408704676
+        },
+        {
+          "turn_index": 11,
+          "bag_count_before": 36,
+          "legal_count": 569,
+          "mixture_logp": -3.479163974308757,
+          "fixed_gamma_1_25_logp": -3.506833175312048,
+          "gain_fixed_minus_mixture": -0.027669201003290844,
+          "posterior_weights": [
+            0.04333903841175794,
+            0.17183262907033484,
+            0.36073852649074023,
+            0.353581583347598,
+            0.07050822267956859
+          ],
+          "posterior_entropy_nats": 1.3610630748556303
+        },
+        {
+          "turn_index": 13,
+          "bag_count_before": 27,
+          "legal_count": 267,
+          "mixture_logp": -6.40805319820206,
+          "fixed_gamma_1_25_logp": -6.38714668285579,
+          "gain_fixed_minus_mixture": 0.02090651534626975,
+          "posterior_weights": [
+            0.04495103390983894,
+            0.17906416505563486,
+            0.36835970053885175,
+            0.3467557823823029,
+            0.06086931811337152
+          ],
+          "posterior_entropy_nats": 1.3529535749451063
+        },
+        {
+          "turn_index": 15,
+          "bag_count_before": 19,
+          "legal_count": 531,
+          "mixture_logp": -4.684795941246181,
+          "fixed_gamma_1_25_logp": -4.862600792567365,
+          "gain_fixed_minus_mixture": -0.1778048513211843,
+          "posterior_weights": [
+            0.013154779067503442,
+            0.09183398008563032,
+            0.3083560298852399,
+            0.4406724129913075,
+            0.14598279797031904
+          ],
+          "posterior_entropy_nats": 1.2810529420418793
+        }
+      ]
+    },
+    "20296065": {
+      "seed": 20296065,
+      "actions": 8,
+      "mean_gain": 0.018210962513491913,
+      "action_rows": [
+        {
+          "turn_index": 0,
+          "bag_count_before": 86,
+          "legal_count": 206,
+          "mixture_logp": -6.045967028476173,
+          "fixed_gamma_1_25_logp": -6.052417202151425,
+          "gain_fixed_minus_mixture": -0.0064501736752520245,
+          "posterior_weights": [
+            0.3088307524486394,
+            0.2504127709712821,
+            0.19871411680813963,
+            0.15436585834267538,
+            0.08767650142926346
+          ],
+          "posterior_entropy_nats": 1.5325320954220198
+        },
+        {
+          "turn_index": 2,
+          "bag_count_before": 79,
+          "legal_count": 105,
+          "mixture_logp": -3.789646598036995,
+          "fixed_gamma_1_25_logp": -3.7866849591973564,
+          "gain_fixed_minus_mixture": 0.002961638839638514,
+          "posterior_weights": [
+            0.32059373278871256,
+            0.2580086440667486,
+            0.19930350860647275,
+            0.14818206038124326,
+            0.07391205415682293
+          ],
+          "posterior_entropy_nats": 1.5111614729480527
+        },
+        {
+          "turn_index": 4,
+          "bag_count_before": 69,
+          "legal_count": 326,
+          "mixture_logp": -3.9287041807958847,
+          "fixed_gamma_1_25_logp": -3.8057286396950936,
+          "gain_fixed_minus_mixture": 0.12297554110079112,
+          "posterior_weights": [
+            0.22362245735556754,
+            0.2357791347448736,
+            0.2253837202181206,
+            0.19665726926585725,
+            0.11855741841558064
+          ],
+          "posterior_entropy_nats": 1.5840484644306407
+        },
+        {
+          "turn_index": 6,
+          "bag_count_before": 59,
+          "legal_count": 6594,
+          "mixture_logp": -1.395058260332639,
+          "fixed_gamma_1_25_logp": -1.3872239499726469,
+          "gain_fixed_minus_mixture": 0.007834310359992047,
+          "posterior_weights": [
+            0.22548564681705124,
+            0.23772473125329305,
+            0.22715638095295743,
+            0.19781850435497556,
+            0.11181473662172266
+          ],
+          "posterior_entropy_nats": 1.5795805319527605
+        },
+        {
+          "turn_index": 8,
+          "bag_count_before": 49,
+          "legal_count": 379,
+          "mixture_logp": -1.5134193315615188,
+          "fixed_gamma_1_25_logp": -1.562019289432783,
+          "gain_fixed_minus_mixture": -0.04859995787126414,
+          "posterior_weights": [
+            0.29702923091285344,
+            0.26770129584579283,
+            0.21638056346345283,
+            0.15785706930592205,
+            0.06103184047197881
+          ],
+          "posterior_entropy_nats": 1.50666898153223
+        },
+        {
+          "turn_index": 10,
+          "bag_count_before": 40,
+          "legal_count": 139,
+          "mixture_logp": -4.4631475936559015,
+          "fixed_gamma_1_25_logp": -4.488956865201576,
+          "gain_fixed_minus_mixture": -0.025809271545674584,
+          "posterior_weights": [
+            0.3274418128651502,
+            0.28095693089451884,
+            0.2108673902680145,
+            0.13939042797035991,
+            0.04134343800195668
+          ],
+          "posterior_entropy_nats": 1.4568604479342815
+        },
+        {
+          "turn_index": 12,
+          "bag_count_before": 32,
+          "legal_count": 844,
+          "mixture_logp": -5.566470278514581,
+          "fixed_gamma_1_25_logp": -5.473391542176399,
+          "gain_fixed_minus_mixture": 0.09307873633818176,
+          "posterior_weights": [
+            0.2805254667058297,
+            0.27789907937014496,
+            0.2314371138284812,
+            0.16262965230688753,
+            0.0475086877886567
+          ],
+          "posterior_entropy_nats": 1.4912507492549596
+        },
+        {
+          "turn_index": 14,
+          "bag_count_before": 24,
+          "legal_count": 843,
+          "mixture_logp": -1.121504289502735,
+          "fixed_gamma_1_25_logp": -1.1218074129412123,
+          "gain_fixed_minus_mixture": -0.00030312343847738177,
+          "posterior_weights": [
+            0.28115565334055803,
+            0.27822909367874604,
+            0.23136697044633492,
+            0.1622314397158758,
+            0.04701684281848533
+          ],
+          "posterior_entropy_nats": 1.4901459087016198
+        }
+      ]
+    },
+    "20296066": {
+      "seed": 20296066,
+      "actions": 8,
+      "mean_gain": 0.021441369386315412,
+      "action_rows": [
+        {
+          "turn_index": 1,
+          "bag_count_before": 82,
+          "legal_count": 60,
+          "mixture_logp": -2.4001481290306668,
+          "fixed_gamma_1_25_logp": -2.460216909492069,
+          "gain_fixed_minus_mixture": -0.060068780461402405,
+          "posterior_weights": [
+            0.11898088427004616,
+            0.15165736997453352,
+            0.18833995216253446,
+            0.2281645949733677,
+            0.31285719861951816
+          ],
+          "posterior_entropy_nats": 1.5544649376578221
+        },
+        {
+          "turn_index": 3,
+          "bag_count_before": 77,
+          "legal_count": 142,
+          "mixture_logp": -0.035652949868548056,
+          "fixed_gamma_1_25_logp": -0.015601809175993964,
+          "gain_fixed_minus_mixture": 0.020051140692554092,
+          "posterior_weights": [
+            0.12228093986160068,
+            0.15547384574870074,
+            0.1921544982396368,
+            0.230637077067522,
+            0.29945363908253964
+          ],
+          "posterior_entropy_nats": 1.562699363145846
+        },
+        {
+          "turn_index": 5,
+          "bag_count_before": 66,
+          "legal_count": 170,
+          "mixture_logp": -4.768137797598273,
+          "fixed_gamma_1_25_logp": -4.653417067398667,
+          "gain_fixed_minus_mixture": 0.11472073019960582,
+          "posterior_weights": [
+            0.2692137910972982,
+            0.24914612432993674,
+            0.2155128328543187,
+            0.17421544203575143,
+            0.09191180968269463
+          ],
+          "posterior_entropy_nats": 1.5540946122783783
+        },
+        {
+          "turn_index": 7,
+          "bag_count_before": 59,
+          "legal_count": 103,
+          "mixture_logp": -5.669863236975166,
+          "fixed_gamma_1_25_logp": -5.799257963729307,
+          "gain_fixed_minus_mixture": -0.12939472675414088,
+          "posterior_weights": [
+            0.3790901935992653,
+            0.28017899134085733,
+            0.1893554109195921,
+            0.11715637490710189,
+            0.034219029233183464
+          ],
+          "posterior_entropy_nats": 1.4060018229981257
+        },
+        {
+          "turn_index": 9,
+          "bag_count_before": 54,
+          "legal_count": 856,
+          "mixture_logp": -3.334161826658474,
+          "fixed_gamma_1_25_logp": -3.160879001353978,
+          "gain_fixed_minus_mixture": 0.17328282530449624,
+          "posterior_weights": [
+            0.2830254842751121,
+            0.2826588549212253,
+            0.2251819079929384,
+            0.15580836517196092,
+            0.05332538763876353
+          ],
+          "posterior_entropy_nats": 1.4960779996795361
+        },
+        {
+          "turn_index": 11,
+          "bag_count_before": 49,
+          "legal_count": 1055,
+          "mixture_logp": -0.10463177359968823,
+          "fixed_gamma_1_25_logp": -0.06501580351272551,
+          "gain_fixed_minus_mixture": 0.039615970086962715,
+          "posterior_weights": [
+            0.3074041144046781,
+            0.3044002710127356,
+            0.23428176750741816,
+            0.1418624592384579,
+            0.01205138783671029
+          ],
+          "posterior_entropy_nats": 1.3949584008191498
+        },
+        {
+          "turn_index": 13,
+          "bag_count_before": 40,
+          "legal_count": 119,
+          "mixture_logp": -5.044188791114832,
+          "fixed_gamma_1_25_logp": -5.121373638922895,
+          "gain_fixed_minus_mixture": -0.07718484780806278,
+          "posterior_weights": [
+            0.3456044898213438,
+            0.3118570535075163,
+            0.2168790181035364,
+            0.1177685362491063,
+            0.007890902318497704
+          ],
+          "posterior_entropy_nats": 1.3521703985932942
+        },
+        {
+          "turn_index": 15,
+          "bag_count_before": 34,
+          "legal_count": 305,
+          "mixture_logp": -5.007890701045875,
+          "fixed_gamma_1_25_logp": -4.917382057215365,
+          "gain_fixed_minus_mixture": 0.0905086438305105,
+          "posterior_weights": [
+            0.3053207168822464,
+            0.3136540524356505,
+            0.23742417791962672,
+            0.13470419928202138,
+            0.008896853480455023
+          ],
+          "posterior_entropy_nats": 1.3793443410292558
+        }
+      ]
+    },
+    "20296067": {
+      "seed": 20296067,
+      "actions": 8,
+      "mean_gain": 0.010304357340899462,
+      "action_rows": [
+        {
+          "turn_index": 0,
+          "bag_count_before": 86,
+          "legal_count": 54,
+          "mixture_logp": -4.826897667534089,
+          "fixed_gamma_1_25_logp": -4.930456255925663,
+          "gain_fixed_minus_mixture": -0.10355858839157417,
+          "posterior_weights": [
+            0.3903504967830521,
+            0.27138878631595265,
+            0.18032463930829562,
+            0.11529402919910804,
+            0.042642048393591564
+          ],
+          "posterior_entropy_nats": 1.4136464177338413
+        },
+        {
+          "turn_index": 2,
+          "bag_count_before": 81,
+          "legal_count": 26,
+          "mixture_logp": -1.2459075758424842,
+          "fixed_gamma_1_25_logp": -1.0962342344171772,
+          "gain_fixed_minus_mixture": 0.14967334142530708,
+          "posterior_weights": [
+            0.3061764630133701,
+            0.26560825579823516,
+            0.2094389145632951,
+            0.15239576598719554,
+            0.06638060063790405
+          ],
+          "posterior_entropy_nats": 1.5086805053549293
+        },
+        {
+          "turn_index": 4,
+          "bag_count_before": 74,
+          "legal_count": 16821,
+          "mixture_logp": -5.3375918938641,
+          "fixed_gamma_1_25_logp": -5.321511065058166,
+          "gain_fixed_minus_mixture": 0.016080828805933756,
+          "posterior_weights": [
+            0.37553336727597914,
+            0.3135270016601291,
+            0.21283409135831174,
+            0.09469698375918943,
+            0.0034085559463903087
+          ],
+          "posterior_entropy_nats": 1.3033300922315256
+        },
+        {
+          "turn_index": 6,
+          "bag_count_before": 60,
+          "legal_count": 661,
+          "mixture_logp": -5.08304553223926,
+          "fixed_gamma_1_25_logp": -4.961181864320538,
+          "gain_fixed_minus_mixture": 0.12186366791872238,
+          "posterior_weights": [
+            0.323743088356413,
+            0.31559559028639034,
+            0.24041740887066007,
+            0.11577848911998706,
+            0.004465423366549673
+          ],
+          "posterior_entropy_nats": 1.3455707489180926
+        },
+        {
+          "turn_index": 8,
+          "bag_count_before": 53,
+          "legal_count": 475,
+          "mixture_logp": -4.9543483613822765,
+          "fixed_gamma_1_25_logp": -5.246390049364695,
+          "gain_fixed_minus_mixture": -0.2920416879824188,
+          "posterior_weights": [
+            0.4344161031453172,
+            0.3255339350299386,
+            0.1795286721007221,
+            0.05954501628505545,
+            0.0009762734389667557
+          ],
+          "posterior_entropy_nats": 1.2106098371948464
+        },
+        {
+          "turn_index": 10,
+          "bag_count_before": 44,
+          "legal_count": 923,
+          "mixture_logp": -5.782064895726984,
+          "fixed_gamma_1_25_logp": -5.615507228840505,
+          "gain_fixed_minus_mixture": 0.16655766688647944,
+          "posterior_weights": [
+            0.37395344631890354,
+            0.33423611653899693,
+            0.21206494990139305,
+            0.07828926310927475,
+            0.0014562241314315856
+          ],
+          "posterior_entropy_nats": 1.2719467597601724
+        },
+        {
+          "turn_index": 12,
+          "bag_count_before": 37,
+          "legal_count": 731,
+          "mixture_logp": -4.935681395329975,
+          "fixed_gamma_1_25_logp": -4.866260521816365,
+          "gain_fixed_minus_mixture": 0.06942087351360993,
+          "posterior_weights": [
+            0.3469265742601808,
+            0.3356574203775996,
+            0.2273097145244382,
+            0.08835346289861984,
+            0.0017528279391618535
+          ],
+          "posterior_entropy_nats": 1.2959484783833164
+        },
+        {
+          "turn_index": 14,
+          "bag_count_before": 29,
+          "legal_count": 594,
+          "mixture_logp": -4.077684517588138,
+          "fixed_gamma_1_25_logp": -4.123245761037002,
+          "gain_fixed_minus_mixture": -0.04556124344886392,
+          "posterior_weights": [
+            0.3600391850816909,
+            0.3517820510900415,
+            0.21718558648146213,
+            0.07021038130423994,
+            0.0007827960425656793
+          ],
+          "posterior_entropy_nats": 1.2590563703295712
+        }
+      ]
+    },
+    "20296068": {
+      "seed": 20296068,
+      "actions": 8,
+      "mean_gain": 0.04197186958667734,
+      "action_rows": [
+        {
+          "turn_index": 1,
+          "bag_count_before": 82,
+          "legal_count": 168,
+          "mixture_logp": -4.4635504610956245,
+          "fixed_gamma_1_25_logp": -4.419132693054921,
+          "gain_fixed_minus_mixture": 0.04441776804070319,
+          "posterior_weights": [
+            0.21459117568489086,
+            0.21508334674185453,
+            0.20908380126451423,
+            0.19755924701314947,
+            0.16368242929559107
+          ],
+          "posterior_entropy_nats": 1.6046275970261819
+        },
+        {
+          "turn_index": 3,
+          "bag_count_before": 76,
+          "legal_count": 413,
+          "mixture_logp": -3.942804142658935,
+          "fixed_gamma_1_25_logp": -3.918044402482953,
+          "gain_fixed_minus_mixture": 0.02475974017598226,
+          "posterior_weights": [
+            0.2348731306214052,
+            0.23005533479720006,
+            0.21432528295203085,
+            0.19020504634231053,
+            0.13054120528705332
+          ],
+          "posterior_entropy_nats": 1.5898960592416769
+        },
+        {
+          "turn_index": 5,
+          "bag_count_before": 67,
+          "legal_count": 205,
+          "mixture_logp": -4.084218700154898,
+          "fixed_gamma_1_25_logp": -4.0384735560721765,
+          "gain_fixed_minus_mixture": 0.0457451440827219,
+          "posterior_weights": [
+            0.1566674538622804,
+            0.19813466633195936,
+            0.2243573333193994,
+            0.23039802944745522,
+            0.19044251703890547
+          ],
+          "posterior_entropy_nats": 1.6004938516570895
+        },
+        {
+          "turn_index": 7,
+          "bag_count_before": 59,
+          "legal_count": 215,
+          "mixture_logp": -5.128128647087921,
+          "fixed_gamma_1_25_logp": -5.195917227000384,
+          "gain_fixed_minus_mixture": -0.06778857991246312,
+          "posterior_weights": [
+            0.08891473961249195,
+            0.1471379529184452,
+            0.20965250854397027,
+            0.2616318547471633,
+            0.292662944177929
+          ],
+          "posterior_entropy_nats": 1.5350996171699776
+        },
+        {
+          "turn_index": 9,
+          "bag_count_before": 55,
+          "legal_count": 230,
+          "mixture_logp": -5.183012324303533,
+          "fixed_gamma_1_25_logp": -5.252746145523615,
+          "gain_fixed_minus_mixture": -0.06973382122008154,
+          "posterior_weights": [
+            0.05674953140579946,
+            0.11588179996990602,
+            0.195530742502479,
+            0.2772988580868015,
+            0.3545390680350136
+          ],
+          "posterior_entropy_nats": 1.4549953132160054
+        },
+        {
+          "turn_index": 11,
+          "bag_count_before": 46,
+          "legal_count": 414,
+          "mixture_logp": -1.9542811784374914,
+          "fixed_gamma_1_25_logp": -1.8605396185888274,
+          "gain_fixed_minus_mixture": 0.09374155984866395,
+          "posterior_weights": [
+            0.05757471025207363,
+            0.12381303256976253,
+            0.2147466964615627,
+            0.3010062207323559,
+            0.3028593399842453
+          ],
+          "posterior_entropy_nats": 1.4765010717488463
+        },
+        {
+          "turn_index": 13,
+          "bag_count_before": 38,
+          "legal_count": 540,
+          "mixture_logp": -0.9343337587329537,
+          "fixed_gamma_1_25_logp": -1.1117696250239977,
+          "gain_fixed_minus_mixture": -0.17743586629104402,
+          "posterior_weights": [
+            0.03147155140464698,
+            0.0847744185172437,
+            0.17983204127907368,
+            0.30103324204510673,
+            0.40288874675392905
+          ],
+          "posterior_entropy_nats": 1.3542612638392342
+        },
+        {
+          "turn_index": 15,
+          "bag_count_before": 33,
+          "legal_count": 373,
+          "mixture_logp": -3.0275797612084387,
+          "fixed_gamma_1_25_logp": -2.5855107492395026,
+          "gain_fixed_minus_mixture": 0.4420690119689361,
+          "posterior_weights": [
+            0.09457135051183652,
+            0.19029250567182718,
+            0.2798048296723014,
+            0.301002979707891,
+            0.13432833443614378
+          ],
+          "posterior_entropy_nats": 1.5262007667111464
+        }
+      ]
+    },
+    "20296069": {
+      "seed": 20296069,
+      "actions": 7,
+      "mean_gain": 0.037867706897481944,
+      "action_rows": [
+        {
+          "turn_index": 2,
+          "bag_count_before": 81,
+          "legal_count": 369,
+          "mixture_logp": -5.225454422936566,
+          "fixed_gamma_1_25_logp": -5.132479835381082,
+          "gain_fixed_minus_mixture": 0.09297458755548416,
+          "posterior_weights": [
+            0.18285954533324608,
+            0.20790533638900985,
+            0.21948676928739785,
+            0.21592003382260874,
+            0.17382831516773725
+          ],
+          "posterior_entropy_nats": 1.605197514596641
+        },
+        {
+          "turn_index": 4,
+          "bag_count_before": 76,
+          "legal_count": 450,
+          "mixture_logp": -6.034606950096511,
+          "fixed_gamma_1_25_logp": -6.047381514639774,
+          "gain_fixed_minus_mixture": -0.01277456454326309,
+          "posterior_weights": [
+            0.29991827306672525,
+            0.2704029706887204,
+            0.21670075433790145,
+            0.15490738666943868,
+            0.058070615237214206
+          ],
+          "posterior_entropy_nats": 1.500372128329439
+        },
+        {
+          "turn_index": 6,
+          "bag_count_before": 68,
+          "legal_count": 397,
+          "mixture_logp": -5.167289827648156,
+          "fixed_gamma_1_25_logp": -5.033419781588119,
+          "gain_fixed_minus_mixture": 0.1338700460600366,
+          "posterior_weights": [
+            0.19394054044990547,
+            0.23989180700097704,
+            0.24774188939488784,
+            0.21534869252091585,
+            0.10307707063331396
+          ],
+          "posterior_entropy_nats": 1.5711417471936386
+        },
+        {
+          "turn_index": 8,
+          "bag_count_before": 62,
+          "legal_count": 704,
+          "mixture_logp": -4.330383523745312,
+          "fixed_gamma_1_25_logp": -4.243830110545831,
+          "gain_fixed_minus_mixture": 0.08655341319948118,
+          "posterior_weights": [
+            0.15696496906703916,
+            0.23583407832836023,
+            0.2701401366063632,
+            0.23962259455392318,
+            0.09743822144431402
+          ],
+          "posterior_entropy_nats": 1.5541475979917263
+        },
+        {
+          "turn_index": 10,
+          "bag_count_before": 52,
+          "legal_count": 1508,
+          "mixture_logp": -4.635414140573309,
+          "fixed_gamma_1_25_logp": -4.890920980705702,
+          "gain_fixed_minus_mixture": -0.25550684013239255,
+          "posterior_weights": [
+            0.36038708789671053,
+            0.331185442048891,
+            0.20922997559043938,
+            0.09225749723197149,
+            0.006939997231987382
+          ],
+          "posterior_entropy_nats": 1.3154512713756958
+        },
+        {
+          "turn_index": 12,
+          "bag_count_before": 42,
+          "legal_count": 654,
+          "mixture_logp": -5.195341515109247,
+          "fixed_gamma_1_25_logp": -5.185346705122472,
+          "gain_fixed_minus_mixture": 0.009994809986774378,
+          "posterior_weights": [
+            0.3566748968252222,
+            0.3357041430509826,
+            0.21133167498710528,
+            0.09037730886241842,
+            0.005911976274271578
+          ],
+          "posterior_entropy_nats": 1.310193509380384
+        },
+        {
+          "turn_index": 14,
+          "bag_count_before": 31,
+          "legal_count": 703,
+          "mixture_logp": -6.150567188763784,
+          "fixed_gamma_1_25_logp": -5.940604692607531,
+          "gain_fixed_minus_mixture": 0.20996249615625295,
+          "posterior_weights": [
+            0.26217004660332,
+            0.32269999731888965,
+            0.26070547316482306,
+            0.1405524666530122,
+            0.01387201625995527
+          ],
+          "posterior_entropy_nats": 1.401581711784171
+        }
+      ]
+    },
+    "20296070": {
+      "seed": 20296070,
+      "actions": 7,
+      "mean_gain": -0.010683292466389232,
+      "action_rows": [
+        {
+          "turn_index": 1,
+          "bag_count_before": 83,
+          "legal_count": 29,
+          "mixture_logp": -1.7082606282844812,
+          "fixed_gamma_1_25_logp": -1.6858583660056858,
+          "gain_fixed_minus_mixture": 0.022402262278795382,
+          "posterior_weights": [
+            0.30058688053461863,
+            0.2540806799722354,
+            0.2045310154605827,
+            0.15741040451795593,
+            0.08339101951460731
+          ],
+          "posterior_entropy_nats": 1.5322229057109849
+        },
+        {
+          "turn_index": 3,
+          "bag_count_before": 75,
+          "legal_count": 106,
+          "mixture_logp": -2.723275394423405,
+          "fixed_gamma_1_25_logp": -2.636414091389202,
+          "gain_fixed_minus_mixture": 0.08686130303420336,
+          "posterior_weights": [
+            0.21776147118208974,
+            0.23072100615026211,
+            0.2230912614384145,
+            0.1988209671463257,
+            0.1296052940829077
+          ],
+          "posterior_entropy_nats": 1.5909676344725894
+        },
+        {
+          "turn_index": 5,
+          "bag_count_before": 68,
+          "legal_count": 258,
+          "mixture_logp": -5.207041158308682,
+          "fixed_gamma_1_25_logp": -5.155597802144479,
+          "gain_fixed_minus_mixture": 0.051443356164202925,
+          "posterior_weights": [
+            0.1988511294129715,
+            0.23131413976752513,
+            0.23486814886466487,
+            0.2106709529525058,
+            0.12429562900233254
+          ],
+          "posterior_entropy_nats": 1.5873628247807194
+        },
+        {
+          "turn_index": 7,
+          "bag_count_before": 57,
+          "legal_count": 86,
+          "mixture_logp": -3.2306872455832387,
+          "fixed_gamma_1_25_logp": -3.352139442291223,
+          "gain_fixed_minus_mixture": -0.12145219670798424,
+          "posterior_weights": [
+            0.07154022970990266,
+            0.13293501109087305,
+            0.20800707453642225,
+            0.2761043007562596,
+            0.31141338390654255
+          ],
+          "posterior_entropy_nats": 1.5021903395149478
+        },
+        {
+          "turn_index": 9,
+          "bag_count_before": 50,
+          "legal_count": 200,
+          "mixture_logp": -0.00475706889517391,
+          "fixed_gamma_1_25_logp": -0.004791735330369917,
+          "gain_fixed_minus_mixture": -3.466643519600687e-05,
+          "posterior_weights": [
+            0.07151540519476715,
+            0.13291310155151403,
+            0.20799986379763857,
+            0.2761188878757964,
+            0.31145274158028385
+          ],
+          "posterior_entropy_nats": 1.50213401181613
+        },
+        {
+          "turn_index": 13,
+          "bag_count_before": 31,
+          "legal_count": 469,
+          "mixture_logp": -5.2179392938588585,
+          "fixed_gamma_1_25_logp": -5.377526980597665,
+          "gain_fixed_minus_mixture": -0.1595876867388064,
+          "posterior_weights": [
+            0.03897677921015377,
+            0.09234528164652561,
+            0.17731888789968522,
+            0.27954275933564915,
+            0.41181629190798663
+          ],
+          "posterior_entropy_nats": 1.3748449929089497
+        },
+        {
+          "turn_index": 15,
+          "bag_count_before": 24,
+          "legal_count": 450,
+          "mixture_logp": -5.15228977498049,
+          "fixed_gamma_1_25_logp": -5.10670519384043,
+          "gain_fixed_minus_mixture": 0.045584581140060365,
+          "posterior_weights": [
+            0.04038512116777351,
+            0.09687490727110906,
+            0.18558895693017338,
+            0.2874668764162229,
+            0.38968413821472064
+          ],
+          "posterior_entropy_nats": 1.3939345431145562
+        }
+      ]
+    },
+    "20296071": {
+      "seed": 20296071,
+      "actions": 7,
+      "mean_gain": -0.024666479144774472,
+      "action_rows": [
+        {
+          "turn_index": 0,
+          "bag_count_before": 86,
+          "legal_count": 72,
+          "mixture_logp": -3.9899072297522418,
+          "fixed_gamma_1_25_logp": -3.9616959958083267,
+          "gain_fixed_minus_mixture": 0.028211233943915115,
+          "posterior_weights": [
+            0.2039885038908275,
+            0.20713502417956,
+            0.20572258788855213,
+            0.2005669309243261,
+            0.18258695311673456
+          ],
+          "posterior_entropy_nats": 1.6084096706375526
+        },
+        {
+          "turn_index": 4,
+          "bag_count_before": 73,
+          "legal_count": 655,
+          "mixture_logp": -8.486522095021929,
+          "fixed_gamma_1_25_logp": -8.504364280250403,
+          "gain_fixed_minus_mixture": -0.01784218522847425,
+          "posterior_weights": [
+            0.17162174092994753,
+            0.18837815053420726,
+            0.20208459871844023,
+            0.21267149612732913,
+            0.22524401369007557
+          ],
+          "posterior_entropy_nats": 1.605043496661691
+        },
+        {
+          "turn_index": 6,
+          "bag_count_before": 67,
+          "legal_count": 604,
+          "mixture_logp": -4.618796156512484,
+          "fixed_gamma_1_25_logp": -4.590280565117833,
+          "gain_fixed_minus_mixture": 0.028515591394651096,
+          "posterior_weights": [
+            0.17422609535166733,
+            0.19416992057391408,
+            0.20793010855199015,
+            0.21481153418403987,
+            0.20886234133838866
+          ],
+          "posterior_entropy_nats": 1.6067309504578453
+        },
+        {
+          "turn_index": 8,
+          "bag_count_before": 57,
+          "legal_count": 209,
+          "mixture_logp": -4.806894309977277,
+          "fixed_gamma_1_25_logp": -4.802560145502888,
+          "gain_fixed_minus_mixture": 0.004334164474389723,
+          "posterior_weights": [
+            0.3041019447778886,
+            0.26281039821725116,
+            0.20883326764784768,
+            0.1541677244849585,
+            0.07008666487205394
+          ],
+          "posterior_entropy_nats": 1.5148202176082997
+        },
+        {
+          "turn_index": 10,
+          "bag_count_before": 50,
+          "legal_count": 318,
+          "mixture_logp": -7.888231039622236,
+          "fixed_gamma_1_25_logp": -7.938309976840717,
+          "gain_fixed_minus_mixture": -0.05007893721848067,
+          "posterior_weights": [
+            0.34296484220842055,
+            0.27222596179408837,
+            0.19863266887202083,
+            0.1346237359031504,
+            0.051552791222320024
+          ],
+          "posterior_entropy_nats": 1.4650839066254835
+        },
+        {
+          "turn_index": 12,
+          "bag_count_before": 43,
+          "legal_count": 355,
+          "mixture_logp": -5.86873262197832,
+          "fixed_gamma_1_25_logp": -6.031249001762575,
+          "gain_fixed_minus_mixture": -0.16251637978425482,
+          "posterior_weights": [
+            0.4393175070699955,
+            0.29420245943822165,
+            0.16883819902970768,
+            0.08366681231794226,
+            0.01397502214413298
+          ],
+          "posterior_entropy_nats": 1.2888880107863456
+        },
+        {
+          "turn_index": 14,
+          "bag_count_before": 34,
+          "legal_count": 737,
+          "mixture_logp": -0.042824753679433725,
+          "fixed_gamma_1_25_logp": -0.04611359527460124,
+          "gain_fixed_minus_mixture": -0.003288841595167513,
+          "posterior_weights": [
+            0.44097290639778386,
+            0.2946261444720093,
+            0.1682838290550956,
+            0.08273278023907782,
+            0.013384339836033493
+          ],
+          "posterior_entropy_nats": 1.2849199046275417
+        }
+      ]
+    },
+    "20296072": {
+      "seed": 20296072,
+      "actions": 7,
+      "mean_gain": 0.05507811264499459,
+      "action_rows": [
+        {
+          "turn_index": 1,
+          "bag_count_before": 83,
+          "legal_count": 1947,
+          "mixture_logp": -4.699345313504756,
+          "fixed_gamma_1_25_logp": -4.6449433422334785,
+          "gain_fixed_minus_mixture": 0.054401971271277105,
+          "posterior_weights": [
+            0.17716442631682844,
+            0.20411444453012925,
+            0.2111817923853852,
+            0.20986574057900267,
+            0.19767359618865418
+          ],
+          "posterior_entropy_nats": 1.6074796370692082
+        },
+        {
+          "turn_index": 3,
+          "bag_count_before": 74,
+          "legal_count": 2102,
+          "mixture_logp": -4.027443321898063,
+          "fixed_gamma_1_25_logp": -4.771375476832307,
+          "gain_fixed_minus_mixture": -0.7439321549342441,
+          "posterior_weights": [
+            0.5820179980469469,
+            0.2846843748323865,
+            0.1003623546124052,
+            0.030556293092363514,
+            0.0023789794158977024
+          ],
+          "posterior_entropy_nats": 1.024377067151865
+        },
+        {
+          "turn_index": 7,
+          "bag_count_before": 61,
+          "legal_count": 283,
+          "mixture_logp": -4.6042964484682285,
+          "fixed_gamma_1_25_logp": -4.039824657460097,
+          "gain_fixed_minus_mixture": 0.5644717910081312,
+          "posterior_weights": [
+            0.4100584427681857,
+            0.3289994277963693,
+            0.1764890745504131,
+            0.07530200739293341,
+            0.009151047492098626
+          ],
+          "posterior_entropy_nats": 1.2751206447923558
+        },
+        {
+          "turn_index": 9,
+          "bag_count_before": 55,
+          "legal_count": 412,
+          "mixture_logp": -0.15146991418483569,
+          "fixed_gamma_1_25_logp": -0.20322213480888784,
+          "gain_fixed_minus_mixture": -0.05175222062405216,
+          "posterior_weights": [
+            0.4302252883873891,
+            0.3322344156888122,
+            0.16758769278296182,
+            0.0647120177949927,
+            0.005240585345844201
+          ],
+          "posterior_entropy_nats": 1.2330082087545842
+        },
+        {
+          "turn_index": 11,
+          "bag_count_before": 41,
+          "legal_count": 478,
+          "mixture_logp": -5.174805363145737,
+          "fixed_gamma_1_25_logp": -4.767164813267289,
+          "gain_fixed_minus_mixture": 0.40764054987844744,
+          "posterior_weights": [
+            0.2621808964757015,
+            0.3303455621360874,
+            0.2519290003440818,
+            0.13703922748913247,
+            0.01850531355499679
+          ],
+          "posterior_entropy_nats": 1.4103887524952632
+        },
+        {
+          "turn_index": 13,
+          "bag_count_before": 36,
+          "legal_count": 609,
+          "mixture_logp": -4.9032828781195015,
+          "fixed_gamma_1_25_logp": -4.842257427779161,
+          "gain_fixed_minus_mixture": 0.0610254503403409,
+          "posterior_weights": [
+            0.24141932189758608,
+            0.34537982642368953,
+            0.2677818759711476,
+            0.13371806497364752,
+            0.011700910733928777
+          ],
+          "posterior_entropy_nats": 1.3842019346295906
+        },
+        {
+          "turn_index": 15,
+          "bag_count_before": 29,
+          "legal_count": 940,
+          "mixture_logp": -5.819864161412993,
+          "fixed_gamma_1_25_logp": -5.726172759837931,
+          "gain_fixed_minus_mixture": 0.09369140157506184,
+          "posterior_weights": [
+            0.19979525556695968,
+            0.343036633900533,
+            0.2940836218809042,
+            0.1511792964089567,
+            0.01190519224264642
+          ],
+          "posterior_entropy_nats": 1.387080753627152
+        }
+      ]
+    },
+    "20296073": {
+      "seed": 20296073,
+      "actions": 8,
+      "mean_gain": -0.0661073918492559,
+      "action_rows": [
+        {
+          "turn_index": 0,
+          "bag_count_before": 86,
+          "legal_count": 302,
+          "mixture_logp": -4.053621917841923,
+          "fixed_gamma_1_25_logp": -4.126193578484355,
+          "gain_fixed_minus_mixture": -0.07257166064243226,
+          "posterior_weights": [
+            0.105317899890824,
+            0.14264346910278333,
+            0.18599981998787407,
+            0.2335941580040281,
+            0.33244465301449005
+          ],
+          "posterior_entropy_nats": 1.5334858350536684
+        },
+        {
+          "turn_index": 2,
+          "bag_count_before": 76,
+          "legal_count": 431,
+          "mixture_logp": -0.003628368105309754,
+          "fixed_gamma_1_25_logp": -0.0030712943540862625,
+          "gain_fixed_minus_mixture": 0.0005570737512234913,
+          "posterior_weights": [
+            0.10542199802337153,
+            0.1427594568993536,
+            0.18610346447145198,
+            0.23363798230898544,
+            0.3320770982968374
+          ],
+          "posterior_entropy_nats": 1.533778954482913
+        },
+        {
+          "turn_index": 4,
+          "bag_count_before": 65,
+          "legal_count": 361,
+          "mixture_logp": -4.388194611678563,
+          "fixed_gamma_1_25_logp": -4.458217166286534,
+          "gain_fixed_minus_mixture": -0.07002255460797091,
+          "posterior_weights": [
+            0.07409899770363426,
+            0.11718861580520337,
+            0.17351780646603182,
+            0.24126085582683623,
+            0.3939337241982944
+          ],
+          "posterior_entropy_nats": 1.4580138323073433
+        },
+        {
+          "turn_index": 6,
+          "bag_count_before": 58,
+          "legal_count": 367,
+          "mixture_logp": -4.249696204753399,
+          "fixed_gamma_1_25_logp": -4.478611264949032,
+          "gain_fixed_minus_mixture": -0.22891506019563312,
+          "posterior_weights": [
+            0.037583472250712895,
+            0.07535004993025228,
+            0.1380153850555955,
+            0.2318269462876632,
+            0.5172241464757757
+          ],
+          "posterior_entropy_nats": 1.2713400450698653
+        },
+        {
+          "turn_index": 8,
+          "bag_count_before": 47,
+          "legal_count": 250,
+          "mixture_logp": -4.345517630084683,
+          "fixed_gamma_1_25_logp": -4.33149589217893,
+          "gain_fixed_minus_mixture": 0.014021737905753007,
+          "posterior_weights": [
+            0.03690175291224798,
+            0.07553905353221252,
+            0.1399642317908926,
+            0.2355579811455482,
+            0.5120369806190987
+          ],
+          "posterior_entropy_nats": 1.2754093495193901
+        },
+        {
+          "turn_index": 10,
+          "bag_count_before": 40,
+          "legal_count": 239,
+          "mixture_logp": -4.034230458051471,
+          "fixed_gamma_1_25_logp": -4.278916587919018,
+          "gain_fixed_minus_mixture": -0.24468612986754668,
+          "posterior_weights": [
+            0.017474423633598135,
+            0.04717726953700918,
+            0.10958502948469735,
+            0.2204065790307818,
+            0.6053566983139133
+          ],
+          "posterior_entropy_nats": 1.094257673370954
+        },
+        {
+          "turn_index": 12,
+          "bag_count_before": 36,
+          "legal_count": 291,
+          "mixture_logp": -3.6295435406445438,
+          "fixed_gamma_1_25_logp": -3.550610331104189,
+          "gain_fixed_minus_mixture": 0.07893320954035454,
+          "posterior_weights": [
+            0.019177729466329917,
+            0.05179544443973628,
+            0.11858547189985814,
+            0.2318221125423134,
+            0.5786192416517623
+          ],
+          "posterior_entropy_nats": 1.1374482583534893
+        },
+        {
+          "turn_index": 14,
+          "bag_count_before": 27,
+          "legal_count": 431,
+          "mixture_logp": -6.108757672576157,
+          "fixed_gamma_1_25_logp": -6.1149334232539525,
+          "gain_fixed_minus_mixture": -0.0061757506777953,
+          "posterior_weights": [
+            0.018021133079104013,
+            0.050350341442354625,
+            0.11785537436206349,
+            0.23313642464968706,
+            0.5806367264667911
+          ],
+          "posterior_entropy_nats": 1.1299998493980417
+        }
+      ]
+    },
+    "20296074": {
+      "seed": 20296074,
+      "actions": 8,
+      "mean_gain": 0.0032372052611759627,
+      "action_rows": [
+        {
+          "turn_index": 1,
+          "bag_count_before": 81,
+          "legal_count": 246,
+          "mixture_logp": -4.817854619669276,
+          "fixed_gamma_1_25_logp": -4.825772347661202,
+          "gain_fixed_minus_mixture": -0.00791772799192536,
+          "posterior_weights": [
+            0.31199485641929015,
+            0.25203576671970124,
+            0.19842270693044706,
+            0.15261280079316994,
+            0.0849338691373918
+          ],
+          "posterior_entropy_nats": 1.5279999147840149
+        },
+        {
+          "turn_index": 3,
+          "bag_count_before": 72,
+          "legal_count": 357,
+          "mixture_logp": -0.14994980835206784,
+          "fixed_gamma_1_25_logp": -0.14454490040861145,
+          "gain_fixed_minus_mixture": 0.005404907943456383,
+          "posterior_weights": [
+            0.31003209302953333,
+            0.2524884190003335,
+            0.19949806688821078,
+            0.1534235522815338,
+            0.08455786880038861
+          ],
+          "posterior_entropy_nats": 1.528661261959437
+        },
+        {
+          "turn_index": 5,
+          "bag_count_before": 61,
+          "legal_count": 4363,
+          "mixture_logp": -4.561921467111825,
+          "fixed_gamma_1_25_logp": -4.412659741930651,
+          "gain_fixed_minus_mixture": 0.14926172518117387,
+          "posterior_weights": [
+            0.23764880690236223,
+            0.25883598767919713,
+            0.23161262856169745,
+            0.18380589401121214,
+            0.08809668284553118
+          ],
+          "posterior_entropy_nats": 1.5554612021419776
+        },
+        {
+          "turn_index": 7,
+          "bag_count_before": 55,
+          "legal_count": 5813,
+          "mixture_logp": -3.3848277620984746e-05,
+          "fixed_gamma_1_25_logp": -1.706415228497349e-05,
+          "gain_fixed_minus_mixture": 1.6784125336011257e-05,
+          "posterior_weights": [
+            0.23765363408849263,
+            0.2588410460463163,
+            0.2316165160097082,
+            0.18380713737744533,
+            0.08808166647803733
+          ],
+          "posterior_entropy_nats": 1.5554462865631042
+        },
+        {
+          "turn_index": 9,
+          "bag_count_before": 45,
+          "legal_count": 1293,
+          "mixture_logp": -0.38521119731795017,
+          "fixed_gamma_1_25_logp": -0.38516996208348786,
+          "gain_fixed_minus_mixture": 4.1235234462311254e-05,
+          "posterior_weights": [
+            0.2377148851724976,
+            0.25888521944740994,
+            0.23162606696796792,
+            0.18377833663118226,
+            0.08799549178094229
+          ],
+          "posterior_entropy_nats": 1.5553497712535875
+        },
+        {
+          "turn_index": 11,
+          "bag_count_before": 34,
+          "legal_count": 5942,
+          "mixture_logp": -0.37083068225049787,
+          "fixed_gamma_1_25_logp": -0.32177636114088237,
+          "gain_fixed_minus_mixture": 0.049054321109615495,
+          "posterior_weights": [
+            0.3046888211130907,
+            0.31649568945198175,
+            0.2432716237172564,
+            0.1272699476418432,
+            0.008273918075827875
+          ],
+          "posterior_entropy_nats": 1.3721364622128929
+        },
+        {
+          "turn_index": 13,
+          "bag_count_before": 23,
+          "legal_count": 924,
+          "mixture_logp": -5.088361369588496,
+          "fixed_gamma_1_25_logp": -5.324560265891149,
+          "gain_fixed_minus_mixture": -0.23619889630265334,
+          "posterior_weights": [
+            0.3986923014638352,
+            0.34235825433515144,
+            0.19209301653756033,
+            0.06546680595677257,
+            0.0013896217066801857
+          ],
+          "posterior_entropy_nats": 1.2381252944755066
+        },
+        {
+          "turn_index": 15,
+          "bag_count_before": 16,
+          "legal_count": 468,
+          "mixture_logp": -5.6149939333571695,
+          "fixed_gamma_1_25_logp": -5.548758640567227,
+          "gain_fixed_minus_mixture": 0.06623529278994233,
+          "posterior_weights": [
+            0.37379319079599754,
+            0.3479735419033182,
+            0.20524717994695532,
+            0.07150886932877601,
+            0.0014772180249532048
+          ],
+          "posterior_entropy_nats": 1.2584438105406828
+        }
+      ]
+    },
+    "20296075": {
+      "seed": 20296075,
+      "actions": 7,
+      "mean_gain": 0.04394440978469633,
+      "action_rows": [
+        {
+          "turn_index": 2,
+          "bag_count_before": 82,
+          "legal_count": 2828,
+          "mixture_logp": -2.757845808114874,
+          "fixed_gamma_1_25_logp": -3.2289503137632707,
+          "gain_fixed_minus_mixture": -0.4711045056483969,
+          "posterior_weights": [
+            0.523489692102231,
+            0.30943597719338345,
+            0.12486246616743284,
+            0.03922351310095707,
+            0.00298835143599547
+          ],
+          "posterior_entropy_nats": 1.1059696123609002
+        },
+        {
+          "turn_index": 4,
+          "bag_count_before": 71,
+          "legal_count": 308,
+          "mixture_logp": -4.195215133508435,
+          "fixed_gamma_1_25_logp": -3.952384400111736,
+          "gain_fixed_minus_mixture": 0.24283073339669858,
+          "posterior_weights": [
+            0.4485463983106804,
+            0.32793010044553283,
+            0.1591812665873473,
+            0.05861412735540961,
+            0.005728107301030071
+          ],
+          "posterior_entropy_nats": 1.2136214829197258
+        },
+        {
+          "turn_index": 6,
+          "bag_count_before": 66,
+          "legal_count": 247,
+          "mixture_logp": -5.06485323526354,
+          "fixed_gamma_1_25_logp": -5.013101636283194,
+          "gain_fixed_minus_mixture": 0.05175159898034565,
+          "posterior_weights": [
+            0.4303391690157883,
+            0.33362088525199024,
+            0.1676360387504513,
+            0.062496191122215154,
+            0.005907715859554782
+          ],
+          "posterior_entropy_nats": 1.2320731423074391
+        },
+        {
+          "turn_index": 8,
+          "bag_count_before": 54,
+          "legal_count": 990,
+          "mixture_logp": -6.3045791582669795,
+          "fixed_gamma_1_25_logp": -6.143664650426632,
+          "gain_fixed_minus_mixture": 0.16091450784034755,
+          "posterior_weights": [
+            0.36986020152330157,
+            0.3467142687712925,
+            0.1969027005949471,
+            0.07880289341055295,
+            0.007719935699906033
+          ],
+          "posterior_entropy_nats": 1.2928807566714333
+        },
+        {
+          "turn_index": 10,
+          "bag_count_before": 48,
+          "legal_count": 233,
+          "mixture_logp": -1.9873369718851912,
+          "fixed_gamma_1_25_logp": -1.7651400298974647,
+          "gain_fixed_minus_mixture": 0.22219694198772655,
+          "posterior_weights": [
+            0.2766830248705788,
+            0.3455303451252843,
+            0.24589549856693596,
+            0.11723093985394197,
+            0.014660191583258904
+          ],
+          "posterior_entropy_nats": 1.38084756336758
+        },
+        {
+          "turn_index": 12,
+          "bag_count_before": 44,
+          "legal_count": 503,
+          "mixture_logp": -3.421488261726822,
+          "fixed_gamma_1_25_logp": -3.3142344618706776,
+          "gain_fixed_minus_mixture": 0.10725379985614447,
+          "posterior_weights": [
+            0.23715395334635492,
+            0.3661513033230342,
+            0.27373498846262123,
+            0.11542251379556664,
+            0.007537241072422981
+          ],
+          "posterior_entropy_nats": 1.3498568730376745
+        },
+        {
+          "turn_index": 14,
+          "bag_count_before": 37,
+          "legal_count": 487,
+          "mixture_logp": -0.05055349625463601,
+          "fixed_gamma_1_25_logp": -0.05678570417462758,
+          "gain_fixed_minus_mixture": -0.0062322079199915725,
+          "posterior_weights": [
+            0.24315348326030864,
+            0.37184511662415126,
+            0.27203432006363043,
+            0.10864297078304189,
+            0.004324109268867718
+          ],
+          "posterior_entropy_nats": 1.330526008885678
+        }
+      ]
+    },
+    "20296076": {
+      "seed": 20296076,
+      "actions": 8,
+      "mean_gain": 0.07611556551571783,
+      "action_rows": [
+        {
+          "turn_index": 1,
+          "bag_count_before": 82,
+          "legal_count": 913,
+          "mixture_logp": -0.012661623665156219,
+          "fixed_gamma_1_25_logp": -0.012044577836725523,
+          "gain_fixed_minus_mixture": 0.0006170458284306957,
+          "posterior_weights": [
+            0.20019373015109776,
+            0.2001692229731212,
+            0.20012344724807404,
+            0.20003444320229644,
+            0.1994791564254107
+          ],
+          "posterior_entropy_nats": 1.609437027224649
+        },
+        {
+          "turn_index": 3,
+          "bag_count_before": 71,
+          "legal_count": 283,
+          "mixture_logp": -4.18341128363178,
+          "fixed_gamma_1_25_logp": -4.129370803631684,
+          "gain_fixed_minus_mixture": 0.0540404800000962,
+          "posterior_weights": [
+            0.23577932163666115,
+            0.2275853074923689,
+            0.21123576775136915,
+            0.18886135338709756,
+            0.13653824973250334
+          ],
+          "posterior_entropy_nats": 1.5926231044512542
+        },
+        {
+          "turn_index": 5,
+          "bag_count_before": 65,
+          "legal_count": 274,
+          "mixture_logp": -1.5255166175353176,
+          "fixed_gamma_1_25_logp": -1.5419128602617675,
+          "gain_fixed_minus_mixture": -0.016396242726449906,
+          "posterior_weights": [
+            0.30497804471900697,
+            0.2598950134279099,
+            0.20780053425136702,
+            0.15567696856236973,
+            0.07164943903934658
+          ],
+          "posterior_entropy_nats": 1.5172807760310802
+        },
+        {
+          "turn_index": 7,
+          "bag_count_before": 57,
+          "legal_count": 268,
+          "mixture_logp": -4.457503122181701,
+          "fixed_gamma_1_25_logp": -4.386490941035324,
+          "gain_fixed_minus_mixture": 0.07101218114637753,
+          "posterior_weights": [
+            0.23968347521093064,
+            0.2409892700713683,
+            0.22309346981534262,
+            0.18983629120947115,
+            0.10639749369288723
+          ],
+          "posterior_entropy_nats": 1.5737999086876142
+        },
+        {
+          "turn_index": 9,
+          "bag_count_before": 50,
+          "legal_count": 472,
+          "mixture_logp": -6.172091922990519,
+          "fixed_gamma_1_25_logp": -6.276516590535884,
+          "gain_fixed_minus_mixture": -0.1044246675453655,
+          "posterior_weights": [
+            0.3564924125607818,
+            0.28596919439354873,
+            0.2009721142281498,
+            0.12398938919848558,
+            0.03257688961903436
+          ],
+          "posterior_entropy_nats": 1.418559051174642
+        },
+        {
+          "turn_index": 11,
+          "bag_count_before": 40,
+          "legal_count": 4783,
+          "mixture_logp": -5.655433175715218,
+          "fixed_gamma_1_25_logp": -5.158377689622487,
+          "gain_fixed_minus_mixture": 0.497055486092731,
+          "posterior_weights": [
+            0.07287124054592142,
+            0.20328863681617512,
+            0.33037277870452797,
+            0.2988478324203046,
+            0.0946195115130707
+          ],
+          "posterior_entropy_nats": 1.4646752785572164
+        },
+        {
+          "turn_index": 13,
+          "bag_count_before": 34,
+          "legal_count": 4718,
+          "mixture_logp": -2.1575606844849533,
+          "fixed_gamma_1_25_logp": -2.061540340177988,
+          "gain_fixed_minus_mixture": 0.09602034430696538,
+          "posterior_weights": [
+            0.14674485101357806,
+            0.3495777075274135,
+            0.3636682291587147,
+            0.13661214051815698,
+            0.0033970717821369145
+          ],
+          "posterior_entropy_nats": 1.3081370883788361
+        },
+        {
+          "turn_index": 15,
+          "bag_count_before": 23,
+          "legal_count": 207,
+          "mixture_logp": -2.2830590765899226,
+          "fixed_gamma_1_25_logp": -2.2720591795669653,
+          "gain_fixed_minus_mixture": 0.010999897022957228,
+          "posterior_weights": [
+            0.14190158460799873,
+            0.34639739938579117,
+            0.3676906246397068,
+            0.14043094853036886,
+            0.0035794428361342555
+          ],
+          "posterior_entropy_nats": 1.3080319972533119
+        }
+      ]
+    },
+    "20296077": {
+      "seed": 20296077,
+      "actions": 7,
+      "mean_gain": 0.012014803710448163,
+      "action_rows": [
+        {
+          "turn_index": 0,
+          "bag_count_before": 86,
+          "legal_count": 516,
+          "mixture_logp": -4.323449375780411,
+          "fixed_gamma_1_25_logp": -4.337262920458808,
+          "gain_fixed_minus_mixture": -0.013813544678396461,
+          "posterior_weights": [
+            0.3603512642428132,
+            0.28076228375476275,
+            0.19725628490796102,
+            0.1241794050085883,
+            0.037450762085875236
+          ],
+          "posterior_entropy_nats": 1.426693148885021
+        },
+        {
+          "turn_index": 4,
+          "bag_count_before": 72,
+          "legal_count": 1089,
+          "mixture_logp": -0.6505133439388358,
+          "fixed_gamma_1_25_logp": -0.6505777137484294,
+          "gain_fixed_minus_mixture": -6.436980959367844e-05,
+          "posterior_weights": [
+            0.36201508856001596,
+            0.2816130954415461,
+            0.19724358796711447,
+            0.12340104837138584,
+            0.0357271796599377
+          ],
+          "posterior_entropy_nats": 1.4221184787949086
+        },
+        {
+          "turn_index": 6,
+          "bag_count_before": 60,
+          "legal_count": 466,
+          "mixture_logp": -4.6734627507483015,
+          "fixed_gamma_1_25_logp": -4.667326631337097,
+          "gain_fixed_minus_mixture": 0.006136119411204177,
+          "posterior_weights": [
+            0.36039184836613913,
+            0.28278667754065673,
+            0.19845761908671566,
+            0.12359833745770576,
+            0.03476551754878329
+          ],
+          "posterior_entropy_nats": 1.4211127485027832
+        },
+        {
+          "turn_index": 8,
+          "bag_count_before": 51,
+          "legal_count": 363,
+          "mixture_logp": -5.536983077951861,
+          "fixed_gamma_1_25_logp": -5.510786001897417,
+          "gain_fixed_minus_mixture": 0.026197076054444324,
+          "posterior_weights": [
+            0.3530604926478617,
+            0.2881264326537515,
+            0.20372532643278343,
+            0.1241280427210771,
+            0.030959705544525776
+          ],
+          "posterior_entropy_nats": 1.416805184530709
+        },
+        {
+          "turn_index": 10,
+          "bag_count_before": 44,
+          "legal_count": 392,
+          "mixture_logp": -4.943041271481214,
+          "fixed_gamma_1_25_logp": -4.8493850119589235,
+          "gain_fixed_minus_mixture": 0.09365625952229095,
+          "posterior_weights": [
+            0.3014105449799576,
+            0.28246368082878165,
+            0.22372752541736948,
+            0.14958021909658537,
+            0.042818029677305705
+          ],
+          "posterior_entropy_nats": 1.4726631426240855
+        },
+        {
+          "turn_index": 12,
+          "bag_count_before": 38,
+          "legal_count": 1030,
+          "mixture_logp": -4.244492414698129,
+          "fixed_gamma_1_25_logp": -4.343285320309376,
+          "gain_fixed_minus_mixture": -0.09879290561124687,
+          "posterior_weights": [
+            0.3706376341529282,
+            0.32057876491592807,
+            0.20268154459551332,
+            0.09545591900049706,
+            0.010646137335133555
+          ],
+          "posterior_entropy_nats": 1.3286675060990336
+        },
+        {
+          "turn_index": 14,
+          "bag_count_before": 31,
+          "legal_count": 437,
+          "mixture_logp": -0.7917161401630253,
+          "fixed_gamma_1_25_logp": -0.7209311490785906,
+          "gain_fixed_minus_mixture": 0.0707849910844347,
+          "posterior_weights": [
+            0.34038349665531253,
+            0.3223118870803205,
+            0.21754832125024529,
+            0.10722868465367617,
+            0.01252761036044563
+          ],
+          "posterior_entropy_nats": 1.3578801764925403
+        }
+      ]
+    },
+    "20296078": {
+      "seed": 20296078,
+      "actions": 7,
+      "mean_gain": -0.08340376076091349,
+      "action_rows": [
+        {
+          "turn_index": 1,
+          "bag_count_before": 81,
+          "legal_count": 10124,
+          "mixture_logp": -3.8776979907500113,
+          "fixed_gamma_1_25_logp": -3.9172593407739065,
+          "gain_fixed_minus_mixture": -0.03956135002389516,
+          "posterior_weights": [
+            0.40369985481358117,
+            0.33096833806207787,
+            0.19224219637298803,
+            0.06908636239180736,
+            0.004003248359545775
+          ],
+          "posterior_entropy_nats": 1.255886012313889
+        },
+        {
+          "turn_index": 3,
+          "bag_count_before": 69,
+          "legal_count": 2353,
+          "mixture_logp": -0.5550200350148249,
+          "fixed_gamma_1_25_logp": -1.174615086848135,
+          "gain_fixed_minus_mixture": -0.6195950518333102,
+          "posterior_weights": [
+            0.5499911300760827,
+            0.33164845450704494,
+            0.10345750665599046,
+            0.01481318276185744,
+            8.972599902445622e-05
+          ],
+          "posterior_entropy_nats": 0.992783491956464
+        },
+        {
+          "turn_index": 5,
+          "bag_count_before": 57,
+          "legal_count": 304,
+          "mixture_logp": -1.5834070135789753,
+          "fixed_gamma_1_25_logp": -1.930607561086748,
+          "gain_fixed_minus_mixture": -0.3472005475077726,
+          "posterior_weights": [
+            0.6165959698885786,
+            0.3026094937392493,
+            0.07310965352359944,
+            0.007664084743705922,
+            2.0798104866795958e-05
+          ],
+          "posterior_entropy_nats": 0.8886598480417205
+        },
+        {
+          "turn_index": 7,
+          "bag_count_before": 52,
+          "legal_count": 181,
+          "mixture_logp": -4.146138307969426,
+          "fixed_gamma_1_25_logp": -4.317729936942888,
+          "gain_fixed_minus_mixture": -0.17159162897346203,
+          "posterior_weights": [
+            0.6452794635712487,
+            0.2875193910337032,
+            0.06158194877385646,
+            0.005608250358408765,
+            1.0946262782857994e-05
+          ],
+          "posterior_entropy_nats": 0.84190975702918
+        },
+        {
+          "turn_index": 9,
+          "bag_count_before": 42,
+          "legal_count": 219,
+          "mixture_logp": -4.711410935851269,
+          "fixed_gamma_1_25_logp": -4.599434446853769,
+          "gain_fixed_minus_mixture": 0.11197648899750057,
+          "posterior_weights": [
+            0.6216110640870811,
+            0.30302120746222744,
+            0.06887858226358601,
+            0.0064765992614370166,
+            1.2546925668465444e-05
+          ],
+          "posterior_entropy_nats": 0.8743913725402865
+        },
+        {
+          "turn_index": 11,
+          "bag_count_before": 34,
+          "legal_count": 297,
+          "mixture_logp": -4.8944992357543935,
+          "fixed_gamma_1_25_logp": -4.528568370484811,
+          "gain_fixed_minus_mixture": 0.36593086526958274,
+          "posterior_weights": [
+            0.5435476535305144,
+            0.345644168557358,
+            0.09931296658907199,
+            0.011464263465821812,
+            3.0947857233336325e-05
+          ],
+          "posterior_entropy_nats": 0.9794716174124212
+        },
+        {
+          "turn_index": 13,
+          "bag_count_before": 27,
+          "legal_count": 450,
+          "mixture_logp": -4.812593156638734,
+          "fixed_gamma_1_25_logp": -4.696378257893771,
+          "gain_fixed_minus_mixture": 0.11621489874496227,
+          "posterior_weights": [
+            0.5106109288942816,
+            0.3648792036616151,
+            0.11155202134258653,
+            0.012928253542754238,
+            2.959255876252214e-05
+          ],
+          "posterior_entropy_nats": 1.012261060761814
+        }
+      ]
+    },
+    "20296079": {
+      "seed": 20296079,
+      "actions": 8,
+      "mean_gain": 0.03887627449124234,
+      "action_rows": [
+        {
+          "turn_index": 0,
+          "bag_count_before": 86,
+          "legal_count": 376,
+          "mixture_logp": -4.141839696949025,
+          "fixed_gamma_1_25_logp": -4.145059096997767,
+          "gain_fixed_minus_mixture": -0.003219400048742216,
+          "posterior_weights": [
+            0.147643961118182,
+            0.1748717448337702,
+            0.19935715533256054,
+            0.22103311777297574,
+            0.2570940209425118
+          ],
+          "posterior_entropy_nats": 1.5917059062755767
+        },
+        {
+          "turn_index": 2,
+          "bag_count_before": 76,
+          "legal_count": 481,
+          "mixture_logp": -2.706155596023643,
+          "fixed_gamma_1_25_logp": -2.721839770570056,
+          "gain_fixed_minus_mixture": -0.015684174546412688,
+          "posterior_weights": [
+            0.11610688524571662,
+            0.15595739974198644,
+            0.1962547954843232,
+            0.2344965777830182,
+            0.29718434174495567
+          ],
+          "posterior_entropy_nats": 1.5600700288922067
+        },
+        {
+          "turn_index": 4,
+          "bag_count_before": 66,
+          "legal_count": 377,
+          "mixture_logp": -2.280172814952792,
+          "fixed_gamma_1_25_logp": -2.464598893207678,
+          "gain_fixed_minus_mixture": -0.18442607825488633,
+          "posterior_weights": [
+            0.054661230915314905,
+            0.09953810281751434,
+            0.16320183946498212,
+            0.2444438729994863,
+            0.43815495380270203
+          ],
+          "posterior_entropy_nats": 1.3903041014968949
+        },
+        {
+          "turn_index": 6,
+          "bag_count_before": 61,
+          "legal_count": 250,
+          "mixture_logp": -4.432832223448438,
+          "fixed_gamma_1_25_logp": -4.479749459583895,
+          "gain_fixed_minus_mixture": -0.04691723613545751,
+          "posterior_weights": [
+            0.043492313068930845,
+            0.08795396625036571,
+            0.15572170589395823,
+            0.24611592546746902,
+            0.4667160893192757
+          ],
+          "posterior_entropy_nats": 1.3404565605815206
+        },
+        {
+          "turn_index": 8,
+          "bag_count_before": 53,
+          "legal_count": 211,
+          "mixture_logp": -0.9137846486704082,
+          "fixed_gamma_1_25_logp": -0.6660217545357217,
+          "gain_fixed_minus_mixture": 0.24776289413468655,
+          "posterior_weights": [
+            0.06748189082163873,
+            0.12599807025485163,
+            0.1995038175423025,
+            0.27155592340018936,
+            0.33546029798101773
+          ],
+          "posterior_entropy_nats": 1.484916201178963
+        },
+        {
+          "turn_index": 10,
+          "bag_count_before": 46,
+          "legal_count": 302,
+          "mixture_logp": -2.9001814410214095,
+          "fixed_gamma_1_25_logp": -2.655854171773268,
+          "gain_fixed_minus_mixture": 0.2443272692481413,
+          "posterior_weights": [
+            0.11563395010860325,
+            0.19348640877540307,
+            0.2547189144593757,
+            0.268608187416452,
+            0.16755253924016583
+          ],
+          "posterior_entropy_nats": 1.5680345218911573
+        },
+        {
+          "turn_index": 12,
+          "bag_count_before": 38,
+          "legal_count": 330,
+          "mixture_logp": -0.6072860871912706,
+          "fixed_gamma_1_25_logp": -0.58249532474413,
+          "gain_fixed_minus_mixture": 0.024790762447140624,
+          "posterior_weights": [
+            0.12127129366579897,
+            0.20198429888725714,
+            0.26111251421907256,
+            0.2666123883962003,
+            0.1490195048316711
+          ],
+          "posterior_entropy_nats": 1.5656949905956705
+        },
+        {
+          "turn_index": 14,
+          "bag_count_before": 28,
+          "legal_count": 322,
+          "mixture_logp": -5.7446189418125115,
+          "fixed_gamma_1_25_logp": -5.7002427827270425,
+          "gain_fixed_minus_mixture": 0.04437615908546899,
+          "posterior_weights": [
+            0.19083823462999305,
+            0.26650897650520883,
+            0.2729606273104762,
+            0.2102559444674996,
+            0.05943621708682183
+          ],
+          "posterior_entropy_nats": 1.5185869962399716
+        }
+      ]
+    },
+    "20296080": {
+      "seed": 20296080,
+      "actions": 8,
+      "mean_gain": 0.034941372866021614,
+      "action_rows": [
+        {
+          "turn_index": 1,
+          "bag_count_before": 80,
+          "legal_count": 257,
+          "mixture_logp": -5.29767622992737,
+          "fixed_gamma_1_25_logp": -5.303889589714123,
+          "gain_fixed_minus_mixture": -0.006213359786753081,
+          "posterior_weights": [
+            0.15300284271074696,
+            0.1766570215995334,
+            0.19876118064330556,
+            0.21890723973132262,
+            0.2526717153150914
+          ],
+          "posterior_entropy_nats": 1.5947387260132888
+        },
+        {
+          "turn_index": 3,
+          "bag_count_before": 72,
+          "legal_count": 509,
+          "mixture_logp": -2.44975899943125,
+          "fixed_gamma_1_25_logp": -2.423586706152636,
+          "gain_fixed_minus_mixture": 0.0261722932786137,
+          "posterior_weights": [
+            0.12634405817959643,
+            0.1660123279634172,
+            0.20403188895607466,
+            0.2357989108209907,
+            0.26781281407992114
+          ],
+          "posterior_entropy_nats": 1.5772965664331031
+        },
+        {
+          "turn_index": 5,
+          "bag_count_before": 65,
+          "legal_count": 413,
+          "mixture_logp": -2.0768794490177704,
+          "fixed_gamma_1_25_logp": -2.0661287581735657,
+          "gain_fixed_minus_mixture": 0.010750690844204769,
+          "posterior_weights": [
+            0.11049443165916298,
+            0.15801113518591264,
+            0.20623720581613894,
+            0.24677609263507602,
+            0.2784811347037093
+          ],
+          "posterior_entropy_nats": 1.5618522862829558
+        },
+        {
+          "turn_index": 7,
+          "bag_count_before": 55,
+          "legal_count": 605,
+          "mixture_logp": -4.740388689138077,
+          "fixed_gamma_1_25_logp": -4.743400158855804,
+          "gain_fixed_minus_mixture": -0.0030114697177276994,
+          "posterior_weights": [
+            0.07493210171447594,
+            0.13363056866648465,
+            0.20561706295554782,
+            0.27267973332119605,
+            0.3131405333422957
+          ],
+          "posterior_entropy_nats": 1.506273932137175
+        },
+        {
+          "turn_index": 9,
+          "bag_count_before": 49,
+          "legal_count": 235,
+          "mixture_logp": -5.514078285254471,
+          "fixed_gamma_1_25_logp": -5.5067848182336245,
+          "gain_fixed_minus_mixture": 0.007293467020846656,
+          "posterior_weights": [
+            0.06497251809947603,
+            0.12662708219465094,
+            0.20712220640807671,
+            0.28370305200624013,
+            0.3175751412915562
+          ],
+          "posterior_entropy_nats": 1.4870885243092105
+        },
+        {
+          "turn_index": 11,
+          "bag_count_before": 38,
+          "legal_count": 1204,
+          "mixture_logp": -6.928557526891641,
+          "fixed_gamma_1_25_logp": -6.6130746714735995,
+          "gain_fixed_minus_mixture": 0.31548285541804155,
+          "posterior_weights": [
+            0.11914391742475552,
+            0.20722240154669558,
+            0.283948204669849,
+            0.2901635387810274,
+            0.09952193757767269
+          ],
+          "posterior_entropy_nats": 1.5257673212335574
+        },
+        {
+          "turn_index": 13,
+          "bag_count_before": 26,
+          "legal_count": 194,
+          "mixture_logp": -2.113240052704041,
+          "fixed_gamma_1_25_logp": -2.1619170819997042,
+          "gain_fixed_minus_mixture": -0.04867702929566331,
+          "posterior_weights": [
+            0.07232370029888913,
+            0.1592156641222081,
+            0.27045745802991145,
+            0.33610975964386236,
+            0.161893417905129
+          ],
+          "posterior_entropy_nats": 1.497429532877572
+        },
+        {
+          "turn_index": 15,
+          "bag_count_before": 22,
+          "legal_count": 230,
+          "mixture_logp": -3.0064173612961484,
+          "fixed_gamma_1_25_logp": -3.028683826129538,
+          "gain_fixed_minus_mixture": -0.022266464833389676,
+          "posterior_weights": [
+            0.05905047531447074,
+            0.14369289643726932,
+            0.2645018774747063,
+            0.34998316503157695,
+            0.18277158574197666
+          ],
+          "posterior_entropy_nats": 1.4756738804962766
+        }
+      ]
+    },
+    "20296081": {
+      "seed": 20296081,
+      "actions": 8,
+      "mean_gain": 0.061857115779892335,
+      "action_rows": [
+        {
+          "turn_index": 0,
+          "bag_count_before": 86,
+          "legal_count": 150,
+          "mixture_logp": -4.059805443449986,
+          "fixed_gamma_1_25_logp": -4.072463696657565,
+          "gain_fixed_minus_mixture": -0.012658253207579406,
+          "posterior_weights": [
+            0.15120618649231543,
+            0.174686188878778,
+            0.19748430510101084,
+            0.21908285698007277,
+            0.2575404625478232
+          ],
+          "posterior_entropy_nats": 1.5927784797785611
+        },
+        {
+          "turn_index": 2,
+          "bag_count_before": 80,
+          "legal_count": 1590,
+          "mixture_logp": -2.8738325584169537,
+          "fixed_gamma_1_25_logp": -2.846314222803789,
+          "gain_fixed_minus_mixture": 0.027518335613164524,
+          "posterior_weights": [
+            0.1123704399895863,
+            0.1627512003722818,
+            0.20299420847471913,
+            0.2360966857183914,
+            0.2857874654450213
+          ],
+          "posterior_entropy_nats": 1.5635664374928087
+        },
+        {
+          "turn_index": 4,
+          "bag_count_before": 72,
+          "legal_count": 6467,
+          "mixture_logp": -0.7591449208597547,
+          "fixed_gamma_1_25_logp": -0.36888999186969684,
+          "gain_fixed_minus_mixture": 0.39025492899005787,
+          "posterior_weights": [
+            0.19475952900558272,
+            0.2738077510063088,
+            0.2998949893692544,
+            0.21465503306180372,
+            0.016882697557050394
+          ],
+          "posterior_entropy_nats": 1.4336669167864315
+        },
+        {
+          "turn_index": 6,
+          "bag_count_before": 62,
+          "legal_count": 451,
+          "mixture_logp": -4.333241990696111,
+          "fixed_gamma_1_25_logp": -4.298344256542031,
+          "gain_fixed_minus_mixture": 0.03489773415407971,
+          "posterior_weights": [
+            0.17060127450215795,
+            0.2627419416539064,
+            0.3105454017489025,
+            0.23615005543939926,
+            0.019961326655633837
+          ],
+          "posterior_entropy_nats": 1.4349920741614608
+        },
+        {
+          "turn_index": 8,
+          "bag_count_before": 55,
+          "legal_count": 121,
+          "mixture_logp": -3.2327938582098,
+          "fixed_gamma_1_25_logp": -3.271548302006773,
+          "gain_fixed_minus_mixture": -0.038754443796972904,
+          "posterior_weights": [
+            0.20882750135137282,
+            0.28966310452569793,
+            0.298740608957805,
+            0.19212592394999747,
+            0.010642861215126927
+          ],
+          "posterior_entropy_nats": 1.4121917660388557
+        },
+        {
+          "turn_index": 10,
+          "bag_count_before": 46,
+          "legal_count": 661,
+          "mixture_logp": -6.008202006842982,
+          "fixed_gamma_1_25_logp": -5.890447054759235,
+          "gain_fixed_minus_mixture": 0.11775495208374664,
+          "posterior_weights": [
+            0.10297278472266844,
+            0.2182570679746645,
+            0.33607374679352153,
+            0.3121514145193928,
+            0.030544985989752974
+          ],
+          "posterior_entropy_nats": 1.4027406652334637
+        },
+        {
+          "turn_index": 12,
+          "bag_count_before": 37,
+          "legal_count": 854,
+          "mixture_logp": -9.275375957276903,
+          "fixed_gamma_1_25_logp": -9.283778032933153,
+          "gain_fixed_minus_mixture": -0.008402075656249508,
+          "posterior_weights": [
+            0.07613063681836438,
+            0.18702179096616386,
+            0.3332618591353553,
+            0.3574465859957674,
+            0.046139127084348225
+          ],
+          "posterior_entropy_nats": 1.3854626589576464
+        },
+        {
+          "turn_index": 14,
+          "bag_count_before": 29,
+          "legal_count": 336,
+          "mixture_logp": -4.893823562503299,
+          "fixed_gamma_1_25_logp": -4.9095778144444076,
+          "gain_fixed_minus_mixture": -0.015754251941108244,
+          "posterior_weights": [
+            0.05815286248813991,
+            0.16352589985817875,
+            0.3280527087188153,
+            0.3904494664263862,
+            0.05981906250847968
+          ],
+          "posterior_entropy_nats": 1.362854754664944
+        }
+      ]
+    },
+    "20296082": {
+      "seed": 20296082,
+      "actions": 7,
+      "mean_gain": 0.09888931444260986,
+      "action_rows": [
+        {
+          "turn_index": 3,
+          "bag_count_before": 77,
+          "legal_count": 283,
+          "mixture_logp": -3.5722836855372173,
+          "fixed_gamma_1_25_logp": -3.5293516401113303,
+          "gain_fixed_minus_mixture": 0.04293204542588702,
+          "posterior_weights": [
+            0.26207034209399427,
+            0.23794372133984182,
+            0.20877339138117473,
+            0.17689530454233063,
+            0.1143172406426586
+          ],
+          "posterior_entropy_nats": 1.5739613100178624
+        },
+        {
+          "turn_index": 5,
+          "bag_count_before": 68,
+          "legal_count": 756,
+          "mixture_logp": -2.9181038022176886,
+          "fixed_gamma_1_25_logp": -2.868082386516284,
+          "gain_fixed_minus_mixture": 0.050021415701404504,
+          "posterior_weights": [
+            0.3032112006947075,
+            0.2724851285748713,
+            0.21948213236490835,
+            0.15511680598410005,
+            0.04970473238141289
+          ],
+          "posterior_entropy_nats": 1.4872168373012002
+        },
+        {
+          "turn_index": 7,
+          "bag_count_before": 61,
+          "legal_count": 137,
+          "mixture_logp": -0.44392715461569554,
+          "fixed_gamma_1_25_logp": -0.4536140113424256,
+          "gain_fixed_minus_mixture": -0.009686856726730086,
+          "posterior_weights": [
+            0.3127407694236594,
+            0.27600731687049895,
+            0.21736630479875632,
+            0.149444111455129,
+            0.044441497451956316
+          ],
+          "posterior_entropy_nats": 1.4730144525495472
+        },
+        {
+          "turn_index": 9,
+          "bag_count_before": 53,
+          "legal_count": 1378,
+          "mixture_logp": -3.5502053802099054,
+          "fixed_gamma_1_25_logp": -3.489566369905969,
+          "gain_fixed_minus_mixture": 0.06063901030393648,
+          "posterior_weights": [
+            0.29522252703931173,
+            0.30443210104931995,
+            0.23095502191821785,
+            0.1404838368428927,
+            0.0289065131502577
+          ],
+          "posterior_entropy_nats": 1.4388725363469292
+        },
+        {
+          "turn_index": 11,
+          "bag_count_before": 46,
+          "legal_count": 4326,
+          "mixture_logp": -4.645890955628244,
+          "fixed_gamma_1_25_logp": -4.652068430925343,
+          "gain_fixed_minus_mixture": -0.006177475297099555,
+          "posterior_weights": [
+            0.3323311044729958,
+            0.3336614831105693,
+            0.22953270067586756,
+            0.10148505251121756,
+            0.002989659229350052
+          ],
+          "posterior_entropy_nats": 1.3197051938265916
+        },
+        {
+          "turn_index": 13,
+          "bag_count_before": 35,
+          "legal_count": 367,
+          "mixture_logp": -2.5986119613790866,
+          "fixed_gamma_1_25_logp": -2.4564927280658324,
+          "gain_fixed_minus_mixture": 0.14211923331325416,
+          "posterior_weights": [
+            0.26944317423322645,
+            0.3293221097401779,
+            0.2645855764088768,
+            0.1320605825810229,
+            0.004588557036695977
+          ],
+          "posterior_entropy_nats": 1.3629835492998712
+        },
+        {
+          "turn_index": 15,
+          "bag_count_before": 28,
+          "legal_count": 4986,
+          "mixture_logp": -3.7860180761034847,
+          "fixed_gamma_1_25_logp": -3.3736402477258682,
+          "gain_fixed_minus_mixture": 0.4123778283776165,
+          "posterior_weights": [
+            0.0641287401320976,
+            0.25913578584584857,
+            0.39963137817231875,
+            0.2651347460226439,
+            0.011969349827091332
+          ],
+          "posterior_entropy_nats": 1.297577730093964
+        }
+      ]
+    },
+    "20296083": {
+      "seed": 20296083,
+      "actions": 8,
+      "mean_gain": 0.030654234302533834,
+      "action_rows": [
+        {
+          "turn_index": 0,
+          "bag_count_before": 86,
+          "legal_count": 432,
+          "mixture_logp": -4.0310166446694256,
+          "fixed_gamma_1_25_logp": -4.030858077950538,
+          "gain_fixed_minus_mixture": 0.00015856671888769824,
+          "posterior_weights": [
+            0.17507229966620708,
+            0.1881541420519252,
+            0.20003171585825086,
+            0.21046230003908054,
+            0.22627954238453607
+          ],
+          "posterior_entropy_nats": 1.605533071822605
+        },
+        {
+          "turn_index": 2,
+          "bag_count_before": 75,
+          "legal_count": 358,
+          "mixture_logp": -4.65940022741504,
+          "fixed_gamma_1_25_logp": -4.662327708746251,
+          "gain_fixed_minus_mixture": -0.0029274813312110126,
+          "posterior_weights": [
+            0.13302324849629946,
+            0.16683239399032154,
+            0.19944698305920597,
+            0.22881433425303035,
+            0.2718830402011428
+          ],
+          "posterior_entropy_nats": 1.5802076342757543
+        },
+        {
+          "turn_index": 4,
+          "bag_count_before": 68,
+          "legal_count": 290,
+          "mixture_logp": -3.9880443143347772,
+          "fixed_gamma_1_25_logp": -4.105454523860675,
+          "gain_fixed_minus_mixture": -0.11741020952589754,
+          "posterior_weights": [
+            0.07707610144966437,
+            0.12161684732411944,
+            0.17735231641720683,
+            0.24187068800649042,
+            0.38208404680251884
+          ],
+          "posterior_entropy_nats": 1.471435108048965
+        },
+        {
+          "turn_index": 6,
+          "bag_count_before": 60,
+          "legal_count": 1119,
+          "mixture_logp": -0.14172883410075077,
+          "fixed_gamma_1_25_logp": -0.14010722723714863,
+          "gain_fixed_minus_mixture": 0.001621606863602132,
+          "posterior_weights": [
+            0.07716451892422094,
+            0.12180878719648558,
+            0.17764014546048762,
+            0.2421547758882038,
+            0.3812317725306021
+          ],
+          "posterior_entropy_nats": 1.4721456285269363
+        },
+        {
+          "turn_index": 8,
+          "bag_count_before": 46,
+          "legal_count": 1926,
+          "mixture_logp": -1.4925922483242742,
+          "fixed_gamma_1_25_logp": -1.4616010342769403,
+          "gain_fixed_minus_mixture": 0.030991214047333848,
+          "posterior_weights": [
+            0.08017595412970514,
+            0.12625186859618126,
+            0.18323162507932927,
+            0.24728522888316118,
+            0.3630553233116231
+          ],
+          "posterior_entropy_nats": 1.487904428259245
+        },
+        {
+          "turn_index": 10,
+          "bag_count_before": 34,
+          "legal_count": 536,
+          "mixture_logp": -3.969059807596451,
+          "fixed_gamma_1_25_logp": -3.7476674588075616,
+          "gain_fixed_minus_mixture": 0.22139234878888958,
+          "posterior_weights": [
+            0.13366290936165953,
+            0.18712293273703615,
+            0.22863878773749088,
+            0.24704458801810408,
+            0.20353078214570938
+          ],
+          "posterior_entropy_nats": 1.5894087765050728
+        },
+        {
+          "turn_index": 12,
+          "bag_count_before": 26,
+          "legal_count": 858,
+          "mixture_logp": -6.300258392871628,
+          "fixed_gamma_1_25_logp": -6.479573181279642,
+          "gain_fixed_minus_mixture": -0.17931478840801418,
+          "posterior_weights": [
+            0.04352747885529899,
+            0.10005352020624264,
+            0.1911060718126845,
+            0.29882467185157713,
+            0.36648825727419626
+          ],
+          "posterior_entropy_nats": 1.4118522625410188
+        },
+        {
+          "turn_index": 14,
+          "bag_count_before": 20,
+          "legal_count": 345,
+          "mixture_logp": -4.232199953724083,
+          "fixed_gamma_1_25_logp": -3.941477336457403,
+          "gain_fixed_minus_mixture": 0.29072261726668014,
+          "posterior_weights": [
+            0.08850432378502363,
+            0.17000190162448645,
+            0.25558403021854875,
+            0.29971482323975035,
+            0.18619492113219077
+          ],
+          "posterior_entropy_nats": 1.5386196474998126
+        }
+      ]
+    },
+    "20296084": {
+      "seed": 20296084,
+      "actions": 6,
+      "mean_gain": -0.2513076112688605,
+      "action_rows": [
+        {
+          "turn_index": 3,
+          "bag_count_before": 81,
+          "legal_count": 73,
+          "mixture_logp": -0.786631388075081,
+          "fixed_gamma_1_25_logp": -0.7851347693879553,
+          "gain_fixed_minus_mixture": 0.0014966186871256948,
+          "posterior_weights": [
+            0.20065206586096812,
+            0.20051661903553658,
+            0.20029954783595733,
+            0.19995803895806938,
+            0.19857372830946846
+          ],
+          "posterior_entropy_nats": 1.6094308575761613
+        },
+        {
+          "turn_index": 5,
+          "bag_count_before": 67,
+          "legal_count": 844,
+          "mixture_logp": -6.5798628300546085,
+          "fixed_gamma_1_25_logp": -6.660021143467931,
+          "gain_fixed_minus_mixture": -0.0801583134133228,
+          "posterior_weights": [
+            0.09090863160478803,
+            0.1328964712905029,
+            0.18487051698181803,
+            0.24278904279347466,
+            0.3485353373294165
+          ],
+          "posterior_entropy_nats": 1.5093240612505128
+        },
+        {
+          "turn_index": 9,
+          "bag_count_before": 58,
+          "legal_count": 357,
+          "mixture_logp": -4.994279728849578,
+          "fixed_gamma_1_25_logp": -4.942453094540497,
+          "gain_fixed_minus_mixture": 0.051826634309080966,
+          "posterior_weights": [
+            0.09798219330501978,
+            0.1430254155908809,
+            0.19470436011248296,
+            0.24644296489526418,
+            0.31784506609635194
+          ],
+          "posterior_entropy_nats": 1.5338306950269196
+        },
+        {
+          "turn_index": 11,
+          "bag_count_before": 52,
+          "legal_count": 588,
+          "mixture_logp": -4.061198133917779,
+          "fixed_gamma_1_25_logp": -4.142617705533528,
+          "gain_fixed_minus_mixture": -0.08141957161574886,
+          "posterior_weights": [
+            0.0652125888094842,
+            0.11407875977735586,
+            0.17947981215765635,
+            0.254763038055154,
+            0.38646580120034985
+          ],
+          "posterior_entropy_nats": 1.4497639990696056
+        },
+        {
+          "turn_index": 13,
+          "bag_count_before": 46,
+          "legal_count": 778,
+          "mixture_logp": -6.562580539677827,
+          "fixed_gamma_1_25_logp": -7.308849033534708,
+          "gain_fixed_minus_mixture": -0.7462684938568804,
+          "posterior_weights": [
+            0.00914671467718763,
+            0.02979633200833459,
+            0.0850972091979819,
+            0.20837563124801187,
+            0.6675841128684842
+          ],
+          "posterior_entropy_nats": 0.9538827397319853
+        },
+        {
+          "turn_index": 15,
+          "bag_count_before": 36,
+          "legal_count": 558,
+          "mixture_logp": -3.161183425387388,
+          "fixed_gamma_1_25_logp": -3.8145059671108053,
+          "gain_fixed_minus_mixture": -0.6533225417234174,
+          "posterior_weights": [
+            0.001836052902996317,
+            0.010191635376505467,
+            0.04427728089715104,
+            0.1513261054491671,
+            0.7923689253741799
+          ],
+          "posterior_entropy_nats": 0.6664913885458489
+        }
+      ]
+    },
+    "20296085": {
+      "seed": 20296085,
+      "actions": 7,
+      "mean_gain": 0.04242367522430517,
+      "action_rows": [
+        {
+          "turn_index": 2,
+          "bag_count_before": 84,
+          "legal_count": 248,
+          "mixture_logp": -1.3645951092702222,
+          "fixed_gamma_1_25_logp": -1.3583298453437411,
+          "gain_fixed_minus_mixture": 0.0062652639264810794,
+          "posterior_weights": [
+            0.20228118800934633,
+            0.20189943722823087,
+            0.20125698634915076,
+            0.20014006727545125,
+            0.19442232113782074
+          ],
+          "posterior_entropy_nats": 1.6093334604847893
+        },
+        {
+          "turn_index": 4,
+          "bag_count_before": 74,
+          "legal_count": 219,
+          "mixture_logp": -2.279583285335654,
+          "fixed_gamma_1_25_logp": -2.336626786290643,
+          "gain_fixed_minus_mixture": -0.057043500954989224,
+          "posterior_weights": [
+            0.09956408301013589,
+            0.1416583554584683,
+            0.1900978861045333,
+            0.24087182234826984,
+            0.3278078530785926
+          ],
+          "posterior_entropy_nats": 1.530633372119282
+        },
+        {
+          "turn_index": 6,
+          "bag_count_before": 67,
+          "legal_count": 274,
+          "mixture_logp": -4.228713613239027,
+          "fixed_gamma_1_25_logp": -4.0612647533808035,
+          "gain_fixed_minus_mixture": 0.1674488598582231,
+          "posterior_weights": [
+            0.2323067728525288,
+            0.2390205451072781,
+            0.22474984627690098,
+            0.1933812957070905,
+            0.11054154005620134
+          ],
+          "posterior_entropy_nats": 1.5778800250907372
+        },
+        {
+          "turn_index": 8,
+          "bag_count_before": 56,
+          "legal_count": 353,
+          "mixture_logp": -3.8278503892902123,
+          "fixed_gamma_1_25_logp": -3.78163213824865,
+          "gain_fixed_minus_mixture": 0.0462182510415623,
+          "posterior_weights": [
+            0.23980432135591873,
+            0.2550876501444718,
+            0.23538117948502615,
+            0.188818970431973,
+            0.08090787858260996
+          ],
+          "posterior_entropy_nats": 1.5495954307346143
+        },
+        {
+          "turn_index": 10,
+          "bag_count_before": 44,
+          "legal_count": 286,
+          "mixture_logp": -4.536169397112397,
+          "fixed_gamma_1_25_logp": -4.5172677081971795,
+          "gain_fixed_minus_mixture": 0.018901688915217818,
+          "posterior_weights": [
+            0.2294271088610474,
+            0.2537804542707088,
+            0.23987259526677815,
+            0.1945276863197678,
+            0.08239215528169753
+          ],
+          "posterior_entropy_nats": 1.552364325285073
+        },
+        {
+          "turn_index": 12,
+          "bag_count_before": 33,
+          "legal_count": 278,
+          "mixture_logp": -1.6555556888747334,
+          "fixed_gamma_1_25_logp": -1.580112961658739,
+          "gain_fixed_minus_mixture": 0.07544272721599432,
+          "posterior_weights": [
+            0.1661538751227286,
+            0.23226618482846914,
+            0.2586693632898841,
+            0.23383019344877096,
+            0.1090803833101472
+          ],
+          "posterior_entropy_nats": 1.568551269358247
+        },
+        {
+          "turn_index": 14,
+          "bag_count_before": 25,
+          "legal_count": 586,
+          "mixture_logp": -4.930848445766825,
+          "fixed_gamma_1_25_logp": -4.8911160091991785,
+          "gain_fixed_minus_mixture": 0.0397324365676468,
+          "posterior_weights": [
+            0.2242241279567826,
+            0.2908456111234721,
+            0.26915383490645134,
+            0.1809619316494364,
+            0.034814494363858035
+          ],
+          "posterior_entropy_nats": 1.4739260634267746
+        }
+      ]
+    },
+    "20296086": {
+      "seed": 20296086,
+      "actions": 7,
+      "mean_gain": 0.0567241847300569,
+      "action_rows": [
+        {
+          "turn_index": 1,
+          "bag_count_before": 81,
+          "legal_count": 264,
+          "mixture_logp": -3.6501920374527144,
+          "fixed_gamma_1_25_logp": -3.638881671417971,
+          "gain_fixed_minus_mixture": 0.011310366034743335,
+          "posterior_weights": [
+            0.2907148516264427,
+            0.2461622116374655,
+            0.20227491401066586,
+            0.16218161964062155,
+            0.0986664030848042
+          ],
+          "posterior_entropy_nats": 1.5510023626675813
+        },
+        {
+          "turn_index": 3,
+          "bag_count_before": 70,
+          "legal_count": 375,
+          "mixture_logp": -4.200773227072302,
+          "fixed_gamma_1_25_logp": -4.1265908768447614,
+          "gain_fixed_minus_mixture": 0.07418235022754072,
+          "posterior_weights": [
+            0.22937729612577054,
+            0.23158112442240258,
+            0.21785072549548865,
+            0.19254069481180802,
+            0.12865015914453007
+          ],
+          "posterior_entropy_nats": 1.5895056704048285
+        },
+        {
+          "turn_index": 5,
+          "bag_count_before": 60,
+          "legal_count": 848,
+          "mixture_logp": -4.65257684303681,
+          "fixed_gamma_1_25_logp": -4.487491356393214,
+          "gain_fixed_minus_mixture": 0.165085486643596,
+          "posterior_weights": [
+            0.1401499827244215,
+            0.20627839576132068,
+            0.2569536117186117,
+            0.26067476531686157,
+            0.13594324447878428
+          ],
+          "posterior_entropy_nats": 1.57193050564725
+        },
+        {
+          "turn_index": 7,
+          "bag_count_before": 54,
+          "legal_count": 501,
+          "mixture_logp": -5.8943424551080215,
+          "fixed_gamma_1_25_logp": -5.817120149299839,
+          "gain_fixed_minus_mixture": 0.07722230580818223,
+          "posterior_weights": [
+            0.12140118544532738,
+            0.20590668737016837,
+            0.27758241366141806,
+            0.28216733202232647,
+            0.11294238150075978
+          ],
+          "posterior_entropy_nats": 1.5404812692072452
+        },
+        {
+          "turn_index": 9,
+          "bag_count_before": 47,
+          "legal_count": 2852,
+          "mixture_logp": -8.43854452732187,
+          "fixed_gamma_1_25_logp": -8.295673932743501,
+          "gain_fixed_minus_mixture": 0.14287059457836904,
+          "posterior_weights": [
+            0.18846855557370631,
+            0.29614187809393194,
+            0.3202136629942621,
+            0.18714855011373405,
+            0.008027353224366561
+          ],
+          "posterior_entropy_nats": 1.3919140953640783
+        },
+        {
+          "turn_index": 13,
+          "bag_count_before": 33,
+          "legal_count": 790,
+          "mixture_logp": -4.3366508130929375,
+          "fixed_gamma_1_25_logp": -4.372305475885861,
+          "gain_fixed_minus_mixture": -0.03565466279292373,
+          "posterior_weights": [
+            0.2107330789028122,
+            0.30896922100093877,
+            0.3089976918249088,
+            0.16550761015128979,
+            0.005792398120050705
+          ],
+          "posterior_entropy_nats": 1.3814705263160592
+        },
+        {
+          "turn_index": 15,
+          "bag_count_before": 25,
+          "legal_count": 343,
+          "mixture_logp": -3.246238877649773,
+          "fixed_gamma_1_25_logp": -3.284186025038882,
+          "gain_fixed_minus_mixture": -0.037947147389109315,
+          "posterior_weights": [
+            0.23280315652242708,
+            0.3236365219973563,
+            0.2974917994281696,
+            0.14237351110562083,
+            0.003695010946426158
+          ],
+          "posterior_entropy_nats": 1.3633239842502531
+        }
+      ]
+    },
+    "20296087": {
+      "seed": 20296087,
+      "actions": 7,
+      "mean_gain": -0.06745904641070709,
+      "action_rows": [
+        {
+          "turn_index": 0,
+          "bag_count_before": 86,
+          "legal_count": 302,
+          "mixture_logp": -3.0969575089916095,
+          "fixed_gamma_1_25_logp": -3.1335623173764287,
+          "gain_fixed_minus_mixture": -0.036604808384819165,
+          "posterior_weights": [
+            0.12645518730604105,
+            0.1585732476733274,
+            0.1928114094678296,
+            0.22773353117792905,
+            0.2944266243748728
+          ],
+          "posterior_entropy_nats": 1.5678398210774804
+        },
+        {
+          "turn_index": 2,
+          "bag_count_before": 79,
+          "legal_count": 104,
+          "mixture_logp": -0.4180278051695847,
+          "fixed_gamma_1_25_logp": -0.4177112410120909,
+          "gain_fixed_minus_mixture": 0.00031656415749381495,
+          "posterior_weights": [
+            0.12653079252405014,
+            0.1586512306185812,
+            0.19287245631133446,
+            0.2277473203319615,
+            0.2941982002140727
+          ],
+          "posterior_entropy_nats": 1.567981218580386
+        },
+        {
+          "turn_index": 4,
+          "bag_count_before": 67,
+          "legal_count": 304,
+          "mixture_logp": -4.053846786261402,
+          "fixed_gamma_1_25_logp": -4.058759764091645,
+          "gain_fixed_minus_mixture": -0.00491297783024347,
+          "posterior_weights": [
+            0.10607993565349638,
+            0.14649727091460163,
+            0.1919272021171891,
+            0.23861848441137806,
+            0.3168771069033349
+          ],
+          "posterior_entropy_nats": 1.5422660296101933
+        },
+        {
+          "turn_index": 8,
+          "bag_count_before": 50,
+          "legal_count": 443,
+          "mixture_logp": -4.704678057892846,
+          "fixed_gamma_1_25_logp": -4.812811311401042,
+          "gain_fixed_minus_mixture": -0.10813325350819536,
+          "posterior_weights": [
+            0.06868881417266207,
+            0.11288156588237833,
+            0.17225619785399698,
+            0.24456612167157935,
+            0.40160730041938325
+          ],
+          "posterior_entropy_nats": 1.443954905418335
+        },
+        {
+          "turn_index": 10,
+          "bag_count_before": 40,
+          "legal_count": 706,
+          "mixture_logp": -0.1808528049444127,
+          "fixed_gamma_1_25_logp": -0.17892354633187146,
+          "gain_fixed_minus_mixture": 0.0019292586125412292,
+          "posterior_weights": [
+            0.068904102253883,
+            0.11317933796727607,
+            0.17258884538565086,
+            0.2447914448062768,
+            0.40053626958691324
+          ],
+          "posterior_entropy_nats": 1.4451037509126157
+        },
+        {
+          "turn_index": 12,
+          "bag_count_before": 29,
+          "legal_count": 851,
+          "mixture_logp": -5.802916002993679,
+          "fixed_gamma_1_25_logp": -5.904597189825955,
+          "gain_fixed_minus_mixture": -0.101681186832276,
+          "posterior_weights": [
+            0.044466624779953126,
+            0.0879552850641626,
+            0.15590252352676764,
+            0.24819943248476145,
+            0.46347613414435496
+          ],
+          "posterior_entropy_nats": 1.3442716819788931
+        },
+        {
+          "turn_index": 14,
+          "bag_count_before": 20,
+          "legal_count": 527,
+          "mixture_logp": -5.1012599460036,
+          "fixed_gamma_1_25_logp": -5.32438686709305,
+          "gain_fixed_minus_mixture": -0.22312692108945065,
+          "posterior_weights": [
+            0.024417697098407746,
+            0.058957985571071514,
+            0.12472409299386655,
+            0.2320830906835371,
+            0.5598171336531172
+          ],
+          "posterior_entropy_nats": 1.1809570239402383
+        }
+      ]
+    }
+  },
+  "freeze_sha256": "54d85b8f44ddf92b9f0ef067615dde80c16f137071077a16c00076d36dc7b422",
+  "panel_sha256": "b4390aebe281e47b26ac4c0f1924a3e05e749351b11adf30046d8cea9799f0a4",
+  "collection_manifest_sha256": "998f7be31d8fef51d2b46121b0a48532c4962c20b8e2e1fc7a6dffeec068c9ae"
+}

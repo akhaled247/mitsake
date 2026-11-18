@@ -1,0 +1,3 @@
+# M655 retry1 analysis amendment: budget failure classification
+
+The first read-only analyzer correctly detected negative treatment balances in two held-out sequences but classified this preregistered resource-budget gate as an integrity error and suppressed all outcome summaries. The input/telemetry integrity and conservation checks passed; a negative ending bank is a registered budget-gate failure and must be reported with the resource outcomes. Change only the analyzer classification: retain negative-balance rows, set integrity PASS when structural/hash/telemetry checks pass, and set the resource mechanism gate FAIL when any treatment sequence ends negative. Do not rerun or modify the raw evaluation.

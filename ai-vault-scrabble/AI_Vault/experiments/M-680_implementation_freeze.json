@@ -1,0 +1,230 @@
+{
+  "analysis": {
+    "bootstrap_replicates": 20000,
+    "bootstrap_seed": 68050001
+  },
+  "collector": {
+    "candidate_pool": "equity_score_union",
+    "max_turns": 120,
+    "reply_eval": "max_score",
+    "rollout_ms": 1200,
+    "search_candidates": 12,
+    "search_depth": 2,
+    "search_trials": 8,
+    "utility": "legacy",
+    "wall_cap_seconds": 7200
+  },
+  "corrected_local_result_sha256": "5b23aa6b890af49cf5942f0ab10aa31eb866e170c40b40ec46caff703b5701bb",
+  "experiment_id": "M-680",
+  "frozen_files": [
+    {
+      "bytes": 11678,
+      "path": "mitsake\\scrabble_engine\\exact_rack_belief.py",
+      "sha256": "7cc6eb930729f9d00715e85aa3bd3ba4a43cfd2fa12ce4c5cad7290af363825c"
+    },
+    {
+      "bytes": 5269,
+      "path": "mitsake\\scrabble_engine\\m680_composition_belief.py",
+      "sha256": "086774c3e435bb1d86dac413b43d06383703f425742394f9dfd80bf07c1088dc"
+    },
+    {
+      "bytes": 65839,
+      "path": "mitsake\\scrabble_engine\\native_bridge.py",
+      "sha256": "d6766ee1772a481846c15d30322a62ad6692b2f0228e2f9006422445994fa175"
+    },
+    {
+      "bytes": 71093,
+      "path": "mitsake\\scrabble_engine\\opponent_belief.py",
+      "sha256": "2e2c7698a7f858d52e27393cce497c503232193cf7b424debb45eaf9b92adcdb"
+    },
+    {
+      "bytes": 19272,
+      "path": "mitsake\\scrabble_engine\\macondo_match.py",
+      "sha256": "8c22bbd099f3cc208489154ef20f76725a86babc1dc5d396dfdcc9c50f9cc0dd"
+    },
+    {
+      "bytes": 8520,
+      "path": "mitsake\\scrabble_engine\\macondo_opponents.py",
+      "sha256": "a5e25a26516f5ea99f5e0bf65049ceec3cc68c0212409cceebd82692e8877666"
+    },
+    {
+      "bytes": 8233,
+      "path": "mitsake\\scrabble_engine\\macondo_client.py",
+      "sha256": "3be4c206180a6614fe85f854045925b2337d16d6ce244bd7a46a67f22764fbab"
+    },
+    {
+      "bytes": 15541,
+      "path": "mitsake\\scrabble_engine\\game.py",
+      "sha256": "67c2c7c0abf4aaf7b029b617668a827097591eb0b5c823d78710f23a8367b96c"
+    },
+    {
+      "bytes": 15557,
+      "path": "mitsake\\scrabble_engine\\moves.py",
+      "sha256": "8306a58d39e1cc090d46ddec0078e81c67e4e233ec37ac188a3574d8579f5a22"
+    },
+    {
+      "bytes": 9930,
+      "path": "mitsake\\scrabble_engine\\rules.py",
+      "sha256": "d4284c0ae98ebebbe6a230c1cc7c10be33f346cd12859af99a052e146b336f68"
+    },
+    {
+      "bytes": 2580,
+      "path": "mitsake\\scrabble_engine\\tiles.py",
+      "sha256": "84e67115f418dc058b718207ab5c11ba550745a053bf5b90450b6c75e0166c36"
+    },
+    {
+      "bytes": 5520,
+      "path": "mitsake\\scrabble_engine\\lexicon.py",
+      "sha256": "2c7366125387af1aee779e4f392153e4126d158a0a2b90a1cbce62020082d0e0"
+    },
+    {
+      "bytes": 150149,
+      "path": "mitsake\\scrabble_engine\\agents.py",
+      "sha256": "84071bcbda477e2cdb7bf45514c8c91755e3b2e182e85b1bbcfc16905ee158bd"
+    },
+    {
+      "bytes": 97906,
+      "path": "mitsake\\scrabble_native\\src\\lib.rs",
+      "sha256": "c1850c1960812203eafb36c4c28bd8fc81a7f5a318a9e21cba85a5d167b84b5f"
+    },
+    {
+      "bytes": 77184,
+      "path": "mitsake\\scrabble_native\\src\\movegen.rs",
+      "sha256": "338d9817bf5719dcc22009bb9f2c0c593d3796c0a9ee04068d173b44fa0c5625"
+    },
+    {
+      "bytes": 7650,
+      "path": "mitsake\\scripts\\m680_collect.py",
+      "sha256": "0a6a993a5279e1d04990b8a8c91283e23691920a58d9eebe54c5903e6165d570"
+    },
+    {
+      "bytes": 14204,
+      "path": "mitsake\\scripts\\m680_predict.py",
+      "sha256": "b0bf952a30b563dd45b45e442b19ff9d61ee9ab3c031b3184177dc9d93fccfa8"
+    },
+    {
+      "bytes": 14489,
+      "path": "mitsake\\scripts\\m680_score.py",
+      "sha256": "fec987954929e7068f02e44caae533a8509df4da26953c794ecc9314a4c5617e"
+    },
+    {
+      "bytes": 6679,
+      "path": "mitsake\\scripts\\m680_freeze_collection.py",
+      "sha256": "b91decf7cced4be914c64d3b565a5bc5148e15132711f46753cd6d4c75d7ab02"
+    },
+    {
+      "bytes": 4319,
+      "path": "mitsake\\tests\\test_m680_exact_composition.py",
+      "sha256": "83dce0ce7df7f984a890523a060fbcc9d8f5b0d0d42ba0603b437945a82d244a"
+    },
+    {
+      "bytes": 4147,
+      "path": "mitsake\\tests\\test_m679_shared_superrack.py",
+      "sha256": "73b57ede6f6dfba7c725c1686b75737ba8676bfe6a66a9d7d849d3a577e4c687"
+    },
+    {
+      "bytes": 11819,
+      "path": "ai-vault-scrabble\\AI_Vault\\experiments\\M-680_exact_low_bag_composition_preregistration.md",
+      "sha256": "bbe1effc53cb52ad510f05861fcd541f7cb92c9d6e004196fd4eddc0d1d7bb68"
+    },
+    {
+      "bytes": 3767,
+      "path": "ai-vault-scrabble\\AI_Vault\\experiments\\M-680_correctness_amendment_01.md",
+      "sha256": "ea5bde74a9de7d64e5c083f4cdd793072d514e1c065c263c4ee759a212129df2"
+    },
+    {
+      "bytes": 2352,
+      "path": "ai-vault-scrabble\\AI_Vault\\experiments\\M-680_runtime_freeze_v2.json",
+      "sha256": "70ed011ff767082abc4f69fc46cced9a330eba3004b658519f88dcb9abb60ba0"
+    },
+    {
+      "bytes": 12845,
+      "path": "ai-vault-scrabble\\AI_Vault\\experiments\\M-680_corrected_local_runtime.json",
+      "sha256": "5b23aa6b890af49cf5942f0ab10aa31eb866e170c40b40ec46caff703b5701bb"
+    },
+    {
+      "bytes": 2391552,
+      "path": "mitsake\\.venv\\Lib\\site-packages\\scrabble_native\\scrabble_native.cp313-win_amd64.pyd",
+      "sha256": "c177a760de1ef942af51d2299ac4f5087d906e646afa82c4325f1bc464b16a8b"
+    },
+    {
+      "bytes": 40247202,
+      "path": ".tools\\macondo-cgp-bot-v0.13.9-cgo-1p2.exe",
+      "sha256": "7cae5b03766c291a93920b665a79f4739d152a55a9d3b2e58f86de6dcebf2169"
+    },
+    {
+      "bytes": 16197944,
+      "path": ".tools\\onnxruntime-v1.29.1\\onnxruntime-win-x64-1.29.1\\lib\\onnxruntime.dll",
+      "sha256": "69661b4cd486730c1b3daeff339bbedd5cb894658ccc88886474b815fbe23e8b"
+    },
+    {
+      "bytes": 81399353,
+      "path": ".tools\\macondo-v0.13.9\\macondo.exe",
+      "sha256": "25d0cca69144b2f309fdb80ae1d56c311f6a996b06c41b1c1bd52d2c8220e070"
+    },
+    {
+      "bytes": 128361169,
+      "path": ".tools\\macondo-v0.13.9\\data\\lexica\\NWL23.wmp",
+      "sha256": "214a46d74fb6540fec309c4181b14ebd8f1c019cec76d7373d3c412cb08fc187"
+    },
+    {
+      "bytes": 4719596,
+      "path": ".tools\\macondo-v0.13.9\\data\\lexica\\gaddag\\NWL23.kwg",
+      "sha256": "3e74af981fdd974e107283f686da0fe4b7ec84ad0d825d444330c338c33b91ba"
+    },
+    {
+      "bytes": 3667340,
+      "path": ".tools\\macondo-v0.13.9\\data\\lexica\\gaddag\\NWL23.klv2",
+      "sha256": "37dea945c29c3773eb4cd5a4117f3d3256c8b548cd3bf3b5ce8a219cb5e0a3fa"
+    },
+    {
+      "bytes": 2476609,
+      "path": "mitsake\\lexicons\\nwl23.txt",
+      "sha256": "fe303b9bee29cfe56415913e8c16bdc7c457631297bb1b74d242b16461dd540b"
+    }
+  ],
+  "games": 180,
+  "native_extension": "C:\\GitHub\\scrabble\\mitsake\\.venv\\Lib\\site-packages\\scrabble_native\\scrabble_native.cp313-win_amd64.pyd",
+  "native_extension_sha256": "c177a760de1ef942af51d2299ac4f5087d906e646afa82c4325f1bc464b16a8b",
+  "opponent": {
+    "bot_code": "SIMMING_BOT",
+    "helper_context_seconds": 12,
+    "helper_master_seed": "db4631ec4107cabeb55b5869592f9445dc65858ef3184f1b77919cd86a8eebfe",
+    "id": "macondo-simming",
+    "lexicon": "NWL23",
+    "macondo_version": "v0.13.9",
+    "threads": 1
+  },
+  "platform": "Windows-11-10.0.26200-SP0",
+  "prediction": {
+    "control_cap_ms": 500,
+    "exact_cap_ms": 1200,
+    "gamma": 1.0,
+    "max_worlds": 250000,
+    "particle_budget": 64,
+    "temperature": 6.0
+  },
+  "primary_family": "Belief state, rack inference, and hidden-information modeling",
+  "python_executable": "C:\\GitHub\\scrabble\\mitsake\\.venv\\Scripts\\python.exe",
+  "python_version": "3.13.14 (tags/v3.13.14:fd17997, Jun 10 2026, 13:03:48) [MSC v.1944 64 bit (AMD64)]",
+  "runtime_freeze_sha256": "70ed011ff767082abc4f69fc46cced9a330eba3004b658519f88dcb9abb60ba0",
+  "seed_range": [
+    20296238,
+    20296418
+  ],
+  "split_game_indices": {
+    "development": [
+      0,
+      60
+    ],
+    "heldout": [
+      120,
+      180
+    ],
+    "validation": [
+      60,
+      120
+    ]
+  },
+  "status": "FROZEN_PRE_COLLECTION"
+}

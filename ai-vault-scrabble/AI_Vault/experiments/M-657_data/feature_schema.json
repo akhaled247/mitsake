@@ -1,0 +1,366 @@
+{
+  "placement_heads": [
+    "own_next_placement",
+    "opponent_next_placement",
+    "own_placement_actor_eventual_win",
+    "opponent_placement_opponent_eventual_win"
+  ],
+  "scalar_features": [
+    "own_rack_A_fraction_of_distribution",
+    "own_rack_B_fraction_of_distribution",
+    "own_rack_C_fraction_of_distribution",
+    "own_rack_D_fraction_of_distribution",
+    "own_rack_E_fraction_of_distribution",
+    "own_rack_F_fraction_of_distribution",
+    "own_rack_G_fraction_of_distribution",
+    "own_rack_H_fraction_of_distribution",
+    "own_rack_I_fraction_of_distribution",
+    "own_rack_J_fraction_of_distribution",
+    "own_rack_K_fraction_of_distribution",
+    "own_rack_L_fraction_of_distribution",
+    "own_rack_M_fraction_of_distribution",
+    "own_rack_N_fraction_of_distribution",
+    "own_rack_O_fraction_of_distribution",
+    "own_rack_P_fraction_of_distribution",
+    "own_rack_Q_fraction_of_distribution",
+    "own_rack_R_fraction_of_distribution",
+    "own_rack_S_fraction_of_distribution",
+    "own_rack_T_fraction_of_distribution",
+    "own_rack_U_fraction_of_distribution",
+    "own_rack_V_fraction_of_distribution",
+    "own_rack_W_fraction_of_distribution",
+    "own_rack_X_fraction_of_distribution",
+    "own_rack_Y_fraction_of_distribution",
+    "own_rack_Z_fraction_of_distribution",
+    "own_rack_?_fraction_of_distribution",
+    "unseen_A_fraction_of_distribution",
+    "unseen_B_fraction_of_distribution",
+    "unseen_C_fraction_of_distribution",
+    "unseen_D_fraction_of_distribution",
+    "unseen_E_fraction_of_distribution",
+    "unseen_F_fraction_of_distribution",
+    "unseen_G_fraction_of_distribution",
+    "unseen_H_fraction_of_distribution",
+    "unseen_I_fraction_of_distribution",
+    "unseen_J_fraction_of_distribution",
+    "unseen_K_fraction_of_distribution",
+    "unseen_L_fraction_of_distribution",
+    "unseen_M_fraction_of_distribution",
+    "unseen_N_fraction_of_distribution",
+    "unseen_O_fraction_of_distribution",
+    "unseen_P_fraction_of_distribution",
+    "unseen_Q_fraction_of_distribution",
+    "unseen_R_fraction_of_distribution",
+    "unseen_S_fraction_of_distribution",
+    "unseen_T_fraction_of_distribution",
+    "unseen_U_fraction_of_distribution",
+    "unseen_V_fraction_of_distribution",
+    "unseen_W_fraction_of_distribution",
+    "unseen_X_fraction_of_distribution",
+    "unseen_Y_fraction_of_distribution",
+    "unseen_Z_fraction_of_distribution",
+    "unseen_?_fraction_of_distribution",
+    "actor_score_over_500_clipped",
+    "opponent_score_over_500_clipped",
+    "score_margin_over_500_clipped",
+    "absolute_margin_over_500_clipped",
+    "bag_count_over_100",
+    "hidden_opponent_rack_size_over_7",
+    "own_rack_size_over_7",
+    "board_tile_count_over_100",
+    "ply_over_120_clipped",
+    "consecutive_zero_turns_over_6",
+    "board_mean_row_over_14",
+    "board_mean_column_over_14",
+    "board_bounding_height_over_15",
+    "board_bounding_width_over_15",
+    "board_blanks_over_2",
+    "own_rack_blanks_over_2",
+    "unseen_vowel_fraction",
+    "unseen_blanks_over_2"
+  ],
+  "schema_version": 1,
+  "square_planes": [
+    "occupied_letter_A",
+    "occupied_letter_B",
+    "occupied_letter_C",
+    "occupied_letter_D",
+    "occupied_letter_E",
+    "occupied_letter_F",
+    "occupied_letter_G",
+    "occupied_letter_H",
+    "occupied_letter_I",
+    "occupied_letter_J",
+    "occupied_letter_K",
+    "occupied_letter_L",
+    "occupied_letter_M",
+    "occupied_letter_N",
+    "occupied_letter_O",
+    "occupied_letter_P",
+    "occupied_letter_Q",
+    "occupied_letter_R",
+    "occupied_letter_S",
+    "occupied_letter_T",
+    "occupied_letter_U",
+    "occupied_letter_V",
+    "occupied_letter_W",
+    "occupied_letter_X",
+    "occupied_letter_Y",
+    "occupied_letter_Z",
+    "occupied_blank",
+    "premium_DL",
+    "premium_TL",
+    "premium_DW",
+    "premium_TW",
+    "horizontal_crosscheck_A",
+    "horizontal_crosscheck_B",
+    "horizontal_crosscheck_C",
+    "horizontal_crosscheck_D",
+    "horizontal_crosscheck_E",
+    "horizontal_crosscheck_F",
+    "horizontal_crosscheck_G",
+    "horizontal_crosscheck_H",
+    "horizontal_crosscheck_I",
+    "horizontal_crosscheck_J",
+    "horizontal_crosscheck_K",
+    "horizontal_crosscheck_L",
+    "horizontal_crosscheck_M",
+    "horizontal_crosscheck_N",
+    "horizontal_crosscheck_O",
+    "horizontal_crosscheck_P",
+    "horizontal_crosscheck_Q",
+    "horizontal_crosscheck_R",
+    "horizontal_crosscheck_S",
+    "horizontal_crosscheck_T",
+    "horizontal_crosscheck_U",
+    "horizontal_crosscheck_V",
+    "horizontal_crosscheck_W",
+    "horizontal_crosscheck_X",
+    "horizontal_crosscheck_Y",
+    "horizontal_crosscheck_Z",
+    "vertical_crosscheck_A",
+    "vertical_crosscheck_B",
+    "vertical_crosscheck_C",
+    "vertical_crosscheck_D",
+    "vertical_crosscheck_E",
+    "vertical_crosscheck_F",
+    "vertical_crosscheck_G",
+    "vertical_crosscheck_H",
+    "vertical_crosscheck_I",
+    "vertical_crosscheck_J",
+    "vertical_crosscheck_K",
+    "vertical_crosscheck_L",
+    "vertical_crosscheck_M",
+    "vertical_crosscheck_N",
+    "vertical_crosscheck_O",
+    "vertical_crosscheck_P",
+    "vertical_crosscheck_Q",
+    "vertical_crosscheck_R",
+    "vertical_crosscheck_S",
+    "vertical_crosscheck_T",
+    "vertical_crosscheck_U",
+    "vertical_crosscheck_V",
+    "vertical_crosscheck_W",
+    "vertical_crosscheck_X",
+    "vertical_crosscheck_Y",
+    "vertical_crosscheck_Z",
+    "horizontal_anchor",
+    "vertical_anchor"
+  ],
+  "target_class_encoding": {
+    "actor_loss": 1,
+    "actor_win": 0,
+    "draw": 2
+  },
+  "tile_tokens": [
+    {
+      "features": [
+        "own_rack_count",
+        "public_unseen_count"
+      ],
+      "tile": "A"
+    },
+    {
+      "features": [
+        "own_rack_count",
+        "public_unseen_count"
+      ],
+      "tile": "B"
+    },
+    {
+      "features": [
+        "own_rack_count",
+        "public_unseen_count"
+      ],
+      "tile": "C"
+    },
+    {
+      "features": [
+        "own_rack_count",
+        "public_unseen_count"
+      ],
+      "tile": "D"
+    },
+    {
+      "features": [
+        "own_rack_count",
+        "public_unseen_count"
+      ],
+      "tile": "E"
+    },
+    {
+      "features": [
+        "own_rack_count",
+        "public_unseen_count"
+      ],
+      "tile": "F"
+    },
+    {
+      "features": [
+        "own_rack_count",
+        "public_unseen_count"
+      ],
+      "tile": "G"
+    },
+    {
+      "features": [
+        "own_rack_count",
+        "public_unseen_count"
+      ],
+      "tile": "H"
+    },
+    {
+      "features": [
+        "own_rack_count",
+        "public_unseen_count"
+      ],
+      "tile": "I"
+    },
+    {
+      "features": [
+        "own_rack_count",
+        "public_unseen_count"
+      ],
+      "tile": "J"
+    },
+    {
+      "features": [
+        "own_rack_count",
+        "public_unseen_count"
+      ],
+      "tile": "K"
+    },
+    {
+      "features": [
+        "own_rack_count",
+        "public_unseen_count"
+      ],
+      "tile": "L"
+    },
+    {
+      "features": [
+        "own_rack_count",
+        "public_unseen_count"
+      ],
+      "tile": "M"
+    },
+    {
+      "features": [
+        "own_rack_count",
+        "public_unseen_count"
+      ],
+      "tile": "N"
+    },
+    {
+      "features": [
+        "own_rack_count",
+        "public_unseen_count"
+      ],
+      "tile": "O"
+    },
+    {
+      "features": [
+        "own_rack_count",
+        "public_unseen_count"
+      ],
+      "tile": "P"
+    },
+    {
+      "features": [
+        "own_rack_count",
+        "public_unseen_count"
+      ],
+      "tile": "Q"
+    },
+    {
+      "features": [
+        "own_rack_count",
+        "public_unseen_count"
+      ],
+      "tile": "R"
+    },
+    {
+      "features": [
+        "own_rack_count",
+        "public_unseen_count"
+      ],
+      "tile": "S"
+    },
+    {
+      "features": [
+        "own_rack_count",
+        "public_unseen_count"
+      ],
+      "tile": "T"
+    },
+    {
+      "features": [
+        "own_rack_count",
+        "public_unseen_count"
+      ],
+      "tile": "U"
+    },
+    {
+      "features": [
+        "own_rack_count",
+        "public_unseen_count"
+      ],
+      "tile": "V"
+    },
+    {
+      "features": [
+        "own_rack_count",
+        "public_unseen_count"
+      ],
+      "tile": "W"
+    },
+    {
+      "features": [
+        "own_rack_count",
+        "public_unseen_count"
+      ],
+      "tile": "X"
+    },
+    {
+      "features": [
+        "own_rack_count",
+        "public_unseen_count"
+      ],
+      "tile": "Y"
+    },
+    {
+      "features": [
+        "own_rack_count",
+        "public_unseen_count"
+      ],
+      "tile": "Z"
+    },
+    {
+      "features": [
+        "own_rack_count",
+        "public_unseen_count"
+      ],
+      "tile": "?"
+    }
+  ]
+}

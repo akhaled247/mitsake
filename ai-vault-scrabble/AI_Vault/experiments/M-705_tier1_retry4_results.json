@@ -1,0 +1,49 @@
+{
+  "amendment_05_sha256": "edac721ab418b6cd5bcf08d2dc05ec7ad244dc02597c0826319744b65837b9bf",
+  "checks": {
+    "focused_tests": true,
+    "native_extension": true,
+    "no_collection_started": true,
+    "panel_cli_help": true,
+    "python_compilation": false
+  },
+  "compile_return_code": 1,
+  "compile_stderr": "Sorry: IndentationError: unexpected indent (scripts/m705_freeze.py, line 39)",
+  "expected_focused_test_count": 9,
+  "experiment_id": "M705",
+  "focused_test_count": 9,
+  "native_extension_path": "C:\\GitHub\\scrabble\\mitsake\\.venv\\Lib\\site-packages\\scrabble_native\\scrabble_native.cp313-win_amd64.pyd",
+  "native_extension_sha256": "7f1a50d2d0f91251c63b2440a79d97d8d95a35aecc67606215df9bd66f73169c",
+  "panel_help_return_code": 0,
+  "panel_help_sha256": "0afc4fb624cf391393caf3790c13160672c8782ff4a26e8d6f7444dc33c9193f",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "python_executable": "C:\\GitHub\\scrabble\\mitsake\\.venv\\Scripts\\python.exe",
+  "python_version": "3.13.14 (tags/v3.13.14:fd17997, Jun 10 2026, 13:03:48) [MSC v.1944 64 bit (AMD64)]",
+  "result_sha256": "f408f0b41a71433c678b1a251fd8da4670273b309638f6e4af022006554e1227",
+  "retry3_result_sha256": "c6cc38ab88dd3e75e192f2a32f4acd1ec41f44c07ed768402d72cac62eec22fc",
+  "seed_frames": {
+    "macondo-hasty": [
+      20296538,
+      20296577
+    ],
+    "macondo-simming": [
+      20296578,
+      20296617
+    ]
+  },
+  "stale_freeze_sha256": "e0affa830b2970b766dcb518d25095872ca1c9a60ff2746d45ad8b41becad32e",
+  "status": "FAIL",
+  "test_command": [
+    "C:\\GitHub\\scrabble\\mitsake\\.venv\\Scripts\\python.exe",
+    "-m",
+    "pytest",
+    "--tb=line",
+    "--override-ini",
+    "addopts=",
+    "-q",
+    "tests/test_m705_model.py",
+    "tests/test_m696_cross_profile.py"
+  ],
+  "test_log_sha256": "ee6be3245ce9107821f39a489be9855774ff3f25c2b4a0200f2e2e80e0597a1d",
+  "test_return_code": 0
+}

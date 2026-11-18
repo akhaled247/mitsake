@@ -1,0 +1,79 @@
+{
+  "experiment": "M672",
+  "stage": "confirm",
+  "sources_verified": true,
+  "arms": {
+    "control": {
+      "checks": {
+        "game_count": true,
+        "experiment_id": true,
+        "seed_coverage": true,
+        "terminal_games": true,
+        "panel_not_truncated": true,
+        "arm_config": true,
+        "common_clock": true,
+        "search_settings": true,
+        "hidden_info_and_policy": true,
+        "score_guard": true,
+        "no_added_deadline": true,
+        "opponent": true,
+        "run_return_code": true,
+        "turn_log_present": true,
+        "clean_console": true
+      },
+      "console_error_matches": {
+        "error": 0,
+        "failed": 0,
+        "failure": 0,
+        "timeout": 0,
+        "panic": 0,
+        "traceback": 0
+      },
+      "passed": true
+    },
+    "treatment": {
+      "checks": {
+        "game_count": true,
+        "experiment_id": true,
+        "seed_coverage": true,
+        "terminal_games": true,
+        "panel_not_truncated": true,
+        "arm_config": true,
+        "common_clock": true,
+        "search_settings": true,
+        "hidden_info_and_policy": true,
+        "score_guard": true,
+        "no_added_deadline": true,
+        "opponent": true,
+        "run_return_code": true,
+        "turn_log_present": true,
+        "clean_console": true
+      },
+      "console_error_matches": {
+        "error": 0,
+        "failed": 0,
+        "failure": 0,
+        "timeout": 0,
+        "panic": 0,
+        "traceback": 0
+      },
+      "passed": true
+    }
+  },
+  "combined_wall_seconds": 1799.404,
+  "combined_wall_cap_seconds": 14400,
+  "run_manifest_valid": true,
+  "integrity_passed": true,
+  "panel_hashes": {
+    "control": {
+      "panel_sha256": "92d2e52ac6b3fb11d98318592307bbb1ef29131cdc47dfecb3f87c48bc216d4b",
+      "turns_sha256": "d60045729057c72d49cf30e90254a1b5efd51d334e632c25c4532735ee08ea4b",
+      "console_sha256": "9fc3ba2722548c4434b9dd6ebd1fa26c13ccd6c97386e50332d6858ac3e695c7"
+    },
+    "treatment": {
+      "panel_sha256": "256471bfb214a351a01bd34287a0fd9ab8b2855eb76fa4c2a660a1ed948ce042",
+      "turns_sha256": "895ff14d064403b59974fb368de04a48c33836242b11c5983e9e1b2674d069f0",
+      "console_sha256": "cc2fcb21d54e4d020e19b71f57bb7e4ce23f7222f9802af96b695ce6733c647a"
+    }
+  }
+}

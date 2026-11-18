@@ -1,0 +1,70 @@
+{
+  "experiment": "M700",
+  "evidence_class": "no-seed local runtime feasibility; not competitive strength evidence",
+  "lexicon": "NWL23",
+  "local_deals": [7000101, 7000102],
+  "positions": ["reachable random-play roots at plies 0, 2, and 5"],
+  "initial_unfilled_candidate_union": {
+    "control": {"pool": "equity", "candidates": 6, "trials": 4},
+    "treatment": {"pool": "equity4_score8", "candidates": 12, "trials": 2},
+    "rows": [
+      {"seed":7000101,"ply":0,"legal":592,"control_full":24,"control_ms":1371.4,"treatment_width":8,"treatment_full":16,"treatment_ms":158.43},
+      {"seed":7000101,"ply":2,"legal":331,"control_full":24,"control_ms":178.92,"treatment_width":8,"treatment_full":16,"treatment_ms":263.28},
+      {"seed":7000101,"ply":5,"legal":370,"control_full":24,"control_ms":247.14,"treatment_width":12,"treatment_full":24,"treatment_ms":229.85},
+      {"seed":7000102,"ply":0,"legal":272,"control_full":24,"control_ms":240.24,"treatment_width":8,"treatment_full":16,"treatment_ms":187.79},
+      {"seed":7000102,"ply":2,"legal":353,"control_full":24,"control_ms":256.60,"treatment_width":9,"treatment_full":18,"treatment_ms":174.58},
+      {"seed":7000102,"ply":5,"legal":494,"control_full":24,"control_ms":304.39,"treatment_width":8,"treatment_full":16,"treatment_ms":206.12}
+    ],
+    "all_cap_hits": 0,
+    "all_fallback_trials": 0,
+    "all_chosen_moves_legal": true,
+    "interpretation": "Deduplication reduced the treatment rollout count to 16-24 against control 24; candidate action support was wider on every sampled root, but compute was no longer matched."
+  },
+  "fill_to_12_equal_trial_count": {
+    "control": {"pool":"equity","candidates":6,"trials":4,"calls_per_root":24},
+    "treatment": {"pool":"equity4_score8_fill12","candidates":12,"trials":2,"calls_per_root":24},
+    "warmed_root_count": 5,
+    "control_total_wall_ms": 1170.0,
+    "treatment_total_wall_ms": 4139.7,
+    "treatment_control_wall_ratio": 3.5382,
+    "full_trials_each_arm_per_root": 24,
+    "cap_hits": 0,
+    "fallbacks": 0,
+    "interpretation": "Equal trial counts do not represent equal CPU work; treatment took 3.54x as long on warmed local roots."
+  },
+  "attempted_wall_calibration": {
+    "control": {"pool":"equity","candidates":6,"trials":16,"nominal_calls":96},
+    "treatment": {"pool":"equity4_score8_fill12","candidates":12,"trials":2,"nominal_calls":24},
+    "warmed_root_count": 5,
+    "control_total_wall_ms": 4148.2,
+    "treatment_total_wall_ms": 4277.6,
+    "treatment_control_wall_ratio": 1.0312,
+    "all_calls_completed": true,
+    "decision_cap_ms": 6000
+  },
+  "wall_calibration_blocker": {
+    "fixture_seed": 7000204,
+    "control": {"pool":"equity","candidates":6,"trials":16,"expected_full_trials":96,"observed_full_trials":41,"observed_wall_ms":8068.06,"decision_cap_ms":6000,"test_status":"FAIL_CLOSED"},
+    "note": "The nominally matched settings exceeded the registered per-decision cap on a separate deterministic fixture; the cap is not reliably feasible across states."
+  },
+  "fixed_eight_support": {
+    "control": {"pool":"equity","candidates":6,"trials":4,"calls_per_root":24},
+    "treatment": {"pool":"equity4_score4_fill8","candidates":8,"trials":3,"calls_per_root":24},
+    "warmed_root_count": 5,
+    "control_total_wall_ms": 1170.0,
+    "treatment_total_wall_ms": 4139.7,
+    "treatment_control_wall_ratio": 3.5382,
+    "all_full_trials_completed": true,
+    "all_cap_hits": 0,
+    "all_fallbacks": 0,
+    "all_chosen_moves_legal": true
+  },
+  "external_seed_reservation": "none",
+  "proposed_seed_ranges_retired_unused": {"macondo-hasty":[20296458,20296477],"macondo-simming":[20296478,20296497]},
+  "next_fresh_macondo_seed": 20296458,
+  "tier1": {
+    "initial_attempt": "FAIL: 6x16 control completed 41/96 full trials at 8,068ms on seed 7000204 fixture; artifact M-700_tier1_results.json",
+    "retry1": "PASS: three focused tests and cargo check; artifact M-700_tier1_retry1_results.json"
+  },
+  "conclusion": "No feasible compute-matched broad-support strength court was established within the registered per-decision cap. Strategic strength hypothesis remains untested; do not promote or infer a strategic effect."
+}

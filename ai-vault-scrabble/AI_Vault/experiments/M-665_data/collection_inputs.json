@@ -1,0 +1,33 @@
+{
+  "cap_seconds": 3600.0,
+  "experiment_id": "M-665",
+  "seed_derivation": "base64url(SHA256(UTF8('M665:game-seed:<decimal-id>'))) without padding",
+  "splits": {
+    "development": {
+      "config_file": {
+        "path": "ai-vault-scrabble/AI_Vault/experiments/M-665_data/development/autoplay.config.json",
+        "sha256": "26bd697eb009277805d1db5f194182a3bb6fcd401948037ab068ef51511b4f6f"
+      },
+      "seed_count": 400,
+      "seed_file": {
+        "path": "ai-vault-scrabble/AI_Vault/experiments/M-665_data/development/seeds.txt",
+        "sha256": "b102f65fe1e0eca703964987ba425487d2f4052eab5b79f9e4812d7900875149"
+      },
+      "seed_start": 20295028
+    },
+    "heldout": {
+      "config_file": {
+        "path": "ai-vault-scrabble/AI_Vault/experiments/M-665_data/heldout/autoplay.config.json",
+        "sha256": "36b9744bf1d9dc28e5c118edf5ac3cce3a95335262a174ccc4e65215a819fbd9"
+      },
+      "seed_count": 600,
+      "seed_file": {
+        "path": "ai-vault-scrabble/AI_Vault/experiments/M-665_data/heldout/seeds.txt",
+        "sha256": "f2681a25469395508bb37c62ab73de7c660f1f36288fa06da8ed7a0643bc76b4"
+      },
+      "seed_start": 20295428
+    }
+  },
+  "status": "PREPARED_NOT_COLLECTED",
+  "threads": 8
+}

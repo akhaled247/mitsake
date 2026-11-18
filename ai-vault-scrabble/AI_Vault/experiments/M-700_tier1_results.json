@@ -1,0 +1,37 @@
+{
+  "cargo_check_command": [
+    "cargo",
+    "check",
+    "--manifest-path",
+    "scrabble_native/Cargo.toml"
+  ],
+  "cargo_check_output_sha256": "4a6008d756ac214a4e39a5710a97f11988aacfb14999109089a9bb773effa27e",
+  "cargo_check_return_code": 0,
+  "checks": [
+    "fill-to-12 support width, deterministic ordering, seed-action preservation",
+    "native control and treatment legality and full preregistered trial counts",
+    "Rust crate compilation"
+  ],
+  "expected_focused_test_count": 2,
+  "experiment": "M700",
+  "focused_test_command": [
+    "C:\\GitHub\\scrabble\\mitsake\\.venv\\Scripts\\python.exe",
+    "-m",
+    "pytest",
+    "--tb=line",
+    "--override-ini",
+    "addopts=",
+    "-q",
+    "tests/test_m700_broad_root_support.py"
+  ],
+  "focused_test_count": 1,
+  "focused_test_log_sha256": "93e4e21149150f8178f810dc45878073b037ff24b894c991160d1fc8da9d6cfd",
+  "focused_test_return_code": 1,
+  "native_extension_path": "C:\\GitHub\\scrabble\\mitsake\\.venv\\Lib\\site-packages\\scrabble_native\\scrabble_native.cp313-win_amd64.pyd",
+  "native_extension_sha256": "b8cfbf382db3dbe8100e85c372a519d2dfb25796ad86eb51ac2246adb432dd2c",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "python_executable": "C:\\GitHub\\scrabble\\mitsake\\.venv\\Scripts\\python.exe",
+  "python_version": "3.13.14 (tags/v3.13.14:fd17997, Jun 10 2026, 13:03:48) [MSC v.1944 64 bit (AMD64)]",
+  "result_sha256": "d9ff85c018afd2ae93bf4cadf031687368eeee0c2d23ce2ef8740849e90bf7ff",
+  "status": "FAIL"
+}

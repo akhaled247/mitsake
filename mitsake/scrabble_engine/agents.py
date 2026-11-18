@@ -35,6 +35,7 @@ from .search_sampling import (
 from .search_stats import SearchStats
 from .opponent_belief import (
     RackPosterior,
+    phase_conditioned_action_temperature,
     update_draw_conditioned_rack_posterior,
     update_persistent_rack_posterior,
     update_rack_posterior,
@@ -146,12 +147,15 @@ def _rank_search_candidates(
             merged.append(move)
         return sorted(merged, key=equity_key, reverse=True)
     if candidate_pool in (
+        "equity4_score4_fill8",
         "equity4_score8",
         "equity4_score8_budget96",
         "equity4_score8_capfill",
+        "equity4_score8_fill12",
     ):
+        score_width = 4 if candidate_pool == "equity4_score4_fill8" else 8
         by_equity = sorted(plays, key=equity_key, reverse=True)[:4]
-        by_score = sorted(plays, key=lambda move: (move.score, tie_key(move)), reverse=True)[:8]
+        by_score = sorted(plays, key=lambda move: (move.score, tie_key(move)), reverse=True)[:score_width]
         seen: set[int] = set()
         merged: list[Move] = []
         for move in by_equity + by_score:
@@ -160,6 +164,16 @@ def _rank_search_candidates(
                 continue
             seen.add(cid)
             merged.append(move)
+        target_width = 8 if candidate_pool == "equity4_score4_fill8" else 12
+        if candidate_pool in ("equity4_score8_fill12", "equity4_score4_fill8") and len(merged) < min(target_width, len(plays)):
+            for move in sorted(plays, key=equity_key, reverse=True):
+                cid = stable_candidate_id(move)
+                if cid in seen:
+                    continue
+                seen.add(cid)
+                merged.append(move)
+                if len(merged) >= min(target_width, len(plays)):
+                    break
         return sorted(merged, key=equity_key, reverse=True)
     if candidate_pool == "strategic_action_abstraction":
         discovery_cap = min(4 * candidates, len(plays))
@@ -348,7 +362,7 @@ class SearchAgent:
         search_decision_deadline_reserve_ms: float = 0.0,
         total_decision_deadline_ms: float | None = None,
     ) -> None:
-        if reply_eval not in ("max_score", "max_equity", "level5_mix", "equity_softmax_all", "equity_softmax_stream"):
+        if reply_eval not in ("max_score", "max_equity", "level5_mix", "equity_softmax_all", "equity_softmax_stream", "equity_softmax_phase_stream", "equity_softmax_hasty_stream", "equity_softmax_simming_stream", "minimax_regret"):
             raise ValueError(reply_eval)
         if not 0 <= exact_endgame_tile_threshold <= 14:
             raise ValueError(exact_endgame_tile_threshold)
@@ -357,6 +371,8 @@ class SearchAgent:
         if candidate_pool not in (
             "equity", "equity_score_union", "equity4_score8", "equity4_score8_budget96",
             "equity4_score8_capfill", "equity_score_union_capfill",
+            "equity4_score8_fill12",
+            "equity4_score4_fill8",
             "strategic_action_abstraction"
         ):
             raise ValueError(candidate_pool)
@@ -373,16 +389,19 @@ class SearchAgent:
             "observed_play_softmax_native_budgeted_posterior",
             "observed_play_softmax_gaddag_posterior",
             "observed_play_softmax_adaptive_gaddag_posterior",
+            "observed_play_softmax_phase_budgeted_posterior",
         ):
             raise ValueError(opponent_rack_model)
         if opponent_rack_model != "uniform" and rollout_depth != 2:
             raise ValueError("observed-play rack models require rollout_depth=2")
         if rollout_depth == 2 and (
-            reply_eval not in ("max_score", "level5_mix", "equity_softmax_all", "equity_softmax_stream") or rollout_utility != "legacy"
+            reply_eval not in ("max_score", "level5_mix", "equity_softmax_all", "equity_softmax_stream", "equity_softmax_phase_stream", "equity_softmax_hasty_stream", "equity_softmax_simming_stream", "minimax_regret") or rollout_utility != "legacy"
         ):
             raise ValueError(
                 "depth-2 rollout requires legacy utility and a supported depth-2 reply policy"
             )
+        if reply_eval == "minimax_regret" and rollout_depth != 2:
+            raise ValueError("minimax_regret requires rollout_depth=2")
         if equity_lead_floor is not None and rollout_depth != 1:
             raise ValueError("equity_lead_floor requires rollout_depth=1")
         if equity_reply_scope not in ("all", "narrow"):
@@ -587,7 +606,7 @@ class SearchAgent:
             or depth2_trial_rebalance_top_k > 0
         ):
             raise ValueError("equity_softmax_all requires the serial EX-182 depth-2 court")
-        if reply_eval == "equity_softmax_stream" and (
+        if reply_eval in ("equity_softmax_stream", "equity_softmax_phase_stream", "equity_softmax_hasty_stream", "equity_softmax_simming_stream") and (
             rollout_depth != 2
             or candidate_pool != "equity_score_union"
             or depth2_inner_eval != "score"
@@ -603,14 +622,14 @@ class SearchAgent:
             or depth2_pure_trials
             or depth2_trial_rebalance_top_k > 0
         ):
-            raise ValueError("equity_softmax_stream requires the serial EX-182 depth-2 court")
+            raise ValueError(f"{reply_eval} requires the serial EX-182 depth-2 court")
         if depth2_pure_trials and rollout_depth != 2:
             raise ValueError("depth2_pure_trials requires rollout_depth=2")
         if depth2_pure_trials and (
             depth2_sequential_halving or depth2_stop99 or depth2_peg1_worlds or pair_trial_samples
         ):
             raise ValueError("depth2_pure_trials is incompatible with other depth-2 allocators")
-        if depth2_objective not in ("spread", "win_prob", "empirical_win_prob", "cvar25", "despot", "despot_bound", "imm_backup"):
+        if depth2_objective not in ("spread", "win_prob", "empirical_win_prob", "cvar25", "margin_cvar25", "despot", "despot_bound", "imm_backup"):
             raise ValueError(depth2_objective)
         if depth2_transition not in ("legacy", "legal_state"):
             raise ValueError(depth2_transition)
@@ -902,6 +921,13 @@ class SearchAgent:
             or search_depth2_allocator != "uniform"
         ):
             raise ValueError("depth2_objective=cvar25 requires depth 2, at least 16 trials, and uniform allocation")
+        if depth2_objective == "margin_cvar25" and (
+            rollout_depth != 2 or trials < 16 or candidates < 2
+            or depth2_sequential_halving or depth2_stop99 or depth2_pure_trials
+            or pair_trial_samples or depth2_trial_rebalance_top_k > 0
+            or search_depth2_allocator != "uniform"
+        ):
+            raise ValueError("depth2_objective=margin_cvar25 requires depth 2, at least 16 trials, and uniform allocation")
         if depth2_objective in ("despot", "despot_bound") and (
             rollout_depth != 2 or trials < 1 or depth2_inner_eval != "score"
             or depth2_transition != "legacy" or opponent_rack_model != "uniform"
@@ -947,6 +973,7 @@ class SearchAgent:
         self.exact_endgame_root_order = int(exact_endgame_root_order)
         self.opponent_rack_model = opponent_rack_model
         self.reply_eval = reply_eval
+        self.last_m695_stats: dict = {}
         self.rollout_utility = rollout_utility
         self.pair_trial_samples = pair_trial_samples
         self.isolated_trial_sampling = isolated_trial_sampling
@@ -1132,6 +1159,9 @@ class SearchAgent:
         self.cumulative_cvar_active_decisions = 0
         self.cumulative_cvar_eligible_candidates = 0
         self.cumulative_cvar_mean_fallback_decisions = 0
+        self.cumulative_cvar_state_bands = {"lead": 0, "deficit": 0, "parity": 0}
+        self.cumulative_cvar_lower_active_decisions = 0
+        self.cumulative_cvar_upper_active_decisions = 0
         self.cumulative_imm_backup_active_decisions = 0
         self.cumulative_imm_backup_fallback_decisions = 0
         self.cumulative_imm_backup_candidate_coverage = [0] * 12
@@ -1166,6 +1196,8 @@ class SearchAgent:
         self._belief_previous_view: PublicView | None = None
         self._belief_previous_move: Move | None = None
         self._current_rack_posterior: RackPosterior | None = None
+        self.cumulative_phase_posterior_t3 = 0
+        self.cumulative_phase_posterior_t6 = 0
         self.last_stats: SearchStats | None = None
 
     @staticmethod
@@ -1206,6 +1238,14 @@ class SearchAgent:
         self.cumulative_cvar_active_decisions += int(stats.cvar_active)
         self.cumulative_cvar_eligible_candidates += int(stats.cvar_eligible_candidates)
         self.cumulative_cvar_mean_fallback_decisions += int(stats.cvar_mean_fallback)
+        if stats.cvar_state_band == 1:
+            self.cumulative_cvar_state_bands["lead"] += 1
+        elif stats.cvar_state_band == -1:
+            self.cumulative_cvar_state_bands["deficit"] += 1
+        elif stats.cvar_state_band == 2:
+            self.cumulative_cvar_state_bands["parity"] += 1
+        self.cumulative_cvar_lower_active_decisions += int(stats.cvar_lower_active)
+        self.cumulative_cvar_upper_active_decisions += int(stats.cvar_upper_active)
         self.cumulative_imm_backup_active_decisions += int(stats.imm_backup_active)
         self.cumulative_imm_backup_fallback_decisions += int(stats.imm_backup_fallback)
         for index, coverage in enumerate(stats.imm_backup_candidate_coverage[:12]):
@@ -1410,23 +1450,25 @@ class SearchAgent:
         return (
             rust_engine_enabled()
             and self.rollout_depth in (1, 2, 4)
-            and (self.reply_eval not in ("equity_softmax_all", "equity_softmax_stream") or self.rollout_depth == 2)
+            and (self.reply_eval not in ("equity_softmax_all", "equity_softmax_stream", "equity_softmax_phase_stream", "equity_softmax_hasty_stream", "equity_softmax_simming_stream") or self.rollout_depth == 2)
             and pair_ok
             and not self.isolated_trial_sampling
             and not self.equity_reply_flip
-            and self.reply_eval in ("max_score", "equity_softmax_all", "equity_softmax_stream")
+            and self.reply_eval in ("max_score", "equity_softmax_all", "equity_softmax_stream", "equity_softmax_phase_stream", "equity_softmax_hasty_stream", "equity_softmax_simming_stream")
             and self.rollout_utility == "legacy"
             and not self.decision_trace
             and self.equity_lead_floor is None
             and self.candidate_pool in (
                 "equity", "equity_score_union", "equity4_score8", "equity4_score8_budget96",
                 "equity4_score8_capfill", "equity_score_union_capfill",
+                "equity4_score8_fill12", "equity4_score4_fill8",
                 "strategic_action_abstraction"
             )
         )
 
     def choose(self, view: PublicView) -> Move:
         full_decision_started = time.perf_counter()
+        self.last_m695_stats = {}
         initial_decision_index = self.decision_index
         decision_started = (
             time.perf_counter() if self.total_decision_deadline_ms is not None else None
@@ -1498,17 +1540,30 @@ class SearchAgent:
             "observed_play_softmax_native_budgeted_posterior",
             "observed_play_softmax_gaddag_posterior",
             "observed_play_softmax_adaptive_gaddag_posterior",
+            "observed_play_softmax_phase_budgeted_posterior",
         ):
             posterior_rng = random.Random(
                 mix_seed(self._search_seed, self.decision_index, 0x0279)
             )
+            temperature = (
+                phase_conditioned_action_temperature(
+                    self._belief_previous_view, self._belief_previous_move, view
+                )
+                if self.opponent_rack_model == "observed_play_softmax_phase_budgeted_posterior"
+                else 3.0
+            )
+            if self.opponent_rack_model == "observed_play_softmax_phase_budgeted_posterior":
+                if temperature == 6.0:
+                    self.cumulative_phase_posterior_t6 += 1
+                else:
+                    self.cumulative_phase_posterior_t3 += 1
             self._current_rack_posterior = update_rack_posterior(
                 self._belief_previous_view,
                 self._belief_previous_move,
                 view,
                 rng=posterior_rng,
                 particle_budget=64,
-                temperature=3.0,
+                temperature=temperature,
                 normalized_softmax=True,
                 batch_normalized_softmax=True,
                 gaddag_movegen=self.opponent_rack_model in (
@@ -1534,16 +1589,23 @@ class SearchAgent:
                         "observed_play_softmax_budgeted_posterior",
                         "observed_play_softmax_budgeted_chunk4_posterior",
                         "observed_play_softmax_native_budgeted_posterior",
+                        "observed_play_softmax_phase_budgeted_posterior",
                     )
                     else None
                 ),
                 inference_batch_size=(
-                    64 if self.opponent_rack_model == "observed_play_softmax_native_budgeted_posterior"
+                    64 if self.opponent_rack_model in (
+                        "observed_play_softmax_native_budgeted_posterior",
+                        "observed_play_softmax_phase_budgeted_posterior",
+                    )
                     else 4 if self.opponent_rack_model == "observed_play_softmax_budgeted_chunk4_posterior"
                     else 1
                 ),
                 deadline_aware_batch=self.opponent_rack_model
-                == "observed_play_softmax_native_budgeted_posterior",
+                in (
+                    "observed_play_softmax_native_budgeted_posterior",
+                    "observed_play_softmax_phase_budgeted_posterior",
+                ),
             )
         else:
             self._current_rack_posterior = None
@@ -1766,7 +1828,7 @@ class SearchAgent:
                 "depth2_objective=win_prob requires the rust depth-2 court "
                 "(SCRABBLE_ENGINE=rust, reply_eval=max_score, rollout_utility=legacy)"
             )
-        if self.depth2_objective == "cvar25" and not self._rust_rollout_eligible():
+        if self.depth2_objective in ("cvar25", "margin_cvar25") and not self._rust_rollout_eligible():
             raise ValueError(
                 "depth2_objective=cvar25 requires the rust depth-2 court "
                 "(SCRABBLE_ENGINE=rust, reply_eval=max_score, rollout_utility=legacy)"
@@ -1887,7 +1949,22 @@ class SearchAgent:
                 _sample_tiles(view.unseen, view.opponent_rack_size, self.rng)
                 for _ in range(depth2_trials_per_root)
             ]
-        if rollout_depth == 1 and self.equity_reply_flip:
+        if rollout_depth == 2 and self.reply_eval == "minimax_regret":
+            from .robust_reply_online import choose_minimax_regret_reply
+
+            remaining_ms = max(
+                1.0,
+                self.rollout_depth_ms_cap - (time.perf_counter() - started) * 1000.0,
+            )
+            best, self.last_m695_stats = choose_minimax_regret_reply(
+                view,
+                ranked,
+                seed=self._search_seed,
+                decision_index=self.decision_index,
+                budget_ms=remaining_ms,
+                sampler=_sample_tiles,
+            )
+        elif rollout_depth == 1 and self.equity_reply_flip:
             best = self._evaluate_equity_reply_flip(view, ranked, trial_samples, decision_seed, stats)
         elif rollout_depth == 1:
             equity_value: float | None = None
@@ -1972,7 +2049,7 @@ class SearchAgent:
                     formula=_utility_formula(self.reply_eval, self.rollout_utility),
                     trial_count=self.trials,
                 )
-        else:
+        elif self.reply_eval != "minimax_regret":
             best = self._evaluate_depth2(
                 view,
                 ranked,
@@ -2140,6 +2217,7 @@ class SearchAgent:
                         started=started,
                         cap_ms=self.rollout_depth_ms_cap,
                         reply_eval=self.reply_eval,
+                        depth2_reply_tau=self.depth2_reply_tau,
                         margin_bias=margin_bias,
                     )
                 except (Exception, IllegalMove) as exc:
@@ -2612,18 +2690,31 @@ def _max_score_play(plays: list[Move]) -> Move | None:
     return max(plays, key=lambda item: (item.score, tie_key(item)))
 
 
+def _depth2_reply_temperature(reply_eval: str, projected_reply_bag: int, configured_tau: float) -> float:
+    if reply_eval == "equity_softmax_hasty_stream":
+        return 2.0
+    if reply_eval == "equity_softmax_simming_stream":
+        return 6.0
+    if reply_eval == "equity_softmax_phase_stream":
+        return 6.0 if projected_reply_bag >= 10 else 4.0
+    if reply_eval == "equity_softmax_all":
+        return 4.0
+    return float(configured_tau)
+
+
 def _opponent_reply_after_our_move(
     after,
     sampled: list[Tile],
     lexicon,
     *,
     reply_eval: str,
+    reply_temperature: float = 4.0,
     rng: random.Random,
     stats: SearchStats,
 ) -> tuple[Move | None, int]:
     """Choose the opponent's ply-1 reply under the configured policy."""
     reply_started = time.perf_counter()
-    if reply_eval in ("level5_mix", "equity_softmax_all", "equity_softmax_stream"):
+    if reply_eval in ("level5_mix", "equity_softmax_all", "equity_softmax_stream", "equity_softmax_phase_stream", "equity_softmax_hasty_stream", "equity_softmax_simming_stream"):
         reply_plays = generate_plays(after, sampled, lexicon)
         stats.reply_seconds += time.perf_counter() - reply_started
         stats.opponent_reply_generations += 1
@@ -2651,7 +2742,7 @@ def _opponent_reply_after_our_move(
         else:
             utilities = [equity(after, sampled, play, lexicon_name=lexicon.name) for play in reply_plays]
             maximum = max(utilities)
-            weights = [math.exp((value - maximum) / 4.0) for value in utilities]
+            weights = [math.exp((value - maximum) / reply_temperature) for value in utilities]
             threshold = rng.random() * sum(weights)
             pick = len(reply_plays) - 1
             for index, weight in enumerate(weights):
@@ -2687,6 +2778,7 @@ def _depth2_trial_value(
     started: float,
     cap_ms: float,
     reply_eval: str = "max_score",
+    depth2_reply_tau: float = 10.0,
     margin_bias: float = 0.0,
 ) -> tuple[float, bool]:
     """One full depth-2 trial. ``(value, False)`` means the cap discarded it.
@@ -2707,6 +2799,11 @@ def _depth2_trial_value(
         sampled,
         view.lexicon,
         reply_eval=reply_eval,
+        reply_temperature=_depth2_reply_temperature(
+            reply_eval,
+            view.bag_count - min(len(move.placements), view.bag_count),
+            depth2_reply_tau,
+        ),
         rng=rng,
         stats=stats,
     )

@@ -1,0 +1,13 @@
+﻿# Post-M701 three-family research slate
+
+M701 found weak early-to-late per-action cost-rank repeatability (median Spearman 0.25), with a disclosed native warm-up protocol deviation. A cost scheduler driven by these first four trials is unsupported. The next experiment is selected from distinct mechanism families; M701's roots are retired and cannot tune a candidate.
+
+| Candidate family | Falsifiable next hypothesis | Information value | Potential strength impact | Cost and uncertainty |
+|---|---|---|---|---|
+| Opponent action or reply policy | A small, frozen mixture of independently calibrated Macondo reply profiles reduces action regret versus the current max-score reply model on public roots, at equal wall budget. | High: isolates policy mismatch from compute and rack belief; M700/701 show equal trial counts and cheap scheduling assumptions are unsafe. | High, especially if HASTY and SIMMING induce different defensive replies. | Moderate data and harness cost; uncertainty moderate; needs public-only held-out roots and profile-separated reporting. |
+| Search structure and endgame solving | Selective continuation triggered by root-action value overlap and exact tactical reply bounds improves best-action stability per fixed wall cap over uniform depth-2 trials. | High: directly tests whether the current shallow rollout decomposition is the main strategic limitation. | High, but feasibility uncertain after M699's exact DAG cap and M700's broad-support slowdown. | High implementation/verification cost; high uncertainty; start with a deterministic controlled-position fixture. |
+| Evaluation, utility, and learned value/policy models | Score-margin-conditioned win-probability ranking changes action choice in close late games and improves exact/strong-reference regret over equity ranking. | Medium-high: tests the objective itself rather than spending more search. | Potentially high where score and tile-out timing dominate. | Moderate data/oracle cost; moderate-high uncertainty; requires held-out public states and no label leakage. |
+
+## Selection
+
+Select **opponent action or reply policy**. It is meaningfully distinct from M701 compute allocation and tests a major candidate weakness: a single max-score reply policy may mis-rank root moves against competitive, non-greedy replies. Begin with source/harness inspection and a small deterministic mechanism fixture; register exact reply mixture, fixed wall budget, public-state split, and statistical gates before collecting any new roots. Keep Search-structure and utility hypotheses archived as stepping stones. Do not use M701 timing rows or the retired M700/M701 seeds as decision or training data.

@@ -1,0 +1,100 @@
+{
+  "experiment_id": "M-614",
+  "status": "POSITION_COLLECTION_INPUTS_FROZEN_PRE_DATA",
+  "frozen_at_local_date": "2026-11-14",
+  "git_head": "685663f5aeb27ed54b69c9550a2dd33acd90bf2d",
+  "worktree_dirty": true,
+  "python": "3.13.14 (tags/v3.13.14:fd17997, Jun 10 2026, 13:03:48) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "seed_range": [
+    61410001,
+    61410256
+  ],
+  "wall_cap_seconds": 1800,
+  "primary_family": "Search structure and endgame solving",
+  "secondary_family": "Runtime and measurement infrastructure",
+  "protocol_hashes": [
+    {
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-614_tt_action_ordering_preregistration.md",
+      "sha256": "55bea386daf4504941d1acb57c90482aec18eef654465fa46ac8de83deb29e74",
+      "bytes": 6996
+    },
+    {
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-613_external_search_audit.md",
+      "sha256": "d16d78e42b87c31ce5981fe88866941030006b4554094832048eae5b8e9b8598",
+      "bytes": 4026
+    },
+    {
+      "path": "mitsake/scripts/m614_collect_endgame_positions.py",
+      "sha256": "3266ad7cd4d5d4d81a961b91c6bf0148a50ad0ab231f671adbbc22df5a17935f",
+      "bytes": 6566
+    },
+    {
+      "path": "mitsake/scrabble_engine/agents.py",
+      "sha256": "84890d02c006c496b2df228c257ba98c5925b2bd6f5cb20ca9290a0c1c8cbdec",
+      "bytes": 147184
+    },
+    {
+      "path": "mitsake/scrabble_engine/game.py",
+      "sha256": "67c2c7c0abf4aaf7b029b617668a827097591eb0b5c823d78710f23a8367b96c",
+      "bytes": 15541
+    },
+    {
+      "path": "mitsake/scrabble_engine/board.py",
+      "sha256": "418dbf7b346bc37321d3b7d883c233fb1f8f5961874b16e3bc5844b625630d5b",
+      "bytes": 3785
+    },
+    {
+      "path": "mitsake/scrabble_engine/moves.py",
+      "sha256": "8306a58d39e1cc090d46ddec0078e81c67e4e233ec37ac188a3574d8579f5a22",
+      "bytes": 15557
+    },
+    {
+      "path": "mitsake/scrabble_engine/evaluate.py",
+      "sha256": "aaa145b5650485ad823ea919c128fece1544033eb1c53b6dd27b9b5bc10f58c2",
+      "bytes": 4327
+    },
+    {
+      "path": "mitsake/scrabble_engine/lexicon.py",
+      "sha256": "2c7366125387af1aee779e4f392153e4126d158a0a2b90a1cbce62020082d0e0",
+      "bytes": 5520
+    },
+    {
+      "path": "mitsake/scrabble_engine/rules.py",
+      "sha256": "d4284c0ae98ebebbe6a230c1cc7c10be33f346cd12859af99a052e146b336f68",
+      "bytes": 9930
+    },
+    {
+      "path": "mitsake/scrabble_engine/tiles.py",
+      "sha256": "84e67115f418dc058b718207ab5c11ba550745a053bf5b90450b6c75e0166c36",
+      "bytes": 2580
+    },
+    {
+      "path": "docs/plan/benchmark-seeds.md",
+      "sha256": "080d1ae19faec99976a21e144cd85112c2133a3ec6141cb8fff188a5c2eeb56b",
+      "bytes": 242132
+    },
+    {
+      "path": "mitsake/lexicons/nwl23.txt",
+      "sha256": "fe303b9bee29cfe56415913e8c16bdc7c457631297bb1b74d242b16461dd540b",
+      "bytes": 2476609
+    }
+  ],
+  "external_sources": [
+    {
+      "url": "https://pkg.go.dev/github.com/domino14/macondo/endgame/negamax",
+      "version": "v0.13.9",
+      "commit": "8a2a24b89445e52162b37ff850e2c1f944fca797",
+      "license": "GPL-3.0",
+      "module_sum": "h1:zpTq7osjP3oau3C9Y4v3iP/oqaHpZHNqHBDpjJ/KCrU="
+    },
+    {
+      "url": "https://people.csail.mit.edu/jasonkb/quackle/doc/how_quackle_plays_scrabble.html",
+      "version": "unversioned documentation; accessed 2026-11-14"
+    },
+    {
+      "url": "https://domino14.github.io/macondo/howitworks.html",
+      "version": "unversioned author documentation; accessed 2026-11-14"
+    }
+  ]
+}

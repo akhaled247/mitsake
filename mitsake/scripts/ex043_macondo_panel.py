@@ -74,6 +74,11 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
         help="include the actual Macondo rack only in post-choice turn telemetry (requires --turn-jsonl-out)",
     )
+    parser.add_argument(
+        "--include-search-public-views-in-turns",
+        action="store_true",
+        help="include public state snapshots only at Mitsake search decisions (requires --turn-jsonl-out)",
+    )
     parser.add_argument("--overwrite", action="store_true")
     parser.add_argument("--lexicon", default=str(default_lexicon_path()))
     parser.add_argument("--smoke-compat", action="store_true", help="run 3-game compat gate first")
@@ -129,9 +134,9 @@ def main(argv: list[str] | None = None) -> int:
     )
     parser.add_argument(
         "--search-depth2-objective",
-        choices=("spread", "win_prob", "empirical_win_prob", "cvar25", "despot", "despot_bound", "imm_backup"),
+        choices=("spread", "win_prob", "empirical_win_prob", "cvar25", "margin_cvar25", "despot", "despot_bound", "imm_backup"),
         default="spread",
-        help="Rank depth-2 trials by spread, parametric or empirical win probability, CVaR, or policy value",
+        help="Rank depth-2 trials by spread, win probability, CVaR, state-conditioned CVaR, or policy value",
     )
     parser.add_argument("--search-depth2-transition", choices=("legacy", "legal_state"), default="legacy")
     parser.add_argument("--search-depth2-rack-sampling", choices=("uniform", "bingo_stratified", "board_bingo_stratified"), default="uniform")
@@ -159,6 +164,7 @@ def main(argv: list[str] | None = None) -> int:
             "persistent_observed_play_smc", "resample_move_observed_play",
             "draw_conditioned_observed_play", "observed_play_softmax_posterior",
             "observed_play_softmax_native_budgeted_posterior",
+            "observed_play_softmax_phase_budgeted_posterior",
             "observed_play_softmax_gaddag_posterior",
             "observed_play_softmax_adaptive_gaddag_posterior",
         ),
@@ -168,7 +174,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--search-reply-eval",
         default=None,
-        choices=("max_score", "max_equity", "level5_mix", "equity_softmax_all", "equity_softmax_stream"),
+        choices=("max_score", "max_equity", "level5_mix", "equity_softmax_all", "equity_softmax_stream", "equity_softmax_phase_stream", "equity_softmax_hasty_stream", "equity_softmax_simming_stream", "minimax_regret"),
         help="SearchAgent reply_eval override (default champion max_score)",
     )
     parser.add_argument(
@@ -180,7 +186,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--search-candidate-pool",
         default=None,
-        choices=("equity", "equity_score_union", "equity_score_union_capfill", "equity4_score8", "equity4_score8_budget96", "equity4_score8_capfill", "strategic_action_abstraction"),
+        choices=("equity", "equity_score_union", "equity_score_union_capfill", "equity4_score8", "equity4_score8_budget96", "equity4_score8_capfill", "equity4_score8_fill12", "equity4_score4_fill8", "strategic_action_abstraction"),
         help="Root candidates: equity, equity-score union, or strategic action abstraction",
     )
     parser.add_argument(
@@ -330,6 +336,9 @@ def main(argv: list[str] | None = None) -> int:
         return 2
     if args.include_macondo_rack_in_turns and args.turn_jsonl_out is None:
         print("--include-macondo-rack-in-turns requires --turn-jsonl-out", file=sys.stderr)
+        return 2
+    if args.include_search_public_views_in_turns and args.turn_jsonl_out is None:
+        print("--include-search-public-views-in-turns requires --turn-jsonl-out", file=sys.stderr)
         return 2
     if args.include_search_rack_in_turns and args.include_macondo_rack_in_turns:
         print("select only one acting rack for a turn telemetry stream", file=sys.stderr)
@@ -559,6 +568,7 @@ def main(argv: list[str] | None = None) -> int:
             turn_observer=turn_observer,
             turn_observer_capture_search_rack=args.include_search_rack_in_turns,
             turn_observer_capture_macondo_rack=args.include_macondo_rack_in_turns,
+            turn_observer_capture_search_public_view=args.include_search_public_views_in_turns,
             preserve_agent_racks_across_seat_swap=args.preserve_agent_racks,
         )
         games.append(row)
@@ -651,6 +661,7 @@ def main(argv: list[str] | None = None) -> int:
         report["turn_telemetry_jsonl"] = str(args.turn_jsonl_out)
         report["turn_telemetry_includes_search_rack"] = bool(args.include_search_rack_in_turns)
         report["turn_telemetry_includes_macondo_rack"] = bool(args.include_macondo_rack_in_turns)
+        report["turn_telemetry_includes_search_public_views"] = bool(args.include_search_public_views_in_turns)
     diag = aggregate_search_diagnostics(games)
     if diag:
         report["search_diagnostics"] = diag

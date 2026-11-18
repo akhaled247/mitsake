@@ -1,0 +1,55 @@
+{
+  "baseline": {
+    "class": "SearchAgent",
+    "depth": 1,
+    "exact_threshold": 6,
+    "reply": "max_score",
+    "utility": "legacy"
+  },
+  "cell_cap_per_split": 2,
+  "descriptors": [
+    "rack_7-8__plays_1-12",
+    "rack_7-8__plays_13-32",
+    "rack_7-8__plays_33-64",
+    "rack_9-10__plays_1-12",
+    "rack_9-10__plays_13-32",
+    "rack_9-10__plays_33-64"
+  ],
+  "development_last_seed": 62110032,
+  "experiment_id": "M-621",
+  "external_audit_sha256": "d8b6b24eb8ba832a013867db27c2c4ac9c98ee9f4a90701d0c0087a37d5ae0b7",
+  "lexicon": {
+    "name": "nwl23",
+    "path": "C:\\GitHub\\scrabble\\mitsake\\lexicons\\nwl23.txt",
+    "sha256": "fe303b9bee29cfe56415913e8c16bdc7c457631297bb1b74d242b16461dd540b"
+  },
+  "native_search_sha256": "313a4b3d82a3af5e108dafbcabe56a0a69c83b12717d9f0db43d678cb2ba541f",
+  "oracle": {
+    "aggregate_seconds": 300.0,
+    "algorithm": "separate unpruned recursive minimax",
+    "per_state_call_cap": 30000
+  },
+  "policies": [
+    "greedy",
+    "score_top4",
+    "short_shed_to_10",
+    "minimum_shed"
+  ],
+  "preregistration_sha256": "b8a1ceda199ccb219447322c12bb0a4c4a78264da0feb4c2cd2c4122db77831c",
+  "python": "3.13.14",
+  "runner_sha256": "679f3612e0a1bb8b63fe0f856f270fc85233c613dc022b94ee3020bca3ffb356",
+  "rust_engine_enabled": true,
+  "seed_range": [
+    62110001,
+    62110064
+  ],
+  "source_sha256": {
+    "agents.py": "84890d02c006c496b2df228c257ba98c5925b2bd6f5cb20ca9290a0c1c8cbdec",
+    "board.py": "418dbf7b346bc37321d3b7d883c233fb1f8f5961874b16e3bc5844b625630d5b",
+    "endgame.py": "efd8db65ff944e588b03dacb43190fade7ab548c85029d80213b5b1d3d9a4795",
+    "game.py": "67c2c7c0abf4aaf7b029b617668a827097591eb0b5c823d78710f23a8367b96c",
+    "moves.py": "8306a58d39e1cc090d46ddec0078e81c67e4e233ec37ac188a3574d8579f5a22",
+    "rules.py": "d4284c0ae98ebebbe6a230c1cc7c10be33f346cd12859af99a052e146b336f68"
+  },
+  "status": "FROZEN_BEFORE_COLLECTION"
+}

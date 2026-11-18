@@ -1,0 +1,125 @@
+{
+  "experiment_id": "M-631",
+  "stage": "screen",
+  "status": "PASS_SCREEN_CONTINUE",
+  "integrity": "PASS",
+  "seed_range": [
+    20270788,
+    20270789,
+    20270790,
+    20270791,
+    20270792
+  ],
+  "paired_spread_differences_B_minus_A": [
+    -66.0,
+    198.0,
+    -135.0,
+    135.0,
+    -44.0
+  ],
+  "paired_mean_spread_delta": 17.6,
+  "paired_t_ci95": [
+    -158.4331884234095,
+    193.63318842340948
+  ],
+  "relative_compute": {
+    "full_trials_relative_difference": 0.008669680722006433,
+    "mean_search_ms_control": 6680.44,
+    "mean_search_ms_treatment": 6534.516,
+    "mean_search_ms_relative_difference": 0.021843471388112157,
+    "matched_within_5_percent": true
+  },
+  "arms": {
+    "A_spread": {
+      "games": 5,
+      "wins": 3,
+      "draws": 0,
+      "losses": 2,
+      "score_rate": 0.6,
+      "mean_spread": 96.6,
+      "spread_ci95_t": [
+        -85.38448717954293,
+        278.5844871795429
+      ],
+      "search_decisions": 66,
+      "mean_full_trials_per_decision": 771.0909090909091,
+      "mean_search_ms_per_decision": 6680.44,
+      "cap_hits": 41,
+      "full_trials": 50892,
+      "fallback_trials": 22644,
+      "state_band_decisions": {
+        "lead": 0,
+        "deficit": 0,
+        "parity": 0
+      },
+      "clear_state_decisions": 0,
+      "tail_active_decisions": 0,
+      "tail_activation_fraction_clear_states": 0.0,
+      "lower_tail_active_decisions": 0,
+      "upper_tail_active_decisions": 0,
+      "candidate_eligible_total": 0,
+      "tail_mean_fallback_decisions": 0,
+      "candidate_sample_counts": []
+    },
+    "B_margin_cvar25": {
+      "games": 5,
+      "wins": 4,
+      "draws": 0,
+      "losses": 1,
+      "score_rate": 0.8,
+      "mean_spread": 114.2,
+      "spread_ci95_t": [
+        -44.379500461194525,
+        272.7795004611945
+      ],
+      "search_decisions": 69,
+      "mean_full_trials_per_decision": 764.4057971014493,
+      "mean_search_ms_per_decision": 6534.516,
+      "cap_hits": 43,
+      "full_trials": 52744,
+      "fallback_trials": 22008,
+      "state_band_decisions": {
+        "lead": 23,
+        "deficit": 5,
+        "parity": 38
+      },
+      "clear_state_decisions": 28,
+      "tail_active_decisions": 28,
+      "tail_activation_fraction_clear_states": 1.0,
+      "lower_tail_active_decisions": 23,
+      "upper_tail_active_decisions": 5,
+      "candidate_eligible_total": 460,
+      "tail_mean_fallback_decisions": 0,
+      "candidate_sample_counts": [
+        3058,
+        3049,
+        3044,
+        3038,
+        3036,
+        3034,
+        3034,
+        3033,
+        3031,
+        3029,
+        3028,
+        3027,
+        2962,
+        2832,
+        2573,
+        2315,
+        1820,
+        1294,
+        858,
+        621,
+        560,
+        262,
+        152,
+        54
+      ]
+    }
+  },
+  "screen_continuation_gate_passed": true,
+  "freeze_sha256": "aa0517a693935e41ffc57fbf14b883f8b21a31fc282f371526ee95806a41a4ec",
+  "manifest_sha256": "58f66d810f958663b0bfaae1f3e1d1e113812c19c28fc74f0e4c1957bf9cfcbc",
+  "no_default_champion_or_official_rung_change": true
+}

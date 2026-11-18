@@ -1,0 +1,26 @@
+{
+  "checks_added": [
+    "label-release coverage and paired-group gating",
+    "exact two-second hard stop",
+    "Brier divide-by-27 scale"
+  ],
+  "command": [
+    "C:\\GitHub\\scrabble\\mitsake\\.venv\\Scripts\\python.exe",
+    "-m",
+    "pytest",
+    "--override-ini",
+    "addopts=",
+    "-q",
+    "tests/test_m692_public_data.py",
+    "tests/test_m680_exact_composition.py",
+    "tests/test_m679_shared_superrack.py"
+  ],
+  "exit_code": 0,
+  "expected_test_count": 15,
+  "experiment": "M692",
+  "kind": "expanded pre-data Tier 1 retry 2",
+  "log_sha256": "016488a1b80a9c7de97208f19532836488261575b3275389db6e1407b222ccd0",
+  "observed_test_count": 15,
+  "result_sha256": "7a8720c9ddd8eb406de98d13e53d680abc6d1dc3aa7d23c099fab7df9d280a37",
+  "status": "PASS"
+}

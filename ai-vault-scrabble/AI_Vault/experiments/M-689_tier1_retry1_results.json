@@ -1,0 +1,22 @@
+{
+  "amendment": "M-689_tier1_retry1_amendment.md",
+  "attempt": "tier1_retry1",
+  "command": [
+    ".venv\\Scripts\\python.exe",
+    "-m",
+    "pytest",
+    "--override-ini",
+    "addopts=",
+    "-q",
+    "tests/test_m683_information_mcts.py",
+    "tests/test_m683_runtime.py",
+    "tests/test_m688_public_search.py",
+    "tests/test_m689_progressive_support.py"
+  ],
+  "expected_test_count": 16,
+  "experiment": "M689",
+  "focused_test_count": 16,
+  "log_sha256": "5273cdcf1a7faf320d42d30289e4af515c8ae100932e858a9115fa2b3fd206f5",
+  "result_sha256": "68ca937bb3d3e21850cf13adc782294d86dc7d27bbc6a48b45ea7c574d8d2474",
+  "status": "PASS"
+}

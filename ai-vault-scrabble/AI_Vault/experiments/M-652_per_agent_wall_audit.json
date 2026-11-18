@@ -1,0 +1,70 @@
+{
+  "audit": "M-652 read-only M649 per-agent wall-time audit",
+  "inputs": [
+    "M-649_control_panel.json",
+    "M-649_control_panel.jsonl",
+    "M-649_treatment_panel.json",
+    "M-649_treatment_panel.jsonl"
+  ],
+  "method": "Decision wall is turn-observer decision_elapsed_ms; game residual is sum game wall less sum observed decision wall. No CPU time is present in the inputs.",
+  "arms": {
+    "control": {
+      "panel_games": 10,
+      "panel_wall_seconds": 461.7669795998372,
+      "sum_game_wall_seconds": 461.760604,
+      "sum_observed_decision_wall_seconds": 461.677559,
+      "residual_game_wall_seconds": 0.083045,
+      "search_depth2_cap_ms": 1200.0,
+      "search_parallel_rollouts": false,
+      "search_parallel_root_movegen": false,
+      "search_parallel_root_policy": "legacy_fixed",
+      "agents": {
+        "macondo-simming": {
+          "decisions": 116,
+          "wall_ms_sum": 357047.602,
+          "wall_ms_median": 2155.571,
+          "wall_ms_max": 11719.007,
+          "decisions_over_1200ms": 80,
+          "decisions_over_24000ms": 0
+        },
+        "search": {
+          "decisions": 115,
+          "wall_ms_sum": 104629.957,
+          "wall_ms_median": 918.501,
+          "wall_ms_max": 2364.985,
+          "decisions_over_1200ms": 34,
+          "decisions_over_24000ms": 0
+        }
+      }
+    },
+    "treatment": {
+      "panel_games": 10,
+      "panel_wall_seconds": 534.3999035996385,
+      "sum_game_wall_seconds": 534.39279,
+      "sum_observed_decision_wall_seconds": 534.299123,
+      "residual_game_wall_seconds": 0.093667,
+      "search_depth2_cap_ms": 1200.0,
+      "search_parallel_rollouts": false,
+      "search_parallel_root_movegen": false,
+      "search_parallel_root_policy": "legacy_fixed",
+      "agents": {
+        "macondo-simming": {
+          "decisions": 129,
+          "wall_ms_sum": 417148.018,
+          "wall_ms_median": 2146.96,
+          "wall_ms_max": 11609.198,
+          "decisions_over_1200ms": 93,
+          "decisions_over_24000ms": 0
+        },
+        "search": {
+          "decisions": 125,
+          "wall_ms_sum": 117151.105,
+          "wall_ms_median": 916.257,
+          "wall_ms_max": 2086.812,
+          "decisions_over_1200ms": 43,
+          "decisions_over_24000ms": 0
+        }
+      }
+    }
+  }
+}

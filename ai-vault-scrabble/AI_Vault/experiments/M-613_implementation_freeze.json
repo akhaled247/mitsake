@@ -1,0 +1,95 @@
+{
+  "experiment_id": "M-613",
+  "status": "IMPLEMENTATION_FROZEN_PRE_OUTCOME",
+  "frozen_at_local_date": "2026-11-14",
+  "git_head": "685663f5aeb27ed54b69c9550a2dd33acd90bf2d",
+  "worktree_dirty": true,
+  "python": "3.13.14 (tags/v3.13.14:fd17997, Jun 10 2026, 13:03:48) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "rustc": "rustc 1.99.0 (b940084d7 2026-09-28)",
+  "maturin": "1.15.0",
+  "correctness_checks": {
+    "cargo_test": "86 passed, 0 failed",
+    "command": "$env:PYTHONHOME='C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0'; cargo test --manifest-path scrabble_native/Cargo.toml"
+  },
+  "experimental_results_opened": false,
+  "frozen_files": [
+    {
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-613_streaming_alpha_beta_movegen_preregistration.md",
+      "sha256": "b61c956c246f399d3cf15be9d71253f1d24e7fc9c75b7ce88dfa78b2d4296b2b",
+      "bytes": 6611
+    },
+    {
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-613_preregistration_amendment_stream_contract.md",
+      "sha256": "644792665ee63cee1ca3a48c663679326107f5dc45a0990328402123c7508884",
+      "bytes": 1628
+    },
+    {
+      "path": "mitsake/scrabble_native/src/endgame.rs",
+      "sha256": "e6f598200fe1eefeeed3dd360e002d816b56511c6dc512e7d7cb447203baca4f",
+      "bytes": 114906
+    },
+    {
+      "path": "mitsake/scrabble_native/src/movegen.rs",
+      "sha256": "5aca7297889525e1b5cb3b12dd2070c21fdb985984c1bac105df19991aa81a5c",
+      "bytes": 77868
+    },
+    {
+      "path": "mitsake/scrabble_native/src/lib.rs",
+      "sha256": "346f75dbbe833443df0dbdadbde940e9cbec0c5fd438722651d9f0b19ecbe691",
+      "bytes": 83111
+    },
+    {
+      "path": "mitsake/scrabble_engine/native_bridge.py",
+      "sha256": "49fe91170410b5d65d669d195f81ae3fd4ef0a5a19db8735681457ded1d680b6",
+      "bytes": 58604
+    },
+    {
+      "path": "mitsake/scripts/m613_streaming_alpha_beta.py",
+      "sha256": "dfda0ae6bc213a951920e67a051a3ab7accdccaa1cecff3ffe804c14f4809754",
+      "bytes": 4819
+    },
+    {
+      "path": "mitsake/scrabble_native/Cargo.toml",
+      "sha256": "ec209177ac354406c2f55ee8a5b3bd5ec730772fba66717baf31099308bd099e",
+      "bytes": 280
+    },
+    {
+      "path": "mitsake/scrabble_native/Cargo.lock",
+      "sha256": "56331b9f3330f53bb928de99967b68c6b67ceec335e90e8da6ed4617b85f5c44",
+      "bytes": 3391
+    },
+    {
+      "path": "mitsake/scripts/m557_exact_spread_tail_feasibility_retry1.py",
+      "sha256": "57b2131818d28e77da1cb0e201d418fe1ba988f0c2e8995f4a4e3c955fb19c13",
+      "bytes": 7199
+    },
+    {
+      "path": "mitsake/scripts/m556_scrabble_signaling_tree_compiler.py",
+      "sha256": "bbd676fd9e95f3fcea4dd902323e224a3a30218e6e5542aa88a2284302fbdaa8",
+      "bytes": 8112
+    },
+    {
+      "path": "mitsake/scripts/m554_signaling_mix_reproduction.py",
+      "sha256": "fb976c29474019e1fb9357997bc38955e082169675ea848bb6cfa87ad4e53bf0",
+      "bytes": 5522
+    },
+    {
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-557_exact_spread_tail_feasibility_retry1.json",
+      "sha256": "891190f72989080ef63ca526bbffaf9555ce179cb28e9ce98c09e53c761e3587",
+      "bytes": 4177
+    }
+  ],
+  "protocol": {
+    "states": 8,
+    "arms": [
+      "A",
+      "B",
+      "C"
+    ],
+    "repetitions_per_state_arm": 2,
+    "budget_ms_per_call": 6000,
+    "calls_expected": 48,
+    "seeds_used": 0
+  }
+}

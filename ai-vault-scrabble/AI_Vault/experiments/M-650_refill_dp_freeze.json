@@ -1,0 +1,87 @@
+{
+  "experiment_id": "M-650-REFILL-DP-REUSE",
+  "status": "PRE_RUN_FREEZE",
+  "seeds": [
+    65030201,
+    65030202,
+    65030203,
+    65030204,
+    65030205
+  ],
+  "updates_per_seed": 2,
+  "particle_budget": 64,
+  "style_coefficients": [
+    1.0,
+    1.25
+  ],
+  "style_prior": [
+    0.5,
+    0.5
+  ],
+  "temperature": 6.0,
+  "per_update_cap_seconds": 1.2,
+  "total_cap_seconds": 600,
+  "correctness_command": "mitsake/.venv/Scripts/python.exe -m pytest mitsake/tests/test_style_belief.py mitsake/tests/test_observed_play_posterior.py -k \"persistent or style or hypergeometric\" -q",
+  "runtime_command": "mitsake/.venv/Scripts/python.exe mitsake/scripts/m650_runtime_preflight.py",
+  "environment": {
+    "SCRABBLE_ENGINE": "rust"
+  },
+  "python_version": "3.13.14",
+  "files": [
+    {
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-650_refill_dp_reuse_amendment.md",
+      "sha256": "fea0474568f5cbd81d55ea74fed296cf9f432c6dee465ec327c5ce7ed362dbc7",
+      "bytes": 1954
+    },
+    {
+      "path": "mitsake/scripts/m650_runtime_preflight.py",
+      "sha256": "32efe3195efabf1141bff3e922c481fd28c43e7987f117e42a00a07d39300af2",
+      "bytes": 4746
+    },
+    {
+      "path": "mitsake/scrabble_engine/opponent_belief.py",
+      "sha256": "2e2c7698a7f858d52e27393cce497c503232193cf7b424debb45eaf9b92adcdb",
+      "bytes": 71093
+    },
+    {
+      "path": "mitsake/scrabble_engine/style_belief.py",
+      "sha256": "ba407b8d94035ad064575e74209dae1ec0b889b361c34a9a8aafa3189ac4c082",
+      "bytes": 2587
+    },
+    {
+      "path": "mitsake/scrabble_engine/native_bridge.py",
+      "sha256": "dcfe9a22f5d83c4eabcc1963e09f0a4e10466ea2c686ee6914a72b2ff72f941f",
+      "bytes": 63688
+    },
+    {
+      "path": "mitsake/scrabble_native/src/lib.rs",
+      "sha256": "66bd99c5de8018f99828a6e72e87a46a2710772847461aa467a95bf632656c25",
+      "bytes": 91434
+    },
+    {
+      "path": "mitsake/tests/test_observed_play_posterior.py",
+      "sha256": "8a216316bb0e763bc4687f98a50bf2cadea4226196ea06ebfea18078e12065aa",
+      "bytes": 14006
+    },
+    {
+      "path": "mitsake/tests/test_style_belief.py",
+      "sha256": "22c484dc0640f1869fc4a532d4839cf9f75962832b9e83130efb9193bea91071",
+      "bytes": 3882
+    },
+    {
+      "path": "mitsake/tests/test_rust_union_candidate_parity.py",
+      "sha256": "0ea92a6d73522bc8fd79bab46eda86633d8fd001cc08ed5e9f4c50303334b6e9",
+      "bytes": 15890
+    },
+    {
+      "path": "mitsake/.venv/Lib/site-packages/scrabble_native/scrabble_native.cp313-win_amd64.pyd",
+      "sha256": "03577d6d50f318acaa882fba7f49d55c89dbb0a98589f6d587a0afadf0d4a6a2",
+      "bytes": 4808704
+    },
+    {
+      "path": "mitsake\\lexicons\\nwl23.txt",
+      "sha256": "fe303b9bee29cfe56415913e8c16bdc7c457631297bb1b74d242b16461dd540b",
+      "bytes": 2476609
+    }
+  ]
+}

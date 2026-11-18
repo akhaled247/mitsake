@@ -1,0 +1,98 @@
+{
+  "experiment_id": "M-637",
+  "status": "FROZEN_BEFORE_COLLECTION",
+  "inputs": [
+    {
+      "path": "ai-vault-scrabble\\AI_Vault\\experiments\\M-637_legal_state_paired_world_covariance_preregistration.md",
+      "sha256": "a996b66ce343cd79a4ffa48223675b3e93fa69c62aeb6da1b770c6c8005200f3",
+      "bytes": 6570
+    },
+    {
+      "path": "ai-vault-scrabble\\AI_Vault\\experiments\\M-637_post_M636_research_slate.md",
+      "sha256": "ad8321f264348315e00cba66893d0ff5bfb25fc01497c3e6b806d404485d93d3",
+      "bytes": 5864
+    },
+    {
+      "path": "mitsake\\.venv\\Lib\\site-packages\\scrabble_native\\scrabble_native.cp313-win_amd64.pyd",
+      "sha256": "6b58810f18ca14c72ba4ce2ae73d5d3f3bf25e9d22778547aa94a9f959e90395",
+      "bytes": 2324480
+    },
+    {
+      "path": "mitsake\\scrabble_engine\\agents.py",
+      "sha256": "7e9ab41e4ca63daa925d0651db2f749425bb8d78dead3cdb908b3352c723da53",
+      "bytes": 148983
+    },
+    {
+      "path": "mitsake\\scrabble_engine\\board.py",
+      "sha256": "418dbf7b346bc37321d3b7d883c233fb1f8f5961874b16e3bc5844b625630d5b",
+      "bytes": 3785
+    },
+    {
+      "path": "mitsake\\scrabble_engine\\evaluate.py",
+      "sha256": "aaa145b5650485ad823ea919c128fece1544033eb1c53b6dd27b9b5bc10f58c2",
+      "bytes": 4327
+    },
+    {
+      "path": "mitsake\\scrabble_engine\\game.py",
+      "sha256": "67c2c7c0abf4aaf7b029b617668a827097591eb0b5c823d78710f23a8367b96c",
+      "bytes": 15541
+    },
+    {
+      "path": "mitsake\\scrabble_engine\\moves.py",
+      "sha256": "8306a58d39e1cc090d46ddec0078e81c67e4e233ec37ac188a3574d8579f5a22",
+      "bytes": 15557
+    },
+    {
+      "path": "mitsake\\scrabble_engine\\native_bridge.py",
+      "sha256": "82e9e2274f265b4d8c09292403ec16c16407d41492e1fbb615e811c5634d986d",
+      "bytes": 59713
+    },
+    {
+      "path": "mitsake\\scrabble_engine\\tiles.py",
+      "sha256": "84e67115f418dc058b718207ab5c11ba550745a053bf5b90450b6c75e0166c36",
+      "bytes": 2580
+    },
+    {
+      "path": "mitsake\\scripts\\m621_policy_portfolio_state_discovery.py",
+      "sha256": "679f3612e0a1bb8b63fe0f856f270fc85233c613dc022b94ee3020bca3ffb356",
+      "bytes": 18150
+    },
+    {
+      "path": "mitsake\\scripts\\m637_analyze_legal_world_covariance.py",
+      "sha256": "bd507ad54c7edf1564f3ea0ac0e0db538fa689f5eed696234c8607f36e6bfa6d",
+      "bytes": 8378
+    },
+    {
+      "path": "mitsake\\scripts\\m637_legal_world_covariance.py",
+      "sha256": "06049aec861356b4a19dbd8d50ef8db90d3ac4f46ec8cf9a04b0982de43790de",
+      "bytes": 19797
+    }
+  ],
+  "lexicon": {
+    "name": "nwl23",
+    "path": "C:\\GitHub\\scrabble\\mitsake\\lexicons\\nwl23.txt",
+    "sha256": "fe303b9bee29cfe56415913e8c16bdc7c457631297bb1b74d242b16461dd540b"
+  },
+  "native_extension": "C:\\GitHub\\scrabble\\mitsake\\.venv\\Lib\\site-packages\\scrabble_native\\scrabble_native.cp313-win_amd64.pyd",
+  "python": "C:\\GitHub\\scrabble\\mitsake\\.venv\\Scripts\\python.exe",
+  "python_version": "3.13.14 (tags/v3.13.14:fd17997, Jun 10 2026, 13:03:48) [MSC v.1944 64 bit (AMD64)]",
+  "policies": [
+    "greedy",
+    "score_top4",
+    "short_shed_to_10",
+    "minimum_shed"
+  ],
+  "game_seeds": [
+    63710001,
+    63710032
+  ],
+  "worlds_per_arm_action": 32,
+  "root_actions": 4,
+  "requirements": {
+    "min_states": 12,
+    "min_games": 8,
+    "min_high": 5,
+    "min_low": 5
+  },
+  "cap_seconds": 1200
+}

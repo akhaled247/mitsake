@@ -221,6 +221,7 @@ def play_search_vs_macondo(
     turn_observer: Callable[[dict], None] | None = None,
     turn_observer_capture_search_rack: bool = False,
     turn_observer_capture_macondo_rack: bool = False,
+    turn_observer_capture_search_public_view: bool = False,
     preserve_agent_racks_across_seat_swap: bool = False,
 ) -> dict:
     """Search sits on even ``game_index`` (match_eval seat rule)."""
@@ -345,6 +346,12 @@ def play_search_vs_macondo(
                     if preserve_agent_racks_across_seat_swap
                     else {}
                 ),
+                **(
+                    {"m695_policy_stats": dict(search.last_m695_stats)}
+                    if event["player"] == search_seat
+                    and getattr(search, "last_m695_stats", None)
+                    else {}
+                ),
             }
         )
 
@@ -358,6 +365,11 @@ def play_search_vs_macondo(
             if turn_observer is not None and turn_observer_capture_search_rack
             else macondo_seat
             if turn_observer is not None and turn_observer_capture_macondo_rack
+            else None
+        ),
+        public_view_capture_player=(
+            search_seat
+            if turn_observer is not None and turn_observer_capture_search_public_view
             else None
         ),
     )

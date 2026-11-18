@@ -1,0 +1,31 @@
+# Research slate after M660 was blocked before execution
+
+**Date:** 2026-11-15. **State:** M660's no-data allocation probe returned HTTP 503 before allocation; the current read-only diagnostic verifies OAuth but reports no active assignment. No independent recovery signal exists. Per M661's preregistered routing, pause M660 at its infrastructure boundary and select a fresh hypothesis. M660's policy-learning hypothesis remains untested and resumable after a fresh preregistered handoff gate.
+
+## Candidate slate
+
+| Candidate / primary family | Evidence and mechanism | Expected information value | Potential strength impact | Cost | Main falsifier / uncertainty |
+|---|---|---|---|---|---|
+| **A. Resume M660 after a fresh no-data execution/artifact-recovery probe.** Evaluation, utility, learned value or policy models. | M659 showed 139ms p95 complete CPU state/action scoring; M660 has a frozen data split and training recipe but no learning run. The only recent allocation attempt failed before a VM was assigned. | High for learning adequacy; a necessary bridge to a later direct-strength trial. | High in principle, but action imitation remains an indirect target. | High and currently unavailable; a probe cannot be justified until assignment recovery is independently visible. | Fail closed if allocation is unavailable or remote entry/artifact recovery is not demonstrated. No evidence against the model from transport failures. |
+| **B. Bound root decisions against modest opponent-policy prior misspecification.** Opponent action/reply policy. | M649's phase-conditioned reply screen was inconclusive (-52.9, paired t95 [-189.6,+83.8]); M651 exactly verified that fixed-prior expected value and candidatewise worst-case can choose different actions, while warning worst-case may be too conservative. A total-variation ambiguity ball interpolates those criteria with one explicit robustness guarantee. | Medium-high: tests whether coherent, bounded uncertainty is useful between a single brittle prior and full worst-case selection. A deterministic exact oracle is cheap and falsifiable. | Potentially high if the opponent reply-policy prior is miscalibrated in strategically sensitive roots. | Low for a finite-matrix algorithm gate; medium-high for later legal-state and strength transfer. | The rule may collapse to the nominal choice, or be so conservative it worsens expected decision value. The chosen radius has no Scrabble calibration yet; no strength claim follows from a matrix fixture. |
+| **C. Extend shared-history search beyond the current two-ply horizon.** Search structure and endgame solving. | M617 confirmed abstract strategy fusion; M618 found no current-path endgame defect; M628 had only 3/20 eligible held-out groups and failed its sensitivity minimum. | Medium: would answer whether the unresolved effect occurs only after refill and a later observation. | High if a reachable systematic defect exists. | Very high because state eligibility and reference-search cost have both been limiting. | The registered eligible-state floor may fail again; do not weaken it after collection. |
+
+## Selection
+
+Select **B** for M662's smallest falsifiable stage: implement exact maximization of the worst-case expected root value over distributions within total-variation radius `delta=0.10` of a frozen positive nominal model prior. Compare it against nominal posterior-predictive choice (`delta=0`) and full worst-case choice (`delta=1`) on deterministic exact matrices. Use an independently coded exhaustive vertex oracle for small supports and randomized finite payoff matrices. Correctness gates cover simplex feasibility, monotonic nonincreasing robust values as `delta` grows, exact endpoint equivalence, and action selection parity with the oracle. No model prior, radius, or criterion may be selected using Scrabble outcomes.
+
+This is an algorithm/mechanism diagnostic only. If it passes, the next gate is a separately preregistered legal-state test using fresh states and frozen reply-model support; direct playing-strength evidence requires an equal-compute held-out game panel against the authoritative opponent and court. No Macondo seeds, defaults, champion, or EX-182 settings change in M662. Primary family: **Opponent action/reply policy**; secondary family: **Evaluation/utility**; this is a substantive mechanism test and starts that family's streak at 1.
+
+## Source transfer
+
+- Iyengar, [Robust Dynamic Programming](https://pubsonline.informs.org/doi/pdf/10.1287/moor.1040.0129), *Mathematics of Operations Research* (2005): models uncertainty by sets of conditional probability measures and optimizes robustly over them. Transfer here is only the finite one-step decision over a total-variation ball; the Scrabble opponent model and multi-turn game are not the paper's robust MDP setting.
+- M651's exact matrices establish implementation semantics for nominal expectation and full worst-case only. M649 is an inconclusive game screen and does not calibrate the nominal prior or the `0.10` radius.
+
+## Independent views
+
+- **First principles:** keep one distribution over opponent policy types fixed across alternative root actions; only allow bounded prior perturbation. This avoids candidatewise model switching while admitting modest prior error.
+- **Adversarial critic:** the model support may omit the actual opponent policy, the radius may be arbitrary, and robust choices can sacrifice ordinary expected value. A matrix pass cannot establish usefulness.
+- **Cross-domain:** robust MDP ambiguity sets motivate the operation, but their rectangularity and dynamic consistency assumptions do not automatically transfer to Scrabble.
+- **Algorithm inventor:** solve the inner finite TV-ball minimization exactly by moving probability mass from high-payoff models to low-payoff models up to the frozen radius; avoid an iterative optimizer in the search path.
+- **Experimental scientist:** compare against an independently enumerated LP-vertex oracle, retain endpoint and monotonicity tests, and never fit `delta` on opened outcomes.
+- **Performance engineer:** expected cost is `O(K log K)` per candidate for `K` opponent models; later integration must measure its cost against the full decision budget.

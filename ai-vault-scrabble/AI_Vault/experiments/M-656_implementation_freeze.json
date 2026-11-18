@@ -1,0 +1,35 @@
+{
+  "experiment": "M656_transformer_feasibility",
+  "classification": "synthetic resource feasibility only",
+  "date": "2026-11-15",
+  "primary_family": "Evaluation, utility, and learned value or policy models",
+  "family_streak": 1,
+  "seed_policy": "No Macondo or game seeds. Synthetic generator seed 65601.",
+  "preregistration": {
+    "path": "M-656_transformer_feasibility_preregistration.md",
+    "sha256": "657518FF550EEC209FC4DB581679FB1B835644FA2919F0398D40494B8C0BF8A3"
+  },
+  "implementation": {
+    "path": "mitsake/scripts/m656_transformer_feasibility.py",
+    "sha256": "BC089951442D331E1E04F2F56463234AB94B13CF320A599C6A7B75298F8090D8"
+  },
+  "frozen_run": {
+    "accelerator": "Colab T4 only",
+    "timeout_seconds": 900,
+    "warmup_steps_per_arm": 100,
+    "timed_steps_per_arm": 1000,
+    "batch_size": 32,
+    "inference_batch": 50,
+    "inference_warmups": 20,
+    "inference_steps": 100,
+    "model": "254 tokens; width 192; 8 blocks; 6 heads; FF width 768; FP16 autocast; W/D/L value head; four spatial heads",
+    "control": "same tokenization and trunk with W/D/L head only",
+    "resource_gates": {
+      "treatment_examples_per_second_min": 500,
+      "treatment_to_control_throughput_min": 0.8,
+      "treatment_inference_batch50_p95_ms_max": 100,
+      "treatment_peak_memory_bytes_max_exclusive": 15032385536
+    }
+  },
+  "data_policy": "Synthetic tensors only. No Scrabble positions, labels, outcome, lexicon, external model, source code, weights, or dataset are input."
+}

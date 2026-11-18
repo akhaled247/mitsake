@@ -1,0 +1,41 @@
+{
+  "cargo_check_command": [
+    "cargo",
+    "check",
+    "--manifest-path",
+    "scrabble_native/Cargo.toml"
+  ],
+  "cargo_check_output_sha256": "d7db6af4689b513f0da8de9c3baaa990a9617140a118000568d731696775231f",
+  "cargo_check_return_code": 0,
+  "checks": [
+    "M700 native telemetry and candidate parity cases",
+    "M701 root ID letter-index formatting",
+    "fresh retry seed-frame assertion",
+    "Rust crate compilation"
+  ],
+  "expected_focused_test_count": 6,
+  "experiment": "M701 retry1",
+  "focused_test_command": [
+    "C:\\GitHub\\scrabble\\mitsake\\.venv\\Scripts\\python.exe",
+    "-m",
+    "pytest",
+    "--tb=line",
+    "--override-ini",
+    "addopts=",
+    "-q",
+    "tests/test_m700_broad_root_support.py",
+    "tests/test_m701_collector.py"
+  ],
+  "focused_test_count": 6,
+  "focused_test_log_sha256": "304e06b720e92c355586eb4e557ec4c2a72223975979e64c5833af6f3560a150",
+  "focused_test_return_code": 0,
+  "platform": "Windows-11-10.0.26200-SP0",
+  "python_executable": "C:\\GitHub\\scrabble\\mitsake\\.venv\\Scripts\\python.exe",
+  "python_version": "3.13.14 (tags/v3.13.14:fd17997, Jun 10 2026, 13:03:48) [MSC v.1944 64 bit (AMD64)]",
+  "result_sha256": "c750015d3d64789a569b92f719ea80b52e43f962526d0e7d7ec4c734391dc6a9",
+  "seed_frame": [
+    7010301,
+    7010320
+  ],
+  "status": "PASS"
+}

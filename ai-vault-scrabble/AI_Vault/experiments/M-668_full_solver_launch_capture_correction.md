@@ -1,0 +1,5 @@
+# M668 full-solver launch and result-capture correction
+
+The first attempted frozen launch did not verify the freeze: its hash-check paths were relative to `mitsake/scrabble_native`, so PowerShell could not find the freeze JSON. Because the shell continued after that non-terminating error, Cargo compilation and the registered test were nevertheless launched. The tool session then ended during a cancellation race; the probe's stdout and exit status were not recovered. This attempt is unobservable and is not valid timing or correctness evidence. Do not infer a pass or failure from it and do not include it in any estimator.
+
+Protocol repair: make hash verification fail-fast, resolve every frozen input from the repository root, and capture the complete test process result. The source, fixture set, runtime, timing estimator, correctness criteria, and performance gates remain unchanged. One valid registered run is still required to formally dispose M668 Stage 2. No fixture or threshold change is allowed, and no result from the unobservable attempt may inform interpretation.

@@ -1,0 +1,5 @@
+# M669 exact-label implementation correction
+
+The first development-label process stopped before writing any label file. Its recursive reference helper hit a hard-coded 150,000-call per-action cap that was not present in the preregistration. Partial values stayed in process memory; no output, aggregate, action choice, or held-out label was inspected or persisted. This was an implementation/protocol error, not a registered experiment result.
+
+Correction before one label retry on the unchanged frozen cohort: compute every legal root-action continuation with the frozen Rust exact solver, applying each root action first; cross-check the exact best root value/action for the first ten seed-ordered development positions using the independent Python alpha-beta solver, and verify native/Python complete legal-action-set parity for those same positions. Remove the unregistered per-action node cap. Keep the same exact objective, action/regret metric, program budget, data split, and all advancement thresholds. Do not read held-out labels until the development-selected programs are frozen.

@@ -25,14 +25,19 @@ def search_agent_game_diagnostics(agent: SearchAgent) -> dict[str, Any]:
             board_prob_counts[index] += 1
     return {
         "search_decisions": decisions,
+        "phase_posterior_t3_calls": int(getattr(agent, "cumulative_phase_posterior_t3", 0)),
+        "phase_posterior_t6_calls": int(getattr(agent, "cumulative_phase_posterior_t6", 0)),
         "depth2_cap_hits": cap_hits,
         "depth2_cap_hit_fraction": round(cap_hits / decisions, 4) if decisions else None,
         "cvar_active_decisions": int(agent.cumulative_cvar_active_decisions),
         "cvar_eligible_candidates": int(agent.cumulative_cvar_eligible_candidates),
         "cvar_mean_fallback_decisions": int(agent.cumulative_cvar_mean_fallback_decisions),
+        "cvar_state_band_decisions": dict(agent.cumulative_cvar_state_bands),
+        "cvar_lower_active_decisions": int(agent.cumulative_cvar_lower_active_decisions),
+        "cvar_upper_active_decisions": int(agent.cumulative_cvar_upper_active_decisions),
         "cvar_candidate_samples": (
             list(agent.cumulative_depth2_candidate_visits)
-            if agent.depth2_objective == "cvar25" else []
+            if agent.depth2_objective in ("cvar25", "margin_cvar25") else []
         ),
         "imm_backup_active_decisions": int(agent.cumulative_imm_backup_active_decisions),
         "imm_backup_fallback_decisions": int(agent.cumulative_imm_backup_fallback_decisions),
@@ -289,6 +294,9 @@ def aggregate_search_diagnostics(games: list[dict[str, Any]]) -> dict[str, Any]:
     cvar_active_decisions = 0
     cvar_eligible_candidates = 0
     cvar_mean_fallback_decisions = 0
+    cvar_state_band_decisions = {"lead": 0, "deficit": 0, "parity": 0}
+    cvar_lower_active_decisions = 0
+    cvar_upper_active_decisions = 0
     cvar_candidate_samples: list[int] = []
     imm_backup_active_decisions = 0
     imm_backup_fallback_decisions = 0
@@ -473,6 +481,12 @@ def aggregate_search_diagnostics(games: list[dict[str, Any]]) -> dict[str, Any]:
         cvar_active_decisions += int(row.get("cvar_active_decisions", 0))
         cvar_eligible_candidates += int(row.get("cvar_eligible_candidates", 0))
         cvar_mean_fallback_decisions += int(row.get("cvar_mean_fallback_decisions", 0))
+        for band in cvar_state_band_decisions:
+            cvar_state_band_decisions[band] += int(
+                row.get("cvar_state_band_decisions", {}).get(band, 0)
+            )
+        cvar_lower_active_decisions += int(row.get("cvar_lower_active_decisions", 0))
+        cvar_upper_active_decisions += int(row.get("cvar_upper_active_decisions", 0))
         for index, samples in enumerate(row.get("cvar_candidate_samples", [])):
             if len(cvar_candidate_samples) <= index:
                 cvar_candidate_samples.extend([0] * (index + 1 - len(cvar_candidate_samples)))
@@ -695,6 +709,9 @@ def aggregate_search_diagnostics(games: list[dict[str, Any]]) -> dict[str, Any]:
         "cvar_active_decisions": cvar_active_decisions,
         "cvar_eligible_candidates_total": cvar_eligible_candidates,
         "cvar_mean_fallback_decisions": cvar_mean_fallback_decisions,
+        "cvar_state_band_decisions": cvar_state_band_decisions,
+        "cvar_lower_active_decisions": cvar_lower_active_decisions,
+        "cvar_upper_active_decisions": cvar_upper_active_decisions,
         "cvar_candidate_samples_total": cvar_candidate_samples,
         "imm_backup_active_decisions": imm_backup_active_decisions,
         "imm_backup_active_fraction": round(imm_backup_active_decisions / imm_backup_channel_decisions, 4) if imm_backup_channel_decisions else 0.0,

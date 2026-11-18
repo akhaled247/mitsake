@@ -21,7 +21,7 @@ def test_parse_tasks_active_loop_phase():
     todo = (ROOT.parent / "tasks" / "todo.md").read_text(encoding="utf-8")
     loop = parse_loop_line(todo)
     assert loop is not None
-    assert loop.fields.get("phase") == "S-BELIEF-SEARCH-CORE"
+    assert loop.fields.get("phase") == "S-EVALUATION-UTILITY"
     status = loop.fields.get("status")
     assert status in ("ACTIVE", "DONE")
     next_id = loop.fields.get("next")

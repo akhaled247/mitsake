@@ -647,9 +647,9 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--pair-trial-samples", action="store_true", help="EX-220 paired complete worlds")
     parser.add_argument(
         "--depth2-objective",
-        choices=("spread", "win_prob", "empirical_win_prob", "cvar25", "despot", "despot_bound", "imm_backup"),
+        choices=("spread", "win_prob", "empirical_win_prob", "cvar25", "margin_cvar25", "despot", "despot_bound", "imm_backup"),
         default=None,
-        help="Depth-2 objective (spread, parametric or empirical win probability, CVaR-25, or sparse policy)",
+        help="Depth-2 objective (spread, win probability, CVaR-25, state-conditioned CVaR-25, or sparse policy)",
     )
     parser.add_argument("--depth2-transition", choices=("legacy", "legal_state"), default=None)
     parser.add_argument("--depth2-rack-sampling", choices=("uniform", "bingo_stratified", "board_bingo_stratified"), default=None)

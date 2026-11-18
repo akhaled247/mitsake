@@ -1,0 +1,7 @@
+# M730 preregistration amendment 01: seed-free fixture gate
+
+**Status:** recorded before fixture generation/value calls. No target cohort or values have been opened.
+
+The M730 test fixture is local Greedy-vs-Random NWL23 self-play from source seeds 7300002-7300021. Seed 7300001 was used earlier by a feature extraction unit test and is retired from any experiment fixture. Capture the first eligible public root per source game under M730 eligibility, and run the full fixed workload of 12 static-equity actions × 128 shared hidden-rack worlds on the first five eligible roots, or all available roots if fewer than five exist. Reconstruct roots using public board/rack/unseen state only. Record stage wall, per-root wall, action legality, tile inventory, finite results, and call count. Maximum per-root wall is 120 seconds; the fixture stage hard cap is 600 seconds. The gate passes only if five roots are available, all 7,680 calls complete, all results are finite/legal/inventory-valid, and each root is <=120 seconds. Otherwise M730 stops as implementation/feasibility failure; do not inspect target roots/labels, change the cap, or widen the frame.
+
+The fixture is isolated from development/held-out source frames 73001001-73001100 / 73001101-73001200 and is not included in evolution or strength analysis. A passing result only authorizes freezing the implementation and considering the registered target frames; it is not a strategic result.

@@ -1,0 +1,43 @@
+{
+  "experiment_id": "M-643",
+  "status": "INCOMPLETE_COMPUTATIONAL_BUDGET",
+  "cohort_states": 64,
+  "distinct_games": 64,
+  "qualifying_cohort_gate": "PASS",
+  "cohort_root_actions_total": 64502,
+  "common_worlds_per_state": 8,
+  "estimated_reply_evaluations": 516016,
+  "completed_states": 1,
+  "completed_root_actions": 386,
+  "completed_action_world_reply_evaluations": 3088,
+  "first_state_elapsed_seconds": 81.208189799916,
+  "observed_reply_evaluations_per_second": 38.0258,
+  "linear_projected_total_seconds": 13573.6,
+  "registered_hard_cap_seconds": 1800,
+  "oracle_correctness_gate": "NOT_EVALUATED_FOR_FULL_COHORT",
+  "mechanism_gate": "NOT_ANALYZED",
+  "hypothesis_interpretation": "UNADJUDICATED; evaluation procedure exceeds the registered compute cap at the observed rate",
+  "strength_inference": false,
+  "production_default_or_champion_changed": false,
+  "external_macondo_seeds_used": 0,
+  "artifacts": {
+    "cohort": {
+      "path": "M-643_public_state_cohort.json",
+      "sha256": "a6511943e2ad8b588604fa96d0861adaa1645753d8d70ff28dc8d0f74f697a83",
+      "bytes": 2454777
+    },
+    "implementation_freeze": {
+      "path": "M-643_implementation_freeze.json",
+      "sha256": "9dcbedc89f6ac11e57a806501eeddaa4baba1df1baf833e072f0bf89c3596782",
+      "bytes": 1236
+    },
+    "partial_outcomes": {
+      "path": "M-643_one_reply_outcomes.json",
+      "sha256": "0605b03623f131090478a191806480951562d2b615839e3e58311b87024906bb",
+      "bytes": 22449,
+      "note": "One complete state record; outcome values are preserved and intentionally not analyzed."
+    }
+  },
+  "seed_disposition": "All local state seeds 64310001-64310064 are spent and retired; no retry, replacement, pooling, or same-seed rerun. The M643 world stream was evaluated only for the first state. Macondo seed 20271223 remains next.",
+  "next_work": "Design and preregister a materially more efficient exact immediate-reply evaluation path, verify exact max-equity parity independently, then use fresh local seeds for any new candidate-support experiment. Do not tune M643 descriptors or interpret its partial values."
+}

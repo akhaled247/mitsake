@@ -1,0 +1,33 @@
+{
+  "experiment_id": "M-637",
+  "status": "PASS",
+  "checks": [
+    {
+      "check": "frozen_inputs",
+      "pass": true,
+      "detail": "13 hashes and lengths"
+    },
+    {
+      "check": "fixed_game_block",
+      "pass": true,
+      "detail": "32/32 registered self-play seeds attempted in order"
+    },
+    {
+      "check": "cohort_status",
+      "pass": true,
+      "detail": "selector returned zero states; no reduced cohort"
+    },
+    {
+      "check": "no_hidden_state_rows",
+      "pass": true,
+      "detail": "no selected public state contains hidden labels"
+    },
+    {
+      "check": "no_values_opened",
+      "pass": true,
+      "detail": "cohort freeze, evaluator, and analysis artifacts absent"
+    }
+  ],
+  "implementation_freeze_sha256": "46d2eaa0b52c1c10c9f54fb9b17e892209d586b0d4dba6d32e79b919ec2315e7",
+  "cohort_sha256": "350244ba3dca0936b07c468f6838340f60dff30804cae6f264f029019ceae850"
+}

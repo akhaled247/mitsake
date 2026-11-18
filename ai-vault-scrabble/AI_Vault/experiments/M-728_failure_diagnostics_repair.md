@@ -1,0 +1,11 @@
+# M728 failure diagnostics repair
+
+**Date:** 2026-11-17. **Type:** infrastructure-only; no playing mechanism, seeds, or opponent data.
+
+M728's HASTY panel traceback established that `macondo_hasty_play` received a nonzero subprocess result but raised `RuntimeError` with only `stderr or stdout`. Both streams were empty, so the failure code, command, and working directory were lost. The manifest also remained stale after the process tree exited; this repair does not claim to have identified why the outer runner stopped persisting.
+
+`mitsake/scrabble_engine/macondo_client.py` now formats nonzero Macondo subprocess failures with the exit code, working directory, command, and bounded stdout/stderr tails. The change covers Macondo Lua generation, HASTY play, and the CGP bot helper. It does not change move selection or successful-call behavior. `mitsake/tests/test_macondo_cgp_bot.py` adds a deterministic mocked empty-output/nonzero-exit case to ensure the original failure shape remains diagnosable.
+
+Focused verification passed: `python -m pytest tests/test_macondo_cgp_bot.py tests/test_research_supervisor.py -q` (21 passed); `python -m py_compile scrabble_engine/macondo_client.py scrabble_engine/research_supervisor.py tests/test_macondo_cgp_bot.py tests/test_research_supervisor.py` passed. The new supervisor prototype writes atomic JSON state, heartbeats, exit code, elapsed time, and output hash; it durably distinguishes success, empty-output failure, timeout, and a stale dead worker. Tests used only short local Python child processes and injected dead-PID status. No real Macondo subprocess, seeds, or game values were used. M728's frozen runner and retired seeds were not rerun. The new client source no longer matches the M728 pre-collection source freeze; any future experiment must create and verify its own freeze.
+
+The independent stale-manifest cause remains unresolved. The supervisor is integrated into `scripts/research_panel_runner.py` and frozen with the shared client/tests in `M-728_failure_repair_freeze.json`. The fake-panel command-line test covers an empty-output failure and verifies the durable terminal record. This clears the reusable supervisor prototype gate; any real panel collector still must invoke the frozen wrapper and retain its per-panel state/log artifacts.

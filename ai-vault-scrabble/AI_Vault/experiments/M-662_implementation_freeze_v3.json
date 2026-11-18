@@ -1,0 +1,40 @@
+{
+  "experiment": "M662",
+  "status": "FINAL_CORRECTED_FREEZE_BEFORE_RERUN",
+  "supersedes_execution_freezes": [
+    "M-662_implementation_freeze.json",
+    "M-662_implementation_freeze_v2.json"
+  ],
+  "correction": "runner import path fixed and monotonic hard-deadline enforcement added; no algorithm or evaluation changes",
+  "primary_family": "Opponent action/reply policy",
+  "secondary_family": "Evaluation/utility",
+  "algorithm": "finite_support_total_variation_robust_root_choice",
+  "delta": 0.1,
+  "support_rule": "positive nominal prior support only",
+  "tie_break": "first action in input order",
+  "oracle": "scipy.optimize.linprog(method=highs), independently formulated q and absolute-deviation LP",
+  "oracle_version": "scipy 1.17.1",
+  "random_seed": 662001,
+  "tables": 120,
+  "actions_per_table": 6,
+  "model_support_sizes": [2, 5],
+  "payoff_range_inclusive": [-200, 200],
+  "radii": [0.0, 0.1, 0.25, 0.5, 1.0],
+  "expected_lp_comparisons": 3600,
+  "max_abs_error": 1e-7,
+  "monotonicity_tolerance": 1e-9,
+  "hard_timeout_seconds": 300,
+  "timeout_check_frequency": "before each table; overshoot bounded by one table",
+  "macondo_seed_use": "none",
+  "frozen_sha256": {
+    "ai-vault-scrabble/AI_Vault/experiments/M-662_tv_robust_opponent_policy_preregistration.md": "ecec5adc7aefdc3e2f4b36f3cea1314fac90738aa1c46163af4624141705e628",
+    "ai-vault-scrabble/AI_Vault/experiments/M-662_launch_correction_amendment.md": "30d10dffc5b4d7932444bede6429e5a7384a4d8722d4178ac68bde483a2b5094",
+    "mitsake/scrabble_engine/opponent_model_choice.py": "cce6523e1a86023f2d4df9aa6f86392f00b9d84c00f5d900944e8502519c69e9",
+    "mitsake/tests/test_opponent_model_choice.py": "e4407b44519e7544ee6563b457f7fd3ab78c921dba788e00aa88e7f27e9fa8c9",
+    "mitsake/scripts/m662_tv_robust_oracle.py": "d8bdd1c619aea68fd2a21d00dc7dfd42102352e322327c5b65f53d67025326c5"
+  },
+  "preserved_failed_launches": [
+    "import failure before oracle execution",
+    "intermediate v2 freeze superseded before execution"
+  ]
+}

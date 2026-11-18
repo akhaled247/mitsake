@@ -1,0 +1,63 @@
+{
+  "contexts": {
+    "large": "rack total 5-6",
+    "small": "rack total 2-4"
+  },
+  "created_date": "2026-11-17",
+  "experiment": "M702",
+  "feature_probe_result_sha256": "01f9b838e661ee8189bf5282c0ebf55f03f2091b112be405abe11c91a9978d83",
+  "freeze_sha256": "c5cb91c8a7b5ce7950d159433575b835d059896897e68d5b4a17aaa2f616df0a",
+  "git_head": "685663f5aeb27ed54b69c9550a2dd33acd90bf2d",
+  "git_worktree_was_dirty": true,
+  "lexicon_path": "C:\\GitHub\\scrabble\\mitsake\\lexicons\\nwl23.txt",
+  "lexicon_sha256": "fe303b9bee29cfe56415913e8c16bdc7c457631297bb1b74d242b16461dd540b",
+  "native_extension_path": "C:\\GitHub\\scrabble\\mitsake\\.venv\\Lib\\site-packages\\scrabble_native\\scrabble_native.cp313-win_amd64.pyd",
+  "native_extension_sha256": "7f1a50d2d0f91251c63b2440a79d97d8d95a35aecc67606215df9bd66f73169c",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "program_budget": 2048,
+  "python_executable": "C:\\GitHub\\scrabble\\mitsake\\.venv\\Scripts\\python.exe",
+  "python_version": "3.13.14 (tags/v3.13.14:fd17997, Jun 10 2026, 13:03:48) [MSC v.1944 64 bit (AMD64)]",
+  "reproduction_commands": [
+    "python scripts/m702_contextual.py collect",
+    "python scripts/m702_contextual.py label-development",
+    "python scripts/m702_contextual.py evolve",
+    "python scripts/m702_contextual.py label-heldout",
+    "python scripts/m702_contextual.py score"
+  ],
+  "seeds": {
+    "development": [
+      7020201,
+      7020260
+    ],
+    "heldout": [
+      7021001,
+      7021060
+    ]
+  },
+  "source_sha256": {
+    "ai-vault-scrabble/AI_Vault/experiments/M-669_disposition.md": "d3f767173cc67eb8ec7b0f2756a81de4f444738d639bf9e14394d3af0ebdae7f",
+    "ai-vault-scrabble/AI_Vault/experiments/M-701_post_disposition_three_family_slate_amendment_01_prior-work-audit.md": "c9c01f036309d2767b935026bae6d85c4d62bcaeb9b2edbe40ce5f0adb64a254",
+    "ai-vault-scrabble/AI_Vault/experiments/M-702_context_specialized_symbolic_rankers_preregistration.md": "7281441fd5f1551f17b54c84497383d925e3556f025b697d9333f76452cc6c27",
+    "docs/spec/RESEARCH-DIVERSITY-POLICY.md": "ec43b4132e2a18a01859e2463feae4e80cb21bc02592aace50517ffe7d119855",
+    "mitsake/scrabble_engine/agents.py": "72e3b0ef7ed8ed9ba7f1870c3c385d3e8ebfaedb45e9a3eb8a513aa8f80be8e7",
+    "mitsake/scrabble_engine/board.py": "418dbf7b346bc37321d3b7d883c233fb1f8f5961874b16e3bc5844b625630d5b",
+    "mitsake/scrabble_engine/endgame.py": "efd8db65ff944e588b03dacb43190fade7ab548c85029d80213b5b1d3d9a4795",
+    "mitsake/scrabble_engine/evaluate.py": "aaa145b5650485ad823ea919c128fece1544033eb1c53b6dd27b9b5bc10f58c2",
+    "mitsake/scrabble_engine/game.py": "67c2c7c0abf4aaf7b029b617668a827097591eb0b5c823d78710f23a8367b96c",
+    "mitsake/scrabble_engine/lexicon.py": "2c7366125387af1aee779e4f392153e4126d158a0a2b90a1cbce62020082d0e0",
+    "mitsake/scrabble_engine/moves.py": "8306a58d39e1cc090d46ddec0078e81c67e4e233ec37ac188a3574d8579f5a22",
+    "mitsake/scrabble_engine/native_bridge.py": "5e6a6b39ff58ac83ed38a3ea0fcaf6c37c429a6cdd746f7af8911e3810d7c640",
+    "mitsake/scrabble_engine/rules.py": "d4284c0ae98ebebbe6a230c1cc7c10be33f346cd12859af99a052e146b336f68",
+    "mitsake/scrabble_engine/tiles.py": "84e67115f418dc058b718207ab5c11ba550745a053bf5b90450b6c75e0166c36",
+    "mitsake/scrabble_native/src/lib.rs": "a54915758c44c376cd82f0c2b63fc2a4842b8eb6bf378e09639ee6470aab3ca7",
+    "mitsake/scrabble_native/src/search.rs": "27dc1ebde29e8886d70f4a004b1c2c9bc445bd962a8f4c62109722d44067200f",
+    "mitsake/scripts/m669_collect.py": "423cc40bad49359b9b04789153b5013b59458dc26f343c226ec547b550c4776e",
+    "mitsake/scripts/m702_contextual.py": "b78f7f976b6726a046b49062c074806fc1fa8c21588d4c8933252d1c31f0b2d5",
+    "mitsake/scripts/m702_feature_probe.py": "4442eb84a4356fbe244725261f4a5ca90f0952a6ae78f945c207e3220df8a707",
+    "mitsake/scripts/m702_freeze.py": "0bebe3576ace2d1bf50e4640a4a3f4e64acce6427207644299c7bebce34ea994",
+    "mitsake/scripts/m702_validate_tier1.py": "c751e907f217efb22fb26db16d45b08ead7711a251ae3ee156c1ad10e917c4f7",
+    "mitsake/tests/test_m702_contextual.py": "9ba575285965db06edf08dc70de610f04ee96a4978e7c4fe18ab987855e40aad"
+  },
+  "status": "FROZEN_BEFORE_LOCAL_SEED_USE",
+  "tier1_result_sha256": "88042a3ca480657e98cd763f4cfddcf498ef36cc14134ab60bc1874b265c760e"
+}

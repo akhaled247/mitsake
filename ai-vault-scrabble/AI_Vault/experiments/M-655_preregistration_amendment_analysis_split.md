@@ -1,0 +1,3 @@
+# M655 analysis correction
+
+The frozen evaluator completed all held-out roots and wrote `M-655_resource_screen.json`, then failed in its final stdout summary because it indexed decision-row fields one level too deep. No arm data were printed or inspected after the exception. Preserve the raw file unchanged; do not rerun evaluation on the same roots. Freeze and run the separate read-only `m655_analyze_resource.py` analyzer, which validates the frozen inputs and applies the preregistered integrity, conservation, nonnegative-treatment-balance, and 1.5x work gates. This changes only the analysis entry point, not endpoints or thresholds.

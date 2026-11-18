@@ -71,3 +71,52 @@ def test_rust_depth2_full_trials_high_cap(monkeypatch):
     assert stats.depth2_trials_full == stats.simulations
     assert stats.depth2_trials_fallback_depth1 == 0
     assert stats.depth2_cap_hit is False
+
+
+@pytest.mark.parametrize(
+    ("cap_ms", "expected_cap_hit", "expected_full", "expected_fallback", "expected_move"),
+    [
+        (
+            0.0,
+            True,
+            0,
+            4,
+            "Move(kind='play', placements=(Placement(row=7, col=7, letter='T', is_blank=False), Placement(row=8, col=7, letter='E', is_blank=False), Placement(row=9, col=7, letter='A', is_blank=False)), score=6, words=('TEA',), main_word='TEA', direction='V', row=7, col=7, exchange=())",
+        ),
+        (
+            1e9,
+            False,
+            4,
+            0,
+            "Move(kind='play', placements=(Placement(row=7, col=7, letter='T', is_blank=False), Placement(row=7, col=8, letter='E', is_blank=False), Placement(row=7, col=9, letter='A', is_blank=False)), score=6, words=('TEA',), main_word='TEA', direction='H', row=7, col=7, exchange=())",
+        ),
+    ],
+)
+def test_cap_meter_timing_telemetry_preserves_frozen_decision(
+    monkeypatch, cap_ms, expected_cap_hit, expected_full, expected_fallback, expected_move
+):
+    monkeypatch.setenv("SCRABBLE_ENGINE", "rust")
+    agent = SearchAgent(
+        seed=9,
+        candidates=2,
+        trials=2,
+        exact_endgame=False,
+        rollout_depth=2,
+        rollout_depth_ms_cap=cap_ms,
+        candidate_pool="equity_score_union",
+    )
+    move = agent.choose(
+        _view(Board(), [Tile("A"), Tile("T"), Tile("E"), Tile("S"), Tile("R"), Tile("I"), Tile("N")])
+    )
+    stats = agent.last_stats
+    assert stats is not None
+    assert str(move) == expected_move
+    assert stats.depth2_cap_hit is expected_cap_hit
+    assert stats.depth2_trials_full == expected_full
+    assert stats.depth2_trials_fallback_depth1 == expected_fallback
+    assert stats.simulations == 4
+    assert stats.depth2_cap_meter_elapsed_ms >= 0.0
+    assert stats.native_search_call_ms + 0.05 >= stats.depth2_cap_meter_elapsed_ms
+    assert stats.to_dict()["depth2_cap_meter_elapsed_ms"] == round(
+        stats.depth2_cap_meter_elapsed_ms, 3
+    )

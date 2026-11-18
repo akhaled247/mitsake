@@ -9,6 +9,7 @@ use std::time::{Duration, Instant};
 
 thread_local! {
     static LAST_DEPTH2_ROOT_MOVEGEN_MS: Cell<f64> = const { Cell::new(0.0) };
+    static LAST_DEPTH2_CVAR_DIAGNOSTICS: Cell<(i8, bool, bool)> = const { Cell::new((0, false, false)) };
     static BINGO_QUIESCENCE_ENABLED: Cell<bool> = const { Cell::new(false) };
     static BINGO_QUIESCENCE_EXTENSIONS: Cell<u32> = const { Cell::new(0) };
     static BINGO_THREAT_ENABLED: Cell<bool> = const { Cell::new(false) };
@@ -40,6 +41,14 @@ thread_local! {
 
 pub fn last_depth2_root_movegen_ms() -> f64 {
     LAST_DEPTH2_ROOT_MOVEGEN_MS.with(Cell::get)
+}
+
+pub fn set_last_depth2_cvar_diagnostics(state_band: i8, lower_active: bool, upper_active: bool) {
+    LAST_DEPTH2_CVAR_DIAGNOSTICS.with(|value| value.set((state_band, lower_active, upper_active)));
+}
+
+pub fn last_depth2_cvar_diagnostics() -> (i8, bool, bool) {
+    LAST_DEPTH2_CVAR_DIAGNOSTICS.with(Cell::get)
 }
 
 struct Depth2TrialProfileGuard(Option<Instant>);
@@ -113,8 +122,8 @@ use crate::mccfr::MccfrPlus;
 use crate::movegen::{
     generate_bingo_letter_patterns, generate_plays_all, generate_plays_all_parallel,
     generate_plays_best, generate_plays_best_static_equity, generate_plays_max_score,
-    generate_plays_softmax_sample, generate_plays_topk_score,
-    generate_plays_topk_static_equity, MovegenContextCacheGuard, MovegenDeadlineGuard,
+    generate_plays_softmax_sample, generate_plays_topk_score, generate_plays_topk_static_equity,
+    MovegenContextCacheGuard, MovegenDeadlineGuard,
 };
 use crate::py_rng::{random_u64, shuffle_strings, standard_gumbels, weighted_index};
 use crate::rules::{Tile, LETTER_VALUES, RACK_SIZE};
@@ -636,21 +645,44 @@ pub fn rank_search_candidates(
         });
         return Ok(merged);
     }
-    if candidate_pool == "equity4_score8"
+    if candidate_pool == "equity4_score4_fill8"
+        || candidate_pool == "equity4_score8"
         || candidate_pool == "equity4_score8_budget96"
         || candidate_pool == "equity4_score8_capfill"
+        || candidate_pool == "equity4_score8_fill12"
         || candidate_pool == "equity_score_union_capfill"
     {
         let by_equity = take_stable_top(plays.as_slice(), 4, |a, b| {
             cmp_play_rank(board, rack_counts, a, b)
         });
-        let by_score = take_stable_top(plays.as_slice(), 8, cmp_score_rank);
+        let score_width = if candidate_pool == "equity4_score4_fill8" { 4 } else { 8 };
+        let by_score = take_stable_top(plays.as_slice(), score_width, cmp_score_rank);
         let mut seen: HashSet<Vec<(usize, usize, u8, bool)>> = HashSet::new();
         let mut merged: Vec<ScoredPlacement> = Vec::new();
         for play in by_equity.iter().chain(by_score.iter()) {
             let id = placement_identity(play);
             if seen.insert(id) {
                 merged.push(play.clone());
+            }
+        }
+        let mut merged = merged;
+        if candidate_pool == "equity4_score8_fill12"
+            || candidate_pool == "equity4_score4_fill8"
+        {
+            let target_width = if candidate_pool == "equity4_score4_fill8" { 8 } else { 12 };
+            let target = target_width.min(plays.len());
+            if merged.len() < target {
+                let fill = take_stable_top(&plays, plays.len(), |a, b| {
+                    cmp_play_rank(board, rack_counts, a, b)
+                });
+                for play in fill {
+                    if merged.len() >= target {
+                        break;
+                    }
+                    if seen.insert(placement_identity(&play)) {
+                        merged.push(play);
+                    }
+                }
             }
         }
         let merged = take_stable_top(&merged, merged.len(), |a, b| {
@@ -1380,15 +1412,22 @@ fn counter_search_reply_expected_on_worlds(
         let mut world_own = *own;
         for token in draw_tiles_from_world(&mut world_bag, order, &mut cursor, own_need)? {
             if let Some(tile) = Tile::from_token(&token) {
-                if tile.rack_blank { world_own[26] += 1; }
-                else { world_own[tile.letter_idx as usize] += 1; }
+                if tile.rack_blank {
+                    world_own[26] += 1;
+                } else {
+                    world_own[tile.letter_idx as usize] += 1;
+                }
             }
         }
         root_racks.push(world_own);
     }
     let reply_plays: Vec<ScoredPlacement> = replies.into_iter().map(|(_, reply)| reply).collect();
     let mut values_by_candidate = vec![Vec::<f64>::new(); reply_plays.len()];
-    let world_limit = if racing { worlds.len().min(8) } else { worlds.len() };
+    let world_limit = if racing {
+        worlds.len().min(8)
+    } else {
+        worlds.len()
+    };
     let mut active: Vec<usize> = (0..reply_plays.len()).collect();
     for world_index in 0..world_limit {
         for &candidate in &active {
@@ -1398,15 +1437,22 @@ fn counter_search_reply_expected_on_worlds(
             let reply = &reply_plays[candidate];
             let after = apply_placements(board, &reply.placements);
             let after_masks = pack_cross_masks(&after, trie);
-            let counter_score = generate_plays_best(&after, &root_racks[world_index], &after_masks, trie)
-                .best
-                .map_or(0.0, |counter| counter.score as f64);
+            let counter_score =
+                generate_plays_best(&after, &root_racks[world_index], &after_masks, trie)
+                    .best
+                    .map_or(0.0, |counter| counter.score as f64);
             values_by_candidate[candidate].push(counter_score - reply.score as f64);
         }
         if racing && world_index + 1 >= 2 && active.len() > 1 {
             let means: Vec<(usize, f64)> = active
                 .iter()
-                .map(|&candidate| (candidate, values_by_candidate[candidate].iter().sum::<f64>() / values_by_candidate[candidate].len() as f64))
+                .map(|&candidate| {
+                    (
+                        candidate,
+                        values_by_candidate[candidate].iter().sum::<f64>()
+                            / values_by_candidate[candidate].len() as f64,
+                    )
+                })
                 .collect();
             let leader = means.iter().min_by(|a, b| a.1.total_cmp(&b.1)).unwrap().0;
             let leader_values = &values_by_candidate[leader];
@@ -1423,7 +1469,8 @@ fn counter_search_reply_expected_on_worlds(
                     .collect();
                 let mean = diffs.iter().sum::<f64>() / diffs.len() as f64;
                 let se = if diffs.len() > 1 {
-                    let variance = diffs.iter().map(|d| (d - mean).powi(2)).sum::<f64>() / (diffs.len() - 1) as f64;
+                    let variance = diffs.iter().map(|d| (d - mean).powi(2)).sum::<f64>()
+                        / (diffs.len() - 1) as f64;
                     (variance / diffs.len() as f64).sqrt()
                 } else {
                     f64::INFINITY
@@ -1472,7 +1519,16 @@ fn counter_search_reply_expected(
         worlds.push(order);
     }
     let (values, complete) = counter_search_reply_expected_on_worlds(
-        board, opponent, own, residual_bag, masks, trie, &worlds, started, cap_ms, racing,
+        board,
+        opponent,
+        own,
+        residual_bag,
+        masks,
+        trie,
+        &worlds,
+        started,
+        cap_ms,
+        racing,
     )?;
     if !complete {
         return Ok((None, false, rng));
@@ -1485,7 +1541,7 @@ fn select_expected_reply_index(values: &[(ScoredPlacement, f64)]) -> Option<usiz
     values
         .iter()
         .enumerate()
-        .min_by(|left, right| left.1.1.total_cmp(&right.1.1))
+        .min_by(|left, right| left.1 .1.total_cmp(&right.1 .1))
         .map(|(index, _)| index)
 }
 
@@ -1552,8 +1608,11 @@ pub fn diagnostic_counter_search_reply_world_values(
         let mut world_own = *own;
         for token in draw_tiles_from_world(&mut world_bag, order, &mut cursor, own_need)? {
             if let Some(tile) = Tile::from_token(&token) {
-                if tile.rack_blank { world_own[26] += 1; }
-                else { world_own[tile.letter_idx as usize] += 1; }
+                if tile.rack_blank {
+                    world_own[26] += 1;
+                } else {
+                    world_own[tile.letter_idx as usize] += 1;
+                }
             }
         }
         root_racks.push(world_own);
@@ -1676,7 +1735,11 @@ fn depth2_trial_value(
                 }
                 cached_counter = counter;
                 reply
-            } else if (counter_search_mode == 2 || counter_search_mode == 3 || counter_search_mode == 4) && ply == 0 {
+            } else if (counter_search_mode == 2
+                || counter_search_mode == 3
+                || counter_search_mode == 4)
+                && ply == 0
+            {
                 let (reply, complete, new_rng) = counter_search_reply_expected(
                     py,
                     &board,
@@ -1699,7 +1762,10 @@ fn depth2_trial_value(
             } else if reply_topk == usize::MAX / 2 {
                 let (seed, new_rng) = random_u64(py, rng.bind(py))?;
                 rng = new_rng;
-                generate_plays_softmax_sample(&board, &opp_counts, &masks, trie, reply_tau, seed).0
+                let temperature =
+                    streamed_reply_temperature(reply_tau, bag_count, play.placements.len());
+                generate_plays_softmax_sample(&board, &opp_counts, &masks, trie, temperature, seed)
+                    .0
             } else if reply_topk > 0 {
                 // EX-215: softmax over top-K static equity. EX-216: uniform over top-K by score.
                 // `usize::MAX` is the opt-in full-support mode; legal play count is
@@ -1735,7 +1801,9 @@ fn depth2_trial_value(
             // The root refills immediately after its preceding play, before the
             // opponent acts. Draw only after the reply was selected over the
             // shared hidden-rack worlds, so the opponent cannot observe it.
-            if (counter_search_mode == 2 || counter_search_mode == 3 || counter_search_mode == 4) && ply == 0 {
+            if (counter_search_mode == 2 || counter_search_mode == 3 || counter_search_mode == 4)
+                && ply == 0
+            {
                 let our_total: usize = our_counts.iter().map(|&count| count.max(0) as usize).sum();
                 let need = RACK_SIZE
                     .saturating_sub(our_total)
@@ -1750,8 +1818,11 @@ fn depth2_trial_value(
                     };
                     for token in drawn {
                         if let Some(tile) = Tile::from_token(&token) {
-                            if tile.rack_blank { our_counts[26] += 1; }
-                            else { our_counts[tile.letter_idx as usize] += 1; }
+                            if tile.rack_blank {
+                                our_counts[26] += 1;
+                            } else {
+                                our_counts[tile.letter_idx as usize] += 1;
+                            }
                         }
                     }
                 }
@@ -1953,6 +2024,30 @@ fn depth2_trial_value(
     Ok((value, true, rng))
 }
 
+/// Resolve the private -1.0 phase sentinel using only public bag state.
+pub(crate) fn streamed_reply_temperature(
+    reply_tau: f64,
+    pre_root_bag: usize,
+    root_tiles_placed: usize,
+) -> f64 {
+    if reply_tau == -1.0 {
+        let projected_reply_bag = pre_root_bag.saturating_sub(root_tiles_placed.min(pre_root_bag));
+        if projected_reply_bag >= 10 {
+            6.0
+        } else {
+            4.0
+        }
+    } else if reply_tau == -2.0 {
+        // M706 frozen Macondo-HASTY profile map: T2 in both phases.
+        2.0
+    } else if reply_tau == -3.0 {
+        // M706 frozen Macondo-SIMMING profile map: T6 in both phases.
+        6.0
+    } else {
+        reply_tau
+    }
+}
+
 /// EX-225 research diagnostic: evaluate one fixed opponent world with the
 /// pre-existing depth-2 trial. This does not participate in move selection.
 pub fn diagnostic_depth2_trial_value(
@@ -1967,6 +2062,9 @@ pub fn diagnostic_depth2_trial_value(
     transition: &str,
     endgame_mode: &str,
     consecutive_zeros: u32,
+    reply_topk: usize,
+    reply_tau: f64,
+    reply_score_uniform: bool,
 ) -> PyResult<f64> {
     let masks = pack_cross_masks(board, trie);
     let play = generate_plays_all(board, rack_counts, &masks, trie)
@@ -2015,9 +2113,9 @@ pub fn diagnostic_depth2_trial_value(
         false,
         0,
         2,
-        0,
-        10.0,
-        false,
+        reply_topk,
+        reply_tau,
+        reply_score_uniform,
         Instant::now(),
         f64::INFINITY,
         rng,
@@ -2139,10 +2237,12 @@ pub struct Depth2DecisionStats {
     pub depth2_trials_fallback_depth1: u32,
     pub depth2_equity_gated: bool,
     pub effective_cap_ms: f64,
+    pub cap_meter_elapsed_ms: f64,
     pub move_stability_rounds: u32,
     pub move_stability_leader_changes: u32,
     pub move_stability_early_stop: bool,
     pub candidate_visits: Vec<u32>,
+    pub candidate_trial_elapsed_ms: Vec<Vec<f64>>,
     pub candidate_root_ids: Vec<String>,
     pub gumbel_pool_ranks: Vec<u32>,
     pub gumbel_selected_roots: Vec<u32>,
@@ -2224,6 +2324,9 @@ pub struct Depth2DecisionStats {
     pub cvar_active: bool,
     pub cvar_eligible_candidates: u32,
     pub cvar_mean_fallback: bool,
+    pub cvar_state_band: i8,
+    pub cvar_lower_active: bool,
+    pub cvar_upper_active: bool,
 }
 
 const IMM_BACKUP_ALPHA: f64 = 0.25;
@@ -2500,6 +2603,7 @@ fn despot_incomplete_stats(
         depth2_trials_fallback_depth1: 1,
         effective_cap_ms: cap_ms,
         candidate_visits: vec![scenarios as u32; branches.len()],
+        candidate_trial_elapsed_ms: Vec::new(),
         ismcts_iterations: scenarios as u32,
         ismcts_root_visits: branch_counts,
         ismcts_response_visits: merged as u64,
@@ -2903,6 +3007,7 @@ fn choose_despot_sparse_policy(
             } else {
                 vec![completed_scenarios as u32; ranked.len()]
             },
+            candidate_trial_elapsed_ms: Vec::new(),
             // The existing information-set counters carry the scenario-tree
             // totals through the stable native diagnostics tuple. Python
             // aliases these to explicit DESPOT field names for reports.
@@ -4031,6 +4136,7 @@ fn choose_legal_state_depth2(
             depth2_equity_gated: false,
             effective_cap_ms: cap_ms,
             candidate_visits: vec![0; ranked.len()],
+            candidate_trial_elapsed_ms: Vec::new(),
             bingo_extension_trials: 0,
             cross_mask_entries_updated: 0,
             board_bingo_probabilities: Vec::new(),
@@ -4160,6 +4266,36 @@ fn empirical_lower_cvar(values: &[f64], alpha: f64) -> Option<f64> {
         sum += fraction * sorted.get(whole).copied()?;
     }
     Some(sum / tail_mass)
+}
+
+fn empirical_upper_cvar(values: &[f64], alpha: f64) -> Option<f64> {
+    if values.is_empty() || !alpha.is_finite() || !(0.0 < alpha && alpha <= 1.0) {
+        return None;
+    }
+    let mut sorted = values.to_vec();
+    sorted.sort_by(|left, right| right.total_cmp(left));
+    let tail_mass = alpha * sorted.len() as f64;
+    let whole = tail_mass.floor() as usize;
+    let fraction = tail_mass - whole as f64;
+    let mut sum = sorted.iter().take(whole).sum::<f64>();
+    if fraction > 0.0 {
+        sum += fraction * sorted.get(whole).copied()?;
+    }
+    Some(sum / tail_mass)
+}
+
+// 0 means the objective is not state-conditioned; 1 is a clear lead,
+// -1 a clear deficit, and 2 the near-parity band.
+fn margin_cvar_state_band(initial_spread: f64, unseen_tiles: usize) -> i8 {
+    let sigma = (18.0 + 8.0 * (unseen_tiles as f64).sqrt()).max(12.0);
+    let normalized_margin = (initial_spread - 8.0) / sigma;
+    if normalized_margin >= 1.0 {
+        1
+    } else if normalized_margin <= -1.0 {
+        -1
+    } else {
+        2
+    }
 }
 
 fn win_probs_indistinguishable(left: f64, right: f64) -> bool {
@@ -4300,6 +4436,7 @@ fn evaluate_depth2_candidate_trial_world(
     cap_hit: &mut bool,
     trials_full: &mut u32,
     trials_fallback: &mut u32,
+    candidate_trial_elapsed_ms: &mut [Vec<f64>],
     totals: &mut [f64],
     total_squares: &mut [f64],
     started: Instant,
@@ -4374,6 +4511,7 @@ fn evaluate_depth2_candidate_trial_world(
         );
         return Ok(value);
     }
+    let candidate_trial_started = Instant::now();
     let legal = sampled.len() == opponent_rack_size && multiset_legal_sample(unseen, sampled);
     if !legal {
         *trials_fallback += 1;
@@ -4436,6 +4574,8 @@ fn evaluate_depth2_candidate_trial_world(
                     tiles_unseen,
                 );
                 *trials_full += 1;
+                candidate_trial_elapsed_ms[cand_index]
+                    .push(candidate_trial_started.elapsed().as_secs_f64() * 1000.0);
                 return Ok(adjusted);
             }
             *rng = rng_before;
@@ -4474,6 +4614,7 @@ fn evaluate_depth2_candidate_trial(
     cap_hit: &mut bool,
     trials_full: &mut u32,
     trials_fallback: &mut u32,
+    candidate_trial_elapsed_ms: &mut [Vec<f64>],
     totals: &mut [f64],
     total_squares: &mut [f64],
     trial_values: &mut [Vec<f64>],
@@ -4516,6 +4657,7 @@ fn evaluate_depth2_candidate_trial(
         cap_hit,
         trials_full,
         trials_fallback,
+        candidate_trial_elapsed_ms,
         totals,
         total_squares,
         started,
@@ -5324,7 +5466,11 @@ pub fn search_choose_depth2(
         ));
     }
     let (inner_select_equity, inner_charge_opp) = match depth2_inner_eval {
-        "score" | "counter_search" | "counter_search_expected" | "counter_search_expected4" | "counter_search_racing" => (false, false),
+        "score"
+        | "counter_search"
+        | "counter_search_expected"
+        | "counter_search_expected4"
+        | "counter_search_racing" => (false, false),
         "static_equity" => (true, true),
         "equity_select" => (true, false),
         "equity_charge" => (false, true),
@@ -5334,15 +5480,16 @@ pub fn search_choose_depth2(
             )))
         }
     };
-    let (win_prob, empirical_win_prob, cvar25, despot, despot_bound, imm_backup) =
+    let (win_prob, empirical_win_prob, cvar25, margin_cvar25, despot, despot_bound, imm_backup) =
         match depth2_objective {
-            "spread" => (false, false, false, false, false, false),
-            "win_prob" => (true, false, false, false, false, false),
-            "empirical_win_prob" => (false, true, false, false, false, false),
-            "cvar25" => (false, false, true, false, false, false),
-            "despot" => (false, false, false, true, false, false),
-            "despot_bound" => (false, false, false, true, true, false),
-            "imm_backup" => (false, false, false, false, false, true),
+            "spread" => (false, false, false, false, false, false, false),
+            "win_prob" => (true, false, false, false, false, false, false),
+            "empirical_win_prob" => (false, true, false, false, false, false, false),
+            "cvar25" => (false, false, true, false, false, false, false),
+            "margin_cvar25" => (false, false, false, true, false, false, false),
+            "despot" => (false, false, false, false, true, false, false),
+            "despot_bound" => (false, false, false, false, true, true, false),
+            "imm_backup" => (false, false, false, false, false, false, true),
             other => {
                 return Err(PyValueError::new_err(format!(
                     "unknown depth2_objective: {other}"
@@ -5370,6 +5517,20 @@ pub fn search_choose_depth2(
     if cvar25 && (sequential_halving || stop99 || pure_depth2 || rollout_depth != 2) {
         return Err(PyValueError::new_err(
             "cvar25 objective requires depth 2 with uniform trial allocation",
+        ));
+    }
+    if margin_cvar25
+        && (sequential_halving
+            || stop99
+            || pure_depth2
+            || rollout_depth != 2
+            || trials < 16
+            || depth2_allocator != "uniform"
+            || pair_trial_samples
+            || trial_rebalance_top_k > 0)
+    {
+        return Err(PyValueError::new_err(
+            "margin_cvar25 requires depth 2, at least 16 trials, and uniform independent allocation",
         ));
     }
     if despot
@@ -5496,6 +5657,7 @@ pub fn search_choose_depth2(
                 depth2_equity_gated: false,
                 effective_cap_ms,
                 candidate_visits: Vec::new(),
+                candidate_trial_elapsed_ms: Vec::new(),
                 bingo_extension_trials: 0,
                 cross_mask_entries_updated: 0,
                 movegen_contexts_built: 0,
@@ -5661,6 +5823,7 @@ pub fn search_choose_depth2(
                         root_movegen_interrupted,
                         effective_cap_ms,
                         candidate_visits: Vec::new(),
+                        candidate_trial_elapsed_ms: Vec::new(),
                         bingo_extension_trials: 0,
                         cross_mask_entries_updated: 0,
                         board_bingo_probabilities: Vec::new(),
@@ -5781,6 +5944,7 @@ pub fn search_choose_depth2(
     let mut ismcts_fallback = false;
     let mut trials_full = 0u32;
     let mut trials_fallback = 0u32;
+    let mut candidate_trial_elapsed_ms = vec![Vec::new(); ranked.len()];
     let mut move_stability_rounds = 0u32;
     let mut move_stability_leader_changes = 0u32;
     let mut move_stability_early_stop = false;
@@ -5826,7 +5990,11 @@ pub fn search_choose_depth2(
                 py,
                 &opponent_pool,
                 opponent_rack_size,
-                if use_leave_weight { leave_weighted_rack_sample } else { 0.0 },
+                if use_leave_weight {
+                    leave_weighted_rack_sample
+                } else {
+                    0.0
+                },
                 posterior_racks,
                 rng.bind(py),
             )?;
@@ -6027,6 +6195,7 @@ pub fn search_choose_depth2(
                 &mut cap_hit,
                 &mut trials_full,
                 &mut trials_fallback,
+                &mut candidate_trial_elapsed_ms,
                 &mut totals,
                 &mut total_squares,
                 &mut trial_values,
@@ -6069,6 +6238,7 @@ pub fn search_choose_depth2(
                 &mut cap_hit,
                 &mut trials_full,
                 &mut trials_fallback,
+                &mut candidate_trial_elapsed_ms,
                 &mut totals,
                 &mut total_squares,
                 &mut trial_values,
@@ -6137,6 +6307,7 @@ pub fn search_choose_depth2(
                 &mut cap_hit,
                 &mut trials_full,
                 &mut trials_fallback,
+                &mut candidate_trial_elapsed_ms,
                 &mut totals,
                 &mut total_squares,
                 &mut trial_values,
@@ -6195,6 +6366,7 @@ pub fn search_choose_depth2(
                 &mut cap_hit,
                 &mut trials_full,
                 &mut trials_fallback,
+                &mut candidate_trial_elapsed_ms,
                 &mut totals,
                 &mut total_squares,
                 &mut trial_values,
@@ -6251,6 +6423,7 @@ pub fn search_choose_depth2(
                 &mut cap_hit,
                 &mut trials_full,
                 &mut trials_fallback,
+                &mut candidate_trial_elapsed_ms,
                 &mut totals,
                 &mut total_squares,
                 &mut trial_values,
@@ -6325,6 +6498,7 @@ pub fn search_choose_depth2(
                     &mut stage0_cap_hit,
                     &mut trials_full,
                     &mut trials_fallback,
+                    &mut candidate_trial_elapsed_ms,
                     &mut totals,
                     &mut total_squares,
                     &mut trial_values,
@@ -6390,6 +6564,7 @@ pub fn search_choose_depth2(
                     &mut cap_hit,
                     &mut trials_full,
                     &mut trials_fallback,
+                    &mut candidate_trial_elapsed_ms,
                     &mut totals,
                     &mut total_squares,
                     &mut trial_values,
@@ -6450,6 +6625,7 @@ pub fn search_choose_depth2(
                 &mut cap_hit,
                 &mut trials_full,
                 &mut trials_fallback,
+                &mut candidate_trial_elapsed_ms,
                 &mut totals,
                 &mut total_squares,
                 &mut trial_values,
@@ -6512,6 +6688,7 @@ pub fn search_choose_depth2(
                     &mut cap_hit,
                     &mut trials_full,
                     &mut trials_fallback,
+                    &mut candidate_trial_elapsed_ms,
                     &mut totals,
                     &mut total_squares,
                     &mut trial_values,
@@ -6589,6 +6766,7 @@ pub fn search_choose_depth2(
                         &mut cap_hit,
                         &mut trials_full,
                         &mut trials_fallback,
+                        &mut candidate_trial_elapsed_ms,
                         &mut totals,
                         &mut total_squares,
                         &mut trial_values,
@@ -6709,6 +6887,7 @@ pub fn search_choose_depth2(
                     &mut cap_hit,
                     &mut trials_full,
                     &mut trials_fallback,
+                    &mut candidate_trial_elapsed_ms,
                     &mut totals,
                     &mut total_squares,
                     started,
@@ -6986,6 +7165,7 @@ pub fn search_choose_depth2(
                     &mut cap_hit,
                     &mut trials_full,
                     &mut trials_fallback,
+                    &mut candidate_trial_elapsed_ms,
                     &mut totals,
                     &mut total_squares,
                     &mut trial_values,
@@ -7440,6 +7620,7 @@ pub fn search_choose_depth2(
                     &mut cap_hit,
                     &mut trials_full,
                     &mut trials_fallback,
+                    &mut candidate_trial_elapsed_ms,
                     &mut totals,
                     &mut total_squares,
                     &mut trial_values,
@@ -7508,6 +7689,7 @@ pub fn search_choose_depth2(
                         &mut cap_hit,
                         &mut trials_full,
                         &mut trials_fallback,
+                        &mut candidate_trial_elapsed_ms,
                         &mut totals,
                         &mut total_squares,
                         &mut trial_values,
@@ -7572,7 +7754,11 @@ pub fn search_choose_depth2(
                     py,
                     &opponent_pool,
                     opponent_rack_size,
-                    if use_leave_weight { leave_weighted_rack_sample } else { 0.0 },
+                    if use_leave_weight {
+                        leave_weighted_rack_sample
+                    } else {
+                        0.0
+                    },
                     posterior_racks,
                     rng.bind(py),
                 )?;
@@ -7583,6 +7769,7 @@ pub fn search_choose_depth2(
                     &mut cap_hit,
                     &mut trials_full,
                     &mut trials_fallback,
+                    &mut candidate_trial_elapsed_ms,
                     &mut totals,
                     &mut total_squares,
                     &mut trial_values,
@@ -7643,6 +7830,7 @@ pub fn search_choose_depth2(
                     &mut cap_hit,
                     &mut trials_full,
                     &mut trials_fallback,
+                    &mut candidate_trial_elapsed_ms,
                     &mut totals,
                     &mut total_squares,
                     &mut trial_values,
@@ -7692,6 +7880,7 @@ pub fn search_choose_depth2(
                     &mut cap_hit,
                     &mut trials_full,
                     &mut trials_fallback,
+                    &mut candidate_trial_elapsed_ms,
                     &mut totals,
                     &mut total_squares,
                     &mut trial_values,
@@ -7958,12 +8147,22 @@ pub fn search_choose_depth2(
         covariance_candidates += 1;
         antithetic_pair_count += pairs.len() as u32;
     }
-    let cvar_values: Vec<Option<f64>> = if cvar25 {
+    let cvar_state_band = if margin_cvar25 {
+        margin_cvar_state_band(initial_spread, bag_count.saturating_add(opponent_rack_size))
+    } else {
+        0
+    };
+    let cvar_requested = cvar25 || (margin_cvar25 && cvar_state_band != 2);
+    let cvar_values: Vec<Option<f64>> = if cvar_requested {
         trial_values
             .iter()
             .map(|samples| {
                 if samples.len() >= 16 {
-                    empirical_lower_cvar(samples, 0.25)
+                    if !margin_cvar25 || cvar_state_band == 1 {
+                        empirical_lower_cvar(samples, 0.25)
+                    } else {
+                        empirical_upper_cvar(samples, 0.25)
+                    }
                 } else {
                     None
                 }
@@ -7973,8 +8172,10 @@ pub fn search_choose_depth2(
         Vec::new()
     };
     let cvar_eligible_candidates = cvar_values.iter().filter(|value| value.is_some()).count();
-    let cvar_active = cvar25 && cvar_eligible_candidates >= 2;
-    let cvar_mean_fallback = cvar25 && !cvar_active;
+    let cvar_active = cvar_requested && cvar_eligible_candidates >= 2;
+    let cvar_mean_fallback = cvar_requested && !cvar_active;
+    let cvar_lower_active = cvar_active && (!margin_cvar25 || cvar_state_band == 1);
+    let cvar_upper_active = cvar_active && margin_cvar25 && cvar_state_band == -1;
     let imm_backup_candidate_coverage: Vec<u32> = if imm_backup {
         trial_values[ranked.len()..]
             .iter()
@@ -8143,6 +8344,7 @@ pub fn search_choose_depth2(
             depth2_trials_fallback_depth1: trials_fallback,
             depth2_equity_gated: false,
             effective_cap_ms,
+            cap_meter_elapsed_ms: started.elapsed().as_secs_f64() * 1000.0,
             move_stability_rounds,
             move_stability_leader_changes,
             move_stability_early_stop,
@@ -8161,7 +8363,7 @@ pub fn search_choose_depth2(
                 direct_counts.iter().map(|&count| count as u32).collect()
             } else if depth2_allocator == "uniform_fixed12" {
                 direct_counts.iter().map(|&count| count as u32).collect()
-            } else if cvar25 {
+            } else if cvar25 || margin_cvar25 {
                 trial_values
                     .iter()
                     .take(ranked.len())
@@ -8175,6 +8377,8 @@ pub fn search_choose_depth2(
             candidate_root_ids: if capfill_allocator
                 || depth2_allocator == "uniform_fixed12"
                 || depth2_allocator == "paired_sequential_halving"
+                || candidate_pool == "equity4_score8_fill12"
+                || candidate_pool == "equity4_score4_fill8"
             {
                 ranked
                     .iter()
@@ -8183,6 +8387,7 @@ pub fn search_choose_depth2(
             } else {
                 Vec::new()
             },
+            candidate_trial_elapsed_ms,
             bingo_extension_trials: BINGO_QUIESCENCE_EXTENSIONS.with(Cell::get),
             bingo_threat_tests: BINGO_THREAT_TESTS.with(Cell::get),
             bingo_threats_found: BINGO_THREATS_FOUND.with(Cell::get),
@@ -8295,6 +8500,9 @@ pub fn search_choose_depth2(
             cvar_active,
             cvar_eligible_candidates: cvar_eligible_candidates as u32,
             cvar_mean_fallback,
+            cvar_state_band,
+            cvar_lower_active,
+            cvar_upper_active,
         },
     ))
 }
@@ -8728,7 +8936,7 @@ mod clock_allocation_tests {
 
 #[cfg(test)]
 mod lower_tail_cvar_tests {
-    use super::empirical_lower_cvar;
+    use super::{empirical_lower_cvar, empirical_upper_cvar, margin_cvar_state_band};
 
     #[test]
     fn lower_quartile_uses_sorted_observations_and_fractional_boundary_mass() {
@@ -8745,6 +8953,26 @@ mod lower_tail_cvar_tests {
         assert_eq!(empirical_lower_cvar(&[], 0.25), None);
         assert_eq!(empirical_lower_cvar(&[1.0], 0.0), None);
         assert_eq!(empirical_lower_cvar(&[1.0], 1.1), None);
+    }
+
+    #[test]
+    fn upper_tail_uses_sorted_observations_and_fractional_boundary_mass() {
+        assert_eq!(empirical_upper_cvar(&[4.0, 1.0, 3.0, 2.0], 0.5), Some(3.5));
+        assert_eq!(
+            empirical_upper_cvar(&[4.0, 1.0, 3.0, 2.0], 0.375),
+            Some(11.0 / 3.0)
+        );
+        assert_eq!(empirical_upper_cvar(&[7.0; 16], 0.25), Some(7.0));
+        assert_eq!(empirical_upper_cvar(&[], 0.25), None);
+        assert_eq!(empirical_upper_cvar(&[1.0], 0.0), None);
+    }
+
+    #[test]
+    fn margin_cvar_bands_use_the_preregistered_scale_and_inclusive_edges() {
+        assert_eq!(margin_cvar_state_band(26.0, 0), 1);
+        assert_eq!(margin_cvar_state_band(-10.0, 0), -1);
+        assert_eq!(margin_cvar_state_band(25.99, 0), 2);
+        assert_eq!(margin_cvar_state_band(-9.99, 0), 2);
     }
 }
 
@@ -9506,5 +9734,27 @@ mod lead_flip_extension_tests {
         assert!(!should_extend_lead_flip_line(true, 4, 0, 1.0, -1.0));
         assert!(!should_extend_lead_flip_line(true, 2, 1, 1.0, -1.0));
         assert!(!should_extend_lead_flip_line(true, 2, 0, f64::NAN, -1.0));
+    }
+}
+
+#[cfg(test)]
+mod streamed_reply_temperature_tests {
+    use super::streamed_reply_temperature;
+
+    #[test]
+    fn phase_temperature_uses_projected_public_bag_boundary() {
+        assert_eq!(streamed_reply_temperature(-1.0, 20, 3), 6.0);
+        assert_eq!(streamed_reply_temperature(-1.0, 13, 3), 6.0);
+        assert_eq!(streamed_reply_temperature(-1.0, 12, 3), 4.0);
+        assert_eq!(streamed_reply_temperature(-1.0, 0, 3), 4.0);
+        assert_eq!(streamed_reply_temperature(2.5, 12, 3), 2.5);
+    }
+
+    #[test]
+    fn m706_profile_temperatures_are_frozen_and_phase_invariant() {
+        for (bag, placed) in [(20, 0), (12, 3), (9, 1), (0, 0)] {
+            assert_eq!(streamed_reply_temperature(-2.0, bag, placed), 2.0);
+            assert_eq!(streamed_reply_temperature(-3.0, bag, placed), 6.0);
+        }
     }
 }

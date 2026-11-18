@@ -1,0 +1,177 @@
+{
+  "experiment_id": "M-696",
+  "status": "EVIDENCE_AGAINST_OVERALL_TRANSFER",
+  "evidence_class": "protocol_deviation_predictive_study_not_fully_preregistration_confirmatory",
+  "interpretation": "predictive action likelihood only; no strength or production inference",
+  "phase_model": {
+    "bag_count_before_ge_10": 6,
+    "bag_count_before_lt_10": 4
+  },
+  "phase_boundary": 10,
+  "primary_equal_profile_mean_gain_nats_per_play": -0.11686387927903377,
+  "stratified_game_cluster_bootstrap_95_ci": [
+    -0.19712950251199107,
+    -0.031656244984471046
+  ],
+  "both_profile_means_positive": false,
+  "profile_results": {
+    "macondo-hasty": {
+      "games": 20,
+      "eligible_plays": 232,
+      "mean_equal_game_loglikelihood_gain_nats_per_play": -0.5023475743623773,
+      "game_deltas": [
+        -0.6279823556619393,
+        -0.49108931156678226,
+        -0.49698141349712666,
+        -0.5975065414571608,
+        -0.7133461859715737,
+        -0.4047218310360656,
+        -0.5102093769378686,
+        -0.4702704335025918,
+        -0.39861796952938267,
+        -0.5369155687464928,
+        -0.4275237899749931,
+        -0.4390399074706479,
+        -0.40048138001615285,
+        -0.5779201586679461,
+        -0.5600700507895859,
+        -0.43565705803387056,
+        -0.5747960165353525,
+        -0.4618254058462916,
+        -0.42884794798477155,
+        -0.49314878402095075
+      ],
+      "phase_coverage": {
+        "high_bag": {
+          "plays": 177,
+          "games": 20
+        },
+        "low_bag": {
+          "plays": 55,
+          "games": 20
+        }
+      },
+      "coverage_pass": true,
+      "panel_sha256": "256c6478b30b536eaf01aa28060d39dd29f94ef7c3a1e218d7e698d02645c76d",
+      "turns_sha256": "23d92342d38a4856e73f3df81f7bde1245298778c9054fe5e6fed8a37eeb86ec",
+      "normalized_turns_sha256": "0f1d7d89f75e10ac86eb7eef01777cd6de8134557749b9baf81d1699c27d48f5",
+      "normalized_turns_path": "ai-vault-scrabble\\AI_Vault\\experiments\\bench-external\\M-696_macondo-hasty_20296418_normalized_turns.jsonl"
+    },
+    "macondo-simming": {
+      "games": 20,
+      "eligible_plays": 241,
+      "mean_equal_game_loglikelihood_gain_nats_per_play": 0.26861981580430977,
+      "game_deltas": [
+        0.5072318461482999,
+        0.3569814909654099,
+        0.4699649428909938,
+        1.0542939508517675,
+        0.28767625852540624,
+        -0.2030531571077958,
+        0.325392776737516,
+        -0.13225062804369703,
+        1.0610409245860009,
+        -0.16313215755949573,
+        0.4692377328479922,
+        -0.019912323801624776,
+        0.44240258983070735,
+        0.3907236438328292,
+        0.044838963157556755,
+        -0.04629681296029453,
+        -0.23243403875655222,
+        0.035625009388145834,
+        0.026384454596105833,
+        0.6976808499569245
+      ],
+      "phase_coverage": {
+        "high_bag": {
+          "plays": 187,
+          "games": 20
+        },
+        "low_bag": {
+          "plays": 54,
+          "games": 20
+        }
+      },
+      "coverage_pass": true,
+      "panel_sha256": "bdf165b5cf6c3a55450a3f56600685916566373f935eb0f2548abf4318d04e73",
+      "turns_sha256": "766663fb649ba0bfbc3ed4cf2891cf9a909e5dda047dc758b41f6b4d6bc96eb2",
+      "normalized_turns_sha256": "766663fb649ba0bfbc3ed4cf2891cf9a909e5dda047dc758b41f6b4d6bc96eb2",
+      "normalized_turns_path": "ai-vault-scrabble\\AI_Vault\\experiments\\bench-external\\M-696_macondo-simming_20296438_normalized_turns.jsonl"
+    }
+  },
+  "integrity": {
+    "macondo-hasty": {
+      "games": 20,
+      "turn_rows": 478,
+      "legal_plays_replayed": 232,
+      "excluded_actions": {
+        "exchange": 1,
+        "pass": 2
+      },
+      "terminal_playout_settlements": 2,
+      "rack_leaks": 0,
+      "seed_by_game": {
+        "0": 20296418,
+        "1": 20296419,
+        "2": 20296420,
+        "3": 20296421,
+        "4": 20296422,
+        "5": 20296423,
+        "6": 20296424,
+        "7": 20296425,
+        "8": 20296426,
+        "9": 20296427,
+        "10": 20296428,
+        "11": 20296429,
+        "12": 20296430,
+        "13": 20296431,
+        "14": 20296432,
+        "15": 20296433,
+        "16": 20296434,
+        "17": 20296435,
+        "18": 20296436,
+        "19": 20296437
+      }
+    },
+    "macondo-simming": {
+      "games": 20,
+      "turn_rows": 501,
+      "legal_plays_replayed": 241,
+      "excluded_actions": {
+        "exchange": 10
+      },
+      "terminal_playout_settlements": 11,
+      "rack_leaks": 0,
+      "seed_by_game": {
+        "0": 20296438,
+        "1": 20296439,
+        "2": 20296440,
+        "3": 20296441,
+        "4": 20296442,
+        "5": 20296443,
+        "6": 20296444,
+        "7": 20296445,
+        "8": 20296446,
+        "9": 20296447,
+        "10": 20296448,
+        "11": 20296449,
+        "12": 20296450,
+        "13": 20296451,
+        "14": 20296452,
+        "15": 20296453,
+        "16": 20296454,
+        "17": 20296455,
+        "18": 20296456,
+        "19": 20296457
+      }
+    }
+  },
+  "bootstrap_replicates": 20000,
+  "bootstrap_seed": 69620261117,
+  "collection_manifest_sha256": "24a36372ba7fb667e3885e4bd93647442468d99392556f7820eabc9da29f8e27",
+  "corrected_scoring_freeze_sha256": "fb93282c41788c765d248d97a0c148428d1f4455674519ea2aa7e4feb558d36a",
+  "m632_confirmation_analysis_sha256": "fe03c18f0c2787fa825a3480d502bc920429a96e2cf17ce78ac578338ff4da29",
+  "m632_scorer_sha256": "8ff00d0c06de68766baafae790bef77d105af5c2155f124c5ea9de804f1d0745",
+  "elapsed_seconds": 63.59208109974861
+}

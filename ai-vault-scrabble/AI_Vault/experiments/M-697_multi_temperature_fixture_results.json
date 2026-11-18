@@ -1,0 +1,31 @@
+{
+  "experiment_id": "M-697",
+  "stage": "deterministic_multi_temperature_kernel_fixture",
+  "status": "EXACT_PARITY_RUNTIME_SIGNAL",
+  "fixture": {
+    "lexicon": "NWL23",
+    "board": "empty opening board",
+    "rack_source": "AEINRST",
+    "unseen_pool": "AEINRSTBC?",
+    "physical_rack_hypotheses": 120,
+    "observed_move_placements": 7,
+    "temperatures": [
+      4.0,
+      8.0
+    ]
+  },
+  "max_probability_delta": 0.0,
+  "legal_count_mismatches": 0,
+  "multi_temperature_native_ms": [
+    1057.5307002291083,
+    1127.814100123942,
+    1106.9368999451399
+  ],
+  "two_single_temperature_native_ms": [
+    2014.5509000867605,
+    2061.63900019601,
+    2163.514300249517
+  ],
+  "median_latency_ratio": 0.5369208187465886,
+  "interpretation": "One deterministic synthetic fixture only; native exact parity and a runtime signal, not cohort feasibility or competitive-strength evidence."
+}

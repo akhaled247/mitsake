@@ -1,0 +1,165 @@
+{
+  "experiment_id": "M-629",
+  "stage": "development",
+  "status": "FROZEN_PRE_COLLECTION_AND_SCORING",
+  "seed_range": [
+    20270733,
+    20270752
+  ],
+  "confirmation_is_conditional": false,
+  "frozen_at_local_date": "2026-11-14",
+  "git_head": "685663f5aeb27ed54b69c9550a2dd33acd90bf2d",
+  "worktree_dirty": true,
+  "python_executable": "C:\\GitHub\\scrabble\\mitsake\\.venv\\Scripts\\python.exe",
+  "python": "3.13.14 (tags/v3.13.14:fd17997, Jun 10 2026, 13:03:48) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "rustc": "rustc 1.99.0 (b940084d7 2026-09-28)",
+  "extension_sha256": "b9fe3702d508f4551ff983392c5d74e5e56395e80146a298f8a1a149d9f2038b",
+  "environment": {
+    "opponent": "Macondo v0.13.9 SIMMING_BOT",
+    "lexicon": "NWL23",
+    "helper_timeout_seconds": 12,
+    "macondo_threads": 1,
+    "master_seed": "db4631ec4107cabeb55b5869592f9445dc65858ef3184f1b77919cd86a8eebfe",
+    "search_trials": 8,
+    "search_candidates": 12,
+    "rollout_depth": 2,
+    "rollout_depth_ms_cap": 1200,
+    "candidate_pool": "equity_score_union",
+    "reply_eval": "max_score",
+    "rollout_utility": "legacy",
+    "depth2_objective": "spread",
+    "native_warmup": true
+  },
+  "posterior": {
+    "eligible_action": "Macondo play consumes six tiles from a seven-tile rack",
+    "prior": "count(token) / total remaining unseen tokens after subtracting the six revealed tiles",
+    "likelihood": "softmax(static equity / 4) over all legal plays for each candidate rack",
+    "label_boundary": "posterior gets PublicView and observed placement only; true rack used after prediction for scoring",
+    "bootstrap_replicates": 20000,
+    "bootstrap_seed": 629
+  },
+  "frozen_files": [
+    {
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-629_action_conditioned_rack_posterior_preregistration.md",
+      "sha256": "55293ca67dcd187569f981defd3158cc25dc3a9324aee5a8d9b773c7d5321b62",
+      "bytes": 10021
+    },
+    {
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-628_post_disposition_research_slate.md",
+      "sha256": "3ea0cbb81ede48942cb13d2b26e04dcf486f823c5ece52f76fb6f8e61172b242",
+      "bytes": 5233
+    },
+    {
+      "path": "docs/plan/benchmark-seeds.md",
+      "sha256": "571ccf2b921c5da9ffbf55d7b39e83004b3f29a05a785c254df983f0caa444b0",
+      "bytes": 249280
+    },
+    {
+      "path": "mitsake/scripts/ex043_macondo_panel.py",
+      "sha256": "3cc6230c7e92d13ce1c7ec1cae908ff302495e6cffe8defdca74679139d2a5b1",
+      "bytes": 34143
+    },
+    {
+      "path": "mitsake/scripts/m629_collect_action_conditioned_rack_posterior.py",
+      "sha256": "52f337e1701f28cf6eb55101582abb472d53f07c97b5f51c2223c7f604f943dd",
+      "bytes": 5342
+    },
+    {
+      "path": "mitsake/scripts/m629_action_conditioned_rack_posterior.py",
+      "sha256": "9b8efda6410d8e74767cf771568c3999f847dfbbb1b7651a05205eb6c6cd4ee0",
+      "bytes": 15914
+    },
+    {
+      "path": "mitsake/scripts/m629_freeze_stage.py",
+      "sha256": "0dcb2fc509e3e1f71f5e42393307e4f67fe98a87a8b709d92200abdc59ee131d",
+      "bytes": 6338
+    },
+    {
+      "path": "mitsake/tests/test_m629_action_conditioned_rack_posterior.py",
+      "sha256": "0ac837d38739aae9ce02f29686206ff8507fc2edb946031afe3d5bf521204bf0",
+      "bytes": 2329
+    },
+    {
+      "path": "mitsake/scrabble_engine/game.py",
+      "sha256": "67c2c7c0abf4aaf7b029b617668a827097591eb0b5c823d78710f23a8367b96c",
+      "bytes": 15541
+    },
+    {
+      "path": "mitsake/scrabble_engine/macondo_match.py",
+      "sha256": "8c22bbd099f3cc208489154ef20f76725a86babc1dc5d396dfdcc9c50f9cc0dd",
+      "bytes": 19272
+    },
+    {
+      "path": "mitsake/scrabble_engine/macondo_client.py",
+      "sha256": "3be4c206180a6614fe85f854045925b2337d16d6ce244bd7a46a67f22764fbab",
+      "bytes": 8233
+    },
+    {
+      "path": "mitsake/scrabble_engine/macondo_opponents.py",
+      "sha256": "a5e25a26516f5ea99f5e0bf65049ceec3cc68c0212409cceebd82692e8877666",
+      "bytes": 8520
+    },
+    {
+      "path": "mitsake/scrabble_engine/benchmark_seeds.py",
+      "sha256": "6fe889e44dff7196b5822be2216a48832d46cccab457ee65f6ddf0e1950b6757",
+      "bytes": 1029
+    },
+    {
+      "path": "mitsake/scrabble_engine/board.py",
+      "sha256": "418dbf7b346bc37321d3b7d883c233fb1f8f5961874b16e3bc5844b625630d5b",
+      "bytes": 3785
+    },
+    {
+      "path": "mitsake/scrabble_engine/evaluate.py",
+      "sha256": "aaa145b5650485ad823ea919c128fece1544033eb1c53b6dd27b9b5bc10f58c2",
+      "bytes": 4327
+    },
+    {
+      "path": "mitsake/scrabble_engine/lexicon.py",
+      "sha256": "2c7366125387af1aee779e4f392153e4126d158a0a2b90a1cbce62020082d0e0",
+      "bytes": 5520
+    },
+    {
+      "path": "mitsake/scrabble_engine/moves.py",
+      "sha256": "8306a58d39e1cc090d46ddec0078e81c67e4e233ec37ac188a3574d8579f5a22",
+      "bytes": 15557
+    },
+    {
+      "path": "mitsake/scrabble_engine/rules.py",
+      "sha256": "d4284c0ae98ebebbe6a230c1cc7c10be33f346cd12859af99a052e146b336f68",
+      "bytes": 9930
+    },
+    {
+      "path": "mitsake/scrabble_engine/tiles.py",
+      "sha256": "84e67115f418dc058b718207ab5c11ba550745a053bf5b90450b6c75e0166c36",
+      "bytes": 2580
+    },
+    {
+      "path": "mitsake/lexicons/nwl23.txt",
+      "sha256": "fe303b9bee29cfe56415913e8c16bdc7c457631297bb1b74d242b16461dd540b",
+      "bytes": 2476609
+    },
+    {
+      "path": ".tools/macondo-v0.13.9/macondo.exe",
+      "sha256": "25d0cca69144b2f309fdb80ae1d56c311f6a996b06c41b1c1bd52d2c8220e070",
+      "bytes": 81399353
+    },
+    {
+      "path": ".tools/macondo-cgp-bot-v0.13.9-cgo-1p2.exe",
+      "sha256": "7cae5b03766c291a93920b665a79f4739d152a55a9d3b2e58f86de6dcebf2169",
+      "bytes": 40247202
+    },
+    {
+      "path": ".tools/onnxruntime-v1.29.1/onnxruntime-win-x64-1.29.1/lib/onnxruntime.dll",
+      "sha256": "69661b4cd486730c1b3daeff339bbedd5cb894658ccc88886474b815fbe23e8b",
+      "bytes": 16197944
+    },
+    {
+      "path": "C:\\GitHub\\scrabble\\mitsake\\.venv\\Lib\\site-packages\\scrabble_native\\__init__.py",
+      "sha256": "b9fe3702d508f4551ff983392c5d74e5e56395e80146a298f8a1a149d9f2038b",
+      "bytes": 143,
+      "kind": "installed_release_extension"
+    }
+  ]
+}

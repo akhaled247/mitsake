@@ -1,0 +1,261 @@
+{
+  "experiment": "M674",
+  "kind": "implementation_and_runtime_source",
+  "m673_dependency_freeze_sha256": "0ac34033a885ffcfc6556c2399bbc4e487b492504b00351f93de8dc6b9f4338d",
+  "seeds": {
+    "macondo-hasty": [
+      20296208,
+      20296209,
+      20296210,
+      20296211,
+      20296212,
+      20296213,
+      20296214,
+      20296215,
+      20296216,
+      20296217
+    ],
+    "macondo-simming": [
+      20296218,
+      20296219,
+      20296220,
+      20296221,
+      20296222,
+      20296223,
+      20296224,
+      20296225,
+      20296226,
+      20296227
+    ],
+    "macondo-elite": [
+      20296228,
+      20296229,
+      20296230,
+      20296231,
+      20296232,
+      20296233,
+      20296234,
+      20296235,
+      20296236,
+      20296237
+    ]
+  },
+  "environment": {
+    "SCRABBLE_ENGINE": "rust",
+    "EX043_OPPONENT_VERSION": "v0.13.9+NWL23.kwg+cgp-bot",
+    "MACONDO_DEFAULT_LEXICON": "NWL23",
+    "MACONDO_CGP_BOT_TIMEOUT_SIM": "24",
+    "MACONDO_CGP_BOT_TIMEOUT": "180",
+    "MACONDO_BOT_SIM_THREADS": "1",
+    "MACONDO_BOT_MASTER_SEED": "db4631ec4107cabeb55b5869592f9445dc65858ef3184f1b77919cd86a8eebfe",
+    "MACONDO_CGP_BOT_EXE": ".tools/macondo-cgp-bot-v0.13.9-cgo-1p2.exe",
+    "MACONDO_ONNXRUNTIME_LIB": ".tools/onnxruntime-v1.29.1/onnxruntime-win-x64-1.29.1/lib/onnxruntime.dll"
+  },
+  "files": [
+    {
+      "path": "mitsake/scripts/ex043_macondo_panel.py",
+      "bytes": 34254,
+      "sha256": "4bb6af95d2ab293138821225a7bf5f88777afa2351458e9960c850213cbb4a71"
+    },
+    {
+      "path": "mitsake/scripts/m674_run_collection.py",
+      "bytes": 11142,
+      "sha256": "53e4503f875a2920ce4de64be2f469fd3b34414a15a71b8ab9bf75c239ed40f7"
+    },
+    {
+      "path": "mitsake/scripts/m674_evaluate_cohort.py",
+      "bytes": 3475,
+      "sha256": "214b174fc9dad0015c5dfcba6cea00540b6b6a371e0092ccf6dd8ac0569c34d5"
+    },
+    {
+      "path": "mitsake/scripts/m674_analyze.py",
+      "bytes": 9455,
+      "sha256": "3d69ebf055ff6606ead027894f331734fb6a9a0db223b6c4f76b30757a8f8986"
+    },
+    {
+      "path": "mitsake/scripts/m674_freeze.py",
+      "bytes": 10362,
+      "sha256": "c9ad0fb9fc3c06a99066ac29018cb3678e8d1b22144123b4e8ac975ca5882927"
+    },
+    {
+      "path": "mitsake/scripts/m674_run_evaluation.py",
+      "bytes": 5378,
+      "sha256": "86d807a5f8b3375e23f8b92b4dac2527ecd0946f1b33c1c2959a6f2bfbc00750"
+    },
+    {
+      "path": "mitsake/scrabble_engine/robust_reply_racing.py",
+      "bytes": 6207,
+      "sha256": "b9a6bb851340aa07cceb00a84d6d662768d4b36547ac2508b6ced6c40178adbf"
+    },
+    {
+      "path": "mitsake/scrabble_engine/robust_reply_racing_experiment.py",
+      "bytes": 8399,
+      "sha256": "0c58a477c2a4870e3d3c983e30500437cfd486ba9410b982d4c5bd2fd3950192"
+    },
+    {
+      "path": "mitsake/scrabble_engine/robust_reply_collection.py",
+      "bytes": 5933,
+      "sha256": "5eefa6535f92fa0816844f556c2ed51124c037575b354674a272a3036c7b9948"
+    },
+    {
+      "path": "mitsake/scrabble_engine/robust_reply_experiment.py",
+      "bytes": 11470,
+      "sha256": "0a4e3a0bbf69ced3b61e56692b6ec05248ded448836a838a49090abd4088a3dc"
+    },
+    {
+      "path": "mitsake/scrabble_engine/robust_reply_diagnostic.py",
+      "bytes": 939,
+      "sha256": "28afc92be9bd238a0c88be1460bdbe5a85b2c79f4f9fe59fa8f00503b718deda"
+    },
+    {
+      "path": "mitsake/scrabble_engine/robust_reply_policy.py",
+      "bytes": 2753,
+      "sha256": "e14bb0e1d35cc78fdc20d8ddedcd75b13dcaf808c28adc4fbbf178fdf4a489be"
+    },
+    {
+      "path": "mitsake/scrabble_engine/native_bridge.py",
+      "bytes": 64867,
+      "sha256": "71bb5cbf24f824b4fd5f9792b5a97762c0be13a399a3a42850b860c99dc6ffa4"
+    },
+    {
+      "path": "mitsake/scrabble_engine/game.py",
+      "bytes": 15541,
+      "sha256": "67c2c7c0abf4aaf7b029b617668a827097591eb0b5c823d78710f23a8367b96c"
+    },
+    {
+      "path": "mitsake/scrabble_engine/macondo_opponents.py",
+      "bytes": 8520,
+      "sha256": "a5e25a26516f5ea99f5e0bf65049ceec3cc68c0212409cceebd82692e8877666"
+    },
+    {
+      "path": "mitsake/scrabble_engine/benchmark_seeds.py",
+      "bytes": 1029,
+      "sha256": "6fe889e44dff7196b5822be2216a48832d46cccab457ee65f6ddf0e1950b6757"
+    },
+    {
+      "path": "mitsake/scrabble_engine/board.py",
+      "bytes": 3785,
+      "sha256": "418dbf7b346bc37321d3b7d883c233fb1f8f5961874b16e3bc5844b625630d5b"
+    },
+    {
+      "path": "mitsake/scrabble_engine/moves.py",
+      "bytes": 15557,
+      "sha256": "8306a58d39e1cc090d46ddec0078e81c67e4e233ec37ac188a3574d8579f5a22"
+    },
+    {
+      "path": "mitsake/scrabble_engine/evaluate.py",
+      "bytes": 4327,
+      "sha256": "aaa145b5650485ad823ea919c128fece1544033eb1c53b6dd27b9b5bc10f58c2"
+    },
+    {
+      "path": "mitsake/scrabble_engine/lexicon.py",
+      "bytes": 5520,
+      "sha256": "2c7366125387af1aee779e4f392153e4126d158a0a2b90a1cbce62020082d0e0"
+    },
+    {
+      "path": "mitsake/scrabble_engine/tiles.py",
+      "bytes": 2580,
+      "sha256": "84e67115f418dc058b718207ab5c11ba550745a053bf5b90450b6c75e0166c36"
+    },
+    {
+      "path": "mitsake/tests/test_robust_reply_racing.py",
+      "bytes": 3465,
+      "sha256": "60c90ea1dbeca29b95797e90be195317805c936a8b0c3ab51189471030fcc011"
+    },
+    {
+      "path": "mitsake/tests/test_robust_reply_policy.py",
+      "bytes": 1363,
+      "sha256": "593d324ad35d8457b88485dee78d97545d81be10329e6912574f1ecc445da7c9"
+    },
+    {
+      "path": "mitsake/tests/test_robust_reply_diagnostic.py",
+      "bytes": 3189,
+      "sha256": "087e45c6a899fb677e40cc53cfcc8f68d57f9b3055bdd9e9a43febfb66445a96"
+    },
+    {
+      "path": "mitsake/tests/test_robust_reply_collection.py",
+      "bytes": 2147,
+      "sha256": "c5e937ecfe551300856dc6f781cdaf73458d96d94ad5fd56e7e76a805ed424ad"
+    },
+    {
+      "path": "mitsake/tests/test_robust_reply_experiment.py",
+      "bytes": 1779,
+      "sha256": "6a23ca61fe73a1b8545e0ca5c239d77b85a8337ec679d382cc0047f462e1c44b"
+    },
+    {
+      "path": "mitsake/tests/test_m673_analyze.py",
+      "bytes": 3016,
+      "sha256": "963730c81aa49d63783c04364cc36d5f68a3b13d7d08b6d81ed83bbc5ef5bcc3"
+    },
+    {
+      "path": "mitsake/tests/test_m387_transition_bridge.py",
+      "bytes": 4175,
+      "sha256": "7e4702a39cdc67a2269047c31b1b971da2fac27b98a4bc240710f3b05ffb945c"
+    },
+    {
+      "path": "mitsake/scrabble_native/src/search.rs",
+      "bytes": 359890,
+      "sha256": "027ebaeab691c780f2ed7734be79d46eda0cc919627a27d52032ec312a8dba51"
+    },
+    {
+      "path": "mitsake/scrabble_native/src/lib.rs",
+      "bytes": 92048,
+      "sha256": "5467a9122a4b8be6756f77947c556336a46f0174f00e0a1a95f827a991cec57d"
+    },
+    {
+      "path": "mitsake/scrabble_native/Cargo.toml",
+      "bytes": 280,
+      "sha256": "ec209177ac354406c2f55ee8a5b3bd5ec730772fba66717baf31099308bd099e"
+    },
+    {
+      "path": "mitsake/pyproject.toml",
+      "bytes": 580,
+      "sha256": "41c6379f3d16585bc0181850ed36b9b39c160251e55464debffe360973da23c9"
+    },
+    {
+      "path": "mitsake/lexicons/nwl23.txt",
+      "bytes": 2476609,
+      "sha256": "fe303b9bee29cfe56415913e8c16bdc7c457631297bb1b74d242b16461dd540b"
+    },
+    {
+      "path": "mitsake/macondo_lua/cgp_hasty_move.lua",
+      "bytes": 435,
+      "sha256": "46fab55a9a8f9faa7b6d39a32cf56312da343c3537961fccc538377ea7862cf4"
+    },
+    {
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-674_regret_bound_racing_preregistration.md",
+      "bytes": 7460,
+      "sha256": "6f8651c7a1fa0dac8ec09dcb7ccceebd2d094ec514b73ee8b78cd634839ec2a0"
+    },
+    {
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-674_collection_amendment_01.md",
+      "bytes": 1963,
+      "sha256": "4d6665c23ede30ad593601804b84f58de74ec67eb51b28acdf80daa4c9c35fe4"
+    },
+    {
+      "path": ".tools/macondo-v0.13.9/macondo.exe",
+      "bytes": 81399353,
+      "sha256": "25d0cca69144b2f309fdb80ae1d56c311f6a996b06c41b1c1bd52d2c8220e070"
+    },
+    {
+      "path": ".tools/macondo-v0.13.9/data/lexica/gaddag/NWL23.kwg",
+      "bytes": 4719596,
+      "sha256": "3e74af981fdd974e107283f686da0fe4b7ec84ad0d825d444330c338c33b91ba"
+    },
+    {
+      "path": ".tools/macondo-cgp-bot-v0.13.9-cgo-1p2.exe",
+      "bytes": 40247202,
+      "sha256": "7cae5b03766c291a93920b665a79f4739d152a55a9d3b2e58f86de6dcebf2169"
+    },
+    {
+      "path": ".tools/onnxruntime-v1.29.1/onnxruntime-win-x64-1.29.1/lib/onnxruntime.dll",
+      "bytes": 16197944,
+      "sha256": "69661b4cd486730c1b3daeff339bbedd5cb894658ccc88886474b815fbe23e8b"
+    },
+    {
+      "path": "mitsake/.venv/Lib/site-packages/scrabble_native/scrabble_native.cp313-win_amd64.pyd",
+      "bytes": 2372096,
+      "sha256": "a9438e4179f73e7c1999353c12d33738a2e52b69717692146aa26e1052956166"
+    }
+  ]
+}

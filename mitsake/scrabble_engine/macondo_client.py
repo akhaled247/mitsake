@@ -17,6 +17,17 @@ _PLAYED_RE = re.compile(r"played\s+(\S+)\s+(\S+)\s+for", re.IGNORECASE)
 _COMMIT_REF = re.compile(r"^#\d+$")
 
 
+def _subprocess_failure_message(result: subprocess.CompletedProcess[str], *, cwd: Path) -> str:
+    """Retain actionable diagnostics when a Macondo process exits without output."""
+    command = " ".join(str(part) for part in result.args)
+    stdout = (result.stdout or "")[-2000:]
+    stderr = (result.stderr or "")[-2000:]
+    return (
+        f"Macondo subprocess exited with code {result.returncode}; cwd={cwd}; "
+        f"command={command!r}; stdout_tail={stdout!r}; stderr_tail={stderr!r}"
+    )
+
+
 def derive_macondo_bot_seed(master_seed: str, cgp: str) -> str:
     """Derive a deterministic 32-byte helper seed for one canonical CGP state."""
     try:
@@ -92,7 +103,7 @@ def macondo_gen_from_cgp(
     finally:
         Path(cgp_path).unlink(missing_ok=True)
     if result.returncode != 0:
-        raise RuntimeError(result.stderr[-2000:] or result.stdout[-2000:])
+        raise RuntimeError(_subprocess_failure_message(result, cwd=macondo_cwd))
     combined = result.stdout + result.stderr
     table_match = _GEN_TABLE.search(combined)
     if not table_match:
@@ -125,7 +136,7 @@ def macondo_hasty_play(
     finally:
         Path(cgp_path).unlink(missing_ok=True)
     if result.returncode != 0:
-        raise RuntimeError(result.stderr[-2000:] or result.stdout[-2000:])
+        raise RuntimeError(_subprocess_failure_message(result, cwd=macondo_cwd))
     combined = result.stdout + result.stderr
     table_match = _GEN_TABLE.search(combined)
     if table_match:
@@ -208,7 +219,7 @@ def macondo_bot_play(
         Path(cgp_path).unlink(missing_ok=True)
     combined = result.stdout + result.stderr
     if result.returncode != 0:
-        raise RuntimeError(combined[-2000:] or f"macondo-cgp-bot exit {result.returncode}")
+        raise RuntimeError(_subprocess_failure_message(result, cwd=macondo_data_dir))
     return _plays_from_helper_stdout(combined)
 
 

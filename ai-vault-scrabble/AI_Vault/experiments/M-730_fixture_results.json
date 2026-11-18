@@ -1,0 +1,40 @@
+{
+  "experiment": "M730",
+  "stage": "seed_free_fixture_feasibility",
+  "primary_family": "Evaluation, utility, and learned value/policy models",
+  "status": "STOP_FIXTURE_COHORT_INFEASIBLE",
+  "registered_gate": {
+    "source_seed_frame": [7300002, 7300021],
+    "minimum_eligible_roots": 5,
+    "root_workload_calls": 1536,
+    "maximum_root_seconds": 120.0,
+    "maximum_stage_seconds": 600.0
+  },
+  "observed": {
+    "games_completed": 20,
+    "eligible_roots": 2,
+    "status_from_collector": "QUOTA_FAILURE",
+    "calls": 0,
+    "value_labels_generated": false,
+    "development_or_heldout_frames_touched": false
+  },
+  "artifacts": {
+    "root_cohort": "M-730_fixture_roots.json",
+    "root_cohort_sha256": "1581ea737784466e13c8647adbf5e76a4bdd7ff7536a0d319b5a915adb0017f9"
+  },
+  "tier1": {
+    "focused_tests": "6 passed",
+    "py_compile": "passed",
+    "collector_cli_help": "passed",
+    "scorer_cli_help": "passed"
+  },
+  "interpretation": "The preregistered seed-free fixture could not supply five eligible roots. This is a source-distribution/eligibility feasibility failure only. The symbolic QD hypothesis, score-label implementation, and strategic value are untested. Do not score the two roots or widen/replace the fixture frame.",
+  "seed_disposition": {
+    "retire_local_fixture_frame": [7300002, 7300021],
+    "retire_tier1_smoke_seed": 7300001,
+    "development_frame": [73001001, 73001100],
+    "heldout_frame": [73001101, 73001200],
+    "development_heldout_status": "UNRESERVED_UNUSED"
+  },
+  "promotion": "No strength, Macondo, default, champion, or EX-182 inference/change."
+}

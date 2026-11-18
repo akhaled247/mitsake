@@ -1,0 +1,113 @@
+{
+  "analyzer_sha256": "293b7b19c79f5ae945076c8ebc4e0adc49670520bfa503639b97b909da1d1915",
+  "bootstrap": {
+    "cluster": "game seed",
+    "random_seed": 6282026,
+    "resamples": 20000
+  },
+  "capture_and_compute_caps": {
+    "aggregate_seconds": 1200,
+    "legal_play_count_inclusive": [
+      2,
+      64
+    ],
+    "minimum_bag_tiles": 21,
+    "minimum_board_tiles": 8,
+    "per_seed_seconds": 60,
+    "turn_index_inclusive": [
+      8,
+      35
+    ]
+  },
+  "decision_and_value": {
+    "action_tie_break": "lexicographically smallest (kind, tie_key(move))",
+    "continuation": "complete legal action support followed by one deterministic Greedy reply",
+    "policy": "deterministic Greedy self-play, then common Greedy root/opponent path",
+    "selected_group": "most distinct opponent racks, then smallest observation SHA-256",
+    "shared_value": "max action mean value over equally weighted retained worlds",
+    "worldwise_value": "mean of per-world maximum action value"
+  },
+  "development_analysis": {
+    "divergent_best_action_seeds": 2,
+    "eligible_groups": 2,
+    "mean_gap_zero_filled": 0.12847222222222224,
+    "primary_interval_available": false,
+    "timeout_seeds": [
+      20270695
+    ]
+  },
+  "development_analysis_sha256": "5bc27b1f59da34920d36501c5b9c8e07ac164c1de516687adb69ba744ad3b414",
+  "development_results_sha256": "5e68774ed5486183b19b8f6ea249ce56abbdaa6765766951bc7a0654f1b99a8b",
+  "experiment_id": "M-628",
+  "frozen_before_heldout_access": true,
+  "lexicon": {
+    "path": "mitsake/lexicons/nwl23.txt",
+    "sha256": "fe303b9bee29cfe56415913e8c16bdc7c457631297bb1b74d242b16461dd540b"
+  },
+  "preregistration_sha256": "03918f9e7682dcae2a2dfadfd406d0fe7206a5546ca4cd4b5eaee86a2683d09f",
+  "runner_sha256": "d718313c57448f96dd89845d169eb7cd8309eb0c79d596e6a442dbe3f12c496b",
+  "seed_split": {
+    "development": [
+      20270693,
+      20270694,
+      20270695,
+      20270696,
+      20270697,
+      20270698,
+      20270699,
+      20270700,
+      20270701,
+      20270702,
+      20270703,
+      20270704,
+      20270705,
+      20270706,
+      20270707,
+      20270708,
+      20270709,
+      20270710,
+      20270711,
+      20270712
+    ],
+    "heldout": [
+      20270713,
+      20270714,
+      20270715,
+      20270716,
+      20270717,
+      20270718,
+      20270719,
+      20270720,
+      20270721,
+      20270722,
+      20270723,
+      20270724,
+      20270725,
+      20270726,
+      20270727,
+      20270728,
+      20270729,
+      20270730,
+      20270731,
+      20270732
+    ]
+  },
+  "source_sha256": {
+    "mitsake/scrabble_engine/agents.py": "84890d02c006c496b2df228c257ba98c5925b2bd6f5cb20ca9290a0c1c8cbdec",
+    "mitsake/scrabble_engine/board.py": "418dbf7b346bc37321d3b7d883c233fb1f8f5961874b16e3bc5844b625630d5b",
+    "mitsake/scrabble_engine/game.py": "67c2c7c0abf4aaf7b029b617668a827097591eb0b5c823d78710f23a8367b96c",
+    "mitsake/scrabble_engine/moves.py": "8306a58d39e1cc090d46ddec0078e81c67e4e233ec37ac188a3574d8579f5a22",
+    "mitsake/scrabble_engine/rules.py": "d4284c0ae98ebebbe6a230c1cc7c10be33f346cd12859af99a052e146b336f68",
+    "mitsake/scrabble_engine/tiles.py": "84e67115f418dc058b718207ab5c11ba550745a053bf5b90450b6c75e0166c36"
+  },
+  "status": "FROZEN_AFTER_DEVELOPMENT",
+  "test_sha256": "5abcbac53a607a91be04b6c7ef9c1dc473ae98a6ceb33b698422398a8f1417db",
+  "world_sampling": {
+    "common_draw_suffix": 14,
+    "deduplicate_by": "opponent rack multiset",
+    "max_alternative_worlds": 64,
+    "proposal_cap": 512,
+    "proposal_seed": "(game_seed * 1_000_003 + turn_index * 9_176 + 628) mod 2^32",
+    "swap_count": "uniform integer 1..3"
+  }
+}

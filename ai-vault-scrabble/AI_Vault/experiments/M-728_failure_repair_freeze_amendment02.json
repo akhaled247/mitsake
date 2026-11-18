@@ -1,0 +1,41 @@
+{
+  "experiment": "M728-REPAIR-AMENDMENT-02",
+  "status": "FROZEN_RESEARCH_FILE_IO_PROTOTYPE",
+  "parent_repair_amendment_sha256": "ed1657b512291e1fcfa86b13fcf50f1f8f91b1b509558a1552f09d1f124f1688",
+  "scope": "Reusable research-state IO prototype after M729 collection abort; does not amend or restart M729.",
+  "files": [
+    {
+      "path": "mitsake/scrabble_engine/research_fileio.py",
+      "bytes": 3134,
+      "sha256": "ef6374203cc5ffeaee294b3972d69a131398bc036b8b13ff19ee142c68fd9290"
+    },
+    {
+      "path": "mitsake/scrabble_engine/research_supervisor.py",
+      "bytes": 6585,
+      "sha256": "0f26a99c8bbe5fcb42807b884ac0a815f889b43b53d2efacfaa3f553111c89f1"
+    },
+    {
+      "path": "mitsake/tests/test_research_fileio.py",
+      "bytes": 1911,
+      "sha256": "5de3dcfd15c135b087acc82c2e1d410dd2cb36c3c8127d26b8feabed22ecdae0"
+    },
+    {
+      "path": "mitsake/tests/test_research_supervisor.py",
+      "bytes": 3075,
+      "sha256": "c39b4bb434ecabb542222616ed66f87ff181961eb0e3612e542e075cbe5da810"
+    },
+    {
+      "path": "mitsake/scripts/research_fileio_race_probe.py",
+      "bytes": 2649,
+      "sha256": "52123a0918a02577932e680a5a5e70a30d00e9921c46385bf023cc3456a846d8"
+    }
+  ],
+  "verification": {
+    "pytest": "tests/test_research_fileio.py tests/test_research_supervisor.py -q: 10 passed, exit 0",
+    "py_compile": "passed",
+    "replacement_fault_injection": "transient and persistent PermissionError bounded retry tests passed",
+    "live_reader_probe": "no reader 0/1775; restrictive 773/1673; delete-sharing 904/1643; concurrent readers can block replace; no reader mode is claimed safe"
+  },
+  "limitations": "read_json_shared requests Win32 share flags but empirically does not make concurrent replacement safe in this environment. Do not use it to poll an active manifest. No M729 result, seed, or panel artifact was changed.",
+  "amendment_sha256": "793476162e742159e27399f9b0ff350504e20ab50c2f3476f7e44849edcfe351"
+}

@@ -41,10 +41,7 @@ pub fn weighted_index(
     Ok((idx, rnd.call_method0("getstate")?.unbind()))
 }
 
-pub fn random_u64(
-    py: Python<'_>,
-    rng_state: &Bound<'_, PyAny>,
-) -> PyResult<(u64, Py<PyAny>)> {
+pub fn random_u64(py: Python<'_>, rng_state: &Bound<'_, PyAny>) -> PyResult<(u64, Py<PyAny>)> {
     let random = py.import("random")?;
     let rnd = random.getattr("Random")?.call0()?;
     rnd.call_method1("setstate", (rng_state,))?;

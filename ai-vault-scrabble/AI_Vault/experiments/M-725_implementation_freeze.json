@@ -1,0 +1,254 @@
+{
+  "experiment": "M725",
+  "status": "FROZEN_PRE_COLLECTION",
+  "primary_family": "Data/opponent characterization",
+  "preregistration_status": "FROZEN",
+  "tier1_sha256": "efc6b81d0710c6c38ccbc9457155ab19895503d952505057b06f0bcb74ef98ac",
+  "runtime_probe_sha256": "b9b04f45439be20a055ea9329fcdff1a6511030a331a672233a7c3f32dccd293",
+  "selected_model_sha256": "044768d7ed00559e5ec48f5e2d2fb154641d5133fe843e6383f623f53db14177",
+  "seed_ranges": {
+    "macondo-hasty": [
+      20296718,
+      20296737
+    ],
+    "macondo-simming": [
+      20296738,
+      20296757
+    ]
+  },
+  "fixture_seeds_retired": [
+    7250001,
+    7250002
+  ],
+  "source_sha256": {
+    "docs/spec/RESEARCH-DIVERSITY-POLICY.md": "ec43b4132e2a18a01859e2463feae4e80cb21bc02592aace50517ffe7d119855",
+    "ai-vault-scrabble/AI_Vault/experiments/M-724_disposition.md": "24de3ba9dae8bdf4479f73b62abd7adc380f24331f7aafd003c27d97564fa971",
+    "ai-vault-scrabble/AI_Vault/experiments/M-724_post_disposition_three_family_slate.md": "9aa949a4f7c1c4cb3f1537d24e94c0875fca0427ceec230e020c42b15c5dfecb",
+    "ai-vault-scrabble/AI_Vault/experiments/M-725_prequential_profile_posterior_preregistration.md": "278d25e726bc0f565c50dc86758252a9b96b8a7355e60c372137a7cc90722636",
+    "ai-vault-scrabble/AI_Vault/experiments/M-725_amendment_01.md": "e5f022bcbead6b170e18a5762623da7eafaa67cfd2be46144fe1926578525092",
+    "ai-vault-scrabble/AI_Vault/experiments/M-725_amendment_02.md": "47f242ad91df1381ce58918ff73530f80f00d48f013142f9124c961ba5f69bf8",
+    "ai-vault-scrabble/AI_Vault/experiments/M-725_amendment_03.md": "b11d12dd95ad2339375c51c782681da0e26aa384c5cbc659bccc39d382b7128d",
+    "ai-vault-scrabble/AI_Vault/experiments/M-725_tier1_validation.json": "2549604893291869272be7a67bf9631c77ad1e54310e95710d6bcaa6f3c00f09",
+    "ai-vault-scrabble/AI_Vault/experiments/M-725_runtime_probe.json": "24353387cb9a795daf8ed7ee70f96cb4264bb42ca559685c3ea3b7e8f0cfbf08",
+    "ai-vault-scrabble/AI_Vault/experiments/M-704_selected_model_freeze.json": "2de37e1133818a9e4a4e90d63d9475b51a708f34b4ec309dbfd0b8c6aa8d1a70",
+    "ai-vault-scrabble/AI_Vault/experiments/M-704_implementation_freeze.json": "3a762916f82e5e26807965115de1f9373fde81ce44b90040443e81256e6c0028",
+    "mitsake/pyproject.toml": "41c6379f3d16585bc0181850ed36b9b39c160251e55464debffe360973da23c9",
+    "mitsake/scrabble_engine/m725_profile_posterior.py": "8a2adcb352272c966bc999388558662d12551e6b7f413e2229bee9fa838b9cfc",
+    "mitsake/scrabble_engine/macondo_match.py": "75c7dc7193d8e88de58fed7ad4be791d943e88f4d05df9234c10156ad518f34a",
+    "mitsake/scripts/m725_score.py": "b761529d21e04e36b791cc009754a036c07be2be569c6a1f91489fca771cfc59",
+    "mitsake/scripts/m725_tier1.py": "1f43138d45a353358abc57235d0f1d785cb97e1dfbd553dde7d07ac0428ebe3f",
+    "mitsake/scripts/m725_collect.py": "24cc6ca540def81f652a04b9141888ab8bb61538c548cbfdd6a450e3f485ec5c",
+    "mitsake/scripts/m725_runtime_probe.py": "e44f3c23caa0dfd513faef997dc0d83ad02fc991db43bf5ef419a15220fbbb75",
+    "mitsake/scripts/m725_freeze.py": "8b1e386c517eb0fa3801260885cc42e613b8665081ef3b4570ee2630e178686f",
+    "mitsake/scripts/ex043_macondo_panel.py": "2488112e138fba78ee9c0183d1e5c059580eb89e58211038f7d322c01ea959f1",
+    "mitsake/scripts/m632_score_phase_policy.py": "8ff00d0c06de68766baafae790bef77d105af5c2155f124c5ea9de804f1d0745",
+    "mitsake/scrabble_engine/benchmark_seeds.py": "6fe889e44dff7196b5822be2216a48832d46cccab457ee65f6ddf0e1950b6757",
+    "mitsake/scrabble_engine/lexicon.py": "2c7366125387af1aee779e4f392153e4126d158a0a2b90a1cbce62020082d0e0",
+    "mitsake/scrabble_engine/agents.py": "9c4c4ce5c1d61415a5ee0c11a4d5da1f8afdd8ab880ede6a3da27f765dad3bbc",
+    "mitsake/scrabble_engine/native_bridge.py": "2329a7b3e88457eb1399226fddb74663010aeef2fedd70f7628e6c8649f8fb93",
+    "mitsake/scripts/run_bench_external.py": "f04d7e8673945a94b0fdd6473c026f57e45fce7d0f2553198b5b8fa4c8f94726",
+    "mitsake/tests/test_m725_profile_posterior.py": "5106e185506f0bdced58859150e7de0176f3bda9b643496e5b9c97ac88d3054b"
+  },
+  "inherited_M704_source_deviations": [
+    {
+      "path": "mitsake/scripts/ex043_macondo_panel.py",
+      "M704_sha256": "06954423bdbf4d45fdbaf62c5bbb234bd6e60b3412d49975afdb2c50a5f48cc4",
+      "M725_sha256": "2488112e138fba78ee9c0183d1e5c059580eb89e58211038f7d322c01ea959f1",
+      "audit": "diff is additive argparse choices/help only; M725 invokes the same frozen flags and defaults"
+    }
+  ],
+  "frozen_files": [
+    {
+      "path": "docs/spec/RESEARCH-DIVERSITY-POLICY.md",
+      "bytes": 3640,
+      "sha256": "ec43b4132e2a18a01859e2463feae4e80cb21bc02592aace50517ffe7d119855"
+    },
+    {
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-724_disposition.md",
+      "bytes": 2514,
+      "sha256": "24de3ba9dae8bdf4479f73b62abd7adc380f24331f7aafd003c27d97564fa971"
+    },
+    {
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-724_post_disposition_three_family_slate.md",
+      "bytes": 2621,
+      "sha256": "9aa949a4f7c1c4cb3f1537d24e94c0875fca0427ceec230e020c42b15c5dfecb"
+    },
+    {
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-725_prequential_profile_posterior_preregistration.md",
+      "bytes": 3652,
+      "sha256": "278d25e726bc0f565c50dc86758252a9b96b8a7355e60c372137a7cc90722636"
+    },
+    {
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-725_amendment_01.md",
+      "bytes": 1413,
+      "sha256": "e5f022bcbead6b170e18a5762623da7eafaa67cfd2be46144fe1926578525092"
+    },
+    {
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-725_amendment_02.md",
+      "bytes": 994,
+      "sha256": "47f242ad91df1381ce58918ff73530f80f00d48f013142f9124c961ba5f69bf8"
+    },
+    {
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-725_amendment_03.md",
+      "bytes": 1501,
+      "sha256": "b11d12dd95ad2339375c51c782681da0e26aa384c5cbc659bccc39d382b7128d"
+    },
+    {
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-725_tier1_validation.json",
+      "bytes": 1452,
+      "sha256": "2549604893291869272be7a67bf9631c77ad1e54310e95710d6bcaa6f3c00f09"
+    },
+    {
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-725_runtime_probe.json",
+      "bytes": 1377,
+      "sha256": "24353387cb9a795daf8ed7ee70f96cb4264bb42ca559685c3ea3b7e8f0cfbf08"
+    },
+    {
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-704_selected_model_freeze.json",
+      "bytes": 10466,
+      "sha256": "2de37e1133818a9e4a4e90d63d9475b51a708f34b4ec309dbfd0b8c6aa8d1a70"
+    },
+    {
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-704_implementation_freeze.json",
+      "bytes": 6558,
+      "sha256": "3a762916f82e5e26807965115de1f9373fde81ce44b90040443e81256e6c0028"
+    },
+    {
+      "path": "mitsake/pyproject.toml",
+      "bytes": 580,
+      "sha256": "41c6379f3d16585bc0181850ed36b9b39c160251e55464debffe360973da23c9"
+    },
+    {
+      "path": "mitsake/scrabble_engine/m725_profile_posterior.py",
+      "bytes": 4598,
+      "sha256": "8a2adcb352272c966bc999388558662d12551e6b7f413e2229bee9fa838b9cfc"
+    },
+    {
+      "path": "mitsake/scrabble_engine/macondo_match.py",
+      "bytes": 19530,
+      "sha256": "75c7dc7193d8e88de58fed7ad4be791d943e88f4d05df9234c10156ad518f34a"
+    },
+    {
+      "path": "mitsake/scripts/m725_score.py",
+      "bytes": 8139,
+      "sha256": "b761529d21e04e36b791cc009754a036c07be2be569c6a1f91489fca771cfc59"
+    },
+    {
+      "path": "mitsake/scripts/m725_tier1.py",
+      "bytes": 3514,
+      "sha256": "1f43138d45a353358abc57235d0f1d785cb97e1dfbd553dde7d07ac0428ebe3f"
+    },
+    {
+      "path": "mitsake/scripts/m725_collect.py",
+      "bytes": 9683,
+      "sha256": "24cc6ca540def81f652a04b9141888ab8bb61538c548cbfdd6a450e3f485ec5c"
+    },
+    {
+      "path": "mitsake/scripts/m725_runtime_probe.py",
+      "bytes": 8618,
+      "sha256": "e44f3c23caa0dfd513faef997dc0d83ad02fc991db43bf5ef419a15220fbbb75"
+    },
+    {
+      "path": "mitsake/scripts/m725_freeze.py",
+      "bytes": 8060,
+      "sha256": "8b1e386c517eb0fa3801260885cc42e613b8665081ef3b4570ee2630e178686f"
+    },
+    {
+      "path": "mitsake/scripts/ex043_macondo_panel.py",
+      "bytes": 34385,
+      "sha256": "2488112e138fba78ee9c0183d1e5c059580eb89e58211038f7d322c01ea959f1"
+    },
+    {
+      "path": "mitsake/scripts/m632_score_phase_policy.py",
+      "bytes": 19013,
+      "sha256": "8ff00d0c06de68766baafae790bef77d105af5c2155f124c5ea9de804f1d0745"
+    },
+    {
+      "path": "mitsake/scrabble_engine/benchmark_seeds.py",
+      "bytes": 1029,
+      "sha256": "6fe889e44dff7196b5822be2216a48832d46cccab457ee65f6ddf0e1950b6757"
+    },
+    {
+      "path": "mitsake/scrabble_engine/lexicon.py",
+      "bytes": 5520,
+      "sha256": "2c7366125387af1aee779e4f392153e4126d158a0a2b90a1cbce62020082d0e0"
+    },
+    {
+      "path": "mitsake/scrabble_engine/agents.py",
+      "bytes": 152576,
+      "sha256": "9c4c4ce5c1d61415a5ee0c11a4d5da1f8afdd8ab880ede6a3da27f765dad3bbc"
+    },
+    {
+      "path": "mitsake/scrabble_engine/native_bridge.py",
+      "bytes": 68827,
+      "sha256": "2329a7b3e88457eb1399226fddb74663010aeef2fedd70f7628e6c8649f8fb93"
+    },
+    {
+      "path": "mitsake/scripts/run_bench_external.py",
+      "bytes": 15660,
+      "sha256": "f04d7e8673945a94b0fdd6473c026f57e45fce7d0f2553198b5b8fa4c8f94726"
+    },
+    {
+      "path": "mitsake/tests/test_m725_profile_posterior.py",
+      "bytes": 2348,
+      "sha256": "5106e185506f0bdced58859150e7de0176f3bda9b643496e5b9c97ac88d3054b"
+    }
+  ],
+  "binary_files": [
+    {
+      "path": ".tools/macondo-v0.13.9/macondo.exe",
+      "bytes": 81399353,
+      "sha256": "25d0cca69144b2f309fdb80ae1d56c311f6a996b06c41b1c1bd52d2c8220e070"
+    },
+    {
+      "path": ".tools/macondo-cgp-bot-v0.13.9-cgo-1p2.exe",
+      "bytes": 40247202,
+      "sha256": "7cae5b03766c291a93920b665a79f4739d152a55a9d3b2e58f86de6dcebf2169"
+    },
+    {
+      "path": ".tools/macondo-v0.13.9/data/lexica/gaddag/NWL23.klv2",
+      "bytes": 3667340,
+      "sha256": "37dea945c29c3773eb4cd5a4117f3d3256c8b548cd3bf3b5ce8a219cb5e0a3fa"
+    },
+    {
+      "path": ".tools/macondo-v0.13.9/data/lexica/gaddag/NWL23.kwg",
+      "bytes": 4719596,
+      "sha256": "3e74af981fdd974e107283f686da0fe4b7ec84ad0d825d444330c338c33b91ba"
+    },
+    {
+      "path": ".tools/onnxruntime-v1.29.1/onnxruntime-win-x64-1.29.1/lib/onnxruntime.dll",
+      "bytes": 16197944,
+      "sha256": "69661b4cd486730c1b3daeff339bbedd5cb894658ccc88886474b815fbe23e8b"
+    },
+    {
+      "path": "mitsake/lexicons/nwl23.txt",
+      "bytes": 2476609,
+      "sha256": "fe303b9bee29cfe56415913e8c16bdc7c457631297bb1b74d242b16461dd540b"
+    }
+  ],
+  "native_extension_path": "C:\\GitHub\\scrabble\\mitsake\\.venv\\Lib\\site-packages\\scrabble_native\\__init__.py",
+  "native_extension_sha256": "b9fe3702d508f4551ff983392c5d74e5e56395e80146a298f8a1a149d9f2038b",
+  "native_exports_verified": [
+    "last_depth2_root_movegen_ms",
+    "last_depth2_cvar_diagnostics"
+  ],
+  "python_executable": "C:\\GitHub\\scrabble\\mitsake\\.venv\\Scripts\\python.exe",
+  "python_version": "3.13.14",
+  "numpy_version": "2.5.2",
+  "macondo_version": "v0.13.9+NWL23.kwg+cgp-bot",
+  "search_config": {
+    "trials": 8,
+    "candidates": 12,
+    "rollout_depth": 2,
+    "rollout_depth_ms_cap": 1200,
+    "candidate_pool": "equity_score_union",
+    "reply_eval": "max_score",
+    "rollout_utility": "legacy"
+  },
+  "per_profile_games": 20,
+  "wall_cap_seconds": 7200,
+  "git_head": "685663f5aeb27ed54b69c9550a2dd33acd90bf2d",
+  "git_worktree_dirty": true,
+  "target_collection_started": false,
+  "freeze_sha256": "609780eebae2fc2e3b3c589ea73e392096d15af4bdc17a28e743e42498ebae37"
+}

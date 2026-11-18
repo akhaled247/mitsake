@@ -1,0 +1,38 @@
+{
+  "experiment": "M728-REPAIR",
+  "status": "FROZEN_INFRASTRUCTURE_PROTOTYPE",
+  "scope": "diagnostics and fake-child supervision only; no gameplay or seed data",
+  "verification": {
+    "pytest": "tests/test_research_supervisor.py tests/test_macondo_cgp_bot.py -q",
+    "passed": 22,
+    "py_compile": "passed"
+  },
+  "files": [
+    {
+      "path": "mitsake/scrabble_engine/macondo_client.py",
+      "bytes": 8744,
+      "sha256": "885d9dd0c76d4d633e1eb9cd06eb66852b1b66b9c274ca3f57fe529a0d96ebf2"
+    },
+    {
+      "path": "mitsake/scrabble_engine/research_supervisor.py",
+      "bytes": 5833,
+      "sha256": "e6dae15c23f96c215a19a6a6e21c4811bbb2baad952260834fb0d8f72935a838"
+    },
+    {
+      "path": "mitsake/scripts/research_panel_runner.py",
+      "bytes": 1670,
+      "sha256": "d3bda67948fe5a6eabd1d299e91549dbfa589e721799baa0af396c25eb48d8ce"
+    },
+    {
+      "path": "mitsake/tests/test_macondo_cgp_bot.py",
+      "bytes": 7567,
+      "sha256": "671fabfc5c060a20c07c145bb2f5d6f38ef4b069b6647b0a4dbf9aff2d4333f6"
+    },
+    {
+      "path": "mitsake/tests/test_research_supervisor.py",
+      "bytes": 2944,
+      "sha256": "e9a9eb78dd26b7c1fa7ada90dd3faddb076fb123f0d9da4fcbc010ad1fae8da5"
+    }
+  ],
+  "freeze_sha256": "61b7cc3fdd624675c10fd92be15996f30aeddb1514bea53924a3b17ac245cee6"
+}

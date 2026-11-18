@@ -1,0 +1,18 @@
+...............F                                                         [100%]
+================================== FAILURES ===================================
+_______ test_m689_agent_returns_legal_move_and_runs_bounded_simulations _______
+
+    def test_m689_agent_returns_legal_move_and_runs_bounded_simulations():
+        lexicon = get_cached_lexicon(default_lexicon_path())
+        game = Game.new(lexicon, seed=6891006)
+        agent = M689PublicSearchAgent(game, seed=17, budget_ms=5000, max_simulations=3)
+        move = agent.choose(game.public_view(game.turn))
+>       assert move in generate_plays(game.board, game.racks[game.turn], lexicon)
+E       AssertionError: assert Move(kind='play', placements=(Placement(row=7, col=7, letter='T', is_blank=False), Placement(row=7, col=8, letter='U',... col=11, letter='E', is_blank=False)), score=12, words=(), main_word='TUILE', direction='H', row=7, col=7, exchange=()) in [Move(kind='play', placements=(Placement(row=3, col=7, letter='L', is_blank=False), Placement(row=4, col=7, letter='I'...r='A', is_blank=False)), score=12, words=('LUTEA',), main_word='LUTEA', direction='H', row=7, col=3, exchange=()), ...]
+E        +  where [Move(kind='play', placements=(Placement(row=3, col=7, letter='L', is_blank=False), Placement(row=4, col=7, letter='I'...r='A', is_blank=False)), score=12, words=('LUTEA',), main_word='LUTEA', direction='H', row=7, col=3, exchange=()), ...] = generate_plays(<scrabble_engine.board.Board object at 0x000001D083AC2FF0>, [Tile(letter='I', is_blank=False), Tile(letter='A', is_blank=False), Tile(letter='L', is_blank=False), Tile(letter='E', is_blank=False), Tile(letter='U', is_blank=False), Tile(letter='I', is_blank=False), ...], <scrabble_engine.lexicon.Lexicon object at 0x000001D0F726FD10>)
+E        +    where <scrabble_engine.board.Board object at 0x000001D083AC2FF0> = <scrabble_engine.game.Game object at 0x000001D0F7253950>.board
+
+tests\test_m689_progressive_support.py:62: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_m689_progressive_support.py::test_m689_agent_returns_legal_move_and_runs_bounded_simulations
+1 failed, 15 passed in 14.23s

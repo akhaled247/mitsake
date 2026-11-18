@@ -1,0 +1,57 @@
+{
+  "checks": {
+    "focused_tests": false,
+    "native_exports": true,
+    "panel_cli_help": true,
+    "python_compilation": true
+  },
+  "compile_return_code": 0,
+  "compile_stderr": "",
+  "expected_focused_test_count": 6,
+  "experiment": "M704",
+  "focused_test_count": 8,
+  "focused_test_return_code": 0,
+  "native_extension_path": "C:\\GitHub\\scrabble\\mitsake\\.venv\\Lib\\site-packages\\scrabble_native\\__init__.py",
+  "native_extension_sha256": "b9fe3702d508f4551ff983392c5d74e5e56395e80146a298f8a1a149d9f2038b",
+  "panel_help_return_code": 0,
+  "panel_help_sha256": "0afc4fb624cf391393caf3790c13160672c8782ff4a26e8d6f7444dc33c9193f",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "python_executable": "C:\\GitHub\\scrabble\\mitsake\\.venv\\Scripts\\python.exe",
+  "python_version": "3.13.14 (tags/v3.13.14:fd17997, Jun 10 2026, 13:03:48) [MSC v.1944 64 bit (AMD64)]",
+  "result_sha256": "655ff527988ffdabbf237c90c8819f34728469aa0a3042ca09ce0402e68f46be",
+  "seed_frames": {
+    "confirmation": {
+      "macondo-hasty": [
+        20296498,
+        20296517
+      ],
+      "macondo-simming": [
+        20296518,
+        20296537
+      ]
+    },
+    "development": {
+      "macondo-hasty": [
+        20296458,
+        20296477
+      ],
+      "macondo-simming": [
+        20296478,
+        20296497
+      ]
+    }
+  },
+  "status": "FAIL",
+  "test_command": [
+    "C:\\GitHub\\scrabble\\mitsake\\.venv\\Scripts\\python.exe",
+    "-m",
+    "pytest",
+    "--tb=line",
+    "--override-ini",
+    "addopts=",
+    "-q",
+    "tests/test_m704_profile_model.py",
+    "tests/test_m696_cross_profile.py"
+  ],
+  "test_log_sha256": "4565d9f97bb5d84263ee8bdf68c2eda0e17285c93a691f6d9743049becc4571e"
+}

@@ -1,0 +1,15 @@
+{
+  "experiment": "M729-ANALYSIS-FREEZE-AMENDMENT-03",
+  "status": "FROZEN_SCHEMA_CORRECTION_NO_OUTCOME_ANALYSIS",
+  "base_analysis_freeze_sha256": "0cdfdaed27e2300a84eb31b5586ad4bac8ed841d9c5b29e7ed0484ed01e6bb06",
+  "prior_amendment_sha256": "c2b3ec98f176f42239cb3cadc6005189cfd011b0b27b83efa378e64e4edeafdd",
+  "reason": "Static source audit found external-panel merge reports do not expose search_backend. Replaced that absent-field check with exact preregistered report configuration checks: reply-eval arm, tau, rollout depth/cap, candidate pool, utility, candidate count, and trial count. The collector pins SCRABBLE_ENGINE=rust and the binary hashes. No panel outcomes were read; analysis metric and gates are unchanged.",
+  "analysis_script": {
+    "path": "mitsake/scripts/m729_analyze.py",
+    "bytes": 7844,
+    "sha256": "5ff1d7b74cd22bc8a05709138b73879cd35a8ea9d66c2f12b71a66c529d9aa5d"
+  },
+  "py_compile": "passed",
+  "collection_state": "HASTY max-score complete; HASTY shared-T4 active.",
+  "amendment_sha256": "7f2b7c3e3cd54011b4e4289e2d14ce6a01903e96b86fb6528c575b0a34d4dca9"
+}

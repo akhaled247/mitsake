@@ -1,0 +1,11 @@
+# M621 post-disposition research slate
+
+M621's diverse policy portfolio produced validated states in four rack/branching cells, but the independent unpruned oracle capped on all four selected development states. This moves the bottleneck from state generation to exact-reference compute. The Other-family streak is 1.
+
+| Family | Candidate M622 | Evidence and information value | Impact, cost, falsifier |
+|---|---|---|---|
+| **Search structure / endgame solving** | Test a separately implemented bounded alpha-beta/reference solver with iterative deepening and score-window re-search on the already-open M621 development states; keep independent exhaustive fixtures for value parity. | Four states reached 30,000 unpruned calls without a value. A different exact algorithm could distinguish search-order/algorithm limits from intrinsically large trees. | High diagnostic and possible endgame impact; moderate-high implementation cost. Falsified if it cannot complete more states within a fixed budget or violates exact fixture parity. M621 held-out states remain excluded. |
+| **Compute allocation / metareasoning** | Test power of the move-stability stop rule under a unique-best arm with prespecified small gaps, compared with fixed 64 trials. | M620 found low false-clear rates in two IID null laws but did not measure power. | Medium impact, low cost; same family as M620, now a substantive power hypothesis. Falsified if it rarely stops early or frequently selects a suboptimal arm. |
+| **Data / opponent characterization** | Re-test reply-policy mixtures with fixed models stratified by game phase on a fresh Macondo cohort. | M615's pooled equal-prior mixture was inconclusive; phase interactions remain unresolved. | Potential moderate play benefit, moderate data cost. Falsified by no held-out proper-score or decision-value lift. |
+
+**Selection:** Select **Search structure / endgame solving** for M622. M621 supplies a newly validated, multi-policy development cohort and a measured reference bottleneck. M622 must not inspect M621 held-out action/oracle outcomes, must freeze a new bounded solver and independent exact fixtures before running, and must not interpret a development result as strength evidence. No production defaults or official criteria change.

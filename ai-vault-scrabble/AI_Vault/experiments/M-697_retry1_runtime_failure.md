@@ -1,0 +1,7 @@
+# M697 retry 1: registered hard-latency failure
+
+Retry 1 used fresh source blocks **6972001-6972500** (development) and **6973001-6973500** (heldout), after attempt 0's quota-overfill implementation failure. The corrected collector passed exact quota coverage: 40 development states (13/13/14 across bag 1/2/3) and 60 heldout states (20/20/20), with 47 and 73 source seeds attempted respectively. Collection completed in 177.95 seconds; the paired T4/T8 synthetic action stream contains 200 public observations and separate 80/120-row private label files.
+
+Before any label scoring or heldout prediction, the first development posterior exceeded the registered hard 2,000ms limit (2,999.47ms). The prediction process stopped; its partial output has no completion manifest and is not scoreable. Retire both complete retry-1 source frames, including unused seeds. Keep public observations, heldout labels, and partial prediction output archived; do not inspect hidden labels, finish the development run, or score either split. This is a runtime-feasibility failure only; no predictive, calibration, or strength inference.
+
+The next implementation question is whether exact zero-likelihood rack support can be contracted before expensive full legal-action likelihood evaluation. Any retry requires a correctness/parity gate, measured runtime on independent fixtures, an amended retry-specific freeze, and fresh disjoint seed blocks. Preserve all registered metrics and latency limits. No M697 production/default/champion/EX-182 change.

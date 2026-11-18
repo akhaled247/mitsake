@@ -1,0 +1,74 @@
+{
+  "candidate_count": 4,
+  "cell_counts": {
+    "development:rack_7-8__plays_1-12": 0,
+    "development:rack_7-8__plays_13-32": 2,
+    "development:rack_7-8__plays_33-64": 2,
+    "development:rack_9-10__plays_1-12": 0,
+    "development:rack_9-10__plays_13-32": 2,
+    "development:rack_9-10__plays_33-64": 2,
+    "heldout:rack_7-8__plays_1-12": 1,
+    "heldout:rack_7-8__plays_13-32": 1,
+    "heldout:rack_7-8__plays_33-64": 2,
+    "heldout:rack_9-10__plays_1-12": 0,
+    "heldout:rack_9-10__plays_13-32": 2,
+    "heldout:rack_9-10__plays_33-64": 2
+  },
+  "cohort_sha256": "9f1d29d40f46c1c1abff2119f2f8684c862689b119bf9f402a0c4e91c1ad394f",
+  "completed": 0,
+  "elapsed_seconds": 90.433,
+  "eligible_total": 8,
+  "experiment_id": "M-621",
+  "invalid": 0,
+  "oracle_capped": 4,
+  "phase": "development",
+  "policy_capture_counts": {
+    "development:greedy": 1,
+    "development:minimum_shed": 4,
+    "development:score_top4": 2,
+    "development:short_shed_to_10": 1,
+    "heldout:greedy": 1,
+    "heldout:minimum_shed": 3,
+    "heldout:score_top4": 2,
+    "heldout:short_shed_to_10": 2
+  },
+  "rows": [
+    {
+      "cell": "rack_9-10__plays_13-32",
+      "elapsed_seconds": 33.128233,
+      "policy": "minimum_shed",
+      "reason": "per_state_call_cap",
+      "seed": 62110004,
+      "state_id": "m621-dev-002",
+      "status": "ORACLE_CAPPED"
+    },
+    {
+      "cell": "rack_7-8__plays_13-32",
+      "elapsed_seconds": 21.255811,
+      "policy": "minimum_shed",
+      "reason": "per_state_call_cap",
+      "seed": 62110012,
+      "state_id": "m621-dev-005",
+      "status": "ORACLE_CAPPED"
+    },
+    {
+      "cell": "rack_7-8__plays_13-32",
+      "elapsed_seconds": 19.59083,
+      "policy": "short_shed_to_10",
+      "reason": "per_state_call_cap",
+      "seed": 62110023,
+      "state_id": "m621-dev-007",
+      "status": "ORACLE_CAPPED"
+    },
+    {
+      "cell": "rack_9-10__plays_13-32",
+      "elapsed_seconds": 16.445564,
+      "policy": "minimum_shed",
+      "reason": "per_state_call_cap",
+      "seed": 62110024,
+      "state_id": "m621-dev-008",
+      "status": "ORACLE_CAPPED"
+    }
+  ],
+  "status": "DISCOVERY_GATE_FAIL"
+}

@@ -1,0 +1,20 @@
+{
+  "experiment_id": "M-664",
+  "status": "SYNTHETIC_RESOURCE_DIAGNOSTIC",
+  "primary_family": "runtime, correctness, and measurement infrastructure",
+  "substantive_family_streak_effect": "none",
+  "data": "synthetic in-memory tensors only; no Macondo rows or labels read",
+  "device": "CPU",
+  "torch": "2.13.0+cpu",
+  "python": "3.13.14",
+  "batch_size": 256,
+  "steps": 1,
+  "step_seconds": 4.746414799708873,
+  "process_rss_after_step_bytes": 394637312,
+  "loss_finite": true,
+  "projected_optimizer_steps": 1200,
+  "projected_step_compute_seconds": 5695.697759651448,
+  "interpretation": "single synthetic step supports CPU training feasibility under the 14400-second cap, before validation evaluation and data preparation; projection is not a measured end-to-end runtime",
+  "reproduction": "cd mitsake; .\\.venv\\Scripts\\python.exe -; construct zero state tensors [256,225,85], [256,27,2], [256,72], one active square per action; run FactorizedValueModel plus AdamW forward/backward through scripts.m664_train_outcome_model.score_observed_actions",
+  "labels_or_strength_read": false
+}

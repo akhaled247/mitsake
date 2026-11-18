@@ -1,0 +1,28 @@
+{
+  "experiment": "M715",
+  "status": "STOPPED_AT_RESULT_SERIALIZATION_FAILURE",
+  "primary_family": "Data, opponent characterization, or empirical behavioral models",
+  "implementation_freeze_sha256": "1143be51aa4d4533b6ee110f6d50a895c1382bbc523816c87d6e408c6c48ce41",
+  "target_cohort_sha256": "2c4dfacd625c811683ca689ea030bc03d34c828d79e51107d0f95b1daa2a0a6c",
+  "target_cohort_roots": 20,
+  "source_games_used": 23,
+  "first_root_source_seed": 7150201,
+  "first_root_turn_index": 14,
+  "scoring_attempted_roots": 1,
+  "native_calls_attempted": 1536,
+  "completed_result_rows_persisted": 0,
+  "heldout_analysis_run": false,
+  "failure": "m715_run.py completed the first root's 128 x 12 native reference evaluations, then raised KeyError while serializing search_seat because that metadata was present in the cohort's game manifest but omitted from its root row.",
+  "first_root_comparison_computed_ephemerally_then_lost": true,
+  "heldout_metrics_or_selected_actions_inspected_for_a_decision": false,
+  "retry_permitted_by_preregistration": false,
+  "hypothesis_status": "UNADJUDICATED",
+  "strength_or_promotion_claim": false,
+  "seed_disposition": {
+    "used_source_game_seeds": [7150201, 7150223],
+    "used_seed_interval_inclusive": [7150201, 7150223],
+    "unused_frame_interval_inclusive": [7150224, 7150500],
+    "all_retired": true
+  },
+  "next_fresh_macondo_seed": 20296628
+}

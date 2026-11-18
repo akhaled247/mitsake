@@ -1,0 +1,54 @@
+{
+  "experiment_id": "M-636",
+  "status": "PASS",
+  "checks": [
+    {
+      "check": "frozen_sources",
+      "pass": true,
+      "detail": "5 hashes and sizes"
+    },
+    {
+      "check": "pinned_runtime",
+      "pass": true,
+      "detail": "3.13.14 (tags/v3.13.14:fd17997, Jun 10 2026, 13:03:48) [MSC v.1944 64 bit (AMD64)]; NumPy 2.5.2"
+    },
+    {
+      "check": "complete_manifest",
+      "pass": true,
+      "detail": "9 complete cells"
+    },
+    {
+      "check": "seed_cell_coverage",
+      "pass": true,
+      "detail": "9 ordered cells, seeds 6360010-6360018, 100000 each"
+    },
+    {
+      "check": "raw_hash_and_length",
+      "pass": true,
+      "detail": "4161951 bytes; sha256 9f1ef0835541a54b98a903c5f51a7192c5a4f160f1bef38bf9af7b0395b63f46"
+    },
+    {
+      "check": "raw_schema",
+      "pass": true,
+      "detail": "72 arrays"
+    },
+    {
+      "check": "raw_replicate_finiteness_bounds",
+      "pass": true,
+      "detail": "all 900000 replicate rows finite; regrets in [0,21], branch flags binary"
+    },
+    {
+      "check": "analysis_provenance",
+      "pass": true,
+      "detail": "analysis cites frozen raw/freeze and covers 9 cells"
+    },
+    {
+      "check": "registered_decision_gate",
+      "pass": true,
+      "detail": "positive improvement and zero/adverse safety pass"
+    }
+  ],
+  "raw_sha256": "9f1ef0835541a54b98a903c5f51a7192c5a4f160f1bef38bf9af7b0395b63f46",
+  "freeze_sha256": "91cf1f570a6b4cfb19dfbbd5376583f069d37a74cd012ae38a1146335d5453ff",
+  "analysis_sha256": "6670e1f032c0c0089d0ded908c7712fa61ce230f8d68806459bd3b60a5ac0b6b"
+}

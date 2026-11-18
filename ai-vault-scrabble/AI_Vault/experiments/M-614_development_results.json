@@ -1,0 +1,903 @@
+{
+  "experiment_id": "M-614",
+  "stage": "development",
+  "status": "COMPLETE",
+  "cohort_sha256": "8cc111bfd92aa7572a34a8518c43c6984fe70807805b176c8187be3a87f9fdfe",
+  "arms": {
+    "A": "baseline, value/bound TT",
+    "B": "TT best-action ordering"
+  },
+  "time_budget_ms": 6000,
+  "repetitions_per_state_arm": 2,
+  "states_expected": 8,
+  "states": [],
+  "rows": [
+    {
+      "state_id": "m614-001",
+      "state_index": 0,
+      "repetition": 0,
+      "arm": "A",
+      "arm_order": [
+        "A",
+        "B"
+      ],
+      "complete": true,
+      "score_diff": -47,
+      "best_action": {
+        "kind": "play",
+        "placements": [
+          [
+            9,
+            13,
+            "D",
+            false
+          ],
+          [
+            10,
+            13,
+            "O",
+            false
+          ],
+          [
+            11,
+            13,
+            "L",
+            false
+          ],
+          [
+            12,
+            13,
+            "S",
+            false
+          ]
+        ],
+        "exchange": []
+      },
+      "nodes": 647,
+      "elapsed_ms": 151.0086,
+      "wall_ms": 1839.5805000327528,
+      "generated_actions": 12392,
+      "alpha_beta_cutoffs": 628,
+      "streamed_cutoff_nodes": 0,
+      "deadline_movegen_interruptions": 0,
+      "tt_action_probes": 0,
+      "tt_action_hits": 0,
+      "tt_action_promotions": 0,
+      "tt_action_misses": 0
+    },
+    {
+      "state_id": "m614-001",
+      "state_index": 0,
+      "repetition": 0,
+      "arm": "B",
+      "arm_order": [
+        "A",
+        "B"
+      ],
+      "complete": true,
+      "score_diff": -47,
+      "best_action": {
+        "kind": "play",
+        "placements": [
+          [
+            9,
+            13,
+            "D",
+            false
+          ],
+          [
+            10,
+            13,
+            "O",
+            false
+          ],
+          [
+            11,
+            13,
+            "L",
+            false
+          ],
+          [
+            12,
+            13,
+            "S",
+            false
+          ]
+        ],
+        "exchange": []
+      },
+      "nodes": 647,
+      "elapsed_ms": 144.0271,
+      "wall_ms": 158.43220008537173,
+      "generated_actions": 12392,
+      "alpha_beta_cutoffs": 628,
+      "streamed_cutoff_nodes": 0,
+      "deadline_movegen_interruptions": 0,
+      "tt_action_probes": 647,
+      "tt_action_hits": 0,
+      "tt_action_promotions": 0,
+      "tt_action_misses": 0
+    },
+    {
+      "state_id": "m614-001",
+      "state_index": 0,
+      "repetition": 1,
+      "arm": "B",
+      "arm_order": [
+        "B",
+        "A"
+      ],
+      "complete": true,
+      "score_diff": -47,
+      "best_action": {
+        "kind": "play",
+        "placements": [
+          [
+            9,
+            13,
+            "D",
+            false
+          ],
+          [
+            10,
+            13,
+            "O",
+            false
+          ],
+          [
+            11,
+            13,
+            "L",
+            false
+          ],
+          [
+            12,
+            13,
+            "S",
+            false
+          ]
+        ],
+        "exchange": []
+      },
+      "nodes": 647,
+      "elapsed_ms": 167.8511,
+      "wall_ms": 187.49250005930662,
+      "generated_actions": 12392,
+      "alpha_beta_cutoffs": 628,
+      "streamed_cutoff_nodes": 0,
+      "deadline_movegen_interruptions": 0,
+      "tt_action_probes": 647,
+      "tt_action_hits": 0,
+      "tt_action_promotions": 0,
+      "tt_action_misses": 0
+    },
+    {
+      "state_id": "m614-001",
+      "state_index": 0,
+      "repetition": 1,
+      "arm": "A",
+      "arm_order": [
+        "B",
+        "A"
+      ],
+      "complete": true,
+      "score_diff": -47,
+      "best_action": {
+        "kind": "play",
+        "placements": [
+          [
+            9,
+            13,
+            "D",
+            false
+          ],
+          [
+            10,
+            13,
+            "O",
+            false
+          ],
+          [
+            11,
+            13,
+            "L",
+            false
+          ],
+          [
+            12,
+            13,
+            "S",
+            false
+          ]
+        ],
+        "exchange": []
+      },
+      "nodes": 647,
+      "elapsed_ms": 146.4877,
+      "wall_ms": 160.0277000106871,
+      "generated_actions": 12392,
+      "alpha_beta_cutoffs": 628,
+      "streamed_cutoff_nodes": 0,
+      "deadline_movegen_interruptions": 0,
+      "tt_action_probes": 0,
+      "tt_action_hits": 0,
+      "tt_action_promotions": 0,
+      "tt_action_misses": 0
+    },
+    {
+      "state_id": "m614-002",
+      "state_index": 1,
+      "repetition": 0,
+      "arm": "B",
+      "arm_order": [
+        "B",
+        "A"
+      ],
+      "complete": false,
+      "score_diff": null,
+      "best_action": null,
+      "nodes": 57928,
+      "elapsed_ms": 6000.2157,
+      "wall_ms": 6058.352400083095,
+      "generated_actions": 155022,
+      "alpha_beta_cutoffs": 18368,
+      "streamed_cutoff_nodes": 0,
+      "deadline_movegen_interruptions": 1,
+      "tt_action_probes": 31046,
+      "tt_action_hits": 426,
+      "tt_action_promotions": 120,
+      "tt_action_misses": 0
+    },
+    {
+      "state_id": "m614-002",
+      "state_index": 1,
+      "repetition": 0,
+      "arm": "A",
+      "arm_order": [
+        "B",
+        "A"
+      ],
+      "complete": false,
+      "score_diff": null,
+      "best_action": null,
+      "nodes": 58227,
+      "elapsed_ms": 6000.0689999999995,
+      "wall_ms": 6047.139399917796,
+      "generated_actions": 155918,
+      "alpha_beta_cutoffs": 18600,
+      "streamed_cutoff_nodes": 0,
+      "deadline_movegen_interruptions": 1,
+      "tt_action_probes": 0,
+      "tt_action_hits": 0,
+      "tt_action_promotions": 0,
+      "tt_action_misses": 0
+    },
+    {
+      "state_id": "m614-002",
+      "state_index": 1,
+      "repetition": 1,
+      "arm": "A",
+      "arm_order": [
+        "A",
+        "B"
+      ],
+      "complete": false,
+      "score_diff": null,
+      "best_action": null,
+      "nodes": 56700,
+      "elapsed_ms": 6000.0734,
+      "wall_ms": 6046.438400167972,
+      "generated_actions": 147257,
+      "alpha_beta_cutoffs": 17779,
+      "streamed_cutoff_nodes": 0,
+      "deadline_movegen_interruptions": 0,
+      "tt_action_probes": 0,
+      "tt_action_hits": 0,
+      "tt_action_promotions": 0,
+      "tt_action_misses": 0
+    },
+    {
+      "state_id": "m614-002",
+      "state_index": 1,
+      "repetition": 1,
+      "arm": "B",
+      "arm_order": [
+        "A",
+        "B"
+      ],
+      "complete": false,
+      "score_diff": null,
+      "best_action": null,
+      "nodes": 54508,
+      "elapsed_ms": 6000.1124,
+      "wall_ms": 6045.90729996562,
+      "generated_actions": 135485,
+      "alpha_beta_cutoffs": 16554,
+      "streamed_cutoff_nodes": 0,
+      "deadline_movegen_interruptions": 1,
+      "tt_action_probes": 28708,
+      "tt_action_hits": 412,
+      "tt_action_promotions": 113,
+      "tt_action_misses": 0
+    },
+    {
+      "state_id": "m614-003",
+      "state_index": 2,
+      "repetition": 0,
+      "arm": "A",
+      "arm_order": [
+        "A",
+        "B"
+      ],
+      "complete": false,
+      "score_diff": null,
+      "best_action": null,
+      "nodes": 29719,
+      "elapsed_ms": 6000.4668,
+      "wall_ms": 6028.2970000989735,
+      "generated_actions": 437366,
+      "alpha_beta_cutoffs": 17839,
+      "streamed_cutoff_nodes": 0,
+      "deadline_movegen_interruptions": 1,
+      "tt_action_probes": 0,
+      "tt_action_hits": 0,
+      "tt_action_promotions": 0,
+      "tt_action_misses": 0
+    },
+    {
+      "state_id": "m614-003",
+      "state_index": 2,
+      "repetition": 0,
+      "arm": "B",
+      "arm_order": [
+        "A",
+        "B"
+      ],
+      "complete": false,
+      "score_diff": null,
+      "best_action": null,
+      "nodes": 29514,
+      "elapsed_ms": 6000.2927,
+      "wall_ms": 6047.691700048745,
+      "generated_actions": 437757,
+      "alpha_beta_cutoffs": 18553,
+      "streamed_cutoff_nodes": 0,
+      "deadline_movegen_interruptions": 1,
+      "tt_action_probes": 22349,
+      "tt_action_hits": 491,
+      "tt_action_promotions": 49,
+      "tt_action_misses": 0
+    },
+    {
+      "state_id": "m614-003",
+      "state_index": 2,
+      "repetition": 1,
+      "arm": "B",
+      "arm_order": [
+        "B",
+        "A"
+      ],
+      "complete": false,
+      "score_diff": null,
+      "best_action": null,
+      "nodes": 29565,
+      "elapsed_ms": 6000.416,
+      "wall_ms": 6051.058300072327,
+      "generated_actions": 438138,
+      "alpha_beta_cutoffs": 18583,
+      "streamed_cutoff_nodes": 0,
+      "deadline_movegen_interruptions": 1,
+      "tt_action_probes": 22380,
+      "tt_action_hits": 492,
+      "tt_action_promotions": 49,
+      "tt_action_misses": 0
+    },
+    {
+      "state_id": "m614-003",
+      "state_index": 2,
+      "repetition": 1,
+      "arm": "A",
+      "arm_order": [
+        "B",
+        "A"
+      ],
+      "complete": false,
+      "score_diff": null,
+      "best_action": null,
+      "nodes": 27428,
+      "elapsed_ms": 6000.5142,
+      "wall_ms": 6029.979400103912,
+      "generated_actions": 418116,
+      "alpha_beta_cutoffs": 16988,
+      "streamed_cutoff_nodes": 0,
+      "deadline_movegen_interruptions": 1,
+      "tt_action_probes": 0,
+      "tt_action_hits": 0,
+      "tt_action_promotions": 0,
+      "tt_action_misses": 0
+    },
+    {
+      "state_id": "m614-004",
+      "state_index": 3,
+      "repetition": 0,
+      "arm": "B",
+      "arm_order": [
+        "B",
+        "A"
+      ],
+      "complete": false,
+      "score_diff": null,
+      "best_action": null,
+      "nodes": 31102,
+      "elapsed_ms": 6000.088400000001,
+      "wall_ms": 6057.365499902517,
+      "generated_actions": 306494,
+      "alpha_beta_cutoffs": 21044,
+      "streamed_cutoff_nodes": 0,
+      "deadline_movegen_interruptions": 1,
+      "tt_action_probes": 22568,
+      "tt_action_hits": 279,
+      "tt_action_promotions": 65,
+      "tt_action_misses": 0
+    },
+    {
+      "state_id": "m614-004",
+      "state_index": 3,
+      "repetition": 0,
+      "arm": "A",
+      "arm_order": [
+        "B",
+        "A"
+      ],
+      "complete": false,
+      "score_diff": null,
+      "best_action": null,
+      "nodes": 32284,
+      "elapsed_ms": 6000.1415,
+      "wall_ms": 6025.792500004172,
+      "generated_actions": 322588,
+      "alpha_beta_cutoffs": 22145,
+      "streamed_cutoff_nodes": 0,
+      "deadline_movegen_interruptions": 1,
+      "tt_action_probes": 0,
+      "tt_action_hits": 0,
+      "tt_action_promotions": 0,
+      "tt_action_misses": 0
+    },
+    {
+      "state_id": "m614-004",
+      "state_index": 3,
+      "repetition": 1,
+      "arm": "A",
+      "arm_order": [
+        "A",
+        "B"
+      ],
+      "complete": false,
+      "score_diff": null,
+      "best_action": null,
+      "nodes": 33302,
+      "elapsed_ms": 6000.0707999999995,
+      "wall_ms": 6032.121900003403,
+      "generated_actions": 334923,
+      "alpha_beta_cutoffs": 23003,
+      "streamed_cutoff_nodes": 0,
+      "deadline_movegen_interruptions": 1,
+      "tt_action_probes": 0,
+      "tt_action_hits": 0,
+      "tt_action_promotions": 0,
+      "tt_action_misses": 0
+    },
+    {
+      "state_id": "m614-004",
+      "state_index": 3,
+      "repetition": 1,
+      "arm": "B",
+      "arm_order": [
+        "A",
+        "B"
+      ],
+      "complete": false,
+      "score_diff": null,
+      "best_action": null,
+      "nodes": 30619,
+      "elapsed_ms": 6000.0456,
+      "wall_ms": 6042.70810005255,
+      "generated_actions": 300009,
+      "alpha_beta_cutoffs": 20585,
+      "streamed_cutoff_nodes": 0,
+      "deadline_movegen_interruptions": 0,
+      "tt_action_probes": 22092,
+      "tt_action_hits": 279,
+      "tt_action_promotions": 65,
+      "tt_action_misses": 0
+    },
+    {
+      "state_id": "m614-005",
+      "state_index": 4,
+      "repetition": 0,
+      "arm": "A",
+      "arm_order": [
+        "A",
+        "B"
+      ],
+      "complete": false,
+      "score_diff": null,
+      "best_action": null,
+      "nodes": 60992,
+      "elapsed_ms": 6000.173400000001,
+      "wall_ms": 6030.8932000771165,
+      "generated_actions": 171572,
+      "alpha_beta_cutoffs": 14787,
+      "streamed_cutoff_nodes": 0,
+      "deadline_movegen_interruptions": 1,
+      "tt_action_probes": 0,
+      "tt_action_hits": 0,
+      "tt_action_promotions": 0,
+      "tt_action_misses": 0
+    },
+    {
+      "state_id": "m614-005",
+      "state_index": 4,
+      "repetition": 0,
+      "arm": "B",
+      "arm_order": [
+        "A",
+        "B"
+      ],
+      "complete": false,
+      "score_diff": null,
+      "best_action": null,
+      "nodes": 60700,
+      "elapsed_ms": 6000.189200000001,
+      "wall_ms": 6052.418099949136,
+      "generated_actions": 170382,
+      "alpha_beta_cutoffs": 14677,
+      "streamed_cutoff_nodes": 0,
+      "deadline_movegen_interruptions": 1,
+      "tt_action_probes": 28500,
+      "tt_action_hits": 43,
+      "tt_action_promotions": 16,
+      "tt_action_misses": 0
+    },
+    {
+      "state_id": "m614-005",
+      "state_index": 4,
+      "repetition": 1,
+      "arm": "B",
+      "arm_order": [
+        "B",
+        "A"
+      ],
+      "complete": false,
+      "score_diff": null,
+      "best_action": null,
+      "nodes": 60113,
+      "elapsed_ms": 6000.2097,
+      "wall_ms": 6060.897900024429,
+      "generated_actions": 167963,
+      "alpha_beta_cutoffs": 14455,
+      "streamed_cutoff_nodes": 0,
+      "deadline_movegen_interruptions": 1,
+      "tt_action_probes": 28069,
+      "tt_action_hits": 41,
+      "tt_action_promotions": 16,
+      "tt_action_misses": 0
+    },
+    {
+      "state_id": "m614-005",
+      "state_index": 4,
+      "repetition": 1,
+      "arm": "A",
+      "arm_order": [
+        "B",
+        "A"
+      ],
+      "complete": false,
+      "score_diff": null,
+      "best_action": null,
+      "nodes": 63346,
+      "elapsed_ms": 6000.1521999999995,
+      "wall_ms": 6031.0991001315415,
+      "generated_actions": 177636,
+      "alpha_beta_cutoffs": 15282,
+      "streamed_cutoff_nodes": 0,
+      "deadline_movegen_interruptions": 1,
+      "tt_action_probes": 0,
+      "tt_action_hits": 0,
+      "tt_action_promotions": 0,
+      "tt_action_misses": 0
+    },
+    {
+      "state_id": "m614-006",
+      "state_index": 5,
+      "repetition": 0,
+      "arm": "B",
+      "arm_order": [
+        "B",
+        "A"
+      ],
+      "complete": false,
+      "score_diff": null,
+      "best_action": null,
+      "nodes": 26921,
+      "elapsed_ms": 6000.201599999999,
+      "wall_ms": 6044.7019001003355,
+      "generated_actions": 349988,
+      "alpha_beta_cutoffs": 17068,
+      "streamed_cutoff_nodes": 0,
+      "deadline_movegen_interruptions": 1,
+      "tt_action_probes": 20912,
+      "tt_action_hits": 130,
+      "tt_action_promotions": 50,
+      "tt_action_misses": 0
+    },
+    {
+      "state_id": "m614-006",
+      "state_index": 5,
+      "repetition": 0,
+      "arm": "A",
+      "arm_order": [
+        "B",
+        "A"
+      ],
+      "complete": false,
+      "score_diff": null,
+      "best_action": null,
+      "nodes": 27441,
+      "elapsed_ms": 6000.3045,
+      "wall_ms": 6023.671800037846,
+      "generated_actions": 361890,
+      "alpha_beta_cutoffs": 17386,
+      "streamed_cutoff_nodes": 0,
+      "deadline_movegen_interruptions": 0,
+      "tt_action_probes": 0,
+      "tt_action_hits": 0,
+      "tt_action_promotions": 0,
+      "tt_action_misses": 0
+    },
+    {
+      "state_id": "m614-006",
+      "state_index": 5,
+      "repetition": 1,
+      "arm": "A",
+      "arm_order": [
+        "A",
+        "B"
+      ],
+      "complete": false,
+      "score_diff": null,
+      "best_action": null,
+      "nodes": 27102,
+      "elapsed_ms": 6000.2094,
+      "wall_ms": 6035.8133998233825,
+      "generated_actions": 358771,
+      "alpha_beta_cutoffs": 17089,
+      "streamed_cutoff_nodes": 0,
+      "deadline_movegen_interruptions": 1,
+      "tt_action_probes": 0,
+      "tt_action_hits": 0,
+      "tt_action_promotions": 0,
+      "tt_action_misses": 0
+    },
+    {
+      "state_id": "m614-006",
+      "state_index": 5,
+      "repetition": 1,
+      "arm": "B",
+      "arm_order": [
+        "A",
+        "B"
+      ],
+      "complete": false,
+      "score_diff": null,
+      "best_action": null,
+      "nodes": 27001,
+      "elapsed_ms": 6001.490000000001,
+      "wall_ms": 6058.393500046805,
+      "generated_actions": 353643,
+      "alpha_beta_cutoffs": 17106,
+      "streamed_cutoff_nodes": 0,
+      "deadline_movegen_interruptions": 1,
+      "tt_action_probes": 20972,
+      "tt_action_hits": 130,
+      "tt_action_promotions": 50,
+      "tt_action_misses": 0
+    },
+    {
+      "state_id": "m614-007",
+      "state_index": 6,
+      "repetition": 0,
+      "arm": "A",
+      "arm_order": [
+        "A",
+        "B"
+      ],
+      "complete": false,
+      "score_diff": null,
+      "best_action": null,
+      "nodes": 52762,
+      "elapsed_ms": 6000.6635,
+      "wall_ms": 6028.4989001229405,
+      "generated_actions": 166872,
+      "alpha_beta_cutoffs": 13391,
+      "streamed_cutoff_nodes": 0,
+      "deadline_movegen_interruptions": 1,
+      "tt_action_probes": 0,
+      "tt_action_hits": 0,
+      "tt_action_promotions": 0,
+      "tt_action_misses": 0
+    },
+    {
+      "state_id": "m614-007",
+      "state_index": 6,
+      "repetition": 0,
+      "arm": "B",
+      "arm_order": [
+        "A",
+        "B"
+      ],
+      "complete": false,
+      "score_diff": null,
+      "best_action": null,
+      "nodes": 49705,
+      "elapsed_ms": 6000.152599999999,
+      "wall_ms": 6052.773299859837,
+      "generated_actions": 158414,
+      "alpha_beta_cutoffs": 12700,
+      "streamed_cutoff_nodes": 0,
+      "deadline_movegen_interruptions": 1,
+      "tt_action_probes": 25088,
+      "tt_action_hits": 0,
+      "tt_action_promotions": 0,
+      "tt_action_misses": 0
+    },
+    {
+      "state_id": "m614-007",
+      "state_index": 6,
+      "repetition": 1,
+      "arm": "B",
+      "arm_order": [
+        "B",
+        "A"
+      ],
+      "complete": false,
+      "score_diff": null,
+      "best_action": null,
+      "nodes": 56936,
+      "elapsed_ms": 6026.4422,
+      "wall_ms": 6098.287199856713,
+      "generated_actions": 178648,
+      "alpha_beta_cutoffs": 14499,
+      "streamed_cutoff_nodes": 0,
+      "deadline_movegen_interruptions": 0,
+      "tt_action_probes": 28680,
+      "tt_action_hits": 0,
+      "tt_action_promotions": 0,
+      "tt_action_misses": 0
+    },
+    {
+      "state_id": "m614-007",
+      "state_index": 6,
+      "repetition": 1,
+      "arm": "A",
+      "arm_order": [
+        "B",
+        "A"
+      ],
+      "complete": false,
+      "score_diff": null,
+      "best_action": null,
+      "nodes": 56248,
+      "elapsed_ms": 6000.0741,
+      "wall_ms": 6026.883200043812,
+      "generated_actions": 176781,
+      "alpha_beta_cutoffs": 14340,
+      "streamed_cutoff_nodes": 0,
+      "deadline_movegen_interruptions": 1,
+      "tt_action_probes": 0,
+      "tt_action_hits": 0,
+      "tt_action_promotions": 0,
+      "tt_action_misses": 0
+    },
+    {
+      "state_id": "m614-008",
+      "state_index": 7,
+      "repetition": 0,
+      "arm": "B",
+      "arm_order": [
+        "B",
+        "A"
+      ],
+      "complete": false,
+      "score_diff": null,
+      "best_action": null,
+      "nodes": 35203,
+      "elapsed_ms": 6000.283600000001,
+      "wall_ms": 6045.01730017364,
+      "generated_actions": 356412,
+      "alpha_beta_cutoffs": 24096,
+      "streamed_cutoff_nodes": 0,
+      "deadline_movegen_interruptions": 0,
+      "tt_action_probes": 25502,
+      "tt_action_hits": 77,
+      "tt_action_promotions": 22,
+      "tt_action_misses": 0
+    },
+    {
+      "state_id": "m614-008",
+      "state_index": 7,
+      "repetition": 0,
+      "arm": "A",
+      "arm_order": [
+        "B",
+        "A"
+      ],
+      "complete": false,
+      "score_diff": null,
+      "best_action": null,
+      "nodes": 36705,
+      "elapsed_ms": 6000.267199999999,
+      "wall_ms": 6030.463800067082,
+      "generated_actions": 369202,
+      "alpha_beta_cutoffs": 25032,
+      "streamed_cutoff_nodes": 0,
+      "deadline_movegen_interruptions": 0,
+      "tt_action_probes": 0,
+      "tt_action_hits": 0,
+      "tt_action_promotions": 0,
+      "tt_action_misses": 0
+    },
+    {
+      "state_id": "m614-008",
+      "state_index": 7,
+      "repetition": 1,
+      "arm": "A",
+      "arm_order": [
+        "A",
+        "B"
+      ],
+      "complete": false,
+      "score_diff": null,
+      "best_action": null,
+      "nodes": 33761,
+      "elapsed_ms": 6000.1469,
+      "wall_ms": 6029.520899988711,
+      "generated_actions": 345672,
+      "alpha_beta_cutoffs": 23420,
+      "streamed_cutoff_nodes": 0,
+      "deadline_movegen_interruptions": 1,
+      "tt_action_probes": 0,
+      "tt_action_hits": 0,
+      "tt_action_promotions": 0,
+      "tt_action_misses": 0
+    },
+    {
+      "state_id": "m614-008",
+      "state_index": 7,
+      "repetition": 1,
+      "arm": "B",
+      "arm_order": [
+        "A",
+        "B"
+      ],
+      "complete": false,
+      "score_diff": null,
+      "best_action": null,
+      "nodes": 32740,
+      "elapsed_ms": 6000.3385,
+      "wall_ms": 6038.966400083154,
+      "generated_actions": 338332,
+      "alpha_beta_cutoffs": 22953,
+      "streamed_cutoff_nodes": 0,
+      "deadline_movegen_interruptions": 0,
+      "tt_action_probes": 24308,
+      "tt_action_hits": 71,
+      "tt_action_promotions": 16,
+      "tt_action_misses": 0
+    }
+  ],
+  "python": "3.13.14 (tags/v3.13.14:fd17997, Jun 10 2026, 13:03:48) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "completed_calls": 32
+}

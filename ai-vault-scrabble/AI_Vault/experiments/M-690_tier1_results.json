@@ -1,0 +1,26 @@
+{
+  "checks": [
+    "fixed 24-call PSSH and UCB1 schedules",
+    "native-order ties and common scenario indices",
+    "sample callback and reference-result isolation",
+    "public hidden-world/RNG invariance and tile conservation",
+    "legal support, native max-score parity, terminal and no-play fallback",
+    "reference stability/regret and frozen bootstrap analysis"
+  ],
+  "command": [
+    "C:\\GitHub\\scrabble\\mitsake\\.venv\\Scripts\\python.exe",
+    "-m",
+    "pytest",
+    "--override-ini",
+    "addopts=",
+    "-q",
+    "tests/test_m690_allocator.py"
+  ],
+  "exit_code": 0,
+  "expected_test_count": 15,
+  "experiment": "M690",
+  "log_sha256": "33006f0878bb418ee325901f03817a047bd675c4398fa73bd199bd77f8bf6922",
+  "observed_test_count": 15,
+  "result_sha256": "4e4c44992cb01305d4e82540b635e955f2f4cb76495462c6b0c82a893306d39e",
+  "status": "PASS"
+}

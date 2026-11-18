@@ -324,6 +324,18 @@ def latest_bench_json(limit: int = 5) -> list[BenchSummary]:
         except (OSError, json.JSONDecodeError):
             continue
         games_detail = data.get("games_detail") or []
+        scheduled = data.get("scheduled_games")
+        if isinstance(scheduled, (int, float)) and not isinstance(scheduled, bool):
+            games_scheduled = int(scheduled)
+        else:
+            games = data.get("games")
+            if isinstance(games, (list, dict)):
+                games_scheduled = len(games)
+            else:
+                try:
+                    games_scheduled = int(games or 0)
+                except (TypeError, ValueError):
+                    games_scheduled = 0
         rel = str(p.relative_to(REPO_ROOT)).replace("\\", "/")
         mtime = datetime.fromtimestamp(p.stat().st_mtime, tz=timezone.utc).isoformat()
         out.append(
@@ -331,7 +343,7 @@ def latest_bench_json(limit: int = 5) -> list[BenchSummary]:
                 path=rel,
                 experiment_id=data.get("experiment_id"),
                 games_done=len(games_detail),
-                games_scheduled=int(data.get("scheduled_games") or data.get("games") or 0),
+                games_scheduled=games_scheduled,
                 mean_spread=data.get("mean_spread"),
                 spread_ci95=data.get("spread_ci95"),
                 git_revision=data.get("git_revision"),

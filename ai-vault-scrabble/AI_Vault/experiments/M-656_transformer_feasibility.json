@@ -1,0 +1,64 @@
+{
+  "architecture": {
+    "amp": "float16",
+    "batch_size": 32,
+    "feedforward_dim": 768,
+    "heads": 6,
+    "layers": 8,
+    "sequence_length": 254,
+    "token_dim": 192
+  },
+  "control": {
+    "examples_per_second": 695.3321758935192,
+    "final_loss": 1.6994539691950195e-05,
+    "finite_gradients": true,
+    "parameters": 3639555,
+    "peak_memory_bytes": 587480064,
+    "spatial": false,
+    "timed_examples": 32000,
+    "timed_seconds": 46.02116960699999,
+    "timed_steps": 1000
+  },
+  "experiment": "M656_transformer_feasibility",
+  "gpu": "Tesla T4",
+  "gpu_total_memory_bytes": 15637086208,
+  "inference": {
+    "control": {
+      "batch": 50,
+      "finite_outputs": true,
+      "p50_ms": 22.146567000021378,
+      "p95_ms": 22.43777000001046,
+      "steps": 100
+    },
+    "treatment": {
+      "batch": 50,
+      "finite_outputs": true,
+      "p50_ms": 22.560744000003297,
+      "p95_ms": 22.975097999989202,
+      "steps": 100
+    }
+  },
+  "python": "3.13.16",
+  "scope": "synthetic resource feasibility only; no Scrabble strength or learning inference",
+  "seed": 65601,
+  "source_sha256": "81884d6d6ea36ab09afe257c1ade5d718dc95d4b54763445962715932edf5472",
+  "torch_version": "2.14.1+cu130",
+  "treatment": {
+    "examples_per_second": 658.6529229464854,
+    "feasibility_gates": {
+      "inference_p95_le_100ms_per_50_states": true,
+      "peak_memory_lt_14_gib": true,
+      "throughput_ge_500_examples_per_second": true,
+      "throughput_ratio_ge_0_8": true
+    },
+    "final_loss": 0.15052370727062225,
+    "finite_gradients": true,
+    "parameters": 3640327,
+    "peak_memory_bytes": 616713216,
+    "spatial": true,
+    "throughput_ratio_to_control": 0.9472493087208282,
+    "timed_examples": 32000,
+    "timed_seconds": 48.58400970399998,
+    "timed_steps": 1000
+  }
+}

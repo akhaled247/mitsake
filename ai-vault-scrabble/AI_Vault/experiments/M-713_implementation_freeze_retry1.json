@@ -1,0 +1,165 @@
+{
+  "experiment": "M713",
+  "retry": 1,
+  "status": "FROZEN_PRE_COLLECTION",
+  "supersedes": "M-713_implementation_freeze.json (invalidated before any seed/data use)",
+  "primary_family": "Compute allocation, sampling, and metareasoning",
+  "family_streak": 1,
+  "seed_frames": {
+    "development": [
+      7130201,
+      7130450
+    ],
+    "heldout": [
+      7131001,
+      7131250
+    ]
+  },
+  "quota_per_split": 20,
+  "max_source_games_per_split": 250,
+  "candidate_count": 12,
+  "discovery_worlds_per_candidate": 64,
+  "holdout_worlds_per_candidate": 256,
+  "pilot_worlds": 8,
+  "root_timeout_seconds": 240,
+  "split_analysis_cap_seconds": 14400,
+  "python_executable": "C:\\GitHub\\scrabble\\mitsake\\.venv\\Scripts\\python.exe",
+  "python_version": "3.13.14 (tags/v3.13.14:fd17997, Jun 10 2026, 13:03:48) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "rustc": "rustc 1.99.0 (b940084d7 2026-09-28)",
+  "packages": {
+    "numpy": "2.5.2",
+    "maturin": "1.15.0",
+    "pyo3": null
+  },
+  "lexicon_path": "C:\\GitHub\\scrabble\\mitsake\\lexicons\\nwl23.txt",
+  "loaded_native_extension": "C:\\GitHub\\scrabble\\mitsake\\.venv\\Lib\\site-packages\\scrabble_native\\scrabble_native.cp313-win_amd64.pyd",
+  "native_sha256": "119d3f0f873db3d3ca53d4ddbc492d63c293a4cc6040dc3835630d34a4966e20",
+  "git_head": "685663f5aeb27ed54b69c9550a2dd33acd90bf2d",
+  "worktree_dirty": true,
+  "frozen_files": [
+    {
+      "path": "docs/spec/RESEARCH-DIVERSITY-POLICY.md",
+      "bytes": 3640,
+      "sha256": "ec43b4132e2a18a01859e2463feae4e80cb21bc02592aace50517ffe7d119855"
+    },
+    {
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-712_disposition.md",
+      "bytes": 3658,
+      "sha256": "e6d6d698d467e9acdc6143a1da4a522a703e245da6d3ff818e6eac777deff1a8"
+    },
+    {
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-713_pilot_covariance_gated_world_sampling_preregistration.md",
+      "bytes": 7963,
+      "sha256": "33e6d7ffb060da132404ec0fedf8d96617b81437fb612586a0c3c2d3ed461523"
+    },
+    {
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-713_freeze_retry1_amendment.md",
+      "bytes": 846,
+      "sha256": "63f9489c92c3f672205744ab9b7bb923e1166a181e44384258a39b04fa19f9d3"
+    },
+    {
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-713_prior_work_audit.md",
+      "bytes": 1414,
+      "sha256": "b8d37029fda69bc79f997fed64d0b41849bf2748eebe41a1e06a4d043c2e0b79"
+    },
+    {
+      "path": "mitsake/scrabble_engine/m713_sampling.py",
+      "bytes": 1690,
+      "sha256": "69aab9b51b3763b92d782735a49126122c623ec16385ff4e74c6fdbb9449aff1"
+    },
+    {
+      "path": "mitsake/tests/test_m713_sampling.py",
+      "bytes": 1892,
+      "sha256": "8c686e3415c7824c07d13e5678e86d3536bb70f22506ff3dc92119fe6956f4dc"
+    },
+    {
+      "path": "mitsake/scripts/m713_freeze_retry1.py",
+      "bytes": 5488,
+      "sha256": "52953dc7de75b579e24d4d15787587119af0cf75a97b80afd1032aed5dbb4f54"
+    },
+    {
+      "path": "mitsake/scripts/m713_collect_states.py",
+      "bytes": 7772,
+      "sha256": "11b35e524bb774d7ad3335e888a8185f689210be2f0db18a02e63839b7ecd9bb"
+    },
+    {
+      "path": "mitsake/scripts/m713_run.py",
+      "bytes": 11436,
+      "sha256": "6a8c280231647105aa4dc604543f55cf72e9ad3dd74c264d773e013cc91dbde1"
+    },
+    {
+      "path": "mitsake/scripts/m713_analyze.py",
+      "bytes": 8308,
+      "sha256": "b19bf14fc22a35f7f2cd3dad15026631c53d6b803907527e8589cca1dc131222"
+    },
+    {
+      "path": "mitsake/scripts/m684_generation_feasibility.py",
+      "bytes": 6602,
+      "sha256": "096a8f1901ef3a0bc44e3cb0c23238106ab4949e4c82ebb950be0fe9cbbcef35"
+    },
+    {
+      "path": "mitsake/scripts/m310_candidate_audit.py",
+      "bytes": 13072,
+      "sha256": "bf6af16954ffb99bebd02ad61e1ded91dacc4fa785228ed4aeea69dd08163f7a"
+    },
+    {
+      "path": "mitsake/scripts/m377_paired_sequential_move_identification.py",
+      "bytes": 17203,
+      "sha256": "dade1e601c7a97f926c8f9894b7d6849b81e3500e8e8d522dcf92bc5a25ecd17"
+    },
+    {
+      "path": "mitsake/scrabble_engine/native_bridge.py",
+      "bytes": 68827,
+      "sha256": "2329a7b3e88457eb1399226fddb74663010aeef2fedd70f7628e6c8649f8fb93"
+    },
+    {
+      "path": "mitsake/scrabble_engine/game.py",
+      "bytes": 15541,
+      "sha256": "67c2c7c0abf4aaf7b029b617668a827097591eb0b5c823d78710f23a8367b96c"
+    },
+    {
+      "path": "mitsake/scrabble_engine/board.py",
+      "bytes": 3785,
+      "sha256": "418dbf7b346bc37321d3b7d883c233fb1f8f5961874b16e3bc5844b625630d5b"
+    },
+    {
+      "path": "mitsake/scrabble_engine/moves.py",
+      "bytes": 15557,
+      "sha256": "8306a58d39e1cc090d46ddec0078e81c67e4e233ec37ac188a3574d8579f5a22"
+    },
+    {
+      "path": "mitsake/scrabble_engine/lexicon.py",
+      "bytes": 5520,
+      "sha256": "2c7366125387af1aee779e4f392153e4126d158a0a2b90a1cbce62020082d0e0"
+    },
+    {
+      "path": "mitsake/scrabble_engine/tiles.py",
+      "bytes": 2580,
+      "sha256": "84e67115f418dc058b718207ab5c11ba550745a053bf5b90450b6c75e0166c36"
+    },
+    {
+      "path": "mitsake/scrabble_native/src/lib.rs",
+      "bytes": 104649,
+      "sha256": "a54915758c44c376cd82f0c2b63fc2a4842b8eb6bf378e09639ee6470aab3ca7"
+    },
+    {
+      "path": "mitsake/scrabble_native/src/search.rs",
+      "bytes": 363224,
+      "sha256": "4860c76be268b4c3679b30ace40243d749be7cc3339a6119d41f108d50f8a17e"
+    },
+    {
+      "path": "mitsake/lexicons/nwl23.txt",
+      "bytes": 2476609,
+      "sha256": "fe303b9bee29cfe56415913e8c16bdc7c457631297bb1b74d242b16461dd540b"
+    },
+    {
+      "path": "C:\\GitHub\\scrabble\\mitsake\\.venv\\Lib\\site-packages\\scrabble_native\\scrabble_native.cp313-win_amd64.pyd",
+      "bytes": 2427392,
+      "sha256": "119d3f0f873db3d3ca53d4ddbc492d63c293a4cc6040dc3835630d34a4966e20",
+      "kind": "loaded_native_extension"
+    }
+  ],
+  "no_external_strength_data_or_hidden_labels": true,
+  "freeze_sha256": "71f9d2c5b9cbb5af357ac91839de695407907a90c685053c921de99044514baf"
+}

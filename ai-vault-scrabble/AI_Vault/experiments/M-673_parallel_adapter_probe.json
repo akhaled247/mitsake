@@ -1,0 +1,1329 @@
+{
+  "experiment": "M673",
+  "purpose": "pre-data four-worker result parity and throughput gate",
+  "fixture": "four local NWL23 public states from one first-legal trajectory (plies 0, 6, 12, 18)",
+  "fixture_seed": 31,
+  "budget_per_root": {
+    "baseline_worlds": 8,
+    "treatment_worlds": 4,
+    "reference_worlds": 24
+  },
+  "workers": 4,
+  "serial_wall_seconds": 168.78177800029516,
+  "four_worker_wall_seconds": 97.55111410003155,
+  "throughput_speedup": 1.7301881127387408,
+  "serial_process_cpu_seconds": 163.359375,
+  "parallel_process_cpu_seconds_sum": 189.15625,
+  "serial_parallel_result_parity": true,
+  "pass": true,
+  "target_speedup": 1.5,
+  "serial_rows": [
+    {
+      "position_id": "local-ply-0",
+      "source_game_id": "local-seed-31",
+      "profile": "local_fixture",
+      "split": "development",
+      "root_action_ids": [
+        "((7, 3, 'D', False), (7, 4, 'O', False), (7, 5, 'U', False), (7, 6, 'L', False), (7, 7, 'A', False))",
+        "((3, 7, 'D', False), (4, 7, 'O', False), (5, 7, 'U', False), (6, 7, 'L', False), (7, 7, 'A', False))",
+        "((7, 7, 'A', False), (8, 7, 'L', False), (9, 7, 'O', False), (10, 7, 'U', False), (11, 7, 'D', False))",
+        "((7, 7, 'A', False), (7, 8, 'L', False), (7, 9, 'O', False), (7, 10, 'U', False), (7, 11, 'D', False))",
+        "((7, 7, 'D', False), (8, 7, 'O', False), (9, 7, 'U', False), (10, 7, 'L', False), (11, 7, 'A', False))",
+        "((7, 7, 'D', False), (7, 8, 'O', False), (7, 9, 'U', False), (7, 10, 'L', False), (7, 11, 'A', False))",
+        "((7, 3, 'A', False), (7, 4, 'L', False), (7, 5, 'O', False), (7, 6, 'U', False), (7, 7, 'D', False))",
+        "((3, 7, 'A', False), (4, 7, 'L', False), (5, 7, 'O', False), (6, 7, 'U', False), (7, 7, 'D', False))",
+        "((7, 6, 'D', False), (7, 7, 'O', False), (7, 8, 'U', False), (7, 9, 'L', False), (7, 10, 'A', False))",
+        "((7, 5, 'D', False), (7, 6, 'O', False), (7, 7, 'U', False), (7, 8, 'L', False), (7, 9, 'A', False))",
+        "((7, 4, 'D', False), (7, 5, 'O', False), (7, 6, 'U', False), (7, 7, 'L', False), (7, 8, 'A', False))",
+        "((6, 7, 'D', False), (7, 7, 'O', False), (8, 7, 'U', False), (9, 7, 'L', False), (10, 7, 'A', False))"
+      ],
+      "root_scores": {
+        "((7, 3, 'D', False), (7, 4, 'O', False), (7, 5, 'U', False), (7, 6, 'L', False), (7, 7, 'A', False))": 16,
+        "((3, 7, 'D', False), (4, 7, 'O', False), (5, 7, 'U', False), (6, 7, 'L', False), (7, 7, 'A', False))": 16,
+        "((7, 7, 'A', False), (8, 7, 'L', False), (9, 7, 'O', False), (10, 7, 'U', False), (11, 7, 'D', False))": 16,
+        "((7, 7, 'A', False), (7, 8, 'L', False), (7, 9, 'O', False), (7, 10, 'U', False), (7, 11, 'D', False))": 16,
+        "((7, 7, 'D', False), (8, 7, 'O', False), (9, 7, 'U', False), (10, 7, 'L', False), (11, 7, 'A', False))": 14,
+        "((7, 7, 'D', False), (7, 8, 'O', False), (7, 9, 'U', False), (7, 10, 'L', False), (7, 11, 'A', False))": 14,
+        "((7, 3, 'A', False), (7, 4, 'L', False), (7, 5, 'O', False), (7, 6, 'U', False), (7, 7, 'D', False))": 14,
+        "((3, 7, 'A', False), (4, 7, 'L', False), (5, 7, 'O', False), (6, 7, 'U', False), (7, 7, 'D', False))": 14,
+        "((7, 6, 'D', False), (7, 7, 'O', False), (7, 8, 'U', False), (7, 9, 'L', False), (7, 10, 'A', False))": 12,
+        "((7, 5, 'D', False), (7, 6, 'O', False), (7, 7, 'U', False), (7, 8, 'L', False), (7, 9, 'A', False))": 12,
+        "((7, 4, 'D', False), (7, 5, 'O', False), (7, 6, 'U', False), (7, 7, 'L', False), (7, 8, 'A', False))": 12,
+        "((6, 7, 'D', False), (7, 7, 'O', False), (8, 7, 'U', False), (9, 7, 'L', False), (10, 7, 'A', False))": 12
+      },
+      "baseline_action": "((7, 7, 'A', False), (8, 7, 'L', False), (9, 7, 'O', False), (10, 7, 'U', False), (11, 7, 'D', False))",
+      "treatment_action": "((7, 7, 'A', False), (8, 7, 'L', False), (9, 7, 'O', False), (10, 7, 'U', False), (11, 7, 'D', False))",
+      "baseline_reference_regret_by_model": {
+        "max_score": 5.300250043471655,
+        "score_top3_uniform": 4.75791664545735,
+        "equity_softmax_all": 0.0
+      },
+      "treatment_reference_regret_by_model": {
+        "max_score": 5.300250043471655,
+        "score_top3_uniform": 4.75791664545735,
+        "equity_softmax_all": 0.0
+      },
+      "baseline_worst_case_regret": 5.300250043471655,
+      "treatment_worst_case_regret": 5.300250043471655,
+      "paired_loss_delta": 0.0,
+      "calls": {
+        "baseline": 96,
+        "treatment": 144,
+        "reference": 864
+      },
+      "expected_calls": {
+        "baseline": 96,
+        "treatment": 144,
+        "reference": 864
+      },
+      "baseline_selection_means": {
+        "((7, 3, 'D', False), (7, 4, 'O', False), (7, 5, 'U', False), (7, 6, 'L', False), (7, 7, 'A', False))": 19.853875041007996,
+        "((3, 7, 'D', False), (4, 7, 'O', False), (5, 7, 'U', False), (6, 7, 'L', False), (7, 7, 'A', False))": 15.695999950170517,
+        "((7, 7, 'A', False), (8, 7, 'L', False), (9, 7, 'O', False), (10, 7, 'U', False), (11, 7, 'D', False))": 19.993500009179115,
+        "((7, 7, 'A', False), (7, 8, 'L', False), (7, 9, 'O', False), (7, 10, 'U', False), (7, 11, 'D', False))": 19.789374887943268,
+        "((7, 7, 'D', False), (8, 7, 'O', False), (9, 7, 'U', False), (10, 7, 'L', False), (11, 7, 'A', False))": -6.493500009179115,
+        "((7, 7, 'D', False), (7, 8, 'O', False), (7, 9, 'U', False), (7, 10, 'L', False), (7, 11, 'A', False))": 7.942750040208921,
+        "((7, 3, 'A', False), (7, 4, 'L', False), (7, 5, 'O', False), (7, 6, 'U', False), (7, 7, 'D', False))": 10.622874975204468,
+        "((3, 7, 'A', False), (4, 7, 'L', False), (5, 7, 'O', False), (6, 7, 'U', False), (7, 7, 'D', False))": 12.691250056028366,
+        "((7, 6, 'D', False), (7, 7, 'O', False), (7, 8, 'U', False), (7, 9, 'L', False), (7, 10, 'A', False))": 11.923875108361244,
+        "((7, 5, 'D', False), (7, 6, 'O', False), (7, 7, 'U', False), (7, 8, 'L', False), (7, 9, 'A', False))": 14.482625059783459,
+        "((7, 4, 'D', False), (7, 5, 'O', False), (7, 6, 'U', False), (7, 7, 'L', False), (7, 8, 'A', False))": 7.043249987065792,
+        "((6, 7, 'D', False), (7, 7, 'O', False), (8, 7, 'U', False), (9, 7, 'L', False), (10, 7, 'A', False))": 15.59837500937283
+      },
+      "treatment_selection_means": {
+        "max_score": {
+          "((7, 3, 'D', False), (7, 4, 'O', False), (7, 5, 'U', False), (7, 6, 'L', False), (7, 7, 'A', False))": 6.5012500286102295,
+          "((3, 7, 'D', False), (4, 7, 'O', False), (5, 7, 'U', False), (6, 7, 'L', False), (7, 7, 'A', False))": 36.42675006389618,
+          "((7, 7, 'A', False), (8, 7, 'L', False), (9, 7, 'O', False), (10, 7, 'U', False), (11, 7, 'D', False))": 24.913749992847443,
+          "((7, 7, 'A', False), (7, 8, 'L', False), (7, 9, 'O', False), (7, 10, 'U', False), (7, 11, 'D', False))": 19.797250106930733,
+          "((7, 7, 'D', False), (8, 7, 'O', False), (9, 7, 'U', False), (10, 7, 'L', False), (11, 7, 'A', False))": 41.75399997830391,
+          "((7, 7, 'D', False), (7, 8, 'O', False), (7, 9, 'U', False), (7, 10, 'L', False), (7, 11, 'A', False))": 20.69700003042817,
+          "((7, 3, 'A', False), (7, 4, 'L', False), (7, 5, 'O', False), (7, 6, 'U', False), (7, 7, 'D', False))": 38.80799999833107,
+          "((3, 7, 'A', False), (4, 7, 'L', False), (5, 7, 'O', False), (6, 7, 'U', False), (7, 7, 'D', False))": 13.189499825239182,
+          "((7, 6, 'D', False), (7, 7, 'O', False), (7, 8, 'U', False), (7, 9, 'L', False), (7, 10, 'A', False))": 6.057249985635281,
+          "((7, 5, 'D', False), (7, 6, 'O', False), (7, 7, 'U', False), (7, 8, 'L', False), (7, 9, 'A', False))": 8.285500068217516,
+          "((7, 4, 'D', False), (7, 5, 'O', False), (7, 6, 'U', False), (7, 7, 'L', False), (7, 8, 'A', False))": 40.04950001835823,
+          "((6, 7, 'D', False), (7, 7, 'O', False), (8, 7, 'U', False), (9, 7, 'L', False), (10, 7, 'A', False))": 19.887249991297722
+        },
+        "score_top3_uniform": {
+          "((7, 3, 'D', False), (7, 4, 'O', False), (7, 5, 'U', False), (7, 6, 'L', False), (7, 7, 'A', False))": 36.08024990558624,
+          "((3, 7, 'D', False), (4, 7, 'O', False), (5, 7, 'U', False), (6, 7, 'L', False), (7, 7, 'A', False))": 19.543250039219856,
+          "((7, 7, 'A', False), (8, 7, 'L', False), (9, 7, 'O', False), (10, 7, 'U', False), (11, 7, 'D', False))": 34.073999747633934,
+          "((7, 7, 'A', False), (7, 8, 'L', False), (7, 9, 'O', False), (7, 10, 'U', False), (7, 11, 'D', False))": 30.485000014305115,
+          "((7, 7, 'D', False), (8, 7, 'O', False), (9, 7, 'U', False), (10, 7, 'L', False), (11, 7, 'A', False))": 32.48275002837181,
+          "((7, 7, 'D', False), (7, 8, 'O', False), (7, 9, 'U', False), (7, 10, 'L', False), (7, 11, 'A', False))": 32.47950002551079,
+          "((7, 3, 'A', False), (7, 4, 'L', False), (7, 5, 'O', False), (7, 6, 'U', False), (7, 7, 'D', False))": 14.192499905824661,
+          "((3, 7, 'A', False), (4, 7, 'L', False), (5, 7, 'O', False), (6, 7, 'U', False), (7, 7, 'D', False))": 30.107000082731247,
+          "((7, 6, 'D', False), (7, 7, 'O', False), (7, 8, 'U', False), (7, 9, 'L', False), (7, 10, 'A', False))": 45.93400001525879,
+          "((7, 5, 'D', False), (7, 6, 'O', False), (7, 7, 'U', False), (7, 8, 'L', False), (7, 9, 'A', False))": 8.136500164866447,
+          "((7, 4, 'D', False), (7, 5, 'O', False), (7, 6, 'U', False), (7, 7, 'L', False), (7, 8, 'A', False))": 29.35599998384714,
+          "((6, 7, 'D', False), (7, 7, 'O', False), (8, 7, 'U', False), (9, 7, 'L', False), (10, 7, 'A', False))": 11.488249991089106
+        },
+        "equity_softmax_all": {
+          "((7, 3, 'D', False), (7, 4, 'O', False), (7, 5, 'U', False), (7, 6, 'L', False), (7, 7, 'A', False))": 34.91374997794628,
+          "((3, 7, 'D', False), (4, 7, 'O', False), (5, 7, 'U', False), (6, 7, 'L', False), (7, 7, 'A', False))": 23.521000027656555,
+          "((7, 7, 'A', False), (8, 7, 'L', False), (9, 7, 'O', False), (10, 7, 'U', False), (11, 7, 'D', False))": 45.86800003051758,
+          "((7, 7, 'A', False), (7, 8, 'L', False), (7, 9, 'O', False), (7, 10, 'U', False), (7, 11, 'D', False))": 46.36750012636185,
+          "((7, 7, 'D', False), (8, 7, 'O', False), (9, 7, 'U', False), (10, 7, 'L', False), (11, 7, 'A', False))": 18.75949999690056,
+          "((7, 7, 'D', False), (7, 8, 'O', False), (7, 9, 'U', False), (7, 10, 'L', False), (7, 11, 'A', False))": 37.42199990153313,
+          "((7, 3, 'A', False), (7, 4, 'L', False), (7, 5, 'O', False), (7, 6, 'U', False), (7, 7, 'D', False))": 46.226250022649765,
+          "((3, 7, 'A', False), (4, 7, 'L', False), (5, 7, 'O', False), (6, 7, 'U', False), (7, 7, 'D', False))": 22.69125008583069,
+          "((7, 6, 'D', False), (7, 7, 'O', False), (7, 8, 'U', False), (7, 9, 'L', False), (7, 10, 'A', False))": 57.600500002503395,
+          "((7, 5, 'D', False), (7, 6, 'O', False), (7, 7, 'U', False), (7, 8, 'L', False), (7, 9, 'A', False))": 19.768250063061714,
+          "((7, 4, 'D', False), (7, 5, 'O', False), (7, 6, 'U', False), (7, 7, 'L', False), (7, 8, 'A', False))": 18.749250024557114,
+          "((6, 7, 'D', False), (7, 7, 'O', False), (8, 7, 'U', False), (9, 7, 'L', False), (10, 7, 'A', False))": 10.493250254541636
+        }
+      },
+      "reference_means": {
+        "max_score": {
+          "((7, 3, 'D', False), (7, 4, 'O', False), (7, 5, 'U', False), (7, 6, 'L', False), (7, 7, 'A', False))": 9.737833365797997,
+          "((3, 7, 'D', False), (4, 7, 'O', False), (5, 7, 'U', False), (6, 7, 'L', False), (7, 7, 'A', False))": 13.284249989005426,
+          "((7, 7, 'A', False), (8, 7, 'L', False), (9, 7, 'O', False), (10, 7, 'U', False), (11, 7, 'D', False))": 12.767791646222273,
+          "((7, 7, 'A', False), (7, 8, 'L', False), (7, 9, 'O', False), (7, 10, 'U', False), (7, 11, 'D', False))": 14.05645832667748,
+          "((7, 7, 'D', False), (8, 7, 'O', False), (9, 7, 'U', False), (10, 7, 'L', False), (11, 7, 'A', False))": 2.6257916763424873,
+          "((7, 7, 'D', False), (7, 8, 'O', False), (7, 9, 'U', False), (7, 10, 'L', False), (7, 11, 'A', False))": 18.068041689693928,
+          "((7, 3, 'A', False), (7, 4, 'L', False), (7, 5, 'O', False), (7, 6, 'U', False), (7, 7, 'D', False))": 1.3408749972780545,
+          "((3, 7, 'A', False), (4, 7, 'L', False), (5, 7, 'O', False), (6, 7, 'U', False), (7, 7, 'D', False))": 5.285416680077712,
+          "((7, 6, 'D', False), (7, 7, 'O', False), (7, 8, 'U', False), (7, 9, 'L', False), (7, 10, 'A', False))": 8.79200004413724,
+          "((7, 5, 'D', False), (7, 6, 'O', False), (7, 7, 'U', False), (7, 8, 'L', False), (7, 9, 'A', False))": 4.003416647513707,
+          "((7, 4, 'D', False), (7, 5, 'O', False), (7, 6, 'U', False), (7, 7, 'L', False), (7, 8, 'A', False))": 5.33012501647075,
+          "((6, 7, 'D', False), (7, 7, 'O', False), (8, 7, 'U', False), (9, 7, 'L', False), (10, 7, 'A', False))": 0.9472083995739619
+        },
+        "score_top3_uniform": {
+          "((7, 3, 'D', False), (7, 4, 'O', False), (7, 5, 'U', False), (7, 6, 'L', False), (7, 7, 'A', False))": 13.147916659712791,
+          "((3, 7, 'D', False), (4, 7, 'O', False), (5, 7, 'U', False), (6, 7, 'L', False), (7, 7, 'A', False))": 21.308916653196018,
+          "((7, 7, 'A', False), (8, 7, 'L', False), (9, 7, 'O', False), (10, 7, 'U', False), (11, 7, 'D', False))": 16.55100000773867,
+          "((7, 7, 'A', False), (7, 8, 'L', False), (7, 9, 'O', False), (7, 10, 'U', False), (7, 11, 'D', False))": 12.92508335908254,
+          "((7, 7, 'D', False), (8, 7, 'O', False), (9, 7, 'U', False), (10, 7, 'L', False), (11, 7, 'A', False))": 12.079666649301847,
+          "((7, 7, 'D', False), (7, 8, 'O', False), (7, 9, 'U', False), (7, 10, 'L', False), (7, 11, 'A', False))": 3.8448333299408355,
+          "((7, 3, 'A', False), (7, 4, 'L', False), (7, 5, 'O', False), (7, 6, 'U', False), (7, 7, 'D', False))": 16.301333360373974,
+          "((3, 7, 'A', False), (4, 7, 'L', False), (5, 7, 'O', False), (6, 7, 'U', False), (7, 7, 'D', False))": 11.029500011354685,
+          "((7, 6, 'D', False), (7, 7, 'O', False), (7, 8, 'U', False), (7, 9, 'L', False), (7, 10, 'A', False))": 13.273249953985214,
+          "((7, 5, 'D', False), (7, 6, 'O', False), (7, 7, 'U', False), (7, 8, 'L', False), (7, 9, 'A', False))": 10.662125038603941,
+          "((7, 4, 'D', False), (7, 5, 'O', False), (7, 6, 'U', False), (7, 7, 'L', False), (7, 8, 'A', False))": 13.191583273311457,
+          "((6, 7, 'D', False), (7, 7, 'O', False), (8, 7, 'U', False), (9, 7, 'L', False), (10, 7, 'A', False))": 11.516708388924599
+        },
+        "equity_softmax_all": {
+          "((7, 3, 'D', False), (7, 4, 'O', False), (7, 5, 'U', False), (7, 6, 'L', False), (7, 7, 'A', False))": 16.21625001480182,
+          "((3, 7, 'D', False), (4, 7, 'O', False), (5, 7, 'U', False), (6, 7, 'L', False), (7, 7, 'A', False))": 21.914583298688132,
+          "((7, 7, 'A', False), (8, 7, 'L', False), (9, 7, 'O', False), (10, 7, 'U', False), (11, 7, 'D', False))": 25.1577082965523,
+          "((7, 7, 'A', False), (7, 8, 'L', False), (7, 9, 'O', False), (7, 10, 'U', False), (7, 11, 'D', False))": 16.605916673938435,
+          "((7, 7, 'D', False), (8, 7, 'O', False), (9, 7, 'U', False), (10, 7, 'L', False), (11, 7, 'A', False))": 3.809875021378199,
+          "((7, 7, 'D', False), (7, 8, 'O', False), (7, 9, 'U', False), (7, 10, 'L', False), (7, 11, 'A', False))": 11.218833230435848,
+          "((7, 3, 'A', False), (7, 4, 'L', False), (7, 5, 'O', False), (7, 6, 'U', False), (7, 7, 'D', False))": 19.591583353777725,
+          "((3, 7, 'A', False), (4, 7, 'L', False), (5, 7, 'O', False), (6, 7, 'U', False), (7, 7, 'D', False))": 10.630083267887434,
+          "((7, 6, 'D', False), (7, 7, 'O', False), (7, 8, 'U', False), (7, 9, 'L', False), (7, 10, 'A', False))": 7.975041689972083,
+          "((7, 5, 'D', False), (7, 6, 'O', False), (7, 7, 'U', False), (7, 8, 'L', False), (7, 9, 'A', False))": 8.20904172770679,
+          "((7, 4, 'D', False), (7, 5, 'O', False), (7, 6, 'U', False), (7, 7, 'L', False), (7, 8, 'A', False))": 22.35945829252402,
+          "((6, 7, 'D', False), (7, 7, 'O', False), (8, 7, 'U', False), (9, 7, 'L', False), (10, 7, 'A', False))": 7.351291696230571
+        }
+      },
+      "wall_seconds": 34.584029799792916,
+      "process_cpu_seconds": 33.59375
+    },
+    {
+      "position_id": "local-ply-6",
+      "source_game_id": "local-seed-31",
+      "profile": "local_fixture",
+      "split": "development",
+      "root_action_ids": [
+        "((2, 10, 'V', False), (3, 10, 'I', False), (4, 10, 'D', False), (5, 10, 'E', False))",
+        "((4, 10, 'V', False), (4, 12, 'U', False))",
+        "((1, 10, 'V', False), (2, 10, 'I', False), (3, 10, 'E', False), (4, 10, 'D', False))",
+        "((4, 8, 'U', False), (4, 9, 'V', False), (4, 10, 'E', False))",
+        "((12, 11, 'D', False), (12, 12, 'U', False), (12, 13, 'I', False))",
+        "((2, 10, 'V', False), (3, 10, 'I', False), (4, 10, 'D', False))",
+        "((1, 12, 'V', False), (2, 12, 'I', False), (3, 12, 'E', False), (4, 12, 'D', False))",
+        "((12, 11, 'D', False), (12, 12, 'I', False), (12, 13, 'V', False), (12, 14, 'E', False))",
+        "((12, 11, 'D', False), (12, 12, 'E', False), (12, 13, 'V', False), (12, 14, 'I', False))",
+        "((11, 12, 'D', False), (12, 12, 'U', False), (13, 12, 'I', False))",
+        "((0, 12, 'V', False), (1, 12, 'I', False), (2, 12, 'D', False), (3, 12, 'E', False))",
+        "((0, 12, 'D', False), (1, 12, 'I', False), (2, 12, 'V', False), (3, 12, 'E', False))"
+      ],
+      "root_scores": {
+        "((2, 10, 'V', False), (3, 10, 'I', False), (4, 10, 'D', False), (5, 10, 'E', False))": 31,
+        "((4, 10, 'V', False), (4, 12, 'U', False))": 12,
+        "((1, 10, 'V', False), (2, 10, 'I', False), (3, 10, 'E', False), (4, 10, 'D', False))": 27,
+        "((4, 8, 'U', False), (4, 9, 'V', False), (4, 10, 'E', False))": 14,
+        "((12, 11, 'D', False), (12, 12, 'U', False), (12, 13, 'I', False))": 15,
+        "((2, 10, 'V', False), (3, 10, 'I', False), (4, 10, 'D', False))": 25,
+        "((1, 12, 'V', False), (2, 12, 'I', False), (3, 12, 'E', False), (4, 12, 'D', False))": 24,
+        "((12, 11, 'D', False), (12, 12, 'I', False), (12, 13, 'V', False), (12, 14, 'E', False))": 23,
+        "((12, 11, 'D', False), (12, 12, 'E', False), (12, 13, 'V', False), (12, 14, 'I', False))": 23,
+        "((11, 12, 'D', False), (12, 12, 'U', False), (13, 12, 'I', False))": 12,
+        "((0, 12, 'V', False), (1, 12, 'I', False), (2, 12, 'D', False), (3, 12, 'E', False))": 21,
+        "((0, 12, 'D', False), (1, 12, 'I', False), (2, 12, 'V', False), (3, 12, 'E', False))": 21
+      },
+      "baseline_action": "((4, 10, 'V', False), (4, 12, 'U', False))",
+      "treatment_action": "((4, 8, 'U', False), (4, 9, 'V', False), (4, 10, 'E', False))",
+      "baseline_reference_regret_by_model": {
+        "max_score": 0.0,
+        "score_top3_uniform": 8.566374896715086,
+        "equity_softmax_all": 0.0
+      },
+      "treatment_reference_regret_by_model": {
+        "max_score": 3.660208343528211,
+        "score_top3_uniform": 12.45774994790554,
+        "equity_softmax_all": 5.93162502348423
+      },
+      "baseline_worst_case_regret": 8.566374896715086,
+      "treatment_worst_case_regret": 12.45774994790554,
+      "paired_loss_delta": 3.8913750511904546,
+      "calls": {
+        "baseline": 96,
+        "treatment": 144,
+        "reference": 864
+      },
+      "expected_calls": {
+        "baseline": 96,
+        "treatment": 144,
+        "reference": 864
+      },
+      "baseline_selection_means": {
+        "((2, 10, 'V', False), (3, 10, 'I', False), (4, 10, 'D', False), (5, 10, 'E', False))": 21.53012488782406,
+        "((4, 10, 'V', False), (4, 12, 'U', False))": 30.776750028133392,
+        "((1, 10, 'V', False), (2, 10, 'I', False), (3, 10, 'E', False), (4, 10, 'D', False))": -1.4020000994205475,
+        "((4, 8, 'U', False), (4, 9, 'V', False), (4, 10, 'E', False))": 4.005374934524298,
+        "((12, 11, 'D', False), (12, 12, 'U', False), (12, 13, 'I', False))": 2.774374975822866,
+        "((2, 10, 'V', False), (3, 10, 'I', False), (4, 10, 'D', False))": -10.261749982833862,
+        "((1, 12, 'V', False), (2, 12, 'I', False), (3, 12, 'E', False), (4, 12, 'D', False))": -9.856875121593475,
+        "((12, 11, 'D', False), (12, 12, 'I', False), (12, 13, 'V', False), (12, 14, 'E', False))": -8.955875128507614,
+        "((12, 11, 'D', False), (12, 12, 'E', False), (12, 13, 'V', False), (12, 14, 'I', False))": -13.971500277519226,
+        "((11, 12, 'D', False), (12, 12, 'U', False), (13, 12, 'I', False))": -7.638000041246414,
+        "((0, 12, 'V', False), (1, 12, 'I', False), (2, 12, 'D', False), (3, 12, 'E', False))": -1.3423753380775452,
+        "((0, 12, 'D', False), (1, 12, 'I', False), (2, 12, 'V', False), (3, 12, 'E', False))": 7.092125058174133
+      },
+      "treatment_selection_means": {
+        "max_score": {
+          "((2, 10, 'V', False), (3, 10, 'I', False), (4, 10, 'D', False), (5, 10, 'E', False))": 31.81725001335144,
+          "((4, 10, 'V', False), (4, 12, 'U', False))": 15.605499789118767,
+          "((1, 10, 'V', False), (2, 10, 'I', False), (3, 10, 'E', False), (4, 10, 'D', False))": -1.8750001192092896,
+          "((4, 8, 'U', False), (4, 9, 'V', False), (4, 10, 'E', False))": 22.285999916493893,
+          "((12, 11, 'D', False), (12, 12, 'U', False), (12, 13, 'I', False))": 19.730500319972634,
+          "((2, 10, 'V', False), (3, 10, 'I', False), (4, 10, 'D', False))": 8.433500051498413,
+          "((1, 12, 'V', False), (2, 12, 'I', False), (3, 12, 'E', False), (4, 12, 'D', False))": -11.441499829292297,
+          "((12, 11, 'D', False), (12, 12, 'I', False), (12, 13, 'V', False), (12, 14, 'E', False))": 7.46649968624115,
+          "((12, 11, 'D', False), (12, 12, 'E', False), (12, 13, 'V', False), (12, 14, 'I', False))": -9.260749846696854,
+          "((11, 12, 'D', False), (12, 12, 'U', False), (13, 12, 'I', False))": 2.4870001077651978,
+          "((0, 12, 'V', False), (1, 12, 'I', False), (2, 12, 'D', False), (3, 12, 'E', False))": 12.076250076293945,
+          "((0, 12, 'D', False), (1, 12, 'I', False), (2, 12, 'V', False), (3, 12, 'E', False))": -12.283500015735626
+        },
+        "score_top3_uniform": {
+          "((2, 10, 'V', False), (3, 10, 'I', False), (4, 10, 'D', False), (5, 10, 'E', False))": 10.317249774932861,
+          "((4, 10, 'V', False), (4, 12, 'U', False))": 40.198249995708466,
+          "((1, 10, 'V', False), (2, 10, 'I', False), (3, 10, 'E', False), (4, 10, 'D', False))": 3.9587501287460327,
+          "((4, 8, 'U', False), (4, 9, 'V', False), (4, 10, 'E', False))": 29.115250010043383,
+          "((12, 11, 'D', False), (12, 12, 'U', False), (12, 13, 'I', False))": 5.897000074386597,
+          "((2, 10, 'V', False), (3, 10, 'I', False), (4, 10, 'D', False))": 12.753249764442444,
+          "((1, 12, 'V', False), (2, 12, 'I', False), (3, 12, 'E', False), (4, 12, 'D', False))": -10.66325044631958,
+          "((12, 11, 'D', False), (12, 12, 'I', False), (12, 13, 'V', False), (12, 14, 'E', False))": -2.493250072002411,
+          "((12, 11, 'D', False), (12, 12, 'E', False), (12, 13, 'V', False), (12, 14, 'I', False))": 18.441250205039978,
+          "((11, 12, 'D', False), (12, 12, 'U', False), (13, 12, 'I', False))": 0.8334999829530716,
+          "((0, 12, 'V', False), (1, 12, 'I', False), (2, 12, 'D', False), (3, 12, 'E', False))": 20.217750012874603,
+          "((0, 12, 'D', False), (1, 12, 'I', False), (2, 12, 'V', False), (3, 12, 'E', False))": 7.902500033378601
+        },
+        "equity_softmax_all": {
+          "((2, 10, 'V', False), (3, 10, 'I', False), (4, 10, 'D', False), (5, 10, 'E', False))": 37.729499995708466,
+          "((4, 10, 'V', False), (4, 12, 'U', False))": 24.217499911785126,
+          "((1, 10, 'V', False), (2, 10, 'I', False), (3, 10, 'E', False), (4, 10, 'D', False))": 20.34725034236908,
+          "((4, 8, 'U', False), (4, 9, 'V', False), (4, 10, 'E', False))": 26.47274984419346,
+          "((12, 11, 'D', False), (12, 12, 'U', False), (12, 13, 'I', False))": 37.05025005340576,
+          "((2, 10, 'V', False), (3, 10, 'I', False), (4, 10, 'D', False))": 24.23425017669797,
+          "((1, 12, 'V', False), (2, 12, 'I', False), (3, 12, 'E', False), (4, 12, 'D', False))": -8.886500418186188,
+          "((12, 11, 'D', False), (12, 12, 'I', False), (12, 13, 'V', False), (12, 14, 'E', False))": 0.27699971199035645,
+          "((12, 11, 'D', False), (12, 12, 'E', False), (12, 13, 'V', False), (12, 14, 'I', False))": -4.7727497816085815,
+          "((11, 12, 'D', False), (12, 12, 'U', False), (13, 12, 'I', False))": 17.408250078558922,
+          "((0, 12, 'V', False), (1, 12, 'I', False), (2, 12, 'D', False), (3, 12, 'E', False))": 9.127250075340271,
+          "((0, 12, 'D', False), (1, 12, 'I', False), (2, 12, 'V', False), (3, 12, 'E', False))": 4.357249513268471
+        }
+      },
+      "reference_means": {
+        "max_score": {
+          "((2, 10, 'V', False), (3, 10, 'I', False), (4, 10, 'D', False), (5, 10, 'E', False))": 19.970458294264972,
+          "((4, 10, 'V', False), (4, 12, 'U', False))": 32.27599994838238,
+          "((1, 10, 'V', False), (2, 10, 'I', False), (3, 10, 'E', False), (4, 10, 'D', False))": 5.8865832686424255,
+          "((4, 8, 'U', False), (4, 9, 'V', False), (4, 10, 'E', False))": 28.615791604854167,
+          "((12, 11, 'D', False), (12, 12, 'U', False), (12, 13, 'I', False))": 9.498083349938193,
+          "((2, 10, 'V', False), (3, 10, 'I', False), (4, 10, 'D', False))": 4.480999832352002,
+          "((1, 12, 'V', False), (2, 12, 'I', False), (3, 12, 'E', False), (4, 12, 'D', False))": -0.8384165366490682,
+          "((12, 11, 'D', False), (12, 12, 'I', False), (12, 13, 'V', False), (12, 14, 'E', False))": -0.30570833881696063,
+          "((12, 11, 'D', False), (12, 12, 'E', False), (12, 13, 'V', False), (12, 14, 'I', False))": 3.264499980956316,
+          "((11, 12, 'D', False), (12, 12, 'U', False), (13, 12, 'I', False))": 8.68162502348423,
+          "((0, 12, 'V', False), (1, 12, 'I', False), (2, 12, 'D', False), (3, 12, 'E', False))": -7.760916678234935,
+          "((0, 12, 'D', False), (1, 12, 'I', False), (2, 12, 'V', False), (3, 12, 'E', False))": -3.5113332519928613
+        },
+        "score_top3_uniform": {
+          "((2, 10, 'V', False), (3, 10, 'I', False), (4, 10, 'D', False), (5, 10, 'E', False))": 37.36337488889694,
+          "((4, 10, 'V', False), (4, 12, 'U', False))": 28.796999992181856,
+          "((1, 10, 'V', False), (2, 10, 'I', False), (3, 10, 'E', False), (4, 10, 'D', False))": 12.219958191116651,
+          "((4, 8, 'U', False), (4, 9, 'V', False), (4, 10, 'E', False))": 24.9056249409914,
+          "((12, 11, 'D', False), (12, 12, 'U', False), (12, 13, 'I', False))": 12.96520831156522,
+          "((2, 10, 'V', False), (3, 10, 'I', False), (4, 10, 'D', False))": 6.81341652572155,
+          "((1, 12, 'V', False), (2, 12, 'I', False), (3, 12, 'E', False), (4, 12, 'D', False))": 3.8004999607801437,
+          "((12, 11, 'D', False), (12, 12, 'I', False), (12, 13, 'V', False), (12, 14, 'E', False))": -1.3539582987626393,
+          "((12, 11, 'D', False), (12, 12, 'E', False), (12, 13, 'V', False), (12, 14, 'I', False))": -0.7244167644530535,
+          "((11, 12, 'D', False), (12, 12, 'U', False), (13, 12, 'I', False))": 10.635125007169941,
+          "((0, 12, 'V', False), (1, 12, 'I', False), (2, 12, 'D', False), (3, 12, 'E', False))": 9.451374972860018,
+          "((0, 12, 'D', False), (1, 12, 'I', False), (2, 12, 'V', False), (3, 12, 'E', False))": 2.6185000985860825
+        },
+        "equity_softmax_all": {
+          "((2, 10, 'V', False), (3, 10, 'I', False), (4, 10, 'D', False), (5, 10, 'E', False))": 30.18600003918012,
+          "((4, 10, 'V', False), (4, 12, 'U', False))": 38.11374998589357,
+          "((1, 10, 'V', False), (2, 10, 'I', False), (3, 10, 'E', False), (4, 10, 'D', False))": 18.222874954342842,
+          "((4, 8, 'U', False), (4, 9, 'V', False), (4, 10, 'E', False))": 32.18212496240934,
+          "((12, 11, 'D', False), (12, 12, 'U', False), (12, 13, 'I', False))": 15.707833272404969,
+          "((2, 10, 'V', False), (3, 10, 'I', False), (4, 10, 'D', False))": 11.477166518568993,
+          "((1, 12, 'V', False), (2, 12, 'I', False), (3, 12, 'E', False), (4, 12, 'D', False))": 8.611999854445457,
+          "((12, 11, 'D', False), (12, 12, 'I', False), (12, 13, 'V', False), (12, 14, 'E', False))": 11.004166583220163,
+          "((12, 11, 'D', False), (12, 12, 'E', False), (12, 13, 'V', False), (12, 14, 'I', False))": 6.020124971556167,
+          "((11, 12, 'D', False), (12, 12, 'U', False), (13, 12, 'I', False))": 22.416208346684773,
+          "((0, 12, 'V', False), (1, 12, 'I', False), (2, 12, 'D', False), (3, 12, 'E', False))": 2.517291615406672,
+          "((0, 12, 'D', False), (1, 12, 'I', False), (2, 12, 'V', False), (3, 12, 'E', False))": 5.629833210259676
+        }
+      },
+      "wall_seconds": 27.343093699775636,
+      "process_cpu_seconds": 26.78125
+    },
+    {
+      "position_id": "local-ply-12",
+      "source_game_id": "local-seed-31",
+      "profile": "local_fixture",
+      "split": "development",
+      "root_action_ids": [
+        "((1, 13, 'E', False), (2, 13, 'W', False))",
+        "((0, 13, 'W', False), (1, 13, 'I', False), (2, 13, 'G', False))",
+        "((0, 13, 'E', False), (1, 13, 'E', False), (2, 13, 'W', False))",
+        "((0, 13, 'W', False), (1, 13, 'E', False), (2, 13, 'E', False))",
+        "((0, 13, 'W', False), (1, 13, 'E', False))",
+        "((0, 13, 'G', False), (1, 13, 'I', False), (2, 13, 'E', False))",
+        "((0, 13, 'S', False), (1, 13, 'E', False), (2, 13, 'W', False))",
+        "((13, 5, 'W', False), (13, 6, 'E', False))",
+        "((13, 13, 'E', False), (13, 14, 'W', False))",
+        "((11, 13, 'W', False), (12, 13, 'I', False), (13, 13, 'G', False))",
+        "((0, 13, 'G', False), (1, 13, 'I', False))",
+        "((1, 13, 'E', False), (1, 14, 'G', False))"
+      ],
+      "root_scores": {
+        "((1, 13, 'E', False), (2, 13, 'W', False))": 23,
+        "((0, 13, 'W', False), (1, 13, 'I', False), (2, 13, 'G', False))": 25,
+        "((0, 13, 'E', False), (1, 13, 'E', False), (2, 13, 'W', False))": 25,
+        "((0, 13, 'W', False), (1, 13, 'E', False), (2, 13, 'E', False))": 22,
+        "((0, 13, 'W', False), (1, 13, 'E', False))": 18,
+        "((0, 13, 'G', False), (1, 13, 'I', False), (2, 13, 'E', False))": 18,
+        "((0, 13, 'S', False), (1, 13, 'E', False), (2, 13, 'W', False))": 25,
+        "((13, 5, 'W', False), (13, 6, 'E', False))": 15,
+        "((13, 13, 'E', False), (13, 14, 'W', False))": 14,
+        "((11, 13, 'W', False), (12, 13, 'I', False), (13, 13, 'G', False))": 16,
+        "((0, 13, 'G', False), (1, 13, 'I', False))": 14,
+        "((1, 13, 'E', False), (1, 14, 'G', False))": 12
+      },
+      "baseline_action": "((13, 5, 'W', False), (13, 6, 'E', False))",
+      "treatment_action": "((0, 13, 'E', False), (1, 13, 'E', False), (2, 13, 'W', False))",
+      "baseline_reference_regret_by_model": {
+        "max_score": 3.8624166647593157,
+        "score_top3_uniform": 9.700125023722649,
+        "equity_softmax_all": 4.776124909520149
+      },
+      "treatment_reference_regret_by_model": {
+        "max_score": 16.626041680574417,
+        "score_top3_uniform": 17.401333332061768,
+        "equity_softmax_all": 3.4834998697042465
+      },
+      "baseline_worst_case_regret": 9.700125023722649,
+      "treatment_worst_case_regret": 17.401333332061768,
+      "paired_loss_delta": 7.701208308339119,
+      "calls": {
+        "baseline": 96,
+        "treatment": 144,
+        "reference": 864
+      },
+      "expected_calls": {
+        "baseline": 96,
+        "treatment": 144,
+        "reference": 864
+      },
+      "baseline_selection_means": {
+        "((1, 13, 'E', False), (2, 13, 'W', False))": 36.49700000882149,
+        "((0, 13, 'W', False), (1, 13, 'I', False), (2, 13, 'G', False))": 57.55274999141693,
+        "((0, 13, 'E', False), (1, 13, 'E', False), (2, 13, 'W', False))": 45.01224994659424,
+        "((0, 13, 'W', False), (1, 13, 'E', False), (2, 13, 'E', False))": 35.78375005722046,
+        "((0, 13, 'W', False), (1, 13, 'E', False))": 37.57600000500679,
+        "((0, 13, 'G', False), (1, 13, 'I', False), (2, 13, 'E', False))": 30.558124914765358,
+        "((0, 13, 'S', False), (1, 13, 'E', False), (2, 13, 'W', False))": 27.771374940872192,
+        "((13, 5, 'W', False), (13, 6, 'E', False))": 60.04587500169873,
+        "((13, 13, 'E', False), (13, 14, 'W', False))": 38.595624938607216,
+        "((11, 13, 'W', False), (12, 13, 'I', False), (13, 13, 'G', False))": 50.27062499523163,
+        "((0, 13, 'G', False), (1, 13, 'I', False))": 46.31099995970726,
+        "((1, 13, 'E', False), (1, 14, 'G', False))": 25.978125017136335
+      },
+      "treatment_selection_means": {
+        "max_score": {
+          "((1, 13, 'E', False), (2, 13, 'W', False))": 41.528999984264374,
+          "((0, 13, 'W', False), (1, 13, 'I', False), (2, 13, 'G', False))": 58.6525000333786,
+          "((0, 13, 'E', False), (1, 13, 'E', False), (2, 13, 'W', False))": 59.09649991989136,
+          "((0, 13, 'W', False), (1, 13, 'E', False), (2, 13, 'E', False))": 66.0,
+          "((0, 13, 'W', False), (1, 13, 'E', False))": 37.65574997663498,
+          "((0, 13, 'G', False), (1, 13, 'I', False), (2, 13, 'E', False))": 69.0,
+          "((0, 13, 'S', False), (1, 13, 'E', False), (2, 13, 'W', False))": 74.06575000286102,
+          "((13, 5, 'W', False), (13, 6, 'E', False))": 68.5,
+          "((13, 13, 'E', False), (13, 14, 'W', False))": 51.32425022125244,
+          "((11, 13, 'W', False), (12, 13, 'I', False), (13, 13, 'G', False))": 66.80375003814697,
+          "((0, 13, 'G', False), (1, 13, 'I', False))": 45.8129999935627,
+          "((1, 13, 'E', False), (1, 14, 'G', False))": 62.5
+        },
+        "score_top3_uniform": {
+          "((1, 13, 'E', False), (2, 13, 'W', False))": 83.0,
+          "((0, 13, 'W', False), (1, 13, 'I', False), (2, 13, 'G', False))": 61.32874996960163,
+          "((0, 13, 'E', False), (1, 13, 'E', False), (2, 13, 'W', False))": 69.73574984073639,
+          "((0, 13, 'W', False), (1, 13, 'E', False), (2, 13, 'E', False))": 60.17049998044968,
+          "((0, 13, 'W', False), (1, 13, 'E', False))": 51.26000040769577,
+          "((0, 13, 'G', False), (1, 13, 'I', False), (2, 13, 'E', False))": 55.135250091552734,
+          "((0, 13, 'S', False), (1, 13, 'E', False), (2, 13, 'W', False))": 52.42875003814697,
+          "((13, 5, 'W', False), (13, 6, 'E', False))": 55.67699998617172,
+          "((13, 13, 'E', False), (13, 14, 'W', False))": 54.74525022506714,
+          "((11, 13, 'W', False), (12, 13, 'I', False), (13, 13, 'G', False))": 63.5,
+          "((0, 13, 'G', False), (1, 13, 'I', False))": 50.705000042915344,
+          "((1, 13, 'E', False), (1, 14, 'G', False))": 38.94875006377697
+        },
+        "equity_softmax_all": {
+          "((1, 13, 'E', False), (2, 13, 'W', False))": 37.14399999380112,
+          "((0, 13, 'W', False), (1, 13, 'I', False), (2, 13, 'G', False))": 85.72975006699562,
+          "((0, 13, 'E', False), (1, 13, 'E', False), (2, 13, 'W', False))": 83.25,
+          "((0, 13, 'W', False), (1, 13, 'E', False), (2, 13, 'E', False))": 69.71124982833862,
+          "((0, 13, 'W', False), (1, 13, 'E', False))": 76.92699998617172,
+          "((0, 13, 'G', False), (1, 13, 'I', False), (2, 13, 'E', False))": 53.48625001311302,
+          "((0, 13, 'S', False), (1, 13, 'E', False), (2, 13, 'W', False))": 55.25075000524521,
+          "((13, 5, 'W', False), (13, 6, 'E', False))": 70.0,
+          "((13, 13, 'E', False), (13, 14, 'W', False))": 86.0,
+          "((11, 13, 'W', False), (12, 13, 'I', False), (13, 13, 'G', False))": 50.84925000369549,
+          "((0, 13, 'G', False), (1, 13, 'I', False))": 57.02249997854233,
+          "((1, 13, 'E', False), (1, 14, 'G', False))": 40.506000101566315
+        }
+      },
+      "reference_means": {
+        "max_score": {
+          "((1, 13, 'E', False), (2, 13, 'W', False))": 44.74429168303808,
+          "((0, 13, 'W', False), (1, 13, 'I', False), (2, 13, 'G', False))": 55.74979166189829,
+          "((0, 13, 'E', False), (1, 13, 'E', False), (2, 13, 'W', False))": 39.123749981323876,
+          "((0, 13, 'W', False), (1, 13, 'E', False), (2, 13, 'E', False))": 40.964916586875916,
+          "((0, 13, 'W', False), (1, 13, 'E', False))": 40.13858334223429,
+          "((0, 13, 'G', False), (1, 13, 'I', False), (2, 13, 'E', False))": 48.5711667171369,
+          "((0, 13, 'S', False), (1, 13, 'E', False), (2, 13, 'W', False))": 51.12383323907852,
+          "((13, 5, 'W', False), (13, 6, 'E', False))": 51.88737499713898,
+          "((13, 13, 'E', False), (13, 14, 'W', False))": 47.47929168740908,
+          "((11, 13, 'W', False), (12, 13, 'I', False), (13, 13, 'G', False))": 41.22520828743776,
+          "((0, 13, 'G', False), (1, 13, 'I', False))": 25.144333347678185,
+          "((1, 13, 'E', False), (1, 14, 'G', False))": 38.52624994982034
+        },
+        "score_top3_uniform": {
+          "((1, 13, 'E', False), (2, 13, 'W', False))": 58.992916668454804,
+          "((0, 13, 'W', False), (1, 13, 'I', False), (2, 13, 'G', False))": 56.76895829538504,
+          "((0, 13, 'E', False), (1, 13, 'E', False), (2, 13, 'W', False))": 41.591583336393036,
+          "((0, 13, 'W', False), (1, 13, 'E', False), (2, 13, 'E', False))": 52.77691672245661,
+          "((0, 13, 'W', False), (1, 13, 'E', False))": 52.125999902685486,
+          "((0, 13, 'G', False), (1, 13, 'I', False), (2, 13, 'E', False))": 45.58199994266033,
+          "((0, 13, 'S', False), (1, 13, 'E', False), (2, 13, 'W', False))": 44.46941666305065,
+          "((13, 5, 'W', False), (13, 6, 'E', False))": 49.292791644732155,
+          "((13, 13, 'E', False), (13, 14, 'W', False))": 44.65333340565363,
+          "((11, 13, 'W', False), (12, 13, 'I', False), (13, 13, 'G', False))": 51.37108333222568,
+          "((0, 13, 'G', False), (1, 13, 'I', False))": 48.72833330929279,
+          "((1, 13, 'E', False), (1, 14, 'G', False))": 29.237041582663853
+        },
+        "equity_softmax_all": {
+          "((1, 13, 'E', False), (2, 13, 'W', False))": 55.507624980062246,
+          "((0, 13, 'W', False), (1, 13, 'I', False), (2, 13, 'G', False))": 59.6807916512092,
+          "((0, 13, 'E', False), (1, 13, 'E', False), (2, 13, 'W', False))": 56.19729178150495,
+          "((0, 13, 'W', False), (1, 13, 'E', False), (2, 13, 'E', False))": 56.740583315491676,
+          "((0, 13, 'W', False), (1, 13, 'E', False))": 55.22537492712339,
+          "((0, 13, 'G', False), (1, 13, 'I', False), (2, 13, 'E', False))": 50.33091669281324,
+          "((0, 13, 'S', False), (1, 13, 'E', False), (2, 13, 'W', False))": 53.65537496407827,
+          "((13, 5, 'W', False), (13, 6, 'E', False))": 54.90466674168905,
+          "((13, 13, 'E', False), (13, 14, 'W', False))": 50.03187509377798,
+          "((11, 13, 'W', False), (12, 13, 'I', False), (13, 13, 'G', False))": 48.58229170242945,
+          "((0, 13, 'G', False), (1, 13, 'I', False))": 24.548666668434937,
+          "((1, 13, 'E', False), (1, 14, 'G', False))": 38.57845829799771
+        }
+      },
+      "wall_seconds": 82.14660670002922,
+      "process_cpu_seconds": 80.265625
+    },
+    {
+      "position_id": "local-ply-18",
+      "source_game_id": "local-seed-31",
+      "profile": "local_fixture",
+      "split": "development",
+      "root_action_ids": [
+        "((12, 11, 'T', False), (12, 12, 'I', False), (12, 13, 'R', False), (12, 14, 'L', False))",
+        "((12, 11, 'T', False), (12, 12, 'I', False), (12, 13, 'L', False), (12, 14, 'T', False))",
+        "((10, 13, 'I', False), (11, 13, 'R', False), (12, 13, 'R', False))",
+        "((7, 4, 'I', False), (8, 4, 'R', False), (9, 4, 'L', False))",
+        "((7, 13, 'T', False), (8, 13, 'R', False))",
+        "((0, 14, 'I', False), (1, 14, 'T', False))",
+        "((12, 11, 'T', False), (12, 12, 'I', False), (12, 13, 'L', False))",
+        "((11, 5, 'L', False), (11, 6, 'I', False), (11, 7, 'R', False))",
+        "((9, 6, 'R', False), (10, 6, 'I', False), (11, 6, 'T', False))",
+        "((4, 6, 'T', False), (5, 6, 'I', False))",
+        "((11, 13, 'T', False), (12, 13, 'I', False), (13, 13, 'L', False))",
+        "((11, 13, 'L', False), (12, 13, 'I', False), (13, 13, 'T', False))"
+      ],
+      "root_scores": {
+        "((12, 11, 'T', False), (12, 12, 'I', False), (12, 13, 'R', False), (12, 14, 'L', False))": 14,
+        "((12, 11, 'T', False), (12, 12, 'I', False), (12, 13, 'L', False), (12, 14, 'T', False))": 14,
+        "((10, 13, 'I', False), (11, 13, 'R', False), (12, 13, 'R', False))": 7,
+        "((7, 4, 'I', False), (8, 4, 'R', False), (9, 4, 'L', False))": 7,
+        "((7, 13, 'T', False), (8, 13, 'R', False))": 6,
+        "((0, 14, 'I', False), (1, 14, 'T', False))": 20,
+        "((12, 11, 'T', False), (12, 12, 'I', False), (12, 13, 'L', False))": 12,
+        "((11, 5, 'L', False), (11, 6, 'I', False), (11, 7, 'R', False))": 5,
+        "((9, 6, 'R', False), (10, 6, 'I', False), (11, 6, 'T', False))": 6,
+        "((4, 6, 'T', False), (5, 6, 'I', False))": 16,
+        "((11, 13, 'T', False), (12, 13, 'I', False), (13, 13, 'L', False))": 8,
+        "((11, 13, 'L', False), (12, 13, 'I', False), (13, 13, 'T', False))": 8
+      },
+      "baseline_action": "((7, 4, 'I', False), (8, 4, 'R', False), (9, 4, 'L', False))",
+      "treatment_action": "((12, 11, 'T', False), (12, 12, 'I', False), (12, 13, 'R', False), (12, 14, 'L', False))",
+      "baseline_reference_regret_by_model": {
+        "max_score": 8.488625035310784,
+        "score_top3_uniform": 23.422124905511737,
+        "equity_softmax_all": 15.643666575973231
+      },
+      "treatment_reference_regret_by_model": {
+        "max_score": 0.0,
+        "score_top3_uniform": 0.0,
+        "equity_softmax_all": 0.0
+      },
+      "baseline_worst_case_regret": 23.422124905511737,
+      "treatment_worst_case_regret": 0.0,
+      "paired_loss_delta": -23.422124905511737,
+      "calls": {
+        "baseline": 96,
+        "treatment": 144,
+        "reference": 864
+      },
+      "expected_calls": {
+        "baseline": 96,
+        "treatment": 144,
+        "reference": 864
+      },
+      "baseline_selection_means": {
+        "((12, 11, 'T', False), (12, 12, 'I', False), (12, 13, 'R', False), (12, 14, 'L', False))": -1.165749914944172,
+        "((12, 11, 'T', False), (12, 12, 'I', False), (12, 13, 'L', False), (12, 14, 'T', False))": -18.291999876499176,
+        "((10, 13, 'I', False), (11, 13, 'R', False), (12, 13, 'R', False))": -9.368249855935574,
+        "((7, 4, 'I', False), (8, 4, 'R', False), (9, 4, 'L', False))": -0.8369999304413795,
+        "((7, 13, 'T', False), (8, 13, 'R', False))": -19.200125001370907,
+        "((0, 14, 'I', False), (1, 14, 'T', False))": -6.970124997198582,
+        "((12, 11, 'T', False), (12, 12, 'I', False), (12, 13, 'L', False))": -22.423750042915344,
+        "((11, 5, 'L', False), (11, 6, 'I', False), (11, 7, 'R', False))": -15.436374850571156,
+        "((9, 6, 'R', False), (10, 6, 'I', False), (11, 6, 'T', False))": -13.07237508147955,
+        "((4, 6, 'T', False), (5, 6, 'I', False))": -26.815749645233154,
+        "((11, 13, 'T', False), (12, 13, 'I', False), (13, 13, 'L', False))": -23.615749776363373,
+        "((11, 13, 'L', False), (12, 13, 'I', False), (13, 13, 'T', False))": -16.429000198841095
+      },
+      "treatment_selection_means": {
+        "max_score": {
+          "((12, 11, 'T', False), (12, 12, 'I', False), (12, 13, 'R', False), (12, 14, 'L', False))": -3.4819998741149902,
+          "((12, 11, 'T', False), (12, 12, 'I', False), (12, 13, 'L', False), (12, 14, 'T', False))": 0.5332501828670502,
+          "((10, 13, 'I', False), (11, 13, 'R', False), (12, 13, 'R', False))": -1.734749861061573,
+          "((7, 4, 'I', False), (8, 4, 'R', False), (9, 4, 'L', False))": 3.1077500581741333,
+          "((7, 13, 'T', False), (8, 13, 'R', False))": -20.642500042915344,
+          "((0, 14, 'I', False), (1, 14, 'T', False))": -10.099500179290771,
+          "((12, 11, 'T', False), (12, 12, 'I', False), (12, 13, 'L', False))": 5.060250282287598,
+          "((11, 5, 'L', False), (11, 6, 'I', False), (11, 7, 'R', False))": -11.593000002205372,
+          "((9, 6, 'R', False), (10, 6, 'I', False), (11, 6, 'T', False))": -4.0947499722242355,
+          "((4, 6, 'T', False), (5, 6, 'I', False))": -9.21049976348877,
+          "((11, 13, 'T', False), (12, 13, 'I', False), (13, 13, 'L', False))": -12.368750005960464,
+          "((11, 13, 'L', False), (12, 13, 'I', False), (13, 13, 'T', False))": -15.597500205039978
+        },
+        "score_top3_uniform": {
+          "((12, 11, 'T', False), (12, 12, 'I', False), (12, 13, 'R', False), (12, 14, 'L', False))": 10.964499980211258,
+          "((12, 11, 'T', False), (12, 12, 'I', False), (12, 13, 'L', False), (12, 14, 'T', False))": -4.324499845504761,
+          "((10, 13, 'I', False), (11, 13, 'R', False), (12, 13, 'R', False))": 0.6847500652074814,
+          "((7, 4, 'I', False), (8, 4, 'R', False), (9, 4, 'L', False))": -9.484000191092491,
+          "((7, 13, 'T', False), (8, 13, 'R', False))": -9.561750054359436,
+          "((0, 14, 'I', False), (1, 14, 'T', False))": -13.53849983215332,
+          "((12, 11, 'T', False), (12, 12, 'I', False), (12, 13, 'L', False))": 4.726249948143959,
+          "((11, 5, 'L', False), (11, 6, 'I', False), (11, 7, 'R', False))": -7.096750020980835,
+          "((9, 6, 'R', False), (10, 6, 'I', False), (11, 6, 'T', False))": -19.515999794006348,
+          "((4, 6, 'T', False), (5, 6, 'I', False))": -9.988249778747559,
+          "((11, 13, 'T', False), (12, 13, 'I', False), (13, 13, 'L', False))": -15.69575023651123,
+          "((11, 13, 'L', False), (12, 13, 'I', False), (13, 13, 'T', False))": -20.90225052833557
+        },
+        "equity_softmax_all": {
+          "((12, 11, 'T', False), (12, 12, 'I', False), (12, 13, 'R', False), (12, 14, 'L', False))": 23.847500205039978,
+          "((12, 11, 'T', False), (12, 12, 'I', False), (12, 13, 'L', False), (12, 14, 'T', False))": 6.775500059127808,
+          "((10, 13, 'I', False), (11, 13, 'R', False), (12, 13, 'R', False))": -8.51324987411499,
+          "((7, 4, 'I', False), (8, 4, 'R', False), (9, 4, 'L', False))": -3.4452497512102127,
+          "((7, 13, 'T', False), (8, 13, 'R', False))": -18.40399992465973,
+          "((0, 14, 'I', False), (1, 14, 'T', False))": -12.036499500274658,
+          "((12, 11, 'T', False), (12, 12, 'I', False), (12, 13, 'L', False))": 5.266500174999237,
+          "((11, 5, 'L', False), (11, 6, 'I', False), (11, 7, 'R', False))": -4.568499863147736,
+          "((9, 6, 'R', False), (10, 6, 'I', False), (11, 6, 'T', False))": -3.8945000767707825,
+          "((4, 6, 'T', False), (5, 6, 'I', False))": -11.848499774932861,
+          "((11, 13, 'T', False), (12, 13, 'I', False), (13, 13, 'L', False))": 5.625749915838242,
+          "((11, 13, 'L', False), (12, 13, 'I', False), (13, 13, 'T', False))": -1.4969996213912964
+        }
+      },
+      "reference_means": {
+        "max_score": {
+          "((12, 11, 'T', False), (12, 12, 'I', False), (12, 13, 'R', False), (12, 14, 'L', False))": -1.7309582401067019,
+          "((12, 11, 'T', False), (12, 12, 'I', False), (12, 13, 'L', False), (12, 14, 'T', False))": -11.171916762987772,
+          "((10, 13, 'I', False), (11, 13, 'R', False), (12, 13, 'R', False))": -6.0071249684939785,
+          "((7, 4, 'I', False), (8, 4, 'R', False), (9, 4, 'L', False))": -10.219583275417486,
+          "((7, 13, 'T', False), (8, 13, 'R', False))": -23.718041636049747,
+          "((0, 14, 'I', False), (1, 14, 'T', False))": -2.1825415765245757,
+          "((12, 11, 'T', False), (12, 12, 'I', False), (12, 13, 'L', False))": -12.02612500389417,
+          "((11, 5, 'L', False), (11, 6, 'I', False), (11, 7, 'R', False))": -4.558333329235514,
+          "((9, 6, 'R', False), (10, 6, 'I', False), (11, 6, 'T', False))": -13.688708208501339,
+          "((4, 6, 'T', False), (5, 6, 'I', False))": -31.075166672468185,
+          "((11, 13, 'T', False), (12, 13, 'I', False), (13, 13, 'L', False))": -17.89445829577744,
+          "((11, 13, 'L', False), (12, 13, 'I', False), (13, 13, 'T', False))": -15.729458366831144
+        },
+        "score_top3_uniform": {
+          "((12, 11, 'T', False), (12, 12, 'I', False), (12, 13, 'R', False), (12, 14, 'L', False))": 11.61795844261845,
+          "((12, 11, 'T', False), (12, 12, 'I', False), (12, 13, 'L', False), (12, 14, 'T', False))": -4.607750156273444,
+          "((10, 13, 'I', False), (11, 13, 'R', False), (12, 13, 'R', False))": 0.6790000225106875,
+          "((7, 4, 'I', False), (8, 4, 'R', False), (9, 4, 'L', False))": -11.804166462893287,
+          "((7, 13, 'T', False), (8, 13, 'R', False))": -20.134833298623562,
+          "((0, 14, 'I', False), (1, 14, 'T', False))": -6.888374924659729,
+          "((12, 11, 'T', False), (12, 12, 'I', False), (12, 13, 'L', False))": -1.4899999822179477,
+          "((11, 5, 'L', False), (11, 6, 'I', False), (11, 7, 'R', False))": -11.60537489069005,
+          "((9, 6, 'R', False), (10, 6, 'I', False), (11, 6, 'T', False))": -9.649791687726974,
+          "((4, 6, 'T', False), (5, 6, 'I', False))": -18.226999749739964,
+          "((11, 13, 'T', False), (12, 13, 'I', False), (13, 13, 'L', False))": -9.011874968806902,
+          "((11, 13, 'L', False), (12, 13, 'I', False), (13, 13, 'T', False))": -7.511208231250445
+        },
+        "equity_softmax_all": {
+          "((12, 11, 'T', False), (12, 12, 'I', False), (12, 13, 'R', False), (12, 14, 'L', False))": 12.28008333655695,
+          "((12, 11, 'T', False), (12, 12, 'I', False), (12, 13, 'L', False), (12, 14, 'T', False))": 1.6882916862765949,
+          "((10, 13, 'I', False), (11, 13, 'R', False), (12, 13, 'R', False))": 6.105249998470147,
+          "((7, 4, 'I', False), (8, 4, 'R', False), (9, 4, 'L', False))": -3.3635832394162812,
+          "((7, 13, 'T', False), (8, 13, 'R', False))": -13.911208341519037,
+          "((0, 14, 'I', False), (1, 14, 'T', False))": 1.7026250312725704,
+          "((12, 11, 'T', False), (12, 12, 'I', False), (12, 13, 'L', False))": -6.60491668432951,
+          "((11, 5, 'L', False), (11, 6, 'I', False), (11, 7, 'R', False))": -3.0078749967118106,
+          "((9, 6, 'R', False), (10, 6, 'I', False), (11, 6, 'T', False))": -2.7039999638994536,
+          "((4, 6, 'T', False), (5, 6, 'I', False))": -23.07729162275791,
+          "((11, 13, 'T', False), (12, 13, 'I', False), (13, 13, 'L', False))": -0.6779167428612709,
+          "((11, 13, 'L', False), (12, 13, 'I', False), (13, 13, 'T', False))": -10.219291579599181
+        }
+      },
+      "wall_seconds": 23.30285600014031,
+      "process_cpu_seconds": 22.71875
+    }
+  ],
+  "parallel_rows": [
+    {
+      "position_id": "local-ply-0",
+      "source_game_id": "local-seed-31",
+      "profile": "local_fixture",
+      "split": "development",
+      "root_action_ids": [
+        "((7, 3, 'D', False), (7, 4, 'O', False), (7, 5, 'U', False), (7, 6, 'L', False), (7, 7, 'A', False))",
+        "((3, 7, 'D', False), (4, 7, 'O', False), (5, 7, 'U', False), (6, 7, 'L', False), (7, 7, 'A', False))",
+        "((7, 7, 'A', False), (8, 7, 'L', False), (9, 7, 'O', False), (10, 7, 'U', False), (11, 7, 'D', False))",
+        "((7, 7, 'A', False), (7, 8, 'L', False), (7, 9, 'O', False), (7, 10, 'U', False), (7, 11, 'D', False))",
+        "((7, 7, 'D', False), (8, 7, 'O', False), (9, 7, 'U', False), (10, 7, 'L', False), (11, 7, 'A', False))",
+        "((7, 7, 'D', False), (7, 8, 'O', False), (7, 9, 'U', False), (7, 10, 'L', False), (7, 11, 'A', False))",
+        "((7, 3, 'A', False), (7, 4, 'L', False), (7, 5, 'O', False), (7, 6, 'U', False), (7, 7, 'D', False))",
+        "((3, 7, 'A', False), (4, 7, 'L', False), (5, 7, 'O', False), (6, 7, 'U', False), (7, 7, 'D', False))",
+        "((7, 6, 'D', False), (7, 7, 'O', False), (7, 8, 'U', False), (7, 9, 'L', False), (7, 10, 'A', False))",
+        "((7, 5, 'D', False), (7, 6, 'O', False), (7, 7, 'U', False), (7, 8, 'L', False), (7, 9, 'A', False))",
+        "((7, 4, 'D', False), (7, 5, 'O', False), (7, 6, 'U', False), (7, 7, 'L', False), (7, 8, 'A', False))",
+        "((6, 7, 'D', False), (7, 7, 'O', False), (8, 7, 'U', False), (9, 7, 'L', False), (10, 7, 'A', False))"
+      ],
+      "root_scores": {
+        "((7, 3, 'D', False), (7, 4, 'O', False), (7, 5, 'U', False), (7, 6, 'L', False), (7, 7, 'A', False))": 16,
+        "((3, 7, 'D', False), (4, 7, 'O', False), (5, 7, 'U', False), (6, 7, 'L', False), (7, 7, 'A', False))": 16,
+        "((7, 7, 'A', False), (8, 7, 'L', False), (9, 7, 'O', False), (10, 7, 'U', False), (11, 7, 'D', False))": 16,
+        "((7, 7, 'A', False), (7, 8, 'L', False), (7, 9, 'O', False), (7, 10, 'U', False), (7, 11, 'D', False))": 16,
+        "((7, 7, 'D', False), (8, 7, 'O', False), (9, 7, 'U', False), (10, 7, 'L', False), (11, 7, 'A', False))": 14,
+        "((7, 7, 'D', False), (7, 8, 'O', False), (7, 9, 'U', False), (7, 10, 'L', False), (7, 11, 'A', False))": 14,
+        "((7, 3, 'A', False), (7, 4, 'L', False), (7, 5, 'O', False), (7, 6, 'U', False), (7, 7, 'D', False))": 14,
+        "((3, 7, 'A', False), (4, 7, 'L', False), (5, 7, 'O', False), (6, 7, 'U', False), (7, 7, 'D', False))": 14,
+        "((7, 6, 'D', False), (7, 7, 'O', False), (7, 8, 'U', False), (7, 9, 'L', False), (7, 10, 'A', False))": 12,
+        "((7, 5, 'D', False), (7, 6, 'O', False), (7, 7, 'U', False), (7, 8, 'L', False), (7, 9, 'A', False))": 12,
+        "((7, 4, 'D', False), (7, 5, 'O', False), (7, 6, 'U', False), (7, 7, 'L', False), (7, 8, 'A', False))": 12,
+        "((6, 7, 'D', False), (7, 7, 'O', False), (8, 7, 'U', False), (9, 7, 'L', False), (10, 7, 'A', False))": 12
+      },
+      "baseline_action": "((7, 7, 'A', False), (8, 7, 'L', False), (9, 7, 'O', False), (10, 7, 'U', False), (11, 7, 'D', False))",
+      "treatment_action": "((7, 7, 'A', False), (8, 7, 'L', False), (9, 7, 'O', False), (10, 7, 'U', False), (11, 7, 'D', False))",
+      "baseline_reference_regret_by_model": {
+        "max_score": 5.300250043471655,
+        "score_top3_uniform": 4.75791664545735,
+        "equity_softmax_all": 0.0
+      },
+      "treatment_reference_regret_by_model": {
+        "max_score": 5.300250043471655,
+        "score_top3_uniform": 4.75791664545735,
+        "equity_softmax_all": 0.0
+      },
+      "baseline_worst_case_regret": 5.300250043471655,
+      "treatment_worst_case_regret": 5.300250043471655,
+      "paired_loss_delta": 0.0,
+      "calls": {
+        "baseline": 96,
+        "treatment": 144,
+        "reference": 864
+      },
+      "expected_calls": {
+        "baseline": 96,
+        "treatment": 144,
+        "reference": 864
+      },
+      "baseline_selection_means": {
+        "((7, 3, 'D', False), (7, 4, 'O', False), (7, 5, 'U', False), (7, 6, 'L', False), (7, 7, 'A', False))": 19.853875041007996,
+        "((3, 7, 'D', False), (4, 7, 'O', False), (5, 7, 'U', False), (6, 7, 'L', False), (7, 7, 'A', False))": 15.695999950170517,
+        "((7, 7, 'A', False), (8, 7, 'L', False), (9, 7, 'O', False), (10, 7, 'U', False), (11, 7, 'D', False))": 19.993500009179115,
+        "((7, 7, 'A', False), (7, 8, 'L', False), (7, 9, 'O', False), (7, 10, 'U', False), (7, 11, 'D', False))": 19.789374887943268,
+        "((7, 7, 'D', False), (8, 7, 'O', False), (9, 7, 'U', False), (10, 7, 'L', False), (11, 7, 'A', False))": -6.493500009179115,
+        "((7, 7, 'D', False), (7, 8, 'O', False), (7, 9, 'U', False), (7, 10, 'L', False), (7, 11, 'A', False))": 7.942750040208921,
+        "((7, 3, 'A', False), (7, 4, 'L', False), (7, 5, 'O', False), (7, 6, 'U', False), (7, 7, 'D', False))": 10.622874975204468,
+        "((3, 7, 'A', False), (4, 7, 'L', False), (5, 7, 'O', False), (6, 7, 'U', False), (7, 7, 'D', False))": 12.691250056028366,
+        "((7, 6, 'D', False), (7, 7, 'O', False), (7, 8, 'U', False), (7, 9, 'L', False), (7, 10, 'A', False))": 11.923875108361244,
+        "((7, 5, 'D', False), (7, 6, 'O', False), (7, 7, 'U', False), (7, 8, 'L', False), (7, 9, 'A', False))": 14.482625059783459,
+        "((7, 4, 'D', False), (7, 5, 'O', False), (7, 6, 'U', False), (7, 7, 'L', False), (7, 8, 'A', False))": 7.043249987065792,
+        "((6, 7, 'D', False), (7, 7, 'O', False), (8, 7, 'U', False), (9, 7, 'L', False), (10, 7, 'A', False))": 15.59837500937283
+      },
+      "treatment_selection_means": {
+        "max_score": {
+          "((7, 3, 'D', False), (7, 4, 'O', False), (7, 5, 'U', False), (7, 6, 'L', False), (7, 7, 'A', False))": 6.5012500286102295,
+          "((3, 7, 'D', False), (4, 7, 'O', False), (5, 7, 'U', False), (6, 7, 'L', False), (7, 7, 'A', False))": 36.42675006389618,
+          "((7, 7, 'A', False), (8, 7, 'L', False), (9, 7, 'O', False), (10, 7, 'U', False), (11, 7, 'D', False))": 24.913749992847443,
+          "((7, 7, 'A', False), (7, 8, 'L', False), (7, 9, 'O', False), (7, 10, 'U', False), (7, 11, 'D', False))": 19.797250106930733,
+          "((7, 7, 'D', False), (8, 7, 'O', False), (9, 7, 'U', False), (10, 7, 'L', False), (11, 7, 'A', False))": 41.75399997830391,
+          "((7, 7, 'D', False), (7, 8, 'O', False), (7, 9, 'U', False), (7, 10, 'L', False), (7, 11, 'A', False))": 20.69700003042817,
+          "((7, 3, 'A', False), (7, 4, 'L', False), (7, 5, 'O', False), (7, 6, 'U', False), (7, 7, 'D', False))": 38.80799999833107,
+          "((3, 7, 'A', False), (4, 7, 'L', False), (5, 7, 'O', False), (6, 7, 'U', False), (7, 7, 'D', False))": 13.189499825239182,
+          "((7, 6, 'D', False), (7, 7, 'O', False), (7, 8, 'U', False), (7, 9, 'L', False), (7, 10, 'A', False))": 6.057249985635281,
+          "((7, 5, 'D', False), (7, 6, 'O', False), (7, 7, 'U', False), (7, 8, 'L', False), (7, 9, 'A', False))": 8.285500068217516,
+          "((7, 4, 'D', False), (7, 5, 'O', False), (7, 6, 'U', False), (7, 7, 'L', False), (7, 8, 'A', False))": 40.04950001835823,
+          "((6, 7, 'D', False), (7, 7, 'O', False), (8, 7, 'U', False), (9, 7, 'L', False), (10, 7, 'A', False))": 19.887249991297722
+        },
+        "score_top3_uniform": {
+          "((7, 3, 'D', False), (7, 4, 'O', False), (7, 5, 'U', False), (7, 6, 'L', False), (7, 7, 'A', False))": 36.08024990558624,
+          "((3, 7, 'D', False), (4, 7, 'O', False), (5, 7, 'U', False), (6, 7, 'L', False), (7, 7, 'A', False))": 19.543250039219856,
+          "((7, 7, 'A', False), (8, 7, 'L', False), (9, 7, 'O', False), (10, 7, 'U', False), (11, 7, 'D', False))": 34.073999747633934,
+          "((7, 7, 'A', False), (7, 8, 'L', False), (7, 9, 'O', False), (7, 10, 'U', False), (7, 11, 'D', False))": 30.485000014305115,
+          "((7, 7, 'D', False), (8, 7, 'O', False), (9, 7, 'U', False), (10, 7, 'L', False), (11, 7, 'A', False))": 32.48275002837181,
+          "((7, 7, 'D', False), (7, 8, 'O', False), (7, 9, 'U', False), (7, 10, 'L', False), (7, 11, 'A', False))": 32.47950002551079,
+          "((7, 3, 'A', False), (7, 4, 'L', False), (7, 5, 'O', False), (7, 6, 'U', False), (7, 7, 'D', False))": 14.192499905824661,
+          "((3, 7, 'A', False), (4, 7, 'L', False), (5, 7, 'O', False), (6, 7, 'U', False), (7, 7, 'D', False))": 30.107000082731247,
+          "((7, 6, 'D', False), (7, 7, 'O', False), (7, 8, 'U', False), (7, 9, 'L', False), (7, 10, 'A', False))": 45.93400001525879,
+          "((7, 5, 'D', False), (7, 6, 'O', False), (7, 7, 'U', False), (7, 8, 'L', False), (7, 9, 'A', False))": 8.136500164866447,
+          "((7, 4, 'D', False), (7, 5, 'O', False), (7, 6, 'U', False), (7, 7, 'L', False), (7, 8, 'A', False))": 29.35599998384714,
+          "((6, 7, 'D', False), (7, 7, 'O', False), (8, 7, 'U', False), (9, 7, 'L', False), (10, 7, 'A', False))": 11.488249991089106
+        },
+        "equity_softmax_all": {
+          "((7, 3, 'D', False), (7, 4, 'O', False), (7, 5, 'U', False), (7, 6, 'L', False), (7, 7, 'A', False))": 34.91374997794628,
+          "((3, 7, 'D', False), (4, 7, 'O', False), (5, 7, 'U', False), (6, 7, 'L', False), (7, 7, 'A', False))": 23.521000027656555,
+          "((7, 7, 'A', False), (8, 7, 'L', False), (9, 7, 'O', False), (10, 7, 'U', False), (11, 7, 'D', False))": 45.86800003051758,
+          "((7, 7, 'A', False), (7, 8, 'L', False), (7, 9, 'O', False), (7, 10, 'U', False), (7, 11, 'D', False))": 46.36750012636185,
+          "((7, 7, 'D', False), (8, 7, 'O', False), (9, 7, 'U', False), (10, 7, 'L', False), (11, 7, 'A', False))": 18.75949999690056,
+          "((7, 7, 'D', False), (7, 8, 'O', False), (7, 9, 'U', False), (7, 10, 'L', False), (7, 11, 'A', False))": 37.42199990153313,
+          "((7, 3, 'A', False), (7, 4, 'L', False), (7, 5, 'O', False), (7, 6, 'U', False), (7, 7, 'D', False))": 46.226250022649765,
+          "((3, 7, 'A', False), (4, 7, 'L', False), (5, 7, 'O', False), (6, 7, 'U', False), (7, 7, 'D', False))": 22.69125008583069,
+          "((7, 6, 'D', False), (7, 7, 'O', False), (7, 8, 'U', False), (7, 9, 'L', False), (7, 10, 'A', False))": 57.600500002503395,
+          "((7, 5, 'D', False), (7, 6, 'O', False), (7, 7, 'U', False), (7, 8, 'L', False), (7, 9, 'A', False))": 19.768250063061714,
+          "((7, 4, 'D', False), (7, 5, 'O', False), (7, 6, 'U', False), (7, 7, 'L', False), (7, 8, 'A', False))": 18.749250024557114,
+          "((6, 7, 'D', False), (7, 7, 'O', False), (8, 7, 'U', False), (9, 7, 'L', False), (10, 7, 'A', False))": 10.493250254541636
+        }
+      },
+      "reference_means": {
+        "max_score": {
+          "((7, 3, 'D', False), (7, 4, 'O', False), (7, 5, 'U', False), (7, 6, 'L', False), (7, 7, 'A', False))": 9.737833365797997,
+          "((3, 7, 'D', False), (4, 7, 'O', False), (5, 7, 'U', False), (6, 7, 'L', False), (7, 7, 'A', False))": 13.284249989005426,
+          "((7, 7, 'A', False), (8, 7, 'L', False), (9, 7, 'O', False), (10, 7, 'U', False), (11, 7, 'D', False))": 12.767791646222273,
+          "((7, 7, 'A', False), (7, 8, 'L', False), (7, 9, 'O', False), (7, 10, 'U', False), (7, 11, 'D', False))": 14.05645832667748,
+          "((7, 7, 'D', False), (8, 7, 'O', False), (9, 7, 'U', False), (10, 7, 'L', False), (11, 7, 'A', False))": 2.6257916763424873,
+          "((7, 7, 'D', False), (7, 8, 'O', False), (7, 9, 'U', False), (7, 10, 'L', False), (7, 11, 'A', False))": 18.068041689693928,
+          "((7, 3, 'A', False), (7, 4, 'L', False), (7, 5, 'O', False), (7, 6, 'U', False), (7, 7, 'D', False))": 1.3408749972780545,
+          "((3, 7, 'A', False), (4, 7, 'L', False), (5, 7, 'O', False), (6, 7, 'U', False), (7, 7, 'D', False))": 5.285416680077712,
+          "((7, 6, 'D', False), (7, 7, 'O', False), (7, 8, 'U', False), (7, 9, 'L', False), (7, 10, 'A', False))": 8.79200004413724,
+          "((7, 5, 'D', False), (7, 6, 'O', False), (7, 7, 'U', False), (7, 8, 'L', False), (7, 9, 'A', False))": 4.003416647513707,
+          "((7, 4, 'D', False), (7, 5, 'O', False), (7, 6, 'U', False), (7, 7, 'L', False), (7, 8, 'A', False))": 5.33012501647075,
+          "((6, 7, 'D', False), (7, 7, 'O', False), (8, 7, 'U', False), (9, 7, 'L', False), (10, 7, 'A', False))": 0.9472083995739619
+        },
+        "score_top3_uniform": {
+          "((7, 3, 'D', False), (7, 4, 'O', False), (7, 5, 'U', False), (7, 6, 'L', False), (7, 7, 'A', False))": 13.147916659712791,
+          "((3, 7, 'D', False), (4, 7, 'O', False), (5, 7, 'U', False), (6, 7, 'L', False), (7, 7, 'A', False))": 21.308916653196018,
+          "((7, 7, 'A', False), (8, 7, 'L', False), (9, 7, 'O', False), (10, 7, 'U', False), (11, 7, 'D', False))": 16.55100000773867,
+          "((7, 7, 'A', False), (7, 8, 'L', False), (7, 9, 'O', False), (7, 10, 'U', False), (7, 11, 'D', False))": 12.92508335908254,
+          "((7, 7, 'D', False), (8, 7, 'O', False), (9, 7, 'U', False), (10, 7, 'L', False), (11, 7, 'A', False))": 12.079666649301847,
+          "((7, 7, 'D', False), (7, 8, 'O', False), (7, 9, 'U', False), (7, 10, 'L', False), (7, 11, 'A', False))": 3.8448333299408355,
+          "((7, 3, 'A', False), (7, 4, 'L', False), (7, 5, 'O', False), (7, 6, 'U', False), (7, 7, 'D', False))": 16.301333360373974,
+          "((3, 7, 'A', False), (4, 7, 'L', False), (5, 7, 'O', False), (6, 7, 'U', False), (7, 7, 'D', False))": 11.029500011354685,
+          "((7, 6, 'D', False), (7, 7, 'O', False), (7, 8, 'U', False), (7, 9, 'L', False), (7, 10, 'A', False))": 13.273249953985214,
+          "((7, 5, 'D', False), (7, 6, 'O', False), (7, 7, 'U', False), (7, 8, 'L', False), (7, 9, 'A', False))": 10.662125038603941,
+          "((7, 4, 'D', False), (7, 5, 'O', False), (7, 6, 'U', False), (7, 7, 'L', False), (7, 8, 'A', False))": 13.191583273311457,
+          "((6, 7, 'D', False), (7, 7, 'O', False), (8, 7, 'U', False), (9, 7, 'L', False), (10, 7, 'A', False))": 11.516708388924599
+        },
+        "equity_softmax_all": {
+          "((7, 3, 'D', False), (7, 4, 'O', False), (7, 5, 'U', False), (7, 6, 'L', False), (7, 7, 'A', False))": 16.21625001480182,
+          "((3, 7, 'D', False), (4, 7, 'O', False), (5, 7, 'U', False), (6, 7, 'L', False), (7, 7, 'A', False))": 21.914583298688132,
+          "((7, 7, 'A', False), (8, 7, 'L', False), (9, 7, 'O', False), (10, 7, 'U', False), (11, 7, 'D', False))": 25.1577082965523,
+          "((7, 7, 'A', False), (7, 8, 'L', False), (7, 9, 'O', False), (7, 10, 'U', False), (7, 11, 'D', False))": 16.605916673938435,
+          "((7, 7, 'D', False), (8, 7, 'O', False), (9, 7, 'U', False), (10, 7, 'L', False), (11, 7, 'A', False))": 3.809875021378199,
+          "((7, 7, 'D', False), (7, 8, 'O', False), (7, 9, 'U', False), (7, 10, 'L', False), (7, 11, 'A', False))": 11.218833230435848,
+          "((7, 3, 'A', False), (7, 4, 'L', False), (7, 5, 'O', False), (7, 6, 'U', False), (7, 7, 'D', False))": 19.591583353777725,
+          "((3, 7, 'A', False), (4, 7, 'L', False), (5, 7, 'O', False), (6, 7, 'U', False), (7, 7, 'D', False))": 10.630083267887434,
+          "((7, 6, 'D', False), (7, 7, 'O', False), (7, 8, 'U', False), (7, 9, 'L', False), (7, 10, 'A', False))": 7.975041689972083,
+          "((7, 5, 'D', False), (7, 6, 'O', False), (7, 7, 'U', False), (7, 8, 'L', False), (7, 9, 'A', False))": 8.20904172770679,
+          "((7, 4, 'D', False), (7, 5, 'O', False), (7, 6, 'U', False), (7, 7, 'L', False), (7, 8, 'A', False))": 22.35945829252402,
+          "((6, 7, 'D', False), (7, 7, 'O', False), (8, 7, 'U', False), (9, 7, 'L', False), (10, 7, 'A', False))": 7.351291696230571
+        }
+      },
+      "wall_seconds": 40.746844300068915,
+      "process_cpu_seconds": 39.75
+    },
+    {
+      "position_id": "local-ply-6",
+      "source_game_id": "local-seed-31",
+      "profile": "local_fixture",
+      "split": "development",
+      "root_action_ids": [
+        "((2, 10, 'V', False), (3, 10, 'I', False), (4, 10, 'D', False), (5, 10, 'E', False))",
+        "((4, 10, 'V', False), (4, 12, 'U', False))",
+        "((1, 10, 'V', False), (2, 10, 'I', False), (3, 10, 'E', False), (4, 10, 'D', False))",
+        "((4, 8, 'U', False), (4, 9, 'V', False), (4, 10, 'E', False))",
+        "((12, 11, 'D', False), (12, 12, 'U', False), (12, 13, 'I', False))",
+        "((2, 10, 'V', False), (3, 10, 'I', False), (4, 10, 'D', False))",
+        "((1, 12, 'V', False), (2, 12, 'I', False), (3, 12, 'E', False), (4, 12, 'D', False))",
+        "((12, 11, 'D', False), (12, 12, 'I', False), (12, 13, 'V', False), (12, 14, 'E', False))",
+        "((12, 11, 'D', False), (12, 12, 'E', False), (12, 13, 'V', False), (12, 14, 'I', False))",
+        "((11, 12, 'D', False), (12, 12, 'U', False), (13, 12, 'I', False))",
+        "((0, 12, 'V', False), (1, 12, 'I', False), (2, 12, 'D', False), (3, 12, 'E', False))",
+        "((0, 12, 'D', False), (1, 12, 'I', False), (2, 12, 'V', False), (3, 12, 'E', False))"
+      ],
+      "root_scores": {
+        "((2, 10, 'V', False), (3, 10, 'I', False), (4, 10, 'D', False), (5, 10, 'E', False))": 31,
+        "((4, 10, 'V', False), (4, 12, 'U', False))": 12,
+        "((1, 10, 'V', False), (2, 10, 'I', False), (3, 10, 'E', False), (4, 10, 'D', False))": 27,
+        "((4, 8, 'U', False), (4, 9, 'V', False), (4, 10, 'E', False))": 14,
+        "((12, 11, 'D', False), (12, 12, 'U', False), (12, 13, 'I', False))": 15,
+        "((2, 10, 'V', False), (3, 10, 'I', False), (4, 10, 'D', False))": 25,
+        "((1, 12, 'V', False), (2, 12, 'I', False), (3, 12, 'E', False), (4, 12, 'D', False))": 24,
+        "((12, 11, 'D', False), (12, 12, 'I', False), (12, 13, 'V', False), (12, 14, 'E', False))": 23,
+        "((12, 11, 'D', False), (12, 12, 'E', False), (12, 13, 'V', False), (12, 14, 'I', False))": 23,
+        "((11, 12, 'D', False), (12, 12, 'U', False), (13, 12, 'I', False))": 12,
+        "((0, 12, 'V', False), (1, 12, 'I', False), (2, 12, 'D', False), (3, 12, 'E', False))": 21,
+        "((0, 12, 'D', False), (1, 12, 'I', False), (2, 12, 'V', False), (3, 12, 'E', False))": 21
+      },
+      "baseline_action": "((4, 10, 'V', False), (4, 12, 'U', False))",
+      "treatment_action": "((4, 8, 'U', False), (4, 9, 'V', False), (4, 10, 'E', False))",
+      "baseline_reference_regret_by_model": {
+        "max_score": 0.0,
+        "score_top3_uniform": 8.566374896715086,
+        "equity_softmax_all": 0.0
+      },
+      "treatment_reference_regret_by_model": {
+        "max_score": 3.660208343528211,
+        "score_top3_uniform": 12.45774994790554,
+        "equity_softmax_all": 5.93162502348423
+      },
+      "baseline_worst_case_regret": 8.566374896715086,
+      "treatment_worst_case_regret": 12.45774994790554,
+      "paired_loss_delta": 3.8913750511904546,
+      "calls": {
+        "baseline": 96,
+        "treatment": 144,
+        "reference": 864
+      },
+      "expected_calls": {
+        "baseline": 96,
+        "treatment": 144,
+        "reference": 864
+      },
+      "baseline_selection_means": {
+        "((2, 10, 'V', False), (3, 10, 'I', False), (4, 10, 'D', False), (5, 10, 'E', False))": 21.53012488782406,
+        "((4, 10, 'V', False), (4, 12, 'U', False))": 30.776750028133392,
+        "((1, 10, 'V', False), (2, 10, 'I', False), (3, 10, 'E', False), (4, 10, 'D', False))": -1.4020000994205475,
+        "((4, 8, 'U', False), (4, 9, 'V', False), (4, 10, 'E', False))": 4.005374934524298,
+        "((12, 11, 'D', False), (12, 12, 'U', False), (12, 13, 'I', False))": 2.774374975822866,
+        "((2, 10, 'V', False), (3, 10, 'I', False), (4, 10, 'D', False))": -10.261749982833862,
+        "((1, 12, 'V', False), (2, 12, 'I', False), (3, 12, 'E', False), (4, 12, 'D', False))": -9.856875121593475,
+        "((12, 11, 'D', False), (12, 12, 'I', False), (12, 13, 'V', False), (12, 14, 'E', False))": -8.955875128507614,
+        "((12, 11, 'D', False), (12, 12, 'E', False), (12, 13, 'V', False), (12, 14, 'I', False))": -13.971500277519226,
+        "((11, 12, 'D', False), (12, 12, 'U', False), (13, 12, 'I', False))": -7.638000041246414,
+        "((0, 12, 'V', False), (1, 12, 'I', False), (2, 12, 'D', False), (3, 12, 'E', False))": -1.3423753380775452,
+        "((0, 12, 'D', False), (1, 12, 'I', False), (2, 12, 'V', False), (3, 12, 'E', False))": 7.092125058174133
+      },
+      "treatment_selection_means": {
+        "max_score": {
+          "((2, 10, 'V', False), (3, 10, 'I', False), (4, 10, 'D', False), (5, 10, 'E', False))": 31.81725001335144,
+          "((4, 10, 'V', False), (4, 12, 'U', False))": 15.605499789118767,
+          "((1, 10, 'V', False), (2, 10, 'I', False), (3, 10, 'E', False), (4, 10, 'D', False))": -1.8750001192092896,
+          "((4, 8, 'U', False), (4, 9, 'V', False), (4, 10, 'E', False))": 22.285999916493893,
+          "((12, 11, 'D', False), (12, 12, 'U', False), (12, 13, 'I', False))": 19.730500319972634,
+          "((2, 10, 'V', False), (3, 10, 'I', False), (4, 10, 'D', False))": 8.433500051498413,
+          "((1, 12, 'V', False), (2, 12, 'I', False), (3, 12, 'E', False), (4, 12, 'D', False))": -11.441499829292297,
+          "((12, 11, 'D', False), (12, 12, 'I', False), (12, 13, 'V', False), (12, 14, 'E', False))": 7.46649968624115,
+          "((12, 11, 'D', False), (12, 12, 'E', False), (12, 13, 'V', False), (12, 14, 'I', False))": -9.260749846696854,
+          "((11, 12, 'D', False), (12, 12, 'U', False), (13, 12, 'I', False))": 2.4870001077651978,
+          "((0, 12, 'V', False), (1, 12, 'I', False), (2, 12, 'D', False), (3, 12, 'E', False))": 12.076250076293945,
+          "((0, 12, 'D', False), (1, 12, 'I', False), (2, 12, 'V', False), (3, 12, 'E', False))": -12.283500015735626
+        },
+        "score_top3_uniform": {
+          "((2, 10, 'V', False), (3, 10, 'I', False), (4, 10, 'D', False), (5, 10, 'E', False))": 10.317249774932861,
+          "((4, 10, 'V', False), (4, 12, 'U', False))": 40.198249995708466,
+          "((1, 10, 'V', False), (2, 10, 'I', False), (3, 10, 'E', False), (4, 10, 'D', False))": 3.9587501287460327,
+          "((4, 8, 'U', False), (4, 9, 'V', False), (4, 10, 'E', False))": 29.115250010043383,
+          "((12, 11, 'D', False), (12, 12, 'U', False), (12, 13, 'I', False))": 5.897000074386597,
+          "((2, 10, 'V', False), (3, 10, 'I', False), (4, 10, 'D', False))": 12.753249764442444,
+          "((1, 12, 'V', False), (2, 12, 'I', False), (3, 12, 'E', False), (4, 12, 'D', False))": -10.66325044631958,
+          "((12, 11, 'D', False), (12, 12, 'I', False), (12, 13, 'V', False), (12, 14, 'E', False))": -2.493250072002411,
+          "((12, 11, 'D', False), (12, 12, 'E', False), (12, 13, 'V', False), (12, 14, 'I', False))": 18.441250205039978,
+          "((11, 12, 'D', False), (12, 12, 'U', False), (13, 12, 'I', False))": 0.8334999829530716,
+          "((0, 12, 'V', False), (1, 12, 'I', False), (2, 12, 'D', False), (3, 12, 'E', False))": 20.217750012874603,
+          "((0, 12, 'D', False), (1, 12, 'I', False), (2, 12, 'V', False), (3, 12, 'E', False))": 7.902500033378601
+        },
+        "equity_softmax_all": {
+          "((2, 10, 'V', False), (3, 10, 'I', False), (4, 10, 'D', False), (5, 10, 'E', False))": 37.729499995708466,
+          "((4, 10, 'V', False), (4, 12, 'U', False))": 24.217499911785126,
+          "((1, 10, 'V', False), (2, 10, 'I', False), (3, 10, 'E', False), (4, 10, 'D', False))": 20.34725034236908,
+          "((4, 8, 'U', False), (4, 9, 'V', False), (4, 10, 'E', False))": 26.47274984419346,
+          "((12, 11, 'D', False), (12, 12, 'U', False), (12, 13, 'I', False))": 37.05025005340576,
+          "((2, 10, 'V', False), (3, 10, 'I', False), (4, 10, 'D', False))": 24.23425017669797,
+          "((1, 12, 'V', False), (2, 12, 'I', False), (3, 12, 'E', False), (4, 12, 'D', False))": -8.886500418186188,
+          "((12, 11, 'D', False), (12, 12, 'I', False), (12, 13, 'V', False), (12, 14, 'E', False))": 0.27699971199035645,
+          "((12, 11, 'D', False), (12, 12, 'E', False), (12, 13, 'V', False), (12, 14, 'I', False))": -4.7727497816085815,
+          "((11, 12, 'D', False), (12, 12, 'U', False), (13, 12, 'I', False))": 17.408250078558922,
+          "((0, 12, 'V', False), (1, 12, 'I', False), (2, 12, 'D', False), (3, 12, 'E', False))": 9.127250075340271,
+          "((0, 12, 'D', False), (1, 12, 'I', False), (2, 12, 'V', False), (3, 12, 'E', False))": 4.357249513268471
+        }
+      },
+      "reference_means": {
+        "max_score": {
+          "((2, 10, 'V', False), (3, 10, 'I', False), (4, 10, 'D', False), (5, 10, 'E', False))": 19.970458294264972,
+          "((4, 10, 'V', False), (4, 12, 'U', False))": 32.27599994838238,
+          "((1, 10, 'V', False), (2, 10, 'I', False), (3, 10, 'E', False), (4, 10, 'D', False))": 5.8865832686424255,
+          "((4, 8, 'U', False), (4, 9, 'V', False), (4, 10, 'E', False))": 28.615791604854167,
+          "((12, 11, 'D', False), (12, 12, 'U', False), (12, 13, 'I', False))": 9.498083349938193,
+          "((2, 10, 'V', False), (3, 10, 'I', False), (4, 10, 'D', False))": 4.480999832352002,
+          "((1, 12, 'V', False), (2, 12, 'I', False), (3, 12, 'E', False), (4, 12, 'D', False))": -0.8384165366490682,
+          "((12, 11, 'D', False), (12, 12, 'I', False), (12, 13, 'V', False), (12, 14, 'E', False))": -0.30570833881696063,
+          "((12, 11, 'D', False), (12, 12, 'E', False), (12, 13, 'V', False), (12, 14, 'I', False))": 3.264499980956316,
+          "((11, 12, 'D', False), (12, 12, 'U', False), (13, 12, 'I', False))": 8.68162502348423,
+          "((0, 12, 'V', False), (1, 12, 'I', False), (2, 12, 'D', False), (3, 12, 'E', False))": -7.760916678234935,
+          "((0, 12, 'D', False), (1, 12, 'I', False), (2, 12, 'V', False), (3, 12, 'E', False))": -3.5113332519928613
+        },
+        "score_top3_uniform": {
+          "((2, 10, 'V', False), (3, 10, 'I', False), (4, 10, 'D', False), (5, 10, 'E', False))": 37.36337488889694,
+          "((4, 10, 'V', False), (4, 12, 'U', False))": 28.796999992181856,
+          "((1, 10, 'V', False), (2, 10, 'I', False), (3, 10, 'E', False), (4, 10, 'D', False))": 12.219958191116651,
+          "((4, 8, 'U', False), (4, 9, 'V', False), (4, 10, 'E', False))": 24.9056249409914,
+          "((12, 11, 'D', False), (12, 12, 'U', False), (12, 13, 'I', False))": 12.96520831156522,
+          "((2, 10, 'V', False), (3, 10, 'I', False), (4, 10, 'D', False))": 6.81341652572155,
+          "((1, 12, 'V', False), (2, 12, 'I', False), (3, 12, 'E', False), (4, 12, 'D', False))": 3.8004999607801437,
+          "((12, 11, 'D', False), (12, 12, 'I', False), (12, 13, 'V', False), (12, 14, 'E', False))": -1.3539582987626393,
+          "((12, 11, 'D', False), (12, 12, 'E', False), (12, 13, 'V', False), (12, 14, 'I', False))": -0.7244167644530535,
+          "((11, 12, 'D', False), (12, 12, 'U', False), (13, 12, 'I', False))": 10.635125007169941,
+          "((0, 12, 'V', False), (1, 12, 'I', False), (2, 12, 'D', False), (3, 12, 'E', False))": 9.451374972860018,
+          "((0, 12, 'D', False), (1, 12, 'I', False), (2, 12, 'V', False), (3, 12, 'E', False))": 2.6185000985860825
+        },
+        "equity_softmax_all": {
+          "((2, 10, 'V', False), (3, 10, 'I', False), (4, 10, 'D', False), (5, 10, 'E', False))": 30.18600003918012,
+          "((4, 10, 'V', False), (4, 12, 'U', False))": 38.11374998589357,
+          "((1, 10, 'V', False), (2, 10, 'I', False), (3, 10, 'E', False), (4, 10, 'D', False))": 18.222874954342842,
+          "((4, 8, 'U', False), (4, 9, 'V', False), (4, 10, 'E', False))": 32.18212496240934,
+          "((12, 11, 'D', False), (12, 12, 'U', False), (12, 13, 'I', False))": 15.707833272404969,
+          "((2, 10, 'V', False), (3, 10, 'I', False), (4, 10, 'D', False))": 11.477166518568993,
+          "((1, 12, 'V', False), (2, 12, 'I', False), (3, 12, 'E', False), (4, 12, 'D', False))": 8.611999854445457,
+          "((12, 11, 'D', False), (12, 12, 'I', False), (12, 13, 'V', False), (12, 14, 'E', False))": 11.004166583220163,
+          "((12, 11, 'D', False), (12, 12, 'E', False), (12, 13, 'V', False), (12, 14, 'I', False))": 6.020124971556167,
+          "((11, 12, 'D', False), (12, 12, 'U', False), (13, 12, 'I', False))": 22.416208346684773,
+          "((0, 12, 'V', False), (1, 12, 'I', False), (2, 12, 'D', False), (3, 12, 'E', False))": 2.517291615406672,
+          "((0, 12, 'D', False), (1, 12, 'I', False), (2, 12, 'V', False), (3, 12, 'E', False))": 5.629833210259676
+        }
+      },
+      "wall_seconds": 32.684633400291204,
+      "process_cpu_seconds": 32.03125
+    },
+    {
+      "position_id": "local-ply-12",
+      "source_game_id": "local-seed-31",
+      "profile": "local_fixture",
+      "split": "development",
+      "root_action_ids": [
+        "((1, 13, 'E', False), (2, 13, 'W', False))",
+        "((0, 13, 'W', False), (1, 13, 'I', False), (2, 13, 'G', False))",
+        "((0, 13, 'E', False), (1, 13, 'E', False), (2, 13, 'W', False))",
+        "((0, 13, 'W', False), (1, 13, 'E', False), (2, 13, 'E', False))",
+        "((0, 13, 'W', False), (1, 13, 'E', False))",
+        "((0, 13, 'G', False), (1, 13, 'I', False), (2, 13, 'E', False))",
+        "((0, 13, 'S', False), (1, 13, 'E', False), (2, 13, 'W', False))",
+        "((13, 5, 'W', False), (13, 6, 'E', False))",
+        "((13, 13, 'E', False), (13, 14, 'W', False))",
+        "((11, 13, 'W', False), (12, 13, 'I', False), (13, 13, 'G', False))",
+        "((0, 13, 'G', False), (1, 13, 'I', False))",
+        "((1, 13, 'E', False), (1, 14, 'G', False))"
+      ],
+      "root_scores": {
+        "((1, 13, 'E', False), (2, 13, 'W', False))": 23,
+        "((0, 13, 'W', False), (1, 13, 'I', False), (2, 13, 'G', False))": 25,
+        "((0, 13, 'E', False), (1, 13, 'E', False), (2, 13, 'W', False))": 25,
+        "((0, 13, 'W', False), (1, 13, 'E', False), (2, 13, 'E', False))": 22,
+        "((0, 13, 'W', False), (1, 13, 'E', False))": 18,
+        "((0, 13, 'G', False), (1, 13, 'I', False), (2, 13, 'E', False))": 18,
+        "((0, 13, 'S', False), (1, 13, 'E', False), (2, 13, 'W', False))": 25,
+        "((13, 5, 'W', False), (13, 6, 'E', False))": 15,
+        "((13, 13, 'E', False), (13, 14, 'W', False))": 14,
+        "((11, 13, 'W', False), (12, 13, 'I', False), (13, 13, 'G', False))": 16,
+        "((0, 13, 'G', False), (1, 13, 'I', False))": 14,
+        "((1, 13, 'E', False), (1, 14, 'G', False))": 12
+      },
+      "baseline_action": "((13, 5, 'W', False), (13, 6, 'E', False))",
+      "treatment_action": "((0, 13, 'E', False), (1, 13, 'E', False), (2, 13, 'W', False))",
+      "baseline_reference_regret_by_model": {
+        "max_score": 3.8624166647593157,
+        "score_top3_uniform": 9.700125023722649,
+        "equity_softmax_all": 4.776124909520149
+      },
+      "treatment_reference_regret_by_model": {
+        "max_score": 16.626041680574417,
+        "score_top3_uniform": 17.401333332061768,
+        "equity_softmax_all": 3.4834998697042465
+      },
+      "baseline_worst_case_regret": 9.700125023722649,
+      "treatment_worst_case_regret": 17.401333332061768,
+      "paired_loss_delta": 7.701208308339119,
+      "calls": {
+        "baseline": 96,
+        "treatment": 144,
+        "reference": 864
+      },
+      "expected_calls": {
+        "baseline": 96,
+        "treatment": 144,
+        "reference": 864
+      },
+      "baseline_selection_means": {
+        "((1, 13, 'E', False), (2, 13, 'W', False))": 36.49700000882149,
+        "((0, 13, 'W', False), (1, 13, 'I', False), (2, 13, 'G', False))": 57.55274999141693,
+        "((0, 13, 'E', False), (1, 13, 'E', False), (2, 13, 'W', False))": 45.01224994659424,
+        "((0, 13, 'W', False), (1, 13, 'E', False), (2, 13, 'E', False))": 35.78375005722046,
+        "((0, 13, 'W', False), (1, 13, 'E', False))": 37.57600000500679,
+        "((0, 13, 'G', False), (1, 13, 'I', False), (2, 13, 'E', False))": 30.558124914765358,
+        "((0, 13, 'S', False), (1, 13, 'E', False), (2, 13, 'W', False))": 27.771374940872192,
+        "((13, 5, 'W', False), (13, 6, 'E', False))": 60.04587500169873,
+        "((13, 13, 'E', False), (13, 14, 'W', False))": 38.595624938607216,
+        "((11, 13, 'W', False), (12, 13, 'I', False), (13, 13, 'G', False))": 50.27062499523163,
+        "((0, 13, 'G', False), (1, 13, 'I', False))": 46.31099995970726,
+        "((1, 13, 'E', False), (1, 14, 'G', False))": 25.978125017136335
+      },
+      "treatment_selection_means": {
+        "max_score": {
+          "((1, 13, 'E', False), (2, 13, 'W', False))": 41.528999984264374,
+          "((0, 13, 'W', False), (1, 13, 'I', False), (2, 13, 'G', False))": 58.6525000333786,
+          "((0, 13, 'E', False), (1, 13, 'E', False), (2, 13, 'W', False))": 59.09649991989136,
+          "((0, 13, 'W', False), (1, 13, 'E', False), (2, 13, 'E', False))": 66.0,
+          "((0, 13, 'W', False), (1, 13, 'E', False))": 37.65574997663498,
+          "((0, 13, 'G', False), (1, 13, 'I', False), (2, 13, 'E', False))": 69.0,
+          "((0, 13, 'S', False), (1, 13, 'E', False), (2, 13, 'W', False))": 74.06575000286102,
+          "((13, 5, 'W', False), (13, 6, 'E', False))": 68.5,
+          "((13, 13, 'E', False), (13, 14, 'W', False))": 51.32425022125244,
+          "((11, 13, 'W', False), (12, 13, 'I', False), (13, 13, 'G', False))": 66.80375003814697,
+          "((0, 13, 'G', False), (1, 13, 'I', False))": 45.8129999935627,
+          "((1, 13, 'E', False), (1, 14, 'G', False))": 62.5
+        },
+        "score_top3_uniform": {
+          "((1, 13, 'E', False), (2, 13, 'W', False))": 83.0,
+          "((0, 13, 'W', False), (1, 13, 'I', False), (2, 13, 'G', False))": 61.32874996960163,
+          "((0, 13, 'E', False), (1, 13, 'E', False), (2, 13, 'W', False))": 69.73574984073639,
+          "((0, 13, 'W', False), (1, 13, 'E', False), (2, 13, 'E', False))": 60.17049998044968,
+          "((0, 13, 'W', False), (1, 13, 'E', False))": 51.26000040769577,
+          "((0, 13, 'G', False), (1, 13, 'I', False), (2, 13, 'E', False))": 55.135250091552734,
+          "((0, 13, 'S', False), (1, 13, 'E', False), (2, 13, 'W', False))": 52.42875003814697,
+          "((13, 5, 'W', False), (13, 6, 'E', False))": 55.67699998617172,
+          "((13, 13, 'E', False), (13, 14, 'W', False))": 54.74525022506714,
+          "((11, 13, 'W', False), (12, 13, 'I', False), (13, 13, 'G', False))": 63.5,
+          "((0, 13, 'G', False), (1, 13, 'I', False))": 50.705000042915344,
+          "((1, 13, 'E', False), (1, 14, 'G', False))": 38.94875006377697
+        },
+        "equity_softmax_all": {
+          "((1, 13, 'E', False), (2, 13, 'W', False))": 37.14399999380112,
+          "((0, 13, 'W', False), (1, 13, 'I', False), (2, 13, 'G', False))": 85.72975006699562,
+          "((0, 13, 'E', False), (1, 13, 'E', False), (2, 13, 'W', False))": 83.25,
+          "((0, 13, 'W', False), (1, 13, 'E', False), (2, 13, 'E', False))": 69.71124982833862,
+          "((0, 13, 'W', False), (1, 13, 'E', False))": 76.92699998617172,
+          "((0, 13, 'G', False), (1, 13, 'I', False), (2, 13, 'E', False))": 53.48625001311302,
+          "((0, 13, 'S', False), (1, 13, 'E', False), (2, 13, 'W', False))": 55.25075000524521,
+          "((13, 5, 'W', False), (13, 6, 'E', False))": 70.0,
+          "((13, 13, 'E', False), (13, 14, 'W', False))": 86.0,
+          "((11, 13, 'W', False), (12, 13, 'I', False), (13, 13, 'G', False))": 50.84925000369549,
+          "((0, 13, 'G', False), (1, 13, 'I', False))": 57.02249997854233,
+          "((1, 13, 'E', False), (1, 14, 'G', False))": 40.506000101566315
+        }
+      },
+      "reference_means": {
+        "max_score": {
+          "((1, 13, 'E', False), (2, 13, 'W', False))": 44.74429168303808,
+          "((0, 13, 'W', False), (1, 13, 'I', False), (2, 13, 'G', False))": 55.74979166189829,
+          "((0, 13, 'E', False), (1, 13, 'E', False), (2, 13, 'W', False))": 39.123749981323876,
+          "((0, 13, 'W', False), (1, 13, 'E', False), (2, 13, 'E', False))": 40.964916586875916,
+          "((0, 13, 'W', False), (1, 13, 'E', False))": 40.13858334223429,
+          "((0, 13, 'G', False), (1, 13, 'I', False), (2, 13, 'E', False))": 48.5711667171369,
+          "((0, 13, 'S', False), (1, 13, 'E', False), (2, 13, 'W', False))": 51.12383323907852,
+          "((13, 5, 'W', False), (13, 6, 'E', False))": 51.88737499713898,
+          "((13, 13, 'E', False), (13, 14, 'W', False))": 47.47929168740908,
+          "((11, 13, 'W', False), (12, 13, 'I', False), (13, 13, 'G', False))": 41.22520828743776,
+          "((0, 13, 'G', False), (1, 13, 'I', False))": 25.144333347678185,
+          "((1, 13, 'E', False), (1, 14, 'G', False))": 38.52624994982034
+        },
+        "score_top3_uniform": {
+          "((1, 13, 'E', False), (2, 13, 'W', False))": 58.992916668454804,
+          "((0, 13, 'W', False), (1, 13, 'I', False), (2, 13, 'G', False))": 56.76895829538504,
+          "((0, 13, 'E', False), (1, 13, 'E', False), (2, 13, 'W', False))": 41.591583336393036,
+          "((0, 13, 'W', False), (1, 13, 'E', False), (2, 13, 'E', False))": 52.77691672245661,
+          "((0, 13, 'W', False), (1, 13, 'E', False))": 52.125999902685486,
+          "((0, 13, 'G', False), (1, 13, 'I', False), (2, 13, 'E', False))": 45.58199994266033,
+          "((0, 13, 'S', False), (1, 13, 'E', False), (2, 13, 'W', False))": 44.46941666305065,
+          "((13, 5, 'W', False), (13, 6, 'E', False))": 49.292791644732155,
+          "((13, 13, 'E', False), (13, 14, 'W', False))": 44.65333340565363,
+          "((11, 13, 'W', False), (12, 13, 'I', False), (13, 13, 'G', False))": 51.37108333222568,
+          "((0, 13, 'G', False), (1, 13, 'I', False))": 48.72833330929279,
+          "((1, 13, 'E', False), (1, 14, 'G', False))": 29.237041582663853
+        },
+        "equity_softmax_all": {
+          "((1, 13, 'E', False), (2, 13, 'W', False))": 55.507624980062246,
+          "((0, 13, 'W', False), (1, 13, 'I', False), (2, 13, 'G', False))": 59.6807916512092,
+          "((0, 13, 'E', False), (1, 13, 'E', False), (2, 13, 'W', False))": 56.19729178150495,
+          "((0, 13, 'W', False), (1, 13, 'E', False), (2, 13, 'E', False))": 56.740583315491676,
+          "((0, 13, 'W', False), (1, 13, 'E', False))": 55.22537492712339,
+          "((0, 13, 'G', False), (1, 13, 'I', False), (2, 13, 'E', False))": 50.33091669281324,
+          "((0, 13, 'S', False), (1, 13, 'E', False), (2, 13, 'W', False))": 53.65537496407827,
+          "((13, 5, 'W', False), (13, 6, 'E', False))": 54.90466674168905,
+          "((13, 13, 'E', False), (13, 14, 'W', False))": 50.03187509377798,
+          "((11, 13, 'W', False), (12, 13, 'I', False), (13, 13, 'G', False))": 48.58229170242945,
+          "((0, 13, 'G', False), (1, 13, 'I', False))": 24.548666668434937,
+          "((1, 13, 'E', False), (1, 14, 'G', False))": 38.57845829799771
+        }
+      },
+      "wall_seconds": 91.95329649979249,
+      "process_cpu_seconds": 89.828125
+    },
+    {
+      "position_id": "local-ply-18",
+      "source_game_id": "local-seed-31",
+      "profile": "local_fixture",
+      "split": "development",
+      "root_action_ids": [
+        "((12, 11, 'T', False), (12, 12, 'I', False), (12, 13, 'R', False), (12, 14, 'L', False))",
+        "((12, 11, 'T', False), (12, 12, 'I', False), (12, 13, 'L', False), (12, 14, 'T', False))",
+        "((10, 13, 'I', False), (11, 13, 'R', False), (12, 13, 'R', False))",
+        "((7, 4, 'I', False), (8, 4, 'R', False), (9, 4, 'L', False))",
+        "((7, 13, 'T', False), (8, 13, 'R', False))",
+        "((0, 14, 'I', False), (1, 14, 'T', False))",
+        "((12, 11, 'T', False), (12, 12, 'I', False), (12, 13, 'L', False))",
+        "((11, 5, 'L', False), (11, 6, 'I', False), (11, 7, 'R', False))",
+        "((9, 6, 'R', False), (10, 6, 'I', False), (11, 6, 'T', False))",
+        "((4, 6, 'T', False), (5, 6, 'I', False))",
+        "((11, 13, 'T', False), (12, 13, 'I', False), (13, 13, 'L', False))",
+        "((11, 13, 'L', False), (12, 13, 'I', False), (13, 13, 'T', False))"
+      ],
+      "root_scores": {
+        "((12, 11, 'T', False), (12, 12, 'I', False), (12, 13, 'R', False), (12, 14, 'L', False))": 14,
+        "((12, 11, 'T', False), (12, 12, 'I', False), (12, 13, 'L', False), (12, 14, 'T', False))": 14,
+        "((10, 13, 'I', False), (11, 13, 'R', False), (12, 13, 'R', False))": 7,
+        "((7, 4, 'I', False), (8, 4, 'R', False), (9, 4, 'L', False))": 7,
+        "((7, 13, 'T', False), (8, 13, 'R', False))": 6,
+        "((0, 14, 'I', False), (1, 14, 'T', False))": 20,
+        "((12, 11, 'T', False), (12, 12, 'I', False), (12, 13, 'L', False))": 12,
+        "((11, 5, 'L', False), (11, 6, 'I', False), (11, 7, 'R', False))": 5,
+        "((9, 6, 'R', False), (10, 6, 'I', False), (11, 6, 'T', False))": 6,
+        "((4, 6, 'T', False), (5, 6, 'I', False))": 16,
+        "((11, 13, 'T', False), (12, 13, 'I', False), (13, 13, 'L', False))": 8,
+        "((11, 13, 'L', False), (12, 13, 'I', False), (13, 13, 'T', False))": 8
+      },
+      "baseline_action": "((7, 4, 'I', False), (8, 4, 'R', False), (9, 4, 'L', False))",
+      "treatment_action": "((12, 11, 'T', False), (12, 12, 'I', False), (12, 13, 'R', False), (12, 14, 'L', False))",
+      "baseline_reference_regret_by_model": {
+        "max_score": 8.488625035310784,
+        "score_top3_uniform": 23.422124905511737,
+        "equity_softmax_all": 15.643666575973231
+      },
+      "treatment_reference_regret_by_model": {
+        "max_score": 0.0,
+        "score_top3_uniform": 0.0,
+        "equity_softmax_all": 0.0
+      },
+      "baseline_worst_case_regret": 23.422124905511737,
+      "treatment_worst_case_regret": 0.0,
+      "paired_loss_delta": -23.422124905511737,
+      "calls": {
+        "baseline": 96,
+        "treatment": 144,
+        "reference": 864
+      },
+      "expected_calls": {
+        "baseline": 96,
+        "treatment": 144,
+        "reference": 864
+      },
+      "baseline_selection_means": {
+        "((12, 11, 'T', False), (12, 12, 'I', False), (12, 13, 'R', False), (12, 14, 'L', False))": -1.165749914944172,
+        "((12, 11, 'T', False), (12, 12, 'I', False), (12, 13, 'L', False), (12, 14, 'T', False))": -18.291999876499176,
+        "((10, 13, 'I', False), (11, 13, 'R', False), (12, 13, 'R', False))": -9.368249855935574,
+        "((7, 4, 'I', False), (8, 4, 'R', False), (9, 4, 'L', False))": -0.8369999304413795,
+        "((7, 13, 'T', False), (8, 13, 'R', False))": -19.200125001370907,
+        "((0, 14, 'I', False), (1, 14, 'T', False))": -6.970124997198582,
+        "((12, 11, 'T', False), (12, 12, 'I', False), (12, 13, 'L', False))": -22.423750042915344,
+        "((11, 5, 'L', False), (11, 6, 'I', False), (11, 7, 'R', False))": -15.436374850571156,
+        "((9, 6, 'R', False), (10, 6, 'I', False), (11, 6, 'T', False))": -13.07237508147955,
+        "((4, 6, 'T', False), (5, 6, 'I', False))": -26.815749645233154,
+        "((11, 13, 'T', False), (12, 13, 'I', False), (13, 13, 'L', False))": -23.615749776363373,
+        "((11, 13, 'L', False), (12, 13, 'I', False), (13, 13, 'T', False))": -16.429000198841095
+      },
+      "treatment_selection_means": {
+        "max_score": {
+          "((12, 11, 'T', False), (12, 12, 'I', False), (12, 13, 'R', False), (12, 14, 'L', False))": -3.4819998741149902,
+          "((12, 11, 'T', False), (12, 12, 'I', False), (12, 13, 'L', False), (12, 14, 'T', False))": 0.5332501828670502,
+          "((10, 13, 'I', False), (11, 13, 'R', False), (12, 13, 'R', False))": -1.734749861061573,
+          "((7, 4, 'I', False), (8, 4, 'R', False), (9, 4, 'L', False))": 3.1077500581741333,
+          "((7, 13, 'T', False), (8, 13, 'R', False))": -20.642500042915344,
+          "((0, 14, 'I', False), (1, 14, 'T', False))": -10.099500179290771,
+          "((12, 11, 'T', False), (12, 12, 'I', False), (12, 13, 'L', False))": 5.060250282287598,
+          "((11, 5, 'L', False), (11, 6, 'I', False), (11, 7, 'R', False))": -11.593000002205372,
+          "((9, 6, 'R', False), (10, 6, 'I', False), (11, 6, 'T', False))": -4.0947499722242355,
+          "((4, 6, 'T', False), (5, 6, 'I', False))": -9.21049976348877,
+          "((11, 13, 'T', False), (12, 13, 'I', False), (13, 13, 'L', False))": -12.368750005960464,
+          "((11, 13, 'L', False), (12, 13, 'I', False), (13, 13, 'T', False))": -15.597500205039978
+        },
+        "score_top3_uniform": {
+          "((12, 11, 'T', False), (12, 12, 'I', False), (12, 13, 'R', False), (12, 14, 'L', False))": 10.964499980211258,
+          "((12, 11, 'T', False), (12, 12, 'I', False), (12, 13, 'L', False), (12, 14, 'T', False))": -4.324499845504761,
+          "((10, 13, 'I', False), (11, 13, 'R', False), (12, 13, 'R', False))": 0.6847500652074814,
+          "((7, 4, 'I', False), (8, 4, 'R', False), (9, 4, 'L', False))": -9.484000191092491,
+          "((7, 13, 'T', False), (8, 13, 'R', False))": -9.561750054359436,
+          "((0, 14, 'I', False), (1, 14, 'T', False))": -13.53849983215332,
+          "((12, 11, 'T', False), (12, 12, 'I', False), (12, 13, 'L', False))": 4.726249948143959,
+          "((11, 5, 'L', False), (11, 6, 'I', False), (11, 7, 'R', False))": -7.096750020980835,
+          "((9, 6, 'R', False), (10, 6, 'I', False), (11, 6, 'T', False))": -19.515999794006348,
+          "((4, 6, 'T', False), (5, 6, 'I', False))": -9.988249778747559,
+          "((11, 13, 'T', False), (12, 13, 'I', False), (13, 13, 'L', False))": -15.69575023651123,
+          "((11, 13, 'L', False), (12, 13, 'I', False), (13, 13, 'T', False))": -20.90225052833557
+        },
+        "equity_softmax_all": {
+          "((12, 11, 'T', False), (12, 12, 'I', False), (12, 13, 'R', False), (12, 14, 'L', False))": 23.847500205039978,
+          "((12, 11, 'T', False), (12, 12, 'I', False), (12, 13, 'L', False), (12, 14, 'T', False))": 6.775500059127808,
+          "((10, 13, 'I', False), (11, 13, 'R', False), (12, 13, 'R', False))": -8.51324987411499,
+          "((7, 4, 'I', False), (8, 4, 'R', False), (9, 4, 'L', False))": -3.4452497512102127,
+          "((7, 13, 'T', False), (8, 13, 'R', False))": -18.40399992465973,
+          "((0, 14, 'I', False), (1, 14, 'T', False))": -12.036499500274658,
+          "((12, 11, 'T', False), (12, 12, 'I', False), (12, 13, 'L', False))": 5.266500174999237,
+          "((11, 5, 'L', False), (11, 6, 'I', False), (11, 7, 'R', False))": -4.568499863147736,
+          "((9, 6, 'R', False), (10, 6, 'I', False), (11, 6, 'T', False))": -3.8945000767707825,
+          "((4, 6, 'T', False), (5, 6, 'I', False))": -11.848499774932861,
+          "((11, 13, 'T', False), (12, 13, 'I', False), (13, 13, 'L', False))": 5.625749915838242,
+          "((11, 13, 'L', False), (12, 13, 'I', False), (13, 13, 'T', False))": -1.4969996213912964
+        }
+      },
+      "reference_means": {
+        "max_score": {
+          "((12, 11, 'T', False), (12, 12, 'I', False), (12, 13, 'R', False), (12, 14, 'L', False))": -1.7309582401067019,
+          "((12, 11, 'T', False), (12, 12, 'I', False), (12, 13, 'L', False), (12, 14, 'T', False))": -11.171916762987772,
+          "((10, 13, 'I', False), (11, 13, 'R', False), (12, 13, 'R', False))": -6.0071249684939785,
+          "((7, 4, 'I', False), (8, 4, 'R', False), (9, 4, 'L', False))": -10.219583275417486,
+          "((7, 13, 'T', False), (8, 13, 'R', False))": -23.718041636049747,
+          "((0, 14, 'I', False), (1, 14, 'T', False))": -2.1825415765245757,
+          "((12, 11, 'T', False), (12, 12, 'I', False), (12, 13, 'L', False))": -12.02612500389417,
+          "((11, 5, 'L', False), (11, 6, 'I', False), (11, 7, 'R', False))": -4.558333329235514,
+          "((9, 6, 'R', False), (10, 6, 'I', False), (11, 6, 'T', False))": -13.688708208501339,
+          "((4, 6, 'T', False), (5, 6, 'I', False))": -31.075166672468185,
+          "((11, 13, 'T', False), (12, 13, 'I', False), (13, 13, 'L', False))": -17.89445829577744,
+          "((11, 13, 'L', False), (12, 13, 'I', False), (13, 13, 'T', False))": -15.729458366831144
+        },
+        "score_top3_uniform": {
+          "((12, 11, 'T', False), (12, 12, 'I', False), (12, 13, 'R', False), (12, 14, 'L', False))": 11.61795844261845,
+          "((12, 11, 'T', False), (12, 12, 'I', False), (12, 13, 'L', False), (12, 14, 'T', False))": -4.607750156273444,
+          "((10, 13, 'I', False), (11, 13, 'R', False), (12, 13, 'R', False))": 0.6790000225106875,
+          "((7, 4, 'I', False), (8, 4, 'R', False), (9, 4, 'L', False))": -11.804166462893287,
+          "((7, 13, 'T', False), (8, 13, 'R', False))": -20.134833298623562,
+          "((0, 14, 'I', False), (1, 14, 'T', False))": -6.888374924659729,
+          "((12, 11, 'T', False), (12, 12, 'I', False), (12, 13, 'L', False))": -1.4899999822179477,
+          "((11, 5, 'L', False), (11, 6, 'I', False), (11, 7, 'R', False))": -11.60537489069005,
+          "((9, 6, 'R', False), (10, 6, 'I', False), (11, 6, 'T', False))": -9.649791687726974,
+          "((4, 6, 'T', False), (5, 6, 'I', False))": -18.226999749739964,
+          "((11, 13, 'T', False), (12, 13, 'I', False), (13, 13, 'L', False))": -9.011874968806902,
+          "((11, 13, 'L', False), (12, 13, 'I', False), (13, 13, 'T', False))": -7.511208231250445
+        },
+        "equity_softmax_all": {
+          "((12, 11, 'T', False), (12, 12, 'I', False), (12, 13, 'R', False), (12, 14, 'L', False))": 12.28008333655695,
+          "((12, 11, 'T', False), (12, 12, 'I', False), (12, 13, 'L', False), (12, 14, 'T', False))": 1.6882916862765949,
+          "((10, 13, 'I', False), (11, 13, 'R', False), (12, 13, 'R', False))": 6.105249998470147,
+          "((7, 4, 'I', False), (8, 4, 'R', False), (9, 4, 'L', False))": -3.3635832394162812,
+          "((7, 13, 'T', False), (8, 13, 'R', False))": -13.911208341519037,
+          "((0, 14, 'I', False), (1, 14, 'T', False))": 1.7026250312725704,
+          "((12, 11, 'T', False), (12, 12, 'I', False), (12, 13, 'L', False))": -6.60491668432951,
+          "((11, 5, 'L', False), (11, 6, 'I', False), (11, 7, 'R', False))": -3.0078749967118106,
+          "((9, 6, 'R', False), (10, 6, 'I', False), (11, 6, 'T', False))": -2.7039999638994536,
+          "((4, 6, 'T', False), (5, 6, 'I', False))": -23.07729162275791,
+          "((11, 13, 'T', False), (12, 13, 'I', False), (13, 13, 'L', False))": -0.6779167428612709,
+          "((11, 13, 'L', False), (12, 13, 'I', False), (13, 13, 'T', False))": -10.219291579599181
+        }
+      },
+      "wall_seconds": 28.066145200282335,
+      "process_cpu_seconds": 27.546875
+    }
+  ],
+  "calls_per_root": 1104
+}

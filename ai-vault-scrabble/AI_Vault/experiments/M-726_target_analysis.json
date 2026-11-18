@@ -1,0 +1,48 @@
+{
+  "experiment": "M726",
+  "status": "INTEGRITY_PASS",
+  "disposition": "INCONCLUSIVE",
+  "roots": 20,
+  "total_native_calls": 12800,
+  "treatment_minus_control_validation_mean": 0.0,
+  "root_bootstrap_ci95": [
+    0.0,
+    0.0
+  ],
+  "root_delta_median": 0.0,
+  "control_underfilled_root_count": 0,
+  "control_count_min_max": [
+    12,
+    12
+  ],
+  "treatment_count_min_max": [
+    12,
+    12
+  ],
+  "mean_control_treatment_overlap_fraction": 0.8,
+  "same_discovery_winner_action_rate": 1.0,
+  "search_seats": {
+    "0": 10,
+    "1": 10
+  },
+  "source_profiles": {
+    "greedy": 9,
+    "random": 11
+  },
+  "legal_count_min_max": [
+    80,
+    297
+  ],
+  "root_runtime_p95_seconds": 16.787016570032574,
+  "bootstrap_replicates": 10000,
+  "bootstrap_seed": 7260901,
+  "integrity": {
+    "cohort/result/freeze links": true,
+    "legal-set and candidate legality parity": true,
+    "balanced equal 192-call discovery arms": true,
+    "independent paired 128-world validation": true,
+    "finite values and choices recomputed": true,
+    "world/evaluator identities disjoint within/across roots": true
+  },
+  "analysis_sha256": "478b3fa601a040628fc75a27a14ffbbdb613efcd542f9dbcaee2d077379587d8"
+}

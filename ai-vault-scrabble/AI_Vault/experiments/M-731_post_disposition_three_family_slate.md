@@ -1,0 +1,29 @@
+# M731 post-disposition three-family slate
+
+**Date:** 2026-11-17. M731's bag-one fixture completed 20 source games but found only 2 eligible roots against its preregistered minimum of 3. No exact values were computed. Retire its fixture seeds; its target frames remain unused. The primary family for M731 was Search structure/endgame. Select M732 from a fresh slate.
+
+## Candidate families
+
+| Candidate | Primary family | Mechanism and evidence | Information value / strength potential | Cost and uncertainty |
+|---|---|---|---|---|
+| A. Fresh competitive reproduction of the profile-conditioned reply policy | Opponent action or reply policy | Rerun M729's frozen treatment/control configurations on entirely fresh NWL23 Macondo HASTY/SIMMING panels. M729 completed only three HASTY arms before a manifest replacement failed; SIMMING never launched and no paired analysis ran. The corrected Windows race probe reproducibly shows concurrent readers collide with replace-on-write, while no-reader runs did not. M728/M729 produced no treatment data, so the registered reply-policy claim remains unadjudicated. | Highest direct value: a full, paired match result tests whether the profile-specific reply mechanism improves actual play against two serious ladder opponents. It can also reveal profile interactions and generalization limits. | High compute and still subject to unrelated Macondo/harness failure. Must preserve original panel config, gates, analysis, and confidence rules; all seeds fresh; no concurrent manifest reads; fail closed. |
+| B. Full-phase symbolic ranking from a broader legal root source | Evaluation, utility, and learned value/policy models | M730's QD/GP comparison never reached labels because its restricted turn-8-to-40, 12-40-play source yielded only 2/20 roots. M731's bag-one exact-value follow-up also found only 2/20. A substantially different source would capture ordinary roots across all plies from frozen SearchAgent-vs-Greedy games, without the narrow legal-count/turn window, then test whether a learned residual ranker transfers. | Potentially broad decision support and high information value about whether the problem was algorithmic or just source selection. | High cohort and label cost; this risks revisiting a research family whose previous experiments (M714/M716/M730) have not established a normal-play value gain. It remains diagnostic, not strength. |
+| C. Full-legal move support regret on fresh competitive roots | Root candidate generation and action support | Use independent exact/common-world references to measure how often the official top-12 union omits the best action, building on M720's QD support, M722's parity failure, and M723's canonical-order repair. M720 had no regret difference; M722 failed before value calls. A fresh support audit could isolate the candidate-generation ceiling. | Could expose a hard search ceiling that stronger evaluators cannot overcome; potentially broad. | Expensive reference evaluations and recent support-family concentration; no direct policy effect unless omission is frequent and a new support rule proves useful. |
+
+## Sequential perspectives
+
+**First-principles:** M729 did not test its reply-policy hypothesis. A lack of completed panels is not evidence about playing strength. The most valuable next observation is the preregistered paired match outcome under the same compute budget, not a further proxy label study.
+
+**Adversarial critic:** The original collector failed mid-block, and the repaired concurrency test does not prove the manifest collision was the sole M729 cause. A retry may fail for an unrelated external reason. Run the collector synchronously with no observer reading the live manifest; validate every completed panel's command, config, seed, JSON, sidecars, integrity, and compute parity before analysis. Do not retry a failed seed or use partial spreads.
+
+**Cross-domain transfer:** Paired-block evaluation with common seeds reduces variance in stochastic policy comparisons. In a two-seat game, balance the seat assignments and preserve the frozen per-game clock/compute configuration. This is experimental design transfer, not a new opponent model.
+
+**Algorithm inventor:** Preserve the M729 four-arm structure: current max-score, shared-T4, HASTY-T2, and SIMMING-T6 reply maps under the original arm/profile matrix. Do not alter search depth, trial count, decision clock, candidate support, or acceptance threshold. The new mechanism is an operationally safe collection protocol, not a changed playing algorithm.
+
+**Experimental scientist:** Re-audit current hashes/configs and frozen analysis; reserve entirely new seed blocks only after Tier1/Tier2 and source freeze. Use the original M729 advancement rules, paired bootstrap, and no interim outcome peeks. If any panel fails or a required block is absent, stop and retire the full new reservation without partial analysis.
+
+**Performance engineer:** Use a one-shot collector that writes append-only panel sidecars and a final manifest after child exit; do not rewrite a manifest that an observer may have open. Do not inspect live manifest/log state during the run. Wall/decision caps and the 7,200-second resource ceiling remain unchanged.
+
+## Selection
+
+Select **Candidate A** as **M732**, primary family **Opponent action or reply policy** (streak 1 after M731 Search). This is a new-seed competitive evaluation of an unadjudicated M729 mechanism after a verified infrastructure fault class; it does not reopen M729 or reuse any M729 data. Preserve M729's original treatment, controls, panel definitions, analysis method, and promotion gates. Before implementation or seed reservation: audit the freeze, define the no-live-manifest-read collector behavior, prove the fresh seed block is unused, and preregister an explicit fail-closed disposition. No implementation defaults or champion status change.

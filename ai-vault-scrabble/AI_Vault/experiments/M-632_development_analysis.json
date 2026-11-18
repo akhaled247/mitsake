@@ -1,0 +1,357 @@
+{
+  "experiment_id": "M-632",
+  "stage": "development",
+  "status": "PASS_VALIDATION_ADVANCE",
+  "interpretation": "held-out action prediction only; no strength inference",
+  "seed_range": [
+    20270803,
+    20270804,
+    20270805,
+    20270806,
+    20270807,
+    20270808,
+    20270809,
+    20270810,
+    20270811,
+    20270812,
+    20270813,
+    20270814,
+    20270815,
+    20270816,
+    20270817,
+    20270818,
+    20270819,
+    20270820,
+    20270821,
+    20270822,
+    20270823,
+    20270824,
+    20270825,
+    20270826,
+    20270827,
+    20270828,
+    20270829,
+    20270830,
+    20270831,
+    20270832,
+    20270833,
+    20270834,
+    20270835,
+    20270836,
+    20270837,
+    20270838,
+    20270839,
+    20270840,
+    20270841,
+    20270842
+  ],
+  "training_seed_range": [
+    20270803,
+    20270822
+  ],
+  "validation_seed_range": [
+    20270823,
+    20270842
+  ],
+  "training_eligible_plays": 239,
+  "selected_temperatures": {
+    "bag_count_before_ge_10": 6,
+    "bag_count_before_lt_10": 4
+  },
+  "fitting": {
+    "phase_training_coverage": {
+      "high_bag": {
+        "plays": 177,
+        "games": 20
+      },
+      "low_bag": {
+        "plays": 62,
+        "games": 20
+      }
+    },
+    "phase_fit_eligible": {
+      "high_bag": true,
+      "low_bag": true
+    },
+    "candidate_training_scores": [
+      {
+        "temperatures": [
+          2,
+          2
+        ],
+        "training_equal_game_loglik": -5.0567561969900945
+      },
+      {
+        "temperatures": [
+          2,
+          3
+        ],
+        "training_equal_game_loglik": -4.830208455610203
+      },
+      {
+        "temperatures": [
+          2,
+          4
+        ],
+        "training_equal_game_loglik": -4.7568886053874
+      },
+      {
+        "temperatures": [
+          2,
+          6
+        ],
+        "training_equal_game_loglik": -4.760438068003657
+      },
+      {
+        "temperatures": [
+          2,
+          8
+        ],
+        "training_equal_game_loglik": -4.825133800644357
+      },
+      {
+        "temperatures": [
+          3,
+          2
+        ],
+        "training_equal_game_loglik": -4.047300996099249
+      },
+      {
+        "temperatures": [
+          3,
+          3
+        ],
+        "training_equal_game_loglik": -3.820753254719358
+      },
+      {
+        "temperatures": [
+          3,
+          4
+        ],
+        "training_equal_game_loglik": -3.747433404496556
+      },
+      {
+        "temperatures": [
+          3,
+          6
+        ],
+        "training_equal_game_loglik": -3.7509828671128127
+      },
+      {
+        "temperatures": [
+          3,
+          8
+        ],
+        "training_equal_game_loglik": -3.8156785997535123
+      },
+      {
+        "temperatures": [
+          4,
+          2
+        ],
+        "training_equal_game_loglik": -3.669710836192272
+      },
+      {
+        "temperatures": [
+          4,
+          3
+        ],
+        "training_equal_game_loglik": -3.4431630948123826
+      },
+      {
+        "temperatures": [
+          4,
+          4
+        ],
+        "training_equal_game_loglik": -3.369843244589579
+      },
+      {
+        "temperatures": [
+          4,
+          6
+        ],
+        "training_equal_game_loglik": -3.3733927072058365
+      },
+      {
+        "temperatures": [
+          4,
+          8
+        ],
+        "training_equal_game_loglik": -3.438088439846536
+      },
+      {
+        "temperatures": [
+          6,
+          2
+        ],
+        "training_equal_game_loglik": -3.5293790805510303
+      },
+      {
+        "temperatures": [
+          6,
+          3
+        ],
+        "training_equal_game_loglik": -3.3028313391711395
+      },
+      {
+        "temperatures": [
+          6,
+          4
+        ],
+        "training_equal_game_loglik": -3.2295114889483365
+      },
+      {
+        "temperatures": [
+          6,
+          6
+        ],
+        "training_equal_game_loglik": -3.233060951564594
+      },
+      {
+        "temperatures": [
+          6,
+          8
+        ],
+        "training_equal_game_loglik": -3.297756684205294
+      },
+      {
+        "temperatures": [
+          8,
+          2
+        ],
+        "training_equal_game_loglik": -3.64693412368688
+      },
+      {
+        "temperatures": [
+          8,
+          3
+        ],
+        "training_equal_game_loglik": -3.420386382306989
+      },
+      {
+        "temperatures": [
+          8,
+          4
+        ],
+        "training_equal_game_loglik": -3.347066532084186
+      },
+      {
+        "temperatures": [
+          8,
+          6
+        ],
+        "training_equal_game_loglik": -3.3506159947004432
+      },
+      {
+        "temperatures": [
+          8,
+          8
+        ],
+        "training_equal_game_loglik": -3.4153117273411433
+      }
+    ],
+    "selected_map_differs_from_t4": true
+  },
+  "validation": {
+    "validation_games": 20,
+    "phase_support": {
+      "high_bag": {
+        "plays": 181,
+        "games": 20
+      },
+      "low_bag": {
+        "plays": 64,
+        "games": 20
+      }
+    },
+    "support_gate_pass": true,
+    "selected_map_differs_from_t4": true,
+    "per_game_loglikelihood_gain_nats_per_play": [
+      1.1523553736667331,
+      -0.1664950375076364,
+      -0.03298764478288785,
+      0.1608838131071333,
+      0.13332469907446143,
+      -0.0811747602208297,
+      0.5366188263467184,
+      0.28536903378147516,
+      0.4502584453504319,
+      0.08917938618527632,
+      -0.044334414987016846,
+      0.010951852926937011,
+      -0.19458804721757916,
+      -0.2594546832461464,
+      0.03712454043105229,
+      0.4470421617043012,
+      -0.27307784461039186,
+      0.479199712637163,
+      0.2930046757175866,
+      -0.03389332165496928
+    ],
+    "mean_equal_game_loglikelihood_gain_nats_per_play": 0.14946533833509063,
+    "game_cluster_bootstrap_ci95": [
+      0.013651897771665918,
+      0.3067044931924813
+    ],
+    "mean_gate_pass": true,
+    "lower_bound_gate_pass": true,
+    "confirmation_lower_bound_gate_pass": false,
+    "falsification_upper_bound_nonpositive": false
+  },
+  "integrity": {
+    "games": 40,
+    "turn_rows": 1008,
+    "legal_plays_replayed": 484,
+    "excluded_actions": {
+      "exchange": 28
+    },
+    "terminal_playout_settlements": 36,
+    "rack_leaks": 0,
+    "seed_by_game": {
+      "0": 20270803,
+      "1": 20270804,
+      "2": 20270805,
+      "3": 20270806,
+      "4": 20270807,
+      "5": 20270808,
+      "6": 20270809,
+      "7": 20270810,
+      "8": 20270811,
+      "9": 20270812,
+      "10": 20270813,
+      "11": 20270814,
+      "12": 20270815,
+      "13": 20270816,
+      "14": 20270817,
+      "15": 20270818,
+      "16": 20270819,
+      "17": 20270820,
+      "18": 20270821,
+      "19": 20270822,
+      "20": 20270823,
+      "21": 20270824,
+      "22": 20270825,
+      "23": 20270826,
+      "24": 20270827,
+      "25": 20270828,
+      "26": 20270829,
+      "27": 20270830,
+      "28": 20270831,
+      "29": 20270832,
+      "30": 20270833,
+      "31": 20270834,
+      "32": 20270835,
+      "33": 20270836,
+      "34": 20270837,
+      "35": 20270838,
+      "36": 20270839,
+      "37": 20270840,
+      "38": 20270841,
+      "39": 20270842
+    }
+  },
+  "panel_sha256": "7c087c156a0eae08437137f6a975e255689eeddf1bbb6b1a6fb379faaf6df7e3",
+  "turns_sha256": "096a3900d982d1d2125e0cb121252039b73f0838236de6d184c9f9258f307243",
+  "collection_manifest_sha256": "2164c10a5054c466cc6f3b69b1cfd86afbf191718ba2c4a5f89d665f85d3c311",
+  "elapsed_seconds": 68.25906229997054
+}

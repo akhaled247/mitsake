@@ -52,11 +52,11 @@ def parse_macondo_play_line(board: Board, line: str, lexicon: Lexicon) -> Move:
     if not text:
         raise IllegalMove("empty macondo play")
     upper = text.upper()
-    if upper == "PASS" or upper.startswith("PASS "):
+    if upper in {"PASS", "(PASS)"} or upper.startswith("PASS "):
         return pass_move()
-    if upper.startswith("EXCH"):
-        letters = "".join(ch for ch in text.split(maxsplit=1)[1] if ch.isalpha())
-        return Move(kind="exchange", exchange=tuple(letters))
+    exchange = re.fullmatch(r"\(?EXCH\s+([A-Z?]+)\)?", upper)
+    if exchange:
+        return Move(kind="exchange", exchange=tuple(exchange.group(1)))
     match = _COORD_WORD.match(text)
     if not match:
         raise IllegalMove(f"unrecognized macondo play: {line!r}")

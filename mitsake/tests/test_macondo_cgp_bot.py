@@ -9,6 +9,7 @@ from scrabble_engine.game import Game
 from scrabble_engine.lexicon import default_lexicon_path, get_cached_lexicon
 from scrabble_engine.macondo_client import (
     derive_macondo_bot_seed,
+    macondo_hasty_play,
     macondo_bot_play,
     normalize_bot_short_description,
 )
@@ -61,6 +62,39 @@ def test_macondo_bot_play_parses_play_line(tmp_path: Path):
             macondo_data_dir=data_dir,
         )
     assert plays == ["8D HALER"]
+
+
+def test_macondo_hasty_failure_preserves_empty_output_diagnostics(tmp_path: Path):
+    macondo_exe = tmp_path / "macondo.exe"
+    macondo_exe.write_text("", encoding="utf-8")
+    macondo_cwd = tmp_path / "macondo"
+    macondo_cwd.mkdir()
+    lua_script = tmp_path / "hasty.lua"
+    lua_script.write_text("", encoding="utf-8")
+    failed = subprocess.CompletedProcess(
+        args=[str(macondo_exe), f"script {lua_script.as_posix()}"],
+        returncode=73,
+        stdout="",
+        stderr="",
+    )
+
+    with patch("scrabble_engine.macondo_client.subprocess.run", return_value=failed):
+        try:
+            macondo_hasty_play(
+                "board rack scores 0 lex NWL23;",
+                macondo_exe=macondo_exe,
+                macondo_cwd=macondo_cwd,
+                lua_script=lua_script,
+            )
+        except RuntimeError as error:
+            message = str(error)
+        else:
+            raise AssertionError("a nonzero Macondo exit must be reported")
+
+    assert "exited with code 73" in message
+    assert f"cwd={macondo_cwd}" in message
+    assert "stdout_tail=''" in message
+    assert "stderr_tail=''" in message
 
 
 def test_macondo_bot_seed_derivation_is_position_stable():

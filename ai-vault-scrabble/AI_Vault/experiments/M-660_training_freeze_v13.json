@@ -1,0 +1,51 @@
+{
+  "epochs": 6,
+  "experiment": "M660-factorized-action-policy",
+  "gpu_cap_seconds": 14400,
+  "group_integrity": {
+    "training": {
+      "games": 10000,
+      "turn_game_ids": 10000
+    },
+    "validation": {
+      "games": 300,
+      "turn_game_ids": 300
+    }
+  },
+  "init_seeds": [
+    66001,
+    66002,
+    66003
+  ],
+  "input_sha256": {
+    "training_games": "fc4940e289ff27d81c5035f5d1e62fb39123ade71e88cc8212ea0e7ec8d40f7a",
+    "training_turns": "0b25727a4859a44a93a52fcade3b2f0c30a9f63ab33ccff19a6210779856ce0d",
+    "validation_games": "c89308b1517ab5350313d817dd0bc81eb328000fb7e0e614e5ee3f256c0508a6",
+    "validation_turns": "a90cb19a68f89a17899ecc58782430c4038102200447ff81e73bd06ea9c0dbf9"
+  },
+  "pass_rng_seeds": [
+    66001,
+    66002,
+    66003,
+    66004,
+    66005,
+    66006
+  ],
+  "source_sha256": {
+    "ai-vault-scrabble/AI_Vault/experiments/M-660_factorized_action_policy_preregistration.md": "fade564b333798a2588ed4519dd6d328c85ec6aac0fca8266248c3c5a92c32d1",
+    "ai-vault-scrabble/AI_Vault/experiments/M-660_fresh_validation_split_amendment.md": "91b9557c2aa8c16bd3b3883ce44cbd2f5f4d5b6a559dbc1d3de912f5b342dde1",
+    "ai-vault-scrabble/AI_Vault/experiments/M-660_implementation_freeze_amendment.md": "e6247c8011e06755d24c1174faaed79156794367660a9fe7a694f17a5e1a784a",
+    "mitsake/README.md": "e22845cbb00709cc581030a1e0efb5f6789a51bd6e936730d34b0f173d6a688a",
+    "mitsake/lexicons/nwl23.txt": "fe303b9bee29cfe56415913e8c16bdc7c457631297bb1b74d242b16461dd540b",
+    "mitsake/scrabble_engine/factorized_value.py": "e044cdfdbcc2b81d277435757626cbf4a7b0eb105f64557370eda7fb157f183e",
+    "mitsake/scrabble_engine/native_bridge.py": "143867494f121a82dd657381593ebe492604ed763b3293a856de61b6bb9d73f9",
+    "mitsake/scrabble_native/src/lib.rs": "941027692d81bfe94b39ac685076a5968166ba570a161862e6d757e6f944225b",
+    "mitsake/scrabble_native/src/movegen.rs": "109463c04e015c48c387bd2008aca00dab19c6a07100e07481d19807df466c48",
+    "mitsake/scripts/m657_dataset.py": "7a0fe5ace1a82ad92d37ec3c7e896e817e735f86e9a07aafc2aaf8977aa00b03",
+    "mitsake/scripts/m660_colab_entry.py": "358e6e514a7be46373b31b94547179858946c7ac6f40cb0ba834cddc40b8ebbe",
+    "mitsake/scripts/m660_factorized_policy.py": "05f1aa71ae7a1c98069f2297a162f2256081fdaf050df6ceb310adaba69c0471"
+  },
+  "status": "FROZEN_BEFORE_LABEL_READ",
+  "training_allocation": "M658 pilot training-only; no final score/outcome target",
+  "validation_allocation": "fresh M660 games; model selection only"
+}

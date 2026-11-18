@@ -1,0 +1,19 @@
+# Post-M677 three-family slate
+
+**Date:** 2026-11-16. M677 confirmed streaming/materializing full-support likelihood parity to <1e-12 and passed its absolute local latency gate. Paired timings showed no median speedup and a 1.408s streaming tail versus 24.95ms materializing on one state. M676's five-second tail therefore is not solved by merely avoiding full-play storage. Choose the next substantive hypothesis from three distinct mechanism families.
+
+| Candidate | Primary family | Mechanism / falsifiable test | Evidence and information | Cost, potential, uncertainty |
+|---|---|---|---|---|
+| **A. Shared rack-support GADDAG traversal** | Runtime, correctness, measurement infrastructure (substantive algorithmic runtime work) | Traverse legal word paths once for a bitset of compatible hidden racks. At each tile extension, intersect the rack-support bitset with racks containing the required tile; at each completed move, update a per-rack log-sum-exp using that rack's leave value. Compare every per-rack probability and count to the existing independent generator, then benchmark on fresh low-bag support families. | M676 cost scales as independent move generation per rack. M677 proves the streaming reducer has no meaningful median gain, so generation work itself is the remaining bottleneck. Late-bag supports contain many racks with shared tiles and common GADDAG prefixes, making cross-rack work sharing a distinct candidate. | High upside if prefix reuse is substantial; high implementation and proof cost. Exact parity test is decisive before latency work. |
+| **B. Policy-free feasibility posterior** | Belief state, rack inference, hidden-information modeling | Weight racks only by physical consistency of the observed play, dropping the all-legal-move choice denominator. Compare rack Brier to uniform unseen composition on fresh late-bag game labels. | Avoids the expensive choice denominator and is robust to T6 policy misspecification. However, because candidate racks are built to contain the exact played tiles, most hypotheses may remain feasible, yielding little information. | Cheap, likely low-to-moderate value; informative negative result. |
+| **C. Observation-consistent late-bag root search** | Search structure and endgame solving | Optimize one public-information root action over hidden racks instead of selecting a separate root move per determinization; use a small legal exact cohort and an independent oracle. | M675 found a bounded clairvoyance gap; tests whether it affects an engine-real decision without rack-likelihood inference. | Highest direct strategy potential, but exact state search and representative cohort may be expensive. |
+
+## Selection
+
+Select **A** for M678. It directly addresses the observed dominant cost and represents structural multi-query search over a GADDAG, rather than another one-pass reducer over each rack. First preregister a small RackBitset transition prototype and exact output-parity oracle on deterministic fixtures; only if parity passes, test fresh local low-bag state batches. Keep M676/M677 local cohorts closed. No Macondo seeds or labels are needed for M678.
+
+## Cross-domain note
+
+The algorithm is a multi-query automaton traversal: a GADDAG node is shared across a family of rack queries, while each rack's remaining-tile vector is represented by a bitset support mask. This resembles SIMD/database selection and automaton product-state traversal, but it must preserve Scrabble's duplicate-letter and blank-tile semantics. Gordon's GADDAG paper supports bidirectional path traversal; it does not describe rack-family bitsets. Treat multi-rack traversal as a new hypothesis, not a literature-validated technique.
+
+Reference: Steven A. Gordon, *A Faster Scrabble Move Generation Algorithm* (1994), https://doi.org/10.1002/spe.4380240205. No external source code is copied.

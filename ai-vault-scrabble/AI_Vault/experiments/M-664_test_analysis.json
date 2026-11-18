@@ -1,0 +1,144 @@
+{
+  "baseline": {
+    "game_weighted_accuracy": 0.7468385630723184,
+    "game_weighted_brier": 0.3360096215351593,
+    "game_weighted_nll": 0.5143686701663536
+  },
+  "calibration_descriptive": {
+    "phase": {
+      "bag_0_9": {
+        "decisions": 1512,
+        "game_groups": 300,
+        "mean_predicted_class_probabilities": [
+          0.5112120509147644,
+          0.4843873083591461,
+          0.004400740377604961
+        ],
+        "observed_class_rates": [
+          0.5085978835978836,
+          0.4880952380952381,
+          0.0033068783068783067
+        ]
+      },
+      "bag_10_20": {
+        "decisions": 819,
+        "game_groups": 300,
+        "mean_predicted_class_probabilities": [
+          0.5117661356925964,
+          0.4838581085205078,
+          0.004375662188977003
+        ],
+        "observed_class_rates": [
+          0.48473748473748474,
+          0.5128205128205128,
+          0.002442002442002442
+        ]
+      },
+      "bag_21_100": {
+        "decisions": 4570,
+        "game_groups": 300,
+        "mean_predicted_class_probabilities": [
+          0.5272462964057922,
+          0.46801796555519104,
+          0.004735879600048065
+        ],
+        "observed_class_rates": [
+          0.5024070021881838,
+          0.4938730853391685,
+          0.0037199124726477024
+        ]
+      }
+    },
+    "score_margin": {
+      "margin_between": {
+        "decisions": 5827,
+        "game_groups": 300,
+        "mean_predicted_class_probabilities": [
+          0.5604248046875,
+          0.4346092641353607,
+          0.004965583793818951
+        ],
+        "observed_class_rates": [
+          0.5362965505405869,
+          0.4595846919512614,
+          0.004118757508151707
+        ]
+      },
+      "margin_ge_plus100": {
+        "decisions": 306,
+        "game_groups": 89,
+        "mean_predicted_class_probabilities": [
+          0.9619839787483215,
+          0.03657594695687294,
+          0.0014397219056263566
+        ],
+        "observed_class_rates": [
+          0.9967320261437909,
+          0.0032679738562091504,
+          0.0
+        ]
+      },
+      "margin_le_minus100": {
+        "decisions": 768,
+        "game_groups": 189,
+        "mean_predicted_class_probabilities": [
+          0.05422240123152733,
+          0.942514955997467,
+          0.003262462792918086
+        ],
+        "observed_class_rates": [
+          0.041666666666666664,
+          0.9583333333333334,
+          0.0
+        ]
+      }
+    }
+  },
+  "class_prevalence_decision_weighted": [
+    3462.0,
+    3415.0,
+    24.0
+  ],
+  "device": "cpu",
+  "experiment_id": "M-664",
+  "interpretation": "HELD_OUT_LOGGED_ACTION_OUTCOME_PREDICTION_ONLY_NO_STRENGTH_INFERENCE",
+  "labels_accessed": true,
+  "memory_gate_below_1gib": true,
+  "observed_action_inference_runtime": {
+    "decisions": 300,
+    "determinism_max_abs_logit_delta": 0.0,
+    "max_ms": 21.40330011025071,
+    "p50_ms": 4.369549918919802,
+    "p95_ms": 5.568384798243642,
+    "sample": "first logged decision per test game"
+  },
+  "overall_adequacy_gate_passed": false,
+  "prediction_gate": {
+    "ci95_lower_above_zero": true,
+    "passed": false,
+    "point_at_least_0_02": false
+  },
+  "primary_baseline_minus_treatment_nll": {
+    "ci95_high": 0.025345577662599348,
+    "ci95_low": 0.0025029262277099784,
+    "mean_baseline_minus_treatment": 0.01411607637397814,
+    "replicates": 10000,
+    "seed": 6645001
+  },
+  "process_peak_memory_bytes": 852164608,
+  "selected_checkpoint_sha256": "e10e92afcb2782b23251b17969357adf3fa6f1434098e2940435be97efd9fad6",
+  "status": "PREDICTIVE_GATE_FAILED",
+  "test_dataset_sha256": "6367430efedfad1bfdd571c6d8c73aca7d35cb028e27a8de16e497f960244ed3",
+  "test_decisions": 6901,
+  "test_freeze_selected_checkpoint_sha256": "e10e92afcb2782b23251b17969357adf3fa6f1434098e2940435be97efd9fad6",
+  "test_freeze_sha256": "86ca7cf8137fcc9de52adb6a66f2fc33a850e26acb7f5f71cf466580e293e134",
+  "test_games": 300,
+  "test_input_freeze_sha256": "f4e568bd2f0d51703411c6ae04d63ff1fcaec79bd10a1e4504bde9bd630cfedf",
+  "test_input_freeze_status": "FROZEN_BEFORE_TEST_LABEL_ACCESS",
+  "training_result_sha256": "4723d744b6641325804ae70efcb68980bca23e7e0d35fee874d9d37020ed953b",
+  "treatment": {
+    "game_weighted_accuracy": 0.7540590594734141,
+    "game_weighted_brier": 0.32438594760317613,
+    "game_weighted_nll": 0.5002525937923753
+  }
+}

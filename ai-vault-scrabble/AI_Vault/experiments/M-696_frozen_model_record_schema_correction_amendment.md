@@ -1,0 +1,7 @@
+# M696 amendment 02: frozen M632 model-record schema correction
+
+**Date:** 2026-11-17. **Timing:** after collection, before any M696 likelihood calculation. **Status:** second outcome-blind scoring-protocol correction; this does not replace amendment 01 or the original pre-collection freeze.
+
+After applying amendment 01, the one-shot scorer stopped before likelihood calculation because it expected the M632 confirmation JSON field `selected_temperatures`. The frozen confirmation artifact names the same preregistered map `frozen_temperatures`, with values T6 for bag count >=10 and T4 below 10. The failure occurred before action rows were scored; no M696 baseline or treatment log likelihood, game delta, or aggregate result was calculated or inspected.
+
+This correction accepts the confirmation artifact's `frozen_temperatures` field (and retains `selected_temperatures` compatibility), verifies that the values equal the already-preregistered T6/T4 map, and adds a focused test. All M696 outcomes, eligibility, bootstrap, thresholds, seeds, and interpretation remain unchanged. Preserve both earlier source freezes. Bind the corrected scorer and this amendment in a new write-once scoring freeze before the one permitted scoring run. Due to these post-collection corrections, M696 remains explicitly classified as a protocol-deviation predictive study, not fully preregistration-confirmatory evidence. If any further scoring implementation failure occurs, do not patch again on this cohort; stop and disposition as infeasible.

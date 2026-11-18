@@ -1,0 +1,9 @@
+# M690 preregistration amendment 02
+
+**Date:** 2026-11-16, before any M690 cohort or decision-value outcome data.
+
+## Frozen reply evaluator correction
+
+The preregistered rollout uses Python `GreedyAgent` for two replies. The M690 correctness fixture executes three full rollout rewards in about five seconds including process/test setup; this makes the frozen 1,120 rollout evaluations per root likely to exceed the 30s/root feasibility cap. Before any cohort values or pilot resource measurement, replace only the reply implementation with the existing Rust-backed `native_best_play` max-immediate-score procedure. The fixed rollout policy is now: native maximum-score play with the native generator's deterministic tie order for opponent and root replies; if no play is returned, use the existing GreedyAgent fallback for exchange/pass. Verify on deterministic legal fixtures that the native reply's score equals the Python GreedyAgent maximum score. Tie actions may differ because Python GreedyAgent breaks score ties by leave then tie key, while native best-score returns a deterministic native traversal winner; this tie rule is now part of the frozen M690 proxy.
+
+This changes the rollout value model, not the PSSH/UCB1 allocation hypothesis, action support, 24 exploration calls, 128-scenario reference batch sizes, independent-batch stability criterion, runtime ceilings, or held-out statistical gate. M690 remains a diagnostic of allocation quality under a specified shallow deterministic reply policy, not strength evidence. The change is motivated by a correctness-fixture elapsed-time observation only; no root rankings, selector decisions, rollout rewards, or cohort values were inspected or persisted. The native maximum-score algorithm and its build artifact must be frozen and verified before any M690 runtime pilot or cohort seed use.

@@ -1,0 +1,15 @@
+{
+  "experiment": "M714",
+  "amendment": "pre-analysis model-file digest linkage repair",
+  "timing": "after heldout value collection completed; before heldout analysis or metric inspection",
+  "implementation_freeze_sha256": "223d053e2f2171c5e9a810527fc7fc04a30d0c2245abe8fa5237fd83668e7e13",
+  "heldout_results_sha256": "d8127f2c949f765690cd31e8f2b72eb091e37ff63553133496f562b1782990d7",
+  "analyzer_original_sha256": "f42de71cc0722fecc1de381d3ea98291fafc3f163ef476e97e3f308ca7d15f39",
+  "analyzer_corrected_sha256": "ee718b35b4bd8a47b9d6bf173bed6068179a3a01d19c06c98c631bd7cb48ff5b",
+  "cause": "The runner records SHA-256 of the complete model JSON file. The analyzer incorrectly compared that byte-file digest with the embedded canonical-body digest, which are different by construction.",
+  "repair": "Validate the embedded canonical model digest against the model body and independently validate the runner-recorded file digest against the model JSON bytes.",
+  "criteria_changed": false,
+  "data_or_outcomes_examined": false,
+  "retry_or_replacement": false,
+  "amendment_sha256": "75d1732d3f0490604b8b6b7b372b650e01bb7502a12d89a3681070efa0b8ec74"
+}

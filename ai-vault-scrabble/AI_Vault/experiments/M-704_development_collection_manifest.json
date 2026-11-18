@@ -1,0 +1,129 @@
+{
+  "experiment_id": "M704",
+  "stage": "development",
+  "status": "COMPLETE",
+  "profiles": [
+    {
+      "opponent": "macondo-hasty",
+      "seed_range": [
+        20296458,
+        20296477
+      ],
+      "status": "COMPLETE",
+      "command": [
+        "C:\\GitHub\\scrabble\\mitsake\\.venv\\Scripts\\python.exe",
+        "C:\\GitHub\\scrabble\\mitsake\\scripts\\ex043_macondo_panel.py",
+        "--base-seed",
+        "20296458",
+        "--json-out",
+        "C:\\GitHub\\scrabble\\ai-vault-scrabble\\AI_Vault\\experiments\\bench-external\\M-704_development_macondo-hasty_20296458_20games.json",
+        "--turn-jsonl-out",
+        "C:\\GitHub\\scrabble\\ai-vault-scrabble\\AI_Vault\\experiments\\bench-external\\M-704_development_macondo-hasty_20296458_20games_turns.jsonl",
+        "--include-macondo-rack-in-turns",
+        "--macondo-dir",
+        "C:\\GitHub\\scrabble\\.tools\\macondo-v0.13.9",
+        "--macondo-opponent",
+        "macondo-hasty",
+        "--experiment-id",
+        "M-704-development",
+        "--games",
+        "20",
+        "--search-trials",
+        "8",
+        "--search-candidates",
+        "12",
+        "--search-rollout-depth",
+        "2",
+        "--search-rollout-depth-ms-cap",
+        "1200",
+        "--search-candidate-pool",
+        "equity_score_union",
+        "--search-reply-eval",
+        "max_score",
+        "--search-rollout-utility",
+        "legacy",
+        "--search-warmup-native"
+      ],
+      "panel": {
+        "path": "ai-vault-scrabble\\AI_Vault\\experiments\\bench-external\\M-704_development_macondo-hasty_20296458_20games.json",
+        "sha256": "239a89c1cf9b976c71b91d6ff0b6cd7c4b58f7cb8b2bc216932bbc065037c236",
+        "bytes": 75031
+      },
+      "turns": {
+        "path": "ai-vault-scrabble\\AI_Vault\\experiments\\bench-external\\M-704_development_macondo-hasty_20296458_20games_turns.jsonl",
+        "sha256": "d42ae9fa3565d62584ff0bfe65f01ea6836cc3f15f1219f7d2cc8d9272cabe29",
+        "bytes": 510490
+      },
+      "log": {
+        "path": "ai-vault-scrabble\\AI_Vault\\experiments\\bench-external\\M-704_development_macondo-hasty_20296458_20games.log",
+        "sha256": "263fa3c55ac0ea172a79878cc9f17b85330814429675d048e54c8821ed7ad8f8",
+        "bytes": 12983
+      },
+      "games": 20
+    },
+    {
+      "opponent": "macondo-simming",
+      "seed_range": [
+        20296478,
+        20296497
+      ],
+      "status": "COMPLETE",
+      "command": [
+        "C:\\GitHub\\scrabble\\mitsake\\.venv\\Scripts\\python.exe",
+        "C:\\GitHub\\scrabble\\mitsake\\scripts\\ex043_macondo_panel.py",
+        "--base-seed",
+        "20296478",
+        "--json-out",
+        "C:\\GitHub\\scrabble\\ai-vault-scrabble\\AI_Vault\\experiments\\bench-external\\M-704_development_macondo-simming_20296478_20games.json",
+        "--turn-jsonl-out",
+        "C:\\GitHub\\scrabble\\ai-vault-scrabble\\AI_Vault\\experiments\\bench-external\\M-704_development_macondo-simming_20296478_20games_turns.jsonl",
+        "--include-macondo-rack-in-turns",
+        "--macondo-dir",
+        "C:\\GitHub\\scrabble\\.tools\\macondo-v0.13.9",
+        "--macondo-opponent",
+        "macondo-simming",
+        "--experiment-id",
+        "M-704-development",
+        "--games",
+        "20",
+        "--search-trials",
+        "8",
+        "--search-candidates",
+        "12",
+        "--search-rollout-depth",
+        "2",
+        "--search-rollout-depth-ms-cap",
+        "1200",
+        "--search-candidate-pool",
+        "equity_score_union",
+        "--search-reply-eval",
+        "max_score",
+        "--search-rollout-utility",
+        "legacy",
+        "--search-warmup-native"
+      ],
+      "panel": {
+        "path": "ai-vault-scrabble\\AI_Vault\\experiments\\bench-external\\M-704_development_macondo-simming_20296478_20games.json",
+        "sha256": "48bd8cd89cf00672cf47e9bed569ece3a5d82fe3e0b915b2582d87150d0168c5",
+        "bytes": 75696
+      },
+      "turns": {
+        "path": "ai-vault-scrabble\\AI_Vault\\experiments\\bench-external\\M-704_development_macondo-simming_20296478_20games_turns.jsonl",
+        "sha256": "42986cd42ef634364b1d6add43c6de08240e8081745193779b90d2d201874d44",
+        "bytes": 530797
+      },
+      "log": {
+        "path": "ai-vault-scrabble\\AI_Vault\\experiments\\bench-external\\M-704_development_macondo-simming_20296478_20games.log",
+        "sha256": "7192995833701673fae95909c18f126a6700b47bf0334d962c290159daaa8a49",
+        "bytes": 12990
+      },
+      "games": 20
+    }
+  ],
+  "wall_cap_seconds": 3600,
+  "native_extension": "C:\\GitHub\\scrabble\\mitsake\\.venv\\Lib\\site-packages\\scrabble_native\\scrabble_native.cp313-win_amd64.pyd",
+  "seat_schedule": "EX043 alternates search seat across 20 games/profile",
+  "elapsed_seconds": 1012.037631700281,
+  "python_executable": "C:\\GitHub\\scrabble\\mitsake\\.venv\\Scripts\\python.exe",
+  "opponent_version": "v0.13.9+NWL23.kwg+cgp-bot"
+}
