@@ -146,6 +146,66 @@ def _rank_search_candidates(
             seen.add(cid)
             merged.append(move)
         return sorted(merged, key=equity_key, reverse=True)
+    if candidate_pool == "pareto_score_leave_exposure":
+        unique_plays: list[Move] = []
+        input_seen: set[int] = set()
+        for move in plays:
+            cid = stable_candidate_id(move)
+            if cid not in input_seen:
+                input_seen.add(cid)
+                unique_plays.append(move)
+        plays = unique_plays
+        by_equity = sorted(plays, key=equity_key, reverse=True)[:candidates]
+        by_score = sorted(plays, key=lambda move: (move.score, tie_key(move)), reverse=True)[:candidates]
+        control_seen: set[int] = set()
+        control: list[Move] = []
+        for move in by_equity + by_score:
+            cid = stable_candidate_id(move)
+            if cid not in control_seen:
+                control_seen.add(cid)
+                control.append(move)
+        target = len(control)
+        if target == 0:
+            return []
+
+        metrics: list[tuple[int, float, float]] = []
+        for move in plays:
+            leave = leave_value(remaining_letters(view.rack, move.placements), lexicon_name=lex)
+            exposure = exposure_penalty(view.board, move.placements) / 3.0
+            if not math.isfinite(leave) or not math.isfinite(exposure):
+                raise ValueError("M744 move attributes must be finite")
+            metrics.append((move.score, leave, exposure))
+
+        def dominates(a: tuple[int, float, float], b: tuple[int, float, float]) -> bool:
+            return (
+                a[0] >= b[0] and a[1] >= b[1] and a[2] <= b[2]
+                and (a[0] > b[0] or a[1] > b[1] or a[2] < b[2])
+            )
+
+        dominated: list[list[int]] = [[] for _ in plays]
+        domination_count = [0] * len(plays)
+        for i in range(len(plays)):
+            for j in range(i + 1, len(plays)):
+                if dominates(metrics[i], metrics[j]):
+                    dominated[i].append(j)
+                    domination_count[j] += 1
+                elif dominates(metrics[j], metrics[i]):
+                    dominated[j].append(i)
+                    domination_count[i] += 1
+
+        front = [i for i, count in enumerate(domination_count) if count == 0]
+        selected: list[int] = []
+        while front and len(selected) < target:
+            front.sort(key=lambda i: equity_key(plays[i]), reverse=True)
+            selected.extend(front[: target - len(selected)])
+            following: list[int] = []
+            for index in front:
+                for below in dominated[index]:
+                    domination_count[below] -= 1
+                    if domination_count[below] == 0:
+                        following.append(below)
+            front = following
+        return [plays[index] for index in selected]
     if candidate_pool in (
         "equity4_score4_fill8",
         "equity4_score8",
@@ -373,7 +433,7 @@ class SearchAgent:
             "equity4_score8_capfill", "equity_score_union_capfill",
             "equity4_score8_fill12",
             "equity4_score4_fill8",
-            "strategic_action_abstraction"
+            "strategic_action_abstraction", "pareto_score_leave_exposure"
         ):
             raise ValueError(candidate_pool)
         if rollout_utility not in ("legacy", "equity_minus_reply_score", "root_playout_spread"):
@@ -1462,7 +1522,7 @@ class SearchAgent:
                 "equity", "equity_score_union", "equity4_score8", "equity4_score8_budget96",
                 "equity4_score8_capfill", "equity_score_union_capfill",
                 "equity4_score8_fill12", "equity4_score4_fill8",
-                "strategic_action_abstraction"
+                "strategic_action_abstraction", "pareto_score_leave_exposure"
             )
         )
 

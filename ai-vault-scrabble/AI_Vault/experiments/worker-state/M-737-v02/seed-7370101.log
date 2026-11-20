@@ -1,0 +1,21 @@
+Traceback (most recent call last):
+  File "C:\GitHub\scrabble\mitsake\scripts\m737_fixture.py", line 210, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "C:\GitHub\scrabble\mitsake\scripts\m737_fixture.py", line 201, in main
+    run_worker(args.request, args.result)
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\GitHub\scrabble\mitsake\scripts\m737_fixture.py", line 134, in run_worker
+    _run_seed(int(payload["seed"]), result)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\GitHub\scrabble\mitsake\scripts\m737_fixture.py", line 122, in _run_seed
+    play_match(game, lambda player: agents[player], max_turns=120)
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\GitHub\scrabble\mitsake\scrabble_engine\game.py", line 388, in play_match
+    game.apply(agent.choose(game.public_view()))
+               ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "C:\GitHub\scrabble\mitsake\scripts\m737_fixture.py", line 95, in choose
+    action = diagnostic.choose(view)
+  File "C:\GitHub\scrabble\mitsake\scrabble_engine\m737_agent.py", line 95, in choose
+    raise TimeoutError(f"M737 decision exceeded outer budget: {elapsed_ms:.3f}ms")
+TimeoutError: M737 decision exceeded outer budget: 1637.571ms

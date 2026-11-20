@@ -1,0 +1,18 @@
+{
+  "experiment": "M737",
+  "status": "RETIRED_FAILED_FEASIBILITY",
+  "retired_frame": [
+    7370201,
+    7370220
+  ],
+  "invoked_seeds": [
+    7370201
+  ],
+  "failure": "single 12-action x 4-world native batch exceeded outer decision budget",
+  "observed_elapsed_ms": 1550.65,
+  "completed_roots": 0,
+  "scores_or_action_values_persisted": false,
+  "strength_inference": "none",
+  "no_retry_or_replacement": true,
+  "interpretation": "The 4-world treatment missed the 1,200ms limit. The 12x8 frame was 1,637.571ms, so halving worlds reduced elapsed time by only 5.3% on these distinct roots; the synthetic open-center 12x4 timing did not predict late-game fixture latency. This points to state-dependent generation/response cost and insufficient deadline-safe decomposition, not a strength result."
+}

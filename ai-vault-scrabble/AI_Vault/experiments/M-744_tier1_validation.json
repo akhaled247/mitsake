@@ -1,0 +1,20 @@
+{
+  "experiment_id": "M-744",
+  "status": "PASS_TIER1",
+  "primary_family": "Root candidate generation and action support",
+  "checks": {
+    "native_release_build": "PASS",
+    "python_nondominance_fixture": "PASS",
+    "python_rust_opening_support_parity": "PASS",
+    "control_width_parity": "PASS",
+    "support_unique_and_legal_by_native_generation": "PASS",
+    "search_agent_rust_opt_in_eligible": "PASS"
+  },
+  "verification_command": "cd mitsake; .venv/Scripts/python.exe -m pytest tests/test_search_candidate_pool.py tests/test_rust_union_candidate_parity.py -q",
+  "focused_tests_passed": 28,
+  "focused_tests_failed": 0,
+  "native_build_command": "cd mitsake; .venv/Scripts/python.exe -m maturin develop --release",
+  "scope": "component correctness only; no strategic values, source cohort, or strength result",
+  "production_default_changed": false,
+  "champion_changed": false
+}

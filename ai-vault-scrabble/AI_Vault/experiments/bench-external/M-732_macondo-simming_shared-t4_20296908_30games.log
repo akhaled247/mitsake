@@ -1,0 +1,33 @@
+game 1/30 seed=20296908 spread=-19 wall=37.0s
+Traceback (most recent call last):
+  File "C:\GitHub\scrabble\mitsake\scripts\ex043_macondo_panel.py", line 692, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "C:\GitHub\scrabble\mitsake\scripts\ex043_macondo_panel.py", line 502, in main
+    row = play_search_vs_macondo(
+        lexicon,
+    ...<68 lines>...
+        preserve_agent_racks_across_seat_swap=args.preserve_agent_racks,
+    )
+  File "C:\GitHub\scrabble\mitsake\scrabble_engine\macondo_match.py", line 358, in play_search_vs_macondo
+    play_match(
+    ~~~~~~~~~~^
+        game,
+        ^^^^^
+    ...<14 lines>...
+        ),
+        ^^
+    )
+    ^
+  File "C:\GitHub\scrabble\mitsake\scrabble_engine\game.py", line 388, in play_match
+    game.apply(agent.choose(game.public_view()))
+               ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "C:\GitHub\scrabble\mitsake\scrabble_engine\macondo_match.py", line 430, in choose
+    candidates = macondo_bot_play(
+        cgp,
+    ...<3 lines>...
+        timeout=cgp_bot_timeout_seconds(self._spec),
+    )
+  File "C:\GitHub\scrabble\mitsake\scrabble_engine\macondo_client.py", line 222, in macondo_bot_play
+    raise RuntimeError(_subprocess_failure_message(result, cwd=macondo_data_dir))
+RuntimeError: Macondo subprocess exited with code 2; cwd=C:\GitHub\scrabble\.tools\macondo-v0.13.9; command='C:\\GitHub\\scrabble\\.tools\\macondo-cgp-bot-v0.13.9-cgo-1p2.exe'; stdout_tail=''; stderr_tail='{"level":"error","error":"context deadline exceeded","time":"2026-11-19T08:51:54-06:00","message":"abdada-error"}\npanic: runtime error: index out of range [0] with length 0\n\ngoroutine 1 [running]:\ngithub.com/domino14/macondo/ai/bot.endGameBest({0x7ff672f6db28, 0x9a1af4c81c0}, 0x9a1af5984b0, 0xc)\n\tC:/Users/abdul/go/pkg/mod/github.com/domino14/macondo@v0.13.9/ai/bot/elite.go:166 +0x65f\ngithub.com/domino14/macondo/ai/bot.eliteBestPlay({0x7ff672f6db28, 0x9a1af4c81c0}, 0x9a1af5984b0)\n\tC:/Users/abdul/go/pkg/mod/github.com/domino14/macondo@v0.13.9/ai/bot/elite.go:83 +0x470\ngithub.com/domino14/macondo/ai/bot.(*BotTurnPlayer).BestPlay(0x9a1af5224e0?, {0x7ff672f6db28?, 0x9a1af4c81c0?})\n\tC:/Users/abdul/go/pkg/mod/github.com/domino14/macondo@v0.13.9/ai/bot/bot_player.go:339 +0x65\nmain.run()\n\tC:/GitHub/scrabble/.tools/macondo-cgp-bot-v0.13.9/main.go:162 +0xb45\nmain.main()\n\tC:/GitHub/scrabble/.tools/macondo-cgp-bot-v0.13.9/main.go:31 +0x25\n'

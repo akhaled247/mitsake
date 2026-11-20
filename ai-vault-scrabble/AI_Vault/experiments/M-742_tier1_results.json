@@ -1,0 +1,25 @@
+{
+  "experiment_id": "M-742",
+  "tier": 1,
+  "status": "PASS_SEQUENCE_FORM_PARITY",
+  "source_freeze": "M-742_implementation_freeze.json",
+  "command": ".venv/Scripts/python.exe -m pytest tests/test_m742_subgame.py -q",
+  "result": "5 passed",
+  "fixtures": {
+    "strategy_fusion_delayed_resolution": "shared-information value 0.0; root chooses through the PLAY policy; perfect-information split control value -0.6",
+    "private_observation_split": "two information sets; expected value 3.0",
+    "legal_action_support": "distinct private observations retain distinct supports; expected value 2.0",
+    "invalid_same_information_support": "rejected before solving",
+    "perfect_recall_violation": "rejected before solving",
+    "seeded_extensive_form_trees": 100,
+    "generator": "PCG64 seed 74201; two hidden chance worlds; four alternating decision layers; binary action support; at most 32 terminal paths"
+  },
+  "acceptance": {
+    "sequence_form_vs_independent_normal_form_lp": "all 100 comparisons within 1e-8; test assertion passed",
+    "primal_dual_gap": "all solved cases within 1e-8; test assertion passed",
+    "illegal_or_unavailable_policy_edges": 0,
+    "nonfinite_payoffs": 0
+  },
+  "runtime_seconds_approx": 36,
+  "scope": "This validates only the generic perfect-recall tree compiler and sequence-form LP on finite synthetic fixtures. It does not validate the Scrabble adapter, sampling distribution, or playing strength."
+}

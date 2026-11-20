@@ -179,3 +179,86 @@ M720 behavior-cell support changed the 12-action set on 14/20 fresh Random-vs-Gr
 
 
 **M731 disposition (2026-11-17):** The exact bag-one regret hypothesis remains untested. The seed-free frame yielded only 2 eligible roots from 20 games against a minimum of 3; scorer and oracle did not run. Retire fixture seeds; proposed target ranges remain unused. The next slate selects M732 fresh competitive reproduction of the M729 profile-conditioned reply-policy mechanism after its infrastructure-only interruption.
+
+**H-M732 (Opponent action/reply; streak 1):** Under fixed root support, 8 depth-2 trials, and 6,000ms decision cap, frozen M704 HASTY T2/T2 and SIMMING T6/T6 reply sampling improve paired spread against their matching Macondo profiles versus max-score. Falsified for the target if integrity/resource gates pass and equal-profile 95% bootstrap upper endpoint is <=0. No target outcomes yet. Preregistered in `M-732_profile_reply_fresh_confirmation_preregistration.md`; analysis consistency is sealed in amendment01.
+
+
+**M732 disposition:** Frozen profile-conditioned reply hypothesis remains untested: the one-shot competitive collection failed on an external Macondo helper timeout/panic, and all outcome artifacts are quarantined. Do not analyze or retry its seeds. The pinned v0.13.9 source path is now verified. Selected next substantive hypothesis from the diversity slate: paired sequential best-arm identification for root rollout allocation versus uniform paired allocation on fresh roots, equal evaluator-call budget. Preregister before collecting; exclude M713 heldout data.
+
+
+**M733 preregistered:** cheap disagreement-based root mining may enrich for positions where current top-equity action has higher simple regret under a disjoint fixed depth-2 holdout. Primary family Other: adversarial diagnostic position generation. Falsification/gates and source split are frozen in the M733 preregistration. No source seeds consumed; M713/M377/M682 data prohibited from reuse.
+
+
+**M733 disposition:** The disagreement miner advanced as a diagnostic mechanism only. It enriched roots for regret of static top-equity candidate 0 within a 12-action support under the fixed evaluator (delta +1.7964, CI [+0.7888,+3.0049]). Candidate 0 was not the SearchAgent action. All scored roots had bag 11-20 and mined roots had higher legal-move counts; new matched design needed. No strength conclusion. Family streak Other=1.
+
+**H-M734 (Opponent action/reply; streak 1):** Under frozen M704 depth-2 reply maps and identical Mitsake configuration, matching profile policy arms improve paired spread versus max-score against HASTY/SIMMING under the repository's rung-18 Macondo helper ceiling (600s SIMMING default), passing the frozen M732 analysis/resource gates. Falsify only if integrity/resource gates pass and equal-profile 95% upper endpoint <=0. M732 remains unadjudicated due its 12s override helper timeout/panic; all M732 outputs remain unopened/quarantined. Fresh M734 seeds are only proposed, not reserved.
+
+
+**M734 disposition:** The frozen M704 reply-policy strength hypothesis remains untested. Seed-free Tier 2 could not complete under the registered budget: four HASTY arms completed, SIMMING/max-score timed out at 420s, and remaining SIMMING arms were not launched. No target seeds reserved; HASTY fixture outcomes remain unopened/quarantined. Opponent family streak=1.
+
+**H-M735 (Root candidate generation/action support; streak 1):** Disagreement-directed selection enriched roots for high regret of the *actual frozen champion-selected action* versus random controls matched on bag band and legal-move count, using fresh public roots and a disjoint fixed-world holdout. Advance only if mean matched regret delta >=+0.50 and paired bootstrap lower 95% endpoint >0; falsify if upper <=0. Diagnostic only. No M733 data reuse.
+
+
+**M735 disposition:** Completed with 80 fresh public roots, 20 branching/bag-matched pairs, and 40 disjoint-world holdouts. Integrity audit passed. Champion-action regret delta +2.1505, paired 95% CI [-0.6326,+5.5810]; both preregistered advancement and evidence-against gates missed. Inconclusive diagnostic; no strength inference. Retire full source frame 7350201-7350600 and fixture IDs 7350001-7350003. Root family streak=1.
+
+**H-M736 (Search structure/endgame; streak 1):** Batch evaluation that shares root board parsing, cross masks, and legal-play generation across candidate actions and common worlds returns bit-identical values to the scalar fixed-world evaluator and improves median throughput by >=1.25x across six frozen fixture roots, with no root slower than scalar. This is a feasibility mechanism only; strength requires a separate equal-wall follow-up.
+
+
+**M736 disposition:** Exact scalar/batch values matched across six public roots and three branching strata. Median throughput ratio 5.386x; minimum per-root 3.503x; integrity audit passed. Search-family streak=1. This is evaluator feasibility only, not playing strength. Retire fixture frame 7360001-7360020.
+
+**H-M737 (Search structure/endgame; streak 2):** An opt-in 12-action, common-hidden-rack, batched legal-state depth-2 evaluator was hypothesized to improve paired spread at equal clocks. Its original adaptive/up-to-32-world form and two fixed-batch amendments all failed local feasibility at 1,735.932ms, 1,637.571ms, and 1,550.650ms against a 1,200ms cap. Competitive strength remains untested; no default or champion change.
+
+
+**M737 disposition (2026-11-19):** All three frozen 12-action batched-policy variants failed the 1,200ms local decision cap (1,735.932ms adaptive/up-to-32-world; 1,637.571ms fixed 8-world; 1,550.650ms fixed 4-world). All frames retired; no score/action-value artifacts, strength evidence, or Macondo seeds. The strength hypothesis remains untested. Search-structure streak=2. See `M-737_disposition.md` and `M-737_integrity_audit.json`.
+
+**H-M738 (Root candidate generation/action support; streak 1 after Search streak 2):** A MAP-Elites archive over public legal low-bag roots, scored by pilot regret of the actual champion move and indexed by bag phase, hidden-world support, branching, and board occupancy, enriches fresh exact observation-consistent champion regret versus descriptor-matched random roots at equal evaluation cost. Falsify enrichment if the paired-bootstrap 95% upper endpoint is <=0; diagnostic only. Preregistered in `M-738_qd_adversarial_root_discovery_preregistration.md`. No seeds reserved.
+
+
+**H-M739 (Opponent action/reply; streak 1):** A pooled six-feature conditional logit over legal choices was predicted to improve heldout choice log likelihood versus training-selected profile-specific equity-softmax controls. Development falsified advancement: -0.45495 nats/choice (95% descriptive game-cluster CI [-0.55699,-0.35904]); HASTY -0.76138, SIMMING -0.14852. Confirmation was not collected. Reject this exact pooled model on this cohort; do not tune on its labels. No decision or strength evidence. Fresh QD root-discovery experiment selected for M740. See M739 disposition and results.
+
+
+**H-M740 (Root candidate generation/action support; no family-streak change):** Fresh MAP-Elites counterexample enrichment was not evaluated. The one-shot fixture seed did not produce an eligible low-bag public root; no regret values, source cohort, or strength evidence exist. Retire the fixture seed; do not invoke the M740 source frame. A deterministic-fixture hypothesis is registered separately as M741.
+
+**H-M741 (Compute allocation/sampling/metareasoning; preregistered):** Event-keyed coupling of public-conditional hidden-rack/bag worlds and stochastic reply events will create positively correlated action-return samples, reducing paired-difference variance and fixed-budget simple regret while preserving exact arm marginals. This is untested. M373's empty-bag cohort had no hidden-rack uncertainty; M674 did not isolate event-key semantics. See M741 preregistration.
+
+
+**H-M741 implementation note (no mechanism result):** Event-key primitives passed 10 focused component tests. The tests establish deterministic call-order-independent keying and range behavior only; they do not validate Scrabble marginals or estimate variance/regret. Continue with deterministic legal fixtures and an independent physical-world enumerator under amendment01.
+
+
+**H-M741 disposition (Compute allocation/sampling; no family-streak change):** Event-key primitives passed component tests, but the preregistered seedless six-rotation fixture gate produced only five eligible roots. No root rows, tile-marginal audit, rollout, covariance, regret, or strength result exists. Retire the fixed fixture ensemble; do not add rotations or seeds. The event-key mechanism remains untested.
+
+**H-M742 (Search structure; selected, not preregistered):** A deadline-bounded public-observation search with legal anytime incumbent and batched shared-frontier evaluation may improve full-game spread against Macondo over the frozen champion under matched decision clocks. M683's analogous local search was not evaluated due cohort feasibility; M736's batch kernel passed exact parity and speed feasibility. Test directly in fresh competitive games after interface/runtime audit.
+
+
+**H-M742 route correction (pre-preregistration):** Do not repeat EX-242's shared-visit ISMCTS. The corrected M742 candidate is delayed-resolution hidden-history subgame search, structurally distinct from UCB visit pooling. M718's toy exact result supports only the abstract mechanism; its Scrabble feasibility timed out. M742 remains untested and must pass fresh exact parity/runtime gates before any panel.
+
+**H-M742 disposition:** M742 was preregistered and implemented as a sampled scenario-tree compiler with sequence-form LP. Synthetic Tier 1 passed (5 focused tests; 100 small finite-tree parity comparisons), but the frozen NWL23 Tier 2 worker exceeded the 20-second parent cap without a report. This is an adapter/runtime feasibility failure; the bottleneck is unidentified. No competitive values or seeds. Retire this implementation/fixture and do not retry unchanged; see `M-742_disposition.md`.
+
+**H-M743 (Evaluation; selected, pre-preregistration):** A frozen lead/volatility-conditioned utility over the rollout final-spread distribution may improve win outcomes when leading or trailing while preserving mean spread under a registered noninferiority guard. This is a decision-utility hypothesis, not another value regressor. Preregister the map and paired court before implementation/data; no code or seeds yet. See `M-742_post_disposition_three_family_slate.md`.
+
+**H-M743 selection correction 01:** Before preregistration or data, replace the generic variance-penalty idea with a calibrated win-probability surface `Phi((margin-tau)/(alpha+beta*sqrt(tiles_unseen)))`. The current Rust win-probability objective already has a fixed Gaussian scale/tempo approximation; the new hypothesis is empirical calibration from fresh Macondo game outcomes, evaluated on sealed seed clusters. This remains predictive evidence only; engine integration requires a separate strength experiment. See `M-743_selection_correction01_calibrated_win_surface.md`.
+
+
+**H-M743 disposition:** The margin/tiles probit calibration hypothesis remains untested. Infrastructure failure provides no predictive or strength evidence; do not fit from the partial trace or repeat the same block.
+
+**H-M744 (Root candidate generation/action support; untested):** Under a fixed root support size and native evaluation-call budget, retaining nondominated legal moves across immediate score, rack-leave value, and board exposure penalty may reduce held-out decision regret versus equity-score union. Component behavior passed; value hypothesis was not evaluated.
+
+**H-M744 disposition:** The Pareto support implementation passed component correctness, but no hidden-world value/regret comparison ran. Tier 2 is closed after the frozen runner returned INCOMPLETE; do not collect its source frame or repeat fixtures. Hypothesis remains untested, not falsified.
+
+
+**H-M745 disposition (Search structure; streak 2):** Restricted-sequence double-oracle implementation failed exact value parity on registered synthetic case 60 (-1 vs -3); cases 0 and 59 passed. Stop and retire all seed-74501 cases; do not repair or rerun on them. This rejects the tested implementation, not the general family. No Scrabble/Macondo data or strength evidence. See `experiments/M-745_disposition.md`.
+
+
+**H-M746 disposition (Compute allocation/sampling; streak 1):** Action-value cost-space medoids used 16 worlds versus uniform 16 at equal exact-value accesses. Across 80 Smooth cases, delta regret -0.0281 (95% bootstrap [-0.0532,-0.0037]), below the preregistered -0.25 threshold. Across 80 Mixed cases, +0.0171 ([-0.0099,+0.0452]), inconclusive. Rare-catastrophe delta +0.0087 ([-0.0229,+0.0399]); harm gate not met. Reject advancement for this registered sampler; no Scrabble or strength inference. Do not tune/rerun the 240 cases.
+
+
+**H-M747 disposition (Root candidate generation/action support; streak 1):** Conditional top-3 rank coverage at width 12 yielded no gain when pilot ranks were stable (delta 0; control regret 0 on all 80 roots) and was slightly adverse under moderate noise (+0.0020, 95% CI [0,+0.0061]). Under synthetic rank reversal it sharply reduced regret (-2.6360, CI [-2.8127,-2.4612]). Reject broad advancement; preserve the reversal anomaly as a hypothesis about pilot misspecification, not Scrabble evidence. Retire all 240 cases; no tuning or real-game inference.
+
+**H-M748 (preregistered; Root candidate generation/action support; family streak 2):** On a fresh legal NWL23 root, conditional top-3 action-rank coverage from 16 public-uniform one-reply rack worlds may preserve moves whose within-world ranking improves under the native legal-state depth-2 evaluator. Compare fixed width-12 supports against scalar pilot top-12, then measure descriptive regret on 128 disjoint rack worlds. This one-root study tests feasibility and mechanism transfer only; it cannot establish prevalence or playing strength. Falsifiers: no eligible root, protocol/cost gate failure, or no meaningful pilot/deep rank variation; a pass only authorizes a separately preregistered multi-root study.
+
+**H-M748 disposition (Root candidate generation/action support; streak 2):** On one fresh local NWL23 root, cheap-pilot/depth-2 rank correlation was low (mean Spearman 0.261), but conditional coverage and scalar top-12 selected the same 12 actions and both chose the full-pool best action on 128 independent validation racks (zero descriptive regret). The preregistered durable pre-deep snapshot was not persisted before deep values, so classify the run as exploratory with a protocol deviation. This does not reproduce M747?s synthetic rank-reversal decision gain and is not a strength claim. Retire seed 7480001 and all worlds; do not rerun.
+
+**H-M749 (preregistered; Compute allocation/sampling/metareasoning; family streak 1):** At an equal budget of 192 action/world evaluations, paired sequential halving across 12 candidate actions will reduce selected-action regret versus 16 uniform worlds per action in correlated-Gaussian and heteroscedastic synthetic response regimes, without a registered rare-catastrophe harm signal. The 240-case suite and exact generator, staged allocations, bootstrap, and gates are frozen in `M-749_paired_sequential_halving_preregistration.md` and `M-749_implementation_freeze.json`. Synthetic results can only test the allocation mechanism, not Scrabble strength.
+
+**H-M749 disposition (Compute allocation/sampling/metareasoning; streak 1):** Paired sequential halving used exactly 192 evaluations per arm on all 240 synthetic cases. Regret deltas favored treatment modestly in correlated Gaussian (-0.0131, 95% CI [-0.0257,-0.0020]) and heteroscedastic (-0.0394, [-0.0959,-0.0017]) strata but missed the preregistered -0.05 practical gate; the rare-catastrophe harm gate did not fire. No Scrabble inference. Retire cases and do not tune.
+**H-M750 selected (Evaluation, utility, and learned value/policy models; family streak 1):** Reassess a calibrated win-probability surface over public score margin and tiles remaining using a new seed-free one seat-swapped seed-cluster-per-process collection smoke before any fresh labels are reserved. M743 failed before fitting, and all its seeds/partial trace are retired; its single-call smoke is infrastructure evidence only. No win-probability model claim or strength inference yet.

@@ -1,0 +1,113 @@
+{
+  "binaries": [
+    {
+      "bytes": 81399353,
+      "path": ".tools/macondo-v0.13.9/macondo.exe",
+      "sha256": "25d0cca69144b2f309fdb80ae1d56c311f6a996b06c41b1c1bd52d2c8220e070"
+    },
+    {
+      "bytes": 40247202,
+      "path": ".tools/macondo-cgp-bot-v0.13.9-cgo-1p2.exe",
+      "sha256": "7cae5b03766c291a93920b665a79f4739d152a55a9d3b2e58f86de6dcebf2169"
+    },
+    {
+      "bytes": 16197944,
+      "path": ".tools/onnxruntime-v1.29.1/onnxruntime-win-x64-1.29.1/lib/onnxruntime.dll",
+      "sha256": "69661b4cd486730c1b3daeff339bbedd5cb894658ccc88886474b815fbe23e8b"
+    },
+    {
+      "bytes": 4719596,
+      "path": ".tools/macondo-v0.13.9/data/lexica/gaddag/NWL23.kwg",
+      "sha256": "3e74af981fdd974e107283f686da0fe4b7ec84ad0d825d444330c338c33b91ba"
+    }
+  ],
+  "experiment": "M734",
+  "files": [
+    {
+      "bytes": 6541,
+      "path": "mitsake/scripts/m734_tier2.py",
+      "sha256": "0c77045399928d99b2ada3514a88645283d8059fa1df06d27ad91a4fcb5f31a7"
+    },
+    {
+      "bytes": 35019,
+      "path": "mitsake/scripts/ex043_macondo_panel.py",
+      "sha256": "05e96692430cd2d12b5438f03f8ef5713e4bd99157f0469686a99b81239db858"
+    },
+    {
+      "bytes": 1670,
+      "path": "mitsake/scripts/research_panel_runner.py",
+      "sha256": "d3bda67948fe5a6eabd1d299e91549dbfa589e721799baa0af396c25eb48d8ce"
+    },
+    {
+      "bytes": 6585,
+      "path": "mitsake/scrabble_engine/research_supervisor.py",
+      "sha256": "0f26a99c8bbe5fcb42807b884ac0a815f889b43b53d2efacfaa3f553111c89f1"
+    },
+    {
+      "bytes": 8744,
+      "path": "mitsake/scrabble_engine/macondo_client.py",
+      "sha256": "885d9dd0c76d4d633e1eb9cd06eb66852b1b66b9c274ca3f57fe529a0d96ebf2"
+    },
+    {
+      "bytes": 19770,
+      "path": "mitsake/scrabble_engine/macondo_match.py",
+      "sha256": "9ab69f3cd446ad35b704cc09360ebebf33e624281f509201a2b29158ebccc61c"
+    },
+    {
+      "bytes": 8520,
+      "path": "mitsake/scrabble_engine/macondo_opponents.py",
+      "sha256": "a5e25a26516f5ea99f5e0bf65049ceec3cc68c0212409cceebd82692e8877666"
+    },
+    {
+      "bytes": 10668,
+      "path": "mitsake/scripts/m732_collect.py",
+      "sha256": "8b01b45b9fc804bd99aa8e38edcf6cdc2f1362e23816f2d3143f89106179e1ae"
+    },
+    {
+      "bytes": 2389,
+      "path": "mitsake/tests/test_m734_budget_contract.py",
+      "sha256": "6115f6b0499f7ec465fb8a42f5abc52063456bf0856ddda19a2364998246afb8"
+    },
+    {
+      "bytes": 7521,
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-734_profile_reply_fresh_confirmation_preregistration.md",
+      "sha256": "184002067c06e964183fef38f1e0efbdda6fa9f4015dfb5805122be752914e41"
+    },
+    {
+      "bytes": 1525,
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-734_preregistration_amendment01_fixture.md",
+      "sha256": "234957040729a17cc53e3b6531ff8d093331606aa3535c5ea0d48e3cd3e17cb7"
+    },
+    {
+      "bytes": 581,
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-734_tier2_fixture_reservation.json",
+      "sha256": "854662c9c6e824212ae995e0f63ae13e5eb3e847f21110cf505d3c2d0aa07f7d"
+    },
+    {
+      "bytes": 701,
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-734_tier1_validation.json",
+      "sha256": "f2a4b872a8d16aaad550913a1f7234d07f641d71a63827bc4ff909ccdb700506"
+    },
+    {
+      "bytes": 10466,
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-704_selected_model_freeze.json",
+      "sha256": "2de37e1133818a9e4a4e90d63d9475b51a708f34b4ec309dbfd0b8c6aa8d1a70"
+    }
+  ],
+  "freeze_sha256": "ce90de507fc248c853ace559fabf382cbe4d527360a9a82c7d0cf32a8dcdd7aa",
+  "runtime": {
+    "aggregate_timeout_seconds": 3600,
+    "child_timeout_seconds": 420,
+    "fixture_seeds": [
+      7340001,
+      7340002
+    ],
+    "helper_timeout_hasty_seconds": 180,
+    "helper_timeout_simming_seconds": 600,
+    "python": "Python 3.13.14",
+    "sim_threads": 1
+  },
+  "stage": "TIER2_SOURCE_AND_RUNTIME_FREEZE",
+  "status": "FROZEN_PRE_TIER2",
+  "tier1_artifact": "M-734_tier1_validation.json"
+}

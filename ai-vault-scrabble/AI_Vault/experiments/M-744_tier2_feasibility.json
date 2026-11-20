@@ -1,0 +1,35 @@
+{
+  "experiment_id": "M-744",
+  "status": "INCOMPLETE_TIER2_RSS_TELEMETRY",
+  "registered_wall_cap_seconds": 60,
+  "registered_peak_working_set_cap_bytes": 2147483648,
+  "first_fixture": {
+    "source": "sample_opening.json advanced eight deterministic max-score plies",
+    "source_sha256": "b9a5ed884b8e6b798fa5c473011f6e2ba55b6b47eb012021609d84b2e2cb1854",
+    "turns": 8,
+    "legal_actions": 264,
+    "runs_per_arm": 10,
+    "control_support_count": 15,
+    "treatment_support_count": 15,
+    "control_median_ms": 16.501449747011065,
+    "control_p95_ms": 18.320000264793634,
+    "treatment_median_ms": 17.910800175741315,
+    "treatment_p95_ms": 18.340500071644783,
+    "support_ids_persisted": false,
+    "action_values_or_labels_opened": false,
+    "peak_working_set_captured": false
+  },
+  "amendment01_fixture": {
+    "source": "sample_opening.json advanced nine deterministic max-score plies",
+    "status": "FAILED_TO_PERSIST_FIXTURE_OUTPUT",
+    "failure": "post-run digest serialization called missing Board.to_rows; process exited before printing or writing measurements",
+    "ranker_arms_invoked": true,
+    "GetProcessMemoryInfo_called": true,
+    "peak_working_set_persisted": false,
+    "action_values_or_labels_persisted": false,
+    "retry_allowed": false
+  },
+  "interpretation": "Timing and support-width checks passed on the first fixture, but the required 2GiB peak-working-set cap was not verified. The preregistered second telemetry fixture failed to persist results. Tier 2 is incomplete; no source cohort or strength evaluation is authorized.",
+  "source_or_macondo_seeds_reserved": false,
+  "next_fresh_macondo_seed": 20297180
+}

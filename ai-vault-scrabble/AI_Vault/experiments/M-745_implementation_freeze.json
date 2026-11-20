@@ -1,0 +1,27 @@
+{
+  "amendments": [
+    "ai-vault-scrabble/AI_Vault/experiments/M-745_preregistration_amendment01_pre_freeze_smoke.md"
+  ],
+  "commands": [
+    ".\\.venv\\Scripts\\python.exe -m pytest tests/test_m745_double_oracle.py -q",
+    ".\\.venv\\Scripts\\python.exe scripts/m745_run_tier1.py"
+  ],
+  "development_smoke": "M-745_preregistration_amendment01_pre_freeze_smoke.md; fixture retired; no registered case used",
+  "execution": "Sequential isolated worker process per case; 20s per-case wall cap, 600s suite cap, 1GiB observed worker RSS cap",
+  "experiment_id": "M-745",
+  "freeze_date": "2026-11-20",
+  "preregistration": "ai-vault-scrabble/AI_Vault/experiments/M-745_restricted_sequence_double_oracle_preregistration.md",
+  "primary_family": "Search structure and endgame solving",
+  "results": "Focused tests: registered cases 0, 59, and 119 passed; case 60 failed exact value parity (-1 vs -3). Pytest also passed invalid-information fixture. Full 120-case runner was not invoked. All seed-74501 cases retired.",
+  "source_hashes_sha256": {
+    "scrabble_engine/m742_subgame.py": "7ac88465e9e9466ca64755897f22301c2423516fb9c4088ea094aefa4f275023",
+    "scrabble_engine/m745_double_oracle.py": "8edbaa537969a35c89fcd6f043142454413d6d679b7ffcb9eaa561411561c5a5",
+    "scrabble_engine/m745_fixtures.py": "5320315553b24e7382afd62ea19aaa8f8b0b3d9685c736e44910d2ae2a229775",
+    "scripts/m555_zero_sum_subgame_solver.py": "fd9692feb7fb2592a6028c6d924f0f2ab64b54044f30336ed0e76825dd3d4f09",
+    "scripts/m745_run_case.py": "a17744c7c18b0563d9cdd90d34a3b1a564df1280d039e01a6d1f83d09bb12fad",
+    "scripts/m745_run_tier1.py": "ee6fcc93cf877e72e1f6ad879be4dcf3bbc7e4476c369aec3b637b7dcfaf603f",
+    "tests/test_m745_double_oracle.py": "834733b923665d593ae1cc2718951134b4179e5745819d2e0732f379ab089dfe"
+  },
+  "status": "TIER1_FAILED_CORRECTNESS_CASE60",
+  "suite": "120 deterministic generated imperfect-information trees; PCG64 SeedSequence([74501,index]); 0-59 sparse, 60-119 dense_noisy"
+}

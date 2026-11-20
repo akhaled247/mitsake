@@ -1,0 +1,194 @@
+{
+    "experiment":  "M738",
+    "status":  "TIER1_TIER2_PASS_SOURCE_FRAME_RETIRED",
+    "validated_at":  "2026-11-19",
+    "commands":  [
+                     "mitsake/.venv/Scripts/python.exe -m pytest tests/test_m738_qd.py tests/test_m675_information_set.py -q",
+                     "mitsake/.venv/Scripts/python.exe -m py_compile M738 engine, collector, freeze, scoring, Tier 2 and test files",
+                     "mitsake/.venv/Scripts/python.exe scripts/m738_freeze_manifest.py",
+                     "mitsake/.venv/Scripts/python.exe scripts/m738_tier2_fixture.py"
+                 ],
+    "pytest":  "16 passed",
+    "py_compile":  "passed",
+    "verified":  [
+                     "24-cell descriptor validation and deterministic MAP-Elites archive/control selection",
+                     "M738 pilot-world determinism and public inventory consistency",
+                     "public-row to exact-solver adapter preserves unseen multiplicities",
+                     "paired-cell bootstrap deterministic and equal-weighted",
+                     "one-ply fixed-action maximum equals unrestricted observation-consistent value",
+                     "two-ply DP fixed-action and unrestricted values match independent physical-index oracle on deterministic fixtures",
+                     "exact regret nonnegative and illegal fixed action rejected",
+                     "M738 fresh Tier 2 root exact solver feasible: 8 worlds, 34,160 expansions, 29.703 seconds; fixed-action physical parity passed"
+                 ],
+    "registered_fixture_frame":  [
+                                     7380021,
+                                     7380040
+                                 ],
+    "registered_source_frame":  [
+                                    7380201,
+                                    7381400
+                                ],
+    "seed_invocations":  [
+                             7380021
+                         ],
+    "files":  [
+                  {
+                      "path":  "mitsake/pyproject.toml",
+                      "sha256":  "41c6379f3d16585bc0181850ed36b9b39c160251e55464debffe360973da23c9",
+                      "bytes":  580
+                  },
+                  {
+                      "path":  "mitsake/scrabble_engine/agents.py",
+                      "sha256":  "9c4c4ce5c1d61415a5ee0c11a4d5da1f8afdd8ab880ede6a3da27f765dad3bbc",
+                      "bytes":  152576
+                  },
+                  {
+                      "path":  "mitsake/scrabble_engine/m675_exact_search.py",
+                      "sha256":  "763e70a30959a64a394c3136bdc5d5f24c687d6dea3359ba6c51bca4072114eb",
+                      "bytes":  11797
+                  },
+                  {
+                      "path":  "mitsake/scrabble_engine/m675_information_set.py",
+                      "sha256":  "7140bd6f73b19825c3a5be4d80caab226eeabea2de3f09d42a51622275392555",
+                      "bytes":  3311
+                  },
+                  {
+                      "path":  "mitsake/scrabble_engine/m675_oracle.py",
+                      "sha256":  "a701712bb4abaf9b04380a147437835887314cf0ca53c8e5895bf6d372ba838e",
+                      "bytes":  7490
+                  },
+                  {
+                      "path":  "mitsake/scrabble_engine/m738_analysis.py",
+                      "sha256":  "dd1886cc6bf72fbb76116f1ce0b3a6ff4ad80674f454030b04ce23e2741591bc",
+                      "bytes":  1531
+                  },
+                  {
+                      "path":  "mitsake/scrabble_engine/m738_discovery.py",
+                      "sha256":  "34a6f7b6a0c51166eece4694295971e68f1bc7ec23c2a2655f14de506d30c1c6",
+                      "bytes":  9152
+                  },
+                  {
+                      "path":  "mitsake/scrabble_engine/m738_exact.py",
+                      "sha256":  "12d55757250fc53181bc81c4497c508721ad0dc6daf21568d50542477f03c80e",
+                      "bytes":  5407
+                  },
+                  {
+                      "path":  "mitsake/scrabble_engine/m738_oracle.py",
+                      "sha256":  "d9869468ea336f150c21a1aae1248b03216361096b65e6bbf5bc211a070aeb10",
+                      "bytes":  1512
+                  },
+                  {
+                      "path":  "mitsake/scrabble_engine/m738_qd.py",
+                      "sha256":  "4537c77ae3794946a6afa971d96d6ae4b6cb801ed616f2db900610561a8510f4",
+                      "bytes":  4514
+                  },
+                  {
+                      "path":  "mitsake/scrabble_engine/native_bridge.py",
+                      "sha256":  "f27477e43271a28ca15a92e6e0b56e97ed621fdc2100e461545f0aa9f8c0f6c3",
+                      "bytes":  70427
+                  },
+                  {
+                      "path":  "mitsake/scrabble_native/Cargo.lock",
+                      "sha256":  "56331b9f3330f53bb928de99967b68c6b67ceec335e90e8da6ed4617b85f5c44",
+                      "bytes":  3391
+                  },
+                  {
+                      "path":  "mitsake/scrabble_native/Cargo.toml",
+                      "sha256":  "ec209177ac354406c2f55ee8a5b3bd5ec730772fba66717baf31099308bd099e",
+                      "bytes":  280
+                  },
+                  {
+                      "path":  "mitsake/scrabble_native/src/endgame.rs",
+                      "sha256":  "0134382a824a7bfe8b2f5fcaab4ea90a5e8c0b9887e2cbaac75eabe9db8ac002",
+                      "bytes":  148951
+                  },
+                  {
+                      "path":  "mitsake/scrabble_native/src/game.rs",
+                      "sha256":  "fde2992c0e9ce6b91fa0db655bc3c8ebaf50cd5bbcc8576c848a0457ea6e289d",
+                      "bytes":  10924
+                  },
+                  {
+                      "path":  "mitsake/scrabble_native/src/ismcts.rs",
+                      "sha256":  "266121fd7b73774ef0030c077627a2cca00b5f24cbf4080b8ddf86de91005395",
+                      "bytes":  2818
+                  },
+                  {
+                      "path":  "mitsake/scrabble_native/src/lib.rs",
+                      "sha256":  "550ebe000beea504e1e6a50e5ed54e3c06ff40c34a4088c47cb151b240bfb533",
+                      "bytes":  105844
+                  },
+                  {
+                      "path":  "mitsake/scrabble_native/src/search.rs",
+                      "sha256":  "e7151d12a07586644af0ed8ccc95f885a6f256077014c746d007b04ce44a639f",
+                      "bytes":  365159
+                  },
+                  {
+                      "path":  "mitsake/scripts/m377_paired_sequential_move_identification.py",
+                      "sha256":  "dade1e601c7a97f926c8f9894b7d6849b81e3500e8e8d522dcf92bc5a25ecd17",
+                      "bytes":  17203
+                  },
+                  {
+                      "path":  "mitsake/scripts/m735_discovery.py",
+                      "sha256":  "ea63771e01e627473251b33c793554a20648d43f6a2ecd99a03c757e9b120a5e",
+                      "bytes":  12460
+                  },
+                  {
+                      "path":  "mitsake/scripts/m738_analyze_results.py",
+                      "sha256":  "eae977af6cd9557ec3f1c8fd5bb97a2dfb6b8c11444f91f070d9ede0dd818d73",
+                      "bytes":  2750
+                  },
+                  {
+                      "path":  "mitsake/scripts/m738_collect_roots.py",
+                      "sha256":  "1cee4882b905386451776aa06bf5172c1232470b680eb46680de5db3468f30dd",
+                      "bytes":  9698
+                  },
+                  {
+                      "path":  "mitsake/scripts/m738_freeze_manifest.py",
+                      "sha256":  "0c0fbd4f7a7f6e16521dc2bcfa35b8fd34c35acbc501feeff5fdf26e39fa806b",
+                      "bytes":  3481
+                  },
+                  {
+                      "path":  "mitsake/scripts/m738_freeze_pairs.py",
+                      "sha256":  "0b9c2e142fc10f94dc4d92a11a0500c9c1ead89f530ad155fee3cb7d6c94eca1",
+                      "bytes":  3348
+                  },
+                  {
+                      "path":  "mitsake/scripts/m738_score_exact.py",
+                      "sha256":  "afd4a6cce8cd52cd9c23b8d69eac944bfcb191465533f14bfa40542a70f4105a",
+                      "bytes":  6363
+                  },
+                  {
+                      "path":  "mitsake/scripts/m738_tier2_fixture.py",
+                      "sha256":  "1c74b3f58e1f5dedbcf29766a5214fcdbd8bdc3446a8fb5381c7f92cde0953e1",
+                      "bytes":  7834
+                  },
+                  {
+                      "path":  "mitsake/tests/test_m738_qd.py",
+                      "sha256":  "217710a1ac09160397d29ace207ef6bfce2fe52b6a9f65a3ee08e61705ae3d68",
+                      "bytes":  9969
+                  }
+              ],
+    "limits":  [
+                   "No public source cohort persisted",
+                   "Source frame 7380201-7381400 invoked once and retired after collector quota-contract bug; 623 game events retained, no pilot/exact scoring",
+                   "No Macondo seeds used; no strength claim",
+                   "Tier 2 frame 7380001-7380020 retired; fresh frame 7380021-7380040 passed"
+               ],
+    "retired_fixture_frame":  [
+                                  7380001,
+                                  7380020
+                              ],
+    "successful_fixture_frame":  [
+                                     7380021,
+                                     7380040
+                                 ],
+    "source_frame_invoked":  [
+                                 7380201,
+                                 7381400
+                             ],
+    "implementation_freeze":  {
+                                  "sha256":  "22c841b705cc915b7317e9008d2bb49ea90e9d6dde977c96fd5102d2a6b143d5",
+                                  "path":  "M-738_implementation_freeze_v05.json"
+                              }
+}
+

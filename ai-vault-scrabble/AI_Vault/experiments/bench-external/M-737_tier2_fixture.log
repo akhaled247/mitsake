@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "C:\GitHub\scrabble\mitsake\scripts\m737_fixture.py", line 210, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "C:\GitHub\scrabble\mitsake\scripts\m737_fixture.py", line 203, in main
+    print(json.dumps(run(), indent=2))
+                     ~~~^^
+  File "C:\GitHub\scrabble\mitsake\scripts\m737_fixture.py", line 162, in run
+    raise RuntimeError(f"M737 fixture game worker failed: {status['status']}")
+RuntimeError: M737 fixture game worker failed: FAILED

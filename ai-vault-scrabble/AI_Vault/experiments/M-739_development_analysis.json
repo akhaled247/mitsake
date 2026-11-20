@@ -1,0 +1,461 @@
+{
+  "analysis": {
+    "complete_game_gain_means": {
+      "macondo-hasty": {
+        "0": -0.811818683847924,
+        "1": -0.9983161043884062,
+        "10": -0.12071743877185119,
+        "11": -0.984719291874706,
+        "12": -0.7631291409034561,
+        "13": -0.8295920349202909,
+        "14": -0.6433549135605412,
+        "15": -0.7810759168345831,
+        "16": -0.5849257362157659,
+        "17": -1.003253846957633,
+        "18": -0.8186948691375012,
+        "19": -0.7168745538877075,
+        "2": -0.6862671425014562,
+        "3": -1.1018016845387266,
+        "4": -0.6416785058141791,
+        "5": -1.0637966625704904,
+        "6": -0.5571811271984942,
+        "7": -0.7586473127038706,
+        "8": -0.49018376748672915,
+        "9": -0.8716304876306658
+      },
+      "macondo-simming": {
+        "0": -0.5101480307437892,
+        "1": 0.11229648386054579,
+        "10": -0.004517443722963965,
+        "11": 0.1290022805959578,
+        "12": 0.18581176145476258,
+        "13": 0.20819339559070923,
+        "14": -0.25005410693581825,
+        "15": 0.09062495621695955,
+        "16": 0.28965064296279713,
+        "17": 0.07181251081847498,
+        "18": -0.26267922007259625,
+        "19": -0.23648707761883514,
+        "2": -1.036696581836025,
+        "3": -0.11222045414749417,
+        "4": -1.0379607646733924,
+        "5": 0.21561279497213792,
+        "6": -0.668412443327684,
+        "7": 0.19562661850409035,
+        "8": 0.018369761838737418,
+        "9": -0.3681331799346989
+      }
+    },
+    "eligible_games": {
+      "macondo-hasty": 20,
+      "macondo-simming": 20
+    },
+    "eligible_plays": {
+      "macondo-hasty": 227,
+      "macondo-simming": 221
+    },
+    "equal_profile_95_ci": [
+      -0.5569921184793126,
+      -0.35904440339410487
+    ],
+    "equal_profile_mean_gain_nats_per_play": -0.4549491829485776,
+    "fit_runtime_seconds": 1.4572412995621562,
+    "fold_details": [
+      {
+        "fold": 0,
+        "heldout_games": {
+          "macondo-hasty": [
+            0,
+            4,
+            8,
+            12,
+            16
+          ],
+          "macondo-simming": [
+            0,
+            4,
+            8,
+            12,
+            16
+          ]
+        },
+        "selected_temperatures": {
+          "macondo-hasty": 2,
+          "macondo-simming": 6
+        },
+        "training_games": {
+          "macondo-hasty": [
+            1,
+            2,
+            3,
+            5,
+            6,
+            7,
+            9,
+            10,
+            11,
+            13,
+            14,
+            15,
+            17,
+            18,
+            19
+          ],
+          "macondo-simming": [
+            1,
+            2,
+            3,
+            5,
+            6,
+            7,
+            9,
+            10,
+            11,
+            13,
+            14,
+            15,
+            17,
+            18,
+            19
+          ]
+        },
+        "treatment_coefficients": [
+          4.358392803817469,
+          2.5616141745228544,
+          -0.35334524527616196,
+          0.23882903816926965,
+          -0.6855832645047087,
+          1.0230821799531724
+        ],
+        "treatment_objective": 2.795887949274648
+      },
+      {
+        "fold": 1,
+        "heldout_games": {
+          "macondo-hasty": [
+            1,
+            5,
+            9,
+            13,
+            17
+          ],
+          "macondo-simming": [
+            1,
+            5,
+            9,
+            13,
+            17
+          ]
+        },
+        "selected_temperatures": {
+          "macondo-hasty": 2,
+          "macondo-simming": 6
+        },
+        "training_games": {
+          "macondo-hasty": [
+            0,
+            2,
+            3,
+            4,
+            6,
+            7,
+            8,
+            10,
+            11,
+            12,
+            14,
+            15,
+            16,
+            18,
+            19
+          ],
+          "macondo-simming": [
+            0,
+            2,
+            3,
+            4,
+            6,
+            7,
+            8,
+            10,
+            11,
+            12,
+            14,
+            15,
+            16,
+            18,
+            19
+          ]
+        },
+        "treatment_coefficients": [
+          3.960156910624026,
+          2.3242074830647756,
+          -0.265462316355011,
+          0.5769257061178912,
+          -0.6221700067451618,
+          1.0735599047749564
+        ],
+        "treatment_objective": 2.793745865411992
+      },
+      {
+        "fold": 2,
+        "heldout_games": {
+          "macondo-hasty": [
+            2,
+            6,
+            10,
+            14,
+            18
+          ],
+          "macondo-simming": [
+            2,
+            6,
+            10,
+            14,
+            18
+          ]
+        },
+        "selected_temperatures": {
+          "macondo-hasty": 2,
+          "macondo-simming": 6
+        },
+        "training_games": {
+          "macondo-hasty": [
+            0,
+            1,
+            3,
+            4,
+            5,
+            7,
+            8,
+            9,
+            11,
+            12,
+            13,
+            15,
+            16,
+            17,
+            19
+          ],
+          "macondo-simming": [
+            0,
+            1,
+            3,
+            4,
+            5,
+            7,
+            8,
+            9,
+            11,
+            12,
+            13,
+            15,
+            16,
+            17,
+            19
+          ]
+        },
+        "treatment_coefficients": [
+          4.1876193131566595,
+          2.628376301599377,
+          0.08117361178004166,
+          0.5662020092797702,
+          -0.521619665733743,
+          1.4391763609181194
+        ],
+        "treatment_objective": 2.675104022341802
+      },
+      {
+        "fold": 3,
+        "heldout_games": {
+          "macondo-hasty": [
+            3,
+            7,
+            11,
+            15,
+            19
+          ],
+          "macondo-simming": [
+            3,
+            7,
+            11,
+            15,
+            19
+          ]
+        },
+        "selected_temperatures": {
+          "macondo-hasty": 2,
+          "macondo-simming": 6
+        },
+        "training_games": {
+          "macondo-hasty": [
+            0,
+            1,
+            2,
+            4,
+            5,
+            6,
+            8,
+            9,
+            10,
+            12,
+            13,
+            14,
+            16,
+            17,
+            18
+          ],
+          "macondo-simming": [
+            0,
+            1,
+            2,
+            4,
+            5,
+            6,
+            8,
+            9,
+            10,
+            12,
+            13,
+            14,
+            16,
+            17,
+            18
+          ]
+        },
+        "treatment_coefficients": [
+          4.046385084996177,
+          2.5491498145378912,
+          -0.20026328568058868,
+          0.4378002119022633,
+          -0.4571224772770219,
+          1.0226013993895573
+        ],
+        "treatment_objective": 2.7774467196979185
+      }
+    ],
+    "folds_are_game_disjoint": true,
+    "profile_95_ci": {
+      "macondo-hasty": [
+        -0.8567574017739024,
+        -0.6601827835531524
+      ],
+      "macondo-simming": [
+        -0.3288809450728293,
+        0.012108153606679072
+      ]
+    },
+    "profile_brier_delta_treatment_minus_control": {
+      "macondo-hasty": 0.24231915564735768,
+      "macondo-simming": 0.019590938505498534
+    },
+    "profile_control_brier": {
+      "macondo-hasty": 0.3566650678543651,
+      "macondo-simming": 0.8854494663841418
+    },
+    "profile_mean_gain": {
+      "macondo-hasty": -0.761382961087249,
+      "macondo-simming": -0.14851540480990622
+    },
+    "profile_treatment_brier": {
+      "macondo-hasty": 0.5989842235017228,
+      "macondo-simming": 0.9050404048896403
+    }
+  },
+  "analysis_runtime_seconds": 75.95577239990234,
+  "coverage": {
+    "macondo-hasty": {
+      "games": 20,
+      "plays": 227
+    },
+    "macondo-simming": {
+      "games": 20,
+      "plays": 221
+    }
+  },
+  "experiment": "M739",
+  "implementation_freeze_sha256": "c4b45f04cd1cc3af83a53f1f5caa20a25d228a2f7241533d23e8ef9a5f41003d",
+  "input_hashes": {
+    "macondo-hasty": {
+      "panel": "2bf70cddddeb3d8629fae910eb5508ad60faa513305249fc8cb85466fb674b86",
+      "turns": "525c26d0e93768a5106059e9a09131852f92a418ff1f80fd3271228dc1ba345c"
+    },
+    "macondo-simming": {
+      "panel": "828e325a73ba6d09dfe378e2de9c2a1fc3bacaa67e153b40db91943dccf57152",
+      "turns": "31d4aefa37b383cf8c5b1304847d0df10cbe1f4ccfa3c22a4521f34944883859"
+    }
+  },
+  "integrity": {
+    "macondo-hasty": {
+      "excluded_actions": {
+        "exchange": 3,
+        "terminal_playout_settlement": 7
+      },
+      "games": 20,
+      "legal_plays_replayed": 227,
+      "search_rack_leaks": 0,
+      "seed_by_game": {
+        "0": 20297000,
+        "1": 20297001,
+        "2": 20297002,
+        "3": 20297003,
+        "4": 20297004,
+        "5": 20297005,
+        "6": 20297006,
+        "7": 20297007,
+        "8": 20297008,
+        "9": 20297009,
+        "10": 20297010,
+        "11": 20297011,
+        "12": 20297012,
+        "13": 20297013,
+        "14": 20297014,
+        "15": 20297015,
+        "16": 20297016,
+        "17": 20297017,
+        "18": 20297018,
+        "19": 20297019
+      },
+      "terminal_playout_score_settlements": 7,
+      "turn_rows": 477
+    },
+    "macondo-simming": {
+      "excluded_actions": {
+        "exchange": 19,
+        "terminal_playout_settlement": 14
+      },
+      "games": 20,
+      "legal_plays_replayed": 221,
+      "search_rack_leaks": 0,
+      "seed_by_game": {
+        "0": 20297020,
+        "1": 20297021,
+        "2": 20297022,
+        "3": 20297023,
+        "4": 20297024,
+        "5": 20297025,
+        "6": 20297026,
+        "7": 20297027,
+        "8": 20297028,
+        "9": 20297029,
+        "10": 20297030,
+        "11": 20297031,
+        "12": 20297032,
+        "13": 20297033,
+        "14": 20297034,
+        "15": 20297035,
+        "16": 20297036,
+        "17": 20297037,
+        "18": 20297038,
+        "19": 20297039
+      },
+      "terminal_playout_score_settlements": 14,
+      "turn_rows": 504
+    }
+  },
+  "interpretation": "cross-fitted action-choice prediction only; no strength inference",
+  "preregistration": "M-739_cross_fitted_conditional_reply_preregistration.md",
+  "source_summary_sha256": "663ab09b90ded2072eedd5924e5edc18a5dd105ac946497bf15f6d16a07a56da",
+  "stage": "development",
+  "status": "FAIL_DO_NOT_COLLECT_CONFIRMATION"
+}

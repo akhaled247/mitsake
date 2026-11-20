@@ -1,0 +1,97 @@
+{
+  "aggregate_cap_seconds": 3600.0,
+  "arms": [
+    {
+      "arm": "max-score",
+      "elapsed_seconds": 42.101761099882424,
+      "log_path": "C:\\GitHub\\scrabble\\ai-vault-scrabble\\AI_Vault\\experiments\\worker-state\\M-734-tier2\\macondo-hasty_max-score.log",
+      "panel_path": "C:\\GitHub\\scrabble\\ai-vault-scrabble\\AI_Vault\\experiments\\bench-external\\M-734_tier2_macondo-hasty_max-score.json",
+      "panel_sha256": "475a1a9c5692a178e1560ef2badfc115bfd8037f4c7f869634a914b376853a76",
+      "profile": "macondo-hasty",
+      "seed_range": [
+        7340001,
+        7340002
+      ],
+      "supervisor_exit_code": 0,
+      "worker_path": "C:\\GitHub\\scrabble\\ai-vault-scrabble\\AI_Vault\\experiments\\worker-state\\M-734-tier2\\macondo-hasty_max-score.worker.json",
+      "worker_sha256": "20a45be4f9d10364bba375d13d78c9c7bbc477fb02e78b069324c63a389faf6f",
+      "worker_status": "COMPLETE"
+    },
+    {
+      "arm": "shared-t4",
+      "elapsed_seconds": 47.62309559993446,
+      "log_path": "C:\\GitHub\\scrabble\\ai-vault-scrabble\\AI_Vault\\experiments\\worker-state\\M-734-tier2\\macondo-hasty_shared-t4.log",
+      "panel_path": "C:\\GitHub\\scrabble\\ai-vault-scrabble\\AI_Vault\\experiments\\bench-external\\M-734_tier2_macondo-hasty_shared-t4.json",
+      "panel_sha256": "84ff800489e2399cb546a74c8383842ec119b57ac6be484ca07ac98b52dd0282",
+      "profile": "macondo-hasty",
+      "seed_range": [
+        7340001,
+        7340002
+      ],
+      "supervisor_exit_code": 0,
+      "worker_path": "C:\\GitHub\\scrabble\\ai-vault-scrabble\\AI_Vault\\experiments\\worker-state\\M-734-tier2\\macondo-hasty_shared-t4.worker.json",
+      "worker_sha256": "8635c7636ed9627fc792a4725bb36447d5fca0fe6aa8fb204364b605082b327e",
+      "worker_status": "COMPLETE"
+    },
+    {
+      "arm": "hasty-t2",
+      "elapsed_seconds": 49.491312300320715,
+      "log_path": "C:\\GitHub\\scrabble\\ai-vault-scrabble\\AI_Vault\\experiments\\worker-state\\M-734-tier2\\macondo-hasty_hasty-t2.log",
+      "panel_path": "C:\\GitHub\\scrabble\\ai-vault-scrabble\\AI_Vault\\experiments\\bench-external\\M-734_tier2_macondo-hasty_hasty-t2.json",
+      "panel_sha256": "0522474312df9c3548589fb3291cf9c990a1d7aa1bb745367eb9964c199c551f",
+      "profile": "macondo-hasty",
+      "seed_range": [
+        7340001,
+        7340002
+      ],
+      "supervisor_exit_code": 0,
+      "worker_path": "C:\\GitHub\\scrabble\\ai-vault-scrabble\\AI_Vault\\experiments\\worker-state\\M-734-tier2\\macondo-hasty_hasty-t2.worker.json",
+      "worker_sha256": "524f39fc008820b8846f9f2712d2dccad0d11693f06f8c76e45a0b4f862a46c1",
+      "worker_status": "COMPLETE"
+    },
+    {
+      "arm": "simming-t6",
+      "elapsed_seconds": 46.860551399644464,
+      "log_path": "C:\\GitHub\\scrabble\\ai-vault-scrabble\\AI_Vault\\experiments\\worker-state\\M-734-tier2\\macondo-hasty_simming-t6.log",
+      "panel_path": "C:\\GitHub\\scrabble\\ai-vault-scrabble\\AI_Vault\\experiments\\bench-external\\M-734_tier2_macondo-hasty_simming-t6.json",
+      "panel_sha256": "21f7a6903b7038928b24a34ba633c3ced467cca67d94176cf10d65ade84d79d1",
+      "profile": "macondo-hasty",
+      "seed_range": [
+        7340001,
+        7340002
+      ],
+      "supervisor_exit_code": 0,
+      "worker_path": "C:\\GitHub\\scrabble\\ai-vault-scrabble\\AI_Vault\\experiments\\worker-state\\M-734-tier2\\macondo-hasty_simming-t6.worker.json",
+      "worker_sha256": "daeb0d30d0bcec450b187492e869cac1cdd8e65589351c6a1267eccb5c962c4d",
+      "worker_status": "COMPLETE"
+    },
+    {
+      "arm": "max-score",
+      "elapsed_seconds": 420.60451290011406,
+      "log_path": "C:\\GitHub\\scrabble\\ai-vault-scrabble\\AI_Vault\\experiments\\worker-state\\M-734-tier2\\macondo-simming_max-score.log",
+      "panel_path": "C:\\GitHub\\scrabble\\ai-vault-scrabble\\AI_Vault\\experiments\\bench-external\\M-734_tier2_macondo-simming_max-score.json",
+      "panel_sha256": null,
+      "profile": "macondo-simming",
+      "seed_range": [
+        7340001,
+        7340002
+      ],
+      "supervisor_exit_code": 1,
+      "worker_path": "C:\\GitHub\\scrabble\\ai-vault-scrabble\\AI_Vault\\experiments\\worker-state\\M-734-tier2\\macondo-simming_max-score.worker.json",
+      "worker_sha256": "30881b994bdebaa5520a5bfb40296dc3ccfe401cba833c912a971c41ff2cb40f",
+      "worker_status": "TIMED_OUT"
+    }
+  ],
+  "child_timeout_seconds": 420.0,
+  "elapsed_seconds": 606.7968599000014,
+  "experiment": "M734",
+  "failure": "RuntimeError: M734 Tier2 child failed: macondo-simming_max-score; status=TIMED_OUT; output_tail=\", \"--games\", \"2\", \"--json-out\", \"C:\\\\GitHub\\\\scrabble\\\\ai-vault-scrabble\\\\AI_Vault\\\\experiments\\\\bench-external\\\\M-734_tier2_macondo-simming_max-score.json\", \"--experiment-id\", \"M734-Tier2\", \"--macondo-dir\", \"C:\\\\GitHub\\\\scrabble\\\\.tools\\\\macondo-v0.13.9\", \"--macondo-opponent\", \"macondo-simming\", \"--search-reply-eval\", \"max_score\", \"--search-depth2-reply-tau\", \"10.0\", \"--search-trials\", \"8\", \"--search-candidates\", \"12\", \"--search-rollout-depth\", \"2\", \"--search-rollout-depth-ms-cap\", \"6000\", \"--search-candidate-pool\", \"equity_score_union\", \"--search-rollout-utility\", \"legacy\", \"--search-warmup-native\"], \"cwd\": \"C:\\\\GitHub\\\\scrabble\\\\mitsake\", \"elapsed_seconds\": 420.35797110013664, \"exit_code\": 1, \"heartbeat_monotonic\": 2520796.205833, \"log_bytes\": 0, \"log_sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\", \"pid\": 38088, \"started_at_utc\": \"2026-11-19T16:35:26+00:00\", \"status\": \"TIMED_OUT\", \"timeout_seconds\": 420.0, \"updated_at_utc\": \"2026-11-19T16:42:27+00:00\"}\n",
+  "fixture_seeds": [
+    7340001,
+    7340002
+  ],
+  "freeze_sha256": "ef42333f3025bacff7a89303f7dfa3ef87dacc619fa1dfeed1c7ff9f55afb37f",
+  "reservation_sha256": "854662c9c6e824212ae995e0f63ae13e5eb3e847f21110cf505d3c2d0aa07f7d",
+  "stage": "tier2",
+  "status": "INCOMPLETE"
+}

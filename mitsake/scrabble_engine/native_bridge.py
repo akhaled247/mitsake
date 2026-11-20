@@ -768,6 +768,51 @@ def native_diagnostic_depth2_trial_value(
     )
 
 
+def native_diagnostic_depth2_trial_values(
+    view: PublicView,
+    moves,
+    worlds,
+    *,
+    transition: str = "legal_state",
+    endgame_mode: str = "wespa_double",
+) -> list[list[float]]:
+    """Evaluate an action-by-world matrix while sharing the Rust root frontier."""
+    import random
+    import scrabble_native
+
+    from .tiles import LETTERS
+
+    if transition != "legal_state":
+        raise ValueError("M736 batch evaluation supports legal_state only")
+    if not moves or not worlds:
+        raise ValueError("M736 batch evaluation needs moves and worlds")
+    _ensure_trie(view.lexicon)
+    root_keys = [
+        [(p.row, p.col, LETTERS.index(p.letter), bool(p.is_blank)) for p in move.placements]
+        for move in moves
+    ]
+    sampled_worlds = [
+        [tile.token() if isinstance(tile, Tile) else str(tile) for tile in world["rack"]]
+        for world in worlds
+    ]
+    rng_states = [random.Random(int(world["evaluator_seed"])).getstate() for world in worlds]
+    unseen = sorted((str(token), int(count)) for token, count in view.unseen.items() if count)
+    matrix = scrabble_native.diagnostic_depth2_trial_values(
+        pack_board_cells(view.board),
+        _rack_counts(view.rack),
+        unseen,
+        sampled_worlds,
+        root_keys,
+        rng_states,
+        endgame_mode,
+        int(view.consecutive_zeros),
+    )
+    output = [list(map(float, row)) for row in matrix]
+    if len(output) != len(moves) or any(len(row) != len(worlds) for row in output):
+        raise RuntimeError("M736 native batch returned an invalid matrix shape")
+    return output
+
+
 def init_kwg_from_path(path: Path | str) -> None:
     """Load Macondo ``.kwg`` bytes into the native GADDAG static."""
     global _KWG_PATH

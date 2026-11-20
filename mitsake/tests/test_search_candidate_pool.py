@@ -46,6 +46,59 @@ def test_search_agent_accepts_strategic_abstraction_pool(monkeypatch):
     assert agent._rust_rollout_eligible() is True
 
 
+def test_search_agent_accepts_pareto_score_leave_exposure_pool(monkeypatch):
+    monkeypatch.setenv("SCRABBLE_ENGINE", "rust")
+    agent = SearchAgent(
+        candidate_pool="pareto_score_leave_exposure",
+        rollout_depth=2,
+        candidates=12,
+        trials=8,
+        rollout_depth_ms_cap=1200.0,
+    )
+    assert agent.candidate_pool == "pareto_score_leave_exposure"
+    assert agent._rust_rollout_eligible() is True
+
+
+def test_pareto_support_keeps_tradeoffs_and_drops_dominated_move(monkeypatch):
+    lexicon = Lexicon(["AA"], name="enable1")
+    game = Game.new(lexicon, seed=18)
+    view = game.public_view(0)
+    moves = [
+        Move(kind="play", score=30, main_word="AA", direction="H", row=0, col=0,
+             placements=(Placement(0, 0, "A", False),)),
+        Move(kind="play", score=20, main_word="AA", direction="H", row=0, col=1,
+             placements=(Placement(1, 1, "A", False),)),
+        Move(kind="play", score=10, main_word="AA", direction="H", row=0, col=2,
+             placements=(Placement(2, 2, "A", False),)),
+        Move(kind="play", score=5, main_word="AA", direction="H", row=0, col=3,
+             placements=(Placement(3, 3, "A", False),)),
+    ]
+    leave_by_row = {0: 0.0, 1: 10.0, 2: 20.0, 3: -10.0}
+    equity_by_row = {0: 100.0, 1: 70.0, 2: 90.0, 3: 80.0}
+    monkeypatch.setattr(
+        "scrabble_engine.agents.remaining_letters",
+        lambda _rack, placements: [str(placements[0].row)],
+    )
+    monkeypatch.setattr(
+        "scrabble_engine.agents.leave_value",
+        lambda letters, **_kwargs: leave_by_row[int(letters[0])],
+    )
+    monkeypatch.setattr(
+        "scrabble_engine.agents.exposure_penalty",
+        lambda _board, placements: 6.0 if placements[0].row == 3 else 0.0,
+    )
+    monkeypatch.setattr(
+        "scrabble_engine.agents.equity",
+        lambda _board, _rack, move, **_kwargs: equity_by_row[move.placements[0].row],
+    )
+
+    support = _rank_search_candidates(
+        moves, view, candidates=2, candidate_pool="pareto_score_leave_exposure"
+    )
+    assert len(support) == 3  # Same unique width as the equity/score union.
+    assert {move.placements[0].row for move in support} == {0, 1, 2}
+
+
 def test_strategic_abstraction_is_deterministic_and_preserves_anchor_moves(monkeypatch):
     lexicon = Lexicon(["AA", "AB", "AC"], name="enable1")
     game = Game.new(lexicon, seed=8)

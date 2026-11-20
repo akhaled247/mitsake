@@ -114,7 +114,7 @@ fn rack_has_legal_bingo(
 use crate::board::CELLS;
 use crate::board::{pack_cross_masks, update_cross_masks, BOARD_SIZE};
 use crate::endgame::{evaluate_peg1_candidate, evaluate_peg1_candidate_iterative_tt};
-use crate::evaluate::{cmp_play_rank, equity, leave_value, remaining_letters};
+use crate::evaluate::{cmp_play_rank, equity, exposure_penalty, leave_value, remaining_letters};
 use crate::game::{apply_exchange, apply_pass, apply_play, GameSnapshot};
 use crate::ismcts::{mark_available, ucb_score, ActionStats};
 use crate::klv2;
@@ -612,6 +612,113 @@ fn take_stable_top(
         .collect()
 }
 
+#[derive(Clone, Copy)]
+struct ParetoMoveMetrics {
+    score: i32,
+    leave: f64,
+    exposure: f64,
+}
+
+fn pareto_dominates(a: ParetoMoveMetrics, b: ParetoMoveMetrics) -> bool {
+    a.score >= b.score
+        && a.leave >= b.leave
+        && a.exposure <= b.exposure
+        && (a.score > b.score || a.leave > b.leave || a.exposure < b.exposure)
+}
+
+fn pareto_score_leave_exposure_support(
+    board: &[u8; CELLS],
+    rack_counts: &[i32; 27],
+    plays: Vec<ScoredPlacement>,
+    candidates: usize,
+) -> Result<Vec<ScoredPlacement>, String> {
+    let mut seen = HashSet::new();
+    let plays = plays
+        .into_iter()
+        .filter(|play| seen.insert(placement_identity(play)))
+        .collect::<Vec<_>>();
+    if plays.is_empty() || candidates == 0 {
+        return Ok(Vec::new());
+    }
+
+    // Match the current pool's exact support cardinality.
+    let by_equity = take_stable_top(&plays, candidates, |a, b| {
+        cmp_play_rank(board, rack_counts, a, b)
+    });
+    let by_score = take_stable_top(&plays, candidates, cmp_score_rank);
+    let mut control_seen = HashSet::new();
+    let mut control = Vec::new();
+    for play in by_equity.iter().chain(by_score.iter()) {
+        if control_seen.insert(placement_identity(play)) {
+            control.push(play.clone());
+        }
+    }
+    let target = control.len();
+    if target == 0 {
+        return Ok(control);
+    }
+
+    let metrics = plays
+        .iter()
+        .map(|play| {
+            let (letters, blanks) = remaining_letters(rack_counts, &play.placements);
+            let leave = leave_value(&letters, &blanks);
+            if !leave.is_finite() {
+                return Err("M744 non-finite rack leave".to_string());
+            }
+            Ok(ParetoMoveMetrics {
+                score: play.score,
+                leave,
+                exposure: exposure_penalty(board, &play.placements) / 3.0,
+            })
+        })
+        .collect::<Result<Vec<_>, String>>()?;
+
+    // Build the dominance graph once, then peel nondominated fronts.
+    let mut dominated = vec![Vec::<usize>::new(); plays.len()];
+    let mut domination_count = vec![0usize; plays.len()];
+    for i in 0..plays.len() {
+        for j in (i + 1)..plays.len() {
+            if pareto_dominates(metrics[i], metrics[j]) {
+                dominated[i].push(j);
+                domination_count[j] += 1;
+            } else if pareto_dominates(metrics[j], metrics[i]) {
+                dominated[j].push(i);
+                domination_count[i] += 1;
+            }
+        }
+    }
+
+    let mut front = (0..plays.len())
+        .filter(|&index| domination_count[index] == 0)
+        .collect::<Vec<_>>();
+    let mut selected = Vec::with_capacity(target);
+    while !front.is_empty() && selected.len() < target {
+        front.sort_by(|&a, &b| cmp_play_rank(board, rack_counts, &plays[a], &plays[b]));
+        let front_members = front.clone();
+        for index in front_members {
+            if selected.len() == target {
+                break;
+            }
+            selected.push(index);
+        }
+        let mut next = Vec::new();
+        for index in front {
+            for &below in &dominated[index] {
+                domination_count[below] -= 1;
+                if domination_count[below] == 0 {
+                    next.push(below);
+                }
+            }
+        }
+        front = next;
+    }
+    Ok(selected
+        .into_iter()
+        .map(|index| plays[index].clone())
+        .collect())
+}
+
 /// Mirrors Python ``_rank_search_candidates`` (stable sort at cap boundaries).
 pub fn rank_search_candidates(
     board: &[u8; CELLS],
@@ -644,6 +751,9 @@ pub fn rank_search_candidates(
             cmp_play_rank(board, rack_counts, a, b)
         });
         return Ok(merged);
+    }
+    if candidate_pool == "pareto_score_leave_exposure" {
+        return pareto_score_leave_exposure_support(board, rack_counts, plays, candidates);
     }
     if candidate_pool == "equity4_score4_fill8"
         || candidate_pool == "equity4_score8"
@@ -2126,6 +2236,56 @@ pub fn diagnostic_depth2_trial_value(
         return Err(PyValueError::new_err("diagnostic trial incomplete"));
     }
     Ok(value)
+}
+
+/// M736 experimental batch path. Share root parsing, cross masks, and legal
+/// root-play generation across the supplied candidate x common-world matrix.
+pub fn diagnostic_depth2_trial_values(
+    py: Python<'_>,
+    board: &[u8; CELLS],
+    rack_counts: &[i32; 27],
+    unseen: &[(String, u32)],
+    sampled_worlds: &[Vec<String>],
+    root_keys: &[Vec<(usize, usize, u8, bool)>],
+    rng_states: &[Py<PyAny>],
+    trie: &Trie,
+    endgame_mode: &str,
+    consecutive_zeros: u32,
+) -> PyResult<Vec<Vec<f64>>> {
+    if sampled_worlds.is_empty() || root_keys.is_empty() || sampled_worlds.len() != rng_states.len() {
+        return Err(PyValueError::new_err("M736 batch inputs must have nonempty matching worlds/RNG states"));
+    }
+    let masks = pack_cross_masks(board, trie);
+    let legal_plays = generate_plays_all(board, rack_counts, &masks, trie).plays;
+    let mut candidates = Vec::with_capacity(root_keys.len());
+    for key in root_keys {
+        let play = legal_plays
+            .iter()
+            .find(|play| play.placements.as_slice() == key.as_slice())
+            .cloned()
+            .ok_or_else(|| PyValueError::new_err("M736 batch contains an illegal root placement"))?;
+        candidates.push(play);
+    }
+    let mut matrix = vec![vec![0.0; sampled_worlds.len()]; candidates.len()];
+    for (world_index, (sampled, rng_state)) in sampled_worlds.iter().zip(rng_states).enumerate() {
+        for (candidate_index, play) in candidates.iter().enumerate() {
+            let (value, _) = legal_state_trial_value(
+                py,
+                board,
+                rack_counts,
+                unseen,
+                sampled,
+                play,
+                endgame_mode,
+                consecutive_zeros,
+                true,
+                rng_state.clone_ref(py),
+                trie,
+            )?;
+            matrix[candidate_index][world_index] = value;
+        }
+    }
+    Ok(matrix)
 }
 
 fn legal_state_trial_value(

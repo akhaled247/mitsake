@@ -1,0 +1,62 @@
+{
+  "commands": [
+    ".\\.venv\\Scripts\\python.exe -m pytest tests/test_m747_rank_coverage.py -q",
+    ".\\.venv\\Scripts\\python.exe -m scripts.m747_run_tier1"
+  ],
+  "data_status": "No registered synthetic case, Scrabble fixture, or Macondo seed evaluated at freeze time.",
+  "experiment_id": "M-747",
+  "family_streak": 1,
+  "freeze_date": "2026-11-20",
+  "primary_family": "Root candidate generation and action support",
+  "provenance": "No external code or data copied.",
+  "randomness": "NumPy PCG64 SeedSequence([74701,case_index,child]); child0 latent profiles, child1 pilot worlds/noise, child2 deep heldout worlds/noise, child3 static equity; bootstrap SeedSequence([7470101,regime_index]).",
+  "registered_cases": 240,
+  "registered_cases_executed": 240,
+  "results": {
+    "max_rss_bytes": 45023232,
+    "moderate": {
+      "ci95": [
+        0.0,
+        0.006081967337827643
+      ],
+      "delta": 0.0020273224459425475
+    },
+    "rank_reversal": {
+      "ci95": [
+        -2.8127282970677956,
+        -2.461188381695219
+      ],
+      "delta": -2.6360082620220107
+    },
+    "stable": {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "delta": 0.0
+    },
+    "suite_seconds": 0.4957894999534615
+  },
+  "runtime": {
+    "numpy": "2.5.2",
+    "per_case_wall_seconds": 20,
+    "python": "3.13.14",
+    "rss_cap_bytes": 1073741824,
+    "total_wall_seconds": 600,
+    "workers": 1
+  },
+  "source_hashes_sha256": {
+    "ai-vault-scrabble/AI_Vault/experiments/M-747_conditional_rank_coverage_preregistration.md": "9b5108d35d10f0418e139e0f7b92b17c9fad2430c12a9c2e0770f413ad3990df",
+    "ai-vault-scrabble/AI_Vault/experiments/M-747_post_disposition_three_family_slate.md": "281fc5da6a19786c373128805f6694e158ed4fe93f9188d0421b4c51d9fece99",
+    "mitsake/scrabble_engine/m747_fixtures.py": "4706f835efd06d0a9390375cbac1820b2a1b38dc2b4c05610c56e2e30c15062b",
+    "mitsake/scrabble_engine/m747_rank_coverage.py": "7dce8e58299e193ebe01699451c6c7a11a8255620e97e232b28d91bc892c0048",
+    "mitsake/scripts/m747_run_tier1.py": "c10326d2c300949d45c56fcb569a68830f7370f0fbbb5db5f0053169a5fd2aa2",
+    "mitsake/tests/test_m747_rank_coverage.py": "4dff8c09135a1cafa0c32ba446f4953ebbcc0fa3257c92a81eae00484163f9f4"
+  },
+  "status": "TIER1_COMPLETE_ADVANCEMENT_FAILED",
+  "strata": {
+    "moderate_rank_noise": "80-159",
+    "rank_reversal": "160-239",
+    "stable_ranks": "0-79"
+  }
+}

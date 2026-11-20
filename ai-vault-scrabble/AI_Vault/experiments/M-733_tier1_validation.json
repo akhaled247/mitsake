@@ -1,0 +1,28 @@
+{
+  "experiment": "M733",
+  "stage": "Tier2 seed-free feasibility fixture",
+  "status": "PASS",
+  "focused_tests": "9/9",
+  "py_compile": "PASS (m733_disagreement, m733_preflight, m733_collect, m733_freeze, m733_reserve)",
+  "fixture_attempts": [
+    {
+      "seed": 7330001,
+      "status": "RETIRED_NO_DURABLE_RESULT",
+      "reason": "execution wrapper did not capture terminal output; no inference"
+    },
+    {
+      "seed": 7330002,
+      "status": "PASS",
+      "artifact": "M-733_tier2_fixture_7330002.json",
+      "sha256": "eba4db7d299af77a9e99747e72c92c0fcbafdb8f0e53bc52509d9dac47dcde9d",
+      "legal_candidates": 12,
+      "pilot_calls": 96,
+      "holdout_calls": 3072,
+      "elapsed_seconds": 47.370219
+    }
+  ],
+  "source_frame": "7330201-7330600",
+  "source_seeds_invoked": 0,
+  "interpretation": "feasibility only; one root, no strength/discovery claim",
+  "collector_analysis_and_parent_timeout_tests": "PASS"
+}

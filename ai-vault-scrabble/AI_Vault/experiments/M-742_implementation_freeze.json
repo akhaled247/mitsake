@@ -1,0 +1,30 @@
+{
+  "experiment_id": "M-742",
+  "status": "FROZEN_PRE_TIER1",
+  "freeze_date": "2026-11-19",
+  "hypothesis_reference": "M-742_delayed_resolution_subgame_preregistration.md",
+  "amendments": ["M-742_preregistration_amendment01_oracle_form.md"],
+  "implementation": "sequence-form realization-plan LP over an explicit perfect-recall two-player extensive-form tree; this code compiles an already sampled finite tree and does not yet sample Scrabble worlds",
+  "tier1_source_hashes_sha256": {
+    "mitsake/scrabble_engine/m742_subgame.py": "7ac88465e9e9466ca64755897f22301c2423516fb9c4088ea094aefa4f275023",
+    "mitsake/tests/test_m742_subgame.py": "fee33b76e7099e360a33891e1f5dc68cf27184abddc58cb8ef1ba2f0ef5d4975",
+    "mitsake/scripts/m555_zero_sum_subgame_solver.py": "fd9692feb7fb2592a6028c6d924f0f2ab64b54044f30336ed0e76825dd3d4f09"
+  },
+  "python": "3.13.14",
+  "tier1_fixtures": {
+    "seed_free_exact_fixtures": 3,
+    "seeded_small_extensive_forms": 100,
+    "pcg64_seed": 74201,
+    "maximum_depth": 4,
+    "maximum_terminal_leaves": 64,
+    "maximum_pure_policies_per_player": 2000,
+    "value_and_exploitability_absolute_tolerance": 1e-8,
+    "duality_gap_absolute_tolerance": 1e-8
+  },
+  "tier2": {
+    "status": "NOT_FROZEN",
+    "fixture_hash": null,
+    "reason": "deterministic legal NWL23 fixture adapter has not yet been implemented and captured"
+  },
+  "execution_state": "No Tier 1 or Tier 2 experiment has been executed. Source freeze applies to Tier 1 only; any source correction requires a dated amendment and new source freeze before evaluation."
+}

@@ -433,3 +433,48 @@ M720 result: on 20 fresh Random-vs-Greedy roots, 4+8 behavior-cell support chang
 
 
 - **M731:** bag-one fixture infeasible (2/20 eligible, no values); **M732:** selected fresh-seed competitive reproduction of M729 reply-policy hypothesis with no-live-manifest-read protocol. See M731 disposition/slate and `session_checkpoints/2026-11-17-m731-infeasible-m732-selected.md`.
+
+- **M732 active:** fresh profile-conditioned reply-policy match evaluation; preregistration, Tier1/Tier2, collision audit, implementation freeze/reservation, analysis alignment amendment, and checkpoint are recorded in `experiments/` and `session_checkpoints/2026-11-19-m732-frozen-ready.md`. Target seeds remain uninvoked.
+
+
+- **M732:** one-shot confirmation incomplete due pinned Macondo v0.13.9 deadline/empty-PV panic; target seeds retired and outcome artifacts quarantined without analysis. Source-level failure path is verified. Post-disposition slate selects a fresh Compute allocation experiment (paired sequential best-arm identification vs uniform paired allocation). See `experiments/M-732_disposition.md`, `M-732_external_research_audit.md`, and `M-732_post_disposition_three_family_slate.md`.
+
+
+- **M733 active:** preregistered disagreement-directed adversarial position discovery; 8-world pilot selects 20 roots from a fresh 40-root public cohort and compares their independent 256-world candidate-0 regret to 20 disjoint random roots. No seeds consumed or strength claim. Prior compute/Belief candidates were rejected as duplicates of M377/M682 and M697. See M732 slate and `experiments/M-733_disagreement_directed_position_discovery_preregistration.md`.
+
+
+- **M733** ? Disagreement-directed diagnostic position discovery. Primary gate passed for enrichment of static top-equity candidate-0 regret (+1.7964; frozen CI [+0.7888,+3.0049]); interpretation amendment narrows scope and records branching/bag confound. No playing-strength claim. See `experiments/M-733_disposition.md`.
+- **M734** ? Fresh M704 profile-conditioned reply confirmation preregistered after a distinct-family slate. Tests only after seed-free helper-budget/error containment and runtime gates. Fresh seed proposal 20296938-20296997 is not reserved. See `experiments/M-734_profile_reply_fresh_confirmation_preregistration.md`.
+
+
+- **M734** ? Fresh profile-conditioned reply confirmation stopped before target seeds after seed-free standard-budget SIMMING panel timeout; no strength inference. See `experiments/M-734_disposition.md`.
+- **M735** ? Preregistered matched discovery of roots with high regret for the actual frozen champion-selected action, under Root candidate generation/action support. No source seeds reserved. See `experiments/M-735_champion_action_counterexample_discovery_preregistration.md`.
+
+- **M735** ? Completed matched champion-action regret discovery; inconclusive (+2.1505, paired 95% CI [-0.6326,+5.5810]); integrity audit passed; no strength inference. Full source frame retired. See `experiments/M-735_disposition.md`.
+- **M736** ? Preregistered shared-frontier batch evaluation in Search structure/endgame; no fixture seed reserved. See `experiments/M-736_shared_frontier_batch_evaluator_preregistration.md` and the M735 post-disposition slate.
+
+- **M736** ? Shared-frontier evaluator passed exact parity and throughput feasibility (median 5.386x; min 3.503x); no strength claim. See `experiments/M-736_disposition.md`.
+- **M737** ? Disposed before strength evaluation: three frozen local policies failed the 1,200ms decision cap; all frames retired, no Macondo seed or strength data used. M738 selected Belief-state inference. See `experiments/M-737_disposition.md`, integrity audit, and three-family slate.
+
+
+- **M737:** local decision feasibility failed in three frozen variants; 1,735.932ms, 1,637.571ms, and 1,550.650ms against 1,200ms. Strength hypothesis untested; all fixture frames retired, no Macondo seed used. **M738 selected:** MAP-Elites discovery of exact champion-action regret across legal low-bag descriptor cells; preregistered, Tier 1 in progress, no seeds reserved. See M737 disposition, audit, and three-family slate.
+
+
+**M738 selection correction:** Withdraw the provisional Belief-state route before data use because M697/M705/M727 already tested adjacent posterior mechanisms with runtime/transfer failures. M738 is preregistered as Root candidate support / QD adversarial root discovery. See `M-738_selection_correction01.md` and preregistration.
+
+- **M738** — QD exact-regret discovery hypothesis untested. Tier 1 (16 tests) and fresh Tier 2 exact/physical-index parity passed. One-shot public-source frame retired after a collector quota-contract bug (611 complete games, no public roots persisted, no pilot/exact values); infrastructure-only, no strength evidence. See `experiments/M-738_disposition.md` and `M-738_source_retirement.json`.
+- **M739 selected:** Opponent action/reply policy, cross-fitted conditional response-choice model under sampled racks; selected from the required three-family slate. Not yet preregistered. See `experiments/M-739_post_disposition_three_family_slate.md`.
+
+- **M739 disposition:** Cross-fitted pooled conditional logit failed development (-0.45495 nats/choice; descriptive CI [-0.55699,-0.35904]); confirmation was not collected. Integrity passed and no strength inference. See `experiments/M-739_disposition.md`.
+- **M740 selected:** Fresh MAP-Elites champion-action counterexample discovery under Root candidate generation/action support, after a three-family slate. M738 algorithmic mechanism was untested; its seeds/data remain retired and excluded. Preregister quota-bounded collection and exact scorer before any new source seeds. See `experiments/M-739_post_disposition_three-family-slate.md`.
+
+- **M740 disposition:** One-shot fixture infeasible; no QD mechanism values or source cohort. Retire fixture seed 7400001, no replacement; proposed source frame unused. Family streak unchanged. See `experiments/M-740_disposition.md`.
+- **M741 selected and preregistered:** Compute-allocation family; event-keyed common-random-world coupling versus independent and ordinary shared-sequential streams, with exact marginal parity and simple-regret gates. No seeds reserved. See M740 slate and M741 preregistration.
+
+- **M741 primitive Tier1:** 10/10 component tests passed for keyed event primitives; Scrabble fixture/marginal correctness and variance/regret remain untested. Next build deterministic exact-world fixtures under preregistered bounds.
+
+- **M741 disposition:** Event-key primitive tests passed, but seedless fixture feasibility failed (5/6 roots); no algorithm values. Retire fixed rotations. Infrastructure-only, no streak change. See `experiments/M-741_disposition.md`.
+- **M742 selected:** Search-family public-observation anytime search in direct Macondo play, with native shared-frontier evaluation, after a three-family slate. Audit interfaces/configuration and preregister before implementation/seeds. No source or target seeds reserved.
+
+- **M742 selection corrected before preregistration:** EX-242's shared-info UCB MCTS was crushed on its simming screen; do not repeat it. A three-family correction selects delayed-resolution hidden-history subgame search, subject to exact toy parity and new bounded Scrabble feasibility. See M742 preselection audit and corrected M741 slate.
+- **M742 disposed / M743 selected (2026-11-19):** M742's sequence-form tree solver passed synthetic Tier 1 (5 tests; 100 PCG64 tree comparisons) but its frozen legal Scrabble feasibility worker exceeded the parent 20s cap without diagnostics. Retire that fixture/runner; bottleneck unknown; no strength evidence or Macondo seed. M743 slate selects Evaluation: lead/volatility-conditioned terminal utility with mean-spread guardrail. See M742 disposition and post-disposition slate.

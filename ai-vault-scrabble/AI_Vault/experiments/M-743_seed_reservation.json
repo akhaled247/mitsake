@@ -1,0 +1,18 @@
+{
+  "experiment_id": "M-743",
+  "status": "RESERVED_PRE_IMPLEMENTATION",
+  "reservation_date": "2026-11-19",
+  "base_seed": 20297080,
+  "seed_clusters": 100,
+  "seed_range_inclusive": [20297080, 20297179],
+  "games": 200,
+  "pairing": "100 adjacent seat-swap pairs; each pair shares one game seed",
+  "opponent": "macondo-simming",
+  "opponent_version": "v0.13.8+NWL23.kwg+cgp-bot",
+  "court": "EX-182 Rust depth-2, 1200ms, 12 candidates, 8 trials, equity_score_union; spread objective for data collection",
+  "purpose": "model development, validation, and one sealed predictive test only",
+  "promotion_or_strength_use": "prohibited; retire all seed clusters from future strength panels",
+  "seed_split": "deterministic Python random.Random(743) shuffle of sorted seed IDs: 60 train, 20 validation, 20 sealed test",
+  "no_data_collected": true,
+  "next_fresh_macondo_seed": 20297180
+}

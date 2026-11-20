@@ -3081,6 +3081,7 @@ fn search_choose_depth2(
 #[pymodule]
 fn scrabble_native(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(diagnostic_depth2_trial_value, m)?)?;
+    m.add_function(wrap_pyfunction!(diagnostic_depth2_trial_values, m)?)?;
     m.add_function(wrap_pyfunction!(counter_search_reply, m)?)?;
     m.add_function(wrap_pyfunction!(counter_search_expected_reply_values, m)?)?;
     m.add_function(wrap_pyfunction!(
@@ -3214,6 +3215,42 @@ fn diagnostic_depth2_trial_value(
         reply_topk,
         reply_tau,
         reply_score_uniform,
+    )
+}
+
+/// Experimental M736 common-world action matrix with shared root frontier.
+#[pyfunction]
+#[pyo3(signature = (board, rack_counts, unseen, sampled_worlds, root_placements, rng_states, endgame_mode="wespa_double", consecutive_zeros=0))]
+fn diagnostic_depth2_trial_values(
+    py: Python<'_>,
+    board: &[u8],
+    rack_counts: Vec<i32>,
+    unseen: Vec<(String, u32)>,
+    sampled_worlds: Vec<Vec<String>>,
+    root_placements: Vec<Vec<(usize, usize, u8, bool)>>,
+    rng_states: Vec<Py<PyAny>>,
+    endgame_mode: &str,
+    consecutive_zeros: u32,
+) -> PyResult<Vec<Vec<f64>>> {
+    let cells = parse_board(board)?;
+    let rack = parse_rack(&rack_counts)?;
+    let guard = TRIE
+        .lock()
+        .map_err(|_| PyValueError::new_err("trie lock poisoned"))?;
+    let trie = guard
+        .as_ref()
+        .ok_or_else(|| PyValueError::new_err("call init_trie first"))?;
+    search::diagnostic_depth2_trial_values(
+        py,
+        &cells,
+        &rack,
+        &unseen,
+        &sampled_worlds,
+        &root_placements,
+        &rng_states,
+        trie,
+        endgame_mode,
+        consecutive_zeros,
     )
 }
 

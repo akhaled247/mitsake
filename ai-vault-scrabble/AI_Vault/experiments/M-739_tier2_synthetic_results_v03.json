@@ -1,0 +1,35 @@
+{
+  "experiment": "M739",
+  "stage": "seed-free Tier 2 synthetic feasibility",
+  "preregistration": "M-739_cross_fitted_conditional_reply_preregistration.md",
+  "amendment": "M-739_preregistration_amendment01_synthetic_oracle.md",
+  "seed_policy": "local deterministic PRNG only; no Macondo seeds or archived rows",
+  "oracle": {
+    "choice_sets": 240,
+    "iterations": 6,
+    "converged": true,
+    "max_probability_error": 1.3877787807814457e-16,
+    "gate_tolerance": 1e-06
+  },
+  "sampled_generalization": {
+    "training_choice_sets": 80,
+    "heldout_choice_sets": 20,
+    "heldout_mean_logp": -1.4166334685377637,
+    "uniform_null_mean_logp": -2.5840243862843635,
+    "gate_pass": true,
+    "converged": true
+  },
+  "runtime": {
+    "action_rows": 10000,
+    "seconds": 0.17909369990229607,
+    "gate_seconds": 5.0,
+    "converged": true
+  },
+  "overall_gate_pass": true,
+  "wall_seconds_including_setup": 0.3056082003749907,
+  "source_sha256": {
+    "model": "4e00e54fc53e266b7952a2e00e69787457dcda847e278b41f5997f88e8972bd9",
+    "tests": "3f5b1d82249e5ffb8eeb654e377c1b66d0848fc5a5793b5e33bae9ee9c7bf20a",
+    "runner": "da15c36612786e4a0e524806241df19cf4bd78f8bba61254dcc7b6940563f73d"
+  }
+}

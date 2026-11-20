@@ -1,0 +1,50 @@
+{
+  "command": "cd mitsake; .venv/Scripts/python.exe -m pytest tests/test_m735_discovery.py -q",
+  "experiment": "M735",
+  "fixture_seeds_used": false,
+  "focused_test_status": "PASS",
+  "focused_tests": 8,
+  "implemented": [
+    "champion-action support inclusion",
+    "8-world pilot disagreement",
+    "128-world holdout regret",
+    "deterministic bag-band and legal-count matching",
+    "matched-pair selection",
+    "paired bootstrap",
+    "disjoint pilot/holdout seed derivation",
+    "explicit champion adapter matching frozen registry settings (API configuration tested via injected fake)"
+  ],
+  "invalid_probe_excluded": {
+    "fixture_id_retired": 7350001,
+    "inference": "none",
+    "reason": "handbuilt view had 92 unseen tiles but claimed bag 30 plus opponent rack 7",
+    "search_rng_seed": 7350001
+  },
+  "next": "complete champion-action adapter and independent evaluator; then seed-free one-root end-to-end Tier2 before source freeze/reservation",
+  "remaining_tier1": [
+    "verify actual champion action determinism and legality on a real public-view fixture",
+    "verify champion action identity and support parity with native top-12 list",
+    "implement and verify seeded public-world sampler and tile conservation",
+    "test matching quota failures, tie handling, bootstrap coverage, and timeout cleanup",
+    "build independent fixed-depth evaluator adapter and verify repeatability"
+  ],
+  "script_sha256": "430ec139f3433c174e85ca0e3c8585bfdd980d54f6bfc8a5285e7e7a5fe6b85a",
+  "source_seeds_used": false,
+  "status": "PURE_HELPER_PROTOTYPE_ONLY",
+  "synthetic_public_view_smoke": {
+    "acting_rack": "AENORST",
+    "bag_count": 85,
+    "board": "one A at center",
+    "champion_action_in_native_union_top12": true,
+    "champion_choice_deterministic_under_two_fresh_agents": true,
+    "inventory_consistent": true,
+    "legal_play_count": 3140,
+    "opponent_rack_size": 7,
+    "search_seed": 0,
+    "source_or_game_seeds_used": false,
+    "status": "EXPLORATORY_PASS_NOT_TIER1",
+    "unseen_tile_count": 92
+  },
+  "test_sha256": "0027e15235bf2d91b9a1aab98b8b6c75633a3cb6fb260a42d2d24244941fa06c",
+  "tier1_pass": false
+}

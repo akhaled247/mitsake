@@ -1,0 +1,20 @@
+{
+  "experiment_id": "M-745",
+  "status": "FAIL_CORRECTNESS_GATE",
+  "preregistration": "M-745_restricted_sequence_double_oracle_preregistration.md",
+  "implementation_freeze": "M-745_implementation_freeze.json",
+  "execution": "Focused Tier-1 correctness tests ran on the registered generated fixture indices 0, 59, 60, 119 in sequence. Indices 0, 59, and 119 passed; index 60 failed exact value parity. Pytest continued to the remaining selected test and the invalid-information fixture; the full suite runner was not invoked.",
+  "case_60": {
+    "index": 60,
+    "stratum": "dense_noisy",
+    "treatment_value": -1.0,
+    "baseline_value": -3.0,
+    "absolute_error": 2.0,
+    "failure": "restricted double-oracle value differs from full sequence-form value"
+  },
+  "registered_cases_retired": "all 0-119; no per-case replacement allowed",
+  "unused_after_failure": "All cases except indices 0, 59, 60, and 119 were not executed; the invalid-information partition test also passed",
+  "interpretation": "The implemented M745 solver failed its correctness gate. This rejects this implementation as registered; it does not establish that the general double-oracle family is false. No Scrabble or Macondo data, strength outcome, or production change.",
+  "seed_policy": "Synthetic suite seed 74501 retired; no rerun or repair on this suite.",
+  "next_fresh_macondo_seed": 20297180
+}

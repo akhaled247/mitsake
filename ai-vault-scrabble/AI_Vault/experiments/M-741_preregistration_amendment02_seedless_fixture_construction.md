@@ -1,0 +1,11 @@
+# M741 preregistration amendment 02: seedless deterministic fixture construction
+
+**Date:** 2026-11-19, before any NWL23 fixture extraction or rollout-value computation.
+
+The preregistered “hand-specified legal states” requirement is operationalized as a deterministic legal self-play fixture generator to avoid the random-seed eligibility failure seen in M740. Construct a fresh NWL23 game with the standard physical tile distribution in its canonical `make_bag()` order and no shuffle; deal by the existing deterministic draw operation. Both seats use the frozen deterministic `GreedyAgent` policy. No seed, stochastic policy, retry, or search over candidate values is used.
+
+At each public turn with bag size 1, 2, or 3, record only the acting player's public view if it meets all preregistered conditions: at least three legal plays; at least eight physical hidden-rack assignments; finite exact hidden-world support; nonterminal; tile conservation and legal replay hold. Keep the first two eligible roots in each bag stratum in chronological turn order, stopping as soon as six roots spanning at least two strata have been collected. Eligibility uses only public fields and legal-play count. Do not use exact values, action returns, or hidden rack/bag composition to select roots. Persist sanitized public roots without the sampled opponent rack or ordered bag. Duplicate public board/score/root-rack/bag states count once.
+
+This amendment changes only how legal fixtures are constructed; it preserves the six-root count, bag range, legal-play minimum, hidden-world minimum, exact-reference requirement, statistical criteria, and resource caps. The construction has one fixed deterministic trajectory; if it fails to produce six eligible fixtures, M741 is disposed as fixture-infeasible with no alternate deck order or seed. The source script and canonical tile order must be hashed before invoking it. No values are opened by the extraction stage.
+
+This method creates legally reachable NWL23 states and avoids an M740-style random-seed replacement. It does not imply that this deterministic fixture distribution represents competitive-game frequency; the result remains a mechanism diagnostic.

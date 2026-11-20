@@ -1,0 +1,3 @@
+# M739 preregistration amendment 06: Tier 1 transcript parser repair
+
+**Before source data access.** The first Tier 1 runner invocation exited 0 and pytest printed nine passing dots, but repository quiet-mode configuration suppressed the textual test-count summary; the runner misclassified this as a count failure and wrote `M-739_tier1_results.json` with status FAIL. The code tests themselves passed. Preserve that artifact. Retry the identical focused suite with the repository's explicit `--tb=line --override-ini addopts= -q` invocation, whose output includes the test count. No test, implementation, hypothesis, cohort, or gate changes. Record the retry as `M-739_tier1_results_retry1.json`; if it does not report nine passing tests, stop before seed use.

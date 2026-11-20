@@ -1,0 +1,11 @@
+# M742 preregistration amendment 02: deterministic Scrabble fixture and measured interval
+
+**Date:** 2026-11-19. Issued before the fixture builder was run or any Tier 2 output was examined.
+
+Freeze the Tier 2 public source fixture by building a local `Game.new` NWL23 game with deterministic source seed 7420001, applying exactly ten score-maximizing legal plays (ties resolved by `tie_key`), and selecting the resulting nonterminal public root. Reject this fixed source fixture if any required root condition fails; no replacement seed or ply count is allowed. Store only its canonical public digest, source seed/ply count, public counts, and lexicon hash. Do not store actual source racks, ordered bag, selected move notations, move scores, or source game outcomes.
+
+From the frozen public unseen multiset, derive three equiprobable worlds deterministically: worlds 0 and 1 use the same sorted opponent rack and bag orders that are reversals of each other; world 2 uses a deterministic rotation of the unseen multiset that yields a different opponent rack. This is a controlled public-belief support fixture, not a claim that the three worlds have posterior probability 1/3 in live play. Require exact tile conservation. Use the two highest-score legal root plays (tie-broken by `tie_key`) and at most two highest-score legal replies per opponent information set. The resulting finite tree is a deliberately bounded mechanism probe, not an estimate of full Scrabble move value.
+
+The Tier 2 measured interval starts immediately before deterministic world derivation and legal continuation traversal and ends after the sequence-form LP returns. Lexicon loading and the ten-ply public fixture reconstruction are outside the measured interval but inside the parent 20-second/512-MiB process cap. The previously registered 6,000ms algorithm interval and all acceptance rules remain unchanged. Persist only aggregate structural/runtime diagnostics; retain the freeze JSON's public digest and no hidden-world labels or payoff data.
+
+This amendment fixes sampling support and makes the fixture reproducible without using any old M718 seed, M739 labels, Macondo seeds, or competitive result. It narrows inference to compiler/solver feasibility on the registered two-root/two-reply, three-world subgame.

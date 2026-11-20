@@ -1,0 +1,25 @@
+{
+  "experiment_id": "M-742",
+  "tier": 2,
+  "status": "FAIL_PARENT_RESOURCE_CAP",
+  "fixture_freeze": "M-742_fixture_freeze.json",
+  "source_freeze": "M-742_tier2_source_freeze_amendment01.json",
+  "first_launch": {
+    "status": "FAILED_BEFORE_WORKER_START",
+    "reason": "ModuleNotFoundError: scrabble_engine in child script-path invocation",
+    "algorithm_started": false,
+    "worker_artifact_written": false
+  },
+  "corrected_launch": {
+    "status": "PARENT_TERMINATED_AT_WALL_CAP",
+    "parent_wall_cap_seconds": 20,
+    "algorithm_wall_cap_seconds": 6,
+    "parent_rss_cap_bytes": 536870912,
+    "worker_result_artifact": false,
+    "diagnostics_persisted": false
+  },
+  "interpretation": "Registered feasibility failure. No inference about strategic strength. Resource bottleneck is unidentified because no worker report was produced.",
+  "no_payoffs_policies_or_regrets_persisted": true,
+  "macondo_seeds_used": 0,
+  "next_fresh_macondo_seed": 20297080
+}

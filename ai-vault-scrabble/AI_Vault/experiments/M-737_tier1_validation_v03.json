@@ -1,0 +1,55 @@
+{
+  "experiment": "M737",
+  "status": "TIER1_PASS_PRE_FIXTURE_V03",
+  "validated_at_utc": "2026-11-19",
+  "command": "mitsake/.venv/Scripts/python.exe -m pytest tests/test_m737_agent.py tests/test_m736_batch_evaluator.py -q; python -m py_compile ...",
+  "pytest_result": "5 passed",
+  "py_compile": "passed",
+  "mechanism_checks": [
+    "exactly one native batch call",
+    "12 candidate actions and exactly 4 common worlds",
+    "arithmetic mean selection",
+    "first candidate wins exact ties",
+    "outside-gate champion fallback",
+    "M736 scalar/batch bit-exact parity",
+    "public view immutability"
+  ],
+  "fixture_frame": [
+    7370201,
+    7370220
+  ],
+  "frame_seed_invocations": 0,
+  "files": [
+    {
+      "path": "mitsake/scrabble_engine/m737_agent.py",
+      "sha256": "064bf8f0e73bc365938986a48caf4ccf7d5b3ef18bcb310def782b6591232af2",
+      "bytes": 4247
+    },
+    {
+      "path": "mitsake/tests/test_m737_agent.py",
+      "sha256": "3e909026884346be03dcf4160dc5944bed3d61875ee794671bcebdfb50fe3747",
+      "bytes": 2205
+    },
+    {
+      "path": "mitsake/tests/test_m736_batch_evaluator.py",
+      "sha256": "c39935315e5f0c4d24deebcac3fcec2dde23e562cca068d85c48b5724500a35e",
+      "bytes": 2103
+    },
+    {
+      "path": "mitsake/scripts/m737_fixture.py",
+      "sha256": "5fe4904fc3b49329533fddce9a978b606764a6ce738b41de0b0333a2daf3cd0e",
+      "bytes": 9804
+    },
+    {
+      "path": "mitsake/scripts/m737_freeze.py",
+      "sha256": "d060b1441e14b692bf1f02216952c14780f531257a0bab6a8ecfe777f4d62028",
+      "bytes": 5943
+    },
+    {
+      "path": "mitsake/scripts/m737_reserve.py",
+      "sha256": "b7f7632b381c234b949dcd7f18acd5126f70eae9f2d19a38dd495a44c1a458a2",
+      "bytes": 2599
+    }
+  ],
+  "interpretation": "Tier1 evaluator/correctness checks only; no strength inference. Both previous fixture frames remain retired."
+}

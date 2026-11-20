@@ -1,0 +1,7 @@
+# M744 preregistration amendment 01: peak-working-set telemetry
+
+**Recorded:** 2026-11-20, before the additional fixture invocation and before any action-value outcomes.
+
+The first seedless Tier 2 probe used `sample_opening.json` advanced eight deterministic max-score plies. It produced 10 support-selection timings per arm and support cardinality 15 in each arm. The p95 selection times were 18.32ms (control) and 18.34ms (treatment), well within the registered 100ms cap and 1.25x ratio. However, that runner did not capture peak working set, so the registered 2GiB memory cap was not verified. This is a telemetry omission; no action values, exact labels, or selected action identities were retained.
+
+Do not repeat the eight-ply state or use it for further analysis. Reserve one new instrumentation-only fixture: the same checked-in `sample_opening.json` advanced nine deterministic max-score plies, with no RNG or Macondo seed. Invoke each support arm once, record only legal action count, arm support cardinalities/uniqueness, wall time, and process PeakWorkingSetSize via `GetProcessMemoryInfo`. The root is distinct from the first probe. Keep the original 60-second wall and 2GiB RSS gates unchanged. This amendment does not change the mechanism, metrics, statistical criteria, source cohort, or any promotion rule. If this second fixture fails or telemetry fails, Tier 2 is incomplete; do not collect a source cohort.

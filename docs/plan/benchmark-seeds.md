@@ -1585,3 +1585,78 @@ Next fresh seed after EX-272 reservations: `20265916`.
 **M729 retirement recorded (2026-11-17):** Retire HASTY 20296818-20296847 and SIMMING 20296848-20296877 after the one-shot collection failed; partial outputs were not analyzed and all seeds are ineligible for reuse. See `ai-vault-scrabble/AI_Vault/experiments/M-729_seed_retirement.json`.
 **M732 Tier 2 fixture retirement (2026-11-17):** Local feasibility seeds 7320001-7320020 were used once for the 20-root, four-arm fixture (80/80 legal, zero cap overruns, all treatment throughput ratios 1.0); retire them. This is feasibility evidence only.
 **M732 target reservation (2026-11-17):** Following Tier 1 (33/33), Tier 2 pass, source/runtime freeze `cf38b34fc6ea0b64e2d21044548bdc796e367ed8d92d0a58a7f0090138d43681`, and no-collision audit, reserve fresh paired NWL23 Macondo v0.13.9 blocks HASTY 20296878-20296907 and SIMMING 20296908-20296937 for four arms per seed. The one-shot total wall cap is 7,200 seconds; no replacements. No target seed has been invoked. Next fresh seed after this reservation is 20296938. See `ai-vault-scrabble/AI_Vault/experiments/M-732_seed_reservation.json`.
+
+**M732 target retirement (2026-11-19):** Retire all reserved target seeds HASTY 20296878-20296907 and SIMMING 20296908-20296937 after the one-shot collection failed at `macondo-simming/shared-t4`; no replacement or analysis. The five completed panels remain quarantined and no scores/spreads were inspected. Next fresh Macondo seed is 20296938. M732 fixture seeds 7320001-7320020 were separately retired above. Source audit verifies the pinned v0.13.9 deadline/empty-PV panic path; see M732 disposition and external audit.
+
+**M733 fixture retirement (2026-11-19):** Retire local fixture seeds 7330001 and 7330002. Seed 7330001 had no durable command output and yields no inference; 7330002 passed the one-root legality/runtime fixture (12 legal candidates, 96 pilot + 3,072 holdout calls, 47.37s). Artifact `M-733_tier2_fixture_7330002.json`; Tier1 record `M-733_tier1_validation.json`. Source frame 7330201-7330600 is uninvoked and not reserved.
+
+**M733 source reservation (2026-11-19):** After implementation freeze `4f38e8222b3ac30b242a0ce36c52444411d72391fdcadf6597b8757c1e272caf`, reserve local source seeds 7330201-7330600 for one 60-root disagreement-discovery cohort. One-shot; retire the full frame after any collector invocation. No Macondo seeds used. See `M-733_seed_reservation.json`.
+
+**M733 source-frame retirement (2026-11-19):** After the one-shot source invocation, retire the complete reserved local frame 7330201-7330600 (60 source games used 7330201-7330260); no replacement or reuse. Mined/random holdout results are diagnostic only. See `M-733_seed_retirement.json` and disposition. Next fresh Macondo seed remains 20296938.
+
+**M734 Tier 2 fixture reservation (2026-11-19):** Reserve local NWL23 fixture seeds 7340001-7340002 for a one-shot 2-profile x 4-arm feasibility matrix (two games/panel, common fixture seeds). Child cap 420s; aggregate cap 3,600s. Retire both IDs after any runner invocation. These are not target or strength seeds. M734 Macondo target proposal 20296938-20296997 remains unreserved. See `M-734_tier2_fixture_reservation.json` and preregistration amendment 01.
+
+**M734 fixture retirement (2026-11-19):** Retire local fixture seeds 7340001-7340002 after the one-shot Tier2 matrix stopped at SIMMING/max-score timeout. Four HASTY fixture panel JSONs are quarantined; no spreads were analyzed. No M734 target seed was reserved or invoked; next fresh Macondo target seed remains 20296938. See `M-734_tier2_disposition.json`.
+
+**M735 proposed local source frame:** 7350201-7350600, one-shot 80-root matched discovery of champion-action counterexamples. **Not reserved or invoked.** Fixture proposal 7350001-7350020 is also unreserved. Do not consume either frame before M735 implementation tests, full source freeze, and reservation.
+
+**M735 pre-data fixture ID retirement (2026-11-19):** Retire 7350001 after an invalid hand-built synthetic-view probe used it as an agent RNG seed; the view had inconsistent public inventory and yields no inference. Corrected handcrafted smoke used seed 0 only, not a game/source seed. Remaining proposed fixture IDs 7350002-7350020 and source frame 7350201-7350600 remain unreserved/uninvoked. See `M-735_predata_note01_seed_retirement.md`.
+
+**M735 Tier 2 fixture reservation (2026-11-19):** Reserve local NWL23 fixture game seed 7350002 for one reachable RandomAgent-vs-RandomAgent root (first eligible bag-11-20 state), 8-world pilot plus 128-world holdout, 180s hard cap. One shot; retire seed after any runner invocation. Target source frame 7350201-7350600 remains unreserved. Fixture seed 7350001 is retired by the prior pre-data note. See `M-735_tier2_fixture_reservation.json`.
+
+**M735 Tier 2 fixture retirement (2026-11-19):** Retire fixture seed 7350002 after one-shot runner failure before game start: the direct script invocation could not import `scripts.m735_discovery`. No game, public root, rack sample, or evaluator call was produced; no inference. Evidence: `M-735_tier2_fixture_7350002.log` and worker state. No retry or replacement of 7350002.
+
+**M735 Tier 2 fixture reservation 02 (2026-11-19):** After pre-data amendment 04, focused tests and a fresh launcher/runtime freeze, reserve local NWL23 fixture game seed **7350003** for one reachable RandomAgent-vs-RandomAgent root (first eligible bag-11-20 state), 8-world pilot plus 128-world holdout, 180s hard cap. One shot; retire after any runner invocation. Seeds 7350001-7350002 are retired. Target source frame 7350201-7350600 remains unreserved.
+
+**M735 Tier 2 fixture retirement 02 (2026-11-19):** Fixture seed 7350003 completed the one-root feasibility run (bag 20, 109 legal moves, support 12, 96 pilot + 1,536 holdout calls, disjoint worlds, invariants pass, 34.36s). Retire the seed. This is feasibility only; regret and equity values were omitted and no strength inference is permitted. Fixture 7350002 remains retired unused-before-game due launcher failure.
+
+**M735 source reservation (2026-11-19):** After source freeze `38a190f3f153a6fac8c946fdcb6b9a498e4bde1f6a126a219c53bc31e72de2ba`, reserve local source seeds 7350201-7350600 for one 80-root matched counterexample-discovery cohort. One-shot; retire the full frame after any collector invocation. No Macondo seeds used. See `M-735_source_reservation.json`.
+
+**M735 source-frame retirement (2026-11-19):** The one-shot local cohort used seeds 7350201-7350280 (80/80 roots); retire the entire registered frame 7350201-7350600, including 320 unused seeds. M735 is inconclusive and no seed replacement is permitted. Integrity audit passed; champion-action regret delta +2.1505, paired 95% CI [-0.6326,+5.5810]. No Macondo target seed used; next fresh Macondo seed remains 20296938. See M-735 disposition and seed-retirement JSON.
+
+**M736 fixture reservation (2026-11-19):** After frozen source `1195abfb2dd41031eca3b035e631738a2fcc8e3668d66248384fc6535baac408`, reserve local NWL23 fixture seeds 7360001-7360020 for the one-shot six-root shared-frontier batch benchmark. Retire the full frame after any runner invocation; no replacement. No Macondo seeds used. See `M-736_fixture_reservation.json`.
+
+**M736 fixture retirement (2026-11-19):** One-shot fixture used seeds 7360001-7360004 and 7360014-7360015 for six public roots (two per legal-play branching stratum); retire the full frame 7360001-7360020, including unused seeds, with no replacement. Exact batch/scalar values passed and median throughput ratio was 5.386x. This is performance feasibility only; no Macondo seeds were used, next fresh remains 20296938. See M736 Tier2 artifact and disposition.
+
+**M737 fixture reservation (2026-11-19):** After frozen candidate/runtime `096ba978851352a9b103b8492d8f6db1b0a4f02ae886ff668a663087aa02dd04`, reserve local NWL23 fixture seeds 7370001-7370016 for six legal bounded-decision checks. Retire the full frame after any runner invocation; no replacements. No Macondo seeds used. See `M-737_fixture_reservation.json`.
+
+**M737 fixture frame retirement v01 (2026-11-19):** Retire the full local frame 7370001-7370016 after the one-shot run on 7370001 exceeded the registered per-decision 1,200ms cap (1,735.932ms) before a fixture artifact was written. No score/action values or strength inference; no retry/replacement. See M-737 fixture v01 disposition and worker logs.
+
+**M737 v02 fixture reservation (2026-11-19):** After frozen candidate/runtime `69c5206144b2d0894bad1363d965b34c5413cbea8cc93d8e16670c3281b3cd63`, reserve local NWL23 fixture seeds 7370101-7370120 for six legal bounded-decision checks. Retire the full frame after any runner invocation; no replacements. No Macondo seeds used. See `M-737_fixture_reservation_v02.json`.
+
+**M737 v02 fixture retirement (2026-11-19):** Retire local NWL23 fixture seeds 7370101-7370120 after the first invoked seed exceeded the registered 1,200ms decision cap (1,637.571ms); no result/action values or scores persisted. No replacement within this frame. See `M-737_fixture_v02_disposition.json`.
+
+**M737 v03 fixture reservation (2026-11-19):** After frozen candidate/runtime `a01d14f4c6e1bf45531a3e85d4fefe23430c20f5436a1b50b0e3868b8481b2a3`, reserve local NWL23 fixture seeds 7370201-7370220 for six legal bounded-decision checks. Retire the full frame after any runner invocation; no replacements. No Macondo seeds used. See `M-737_fixture_reservation_v03.json`.
+
+**M737 v03 fixture retirement (2026-11-19):** Retire local NWL23 fixture seeds 7370201-7370220 after seed 7370201 exceeded the registered 1,200ms decision cap (1,550.650ms). No result/action values or scores persisted. No replacement within this frame. See `M-737_fixture_v03_disposition.json`.
+
+**M738 proposed local frames (2026-11-19; NOT RESERVED):** Tier 2 fixture proposal 7380001-7380020; one-shot source proposal 7380201-7381400 (600 seeds per bag-1/bag-2 stratum) for 80 public low-bag roots and 16-24 descriptor-matched pairs. No M738 seed invoked or reserved. Reservation requires completed collector/scorer, Tier1 artifact, implementation freeze, and collision audit. No Macondo target seeds authorized.
+
+**M738 Tier 2 retirement (2026-11-19):** Retire the complete one-shot fixture frame 7380001-7380020 after an eligible root exposed a missing public `unseen` adapter field before exact evaluation; no values computed. No replacement within the frame. See `M-738_tier2_reservation.json` and preregistration amendment 03.
+
+**M738 Tier 2 fixture (2026-11-19):** One-shot frame 7380021-7380040 invoked and passed on seed 7380021. Exact two-decision computation completed on 8 hidden worlds in 29.703s / 34,160 expansions; independent physical-index parity passed. No score/regret values retained. No source or Macondo seeds used. See `M-738_tier2_reservation_v02.json` and `M-738_tier2_fixture_v02.json`.
+
+**M738 proposed local source frame (2026-11-19; NOT RESERVED):** 7380201-7381400, 600 seed opportunities per exact bag-count stratum, to collect 80 public roots and freeze 16-24 descriptor-matched elite/control pairs. No source seed invoked or reserved. Reservation requires completed collision/protocol audit and freeze v04 (`edf48137fdf48a82e40cb32169896d644a5712de4c242f17820e530d3fd83241`). No Macondo target seeds authorized.
+
+**M738 source-frame retirement (2026-11-19):** Retire the one-shot frame 7380201-7381400 after 623 complete games exposed the collector quota bug (64 eligible bag-1 roots, 51 eligible bag-2 roots; exact 40/40 cohort could no longer be formed). No public roots were persisted and no pilot/exact scoring ran. No replacement. See `M-738_source_retirement.json` and preregistration source-frame retirement note. The event trace is retained as protocol evidence only.
+
+
+
+**M739 development seed reservation (2026-11-19):** After preregistration amendments 01-06, Tier 1/2 PASS, implementation freeze `fd012994efd13c6fca6701e0657d6bee04e7cd9bc22de53df2be620a82a3e48c`, and zero-hit exact collision audit, reserve HASTY 20297000-20297019 and SIMMING 20297020-20297039 for one-shot action-choice collection. Confirmation 20297040-20297079 remains unreserved and sealed. No M734/M737 proposed frames or historical turn data are reused. No replacement seeds. Reservation: `M-739_development_seed_reservation.json`.
+
+
+**M739 reservation amendment 01 (2026-11-19):** Collector preflight compared the Python package initializer path with the compiled extension path and stopped before starting a child or creating outputs; no seed was invoked. Preserve freeze v01 and the failed attempt. The collector now resolves the compiled submodule, Tier1/Tier2 passed again, and freeze v02 is `c4b45f04cd1cc3af83a53f1f5caa20a25d228a2f7241533d23e8ef9a5f41003d`. The original development reservation 20297000-20297039 remains the same; amendment `M-739_development_seed_reservation_amendment01.json` links it to v02.
+
+
+**M739 development retirement (2026-11-19):** Retire used one-shot HASTY seeds 20297000-20297019 and SIMMING 20297020-20297039 after the frozen development prediction gate failed (-0.45495 nats/choice; confirmation not collected). Retire proposed confirmation 20297040-20297079 unused; it was never reserved or invoked. No replacements. Next fresh Macondo seed 20297080. See M-739 disposition and seed-retirement record.
+
+
+**M740 Tier2 fixture reservation (2026-11-19):** After Tier1 PASS and preregistration amendment 01, reserve one-shot local fixture seed 7400001 for deterministic low-bag exact feasibility/physical-index parity. No regret values retained; no source/Macondo seed. No replacement. See `M-740_tier2_fixture_reservation.json`.
+
+
+**M740 fixture retirement (2026-11-19):** Retire the one-shot local fixture seed 7400001 after it yielded no eligible registered low-bag root. No replacement. Proposed local source frame 7400201-7401400 was never reserved or invoked. No Macondo target seed was used; next fresh remains 20297080. See M-740 disposition and seed-retirement record.
+
+
+**M741 disposition (2026-11-19):** The six preregistered seedless canonical-deck rotations yielded five eligible low-bag public roots, below the frozen six-root quota. No root rows or values persisted; no algorithm evaluation or Macondo seeds. Rotations exhausted under amendment03; no replacement. Next fresh Macondo seed remains 20297080.
+
+**M743 reservation retirement (2026-11-20):** Retire all reserved clusters **20297080-20297179** after the one-shot panel Macondo CGP helper exited `3221225794` during game index 54. The raw trace contains 54 complete games across 27 complete clusters plus one incomplete game; no panel JSON, dataset, or model exists. Do not restart or replace this block or use partial outcomes. Next fresh Macondo seed: **20297180**. See `M-743_disposition.md` and `M-743_collection_failure.json`.

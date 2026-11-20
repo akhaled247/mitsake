@@ -1,0 +1,45 @@
+{
+  "aggregate_elapsed_seconds": 606.7968599000014,
+  "completed_panel_hashes": {
+    "macondo-hasty/hasty-t2": "0522474312df9c3548589fb3291cf9c990a1d7aa1bb745367eb9964c199c551f",
+    "macondo-hasty/max-score": "475a1a9c5692a178e1560ef2badfc115bfd8037f4c7f869634a914b376853a76",
+    "macondo-hasty/shared-t4": "84ff800489e2399cb546a74c8383842ec119b57ac6be484ca07ac98b52dd0282",
+    "macondo-hasty/simming-t6": "21f7a6903b7038928b24a34ba633c3ced467cca67d94176cf10d65ade84d79d1"
+  },
+  "experiment": "M734",
+  "failed_panel": "macondo-simming/max-score",
+  "failed_panel_elapsed_seconds": 420.35797110011407,
+  "failed_panel_status": "TIMED_OUT",
+  "fixture_frame": [
+    7340001,
+    7340002
+  ],
+  "fixture_frame_retired": true,
+  "fixture_invoked_once": true,
+  "freeze_sha256": "ce90de507fc248c853ace559fabf382cbe4d527360a9a82c7d0cf32a8dcdd7aa",
+  "next_fresh_macondo_seed": 20296938,
+  "no_strength_inference": true,
+  "profile_arm_panels_completed": 4,
+  "profile_arm_panels_total": 8,
+  "runner_invocation": {
+    "command": "cd mitsake; .venv/Scripts/python.exe scripts/m734_tier2.py --help",
+    "interface_issue": "script had no argparse; --help was ignored and the reserved one-shot Tier2 fixture ran",
+    "target_seed_effect": "none"
+  },
+  "sim_max_score_worker_sha256": "30881b994bdebaa5520a5bfb40296dc3ccfe401cba833c912a971c41ff2cb40f",
+  "stage": "TIER2_FEASIBILITY_FAILURE",
+  "status": "STOPPED_BEFORE_TARGET_RESERVATION",
+  "strength_analysis": "NOT_RUN; completed HASTY fixture outcomes unopened/quarantined",
+  "target_seed_proposal": [
+    20296938,
+    20296997
+  ],
+  "target_seeds_reserved_or_used": false,
+  "tier2_manifest": "worker-state/M-734-tier2/manifest.json",
+  "tier2_manifest_sha256": "67c188b39146a146ad5a5138af58dde6c28967dafa43e9c4491750ac4ba17dc9",
+  "unlaunched_panels": [
+    "macondo-simming/shared-t4",
+    "macondo-simming/hasty-t2",
+    "macondo-simming/simming-t6"
+  ]
+}

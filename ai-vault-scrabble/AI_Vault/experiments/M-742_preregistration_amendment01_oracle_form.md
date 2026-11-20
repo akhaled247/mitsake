@@ -1,0 +1,7 @@
+# M742 preregistration amendment 01: independent finite-tree oracle
+
+**Date:** 2026-11-19. Issued before implementation, fixture capture, or M742 evaluation.
+
+The treatment will use the sequence-form realization-plan LP. The independent oracle on the registered tiny extensive-form fixtures will enumerate each player's pure contingent policies, construct the resulting normal-form payoff matrix by a separate tree traversal, and solve that matrix using the preexisting M555 row/column LP primitive; exhaustive support enumeration will additionally check the registered nondegenerate fixtures. This is an independent formulation and code path, but mathematically equivalent for the frozen finite perfect-recall zero-sum games. The 100 seeded trees must remain small enough for the 2,000-policy cap per player; regenerate from the same preregistered PCG64 seed only if the generator itself violates its declared size limits, and record such a generator defect before reading solver comparisons.
+
+All value, exploitability, and duality-gap tolerances remain unchanged. No payoff, action support, sample count, fixture, external data, or acceptance gate changes. The amendment narrows the phrase “independent sequence-form LP implementation” to an independently enumerated normal-form policy oracle because the repository already contains a validated independent matrix LP primitive; no second sequence-form solver is needed to test the compiler's sequence-form output.

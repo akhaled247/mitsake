@@ -1,0 +1,38 @@
+{
+  "commands": [
+    "cd mitsake; .\\.venv\\Scripts\\python.exe -m pytest tests/test_m746_scenario_compression.py -q",
+    "cd mitsake; .\\.venv\\Scripts\\python.exe scripts/m746_run_tier1.py"
+  ],
+  "data_status": "No registered generated case executed at freeze time. No Scrabble/Macondo data or seeds used.",
+  "experiment_id": "M-746",
+  "family_streak": 1,
+  "freeze_date": "2026-11-20",
+  "hypothesis": "Proxy action-value cost-space medoids lower heldout decision regret versus uniform 16-world subsampling at equal exact-value calls in smooth and mixed synthetic strata.",
+  "licenses": "No external code/data copied; see external transfer notes in slate.",
+  "note": "Preserved original freeze; no generated cases used. See amendment01 and v2.",
+  "primary_family": "Compute allocation, sampling, and metareasoning",
+  "randomness": "NumPy PCG64 SeedSequence([74601,case_index,child]); child0 proxy, child1 control worlds, child2 residuals, child3 catastrophe; 10,000 bootstrap replicates per stratum with SeedSequence([7460101,stratum_index]).",
+  "registered_cases": 240,
+  "runtime": {
+    "numpy": "2.5.2",
+    "per_case_wall_seconds": 20,
+    "python": "3.13.14",
+    "rss_cap_bytes": 1073741824,
+    "total_wall_seconds": 600,
+    "workers": 1
+  },
+  "source_hashes_sha256": {
+    "ai-vault-scrabble/AI_Vault/experiments/M-746_cost_space_world_compression_preregistration.md": "bb759bd5da1b89e2e0ecb4c5503f2ec46727077e4f1caeaa06dd23293976f48c",
+    "ai-vault-scrabble/AI_Vault/experiments/M-746_post_disposition_three_family_slate.md": "7290429ae8a2f6b6c590749cd46fb380b55fc806f820eb53bf2545fca8187574",
+    "mitsake/scrabble_engine/m746_fixtures.py": "c3cde5125531cb53dda199ef0a622c62d66c76b7125472e5c4e45b29ce1e7a3d",
+    "mitsake/scrabble_engine/m746_scenario_compression.py": "0a3524f79fbec8975190d766530d7036e53b552d41e29be97e4f7d55e803c3d6",
+    "mitsake/scripts/m746_run_tier1.py": "bd97ea0953b06344d2a8a63ab8cab28ada110820402647c1750e5ab80511b5f2",
+    "mitsake/tests/test_m746_scenario_compression.py": "20c3b4370b7f028803c568b5f3a0a29a2f46384e1f2fae150187e15fafccef7b"
+  },
+  "status": "SUPERSEDED_PRE_TIER1_TEST_ASSERTION_REPAIR",
+  "strata": {
+    "mixed": "80-159",
+    "rare_catastrophe": "160-239",
+    "smooth": "0-79"
+  }
+}

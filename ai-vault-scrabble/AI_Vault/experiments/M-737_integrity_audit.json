@@ -1,0 +1,93 @@
+{
+  "experiment": "M737",
+  "audit": "post-disposition integrity",
+  "freezes": {
+    "v01": {
+      "freeze_checksum_valid": true,
+      "preflight_passed_before_worker": true,
+      "current_files_still_match": false,
+      "post_freeze_drift_expected_for_superseded_version": true,
+      "fixture_frame": [
+        7370001,
+        7370016
+      ],
+      "max_worlds": 32
+    },
+    "v02": {
+      "freeze_checksum_valid": true,
+      "preflight_passed_before_worker": true,
+      "current_files_still_match": false,
+      "post_freeze_drift_expected_for_superseded_version": true,
+      "fixture_frame": [
+        7370101,
+        7370120
+      ],
+      "max_worlds": 8
+    },
+    "v03": {
+      "freeze_checksum_valid": true,
+      "preflight_passed_before_worker": true,
+      "current_files_still_match": true,
+      "post_freeze_drift_expected_for_superseded_version": false,
+      "fixture_frame": [
+        7370201,
+        7370220
+      ],
+      "max_worlds": 4
+    }
+  },
+  "reservations": {
+    "v01": {
+      "checksum_valid": true,
+      "status": "RETIRED_FAILED",
+      "fixture_frame": [
+        7370001,
+        7370016
+      ]
+    },
+    "v02": {
+      "checksum_valid": true,
+      "status": "RETIRED_FAILED",
+      "fixture_frame": [
+        7370101,
+        7370120
+      ]
+    },
+    "v03": {
+      "checksum_valid": true,
+      "status": "RETIRED_FAILED",
+      "fixture_frame": [
+        7370201,
+        7370220
+      ]
+    }
+  },
+  "workers": {
+    "7370001": {
+      "status": "FAILED",
+      "exit_code": 1,
+      "log_sha256": "f471007bf41c0d5f9d733fb709cd76d217d1c2ca60db03dfa1fbccf4e3dfcfaa",
+      "elapsed_seconds": 6.261861599981785
+    },
+    "7370101": {
+      "status": "FAILED",
+      "exit_code": 1,
+      "log_sha256": "bab1196bfad353c3bd82228c234e955196b3df354657ecb3a655c475437b4fad",
+      "elapsed_seconds": 6.460558999795467
+    },
+    "7370201": {
+      "status": "FAILED",
+      "exit_code": 1,
+      "log_sha256": "08ff21b1de4e1e1b30b51fd8308a9967519f368ab5dc9210522179305277c2df",
+      "elapsed_seconds": 6.2593833999708295
+    }
+  },
+  "fixture_result_files_absent": {
+    "M-737_fixture_results.json": true,
+    "M-737_fixture_results_v02.json": true,
+    "M-737_fixture_results_v03.json": true
+  },
+  "target_macondo_seeds_used": [],
+  "strength_data_persisted": false,
+  "interpretation": "Each invoked fixture passed its own frozen-input preflight before launching the worker. Earlier source inputs no longer match because later preregistered amendments superseded the candidate; the v03 frozen inputs remain current."
+}

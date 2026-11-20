@@ -1,0 +1,30 @@
+{
+  "audit_sha256": "609cdf17606f538f6ad408365971416431a08631ffe1c7e99bd59dfdb2770d7b",
+  "audited_at": "2026-11-19",
+  "checks": {
+    "artifact_names_absent": true,
+    "freeze_self_hash": true,
+    "one_shot_collector_review": true,
+    "public_root_sanitization_review": true,
+    "seed_collision_scan": true,
+    "source_hashes": true,
+    "tier1_gate": true,
+    "tier2_gate": true
+  },
+  "collision_count": 0,
+  "experiment": "M738",
+  "frame": [
+    7380201,
+    7381400
+  ],
+  "freeze_sha256": "22c841b705cc915b7317e9008d2bb49ea90e9d6dde977c96fd5102d2a6b143d5",
+  "notes": [
+    "JSON/JSONL seed-key scan found no collision in the proposed source range.",
+    "Only expected preregistration/ledger references to the proposed frame were found.",
+    "Collector persists actor public state and unseen multiplicities; no opponent rack or ordered bag.",
+    "All outputs required by the one-shot pipeline were absent at audit time."
+  ],
+  "status": "PRE_SOURCE_AUDIT_PASS",
+  "tier1_validation": "M-738_tier1_validation.json",
+  "tier2_fixture": "M-738_tier2_fixture_v02.json"
+}

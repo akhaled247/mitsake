@@ -1,0 +1,7 @@
+# M744 preregistration amendment 02: fresh-fixture telemetry repair
+
+**Recorded:** 2026-11-20, before the new fixture invocation. **Diversity exception:** same-family protocol repair under the Research Diversity Policy; no hypothesis, primary metric, threshold, or source-cohort rule changes.
+
+Amendment 01's distinct turn-9 fixture did not persist its measurements because the digest serializer called a nonexistent `Board.to_rows()` method after invoking both support arms. The fixture is retired; do not reuse it. The first turn-8 timing fixture is also closed to further calls. Neither invocation persisted selected action identities, hidden information, or action values.
+
+Correct the serializer and output handling in a new frozen, one-shot runner before any additional fixture work. Run one fresh deterministic state from the checked-in sample opening after ten max-score plies, with no random or Macondo seed. The runner must persist status and any measurements in a `finally`-safe JSON artifact and record process PeakWorkingSetSize, elapsed wall time, legal support count, and uniqueness. Keep the original 60-second, 2GiB, equal-cardinality, and 100ms/1.25x requirements unchanged. A failed output or cap closes this fixture and leaves Tier 2 incomplete; no further fixture retry and no source cohort under M744. This repair changes measurement plumbing only and does not inspect strategic values.

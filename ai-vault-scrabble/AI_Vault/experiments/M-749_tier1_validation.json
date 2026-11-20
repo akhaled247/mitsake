@@ -1,0 +1,32 @@
+{
+  "checks": [
+    {
+      "command": "mitsake/.venv/Scripts/python.exe -m pytest -q tests/test_m749_sequential_halving.py",
+      "result": "3 passed"
+    },
+    {
+      "command": "mitsake/.venv/Scripts/python.exe -m py_compile scripts/m749_run_suite.py scrabble_engine/m749_sequential_halving.py tests/test_m749_sequential_halving.py",
+      "result": "passed"
+    }
+  ],
+  "experiment_id": "M-749",
+  "family_streak": 1,
+  "fixture_cases_opened": false,
+  "primary_family": "Compute allocation, sampling, and metareasoning",
+  "runtime": {
+    "numpy": "2.5.2",
+    "psutil": "7.2.2",
+    "python": "3.13.14"
+  },
+  "status": "PASS_SEED_FREE_TIER1",
+  "strength_evidence": false,
+  "verified": [
+    "deterministic registered case generation",
+    "52x12 finite response matrices",
+    "192 evaluations per arm",
+    "12-6-3-2 elimination schedule",
+    "unique nonoverlapping stage world indices",
+    "equal 192-evaluation control budget",
+    "fixed synthetic stratum labels"
+  ]
+}

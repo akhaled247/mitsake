@@ -357,6 +357,25 @@ def test_strategic_abstraction_rank_parity_and_anchor_coverage():
     assert ranked[0].placement_key() == equity_anchor.placement_key()
 
 
+def test_m744_pareto_support_matches_python_and_control_width():
+    lexicon = get_cached_lexicon(str(default_lexicon_path()))
+    opening = Game.load(str(OPENING), lexicon)
+    view = opening.public_view(0)
+    plays = native_list_plays(view.board, view.rack, view.lexicon)
+    baseline = _rank_search_candidates(
+        plays, view, candidates=12, candidate_pool="equity_score_union"
+    )
+    expected = _rank_search_candidates(
+        plays, view, candidates=12, candidate_pool="pareto_score_leave_exposure"
+    )
+    actual = _rank_keys(
+        view, candidates=12, candidate_pool="pareto_score_leave_exposure"
+    )
+    assert len(expected) == len(baseline)
+    assert len(set(actual)) == len(actual)
+    assert set(actual) == {move.placement_key() for move in expected}
+
+
 def test_equity_rank_parity_midgame():
     lexicon = get_cached_lexicon(str(default_lexicon_path()))
     after = build_after_one_greedy_opening(OPENING, lexicon)

@@ -1,0 +1,9 @@
+# M741 preregistration amendment 03: fixed deterministic deck ensemble
+
+**Date:** 2026-11-19, before fixture extraction and before any rollout-value computation.
+
+Feasibility audit of the planned single trajectory identified a structural issue: a late-game play can consume several final bag tiles at once, so one trajectory may visit too few low-bag turns to supply six roots. Replace that single trajectory with exactly six predeclared, seedless deterministic trajectories. Start from the canonical physical `make_bag()` list and apply cyclic rotations by offsets 0, 17, 34, 51, 68, and 85, respectively. Deal from the end of each fixed list. Use deterministic GreedyAgent play at both seats. If an exchange occurs, the bag permutation operation is deterministic reversal; no PRNG or random seed is used.
+
+Across the six trajectories, retain the first two eligible public roots in each bag stratum 1, 2, and 3, in trajectory order then turn order. Eligibility and deduplication remain public-only and value-blind. Stop after exactly six roots (two per stratum). Do not inspect root action returns, exact values, hidden-rack composition, or bag order for selection. Persist sanitized public roots and public move history only. If the fixed six trajectories do not yield six unique eligible roots, dispose M741 as fixture-infeasible; no seventh trajectory, new rotation, random seed, or changed quota is permitted.
+
+This amendment changes only the deterministic fixture-construction schedule, not the root eligibility criteria, sample count, exact-value analysis, statistics, or resource caps. The fixed offsets are recorded before execution. M740's failed fixture seed is not reused or replaced; this is a predeclared seedless fixture ensemble for a new experiment. The six trajectories represent a mechanism-test fixture distribution, not an estimate of competitive-game prevalence.

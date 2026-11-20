@@ -1,0 +1,7 @@
+# M734 preregistration amendment 01: fixed Tier 2 fixture and budget
+
+**Before fixture-seed use; 2026-11-19.** This amendment resolves the preregistration's unspecified Tier 2 fixture size, not its outcomes or playing criteria.
+
+Run the complete 2-profile x 4-arm matrix, with two complete NWL23 Macondo games per panel, on local fixture seeds 7340001-7340002 reused identically in each configuration as common-random-number feasibility fixtures. Total: 16 games. Arm order is max-score, shared-t4, hasty-t2, simming-t6 for HASTY, then the same order for SIMMING. Use the M734 pinned configurations and `MACONDO_CGP_BOT_TIMEOUT_SIM=600`; do not analyze win/spread outcomes. The fixture only checks end-to-end completion, legal/replay status, requested full-trial counts, per-decision cap, treatment/control throughput, helper errors, elapsed time, and supervisor cleanup.
+
+Each child has a 420-second hard supervisor limit; the aggregate hard limit is 3,600 seconds. On any timeout, nonzero exit, helper failure, illegal result, decision-cap violation, or supervisor/orphan failure, stop immediately and retire both fixture IDs. A clean feasibility pass requires all 16 complete games, legal actions, zero helper errors, no cap exceedance, all four arms on each profile, median full-trial throughput >=0.80 of profile-matched max-score for each treatment, and total wall <=3,600 seconds. This small fixture does not establish statistical reliability or playing strength. No target seed is reserved or used by this amendment.

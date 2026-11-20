@@ -1,0 +1,3 @@
+# M748 predata amendment 01: freeze the loaded native binary
+
+The initial freeze record hashed the Python package initializer but omitted the compiled `scrabble_native` extension that executes the native evaluator. No fixture, root, rack, or candidate value was generated before this was found. The original record is retained and marked superseded. `M-748_implementation_freeze_v2.json` now hashes the actual loaded `.pyd` binary in addition to all preregistered source, lexicon, and evaluator inputs. Hypothesis, seed, protocol, and outcome criteria are unchanged. Run only after this amendment and v2 freeze are in place.

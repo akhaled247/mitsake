@@ -1,0 +1,19 @@
+{
+  "checks": [
+    {
+      "command": "mitsake/.venv/Scripts/python.exe -m pytest -q tests/test_m748_pilot.py tests/test_m747_rank_coverage.py",
+      "result": "5 passed"
+    },
+    {
+      "command": "mitsake/.venv/Scripts/python.exe -m py_compile scripts/m748_run_tier2.py scripts/m748_watchdog.py tests/test_m748_pilot.py",
+      "result": "passed"
+    }
+  ],
+  "coverage": "worldwise cheap-pilot matrix formula with mocked native reply scores; frozen M747 support-selector unit tests",
+  "experiment_id": "M-748",
+  "family_streak": 2,
+  "fixture_seed_invoked": false,
+  "primary_family": "Root candidate generation and action support",
+  "status": "PASS_SEED_FREE_TIER1",
+  "strength_evidence": false
+}

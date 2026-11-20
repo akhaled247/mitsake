@@ -1,0 +1,17 @@
+{
+  "checks": [
+    "default HASTY helper ceiling=180s",
+    "default SIMMING helper ceiling=600s",
+    "explicit 600s SIMMING override",
+    "helper subprocess receives timeout argument and MACONDO_BOT_TIMEOUT_SEC",
+    "successful empty output rejected as missing PLAY",
+    "subprocess timeout propagates and temporary CGP file is removed",
+    "existing research supervisor timeout/error tests passed"
+  ],
+  "experiment": "M734",
+  "focused_pytest": "tests/test_m734_budget_contract.py tests/test_macondo_cgp_bot.py tests/test_research_supervisor.py -q",
+  "py_compile": "scripts/m734_tier2.py passed",
+  "result": "27 passed",
+  "status": "PASS",
+  "target_seeds_used": false
+}

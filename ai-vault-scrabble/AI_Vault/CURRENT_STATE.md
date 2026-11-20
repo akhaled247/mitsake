@@ -55,3 +55,31 @@ Full accounting: `SEARCH_OBJECTIVE_AUDIT_2026-10-12.md`. Defaults are still `rep
 ## Not done
 
 Challenge mode (needs a 3.10.13 penalty choice). Clock, overtime, resignation. CSW file (not vendored). HY-016 depth-2 is opt-in; EX-018 cleared the three-fixture cost gate, EX-019’s 40-game match was **invalid** on wall time, and EX-020’s prefix does not authorize another 40-game run at cap 2500. Browser QA. Landing copy (session 35, 2026-10-16) names ENABLE and localhost and drops the post-game blunder review. Static page tests passed; a browser was not opened. Default-on native. Uncommitted web/analysis files remain in the tree. Champion record: `CHAMPION_REGISTRY.md`. Next hypotheses: `HYPOTHESIS_BACKLOG.md`.
+
+## Current NWL23 research route (2026-11-19; authoritative over legacy ENABLE summary)
+
+Champion remains `champion-guarded-legacy-depth1`; defaults and promotion court unchanged; next Macondo seed 20296938. M738 Tier 1 passed 16 tests and Tier 2 root 7380021 passed exact feasibility/parity (8 worlds; 34,160 expansions; 29.703s; no values retained). The M738 source frame 7380201-7381400 was retired after the one-shot collector exceeded its per-stratum quota contract; 623 event rows retained, no public roots/pilot/exact values. No Macondo seeds used. M738 did not evaluate its decision mechanism, so Search family streak remains 2. See `experiments/M-738_disposition.md` and `session_checkpoints/2026-11-19-m738-disposition-m739-route.md`.
+
+M739 is selected, not yet preregistered: cross-fitted conditional opponent move-choice under sampled racks (Opponent action/reply policy family), from `experiments/M-739_post_disposition_three_family_slate.md`. The external transfer audit is `experiments/M-739_external_research_transfer.md`. Next: formalize a leakage-safe model and seed-free legal-action/calibration fixture; no historical data or M738 source events may be reused.
+
+
+
+## Current NWL23 mission state (2026-11-19; M739 disposed)
+
+Champion `champion-guarded-legacy-depth1` and production defaults remain unchanged. M739's conditional-choice model failed its preregistered development advancement gate (-0.45495 nats/choice); confirmation was not collected. Used source seeds 20297000-20297039 and unused confirmation proposal 20297040-20297079 are retired. No strength inference. Current selected route is M740 fresh MAP-Elites champion-action counterexample discovery with a quota-bounded collector; M738 and M739 data are prohibited. See `AGENT_CURRENT.md` and the M739 disposition checkpoint.
+
+
+## Current NWL23 mission state (2026-11-19; M740 disposed / M741 preregistered)
+
+Champion `champion-guarded-legacy-depth1`, production defaults, official Macondo ladder, and promotion criteria are unchanged. M740's single fixture seed 7400001 produced no eligible low-bag root; no exact values or source roots were generated. Retire 7400001 with no replacement; source frame 7400201-7401400 remains unused/unreserved. This infrastructure-only failure does not change the family streak. M741 is preregistered in Compute allocation: test event-keyed common-random-world coupling using deterministic exact fixtures. No source or Macondo seeds are reserved. See `AGENT_CURRENT.md` and the M740/M741 checkpoint.
+
+
+**M741 progress (2026-11-19):** Event-key primitive tests pass 10/10; full Tier1 remains open pending deterministic NWL23 fixtures and exact hidden-world marginal checks. No rollout metrics, source freeze, or seeds. See amendment01 and `M-741_tier1_validation.json`.
+
+
+## Current NWL23 mission state (2026-11-19; M742 disposed / M743 preregistered)
+
+Champion `champion-guarded-legacy-depth1`, production defaults, official Macondo ladder, and promotion gates remain unchanged. M742's exact generic scenario-tree solver passed Tier 1, but the frozen legal NWL23 feasibility worker exceeded the 20-second parent cap without diagnostics; bottleneck unknown, no unchanged retry. M742 used no Macondo seeds and makes no strength claim. Search-family streak is 1. The M743 three-family slate selected Evaluation; before preregistration, source review narrowed it to calibrating the existing margin/tiles win-probability surface (current fixed probit scale/tempo) on fresh Macondo-simming outcomes. M743 is preregistered: 100 seat-swap seed clusters 20297080-20297179 are reserved for train/validation/sealed predictive test only, not a strength panel. No implementation/data run yet. Next implement and freeze collector/fitter/analyzer, then use only the reserved block. See `AGENT_CURRENT.md`, M742 disposition, and M743 preregistration/correction.
+
+
+**M742/M743 route (2026-11-19):** EX-242 ruled out a near-identical shared-UCB MCTS screen. M742's exact synthetic tier passed, but its legal Scrabble adapter exceeded the parent resource cap with no report; close it as feasibility failure. M743 now preregisters a three-parameter margin/tiles probit calibration using fresh seat-swapped Macondo outcomes and a sealed seed-cluster test. No engine integration or strength claim until a separate preregistration. No champion/default/EX-182 changes.

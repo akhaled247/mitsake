@@ -1,0 +1,5 @@
+# M739 preregistration amendment 02: equal-game training weights
+
+**Before implementation freeze and any source collection.** To align model fitting with the registered equal-game primary estimand, each eligible choice row in a training game receives weight `1 / (number of eligible plays in that game)`. Weights are normalized to sum to one over training games. The conditional log-likelihood and L2 penalty use this weighted mean. Thus each complete game contributes equal total likelihood regardless of its number of turns. The temperature control continues to use its already registered equal-game training likelihood.
+
+The four deterministic folds remain stratified by profile and seat; the fold assignment is fixed as game index modulo four within each profile/stage, with the game index mapping verified from panel seeds before scoring. Fit a pooled treatment model without profile IDs on the other three folds, then predict the heldout fold. This amendment is made before M739 data access and changes no metric, threshold, feature, seed block, or confirmation rule.

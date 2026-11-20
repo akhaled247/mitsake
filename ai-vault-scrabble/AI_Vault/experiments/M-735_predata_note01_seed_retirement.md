@@ -1,0 +1,7 @@
+# M735 pre-data note 01: seed retirement and corrected synthetic-view smoke
+
+Before any M735 source collection, retire fixture ID **7350001** from all M735 uses. An exploratory hand-built public-view probe used 7350001 as the SearchAgent RNG seed while mistakenly setting bag count 30 with 92 unseen tiles (rack plus bag should total 37). That inconsistent view is invalid for inference and is excluded from Tier1/Tier2 evidence. It generated no source game, no hidden labels, and no cohort row. Do not repeat the probe or use 7350001 as an M735 fixture/source seed.
+
+A corrected handcrafted public-view smoke used deterministic SearchAgent seed 0, a one-tile board, seven-tile acting rack, bag count 85, opponent rack size 7, and 92 unseen tiles (inventory consistency holds). With the explicit champion configuration, two fresh agents chose the same legal play; it was included in the native `equity_score_union` top-12 list among 3,140 legal plays. This is a seed-free synthetic feasibility observation, not a preregistered result or Tier1 pass. It does not use or retire any registered game seed. Exact fixture details and limitations are in `M-735_prototype_status.json`.
+
+No M735 fixture or source game seed has been invoked. Remaining proposed fixture IDs 7350002-7350020 and source frame 7350201-7350600 remain unreserved. This note changes no hypothesis, threshold, quota, support, or evaluation rule.

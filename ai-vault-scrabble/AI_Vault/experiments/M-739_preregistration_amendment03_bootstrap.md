@@ -1,0 +1,3 @@
+# M739 preregistration amendment 03: deterministic game-cluster intervals
+
+**Before any data collection or label access.** Freeze the registered stratified game bootstrap as 20,000 replicates using NumPy `PCG64` seed `73920261119`. Within each profile, sample that profile's scored complete-game gain means with replacement, retaining the original number of games. The pooled replicate is the unweighted mean of the two profile replicate means. Report percentile 2.5% and 97.5% endpoints for each profile and for the equal-profile pooled metric. This supplies the previously unspecified replicate count and PRNG seed; no other metric or gate changes.

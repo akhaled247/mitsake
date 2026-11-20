@@ -1,0 +1,33 @@
+{
+    "aggregate_cap_seconds":  14400,
+    "eligible_root_quota":  {
+                                "bag_count_1":  40,
+                                "bag_count_2":  40
+                            },
+    "experiment":  "M738",
+    "frame":  [
+                  7380201,
+                  7381400
+              ],
+    "freeze_sha256":  "22c841b705cc915b7317e9008d2bb49ea90e9d6dde977c96fd5102d2a6b143d5",
+    "generator":  "two RandomAgent(mode=plays) seats; capture first eligible public root/game",
+    "invoked_at_utc":  "2026-11-19T19:27:49Z",
+    "maximum_games":  1200,
+    "no_replacement":  true,
+    "preflight_audit_sha256":  "609cdf17606f538f6ad408365971416431a08631ffe1c7e99bd59dfdb2770d7b",
+    "preregistration":  "M-738_qd_adversarial_root_discovery_preregistration.md",
+    "seed_policy":  "offset-even bag 1; offset-odd bag 2",
+    "source_strata":  {
+                          "bag_count_1":  600,
+                          "bag_count_2":  600
+                      },
+    "status":  "RETIRED",
+    "retirement_reason":  "Collector failed exact 40/40 quota contract: it kept adding eligible roots from a stratum already at quota while the other stratum was still filling. Full frame retired without pilot/exact scoring or replacement.",
+    "games_completed":  623,
+    "eligible_counts":  {
+                            "bag_count_2":  51,
+                            "bag_count_1":  64
+                        },
+    "partial_public_cohort_written":  false,
+    "pilot_or_exact_values_opened":  false
+}

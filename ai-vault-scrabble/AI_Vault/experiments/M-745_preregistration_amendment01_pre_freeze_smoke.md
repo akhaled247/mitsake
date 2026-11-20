@@ -1,0 +1,7 @@
+# M745 preregistration amendment 01: development smoke before source freeze
+
+**Date:** 2026-11-20. This amendment records a process deviation before the registered Tier 1 cohort was generated. During implementation, one ad hoc seedless finite tree was executed before the implementation freeze existed. It is development-only and is not part of the registered 120-tree suite.
+
+The observed smoke result is retained without inference: full sequence-form value 1.0; restricted double-oracle value 1.0; exploitability gap 0; 8 iterations; full payoff matrix 11x21 (231 entries); restricted matrix 9x15 (135 entries); reported terminal-path traversal count 118 versus 32 full-tree terminal paths; elapsed algorithm interval 0.0735s after process startup. The fixture construction used Python's process-dependent `hash()` and is not reproducible; its exact tree was not persisted. This result cannot support confirmation, benchmark claims, threshold changes, or tuning.
+
+The deviation was caught before implementation freeze and before creation of the preregistered PCG64 suite. It does not change hypotheses, thresholds, budgets, metrics, or acceptance criteria. Preserve the original source code and this note. Do not regenerate, reconstruct, or reuse the ad hoc tree. The fixed PCG64 seed 74501 suite remains unopened and can be run once after freezing the exact implementation and runner. If any suite input is contaminated by the smoke, classify M745 Tier 1 incomplete and route a new slate; do not silently replace individual cases.

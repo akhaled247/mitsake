@@ -1,0 +1,42 @@
+{
+  "experiment_id": "M-743",
+  "status": "COLLECTION_FAILED_BLOCK_RETIRED",
+  "classification": "infrastructure failure; calibration hypothesis untested",
+  "freeze_sha256": "bba7fe48e5b19cc4a6dd1323817cd7689f45fd71cfa51b17ad7536c6479c06fa",
+  "registered_seed_range_inclusive": [20297080, 20297179],
+  "registered_games": 200,
+  "completed_games": 54,
+  "completed_seed_clusters": 27,
+  "partial_game": {"game_index": 54, "seed": 20297107, "turn_rows": 23, "game_over": false},
+  "turn_rows": 1301,
+  "panel_json_written": false,
+  "dataset_or_model_created": false,
+  "helper_exit_code_decimal": 3221225794,
+  "helper_exit_code_hex": "0xC0000142",
+  "status_code_name": "STATUS_DLL_INIT_FAILED",
+  "status_code_reference": "https://learn.microsoft.com/en-us/answers/questions/2818743/error-0xc0000142",
+  "root_cause": "unknown; status identifies DLL initialization failure but not the failing DLL or cause",
+  "collector_parent_recovered_running": false,
+  "collector_exit_code": null,
+  "collector_summary_written_by_original_process": false,
+  "retire_entire_seed_block_no_replacement": true,
+  "next_fresh_macondo_seed": 20297180,
+  "artifacts": {
+    "turns": {
+      "path": "ai-vault-scrabble/AI_Vault/experiments/bench-external/M-743_calibration_20297080_200games_turns.jsonl",
+      "bytes": 1412988,
+      "sha256": "6774f3e38e250e745deb85ac4afe740ee091c5cdd13158ea6343ffa4e3aa6826"
+    },
+    "log": {
+      "path": "ai-vault-scrabble/AI_Vault/experiments/bench-external/M-743_calibration_20297080_200games.log",
+      "bytes": 4080,
+      "sha256": "1da064b19f0908b81efdeb8074d7b175d856e771289b662ad4fbb74a3aa8e7bd"
+    },
+    "panel_json": null,
+    "dataset": null,
+    "fit": null,
+    "test_score": null
+  },
+  "partial_data_policy": "retain raw trace for infrastructure diagnosis only; do not extract labels, fit, score, or use as strength evidence",
+  "outcome_claim": "none about predictive calibration or playing strength"
+}

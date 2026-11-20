@@ -1,0 +1,9 @@
+# M738 selection correction 01
+
+**Status:** supersedes the provisional Belief-state selection in the M737 disposition slate before preregistration, implementation, or seed reservation.
+
+The provisional route misstated the source of the 2.93-3.00s joint posterior latency failures as M729. They were M697. M729 was a profile-conditioned reply-policy collection interrupted by an outer manifest replacement error. M705 already tested profile action maps inside rack-composition inference: pooled treatment remained inconclusive versus shared and failed the uniform guard; HASTY and SIMMING diverged. M727's distinct sampled rack posterior also failed its 500ms high-bag warmed gate at 2.558s. These results make another cached action-conditioned rack posterior a poor immediate next experiment absent a new sufficient-statistic representation.
+
+The revised three-family slate is archived at the end of `M-737_post_disposition_three_family_slate.md`. M738 is selected in the Root candidate generation/action support family: descriptor-indexed quality-diversity discovery of legal low-bag positions where the frozen champion-selected action has high exact finite-horizon regret. It will compare MAP-Elites elites against descriptor-matched random controls under identical source/evaluation budgets. The novelty is preservation of high-quality counterexamples across behavioral cells, plus exact observation-consistent verification, rather than M735's global pilot ranking and finite-support holdout. The research method is inspired by Mouret & Clune (2015), https://arxiv.org/abs/1504.04909; their published results do not establish Scrabble transfer.
+
+No M738 code or data exists yet. No old M675/M697/M705/M727/M729/M735/M737 labels, outcomes, roots, or seeds may be reused. Proposed local fixture seeds 7380001-7380020 and source seeds 7380201-7380600 are not reserved. No Macondo seeds are used by this diagnostic.

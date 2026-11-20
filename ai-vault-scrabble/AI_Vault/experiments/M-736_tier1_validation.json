@@ -1,0 +1,20 @@
+{
+  "cargo_check": "PASS",
+  "cargo_check_command": "cd mitsake; cargo check --manifest-path scrabble_native/Cargo.toml",
+  "coverage": [
+    "scalar vs batch bit-exact matrix on a seed-free physically consistent public view",
+    "common 8-world stream and 12-action native support",
+    "public-view immutability",
+    "empty batch input rejection",
+    "existing M735 native/Python action order and champion inclusion regression"
+  ],
+  "experiment": "M736",
+  "fixture_seeds_used": false,
+  "focused_pytest_command": "cd mitsake; .venv/Scripts/python.exe -m pytest tests/test_m736_batch_evaluator.py tests/test_m735_discovery.py -q -rA",
+  "focused_tests": 13,
+  "native_build": "PASS",
+  "native_build_command": "cd mitsake; .venv/Scripts/python.exe -m maturin develop --release",
+  "py_compile": "PASS",
+  "source_seeds_used": false,
+  "status": "PASS_PRE_TIER2"
+}

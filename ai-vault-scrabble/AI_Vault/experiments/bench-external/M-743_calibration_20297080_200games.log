@@ -1,0 +1,85 @@
+game 1/200 seed=20297080 spread=37 wall=408.8s
+game 2/200 seed=20297080 spread=-84 wall=133.0s
+game 3/200 seed=20297081 spread=-118 wall=75.9s
+game 4/200 seed=20297081 spread=10 wall=52.7s
+game 5/200 seed=20297082 spread=67 wall=65.6s
+game 6/200 seed=20297082 spread=110 wall=60.2s
+game 7/200 seed=20297083 spread=-57 wall=128.8s
+game 8/200 seed=20297083 spread=-96 wall=91.0s
+game 9/200 seed=20297084 spread=89 wall=51.3s
+game 10/200 seed=20297084 spread=113 wall=75.3s
+game 11/200 seed=20297085 spread=-123 wall=96.2s
+game 12/200 seed=20297085 spread=-109 wall=482.7s
+game 13/200 seed=20297086 spread=-64 wall=75.4s
+game 14/200 seed=20297086 spread=-28 wall=85.3s
+game 15/200 seed=20297087 spread=-46 wall=419.0s
+game 16/200 seed=20297087 spread=-134 wall=503.4s
+game 17/200 seed=20297088 spread=141 wall=220.5s
+game 18/200 seed=20297088 spread=-1 wall=464.9s
+game 19/200 seed=20297089 spread=38 wall=64.6s
+game 20/200 seed=20297089 spread=83 wall=106.3s
+game 21/200 seed=20297090 spread=225 wall=170.9s
+game 22/200 seed=20297090 spread=-260 wall=447.1s
+game 23/200 seed=20297091 spread=58 wall=135.5s
+game 24/200 seed=20297091 spread=-119 wall=102.3s
+game 25/200 seed=20297092 spread=-102 wall=171.6s
+game 26/200 seed=20297092 spread=72 wall=94.7s
+game 27/200 seed=20297093 spread=35 wall=69.5s
+game 28/200 seed=20297093 spread=-217 wall=82.3s
+game 29/200 seed=20297094 spread=10 wall=64.6s
+game 30/200 seed=20297094 spread=-111 wall=148.4s
+game 31/200 seed=20297095 spread=-17 wall=79.0s
+game 32/200 seed=20297095 spread=-110 wall=207.3s
+game 33/200 seed=20297096 spread=100 wall=195.4s
+game 34/200 seed=20297096 spread=18 wall=103.8s
+game 35/200 seed=20297097 spread=75 wall=325.3s
+game 36/200 seed=20297097 spread=-209 wall=472.4s
+game 37/200 seed=20297098 spread=-66 wall=445.9s
+game 38/200 seed=20297098 spread=-159 wall=140.0s
+game 39/200 seed=20297099 spread=149 wall=372.6s
+game 40/200 seed=20297099 spread=-40 wall=94.4s
+game 41/200 seed=20297100 spread=204 wall=121.3s
+game 42/200 seed=20297100 spread=-26 wall=80.8s
+game 43/200 seed=20297101 spread=144 wall=98.9s
+game 44/200 seed=20297101 spread=61 wall=462.9s
+game 45/200 seed=20297102 spread=-139 wall=53.5s
+game 46/200 seed=20297102 spread=3 wall=48.9s
+game 47/200 seed=20297103 spread=92 wall=509.6s
+game 48/200 seed=20297103 spread=80 wall=133.5s
+game 49/200 seed=20297104 spread=-41 wall=84.2s
+game 50/200 seed=20297104 spread=-11 wall=121.0s
+game 51/200 seed=20297105 spread=41 wall=377.0s
+game 52/200 seed=20297105 spread=4 wall=81.2s
+game 53/200 seed=20297106 spread=1 wall=73.7s
+game 54/200 seed=20297106 spread=-90 wall=459.8s
+Traceback (most recent call last):
+  File "C:\GitHub\scrabble\mitsake\scripts\ex043_macondo_panel.py", line 692, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "C:\GitHub\scrabble\mitsake\scripts\ex043_macondo_panel.py", line 502, in main
+    row = play_search_vs_macondo(
+        lexicon,
+    ...<68 lines>...
+        preserve_agent_racks_across_seat_swap=args.preserve_agent_racks,
+    )
+  File "C:\GitHub\scrabble\mitsake\scrabble_engine\macondo_match.py", line 358, in play_search_vs_macondo
+    play_match(
+    ~~~~~~~~~~^
+        game,
+        ^^^^^
+    ...<14 lines>...
+        ),
+        ^^
+    )
+    ^
+  File "C:\GitHub\scrabble\mitsake\scrabble_engine\game.py", line 405, in play_match
+    move = agent.choose(public_view_before or game.public_view())
+  File "C:\GitHub\scrabble\mitsake\scrabble_engine\macondo_match.py", line 430, in choose
+    candidates = macondo_bot_play(
+        cgp,
+    ...<3 lines>...
+        timeout=cgp_bot_timeout_seconds(self._spec),
+    )
+  File "C:\GitHub\scrabble\mitsake\scrabble_engine\macondo_client.py", line 222, in macondo_bot_play
+    raise RuntimeError(_subprocess_failure_message(result, cwd=macondo_data_dir))
+RuntimeError: Macondo subprocess exited with code 3221225794; cwd=C:\GitHub\scrabble\.tools\macondo-v0.13.8; command='C:\\GitHub\\scrabble\\.tools\\macondo-cgp-bot.exe'; stdout_tail=''; stderr_tail=''

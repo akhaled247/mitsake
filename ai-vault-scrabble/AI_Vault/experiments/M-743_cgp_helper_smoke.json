@@ -1,0 +1,18 @@
+{
+  "experiment_id": "M-743-post-disposition-diagnostic",
+  "status": "VALID_SINGLE_CALL_PASS",
+  "fixture": "checked-in sample_opening.json, no Macondo match seed or strength outcome",
+  "fixture_sha256": "b9a5ed884b8e6b798fa5c473011f6e2ba55b6b47eb012021609d84b2e2cb1854",
+  "helper": ".tools/macondo-cgp-bot.exe",
+  "macondo_version": "v0.13.8",
+  "bot_code": "SIMMING_BOT",
+  "elapsed_seconds": 4.306830399669707,
+  "returned_candidate_count": 1,
+  "prior_invalid_code_call": {
+    "status": "EXPECTED_CLI_REJECTION",
+    "bot_code": "macondo-simming",
+    "stderr": "macondo-cgp-bot: unknown MACONDO_BOT_CODE"
+  },
+  "interpretation": "One valid helper invocation succeeded after the collection failure; this shows the failure is not continuously reproducible on the smoke fixture, but one call cannot estimate reliability or identify the original DLL/root cause.",
+  "seed_or_strength_data": false
+}

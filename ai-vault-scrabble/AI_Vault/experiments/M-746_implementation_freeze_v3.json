@@ -1,0 +1,70 @@
+{
+  "amendments": [
+    "ai-vault-scrabble/AI_Vault/experiments/M-746_preregistration_amendment01_tier1_assertion.md",
+    "ai-vault-scrabble/AI_Vault/experiments/M-746_preregistration_amendment02_runner_entrypoint.md"
+  ],
+  "commands": [
+    ".\\.venv\\Scripts\\python.exe -m pytest tests/test_m746_scenario_compression.py -q",
+    ".\\.venv\\Scripts\\python.exe -m scripts.m746_run_tier1"
+  ],
+  "data_status": "No registered generated case executed at freeze time. No Scrabble/Macondo data or seeds used.",
+  "experiment_id": "M-746",
+  "family_streak": 1,
+  "focused_tests": "Passed 5/5 after amendment01; first runner launch failed import before main and generated no cases; corrected module entrypoint frozen.",
+  "freeze_date": "2026-11-20",
+  "hypothesis": "Proxy action-value cost-space medoids lower heldout decision regret versus uniform 16-world subsampling at equal exact-value calls in smooth and mixed synthetic strata.",
+  "licenses": "No external code/data copied; see external transfer notes in slate.",
+  "note": "Focused tests passed under v2. First suite launch failed before case generation because of direct-script import path; see amendment02.",
+  "numpy": "2.5.2",
+  "primary_family": "Compute allocation, sampling, and metareasoning",
+  "python": "3.13.14",
+  "randomness": "NumPy PCG64 SeedSequence([74601,case_index,child]); child0 proxy, child1 control worlds, child2 residuals, child3 catastrophe; 10,000 bootstrap replicates per stratum with SeedSequence([7460101,stratum_index]).",
+  "registered_cases": 240,
+  "registered_cases_executed": 240,
+  "results": {
+    "joint_advancement": false,
+    "max_rss_bytes": 48693248,
+    "mixed_ci95": [
+      -0.009948514483607247,
+      0.04518384644814676
+    ],
+    "mixed_delta": 0.0171041741507176,
+    "rare_ci95": [
+      -0.022890938451722544,
+      0.039896212731721004
+    ],
+    "rare_delta": 0.008661244581876209,
+    "rare_harm_gate": false,
+    "smooth_ci95": [
+      -0.05319820391481635,
+      -0.0037280510985672572
+    ],
+    "smooth_delta": -0.028109091630878318,
+    "suite_seconds": 0.5561009999364614
+  },
+  "runtime": {
+    "numpy": "2.5.2",
+    "per_case_wall_seconds": 20,
+    "python": "3.13.14",
+    "rss_cap_bytes": 1073741824,
+    "total_wall_seconds": 600,
+    "workers": 1
+  },
+  "source_hashes_sha256": {
+    "ai-vault-scrabble/AI_Vault/experiments/M-746_cost_space_world_compression_preregistration.md": "82d0b211a2fa04d0ddbeb62074951af66f8de7fc82fe7a5808f97f95d86852a6",
+    "ai-vault-scrabble/AI_Vault/experiments/M-746_post_disposition_three_family_slate.md": "7290429ae8a2f6b6c590749cd46fb380b55fc806f820eb53bf2545fca8187574",
+    "ai-vault-scrabble/AI_Vault/experiments/M-746_preregistration_amendment01_tier1_assertion.md": "5d83a5630fbe2a03cd3bad3423a9b28ec877c18eb98a7a5dc17e3e96eccd9cbd",
+    "ai-vault-scrabble/AI_Vault/experiments/M-746_preregistration_amendment02_runner_entrypoint.md": "f839521778574bb871e0578456335ca40a3a47df75458070ebb7ab39cc5740c0",
+    "mitsake/scrabble_engine/m746_fixtures.py": "c3cde5125531cb53dda199ef0a622c62d66c76b7125472e5c4e45b29ce1e7a3d",
+    "mitsake/scrabble_engine/m746_scenario_compression.py": "0a3524f79fbec8975190d766530d7036e53b552d41e29be97e4f7d55e803c3d6",
+    "mitsake/scripts/m746_run_tier1.py": "bd97ea0953b06344d2a8a63ab8cab28ada110820402647c1750e5ab80511b5f2",
+    "mitsake/tests/test_m746_scenario_compression.py": "ca68b4b86ceb353ecba69592ebd27a0963736338c486b3d357a1b9342967447a"
+  },
+  "status": "TIER1_COMPLETE_ADVANCEMENT_GATE_FAILED",
+  "strata": {
+    "mixed": "80-159",
+    "rare_catastrophe": "160-239",
+    "smooth": "0-79"
+  },
+  "unit_fixture_attempt01": "Failed an over-specific medoid ordering assertion; see amendment01; no cohort values opened."
+}

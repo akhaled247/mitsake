@@ -76,3 +76,9 @@ Resume:
 ```text
 Read session_checkpoints/2026-10-14-session34-ex035.md. EX-035 score filter is inconclusive on the held-out proxy. No adoption. Do not run the EX-027 40-pair match.
 ```
+
+## Current NWL23 next action (2026-11-20; M743/M744 disposed)
+
+1. Create a new three-family slate for M745, prioritizing a different mechanism from Search M742 and recording why M743/M744 infrastructure failures did not test their mechanisms.
+2. Preserve M743's retired block 20297080-20297179 and M744's untested Pareto candidate-support mechanism; do not analyze partial outcomes or repeat closed fixtures.
+3. Keep EX-182 criteria, quality floors, champion, and production defaults unchanged. Next fresh Macondo seed is 20297180.

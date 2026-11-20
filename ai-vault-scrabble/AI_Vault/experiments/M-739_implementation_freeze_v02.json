@@ -1,0 +1,110 @@
+{
+  "binary_sha256": {
+    ".tools\\macondo-cgp-bot-v0.13.9-cgo-1p2.exe": "7cae5b03766c291a93920b665a79f4739d152a55a9d3b2e58f86de6dcebf2169",
+    ".tools\\macondo-v0.13.9\\data\\lexica\\gaddag\\NWL23.klv2": "37dea945c29c3773eb4cd5a4117f3d3256c8b548cd3bf3b5ce8a219cb5e0a3fa",
+    ".tools\\macondo-v0.13.9\\data\\lexica\\gaddag\\NWL23.kwg": "3e74af981fdd974e107283f686da0fe4b7ec84ad0d825d444330c338c33b91ba",
+    ".tools\\macondo-v0.13.9\\macondo.exe": "25d0cca69144b2f309fdb80ae1d56c311f6a996b06c41b1c1bd52d2c8220e070",
+    ".tools\\onnxruntime-v1.29.1\\onnxruntime-win-x64-1.29.1\\lib\\onnxruntime.dll": "69661b4cd486730c1b3daeff339bbedd5cb894658ccc88886474b815fbe23e8b",
+    "C:\\GitHub\\scrabble\\mitsake\\.venv\\Lib\\site-packages\\scrabble_native\\scrabble_native.cp313-win_amd64.pyd": "7fc7d5836cb7fadc41da1218388e78721fe7489b660a559433225c703ea19b76",
+    "mitsake\\lexicons\\nwl23.txt": "fe303b9bee29cfe56415913e8c16bdc7c457631297bb1b74d242b16461dd540b"
+  },
+  "experiment": "M739",
+  "freeze_sha256": "c4b45f04cd1cc3af83a53f1f5caa20a25d228a2f7241533d23e8ef9a5f41003d",
+  "games_per_profile_per_stage": 20,
+  "git_head": "9ae276a466196ac3fa66678fc92cbba2607aa2c4",
+  "git_worktree_was_dirty": true,
+  "lexicon": "NWL23",
+  "native_exports_verified": [],
+  "native_extension_path": "C:\\GitHub\\scrabble\\mitsake\\.venv\\Lib\\site-packages\\scrabble_native\\scrabble_native.cp313-win_amd64.pyd",
+  "native_extension_sha256": "7fc7d5836cb7fadc41da1218388e78721fe7489b660a559433225c703ea19b76",
+  "numpy_version": "2.5.2",
+  "nwl23_text_sha256": "fe303b9bee29cfe56415913e8c16bdc7c457631297bb1b74d242b16461dd540b",
+  "opponent_version": "v0.13.9+NWL23.kwg+cgp-bot",
+  "panel_args": [
+    "--games",
+    "20",
+    "--search-trials",
+    "8",
+    "--search-candidates",
+    "12",
+    "--search-rollout-depth",
+    "2",
+    "--search-rollout-depth-ms-cap",
+    "1200",
+    "--search-candidate-pool",
+    "equity_score_union",
+    "--search-reply-eval",
+    "max_score",
+    "--search-rollout-utility",
+    "legacy",
+    "--search-warmup-native",
+    "--include-macondo-rack-in-turns"
+  ],
+  "platform": "Windows-11-10.0.26200-SP0",
+  "preflight_failure": "package __file__ was compared instead of compiled submodule path; no child/seed/output",
+  "python_executable": "C:\\GitHub\\scrabble\\mitsake\\.venv\\Scripts\\python.exe",
+  "python_version": "3.13.14 (tags/v3.13.14:fd17997, Jun 10 2026, 13:03:48) [MSC v.1944 64 bit (AMD64)]",
+  "reproduction_commands": [
+    "\"C:\\GitHub\\scrabble\\mitsake\\.venv\\Scripts\\python.exe\" scripts/m739_collect.py development",
+    "\"C:\\GitHub\\scrabble\\mitsake\\.venv\\Scripts\\python.exe\" scripts/m739_score.py development",
+    "\"C:\\GitHub\\scrabble\\mitsake\\.venv\\Scripts\\python.exe\" scripts/m739_collect.py confirmation (only after development PASS)",
+    "\"C:\\GitHub\\scrabble\\mitsake\\.venv\\Scripts\\python.exe\" scripts/m739_score.py confirmation"
+  ],
+  "seed_reservation_status": {
+    "confirmation": "sealed",
+    "development": "reserved; amendment required"
+  },
+  "source_sha256": {
+    "ai-vault-scrabble/AI_Vault/experiments/M-739_cross_fitted_conditional_reply_preregistration.md": "f02759b435197782fba22472a7f52da1365d25d9a5b393aa2611d809c74272a7",
+    "ai-vault-scrabble/AI_Vault/experiments/M-739_external_research_transfer.md": "797b25a80f507cd797a513291d1468e9365bab0295e28abfe3814fb30c401a3c",
+    "ai-vault-scrabble/AI_Vault/experiments/M-739_preregistration_amendment01_synthetic_oracle.md": "e0c923f6365f6adcb8d4eae810466393bfb2c5a7bdc70551ece2320ba5e78dcd",
+    "ai-vault-scrabble/AI_Vault/experiments/M-739_preregistration_amendment02_game_weighting.md": "99a9efb34a238d6127ee6363e8298a42bb457fc42fa9b80ee6d48c0dcc0cb15a",
+    "ai-vault-scrabble/AI_Vault/experiments/M-739_preregistration_amendment03_bootstrap.md": "d57ee30fbf08b5b3bee168832623745184b9fde38d16a234806751cbfa8f5365",
+    "ai-vault-scrabble/AI_Vault/experiments/M-739_preregistration_amendment04_calibration.md": "6ab4d12d68c3babf9a6f67effc776b7cc74cbcc45c35ae4d5cef33dbbb7bef48",
+    "ai-vault-scrabble/AI_Vault/experiments/M-739_preregistration_amendment05_seed_frames.md": "dde3e9529a2946c7312be11cc21679fd8778d424cecba1480b16f1b9a4b65a16",
+    "ai-vault-scrabble/AI_Vault/experiments/M-739_preregistration_amendment06_tier1_output.md": "8478e9f7e216d3741ca86c54f2f76abd2d3e0efeacb6e274253c9da2dcd6a633",
+    "ai-vault-scrabble/AI_Vault/experiments/M-739_preregistration_amendment07_extension_path.md": "f506a078376a819b6505b17c9157f175471d0851a9c726ca7ea79410dd2cfb3e",
+    "docs/spec/RESEARCH-DIVERSITY-POLICY.md": "ec43b4132e2a18a01859e2463feae4e80cb21bc02592aace50517ffe7d119855",
+    "mitsake/scrabble_engine/m739_conditional_reply.py": "4e00e54fc53e266b7952a2e00e69787457dcda847e278b41f5997f88e8972bd9",
+    "mitsake/scrabble_engine/m739_offline.py": "fa76c154baf64a7c529d744a45f225e616b1d2f3abefa4da8a174d1ca15d47fd",
+    "mitsake/scrabble_engine/macondo_match.py": "9ab69f3cd446ad35b704cc09360ebebf33e624281f509201a2b29158ebccc61c",
+    "mitsake/scripts/ex043_macondo_panel.py": "05e96692430cd2d12b5438f03f8ef5713e4bd99157f0469686a99b81239db858",
+    "mitsake/scripts/m739_collect.py": "a214e7e43296e3cd854514a0b3d3168621f4b5e5b27a61439178dccb615a3641",
+    "mitsake/scripts/m739_freeze.py": "8b63075c7411ca5520f59f1a5d53a92910308cab33440ce1468309bb157e10e7",
+    "mitsake/scripts/m739_freeze_v02.py": "c3e053b74a73a955d7716427b383ac497ec3d5cb524424d96050be371581f80b",
+    "mitsake/scripts/m739_reserve.py": "9daa3326b833551dd70c7bd8b8824dcb3faba6ded0859910645c87bcbeb38d58",
+    "mitsake/scripts/m739_score.py": "e13766d5b85cf7c66383024f5944dcba39c078dd5b5fd4fe22cd0a905ffdb4db",
+    "mitsake/scripts/m739_tier2_synthetic.py": "da15c36612786e4a0e524806241df19cf4bd78f8bba61254dcc7b6940563f73d",
+    "mitsake/scripts/m739_validate_tier1.py": "12137ce2ca9a5cc8830c5ee16597eeb62c1e37e69eed8603330295c1e46d67b4",
+    "mitsake/scripts/m739_validate_tier1_retry1.py": "81e8a85e60608b19ec836b4bd7370c36837c68f19e0413fa5bd60168aed28d68",
+    "mitsake/tests/test_m739_conditional_reply.py": "3f5b1d82249e5ffb8eeb654e377c1b66d0848fc5a5793b5e33bae9ee9c7bf20a"
+  },
+  "stage_seeds": {
+    "confirmation": {
+      "macondo-hasty": [
+        20297040,
+        20297059
+      ],
+      "macondo-simming": [
+        20297060,
+        20297079
+      ]
+    },
+    "development": {
+      "macondo-hasty": [
+        20297000,
+        20297019
+      ],
+      "macondo-simming": [
+        20297020,
+        20297039
+      ]
+    }
+  },
+  "status": "FROZEN_PRE_COLLECTION",
+  "supersedes_freeze_sha256": "bf415e29543153728873acae3f84ef8d89c46e37fa2b606cc8b5933c6aea9371",
+  "tier1_result_sha256": "7e8e1f891fa99cd50a1b8304ab5063d946b1ac866fba911f6459b0bdec784ace",
+  "tier2_result_sha256": "4d9fe6f5f0fd6797b457eb53bee001ae28c3c93df2cf1d6b570d050cc77a8650",
+  "version": 2,
+  "wall_cap_seconds_per_stage": 3600
+}

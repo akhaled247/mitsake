@@ -1,3 +1,4 @@
+> CURRENT OWNER OVERRIDE (2026-11-19): The active mission is docs/plan/mitsake-integration-efficiency-mission.md. The content below is historical reference for the previous open-ended phase. Its discovery-first mandate, mandatory family rotation and QD requirements are superseded for the integration phase. Original experiment rules and correctness/seed/promotion safeguards still apply.
 # Research diversity policy
 
 **Purpose:** prevent the open-ended Mitsake research mission from collapsing into repeated local variations while preserving evidence, correctness, and promotion standards.
