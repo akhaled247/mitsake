@@ -1,0 +1,75 @@
+{
+  "experiment_id": "M-794",
+  "freeze_revision": 2,
+  "status": "FROZEN_NOT_INVOKED",
+  "created_local_date": "2026-11-21",
+  "git_head": "be532723735a79770356924b8c713a81c116d864",
+  "worktree_note": "Shared worktree contains preexisting modifications; exact inputs frozen by SHA-256.",
+  "source_hashes": {
+    "docs/plan/mitsake-integration-efficiency-mission.md": "515b7f3d80a61c119e1f0e0bad26c76bc53f91884b37fdf1e7afd2a6e192acb7",
+    "ai-vault-scrabble/AI_Vault/experiments/M-792_late_game_depth_preregistration.md": "0b52f91f24fa2602cc82d4ea599820c0147068bcb6b23088b1c7562b5163c675",
+    "ai-vault-scrabble/AI_Vault/experiments/M-792_disposition.md": "d6d629c318e265d4bf8c8edc07efcc8b02bc9d05bb06ef6a94edaebaab7150f6",
+    "ai-vault-scrabble/AI_Vault/experiments/M-793_parallel_late_depth_preregistration.md": "8bcea341d6537cd3d47d8b150fc1a41f22a7200fb3cc0cec24d3b66ad41871b4",
+    "ai-vault-scrabble/AI_Vault/experiments/M-793_disposition.md": "0dd0b776e9dcb1b4ccc589950be783f2b60efcb8684607882c08195e95c78d8e",
+    "ai-vault-scrabble/AI_Vault/experiments/M-794_adaptive_parallel_late_depth_preregistration.md": "263186b448c61e5570314b3c9493b0ad5c732d023ba135d5bd09dac542a4e54f",
+    "mitsake/scrabble_engine/agents.py": "a19594c1a53923d940618bd4494dab4c3f706c13fbbf2e640f5e2410468af77b",
+    "mitsake/scrabble_engine/macondo_match.py": "b2ef136f96f89ab3de93bacabd5e05802265b282f223f75a2b850523b560f6ca",
+    "mitsake/scrabble_engine/search_diagnostics.py": "5a6963340bfc3cf6098699be5c3b37217c7086c0e93d93133322340aa487fc62",
+    "mitsake/scripts/ex043_macondo_panel.py": "9dc0e53fe1ebc6126aa2be7a2c2b2dcf061577890b179388f157ad1631a00e2a",
+    "mitsake/scripts/m794_panel_entry.py": "ce94a6d48c30d4d20879e0382c9cb4aa88b0f88d74b0cff05402d14d8c4457b4",
+    "mitsake/scripts/m794_run_cluster.py": "3724140a15b301b89ea4e2f2e3b526b68c7f9826c9c4e5baac29e97228dbfc85",
+    "mitsake/scripts/m794_run_all.py": "69fdc18c2e70c2e0bb199c7e9d86609ab10ad11afb110a7d41f491ec453111f6",
+    "mitsake/scripts/m794_aggregate.py": "a850264bf578645a51c0083bbbbf00e45e9a59cc00f935c3f8d2a8815d2bcdcf",
+    "mitsake/tests/test_bench_external.py": "c089de454caad0bbcdf10bb1b0ed157697311475f38dbebbbd48106b5de63273",
+    "mitsake/scrabble_native/src/search.rs": "5ad79fff0fceb9c3b111b52de843bf83945e1c289e73445e39d21be62f60a7ae",
+    "mitsake/scrabble_native/src/lib.rs": "64a6b3fe3a1804d7d59bea04b1d1239066697cc3981aaf65d5b751c2f45ff870",
+    ".tools/m794-native/scrabble_native/scrabble_native.cp313-win_amd64.pyd": "dbca7971ddb6d901b6655ba7e6f04ae4a68f67c29443427b8f7228c5ae3ec58a",
+    ".tools/m794-native/scrabble_native/__init__.py": "b9fe3702d508f4551ff983392c5d74e5e56395e80146a298f8a1a149d9f2038b",
+    ".tools/macondo-v0.13.9/macondo.exe": "25d0cca69144b2f309fdb80ae1d56c311f6a996b06c41b1c1bd52d2c8220e070",
+    ".tools/macondo-cgp-bot-v0.13.9.exe": "875551289b49a2a18b1fec33ecb901bd07d4fbe2d13af7ce8ed2e01b1b71953b",
+    ".tools/macondo-v0.13.9/data/lexica/gaddag/NWL23.kwg": "3e74af981fdd974e107283f686da0fe4b7ec84ad0d825d444330c338c33b91ba",
+    ".tools/macondo-v0.13.9/data/lexica/gaddag/NWL23.klv2": "37dea945c29c3773eb4cd5a4117f3d3256c8b548cd3bf3b5ce8a219cb5e0a3fa"
+  },
+  "protocol": {
+    "seed_clusters": [
+      20297461,
+      20297462,
+      20297463,
+      20297464,
+      20297465,
+      20297466,
+      20297467,
+      20297468
+    ],
+    "arms": [
+      "control",
+      "adaptive"
+    ],
+    "games_per_arm_cluster": 2,
+    "seat_swap_pairs": true,
+    "preserve_agent_racks": true,
+    "mitsake_workers": 16,
+    "macondo_sim_threads": 16,
+    "trials": 16,
+    "candidates": 12,
+    "rollout_depth": 2,
+    "adaptive_depth4_unseen_range": [
+      9,
+      14
+    ],
+    "rollout_cap_ms": 6000,
+    "lexicon": "NWL23",
+    "rules": "standard",
+    "opponent": "Macondo v0.13.9 SIMMING_BOT",
+    "macondo_master_seed": "db4631ec4107cabeb55b5869592f9445dc65858ef3184f1b77919cd86a8eebfe",
+    "arm_watchdog_seconds": 900,
+    "cluster_wall_bound_seconds": 1900,
+    "total_wall_bound_seconds": 28800,
+    "minimum_valid_clusters": 7
+  },
+  "runtime": {
+    "python": "3.13.14",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "machine": "AMD64"
+  }
+}

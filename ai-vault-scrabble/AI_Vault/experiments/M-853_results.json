@@ -1,0 +1,31 @@
+{
+  "artifact_paths": [
+    "M-853_scrabble_ismcts_reachable_merge_preregistration.md",
+    "M-853_source_freeze.json",
+    "M-853_seed_reservation.json",
+    "M-853_children/capture_worker/capture_result.json",
+    "M-853_children/capture_worker/capture_progress.jsonl",
+    "M-853_children/capture_supervisor/supervisor_result.json"
+  ],
+  "capture_elapsed_seconds": 122.95495960023254,
+  "cause": "Eligibility code compared game.turn (player id 0/1) against >=4, making the predicate impossible; the preregistered turn index should have been the loop ply.",
+  "classification": "Implementation/capture defect, not strategy falsification or a genuine position-supply infeasibility finding.",
+  "cloud_processing": false,
+  "disposition": "Retire all 8530101-8530132. Preserve cohort-infeasible zero-root artifact. No replacement or rollout. Any same-family continuation requires a documented correctness-repair exception and a fresh seed block.",
+  "eligible_roots": 0,
+  "experiment_id": "M-853",
+  "invoked_seed_count": 32,
+  "macondo_invocations": 0,
+  "official_seeds": false,
+  "parent_elapsed_seconds": 126.9247139999643,
+  "parent_timed_out": false,
+  "positions_sha256": "246396c76e3416c4461570be3c8b300eebed9e6dba586fc7f094541e1c08cf19",
+  "primary_family": "Search structure and endgame solving",
+  "production_defaults_changed": false,
+  "registered_seed_range": [
+    8530101,
+    8530132
+  ],
+  "status": "CAPTURE_INFEASIBLE_IMPLEMENTATION_DEFECT",
+  "strength_claim": false
+}

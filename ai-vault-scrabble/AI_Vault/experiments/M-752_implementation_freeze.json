@@ -1,0 +1,26 @@
+{
+  "experiment_id": "M-752",
+  "status": "FROZEN_BEFORE_LOCAL_FIXTURE_INVOCATION",
+  "preregistration": "M-752_cpu_matched_parallel_worker_preregistration.md",
+  "working_tree_note": "Source files contain pre-existing workspace edits; hashes below freeze the exact files used for this one-shot study. No files were reverted or cleaned.",
+  "files": {
+    "mitsake/scrabble_native/src/search.rs": "D527A6AFE0F192FF568B54B8D192EB378323CFD17C0A86D3296EEA777EB6932A",
+    "mitsake/scrabble_engine/agents.py": "E84E91879EF864D95EF334CE778A75E33DE95EAE06B6F8B2F78CDCB423797E81",
+    "mitsake/tests/test_depth2_rollout.py": "C76081ECAC8580AFCACF3DA8889AD787B858F370FEF8C151FA542538874AC132",
+    "mitsake/scripts/m752_parallel_worker_bench.py": "B4D298F5BCFC1151158EABAE7544B2A510B4944C725BB8D9F0ADB2B659B4FE4D"
+  },
+  "native_validation": {
+    "cargo_check_lib": "PASS",
+    "maturin_develop": "PASS",
+    "focused_pytest": "PASS: 5 passed; worker override at default and 16, fixed root scheduler and top-two scheduler",
+    "cargo_test_lib": "FAIL: test binary could not initialize embedded Python (ModuleNotFoundError: encodings); compilation succeeded",
+    "cargo_fmt_check": "FAIL due existing unrelated formatting differences in lib.rs and search.rs; no whole-file formatting was applied"
+  },
+  "local_fixture_reservation": [7520001, 7520004],
+  "fixture_count": 4,
+  "one_shot": true,
+  "retire_entire_frame_after_any_invocation": true,
+  "official_macondo_seed_consumed_or_reserved": false,
+  "next_fresh_official_macondo_seed": 20297180,
+  "protocol": "M-752_cpu_matched_parallel_worker_preregistration.md; collector hash B4D298F5BCFC1151158EABAE7544B2A510B4944C725BB8D9F0ADB2B659B4FE4D"
+}

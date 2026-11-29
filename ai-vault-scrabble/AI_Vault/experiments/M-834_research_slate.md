@@ -1,0 +1,13 @@
+# M834 three-family slate after M833
+
+**Date:** 2026-11-22. M833 failed to transfer on its registered bag-19/20 roots, where four of six roots had only one active blank stratum. The next choice is whether to test the allocator in the state regime where its registered three-stratum mechanism is actually present, or pivot to another strategic mechanism.
+
+| Candidate | Primary family | Evidence and expected information value | Potential impact, cost, and uncertainty |
+| --- | --- | --- | --- |
+| A. Test unchanged M832 allocation on fresh first-turn roots with both blanks still in the public unseen multiset | Compute allocation, sampling, and metareasoning | M832's synthetic gate passed, but M833's late-draw cohort had no roots with all three strata and four roots had no allocation choice. Eight opening roots with two unseen blanks directly test whether M833's near-zero effect was phase/support-specific or whether the contrast proxy fails on real evaluator values. | Moderate-to-high local evaluation cost; moderate strategic potential if the effect survives, but opening-only evidence cannot establish general strength. No parameter changes. |
+| B. Reassess exact late-game search under score-dependent win utility | Search structure and endgame solving | M794 reached depth four but was underpowered and not CPU-matched; M816 had higher Macondo action agreement at about 24.7x decision wall. A small exact/legal endgame suite could isolate utility/search effects before another game panel. | High potential for endgame decisions, high engineering/oracle cost, and substantial risk of repeating cost-heavy search. |
+| C. Diagnose a lower-cost opponent reply model after the full-support T4 softmax screen | Opponent action or reply policy | M565's observed-action likelihood favored static-equity T4 over score T8, but M602's integrated full-support T4 policy lost all five paired screens and nearly doubled rollout time. A controlled fixed-rack reply-set diagnostic could separate model mismatch from generation cost. | High strategic potential and medium diagnostic cost; prior harmful engine evidence makes direct integration unjustified. |
+
+## Selection
+
+Select A as M834. It targets the specific untested regime exposed by M833 while keeping the algorithm, bonus, 64-world budget, reference, and metrics frozen. This is a phase-specific transfer test, not a rescue of M833's general-cohort gate and not evidence to promote the allocator. M833 roots and world streams remain retired. The sampler source transfer remains Carpentier & Munos's stratified Monte Carlo allocation; their scalar sub-Gaussian guarantee does not apply to Scrabble move selection.

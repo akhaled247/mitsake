@@ -1,0 +1,64 @@
+﻿{
+    "experiment_id":  "M-857",
+    "status":  "TIER1_MECHANISM_PASS",
+    "primary_family":  "Evaluation, utility, and learned value/policy models",
+    "treatment":  "tau=0.25 lower-tail CVaR when tied/ahead; upper-tail CVaR when behind",
+    "fixture_command":  "cd mitsake; .venv/Scripts/python.exe -m pytest -q tests/test_m857_tail_utility.py",
+    "python_version":  "Python 3.13.14",
+    "parent_wall_seconds":  1.475,
+    "parent_wall_limit_seconds":  30,
+    "test_count":  20,
+    "failures":  0,
+    "test_process_exit_code":  0,
+    "frozen_sources_unchanged_after_run":  true,
+    "stdout_sha256":  "b5467385ad6de061556c81f90956b72c81a7fb9db2bb98fb31fde924a774ae66",
+    "fixtures":  [
+                     {
+                         "treatment_winner":  "safe",
+                         "lower_cvar_volatile":  -10,
+                         "mean_volatile":  20,
+                         "case":  "lead",
+                         "lower_cvar_safe":  18,
+                         "mean_safe":  19.5,
+                         "mean_winner":  "volatile"
+                     },
+                     {
+                         "treatment_winner":  "comeback",
+                         "mean_comeback":  5,
+                         "mean_conservative":  -38.5,
+                         "upper_cvar_conservative":  -38,
+                         "case":  "trailing",
+                         "upper_cvar_comeback":  120,
+                         "mean_winner":  "comeback"
+                     },
+                     {
+                         "case":  "common_shift_plus_7",
+                         "winner_preserved":  "safe",
+                         "utilities_shifted_by":  7
+                     },
+                     {
+                         "mass_units":  1.5,
+                         "case":  "fractional_mass_tau_0.30",
+                         "lower_cvar":  -6,
+                         "upper_cvar":  8
+                     },
+                     {
+                         "action_b_lower_cvar":  0,
+                         "action_a_mean":  3,
+                         "winner":  "A",
+                         "case":  "tie_duplicate_tau_0.25",
+                         "action_b_mean":  3,
+                         "action_a_lower_cvar":  0
+                     }
+                 ],
+    "promotion":  "none",
+    "strength_claim":  false,
+    "game_data_used":  false,
+    "seeds_used":  false,
+    "macondo_used":  false,
+    "nwl23_used":  false,
+    "production_defaults_changed":  false,
+    "next":  "M858 fresh local paired-world position-transfer preregistration",
+    "novelty_status":  "REDUNDANT_EXISTING_MECHANISM",
+    "selection_correction":  "Native margin_cvar25 and prior M630/M631 cover this mechanism; see M-857_selection_correction01.md. Do not transfer, integrate, or tune."
+}

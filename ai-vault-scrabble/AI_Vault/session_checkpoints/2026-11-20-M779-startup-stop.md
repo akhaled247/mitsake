@@ -1,0 +1,5 @@
+# M779 startup stop — continuation checkpoint
+
+M779's corrected source freeze passed (177 hashes); its seedless loader smoke verified the expected compiled native module. The collection runner dispatched seed 20297364 to the cluster runner, which exited with code 2 before creating the seed directory or starting either panel. The runall collector failed to persist captured child stderr/stdout on this pre-record exit, so the exact cause is unknown. No games, panels, helper processes, or outcomes exist. The preregistered first-integrity-stop retires 20297364-20297391; next fresh official seed is 20297392. No aggregate, no strength inference, and no production changes.
+
+Do not retry M779 or edit its frozen scripts. Next: create a new collector with guaranteed startup diagnostics and a seedless command-construction preflight; verify command, cwd, runtime, Macondo assets, reservation, and loaded native extension before a new preregistered seed block. Preserve both M779 freezes, amendment, and progress. See `experiments/M-779_disposition.md`.

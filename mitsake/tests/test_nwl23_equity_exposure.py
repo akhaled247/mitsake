@@ -6,14 +6,14 @@ import pytest
 
 from scrabble_engine.board import Board
 from scrabble_engine.evaluate import equity, exposure_penalty
-from scrabble_engine.klv2_reader import DEFAULT_KLV2, lexicon_uses_klv2
+from scrabble_engine.klv2_reader import configured_klv2_path, lexicon_uses_klv2
 from scrabble_engine.moves import Move, Placement
 from scrabble_engine.tiles import Tile
 
 
 def _skip_without_klv2() -> None:
-    if not DEFAULT_KLV2.is_file():
-        pytest.skip("NWL23.klv2 not vendored")
+    if not configured_klv2_path().is_file():
+        pytest.skip("configured NWL23.klv2 table is not available locally")
 
 
 def test_lexicon_uses_klv2_for_nwl23():

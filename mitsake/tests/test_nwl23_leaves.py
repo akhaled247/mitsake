@@ -3,14 +3,15 @@
 import pytest
 
 from scrabble_engine.evaluate import leave_value
-from scrabble_engine.klv2_reader import DEFAULT_KLV2, KLV2
+from scrabble_engine.klv2_reader import KLV2, configured_klv2_path
 
 
 @pytest.fixture(scope="module")
 def klv2() -> KLV2:
-    if not DEFAULT_KLV2.is_file():
-        pytest.skip("NWL23.klv2 not installed under .tools/macondo-v0.13.8")
-    return KLV2.from_path(DEFAULT_KLV2)
+    path = configured_klv2_path()
+    if not path.is_file():
+        pytest.skip("configured NWL23.klv2 table is not available locally")
+    return KLV2.from_path(path)
 
 
 def test_macondo_nwl23_leave_fixtures(klv2: KLV2):

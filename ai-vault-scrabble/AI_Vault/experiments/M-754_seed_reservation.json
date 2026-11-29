@@ -1,0 +1,39 @@
+{
+  "experiment_id": "M-754",
+  "status": "STOPPED_AFTER_ONE_CLUSTER_TELEMETRY_DEFECT",
+  "seed_range_inclusive": [
+    20297184,
+    20297187
+  ],
+  "cluster_seeds": [
+    20297184,
+    20297185,
+    20297186,
+    20297187
+  ],
+  "games_per_cluster": 2,
+  "scheduled_games": 8,
+  "seat_swap_pairs": true,
+  "preserve_agent_racks": true,
+  "one_shot_per_cluster": true,
+  "retire_entire_block_after_first_invocation": false,
+  "official_macondo_seeds_only": true,
+  "next_fresh_macondo_seed_after_block": 20297188,
+  "preregistration": "M-754_parallel_simming_cpu_telemetry_preregistration.md",
+  "source_freeze": "M-754_source_freeze.json",
+  "collector": "mitsake/scripts/m754_run_cluster.py",
+  "collector_sha256": "47A5195EE55164CA7EDF8B656A94EBCD5C497F43AE2C9F79BAEB6F4FF5E779AA",
+  "invoked_clusters": [
+    20297184
+  ],
+  "completed_clusters": [
+    20297184
+  ],
+  "retired_unused_seeds": [
+    20297185,
+    20297186,
+    20297187
+  ],
+  "retirement_reason": "The frozen runner captured Macondo helper CPU, but reported only the low-CPU Python launcher as Mitsake collector CPU while excluding its Python child. Do not use the incomplete Mitsake CPU total; retire uninvoked clusters rather than continue with known-invalid measurement.",
+  "next_fresh_macondo_seed": 20297188
+}

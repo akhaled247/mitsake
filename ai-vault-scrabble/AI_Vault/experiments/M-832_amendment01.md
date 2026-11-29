@@ -1,0 +1,3 @@
+# M832 amendment 01: common-mode allocation guard
+
+Before implementation freeze and outcomes, make the registered common-mode diagnostic decisive: across 3,000 replicates, compute the mean adaptive sample share `q_h` in the common-mode family and total-variation distance `0.5 * sum_h |q_h - p_h|`. The diagnostic passes only if this distance is <=0.10. The common disturbance is identical across actions and therefore contains no move-contrast information; substantial reallocation toward its high-noise strata falsifies the decision-focused proxy. All treatment, budget, other gates, family distributions, and seeds remain unchanged.

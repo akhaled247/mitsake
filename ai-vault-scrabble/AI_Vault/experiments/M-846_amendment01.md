@@ -1,0 +1,5 @@
+# M846 amendment 01: frozen fixture count correction
+
+**Recorded before formal execution and before outcome values.** During implementation review, the selected Tier-1 fixture set was made three hand-constructed base snapshots rather than four. The three bases are: a diagonal-symmetric board with blank-assigned A tiles on the board; an asymmetric one-T board with the same board-blank pair; and a diagonal-symmetric board with two rack blanks. Each base is evaluated in both original and transposed orientation, so the run contains six state views.
+
+All other M846 preregistered gates, source boundaries, node reduction threshold, and resource limits are unchanged. This is a fixture-count clarification only; no result-producing command has run. The three cases still cover diagonal symmetry, an asymmetric horizontal/vertical word pattern, blanks encoded on-board and in racks, legal-action mapping, and exact-value parity. The amendment does not claim that synthetic snapshots are reachable full-tile game positions.

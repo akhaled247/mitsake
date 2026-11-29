@@ -1,0 +1,69 @@
+{
+  "experiment_id": "M-766",
+  "status": "FROZEN_BEFORE_MEASUREMENT",
+  "preregistration": "M-766_root_workload_preregistration.md",
+  "source_hashes": {
+    "ai-vault-scrabble/AI_Vault/experiments/M-766_root_workload_preregistration.md": "e292d97e32b6b8d7e6fc54af0f0e670a54088897bab64a89e8cd468ae8821082",
+    "ai-vault-scrabble/AI_Vault/experiments/M-765_disposition.md": "7b225cf91b5a00be93960bf7fa434d0f985564b13c587e44dfea090be9cbed3d",
+    "mitsake/scripts/m766_root_workload.py": "0848014d95740c3df86e78a875650123976bece72c95bb04ef7d64af0ddae876",
+    "mitsake/tests/test_depth2_rollout.py": "1276129138ea9ded809c371ec3fecf39cb54a2d39a5fdbac48a2a9f5744154db",
+    "mitsake/scrabble_engine/agents.py": "79d2087c1c75fb0a72b98c9ce01b7ddd16d037adf11cf28a9351db6a1d8b3987",
+    "mitsake/scrabble_engine/native_bridge.py": "0c8c1c6e6b2d47b83990fa39477ec0f5caced52eecdc526d79882c70796b9196",
+    "mitsake/scrabble_engine/search_stats.py": "986d2a055734da0412d73b2b95807808b9cf3cbb5cd307e20398951959426855",
+    "mitsake/scrabble_native/src/lib.rs": "8d729d7c208094f0c7de4de6e467714284ffd0a84297c7e56004cabf444578be",
+    "mitsake/scrabble_native/src/search.rs": "84d56055c184a62348a4a2fe01a36abaeeddf6e910d78b8aeea5a57bbd873d4b",
+    "mitsake/scrabble_engine/game.py": "75db005303611ff73c5ec6bcc47ff34ae7fcd1818c918de0316c36d4e9db408e",
+    "mitsake/scrabble_engine/board.py": "418dbf7b346bc37321d3b7d883c233fb1f8f5961874b16e3bc5844b625630d5b",
+    "mitsake/scrabble_engine/lexicon.py": "2c7366125387af1aee779e4f392153e4126d158a0a2b90a1cbce62020082d0e0",
+    "mitsake/scrabble_engine/moves.py": "8306a58d39e1cc090d46ddec0078e81c67e4e233ec37ac188a3574d8579f5a22",
+    "mitsake/scrabble_engine/search_sampling.py": "a1162e138d39ff03a99397e230d144486ae7ff7a4fc7d462c4e4ca1eeec5acfc",
+    "mitsake/lexicons/nwl23.txt": "fe303b9bee29cfe56415913e8c16bdc7c457631297bb1b74d242b16461dd540b"
+  },
+  "native_extension_path": "mitsake\\.venv\\Lib\\site-packages\\scrabble_native\\__init__.py",
+  "native_extension_sha256": "b9fe3702d508f4551ff983392c5d74e5e56395e80146a298f8a1a149d9f2038b",
+  "host": {
+    "platform": "Windows-11-10.0.26200-SP0",
+    "python": "3.13.14 (tags/v3.13.14:fd17997, Jun 10 2026, 13:03:48) [MSC v.1944 64 bit (AMD64)]",
+    "logical_cpus": 16,
+    "workers": 16
+  },
+  "seeds": [
+    960000,
+    960001,
+    960002,
+    960003,
+    960004,
+    960005,
+    960006,
+    960007,
+    960008,
+    960009,
+    960010,
+    960011,
+    960012,
+    960013,
+    960014,
+    960015,
+    960016,
+    960017,
+    960018,
+    960019,
+    960020,
+    960021,
+    960022,
+    960023
+  ],
+  "warmup_seeds": [
+    959998,
+    959999
+  ],
+  "target_ply": 20,
+  "full_evaluations_per_arm": 96,
+  "calls_per_state_arm": 1,
+  "minimum_valid_states": 16,
+  "strength_claim": false,
+  "native_binary_correction": {
+    "status": "not_recoverable_after_subsequent_M767_build",
+    "note": "The initial freeze script hashed the package __init__.py rather than the compiled extension. M766 source hashes and release build command are recorded, but the exact M766 .pyd was overwritten by the later M767 release build before its digest was captured; do not claim a frozen M766 binary digest."
+  }
+}

@@ -1,0 +1,5 @@
+# M833 amendment 01: root-specific active blank strata
+
+**Before any evaluator values were computed.** The first runner captured all six frozen roots but stopped before native depth-two evaluation because its support assertion incorrectly required every root to contain two unseen blanks. Public unseen-tile accounting shows three roots with one unseen blank and three with none. The captured cohort and seed frame remain unchanged; no action values or held-out references were inspected.
+
+Use each root's exact positive-probability blank-count strata from its public unseen multiset. The fixed control is the M831 minimum-one plus largest-remainder allocation over that root's active strata at 64 worlds. The adaptive arm initializes two samples in every active stratum and then applies the unchanged M832 index, bonus 4.0, and lower-stratum tie rule. A root with one active stratum necessarily receives all 64 worlds there in both arms. All other cohort, value kernel, replicates, holdout, metrics, gates, resource bounds, and interpretation rules remain unchanged. This is a support-correctness amendment, not outcome-driven tuning.

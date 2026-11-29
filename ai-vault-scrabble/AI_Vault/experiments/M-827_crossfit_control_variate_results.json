@@ -1,0 +1,108 @@
+{
+  "actions": 12,
+  "bootstrap_seed": 82702,
+  "control_means": [
+    14.42,
+    2.94,
+    0.14,
+    1.12
+  ],
+  "control_standard_deviations": [
+    5.087711874822721,
+    1.2656439252232619,
+    0.3590053599667399,
+    0.9400967068242596
+  ],
+  "elapsed_seconds": 114.18115910002962,
+  "experiment": "M827",
+  "families": {
+    "aligned": {
+      "means": {
+        "fixed_pick_matches_raw": 1.0,
+        "gap_error_reduction": 0.6639260374979478,
+        "raw_gap_squared_error": 0.8122706369105326,
+        "raw_regret": 0.29142,
+        "raw_selected_optimal": 0.271,
+        "regret_gain": 0.126852,
+        "treatment_best_bias": 0.0033306157074244084,
+        "treatment_gap_squared_error": 0.14834459941258485,
+        "treatment_regret": 0.16456800000000002,
+        "treatment_selected_optimal": 0.4904
+      },
+      "paired_bootstrap_95": {
+        "gap_error_reduction": [
+          0.6248707150514722,
+          0.7024381379380811
+        ],
+        "regret_gain": [
+          0.11993800000000002,
+          0.134492
+        ]
+      },
+      "replicates": 5000
+    },
+    "interaction": {
+      "means": {
+        "fixed_pick_matches_raw": 1.0,
+        "gap_error_reduction": 0.6371840790056655,
+        "raw_gap_squared_error": 0.8340346058166382,
+        "raw_regret": 0.301448,
+        "raw_selected_optimal": 0.2478,
+        "regret_gain": 0.108134,
+        "treatment_best_bias": -0.007277547472893525,
+        "treatment_gap_squared_error": 0.1968505268109726,
+        "treatment_regret": 0.193314,
+        "treatment_selected_optimal": 0.4264
+      },
+      "paired_bootstrap_95": {
+        "gap_error_reduction": [
+          0.5946883230072997,
+          0.6803891833298856
+        ],
+        "regret_gain": [
+          0.100988,
+          0.11507
+        ]
+      },
+      "replicates": 5000
+    },
+    "null": {
+      "means": {
+        "fixed_pick_matches_raw": 1.0,
+        "gap_error_reduction": -0.016424188673627244,
+        "raw_gap_squared_error": 0.12505501262855115,
+        "raw_regret": 0.15179,
+        "raw_selected_optimal": 0.5132,
+        "regret_gain": -0.01376,
+        "treatment_best_bias": -0.001903062321870687,
+        "treatment_gap_squared_error": 0.14147920130217836,
+        "treatment_regret": 0.16555,
+        "treatment_selected_optimal": 0.4852
+      },
+      "paired_bootstrap_95": {
+        "gap_error_reduction": [
+          -0.01892355629097506,
+          -0.013905412429898813
+        ],
+        "regret_gain": [
+          -0.017592,
+          -0.010104
+        ]
+      },
+      "replicates": 5000
+    }
+  },
+  "interpretation_limit": "Synthetic estimator mechanism only; no Scrabble rollout distribution, playing strength, or promotion inference.",
+  "replicates_per_family": 5000,
+  "ridge_penalty": 1.0,
+  "scenarios_per_replicate": 64,
+  "seed": 82701,
+  "status": "COMPLETE_SYNTHETIC_MECHANISM_DIAGNOSTIC",
+  "synthetic_tile_bag_counts": {
+    "blanks": 2,
+    "high_consonants": 16,
+    "low_consonants": 40,
+    "vowels": 42
+  },
+  "total_cap_seconds": 300.0
+}

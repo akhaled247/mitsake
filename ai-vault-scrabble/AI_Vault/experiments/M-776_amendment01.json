@@ -1,0 +1,18 @@
+{
+  "experiment_id": "M-776",
+  "amendment": "01",
+  "status": "FROZEN_BEFORE_INVOCATION",
+  "trigger": "Direct telemetry adds post-exit CPU query and trace writing to Macondo decision wall, potentially biasing the denominator upward.",
+  "added_sensitivity": "Retain original raw decision-wall primary criterion; add conservative adjustment subtracting the full per-turn residual between decision wall and direct helper wall. Require the same one-sided 95% ratio criterion on both raw and adjusted denominators for a joint claim.",
+  "resource_bound": "five hours total; integrity-only M770 process timing used, no outcomes inspected; do not start a cluster without 1810 seconds remaining.",
+  "unchanged": [
+    "seed block 20297304-20297335",
+    "M752 package",
+    "opponent version and settings",
+    "strength threshold +10 and CI lower >0",
+    "raw efficiency threshold",
+    "minimum 28 valid clusters",
+    "seat-swap design",
+    "no interim outcome analysis"
+  ]
+}

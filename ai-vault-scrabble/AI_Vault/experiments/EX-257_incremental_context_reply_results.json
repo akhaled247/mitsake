@@ -1,0 +1,59 @@
+{
+  "experiment_id": "EX-257",
+  "status": "SYNTHETIC_COMPLETE_WORK_GATE_FAILED",
+  "primary_family": "Runtime / representation",
+  "source_freeze": "EX-257_incremental_context_reply_source_freeze_v01.json",
+  "source_freeze_matched_before_run": true,
+  "environment": {
+    "rustc": "1.99.0 (b940084d7 2026-09-28)",
+    "profile": "release",
+    "timing_test_seconds": 0.51,
+    "compile_excluded_from_timing": true
+  },
+  "correctness": {
+    "focused_rust_command": "cargo test --lib movegen_context -- --nocapture",
+    "focused_rust_passed": 12,
+    "focused_rust_failed": 0,
+    "focused_rust_ignored": 2,
+    "max_score_and_count_parity": true,
+    "cache_build_reuse_accounting_parity": true,
+    "python_native_command": ".venv/Scripts/python.exe -m pytest tests/test_depth2_rollout.py -k movegen_context_cache -q",
+    "python_native_passed": 1,
+    "python_native_failed": 0,
+    "licensed_assets_or_game_seeds": 0
+  },
+  "timing": {
+    "design": "12 child boards per phase fixture, 32 fixed reply racks per child, three paired repetitions, alternating arm order; timed cache setup plus all reply generations",
+    "ratios_treatment_over_lazy_control": {
+      "opening": [1.0656808861814902, 1.009477364097186, 1.027516805977883],
+      "midgame": [1.010736179054883, 0.9239729043257208, 1.0299854895275],
+      "crowded": [0.7984711803247555, 1.017923606587885, 1.0069138832190851]
+    },
+    "fixture_median_ratios": {
+      "opening": 1.027516805977883,
+      "midgame": 1.010736179054883,
+      "crowded": 1.0069138832190851
+    },
+    "aggregate_geometric_mean_ratio": 1.0150163190903705,
+    "preregistered_maximum_ratio": 0.90,
+    "gate_passed": false,
+    "raw_control_ns": {
+      "opening": [29384500, 28605000, 29334800],
+      "midgame": [44419900, 46103300, 47276200],
+      "crowded": [10531000, 8597600, 8475700]
+    },
+    "raw_treatment_ns": {
+      "opening": [31314500, 28876100, 30142000],
+      "midgame": [44896800, 42598200, 48693800],
+      "crowded": [8408700, 8751700, 8534300]
+    }
+  },
+  "interpretation": {
+    "synthetic_complete_work_speedup_supported": false,
+    "strength_evidence": false,
+    "general_game_timing_evidence": false,
+    "production_default_changed": false,
+    "champion_changed": false,
+    "follow_up": "Do not repeat or retune this pre-prime mechanism. Remove eager child-context pre-priming from the opt-in search path; retain the separately validated lazy context cache and the delta helper only for tests/research reuse."
+  }
+}

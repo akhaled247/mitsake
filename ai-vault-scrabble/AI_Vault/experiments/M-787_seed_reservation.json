@@ -1,0 +1,36 @@
+{
+  "experiment_id": "M-787",
+  "status": "RESERVED_NOT_INVOKED",
+  "seed_range_inclusive": [
+    20297446,
+    20297450
+  ],
+  "cluster_seeds": [
+    20297446,
+    20297447,
+    20297448,
+    20297449,
+    20297450
+  ],
+  "games_per_cluster_per_arm": 2,
+  "arm_count": 2,
+  "arms": [
+    "game_time_fixed",
+    "game_time_bank"
+  ],
+  "seat_swap": true,
+  "preserve_agent_racks": true,
+  "macondo_version": "v0.13.9",
+  "macondo_bot": "SIMMING_BOT",
+  "mitsake_workers": 1,
+  "macondo_sim_threads": 1,
+  "total_games": 20,
+  "one_shot_per_cluster_arm": true,
+  "retry_or_replacement_allowed": false,
+  "seed_validation_status": "PASS",
+  "validated_no_overlap_with_retired_or_previous_ranges": true,
+  "seed_order": "ascending",
+  "screen_only": true,
+  "promotion_authorized": false,
+  "lineage": "Fresh-seed replication after M785 constructor integrity failure and M786 900-second arm watchdog stop; M786 had no complete cluster."
+}

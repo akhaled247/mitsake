@@ -1,0 +1,35 @@
+{
+  "experiment_id": "M-775",
+  "status": "PASS",
+  "watchdog_pass": true,
+  "spinner_cpu_seconds": 0.265625,
+  "spinner_pid": 5984,
+  "spinner_returncode": 1,
+  "watchdog_fired": true,
+  "spinner_pid_alive": false,
+  "timeout_pass": true,
+  "timeout_results": [
+    {
+      "traced": false,
+      "type": "TimeoutExpired",
+      "cmd": [
+        "C:\\GitHub\\scrabble\\mitsake\\.venv\\Scripts\\python.exe",
+        "-c",
+        "import time; time.sleep(5)"
+      ],
+      "timeout": 0.2
+    },
+    {
+      "traced": true,
+      "type": "TimeoutExpired",
+      "cmd": [
+        "C:\\GitHub\\scrabble\\mitsake\\.venv\\Scripts\\python.exe",
+        "-c",
+        "import time; time.sleep(5)"
+      ],
+      "timeout": 0.2
+    }
+  ],
+  "elapsed_seconds": 0.8070534002035856,
+  "source_freeze": "..\\ai-vault-scrabble\\AI_Vault\\experiments\\M-775_source_freeze.json"
+}

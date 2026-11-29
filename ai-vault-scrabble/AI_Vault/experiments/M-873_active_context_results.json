@@ -1,0 +1,15 @@
+﻿{
+  "experiment": "M873-Tier1",
+  "status": "PASS_FINITE_MODEL_MECHANISM",
+  "primary_family": "Belief state / opponent-style inference",
+  "focused_tests": {"passed": 12, "failed": 0, "runtime_seconds": 0.19},
+  "frozen_source_hashes": 6,
+  "hashes_before": "PASS",
+  "hashes_after": "PASS",
+  "python": "3.13.14",
+  "registered_game_seeds": [],
+  "validated": ["independent MI oracle", "hidden-rack marginalization", "null information", "rack-style confounding control", "posterior oracle", "expected log-loss identity", "deterministic ranking", "invalid distributions", "zero-evidence action"],
+  "claim_boundary": "finite arithmetic and context-ranking mechanism only; no reachable Scrabble coverage, calibration, or playing strength",
+  "champion_or_default_change": false,
+  "reproduction": "From mitsake/: .\\.venv\\Scripts\\python.exe -m pytest --tb=line --override-ini addopts= -q tests/test_m873_active_context.py"
+}

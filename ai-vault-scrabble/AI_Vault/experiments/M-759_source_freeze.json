@@ -1,0 +1,69 @@
+{
+  "experiment_id": "M-759",
+  "status": "FROZEN_BEFORE_OFFICIAL_SEED_INVOCATION",
+  "preregistration": "M-759_fixed_root_parallel_allocation_preregistration.md",
+  "operative_files": {
+    "mitsake/scripts/m759_run_cluster.py": "29519e4e2afd543a6a5c99651459298cf4b18c3db6b0cd82eed56ebdae7232cb",
+    "mitsake/scripts/ex043_macondo_panel.py": "df980e253943b599dbd5d20709cb1277e2a2fc723972c21670f60444deaa27fe",
+    "mitsake/scrabble_engine/agents.py": "df4125f158b69a15a86e6f7d7489b8249481ff75acf8a1cde2875f14d745639e",
+    "mitsake/scrabble_engine/macondo_match.py": "9ab69f3cd446ad35b704cc09360ebebf33e624281f509201a2b29158ebccc61c",
+    "mitsake/scrabble_engine/search_diagnostics.py": "ccea35083a34450fbef1928c8bcd28f6286062253856cccb31f49e701983c07a",
+    "mitsake/scrabble_native/src/search.rs": "5597201dc4104f9291918b1f6c29f39b03a08e2a6acc894603888467417075bd",
+    "mitsake/tests/test_depth2_rollout.py": "df6516a13c1aa3fbd6e4681cbf9800d74440eecb4d66aa5126631049f385a224",
+    "mitsake/tests/test_bench_external.py": "e723a044ca399c1208258b41f4830a07541140a1a14c239d95861a494adfceb5",
+    "mitsake/lexicons/nwl23.txt": "fe303b9bee29cfe56415913e8c16bdc7c457631297bb1b74d242b16461dd540b",
+    "ai-vault-scrabble/AI_Vault/experiments/M-759_fixed_root_parallel_allocation_preregistration.md": "ceee610a9872985cc8daf6b6c968d5256ebac7a5e4627b41b640d3a8299aa315"
+  },
+  "native_extension_path": "mitsake\\.venv\\Lib\\site-packages\\scrabble_native\\scrabble_native.cp313-win_amd64.pyd",
+  "native_extension_sha256": "7afa0a9ffc5b1cfb32e72af30df781638bc1f3cb26c194bff6ccec75c660cb09",
+  "source_revision": "be532723735a79770356924b8c713a81c116d864",
+  "host": {
+    "platform": "Windows-11-10.0.26200-SP0",
+    "python": "3.13.14",
+    "logical_cpus": 16,
+    "mitsake_workers": 16,
+    "macondo_workers_expected": 16
+  },
+  "macondo": {
+    "source_tag": "v0.13.9",
+    "macondo_exe_sha256": "25d0cca69144b2f309fdb80ae1d56c311f6a996b06c41b1c1bd52d2c8220e070",
+    "cgp_helper_sha256": "875551289b49a2a18b1fec33ecb901bd07d4fbe2d13af7ce8ed2e01b1b71953b",
+    "nwl23_kwg_sha256": "3e74af981fdd974e107283f686da0fe4b7ec84ad0d825d444330c338c33b91ba",
+    "nwl23_klv2_sha256": "37dea945c29c3773eb4cd5a4117f3d3256c8b548cd3bf3b5ce8a219cb5e0a3fa"
+  },
+  "arms": {
+    "uniform_fixed12": {
+      "allocator": "parallel_uniform_fixed12",
+      "trials_per_root": 8,
+      "scheduled_evaluations": 96
+    },
+    "paired_fixed12": {
+      "allocator": "parallel_paired_sequential_halving",
+      "trials_per_root": 8,
+      "scheduled_evaluations": 96
+    }
+  },
+  "candidate_support": "same first 12 ranked equity_score_union roots; if fewer than 12 both arms schedule zero",
+  "panel_order": [
+    "uniform_fixed12/20297198",
+    "paired_fixed12/20297198",
+    "paired_fixed12/20297199",
+    "uniform_fixed12/20297199"
+  ],
+  "next_fresh_seed_after_block": 20297200,
+  "gates": {
+    "experiment_id": "M-759",
+    "official_seeds_used": 0,
+    "seed_validation": {
+      "20297198": null,
+      "20297199": null
+    },
+    "seed_validation_status": "PASS",
+    "tier1_status": "PASS",
+    "correctness": "PASS: fixed root width, same ordered root IDs, exact 96 evaluation budgets, symmetric inactive state, deterministic replay, cap fallback, complete worker counters",
+    "tests": "PASS: full tests/test_depth2_rollout.py and tests/test_bench_external.py",
+    "runner_compile_help": "PASS",
+    "host_logical_cpus": 16,
+    "worker_count_requested_and_observed": 16
+  }
+}

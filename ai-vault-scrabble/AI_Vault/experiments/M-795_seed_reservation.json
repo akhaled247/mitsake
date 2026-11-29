@@ -1,0 +1,59 @@
+{
+  "experiment_id": "M-795",
+  "status": "RETIRED_AFTER_FIRST_INTEGRITY_FAILURE",
+  "seed_range_inclusive": [
+    20297469,
+    20297476
+  ],
+  "cluster_seeds": [
+    20297469,
+    20297470,
+    20297471,
+    20297472,
+    20297473,
+    20297474,
+    20297475,
+    20297476
+  ],
+  "games_per_cluster_per_arm": 2,
+  "arm_count": 2,
+  "arms": [
+    "control",
+    "adaptive"
+  ],
+  "seat_swap": true,
+  "preserve_agent_racks_and_ordered_bag": true,
+  "macondo_version": "v0.13.9",
+  "macondo_bot": "SIMMING_BOT",
+  "mitsake_workers": 16,
+  "macondo_sim_threads": 16,
+  "total_games": 32,
+  "seed_validation_status": "PASS",
+  "freshness_basis": "M-794 disposition and current authoritative route state name 20297469 as next fresh official seed; repository scan found no previous M795 invocation or overlapping M795 reservation.",
+  "validated_no_overlap_with_authoritative_ledger": true,
+  "one_shot_per_cluster_arm": true,
+  "retry_or_replacement_allowed": false,
+  "screen_only": true,
+  "promotion_authorized": false,
+  "source_freeze_sha256": "14dcf7f671e5913b848e95b0ca08fcefc323ea9005c275b2e597f498cecdeb73",
+  "preregistration_sha256": "d92485f0fd5ce3b3016ca0cbe11eb76884a3bf40a77c89ad1d64ab3d21c82502",
+  "zero_game_preflight_passed": true,
+  "preflight_game_invocations": 0,
+  "invoked_cluster_seeds": [
+    20297469
+  ],
+  "uninvoked_cluster_seeds": [
+    20297470,
+    20297471,
+    20297472,
+    20297473,
+    20297474,
+    20297475,
+    20297476
+  ],
+  "retired_full_seed_block": true,
+  "stop_reason": "First cluster adaptive arm hit the registered watchdog with no complete panel; first-integrity-failure rule stopped collection.",
+  "integrity_valid_clusters": 0,
+  "outcome_analysis_performed": false,
+  "aggregate_run": false
+}

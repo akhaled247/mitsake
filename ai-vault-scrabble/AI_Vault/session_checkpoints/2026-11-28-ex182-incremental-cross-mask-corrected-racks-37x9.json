@@ -1,0 +1,401 @@
+{
+  "classification": "paired Rust depth-2 incremental cross-mask diagnostic; local only",
+  "source_use": "public predecision board, scores, bag, player and rack sizes only",
+  "rack_source": "synthetic inventory-valid racks",
+  "position_source": "..\\ai-vault-scrabble\\AI_Vault\\session_checkpoints\\2026-11-28-rootwork-public-fixture-20297461-eligible-ordinals1-37.jsonl",
+  "positions": 37,
+  "repetitions_per_arm_per_position": 9,
+  "search": {
+    "engine": "rust",
+    "seed": 0,
+    "candidates": 12,
+    "trials": 8,
+    "candidate_pool": "equity_score_union",
+    "rollout_depth": 2,
+    "rollout_depth_ms_cap": 2500.0,
+    "depth2_inner_eval": "score",
+    "diagnostic_stage_timing": true,
+    "movegen_context_cache": false,
+    "incremental_cross_masks": true
+  },
+  "paired_total_wall_seconds": {
+    "control": [
+      39.09552739991341,
+      38.381719199969666,
+      37.60033069993369,
+      37.84180870009004,
+      37.63853689999087,
+      37.85356379993027,
+      37.95850060007069,
+      37.850966600031825,
+      37.97753129992634
+    ],
+    "treatment": [
+      38.93470280000474,
+      38.30478759985999,
+      37.03181739998399,
+      37.357326999801444,
+      37.653004499996314,
+      37.38990750000812,
+      37.672018999932334,
+      37.29523329998483,
+      38.07247149996692
+    ]
+  },
+  "median_paired_total_wall_seconds": {
+    "control": 37.85356379993027,
+    "treatment": 37.653004499996314
+  },
+  "treatment_over_control_ratio": 0.9947017062648583,
+  "stage_summary": {
+    "control": {
+      "wall_seconds": 0.943740600021556,
+      "root_gen_seconds": 0.9424705000128597,
+      "reply_seconds": 0.0,
+      "sampling_seconds": 0.0,
+      "rollout_elapsed_ms": 943.6722999962512,
+      "native_search_call_ms": 942.4627999833319,
+      "root_movegen_ms": 10.498199999999999,
+      "diagnostic_movegen_ms": 10.4978,
+      "diagnostic_ranking_ms": 34.5076,
+      "diagnostic_trial_setup_ms": 0.5200000000000001,
+      "diagnostic_trial_body_ms": 870.0713000000003,
+      "diagnostic_reply_generation_ms": 422.89759999999995,
+      "diagnostic_our_response_ms": 478.60290000000015,
+      "diagnostic_refill_draw_ms": 7.101999999999999,
+      "diagnostic_cross_mask_ms": 14.202699999999995,
+      "opponent_reply_generations": 0,
+      "opponent_reply_play_generations": 0,
+      "our_counter_generations": 0,
+      "depth2_trials_full": 34776,
+      "depth2_trials_fallback_depth1": 0,
+      "depth2_movegen_contexts_built": 0,
+      "depth2_movegen_contexts_reused": 0,
+      "depth2_cross_mask_entries_updated": 0
+    },
+    "treatment": {
+      "wall_seconds": 0.9470044000190683,
+      "root_gen_seconds": 0.9456105999997817,
+      "reply_seconds": 0.0,
+      "sampling_seconds": 0.0,
+      "rollout_elapsed_ms": 946.9115000101738,
+      "native_search_call_ms": 945.5979999911506,
+      "root_movegen_ms": 10.6771,
+      "diagnostic_movegen_ms": 10.676599999999999,
+      "diagnostic_ranking_ms": 33.2803,
+      "diagnostic_trial_setup_ms": 0.5240000000000002,
+      "diagnostic_trial_body_ms": 884.2793999999999,
+      "diagnostic_reply_generation_ms": 420.52820000000014,
+      "diagnostic_our_response_ms": 476.4194,
+      "diagnostic_refill_draw_ms": 6.7651999999999965,
+      "diagnostic_cross_mask_ms": 4.434600000000001,
+      "opponent_reply_generations": 0,
+      "opponent_reply_play_generations": 0,
+      "our_counter_generations": 0,
+      "depth2_trials_full": 34776,
+      "depth2_trials_fallback_depth1": 0,
+      "depth2_movegen_contexts_built": 0,
+      "depth2_movegen_contexts_reused": 0,
+      "depth2_cross_mask_entries_updated": 3231495
+    }
+  },
+  "positions_detail": [
+    {
+      "position": 0,
+      "bag_count": 79,
+      "move": "K5 RETSINA 89",
+      "control_median_seconds": 1.6793024000071455,
+      "treatment_median_seconds": 1.6656465999840293,
+      "treatment_over_control_ratio": 0.9918681709601213
+    },
+    {
+      "position": 1,
+      "bag_count": 76,
+      "move": "E5 RATANIES 82",
+      "control_median_seconds": 1.2631092999945395,
+      "treatment_median_seconds": 1.2832825000223238,
+      "treatment_over_control_ratio": 1.0159710644422233
+    },
+    {
+      "position": 2,
+      "bag_count": 72,
+      "move": "E5 RATANIES 82",
+      "control_median_seconds": 2.3775769000058062,
+      "treatment_median_seconds": 2.3892635999945924,
+      "treatment_over_control_ratio": 1.00491538254294
+    },
+    {
+      "position": 3,
+      "bag_count": 65,
+      "move": "H8 RETRAINS 77",
+      "control_median_seconds": 2.2596420999907423,
+      "treatment_median_seconds": 2.3006840999878477,
+      "treatment_over_control_ratio": 1.0181630533425066
+    },
+    {
+      "position": 4,
+      "bag_count": 58,
+      "move": "15H RETRAINS 77",
+      "control_median_seconds": 1.848469999997178,
+      "treatment_median_seconds": 1.8333950000233017,
+      "treatment_over_control_ratio": 0.9918446066347306
+    },
+    {
+      "position": 5,
+      "bag_count": 54,
+      "move": "15H RESTRAIN 77",
+      "control_median_seconds": 1.3361429999931715,
+      "treatment_median_seconds": 1.3137952999968547,
+      "treatment_over_control_ratio": 0.9832744698760305
+    },
+    {
+      "position": 6,
+      "bag_count": 47,
+      "move": "1A ENTRAINS 131",
+      "control_median_seconds": 1.1754053000186104,
+      "treatment_median_seconds": 1.1948456999962218,
+      "treatment_over_control_ratio": 1.0165393162488747
+    },
+    {
+      "position": 7,
+      "bag_count": 45,
+      "move": "1A ENTRAINS 131",
+      "control_median_seconds": 1.305761200026609,
+      "treatment_median_seconds": 1.2721573000017088,
+      "treatment_over_control_ratio": 0.9742648961967812
+    },
+    {
+      "position": 8,
+      "bag_count": 43,
+      "move": "1A ENTRAINS 131",
+      "control_median_seconds": 1.1642653000017162,
+      "treatment_median_seconds": 1.1357310000166763,
+      "treatment_over_control_ratio": 0.9754915825585475
+    },
+    {
+      "position": 9,
+      "bag_count": 36,
+      "move": "15A STRAINER 77",
+      "control_median_seconds": 1.357199700025376,
+      "treatment_median_seconds": 1.355154399992898,
+      "treatment_over_control_ratio": 0.9984929999377102
+    },
+    {
+      "position": 10,
+      "bag_count": 29,
+      "move": "15A STRAINER 77",
+      "control_median_seconds": 0.5195232999976724,
+      "treatment_median_seconds": 0.510407399997348,
+      "treatment_over_control_ratio": 0.9824533375108194
+    },
+    {
+      "position": 11,
+      "bag_count": 27,
+      "move": "15A STRAINER 77",
+      "control_median_seconds": 0.49060809999355115,
+      "treatment_median_seconds": 0.482377100008307,
+      "treatment_over_control_ratio": 0.9832228616173432
+    },
+    {
+      "position": 12,
+      "bag_count": 24,
+      "move": "15A STRAINER 77",
+      "control_median_seconds": 0.45554180000908673,
+      "treatment_median_seconds": 0.42797740001697093,
+      "treatment_over_control_ratio": 0.9394909534282783
+    },
+    {
+      "position": 13,
+      "bag_count": 19,
+      "move": "4I ANESTRI 87",
+      "control_median_seconds": 0.455951100011589,
+      "treatment_median_seconds": 0.43212140002287924,
+      "treatment_over_control_ratio": 0.9477362813948599
+    },
+    {
+      "position": 14,
+      "bag_count": 15,
+      "move": "4I ANESTRI 87",
+      "control_median_seconds": 0.37005309999221936,
+      "treatment_median_seconds": 0.35731270001269877,
+      "treatment_over_control_ratio": 0.965571427506516
+    },
+    {
+      "position": 15,
+      "bag_count": 14,
+      "move": "4I ANESTRI 87",
+      "control_median_seconds": 0.3526922000164632,
+      "treatment_median_seconds": 0.3353497000061907,
+      "treatment_over_control_ratio": 0.9508282292336974
+    },
+    {
+      "position": 16,
+      "bag_count": 9,
+      "move": "4G RESAID 37",
+      "control_median_seconds": 0.6594085000106134,
+      "treatment_median_seconds": 0.6473297999764327,
+      "treatment_over_control_ratio": 0.9816825229975255
+    },
+    {
+      "position": 17,
+      "bag_count": 3,
+      "move": "N9 FAIRED 39",
+      "control_median_seconds": 0.3301080999954138,
+      "treatment_median_seconds": 0.31084459999692626,
+      "treatment_over_control_ratio": 0.9416448733043655
+    },
+    {
+      "position": 18,
+      "bag_count": 86,
+      "move": "H2 STEARIN 66",
+      "control_median_seconds": 0.9393298999930266,
+      "treatment_median_seconds": 0.9296495000016876,
+      "treatment_over_control_ratio": 0.9896943555279024
+    },
+    {
+      "position": 19,
+      "bag_count": 81,
+      "move": "H8 BARNIEST 83",
+      "control_median_seconds": 1.4755356000096072,
+      "treatment_median_seconds": 1.4542959000100382,
+      "treatment_over_control_ratio": 0.9856054303268381
+    },
+    {
+      "position": 20,
+      "bag_count": 79,
+      "move": "K5 SENORITA 89",
+      "control_median_seconds": 1.4155768000055104,
+      "treatment_median_seconds": 1.4065167999942787,
+      "treatment_over_control_ratio": 0.9935997820738539
+    },
+    {
+      "position": 21,
+      "bag_count": 75,
+      "move": "H8 BARNIEST 83",
+      "control_median_seconds": 1.486409699980868,
+      "treatment_median_seconds": 1.5031837999995332,
+      "treatment_over_control_ratio": 1.0112849774990578
+    },
+    {
+      "position": 22,
+      "bag_count": 73,
+      "move": "H8 BARNIEST 83",
+      "control_median_seconds": 1.7237877000006847,
+      "treatment_median_seconds": 1.7290970999747515,
+      "treatment_over_control_ratio": 1.0030800776534516
+    },
+    {
+      "position": 23,
+      "bag_count": 66,
+      "move": "M9 ANESTRI 78",
+      "control_median_seconds": 1.2220438999938779,
+      "treatment_median_seconds": 1.1772934000182431,
+      "treatment_over_control_ratio": 0.9633806117964674
+    },
+    {
+      "position": 24,
+      "bag_count": 59,
+      "move": "O8 ENTRAINS 131",
+      "control_median_seconds": 1.4658028999983799,
+      "treatment_median_seconds": 1.4153413999883924,
+      "treatment_over_control_ratio": 0.9655741573372223
+    },
+    {
+      "position": 25,
+      "bag_count": 52,
+      "move": "O8 ENTRAINS 131",
+      "control_median_seconds": 1.4870126000023447,
+      "treatment_median_seconds": 1.5011424999975134,
+      "treatment_over_control_ratio": 1.009502205963249
+    },
+    {
+      "position": 26,
+      "bag_count": 47,
+      "move": "N1 STAINER 78",
+      "control_median_seconds": 1.1693069000029936,
+      "treatment_median_seconds": 1.1545392000116408,
+      "treatment_over_control_ratio": 0.987370552597171
+    },
+    {
+      "position": 27,
+      "bag_count": 40,
+      "move": "N1 STAINER 78",
+      "control_median_seconds": 0.6323307999991812,
+      "treatment_median_seconds": 0.6440301999973599,
+      "treatment_over_control_ratio": 1.0185020245703575
+    },
+    {
+      "position": 28,
+      "bag_count": 37,
+      "move": "O3 NASTIER 81",
+      "control_median_seconds": 0.6609198999940418,
+      "treatment_median_seconds": 0.6487239999987651,
+      "treatment_over_control_ratio": 0.9815470830952636
+    },
+    {
+      "position": 29,
+      "bag_count": 33,
+      "move": "O4 STAINER 81",
+      "control_median_seconds": 0.5922633000009228,
+      "treatment_median_seconds": 0.5832475000061095,
+      "treatment_over_control_ratio": 0.9847773785834792
+    },
+    {
+      "position": 30,
+      "bag_count": 30,
+      "move": "O4 STAINER 81",
+      "control_median_seconds": 0.5462418000097387,
+      "treatment_median_seconds": 0.5273362000007182,
+      "treatment_over_control_ratio": 0.9653896863830572
+    },
+    {
+      "position": 31,
+      "bag_count": 24,
+      "move": "O4 STEARIN 81",
+      "control_median_seconds": 0.5649429000040982,
+      "treatment_median_seconds": 0.5371113999863155,
+      "treatment_over_control_ratio": 0.9507357291903645
+    },
+    {
+      "position": 32,
+      "bag_count": 21,
+      "move": "O6 RETAINS 84",
+      "control_median_seconds": 0.4978214000002481,
+      "treatment_median_seconds": 0.4889584999764338,
+      "treatment_over_control_ratio": 0.9821966270959628
+    },
+    {
+      "position": 33,
+      "bag_count": 20,
+      "move": "O6 RETINAS 84",
+      "control_median_seconds": 0.5101273000182118,
+      "treatment_median_seconds": 0.4970566999982111,
+      "treatment_over_control_ratio": 0.9743777680207781
+    },
+    {
+      "position": 34,
+      "bag_count": 13,
+      "move": "B5 BARNIEST 64",
+      "control_median_seconds": 0.8678326999943238,
+      "treatment_median_seconds": 0.8434204999939539,
+      "treatment_over_control_ratio": 0.971869923776173
+    },
+    {
+      "position": 35,
+      "bag_count": 10,
+      "move": "B5 BARNIEST 64",
+      "control_median_seconds": 0.7573762999963947,
+      "treatment_median_seconds": 0.7382625000027474,
+      "treatment_over_control_ratio": 0.9747631395466979
+    },
+    {
+      "position": 36,
+      "bag_count": 7,
+      "move": "3C BRAINED 85",
+      "control_median_seconds": 0.4652637999970466,
+      "treatment_median_seconds": 0.44941269999253564,
+      "treatment_over_control_ratio": 0.9659309406736316
+    }
+  ],
+  "platform": "Windows-11-10.0.26200-SP0"
+}

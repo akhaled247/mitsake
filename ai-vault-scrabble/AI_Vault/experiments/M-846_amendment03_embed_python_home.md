@@ -1,0 +1,5 @@
+# M846 amendment 03: set embedded Python home for direct test binary
+
+The first supervised attempt exited 1 after 0.410 seconds. The test harness reported one test starting, but PyO3 failed during `Python::initialize()` with `ModuleNotFoundError: encodings`; no `M846_PROGRESS` marker or action/value/node output was emitted. The child's stdout/stderr and lifecycle record are preserved at `M-846_children/formal/`. This is a host runtime initialization failure, not an automorphism or algorithm result.
+
+The venv interpreter reports Python 3.13 base prefix `C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0`, which contains `Lib\encodings`. Amend the runner to set `PYTHONHOME` to this verified base prefix in the child environment. Re-freeze the runner and exact binary before one new supervised attempt. No test code, fixtures, gates, or hypothesis changes. Preserve attempt 01; attempt 02 is allowed solely to resolve this pre-test runtime failure. If Python still fails before the first progress marker, stop and classify M846 as infrastructure-infeasible; do not retry again.

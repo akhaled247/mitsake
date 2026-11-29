@@ -1,0 +1,3 @@
+# M831 amendment 01: exact integer stratum allocation
+
+Before implementation freeze or outcome generation, clarify the preregistered largest-remainder allocation: assign one world to every nonzero-probability blank-count stratum, then apportion the remaining `64 - K` worlds by largest-remainder rounding of `(64 - K) * p_h`, where `K` is the number of active strata. Break equal fractional remainders by ascending blank count. Keep the estimator weights at the exact original probabilities `p_h`; do not renormalize to integer allocations. This only makes the registered treatment deterministic and executable.

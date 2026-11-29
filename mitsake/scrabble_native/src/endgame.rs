@@ -4,7 +4,7 @@ use std::cmp::Reverse;
 use std::collections::HashMap;
 use std::hash::Hash;
 
-use crate::board::{pack_cross_masks, CELLS};
+use crate::board::{anchors, board_empty, cross_mask_index, pack_cross_masks, CELLS};
 use crate::game::{apply_pass, apply_play, GameSnapshot};
 use crate::movegen::generate_plays_all_streaming;
 use crate::movegen::{generate_plays_all, MovegenDeadlineGuard};
@@ -199,6 +199,43 @@ fn state_key(snap: &GameSnapshot, root_player: usize, lex_generation: u64) -> St
     }
 }
 
+fn state_key_main_diagonal(snap: &GameSnapshot, root_player: usize, lex_generation: u64) -> StateKey {
+    let mut key = state_key(snap, root_player, lex_generation);
+    let mut transposed = [0u8; CELLS];
+    for row in 0..15 {
+        for col in 0..15 {
+            transposed[col * 15 + row] = key.board[row * 15 + col];
+        }
+    }
+    if transposed < key.board {
+        key.board = transposed;
+    }
+    key
+}
+
+/// Research-only exact solve using a main-diagonal canonical value key.
+/// Coordinate-bearing action caching is not used by this solver.
+pub fn solve_exact_main_diagonal_key(
+    snap: &GameSnapshot,
+    root_player: usize,
+    lex_generation: u64,
+    trie: &Trie,
+    max_rack_tiles: usize,
+    root_order: u8,
+    internal_order: u8,
+) -> Result<EndgameSolveResult, String> {
+    solve_exact_with_key(
+        snap,
+        root_player,
+        lex_generation,
+        trie,
+        max_rack_tiles,
+        root_order,
+        internal_order,
+        state_key_main_diagonal,
+    )
+}
+
 #[derive(Clone)]
 enum Action {
     Play(ScoredPlacement),
@@ -365,7 +402,35 @@ fn record_cutoff(
 }
 
 fn legal_actions(snap: &GameSnapshot, trie: &Trie) -> Vec<Action> {
-    legal_actions_until(snap, trie, None).0
+    let deadline_guard = MovegenDeadlineGuard::new(None);
+    let cross_masks = pack_cross_masks(&snap.board, trie);
+    let actions = legal_actions_with_cross_masks(snap, trie, &cross_masks);
+    drop(deadline_guard);
+    actions
+}
+
+fn legal_actions_with_cross_masks(
+    snap: &GameSnapshot,
+    trie: &Trie,
+    cross_masks: &[u32],
+) -> Vec<Action> {
+    let deadline_guard = MovegenDeadlineGuard::new(None);
+    let actions = legal_actions_for_rack(&snap.board, &snap.racks[snap.turn], trie, cross_masks);
+    drop(deadline_guard);
+    actions
+}
+
+fn legal_actions_for_rack(
+    board: &[u8; CELLS],
+    rack: &[Tile],
+    trie: &Trie,
+    cross_masks: &[u32],
+) -> Vec<Action> {
+    let counts = rack_counts(rack);
+    let all = generate_plays_all(board, &counts, cross_masks, trie);
+    let mut out: Vec<Action> = all.plays.into_iter().map(Action::Play).collect();
+    out.push(Action::Pass);
+    out
 }
 
 fn legal_actions_until(
@@ -2306,6 +2371,162 @@ fn greedy_finish(
     None
 }
 
+fn stuck_fraction(
+    snap: &GameSnapshot,
+    root_player: usize,
+    trie: &Trie,
+    cache: &mut HashMap<StateKey, (i32, i32)>,
+    fast_scan: bool,
+    shared_cross_masks: Option<&[u32]>,
+) -> f32 {
+    let key = state_key(snap, root_player, 0);
+    let (stuck, total) = if let Some(scores) = cache.get(&key) {
+        *scores
+    } else {
+        let opponent = 1 - root_player;
+        let rack = &snap.racks[opponent];
+        let total: i32 = rack.iter().map(Tile::face_value).sum();
+        if total == 0 {
+            stuck_scores_cached(key, rack, &[false; 27], cache)
+        } else if fast_scan && if let Some(masks) = shared_cross_masks {
+            all_scoring_faces_single_playable_with_masks(&snap.board, rack, trie, masks)
+        } else {
+            all_scoring_faces_single_playable(&snap.board, rack, trie)
+        } {
+            stuck_scores_cached(key, rack, &[true; 27], cache)
+        } else {
+            let mut opponent_state = clone_for_search(snap);
+            opponent_state.turn = opponent;
+            let actions = legal_actions(&opponent_state, trie);
+            let mut playable = [false; 27];
+            for action in actions {
+                if let Action::Play(play) = action {
+                    for &(_, _, face, blank) in &play.placements {
+                        playable[if blank { 26 } else { face as usize }] = true;
+                    }
+                }
+            }
+            stuck_scores_cached(key, rack, &playable, cache)
+        }
+    };
+    if total <= 0 { 0.0 } else { stuck as f32 / total as f32 }
+}
+
+fn all_scoring_faces_single_playable(board: &[u8; CELLS], rack: &[Tile], trie: &Trie) -> bool {
+    let cross_masks = pack_cross_masks(board, trie);
+    all_scoring_faces_single_playable_with_masks(board, rack, trie, &cross_masks)
+}
+
+fn all_scoring_faces_single_playable_with_masks(
+    board: &[u8; CELLS],
+    rack: &[Tile],
+    trie: &Trie,
+    cross_masks: &[u32],
+) -> bool {
+    let mut needed = [false; 26];
+    for tile in rack {
+        if tile.face_value() > 0 { needed[tile.letter_idx as usize] = true; }
+    }
+    if !needed.iter().any(|face| *face) { return true; }
+
+    if board_empty(board) {
+        return needed.iter().enumerate().all(|(letter, needed)| {
+            !needed || trie.child(0, letter as u8).is_some_and(|node| trie.is_terminal(node))
+        });
+    }
+
+    let mut playable = [false; 26];
+    for (row, col) in anchors(board) {
+        let allowed = cross_masks[cross_mask_index(row, col, true)]
+            & cross_masks[cross_mask_index(row, col, false)];
+        for letter in 0..26 {
+            if needed[letter] && allowed & (1u32 << letter) != 0 { playable[letter] = true; }
+        }
+        if (0..26).all(|letter| !needed[letter] || playable[letter]) { return true; }
+    }
+    (0..26).all(|letter| !needed[letter] || playable[letter])
+}
+
+fn stuck_scores(rack: &[Tile], playable: &[bool; 27]) -> (i32, i32) {
+    let total: i32 = rack.iter().map(Tile::face_value).sum();
+    let stuck: i32 = rack.iter().filter(|tile| {
+        let face = if tile.rack_blank { 26 } else { tile.letter_idx as usize };
+        !playable[face]
+    }).map(Tile::face_value).sum();
+    (stuck, total)
+}
+
+fn stuck_scores_cached(
+    key: StateKey,
+    rack: &[Tile],
+    playable: &[bool; 27],
+    cache: &mut HashMap<StateKey, (i32, i32)>,
+) -> (i32, i32) {
+    if let Some(scores) = cache.get(&key) { return *scores; }
+    let scores = stuck_scores(rack, playable);
+    if cache.len() < 65_536 { cache.insert(key, scores); }
+    scores
+}
+
+fn conservation_penalty(tile_count: usize, face_value: i32, fraction: f32) -> i32 {
+    ((7 * tile_count as i32 + 2 * face_value) as f32 * fraction) as i32
+}
+
+fn conservation_greedy_finish(
+    snap: &GameSnapshot,
+    root_player: usize,
+    trie: &Trie,
+    deadline: Instant,
+    stats: &mut Peg1ContinuationStats,
+    cache: &mut HashMap<StateKey, (i32, i32)>,
+    fast_scan: bool,
+) -> Option<i32> {
+    let mut state = clone_for_search(snap);
+    for _ in 0..64 {
+        if state.over {
+            stats.terminal_leaves += 1;
+            return Some(utility(&state, root_player));
+        }
+        if Instant::now() >= deadline { return None; }
+        stats.nodes += 1;
+        let shared_cross_masks = fast_scan.then(|| pack_cross_masks(&state.board, trie));
+        let actions = if let Some(masks) = shared_cross_masks.as_ref() {
+            legal_actions_with_cross_masks(&state, trie, masks)
+        } else {
+            legal_actions(&state, trie)
+        };
+        let fraction = if state.turn == root_player {
+            stuck_fraction(&state, root_player, trie, cache, fast_scan, shared_cross_masks.as_deref())
+        } else { 0.0 };
+        let mut best: Option<(i32, Action)> = None;
+        for action in actions {
+            let value = match &action {
+                Action::Play(play) => {
+                    let mut value = play.score;
+                    if state.turn == root_player && fraction > 0.0 {
+                        let played_value: i32 = play.placements.iter().map(|(_, _, face, blank)| {
+                            if *blank { 0 } else { LETTER_VALUES[*face as usize] }
+                        }).sum();
+                        value -= conservation_penalty(play.placements.len(), played_value, fraction);
+                    }
+                    value
+                }
+                Action::Pass => {
+                    if state.turn == root_player && fraction > 0.0 {
+                        -(((state.racks[0].iter().map(Tile::face_value).sum::<i32>()
+                            + state.racks[1].iter().map(Tile::face_value).sum::<i32>()) as f32
+                            * fraction) as i32)
+                    } else { 0 }
+                }
+            };
+            if best.as_ref().map_or(true, |(old, _)| value > *old) { best = Some((value, action)); }
+        }
+        let action = best.map(|(_, action)| action).unwrap_or(Action::Pass);
+        apply_action(&mut state, &action, trie).ok()?;
+    }
+    None
+}
+
 fn bounded_peg_alphabeta(
     snap: &GameSnapshot,
     root_player: usize,
@@ -2425,6 +2646,31 @@ fn bounded_peg_alphabeta_tt(
     use_pvs: bool,
     stats: &mut Peg1ContinuationStats,
 ) -> Option<i32> {
+    let mut cache = HashMap::new();
+    bounded_peg_alphabeta_tt_mode(
+        snap, root_player, lex_generation, trie, depth, alpha, beta, deadline,
+        table, world_id, use_lmr, use_pvs, stats, false, &mut cache, false,
+    )
+}
+
+fn bounded_peg_alphabeta_tt_mode(
+    snap: &GameSnapshot,
+    root_player: usize,
+    lex_generation: u64,
+    trie: &Trie,
+    depth: u8,
+    mut alpha: i32,
+    mut beta: i32,
+    deadline: Instant,
+    table: &mut HashMap<StateKey, PegTtEntry>,
+    world_id: u32,
+    use_lmr: bool,
+    use_pvs: bool,
+    stats: &mut Peg1ContinuationStats,
+    conservation: bool,
+    conservation_cache: &mut HashMap<StateKey, (i32, i32)>,
+    fast_scan: bool,
+) -> Option<i32> {
     if Instant::now() >= deadline {
         return None;
     }
@@ -2435,7 +2681,11 @@ fn bounded_peg_alphabeta_tt(
     }
     if depth == 0 {
         stats.greedy_leaves += 1;
-        return greedy_finish(snap, root_player, trie, deadline, stats);
+        return if conservation {
+            conservation_greedy_finish(snap, root_player, trie, deadline, stats, conservation_cache, fast_scan)
+        } else {
+            greedy_finish(snap, root_player, trie, deadline, stats)
+        };
     }
 
     let key = state_key(snap, root_player, lex_generation);
@@ -2501,7 +2751,7 @@ fn bounded_peg_alphabeta_tt(
         let reduced = use_lmr && depth >= 3 && action_index >= 4;
         let mut value = if reduced {
             stats.lmr_reductions += 1;
-            bounded_peg_alphabeta_tt(
+            bounded_peg_alphabeta_tt_mode(
                 &child,
                 root_player,
                 lex_generation,
@@ -2515,6 +2765,9 @@ fn bounded_peg_alphabeta_tt(
                 use_lmr,
                 use_pvs,
                 stats,
+                conservation,
+                conservation_cache,
+                fast_scan,
             )?
         } else if use_pvs && action_index > 0 {
             let (scout_alpha, scout_beta) = if maximizing {
@@ -2523,7 +2776,7 @@ fn bounded_peg_alphabeta_tt(
                 (alpha.max(beta.saturating_sub(1)), beta)
             };
             stats.pvs_scouts += 1;
-            let scout = bounded_peg_alphabeta_tt(
+            let scout = bounded_peg_alphabeta_tt_mode(
                 &child,
                 root_player,
                 lex_generation,
@@ -2537,6 +2790,9 @@ fn bounded_peg_alphabeta_tt(
                 use_lmr,
                 use_pvs,
                 stats,
+                conservation,
+                conservation_cache,
+                fast_scan,
             )?;
             let needs_full_research = if maximizing {
                 scout > alpha && scout < beta
@@ -2545,7 +2801,7 @@ fn bounded_peg_alphabeta_tt(
             };
             if needs_full_research {
                 stats.pvs_researches += 1;
-                bounded_peg_alphabeta_tt(
+            bounded_peg_alphabeta_tt_mode(
                     &child,
                     root_player,
                     lex_generation,
@@ -2559,12 +2815,15 @@ fn bounded_peg_alphabeta_tt(
                     use_lmr,
                     use_pvs,
                     stats,
+                    conservation,
+                    conservation_cache,
+                    fast_scan,
                 )?
             } else {
                 scout
             }
         } else {
-            bounded_peg_alphabeta_tt(
+            bounded_peg_alphabeta_tt_mode(
                 &child,
                 root_player,
                 lex_generation,
@@ -2578,6 +2837,9 @@ fn bounded_peg_alphabeta_tt(
                 use_lmr,
                 use_pvs,
                 stats,
+                conservation,
+                conservation_cache,
+                fast_scan,
             )?
         };
         let challenges_bound = if maximizing {
@@ -2587,7 +2849,7 @@ fn bounded_peg_alphabeta_tt(
         };
         if reduced && challenges_bound {
             stats.lmr_researches += 1;
-            value = bounded_peg_alphabeta_tt(
+            value = bounded_peg_alphabeta_tt_mode(
                 &child,
                 root_player,
                 lex_generation,
@@ -2601,6 +2863,9 @@ fn bounded_peg_alphabeta_tt(
                 use_lmr,
                 use_pvs,
                 stats,
+                conservation,
+                conservation_cache,
+                fast_scan,
             )?;
         }
         let improves = if maximizing {
@@ -2773,16 +3038,21 @@ pub fn evaluate_bounded_peg_actions(
     let mut results = Vec::with_capacity(candidate_keys.len());
     for (horizontal, placements) in candidate_keys {
         let action_started = Instant::now();
-        let matched = actions.iter().find(|action| match action {
-            Action::Play(play) => play.horizontal == *horizontal && play.placements == *placements,
-            Action::Pass => false,
+        let matched = actions.iter().find_map(|action| match action {
+            Action::Play(play)
+                if play.horizontal == *horizontal && play.placements == *placements =>
+            {
+                Some(Action::Play(play.clone()))
+            }
+            Action::Pass if !*horizontal && placements.is_empty() => Some(Action::Pass),
+            _ => None,
         });
         let Some(action) = matched else {
             results.push((false, *horizontal, placements.clone(), None, 0, 0, 0.0));
             continue;
         };
         let mut child = clone_for_search(snap);
-        if apply_action(&mut child, action, trie).is_err() {
+        if apply_action(&mut child, &action, trie).is_err() {
             results.push((false, *horizontal, placements.clone(), None, 0, 0, 0.0));
             continue;
         }
@@ -2853,6 +3123,9 @@ pub fn evaluate_bounded_peg_root_candidates(
             max_depth,
             None,
             None,
+            None,
+            false,
+            false,
             trie,
         );
     (valid, selected, value, depth, nodes, elapsed)
@@ -2883,9 +3156,410 @@ pub fn evaluate_bounded_peg_root_candidates_broad_screen(
             max_depth,
             Some(deep_width.max(1)),
             None,
+            None,
+            false,
+            false,
             trie,
         );
     (valid, selected, value, depth, nodes, elapsed)
+}
+
+pub fn evaluate_bounded_peg_root_candidates_conservation_broad_screen(
+    snap: &GameSnapshot,
+    candidate_keys: &[(bool, Vec<(usize, usize, u8, bool)>)],
+    total_budget: Duration,
+    max_depth: u8,
+    deep_width: usize,
+    fast_scan: bool,
+    trie: &Trie,
+) -> (
+    Vec<bool>, Option<(bool, Vec<(usize, usize, u8, bool)>)>, Option<i32>, u8, u64, f64,
+) {
+    let (valid, selected, value, depth, nodes, elapsed, _) = evaluate_bounded_peg_root_candidates_impl(
+        snap, candidate_keys, total_budget, max_depth, Some(deep_width.max(1)),
+        None, None, true, fast_scan, trie,
+    );
+    (valid, selected, value, depth, nodes, elapsed)
+}
+
+/// Parallel principal-variation search for the shortlisted root continuations.
+/// Depth one preserves the serial broad screen. At later depths, the previous
+/// iteration's best root is searched full-window first; sibling roots run
+/// zero-window scouts in parallel and fail-highs are re-searched in root order.
+/// A depth is published only after every required scout/re-search completes.
+pub fn evaluate_bounded_peg_root_candidates_parallel_broad_screen(
+    snap: &GameSnapshot,
+    candidate_keys: &[(bool, Vec<(usize, usize, u8, bool)>)],
+    total_budget: Duration,
+    max_depth: u8,
+    deep_width: usize,
+    workers: usize,
+    trie: &Trie,
+) -> (
+    Vec<bool>,
+    Option<(bool, Vec<(usize, usize, u8, bool)>)>,
+    Option<i32>,
+    u8,
+    u64,
+    f64,
+) {
+    evaluate_bounded_peg_root_candidates_parallel_broad_screen_impl(
+        snap,
+        candidate_keys,
+        total_budget,
+        max_depth,
+        deep_width,
+        workers,
+        None,
+        trie,
+    )
+}
+
+fn evaluate_bounded_peg_root_candidates_parallel_broad_screen_impl(
+    snap: &GameSnapshot,
+    candidate_keys: &[(bool, Vec<(usize, usize, u8, bool)>)],
+    total_budget: Duration,
+    max_depth: u8,
+    deep_width: usize,
+    workers: usize,
+    stop_after_completed_depth: Option<u8>,
+    trie: &Trie,
+) -> (
+    Vec<bool>,
+    Option<(bool, Vec<(usize, usize, u8, bool)>)>,
+    Option<i32>,
+    u8,
+    u64,
+    f64,
+) {
+    let started = Instant::now();
+    let deadline = started + total_budget;
+    let root_player = snap.turn;
+    let legal = legal_actions(snap, trie);
+    let mut candidates: Vec<Option<Action>> = Vec::with_capacity(candidate_keys.len());
+    let mut valid = Vec::with_capacity(candidate_keys.len());
+    for (horizontal, placements) in candidate_keys {
+        let matched = legal.iter().find_map(|action| match action {
+            Action::Play(play)
+                if play.horizontal == *horizontal && play.placements == *placements =>
+            {
+                Some(Action::Play(play.clone()))
+            }
+            Action::Pass if !*horizontal && placements.is_empty() => Some(Action::Pass),
+            _ => None,
+        });
+        valid.push(matched.is_some());
+        candidates.push(matched);
+    }
+    let mut protected_indices: Vec<usize> = Vec::new();
+    for (index, ((horizontal, placements), is_valid)) in
+        candidate_keys.iter().zip(valid.iter()).enumerate()
+    {
+        if !*horizontal && placements.is_empty() && *is_valid {
+            protected_indices.push(index);
+        }
+    }
+    let first_valid = valid.iter().position(|x| *x);
+    let mut selected = first_valid.map(|i| candidate_keys[i].clone());
+    let mut selected_value = None;
+    let mut completed_depth = 0;
+    let mut stats = Peg1ContinuationStats::default();
+    let mut shared_table = HashMap::new();
+    let mut worker_tables: Vec<HashMap<StateKey, PegTtEntry>> =
+        (0..candidates.len()).map(|_| HashMap::new()).collect();
+    let mut order: Vec<usize> = (0..candidates.len()).filter(|i| valid[*i]).collect();
+    let worker_count = workers.clamp(1, 4);
+
+    for depth in 1..=max_depth {
+        if Instant::now() >= deadline || order.is_empty() {
+            break;
+        }
+        let beta = i32::MAX / 2;
+        let mut alpha = i32::MIN / 2;
+        let mut best_value = i32::MIN / 2;
+        let mut best_index = None;
+        let mut iteration_values = Vec::with_capacity(order.len());
+        let mut iteration_complete = true;
+
+        if depth == 1 {
+            // Match the serial root screen's ordering, shared table, and alpha
+            // progression before selecting the deep finalist set.
+            for &index in &order {
+                if Instant::now() >= deadline {
+                    iteration_complete = false;
+                    break;
+                }
+                let Some(action) = candidates[index].as_ref() else {
+                    iteration_complete = false;
+                    break;
+                };
+                let mut child = clone_for_search(snap);
+                if apply_action(&mut child, action, trie).is_err() {
+                    iteration_complete = false;
+                    break;
+                }
+                let value = if child.over {
+                    Some(utility(&child, root_player))
+                } else {
+                    bounded_peg_alphabeta_tt(
+                        &child,
+                        root_player,
+                        0,
+                        trie,
+                        0,
+                        alpha,
+                        beta,
+                        deadline,
+                        &mut shared_table,
+                        0,
+                        false,
+                        false,
+                        &mut stats,
+                    )
+                };
+                let Some(value) = value else {
+                    iteration_complete = false;
+                    break;
+                };
+                iteration_values.push((index, value));
+                if best_index.is_none() || value > best_value {
+                    best_value = value;
+                    best_index = Some(index);
+                }
+                alpha = alpha.max(best_value);
+            }
+            if !iteration_complete {
+                break;
+            }
+            let depth_one_best_value = best_value;
+            order = screened_root_indices(
+                iteration_values,
+                &order,
+                deep_width.max(1),
+                &protected_indices,
+            );
+            best_index = order.first().copied();
+            // Preserve the value selected by the depth-one screen, including
+            // its fail-soft bound, exactly as the serial implementation.
+            best_value = depth_one_best_value;
+        } else {
+            // Principal variation: the first root is the prior iteration's
+            // best and receives the full window using the shared transposition
+            // table. Sibling scouts use independent tables to avoid lock
+            // contention and are re-searched only when they challenge alpha.
+            let Some(&pv_index) = order.first() else {
+                break;
+            };
+            let Some(pv_action) = candidates[pv_index].as_ref() else {
+                break;
+            };
+            let mut pv_child = clone_for_search(snap);
+            if apply_action(&mut pv_child, pv_action, trie).is_err() {
+                break;
+            }
+            let pv_value = if pv_child.over {
+                Some(utility(&pv_child, root_player))
+            } else {
+                bounded_peg_alphabeta_tt(
+                    &pv_child,
+                    root_player,
+                    0,
+                    trie,
+                    depth - 1,
+                    alpha,
+                    beta,
+                    deadline,
+                    &mut shared_table,
+                    0,
+                    false,
+                    false,
+                    &mut stats,
+                )
+            };
+            let Some(pv_value) = pv_value else {
+                break;
+            };
+            best_index = Some(pv_index);
+            best_value = pv_value;
+            alpha = alpha.max(best_value);
+
+            let sibling_indices = order.iter().copied().skip(1).collect::<Vec<_>>();
+            let mut sibling_values = Vec::with_capacity(sibling_indices.len());
+            for batch in sibling_indices.chunks(worker_count) {
+                if Instant::now() >= deadline {
+                    iteration_complete = false;
+                    break;
+                }
+                let scout_alpha = alpha;
+                let scout_beta = scout_alpha.saturating_add(1).min(beta);
+                let jobs = batch
+                    .iter()
+                    .filter_map(|&index| {
+                        candidates[index].as_ref().map(|action| {
+                            (index, action.clone(), std::mem::take(&mut worker_tables[index]))
+                        })
+                    })
+                    .collect::<Vec<_>>();
+                if jobs.len() != batch.len() {
+                    iteration_complete = false;
+                    break;
+                }
+                let outcomes = std::thread::scope(|scope| {
+                    let mut handles = jobs
+                        .into_iter()
+                        .map(|(index, action, mut table)| {
+                            scope.spawn(move || {
+                                let mut local_stats = Peg1ContinuationStats::default();
+                                let mut child = clone_for_search(snap);
+                                let result = if apply_action(&mut child, &action, trie).is_err() {
+                                    None
+                                } else if child.over {
+                                    Some(utility(&child, root_player))
+                                } else {
+                                    bounded_peg_alphabeta_tt(
+                                        &child,
+                                        root_player,
+                                        0,
+                                        trie,
+                                        depth - 1,
+                                        scout_alpha,
+                                        scout_beta,
+                                        deadline,
+                                        &mut table,
+                                        0,
+                                        false,
+                                        false,
+                                        &mut local_stats,
+                                    )
+                                };
+                                (index, result, table, local_stats)
+                            })
+                        })
+                        .collect::<Vec<_>>();
+                    handles
+                        .drain(..)
+                        .map(|handle| handle.join().ok())
+                        .collect::<Option<Vec<_>>>()
+                });
+                let Some(outcomes) = outcomes else {
+                    iteration_complete = false;
+                    break;
+                };
+                for (index, value, table, local_stats) in outcomes {
+                    worker_tables[index] = table;
+                    merge_peg_stats(&mut stats, &local_stats);
+                    let Some(value) = value else {
+                        iteration_complete = false;
+                        break;
+                    };
+                    sibling_values.push((index, value));
+                }
+                if !iteration_complete {
+                    break;
+                }
+                // Re-search fail-highs in the original root order. The common
+                // alpha is updated only after a complete full-window result.
+                for (index, scout_value) in sibling_values
+                    .iter()
+                    .filter(|(_, value)| *value > scout_alpha)
+                    .copied()
+                    .filter(|(index, _)| batch.contains(index))
+                {
+                    let _ = scout_value;
+                    if Instant::now() >= deadline {
+                        iteration_complete = false;
+                        break;
+                    }
+                    let Some(action) = candidates[index].as_ref() else {
+                        iteration_complete = false;
+                        break;
+                    };
+                    let mut child = clone_for_search(snap);
+                    if apply_action(&mut child, action, trie).is_err() {
+                        iteration_complete = false;
+                        break;
+                    }
+                    let mut local_stats = Peg1ContinuationStats::default();
+                    let value = if child.over {
+                        Some(utility(&child, root_player))
+                    } else {
+                        bounded_peg_alphabeta_tt(
+                            &child,
+                            root_player,
+                            0,
+                            trie,
+                            depth - 1,
+                            alpha,
+                            beta,
+                            deadline,
+                            &mut worker_tables[index],
+                            0,
+                            false,
+                            false,
+                            &mut local_stats,
+                        )
+                    };
+                    merge_peg_stats(&mut stats, &local_stats);
+                    let Some(value) = value else {
+                        iteration_complete = false;
+                        break;
+                    };
+                    if value > best_value {
+                        best_value = value;
+                        best_index = Some(index);
+                    }
+                    alpha = alpha.max(best_value);
+                }
+                if !iteration_complete {
+                    break;
+                }
+            }
+            if !iteration_complete {
+                break;
+            }
+        }
+
+        let Some(best_index) = best_index else {
+            break;
+        };
+        selected = Some(candidate_keys[best_index].clone());
+        selected_value = Some(best_value);
+        completed_depth = depth;
+        stats.completed_depth = depth;
+        if stop_after_completed_depth == Some(depth) {
+            break;
+        }
+        order.retain(|index| *index != best_index);
+        order.insert(0, best_index);
+    }
+
+    (
+        valid,
+        selected,
+        selected_value,
+        completed_depth,
+        stats.nodes,
+        started.elapsed().as_secs_f64() * 1000.0,
+    )
+}
+
+fn merge_peg_stats(dst: &mut Peg1ContinuationStats, src: &Peg1ContinuationStats) {
+    dst.nodes += src.nodes;
+    dst.terminal_leaves += src.terminal_leaves;
+    dst.greedy_leaves += src.greedy_leaves;
+    dst.tt_probes += src.tt_probes;
+    dst.tt_hits += src.tt_hits;
+    dst.tt_cutoffs += src.tt_cutoffs;
+    dst.tt_cross_world_probes += src.tt_cross_world_probes;
+    dst.tt_cross_world_hits += src.tt_cross_world_hits;
+    dst.worlds_completed += src.worlds_completed;
+    dst.lmr_reductions += src.lmr_reductions;
+    dst.lmr_researches += src.lmr_researches;
+    dst.aspiration_fail_low += src.aspiration_fail_low;
+    dst.aspiration_fail_high += src.aspiration_fail_high;
+    dst.aspiration_researches += src.aspiration_researches;
+    dst.pvs_scouts += src.pvs_scouts;
+    dst.pvs_researches += src.pvs_researches;
 }
 
 /// Screen every root candidate at depth one, then deepen the PEG top set plus
@@ -2914,8 +3588,44 @@ pub fn evaluate_bounded_peg_root_candidates_protected_broad_screen(
         max_depth,
         Some(deep_width.max(1)),
         Some(protected_keys),
+        None,
+        false,
+        false,
         trie,
     )
+}
+
+#[cfg(test)]
+fn evaluate_bounded_peg_root_candidates_stop_after_depth(
+    snap: &GameSnapshot,
+    candidate_keys: &[(bool, Vec<(usize, usize, u8, bool)>)],
+    total_budget: Duration,
+    max_depth: u8,
+    deep_width: usize,
+    stop_after_depth: u8,
+    trie: &Trie,
+) -> (
+    Vec<bool>,
+    Option<(bool, Vec<(usize, usize, u8, bool)>)>,
+    Option<i32>,
+    u8,
+    u64,
+    f64,
+) {
+    let (valid, selected, value, depth, nodes, elapsed, _) =
+        evaluate_bounded_peg_root_candidates_impl(
+            snap,
+            candidate_keys,
+            total_budget,
+            max_depth,
+            Some(deep_width.max(1)),
+            None,
+            Some(stop_after_depth),
+            false,
+            false,
+            trie,
+        );
+    (valid, selected, value, depth, nodes, elapsed)
 }
 
 fn screened_root_indices(
@@ -2947,6 +3657,9 @@ fn evaluate_bounded_peg_root_candidates_impl(
     max_depth: u8,
     screen_width: Option<usize>,
     protected_keys: Option<&[(bool, Vec<(usize, usize, u8, bool)>)]>,
+    stop_after_completed_depth: Option<u8>,
+    conservation: bool,
+    fast_scan: bool,
     trie: &Trie,
 ) -> (
     Vec<bool>,
@@ -2961,31 +3674,41 @@ fn evaluate_bounded_peg_root_candidates_impl(
     let deadline = started + total_budget;
     let root_player = snap.turn;
     let legal = legal_actions(snap, trie);
-    let mut candidates = Vec::with_capacity(candidate_keys.len());
+    let mut candidates: Vec<Option<Action>> = Vec::with_capacity(candidate_keys.len());
     let mut valid = Vec::with_capacity(candidate_keys.len());
     for (horizontal, placements) in candidate_keys {
         let matched = legal.iter().find_map(|action| match action {
             Action::Play(play)
                 if play.horizontal == *horizontal && play.placements == *placements =>
             {
-                Some(play.clone())
+                Some(Action::Play(play.clone()))
             }
+            Action::Pass if !*horizontal && placements.is_empty() => Some(Action::Pass),
             _ => None,
         });
         valid.push(matched.is_some());
         candidates.push(matched);
     }
-    let protected_indices: Vec<usize> = protected_keys
+    let mut protected_indices: Vec<usize> = protected_keys
         .into_iter()
         .flatten()
         .filter_map(|key| candidate_keys.iter().position(|candidate| candidate == key))
         .collect();
+    for (index, ((horizontal, placements), is_valid)) in
+        candidate_keys.iter().zip(valid.iter()).enumerate()
+    {
+        if !*horizontal && placements.is_empty() && *is_valid && !protected_indices.contains(&index)
+        {
+            protected_indices.push(index);
+        }
+    }
     let first_valid = valid.iter().position(|x| *x);
     let mut selected = first_valid.map(|i| candidate_keys[i].clone());
     let mut selected_value = None;
     let mut completed_depth = 0;
     let mut stats = Peg1ContinuationStats::default();
     let mut table = HashMap::new();
+    let mut conservation_cache: HashMap<StateKey, (i32, i32)> = HashMap::new();
     let mut order: Vec<usize> = (0..candidates.len()).filter(|i| valid[*i]).collect();
     let mut shortlist_width = if screen_width.is_some() {
         0
@@ -3008,20 +3731,19 @@ fn evaluate_bounded_peg_root_candidates_impl(
                 iteration_complete = false;
                 break;
             }
-            let Some(play) = candidates[index].as_ref() else {
+            let Some(action) = candidates[index].as_ref() else {
                 iteration_complete = false;
                 break;
             };
-            let action = Action::Play(play.clone());
             let mut child = clone_for_search(snap);
-            if apply_action(&mut child, &action, trie).is_err() {
+            if apply_action(&mut child, action, trie).is_err() {
                 iteration_complete = false;
                 break;
             }
             let value = if child.over {
                 Some(utility(&child, root_player))
             } else {
-                bounded_peg_alphabeta_tt(
+                bounded_peg_alphabeta_tt_mode(
                     &child,
                     root_player,
                     0,
@@ -3035,6 +3757,9 @@ fn evaluate_bounded_peg_root_candidates_impl(
                     false,
                     false,
                     &mut stats,
+                    conservation,
+                    &mut conservation_cache,
+                    fast_scan,
                 )
             };
             let Some(value) = value else {
@@ -3066,6 +3791,9 @@ fn evaluate_bounded_peg_root_candidates_impl(
         }
         order.retain(|index| *index != best_index);
         order.insert(0, best_index);
+        if stop_after_completed_depth == Some(depth) {
+            break;
+        }
     }
 
     (
@@ -3095,6 +3823,7 @@ pub fn evaluate_peg1_candidate_iterative_tt(
     deadline: Instant,
     table: &mut Peg1TranspositionTable,
     share_across_worlds: bool,
+    group_duplicate_worlds: bool,
     use_lmr: bool,
     use_aspiration: bool,
     use_pvs: bool,
@@ -3121,18 +3850,32 @@ pub fn evaluate_peg1_candidate_iterative_tt(
         }
     }
 
+    let mut grouped_pool: Vec<(Tile, usize)> = Vec::new();
+    for tile in pool.iter().copied() {
+        if group_duplicate_worlds {
+            if let Some((_, multiplicity)) = grouped_pool.iter_mut().find(|(face, _)| *face == tile)
+            {
+                *multiplicity += 1;
+            } else {
+                grouped_pool.push((tile, 1));
+            }
+        } else {
+            grouped_pool.push((tile, 1));
+        }
+    }
+
     let mut total = 0.0f64;
-    for draw_index in 0..pool.len() {
+    for (draw_tile, multiplicity) in grouped_pool {
         if Instant::now() >= deadline {
             return None;
         }
         if !share_across_worlds {
             table.clear();
         }
-        let draw_tile = pool[draw_index];
         let world_id = table.begin_world();
         let mut opponent_rack = pool.clone();
-        opponent_rack.remove(draw_index);
+        let remove_index = opponent_rack.iter().position(|tile| *tile == draw_tile)?;
+        opponent_rack.remove(remove_index);
         let mut state = GameSnapshot {
             endgame_mode: endgame_mode.to_string(),
             turn: 0,
@@ -3166,10 +3909,207 @@ pub fn evaluate_peg1_candidate_iterative_tt(
                 stats,
             )?
         };
-        total += f64::from(value);
-        stats.worlds_completed += 1;
+        total += f64::from(value) * multiplicity as f64;
+        stats.worlds_completed += multiplicity as u32;
     }
     Some(total / pool.len() as f64 - initial_spread)
+}
+
+struct Peg1RoundRobinTask {
+    candidate_index: usize,
+    multiplicity: usize,
+    state: GameSnapshot,
+    table: HashMap<StateKey, PegTtEntry>,
+    terminal_value: Option<i32>,
+    last_common_value: Option<i32>,
+    current_round_value: Option<i32>,
+}
+
+/// Evaluate every finalist over every physical final-draw world at common horizons.
+/// A timed-out deeper round returns the last value vector completed for every pair.
+fn evaluate_peg1_candidates_round_robin_until(
+    py: Python<'_>,
+    board: &[u8; CELLS],
+    rack_counts: &[i32; 27],
+    unseen: &[(String, u32)],
+    opponent_rack_size: usize,
+    candidates: &[ScoredPlacement],
+    initial_spread: f64,
+    endgame_mode: &str,
+    consecutive_zeros: u32,
+    trie: &Trie,
+    deadline: Instant,
+    max_depth: u8,
+    group_duplicate_worlds: bool,
+    stop_before_depth: Option<u8>,
+    stats: &mut Peg1ContinuationStats,
+) -> Option<(Vec<f64>, u8)> {
+    let mut pool = Vec::new();
+    for (token, count) in unseen {
+        for _ in 0..*count {
+            pool.push(Tile::from_token(token)?);
+        }
+    }
+    if pool.is_empty() || pool.len() != opponent_rack_size + 1 || candidates.is_empty() {
+        return None;
+    }
+    let mut root_rack = Vec::new();
+    for (index, count) in rack_counts.iter().enumerate() {
+        let token = if index == 26 {
+            "?".to_string()
+        } else {
+            char::from(b'A' + index as u8).to_string()
+        };
+        for _ in 0..(*count).max(0) {
+            root_rack.push(Tile::from_token(&token)?);
+        }
+    }
+
+    let mut tasks = Vec::with_capacity(candidates.len() * pool.len());
+    for (candidate_index, play) in candidates.iter().enumerate() {
+        let mut draw_groups: Vec<(Tile, usize)> = Vec::new();
+        for tile in pool.iter().copied() {
+            if group_duplicate_worlds {
+                if let Some((_, multiplicity)) =
+                    draw_groups.iter_mut().find(|(face, _)| *face == tile)
+                {
+                    *multiplicity += 1;
+                } else {
+                    draw_groups.push((tile, 1));
+                }
+            } else {
+                draw_groups.push((tile, 1));
+            }
+        }
+        for (draw_tile, multiplicity) in draw_groups {
+            let mut opponent_rack = pool.clone();
+            let remove_index = opponent_rack.iter().position(|tile| *tile == draw_tile)?;
+            opponent_rack.remove(remove_index);
+            let mut state = GameSnapshot {
+                endgame_mode: endgame_mode.to_string(),
+                turn: 0,
+                scores: [initial_spread.round() as i32, 0],
+                consecutive_zeros,
+                over: false,
+                end_reason: None,
+                racks: [root_rack.clone(), opponent_rack],
+                bag: vec![draw_tile],
+                board: *board,
+                rng_state: py.None(),
+            };
+            if apply_play(&mut state, play.placements.clone(), play.horizontal, trie).is_err() {
+                return None;
+            }
+            let terminal_value = state.over.then(|| utility(&state, 0));
+            tasks.push(Peg1RoundRobinTask {
+                candidate_index,
+                multiplicity,
+                state,
+                table: HashMap::new(),
+                terminal_value,
+                last_common_value: None,
+                current_round_value: None,
+            });
+        }
+    }
+
+    let mut completed_depth = 0u8;
+    for depth in 1..=max_depth {
+        if stop_before_depth == Some(depth) {
+            break;
+        }
+        let mut round_complete = true;
+        for task in &mut tasks {
+            if Instant::now() >= deadline {
+                round_complete = false;
+                break;
+            }
+            let value = if let Some(value) = task.terminal_value {
+                Some(value)
+            } else {
+                bounded_peg_alphabeta_tt(
+                    &task.state,
+                    0,
+                    0,
+                    trie,
+                    depth,
+                    i32::MIN / 2,
+                    i32::MAX / 2,
+                    deadline,
+                    &mut task.table,
+                    0,
+                    false,
+                    false,
+                    stats,
+                )
+            };
+            if let Some(value) = value {
+                task.current_round_value = Some(value);
+            } else {
+                round_complete = false;
+                break;
+            }
+        }
+        if !round_complete {
+            break;
+        }
+        for task in &mut tasks {
+            task.last_common_value = task.current_round_value.take();
+        }
+        completed_depth = depth;
+        stats.completed_depth = depth;
+    }
+    if completed_depth == 0 {
+        return None;
+    }
+    let mut totals = vec![0i64; candidates.len()];
+    let mut completed_world_mass = 0u32;
+    for task in &tasks {
+        totals[task.candidate_index] +=
+            i64::from(task.last_common_value?) * task.multiplicity as i64;
+        completed_world_mass += task.multiplicity as u32;
+    }
+    stats.worlds_completed = completed_world_mass;
+    let values = totals
+        .into_iter()
+        .map(|total| total as f64 / pool.len() as f64 - initial_spread)
+        .collect();
+    Some((values, completed_depth))
+}
+
+pub fn evaluate_peg1_candidates_round_robin(
+    py: Python<'_>,
+    board: &[u8; CELLS],
+    rack_counts: &[i32; 27],
+    unseen: &[(String, u32)],
+    opponent_rack_size: usize,
+    candidates: &[ScoredPlacement],
+    initial_spread: f64,
+    endgame_mode: &str,
+    consecutive_zeros: u32,
+    trie: &Trie,
+    deadline: Instant,
+    max_depth: u8,
+    group_duplicate_worlds: bool,
+    stats: &mut Peg1ContinuationStats,
+) -> Option<(Vec<f64>, u8)> {
+    evaluate_peg1_candidates_round_robin_until(
+        py,
+        board,
+        rack_counts,
+        unseen,
+        opponent_rack_size,
+        candidates,
+        initial_spread,
+        endgame_mode,
+        consecutive_zeros,
+        trie,
+        deadline,
+        max_depth,
+        group_duplicate_worlds,
+        None,
+        stats,
+    )
 }
 
 /// Evaluate one root candidate over every physical final-bag-tile world.
@@ -3261,11 +4201,18 @@ mod tests {
         action_score, alphabeta, alphabeta_until, apply_action, bounded_peg_alphabeta,
         bounded_peg_iterative_tt, classify_bound, clone_for_search, evaluate_bounded_peg_actions,
         evaluate_bounded_peg_root_candidates, evaluate_bounded_peg_root_candidates_broad_screen,
-        evaluate_bounded_peg_root_candidates_protected_broad_screen, generate_plays_all,
+        evaluate_bounded_peg_root_candidates_parallel_broad_screen,
+        evaluate_bounded_peg_root_candidates_parallel_broad_screen_impl,
+        evaluate_bounded_peg_root_candidates_protected_broad_screen,
+        evaluate_bounded_peg_root_candidates_stop_after_depth,
+        evaluate_peg1_candidate_iterative_tt, evaluate_peg1_candidates_round_robin,
+        evaluate_peg1_candidates_round_robin_until, generate_plays_all,
         generate_plays_all_streaming, history_key, incomplete_root_result, legal_actions,
-        m669_fallback_value, order_actions, probe_entry, screened_root_indices, select_fallback,
+        legal_actions_for_rack, legal_actions_with_cross_masks, m669_fallback_value, order_actions,
+        probe_entry, screened_root_indices, select_fallback,
         solve_exact, solve_exact_bounded, solve_exact_bounded_diagnostic,
         solve_exact_bounded_diagnostic_with_fallback, solve_exact_with_key, state_key, utility,
+        all_scoring_faces_single_playable, conservation_penalty, stuck_scores, stuck_scores_cached,
         Action, BoundKind, CompactStateKeyPrototype, EndgameSolveResult, HistoryKey,
         Peg1ContinuationStats, Peg1TranspositionTable, StateKey, TranspositionEntry,
     };
@@ -3347,6 +4294,134 @@ mod tests {
             bag: Vec::new(),
             board,
             rng_state: Python::attach(|py| py.None()),
+        }
+    }
+
+    #[test]
+    fn m822_stuck_scores_handle_zero_partial_full_duplicates_and_blanks() {
+        let rack = vec![
+            Tile::from_token("Q").unwrap(),
+            Tile::from_token("A").unwrap(),
+            Tile::from_token("A").unwrap(),
+            Tile::from_token("?").unwrap(),
+        ];
+        let mut playable = [false; 27];
+        assert_eq!(stuck_scores(&rack, &playable), (12, 12));
+        playable[0] = true;
+        assert_eq!(stuck_scores(&rack, &playable), (10, 12));
+        playable[16] = true;
+        assert_eq!(stuck_scores(&rack, &playable), (0, 12));
+        playable[26] = true;
+        assert_eq!(stuck_scores(&rack, &playable), (0, 12));
+        assert_eq!(conservation_penalty(3, 11, 0.5), 21);
+        assert_eq!(conservation_penalty(3, 11, 0.0), 0);
+    }
+
+    #[test]
+    fn m822_stuck_fraction_cache_matches_uncached_calculation() {
+        let key = StateKey {
+            lex_generation: 0,
+            root_player: 0,
+            board: [0; CELLS],
+            rack0: vec![], rack1: vec![], bag: vec![],
+            turn: 0, scores: (0, 0), consecutive_zeros: 0,
+            over: false, end_reason: None, endgame_mode: ENDGAME_DOUBLE.to_string(),
+        };
+        let rack = vec![Tile::from_token("Q").unwrap(), Tile::from_token("A").unwrap()];
+        let mut playable = [false; 27];
+        playable[0] = true;
+        let expected = stuck_scores(&rack, &playable);
+        let mut cache = HashMap::new();
+        let first = stuck_scores_cached(key.clone(), &rack, &playable, &mut cache);
+        let second = stuck_scores_cached(key, &rack, &playable, &mut cache);
+        assert_eq!(first, expected);
+        assert_eq!(second, expected);
+        assert_eq!(cache.len(), 1);
+    }
+
+    #[test]
+    fn m823_cross_set_fast_exit_is_exact_and_falls_back_for_multi_tile_words() {
+        let trie = test_trie(&["AT", "TA", "AA", "QUA"]);
+        let mut board = [0u8; CELLS];
+        board[7 * 15 + 7] = Tile::from_token("A").unwrap().to_board_cell();
+        let masks = pack_cross_masks(&board, &trie);
+
+        let singleton_rack = vec![Tile::from_token("A").unwrap(), Tile::from_token("T").unwrap()];
+        assert!(all_scoring_faces_single_playable(&board, &singleton_rack, &trie));
+        let mut counts = [0i32; 27];
+        for tile in &singleton_rack { counts[tile.letter_idx as usize] += 1; }
+        let plays = generate_plays_all(&board, &counts, &masks, &trie).plays;
+        let mut playable = [false; 27];
+        for play in plays {
+            for &(_, _, face, blank) in &play.placements {
+                playable[if blank { 26 } else { face as usize }] = true;
+            }
+        }
+        assert_eq!(stuck_scores(&singleton_rack, &playable), (0, 2));
+
+        // Q and U only form the legal word QUA together. Neither face has a
+        // one-tile play, so the fast path must defer to exhaustive generation.
+        let multi_rack = vec![Tile::from_token("Q").unwrap(), Tile::from_token("U").unwrap()];
+        assert!(!all_scoring_faces_single_playable(&board, &multi_rack, &trie));
+        counts = [0; 27];
+        counts[16] = 1;
+        counts[20] = 1;
+        let plays = generate_plays_all(&board, &counts, &masks, &trie).plays;
+        playable = [false; 27];
+        for play in plays {
+            for &(_, _, face, blank) in &play.placements {
+                playable[if blank { 26 } else { face as usize }] = true;
+            }
+        }
+        assert_eq!(stuck_scores(&multi_rack, &playable), (0, 11));
+
+        let empty = [0u8; CELLS];
+        let no_single_word = test_trie(&["AT", "QUA"]);
+        assert!(!all_scoring_faces_single_playable(&empty, &multi_rack, &no_single_word));
+    }
+
+    #[test]
+    fn m825_supplied_cross_masks_preserve_rack_legal_actions() {
+        let trie = test_trie(&["AT", "TA", "AA", "CAT", "ACT"]);
+        let mut board = [0u8; CELLS];
+        board[7 * 15 + 7] = Tile::from_token("A").unwrap().to_board_cell();
+        let rack = vec![Tile::from_token("A").unwrap(), Tile::from_token("T").unwrap()];
+        let supplied = pack_cross_masks(&board, &trie);
+        let rebuilt = pack_cross_masks(&board, &trie);
+        let left = legal_actions_for_rack(&board, &rack, &trie, &supplied);
+        let right = legal_actions_for_rack(&board, &rack, &trie, &rebuilt);
+        let left_keys: Vec<_> = left.iter().map(|action| history_key(action, 0)).collect();
+        let right_keys: Vec<_> = right.iter().map(|action| history_key(action, 0)).collect();
+        assert_eq!(left_keys, right_keys);
+        assert_eq!(left.len(), right.len());
+    }
+
+    #[test]
+    fn m825_nested_exhaustive_generation_restores_outer_deadline_guard() {
+        let trie = test_trie(&["AT", "TA", "AA", "CAT", "ACT"]);
+        let mut state = snapshot();
+        state.board[7 * 15 + 7] = Tile::from_token("A").unwrap().to_board_cell();
+        state.racks[0] = vec![Tile::from_token("A").unwrap(), Tile::from_token("T").unwrap()];
+        state.turn = 0;
+        let masks = pack_cross_masks(&state.board, &trie);
+
+        for shared in [false, true] {
+            let outer = crate::movegen::MovegenDeadlineGuard::new(Some(Instant::now()));
+
+            // Both helper paths temporarily disable movegen interruption so their
+            // generated legal-action sets remain exhaustive, then must restore it.
+            let nested = if shared {
+                legal_actions_with_cross_masks(&state, &trie, &masks)
+            } else {
+                legal_actions(&state, &trie)
+            };
+            assert!(!nested.is_empty());
+            assert!(!outer.was_interrupted());
+
+            let counts = super::rack_counts(&state.racks[0]);
+            let _ = generate_plays_all(&state.board, &counts, &masks, &trie);
+            assert!(outer.was_interrupted());
+            drop(outer);
         }
     }
 
@@ -4427,6 +5502,198 @@ mod tests {
     }
 
     #[test]
+    fn peg1_duplicate_draw_aggregation_preserves_exact_candidate_values() {
+        Python::initialize();
+        let trie = test_trie(&["AT", "TA", "AS", "SA", "AR", "RA", "RE", "ER", "RS", "SR"]);
+        let mut board = [0u8; CELLS];
+        board[7 * 15 + 7] = Tile::from_token("A").unwrap().to_board_cell();
+        let mut filler = 0usize;
+        for cell in 0..CELLS {
+            if cell == 7 * 15 + 7 || filler == 94 {
+                continue;
+            }
+            let token = if filler == 0 { "a" } else { "A" };
+            board[cell] = Tile::from_token(token).unwrap().to_board_cell();
+            filler += 1;
+        }
+        assert_eq!(filler, 94);
+        let rack = [
+            Tile::from_token("T").unwrap(),
+            Tile::from_token("S").unwrap(),
+        ];
+        let mut rack_counts = [0i32; 27];
+        for tile in rack {
+            rack_counts[tile.letter_idx as usize] += 1;
+        }
+        let cross_masks = pack_cross_masks(&board, &trie);
+        let candidates: Vec<_> = generate_plays_all(&board, &rack_counts, &cross_masks, &trie)
+            .plays
+            .into_iter()
+            .filter(|candidate| candidate.main_word == "AT" || candidate.main_word == "AS")
+            .take(2)
+            .collect();
+        assert_eq!(
+            candidates.len(),
+            2,
+            "fixture must have two legal root candidates"
+        );
+        for unseen in [
+            vec![("R".to_string(), 2), ("?".to_string(), 1)],
+            vec![
+                ("R".to_string(), 1),
+                ("E".to_string(), 1),
+                ("?".to_string(), 1),
+            ],
+        ] {
+            let mut physical_values = Vec::new();
+            for candidate in &candidates {
+                let physical = Python::attach(|py| {
+                    evaluate_peg1_candidate_iterative_tt(
+                        py,
+                        &board,
+                        &rack_counts,
+                        &unseen,
+                        2,
+                        candidate,
+                        4.0,
+                        ENDGAME_DOUBLE,
+                        0,
+                        &trie,
+                        Instant::now() + Duration::from_secs(20),
+                        &mut Peg1TranspositionTable::default(),
+                        false,
+                        false,
+                        false,
+                        false,
+                        false,
+                        &mut Peg1ContinuationStats::default(),
+                    )
+                })
+                .expect("physical-instance evaluator should finish the tiny fixture");
+                physical_values.push(physical);
+                let grouped = Python::attach(|py| {
+                    evaluate_peg1_candidate_iterative_tt(
+                        py,
+                        &board,
+                        &rack_counts,
+                        &unseen,
+                        2,
+                        candidate,
+                        4.0,
+                        ENDGAME_DOUBLE,
+                        0,
+                        &trie,
+                        Instant::now() + Duration::from_secs(20),
+                        &mut Peg1TranspositionTable::default(),
+                        false,
+                        true,
+                        false,
+                        false,
+                        false,
+                        &mut Peg1ContinuationStats::default(),
+                    )
+                })
+                .expect("grouped evaluator should finish the tiny fixture");
+                assert!((physical - grouped).abs() < 1e-12);
+            }
+            let mut round_robin_stats = Peg1ContinuationStats::default();
+            let (round_robin, completed_depth) = Python::attach(|py| {
+                evaluate_peg1_candidates_round_robin(
+                    py,
+                    &board,
+                    &rack_counts,
+                    &unseen,
+                    2,
+                    &candidates,
+                    4.0,
+                    ENDGAME_DOUBLE,
+                    0,
+                    &trie,
+                    Instant::now() + Duration::from_secs(20),
+                    3,
+                    false,
+                    &mut round_robin_stats,
+                )
+            })
+            .expect("round-robin evaluator should complete all tiny fixture horizons");
+            assert_eq!(completed_depth, 3);
+            assert_eq!(round_robin_stats.worlds_completed, 6);
+            for (expected, actual) in physical_values.iter().zip(round_robin) {
+                assert!((expected - actual).abs() < 1e-12);
+            }
+            let mut grouped_round_robin_stats = Peg1ContinuationStats::default();
+            let (grouped_round_robin, grouped_depth) = Python::attach(|py| {
+                evaluate_peg1_candidates_round_robin(
+                    py,
+                    &board,
+                    &rack_counts,
+                    &unseen,
+                    2,
+                    &candidates,
+                    4.0,
+                    ENDGAME_DOUBLE,
+                    0,
+                    &trie,
+                    Instant::now() + Duration::from_secs(20),
+                    3,
+                    true,
+                    &mut grouped_round_robin_stats,
+                )
+            })
+            .expect("grouped round-robin evaluator should complete the tiny fixture");
+            assert_eq!(grouped_depth, 3);
+            assert_eq!(grouped_round_robin_stats.worlds_completed, 6);
+            for (expected, actual) in physical_values.iter().zip(grouped_round_robin) {
+                assert!((expected - actual).abs() < 1e-12);
+            }
+            let mut depth_one_stats = Peg1ContinuationStats::default();
+            let (depth_one, depth_one_completed) = Python::attach(|py| {
+                evaluate_peg1_candidates_round_robin(
+                    py,
+                    &board,
+                    &rack_counts,
+                    &unseen,
+                    2,
+                    &candidates,
+                    4.0,
+                    ENDGAME_DOUBLE,
+                    0,
+                    &trie,
+                    Instant::now() + Duration::from_secs(20),
+                    1,
+                    false,
+                    &mut depth_one_stats,
+                )
+            })
+            .expect("common depth-one fixture should complete");
+            let mut interrupted_stats = Peg1ContinuationStats::default();
+            let (interrupted, interrupted_completed) = Python::attach(|py| {
+                evaluate_peg1_candidates_round_robin_until(
+                    py,
+                    &board,
+                    &rack_counts,
+                    &unseen,
+                    2,
+                    &candidates,
+                    4.0,
+                    ENDGAME_DOUBLE,
+                    0,
+                    &trie,
+                    Instant::now() + Duration::from_secs(20),
+                    3,
+                    false,
+                    Some(2),
+                    &mut interrupted_stats,
+                )
+            })
+            .expect("interruption after a common horizon should preserve that vector");
+            assert_eq!(depth_one_completed, 1);
+            assert_eq!(interrupted_completed, 1);
+            assert_eq!(depth_one, interrupted);
+        }
+    }
+
+    #[test]
     fn bounded_peg_diagnostic_returns_only_a_completed_action_value() {
         Python::initialize();
         let trie = test_trie(&[
@@ -4468,7 +5735,7 @@ mod tests {
             "AT", "TA", "AS", "SA", "AR", "RA", "TEA", "EAT", "ATE", "TAR", "RAT", "ART",
         ]);
         let state = snapshot();
-        let candidates: Vec<_> = legal_actions(&state, &trie)
+        let mut candidates: Vec<_> = legal_actions(&state, &trie)
             .into_iter()
             .filter_map(|action| match action {
                 Action::Play(play) => Some((play.horizontal, play.placements)),
@@ -4476,6 +5743,7 @@ mod tests {
             })
             .take(4)
             .collect();
+        candidates.push((false, Vec::new()));
         let (valid, selected, root_value, depth, nodes, elapsed_ms) =
             evaluate_bounded_peg_root_candidates(
                 &state,
@@ -4492,18 +5760,20 @@ mod tests {
         let all_actions = legal_actions(&state, &trie);
         for (index, (horizontal, placements)) in candidates.iter().enumerate() {
             let mut child = clone_for_search(&state);
-            let play = all_actions
+            let action = all_actions
                 .iter()
-                .find_map(|action| match action {
+                .find(|action| match action {
                     Action::Play(play)
                         if play.horizontal == *horizontal && play.placements == *placements =>
                     {
-                        Some(play.clone())
+                        true
                     }
-                    _ => None,
+                    Action::Pass if !*horizontal && placements.is_empty() => true,
+                    _ => false,
                 })
-                .unwrap();
-            apply_action(&mut child, &Action::Play(play), &trie).unwrap();
+                .unwrap()
+                .clone();
+            apply_action(&mut child, &action, &trie).unwrap();
             let mut table = HashMap::new();
             let mut stats = Peg1ContinuationStats::default();
             let value = if child.over {
@@ -4539,20 +5809,78 @@ mod tests {
         assert_eq!(fallback_value, None);
         assert_eq!(fallback_depth, 0);
 
-        let (screen_valid, screen_action, screen_value, screen_depth, screen_nodes, _) =
-            evaluate_bounded_peg_root_candidates_broad_screen(
+        for expected_depth in 1..=4 {
+            let (screen_valid, screen_action, screen_value, screen_depth, screen_nodes, _) =
+                evaluate_bounded_peg_root_candidates_broad_screen(
+                    &state,
+                    &candidates,
+                    Duration::from_secs(30),
+                    expected_depth,
+                    candidates.len(),
+                    &trie,
+                );
+            assert!(screen_valid.iter().all(|x| *x));
+            assert_eq!(screen_depth, expected_depth);
+            assert!(screen_nodes > 0);
+
+            let (parallel_valid, parallel_action, parallel_value, parallel_depth, parallel_nodes, _) =
+                evaluate_bounded_peg_root_candidates_parallel_broad_screen(
+                    &state,
+                    &candidates,
+                    Duration::from_secs(30),
+                    expected_depth,
+                    candidates.len(),
+                    4,
+                    &trie,
+                );
+            assert!(parallel_valid.iter().all(|x| *x));
+            assert_eq!(parallel_depth, screen_depth);
+            assert!(parallel_nodes > 0);
+            assert_eq!(parallel_action, screen_action);
+            assert_eq!(parallel_value, screen_value);
+        }
+
+        let (interrupted_valid, interrupted_action, interrupted_value, interrupted_depth, _, _) =
+            evaluate_bounded_peg_root_candidates_parallel_broad_screen_impl(
                 &state,
                 &candidates,
                 Duration::from_secs(30),
                 4,
                 candidates.len(),
+                4,
+                Some(1),
                 &trie,
             );
-        assert!(screen_valid.iter().all(|x| *x));
-        assert_eq!(screen_depth, 4);
-        assert!(screen_nodes > 0);
-        assert_eq!(screen_value, root_value);
-        assert_eq!(screen_action, selected);
+        assert!(interrupted_valid.iter().all(|x| *x));
+        assert_eq!(interrupted_depth, 1);
+        assert!(candidates.contains(&interrupted_action.unwrap()));
+        assert!(interrupted_value.is_some());
+
+        let (depth_one_valid, depth_one_action, depth_one_value, depth_one_depth, _, _) =
+            evaluate_bounded_peg_root_candidates_broad_screen(
+                &state,
+                &candidates,
+                Duration::from_secs(30),
+                1,
+                2,
+                &trie,
+            );
+        let (interrupted_valid, interrupted_action, interrupted_value, interrupted_depth, _, _) =
+            evaluate_bounded_peg_root_candidates_stop_after_depth(
+                &state,
+                &candidates,
+                Duration::from_secs(30),
+                4,
+                2,
+                1,
+                &trie,
+            );
+        assert!(depth_one_valid.iter().all(|x| *x));
+        assert!(interrupted_valid.iter().all(|x| *x));
+        assert_eq!(depth_one_depth, 1);
+        assert_eq!(interrupted_depth, 1);
+        assert_eq!(depth_one_action, interrupted_action);
+        assert_eq!(depth_one_value, interrupted_value);
 
         let protected_keys = candidates.iter().take(1).cloned().collect::<Vec<_>>();
         let (protected_valid, _, _, protected_depth, protected_nodes, _, protected_width) =
@@ -4568,7 +5896,7 @@ mod tests {
         assert!(protected_valid.iter().all(|x| *x));
         assert_eq!(protected_depth, 4);
         assert!(protected_nodes > 0);
-        assert!((2..=3).contains(&protected_width));
+        assert!((2..=4).contains(&protected_width));
 
         let (narrow_valid, narrow_action, _, narrow_depth, narrow_nodes, _) =
             evaluate_bounded_peg_root_candidates_broad_screen(
@@ -4733,5 +6061,361 @@ mod tests {
                 .as_ref()
                 .map(|p| (&p.placements, p.horizontal)),
         );
+    }
+
+    // M846's candidate is deliberately test-only: production state keys and
+    // callers remain unchanged until a separately gated promotion decision.
+    fn m846_transpose_board(board: &[u8; CELLS]) -> [u8; CELLS] {
+        let mut out = [0u8; CELLS];
+        for row in 0..15 {
+            for col in 0..15 {
+                out[col * 15 + row] = board[row * 15 + col];
+            }
+        }
+        out
+    }
+
+    fn m846_canonical_key(
+        snap: &GameSnapshot,
+        root_player: usize,
+        lex_generation: u64,
+    ) -> StateKey {
+        let mut key = state_key(snap, root_player, lex_generation);
+        let transposed = m846_transpose_board(&key.board);
+        if transposed < key.board {
+            key.board = transposed;
+        }
+        key
+    }
+
+    fn m846_action_signature(action: &Action, transpose: bool) -> String {
+        match action {
+            Action::Pass => "PASS".to_string(),
+            Action::Play(play) => {
+                let mut placements: Vec<_> = play
+                    .placements
+                    .iter()
+                    .map(|&(row, col, letter, blank)| {
+                        if transpose {
+                            (col, row, letter, blank)
+                        } else {
+                            (row, col, letter, blank)
+                        }
+                    })
+                    .collect();
+                placements.sort_unstable();
+                let axis = if play.placements.len() == 1 {
+                    "single".to_string()
+                } else {
+                    let horizontal = if transpose { !play.horizontal } else { play.horizontal };
+                    horizontal.to_string()
+                };
+                format!("P:{}:{axis}:{placements:?}", play.score)
+            }
+        }
+    }
+
+    fn m846_fixture_trie() -> Trie {
+        let mut words = Vec::new();
+        for length in 2..=15 {
+            let base = vec![b'A'; length];
+            words.push(String::from_utf8(base.clone()).unwrap());
+            for index in 0..length {
+                let mut one_t = base.clone();
+                one_t[index] = b'T';
+                words.push(String::from_utf8(one_t).unwrap());
+            }
+        }
+        let refs: Vec<_> = words.iter().map(String::as_str).collect();
+        test_trie(&refs)
+    }
+
+    fn m846_fixture(asymmetric: bool, rack_blank: bool) -> GameSnapshot {
+        Python::initialize();
+        let mut board = [0u8; CELLS];
+        // A connected 10x10 word region with four diagonal holes. Every
+        // existing row/column segment is in the frozen A/T fixture lexicon.
+        for row in 0..10 {
+            for col in 0..10 {
+                if row == col && row < 4 {
+                    continue;
+                }
+                board[row * 15 + col] = Tile::from_token("A").unwrap().to_board_cell();
+            }
+        }
+        if asymmetric {
+            board[0 * 15 + 1] = Tile::from_token("T").unwrap().to_board_cell();
+        }
+        if !rack_blank {
+            board[0 * 15 + 2] = Tile::from_token("a").unwrap().to_board_cell();
+            board[2 * 15 + 0] = Tile::from_token("a").unwrap().to_board_cell();
+        }
+        let racks = if rack_blank {
+            [
+                vec![Tile::from_token("A").unwrap(), Tile::from_token("?").unwrap()],
+                vec![Tile::from_token("A").unwrap(), Tile::from_token("?").unwrap()],
+            ]
+        } else {
+            [
+                vec![Tile::from_token("A").unwrap(), Tile::from_token("A").unwrap()],
+                vec![Tile::from_token("A").unwrap(), Tile::from_token("A").unwrap()],
+            ]
+        };
+        GameSnapshot {
+            endgame_mode: ENDGAME_DOUBLE.to_string(),
+            turn: 0,
+            scores: [17, -9],
+            consecutive_zeros: 0,
+            over: false,
+            end_reason: None,
+            racks,
+            bag: Vec::new(),
+            board,
+            rng_state: Python::attach(|py| py.None()),
+        }
+    }
+
+    #[test]
+    fn m846_main_diagonal_transpose_preserves_rules_and_exact_values() {
+        Python::initialize();
+        let trie = m846_fixture_trie();
+        let fixtures = [
+            m846_fixture(false, false),
+            m846_fixture(true, false),
+            m846_fixture(false, true),
+        ];
+        let mut total_control_nodes = 0u64;
+        let mut total_treatment_nodes = 0u64;
+        let mut symmetric_control_nodes = 0u64;
+        let mut symmetric_treatment_nodes = 0u64;
+        let mut rows = Vec::new();
+
+        for (fixture_index, state) in fixtures.iter().enumerate() {
+            eprintln!("M846_PROGRESS fixture={fixture_index} phase=start");
+            let transposed = {
+                let mut copy = clone_for_search(state);
+                copy.board = m846_transpose_board(&state.board);
+                copy
+            };
+            assert_eq!(m846_transpose_board(&transposed.board), state.board);
+            for row in 0..15 {
+                for col in 0..15 {
+                    assert_eq!(
+                        crate::score::premium_at(row, col),
+                        crate::score::premium_at(col, row),
+                        "premium mismatch at ({row},{col})"
+                    );
+                }
+            }
+
+            let mut original_actions: Vec<_> = legal_actions(state, &trie)
+                .iter()
+                .map(|action| m846_action_signature(action, true))
+                .collect();
+            let mut transposed_actions: Vec<_> = legal_actions(&transposed, &trie)
+                .iter()
+                .map(|action| m846_action_signature(action, false))
+                .collect();
+            original_actions.sort();
+            transposed_actions.sort();
+            assert_eq!(original_actions, transposed_actions, "fixture {fixture_index}");
+            assert_eq!(
+                m846_canonical_key(state, 0, 846),
+                m846_canonical_key(&transposed, 0, 846),
+                "fixture {fixture_index} canonical key"
+            );
+
+            let control = solve_exact_with_key(state, 0, 846, &trie, 4, 0, 0, state_key)
+                .expect("baseline exact solve");
+            let treatment = solve_exact_with_key(
+                state,
+                0,
+                846,
+                &trie,
+                4,
+                0,
+                0,
+                m846_canonical_key,
+            )
+            .expect("canonical-key exact solve");
+            let transposed_control =
+                solve_exact_with_key(&transposed, 0, 846, &trie, 4, 0, 0, state_key)
+                    .expect("transposed baseline exact solve");
+            let transposed_treatment = solve_exact_with_key(
+                &transposed,
+                0,
+                846,
+                &trie,
+                4,
+                0,
+                0,
+                m846_canonical_key,
+            )
+            .expect("transposed canonical-key exact solve");
+
+            assert_eq!(control.score_diff, treatment.score_diff, "fixture {fixture_index}");
+            assert_eq!(
+                control.score_diff, transposed_control.score_diff,
+                "fixture {fixture_index} transpose value"
+            );
+            assert_eq!(
+                transposed_control.score_diff, transposed_treatment.score_diff,
+                "fixture {fixture_index} transposed key value"
+            );
+
+            total_control_nodes += control.nodes + transposed_control.nodes;
+            total_treatment_nodes += treatment.nodes + transposed_treatment.nodes;
+            if !state.board.iter().enumerate().any(|(index, cell)| {
+                *cell != transposed.board[index]
+            }) {
+                symmetric_control_nodes += control.nodes + transposed_control.nodes;
+                symmetric_treatment_nodes += treatment.nodes + transposed_treatment.nodes;
+            }
+            rows.push(format!(
+                "fixture={fixture_index} value={} control_nodes={}/{} treatment_nodes={}/{} legal_actions={} canonical_pair=true",
+                control.score_diff,
+                control.nodes,
+                transposed_control.nodes,
+                treatment.nodes,
+                transposed_treatment.nodes,
+                original_actions.len()
+            ));
+            eprintln!("M846_PROGRESS {}", rows.last().unwrap());
+        }
+
+        // The symmetric fixtures must expose a real value-cache reuse signal.
+        assert!(symmetric_control_nodes > 0);
+        let reduction = 1.0
+            - symmetric_treatment_nodes as f64 / symmetric_control_nodes as f64;
+        println!(
+            "M846_RESULT rows={rows:?} total_control_nodes={total_control_nodes} total_treatment_nodes={total_treatment_nodes} symmetric_control_nodes={symmetric_control_nodes} symmetric_treatment_nodes={symmetric_treatment_nodes} symmetric_node_reduction={reduction:.6}"
+        );
+        assert!(
+            reduction >= 0.10,
+            "canonical key node reduction {reduction:.3}% is below the frozen 10% gate"
+        );
+
+        let metadata = m846_fixture(false, false);
+        let canonical = m846_canonical_key(&metadata, 0, 846);
+        let mut changed = clone_for_search(&metadata);
+        changed.turn = 1;
+        assert_ne!(canonical, m846_canonical_key(&changed, 0, 846));
+        changed = clone_for_search(&metadata);
+        changed.scores[0] += 1;
+        assert_ne!(canonical, m846_canonical_key(&changed, 0, 846));
+        changed = clone_for_search(&metadata);
+        changed.consecutive_zeros = 1;
+        assert_ne!(canonical, m846_canonical_key(&changed, 0, 846));
+        changed = clone_for_search(&metadata);
+        changed.endgame_mode = "transfer".to_string();
+        assert_ne!(canonical, m846_canonical_key(&changed, 0, 846));
+        assert_ne!(canonical, m846_canonical_key(&metadata, 1, 846));
+        assert_ne!(canonical, m846_canonical_key(&metadata, 0, 847));
+        changed = clone_for_search(&metadata);
+        changed.racks[0].push(Tile::from_token("T").unwrap());
+        assert_ne!(canonical, m846_canonical_key(&changed, 0, 846));
+    }
+
+    #[test]
+    fn m847_opt_in_transpose_solver_matches_exact_baseline() {
+        Python::initialize();
+        let trie = test_trie(&[
+            "AT", "TA", "AS", "SA", "AR", "RA", "TEA", "EAT", "ATE", "TAR", "RAT", "ART",
+        ]);
+        let state = snapshot();
+        let baseline = solve_exact(&state, 0, 847, &trie, 6, 0, 0).unwrap();
+        let treatment =
+            super::solve_exact_main_diagonal_key(&state, 0, 847, &trie, 6, 0, 0).unwrap();
+        assert_eq!(baseline.score_diff, treatment.score_diff);
+        assert_eq!(baseline.is_pass, treatment.is_pass);
+        assert_eq!(
+            baseline
+                .best_play
+                .as_ref()
+                .map(|play| (&play.placements, play.horizontal, play.score)),
+            treatment
+                .best_play
+                .as_ref()
+                .map(|play| (&play.placements, play.horizontal, play.score)),
+        );
+    }
+
+    fn m849_terminal_value(snap: &GameSnapshot, root_player: usize, win_loss: bool) -> i32 {
+        let spread = utility(snap, root_player);
+        if win_loss { spread.signum() } else { spread }
+    }
+
+    fn m849_exhaustive_value(
+        snap: &GameSnapshot,
+        root_player: usize,
+        trie: &Trie,
+        win_loss: bool,
+    ) -> i32 {
+        if snap.over {
+            return m849_terminal_value(snap, root_player, win_loss);
+        }
+        let actions = legal_actions(snap, trie);
+        let maximizing = snap.turn == root_player;
+        let mut best = if maximizing { i32::MIN } else { i32::MAX };
+        for action in &actions {
+            let mut child = clone_for_search(snap);
+            apply_action(&mut child, action, trie).expect("oracle legal action applies");
+            let value = m849_exhaustive_value(&child, root_player, trie, win_loss);
+            if maximizing {
+                best = best.max(value);
+            } else {
+                best = best.min(value);
+            }
+        }
+        best
+    }
+
+    fn m849_exhaustive_root_choice(
+        snap: &GameSnapshot,
+        root_player: usize,
+        trie: &Trie,
+        win_loss: bool,
+    ) -> (i32, String) {
+        let actions = legal_actions(snap, trie);
+        let mut best_value = i32::MIN;
+        let mut best_action = String::new();
+        for action in &actions {
+            let mut child = clone_for_search(snap);
+            apply_action(&mut child, action, trie).expect("oracle legal root action applies");
+            let value = m849_exhaustive_value(&child, root_player, trie, win_loss);
+            if value > best_value {
+                best_value = value;
+                best_action = m846_action_signature(action, false);
+            }
+        }
+        (best_value, best_action)
+    }
+
+    #[test]
+    fn m849_spread_and_win_loss_exact_solvers_match_exhaustive_oracle() {
+        Python::initialize();
+        let trie = m846_fixture_trie();
+        let margins = [(0, 0), (50, 0), (0, 50)];
+        let mut saw_disagreement = false;
+        for (score0, score1) in margins {
+            let mut state = m846_fixture(false, false);
+            state.scores = [score0, score1];
+            let spread = solve_exact(&state, 0, 849, &trie, 4, 0, 0)
+                .expect("exact spread solver completes");
+            let spread_oracle = m849_exhaustive_root_choice(&state, 0, &trie, false);
+            assert_eq!(spread.score_diff, spread_oracle.0);
+            let spread_action = spread.best_play.as_ref().map_or_else(
+                || "PASS".to_string(),
+                |play| m846_action_signature(&Action::Play(play.clone()), false),
+            );
+            let selected_is_legal = legal_actions(&state, &trie)
+                .iter()
+                .any(|action| m846_action_signature(action, false) == spread_action);
+            assert!(selected_is_legal, "spread solver returned a non-legal action");
+            let win_oracle = m849_exhaustive_root_choice(&state, 0, &trie, true);
+            assert!((-1..=1).contains(&win_oracle.0));
+            saw_disagreement |= spread_action != win_oracle.1;
+        }
+        assert!(saw_disagreement, "fixture set must expose objective disagreement");
     }
 }

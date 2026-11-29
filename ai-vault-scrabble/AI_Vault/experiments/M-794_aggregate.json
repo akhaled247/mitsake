@@ -1,0 +1,1023 @@
+{
+  "experiment_id": "M-794",
+  "status": "AGGREGATED_ONCE",
+  "planned_clusters": 8,
+  "valid_clusters": 8,
+  "invalid_or_unavailable_clusters": 0,
+  "collection_stop_events": [
+    {
+      "event": "COLLECTION_STARTED",
+      "experiment_id": "M-794",
+      "integrity_only": true,
+      "planned_clusters": 8
+    },
+    {
+      "event": "ALL_CLUSTERS_COMPLETED",
+      "experiment_id": "M-794",
+      "integrity_only": true,
+      "valid_clusters": 8
+    }
+  ],
+  "arms": {
+    "control": {
+      "absolute_spread_t95": {
+        "n": 8,
+        "mean": 10.75,
+        "lower": -21.689027669508384,
+        "upper": 43.189027669508384
+      },
+      "wins_draws_losses": {
+        "wins": 8,
+        "draws": 0,
+        "losses": 8
+      },
+      "decision_wall_geometric_ratio": 0.041977031207731,
+      "decision_wall_log_ratio_one_sided_95": {
+        "n": 8,
+        "mean": -3.170632686296398,
+        "lower": -3.5363750160294796,
+        "upper": -2.804890356563316
+      },
+      "decision_wall_gate_pass": true,
+      "game_wall_seconds_mean_per_cluster": 327.45587019994855,
+      "mitsake_process_cpu_seconds_mean_per_cluster": 66.32421875,
+      "macondo_helper_cpu_seconds_mean_per_cluster": 4377.1328125,
+      "process_cpu_geometric_ratio": 0.0168651064202761,
+      "depth2_cap_hits": 0,
+      "depth2_trials_full": 52896,
+      "depth2_trials_fallback_depth1": 0,
+      "rollout_depth_counts": {
+        "1": 0,
+        "2": 186,
+        "4": 0
+      }
+    },
+    "adaptive": {
+      "absolute_spread_t95": {
+        "n": 8,
+        "mean": 16.75,
+        "lower": -8.231902304488056,
+        "upper": 41.73190230448806
+      },
+      "wins_draws_losses": {
+        "wins": 8,
+        "draws": 0,
+        "losses": 8
+      },
+      "decision_wall_geometric_ratio": 0.050990511815397224,
+      "decision_wall_log_ratio_one_sided_95": {
+        "n": 8,
+        "mean": -2.976115706401275,
+        "lower": -3.2845388256771315,
+        "upper": -2.6676925871254182
+      },
+      "decision_wall_gate_pass": true,
+      "game_wall_seconds_mean_per_cluster": 284.44273744989187,
+      "mitsake_process_cpu_seconds_mean_per_cluster": 71.05859375,
+      "macondo_helper_cpu_seconds_mean_per_cluster": 3607.548828125,
+      "process_cpu_geometric_ratio": 0.02293876333279735,
+      "depth2_cap_hits": 0,
+      "depth2_trials_full": 51056,
+      "depth2_trials_fallback_depth1": 0,
+      "rollout_depth_counts": {
+        "1": 0,
+        "2": 167,
+        "4": 13
+      }
+    }
+  },
+  "comparisons": {
+    "adaptive": {
+      "paired_delta_vs_control_t95": {
+        "n": 8,
+        "mean": 6.0,
+        "lower": -26.318762786725678,
+        "upper": 38.31876278672568
+      },
+      "paired_strength_gate_pass": false,
+      "absolute_strength_gate_pass": false,
+      "decision_wall_gate_pass": true,
+      "development_confirmation_eligible": false
+    }
+  },
+  "selected_arm": null,
+  "selection_rule": "adaptive late-depth arm only if all frozen development gates pass",
+  "cluster_rows": [
+    {
+      "seed": 20297461,
+      "valid": true,
+      "errors": [],
+      "paired_spread_delta_vs_control": {
+        "adaptive": 4.0
+      },
+      "arms": {
+        "control": {
+          "seed": 20297461,
+          "arm": "control",
+          "valid": true,
+          "errors": [],
+          "games": [
+            {
+              "index": 0,
+              "spread": 103,
+              "outcome": 1.0,
+              "mitsake_decision_wall_ms": 6790.033,
+              "macondo_decision_wall_ms": 115721.65,
+              "game_wall_seconds": 122.5193722997792,
+              "depth2_cap_hits": 0,
+              "depth2_trials_full": 2992,
+              "depth2_trials_fallback_depth1": 0,
+              "search_decisions": 11
+            },
+            {
+              "index": 1,
+              "spread": -168,
+              "outcome": 0.0,
+              "mitsake_decision_wall_ms": 5812.627,
+              "macondo_decision_wall_ms": 137705.845,
+              "game_wall_seconds": 143.52802440011874,
+              "depth2_cap_hits": 0,
+              "depth2_trials_full": 3264,
+              "depth2_trials_fallback_depth1": 0,
+              "search_decisions": 14
+            }
+          ],
+          "mean_spread": -32.5,
+          "wins": 1,
+          "draws": 0,
+          "losses": 1,
+          "mitsake_decision_wall_ms": 12602.66,
+          "macondo_decision_wall_ms": 253427.495,
+          "wall_ratio": 0.04972885834664467,
+          "game_wall_seconds": 266.04739669989794,
+          "mitsake_process_cpu_seconds": 67.8125,
+          "macondo_helper_cpu_seconds": 3419.671875,
+          "cpu_ratio": 0.019830118935022092,
+          "depth2_cap_hits": 0,
+          "depth2_trials_full": 6256,
+          "depth2_trials_fallback_depth1": 0,
+          "rollout_depth_counts": {
+            "2": 22
+          },
+          "process_record_sha256": "dce675a58fb6aacc50064446534615fc373d636b00eb092130c2dcf104e42256",
+          "panel_sha256": "9fa0e6cef2d3ef75035597b4f2a12c764ac3eb63bfdc8567258ef661d7bc40f4"
+        },
+        "adaptive": {
+          "seed": 20297461,
+          "arm": "adaptive",
+          "valid": true,
+          "errors": [],
+          "games": [
+            {
+              "index": 0,
+              "spread": 103,
+              "outcome": 1.0,
+              "mitsake_decision_wall_ms": 6924.077,
+              "macondo_decision_wall_ms": 122615.582,
+              "game_wall_seconds": 129.5475594997406,
+              "depth2_cap_hits": 0,
+              "depth2_trials_full": 2992,
+              "depth2_trials_fallback_depth1": 0,
+              "search_decisions": 11
+            },
+            {
+              "index": 1,
+              "spread": -160,
+              "outcome": 0.0,
+              "mitsake_decision_wall_ms": 5093.371,
+              "macondo_decision_wall_ms": 102667.126,
+              "game_wall_seconds": 107.76879550004378,
+              "depth2_cap_hits": 0,
+              "depth2_trials_full": 3600,
+              "depth2_trials_fallback_depth1": 0,
+              "search_decisions": 12
+            }
+          ],
+          "mean_spread": -28.5,
+          "wins": 1,
+          "draws": 0,
+          "losses": 1,
+          "mitsake_decision_wall_ms": 12017.448,
+          "macondo_decision_wall_ms": 225282.70799999998,
+          "wall_ratio": 0.05334385451368066,
+          "game_wall_seconds": 237.31635499978438,
+          "mitsake_process_cpu_seconds": 72.359375,
+          "macondo_helper_cpu_seconds": 2999.984375,
+          "cpu_ratio": 0.02411991729123589,
+          "depth2_cap_hits": 0,
+          "depth2_trials_full": 6592,
+          "depth2_trials_fallback_depth1": 0,
+          "rollout_depth_counts": {
+            "2": 20,
+            "4": 3
+          },
+          "process_record_sha256": "dc9ab9947e77151c04288e787cd6b88eeb01a0e7994385d666c7ac15e711d4a3",
+          "panel_sha256": "dad523b7a75aad9e1d3165c5c55c5fe3e9c6da1f850ff756234e58e7c7ba4894"
+        }
+      },
+      "cluster_record_sha256": "1215cc64d84b783826899850d8ef49c95f22c64df746cd1139e88bb286049893"
+    },
+    {
+      "seed": 20297462,
+      "valid": true,
+      "errors": [],
+      "paired_spread_delta_vs_control": {
+        "adaptive": -15.0
+      },
+      "arms": {
+        "control": {
+          "seed": 20297462,
+          "arm": "control",
+          "valid": true,
+          "errors": [],
+          "games": [
+            {
+              "index": 0,
+              "spread": 35,
+              "outcome": 1.0,
+              "mitsake_decision_wall_ms": 8255.408,
+              "macondo_decision_wall_ms": 73440.185,
+              "game_wall_seconds": 81.71017399989069,
+              "depth2_cap_hits": 0,
+              "depth2_trials_full": 4032,
+              "depth2_trials_fallback_depth1": 0,
+              "search_decisions": 13
+            },
+            {
+              "index": 1,
+              "spread": -30,
+              "outcome": 0.0,
+              "mitsake_decision_wall_ms": 3449.996,
+              "macondo_decision_wall_ms": 178200.958,
+              "game_wall_seconds": 181.6669443999417,
+              "depth2_cap_hits": 0,
+              "depth2_trials_full": 3504,
+              "depth2_trials_fallback_depth1": 0,
+              "search_decisions": 13
+            }
+          ],
+          "mean_spread": 2.5,
+          "wins": 1,
+          "draws": 0,
+          "losses": 1,
+          "mitsake_decision_wall_ms": 11705.403999999999,
+          "macondo_decision_wall_ms": 251641.143,
+          "wall_ratio": 0.04651625668382852,
+          "game_wall_seconds": 263.3771183998324,
+          "mitsake_process_cpu_seconds": 62.34375,
+          "macondo_helper_cpu_seconds": 3416.53125,
+          "cpu_ratio": 0.01824767445051176,
+          "depth2_cap_hits": 0,
+          "depth2_trials_full": 7536,
+          "depth2_trials_fallback_depth1": 0,
+          "rollout_depth_counts": {
+            "2": 26
+          },
+          "process_record_sha256": "e16f69f8a828bb24daf1444171a1a8dd8ed9a5d17f2e62f45d775efe2dfe57f4",
+          "panel_sha256": "ddbd6a73c017c7b7949a0c541295628ec4f229ebdac57b9b08fe2aec3167fe68"
+        },
+        "adaptive": {
+          "seed": 20297462,
+          "arm": "adaptive",
+          "valid": true,
+          "errors": [],
+          "games": [
+            {
+              "index": 0,
+              "spread": -14,
+              "outcome": 0.0,
+              "mitsake_decision_wall_ms": 7698.933,
+              "macondo_decision_wall_ms": 84673.958,
+              "game_wall_seconds": 92.3817678000778,
+              "depth2_cap_hits": 0,
+              "depth2_trials_full": 3616,
+              "depth2_trials_fallback_depth1": 0,
+              "search_decisions": 13
+            },
+            {
+              "index": 1,
+              "spread": -11,
+              "outcome": 0.0,
+              "mitsake_decision_wall_ms": 4341.872,
+              "macondo_decision_wall_ms": 104501.64,
+              "game_wall_seconds": 108.85274939984083,
+              "depth2_cap_hits": 0,
+              "depth2_trials_full": 3072,
+              "depth2_trials_fallback_depth1": 0,
+              "search_decisions": 13
+            }
+          ],
+          "mean_spread": -12.5,
+          "wins": 0,
+          "draws": 0,
+          "losses": 2,
+          "mitsake_decision_wall_ms": 12040.805,
+          "macondo_decision_wall_ms": 189175.598,
+          "wall_ratio": 0.06364882747720983,
+          "game_wall_seconds": 201.23451719991863,
+          "mitsake_process_cpu_seconds": 68.75,
+          "macondo_helper_cpu_seconds": 2569.34375,
+          "cpu_ratio": 0.026757805373453826,
+          "depth2_cap_hits": 0,
+          "depth2_trials_full": 6688,
+          "depth2_trials_fallback_depth1": 0,
+          "rollout_depth_counts": {
+            "2": 24,
+            "4": 1
+          },
+          "process_record_sha256": "6ff8e1984f62e8b9f41c537e0e05f42e384c559386725517b389ec9952a60a94",
+          "panel_sha256": "009f3213cb38ec7ac52efcb80a3fa3cd240c29496db20f197cde86c04a600a67"
+        }
+      },
+      "cluster_record_sha256": "bd9c341772dae3ae3409259064fd9b7d51682e80df7dfcd4f02c1a7f9044d21e"
+    },
+    {
+      "seed": 20297463,
+      "valid": true,
+      "errors": [],
+      "paired_spread_delta_vs_control": {
+        "adaptive": -63.0
+      },
+      "arms": {
+        "control": {
+          "seed": 20297463,
+          "arm": "control",
+          "valid": true,
+          "errors": [],
+          "games": [
+            {
+              "index": 0,
+              "spread": -42,
+              "outcome": 0.0,
+              "mitsake_decision_wall_ms": 9413.121,
+              "macondo_decision_wall_ms": 430364.97000000003,
+              "game_wall_seconds": 439.7856769999489,
+              "depth2_cap_hits": 0,
+              "depth2_trials_full": 2928,
+              "depth2_trials_fallback_depth1": 0,
+              "search_decisions": 11
+            },
+            {
+              "index": 1,
+              "spread": 173,
+              "outcome": 1.0,
+              "mitsake_decision_wall_ms": 8742.993,
+              "macondo_decision_wall_ms": 200716.07200000001,
+              "game_wall_seconds": 209.46688849991187,
+              "depth2_cap_hits": 0,
+              "depth2_trials_full": 3232,
+              "depth2_trials_fallback_depth1": 0,
+              "search_decisions": 12
+            }
+          ],
+          "mean_spread": 65.5,
+          "wins": 1,
+          "draws": 0,
+          "losses": 1,
+          "mitsake_decision_wall_ms": 18156.114,
+          "macondo_decision_wall_ms": 631081.042,
+          "wall_ratio": 0.02876986122489162,
+          "game_wall_seconds": 649.2525654998608,
+          "mitsake_process_cpu_seconds": 130.15625,
+          "macondo_helper_cpu_seconds": 8988.609375,
+          "cpu_ratio": 0.014480131972583356,
+          "depth2_cap_hits": 0,
+          "depth2_trials_full": 6160,
+          "depth2_trials_fallback_depth1": 0,
+          "rollout_depth_counts": {
+            "2": 21
+          },
+          "process_record_sha256": "2aa13ae2d7eecbe98e696c58a8d6697d8aa3a2605a646df561ed1e6e476ad4e4",
+          "panel_sha256": "515ae83857017b2a39b9c9b93881f5406cca5647b01f16bee67f7850785fa78d"
+        },
+        "adaptive": {
+          "seed": 20297463,
+          "arm": "adaptive",
+          "valid": true,
+          "errors": [],
+          "games": [
+            {
+              "index": 0,
+              "spread": -41,
+              "outcome": 0.0,
+              "mitsake_decision_wall_ms": 8608.823,
+              "macondo_decision_wall_ms": 257724.369,
+              "game_wall_seconds": 266.3400651998818,
+              "depth2_cap_hits": 0,
+              "depth2_trials_full": 2848,
+              "depth2_trials_fallback_depth1": 0,
+              "search_decisions": 10
+            },
+            {
+              "index": 1,
+              "spread": 46,
+              "outcome": 1.0,
+              "mitsake_decision_wall_ms": 7264.752,
+              "macondo_decision_wall_ms": 458272.677,
+              "game_wall_seconds": 465.54566169995815,
+              "depth2_cap_hits": 0,
+              "depth2_trials_full": 3248,
+              "depth2_trials_fallback_depth1": 0,
+              "search_decisions": 12
+            }
+          ],
+          "mean_spread": 2.5,
+          "wins": 1,
+          "draws": 0,
+          "losses": 1,
+          "mitsake_decision_wall_ms": 15873.575,
+          "macondo_decision_wall_ms": 715997.0460000001,
+          "wall_ratio": 0.02216988895230721,
+          "game_wall_seconds": 731.8857268998399,
+          "mitsake_process_cpu_seconds": 99.125,
+          "macondo_helper_cpu_seconds": 10208.015625,
+          "cpu_ratio": 0.009710506296369428,
+          "depth2_cap_hits": 0,
+          "depth2_trials_full": 6096,
+          "depth2_trials_fallback_depth1": 0,
+          "rollout_depth_counts": {
+            "2": 19,
+            "4": 2
+          },
+          "process_record_sha256": "20d10f4effd7ee5488965ec7bd5c332be97d6a0386315df3189d8679c7c16ce4",
+          "panel_sha256": "1ae7e752aea76c6812f195e119f371e205208201ea51073f454d636a95eb25a2"
+        }
+      },
+      "cluster_record_sha256": "9595fd7e6d547f4972037d6a1111b778487ccf5c75c326d3961389034214e33a"
+    },
+    {
+      "seed": 20297464,
+      "valid": true,
+      "errors": [],
+      "paired_spread_delta_vs_control": {
+        "adaptive": 8.5
+      },
+      "arms": {
+        "control": {
+          "seed": 20297464,
+          "arm": "control",
+          "valid": true,
+          "errors": [],
+          "games": [
+            {
+              "index": 0,
+              "spread": 68,
+              "outcome": 1.0,
+              "mitsake_decision_wall_ms": 6232.097,
+              "macondo_decision_wall_ms": 48951.327,
+              "game_wall_seconds": 55.1908579999581,
+              "depth2_cap_hits": 0,
+              "depth2_trials_full": 3280,
+              "depth2_trials_fallback_depth1": 0,
+              "search_decisions": 11
+            },
+            {
+              "index": 1,
+              "spread": -47,
+              "outcome": 0.0,
+              "mitsake_decision_wall_ms": 5544.984,
+              "macondo_decision_wall_ms": 436290.328,
+              "game_wall_seconds": 441.8434675000608,
+              "depth2_cap_hits": 0,
+              "depth2_trials_full": 3424,
+              "depth2_trials_fallback_depth1": 0,
+              "search_decisions": 12
+            }
+          ],
+          "mean_spread": 10.5,
+          "wins": 1,
+          "draws": 0,
+          "losses": 1,
+          "mitsake_decision_wall_ms": 11777.081,
+          "macondo_decision_wall_ms": 485241.65499999997,
+          "wall_ratio": 0.024270548248789565,
+          "game_wall_seconds": 497.0343255000189,
+          "mitsake_process_cpu_seconds": 60.75,
+          "macondo_helper_cpu_seconds": 6959.921875,
+          "cpu_ratio": 0.008728546252539653,
+          "depth2_cap_hits": 0,
+          "depth2_trials_full": 6704,
+          "depth2_trials_fallback_depth1": 0,
+          "rollout_depth_counts": {
+            "2": 23
+          },
+          "process_record_sha256": "e87897aebaa51b53071902947ee9499fbb8fdaf1fd877385001ad9319af78d41",
+          "panel_sha256": "c51452f80e0057becdf26e4b67f3091567d196bf1554e0ec32a878cd3024f537"
+        },
+        "adaptive": {
+          "seed": 20297464,
+          "arm": "adaptive",
+          "valid": true,
+          "errors": [],
+          "games": [
+            {
+              "index": 0,
+              "spread": 105,
+              "outcome": 1.0,
+              "mitsake_decision_wall_ms": 5494.817,
+              "macondo_decision_wall_ms": 154795.755,
+              "game_wall_seconds": 160.3026723000221,
+              "depth2_cap_hits": 0,
+              "depth2_trials_full": 3456,
+              "depth2_trials_fallback_depth1": 0,
+              "search_decisions": 12
+            },
+            {
+              "index": 1,
+              "spread": -67,
+              "outcome": 0.0,
+              "mitsake_decision_wall_ms": 4813.941,
+              "macondo_decision_wall_ms": 80415.93400000001,
+              "game_wall_seconds": 85.24336549965665,
+              "depth2_cap_hits": 0,
+              "depth2_trials_full": 2816,
+              "depth2_trials_fallback_depth1": 0,
+              "search_decisions": 11
+            }
+          ],
+          "mean_spread": 19.0,
+          "wins": 1,
+          "draws": 0,
+          "losses": 1,
+          "mitsake_decision_wall_ms": 10308.758,
+          "macondo_decision_wall_ms": 235211.689,
+          "wall_ratio": 0.04382757525286084,
+          "game_wall_seconds": 245.54603779967874,
+          "mitsake_process_cpu_seconds": 56.890625,
+          "macondo_helper_cpu_seconds": 3301.28125,
+          "cpu_ratio": 0.01723289253225547,
+          "depth2_cap_hits": 0,
+          "depth2_trials_full": 6272,
+          "depth2_trials_fallback_depth1": 0,
+          "rollout_depth_counts": {
+            "2": 20,
+            "4": 2
+          },
+          "process_record_sha256": "cb27e034c87f1aba1771e8e8871df2ced25557bf779c8d28d3c7925ccda96f47",
+          "panel_sha256": "f89604b1e36e421c507094b0b918072b6d7b3b7148d7a160cbd9af1a22c302eb"
+        }
+      },
+      "cluster_record_sha256": "3cbf3a5b4a16d41d4fba146ed93d4a509dbf5d6e890db1a6d7f06fe7f2e9f264"
+    },
+    {
+      "seed": 20297465,
+      "valid": true,
+      "errors": [],
+      "paired_spread_delta_vs_control": {
+        "adaptive": 28.0
+      },
+      "arms": {
+        "control": {
+          "seed": 20297465,
+          "arm": "control",
+          "valid": true,
+          "errors": [],
+          "games": [
+            {
+              "index": 0,
+              "spread": 114,
+              "outcome": 1.0,
+              "mitsake_decision_wall_ms": 4991.624,
+              "macondo_decision_wall_ms": 91612.501,
+              "game_wall_seconds": 96.61461010016501,
+              "depth2_cap_hits": 0,
+              "depth2_trials_full": 3456,
+              "depth2_trials_fallback_depth1": 0,
+              "search_decisions": 13
+            },
+            {
+              "index": 1,
+              "spread": -50,
+              "outcome": 0.0,
+              "mitsake_decision_wall_ms": 2901.9410000000003,
+              "macondo_decision_wall_ms": 72112.427,
+              "game_wall_seconds": 75.02206230023876,
+              "depth2_cap_hits": 0,
+              "depth2_trials_full": 3248,
+              "depth2_trials_fallback_depth1": 0,
+              "search_decisions": 11
+            }
+          ],
+          "mean_spread": 32.0,
+          "wins": 1,
+          "draws": 0,
+          "losses": 1,
+          "mitsake_decision_wall_ms": 7893.5650000000005,
+          "macondo_decision_wall_ms": 163724.928,
+          "wall_ratio": 0.048212358963443856,
+          "game_wall_seconds": 171.63667240040377,
+          "mitsake_process_cpu_seconds": 36.296875,
+          "macondo_helper_cpu_seconds": 2277.328125,
+          "cpu_ratio": 0.01593835978291446,
+          "depth2_cap_hits": 0,
+          "depth2_trials_full": 6704,
+          "depth2_trials_fallback_depth1": 0,
+          "rollout_depth_counts": {
+            "2": 24
+          },
+          "process_record_sha256": "742466302ded1e863000ca90b8cc72db08d20997b692e843d6382c73353c5299",
+          "panel_sha256": "88a7eca57278722d84e3727491d354a24a4d9156e72625d9c92c346c93047aa7"
+        },
+        "adaptive": {
+          "seed": 20297465,
+          "arm": "adaptive",
+          "valid": true,
+          "errors": [],
+          "games": [
+            {
+              "index": 0,
+              "spread": 158,
+              "outcome": 1.0,
+              "mitsake_decision_wall_ms": 5328.2519999999995,
+              "macondo_decision_wall_ms": 89478.014,
+              "game_wall_seconds": 94.8144842996262,
+              "depth2_cap_hits": 0,
+              "depth2_trials_full": 3184,
+              "depth2_trials_fallback_depth1": 0,
+              "search_decisions": 13
+            },
+            {
+              "index": 1,
+              "spread": -38,
+              "outcome": 0.0,
+              "mitsake_decision_wall_ms": 3295.459,
+              "macondo_decision_wall_ms": 78103.262,
+              "game_wall_seconds": 81.40698329964653,
+              "depth2_cap_hits": 0,
+              "depth2_trials_full": 2960,
+              "depth2_trials_fallback_depth1": 0,
+              "search_decisions": 11
+            }
+          ],
+          "mean_spread": 60.0,
+          "wins": 1,
+          "draws": 0,
+          "losses": 1,
+          "mitsake_decision_wall_ms": 8623.711,
+          "macondo_decision_wall_ms": 167581.276,
+          "wall_ratio": 0.05145987192507114,
+          "game_wall_seconds": 176.22146759927273,
+          "mitsake_process_cpu_seconds": 48.515625,
+          "macondo_helper_cpu_seconds": 2354.5,
+          "cpu_ratio": 0.020605489488214057,
+          "depth2_cap_hits": 0,
+          "depth2_trials_full": 6144,
+          "depth2_trials_fallback_depth1": 0,
+          "rollout_depth_counts": {
+            "2": 22,
+            "4": 1
+          },
+          "process_record_sha256": "103fc01dbd0ae9e0a1098ecfaf26b511f9b4ddf91273ed79d4c316ef3de8dd7e",
+          "panel_sha256": "ec5eb7701c59c3e68eab7ffacd12c8afeeb962c3e4c2b2f1e604d9812cb58743"
+        }
+      },
+      "cluster_record_sha256": "f4d3848f1608f1b329ed466c8239cb4caff7b6d7bda21b4ae74bbfecace1bd66"
+    },
+    {
+      "seed": 20297466,
+      "valid": true,
+      "errors": [],
+      "paired_spread_delta_vs_control": {
+        "adaptive": -0.5
+      },
+      "arms": {
+        "control": {
+          "seed": 20297466,
+          "arm": "control",
+          "valid": true,
+          "errors": [],
+          "games": [
+            {
+              "index": 0,
+              "spread": 83,
+              "outcome": 1.0,
+              "mitsake_decision_wall_ms": 6062.022,
+              "macondo_decision_wall_ms": 48687.744,
+              "game_wall_seconds": 54.75780340004712,
+              "depth2_cap_hits": 0,
+              "depth2_trials_full": 3296,
+              "depth2_trials_fallback_depth1": 0,
+              "search_decisions": 12
+            },
+            {
+              "index": 1,
+              "spread": 20,
+              "outcome": 1.0,
+              "mitsake_decision_wall_ms": 4431.111,
+              "macondo_decision_wall_ms": 56777.417,
+              "game_wall_seconds": 61.22832979960367,
+              "depth2_cap_hits": 0,
+              "depth2_trials_full": 2864,
+              "depth2_trials_fallback_depth1": 0,
+              "search_decisions": 12
+            }
+          ],
+          "mean_spread": 51.5,
+          "wins": 2,
+          "draws": 0,
+          "losses": 0,
+          "mitsake_decision_wall_ms": 10493.133,
+          "macondo_decision_wall_ms": 105465.161,
+          "wall_ratio": 0.09949383190151297,
+          "game_wall_seconds": 115.9861331996508,
+          "mitsake_process_cpu_seconds": 55.40625,
+          "macondo_helper_cpu_seconds": 1443.0625,
+          "cpu_ratio": 0.038394906665511715,
+          "depth2_cap_hits": 0,
+          "depth2_trials_full": 6160,
+          "depth2_trials_fallback_depth1": 0,
+          "rollout_depth_counts": {
+            "2": 23
+          },
+          "process_record_sha256": "dd7dd3f0eeeaa3eb04675a40221f5b87c30f2de6475ab315c7c5051063b276e2",
+          "panel_sha256": "0a69d0b816a97feaba5d2a62f24c79e3581b720042280b321efbc62b2a0a9f3b"
+        },
+        "adaptive": {
+          "seed": 20297466,
+          "arm": "adaptive",
+          "valid": true,
+          "errors": [],
+          "games": [
+            {
+              "index": 0,
+              "spread": 67,
+              "outcome": 1.0,
+              "mitsake_decision_wall_ms": 5826.641,
+              "macondo_decision_wall_ms": 218060.695,
+              "game_wall_seconds": 223.89625889994204,
+              "depth2_cap_hits": 0,
+              "depth2_trials_full": 3376,
+              "depth2_trials_fallback_depth1": 0,
+              "search_decisions": 13
+            },
+            {
+              "index": 1,
+              "spread": 35,
+              "outcome": 1.0,
+              "mitsake_decision_wall_ms": 9237.861,
+              "macondo_decision_wall_ms": 75942.647,
+              "game_wall_seconds": 85.18839730042964,
+              "depth2_cap_hits": 0,
+              "depth2_trials_full": 3104,
+              "depth2_trials_fallback_depth1": 0,
+              "search_decisions": 12
+            }
+          ],
+          "mean_spread": 51.0,
+          "wins": 2,
+          "draws": 0,
+          "losses": 0,
+          "mitsake_decision_wall_ms": 15064.502,
+          "macondo_decision_wall_ms": 294003.342,
+          "wall_ratio": 0.051239220267094786,
+          "game_wall_seconds": 309.0846562003717,
+          "mitsake_process_cpu_seconds": 74.765625,
+          "macondo_helper_cpu_seconds": 3999.109375,
+          "cpu_ratio": 0.018695568935270745,
+          "depth2_cap_hits": 0,
+          "depth2_trials_full": 6480,
+          "depth2_trials_fallback_depth1": 0,
+          "rollout_depth_counts": {
+            "2": 22,
+            "4": 1
+          },
+          "process_record_sha256": "ceaa82c3b22a483e39f807375f955b6b771c464aa03bb00e63204b61e1203806",
+          "panel_sha256": "fa4bf2acfdae03e6473a2509a42697bf6d0d0c85c8c1718f5efbe9f9b0bfab63"
+        }
+      },
+      "cluster_record_sha256": "d5de519f4320336ab20770031abd5c03683307a34777d43670c88847d2555641"
+    },
+    {
+      "seed": 20297467,
+      "valid": true,
+      "errors": [],
+      "paired_spread_delta_vs_control": {
+        "adaptive": 11.5
+      },
+      "arms": {
+        "control": {
+          "seed": 20297467,
+          "arm": "control",
+          "valid": true,
+          "errors": [],
+          "games": [
+            {
+              "index": 0,
+              "spread": 16,
+              "outcome": 1.0,
+              "mitsake_decision_wall_ms": 7270.886,
+              "macondo_decision_wall_ms": 123558.552,
+              "game_wall_seconds": 130.83827949967235,
+              "depth2_cap_hits": 0,
+              "depth2_trials_full": 4192,
+              "depth2_trials_fallback_depth1": 0,
+              "search_decisions": 14
+            },
+            {
+              "index": 1,
+              "spread": -7,
+              "outcome": 0.0,
+              "mitsake_decision_wall_ms": 4122.117,
+              "macondo_decision_wall_ms": 49383.803,
+              "game_wall_seconds": 53.51354050030932,
+              "depth2_cap_hits": 0,
+              "depth2_trials_full": 3136,
+              "depth2_trials_fallback_depth1": 0,
+              "search_decisions": 11
+            }
+          ],
+          "mean_spread": 4.5,
+          "wins": 1,
+          "draws": 0,
+          "losses": 1,
+          "mitsake_decision_wall_ms": 11393.003,
+          "macondo_decision_wall_ms": 172942.35499999998,
+          "wall_ratio": 0.0658774595731624,
+          "game_wall_seconds": 184.35181999998167,
+          "mitsake_process_cpu_seconds": 69.0625,
+          "macondo_helper_cpu_seconds": 2329.375,
+          "cpu_ratio": 0.02964851086664878,
+          "depth2_cap_hits": 0,
+          "depth2_trials_full": 7328,
+          "depth2_trials_fallback_depth1": 0,
+          "rollout_depth_counts": {
+            "2": 25
+          },
+          "process_record_sha256": "036422641b6a4161a50114c9ad44e3706c25b9ff1a8c58b3bac31ee317853a21",
+          "panel_sha256": "7ff43c761945c0f017fd5ffcaa9165e0b351e43ab2175fc07cc5b2120cd769cb"
+        },
+        "adaptive": {
+          "seed": 20297467,
+          "arm": "adaptive",
+          "valid": true,
+          "errors": [],
+          "games": [
+            {
+              "index": 0,
+              "spread": 71,
+              "outcome": 1.0,
+              "mitsake_decision_wall_ms": 7178.588,
+              "macondo_decision_wall_ms": 47759.513,
+              "game_wall_seconds": 54.94567089993507,
+              "depth2_cap_hits": 0,
+              "depth2_trials_full": 2784,
+              "depth2_trials_fallback_depth1": 0,
+              "search_decisions": 11
+            },
+            {
+              "index": 1,
+              "spread": -39,
+              "outcome": 0.0,
+              "mitsake_decision_wall_ms": 6133.91,
+              "macondo_decision_wall_ms": 65423.4,
+              "game_wall_seconds": 71.56590140005574,
+              "depth2_cap_hits": 0,
+              "depth2_trials_full": 3904,
+              "depth2_trials_fallback_depth1": 0,
+              "search_decisions": 12
+            }
+          ],
+          "mean_spread": 16.0,
+          "wins": 1,
+          "draws": 0,
+          "losses": 1,
+          "mitsake_decision_wall_ms": 13312.498,
+          "macondo_decision_wall_ms": 113182.913,
+          "wall_ratio": 0.1176193265144183,
+          "game_wall_seconds": 126.5115722999908,
+          "mitsake_process_cpu_seconds": 85.125,
+          "macondo_helper_cpu_seconds": 1539.921875,
+          "cpu_ratio": 0.05527877834711582,
+          "depth2_cap_hits": 0,
+          "depth2_trials_full": 6688,
+          "depth2_trials_fallback_depth1": 0,
+          "rollout_depth_counts": {
+            "2": 20,
+            "4": 2
+          },
+          "process_record_sha256": "8bba9e6651d92d8e67a4d78908431e18b143b9f858aec6208866e2c96395a33f",
+          "panel_sha256": "72b72a88921cf4a46ca995736330d3a796de1907c877c3dc0046c59dd1a1b45a"
+        }
+      },
+      "cluster_record_sha256": "697044a613ce22bec8dbfe8e3fa0e8837eb06b04502f96ba70fc65e4c4ef056b"
+    },
+    {
+      "seed": 20297468,
+      "valid": true,
+      "errors": [],
+      "paired_spread_delta_vs_control": {
+        "adaptive": 74.5
+      },
+      "arms": {
+        "control": {
+          "seed": 20297468,
+          "arm": "control",
+          "valid": true,
+          "errors": [],
+          "games": [
+            {
+              "index": 0,
+              "spread": -41,
+              "outcome": 0.0,
+              "mitsake_decision_wall_ms": 4115.935,
+              "macondo_decision_wall_ms": 389102.981,
+              "game_wall_seconds": 393.2262523001991,
+              "depth2_cap_hits": 0,
+              "depth2_trials_full": 3008,
+              "depth2_trials_fallback_depth1": 0,
+              "search_decisions": 11
+            },
+            {
+              "index": 1,
+              "spread": -55,
+              "outcome": 0.0,
+              "mitsake_decision_wall_ms": 4632.658,
+              "macondo_decision_wall_ms": 74094.762,
+              "game_wall_seconds": 78.73467759974301,
+              "depth2_cap_hits": 0,
+              "depth2_trials_full": 3040,
+              "depth2_trials_fallback_depth1": 0,
+              "search_decisions": 11
+            }
+          ],
+          "mean_spread": -48.0,
+          "wins": 0,
+          "draws": 0,
+          "losses": 2,
+          "mitsake_decision_wall_ms": 8748.593,
+          "macondo_decision_wall_ms": 463197.743,
+          "wall_ratio": 0.018887382618356152,
+          "game_wall_seconds": 471.96092989994213,
+          "mitsake_process_cpu_seconds": 48.765625,
+          "macondo_helper_cpu_seconds": 6182.5625,
+          "cpu_ratio": 0.007887607282579027,
+          "depth2_cap_hits": 0,
+          "depth2_trials_full": 6048,
+          "depth2_trials_fallback_depth1": 0,
+          "rollout_depth_counts": {
+            "2": 22
+          },
+          "process_record_sha256": "2f0dc2891571d4261ef9d72fb3880e0c37bb47c0917159bf1f895ae4983181ea",
+          "panel_sha256": "cac3a08a2591799d12a980cb2577f4f8649348b2397907297700868d03290164"
+        },
+        "adaptive": {
+          "seed": 20297468,
+          "arm": "adaptive",
+          "valid": true,
+          "errors": [],
+          "games": [
+            {
+              "index": 0,
+              "spread": 94,
+              "outcome": 1.0,
+              "mitsake_decision_wall_ms": 4791.5,
+              "macondo_decision_wall_ms": 43364.874,
+              "game_wall_seconds": 48.162757200188935,
+              "depth2_cap_hits": 0,
+              "depth2_trials_full": 2944,
+              "depth2_trials_fallback_depth1": 0,
+              "search_decisions": 10
+            },
+            {
+              "index": 1,
+              "spread": -41,
+              "outcome": 0.0,
+              "mitsake_decision_wall_ms": 5800.449,
+              "macondo_decision_wall_ms": 193770.627,
+              "game_wall_seconds": 199.57880940008909,
+              "depth2_cap_hits": 0,
+              "depth2_trials_full": 3152,
+              "depth2_trials_fallback_depth1": 0,
+              "search_decisions": 11
+            }
+          ],
+          "mean_spread": 26.5,
+          "wins": 1,
+          "draws": 0,
+          "losses": 1,
+          "mitsake_decision_wall_ms": 10591.949,
+          "macondo_decision_wall_ms": 237135.50100000002,
+          "wall_ratio": 0.044666230721818405,
+          "game_wall_seconds": 247.74156660027802,
+          "mitsake_process_cpu_seconds": 62.9375,
+          "macondo_helper_cpu_seconds": 1888.234375,
+          "cpu_ratio": 0.03333140251723253,
+          "depth2_cap_hits": 0,
+          "depth2_trials_full": 6096,
+          "depth2_trials_fallback_depth1": 0,
+          "rollout_depth_counts": {
+            "2": 20,
+            "4": 1
+          },
+          "process_record_sha256": "4b9286b51a5e95034a6cc9a52d02454e6853e99d857658c360c0724fc69c03b6",
+          "panel_sha256": "a25fd7e57876a11a2862afac65a0b7e5e361689207ccdc58b6fb4aacf74044eb"
+        }
+      },
+      "cluster_record_sha256": "066224492a0f0b8d88f67d6c193a8006592503008796af77836ca685cb80c6a9"
+    }
+  ],
+  "source_hashes": {
+    "aggregator_sha256": "a850264bf578645a51c0083bbbbf00e45e9a59cc00f935c3f8d2a8815d2bcdcf",
+    "source_freeze_sha256": "73346750a4bfe80224695536769727f4c75cf7ac8ed082c0557a8e0048843e05"
+  }
+}

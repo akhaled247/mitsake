@@ -41,10 +41,10 @@ use pyo3::exceptions::PyValueError;
 use pyo3::prelude::*;
 use pyo3::types::PyBytes;
 use score::{beats_incumbent, placement_scored_play, ScoredPlacement};
-use std::sync::Mutex;
+use std::sync::{Arc, Mutex};
 use trie::Trie;
 
-static TRIE: Mutex<Option<Trie>> = Mutex::new(None);
+static TRIE: Mutex<Option<Arc<Trie>>> = Mutex::new(None);
 static KWG: Mutex<Option<Kwg>> = Mutex::new(None);
 static GADDAG: Mutex<Option<WideKwg>> = Mutex::new(None);
 
@@ -177,7 +177,7 @@ fn init_trie(trie_bytes: &Bound<'_, PyBytes>) -> PyResult<()> {
     let mut slot = TRIE
         .lock()
         .map_err(|_| PyValueError::new_err("trie lock poisoned"))?;
-    *slot = Some(trie);
+    *slot = Some(Arc::new(trie));
     TRIE_GENERATION.fetch_add(1, Ordering::SeqCst);
     Ok(())
 }
@@ -196,6 +196,13 @@ fn nwl23_klv2_loaded() -> PyResult<bool> {
 #[pyfunction]
 fn clear_nwl23_klv2() -> PyResult<()> {
     klv2::clear_klv2();
+    Ok(())
+}
+
+#[cfg(feature = "klv2-lookup-profile")]
+#[pyfunction]
+fn set_nwl23_stack_lookup(enabled: bool) -> PyResult<()> {
+    klv2::set_stack_lookup_enabled(enabled);
     Ok(())
 }
 
@@ -1091,8 +1098,7 @@ fn softmax_action_probabilities_shared_superrack(
                             + 1.0;
                         maxima[rack_index] = value;
                     } else {
-                        sums[rack_index] +=
-                            ((value - maxima[rack_index]) / temperature).exp();
+                        sums[rack_index] += ((value - maxima[rack_index]) / temperature).exp();
                     }
                 }
             }
@@ -1259,15 +1265,15 @@ fn softmax_action_probabilities_shared_superrack_multi_temperature(
                 let probabilities = temperatures
                     .iter()
                     .enumerate()
-                    .map(|(temperature_index, temperature)| {
-                        match observed_values[index] {
+                    .map(
+                        |(temperature_index, temperature)| match observed_values[index] {
                             Some(value) if sums[index][temperature_index] > 0.0 => {
                                 ((value - maxima[index]) / temperature).exp()
                                     / sums[index][temperature_index]
                             }
                             _ => 0.0,
-                        }
-                    })
+                        },
+                    )
                     .collect();
                 (probabilities, legal_counts[index])
             })
@@ -2023,6 +2029,89 @@ fn solve_exact_endgame(
     bag,
     board,
     rng_state,
+    end_reason = None,
+    root_player = None,
+    max_rack_tiles = 6,
+    root_order = 0,
+    internal_order = 0,
+))]
+fn solve_exact_endgame_main_diagonal_key(
+    py: Python<'_>,
+    endgame_mode: String,
+    turn: usize,
+    scores: (i32, i32),
+    consecutive_zeros: u32,
+    over: bool,
+    rack0: Vec<String>,
+    rack1: Vec<String>,
+    bag: Vec<String>,
+    board: &[u8],
+    rng_state: Bound<'_, PyAny>,
+    end_reason: Option<String>,
+    root_player: Option<usize>,
+    max_rack_tiles: usize,
+    root_order: u8,
+    internal_order: u8,
+) -> PyResult<(
+    i32,
+    u64,
+    Option<(
+        i32,
+        String,
+        usize,
+        usize,
+        String,
+        Vec<(usize, usize, u8, bool)>,
+        Vec<String>,
+    )>,
+    bool,
+)> {
+    let trie_guard = TRIE.lock().map_err(|_| PyValueError::new_err("trie lock poisoned"))?;
+    let trie = trie_guard.as_ref().ok_or_else(|| {
+        PyValueError::new_err("call init_trie before solve_exact_endgame_main_diagonal_key")
+    })?;
+    let snap = snapshot_from_python(
+        py,
+        endgame_mode,
+        turn,
+        [scores.0, scores.1],
+        consecutive_zeros,
+        over,
+        end_reason,
+        rack0,
+        rack1,
+        bag,
+        board,
+        rng_state,
+    )
+    .map_err(|error| error.into_pyerr())?;
+    let root = root_player.unwrap_or(turn);
+    let result = endgame::solve_exact_main_diagonal_key(
+        &snap,
+        root,
+        trie_generation(),
+        trie,
+        max_rack_tiles,
+        root_order,
+        internal_order,
+    )
+    .map_err(PyValueError::new_err)?;
+    let play_tuple = result.best_play.as_ref().map(scored_to_tuple);
+    Ok((result.score_diff, result.nodes, play_tuple, result.is_pass))
+}
+
+#[pyfunction]
+#[pyo3(signature = (
+    endgame_mode,
+    turn,
+    scores,
+    consecutive_zeros,
+    over,
+    rack0,
+    rack1,
+    bag,
+    board,
+    rng_state,
     target_placements,
     target_horizontal,
     end_reason = None,
@@ -2535,7 +2624,7 @@ fn evaluate_bounded_peg_endgame_root_candidates(
 }
 
 #[pyfunction]
-#[pyo3(signature = (endgame_mode, turn, scores, consecutive_zeros, over, rack0, rack1, bag, board, rng_state, candidate_keys, total_budget_ms, deep_width=8, max_depth=4))]
+#[pyo3(signature = (endgame_mode, turn, scores, consecutive_zeros, over, rack0, rack1, bag, board, rng_state, candidate_keys, total_budget_ms, deep_width=8, max_depth=4, conservation=false, fast_stuck_scan=false))]
 fn evaluate_bounded_peg_endgame_root_candidates_broad_screen(
     py: Python<'_>,
     endgame_mode: String,
@@ -2552,6 +2641,8 @@ fn evaluate_bounded_peg_endgame_root_candidates_broad_screen(
     total_budget_ms: u64,
     deep_width: usize,
     max_depth: u8,
+    conservation: bool,
+    fast_stuck_scan: bool,
 ) -> PyResult<(
     Vec<bool>,
     Option<(bool, Vec<(usize, usize, u8, bool)>)>,
@@ -2583,14 +2674,80 @@ fn evaluate_bounded_peg_endgame_root_candidates_broad_screen(
         rng_state,
     )
     .map_err(|e| e.into_pyerr())?;
-    Ok(endgame::evaluate_bounded_peg_root_candidates_broad_screen(
-        &snap,
-        &candidate_keys,
-        std::time::Duration::from_millis(total_budget_ms),
-        max_depth,
-        deep_width,
-        trie,
-    ))
+    let budget = std::time::Duration::from_millis(total_budget_ms);
+    Ok(if conservation {
+        endgame::evaluate_bounded_peg_root_candidates_conservation_broad_screen(
+            &snap, &candidate_keys, budget, max_depth, deep_width, fast_stuck_scan, trie,
+        )
+    } else {
+        endgame::evaluate_bounded_peg_root_candidates_broad_screen(
+            &snap, &candidate_keys, budget, max_depth, deep_width, trie,
+        )
+    })
+}
+
+#[pyfunction]
+#[pyo3(signature = (endgame_mode, turn, scores, consecutive_zeros, over, rack0, rack1, bag, board, rng_state, candidate_keys, total_budget_ms, deep_width=4, max_depth=6, workers=4))]
+fn evaluate_bounded_peg_endgame_root_candidates_parallel_broad_screen(
+    py: Python<'_>,
+    endgame_mode: String,
+    turn: usize,
+    scores: (i32, i32),
+    consecutive_zeros: u32,
+    over: bool,
+    rack0: Vec<String>,
+    rack1: Vec<String>,
+    bag: Vec<String>,
+    board: &[u8],
+    rng_state: Bound<'_, PyAny>,
+    candidate_keys: Vec<(bool, Vec<(usize, usize, u8, bool)>)>,
+    total_budget_ms: u64,
+    deep_width: usize,
+    max_depth: u8,
+    workers: usize,
+) -> PyResult<(
+    Vec<bool>,
+    Option<(bool, Vec<(usize, usize, u8, bool)>)>,
+    Option<i32>,
+    u8,
+    u64,
+    f64,
+)> {
+    let trie_guard = TRIE
+        .lock()
+        .map_err(|_| PyValueError::new_err("trie lock poisoned"))?;
+    let trie = Arc::clone(trie_guard.as_ref().ok_or_else(|| {
+        PyValueError::new_err(
+            "call init_trie before evaluate_bounded_peg_endgame_root_candidates_parallel_broad_screen",
+        )
+    })?);
+    drop(trie_guard);
+    let snap = snapshot_from_python(
+        py,
+        endgame_mode,
+        turn,
+        [scores.0, scores.1],
+        consecutive_zeros,
+        over,
+        None,
+        rack0,
+        rack1,
+        bag,
+        board,
+        rng_state,
+    )
+    .map_err(|e| e.into_pyerr())?;
+    Ok(py.detach(move || {
+        endgame::evaluate_bounded_peg_root_candidates_parallel_broad_screen(
+            &snap,
+            &candidate_keys,
+            std::time::Duration::from_millis(total_budget_ms),
+            max_depth,
+            deep_width,
+            workers,
+            &trie,
+        )
+    }))
 }
 
 #[pyfunction]
@@ -2684,6 +2841,9 @@ fn search_choose(
     )>,
     Py<PyAny>,
 )> {
+    if candidates == 0 {
+        return Err(PyValueError::new_err("candidates must be at least 1"));
+    }
     parse_cross_masks(&cross_masks)?;
     let board_arr = parse_board(board)?;
     let rack = parse_rack(&rack_counts)?;
@@ -2712,7 +2872,7 @@ fn search_choose(
 }
 
 #[pyfunction]
-#[pyo3(signature = (board, rack_counts, cross_masks, unseen, opponent_rack_size, bag_count, candidates, trials, cap_ms, reject_score_sacrifice, rng_state, candidate_pool="equity", pair_trial_samples=false, depth2_equity_gap_max=None, match_margin_bias=0.0, trial_rebalance_top_k=0, leave_weighted_rack_sample=0.0, pv_placement_key=None, pv_candidate_first=false, depth2_inner_eval="score", sequential_halving=false, peg1_worlds=false, rollout_depth=2, stop99=false, reply_topk=0, reply_tau=10.0, reply_score_uniform=false, pure_depth2=false, posterior_racks=None, depth2_objective="spread", initial_spread=0.0, depth2_transition="legacy", endgame_mode="wespa_double", consecutive_zeros=0, bingo_stratified=false, board_bingo_stratified=false, clock_policy="flat", depth2_allocator="uniform", bingo_quiescence_extension=false, incremental_cross_masks=false, rave_rack_leave=false, parallel_rollouts=false, parallel_root_policy="legacy_fixed", parallel_root_movegen=false, rack_point_control_variate=false, antithetic_rack_pairs=false, complete_game_rollouts=false, mccfr_rack_response=false, ismcts_rack_response=false, movegen_context_cache=false, peg1_preendgame=false, peg1_iterative_tt=false, peg1_shared_tt=false, peg1_lmr=false, peg1_aspiration=false, peg1_pvs=false, bingo_threat_extension=false, lead_flip_extension=false, gumbel_root_policy_improvement=false, include_root_gen_in_cap=false, cooperative_movegen_deadline=false, diagnostic_stage_timing=false, diagnostic_response_cache_probe=false))]
+#[pyo3(signature = (board, rack_counts, cross_masks, unseen, opponent_rack_size, bag_count, candidates, trials, cap_ms, reject_score_sacrifice, rng_state, candidate_pool="equity", pair_trial_samples=false, depth2_equity_gap_max=None, match_margin_bias=0.0, trial_rebalance_top_k=0, leave_weighted_rack_sample=0.0, pv_placement_key=None, pv_candidate_first=false, depth2_inner_eval="score", sequential_halving=false, peg1_worlds=false, rollout_depth=2, stop99=false, reply_topk=0, reply_tau=10.0, reply_score_uniform=false, pure_depth2=false, posterior_racks=None, depth2_objective="spread", initial_spread=0.0, depth2_transition="legacy", endgame_mode="wespa_double", consecutive_zeros=0, bingo_stratified=false, board_bingo_stratified=false, clock_policy="flat", depth2_allocator="uniform", bingo_quiescence_extension=false, incremental_cross_masks=false, rave_rack_leave=false, parallel_rollouts=false, parallel_root_policy="legacy_fixed", parallel_root_movegen=false, rack_point_control_variate=false, antithetic_rack_pairs=false, complete_game_rollouts=false, mccfr_rack_response=false, ismcts_rack_response=false, movegen_context_cache=false, peg1_preendgame=false, peg1_iterative_tt=false, peg1_shared_tt=false, peg1_group_duplicate_draws=false, peg1_round_robin_worlds=false, peg1_lmr=false, peg1_aspiration=false, peg1_pvs=false, bingo_threat_extension=false, lead_flip_extension=false, gumbel_root_policy_improvement=false, include_root_gen_in_cap=false, cooperative_movegen_deadline=false, diagnostic_stage_timing=false, diagnostic_response_cache_probe=false, cached_equity_rank_keys=true))]
 fn search_choose_depth2(
     py: Python<'_>,
     board: &[u8],
@@ -2768,6 +2928,8 @@ fn search_choose_depth2(
     peg1_preendgame: bool,
     peg1_iterative_tt: bool,
     peg1_shared_tt: bool,
+    peg1_group_duplicate_draws: bool,
+    peg1_round_robin_worlds: bool,
     peg1_lmr: bool,
     peg1_aspiration: bool,
     peg1_pvs: bool,
@@ -2778,6 +2940,7 @@ fn search_choose_depth2(
     cooperative_movegen_deadline: bool,
     diagnostic_stage_timing: bool,
     diagnostic_response_cache_probe: bool,
+    cached_equity_rank_keys: bool,
 ) -> PyResult<(
     Option<(
         i32,
@@ -2794,7 +2957,7 @@ fn search_choose_depth2(
     u32,
     bool,
     f64,
-    (Vec<u32>, Vec<String>, f64, Vec<Vec<f64>>),
+    (Vec<u32>, Vec<String>, f64, Vec<Vec<f64>>, Vec<Vec<u64>>),
     u32,
     u64,
     (
@@ -2835,6 +2998,9 @@ fn search_choose_depth2(
         ),
     ),
 )> {
+    if candidates == 0 {
+        return Err(PyValueError::new_err("candidates must be at least 1"));
+    }
     parse_cross_masks(&cross_masks)?;
     let board_arr = parse_board(board)?;
     let rack = parse_rack(&rack_counts)?;
@@ -2883,6 +3049,8 @@ fn search_choose_depth2(
         peg1_preendgame,
         peg1_iterative_tt,
         peg1_shared_tt,
+        peg1_group_duplicate_draws,
+        peg1_round_robin_worlds,
         peg1_lmr,
         peg1_aspiration,
         peg1_pvs,
@@ -2921,6 +3089,7 @@ fn search_choose_depth2(
         cooperative_movegen_deadline,
         diagnostic_stage_timing,
         diagnostic_response_cache_probe,
+        cached_equity_rank_keys,
         rng_state.into(),
         trie,
     )?;
@@ -2942,6 +3111,7 @@ fn search_choose_depth2(
             diag.candidate_root_ids,
             diag.cap_meter_elapsed_ms,
             diag.candidate_trial_elapsed_ms,
+            diag.candidate_trial_elapsed_ns,
         ),
         diag.bingo_extension_trials,
         diag.cross_mask_entries_updated,
@@ -3081,6 +3251,8 @@ fn search_choose_depth2(
 #[pymodule]
 fn scrabble_native(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(diagnostic_depth2_trial_value, m)?)?;
+    m.add_function(wrap_pyfunction!(diagnostic_parallel_depth_parity, m)?)?;
+    m.add_function(wrap_pyfunction!(m793_force_serial_interrupt_after_ply, m)?)?;
     m.add_function(wrap_pyfunction!(diagnostic_depth2_trial_values, m)?)?;
     m.add_function(wrap_pyfunction!(counter_search_reply, m)?)?;
     m.add_function(wrap_pyfunction!(counter_search_expected_reply_values, m)?)?;
@@ -3095,6 +3267,8 @@ fn scrabble_native(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(init_nwl23_klv2, m)?)?;
     m.add_function(wrap_pyfunction!(nwl23_klv2_loaded, m)?)?;
     m.add_function(wrap_pyfunction!(clear_nwl23_klv2, m)?)?;
+    #[cfg(feature = "klv2-lookup-profile")]
+    m.add_function(wrap_pyfunction!(set_nwl23_stack_lookup, m)?)?;
     m.add_function(wrap_pyfunction!(nwl23_macondo_leave, m)?)?;
     m.add_function(wrap_pyfunction!(max_play_score, m)?)?;
     m.add_function(wrap_pyfunction!(max_play_score_batch, m)?)?;
@@ -3122,8 +3296,14 @@ fn scrabble_native(m: &Bound<'_, PyModule>) -> PyResult<()> {
         m
     )?)?;
     m.add_function(wrap_pyfunction!(softmax_action_probabilities_streaming, m)?)?;
-    m.add_function(wrap_pyfunction!(softmax_action_probabilities_shared_superrack, m)?)?;
-    m.add_function(wrap_pyfunction!(softmax_action_probabilities_shared_superrack_multi_temperature, m)?)?;
+    m.add_function(wrap_pyfunction!(
+        softmax_action_probabilities_shared_superrack,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(
+        softmax_action_probabilities_shared_superrack_multi_temperature,
+        m
+    )?)?;
     m.add_function(wrap_pyfunction!(softmax_action_probabilities_gaddag, m)?)?;
     m.add_function(wrap_pyfunction!(softmax_action_probability_topk, m)?)?;
     m.add_function(wrap_pyfunction!(softmax_action_probabilities_topk, m)?)?;
@@ -3142,8 +3322,12 @@ fn scrabble_native(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(search_choose, m)?)?;
     m.add_function(wrap_pyfunction!(search_choose_depth2, m)?)?;
     m.add_function(wrap_pyfunction!(last_depth2_root_movegen_ms, m)?)?;
+    m.add_function(wrap_pyfunction!(last_depth2_root_play_count, m)?)?;
+    m.add_function(wrap_pyfunction!(last_depth2_deadline_telemetry, m)?)?;
+    m.add_function(wrap_pyfunction!(last_depth2_partial_root_comparison, m)?)?;
     m.add_function(wrap_pyfunction!(last_depth2_cvar_diagnostics, m)?)?;
     m.add_function(wrap_pyfunction!(solve_exact_endgame, m)?)?;
+    m.add_function(wrap_pyfunction!(solve_exact_endgame_main_diagonal_key, m)?)?;
     m.add_function(wrap_pyfunction!(solve_exact_endgame_root_probe, m)?)?;
     m.add_function(wrap_pyfunction!(solve_exact_endgame_child_window_probe, m)?)?;
     m.add_function(wrap_pyfunction!(solve_exact_endgame_bounded, m)?)?;
@@ -3158,6 +3342,10 @@ fn scrabble_native(m: &Bound<'_, PyModule>) -> PyResult<()> {
         m
     )?)?;
     m.add_function(wrap_pyfunction!(
+        evaluate_bounded_peg_endgame_root_candidates_parallel_broad_screen,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(
         evaluate_bounded_peg_endgame_root_candidates_protected_broad_screen,
         m
     )?)?;
@@ -3167,6 +3355,22 @@ fn scrabble_native(m: &Bound<'_, PyModule>) -> PyResult<()> {
 #[pyfunction]
 fn last_depth2_root_movegen_ms() -> f64 {
     search::last_depth2_root_movegen_ms()
+}
+
+#[pyfunction]
+fn last_depth2_root_play_count() -> usize {
+    search::last_depth2_root_play_count()
+}
+
+#[pyfunction]
+fn last_depth2_deadline_telemetry() -> (f64, u32) {
+    search::last_depth2_deadline_telemetry()
+}
+
+#[pyfunction]
+fn last_depth2_partial_root_comparison(
+) -> Option<((i32, Vec<(usize, usize, u8, bool)>), (i32, Vec<(usize, usize, u8, bool)>))> {
+    search::last_depth2_partial_root_comparison()
 }
 
 #[pyfunction]
@@ -3216,6 +3420,48 @@ fn diagnostic_depth2_trial_value(
         reply_tau,
         reply_score_uniform,
     )
+}
+
+/// Research-only M793 serial/parallel fixed-world trial parity diagnostic.
+#[pyfunction]
+#[pyo3(signature = (board, rack_counts, unseen, sampled, draw_order, root_placements, rollout_depth, forced_interrupt_after_ply=None))]
+fn diagnostic_parallel_depth_parity(
+    py: Python<'_>,
+    board: &[u8],
+    rack_counts: Vec<i32>,
+    unseen: Vec<(String, u32)>,
+    sampled: Vec<String>,
+    draw_order: Vec<String>,
+    root_placements: Vec<(usize, usize, u8, bool)>,
+    rollout_depth: usize,
+    forced_interrupt_after_ply: Option<u8>,
+) -> PyResult<(f64, Option<f64>)> {
+    let cells = parse_board(board)?;
+    let rack = parse_rack(&rack_counts)?;
+    let guard = TRIE
+        .lock()
+        .map_err(|_| PyValueError::new_err("trie lock poisoned"))?;
+    let trie = guard
+        .as_ref()
+        .ok_or_else(|| PyValueError::new_err("call init_trie first"))?;
+    search::diagnostic_parallel_depth_parity(
+        py,
+        &cells,
+        &rack,
+        &unseen,
+        &sampled,
+        &draw_order,
+        &root_placements,
+        rollout_depth,
+        forced_interrupt_after_ply,
+        trie,
+    )
+}
+
+/// Test hook for verifying serial rollout interruption and RNG rollback.
+#[pyfunction]
+fn m793_force_serial_interrupt_after_ply(ply: Option<usize>) {
+    search::set_m793_forced_serial_interrupt_after_ply(ply);
 }
 
 /// Experimental M736 common-world action matrix with shared root frontier.

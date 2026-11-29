@@ -1,0 +1,29 @@
+{
+  "experiment_id": "M-774",
+  "status": "FROZEN_BEFORE_FIXTURE_COLLECTION",
+  "python": "3.13.14 (tags/v3.13.14:fd17997, Jun 10 2026, 13:03:48) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "source_hashes": {
+    "ai-vault-scrabble/AI_Vault/experiments/M-774_single_thread_parity_preregistration.md": "fc3b467f34d4cde39edf1819c6da3425d51188aeb92681beee9c808414043690",
+    "mitsake/scripts/m774_single_thread_parity.py": "ecaffa2f4ea5a851f69a700823de83823511a09280763863c436feeac59ef0ee",
+    "mitsake/scrabble_engine/macondo_client.py": "8d98b41a7dfc0898500f322ce03b99bf581da77c31c5ecf4a6d8eb1f90f9bdfe",
+    ".tools/macondo-cgp-bot-v0.13.9.exe": "875551289b49a2a18b1fec33ecb901bd07d4fbe2d13af7ce8ed2e01b1b71953b",
+    ".tools/macondo-v0.13.9/data/lexica/gaddag/NWL23.kwg": "3e74af981fdd974e107283f686da0fe4b7ec84ad0d825d444330c338c33b91ba",
+    ".tools/macondo-v0.13.9/data/lexica/gaddag/NWL23.klv2": "37dea945c29c3773eb4cd5a4117f3d3256c8b548cd3bf3b5ce8a219cb5e0a3fa"
+  },
+  "helper_bot_code": "SIMMING_BOT",
+  "sim_threads": 1,
+  "fixture_cgps": [
+    "empty NWL23 with HAAELRN",
+    "empty NWL23 with AEIRST?"
+  ],
+  "repetitions": {
+    "trace_off": 2,
+    "trace_on": 1
+  },
+  "cpu_limit_seconds": 30,
+  "trace_on_total_cpu_limit_seconds": 60,
+  "per_call_wall_timeout_seconds": 35,
+  "total_wall_limit_seconds": 240,
+  "command": "cd C:\\GitHub\\scrabble\\mitsake; .\\.venv\\Scripts\\python.exe scripts\\m774_single_thread_parity.py --execute --freeze ..\\ai-vault-scrabble\\AI_Vault\\experiments\\M-774_source_freeze.json --out ..\\ai-vault-scrabble\\AI_Vault\\experiments\\M-774_measurements.json"
+}

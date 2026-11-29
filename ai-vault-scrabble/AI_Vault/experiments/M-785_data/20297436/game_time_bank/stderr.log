@@ -1,0 +1,34 @@
+Traceback (most recent call last):
+  File "C:\GitHub\scrabble\mitsake\scripts\m785_panel_entry.py", line 32, in <module>
+    main()
+    ~~~~^^
+  File "C:\GitHub\scrabble\mitsake\scripts\m785_panel_entry.py", line 28, in main
+    runpy.run_path(str(script), run_name="__main__")
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen runpy>", line 294, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\GitHub\scrabble\mitsake\scripts\ex043_macondo_panel.py", line 692, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "C:\GitHub\scrabble\mitsake\scripts\ex043_macondo_panel.py", line 502, in main
+    row = play_search_vs_macondo(
+        lexicon,
+    ...<68 lines>...
+        preserve_agent_racks_across_seat_swap=args.preserve_agent_racks,
+    )
+  File "C:\GitHub\scrabble\mitsake\scrabble_engine\macondo_match.py", line 253, in play_search_vs_macondo
+    search = _search_agent(
+        game_seed,
+    ...<55 lines>...
+        total_decision_deadline_ms=total_decision_deadline_ms,
+    )
+  File "C:\GitHub\scrabble\mitsake\scrabble_engine\macondo_match.py", line 91, in _search_agent
+    return SearchAgent(
+        seed=game_seed,
+    ...<56 lines>...
+        search_decision_deadline_reserve_ms=decision_deadline_reserve_ms,
+    )
+  File "C:\GitHub\scrabble\mitsake\scrabble_engine\agents.py", line 747, in __init__
+    raise ValueError("move_stability and game_time_bank require the serial 12x64, 6000 ms spread court")
+ValueError: move_stability and game_time_bank require the serial 12x64, 6000 ms spread court

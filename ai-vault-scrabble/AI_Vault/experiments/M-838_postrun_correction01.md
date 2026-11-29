@@ -1,0 +1,5 @@
+# M838 postrun correction 01: gate-to-metric mapping
+
+The frozen experiment completed all 128 runs and wrote every per-run selected action. Its result JSON's `correct_action_count` is defined relative to the exact shared-policy optimum for every algorithm. That is appropriate as a descriptive metric, but the gate code incorrectly used this field for the determinization control, even though the preregistration explicitly requires the control to choose the *wrong* fused action `CONTINUE` in at least 30/32 runs.
+
+This is an analysis wiring defect, not a changed threshold or outcome metric. Preserve `M-838_results.json` unchanged. Before correction, freeze a small audit that derives each registered gate directly from the saved per-run `selected_action` values, exact oracle values, finite flags, and information-node key counts. Do not rerun any algorithm seed or change a threshold. The corrected audit can adjudicate the already preregistered gates because the raw replicated actions were frozen in the result artifact.

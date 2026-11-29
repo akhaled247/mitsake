@@ -1,0 +1,225 @@
+{
+  "actions": 12,
+  "bonus": 4.0,
+  "bootstrap_seed": 83202,
+  "derived_gates": {
+    "aligned_gap_mse_reduction": 0.3101052976372296,
+    "aligned_mean_regret_lower": true,
+    "aligned_regret_gain_ci_lower": 0.013593333333333334,
+    "common_mode_allocation_total_variation": 0.0832684659090909,
+    "common_mode_penalty_ci_upper": 0.0014,
+    "common_mode_regret_penalty": 0.0008000000000000004,
+    "maximum_absolute_adaptive_bias": 0.0032892586640240317,
+    "null_penalty_ci_upper": 0.006066666666666666,
+    "null_regret_penalty": 0.0024299999999999877
+  },
+  "experiment": "M832",
+  "families": {
+    "common_mode": {
+      "adaptive_mean_stratum_counts": {
+        "0": 49.98233333333334,
+        "1": 12.017666666666667,
+        "2": 2.0
+      },
+      "adaptive_minus_fixed_gap_mse_reduction_95": [
+        -0.0004964695751229001,
+        -0.00020153301768125373
+      ],
+      "adaptive_minus_fixed_regret_gain_95": [
+        -0.0014,
+        -0.0002666666666666667
+      ],
+      "adaptive_minus_fixed_regret_penalty_95": [
+        0.00020000000000000004,
+        0.0014
+      ],
+      "arm_means": {
+        "adaptive": {
+          "bias_best": 0.0032892586640240317,
+          "centered_value_mse": 0.003752016237781054,
+          "gap_squared_error": 0.008202161852188307,
+          "regret": 0.003093333333333334,
+          "selected_optimal": 0.9846666666666667
+        },
+        "fixed": {
+          "bias_best": -0.009006383147290428,
+          "centered_value_mse": 0.003608158900556365,
+          "gap_squared_error": 0.007854879930054397,
+          "regret": 0.0022933333333333334,
+          "selected_optimal": 0.9886666666666667
+        },
+        "iid": {
+          "bias_best": -0.0015833023779810785,
+          "centered_value_mse": 0.00357459227827603,
+          "gap_squared_error": 0.007765700699643952,
+          "regret": 0.00216,
+          "selected_optimal": 0.9893333333333333
+        },
+        "oracle": {
+          "bias_best": -0.009350724349138577,
+          "centered_value_mse": 0.0036897248653423548,
+          "gap_squared_error": 0.008032705071865731,
+          "regret": 0.00272,
+          "selected_optimal": 0.9866666666666667
+        }
+      },
+      "oracle_mean_stratum_counts": {
+        "0": 52.0,
+        "1": 10.0,
+        "2": 2.0
+      },
+      "replicates": 3000
+    },
+    "heteroscedastic": {
+      "adaptive_mean_stratum_counts": {
+        "0": 43.35166666666667,
+        "1": 17.790333333333333,
+        "2": 2.858
+      },
+      "adaptive_minus_fixed_gap_mse_reduction_95": [
+        0.006868666232327523,
+        0.008842427665362747
+      ],
+      "adaptive_minus_fixed_regret_gain_95": [
+        0.013593333333333334,
+        0.019153333333333335
+      ],
+      "adaptive_minus_fixed_regret_penalty_95": [
+        -0.0193,
+        -0.013720000000000001
+      ],
+      "arm_means": {
+        "adaptive": {
+          "bias_best": -0.001449035879871927,
+          "centered_value_mse": 0.008120893627891517,
+          "gap_squared_error": 0.017494909188417705,
+          "regret": 0.017326666666666667,
+          "selected_optimal": 0.9203333333333333
+        },
+        "fixed": {
+          "bias_best": -0.0015862497162394526,
+          "centered_value_mse": 0.011776178386648262,
+          "gap_squared_error": 0.02535881074097345,
+          "regret": 0.03373333333333334,
+          "selected_optimal": 0.8563333333333333
+        },
+        "iid": {
+          "bias_best": -0.002511954944526247,
+          "centered_value_mse": 0.02219575779950102,
+          "gap_squared_error": 0.04900114567243432,
+          "regret": 0.06832666666666667,
+          "selected_optimal": 0.743
+        },
+        "oracle": {
+          "bias_best": -0.0013200082360257605,
+          "centered_value_mse": 0.007832864389056384,
+          "gap_squared_error": 0.01704797825138319,
+          "regret": 0.0172,
+          "selected_optimal": 0.921
+        }
+      },
+      "oracle_mean_stratum_counts": {
+        "0": 36.0,
+        "1": 23.0,
+        "2": 5.0
+      },
+      "replicates": 3000
+    },
+    "null": {
+      "adaptive_mean_stratum_counts": {
+        "0": 51.527,
+        "1": 10.473,
+        "2": 2.0
+      },
+      "adaptive_minus_fixed_gap_mse_reduction_95": [
+        -0.005084599715628792,
+        -0.001227014553263676
+      ],
+      "adaptive_minus_fixed_regret_gain_95": [
+        -0.0062833333333333335,
+        0.0014833333333333335
+      ],
+      "adaptive_minus_fixed_regret_penalty_95": [
+        -0.0013999999999999998,
+        0.006066666666666666
+      ],
+      "arm_means": {
+        "adaptive": {
+          "bias_best": -0.001858743953867673,
+          "centered_value_mse": 0.05911280154371615,
+          "gap_squared_error": 0.13232318681904964,
+          "regret": 0.15570666666666666,
+          "selected_optimal": 0.49933333333333335
+        },
+        "fixed": {
+          "bias_best": -0.001584781104208283,
+          "centered_value_mse": 0.057562103200343356,
+          "gap_squared_error": 0.12910500667710967,
+          "regret": 0.15327666666666667,
+          "selected_optimal": 0.5033333333333333
+        },
+        "iid": {
+          "bias_best": -0.0020489268920834604,
+          "centered_value_mse": 0.057067467160518866,
+          "gap_squared_error": 0.1278273193165706,
+          "regret": 0.15216333333333334,
+          "selected_optimal": 0.506
+        },
+        "oracle": {
+          "bias_best": -0.001287496187835153,
+          "centered_value_mse": 0.05875127741335097,
+          "gap_squared_error": 0.13189724584960733,
+          "regret": 0.15436000000000002,
+          "selected_optimal": 0.497
+        }
+      },
+      "oracle_mean_stratum_counts": {
+        "0": 52.0,
+        "1": 10.0,
+        "2": 2.0
+      },
+      "replicates": 3000
+    }
+  },
+  "fixed_counts": {
+    "0": 54,
+    "1": 9,
+    "2": 1
+  },
+  "interpretation_limit": "Synthetic mechanism diagnostic; no engine strength inference.",
+  "preflight": {
+    "allocator_deterministic": true,
+    "brute_force_probabilities": {
+      "0": 0.35714285714285715,
+      "1": 0.5357142857142857,
+      "2": 0.10714285714285714
+    },
+    "conditional_sampler_pass": true,
+    "fixed_counts": {
+      "0": 54,
+      "1": 9,
+      "2": 1
+    },
+    "small_bag_probabilities": {
+      "0": 0.35714285714285715,
+      "1": 0.5357142857142857,
+      "2": 0.10714285714285714
+    },
+    "status": "PASS",
+    "uniform_weight_allocator_counts": {
+      "0": 52,
+      "1": 10,
+      "2": 2
+    }
+  },
+  "registered_gate_pass": true,
+  "replicates_per_family": 3000,
+  "seed": 83201,
+  "status": "COMPLETE_SYNTHETIC_ADAPTIVE_STRATA_DIAGNOSTIC",
+  "stratum_probabilities": {
+    "0": 0.8642424242424243,
+    "1": 0.1315151515151515,
+    "2": 0.004242424242424243
+  },
+  "worlds_per_arm": 64
+}

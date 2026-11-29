@@ -1,0 +1,64 @@
+{
+  "experiment_id": "M-758",
+  "status": "FROZEN_BEFORE_OFFICIAL_SEED_INVOCATION",
+  "preregistration": "M-758_parallel_paired_halving_preregistration.md",
+  "operative_files": {
+    "mitsake/scripts/m758_run_cluster.py": "718f762279c97422a44a76cb61dc2a7f92d724a9381bd868e79b90a10ab92c43",
+    "mitsake/scripts/ex043_macondo_panel.py": "6b7eb3951bfc55250419d2a2effb270547a3bfdd66ca99849bdc8736eea2e109",
+    "mitsake/scrabble_engine/agents.py": "1cef490f20a2b447bb2fd249d40d9a8b6008b0c0821ccd63bf34c2dfff9f614c",
+    "mitsake/scrabble_engine/macondo_match.py": "9ab69f3cd446ad35b704cc09360ebebf33e624281f509201a2b29158ebccc61c",
+    "mitsake/scrabble_engine/search_diagnostics.py": "79bba30261dfae5cb77097645a7e43d49ea946ba3bf0559aa7834dd2be307229",
+    "mitsake/scrabble_native/src/search.rs": "82608ef28a480c44790338e44a755e5a18711360b22baf153794004309694552",
+    "mitsake/tests/test_depth2_rollout.py": "918e5b0162ed272b7cee3e96264b36cb64f3e7f0978f4629b944a0d217c99d40",
+    "mitsake/lexicons/nwl23.txt": "fe303b9bee29cfe56415913e8c16bdc7c457631297bb1b74d242b16461dd540b",
+    "ai-vault-scrabble/AI_Vault/experiments/M-758_parallel_paired_halving_preregistration.md": "042845aa15b951adae8d87009e4fc2a1efb07be46a2113ebd7dd952dad692512"
+  },
+  "native_extension_path": "mitsake\\.venv\\Lib\\site-packages\\scrabble_native\\scrabble_native.cp313-win_amd64.pyd",
+  "native_extension_sha256": "2eb9a2cbc1539ef7371dd9961a38281a1a2251212996554c9b0187a301237447",
+  "source_revision": "be532723735a79770356924b8c713a81c116d864",
+  "host": {
+    "platform": "Windows-11-10.0.26200-SP0",
+    "python": "3.13.14",
+    "logical_cpus": 16,
+    "mitsake_workers": 16,
+    "macondo_workers_expected": 16
+  },
+  "macondo": {
+    "source_tag": "v0.13.9",
+    "macondo_exe_sha256": "25d0cca69144b2f309fdb80ae1d56c311f6a996b06c41b1c1bd52d2c8220e070",
+    "cgp_helper_sha256": "875551289b49a2a18b1fec33ecb901bd07d4fbe2d13af7ce8ed2e01b1b71953b",
+    "nwl23_kwg_sha256": "3e74af981fdd974e107283f686da0fe4b7ec84ad0d825d444330c338c33b91ba",
+    "nwl23_klv2_sha256": "37dea945c29c3773eb4cd5a4117f3d3256c8b548cd3bf3b5ce8a219cb5e0a3fa"
+  },
+  "arms": {
+    "uniform8_parallel": {
+      "allocator": "uniform",
+      "trials_per_candidate": 8,
+      "parallel_rollouts": true,
+      "workers": 16
+    },
+    "paired8_parallel": {
+      "allocator": "parallel_paired_sequential_halving",
+      "trials_per_candidate": 8,
+      "parallel_rollouts": true,
+      "workers": 16
+    }
+  },
+  "gates": {
+    "focused_tests": "PASS: 13 tests covering M758, M752 worker override, M378/M379/M381 serial allocation",
+    "exact_treatment_budget": "PASS: 12 roots, 96 scheduled evaluations, exact staged visit multiset",
+    "root_parity": "PASS: control and treatment root IDs identical on deterministic fixture",
+    "deterministic_replay": "PASS: selected move, root IDs, and visit vector repeat under fixed seed",
+    "cap_fallback": "PASS: legal action and complete scheduled/full/fallback accounting",
+    "worker_count": "PASS: 16 workers requested and observed on 16 logical CPUs",
+    "runner_compile_and_help": "PASS",
+    "official_seeds_used": 0
+  },
+  "reservation_order": [
+    "uniform8_parallel/20297196",
+    "paired8_parallel/20297196",
+    "paired8_parallel/20297197",
+    "uniform8_parallel/20297197"
+  ],
+  "next_fresh_seed_after_block": 20297198
+}

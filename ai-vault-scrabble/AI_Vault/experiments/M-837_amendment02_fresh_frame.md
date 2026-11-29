@@ -1,0 +1,3 @@
+# M837 amendment 02: canonical identity comparison and fresh seed frame
+
+Attempt 01 stopped before native value evaluation because JSON-decoded action identities were lists while recomputed identities were tuples. Canonical JSON comparison repairs representation-only equality. The complete original source frame 8370101-8370200 is retired; preserve all attempt-01 positions/worlds and do not reuse them. The next capture uses fresh local diagnostic seeds 8370201-8370300 and versioned attempt-02 artifact paths. No hypothesis, candidate support, world count, primary metric, advancement threshold, or resource cap changes. Archive the prior source freeze and freeze the repaired source and all dependencies before running preflight or capture.

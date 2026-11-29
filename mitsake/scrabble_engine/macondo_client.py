@@ -3,10 +3,13 @@
 from __future__ import annotations
 
 import hashlib
+import json
 import os
 import re
 import subprocess
 import tempfile
+import threading
+import time
 from pathlib import Path
 
 from .macondo_move import macondo_paren_word_to_dots
@@ -15,6 +18,253 @@ _GEN_LINE = re.compile(r"^\s*(\d+):\s+(\S+)\s+(\S+)")
 _GEN_TABLE = re.compile(r"GEN_TABLE_START\s*(.*?)\s*GEN_TABLE_END", re.DOTALL)
 _PLAYED_RE = re.compile(r"played\s+(\S+)\s+(\S+)\s+for", re.IGNORECASE)
 _COMMIT_REF = re.compile(r"^#\d+$")
+
+
+def _windows_process_times(handle: int) -> dict[str, float | int]:
+    """Read exact lifecycle and CPU counters from a retained Windows process handle."""
+    if os.name != "nt":
+        raise RuntimeError("direct Macondo helper telemetry is supported only on Windows")
+
+    import ctypes
+    from ctypes import wintypes
+
+    class FILETIME(ctypes.Structure):
+        _fields_ = [("dwLowDateTime", wintypes.DWORD), ("dwHighDateTime", wintypes.DWORD)]
+
+    kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)
+    get_times = kernel32.GetProcessTimes
+    get_times.argtypes = [
+        wintypes.HANDLE,
+        ctypes.POINTER(FILETIME),
+        ctypes.POINTER(FILETIME),
+        ctypes.POINTER(FILETIME),
+        ctypes.POINTER(FILETIME),
+    ]
+    get_times.restype = wintypes.BOOL
+    created, exited, kernel, user = FILETIME(), FILETIME(), FILETIME(), FILETIME()
+    if not get_times(handle, *[ctypes.byref(x) for x in (created, exited, kernel, user)]):
+        raise ctypes.WinError(ctypes.get_last_error())
+
+    def as_int(value: FILETIME) -> int:
+        return (value.dwHighDateTime << 32) | value.dwLowDateTime
+
+    return {
+        "create_filetime_100ns": as_int(created),
+        "exit_filetime_100ns": as_int(exited),
+        "kernel_cpu_seconds": as_int(kernel) / 10_000_000,
+        "user_cpu_seconds": as_int(user) / 10_000_000,
+    }
+
+
+def _append_helper_trace(path: str, record: dict[str, object]) -> None:
+    """Append one JSONL invocation record without exposing helper inputs."""
+    payload = (json.dumps(record, sort_keys=True, separators=(",", ":")) + "\n").encode("utf-8")
+    flags = os.O_APPEND | os.O_CREAT | os.O_WRONLY
+    fd = os.open(path, flags, 0o600)
+    try:
+        written = os.write(fd, payload)
+        if written != len(payload):
+            raise OSError(f"short helper telemetry write: {written}/{len(payload)}")
+    finally:
+        os.close(fd)
+
+
+def _linux_process_cpu_seconds(pid: int) -> float:
+    """Read a live child's user+system CPU seconds from procfs ticks."""
+    stat = Path(f"/proc/{pid}/stat").read_text(encoding="ascii")
+    fields = stat[stat.rfind(")") + 2 :].split()  # starts at process state (field 3)
+    ticks = int(fields[11]) + int(fields[12])  # utime (14) + stime (15)
+    return ticks / os.sysconf("SC_CLK_TCK")
+
+
+def _filetime_100ns(unix_ns: int) -> int:
+    """Convert Unix nanoseconds to the Windows FILETIME 100-ns epoch."""
+    return 116_444_736_000_000_000 + unix_ns // 100
+
+
+def _run_posix_traced_helper(
+    command: list[str], *, cwd: Path, env: dict[str, str], timeout: float, trace_path: str,
+    cpu_limit_seconds: float | None,
+) -> subprocess.CompletedProcess[str]:
+    """Use wait4 rusage so each Linux helper gets exact, isolated CPU counters."""
+    if not hasattr(os, "wait4"):
+        raise RuntimeError("POSIX helper telemetry requires wait4")
+    if cpu_limit_seconds is not None and (cpu_limit_seconds <= 0 or not Path("/proc/self/stat").exists()):
+        raise ValueError("a positive CPU limit requires Linux procfs telemetry")
+
+    import locale
+
+    started_ns = time.perf_counter_ns()
+    created_filetime = _filetime_100ns(time.time_ns())
+    timed_out = False
+    cpu_limit_fired = False
+    stdout = stderr = ""
+    rusage = None
+    process: subprocess.Popen[bytes] | None = None
+    with tempfile.TemporaryFile(mode="w+b") as out_file, tempfile.TemporaryFile(mode="w+b") as err_file:
+        process = subprocess.Popen(command, cwd=cwd, env=env, stdout=out_file, stderr=err_file)
+        deadline = time.monotonic() + timeout
+        try:
+            while True:
+                try:
+                    waited_pid, status, usage = os.wait4(process.pid, os.WNOHANG)
+                except InterruptedError:
+                    continue
+                if waited_pid == process.pid:
+                    rusage = usage
+                    process.returncode = os.waitstatus_to_exitcode(status)
+                    break
+
+                try:
+                    child_cpu = _linux_process_cpu_seconds(process.pid) if cpu_limit_seconds is not None else 0.0
+                except FileNotFoundError:
+                    # The target exited between wait4(WNOHANG) and procfs sampling; reap it next pass.
+                    continue
+                if cpu_limit_seconds is not None and child_cpu >= cpu_limit_seconds:
+                    try:
+                        process.kill()
+                    except ProcessLookupError:
+                        continue
+                    cpu_limit_fired = True
+                elif time.monotonic() >= deadline:
+                    try:
+                        process.kill()
+                    except ProcessLookupError:
+                        continue
+                    timed_out = True
+                time.sleep(0.01)
+        except BaseException:
+            if process.returncode is None:
+                try:
+                    process.kill()
+                except ProcessLookupError:
+                    pass
+                while True:
+                    try:
+                        waited_pid, status, rusage = os.wait4(process.pid, 0)
+                        if waited_pid == process.pid:
+                            process.returncode = os.waitstatus_to_exitcode(status)
+                            break
+                    except InterruptedError:
+                        continue
+            raise
+        finally:
+            ended_ns = time.perf_counter_ns()
+            exited_filetime = _filetime_100ns(time.time_ns())
+            out_file.seek(0)
+            err_file.seek(0)
+            encoding = locale.getpreferredencoding(False)
+            stdout = out_file.read().decode(encoding)
+            stderr = err_file.read().decode(encoding)
+            if rusage is not None:
+                _append_helper_trace(
+                    trace_path,
+                    {
+                        "pid": process.pid,
+                        "executable": command[0],
+                        "started_monotonic_ns": started_ns,
+                        "ended_monotonic_ns": ended_ns,
+                        "wall_seconds": (ended_ns - started_ns) / 1_000_000_000,
+                        "returncode": process.returncode,
+                        "timed_out": timed_out,
+                        "cpu_limit_fired": cpu_limit_fired,
+                        "stdout_sha256": hashlib.sha256(stdout.encode()).hexdigest(),
+                        "stderr_sha256": hashlib.sha256(stderr.encode()).hexdigest(),
+                        "create_filetime_100ns": created_filetime,
+                        "exit_filetime_100ns": exited_filetime,
+                        "kernel_cpu_seconds": rusage.ru_stime,
+                        "user_cpu_seconds": rusage.ru_utime,
+                    },
+                )
+
+    if timed_out:
+        raise subprocess.TimeoutExpired(command, timeout, output=stdout, stderr=stderr)
+    return subprocess.CompletedProcess(command, process.returncode, stdout, stderr)
+
+
+def _run_traced_helper(
+    command: list[str], *, cwd: Path, env: dict[str, str], timeout: float, trace_path: str,
+    cpu_limit_seconds: float | None = None,
+) -> subprocess.CompletedProcess[str]:
+    """`subprocess.run`-equivalent helper launch with retained-handle telemetry."""
+    if os.name != "nt":
+        return _run_posix_traced_helper(
+            command,
+            cwd=cwd,
+            env=env,
+            timeout=timeout,
+            trace_path=trace_path,
+            cpu_limit_seconds=cpu_limit_seconds,
+        )
+    started_ns = time.perf_counter_ns()
+    timed_out = False
+    cpu_limit_fired = threading.Event()
+    stop_monitor = threading.Event()
+    stdout = stderr = ""
+    monitor_errors: list[BaseException] = []
+    if cpu_limit_seconds is not None and cpu_limit_seconds <= 0:
+        raise ValueError("helper CPU limit must be positive")
+    with subprocess.Popen(
+        command, cwd=cwd, env=env, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True
+    ) as process:
+        monitor = None
+        if cpu_limit_seconds is not None:
+            def watch_cpu() -> None:
+                try:
+                    while not stop_monitor.wait(0.02):
+                        if process.poll() is not None:
+                            return
+                        times = _windows_process_times(process._handle)
+                        cpu = times["kernel_cpu_seconds"] + times["user_cpu_seconds"]
+                        if cpu >= cpu_limit_seconds and process.poll() is None:
+                            try:
+                                process.kill()
+                            except OSError:
+                                if process.poll() is None:
+                                    raise
+                            cpu_limit_fired.set()
+                            return
+                except BaseException as exc:
+                    monitor_errors.append(exc)
+                    if process.poll() is None:
+                        process.kill()
+
+            monitor = threading.Thread(target=watch_cpu, name="macondo-helper-cpu-watch", daemon=True)
+            monitor.start()
+        try:
+            stdout, stderr = process.communicate(timeout=timeout)
+        except subprocess.TimeoutExpired as exc:
+            timed_out = True
+            process.kill()
+            stdout, stderr = process.communicate()
+            raise subprocess.TimeoutExpired(
+                process.args, timeout, output=stdout, stderr=stderr
+            ) from exc
+        finally:
+            stop_monitor.set()
+            if monitor is not None:
+                monitor.join()
+            if monitor_errors:
+                raise RuntimeError("Macondo helper CPU monitor failed") from monitor_errors[0]
+            ended_ns = time.perf_counter_ns()
+            process_times = _windows_process_times(process._handle)
+            _append_helper_trace(
+                trace_path,
+                {
+                    "pid": process.pid,
+                    "executable": command[0],
+                    "started_monotonic_ns": started_ns,
+                    "ended_monotonic_ns": ended_ns,
+                    "wall_seconds": (ended_ns - started_ns) / 1_000_000_000,
+                    "returncode": process.returncode,
+                    "timed_out": timed_out,
+                    "cpu_limit_fired": cpu_limit_fired.is_set(),
+                    "stdout_sha256": hashlib.sha256(stdout.encode()).hexdigest(),
+                    "stderr_sha256": hashlib.sha256(stderr.encode()).hexdigest(),
+                    **process_times,
+                },
+            )
+    return subprocess.CompletedProcess(command, process.returncode, stdout, stderr)
 
 
 def _subprocess_failure_message(result: subprocess.CompletedProcess[str], *, cwd: Path) -> str:
@@ -203,18 +453,32 @@ def macondo_bot_play(
     env["MACONDO_BOT_CODE"] = bot_code
     env["MACONDO_DIR"] = str(macondo_data_dir)
     env["MACONDO_BOT_TIMEOUT_SEC"] = str(int(timeout))
+    helper_trace_path = env.pop("MITSAKE_MACONDO_HELPER_TRACE_JSONL", None)
+    cpu_limit_value = env.pop("MITSAKE_MACONDO_HELPER_CPU_LIMIT_SEC", None)
+    helper_cpu_limit = float(cpu_limit_value) if cpu_limit_value is not None else None
     master_seed = env.pop("MACONDO_BOT_MASTER_SEED", None)
     if master_seed is not None:
         env["MACONDO_BOT_SEED"] = derive_macondo_bot_seed(master_seed, cgp)
     try:
-        result = subprocess.run(
-            [str(cgp_bot_exe)],
-            cwd=macondo_data_dir,
-            env=env,
-            capture_output=True,
-            text=True,
-            timeout=timeout,
-        )
+        command = [str(cgp_bot_exe)]
+        if helper_trace_path:
+            result = _run_traced_helper(
+                command,
+                cwd=macondo_data_dir,
+                env=env,
+                timeout=timeout,
+                trace_path=helper_trace_path,
+                cpu_limit_seconds=helper_cpu_limit,
+            )
+        else:
+            result = subprocess.run(
+                command,
+                cwd=macondo_data_dir,
+                env=env,
+                capture_output=True,
+                text=True,
+                timeout=timeout,
+            )
     finally:
         Path(cgp_path).unlink(missing_ok=True)
     combined = result.stdout + result.stderr

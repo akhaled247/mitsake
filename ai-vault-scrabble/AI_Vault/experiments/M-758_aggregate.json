@@ -1,0 +1,111 @@
+{
+  "experiment_id": "M-758",
+  "status": "INVALID_COMPUTE_MATCH; DESCRIPTIVE_ONLY",
+  "strength_inference_valid": false,
+  "invalidity": "Control evaluated the dynamic equity_score_union root set, which exceeded 12 roots on many decisions. Treatment ran only when exactly 12 roots were present and otherwise failed closed. Thus root support and total evaluations differed.",
+  "cells": [
+    {
+      "arm": "uniform8_parallel",
+      "seed": 20297196,
+      "game_spreads": [
+        -15,
+        -124
+      ],
+      "mean_spread": -69.5,
+      "wins": 0,
+      "draws": 0,
+      "losses": 2,
+      "search_decisions": 22,
+      "depth2_full_evaluations": 3096,
+      "depth2_fallback_evaluations": 0,
+      "cap_hits": 0,
+      "decision_wall_ms": 6716.516,
+      "mitsake_cpu_seconds": 31.171875,
+      "macondo_cpu_seconds": 2585.6875,
+      "cluster_wall_seconds": 250.5411836002022
+    },
+    {
+      "arm": "paired8_parallel",
+      "seed": 20297196,
+      "game_spreads": [
+        -88,
+        -27
+      ],
+      "mean_spread": -57.5,
+      "wins": 0,
+      "draws": 0,
+      "losses": 2,
+      "search_decisions": 24,
+      "depth2_full_evaluations": 2208,
+      "depth2_fallback_evaluations": 0,
+      "cap_hits": 0,
+      "decision_wall_ms": 5515.003,
+      "mitsake_cpu_seconds": 22.8125,
+      "macondo_cpu_seconds": 2565.140625,
+      "cluster_wall_seconds": 211.77721850015223
+    },
+    {
+      "arm": "paired8_parallel",
+      "seed": 20297197,
+      "game_spreads": [
+        197,
+        -83
+      ],
+      "mean_spread": 57.0,
+      "wins": 1,
+      "draws": 0,
+      "losses": 1,
+      "search_decisions": 22,
+      "depth2_full_evaluations": 2016,
+      "depth2_fallback_evaluations": 0,
+      "cap_hits": 0,
+      "decision_wall_ms": 6248.61,
+      "mitsake_cpu_seconds": 25.484375,
+      "macondo_cpu_seconds": 2528.625,
+      "cluster_wall_seconds": 212.83083029976115
+    },
+    {
+      "arm": "uniform8_parallel",
+      "seed": 20297197,
+      "game_spreads": [
+        15,
+        -54
+      ],
+      "mean_spread": -19.5,
+      "wins": 1,
+      "draws": 0,
+      "losses": 1,
+      "search_decisions": 24,
+      "depth2_full_evaluations": 3472,
+      "depth2_fallback_evaluations": 0,
+      "cap_hits": 0,
+      "decision_wall_ms": 6491.135,
+      "mitsake_cpu_seconds": 27.234375,
+      "macondo_cpu_seconds": 8239.6875,
+      "cluster_wall_seconds": 599.4107234003022
+    }
+  ],
+  "paired_seed_descriptives": [
+    {
+      "seed": 20297196,
+      "control_mean_spread": -69.5,
+      "treatment_mean_spread": -57.5,
+      "descriptive_treatment_minus_control": 12.0,
+      "control_full_evaluations": 3096,
+      "treatment_full_evaluations": 2208,
+      "treatment_evaluation_fraction": 0.7131782945736435
+    },
+    {
+      "seed": 20297197,
+      "control_mean_spread": -19.5,
+      "treatment_mean_spread": 57.0,
+      "descriptive_treatment_minus_control": 76.5,
+      "control_full_evaluations": 3472,
+      "treatment_full_evaluations": 2016,
+      "treatment_evaluation_fraction": 0.5806451612903226
+    }
+  ],
+  "pooled_descriptive_spread_delta": 44.25,
+  "confidence_interval": null,
+  "promotion_authorized": false
+}

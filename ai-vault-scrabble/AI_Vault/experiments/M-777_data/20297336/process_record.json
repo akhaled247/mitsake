@@ -1,0 +1,85 @@
+{
+  "experiment_id": "M-777",
+  "seed": 20297336,
+  "status": "INTEGRITY_FAIL",
+  "integrity_errors": [
+    "cross_arm_initial_state_fingerprint_mismatch",
+    "arm_integrity_failed"
+  ],
+  "arm_order": [
+    "spread",
+    "empirical_win_prob"
+  ],
+  "cross_arm_initial_state_pairing_valid": false,
+  "arms": [
+    {
+      "experiment_id": "M-777",
+      "arm": "spread",
+      "seed": 20297336,
+      "status": "COMPLETE",
+      "integrity_status": "INTEGRITY_PASS",
+      "integrity_errors": [],
+      "exit_code": 0,
+      "arm_wall_seconds": 288.7477437001653,
+      "turn_trace_rows": 41,
+      "expected_helper_calls": 21,
+      "direct_helper_rows": 21,
+      "helper_coverage_valid": true,
+      "helper_cpu_seconds": 3322.71875,
+      "helper_trace_error": null,
+      "helper_trace_sha256": "c494ad8c961cf3616db30b3b021abd3452f64c2a9a185426e9d1ce1a1af4aade",
+      "collector_process_count_observed": 4,
+      "collector_cpu_seconds": 34.828125,
+      "collector_cpu_measurement_valid": true,
+      "panel_path": "C:\\GitHub\\scrabble\\ai-vault-scrabble\\AI_Vault\\experiments\\M-777_data\\20297336\\spread\\panel.json",
+      "turns_path": "C:\\GitHub\\scrabble\\ai-vault-scrabble\\AI_Vault\\experiments\\M-777_data\\20297336\\spread\\turns.jsonl",
+      "helper_trace_path": "C:\\GitHub\\scrabble\\ai-vault-scrabble\\AI_Vault\\experiments\\M-777_data\\20297336\\spread\\direct_helper_processes.jsonl",
+      "stdout_sha256": "78606f845ee0451fc4141ac156ea9ca396970c3e9766601b7cefa3cf4b4eab08",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "runtime": {
+        "mitsake_workers_requested": 16,
+        "macondo_sim_threads": 16,
+        "macondo_master_seed_sha256": "4c7982781aadd5468e9ee5a5875dc86b61ce5dbe338610b4659931164fcceaf8",
+        "macondo_helper_sha256": "875551289b49a2a18b1fec33ecb901bd07d4fbe2d13af7ce8ed2e01b1b71953b",
+        "macondo_exe_sha256": "25d0cca69144b2f309fdb80ae1d56c311f6a996b06c41b1c1bd52d2c8220e070"
+      }
+    },
+    {
+      "experiment_id": "M-777",
+      "arm": "empirical_win_prob",
+      "seed": 20297336,
+      "status": "FAILED",
+      "integrity_status": "INTEGRITY_FAIL",
+      "integrity_errors": [
+        "panel_nonzero_exit",
+        "missing_panel",
+        "direct_helper_coverage_invalid",
+        "turn_game_indices_incomplete"
+      ],
+      "exit_code": 1,
+      "arm_wall_seconds": 3.187275500036776,
+      "turn_trace_rows": 0,
+      "expected_helper_calls": 0,
+      "direct_helper_rows": 0,
+      "helper_coverage_valid": false,
+      "helper_cpu_seconds": 0,
+      "helper_trace_error": "FileNotFoundError(2, 'No such file or directory')",
+      "helper_trace_sha256": null,
+      "collector_process_count_observed": 2,
+      "collector_cpu_seconds": 2.9375,
+      "collector_cpu_measurement_valid": true,
+      "panel_path": "C:\\GitHub\\scrabble\\ai-vault-scrabble\\AI_Vault\\experiments\\M-777_data\\20297336\\empirical_win_prob\\panel.json",
+      "turns_path": "C:\\GitHub\\scrabble\\ai-vault-scrabble\\AI_Vault\\experiments\\M-777_data\\20297336\\empirical_win_prob\\turns.jsonl",
+      "helper_trace_path": "C:\\GitHub\\scrabble\\ai-vault-scrabble\\AI_Vault\\experiments\\M-777_data\\20297336\\empirical_win_prob\\direct_helper_processes.jsonl",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "12317aec413554c3a3451fde34ae91631e5e95283a5438f82415ce838ad4e8e2",
+      "runtime": {
+        "mitsake_workers_requested": 16,
+        "macondo_sim_threads": 16,
+        "macondo_master_seed_sha256": "4c7982781aadd5468e9ee5a5875dc86b61ce5dbe338610b4659931164fcceaf8",
+        "macondo_helper_sha256": "875551289b49a2a18b1fec33ecb901bd07d4fbe2d13af7ce8ed2e01b1b71953b",
+        "macondo_exe_sha256": "25d0cca69144b2f309fdb80ae1d56c311f6a996b06c41b1c1bd52d2c8220e070"
+      }
+    }
+  ]
+}

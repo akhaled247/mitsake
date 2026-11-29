@@ -1,0 +1,3 @@
+# M849 amendment 01: Rust test filter path
+
+The first frozen command exited zero but executed 0 tests (`running 0 tests`, 105 filtered out): Rust test names include the module path. A seed-free `--list` inspection identified the exact registered test as `endgame::tests::m849_spread_and_win_loss_exact_solvers_match_exhaustive_oracle`. No solver or fixture values were evaluated in attempt 01. Preserve the original logs and source freeze. Update only the test selector, create source-freeze v02, and run once in a new child directory under the same 60-second cap. No algorithm, fixture, hypothesis, or outcome gate changes.

@@ -1,0 +1,59 @@
+{
+  "experiment_id": "M-796",
+  "status": "RETIRED_AFTER_FIRST_INTEGRITY_FAILURE",
+  "seed_range_inclusive": [
+    20297477,
+    20297484
+  ],
+  "cluster_seeds": [
+    20297477,
+    20297478,
+    20297479,
+    20297480,
+    20297481,
+    20297482,
+    20297483,
+    20297484
+  ],
+  "games_per_cluster_per_arm": 2,
+  "arm_count": 2,
+  "arms": [
+    "control",
+    "adaptive"
+  ],
+  "seat_swap": true,
+  "preserve_agent_racks_and_ordered_bag": true,
+  "macondo_version": "v0.13.9",
+  "macondo_bot": "SIMMING_BOT",
+  "mitsake_workers": 16,
+  "macondo_sim_threads": 16,
+  "total_games": 32,
+  "seed_validation_status": "PASS",
+  "freshness_basis": "M795 retired 20297469-20297476; authoritative route named 20297477 next; repository seed-reference audit found no prior invocation/reservation for 20297477-20297484.",
+  "validated_no_overlap_with_authoritative_ledger": true,
+  "one_shot_per_cluster_arm": true,
+  "retry_or_replacement_allowed": false,
+  "screen_only": true,
+  "promotion_authorized": false,
+  "source_freeze_sha256": "aa52069be7755d34112451cde00aba3e1ca70e42e8ac387cf708c07c85448f51",
+  "preregistration_sha256": "84e3fb44d2e846c09789c25a00a37700bf77ae7c20536211f903f955b376b8b2",
+  "power_request_diagnostic_sha256": "d16e56015bf601e18e7a16880399dde2a0f39da080664a48a3e864d525c854d9",
+  "power_guard_diagnostic_passed": true,
+  "ac_line_status": 1,
+  "zero_game_cluster_preflight_passed": true,
+  "preflight_game_invocations": 0,
+  "collection_disposition": {
+    "invoked_seeds": [20297477, 20297478],
+    "uninvoked_seeds": [20297479, 20297480, 20297481, 20297482, 20297483, 20297484],
+    "valid_clusters": 1,
+    "first_failure_seed": 20297478,
+    "failed_arm": "control",
+    "failure": "TIMED_OUT; incomplete panel; first-integrity-failure stop",
+    "all_reserved_seeds_retired": true,
+    "outcome_analysis_performed": false,
+    "aggregate_created": false,
+    "power_request_accepted_and_restored": true,
+    "system_event_diagnosis": "Windows Modern Standby entered after explicit Power Button event; execution-state request does not override explicit power-button actions",
+    "next_fresh_official_seed": 20297485
+  }
+}

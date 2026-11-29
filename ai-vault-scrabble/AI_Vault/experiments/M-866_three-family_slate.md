@@ -1,0 +1,30 @@
+# M866 three-family slate after M865
+
+**Date:** 2026-11-22. M865's frozen 264-game Greedy-vs-Greedy feasibility frame yielded 24 eligible roots and only three descriptor cells shared between parity partitions; it saved no states or values and did not test QD. M740's single-seed fixture had also failed. This is evidence that the tested source distribution is narrow, not evidence against QD. M794/champion remain unchanged.
+
+## Divergent candidates
+
+| Primary family | Mechanism and smallest falsifiable experiment | Evidence / prior art | Expected value, cost, uncertainty |
+|---|---|---|---|
+| Data, opponent characterization, empirical behavior | Construct an equal-budget source population from distinct deterministic play policies. Compare Greedy-vs-Greedy against an interleaved profile pool (Greedy/Heuristic on both seats) on paired fresh seeds. Measure eligible-root rate and common descriptor coverage, with no root state/value retention. | M865 shows low eligible descriptor coverage under only Greedy-vs-Greedy. PSRO maintains a population and samples opponent policies rather than relying only on self-play; its original objective is strategic robustness/equilibrium approximation, not Scrabble source-state coverage. Small transfer: test whether fixed policy profiles broaden descriptor coverage at the same number of games. | Cheap and directly addresses the observed source bottleneck. A coverage gain may reflect source mixture rather than QD or competitive value; measured state distribution could still be unrepresentative. |
+| Root candidate generation/action support | Constraint-guided synthesis of reachable low-bag public states with selected board/rack/support descriptors, then replay the witness history through the engine and independently check legality/tile conservation. | M740/M865 show direct self-play source scarcity; M819/M821 show some support omissions. Quantified-CSP test generation formulates adversarial test construction as a game/constraint problem, but no source provides Scrabble-specific constraints. Smallest experiment: synthesize one witness satisfying a fixed descriptor cell and verify it through ordinary legal transitions. | Highest potential to target rare algorithm failures; very high implementation and soundness risk. A merely legal board is not proof of reachability. |
+| Belief state / hidden-information modeling | Replace full hidden-world enumeration at larger bag counts with stratified posterior particles grouped by future legal-action signature; compare root estimates to exact references only on tiny supports. | M865 bottleneck comes from the narrow low-bag world/branch intersection. M839/M842/M844 document exact-state enumeration or runtime costs; M861 supports history-keyed particle planning only on a synthetic toy. | Could extend diagnostic coverage to ordinary positions, but changes the oracle regime and may introduce support bias. High conceptual and compute uncertainty. |
+
+## Selection
+
+Select the **Data/opponent-population source test** for M867. It is the lowest-cost discriminating check of the M865 source-distribution diagnosis and has a concrete, new mechanism: interleave a fixed policy population while holding the number of games and seed pairs constant. Do not interpret a coverage increase as a Scrabble decision improvement. Use fresh seeds, freeze policy constructors and split before running, and retain only eligible flags/descriptors. If profile diversity does not materially broaden coverage, do not respond by expanding the source budget or changing eligibility; move to controlled state synthesis as a new slate-selected hypothesis.
+
+## External source transfer
+
+- Lanctot et al., *A Unified Game-Theoretic Approach to Multiagent Reinforcement Learning* (NeurIPS 2017), https://proceedings.neurips.cc/paper_files/paper/2017/file/3323fe11e9595c09af38fe67567a9394-Paper.pdf. PSRO alternates policy-population expansion with meta-game analysis and samples opponent policies from a meta-strategy. Original assumptions concern strategic learning in multiagent games; its equilibrium claims do not transfer to a state-source collector. Here only the fixed population sampling mechanism motivates the experiment. No code is copied.
+- M. Sachenbacher and P. Maier, *Test Strategy Generation Using Quantified CSPs*, https://mediatum.ub.tum.de/doc/992601/document.pdf. Mechanism: formulate adversarial test generation as a quantified constraint/game problem. Original setting is software/system testing, not Scrabble positions. Possible transfer is legal-history synthesis; falsifier is any generated witness that fails replay or invariant checks. No code copied.
+
+## Independent perspectives
+
+- **First principles:** M865's archive never saw enough descriptor support. The issue occurs upstream of the QD selection rule: sampled states occupy too few bins.
+- **Adversarial critic:** A profile mixture can trivially increase apparent coverage by changing play tempo or yielding unrealistic terminal states; use paired seeds, equal game counts, a fixed existing policy portfolio, and frozen descriptors. Coverage alone is not quality.
+- **Cross-domain researcher / inventor:** PSRO's opponent-population sampling is a mechanism for avoiding one-policy ecological bias. Adapt only to generating a stratified source cohort, not to learning a best response or claiming equilibrium coverage.
+- **Experimental scientist:** Compare all arms on the same fresh seed identities, freeze seat assignment and policy seeds, measure paired per-seed eligibility and descriptor coverage, and do not retain state/value data. Predeclare minimum coverage and a stopping cap.
+- **Performance engineer:** Reuse the local Python move generator and lexicon; no Macondo, cloud, or native build. Bound game count and wall time, journal each completed seed, and prevent resumed/partial-frame analysis.
+
+Primary family for M867: **Data, opponent characterization, and empirical behavioral models**. M865 was a feasibility-only stop, so it does not advance or reset the substantive-family streak. The QD mechanism itself remains untested. No production/champion changes.

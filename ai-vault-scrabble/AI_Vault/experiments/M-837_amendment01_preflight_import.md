@@ -1,0 +1,3 @@
+# M837 amendment 01: preflight launch and unused import repair
+
+No cohort was captured and no search/value calls were made. One attempted `python -m scripts.m837_tail_risk_support` launch failed because `scripts/` is not an import package. The direct-file launch then reached the registered seed-free preflight, but stopped on an unused import of `RACK_SIZE` from the wrong module. Remove that unused import and invoke the frozen file path directly. Add the amendment and actual compiled native extension binary to the source freeze before repeating preflight. No hypothesis, fixture, support rule, metric, threshold, or seed range changes.

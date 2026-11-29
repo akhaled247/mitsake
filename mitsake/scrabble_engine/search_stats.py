@@ -22,6 +22,7 @@ class SearchStats:
     full_decision_wall_ms: float = 0.0
     depth2_cap_hit: bool = False
     depth2_effective_cap_ms: float = 0.0
+    rollout_depth_used: int = 0
     depth2_cap_meter_elapsed_ms: float = 0.0
     root_movegen_interrupted: bool = False
     move_stability_rounds: int = 0
@@ -30,6 +31,7 @@ class SearchStats:
     depth2_candidate_visits: list[int] = field(default_factory=list)
     depth2_candidate_root_ids: list[int] = field(default_factory=list)
     depth2_candidate_trial_elapsed_ms: list[list[float]] = field(default_factory=list)
+    depth2_candidate_trial_elapsed_ns: list[list[int]] = field(default_factory=list)
     gumbel_pool_ranks: list[int] = field(default_factory=list)
     gumbel_selected_roots: list[int] = field(default_factory=list)
     gumbel_q_ranks: list[float] = field(default_factory=list)
@@ -156,6 +158,14 @@ class SearchStats:
     exact_solves: int = 0
     exact_nodes: int = 0
     exact_endgame_fallback: bool = False
+    bagless_horizon_calls: int = 0
+    bagless_horizon_candidate_count: int = 0
+    bagless_horizon_valid_candidates: int = 0
+    bagless_horizon_completed_depth: int = 0
+    bagless_horizon_nodes: int = 0
+    bagless_horizon_value: int | None = None
+    bagless_horizon_fallback: bool = False
+    bagless_horizon_elapsed_ms: float = 0.0
     posterior_updates: int = 0
     posterior_particles: int = 0
     posterior_effective_sample_size: float = 0.0
@@ -197,6 +207,7 @@ class SearchStats:
             "full_decision_wall_ms": round(self.full_decision_wall_ms, 3),
             "depth2_cap_hit": self.depth2_cap_hit,
             "depth2_effective_cap_ms": round(self.depth2_effective_cap_ms, 3),
+            "rollout_depth_used": self.rollout_depth_used,
             "depth2_cap_meter_elapsed_ms": round(self.depth2_cap_meter_elapsed_ms, 3),
             "root_movegen_interrupted": self.root_movegen_interrupted,
             "move_stability_rounds": self.move_stability_rounds,
@@ -204,6 +215,7 @@ class SearchStats:
             "move_stability_early_stop": self.move_stability_early_stop,
             "depth2_candidate_visits": list(self.depth2_candidate_visits),
             "depth2_candidate_trial_elapsed_ms": [list(values) for values in self.depth2_candidate_trial_elapsed_ms],
+            "depth2_candidate_trial_elapsed_ns": [list(values) for values in self.depth2_candidate_trial_elapsed_ns],
             "gumbel_pool_ranks": list(self.gumbel_pool_ranks),
             "gumbel_selected_roots": list(self.gumbel_selected_roots),
             "gumbel_q_ranks": list(self.gumbel_q_ranks),

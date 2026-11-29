@@ -1,0 +1,19 @@
+{
+  "experiment_id": "M-775",
+  "status": "FROZEN_BEFORE_COLLECTION",
+  "python": "3.13.14 (tags/v3.13.14:fd17997, Jun 10 2026, 13:03:48) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "rustc": "rustc 1.99.0 (b940084d7 2026-09-28)",
+  "source_hashes": {
+    "ai-vault-scrabble/AI_Vault/experiments/M-775_native_cpu_watchdog_preregistration.md": "fafabc9d23ef9012a2620e29550465c2ab592de2e1d7d5f41ead34c9947f3ec0",
+    "mitsake/scripts/m775_cpu_watchdog.py": "1cfb1d2c05fb46e6c82855ea3861b4e73e16e57927bb4fbd039c823021458f49",
+    "mitsake/scripts/m775_cpu_watchdog.rs": "9a5e145224fac1b063b1c1bdf8cd40a02873bd03d32dac97c6eddff08e5f50a4",
+    "mitsake/scrabble_engine/macondo_client.py": "8d98b41a7dfc0898500f322ce03b99bf581da77c31c5ecf4a6d8eb1f90f9bdfe",
+    "ai-vault-scrabble/AI_Vault/experiments/M-775_cpu_watchdog.exe": "c541a2b6e9865824754045691f36f179633f7870af9a0bb978b928acf317961d"
+  },
+  "cpu_limit_seconds": 0.25,
+  "poll_interval_ms": 20,
+  "timeout_control_seconds": 0.2,
+  "runner_wall_limit_seconds": 30,
+  "command": "cd C:\\GitHub\\scrabble\\mitsake; .\\.venv\\Scripts\\python.exe scripts\\m775_cpu_watchdog.py --execute --freeze ..\\ai-vault-scrabble\\AI_Vault\\experiments\\M-775_source_freeze.json --out ..\\ai-vault-scrabble\\AI_Vault\\experiments\\M-775_measurements.json"
+}

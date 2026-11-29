@@ -1,0 +1,423 @@
+{
+  "experiment": "M792 seedless depth feasibility",
+  "registration": "M-792_late_game_depth_preregistration.md",
+  "position_seeds": [
+    792001,
+    792002,
+    792003,
+    792004,
+    792005,
+    792006,
+    792007
+  ],
+  "lexicon_sha256": "fe303b9bee29cfe56415913e8c16bdc7c457631297bb1b74d242b16461dd540b",
+  "runtime": {
+    "python": "3.13.14 (tags/v3.13.14:fd17997, Jun 10 2026, 13:03:48) [MSC v.1944 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26200-SP0"
+  },
+  "arms": {
+    "base": "serial Rust depth 2, candidates=12, trials=8, cap=6000ms",
+    "treatment": "same, adaptive depth 4 when unseen tiles are 9..14"
+  },
+  "pilot_pass": true,
+  "positions": 12,
+  "eligible_positions": 6,
+  "late_bag_coverage": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "move_changes": 1,
+  "positions_with_completed_depth4_trials": 6,
+  "positions_within_250ms_cap_overrun": 12,
+  "maximum_cap_overrun_ms": 0.0,
+  "pilot_rows": [
+    {
+      "label": "control_bag_86",
+      "fingerprint": "430e5e2c5bf20fc2e0636f9075f11a6c15997b962d30eb6697618b73775cd5d7",
+      "bag_count": 86,
+      "opponent_rack_size": 7,
+      "tiles_unseen": 93,
+      "base": {
+        "move": "8D FOINED 28",
+        "legal": true,
+        "depth_used": 2,
+        "full_trials": 112,
+        "fallback_trials": 0,
+        "cap_hit": false,
+        "reported_cap_ms": 6000.0,
+        "wall_ms": 2329.3172996491194,
+        "process_cpu_ms": 2281.25,
+        "wall_over_cap_ms": 0.0
+      },
+      "treatment": {
+        "move": "8D FOINED 28",
+        "legal": true,
+        "depth_used": 2,
+        "full_trials": 112,
+        "fallback_trials": 0,
+        "cap_hit": false,
+        "reported_cap_ms": 6000.0,
+        "wall_ms": 939.6274001337588,
+        "process_cpu_ms": 921.875,
+        "wall_over_cap_ms": 0.0
+      },
+      "move_changed": false
+    },
+    {
+      "label": "control_bag_70",
+      "fingerprint": "435d20319036dc4ae76587e04b79be6fdd8c831da312c5616c89bbff8bc0b0a8",
+      "bag_count": 70,
+      "opponent_rack_size": 7,
+      "tiles_unseen": 77,
+      "base": {
+        "move": "5J HIDE 30",
+        "legal": true,
+        "depth_used": 2,
+        "full_trials": 168,
+        "fallback_trials": 0,
+        "cap_hit": false,
+        "reported_cap_ms": 6000.0,
+        "wall_ms": 1023.7203999422491,
+        "process_cpu_ms": 953.125,
+        "wall_over_cap_ms": 0.0
+      },
+      "treatment": {
+        "move": "5J HIDE 30",
+        "legal": true,
+        "depth_used": 2,
+        "full_trials": 168,
+        "fallback_trials": 0,
+        "cap_hit": false,
+        "reported_cap_ms": 6000.0,
+        "wall_ms": 1008.6768004111946,
+        "process_cpu_ms": 984.375,
+        "wall_over_cap_ms": 0.0
+      },
+      "move_changed": false
+    },
+    {
+      "label": "control_bag_55",
+      "fingerprint": "4caa013770e64405e0774df4dd9f2bd2390cb49853126c00f1c6e7d0fbd147ac",
+      "bag_count": 55,
+      "opponent_rack_size": 7,
+      "tiles_unseen": 62,
+      "base": {
+        "move": "O1 GREYER 42",
+        "legal": true,
+        "depth_used": 2,
+        "full_trials": 128,
+        "fallback_trials": 0,
+        "cap_hit": false,
+        "reported_cap_ms": 6000.0,
+        "wall_ms": 620.9093001671135,
+        "process_cpu_ms": 609.375,
+        "wall_over_cap_ms": 0.0
+      },
+      "treatment": {
+        "move": "O1 GREYER 42",
+        "legal": true,
+        "depth_used": 2,
+        "full_trials": 128,
+        "fallback_trials": 0,
+        "cap_hit": false,
+        "reported_cap_ms": 6000.0,
+        "wall_ms": 681.4403003081679,
+        "process_cpu_ms": 656.25,
+        "wall_over_cap_ms": 0.0
+      },
+      "move_changed": false
+    },
+    {
+      "label": "control_bag_40",
+      "fingerprint": "2ea2ca165763f56d34315552e732a2b2274de9a72616ff0ba2c243a410eb790b",
+      "bag_count": 40,
+      "opponent_rack_size": 7,
+      "tiles_unseen": 47,
+      "base": {
+        "move": "J3 ALAE 15",
+        "legal": true,
+        "depth_used": 2,
+        "full_trials": 160,
+        "fallback_trials": 0,
+        "cap_hit": false,
+        "reported_cap_ms": 6000.0,
+        "wall_ms": 1754.0972996503115,
+        "process_cpu_ms": 1765.625,
+        "wall_over_cap_ms": 0.0
+      },
+      "treatment": {
+        "move": "J3 ALAE 15",
+        "legal": true,
+        "depth_used": 2,
+        "full_trials": 160,
+        "fallback_trials": 0,
+        "cap_hit": false,
+        "reported_cap_ms": 6000.0,
+        "wall_ms": 1685.3439998812973,
+        "process_cpu_ms": 1656.25,
+        "wall_over_cap_ms": 0.0
+      },
+      "move_changed": false
+    },
+    {
+      "label": "control_bag_24",
+      "fingerprint": "5c29c562afe9fd6c96ed2ce74cc7f827df87eed2b9cf3972c7e39d81392c0116",
+      "bag_count": 24,
+      "opponent_rack_size": 7,
+      "tiles_unseen": 31,
+      "base": {
+        "move": "F6 QUIRK 28",
+        "legal": true,
+        "depth_used": 2,
+        "full_trials": 136,
+        "fallback_trials": 0,
+        "cap_hit": false,
+        "reported_cap_ms": 6000.0,
+        "wall_ms": 199.9949999153614,
+        "process_cpu_ms": 187.5,
+        "wall_over_cap_ms": 0.0
+      },
+      "treatment": {
+        "move": "F6 QUIRK 28",
+        "legal": true,
+        "depth_used": 2,
+        "full_trials": 136,
+        "fallback_trials": 0,
+        "cap_hit": false,
+        "reported_cap_ms": 6000.0,
+        "wall_ms": 196.12649967893958,
+        "process_cpu_ms": 203.125,
+        "wall_over_cap_ms": 0.0
+      },
+      "move_changed": false
+    },
+    {
+      "label": "control_bag_15",
+      "fingerprint": "8d278e24e1a885a395bc35dcd920555a72445db2172e51e6894828090469e915",
+      "bag_count": 15,
+      "opponent_rack_size": 7,
+      "tiles_unseen": 22,
+      "base": {
+        "move": "H1 CUTE 26",
+        "legal": true,
+        "depth_used": 2,
+        "full_trials": 136,
+        "fallback_trials": 0,
+        "cap_hit": false,
+        "reported_cap_ms": 6000.0,
+        "wall_ms": 446.76029961556196,
+        "process_cpu_ms": 421.875,
+        "wall_over_cap_ms": 0.0
+      },
+      "treatment": {
+        "move": "H1 CUTE 26",
+        "legal": true,
+        "depth_used": 2,
+        "full_trials": 136,
+        "fallback_trials": 0,
+        "cap_hit": false,
+        "reported_cap_ms": 6000.0,
+        "wall_ms": 446.3771996088326,
+        "process_cpu_ms": 421.875,
+        "wall_over_cap_ms": 0.0
+      },
+      "move_changed": false
+    },
+    {
+      "label": "late_bag_2",
+      "fingerprint": "0d4029c045a373f12be8675aa385c2659f4a482768ed7c2f62ad8e9849b1b966",
+      "bag_count": 2,
+      "opponent_rack_size": 7,
+      "tiles_unseen": 9,
+      "base": {
+        "move": "11C NEUSTON 83",
+        "legal": true,
+        "depth_used": 2,
+        "full_trials": 136,
+        "fallback_trials": 0,
+        "cap_hit": false,
+        "reported_cap_ms": 6000.0,
+        "wall_ms": 279.2930998839438,
+        "process_cpu_ms": 281.25,
+        "wall_over_cap_ms": 0.0
+      },
+      "treatment": {
+        "move": "11C NEUSTON 83",
+        "legal": true,
+        "depth_used": 4,
+        "full_trials": 136,
+        "fallback_trials": 0,
+        "cap_hit": false,
+        "reported_cap_ms": 6000.0,
+        "wall_ms": 357.97910019755363,
+        "process_cpu_ms": 343.75,
+        "wall_over_cap_ms": 0.0
+      },
+      "move_changed": false
+    },
+    {
+      "label": "late_bag_3",
+      "fingerprint": "db1f8ca2355a5f6a6eca86b3d3ee548d3a4fee8318804208493b11b127ec9afa",
+      "bag_count": 3,
+      "opponent_rack_size": 7,
+      "tiles_unseen": 10,
+      "base": {
+        "move": "N7 BATON 19",
+        "legal": true,
+        "depth_used": 2,
+        "full_trials": 152,
+        "fallback_trials": 0,
+        "cap_hit": false,
+        "reported_cap_ms": 6000.0,
+        "wall_ms": 387.07869965583086,
+        "process_cpu_ms": 375.0,
+        "wall_over_cap_ms": 0.0
+      },
+      "treatment": {
+        "move": "N10 BO 20",
+        "legal": true,
+        "depth_used": 4,
+        "full_trials": 152,
+        "fallback_trials": 0,
+        "cap_hit": false,
+        "reported_cap_ms": 6000.0,
+        "wall_ms": 596.9360000453889,
+        "process_cpu_ms": 609.375,
+        "wall_over_cap_ms": 0.0
+      },
+      "move_changed": true
+    },
+    {
+      "label": "late_bag_4",
+      "fingerprint": "785192ca895b7b05e299acd7476ec04e11198e4f13c180ff44aa17e3a9e05f03",
+      "bag_count": 4,
+      "opponent_rack_size": 7,
+      "tiles_unseen": 11,
+      "base": {
+        "move": "10F HEX 36",
+        "legal": true,
+        "depth_used": 2,
+        "full_trials": 144,
+        "fallback_trials": 0,
+        "cap_hit": false,
+        "reported_cap_ms": 6000.0,
+        "wall_ms": 463.98700028657913,
+        "process_cpu_ms": 421.875,
+        "wall_over_cap_ms": 0.0
+      },
+      "treatment": {
+        "move": "10F HEX 36",
+        "legal": true,
+        "depth_used": 4,
+        "full_trials": 144,
+        "fallback_trials": 0,
+        "cap_hit": false,
+        "reported_cap_ms": 6000.0,
+        "wall_ms": 688.1420998834074,
+        "process_cpu_ms": 656.25,
+        "wall_over_cap_ms": 0.0
+      },
+      "move_changed": false
+    },
+    {
+      "label": "late_bag_5",
+      "fingerprint": "633f69428049a8042bba2854686233800dc083a109e4b138d8dac6ed3f481d72",
+      "bag_count": 5,
+      "opponent_rack_size": 7,
+      "tiles_unseen": 12,
+      "base": {
+        "move": "2G NOOK 22",
+        "legal": true,
+        "depth_used": 2,
+        "full_trials": 128,
+        "fallback_trials": 0,
+        "cap_hit": false,
+        "reported_cap_ms": 6000.0,
+        "wall_ms": 175.30359979718924,
+        "process_cpu_ms": 171.875,
+        "wall_over_cap_ms": 0.0
+      },
+      "treatment": {
+        "move": "2G NOOK 22",
+        "legal": true,
+        "depth_used": 4,
+        "full_trials": 128,
+        "fallback_trials": 0,
+        "cap_hit": false,
+        "reported_cap_ms": 6000.0,
+        "wall_ms": 266.82320004329085,
+        "process_cpu_ms": 250.0,
+        "wall_over_cap_ms": 0.0
+      },
+      "move_changed": false
+    },
+    {
+      "label": "late_bag_6",
+      "fingerprint": "f7933e5afb6c791e290acf0fc0bd68d87f082ad2c5fdb9d67a95e4d1f2e48f3f",
+      "bag_count": 6,
+      "opponent_rack_size": 7,
+      "tiles_unseen": 13,
+      "base": {
+        "move": "13I GUANACO 24",
+        "legal": true,
+        "depth_used": 2,
+        "full_trials": 136,
+        "fallback_trials": 0,
+        "cap_hit": false,
+        "reported_cap_ms": 6000.0,
+        "wall_ms": 293.17770013585687,
+        "process_cpu_ms": 265.625,
+        "wall_over_cap_ms": 0.0
+      },
+      "treatment": {
+        "move": "13I GUANACO 24",
+        "legal": true,
+        "depth_used": 4,
+        "full_trials": 136,
+        "fallback_trials": 0,
+        "cap_hit": false,
+        "reported_cap_ms": 6000.0,
+        "wall_ms": 495.56840024888515,
+        "process_cpu_ms": 484.375,
+        "wall_over_cap_ms": 0.0
+      },
+      "move_changed": false
+    },
+    {
+      "label": "late_bag_7",
+      "fingerprint": "5eada6f262cafa4bced039531b45fc9537db1d40e4f9157fc9b6c83ebb0ea0a5",
+      "bag_count": 7,
+      "opponent_rack_size": 7,
+      "tiles_unseen": 14,
+      "base": {
+        "move": "N4 THUG 26",
+        "legal": true,
+        "depth_used": 2,
+        "full_trials": 144,
+        "fallback_trials": 0,
+        "cap_hit": false,
+        "reported_cap_ms": 6000.0,
+        "wall_ms": 317.1143000945449,
+        "process_cpu_ms": 312.5,
+        "wall_over_cap_ms": 0.0
+      },
+      "treatment": {
+        "move": "N4 THUG 26",
+        "legal": true,
+        "depth_used": 4,
+        "full_trials": 144,
+        "fallback_trials": 0,
+        "cap_hit": false,
+        "reported_cap_ms": 6000.0,
+        "wall_ms": 459.9933000281453,
+        "process_cpu_ms": 437.5,
+        "wall_over_cap_ms": 0.0
+      },
+      "move_changed": false
+    }
+  ]
+}

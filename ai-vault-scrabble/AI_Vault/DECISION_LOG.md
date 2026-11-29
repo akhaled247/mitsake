@@ -918,3 +918,258 @@ M709 Tier1 update (2026-11-17): Added the native legal root/reply adapter and a 
 
 
 **2026-11-20 - M747 disposition:** 240 synthetic roots completed. Stable regime delta regret 0.000 (control already included the full-reference best action); Moderate +0.002027 (95% bootstrap [0,+0.006082]); Rank-Reversal -2.636008 ([-2.812728,-2.461188]). The preregistered stable/moderate advancement gate failed; stress result is not strength evidence. Root-support streak=1. Next: make a three-family slate and investigate the real pilot/deep rank relationship before considering a follow-up.
+
+
+2026-11-20 / M782: Close the uniform 8-vs-16 budget route with no selection. Eight clusters passed integrity, but paired strength and absolute-strength gates failed/inconclusive; do not confirm or promote either budget. Do not extend uniform-32 unchanged after M781 watchdog failure. Route M783 to source-level evaluation of Macondo RangeFinder and Mitsake full-rack posterior methods; preregister fresh predictive validation and inference cost before implementation/data access. Predictive success alone cannot change the champion or production defaults.
+
+2026-11-20 / M783 route audit: The proposed full-rack RangeFinder predictive screen substantially duplicates M539-M553, which already exercised pinned RangeFinder with history-backed states, found unstable/inconsistent lift, exceeded the decision context, and failed both registered tactical-value checks. M782 was against `SIMMING_BOT` and did not use RangeFinder. Do not reserve seed 20297436 or repeat a predictive-only study. This is a route no-go, not a new inference falsification. Re-rank remaining integrations under the owner directive before selecting M784; champion/defaults unchanged.
+
+2026-11-20 / M784 rerank: Audited prior mechanisms and source state, including EX-225 legal-state rollout (ambiguous), EX-240 complete-game rollout (ambiguous/high cost), EX-227 branch-complexity clock (crushed/saturated), and EX-277 move-stability stopping (27.28% less compute; unmatched). Repeating these unchanged is not justified. Select M785's game-level time bank: hold a frozen per-game compute allowance and transfer stability-stop savings to later uncertain roots. This is a new allocation level and directly tests the owner directive's adaptive-thinking objective. Preregister before code; require budget accounting and an instrumented transfer witness before seeds. No seed reserved; next fresh official seed remains 20297436. Champion/defaults unchanged.
+
+2026-11-20 / M785 implementation audit: Initial clock-only code would not expand the move-stability loop beyond 64 trials; caught before any competitive data. Prereg amendments 01-02 add a cap-derived treatment horizon (64→128) and state that unused base time can come from early stability stopping or completing the fixed horizon below cap. Seedless controlled fixtures verified 768→512 completed samples under treatment (64 then 128) versus 768→256 under fixed control, with legal moves and no overrun; tiny lexicon, mechanism evidence only. Focused Python/native tests passed; Rust 96 passed / one long pre-existing test filtered. Do not reserve official seeds until representative transfer pilot, diagnostic audit, and source freeze complete. Champion/defaults unchanged.
+
+2026-11-20 / M785 Tier 1: Native NWL23 seedless pilot verified a low-work legal exchange fallback transfers 5975.6ms to a later unresolved root. Treatment assigned 128 trials / 11975.6ms and completed 1007 samples; fixed control used 64 / 6000ms and completed 494. Legal actions and zero overrun passed. This is mechanism evidence only; treatment wall was ~2.03x control on the diagnostic. Earlier cap-only attempt and two timing defects were caught and fixed before seed reservation. Source freeze is recorded; reserve seeds 20297436-20297440 for five paired two-seat-swap clusters, one-worker Macondo, no retries. Next execute the exact zero-game preflight; if any mismatch, stop before game invocation. Champion/defaults unchanged.
+
+
+2026-11-20 / M785 integrity disposition: The frozen zero-game preflight passed, but the first dispatched cluster failed before either arm started a game. Both children rejected the explicitly registered cooperative movegen flag in the SearchAgent config guard. No opponent helper calls or competitive outcomes occurred; 20297436-20297440 are retired, with no retries or aggregate. This is an implementation defect, not a falsification. Removed the contradictory guard restriction and added a regression test; focused test passes. Repeating the same preregistered screen requires a fresh block, registered as M786 at 20297441-20297445. Champion/defaults unchanged.
+
+
+2026-11-20 / M786 integrity disposition: Both arms on seed 20297441 passed launch/config and helper coverage, and paired initial states matched, but each reached the frozen 900s arm watchdog with an incomplete two-game panel. Each arm recorded 29 turns and 14 helper calls; direct helper CPU was 858.594s control and 843.250s treatment, with no helper timeout. No competitive outcomes. Retire 20297441-20297445, no retry or aggregate. This identifies an underestimated one-worker operational bound, not a strategy result. M787 prospectively doubles the arm watchdog to 1800s and sets 3700s per cluster based on observed throughput; total remains capped at eight hours. Fresh block 20297446-20297450. Champion/defaults unchanged.
+
+
+2026-11-20 / M787 integrity disposition: Control arm completed both games in 1623.15s, with 49 turn rows and 24 direct helper records. Its bank diagnostics were present under `search_diagnostics`, but the frozen collector looked at top level and falsely failed the arm; the runner had already started treatment. Stopped the treatment process tree after the first failed arm integrity check. No valid pair/outcome; retire 20297446-20297450, no retry or aggregate. Found analysis defect too: `games_detail.wall_seconds` includes Macondo time, so it cannot represent Mitsake decision wall. M788 freezes corrected diagnostic path, immediate stop-after-arm-failure, and resource calculation from `full_decision_wall_ms_by_decision`; fresh seeds 20297451-20297455, unchanged strength gates and 1800s/arm, 3700s/cluster, 8h total.
+
+
+2026-11-20 / M788 integrity stop: Corrected checker passed the saved M787 control report after normalizing only its experiment id; per-game bank fields and assigned trajectories were present under `search_diagnostics`, and Mitsake decision wall from game rows summed to 105.462s vs 1618.131s whole-game wall. M788 then stopped seed 20297451 at the 1800s arm watchdog with 41 turns/20 direct helper records and 1664.547 helper CPU seconds; no complete panel, treatment not started. Retire 20297451-20297455, no retry/aggregate. M789 keeps all strength/resource criteria and collector fixes, raises watchdog prospectively to 2700s/arm and 5500s/cluster from observed throughput, same 8h total; fresh 20297456-20297460.
+
+
+2026-11-21 / M789 closed: All five paired clusters passed integrity. Spread delta +19.9 (95% cluster-t CI [-88.96,+128.76]); treatment absolute mean -27.7; bank/fixed decision-wall ratio 1.161 [1.141,1.181], CPU ratio 1.154 [1.132,1.175]. No advancement, confirmation, or promotion; champion/defaults remain unchanged. The frozen analyzer was not modified after its pre-data `game_index`/`index` schema bug surfaced. A separately hashed recovery script added the correctly named key plus explicit seat-swap checks and emitted the preregistered aggregate. Next: audit confidence-based stopping/elimination against pinned Macondo and Mitsake, with no seed reservation until a valid utility and calibration plan exist.
+
+2026-11-21 / M790-M791 confidence stopping closed: pinned-source/utility audit followed by two independent synthetic CS constructions. M790 paired Hoeffding mixture saved 0.87% separated-arm work; M791 predictable plug-in empirical-Bernstein saved 0.28%. Both passed the finite synthetic no-false-elimination diagnostic but failed the frozen >=15% work gate; neither certified a root. No official seeds, production changes or strength inference. Do not tune/repeat. Return to a source-backed integration with a real-position and competitive evaluation path; fresh official seed remains 20297461, unreserved. Details/checkpoint in `experiments/M-790_disposition.md`, M791 artifacts, and `session_checkpoints/2026-11-21-M791-prpl-eb-closed.md`.
+
+
+2026-11-21 / M792-M793 decision: Keep adaptive depth serial and opt-in; do not enable the parallel four-ply route until same-world parity, tile transitions, forced interruption, fallback accounting, and PRNG rollback pass. M792 feasibility is not strength evidence. Fresh official seed 20297461 remains unreserved; no commit/push or promotion.
+
+
+2026-11-21 / M793-M794: M793 exact-world parity, blank transition, forced interruption, RNG rollback, cap fallback and seedless parallel dispatch passed. Keep the algorithm opt-in. Proceed to preregistered M794 eight-cluster fixed-depth-vs-adaptive-depth SIMMING screen. Source freeze (23 hashes), seed reservation 20297461-20297468 and exact-command zero-game preflight passed. Next action is integrity-gated collection; no outcome peeking. No strength result, confirmation, or production change yet.
+
+
+2026-11-21 / M794 disposition: eight paired clusters passed integrity. Adaptive four-ply treatment did not pass its registered development gates (paired +6.0, t95 [-26.32,+38.32]; absolute +16.75, t95 [-8.23,+41.73]); no candidate selected or confirmation authorized. Decision wall vs Macondo was low for both arms (0.04198 control / 0.05099 adaptive), while Mitsake CPU was only 1.69% / 2.29% of Macondo CPU. Four-ply route activated 13/180 turns, zero cap/fallback. M794 seeds consumed; next fresh 20297469. Select a new six-ply late continuation hypothesis for preregistration and correctness/feasibility gates; no seeds reserved.
+
+
+2026-11-21 / M795 preregistered: six-ply parallel continuation in the same 9-14-unseen band, fixed depth-two control, M794 competitive gates retained. It extends the source-cited Macondo phase horizon beyond the verified four-ply approximation, but is unverified. Next implement behind opt-in and require same-world serial parity, per-ply conservation including blanks/terminal/bag exhaustion, forced interrupt/PRNG rollback, legal cap fallback and seedless NWL23 dispatch feasibility. Proposed fresh seeds 20297469-76 are not reserved.
+
+
+2026-11-21 / M796 disposition: stop at the registered first integrity failure; retire all seeds 20297477-20297484; do not analyze outcomes or aggregate. Windows Modern Standby after explicit Power Button events suspended the collector despite the accepted/released execution-state request. No six-ply strength inference; preserve the hypothesis for a suitable host, keep champion/defaults unchanged, and do not retry on this machine until execution environment availability is resolved. See experiments/M-796_disposition.md and session_checkpoints/2026-11-21-M796-power-button-stop.md.
+
+2026-11-22 / M799-M800: Preserve the preregistered one-bag shared-PEG-TT experiment as non-promoting. M797/M798 generator failures had no search evidence. M799 established 8/8 state-generation feasibility but its first control call failed after native-search entry due to the global Python extension lacking a diagnostic accessor; exclude the possibly evaluated state 7990001. M800 used the project venv for seven remaining states; 14/14 calls completed, actions matched, but every arm hit the fixed 6s cap and no paired case completed all 32 finalist/world evaluations. Treatment cross-world hits in 3/7 positions are insufficient to meet the frozen gate. Do not tune caps, reuse cohorts, or infer strength. Keep champion/defaults unchanged. Next audit PEG1 world expansion and TT key/work semantics; any new computation structure requires fresh preregistration.
+
+2026-11-22 / M801: Retain exact duplicate-face weighted aggregation as an opt-in, mathematically parity-verified stepping stone, but reject its current fixed-budget package. The fresh eight-position pilot had duplicate faces in 7/8, yet both arms capped everywhere; treatment added no physical-equivalent completed world mass, with median mass ratio 1.00 and mass-per-node ratio 0.962. Do not tune/reuse these seeds or promote. Evidence points to timeout salvage and world-major scheduling as the stronger bottleneck. Next preregister common-depth round-robin across all finalist/world pairs; require identical evaluation horizon across candidate moves and exact parity/interruption tests. Champion/defaults unchanged.
+
+2026-11-22 / M802-M803: Retain common-horizon round-robin and exact multiplicity aggregation as correctness-verified stepping stones, but reject the tested fixed-budget packages. M802 reached full depth one in 5/8 fresh states vs a 6/8 gate. M803 grouped treatment reached 4/8, equal to physical round-robin control, with zero 25% mass lifts. Do not rerun/tune seeds 8020001-8030008 or promote either flag. Close these PEG efficiency variants for the 6s/four-finalist configuration and rerank a different structural integration family. No strength claim; champion/defaults unchanged.
+
+2026-11-22 / M808-M809: Keep the bagless common-horizon route opt-in; local integration and action-space correctness passed, but neither experiment measured strength. M809 added pass to the restricted root and preserved it during broad-screen pruning, with focused Rust parity/interruption, release build, and Python bridge tests passing. Do not promote or change defaults. Exchange is illegal with an empty bag; the rules require at least seven bag tiles. After the competitive host is resolved, preregister a fresh equal-compute screen against pinned M794 using unreserved official seed 20297485; apply the existing advancement gate unchanged.
+
+2026-11-22 / M810: The bagless horizon candidate had no path through the authoritative EX-043 panel. Add and retain a default-off `--search-bagless-horizon-endgame` option, thread it into SearchAgent through existing config guards, and emit the selected flag in result JSON. Focused panel/match/agent tests passed; fake panel only, no match or seed. Colab T4 smoke and cleanup succeeded, but do not transfer project or NWL23 assets until a Linux panel/runtime preflight and applicable NWL23 cloud-processing rights are established. Champion/defaults unchanged.
+
+## 2026-11-22 - M811 cloud dependency boundary
+
+M811 established that the M808/M809 native package builds/imports on Colab T4 (Python 3.13.16, Rust 1.99.0) and that EX-043 exposes the route. The helper source depends on two context-bound Macondo diagnostic APIs absent upstream v0.13.9. Automatic Go module resolution also transferred the Macondo module data tree into the ephemeral runtime, contrary to M811's frozen scope; cleanup was confirmed. No Mitsake NWL23 asset or game data was used. Stop implicit Macondo fetches. Any follow-up cloud build must package an audited source-only Macondo dependency with an explicit hash allowlist and no data/model/lexicon/binary/test assets, or await rights clarification. This is infrastructure evidence only; no strength inference or seed use.
+
+## 2026-11-22 - M812 source-only helper build
+
+A hash-verified source-only Macondo package (211 non-test Go files, exact local v0.13.9 context-bound source, GPL license; no data/model/lexicon/binary/test fixtures) resolved locally and built the CGP helper on requested T4 under Go 1.27.2. First attempt's replacement path was one directory too shallow; after correcting only that runner path, the identical archive passed and Colab cleanup was confirmed. Do not resume matches yet: NWL23 cloud-use rights and runtime helper CPU/lifecycle telemetry remain open. No strength inference or seed use; champion/defaults unchanged.
+
+## 2026-11-22 - M813 portable process telemetry
+
+Added a POSIX helper runner using per-PID wait4 resource usage, procfs CPU-limit sampling, temporary-file output capture, and common trace fields; Windows GetProcessTimes behavior remains in place. Synthetic Linux/WSL2 and Windows checks passed, including exact child CPU comparison, sibling isolation, CPU watchdogs, timeout/reaping, output hashes, and nonzero status. This enables future Linux compute accounting but is not a Macondo game or strength result. Next resolve NWL23 cloud-use rights; no seed or defaults changed.
+
+## 2026-11-22 - M814 asset-free helper launch
+
+Keep using only the explicit source-only Macondo replacement for cloud helper checks. M814 showed it can build and reach the required-CGP guard through POSIX telemetry without Macondo module/data retrieval. This closes the narrow no-input launch integration, not full panel runtime or rights. Ordinary Go dependencies were downloaded. Do not transfer NWL23/derived assets, reserve or invoke 20297485, or infer strength until project cloud-use rights are established and the panel preflight is complete. Champion/defaults unchanged.
+
+## 2026-11-22 - M815 NWL23 cloud-rights audit
+
+Repository provenance/benchmark records do not contain a license grant or cloud-use terms. NASPA public NWL2023/FAQ pages describe a developer access route and direct free-software developers to contact NASPA for details, but do not resolve this project's ephemeral third-party cloud scope. No external message sent. Keep NWL23 and derived assets local and 20297485 unreserved until the existing grant or owner clarification resolves scope. See experiments/M-815_nwl23_cloud_rights_audit.md.
+
+## 2026-11-22 - M816 bagless endgame diagnostic
+
+M816 observed better Macondo action alignment for M808/M809 bagless horizon treatment (6/8 vs default 4/8) on eight fresh local positions, but the treatment cost about 24.7x default decision wall. Macondo used up to 16 threads, making the wall comparison resource-mismatched; this is not strength or exact-optimality evidence. The next useful engineering question is whether shared-horizon root continuations can use multiple workers without changing common-depth actions or increasing CPU unacceptably. Keep the route opt-in. See M816 disposition and artifacts.
+
+2026-11-22 / M822 decision: close the conservation-aware leaf agreement experiment as a directional no-go. Preserve its default-off implementation as a reference. Do not spend more strength-evaluation budget on this exact implementation. Since the full move-generation fraction cost is high and the cohort root racks all had zero stuck score, test Macondo?s exact cross-set zero shortcut plus full-generation fallback (M823) before any new strength claim.
+
+2026-11-22 / M825 decision: preserve shared-mask reuse as a default-off efficiency optimization; it passed CPU and same-depth parity gates but conveys no strength claim. Validate the post-freeze deadline-guard correction before wider use. Stop repeating ordinary bagless conservation samples: M822/M824/M825 root states had zero opponent stuck score. M826 targets fresh positive-stuck positions.
+
+
+2026-11-22 / M826 decision: close the positive-stuck diagnostic at its frozen 8-state capture requirement. Five qualifying states among 103 eligible and 100 seeds were insufficient; no outcome comparison occurred. Do not extend/reuse this cohort or draw an algorithm conclusion. Next audit calibrated spread-utility anytime search against EX-214 and pinned Macondo Stop99, then preregister only if the mechanism and failure boundary differ materially.
+
+
+2026-11-22 / M827-M828 decision: retain M827 only as a synthetic mechanism result. M828 failed the frozen real-position transfer gate (contrast MSE +8.42%, improvement on 1/6 roots). Close this estimator/features/budget combination without tuning or cohort reuse; leave production defaults and champion unchanged. Select a fresh equal-width Pareto support mechanism diagnostic as M829, motivated by the independent M819 support omissions and M821 width-24 signal. Do not reuse M744 fixture/source cohorts.
+
+
+2026-11-22 / M829-M830: M829 is an infrastructure stop (12-action truncation mismatch; zero rollout evaluations). M830 corrected support accounting and completed fresh roots; treatment changed no selected action in 6/6 and added 3.40x median ranking cost, so close this exact Pareto support rule without cohort reuse. Next select fixed blank-count-stratified common-rack sampling as a new mechanism; test synthetic nonlinear response first. External transfer notes and alternative-family slate: `experiments/M-831_research_slate.md`.
+
+
+2026-11-22 / M831: close the fixed blank-count proportional sampler at its registered synthetic gate (13.33% contrast-MSE reduction vs 15% required). Preserve the modest aligned regret signal and null robustness as stepping stones; do not rerun seed 83101 or test real roots. Select M832 adaptive, contrast-aware stratum allocation as a different mechanism, motivated by the gap between fixed proportional and oracle Neyman allocation. Preregister a bounded heteroscedastic synthetic test before implementation/evaluation; see `experiments/M-832_research_slate.md`.
+
+
+2026-11-22 / M832: All preregistered adaptive blank-stratum allocation synthetic gates passed. Aligned contrast-MSE reduction 31.01%, paired regret-gain 95% CI [+0.01359,+0.01915], null penalty +0.00243, common-mode allocation TV 0.08327, maximum absolute bias 0.00329. This supports the allocator only under tested synthetic distributions. Preregister the separately authorized fresh-root transfer test with held-out worlds before running it; no engine integration, strength inference, champion/default change, NWL23 cloud processing, or official seed use.
+
+
+2026-11-22 / M833-M834: Close the exact M832 bonus-4 blank-stratum allocator for the M736 depth-two kernel. M833's late-draw transfer reduced held-out contrast MSE only 0.239% with 1/6 roots improved and sparse active strata. M834's eight-root opening transfer, with all three strata active, worsened aggregate contrast MSE 0.668% and improved only 3/8 roots; root-cluster bootstrap interval [-0.254,+0.248] includes zero. Reference regret was not materially worse. M834 had two archived resource stops and one complete fresh-frame run; its registered secondary dispersion summary was omitted and documented. Do not tune or reuse roots/worlds. No Macondo strength test, integration, or default change. Next select from a distinct-family slate.
+
+| D-M835 | M835 exchange posterior remains research-only after exact parity; next gate is synthetic policy-mismatch robustness before any fresh real-opponent cohort | Exact implementation parity is not evidence that an opponent chooses uniformly among legal exchanges | Current agent models, champion, and production defaults |
+
+| D-M836 | Quarantine M836's deterministic synthetic values because its corrected pre-run freeze did not exist | The chained command continued after the freeze path error; no outcome may count toward preregistered gates | M835 exact transition primitive remains research-only; no synthetic robustness conclusion |
+| D-M837 | Close the 16-world lower-tail support overlay at the tested width and low-branch regime | Six fresh roots changed support but changed no selected actions or held-out value/regret | Do not tune/reuse M837 data; require another mechanism family for the next cycle |
+
+| D-M838 | Advance the independently implemented ISMCTS prototype only to a fresh local Scrabble feasibility diagnostic | Synthetic strategy-fusion witness and control gates passed; no real-game evidence | Production integration, strength panel, champion/default change, and any implication of equilibrium convergence |
+
+| D-M839 | Proceed with a narrow post-transition information-set feasibility test, not a new MCTS strength screen | M683 root-key and four-rollout checks did not verify second-own-decision merging after real Scrabble draws; M688's broad two-decision runtime test failed and M742's exact tree hit a resource cap | Freeze M839, run only the ten-seed local NWL23 frame; no Macondo, production, or strength claim |
+
+| D-M839 | Close M839 as a protocol/resource failure and retire the entire source frame | Its cooperative clock could not interrupt synchronous legal-action generation; no outcome artifact exists | No unchanged retry; next substantive experiment uses Belief family after two consecutive Search experiments; preserve champion/defaults and competitive seed ledger |
+
+| D-M840 | Select persistent latent-type exchange belief from the required non-Search slate | M835's uniform one-action posterior is exact but policy-specific; M836's one-observation output is quarantined; sequential latent-parameter Bayesian modeling offers a distinct mechanism with an exact finite oracle | Freeze new policy pair/pools and test against reset-type model on independent synthetic episodes only; no M839 seed or M836 output reuse |
+
+| D-M840 | Keep exact latent-type filter as a verified research primitive, reject its registered predictive-utility claim for this model pair | Oracle parity passed, but Brier reduction was 0.0435% vs 5% gate; pool 2 policy preferred-actions never differed | Do not tune policies/pools or reuse M840/M836 evidence. Select a new three-family slate; M839 cap failure makes hard process-level timeouts and durable progress the immediate infrastructure candidate |
+
+| D-M841 | Validate a parent-owned timeout before any new local game fixture generation | M839 showed a child-side cooperative clock cannot interrupt synchronous legal generation; no M839 algorithm values exist | Use only synthetic children; passing enables a new preregistered frame but does not restore 8391001-8391010 or claim Scrabble strength |
+
+| D-M841 | Use the verified direct-child watchdog for a fresh local feasibility diagnostic | Synthetic fast/blocked controls passed all eight gates with durable logs and reap in 1.010s | No process-tree claims; M839 seeds remain retired; no strength or production inference |
+| D-M842 | Close the fresh information-set frame as a resource stop | Fixture found at 8421001/ply 34; audit exceeded 120s and no values or state were durable | Retire 8421001-8421010; do not replay or increase timeout; no algorithm inference |
+| D-M843 | Preserve the exact VOI primitive but quarantine the pre-freeze output | The deterministic synthetic run matched its exact oracle, but source freeze came after execution | Do not cite as confirmation or rerun same cases; next experiment requires fresh preregistered data and pre-run freeze |
+
+| D-M844 | Close the frozen play-choice posterior run as a resource stop; do not repeat unchanged | Source freeze/preflight and focused tests passed, but child produced no output in 30s; stage cannot be localized | No Brier or strategy inference. Next use a three-family paradigm-shift slate and require durable stage checkpoints |
+
+| D-M844-C01 | Reclassify selected M844 candidate as redundant after audit | Existing EX-222/M528/EX-230 evidence already tests observed-play rack posteriors and counterfactual action likelihoods | Preserve immutable M844 artifacts; no retry/tuning or evidence claim. Selection audit must search registry and implementation before slate selection |
+| D-M845 | Select main-diagonal canonical transposition as Tier-1 feasibility candidate | M807 demonstrates a runnable exact bagless search target; StateKey has no canonicalization. QD ranker work (M669/M730) and information-set-search feasibility (M838/M839/M842) have direct precedent or resource problems | Preregister strict automorphism and exact-parity falsifiers before implementation. No full symmetry group, Macondo, official seed, production integration, or strength claim |
+
+| D-M846 | Treat synthetic transpose-key node reduction as a Tier-1 signal only | Values and mapped legal actions matched; symmetric fixture nodes fell 32.09%, asymmetric fixture unchanged. CPU and reachable-state transfer untested; detailed prereg was post-implementation, so exploratory only | Keep test-only prototype; next test fresh reachable bagless states under M847's CPU/node gates. No production or strength claim |
+| D-M847 | Preregister fresh reachable-state transfer before implementing a diagnostic API | M846 shows a 32% node reduction only on deliberately symmetric synthetic boards and no node reduction on an asymmetric board | Test reachability, exact parity and compute overhead under equal roots; retire the whole local seed block on resource/protocol failure. No Macondo/official seeds/default changes |
+| D-M847 | Close transpose-key transfer after the registered node gate failed | Eight fresh reachable bagless states had exact parity, but all were asymmetric and treatment node counts equaled control; CPU timer quantization invalidated the speed metric | Do not pursue strength testing or rerun this cohort. Preserve the opt-in implementation as an unpromoted diagnostic; next select via a three-family slate. |
+| D-M848 | Select exact late-game utility disagreement diagnostic from a three-family slate | M847 failed to transfer symmetric TT savings; M780 empirical W/D/L comparison missed advancement and cost more, while exact bagless outcomes can isolate objective disagreement without rollout noise | Preregister a bounded evaluation-family fixture and fresh reachable diagnostic; no strength/default claim. |
+| D-M849 | Quarantine exact objective test after provenance and resource failures | The selected test reused an M846 synthetic fixture and full recursive oracle exceeded 60s after environment repairs; no values returned | No Tier 2; do not repeat fixture/solver. Next slate selected sampled Scrabble information-set search. |
+| D-M850 | Select shared-information-state search for M851 | M838 supports toy strategy-fusion mechanism; M839/M842 exact-world enumeration timed out; ISMCTS offers sampled world search with decisions merged by observable state | Implement only after preregistering fresh Scrabble-specific identity/legality fixtures; no strength/default claim. |
+| D-M855 | Close one-reply Scrabble ISMCTS merge feasibility as a narrow no-go | All 128 legal determinized rollouts reached a future own decision, but no observable key repeated across different hidden opponent racks; gate 0/8 vs >=4/8 | Do not deepen or retune on this cohort. Search streak reached two; next slate must compare other families. No strength inference. |
+
+| D-M856 | Select fixed-tail CVaR finite-outcome mechanism test for M857 Tier 1 | M780's win/loss objective did not establish strength and M849 yielded no values; exact finite distributions can isolate lower-tail effects cheaply. Belief and root-QD alternatives have close prior work and unresolved predictive/selection bias. | Freeze one tail fraction and independent finite-distribution oracle. Require lead/trail counterexamples and common-shift null; no data/seed/production change. |
+
+| D-M857 | Keep score-conditioned CVaR as an isolated research primitive after Tier-1 pass | Exact finite tests validated the implementation and intended constructed rank reversals; no actual position or rollout distribution was evaluated | Do not integrate or tune. A fresh local equal-scenario transfer study is required before any decision-value claim; report mean-spread and W/D/L separately. |
+
+| D-M857-C01 | Reclassify M857 as redundant mechanism validation | Native margin_cvar25 already implements state-conditioned lower/upper CVaR; M630/M631 tested the route, and their prior-work audit recorded the overlap | Preserve the isolated 20-test arithmetic result, but do not treat as discovery/transfer authorization or modify production CVaR. New slate must audit symbols and experiment history. |
+
+## 2026-11-22 — M858 selection
+
+After the Search-family streak, compared Compute, Belief, and Evaluation candidates with source/history audit. Selected M859 exact two-step contingent computation planning as a seed-free Tier 1 mechanism test. Its result cannot establish Scrabble transfer or playing strength. Do not touch champion/defaults; freeze source hashes before execution. Details: `experiments/M-858_three-family_slate.md` and `experiments/M-859_dynamic_voc_preregistration.md`.
+
+## 2026-11-22 — M859 Tier 1 disposition
+
+Exact finite two-query adaptivity passed the frozen oracle and controls after a test-fixture-only amendment. Preserve the v01 failure record and v02 pass; no Scrabble transfer or strength inference. Champion/defaults unchanged. Proceed to a fresh three-family slate. See `experiments/M-859_results.md`.
+
+
+## 2026-11-22 — M860 selection and preregistration
+
+Selected OOS after comparing Search, Belief, and Evaluation alternatives. Preregistered a seed-free exact finite nonlocality test; a pass only validates this mechanism and cannot authorize Scrabble integration or strength claims. See experiments/M-860_three-family_slate.md and experiments/M-860_oos_nonlocality_preregistration.md.
+
+## 2026-11-22 ? M860 disposition and routing
+
+Do not promote OOS or treat M860 as a verified mechanism pass. The absolute 16k toy convergence gates passed, and the 4k paired direction was positive, but its +0.01621 mean reduction missed the frozen +0.05 practical threshold. Post-run review also found that the frozen test did not independently enumerate the terminal proposal mixture and had no distinct full-tree CFR reference. Keep the outputs as exploratory evidence, do not replay the streams or lower the gate, keep champion/defaults unchanged, and rotate the next slate away from Search. See `experiments/M-860_disposition.md`.
+
+## 2026-11-22 ? M861 selection
+
+Selected POMCP-style belief/history-tree planning after comparing Belief, Compute, and Evaluation candidates. The test adds stochastic observation updates absent from M838 and tests sequential planning rather than posterior calibration from M840. Exact oracle and three observation controls are preregistered before implementation. No Scrabble or strength claim. See `experiments/M-861_three-family_slate.md` and `M-861_pomcp_observation_tree_preregistration.md`.
+
+## 2026-11-22 ? M861 v01 stop and v02 repair
+
+The frozen test failure was an exact-rational versus binary-float representation assertion. It was caught before the runner, so no M861 outcome was generated. Preserve v01 artifacts. Amendment 01 uses an explicit tolerance and retires the smoke-touched seed from the runner, reserving fresh labels 8611001-8611016 without changing any gate. Execute only the v02 source freeze, once.
+
+## 2026-11-22 ? M861 result and next direction
+
+M861 passes its finite POMCP/history-tree action gates, but does not validate value calibration: the noisy SAMPLE arm averaged .65136 versus its exact .70 value and was sampled only 768-4,770 times of 20,000. Keep the implementation isolated and do not infer Scrabble strength. Use this anomaly to compare root compute allocation, posterior-particle stratification, and cross-fitted evaluation in M862. Preserve M860 as exploratory only and leave champion/defaults unchanged.
+
+## 2026-11-22 ? M862 slate refinement from current primary research
+
+After the initial root-allocation slate, a source-level search found Li, Nguyen & Jun (arXiv:2605.11324v1, 2026), an epsilon-agnostic fixed-budget Successive-Rejects algorithm for max-min trees. Its gap-based leaf and whole-subtree elimination is a structural fit for root/reply search, but its theory assumes independent sub-Gaussian leaf rewards. Refine the selected hypothesis to test common-world paired returns within SR-MCTS under aligned, null, and heterogeneous correlation controls. Do not claim the paper guarantee applies to the paired adaptation. See `experiments/M-862_three-family_slate.md`.
+
+## 2026-11-22 ? M862 preregistration and freeze
+
+The paired-world SR-MCTS adaptation is frozen for a synthetic correlated max-min tree. The treatment couples world shocks across leaf sample indices; the independent SR-MCTS is the primary comparator, with paired/unpaired uniform controls. Discovery and held-out confirmation seeds are separate. The published independent-leaf guarantee is explicitly not claimed for the treatment. Run once under the frozen cap; see preregistration and source_freeze_v01.
+
+## 2026-11-22 ? M862 source freeze v02
+
+Before any fixture execution, added the missing independent rational leaf-support audit under amendment01 and captured source freeze v02. Freeze v01 was not run. Algorithm, seeds, work cap, and gates remain unchanged. Execute only v02 once under the registered limit.
+
+## 2026-11-22 ? M862 v02 stop and v03 repair
+
+The deterministic reference fixture caught a reporting error after SR-MCTS eliminated a complete subtree. The search recommendation/elimination was not implicated, but v02 failed correctness and the runner did not start. Preserve the failure. Amendment02 fixes only diagnostic aggregation, retires the unused seed block, and freezes fresh labels for v03. No outcome data or gate changes.
+
+## 2026-11-22 ? M862 pre-run stop
+
+The final frozen focused test failed exact equality between an accumulated float diagnostic and 0.2. The independent action, leaf-count, and elimination reference had matched. The runner never started; no registered stream was consumed. Do not repair or replay M862. Treat the algorithm hypothesis as untested and rotate to M863 Evaluation, using a fresh exact tree to test held-out root-value evaluation. See `experiments/M-862_disposition.md`.
+
+
+## 2026-11-22 — M863 pre-run stop
+
+The final M863 source freeze passed its hash audit, but focused tests returned 2/3 because the work-count assertion accounted for selected policies only, not all control policy samples. The runner never started, so the independent-evaluation hypothesis remains untested. Preserve all freezes/amendments; retire M863 labels and do not repair/replay. Route M864 to a new three-family slate.
+
+
+## 2026-11-22 — M863 disposition and M864 route
+
+M863 stopped before its runner because the frozen work-count assertion failed; no algorithm data. This is an infrastructure-only disposition and does not advance/reset the substantive mechanism-family streak. Preserve all M863 freezes/amendments; retire labels and do not repair/replay. M864 compared Root support/QD, Belief particle support, and Search distributional backups. Select M865 Root support/QD diagnostic, with deterministic legal-root feasibility as a hard precondition, based on the M819/M821 support-omission signal. M740's QD was never tested due fixture infeasibility; this follow-up uses no M740 data, roots, or labels. No source collection or seed reservation yet.
+
+
+## 2026-11-22 — M865 source feasibility disposition
+
+Frozen v01 hash audit passed (13 inputs), focused tests passed 4/4, and the one-shot preflight exhausted 264 local seeds in 582.832s. It found 24 eligible roots but only three descriptor cells common to even/odd splits against the fixed 16-cell gate; no root snapshots or values were saved. Classify as source-feasibility failure, not QD falsification. Retire 8651001-8651264 and cancel uninvoked conditional labels 8652001-8653200; do not expand/relax/score. M865 is infrastructure-only and does not advance/reset the family streak. Next M866 three-family slate should address rare/narrow low-bag source feasibility using an independently justified mechanism.
+
+
+## 2026-11-22 - M866 slate / M867 preregistration
+
+After M865 source infeasibility, compared Data-policy population, Root constraint-synthesized reachable states, and Belief-mode coverage. Selected a fresh paired local source-coverage screen: four fixed Greedy/Heuristic seat profiles vs GG, equal 128 games/arm, 128 fresh shared initial shuffle seeds, descriptors only, 900s cap. M865 is not used as the control data. No source seed was invoked; run only after the complete v01 source freeze and focused checks.
+
+
+## 2026-11-22 - M867 source-coverage disposition
+
+All 256 paired games completed in 639.581s. Treatment (GG/GH/HG/HH, 32 each) had 1 parity-common descriptor cell vs control GG's 2; both unions contained the same four cells. Eligible counts 10/128 vs 9/128. Registered coverage gate failed. No public state, hidden rack, action, or value retained. Retire 8661001-8661128; do not extend or replay. This is adverse evidence for this source profile/budget only. M865 QD remains untested. Next M868 is a fresh three-family slate; no champion/default changes.
+
+## 2026-11-22 - M865 post-run design correction and M868 selection
+
+An independent tile-conservation audit found the M865 >=16 common descriptor-cell threshold impossible: board occupancy is fixed at 84/85 for bag 2/1; bag-1 hidden support has at most 8 worlds and bag-2 at most 36; with three play bands, at most 9 cells can occur. M740 shared that descriptor bound and >=16 threshold; its one-seed fixture failure is distinct. Preserve original artifacts/counts, but withdraw M865's low-coverage/source-feasibility interpretation and classify it as protocol/design failure. QD untested. M867's >=4 threshold was attainable, so its fixed-profile coverage failure stands, bounded to its population/budget.
+
+M868 slate compared Root trajectory synthesis, Belief support compression, and Evaluation disagreement search. Select M869 seedless bounded goal-conditioned legal-trajectory witness prototype. Before any preregistration/data, inspect action/state APIs, enforce observation-limited decisions, independently replay histories, derive attainable descriptor support and freeze cap. See M-865_postrun_descriptor_bound_audit.md and M-868_three-family_slate.md.
+
+## 2026-11-22 - M869 preregistration
+
+Preregistered M869: evolve a small linear policy population restricted to the acting PublicView, archive policies by attained feasible root descriptor, and compare a frozen archive with Greedy on fresh paired held-out seeds. Descriptor support bound is nine; primary gate is >=3 parity-common treatment cells and +1 vs control. 64 discovery/32 held-out labels are reserved in the registration, but no implementation/test/game has run. Next implement isolated policy scorer/archive/collector, independently audit seed collisions, then source-freeze before focused tests and one execution. No strength claim/default change.
+
+## 2026-11-22 - M869 pre-implementation structural refinement
+
+Adversarial review rejected the initial global linear-ranker interpretation as too close to static policy mix and insufficiently goal-conditioned. Before code/data, Amendment 02 refines each genome into a public-bag-threshold switch between early tile-throughput and late board/leave ranking. Exact genomes, mutation/crossover, and clipping are fixed there. No hypothesis gate, seed, budget, or result changed. Implement the phase-conditioned program; policy API still accepts PublicView only.
+
+## 2026-11-22 - M869 initial archive empty
+
+V04 hashes all matched; focused tests 8/8 (8.36s). Runner completed 32 paired local discovery seeds / 64 games in 136.029s. Treatment initial eight phase-conditioned programs: 0/32 eligible roots. Greedy control: 2/32, in two different cells and parity halves; no parity-common cell. The registered empty-initial-archive stop applied; no children or held-out data, so the coverage gate is N/A. This rejects the frozen bootstrap initialization/budget only. It is unresolved whether the policy phase switch suppressed eligibility or 32 seeds were insufficient given 2/32 control. No positions/actions/values saved. Retire full range 8691001-8691096; do not inspect/extend/replay. M870 must slate at least three mechanism families and consider an independent, fresh bootstrap test. No champion/default change.
+
+## 2026-11-22 - M870 slate
+
+After M869's empty QD archive (treatment 0/32, Greedy 2/32), slate compared a direct Greedy-seeded policy archive (Root support), uncertainty-aware archive resampling (Compute allocation), and posterior/action-disagreement target states (Belief). Select the direct bootstrap because it changes the failed support mechanism and has the clearest causal prediction. M871 must use fresh seeds and a held-out coverage endpoint requiring offspring gain above same-budget Greedy, so seeding the archive alone cannot pass. M869 labels/results are retired and not reused. External mechanisms and limits are in M-870 slate. After M871 Root is streak 2; M872 must rotate.
+
+## 2026-11-22 - M871 preregistration
+
+Registered a fresh test of the M869 bootstrap diagnosis. Exact Greedy is the protected parent; eight offspring switch from Greedy to one of two late-phase public-view rankers at thresholds 7/14/21/28. Descriptor-cell archive fitness is the frozen Jeffreys posterior mean hit probability to account for unequal evaluation counts. 64 bootstrap, 32 paired mutation/control discovery, 64 held-out pairs; maximum 9 cells; gate >=3 treatment common cells and +1 vs control. No implementation or seed execution yet. M871 is second consecutive Root family; M872 must rotate.
+
+## 2026-11-22 - M871 protocol disposition and M872 selection
+
+M871 v02 used retired seed labels due to a source-to-preregistration schedule mismatch. The complete raw output is quarantined; no candidate result is admissible. Both the old and amended seed blocks are retired. Do not rerun, tune, or infer algorithm strength. M872 selects a seedless reservation-bound guard from Runtime, Belief, and Search alternatives; it must reject stale or duplicate seeds before game construction. See M871 disposition and M872 slate/preregistration.
+
+2026-11-22 / M872 closed: reservation-bound seed guard passed 8/8 frozen focused tests in 0.23s; all five source hashes matched before/after. Seedless fixture proved stale schedule, wrong-stage/out-of-range, duplicate and consumed-on-factory-error rejection. This certifies only the isolated helper. No runner integration, game data, strength, or champion change. Root streak remains two.
+
+2026-11-22 / M873 slate compared Belief active identifiability sampling, Search 1-PEG exact pre-endgame solving, and Compute anytime best-arm stopping. Select Belief active state selection because it directly addresses M840's low action-disagreement diagnosis without retuning its posterior. M873 must audit M840/M844 and existing symbols, preregister held-out posterior metrics, and integrate the seed guard before any game label. External source mechanisms and limitations are recorded in the slate. No seeds reserved.
+
+2026-11-22 / M873 Tier 1 passed: six frozen hashes matched before/after; 12/12 finite-model tests in 0.19s. Independent MI/posterior oracles, hidden-rack marginalization, confounding control, and expected log-loss identity passed. No game seeds or Scrabble positions; no transfer/strength claim. Next assess reachable-state cost and design held-out active-vs-random transfer with M872 seed guard integrated before data.
+
+M873's selected mechanism was narrowed before implementation by the prior-art audit: existing action-likelihood and rack posterior work is excluded. Tier 1 validates only exact `I(style; action | public context)` and rack-marginalized posterior arithmetic. It passed finite oracles; no Scrabble claim. The next step is a costed reachable-state feasibility design and fresh held-out active-vs-random transfer with M872 guard integration.
+
+## 2026-11-24 - EX-257 disposition
+
+EX-256's isolated delta-context construction gain did not transfer to eager priming in the complete synthetic serial reply schedule (geometric treatment/control 1.0150; preregistered target <=0.90). Exact move outputs/cache counts passed. Remove eager pre-priming from the opt-in search path and retain the delta helper only for test use. Do not remeasure this mechanism on the same synthetic workload. No strength/default/champion inference. The next strength route is fresh late selective depth after M796 host reliability and M815 rights scope clear; there is no currently identified asset-free integration candidate to substitute.

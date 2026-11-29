@@ -140,14 +140,28 @@ def main(argv: list[str] | None = None) -> int:
     )
     parser.add_argument("--search-depth2-transition", choices=("legacy", "legal_state"), default="legacy")
     parser.add_argument("--search-depth2-rack-sampling", choices=("uniform", "bingo_stratified", "board_bingo_stratified"), default="uniform")
-    parser.add_argument("--search-clock-policy", choices=("flat", "branch_complexity", "move_stability"), default="flat")
-    parser.add_argument("--search-depth2-allocator", choices=("uniform", "uniform_fixed12", "puct_root", "progressive_widening", "uniform_total", "ucbv_root", "paired_sequential_halving"), default="uniform")
+    parser.add_argument("--search-clock-policy", choices=("flat", "branch_complexity", "move_stability", "game_time_fixed", "game_time_bank"), default="flat")
+    parser.add_argument("--search-depth2-allocator", choices=("uniform", "uniform_fixed12", "puct_root", "progressive_widening", "uniform_total", "ucbv_root", "paired_sequential_halving", "parallel_paired_sequential_halving", "parallel_uniform_fixed12"), default="uniform")
     parser.add_argument("--search-bingo-quiescence-extension", action="store_true")
     parser.add_argument("--search-bingo-threat-extension", action="store_true")
     parser.add_argument("--search-lead-flip-extension", action="store_true")
     parser.add_argument("--search-incremental-cross-masks", action="store_true")
     parser.add_argument("--search-depth2-rave-rack-leave", action="store_true")
     parser.add_argument("--search-parallel-rollouts", action="store_true")
+    parser.add_argument("--search-adaptive-late-game-depth", action="store_true")
+    parser.add_argument("--search-adaptive-late-game-depth-plies", type=int, choices=(4, 6), default=4)
+    parser.add_argument(
+        "--search-bagless-horizon-endgame",
+        action="store_true",
+        help="Enable opt-in common-horizon search when the bag is empty (M808/M809)",
+    )
+    parser.add_argument(
+        "--search-bagless-horizon-workers",
+        type=int,
+        choices=(1, 2, 3, 4),
+        default=1,
+        help="Worker count for the opt-in bagless horizon root search (M817)",
+    )
     parser.add_argument("--search-parallel-root-policy", choices=("legacy_fixed", "fixed", "wu_uct", "top_two_thompson"), default="legacy_fixed")
     parser.add_argument("--search-parallel-root-movegen", action="store_true")
     parser.add_argument("--search-rack-point-control-variate", action="store_true")
@@ -308,6 +322,8 @@ def main(argv: list[str] | None = None) -> int:
         help="Do not mix depth-1 fallback values into depth-2 means (EX-219)",
     )
     args = parser.parse_args(argv)
+    if args.search_bagless_horizon_workers > 1 and not args.search_bagless_horizon_endgame:
+        parser.error("--search-bagless-horizon-workers > 1 requires --search-bagless-horizon-endgame")
     ex_id = args.experiment_id
 
     if args.seat_swap_pairs and args.games % 2:
@@ -466,6 +482,10 @@ def main(argv: list[str] | None = None) -> int:
     search_incremental_cross_masks = bool(args.search_incremental_cross_masks)
     search_depth2_rave_rack_leave = bool(args.search_depth2_rave_rack_leave)
     search_parallel_rollouts = bool(args.search_parallel_rollouts)
+    search_adaptive_late_game_depth = bool(args.search_adaptive_late_game_depth)
+    search_adaptive_late_game_depth_plies = int(args.search_adaptive_late_game_depth_plies)
+    search_bagless_horizon_endgame = bool(args.search_bagless_horizon_endgame)
+    search_bagless_horizon_workers = int(args.search_bagless_horizon_workers)
     search_parallel_root_policy = str(args.search_parallel_root_policy)
     search_parallel_root_movegen = bool(args.search_parallel_root_movegen)
     search_rack_point_control_variate = bool(args.search_rack_point_control_variate)
@@ -556,6 +576,10 @@ def main(argv: list[str] | None = None) -> int:
             search_incremental_cross_masks=search_incremental_cross_masks,
             search_depth2_rave_rack_leave=search_depth2_rave_rack_leave,
             search_parallel_rollouts=search_parallel_rollouts,
+            search_adaptive_late_game_depth=search_adaptive_late_game_depth,
+            search_adaptive_late_game_depth_plies=search_adaptive_late_game_depth_plies,
+            search_bagless_horizon_endgame=search_bagless_horizon_endgame,
+            search_bagless_horizon_workers=search_bagless_horizon_workers,
             search_parallel_root_policy=search_parallel_root_policy,
             search_parallel_root_movegen=search_parallel_root_movegen,
             search_rack_point_control_variate=search_rack_point_control_variate,
@@ -634,6 +658,10 @@ def main(argv: list[str] | None = None) -> int:
     report["search_incremental_cross_masks"] = search_incremental_cross_masks
     report["search_depth2_rave_rack_leave"] = search_depth2_rave_rack_leave
     report["search_parallel_rollouts"] = search_parallel_rollouts
+    report["search_adaptive_late_game_depth"] = search_adaptive_late_game_depth
+    report["search_adaptive_late_game_depth_plies"] = search_adaptive_late_game_depth_plies
+    report["search_bagless_horizon_endgame"] = search_bagless_horizon_endgame
+    report["search_bagless_horizon_workers"] = search_bagless_horizon_workers
     report["search_parallel_root_policy"] = search_parallel_root_policy
     report["search_parallel_root_movegen"] = search_parallel_root_movegen
     report["search_rack_point_control_variate"] = search_rack_point_control_variate

@@ -1,0 +1,43 @@
+{
+  "amendments": [
+    "M-849_amendment01_test_filter.md",
+    "M-849_amendment02_pythonhome.md"
+  ],
+  "attempt01_disposition": "HARNESS FILTER ERROR; zero tests executed; no solver values",
+  "attempt02_disposition": "EMBEDDED PYTHON STARTUP ERROR; one registered test selected but test body not entered",
+  "command": [
+    "mitsake/scrabble_native/target/debug/deps/scrabble_native-f0e628f077d3dcf2.exe",
+    "endgame::tests::m849_spread_and_win_loss_exact_solvers_match_exhaustive_oracle",
+    "--exact",
+    "--nocapture"
+  ],
+  "environment": {
+    "PYTHONHOME": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0"
+  },
+  "experiment_id": "M-849",
+  "frozen_at_utc": "2026-11-22T14:12:54.024487+00:00",
+  "inputs": {
+    "cloud": false,
+    "macondo": false,
+    "nwl23": false,
+    "official_seeds": false
+  },
+  "preflight": {
+    "cargo_test_no_run": "PASS",
+    "exit_code": 0
+  },
+  "primary_family": "Evaluation, utility, and learned value or policy models",
+  "production_defaults_changed": false,
+  "sha256": {
+    "ai-vault-scrabble/AI_Vault/experiments/M-849_amendment01_test_filter.md": "709047a8af64eba7225d5f7293d5d23e4a30c5e76061000a4bdc16c7c989a2f2",
+    "ai-vault-scrabble/AI_Vault/experiments/M-849_amendment02_pythonhome.md": "846eaa99a6a2009dad3a3ccd6a4940d4f93b57a67f1c040016bcf160177225b6",
+    "ai-vault-scrabble/AI_Vault/experiments/M-849_exact_endgame_utility_preregistration.md": "c9d37d02886ffee4a3143720d3a796742edb1c2c196128b7bc556168dfbb0b1f",
+    "mitsake/scrabble_native/src/endgame.rs": "2dd289ff4f0a09ca7ff47777157618fa8297529d670452c06f5782d646f96935",
+    "mitsake/scrabble_native/target/debug/deps/scrabble_native-f0e628f077d3dcf2.exe": "b200f45de6ebdedae1fb7889ffa2c9729e458f6231ca5ee78c8e287cf9b08ff1",
+    "mitsake/scripts/m841_process_watchdog.py": "58642a732a9fb81bba6e78ab43a4dba402290cc29db7bb54e406f04d0b0e3dd1"
+  },
+  "status": "FROZEN_BEFORE_TIER1_ATTEMPT03",
+  "supervision": "M841 direct-child watchdog; child-only scope",
+  "tier": "1 deterministic in-memory miniature-lexicon fixture; no external data/seed",
+  "timeout_seconds": 60
+}

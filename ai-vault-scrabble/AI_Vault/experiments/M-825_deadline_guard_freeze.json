@@ -1,0 +1,27 @@
+{
+    "experiment":  "M825 post-freeze deadline-guard compatibility regression",
+    "status":  "frozen before focused test",
+    "created_utc":  "2026-11-23T00:51:10Z",
+    "hypothesis":  "Both exhaustive legal-action helpers temporarily suppress an active movegen deadline and restore its expired state on return.",
+    "test":  "m825_nested_exhaustive_generation_restores_outer_deadline_guard",
+    "command":  "cargo test --manifest-path mitsake/scrabble_native/Cargo.toml m825_nested_exhaustive_generation_restores_outer_deadline_guard -- --nocapture",
+    "seed_use":  "none",
+    "macondo_calls":  0,
+    "source_sha256":  {
+                          "mitsake/scrabble_native/src/movegen.rs":  "338d9817bf5719dcc22009bb9f2c0c593d3796c0a9ee04068d173b44fa0c5625",
+                          "mitsake/scrabble_native/Cargo.toml":  "ec209177ac354406c2f55ee8a5b3bd5ec730772fba66717baf31099308bd099e",
+                          "mitsake/scrabble_native/Cargo.lock":  "56331b9f3330f53bb928de99967b68c6b67ceec335e90e8da6ed4617b85f5c44",
+                          "mitsake/scrabble_native/src/endgame.rs":  "da57a920bfe69b045dd7b313076dbac3e682892e93575e2d55cefa5b33da7c80"
+                      },
+    "result":  {
+                   "status":  "PASS",
+                   "passed":  1,
+                   "failed":  0,
+                   "filtered":  105,
+                   "test_runtime_seconds":  0.02,
+                   "command_exit_code":  0,
+                   "pythonhome":  "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0",
+                   "macondo_calls":  0,
+                   "seed_use":  "none"
+               }
+}

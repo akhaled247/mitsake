@@ -1,5 +1,7 @@
 //! Macondo NWL23.klv2 leave lookup (mirrors ``klv2_reader`` / ``kwg_reader``).
 
+#[cfg(feature = "klv2-lookup-profile")]
+use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::Mutex;
 
 const ARC_MASK: u32 = 0x3fffff;
@@ -14,6 +16,8 @@ struct Klv2State {
 }
 
 static KLV2: Mutex<Option<Klv2State>> = Mutex::new(None);
+#[cfg(feature = "klv2-lookup-profile")]
+static STACK_LOOKUP_ENABLED: AtomicBool = AtomicBool::new(true);
 
 fn tile(node: u32) -> u32 {
     node >> 24
@@ -85,7 +89,49 @@ fn word_index_of(state: &Klv2State, letters: &[u32]) -> i32 {
     -1
 }
 
-fn machine_letters_sorted(letters: &[u8], blanks: &[bool]) -> Vec<u32> {
+fn leave_for_sorted_machine(state: &Klv2State, machine: &[u32]) -> f64 {
+    let idx = word_index_of(state, machine);
+    if idx < 0 || idx as usize >= state.leave_values.len() {
+        return 0.0;
+    }
+    state.leave_values[idx as usize] as f64
+}
+
+fn leave_for_letters(state: &Klv2State, letters: &[u8], blanks: &[bool]) -> f64 {
+    if letters.len() != blanks.len() {
+        return 0.0;
+    }
+    if letters.len() <= 7 {
+        let mut machine = [0u32; 7];
+        for (i, &letter_idx) in letters.iter().enumerate() {
+            machine[i] = if blanks[i] { 0 } else { letter_idx as u32 + 1 };
+        }
+        machine[..letters.len()].sort_unstable();
+        leave_for_sorted_machine(state, &machine[..letters.len()])
+    } else {
+        let mut machine: Vec<u32> = letters
+            .iter()
+            .zip(blanks)
+            .map(
+                |(&letter_idx, &is_blank)| {
+                    if is_blank {
+                        0
+                    } else {
+                        letter_idx as u32 + 1
+                    }
+                },
+            )
+            .collect();
+        machine.sort_unstable();
+        leave_for_sorted_machine(state, &machine)
+    }
+}
+
+#[cfg(feature = "klv2-lookup-profile")]
+fn leave_for_letters_vector(state: &Klv2State, letters: &[u8], blanks: &[bool]) -> f64 {
+    if letters.len() != blanks.len() {
+        return 0.0;
+    }
     let mut mapped: Vec<(u8, u32)> = Vec::new();
     for (i, &letter_idx) in letters.iter().enumerate() {
         if blanks[i] {
@@ -95,7 +141,13 @@ fn machine_letters_sorted(letters: &[u8], blanks: &[bool]) -> Vec<u32> {
         }
     }
     mapped.sort_unstable();
-    mapped.into_iter().map(|(_, t)| t).collect()
+    let machine: Vec<u32> = mapped.into_iter().map(|(_, tile)| tile).collect();
+    leave_for_sorted_machine(state, &machine)
+}
+
+#[cfg(feature = "klv2-lookup-profile")]
+pub fn set_stack_lookup_enabled(enabled: bool) {
+    STACK_LOOKUP_ENABLED.store(enabled, Ordering::Relaxed);
 }
 
 pub fn init_klv2(nodes: Vec<u32>, leave_values: Vec<f32>) -> Result<(), String> {
@@ -148,14 +200,209 @@ pub fn leave_for_machine_tiles(machine: &[u32]) -> Option<f64> {
 pub fn leave_value_macondo(letters: &[u8], blanks: &[bool]) -> Option<f64> {
     let guard = KLV2.lock().ok()?;
     let state = guard.as_ref()?;
-    let machine = machine_letters_sorted(letters, blanks);
-    let idx = word_index_of(state, &machine);
-    if idx < 0 {
-        return Some(0.0);
+    #[cfg(feature = "klv2-lookup-profile")]
+    let value = if STACK_LOOKUP_ENABLED.load(Ordering::Relaxed) {
+        leave_for_letters(state, letters, blanks)
+    } else {
+        leave_for_letters_vector(state, letters, blanks)
+    };
+    #[cfg(not(feature = "klv2-lookup-profile"))]
+    let value = leave_for_letters(state, letters, blanks);
+    Some(value)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::path::PathBuf;
+    use std::time::Instant;
+
+    fn state() -> Klv2State {
+        Klv2State {
+            nodes: vec![2, IS_END, (1 << 24) | ACCEPTS | IS_END],
+            word_counts: vec![0, 0, 1],
+            leave_values: vec![42.25],
+            dawg_root: 2,
+        }
     }
-    let idx = idx as usize;
-    if idx >= state.leave_values.len() {
-        return Some(0.0);
+
+    fn allocating_reference(state: &Klv2State, letters: &[u8], blanks: &[bool]) -> f64 {
+        let mut mapped: Vec<(u8, u32)> = Vec::new();
+        for (i, &letter_idx) in letters.iter().enumerate() {
+            if blanks[i] {
+                mapped.push((0, 0));
+            } else {
+                mapped.push((1, letter_idx as u32 + 1));
+            }
+        }
+        mapped.sort_unstable();
+        let machine: Vec<u32> = mapped.into_iter().map(|(_, tile)| tile).collect();
+        leave_for_sorted_machine(state, &machine)
     }
-    Some(state.leave_values[idx] as f64)
+
+    fn local_nwl23_state() -> Klv2State {
+        let path = std::env::var_os("MITSAKE_NWL23_KLV2_PATH")
+            .map(PathBuf::from)
+            .unwrap_or_else(|| {
+                PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+                    .parent()
+                    .expect("crate parent")
+                    .parent()
+                    .expect("repository root")
+                    .join(".tools/macondo-v0.13.8/data/lexica/gaddag/NWL23.klv2")
+            });
+        let data = std::fs::read(&path)
+            .unwrap_or_else(|error| panic!("cannot read local KLV2 file {path:?}: {error}"));
+        let mut offset = 0;
+        let kwg_size = u32::from_le_bytes(data[offset..offset + 4].try_into().unwrap()) as usize;
+        offset += 4;
+        let mut nodes = Vec::with_capacity(kwg_size);
+        for chunk in data[offset..offset + kwg_size * 4].chunks_exact(4) {
+            nodes.push(u32::from_le_bytes(chunk.try_into().unwrap()));
+        }
+        offset += kwg_size * 4;
+        let leave_count = u32::from_le_bytes(data[offset..offset + 4].try_into().unwrap()) as usize;
+        offset += 4;
+        let leave_values = data[offset..offset + leave_count * 4]
+            .chunks_exact(4)
+            .map(|chunk| f32::from_le_bytes(chunk.try_into().unwrap()))
+            .collect();
+
+        let mut word_counts = vec![0u32; nodes.len()];
+        for p in (0..nodes.len()).rev() {
+            count_words_at(&mut word_counts, &nodes, p);
+        }
+        Klv2State {
+            dawg_root: arc(nodes[0]),
+            nodes,
+            word_counts,
+            leave_values,
+        }
+    }
+
+    fn synthetic_rack(rack: &str) -> (Vec<u8>, Vec<bool>) {
+        let mut letters = Vec::with_capacity(rack.len());
+        let mut blanks = Vec::with_capacity(rack.len());
+        for tile in rack.chars() {
+            if tile == '?' {
+                letters.push(0);
+                blanks.push(true);
+            } else {
+                letters.push((tile as u8) - b'A');
+                blanks.push(false);
+            }
+        }
+        (letters, blanks)
+    }
+
+    #[test]
+    fn stack_lookup_matches_vector_reference_for_rack_lengths_and_blanks() {
+        let state = state();
+        for len in 0..=10 {
+            let letters: Vec<u8> = (0..len).map(|i| (i % 5) as u8).collect();
+            let blanks: Vec<bool> = (0..len).map(|i| i % 3 == 0).collect();
+            assert_eq!(
+                leave_for_letters(&state, &letters, &blanks),
+                allocating_reference(&state, &letters, &blanks),
+                "rack length {len}"
+            );
+        }
+        assert_eq!(leave_for_letters(&state, &[0], &[]), 0.0);
+    }
+
+    #[test]
+    #[ignore = "focused allocation microbenchmark; run explicitly with --ignored --nocapture"]
+    fn benchmark_stack_lookup_against_vector_reference() {
+        let state = state();
+        let letters = [0, 4, 8, 13, 17, 18, 19];
+        let blanks = [false, false, true, false, false, false, false];
+        let iterations = 500_000;
+        let mut allocating_times = Vec::new();
+        let mut stack_times = Vec::new();
+
+        for trial in 0..9 {
+            let run_allocating = || {
+                let start = Instant::now();
+                for _ in 0..iterations {
+                    std::hint::black_box(allocating_reference(&state, &letters, &blanks));
+                }
+                start.elapsed()
+            };
+            let run_stack = || {
+                let start = Instant::now();
+                for _ in 0..iterations {
+                    std::hint::black_box(leave_for_letters(&state, &letters, &blanks));
+                }
+                start.elapsed()
+            };
+
+            if trial % 2 == 0 {
+                allocating_times.push(run_allocating());
+                stack_times.push(run_stack());
+            } else {
+                stack_times.push(run_stack());
+                allocating_times.push(run_allocating());
+            }
+        }
+        allocating_times.sort_unstable();
+        stack_times.sort_unstable();
+        let allocating = allocating_times[allocating_times.len() / 2];
+        let stack = stack_times[stack_times.len() / 2];
+        eprintln!("iterations={iterations} trials=9 allocating={allocating:?} stack={stack:?}");
+    }
+
+    #[test]
+    #[ignore = "local NWL23 allocation microbenchmark; run explicitly with --ignored --nocapture"]
+    fn benchmark_stack_lookup_against_local_nwl23_table() {
+        let state = local_nwl23_state();
+        let racks: Vec<_> = [
+            "AEINRST", "?AEINRS", "HMRRSS?", "QAAEIN?", "EEEEIRS", "BCDFGHI", "?QUAIES", "LNORST?",
+        ]
+        .into_iter()
+        .map(synthetic_rack)
+        .collect();
+        for (letters, blanks) in &racks {
+            assert_eq!(
+                leave_for_letters(&state, letters, blanks),
+                allocating_reference(&state, letters, blanks)
+            );
+        }
+
+        let iterations = 50_000;
+        let mut allocating_times = Vec::new();
+        let mut stack_times = Vec::new();
+        for trial in 0..9 {
+            let run_allocating = || {
+                let start = Instant::now();
+                for index in 0..iterations {
+                    let (letters, blanks) = &racks[index % racks.len()];
+                    std::hint::black_box(allocating_reference(&state, letters, blanks));
+                }
+                start.elapsed()
+            };
+            let run_stack = || {
+                let start = Instant::now();
+                for index in 0..iterations {
+                    let (letters, blanks) = &racks[index % racks.len()];
+                    std::hint::black_box(leave_for_letters(&state, letters, blanks));
+                }
+                start.elapsed()
+            };
+            if trial % 2 == 0 {
+                allocating_times.push(run_allocating());
+                stack_times.push(run_stack());
+            } else {
+                stack_times.push(run_stack());
+                allocating_times.push(run_allocating());
+            }
+        }
+        allocating_times.sort_unstable();
+        stack_times.sort_unstable();
+        eprintln!(
+            "iterations={iterations} racks={} trials=9 local_nwl23_allocating={:?} local_nwl23_stack={:?}",
+            racks.len(),
+            allocating_times[allocating_times.len() / 2],
+            stack_times[stack_times.len() / 2]
+        );
+    }
 }

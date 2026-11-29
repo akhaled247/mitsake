@@ -1,0 +1,77 @@
+{
+  "experiment_id": "M-757",
+  "paired_seed_effects": [
+    {
+      "seed": 20297194,
+      "uniform8_mean_spread": -109.5,
+      "paired8_mean_spread": -85.0,
+      "paired_halving_minus_uniform": 24.5
+    },
+    {
+      "seed": 20297195,
+      "uniform8_mean_spread": -16.5,
+      "paired8_mean_spread": 25.0,
+      "paired_halving_minus_uniform": 41.5
+    }
+  ],
+  "mean_paired_spread_delta": 33.0,
+  "arms": {
+    "uniform8_serial": {
+      "seed_cluster_spreads": [
+        -109.5,
+        -16.5
+      ],
+      "mean_spread": -63.0,
+      "games": 4,
+      "W_L": [
+        1,
+        3
+      ],
+      "collector_cpu_seconds": 251.53125,
+      "macondo_cpu_seconds": 7728.78125,
+      "cpu_ratio": 0.032544749536028074,
+      "decision_wall_seconds": [
+        248.79247500000002,
+        663.7195459999999
+      ],
+      "decision_wall_ratio": 0.3748457861447402,
+      "cluster_wall_seconds": [
+        621.6832094001584,
+        298.28934890031815
+      ],
+      "full_depth2_trials": 5201,
+      "fallback_trials": 759,
+      "cap_hits": 20
+    },
+    "paired8_serial": {
+      "seed_cluster_spreads": [
+        -85.0,
+        25.0
+      ],
+      "mean_spread": -30.0,
+      "games": 4,
+      "W_L": [
+        1,
+        3
+      ],
+      "collector_cpu_seconds": 205.1875,
+      "macondo_cpu_seconds": 5819.453125,
+      "cpu_ratio": 0.035258897286847724,
+      "decision_wall_seconds": [
+        201.766954,
+        444.2109740000001
+      ],
+      "decision_wall_ratio": 0.4542142491058764,
+      "cluster_wall_seconds": [
+        421.8901823000051,
+        231.63507430022582
+      ],
+      "full_depth2_trials": 4266,
+      "fallback_trials": 102,
+      "cap_hits": 11
+    }
+  },
+  "same_initial_rack_bag_fingerprints_by_seed": true,
+  "all_four_cells_complete_cpu_valid": true,
+  "interpretation": "Exploratory two-seed screen; cannot establish strength or promotion."
+}

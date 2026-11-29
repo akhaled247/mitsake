@@ -1,0 +1,2351 @@
+{
+  "experiment_id": "M-780",
+  "status": "AGGREGATED_ONCE",
+  "planned_clusters": 28,
+  "valid_clusters": 28,
+  "invalid_or_unavailable_clusters": 0,
+  "collection_stop_events": [
+    {
+      "event": "COLLECTION_STARTED",
+      "experiment_id": "M-780",
+      "integrity_only": true,
+      "planned_clusters": 28
+    },
+    {
+      "event": "ALL_CLUSTERS_COMPLETED",
+      "experiment_id": "M-780",
+      "integrity_only": true,
+      "valid_clusters": 28
+    }
+  ],
+  "paired_objective_transfer": {
+    "treatment_minus_control_mean_spread_t95": {
+      "n": 28,
+      "mean": 5.410714285714286,
+      "lower": -18.667874922031864,
+      "upper": 29.489303493460433
+    },
+    "criterion_pass": false,
+    "criterion_reject": false
+  },
+  "absolute_strength": {
+    "control_spread_t95": {
+      "n": 28,
+      "mean": -26.053571428571427,
+      "lower": -49.75196476794474,
+      "upper": -2.3551780891981124
+    },
+    "treatment_spread_t95": {
+      "n": 28,
+      "mean": -20.642857142857142,
+      "lower": -43.873746909771995,
+      "upper": 2.588032624057707
+    },
+    "treatment_wins_draws_losses": {
+      "wins": 17,
+      "draws": 0,
+      "losses": 39
+    },
+    "criterion_pass": false
+  },
+  "treatment_efficiency": {
+    "raw_decision_wall_geometric_ratio": 0.03199067463177688,
+    "raw_log_ratio_one_sided_95": {
+      "n": 28,
+      "mean": -3.442310836409789,
+      "lower": -3.640606466718701,
+      "upper": -3.244015206100877
+    },
+    "raw_criterion_pass": true,
+    "adjusted_decision_wall_geometric_ratio": 0.03200758736932744,
+    "adjusted_log_ratio_one_sided_95": {
+      "n": 28,
+      "mean": -3.4417822989959452,
+      "lower": -3.640155104591172,
+      "upper": -3.2434094934007183
+    },
+    "adjusted_criterion_pass": true,
+    "process_cpu_geometric_ratio": 0.011310306681052706,
+    "process_cpu_log_ratio_t95": {
+      "n": 28,
+      "mean": -4.482040873301958,
+      "lower": -4.719239213209755,
+      "upper": -4.244842533394162
+    }
+  },
+  "joint_strength_and_time_claim_pass": false,
+  "cluster_rows": [
+    {
+      "seed": 20297392,
+      "valid": true,
+      "errors": [],
+      "treatment_minus_control_spread": 14.5,
+      "arms": {
+        "spread": {
+          "seed": 20297392,
+          "arm": "spread",
+          "valid": true,
+          "errors": [],
+          "games": [
+            {
+              "index": 0,
+              "spread": -67,
+              "outcome": 0.0,
+              "search_wall_ms": 3356.776,
+              "macondo_wall_ms": 113401.496
+            },
+            {
+              "index": 1,
+              "spread": -59,
+              "outcome": 0.0,
+              "search_wall_ms": 2099.248,
+              "macondo_wall_ms": 38245.227999999996
+            }
+          ],
+          "mean_spread": -63,
+          "wins": 0,
+          "draws": 0,
+          "losses": 2,
+          "search_wall_ms": 5456.023999999999,
+          "macondo_wall_ms": 151646.724,
+          "adjusted_macondo_wall_ms": 151555.3408,
+          "search_to_macondo_wall_ratio": 0.03597851543433276,
+          "search_to_adjusted_wall_ratio": 0.03600020937038465,
+          "search_cpu_seconds": 25.265625,
+          "macondo_cpu_seconds": 2088.5625,
+          "cpu_ratio": 0.0120971361881677,
+          "process_record_sha256": "2c58ac682a4a82ac4277cd07766eb99a577b731f4ef647a5194fd2e139944dcf",
+          "panel_sha256": "4d0a72d3a8a563fc130b3f4bc9dbb4c5eaf8da59039da976a5783326b1982e5f"
+        },
+        "empirical_win_prob": {
+          "seed": 20297392,
+          "arm": "empirical_win_prob",
+          "valid": true,
+          "errors": [],
+          "games": [
+            {
+              "index": 0,
+              "spread": -38,
+              "outcome": 0.0,
+              "search_wall_ms": 5063.573,
+              "macondo_wall_ms": 219922.43099999998
+            },
+            {
+              "index": 1,
+              "spread": -59,
+              "outcome": 0.0,
+              "search_wall_ms": 2073.6639999999998,
+              "macondo_wall_ms": 46431.191
+            }
+          ],
+          "mean_spread": -48.5,
+          "wins": 0,
+          "draws": 0,
+          "losses": 2,
+          "search_wall_ms": 7137.237,
+          "macondo_wall_ms": 266353.622,
+          "adjusted_macondo_wall_ms": 266242.0461,
+          "search_to_macondo_wall_ratio": 0.02679609515503416,
+          "search_to_adjusted_wall_ratio": 0.02680732478039651,
+          "search_cpu_seconds": 36.0625,
+          "macondo_cpu_seconds": 2517.34375,
+          "cpu_ratio": 0.014325616038731302,
+          "process_record_sha256": "0b41aab7b36e77b98ec58642f739de2773930f96bb0898af579e201c6ea29044",
+          "panel_sha256": "28b7272117733b9b418dbf32d9b05a3da513d2cfbbd02a4998efd1fd4e1652f5"
+        }
+      },
+      "record_sha256": "387fe7e07bf16ea118ce97a92a52913f60205379385cd239f3cb96612d84de2d"
+    },
+    {
+      "seed": 20297393,
+      "valid": true,
+      "errors": [],
+      "treatment_minus_control_spread": -98.5,
+      "arms": {
+        "spread": {
+          "seed": 20297393,
+          "arm": "spread",
+          "valid": true,
+          "errors": [],
+          "games": [
+            {
+              "index": 0,
+              "spread": 200,
+              "outcome": 1.0,
+              "search_wall_ms": 5177.445,
+              "macondo_wall_ms": 297190.105
+            },
+            {
+              "index": 1,
+              "spread": -121,
+              "outcome": 0.0,
+              "search_wall_ms": 2571.462,
+              "macondo_wall_ms": 480187.593
+            }
+          ],
+          "mean_spread": 39.5,
+          "wins": 1,
+          "draws": 0,
+          "losses": 1,
+          "search_wall_ms": 7748.906999999999,
+          "macondo_wall_ms": 777377.698,
+          "adjusted_macondo_wall_ms": 777278.5499,
+          "search_to_macondo_wall_ratio": 0.00996800785504397,
+          "search_to_adjusted_wall_ratio": 0.009969279354224979,
+          "search_cpu_seconds": 35.15625,
+          "macondo_cpu_seconds": 11242.890625,
+          "cpu_ratio": 0.0031269760751586073,
+          "process_record_sha256": "0b00f904dc9e853ce96fd80dc0139c9f0ce566369e236f731f1607116ead7a10",
+          "panel_sha256": "d297230c53f4db1c6f31da07fe79cce6e24b255620cef0edc39c8b2c9bd9cc4d"
+        },
+        "empirical_win_prob": {
+          "seed": 20297393,
+          "arm": "empirical_win_prob",
+          "valid": true,
+          "errors": [],
+          "games": [
+            {
+              "index": 0,
+              "spread": -37,
+              "outcome": 0.0,
+              "search_wall_ms": 5531.256,
+              "macondo_wall_ms": 202514.884
+            },
+            {
+              "index": 1,
+              "spread": -81,
+              "outcome": 0.0,
+              "search_wall_ms": 2726.875,
+              "macondo_wall_ms": 103130.81599999999
+            }
+          ],
+          "mean_spread": -59,
+          "wins": 0,
+          "draws": 0,
+          "losses": 2,
+          "search_wall_ms": 8258.131000000001,
+          "macondo_wall_ms": 305645.69999999995,
+          "adjusted_macondo_wall_ms": 305537.6612,
+          "search_to_macondo_wall_ratio": 0.02701863955553768,
+          "search_to_adjusted_wall_ratio": 0.02702819340688205,
+          "search_cpu_seconds": 38.640625,
+          "macondo_cpu_seconds": 4288.296875,
+          "cpu_ratio": 0.009010715938364226,
+          "process_record_sha256": "2cbabce090a7d2bb6ef574fec0773087404152f7d866b59298bb8898f831fb8f",
+          "panel_sha256": "b27cf3309a5d6e02859ab62cbc0a63fe38fa175de99422d3844e197b9d0cbc69"
+        }
+      },
+      "record_sha256": "2db52ac854e070c1c208d81d9e5c4748ad8ce0fe504a4ca370b779c2368c7548"
+    },
+    {
+      "seed": 20297394,
+      "valid": true,
+      "errors": [],
+      "treatment_minus_control_spread": -49.5,
+      "arms": {
+        "spread": {
+          "seed": 20297394,
+          "arm": "spread",
+          "valid": true,
+          "errors": [],
+          "games": [
+            {
+              "index": 0,
+              "spread": 138,
+              "outcome": 1.0,
+              "search_wall_ms": 3009.986,
+              "macondo_wall_ms": 114122.576
+            },
+            {
+              "index": 1,
+              "spread": -171,
+              "outcome": 0.0,
+              "search_wall_ms": 1929.502,
+              "macondo_wall_ms": 85606.81599999999
+            }
+          ],
+          "mean_spread": -16.5,
+          "wins": 1,
+          "draws": 0,
+          "losses": 1,
+          "search_wall_ms": 4939.487999999999,
+          "macondo_wall_ms": 199729.392,
+          "adjusted_macondo_wall_ms": 199629.28889999999,
+          "search_to_macondo_wall_ratio": 0.024730901899506105,
+          "search_to_adjusted_wall_ratio": 0.024743303085522337,
+          "search_cpu_seconds": 20.046875,
+          "macondo_cpu_seconds": 2752.734375,
+          "cpu_ratio": 0.0072825315737193135,
+          "process_record_sha256": "440294fd8c600fc5a83d5bd43db7a1153af184a484be578a3934104513389d24",
+          "panel_sha256": "7d0c4b17ac2f1020c179a73690e755f283f2e7d8329b49a0ab4bea4d7d91b8f1"
+        },
+        "empirical_win_prob": {
+          "seed": 20297394,
+          "arm": "empirical_win_prob",
+          "valid": true,
+          "errors": [],
+          "games": [
+            {
+              "index": 0,
+              "spread": 39,
+              "outcome": 1.0,
+              "search_wall_ms": 3402.157,
+              "macondo_wall_ms": 89268.254
+            },
+            {
+              "index": 1,
+              "spread": -171,
+              "outcome": 0.0,
+              "search_wall_ms": 2005.559,
+              "macondo_wall_ms": 86026.792
+            }
+          ],
+          "mean_spread": -66,
+          "wins": 1,
+          "draws": 0,
+          "losses": 1,
+          "search_wall_ms": 5407.716,
+          "macondo_wall_ms": 175295.046,
+          "adjusted_macondo_wall_ms": 175171.33070000002,
+          "search_to_macondo_wall_ratio": 0.03084922320052331,
+          "search_to_adjusted_wall_ratio": 0.030871010560862285,
+          "search_cpu_seconds": 21.3125,
+          "macondo_cpu_seconds": 2345.109375,
+          "cpu_ratio": 0.009088062257224144,
+          "process_record_sha256": "40ca2f6da16acc5f0d26255314b3762bb00c36c3abf955e44f2d23e63b4bb743",
+          "panel_sha256": "48c23948586d817cf2d042bccdc1d927972b5b427be951951e4c05c6bd59210e"
+        }
+      },
+      "record_sha256": "b2ebb0ecd8d0fb913771ac338c99247e0cd14e82b26cb28cb6eba4fa4f946eff"
+    },
+    {
+      "seed": 20297395,
+      "valid": true,
+      "errors": [],
+      "treatment_minus_control_spread": -57.0,
+      "arms": {
+        "spread": {
+          "seed": 20297395,
+          "arm": "spread",
+          "valid": true,
+          "errors": [],
+          "games": [
+            {
+              "index": 0,
+              "spread": 60,
+              "outcome": 1.0,
+              "search_wall_ms": 4288.705,
+              "macondo_wall_ms": 202585.658
+            },
+            {
+              "index": 1,
+              "spread": -35,
+              "outcome": 0.0,
+              "search_wall_ms": 2561.076,
+              "macondo_wall_ms": 105264.034
+            }
+          ],
+          "mean_spread": 12.5,
+          "wins": 1,
+          "draws": 0,
+          "losses": 1,
+          "search_wall_ms": 6849.781,
+          "macondo_wall_ms": 307849.692,
+          "adjusted_macondo_wall_ms": 307726.70619999996,
+          "search_to_macondo_wall_ratio": 0.02225040718897325,
+          "search_to_adjusted_wall_ratio": 0.022259299768243517,
+          "search_cpu_seconds": 33.0,
+          "macondo_cpu_seconds": 3320.921875,
+          "cpu_ratio": 0.00993699979768419,
+          "process_record_sha256": "ccde9baebd306807ae307134c34ac75d00db882b6f6ce06bd0a46b381843e98c",
+          "panel_sha256": "8901174bd5e34afe2aa86d143883c25ac8d37788d2f1c1ad678f7e50b8261764"
+        },
+        "empirical_win_prob": {
+          "seed": 20297395,
+          "arm": "empirical_win_prob",
+          "valid": true,
+          "errors": [],
+          "games": [
+            {
+              "index": 0,
+              "spread": -54,
+              "outcome": 0.0,
+              "search_wall_ms": 4736.773,
+              "macondo_wall_ms": 124035.046
+            },
+            {
+              "index": 1,
+              "spread": -35,
+              "outcome": 0.0,
+              "search_wall_ms": 2505.8669999999997,
+              "macondo_wall_ms": 108518.987
+            }
+          ],
+          "mean_spread": -44.5,
+          "wins": 0,
+          "draws": 0,
+          "losses": 2,
+          "search_wall_ms": 7242.639999999999,
+          "macondo_wall_ms": 232554.033,
+          "adjusted_macondo_wall_ms": 232444.0136,
+          "search_to_macondo_wall_ratio": 0.031143901942134882,
+          "search_to_adjusted_wall_ratio": 0.031158642839748313,
+          "search_cpu_seconds": 34.796875,
+          "macondo_cpu_seconds": 3267.4375,
+          "cpu_ratio": 0.010649591614223684,
+          "process_record_sha256": "824a2f557aecd139d6ac07c4985d7bc27e16f405684d1a5f55f18e656fdb96ee",
+          "panel_sha256": "f6d52ee122f5dd9ac9a874e364af593030a2c22fab64e42d6718c592f5601409"
+        }
+      },
+      "record_sha256": "93255e755f8a919b38079ed1b2c7245156f57f2372a75efc70645e663b00920e"
+    },
+    {
+      "seed": 20297396,
+      "valid": true,
+      "errors": [],
+      "treatment_minus_control_spread": -103.0,
+      "arms": {
+        "spread": {
+          "seed": 20297396,
+          "arm": "spread",
+          "valid": true,
+          "errors": [],
+          "games": [
+            {
+              "index": 0,
+              "spread": 237,
+              "outcome": 1.0,
+              "search_wall_ms": 5736.6449999999995,
+              "macondo_wall_ms": 410035.627
+            },
+            {
+              "index": 1,
+              "spread": -48,
+              "outcome": 0.0,
+              "search_wall_ms": 4489.302,
+              "macondo_wall_ms": 120639.374
+            }
+          ],
+          "mean_spread": 94.5,
+          "wins": 1,
+          "draws": 0,
+          "losses": 1,
+          "search_wall_ms": 10225.947,
+          "macondo_wall_ms": 530675.0009999999,
+          "adjusted_macondo_wall_ms": 530571.9119999999,
+          "search_to_macondo_wall_ratio": 0.019269697989787164,
+          "search_to_adjusted_wall_ratio": 0.019273442051338747,
+          "search_cpu_seconds": 55.28125,
+          "macondo_cpu_seconds": 5822.515625,
+          "cpu_ratio": 0.009494392726511576,
+          "process_record_sha256": "60da23cc871150dc3cf46173ce7ce9dd039a090c47284ffb6adc50f94af4b180",
+          "panel_sha256": "0fdba8f803871ab4862fe7ef8adfb0014e816de8acc499d410c4a6de6f8f7ca6"
+        },
+        "empirical_win_prob": {
+          "seed": 20297396,
+          "arm": "empirical_win_prob",
+          "valid": true,
+          "errors": [],
+          "games": [
+            {
+              "index": 0,
+              "spread": 116,
+              "outcome": 1.0,
+              "search_wall_ms": 4223.442,
+              "macondo_wall_ms": 226392.372
+            },
+            {
+              "index": 1,
+              "spread": -133,
+              "outcome": 0.0,
+              "search_wall_ms": 4197.78,
+              "macondo_wall_ms": 132881.277
+            }
+          ],
+          "mean_spread": -8.5,
+          "wins": 1,
+          "draws": 0,
+          "losses": 1,
+          "search_wall_ms": 8421.222,
+          "macondo_wall_ms": 359273.649,
+          "adjusted_macondo_wall_ms": 359158.96739999996,
+          "search_to_macondo_wall_ratio": 0.023439575998516943,
+          "search_to_adjusted_wall_ratio": 0.02344706039490635,
+          "search_cpu_seconds": 45.171875,
+          "macondo_cpu_seconds": 5133.421875,
+          "cpu_ratio": 0.008799564130894657,
+          "process_record_sha256": "130662571473015159e99e45b2cb873c07a0902dc3626a9731df8177c28eb56f",
+          "panel_sha256": "f0e83fe8c9a9415078aa2a28ac20962c88044107c6e124eb5e643acefebdf335"
+        }
+      },
+      "record_sha256": "301dd0a384caf31e1db5e15b46124e90401e1180d44ef8c14156ba724009e5bd"
+    },
+    {
+      "seed": 20297397,
+      "valid": true,
+      "errors": [],
+      "treatment_minus_control_spread": -45.0,
+      "arms": {
+        "spread": {
+          "seed": 20297397,
+          "arm": "spread",
+          "valid": true,
+          "errors": [],
+          "games": [
+            {
+              "index": 0,
+              "spread": 73,
+              "outcome": 1.0,
+              "search_wall_ms": 4333.994,
+              "macondo_wall_ms": 108676.594
+            },
+            {
+              "index": 1,
+              "spread": -94,
+              "outcome": 0.0,
+              "search_wall_ms": 2903.643,
+              "macondo_wall_ms": 77465.829
+            }
+          ],
+          "mean_spread": -10.5,
+          "wins": 1,
+          "draws": 0,
+          "losses": 1,
+          "search_wall_ms": 7237.637,
+          "macondo_wall_ms": 186142.423,
+          "adjusted_macondo_wall_ms": 186033.7811,
+          "search_to_macondo_wall_ratio": 0.03888225415439015,
+          "search_to_adjusted_wall_ratio": 0.038904961008718646,
+          "search_cpu_seconds": 32.46875,
+          "macondo_cpu_seconds": 2475.296875,
+          "cpu_ratio": 0.013117113477550041,
+          "process_record_sha256": "df080417d9efe83bebef743d9ec483693971dcca17285b316750d3dc18863430",
+          "panel_sha256": "df3f9d0cd71046f13b629d00ebeef83d581d859a2716ebea9a05fef57a592716"
+        },
+        "empirical_win_prob": {
+          "seed": 20297397,
+          "arm": "empirical_win_prob",
+          "valid": true,
+          "errors": [],
+          "games": [
+            {
+              "index": 0,
+              "spread": 57,
+              "outcome": 1.0,
+              "search_wall_ms": 4325.094,
+              "macondo_wall_ms": 130489.617
+            },
+            {
+              "index": 1,
+              "spread": -168,
+              "outcome": 0.0,
+              "search_wall_ms": 2863.38,
+              "macondo_wall_ms": 433845.90699999995
+            }
+          ],
+          "mean_spread": -55.5,
+          "wins": 1,
+          "draws": 0,
+          "losses": 1,
+          "search_wall_ms": 7188.474,
+          "macondo_wall_ms": 564335.524,
+          "adjusted_macondo_wall_ms": 564231.3543,
+          "search_to_macondo_wall_ratio": 0.012737943464994418,
+          "search_to_adjusted_wall_ratio": 0.012740295173631757,
+          "search_cpu_seconds": 32.953125,
+          "macondo_cpu_seconds": 5199.46875,
+          "cpu_ratio": 0.006337786913326482,
+          "process_record_sha256": "ca73ef88ec0e7b0f715ca1ee2e6f19f706f689eb60b44f0fa5ac34645ada6c88",
+          "panel_sha256": "9306570df3ee875c85660cb4262560ad23b3202939feec14ff6737a21d398a46"
+        }
+      },
+      "record_sha256": "22be490a561fa20ed36ff9223699ff3ad8edd24deb7d5f400f73532a1ffd1755"
+    },
+    {
+      "seed": 20297398,
+      "valid": true,
+      "errors": [],
+      "treatment_minus_control_spread": -43.0,
+      "arms": {
+        "spread": {
+          "seed": 20297398,
+          "arm": "spread",
+          "valid": true,
+          "errors": [],
+          "games": [
+            {
+              "index": 0,
+              "spread": 8,
+              "outcome": 1.0,
+              "search_wall_ms": 4314.608,
+              "macondo_wall_ms": 44801.512
+            },
+            {
+              "index": 1,
+              "spread": -173,
+              "outcome": 0.0,
+              "search_wall_ms": 2495.903,
+              "macondo_wall_ms": 302471.907
+            }
+          ],
+          "mean_spread": -82.5,
+          "wins": 1,
+          "draws": 0,
+          "losses": 1,
+          "search_wall_ms": 6810.511,
+          "macondo_wall_ms": 347273.419,
+          "adjusted_macondo_wall_ms": 347175.46579999995,
+          "search_to_macondo_wall_ratio": 0.019611380046337494,
+          "search_to_adjusted_wall_ratio": 0.019616913264036303,
+          "search_cpu_seconds": 32.34375,
+          "macondo_cpu_seconds": 4061.875,
+          "cpu_ratio": 0.007962763502077242,
+          "process_record_sha256": "0d9294215ae37fd8ff53ae9fadf86e071f4d4d1a5936f24558ffcf184ce0b4fc",
+          "panel_sha256": "25351899e2f9134e53b58178de3a1fadec614e9c5a7f305e305323b550c1a0ba"
+        },
+        "empirical_win_prob": {
+          "seed": 20297398,
+          "arm": "empirical_win_prob",
+          "valid": true,
+          "errors": [],
+          "games": [
+            {
+              "index": 0,
+              "spread": -155,
+              "outcome": 0.0,
+              "search_wall_ms": 3876.3869999999997,
+              "macondo_wall_ms": 285746.37899999996
+            },
+            {
+              "index": 1,
+              "spread": -96,
+              "outcome": 0.0,
+              "search_wall_ms": 1903.764,
+              "macondo_wall_ms": 456535.727
+            }
+          ],
+          "mean_spread": -125.5,
+          "wins": 0,
+          "draws": 0,
+          "losses": 2,
+          "search_wall_ms": 5780.151,
+          "macondo_wall_ms": 742282.1059999999,
+          "adjusted_macondo_wall_ms": 742190.9998999999,
+          "search_to_macondo_wall_ratio": 0.007787000324105888,
+          "search_to_adjusted_wall_ratio": 0.0077879562010032405,
+          "search_cpu_seconds": 26.375,
+          "macondo_cpu_seconds": 10621.640625,
+          "cpu_ratio": 0.0024831380510014194,
+          "process_record_sha256": "c45454714e44c04c459f0e7c748e7976d6444e130fad040f1d801fb4a49937ec",
+          "panel_sha256": "13d812c26da85795fd43e5986c2632cd94628ec11c530051aa9660c08e8491b2"
+        }
+      },
+      "record_sha256": "8b56042fbe4fbf5b13989fa0316c5f149a3253746889171d94e3d488ce428c31"
+    },
+    {
+      "seed": 20297399,
+      "valid": true,
+      "errors": [],
+      "treatment_minus_control_spread": 27.5,
+      "arms": {
+        "spread": {
+          "seed": 20297399,
+          "arm": "spread",
+          "valid": true,
+          "errors": [],
+          "games": [
+            {
+              "index": 0,
+              "spread": -85,
+              "outcome": 0.0,
+              "search_wall_ms": 5190.844,
+              "macondo_wall_ms": 79133.31599999999
+            },
+            {
+              "index": 1,
+              "spread": 102,
+              "outcome": 1.0,
+              "search_wall_ms": 3607.305,
+              "macondo_wall_ms": 268782.827
+            }
+          ],
+          "mean_spread": 8.5,
+          "wins": 1,
+          "draws": 0,
+          "losses": 1,
+          "search_wall_ms": 8798.149,
+          "macondo_wall_ms": 347916.143,
+          "adjusted_macondo_wall_ms": 347816.5331,
+          "search_to_macondo_wall_ratio": 0.025288130996554536,
+          "search_to_adjusted_wall_ratio": 0.02529537317155209,
+          "search_cpu_seconds": 42.671875,
+          "macondo_cpu_seconds": 5006.859375,
+          "cpu_ratio": 0.00852268294433574,
+          "process_record_sha256": "7ede3c91464ef82fb935be4432abcf2e8330ea3f62502b3b9cd3dc055ec0fcd4",
+          "panel_sha256": "d3707da158af9bc613c937e4b419dec7961dc8bb272f7980229d4f9bedef3074"
+        },
+        "empirical_win_prob": {
+          "seed": 20297399,
+          "arm": "empirical_win_prob",
+          "valid": true,
+          "errors": [],
+          "games": [
+            {
+              "index": 0,
+              "spread": -55,
+              "outcome": 0.0,
+              "search_wall_ms": 4986.159,
+              "macondo_wall_ms": 146112.62900000002
+            },
+            {
+              "index": 1,
+              "spread": 127,
+              "outcome": 1.0,
+              "search_wall_ms": 4378.56,
+              "macondo_wall_ms": 469756.669
+            }
+          ],
+          "mean_spread": 36,
+          "wins": 1,
+          "draws": 0,
+          "losses": 1,
+          "search_wall_ms": 9364.719000000001,
+          "macondo_wall_ms": 615869.298,
+          "adjusted_macondo_wall_ms": 615766.1808999999,
+          "search_to_macondo_wall_ratio": 0.015205692231146099,
+          "search_to_adjusted_wall_ratio": 0.015208238598476758,
+          "search_cpu_seconds": 45.140625,
+          "macondo_cpu_seconds": 7458.828125,
+          "cpu_ratio": 0.006051972809066438,
+          "process_record_sha256": "f89137d079214fd95dd33e4943fd1889cc6990974152579e1e78be00708b7dbc",
+          "panel_sha256": "7f7c9289e98fb86257ed8a7a1c15a8c5a65639226f25f99d0e871e0444fdf343"
+        }
+      },
+      "record_sha256": "2f6900c66d643a6f39f126d17c746a684b76fee3d78f4d775294e032ee4b3ca1"
+    },
+    {
+      "seed": 20297400,
+      "valid": true,
+      "errors": [],
+      "treatment_minus_control_spread": -26.5,
+      "arms": {
+        "spread": {
+          "seed": 20297400,
+          "arm": "spread",
+          "valid": true,
+          "errors": [],
+          "games": [
+            {
+              "index": 0,
+              "spread": 161,
+              "outcome": 1.0,
+              "search_wall_ms": 4755.6539999999995,
+              "macondo_wall_ms": 348365.59
+            },
+            {
+              "index": 1,
+              "spread": -19,
+              "outcome": 0.0,
+              "search_wall_ms": 2596.866,
+              "macondo_wall_ms": 414943.70300000004
+            }
+          ],
+          "mean_spread": 71,
+          "wins": 1,
+          "draws": 0,
+          "losses": 1,
+          "search_wall_ms": 7352.5199999999995,
+          "macondo_wall_ms": 763309.2930000001,
+          "adjusted_macondo_wall_ms": 763210.4479,
+          "search_to_macondo_wall_ratio": 0.009632425633261613,
+          "search_to_adjusted_wall_ratio": 0.009633673150348914,
+          "search_cpu_seconds": 37.078125,
+          "macondo_cpu_seconds": 10301.03125,
+          "cpu_ratio": 0.0035994575785798146,
+          "process_record_sha256": "fb0d1630782d2e44cc5246ef320e608b6caecbfa6e02420933ff06f60b5f7e93",
+          "panel_sha256": "b96500e6ad9d9f30b8e33a2c604d3c775f78544d05d824a3b63d0ee8244364f8"
+        },
+        "empirical_win_prob": {
+          "seed": 20297400,
+          "arm": "empirical_win_prob",
+          "valid": true,
+          "errors": [],
+          "games": [
+            {
+              "index": 0,
+              "spread": 108,
+              "outcome": 1.0,
+              "search_wall_ms": 4527.242,
+              "macondo_wall_ms": 375677.87
+            },
+            {
+              "index": 1,
+              "spread": -19,
+              "outcome": 0.0,
+              "search_wall_ms": 2534.794,
+              "macondo_wall_ms": 426669.244
+            }
+          ],
+          "mean_spread": 44.5,
+          "wins": 1,
+          "draws": 0,
+          "losses": 1,
+          "search_wall_ms": 7062.036,
+          "macondo_wall_ms": 802347.1140000001,
+          "adjusted_macondo_wall_ms": 802251.7157000002,
+          "search_to_macondo_wall_ratio": 0.008801721694732735,
+          "search_to_adjusted_wall_ratio": 0.008802768335419589,
+          "search_cpu_seconds": 33.59375,
+          "macondo_cpu_seconds": 11452.890625,
+          "cpu_ratio": 0.0029332114572603804,
+          "process_record_sha256": "bff9fe8e02aac903cb30929148da1fd67f7cc86ef71480f2366aa9f498d6a17b",
+          "panel_sha256": "829561ddd33bd06cb484485798489dd589ad278e1933c74469c3ee346018150b"
+        }
+      },
+      "record_sha256": "9d88a4180bf1d262b76a6eae0cbaf5075abace3aa641e481f4fd4c36f1f70cfa"
+    },
+    {
+      "seed": 20297401,
+      "valid": true,
+      "errors": [],
+      "treatment_minus_control_spread": 53,
+      "arms": {
+        "spread": {
+          "seed": 20297401,
+          "arm": "spread",
+          "valid": true,
+          "errors": [],
+          "games": [
+            {
+              "index": 0,
+              "spread": -1,
+              "outcome": 0.0,
+              "search_wall_ms": 2897.538,
+              "macondo_wall_ms": 42227.493
+            },
+            {
+              "index": 1,
+              "spread": -169,
+              "outcome": 0.0,
+              "search_wall_ms": 1462.181,
+              "macondo_wall_ms": 77465.668
+            }
+          ],
+          "mean_spread": -85,
+          "wins": 0,
+          "draws": 0,
+          "losses": 2,
+          "search_wall_ms": 4359.719,
+          "macondo_wall_ms": 119693.16100000001,
+          "adjusted_macondo_wall_ms": 119597.87030000001,
+          "search_to_macondo_wall_ratio": 0.03642412785806534,
+          "search_to_adjusted_wall_ratio": 0.03645314911598388,
+          "search_cpu_seconds": 15.84375,
+          "macondo_cpu_seconds": 1641.296875,
+          "cpu_ratio": 0.009653189646144911,
+          "process_record_sha256": "0ce909e92eb2308bd0d88622b99663a8a519b239f0f68de32e796b77db419c63",
+          "panel_sha256": "51ca63be7b18dbb0cdab6d0751852815f2bb76b68f44cdf3ca2a59affc75e40f"
+        },
+        "empirical_win_prob": {
+          "seed": 20297401,
+          "arm": "empirical_win_prob",
+          "valid": true,
+          "errors": [],
+          "games": [
+            {
+              "index": 0,
+              "spread": -24,
+              "outcome": 0.0,
+              "search_wall_ms": 3218.82,
+              "macondo_wall_ms": 50814.042
+            },
+            {
+              "index": 1,
+              "spread": -40,
+              "outcome": 0.0,
+              "search_wall_ms": 1572.614,
+              "macondo_wall_ms": 57156.1
+            }
+          ],
+          "mean_spread": -32,
+          "wins": 0,
+          "draws": 0,
+          "losses": 2,
+          "search_wall_ms": 4791.434,
+          "macondo_wall_ms": 107970.14199999999,
+          "adjusted_macondo_wall_ms": 107854.93909999999,
+          "search_to_macondo_wall_ratio": 0.04437739833666238,
+          "search_to_adjusted_wall_ratio": 0.04442479908646113,
+          "search_cpu_seconds": 17.78125,
+          "macondo_cpu_seconds": 1477.8125,
+          "cpu_ratio": 0.012032142101924296,
+          "process_record_sha256": "d9b4990aefa93ad5903e20ef92d991b09d76aad61005f75b55db3e984917065e",
+          "panel_sha256": "0666e015c653858b3ad0407ea00d27ada0e817931c58df53bd31c03477302a51"
+        }
+      },
+      "record_sha256": "997b4e30d242ab8626b76237d2059638b67346b47bfd6a3ac068fe0750da6c79"
+    },
+    {
+      "seed": 20297402,
+      "valid": true,
+      "errors": [],
+      "treatment_minus_control_spread": -11.5,
+      "arms": {
+        "spread": {
+          "seed": 20297402,
+          "arm": "spread",
+          "valid": true,
+          "errors": [],
+          "games": [
+            {
+              "index": 0,
+              "spread": -31,
+              "outcome": 0.0,
+              "search_wall_ms": 4173.645,
+              "macondo_wall_ms": 82938.499
+            },
+            {
+              "index": 1,
+              "spread": -143,
+              "outcome": 0.0,
+              "search_wall_ms": 5024.782,
+              "macondo_wall_ms": 254941.772
+            }
+          ],
+          "mean_spread": -87,
+          "wins": 0,
+          "draws": 0,
+          "losses": 2,
+          "search_wall_ms": 9198.427,
+          "macondo_wall_ms": 337880.271,
+          "adjusted_macondo_wall_ms": 337775.135,
+          "search_to_macondo_wall_ratio": 0.027223924536274566,
+          "search_to_adjusted_wall_ratio": 0.02723239826401076,
+          "search_cpu_seconds": 46.234375,
+          "macondo_cpu_seconds": 4798.9375,
+          "cpu_ratio": 0.009634294049464073,
+          "process_record_sha256": "13727858d5346e390fd94811126fa4d3841a1322971c169a0c88e0576cbc5de1",
+          "panel_sha256": "9975b95a1edf3c8bd7212b3253deaf036f8b5d8fee8631f7af59568d76fccc1b"
+        },
+        "empirical_win_prob": {
+          "seed": 20297402,
+          "arm": "empirical_win_prob",
+          "valid": true,
+          "errors": [],
+          "games": [
+            {
+              "index": 0,
+              "spread": -7,
+              "outcome": 0.0,
+              "search_wall_ms": 7643.407999999999,
+              "macondo_wall_ms": 125229.275
+            },
+            {
+              "index": 1,
+              "spread": -190,
+              "outcome": 0.0,
+              "search_wall_ms": 3691.3579999999997,
+              "macondo_wall_ms": 124069.662
+            }
+          ],
+          "mean_spread": -98.5,
+          "wins": 0,
+          "draws": 0,
+          "losses": 2,
+          "search_wall_ms": 11334.766,
+          "macondo_wall_ms": 249298.93699999998,
+          "adjusted_macondo_wall_ms": 249196.06439999997,
+          "search_to_macondo_wall_ratio": 0.04546656370219501,
+          "search_to_adjusted_wall_ratio": 0.0454853331142737,
+          "search_cpu_seconds": 42.53125,
+          "macondo_cpu_seconds": 3286.734375,
+          "cpu_ratio": 0.012940276014851367,
+          "process_record_sha256": "ca15d6ac38466c46409408a231f557225a3b79765dde2fb43723190393e76cc8",
+          "panel_sha256": "73a6819871131e2ac6d8014c9d31c684202f29fdb79fe2438ab11b7b7fab0a6a"
+        }
+      },
+      "record_sha256": "59ff46698c224f33a1a39ecc2226df19a4e210dc93f13714208aff94c8b4d1b9"
+    },
+    {
+      "seed": 20297403,
+      "valid": true,
+      "errors": [],
+      "treatment_minus_control_spread": -26.5,
+      "arms": {
+        "spread": {
+          "seed": 20297403,
+          "arm": "spread",
+          "valid": true,
+          "errors": [],
+          "games": [
+            {
+              "index": 0,
+              "spread": 96,
+              "outcome": 1.0,
+              "search_wall_ms": 5370.0160000000005,
+              "macondo_wall_ms": 65719.341
+            },
+            {
+              "index": 1,
+              "spread": -102,
+              "outcome": 0.0,
+              "search_wall_ms": 4726.1630000000005,
+              "macondo_wall_ms": 72684.825
+            }
+          ],
+          "mean_spread": -3,
+          "wins": 1,
+          "draws": 0,
+          "losses": 1,
+          "search_wall_ms": 10096.179,
+          "macondo_wall_ms": 138404.166,
+          "adjusted_macondo_wall_ms": 138279.3757,
+          "search_to_macondo_wall_ratio": 0.07294707443994135,
+          "search_to_adjusted_wall_ratio": 0.07301290556810057,
+          "search_cpu_seconds": 53.8125,
+          "macondo_cpu_seconds": 1898.109375,
+          "cpu_ratio": 0.028350579112439187,
+          "process_record_sha256": "8a4e7b131d3d28796c504d46dabd7d4c0104bb17bcc8341a542abdd93ee32c96",
+          "panel_sha256": "69dd8f524d44a1144e6e5c612ce7731ffbcd5b1202f12507a2f874169f9dc7e0"
+        },
+        "empirical_win_prob": {
+          "seed": 20297403,
+          "arm": "empirical_win_prob",
+          "valid": true,
+          "errors": [],
+          "games": [
+            {
+              "index": 0,
+              "spread": -29,
+              "outcome": 0.0,
+              "search_wall_ms": 5459.227,
+              "macondo_wall_ms": 68406.282
+            },
+            {
+              "index": 1,
+              "spread": -30,
+              "outcome": 0.0,
+              "search_wall_ms": 2742.553,
+              "macondo_wall_ms": 56871.982
+            }
+          ],
+          "mean_spread": -29.5,
+          "wins": 0,
+          "draws": 0,
+          "losses": 2,
+          "search_wall_ms": 8201.779999999999,
+          "macondo_wall_ms": 125278.26400000001,
+          "adjusted_macondo_wall_ms": 125164.5487,
+          "search_to_macondo_wall_ratio": 0.06546849978700214,
+          "search_to_adjusted_wall_ratio": 0.06552797964908093,
+          "search_cpu_seconds": 39.734375,
+          "macondo_cpu_seconds": 1741.6875,
+          "cpu_ratio": 0.022813722323895648,
+          "process_record_sha256": "19710d513be13fd75ae11ea1e2897d1d14f8f2fd65adc5aad39849b254cc4e4d",
+          "panel_sha256": "29a45cc5bf8e4c941e628fe2b63733dd12ac8556e9b80acc3bedd9e21b5a115b"
+        }
+      },
+      "record_sha256": "17b17d1019d4c5f69f88169ea6b046c52e2e287e57e731a34a733849ee07aeac"
+    },
+    {
+      "seed": 20297404,
+      "valid": true,
+      "errors": [],
+      "treatment_minus_control_spread": 35,
+      "arms": {
+        "spread": {
+          "seed": 20297404,
+          "arm": "spread",
+          "valid": true,
+          "errors": [],
+          "games": [
+            {
+              "index": 0,
+              "spread": -74,
+              "outcome": 0.0,
+              "search_wall_ms": 3742.213,
+              "macondo_wall_ms": 360320.72
+            },
+            {
+              "index": 1,
+              "spread": -68,
+              "outcome": 0.0,
+              "search_wall_ms": 2914.961,
+              "macondo_wall_ms": 411071.206
+            }
+          ],
+          "mean_spread": -71,
+          "wins": 0,
+          "draws": 0,
+          "losses": 2,
+          "search_wall_ms": 6657.174,
+          "macondo_wall_ms": 771391.926,
+          "adjusted_macondo_wall_ms": 771286.5325,
+          "search_to_macondo_wall_ratio": 0.008630079957564919,
+          "search_to_adjusted_wall_ratio": 0.008631259226609147,
+          "search_cpu_seconds": 25.859375,
+          "macondo_cpu_seconds": 7287.640625,
+          "cpu_ratio": 0.0035483877884003095,
+          "process_record_sha256": "94b8f99022d04a5673daec052696bb781a3d6dfc8bf56279bcb000b625f470fd",
+          "panel_sha256": "a89103560fe64858086974d057592e840fe1d106cdd1263314d28fc426b3e769"
+        },
+        "empirical_win_prob": {
+          "seed": 20297404,
+          "arm": "empirical_win_prob",
+          "valid": true,
+          "errors": [],
+          "games": [
+            {
+              "index": 0,
+              "spread": -4,
+              "outcome": 0.0,
+              "search_wall_ms": 3978.002,
+              "macondo_wall_ms": 92102.949
+            },
+            {
+              "index": 1,
+              "spread": -68,
+              "outcome": 0.0,
+              "search_wall_ms": 2863.448,
+              "macondo_wall_ms": 407466.51100000006
+            }
+          ],
+          "mean_spread": -36,
+          "wins": 0,
+          "draws": 0,
+          "losses": 2,
+          "search_wall_ms": 6841.45,
+          "macondo_wall_ms": 499569.4600000001,
+          "adjusted_macondo_wall_ms": 499450.9673,
+          "search_to_macondo_wall_ratio": 0.013694692225581602,
+          "search_to_adjusted_wall_ratio": 0.01369794123532174,
+          "search_cpu_seconds": 26.96875,
+          "macondo_cpu_seconds": 6818.5,
+          "cpu_ratio": 0.003955232089169172,
+          "process_record_sha256": "c3d67e85f681052abc18d0df8ecb657a80fb6909acfb9351351a106c53730730",
+          "panel_sha256": "710c21cf382f3b6920b6d1b50f0aad7976db2ff0e3c3d8e0b233b9a52147042c"
+        }
+      },
+      "record_sha256": "db70dd2b61c0ac2b3f98fd3f23df847d08e72c2a8986d5c3c2a24742a54816b4"
+    },
+    {
+      "seed": 20297405,
+      "valid": true,
+      "errors": [],
+      "treatment_minus_control_spread": 143,
+      "arms": {
+        "spread": {
+          "seed": 20297405,
+          "arm": "spread",
+          "valid": true,
+          "errors": [],
+          "games": [
+            {
+              "index": 0,
+              "spread": -123,
+              "outcome": 0.0,
+              "search_wall_ms": 4774.054,
+              "macondo_wall_ms": 393785.67000000004
+            },
+            {
+              "index": 1,
+              "spread": -107,
+              "outcome": 0.0,
+              "search_wall_ms": 3532.058,
+              "macondo_wall_ms": 207296.823
+            }
+          ],
+          "mean_spread": -115,
+          "wins": 0,
+          "draws": 0,
+          "losses": 2,
+          "search_wall_ms": 8306.112000000001,
+          "macondo_wall_ms": 601082.493,
+          "adjusted_macondo_wall_ms": 600989.4563,
+          "search_to_macondo_wall_ratio": 0.013818589123340181,
+          "search_to_adjusted_wall_ratio": 0.013820728322151766,
+          "search_cpu_seconds": 45.15625,
+          "macondo_cpu_seconds": 8676.625,
+          "cpu_ratio": 0.005204356532637978,
+          "process_record_sha256": "62f4a24077c96a5d67538a248011ccd2f345776923099cee6313d4203959a2fc",
+          "panel_sha256": "2a265772ffad1e407e05b5fc715a3933df737661a048deee964bc6b0f83eb869"
+        },
+        "empirical_win_prob": {
+          "seed": 20297405,
+          "arm": "empirical_win_prob",
+          "valid": true,
+          "errors": [],
+          "games": [
+            {
+              "index": 0,
+              "spread": 99,
+              "outcome": 1.0,
+              "search_wall_ms": 9060.043,
+              "macondo_wall_ms": 164500.117
+            },
+            {
+              "index": 1,
+              "spread": -43,
+              "outcome": 0.0,
+              "search_wall_ms": 3139.012,
+              "macondo_wall_ms": 64414.715
+            }
+          ],
+          "mean_spread": 28,
+          "wins": 1,
+          "draws": 0,
+          "losses": 1,
+          "search_wall_ms": 12199.055,
+          "macondo_wall_ms": 228914.832,
+          "adjusted_macondo_wall_ms": 228807.1296,
+          "search_to_macondo_wall_ratio": 0.05329080205689774,
+          "search_to_adjusted_wall_ratio": 0.05331588670915262,
+          "search_cpu_seconds": 63.203125,
+          "macondo_cpu_seconds": 3217.625,
+          "cpu_ratio": 0.019642787770482888,
+          "process_record_sha256": "93da9e13d1cb643dea3a5c262bb444c23c7cdbee0bcc853c69f4e0352e6e1608",
+          "panel_sha256": "15dc49c83c1b2bd6070232023f32919530f7ae3afd7edd9114e81338008b8682"
+        }
+      },
+      "record_sha256": "ced14462920abfab3605f2b9488d7c4a1c918bc4f157d1b02f3ffa62cbde91e0"
+    },
+    {
+      "seed": 20297406,
+      "valid": true,
+      "errors": [],
+      "treatment_minus_control_spread": 58,
+      "arms": {
+        "spread": {
+          "seed": 20297406,
+          "arm": "spread",
+          "valid": true,
+          "errors": [],
+          "games": [
+            {
+              "index": 0,
+              "spread": 151,
+              "outcome": 1.0,
+              "search_wall_ms": 4500.7429999999995,
+              "macondo_wall_ms": 92194.395
+            },
+            {
+              "index": 1,
+              "spread": -167,
+              "outcome": 0.0,
+              "search_wall_ms": 1938.8890000000001,
+              "macondo_wall_ms": 275743.051
+            }
+          ],
+          "mean_spread": -8,
+          "wins": 1,
+          "draws": 0,
+          "losses": 1,
+          "search_wall_ms": 6439.632,
+          "macondo_wall_ms": 367937.446,
+          "adjusted_macondo_wall_ms": 367823.747,
+          "search_to_macondo_wall_ratio": 0.017501975050400277,
+          "search_to_adjusted_wall_ratio": 0.017507385133565073,
+          "search_cpu_seconds": 30.46875,
+          "macondo_cpu_seconds": 4396.265625,
+          "cpu_ratio": 0.006930598057300052,
+          "process_record_sha256": "6d37963d5925303fd5d8f9b6b416a8380b8faa5cca0c7e95c0077739b5a11515",
+          "panel_sha256": "8494d712fa5f141b7c0ac490b9d0e78c343003a23233b28c9d84aeabc1d502a6"
+        },
+        "empirical_win_prob": {
+          "seed": 20297406,
+          "arm": "empirical_win_prob",
+          "valid": true,
+          "errors": [],
+          "games": [
+            {
+              "index": 0,
+              "spread": 151,
+              "outcome": 1.0,
+              "search_wall_ms": 4540.8820000000005,
+              "macondo_wall_ms": 92103.243
+            },
+            {
+              "index": 1,
+              "spread": -51,
+              "outcome": 0.0,
+              "search_wall_ms": 4204.016,
+              "macondo_wall_ms": 51558.757
+            }
+          ],
+          "mean_spread": 50,
+          "wins": 1,
+          "draws": 0,
+          "losses": 1,
+          "search_wall_ms": 8744.898000000001,
+          "macondo_wall_ms": 143662.0,
+          "adjusted_macondo_wall_ms": 143540.2304,
+          "search_to_macondo_wall_ratio": 0.060871336887973165,
+          "search_to_adjusted_wall_ratio": 0.06092297591853386,
+          "search_cpu_seconds": 47.296875,
+          "macondo_cpu_seconds": 2003.890625,
+          "cpu_ratio": 0.023602523216555295,
+          "process_record_sha256": "84962ed0a0d818e7bd0931740f380dbe921ecd61650c9989931cd6c30b9d77aa",
+          "panel_sha256": "087e14d5f77c9456b08e3a18d22135114a5a882121c16c0f45177e4a66b8e1e6"
+        }
+      },
+      "record_sha256": "4ecab4c790580ac02492f8058d2c1eae124003fffbdb7e2a6e14bdf3a5745b92"
+    },
+    {
+      "seed": 20297407,
+      "valid": true,
+      "errors": [],
+      "treatment_minus_control_spread": 24.5,
+      "arms": {
+        "spread": {
+          "seed": 20297407,
+          "arm": "spread",
+          "valid": true,
+          "errors": [],
+          "games": [
+            {
+              "index": 0,
+              "spread": -14,
+              "outcome": 0.0,
+              "search_wall_ms": 5934.26,
+              "macondo_wall_ms": 65601.758
+            },
+            {
+              "index": 1,
+              "spread": -131,
+              "outcome": 0.0,
+              "search_wall_ms": 2173.987,
+              "macondo_wall_ms": 138394.811
+            }
+          ],
+          "mean_spread": -72.5,
+          "wins": 0,
+          "draws": 0,
+          "losses": 2,
+          "search_wall_ms": 8108.247,
+          "macondo_wall_ms": 203996.569,
+          "adjusted_macondo_wall_ms": 203894.99819999997,
+          "search_to_macondo_wall_ratio": 0.03974697731313315,
+          "search_to_adjusted_wall_ratio": 0.03976677736864661,
+          "search_cpu_seconds": 43.765625,
+          "macondo_cpu_seconds": 2762.234375,
+          "cpu_ratio": 0.01584428366980988,
+          "process_record_sha256": "baf85b18804af4352264bb5d6b6d4d2b4a42ed253e716d5945bb0b10eb46af48",
+          "panel_sha256": "a994aafcff6e9c7acc4a8b9509f2ba88dae2940d57a4a474c5331b0b6ad805b3"
+        },
+        "empirical_win_prob": {
+          "seed": 20297407,
+          "arm": "empirical_win_prob",
+          "valid": true,
+          "errors": [],
+          "games": [
+            {
+              "index": 0,
+              "spread": -47,
+              "outcome": 0.0,
+              "search_wall_ms": 4480.487,
+              "macondo_wall_ms": 159642.999
+            },
+            {
+              "index": 1,
+              "spread": -49,
+              "outcome": 0.0,
+              "search_wall_ms": 2745.113,
+              "macondo_wall_ms": 72968.243
+            }
+          ],
+          "mean_spread": -48,
+          "wins": 0,
+          "draws": 0,
+          "losses": 2,
+          "search_wall_ms": 7225.6,
+          "macondo_wall_ms": 232611.24200000003,
+          "adjusted_macondo_wall_ms": 232514.4597,
+          "search_to_macondo_wall_ratio": 0.031062987058897176,
+          "search_to_adjusted_wall_ratio": 0.031075916780929563,
+          "search_cpu_seconds": 35.1875,
+          "macondo_cpu_seconds": 2835.984375,
+          "cpu_ratio": 0.012407508415838858,
+          "process_record_sha256": "43ea8d8fe629b4cfe071182802e9e159cb1e583424e68f576a3b5049d3b1d9af",
+          "panel_sha256": "d50200739aa15821dd8d151f949f96aa8108a21cd808dc97fe3ecf6096f43f0e"
+        }
+      },
+      "record_sha256": "66f704dd4a586195f49a034a496c981d8eb5363b5d8557c9a58c85505ef87a85"
+    },
+    {
+      "seed": 20297408,
+      "valid": true,
+      "errors": [],
+      "treatment_minus_control_spread": 9,
+      "arms": {
+        "spread": {
+          "seed": 20297408,
+          "arm": "spread",
+          "valid": true,
+          "errors": [],
+          "games": [
+            {
+              "index": 0,
+              "spread": 13,
+              "outcome": 1.0,
+              "search_wall_ms": 4392.534,
+              "macondo_wall_ms": 88186.668
+            },
+            {
+              "index": 1,
+              "spread": 31,
+              "outcome": 1.0,
+              "search_wall_ms": 1969.8410000000001,
+              "macondo_wall_ms": 75850.025
+            }
+          ],
+          "mean_spread": 22,
+          "wins": 2,
+          "draws": 0,
+          "losses": 0,
+          "search_wall_ms": 6362.375,
+          "macondo_wall_ms": 164036.693,
+          "adjusted_macondo_wall_ms": 163934.2468,
+          "search_to_macondo_wall_ratio": 0.03878629155246381,
+          "search_to_adjusted_wall_ratio": 0.038810529978901276,
+          "search_cpu_seconds": 31.75,
+          "macondo_cpu_seconds": 2268.515625,
+          "cpu_ratio": 0.013995936219306402,
+          "process_record_sha256": "dd912c8b26bc18adb7928dc4ee48fa5639abc715239660e0c73d926c35a20a25",
+          "panel_sha256": "3e540292e6e3199a35c26e92615b9cbd68c9aa60eb32f42579f434ecfa6ccb3d"
+        },
+        "empirical_win_prob": {
+          "seed": 20297408,
+          "arm": "empirical_win_prob",
+          "valid": true,
+          "errors": [],
+          "games": [
+            {
+              "index": 0,
+              "spread": 31,
+              "outcome": 1.0,
+              "search_wall_ms": 5005.864,
+              "macondo_wall_ms": 84816.864
+            },
+            {
+              "index": 1,
+              "spread": 31,
+              "outcome": 1.0,
+              "search_wall_ms": 1981.765,
+              "macondo_wall_ms": 75355.508
+            }
+          ],
+          "mean_spread": 31,
+          "wins": 2,
+          "draws": 0,
+          "losses": 0,
+          "search_wall_ms": 6987.629,
+          "macondo_wall_ms": 160172.372,
+          "adjusted_macondo_wall_ms": 160064.43159999998,
+          "search_to_macondo_wall_ratio": 0.04362568221191105,
+          "search_to_adjusted_wall_ratio": 0.04365510144978393,
+          "search_cpu_seconds": 32.640625,
+          "macondo_cpu_seconds": 2222.78125,
+          "cpu_ratio": 0.01468458715854293,
+          "process_record_sha256": "1116563cc38a410238c4053d5abdaea619dab6aea98d6fff871bdd7c61d3f2a6",
+          "panel_sha256": "9bdc50dc5f0b7028507ff51e3ee11a4adfad9b147be15f6ebdc1ecb8fa74486d"
+        }
+      },
+      "record_sha256": "fbff83f6d2c2f3e7305a31df5d3582e09c47faf691006223c13c4c07a1d6d183"
+    },
+    {
+      "seed": 20297409,
+      "valid": true,
+      "errors": [],
+      "treatment_minus_control_spread": 109.0,
+      "arms": {
+        "spread": {
+          "seed": 20297409,
+          "arm": "spread",
+          "valid": true,
+          "errors": [],
+          "games": [
+            {
+              "index": 0,
+              "spread": -7,
+              "outcome": 0.0,
+              "search_wall_ms": 5067.592,
+              "macondo_wall_ms": 75575.784
+            },
+            {
+              "index": 1,
+              "spread": 14,
+              "outcome": 1.0,
+              "search_wall_ms": 3376.129,
+              "macondo_wall_ms": 162248.922
+            }
+          ],
+          "mean_spread": 3.5,
+          "wins": 1,
+          "draws": 0,
+          "losses": 1,
+          "search_wall_ms": 8443.721,
+          "macondo_wall_ms": 237824.706,
+          "adjusted_macondo_wall_ms": 237709.4079,
+          "search_to_macondo_wall_ratio": 0.03550396904516724,
+          "search_to_adjusted_wall_ratio": 0.03552118981993392,
+          "search_cpu_seconds": 44.75,
+          "macondo_cpu_seconds": 3037.890625,
+          "cpu_ratio": 0.014730615918734731,
+          "process_record_sha256": "3aafd9f6a25da12c7cd21277444e6802e55742dc1e0fd6d0c09ad3edc3bff565",
+          "panel_sha256": "5974eaccd21010710c8da6a82b96b109dbda83e391faf09a106290171ced0b93"
+        },
+        "empirical_win_prob": {
+          "seed": 20297409,
+          "arm": "empirical_win_prob",
+          "valid": true,
+          "errors": [],
+          "games": [
+            {
+              "index": 0,
+              "spread": 138,
+              "outcome": 1.0,
+              "search_wall_ms": 4606.615,
+              "macondo_wall_ms": 121420.456
+            },
+            {
+              "index": 1,
+              "spread": 87,
+              "outcome": 1.0,
+              "search_wall_ms": 3607.39,
+              "macondo_wall_ms": 112305.449
+            }
+          ],
+          "mean_spread": 112.5,
+          "wins": 2,
+          "draws": 0,
+          "losses": 0,
+          "search_wall_ms": 8214.005,
+          "macondo_wall_ms": 233725.905,
+          "adjusted_macondo_wall_ms": 233598.2137,
+          "search_to_macondo_wall_ratio": 0.03514375096761311,
+          "search_to_adjusted_wall_ratio": 0.03516296152225243,
+          "search_cpu_seconds": 43.015625,
+          "macondo_cpu_seconds": 3296.59375,
+          "cpu_ratio": 0.01304850650766416,
+          "process_record_sha256": "7b46c7d3e7295e8cc11ed49309c718db30c2ae8d29211ec5169e4e1116ebce5a",
+          "panel_sha256": "1ab9fa405875c817a778d8c9bb182787cf9cb6f03d722deab16e6138cbda38b8"
+        }
+      },
+      "record_sha256": "c32c71ab7848783ef8b7153d07a22fba82788ef44903c9c28b676dcdfa907ad8"
+    },
+    {
+      "seed": 20297410,
+      "valid": true,
+      "errors": [],
+      "treatment_minus_control_spread": 74,
+      "arms": {
+        "spread": {
+          "seed": 20297410,
+          "arm": "spread",
+          "valid": true,
+          "errors": [],
+          "games": [
+            {
+              "index": 0,
+              "spread": -71,
+              "outcome": 0.0,
+              "search_wall_ms": 4844.681,
+              "macondo_wall_ms": 104003.598
+            },
+            {
+              "index": 1,
+              "spread": -89,
+              "outcome": 0.0,
+              "search_wall_ms": 2544.583,
+              "macondo_wall_ms": 94737.341
+            }
+          ],
+          "mean_spread": -80,
+          "wins": 0,
+          "draws": 0,
+          "losses": 2,
+          "search_wall_ms": 7389.263999999999,
+          "macondo_wall_ms": 198740.939,
+          "adjusted_macondo_wall_ms": 198507.4708,
+          "search_to_macondo_wall_ratio": 0.03718038184372269,
+          "search_to_adjusted_wall_ratio": 0.03722411035826868,
+          "search_cpu_seconds": 35.578125,
+          "macondo_cpu_seconds": 2804.890625,
+          "cpu_ratio": 0.012684318127377962,
+          "process_record_sha256": "01cf8f0e2a34e668c806be0b863f894616e84355aa4a51ce30320cb99563b2ca",
+          "panel_sha256": "bc23b80a578392633b1735b0f1e6c01df7490e4d054a1823649fdf12e0e83e4f"
+        },
+        "empirical_win_prob": {
+          "seed": 20297410,
+          "arm": "empirical_win_prob",
+          "valid": true,
+          "errors": [],
+          "games": [
+            {
+              "index": 0,
+              "spread": -74,
+              "outcome": 0.0,
+              "search_wall_ms": 4623.07,
+              "macondo_wall_ms": 109189.626
+            },
+            {
+              "index": 1,
+              "spread": 62,
+              "outcome": 1.0,
+              "search_wall_ms": 3284.671,
+              "macondo_wall_ms": 82903.804
+            }
+          ],
+          "mean_spread": -6,
+          "wins": 1,
+          "draws": 0,
+          "losses": 1,
+          "search_wall_ms": 7907.741,
+          "macondo_wall_ms": 192093.43,
+          "adjusted_macondo_wall_ms": 191958.5904,
+          "search_to_macondo_wall_ratio": 0.041166119007818226,
+          "search_to_adjusted_wall_ratio": 0.04119503578100874,
+          "search_cpu_seconds": 39.109375,
+          "macondo_cpu_seconds": 2726.34375,
+          "cpu_ratio": 0.014344990429031555,
+          "process_record_sha256": "a995e556260a2ee6beb78fa3a9c1d4f02bfebd63c85b5a47dae7f8e6dab696cd",
+          "panel_sha256": "760366b233131f6492821064a72da4edb694fca2b11fceafa40a6469f2299ca5"
+        }
+      },
+      "record_sha256": "ed8e0933e484f267b124c70312471b3e2a5399a8f39eab5c8673143db1ffbfb5"
+    },
+    {
+      "seed": 20297411,
+      "valid": true,
+      "errors": [],
+      "treatment_minus_control_spread": -4,
+      "arms": {
+        "spread": {
+          "seed": 20297411,
+          "arm": "spread",
+          "valid": true,
+          "errors": [],
+          "games": [
+            {
+              "index": 0,
+              "spread": -133,
+              "outcome": 0.0,
+              "search_wall_ms": 4963.002,
+              "macondo_wall_ms": 132881.983
+            },
+            {
+              "index": 1,
+              "spread": -79,
+              "outcome": 0.0,
+              "search_wall_ms": 3198.129,
+              "macondo_wall_ms": 126310.808
+            }
+          ],
+          "mean_spread": -106,
+          "wins": 0,
+          "draws": 0,
+          "losses": 2,
+          "search_wall_ms": 8161.131,
+          "macondo_wall_ms": 259192.79100000003,
+          "adjusted_macondo_wall_ms": 259070.46210000003,
+          "search_to_macondo_wall_ratio": 0.03148672063182498,
+          "search_to_adjusted_wall_ratio": 0.03150158815422902,
+          "search_cpu_seconds": 38.78125,
+          "macondo_cpu_seconds": 3459.234375,
+          "cpu_ratio": 0.011210934500499117,
+          "process_record_sha256": "4f501426b7006a2e5a8a1a1aea5f02ffeb0ae7d2a68cfae9933d0caca12ed6bd",
+          "panel_sha256": "df20d45f5b2c5013c39e6cfef00fa043b16111477df21ada14f921dbe45b1ab9"
+        },
+        "empirical_win_prob": {
+          "seed": 20297411,
+          "arm": "empirical_win_prob",
+          "valid": true,
+          "errors": [],
+          "games": [
+            {
+              "index": 0,
+              "spread": -105,
+              "outcome": 0.0,
+              "search_wall_ms": 4944.125,
+              "macondo_wall_ms": 399771.294
+            },
+            {
+              "index": 1,
+              "spread": -115,
+              "outcome": 0.0,
+              "search_wall_ms": 4020.1639999999998,
+              "macondo_wall_ms": 134075.183
+            }
+          ],
+          "mean_spread": -110,
+          "wins": 0,
+          "draws": 0,
+          "losses": 2,
+          "search_wall_ms": 8964.289,
+          "macondo_wall_ms": 533846.477,
+          "adjusted_macondo_wall_ms": 533736.0798999999,
+          "search_to_macondo_wall_ratio": 0.016791885656669794,
+          "search_to_adjusted_wall_ratio": 0.016795358862903814,
+          "search_cpu_seconds": 44.171875,
+          "macondo_cpu_seconds": 7504.8125,
+          "cpu_ratio": 0.005885806607426901,
+          "process_record_sha256": "c16559920a4f26937617d794ad58c7a3dd600d7222a77d6e4950c1df82a4164a",
+          "panel_sha256": "5388730627a943fe24e48a1bf6056bb1c05f6b55112f12c9613d6574a101d1de"
+        }
+      },
+      "record_sha256": "c76cea2731d99b2943ccee39f15badc997b8f6ef9e936fe536392c0f8f9d8e48"
+    },
+    {
+      "seed": 20297412,
+      "valid": true,
+      "errors": [],
+      "treatment_minus_control_spread": 84.5,
+      "arms": {
+        "spread": {
+          "seed": 20297412,
+          "arm": "spread",
+          "valid": true,
+          "errors": [],
+          "games": [
+            {
+              "index": 0,
+              "spread": -29,
+              "outcome": 0.0,
+              "search_wall_ms": 4449.081,
+              "macondo_wall_ms": 54511.524
+            },
+            {
+              "index": 1,
+              "spread": -48,
+              "outcome": 0.0,
+              "search_wall_ms": 4431.977,
+              "macondo_wall_ms": 427101.826
+            }
+          ],
+          "mean_spread": -38.5,
+          "wins": 0,
+          "draws": 0,
+          "losses": 2,
+          "search_wall_ms": 8881.058,
+          "macondo_wall_ms": 481613.35,
+          "adjusted_macondo_wall_ms": 481516.3172,
+          "search_to_macondo_wall_ratio": 0.018440223884989903,
+          "search_to_adjusted_wall_ratio": 0.018443939868212633,
+          "search_cpu_seconds": 44.234375,
+          "macondo_cpu_seconds": 6799.578125,
+          "cpu_ratio": 0.006505458748589641,
+          "process_record_sha256": "288a48e6091c30138fc3d4f4bfefda75f6c63cc5517e6ce3217fb0c07d391bb7",
+          "panel_sha256": "5d1891adb0bfbdce84b7dd30ff50f75337f63d5d46b94d35e6bde0077f6b4feb"
+        },
+        "empirical_win_prob": {
+          "seed": 20297412,
+          "arm": "empirical_win_prob",
+          "valid": true,
+          "errors": [],
+          "games": [
+            {
+              "index": 0,
+              "spread": 4,
+              "outcome": 1.0,
+              "search_wall_ms": 4600.355,
+              "macondo_wall_ms": 64921.907
+            },
+            {
+              "index": 1,
+              "spread": 88,
+              "outcome": 1.0,
+              "search_wall_ms": 8204.494999999999,
+              "macondo_wall_ms": 148138.618
+            }
+          ],
+          "mean_spread": 46,
+          "wins": 2,
+          "draws": 0,
+          "losses": 0,
+          "search_wall_ms": 12804.849999999999,
+          "macondo_wall_ms": 213060.525,
+          "adjusted_macondo_wall_ms": 212942.09399999998,
+          "search_to_macondo_wall_ratio": 0.060099589072166226,
+          "search_to_adjusted_wall_ratio": 0.060133014377138604,
+          "search_cpu_seconds": 76.171875,
+          "macondo_cpu_seconds": 3002.953125,
+          "cpu_ratio": 0.025365655682687355,
+          "process_record_sha256": "9529e7726616afb109a09f43d04547df252555045ad77627a6ae2d111242414e",
+          "panel_sha256": "bb9c0e74f21cca6d70c124178fe0fc63384613e26b2b37bf2712706a7f9a5376"
+        }
+      },
+      "record_sha256": "1605b95000ccafc2651178d5cd69b58b5dcb5638a8ec928b9ee009cc1e9a9277"
+    },
+    {
+      "seed": 20297413,
+      "valid": true,
+      "errors": [],
+      "treatment_minus_control_spread": -71.5,
+      "arms": {
+        "spread": {
+          "seed": 20297413,
+          "arm": "spread",
+          "valid": true,
+          "errors": [],
+          "games": [
+            {
+              "index": 0,
+              "spread": 52,
+              "outcome": 1.0,
+              "search_wall_ms": 5604.001,
+              "macondo_wall_ms": 49642.487
+            },
+            {
+              "index": 1,
+              "spread": 160,
+              "outcome": 1.0,
+              "search_wall_ms": 3620.929,
+              "macondo_wall_ms": 157455.829
+            }
+          ],
+          "mean_spread": 106,
+          "wins": 2,
+          "draws": 0,
+          "losses": 0,
+          "search_wall_ms": 9224.93,
+          "macondo_wall_ms": 207098.316,
+          "adjusted_macondo_wall_ms": 207000.2298,
+          "search_to_macondo_wall_ratio": 0.04454372289536145,
+          "search_to_adjusted_wall_ratio": 0.04456482975363344,
+          "search_cpu_seconds": 46.234375,
+          "macondo_cpu_seconds": 2639.421875,
+          "cpu_ratio": 0.01751685679273989,
+          "process_record_sha256": "ec8436a37a160785b2f8017e1032118fa82d139a83adc6dea45524af0f75ec5e",
+          "panel_sha256": "b3ee40507abbfefd01f66826914b66184bc08b13f980ff978ddaaafca75d6d57"
+        },
+        "empirical_win_prob": {
+          "seed": 20297413,
+          "arm": "empirical_win_prob",
+          "valid": true,
+          "errors": [],
+          "games": [
+            {
+              "index": 0,
+              "spread": -54,
+              "outcome": 0.0,
+              "search_wall_ms": 4867.869,
+              "macondo_wall_ms": 43828.701
+            },
+            {
+              "index": 1,
+              "spread": 123,
+              "outcome": 1.0,
+              "search_wall_ms": 2455.983,
+              "macondo_wall_ms": 103140.972
+            }
+          ],
+          "mean_spread": 34.5,
+          "wins": 1,
+          "draws": 0,
+          "losses": 1,
+          "search_wall_ms": 7323.852,
+          "macondo_wall_ms": 146969.673,
+          "adjusted_macondo_wall_ms": 146861.04700000002,
+          "search_to_macondo_wall_ratio": 0.04983240317885173,
+          "search_to_adjusted_wall_ratio": 0.049869261792747525,
+          "search_cpu_seconds": 34.828125,
+          "macondo_cpu_seconds": 2064.59375,
+          "cpu_ratio": 0.016869238803033284,
+          "process_record_sha256": "1b9cc474f2ae463be93be888b6c00b33df9f189917e3465421e524b101ab484f",
+          "panel_sha256": "03a89590141a47b50cb876c2d0a0212f6225e3d9f5f9de429329aa4c8d7d6574"
+        }
+      },
+      "record_sha256": "ade3e5b6d082669a78a45ed3ffdd7b519e0e3755a55ab5313789819b585e837f"
+    },
+    {
+      "seed": 20297414,
+      "valid": true,
+      "errors": [],
+      "treatment_minus_control_spread": -19.5,
+      "arms": {
+        "spread": {
+          "seed": 20297414,
+          "arm": "spread",
+          "valid": true,
+          "errors": [],
+          "games": [
+            {
+              "index": 0,
+              "spread": -43,
+              "outcome": 0.0,
+              "search_wall_ms": 3580.0679999999998,
+              "macondo_wall_ms": 45690.136
+            },
+            {
+              "index": 1,
+              "spread": 118,
+              "outcome": 1.0,
+              "search_wall_ms": 3126.322,
+              "macondo_wall_ms": 68354.511
+            }
+          ],
+          "mean_spread": 37.5,
+          "wins": 1,
+          "draws": 0,
+          "losses": 1,
+          "search_wall_ms": 6706.389999999999,
+          "macondo_wall_ms": 114044.647,
+          "adjusted_macondo_wall_ms": 113948.5691,
+          "search_to_macondo_wall_ratio": 0.05880495206408065,
+          "search_to_adjusted_wall_ratio": 0.058854534576160814,
+          "search_cpu_seconds": 31.546875,
+          "macondo_cpu_seconds": 1578.140625,
+          "cpu_ratio": 0.019989901090088216,
+          "process_record_sha256": "adfef9374bcaa2042f492ff33dc653a0c37d564f010f780cbd67a442d51c1648",
+          "panel_sha256": "e19b1d56978e52d2e855a7c7e547ffa4362c023321e0dcf074daa14539cf2e2f"
+        },
+        "empirical_win_prob": {
+          "seed": 20297414,
+          "arm": "empirical_win_prob",
+          "valid": true,
+          "errors": [],
+          "games": [
+            {
+              "index": 0,
+              "spread": -36,
+              "outcome": 0.0,
+              "search_wall_ms": 3404.671,
+              "macondo_wall_ms": 45535.851
+            },
+            {
+              "index": 1,
+              "spread": 72,
+              "outcome": 1.0,
+              "search_wall_ms": 3262.51,
+              "macondo_wall_ms": 114079.607
+            }
+          ],
+          "mean_spread": 18,
+          "wins": 1,
+          "draws": 0,
+          "losses": 1,
+          "search_wall_ms": 6667.1810000000005,
+          "macondo_wall_ms": 159615.458,
+          "adjusted_macondo_wall_ms": 159512.891,
+          "search_to_macondo_wall_ratio": 0.04177027139814992,
+          "search_to_adjusted_wall_ratio": 0.04179712973793447,
+          "search_cpu_seconds": 31.25,
+          "macondo_cpu_seconds": 2244.703125,
+          "cpu_ratio": 0.01392166280340524,
+          "process_record_sha256": "5983f5ec20a32572dae634719b32a31f54120d0df424faa3f27c00bb19e13ace",
+          "panel_sha256": "c361eecc9e23e9d632d0afd1c429c8eadf7d8c395a0b27a1fd5079806579a431"
+        }
+      },
+      "record_sha256": "627b3c7f02be25c9cef6778ec840758fa3337d6476c3fa717df6b96dcb1c9270"
+    },
+    {
+      "seed": 20297415,
+      "valid": true,
+      "errors": [],
+      "treatment_minus_control_spread": -57,
+      "arms": {
+        "spread": {
+          "seed": 20297415,
+          "arm": "spread",
+          "valid": true,
+          "errors": [],
+          "games": [
+            {
+              "index": 0,
+              "spread": -120,
+              "outcome": 0.0,
+              "search_wall_ms": 5046.839,
+              "macondo_wall_ms": 62918.925
+            },
+            {
+              "index": 1,
+              "spread": -68,
+              "outcome": 0.0,
+              "search_wall_ms": 2631.403,
+              "macondo_wall_ms": 78603.562
+            }
+          ],
+          "mean_spread": -94,
+          "wins": 0,
+          "draws": 0,
+          "losses": 2,
+          "search_wall_ms": 7678.242,
+          "macondo_wall_ms": 141522.48700000002,
+          "adjusted_macondo_wall_ms": 141409.483,
+          "search_to_macondo_wall_ratio": 0.054254572278679636,
+          "search_to_adjusted_wall_ratio": 0.054297928520112046,
+          "search_cpu_seconds": 35.53125,
+          "macondo_cpu_seconds": 1985.6875,
+          "cpu_ratio": 0.017893676623335745,
+          "process_record_sha256": "6f6d5ec97a72f4d63a12109edbc087a73aa66c91adfd8d8efda0689f1317039a",
+          "panel_sha256": "eb17b672d968cecfc11d5b81214ce21d2c85064e88615998c2637ae8d3c14c08"
+        },
+        "empirical_win_prob": {
+          "seed": 20297415,
+          "arm": "empirical_win_prob",
+          "valid": true,
+          "errors": [],
+          "games": [
+            {
+              "index": 0,
+              "spread": -234,
+              "outcome": 0.0,
+              "search_wall_ms": 4890.244,
+              "macondo_wall_ms": 84986.853
+            },
+            {
+              "index": 1,
+              "spread": -68,
+              "outcome": 0.0,
+              "search_wall_ms": 2472.012,
+              "macondo_wall_ms": 75342.924
+            }
+          ],
+          "mean_spread": -151,
+          "wins": 0,
+          "draws": 0,
+          "losses": 2,
+          "search_wall_ms": 7362.255999999999,
+          "macondo_wall_ms": 160329.777,
+          "adjusted_macondo_wall_ms": 160199.3933,
+          "search_to_macondo_wall_ratio": 0.04591945512404723,
+          "search_to_adjusted_wall_ratio": 0.04595682822726395,
+          "search_cpu_seconds": 34.78125,
+          "macondo_cpu_seconds": 2234.171875,
+          "cpu_ratio": 0.015567848825417695,
+          "process_record_sha256": "58a261dc51c1c212ee498ece772db56481fa099730fdf278101dafbf390bbf13",
+          "panel_sha256": "0b86af33f45e50cf32039dcd42943c89b75cf97211dff67ebb9fd29f5e6fb014"
+        }
+      },
+      "record_sha256": "3c6a32bcc813db6c2844c8a9a7a5b351ca138346d5afe4b2a6520c0576735524"
+    },
+    {
+      "seed": 20297416,
+      "valid": true,
+      "errors": [],
+      "treatment_minus_control_spread": -15.5,
+      "arms": {
+        "spread": {
+          "seed": 20297416,
+          "arm": "spread",
+          "valid": true,
+          "errors": [],
+          "games": [
+            {
+              "index": 0,
+              "spread": -26,
+              "outcome": 0.0,
+              "search_wall_ms": 4639.974,
+              "macondo_wall_ms": 44137.392
+            },
+            {
+              "index": 1,
+              "spread": 11,
+              "outcome": 1.0,
+              "search_wall_ms": 1919.938,
+              "macondo_wall_ms": 94370.955
+            }
+          ],
+          "mean_spread": -7.5,
+          "wins": 1,
+          "draws": 0,
+          "losses": 1,
+          "search_wall_ms": 6559.912,
+          "macondo_wall_ms": 138508.347,
+          "adjusted_macondo_wall_ms": 138400.1225,
+          "search_to_macondo_wall_ratio": 0.04736113123926026,
+          "search_to_adjusted_wall_ratio": 0.04739816613962896,
+          "search_cpu_seconds": 26.140625,
+          "macondo_cpu_seconds": 1846.0625,
+          "cpu_ratio": 0.014160205843518299,
+          "process_record_sha256": "a374be8d840e7cc5b93a75c08761021e475553d0d8b54799f5be8c108d1d81b5",
+          "panel_sha256": "bc831bcbec35a4bc300aabf25af0953109a79b02be6dd41488f4daaf40fed6c1"
+        },
+        "empirical_win_prob": {
+          "seed": 20297416,
+          "arm": "empirical_win_prob",
+          "valid": true,
+          "errors": [],
+          "games": [
+            {
+              "index": 0,
+              "spread": -10,
+              "outcome": 0.0,
+              "search_wall_ms": 5122.538,
+              "macondo_wall_ms": 53285.032
+            },
+            {
+              "index": 1,
+              "spread": -36,
+              "outcome": 0.0,
+              "search_wall_ms": 3383.585,
+              "macondo_wall_ms": 41586.902
+            }
+          ],
+          "mean_spread": -23,
+          "wins": 0,
+          "draws": 0,
+          "losses": 2,
+          "search_wall_ms": 8506.123,
+          "macondo_wall_ms": 94871.93400000001,
+          "adjusted_macondo_wall_ms": 94759.2244,
+          "search_to_macondo_wall_ratio": 0.08965900284060825,
+          "search_to_adjusted_wall_ratio": 0.08976564607677391,
+          "search_cpu_seconds": 31.03125,
+          "macondo_cpu_seconds": 1300.78125,
+          "cpu_ratio": 0.023855855855855857,
+          "process_record_sha256": "1eef0e5ca3352f29cdc0b39a2f9bbb218911545d699397296d07eae595bd298b",
+          "panel_sha256": "610102fc51ff681e206e5a66affcc192d6bec2e1e63b2fdbea5e0393b6d266d7"
+        }
+      },
+      "record_sha256": "ef1e1e8e6db0f3c25e0a090a42fef7dc1815f371d6ddd11fda93ffe4a0e46165"
+    },
+    {
+      "seed": 20297417,
+      "valid": true,
+      "errors": [],
+      "treatment_minus_control_spread": 71.5,
+      "arms": {
+        "spread": {
+          "seed": 20297417,
+          "arm": "spread",
+          "valid": true,
+          "errors": [],
+          "games": [
+            {
+              "index": 0,
+              "spread": -159,
+              "outcome": 0.0,
+              "search_wall_ms": 4128.518,
+              "macondo_wall_ms": 81329.223
+            },
+            {
+              "index": 1,
+              "spread": -38,
+              "outcome": 0.0,
+              "search_wall_ms": 2684.797,
+              "macondo_wall_ms": 70022.109
+            }
+          ],
+          "mean_spread": -98.5,
+          "wins": 0,
+          "draws": 0,
+          "losses": 2,
+          "search_wall_ms": 6813.3150000000005,
+          "macondo_wall_ms": 151351.332,
+          "adjusted_macondo_wall_ms": 151240.82729999998,
+          "search_to_macondo_wall_ratio": 0.04501655129140192,
+          "search_to_adjusted_wall_ratio": 0.045049442810076466,
+          "search_cpu_seconds": 31.578125,
+          "macondo_cpu_seconds": 2074.21875,
+          "cpu_ratio": 0.015224105461393597,
+          "process_record_sha256": "785935c410cc1e0ff3b5638989a8710dafe23bb8eaacacf3e4e9c880d2c6ae05",
+          "panel_sha256": "ab3daeb9737d6b0ac30571617b1ee7d51b3e9c8976dcd69559c6fb8c9c97befa"
+        },
+        "empirical_win_prob": {
+          "seed": 20297417,
+          "arm": "empirical_win_prob",
+          "valid": true,
+          "errors": [],
+          "games": [
+            {
+              "index": 0,
+              "spread": -46,
+              "outcome": 0.0,
+              "search_wall_ms": 4677.049,
+              "macondo_wall_ms": 55890.695
+            },
+            {
+              "index": 1,
+              "spread": -8,
+              "outcome": 0.0,
+              "search_wall_ms": 4577.619,
+              "macondo_wall_ms": 301835.897
+            }
+          ],
+          "mean_spread": -27,
+          "wins": 0,
+          "draws": 0,
+          "losses": 2,
+          "search_wall_ms": 9254.668,
+          "macondo_wall_ms": 357726.592,
+          "adjusted_macondo_wall_ms": 357625.2173,
+          "search_to_macondo_wall_ratio": 0.025870785697698424,
+          "search_to_adjusted_wall_ratio": 0.02587811919380552,
+          "search_cpu_seconds": 48.375,
+          "macondo_cpu_seconds": 4590.59375,
+          "cpu_ratio": 0.010537852538138449,
+          "process_record_sha256": "5a3143a8416f73b03eb98161565bd9b935d4bb037eaa0ea90ac41a44d98ab41d",
+          "panel_sha256": "528440b18115d0ea626b34114c175593ad95f782ec1c685b5e3cf3b778c7bc68"
+        }
+      },
+      "record_sha256": "03980e6b52dff823f5c66d28b2dbccf7cef8a02ed6ad04c8439f1b5962920ea6"
+    },
+    {
+      "seed": 20297418,
+      "valid": true,
+      "errors": [],
+      "treatment_minus_control_spread": 73.5,
+      "arms": {
+        "spread": {
+          "seed": 20297418,
+          "arm": "spread",
+          "valid": true,
+          "errors": [],
+          "games": [
+            {
+              "index": 0,
+              "spread": 141,
+              "outcome": 1.0,
+              "search_wall_ms": 5652.149,
+              "macondo_wall_ms": 151310.655
+            },
+            {
+              "index": 1,
+              "spread": -227,
+              "outcome": 0.0,
+              "search_wall_ms": 3655.844,
+              "macondo_wall_ms": 105710.544
+            }
+          ],
+          "mean_spread": -43,
+          "wins": 1,
+          "draws": 0,
+          "losses": 1,
+          "search_wall_ms": 9307.993,
+          "macondo_wall_ms": 257021.199,
+          "adjusted_macondo_wall_ms": 256926.7437,
+          "search_to_macondo_wall_ratio": 0.036214884360569806,
+          "search_to_adjusted_wall_ratio": 0.03622819822473779,
+          "search_cpu_seconds": 47.984375,
+          "macondo_cpu_seconds": 3688.5625,
+          "cpu_ratio": 0.013008963518986056,
+          "process_record_sha256": "41224b8a8f2141f287fadc94286d0669fc7c92a797c64cc9dd3e43bbffadaec1",
+          "panel_sha256": "6c237c8f6992355b4cd17b9c91933a918b3c97f984cdc3a2449c4c0da528d9c0"
+        },
+        "empirical_win_prob": {
+          "seed": 20297418,
+          "arm": "empirical_win_prob",
+          "valid": true,
+          "errors": [],
+          "games": [
+            {
+              "index": 0,
+              "spread": 124,
+              "outcome": 1.0,
+              "search_wall_ms": 5655.004,
+              "macondo_wall_ms": 123934.932
+            },
+            {
+              "index": 1,
+              "spread": -63,
+              "outcome": 0.0,
+              "search_wall_ms": 4448.818,
+              "macondo_wall_ms": 91079.591
+            }
+          ],
+          "mean_spread": 30.5,
+          "wins": 1,
+          "draws": 0,
+          "losses": 1,
+          "search_wall_ms": 10103.822,
+          "macondo_wall_ms": 215014.523,
+          "adjusted_macondo_wall_ms": 214902.0494,
+          "search_to_macondo_wall_ratio": 0.04699134671940277,
+          "search_to_adjusted_wall_ratio": 0.04701594064928448,
+          "search_cpu_seconds": 51.390625,
+          "macondo_cpu_seconds": 2954.28125,
+          "cpu_ratio": 0.01739530554174556,
+          "process_record_sha256": "421ee5086bac1c64fcec0b1675b88530105a0d85fd8a103e7004c867e45939e6",
+          "panel_sha256": "f27ff9cddce6b9285a44b071be5da3ea70c302fac2acba76775d1b82333719db"
+        }
+      },
+      "record_sha256": "901b8e7dd5634fcc53fa0c99f0d5230cb32b129c84f100bac2222b27d487cae8"
+    },
+    {
+      "seed": 20297419,
+      "valid": true,
+      "errors": [],
+      "treatment_minus_control_spread": 2.5,
+      "arms": {
+        "spread": {
+          "seed": 20297419,
+          "arm": "spread",
+          "valid": true,
+          "errors": [],
+          "games": [
+            {
+              "index": 0,
+              "spread": -45,
+              "outcome": 0.0,
+              "search_wall_ms": 5369.175,
+              "macondo_wall_ms": 51377.915
+            },
+            {
+              "index": 1,
+              "spread": -41,
+              "outcome": 0.0,
+              "search_wall_ms": 2849.213,
+              "macondo_wall_ms": 104866.566
+            }
+          ],
+          "mean_spread": -43,
+          "wins": 0,
+          "draws": 0,
+          "losses": 2,
+          "search_wall_ms": 8218.388,
+          "macondo_wall_ms": 156244.481,
+          "adjusted_macondo_wall_ms": 156143.3792,
+          "search_to_macondo_wall_ratio": 0.05259954109995092,
+          "search_to_adjusted_wall_ratio": 0.052633598953134485,
+          "search_cpu_seconds": 37.234375,
+          "macondo_cpu_seconds": 2129.890625,
+          "cpu_ratio": 0.017481824917652756,
+          "process_record_sha256": "3d8d458d7f9f5f3c182603caa2abca40d2e6f335b78d34ff12dd56e3072ee9c9",
+          "panel_sha256": "81131d68b2f143aa608bb606049f6bd32d82268d82773633fe2d35a54d35b5ab"
+        },
+        "empirical_win_prob": {
+          "seed": 20297419,
+          "arm": "empirical_win_prob",
+          "valid": true,
+          "errors": [],
+          "games": [
+            {
+              "index": 0,
+              "spread": -34,
+              "outcome": 0.0,
+              "search_wall_ms": 5952.258,
+              "macondo_wall_ms": 78682.574
+            },
+            {
+              "index": 1,
+              "spread": -47,
+              "outcome": 0.0,
+              "search_wall_ms": 2613.545,
+              "macondo_wall_ms": 83537.169
+            }
+          ],
+          "mean_spread": -40.5,
+          "wins": 0,
+          "draws": 0,
+          "losses": 2,
+          "search_wall_ms": 8565.803,
+          "macondo_wall_ms": 162219.743,
+          "adjusted_macondo_wall_ms": 162106.67299999998,
+          "search_to_macondo_wall_ratio": 0.0528037021979501,
+          "search_to_adjusted_wall_ratio": 0.05284053297423482,
+          "search_cpu_seconds": 38.890625,
+          "macondo_cpu_seconds": 2015.34375,
+          "cpu_ratio": 0.019297266285218093,
+          "process_record_sha256": "dfc7f3d4a00b8733bdd4d9d52fae15d2e8598eb8487a616438ef969c92959f76",
+          "panel_sha256": "a9470ecf6ab31a97673e9802350f83fbae81d5e80fec62d0ac813bcd285168a8"
+        }
+      },
+      "record_sha256": "3a7960291375d94ea978e069d8bd2cb08c7e08dd4fa3b321cd0a925ca387e0c7"
+    }
+  ],
+  "source_hashes": {
+    "aggregator_sha256": "1ec5ee11302102128298f211558c12866caa2dcd9c3fcaaaa18b547016352642",
+    "source_freeze_sha256": "1f62496bbeff08ddeee032a917cf640c48fad71c142bf1a2f4cff73c82965f2b"
+  }
+}

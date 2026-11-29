@@ -1,0 +1,17 @@
+﻿{
+  "experiment": "M872",
+  "status": "PASS_SEEDLESS_GUARD_MECHANISM",
+  "primary_family": "Runtime, correctness, measurement infrastructure",
+  "focused_tests": {"passed": 8, "failed": 0, "runtime_seconds": 0.23},
+  "source_hashes": 5,
+  "hash_check_before_test": "PASS",
+  "hash_check_after_test": "PASS",
+  "python": "3.13.14",
+  "registered_game_seeds": [],
+  "game_factory_calls_for_rejected_slots": 0,
+  "validated_controls": ["matching schedule", "stale hardcoded schedule", "out-of-range seed", "wrong stage", "duplicate dispatch", "factory failure consumes slot", "manifest schema", "unconsumed slot"],
+  "claim_boundary": "isolated primitive only; no existing runner is certified until separately integrated and frozen",
+  "strength_inference": false,
+  "champion_or_default_change": false,
+  "reproduction": "From mitsake/: .\\.venv\\Scripts\\python.exe -m pytest --tb=line --override-ini addopts= -q tests/test_experiment_seed_guard.py"
+}

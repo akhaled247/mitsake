@@ -1,0 +1,97 @@
+{
+  "experiment_id": "M-842",
+  "status": "PASS",
+  "reference_sources": {
+    "checks": {
+      "all_m839_frozen_sources_match": true,
+      "m839_script_matches_frozen_source": true,
+      "local_lexicon_matches_frozen_source": true,
+      "fresh_seed_frame": true
+    },
+    "frozen_source_audit": {
+      "ai-vault-scrabble/AI_Vault/experiments/M-839_research_slate.md": {
+        "expected": "876cdfa69e0487e2b06b04f9c446204dd4f9da724daa6ce3928ae761d4c9534b",
+        "actual": "876cdfa69e0487e2b06b04f9c446204dd4f9da724daa6ce3928ae761d4c9534b",
+        "match": true
+      },
+      "ai-vault-scrabble/AI_Vault/experiments/M-839_scrabble_second_decision_preregistration.md": {
+        "expected": "e595632fa3152783eceea53d7fc5b45c376f40365b81c7b1c7c126b2eec9155b",
+        "actual": "e595632fa3152783eceea53d7fc5b45c376f40365b81c7b1c7c126b2eec9155b",
+        "match": true
+      },
+      "mitsake/scripts/m839_scrabble_second_decision.py": {
+        "expected": "e5bd0277dd3ad4de4a3b5f00e8e0ccfd89aec1e2360d49dfbc8bb4c0c91fe19d",
+        "actual": "e5bd0277dd3ad4de4a3b5f00e8e0ccfd89aec1e2360d49dfbc8bb4c0c91fe19d",
+        "match": true
+      },
+      "mitsake/tests/test_m839_scrabble_second_decision.py": {
+        "expected": "4bb76f55c938da5d51009edb2c24beccc012d8427c46412f8409d0f1602f50d6",
+        "actual": "4bb76f55c938da5d51009edb2c24beccc012d8427c46412f8409d0f1602f50d6",
+        "match": true
+      },
+      "mitsake/scrabble_engine/m683_information_mcts.py": {
+        "expected": "2eeb4a864eb769bc5111b2ccfbce806c7ae23f5e9da343a5eb413dd02ad7d73a",
+        "actual": "2eeb4a864eb769bc5111b2ccfbce806c7ae23f5e9da343a5eb413dd02ad7d73a",
+        "match": true
+      },
+      "mitsake/scrabble_engine/game.py": {
+        "expected": "75db005303611ff73c5ec6bcc47ff34ae7fcd1818c918de0316c36d4e9db408e",
+        "actual": "75db005303611ff73c5ec6bcc47ff34ae7fcd1818c918de0316c36d4e9db408e",
+        "match": true
+      },
+      "mitsake/scrabble_engine/moves.py": {
+        "expected": "8306a58d39e1cc090d46ddec0078e81c67e4e233ec37ac188a3574d8579f5a22",
+        "actual": "8306a58d39e1cc090d46ddec0078e81c67e4e233ec37ac188a3574d8579f5a22",
+        "match": true
+      },
+      "mitsake/scrabble_engine/tiles.py": {
+        "expected": "84e67115f418dc058b718207ab5c11ba550745a053bf5b90450b6c75e0166c36",
+        "actual": "84e67115f418dc058b718207ab5c11ba550745a053bf5b90450b6c75e0166c36",
+        "match": true
+      },
+      "mitsake/scrabble_engine/evaluate.py": {
+        "expected": "aaa145b5650485ad823ea919c128fece1544033eb1c53b6dd27b9b5bc10f58c2",
+        "actual": "aaa145b5650485ad823ea919c128fece1544033eb1c53b6dd27b9b5bc10f58c2",
+        "match": true
+      },
+      "mitsake/lexicons/nwl23.txt": {
+        "expected": "fe303b9bee29cfe56415913e8c16bdc7c457631297bb1b74d242b16461dd540b",
+        "actual": "fe303b9bee29cfe56415913e8c16bdc7c457631297bb1b74d242b16461dd540b",
+        "match": true
+      },
+      "CONSTRAINTS.md": {
+        "expected": "898bb982e554640949ff26db33de433dd8d35fcea5f81f213aab183d059dbee8",
+        "actual": "898bb982e554640949ff26db33de433dd8d35fcea5f81f213aab183d059dbee8",
+        "match": true
+      },
+      "docs/spec/RESEARCH-DIVERSITY-POLICY.md": {
+        "expected": "56a4c7bd7a317366ce6c6129851695669af5f6b9fe5dc08ab707e1cac5dd93f9",
+        "actual": "56a4c7bd7a317366ce6c6129851695669af5f6b9fe5dc08ab707e1cac5dd93f9",
+        "match": true
+      },
+      "ai-vault-scrabble/AI_Vault/experiments/M-838_disposition.md": {
+        "expected": "ed1c3d669b7812e923d03770f4ec7a86a2fce64bb85d3c779f1da03bd2b2a98e",
+        "actual": "ed1c3d669b7812e923d03770f4ec7a86a2fce64bb85d3c779f1da03bd2b2a98e",
+        "match": true
+      }
+    },
+    "pass": true
+  },
+  "source_seeds": [
+    8421001,
+    8421002,
+    8421003,
+    8421004,
+    8421005,
+    8421006,
+    8421007,
+    8421008,
+    8421009,
+    8421010
+  ],
+  "supervised_child_wall_cap_seconds": 120.0,
+  "cooperative_child_cap_seconds": 105.0,
+  "nwl23_loaded_for_game": false,
+  "seed_frame_touched": false,
+  "game_evaluations": 0
+}

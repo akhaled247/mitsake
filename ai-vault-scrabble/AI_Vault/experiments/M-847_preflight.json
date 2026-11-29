@@ -1,0 +1,39 @@
+{
+  "experiment_id": "M-847",
+  "status": "PREFLIGHT_PASS_NO_COHORT_DATA",
+  "checks": {
+    "cargo_test_no_run": {
+      "command": "cd mitsake/scrabble_native && cargo test --no-run",
+      "exit_code": 0
+    },
+    "focused_rust_parity_test": {
+      "command": "cd mitsake/scrabble_native && PYTHONHOME=<verified CPython 3.13 base prefix> cargo test endgame::tests::m847_opt_in_transpose_solver_matches_exact_baseline -- --exact --nocapture",
+      "exit_code": 0,
+      "passed": 1
+    },
+    "python_scripts_compile": {
+      "command": "cd mitsake && .venv/Scripts/python.exe -m py_compile scripts/m847_transpose_transfer_worker.py scripts/m847_run_supervised.py",
+      "exit_code": 0
+    },
+    "native_extension_build": {
+      "command": "cd mitsake && .venv/Scripts/python.exe -m maturin develop",
+      "exit_code": 0
+    },
+    "native_experimental_api_import": {
+      "symbol": "scrabble_native.solve_exact_endgame_main_diagonal_key",
+      "present": true
+    },
+    "worker_and_supervisor_help": true
+  },
+  "input_policy": {
+    "game_generation": false,
+    "official_seeds_invoked": false,
+    "macondo_invocations": 0,
+    "external_or_cloud_lexicon": false,
+    "comparison_calls": 0
+  },
+  "notes": [
+    "One compile preflight initially found a test-module qualification error; fixed before any test or game result. The subsequent compile and focused test passed.",
+    "M847 test validates the opt-in API against baseline on an existing tiny in-memory test snapshot; no cohort input or result was consumed."
+  ]
+}

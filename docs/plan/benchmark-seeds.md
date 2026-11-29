@@ -1660,3 +1660,177 @@ Next fresh seed after EX-272 reservations: `20265916`.
 **M741 disposition (2026-11-19):** The six preregistered seedless canonical-deck rotations yielded five eligible low-bag public roots, below the frozen six-root quota. No root rows or values persisted; no algorithm evaluation or Macondo seeds. Rotations exhausted under amendment03; no replacement. Next fresh Macondo seed remains 20297080.
 
 **M743 reservation retirement (2026-11-20):** Retire all reserved clusters **20297080-20297179** after the one-shot panel Macondo CGP helper exited `3221225794` during game index 54. The raw trace contains 54 complete games across 27 complete clusters plus one incomplete game; no panel JSON, dataset, or model exists. Do not restart or replace this block or use partial outcomes. Next fresh Macondo seed: **20297180**. See `M-743_disposition.md` and `M-743_collection_failure.json`.
+
+## M768 Macondo confirmation reservation
+
+| Field | Value |
+| --- | --- |
+| `base_seed` | `20297208` |
+| `clusters` | `32` |
+| `games` | `64` (two seat-swapped games per cluster) |
+| Game seeds | `20297208`-`20297239` |
+| Opponent | Pinned Macondo v0.13.9 SIMMING_BOT |
+| Status | Reserved before invocation; see `AI_Vault/experiments/M-768_seed_reservation.json` |
+| Next fresh official seed | `20297240` |
+
+
+## M769 fresh Macondo confirmation reservation
+
+| Field | Value |
+| --- | --- |
+| `base_seed` | `20297240` |
+| `clusters` | `32` |
+| `games` | `64` (two seat-swapped games per cluster) |
+| Game seeds | `20297240`-`20297271` |
+| Opponent | Pinned Macondo v0.13.9 SIMMING_BOT |
+| Status | Reserved before invocation; see `AI_Vault/experiments/M-769_seed_reservation.json` |
+| Next fresh official seed | `20297272` |
+
+
+## M768-M769 seed disposition correction
+
+M768 block `20297208`-`20297239` retired after an interim outcome peek; M769 block `20297240`-`20297271` retired after an unfrozen partial invocation. Do not reuse either block. See the experiment recovery records.
+
+## M770 fresh Macondo confirmation reservation
+
+| Field | Value |
+| --- | --- |
+| `base_seed` | `20297272` |
+| `clusters` | `32` |
+| `games` | `64` (two seat-swapped games per cluster) |
+| Game seeds | `20297272`-`20297303` |
+| Opponent | Pinned Macondo v0.13.9 SIMMING_BOT |
+| Status | Reserved before invocation; see `AI_Vault/experiments/M-770_seed_reservation.json` |
+| Next fresh official seed | `20297304` |
+
+## M770 retirement
+
+Retire the full reserved M770 block **20297272-20297303**. Seeds 20297272-20297297 completed with integrity; seed 20297298 failed Macondo helper CPU coverage (22 observed helper processes for 23 calls in the turn trace), triggering the frozen stop. Seeds 20297299-20297303 were not invoked and are retired without replacement. No outcome analysis or strength inference. Next fresh official seed remains **20297304**. See `AI_Vault/experiments/M-770_disposition.md`.
+
+
+## M776 fresh Macondo confirmation reservation
+
+| Field | Value |
+| --- | --- |
+| `base_seed` | `20297304` |
+| `clusters` | `32` |
+| `games` | `64` (two seat-swapped games per cluster) |
+| Game seeds | `20297304`-`20297335` |
+| Opponent | Pinned Macondo v0.13.9 SIMMING_BOT |
+| Status | Consumed: all 32 clusters completed with integrity; see M776 disposition |
+| Next fresh official seed | `20297336` |
+
+M776 seed block was reserved after preregistration and before invocation. M770 seeds 20297272-20297303 remain retired and unavailable.
+
+
+M776 disposition: all 32 reserved seeds 20297304-20297335 were invoked exactly once and passed integrity. Retire the full block as consumed. Strength gate failed; raw and adjusted decision-wall efficiency gates passed, but the measured worker counts were not compute matched. No promotion claim. Next fresh official seed is 20297336. See `AI_Vault/experiments/M-776_disposition.md`.
+
+
+## M777 empirical win-probability transfer screen - retired
+
+| Field | Value |
+| --- | --- |
+| Experiment | M777, 28 paired seed clusters / 112 total games |
+| Cluster seeds | 20297336-20297363 |
+| Arms | M752 spread vs M752 empirical W/D/L objective; two seat-swapped games per arm/cluster |
+| Opponent | Pinned Macondo v0.13.9 SIMMING_BOT |
+| Status | Retired on first cluster integrity failure; 20297336 attempted once, 20297337-20297363 uninvoked. See `AI_Vault/experiments/M-777_disposition.md` |
+| Next fresh official seed | 20297364 |
+
+M777 produced no comparative evidence and cannot be aggregated. The empirical W/D/L treatment was incompatible with `search_parallel_rollouts`; do not retry or reuse this block. M776 seeds 20297304-20297335 and all M623 seeds remain retired.
+
+
+## M779 empirical W/D/L transfer - retired
+
+| Field | Value |
+| --- | --- |
+| Experiment | M779, 28 paired seed clusters / 112 total games |
+| Cluster seeds | 20297364-20297391 |
+| Arms | M752 spread vs empirical W/D/L objective; two seat-swapped games per arm/cluster |
+| Opponent | Pinned Macondo v0.13.9 SIMMING_BOT |
+| Status | Retired after startup integrity failure; seed 20297364 dispatched but no panel/game process started. See `AI_Vault/experiments/M-779_disposition.md` |
+| Next fresh official seed | 20297392 |
+
+M779 produced no game outcomes; do not aggregate or retry. Retire 20297364-20297391. Next fresh official seed is 20297392. M777 seeds 20297336-20297363 and M776 seeds 20297304-20297335 remain retired.
+
+## M785 reserved screen block
+
+| Field | Value |
+| --- | --- |
+| Experiment | M-785 game-time transfer mechanism screen |
+| Status | Reserved, not invoked; Tier 1 and seedless NWL23 mechanism pilot passed |
+| Cluster seeds | 20297436-20297440 |
+| Games | 2 seat-swapped games per arm per seed; 20 total |
+| Arms | `game_time_fixed` vs `game_time_bank` |
+| Opponent | Pinned Macondo v0.13.9 `SIMMING_BOT`, one simulation thread |
+| Worker count | Mitsake serial (1), Macondo helper (1) |
+| Artifacts | `ai-vault-scrabble/AI_Vault/experiments/M-785_*` |
+| Replacement/retry | Forbidden; stop at first integrity failure |
+
+Seedless pilot used no official seeds. M785's reserved seeds are not for champion promotion; any confirmation requires new untouched clusters and the existing owner/champion authorization process. M782 consumed 20297428-20297435; this block begins at the next fresh seed.
+
+
+## M785 retired block and M786 fresh replication (2026-11-20)
+
+M785's reserved 20297436-20297440 block is retired after the first collector dispatch. Seed 20297436 reached panel construction but no game, turn, or Macondo helper invocation began; 20297437-20297440 were uninvoked. The first integrity failure forbids retry/replacement inside M785. See `AI_Vault/experiments/M-785_integrity_disposition.md`. No outcome analysis or aggregation.
+
+M786 reserves fresh seeds 20297441-20297445 for the unchanged five-cluster game-time-bank screen. Two seat-swapped games per arm/cluster, pinned Macondo v0.13.9 SIMMING_BOT at one thread, serial Mitsake, no retries or replacements, screen-only. Reservation: `AI_Vault/experiments/M-786_seed_reservation.json`; preregistration: `AI_Vault/experiments/M-786_game_time_bank_preregistration.md`.
+
+
+## M786 retired; M787 fresh replication (2026-11-20)
+
+M786 seed 20297441 was dispatched once; both arms reached the frozen 900-second outer watchdog with incomplete panels (29 turn rows, 14 helper records per arm). No helper timeout occurred; no complete panel or outcome exists. Retire the entire 20297441-20297445 block; do not retry or aggregate. See `AI_Vault/experiments/M-786_integrity_disposition.md`.
+
+M787 reserves fresh seeds 20297446-20297450 for the unchanged five-cluster, two-seat-swap-per-arm screen. Arm watchdog 1,800 seconds; cluster bound 3,700 seconds; eight-hour total collection limit; no retries/replacements; screen-only. See `AI_Vault/experiments/M-787_seed_reservation.json` and `M-787_game_time_bank_preregistration.md`.
+
+
+## M787 retired; M788 fresh replication (2026-11-20)
+
+M787 seed 20297446 control completed both games, but the integrity collector read bank telemetry from the wrong JSON level and stopped. The treatment arm was terminated after the failed control integrity check. No valid paired cluster; retire 20297446-20297450, no retry/aggregate. See `AI_Vault/experiments/M-787_integrity_disposition.md`.
+
+M788 reserves fresh seeds 20297451-20297455 with unchanged treatment, control and gates; 1,800s/arm, 3,700s/cluster, 8h total. Collector reads `search_diagnostics`, halts immediately on first failed arm, and uses per-game Mitsake decision-wall arrays for efficiency telemetry. Screen only; no promotion. See `AI_Vault/experiments/M-788_seed_reservation.json`.
+
+
+## M788 retired; M789 fresh replication (2026-11-20)
+
+M788 seed 20297451 reached the first arm's 1,800s watchdog after 41 turn rows and 20 directly covered helper calls (1664.547 helper CPU seconds); panel incomplete, treatment not started. Retire 20297451-20297455; no retry/aggregate. See `AI_Vault/experiments/M-788_integrity_disposition.md`.
+
+M789 reserves 20297456-20297460 with unchanged arms/gates, corrected diagnostic parsing and Mitsake decision-wall metric, immediate stop on first arm failure, 2,700s/arm, 5,500s/cluster, eight-hour total. Screen only. See `AI_Vault/experiments/M-789_seed_reservation.json`.
+
+
+## M794 adaptive parallel late-depth development screen
+
+Reserve fresh paired NWL23 seeds **20297461-20297468** for eight clusters (two seat-swapped games per arm per cluster; 32 games). Compare the frozen M752 16-trial/12-candidate, 16-worker depth-two control with the otherwise identical M793 adaptive late-depth treatment (depth four at unseen 9-14, depth two elsewhere) against pinned Macondo v0.13.9 SIMMING_BOT at 16 threads. Seeds reserved after preregistration, 23-input source freeze, focused tests, SearchAgent config smoke, and exact-command zero-game preflight. Screen only; minimum seven integrity-valid clusters, no retries/replacements, stop at first integrity failure, 1,900s/cluster, eight-hour total. No confirmation or promotion. Reservation: `AI_Vault/experiments/M-794_seed_reservation.json`; preregistration and freeze alongside. Next fresh official seed: **20297469**.
+
+
+**M794 disposition (2026-11-21):** All eight reserved seeds 20297461-20297468 were invoked once; all eight clusters passed integrity and resource telemetry. The registered aggregate found no selected arm (adaptive-control +6.0, t95 [-26.32,+38.32]; absolute treatment +16.75, t95 [-8.23,+41.73]). No confirmation/promotion. Retire the full block as consumed; next fresh official seed is **20297469**. See `AI_Vault/experiments/M-794_disposition.md`.
+
+## 2026-11-22 reconciliation: M825/M826 and stopped discovery route
+
+- Local M825 shared-cross-mask diagnostic consumed labels 8250101-8250108. Retire after its frozen run; do not replay, extend, or treat as a strength panel. The post-freeze deadline-guard regression used no seed labels.
+- Local M826 positive-stuck feasibility scan consumed its frozen labels 8260101-8260200; retire the entire range. Five qualifying states were found, but no search arm or Macondo call ran. Do not extend or replace this cohort.
+- M871 actually invoked retired labels 8711001-8711160 because the frozen runner retained old constants. The amended, uninvoked range 8712001-8712160 is also retired. M871 output is quarantined; no outcome analysis or tuning.
+- M872 and M873 were seedless. M873 is stopped at Tier 1 under the owner reassertion; no M874 or other new discovery experiment is authorized by the current task route.
+- Official Macondo seed 20297485 remains unreserved and uninvoked. It is not cleared for use: M796's Windows power-button/Modern Standby interruption bars another full panel on this host, and the M815 NWL23 processing-rights boundary remains unresolved. No competitive match was run in the current continuation.
+## EX-283 root-support equal-work integration screen reservation (2026-11-22)
+
+Reserve local state-generation labels **2830101-2830112** for twelve independent Greedy-vs-Greedy game seeds. Capture, at most, one early simulation position (bag count 20-45) and one late simulation position (bag count 2-14, with `bag + opponent rack > 8`) per game, for up to 24 paired decision states. These are local position-generation seeds, not official Macondo match seeds. Stop at the frozen cap if the strata are not captured; retire the full range after any invocation, with no replacements or extension. No Macondo call, M871-M873 discovery, cloud transfer, or promotion evidence is authorized by this reservation. Exact controls and gates belong in EX-283 preregistration before any label invocation.
+
+EX-283 disposition: local generation labels **2830101-2830112** were invoked on 2026-11-22 and are fully retired. The screen captured 24 states, then stopped before any search/Macondo decision because actual expected root-work ratio was 1.09917, above the frozen 1.05 limit. No outcomes were evaluated. See `ai-vault-scrabble/AI_Vault/experiments/EX-283_disposition.md`.
+
+## EX-284 fresh equal-work root-support screen reservation (2026-11-22)
+
+Reserve local state-generation labels **2840101-2840112** for twelve independent Greedy-vs-Greedy games. Capture at most one early state (bag count 20-45) and one late state (bag count 2-14, bag plus opponent rack >8) per game, up to 24 states. These are local generation labels, not official Macondo match seeds. Frozen arms are requested width 12 x 16 trials and width 24 x 8 trials; derive actual root work before outcome evaluation and stop outside the preregistered [0.95, 1.05] ratio. Retire all labels after any invocation; no replacement/extension. All processing remains local. Preregistration: `ai-vault-scrabble/AI_Vault/experiments/EX-284_equal-work_root_support_fresh_screen_preregistration.md`.
+
+EX-284 disposition: local state-generation labels **2840101-2840112** were invoked on 2026-11-22 and are fully retired. All 24 positions completed with protocol/resource integrity; the package did not advance (11/24 treatment vs 12/24 control agreement, interval crossed zero). See `ai-vault-scrabble/AI_Vault/experiments/EX-284_disposition.md`.
+
+## EX-285 wider-root adaptive-allocation local screen reservation (2026-11-22)
+
+Reserve local state-generation labels **2850101-2850110** for ten independent Greedy-vs-Greedy games, capturing at most one early simulation state (bag count 20-45) and one late state (bag count 2-14, bag plus opponent rack >8) per game. Target 20 positions; require all 20 across all ten clusters, with at least eight in each stratum. These are not official match seeds. Any invocation retires the full block. Fresh-data local Macondo reference screen only; no cloud transfer, official match, or promotion. Exact treatment and gates are frozen in `ai-vault-scrabble/AI_Vault/experiments/EX-285_wide_root_paired_halving_preregistration.md`.
+
+EX-285 disposition: local labels **2850101-2850110** were invoked and retired. Expected root-work matched, but the adaptive arm completed only 3,562/5,376 slots under the shared cap; CPU ratio was 0.585 and action agreement was 10/20 vs 9/20 (bootstrap 95% interval [0,+15] points). No advancement. See `ai-vault-scrabble/AI_Vault/experiments/EX-285_disposition.md`.
+
+## EX-286 completed-work adaptive allocation local screen reservation (2026-11-22)
+
+Reserve local labels **2860101-2860110** for ten independent Greedy-vs-Greedy games. Capture one early state (bag 20-45) and one late state (bag 2-14, bag plus opponent rack >8) per game, target 20; require all 20, ten clusters and at least eight per stratum. Fresh positions only; retire all labels after any invocation. Compare control width12 x16 at 6,000ms with treatment width24 full union, adaptive halving, 8 trials/root at 12,000ms. Require expected root-work, completed root slots, and process CPU ratios all in [0.95,1.05] before interpreting action agreement. No official match seeds/cloud/promotion. Preregistration: `ai-vault-scrabble/AI_Vault/experiments/EX-286_wide_root_halving_completed_work_preregistration.md`.
+EX-286 disposition: labels **2860101-2860110** were invoked and are retired. Integrity passed 20/20; expected root-work ratio 0.9761 and CPU ratio 0.9890 passed, but realized completed-work ratio was 0.8234. Agreement was 7/20 treatment vs 5/20 control, cluster-bootstrap 95% [0,+25] points; registered advancement failed. No strength inference. See `ai-vault-scrabble/AI_Vault/experiments/EX-286_disposition.md`.

@@ -1,0 +1,92 @@
+{
+  "capture_target_met": true,
+  "experiment_id": "M-806",
+  "failure": {
+    "arm": "treatment",
+    "error": "not enough values to unpack (expected 7, got 6)",
+    "error_type": "ValueError",
+    "index": 0,
+    "seed": 8060101
+  },
+  "freeze_sha256": "e3f019e80759ac3ece5fcc9eb7d919009f5449719c8d780917597d1f022ea8f7",
+  "macondo_invocations": 0,
+  "official_match_seeds_reserved": false,
+  "position_results": [
+    {
+      "arm_order": [
+        "control",
+        "treatment"
+      ],
+      "arms": {
+        "control": {
+          "action": {
+            "exchange": [],
+            "kind": "play",
+            "placements": [
+              [
+                0,
+                4,
+                "A",
+                false
+              ],
+              [
+                1,
+                4,
+                "L",
+                false
+              ],
+              [
+                2,
+                4,
+                "T",
+                false
+              ],
+              [
+                4,
+                4,
+                "O",
+                false
+              ]
+            ],
+            "score": 16
+          },
+          "legal_apply_and_tile_invariant": true,
+          "process_cpu_ms": 1609.375,
+          "stats": {
+            "depth2_cap_hit": false,
+            "exact_nodes": 0,
+            "exact_solves": 0,
+            "rollout_depth_used": 1
+          },
+          "wall_ms": 1609.6560996957123
+        }
+      },
+      "band": "high",
+      "complete_pair": false,
+      "descriptor": {
+        "bag_count": 0,
+        "board_tiles": 89,
+        "legal_root_plays": 291,
+        "opponent_rack_size": 4,
+        "root_rack_size": 7,
+        "total_rack_tiles": 11
+      },
+      "index": 0,
+      "seed": 8060101
+    }
+  ],
+  "positions_sha256": "be81b9e96e206cb1b8be24acbc0146ce3e87a9940746530d3a66288dcd3cf3bb",
+  "search_calls": 1,
+  "status": "IMPLEMENTATION_OR_ENVIRONMENT_FAILURE",
+  "summary": {
+    "all_treatment_calls_under_7200ms": true,
+    "depth1_complete_positions": 0,
+    "depth1_gate_at_least_six_of_eight": false,
+    "depth2_gate_at_least_four_of_eight": false,
+    "depth2_or_more_positions": 0,
+    "eligible_positions": 8,
+    "integrity_ok": true,
+    "paired_positions": 0,
+    "status": "FEASIBILITY_GATE_FAIL"
+  }
+}

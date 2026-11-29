@@ -1,0 +1,44 @@
+{
+  "experiment": "M814",
+  "status": "pass",
+  "requested_gpu": "T4",
+  "started_unix": 1795327808.5276532,
+  "archives": {
+    "m812": {
+      "archive_sha256": "7d0882eb05e01f4642121b53f14f16005c330551d33abacd87df25e9c35404d6",
+      "file_count": 220
+    },
+    "python": {
+      "archive_sha256": "365b3e57f86dce50673ff41a6c170fe5156cf4b2231c79a316d1e5984a6aa491",
+      "file_count": 126
+    }
+  },
+  "gpu": "Tesla T4, 15360 MiB, 580.82.07",
+  "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+  "python": "3.13.16 (main, Oct  1 2026, 15:40:24) [GCC 13.3.0]",
+  "go": "go version go1.27.2 linux/amd64",
+  "helper_sha256": "873f0aa957bce1d074238cccee2a2eb60e1a60fde6e75f83085afc95b9827f57",
+  "macondo_replace": "/content/m814/m812/macondo-source",
+  "startup": {
+    "pass": true,
+    "expected_missing_input_diagnostic": "CGP_FILE env or first argument required",
+    "elapsed_seconds": 0.011314687999970374,
+    "trace": {
+      "cpu_limit_fired": false,
+      "create_filetime_100ns": 134398014934598551,
+      "ended_monotonic_ns": 277998844768,
+      "executable": "/content/m814-macondo-cgp-bot",
+      "exit_filetime_100ns": 134398014934708378,
+      "kernel_cpu_seconds": 0.005209,
+      "pid": 3433,
+      "returncode": 1,
+      "started_monotonic_ns": 277987862559,
+      "stderr_sha256": "0e44991f60a58ce42445e40e0849370a5a7f7f5d6e68d638c0b40d42ca205159",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "timed_out": false,
+      "user_cpu_seconds": 0.0020829999999999998,
+      "wall_seconds": 0.010982209
+    }
+  },
+  "finished_unix": 1795327893.4712517
+}

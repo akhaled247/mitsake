@@ -1,0 +1,2090 @@
+{
+  "experiment_id": "M-861",
+  "status": "PASS",
+  "classification": "TIER1_SYNTHETIC_BELIEF_PLANNING_ONLY",
+  "trajectories_per_arm_scenario_seed": 20000,
+  "seed_count": 16,
+  "gates": {
+    "exact_oracle_noisy_safe_072_vs_070": true,
+    "exact_oracle_perfect_sample_090": true,
+    "exact_oracle_null_safe_072_vs_7_30": true,
+    "treatment_channels_match_independent_rational_spec": true,
+    "pomcp_correct_at_least_14_of_16_each_scenario": true,
+    "noisy_leaked_hidden_control_selects_sample_at_least_14": true,
+    "treatment_never_keys_hidden_state": true
+  },
+  "scenarios": [
+    {
+      "scenario": "noisy",
+      "exact_oracle": {
+        "safe_value": "18/25",
+        "sample_value": "7/10",
+        "optimal_action": "SAFE",
+        "observation_count": 3
+      },
+      "treatment_correct_actions": 16,
+      "control_expected_action": "SAMPLE",
+      "control_expected_action_count": 16,
+      "treatment_mean_safe": 0.7199999999998256,
+      "treatment_mean_sample": 0.6513630217590729,
+      "treatment": [
+        {
+          "seed": 8612001,
+          "selected_action": "SAFE",
+          "root_means": {
+            "SAFE": 0.7199999999997913,
+            "SAMPLE": 0.6218430034129567
+          },
+          "root_visits": {
+            "SAFE": 18828,
+            "SAMPLE": 1172
+          },
+          "child_visits": {
+            "'B'": 405,
+            "'A'": 367,
+            "'C'": 400
+          },
+          "hidden_state_key_count": 0,
+          "history_key_count": 3
+        },
+        {
+          "seed": 8612002,
+          "selected_action": "SAFE",
+          "root_means": {
+            "SAFE": 0.7199999999997818,
+            "SAMPLE": 0.5914062499999924
+          },
+          "root_visits": {
+            "SAFE": 19232,
+            "SAMPLE": 768
+          },
+          "child_visits": {
+            "'B'": 268,
+            "'C'": 243,
+            "'A'": 257
+          },
+          "hidden_state_key_count": 0,
+          "history_key_count": 3
+        },
+        {
+          "seed": 8612003,
+          "selected_action": "SAFE",
+          "root_means": {
+            "SAFE": 0.7199999999998316,
+            "SAMPLE": 0.668667642752592
+          },
+          "root_visits": {
+            "SAFE": 17268,
+            "SAMPLE": 2732
+          },
+          "child_visits": {
+            "'C'": 896,
+            "'A'": 895,
+            "'B'": 941
+          },
+          "hidden_state_key_count": 0,
+          "history_key_count": 3
+        },
+        {
+          "seed": 8612004,
+          "selected_action": "SAFE",
+          "root_means": {
+            "SAFE": 0.7199999999998208,
+            "SAMPLE": 0.6614169867691183
+          },
+          "root_visits": {
+            "SAFE": 17657,
+            "SAMPLE": 2343
+          },
+          "child_visits": {
+            "'C'": 786,
+            "'B'": 788,
+            "'A'": 769
+          },
+          "hidden_state_key_count": 0,
+          "history_key_count": 3
+        },
+        {
+          "seed": 8612005,
+          "selected_action": "SAFE",
+          "root_means": {
+            "SAFE": 0.7199999999998858,
+            "SAMPLE": 0.6890729959696023
+          },
+          "root_visits": {
+            "SAFE": 15534,
+            "SAMPLE": 4466
+          },
+          "child_visits": {
+            "'B'": 1513,
+            "'A'": 1506,
+            "'C'": 1447
+          },
+          "hidden_state_key_count": 0,
+          "history_key_count": 3
+        },
+        {
+          "seed": 8612006,
+          "selected_action": "SAFE",
+          "root_means": {
+            "SAFE": 0.7199999999997997,
+            "SAMPLE": 0.6386736703873781
+          },
+          "root_visits": {
+            "SAFE": 18477,
+            "SAMPLE": 1523
+          },
+          "child_visits": {
+            "'B'": 513,
+            "'C'": 522,
+            "'A'": 488
+          },
+          "hidden_state_key_count": 0,
+          "history_key_count": 3
+        },
+        {
+          "seed": 8612007,
+          "selected_action": "SAFE",
+          "root_means": {
+            "SAFE": 0.7199999999997876,
+            "SAMPLE": 0.6124631992149052
+          },
+          "root_visits": {
+            "SAFE": 18981,
+            "SAMPLE": 1019
+          },
+          "child_visits": {
+            "'A'": 353,
+            "'B'": 325,
+            "'C'": 341
+          },
+          "hidden_state_key_count": 0,
+          "history_key_count": 3
+        },
+        {
+          "seed": 8612008,
+          "selected_action": "SAFE",
+          "root_means": {
+            "SAFE": 0.7199999999998491,
+            "SAMPLE": 0.6773777377738188
+          },
+          "root_visits": {
+            "SAFE": 16667,
+            "SAMPLE": 3333
+          },
+          "child_visits": {
+            "'B'": 1113,
+            "'C'": 1091,
+            "'A'": 1129
+          },
+          "hidden_state_key_count": 0,
+          "history_key_count": 3
+        },
+        {
+          "seed": 8612009,
+          "selected_action": "SAFE",
+          "root_means": {
+            "SAFE": 0.7199999999997836,
+            "SAMPLE": 0.5985815602836788
+          },
+          "root_visits": {
+            "SAFE": 19154,
+            "SAMPLE": 846
+          },
+          "child_visits": {
+            "'B'": 267,
+            "'A'": 310,
+            "'C'": 269
+          },
+          "hidden_state_key_count": 0,
+          "history_key_count": 3
+        },
+        {
+          "seed": 8612010,
+          "selected_action": "SAFE",
+          "root_means": {
+            "SAFE": 0.7199999999997896,
+            "SAMPLE": 0.617785843920133
+          },
+          "root_visits": {
+            "SAFE": 18898,
+            "SAMPLE": 1102
+          },
+          "child_visits": {
+            "'C'": 368,
+            "'B'": 353,
+            "'A'": 381
+          },
+          "hidden_state_key_count": 0,
+          "history_key_count": 3
+        },
+        {
+          "seed": 8612011,
+          "selected_action": "SAFE",
+          "root_means": {
+            "SAFE": 0.7199999999998652,
+            "SAMPLE": 0.6831732017658241
+          },
+          "root_visits": {
+            "SAFE": 16149,
+            "SAMPLE": 3851
+          },
+          "child_visits": {
+            "'B'": 1254,
+            "'C'": 1284,
+            "'A'": 1313
+          },
+          "hidden_state_key_count": 0,
+          "history_key_count": 3
+        },
+        {
+          "seed": 8612012,
+          "selected_action": "SAFE",
+          "root_means": {
+            "SAFE": 0.7199999999998966,
+            "SAMPLE": 0.691614255765256
+          },
+          "root_visits": {
+            "SAFE": 15230,
+            "SAMPLE": 4770
+          },
+          "child_visits": {
+            "'C'": 1598,
+            "'B'": 1636,
+            "'A'": 1536
+          },
+          "hidden_state_key_count": 0,
+          "history_key_count": 3
+        },
+        {
+          "seed": 8612013,
+          "selected_action": "SAFE",
+          "root_means": {
+            "SAFE": 0.7199999999998329,
+            "SAMPLE": 0.6695073714491507
+          },
+          "root_visits": {
+            "SAFE": 17219,
+            "SAMPLE": 2781
+          },
+          "child_visits": {
+            "'B'": 901,
+            "'A'": 938,
+            "'C'": 942
+          },
+          "hidden_state_key_count": 0,
+          "history_key_count": 3
+        },
+        {
+          "seed": 8612014,
+          "selected_action": "SAFE",
+          "root_means": {
+            "SAFE": 0.7199999999998405,
+            "SAMPLE": 0.6735477518871387
+          },
+          "root_visits": {
+            "SAFE": 16953,
+            "SAMPLE": 3047
+          },
+          "child_visits": {
+            "'C'": 986,
+            "'B'": 1044,
+            "'A'": 1017
+          },
+          "hidden_state_key_count": 0,
+          "history_key_count": 3
+        },
+        {
+          "seed": 8612015,
+          "selected_action": "SAFE",
+          "root_means": {
+            "SAFE": 0.7199999999998099,
+            "SAMPLE": 0.6516848107827924
+          },
+          "root_visits": {
+            "SAFE": 18071,
+            "SAMPLE": 1929
+          },
+          "child_visits": {
+            "'C'": 646,
+            "'A'": 668,
+            "'B'": 615
+          },
+          "hidden_state_key_count": 0,
+          "history_key_count": 3
+        },
+        {
+          "seed": 8612016,
+          "selected_action": "SAFE",
+          "root_means": {
+            "SAFE": 0.7199999999998437,
+            "SAMPLE": 0.674992066010828
+          },
+          "root_visits": {
+            "SAFE": 16849,
+            "SAMPLE": 3151
+          },
+          "child_visits": {
+            "'B'": 987,
+            "'C'": 1074,
+            "'A'": 1090
+          },
+          "hidden_state_key_count": 0,
+          "history_key_count": 3
+        }
+      ],
+      "control": [
+        {
+          "seed": 8612001,
+          "selected_action": "SAMPLE",
+          "root_means": {
+            "SAFE": 0.7200000000000069,
+            "SAMPLE": 0.8888250973957789
+          },
+          "root_visits": {
+            "SAFE": 492,
+            "SAMPLE": 19508
+          },
+          "child_visits": {
+            "('B', 0)": 679,
+            "('A', 0)": 5131,
+            "('A', 1)": 636,
+            "('C', 2)": 5247,
+            "('B', 2)": 646,
+            "('B', 1)": 5219,
+            "('C', 1)": 654,
+            "('C', 0)": 629,
+            "('A', 2)": 667
+          },
+          "hidden_state_key_count": 3,
+          "history_key_count": 9
+        },
+        {
+          "seed": 8612002,
+          "selected_action": "SAMPLE",
+          "root_means": {
+            "SAFE": 0.7200000000000069,
+            "SAMPLE": 0.8889276194380179
+          },
+          "root_visits": {
+            "SAFE": 492,
+            "SAMPLE": 19508
+          },
+          "child_visits": {
+            "('B', 1)": 5207,
+            "('C', 1)": 656,
+            "('A', 1)": 669,
+            "('A', 0)": 5260,
+            "('C', 2)": 5093,
+            "('C', 0)": 631,
+            "('B', 0)": 672,
+            "('A', 2)": 674,
+            "('B', 2)": 646
+          },
+          "hidden_state_key_count": 3,
+          "history_key_count": 9
+        },
+        {
+          "seed": 8612003,
+          "selected_action": "SAMPLE",
+          "root_means": {
+            "SAFE": 0.7200000000000069,
+            "SAMPLE": 0.8888250973957789
+          },
+          "root_visits": {
+            "SAFE": 492,
+            "SAMPLE": 19508
+          },
+          "child_visits": {
+            "('C', 2)": 5091,
+            "('A', 1)": 672,
+            "('B', 1)": 5211,
+            "('B', 2)": 652,
+            "('C', 0)": 664,
+            "('C', 1)": 645,
+            "('A', 0)": 5206,
+            "('B', 0)": 700,
+            "('A', 2)": 667
+          },
+          "hidden_state_key_count": 3,
+          "history_key_count": 9
+        },
+        {
+          "seed": 8612004,
+          "selected_action": "SAMPLE",
+          "root_means": {
+            "SAFE": 0.7200000000000069,
+            "SAMPLE": 0.8888250973957789
+          },
+          "root_visits": {
+            "SAFE": 492,
+            "SAMPLE": 19508
+          },
+          "child_visits": {
+            "('C', 2)": 5203,
+            "('B', 1)": 5220,
+            "('B', 2)": 647,
+            "('A', 0)": 5154,
+            "('C', 0)": 626,
+            "('B', 0)": 671,
+            "('A', 1)": 692,
+            "('C', 1)": 664,
+            "('A', 2)": 631
+          },
+          "hidden_state_key_count": 3,
+          "history_key_count": 9
+        },
+        {
+          "seed": 8612005,
+          "selected_action": "SAMPLE",
+          "root_means": {
+            "SAFE": 0.7200000000000069,
+            "SAMPLE": 0.8886194699337086
+          },
+          "root_visits": {
+            "SAFE": 493,
+            "SAMPLE": 19507
+          },
+          "child_visits": {
+            "('B', 2)": 685,
+            "('A', 0)": 5186,
+            "('B', 1)": 5236,
+            "('C', 2)": 5161,
+            "('A', 1)": 626,
+            "('A', 2)": 605,
+            "('C', 0)": 678,
+            "('B', 0)": 637,
+            "('C', 1)": 693
+          },
+          "hidden_state_key_count": 3,
+          "history_key_count": 9
+        },
+        {
+          "seed": 8612006,
+          "selected_action": "SAMPLE",
+          "root_means": {
+            "SAFE": 0.7200000000000069,
+            "SAMPLE": 0.8887219972316016
+          },
+          "root_visits": {
+            "SAFE": 493,
+            "SAMPLE": 19507
+          },
+          "child_visits": {
+            "('B', 1)": 5089,
+            "('C', 1)": 640,
+            "('A', 2)": 692,
+            "('C', 2)": 5239,
+            "('A', 0)": 5213,
+            "('C', 0)": 652,
+            "('A', 1)": 643,
+            "('B', 0)": 659,
+            "('B', 2)": 680
+          },
+          "hidden_state_key_count": 3,
+          "history_key_count": 9
+        },
+        {
+          "seed": 8612007,
+          "selected_action": "SAMPLE",
+          "root_means": {
+            "SAFE": 0.7200000000000069,
+            "SAMPLE": 0.8887219972316014
+          },
+          "root_visits": {
+            "SAFE": 493,
+            "SAMPLE": 19507
+          },
+          "child_visits": {
+            "('A', 0)": 5205,
+            "('B', 0)": 718,
+            "('B', 1)": 5039,
+            "('C', 2)": 5242,
+            "('A', 1)": 649,
+            "('C', 1)": 644,
+            "('C', 0)": 664,
+            "('A', 2)": 683,
+            "('B', 2)": 663
+          },
+          "hidden_state_key_count": 3,
+          "history_key_count": 9
+        },
+        {
+          "seed": 8612008,
+          "selected_action": "SAMPLE",
+          "root_means": {
+            "SAFE": 0.7200000000000069,
+            "SAMPLE": 0.8889276194380179
+          },
+          "root_visits": {
+            "SAFE": 492,
+            "SAMPLE": 19508
+          },
+          "child_visits": {
+            "('B', 1)": 5216,
+            "('C', 2)": 5169,
+            "('A', 0)": 5270,
+            "('C', 0)": 585,
+            "('B', 0)": 655,
+            "('A', 2)": 655,
+            "('B', 2)": 658,
+            "('A', 1)": 671,
+            "('C', 1)": 629
+          },
+          "hidden_state_key_count": 3,
+          "history_key_count": 9
+        },
+        {
+          "seed": 8612009,
+          "selected_action": "SAMPLE",
+          "root_means": {
+            "SAFE": 0.7200000000000069,
+            "SAMPLE": 0.8887219972316016
+          },
+          "root_visits": {
+            "SAFE": 493,
+            "SAMPLE": 19507
+          },
+          "child_visits": {
+            "('B', 0)": 651,
+            "('A', 2)": 666,
+            "('B', 1)": 5078,
+            "('C', 2)": 5261,
+            "('A', 0)": 5197,
+            "('B', 2)": 686,
+            "('A', 1)": 687,
+            "('C', 1)": 656,
+            "('C', 0)": 625
+          },
+          "hidden_state_key_count": 3,
+          "history_key_count": 9
+        },
+        {
+          "seed": 8612010,
+          "selected_action": "SAMPLE",
+          "root_means": {
+            "SAFE": 0.7200000000000069,
+            "SAMPLE": 0.8887219972316016
+          },
+          "root_visits": {
+            "SAFE": 493,
+            "SAMPLE": 19507
+          },
+          "child_visits": {
+            "('C', 2)": 5193,
+            "('B', 1)": 5096,
+            "('A', 1)": 589,
+            "('B', 2)": 657,
+            "('A', 0)": 5294,
+            "('A', 2)": 692,
+            "('C', 1)": 654,
+            "('C', 0)": 689,
+            "('B', 0)": 643
+          },
+          "hidden_state_key_count": 3,
+          "history_key_count": 9
+        },
+        {
+          "seed": 8612011,
+          "selected_action": "SAMPLE",
+          "root_means": {
+            "SAFE": 0.7200000000000069,
+            "SAMPLE": 0.8889276194380179
+          },
+          "root_visits": {
+            "SAFE": 492,
+            "SAMPLE": 19508
+          },
+          "child_visits": {
+            "('B', 1)": 5200,
+            "('C', 2)": 5264,
+            "('A', 0)": 5213,
+            "('B', 2)": 613,
+            "('C', 0)": 652,
+            "('A', 1)": 598,
+            "('B', 0)": 654,
+            "('C', 1)": 640,
+            "('A', 2)": 674
+          },
+          "hidden_state_key_count": 3,
+          "history_key_count": 9
+        },
+        {
+          "seed": 8612012,
+          "selected_action": "SAMPLE",
+          "root_means": {
+            "SAFE": 0.7200000000000069,
+            "SAMPLE": 0.8887219972316016
+          },
+          "root_visits": {
+            "SAFE": 493,
+            "SAMPLE": 19507
+          },
+          "child_visits": {
+            "('C', 0)": 681,
+            "('C', 2)": 5241,
+            "('B', 1)": 5196,
+            "('A', 0)": 5170,
+            "('A', 2)": 627,
+            "('A', 1)": 609,
+            "('B', 2)": 663,
+            "('C', 1)": 629,
+            "('B', 0)": 691
+          },
+          "hidden_state_key_count": 3,
+          "history_key_count": 9
+        },
+        {
+          "seed": 8612013,
+          "selected_action": "SAMPLE",
+          "root_means": {
+            "SAFE": 0.7200000000000069,
+            "SAMPLE": 0.8887219972316016
+          },
+          "root_visits": {
+            "SAFE": 493,
+            "SAMPLE": 19507
+          },
+          "child_visits": {
+            "('B', 1)": 5191,
+            "('A', 0)": 5162,
+            "('C', 2)": 5147,
+            "('B', 0)": 643,
+            "('A', 2)": 666,
+            "('C', 1)": 687,
+            "('C', 0)": 674,
+            "('B', 2)": 694,
+            "('A', 1)": 643
+          },
+          "hidden_state_key_count": 3,
+          "history_key_count": 9
+        },
+        {
+          "seed": 8612014,
+          "selected_action": "SAMPLE",
+          "root_means": {
+            "SAFE": 0.7200000000000069,
+            "SAMPLE": 0.8887219972316014
+          },
+          "root_visits": {
+            "SAFE": 493,
+            "SAMPLE": 19507
+          },
+          "child_visits": {
+            "('C', 2)": 5124,
+            "('B', 1)": 5228,
+            "('B', 0)": 694,
+            "('A', 0)": 5152,
+            "('A', 2)": 661,
+            "('C', 0)": 735,
+            "('A', 1)": 625,
+            "('B', 2)": 635,
+            "('C', 1)": 653
+          },
+          "hidden_state_key_count": 3,
+          "history_key_count": 9
+        },
+        {
+          "seed": 8612015,
+          "selected_action": "SAMPLE",
+          "root_means": {
+            "SAFE": 0.7200000000000069,
+            "SAMPLE": 0.8889276194380179
+          },
+          "root_visits": {
+            "SAFE": 492,
+            "SAMPLE": 19508
+          },
+          "child_visits": {
+            "('C', 2)": 5250,
+            "('A', 0)": 5049,
+            "('B', 1)": 5284,
+            "('C', 1)": 627,
+            "('B', 0)": 668,
+            "('C', 0)": 656,
+            "('A', 1)": 649,
+            "('B', 2)": 667,
+            "('A', 2)": 658
+          },
+          "hidden_state_key_count": 3,
+          "history_key_count": 9
+        },
+        {
+          "seed": 8612016,
+          "selected_action": "SAMPLE",
+          "root_means": {
+            "SAFE": 0.7200000000000069,
+            "SAMPLE": 0.8888250973957789
+          },
+          "root_visits": {
+            "SAFE": 492,
+            "SAMPLE": 19508
+          },
+          "child_visits": {
+            "('B', 1)": 5182,
+            "('C', 2)": 5313,
+            "('A', 0)": 5096,
+            "('C', 0)": 653,
+            "('B', 0)": 652,
+            "('C', 1)": 644,
+            "('B', 2)": 690,
+            "('A', 2)": 625,
+            "('A', 1)": 653
+          },
+          "hidden_state_key_count": 3,
+          "history_key_count": 9
+        }
+      ]
+    },
+    {
+      "scenario": "perfect",
+      "exact_oracle": {
+        "safe_value": "18/25",
+        "sample_value": "9/10",
+        "optimal_action": "SAMPLE",
+        "observation_count": 3
+      },
+      "treatment_correct_actions": 16,
+      "control_expected_action": "SAMPLE",
+      "control_expected_action_count": 16,
+      "treatment_mean_safe": 0.7200000000000055,
+      "treatment_mean_sample": 0.8950862466088501,
+      "treatment": [
+        {
+          "seed": 8612001,
+          "selected_action": "SAMPLE",
+          "root_means": {
+            "SAFE": 0.7200000000000055,
+            "SAMPLE": 0.8950862466088501
+          },
+          "root_visits": {
+            "SAFE": 463,
+            "SAMPLE": 19537
+          },
+          "child_visits": {
+            "'0'": 6435,
+            "'2'": 6607,
+            "'1'": 6495
+          },
+          "hidden_state_key_count": 0,
+          "history_key_count": 3
+        },
+        {
+          "seed": 8612002,
+          "selected_action": "SAMPLE",
+          "root_means": {
+            "SAFE": 0.7200000000000055,
+            "SAMPLE": 0.8950862466088501
+          },
+          "root_visits": {
+            "SAFE": 463,
+            "SAMPLE": 19537
+          },
+          "child_visits": {
+            "'1'": 6558,
+            "'0'": 6568,
+            "'2'": 6411
+          },
+          "hidden_state_key_count": 0,
+          "history_key_count": 3
+        },
+        {
+          "seed": 8612003,
+          "selected_action": "SAMPLE",
+          "root_means": {
+            "SAFE": 0.7200000000000055,
+            "SAMPLE": 0.8950862466088501
+          },
+          "root_visits": {
+            "SAFE": 463,
+            "SAMPLE": 19537
+          },
+          "child_visits": {
+            "'2'": 6413,
+            "'1'": 6546,
+            "'0'": 6578
+          },
+          "hidden_state_key_count": 0,
+          "history_key_count": 3
+        },
+        {
+          "seed": 8612004,
+          "selected_action": "SAMPLE",
+          "root_means": {
+            "SAFE": 0.7200000000000055,
+            "SAMPLE": 0.8950862466088501
+          },
+          "root_visits": {
+            "SAFE": 463,
+            "SAMPLE": 19537
+          },
+          "child_visits": {
+            "'2'": 6513,
+            "'1'": 6532,
+            "'0'": 6492
+          },
+          "hidden_state_key_count": 0,
+          "history_key_count": 3
+        },
+        {
+          "seed": 8612005,
+          "selected_action": "SAMPLE",
+          "root_means": {
+            "SAFE": 0.7200000000000055,
+            "SAMPLE": 0.8950862466088501
+          },
+          "root_visits": {
+            "SAFE": 463,
+            "SAMPLE": 19537
+          },
+          "child_visits": {
+            "'2'": 6497,
+            "'0'": 6472,
+            "'1'": 6568
+          },
+          "hidden_state_key_count": 0,
+          "history_key_count": 3
+        },
+        {
+          "seed": 8612006,
+          "selected_action": "SAMPLE",
+          "root_means": {
+            "SAFE": 0.7200000000000055,
+            "SAMPLE": 0.8950862466088501
+          },
+          "root_visits": {
+            "SAFE": 463,
+            "SAMPLE": 19537
+          },
+          "child_visits": {
+            "'1'": 6361,
+            "'0'": 6567,
+            "'2'": 6609
+          },
+          "hidden_state_key_count": 0,
+          "history_key_count": 3
+        },
+        {
+          "seed": 8612007,
+          "selected_action": "SAMPLE",
+          "root_means": {
+            "SAFE": 0.7200000000000055,
+            "SAMPLE": 0.8950862466088501
+          },
+          "root_visits": {
+            "SAFE": 463,
+            "SAMPLE": 19537
+          },
+          "child_visits": {
+            "'0'": 6602,
+            "'1'": 6331,
+            "'2'": 6604
+          },
+          "hidden_state_key_count": 0,
+          "history_key_count": 3
+        },
+        {
+          "seed": 8612008,
+          "selected_action": "SAMPLE",
+          "root_means": {
+            "SAFE": 0.7200000000000055,
+            "SAMPLE": 0.8950862466088501
+          },
+          "root_visits": {
+            "SAFE": 463,
+            "SAMPLE": 19537
+          },
+          "child_visits": {
+            "'1'": 6508,
+            "'2'": 6502,
+            "'0'": 6527
+          },
+          "hidden_state_key_count": 0,
+          "history_key_count": 3
+        },
+        {
+          "seed": 8612009,
+          "selected_action": "SAMPLE",
+          "root_means": {
+            "SAFE": 0.7200000000000055,
+            "SAMPLE": 0.8950862466088501
+          },
+          "root_visits": {
+            "SAFE": 463,
+            "SAMPLE": 19537
+          },
+          "child_visits": {
+            "'0'": 6472,
+            "'2'": 6626,
+            "'1'": 6439
+          },
+          "hidden_state_key_count": 0,
+          "history_key_count": 3
+        },
+        {
+          "seed": 8612010,
+          "selected_action": "SAMPLE",
+          "root_means": {
+            "SAFE": 0.7200000000000055,
+            "SAMPLE": 0.8950862466088501
+          },
+          "root_visits": {
+            "SAFE": 463,
+            "SAMPLE": 19537
+          },
+          "child_visits": {
+            "'2'": 6536,
+            "'1'": 6350,
+            "'0'": 6651
+          },
+          "hidden_state_key_count": 0,
+          "history_key_count": 3
+        },
+        {
+          "seed": 8612011,
+          "selected_action": "SAMPLE",
+          "root_means": {
+            "SAFE": 0.7200000000000055,
+            "SAMPLE": 0.8950862466088501
+          },
+          "root_visits": {
+            "SAFE": 463,
+            "SAMPLE": 19537
+          },
+          "child_visits": {
+            "'1'": 6469,
+            "'2'": 6571,
+            "'0'": 6497
+          },
+          "hidden_state_key_count": 0,
+          "history_key_count": 3
+        },
+        {
+          "seed": 8612012,
+          "selected_action": "SAMPLE",
+          "root_means": {
+            "SAFE": 0.7200000000000055,
+            "SAMPLE": 0.8950862466088501
+          },
+          "root_visits": {
+            "SAFE": 463,
+            "SAMPLE": 19537
+          },
+          "child_visits": {
+            "'0'": 6577,
+            "'2'": 6543,
+            "'1'": 6417
+          },
+          "hidden_state_key_count": 0,
+          "history_key_count": 3
+        },
+        {
+          "seed": 8612013,
+          "selected_action": "SAMPLE",
+          "root_means": {
+            "SAFE": 0.7200000000000055,
+            "SAMPLE": 0.8950862466088501
+          },
+          "root_visits": {
+            "SAFE": 463,
+            "SAMPLE": 19537
+          },
+          "child_visits": {
+            "'1'": 6536,
+            "'0'": 6486,
+            "'2'": 6515
+          },
+          "hidden_state_key_count": 0,
+          "history_key_count": 3
+        },
+        {
+          "seed": 8612014,
+          "selected_action": "SAMPLE",
+          "root_means": {
+            "SAFE": 0.7200000000000055,
+            "SAMPLE": 0.8950862466088501
+          },
+          "root_visits": {
+            "SAFE": 463,
+            "SAMPLE": 19537
+          },
+          "child_visits": {
+            "'2'": 6461,
+            "'1'": 6492,
+            "'0'": 6584
+          },
+          "hidden_state_key_count": 0,
+          "history_key_count": 3
+        },
+        {
+          "seed": 8612015,
+          "selected_action": "SAMPLE",
+          "root_means": {
+            "SAFE": 0.7200000000000055,
+            "SAMPLE": 0.8950862466088501
+          },
+          "root_visits": {
+            "SAFE": 463,
+            "SAMPLE": 19537
+          },
+          "child_visits": {
+            "'2'": 6567,
+            "'0'": 6367,
+            "'1'": 6603
+          },
+          "hidden_state_key_count": 0,
+          "history_key_count": 3
+        },
+        {
+          "seed": 8612016,
+          "selected_action": "SAMPLE",
+          "root_means": {
+            "SAFE": 0.7200000000000055,
+            "SAMPLE": 0.8950862466088501
+          },
+          "root_visits": {
+            "SAFE": 463,
+            "SAMPLE": 19537
+          },
+          "child_visits": {
+            "'1'": 6464,
+            "'2'": 6666,
+            "'0'": 6407
+          },
+          "hidden_state_key_count": 0,
+          "history_key_count": 3
+        }
+      ],
+      "control": [
+        {
+          "seed": 8612001,
+          "selected_action": "SAMPLE",
+          "root_means": {
+            "SAFE": 0.7200000000000055,
+            "SAMPLE": 0.8950862466088501
+          },
+          "root_visits": {
+            "SAFE": 463,
+            "SAMPLE": 19537
+          },
+          "child_visits": {
+            "('0', 0)": 6435,
+            "('2', 2)": 6607,
+            "('1', 1)": 6495
+          },
+          "hidden_state_key_count": 3,
+          "history_key_count": 3
+        },
+        {
+          "seed": 8612002,
+          "selected_action": "SAMPLE",
+          "root_means": {
+            "SAFE": 0.7200000000000055,
+            "SAMPLE": 0.8950862466088501
+          },
+          "root_visits": {
+            "SAFE": 463,
+            "SAMPLE": 19537
+          },
+          "child_visits": {
+            "('1', 1)": 6558,
+            "('0', 0)": 6568,
+            "('2', 2)": 6411
+          },
+          "hidden_state_key_count": 3,
+          "history_key_count": 3
+        },
+        {
+          "seed": 8612003,
+          "selected_action": "SAMPLE",
+          "root_means": {
+            "SAFE": 0.7200000000000055,
+            "SAMPLE": 0.8950862466088501
+          },
+          "root_visits": {
+            "SAFE": 463,
+            "SAMPLE": 19537
+          },
+          "child_visits": {
+            "('2', 2)": 6413,
+            "('1', 1)": 6546,
+            "('0', 0)": 6578
+          },
+          "hidden_state_key_count": 3,
+          "history_key_count": 3
+        },
+        {
+          "seed": 8612004,
+          "selected_action": "SAMPLE",
+          "root_means": {
+            "SAFE": 0.7200000000000055,
+            "SAMPLE": 0.8950862466088501
+          },
+          "root_visits": {
+            "SAFE": 463,
+            "SAMPLE": 19537
+          },
+          "child_visits": {
+            "('2', 2)": 6513,
+            "('1', 1)": 6532,
+            "('0', 0)": 6492
+          },
+          "hidden_state_key_count": 3,
+          "history_key_count": 3
+        },
+        {
+          "seed": 8612005,
+          "selected_action": "SAMPLE",
+          "root_means": {
+            "SAFE": 0.7200000000000055,
+            "SAMPLE": 0.8950862466088501
+          },
+          "root_visits": {
+            "SAFE": 463,
+            "SAMPLE": 19537
+          },
+          "child_visits": {
+            "('2', 2)": 6497,
+            "('0', 0)": 6472,
+            "('1', 1)": 6568
+          },
+          "hidden_state_key_count": 3,
+          "history_key_count": 3
+        },
+        {
+          "seed": 8612006,
+          "selected_action": "SAMPLE",
+          "root_means": {
+            "SAFE": 0.7200000000000055,
+            "SAMPLE": 0.8950862466088501
+          },
+          "root_visits": {
+            "SAFE": 463,
+            "SAMPLE": 19537
+          },
+          "child_visits": {
+            "('1', 1)": 6361,
+            "('0', 0)": 6567,
+            "('2', 2)": 6609
+          },
+          "hidden_state_key_count": 3,
+          "history_key_count": 3
+        },
+        {
+          "seed": 8612007,
+          "selected_action": "SAMPLE",
+          "root_means": {
+            "SAFE": 0.7200000000000055,
+            "SAMPLE": 0.8950862466088501
+          },
+          "root_visits": {
+            "SAFE": 463,
+            "SAMPLE": 19537
+          },
+          "child_visits": {
+            "('0', 0)": 6602,
+            "('1', 1)": 6331,
+            "('2', 2)": 6604
+          },
+          "hidden_state_key_count": 3,
+          "history_key_count": 3
+        },
+        {
+          "seed": 8612008,
+          "selected_action": "SAMPLE",
+          "root_means": {
+            "SAFE": 0.7200000000000055,
+            "SAMPLE": 0.8950862466088501
+          },
+          "root_visits": {
+            "SAFE": 463,
+            "SAMPLE": 19537
+          },
+          "child_visits": {
+            "('1', 1)": 6508,
+            "('2', 2)": 6502,
+            "('0', 0)": 6527
+          },
+          "hidden_state_key_count": 3,
+          "history_key_count": 3
+        },
+        {
+          "seed": 8612009,
+          "selected_action": "SAMPLE",
+          "root_means": {
+            "SAFE": 0.7200000000000055,
+            "SAMPLE": 0.8950862466088501
+          },
+          "root_visits": {
+            "SAFE": 463,
+            "SAMPLE": 19537
+          },
+          "child_visits": {
+            "('0', 0)": 6472,
+            "('2', 2)": 6626,
+            "('1', 1)": 6439
+          },
+          "hidden_state_key_count": 3,
+          "history_key_count": 3
+        },
+        {
+          "seed": 8612010,
+          "selected_action": "SAMPLE",
+          "root_means": {
+            "SAFE": 0.7200000000000055,
+            "SAMPLE": 0.8950862466088501
+          },
+          "root_visits": {
+            "SAFE": 463,
+            "SAMPLE": 19537
+          },
+          "child_visits": {
+            "('2', 2)": 6536,
+            "('1', 1)": 6350,
+            "('0', 0)": 6651
+          },
+          "hidden_state_key_count": 3,
+          "history_key_count": 3
+        },
+        {
+          "seed": 8612011,
+          "selected_action": "SAMPLE",
+          "root_means": {
+            "SAFE": 0.7200000000000055,
+            "SAMPLE": 0.8950862466088501
+          },
+          "root_visits": {
+            "SAFE": 463,
+            "SAMPLE": 19537
+          },
+          "child_visits": {
+            "('1', 1)": 6469,
+            "('2', 2)": 6571,
+            "('0', 0)": 6497
+          },
+          "hidden_state_key_count": 3,
+          "history_key_count": 3
+        },
+        {
+          "seed": 8612012,
+          "selected_action": "SAMPLE",
+          "root_means": {
+            "SAFE": 0.7200000000000055,
+            "SAMPLE": 0.8950862466088501
+          },
+          "root_visits": {
+            "SAFE": 463,
+            "SAMPLE": 19537
+          },
+          "child_visits": {
+            "('0', 0)": 6577,
+            "('2', 2)": 6543,
+            "('1', 1)": 6417
+          },
+          "hidden_state_key_count": 3,
+          "history_key_count": 3
+        },
+        {
+          "seed": 8612013,
+          "selected_action": "SAMPLE",
+          "root_means": {
+            "SAFE": 0.7200000000000055,
+            "SAMPLE": 0.8950862466088501
+          },
+          "root_visits": {
+            "SAFE": 463,
+            "SAMPLE": 19537
+          },
+          "child_visits": {
+            "('1', 1)": 6536,
+            "('0', 0)": 6486,
+            "('2', 2)": 6515
+          },
+          "hidden_state_key_count": 3,
+          "history_key_count": 3
+        },
+        {
+          "seed": 8612014,
+          "selected_action": "SAMPLE",
+          "root_means": {
+            "SAFE": 0.7200000000000055,
+            "SAMPLE": 0.8950862466088501
+          },
+          "root_visits": {
+            "SAFE": 463,
+            "SAMPLE": 19537
+          },
+          "child_visits": {
+            "('2', 2)": 6461,
+            "('1', 1)": 6492,
+            "('0', 0)": 6584
+          },
+          "hidden_state_key_count": 3,
+          "history_key_count": 3
+        },
+        {
+          "seed": 8612015,
+          "selected_action": "SAMPLE",
+          "root_means": {
+            "SAFE": 0.7200000000000055,
+            "SAMPLE": 0.8950862466088501
+          },
+          "root_visits": {
+            "SAFE": 463,
+            "SAMPLE": 19537
+          },
+          "child_visits": {
+            "('2', 2)": 6567,
+            "('0', 0)": 6367,
+            "('1', 1)": 6603
+          },
+          "hidden_state_key_count": 3,
+          "history_key_count": 3
+        },
+        {
+          "seed": 8612016,
+          "selected_action": "SAMPLE",
+          "root_means": {
+            "SAFE": 0.7200000000000055,
+            "SAMPLE": 0.8950862466088501
+          },
+          "root_visits": {
+            "SAFE": 463,
+            "SAMPLE": 19537
+          },
+          "child_visits": {
+            "('1', 1)": 6464,
+            "('2', 2)": 6666,
+            "('0', 0)": 6407
+          },
+          "hidden_state_key_count": 3,
+          "history_key_count": 3
+        }
+      ]
+    },
+    {
+      "scenario": "null",
+      "exact_oracle": {
+        "safe_value": "18/25",
+        "sample_value": "7/30",
+        "optimal_action": "SAFE",
+        "observation_count": 3
+      },
+      "treatment_correct_actions": 16,
+      "control_expected_action": "SAMPLE",
+      "control_expected_action_count": 16,
+      "treatment_mean_safe": 0.7199999999997666,
+      "treatment_mean_sample": 0.2217947919217089,
+      "treatment": [
+        {
+          "seed": 8612001,
+          "selected_action": "SAFE",
+          "root_means": {
+            "SAFE": 0.7199999999997669,
+            "SAMPLE": 0.26781609195402245
+          },
+          "root_visits": {
+            "SAFE": 19913,
+            "SAMPLE": 87
+          },
+          "child_visits": {
+            "'C'": 27,
+            "'B'": 32,
+            "'A'": 28
+          },
+          "hidden_state_key_count": 0,
+          "history_key_count": 3
+        },
+        {
+          "seed": 8612002,
+          "selected_action": "SAFE",
+          "root_means": {
+            "SAFE": 0.7199999999997664,
+            "SAMPLE": 0.17868852459016413
+          },
+          "root_visits": {
+            "SAFE": 19939,
+            "SAMPLE": 61
+          },
+          "child_visits": {
+            "'B'": 17,
+            "'C'": 18,
+            "'A'": 26
+          },
+          "hidden_state_key_count": 0,
+          "history_key_count": 3
+        },
+        {
+          "seed": 8612003,
+          "selected_action": "SAFE",
+          "root_means": {
+            "SAFE": 0.719999999999766,
+            "SAMPLE": 0.1083333333333335
+          },
+          "root_visits": {
+            "SAFE": 19952,
+            "SAMPLE": 48
+          },
+          "child_visits": {
+            "'C'": 24,
+            "'A'": 11,
+            "'B'": 13
+          },
+          "hidden_state_key_count": 0,
+          "history_key_count": 3
+        },
+        {
+          "seed": 8612004,
+          "selected_action": "SAFE",
+          "root_means": {
+            "SAFE": 0.7199999999997668,
+            "SAMPLE": 0.264705882352941
+          },
+          "root_visits": {
+            "SAFE": 19915,
+            "SAMPLE": 85
+          },
+          "child_visits": {
+            "'B'": 26,
+            "'A'": 31,
+            "'C'": 28
+          },
+          "hidden_state_key_count": 0,
+          "history_key_count": 3
+        },
+        {
+          "seed": 8612005,
+          "selected_action": "SAFE",
+          "root_means": {
+            "SAFE": 0.7199999999997664,
+            "SAMPLE": 0.17868852459016418
+          },
+          "root_visits": {
+            "SAFE": 19939,
+            "SAMPLE": 61
+          },
+          "child_visits": {
+            "'A'": 19,
+            "'B'": 27,
+            "'C'": 15
+          },
+          "hidden_state_key_count": 0,
+          "history_key_count": 3
+        },
+        {
+          "seed": 8612006,
+          "selected_action": "SAFE",
+          "root_means": {
+            "SAFE": 0.7199999999997663,
+            "SAMPLE": 0.15000000000000027
+          },
+          "root_visits": {
+            "SAFE": 19944,
+            "SAMPLE": 56
+          },
+          "child_visits": {
+            "'C'": 19,
+            "'A'": 23,
+            "'B'": 14
+          },
+          "hidden_state_key_count": 0,
+          "history_key_count": 3
+        },
+        {
+          "seed": 8612007,
+          "selected_action": "SAFE",
+          "root_means": {
+            "SAFE": 0.7199999999997666,
+            "SAMPLE": 0.21944444444444455
+          },
+          "root_visits": {
+            "SAFE": 19928,
+            "SAMPLE": 72
+          },
+          "child_visits": {
+            "'B'": 28,
+            "'C'": 17,
+            "'A'": 27
+          },
+          "hidden_state_key_count": 0,
+          "history_key_count": 3
+        },
+        {
+          "seed": 8612008,
+          "selected_action": "SAFE",
+          "root_means": {
+            "SAFE": 0.7199999999997668,
+            "SAMPLE": 0.26470588235294096
+          },
+          "root_visits": {
+            "SAFE": 19915,
+            "SAMPLE": 85
+          },
+          "child_visits": {
+            "'C'": 27,
+            "'B'": 31,
+            "'A'": 27
+          },
+          "hidden_state_key_count": 0,
+          "history_key_count": 3
+        },
+        {
+          "seed": 8612009,
+          "selected_action": "SAFE",
+          "root_means": {
+            "SAFE": 0.719999999999767,
+            "SAMPLE": 0.2870967741935478
+          },
+          "root_visits": {
+            "SAFE": 19907,
+            "SAMPLE": 93
+          },
+          "child_visits": {
+            "'C'": 23,
+            "'A'": 38,
+            "'B'": 32
+          },
+          "hidden_state_key_count": 0,
+          "history_key_count": 3
+        },
+        {
+          "seed": 8612010,
+          "selected_action": "SAFE",
+          "root_means": {
+            "SAFE": 0.7199999999997668,
+            "SAMPLE": 0.26144578313252975
+          },
+          "root_visits": {
+            "SAFE": 19917,
+            "SAMPLE": 83
+          },
+          "child_visits": {
+            "'B'": 32,
+            "'C'": 35,
+            "'A'": 16
+          },
+          "hidden_state_key_count": 0,
+          "history_key_count": 3
+        },
+        {
+          "seed": 8612011,
+          "selected_action": "SAFE",
+          "root_means": {
+            "SAFE": 0.7199999999997668,
+            "SAMPLE": 0.2614457831325299
+          },
+          "root_visits": {
+            "SAFE": 19917,
+            "SAMPLE": 83
+          },
+          "child_visits": {
+            "'A'": 27,
+            "'B'": 32,
+            "'C'": 24
+          },
+          "hidden_state_key_count": 0,
+          "history_key_count": 3
+        },
+        {
+          "seed": 8612012,
+          "selected_action": "SAFE",
+          "root_means": {
+            "SAFE": 0.7199999999997665,
+            "SAMPLE": 0.2088235294117648
+          },
+          "root_visits": {
+            "SAFE": 19932,
+            "SAMPLE": 68
+          },
+          "child_visits": {
+            "'C'": 13,
+            "'B'": 24,
+            "'A'": 31
+          },
+          "hidden_state_key_count": 0,
+          "history_key_count": 3
+        },
+        {
+          "seed": 8612013,
+          "selected_action": "SAFE",
+          "root_means": {
+            "SAFE": 0.719999999999767,
+            "SAMPLE": 0.2894736842105258
+          },
+          "root_visits": {
+            "SAFE": 19905,
+            "SAMPLE": 95
+          },
+          "child_visits": {
+            "'B'": 37,
+            "'A'": 32,
+            "'C'": 26
+          },
+          "hidden_state_key_count": 0,
+          "history_key_count": 3
+        },
+        {
+          "seed": 8612014,
+          "selected_action": "SAFE",
+          "root_means": {
+            "SAFE": 0.7199999999997669,
+            "SAMPLE": 0.2749999999999997
+          },
+          "root_visits": {
+            "SAFE": 19912,
+            "SAMPLE": 88
+          },
+          "child_visits": {
+            "'C'": 28,
+            "'B'": 30,
+            "'A'": 30
+          },
+          "hidden_state_key_count": 0,
+          "history_key_count": 3
+        },
+        {
+          "seed": 8612015,
+          "selected_action": "SAFE",
+          "root_means": {
+            "SAFE": 0.7199999999997662,
+            "SAMPLE": 0.14074074074074092
+          },
+          "root_visits": {
+            "SAFE": 19946,
+            "SAMPLE": 54
+          },
+          "child_visits": {
+            "'B'": 17,
+            "'C'": 13,
+            "'A'": 24
+          },
+          "hidden_state_key_count": 0,
+          "history_key_count": 3
+        },
+        {
+          "seed": 8612016,
+          "selected_action": "SAFE",
+          "root_means": {
+            "SAFE": 0.7199999999997665,
+            "SAMPLE": 0.19230769230769248
+          },
+          "root_visits": {
+            "SAFE": 19935,
+            "SAMPLE": 65
+          },
+          "child_visits": {
+            "'A'": 16,
+            "'C'": 21,
+            "'B'": 28
+          },
+          "hidden_state_key_count": 0,
+          "history_key_count": 3
+        }
+      ],
+      "control": [
+        {
+          "seed": 8612001,
+          "selected_action": "SAMPLE",
+          "root_means": {
+            "SAFE": 0.7200000000000072,
+            "SAMPLE": 0.8871794871793237
+          },
+          "root_visits": {
+            "SAFE": 500,
+            "SAMPLE": 19500
+          },
+          "child_visits": {
+            "('C', 0)": 2123,
+            "('B', 0)": 2149,
+            "('A', 1)": 2207,
+            "('B', 2)": 2125,
+            "('A', 2)": 2259,
+            "('C', 1)": 2090,
+            "('C', 2)": 2199,
+            "('A', 0)": 2147,
+            "('B', 1)": 2201
+          },
+          "hidden_state_key_count": 3,
+          "history_key_count": 9
+        },
+        {
+          "seed": 8612002,
+          "selected_action": "SAMPLE",
+          "root_means": {
+            "SAFE": 0.7200000000000071,
+            "SAMPLE": 0.8873852622940778
+          },
+          "root_visits": {
+            "SAFE": 499,
+            "SAMPLE": 19501
+          },
+          "child_visits": {
+            "('B', 1)": 2198,
+            "('C', 1)": 2257,
+            "('A', 1)": 2070,
+            "('A', 0)": 2141,
+            "('B', 2)": 2099,
+            "('B', 0)": 2220,
+            "('C', 0)": 2202,
+            "('A', 2)": 2213,
+            "('C', 2)": 2101
+          },
+          "hidden_state_key_count": 3,
+          "history_key_count": 9
+        },
+        {
+          "seed": 8612003,
+          "selected_action": "SAMPLE",
+          "root_means": {
+            "SAFE": 0.7200000000000072,
+            "SAMPLE": 0.8871794871793239
+          },
+          "root_visits": {
+            "SAFE": 500,
+            "SAMPLE": 19500
+          },
+          "child_visits": {
+            "('C', 2)": 2107,
+            "('A', 2)": 2147,
+            "('A', 1)": 2164,
+            "('B', 1)": 2173,
+            "('B', 2)": 2143,
+            "('C', 1)": 2208,
+            "('C', 0)": 2219,
+            "('B', 0)": 2169,
+            "('A', 0)": 2170
+          },
+          "hidden_state_key_count": 3,
+          "history_key_count": 9
+        },
+        {
+          "seed": 8612004,
+          "selected_action": "SAMPLE",
+          "root_means": {
+            "SAFE": 0.7200000000000072,
+            "SAMPLE": 0.8871794871793239
+          },
+          "root_visits": {
+            "SAFE": 500,
+            "SAMPLE": 19500
+          },
+          "child_visits": {
+            "('B', 2)": 2148,
+            "('B', 1)": 2147,
+            "('C', 1)": 2171,
+            "('C', 2)": 2219,
+            "('A', 1)": 2241,
+            "('A', 2)": 2112,
+            "('A', 0)": 2185,
+            "('C', 0)": 2141,
+            "('B', 0)": 2136
+          },
+          "hidden_state_key_count": 3,
+          "history_key_count": 9
+        },
+        {
+          "seed": 8612005,
+          "selected_action": "SAMPLE",
+          "root_means": {
+            "SAFE": 0.7200000000000072,
+            "SAMPLE": 0.8872820512818879
+          },
+          "root_visits": {
+            "SAFE": 500,
+            "SAMPLE": 19500
+          },
+          "child_visits": {
+            "('A', 2)": 2128,
+            "('A', 0)": 2214,
+            "('B', 1)": 2217,
+            "('B', 2)": 2177,
+            "('B', 0)": 2091,
+            "('C', 0)": 2184,
+            "('A', 1)": 2060,
+            "('C', 1)": 2275,
+            "('C', 2)": 2154
+          },
+          "hidden_state_key_count": 3,
+          "history_key_count": 9
+        },
+        {
+          "seed": 8612006,
+          "selected_action": "SAMPLE",
+          "root_means": {
+            "SAFE": 0.7200000000000072,
+            "SAMPLE": 0.8872820512818881
+          },
+          "root_visits": {
+            "SAFE": 500,
+            "SAMPLE": 19500
+          },
+          "child_visits": {
+            "('C', 1)": 2114,
+            "('A', 1)": 2161,
+            "('B', 0)": 2188,
+            "('B', 1)": 2078,
+            "('A', 2)": 2216,
+            "('B', 2)": 2166,
+            "('A', 0)": 2152,
+            "('C', 0)": 2203,
+            "('C', 2)": 2222
+          },
+          "hidden_state_key_count": 3,
+          "history_key_count": 9
+        },
+        {
+          "seed": 8612007,
+          "selected_action": "SAMPLE",
+          "root_means": {
+            "SAFE": 0.7200000000000071,
+            "SAMPLE": 0.8873852622940782
+          },
+          "root_visits": {
+            "SAFE": 499,
+            "SAMPLE": 19501
+          },
+          "child_visits": {
+            "('B', 0)": 2150,
+            "('C', 0)": 2216,
+            "('C', 1)": 2104,
+            "('B', 1)": 2120,
+            "('A', 0)": 2205,
+            "('B', 2)": 2186,
+            "('C', 2)": 2209,
+            "('A', 1)": 2112,
+            "('A', 2)": 2199
+          },
+          "hidden_state_key_count": 3,
+          "history_key_count": 9
+        },
+        {
+          "seed": 8612008,
+          "selected_action": "SAMPLE",
+          "root_means": {
+            "SAFE": 0.7200000000000072,
+            "SAMPLE": 0.8872820512818881
+          },
+          "root_visits": {
+            "SAFE": 500,
+            "SAMPLE": 19500
+          },
+          "child_visits": {
+            "('C', 1)": 2220,
+            "('B', 2)": 2203,
+            "('B', 1)": 2098,
+            "('C', 0)": 2089,
+            "('C', 2)": 2150,
+            "('A', 2)": 2133,
+            "('B', 0)": 2227,
+            "('A', 1)": 2197,
+            "('A', 0)": 2183
+          },
+          "hidden_state_key_count": 3,
+          "history_key_count": 9
+        },
+        {
+          "seed": 8612009,
+          "selected_action": "SAMPLE",
+          "root_means": {
+            "SAFE": 0.7200000000000071,
+            "SAMPLE": 0.887385262294078
+          },
+          "root_visits": {
+            "SAFE": 499,
+            "SAMPLE": 19501
+          },
+          "child_visits": {
+            "('C', 0)": 2163,
+            "('A', 2)": 2236,
+            "('B', 1)": 2075,
+            "('B', 2)": 2229,
+            "('A', 1)": 2207,
+            "('C', 1)": 2116,
+            "('C', 2)": 2139,
+            "('B', 0)": 2219,
+            "('A', 0)": 2117
+          },
+          "hidden_state_key_count": 3,
+          "history_key_count": 9
+        },
+        {
+          "seed": 8612010,
+          "selected_action": "SAMPLE",
+          "root_means": {
+            "SAFE": 0.7200000000000072,
+            "SAMPLE": 0.8872820512818881
+          },
+          "root_visits": {
+            "SAFE": 500,
+            "SAMPLE": 19500
+          },
+          "child_visits": {
+            "('B', 2)": 2166,
+            "('B', 1)": 2090,
+            "('A', 1)": 2120,
+            "('A', 2)": 2234,
+            "('C', 0)": 2185,
+            "('C', 2)": 2139,
+            "('C', 1)": 2136,
+            "('B', 0)": 2214,
+            "('A', 0)": 2216
+          },
+          "hidden_state_key_count": 3,
+          "history_key_count": 9
+        },
+        {
+          "seed": 8612011,
+          "selected_action": "SAMPLE",
+          "root_means": {
+            "SAFE": 0.7200000000000072,
+            "SAMPLE": 0.8871794871793239
+          },
+          "root_visits": {
+            "SAFE": 500,
+            "SAMPLE": 19500
+          },
+          "child_visits": {
+            "('A', 1)": 2150,
+            "('B', 2)": 2214,
+            "('C', 2)": 2196,
+            "('C', 1)": 2144,
+            "('B', 0)": 2217,
+            "('B', 1)": 2144,
+            "('C', 0)": 2202,
+            "('A', 2)": 2155,
+            "('A', 0)": 2078
+          },
+          "hidden_state_key_count": 3,
+          "history_key_count": 9
+        },
+        {
+          "seed": 8612012,
+          "selected_action": "SAMPLE",
+          "root_means": {
+            "SAFE": 0.7200000000000072,
+            "SAMPLE": 0.8872820512818881
+          },
+          "root_visits": {
+            "SAFE": 500,
+            "SAMPLE": 19500
+          },
+          "child_visits": {
+            "('C', 0)": 2194,
+            "('B', 2)": 2212,
+            "('A', 1)": 2077,
+            "('A', 0)": 2176,
+            "('C', 2)": 2204,
+            "('C', 1)": 2123,
+            "('A', 2)": 2108,
+            "('B', 1)": 2221,
+            "('B', 0)": 2185
+          },
+          "hidden_state_key_count": 3,
+          "history_key_count": 9
+        },
+        {
+          "seed": 8612013,
+          "selected_action": "SAMPLE",
+          "root_means": {
+            "SAFE": 0.7200000000000072,
+            "SAMPLE": 0.8870762603208788
+          },
+          "root_visits": {
+            "SAFE": 501,
+            "SAMPLE": 19499
+          },
+          "child_visits": {
+            "('B', 1)": 2159,
+            "('A', 0)": 2187,
+            "('A', 1)": 2133,
+            "('C', 1)": 2212,
+            "('C', 2)": 2133,
+            "('B', 2)": 2181,
+            "('A', 2)": 2187,
+            "('B', 0)": 2149,
+            "('C', 0)": 2158
+          },
+          "hidden_state_key_count": 3,
+          "history_key_count": 9
+        },
+        {
+          "seed": 8612014,
+          "selected_action": "SAMPLE",
+          "root_means": {
+            "SAFE": 0.7200000000000074,
+            "SAMPLE": 0.8871748832912739
+          },
+          "root_visits": {
+            "SAFE": 507,
+            "SAMPLE": 19493
+          },
+          "child_visits": {
+            "('C', 2)": 2096,
+            "('B', 1)": 2174,
+            "('C', 0)": 2286,
+            "('B', 0)": 2163,
+            "('A', 1)": 2160,
+            "('A', 2)": 2156,
+            "('C', 1)": 2142,
+            "('A', 0)": 2131,
+            "('B', 2)": 2185
+          },
+          "hidden_state_key_count": 3,
+          "history_key_count": 9
+        },
+        {
+          "seed": 8612015,
+          "selected_action": "SAMPLE",
+          "root_means": {
+            "SAFE": 0.7200000000000072,
+            "SAMPLE": 0.8872820512818879
+          },
+          "root_visits": {
+            "SAFE": 500,
+            "SAMPLE": 19500
+          },
+          "child_visits": {
+            "('B', 2)": 2253,
+            "('C', 0)": 2185,
+            "('A', 2)": 2200,
+            "('A', 1)": 2237,
+            "('B', 0)": 2041,
+            "('C', 2)": 2124,
+            "('B', 1)": 2230,
+            "('A', 0)": 2131,
+            "('C', 1)": 2099
+          },
+          "hidden_state_key_count": 3,
+          "history_key_count": 9
+        },
+        {
+          "seed": 8612016,
+          "selected_action": "SAMPLE",
+          "root_means": {
+            "SAFE": 0.7200000000000072,
+            "SAMPLE": 0.8871794871793239
+          },
+          "root_visits": {
+            "SAFE": 500,
+            "SAMPLE": 19500
+          },
+          "child_visits": {
+            "('A', 1)": 2170,
+            "('C', 1)": 2184,
+            "('B', 1)": 2124,
+            "('A', 0)": 2157,
+            "('C', 0)": 2183,
+            "('B', 0)": 2077,
+            "('C', 2)": 2215,
+            "('B', 2)": 2208,
+            "('A', 2)": 2182
+          },
+          "hidden_state_key_count": 3,
+          "history_key_count": 9
+        }
+      ]
+    }
+  ],
+  "scrabble_strength_evidence": false,
+  "production_change": false
+}

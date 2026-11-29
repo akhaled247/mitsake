@@ -25,6 +25,7 @@ def search_agent_game_diagnostics(agent: SearchAgent) -> dict[str, Any]:
             board_prob_counts[index] += 1
     return {
         "search_decisions": decisions,
+        "rollout_depths_by_decision": list(getattr(agent, "cumulative_rollout_depths", [])),
         "phase_posterior_t3_calls": int(getattr(agent, "cumulative_phase_posterior_t3", 0)),
         "phase_posterior_t6_calls": int(getattr(agent, "cumulative_phase_posterior_t6", 0)),
         "depth2_cap_hits": cap_hits,
@@ -51,6 +52,33 @@ def search_agent_game_diagnostics(agent: SearchAgent) -> dict[str, Any]:
         "move_stability_rounds": int(agent.cumulative_move_stability_rounds),
         "move_stability_leader_changes": int(agent.cumulative_move_stability_leader_changes),
         "move_stability_early_stops": int(agent.cumulative_move_stability_early_stops),
+        "game_time_bank_initial_ms": (
+            round(agent.game_time_bank.initial_ms, 3) if agent.game_time_bank is not None else None
+        ),
+        "game_time_bank_remaining_ms": (
+            round(agent.game_time_bank.remaining_ms, 3) if agent.game_time_bank is not None else None
+        ),
+        "game_time_bank_transfer_credit_ms": (
+            round(agent.game_time_bank.transfer_credit_ms, 3) if agent.game_time_bank is not None else None
+        ),
+        "game_time_bank_spent_ms": (
+            round(agent.game_time_bank.spent_ms, 3) if agent.game_time_bank is not None else None
+        ),
+        "game_time_bank_overrun_ms": (
+            round(agent.game_time_bank.overrun_ms, 3) if agent.game_time_bank is not None else None
+        ),
+        "game_time_bank_decision_overruns_ms": (
+            [round(value, 3) for value in agent.game_time_bank.decision_overruns_ms]
+            if agent.game_time_bank is not None else None
+        ),
+        "game_time_bank_assigned_caps_ms": (
+            [round(value, 3) for value in agent.game_time_bank.assigned_caps_ms]
+            if agent.game_time_bank is not None else None
+        ),
+        "game_time_bank_assigned_trial_budgets": (
+            list(agent.game_time_bank.assigned_trial_budgets)
+            if agent.game_time_bank is not None else None
+        ),
         "depth2_bingo_extension_trials": int(agent.cumulative_bingo_extension_trials),
         "bingo_threat_tests_total": int(agent.cumulative_bingo_threat_tests),
         "bingo_threats_found_total": int(agent.cumulative_bingo_threats_found),
@@ -239,6 +267,7 @@ def search_agent_game_diagnostics(agent: SearchAgent) -> dict[str, Any]:
 def aggregate_search_diagnostics(games: list[dict[str, Any]]) -> dict[str, Any]:
     """Panel-level roll-up from ``games_detail`` / Macondo row dicts."""
     decisions = 0
+    rollout_depth_counts: dict[str, int] = {}
     cap_hits = 0
     rollout_ms = 0.0
     root_gen_seconds_total = 0.0
@@ -256,6 +285,15 @@ def aggregate_search_diagnostics(games: list[dict[str, Any]]) -> dict[str, Any]:
     move_stability_rounds = 0
     move_stability_leader_changes = 0
     move_stability_early_stops = 0
+    game_time_bank_games = 0
+    game_time_bank_initial_ms = 0.0
+    game_time_bank_remaining_ms = 0.0
+    game_time_bank_transfer_credit_ms = 0.0
+    game_time_bank_spent_ms = 0.0
+    game_time_bank_overrun_ms = 0.0
+    game_time_bank_decision_overruns: list[float] = []
+    game_time_bank_assigned_caps: list[float] = []
+    game_time_bank_assigned_trial_budgets: list[int] = []
     deadline_overrun_ms_total = 0.0
     deadline_overrun_count = 0
     deadline_overrun_gt100ms_count = 0
@@ -314,7 +352,7 @@ def aggregate_search_diagnostics(games: list[dict[str, Any]]) -> dict[str, Any]:
     rave_shared_samples = 0
     rave_adjustment_weighted = 0.0
     rave_adjustment_decisions = 0
-    parallel_worker_jobs = [0, 0, 0, 0]
+    parallel_worker_jobs: list[int] = []
     parallel_root_visits = [0] * 12
     parallel_root_peak_in_flight = 0
     rack_point_cv_samples = 0
@@ -396,6 +434,9 @@ def aggregate_search_diagnostics(games: list[dict[str, Any]]) -> dict[str, Any]:
             continue
         games_with += 1
         decisions += int(row["search_decisions"])
+        for depth in row.get("rollout_depths_by_decision", []):
+            key = str(int(depth))
+            rollout_depth_counts[key] = rollout_depth_counts.get(key, 0) + 1
         cap_hits += int(row.get("depth2_cap_hits", 0))
         rollout_ms += float(row.get("search_rollout_elapsed_ms", 0.0))
         root_gen_seconds_total += float(row.get("root_gen_seconds_total", 0.0))
@@ -423,6 +464,22 @@ def aggregate_search_diagnostics(games: list[dict[str, Any]]) -> dict[str, Any]:
         move_stability_rounds += int(row.get("move_stability_rounds", 0))
         move_stability_leader_changes += int(row.get("move_stability_leader_changes", 0))
         move_stability_early_stops += int(row.get("move_stability_early_stops", 0))
+        if row.get("game_time_bank_initial_ms") is not None:
+            game_time_bank_games += 1
+            game_time_bank_initial_ms += float(row.get("game_time_bank_initial_ms", 0.0))
+            game_time_bank_remaining_ms += float(row.get("game_time_bank_remaining_ms", 0.0))
+            game_time_bank_transfer_credit_ms += float(row.get("game_time_bank_transfer_credit_ms", 0.0))
+            game_time_bank_spent_ms += float(row.get("game_time_bank_spent_ms", 0.0))
+            game_time_bank_overrun_ms += float(row.get("game_time_bank_overrun_ms", 0.0))
+            game_time_bank_decision_overruns.extend(
+                float(value) for value in row.get("game_time_bank_decision_overruns_ms", [])
+            )
+            game_time_bank_assigned_caps.extend(
+                float(value) for value in row.get("game_time_bank_assigned_caps_ms", [])
+            )
+            game_time_bank_assigned_trial_budgets.extend(
+                int(value) for value in row.get("game_time_bank_assigned_trial_budgets", [])
+            )
         deadline_overrun_ms_total += float(
             row.get("decision_deadline_overrun_ms_total", 0.0)
         )
@@ -510,7 +567,9 @@ def aggregate_search_diagnostics(games: list[dict[str, Any]]) -> dict[str, Any]:
         if int(row.get("rave_shared_roots", 0)) > 0:
             rave_adjustment_weighted += float(row.get("rave_mean_abs_adjustment", 0.0))
             rave_adjustment_decisions += 1
-        for index, jobs in enumerate(row.get("parallel_worker_jobs", [])[:4]):
+        for index, jobs in enumerate(row.get("parallel_worker_jobs", [])):
+            if len(parallel_worker_jobs) <= index:
+                parallel_worker_jobs.extend([0] * (index + 1 - len(parallel_worker_jobs)))
             parallel_worker_jobs[index] += int(jobs)
         for index, visits in enumerate(row.get("parallel_root_visits", [])[:12]):
             parallel_root_visits[index] += int(visits)
@@ -659,6 +718,7 @@ def aggregate_search_diagnostics(games: list[dict[str, Any]]) -> dict[str, Any]:
     return {
         "games_with_search_diagnostics": games_with,
         "search_decisions_total": decisions,
+        "rollout_depth_counts": rollout_depth_counts,
         "depth2_cap_hits_total": cap_hits,
         "depth2_cap_hit_fraction": round(cap_hits / decisions, 4) if decisions else None,
         "depth2_trials_full_total": d2_full,
@@ -671,6 +731,15 @@ def aggregate_search_diagnostics(games: list[dict[str, Any]]) -> dict[str, Any]:
         "move_stability_rounds_total": move_stability_rounds,
         "move_stability_leader_changes_total": move_stability_leader_changes,
         "move_stability_early_stops_total": move_stability_early_stops,
+        "game_time_bank_games": game_time_bank_games,
+        "game_time_bank_initial_ms_total": round(game_time_bank_initial_ms, 3),
+        "game_time_bank_remaining_ms_total": round(game_time_bank_remaining_ms, 3),
+        "game_time_bank_transfer_credit_ms_total": round(game_time_bank_transfer_credit_ms, 3),
+        "game_time_bank_spent_ms_total": round(game_time_bank_spent_ms, 3),
+        "game_time_bank_overrun_ms_total": round(game_time_bank_overrun_ms, 3),
+        "game_time_bank_decision_overruns_ms": [round(value, 3) for value in game_time_bank_decision_overruns],
+        "game_time_bank_assigned_caps_ms": [round(value, 3) for value in game_time_bank_assigned_caps],
+        "game_time_bank_assigned_trial_budgets": game_time_bank_assigned_trial_budgets,
         "decision_deadline_overrun_ms_total": round(deadline_overrun_ms_total, 3),
         "decision_deadline_overrun_count": deadline_overrun_count,
         "decision_deadline_overrun_gt100ms_count": deadline_overrun_gt100ms_count,

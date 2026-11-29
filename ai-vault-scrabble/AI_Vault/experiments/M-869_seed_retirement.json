@@ -1,0 +1,38 @@
+﻿{
+  "experiment": "M869",
+  "scope": "local NWL23 source-generation diagnostic; not official Macondo seeds",
+  "reserved_ranges": {
+    "discovery": [8691001, 8691064],
+    "heldout": [8691065, 8691096],
+    "full": [8691001, 8691096]
+  },
+  "collision_audit": {
+    "files": [
+      "docs/plan/benchmark-seeds.md",
+      "ai-vault-scrabble/AI_Vault/EXPERIMENT_REGISTRY.md"
+    ],
+    "method": "line-aware exact token and interval overlap; own M869 reservation lines excluded",
+    "result": "no overlap"
+  },
+  "invoked": {
+    "range": [8691001, 8691032],
+    "identities": 32,
+    "paired_games": 64,
+    "stages": ["treatment discovery p00-p07", "Greedy discovery control"],
+    "all_rows_complete": true
+  },
+  "not_invoked": {
+    "discovery": [8691033, 8691064],
+    "heldout": [8691065, 8691096]
+  },
+  "retired_full_seed_block": true,
+  "retirement_reason": "registered INITIAL_ARCHIVE_EMPTY stop; no child/archive or held-out execution; preregistration retires the full range after any invocation",
+  "reuse": "prohibited",
+  "artifacts": [
+    "ai-vault-scrabble/AI_Vault/experiments/M-869_qd_policy_source_preregistration.md",
+    "ai-vault-scrabble/AI_Vault/experiments/M-869_qd_policy_source_freeze_v04.md",
+    "ai-vault-scrabble/AI_Vault/experiments/M-869_disposition.md",
+    "ai-vault-scrabble/AI_Vault/experiments/children/M-869/source_events.jsonl",
+    "ai-vault-scrabble/AI_Vault/experiments/children/M-869/source_result.json"
+  ]
+}

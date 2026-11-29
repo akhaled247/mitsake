@@ -1,0 +1,126 @@
+{
+  "experiment": "M813",
+  "platform": "linux",
+  "python": "3.13.18 (main, Nov 11 2026, 00:17:48) [Clang 23.1.3 ]",
+  "success_child": {
+    "pass": true,
+    "trace_cpu": 0.019971,
+    "row": {
+      "cpu_limit_fired": false,
+      "create_filetime_100ns": 134398009692071933,
+      "ended_monotonic_ns": 6201009836,
+      "executable": "/home/abdul/.local/share/uv/python/cpython-3.13-linux-x86_64-gnu/bin/python3.13",
+      "exit_filetime_100ns": 134398009692395676,
+      "kernel_cpu_seconds": 0.0,
+      "pid": 584,
+      "returncode": 0,
+      "started_monotonic_ns": 6168635532,
+      "stderr_sha256": "d8bcbfa307f670d5532559fc030ee82ff7be48160c1fff837950e0d7528d0a4c",
+      "stdout_sha256": "81b2bd4ea98c8db66554fbc8d7637a1a69a130f331feb732b75caab4c4868fd5",
+      "timed_out": false,
+      "user_cpu_seconds": 0.019971,
+      "wall_seconds": 0.032374304
+    }
+  },
+  "cpu_accounting": {
+    "pass": true,
+    "trace_cpu": 0.37128799999999995,
+    "time_user": 0.12,
+    "time_system": 0.24,
+    "row": {
+      "cpu_limit_fired": false,
+      "create_filetime_100ns": 134398009696332795,
+      "ended_monotonic_ns": 6977808039,
+      "executable": "/home/abdul/.local/share/uv/python/cpython-3.13-linux-x86_64-gnu/bin/python3.13",
+      "exit_filetime_100ns": 134398009700163660,
+      "kernel_cpu_seconds": 0.226681,
+      "pid": 587,
+      "returncode": 0,
+      "started_monotonic_ns": 6594722367,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "450e68bec4e515217efc0ae309c08272807e258ba6dad0c4ddd1cb37d8f9c58e",
+      "timed_out": false,
+      "user_cpu_seconds": 0.14460699999999999,
+      "wall_seconds": 0.383085672
+    }
+  },
+  "cpu_watchdog": {
+    "pass": true,
+    "cpu_seconds": 0.22208399999999998,
+    "returncode": -9,
+    "row": {
+      "cpu_limit_fired": true,
+      "create_filetime_100ns": 134398009700168148,
+      "ended_monotonic_ns": 7216361005,
+      "executable": "/home/abdul/.local/share/uv/python/cpython-3.13-linux-x86_64-gnu/bin/python3.13",
+      "exit_filetime_100ns": 134398009702549195,
+      "kernel_cpu_seconds": 0.0077919999999999994,
+      "pid": 589,
+      "returncode": -9,
+      "started_monotonic_ns": 6978258693,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "timed_out": false,
+      "user_cpu_seconds": 0.21429199999999998,
+      "wall_seconds": 0.238102312
+    }
+  },
+  "concurrent_siblings": {
+    "pass": true,
+    "children": [
+      [
+        594,
+        -9,
+        0.218295,
+        true
+      ],
+      [
+        593,
+        -9,
+        0.207594,
+        true
+      ]
+    ]
+  },
+  "wall_timeout": {
+    "pass": true,
+    "elapsed_seconds": 0.22157111699999987,
+    "row": {
+      "cpu_limit_fired": false,
+      "create_filetime_100ns": 134398009704935693,
+      "ended_monotonic_ns": 7676059699,
+      "executable": "/home/abdul/.local/share/uv/python/cpython-3.13-linux-x86_64-gnu/bin/python3.13",
+      "exit_filetime_100ns": 134398009707146173,
+      "kernel_cpu_seconds": 0.010768,
+      "pid": 595,
+      "returncode": -9,
+      "started_monotonic_ns": 7455012909,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "timed_out": true,
+      "user_cpu_seconds": 0.005384,
+      "wall_seconds": 0.22104679
+    }
+  },
+  "nonzero_exit": {
+    "pass": true,
+    "returncode": 7,
+    "row": {
+      "cpu_limit_fired": false,
+      "create_filetime_100ns": 134398009707153195,
+      "ended_monotonic_ns": 7709394354,
+      "executable": "/home/abdul/.local/share/uv/python/cpython-3.13-linux-x86_64-gnu/bin/python3.13",
+      "exit_filetime_100ns": 134398009707479520,
+      "kernel_cpu_seconds": 0.0,
+      "pid": 597,
+      "returncode": 7,
+      "started_monotonic_ns": 7676763158,
+      "stderr_sha256": "2ccde4875ec595757efdf23d7b1336fcd69cf0fb869310b12a0d219c52817b20",
+      "stdout_sha256": "54034ac5c6e9ea95734ec2b729fd6d62abf64af34a9f9ce5d466cb788191a73d",
+      "timed_out": false,
+      "user_cpu_seconds": 0.019438999999999998,
+      "wall_seconds": 0.032631196
+    }
+  },
+  "status": "pass"
+}

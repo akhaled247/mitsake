@@ -1,0 +1,33 @@
+{
+  "experiment": "M813",
+  "status": "pass",
+  "os": "WSL2 Linux and Windows 11",
+  "linux_python": "3.13.18",
+  "windows_python": "3.13.14",
+  "primary_family": "Runtime, correctness, and measurement infrastructure (non-substantive)",
+  "source_hashes": {
+    "ai-vault-scrabble/AI_Vault/experiments/M-813_posix_helper_telemetry_preregistration.md": "526cafdb600849b17888d3f69804241a871dc3fb311defe800fe0f17fd7430e1",
+    "mitsake/scrabble_engine/macondo_client.py": "ae2d1fa8303f1d4a12d80991d3590a542d38340b2737595df7e7f7114f7ecec1",
+    "mitsake/scripts/m813_posix_helper_telemetry.py": "46f9853c8257bde8b198083954c8597bea37c5df65b6ed693ef4cd54ab434bd3",
+    "mitsake/scripts/m813_windows_helper_telemetry.py": "d7ab0f95ccdc097a07b8f6a652d653d178ab4c6ac923e8cb6e2ff7f5bcbbc2f5",
+    "mitsake/scripts/m775_cpu_watchdog.rs": "9a5e145224fac1b063b1c1bdf8cd40a02873bd03d32dac97c6eddff08e5f50a4",
+    "ai-vault-scrabble/AI_Vault/experiments/M-775_cpu_watchdog.exe": "c541a2b6e9865824754045691f36f179633f7870af9a0bb978b928acf317961d"
+  },
+  "result_hashes": {
+    "ai-vault-scrabble/AI_Vault/external_runs/M813/m813_posix_results.json": "8e20db37bf3416c30b11e83fd71d39b759b005c50721cf97fd5adecfa75fcd9f",
+    "ai-vault-scrabble/AI_Vault/external_runs/M813/m813_windows_results.json": "7b7911e2e00f2b80c8f9afaa0e3f57f2272d518148c664bb23a891a1cfe15a6e"
+  },
+  "reproduction_commands": [
+    "wsl.exe --exec /home/abdul/.local/share/uv/python/cpython-3.13-linux-x86_64-gnu/bin/python3.13 /mnt/c/GitHub/scrabble/mitsake/scripts/m813_posix_helper_telemetry.py",
+    "mitsake/.venv/Scripts/python.exe mitsake/scripts/m813_windows_helper_telemetry.py",
+    "mitsake/.venv/Scripts/python.exe -m py_compile mitsake/scrabble_engine/macondo_client.py mitsake/scripts/m813_posix_helper_telemetry.py mitsake/scripts/m813_windows_helper_telemetry.py"
+  ],
+  "deviations": [
+    "An initial Linux CPU fixture printed a timing-dependent counter; output parity and CPU accounting were split without changing thresholds.",
+    "An initial Windows Python busy-loop fixture exited before the CPU limit; the frozen M775 Rust spinner was substituted without changing the preregistered CPU range or mechanism."
+  ],
+  "no_games": true,
+  "no_lexicon_assets": true,
+  "no_seeds": true,
+  "strength_evidence": false
+}

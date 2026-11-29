@@ -1,0 +1,142 @@
+{
+  "actions": 12,
+  "bootstrap_seed": 83102,
+  "correctness_oracle": {
+    "brute_force_probabilities": {
+      "0": 0.35714285714285704,
+      "1": 0.5357142857142856,
+      "2": 0.10714285714285712
+    },
+    "conditional_sampler_pass": true,
+    "enumeration_pass": true,
+    "probabilities": {
+      "0": 0.35714285714285715,
+      "1": 0.5357142857142857,
+      "2": 0.10714285714285714
+    },
+    "weighted_blank_mean": 0.75
+  },
+  "derived_gates": {
+    "aligned_contrast_mse_reduction": 0.13333632487941863,
+    "aligned_mean_regret_lower": true,
+    "aligned_regret_ci_above_zero": true,
+    "maximum_absolute_treatment_bias": 0.007389525234726125,
+    "misspecified_penalty_ci_upper": -0.015602000000000001,
+    "misspecified_regret_penalty": -0.020748000000000016,
+    "null_penalty_ci_upper": 0.004524,
+    "null_regret_penalty": 0.0023679999999999812
+  },
+  "experiment": "M831",
+  "families": {
+    "blank_aligned": {
+      "means": {
+        "control_bias_best": 0.00399625807534136,
+        "control_centered_value_mse": 0.0674380471323719,
+        "control_gap_squared_error": 0.14474607510672952,
+        "control_regret": 0.164362,
+        "control_selected_optimal": 0.4882,
+        "gap_error_reduction": 0.01929990969545161,
+        "regret_gain": 0.014386000000000001,
+        "treatment_bias_best": 0.0013063875224592792,
+        "treatment_centered_value_mse": 0.0578463111327399,
+        "treatment_gap_squared_error": 0.1254461654112779,
+        "treatment_regret": 0.149976,
+        "treatment_selected_optimal": 0.5184
+      },
+      "paired_bootstrap_95": {
+        "gap_error_reduction": [
+          0.016099367479746603,
+          0.0225743199145196
+        ],
+        "regret_gain": [
+          0.010435999999999999,
+          0.017970000000000003
+        ],
+        "regret_penalty": [
+          -0.018018,
+          -0.010826
+        ]
+      },
+      "replicates": 5000
+    },
+    "misspecified": {
+      "means": {
+        "control_bias_best": 0.008120791405322882,
+        "control_centered_value_mse": 0.08663507143361095,
+        "control_gap_squared_error": 0.18998433232456172,
+        "control_regret": 0.179824,
+        "control_selected_optimal": 0.4598,
+        "gap_error_reduction": 0.05492029223450638,
+        "regret_gain": 0.020748,
+        "treatment_bias_best": 0.007389525234726125,
+        "treatment_centered_value_mse": 0.061139998607546125,
+        "treatment_gap_squared_error": 0.13506404009005535,
+        "treatment_regret": 0.159076,
+        "treatment_selected_optimal": 0.5022
+      },
+      "paired_bootstrap_95": {
+        "gap_error_reduction": [
+          0.04735687095037808,
+          0.06267639270381735
+        ],
+        "regret_gain": [
+          0.015834,
+          0.026064
+        ],
+        "regret_penalty": [
+          -0.02597,
+          -0.015602000000000001
+        ]
+      },
+      "replicates": 5000
+    },
+    "null": {
+      "means": {
+        "control_bias_best": 0.0006015970549988842,
+        "control_centered_value_mse": 0.05775474574930767,
+        "control_gap_squared_error": 0.12655214687184174,
+        "control_regret": 0.154486,
+        "control_selected_optimal": 0.51,
+        "gap_error_reduction": -0.001307115558411339,
+        "regret_gain": -0.002368,
+        "treatment_bias_best": -0.0002917145021843466,
+        "treatment_centered_value_mse": 0.05832940943102728,
+        "treatment_gap_squared_error": 0.12785926243025306,
+        "treatment_regret": 0.156854,
+        "treatment_selected_optimal": 0.5042
+      },
+      "paired_bootstrap_95": {
+        "gap_error_reduction": [
+          -0.0019867315796634607,
+          -0.0006480702373766449
+        ],
+        "regret_gain": [
+          -0.004536,
+          -0.00024000000000000011
+        ],
+        "regret_penalty": [
+          0.0003779999999999998,
+          0.004524
+        ]
+      },
+      "replicates": 5000
+    }
+  },
+  "interpretation_limit": "Synthetic estimator mechanism only; no real Scrabble rollout or strength inference.",
+  "rack_size": 7,
+  "registered_gate_pass": false,
+  "replicates_per_family": 5000,
+  "seed": 83101,
+  "status": "COMPLETE_SYNTHETIC_STRATIFIED_SAMPLING_DIAGNOSTIC",
+  "stratum_probabilities": {
+    "0": 0.8642424242424243,
+    "1": 0.1315151515151515,
+    "2": 0.004242424242424243
+  },
+  "treatment_counts": {
+    "0": 54,
+    "1": 9,
+    "2": 1
+  },
+  "worlds_per_arm": 64
+}

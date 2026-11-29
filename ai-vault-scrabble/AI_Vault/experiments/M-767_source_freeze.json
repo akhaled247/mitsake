@@ -1,0 +1,73 @@
+{
+  "experiment_id": "M-767",
+  "status": "FROZEN_BEFORE_MEASUREMENT",
+  "preregistration": "M-767_persistent_halving_workers_preregistration.md",
+  "source_hashes": {
+    "ai-vault-scrabble/AI_Vault/experiments/M-767_persistent_halving_workers_preregistration.md": "43cffb50e7513c4e02ebe11ed2f00dc84fbebe9a9d990326bcde4c1a4fdef9b3",
+    "mitsake/scripts/m767_persistent_worker_bench.py": "f6d7f52c1f4ecacef08fec3521d68603d288d8737ef47e7d08e897f4a7d94b8d",
+    "mitsake/tests/test_depth2_rollout.py": "13e29e452df5a09d5a91e8a0ae49e952360669d33e5643c74cd002c41c097b5c",
+    "mitsake/scrabble_engine/agents.py": "79d2087c1c75fb0a72b98c9ce01b7ddd16d037adf11cf28a9351db6a1d8b3987",
+    "mitsake/scrabble_engine/native_bridge.py": "0c8c1c6e6b2d47b83990fa39477ec0f5caced52eecdc526d79882c70796b9196",
+    "mitsake/scrabble_engine/search_stats.py": "986d2a055734da0412d73b2b95807808b9cf3cbb5cd307e20398951959426855",
+    "mitsake/scrabble_native/src/lib.rs": "8d729d7c208094f0c7de4de6e467714284ffd0a84297c7e56004cabf444578be",
+    "mitsake/scrabble_native/src/search.rs": "d9fe069f258bd89ca7c72406c95fad37503576dcf064155ed4fff2edce62b154",
+    "mitsake/scrabble_engine/game.py": "75db005303611ff73c5ec6bcc47ff34ae7fcd1818c918de0316c36d4e9db408e",
+    "mitsake/scrabble_engine/board.py": "418dbf7b346bc37321d3b7d883c233fb1f8f5961874b16e3bc5844b625630d5b",
+    "mitsake/scrabble_engine/lexicon.py": "2c7366125387af1aee779e4f392153e4126d158a0a2b90a1cbce62020082d0e0",
+    "mitsake/scrabble_engine/moves.py": "8306a58d39e1cc090d46ddec0078e81c67e4e233ec37ac188a3574d8579f5a22",
+    "mitsake/scrabble_engine/search_sampling.py": "a1162e138d39ff03a99397e230d144486ae7ff7a4fc7d462c4e4ca1eeec5acfc",
+    "mitsake/lexicons/nwl23.txt": "fe303b9bee29cfe56415913e8c16bdc7c457631297bb1b74d242b16461dd540b"
+  },
+  "native_extension_path": "mitsake\\.venv\\Lib\\site-packages\\scrabble_native\\__init__.py",
+  "native_extension_sha256": "b9fe3702d508f4551ff983392c5d74e5e56395e80146a298f8a1a149d9f2038b",
+  "host": {
+    "platform": "Windows-11-10.0.26200-SP0",
+    "python": "3.13.14 (tags/v3.13.14:fd17997, Jun 10 2026, 13:03:48) [MSC v.1944 64 bit (AMD64)]",
+    "logical_cpus": 16,
+    "workers": 16
+  },
+  "seeds": [
+    970000,
+    970001,
+    970002,
+    970003,
+    970004,
+    970005,
+    970006,
+    970007,
+    970008,
+    970009,
+    970010,
+    970011,
+    970012,
+    970013,
+    970014,
+    970015,
+    970016,
+    970017,
+    970018,
+    970019,
+    970020,
+    970021,
+    970022,
+    970023
+  ],
+  "warmup_seeds": [
+    969998,
+    969999
+  ],
+  "target_ply": 20,
+  "calls_per_position_arm": 2,
+  "full_evaluations_per_call": 96,
+  "minimum_valid_positions": 16,
+  "strength_claim": false,
+  "native_binary_correction": {
+    "path": "mitsake\\.venv\\Lib\\site-packages\\scrabble_native\\scrabble_native.cp313-win_amd64.pyd",
+    "sha256": "26060fff4c346c9be074a15502f34ac84eacbc7a931c8ab2b0da4059fbcf705a",
+    "note": "The initial freeze script hashed the package __init__.py because it used the imported module path; the compiled extension digest is added here from the built artifact before measurement. The original package-file fields are retained for audit."
+  },
+  "metadata_correction": {
+    "removed_postfreeze_nonsource_hash": "3edb855b9ef9bb0f859945b2b8d30921827515a578f22ce5d2cf43f0e9953f52",
+    "reason": "M-766 disposition was explanatory metadata, not an M-767 software/input dependency, and was amended after M-767 measurements to disclose the M-766 binary-hash error. All executable/protocol source hashes and the M-767 native binary digest remain frozen."
+  }
+}

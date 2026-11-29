@@ -1,0 +1,34 @@
+M812 source-only helper build
+Verified 220 allowlisted files; archive SHA-256 7d0882eb05e01f4642121b53f14f16005c330551d33abacd87df25e9c35404d6
+$ nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv,noheader
+Tesla T4, 15360 MiB, 580.82.07
+$ /content/m812-go/go/bin/go version
+go version go1.27.2 linux/amd64
+$ /content/m812-go/go/bin/go mod edit -replace=github.com/domino14/macondo=../../macondo-source
+
+$ /content/m812-go/go/bin/go list -m -json github.com/domino14/macondo
+{
+	"Path": "github.com/domino14/macondo",
+	"Version": "v0.13.9",
+	"Replace": {
+		"Path": "../../macondo-source",
+		"Dir": "/content/m812/mitsake/macondo-source",
+		"GoMod": "/content/m812/mitsake/macondo-source/go.mod"
+	},
+	"Dir": "/content/m812/mitsake/macondo-source",
+	"GoMod": "/content/m812/mitsake/macondo-source/go.mod"
+}
+$ /content/m812-go/go/bin/go build -p 2 -mod=readonly -o /content/m812-macondo-cgp-bot .
+go: downloading github.com/domino14/word-golib v0.3.0
+go: downloading github.com/rs/zerolog v1.35.1
+go: downloading github.com/mattn/go-colorable v0.1.15
+go: downloading github.com/mattn/go-isatty v0.0.24
+go: downloading golang.org/x/sys v0.47.0
+main.go:22:2: github.com/domino14/macondo@v0.13.9: replacement directory ../../macondo-source does not exist
+main.go:23:2: github.com/domino14/macondo@v0.13.9: replacement directory ../../macondo-source does not exist
+main.go:24:2: github.com/domino14/macondo@v0.13.9: replacement directory ../../macondo-source does not exist
+main.go:25:2: github.com/domino14/macondo@v0.13.9: replacement directory ../../macondo-source does not exist
+main.go:26:2: github.com/domino14/macondo@v0.13.9: replacement directory ../../macondo-source does not exist
+main.go:27:2: github.com/domino14/macondo@v0.13.9: replacement directory ../../macondo-source does not exist
+main.go:28:2: github.com/domino14/macondo@v0.13.9: replacement directory ../../macondo-source does not exist
+RuntimeError: command exited 1: /content/m812-go/go/bin/go build -p

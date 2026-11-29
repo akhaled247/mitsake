@@ -1,0 +1,15 @@
+# M833 three-family slate after M832
+
+**Date:** 2026-11-22. M832 is a synthetic gate pass, so the next question is transfer to actual action-value variation. The slate compares three different primary mechanism families before selecting a new data collection.
+
+| Candidate | Primary family | Evidence and predicted value | Cost and uncertainty |
+| --- | --- | --- | --- |
+| A. Test M832 adaptive blank-stratum allocation on fresh legal roots, with independent held-out rack worlds | Compute allocation, sampling, and metareasoning | M832 reduced aligned synthetic contrast MSE by 31.01% and passed null/common-mode safeguards. The direct falsifier is whether the same allocator improves 12-action depth-two estimates on reachable roots over fixed `{54,9,1}` allocation at equal 64-world estimator budgets. | Moderate to high local native evaluation cost; high uncertainty because M828 showed a different synthetic estimator did not transfer. No competitive strength inference. |
+| B. Test whether an opponent-action model improves reply-action support on held-out real Macondo replies | Opponent action or reply policy | M563/M565 found static-equity softmax improved held-out likelihood over score softmax, but M570 showed incomplete top-K support and M571 exposed an endgame helper failure. A full-support held-out likelihood diagnostic could isolate model quality without a game panel. | Medium data/replay cost; uncertainty about converting likelihood gains into better replies or strength. Macondo/local data rights and helper readiness constrain collection. |
+| C. Evaluate score-lead-conditioned win-probability utility against spread utility in exact late-game subproblems | Evaluation, utility, and learned value or policy models | The current objective audit and M-750 route identify expected spread vs win probability as a structural objective mismatch. Exact small-bag subproblems can falsify utility choices before engine integration. | Moderate implementation and oracle cost; high potential impact, but exact subproblem coverage may be narrow and outcome utility assumptions need validation. |
+
+## Selection
+
+Select A as M833. M832's preregistered synthetic gate explicitly authorizes a separate fresh-root estimator diagnostic, and the 31.01% aligned improvement plus passed common-mode guard makes the transfer question unusually informative. The experiment is not a bonus retune: keep the exact M832 priority, bonus 4.0, strata, minimum pilot, and 64-world budget. M828 is only a harness and failure-boundary reference; use a fresh root cohort and new world streams. Keep all licensed NWL23 data local, and do not use Macondo, official competitive seeds, or strength claims.
+
+M832 used a scalar proxy for action-vector contrast dispersion; Carpentier & Munos (NeurIPS 2011) supply the adaptive stratified-Monte-Carlo allocation shape, but not a theorem for move-choice regret. The transfer prediction is falsified if the frozen root cohort fails the registered contrast-error and reference-regret gates.

@@ -1,0 +1,101 @@
+{
+  "artifacts": {
+    "capture_log": "M-847_children/capture_worker/capture_progress.jsonl",
+    "cohort_freeze": "M-847_cohort_freeze.json",
+    "comparison_log": "M-847_children/compare_worker/compare_progress.jsonl",
+    "preregistration": "M-847_reachable_transpose_tt_transfer_preregistration.md",
+    "raw_paired_results": "M-847_children/compare_worker/paired_results.json",
+    "supervisor_lifecycle": [
+      "M-847_children/capture_supervisor/lifecycle.jsonl",
+      "M-847_children/compare_supervisor/lifecycle.jsonl"
+    ]
+  },
+  "capture": {
+    "captured_seeds": [
+      8471001,
+      8471002,
+      8471003,
+      8471004,
+      8471005,
+      8471007,
+      8471009,
+      8471010
+    ],
+    "distinct_seeds": 8,
+    "elapsed_seconds": 20.802772199735045,
+    "positions": 8,
+    "positions_sha256": "0bf80b3e3457767c36fb11dc25e9fb0fc422940aa767c32106ca18f8e66b695c",
+    "status": "CAPTURE_TARGET_MET",
+    "supervisor_elapsed_seconds": 24.509892999660224,
+    "supervisor_timed_out": false
+  },
+  "comparison": {
+    "action_equal_pairs": 8,
+    "cohort_sha256": "0bf80b3e3457767c36fb11dc25e9fb0fc422940aa767c32106ca18f8e66b695c",
+    "comparison_supervisor_elapsed_seconds": 18.104558399878442,
+    "comparison_supervisor_timed_out": false,
+    "cpu_clock_diagnostic": "process_time readings were quantized in 0.015625-second increments and one completed treatment call measured 0.0 seconds. The registered geometric CPU ratio is numerically defined by the worker floor but is not reliable evidence; no rerun or alternate aggregation was performed.",
+    "cpu_ticks_seconds_observed": [
+      0.0,
+      0.015625,
+      0.0625,
+      0.34375,
+      0.40625,
+      0.421875,
+      0.453125,
+      0.5,
+      0.671875,
+      1.359375,
+      1.40625,
+      2.09375,
+      2.234375
+    ],
+    "exact_value_equal_pairs": 8,
+    "geometric_wall_ratio_descriptive_only": 0.9931412217583193,
+    "legal_transition_and_tile_invariant_pairs": 8,
+    "node_ratios": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "node_reductions_at_least_10pct": 0,
+    "pairs": 8,
+    "registered_geometric_cpu_ratio": 0.030214670121830725,
+    "results_sha256": "4ab58e654b86bd13a62db882b04ff5a5d4f62a0bd17a81d01c97d5a438b56d42",
+    "status": "TRANSFER_GATE_FAIL",
+    "transpose_symmetric_boards": 0
+  },
+  "experiment_id": "M-847",
+  "interpretation": "On these eight reachable states, all boards were asymmetric under main-diagonal transpose, every node count was identical, and exact values/actions matched. This rejects practical node reuse for the sampled natural bagless stratum; it does not establish the population frequency of symmetric subtrees outside this cohort. CPU data are too coarse to support a speed claim.",
+  "limitations": [
+    "Eight local greedy self-play states; not a general competitive sample.",
+    "The states are bag-empty with at most six combined rack tiles, not ordinary midgame positions.",
+    "CPU timer resolution was too coarse for one small solver call and generated a zero-duration observation.",
+    "No whole-game strength test, Macondo invocation, official seed, cloud processing, or NWL23 transfer."
+  ],
+  "primary_family": "Search structure and endgame solving",
+  "promotion": {
+    "champion_changed": false,
+    "cloud_processing": false,
+    "macondo_invocations": 0,
+    "official_seeds": false,
+    "production_defaults_changed": false,
+    "strength_claim": false
+  },
+  "registered_gate": {
+    "correctness": true,
+    "cpu_gate_adjudication": "UNRELIABLE_CLOCK_RESOLUTION; decision already fails node gate",
+    "minimum_complete_pairs_met": true,
+    "node_reduction_gate": false,
+    "outcome": "FAIL; no follow-on strength test"
+  },
+  "registered_hypothesis": "Naturally reachable bagless endgames contain enough main-diagonal-transposed subtrees for canonical value-TT keys to reduce search work.",
+  "reproduction": "From mitsake/: .venv/Scripts/python.exe scripts/m847_run_supervised.py --phase compare --artifact-dir ../ai-vault-scrabble/AI_Vault/experiments/M-847_children --cohort ../ai-vault-scrabble/AI_Vault/experiments/M-847_children/capture_worker/positions.json --cohort-freeze ../ai-vault-scrabble/AI_Vault/experiments/M-847_cohort_freeze.json (do not rerun: outputs are frozen and the registered cohort is retired).",
+  "status": "TRANSFER_GATE_FAIL",
+  "substantive_family_streak": 2
+}

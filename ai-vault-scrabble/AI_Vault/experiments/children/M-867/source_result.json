@@ -1,0 +1,198 @@
+{
+  "experiment": "M867",
+  "stage": "source_coverage_only",
+  "status": "COVERAGE_GATE_FAIL",
+  "seed_range": [
+    8661001,
+    8661128
+  ],
+  "game_invocations": 256,
+  "treatment_games": 128,
+  "control_games": 128,
+  "treatment_eligible": 10,
+  "control_eligible": 9,
+  "treatment_eligible_rate": 0.078125,
+  "control_eligible_rate": 0.0703125,
+  "gate": {
+    "control_common_cells": 2,
+    "treatment_common_cells": 1,
+    "treatment_minus_control": -1,
+    "pass": false
+  },
+  "coverage_detail": {
+    "treatment_profile_game_counts": {
+      "0": 32,
+      "1": 32,
+      "2": 32,
+      "3": 32
+    },
+    "union_descriptor_cells": {
+      "control": [
+        [
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          2,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          2,
+          1
+        ]
+      ],
+      "treatment": [
+        [
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          2,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          2,
+          1
+        ]
+      ]
+    },
+    "common_descriptor_cells": {
+      "control": [
+        [
+          0,
+          0,
+          2,
+          1
+        ],
+        [
+          1,
+          1,
+          2,
+          1
+        ]
+      ],
+      "treatment": [
+        [
+          1,
+          1,
+          2,
+          1
+        ]
+      ]
+    },
+    "per_profile": {
+      "0": {
+        "eligible": 5,
+        "union_descriptor_cells": [
+          [
+            0,
+            0,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            2,
+            1
+          ]
+        ],
+        "common_descriptor_cells": [
+          [
+            1,
+            1,
+            2,
+            1
+          ]
+        ]
+      },
+      "1": {
+        "eligible": 1,
+        "union_descriptor_cells": [
+          [
+            0,
+            0,
+            1,
+            1
+          ]
+        ],
+        "common_descriptor_cells": []
+      },
+      "2": {
+        "eligible": 3,
+        "union_descriptor_cells": [
+          [
+            0,
+            0,
+            2,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            2,
+            1
+          ]
+        ],
+        "common_descriptor_cells": []
+      },
+      "3": {
+        "eligible": 1,
+        "union_descriptor_cells": [
+          [
+            1,
+            1,
+            2,
+            1
+          ]
+        ],
+        "common_descriptor_cells": []
+      }
+    },
+    "paired_seed_eligibility": {
+      "both_eligible": 5,
+      "treatment_only": 5,
+      "control_only": 4,
+      "neither": 114
+    }
+  },
+  "root_states_saved": false,
+  "values_computed": false,
+  "wall_seconds": 639.5813869996928
+}

@@ -9,7 +9,11 @@ import pytest
 from scrabble_engine.agents import SearchAgent
 from scrabble_engine.board import Board
 from scrabble_engine.game import ENDGAME_DOUBLE, PublicView
-from scrabble_engine.klv2_reader import DEFAULT_KLV2, klv2_leave, lexicon_uses_klv2
+from scrabble_engine.klv2_reader import (
+    configured_klv2_path,
+    klv2_leave,
+    lexicon_uses_klv2,
+)
 from scrabble_engine import native_bridge
 from scrabble_engine.native_bridge import _ensure_trie
 from scrabble_engine.evaluate import leave_value
@@ -20,8 +24,8 @@ pytest.importorskip("scrabble_native")
 
 
 def _skip_without_klv2() -> None:
-    if not DEFAULT_KLV2.is_file():
-        pytest.skip("NWL23.klv2 not vendored")
+    if not configured_klv2_path().is_file():
+        pytest.skip("configured NWL23.klv2 table is not available locally")
 
 
 def test_lexicon_uses_klv2():
@@ -96,6 +100,43 @@ def test_nwl23_search_primes_klv2_before_first_rust_choose(monkeypatch):
     monkeypatch.setenv("SCRABBLE_ENGINE", "rust")
     SearchAgent(seed=1, exact_endgame=False).choose(view)
     assert scrabble_native.nwl23_klv2_loaded()
+
+
+def test_nwl23_rust_search_ensures_trie_once_per_decision(monkeypatch):
+    _skip_without_klv2()
+    lexicon = get_cached_lexicon(str(default_lexicon_path()))
+    view = PublicView(
+        board=Board(),
+        rack=tuple(Tile(ch) for ch in "AEINRST"),
+        unseen=Counter({"E": 5, "S": 3, "O": 2, "L": 2, "D": 2}),
+        opponent_rack_size=7,
+        bag_count=86,
+        scores=(0, 0),
+        player=0,
+        lexicon=lexicon,
+        endgame_mode=ENDGAME_DOUBLE,
+        consecutive_zeros=0,
+    )
+    monkeypatch.setenv("SCRABBLE_ENGINE", "rust")
+    calls = []
+    ensure_trie = native_bridge._ensure_trie
+
+    def counted_ensure(current_lexicon):
+        calls.append(current_lexicon)
+        return ensure_trie(current_lexicon)
+
+    monkeypatch.setattr(native_bridge, "_ensure_trie", counted_ensure)
+    for rollout_depth in (1, 2):
+        calls.clear()
+        SearchAgent(
+            seed=1,
+            candidates=6,
+            trials=1,
+            exact_endgame=False,
+            rollout_depth=rollout_depth,
+            rollout_depth_ms_cap=1000.0,
+        ).choose(view)
+        assert calls == [lexicon]
 
 
 def test_nwl23_search_matches_python_rollout_under_rust_engine(monkeypatch):

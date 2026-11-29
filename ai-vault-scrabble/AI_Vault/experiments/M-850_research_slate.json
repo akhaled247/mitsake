@@ -1,0 +1,44 @@
+{
+  "candidates": [
+    {
+      "cost": "high",
+      "evidence": "M838 toy strategy-fusion witness; M839/M842 exhaustive hidden-world resource stops",
+      "family": "Search structure and endgame solving",
+      "id": "A",
+      "mechanism": "sample hidden worlds and merge decision statistics by observable information-state key",
+      "potential": "high",
+      "selected": true
+    },
+    {
+      "cost": "high",
+      "evidence": "M835 exact conditioning; weak Brier signals in M836/M840",
+      "family": "Belief state, rack inference, and hidden-information modeling",
+      "id": "B",
+      "mechanism": "policy-mixture exchange posterior",
+      "potential": "medium-high",
+      "selected": false
+    },
+    {
+      "cost": "moderate",
+      "evidence": "M780 inconclusive utility transfer; M849 resource/protocol stop",
+      "family": "Evaluation, utility, and learned value or policy models",
+      "id": "C",
+      "mechanism": "memoized exact objective-disagreement oracle",
+      "potential": "medium",
+      "selected": false
+    }
+  ],
+  "cloud_processing_authorized": false,
+  "experiment_id": "M-850",
+  "official_seeds_reserved": false,
+  "primary_family": "Search structure and endgame solving",
+  "production_defaults_changed": false,
+  "selected_candidate": "M851 Scrabble-specific sampled information-set search",
+  "source_references": [
+    "https://eprints.whiterose.ac.uk/id/eprint/75048/1/CowlingPowleyWhitehouse2012.pdf",
+    "https://www.cs.du.edu/~sturtevant/papers/pimc.pdf",
+    "https://github.com/google-deepmind/open_spiel/blob/master/open_spiel/spiel.h",
+    "https://github.com/domino14/macondo"
+  ],
+  "status": "SLATE_COMPLETE_SELECTED_FOR_PREREGISTRATION"
+}

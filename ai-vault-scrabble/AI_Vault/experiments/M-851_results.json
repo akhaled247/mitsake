@@ -1,0 +1,47 @@
+{
+  "amendments": [
+    "M-851_amendment01_test_workdir.md",
+    "M-851_amendment02_absolute_python.md"
+  ],
+  "attempts": {
+    "attempt01": "M-851_children/tier1/: supervisor could not resolve relative Windows interpreter; no child launched",
+    "attempt02": "M-851_children/tier1_attempt02/: focused test suite passed under 30s cap"
+  },
+  "experiment_id": "M-851",
+  "focused_tests": {
+    "evidence": "12 passing cases inferred from 12 pytest progress dots and exit code 0; output omitted pytest summary under configured quiet mode",
+    "failed": 0,
+    "passed": 12,
+    "supervisor_elapsed_seconds": 1.0989214000292122,
+    "timed_out": false
+  },
+  "inputs": {
+    "cloud": false,
+    "macondo": false,
+    "nwl23": false,
+    "official_seeds": false
+  },
+  "limitations": [
+    "Synthetic PublicView objects only; no real legal Scrabble state or game transition was evaluated.",
+    "No complete MCTS traversal or strength/value comparison was implemented.",
+    "Necessary key/sampler primitive only; no Scrabble strategy-fusion transfer claim."
+  ],
+  "next": "M852 slate selected a fresh local Scrabble two-decision ISMCTS transfer diagnostic; see M-852_research_slate.md.",
+  "primary_family": "Search structure and endgame solving",
+  "promotion": {
+    "champion_changed": false,
+    "production_defaults_changed": false,
+    "strength_claim": false
+  },
+  "source_freeze": "M-851_source_freeze_v03.json",
+  "status": "TIER1_PASS",
+  "verified_mechanisms": [
+    "same observable view with differing hidden rack labels maps to the same key and same node object",
+    "changes to own rack, board, score, player, unseen pool, rack/bag sizes, endgame mode or consecutive-zero count change the key",
+    "placed blank encoding remains distinct",
+    "sampled rack and remaining bag conserve public unseen multiset and replay under fixed PRNG",
+    "UCB visits all legal actions before exploitation and shared statistics update",
+    "table rejects conflicting legal action support for an equal key",
+    "public unseen tile count is checked against opponent rack plus bag sizes"
+  ]
+}

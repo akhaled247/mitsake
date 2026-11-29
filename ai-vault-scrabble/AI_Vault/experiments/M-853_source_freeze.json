@@ -1,0 +1,70 @@
+{
+  "cloud": false,
+  "commands": {
+    "capture": [
+      ".venv/Scripts/python.exe",
+      "scripts/m853_run_supervised.py",
+      "--phase",
+      "capture",
+      "--artifact-dir",
+      "../ai-vault-scrabble/AI_Vault/experiments/M-853_children"
+    ],
+    "rollout": [
+      ".venv/Scripts/python.exe",
+      "scripts/m853_run_supervised.py",
+      "--phase",
+      "rollout",
+      "--artifact-dir",
+      "../ai-vault-scrabble/AI_Vault/experiments/M-853_children",
+      "--cohort",
+      "../ai-vault-scrabble/AI_Vault/experiments/M-853_children/capture_worker/positions.json",
+      "--cohort-freeze",
+      "../ai-vault-scrabble/AI_Vault/experiments/M-853_cohort_freeze.json"
+    ]
+  },
+  "experiment_id": "M-853",
+  "frozen_at_utc": "2026-11-22T14:27:56.334179+00:00",
+  "lexicon_sha256": "fe303b9bee29cfe56415913e8c16bdc7c457631297bb1b74d242b16461dd540b",
+  "macondo": false,
+  "official_seeds": false,
+  "preflight": {
+    "game_or_seed_created": false,
+    "python_compile": "PASS",
+    "supervisor_help": "PASS",
+    "worker_help": "PASS"
+  },
+  "primary_family": "Search structure and endgame solving",
+  "production_defaults_changed": false,
+  "resource_limits": {
+    "capture_parent_seconds": 600,
+    "rollout_parent_seconds": 300,
+    "roots": 8,
+    "worker_capture_stop_seconds": 570,
+    "worlds_per_root": 16
+  },
+  "runtime": "3.13.14 (tags/v3.13.14:fd17997, Jun 10 2026, 13:03:48) [MSC v.1944 64 bit (AMD64)]",
+  "seed_range": [
+    8530101,
+    8530132
+  ],
+  "sha256": {
+    "ai-vault-scrabble/AI_Vault/experiments/M-853_scrabble_ismcts_reachable_merge_preregistration.md": "7b867eeb50db65f422943466070b23cf7a9ce536f03cfc79a71ce634aa2e1e74",
+    "ai-vault-scrabble/AI_Vault/experiments/M-853_seed_reservation.json": "483c6d157b21fafcd50d45c563376ce487a5f70567a046ce834d1825d3dcb8f9",
+    "mitsake/lexicons/nwl23.txt": "fe303b9bee29cfe56415913e8c16bdc7c457631297bb1b74d242b16461dd540b",
+    "mitsake/scrabble_engine/agents.py": "12b105683e8b1c0ee126f12970935ceefef613acd8f19d2f7570d182af2ee3e1",
+    "mitsake/scrabble_engine/board.py": "418dbf7b346bc37321d3b7d883c233fb1f8f5961874b16e3bc5844b625630d5b",
+    "mitsake/scrabble_engine/evaluate.py": "aaa145b5650485ad823ea919c128fece1544033eb1c53b6dd27b9b5bc10f58c2",
+    "mitsake/scrabble_engine/game.py": "75db005303611ff73c5ec6bcc47ff34ae7fcd1818c918de0316c36d4e9db408e",
+    "mitsake/scrabble_engine/klv2_reader.py": "45f4f99b3760642e6af9bcb4a60831105a1a0b8e96497c3036ca5ec6bf3dbaf3",
+    "mitsake/scrabble_engine/lexicon.py": "2c7366125387af1aee779e4f392153e4126d158a0a2b90a1cbce62020082d0e0",
+    "mitsake/scrabble_engine/m851_information_set.py": "d4ad8a8c68a1f9be4a5e2cecee35a3abfaf5052ec0cb7ac5e0111403168294a4",
+    "mitsake/scrabble_engine/move_gen_context.py": "a3b0c309748b8208831fea7bf064f542f47393d422c8981a7db3c497946ac8a2",
+    "mitsake/scrabble_engine/moves.py": "8306a58d39e1cc090d46ddec0078e81c67e4e233ec37ac188a3574d8579f5a22",
+    "mitsake/scrabble_engine/rules.py": "d4284c0ae98ebebbe6a230c1cc7c10be33f346cd12859af99a052e146b336f68",
+    "mitsake/scrabble_engine/tiles.py": "84e67115f418dc058b718207ab5c11ba550745a053bf5b90450b6c75e0166c36",
+    "mitsake/scripts/m841_process_watchdog.py": "58642a732a9fb81bba6e78ab43a4dba402290cc29db7bb54e406f04d0b0e3dd1",
+    "mitsake/scripts/m853_ismcts_transfer_worker.py": "18c485cbcf6bb08c0e2de61435f443a366e45e91c1425bebb20ddf3c98814474",
+    "mitsake/scripts/m853_run_supervised.py": "6d6e628c1451c05e74dbdba8749fe9cc1f3cad633f7859956e867f6ab7a07115"
+  },
+  "status": "FROZEN_BEFORE_CAPTURE"
+}

@@ -1,0 +1,82 @@
+{
+  "experiment_id": "M-847",
+  "status": "FROZEN_BEFORE_CAPTURE",
+  "date_utc": "2026-11-22",
+  "primary_family": "Search structure and endgame solving",
+  "classification": "LOCAL_REACHABLE_STATE_TRANSFER_DIAGNOSTIC",
+  "preregistration": "ai-vault-scrabble/AI_Vault/experiments/M-847_reachable_transpose_tt_transfer_preregistration.md",
+  "amendments": [
+    "ai-vault-scrabble/AI_Vault/experiments/M-847_amendment01_no_tt_hit_counter.md"
+  ],
+  "local_seed_reservation": "ai-vault-scrabble/AI_Vault/experiments/M-847_local_seed_reservation.json",
+  "preflight": "ai-vault-scrabble/AI_Vault/experiments/M-847_preflight.json",
+  "capture_command": [
+    ".venv/Scripts/python.exe",
+    "scripts/m847_run_supervised.py",
+    "--phase",
+    "capture",
+    "--artifact-dir",
+    "ai-vault-scrabble/AI_Vault/experiments/M-847_children"
+  ],
+  "compare_command": [
+    ".venv/Scripts/python.exe",
+    "scripts/m847_run_supervised.py",
+    "--phase",
+    "compare",
+    "--artifact-dir",
+    "ai-vault-scrabble/AI_Vault/experiments/M-847_children",
+    "--cohort",
+    "ai-vault-scrabble/AI_Vault/experiments/M-847_children/capture_worker/positions.json",
+    "--cohort-freeze",
+    "ai-vault-scrabble/AI_Vault/experiments/M-847_cohort_freeze.json"
+  ],
+  "resource_limits": {
+    "capture_parent_timeout_seconds": 600,
+    "capture_worker_stops_at_seconds": 570,
+    "comparison_parent_timeout_seconds": 240,
+    "direct_child_only": true
+  },
+  "toolchain": {
+    "rustc": "rustc 1.99.0 (b940084d7 2026-09-28)",
+    "cargo": "cargo 1.99.0 (5f94df478 2026-08-27)",
+    "python": "CPython 3.13.14",
+    "maturin": "1.15.0",
+    "platform": "Windows"
+  },
+  "preflight_summary": {
+    "cargo_test_no_run": "PASS",
+    "m847_focused_rust_test": "PASS, 1 test",
+    "python_compile": "PASS",
+    "maturin_develop": "PASS",
+    "experimental_native_symbol_import": "PASS",
+    "cohort_or_search_invoked": false
+  },
+  "seed_range": [8471001, 8471032],
+  "expected_positions": 8,
+  "official_seeds": false,
+  "macondo_invocations": 0,
+  "external_or_cloud_lexicon": false,
+  "production_defaults_changed": false,
+  "sha256": {
+    "test_binary": "c24e389421441bb54e62e672badcc708a20f0bfb38acd30a0186effedda313f9",
+    "mitsake/scrabble_native/src/endgame.rs": "338ca003e0b56ac4d51d64422207a24eadda5098e11fcb733334be220146eb4c",
+    "mitsake/scrabble_native/src/lib.rs": "a427f546b7c14fa03559700ab08befb7aedd08fd67f9a2d462e4515c97284537",
+    "mitsake/scrabble_native/Cargo.toml": "ec209177ac354406c2f55ee8a5b3bd5ec730772fba66717baf31099308bd099e",
+    "mitsake/scripts/m847_transpose_transfer_worker.py": "bd8a01d1719b47d91087769d813ac920ca9070af78a33866a6bb4c20e143bf6a",
+    "mitsake/scripts/m847_run_supervised.py": "c53288c1b5d05a3099f38f029864d899d08b7c260c4107d94bb5521602243e46",
+    "mitsake/scripts/m841_process_watchdog.py": "58642a732a9fb81bba6e78ab43a4dba402290cc29db7bb54e406f04d0b0e3dd1",
+    "mitsake/scrabble_engine/agents.py": "12b105683e8b1c0ee126f12970935ceefef613acd8f19d2f7570d182af2ee3e1",
+    "mitsake/scrabble_engine/game.py": "75db005303611ff73c5ec6bcc47ff34ae7fcd1818c918de0316c36d4e9db408e",
+    "mitsake/scrabble_engine/lexicon.py": "2c7366125387af1aee779e4f392153e4126d158a0a2b90a1cbce62020082d0e0",
+    "mitsake/scrabble_engine/moves.py": "8306a58d39e1cc090d46ddec0078e81c67e4e233ec37ac188a3574d8579f5a22",
+    "mitsake/scrabble_engine/tiles.py": "84e67115f418dc058b718207ab5c11ba550745a053bf5b90450b6c75e0166c36",
+    "mitsake/scrabble_engine/native_bridge.py": "d90d88d5f9d9658a21d08520a1c8d4197b549db49ff3c4cba22c12d7b00d34a6",
+    "mitsake/pyproject.toml": "41c6379f3d16585bc0181850ed36b9b39c160251e55464debffe360973da23c9",
+    "mitsake/lexicons/nwl23.txt": "fe303b9bee29cfe56415913e8c16bdc7c457631297bb1b74d242b16461dd540b",
+    "mitsake/.venv/Lib/site-packages/scrabble_native/scrabble_native.cp313-win_amd64.pyd": "b548ab5ee3da2d667a9703964f463f57bf3353c36ca9b707a3750def654ba3d4",
+    "ai-vault-scrabble/AI_Vault/experiments/M-847_reachable_transpose_tt_transfer_preregistration.md": "55d4627d6d35c56b875058c613d82d88a6d2dd18817403d4964b745ea24e6a4a",
+    "ai-vault-scrabble/AI_Vault/experiments/M-847_amendment01_no_tt_hit_counter.md": "5fc8b48c5a89536e700b782a9268cb7a453fccf02a6fcb47307e6184464830ad",
+    "ai-vault-scrabble/AI_Vault/experiments/M-847_local_seed_reservation.json": "f9ce45ebfcbb674750aa35128b73fc64c518678a23f80c100f6c4fb22a1ad17f",
+    "ai-vault-scrabble/AI_Vault/experiments/M-847_preflight.json": "915bdcef03484118b7d08d4e0a96b529c81778b152b62e94ca3dc08e7dbd6bce"
+  }
+}

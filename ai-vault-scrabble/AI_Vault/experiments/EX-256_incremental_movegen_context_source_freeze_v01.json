@@ -1,0 +1,31 @@
+﻿{
+  "experiment_id": "EX-256",
+  "hypothesis": "Incrementally updating child-board move-generation anchors and lane indexes exactly matches full reconstruction while reducing context construction cost.",
+  "status": "frozen-before-test-and-timing",
+  "git_head": "be53272",
+  "worktree_dirty": true,
+  "runtime": {
+    "rustc": "rustc 1.99.0 (b940084d7 2026-09-28)",
+    "cargo": "cargo 1.99.0 (5f94df478 2026-08-27)",
+    "os": "Windows"
+  },
+  "source_hashes_sha256": {
+    "mitsake/scrabble_native/Cargo.toml": "EC209177AC354406C2F55EE8A5B3BD5EC730772FBA66717BAF31099308BD099E",
+    "mitsake/scrabble_native/src/movegen.rs": "094E37E4B6E1C0E1A28D7A0990216E127168D23F3F9C7D6ADC12721461A28A7A",
+    "ai-vault-scrabble/AI_Vault/experiments/EX-256_incremental_movegen_context_preregistration.md": "9A61FA4758E8063AC5C3B976C2C66579634328D794B2257E162CEC14C9BAB5A6"
+  },
+  "commands": [
+    "cargo test --lib incremental_ -- --nocapture",
+    "cargo test --release --lib benchmark_incremental_child_context_construction -- --ignored --nocapture"
+  ],
+  "budget": {
+    "fixture_count": 3,
+    "timing_operations_per_arm_fixture_repeat": 10000,
+    "timing_repeats": 3,
+    "timing_batch_wall_cap_seconds": 60,
+    "official_game_seeds": 0
+  },
+  "primary_metric": "geometric mean of the three per-fixture median incremental/full timing ratios",
+  "advancement_gate": "all exact context and move-output parity checks pass; aggregate geometric mean ratio <= 0.85",
+  "production_default_change": false
+}

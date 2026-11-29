@@ -1,0 +1,52 @@
+﻿{
+    "experiment_id":  "M-758",
+    "status":  "COMPLETED_INVALID_PROTOCOL_ALL_SEEDS_RETIRED",
+    "seed_range_inclusive":  [
+                                 20297196,
+                                 20297197
+                             ],
+    "cluster_seeds":  [
+                          20297196,
+                          20297197
+                      ],
+    "arms":  [
+                 "uniform8_parallel",
+                 "paired8_parallel"
+             ],
+    "games_per_arm_seed_cell":  2,
+    "scheduled_games":  8,
+    "paired_seed_reuse_within_experiment":  true,
+    "one_shot_per_arm_seed_cell":  true,
+    "official_macondo_seeds_only":  true,
+    "validated_with":  "mitsake/scrabble_engine/benchmark_seeds.py",
+    "seed_validation":  {
+                            "20297196":  null,
+                            "20297197":  null
+                        },
+    "source_freeze":  "M-758_source_freeze.json",
+    "preregistration":  "M-758_parallel_paired_halving_preregistration.md",
+    "collector":  "mitsake/scripts/m758_run_cluster.py",
+    "scheduled_arm_seed_cells":  [
+                                     "uniform8_parallel/20297196",
+                                     "paired8_parallel/20297196",
+                                     "paired8_parallel/20297197",
+                                     "uniform8_parallel/20297197"
+                                 ],
+    "completed_arm_seed_cells":  [
+                                     "uniform8_parallel/20297196",
+                                     "paired8_parallel/20297196",
+                                     "paired8_parallel/20297197",
+                                     "uniform8_parallel/20297197"
+                                 ],
+    "invoked_arm_seed_cells":  [
+                                   "uniform8_parallel/20297196",
+                                   "paired8_parallel/20297196",
+                                   "paired8_parallel/20297197",
+                                   "uniform8_parallel/20297197"
+                               ],
+    "retired_seed_values":  [
+                                20297196,
+                                20297197
+                            ],
+    "next_fresh_macondo_seed_after_block":  20297198
+}

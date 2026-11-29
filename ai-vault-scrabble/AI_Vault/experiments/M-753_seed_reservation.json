@@ -1,0 +1,40 @@
+{
+  "experiment_id": "M-753",
+  "status": "FRAME_RETIRED_AFTER_FIRST_CLUSTER",
+  "seed_range_inclusive": [
+    20297180,
+    20297183
+  ],
+  "cluster_seeds": [
+    20297180,
+    20297181,
+    20297182,
+    20297183
+  ],
+  "games_per_cluster": 2,
+  "scheduled_games": 8,
+  "seat_swap_pairs": true,
+  "preserve_agent_racks": true,
+  "one_shot": true,
+  "fault_containment": "Each cluster has an independent collector process and durable turn/log artifacts. A failed cluster is retired without retry; later preregistered clusters may proceed.",
+  "retire_entire_reserved_frame_after_first_invocation": true,
+  "official_macondo_seeds_only": true,
+  "next_fresh_macondo_seed_after_frame_retirement": 20297184,
+  "source_freeze": "M-753_source_freeze.json",
+  "preregistration": "M-753_parallel_simming_exploratory_preregistration.md",
+  "collector": "mitsake/scripts/m753_run_cluster.py",
+  "collector_sha256": "84F5CF5995738F4E80730D13DECDA6C75E184777C794B92D7A01628B38248647",
+  "invoked_clusters": [
+    20297180
+  ],
+  "completed_clusters": [
+    20297180
+  ],
+  "unused_seeds_retired": [
+    20297181,
+    20297182,
+    20297183
+  ],
+  "retirement_reason": "Frozen preregistration requires retiring the entire one-shot block after first cluster invocation; no retries or replacements.",
+  "next_fresh_macondo_seed": 20297184
+}

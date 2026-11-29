@@ -1,0 +1,2301 @@
+{
+  "experiment": "EX-251",
+  "classification": "local synthetic runtime diagnostic; no strength evidence",
+  "environment": {
+    "python": "3.13.14 (tags/v3.13.14:fd17997, Jun 10 2026, 13:03:48) [MSC v.1944 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26200-SP0"
+  },
+  "protocol": {
+    "words": [
+      "AT",
+      "TA",
+      "AA",
+      "ATE",
+      "EAT",
+      "TEA",
+      "HAT",
+      "CAT",
+      "ACT",
+      "THE",
+      "HER",
+      "HI"
+    ],
+    "seed_start": 251001,
+    "seed_end": 251256,
+    "eligible_positions": 32,
+    "accepted_seeds": [
+      251005,
+      251007,
+      251011,
+      251012,
+      251016,
+      251017,
+      251020,
+      251022,
+      251024,
+      251026,
+      251027,
+      251029,
+      251031,
+      251032,
+      251034,
+      251038,
+      251039,
+      251040,
+      251045,
+      251046,
+      251048,
+      251050,
+      251051,
+      251054,
+      251055,
+      251063,
+      251064,
+      251065,
+      251066,
+      251069,
+      251073,
+      251074
+    ],
+    "rejected_seeds_scanned": [
+      251001,
+      251002,
+      251003,
+      251004,
+      251006,
+      251008,
+      251009,
+      251010,
+      251013,
+      251014,
+      251015,
+      251018,
+      251019,
+      251021,
+      251023,
+      251025,
+      251028,
+      251030,
+      251033,
+      251035,
+      251036,
+      251037,
+      251041,
+      251042,
+      251043,
+      251044,
+      251047,
+      251049,
+      251052,
+      251053,
+      251056,
+      251057,
+      251058,
+      251059,
+      251060,
+      251061,
+      251062,
+      251067,
+      251068,
+      251070,
+      251071,
+      251072
+    ],
+    "repetitions_per_position": 3,
+    "bootstrap_seed": 251,
+    "bootstrap_replicates": 20000
+  },
+  "summary": {
+    "positions": 32,
+    "paired_calls": 96,
+    "geomean_treatment_control_wall_ratio": 0.7834790290784505,
+    "position_cluster_bootstrap_95_ci": [
+      0.7670916019026932,
+      0.7991296766794538
+    ],
+    "median_control_ms": 90.4248,
+    "median_treatment_ms": 76.45595,
+    "invalid_pairs": 0,
+    "positions_passing_cache_reuse": 32,
+    "validity_gate_pass": true,
+    "speed_gate_pass": true
+  },
+  "positions_data": [
+    {
+      "seed": 251005,
+      "legal_root_count": 12,
+      "fingerprint": "7927b52794d9b39e46879d34954617ecad8f5650632918dd8e7b5f0ea64d65c4",
+      "repetitions": [
+        {
+          "control": {
+            "wall_ns": 119800700,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=6, letter='H', is_blank=True), Placement(row=7, col=7, letter='I', is_blank=False)), score=2, words=('HI',), main_word='HI', direction='H', row=7, col=6, exchange=())",
+            "full_trials": 96,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          },
+          "treatment": {
+            "wall_ns": 93476500,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=6, letter='H', is_blank=True), Placement(row=7, col=7, letter='I', is_blank=False)), score=2, words=('HI',), main_word='HI', direction='H', row=7, col=6, exchange=())",
+            "full_trials": 96,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 81,
+            "contexts_reused": 111
+          }
+        },
+        {
+          "treatment": {
+            "wall_ns": 91873600,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=6, letter='H', is_blank=True), Placement(row=7, col=7, letter='I', is_blank=False)), score=2, words=('HI',), main_word='HI', direction='H', row=7, col=6, exchange=())",
+            "full_trials": 96,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 81,
+            "contexts_reused": 111
+          },
+          "control": {
+            "wall_ns": 121960900,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=6, letter='H', is_blank=True), Placement(row=7, col=7, letter='I', is_blank=False)), score=2, words=('HI',), main_word='HI', direction='H', row=7, col=6, exchange=())",
+            "full_trials": 96,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          }
+        },
+        {
+          "control": {
+            "wall_ns": 118242700,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=6, letter='H', is_blank=True), Placement(row=7, col=7, letter='I', is_blank=False)), score=2, words=('HI',), main_word='HI', direction='H', row=7, col=6, exchange=())",
+            "full_trials": 96,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          },
+          "treatment": {
+            "wall_ns": 101669700,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=6, letter='H', is_blank=True), Placement(row=7, col=7, letter='I', is_blank=False)), score=2, words=('HI',), main_word='HI', direction='H', row=7, col=6, exchange=())",
+            "full_trials": 96,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 81,
+            "contexts_reused": 111
+          }
+        }
+      ],
+      "position_geomean_ratio": 0.7965446682913532
+    },
+    {
+      "seed": 251007,
+      "legal_root_count": 8,
+      "fingerprint": "da8ff76aebadf1ee36d2c617105de2c2c9bd1e2856ba99a1c8908cfd7e069b53",
+      "repetitions": [
+        {
+          "treatment": {
+            "wall_ns": 70737500,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=6, letter='T', is_blank=False), Placement(row=7, col=7, letter='A', is_blank=False)), score=4, words=('TA',), main_word='TA', direction='H', row=7, col=6, exchange=())",
+            "full_trials": 64,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 57,
+            "contexts_reused": 71
+          },
+          "control": {
+            "wall_ns": 80960400,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=6, letter='T', is_blank=False), Placement(row=7, col=7, letter='A', is_blank=False)), score=4, words=('TA',), main_word='TA', direction='H', row=7, col=6, exchange=())",
+            "full_trials": 64,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          }
+        },
+        {
+          "control": {
+            "wall_ns": 84636900,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=6, letter='T', is_blank=False), Placement(row=7, col=7, letter='A', is_blank=False)), score=4, words=('TA',), main_word='TA', direction='H', row=7, col=6, exchange=())",
+            "full_trials": 64,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          },
+          "treatment": {
+            "wall_ns": 69730000,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=6, letter='T', is_blank=False), Placement(row=7, col=7, letter='A', is_blank=False)), score=4, words=('TA',), main_word='TA', direction='H', row=7, col=6, exchange=())",
+            "full_trials": 64,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 57,
+            "contexts_reused": 71
+          }
+        },
+        {
+          "treatment": {
+            "wall_ns": 69075900,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=6, letter='T', is_blank=False), Placement(row=7, col=7, letter='A', is_blank=False)), score=4, words=('TA',), main_word='TA', direction='H', row=7, col=6, exchange=())",
+            "full_trials": 64,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 57,
+            "contexts_reused": 71
+          },
+          "control": {
+            "wall_ns": 82450200,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=6, letter='T', is_blank=False), Placement(row=7, col=7, letter='A', is_blank=False)), score=4, words=('TA',), main_word='TA', direction='H', row=7, col=6, exchange=())",
+            "full_trials": 64,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          }
+        }
+      ],
+      "position_geomean_ratio": 0.8448713940088122
+    },
+    {
+      "seed": 251011,
+      "legal_root_count": 8,
+      "fingerprint": "94a5de6497e21ba01d5706e61089ddf71478d3b5efcc93c3e35f237efdd15ac0",
+      "repetitions": [
+        {
+          "control": {
+            "wall_ns": 89453600,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=6, letter='T', is_blank=False), Placement(row=7, col=7, letter='A', is_blank=False)), score=4, words=('TA',), main_word='TA', direction='H', row=7, col=6, exchange=())",
+            "full_trials": 64,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          },
+          "treatment": {
+            "wall_ns": 78536500,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=6, letter='T', is_blank=False), Placement(row=7, col=7, letter='A', is_blank=False)), score=4, words=('TA',), main_word='TA', direction='H', row=7, col=6, exchange=())",
+            "full_trials": 64,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 55,
+            "contexts_reused": 73
+          }
+        },
+        {
+          "treatment": {
+            "wall_ns": 77137500,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=6, letter='T', is_blank=False), Placement(row=7, col=7, letter='A', is_blank=False)), score=4, words=('TA',), main_word='TA', direction='H', row=7, col=6, exchange=())",
+            "full_trials": 64,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 55,
+            "contexts_reused": 73
+          },
+          "control": {
+            "wall_ns": 88737900,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=6, letter='T', is_blank=False), Placement(row=7, col=7, letter='A', is_blank=False)), score=4, words=('TA',), main_word='TA', direction='H', row=7, col=6, exchange=())",
+            "full_trials": 64,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          }
+        },
+        {
+          "control": {
+            "wall_ns": 88013200,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=6, letter='T', is_blank=False), Placement(row=7, col=7, letter='A', is_blank=False)), score=4, words=('TA',), main_word='TA', direction='H', row=7, col=6, exchange=())",
+            "full_trials": 64,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          },
+          "treatment": {
+            "wall_ns": 72275300,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=6, letter='T', is_blank=False), Placement(row=7, col=7, letter='A', is_blank=False)), score=4, words=('TA',), main_word='TA', direction='H', row=7, col=6, exchange=())",
+            "full_trials": 64,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 55,
+            "contexts_reused": 73
+          }
+        }
+      ],
+      "position_geomean_ratio": 0.8557706901720589
+    },
+    {
+      "seed": 251012,
+      "legal_root_count": 4,
+      "fingerprint": "c4499638f417d1d46ab7660798b859597bf25fa8d57ab6a70836c59d0f977725",
+      "repetitions": [
+        {
+          "treatment": {
+            "wall_ns": 33172100,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=7, letter='H', is_blank=False), Placement(row=8, col=7, letter='I', is_blank=False)), score=10, words=('HI',), main_word='HI', direction='V', row=7, col=7, exchange=())",
+            "full_trials": 32,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 22,
+            "contexts_reused": 42
+          },
+          "control": {
+            "wall_ns": 46804900,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=7, letter='H', is_blank=False), Placement(row=8, col=7, letter='I', is_blank=False)), score=10, words=('HI',), main_word='HI', direction='V', row=7, col=7, exchange=())",
+            "full_trials": 32,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          }
+        },
+        {
+          "control": {
+            "wall_ns": 42029700,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=7, letter='H', is_blank=False), Placement(row=8, col=7, letter='I', is_blank=False)), score=10, words=('HI',), main_word='HI', direction='V', row=7, col=7, exchange=())",
+            "full_trials": 32,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          },
+          "treatment": {
+            "wall_ns": 33780900,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=7, letter='H', is_blank=False), Placement(row=8, col=7, letter='I', is_blank=False)), score=10, words=('HI',), main_word='HI', direction='V', row=7, col=7, exchange=())",
+            "full_trials": 32,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 22,
+            "contexts_reused": 42
+          }
+        },
+        {
+          "treatment": {
+            "wall_ns": 34054500,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=7, letter='H', is_blank=False), Placement(row=8, col=7, letter='I', is_blank=False)), score=10, words=('HI',), main_word='HI', direction='V', row=7, col=7, exchange=())",
+            "full_trials": 32,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 22,
+            "contexts_reused": 42
+          },
+          "control": {
+            "wall_ns": 45333100,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=7, letter='H', is_blank=False), Placement(row=8, col=7, letter='I', is_blank=False)), score=10, words=('HI',), main_word='HI', direction='V', row=7, col=7, exchange=())",
+            "full_trials": 32,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          }
+        }
+      ],
+      "position_geomean_ratio": 0.7535612421608113
+    },
+    {
+      "seed": 251016,
+      "legal_root_count": 4,
+      "fingerprint": "d2285622fd9a652000fd09e7c05db3517a42cc7d4eb14ee550af0455e19735a3",
+      "repetitions": [
+        {
+          "control": {
+            "wall_ns": 47932800,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=7, letter='A', is_blank=False), Placement(row=7, col=8, letter='A', is_blank=False)), score=4, words=('AA',), main_word='AA', direction='H', row=7, col=7, exchange=())",
+            "full_trials": 32,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          },
+          "treatment": {
+            "wall_ns": 35015500,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=7, letter='A', is_blank=False), Placement(row=7, col=8, letter='A', is_blank=False)), score=4, words=('AA',), main_word='AA', direction='H', row=7, col=7, exchange=())",
+            "full_trials": 32,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 20,
+            "contexts_reused": 44
+          }
+        },
+        {
+          "treatment": {
+            "wall_ns": 33586100,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=7, letter='A', is_blank=False), Placement(row=7, col=8, letter='A', is_blank=False)), score=4, words=('AA',), main_word='AA', direction='H', row=7, col=7, exchange=())",
+            "full_trials": 32,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 20,
+            "contexts_reused": 44
+          },
+          "control": {
+            "wall_ns": 46351800,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=7, letter='A', is_blank=False), Placement(row=7, col=8, letter='A', is_blank=False)), score=4, words=('AA',), main_word='AA', direction='H', row=7, col=7, exchange=())",
+            "full_trials": 32,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          }
+        },
+        {
+          "control": {
+            "wall_ns": 43745400,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=7, letter='A', is_blank=False), Placement(row=7, col=8, letter='A', is_blank=False)), score=4, words=('AA',), main_word='AA', direction='H', row=7, col=7, exchange=())",
+            "full_trials": 32,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          },
+          "treatment": {
+            "wall_ns": 34859500,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=7, letter='A', is_blank=False), Placement(row=7, col=8, letter='A', is_blank=False)), score=4, words=('AA',), main_word='AA', direction='H', row=7, col=7, exchange=())",
+            "full_trials": 32,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 20,
+            "contexts_reused": 44
+          }
+        }
+      ],
+      "position_geomean_ratio": 0.7499571025111076
+    },
+    {
+      "seed": 251017,
+      "legal_root_count": 4,
+      "fingerprint": "bf1f28a5b9e8cd4764225093ead7f542e26fbcc0de17d35d3ad685b6be08493c",
+      "repetitions": [
+        {
+          "treatment": {
+            "wall_ns": 31433200,
+            "move": "Move(kind='play', placements=(Placement(row=6, col=7, letter='H', is_blank=False), Placement(row=7, col=7, letter='I', is_blank=False)), score=10, words=('HI',), main_word='HI', direction='V', row=6, col=7, exchange=())",
+            "full_trials": 32,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 21,
+            "contexts_reused": 43
+          },
+          "control": {
+            "wall_ns": 41973100,
+            "move": "Move(kind='play', placements=(Placement(row=6, col=7, letter='H', is_blank=False), Placement(row=7, col=7, letter='I', is_blank=False)), score=10, words=('HI',), main_word='HI', direction='V', row=6, col=7, exchange=())",
+            "full_trials": 32,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          }
+        },
+        {
+          "control": {
+            "wall_ns": 44998800,
+            "move": "Move(kind='play', placements=(Placement(row=6, col=7, letter='H', is_blank=False), Placement(row=7, col=7, letter='I', is_blank=False)), score=10, words=('HI',), main_word='HI', direction='V', row=6, col=7, exchange=())",
+            "full_trials": 32,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          },
+          "treatment": {
+            "wall_ns": 33608300,
+            "move": "Move(kind='play', placements=(Placement(row=6, col=7, letter='H', is_blank=False), Placement(row=7, col=7, letter='I', is_blank=False)), score=10, words=('HI',), main_word='HI', direction='V', row=6, col=7, exchange=())",
+            "full_trials": 32,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 21,
+            "contexts_reused": 43
+          }
+        },
+        {
+          "treatment": {
+            "wall_ns": 35518400,
+            "move": "Move(kind='play', placements=(Placement(row=6, col=7, letter='H', is_blank=False), Placement(row=7, col=7, letter='I', is_blank=False)), score=10, words=('HI',), main_word='HI', direction='V', row=6, col=7, exchange=())",
+            "full_trials": 32,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 21,
+            "contexts_reused": 43
+          },
+          "control": {
+            "wall_ns": 52631100,
+            "move": "Move(kind='play', placements=(Placement(row=6, col=7, letter='H', is_blank=False), Placement(row=7, col=7, letter='I', is_blank=False)), score=10, words=('HI',), main_word='HI', direction='V', row=6, col=7, exchange=())",
+            "full_trials": 32,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          }
+        }
+      ],
+      "position_geomean_ratio": 0.7226999696888237
+    },
+    {
+      "seed": 251020,
+      "legal_root_count": 12,
+      "fingerprint": "1088073ada60c43be9cc1ba9ddd0da31ef11500e451c0da673d888c61ac8e8f1",
+      "repetitions": [
+        {
+          "control": {
+            "wall_ns": 131223300,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=7, letter='H', is_blank=False), Placement(row=8, col=7, letter='I', is_blank=False)), score=10, words=('HI',), main_word='HI', direction='V', row=7, col=7, exchange=())",
+            "full_trials": 96,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          },
+          "treatment": {
+            "wall_ns": 93878900,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=7, letter='H', is_blank=False), Placement(row=8, col=7, letter='I', is_blank=False)), score=10, words=('HI',), main_word='HI', direction='V', row=7, col=7, exchange=())",
+            "full_trials": 96,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 58,
+            "contexts_reused": 134
+          }
+        },
+        {
+          "treatment": {
+            "wall_ns": 103546100,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=7, letter='H', is_blank=False), Placement(row=8, col=7, letter='I', is_blank=False)), score=10, words=('HI',), main_word='HI', direction='V', row=7, col=7, exchange=())",
+            "full_trials": 96,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 58,
+            "contexts_reused": 134
+          },
+          "control": {
+            "wall_ns": 158585600,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=7, letter='H', is_blank=False), Placement(row=8, col=7, letter='I', is_blank=False)), score=10, words=('HI',), main_word='HI', direction='V', row=7, col=7, exchange=())",
+            "full_trials": 96,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          }
+        },
+        {
+          "control": {
+            "wall_ns": 150920400,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=7, letter='H', is_blank=False), Placement(row=8, col=7, letter='I', is_blank=False)), score=10, words=('HI',), main_word='HI', direction='V', row=7, col=7, exchange=())",
+            "full_trials": 96,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          },
+          "treatment": {
+            "wall_ns": 99204100,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=7, letter='H', is_blank=False), Placement(row=8, col=7, letter='I', is_blank=False)), score=10, words=('HI',), main_word='HI', direction='V', row=7, col=7, exchange=())",
+            "full_trials": 96,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 58,
+            "contexts_reused": 134
+          }
+        }
+      ],
+      "position_geomean_ratio": 0.6746360881987153
+    },
+    {
+      "seed": 251022,
+      "legal_root_count": 42,
+      "fingerprint": "51737e709050aeb258da0cc750b5c51903cd96af295b3020033590788a3835d1",
+      "repetitions": [
+        {
+          "treatment": {
+            "wall_ns": 105004300,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=6, letter='H', is_blank=False), Placement(row=7, col=7, letter='A', is_blank=False), Placement(row=7, col=8, letter='T', is_blank=False)), score=12, words=('HAT',), main_word='HAT', direction='H', row=7, col=6, exchange=())",
+            "full_trials": 96,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 66,
+            "contexts_reused": 126
+          },
+          "control": {
+            "wall_ns": 131732200,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=6, letter='H', is_blank=False), Placement(row=7, col=7, letter='A', is_blank=False), Placement(row=7, col=8, letter='T', is_blank=False)), score=12, words=('HAT',), main_word='HAT', direction='H', row=7, col=6, exchange=())",
+            "full_trials": 96,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          }
+        },
+        {
+          "control": {
+            "wall_ns": 140786300,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=6, letter='H', is_blank=False), Placement(row=7, col=7, letter='A', is_blank=False), Placement(row=7, col=8, letter='T', is_blank=False)), score=12, words=('HAT',), main_word='HAT', direction='H', row=7, col=6, exchange=())",
+            "full_trials": 96,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          },
+          "treatment": {
+            "wall_ns": 108724100,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=6, letter='H', is_blank=False), Placement(row=7, col=7, letter='A', is_blank=False), Placement(row=7, col=8, letter='T', is_blank=False)), score=12, words=('HAT',), main_word='HAT', direction='H', row=7, col=6, exchange=())",
+            "full_trials": 96,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 66,
+            "contexts_reused": 126
+          }
+        },
+        {
+          "treatment": {
+            "wall_ns": 110619200,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=6, letter='H', is_blank=False), Placement(row=7, col=7, letter='A', is_blank=False), Placement(row=7, col=8, letter='T', is_blank=False)), score=12, words=('HAT',), main_word='HAT', direction='H', row=7, col=6, exchange=())",
+            "full_trials": 96,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 66,
+            "contexts_reused": 126
+          },
+          "control": {
+            "wall_ns": 146352100,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=6, letter='H', is_blank=False), Placement(row=7, col=7, letter='A', is_blank=False), Placement(row=7, col=8, letter='T', is_blank=False)), score=12, words=('HAT',), main_word='HAT', direction='H', row=7, col=6, exchange=())",
+            "full_trials": 96,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          }
+        }
+      ],
+      "position_geomean_ratio": 0.7748852128832507
+    },
+    {
+      "seed": 251024,
+      "legal_root_count": 56,
+      "fingerprint": "4f16ae1d2f2846ff2d75017258dcecd72ba5f4c6986eb1c60f88c8a7248db865",
+      "repetitions": [
+        {
+          "control": {
+            "wall_ns": 196558100,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=6, letter='T', is_blank=True), Placement(row=7, col=7, letter='H', is_blank=False), Placement(row=7, col=8, letter='E', is_blank=False)), score=10, words=('THE',), main_word='THE', direction='H', row=7, col=6, exchange=())",
+            "full_trials": 144,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          },
+          "treatment": {
+            "wall_ns": 172243700,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=6, letter='T', is_blank=True), Placement(row=7, col=7, letter='H', is_blank=False), Placement(row=7, col=8, letter='E', is_blank=False)), score=10, words=('THE',), main_word='THE', direction='H', row=7, col=6, exchange=())",
+            "full_trials": 144,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 95,
+            "contexts_reused": 193
+          }
+        },
+        {
+          "treatment": {
+            "wall_ns": 145781100,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=6, letter='T', is_blank=True), Placement(row=7, col=7, letter='H', is_blank=False), Placement(row=7, col=8, letter='E', is_blank=False)), score=10, words=('THE',), main_word='THE', direction='H', row=7, col=6, exchange=())",
+            "full_trials": 144,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 95,
+            "contexts_reused": 193
+          },
+          "control": {
+            "wall_ns": 201358700,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=6, letter='T', is_blank=True), Placement(row=7, col=7, letter='H', is_blank=False), Placement(row=7, col=8, letter='E', is_blank=False)), score=10, words=('THE',), main_word='THE', direction='H', row=7, col=6, exchange=())",
+            "full_trials": 144,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          }
+        },
+        {
+          "control": {
+            "wall_ns": 212631600,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=6, letter='T', is_blank=True), Placement(row=7, col=7, letter='H', is_blank=False), Placement(row=7, col=8, letter='E', is_blank=False)), score=10, words=('THE',), main_word='THE', direction='H', row=7, col=6, exchange=())",
+            "full_trials": 144,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          },
+          "treatment": {
+            "wall_ns": 157504500,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=6, letter='T', is_blank=True), Placement(row=7, col=7, letter='H', is_blank=False), Placement(row=7, col=8, letter='E', is_blank=False)), score=10, words=('THE',), main_word='THE', direction='H', row=7, col=6, exchange=())",
+            "full_trials": 144,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 95,
+            "contexts_reused": 193
+          }
+        }
+      ],
+      "position_geomean_ratio": 0.7774684866667252
+    },
+    {
+      "seed": 251026,
+      "legal_root_count": 162,
+      "fingerprint": "5406ab8c3144edfd08b90191b229f9ce22cf83953b998dec8442e5ef7114ca50",
+      "repetitions": [
+        {
+          "treatment": {
+            "wall_ns": 204795000,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=7, letter='T', is_blank=False), Placement(row=8, col=7, letter='A', is_blank=False)), score=4, words=('TA',), main_word='TA', direction='V', row=7, col=7, exchange=())",
+            "full_trials": 128,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 99,
+            "contexts_reused": 157
+          },
+          "control": {
+            "wall_ns": 263574900,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=7, letter='T', is_blank=False), Placement(row=8, col=7, letter='A', is_blank=False)), score=4, words=('TA',), main_word='TA', direction='V', row=7, col=7, exchange=())",
+            "full_trials": 128,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          }
+        },
+        {
+          "control": {
+            "wall_ns": 255147100,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=7, letter='T', is_blank=False), Placement(row=8, col=7, letter='A', is_blank=False)), score=4, words=('TA',), main_word='TA', direction='V', row=7, col=7, exchange=())",
+            "full_trials": 128,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          },
+          "treatment": {
+            "wall_ns": 206682600,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=7, letter='T', is_blank=False), Placement(row=8, col=7, letter='A', is_blank=False)), score=4, words=('TA',), main_word='TA', direction='V', row=7, col=7, exchange=())",
+            "full_trials": 128,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 99,
+            "contexts_reused": 157
+          }
+        },
+        {
+          "treatment": {
+            "wall_ns": 208965800,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=7, letter='T', is_blank=False), Placement(row=8, col=7, letter='A', is_blank=False)), score=4, words=('TA',), main_word='TA', direction='V', row=7, col=7, exchange=())",
+            "full_trials": 128,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 99,
+            "contexts_reused": 157
+          },
+          "control": {
+            "wall_ns": 237284000,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=7, letter='T', is_blank=False), Placement(row=8, col=7, letter='A', is_blank=False)), score=4, words=('TA',), main_word='TA', direction='V', row=7, col=7, exchange=())",
+            "full_trials": 128,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          }
+        }
+      ],
+      "position_geomean_ratio": 0.8214449156411223
+    },
+    {
+      "seed": 251027,
+      "legal_root_count": 26,
+      "fingerprint": "3873d4c1a5ead1e6c87fed0f4250466469b06fe08f2add1738428de6d55226df",
+      "repetitions": [
+        {
+          "control": {
+            "wall_ns": 201523600,
+            "move": "Move(kind='play', placements=(Placement(row=6, col=7, letter='E', is_blank=False), Placement(row=7, col=7, letter='A', is_blank=False), Placement(row=8, col=7, letter='T', is_blank=False)), score=6, words=('EAT',), main_word='EAT', direction='V', row=6, col=7, exchange=())",
+            "full_trials": 160,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          },
+          "treatment": {
+            "wall_ns": 159735600,
+            "move": "Move(kind='play', placements=(Placement(row=6, col=7, letter='E', is_blank=False), Placement(row=7, col=7, letter='A', is_blank=False), Placement(row=8, col=7, letter='T', is_blank=False)), score=6, words=('EAT',), main_word='EAT', direction='V', row=6, col=7, exchange=())",
+            "full_trials": 160,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 117,
+            "contexts_reused": 203
+          }
+        },
+        {
+          "treatment": {
+            "wall_ns": 166436000,
+            "move": "Move(kind='play', placements=(Placement(row=6, col=7, letter='E', is_blank=False), Placement(row=7, col=7, letter='A', is_blank=False), Placement(row=8, col=7, letter='T', is_blank=False)), score=6, words=('EAT',), main_word='EAT', direction='V', row=6, col=7, exchange=())",
+            "full_trials": 160,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 117,
+            "contexts_reused": 203
+          },
+          "control": {
+            "wall_ns": 233843400,
+            "move": "Move(kind='play', placements=(Placement(row=6, col=7, letter='E', is_blank=False), Placement(row=7, col=7, letter='A', is_blank=False), Placement(row=8, col=7, letter='T', is_blank=False)), score=6, words=('EAT',), main_word='EAT', direction='V', row=6, col=7, exchange=())",
+            "full_trials": 160,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          }
+        },
+        {
+          "control": {
+            "wall_ns": 212076700,
+            "move": "Move(kind='play', placements=(Placement(row=6, col=7, letter='E', is_blank=False), Placement(row=7, col=7, letter='A', is_blank=False), Placement(row=8, col=7, letter='T', is_blank=False)), score=6, words=('EAT',), main_word='EAT', direction='V', row=6, col=7, exchange=())",
+            "full_trials": 160,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          },
+          "treatment": {
+            "wall_ns": 163301700,
+            "move": "Move(kind='play', placements=(Placement(row=6, col=7, letter='E', is_blank=False), Placement(row=7, col=7, letter='A', is_blank=False), Placement(row=8, col=7, letter='T', is_blank=False)), score=6, words=('EAT',), main_word='EAT', direction='V', row=6, col=7, exchange=())",
+            "full_trials": 160,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 117,
+            "contexts_reused": 203
+          }
+        }
+      ],
+      "position_geomean_ratio": 0.7573533814148754
+    },
+    {
+      "seed": 251029,
+      "legal_root_count": 4,
+      "fingerprint": "f49c3bed22422b77af424670c0ee944863072c5759cc32d0444ea2f98908a366",
+      "repetitions": [
+        {
+          "treatment": {
+            "wall_ns": 36568500,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=6, letter='A', is_blank=False), Placement(row=7, col=7, letter='A', is_blank=False)), score=4, words=('AA',), main_word='AA', direction='H', row=7, col=6, exchange=())",
+            "full_trials": 32,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 23,
+            "contexts_reused": 41
+          },
+          "control": {
+            "wall_ns": 45288300,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=6, letter='A', is_blank=False), Placement(row=7, col=7, letter='A', is_blank=False)), score=4, words=('AA',), main_word='AA', direction='H', row=7, col=6, exchange=())",
+            "full_trials": 32,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          }
+        },
+        {
+          "control": {
+            "wall_ns": 43307800,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=6, letter='A', is_blank=False), Placement(row=7, col=7, letter='A', is_blank=False)), score=4, words=('AA',), main_word='AA', direction='H', row=7, col=6, exchange=())",
+            "full_trials": 32,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          },
+          "treatment": {
+            "wall_ns": 35907100,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=6, letter='A', is_blank=False), Placement(row=7, col=7, letter='A', is_blank=False)), score=4, words=('AA',), main_word='AA', direction='H', row=7, col=6, exchange=())",
+            "full_trials": 32,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 23,
+            "contexts_reused": 41
+          }
+        },
+        {
+          "treatment": {
+            "wall_ns": 37182600,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=6, letter='A', is_blank=False), Placement(row=7, col=7, letter='A', is_blank=False)), score=4, words=('AA',), main_word='AA', direction='H', row=7, col=6, exchange=())",
+            "full_trials": 32,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 23,
+            "contexts_reused": 41
+          },
+          "control": {
+            "wall_ns": 42486100,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=6, letter='A', is_blank=False), Placement(row=7, col=7, letter='A', is_blank=False)), score=4, words=('AA',), main_word='AA', direction='H', row=7, col=6, exchange=())",
+            "full_trials": 32,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          }
+        }
+      ],
+      "position_geomean_ratio": 0.8367763709438306
+    },
+    {
+      "seed": 251031,
+      "legal_root_count": 76,
+      "fingerprint": "20ce58407c89108563f6e9a84e875e476c83dc06da1b301523c8c480c576c87c",
+      "repetitions": [
+        {
+          "control": {
+            "wall_ns": 284432500,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=6, letter='A', is_blank=False), Placement(row=7, col=7, letter='T', is_blank=False)), score=4, words=('AT',), main_word='AT', direction='H', row=7, col=6, exchange=())",
+            "full_trials": 160,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          },
+          "treatment": {
+            "wall_ns": 226903000,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=6, letter='A', is_blank=False), Placement(row=7, col=7, letter='T', is_blank=False)), score=4, words=('AT',), main_word='AT', direction='H', row=7, col=6, exchange=())",
+            "full_trials": 160,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 117,
+            "contexts_reused": 203
+          }
+        },
+        {
+          "treatment": {
+            "wall_ns": 233037900,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=6, letter='A', is_blank=False), Placement(row=7, col=7, letter='T', is_blank=False)), score=4, words=('AT',), main_word='AT', direction='H', row=7, col=6, exchange=())",
+            "full_trials": 160,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 117,
+            "contexts_reused": 203
+          },
+          "control": {
+            "wall_ns": 272176000,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=6, letter='A', is_blank=False), Placement(row=7, col=7, letter='T', is_blank=False)), score=4, words=('AT',), main_word='AT', direction='H', row=7, col=6, exchange=())",
+            "full_trials": 160,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          }
+        },
+        {
+          "control": {
+            "wall_ns": 277149200,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=6, letter='A', is_blank=False), Placement(row=7, col=7, letter='T', is_blank=False)), score=4, words=('AT',), main_word='AT', direction='H', row=7, col=6, exchange=())",
+            "full_trials": 160,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          },
+          "treatment": {
+            "wall_ns": 250884900,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=6, letter='A', is_blank=False), Placement(row=7, col=7, letter='T', is_blank=False)), score=4, words=('AT',), main_word='AT', direction='H', row=7, col=6, exchange=())",
+            "full_trials": 160,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 117,
+            "contexts_reused": 203
+          }
+        }
+      ],
+      "position_geomean_ratio": 0.8519214398700604
+    },
+    {
+      "seed": 251032,
+      "legal_root_count": 128,
+      "fingerprint": "54db8e9a4282b50fa9f17d5be371106a0859de039c37ae45afd897dde02fdb3b",
+      "repetitions": [
+        {
+          "treatment": {
+            "wall_ns": 141474100,
+            "move": "Move(kind='play', placements=(Placement(row=5, col=7, letter='E', is_blank=False), Placement(row=6, col=7, letter='A', is_blank=False), Placement(row=7, col=7, letter='T', is_blank=False)), score=6, words=('EAT',), main_word='EAT', direction='V', row=5, col=7, exchange=())",
+            "full_trials": 96,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 66,
+            "contexts_reused": 126
+          },
+          "control": {
+            "wall_ns": 171725100,
+            "move": "Move(kind='play', placements=(Placement(row=5, col=7, letter='E', is_blank=False), Placement(row=6, col=7, letter='A', is_blank=False), Placement(row=7, col=7, letter='T', is_blank=False)), score=6, words=('EAT',), main_word='EAT', direction='V', row=5, col=7, exchange=())",
+            "full_trials": 96,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          }
+        },
+        {
+          "control": {
+            "wall_ns": 163104300,
+            "move": "Move(kind='play', placements=(Placement(row=5, col=7, letter='E', is_blank=False), Placement(row=6, col=7, letter='A', is_blank=False), Placement(row=7, col=7, letter='T', is_blank=False)), score=6, words=('EAT',), main_word='EAT', direction='V', row=5, col=7, exchange=())",
+            "full_trials": 96,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          },
+          "treatment": {
+            "wall_ns": 134597900,
+            "move": "Move(kind='play', placements=(Placement(row=5, col=7, letter='E', is_blank=False), Placement(row=6, col=7, letter='A', is_blank=False), Placement(row=7, col=7, letter='T', is_blank=False)), score=6, words=('EAT',), main_word='EAT', direction='V', row=5, col=7, exchange=())",
+            "full_trials": 96,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 66,
+            "contexts_reused": 126
+          }
+        },
+        {
+          "treatment": {
+            "wall_ns": 137263200,
+            "move": "Move(kind='play', placements=(Placement(row=5, col=7, letter='E', is_blank=False), Placement(row=6, col=7, letter='A', is_blank=False), Placement(row=7, col=7, letter='T', is_blank=False)), score=6, words=('EAT',), main_word='EAT', direction='V', row=5, col=7, exchange=())",
+            "full_trials": 96,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 66,
+            "contexts_reused": 126
+          },
+          "control": {
+            "wall_ns": 174590400,
+            "move": "Move(kind='play', placements=(Placement(row=5, col=7, letter='E', is_blank=False), Placement(row=6, col=7, letter='A', is_blank=False), Placement(row=7, col=7, letter='T', is_blank=False)), score=6, words=('EAT',), main_word='EAT', direction='V', row=5, col=7, exchange=())",
+            "full_trials": 96,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          }
+        }
+      ],
+      "position_geomean_ratio": 0.8115524593552935
+    },
+    {
+      "seed": 251034,
+      "legal_root_count": 4,
+      "fingerprint": "e3894ca48444455128b83091c24033568323cee47cf50b43efc7e989a6b63ee2",
+      "repetitions": [
+        {
+          "control": {
+            "wall_ns": 42898000,
+            "move": "Move(kind='play', placements=(Placement(row=6, col=7, letter='H', is_blank=False), Placement(row=7, col=7, letter='I', is_blank=False)), score=10, words=('HI',), main_word='HI', direction='V', row=6, col=7, exchange=())",
+            "full_trials": 32,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          },
+          "treatment": {
+            "wall_ns": 28072700,
+            "move": "Move(kind='play', placements=(Placement(row=6, col=7, letter='H', is_blank=False), Placement(row=7, col=7, letter='I', is_blank=False)), score=10, words=('HI',), main_word='HI', direction='V', row=6, col=7, exchange=())",
+            "full_trials": 32,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 19,
+            "contexts_reused": 45
+          }
+        },
+        {
+          "treatment": {
+            "wall_ns": 28238100,
+            "move": "Move(kind='play', placements=(Placement(row=6, col=7, letter='H', is_blank=False), Placement(row=7, col=7, letter='I', is_blank=False)), score=10, words=('HI',), main_word='HI', direction='V', row=6, col=7, exchange=())",
+            "full_trials": 32,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 19,
+            "contexts_reused": 45
+          },
+          "control": {
+            "wall_ns": 38500800,
+            "move": "Move(kind='play', placements=(Placement(row=6, col=7, letter='H', is_blank=False), Placement(row=7, col=7, letter='I', is_blank=False)), score=10, words=('HI',), main_word='HI', direction='V', row=6, col=7, exchange=())",
+            "full_trials": 32,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          }
+        },
+        {
+          "control": {
+            "wall_ns": 35912400,
+            "move": "Move(kind='play', placements=(Placement(row=6, col=7, letter='H', is_blank=False), Placement(row=7, col=7, letter='I', is_blank=False)), score=10, words=('HI',), main_word='HI', direction='V', row=6, col=7, exchange=())",
+            "full_trials": 32,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          },
+          "treatment": {
+            "wall_ns": 28199500,
+            "move": "Move(kind='play', placements=(Placement(row=6, col=7, letter='H', is_blank=False), Placement(row=7, col=7, letter='I', is_blank=False)), score=10, words=('HI',), main_word='HI', direction='V', row=6, col=7, exchange=())",
+            "full_trials": 32,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 19,
+            "contexts_reused": 45
+          }
+        }
+      ],
+      "position_geomean_ratio": 0.7223315960117063
+    },
+    {
+      "seed": 251038,
+      "legal_root_count": 8,
+      "fingerprint": "887849c785f5426da4d171d08872da1dd35de7ae6cb6f61b8ea251377dced545",
+      "repetitions": [
+        {
+          "treatment": {
+            "wall_ns": 74665500,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=7, letter='T', is_blank=False), Placement(row=8, col=7, letter='A', is_blank=False)), score=4, words=('TA',), main_word='TA', direction='V', row=7, col=7, exchange=())",
+            "full_trials": 64,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 47,
+            "contexts_reused": 81
+          },
+          "control": {
+            "wall_ns": 90152600,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=7, letter='T', is_blank=False), Placement(row=8, col=7, letter='A', is_blank=False)), score=4, words=('TA',), main_word='TA', direction='V', row=7, col=7, exchange=())",
+            "full_trials": 64,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          }
+        },
+        {
+          "control": {
+            "wall_ns": 83412800,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=7, letter='T', is_blank=False), Placement(row=8, col=7, letter='A', is_blank=False)), score=4, words=('TA',), main_word='TA', direction='V', row=7, col=7, exchange=())",
+            "full_trials": 64,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          },
+          "treatment": {
+            "wall_ns": 68048000,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=7, letter='T', is_blank=False), Placement(row=8, col=7, letter='A', is_blank=False)), score=4, words=('TA',), main_word='TA', direction='V', row=7, col=7, exchange=())",
+            "full_trials": 64,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 47,
+            "contexts_reused": 81
+          }
+        },
+        {
+          "treatment": {
+            "wall_ns": 64292600,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=7, letter='T', is_blank=False), Placement(row=8, col=7, letter='A', is_blank=False)), score=4, words=('TA',), main_word='TA', direction='V', row=7, col=7, exchange=())",
+            "full_trials": 64,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 47,
+            "contexts_reused": 81
+          },
+          "control": {
+            "wall_ns": 87777900,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=7, letter='T', is_blank=False), Placement(row=8, col=7, letter='A', is_blank=False)), score=4, words=('TA',), main_word='TA', direction='V', row=7, col=7, exchange=())",
+            "full_trials": 64,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          }
+        }
+      ],
+      "position_geomean_ratio": 0.7909822353714844
+    },
+    {
+      "seed": 251039,
+      "legal_root_count": 6,
+      "fingerprint": "0c175ba44d5ef5570bd4a9b1e1d4d5abd39c2499d7bd1cac361a069a71200f13",
+      "repetitions": [
+        {
+          "control": {
+            "wall_ns": 59251800,
+            "move": "Move(kind='play', placements=(Placement(row=6, col=7, letter='H', is_blank=True), Placement(row=7, col=7, letter='E', is_blank=False), Placement(row=8, col=7, letter='R', is_blank=False)), score=4, words=('HER',), main_word='HER', direction='V', row=6, col=7, exchange=())",
+            "full_trials": 48,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          },
+          "treatment": {
+            "wall_ns": 43236200,
+            "move": "Move(kind='play', placements=(Placement(row=6, col=7, letter='H', is_blank=True), Placement(row=7, col=7, letter='E', is_blank=False), Placement(row=8, col=7, letter='R', is_blank=False)), score=4, words=('HER',), main_word='HER', direction='V', row=6, col=7, exchange=())",
+            "full_trials": 48,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 31,
+            "contexts_reused": 65
+          }
+        },
+        {
+          "treatment": {
+            "wall_ns": 43273300,
+            "move": "Move(kind='play', placements=(Placement(row=6, col=7, letter='H', is_blank=True), Placement(row=7, col=7, letter='E', is_blank=False), Placement(row=8, col=7, letter='R', is_blank=False)), score=4, words=('HER',), main_word='HER', direction='V', row=6, col=7, exchange=())",
+            "full_trials": 48,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 31,
+            "contexts_reused": 65
+          },
+          "control": {
+            "wall_ns": 59033600,
+            "move": "Move(kind='play', placements=(Placement(row=6, col=7, letter='H', is_blank=True), Placement(row=7, col=7, letter='E', is_blank=False), Placement(row=8, col=7, letter='R', is_blank=False)), score=4, words=('HER',), main_word='HER', direction='V', row=6, col=7, exchange=())",
+            "full_trials": 48,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          }
+        },
+        {
+          "control": {
+            "wall_ns": 54779600,
+            "move": "Move(kind='play', placements=(Placement(row=6, col=7, letter='H', is_blank=True), Placement(row=7, col=7, letter='E', is_blank=False), Placement(row=8, col=7, letter='R', is_blank=False)), score=4, words=('HER',), main_word='HER', direction='V', row=6, col=7, exchange=())",
+            "full_trials": 48,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          },
+          "treatment": {
+            "wall_ns": 44795400,
+            "move": "Move(kind='play', placements=(Placement(row=6, col=7, letter='H', is_blank=True), Placement(row=7, col=7, letter='E', is_blank=False), Placement(row=8, col=7, letter='R', is_blank=False)), score=4, words=('HER',), main_word='HER', direction='V', row=6, col=7, exchange=())",
+            "full_trials": 48,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 31,
+            "contexts_reused": 65
+          }
+        }
+      ],
+      "position_geomean_ratio": 0.7590908551539384
+    },
+    {
+      "seed": 251040,
+      "legal_root_count": 10,
+      "fingerprint": "baaaf7a844c2271e6f2e87f9d79486845fcc69f129fe720f3087382c72254bb3",
+      "repetitions": [
+        {
+          "treatment": {
+            "wall_ns": 65741900,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=6, letter='H', is_blank=False), Placement(row=7, col=7, letter='E', is_blank=False), Placement(row=7, col=8, letter='R', is_blank=False)), score=12, words=('HER',), main_word='HER', direction='H', row=7, col=6, exchange=())",
+            "full_trials": 80,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 47,
+            "contexts_reused": 113
+          },
+          "control": {
+            "wall_ns": 90697000,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=6, letter='H', is_blank=False), Placement(row=7, col=7, letter='E', is_blank=False), Placement(row=7, col=8, letter='R', is_blank=False)), score=12, words=('HER',), main_word='HER', direction='H', row=7, col=6, exchange=())",
+            "full_trials": 80,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          }
+        },
+        {
+          "control": {
+            "wall_ns": 96510500,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=6, letter='H', is_blank=False), Placement(row=7, col=7, letter='E', is_blank=False), Placement(row=7, col=8, letter='R', is_blank=False)), score=12, words=('HER',), main_word='HER', direction='H', row=7, col=6, exchange=())",
+            "full_trials": 80,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          },
+          "treatment": {
+            "wall_ns": 74062600,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=6, letter='H', is_blank=False), Placement(row=7, col=7, letter='E', is_blank=False), Placement(row=7, col=8, letter='R', is_blank=False)), score=12, words=('HER',), main_word='HER', direction='H', row=7, col=6, exchange=())",
+            "full_trials": 80,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 47,
+            "contexts_reused": 113
+          }
+        },
+        {
+          "treatment": {
+            "wall_ns": 79178300,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=6, letter='H', is_blank=False), Placement(row=7, col=7, letter='E', is_blank=False), Placement(row=7, col=8, letter='R', is_blank=False)), score=12, words=('HER',), main_word='HER', direction='H', row=7, col=6, exchange=())",
+            "full_trials": 80,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 47,
+            "contexts_reused": 113
+          },
+          "control": {
+            "wall_ns": 101373800,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=6, letter='H', is_blank=False), Placement(row=7, col=7, letter='E', is_blank=False), Placement(row=7, col=8, letter='R', is_blank=False)), score=12, words=('HER',), main_word='HER', direction='H', row=7, col=6, exchange=())",
+            "full_trials": 80,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          }
+        }
+      ],
+      "position_geomean_ratio": 0.7573873633085761
+    },
+    {
+      "seed": 251045,
+      "legal_root_count": 26,
+      "fingerprint": "4ba00f77b1f21c397872626ea4c90ede76f9f5c8bc81bed02dc63c94d39b1fe5",
+      "repetitions": [
+        {
+          "control": {
+            "wall_ns": 111155600,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=6, letter='T', is_blank=False), Placement(row=7, col=7, letter='E', is_blank=False), Placement(row=7, col=8, letter='A', is_blank=False)), score=6, words=('TEA',), main_word='TEA', direction='H', row=7, col=6, exchange=())",
+            "full_trials": 96,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          },
+          "treatment": {
+            "wall_ns": 85109400,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=6, letter='T', is_blank=False), Placement(row=7, col=7, letter='E', is_blank=False), Placement(row=7, col=8, letter='A', is_blank=False)), score=6, words=('TEA',), main_word='TEA', direction='H', row=7, col=6, exchange=())",
+            "full_trials": 96,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 64,
+            "contexts_reused": 128
+          }
+        },
+        {
+          "treatment": {
+            "wall_ns": 89752000,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=6, letter='T', is_blank=False), Placement(row=7, col=7, letter='E', is_blank=False), Placement(row=7, col=8, letter='A', is_blank=False)), score=6, words=('TEA',), main_word='TEA', direction='H', row=7, col=6, exchange=())",
+            "full_trials": 96,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 64,
+            "contexts_reused": 128
+          },
+          "control": {
+            "wall_ns": 120847500,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=6, letter='T', is_blank=False), Placement(row=7, col=7, letter='E', is_blank=False), Placement(row=7, col=8, letter='A', is_blank=False)), score=6, words=('TEA',), main_word='TEA', direction='H', row=7, col=6, exchange=())",
+            "full_trials": 96,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          }
+        },
+        {
+          "control": {
+            "wall_ns": 120099400,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=6, letter='T', is_blank=False), Placement(row=7, col=7, letter='E', is_blank=False), Placement(row=7, col=8, letter='A', is_blank=False)), score=6, words=('TEA',), main_word='TEA', direction='H', row=7, col=6, exchange=())",
+            "full_trials": 96,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          },
+          "treatment": {
+            "wall_ns": 88996900,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=6, letter='T', is_blank=False), Placement(row=7, col=7, letter='E', is_blank=False), Placement(row=7, col=8, letter='A', is_blank=False)), score=6, words=('TEA',), main_word='TEA', direction='H', row=7, col=6, exchange=())",
+            "full_trials": 96,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 64,
+            "contexts_reused": 128
+          }
+        }
+      ],
+      "position_geomean_ratio": 0.749713899370152
+    },
+    {
+      "seed": 251046,
+      "legal_root_count": 4,
+      "fingerprint": "5d1e8229564c718bf6ad9b3d1a886e195790c53d0199d9143b75e1cb0fb9627c",
+      "repetitions": [
+        {
+          "treatment": {
+            "wall_ns": 30395500,
+            "move": "Move(kind='play', placements=(Placement(row=6, col=7, letter='H', is_blank=False), Placement(row=7, col=7, letter='I', is_blank=False)), score=10, words=('HI',), main_word='HI', direction='V', row=6, col=7, exchange=())",
+            "full_trials": 32,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 20,
+            "contexts_reused": 44
+          },
+          "control": {
+            "wall_ns": 42046800,
+            "move": "Move(kind='play', placements=(Placement(row=6, col=7, letter='H', is_blank=False), Placement(row=7, col=7, letter='I', is_blank=False)), score=10, words=('HI',), main_word='HI', direction='V', row=6, col=7, exchange=())",
+            "full_trials": 32,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          }
+        },
+        {
+          "control": {
+            "wall_ns": 40237200,
+            "move": "Move(kind='play', placements=(Placement(row=6, col=7, letter='H', is_blank=False), Placement(row=7, col=7, letter='I', is_blank=False)), score=10, words=('HI',), main_word='HI', direction='V', row=6, col=7, exchange=())",
+            "full_trials": 32,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          },
+          "treatment": {
+            "wall_ns": 29034800,
+            "move": "Move(kind='play', placements=(Placement(row=6, col=7, letter='H', is_blank=False), Placement(row=7, col=7, letter='I', is_blank=False)), score=10, words=('HI',), main_word='HI', direction='V', row=6, col=7, exchange=())",
+            "full_trials": 32,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 20,
+            "contexts_reused": 44
+          }
+        },
+        {
+          "treatment": {
+            "wall_ns": 28219500,
+            "move": "Move(kind='play', placements=(Placement(row=6, col=7, letter='H', is_blank=False), Placement(row=7, col=7, letter='I', is_blank=False)), score=10, words=('HI',), main_word='HI', direction='V', row=6, col=7, exchange=())",
+            "full_trials": 32,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 20,
+            "contexts_reused": 44
+          },
+          "control": {
+            "wall_ns": 41670800,
+            "move": "Move(kind='play', placements=(Placement(row=6, col=7, letter='H', is_blank=False), Placement(row=7, col=7, letter='I', is_blank=False)), score=10, words=('HI',), main_word='HI', direction='V', row=6, col=7, exchange=())",
+            "full_trials": 32,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          }
+        }
+      ],
+      "position_geomean_ratio": 0.7069059472294676
+    },
+    {
+      "seed": 251048,
+      "legal_root_count": 8,
+      "fingerprint": "e3106a7dff63a6a4bb25a28ae6d18ae4999802ac0437033db4f20c17f4ba7984",
+      "repetitions": [
+        {
+          "control": {
+            "wall_ns": 84277200,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=7, letter='T', is_blank=False), Placement(row=8, col=7, letter='A', is_blank=False)), score=4, words=('TA',), main_word='TA', direction='V', row=7, col=7, exchange=())",
+            "full_trials": 64,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          },
+          "treatment": {
+            "wall_ns": 63744300,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=7, letter='T', is_blank=False), Placement(row=8, col=7, letter='A', is_blank=False)), score=4, words=('TA',), main_word='TA', direction='V', row=7, col=7, exchange=())",
+            "full_trials": 64,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 54,
+            "contexts_reused": 74
+          }
+        },
+        {
+          "treatment": {
+            "wall_ns": 65900900,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=7, letter='T', is_blank=False), Placement(row=8, col=7, letter='A', is_blank=False)), score=4, words=('TA',), main_word='TA', direction='V', row=7, col=7, exchange=())",
+            "full_trials": 64,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 54,
+            "contexts_reused": 74
+          },
+          "control": {
+            "wall_ns": 79246200,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=7, letter='T', is_blank=False), Placement(row=8, col=7, letter='A', is_blank=False)), score=4, words=('TA',), main_word='TA', direction='V', row=7, col=7, exchange=())",
+            "full_trials": 64,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          }
+        },
+        {
+          "control": {
+            "wall_ns": 76824500,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=7, letter='T', is_blank=False), Placement(row=8, col=7, letter='A', is_blank=False)), score=4, words=('TA',), main_word='TA', direction='V', row=7, col=7, exchange=())",
+            "full_trials": 64,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          },
+          "treatment": {
+            "wall_ns": 66600500,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=7, letter='T', is_blank=False), Placement(row=8, col=7, letter='A', is_blank=False)), score=4, words=('TA',), main_word='TA', direction='V', row=7, col=7, exchange=())",
+            "full_trials": 64,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 54,
+            "contexts_reused": 74
+          }
+        }
+      ],
+      "position_geomean_ratio": 0.8169722433237453
+    },
+    {
+      "seed": 251050,
+      "legal_root_count": 12,
+      "fingerprint": "d0530133e320f71d9ca33f9cd463b2bf55860803929009b8116f27bd0b00a1fb",
+      "repetitions": [
+        {
+          "treatment": {
+            "wall_ns": 102165000,
+            "move": "Move(kind='play', placements=(Placement(row=6, col=7, letter='T', is_blank=False), Placement(row=7, col=7, letter='A', is_blank=False)), score=4, words=('TA',), main_word='TA', direction='V', row=6, col=7, exchange=())",
+            "full_trials": 96,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 70,
+            "contexts_reused": 122
+          },
+          "control": {
+            "wall_ns": 132509700,
+            "move": "Move(kind='play', placements=(Placement(row=6, col=7, letter='T', is_blank=False), Placement(row=7, col=7, letter='A', is_blank=False)), score=4, words=('TA',), main_word='TA', direction='V', row=6, col=7, exchange=())",
+            "full_trials": 96,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          }
+        },
+        {
+          "control": {
+            "wall_ns": 139682500,
+            "move": "Move(kind='play', placements=(Placement(row=6, col=7, letter='T', is_blank=False), Placement(row=7, col=7, letter='A', is_blank=False)), score=4, words=('TA',), main_word='TA', direction='V', row=6, col=7, exchange=())",
+            "full_trials": 96,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          },
+          "treatment": {
+            "wall_ns": 107678400,
+            "move": "Move(kind='play', placements=(Placement(row=6, col=7, letter='T', is_blank=False), Placement(row=7, col=7, letter='A', is_blank=False)), score=4, words=('TA',), main_word='TA', direction='V', row=6, col=7, exchange=())",
+            "full_trials": 96,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 70,
+            "contexts_reused": 122
+          }
+        },
+        {
+          "treatment": {
+            "wall_ns": 103625200,
+            "move": "Move(kind='play', placements=(Placement(row=6, col=7, letter='T', is_blank=False), Placement(row=7, col=7, letter='A', is_blank=False)), score=4, words=('TA',), main_word='TA', direction='V', row=6, col=7, exchange=())",
+            "full_trials": 96,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 70,
+            "contexts_reused": 122
+          },
+          "control": {
+            "wall_ns": 128830300,
+            "move": "Move(kind='play', placements=(Placement(row=6, col=7, letter='T', is_blank=False), Placement(row=7, col=7, letter='A', is_blank=False)), score=4, words=('TA',), main_word='TA', direction='V', row=6, col=7, exchange=())",
+            "full_trials": 96,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          }
+        }
+      ],
+      "position_geomean_ratio": 0.7819208771709799
+    },
+    {
+      "seed": 251051,
+      "legal_root_count": 26,
+      "fingerprint": "741f11402d09ddb27ee39d3b568417ca23328ba3e5fd50f4e70daf59c689f1eb",
+      "repetitions": [
+        {
+          "control": {
+            "wall_ns": 124991000,
+            "move": "Move(kind='play', placements=(Placement(row=5, col=7, letter='E', is_blank=False), Placement(row=6, col=7, letter='A', is_blank=False), Placement(row=7, col=7, letter='T', is_blank=False)), score=6, words=('EAT',), main_word='EAT', direction='V', row=5, col=7, exchange=())",
+            "full_trials": 96,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          },
+          "treatment": {
+            "wall_ns": 105669400,
+            "move": "Move(kind='play', placements=(Placement(row=5, col=7, letter='E', is_blank=False), Placement(row=6, col=7, letter='A', is_blank=False), Placement(row=7, col=7, letter='T', is_blank=False)), score=6, words=('EAT',), main_word='EAT', direction='V', row=5, col=7, exchange=())",
+            "full_trials": 96,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 71,
+            "contexts_reused": 121
+          }
+        },
+        {
+          "treatment": {
+            "wall_ns": 98205800,
+            "move": "Move(kind='play', placements=(Placement(row=5, col=7, letter='E', is_blank=False), Placement(row=6, col=7, letter='A', is_blank=False), Placement(row=7, col=7, letter='T', is_blank=False)), score=6, words=('EAT',), main_word='EAT', direction='V', row=5, col=7, exchange=())",
+            "full_trials": 96,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 71,
+            "contexts_reused": 121
+          },
+          "control": {
+            "wall_ns": 130233200,
+            "move": "Move(kind='play', placements=(Placement(row=5, col=7, letter='E', is_blank=False), Placement(row=6, col=7, letter='A', is_blank=False), Placement(row=7, col=7, letter='T', is_blank=False)), score=6, words=('EAT',), main_word='EAT', direction='V', row=5, col=7, exchange=())",
+            "full_trials": 96,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          }
+        },
+        {
+          "control": {
+            "wall_ns": 131338300,
+            "move": "Move(kind='play', placements=(Placement(row=5, col=7, letter='E', is_blank=False), Placement(row=6, col=7, letter='A', is_blank=False), Placement(row=7, col=7, letter='T', is_blank=False)), score=6, words=('EAT',), main_word='EAT', direction='V', row=5, col=7, exchange=())",
+            "full_trials": 96,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          },
+          "treatment": {
+            "wall_ns": 101025900,
+            "move": "Move(kind='play', placements=(Placement(row=5, col=7, letter='E', is_blank=False), Placement(row=6, col=7, letter='A', is_blank=False), Placement(row=7, col=7, letter='T', is_blank=False)), score=6, words=('EAT',), main_word='EAT', direction='V', row=5, col=7, exchange=())",
+            "full_trials": 96,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 71,
+            "contexts_reused": 121
+          }
+        }
+      ],
+      "position_geomean_ratio": 0.788573939800114
+    },
+    {
+      "seed": 251054,
+      "legal_root_count": 4,
+      "fingerprint": "b12662825236be3eb09b2a0a898b3bf5b44142af6e84978ee1589458d4bdc130",
+      "repetitions": [
+        {
+          "treatment": {
+            "wall_ns": 30935400,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=7, letter='A', is_blank=False), Placement(row=8, col=7, letter='A', is_blank=False)), score=4, words=('AA',), main_word='AA', direction='V', row=7, col=7, exchange=())",
+            "full_trials": 32,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 21,
+            "contexts_reused": 43
+          },
+          "control": {
+            "wall_ns": 42233200,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=7, letter='A', is_blank=False), Placement(row=8, col=7, letter='A', is_blank=False)), score=4, words=('AA',), main_word='AA', direction='V', row=7, col=7, exchange=())",
+            "full_trials": 32,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          }
+        },
+        {
+          "control": {
+            "wall_ns": 40552800,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=7, letter='A', is_blank=False), Placement(row=8, col=7, letter='A', is_blank=False)), score=4, words=('AA',), main_word='AA', direction='V', row=7, col=7, exchange=())",
+            "full_trials": 32,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          },
+          "treatment": {
+            "wall_ns": 31764700,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=7, letter='A', is_blank=False), Placement(row=8, col=7, letter='A', is_blank=False)), score=4, words=('AA',), main_word='AA', direction='V', row=7, col=7, exchange=())",
+            "full_trials": 32,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 21,
+            "contexts_reused": 43
+          }
+        },
+        {
+          "treatment": {
+            "wall_ns": 32993300,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=7, letter='A', is_blank=False), Placement(row=8, col=7, letter='A', is_blank=False)), score=4, words=('AA',), main_word='AA', direction='V', row=7, col=7, exchange=())",
+            "full_trials": 32,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 21,
+            "contexts_reused": 43
+          },
+          "control": {
+            "wall_ns": 40097500,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=7, letter='A', is_blank=False), Placement(row=8, col=7, letter='A', is_blank=False)), score=4, words=('AA',), main_word='AA', direction='V', row=7, col=7, exchange=())",
+            "full_trials": 32,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          }
+        }
+      ],
+      "position_geomean_ratio": 0.7786543359699047
+    },
+    {
+      "seed": 251055,
+      "legal_root_count": 8,
+      "fingerprint": "997f58e21162299906c6713c2d31b058ed7df156808584fffe94dbaed4f5e679",
+      "repetitions": [
+        {
+          "control": {
+            "wall_ns": 88429400,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=7, letter='T', is_blank=False), Placement(row=7, col=8, letter='A', is_blank=False)), score=4, words=('TA',), main_word='TA', direction='H', row=7, col=7, exchange=())",
+            "full_trials": 64,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          },
+          "treatment": {
+            "wall_ns": 70214400,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=7, letter='T', is_blank=False), Placement(row=7, col=8, letter='A', is_blank=False)), score=4, words=('TA',), main_word='TA', direction='H', row=7, col=7, exchange=())",
+            "full_trials": 64,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 54,
+            "contexts_reused": 74
+          }
+        },
+        {
+          "treatment": {
+            "wall_ns": 67837600,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=7, letter='T', is_blank=False), Placement(row=7, col=8, letter='A', is_blank=False)), score=4, words=('TA',), main_word='TA', direction='H', row=7, col=7, exchange=())",
+            "full_trials": 64,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 54,
+            "contexts_reused": 74
+          },
+          "control": {
+            "wall_ns": 85363100,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=7, letter='T', is_blank=False), Placement(row=7, col=8, letter='A', is_blank=False)), score=4, words=('TA',), main_word='TA', direction='H', row=7, col=7, exchange=())",
+            "full_trials": 64,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          }
+        },
+        {
+          "control": {
+            "wall_ns": 83638900,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=7, letter='T', is_blank=False), Placement(row=7, col=8, letter='A', is_blank=False)), score=4, words=('TA',), main_word='TA', direction='H', row=7, col=7, exchange=())",
+            "full_trials": 64,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          },
+          "treatment": {
+            "wall_ns": 75774400,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=7, letter='T', is_blank=False), Placement(row=7, col=8, letter='A', is_blank=False)), score=4, words=('TA',), main_word='TA', direction='H', row=7, col=7, exchange=())",
+            "full_trials": 64,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 54,
+            "contexts_reused": 74
+          }
+        }
+      ],
+      "position_geomean_ratio": 0.8299424917045313
+    },
+    {
+      "seed": 251063,
+      "legal_root_count": 4,
+      "fingerprint": "9e034efaaf6a20589e2743d53129143abfe676602e0a3758df7ec83d83fb0ece",
+      "repetitions": [
+        {
+          "treatment": {
+            "wall_ns": 31024300,
+            "move": "Move(kind='play', placements=(Placement(row=6, col=7, letter='A', is_blank=False), Placement(row=7, col=7, letter='A', is_blank=False)), score=4, words=('AA',), main_word='AA', direction='V', row=6, col=7, exchange=())",
+            "full_trials": 32,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 20,
+            "contexts_reused": 44
+          },
+          "control": {
+            "wall_ns": 50271600,
+            "move": "Move(kind='play', placements=(Placement(row=6, col=7, letter='A', is_blank=False), Placement(row=7, col=7, letter='A', is_blank=False)), score=4, words=('AA',), main_word='AA', direction='V', row=6, col=7, exchange=())",
+            "full_trials": 32,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          }
+        },
+        {
+          "control": {
+            "wall_ns": 42636000,
+            "move": "Move(kind='play', placements=(Placement(row=6, col=7, letter='A', is_blank=False), Placement(row=7, col=7, letter='A', is_blank=False)), score=4, words=('AA',), main_word='AA', direction='V', row=6, col=7, exchange=())",
+            "full_trials": 32,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          },
+          "treatment": {
+            "wall_ns": 32293400,
+            "move": "Move(kind='play', placements=(Placement(row=6, col=7, letter='A', is_blank=False), Placement(row=7, col=7, letter='A', is_blank=False)), score=4, words=('AA',), main_word='AA', direction='V', row=6, col=7, exchange=())",
+            "full_trials": 32,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 20,
+            "contexts_reused": 44
+          }
+        },
+        {
+          "treatment": {
+            "wall_ns": 30420400,
+            "move": "Move(kind='play', placements=(Placement(row=6, col=7, letter='A', is_blank=False), Placement(row=7, col=7, letter='A', is_blank=False)), score=4, words=('AA',), main_word='AA', direction='V', row=6, col=7, exchange=())",
+            "full_trials": 32,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 20,
+            "contexts_reused": 44
+          },
+          "control": {
+            "wall_ns": 39481500,
+            "move": "Move(kind='play', placements=(Placement(row=6, col=7, letter='A', is_blank=False), Placement(row=7, col=7, letter='A', is_blank=False)), score=4, words=('AA',), main_word='AA', direction='V', row=6, col=7, exchange=())",
+            "full_trials": 32,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          }
+        }
+      ],
+      "position_geomean_ratio": 0.7114798847085618
+    },
+    {
+      "seed": 251064,
+      "legal_root_count": 44,
+      "fingerprint": "f6ff0eea9c7a2ab931575cdfab615e1be99d27de4b33426ea9083b0561fc8aa3",
+      "repetitions": [
+        {
+          "control": {
+            "wall_ns": 219645600,
+            "move": "Move(kind='play', placements=(Placement(row=6, col=7, letter='H', is_blank=False), Placement(row=7, col=7, letter='E', is_blank=False), Placement(row=8, col=7, letter='R', is_blank=False)), score=12, words=('HER',), main_word='HER', direction='V', row=6, col=7, exchange=())",
+            "full_trials": 144,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          },
+          "treatment": {
+            "wall_ns": 175694000,
+            "move": "Move(kind='play', placements=(Placement(row=6, col=7, letter='H', is_blank=False), Placement(row=7, col=7, letter='E', is_blank=False), Placement(row=8, col=7, letter='R', is_blank=False)), score=12, words=('HER',), main_word='HER', direction='V', row=6, col=7, exchange=())",
+            "full_trials": 144,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 108,
+            "contexts_reused": 180
+          }
+        },
+        {
+          "treatment": {
+            "wall_ns": 186986300,
+            "move": "Move(kind='play', placements=(Placement(row=6, col=7, letter='H', is_blank=False), Placement(row=7, col=7, letter='E', is_blank=False), Placement(row=8, col=7, letter='R', is_blank=False)), score=12, words=('HER',), main_word='HER', direction='V', row=6, col=7, exchange=())",
+            "full_trials": 144,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 108,
+            "contexts_reused": 180
+          },
+          "control": {
+            "wall_ns": 228373700,
+            "move": "Move(kind='play', placements=(Placement(row=6, col=7, letter='H', is_blank=False), Placement(row=7, col=7, letter='E', is_blank=False), Placement(row=8, col=7, letter='R', is_blank=False)), score=12, words=('HER',), main_word='HER', direction='V', row=6, col=7, exchange=())",
+            "full_trials": 144,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          }
+        },
+        {
+          "control": {
+            "wall_ns": 215291200,
+            "move": "Move(kind='play', placements=(Placement(row=6, col=7, letter='H', is_blank=False), Placement(row=7, col=7, letter='E', is_blank=False), Placement(row=8, col=7, letter='R', is_blank=False)), score=12, words=('HER',), main_word='HER', direction='V', row=6, col=7, exchange=())",
+            "full_trials": 144,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          },
+          "treatment": {
+            "wall_ns": 182776300,
+            "move": "Move(kind='play', placements=(Placement(row=6, col=7, letter='H', is_blank=False), Placement(row=7, col=7, letter='E', is_blank=False), Placement(row=8, col=7, letter='R', is_blank=False)), score=12, words=('HER',), main_word='HER', direction='V', row=6, col=7, exchange=())",
+            "full_trials": 144,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 108,
+            "contexts_reused": 180
+          }
+        }
+      ],
+      "position_geomean_ratio": 0.8223005395369072
+    },
+    {
+      "seed": 251065,
+      "legal_root_count": 4,
+      "fingerprint": "98d1fd1919839ccd6c5180f9f8a58bbe32d325bae28927fb3699720f9395d4fd",
+      "repetitions": [
+        {
+          "treatment": {
+            "wall_ns": 29722700,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=7, letter='H', is_blank=False), Placement(row=8, col=7, letter='I', is_blank=False)), score=10, words=('HI',), main_word='HI', direction='V', row=7, col=7, exchange=())",
+            "full_trials": 32,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 21,
+            "contexts_reused": 43
+          },
+          "control": {
+            "wall_ns": 38694900,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=7, letter='H', is_blank=False), Placement(row=8, col=7, letter='I', is_blank=False)), score=10, words=('HI',), main_word='HI', direction='V', row=7, col=7, exchange=())",
+            "full_trials": 32,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          }
+        },
+        {
+          "control": {
+            "wall_ns": 36959900,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=7, letter='H', is_blank=False), Placement(row=8, col=7, letter='I', is_blank=False)), score=10, words=('HI',), main_word='HI', direction='V', row=7, col=7, exchange=())",
+            "full_trials": 32,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          },
+          "treatment": {
+            "wall_ns": 28614300,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=7, letter='H', is_blank=False), Placement(row=8, col=7, letter='I', is_blank=False)), score=10, words=('HI',), main_word='HI', direction='V', row=7, col=7, exchange=())",
+            "full_trials": 32,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 21,
+            "contexts_reused": 43
+          }
+        },
+        {
+          "treatment": {
+            "wall_ns": 29847000,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=7, letter='H', is_blank=False), Placement(row=8, col=7, letter='I', is_blank=False)), score=10, words=('HI',), main_word='HI', direction='V', row=7, col=7, exchange=())",
+            "full_trials": 32,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 21,
+            "contexts_reused": 43
+          },
+          "control": {
+            "wall_ns": 38197300,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=7, letter='H', is_blank=False), Placement(row=8, col=7, letter='I', is_blank=False)), score=10, words=('HI',), main_word='HI', direction='V', row=7, col=7, exchange=())",
+            "full_trials": 32,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          }
+        }
+      ],
+      "position_geomean_ratio": 0.774553871994123
+    },
+    {
+      "seed": 251066,
+      "legal_root_count": 42,
+      "fingerprint": "d021f7735c5a438ecd9b4a8f126457c4b0282950c903d3d92cac15e1e46244be",
+      "repetitions": [
+        {
+          "control": {
+            "wall_ns": 136264200,
+            "move": "Move(kind='play', placements=(Placement(row=6, col=7, letter='T', is_blank=False), Placement(row=7, col=7, letter='H', is_blank=True), Placement(row=8, col=7, letter='E', is_blank=False)), score=4, words=('THE',), main_word='THE', direction='V', row=6, col=7, exchange=())",
+            "full_trials": 96,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          },
+          "treatment": {
+            "wall_ns": 111550200,
+            "move": "Move(kind='play', placements=(Placement(row=6, col=7, letter='T', is_blank=False), Placement(row=7, col=7, letter='H', is_blank=True), Placement(row=8, col=7, letter='E', is_blank=False)), score=4, words=('THE',), main_word='THE', direction='V', row=6, col=7, exchange=())",
+            "full_trials": 96,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 69,
+            "contexts_reused": 123
+          }
+        },
+        {
+          "treatment": {
+            "wall_ns": 104479800,
+            "move": "Move(kind='play', placements=(Placement(row=6, col=7, letter='T', is_blank=False), Placement(row=7, col=7, letter='H', is_blank=True), Placement(row=8, col=7, letter='E', is_blank=False)), score=4, words=('THE',), main_word='THE', direction='V', row=6, col=7, exchange=())",
+            "full_trials": 96,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 69,
+            "contexts_reused": 123
+          },
+          "control": {
+            "wall_ns": 129767500,
+            "move": "Move(kind='play', placements=(Placement(row=6, col=7, letter='T', is_blank=False), Placement(row=7, col=7, letter='H', is_blank=True), Placement(row=8, col=7, letter='E', is_blank=False)), score=4, words=('THE',), main_word='THE', direction='V', row=6, col=7, exchange=())",
+            "full_trials": 96,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          }
+        },
+        {
+          "control": {
+            "wall_ns": 135317400,
+            "move": "Move(kind='play', placements=(Placement(row=6, col=7, letter='T', is_blank=False), Placement(row=7, col=7, letter='H', is_blank=True), Placement(row=8, col=7, letter='E', is_blank=False)), score=4, words=('THE',), main_word='THE', direction='V', row=6, col=7, exchange=())",
+            "full_trials": 96,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          },
+          "treatment": {
+            "wall_ns": 110394900,
+            "move": "Move(kind='play', placements=(Placement(row=6, col=7, letter='T', is_blank=False), Placement(row=7, col=7, letter='H', is_blank=True), Placement(row=8, col=7, letter='E', is_blank=False)), score=4, words=('THE',), main_word='THE', direction='V', row=6, col=7, exchange=())",
+            "full_trials": 96,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 69,
+            "contexts_reused": 123
+          }
+        }
+      ],
+      "position_geomean_ratio": 0.8131739313585727
+    },
+    {
+      "seed": 251069,
+      "legal_root_count": 72,
+      "fingerprint": "beba5dfe7075d910177c63a95fc7ebbc4ec4c8298da2fc00d2155e1c72cc7e83",
+      "repetitions": [
+        {
+          "treatment": {
+            "wall_ns": 179468800,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=7, letter='T', is_blank=False), Placement(row=8, col=7, letter='A', is_blank=False)), score=4, words=('TA',), main_word='TA', direction='V', row=7, col=7, exchange=())",
+            "full_trials": 128,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 97,
+            "contexts_reused": 159
+          },
+          "control": {
+            "wall_ns": 199173700,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=7, letter='T', is_blank=False), Placement(row=8, col=7, letter='A', is_blank=False)), score=4, words=('TA',), main_word='TA', direction='V', row=7, col=7, exchange=())",
+            "full_trials": 128,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          }
+        },
+        {
+          "control": {
+            "wall_ns": 204136900,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=7, letter='T', is_blank=False), Placement(row=8, col=7, letter='A', is_blank=False)), score=4, words=('TA',), main_word='TA', direction='V', row=7, col=7, exchange=())",
+            "full_trials": 128,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          },
+          "treatment": {
+            "wall_ns": 173100900,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=7, letter='T', is_blank=False), Placement(row=8, col=7, letter='A', is_blank=False)), score=4, words=('TA',), main_word='TA', direction='V', row=7, col=7, exchange=())",
+            "full_trials": 128,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 97,
+            "contexts_reused": 159
+          }
+        },
+        {
+          "treatment": {
+            "wall_ns": 173766100,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=7, letter='T', is_blank=False), Placement(row=8, col=7, letter='A', is_blank=False)), score=4, words=('TA',), main_word='TA', direction='V', row=7, col=7, exchange=())",
+            "full_trials": 128,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 97,
+            "contexts_reused": 159
+          },
+          "control": {
+            "wall_ns": 210844000,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=7, letter='T', is_blank=False), Placement(row=8, col=7, letter='A', is_blank=False)), score=4, words=('TA',), main_word='TA', direction='V', row=7, col=7, exchange=())",
+            "full_trials": 128,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          }
+        }
+      ],
+      "position_geomean_ratio": 0.8571290117062312
+    },
+    {
+      "seed": 251073,
+      "legal_root_count": 8,
+      "fingerprint": "f9171d98febb5aec4a32833d114da61dff03f3d906948d92d868e8bdd7561427",
+      "repetitions": [
+        {
+          "control": {
+            "wall_ns": 75587600,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=6, letter='T', is_blank=False), Placement(row=7, col=7, letter='A', is_blank=False)), score=4, words=('TA',), main_word='TA', direction='H', row=7, col=6, exchange=())",
+            "full_trials": 64,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          },
+          "treatment": {
+            "wall_ns": 56773300,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=6, letter='T', is_blank=False), Placement(row=7, col=7, letter='A', is_blank=False)), score=4, words=('TA',), main_word='TA', direction='H', row=7, col=6, exchange=())",
+            "full_trials": 64,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 54,
+            "contexts_reused": 74
+          }
+        },
+        {
+          "treatment": {
+            "wall_ns": 59617200,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=6, letter='T', is_blank=False), Placement(row=7, col=7, letter='A', is_blank=False)), score=4, words=('TA',), main_word='TA', direction='H', row=7, col=6, exchange=())",
+            "full_trials": 64,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 54,
+            "contexts_reused": 74
+          },
+          "control": {
+            "wall_ns": 73287600,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=6, letter='T', is_blank=False), Placement(row=7, col=7, letter='A', is_blank=False)), score=4, words=('TA',), main_word='TA', direction='H', row=7, col=6, exchange=())",
+            "full_trials": 64,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          }
+        },
+        {
+          "control": {
+            "wall_ns": 72344400,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=6, letter='T', is_blank=False), Placement(row=7, col=7, letter='A', is_blank=False)), score=4, words=('TA',), main_word='TA', direction='H', row=7, col=6, exchange=())",
+            "full_trials": 64,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          },
+          "treatment": {
+            "wall_ns": 59710100,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=6, letter='T', is_blank=False), Placement(row=7, col=7, letter='A', is_blank=False)), score=4, words=('TA',), main_word='TA', direction='H', row=7, col=6, exchange=())",
+            "full_trials": 64,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 54,
+            "contexts_reused": 74
+          }
+        }
+      ],
+      "position_geomean_ratio": 0.7959623258537627
+    },
+    {
+      "seed": 251074,
+      "legal_root_count": 16,
+      "fingerprint": "99dca78f8d56ebefe627159cf882059ffde04a08e599ddc89a5a6b8b22efcae1",
+      "repetitions": [
+        {
+          "treatment": {
+            "wall_ns": 89019200,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=7, letter='T', is_blank=True), Placement(row=8, col=7, letter='A', is_blank=False)), score=2, words=('TA',), main_word='TA', direction='V', row=7, col=7, exchange=())",
+            "full_trials": 96,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 72,
+            "contexts_reused": 120
+          },
+          "control": {
+            "wall_ns": 113744600,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=7, letter='T', is_blank=True), Placement(row=8, col=7, letter='A', is_blank=False)), score=2, words=('TA',), main_word='TA', direction='V', row=7, col=7, exchange=())",
+            "full_trials": 96,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          }
+        },
+        {
+          "control": {
+            "wall_ns": 111570500,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=7, letter='T', is_blank=True), Placement(row=8, col=7, letter='A', is_blank=False)), score=2, words=('TA',), main_word='TA', direction='V', row=7, col=7, exchange=())",
+            "full_trials": 96,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          },
+          "treatment": {
+            "wall_ns": 97768900,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=7, letter='T', is_blank=True), Placement(row=8, col=7, letter='A', is_blank=False)), score=2, words=('TA',), main_word='TA', direction='V', row=7, col=7, exchange=())",
+            "full_trials": 96,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 72,
+            "contexts_reused": 120
+          }
+        },
+        {
+          "treatment": {
+            "wall_ns": 92659100,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=7, letter='T', is_blank=True), Placement(row=8, col=7, letter='A', is_blank=False)), score=2, words=('TA',), main_word='TA', direction='V', row=7, col=7, exchange=())",
+            "full_trials": 96,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 72,
+            "contexts_reused": 120
+          },
+          "control": {
+            "wall_ns": 111606200,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=7, letter='T', is_blank=True), Placement(row=8, col=7, letter='A', is_blank=False)), score=2, words=('TA',), main_word='TA', direction='V', row=7, col=7, exchange=())",
+            "full_trials": 96,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          }
+        }
+      ],
+      "position_geomean_ratio": 0.8288348464080849
+    }
+  ]
+}

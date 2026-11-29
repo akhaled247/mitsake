@@ -1,0 +1,11 @@
+
+## 2026-11-22 - M817 parallel bagless root search
+
+Fixed-depth serial/parallel action and value parity passed at maximum depths 1-4; deterministic completed-depth interruption and eight focused Python tests passed. On the eight M816 performance fixtures, action parity was 8/8, median wall ratio 0.846 missed the preregistered 0.75 gate, and geometric process-CPU ratio 0.547 passed the 1.35 gate. Per-position behavior was heterogeneous, including a 1.9998 maximum wall ratio. Keep the multiworker route opt-in and do not retune on M816. No strength evidence or production change. Next register M818 to isolate node-work savings, worker overhead, and workload skew on new local positions. See M817 disposition, checkpoint, and external_runs/M817/.
+
+## 2026-11-22 - M818-M821 bagless integration evidence
+
+M818 fresh runtime confirmation did not support four-worker PVS wall savings: median ratio 0.9926, CPU ratio 1.0224. M819 then found two of eight M816 Macondo references outside the width12 candidate support; width24 included both. M820 stopped before search because the strict default-off config guard rejected width24; no action outcomes, seeds 8200101-8200109 retired. M821 repaired the guard while preserving width12 default and tested fresh states: width24 reference agreement 7/8 vs 6/8, same median depth, zero fallback, median wall ratio about 1.0 and geometric CPU ratio 1.256. This is a local directional signal, not strength or efficiency evidence. Next integrate and test a separately gated conservation-aware bagless greedy leaf based on pinned Macondo v0.13.9/MAGPIE documentation; no GPL source copying. M796 host and M815 cloud-rights gates remain. See M818-M821 dispositions/checkpoints and external_runs.
+
+
+2026-11-22 / M827-M828 decision: retain M827 only as a synthetic mechanism result. M828 failed the frozen real-position transfer gate (contrast MSE +8.42%, improvement on 1/6 roots). Close this estimator/features/budget combination without tuning or cohort reuse; leave production defaults and champion unchanged. Select a fresh equal-width Pareto support mechanism diagnostic as M829, motivated by the independent M819 support omissions and M821 width-24 signal. Do not reuse M744 fixture/source cohorts.

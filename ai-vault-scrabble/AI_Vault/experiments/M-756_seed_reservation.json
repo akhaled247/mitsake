@@ -1,0 +1,45 @@
+{
+  "experiment_id": "M-756",
+  "status": "COMPLETED_ALL_ARM_SEED_CELLS",
+  "seed_range_inclusive": [
+    20297192,
+    20297193
+  ],
+  "cluster_seeds": [
+    20297192,
+    20297193
+  ],
+  "arms": [
+    "baseline8",
+    "expanded32"
+  ],
+  "games_per_arm_seed_cell": 2,
+  "scheduled_games": 8,
+  "paired_seed_reuse_within_experiment": true,
+  "one_shot_per_arm_seed_cell": true,
+  "no_retries_or_replacements": true,
+  "official_macondo_seeds_only": true,
+  "next_fresh_macondo_seed_after_block": 20297194,
+  "preregistration": "M-756_budget_curve_preregistration.md",
+  "source_freeze": "M-756_source_freeze.json",
+  "collector": "mitsake/scripts/m756_run_cluster.py",
+  "collector_sha256": "CA89DE01A3F571D0F771F1B0F937380E7B9DB464CFAFEDBEB557CD57F3E79F7F",
+  "completed_arm_seed_cells": [
+    "baseline8/20297192",
+    "expanded32/20297192",
+    "expanded32/20297193",
+    "baseline8/20297193"
+  ],
+  "invoked_arm_seed_cells": [
+    "baseline8/20297192",
+    "expanded32/20297192"
+  ],
+  "next_arm_seed_cell": "expanded32/20297193",
+  "retired_seed_values": [
+    20297192,
+    20297193
+  ],
+  "next_fresh_macondo_seed": 20297194,
+  "aggregate": "M-756_aggregate.json",
+  "disposition": "M-756_disposition.md"
+}

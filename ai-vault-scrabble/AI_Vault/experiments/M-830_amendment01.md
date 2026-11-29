@@ -1,0 +1,5 @@
+# M830 amendment 01: bounded seed-free support fixture
+
+Before M830 seed capture or action-value evaluation, the registered empty-board NWL23 preflight was run with rack `AEIRST?`. It exposed an infeasible fixture: Python generated 24,874 legal moves, and the existing Pareto front extraction is quadratic in the number of moves. The preflight was interrupted before finishing; no preflight result, cohort seed, rack-world sample, or value was produced.
+
+Replace only the seed-free correctness fixture with an empty board, rack `AABCDEF`, and a deterministic eight-word lexicon (`AA`, `AB`, `AC`, `AD`, `AE`, `AF`, `BA`, `CA`). Require the same full native/Python ordering parity, support cardinality equality, legal uniqueness, and repeat determinism. This bounds the fixture's legal action count while exercising the production candidate-pool implementation. The actual registered source cohort, NWL23 assets, treatment, metrics, thresholds, and resource limits are unchanged. This is a label-blind feasibility amendment made before any seed capture or outcome access. Freeze the amended runner and amendment before retrying the preflight.

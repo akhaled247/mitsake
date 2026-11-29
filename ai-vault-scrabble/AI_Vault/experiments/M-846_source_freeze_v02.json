@@ -1,0 +1,54 @@
+{
+  "experiment_id": "M-846",
+  "status": "FROZEN_BEFORE_ATTEMPT_02",
+  "classification": "EXPLORATORY_ONLY_IMPLEMENTATION_PRECEDED_DETAILED_PREREGISTRATION",
+  "date_utc": "2026-11-22",
+  "attempt_01": {
+    "status": "INFRASTRUCTURE_FAILURE_BEFORE_TEST_BODY",
+    "exit_code": 1,
+    "elapsed_seconds": 0.4095176998525858,
+    "artifact_dir": "ai-vault-scrabble/AI_Vault/experiments/M-846_children/formal",
+    "cause": "Embedded CPython failed to locate the encodings module during Python::initialize(). No progress marker or algorithm result was emitted."
+  },
+  "protocol_deviation": "M845 selected the mechanism before implementation, but the test-only prototype and compile-only preflight preceded the detailed M846 preregistration. Amendment 02 records this; M846 is exploratory and cannot confirm or promote an algorithm.",
+  "amendments": [
+    "ai-vault-scrabble/AI_Vault/experiments/M-846_amendment01.md",
+    "ai-vault-scrabble/AI_Vault/experiments/M-846_amendment02_protocol_order.md",
+    "ai-vault-scrabble/AI_Vault/experiments/M-846_amendment03_embed_python_home.md"
+  ],
+  "command": [
+    ".venv/Scripts/python.exe",
+    "scripts/m846_run_frozen_test.py",
+    "--test-binary",
+    "scrabble_native/target/debug/deps/scrabble_native-f0e628f077d3dcf2.exe",
+    "--output-dir",
+    "ai-vault-scrabble/AI_Vault/experiments/M-846_children/attempt02",
+    "--timeout-seconds",
+    "120",
+    "--python-home",
+    "C:/Program Files/WindowsApps/PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0"
+  ],
+  "environment": {
+    "rustc": "rustc 1.99.0 (b940084d7 2026-09-28)",
+    "cargo": "cargo 1.99.0 (5f94df478 2026-08-27)",
+    "python_home": "C:/Program Files/WindowsApps/PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0",
+    "python_home_encodings_exists": true
+  },
+  "unchanged_inputs": {
+    "test_binary_sha256": "4d62b15edd98519215709b25a6ed63b0b7ccec0ce009adf876671ebf061c06cb",
+    "mitsake/scrabble_native/src/endgame.rs": "278dd9db67265fb7bc81d71dede890f59f2f6057a510c9e08a4b045775298067",
+    "mitsake/scrabble_native/src/score.rs": "adb08ff30c3a3ecfd0a42b3e58f544cd234b5e608fc6f9212c9d0bbc3a7abbf6",
+    "mitsake/scrabble_native/src/board.rs": "05e858ed6365be85b2a11f949301efe5e7184922e2266e4df6f9bd2f7c2f09b5",
+    "mitsake/scrabble_native/src/game.rs": "fde2992c0e9ce6b91fa0db655bc3c8ebaf50cd5bbcc8576c848a0457ea6e289d",
+    "mitsake/scrabble_native/src/lib.rs": "ebc152fe351317ed51356df5b7cc775384fa90035ed94f94379a94a6da73515c",
+    "mitsake/scrabble_native/Cargo.toml": "ec209177ac354406c2f55ee8a5b3bd5ec730772fba66717baf31099308bd099e",
+    "mitsake/scripts/m841_process_watchdog.py": "58642a732a9fb81bba6e78ab43a4dba402290cc29db7bb54e406f04d0b0e3dd1",
+    "ai-vault-scrabble/AI_Vault/experiments/M-846_transpose_canonical_tt_preregistration.md": "ed5ca12cc32b65055669a4442eeb8d8dcf21aae567618deaa5d553d75ac709a4",
+    "ai-vault-scrabble/AI_Vault/experiments/M-846_amendment01.md": "4fcce7c254ba04aaa541658dfe6c7e486c6bc8adace352ddd5e75dea36fdb128",
+    "ai-vault-scrabble/AI_Vault/experiments/M-846_amendment02_protocol_order.md": "5f01d290d8ff7203353cd5e28414ccd4bbbca9df59a681298af9e15d4ef71393",
+    "ai-vault-scrabble/AI_Vault/experiments/M-846_amendment03_embed_python_home.md": "82d65ad8fa22cd74c1cc0704513182441847de1b134f371f3c7179250a9a99b6"
+  },
+  "attempt_02_sha256": {
+    "mitsake/scripts/m846_run_frozen_test.py": "fc742e3ceff3b6ac10a79cb4f576195eb2dc427c1a64cf9b4d1ffda7de6fab2e"
+  }
+}

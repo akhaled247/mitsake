@@ -1,0 +1,23 @@
+{
+  "experiment_id": "M-835-T1",
+  "status": "PASS_EXACT_ORACLE_PARITY",
+  "stage": "Tier 1 correctness-only",
+  "primary_family": "belief state, rack inference, hidden-information modeling",
+  "hypothesis": "Uniform probability over distinct legal exchange multisets, combined with hypergeometric old-rack and redraw transitions, yields the exact post-exchange rack distribution under the stated policy prior.",
+  "fixtures": 5,
+  "coverage": "Every distinct exchange multiset feasible from at least one rack was tested in each frozen pool; physical tile-instance rack worlds and physical redraw subsets were enumerated independently in the oracle.",
+  "faces": "Three to five faces per pool, including blank as a distinct face; each multiplicity is 0 to 3; rack sizes 1 to 4; bag size at least 7.",
+  "result": "All full posterior mappings matched exactly using Fraction arithmetic. Normalization, rack-size conservation, and invalid-exchange checks passed.",
+  "focused_tests": {
+    "command": "cd mitsake; .\\.venv\\Scripts\\python.exe -m pytest tests/test_m835_exchange_belief.py --tb=line --override-ini addopts= -q",
+    "passed": 6,
+    "failed": 0,
+    "runtime_seconds": 5.15
+  },
+  "source_freeze": "M-835_tier1_source_freeze.json",
+  "reproduction": "Run the focused pytest command above from the repository root's mitsake directory.",
+  "interpretation": "Exact implementation parity for the registered simplified exchange policy only. No evidence that the policy matches Macondo or another opponent; no posterior predictive, playing-strength, production-default, champion, or promotion claim.",
+  "seeds": [],
+  "macondo_calls": 0,
+  "nwl23_data_loaded": false
+}

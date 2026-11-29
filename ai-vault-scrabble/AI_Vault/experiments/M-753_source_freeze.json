@@ -1,0 +1,38 @@
+{
+  "experiment_id": "M-753",
+  "status": "FROZEN_BEFORE_OFFICIAL_SEED_INVOCATION",
+  "preregistration": "M-753_parallel_simming_exploratory_preregistration.md",
+  "working_tree_note": "Workspace has pre-existing dirty files. Hashes freeze exact operative sources and compiled native module; no Git reset/clean or commit was performed.",
+  "operative_files": {
+    "mitsake/scripts/m753_run_cluster.py": "84F5CF5995738F4E80730D13DECDA6C75E184777C794B92D7A01628B38248647",
+    "mitsake/scripts/ex043_macondo_panel.py": "05E96692430CD2D12B5438F03F8EF5713E4BD99157F0469686A99B81239DB858",
+    "mitsake/scrabble_engine/macondo_match.py": "9AB69F3CD446AD35B704CC09360EBEBF33E624281F509201A2B29158EBCCC61C",
+    "mitsake/scrabble_engine/search_diagnostics.py": "79BBA30261DFAE5CB77097645A7E43D49EA946BA3BF0559AA7834DD2BE307229",
+    "mitsake/scrabble_native/src/search.rs": "D527A6AFE0F192FF568B54B8D192EB378323CFD17C0A86D3296EEA777EB6932A",
+    "mitsake/scrabble_engine/agents.py": "E84E91879EF864D95EF334CE778A75E33DE95EAE06B6F8B2F78CDCB423797E81",
+    "mitsake/.venv/Lib/site-packages/scrabble_native/scrabble_native.cp313-win_amd64.pyd": "CE76B8E2075B6F44431D0C7AAF8300C2C9DE384E3CB884EEBC000A9F5330A8CA",
+    "mitsake/lexicons/nwl23.txt": "FE303B9BEE29CFE56415913E8C16BDC7C457631297BB1B74D242B16461DD540B"
+  },
+  "macondo": {
+    "source_tag": "v0.13.9",
+    "dependency_revision": "8a2a24b89445e52162b37ff850e2c1f944fca797",
+    "helper_source_revision": "d27488954d531b90a8911a65254953400e0b6239",
+    "macondo_exe_sha256": "25D0CCA69144B2F309FDB80AE1D56C311F6A996B06C41B1C1BD52D2C8220E070",
+    "cgp_helper_sha256": "875551289B49A2A18B1FEC33ECB901BD07D4FBE2D13AF7CE8ED2E01B1B71953B",
+    "nwl23_kwg_sha256": "3E74AF981FDD974E107283F686DA0FE4B7EC84AD0D825D444330C338C33B91BA",
+    "nwl23_klv2_sha256": "37DEA945C29C3773EB4CD5A4117F3D3256C8B548CD3BF3B5CE8A219CB5E0A3FA"
+  },
+  "host": {
+    "platform": "Windows 11 build 26200",
+    "logical_cpus": 16,
+    "mitsake_parallel_workers_requested": 16,
+    "macondo_workers_expected_by_pinned_source": 16
+  },
+  "worker_override": "MITSAKE_SEARCH_PARALLEL_WORKERS=16",
+  "search_profile": "12 candidates parameter, equity_score_union, 8 trials, rollout depth 2, 6000ms rollout cap, legacy fixed parallel root policy, exact-endgame threshold 6",
+  "opponent": "Macondo SIMMING_BOT, NWL23, pinned v0.13.9, standard Stop99 and endgame/pre-endgame configuration",
+  "seed_range_inclusive": [20297180, 20297183],
+  "paired_games_per_seed": 2,
+  "seat_swap_preserve_agent_racks": true,
+  "fault_containment": "One two-game seed cluster per collector process; no retries or replacements; retire entire reserved frame after first invocation."
+}

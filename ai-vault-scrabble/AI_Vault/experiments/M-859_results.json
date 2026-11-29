@@ -1,0 +1,76 @@
+﻿{
+    "experiment":  "M-859",
+    "status":  "TIER1_MECHANISM_PASS",
+    "freeze_version":  "v02",
+    "frozen_hashes_match_after_run":  true,
+    "pytest":  "4 passed",
+    "runner":  "PASS",
+    "parent_wall_seconds":  1.6218239,
+    "exact_values":  {
+                         "dynamic":  "1",
+                         "shifted_dynamic":  "8",
+                         "no_computation":  "1/2",
+                         "best_static_pair":  "3/4",
+                         "myopic_first":  "3/4",
+                         "null_dynamic":  "1/2",
+                         "exhaustive_oracle":  "1"
+                     },
+    "policies":  {
+                     "exhaustive_oracle":  [
+                                               "X",
+                                               [
+                                                   [
+                                                       "0",
+                                                       "Y0"
+                                                   ],
+                                                   [
+                                                       "1",
+                                                       "Y1"
+                                                   ]
+                                               ]
+                                           ],
+                     "static":  [
+                                    "X",
+                                    "Y0"
+                                ],
+                     "enumerated_adaptive_policies":  12,
+                     "dynamic":  [
+                                     "X",
+                                     [
+                                         [
+                                             "0",
+                                             "Y0"
+                                         ],
+                                         [
+                                             "1",
+                                             "Y1"
+                                         ]
+                                     ]
+                                 ],
+                     "myopic":  [
+                                    "Y0",
+                                    [
+                                        [
+                                            "0",
+                                            "X"
+                                        ],
+                                        [
+                                            "1",
+                                            "X"
+                                        ]
+                                    ]
+                                ]
+                 },
+    "gates":  {
+                  "advantage_over_myopic":  "1/4",
+                  "advantage_over_static":  "1/4",
+                  "candidate_matches_exhaustive_oracle":  true,
+                  "null_no_information":  true,
+                  "all_frozen_hashes_match":  true,
+                  "common_shift_policy_invariant":  true
+              },
+    "first_attempt":  "source freeze v01 test suite failed because the supposed malformed one-outcome query was valid; no result generator ran and no algorithm output was produced. Corrected only the test fixture under amendment02, froze v02, and reran once.",
+    "interpretation":  "Synthetic exact finite-horizon mechanism only; no Scrabble position, game, seed, Macondo, NWL23 data, transfer or strength evidence. No integration or default change.",
+    "source_freeze":  "M-859_source_freeze_v02.json",
+    "amendment":  "M-859_amendment02_test_fixture_correction.md"
+}

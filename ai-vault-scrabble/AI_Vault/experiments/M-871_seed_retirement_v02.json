@@ -1,0 +1,59 @@
+{
+  "experiment": "M871-v02",
+  "status": "INVALID_PROTOCOL_SEED_BINDING_NO_ALGORITHM_OUTCOME",
+  "registered_reserved_range": [
+    8712001,
+    8712160
+  ],
+  "registered_fresh_range_invoked": false,
+  "actual_observed_seed_ranges": {
+    "bootstrap": [
+      8711001,
+      8711064
+    ],
+    "offspring_and_control": [
+      8711065,
+      8711096
+    ],
+    "heldout_and_control": [
+      8711097,
+      8711160
+    ]
+  },
+  "actual_seed_labels_were_retired_v01_labels": true,
+  "retired_or_quarantined_ranges": [
+    [
+      8711001,
+      8711160
+    ],
+    [
+      8712001,
+      8712160
+    ]
+  ],
+  "provenance_audit_only": {
+    "event_rows": 256,
+    "complete_rows": 256,
+    "stage_counts": {
+      "bootstrap": 64,
+      "offspring": 32,
+      "offspring_control": 32,
+      "heldout": 64,
+      "heldout_control": 64
+    }
+  },
+  "artifact_paths": [
+    "ai-vault-scrabble\\AI_Vault\\experiments\\children\\M-871\\source_events.jsonl",
+    "ai-vault-scrabble\\AI_Vault\\experiments\\children\\M-871\\source_result.json"
+  ],
+  "artifact_sha256": {
+    "source_events.jsonl": "37f6892825d54c834fe31684ac54cf7ece0f857df14235ab766c6491310b5195",
+    "source_result.json": "35e92016cafacf6604cbe6e23c3b475c3ad228254b0d8c850de566aa414dbb01"
+  },
+  "outcome_fields_analyzed": false,
+  "reuse_or_replay": "prohibited",
+  "cause": "Frozen runner seed constants remained 8711001-8711160 after Amendment 06 reserved 8712001-8712160.",
+  "outcome_payload_was_emitted_and_seen_before_seed_audit": true,
+  "candidate_result_used_for_inference_or_tuning": false,
+  "result_quarantine_reason": "retired seed reuse and result payload visible before seed provenance failure was discovered"
+}

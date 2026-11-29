@@ -1,0 +1,461 @@
+{
+  "classification": "paired Rust depth-2 movegen-context-cache diagnostic; local only",
+  "source_use": "public predecision board, scores, bag, player and rack sizes only",
+  "rack_source": "synthetic inventory-valid racks",
+  "position_source": "C:\\GitHub\\scrabble\\ai-vault-scrabble\\AI_Vault\\experiments\\M-794_data\\20297468\\control\\turns.jsonl",
+  "positions": 45,
+  "repetitions_per_arm_per_position": 9,
+  "search": {
+    "engine": "rust",
+    "seed": 0,
+    "candidates": 6,
+    "trials": 4,
+    "rollout_depth": 2,
+    "rollout_depth_ms_cap": 2500.0,
+    "depth2_inner_eval": "static_equity",
+    "diagnostic_stage_timing": true,
+    "movegen_context_cache": true
+  },
+  "paired_total_wall_seconds": {
+    "control": [
+      3.464183800000683,
+      3.467752399998062,
+      3.4720700999978362,
+      3.5217840999976033,
+      3.5031705999990663,
+      3.4496101999984603,
+      3.4999925000001895,
+      3.578507500001251,
+      4.088316100003794
+    ],
+    "treatment": [
+      3.474756200005686,
+      3.463630700003705,
+      3.4701462999973955,
+      3.4449076999981116,
+      3.4752090999918437,
+      3.483191500002249,
+      3.5039695000014035,
+      3.565419799996562,
+      3.921596200001659
+    ]
+  },
+  "median_paired_total_wall_seconds": {
+    "control": 3.4999925000001895,
+    "treatment": 3.4752090999918437
+  },
+  "treatment_over_control_ratio": 0.9929190133955017,
+  "stage_summary": {
+    "control": {
+      "wall_seconds": 0.0689565999991828,
+      "root_gen_seconds": 0.06826659999933327,
+      "reply_seconds": 0.0,
+      "sampling_seconds": 0.0,
+      "rollout_elapsed_ms": 68.91600000017206,
+      "native_search_call_ms": 68.26050000017858,
+      "root_movegen_ms": 0.2028,
+      "diagnostic_movegen_ms": 0.2027,
+      "diagnostic_ranking_ms": 0.31379999999999997,
+      "diagnostic_trial_setup_ms": 0.0711,
+      "diagnostic_trial_body_ms": 64.0987,
+      "diagnostic_reply_generation_ms": 43.362400000000015,
+      "diagnostic_our_response_ms": 10.9211,
+      "diagnostic_refill_draw_ms": 1.1534999999999997,
+      "diagnostic_cross_mask_ms": 2.1359,
+      "opponent_reply_generations": 0,
+      "opponent_reply_play_generations": 0,
+      "our_counter_generations": 0,
+      "depth2_trials_full": 9504,
+      "depth2_trials_fallback_depth1": 0,
+      "depth2_movegen_contexts_built": 0,
+      "depth2_movegen_contexts_reused": 0
+    },
+    "treatment": {
+      "wall_seconds": 0.06718869999986055,
+      "root_gen_seconds": 0.06653390000064974,
+      "reply_seconds": 0.0,
+      "sampling_seconds": 0.0,
+      "rollout_elapsed_ms": 67.14869999996154,
+      "native_search_call_ms": 66.52789999952802,
+      "root_movegen_ms": 0.1995,
+      "diagnostic_movegen_ms": 0.1994,
+      "diagnostic_ranking_ms": 0.2947,
+      "diagnostic_trial_setup_ms": 0.07220000000000001,
+      "diagnostic_trial_body_ms": 61.48800000000001,
+      "diagnostic_reply_generation_ms": 40.8932,
+      "diagnostic_our_response_ms": 11.120099999999999,
+      "diagnostic_refill_draw_ms": 1.1388,
+      "diagnostic_cross_mask_ms": 2.1766,
+      "opponent_reply_generations": 0,
+      "opponent_reply_play_generations": 0,
+      "our_counter_generations": 0,
+      "depth2_trials_full": 9504,
+      "depth2_trials_fallback_depth1": 0,
+      "depth2_movegen_contexts_built": 10755,
+      "depth2_movegen_contexts_reused": 8253
+    }
+  },
+  "positions_detail": [
+    {
+      "position": 0,
+      "bag_count": 86,
+      "move": "H8 AA 4",
+      "control_median_seconds": 0.04278659999999945,
+      "treatment_median_seconds": 0.043032700000367186,
+      "treatment_over_control_ratio": 1.0057518008060407
+    },
+    {
+      "position": 1,
+      "bag_count": 80,
+      "move": "7H AA 11",
+      "control_median_seconds": 0.09553630000027624,
+      "treatment_median_seconds": 0.09645989999989979,
+      "treatment_over_control_ratio": 1.009667529510991
+    },
+    {
+      "position": 2,
+      "bag_count": 77,
+      "move": "9H AA 11",
+      "control_median_seconds": 0.1969586999994135,
+      "treatment_median_seconds": 0.19962289999966742,
+      "treatment_over_control_ratio": 1.0135266936685805
+    },
+    {
+      "position": 3,
+      "bag_count": 73,
+      "move": "9H AA 11",
+      "control_median_seconds": 0.06454389999998966,
+      "treatment_median_seconds": 0.0628487000003588,
+      "treatment_over_control_ratio": 0.9737357054712974
+    },
+    {
+      "position": 4,
+      "bag_count": 66,
+      "move": "9I AA 9",
+      "control_median_seconds": 0.10637279999991733,
+      "treatment_median_seconds": 0.11026120000042283,
+      "treatment_over_control_ratio": 1.036554457535277
+    },
+    {
+      "position": 5,
+      "bag_count": 62,
+      "move": "6G AE 13",
+      "control_median_seconds": 0.11146470000039699,
+      "treatment_median_seconds": 0.109352299999955,
+      "treatment_over_control_ratio": 0.9810487086904243
+    },
+    {
+      "position": 6,
+      "bag_count": 58,
+      "move": "6G AE 13",
+      "control_median_seconds": 0.10252920000039012,
+      "treatment_median_seconds": 0.10140460000002349,
+      "treatment_over_control_ratio": 0.9890314173878042
+    },
+    {
+      "position": 7,
+      "bag_count": 51,
+      "move": "G7 AREA 8",
+      "control_median_seconds": 0.09669970000049943,
+      "treatment_median_seconds": 0.09298609999950713,
+      "treatment_over_control_ratio": 0.9615965716442437
+    },
+    {
+      "position": 8,
+      "bag_count": 47,
+      "move": "7H sAE 15",
+      "control_median_seconds": 0.050360299999738345,
+      "treatment_median_seconds": 0.05114349999985279,
+      "treatment_over_control_ratio": 1.0155519327747953
+    },
+    {
+      "position": 9,
+      "bag_count": 45,
+      "move": "G7 AREA 8",
+      "control_median_seconds": 0.07859599999937927,
+      "treatment_median_seconds": 0.07513620000008814,
+      "treatment_over_control_ratio": 0.9559799480976328
+    },
+    {
+      "position": 10,
+      "bag_count": 38,
+      "move": "L11 AA 8",
+      "control_median_seconds": 0.05726200000026438,
+      "treatment_median_seconds": 0.057138600000143924,
+      "treatment_over_control_ratio": 0.9978449931871068
+    },
+    {
+      "position": 11,
+      "bag_count": 34,
+      "move": "N10 AA 10",
+      "control_median_seconds": 0.053321900000810274,
+      "treatment_median_seconds": 0.0502531000001909,
+      "treatment_over_control_ratio": 0.9424476622068466
+    },
+    {
+      "position": 12,
+      "bag_count": 30,
+      "move": "N10 AA 10",
+      "control_median_seconds": 0.0689565999991828,
+      "treatment_median_seconds": 0.06634149999990768,
+      "treatment_over_control_ratio": 0.9620761464557982
+    },
+    {
+      "position": 13,
+      "bag_count": 27,
+      "move": "B1 AA 14",
+      "control_median_seconds": 0.05978349999986676,
+      "treatment_median_seconds": 0.05843220000042493,
+      "treatment_over_control_ratio": 0.9773967733664832
+    },
+    {
+      "position": 14,
+      "bag_count": 25,
+      "move": "L10 YEA 16",
+      "control_median_seconds": 0.05446190000020579,
+      "treatment_median_seconds": 0.054411699999945995,
+      "treatment_over_control_ratio": 0.9990782547017345
+    },
+    {
+      "position": 15,
+      "bag_count": 20,
+      "move": "1G ANA 11",
+      "control_median_seconds": 0.05325529999936407,
+      "treatment_median_seconds": 0.052441199999520904,
+      "treatment_over_control_ratio": 0.9847132585892318
+    },
+    {
+      "position": 16,
+      "bag_count": 17,
+      "move": "G7 AREAE 9",
+      "control_median_seconds": 0.05650560000049154,
+      "treatment_median_seconds": 0.05568519999997079,
+      "treatment_over_control_ratio": 0.9854810850515062
+    },
+    {
+      "position": 17,
+      "bag_count": 10,
+      "move": "G5 ZAIRE 20",
+      "control_median_seconds": 0.07457929999964108,
+      "treatment_median_seconds": 0.0757739999999103,
+      "treatment_over_control_ratio": 1.0160191903152078
+    },
+    {
+      "position": 18,
+      "bag_count": 3,
+      "move": "14A CASEASES 74",
+      "control_median_seconds": 0.03302760000042326,
+      "treatment_median_seconds": 0.031407400000716734,
+      "treatment_over_control_ratio": 0.9509440589178213
+    },
+    {
+      "position": 19,
+      "bag_count": 0,
+      "move": "14M EH 23",
+      "control_median_seconds": 0.025892599999679078,
+      "treatment_median_seconds": 0.02714179999929911,
+      "treatment_over_control_ratio": 1.048245444630339
+    },
+    {
+      "position": 20,
+      "bag_count": 0,
+      "move": "E10 COOEE 14",
+      "control_median_seconds": 0.012304300000323565,
+      "treatment_median_seconds": 0.011088899999776913,
+      "treatment_over_control_ratio": 0.9012215241407727
+    },
+    {
+      "position": 21,
+      "bag_count": 0,
+      "move": "1G ONO 11",
+      "control_median_seconds": 0.008090100000117673,
+      "treatment_median_seconds": 0.008486799999445793,
+      "treatment_over_control_ratio": 1.0490352405189491
+    },
+    {
+      "position": 22,
+      "bag_count": 86,
+      "move": "H8 AA 4",
+      "control_median_seconds": 0.043385099999795784,
+      "treatment_median_seconds": 0.04126620000079129,
+      "treatment_over_control_ratio": 0.9511606519516038
+    },
+    {
+      "position": 23,
+      "bag_count": 86,
+      "move": "H8 AA 4",
+      "control_median_seconds": 0.04131390000020474,
+      "treatment_median_seconds": 0.04140370000004623,
+      "treatment_over_control_ratio": 1.0021736025851116
+    },
+    {
+      "position": 24,
+      "bag_count": 80,
+      "move": "7H AA 11",
+      "control_median_seconds": 0.09757539999918663,
+      "treatment_median_seconds": 0.09747739999966143,
+      "treatment_over_control_ratio": 0.9989956484982279
+    },
+    {
+      "position": 25,
+      "bag_count": 73,
+      "move": "I7 AHA 14",
+      "control_median_seconds": 0.05123900000035064,
+      "treatment_median_seconds": 0.05115849999947386,
+      "treatment_over_control_ratio": 0.9984289310705472
+    },
+    {
+      "position": 26,
+      "bag_count": 70,
+      "move": "K6 AA 9",
+      "control_median_seconds": 0.08657719999973779,
+      "treatment_median_seconds": 0.08844119999957911,
+      "treatment_over_control_ratio": 1.0215299178056922
+    },
+    {
+      "position": 27,
+      "bag_count": 67,
+      "move": "I2 AA 9",
+      "control_median_seconds": 0.08331579999958194,
+      "treatment_median_seconds": 0.08498050000071089,
+      "treatment_over_control_ratio": 1.019980603932715
+    },
+    {
+      "position": 28,
+      "bag_count": 61,
+      "move": "D12 AA 10",
+      "control_median_seconds": 0.06668339999941963,
+      "treatment_median_seconds": 0.06807469999966997,
+      "treatment_over_control_ratio": 1.020864263073905
+    },
+    {
+      "position": 29,
+      "bag_count": 59,
+      "move": "D12 AA 10",
+      "control_median_seconds": 0.10644020000017917,
+      "treatment_median_seconds": 0.1121502000005421,
+      "treatment_over_control_ratio": 1.0536451453525388
+    },
+    {
+      "position": 30,
+      "bag_count": 56,
+      "move": "D12 AA 10",
+      "control_median_seconds": 0.17714909999995143,
+      "treatment_median_seconds": 0.1790551999993113,
+      "treatment_over_control_ratio": 1.0107598627334848
+    },
+    {
+      "position": 31,
+      "bag_count": 49,
+      "move": "C11 ALAE 8",
+      "control_median_seconds": 0.1340503000001263,
+      "treatment_median_seconds": 0.13163170000007085,
+      "treatment_over_control_ratio": 0.9819575189309299
+    },
+    {
+      "position": 32,
+      "bag_count": 42,
+      "move": "9I ETA 15",
+      "control_median_seconds": 0.1314967999996952,
+      "treatment_median_seconds": 0.13076619999992545,
+      "treatment_over_control_ratio": 0.9944439712618751
+    },
+    {
+      "position": 33,
+      "bag_count": 39,
+      "move": "C11 ALAE 8",
+      "control_median_seconds": 0.10921020000023418,
+      "treatment_median_seconds": 0.10792360000050394,
+      "treatment_over_control_ratio": 0.9882190491389313
+    },
+    {
+      "position": 34,
+      "bag_count": 33,
+      "move": "9I ETA 15",
+      "control_median_seconds": 0.10429459999977553,
+      "treatment_median_seconds": 0.10047300000042014,
+      "treatment_over_control_ratio": 0.963357642683671
+    },
+    {
+      "position": 35,
+      "bag_count": 28,
+      "move": "9I ETA 15",
+      "control_median_seconds": 0.10568450000027951,
+      "treatment_median_seconds": 0.1052174999995259,
+      "treatment_over_control_ratio": 0.995581187395007
+    },
+    {
+      "position": 36,
+      "bag_count": 24,
+      "move": "10L EAVE 7",
+      "control_median_seconds": 0.17705430000023625,
+      "treatment_median_seconds": 0.17753959999936342,
+      "treatment_over_control_ratio": 1.0027409670317327
+    },
+    {
+      "position": 37,
+      "bag_count": 21,
+      "move": "15A DEME 8",
+      "control_median_seconds": 0.10890829999971174,
+      "treatment_median_seconds": 0.11079460000019026,
+      "treatment_over_control_ratio": 1.0173200757011496
+    },
+    {
+      "position": 38,
+      "bag_count": 18,
+      "move": "15F AE 17",
+      "control_median_seconds": 0.1289091999997254,
+      "treatment_median_seconds": 0.12860639999962586,
+      "treatment_over_control_ratio": 0.9976510598149693
+    },
+    {
+      "position": 39,
+      "bag_count": 11,
+      "move": "15F AE 17",
+      "control_median_seconds": 0.05491859999983717,
+      "treatment_median_seconds": 0.053489900000386115,
+      "treatment_over_control_ratio": 0.9739851343724113
+    },
+    {
+      "position": 40,
+      "bag_count": 10,
+      "move": "15F AE 17",
+      "control_median_seconds": 0.05395559999942634,
+      "treatment_median_seconds": 0.05489520000082848,
+      "treatment_over_control_ratio": 1.017414318465778
+    },
+    {
+      "position": 41,
+      "bag_count": 5,
+      "move": "9I ETA 15",
+      "control_median_seconds": 0.045178800000030606,
+      "treatment_median_seconds": 0.046639300000606454,
+      "treatment_over_control_ratio": 1.0323271091878239
+    },
+    {
+      "position": 42,
+      "bag_count": 0,
+      "move": "15C MINAE 23",
+      "control_median_seconds": 0.02183569999942847,
+      "treatment_median_seconds": 0.018381500000032247,
+      "treatment_over_control_ratio": 0.8418095138014062
+    },
+    {
+      "position": 43,
+      "bag_count": 0,
+      "move": "D2 GENIE 12",
+      "control_median_seconds": 0.018322599999919476,
+      "treatment_median_seconds": 0.01637730000038573,
+      "treatment_over_control_ratio": 0.8938305699222657
+    },
+    {
+      "position": 44,
+      "bag_count": 0,
+      "move": "9I ET 14",
+      "control_median_seconds": 0.014579899999262125,
+      "treatment_median_seconds": 0.013112999999975727,
+      "treatment_over_control_ratio": 0.8993888847412783
+    }
+  ],
+  "platform": "Windows-11-10.0.26200-SP0"
+}

@@ -1,0 +1,57 @@
+{
+  "experiment_id": "M-846",
+  "status": "FROZEN_BEFORE_FORMAL_RESULT_RUN",
+  "classification": "EXPLORATORY_ONLY_IMPLEMENTATION_PRECEDED_DETAILED_PREREGISTRATION",
+  "date_utc": "2026-11-22",
+  "primary_family": "Search structure and endgame solving",
+  "hypothesis": "Main-diagonal canonicalization of value-only exact-search transposition keys preserves legal actions and exact values and reduces exact-search node count on symmetric fixtures.",
+  "protocol_deviation": "M845 selected the mechanism before implementation, but the test-only prototype and compile-only preflight preceded the detailed M846 preregistration. Amendment 02 records this. No result-producing run or outcome value was observed before gates were frozen.",
+  "preregistration": "ai-vault-scrabble/AI_Vault/experiments/M-846_transpose_canonical_tt_preregistration.md",
+  "amendments": [
+    "ai-vault-scrabble/AI_Vault/experiments/M-846_amendment01.md",
+    "ai-vault-scrabble/AI_Vault/experiments/M-846_amendment02_protocol_order.md"
+  ],
+  "frozen_command": [
+    "python",
+    "mitsake/scripts/m846_run_frozen_test.py",
+    "--test-binary",
+    "mitsake/scrabble_native/target/debug/deps/scrabble_native-f0e628f077d3dcf2.exe",
+    "--output-dir",
+    "ai-vault-scrabble/AI_Vault/experiments/M-846_children/formal",
+    "--timeout-seconds",
+    "120"
+  ],
+  "build_preflight": {
+    "command": "cargo test --no-run",
+    "working_directory": "mitsake/scrabble_native",
+    "exit_code": 0,
+    "result_test_executed": false
+  },
+  "toolchain": {
+    "rustc": "rustc 1.99.0 (b940084d7 2026-09-28)",
+    "cargo": "cargo 1.99.0 (5f94df478 2026-08-27)",
+    "platform": "Windows"
+  },
+  "input_policy": {
+    "official_seeds": false,
+    "local_game_generation": false,
+    "macondo_invocations": 0,
+    "external_or_cloud_lexicon": false,
+    "prior_cohorts_used": false,
+    "production_defaults_changed": false
+  },
+  "sha256": {
+    "test_binary": "4d62b15edd98519215709b25a6ed63b0b7ccec0ce009adf876671ebf061c06cb",
+    "mitsake/scrabble_native/src/endgame.rs": "278dd9db67265fb7bc81d71dede890f59f2f6057a510c9e08a4b045775298067",
+    "mitsake/scrabble_native/src/score.rs": "adb08ff30c3a3ecfd0a42b3e58f544cd234b5e608fc6f9212c9d0bbc3a7abbf6",
+    "mitsake/scrabble_native/src/board.rs": "05e858ed6365be85b2a11f949301efe5e7184922e2266e4df6f9bd2f7c2f09b5",
+    "mitsake/scrabble_native/src/game.rs": "fde2992c0e9ce6b91fa0db655bc3c8ebaf50cd5bbcc8576c848a0457ea6e289d",
+    "mitsake/scrabble_native/src/lib.rs": "ebc152fe351317ed51356df5b7cc775384fa90035ed94f94379a94a6da73515c",
+    "mitsake/scrabble_native/Cargo.toml": "ec209177ac354406c2f55ee8a5b3bd5ec730772fba66717baf31099308bd099e",
+    "mitsake/scripts/m846_run_frozen_test.py": "e62f016ccfae22cf8d2f883d5bfbdeb712ff550268b441e5d3b72b9352928689",
+    "mitsake/scripts/m841_process_watchdog.py": "58642a732a9fb81bba6e78ab43a4dba402290cc29db7bb54e406f04d0b0e3dd1",
+    "ai-vault-scrabble/AI_Vault/experiments/M-846_transpose_canonical_tt_preregistration.md": "ed5ca12cc32b65055669a4442eeb8d8dcf21aae567618deaa5d553d75ac709a4",
+    "ai-vault-scrabble/AI_Vault/experiments/M-846_amendment01.md": "4fcce7c254ba04aaa541658dfe6c7e486c6bc8adace352ddd5e75dea36fdb128",
+    "ai-vault-scrabble/AI_Vault/experiments/M-846_amendment02_protocol_order.md": "5f01d290d8ff7203353cd5e28414ccd4bbbca9df59a681298af9e15d4ef71393"
+  }
+}

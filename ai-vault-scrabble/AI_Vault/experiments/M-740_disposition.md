@@ -18,3 +18,7 @@ The sampled full game did not reach the registered narrow low-bag state. This ex
 - Tier 1 and fixture outcome: `M-740_tier1_results.json`, `M-740_tier2_fixture_results.json`.
 - One-shot fixture reservation and retirement: `M-740_tier2_fixture_reservation.json`, `M-740_seed_retirement.json`.
 - Family remains Root candidate generation/action support = 1 after M739 Opponent action/reply = 1; M740 is infrastructure-only. A new three-family slate selects M741 Compute allocation/sampling/metareasoning, testing event-keyed common-random-world coupling as a distinct mechanism. No source or Macondo seeds are reserved.
+
+## Later descriptor-bound audit (2026-11-22)
+
+A later audit of the shared M740/M865 descriptor found that the registered >=16-cell coverage threshold was impossible: no more than nine cells can occur under tile conservation, hidden-world bounds, and three play-count bands. This does not change M740's recorded one-seed fixture infeasibility, but the descriptor-coverage rationale and threshold must not be treated as evidence. M740 never reached MAP-Elites/QD or any strength evaluation. See `M-865_postrun_descriptor_bound_audit.md`; original preregistration remains immutable.

@@ -1,0 +1,40 @@
+{
+  "attempts": {
+    "attempt01": "M-849_children/tier1/; running 0 tests; no solver values",
+    "attempt02": "M-849_children/tier1_attempt02/; embedded Python startup failed before test body",
+    "attempt03": "M-849_children/tier1_attempt03/; exact selected test exceeded 60 seconds; child terminated/reaped"
+  },
+  "experiment_id": "M-849",
+  "external_inputs": {
+    "cloud": false,
+    "macondo": false,
+    "nwl23": false,
+    "official_seeds": false
+  },
+  "interpretation": "No evidence about spread-versus-win/loss objective disagreement. Tier 2 is not authorized. Do not retry this registration, fixture, or code path unchanged. The full-tree reference was too expensive at the frozen cap; the fixture also violated provenance requirements. A future test needs a fresh fixture and a materially different bounded oracle, preregistered before implementation/data.",
+  "issues": [
+    {
+      "detail": "Tier-1 implementation reused M846 in-memory fixture and miniature trie despite M849 preregistration requiring a newly constructed fixture with no prior experiment position.",
+      "type": "fixture_provenance_violation"
+    },
+    {
+      "detail": "After two harness corrections, the one registered Rust test was terminated/reaped at the frozen 60-second deadline; no solver output or objective result was produced.",
+      "type": "resource_stop"
+    },
+    {
+      "detail": "Frozen command selected zero tests; exit code 0 was not accepted as test execution.",
+      "type": "attempt01_selector_error"
+    },
+    {
+      "detail": "Corrected selector selected one test, but Python::initialize failed before entering the body because PYTHONHOME was unset.",
+      "type": "attempt02_embedded_python_startup"
+    }
+  ],
+  "preregistration": "M-849_exact_endgame_utility_preregistration.md",
+  "primary_family": "Evaluation, utility, and learned value or policy models",
+  "production_defaults_changed": false,
+  "reproduction": "Frozen commands and hashes are in M-849_tier1_source_freeze.json and v02/v03. Do not rerun.",
+  "source_default_changed": false,
+  "status": "PROTOCOL_INVALID_AND_RESOURCE_STOP",
+  "strength_claim": false
+}

@@ -1,0 +1,5 @@
+# M833 attempt 01: blank-stratum support assumption stop
+
+The first M833 runner stopped after capturing the six preregistered legal roots and before calling the depth-two evaluator. Its integrity check assumed every root's public unseen multiset retained both blanks, so that the exact opponent-rack strata were always `{0,1,2}`. The captured public states showed otherwise: three roots had one unseen blank (active strata `{0,1}`) and three had no unseen blanks (active stratum `{0}`). No action-value matrix, estimator result, held-out reference, or strength outcome was computed.
+
+This is a preregistration/support mismatch, not a result for or against adaptive allocation. Preserve the captured cohort and original source freeze. Before any value evaluation, amend the protocol to define root-specific positive-probability blank strata and root-specific M831 fixed allocations, then freeze a versioned runner against the unchanged six positions. No seeds or position cohort are replaced; the captured positions were selected under the frozen capture rules and value outcomes remain untouched.

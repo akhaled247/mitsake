@@ -1,0 +1,28 @@
+{
+  "experiment_id": "M-772",
+  "status": "FROZEN_BEFORE_FIXTURE_COLLECTION",
+  "python": "3.13.14 (tags/v3.13.14:fd17997, Jun 10 2026, 13:03:48) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "source_hashes": {
+    "ai-vault-scrabble/AI_Vault/experiments/M-772_direct_helper_telemetry_preregistration.md": "e767a22c034f3dac5a4f89767a792986e2b0ba6015e8a54f7a846c00247c7508",
+    "mitsake/scrabble_engine/macondo_client.py": "5c24b16b80f40eb1139703e9273741da4547d06fff14c46524ea952d8c7b9c38",
+    "mitsake/scripts/m772_direct_helper_telemetry.py": "b27630ee6bc0adeccd556ca5efac284e44ba84a2653caaaae3fa68674936ae61",
+    ".tools/macondo-cgp-bot-v0.13.9.exe": "875551289b49a2a18b1fec33ecb901bd07d4fbe2d13af7ce8ed2e01b1b71953b",
+    ".tools/macondo-v0.13.9/data/lexica/gaddag/NWL23.kwg": "3e74af981fdd974e107283f686da0fe4b7ec84ad0d825d444330c338c33b91ba",
+    ".tools/macondo-v0.13.9/data/lexica/gaddag/NWL23.klv2": "37dea945c29c3773eb4cd5a4117f3d3256c8b548cd3bf3b5ce8a219cb5e0a3fa",
+    "ai-vault-scrabble/AI_Vault/experiments/M-539_fixtures/seed20269678_game0.cgp": "60270e194fcacae9718de05d4a51a4c8ba060a1a437f2831759cbd64fd20662d",
+    "ai-vault-scrabble/AI_Vault/experiments/M-539_fixtures/seed20269679_game1.cgp": "fd40d206ba2352e212be54443f56dbd0162092ad20151d002ff832d2da9fa8ab",
+    "ai-vault-scrabble/AI_Vault/experiments/M-539_fixtures/seed20269680_game2.cgp": "7778b06abd8af8eca766ce23f9aed17fcfd4a55432a5c7eb4b8075379187fe82",
+    "ai-vault-scrabble/AI_Vault/experiments/M-539_fixtures/seed20269681_game3.cgp": "006c759180fbcce687709c830b625cc070997c5e9bd0f62d7121d7efd2c33692",
+    "ai-vault-scrabble/AI_Vault/experiments/M-539_fixtures/seed20269682_game4.cgp": "35249b9f53e408a564c9dff8be79669621c2cc546cf41bc567d7dee556b9fb9c"
+  },
+  "treatment": "opt-in retained-Popen-handle telemetry in macondo_bot_play",
+  "fixture_count": 5,
+  "timeout_control": "sys.executable child sleeps 5s, timeout 0.2s",
+  "limits": {
+    "wall_seconds": 120,
+    "helper_cpu_seconds": 30,
+    "max_helper_invocations": 16
+  },
+  "command": "cd C:\\GitHub\\scrabble\\mitsake; .\\.venv\\Scripts\\python.exe scripts\\m772_direct_helper_telemetry.py --execute --freeze ..\\ai-vault-scrabble\\AI_Vault\\experiments\\M-772_source_freeze.json --out ..\\ai-vault-scrabble\\AI_Vault\\experiments\\M-772_measurements.json"
+}

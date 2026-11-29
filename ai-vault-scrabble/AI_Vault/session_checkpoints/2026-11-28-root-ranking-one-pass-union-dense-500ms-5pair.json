@@ -1,0 +1,898 @@
+{
+  "status": "COMPLETE",
+  "profile": "seedless synthetic uniform/equity_score_union, static-equity replies",
+  "asset_policy": "in-memory synthetic lexicon only; no NWL23 or game states",
+  "cooperative_movegen": true,
+  "density": "dense",
+  "synthetic_word_count": 1548,
+  "board": "single A at center",
+  "rack": "AEIRST?",
+  "candidate_count": 12,
+  "trials_per_candidate": 8,
+  "rollout_depth": 2,
+  "total_decision_cap_ms": 500.0,
+  "decision_deadline_reserve_ms": 125.0,
+  "paired_ranker_comparison": true,
+  "arm_summary": {
+    "recompute_equity_ms": 218.935,
+    "cached_equity_ms": 96.5354,
+    "recompute_wall_ms": 393.63720000255853,
+    "cached_wall_ms": 391.9970999995712,
+    "recompute_full_trials": 0,
+    "cached_full_trials": 87,
+    "recompute_generated_roots": 66516,
+    "cached_generated_roots": 66516
+  },
+  "paired_deltas": [
+    {
+      "repetition": 0,
+      "cached_minus_recompute_wall_ms": -7.609599968418479,
+      "cached_minus_recompute_ranking_ms": -122.3996,
+      "cached_minus_recompute_full_trials": 87,
+      "cached_minus_recompute_generated_roots": 0
+    },
+    {
+      "repetition": 1,
+      "cached_minus_recompute_wall_ms": 3.208699985407293,
+      "cached_minus_recompute_ranking_ms": -120.889,
+      "cached_minus_recompute_full_trials": 40,
+      "cached_minus_recompute_generated_roots": 0
+    },
+    {
+      "repetition": 2,
+      "cached_minus_recompute_wall_ms": 0.6630999851040542,
+      "cached_minus_recompute_ranking_ms": -116.53120000000003,
+      "cached_minus_recompute_full_trials": 88,
+      "cached_minus_recompute_generated_roots": 0
+    },
+    {
+      "repetition": 3,
+      "cached_minus_recompute_wall_ms": -5.167600000277162,
+      "cached_minus_recompute_ranking_ms": -130.152,
+      "cached_minus_recompute_full_trials": 94,
+      "cached_minus_recompute_generated_roots": 0
+    },
+    {
+      "repetition": 4,
+      "cached_minus_recompute_wall_ms": 0.32210000790655613,
+      "cached_minus_recompute_ranking_ms": -110.71100000000001,
+      "cached_minus_recompute_full_trials": 83,
+      "cached_minus_recompute_generated_roots": 0
+    }
+  ],
+  "repetitions": 5,
+  "median_wall_ms": 392.18750000873115,
+  "over_cap_calls": 0,
+  "rows": [
+    {
+      "repetition": 0,
+      "order": [
+        false,
+        true
+      ],
+      "recompute": {
+        "repetition": 0,
+        "ranker": "recompute_equity_comparator",
+        "wall_ms": 399.98749998630956,
+        "chosen_kind": "play",
+        "chosen_score": 8,
+        "selected_move_key": [
+          [
+            6,
+            5,
+            "T",
+            false
+          ],
+          [
+            6,
+            6,
+            "R",
+            false
+          ],
+          [
+            6,
+            7,
+            "I",
+            false
+          ],
+          [
+            6,
+            8,
+            "A",
+            false
+          ]
+        ],
+        "selected_static_equity": 29.5,
+        "exhaustive_top_static_equity": 29.5,
+        "static_equity_regret": 0.0,
+        "selected_equity_top": false,
+        "selected_legal_move": true,
+        "generated_root_plays": 66516,
+        "root_candidates": 12,
+        "python_root_stage_including_native_ms": 399.63479997823015,
+        "native_search_call_ms": 399.61500000208616,
+        "native_root_movegen_ms": 155.2499,
+        "diagnostic_movegen_ms": 155.2497,
+        "diagnostic_ranking_ms": 218.935,
+        "candidate_visits": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "depth2_trials_full": 0,
+        "depth2_trials_fallback_depth1": 0,
+        "cap_hit": true,
+        "cap_meter_elapsed_ms": 374.2371,
+        "cap_crossing_ms_from_native_start": 374.2204,
+        "post_cap_fallback_calls": 0,
+        "reply_generation_ms": 0.0,
+        "root_movegen_interrupted": false,
+        "movegen_deadline_interrupted": false,
+        "decision_deadline_overrun_ms": 0.0,
+        "partial_root_exact_equity_comparison": {
+          "score_only_static_equity": 25.8,
+          "equity_ranked_static_equity": 29.5,
+          "score_only_score": 8,
+          "equity_ranked_score": 8,
+          "same_move": false,
+          "equity_top_static_equity": 29.5
+        }
+      },
+      "cached": {
+        "repetition": 0,
+        "ranker": "cached_equity_keys",
+        "wall_ms": 392.3779000178911,
+        "chosen_kind": "play",
+        "chosen_score": 8,
+        "selected_move_key": [
+          [
+            8,
+            6,
+            "T",
+            false
+          ],
+          [
+            8,
+            7,
+            "R",
+            false
+          ],
+          [
+            8,
+            8,
+            "I",
+            false
+          ],
+          [
+            8,
+            9,
+            "A",
+            false
+          ]
+        ],
+        "selected_static_equity": 29.5,
+        "exhaustive_top_static_equity": 29.5,
+        "static_equity_regret": 0.0,
+        "selected_equity_top": true,
+        "selected_legal_move": true,
+        "generated_root_plays": 66516,
+        "root_candidates": 12,
+        "python_root_stage_including_native_ms": 392.04599999357015,
+        "native_search_call_ms": 392.03360001556575,
+        "native_root_movegen_ms": 177.2923,
+        "diagnostic_movegen_ms": 177.2921,
+        "diagnostic_ranking_ms": 96.5354,
+        "candidate_visits": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "depth2_trials_full": 87,
+        "depth2_trials_fallback_depth1": 1,
+        "cap_hit": true,
+        "cap_meter_elapsed_ms": 373.97049999999996,
+        "cap_crossing_ms_from_native_start": 373.9054,
+        "post_cap_fallback_calls": 0,
+        "reply_generation_ms": 4.158700000000002,
+        "root_movegen_interrupted": false,
+        "movegen_deadline_interrupted": true,
+        "decision_deadline_overrun_ms": 0.0,
+        "partial_root_exact_equity_comparison": null
+      }
+    },
+    {
+      "repetition": 1,
+      "order": [
+        true,
+        false
+      ],
+      "recompute": {
+        "repetition": 1,
+        "ranker": "recompute_equity_comparator",
+        "wall_ms": 393.63720000255853,
+        "chosen_kind": "play",
+        "chosen_score": 8,
+        "selected_move_key": [
+          [
+            6,
+            5,
+            "T",
+            false
+          ],
+          [
+            6,
+            6,
+            "R",
+            false
+          ],
+          [
+            6,
+            7,
+            "I",
+            false
+          ],
+          [
+            6,
+            8,
+            "A",
+            false
+          ]
+        ],
+        "selected_static_equity": 29.5,
+        "exhaustive_top_static_equity": 29.5,
+        "static_equity_regret": 0.0,
+        "selected_equity_top": false,
+        "selected_legal_move": true,
+        "generated_root_plays": 66516,
+        "root_candidates": 12,
+        "python_root_stage_including_native_ms": 393.3804999978747,
+        "native_search_call_ms": 393.37350000278093,
+        "native_root_movegen_ms": 157.09480000000002,
+        "diagnostic_movegen_ms": 157.09480000000002,
+        "diagnostic_ranking_ms": 217.031,
+        "candidate_visits": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "depth2_trials_full": 0,
+        "depth2_trials_fallback_depth1": 0,
+        "cap_hit": true,
+        "cap_meter_elapsed_ms": 374.13039999999995,
+        "cap_crossing_ms_from_native_start": 374.12899999999996,
+        "post_cap_fallback_calls": 0,
+        "reply_generation_ms": 0.0,
+        "root_movegen_interrupted": false,
+        "movegen_deadline_interrupted": false,
+        "decision_deadline_overrun_ms": 0.0,
+        "partial_root_exact_equity_comparison": {
+          "score_only_static_equity": 25.8,
+          "equity_ranked_static_equity": 29.5,
+          "score_only_score": 8,
+          "equity_ranked_score": 8,
+          "same_move": false,
+          "equity_top_static_equity": 29.5
+        }
+      },
+      "cached": {
+        "repetition": 1,
+        "ranker": "cached_equity_keys",
+        "wall_ms": 396.8458999879658,
+        "chosen_kind": "play",
+        "chosen_score": 8,
+        "selected_move_key": [
+          [
+            8,
+            6,
+            "T",
+            false
+          ],
+          [
+            8,
+            7,
+            "R",
+            false
+          ],
+          [
+            8,
+            8,
+            "I",
+            false
+          ],
+          [
+            8,
+            9,
+            "A",
+            false
+          ]
+        ],
+        "selected_static_equity": 29.5,
+        "exhaustive_top_static_equity": 29.5,
+        "static_equity_regret": 0.0,
+        "selected_equity_top": true,
+        "selected_legal_move": true,
+        "generated_root_plays": 66516,
+        "root_candidates": 12,
+        "python_root_stage_including_native_ms": 396.596500009764,
+        "native_search_call_ms": 396.58920001238585,
+        "native_root_movegen_ms": 159.0972,
+        "diagnostic_movegen_ms": 159.09709999999998,
+        "diagnostic_ranking_ms": 96.14200000000001,
+        "candidate_visits": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "depth2_trials_full": 40,
+        "depth2_trials_fallback_depth1": 1,
+        "cap_hit": true,
+        "cap_meter_elapsed_ms": 374.2918,
+        "cap_crossing_ms_from_native_start": 374.251,
+        "post_cap_fallback_calls": 0,
+        "reply_generation_ms": 5.788899999999998,
+        "root_movegen_interrupted": false,
+        "movegen_deadline_interrupted": true,
+        "decision_deadline_overrun_ms": 0.0,
+        "partial_root_exact_equity_comparison": null
+      }
+    },
+    {
+      "repetition": 2,
+      "order": [
+        false,
+        true
+      ],
+      "recompute": {
+        "repetition": 2,
+        "ranker": "recompute_equity_comparator",
+        "wall_ms": 390.7653000205755,
+        "chosen_kind": "play",
+        "chosen_score": 8,
+        "selected_move_key": [
+          [
+            6,
+            5,
+            "T",
+            false
+          ],
+          [
+            6,
+            6,
+            "R",
+            false
+          ],
+          [
+            6,
+            7,
+            "I",
+            false
+          ],
+          [
+            6,
+            8,
+            "A",
+            false
+          ]
+        ],
+        "selected_static_equity": 29.5,
+        "exhaustive_top_static_equity": 29.5,
+        "static_equity_regret": 0.0,
+        "selected_equity_top": false,
+        "selected_legal_move": true,
+        "generated_root_plays": 66516,
+        "root_candidates": 12,
+        "python_root_stage_including_native_ms": 390.51570001174696,
+        "native_search_call_ms": 390.50889998907223,
+        "native_root_movegen_ms": 151.7585,
+        "diagnostic_movegen_ms": 151.7584,
+        "diagnostic_ranking_ms": 222.47320000000002,
+        "candidate_visits": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "depth2_trials_full": 0,
+        "depth2_trials_fallback_depth1": 0,
+        "cap_hit": true,
+        "cap_meter_elapsed_ms": 374.2353,
+        "cap_crossing_ms_from_native_start": 374.2337,
+        "post_cap_fallback_calls": 0,
+        "reply_generation_ms": 0.0,
+        "root_movegen_interrupted": false,
+        "movegen_deadline_interrupted": false,
+        "decision_deadline_overrun_ms": 0.0,
+        "partial_root_exact_equity_comparison": {
+          "score_only_static_equity": 25.8,
+          "equity_ranked_static_equity": 29.5,
+          "score_only_score": 8,
+          "equity_ranked_score": 8,
+          "same_move": false,
+          "equity_top_static_equity": 29.5
+        }
+      },
+      "cached": {
+        "repetition": 2,
+        "ranker": "cached_equity_keys",
+        "wall_ms": 391.4284000056796,
+        "chosen_kind": "play",
+        "chosen_score": 8,
+        "selected_move_key": [
+          [
+            8,
+            6,
+            "T",
+            false
+          ],
+          [
+            8,
+            7,
+            "R",
+            false
+          ],
+          [
+            8,
+            8,
+            "I",
+            false
+          ],
+          [
+            8,
+            9,
+            "A",
+            false
+          ]
+        ],
+        "selected_static_equity": 29.5,
+        "exhaustive_top_static_equity": 29.5,
+        "static_equity_regret": 0.0,
+        "selected_equity_top": true,
+        "selected_legal_move": true,
+        "generated_root_plays": 66516,
+        "root_candidates": 12,
+        "python_root_stage_including_native_ms": 391.1675999988802,
+        "native_search_call_ms": 391.16030000150204,
+        "native_root_movegen_ms": 172.5811,
+        "diagnostic_movegen_ms": 172.58100000000002,
+        "diagnostic_ranking_ms": 105.942,
+        "candidate_visits": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "depth2_trials_full": 88,
+        "depth2_trials_fallback_depth1": 0,
+        "cap_hit": true,
+        "cap_meter_elapsed_ms": 374.2066,
+        "cap_crossing_ms_from_native_start": 374.19989999999996,
+        "post_cap_fallback_calls": 0,
+        "reply_generation_ms": 4.4225,
+        "root_movegen_interrupted": false,
+        "movegen_deadline_interrupted": true,
+        "decision_deadline_overrun_ms": 0.0,
+        "partial_root_exact_equity_comparison": null
+      }
+    },
+    {
+      "repetition": 3,
+      "order": [
+        true,
+        false
+      ],
+      "recompute": {
+        "repetition": 3,
+        "ranker": "recompute_equity_comparator",
+        "wall_ms": 397.1646999998484,
+        "chosen_kind": "play",
+        "chosen_score": 8,
+        "selected_move_key": [
+          [
+            6,
+            5,
+            "T",
+            false
+          ],
+          [
+            6,
+            6,
+            "R",
+            false
+          ],
+          [
+            6,
+            7,
+            "I",
+            false
+          ],
+          [
+            6,
+            8,
+            "A",
+            false
+          ]
+        ],
+        "selected_static_equity": 29.5,
+        "exhaustive_top_static_equity": 29.5,
+        "static_equity_regret": 0.0,
+        "selected_equity_top": false,
+        "selected_legal_move": true,
+        "generated_root_plays": 66516,
+        "root_candidates": 12,
+        "python_root_stage_including_native_ms": 396.87170000979677,
+        "native_search_call_ms": 396.86239999718964,
+        "native_root_movegen_ms": 149.499,
+        "diagnostic_movegen_ms": 149.4988,
+        "diagnostic_ranking_ms": 224.7883,
+        "candidate_visits": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "depth2_trials_full": 0,
+        "depth2_trials_fallback_depth1": 0,
+        "cap_hit": true,
+        "cap_meter_elapsed_ms": 374.291,
+        "cap_crossing_ms_from_native_start": 374.2895,
+        "post_cap_fallback_calls": 0,
+        "reply_generation_ms": 0.0,
+        "root_movegen_interrupted": false,
+        "movegen_deadline_interrupted": false,
+        "decision_deadline_overrun_ms": 0.0,
+        "partial_root_exact_equity_comparison": {
+          "score_only_static_equity": 25.8,
+          "equity_ranked_static_equity": 29.5,
+          "score_only_score": 8,
+          "equity_ranked_score": 8,
+          "same_move": false,
+          "equity_top_static_equity": 29.5
+        }
+      },
+      "cached": {
+        "repetition": 3,
+        "ranker": "cached_equity_keys",
+        "wall_ms": 391.9970999995712,
+        "chosen_kind": "play",
+        "chosen_score": 8,
+        "selected_move_key": [
+          [
+            8,
+            6,
+            "T",
+            false
+          ],
+          [
+            8,
+            7,
+            "R",
+            false
+          ],
+          [
+            8,
+            8,
+            "I",
+            false
+          ],
+          [
+            8,
+            9,
+            "A",
+            false
+          ]
+        ],
+        "selected_static_equity": 29.5,
+        "exhaustive_top_static_equity": 29.5,
+        "static_equity_regret": 0.0,
+        "selected_equity_top": true,
+        "selected_legal_move": true,
+        "generated_root_plays": 66516,
+        "root_candidates": 12,
+        "python_root_stage_including_native_ms": 391.74769999226555,
+        "native_search_call_ms": 391.7405999964103,
+        "native_root_movegen_ms": 155.4141,
+        "diagnostic_movegen_ms": 155.4141,
+        "diagnostic_ranking_ms": 94.6363,
+        "candidate_visits": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          3
+        ],
+        "depth2_trials_full": 94,
+        "depth2_trials_fallback_depth1": 1,
+        "cap_hit": true,
+        "cap_meter_elapsed_ms": 374.2802,
+        "cap_crossing_ms_from_native_start": 374.24429999999995,
+        "post_cap_fallback_calls": 0,
+        "reply_generation_ms": 6.0298000000000025,
+        "root_movegen_interrupted": false,
+        "movegen_deadline_interrupted": true,
+        "decision_deadline_overrun_ms": 0.0,
+        "partial_root_exact_equity_comparison": null
+      }
+    },
+    {
+      "repetition": 4,
+      "order": [
+        false,
+        true
+      ],
+      "recompute": {
+        "repetition": 4,
+        "ranker": "recompute_equity_comparator",
+        "wall_ms": 391.22479999787174,
+        "chosen_kind": "play",
+        "chosen_score": 8,
+        "selected_move_key": [
+          [
+            6,
+            5,
+            "T",
+            false
+          ],
+          [
+            6,
+            6,
+            "R",
+            false
+          ],
+          [
+            6,
+            7,
+            "I",
+            false
+          ],
+          [
+            6,
+            8,
+            "A",
+            false
+          ]
+        ],
+        "selected_static_equity": 29.5,
+        "exhaustive_top_static_equity": 29.5,
+        "static_equity_regret": 0.0,
+        "selected_equity_top": false,
+        "selected_legal_move": true,
+        "generated_root_plays": 66516,
+        "root_candidates": 12,
+        "python_root_stage_including_native_ms": 390.86340001085773,
+        "native_search_call_ms": 390.8555000089109,
+        "native_root_movegen_ms": 161.2202,
+        "diagnostic_movegen_ms": 161.2202,
+        "diagnostic_ranking_ms": 212.88850000000002,
+        "candidate_visits": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "depth2_trials_full": 0,
+        "depth2_trials_fallback_depth1": 0,
+        "cap_hit": true,
+        "cap_meter_elapsed_ms": 374.1123,
+        "cap_crossing_ms_from_native_start": 374.11100000000005,
+        "post_cap_fallback_calls": 0,
+        "reply_generation_ms": 0.0,
+        "root_movegen_interrupted": false,
+        "movegen_deadline_interrupted": false,
+        "decision_deadline_overrun_ms": 0.0,
+        "partial_root_exact_equity_comparison": {
+          "score_only_static_equity": 25.8,
+          "equity_ranked_static_equity": 29.5,
+          "score_only_score": 8,
+          "equity_ranked_score": 8,
+          "same_move": false,
+          "equity_top_static_equity": 29.5
+        }
+      },
+      "cached": {
+        "repetition": 4,
+        "ranker": "cached_equity_keys",
+        "wall_ms": 391.5469000057783,
+        "chosen_kind": "play",
+        "chosen_score": 8,
+        "selected_move_key": [
+          [
+            8,
+            6,
+            "T",
+            false
+          ],
+          [
+            8,
+            7,
+            "R",
+            false
+          ],
+          [
+            8,
+            8,
+            "I",
+            false
+          ],
+          [
+            8,
+            9,
+            "A",
+            false
+          ]
+        ],
+        "selected_static_equity": 29.5,
+        "exhaustive_top_static_equity": 29.5,
+        "static_equity_regret": 0.0,
+        "selected_equity_top": true,
+        "selected_legal_move": true,
+        "generated_root_plays": 66516,
+        "root_candidates": 12,
+        "python_root_stage_including_native_ms": 391.25719998264685,
+        "native_search_call_ms": 391.250000015134,
+        "native_root_movegen_ms": 156.41389999999998,
+        "diagnostic_movegen_ms": 156.41379999999998,
+        "diagnostic_ranking_ms": 102.17750000000001,
+        "candidate_visits": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "depth2_trials_full": 83,
+        "depth2_trials_fallback_depth1": 1,
+        "cap_hit": true,
+        "cap_meter_elapsed_ms": 373.8633,
+        "cap_crossing_ms_from_native_start": 373.8336,
+        "post_cap_fallback_calls": 0,
+        "reply_generation_ms": 5.070500000000001,
+        "root_movegen_interrupted": false,
+        "movegen_deadline_interrupted": true,
+        "decision_deadline_overrun_ms": 0.0,
+        "partial_root_exact_equity_comparison": null
+      }
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "experiment_id": "M-773",
+  "status": "FROZEN_BEFORE_FIXTURE_COLLECTION",
+  "python": "3.13.14 (tags/v3.13.14:fd17997, Jun 10 2026, 13:03:48) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "logical_cpu_count": 16,
+  "source_hashes": {
+    "ai-vault-scrabble/AI_Vault/experiments/M-773_cpu_bounded_helper_telemetry_preregistration.md": "2e5f079b582a8ed8a2a8e315944b2ce05bbff1e78ab282c98377f4cbc5a6252e",
+    "mitsake/scrabble_engine/macondo_client.py": "8d98b41a7dfc0898500f322ce03b99bf581da77c31c5ecf4a6d8eb1f90f9bdfe",
+    "mitsake/scripts/m773_cpu_bounded_helper_telemetry.py": "bf6816a317b5dfd4176e8dc9882ca4d4384105272d7f3d7bdd27855aba9b24e1",
+    ".tools/macondo-cgp-bot-v0.13.9.exe": "875551289b49a2a18b1fec33ecb901bd07d4fbe2d13af7ce8ed2e01b1b71953b",
+    ".tools/macondo-v0.13.9/data/lexica/gaddag/NWL23.kwg": "3e74af981fdd974e107283f686da0fe4b7ec84ad0d825d444330c338c33b91ba",
+    ".tools/macondo-v0.13.9/data/lexica/gaddag/NWL23.klv2": "37dea945c29c3773eb4cd5a4117f3d3256c8b548cd3bf3b5ce8a219cb5e0a3fa",
+    "ai-vault-scrabble/AI_Vault/experiments/M-545_fixtures/seed20269703_game0.cgp": "d913d8f8cbea2f49ee9304a46a0c1bc358c5c04738953e6021cd840c107a853d",
+    "ai-vault-scrabble/AI_Vault/experiments/M-545_fixtures/seed20269704_game1.cgp": "c06a58c8afaf89e1d0efca4f8f80beb38dabf53fe4d4c5ad2d00d1571b022a99",
+    "ai-vault-scrabble/AI_Vault/experiments/M-545_fixtures/seed20269705_game2.cgp": "be7c4bc460175a2b605a842747c51366d51160ad065f88fc24d403029077582e",
+    "ai-vault-scrabble/AI_Vault/experiments/M-545_fixtures/seed20269706_game3.cgp": "fb404bc786aba9f49b7cac78e229dac93f54b282583470aea1775899dbd34db2",
+    "ai-vault-scrabble/AI_Vault/experiments/M-545_fixtures/seed20269707_game4.cgp": "56d6fb8f32baa03f2bf4aec5a0f3f97c2ae84b8f63443b5285a29f81a6b569c7"
+  },
+  "per_helper_cpu_limit_seconds": 180,
+  "cpu_poll_interval_ms": 20,
+  "per_helper_wall_timeout_seconds": 20,
+  "trace_on_aggregate_limit_seconds": 903.0,
+  "max_fixture_pairs": 5,
+  "busy_loop_cpu_limit_seconds": 0.25,
+  "total_wall_limit_seconds": 240,
+  "command": "cd C:\\GitHub\\scrabble\\mitsake; .\\.venv\\Scripts\\python.exe scripts\\m773_cpu_bounded_helper_telemetry.py --execute --freeze ..\\ai-vault-scrabble\\AI_Vault\\experiments\\M-773_source_freeze.json --out ..\\ai-vault-scrabble\\AI_Vault\\experiments\\M-773_measurements.json"
+}

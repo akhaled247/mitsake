@@ -8,5 +8,8 @@ description = "EX-008 native generate_plays_max_score prototype"
 name = "scrabble_native"
 crate-type = ["cdylib"]
 
+[features]
+klv2-lookup-profile = []
+
 [dependencies]
 pyo3 = { version = "0.29", features = ["extension-module"] }

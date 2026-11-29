@@ -1,0 +1,48 @@
+M812 source-only helper build
+Verified 220 allowlisted files; archive SHA-256 7d0882eb05e01f4642121b53f14f16005c330551d33abacd87df25e9c35404d6
+$ nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv,noheader
+Tesla T4, 15360 MiB, 580.82.07
+$ /content/m812-go/go/bin/go version
+go version go1.27.2 linux/amd64
+$ /content/m812-go/go/bin/go mod edit -replace=github.com/domino14/macondo=../../../macondo-source
+
+$ /content/m812-go/go/bin/go list -m -json github.com/domino14/macondo
+{
+	"Path": "github.com/domino14/macondo",
+	"Version": "v0.13.9",
+	"Replace": {
+		"Path": "../../../macondo-source",
+		"Dir": "/content/m812/macondo-source",
+		"GoMod": "/content/m812/macondo-source/go.mod",
+		"GoVersion": "1.26.1"
+	},
+	"Dir": "/content/m812/macondo-source",
+	"GoMod": "/content/m812/macondo-source/go.mod",
+	"GoVersion": "1.26.1"
+}
+$ /content/m812-go/go/bin/go build -p 2 -mod=readonly -o /content/m812-macondo-cgp-bot .
+go: downloading github.com/domino14/word-golib v0.3.0
+go: downloading github.com/rs/zerolog v1.35.1
+go: downloading github.com/spf13/viper v1.21.0
+go: downloading golang.org/x/text v0.40.0
+go: downloading google.golang.org/protobuf v1.36.12
+go: downloading github.com/samber/lo v1.53.0
+go: downloading github.com/mattn/go-colorable v0.1.15
+go: downloading github.com/pbnjay/memory v0.0.0-20210728143218-7b4eea64cf58
+go: downloading golang.org/x/sync v0.22.0
+go: downloading gopkg.in/yaml.v3 v3.0.1
+go: downloading gonum.org/v1/gonum v0.17.0
+go: downloading google.golang.org/grpc v1.83.0
+go: downloading github.com/fsnotify/fsnotify v1.10.1
+go: downloading github.com/go-viper/mapstructure/v2 v2.5.0
+go: downloading github.com/sagikazarmark/locafero v0.12.0
+go: downloading github.com/spf13/afero v1.15.0
+go: downloading github.com/spf13/cast v1.10.0
+go: downloading github.com/spf13/pflag v1.0.10
+go: downloading github.com/mattn/go-isatty v0.0.24
+go: downloading golang.org/x/net v0.57.0
+go: downloading golang.org/x/sys v0.47.0
+go: downloading github.com/subosito/gotenv v1.6.0
+go: downloading github.com/pelletier/go-toml/v2 v2.4.3
+go: downloading go.yaml.in/yaml/v3 v3.0.5
+go: downloading google.golang.org/genproto/googleapis/rpc v0.0.0-20260807164820-c8921c73eeea

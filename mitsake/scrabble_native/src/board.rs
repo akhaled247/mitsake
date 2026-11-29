@@ -83,33 +83,39 @@ fn cross_mask_at(
     }
     let (dr, dc) = if horizontal { (1i32, 0) } else { (0, 1) };
     let (mut cr, mut cc) = (row as i32 - dr, col as i32 - dc);
-    let mut before = Vec::new();
+    // Every contiguous run fits within one board dimension, so keep these
+    // bounded cross-word buffers on the stack instead of allocating per cell.
+    let mut before = [0u8; BOARD_SIZE];
+    let mut before_len = 0;
     while cr >= 0 && cc >= 0 && cr < BOARD_SIZE as i32 && cc < BOARD_SIZE as i32 {
         let cell = board[cr as usize * BOARD_SIZE + cc as usize];
         if cell == 0 {
             break;
         }
         if let Some((letter_idx, _)) = cell_letter(cell) {
-            before.push(b'A' + letter_idx);
+            before[before_len] = b'A' + letter_idx;
+            before_len += 1;
         }
         cr -= dr;
         cc -= dc;
     }
-    before.reverse();
+    before[..before_len].reverse();
     let (mut cr, mut cc) = (row as i32 + dr, col as i32 + dc);
-    let mut after = Vec::new();
+    let mut after = [0u8; BOARD_SIZE];
+    let mut after_len = 0;
     while cr >= 0 && cc >= 0 && cr < BOARD_SIZE as i32 && cc < BOARD_SIZE as i32 {
         let cell = board[cr as usize * BOARD_SIZE + cc as usize];
         if cell == 0 {
             break;
         }
         if let Some((letter_idx, _)) = cell_letter(cell) {
-            after.push(b'A' + letter_idx);
+            after[after_len] = b'A' + letter_idx;
+            after_len += 1;
         }
         cr += dr;
         cc += dc;
     }
-    trie.cross_letter_mask(&before, &after)
+    trie.cross_letter_mask(&before[..before_len], &after[..after_len])
 }
 
 /// Update cross checks after a placement, preserving every unaffected entry.
@@ -230,5 +236,65 @@ mod tests {
         board[8 * BOARD_SIZE + 7] = b'T' - b'A' + 1;
         update_cross_masks(&board, &mut masks, &second, &trie);
         assert_eq!(masks, pack_cross_masks(&board, &trie));
+    }
+
+    #[test]
+    fn cross_mask_stack_buffers_handle_maximum_adjacent_runs() {
+        let word = "AAAAAAAAAAAAAAA";
+        let trie = test_trie(&[word]);
+        let mut board = [0u8; CELLS];
+        for index in 0..BOARD_SIZE {
+            if index != CENTER {
+                board[CENTER * BOARD_SIZE + index] = 1;
+                board[index * BOARD_SIZE + CENTER] = 1;
+            }
+        }
+
+        let expected_a = 1u32 << (b'A' - b'A');
+        assert_eq!(
+            cross_mask_at(&board, CENTER, CENTER, true, &trie),
+            expected_a
+        );
+        assert_eq!(
+            cross_mask_at(&board, CENTER, CENTER, false, &trie),
+            expected_a
+        );
+    }
+
+    #[test]
+    fn incremental_cross_masks_match_full_recompute_over_occupancy_sequence() {
+        let trie = test_trie(&[
+            "AA", "AB", "AC", "AT", "BA", "BAR", "BAT", "CA", "CAR", "CAT", "RA", "RAT", "TA",
+            "TAR", "ATE", "RATE",
+        ]);
+        let mut board = [0u8; CELLS];
+        let mut masks = pack_cross_masks(&board, &trie);
+        let mut state = 0x5eed_u32;
+        let mut placed = 0;
+
+        while placed < 40 {
+            state = state.wrapping_mul(1_664_525).wrapping_add(1_013_904_223);
+            let row = 4 + (state as usize % 7);
+            state = state.wrapping_mul(1_664_525).wrapping_add(1_013_904_223);
+            let col = 4 + (state as usize % 7);
+            let cell = row * BOARD_SIZE + col;
+            if board[cell] != 0 {
+                continue;
+            }
+
+            let letter = ((state >> 16) % 26) as u8;
+            let is_blank = state & 0x8000 != 0;
+            board[cell] = (letter + 1) | if is_blank { 0x80 } else { 0 };
+            let placement = [(row, col, letter, is_blank)];
+            let updated = update_cross_masks(&board, &mut masks, &placement, &trie);
+
+            assert!(updated > 0);
+            assert_eq!(
+                masks,
+                pack_cross_masks(&board, &trie),
+                "incremental masks diverged after placement {placed} at ({row}, {col})"
+            );
+            placed += 1;
+        }
     }
 }

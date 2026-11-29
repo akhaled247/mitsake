@@ -1,0 +1,7 @@
+# Checkpoint: M810 panel entrypoint integration
+
+M810 closed the panel reachability gap: `ex043_macondo_panel.py --search-bagless-horizon-endgame` defaults off, forwards through `play_search_vs_macondo`/`_search_agent` into the existing guarded SearchAgent option, and records the chosen value in the panel JSON. Focused harness tests: six passed. M808/M809 focused suite: seven passed. A mocked panel integration exercised true and false arm configurations without launching Macondo or a game. No seed was consumed; defaults/champion unchanged.
+
+Colab read-only auth check passed; a requested T4 smoke observed one Tesla T4 allocation and runtime cleanup was confirmed. Notebook: `external_runs/colab-smoke/codex-1795322044-03d4b7-log.ipynb`. No engine code or lexicon was uploaded. The repo's NWL23 attribution and NASPA licensing pages do not establish whether the project's developer license permits ephemeral Colab processing. Verify existing rights before cloud transfer.
+
+Next: develop a Linux build/runtime preflight that pins Macondo v0.13.9 and the NWL23 asset hashes, uses reliable helper process CPU/lifecycle telemetry, and verifies the new panel flag without game invocation. Only after the zero-game preflight and license-scope check, preregister a fresh screen using 20297485 onward. M794 remains the latest valid competitive baseline and failed advancement; M795/M796 have no strategic inference. Keep the M808/M809 route opt-in.

@@ -1,0 +1,35 @@
+{
+  "actual_seed_range_invoked": [
+    8530101,
+    8530108
+  ],
+  "actual_seed_status": "These seeds were already consumed and retired by M853; their reuse invalidates the captured positions.",
+  "artifacts": [
+    "M-854_source_freeze.json",
+    "M-854_seed_reservation.json",
+    "M-854_children/capture_worker/positions.json",
+    "M-854_children/capture_worker/capture_result.json",
+    "M-854_children/capture_worker/capture_progress.jsonl",
+    "M-854_children/capture_supervisor/"
+  ],
+  "capture_elapsed_seconds": 21.797512099612504,
+  "captured_roots": 8,
+  "cause": "M853 worker retained hard-coded SEEDS=8530101..8530132 after M854 preregistered a fresh 8540101..8540132 reservation. Source freeze hashed the worker but no guard asserted the runtime seed block matched the reservation.",
+  "cloud_processing": false,
+  "disposition": "Quarantine all M854 captured positions; do not inspect/use them. Retire the complete reserved 8540101-8540132 block and the reused 8530101-8530108 data. No rollout or replacement under M854. A further continuation requires a protocol-repair exception, a runtime guard binding seed range to reservation, and a wholly fresh block.",
+  "experiment_id": "M-854",
+  "macondo_invocations": 0,
+  "official_seeds": false,
+  "preregistration": "M-854_scrabble_ismcts_capture_repair_preregistration.md",
+  "primary_family": "Search structure and endgame solving",
+  "production_defaults_changed": false,
+  "reserved_seed_range": [
+    8540101,
+    8540132
+  ],
+  "reserved_seeds_invoked": 0,
+  "rollout_invoked": false,
+  "status": "PROTOCOL_INVALID_RETIRED_SEED_REUSE",
+  "strength_claim": false,
+  "supervisor_elapsed_seconds": 26.747534500434995
+}

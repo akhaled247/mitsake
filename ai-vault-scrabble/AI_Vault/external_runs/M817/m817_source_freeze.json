@@ -1,0 +1,64 @@
+{
+  "decision_cap_ms": 6000.0,
+  "experiment": "M817",
+  "files": [
+    {
+      "bytes": 3921,
+      "path": "ai-vault-scrabble\\AI_Vault\\experiments\\M-817_parallel_bagless_search_preregistration.md",
+      "sha256": "ba474a4a139836729cac8cdef04e8872fb5d8f0e2b1b1557c4feffc358e35fd8"
+    },
+    {
+      "bytes": 9063,
+      "path": "mitsake\\scripts\\m817_parallel_bagless_search.py",
+      "sha256": "dbd441e3ffa57d364b50f8009993a0a2e0f31fc49dc23fa0e6e6b8e7f78e2c93"
+    },
+    {
+      "bytes": 165732,
+      "path": "mitsake\\scrabble_engine\\agents.py",
+      "sha256": "e603afb3f6ee05e8577e492a884081fd38fa7115dabcd637bb45265cf4f346fa"
+    },
+    {
+      "bytes": 16585,
+      "path": "mitsake\\scrabble_engine\\game.py",
+      "sha256": "75db005303611ff73c5ec6bcc47ff34ae7fcd1818c918de0316c36d4e9db408e"
+    },
+    {
+      "bytes": 74313,
+      "path": "mitsake\\scrabble_engine\\native_bridge.py",
+      "sha256": "bcfce1c0058fb08b897071342f78fd325c38420f12e900c8475d705cd0c7c683"
+    },
+    {
+      "bytes": 182001,
+      "path": "mitsake\\scrabble_native\\src\\endgame.rs",
+      "sha256": "3a7e72eca47cc73d70e047baef090159a02ed9f96e9c6ac6928165882b9ea74e"
+    },
+    {
+      "bytes": 109538,
+      "path": "mitsake\\scrabble_native\\src\\lib.rs",
+      "sha256": "f6f6813bd071543d216524692c64723575a3c734e1458ac42133ab56a5117dfd"
+    },
+    {
+      "bytes": 143,
+      "path": "mitsake\\.venv\\Lib\\site-packages\\scrabble_native\\__init__.py",
+      "sha256": "b9fe3702d508f4551ff983392c5d74e5e56395e80146a298f8a1a149d9f2038b"
+    },
+    {
+      "bytes": 230727,
+      "path": "ai-vault-scrabble\\AI_Vault\\external_runs\\M816\\m816_positions.json",
+      "sha256": "2927a288e46ffd0ca0b79fa1ea12d12fd1986cf8d3343c28825a231c7dce34f0"
+    },
+    {
+      "bytes": 2476609,
+      "path": "mitsake\\lexicons\\nwl23.txt",
+      "sha256": "fe303b9bee29cfe56415913e8c16bdc7c457631297bb1b74d242b16461dd540b"
+    }
+  ],
+  "fixture_experiment": "M816",
+  "frozen_before_timing": true,
+  "positions": 8,
+  "scope": "local diagnostic/performance fixtures only; no new seeds, matches, Macondo invocation, or cloud transfer",
+  "workers": {
+    "control": 1,
+    "treatment": 4
+  }
+}

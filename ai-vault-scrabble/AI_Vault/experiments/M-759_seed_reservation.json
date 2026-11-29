@@ -1,0 +1,51 @@
+﻿{
+    "experiment_id":  "M-759",
+    "status":  "COMPLETED_ALL_CELLS_INTEGRITY_PASS",
+    "seed_range_inclusive":  [
+                                 20297198,
+                                 20297199
+                             ],
+    "cluster_seeds":  [
+                          20297198,
+                          20297199
+                      ],
+    "arms":  [
+                 "uniform_fixed12",
+                 "paired_fixed12"
+             ],
+    "games_per_arm_seed_cell":  2,
+    "scheduled_games":  8,
+    "paired_seed_reuse_within_experiment":  true,
+    "one_shot_per_arm_seed_cell":  true,
+    "official_macondo_seeds_only":  true,
+    "seed_validation":  {
+                            "20297198":  null,
+                            "20297199":  null
+                        },
+    "source_freeze":  "M-759_source_freeze.json",
+    "preregistration":  "M-759_fixed_root_parallel_allocation_preregistration.md",
+    "collector":  "mitsake/scripts/m759_run_cluster.py",
+    "scheduled_arm_seed_cells":  [
+                                     "uniform_fixed12/20297198",
+                                     "paired_fixed12/20297198",
+                                     "paired_fixed12/20297199",
+                                     "uniform_fixed12/20297199"
+                                 ],
+    "completed_arm_seed_cells":  [
+                                     "uniform_fixed12/20297198",
+                                     "paired_fixed12/20297198",
+                                     "paired_fixed12/20297199",
+                                     "uniform_fixed12/20297199"
+                                 ],
+    "invoked_arm_seed_cells":  [
+                                   "uniform_fixed12/20297198",
+                                   "paired_fixed12/20297198",
+                                   "paired_fixed12/20297199",
+                                   "uniform_fixed12/20297199"
+                               ],
+    "retired_seed_values":  [
+                                20297198,
+                                20297199
+                            ],
+    "next_fresh_macondo_seed_after_block":  20297200
+}

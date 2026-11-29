@@ -2,9 +2,11 @@
 
 from __future__ import annotations
 
+import os
 import struct
 from functools import lru_cache
 from pathlib import Path
+from threading import Lock
 
 from .kwg_reader import KWG
 
@@ -19,6 +21,8 @@ DEFAULT_KLV2 = (
 )
 
 _NWL23_STEMS = frozenset({"nwl23", "nwl2023"})
+_RUST_KLV2_SIGNATURE: tuple[str, int, int] | None = None
+_RUST_KLV2_INIT_LOCK = Lock()
 
 
 class KLV2:
@@ -61,21 +65,41 @@ def _letters_to_machine(letters: list[str]) -> list[int]:
     return [tile for _, tile in mapped]
 
 
-@lru_cache(maxsize=1)
-def _default_klv2() -> KLV2 | None:
-    if not DEFAULT_KLV2.is_file():
+@lru_cache(maxsize=4)
+def _load_klv2(path: str, _size: int, _mtime_ns: int) -> KLV2 | None:
+    klv2_path = Path(path)
+    if not klv2_path.is_file():
         return None
-    return KLV2.from_path(DEFAULT_KLV2)
+    return KLV2.from_path(klv2_path)
+
+
+def configured_klv2_path() -> Path:
+    """Return the configured local table path, without bundling or downloading it."""
+    configured = os.environ.get("MITSAKE_NWL23_KLV2_PATH")
+    path = Path(configured).expanduser() if configured else DEFAULT_KLV2
+    return path.resolve()
+
+
+def _default_klv2() -> KLV2 | None:
+    path = configured_klv2_path()
+    try:
+        stat = path.stat()
+    except OSError:
+        return None
+    return _load_klv2(str(path), stat.st_size, stat.st_mtime_ns)
 
 
 def lexicon_uses_klv2(lexicon_name: str | None) -> bool:
     """True when this lexicon should use vendored NWL23.klv2 (not TILE_LEAVE placeholders)."""
-    stem = (lexicon_name or "").strip().lower()
-    return stem in _NWL23_STEMS and _default_klv2() is not None
+    return _is_nwl23_lexicon(lexicon_name) and _default_klv2() is not None
+
+
+def _is_nwl23_lexicon(lexicon_name: str | None) -> bool:
+    return (lexicon_name or "").strip().lower() in _NWL23_STEMS
 
 
 def klv2_leave(letters: list[str], *, lexicon_name: str | None) -> float | None:
-    if not lexicon_uses_klv2(lexicon_name):
+    if not _is_nwl23_lexicon(lexicon_name):
         return None
     klv = _default_klv2()
     if klv is None:
@@ -92,16 +116,34 @@ def export_klv2_for_native() -> tuple[list[int], list[float]] | None:
 
 def ensure_rust_klv2(lexicon_name: str | None) -> bool:
     """Load NWL23.klv2 into scrabble_native when the active lexicon needs it."""
-    if not lexicon_uses_klv2(lexicon_name):
+    global _RUST_KLV2_SIGNATURE
+    if (lexicon_name or "").strip().lower() not in _NWL23_STEMS:
         return False
-    payload = export_klv2_for_native()
-    if payload is None:
-        return False
-    import scrabble_native
 
-    if not hasattr(scrabble_native, "init_nwl23_klv2"):
-        return False
-    nodes, leaves = payload
-    scrabble_native.init_nwl23_klv2(nodes, leaves)
-    loaded = getattr(scrabble_native, "nwl23_klv2_loaded", None)
-    return bool(loaded()) if callable(loaded) else False
+    with _RUST_KLV2_INIT_LOCK:
+        import scrabble_native
+
+        if not hasattr(scrabble_native, "init_nwl23_klv2"):
+            return False
+
+        path = configured_klv2_path()
+        try:
+            stat = path.stat()
+        except OSError:
+            return False
+        signature = (str(path), stat.st_size, stat.st_mtime_ns)
+        loaded = getattr(scrabble_native, "nwl23_klv2_loaded", None)
+        if (
+            signature == _RUST_KLV2_SIGNATURE
+            and callable(loaded)
+            and loaded()
+        ):
+            return True
+
+        klv = _load_klv2(str(path), stat.st_size, stat.st_mtime_ns)
+        if klv is None:
+            return False
+        scrabble_native.init_nwl23_klv2(klv._kwg.nodes, klv._leave_values)
+        is_loaded = bool(loaded()) if callable(loaded) else False
+        _RUST_KLV2_SIGNATURE = signature if is_loaded else None
+        return is_loaded

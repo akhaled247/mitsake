@@ -1,0 +1,125 @@
+{
+  "status": "complete",
+  "classification": "fixed decision-time root-work profile; not strength evidence",
+  "fixture": "C:\\GitHub\\scrabble\\ai-vault-scrabble\\AI_Vault\\experiments\\M-794_data\\20297468\\control\\turns.jsonl",
+  "source_use": "public predecision board, scores, player, bag and rack sizes; synthetic current rack",
+  "lexicon": "NWL23, local authorized environment only",
+  "macondo": {
+    "version": "v0.13.9",
+    "bot": "SIMMING_BOT",
+    "threads": 1,
+    "minimum_sim_plies": 5,
+    "stopping": "standard Stop99",
+    "decision_budget_ms": 2500,
+    "root_work_unit": "sum of per-root first-ply CandidateStats iterations"
+  },
+  "mitsake": {
+    "engine": "Rust",
+    "candidate_pool": "equity_score_union",
+    "candidates": 12,
+    "trials": 8,
+    "depth": 2,
+    "inner_reply": "static_equity",
+    "decision_budget_ms": 2500,
+    "root_work_unit": "completed full depth-2 root trials"
+  },
+  "work_unit_caveat": "Macondo 5-ply root trajectories and Mitsake 2-ply trials are reported separately; only decision wall budget is common.",
+  "repetitions_per_state": 1,
+  "summary": {
+    "macondo": {
+      "calls": 1,
+      "median_decision_wall_seconds": 1.9635845,
+      "total_decision_wall_seconds": 1.9635845,
+      "median_root_candidates": 9,
+      "median_realized_root_trials": 2479,
+      "total_realized_root_trials": 2479,
+      "root_trials_per_second": 1262.487048558389
+    },
+    "mitsake": {
+      "calls": 1,
+      "median_decision_wall_seconds": 0.09791660000337288,
+      "total_decision_wall_seconds": 0.09791660000337288,
+      "median_root_candidates": 12,
+      "median_realized_root_trials": 32,
+      "total_realized_root_trials": 32,
+      "root_trials_per_second": 326.8087331351141
+    }
+  },
+  "elapsed_profile_seconds": 2.313845600001514,
+  "platform": "Windows-11-10.0.26200-SP0",
+  "rows": [
+    {
+      "position": 0,
+      "repetition": 0,
+      "macondo": {
+        "return_code": 0,
+        "decision_wall_seconds": 1.9635845,
+        "process_wall_seconds": 2.2117551999981515,
+        "context_error": "context deadline exceeded",
+        "inferred_racks": -1,
+        "root_candidates": 9,
+        "realized_root_trials": 2479,
+        "ignored_roots": 6,
+        "root_work": [
+          {
+            "first_ply_iterations": 485,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 485,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 485,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 384,
+            "ignored": true
+          },
+          {
+            "first_ply_iterations": 128,
+            "ignored": true
+          },
+          {
+            "first_ply_iterations": 128,
+            "ignored": true
+          },
+          {
+            "first_ply_iterations": 128,
+            "ignored": true
+          },
+          {
+            "first_ply_iterations": 128,
+            "ignored": true
+          },
+          {
+            "first_ply_iterations": 128,
+            "ignored": true
+          }
+        ]
+      },
+      "mitsake": {
+        "decision_wall_seconds": 0.09791660000337288,
+        "selected_action": "8G AA 4",
+        "root_candidates": 12,
+        "realized_root_trials": 32,
+        "fallback_depth1_trials": 0,
+        "candidate_visits": [
+          8,
+          8,
+          8,
+          8
+        ],
+        "candidate_root_ids": [
+          "[(7, 7, 0, false), (8, 7, 0, false)]",
+          "[(7, 7, 0, false), (7, 8, 0, false)]",
+          "[(7, 6, 0, false), (7, 7, 0, false)]",
+          "[(6, 7, 0, false), (7, 7, 0, false)]"
+        ],
+        "deadline_hit": false,
+        "root_movegen_interrupted": false
+      }
+    }
+  ]
+}

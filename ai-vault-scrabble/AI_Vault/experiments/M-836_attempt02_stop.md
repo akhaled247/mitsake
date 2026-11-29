@@ -1,0 +1,3 @@
+# M836 attempt 02: missing v02 freeze, followed by runner execution
+
+The compound command was launched with `mitsake/` as its working directory. The source-freeze Python snippet used repository-root-relative paths and failed on its first input (`FileNotFoundError` for `mitsake/ai-vault-scrabble/...`). The PowerShell command separated the freeze and runner with `;`, so the runner executed despite the freeze failure and emitted exploratory metrics. Preserve those metrics in `M-836_synthetic_results.json`, but do not adjudicate registered gates. `M-836_postrun_source_snapshot.json` captures the exact postrun bytes and explicitly is not a preexecution freeze. No games, seeds, NWL23, or Macondo were involved.

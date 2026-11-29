@@ -3,6 +3,7 @@
 import copy
 import random
 import math
+import os
 import time
 from collections import Counter
 from dataclasses import replace
@@ -11,6 +12,7 @@ import pytest
 
 from scrabble_engine.agents import (
     SearchAgent,
+    adaptive_late_rollout_depth,
     _depth2_trial_value,
     _draw_tiles,
     _candidate_adaptive_trials,
@@ -36,6 +38,7 @@ WORDS = Lexicon(["AT", "TA", "AA", "ATE", "EAT", "TEA", "HAT", "CAT", "ACT", "TH
 
 def test_total_decision_deadline_budget_accounting():
     agent = SearchAgent(rollout_depth=2, total_decision_deadline_ms=6000.0)
+    assert agent.search_cooperative_movegen_deadline is True
     assert agent._remaining_decision_budget_ms(6000.0, 6000.0, 0.0) == 6000.0
     assert agent._remaining_decision_budget_ms(6000.0, 6000.0, 2500.0) == 3500.0
     assert agent._remaining_decision_budget_ms(6000.0, 6000.0, 6000.0) == 0.0
@@ -315,13 +318,26 @@ def _view(board, rack, lexicon, unseen, *, bag_count, opponent_rack_size):
     )
 
 
-def test_depth_defaults_and_rejected_combinations():
+def test_depth_defaults_and_rejected_combinations(monkeypatch):
     agent = SearchAgent()
     assert agent.rollout_depth == 1
     assert agent.rollout_depth_ms_cap == 2500.0
     assert make_agent("search").rollout_depth == 1
     with pytest.raises(ValueError):
         SearchAgent(rollout_depth=3)
+    with pytest.raises(ValueError, match="adaptive late-game depth"):
+        SearchAgent(adaptive_late_game_depth=True, rollout_depth=1)
+    monkeypatch.setenv("SCRABBLE_ENGINE", "rust")
+    parallel_adaptive = SearchAgent(
+        candidates=12,
+        trials=8,
+        rollout_depth=2,
+        rollout_depth_ms_cap=6000.0,
+        candidate_pool="equity_score_union",
+        adaptive_late_game_depth=True,
+        search_parallel_rollouts=True,
+    )
+    assert parallel_adaptive.adaptive_late_game_depth is True
     with pytest.raises(ValueError):
         SearchAgent(rollout_depth=2, rollout_utility="equity_minus_reply_score")
     with pytest.raises(ValueError):
@@ -337,6 +353,210 @@ def test_depth_defaults_and_rejected_combinations():
     with pytest.raises(ValueError):
         SearchAgent(search_depth2_rave_rack_leave=True)
     assert SearchAgent(rollout_depth=2, search_clock_policy="branch_complexity").search_clock_policy == "branch_complexity"
+
+
+@pytest.mark.parametrize(
+    ("unseen", "expected"),
+    [(7, 2), (8, 2), (9, 4), (9, 6), (14, 4), (14, 6), (15, 2), (86, 2)],
+)
+def test_m792_adaptive_late_depth_phase_boundaries(unseen, expected):
+    late_depth = expected if expected in (4, 6) else 4
+    assert adaptive_late_rollout_depth(unseen, enabled=True, late_depth=late_depth) == expected
+    assert adaptive_late_rollout_depth(unseen, enabled=False) == 2
+
+
+@pytest.mark.parametrize("late_plies", [4, 6])
+def test_m795_adaptive_late_depth_routes_configured_ply_count(monkeypatch, late_plies):
+    monkeypatch.setenv("SCRABBLE_ENGINE", "rust")
+    from scrabble_engine import native_bridge
+
+    game = _playable_game()
+    original = game.public_view()
+    remaining = 9
+    unseen = Counter()
+    for letter, count in sorted(original.unseen.items()):
+        take = min(remaining, int(count))
+        if take:
+            unseen[letter] = take
+            remaining -= take
+        if remaining == 0:
+            break
+    assert remaining == 0
+    view = replace(original, unseen=unseen, bag_count=2, opponent_rack_size=7)
+    observed = {}
+
+    monkeypatch.setattr(native_bridge, "_ensure_trie", lambda _lexicon: None)
+
+    def fake_native_depth2(call_view, agent, stats=None, *, rollout_depth_override=None):
+        observed["depth"] = rollout_depth_override
+        observed["unseen"] = call_view.bag_count + call_view.opponent_rack_size
+        return generate_plays(call_view.board, call_view.rack, call_view.lexicon)[0]
+
+    monkeypatch.setattr(native_bridge, "native_search_choose_depth2", fake_native_depth2)
+    agent = SearchAgent(
+        seed=792,
+        candidates=12,
+        trials=8,
+        rollout_depth=2,
+        rollout_depth_ms_cap=6000.0,
+        candidate_pool="equity_score_union",
+        exact_endgame=False,
+        adaptive_late_game_depth=True,
+        adaptive_late_game_depth_plies=late_plies,
+    )
+    selected = agent.choose(view)
+    assert selected in generate_plays(view.board, view.rack, view.lexicon)
+    assert observed == {"depth": late_plies, "unseen": 9}
+    assert agent.last_stats is not None
+    assert agent.last_stats.rollout_depth_used == late_plies
+    assert agent.last_stats.to_dict()["rollout_depth_used"] == late_plies
+    assert agent.cumulative_rollout_depths == [late_plies]
+
+
+@pytest.mark.parametrize("depth", [2, 4, 6])
+@pytest.mark.parametrize("bag_count", [2, 3, 4, 5, 6, 7])
+def test_m795_parallel_fixed_world_value_matches_serial(depth, bag_count, monkeypatch):
+    monkeypatch.setenv("SCRABBLE_ENGINE", "rust")
+    import scrabble_native
+
+    from scrabble_engine.moves import _rack_counts
+    from scrabble_engine.native_bridge import _ensure_trie, pack_board_cells
+
+    game = _playable_game()
+    view = game.public_view()
+    _ensure_trie(view.lexicon)
+    tokens = [token for token, count in sorted(view.unseen.items()) for _ in range(count)]
+    # Keep blanks in the residual draw world to exercise blank refills.
+    tokens.sort(key=lambda token: (token == "?", token))
+    sampled = [token for token in tokens if token != "?"][: view.opponent_rack_size]
+    remaining_tokens = list(tokens)
+    for token in sampled:
+        remaining_tokens.remove(token)
+    remaining_tokens.sort(key=lambda token: (token != "?", token))
+    draw_order = remaining_tokens[:bag_count]
+    world = sampled + draw_order
+    unseen_world = Counter(world)
+    move = generate_plays(view.board, view.rack, view.lexicon)[0]
+    root_placements = [
+        (p.row, p.col, ord(p.letter) - ord("A"), bool(p.is_blank))
+        for p in move.placements
+    ]
+    serial, parallel = scrabble_native.diagnostic_parallel_depth_parity(
+        pack_board_cells(view.board),
+        _rack_counts(view.rack),
+        sorted((str(token), int(count)) for token, count in unseen_world.items() if count),
+        sampled,
+        draw_order,
+        root_placements,
+        depth,
+    )
+    assert parallel is not None
+    assert parallel == pytest.approx(serial, abs=1e-12)
+    if depth >= 4:
+        for interrupted_after in range(1, depth + 1):
+            interrupted_serial, interrupted_parallel = (
+                scrabble_native.diagnostic_parallel_depth_parity(
+                    pack_board_cells(view.board),
+                    _rack_counts(view.rack),
+                    sorted((str(token), int(count)) for token, count in unseen_world.items() if count),
+                    sampled,
+                    draw_order,
+                    root_placements,
+                    depth,
+                    interrupted_after,
+                )
+            )
+            assert interrupted_serial == pytest.approx(serial, abs=1e-12)
+            assert interrupted_parallel is None
+
+
+@pytest.mark.parametrize("late_plies", [4, 6])
+def test_m795_serial_interruption_rolls_back_rng(monkeypatch, late_plies):
+    monkeypatch.setenv("SCRABBLE_ENGINE", "rust")
+    import scrabble_native
+
+    game = _playable_game()
+    original = game.public_view()
+    remaining = 9
+    unseen = Counter()
+    for token, count in sorted(original.unseen.items()):
+        take = min(remaining, int(count))
+        if take:
+            unseen[token] = take
+            remaining -= take
+        if not remaining:
+            break
+    assert remaining == 0
+    view = replace(original, unseen=unseen, bag_count=2, opponent_rack_size=7)
+
+    def run(interrupt_after):
+        agent = SearchAgent(
+            seed=793001,
+            candidates=12,
+            trials=8,
+            rollout_depth=2,
+            rollout_depth_ms_cap=6000.0,
+            candidate_pool="equity_score_union",
+            exact_endgame=False,
+            adaptive_late_game_depth=True,
+            adaptive_late_game_depth_plies=late_plies,
+        )
+        scrabble_native.m793_force_serial_interrupt_after_ply(interrupt_after)
+        try:
+            selected = agent.choose(view)
+        finally:
+            scrabble_native.m793_force_serial_interrupt_after_ply(None)
+        assert selected in generate_plays(view.board, view.rack, view.lexicon)
+        stats = agent.last_stats
+        assert stats is not None
+        return selected, agent.rng.getstate(), stats
+
+    before_first_ply = run(0)
+    after_first_ply = run(1)
+    assert before_first_ply[0] == after_first_ply[0]
+    assert before_first_ply[1] == after_first_ply[1]
+    for _, _, stats in (before_first_ply, after_first_ply):
+        assert stats.depth2_cap_hit
+        assert stats.depth2_trials_full == 0
+        assert stats.depth2_trials_fallback_depth1 > 0
+
+
+@pytest.mark.parametrize("late_plies", [4, 6])
+def test_m795_parallel_depth_cap_returns_legal_fallback_and_accounts_trials(monkeypatch, late_plies):
+    monkeypatch.setenv("SCRABBLE_ENGINE", "rust")
+    game = _playable_game()
+    original = game.public_view()
+    remaining = 9
+    unseen = Counter()
+    for token, count in sorted(original.unseen.items()):
+        take = min(remaining, int(count))
+        if take:
+            unseen[token] = take
+            remaining -= take
+        if not remaining:
+            break
+    assert remaining == 0
+    view = replace(original, unseen=unseen, bag_count=2, opponent_rack_size=7)
+    agent = SearchAgent(
+        seed=793002,
+        candidates=12,
+        trials=8,
+        rollout_depth=2,
+        rollout_depth_ms_cap=0.0,
+        candidate_pool="equity_score_union",
+        exact_endgame=False,
+        adaptive_late_game_depth=True,
+        adaptive_late_game_depth_plies=late_plies,
+        search_parallel_rollouts=True,
+    )
+    selected = agent.choose(view)
+    assert selected in generate_plays(view.board, view.rack, view.lexicon)
+    stats = agent.last_stats
+    assert stats is not None
+    assert stats.rollout_depth_used == late_plies
+    assert stats.depth2_cap_hit
+    assert stats.depth2_trials_full == 0
+    assert stats.depth2_trials_fallback_depth1 > 0
 
 
 def test_move_stability_clock_requires_and_accepts_registered_court():
@@ -357,6 +577,37 @@ def test_move_stability_clock_requires_and_accepts_registered_court():
             candidate_pool="equity_score_union",
             search_clock_policy="move_stability",
         )
+
+
+@pytest.mark.parametrize(
+    "policy,credit_enabled",
+    [("game_time_fixed", False), ("game_time_bank", True)],
+)
+def test_game_time_bank_modes_return_legal_native_moves(monkeypatch, policy, credit_enabled):
+    monkeypatch.setenv("SCRABBLE_ENGINE", "rust")
+    game = _playable_game()
+    agent = SearchAgent(
+        seed=785,
+        candidates=12,
+        trials=64,
+        rollout_depth=2,
+        rollout_depth_ms_cap=6000,
+        candidate_pool="equity_score_union",
+        search_clock_policy=policy,
+    )
+    agent.game_time_bank.initial_ms = 1_000.0
+    agent.game_time_bank.remaining_ms = 1_000.0
+    move = agent.choose(game.public_view())
+    assert move is not None
+    game.apply(move)
+    game.assert_tile_invariant()
+    assert agent.game_time_bank.transfer_enabled is credit_enabled
+    assert 0.0 <= agent.game_time_bank.remaining_ms <= 1_000.0
+    assert agent.game_time_bank.assigned_caps_ms == [1_000.0]
+    expected_trials = 12 if policy == "game_time_bank" else 64
+    assert agent.game_time_bank.assigned_trial_budgets == [expected_trials]
+    assert agent.last_stats is not None
+    assert agent.last_stats.decision_deadline_overrun_ms >= 0.0
 
 
 def test_move_stability_clock_runs_native_rounds_and_reports_diagnostics(monkeypatch):
@@ -436,8 +687,13 @@ def test_rave_rack_leave_uses_rust_depth2_bridge(monkeypatch):
         SearchAgent(search_clock_policy="branch_complexity")
 
 
-def test_parallel_rollouts_use_four_native_workers(monkeypatch):
+@pytest.mark.parametrize("worker_override,expected_workers", [(None, 4), (16, 16)])
+def test_parallel_rollouts_use_configured_native_workers(monkeypatch, worker_override, expected_workers):
     monkeypatch.setenv("SCRABBLE_ENGINE", "rust")
+    if worker_override is None:
+        monkeypatch.delenv("MITSAKE_SEARCH_PARALLEL_WORKERS", raising=False)
+    else:
+        monkeypatch.setenv("MITSAKE_SEARCH_PARALLEL_WORKERS", str(worker_override))
     agent = SearchAgent(
         seed=238,
         candidates=12,
@@ -451,10 +707,341 @@ def test_parallel_rollouts_use_four_native_workers(monkeypatch):
     move = agent.choose(_playable_game().public_view())
     assert move is not None
     assert agent.last_stats is not None
-    assert len(agent.last_stats.parallel_worker_jobs) == 4
+    worker_count = len(agent.last_stats.parallel_worker_jobs)
+    assert worker_count == min(
+        expected_workers, os.cpu_count() or 1, agent.last_stats.depth2_trials_full
+    )
     assert sum(agent.last_stats.parallel_worker_jobs) == agent.last_stats.depth2_trials_full
     with pytest.raises(ValueError, match="frozen EX-182"):
         SearchAgent(search_parallel_rollouts=True)
+
+
+def test_m758_parallel_paired_halving_has_exact_shared_root_budget(monkeypatch):
+    monkeypatch.setenv("SCRABBLE_ENGINE", "rust")
+    monkeypatch.setenv("MITSAKE_SEARCH_PARALLEL_WORKERS", "16")
+    game = _playable_game()
+    roots = {}
+    moves = {}
+    visits = {}
+    for allocator in ("uniform", "parallel_paired_sequential_halving"):
+        agent = SearchAgent(
+            seed=758,
+            candidates=12,
+            trials=8,
+            rollout_depth=2,
+            rollout_depth_ms_cap=60000.0,
+            exact_endgame=False,
+            candidate_pool="equity_score_union",
+            search_parallel_rollouts=True,
+            search_parallel_root_policy="legacy_fixed",
+            search_depth2_allocator=allocator,
+        )
+        moves[allocator] = agent.choose(game.public_view())
+        stats = agent.last_stats
+        assert stats is not None
+        roots[allocator] = list(stats.depth2_candidate_root_ids)
+        visits[allocator] = list(stats.depth2_candidate_visits)
+        if allocator == "parallel_paired_sequential_halving":
+            assert len(roots[allocator]) == 12
+            assert len(set(roots[allocator])) == 12
+            assert sorted(stats.depth2_candidate_visits) == [2] * 6 + [6] * 3 + [14] + [26] * 2
+            assert sum(stats.depth2_candidate_visits) == 96
+            assert stats.parallel_root_visits == stats.depth2_candidate_visits
+            assert stats.depth2_trials_full == 96
+            assert stats.depth2_trials_fallback_depth1 == 0
+            assert sum(stats.parallel_worker_jobs) == 96
+            assert len(stats.parallel_worker_jobs) == min(16, os.cpu_count() or 1)
+            assert stats.parallel_root_peak_in_flight == min(16, os.cpu_count() or 1)
+            assert agent.depth2_decision_budget_records[-1]["allocator_active"] is True
+    assert roots["uniform"] == roots["parallel_paired_sequential_halving"]
+    assert moves["uniform"] is not None
+    assert moves["parallel_paired_sequential_halving"] is not None
+
+    replay = SearchAgent(
+        seed=758,
+        candidates=12,
+        trials=8,
+        rollout_depth=2,
+        rollout_depth_ms_cap=60000.0,
+        exact_endgame=False,
+        candidate_pool="equity_score_union",
+        search_parallel_rollouts=True,
+        search_parallel_root_policy="legacy_fixed",
+        search_depth2_allocator="parallel_paired_sequential_halving",
+    )
+    replay_move = replay.choose(game.public_view())
+    assert replay_move == moves["parallel_paired_sequential_halving"]
+    assert replay.last_stats is not None
+    assert replay.last_stats.depth2_candidate_root_ids == roots["parallel_paired_sequential_halving"]
+    assert replay.last_stats.depth2_candidate_visits == visits["parallel_paired_sequential_halving"]
+
+
+def test_m758_parallel_paired_halving_cap_returns_legal_fallback(monkeypatch):
+    monkeypatch.setenv("SCRABBLE_ENGINE", "rust")
+    monkeypatch.setenv("MITSAKE_SEARCH_PARALLEL_WORKERS", "16")
+    agent = SearchAgent(
+        seed=758,
+        candidates=12,
+        trials=8,
+        rollout_depth=2,
+        rollout_depth_ms_cap=1.0,
+        exact_endgame=False,
+        candidate_pool="equity_score_union",
+        search_parallel_rollouts=True,
+        search_parallel_root_policy="legacy_fixed",
+        search_depth2_allocator="parallel_paired_sequential_halving",
+    )
+    move = agent.choose(_playable_game().public_view())
+    stats = agent.last_stats
+    assert move is not None
+    assert stats is not None
+    assert sum(stats.depth2_candidate_visits) == 96
+    assert stats.depth2_trials_full + stats.depth2_trials_fallback_depth1 == 96
+    assert stats.depth2_trials_fallback_depth1 > 0
+    assert sum(stats.parallel_worker_jobs) == stats.depth2_trials_full
+    assert agent.depth2_decision_budget_records[-1]["allocator_active"] is True
+
+
+def test_m758_parallel_paired_halving_rejects_unregistered_configs():
+    with pytest.raises(ValueError, match="requires parallel_rollouts"):
+        SearchAgent(
+            candidates=12,
+            trials=8,
+            rollout_depth=2,
+            search_depth2_allocator="parallel_paired_sequential_halving",
+        )
+
+
+def test_m759_fixed12_allocators_share_roots_budget_and_16_worker_telemetry(monkeypatch):
+    monkeypatch.setenv("SCRABBLE_ENGINE", "rust")
+    monkeypatch.setenv("MITSAKE_SEARCH_PARALLEL_WORKERS", "16")
+    game = _playable_game()
+    allocators = ("parallel_uniform_fixed12", "parallel_paired_sequential_halving")
+    agents = {
+        allocator: SearchAgent(
+            seed=759,
+            candidates=12,
+            trials=8,
+            rollout_depth=2,
+            rollout_depth_ms_cap=60000.0,
+            exact_endgame=False,
+            candidate_pool="equity_score_union",
+            search_parallel_rollouts=True,
+            search_parallel_root_policy="legacy_fixed",
+            search_depth2_allocator=allocator,
+        )
+        for allocator in allocators
+    }
+    for reachable_position in range(2):
+        moves = {}
+        root_lists = {}
+        for allocator, agent in agents.items():
+            moves[allocator] = agent.choose(game.public_view())
+            stats = agent.last_stats
+            assert stats is not None
+            assert 0 < len(stats.depth2_candidate_root_ids) <= 12
+            assert len(set(stats.depth2_candidate_root_ids)) == len(stats.depth2_candidate_root_ids)
+            root_lists[allocator] = list(stats.depth2_candidate_root_ids)
+            assert len(stats.parallel_worker_jobs) == 16
+            record = agent.depth2_decision_budget_records[-1]
+            assert record["root_ids"] == stats.depth2_candidate_root_ids
+            assert record["parallel_root_visits"] == stats.parallel_root_visits
+            assert record["parallel_worker_jobs"] == stats.parallel_worker_jobs
+            if len(stats.depth2_candidate_root_ids) == 12:
+                assert record["allocator_active"] is True
+                assert sum(stats.depth2_candidate_visits) == 96
+                assert sum(stats.parallel_root_visits) == 96
+                assert sum(stats.parallel_worker_jobs) == stats.depth2_trials_full
+                assert stats.depth2_trials_full + stats.depth2_trials_fallback_depth1 == 96
+                assert stats.parallel_root_peak_in_flight == 16
+                if allocator == "parallel_paired_sequential_halving":
+                    assert sorted(stats.depth2_candidate_visits) == [2] * 6 + [6] * 3 + [14] + [26] * 2
+            else:
+                assert record["allocator_active"] is False
+                assert not any(stats.depth2_candidate_visits)
+                assert not any(stats.parallel_root_visits)
+                assert stats.depth2_trials_full == stats.depth2_trials_fallback_depth1 == 0
+                assert not any(stats.parallel_worker_jobs)
+        assert root_lists["parallel_uniform_fixed12"] == root_lists["parallel_paired_sequential_halving"]
+        assert moves["parallel_uniform_fixed12"] is not None
+        assert moves["parallel_paired_sequential_halving"] is not None
+        if reachable_position == 0:
+            game.apply(moves["parallel_uniform_fixed12"])
+
+
+@pytest.mark.parametrize(
+    "allocator", ["parallel_uniform_fixed12", "parallel_paired_sequential_halving"]
+)
+def test_m765_root_work_trace_is_opt_in_and_keeps_full_visit_schedule(monkeypatch, allocator):
+    monkeypatch.setenv("SCRABBLE_ENGINE", "rust")
+    monkeypatch.setenv("MITSAKE_SEARCH_PARALLEL_WORKERS", "16")
+    view = _playable_game().public_view()
+
+    def decide(trace_enabled):
+        if trace_enabled:
+            monkeypatch.setenv("MITSAKE_SEARCH_TRACE_ROOT_WORK_NS", "1")
+        else:
+            monkeypatch.delenv("MITSAKE_SEARCH_TRACE_ROOT_WORK_NS", raising=False)
+        agent = SearchAgent(
+            seed=765,
+            candidates=12,
+            trials=8,
+            rollout_depth=2,
+            rollout_depth_ms_cap=60000.0,
+            exact_endgame=False,
+            candidate_pool="equity_score_union",
+            search_parallel_rollouts=True,
+            search_parallel_root_policy="legacy_fixed",
+            search_depth2_allocator=allocator,
+        )
+        move = agent.choose(view)
+        stats = agent.last_stats
+        assert move is not None
+        assert stats is not None
+        assert len(stats.depth2_candidate_root_ids) == 12
+        assert sum(stats.depth2_candidate_visits) == 96
+        assert stats.depth2_trials_full == 96
+        assert stats.depth2_trials_fallback_depth1 == 0
+        assert not stats.depth2_cap_hit
+        assert len(stats.parallel_worker_jobs) == 16
+        assert sum(stats.parallel_worker_jobs) == 96
+        return move, stats
+
+    untraced_move, untraced = decide(False)
+    traced_move, traced = decide(True)
+    assert traced_move == untraced_move
+    assert traced.depth2_candidate_root_ids == untraced.depth2_candidate_root_ids
+    assert traced.depth2_candidate_visits == untraced.depth2_candidate_visits
+    assert untraced.depth2_candidate_trial_elapsed_ns == []
+    assert len(traced.depth2_candidate_trial_elapsed_ns) == 12
+    assert [len(samples) for samples in traced.depth2_candidate_trial_elapsed_ns] == (
+        traced.depth2_candidate_visits
+    )
+    assert all(
+        sample > 0
+        for samples in traced.depth2_candidate_trial_elapsed_ns
+        for sample in samples
+    )
+    if allocator == "parallel_paired_sequential_halving":
+        assert sorted(traced.depth2_candidate_visits) == [2] * 6 + [6] * 3 + [14] + [26] * 2
+
+
+def test_m767_persistent_halving_workers_preserve_decision_and_accounting(monkeypatch):
+    monkeypatch.setenv("SCRABBLE_ENGINE", "rust")
+    monkeypatch.setenv("MITSAKE_SEARCH_PARALLEL_WORKERS", "16")
+    game = _playable_game()
+    results = {}
+    for enabled in (False, True):
+        monkeypatch.setenv("MITSAKE_SEARCH_PAIRED_PERSISTENT_WORKERS", "1" if enabled else "0")
+        agent = SearchAgent(
+            seed=767,
+            candidates=12,
+            trials=8,
+            rollout_depth=2,
+            rollout_depth_ms_cap=60000.0,
+            exact_endgame=False,
+            candidate_pool="equity_score_union",
+            search_parallel_rollouts=True,
+            search_parallel_root_policy="legacy_fixed",
+            search_depth2_allocator="parallel_paired_sequential_halving",
+        )
+        move = agent.choose(game.public_view())
+        stats = agent.last_stats
+        assert move is not None
+        assert stats is not None
+        assert len(stats.depth2_candidate_root_ids) == 12
+        assert sum(stats.depth2_candidate_visits) == 96
+        assert stats.depth2_trials_full == 96
+        assert stats.depth2_trials_fallback_depth1 == 0
+        assert not stats.depth2_cap_hit
+        assert len(stats.parallel_worker_jobs) == 16
+        assert sum(stats.parallel_worker_jobs) == 96
+        results[enabled] = (move, stats)
+    baseline_move, baseline_stats = results[False]
+    pool_move, pool_stats = results[True]
+    assert pool_move == baseline_move
+    assert pool_stats.depth2_candidate_root_ids == baseline_stats.depth2_candidate_root_ids
+    assert pool_stats.depth2_candidate_visits == baseline_stats.depth2_candidate_visits
+    assert pool_stats.parallel_worker_jobs == baseline_stats.parallel_worker_jobs
+
+
+def test_m759_fixed12_allocators_fail_closed_symmetrically_below_12_roots(monkeypatch):
+    monkeypatch.setenv("SCRABBLE_ENGINE", "rust")
+    monkeypatch.setenv("MITSAKE_SEARCH_PARALLEL_WORKERS", "16")
+    game = Game.new(Lexicon(["AT"]), seed=759)
+    a_index = next((i for i, tile in enumerate(game.bag) if tile.letter == "A" and not tile.is_blank), None)
+    if a_index is not None:
+        game.bag.pop(a_index)
+    else:
+        a_index = next(i for i, tile in enumerate(game.racks[1]) if tile.letter == "A" and not tile.is_blank)
+        game.racks[1].pop(a_index)
+    game.bag.extend(game.racks[0][1:])
+    game.racks[0] = [Tile("T")]
+    game.board.place(7, 7, Tile("A"))
+    game.assert_tile_invariant()
+    view = game.public_view()
+    assert 0 < len(generate_plays(game.board, game.racks[0], game.lexicon)) < 12
+    results = {}
+    for allocator in ("parallel_uniform_fixed12", "parallel_paired_sequential_halving"):
+        agent = SearchAgent(
+            seed=759,
+            candidates=12,
+            trials=8,
+            rollout_depth=2,
+            rollout_depth_ms_cap=60000.0,
+            exact_endgame=False,
+            candidate_pool="equity_score_union",
+            search_parallel_rollouts=True,
+            search_parallel_root_policy="legacy_fixed",
+            search_depth2_allocator=allocator,
+        )
+        results[allocator] = agent.choose(view)
+        stats = agent.last_stats
+        assert stats is not None
+        assert len(stats.depth2_candidate_root_ids) == 2
+        assert stats.depth2_candidate_visits == [0, 0]
+        assert stats.parallel_root_visits == [0, 0]
+        assert stats.depth2_trials_full == 0
+        assert stats.depth2_trials_fallback_depth1 == 0
+        assert len(stats.parallel_worker_jobs) == 16
+        assert not any(stats.parallel_worker_jobs)
+        assert agent.depth2_decision_budget_records[-1]["allocator_active"] is False
+    assert results["parallel_uniform_fixed12"] == results["parallel_paired_sequential_halving"]
+
+
+def test_m759_uniform_fixed12_cap_fallback_keeps_complete_accounting(monkeypatch):
+    monkeypatch.setenv("SCRABBLE_ENGINE", "rust")
+    monkeypatch.setenv("MITSAKE_SEARCH_PARALLEL_WORKERS", "16")
+    agent = SearchAgent(
+        seed=759,
+        candidates=12,
+        trials=8,
+        rollout_depth=2,
+        rollout_depth_ms_cap=1.0,
+        exact_endgame=False,
+        candidate_pool="equity_score_union",
+        search_parallel_rollouts=True,
+        search_parallel_root_policy="legacy_fixed",
+        search_depth2_allocator="parallel_uniform_fixed12",
+    )
+    assert agent.choose(_playable_game().public_view()) is not None
+    stats = agent.last_stats
+    assert stats is not None
+    assert stats.depth2_cap_hit
+    assert stats.depth2_trials_full + stats.depth2_trials_fallback_depth1 == 96
+    assert sum(stats.parallel_root_visits) == 96
+    assert len(stats.parallel_worker_jobs) == 16
+    assert sum(stats.parallel_worker_jobs) == stats.depth2_trials_full
+    assert agent.depth2_decision_budget_records[-1]["allocator_active"] is True
+    with pytest.raises(ValueError, match="frozen EX-182"):
+        SearchAgent(
+            candidates=12,
+            trials=16,
+            rollout_depth=2,
+            candidate_pool="equity_score_union",
+            search_parallel_rollouts=True,
+            search_depth2_allocator="parallel_paired_sequential_halving",
+        )
 
 
 @pytest.mark.parametrize("root_policy", ["fixed", "wu_uct"])
@@ -1121,6 +1708,44 @@ def test_rack_point_control_variate_parallel_rollouts_report_variance(monkeypatc
             rollout_depth=2, candidates=12, trials=64,
             candidate_pool="equity_score_union", search_parallel_rollouts=True,
             search_rack_point_control_variate=True,
+            depth2_rack_sampling="board_bingo_stratified",
+        )
+
+
+def test_empirical_winprob_supports_only_legacy_fixed_parallel_rollouts(monkeypatch):
+    monkeypatch.setenv("SCRABBLE_ENGINE", "rust")
+    game = _playable_game()
+    agent = SearchAgent(
+        seed=1778, candidates=12, trials=8, rollout_depth=2,
+        rollout_depth_ms_cap=60000.0, exact_endgame=False,
+        candidate_pool="equity_score_union", search_parallel_rollouts=True,
+        search_parallel_root_policy="legacy_fixed",
+        depth2_objective="empirical_win_prob",
+    )
+    assert agent.choose(game.public_view()).kind == "play"
+    stats = agent.last_stats
+    assert stats is not None
+    assert stats.depth2_trials_full > 0
+    assert stats.depth2_trials_fallback_depth1 == 0
+    with pytest.raises(ValueError):
+        SearchAgent(
+            candidates=12, trials=8, rollout_depth=2,
+            candidate_pool="equity_score_union", search_parallel_rollouts=True,
+            depth2_objective="empirical_win_prob",
+            search_rack_point_control_variate=True,
+        )
+    with pytest.raises(ValueError):
+        SearchAgent(
+            candidates=12, trials=8, rollout_depth=2,
+            candidate_pool="equity_score_union", search_parallel_rollouts=True,
+            search_parallel_root_policy="fixed",
+            depth2_objective="empirical_win_prob",
+        )
+    with pytest.raises(ValueError):
+        SearchAgent(
+            candidates=12, trials=8, rollout_depth=2,
+            candidate_pool="equity_score_union", search_parallel_rollouts=True,
+            depth2_objective="empirical_win_prob",
             depth2_rack_sampling="board_bingo_stratified",
         )
 

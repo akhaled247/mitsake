@@ -1,0 +1,5 @@
+# M846 amendment 02: implementation preceded detailed preregistration
+
+**Recorded before formal test execution and before inspecting any outcome values.** The test-only canonical-key prototype and its fixture code were added after the M845 slate but before this detailed M846 preregistration. `cargo test --no-run` was also used as a compile-only preflight. No result-producing unit test, value, node count, or treatment/control comparison has been observed.
+
+This does not meet the mission's preferred Hypothesize -> Preregister -> Implement order at the detailed experiment level. The M845 slate did preselect the mechanism and broad parity/cost falsifiers, and the M846 numerical gates were fixed before the first formal result. To preserve the deviation, M846 is exploratory only; do not label it a preregistered confirmation, use it for promotion, or retune its fixture/gates after output. The exact one-shot diagnostic may still be run to produce useful falsification evidence. Preserve the implementation and disclose this limitation in every result summary.

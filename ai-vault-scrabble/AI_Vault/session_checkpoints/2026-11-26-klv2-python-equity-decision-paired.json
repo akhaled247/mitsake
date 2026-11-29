@@ -1,0 +1,70 @@
+{
+  "classification": "paired Python-engine decision timing; local diagnostic only",
+  "source_use": "public predecision board, scores, bag, player and rack sizes only",
+  "rack_source": "synthetic inventory-valid racks",
+  "position_source": "C:\\GitHub\\scrabble\\ai-vault-scrabble\\AI_Vault\\experiments\\M-794_data\\20297468\\control\\turns.jsonl",
+  "positions": 4,
+  "repetitions_per_arm_per_position": 5,
+  "search": {
+    "engine": "python",
+    "seed": 0,
+    "candidates": 6,
+    "trials": 4
+  },
+  "phase_summary": {
+    "opening": {
+      "move": "8G STEARIN 66",
+      "median_wall_seconds": {
+        "prior": 4.077818700000535,
+        "current": 3.421713400000044
+      },
+      "current_over_prior_ratio": 0.8391038571674596
+    },
+    "midbag": {
+      "move": "2J AA 9",
+      "median_wall_seconds": {
+        "prior": 0.870500600000014,
+        "current": 0.8366315000002942
+      },
+      "current_over_prior_ratio": 0.9610923875299807
+    },
+    "lowbag": {
+      "move": "15F AE 17",
+      "median_wall_seconds": {
+        "prior": 0.6541523000005327,
+        "current": 0.6192625000003318
+      },
+      "current_over_prior_ratio": 0.946664102533657
+    },
+    "bagless": {
+      "move": "14M EH 23",
+      "median_wall_seconds": {
+        "prior": 0.37700130000030185,
+        "current": 0.3139832999995633
+      },
+      "current_over_prior_ratio": 0.8328440777241668
+    }
+  },
+  "paired_total_wall_seconds": {
+    "prior": [
+      6.599831499999709,
+      5.873827700001129,
+      6.023835399999371,
+      5.982938000000104,
+      5.983596099999886
+    ],
+    "current": [
+      5.126462399999582,
+      5.235966499999449,
+      5.1848706000000675,
+      5.254037399999106,
+      5.181357800001024
+    ]
+  },
+  "median_paired_total_wall_seconds": {
+    "prior": 5.983596099999886,
+    "current": 5.1848706000000675
+  },
+  "current_over_prior_ratio": 0.8665141352037725,
+  "platform": "Windows-11-10.0.26200-SP0"
+}

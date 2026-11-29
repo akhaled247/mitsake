@@ -653,7 +653,7 @@ def main(argv: list[str] | None = None) -> int:
     )
     parser.add_argument("--depth2-transition", choices=("legacy", "legal_state"), default=None)
     parser.add_argument("--depth2-rack-sampling", choices=("uniform", "bingo_stratified", "board_bingo_stratified"), default=None)
-    parser.add_argument("--search-clock-policy", choices=("flat", "branch_complexity", "move_stability"), default=None)
+    parser.add_argument("--search-clock-policy", choices=("flat", "branch_complexity", "move_stability", "game_time_fixed", "game_time_bank"), default=None)
     parser.add_argument("--search-depth2-allocator", choices=("uniform", "puct_root", "progressive_widening", "uniform_total", "ucbv_root", "paired_sequential_halving"), default=None)
     parser.add_argument("--bingo-quiescence-extension", action="store_true")
     parser.add_argument("--bingo-threat-extension", action="store_true")

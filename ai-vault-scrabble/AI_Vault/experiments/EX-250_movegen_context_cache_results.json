@@ -1,0 +1,2226 @@
+{
+  "experiment": "EX-250",
+  "classification": "local synthetic runtime diagnostic; no strength evidence",
+  "protocol": {
+    "candidate_count": 12,
+    "trials_per_candidate": 8,
+    "rollout_depth": 2,
+    "cap_ms": 1000.0,
+    "position_seeds": [
+      250001,
+      250002,
+      250003,
+      250004,
+      250005,
+      250006,
+      250007,
+      250008,
+      250009,
+      250010,
+      250011,
+      250012,
+      250013,
+      250014,
+      250015,
+      250016,
+      250017,
+      250018,
+      250019,
+      250020,
+      250021,
+      250022,
+      250023,
+      250024,
+      250025,
+      250026,
+      250027,
+      250028,
+      250029,
+      250030,
+      250031,
+      250032
+    ],
+    "repetitions_per_position": 3,
+    "bootstrap_seed": 250,
+    "bootstrap_replicates": 20000,
+    "lexicon_words": [
+      "AT",
+      "TA",
+      "AA",
+      "ATE",
+      "EAT",
+      "TEA",
+      "HAT",
+      "CAT",
+      "ACT",
+      "THE",
+      "HER",
+      "HI"
+    ]
+  },
+  "environment": {
+    "python": "3.13.14 (tags/v3.13.14:fd17997, Jun 10 2026, 13:03:48) [MSC v.1944 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26200-SP0"
+  },
+  "summary": {
+    "positions": 32,
+    "paired_calls": 96,
+    "geomean_treatment_control_wall_ratio": 0.9149907124269243,
+    "position_cluster_bootstrap_95_ci": [
+      0.8632896752984426,
+      0.9665570360080916
+    ],
+    "median_control_ms": 1.60465,
+    "median_treatment_ms": 1.50005,
+    "invalid_pairs": 0,
+    "positions_passing_cache_reuse": 10,
+    "speed_gate_pass": false,
+    "validity_gate_pass": false
+  },
+  "positions": [
+    {
+      "position_seed": 250001,
+      "position_fingerprint": "2aaa23d16a04752b377f8f6ed3211e3136acc7b389c2090243a2d6a000667be8",
+      "repetitions": [
+        {
+          "control": {
+            "wall_ns": 1813800,
+            "move": "Move(kind='exchange', placements=(), score=0, words=(), main_word='', direction='', row=-1, col=-1, exchange=('G', 'J'))",
+            "full_trials": 0,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          },
+          "treatment": {
+            "wall_ns": 1296600,
+            "move": "Move(kind='exchange', placements=(), score=0, words=(), main_word='', direction='', row=-1, col=-1, exchange=('G', 'J'))",
+            "full_trials": 0,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          }
+        },
+        {
+          "treatment": {
+            "wall_ns": 1263200,
+            "move": "Move(kind='exchange', placements=(), score=0, words=(), main_word='', direction='', row=-1, col=-1, exchange=('G', 'J'))",
+            "full_trials": 0,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          },
+          "control": {
+            "wall_ns": 1218500,
+            "move": "Move(kind='exchange', placements=(), score=0, words=(), main_word='', direction='', row=-1, col=-1, exchange=('G', 'J'))",
+            "full_trials": 0,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          }
+        },
+        {
+          "control": {
+            "wall_ns": 1234700,
+            "move": "Move(kind='exchange', placements=(), score=0, words=(), main_word='', direction='', row=-1, col=-1, exchange=('G', 'J'))",
+            "full_trials": 0,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          },
+          "treatment": {
+            "wall_ns": 1226100,
+            "move": "Move(kind='exchange', placements=(), score=0, words=(), main_word='', direction='', row=-1, col=-1, exchange=('G', 'J'))",
+            "full_trials": 0,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          }
+        }
+      ],
+      "position_geomean_ratio": 0.9028367231553853
+    },
+    {
+      "position_seed": 250002,
+      "position_fingerprint": "eb89052f784e18dd307a783c5475a60c468c51e6828d972974e8046ff176f0ff",
+      "repetitions": [
+        {
+          "treatment": {
+            "wall_ns": 106627100,
+            "move": "Move(kind='play', placements=(Placement(row=6, col=7, letter='T', is_blank=False), Placement(row=7, col=7, letter='E', is_blank=False), Placement(row=8, col=7, letter='A', is_blank=False)), score=6, words=('TEA',), main_word='TEA', direction='V', row=6, col=7, exchange=())",
+            "full_trials": 96,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 79,
+            "contexts_reused": 113
+          },
+          "control": {
+            "wall_ns": 139444400,
+            "move": "Move(kind='play', placements=(Placement(row=6, col=7, letter='T', is_blank=False), Placement(row=7, col=7, letter='E', is_blank=False), Placement(row=8, col=7, letter='A', is_blank=False)), score=6, words=('TEA',), main_word='TEA', direction='V', row=6, col=7, exchange=())",
+            "full_trials": 96,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          }
+        },
+        {
+          "control": {
+            "wall_ns": 121245300,
+            "move": "Move(kind='play', placements=(Placement(row=6, col=7, letter='T', is_blank=False), Placement(row=7, col=7, letter='E', is_blank=False), Placement(row=8, col=7, letter='A', is_blank=False)), score=6, words=('TEA',), main_word='TEA', direction='V', row=6, col=7, exchange=())",
+            "full_trials": 96,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          },
+          "treatment": {
+            "wall_ns": 116929600,
+            "move": "Move(kind='play', placements=(Placement(row=6, col=7, letter='T', is_blank=False), Placement(row=7, col=7, letter='E', is_blank=False), Placement(row=8, col=7, letter='A', is_blank=False)), score=6, words=('TEA',), main_word='TEA', direction='V', row=6, col=7, exchange=())",
+            "full_trials": 96,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 79,
+            "contexts_reused": 113
+          }
+        },
+        {
+          "treatment": {
+            "wall_ns": 97951900,
+            "move": "Move(kind='play', placements=(Placement(row=6, col=7, letter='T', is_blank=False), Placement(row=7, col=7, letter='E', is_blank=False), Placement(row=8, col=7, letter='A', is_blank=False)), score=6, words=('TEA',), main_word='TEA', direction='V', row=6, col=7, exchange=())",
+            "full_trials": 96,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 79,
+            "contexts_reused": 113
+          },
+          "control": {
+            "wall_ns": 119874800,
+            "move": "Move(kind='play', placements=(Placement(row=6, col=7, letter='T', is_blank=False), Placement(row=7, col=7, letter='E', is_blank=False), Placement(row=8, col=7, letter='A', is_blank=False)), score=6, words=('TEA',), main_word='TEA', direction='V', row=6, col=7, exchange=())",
+            "full_trials": 96,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          }
+        }
+      ],
+      "position_geomean_ratio": 0.8446374757128279
+    },
+    {
+      "position_seed": 250003,
+      "position_fingerprint": "cc7658115069e6680665878c94f418da8d4ee4bbde1a5c45ee61b26f4f9a6610",
+      "repetitions": [
+        {
+          "control": {
+            "wall_ns": 1322900,
+            "move": "Move(kind='exchange', placements=(), score=0, words=(), main_word='', direction='', row=-1, col=-1, exchange=('G', 'H', 'Y'))",
+            "full_trials": 0,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          },
+          "treatment": {
+            "wall_ns": 1366800,
+            "move": "Move(kind='exchange', placements=(), score=0, words=(), main_word='', direction='', row=-1, col=-1, exchange=('G', 'H', 'Y'))",
+            "full_trials": 0,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          }
+        },
+        {
+          "treatment": {
+            "wall_ns": 1232600,
+            "move": "Move(kind='exchange', placements=(), score=0, words=(), main_word='', direction='', row=-1, col=-1, exchange=('G', 'H', 'Y'))",
+            "full_trials": 0,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          },
+          "control": {
+            "wall_ns": 1355600,
+            "move": "Move(kind='exchange', placements=(), score=0, words=(), main_word='', direction='', row=-1, col=-1, exchange=('G', 'H', 'Y'))",
+            "full_trials": 0,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          }
+        },
+        {
+          "control": {
+            "wall_ns": 1145900,
+            "move": "Move(kind='exchange', placements=(), score=0, words=(), main_word='', direction='', row=-1, col=-1, exchange=('G', 'H', 'Y'))",
+            "full_trials": 0,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          },
+          "treatment": {
+            "wall_ns": 1129200,
+            "move": "Move(kind='exchange', placements=(), score=0, words=(), main_word='', direction='', row=-1, col=-1, exchange=('G', 'H', 'Y'))",
+            "full_trials": 0,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          }
+        }
+      ],
+      "position_geomean_ratio": 0.9746100878876923
+    },
+    {
+      "position_seed": 250004,
+      "position_fingerprint": "fdce881ea496065485c94d897a06fc4ecfb5d21b064b15ce77bc2df37defc10b",
+      "repetitions": [
+        {
+          "treatment": {
+            "wall_ns": 107466900,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=7, letter='T', is_blank=False), Placement(row=8, col=7, letter='E', is_blank=False), Placement(row=9, col=7, letter='A', is_blank=False)), score=6, words=('TEA',), main_word='TEA', direction='V', row=7, col=7, exchange=())",
+            "full_trials": 96,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 72,
+            "contexts_reused": 120
+          },
+          "control": {
+            "wall_ns": 130571400,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=7, letter='T', is_blank=False), Placement(row=8, col=7, letter='E', is_blank=False), Placement(row=9, col=7, letter='A', is_blank=False)), score=6, words=('TEA',), main_word='TEA', direction='V', row=7, col=7, exchange=())",
+            "full_trials": 96,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          }
+        },
+        {
+          "control": {
+            "wall_ns": 128285700,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=7, letter='T', is_blank=False), Placement(row=8, col=7, letter='E', is_blank=False), Placement(row=9, col=7, letter='A', is_blank=False)), score=6, words=('TEA',), main_word='TEA', direction='V', row=7, col=7, exchange=())",
+            "full_trials": 96,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          },
+          "treatment": {
+            "wall_ns": 104571800,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=7, letter='T', is_blank=False), Placement(row=8, col=7, letter='E', is_blank=False), Placement(row=9, col=7, letter='A', is_blank=False)), score=6, words=('TEA',), main_word='TEA', direction='V', row=7, col=7, exchange=())",
+            "full_trials": 96,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 72,
+            "contexts_reused": 120
+          }
+        },
+        {
+          "treatment": {
+            "wall_ns": 118063900,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=7, letter='T', is_blank=False), Placement(row=8, col=7, letter='E', is_blank=False), Placement(row=9, col=7, letter='A', is_blank=False)), score=6, words=('TEA',), main_word='TEA', direction='V', row=7, col=7, exchange=())",
+            "full_trials": 96,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 72,
+            "contexts_reused": 120
+          },
+          "control": {
+            "wall_ns": 189500400,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=7, letter='T', is_blank=False), Placement(row=8, col=7, letter='E', is_blank=False), Placement(row=9, col=7, letter='A', is_blank=False)), score=6, words=('TEA',), main_word='TEA', direction='V', row=7, col=7, exchange=())",
+            "full_trials": 96,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          }
+        }
+      ],
+      "position_geomean_ratio": 0.7476930263416491
+    },
+    {
+      "position_seed": 250005,
+      "position_fingerprint": "7c61aaebdd1f2c920aecd6039a4b72af7f8f497cf407f7baa1fbc7711097a56b",
+      "repetitions": [
+        {
+          "control": {
+            "wall_ns": 1672800,
+            "move": "Move(kind='exchange', placements=(), score=0, words=(), main_word='', direction='', row=-1, col=-1, exchange=('F', 'V', 'Z'))",
+            "full_trials": 0,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          },
+          "treatment": {
+            "wall_ns": 2258400,
+            "move": "Move(kind='exchange', placements=(), score=0, words=(), main_word='', direction='', row=-1, col=-1, exchange=('F', 'V', 'Z'))",
+            "full_trials": 0,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          }
+        },
+        {
+          "treatment": {
+            "wall_ns": 1849200,
+            "move": "Move(kind='exchange', placements=(), score=0, words=(), main_word='', direction='', row=-1, col=-1, exchange=('F', 'V', 'Z'))",
+            "full_trials": 0,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          },
+          "control": {
+            "wall_ns": 1773600,
+            "move": "Move(kind='exchange', placements=(), score=0, words=(), main_word='', direction='', row=-1, col=-1, exchange=('F', 'V', 'Z'))",
+            "full_trials": 0,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          }
+        },
+        {
+          "control": {
+            "wall_ns": 4707000,
+            "move": "Move(kind='exchange', placements=(), score=0, words=(), main_word='', direction='', row=-1, col=-1, exchange=('F', 'V', 'Z'))",
+            "full_trials": 0,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          },
+          "treatment": {
+            "wall_ns": 1326900,
+            "move": "Move(kind='exchange', placements=(), score=0, words=(), main_word='', direction='', row=-1, col=-1, exchange=('F', 'V', 'Z'))",
+            "full_trials": 0,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          }
+        }
+      ],
+      "position_geomean_ratio": 0.7348403836851161
+    },
+    {
+      "position_seed": 250006,
+      "position_fingerprint": "cc9a15532bdae3c1d3246df8fbdf7373dd8a67e2e519aba4d898505084b388d3",
+      "repetitions": [
+        {
+          "treatment": {
+            "wall_ns": 1505400,
+            "move": "Move(kind='exchange', placements=(), score=0, words=(), main_word='', direction='', row=-1, col=-1, exchange=('H', 'W'))",
+            "full_trials": 0,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          },
+          "control": {
+            "wall_ns": 1920600,
+            "move": "Move(kind='exchange', placements=(), score=0, words=(), main_word='', direction='', row=-1, col=-1, exchange=('H', 'W'))",
+            "full_trials": 0,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          }
+        },
+        {
+          "control": {
+            "wall_ns": 2769200,
+            "move": "Move(kind='exchange', placements=(), score=0, words=(), main_word='', direction='', row=-1, col=-1, exchange=('H', 'W'))",
+            "full_trials": 0,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          },
+          "treatment": {
+            "wall_ns": 3538700,
+            "move": "Move(kind='exchange', placements=(), score=0, words=(), main_word='', direction='', row=-1, col=-1, exchange=('H', 'W'))",
+            "full_trials": 0,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          }
+        },
+        {
+          "treatment": {
+            "wall_ns": 2082300,
+            "move": "Move(kind='exchange', placements=(), score=0, words=(), main_word='', direction='', row=-1, col=-1, exchange=('H', 'W'))",
+            "full_trials": 0,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          },
+          "control": {
+            "wall_ns": 2132900,
+            "move": "Move(kind='exchange', placements=(), score=0, words=(), main_word='', direction='', row=-1, col=-1, exchange=('H', 'W'))",
+            "full_trials": 0,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          }
+        }
+      ],
+      "position_geomean_ratio": 0.9925652622842805
+    },
+    {
+      "position_seed": 250007,
+      "position_fingerprint": "c9e203d3a1de63a7d64b998b2afde8cc86385c1fc6aa226e36a9290cec47121f",
+      "repetitions": [
+        {
+          "control": {
+            "wall_ns": 1817900,
+            "move": "Move(kind='exchange', placements=(), score=0, words=(), main_word='', direction='', row=-1, col=-1, exchange=('J', 'U', 'W'))",
+            "full_trials": 0,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          },
+          "treatment": {
+            "wall_ns": 2080800,
+            "move": "Move(kind='exchange', placements=(), score=0, words=(), main_word='', direction='', row=-1, col=-1, exchange=('J', 'U', 'W'))",
+            "full_trials": 0,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          }
+        },
+        {
+          "treatment": {
+            "wall_ns": 1705600,
+            "move": "Move(kind='exchange', placements=(), score=0, words=(), main_word='', direction='', row=-1, col=-1, exchange=('J', 'U', 'W'))",
+            "full_trials": 0,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          },
+          "control": {
+            "wall_ns": 1604500,
+            "move": "Move(kind='exchange', placements=(), score=0, words=(), main_word='', direction='', row=-1, col=-1, exchange=('J', 'U', 'W'))",
+            "full_trials": 0,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          }
+        },
+        {
+          "control": {
+            "wall_ns": 1615900,
+            "move": "Move(kind='exchange', placements=(), score=0, words=(), main_word='', direction='', row=-1, col=-1, exchange=('J', 'U', 'W'))",
+            "full_trials": 0,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          },
+          "treatment": {
+            "wall_ns": 1641500,
+            "move": "Move(kind='exchange', placements=(), score=0, words=(), main_word='', direction='', row=-1, col=-1, exchange=('J', 'U', 'W'))",
+            "full_trials": 0,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          }
+        }
+      ],
+      "position_geomean_ratio": 1.0731853623985879
+    },
+    {
+      "position_seed": 250008,
+      "position_fingerprint": "d39abf69fb489b4fdd9222b92fbf421b8c5913f633c603bebc40b3244b4524c3",
+      "repetitions": [
+        {
+          "treatment": {
+            "wall_ns": 1767400,
+            "move": "Move(kind='exchange', placements=(), score=0, words=(), main_word='', direction='', row=-1, col=-1, exchange=('C', 'F', 'G', 'U'))",
+            "full_trials": 0,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          },
+          "control": {
+            "wall_ns": 1646300,
+            "move": "Move(kind='exchange', placements=(), score=0, words=(), main_word='', direction='', row=-1, col=-1, exchange=('C', 'F', 'G', 'U'))",
+            "full_trials": 0,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          }
+        },
+        {
+          "control": {
+            "wall_ns": 2363200,
+            "move": "Move(kind='exchange', placements=(), score=0, words=(), main_word='', direction='', row=-1, col=-1, exchange=('C', 'F', 'G', 'U'))",
+            "full_trials": 0,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          },
+          "treatment": {
+            "wall_ns": 2146100,
+            "move": "Move(kind='exchange', placements=(), score=0, words=(), main_word='', direction='', row=-1, col=-1, exchange=('C', 'F', 'G', 'U'))",
+            "full_trials": 0,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          }
+        },
+        {
+          "treatment": {
+            "wall_ns": 3263000,
+            "move": "Move(kind='exchange', placements=(), score=0, words=(), main_word='', direction='', row=-1, col=-1, exchange=('C', 'F', 'G', 'U'))",
+            "full_trials": 0,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          },
+          "control": {
+            "wall_ns": 1745500,
+            "move": "Move(kind='exchange', placements=(), score=0, words=(), main_word='', direction='', row=-1, col=-1, exchange=('C', 'F', 'G', 'U'))",
+            "full_trials": 0,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          }
+        }
+      ],
+      "position_geomean_ratio": 1.2214926457702744
+    },
+    {
+      "position_seed": 250009,
+      "position_fingerprint": "b2931d5fe78d5506c1a7ef9ee3504dde7da5b6cd77490695315bb4c8e336d7b5",
+      "repetitions": [
+        {
+          "control": {
+            "wall_ns": 70589800,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=7, letter='H', is_blank=False), Placement(row=8, col=7, letter='E', is_blank=False), Placement(row=9, col=7, letter='R', is_blank=False)), score=12, words=('HER',), main_word='HER', direction='V', row=7, col=7, exchange=())",
+            "full_trials": 48,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          },
+          "treatment": {
+            "wall_ns": 41558800,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=7, letter='H', is_blank=False), Placement(row=8, col=7, letter='E', is_blank=False), Placement(row=9, col=7, letter='R', is_blank=False)), score=12, words=('HER',), main_word='HER', direction='V', row=7, col=7, exchange=())",
+            "full_trials": 48,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 28,
+            "contexts_reused": 68
+          }
+        },
+        {
+          "treatment": {
+            "wall_ns": 41759500,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=7, letter='H', is_blank=False), Placement(row=8, col=7, letter='E', is_blank=False), Placement(row=9, col=7, letter='R', is_blank=False)), score=12, words=('HER',), main_word='HER', direction='V', row=7, col=7, exchange=())",
+            "full_trials": 48,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 28,
+            "contexts_reused": 68
+          },
+          "control": {
+            "wall_ns": 60653800,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=7, letter='H', is_blank=False), Placement(row=8, col=7, letter='E', is_blank=False), Placement(row=9, col=7, letter='R', is_blank=False)), score=12, words=('HER',), main_word='HER', direction='V', row=7, col=7, exchange=())",
+            "full_trials": 48,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          }
+        },
+        {
+          "control": {
+            "wall_ns": 74980600,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=7, letter='H', is_blank=False), Placement(row=8, col=7, letter='E', is_blank=False), Placement(row=9, col=7, letter='R', is_blank=False)), score=12, words=('HER',), main_word='HER', direction='V', row=7, col=7, exchange=())",
+            "full_trials": 48,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          },
+          "treatment": {
+            "wall_ns": 42508400,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=7, letter='H', is_blank=False), Placement(row=8, col=7, letter='E', is_blank=False), Placement(row=9, col=7, letter='R', is_blank=False)), score=12, words=('HER',), main_word='HER', direction='V', row=7, col=7, exchange=())",
+            "full_trials": 48,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 28,
+            "contexts_reused": 68
+          }
+        }
+      ],
+      "position_geomean_ratio": 0.6125121716832942
+    },
+    {
+      "position_seed": 250010,
+      "position_fingerprint": "f392930f1384a7032ee514a647f8e7b94ce9054098d6e84628d1769e5661361d",
+      "repetitions": [
+        {
+          "treatment": {
+            "wall_ns": 58554300,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=7, letter='A', is_blank=False), Placement(row=7, col=8, letter='T', is_blank=False)), score=4, words=('AT',), main_word='AT', direction='H', row=7, col=7, exchange=())",
+            "full_trials": 64,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 51,
+            "contexts_reused": 77
+          },
+          "control": {
+            "wall_ns": 80686900,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=7, letter='A', is_blank=False), Placement(row=7, col=8, letter='T', is_blank=False)), score=4, words=('AT',), main_word='AT', direction='H', row=7, col=7, exchange=())",
+            "full_trials": 64,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          }
+        },
+        {
+          "control": {
+            "wall_ns": 79084000,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=7, letter='A', is_blank=False), Placement(row=7, col=8, letter='T', is_blank=False)), score=4, words=('AT',), main_word='AT', direction='H', row=7, col=7, exchange=())",
+            "full_trials": 64,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          },
+          "treatment": {
+            "wall_ns": 67539600,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=7, letter='A', is_blank=False), Placement(row=7, col=8, letter='T', is_blank=False)), score=4, words=('AT',), main_word='AT', direction='H', row=7, col=7, exchange=())",
+            "full_trials": 64,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 51,
+            "contexts_reused": 77
+          }
+        },
+        {
+          "treatment": {
+            "wall_ns": 135557300,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=7, letter='A', is_blank=False), Placement(row=7, col=8, letter='T', is_blank=False)), score=4, words=('AT',), main_word='AT', direction='H', row=7, col=7, exchange=())",
+            "full_trials": 64,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 51,
+            "contexts_reused": 77
+          },
+          "control": {
+            "wall_ns": 79316000,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=7, letter='A', is_blank=False), Placement(row=7, col=8, letter='T', is_blank=False)), score=4, words=('AT',), main_word='AT', direction='H', row=7, col=7, exchange=())",
+            "full_trials": 64,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          }
+        }
+      ],
+      "position_geomean_ratio": 1.0193638829004386
+    },
+    {
+      "position_seed": 250011,
+      "position_fingerprint": "e1c00fb3b5ad979bed386d6c1a5f38950db8fddc58ab5078bf42a9ccabde77d8",
+      "repetitions": [
+        {
+          "control": {
+            "wall_ns": 1839800,
+            "move": "Move(kind='exchange', placements=(), score=0, words=(), main_word='', direction='', row=-1, col=-1, exchange=('P',))",
+            "full_trials": 0,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          },
+          "treatment": {
+            "wall_ns": 1360300,
+            "move": "Move(kind='exchange', placements=(), score=0, words=(), main_word='', direction='', row=-1, col=-1, exchange=('P',))",
+            "full_trials": 0,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          }
+        },
+        {
+          "treatment": {
+            "wall_ns": 1286400,
+            "move": "Move(kind='exchange', placements=(), score=0, words=(), main_word='', direction='', row=-1, col=-1, exchange=('P',))",
+            "full_trials": 0,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          },
+          "control": {
+            "wall_ns": 1260800,
+            "move": "Move(kind='exchange', placements=(), score=0, words=(), main_word='', direction='', row=-1, col=-1, exchange=('P',))",
+            "full_trials": 0,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          }
+        },
+        {
+          "control": {
+            "wall_ns": 1244200,
+            "move": "Move(kind='exchange', placements=(), score=0, words=(), main_word='', direction='', row=-1, col=-1, exchange=('P',))",
+            "full_trials": 0,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          },
+          "treatment": {
+            "wall_ns": 2100500,
+            "move": "Move(kind='exchange', placements=(), score=0, words=(), main_word='', direction='', row=-1, col=-1, exchange=('P',))",
+            "full_trials": 0,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          }
+        }
+      ],
+      "position_geomean_ratio": 1.08394888063026
+    },
+    {
+      "position_seed": 250012,
+      "position_fingerprint": "bea988232493057fe54f35035570a74bda2efea1d1710a02f6a0dc0ce784b6ed",
+      "repetitions": [
+        {
+          "treatment": {
+            "wall_ns": 120913600,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=6, letter='A', is_blank=False), Placement(row=7, col=7, letter='T', is_blank=False)), score=4, words=('AT',), main_word='AT', direction='H', row=7, col=6, exchange=())",
+            "full_trials": 96,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 65,
+            "contexts_reused": 127
+          },
+          "control": {
+            "wall_ns": 177205900,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=6, letter='A', is_blank=False), Placement(row=7, col=7, letter='T', is_blank=False)), score=4, words=('AT',), main_word='AT', direction='H', row=7, col=6, exchange=())",
+            "full_trials": 96,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          }
+        },
+        {
+          "control": {
+            "wall_ns": 168360400,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=6, letter='A', is_blank=False), Placement(row=7, col=7, letter='T', is_blank=False)), score=4, words=('AT',), main_word='AT', direction='H', row=7, col=6, exchange=())",
+            "full_trials": 96,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          },
+          "treatment": {
+            "wall_ns": 140535600,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=6, letter='A', is_blank=False), Placement(row=7, col=7, letter='T', is_blank=False)), score=4, words=('AT',), main_word='AT', direction='H', row=7, col=6, exchange=())",
+            "full_trials": 96,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 65,
+            "contexts_reused": 127
+          }
+        },
+        {
+          "treatment": {
+            "wall_ns": 137977900,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=6, letter='A', is_blank=False), Placement(row=7, col=7, letter='T', is_blank=False)), score=4, words=('AT',), main_word='AT', direction='H', row=7, col=6, exchange=())",
+            "full_trials": 96,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 65,
+            "contexts_reused": 127
+          },
+          "control": {
+            "wall_ns": 158841500,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=6, letter='A', is_blank=False), Placement(row=7, col=7, letter='T', is_blank=False)), score=4, words=('AT',), main_word='AT', direction='H', row=7, col=6, exchange=())",
+            "full_trials": 96,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          }
+        }
+      ],
+      "position_geomean_ratio": 0.7909146917418503
+    },
+    {
+      "position_seed": 250013,
+      "position_fingerprint": "aa103354df9875b07ab62c9e23906fadd6b4ffe1cfb943142ef821254c095e04",
+      "repetitions": [
+        {
+          "control": {
+            "wall_ns": 1258700,
+            "move": "Move(kind='exchange', placements=(), score=0, words=(), main_word='', direction='', row=-1, col=-1, exchange=('W', 'X'))",
+            "full_trials": 0,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          },
+          "treatment": {
+            "wall_ns": 1180900,
+            "move": "Move(kind='exchange', placements=(), score=0, words=(), main_word='', direction='', row=-1, col=-1, exchange=('W', 'X'))",
+            "full_trials": 0,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          }
+        },
+        {
+          "treatment": {
+            "wall_ns": 1090900,
+            "move": "Move(kind='exchange', placements=(), score=0, words=(), main_word='', direction='', row=-1, col=-1, exchange=('W', 'X'))",
+            "full_trials": 0,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          },
+          "control": {
+            "wall_ns": 1114200,
+            "move": "Move(kind='exchange', placements=(), score=0, words=(), main_word='', direction='', row=-1, col=-1, exchange=('W', 'X'))",
+            "full_trials": 0,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          }
+        },
+        {
+          "control": {
+            "wall_ns": 1093400,
+            "move": "Move(kind='exchange', placements=(), score=0, words=(), main_word='', direction='', row=-1, col=-1, exchange=('W', 'X'))",
+            "full_trials": 0,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          },
+          "treatment": {
+            "wall_ns": 1112500,
+            "move": "Move(kind='exchange', placements=(), score=0, words=(), main_word='', direction='', row=-1, col=-1, exchange=('W', 'X'))",
+            "full_trials": 0,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          }
+        }
+      ],
+      "position_geomean_ratio": 0.977712593938384
+    },
+    {
+      "position_seed": 250014,
+      "position_fingerprint": "c4e969c1ff49247e8655ea75bd1d531c97065eb1cd0c6f5563d4c7ac78491b7a",
+      "repetitions": [
+        {
+          "treatment": {
+            "wall_ns": 169759900,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=7, letter='T', is_blank=False), Placement(row=8, col=7, letter='A', is_blank=False)), score=4, words=('TA',), main_word='TA', direction='V', row=7, col=7, exchange=())",
+            "full_trials": 96,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 70,
+            "contexts_reused": 122
+          },
+          "control": {
+            "wall_ns": 160060400,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=7, letter='T', is_blank=False), Placement(row=8, col=7, letter='A', is_blank=False)), score=4, words=('TA',), main_word='TA', direction='V', row=7, col=7, exchange=())",
+            "full_trials": 96,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          }
+        },
+        {
+          "control": {
+            "wall_ns": 139177000,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=7, letter='T', is_blank=False), Placement(row=8, col=7, letter='A', is_blank=False)), score=4, words=('TA',), main_word='TA', direction='V', row=7, col=7, exchange=())",
+            "full_trials": 96,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          },
+          "treatment": {
+            "wall_ns": 100963000,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=7, letter='T', is_blank=False), Placement(row=8, col=7, letter='A', is_blank=False)), score=4, words=('TA',), main_word='TA', direction='V', row=7, col=7, exchange=())",
+            "full_trials": 96,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 70,
+            "contexts_reused": 122
+          }
+        },
+        {
+          "treatment": {
+            "wall_ns": 104813500,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=7, letter='T', is_blank=False), Placement(row=8, col=7, letter='A', is_blank=False)), score=4, words=('TA',), main_word='TA', direction='V', row=7, col=7, exchange=())",
+            "full_trials": 96,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 70,
+            "contexts_reused": 122
+          },
+          "control": {
+            "wall_ns": 133726400,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=7, letter='T', is_blank=False), Placement(row=8, col=7, letter='A', is_blank=False)), score=4, words=('TA',), main_word='TA', direction='V', row=7, col=7, exchange=())",
+            "full_trials": 96,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          }
+        }
+      ],
+      "position_geomean_ratio": 0.8448546905719492
+    },
+    {
+      "position_seed": 250015,
+      "position_fingerprint": "75cedb009b48bb4f2c73e9472cd736a45ae3e95b0c5a2b288454586740f63a94",
+      "repetitions": [
+        {
+          "control": {
+            "wall_ns": 1368200,
+            "move": "Move(kind='exchange', placements=(), score=0, words=(), main_word='', direction='', row=-1, col=-1, exchange=('K', 'P'))",
+            "full_trials": 0,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          },
+          "treatment": {
+            "wall_ns": 1239200,
+            "move": "Move(kind='exchange', placements=(), score=0, words=(), main_word='', direction='', row=-1, col=-1, exchange=('K', 'P'))",
+            "full_trials": 0,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          }
+        },
+        {
+          "treatment": {
+            "wall_ns": 1254600,
+            "move": "Move(kind='exchange', placements=(), score=0, words=(), main_word='', direction='', row=-1, col=-1, exchange=('K', 'P'))",
+            "full_trials": 0,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          },
+          "control": {
+            "wall_ns": 1265400,
+            "move": "Move(kind='exchange', placements=(), score=0, words=(), main_word='', direction='', row=-1, col=-1, exchange=('K', 'P'))",
+            "full_trials": 0,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          }
+        },
+        {
+          "control": {
+            "wall_ns": 1217700,
+            "move": "Move(kind='exchange', placements=(), score=0, words=(), main_word='', direction='', row=-1, col=-1, exchange=('K', 'P'))",
+            "full_trials": 0,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          },
+          "treatment": {
+            "wall_ns": 1635800,
+            "move": "Move(kind='exchange', placements=(), score=0, words=(), main_word='', direction='', row=-1, col=-1, exchange=('K', 'P'))",
+            "full_trials": 0,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          }
+        }
+      ],
+      "position_geomean_ratio": 1.0645181156233
+    },
+    {
+      "position_seed": 250016,
+      "position_fingerprint": "5ea05586c54c3bf5c42cdeeec7bdf7506f828b5ff7856652e5998fabda1f75c7",
+      "repetitions": [
+        {
+          "treatment": {
+            "wall_ns": 29801400,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=7, letter='A', is_blank=False), Placement(row=7, col=8, letter='A', is_blank=False)), score=4, words=('AA',), main_word='AA', direction='H', row=7, col=7, exchange=())",
+            "full_trials": 32,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 19,
+            "contexts_reused": 45
+          },
+          "control": {
+            "wall_ns": 36508900,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=7, letter='A', is_blank=False), Placement(row=7, col=8, letter='A', is_blank=False)), score=4, words=('AA',), main_word='AA', direction='H', row=7, col=7, exchange=())",
+            "full_trials": 32,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          }
+        },
+        {
+          "control": {
+            "wall_ns": 36881700,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=7, letter='A', is_blank=False), Placement(row=7, col=8, letter='A', is_blank=False)), score=4, words=('AA',), main_word='AA', direction='H', row=7, col=7, exchange=())",
+            "full_trials": 32,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          },
+          "treatment": {
+            "wall_ns": 31020300,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=7, letter='A', is_blank=False), Placement(row=7, col=8, letter='A', is_blank=False)), score=4, words=('AA',), main_word='AA', direction='H', row=7, col=7, exchange=())",
+            "full_trials": 32,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 19,
+            "contexts_reused": 45
+          }
+        },
+        {
+          "treatment": {
+            "wall_ns": 30814600,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=7, letter='A', is_blank=False), Placement(row=7, col=8, letter='A', is_blank=False)), score=4, words=('AA',), main_word='AA', direction='H', row=7, col=7, exchange=())",
+            "full_trials": 32,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 19,
+            "contexts_reused": 45
+          },
+          "control": {
+            "wall_ns": 42293400,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=7, letter='A', is_blank=False), Placement(row=7, col=8, letter='A', is_blank=False)), score=4, words=('AA',), main_word='AA', direction='H', row=7, col=7, exchange=())",
+            "full_trials": 32,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          }
+        }
+      ],
+      "position_geomean_ratio": 0.7938143985065725
+    },
+    {
+      "position_seed": 250017,
+      "position_fingerprint": "c79bb00d7837a14fbb5b7cbf19726915db1f50e45751b84d3536a788a938f44d",
+      "repetitions": [
+        {
+          "control": {
+            "wall_ns": 1439200,
+            "move": "Move(kind='exchange', placements=(), score=0, words=(), main_word='', direction='', row=-1, col=-1, exchange=('F', 'P', 'U'))",
+            "full_trials": 0,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          },
+          "treatment": {
+            "wall_ns": 1381600,
+            "move": "Move(kind='exchange', placements=(), score=0, words=(), main_word='', direction='', row=-1, col=-1, exchange=('F', 'P', 'U'))",
+            "full_trials": 0,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          }
+        },
+        {
+          "treatment": {
+            "wall_ns": 1719700,
+            "move": "Move(kind='exchange', placements=(), score=0, words=(), main_word='', direction='', row=-1, col=-1, exchange=('F', 'P', 'U'))",
+            "full_trials": 0,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          },
+          "control": {
+            "wall_ns": 1283300,
+            "move": "Move(kind='exchange', placements=(), score=0, words=(), main_word='', direction='', row=-1, col=-1, exchange=('F', 'P', 'U'))",
+            "full_trials": 0,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          }
+        },
+        {
+          "control": {
+            "wall_ns": 1307500,
+            "move": "Move(kind='exchange', placements=(), score=0, words=(), main_word='', direction='', row=-1, col=-1, exchange=('F', 'P', 'U'))",
+            "full_trials": 0,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          },
+          "treatment": {
+            "wall_ns": 1237100,
+            "move": "Move(kind='exchange', placements=(), score=0, words=(), main_word='', direction='', row=-1, col=-1, exchange=('F', 'P', 'U'))",
+            "full_trials": 0,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          }
+        }
+      ],
+      "position_geomean_ratio": 1.0677008624383093
+    },
+    {
+      "position_seed": 250018,
+      "position_fingerprint": "c42c3d4a6408486617befec1021ea8a375d5daa40c5f2d109e4aa9a62aec9e27",
+      "repetitions": [
+        {
+          "treatment": {
+            "wall_ns": 1067200,
+            "move": "Move(kind='exchange', placements=(), score=0, words=(), main_word='', direction='', row=-1, col=-1, exchange=('C', 'C'))",
+            "full_trials": 0,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          },
+          "control": {
+            "wall_ns": 1063800,
+            "move": "Move(kind='exchange', placements=(), score=0, words=(), main_word='', direction='', row=-1, col=-1, exchange=('C', 'C'))",
+            "full_trials": 0,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          }
+        },
+        {
+          "control": {
+            "wall_ns": 1450100,
+            "move": "Move(kind='exchange', placements=(), score=0, words=(), main_word='', direction='', row=-1, col=-1, exchange=('C', 'C'))",
+            "full_trials": 0,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          },
+          "treatment": {
+            "wall_ns": 1119400,
+            "move": "Move(kind='exchange', placements=(), score=0, words=(), main_word='', direction='', row=-1, col=-1, exchange=('C', 'C'))",
+            "full_trials": 0,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          }
+        },
+        {
+          "treatment": {
+            "wall_ns": 1410000,
+            "move": "Move(kind='exchange', placements=(), score=0, words=(), main_word='', direction='', row=-1, col=-1, exchange=('C', 'C'))",
+            "full_trials": 0,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          },
+          "control": {
+            "wall_ns": 1512500,
+            "move": "Move(kind='exchange', placements=(), score=0, words=(), main_word='', direction='', row=-1, col=-1, exchange=('C', 'C'))",
+            "full_trials": 0,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          }
+        }
+      ],
+      "position_geomean_ratio": 0.8970823319313669
+    },
+    {
+      "position_seed": 250019,
+      "position_fingerprint": "847811ef08a4cbff2134d0f33173613c63509a1c4d7d30036a28eadd8559e683",
+      "repetitions": [
+        {
+          "control": {
+            "wall_ns": 1663700,
+            "move": "Move(kind='exchange', placements=(), score=0, words=(), main_word='', direction='', row=-1, col=-1, exchange=('M', 'V'))",
+            "full_trials": 0,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          },
+          "treatment": {
+            "wall_ns": 1522300,
+            "move": "Move(kind='exchange', placements=(), score=0, words=(), main_word='', direction='', row=-1, col=-1, exchange=('M', 'V'))",
+            "full_trials": 0,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          }
+        },
+        {
+          "treatment": {
+            "wall_ns": 1679600,
+            "move": "Move(kind='exchange', placements=(), score=0, words=(), main_word='', direction='', row=-1, col=-1, exchange=('M', 'V'))",
+            "full_trials": 0,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          },
+          "control": {
+            "wall_ns": 1444500,
+            "move": "Move(kind='exchange', placements=(), score=0, words=(), main_word='', direction='', row=-1, col=-1, exchange=('M', 'V'))",
+            "full_trials": 0,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          }
+        },
+        {
+          "control": {
+            "wall_ns": 1144300,
+            "move": "Move(kind='exchange', placements=(), score=0, words=(), main_word='', direction='', row=-1, col=-1, exchange=('M', 'V'))",
+            "full_trials": 0,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          },
+          "treatment": {
+            "wall_ns": 1153100,
+            "move": "Move(kind='exchange', placements=(), score=0, words=(), main_word='', direction='', row=-1, col=-1, exchange=('M', 'V'))",
+            "full_trials": 0,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          }
+        }
+      ],
+      "position_geomean_ratio": 1.0234819979529572
+    },
+    {
+      "position_seed": 250020,
+      "position_fingerprint": "7aebfd412a4e014640eaff30d6a65674b0dd4d2adc41c0f970034b82686fae1b",
+      "repetitions": [
+        {
+          "treatment": {
+            "wall_ns": 1649000,
+            "move": "Move(kind='exchange', placements=(), score=0, words=(), main_word='', direction='', row=-1, col=-1, exchange=('M',))",
+            "full_trials": 0,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          },
+          "control": {
+            "wall_ns": 1601800,
+            "move": "Move(kind='exchange', placements=(), score=0, words=(), main_word='', direction='', row=-1, col=-1, exchange=('M',))",
+            "full_trials": 0,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          }
+        },
+        {
+          "control": {
+            "wall_ns": 2111600,
+            "move": "Move(kind='exchange', placements=(), score=0, words=(), main_word='', direction='', row=-1, col=-1, exchange=('M',))",
+            "full_trials": 0,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          },
+          "treatment": {
+            "wall_ns": 1494700,
+            "move": "Move(kind='exchange', placements=(), score=0, words=(), main_word='', direction='', row=-1, col=-1, exchange=('M',))",
+            "full_trials": 0,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          }
+        },
+        {
+          "treatment": {
+            "wall_ns": 1113500,
+            "move": "Move(kind='exchange', placements=(), score=0, words=(), main_word='', direction='', row=-1, col=-1, exchange=('M',))",
+            "full_trials": 0,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          },
+          "control": {
+            "wall_ns": 1956400,
+            "move": "Move(kind='exchange', placements=(), score=0, words=(), main_word='', direction='', row=-1, col=-1, exchange=('M',))",
+            "full_trials": 0,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          }
+        }
+      ],
+      "position_geomean_ratio": 0.7457543092806954
+    },
+    {
+      "position_seed": 250021,
+      "position_fingerprint": "10bc693dfb4a10d91b9a10a4b94b83e0b4c00aea644c7adadd8257bbee2bc35a",
+      "repetitions": [
+        {
+          "control": {
+            "wall_ns": 1284700,
+            "move": "Move(kind='exchange', placements=(), score=0, words=(), main_word='', direction='', row=-1, col=-1, exchange=('H', 'P', 'U', 'X', 'Y'))",
+            "full_trials": 0,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          },
+          "treatment": {
+            "wall_ns": 1143800,
+            "move": "Move(kind='exchange', placements=(), score=0, words=(), main_word='', direction='', row=-1, col=-1, exchange=('H', 'P', 'U', 'X', 'Y'))",
+            "full_trials": 0,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          }
+        },
+        {
+          "treatment": {
+            "wall_ns": 1153700,
+            "move": "Move(kind='exchange', placements=(), score=0, words=(), main_word='', direction='', row=-1, col=-1, exchange=('H', 'P', 'U', 'X', 'Y'))",
+            "full_trials": 0,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          },
+          "control": {
+            "wall_ns": 1119900,
+            "move": "Move(kind='exchange', placements=(), score=0, words=(), main_word='', direction='', row=-1, col=-1, exchange=('H', 'P', 'U', 'X', 'Y'))",
+            "full_trials": 0,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          }
+        },
+        {
+          "control": {
+            "wall_ns": 1116000,
+            "move": "Move(kind='exchange', placements=(), score=0, words=(), main_word='', direction='', row=-1, col=-1, exchange=('H', 'P', 'U', 'X', 'Y'))",
+            "full_trials": 0,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          },
+          "treatment": {
+            "wall_ns": 1404200,
+            "move": "Move(kind='exchange', placements=(), score=0, words=(), main_word='', direction='', row=-1, col=-1, exchange=('H', 'P', 'U', 'X', 'Y'))",
+            "full_trials": 0,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          }
+        }
+      ],
+      "position_geomean_ratio": 1.0489197514882809
+    },
+    {
+      "position_seed": 250022,
+      "position_fingerprint": "61444d227a2d2a742238e70d4408fa20968471c59ac61ca906e02cc064f35bec",
+      "repetitions": [
+        {
+          "treatment": {
+            "wall_ns": 1360000,
+            "move": "Move(kind='exchange', placements=(), score=0, words=(), main_word='', direction='', row=-1, col=-1, exchange=('J', 'X'))",
+            "full_trials": 0,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          },
+          "control": {
+            "wall_ns": 1604800,
+            "move": "Move(kind='exchange', placements=(), score=0, words=(), main_word='', direction='', row=-1, col=-1, exchange=('J', 'X'))",
+            "full_trials": 0,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          }
+        },
+        {
+          "control": {
+            "wall_ns": 1329000,
+            "move": "Move(kind='exchange', placements=(), score=0, words=(), main_word='', direction='', row=-1, col=-1, exchange=('J', 'X'))",
+            "full_trials": 0,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          },
+          "treatment": {
+            "wall_ns": 1242500,
+            "move": "Move(kind='exchange', placements=(), score=0, words=(), main_word='', direction='', row=-1, col=-1, exchange=('J', 'X'))",
+            "full_trials": 0,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          }
+        },
+        {
+          "treatment": {
+            "wall_ns": 1223000,
+            "move": "Move(kind='exchange', placements=(), score=0, words=(), main_word='', direction='', row=-1, col=-1, exchange=('J', 'X'))",
+            "full_trials": 0,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          },
+          "control": {
+            "wall_ns": 1527600,
+            "move": "Move(kind='exchange', placements=(), score=0, words=(), main_word='', direction='', row=-1, col=-1, exchange=('J', 'X'))",
+            "full_trials": 0,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          }
+        }
+      ],
+      "position_geomean_ratio": 0.8592154390457691
+    },
+    {
+      "position_seed": 250023,
+      "position_fingerprint": "919c18d90229e736f2c917269a9101c5de500f1e150e45da56325d581db0f945",
+      "repetitions": [
+        {
+          "control": {
+            "wall_ns": 35232600,
+            "move": "Move(kind='play', placements=(Placement(row=6, col=7, letter='A', is_blank=False), Placement(row=7, col=7, letter='A', is_blank=False)), score=4, words=('AA',), main_word='AA', direction='V', row=6, col=7, exchange=())",
+            "full_trials": 32,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          },
+          "treatment": {
+            "wall_ns": 25823800,
+            "move": "Move(kind='play', placements=(Placement(row=6, col=7, letter='A', is_blank=False), Placement(row=7, col=7, letter='A', is_blank=False)), score=4, words=('AA',), main_word='AA', direction='V', row=6, col=7, exchange=())",
+            "full_trials": 32,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 19,
+            "contexts_reused": 45
+          }
+        },
+        {
+          "treatment": {
+            "wall_ns": 30652800,
+            "move": "Move(kind='play', placements=(Placement(row=6, col=7, letter='A', is_blank=False), Placement(row=7, col=7, letter='A', is_blank=False)), score=4, words=('AA',), main_word='AA', direction='V', row=6, col=7, exchange=())",
+            "full_trials": 32,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 19,
+            "contexts_reused": 45
+          },
+          "control": {
+            "wall_ns": 41597900,
+            "move": "Move(kind='play', placements=(Placement(row=6, col=7, letter='A', is_blank=False), Placement(row=7, col=7, letter='A', is_blank=False)), score=4, words=('AA',), main_word='AA', direction='V', row=6, col=7, exchange=())",
+            "full_trials": 32,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          }
+        },
+        {
+          "control": {
+            "wall_ns": 38057700,
+            "move": "Move(kind='play', placements=(Placement(row=6, col=7, letter='A', is_blank=False), Placement(row=7, col=7, letter='A', is_blank=False)), score=4, words=('AA',), main_word='AA', direction='V', row=6, col=7, exchange=())",
+            "full_trials": 32,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          },
+          "treatment": {
+            "wall_ns": 25221400,
+            "move": "Move(kind='play', placements=(Placement(row=6, col=7, letter='A', is_blank=False), Placement(row=7, col=7, letter='A', is_blank=False)), score=4, words=('AA',), main_word='AA', direction='V', row=6, col=7, exchange=())",
+            "full_trials": 32,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 19,
+            "contexts_reused": 45
+          }
+        }
+      ],
+      "position_geomean_ratio": 0.7100140633768075
+    },
+    {
+      "position_seed": 250024,
+      "position_fingerprint": "5c6d14c0bf4c25dde1caeeaad89cdbe7f78620eb8aad726221a832794ad06f73",
+      "repetitions": [
+        {
+          "treatment": {
+            "wall_ns": 1386900,
+            "move": "Move(kind='exchange', placements=(), score=0, words=(), main_word='', direction='', row=-1, col=-1, exchange=('F', 'K'))",
+            "full_trials": 0,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          },
+          "control": {
+            "wall_ns": 1236600,
+            "move": "Move(kind='exchange', placements=(), score=0, words=(), main_word='', direction='', row=-1, col=-1, exchange=('F', 'K'))",
+            "full_trials": 0,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          }
+        },
+        {
+          "control": {
+            "wall_ns": 1235800,
+            "move": "Move(kind='exchange', placements=(), score=0, words=(), main_word='', direction='', row=-1, col=-1, exchange=('F', 'K'))",
+            "full_trials": 0,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          },
+          "treatment": {
+            "wall_ns": 1295200,
+            "move": "Move(kind='exchange', placements=(), score=0, words=(), main_word='', direction='', row=-1, col=-1, exchange=('F', 'K'))",
+            "full_trials": 0,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          }
+        },
+        {
+          "treatment": {
+            "wall_ns": 1213400,
+            "move": "Move(kind='exchange', placements=(), score=0, words=(), main_word='', direction='', row=-1, col=-1, exchange=('F', 'K'))",
+            "full_trials": 0,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          },
+          "control": {
+            "wall_ns": 1224700,
+            "move": "Move(kind='exchange', placements=(), score=0, words=(), main_word='', direction='', row=-1, col=-1, exchange=('F', 'K'))",
+            "full_trials": 0,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          }
+        }
+      ],
+      "position_geomean_ratio": 1.052106267819904
+    },
+    {
+      "position_seed": 250025,
+      "position_fingerprint": "613ebf0c8577dc50cac93fd045f936c635e567d059e8ba7b98bff8ee5ba60796",
+      "repetitions": [
+        {
+          "control": {
+            "wall_ns": 1177200,
+            "move": "Move(kind='exchange', placements=(), score=0, words=(), main_word='', direction='', row=-1, col=-1, exchange=('F',))",
+            "full_trials": 0,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          },
+          "treatment": {
+            "wall_ns": 1128400,
+            "move": "Move(kind='exchange', placements=(), score=0, words=(), main_word='', direction='', row=-1, col=-1, exchange=('F',))",
+            "full_trials": 0,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          }
+        },
+        {
+          "treatment": {
+            "wall_ns": 1256200,
+            "move": "Move(kind='exchange', placements=(), score=0, words=(), main_word='', direction='', row=-1, col=-1, exchange=('F',))",
+            "full_trials": 0,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          },
+          "control": {
+            "wall_ns": 1414300,
+            "move": "Move(kind='exchange', placements=(), score=0, words=(), main_word='', direction='', row=-1, col=-1, exchange=('F',))",
+            "full_trials": 0,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          }
+        },
+        {
+          "control": {
+            "wall_ns": 1321400,
+            "move": "Move(kind='exchange', placements=(), score=0, words=(), main_word='', direction='', row=-1, col=-1, exchange=('F',))",
+            "full_trials": 0,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          },
+          "treatment": {
+            "wall_ns": 1247700,
+            "move": "Move(kind='exchange', placements=(), score=0, words=(), main_word='', direction='', row=-1, col=-1, exchange=('F',))",
+            "full_trials": 0,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          }
+        }
+      ],
+      "position_geomean_ratio": 0.9298266328785281
+    },
+    {
+      "position_seed": 250026,
+      "position_fingerprint": "43d59d3a1a01b5d7d9af10857737293e6a66ca23799ba5dd246cd5acc22113ca",
+      "repetitions": [
+        {
+          "treatment": {
+            "wall_ns": 1206500,
+            "move": "Move(kind='exchange', placements=(), score=0, words=(), main_word='', direction='', row=-1, col=-1, exchange=('W', 'Y'))",
+            "full_trials": 0,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          },
+          "control": {
+            "wall_ns": 1124800,
+            "move": "Move(kind='exchange', placements=(), score=0, words=(), main_word='', direction='', row=-1, col=-1, exchange=('W', 'Y'))",
+            "full_trials": 0,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          }
+        },
+        {
+          "control": {
+            "wall_ns": 1203800,
+            "move": "Move(kind='exchange', placements=(), score=0, words=(), main_word='', direction='', row=-1, col=-1, exchange=('W', 'Y'))",
+            "full_trials": 0,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          },
+          "treatment": {
+            "wall_ns": 1150900,
+            "move": "Move(kind='exchange', placements=(), score=0, words=(), main_word='', direction='', row=-1, col=-1, exchange=('W', 'Y'))",
+            "full_trials": 0,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          }
+        },
+        {
+          "treatment": {
+            "wall_ns": 1130700,
+            "move": "Move(kind='exchange', placements=(), score=0, words=(), main_word='', direction='', row=-1, col=-1, exchange=('W', 'Y'))",
+            "full_trials": 0,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          },
+          "control": {
+            "wall_ns": 1135000,
+            "move": "Move(kind='exchange', placements=(), score=0, words=(), main_word='', direction='', row=-1, col=-1, exchange=('W', 'Y'))",
+            "full_trials": 0,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          }
+        }
+      ],
+      "position_geomean_ratio": 1.007153346452212
+    },
+    {
+      "position_seed": 250027,
+      "position_fingerprint": "209036e945d6e40fbf936f3b3977108861874e2075ca92f1ffca14f2d5176142",
+      "repetitions": [
+        {
+          "control": {
+            "wall_ns": 1082400,
+            "move": "Move(kind='exchange', placements=(), score=0, words=(), main_word='', direction='', row=-1, col=-1, exchange=('U', 'Z'))",
+            "full_trials": 0,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          },
+          "treatment": {
+            "wall_ns": 1290300,
+            "move": "Move(kind='exchange', placements=(), score=0, words=(), main_word='', direction='', row=-1, col=-1, exchange=('U', 'Z'))",
+            "full_trials": 0,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          }
+        },
+        {
+          "treatment": {
+            "wall_ns": 1080900,
+            "move": "Move(kind='exchange', placements=(), score=0, words=(), main_word='', direction='', row=-1, col=-1, exchange=('U', 'Z'))",
+            "full_trials": 0,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          },
+          "control": {
+            "wall_ns": 1053000,
+            "move": "Move(kind='exchange', placements=(), score=0, words=(), main_word='', direction='', row=-1, col=-1, exchange=('U', 'Z'))",
+            "full_trials": 0,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          }
+        },
+        {
+          "control": {
+            "wall_ns": 1123200,
+            "move": "Move(kind='exchange', placements=(), score=0, words=(), main_word='', direction='', row=-1, col=-1, exchange=('U', 'Z'))",
+            "full_trials": 0,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          },
+          "treatment": {
+            "wall_ns": 1242700,
+            "move": "Move(kind='exchange', placements=(), score=0, words=(), main_word='', direction='', row=-1, col=-1, exchange=('U', 'Z'))",
+            "full_trials": 0,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          }
+        }
+      ],
+      "position_geomean_ratio": 1.1062579913612276
+    },
+    {
+      "position_seed": 250028,
+      "position_fingerprint": "a4eadee5f71fc8bb5302064feb498001639d6011b280013d051e13aab78cb0e6",
+      "repetitions": [
+        {
+          "treatment": {
+            "wall_ns": 1208300,
+            "move": "Move(kind='exchange', placements=(), score=0, words=(), main_word='', direction='', row=-1, col=-1, exchange=('U', 'W', 'X'))",
+            "full_trials": 0,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          },
+          "control": {
+            "wall_ns": 1152400,
+            "move": "Move(kind='exchange', placements=(), score=0, words=(), main_word='', direction='', row=-1, col=-1, exchange=('U', 'W', 'X'))",
+            "full_trials": 0,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          }
+        },
+        {
+          "control": {
+            "wall_ns": 1055900,
+            "move": "Move(kind='exchange', placements=(), score=0, words=(), main_word='', direction='', row=-1, col=-1, exchange=('U', 'W', 'X'))",
+            "full_trials": 0,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          },
+          "treatment": {
+            "wall_ns": 1123600,
+            "move": "Move(kind='exchange', placements=(), score=0, words=(), main_word='', direction='', row=-1, col=-1, exchange=('U', 'W', 'X'))",
+            "full_trials": 0,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          }
+        },
+        {
+          "treatment": {
+            "wall_ns": 1054100,
+            "move": "Move(kind='exchange', placements=(), score=0, words=(), main_word='', direction='', row=-1, col=-1, exchange=('U', 'W', 'X'))",
+            "full_trials": 0,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          },
+          "control": {
+            "wall_ns": 1064900,
+            "move": "Move(kind='exchange', placements=(), score=0, words=(), main_word='', direction='', row=-1, col=-1, exchange=('U', 'W', 'X'))",
+            "full_trials": 0,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          }
+        }
+      ],
+      "position_geomean_ratio": 1.033660254896911
+    },
+    {
+      "position_seed": 250029,
+      "position_fingerprint": "96888ca033a5d086a7d3e9990cdfdb752601efcff8806a24d1d42ef60ae08a3d",
+      "repetitions": [
+        {
+          "control": {
+            "wall_ns": 1260900,
+            "move": "Move(kind='exchange', placements=(), score=0, words=(), main_word='', direction='', row=-1, col=-1, exchange=('F', 'J', 'P', 'U', 'Z'))",
+            "full_trials": 0,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          },
+          "treatment": {
+            "wall_ns": 1212400,
+            "move": "Move(kind='exchange', placements=(), score=0, words=(), main_word='', direction='', row=-1, col=-1, exchange=('F', 'J', 'P', 'U', 'Z'))",
+            "full_trials": 0,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          }
+        },
+        {
+          "treatment": {
+            "wall_ns": 1823700,
+            "move": "Move(kind='exchange', placements=(), score=0, words=(), main_word='', direction='', row=-1, col=-1, exchange=('F', 'J', 'P', 'U', 'Z'))",
+            "full_trials": 0,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          },
+          "control": {
+            "wall_ns": 1278300,
+            "move": "Move(kind='exchange', placements=(), score=0, words=(), main_word='', direction='', row=-1, col=-1, exchange=('F', 'J', 'P', 'U', 'Z'))",
+            "full_trials": 0,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          }
+        },
+        {
+          "control": {
+            "wall_ns": 1229200,
+            "move": "Move(kind='exchange', placements=(), score=0, words=(), main_word='', direction='', row=-1, col=-1, exchange=('F', 'J', 'P', 'U', 'Z'))",
+            "full_trials": 0,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          },
+          "treatment": {
+            "wall_ns": 1320000,
+            "move": "Move(kind='exchange', placements=(), score=0, words=(), main_word='', direction='', row=-1, col=-1, exchange=('F', 'J', 'P', 'U', 'Z'))",
+            "full_trials": 0,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          }
+        }
+      ],
+      "position_geomean_ratio": 1.1378344812003187
+    },
+    {
+      "position_seed": 250030,
+      "position_fingerprint": "d522a6df7a552602a4a7834ce1863a29bc269d8ae2c498f9140c6a0676592ef6",
+      "repetitions": [
+        {
+          "treatment": {
+            "wall_ns": 112882800,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=5, letter='T', is_blank=False), Placement(row=7, col=6, letter='E', is_blank=False), Placement(row=7, col=7, letter='A', is_blank=False)), score=6, words=('TEA',), main_word='TEA', direction='H', row=7, col=5, exchange=())",
+            "full_trials": 96,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 79,
+            "contexts_reused": 113
+          },
+          "control": {
+            "wall_ns": 151244500,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=5, letter='T', is_blank=False), Placement(row=7, col=6, letter='E', is_blank=False), Placement(row=7, col=7, letter='A', is_blank=False)), score=6, words=('TEA',), main_word='TEA', direction='H', row=7, col=5, exchange=())",
+            "full_trials": 96,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          }
+        },
+        {
+          "control": {
+            "wall_ns": 141547300,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=5, letter='T', is_blank=False), Placement(row=7, col=6, letter='E', is_blank=False), Placement(row=7, col=7, letter='A', is_blank=False)), score=6, words=('TEA',), main_word='TEA', direction='H', row=7, col=5, exchange=())",
+            "full_trials": 96,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          },
+          "treatment": {
+            "wall_ns": 109373000,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=5, letter='T', is_blank=False), Placement(row=7, col=6, letter='E', is_blank=False), Placement(row=7, col=7, letter='A', is_blank=False)), score=6, words=('TEA',), main_word='TEA', direction='H', row=7, col=5, exchange=())",
+            "full_trials": 96,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 79,
+            "contexts_reused": 113
+          }
+        },
+        {
+          "treatment": {
+            "wall_ns": 106180700,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=5, letter='T', is_blank=False), Placement(row=7, col=6, letter='E', is_blank=False), Placement(row=7, col=7, letter='A', is_blank=False)), score=6, words=('TEA',), main_word='TEA', direction='H', row=7, col=5, exchange=())",
+            "full_trials": 96,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 79,
+            "contexts_reused": 113
+          },
+          "control": {
+            "wall_ns": 132555100,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=5, letter='T', is_blank=False), Placement(row=7, col=6, letter='E', is_blank=False), Placement(row=7, col=7, letter='A', is_blank=False)), score=6, words=('TEA',), main_word='TEA', direction='H', row=7, col=5, exchange=())",
+            "full_trials": 96,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          }
+        }
+      ],
+      "position_geomean_ratio": 0.7730399766084839
+    },
+    {
+      "position_seed": 250031,
+      "position_fingerprint": "361273c62e4410790937b4e9319b54ae55dd08b12b82c44b62345b87a7a8a0d0",
+      "repetitions": [
+        {
+          "control": {
+            "wall_ns": 1380200,
+            "move": "Move(kind='exchange', placements=(), score=0, words=(), main_word='', direction='', row=-1, col=-1, exchange=('W',))",
+            "full_trials": 0,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          },
+          "treatment": {
+            "wall_ns": 1247200,
+            "move": "Move(kind='exchange', placements=(), score=0, words=(), main_word='', direction='', row=-1, col=-1, exchange=('W',))",
+            "full_trials": 0,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          }
+        },
+        {
+          "treatment": {
+            "wall_ns": 1222300,
+            "move": "Move(kind='exchange', placements=(), score=0, words=(), main_word='', direction='', row=-1, col=-1, exchange=('W',))",
+            "full_trials": 0,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          },
+          "control": {
+            "wall_ns": 1242800,
+            "move": "Move(kind='exchange', placements=(), score=0, words=(), main_word='', direction='', row=-1, col=-1, exchange=('W',))",
+            "full_trials": 0,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          }
+        },
+        {
+          "control": {
+            "wall_ns": 2092100,
+            "move": "Move(kind='exchange', placements=(), score=0, words=(), main_word='', direction='', row=-1, col=-1, exchange=('W',))",
+            "full_trials": 0,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          },
+          "treatment": {
+            "wall_ns": 1307900,
+            "move": "Move(kind='exchange', placements=(), score=0, words=(), main_word='', direction='', row=-1, col=-1, exchange=('W',))",
+            "full_trials": 0,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          }
+        }
+      ],
+      "position_geomean_ratio": 0.822092934245022
+    },
+    {
+      "position_seed": 250032,
+      "position_fingerprint": "f6b13926b6a189af220d1ea54e2df03e9c04209fe236466f0500db5df7aff7b9",
+      "repetitions": [
+        {
+          "treatment": {
+            "wall_ns": 96153200,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=7, letter='T', is_blank=False), Placement(row=7, col=8, letter='H', is_blank=True), Placement(row=7, col=9, letter='E', is_blank=False)), score=4, words=('THE',), main_word='THE', direction='H', row=7, col=7, exchange=())",
+            "full_trials": 96,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 73,
+            "contexts_reused": 119
+          },
+          "control": {
+            "wall_ns": 121245800,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=7, letter='T', is_blank=False), Placement(row=7, col=8, letter='H', is_blank=True), Placement(row=7, col=9, letter='E', is_blank=False)), score=4, words=('THE',), main_word='THE', direction='H', row=7, col=7, exchange=())",
+            "full_trials": 96,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          }
+        },
+        {
+          "control": {
+            "wall_ns": 127680900,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=7, letter='T', is_blank=False), Placement(row=7, col=8, letter='H', is_blank=True), Placement(row=7, col=9, letter='E', is_blank=False)), score=4, words=('THE',), main_word='THE', direction='H', row=7, col=7, exchange=())",
+            "full_trials": 96,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          },
+          "treatment": {
+            "wall_ns": 98885700,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=7, letter='T', is_blank=False), Placement(row=7, col=8, letter='H', is_blank=True), Placement(row=7, col=9, letter='E', is_blank=False)), score=4, words=('THE',), main_word='THE', direction='H', row=7, col=7, exchange=())",
+            "full_trials": 96,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 73,
+            "contexts_reused": 119
+          }
+        },
+        {
+          "treatment": {
+            "wall_ns": 94461900,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=7, letter='T', is_blank=False), Placement(row=7, col=8, letter='H', is_blank=True), Placement(row=7, col=9, letter='E', is_blank=False)), score=4, words=('THE',), main_word='THE', direction='H', row=7, col=7, exchange=())",
+            "full_trials": 96,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 73,
+            "contexts_reused": 119
+          },
+          "control": {
+            "wall_ns": 127099700,
+            "move": "Move(kind='play', placements=(Placement(row=7, col=7, letter='T', is_blank=False), Placement(row=7, col=8, letter='H', is_blank=True), Placement(row=7, col=9, letter='E', is_blank=False)), score=4, words=('THE',), main_word='THE', direction='H', row=7, col=7, exchange=())",
+            "full_trials": 96,
+            "fallback_trials": 0,
+            "cap_hit": false,
+            "contexts_built": 0,
+            "contexts_reused": 0
+          }
+        }
+      ],
+      "position_geomean_ratio": 0.7699672426013278
+    }
+  ]
+}

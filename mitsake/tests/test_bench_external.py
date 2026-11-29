@@ -163,6 +163,155 @@ def test_macondo_match_search_trials_override():
     assert agent.candidates == 5
 
 
+def test_macondo_match_adaptive_late_depth_is_opt_in(monkeypatch):
+    import scrabble_engine.agents as agents
+    from scrabble_engine.macondo_match import _search_agent
+
+    monkeypatch.setattr(agents, "rust_engine_enabled", lambda: True)
+    agent = _search_agent(
+        42,
+        candidates=12,
+        trials=16,
+        rollout_depth=2,
+        candidate_pool="equity_score_union",
+        search_parallel_rollouts=True,
+        search_adaptive_late_game_depth=True,
+    )
+    assert agent.rollout_depth == 2
+    assert agent.adaptive_late_game_depth is True
+
+
+def test_macondo_match_constructs_bagless_agent_under_registered_config(monkeypatch):
+    import scrabble_engine.agents as agents
+    from scrabble_engine.macondo_match import _search_agent
+
+    monkeypatch.setattr(agents, "rust_engine_enabled", lambda: True)
+    agent = _search_agent(
+        81001,
+        candidates=12,
+        trials=16,
+        rollout_depth=2,
+        rollout_depth_ms_cap=6000.0,
+        candidate_pool="equity_score_union",
+        search_parallel_rollouts=True,
+        bagless_horizon_endgame=True,
+    )
+    assert agent.bagless_horizon_endgame is True
+
+    disabled = _search_agent(
+        81002,
+        candidates=12,
+        trials=16,
+        rollout_depth=2,
+        rollout_depth_ms_cap=6000.0,
+        candidate_pool="equity_score_union",
+        search_parallel_rollouts=True,
+    )
+    assert disabled.bagless_horizon_endgame is False
+
+
+def test_macondo_match_forwards_bagless_endgame_flag(monkeypatch):
+    import scrabble_engine.macondo_match as macondo_match
+    from scrabble_engine.game import Game
+    from scrabble_engine.lexicon import Lexicon
+
+    lexicon = Lexicon(["AT", "TA"])
+    finished_game = Game.new(lexicon, seed=813)
+    finished_game.over = True
+    finished_game.end_reason = "fixture_complete"
+    monkeypatch.setattr(macondo_match.Game, "new", lambda _lex, seed: finished_game)
+    captured = []
+
+    def agent_factory(seed, **kwargs):
+        captured.append((seed, kwargs))
+        return object()
+
+    monkeypatch.setattr(macondo_match, "_search_agent", agent_factory)
+    monkeypatch.setattr(macondo_match, "search_agent_game_diagnostics", lambda _agent: {})
+
+    for enabled in (False, True):
+        macondo_match.play_search_vs_macondo(
+            lexicon,
+            813,
+            game_index=0,
+            macondo_exe=Path("unused-macondo"),
+            macondo_cwd=Path("."),
+            lua_script=None,
+            search_bagless_horizon_endgame=enabled,
+        )
+
+    assert [kwargs["bagless_horizon_endgame"] for _, kwargs in captured] == [False, True]
+
+
+def test_ex043_cli_accepts_adaptive_late_depth():
+    proc = subprocess.run(
+        [sys.executable, str(ROOT / "scripts" / "ex043_macondo_panel.py"), "--help"],
+        cwd=ROOT, capture_output=True, text=True,
+    )
+    assert proc.returncode == 0
+    assert "--search-adaptive-late-game-depth" in proc.stdout
+
+
+def test_ex043_cli_accepts_bagless_horizon_endgame():
+    proc = subprocess.run(
+        [sys.executable, str(ROOT / "scripts" / "ex043_macondo_panel.py"), "--help"],
+        cwd=ROOT, capture_output=True, text=True,
+    )
+    assert proc.returncode == 0
+    assert "--search-bagless-horizon-endgame" in proc.stdout
+
+
+def test_ex043_panel_routes_and_reports_bagless_flag(tmp_path, monkeypatch):
+    from types import SimpleNamespace
+
+    import scripts.ex043_macondo_panel as panel
+    from scrabble_engine.lexicon import Lexicon
+
+    macondo_dir = tmp_path / "macondo"
+    macondo_dir.mkdir()
+    (macondo_dir / "macondo.exe").write_bytes(b"fixture")
+    opponent = SimpleNamespace(
+        opponent_id="macondo-simming", oracle="cgp_bot", bot_code="SIMMING_BOT"
+    )
+    seen = []
+
+    monkeypatch.setattr(panel, "get_macondo_opponent", lambda _name: opponent)
+    monkeypatch.setattr(panel, "assert_panel_ready", lambda _opponent: None)
+    monkeypatch.setattr(panel, "require_cgp_bot_helper", lambda _directory: tmp_path / "helper")
+    monkeypatch.setattr(panel, "get_cached_lexicon", lambda _path: Lexicon(["AT", "TA"]))
+    monkeypatch.setattr(panel, "merge_external_scores", lambda _manifest, games, **_kwargs: {"games": games})
+    monkeypatch.setattr(panel, "aggregate_search_diagnostics", lambda _games: {})
+    monkeypatch.setattr(panel, "_git_revision", lambda: "fixture")
+
+    def fake_play(_lexicon, seed, **kwargs):
+        seen.append((kwargs["search_bagless_horizon_endgame"], seed))
+        return {
+            "seed": seed,
+            "score_search": 400,
+            "score_opponent": 390,
+            "spread_search": 10,
+            "wall_seconds": 1.0,
+        }
+
+    monkeypatch.setattr(panel, "play_search_vs_macondo", fake_play)
+    reports = []
+    for index, enabled in enumerate((False, True)):
+        output = tmp_path / f"panel-{index}.json"
+        argv = [
+            "--base-seed", "20261601", "--games", "1",
+            "--macondo-dir", str(macondo_dir),
+            "--macondo-opponent", "macondo-simming",
+            "--json-out", str(output),
+        ]
+        if enabled:
+            argv.append("--search-bagless-horizon-endgame")
+        assert panel.main(argv) == 0
+        reports.append(json.loads(output.read_text(encoding="utf-8")))
+
+    assert seen == [(False, 20261601), (True, 20261601)]
+    assert [report["search_bagless_horizon_endgame"] for report in reports] == [False, True]
+
+
 def test_macondo_match_cooperative_movegen_deadline_override():
     from scrabble_engine.macondo_match import _search_agent
 
@@ -241,6 +390,26 @@ def test_merge_external_search_diagnostics_roundtrip():
     assert report["search_diagnostics"]["decision_deadline_overrun_gt100ms_count"] == 1
     assert report["search_diagnostics"]["decision_deadline_overrun_ms_max"] == 110.0
     assert aggregate_search_diagnostics(games)["mean_search_ms_per_decision"] == 100.0
+
+
+def test_aggregate_search_diagnostics_preserves_all_parallel_workers():
+    first = [index + 1 for index in range(16)]
+    second = [2 * (index + 1) for index in range(16)]
+    result = aggregate_search_diagnostics([
+        {"seed": 1, "score_search": 0, "score_opponent": 0, "search_decisions": 1, "parallel_worker_jobs": first},
+        {"seed": 2, "score_search": 0, "score_opponent": 0, "search_decisions": 1, "parallel_worker_jobs": second},
+    ])
+    assert result["parallel_worker_jobs_total"] == [a + b for a, b in zip(first, second)]
+    assert len(result["parallel_worker_jobs_total"]) == 16
+    assert result["parallel_jobs_completed_total"] == sum(first) + sum(second)
+
+
+def test_aggregate_search_diagnostics_counts_effective_rollout_depths():
+    result = aggregate_search_diagnostics([{
+        "search_decisions": 3,
+        "rollout_depths_by_decision": [2, 4, 2],
+    }])
+    assert result["rollout_depth_counts"] == {"2": 2, "4": 1}
 
 
 def test_m383_timer_residuals_and_external_merge_roundtrip():

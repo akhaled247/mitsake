@@ -1,0 +1,44 @@
+{
+  "experiment_id": "M-761",
+  "status": "FROZEN_BEFORE_MEASUREMENT",
+  "preregistration": "M-761_controlled_allocator_latency_preregistration.md",
+  "source_hashes": {
+    "mitsake/scripts/m761_allocator_latency.py": "c62f7037ef9c84e8a768fc50290fba09981a9388cd3b9ae441f0429f308ef08f",
+    "mitsake/scrabble_engine/agents.py": "df4125f158b69a15a86e6f7d7489b8249481ff75acf8a1cde2875f14d745639e",
+    "mitsake/scrabble_engine/search_diagnostics.py": "ccea35083a34450fbef1928c8bcd28f6286062253856cccb31f49e701983c07a",
+    "mitsake/scrabble_native/src/search.rs": "5597201dc4104f9291918b1f6c29f39b03a08e2a6acc894603888467417075bd",
+    "mitsake/scrabble_engine/game.py": "75db005303611ff73c5ec6bcc47ff34ae7fcd1818c918de0316c36d4e9db408e",
+    "mitsake/scrabble_engine/lexicon.py": "2c7366125387af1aee779e4f392153e4126d158a0a2b90a1cbce62020082d0e0",
+    "mitsake/scrabble_engine/search_sampling.py": "a1162e138d39ff03a99397e230d144486ae7ff7a4fc7d462c4e4ca1eeec5acfc",
+    "mitsake/lexicons/nwl23.txt": "fe303b9bee29cfe56415913e8c16bdc7c457631297bb1b74d242b16461dd540b",
+    "ai-vault-scrabble/AI_Vault/experiments/M-761_controlled_allocator_latency_preregistration.md": "f253f39bdf4f50385e1b6c0a846aaa9396c41248f2d628903d1c046ca1cafd65"
+  },
+  "native_extension_path": "mitsake\\.venv\\Lib\\site-packages\\scrabble_native\\scrabble_native.cp313-win_amd64.pyd",
+  "native_extension_sha256": "7afa0a9ffc5b1cfb32e72af30df781638bc1f3cb26c194bff6ccec75c660cb09",
+  "host": {
+    "platform": "Windows-11-10.0.26200-SP0",
+    "python": "3.13.14 (tags/v3.13.14:fd17997, Jun 10 2026, 13:03:48) [MSC v.1944 64 bit (AMD64)]",
+    "logical_cpus": 16,
+    "workers": 16
+  },
+  "settings": {
+    "seed_range": [
+      910000,
+      910039
+    ],
+    "positions": 40,
+    "arms": [
+      "parallel_uniform_fixed12",
+      "parallel_paired_sequential_halving"
+    ],
+    "workers": 16,
+    "roots": 12,
+    "evaluations_per_active_arm": 96,
+    "depth2_cap_ms": 6000,
+    "warmup_seeds": [
+      909000,
+      909001
+    ]
+  },
+  "promotion_authorized": false
+}

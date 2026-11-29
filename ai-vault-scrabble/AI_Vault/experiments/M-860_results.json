@@ -1,0 +1,1238 @@
+{
+  "experiment_id": "M-860",
+  "status": "FAIL",
+  "classification": "TIER1_SYNTHETIC_MECHANISM_ONLY",
+  "oracle": {
+    "p0_left": "1/2",
+    "p1_left": "1/6",
+    "value_p0": "5/6",
+    "local_subgame_p0_left": "1/2",
+    "local_subgame_p1_left": "1/2",
+    "local_subgame_full_game_exploitability": 0.33333333333333337
+  },
+  "budgets": [
+    1024,
+    4096,
+    16384
+  ],
+  "stream_count": 16,
+  "paired_exploitability_reduction_at_4096": {
+    "mean_mccfr_minus_oos": 0.016206399235457407,
+    "one_sided_95_percentile_bootstrap_lower": 0.003778873154544032,
+    "bootstrap_replicates": 20000,
+    "bootstrap_seed": 86008600
+  },
+  "gates": {
+    "exact_oracle_is_five_sixths": true,
+    "exact_equilibrium_is_p0_half_p1_sixth": true,
+    "local_subgame_exploitability_is_one_third": true,
+    "oos_exploitability_le_005_in_12_of_16_at_16384": true,
+    "median_oos_target_policy_error_le_005_at_16384": true,
+    "paired_mean_exploitability_reduction_ge_005_at_4096": false,
+    "paired_bootstrap_one_sided_95_lower_gt_zero_at_4096": true
+  },
+  "streams": [
+    {
+      "stream": 8600001,
+      "arms": {
+        "oos_targeted": [
+          {
+            "trajectories": 1024,
+            "p0_left": 0.6233451768352781,
+            "p1_left": 0.19813224565118503,
+            "p0_abs_error": 0.12334517683527813,
+            "p1_abs_error": 0.03146557898451838,
+            "exploitability": 0.072580637929611,
+            "targeted_trajectory_fraction": 0.5205078125,
+            "known_information_sets": 2,
+            "max_importance_weight": 9.852216748768472
+          },
+          {
+            "trajectories": 4096,
+            "p0_left": 0.5094132043910521,
+            "p1_left": 0.21769531010986048,
+            "p0_abs_error": 0.009413204391052088,
+            "p1_abs_error": 0.05102864344319383,
+            "exploitability": 0.0541663782402112,
+            "targeted_trajectory_fraction": 0.512939453125,
+            "known_information_sets": 2,
+            "max_importance_weight": 9.852216748768472
+          },
+          {
+            "trajectories": 16384,
+            "p0_left": 0.5251567350693337,
+            "p1_left": 0.16215178311330983,
+            "p0_abs_error": 0.02515673506933369,
+            "p1_abs_error": 0.00451488355335683,
+            "exploitability": 0.01290046190980143,
+            "targeted_trajectory_fraction": 0.497314453125,
+            "known_information_sets": 2,
+            "max_importance_weight": 9.852216748768472
+          }
+        ],
+        "mccfr_untargeted": [
+          {
+            "trajectories": 1024,
+            "p0_left": 0.9950000000000001,
+            "p1_left": 0.0049999999999999906,
+            "p0_abs_error": 0.4950000000000001,
+            "p1_abs_error": 0.16166666666666668,
+            "exploitability": 0.32666666666666666,
+            "targeted_trajectory_fraction": 0.0,
+            "known_information_sets": 2,
+            "max_importance_weight": 4.926108374384236
+          },
+          {
+            "trajectories": 4096,
+            "p0_left": 0.5742547121531495,
+            "p1_left": 0.16002388898817962,
+            "p0_abs_error": 0.0742547121531495,
+            "p1_abs_error": 0.006642777678487033,
+            "exploitability": 0.031394348396203475,
+            "targeted_trajectory_fraction": 0.0,
+            "known_information_sets": 2,
+            "max_importance_weight": 4.926108374384237
+          },
+          {
+            "trajectories": 16384,
+            "p0_left": 0.537283530880769,
+            "p1_left": 0.1616815945292539,
+            "p0_abs_error": 0.03728353088076897,
+            "p1_abs_error": 0.004985072137412755,
+            "exploitability": 0.01741291576433579,
+            "targeted_trajectory_fraction": 0.0,
+            "known_information_sets": 2,
+            "max_importance_weight": 4.926108374384237
+          }
+        ]
+      }
+    },
+    {
+      "stream": 8600002,
+      "arms": {
+        "oos_targeted": [
+          {
+            "trajectories": 1024,
+            "p0_left": 0.6549369203705718,
+            "p1_left": 0.24562991657824343,
+            "p0_abs_error": 0.15493692037057183,
+            "p1_abs_error": 0.07896324991157677,
+            "exploitability": 0.1306088900351008,
+            "targeted_trajectory_fraction": 0.4873046875,
+            "known_information_sets": 2,
+            "max_importance_weight": 9.852216748768472
+          },
+          {
+            "trajectories": 4096,
+            "p0_left": 0.6190169266144518,
+            "p1_left": 0.17430008724689935,
+            "p0_abs_error": 0.11901692661445185,
+            "p1_abs_error": 0.007633420580232697,
+            "exploitability": 0.04730572945171663,
+            "targeted_trajectory_fraction": 0.503662109375,
+            "known_information_sets": 2,
+            "max_importance_weight": 9.852216748768472
+          },
+          {
+            "trajectories": 16384,
+            "p0_left": 0.49744931893437594,
+            "p1_left": 0.17412490734588745,
+            "p0_abs_error": 0.002550681065624061,
+            "p1_abs_error": 0.007458240679220796,
+            "exploitability": 0.011709375788594212,
+            "targeted_trajectory_fraction": 0.50433349609375,
+            "known_information_sets": 2,
+            "max_importance_weight": 9.852216748768472
+          }
+        ],
+        "mccfr_untargeted": [
+          {
+            "trajectories": 1024,
+            "p0_left": 0.49660012153313093,
+            "p1_left": 0.23871621301916088,
+            "p0_abs_error": 0.0033998784668690663,
+            "p1_abs_error": 0.07204954635249422,
+            "exploitability": 0.07771601046394261,
+            "targeted_trajectory_fraction": 0.0,
+            "known_information_sets": 2,
+            "max_importance_weight": 4.926108374384237
+          },
+          {
+            "trajectories": 4096,
+            "p0_left": 0.6158760250472847,
+            "p1_left": 0.18755677831201714,
+            "p0_abs_error": 0.11587602504728467,
+            "p1_abs_error": 0.020890111645350484,
+            "exploitability": 0.059515453327778745,
+            "targeted_trajectory_fraction": 0.0,
+            "known_information_sets": 2,
+            "max_importance_weight": 4.926108374384237
+          },
+          {
+            "trajectories": 16384,
+            "p0_left": 0.5008302625004092,
+            "p1_left": 0.20072584256841616,
+            "p0_abs_error": 0.0008302625004091846,
+            "p1_abs_error": 0.034059175901749505,
+            "exploitability": 0.03433593006855251,
+            "targeted_trajectory_fraction": 0.0,
+            "known_information_sets": 2,
+            "max_importance_weight": 4.926108374384237
+          }
+        ]
+      }
+    },
+    {
+      "stream": 8600003,
+      "arms": {
+        "oos_targeted": [
+          {
+            "trajectories": 1024,
+            "p0_left": 0.42508876149810787,
+            "p1_left": 0.010331648661957476,
+            "p0_abs_error": 0.07491123850189213,
+            "p1_abs_error": 0.15633501800470917,
+            "exploitability": 0.28118708217452937,
+            "targeted_trajectory_fraction": 0.490234375,
+            "known_information_sets": 2,
+            "max_importance_weight": 9.852216748768472
+          },
+          {
+            "trajectories": 4096,
+            "p0_left": 0.564735226252621,
+            "p1_left": 0.10679223441782361,
+            "p0_abs_error": 0.06473522625262096,
+            "p1_abs_error": 0.05987443224884305,
+            "exploitability": 0.08145284099971672,
+            "targeted_trajectory_fraction": 0.49755859375,
+            "known_information_sets": 2,
+            "max_importance_weight": 9.852216748768472
+          },
+          {
+            "trajectories": 16384,
+            "p0_left": 0.48315525690860284,
+            "p1_left": 0.14552062359385348,
+            "p0_abs_error": 0.016844743091397163,
+            "p1_abs_error": 0.021146043072813175,
+            "exploitability": 0.0492206148918084,
+            "targeted_trajectory_fraction": 0.50408935546875,
+            "known_information_sets": 2,
+            "max_importance_weight": 9.852216748768472
+          }
+        ],
+        "mccfr_untargeted": [
+          {
+            "trajectories": 1024,
+            "p0_left": 0.5322165119692549,
+            "p1_left": 0.008834159459775707,
+            "p0_abs_error": 0.0322165119692549,
+            "p1_abs_error": 0.15783250720689096,
+            "exploitability": 0.1685713445299759,
+            "targeted_trajectory_fraction": 0.0,
+            "known_information_sets": 2,
+            "max_importance_weight": 4.926108374384237
+          },
+          {
+            "trajectories": 4096,
+            "p0_left": 0.4989280941741497,
+            "p1_left": 0.13196719142554106,
+            "p0_abs_error": 0.0010719058258503167,
+            "p1_abs_error": 0.0346994752411256,
+            "exploitability": 0.03648598495087618,
+            "targeted_trajectory_fraction": 0.0,
+            "known_information_sets": 2,
+            "max_importance_weight": 4.926108374384237
+          },
+          {
+            "trajectories": 16384,
+            "p0_left": 0.4939842755381994,
+            "p1_left": 0.16070766516904922,
+            "p0_abs_error": 0.006015724461800598,
+            "p1_abs_error": 0.005959001497617439,
+            "exploitability": 0.015985208933951722,
+            "targeted_trajectory_fraction": 0.0,
+            "known_information_sets": 2,
+            "max_importance_weight": 4.926108374384237
+          }
+        ]
+      }
+    },
+    {
+      "stream": 8600004,
+      "arms": {
+        "oos_targeted": [
+          {
+            "trajectories": 1024,
+            "p0_left": 0.4595037500383019,
+            "p1_left": 0.18946704507809967,
+            "p0_abs_error": 0.040496249961698094,
+            "p1_abs_error": 0.02280037841143301,
+            "exploitability": 0.09029412834759654,
+            "targeted_trajectory_fraction": 0.486328125,
+            "known_information_sets": 2,
+            "max_importance_weight": 9.852216748768472
+          },
+          {
+            "trajectories": 4096,
+            "p0_left": 0.5922026777835611,
+            "p1_left": 0.17595175710975405,
+            "p0_abs_error": 0.09220267778356106,
+            "p1_abs_error": 0.009285090443087396,
+            "exploitability": 0.04001931637094103,
+            "targeted_trajectory_fraction": 0.505126953125,
+            "known_information_sets": 2,
+            "max_importance_weight": 9.852216748768472
+          },
+          {
+            "trajectories": 16384,
+            "p0_left": 0.527065535937798,
+            "p1_left": 0.16431838404994062,
+            "p0_abs_error": 0.027065535937798035,
+            "p1_abs_error": 0.0023482826167260384,
+            "exploitability": 0.011370127929325458,
+            "targeted_trajectory_fraction": 0.497802734375,
+            "known_information_sets": 2,
+            "max_importance_weight": 9.852216748768472
+          }
+        ],
+        "mccfr_untargeted": [
+          {
+            "trajectories": 1024,
+            "p0_left": 0.6093280828687667,
+            "p1_left": 0.20534450764583287,
+            "p0_abs_error": 0.10932808286876672,
+            "p1_abs_error": 0.03867784097916621,
+            "exploitability": 0.07512053526875506,
+            "targeted_trajectory_fraction": 0.0,
+            "known_information_sets": 2,
+            "max_importance_weight": 4.926108374384237
+          },
+          {
+            "trajectories": 4096,
+            "p0_left": 0.6146792888769971,
+            "p1_left": 0.22759792715715144,
+            "p0_abs_error": 0.11467928887699708,
+            "p1_abs_error": 0.06093126049048478,
+            "exploitability": 0.09915769011615039,
+            "targeted_trajectory_fraction": 0.0,
+            "known_information_sets": 2,
+            "max_importance_weight": 4.926108374384237
+          },
+          {
+            "trajectories": 16384,
+            "p0_left": 0.5799499698728313,
+            "p1_left": 0.19442314319299847,
+            "p0_abs_error": 0.07994996987283132,
+            "p1_abs_error": 0.027756476526331814,
+            "exploitability": 0.054406466483942206,
+            "targeted_trajectory_fraction": 0.0,
+            "known_information_sets": 2,
+            "max_importance_weight": 4.926108374384237
+          }
+        ]
+      }
+    },
+    {
+      "stream": 8600005,
+      "arms": {
+        "oos_targeted": [
+          {
+            "trajectories": 1024,
+            "p0_left": 0.4858817381305625,
+            "p1_left": 0.24201142266765835,
+            "p0_abs_error": 0.014118261869437487,
+            "p1_abs_error": 0.07534475600099169,
+            "exploitability": 0.09887519245005416,
+            "targeted_trajectory_fraction": 0.525390625,
+            "known_information_sets": 2,
+            "max_importance_weight": 9.852216748768472
+          },
+          {
+            "trajectories": 4096,
+            "p0_left": 0.5397637821976615,
+            "p1_left": 0.1419203769516747,
+            "p0_abs_error": 0.039763782197661524,
+            "p1_abs_error": 0.02474628971499196,
+            "exploitability": 0.03800088378087918,
+            "targeted_trajectory_fraction": 0.493408203125,
+            "known_information_sets": 2,
+            "max_importance_weight": 9.852216748768472
+          },
+          {
+            "trajectories": 16384,
+            "p0_left": 0.5508828940286276,
+            "p1_left": 0.15472995033993772,
+            "p0_abs_error": 0.05088289402862756,
+            "p1_abs_error": 0.011936716326728936,
+            "exploitability": 0.028897681002938103,
+            "targeted_trajectory_fraction": 0.4964599609375,
+            "known_information_sets": 2,
+            "max_importance_weight": 9.852216748768472
+          }
+        ],
+        "mccfr_untargeted": [
+          {
+            "trajectories": 1024,
+            "p0_left": 0.6454355094673577,
+            "p1_left": 0.12141345080060502,
+            "p0_abs_error": 0.14543550946735773,
+            "p1_abs_error": 0.04525321586606164,
+            "exploitability": 0.09373171902184751,
+            "targeted_trajectory_fraction": 0.0,
+            "known_information_sets": 2,
+            "max_importance_weight": 4.926108374384237
+          },
+          {
+            "trajectories": 4096,
+            "p0_left": 0.4736068269820681,
+            "p1_left": 0.12372450345588251,
+            "p0_abs_error": 0.026393173017931926,
+            "p1_abs_error": 0.042942163210784146,
+            "exploitability": 0.08693078490733741,
+            "targeted_trajectory_fraction": 0.0,
+            "known_information_sets": 2,
+            "max_importance_weight": 4.926108374384237
+          },
+          {
+            "trajectories": 16384,
+            "p0_left": 0.5066528305654017,
+            "p1_left": 0.13928337607743557,
+            "p0_abs_error": 0.006652830565401668,
+            "p1_abs_error": 0.027383290589231085,
+            "exploitability": 0.02960090077769828,
+            "targeted_trajectory_fraction": 0.0,
+            "known_information_sets": 2,
+            "max_importance_weight": 4.926108374384237
+          }
+        ]
+      }
+    },
+    {
+      "stream": 8600006,
+      "arms": {
+        "oos_targeted": [
+          {
+            "trajectories": 1024,
+            "p0_left": 0.7557141318309802,
+            "p1_left": 0.15028643442532502,
+            "p0_abs_error": 0.25571413183098024,
+            "p1_abs_error": 0.016380232241341636,
+            "exploitability": 0.10161827618500174,
+            "targeted_trajectory_fraction": 0.5107421875,
+            "known_information_sets": 2,
+            "max_importance_weight": 9.852216748768472
+          },
+          {
+            "trajectories": 4096,
+            "p0_left": 0.6499056489892232,
+            "p1_left": 0.15581629104137726,
+            "p0_abs_error": 0.1499056489892232,
+            "p1_abs_error": 0.010850375625289399,
+            "exploitability": 0.060818925288363745,
+            "targeted_trajectory_fraction": 0.5107421875,
+            "known_information_sets": 2,
+            "max_importance_weight": 9.852216748768472
+          },
+          {
+            "trajectories": 16384,
+            "p0_left": 0.5340299078493609,
+            "p1_left": 0.1410789426847444,
+            "p0_abs_error": 0.034029907849360885,
+            "p1_abs_error": 0.025587723981922245,
+            "exploitability": 0.03693102659837588,
+            "targeted_trajectory_fraction": 0.510009765625,
+            "known_information_sets": 2,
+            "max_importance_weight": 9.852216748768472
+          }
+        ],
+        "mccfr_untargeted": [
+          {
+            "trajectories": 1024,
+            "p0_left": 0.8414336157271948,
+            "p1_left": 0.17854617345577645,
+            "p0_abs_error": 0.3414336157271948,
+            "p1_abs_error": 0.01187950678910979,
+            "exploitability": 0.12569071203150806,
+            "targeted_trajectory_fraction": 0.0,
+            "known_information_sets": 2,
+            "max_importance_weight": 4.926108374384237
+          },
+          {
+            "trajectories": 4096,
+            "p0_left": 0.5964033669549323,
+            "p1_left": 0.1650977378931138,
+            "p0_abs_error": 0.09640336695493235,
+            "p1_abs_error": 0.0015689287735528579,
+            "exploitability": 0.03370338442519705,
+            "targeted_trajectory_fraction": 0.0,
+            "known_information_sets": 2,
+            "max_importance_weight": 4.926108374384237
+          },
+          {
+            "trajectories": 16384,
+            "p0_left": 0.5299243503819819,
+            "p1_left": 0.16454460753696967,
+            "p0_abs_error": 0.029924350381981935,
+            "p1_abs_error": 0.002122059129696985,
+            "exploitability": 0.012096842590357704,
+            "targeted_trajectory_fraction": 0.0,
+            "known_information_sets": 2,
+            "max_importance_weight": 4.926108374384237
+          }
+        ]
+      }
+    },
+    {
+      "stream": 8600007,
+      "arms": {
+        "oos_targeted": [
+          {
+            "trajectories": 1024,
+            "p0_left": 0.5947639456280358,
+            "p1_left": 0.11359320434449126,
+            "p0_abs_error": 0.0947639456280358,
+            "p1_abs_error": 0.0530734623221754,
+            "exploitability": 0.08466144419818733,
+            "targeted_trajectory_fraction": 0.515625,
+            "known_information_sets": 2,
+            "max_importance_weight": 9.852216748768472
+          },
+          {
+            "trajectories": 4096,
+            "p0_left": 0.5735558434926701,
+            "p1_left": 0.18762149219753024,
+            "p0_abs_error": 0.07355584349267008,
+            "p1_abs_error": 0.020954825530863586,
+            "exploitability": 0.04547344002842035,
+            "targeted_trajectory_fraction": 0.498779296875,
+            "known_information_sets": 2,
+            "max_importance_weight": 9.852216748768472
+          },
+          {
+            "trajectories": 16384,
+            "p0_left": 0.5261568272737944,
+            "p1_left": 0.18359228264345034,
+            "p0_abs_error": 0.026156827273794425,
+            "p1_abs_error": 0.016925615976783687,
+            "exploitability": 0.0256445584013818,
+            "targeted_trajectory_fraction": 0.49554443359375,
+            "known_information_sets": 2,
+            "max_importance_weight": 9.852216748768472
+          }
+        ],
+        "mccfr_untargeted": [
+          {
+            "trajectories": 1024,
+            "p0_left": 0.6304626410237247,
+            "p1_left": 0.29573633581066716,
+            "p0_abs_error": 0.13046264102372473,
+            "p1_abs_error": 0.1290696691440005,
+            "exploitability": 0.17255721615190867,
+            "targeted_trajectory_fraction": 0.0,
+            "known_information_sets": 2,
+            "max_importance_weight": 4.926108374384237
+          },
+          {
+            "trajectories": 4096,
+            "p0_left": 0.6432852550571282,
+            "p1_left": 0.20096056394263648,
+            "p0_abs_error": 0.1432852550571282,
+            "p1_abs_error": 0.03429389727596982,
+            "exploitability": 0.08205564896167916,
+            "targeted_trajectory_fraction": 0.0,
+            "known_information_sets": 2,
+            "max_importance_weight": 4.926108374384237
+          },
+          {
+            "trajectories": 16384,
+            "p0_left": 0.5553497052914202,
+            "p1_left": 0.18331098320604342,
+            "p0_abs_error": 0.05534970529142025,
+            "p1_abs_error": 0.016644316539376758,
+            "exploitability": 0.03509421830318349,
+            "targeted_trajectory_fraction": 0.0,
+            "known_information_sets": 2,
+            "max_importance_weight": 4.926108374384237
+          }
+        ]
+      }
+    },
+    {
+      "stream": 8600008,
+      "arms": {
+        "oos_targeted": [
+          {
+            "trajectories": 1024,
+            "p0_left": 0.6737658283238576,
+            "p1_left": 0.03978652931275935,
+            "p0_abs_error": 0.17376582832385756,
+            "p1_abs_error": 0.1268801373539073,
+            "exploitability": 0.1848020801285265,
+            "targeted_trajectory_fraction": 0.5009765625,
+            "known_information_sets": 2,
+            "max_importance_weight": 9.852216748768472
+          },
+          {
+            "trajectories": 4096,
+            "p0_left": 0.5746126593060255,
+            "p1_left": 0.1889484050152371,
+            "p0_abs_error": 0.07461265930602545,
+            "p1_abs_error": 0.022281738348570446,
+            "exploitability": 0.047152624783912245,
+            "targeted_trajectory_fraction": 0.511962890625,
+            "known_information_sets": 2,
+            "max_importance_weight": 9.852216748768472
+          },
+          {
+            "trajectories": 16384,
+            "p0_left": 0.5231560738086182,
+            "p1_left": 0.16044327176982184,
+            "p0_abs_error": 0.02315607380861817,
+            "p1_abs_error": 0.006223394896844814,
+            "exploitability": 0.013942086166384149,
+            "targeted_trajectory_fraction": 0.50006103515625,
+            "known_information_sets": 2,
+            "max_importance_weight": 9.852216748768472
+          }
+        ],
+        "mccfr_untargeted": [
+          {
+            "trajectories": 1024,
+            "p0_left": 0.6341004694834292,
+            "p1_left": 0.21500808520665182,
+            "p0_abs_error": 0.13410046948342924,
+            "p1_abs_error": 0.048341418539985165,
+            "exploitability": 0.09304157503446153,
+            "targeted_trajectory_fraction": 0.0,
+            "known_information_sets": 2,
+            "max_importance_weight": 4.926108374384237
+          },
+          {
+            "trajectories": 4096,
+            "p0_left": 0.5374945086995963,
+            "p1_left": 0.18703071568999782,
+            "p0_abs_error": 0.03749450869959625,
+            "p1_abs_error": 0.020364049023331166,
+            "exploitability": 0.03286221858986327,
+            "targeted_trajectory_fraction": 0.0,
+            "known_information_sets": 2,
+            "max_importance_weight": 4.926108374384237
+          },
+          {
+            "trajectories": 16384,
+            "p0_left": 0.5391546208134836,
+            "p1_left": 0.18870549024976555,
+            "p0_abs_error": 0.03915462081348364,
+            "p1_abs_error": 0.022038823583098888,
+            "exploitability": 0.03509036385426012,
+            "targeted_trajectory_fraction": 0.0,
+            "known_information_sets": 2,
+            "max_importance_weight": 4.926108374384237
+          }
+        ]
+      }
+    },
+    {
+      "stream": 8600009,
+      "arms": {
+        "oos_targeted": [
+          {
+            "trajectories": 1024,
+            "p0_left": 0.4853795096689883,
+            "p1_left": 0.18527882614098792,
+            "p0_abs_error": 0.014620490331011704,
+            "p1_abs_error": 0.018612159474321266,
+            "exploitability": 0.04297964335934079,
+            "targeted_trajectory_fraction": 0.48828125,
+            "known_information_sets": 2,
+            "max_importance_weight": 9.852216748768472
+          },
+          {
+            "trajectories": 4096,
+            "p0_left": 0.5888562785980527,
+            "p1_left": 0.1561934577262724,
+            "p0_abs_error": 0.08885627859805267,
+            "p1_abs_error": 0.010473208940394246,
+            "exploitability": 0.04009196847307839,
+            "targeted_trajectory_fraction": 0.496337890625,
+            "known_information_sets": 2,
+            "max_importance_weight": 9.852216748768472
+          },
+          {
+            "trajectories": 16384,
+            "p0_left": 0.5248819186148036,
+            "p1_left": 0.1527106855185117,
+            "p0_abs_error": 0.0248819186148036,
+            "p1_abs_error": 0.013955981148154967,
+            "exploitability": 0.02224995401975627,
+            "targeted_trajectory_fraction": 0.50189208984375,
+            "known_information_sets": 2,
+            "max_importance_weight": 9.852216748768472
+          }
+        ],
+        "mccfr_untargeted": [
+          {
+            "trajectories": 1024,
+            "p0_left": 0.7367367223782473,
+            "p1_left": 0.17898202478289496,
+            "p0_abs_error": 0.23673672237824728,
+            "p1_abs_error": 0.012315358116228303,
+            "exploitability": 0.09122759890897747,
+            "targeted_trajectory_fraction": 0.0,
+            "known_information_sets": 2,
+            "max_importance_weight": 4.926108374384237
+          },
+          {
+            "trajectories": 4096,
+            "p0_left": 0.5793621413340022,
+            "p1_left": 0.12329455474424245,
+            "p0_abs_error": 0.07936214133400221,
+            "p1_abs_error": 0.04337211192242421,
+            "exploitability": 0.06982615903375833,
+            "targeted_trajectory_fraction": 0.0,
+            "known_information_sets": 2,
+            "max_importance_weight": 4.926108374384237
+          },
+          {
+            "trajectories": 16384,
+            "p0_left": 0.49537041302038654,
+            "p1_left": 0.1232275966931146,
+            "p0_abs_error": 0.004629586979613465,
+            "p1_abs_error": 0.043439069973552055,
+            "exploitability": 0.051155048272907844,
+            "targeted_trajectory_fraction": 0.0,
+            "known_information_sets": 2,
+            "max_importance_weight": 4.926108374384237
+          }
+        ]
+      }
+    },
+    {
+      "stream": 8600010,
+      "arms": {
+        "oos_targeted": [
+          {
+            "trajectories": 1024,
+            "p0_left": 0.46896242332024574,
+            "p1_left": 0.09634182069876097,
+            "p0_abs_error": 0.031037576679754264,
+            "p1_abs_error": 0.07032484596790568,
+            "exploitability": 0.12205414043416285,
+            "targeted_trajectory_fraction": 0.498046875,
+            "known_information_sets": 2,
+            "max_importance_weight": 9.852216748768472
+          },
+          {
+            "trajectories": 4096,
+            "p0_left": 0.5914759375863538,
+            "p1_left": 0.1698140937414616,
+            "p0_abs_error": 0.09147593758635375,
+            "p1_abs_error": 0.003147427074794956,
+            "exploitability": 0.0336394062702462,
+            "targeted_trajectory_fraction": 0.49560546875,
+            "known_information_sets": 2,
+            "max_importance_weight": 9.852216748768472
+          },
+          {
+            "trajectories": 16384,
+            "p0_left": 0.5917325076764984,
+            "p1_left": 0.164056913285898,
+            "p0_abs_error": 0.09173250767649843,
+            "p1_abs_error": 0.002609753380768659,
+            "exploitability": 0.03318725593960148,
+            "targeted_trajectory_fraction": 0.496337890625,
+            "known_information_sets": 2,
+            "max_importance_weight": 9.852216748768472
+          }
+        ],
+        "mccfr_untargeted": [
+          {
+            "trajectories": 1024,
+            "p0_left": 0.5110099783076764,
+            "p1_left": 0.14688113235717565,
+            "p0_abs_error": 0.01100997830767636,
+            "p1_abs_error": 0.01978553430949101,
+            "exploitability": 0.023455527078716454,
+            "targeted_trajectory_fraction": 0.0,
+            "known_information_sets": 2,
+            "max_importance_weight": 4.926108374384237
+          },
+          {
+            "trajectories": 4096,
+            "p0_left": 0.6160879353581274,
+            "p1_left": 0.1850969201325812,
+            "p0_abs_error": 0.11608793535812745,
+            "p1_abs_error": 0.018430253465914537,
+            "exploitability": 0.05712623191862376,
+            "targeted_trajectory_fraction": 0.0,
+            "known_information_sets": 2,
+            "max_importance_weight": 4.926108374384237
+          },
+          {
+            "trajectories": 16384,
+            "p0_left": 0.4822321802684037,
+            "p1_left": 0.16208084571087683,
+            "p0_abs_error": 0.0177678197315963,
+            "p1_abs_error": 0.004585820955789827,
+            "exploitability": 0.03419885384178367,
+            "targeted_trajectory_fraction": 0.0,
+            "known_information_sets": 2,
+            "max_importance_weight": 4.926108374384237
+          }
+        ]
+      }
+    },
+    {
+      "stream": 8600011,
+      "arms": {
+        "oos_targeted": [
+          {
+            "trajectories": 1024,
+            "p0_left": 0.5949734719331865,
+            "p1_left": 0.09087688939041286,
+            "p0_abs_error": 0.0949734719331865,
+            "p1_abs_error": 0.0757897772762538,
+            "exploitability": 0.10744760125398267,
+            "targeted_trajectory_fraction": 0.4912109375,
+            "known_information_sets": 2,
+            "max_importance_weight": 9.852216748768472
+          },
+          {
+            "trajectories": 4096,
+            "p0_left": 0.4963010893248788,
+            "p1_left": 0.14040655377392303,
+            "p0_abs_error": 0.003698910675121181,
+            "p1_abs_error": 0.02626011289274363,
+            "exploitability": 0.0324249640179457,
+            "targeted_trajectory_fraction": 0.495849609375,
+            "known_information_sets": 2,
+            "max_importance_weight": 9.852216748768472
+          },
+          {
+            "trajectories": 16384,
+            "p0_left": 0.5230373403477978,
+            "p1_left": 0.18700540542365693,
+            "p0_abs_error": 0.023037340347797808,
+            "p1_abs_error": 0.02033873875699027,
+            "exploitability": 0.02801785220625619,
+            "targeted_trajectory_fraction": 0.5010986328125,
+            "known_information_sets": 2,
+            "max_importance_weight": 9.852216748768472
+          }
+        ],
+        "mccfr_untargeted": [
+          {
+            "trajectories": 1024,
+            "p0_left": 0.4524004282375962,
+            "p1_left": 0.1320884369144471,
+            "p0_abs_error": 0.047599571762403814,
+            "p1_abs_error": 0.03457822975221955,
+            "exploitability": 0.11391084935622597,
+            "targeted_trajectory_fraction": 0.0,
+            "known_information_sets": 2,
+            "max_importance_weight": 4.926108374384237
+          },
+          {
+            "trajectories": 4096,
+            "p0_left": 0.49238063619373884,
+            "p1_left": 0.13872002231160604,
+            "p0_abs_error": 0.007619363806261159,
+            "p1_abs_error": 0.027946644355060613,
+            "exploitability": 0.04064558403216256,
+            "targeted_trajectory_fraction": 0.0,
+            "known_information_sets": 2,
+            "max_importance_weight": 4.926108374384237
+          },
+          {
+            "trajectories": 16384,
+            "p0_left": 0.5031384288636506,
+            "p1_left": 0.16742395579467775,
+            "p0_abs_error": 0.0031384288636505664,
+            "p1_abs_error": 0.000757289128011096,
+            "exploitability": 0.0018034320825612848,
+            "targeted_trajectory_fraction": 0.0,
+            "known_information_sets": 2,
+            "max_importance_weight": 4.926108374384237
+          }
+        ]
+      }
+    },
+    {
+      "stream": 8600012,
+      "arms": {
+        "oos_targeted": [
+          {
+            "trajectories": 1024,
+            "p0_left": 0.5595870202593775,
+            "p1_left": 0.16442761355029642,
+            "p0_abs_error": 0.059587020259377455,
+            "p1_abs_error": 0.0022390531163702376,
+            "exploitability": 0.022101393202829334,
+            "targeted_trajectory_fraction": 0.4833984375,
+            "known_information_sets": 2,
+            "max_importance_weight": 9.852216748768472
+          },
+          {
+            "trajectories": 4096,
+            "p0_left": 0.5864937340032306,
+            "p1_left": 0.14763986446652175,
+            "p0_abs_error": 0.08649373400323057,
+            "p1_abs_error": 0.01902680220014491,
+            "exploitability": 0.047858046867888415,
+            "targeted_trajectory_fraction": 0.4931640625,
+            "known_information_sets": 2,
+            "max_importance_weight": 9.852216748768472
+          },
+          {
+            "trajectories": 16384,
+            "p0_left": 0.5396806965704241,
+            "p1_left": 0.17341646634989227,
+            "p0_abs_error": 0.03968069657042406,
+            "p1_abs_error": 0.006749799683225616,
+            "exploitability": 0.01997669854003359,
+            "targeted_trajectory_fraction": 0.49798583984375,
+            "known_information_sets": 2,
+            "max_importance_weight": 9.852216748768472
+          }
+        ],
+        "mccfr_untargeted": [
+          {
+            "trajectories": 1024,
+            "p0_left": 0.42912350816985867,
+            "p1_left": 0.19199854336237204,
+            "p0_abs_error": 0.07087649183014133,
+            "p1_abs_error": 0.025331876695705385,
+            "exploitability": 0.14345936307927432,
+            "targeted_trajectory_fraction": 0.0,
+            "known_information_sets": 2,
+            "max_importance_weight": 4.926108374384237
+          },
+          {
+            "trajectories": 4096,
+            "p0_left": 0.5097109669086833,
+            "p1_left": 0.09142912815547256,
+            "p0_abs_error": 0.009710966908683338,
+            "p1_abs_error": 0.0752375385111941,
+            "exploitability": 0.07847452748075523,
+            "targeted_trajectory_fraction": 0.0,
+            "known_information_sets": 2,
+            "max_importance_weight": 4.926108374384237
+          },
+          {
+            "trajectories": 16384,
+            "p0_left": 0.517248745501773,
+            "p1_left": 0.1671070383300081,
+            "p0_abs_error": 0.017248745501773022,
+            "p1_abs_error": 0.0004403716633414323,
+            "exploitability": 0.00618995349726581,
+            "targeted_trajectory_fraction": 0.0,
+            "known_information_sets": 2,
+            "max_importance_weight": 4.926108374384237
+          }
+        ]
+      }
+    },
+    {
+      "stream": 8600013,
+      "arms": {
+        "oos_targeted": [
+          {
+            "trajectories": 1024,
+            "p0_left": 0.5149741953399121,
+            "p1_left": 0.09334955230892825,
+            "p0_abs_error": 0.014974195339912066,
+            "p1_abs_error": 0.07331711435773841,
+            "exploitability": 0.07830851280437578,
+            "targeted_trajectory_fraction": 0.4765625,
+            "known_information_sets": 2,
+            "max_importance_weight": 9.852216748768472
+          },
+          {
+            "trajectories": 4096,
+            "p0_left": 0.5279318277830237,
+            "p1_left": 0.18701930205897177,
+            "p0_abs_error": 0.02793182778302372,
+            "p1_abs_error": 0.020352635392305113,
+            "exploitability": 0.029663244653312937,
+            "targeted_trajectory_fraction": 0.50390625,
+            "known_information_sets": 2,
+            "max_importance_weight": 9.852216748768472
+          },
+          {
+            "trajectories": 16384,
+            "p0_left": 0.5054056529373586,
+            "p1_left": 0.18769383117238017,
+            "p0_abs_error": 0.005405652937358618,
+            "p1_abs_error": 0.021027164505713514,
+            "exploitability": 0.022829048818166386,
+            "targeted_trajectory_fraction": 0.496826171875,
+            "known_information_sets": 2,
+            "max_importance_weight": 9.852216748768472
+          }
+        ],
+        "mccfr_untargeted": [
+          {
+            "trajectories": 1024,
+            "p0_left": 0.4942128229519372,
+            "p1_left": 0.2196912601480775,
+            "p0_abs_error": 0.005787177048062808,
+            "p1_abs_error": 0.05302459348141084,
+            "exploitability": 0.06266988856151545,
+            "targeted_trajectory_fraction": 0.0,
+            "known_information_sets": 2,
+            "max_importance_weight": 4.926108374384237
+          },
+          {
+            "trajectories": 4096,
+            "p0_left": 0.5860803828733804,
+            "p1_left": 0.21179673266116922,
+            "p0_abs_error": 0.08608038287338038,
+            "p1_abs_error": 0.04513006599450256,
+            "exploitability": 0.07382352695229599,
+            "targeted_trajectory_fraction": 0.0,
+            "known_information_sets": 2,
+            "max_importance_weight": 4.926108374384237
+          },
+          {
+            "trajectories": 16384,
+            "p0_left": 0.5269898159400033,
+            "p1_left": 0.19544073719817498,
+            "p0_abs_error": 0.02698981594000327,
+            "p1_abs_error": 0.028774070531508322,
+            "exploitability": 0.03777067584484273,
+            "targeted_trajectory_fraction": 0.0,
+            "known_information_sets": 2,
+            "max_importance_weight": 4.926108374384237
+          }
+        ]
+      }
+    },
+    {
+      "stream": 8600014,
+      "arms": {
+        "oos_targeted": [
+          {
+            "trajectories": 1024,
+            "p0_left": 0.6453499189712456,
+            "p1_left": 0.205291984595672,
+            "p0_abs_error": 0.1453499189712456,
+            "p1_abs_error": 0.03862531792900534,
+            "exploitability": 0.08707529091942046,
+            "targeted_trajectory_fraction": 0.4931640625,
+            "known_information_sets": 2,
+            "max_importance_weight": 9.852216748768472
+          },
+          {
+            "trajectories": 4096,
+            "p0_left": 0.554668901640751,
+            "p1_left": 0.17387588137372575,
+            "p0_abs_error": 0.054668901640751,
+            "p1_abs_error": 0.007209214707059097,
+            "exploitability": 0.025432181920642782,
+            "targeted_trajectory_fraction": 0.494873046875,
+            "known_information_sets": 2,
+            "max_importance_weight": 9.852216748768472
+          },
+          {
+            "trajectories": 16384,
+            "p0_left": 0.4839137034243651,
+            "p1_left": 0.1621143594968507,
+            "p0_abs_error": 0.016086296575634873,
+            "p1_abs_error": 0.0045523071698159445,
+            "exploitability": 0.03136280146254078,
+            "targeted_trajectory_fraction": 0.49420166015625,
+            "known_information_sets": 2,
+            "max_importance_weight": 9.852216748768472
+          }
+        ],
+        "mccfr_untargeted": [
+          {
+            "trajectories": 1024,
+            "p0_left": 0.5984926945376964,
+            "p1_left": 0.3139584470063612,
+            "p0_abs_error": 0.09849269453769638,
+            "p1_abs_error": 0.14729178033969456,
+            "exploitability": 0.1801226785189266,
+            "targeted_trajectory_fraction": 0.0,
+            "known_information_sets": 2,
+            "max_importance_weight": 4.926108374384237
+          },
+          {
+            "trajectories": 4096,
+            "p0_left": 0.6110982624286548,
+            "p1_left": 0.13321878449340596,
+            "p0_abs_error": 0.11109826242865484,
+            "p1_abs_error": 0.033447882173260696,
+            "exploitability": 0.07048063631614565,
+            "targeted_trajectory_fraction": 0.0,
+            "known_information_sets": 2,
+            "max_importance_weight": 4.926108374384237
+          },
+          {
+            "trajectories": 16384,
+            "p0_left": 0.5469671407308065,
+            "p1_left": 0.1782470560047503,
+            "p0_abs_error": 0.046967140730806545,
+            "p1_abs_error": 0.011580389338083641,
+            "exploitability": 0.0272361029150191,
+            "targeted_trajectory_fraction": 0.0,
+            "known_information_sets": 2,
+            "max_importance_weight": 4.926108374384237
+          }
+        ]
+      }
+    },
+    {
+      "stream": 8600015,
+      "arms": {
+        "oos_targeted": [
+          {
+            "trajectories": 1024,
+            "p0_left": 0.572111852510427,
+            "p1_left": 0.12957402049069666,
+            "p0_abs_error": 0.07211185251042695,
+            "p1_abs_error": 0.037092646175969995,
+            "exploitability": 0.06112993034611236,
+            "targeted_trajectory_fraction": 0.462890625,
+            "known_information_sets": 2,
+            "max_importance_weight": 9.852216748768472
+          },
+          {
+            "trajectories": 4096,
+            "p0_left": 0.5948037281375036,
+            "p1_left": 0.17466155071181666,
+            "p0_abs_error": 0.0948037281375036,
+            "p1_abs_error": 0.007994884045150003,
+            "exploitability": 0.03959612675765112,
+            "targeted_trajectory_fraction": 0.49267578125,
+            "known_information_sets": 2,
+            "max_importance_weight": 9.852216748768472
+          },
+          {
+            "trajectories": 16384,
+            "p0_left": 0.5236124384109118,
+            "p1_left": 0.1636172529456576,
+            "p0_abs_error": 0.023612438410911762,
+            "p1_abs_error": 0.003049413721009059,
+            "exploitability": 0.010920226524646304,
+            "targeted_trajectory_fraction": 0.4945068359375,
+            "known_information_sets": 2,
+            "max_importance_weight": 9.852216748768472
+          }
+        ],
+        "mccfr_untargeted": [
+          {
+            "trajectories": 1024,
+            "p0_left": 0.6711047607411282,
+            "p1_left": 0.2098156572875984,
+            "p0_abs_error": 0.17110476074112824,
+            "p1_abs_error": 0.04314899062093175,
+            "exploitability": 0.10018391086797451,
+            "targeted_trajectory_fraction": 0.0,
+            "known_information_sets": 2,
+            "max_importance_weight": 4.926108374384237
+          },
+          {
+            "trajectories": 4096,
+            "p0_left": 0.5804348131416824,
+            "p1_left": 0.18584346168062163,
+            "p0_abs_error": 0.08043481314168244,
+            "p1_abs_error": 0.019176795013954973,
+            "exploitability": 0.04598839939451582,
+            "targeted_trajectory_fraction": 0.0,
+            "known_information_sets": 2,
+            "max_importance_weight": 4.926108374384237
+          },
+          {
+            "trajectories": 16384,
+            "p0_left": 0.567853064846879,
+            "p1_left": 0.15630408530372772,
+            "p0_abs_error": 0.06785306484687903,
+            "p1_abs_error": 0.010362581362938939,
+            "exploitability": 0.03298026964523193,
+            "targeted_trajectory_fraction": 0.0,
+            "known_information_sets": 2,
+            "max_importance_weight": 4.926108374384237
+          }
+        ]
+      }
+    },
+    {
+      "stream": 8600016,
+      "arms": {
+        "oos_targeted": [
+          {
+            "trajectories": 1024,
+            "p0_left": 0.6677143081692599,
+            "p1_left": 0.1717055773025018,
+            "p0_abs_error": 0.16771430816925992,
+            "p1_abs_error": 0.005038910635835142,
+            "exploitability": 0.060943680025588365,
+            "targeted_trajectory_fraction": 0.5078125,
+            "known_information_sets": 2,
+            "max_importance_weight": 9.852216748768472
+          },
+          {
+            "trajectories": 4096,
+            "p0_left": 0.5318402190243502,
+            "p1_left": 0.1401565106868925,
+            "p0_abs_error": 0.03184021902435019,
+            "p1_abs_error": 0.026510155979774158,
+            "exploitability": 0.03712356232122427,
+            "targeted_trajectory_fraction": 0.506103515625,
+            "known_information_sets": 2,
+            "max_importance_weight": 9.852216748768472
+          },
+          {
+            "trajectories": 16384,
+            "p0_left": 0.5199857677295593,
+            "p1_left": 0.15596293851844975,
+            "p0_abs_error": 0.01998576772955929,
+            "p1_abs_error": 0.010703728148216907,
+            "exploitability": 0.017365650724736614,
+            "targeted_trajectory_fraction": 0.50177001953125,
+            "known_information_sets": 2,
+            "max_importance_weight": 9.852216748768472
+          }
+        ],
+        "mccfr_untargeted": [
+          {
+            "trajectories": 1024,
+            "p0_left": 0.8217143096708535,
+            "p1_left": 0.1183295848912926,
+            "p0_abs_error": 0.32171430967085346,
+            "p1_abs_error": 0.04833708177537406,
+            "exploitability": 0.1555751849989918,
+            "targeted_trajectory_fraction": 0.0,
+            "known_information_sets": 2,
+            "max_importance_weight": 4.926108374384237
+          },
+          {
+            "trajectories": 4096,
+            "p0_left": 0.6245813395679722,
+            "p1_left": 0.14714233066586432,
+            "p0_abs_error": 0.12458133956797224,
+            "p1_abs_error": 0.019524336000802334,
+            "exploitability": 0.061051449190126394,
+            "targeted_trajectory_fraction": 0.0,
+            "known_information_sets": 2,
+            "max_importance_weight": 4.926108374384237
+          },
+          {
+            "trajectories": 16384,
+            "p0_left": 0.509120940491228,
+            "p1_left": 0.1773844978502323,
+            "p0_abs_error": 0.009120940491228025,
+            "p1_abs_error": 0.010717831183565646,
+            "exploitability": 0.013758144680641626,
+            "targeted_trajectory_fraction": 0.0,
+            "known_information_sets": 2,
+            "max_importance_weight": 4.926108374384237
+          }
+        ]
+      }
+    }
+  ],
+  "scrabble_strength_evidence": false,
+  "production_change": false
+}

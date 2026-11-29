@@ -1,0 +1,31 @@
+{
+  "experiment_id": "M-843",
+  "status": "PROTOCOL_INVALID_EXPLORATORY_ONLY",
+  "source_freeze_before_formal_run": false,
+  "focused_tests": "3 passed, but no source freeze existed yet",
+  "observed_gates": {
+    "null_signal_voi_is_zero": true,
+    "perfect_relevant_voi_is_5": true,
+    "irrelevant_perfect_voi_is_zero": true,
+    "irrelevant_perfect_information_is_one_bit": true,
+    "noisy_relevant_signal_has_positive_voi": true,
+    "voi_selects_relevant_noisy_signal": true,
+    "entropy_selects_irrelevant_perfect_signal": true,
+    "all_independent_oracles_match": true,
+    "all_voi_nonnegative": true
+  },
+  "observed_exact_values": {
+    "baseline_action_value": "5",
+    "perfect_relevant_signal_voi": "5",
+    "irrelevant_perfect_signal_voi": "0",
+    "irrelevant_perfect_information_bits": 1.0,
+    "noisy_relevant_signal_voi": "5/2",
+    "noisy_relevant_information_bits": 0.18872187554086706,
+    "voi_choice": "relevant_noisy",
+    "entropy_choice": "irrelevant_perfect"
+  },
+  "classification": "Outputs are preserved as exploratory because the formal runner ran before a source-hash freeze. Do not use as preregistered confirmation or Scrabble evidence.",
+  "scrabble_strength_evidence": false,
+  "production_change": false,
+  "champion_change": false
+}

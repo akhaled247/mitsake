@@ -1,0 +1,505 @@
+{
+  "status": "complete",
+  "classification": "fixed decision-time root-work profile; not strength evidence",
+  "fixture": "C:\\GitHub\\scrabble\\ai-vault-scrabble\\AI_Vault\\experiments\\M-794_data\\20297468\\control\\turns.jsonl",
+  "source_use": "public predecision board, scores, player, bag and rack sizes; synthetic current rack",
+  "lexicon": "NWL23, local authorized environment only",
+  "macondo": {
+    "version": "v0.13.9",
+    "bot": "SIMMING_BOT",
+    "threads": 1,
+    "minimum_sim_plies": 5,
+    "stopping": "standard Stop99",
+    "decision_budget_ms": 2500,
+    "root_work_unit": "sum of per-root first-ply CandidateStats iterations"
+  },
+  "mitsake": {
+    "engine": "Rust",
+    "candidate_pool": "equity_score_union",
+    "candidates": 12,
+    "trials": 8,
+    "depth": 2,
+    "inner_reply": "static_equity",
+    "decision_budget_ms": 2500,
+    "root_work_unit": "completed full depth-2 root trials"
+  },
+  "work_unit_caveat": "Macondo 5-ply root trajectories and Mitsake 2-ply trials are reported separately; only decision wall budget is common.",
+  "repetitions_per_state": 1,
+  "summary": {
+    "macondo": {
+      "calls": 1,
+      "median_decision_wall_seconds": 1.984307,
+      "total_decision_wall_seconds": 1.984307,
+      "median_root_candidates": 100,
+      "median_realized_root_trials": 1800,
+      "total_realized_root_trials": 1800,
+      "root_trials_per_second": 907.1176990254028
+    },
+    "mitsake": {
+      "calls": 1,
+      "median_decision_wall_seconds": 1.991100399987772,
+      "total_decision_wall_seconds": 1.991100399987772,
+      "median_root_candidates": 12,
+      "median_realized_root_trials": 96,
+      "total_realized_root_trials": 96,
+      "root_trials_per_second": 48.214545083005135
+    }
+  },
+  "elapsed_profile_seconds": 4.080141499987803,
+  "platform": "Windows-11-10.0.26200-SP0",
+  "rows": [
+    {
+      "position": 0,
+      "repetition": 0,
+      "macondo": {
+        "return_code": 0,
+        "decision_wall_seconds": 1.984307,
+        "process_wall_seconds": 2.0847112000046764,
+        "context_error": "context deadline exceeded",
+        "inferred_racks": -1,
+        "root_candidates": 100,
+        "realized_root_trials": 1800,
+        "ignored_roots": 0,
+        "root_work": [
+          {
+            "first_ply_iterations": 18,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 18,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 18,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 18,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 18,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 18,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 18,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 18,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 18,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 18,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 18,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 18,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 18,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 18,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 18,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 18,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 18,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 18,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 18,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 18,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 18,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 18,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 18,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 18,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 18,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 18,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 18,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 18,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 18,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 18,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 18,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 18,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 18,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 18,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 18,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 18,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 18,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 18,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 18,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 18,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 18,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 18,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 18,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 18,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 18,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 18,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 18,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 18,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 18,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 18,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 18,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 18,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 18,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 18,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 18,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 18,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 18,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 18,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 18,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 18,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 18,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 18,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 18,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 18,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 18,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 18,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 18,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 18,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 18,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 18,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 18,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 18,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 18,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 18,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 18,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 18,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 18,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 18,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 18,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 18,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 18,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 18,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 18,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 18,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 18,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 18,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 18,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 18,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 18,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 18,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 18,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 18,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 18,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 18,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 18,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 18,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 18,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 18,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 18,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 18,
+            "ignored": false
+          }
+        ]
+      },
+      "mitsake": {
+        "decision_wall_seconds": 1.991100399987772,
+        "selected_action": "8G STEARIN 66",
+        "root_candidates": 12,
+        "realized_root_trials": 96,
+        "fallback_depth1_trials": 0,
+        "candidate_visits": [
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8
+        ],
+        "candidate_root_ids": [
+          "[(7, 7, 18, false), (8, 7, 19, false), (9, 7, 4, false), (10, 7, 0, false), (11, 7, 17, false), (12, 7, 8, false), (13, 7, 13, false)]",
+          "[(7, 7, 18, false), (7, 8, 19, false), (7, 9, 4, false), (7, 10, 0, false), (7, 11, 17, false), (7, 12, 8, false), (7, 13, 13, false)]",
+          "[(7, 6, 18, false), (7, 7, 19, false), (7, 8, 4, false), (7, 9, 0, false), (7, 10, 17, false), (7, 11, 8, false), (7, 12, 13, false)]",
+          "[(7, 5, 18, false), (7, 6, 19, false), (7, 7, 4, false), (7, 8, 0, false), (7, 9, 17, false), (7, 10, 8, false), (7, 11, 13, false)]",
+          "[(7, 3, 18, false), (7, 4, 19, false), (7, 5, 4, false), (7, 6, 0, false), (7, 7, 17, false), (7, 8, 8, false), (7, 9, 13, false)]",
+          "[(7, 2, 18, false), (7, 3, 19, false), (7, 4, 4, false), (7, 5, 0, false), (7, 6, 17, false), (7, 7, 8, false), (7, 8, 13, false)]",
+          "[(7, 1, 18, false), (7, 2, 19, false), (7, 3, 4, false), (7, 4, 0, false), (7, 5, 17, false), (7, 6, 8, false), (7, 7, 13, false)]",
+          "[(6, 7, 18, false), (7, 7, 19, false), (8, 7, 4, false), (9, 7, 0, false), (10, 7, 17, false), (11, 7, 8, false), (12, 7, 13, false)]",
+          "[(5, 7, 18, false), (6, 7, 19, false), (7, 7, 4, false), (8, 7, 0, false), (9, 7, 17, false), (10, 7, 8, false), (11, 7, 13, false)]",
+          "[(3, 7, 18, false), (4, 7, 19, false), (5, 7, 4, false), (6, 7, 0, false), (7, 7, 17, false), (8, 7, 8, false), (9, 7, 13, false)]",
+          "[(2, 7, 18, false), (3, 7, 19, false), (4, 7, 4, false), (5, 7, 0, false), (6, 7, 17, false), (7, 7, 8, false), (8, 7, 13, false)]",
+          "[(1, 7, 18, false), (2, 7, 19, false), (3, 7, 4, false), (4, 7, 0, false), (5, 7, 17, false), (6, 7, 8, false), (7, 7, 13, false)]"
+        ],
+        "deadline_hit": false,
+        "root_movegen_interrupted": false
+      }
+    }
+  ]
+}

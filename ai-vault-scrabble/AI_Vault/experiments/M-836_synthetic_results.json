@@ -1,0 +1,321 @@
+{
+  "experiment_id": "M-836",
+  "status": "COMPLETED_EXACT_SYNTHETIC",
+  "stage": "Tier 2 exact synthetic robustness diagnostic",
+  "policies": [
+    "matched_uniform",
+    "target_vowels",
+    "duplicate_removal"
+  ],
+  "pools": 5,
+  "rows": [
+    {
+      "pool_index": 1,
+      "pool": {
+        "A": 2,
+        "B": 2,
+        "?": 1,
+        "C": 3
+      },
+      "rack_size": 1,
+      "policy": "matched_uniform",
+      "expected_brier_uniform": 0.71875,
+      "expected_brier_m835": 0.71875,
+      "relative_brier_reduction": 0.0,
+      "posterior_support_actions": 4,
+      "old_rack_physical_worlds": 8,
+      "redraw_subsets_enumerated": 64,
+      "joint_action_probability_sum": 1.0
+    },
+    {
+      "pool_index": 1,
+      "pool": {
+        "A": 2,
+        "B": 2,
+        "?": 1,
+        "C": 3
+      },
+      "rack_size": 1,
+      "policy": "target_vowels",
+      "expected_brier_uniform": 0.71875,
+      "expected_brier_m835": 0.71875,
+      "relative_brier_reduction": 0.0,
+      "posterior_support_actions": 4,
+      "old_rack_physical_worlds": 8,
+      "redraw_subsets_enumerated": 64,
+      "joint_action_probability_sum": 1.0
+    },
+    {
+      "pool_index": 1,
+      "pool": {
+        "A": 2,
+        "B": 2,
+        "?": 1,
+        "C": 3
+      },
+      "rack_size": 1,
+      "policy": "duplicate_removal",
+      "expected_brier_uniform": 0.71875,
+      "expected_brier_m835": 0.71875,
+      "relative_brier_reduction": 0.0,
+      "posterior_support_actions": 4,
+      "old_rack_physical_worlds": 8,
+      "redraw_subsets_enumerated": 64,
+      "joint_action_probability_sum": 1.0
+    },
+    {
+      "pool_index": 2,
+      "pool": {
+        "A": 3,
+        "B": 2,
+        "?": 1,
+        "C": 3
+      },
+      "rack_size": 2,
+      "policy": "matched_uniform",
+      "expected_brier_uniform": 0.31361096822130724,
+      "expected_brier_m835": 0.3108066225909245,
+      "relative_brier_reduction": 0.008942115916059978,
+      "posterior_support_actions": 13,
+      "old_rack_physical_worlds": 36,
+      "redraw_subsets_enumerated": 1816,
+      "joint_action_probability_sum": 1.0000000000000009
+    },
+    {
+      "pool_index": 2,
+      "pool": {
+        "A": 3,
+        "B": 2,
+        "?": 1,
+        "C": 3
+      },
+      "rack_size": 2,
+      "policy": "target_vowels",
+      "expected_brier_uniform": 0.3042695473251024,
+      "expected_brier_m835": 0.2999842100744213,
+      "relative_brier_reduction": 0.014084016255831222,
+      "posterior_support_actions": 9,
+      "old_rack_physical_worlds": 36,
+      "redraw_subsets_enumerated": 708,
+      "joint_action_probability_sum": 1.0000000000000002
+    },
+    {
+      "pool_index": 2,
+      "pool": {
+        "A": 3,
+        "B": 2,
+        "?": 1,
+        "C": 3
+      },
+      "rack_size": 2,
+      "policy": "duplicate_removal",
+      "expected_brier_uniform": 0.306520061728395,
+      "expected_brier_m835": 0.30511456308472495,
+      "relative_brier_reduction": 0.004585339816731038,
+      "posterior_support_actions": 4,
+      "old_rack_physical_worlds": 36,
+      "redraw_subsets_enumerated": 288,
+      "joint_action_probability_sum": 1.0000000000000002
+    },
+    {
+      "pool_index": 3,
+      "pool": {
+        "A": 3,
+        "B": 2,
+        "?": 1,
+        "C": 3,
+        "D": 1
+      },
+      "rack_size": 3,
+      "policy": "matched_uniform",
+      "expected_brier_uniform": 0.200955614344497,
+      "expected_brier_m835": 0.1968529075014354,
+      "relative_brier_reduction": 0.020415985173862117,
+      "posterior_support_actions": 42,
+      "old_rack_physical_worlds": 120,
+      "redraw_subsets_enumerated": 27864,
+      "joint_action_probability_sum": 1.000000000000002
+    },
+    {
+      "pool_index": 3,
+      "pool": {
+        "A": 3,
+        "B": 2,
+        "?": 1,
+        "C": 3,
+        "D": 1
+      },
+      "rack_size": 3,
+      "policy": "target_vowels",
+      "expected_brier_uniform": 0.21339506172839465,
+      "expected_brier_m835": 0.20354955103370836,
+      "relative_brier_reduction": 0.04613748141565466,
+      "posterior_support_actions": 24,
+      "old_rack_physical_worlds": 120,
+      "redraw_subsets_enumerated": 6644,
+      "joint_action_probability_sum": 0.9999999999999989
+    },
+    {
+      "pool_index": 3,
+      "pool": {
+        "A": 3,
+        "B": 2,
+        "?": 1,
+        "C": 3,
+        "D": 1
+      },
+      "rack_size": 3,
+      "policy": "duplicate_removal",
+      "expected_brier_uniform": 0.17206790123456778,
+      "expected_brier_m835": 0.17747564447852557,
+      "relative_brier_reduction": -0.031427960736185145,
+      "posterior_support_actions": 6,
+      "old_rack_physical_worlds": 120,
+      "redraw_subsets_enumerated": 1016,
+      "joint_action_probability_sum": 0.9999999999999989
+    },
+    {
+      "pool_index": 4,
+      "pool": {
+        "A": 2,
+        "B": 2,
+        "?": 2,
+        "C": 3,
+        "D": 1
+      },
+      "rack_size": 3,
+      "policy": "matched_uniform",
+      "expected_brier_uniform": 0.20584190672151986,
+      "expected_brier_m835": 0.2019644424938354,
+      "relative_brier_reduction": 0.0188370982830538,
+      "posterior_support_actions": 46,
+      "old_rack_physical_worlds": 120,
+      "redraw_subsets_enumerated": 28172,
+      "joint_action_probability_sum": 1.0000000000000024
+    },
+    {
+      "pool_index": 4,
+      "pool": {
+        "A": 2,
+        "B": 2,
+        "?": 2,
+        "C": 3,
+        "D": 1
+      },
+      "rack_size": 3,
+      "policy": "target_vowels",
+      "expected_brier_uniform": 0.21347325102880513,
+      "expected_brier_m835": 0.20896678019150347,
+      "relative_brier_reduction": 0.021110236601463384,
+      "posterior_support_actions": 27,
+      "old_rack_physical_worlds": 120,
+      "redraw_subsets_enumerated": 8800,
+      "joint_action_probability_sum": 0.9999999999999989
+    },
+    {
+      "pool_index": 4,
+      "pool": {
+        "A": 2,
+        "B": 2,
+        "?": 2,
+        "C": 3,
+        "D": 1
+      },
+      "rack_size": 3,
+      "policy": "duplicate_removal",
+      "expected_brier_uniform": 0.18002572016460838,
+      "expected_brier_m835": 0.18477632092916396,
+      "relative_brier_reduction": -0.026388455828488366,
+      "posterior_support_actions": 5,
+      "old_rack_physical_worlds": 120,
+      "redraw_subsets_enumerated": 988,
+      "joint_action_probability_sum": 0.9999999999999989
+    },
+    {
+      "pool_index": 5,
+      "pool": {
+        "A": 3,
+        "B": 2,
+        "?": 1,
+        "C": 3,
+        "D": 2
+      },
+      "rack_size": 4,
+      "policy": "matched_uniform",
+      "expected_brier_uniform": 0.1406482247895926,
+      "expected_brier_m835": 0.1359095877903019,
+      "relative_brier_reduction": 0.03369140994406161,
+      "posterior_support_actions": 90,
+      "old_rack_physical_worlds": 330,
+      "redraw_subsets_enumerated": 295532,
+      "joint_action_probability_sum": 0.9999999999999866
+    },
+    {
+      "pool_index": 5,
+      "pool": {
+        "A": 3,
+        "B": 2,
+        "?": 1,
+        "C": 3,
+        "D": 2
+      },
+      "rack_size": 4,
+      "policy": "target_vowels",
+      "expected_brier_uniform": 0.1492255196594534,
+      "expected_brier_m835": 0.14113264965761518,
+      "relative_brier_reduction": 0.054232479942485146,
+      "posterior_support_actions": 43,
+      "old_rack_physical_worlds": 330,
+      "redraw_subsets_enumerated": 46572,
+      "joint_action_probability_sum": 1.0000000000000044
+    },
+    {
+      "pool_index": 5,
+      "pool": {
+        "A": 3,
+        "B": 2,
+        "?": 1,
+        "C": 3,
+        "D": 2
+      },
+      "rack_size": 4,
+      "policy": "duplicate_removal",
+      "expected_brier_uniform": 0.09978286654423314,
+      "expected_brier_m835": 0.11180483759023824,
+      "relative_brier_reduction": -0.12048131570439335,
+      "posterior_support_actions": 13,
+      "old_rack_physical_worlds": 330,
+      "redraw_subsets_enumerated": 3704,
+      "joint_action_probability_sum": 1.0000000000000044
+    }
+  ],
+  "summary": {
+    "matched_uniform": {
+      "equal_pool_brier_uniform": 0.31596134281538335,
+      "equal_pool_brier_m835": 0.31285671207529947,
+      "equal_pool_relative_reduction": 0.009825982863662874,
+      "pools_improved": 4,
+      "matched_gate": false,
+      "mismatch_gate": true
+    },
+    "target_vowels": {
+      "equal_pool_brier_uniform": 0.3198226759483511,
+      "equal_pool_brier_m835": 0.31447663819144966,
+      "equal_pool_relative_reduction": 0.016715630750850252,
+      "pools_improved": 4,
+      "matched_gate": true,
+      "mismatch_gate": true
+    },
+    "duplicate_removal": {
+      "equal_pool_brier_uniform": 0.2954293099343609,
+      "equal_pool_brier_m835": 0.29958427321653053,
+      "equal_pool_relative_reduction": -0.01406415390230853,
+      "pools_improved": 1,
+      "matched_gate": true,
+      "mismatch_gate": false
+    }
+  },
+  "all_action_masses_normalized": true,
+  "elapsed_seconds": 3.9310249998234212,
+  "interpretation": "Synthetic only; no real-opponent rack prediction, strength, or production inference."
+}

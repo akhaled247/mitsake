@@ -1,0 +1,44 @@
+﻿{
+  "experiment_id": "EX-256",
+  "status": "TIER-2-MECHANISM-PASS",
+  "git_head": "be53272",
+  "frozen_hashes_match": true,
+  "environment": {"rustc": "1.99.0 (b940084d7 2026-09-28)", "profile": "release", "timing_batch_seconds": 1.75},
+  "correctness": {
+    "focused_command": "cargo test --lib incremental_ -- --nocapture",
+    "passed": 3,
+    "failed": 0,
+    "ignored": 1,
+    "incremental_occupancy_transitions_compared_to_full_rebuild": 67,
+    "best_move_output_parity": true,
+    "lexicon": "tiny in-test trie only",
+    "licensed_assets_or_game_seeds": 0
+  },
+  "timing": {
+    "operations_per_arm_fixture_repeat": 10000,
+    "repetitions": 3,
+    "fixture_median_ratios_incremental_over_full": {
+      "opening": 0.1073562439502956,
+      "midgame": 0.11963108758091902,
+      "crowded": 0.11826656317711605
+    },
+    "aggregate_geometric_mean_ratio": 0.11495056545903752,
+    "aggregate_speedup": 8.699,
+    "gate_ratio_maximum": 0.85,
+    "gate_passed": true,
+    "raw_full_ns_per_10000": {
+      "opening": [138655700, 152590100, 149825200],
+      "midgame": [163496800, 167900500, 165990900],
+      "crowded": [209125600, 219520600, 202790200]
+    },
+    "raw_incremental_ns_per_10000": {
+      "opening": [17329300, 16381500, 15923000],
+      "midgame": [19559300, 21376700, 18969300],
+      "crowded": [25054400, 23830000, 23983300]
+    }
+  },
+  "strength_evidence": false,
+  "engine_wide_speed_evidence": false,
+  "production_integration": false,
+  "defaults_changed": false
+}

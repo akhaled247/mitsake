@@ -1,0 +1,71 @@
+{
+  "artifacts": {
+    "capture": "M-855_children/capture_worker/positions.json",
+    "checkpoint": "session_checkpoints/2026-11-22-M855-no-future-node-merges.md",
+    "cohort_freeze": "M-855_cohort_freeze.json",
+    "preregistration": "M-853_scrabble_ismcts_reachable_merge_preregistration.md",
+    "raw": "M-855_children/rollout_worker/rollout_results.json",
+    "repair_preregistration": "M-855_scrabble_ismcts_seed_binding_repair_preregistration.md",
+    "source_freeze": "M-855_source_freeze.json"
+  },
+  "capture": {
+    "positions_sha256": "29488fcfa68b5c8d4ba7243d02c2b7c0922ac892b0f0fa593ca15c7e27ece091",
+    "roots": 8,
+    "seeds": [
+      8550101,
+      8550102,
+      8550103,
+      8550104,
+      8550105,
+      8550106,
+      8550107,
+      8550108
+    ],
+    "status": "CAPTURE_TARGET_MET",
+    "supervisor_seconds": 25.91632329998538,
+    "timeout": false,
+    "worker_seconds": 21.220521500334144
+  },
+  "diversity_exception": "protocol repair continuation from M853; family streak is now at least two Search assignments, next new hypothesis must use another family.",
+  "experiment_id": "M-855",
+  "inputs": {
+    "cloud": false,
+    "local_nwl23": true,
+    "macondo": false,
+    "official_seeds": false
+  },
+  "interpretation": "Under the fixed two-decision rollout with Greedy root/reply policies and 16 sampled hidden-rack splits, every future public board/rack state was unique across worlds. The M851 key therefore had no cross-determinization continuation node to merge in this cohort. This narrows the transfer claim to this short horizon and policy; it is not a general rejection of ISMCTS, since root information sets were shared by construction and deeper search was not tested.",
+  "limitations": [
+    "Eight local Greedy self-play roots from one ruleset/lexicon.",
+    "Only one opponent reply and one subsequent own decision; deeper tree not tested.",
+    "No root move values were compared; UCB statistics were feasibility instrumentation only.",
+    "No strength, speedup, or promotion evidence."
+  ],
+  "primary_family": "Search structure and endgame solving",
+  "promotion": {
+    "champion_changed": false,
+    "production_defaults_changed": false,
+    "strength_claim": false
+  },
+  "registered_gate": {
+    "integrity": "PASS all 8 roots x 16 worlds; all reached second decision; exact action support per key and legal transitions passed",
+    "merge_gate": "FAIL: 0/8 roots had a future own-decision key reached by two distinct opponent racks; observed groups were 128/128 singleton",
+    "minimum_roots_required": 4
+  },
+  "rollout": {
+    "cohort_sha256": "29488fcfa68b5c8d4ba7243d02c2b7c0922ac892b0f0fa593ca15c7e27ece091",
+    "determinization_nodes_total": 128,
+    "max_world_visits_per_future_information_key": 1,
+    "roots": 8,
+    "roots_with_distinct_hidden_rack_merge": 0,
+    "second_decision_reached": 128,
+    "shared_information_groups_total": 128,
+    "status": "MERGE_FEASIBILITY_FAIL",
+    "supervisor_seconds": 52.443973999936134,
+    "timeout": false,
+    "total_worlds": 128,
+    "worker_results_sha256": "2e78e75e4e64a388571da87aad604841b8d59a6c0518aa3c9db67053b3026a76",
+    "worlds_per_root": 16
+  },
+  "status": "MERGE_FEASIBILITY_FAIL"
+}

@@ -1,0 +1,5 @@
+﻿# M871 v02 pre-seed integrity note
+
+Focused verification on 2026-11-22 completed **7/7 tests in 6.55s**. The first hash-verification command was launched with `mitsake/` as CWD while its freeze paths are repository-root-relative. PowerShell emitted a missing-file error but continued into pytest because the shell was not configured to stop on errors. No registered game seed or runner was invoked. An immediate post-test audit from the repository root verified that all 21 frozen hashes match exactly; neither the source nor freeze changed during/after pytest. The fresh block remains unused. This is recorded as a command-CWD/strict-error-handling deviation; source integrity and test criteria pass. Before the single runner invocation, reverify all hashes from repository root with stop-on-error enabled, then run from `mitsake/`. No seed result is to be interpreted if the recheck fails.
+
+Test command: from `mitsake/`, `SCRABBLE_ENGINE=python`, `SCRABBLE_NATIVE=0`, ` .\.venv\Scripts\python.exe -m pytest --tb=line --override-ini addopts= -q tests/test_m871_qd_source.py`.

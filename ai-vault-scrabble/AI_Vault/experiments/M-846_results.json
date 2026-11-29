@@ -1,0 +1,96 @@
+{
+  "experiment_id": "M-846",
+  "status": "MECHANISM_GATE_PASS_EXPLORATORY_ONLY",
+  "classification": "SYNTHETIC_RULE_FIXTURE_DIAGNOSTIC_NOT_CONFIRMATORY",
+  "primary_family": "Search structure and endgame solving",
+  "hypothesis": "Main-diagonal board canonicalization preserves legal moves and exact values and can merge transposed value-search subtrees.",
+  "preregistration_status": "Detailed gates were frozen before the first result-producing run, but the test-only implementation and compile-only preflight came first. M845 had selected the hypothesis before implementation. Per amendment 02, this is exploratory, not preregistered confirmation.",
+  "attempts": [
+    {
+      "attempt": 1,
+      "status": "INFRASTRUCTURE_FAILURE_BEFORE_TEST_BODY",
+      "elapsed_seconds": 0.4095176998525858,
+      "exit_code": 1,
+      "cause": "Embedded CPython could not find encodings during Python::initialize(). No algorithm output.",
+      "artifacts": "M-846_children/formal/"
+    },
+    {
+      "attempt": 2,
+      "status": "ACTION_SIGNATURE_HARNESS_FAILURE_BEFORE_SOLVER",
+      "elapsed_seconds": 0.09522090014070272,
+      "exit_code": 101,
+      "cause": "The checker treated the horizontal/vertical axis label of a one-tile action as distinct even when both axes yield the same physical placement/score. No exact solver comparison ran.",
+      "artifacts": "M-846_children/attempt02/"
+    },
+    {
+      "attempt": 3,
+      "status": "PASS",
+      "elapsed_seconds": 3.1251357002183795,
+      "exit_code": 0,
+      "artifacts": "M-846_children/attempt03/"
+    }
+  ],
+  "correctness": {
+    "focused_rust_test_passed": true,
+    "test_count": 1,
+    "fixtures": 3,
+    "orientations_per_fixture": 2,
+    "main_diagonal_premium_parity_cells": 225,
+    "transpose_involution": true,
+    "blank_bytes_preserved": true,
+    "mapped_legal_root_action_sets_equal": true,
+    "exact_root_values_equal_control_treatment_and_transpose": true,
+    "canonical_keys_equal_under_transpose": true,
+    "tested_metadata_separation": [
+      "rack multiset",
+      "turn",
+      "scores",
+      "consecutive zero count",
+      "endgame mode",
+      "root player",
+      "lexicon generation"
+    ]
+  },
+  "node_counts": {
+    "fixture_0_symmetric_board_with_board_blanks": {
+      "exact_value": 87,
+      "control_original": 885,
+      "control_transpose": 885,
+      "treatment_original": 604,
+      "treatment_transpose": 604,
+      "mapped_legal_actions": 73
+    },
+    "fixture_1_asymmetric_one_T_board": {
+      "exact_value": 87,
+      "control_original": 885,
+      "control_transpose": 885,
+      "treatment_original": 885,
+      "treatment_transpose": 885,
+      "mapped_legal_actions": 73
+    },
+    "fixture_2_symmetric_board_with_rack_blanks": {
+      "exact_value": 88,
+      "control_original": 3338,
+      "control_transpose": 3338,
+      "treatment_original": 2264,
+      "treatment_transpose": 2264,
+      "mapped_legal_actions": 265
+    },
+    "symmetric_fixtures_combined": {
+      "control_nodes": 8446,
+      "treatment_nodes": 5736,
+      "relative_node_reduction": 0.320862
+    },
+    "all_fixtures_combined": {
+      "control_nodes": 10216,
+      "treatment_nodes": 7506,
+      "relative_node_reduction": 0.265339
+    }
+  },
+  "interpretation": "The synthetic mechanism gate passed: transpose preserved legality and exact values, and the value-only canonical key reduced nodes by 32.09% on two deliberately symmetric fixtures. It changed no node counts on the asymmetric fixture. These dense synthetic snapshots are not reachable Scrabble positions; no per-arm CPU/wall comparison, real-position transfer, strength evidence, Macondo call, NWL23 corpus, seed, or production change occurred.",
+  "reproduction": {
+    "build_preflight": "cd mitsake/scrabble_native; cargo test --no-run",
+    "formal_attempt_03": "cd repository root; .\\mitsake\\.venv\\Scripts\\python.exe .\\mitsake\\scripts\\m846_run_frozen_test.py --test-binary .\\mitsake\\scrabble_native\\target\\debug\\deps\\scrabble_native-f0e628f077d3dcf2.exe --output-dir .\\ai-vault-scrabble\\AI_Vault\\experiments\\M-846_children\\attempt03 --timeout-seconds 120 --python-home 'C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0'",
+    "source_freeze": "M-846_source_freeze_v03.json"
+  }
+}

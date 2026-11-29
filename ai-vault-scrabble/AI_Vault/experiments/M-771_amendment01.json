@@ -1,0 +1,32 @@
+{
+  "experiment_id": "M-771",
+  "amendment": "01",
+  "status": "FROZEN_BEFORE_FIXTURE_COLLECTION",
+  "trigger": "The WMI/CIM Win32_ProcessStartTrace subscription preflight returned Access denied before any M771 child was launched.",
+  "preflight_status": {
+    "parent_pid": 32332,
+    "target_name": "m771_process_probe_child.exe",
+    "start_events": 0,
+    "stop_events": 0,
+    "listener_error": "Microsoft.Management.Infrastructure.CimException: Access denied \r\n   at Microsoft.Management.Infrastructure.Internal.Operations.CimAsyncObserverProxyBase`1.ProcessNativeCallback(OperationCallbackProcessingContext callbackProcessingContext, T currentItem, Boolean moreResults, MiResult operationResult, String errorMessage, InstanceHandle errorDetailsHandle)"
+  },
+  "preflight_child_launches": 0,
+  "listener_source_sha256": "e92d29bcef717aea5eb07e084141df5406e88e097427431e8c129ac0b22315f7",
+  "replacement_oracle": "CreateProcess-returned PIDs and retained process handles; GetProcessTimes creation, exit and CPU values",
+  "reason": "The exact spawn handle is an independent process inventory relative to recursive psutil snapshots and is available without the denied global event subscription.",
+  "references": [
+    "https://learn.microsoft.com/en-us/windows/win32/api/processthreadsapi/nf-processthreadsapi-createprocessw",
+    "https://learn.microsoft.com/en-us/windows/desktop/procthread/process-handles-and-identifiers",
+    "https://learn.microsoft.com/en-us/windows/win32/api/processthreadsapi/nf-processthreadsapi-getprocesstimes"
+  ],
+  "unchanged": [
+    "children per runtime stratum",
+    "runtime strata",
+    "repetitions",
+    "fixture seed",
+    "sample thresholds",
+    "resource limits",
+    "no-retry rule",
+    "M770 seed retirement"
+  ]
+}

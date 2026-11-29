@@ -1,0 +1,618 @@
+{
+  "classification": "same-process paired local decision timing; no strength inference",
+  "build": "release with diagnostic klv2-lookup-profile feature",
+  "source_use": "public predecision board, scores, bag, player, rack sizes only",
+  "rack_source": "synthetic inventory-valid racks",
+  "position_source": "C:\\GitHub\\scrabble\\ai-vault-scrabble\\AI_Vault\\experiments\\M-794_data\\20297468\\control\\turns.jsonl",
+  "positions": 45,
+  "repetitions_per_mode_per_position": 1,
+  "order": "alternating vector/stack by repetition and position parity",
+  "search": {
+    "candidates": 12,
+    "trials": 8,
+    "candidate_pool": "equity_score_union",
+    "engine": "rust",
+    "decision_seed": 0
+  },
+  "paired_total_wall_seconds": {
+    "vector": [
+      12.90429750000294
+    ],
+    "stack": [
+      12.946533400001954
+    ]
+  },
+  "median_paired_total_wall_seconds": {
+    "vector": 12.90429750000294,
+    "stack": 12.946533400001954
+  },
+  "stack_over_vector_ratio": 1.0032730104059524,
+  "positions_detail": [
+    {
+      "position_index": 0,
+      "bag_count": 86,
+      "board_tiles": 0,
+      "scores": [
+        0,
+        0
+      ],
+      "rack_size": 7,
+      "move": "H7 AA 4",
+      "vector_wall_median_seconds": 0.1213966000000255,
+      "stack_wall_median_seconds": 0.11311430000023392
+    },
+    {
+      "position_index": 1,
+      "bag_count": 80,
+      "board_tiles": 6,
+      "scores": [
+        32,
+        0
+      ],
+      "rack_size": 7,
+      "move": "9H AA 11",
+      "vector_wall_median_seconds": 0.48460609999983717,
+      "stack_wall_median_seconds": 0.4808234000001903
+    },
+    {
+      "position_index": 2,
+      "bag_count": 77,
+      "board_tiles": 9,
+      "scores": [
+        32,
+        19
+      ],
+      "rack_size": 7,
+      "move": "7H AA 11",
+      "vector_wall_median_seconds": 0.20692930000041088,
+      "stack_wall_median_seconds": 0.19615639999983614
+    },
+    {
+      "position_index": 3,
+      "bag_count": 73,
+      "board_tiles": 13,
+      "scores": [
+        61,
+        19
+      ],
+      "rack_size": 7,
+      "move": "7H AA 11",
+      "vector_wall_median_seconds": 0.371797300000253,
+      "stack_wall_median_seconds": 0.38216490000013437
+    },
+    {
+      "position_index": 4,
+      "bag_count": 66,
+      "board_tiles": 20,
+      "scores": [
+        61,
+        93
+      ],
+      "rack_size": 7,
+      "move": "9I AA 9",
+      "vector_wall_median_seconds": 0.3099394000000757,
+      "stack_wall_median_seconds": 0.2876999000000069
+    },
+    {
+      "position_index": 5,
+      "bag_count": 62,
+      "board_tiles": 24,
+      "scores": [
+        93,
+        93
+      ],
+      "rack_size": 7,
+      "move": "6G AE 13",
+      "vector_wall_median_seconds": 0.2585716000003231,
+      "stack_wall_median_seconds": 0.28001499999982116
+    },
+    {
+      "position_index": 6,
+      "bag_count": 58,
+      "board_tiles": 28,
+      "scores": [
+        93,
+        123
+      ],
+      "rack_size": 7,
+      "move": "6G AE 13",
+      "vector_wall_median_seconds": 0.27206269999987853,
+      "stack_wall_median_seconds": 0.2936533000001873
+    },
+    {
+      "position_index": 7,
+      "bag_count": 51,
+      "board_tiles": 35,
+      "scores": [
+        167,
+        123
+      ],
+      "rack_size": 7,
+      "move": "G7 AREA 8",
+      "vector_wall_median_seconds": 0.3400528000001941,
+      "stack_wall_median_seconds": 0.29528419999996913
+    },
+    {
+      "position_index": 8,
+      "bag_count": 47,
+      "board_tiles": 39,
+      "scores": [
+        167,
+        156
+      ],
+      "rack_size": 7,
+      "move": "7H sAE 15",
+      "vector_wall_median_seconds": 0.2749735000002147,
+      "stack_wall_median_seconds": 0.25192010000000664
+    },
+    {
+      "position_index": 9,
+      "bag_count": 45,
+      "board_tiles": 41,
+      "scores": [
+        184,
+        156
+      ],
+      "rack_size": 7,
+      "move": "2J AA 9",
+      "vector_wall_median_seconds": 0.20484830000032161,
+      "stack_wall_median_seconds": 0.195626700000048
+    },
+    {
+      "position_index": 10,
+      "bag_count": 38,
+      "board_tiles": 48,
+      "scores": [
+        184,
+        220
+      ],
+      "rack_size": 7,
+      "move": "12L AsEA 8",
+      "vector_wall_median_seconds": 0.20910529999991923,
+      "stack_wall_median_seconds": 0.20845820000022286
+    },
+    {
+      "position_index": 11,
+      "bag_count": 34,
+      "board_tiles": 52,
+      "scores": [
+        217,
+        220
+      ],
+      "rack_size": 7,
+      "move": "N10 AA 10",
+      "vector_wall_median_seconds": 0.22243390000039653,
+      "stack_wall_median_seconds": 0.22465890000012223
+    },
+    {
+      "position_index": 12,
+      "bag_count": 30,
+      "board_tiles": 56,
+      "scores": [
+        217,
+        256
+      ],
+      "rack_size": 7,
+      "move": "B1 AA 14",
+      "vector_wall_median_seconds": 0.1599540999995952,
+      "stack_wall_median_seconds": 0.1577041000000463
+    },
+    {
+      "position_index": 13,
+      "bag_count": 27,
+      "board_tiles": 59,
+      "scores": [
+        247,
+        256
+      ],
+      "rack_size": 7,
+      "move": "B1 AA 14",
+      "vector_wall_median_seconds": 0.14939640000011423,
+      "stack_wall_median_seconds": 0.16108829999984664
+    },
+    {
+      "position_index": 14,
+      "bag_count": 25,
+      "board_tiles": 61,
+      "scores": [
+        247,
+        267
+      ],
+      "rack_size": 7,
+      "move": "B1 AA 14",
+      "vector_wall_median_seconds": 0.16236820000040098,
+      "stack_wall_median_seconds": 0.15098489999991216
+    },
+    {
+      "position_index": 15,
+      "bag_count": 20,
+      "board_tiles": 66,
+      "scores": [
+        287,
+        267
+      ],
+      "rack_size": 7,
+      "move": "H11 AJEE 11",
+      "vector_wall_median_seconds": 0.13259270000025936,
+      "stack_wall_median_seconds": 0.1386382999999114
+    },
+    {
+      "position_index": 16,
+      "bag_count": 17,
+      "board_tiles": 69,
+      "scores": [
+        287,
+        300
+      ],
+      "rack_size": 7,
+      "move": "G7 AREAE 9",
+      "vector_wall_median_seconds": 0.17770900000004985,
+      "stack_wall_median_seconds": 0.20186599999988175
+    },
+    {
+      "position_index": 17,
+      "bag_count": 10,
+      "board_tiles": 76,
+      "scores": [
+        367,
+        300
+      ],
+      "rack_size": 7,
+      "move": "G5 ZAIRE 20",
+      "vector_wall_median_seconds": 0.1456954999998743,
+      "stack_wall_median_seconds": 0.15267549999998664
+    },
+    {
+      "position_index": 18,
+      "bag_count": 3,
+      "board_tiles": 83,
+      "scores": [
+        367,
+        380
+      ],
+      "rack_size": 7,
+      "move": "14A CASEASES 74",
+      "vector_wall_median_seconds": 0.11606030000029932,
+      "stack_wall_median_seconds": 0.09446079999997892
+    },
+    {
+      "position_index": 19,
+      "bag_count": 0,
+      "board_tiles": 86,
+      "scores": [
+        399,
+        380
+      ],
+      "rack_size": 7,
+      "move": "14M EH 23",
+      "vector_wall_median_seconds": 0.05265689999987444,
+      "stack_wall_median_seconds": 0.05882950000022902
+    },
+    {
+      "position_index": 20,
+      "bag_count": 0,
+      "board_tiles": 91,
+      "scores": [
+        399,
+        410
+      ],
+      "rack_size": 7,
+      "move": "E10 COOEE 14",
+      "vector_wall_median_seconds": 0.030186200000116514,
+      "stack_wall_median_seconds": 0.02630829999998241
+    },
+    {
+      "position_index": 21,
+      "bag_count": 0,
+      "board_tiles": 96,
+      "scores": [
+        415,
+        410
+      ],
+      "rack_size": 2,
+      "move": "1G ONO 11",
+      "vector_wall_median_seconds": 0.02639129999988654,
+      "stack_wall_median_seconds": 0.023614100000031613
+    },
+    {
+      "position_index": 22,
+      "bag_count": 86,
+      "board_tiles": 0,
+      "scores": [
+        0,
+        0
+      ],
+      "rack_size": 7,
+      "move": "H7 AA 4",
+      "vector_wall_median_seconds": 0.13126229999988936,
+      "stack_wall_median_seconds": 0.11343720000013491
+    },
+    {
+      "position_index": 23,
+      "bag_count": 86,
+      "board_tiles": 0,
+      "scores": [
+        0,
+        0
+      ],
+      "rack_size": 7,
+      "move": "H7 AA 4",
+      "vector_wall_median_seconds": 0.13043830000015078,
+      "stack_wall_median_seconds": 0.11308390000021973
+    },
+    {
+      "position_index": 24,
+      "bag_count": 80,
+      "board_tiles": 6,
+      "scores": [
+        0,
+        32
+      ],
+      "rack_size": 7,
+      "move": "9H AA 11",
+      "vector_wall_median_seconds": 0.5279898000003413,
+      "stack_wall_median_seconds": 0.48688240000001315
+    },
+    {
+      "position_index": 25,
+      "bag_count": 73,
+      "board_tiles": 13,
+      "scores": [
+        75,
+        32
+      ],
+      "rack_size": 7,
+      "move": "I7 AHA 14",
+      "vector_wall_median_seconds": 0.40903819999994084,
+      "stack_wall_median_seconds": 0.45768120000002455
+    },
+    {
+      "position_index": 26,
+      "bag_count": 70,
+      "board_tiles": 16,
+      "scores": [
+        75,
+        52
+      ],
+      "rack_size": 7,
+      "move": "K6 AA 9",
+      "vector_wall_median_seconds": 0.386245499999859,
+      "stack_wall_median_seconds": 0.36342560000002777
+    },
+    {
+      "position_index": 27,
+      "bag_count": 67,
+      "board_tiles": 19,
+      "scores": [
+        104,
+        52
+      ],
+      "rack_size": 7,
+      "move": "I2 AA 9",
+      "vector_wall_median_seconds": 0.3416596000001846,
+      "stack_wall_median_seconds": 0.3454260999997132
+    },
+    {
+      "position_index": 28,
+      "bag_count": 61,
+      "board_tiles": 25,
+      "scores": [
+        104,
+        78
+      ],
+      "rack_size": 7,
+      "move": "D12 AA 10",
+      "vector_wall_median_seconds": 0.30969069999991916,
+      "stack_wall_median_seconds": 0.3050895000001219
+    },
+    {
+      "position_index": 29,
+      "bag_count": 59,
+      "board_tiles": 27,
+      "scores": [
+        124,
+        78
+      ],
+      "rack_size": 7,
+      "move": "D12 AA 10",
+      "vector_wall_median_seconds": 0.3447353999999905,
+      "stack_wall_median_seconds": 0.33946670000023005
+    },
+    {
+      "position_index": 30,
+      "bag_count": 56,
+      "board_tiles": 30,
+      "scores": [
+        124,
+        110
+      ],
+      "rack_size": 7,
+      "move": "D12 AA 10",
+      "vector_wall_median_seconds": 0.4603790000001027,
+      "stack_wall_median_seconds": 0.4736250000000837
+    },
+    {
+      "position_index": 31,
+      "bag_count": 49,
+      "board_tiles": 37,
+      "scores": [
+        202,
+        110
+      ],
+      "rack_size": 7,
+      "move": "9I ETA 15",
+      "vector_wall_median_seconds": 0.5768757000000733,
+      "stack_wall_median_seconds": 0.597231599999759
+    },
+    {
+      "position_index": 32,
+      "bag_count": 42,
+      "board_tiles": 44,
+      "scores": [
+        202,
+        191
+      ],
+      "rack_size": 7,
+      "move": "14J AA 10",
+      "vector_wall_median_seconds": 0.7824033000001691,
+      "stack_wall_median_seconds": 0.8095843000000968
+    },
+    {
+      "position_index": 33,
+      "bag_count": 39,
+      "board_tiles": 47,
+      "scores": [
+        225,
+        191
+      ],
+      "rack_size": 7,
+      "move": "C11 ALEE 8",
+      "vector_wall_median_seconds": 0.439336099999764,
+      "stack_wall_median_seconds": 0.4843343000002278
+    },
+    {
+      "position_index": 34,
+      "bag_count": 33,
+      "board_tiles": 53,
+      "scores": [
+        225,
+        241
+      ],
+      "rack_size": 7,
+      "move": "9I ETA 15",
+      "vector_wall_median_seconds": 0.6527203000000554,
+      "stack_wall_median_seconds": 0.7093841999999313
+    },
+    {
+      "position_index": 35,
+      "bag_count": 28,
+      "board_tiles": 58,
+      "scores": [
+        252,
+        241
+      ],
+      "rack_size": 7,
+      "move": "9I ETA 15",
+      "vector_wall_median_seconds": 0.5498766000000614,
+      "stack_wall_median_seconds": 0.5399336000000403
+    },
+    {
+      "position_index": 36,
+      "bag_count": 24,
+      "board_tiles": 62,
+      "scores": [
+        252,
+        269
+      ],
+      "rack_size": 7,
+      "move": "9N AE 13",
+      "vector_wall_median_seconds": 0.5704614000001129,
+      "stack_wall_median_seconds": 0.5650745000002644
+    },
+    {
+      "position_index": 37,
+      "bag_count": 21,
+      "board_tiles": 65,
+      "scores": [
+        321,
+        269
+      ],
+      "rack_size": 7,
+      "move": "10E PEE 7",
+      "vector_wall_median_seconds": 0.5211824000002707,
+      "stack_wall_median_seconds": 0.5296693999998752
+    },
+    {
+      "position_index": 38,
+      "bag_count": 18,
+      "board_tiles": 68,
+      "scores": [
+        321,
+        321
+      ],
+      "rack_size": 7,
+      "move": "15F AE 17",
+      "vector_wall_median_seconds": 0.6465128999998342,
+      "stack_wall_median_seconds": 0.6583577999999761
+    },
+    {
+      "position_index": 39,
+      "bag_count": 11,
+      "board_tiles": 75,
+      "scores": [
+        381,
+        321
+      ],
+      "rack_size": 7,
+      "move": "15F AE 17",
+      "vector_wall_median_seconds": 0.1661508000001959,
+      "stack_wall_median_seconds": 0.16208460000007108
+    },
+    {
+      "position_index": 40,
+      "bag_count": 10,
+      "board_tiles": 76,
+      "scores": [
+        381,
+        338
+      ],
+      "rack_size": 7,
+      "move": "15F AE 17",
+      "vector_wall_median_seconds": 0.1756057000002329,
+      "stack_wall_median_seconds": 0.17251790000000256
+    },
+    {
+      "position_index": 41,
+      "bag_count": 5,
+      "board_tiles": 81,
+      "scores": [
+        399,
+        338
+      ],
+      "rack_size": 7,
+      "move": "D1 AGEE 12",
+      "vector_wall_median_seconds": 0.1771592000000055,
+      "stack_wall_median_seconds": 0.1711723000003076
+    },
+    {
+      "position_index": 42,
+      "bag_count": 0,
+      "board_tiles": 87,
+      "scores": [
+        399,
+        372
+      ],
+      "rack_size": 7,
+      "move": "9J TENIAE 18",
+      "vector_wall_median_seconds": 0.07120039999972505,
+      "stack_wall_median_seconds": 0.06978710000021238
+    },
+    {
+      "position_index": 43,
+      "bag_count": 0,
+      "board_tiles": 89,
+      "scores": [
+        427,
+        372
+      ],
+      "rack_size": 6,
+      "move": "D2 GENIE 12",
+      "vector_wall_median_seconds": 0.06198390000008658,
+      "stack_wall_median_seconds": 0.06314710000015111
+    },
+    {
+      "position_index": 44,
+      "bag_count": 0,
+      "board_tiles": 91,
+      "scores": [
+        427,
+        394
+      ],
+      "rack_size": 5,
+      "move": "9I ET 14",
+      "vector_wall_median_seconds": 0.04166259999965405,
+      "stack_wall_median_seconds": 0.04039199999988341
+    }
+  ],
+  "platform": "Windows-11-10.0.26200-SP0"
+}

@@ -1,3 +1,7 @@
+import random
+
+import pytest
+
 from scrabble_engine.agents import GreedyAgent, HeuristicAgent, RandomAgent, SearchAgent
 from scrabble_engine.board import Board
 from scrabble_engine.evaluate import exposure_penalty, leave_value
@@ -10,6 +14,21 @@ from scrabble_engine.evaluate import equity
 
 
 WORDS = Lexicon(["AT", "TA", "ATE", "EAT", "TEA", "ETA", "CAT", "HAT", "ACT", "AA", "HI", "THE", "HER"])
+
+
+def test_search_agent_rejects_zero_candidate_support():
+    with pytest.raises(ValueError, match="candidates must be at least 1"):
+        SearchAgent(candidates=0)
+
+
+def test_native_search_entrypoints_reject_zero_candidate_support():
+    native = pytest.importorskip("scrabble_native")
+    with pytest.raises(ValueError, match="candidates must be at least 1"):
+        native.search_choose(bytes(225), [], [], [], 0, 0, 0, 4, False, random.Random(0))
+    with pytest.raises(ValueError, match="candidates must be at least 1"):
+        native.search_choose_depth2(
+            bytes(225), [], [], [], 0, 0, 0, 4, 1.0, False, random.Random(0)
+        )
 
 
 def test_leave_preferences_are_the_placeholder_model():

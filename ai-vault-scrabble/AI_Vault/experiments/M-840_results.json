@@ -1,0 +1,6373 @@
+{
+  "experiment_id": "M-840",
+  "status": "SYNTHETIC_GATE_FAIL",
+  "episode_count": 144,
+  "posterior_model_episode_rows": 288,
+  "unique_pool_evidence_pairs": 97,
+  "oracle_comparisons": 194,
+  "all_oracle_posteriors_exact": true,
+  "one_observation_null_exact": true,
+  "pool_results": [
+    {
+      "pool_index": 0,
+      "episodes": 48,
+      "persistent_mean_brier": 0.9686258864638984,
+      "reset_mean_brier": 0.9691385885695285,
+      "persistent_better": true
+    },
+    {
+      "pool_index": 1,
+      "episodes": 48,
+      "persistent_mean_brier": 0.9590481779135895,
+      "reset_mean_brier": 0.9598028748172648,
+      "persistent_better": true
+    },
+    {
+      "pool_index": 2,
+      "episodes": 48,
+      "persistent_mean_brier": 0.987075181307941,
+      "reset_mean_brier": 0.987075181307941,
+      "persistent_better": false
+    }
+  ],
+  "pooled_persistent_brier": 0.971583081895143,
+  "pooled_reset_brier": 0.9720055482315781,
+  "pooled_relative_brier_reduction": 0.0004346336676820295,
+  "persistent_better_pool_count": 2,
+  "mean_true_type_posterior": 0.517642959843894,
+  "gates": {
+    "physical_oracle_exact_all_unique_evidence": true,
+    "one_observation_null": true,
+    "persistent_better_at_least_2_of_3_pools": true,
+    "pooled_relative_brier_reduction_at_least_5pct": false
+  },
+  "elapsed_seconds": 22.458566599991173,
+  "seed_frame": [
+    8400001,
+    8400144
+  ],
+  "nwl23": false,
+  "macondo": false,
+  "episode_rows": [
+    {
+      "seed": 8400001,
+      "pool_index": 0,
+      "true_type": "DIVERSITY",
+      "observed_exchanges": [
+        [
+          "?"
+        ],
+        [
+          "B"
+        ]
+      ],
+      "true_current_rack": [
+        "?",
+        "C",
+        "F"
+      ],
+      "persistent_rack_brier": "26140127451473/26114764500000",
+      "persistent_rack_support": 70,
+      "persistent_evidence_probability": "2409/50176",
+      "persistent_true_type_probability": "31621/60225"
+    },
+    {
+      "seed": 8400001,
+      "pool_index": 0,
+      "true_type": "DIVERSITY",
+      "observed_exchanges": [
+        [
+          "?"
+        ],
+        [
+          "B"
+        ]
+      ],
+      "true_current_rack": [
+        "?",
+        "C",
+        "F"
+      ],
+      "reset_rack_brier": "433732775725193/433274371920000",
+      "reset_rack_support": 70,
+      "reset_evidence_probability": "24531/501760"
+    },
+    {
+      "seed": 8400002,
+      "pool_index": 0,
+      "true_type": "DIVERSITY",
+      "observed_exchanges": [
+        [
+          "B"
+        ],
+        [
+          "B",
+          "C",
+          "F"
+        ]
+      ],
+      "true_current_rack": [
+        "A",
+        "D",
+        "F"
+      ],
+      "persistent_rack_brier": "443/450",
+      "persistent_rack_support": 70,
+      "persistent_evidence_probability": "559/3763200",
+      "persistent_true_type_probability": "332/559"
+    },
+    {
+      "seed": 8400002,
+      "pool_index": 0,
+      "true_type": "DIVERSITY",
+      "observed_exchanges": [
+        [
+          "B"
+        ],
+        [
+          "B",
+          "C",
+          "F"
+        ]
+      ],
+      "true_current_rack": [
+        "A",
+        "D",
+        "F"
+      ],
+      "reset_rack_brier": "443/450",
+      "reset_rack_support": 70,
+      "reset_evidence_probability": "559/3763200"
+    },
+    {
+      "seed": 8400003,
+      "pool_index": 0,
+      "true_type": "DIVERSITY",
+      "observed_exchanges": [
+        [
+          "A"
+        ],
+        [
+          "B"
+        ]
+      ],
+      "true_current_rack": [
+        "A",
+        "C",
+        "F"
+      ],
+      "persistent_rack_brier": "2671777982266/2729550058225",
+      "persistent_rack_support": 70,
+      "persistent_evidence_probability": "330427/3763200",
+      "persistent_true_type_probability": "178748/330427"
+    },
+    {
+      "seed": 8400003,
+      "pool_index": 0,
+      "true_type": "DIVERSITY",
+      "observed_exchanges": [
+        [
+          "A"
+        ],
+        [
+          "B"
+        ]
+      ],
+      "true_current_rack": [
+        "A",
+        "C",
+        "F"
+      ],
+      "reset_rack_brier": "90166468859387/92070821607200",
+      "reset_rack_support": 70,
+      "reset_evidence_probability": "339247/3763200"
+    },
+    {
+      "seed": 8400004,
+      "pool_index": 0,
+      "true_type": "DIVERSITY",
+      "observed_exchanges": [
+        [
+          "B"
+        ],
+        [
+          "B",
+          "G"
+        ]
+      ],
+      "true_current_rack": [
+        "A",
+        "C",
+        "D"
+      ],
+      "persistent_rack_brier": "469258897987/485179482312",
+      "persistent_rack_support": 70,
+      "persistent_evidence_probability": "1303/1792000",
+      "persistent_true_type_probability": "844/1303"
+    },
+    {
+      "seed": 8400004,
+      "pool_index": 0,
+      "true_type": "DIVERSITY",
+      "observed_exchanges": [
+        [
+          "B"
+        ],
+        [
+          "B",
+          "G"
+        ]
+      ],
+      "true_current_rack": [
+        "A",
+        "C",
+        "D"
+      ],
+      "reset_rack_brier": "469258897987/485179482312",
+      "reset_rack_support": 70,
+      "reset_evidence_probability": "1303/1792000"
+    },
+    {
+      "seed": 8400005,
+      "pool_index": 0,
+      "true_type": "DIVERSITY",
+      "observed_exchanges": [
+        [
+          "?",
+          "G"
+        ],
+        [
+          "B",
+          "E"
+        ]
+      ],
+      "true_current_rack": [
+        "A",
+        "B",
+        "E"
+      ],
+      "persistent_rack_brier": "28154831/28849608",
+      "persistent_rack_support": 70,
+      "persistent_evidence_probability": "211/16934400",
+      "persistent_true_type_probability": "1/2"
+    },
+    {
+      "seed": 8400005,
+      "pool_index": 0,
+      "true_type": "DIVERSITY",
+      "observed_exchanges": [
+        [
+          "?",
+          "G"
+        ],
+        [
+          "B",
+          "E"
+        ]
+      ],
+      "true_current_rack": [
+        "A",
+        "B",
+        "E"
+      ],
+      "reset_rack_brier": "28154831/28849608",
+      "reset_rack_support": 70,
+      "reset_evidence_probability": "211/16934400"
+    },
+    {
+      "seed": 8400006,
+      "pool_index": 0,
+      "true_type": "DIVERSITY",
+      "observed_exchanges": [
+        [
+          "B"
+        ],
+        [
+          "E"
+        ]
+      ],
+      "true_current_rack": [
+        "A",
+        "F",
+        "G"
+      ],
+      "persistent_rack_brier": "108337932757/138615867392",
+      "persistent_rack_support": 70,
+      "persistent_evidence_probability": "8227/1176000",
+      "persistent_true_type_probability": "60881/131632"
+    },
+    {
+      "seed": 8400006,
+      "pool_index": 0,
+      "true_type": "DIVERSITY",
+      "observed_exchanges": [
+        [
+          "B"
+        ],
+        [
+          "E"
+        ]
+      ],
+      "true_current_rack": [
+        "A",
+        "F",
+        "G"
+      ],
+      "reset_rack_brier": "6609674972773/8503786976288",
+      "reset_rack_support": 70,
+      "reset_evidence_probability": "515503/75264000"
+    },
+    {
+      "seed": 8400007,
+      "pool_index": 0,
+      "true_type": "DIVERSITY",
+      "observed_exchanges": [
+        [
+          "?"
+        ],
+        [
+          "A"
+        ]
+      ],
+      "true_current_rack": [
+        "B",
+        "C",
+        "D"
+      ],
+      "persistent_rack_brier": "77797827996473/81549220500000",
+      "persistent_rack_support": 70,
+      "persistent_evidence_probability": "4257/50176",
+      "persistent_true_type_probability": "54721/106425"
+    },
+    {
+      "seed": 8400007,
+      "pool_index": 0,
+      "true_type": "DIVERSITY",
+      "observed_exchanges": [
+        [
+          "?"
+        ],
+        [
+          "A"
+        ]
+      ],
+      "true_current_rack": [
+        "B",
+        "C",
+        "D"
+      ],
+      "reset_rack_brier": "1271411150005193/1331961207120000",
+      "reset_rack_support": 70,
+      "reset_evidence_probability": "43011/501760"
+    },
+    {
+      "seed": 8400008,
+      "pool_index": 0,
+      "true_type": "DIVERSITY",
+      "observed_exchanges": [
+        [
+          "A"
+        ],
+        [
+          "B"
+        ]
+      ],
+      "true_current_rack": [
+        "B",
+        "E",
+        "F"
+      ],
+      "persistent_rack_brier": "2653473978601/2729550058225",
+      "persistent_rack_support": 70,
+      "persistent_evidence_probability": "330427/3763200",
+      "persistent_true_type_probability": "178748/330427"
+    },
+    {
+      "seed": 8400008,
+      "pool_index": 0,
+      "true_type": "DIVERSITY",
+      "observed_exchanges": [
+        [
+          "A"
+        ],
+        [
+          "B"
+        ]
+      ],
+      "true_current_rack": [
+        "B",
+        "E",
+        "F"
+      ],
+      "reset_rack_brier": "89415498130307/92070821607200",
+      "reset_rack_support": 70,
+      "reset_evidence_probability": "339247/3763200"
+    },
+    {
+      "seed": 8400009,
+      "pool_index": 0,
+      "true_type": "DIVERSITY",
+      "observed_exchanges": [
+        [
+          "B",
+          "D"
+        ],
+        [
+          "?",
+          "B",
+          "F"
+        ]
+      ],
+      "true_current_rack": [
+        "?",
+        "B",
+        "F"
+      ],
+      "persistent_rack_brier": "443/450",
+      "persistent_rack_support": 70,
+      "persistent_evidence_probability": "47/16934400",
+      "persistent_true_type_probability": "1/2"
+    },
+    {
+      "seed": 8400009,
+      "pool_index": 0,
+      "true_type": "DIVERSITY",
+      "observed_exchanges": [
+        [
+          "B",
+          "D"
+        ],
+        [
+          "?",
+          "B",
+          "F"
+        ]
+      ],
+      "true_current_rack": [
+        "?",
+        "B",
+        "F"
+      ],
+      "reset_rack_brier": "443/450",
+      "reset_rack_support": 70,
+      "reset_evidence_probability": "47/16934400"
+    },
+    {
+      "seed": 8400010,
+      "pool_index": 0,
+      "true_type": "DIVERSITY",
+      "observed_exchanges": [
+        [
+          "A"
+        ],
+        [
+          "?"
+        ]
+      ],
+      "true_current_rack": [
+        "A",
+        "C",
+        "D"
+      ],
+      "persistent_rack_brier": "13356570700553/13503240397088",
+      "persistent_rack_support": 70,
+      "persistent_evidence_probability": "649597/18816000",
+      "persistent_true_type_probability": "358451/649597"
+    },
+    {
+      "seed": 8400010,
+      "pool_index": 0,
+      "true_type": "DIVERSITY",
+      "observed_exchanges": [
+        [
+          "A"
+        ],
+        [
+          "?"
+        ]
+      ],
+      "true_current_rack": [
+        "A",
+        "C",
+        "D"
+      ],
+      "reset_rack_brier": "211873632112673/214222313400608",
+      "reset_rack_support": 70,
+      "reset_evidence_probability": "2587363/75264000"
+    },
+    {
+      "seed": 8400011,
+      "pool_index": 0,
+      "true_type": "DIVERSITY",
+      "observed_exchanges": [
+        [
+          "A"
+        ],
+        [
+          "B",
+          "B",
+          "G"
+        ]
+      ],
+      "true_current_rack": [
+        "B",
+        "D",
+        "E"
+      ],
+      "persistent_rack_brier": "443/450",
+      "persistent_rack_support": 70,
+      "persistent_evidence_probability": "559/2688000",
+      "persistent_true_type_probability": "227/559"
+    },
+    {
+      "seed": 8400011,
+      "pool_index": 0,
+      "true_type": "DIVERSITY",
+      "observed_exchanges": [
+        [
+          "A"
+        ],
+        [
+          "B",
+          "B",
+          "G"
+        ]
+      ],
+      "true_current_rack": [
+        "B",
+        "D",
+        "E"
+      ],
+      "reset_rack_brier": "443/450",
+      "reset_rack_support": 70,
+      "reset_evidence_probability": "559/2688000"
+    },
+    {
+      "seed": 8400012,
+      "pool_index": 0,
+      "true_type": "DIVERSITY",
+      "observed_exchanges": [
+        [
+          "A",
+          "B",
+          "G"
+        ],
+        [
+          "A"
+        ]
+      ],
+      "true_current_rack": [
+        "B",
+        "C",
+        "F"
+      ],
+      "persistent_rack_brier": "3139396993/3283740800",
+      "persistent_rack_support": 70,
+      "persistent_evidence_probability": "1013/2822400",
+      "persistent_true_type_probability": "538/1013"
+    },
+    {
+      "seed": 8400012,
+      "pool_index": 0,
+      "true_type": "DIVERSITY",
+      "observed_exchanges": [
+        [
+          "A",
+          "B",
+          "G"
+        ],
+        [
+          "A"
+        ]
+      ],
+      "true_current_rack": [
+        "B",
+        "C",
+        "F"
+      ],
+      "reset_rack_brier": "3139396993/3283740800",
+      "reset_rack_support": 70,
+      "reset_evidence_probability": "1013/2822400"
+    },
+    {
+      "seed": 8400013,
+      "pool_index": 0,
+      "true_type": "DIVERSITY",
+      "observed_exchanges": [
+        [
+          "B",
+          "F"
+        ],
+        [
+          "B"
+        ]
+      ],
+      "true_current_rack": [
+        "A",
+        "B",
+        "E"
+      ],
+      "persistent_rack_brier": "103451044173/103561645832",
+      "persistent_rack_support": 70,
+      "persistent_evidence_probability": "113777/169344000",
+      "persistent_true_type_probability": "61036/113777"
+    },
+    {
+      "seed": 8400013,
+      "pool_index": 0,
+      "true_type": "DIVERSITY",
+      "observed_exchanges": [
+        [
+          "B",
+          "F"
+        ],
+        [
+          "B"
+        ]
+      ],
+      "true_current_rack": [
+        "A",
+        "B",
+        "E"
+      ],
+      "reset_rack_brier": "103451044173/103561645832",
+      "reset_rack_support": 70,
+      "reset_evidence_probability": "113777/169344000"
+    },
+    {
+      "seed": 8400014,
+      "pool_index": 0,
+      "true_type": "DIVERSITY",
+      "observed_exchanges": [
+        [
+          "C"
+        ],
+        [
+          "D"
+        ]
+      ],
+      "true_current_rack": [
+        "B",
+        "E",
+        "F"
+      ],
+      "persistent_rack_brier": "1048533032141/1150179031296",
+      "persistent_rack_support": 70,
+      "persistent_evidence_probability": "22343/3136000",
+      "persistent_true_type_probability": "40171/89372"
+    },
+    {
+      "seed": 8400014,
+      "pool_index": 0,
+      "true_type": "DIVERSITY",
+      "observed_exchanges": [
+        [
+          "C"
+        ],
+        [
+          "D"
+        ]
+      ],
+      "true_current_rack": [
+        "B",
+        "E",
+        "F"
+      ],
+      "reset_rack_brier": "3847380630989/4230130065984",
+      "reset_rack_support": 70,
+      "reset_evidence_probability": "85697/12544000"
+    },
+    {
+      "seed": 8400015,
+      "pool_index": 0,
+      "true_type": "DIVERSITY",
+      "observed_exchanges": [
+        [
+          "?"
+        ],
+        [
+          "A"
+        ]
+      ],
+      "true_current_rack": [
+        "B",
+        "B",
+        "C"
+      ],
+      "persistent_rack_brier": "81011356413473/81549220500000",
+      "persistent_rack_support": 70,
+      "persistent_evidence_probability": "4257/50176",
+      "persistent_true_type_probability": "54721/106425"
+    },
+    {
+      "seed": 8400015,
+      "pool_index": 0,
+      "true_type": "DIVERSITY",
+      "observed_exchanges": [
+        [
+          "?"
+        ],
+        [
+          "A"
+        ]
+      ],
+      "true_current_rack": [
+        "B",
+        "B",
+        "C"
+      ],
+      "reset_rack_brier": "1324498319770793/1331961207120000",
+      "reset_rack_support": 70,
+      "reset_evidence_probability": "43011/501760"
+    },
+    {
+      "seed": 8400016,
+      "pool_index": 0,
+      "true_type": "DIVERSITY",
+      "observed_exchanges": [
+        [
+          "?"
+        ],
+        [
+          "B"
+        ]
+      ],
+      "true_current_rack": [
+        "B",
+        "D",
+        "F"
+      ],
+      "persistent_rack_brier": "25430811855473/26114764500000",
+      "persistent_rack_support": 70,
+      "persistent_evidence_probability": "2409/50176",
+      "persistent_true_type_probability": "31621/60225"
+    },
+    {
+      "seed": 8400016,
+      "pool_index": 0,
+      "true_type": "DIVERSITY",
+      "observed_exchanges": [
+        [
+          "?"
+        ],
+        [
+          "B"
+        ]
+      ],
+      "true_current_rack": [
+        "B",
+        "D",
+        "F"
+      ],
+      "reset_rack_brier": "421526876242793/433274371920000",
+      "reset_rack_support": 70,
+      "reset_evidence_probability": "24531/501760"
+    },
+    {
+      "seed": 8400017,
+      "pool_index": 0,
+      "true_type": "DIVERSITY",
+      "observed_exchanges": [
+        [
+          "?"
+        ],
+        [
+          "A"
+        ]
+      ],
+      "true_current_rack": [
+        "B",
+        "E",
+        "F"
+      ],
+      "persistent_rack_brier": "77797827996473/81549220500000",
+      "persistent_rack_support": 70,
+      "persistent_evidence_probability": "4257/50176",
+      "persistent_true_type_probability": "54721/106425"
+    },
+    {
+      "seed": 8400017,
+      "pool_index": 0,
+      "true_type": "DIVERSITY",
+      "observed_exchanges": [
+        [
+          "?"
+        ],
+        [
+          "A"
+        ]
+      ],
+      "true_current_rack": [
+        "B",
+        "E",
+        "F"
+      ],
+      "reset_rack_brier": "1271411150005193/1331961207120000",
+      "reset_rack_support": 70,
+      "reset_evidence_probability": "43011/501760"
+    },
+    {
+      "seed": 8400018,
+      "pool_index": 0,
+      "true_type": "DIVERSITY",
+      "observed_exchanges": [
+        [
+          "?"
+        ],
+        [
+          "A",
+          "B"
+        ]
+      ],
+      "true_current_rack": [
+        "A",
+        "B",
+        "F"
+      ],
+      "persistent_rack_brier": "192427000093/199933561008",
+      "persistent_rack_support": 70,
+      "persistent_evidence_probability": "7171/3136000",
+      "persistent_true_type_probability": "3463/7171"
+    },
+    {
+      "seed": 8400018,
+      "pool_index": 0,
+      "true_type": "DIVERSITY",
+      "observed_exchanges": [
+        [
+          "?"
+        ],
+        [
+          "A",
+          "B"
+        ]
+      ],
+      "true_current_rack": [
+        "A",
+        "B",
+        "F"
+      ],
+      "reset_rack_brier": "192427000093/199933561008",
+      "reset_rack_support": 70,
+      "reset_evidence_probability": "7171/3136000"
+    },
+    {
+      "seed": 8400019,
+      "pool_index": 0,
+      "true_type": "DIVERSITY",
+      "observed_exchanges": [
+        [
+          "D",
+          "G"
+        ],
+        [
+          "A"
+        ]
+      ],
+      "true_current_rack": [
+        "A",
+        "B",
+        "D"
+      ],
+      "persistent_rack_brier": "9616607121/9866051584",
+      "persistent_rack_support": 70,
+      "persistent_evidence_probability": "97/132300",
+      "persistent_true_type_probability": "1657/3104"
+    },
+    {
+      "seed": 8400019,
+      "pool_index": 0,
+      "true_type": "DIVERSITY",
+      "observed_exchanges": [
+        [
+          "D",
+          "G"
+        ],
+        [
+          "A"
+        ]
+      ],
+      "true_current_rack": [
+        "A",
+        "B",
+        "D"
+      ],
+      "reset_rack_brier": "9616607121/9866051584",
+      "reset_rack_support": 70,
+      "reset_evidence_probability": "97/132300"
+    },
+    {
+      "seed": 8400020,
+      "pool_index": 0,
+      "true_type": "DIVERSITY",
+      "observed_exchanges": [
+        [
+          "A"
+        ],
+        [
+          "B"
+        ]
+      ],
+      "true_current_rack": [
+        "?",
+        "E",
+        "F"
+      ],
+      "persistent_rack_brier": "2734385638091/2729550058225",
+      "persistent_rack_support": 70,
+      "persistent_evidence_probability": "330427/3763200",
+      "persistent_true_type_probability": "178748/330427"
+    },
+    {
+      "seed": 8400020,
+      "pool_index": 0,
+      "true_type": "DIVERSITY",
+      "observed_exchanges": [
+        [
+          "A"
+        ],
+        [
+          "B"
+        ]
+      ],
+      "true_current_rack": [
+        "?",
+        "E",
+        "F"
+      ],
+      "reset_rack_brier": "92223391269787/92070821607200",
+      "reset_rack_support": 70,
+      "reset_evidence_probability": "339247/3763200"
+    },
+    {
+      "seed": 8400021,
+      "pool_index": 0,
+      "true_type": "DIVERSITY",
+      "observed_exchanges": [
+        [
+          "A",
+          "F"
+        ],
+        [
+          "B"
+        ]
+      ],
+      "true_current_rack": [
+        "D",
+        "E",
+        "G"
+      ],
+      "persistent_rack_brier": "177373148921/185584251848",
+      "persistent_rack_support": 70,
+      "persistent_evidence_probability": "152309/169344000",
+      "persistent_true_type_probability": "85762/152309"
+    },
+    {
+      "seed": 8400021,
+      "pool_index": 0,
+      "true_type": "DIVERSITY",
+      "observed_exchanges": [
+        [
+          "A",
+          "F"
+        ],
+        [
+          "B"
+        ]
+      ],
+      "true_current_rack": [
+        "D",
+        "E",
+        "G"
+      ],
+      "reset_rack_brier": "177373148921/185584251848",
+      "reset_rack_support": 70,
+      "reset_evidence_probability": "152309/169344000"
+    },
+    {
+      "seed": 8400022,
+      "pool_index": 0,
+      "true_type": "DIVERSITY",
+      "observed_exchanges": [
+        [
+          "?"
+        ],
+        [
+          "A"
+        ]
+      ],
+      "true_current_rack": [
+        "?",
+        "A",
+        "C"
+      ],
+      "persistent_rack_brier": "83145582078473/81549220500000",
+      "persistent_rack_support": 70,
+      "persistent_evidence_probability": "4257/50176",
+      "persistent_true_type_probability": "54721/106425"
+    },
+    {
+      "seed": 8400022,
+      "pool_index": 0,
+      "true_type": "DIVERSITY",
+      "observed_exchanges": [
+        [
+          "?"
+        ],
+        [
+          "A"
+        ]
+      ],
+      "true_current_rack": [
+        "?",
+        "A",
+        "C"
+      ],
+      "reset_rack_brier": "1356723537322793/1331961207120000",
+      "reset_rack_support": 70,
+      "reset_evidence_probability": "43011/501760"
+    },
+    {
+      "seed": 8400023,
+      "pool_index": 0,
+      "true_type": "DIVERSITY",
+      "observed_exchanges": [
+        [
+          "B"
+        ],
+        [
+          "B"
+        ]
+      ],
+      "true_current_rack": [
+        "B",
+        "C",
+        "E"
+      ],
+      "persistent_rack_brier": "61830821613213/63410195619968",
+      "persistent_rack_support": 70,
+      "persistent_evidence_probability": "703841/18816000",
+      "persistent_true_type_probability": "426628/703841"
+    },
+    {
+      "seed": 8400023,
+      "pool_index": 0,
+      "true_type": "DIVERSITY",
+      "observed_exchanges": [
+        [
+          "B"
+        ],
+        [
+          "B"
+        ]
+      ],
+      "true_current_rack": [
+        "B",
+        "C",
+        "E"
+      ],
+      "reset_rack_brier": "228625756953777/234164536095872",
+      "reset_rack_support": 70,
+      "reset_evidence_probability": "1352557/37632000"
+    },
+    {
+      "seed": 8400024,
+      "pool_index": 0,
+      "true_type": "DIVERSITY",
+      "observed_exchanges": [
+        [
+          "?",
+          "B"
+        ],
+        [
+          "A"
+        ]
+      ],
+      "true_current_rack": [
+        "A",
+        "B",
+        "G"
+      ],
+      "persistent_rack_brier": "556748116847/573773283848",
+      "persistent_rack_support": 70,
+      "persistent_evidence_probability": "267809/169344000",
+      "persistent_true_type_probability": "143512/267809"
+    },
+    {
+      "seed": 8400024,
+      "pool_index": 0,
+      "true_type": "DIVERSITY",
+      "observed_exchanges": [
+        [
+          "?",
+          "B"
+        ],
+        [
+          "A"
+        ]
+      ],
+      "true_current_rack": [
+        "A",
+        "B",
+        "G"
+      ],
+      "reset_rack_brier": "556748116847/573773283848",
+      "reset_rack_support": 70,
+      "reset_evidence_probability": "267809/169344000"
+    },
+    {
+      "seed": 8400025,
+      "pool_index": 0,
+      "true_type": "PAIR_RETENTION",
+      "observed_exchanges": [
+        [
+          "G"
+        ],
+        [
+          "D"
+        ]
+      ],
+      "true_current_rack": [
+        "A",
+        "A",
+        "B"
+      ],
+      "persistent_rack_brier": "18902526467/22041559296",
+      "persistent_rack_support": 70,
+      "persistent_evidence_probability": "3093/3136000",
+      "persistent_true_type_probability": "3567/4124"
+    },
+    {
+      "seed": 8400025,
+      "pool_index": 0,
+      "true_type": "PAIR_RETENTION",
+      "observed_exchanges": [
+        [
+          "G"
+        ],
+        [
+          "D"
+        ]
+      ],
+      "true_current_rack": [
+        "A",
+        "A",
+        "B"
+      ],
+      "reset_rack_brier": "38095658093/43567377984",
+      "reset_rack_support": 70,
+      "reset_evidence_probability": "8697/12544000"
+    },
+    {
+      "seed": 8400026,
+      "pool_index": 0,
+      "true_type": "PAIR_RETENTION",
+      "observed_exchanges": [
+        [
+          "?"
+        ],
+        [
+          "?"
+        ]
+      ],
+      "true_current_rack": [
+        "A",
+        "B",
+        "C"
+      ],
+      "persistent_rack_brier": "10770753870581/11505284099136",
+      "persistent_rack_support": 70,
+      "persistent_evidence_probability": "141331/6272000",
+      "persistent_true_type_probability": "72748/141331"
+    },
+    {
+      "seed": 8400026,
+      "pool_index": 0,
+      "true_type": "PAIR_RETENTION",
+      "observed_exchanges": [
+        [
+          "?"
+        ],
+        [
+          "?"
+        ]
+      ],
+      "true_current_rack": [
+        "A",
+        "B",
+        "C"
+      ],
+      "reset_rack_brier": "41933569455749/44832237793344",
+      "reset_rack_support": 70,
+      "reset_evidence_probability": "278987/12544000"
+    },
+    {
+      "seed": 8400027,
+      "pool_index": 0,
+      "true_type": "PAIR_RETENTION",
+      "observed_exchanges": [
+        [
+          "C"
+        ],
+        [
+          "A"
+        ]
+      ],
+      "true_current_rack": [
+        "A",
+        "B",
+        "C"
+      ],
+      "persistent_rack_brier": "23873832077/23451282450",
+      "persistent_rack_support": 70,
+      "persistent_evidence_probability": "7219/627200",
+      "persistent_true_type_probability": "3774/7219"
+    },
+    {
+      "seed": 8400027,
+      "pool_index": 0,
+      "true_type": "PAIR_RETENTION",
+      "observed_exchanges": [
+        [
+          "C"
+        ],
+        [
+          "A"
+        ]
+      ],
+      "true_current_rack": [
+        "A",
+        "B",
+        "C"
+      ],
+      "reset_rack_brier": "27954778821173/27821622556800",
+      "reset_rack_support": 70,
+      "reset_evidence_probability": "31081/2508800"
+    },
+    {
+      "seed": 8400028,
+      "pool_index": 0,
+      "true_type": "PAIR_RETENTION",
+      "observed_exchanges": [
+        [
+          "?"
+        ],
+        [
+          "A",
+          "A",
+          "B"
+        ]
+      ],
+      "true_current_rack": [
+        "A",
+        "E",
+        "F"
+      ],
+      "persistent_rack_brier": "443/450",
+      "persistent_rack_support": 70,
+      "persistent_evidence_probability": "559/2688000",
+      "persistent_true_type_probability": "332/559"
+    },
+    {
+      "seed": 8400028,
+      "pool_index": 0,
+      "true_type": "PAIR_RETENTION",
+      "observed_exchanges": [
+        [
+          "?"
+        ],
+        [
+          "A",
+          "A",
+          "B"
+        ]
+      ],
+      "true_current_rack": [
+        "A",
+        "E",
+        "F"
+      ],
+      "reset_rack_brier": "443/450",
+      "reset_rack_support": 70,
+      "reset_evidence_probability": "559/2688000"
+    },
+    {
+      "seed": 8400029,
+      "pool_index": 0,
+      "true_type": "PAIR_RETENTION",
+      "observed_exchanges": [
+        [
+          "A",
+          "D"
+        ],
+        [
+          "A",
+          "B",
+          "C"
+        ]
+      ],
+      "true_current_rack": [
+        "C",
+        "F",
+        "G"
+      ],
+      "persistent_rack_brier": "901/900",
+      "persistent_rack_support": 70,
+      "persistent_evidence_probability": "47/8467200",
+      "persistent_true_type_probability": "1/2"
+    },
+    {
+      "seed": 8400029,
+      "pool_index": 0,
+      "true_type": "PAIR_RETENTION",
+      "observed_exchanges": [
+        [
+          "A",
+          "D"
+        ],
+        [
+          "A",
+          "B",
+          "C"
+        ]
+      ],
+      "true_current_rack": [
+        "C",
+        "F",
+        "G"
+      ],
+      "reset_rack_brier": "901/900",
+      "reset_rack_support": 70,
+      "reset_evidence_probability": "47/8467200"
+    },
+    {
+      "seed": 8400030,
+      "pool_index": 0,
+      "true_type": "PAIR_RETENTION",
+      "observed_exchanges": [
+        [
+          "B"
+        ],
+        [
+          "C",
+          "E"
+        ]
+      ],
+      "true_current_rack": [
+        "B",
+        "C",
+        "G"
+      ],
+      "persistent_rack_brier": "6794692297/6882460488",
+      "persistent_rack_support": 70,
+      "persistent_evidence_probability": "3259/3763200",
+      "persistent_true_type_probability": "1577/3259"
+    },
+    {
+      "seed": 8400030,
+      "pool_index": 0,
+      "true_type": "PAIR_RETENTION",
+      "observed_exchanges": [
+        [
+          "B"
+        ],
+        [
+          "C",
+          "E"
+        ]
+      ],
+      "true_current_rack": [
+        "B",
+        "C",
+        "G"
+      ],
+      "reset_rack_brier": "6794692297/6882460488",
+      "reset_rack_support": 70,
+      "reset_evidence_probability": "3259/3763200"
+    },
+    {
+      "seed": 8400031,
+      "pool_index": 0,
+      "true_type": "PAIR_RETENTION",
+      "observed_exchanges": [
+        [
+          "?"
+        ],
+        [
+          "A"
+        ]
+      ],
+      "true_current_rack": [
+        "A",
+        "E",
+        "F"
+      ],
+      "persistent_rack_brier": "81152156688473/81549220500000",
+      "persistent_rack_support": 70,
+      "persistent_evidence_probability": "4257/50176",
+      "persistent_true_type_probability": "51704/106425"
+    },
+    {
+      "seed": 8400031,
+      "pool_index": 0,
+      "true_type": "PAIR_RETENTION",
+      "observed_exchanges": [
+        [
+          "?"
+        ],
+        [
+          "A"
+        ]
+      ],
+      "true_current_rack": [
+        "A",
+        "E",
+        "F"
+      ],
+      "reset_rack_brier": "1324498319770793/1331961207120000",
+      "reset_rack_support": 70,
+      "reset_evidence_probability": "43011/501760"
+    },
+    {
+      "seed": 8400032,
+      "pool_index": 0,
+      "true_type": "PAIR_RETENTION",
+      "observed_exchanges": [
+        [
+          "D"
+        ],
+        [
+          "F",
+          "G"
+        ]
+      ],
+      "true_current_rack": [
+        "?",
+        "B",
+        "D"
+      ],
+      "persistent_rack_brier": "1075475/1089936",
+      "persistent_rack_support": 70,
+      "persistent_evidence_probability": "29/94080",
+      "persistent_true_type_probability": "1/2"
+    },
+    {
+      "seed": 8400032,
+      "pool_index": 0,
+      "true_type": "PAIR_RETENTION",
+      "observed_exchanges": [
+        [
+          "D"
+        ],
+        [
+          "F",
+          "G"
+        ]
+      ],
+      "true_current_rack": [
+        "?",
+        "B",
+        "D"
+      ],
+      "reset_rack_brier": "1075475/1089936",
+      "reset_rack_support": 70,
+      "reset_evidence_probability": "29/94080"
+    },
+    {
+      "seed": 8400033,
+      "pool_index": 0,
+      "true_type": "PAIR_RETENTION",
+      "observed_exchanges": [
+        [
+          "B"
+        ],
+        [
+          "B"
+        ]
+      ],
+      "true_current_rack": [
+        "A",
+        "D",
+        "G"
+      ],
+      "persistent_rack_brier": "62051838948669/63410195619968",
+      "persistent_rack_support": 70,
+      "persistent_evidence_probability": "703841/18816000",
+      "persistent_true_type_probability": "277213/703841"
+    },
+    {
+      "seed": 8400033,
+      "pool_index": 0,
+      "true_type": "PAIR_RETENTION",
+      "observed_exchanges": [
+        [
+          "B"
+        ],
+        [
+          "B"
+        ]
+      ],
+      "true_current_rack": [
+        "A",
+        "D",
+        "G"
+      ],
+      "reset_rack_brier": "228998023922001/234164536095872",
+      "reset_rack_support": 70,
+      "reset_evidence_probability": "1352557/37632000"
+    },
+    {
+      "seed": 8400034,
+      "pool_index": 0,
+      "true_type": "PAIR_RETENTION",
+      "observed_exchanges": [
+        [
+          "A"
+        ],
+        [
+          "D"
+        ]
+      ],
+      "true_current_rack": [
+        "A",
+        "E",
+        "F"
+      ],
+      "persistent_rack_brier": "186972046763/202657791368",
+      "persistent_rack_support": 70,
+      "persistent_evidence_probability": "159161/9408000",
+      "persistent_true_type_probability": "175121/318322"
+    },
+    {
+      "seed": 8400034,
+      "pool_index": 0,
+      "true_type": "PAIR_RETENTION",
+      "observed_exchanges": [
+        [
+          "A"
+        ],
+        [
+          "D"
+        ]
+      ],
+      "true_current_rack": [
+        "A",
+        "E",
+        "F"
+      ],
+      "reset_rack_brier": "2043051195811/2216776182496",
+      "reset_rack_support": 70,
+      "reset_evidence_probability": "1262263/75264000"
+    },
+    {
+      "seed": 8400035,
+      "pool_index": 0,
+      "true_type": "PAIR_RETENTION",
+      "observed_exchanges": [
+        [
+          "?"
+        ],
+        [
+          "E"
+        ]
+      ],
+      "true_current_rack": [
+        "E",
+        "F",
+        "G"
+      ],
+      "persistent_rack_brier": "893992768901/932738734656",
+      "persistent_rack_support": 70,
+      "persistent_evidence_probability": "40241/6272000",
+      "persistent_true_type_probability": "26053/40241"
+    },
+    {
+      "seed": 8400035,
+      "pool_index": 0,
+      "true_type": "PAIR_RETENTION",
+      "observed_exchanges": [
+        [
+          "?"
+        ],
+        [
+          "E"
+        ]
+      ],
+      "true_current_rack": [
+        "E",
+        "F",
+        "G"
+      ],
+      "reset_rack_brier": "3246673917029/3398005583424",
+      "reset_rack_support": 70,
+      "reset_evidence_probability": "76807/12544000"
+    },
+    {
+      "seed": 8400036,
+      "pool_index": 0,
+      "true_type": "PAIR_RETENTION",
+      "observed_exchanges": [
+        [
+          "F"
+        ],
+        [
+          "A"
+        ]
+      ],
+      "true_current_rack": [
+        "B",
+        "C",
+        "D"
+      ],
+      "persistent_rack_brier": "5832746809/6079320900",
+      "persistent_rack_support": 70,
+      "persistent_evidence_probability": "2599/627200",
+      "persistent_true_type_probability": "1464/2599"
+    },
+    {
+      "seed": 8400036,
+      "pool_index": 0,
+      "true_type": "PAIR_RETENTION",
+      "observed_exchanges": [
+        [
+          "F"
+        ],
+        [
+          "A"
+        ]
+      ],
+      "true_current_rack": [
+        "B",
+        "C",
+        "D"
+      ],
+      "reset_rack_brier": "4428304121333/4573013788800",
+      "reset_rack_support": 70,
+      "reset_evidence_probability": "12601/2508800"
+    },
+    {
+      "seed": 8400037,
+      "pool_index": 0,
+      "true_type": "PAIR_RETENTION",
+      "observed_exchanges": [
+        [
+          "E"
+        ],
+        [
+          "C"
+        ]
+      ],
+      "true_current_rack": [
+        "A",
+        "A",
+        "D"
+      ],
+      "persistent_rack_brier": "72572489729/73042629696",
+      "persistent_rack_support": 70,
+      "persistent_evidence_probability": "11261/6272000",
+      "persistent_true_type_probability": "7888/11261"
+    },
+    {
+      "seed": 8400037,
+      "pool_index": 0,
+      "true_type": "PAIR_RETENTION",
+      "observed_exchanges": [
+        [
+          "E"
+        ],
+        [
+          "C"
+        ]
+      ],
+      "true_current_rack": [
+        "A",
+        "A",
+        "D"
+      ],
+      "reset_rack_brier": "4419248803/4353204672",
+      "reset_rack_support": 70,
+      "reset_evidence_probability": "18847/12544000"
+    },
+    {
+      "seed": 8400038,
+      "pool_index": 0,
+      "true_type": "PAIR_RETENTION",
+      "observed_exchanges": [
+        [
+          "?"
+        ],
+        [
+          "B"
+        ]
+      ],
+      "true_current_rack": [
+        "A",
+        "D",
+        "F"
+      ],
+      "persistent_rack_brier": "25535950251473/26114764500000",
+      "persistent_rack_support": 70,
+      "persistent_evidence_probability": "2409/50176",
+      "persistent_true_type_probability": "28604/60225"
+    },
+    {
+      "seed": 8400038,
+      "pool_index": 0,
+      "true_type": "PAIR_RETENTION",
+      "observed_exchanges": [
+        [
+          "?"
+        ],
+        [
+          "B"
+        ]
+      ],
+      "true_current_rack": [
+        "A",
+        "D",
+        "F"
+      ],
+      "reset_rack_brier": "423888976045193/433274371920000",
+      "reset_rack_support": 70,
+      "reset_evidence_probability": "24531/501760"
+    },
+    {
+      "seed": 8400039,
+      "pool_index": 0,
+      "true_type": "PAIR_RETENTION",
+      "observed_exchanges": [
+        [
+          "?"
+        ],
+        [
+          "B"
+        ]
+      ],
+      "true_current_rack": [
+        "C",
+        "D",
+        "F"
+      ],
+      "persistent_rack_brier": "25106666451473/26114764500000",
+      "persistent_rack_support": 70,
+      "persistent_evidence_probability": "2409/50176",
+      "persistent_true_type_probability": "28604/60225"
+    },
+    {
+      "seed": 8400039,
+      "pool_index": 0,
+      "true_type": "PAIR_RETENTION",
+      "observed_exchanges": [
+        [
+          "?"
+        ],
+        [
+          "B"
+        ]
+      ],
+      "true_current_rack": [
+        "C",
+        "D",
+        "F"
+      ],
+      "reset_rack_brier": "416894697325193/433274371920000",
+      "reset_rack_support": 70,
+      "reset_evidence_probability": "24531/501760"
+    },
+    {
+      "seed": 8400040,
+      "pool_index": 0,
+      "true_type": "PAIR_RETENTION",
+      "observed_exchanges": [
+        [
+          "?"
+        ],
+        [
+          "A"
+        ]
+      ],
+      "true_current_rack": [
+        "D",
+        "E",
+        "F"
+      ],
+      "persistent_rack_brier": "80579351796473/81549220500000",
+      "persistent_rack_support": 70,
+      "persistent_evidence_probability": "4257/50176",
+      "persistent_true_type_probability": "51704/106425"
+    },
+    {
+      "seed": 8400040,
+      "pool_index": 0,
+      "true_type": "PAIR_RETENTION",
+      "observed_exchanges": [
+        [
+          "?"
+        ],
+        [
+          "A"
+        ]
+      ],
+      "true_current_rack": [
+        "D",
+        "E",
+        "F"
+      ],
+      "reset_rack_brier": "1316376569845193/1331961207120000",
+      "reset_rack_support": 70,
+      "reset_evidence_probability": "43011/501760"
+    },
+    {
+      "seed": 8400041,
+      "pool_index": 0,
+      "true_type": "PAIR_RETENTION",
+      "observed_exchanges": [
+        [
+          "B",
+          "C"
+        ],
+        [
+          "A"
+        ]
+      ],
+      "true_current_rack": [
+        "B",
+        "B",
+        "F"
+      ],
+      "persistent_rack_brier": "468732902453/470873015048",
+      "persistent_rack_support": 70,
+      "persistent_evidence_probability": "242609/169344000",
+      "persistent_true_type_probability": "111697/242609"
+    },
+    {
+      "seed": 8400041,
+      "pool_index": 0,
+      "true_type": "PAIR_RETENTION",
+      "observed_exchanges": [
+        [
+          "B",
+          "C"
+        ],
+        [
+          "A"
+        ]
+      ],
+      "true_current_rack": [
+        "B",
+        "B",
+        "F"
+      ],
+      "reset_rack_brier": "468732902453/470873015048",
+      "reset_rack_support": 70,
+      "reset_evidence_probability": "242609/169344000"
+    },
+    {
+      "seed": 8400042,
+      "pool_index": 0,
+      "true_type": "PAIR_RETENTION",
+      "observed_exchanges": [
+        [
+          "?",
+          "F"
+        ],
+        [
+          "C"
+        ]
+      ],
+      "true_current_rack": [
+        "E",
+        "F",
+        "G"
+      ],
+      "persistent_rack_brier": "337285521/357058816",
+      "persistent_rack_support": 70,
+      "persistent_evidence_probability": "1181/8467200",
+      "persistent_true_type_probability": "2677/4724"
+    },
+    {
+      "seed": 8400042,
+      "pool_index": 0,
+      "true_type": "PAIR_RETENTION",
+      "observed_exchanges": [
+        [
+          "?",
+          "F"
+        ],
+        [
+          "C"
+        ]
+      ],
+      "true_current_rack": [
+        "E",
+        "F",
+        "G"
+      ],
+      "reset_rack_brier": "337285521/357058816",
+      "reset_rack_support": 70,
+      "reset_evidence_probability": "1181/8467200"
+    },
+    {
+      "seed": 8400043,
+      "pool_index": 0,
+      "true_type": "PAIR_RETENTION",
+      "observed_exchanges": [
+        [
+          "B",
+          "D",
+          "F"
+        ],
+        [
+          "A"
+        ]
+      ],
+      "true_current_rack": [
+        "B",
+        "B",
+        "E"
+      ],
+      "persistent_rack_brier": "3262739873/3283740800",
+      "persistent_rack_support": 70,
+      "persistent_evidence_probability": "1013/5644800",
+      "persistent_true_type_probability": "475/1013"
+    },
+    {
+      "seed": 8400043,
+      "pool_index": 0,
+      "true_type": "PAIR_RETENTION",
+      "observed_exchanges": [
+        [
+          "B",
+          "D",
+          "F"
+        ],
+        [
+          "A"
+        ]
+      ],
+      "true_current_rack": [
+        "B",
+        "B",
+        "E"
+      ],
+      "reset_rack_brier": "3262739873/3283740800",
+      "reset_rack_support": 70,
+      "reset_evidence_probability": "1013/5644800"
+    },
+    {
+      "seed": 8400044,
+      "pool_index": 0,
+      "true_type": "PAIR_RETENTION",
+      "observed_exchanges": [
+        [
+          "B"
+        ],
+        [
+          "A",
+          "D"
+        ]
+      ],
+      "true_current_rack": [
+        "A",
+        "D",
+        "F"
+      ],
+      "persistent_rack_brier": "32229474311/32482332504",
+      "persistent_rack_support": 70,
+      "persistent_evidence_probability": "12263/18816000",
+      "persistent_true_type_probability": "5974/12263"
+    },
+    {
+      "seed": 8400044,
+      "pool_index": 0,
+      "true_type": "PAIR_RETENTION",
+      "observed_exchanges": [
+        [
+          "B"
+        ],
+        [
+          "A",
+          "D"
+        ]
+      ],
+      "true_current_rack": [
+        "A",
+        "D",
+        "F"
+      ],
+      "reset_rack_brier": "32229474311/32482332504",
+      "reset_rack_support": 70,
+      "reset_evidence_probability": "12263/18816000"
+    },
+    {
+      "seed": 8400045,
+      "pool_index": 0,
+      "true_type": "PAIR_RETENTION",
+      "observed_exchanges": [
+        [
+          "D"
+        ],
+        [
+          "A"
+        ]
+      ],
+      "true_current_rack": [
+        "C",
+        "E",
+        "F"
+      ],
+      "persistent_rack_brier": "42303823043/43376905800",
+      "persistent_rack_support": 70,
+      "persistent_evidence_probability": "4909/627200",
+      "persistent_true_type_probability": "2619/4909"
+    },
+    {
+      "seed": 8400045,
+      "pool_index": 0,
+      "true_type": "PAIR_RETENTION",
+      "observed_exchanges": [
+        [
+          "D"
+        ],
+        [
+          "A"
+        ]
+      ],
+      "true_current_rack": [
+        "C",
+        "E",
+        "F"
+      ],
+      "reset_rack_brier": "13429553134133/13738443292800",
+      "reset_rack_support": 70,
+      "reset_evidence_probability": "21841/2508800"
+    },
+    {
+      "seed": 8400046,
+      "pool_index": 0,
+      "true_type": "PAIR_RETENTION",
+      "observed_exchanges": [
+        [
+          "A"
+        ],
+        [
+          "A",
+          "B",
+          "C"
+        ]
+      ],
+      "true_current_rack": [
+        "A",
+        "B",
+        "D"
+      ],
+      "persistent_rack_brier": "214/225",
+      "persistent_rack_support": 70,
+      "persistent_evidence_probability": "559/1881600",
+      "persistent_true_type_probability": "227/559"
+    },
+    {
+      "seed": 8400046,
+      "pool_index": 0,
+      "true_type": "PAIR_RETENTION",
+      "observed_exchanges": [
+        [
+          "A"
+        ],
+        [
+          "A",
+          "B",
+          "C"
+        ]
+      ],
+      "true_current_rack": [
+        "A",
+        "B",
+        "D"
+      ],
+      "reset_rack_brier": "214/225",
+      "reset_rack_support": 70,
+      "reset_evidence_probability": "559/1881600"
+    },
+    {
+      "seed": 8400047,
+      "pool_index": 0,
+      "true_type": "PAIR_RETENTION",
+      "observed_exchanges": [
+        [
+          "A",
+          "B"
+        ],
+        [
+          "A"
+        ]
+      ],
+      "true_current_rack": [
+        "B",
+        "C",
+        "F"
+      ],
+      "persistent_rack_brier": "33474811807/34976951072",
+      "persistent_rack_support": 70,
+      "persistent_evidence_probability": "4723/2016000",
+      "persistent_true_type_probability": "2234/4723"
+    },
+    {
+      "seed": 8400047,
+      "pool_index": 0,
+      "true_type": "PAIR_RETENTION",
+      "observed_exchanges": [
+        [
+          "A",
+          "B"
+        ],
+        [
+          "A"
+        ]
+      ],
+      "true_current_rack": [
+        "B",
+        "C",
+        "F"
+      ],
+      "reset_rack_brier": "33474811807/34976951072",
+      "reset_rack_support": 70,
+      "reset_evidence_probability": "4723/2016000"
+    },
+    {
+      "seed": 8400048,
+      "pool_index": 0,
+      "true_type": "PAIR_RETENTION",
+      "observed_exchanges": [
+        [
+          "B"
+        ],
+        [
+          "B"
+        ]
+      ],
+      "true_current_rack": [
+        "D",
+        "E",
+        "F"
+      ],
+      "persistent_rack_brier": "60729518785149/63410195619968",
+      "persistent_rack_support": 70,
+      "persistent_evidence_probability": "703841/18816000",
+      "persistent_true_type_probability": "277213/703841"
+    },
+    {
+      "seed": 8400048,
+      "pool_index": 0,
+      "true_type": "PAIR_RETENTION",
+      "observed_exchanges": [
+        [
+          "B"
+        ],
+        [
+          "B"
+        ]
+      ],
+      "true_current_rack": [
+        "D",
+        "E",
+        "F"
+      ],
+      "reset_rack_brier": "223915872147921/234164536095872",
+      "reset_rack_support": 70,
+      "reset_evidence_probability": "1352557/37632000"
+    },
+    {
+      "seed": 8400049,
+      "pool_index": 1,
+      "true_type": "DIVERSITY",
+      "observed_exchanges": [
+        [
+          "C"
+        ],
+        [
+          "C"
+        ]
+      ],
+      "true_current_rack": [
+        "D",
+        "E",
+        "F"
+      ],
+      "persistent_rack_brier": "31780325279847/33656614763648",
+      "persistent_rack_support": 48,
+      "persistent_evidence_probability": "512779/18816000",
+      "persistent_true_type_probability": "283532/512779"
+    },
+    {
+      "seed": 8400049,
+      "pool_index": 1,
+      "true_type": "DIVERSITY",
+      "observed_exchanges": [
+        [
+          "C"
+        ],
+        [
+          "C"
+        ]
+      ],
+      "true_current_rack": [
+        "D",
+        "E",
+        "F"
+      ],
+      "reset_rack_brier": "108153678458163/115127080280192",
+      "reset_rack_support": 48,
+      "reset_evidence_probability": "948383/37632000"
+    },
+    {
+      "seed": 8400050,
+      "pool_index": 1,
+      "true_type": "DIVERSITY",
+      "observed_exchanges": [
+        [
+          "A"
+        ],
+        [
+          "A"
+        ]
+      ],
+      "true_current_rack": [
+        "A",
+        "B",
+        "E"
+      ],
+      "persistent_rack_brier": "114933095006614519/116454117323285792",
+      "persistent_rack_support": 48,
+      "persistent_evidence_probability": "60325709/338688000",
+      "persistent_true_type_probability": "38641237/60325709"
+    },
+    {
+      "seed": 8400050,
+      "pool_index": 1,
+      "true_type": "DIVERSITY",
+      "observed_exchanges": [
+        [
+          "A"
+        ],
+        [
+          "A"
+        ]
+      ],
+      "true_current_rack": [
+        "A",
+        "B",
+        "E"
+      ],
+      "reset_rack_brier": "426949399793269051/431976149794619168",
+      "reset_rack_support": 48,
+      "reset_evidence_probability": "116186293/677376000"
+    },
+    {
+      "seed": 8400051,
+      "pool_index": 1,
+      "true_type": "DIVERSITY",
+      "observed_exchanges": [
+        [
+          "A"
+        ],
+        [
+          "A"
+        ]
+      ],
+      "true_current_rack": [
+        "C",
+        "C",
+        "F"
+      ],
+      "persistent_rack_brier": "116464064497294447/116454117323285792",
+      "persistent_rack_support": 48,
+      "persistent_evidence_probability": "60325709/338688000",
+      "persistent_true_type_probability": "38641237/60325709"
+    },
+    {
+      "seed": 8400051,
+      "pool_index": 1,
+      "true_type": "DIVERSITY",
+      "observed_exchanges": [
+        [
+          "A"
+        ],
+        [
+          "A"
+        ]
+      ],
+      "true_current_rack": [
+        "C",
+        "C",
+        "F"
+      ],
+      "reset_rack_brier": "432016584256380163/431976149794619168",
+      "reset_rack_support": 48,
+      "reset_evidence_probability": "116186293/677376000"
+    },
+    {
+      "seed": 8400052,
+      "pool_index": 1,
+      "true_type": "DIVERSITY",
+      "observed_exchanges": [
+        [
+          "A"
+        ],
+        [
+          "C"
+        ]
+      ],
+      "true_current_rack": [
+        "A",
+        "B",
+        "C"
+      ],
+      "persistent_rack_brier": "828900768810991/822543496373792",
+      "persistent_rack_support": 48,
+      "persistent_evidence_probability": "5069959/56448000",
+      "persistent_true_type_probability": "2856332/5069959"
+    },
+    {
+      "seed": 8400052,
+      "pool_index": 1,
+      "true_type": "DIVERSITY",
+      "observed_exchanges": [
+        [
+          "A"
+        ],
+        [
+          "C"
+        ]
+      ],
+      "true_current_rack": [
+        "A",
+        "B",
+        "C"
+      ],
+      "reset_rack_brier": "14513388205815181/14480052569324672",
+      "reset_rack_support": 48,
+      "reset_evidence_probability": "10636043/112896000"
+    },
+    {
+      "seed": 8400053,
+      "pool_index": 1,
+      "true_type": "DIVERSITY",
+      "observed_exchanges": [
+        [
+          "A"
+        ],
+        [
+          "B"
+        ]
+      ],
+      "true_current_rack": [
+        "A",
+        "C",
+        "F"
+      ],
+      "persistent_rack_brier": "2869131734670055/3078858964796192",
+      "persistent_rack_support": 48,
+      "persistent_evidence_probability": "9808891/112896000",
+      "persistent_true_type_probability": "4754243/9808891"
+    },
+    {
+      "seed": 8400053,
+      "pool_index": 1,
+      "true_type": "DIVERSITY",
+      "observed_exchanges": [
+        [
+          "A"
+        ],
+        [
+          "B"
+        ]
+      ],
+      "true_current_rack": [
+        "A",
+        "C",
+        "F"
+      ],
+      "reset_rack_brier": "11593686933535795/12440331681217568",
+      "reset_rack_support": 48,
+      "reset_evidence_probability": "19717007/225792000"
+    },
+    {
+      "seed": 8400054,
+      "pool_index": 1,
+      "true_type": "DIVERSITY",
+      "observed_exchanges": [
+        [
+          "A"
+        ],
+        [
+          "A"
+        ]
+      ],
+      "true_current_rack": [
+        "A",
+        "C",
+        "G"
+      ],
+      "persistent_rack_brier": "110294712049919191/116454117323285792",
+      "persistent_rack_support": 48,
+      "persistent_evidence_probability": "60325709/338688000",
+      "persistent_true_type_probability": "38641237/60325709"
+    },
+    {
+      "seed": 8400054,
+      "pool_index": 1,
+      "true_type": "DIVERSITY",
+      "observed_exchanges": [
+        [
+          "A"
+        ],
+        [
+          "A"
+        ]
+      ],
+      "true_current_rack": [
+        "A",
+        "C",
+        "G"
+      ],
+      "reset_rack_brier": "410189250039896539/431976149794619168",
+      "reset_rack_support": 48,
+      "reset_evidence_probability": "116186293/677376000"
+    },
+    {
+      "seed": 8400055,
+      "pool_index": 1,
+      "true_type": "DIVERSITY",
+      "observed_exchanges": [
+        [
+          "A",
+          "A",
+          "D"
+        ],
+        [
+          "A"
+        ]
+      ],
+      "true_current_rack": [
+        "A",
+        "C",
+        "F"
+      ],
+      "persistent_rack_brier": "72075464365/76418605568",
+      "persistent_rack_support": 48,
+      "persistent_evidence_probability": "12217/20160000",
+      "persistent_true_type_probability": "27269/48868"
+    },
+    {
+      "seed": 8400055,
+      "pool_index": 1,
+      "true_type": "DIVERSITY",
+      "observed_exchanges": [
+        [
+          "A",
+          "A",
+          "D"
+        ],
+        [
+          "A"
+        ]
+      ],
+      "true_current_rack": [
+        "A",
+        "C",
+        "F"
+      ],
+      "reset_rack_brier": "72075464365/76418605568",
+      "reset_rack_support": 48,
+      "reset_evidence_probability": "12217/20160000"
+    },
+    {
+      "seed": 8400056,
+      "pool_index": 1,
+      "true_type": "DIVERSITY",
+      "observed_exchanges": [
+        [
+          "A"
+        ],
+        [
+          "A"
+        ]
+      ],
+      "true_current_rack": [
+        "A",
+        "D",
+        "F"
+      ],
+      "persistent_rack_brier": "114933095006614519/116454117323285792",
+      "persistent_rack_support": 48,
+      "persistent_evidence_probability": "60325709/338688000",
+      "persistent_true_type_probability": "38641237/60325709"
+    },
+    {
+      "seed": 8400056,
+      "pool_index": 1,
+      "true_type": "DIVERSITY",
+      "observed_exchanges": [
+        [
+          "A"
+        ],
+        [
+          "A"
+        ]
+      ],
+      "true_current_rack": [
+        "A",
+        "D",
+        "F"
+      ],
+      "reset_rack_brier": "426949399793269051/431976149794619168",
+      "reset_rack_support": 48,
+      "reset_evidence_probability": "116186293/677376000"
+    },
+    {
+      "seed": 8400057,
+      "pool_index": 1,
+      "true_type": "DIVERSITY",
+      "observed_exchanges": [
+        [
+          "E"
+        ],
+        [
+          "A",
+          "G"
+        ]
+      ],
+      "true_current_rack": [
+        "A",
+        "E",
+        "F"
+      ],
+      "persistent_rack_brier": "2437719967/2582062596",
+      "persistent_rack_support": 48,
+      "persistent_evidence_probability": "2823/12544000",
+      "persistent_true_type_probability": "348/941"
+    },
+    {
+      "seed": 8400057,
+      "pool_index": 1,
+      "true_type": "DIVERSITY",
+      "observed_exchanges": [
+        [
+          "E"
+        ],
+        [
+          "A",
+          "G"
+        ]
+      ],
+      "true_current_rack": [
+        "A",
+        "E",
+        "F"
+      ],
+      "reset_rack_brier": "2437719967/2582062596",
+      "reset_rack_support": 48,
+      "reset_evidence_probability": "2823/12544000"
+    },
+    {
+      "seed": 8400058,
+      "pool_index": 1,
+      "true_type": "DIVERSITY",
+      "observed_exchanges": [
+        [
+          "C"
+        ],
+        [
+          "A",
+          "C"
+        ]
+      ],
+      "true_current_rack": [
+        "A",
+        "A",
+        "G"
+      ],
+      "persistent_rack_brier": "3792924917/3920495064",
+      "persistent_rack_support": 48,
+      "persistent_evidence_probability": "12781/12544000",
+      "persistent_true_type_probability": "8648/12781"
+    },
+    {
+      "seed": 8400058,
+      "pool_index": 1,
+      "true_type": "DIVERSITY",
+      "observed_exchanges": [
+        [
+          "C"
+        ],
+        [
+          "A",
+          "C"
+        ]
+      ],
+      "true_current_rack": [
+        "A",
+        "A",
+        "G"
+      ],
+      "reset_rack_brier": "3792924917/3920495064",
+      "reset_rack_support": 48,
+      "reset_evidence_probability": "12781/12544000"
+    },
+    {
+      "seed": 8400059,
+      "pool_index": 1,
+      "true_type": "DIVERSITY",
+      "observed_exchanges": [
+        [
+          "A"
+        ],
+        [
+          "E"
+        ]
+      ],
+      "true_current_rack": [
+        "A",
+        "B",
+        "C"
+      ],
+      "persistent_rack_brier": "93294947100055/92566080821792",
+      "persistent_rack_support": 48,
+      "persistent_evidence_probability": "1700791/112896000",
+      "persistent_true_type_probability": "700193/1700791"
+    },
+    {
+      "seed": 8400059,
+      "pool_index": 1,
+      "true_type": "DIVERSITY",
+      "observed_exchanges": [
+        [
+          "A"
+        ],
+        [
+          "E"
+        ]
+      ],
+      "true_current_rack": [
+        "A",
+        "B",
+        "C"
+      ],
+      "reset_rack_brier": "394291729615795/392180788839968",
+      "reset_rack_support": 48,
+      "reset_evidence_probability": "3500807/225792000"
+    },
+    {
+      "seed": 8400060,
+      "pool_index": 1,
+      "true_type": "DIVERSITY",
+      "observed_exchanges": [
+        [
+          "A"
+        ],
+        [
+          "A"
+        ]
+      ],
+      "true_current_rack": [
+        "A",
+        "C",
+        "D"
+      ],
+      "persistent_rack_brier": "110294712049919191/116454117323285792",
+      "persistent_rack_support": 48,
+      "persistent_evidence_probability": "60325709/338688000",
+      "persistent_true_type_probability": "38641237/60325709"
+    },
+    {
+      "seed": 8400060,
+      "pool_index": 1,
+      "true_type": "DIVERSITY",
+      "observed_exchanges": [
+        [
+          "A"
+        ],
+        [
+          "A"
+        ]
+      ],
+      "true_current_rack": [
+        "A",
+        "C",
+        "D"
+      ],
+      "reset_rack_brier": "410189250039896539/431976149794619168",
+      "reset_rack_support": 48,
+      "reset_evidence_probability": "116186293/677376000"
+    },
+    {
+      "seed": 8400061,
+      "pool_index": 1,
+      "true_type": "DIVERSITY",
+      "observed_exchanges": [
+        [
+          "A"
+        ],
+        [
+          "B"
+        ]
+      ],
+      "true_current_rack": [
+        "D",
+        "F",
+        "G"
+      ],
+      "persistent_rack_brier": "3035634912905575/3078858964796192",
+      "persistent_rack_support": 48,
+      "persistent_evidence_probability": "9808891/112896000",
+      "persistent_true_type_probability": "4754243/9808891"
+    },
+    {
+      "seed": 8400061,
+      "pool_index": 1,
+      "true_type": "DIVERSITY",
+      "observed_exchanges": [
+        [
+          "A"
+        ],
+        [
+          "B"
+        ]
+      ],
+      "true_current_rack": [
+        "D",
+        "F",
+        "G"
+      ],
+      "reset_rack_brier": "12263068279661875/12440331681217568",
+      "reset_rack_support": 48,
+      "reset_evidence_probability": "19717007/225792000"
+    },
+    {
+      "seed": 8400062,
+      "pool_index": 1,
+      "true_type": "DIVERSITY",
+      "observed_exchanges": [
+        [
+          "C"
+        ],
+        [
+          "B"
+        ]
+      ],
+      "true_current_rack": [
+        "A",
+        "D",
+        "G"
+      ],
+      "persistent_rack_brier": "1078197719315/1128506785344",
+      "persistent_rack_support": 48,
+      "persistent_evidence_probability": "44263/3136000",
+      "persistent_true_type_probability": "45453/88526"
+    },
+    {
+      "seed": 8400062,
+      "pool_index": 1,
+      "true_type": "DIVERSITY",
+      "observed_exchanges": [
+        [
+          "C"
+        ],
+        [
+          "B"
+        ]
+      ],
+      "true_current_rack": [
+        "A",
+        "D",
+        "G"
+      ],
+      "reset_rack_brier": "30906645414055/32461620895008",
+      "reset_rack_support": 48,
+      "reset_evidence_probability": "335729/25088000"
+    },
+    {
+      "seed": 8400063,
+      "pool_index": 1,
+      "true_type": "DIVERSITY",
+      "observed_exchanges": [
+        [
+          "B"
+        ],
+        [
+          "E"
+        ]
+      ],
+      "true_current_rack": [
+        "D",
+        "F",
+        "G"
+      ],
+      "persistent_rack_brier": "157470347887/164465935936",
+      "persistent_rack_support": 48,
+      "persistent_evidence_probability": "50693/9408000",
+      "persistent_true_type_probability": "63271/202772"
+    },
+    {
+      "seed": 8400063,
+      "pool_index": 1,
+      "true_type": "DIVERSITY",
+      "observed_exchanges": [
+        [
+          "B"
+        ],
+        [
+          "E"
+        ]
+      ],
+      "true_current_rack": [
+        "D",
+        "F",
+        "G"
+      ],
+      "reset_rack_brier": "993811261421/1045134121088",
+      "reset_rack_support": 48,
+      "reset_evidence_probability": "90361/18816000"
+    },
+    {
+      "seed": 8400064,
+      "pool_index": 1,
+      "true_type": "DIVERSITY",
+      "observed_exchanges": [
+        [
+          "B"
+        ],
+        [
+          "A"
+        ]
+      ],
+      "true_current_rack": [
+        "C",
+        "D",
+        "F"
+      ],
+      "persistent_rack_brier": "48161752465231/51283897817888",
+      "persistent_rack_support": 48,
+      "persistent_evidence_probability": "1265947/37632000",
+      "persistent_true_type_probability": "603731/1265947"
+    },
+    {
+      "seed": 8400064,
+      "pool_index": 1,
+      "true_type": "DIVERSITY",
+      "observed_exchanges": [
+        [
+          "B"
+        ],
+        [
+          "A"
+        ]
+      ],
+      "true_current_rack": [
+        "C",
+        "D",
+        "F"
+      ],
+      "reset_rack_brier": "225411044631349/238552907466752",
+      "reset_rack_support": 48,
+      "reset_evidence_probability": "341293/9408000"
+    },
+    {
+      "seed": 8400065,
+      "pool_index": 1,
+      "true_type": "DIVERSITY",
+      "observed_exchanges": [
+        [
+          "A"
+        ],
+        [
+          "A"
+        ]
+      ],
+      "true_current_rack": [
+        "B",
+        "D",
+        "F"
+      ],
+      "persistent_rack_brier": "115710063112616887/116454117323285792",
+      "persistent_rack_support": 48,
+      "persistent_evidence_probability": "60325709/338688000",
+      "persistent_true_type_probability": "38641237/60325709"
+    },
+    {
+      "seed": 8400065,
+      "pool_index": 1,
+      "true_type": "DIVERSITY",
+      "observed_exchanges": [
+        [
+          "A"
+        ],
+        [
+          "A"
+        ]
+      ],
+      "true_current_rack": [
+        "B",
+        "D",
+        "F"
+      ],
+      "reset_rack_brier": "428835510445429723/431976149794619168",
+      "reset_rack_support": 48,
+      "reset_evidence_probability": "116186293/677376000"
+    },
+    {
+      "seed": 8400066,
+      "pool_index": 1,
+      "true_type": "DIVERSITY",
+      "observed_exchanges": [
+        [
+          "A",
+          "E",
+          "F"
+        ],
+        [
+          "A",
+          "E",
+          "F"
+        ]
+      ],
+      "true_current_rack": [
+        "A",
+        "B",
+        "C"
+      ],
+      "persistent_rack_brier": "209/225",
+      "persistent_rack_support": 48,
+      "persistent_evidence_probability": "1/1254400",
+      "persistent_true_type_probability": "1/2"
+    },
+    {
+      "seed": 8400066,
+      "pool_index": 1,
+      "true_type": "DIVERSITY",
+      "observed_exchanges": [
+        [
+          "A",
+          "E",
+          "F"
+        ],
+        [
+          "A",
+          "E",
+          "F"
+        ]
+      ],
+      "true_current_rack": [
+        "A",
+        "B",
+        "C"
+      ],
+      "reset_rack_brier": "209/225",
+      "reset_rack_support": 48,
+      "reset_evidence_probability": "1/1254400"
+    },
+    {
+      "seed": 8400067,
+      "pool_index": 1,
+      "true_type": "DIVERSITY",
+      "observed_exchanges": [
+        [
+          "C"
+        ],
+        [
+          "B"
+        ]
+      ],
+      "true_current_rack": [
+        "B",
+        "D",
+        "E"
+      ],
+      "persistent_rack_brier": "1135243873715/1128506785344",
+      "persistent_rack_support": 48,
+      "persistent_evidence_probability": "44263/3136000",
+      "persistent_true_type_probability": "45453/88526"
+    },
+    {
+      "seed": 8400067,
+      "pool_index": 1,
+      "true_type": "DIVERSITY",
+      "observed_exchanges": [
+        [
+          "C"
+        ],
+        [
+          "B"
+        ]
+      ],
+      "true_current_rack": [
+        "B",
+        "D",
+        "E"
+      ],
+      "reset_rack_brier": "32637395554855/32461620895008",
+      "reset_rack_support": 48,
+      "reset_evidence_probability": "335729/25088000"
+    },
+    {
+      "seed": 8400068,
+      "pool_index": 1,
+      "true_type": "DIVERSITY",
+      "observed_exchanges": [
+        [
+          "C"
+        ],
+        [
+          "A"
+        ]
+      ],
+      "true_current_rack": [
+        "C",
+        "E",
+        "G"
+      ],
+      "persistent_rack_brier": "23528104824127/24595797461792",
+      "persistent_rack_support": 48,
+      "persistent_evidence_probability": "876709/18816000",
+      "persistent_true_type_probability": "533222/876709"
+    },
+    {
+      "seed": 8400068,
+      "pool_index": 1,
+      "true_type": "DIVERSITY",
+      "observed_exchanges": [
+        [
+          "C"
+        ],
+        [
+          "A"
+        ]
+      ],
+      "true_current_rack": [
+        "C",
+        "E",
+        "G"
+      ],
+      "reset_rack_brier": "477701274748357/495951387191072",
+      "reset_rack_support": 48,
+      "reset_evidence_probability": "3936811/75264000"
+    },
+    {
+      "seed": 8400069,
+      "pool_index": 1,
+      "true_type": "DIVERSITY",
+      "observed_exchanges": [
+        [
+          "A"
+        ],
+        [
+          "A"
+        ]
+      ],
+      "true_current_rack": [
+        "A",
+        "D",
+        "F"
+      ],
+      "persistent_rack_brier": "114933095006614519/116454117323285792",
+      "persistent_rack_support": 48,
+      "persistent_evidence_probability": "60325709/338688000",
+      "persistent_true_type_probability": "38641237/60325709"
+    },
+    {
+      "seed": 8400069,
+      "pool_index": 1,
+      "true_type": "DIVERSITY",
+      "observed_exchanges": [
+        [
+          "A"
+        ],
+        [
+          "A"
+        ]
+      ],
+      "true_current_rack": [
+        "A",
+        "D",
+        "F"
+      ],
+      "reset_rack_brier": "426949399793269051/431976149794619168",
+      "reset_rack_support": 48,
+      "reset_evidence_probability": "116186293/677376000"
+    },
+    {
+      "seed": 8400070,
+      "pool_index": 1,
+      "true_type": "DIVERSITY",
+      "observed_exchanges": [
+        [
+          "A"
+        ],
+        [
+          "C"
+        ]
+      ],
+      "true_current_rack": [
+        "A",
+        "E",
+        "G"
+      ],
+      "persistent_rack_brier": "770044750450807/822543496373792",
+      "persistent_rack_support": 48,
+      "persistent_evidence_probability": "5069959/56448000",
+      "persistent_true_type_probability": "2856332/5069959"
+    },
+    {
+      "seed": 8400070,
+      "pool_index": 1,
+      "true_type": "DIVERSITY",
+      "observed_exchanges": [
+        [
+          "A"
+        ],
+        [
+          "C"
+        ]
+      ],
+      "true_current_rack": [
+        "A",
+        "E",
+        "G"
+      ],
+      "reset_rack_brier": "13593159807575437/14480052569324672",
+      "reset_rack_support": 48,
+      "reset_evidence_probability": "10636043/112896000"
+    },
+    {
+      "seed": 8400071,
+      "pool_index": 1,
+      "true_type": "DIVERSITY",
+      "observed_exchanges": [
+        [
+          "A"
+        ],
+        [
+          "A"
+        ]
+      ],
+      "true_current_rack": [
+        "B",
+        "E",
+        "G"
+      ],
+      "persistent_rack_brier": "115710063112616887/116454117323285792",
+      "persistent_rack_support": 48,
+      "persistent_evidence_probability": "60325709/338688000",
+      "persistent_true_type_probability": "38641237/60325709"
+    },
+    {
+      "seed": 8400071,
+      "pool_index": 1,
+      "true_type": "DIVERSITY",
+      "observed_exchanges": [
+        [
+          "A"
+        ],
+        [
+          "A"
+        ]
+      ],
+      "true_current_rack": [
+        "B",
+        "E",
+        "G"
+      ],
+      "reset_rack_brier": "428835510445429723/431976149794619168",
+      "reset_rack_support": 48,
+      "reset_evidence_probability": "116186293/677376000"
+    },
+    {
+      "seed": 8400072,
+      "pool_index": 1,
+      "true_type": "DIVERSITY",
+      "observed_exchanges": [
+        [
+          "A"
+        ],
+        [
+          "B"
+        ]
+      ],
+      "true_current_rack": [
+        "C",
+        "D",
+        "E"
+      ],
+      "persistent_rack_brier": "2881815807799975/3078858964796192",
+      "persistent_rack_support": 48,
+      "persistent_evidence_probability": "9808891/112896000",
+      "persistent_true_type_probability": "4754243/9808891"
+    },
+    {
+      "seed": 8400072,
+      "pool_index": 1,
+      "true_type": "DIVERSITY",
+      "observed_exchanges": [
+        [
+          "A"
+        ],
+        [
+          "B"
+        ]
+      ],
+      "true_current_rack": [
+        "C",
+        "D",
+        "E"
+      ],
+      "reset_rack_brier": "11644679845719475/12440331681217568",
+      "reset_rack_support": 48,
+      "reset_evidence_probability": "19717007/225792000"
+    },
+    {
+      "seed": 8400073,
+      "pool_index": 1,
+      "true_type": "PAIR_RETENTION",
+      "observed_exchanges": [
+        [
+          "C",
+          "C",
+          "E"
+        ],
+        [
+          "A"
+        ]
+      ],
+      "true_current_rack": [
+        "A",
+        "B",
+        "F"
+      ],
+      "persistent_rack_brier": "75235073773/76418605568",
+      "persistent_rack_support": 48,
+      "persistent_evidence_probability": "12217/60480000",
+      "persistent_true_type_probability": "21599/48868"
+    },
+    {
+      "seed": 8400073,
+      "pool_index": 1,
+      "true_type": "PAIR_RETENTION",
+      "observed_exchanges": [
+        [
+          "C",
+          "C",
+          "E"
+        ],
+        [
+          "A"
+        ]
+      ],
+      "true_current_rack": [
+        "A",
+        "B",
+        "F"
+      ],
+      "reset_rack_brier": "75235073773/76418605568",
+      "reset_rack_support": 48,
+      "reset_evidence_probability": "12217/60480000"
+    },
+    {
+      "seed": 8400074,
+      "pool_index": 1,
+      "true_type": "PAIR_RETENTION",
+      "observed_exchanges": [
+        [
+          "A"
+        ],
+        [
+          "A"
+        ]
+      ],
+      "true_current_rack": [
+        "C",
+        "E",
+        "F"
+      ],
+      "persistent_rack_brier": "111848648261923927/116454117323285792",
+      "persistent_rack_support": 48,
+      "persistent_evidence_probability": "60325709/338688000",
+      "persistent_true_type_probability": "21684472/60325709"
+    },
+    {
+      "seed": 8400074,
+      "pool_index": 1,
+      "true_type": "PAIR_RETENTION",
+      "observed_exchanges": [
+        [
+          "A"
+        ],
+        [
+          "A"
+        ]
+      ],
+      "true_current_rack": [
+        "C",
+        "E",
+        "F"
+      ],
+      "reset_rack_brier": "413961471344217883/431976149794619168",
+      "reset_rack_support": 48,
+      "reset_evidence_probability": "116186293/677376000"
+    },
+    {
+      "seed": 8400075,
+      "pool_index": 1,
+      "true_type": "PAIR_RETENTION",
+      "observed_exchanges": [
+        [
+          "C"
+        ],
+        [
+          "E"
+        ]
+      ],
+      "true_current_rack": [
+        "A",
+        "F",
+        "G"
+      ],
+      "persistent_rack_brier": "15183982175/21711433104",
+      "persistent_rack_support": 48,
+      "persistent_evidence_probability": "12279/1568000",
+      "persistent_true_type_probability": "15359/24558"
+    },
+    {
+      "seed": 8400075,
+      "pool_index": 1,
+      "true_type": "PAIR_RETENTION",
+      "observed_exchanges": [
+        [
+          "C"
+        ],
+        [
+          "E"
+        ]
+      ],
+      "true_current_rack": [
+        "A",
+        "F",
+        "G"
+      ],
+      "reset_rack_brier": "6095284961575/9134119273248",
+      "reset_rack_support": 48,
+      "reset_evidence_probability": "178089/25088000"
+    },
+    {
+      "seed": 8400076,
+      "pool_index": 1,
+      "true_type": "PAIR_RETENTION",
+      "observed_exchanges": [
+        [
+          "A"
+        ],
+        [
+          "A"
+        ]
+      ],
+      "true_current_rack": [
+        "C",
+        "D",
+        "G"
+      ],
+      "persistent_rack_brier": "111848648261923927/116454117323285792",
+      "persistent_rack_support": 48,
+      "persistent_evidence_probability": "60325709/338688000",
+      "persistent_true_type_probability": "21684472/60325709"
+    },
+    {
+      "seed": 8400076,
+      "pool_index": 1,
+      "true_type": "PAIR_RETENTION",
+      "observed_exchanges": [
+        [
+          "A"
+        ],
+        [
+          "A"
+        ]
+      ],
+      "true_current_rack": [
+        "C",
+        "D",
+        "G"
+      ],
+      "reset_rack_brier": "413961471344217883/431976149794619168",
+      "reset_rack_support": 48,
+      "reset_evidence_probability": "116186293/677376000"
+    },
+    {
+      "seed": 8400077,
+      "pool_index": 1,
+      "true_type": "PAIR_RETENTION",
+      "observed_exchanges": [
+        [
+          "A"
+        ],
+        [
+          "A"
+        ]
+      ],
+      "true_current_rack": [
+        "A",
+        "B",
+        "E"
+      ],
+      "persistent_rack_brier": "114933095006614519/116454117323285792",
+      "persistent_rack_support": 48,
+      "persistent_evidence_probability": "60325709/338688000",
+      "persistent_true_type_probability": "21684472/60325709"
+    },
+    {
+      "seed": 8400077,
+      "pool_index": 1,
+      "true_type": "PAIR_RETENTION",
+      "observed_exchanges": [
+        [
+          "A"
+        ],
+        [
+          "A"
+        ]
+      ],
+      "true_current_rack": [
+        "A",
+        "B",
+        "E"
+      ],
+      "reset_rack_brier": "426949399793269051/431976149794619168",
+      "reset_rack_support": 48,
+      "reset_evidence_probability": "116186293/677376000"
+    },
+    {
+      "seed": 8400078,
+      "pool_index": 1,
+      "true_type": "PAIR_RETENTION",
+      "observed_exchanges": [
+        [
+          "B"
+        ],
+        [
+          "C"
+        ]
+      ],
+      "true_current_rack": [
+        "C",
+        "E",
+        "F"
+      ],
+      "persistent_rack_brier": "4752212397035/4951799869696",
+      "persistent_rack_support": 48,
+      "persistent_evidence_probability": "139079/4704000",
+      "persistent_true_type_probability": "68647/139079"
+    },
+    {
+      "seed": 8400078,
+      "pool_index": 1,
+      "true_type": "PAIR_RETENTION",
+      "observed_exchanges": [
+        [
+          "B"
+        ],
+        [
+          "C"
+        ]
+      ],
+      "true_current_rack": [
+        "C",
+        "E",
+        "F"
+      ],
+      "reset_rack_brier": "154798658553895/161613446867072",
+      "reset_rack_support": 48,
+      "reset_evidence_probability": "1123657/37632000"
+    },
+    {
+      "seed": 8400079,
+      "pool_index": 1,
+      "true_type": "PAIR_RETENTION",
+      "observed_exchanges": [
+        [
+          "A"
+        ],
+        [
+          "C",
+          "D"
+        ]
+      ],
+      "true_current_rack": [
+        "A",
+        "C",
+        "C"
+      ],
+      "persistent_rack_brier": "999228756631/1000473022152",
+      "persistent_rack_support": 48,
+      "persistent_evidence_probability": "39293/12544000",
+      "persistent_true_type_probability": "18964/39293"
+    },
+    {
+      "seed": 8400079,
+      "pool_index": 1,
+      "true_type": "PAIR_RETENTION",
+      "observed_exchanges": [
+        [
+          "A"
+        ],
+        [
+          "C",
+          "D"
+        ]
+      ],
+      "true_current_rack": [
+        "A",
+        "C",
+        "C"
+      ],
+      "reset_rack_brier": "999228756631/1000473022152",
+      "reset_rack_support": 48,
+      "reset_evidence_probability": "39293/12544000"
+    },
+    {
+      "seed": 8400080,
+      "pool_index": 1,
+      "true_type": "PAIR_RETENTION",
+      "observed_exchanges": [
+        [
+          "A"
+        ],
+        [
+          "A"
+        ]
+      ],
+      "true_current_rack": [
+        "D",
+        "F",
+        "G"
+      ],
+      "persistent_rack_brier": "115710063112616887/116454117323285792",
+      "persistent_rack_support": 48,
+      "persistent_evidence_probability": "60325709/338688000",
+      "persistent_true_type_probability": "21684472/60325709"
+    },
+    {
+      "seed": 8400080,
+      "pool_index": 1,
+      "true_type": "PAIR_RETENTION",
+      "observed_exchanges": [
+        [
+          "A"
+        ],
+        [
+          "A"
+        ]
+      ],
+      "true_current_rack": [
+        "D",
+        "F",
+        "G"
+      ],
+      "reset_rack_brier": "428835510445429723/431976149794619168",
+      "reset_rack_support": 48,
+      "reset_evidence_probability": "116186293/677376000"
+    },
+    {
+      "seed": 8400081,
+      "pool_index": 1,
+      "true_type": "PAIR_RETENTION",
+      "observed_exchanges": [
+        [
+          "G"
+        ],
+        [
+          "D"
+        ]
+      ],
+      "true_current_rack": [
+        "A",
+        "A",
+        "A"
+      ],
+      "persistent_rack_brier": "30425563913/33160335392",
+      "persistent_rack_support": 48,
+      "persistent_evidence_probability": "32191/18816000",
+      "persistent_true_type_probability": "59281/64382"
+    },
+    {
+      "seed": 8400081,
+      "pool_index": 1,
+      "true_type": "PAIR_RETENTION",
+      "observed_exchanges": [
+        [
+          "G"
+        ],
+        [
+          "D"
+        ]
+      ],
+      "true_current_rack": [
+        "A",
+        "A",
+        "A"
+      ],
+      "reset_rack_brier": "52848164927/57343943168",
+      "reset_rack_support": 48,
+      "reset_evidence_probability": "10583/9408000"
+    },
+    {
+      "seed": 8400082,
+      "pool_index": 1,
+      "true_type": "PAIR_RETENTION",
+      "observed_exchanges": [
+        [
+          "C"
+        ],
+        [
+          "A"
+        ]
+      ],
+      "true_current_rack": [
+        "A",
+        "D",
+        "E"
+      ],
+      "persistent_rack_brier": "23499994026751/24595797461792",
+      "persistent_rack_support": 48,
+      "persistent_evidence_probability": "876709/18816000",
+      "persistent_true_type_probability": "343487/876709"
+    },
+    {
+      "seed": 8400082,
+      "pool_index": 1,
+      "true_type": "PAIR_RETENTION",
+      "observed_exchanges": [
+        [
+          "C"
+        ],
+        [
+          "A"
+        ]
+      ],
+      "true_current_rack": [
+        "A",
+        "D",
+        "E"
+      ],
+      "reset_rack_brier": "473029634354341/495951387191072",
+      "reset_rack_support": 48,
+      "reset_evidence_probability": "3936811/75264000"
+    },
+    {
+      "seed": 8400083,
+      "pool_index": 1,
+      "true_type": "PAIR_RETENTION",
+      "observed_exchanges": [
+        [
+          "E"
+        ],
+        [
+          "F"
+        ]
+      ],
+      "true_current_rack": [
+        "A",
+        "A",
+        "B"
+      ],
+      "persistent_rack_brier": "8369097947/9121142048",
+      "persistent_rack_support": 48,
+      "persistent_evidence_probability": "16883/9408000",
+      "persistent_true_type_probability": "15214/16883"
+    },
+    {
+      "seed": 8400083,
+      "pool_index": 1,
+      "true_type": "PAIR_RETENTION",
+      "observed_exchanges": [
+        [
+          "E"
+        ],
+        [
+          "F"
+        ]
+      ],
+      "true_current_rack": [
+        "A",
+        "A",
+        "B"
+      ],
+      "reset_rack_brier": "61065938927/66195594368",
+      "reset_rack_support": 48,
+      "reset_evidence_probability": "22741/18816000"
+    },
+    {
+      "seed": 8400084,
+      "pool_index": 1,
+      "true_type": "PAIR_RETENTION",
+      "observed_exchanges": [
+        [
+          "G"
+        ],
+        [
+          "C"
+        ]
+      ],
+      "true_current_rack": [
+        "A",
+        "A",
+        "B"
+      ],
+      "persistent_rack_brier": "16607325349/18190456384",
+      "persistent_rack_support": 48,
+      "persistent_evidence_probability": "16859/4704000",
+      "persistent_true_type_probability": "26099/33718"
+    },
+    {
+      "seed": 8400084,
+      "pool_index": 1,
+      "true_type": "PAIR_RETENTION",
+      "observed_exchanges": [
+        [
+          "G"
+        ],
+        [
+          "C"
+        ]
+      ],
+      "true_current_rack": [
+        "A",
+        "A",
+        "B"
+      ],
+      "reset_rack_brier": "2602323952247/2724599629952",
+      "reset_rack_support": 48,
+      "reset_evidence_probability": "145897/37632000"
+    },
+    {
+      "seed": 8400085,
+      "pool_index": 1,
+      "true_type": "PAIR_RETENTION",
+      "observed_exchanges": [
+        [
+          "B"
+        ],
+        [
+          "B"
+        ]
+      ],
+      "true_current_rack": [
+        "A",
+        "A",
+        "B"
+      ],
+      "persistent_rack_brier": "153289631501/152156165184",
+      "persistent_rack_support": 48,
+      "persistent_evidence_probability": "16253/1568000",
+      "persistent_true_type_probability": "36671/65012"
+    },
+    {
+      "seed": 8400085,
+      "pool_index": 1,
+      "true_type": "PAIR_RETENTION",
+      "observed_exchanges": [
+        [
+          "B"
+        ],
+        [
+          "B"
+        ]
+      ],
+      "true_current_rack": [
+        "A",
+        "A",
+        "B"
+      ],
+      "reset_rack_brier": "53240473829/52217905536",
+      "reset_rack_support": 48,
+      "reset_evidence_probability": "61337/6272000"
+    },
+    {
+      "seed": 8400086,
+      "pool_index": 1,
+      "true_type": "PAIR_RETENTION",
+      "observed_exchanges": [
+        [
+          "C"
+        ],
+        [
+          "B"
+        ]
+      ],
+      "true_current_rack": [
+        "A",
+        "F",
+        "G"
+      ],
+      "persistent_rack_brier": "1078197719315/1128506785344",
+      "persistent_rack_support": 48,
+      "persistent_evidence_probability": "44263/3136000",
+      "persistent_true_type_probability": "43073/88526"
+    },
+    {
+      "seed": 8400086,
+      "pool_index": 1,
+      "true_type": "PAIR_RETENTION",
+      "observed_exchanges": [
+        [
+          "C"
+        ],
+        [
+          "B"
+        ]
+      ],
+      "true_current_rack": [
+        "A",
+        "F",
+        "G"
+      ],
+      "reset_rack_brier": "30906645414055/32461620895008",
+      "reset_rack_support": 48,
+      "reset_evidence_probability": "335729/25088000"
+    },
+    {
+      "seed": 8400087,
+      "pool_index": 1,
+      "true_type": "PAIR_RETENTION",
+      "observed_exchanges": [
+        [
+          "F"
+        ],
+        [
+          "A"
+        ]
+      ],
+      "true_current_rack": [
+        "B",
+        "C",
+        "E"
+      ],
+      "persistent_rack_brier": "2733577796431/2798921216288",
+      "persistent_rack_support": 48,
+      "persistent_evidence_probability": "295747/37632000",
+      "persistent_true_type_probability": "177116/295747"
+    },
+    {
+      "seed": 8400087,
+      "pool_index": 1,
+      "true_type": "PAIR_RETENTION",
+      "observed_exchanges": [
+        [
+          "F"
+        ],
+        [
+          "A"
+        ]
+      ],
+      "true_current_rack": [
+        "B",
+        "C",
+        "E"
+      ],
+      "reset_rack_brier": "19805521616149/19968368740352",
+      "reset_rack_support": 48,
+      "reset_evidence_probability": "98743/9408000"
+    },
+    {
+      "seed": 8400088,
+      "pool_index": 1,
+      "true_type": "PAIR_RETENTION",
+      "observed_exchanges": [
+        [
+          "A"
+        ],
+        [
+          "A"
+        ]
+      ],
+      "true_current_rack": [
+        "A",
+        "B",
+        "C"
+      ],
+      "persistent_rack_brier": "110294712049919191/116454117323285792",
+      "persistent_rack_support": 48,
+      "persistent_evidence_probability": "60325709/338688000",
+      "persistent_true_type_probability": "21684472/60325709"
+    },
+    {
+      "seed": 8400088,
+      "pool_index": 1,
+      "true_type": "PAIR_RETENTION",
+      "observed_exchanges": [
+        [
+          "A"
+        ],
+        [
+          "A"
+        ]
+      ],
+      "true_current_rack": [
+        "A",
+        "B",
+        "C"
+      ],
+      "reset_rack_brier": "410189250039896539/431976149794619168",
+      "reset_rack_support": 48,
+      "reset_evidence_probability": "116186293/677376000"
+    },
+    {
+      "seed": 8400089,
+      "pool_index": 1,
+      "true_type": "PAIR_RETENTION",
+      "observed_exchanges": [
+        [
+          "A"
+        ],
+        [
+          "C"
+        ]
+      ],
+      "true_current_rack": [
+        "B",
+        "F",
+        "G"
+      ],
+      "persistent_rack_brier": "823916917994647/822543496373792",
+      "persistent_rack_support": 48,
+      "persistent_evidence_probability": "5069959/56448000",
+      "persistent_true_type_probability": "2213627/5069959"
+    },
+    {
+      "seed": 8400089,
+      "pool_index": 1,
+      "true_type": "PAIR_RETENTION",
+      "observed_exchanges": [
+        [
+          "A"
+        ],
+        [
+          "C"
+        ]
+      ],
+      "true_current_rack": [
+        "B",
+        "F",
+        "G"
+      ],
+      "reset_rack_brier": "14497288129716877/14480052569324672",
+      "reset_rack_support": 48,
+      "reset_evidence_probability": "10636043/112896000"
+    },
+    {
+      "seed": 8400090,
+      "pool_index": 1,
+      "true_type": "PAIR_RETENTION",
+      "observed_exchanges": [
+        [
+          "A"
+        ],
+        [
+          "A"
+        ]
+      ],
+      "true_current_rack": [
+        "C",
+        "D",
+        "G"
+      ],
+      "persistent_rack_brier": "111848648261923927/116454117323285792",
+      "persistent_rack_support": 48,
+      "persistent_evidence_probability": "60325709/338688000",
+      "persistent_true_type_probability": "21684472/60325709"
+    },
+    {
+      "seed": 8400090,
+      "pool_index": 1,
+      "true_type": "PAIR_RETENTION",
+      "observed_exchanges": [
+        [
+          "A"
+        ],
+        [
+          "A"
+        ]
+      ],
+      "true_current_rack": [
+        "C",
+        "D",
+        "G"
+      ],
+      "reset_rack_brier": "413961471344217883/431976149794619168",
+      "reset_rack_support": 48,
+      "reset_evidence_probability": "116186293/677376000"
+    },
+    {
+      "seed": 8400091,
+      "pool_index": 1,
+      "true_type": "PAIR_RETENTION",
+      "observed_exchanges": [
+        [
+          "B"
+        ],
+        [
+          "C"
+        ]
+      ],
+      "true_current_rack": [
+        "A",
+        "E",
+        "G"
+      ],
+      "persistent_rack_brier": "4636382955307/4951799869696",
+      "persistent_rack_support": 48,
+      "persistent_evidence_probability": "139079/4704000",
+      "persistent_true_type_probability": "68647/139079"
+    },
+    {
+      "seed": 8400091,
+      "pool_index": 1,
+      "true_type": "PAIR_RETENTION",
+      "observed_exchanges": [
+        [
+          "B"
+        ],
+        [
+          "C"
+        ]
+      ],
+      "true_current_rack": [
+        "A",
+        "E",
+        "G"
+      ],
+      "reset_rack_brier": "151451814716999/161613446867072",
+      "reset_rack_support": 48,
+      "reset_evidence_probability": "1123657/37632000"
+    },
+    {
+      "seed": 8400092,
+      "pool_index": 1,
+      "true_type": "PAIR_RETENTION",
+      "observed_exchanges": [
+        [
+          "C"
+        ],
+        [
+          "A",
+          "F"
+        ]
+      ],
+      "true_current_rack": [
+        "A",
+        "E",
+        "G"
+      ],
+      "persistent_rack_brier": "8996296217/9510930576",
+      "persistent_rack_support": 48,
+      "persistent_evidence_probability": "387/448000",
+      "persistent_true_type_probability": "67/129"
+    },
+    {
+      "seed": 8400092,
+      "pool_index": 1,
+      "true_type": "PAIR_RETENTION",
+      "observed_exchanges": [
+        [
+          "C"
+        ],
+        [
+          "A",
+          "F"
+        ]
+      ],
+      "true_current_rack": [
+        "A",
+        "E",
+        "G"
+      ],
+      "reset_rack_brier": "8996296217/9510930576",
+      "reset_rack_support": 48,
+      "reset_evidence_probability": "387/448000"
+    },
+    {
+      "seed": 8400093,
+      "pool_index": 1,
+      "true_type": "PAIR_RETENTION",
+      "observed_exchanges": [
+        [
+          "A"
+        ],
+        [
+          "C"
+        ]
+      ],
+      "true_current_rack": [
+        "C",
+        "E",
+        "G"
+      ],
+      "persistent_rack_brier": "789695424818743/822543496373792",
+      "persistent_rack_support": 48,
+      "persistent_evidence_probability": "5069959/56448000",
+      "persistent_true_type_probability": "2213627/5069959"
+    },
+    {
+      "seed": 8400093,
+      "pool_index": 1,
+      "true_type": "PAIR_RETENTION",
+      "observed_exchanges": [
+        [
+          "A"
+        ],
+        [
+          "C"
+        ]
+      ],
+      "true_current_rack": [
+        "C",
+        "E",
+        "G"
+      ],
+      "reset_rack_brier": "13889182496704813/14480052569324672",
+      "reset_rack_support": 48,
+      "reset_evidence_probability": "10636043/112896000"
+    },
+    {
+      "seed": 8400094,
+      "pool_index": 1,
+      "true_type": "PAIR_RETENTION",
+      "observed_exchanges": [
+        [
+          "A"
+        ],
+        [
+          "C"
+        ]
+      ],
+      "true_current_rack": [
+        "E",
+        "F",
+        "G"
+      ],
+      "persistent_rack_brier": "773322783141847/822543496373792",
+      "persistent_rack_support": 48,
+      "persistent_evidence_probability": "5069959/56448000",
+      "persistent_true_type_probability": "2213627/5069959"
+    },
+    {
+      "seed": 8400094,
+      "pool_index": 1,
+      "true_type": "PAIR_RETENTION",
+      "observed_exchanges": [
+        [
+          "A"
+        ],
+        [
+          "C"
+        ]
+      ],
+      "true_current_rack": [
+        "E",
+        "F",
+        "G"
+      ],
+      "reset_rack_brier": "13648174527272077/14480052569324672",
+      "reset_rack_support": 48,
+      "reset_evidence_probability": "10636043/112896000"
+    },
+    {
+      "seed": 8400095,
+      "pool_index": 1,
+      "true_type": "PAIR_RETENTION",
+      "observed_exchanges": [
+        [
+          "A",
+          "E"
+        ],
+        [
+          "A"
+        ]
+      ],
+      "true_current_rack": [
+        "C",
+        "E",
+        "F"
+      ],
+      "persistent_rack_brier": "8252569822999/8461675220000",
+      "persistent_rack_support": 48,
+      "persistent_evidence_probability": "20569/6773760",
+      "persistent_true_type_probability": "46666/102845"
+    },
+    {
+      "seed": 8400095,
+      "pool_index": 1,
+      "true_type": "PAIR_RETENTION",
+      "observed_exchanges": [
+        [
+          "A",
+          "E"
+        ],
+        [
+          "A"
+        ]
+      ],
+      "true_current_rack": [
+        "C",
+        "E",
+        "F"
+      ],
+      "reset_rack_brier": "8252569822999/8461675220000",
+      "reset_rack_support": 48,
+      "reset_evidence_probability": "20569/6773760"
+    },
+    {
+      "seed": 8400096,
+      "pool_index": 1,
+      "true_type": "PAIR_RETENTION",
+      "observed_exchanges": [
+        [
+          "A"
+        ],
+        [
+          "D"
+        ]
+      ],
+      "true_current_rack": [
+        "B",
+        "F",
+        "G"
+      ],
+      "persistent_rack_brier": "275410456500775/278138565519392",
+      "persistent_rack_support": 48,
+      "persistent_evidence_probability": "2948191/112896000",
+      "persistent_true_type_probability": "1624298/2948191"
+    },
+    {
+      "seed": 8400096,
+      "pool_index": 1,
+      "true_type": "PAIR_RETENTION",
+      "observed_exchanges": [
+        [
+          "A"
+        ],
+        [
+          "D"
+        ]
+      ],
+      "true_current_rack": [
+        "B",
+        "F",
+        "G"
+      ],
+      "reset_rack_brier": "1138004633842675/1150313705550368",
+      "reset_rack_support": 48,
+      "reset_evidence_probability": "5995607/225792000"
+    },
+    {
+      "seed": 8400097,
+      "pool_index": 2,
+      "true_type": "DIVERSITY",
+      "observed_exchanges": [
+        [
+          "B"
+        ],
+        [
+          "B"
+        ]
+      ],
+      "true_current_rack": [
+        "C",
+        "D",
+        "E"
+      ],
+      "persistent_rack_brier": "482671757/490329600",
+      "persistent_rack_support": 120,
+      "persistent_evidence_probability": "113/6272",
+      "persistent_true_type_probability": "1/2"
+    },
+    {
+      "seed": 8400097,
+      "pool_index": 2,
+      "true_type": "DIVERSITY",
+      "observed_exchanges": [
+        [
+          "B"
+        ],
+        [
+          "B"
+        ]
+      ],
+      "true_current_rack": [
+        "C",
+        "D",
+        "E"
+      ],
+      "reset_rack_brier": "482671757/490329600",
+      "reset_rack_support": 120,
+      "reset_evidence_probability": "113/6272"
+    },
+    {
+      "seed": 8400098,
+      "pool_index": 2,
+      "true_type": "DIVERSITY",
+      "observed_exchanges": [
+        [
+          "B"
+        ],
+        [
+          "F"
+        ]
+      ],
+      "true_current_rack": [
+        "E",
+        "I",
+        "J"
+      ],
+      "persistent_rack_brier": "1584895147/1608010000",
+      "persistent_rack_support": 120,
+      "persistent_evidence_probability": "2005/150528",
+      "persistent_true_type_probability": "1/2"
+    },
+    {
+      "seed": 8400098,
+      "pool_index": 2,
+      "true_type": "DIVERSITY",
+      "observed_exchanges": [
+        [
+          "B"
+        ],
+        [
+          "F"
+        ]
+      ],
+      "true_current_rack": [
+        "E",
+        "I",
+        "J"
+      ],
+      "reset_rack_brier": "1584895147/1608010000",
+      "reset_rack_support": 120,
+      "reset_evidence_probability": "2005/150528"
+    },
+    {
+      "seed": 8400099,
+      "pool_index": 2,
+      "true_type": "DIVERSITY",
+      "observed_exchanges": [
+        [
+          "C",
+          "G"
+        ],
+        [
+          "H"
+        ]
+      ],
+      "true_current_rack": [
+        "B",
+        "D",
+        "J"
+      ],
+      "persistent_rack_brier": "780079/768800",
+      "persistent_rack_support": 120,
+      "persistent_evidence_probability": "31/677376",
+      "persistent_true_type_probability": "1/2"
+    },
+    {
+      "seed": 8400099,
+      "pool_index": 2,
+      "true_type": "DIVERSITY",
+      "observed_exchanges": [
+        [
+          "C",
+          "G"
+        ],
+        [
+          "H"
+        ]
+      ],
+      "true_current_rack": [
+        "B",
+        "D",
+        "J"
+      ],
+      "reset_rack_brier": "780079/768800",
+      "reset_rack_support": 120,
+      "reset_evidence_probability": "31/677376"
+    },
+    {
+      "seed": 8400100,
+      "pool_index": 2,
+      "true_type": "DIVERSITY",
+      "observed_exchanges": [
+        [
+          "B"
+        ],
+        [
+          "A"
+        ]
+      ],
+      "true_current_rack": [
+        "D",
+        "E",
+        "I"
+      ],
+      "persistent_rack_brier": "3641951/3699200",
+      "persistent_rack_support": 120,
+      "persistent_evidence_probability": "187/9408",
+      "persistent_true_type_probability": "1/2"
+    },
+    {
+      "seed": 8400100,
+      "pool_index": 2,
+      "true_type": "DIVERSITY",
+      "observed_exchanges": [
+        [
+          "B"
+        ],
+        [
+          "A"
+        ]
+      ],
+      "true_current_rack": [
+        "D",
+        "E",
+        "I"
+      ],
+      "reset_rack_brier": "3641951/3699200",
+      "reset_rack_support": 120,
+      "reset_evidence_probability": "187/9408"
+    },
+    {
+      "seed": 8400101,
+      "pool_index": 2,
+      "true_type": "DIVERSITY",
+      "observed_exchanges": [
+        [
+          "C"
+        ],
+        [
+          "F",
+          "H"
+        ]
+      ],
+      "true_current_rack": [
+        "B",
+        "E",
+        "H"
+      ],
+      "persistent_rack_brier": "717721/720000",
+      "persistent_rack_support": 120,
+      "persistent_evidence_probability": "5/9408",
+      "persistent_true_type_probability": "1/2"
+    },
+    {
+      "seed": 8400101,
+      "pool_index": 2,
+      "true_type": "DIVERSITY",
+      "observed_exchanges": [
+        [
+          "C"
+        ],
+        [
+          "F",
+          "H"
+        ]
+      ],
+      "true_current_rack": [
+        "B",
+        "E",
+        "H"
+      ],
+      "reset_rack_brier": "717721/720000",
+      "reset_rack_support": 120,
+      "reset_evidence_probability": "5/9408"
+    },
+    {
+      "seed": 8400102,
+      "pool_index": 2,
+      "true_type": "DIVERSITY",
+      "observed_exchanges": [
+        [
+          "D"
+        ],
+        [
+          "F",
+          "H",
+          "I"
+        ]
+      ],
+      "true_current_rack": [
+        "A",
+        "F",
+        "H"
+      ],
+      "persistent_rack_brier": "119/120",
+      "persistent_rack_support": 120,
+      "persistent_evidence_probability": "11/125440",
+      "persistent_true_type_probability": "1/2"
+    },
+    {
+      "seed": 8400102,
+      "pool_index": 2,
+      "true_type": "DIVERSITY",
+      "observed_exchanges": [
+        [
+          "D"
+        ],
+        [
+          "F",
+          "H",
+          "I"
+        ]
+      ],
+      "true_current_rack": [
+        "A",
+        "F",
+        "H"
+      ],
+      "reset_rack_brier": "119/120",
+      "reset_rack_support": 120,
+      "reset_evidence_probability": "11/125440"
+    },
+    {
+      "seed": 8400103,
+      "pool_index": 2,
+      "true_type": "DIVERSITY",
+      "observed_exchanges": [
+        [
+          "E",
+          "J"
+        ],
+        [
+          "C"
+        ]
+      ],
+      "true_current_rack": [
+        "F",
+        "G",
+        "I"
+      ],
+      "persistent_rack_brier": "42011983/43282208",
+      "persistent_rack_support": 120,
+      "persistent_evidence_probability": "1163/3386880",
+      "persistent_true_type_probability": "1/2"
+    },
+    {
+      "seed": 8400103,
+      "pool_index": 2,
+      "true_type": "DIVERSITY",
+      "observed_exchanges": [
+        [
+          "E",
+          "J"
+        ],
+        [
+          "C"
+        ]
+      ],
+      "true_current_rack": [
+        "F",
+        "G",
+        "I"
+      ],
+      "reset_rack_brier": "42011983/43282208",
+      "reset_rack_support": 120,
+      "reset_evidence_probability": "1163/3386880"
+    },
+    {
+      "seed": 8400104,
+      "pool_index": 2,
+      "true_type": "DIVERSITY",
+      "observed_exchanges": [
+        [
+          "B"
+        ],
+        [
+          "C",
+          "H"
+        ]
+      ],
+      "true_current_rack": [
+        "B",
+        "E",
+        "F"
+      ],
+      "persistent_rack_brier": "401627/405756",
+      "persistent_rack_support": 120,
+      "persistent_evidence_probability": "221/376320",
+      "persistent_true_type_probability": "1/2"
+    },
+    {
+      "seed": 8400104,
+      "pool_index": 2,
+      "true_type": "DIVERSITY",
+      "observed_exchanges": [
+        [
+          "B"
+        ],
+        [
+          "C",
+          "H"
+        ]
+      ],
+      "true_current_rack": [
+        "B",
+        "E",
+        "F"
+      ],
+      "reset_rack_brier": "401627/405756",
+      "reset_rack_support": 120,
+      "reset_evidence_probability": "221/376320"
+    },
+    {
+      "seed": 8400105,
+      "pool_index": 2,
+      "true_type": "DIVERSITY",
+      "observed_exchanges": [
+        [
+          "A",
+          "C",
+          "J"
+        ],
+        [
+          "G"
+        ]
+      ],
+      "true_current_rack": [
+        "G",
+        "I",
+        "J"
+      ],
+      "persistent_rack_brier": "33845/34848",
+      "persistent_rack_support": 120,
+      "persistent_evidence_probability": "11/1254400",
+      "persistent_true_type_probability": "1/2"
+    },
+    {
+      "seed": 8400105,
+      "pool_index": 2,
+      "true_type": "DIVERSITY",
+      "observed_exchanges": [
+        [
+          "A",
+          "C",
+          "J"
+        ],
+        [
+          "G"
+        ]
+      ],
+      "true_current_rack": [
+        "G",
+        "I",
+        "J"
+      ],
+      "reset_rack_brier": "33845/34848",
+      "reset_rack_support": 120,
+      "reset_evidence_probability": "11/1254400"
+    },
+    {
+      "seed": 8400106,
+      "pool_index": 2,
+      "true_type": "DIVERSITY",
+      "observed_exchanges": [
+        [
+          "A"
+        ],
+        [
+          "B"
+        ]
+      ],
+      "true_current_rack": [
+        "A",
+        "E",
+        "J"
+      ],
+      "persistent_rack_brier": "27611331/27557888",
+      "persistent_rack_support": 120,
+      "persistent_evidence_probability": "319/5880",
+      "persistent_true_type_probability": "1/2"
+    },
+    {
+      "seed": 8400106,
+      "pool_index": 2,
+      "true_type": "DIVERSITY",
+      "observed_exchanges": [
+        [
+          "A"
+        ],
+        [
+          "B"
+        ]
+      ],
+      "true_current_rack": [
+        "A",
+        "E",
+        "J"
+      ],
+      "reset_rack_brier": "27611331/27557888",
+      "reset_rack_support": 120,
+      "reset_evidence_probability": "319/5880"
+    },
+    {
+      "seed": 8400107,
+      "pool_index": 2,
+      "true_type": "DIVERSITY",
+      "observed_exchanges": [
+        [
+          "H"
+        ],
+        [
+          "A"
+        ]
+      ],
+      "true_current_rack": [
+        "E",
+        "G",
+        "I"
+      ],
+      "persistent_rack_brier": "203143/204304",
+      "persistent_rack_support": 120,
+      "persistent_evidence_probability": "1243/376320",
+      "persistent_true_type_probability": "1/2"
+    },
+    {
+      "seed": 8400107,
+      "pool_index": 2,
+      "true_type": "DIVERSITY",
+      "observed_exchanges": [
+        [
+          "H"
+        ],
+        [
+          "A"
+        ]
+      ],
+      "true_current_rack": [
+        "E",
+        "G",
+        "I"
+      ],
+      "reset_rack_brier": "203143/204304",
+      "reset_rack_support": 120,
+      "reset_evidence_probability": "1243/376320"
+    },
+    {
+      "seed": 8400108,
+      "pool_index": 2,
+      "true_type": "DIVERSITY",
+      "observed_exchanges": [
+        [
+          "C",
+          "F"
+        ],
+        [
+          "B",
+          "H"
+        ]
+      ],
+      "true_current_rack": [
+        "E",
+        "F",
+        "J"
+      ],
+      "persistent_rack_brier": "77525/78408",
+      "persistent_rack_support": 120,
+      "persistent_evidence_probability": "11/1693440",
+      "persistent_true_type_probability": "1/2"
+    },
+    {
+      "seed": 8400108,
+      "pool_index": 2,
+      "true_type": "DIVERSITY",
+      "observed_exchanges": [
+        [
+          "C",
+          "F"
+        ],
+        [
+          "B",
+          "H"
+        ]
+      ],
+      "true_current_rack": [
+        "E",
+        "F",
+        "J"
+      ],
+      "reset_rack_brier": "77525/78408",
+      "reset_rack_support": 120,
+      "reset_evidence_probability": "11/1693440"
+    },
+    {
+      "seed": 8400109,
+      "pool_index": 2,
+      "true_type": "DIVERSITY",
+      "observed_exchanges": [
+        [
+          "C"
+        ],
+        [
+          "A"
+        ]
+      ],
+      "true_current_rack": [
+        "E",
+        "F",
+        "J"
+      ],
+      "persistent_rack_brier": "8897279/9090848",
+      "persistent_rack_support": 120,
+      "persistent_evidence_probability": "5863/376320",
+      "persistent_true_type_probability": "1/2"
+    },
+    {
+      "seed": 8400109,
+      "pool_index": 2,
+      "true_type": "DIVERSITY",
+      "observed_exchanges": [
+        [
+          "C"
+        ],
+        [
+          "A"
+        ]
+      ],
+      "true_current_rack": [
+        "E",
+        "F",
+        "J"
+      ],
+      "reset_rack_brier": "8897279/9090848",
+      "reset_rack_support": 120,
+      "reset_evidence_probability": "5863/376320"
+    },
+    {
+      "seed": 8400110,
+      "pool_index": 2,
+      "true_type": "DIVERSITY",
+      "observed_exchanges": [
+        [
+          "B"
+        ],
+        [
+          "J"
+        ]
+      ],
+      "true_current_rack": [
+        "A",
+        "B",
+        "C"
+      ],
+      "persistent_rack_brier": "46912983/46730896",
+      "persistent_rack_support": 120,
+      "persistent_evidence_probability": "1709/752640",
+      "persistent_true_type_probability": "1/2"
+    },
+    {
+      "seed": 8400110,
+      "pool_index": 2,
+      "true_type": "DIVERSITY",
+      "observed_exchanges": [
+        [
+          "B"
+        ],
+        [
+          "J"
+        ]
+      ],
+      "true_current_rack": [
+        "A",
+        "B",
+        "C"
+      ],
+      "reset_rack_brier": "46912983/46730896",
+      "reset_rack_support": 120,
+      "reset_evidence_probability": "1709/752640"
+    },
+    {
+      "seed": 8400111,
+      "pool_index": 2,
+      "true_type": "DIVERSITY",
+      "observed_exchanges": [
+        [
+          "A"
+        ],
+        [
+          "B"
+        ]
+      ],
+      "true_current_rack": [
+        "F",
+        "G",
+        "I"
+      ],
+      "persistent_rack_brier": "27128771/27557888",
+      "persistent_rack_support": 120,
+      "persistent_evidence_probability": "319/5880",
+      "persistent_true_type_probability": "1/2"
+    },
+    {
+      "seed": 8400111,
+      "pool_index": 2,
+      "true_type": "DIVERSITY",
+      "observed_exchanges": [
+        [
+          "A"
+        ],
+        [
+          "B"
+        ]
+      ],
+      "true_current_rack": [
+        "F",
+        "G",
+        "I"
+      ],
+      "reset_rack_brier": "27128771/27557888",
+      "reset_rack_support": 120,
+      "reset_evidence_probability": "319/5880"
+    },
+    {
+      "seed": 8400112,
+      "pool_index": 2,
+      "true_type": "DIVERSITY",
+      "observed_exchanges": [
+        [
+          "D"
+        ],
+        [
+          "I"
+        ]
+      ],
+      "true_current_rack": [
+        "E",
+        "G",
+        "I"
+      ],
+      "persistent_rack_brier": "20822605/20866624",
+      "persistent_rack_support": 120,
+      "persistent_evidence_probability": "571/376320",
+      "persistent_true_type_probability": "1/2"
+    },
+    {
+      "seed": 8400112,
+      "pool_index": 2,
+      "true_type": "DIVERSITY",
+      "observed_exchanges": [
+        [
+          "D"
+        ],
+        [
+          "I"
+        ]
+      ],
+      "true_current_rack": [
+        "E",
+        "G",
+        "I"
+      ],
+      "reset_rack_brier": "20822605/20866624",
+      "reset_rack_support": 120,
+      "reset_evidence_probability": "571/376320"
+    },
+    {
+      "seed": 8400113,
+      "pool_index": 2,
+      "true_type": "DIVERSITY",
+      "observed_exchanges": [
+        [
+          "A"
+        ],
+        [
+          "B"
+        ]
+      ],
+      "true_current_rack": [
+        "A",
+        "G",
+        "J"
+      ],
+      "persistent_rack_brier": "27611331/27557888",
+      "persistent_rack_support": 120,
+      "persistent_evidence_probability": "319/5880",
+      "persistent_true_type_probability": "1/2"
+    },
+    {
+      "seed": 8400113,
+      "pool_index": 2,
+      "true_type": "DIVERSITY",
+      "observed_exchanges": [
+        [
+          "A"
+        ],
+        [
+          "B"
+        ]
+      ],
+      "true_current_rack": [
+        "A",
+        "G",
+        "J"
+      ],
+      "reset_rack_brier": "27611331/27557888",
+      "reset_rack_support": 120,
+      "reset_evidence_probability": "319/5880"
+    },
+    {
+      "seed": 8400114,
+      "pool_index": 2,
+      "true_type": "DIVERSITY",
+      "observed_exchanges": [
+        [
+          "A"
+        ],
+        [
+          "C"
+        ]
+      ],
+      "true_current_rack": [
+        "G",
+        "H",
+        "I"
+      ],
+      "persistent_rack_brier": "12532951/12814240",
+      "persistent_rack_support": 120,
+      "persistent_evidence_probability": "3113/75264",
+      "persistent_true_type_probability": "1/2"
+    },
+    {
+      "seed": 8400114,
+      "pool_index": 2,
+      "true_type": "DIVERSITY",
+      "observed_exchanges": [
+        [
+          "A"
+        ],
+        [
+          "C"
+        ]
+      ],
+      "true_current_rack": [
+        "G",
+        "H",
+        "I"
+      ],
+      "reset_rack_brier": "12532951/12814240",
+      "reset_rack_support": 120,
+      "reset_evidence_probability": "3113/75264"
+    },
+    {
+      "seed": 8400115,
+      "pool_index": 2,
+      "true_type": "DIVERSITY",
+      "observed_exchanges": [
+        [
+          "C"
+        ],
+        [
+          "A"
+        ]
+      ],
+      "true_current_rack": [
+        "B",
+        "E",
+        "J"
+      ],
+      "persistent_rack_brier": "9076367/9090848",
+      "persistent_rack_support": 120,
+      "persistent_evidence_probability": "5863/376320",
+      "persistent_true_type_probability": "1/2"
+    },
+    {
+      "seed": 8400115,
+      "pool_index": 2,
+      "true_type": "DIVERSITY",
+      "observed_exchanges": [
+        [
+          "C"
+        ],
+        [
+          "A"
+        ]
+      ],
+      "true_current_rack": [
+        "B",
+        "E",
+        "J"
+      ],
+      "reset_rack_brier": "9076367/9090848",
+      "reset_rack_support": 120,
+      "reset_evidence_probability": "5863/376320"
+    },
+    {
+      "seed": 8400116,
+      "pool_index": 2,
+      "true_type": "DIVERSITY",
+      "observed_exchanges": [
+        [
+          "A"
+        ],
+        [
+          "A"
+        ]
+      ],
+      "true_current_rack": [
+        "B",
+        "E",
+        "F"
+      ],
+      "persistent_rack_brier": "1139/1152",
+      "persistent_rack_support": 120,
+      "persistent_evidence_probability": "363/15680",
+      "persistent_true_type_probability": "1/2"
+    },
+    {
+      "seed": 8400116,
+      "pool_index": 2,
+      "true_type": "DIVERSITY",
+      "observed_exchanges": [
+        [
+          "A"
+        ],
+        [
+          "A"
+        ]
+      ],
+      "true_current_rack": [
+        "B",
+        "E",
+        "F"
+      ],
+      "reset_rack_brier": "1139/1152",
+      "reset_rack_support": 120,
+      "reset_evidence_probability": "363/15680"
+    },
+    {
+      "seed": 8400117,
+      "pool_index": 2,
+      "true_type": "DIVERSITY",
+      "observed_exchanges": [
+        [
+          "B"
+        ],
+        [
+          "F",
+          "J"
+        ]
+      ],
+      "true_current_rack": [
+        "D",
+        "F",
+        "G"
+      ],
+      "persistent_rack_brier": "402749/405756",
+      "persistent_rack_support": 120,
+      "persistent_evidence_probability": "221/376320",
+      "persistent_true_type_probability": "1/2"
+    },
+    {
+      "seed": 8400117,
+      "pool_index": 2,
+      "true_type": "DIVERSITY",
+      "observed_exchanges": [
+        [
+          "B"
+        ],
+        [
+          "F",
+          "J"
+        ]
+      ],
+      "true_current_rack": [
+        "D",
+        "F",
+        "G"
+      ],
+      "reset_rack_brier": "402749/405756",
+      "reset_rack_support": 120,
+      "reset_evidence_probability": "221/376320"
+    },
+    {
+      "seed": 8400118,
+      "pool_index": 2,
+      "true_type": "DIVERSITY",
+      "observed_exchanges": [
+        [
+          "B"
+        ],
+        [
+          "F"
+        ]
+      ],
+      "true_current_rack": [
+        "F",
+        "H",
+        "J"
+      ],
+      "persistent_rack_brier": "1590188347/1608010000",
+      "persistent_rack_support": 120,
+      "persistent_evidence_probability": "2005/150528",
+      "persistent_true_type_probability": "1/2"
+    },
+    {
+      "seed": 8400118,
+      "pool_index": 2,
+      "true_type": "DIVERSITY",
+      "observed_exchanges": [
+        [
+          "B"
+        ],
+        [
+          "F"
+        ]
+      ],
+      "true_current_rack": [
+        "F",
+        "H",
+        "J"
+      ],
+      "reset_rack_brier": "1590188347/1608010000",
+      "reset_rack_support": 120,
+      "reset_evidence_probability": "2005/150528"
+    },
+    {
+      "seed": 8400119,
+      "pool_index": 2,
+      "true_type": "DIVERSITY",
+      "observed_exchanges": [
+        [
+          "B"
+        ],
+        [
+          "E"
+        ]
+      ],
+      "true_current_rack": [
+        "A",
+        "G",
+        "J"
+      ],
+      "persistent_rack_brier": "3861494815/3878300176",
+      "persistent_rack_support": 120,
+      "persistent_evidence_probability": "15569/752640",
+      "persistent_true_type_probability": "1/2"
+    },
+    {
+      "seed": 8400119,
+      "pool_index": 2,
+      "true_type": "DIVERSITY",
+      "observed_exchanges": [
+        [
+          "B"
+        ],
+        [
+          "E"
+        ]
+      ],
+      "true_current_rack": [
+        "A",
+        "G",
+        "J"
+      ],
+      "reset_rack_brier": "3861494815/3878300176",
+      "reset_rack_support": 120,
+      "reset_evidence_probability": "15569/752640"
+    },
+    {
+      "seed": 8400120,
+      "pool_index": 2,
+      "true_type": "DIVERSITY",
+      "observed_exchanges": [
+        [
+          "A"
+        ],
+        [
+          "B"
+        ]
+      ],
+      "true_current_rack": [
+        "C",
+        "I",
+        "J"
+      ],
+      "persistent_rack_brier": "27128771/27557888",
+      "persistent_rack_support": 120,
+      "persistent_evidence_probability": "319/5880",
+      "persistent_true_type_probability": "1/2"
+    },
+    {
+      "seed": 8400120,
+      "pool_index": 2,
+      "true_type": "DIVERSITY",
+      "observed_exchanges": [
+        [
+          "A"
+        ],
+        [
+          "B"
+        ]
+      ],
+      "true_current_rack": [
+        "C",
+        "I",
+        "J"
+      ],
+      "reset_rack_brier": "27128771/27557888",
+      "reset_rack_support": 120,
+      "reset_evidence_probability": "319/5880"
+    },
+    {
+      "seed": 8400121,
+      "pool_index": 2,
+      "true_type": "PAIR_RETENTION",
+      "observed_exchanges": [
+        [
+          "E"
+        ],
+        [
+          "C"
+        ]
+      ],
+      "true_current_rack": [
+        "G",
+        "H",
+        "I"
+      ],
+      "persistent_rack_brier": "1017574235/1070178848",
+      "persistent_rack_support": 120,
+      "persistent_evidence_probability": "5783/752640",
+      "persistent_true_type_probability": "1/2"
+    },
+    {
+      "seed": 8400121,
+      "pool_index": 2,
+      "true_type": "PAIR_RETENTION",
+      "observed_exchanges": [
+        [
+          "E"
+        ],
+        [
+          "C"
+        ]
+      ],
+      "true_current_rack": [
+        "G",
+        "H",
+        "I"
+      ],
+      "reset_rack_brier": "1017574235/1070178848",
+      "reset_rack_support": 120,
+      "reset_evidence_probability": "5783/752640"
+    },
+    {
+      "seed": 8400122,
+      "pool_index": 2,
+      "true_type": "PAIR_RETENTION",
+      "observed_exchanges": [
+        [
+          "C"
+        ],
+        [
+          "F"
+        ]
+      ],
+      "true_current_rack": [
+        "G",
+        "H",
+        "J"
+      ],
+      "persistent_rack_brier": "2770887839/3030155552",
+      "persistent_rack_support": 120,
+      "persistent_evidence_probability": "9731/752640",
+      "persistent_true_type_probability": "1/2"
+    },
+    {
+      "seed": 8400122,
+      "pool_index": 2,
+      "true_type": "PAIR_RETENTION",
+      "observed_exchanges": [
+        [
+          "C"
+        ],
+        [
+          "F"
+        ]
+      ],
+      "true_current_rack": [
+        "G",
+        "H",
+        "J"
+      ],
+      "reset_rack_brier": "2770887839/3030155552",
+      "reset_rack_support": 120,
+      "reset_evidence_probability": "9731/752640"
+    },
+    {
+      "seed": 8400123,
+      "pool_index": 2,
+      "true_type": "PAIR_RETENTION",
+      "observed_exchanges": [
+        [
+          "G"
+        ],
+        [
+          "F"
+        ]
+      ],
+      "true_current_rack": [
+        "G",
+        "H",
+        "J"
+      ],
+      "persistent_rack_brier": "46083063/47886400",
+      "persistent_rack_support": 120,
+      "persistent_evidence_probability": "173/75264",
+      "persistent_true_type_probability": "1/2"
+    },
+    {
+      "seed": 8400123,
+      "pool_index": 2,
+      "true_type": "PAIR_RETENTION",
+      "observed_exchanges": [
+        [
+          "G"
+        ],
+        [
+          "F"
+        ]
+      ],
+      "true_current_rack": [
+        "G",
+        "H",
+        "J"
+      ],
+      "reset_rack_brier": "46083063/47886400",
+      "reset_rack_support": 120,
+      "reset_evidence_probability": "173/75264"
+    },
+    {
+      "seed": 8400124,
+      "pool_index": 2,
+      "true_type": "PAIR_RETENTION",
+      "observed_exchanges": [
+        [
+          "C",
+          "E",
+          "F"
+        ],
+        [
+          "A"
+        ]
+      ],
+      "true_current_rack": [
+        "E",
+        "G",
+        "H"
+      ],
+      "persistent_rack_brier": "1139/1152",
+      "persistent_rack_support": 120,
+      "persistent_evidence_probability": "11/156800",
+      "persistent_true_type_probability": "1/2"
+    },
+    {
+      "seed": 8400124,
+      "pool_index": 2,
+      "true_type": "PAIR_RETENTION",
+      "observed_exchanges": [
+        [
+          "C",
+          "E",
+          "F"
+        ],
+        [
+          "A"
+        ]
+      ],
+      "true_current_rack": [
+        "E",
+        "G",
+        "H"
+      ],
+      "reset_rack_brier": "1139/1152",
+      "reset_rack_support": 120,
+      "reset_evidence_probability": "11/156800"
+    },
+    {
+      "seed": 8400125,
+      "pool_index": 2,
+      "true_type": "PAIR_RETENTION",
+      "observed_exchanges": [
+        [
+          "F"
+        ],
+        [
+          "C"
+        ]
+      ],
+      "true_current_rack": [
+        "A",
+        "E",
+        "I"
+      ],
+      "persistent_rack_brier": "504594131/495495200",
+      "persistent_rack_support": 120,
+      "persistent_evidence_probability": "787/150528",
+      "persistent_true_type_probability": "1/2"
+    },
+    {
+      "seed": 8400125,
+      "pool_index": 2,
+      "true_type": "PAIR_RETENTION",
+      "observed_exchanges": [
+        [
+          "F"
+        ],
+        [
+          "C"
+        ]
+      ],
+      "true_current_rack": [
+        "A",
+        "E",
+        "I"
+      ],
+      "reset_rack_brier": "504594131/495495200",
+      "reset_rack_support": 120,
+      "reset_evidence_probability": "787/150528"
+    },
+    {
+      "seed": 8400126,
+      "pool_index": 2,
+      "true_type": "PAIR_RETENTION",
+      "observed_exchanges": [
+        [
+          "D"
+        ],
+        [
+          "E",
+          "H"
+        ]
+      ],
+      "true_current_rack": [
+        "D",
+        "F",
+        "H"
+      ],
+      "persistent_rack_brier": "3445987/3460428",
+      "persistent_rack_support": 120,
+      "persistent_evidence_probability": "179/376320",
+      "persistent_true_type_probability": "1/2"
+    },
+    {
+      "seed": 8400126,
+      "pool_index": 2,
+      "true_type": "PAIR_RETENTION",
+      "observed_exchanges": [
+        [
+          "D"
+        ],
+        [
+          "E",
+          "H"
+        ]
+      ],
+      "true_current_rack": [
+        "D",
+        "F",
+        "H"
+      ],
+      "reset_rack_brier": "3445987/3460428",
+      "reset_rack_support": 120,
+      "reset_evidence_probability": "179/376320"
+    },
+    {
+      "seed": 8400127,
+      "pool_index": 2,
+      "true_type": "PAIR_RETENTION",
+      "observed_exchanges": [
+        [
+          "A"
+        ],
+        [
+          "D"
+        ]
+      ],
+      "true_current_rack": [
+        "C",
+        "I",
+        "J"
+      ],
+      "persistent_rack_brier": "17176057/17205904",
+      "persistent_rack_support": 120,
+      "persistent_evidence_probability": "11407/376320",
+      "persistent_true_type_probability": "1/2"
+    },
+    {
+      "seed": 8400127,
+      "pool_index": 2,
+      "true_type": "PAIR_RETENTION",
+      "observed_exchanges": [
+        [
+          "A"
+        ],
+        [
+          "D"
+        ]
+      ],
+      "true_current_rack": [
+        "C",
+        "I",
+        "J"
+      ],
+      "reset_rack_brier": "17176057/17205904",
+      "reset_rack_support": 120,
+      "reset_evidence_probability": "11407/376320"
+    },
+    {
+      "seed": 8400128,
+      "pool_index": 2,
+      "true_type": "PAIR_RETENTION",
+      "observed_exchanges": [
+        [
+          "C"
+        ],
+        [
+          "D"
+        ]
+      ],
+      "true_current_rack": [
+        "E",
+        "F",
+        "I"
+      ],
+      "persistent_rack_brier": "15260305703/15777984800",
+      "persistent_rack_support": 120,
+      "persistent_evidence_probability": "4441/150528",
+      "persistent_true_type_probability": "1/2"
+    },
+    {
+      "seed": 8400128,
+      "pool_index": 2,
+      "true_type": "PAIR_RETENTION",
+      "observed_exchanges": [
+        [
+          "C"
+        ],
+        [
+          "D"
+        ]
+      ],
+      "true_current_rack": [
+        "E",
+        "F",
+        "I"
+      ],
+      "reset_rack_brier": "15260305703/15777984800",
+      "reset_rack_support": 120,
+      "reset_evidence_probability": "4441/150528"
+    },
+    {
+      "seed": 8400129,
+      "pool_index": 2,
+      "true_type": "PAIR_RETENTION",
+      "observed_exchanges": [
+        [
+          "C",
+          "F",
+          "I"
+        ],
+        [
+          "B"
+        ]
+      ],
+      "true_current_rack": [
+        "E",
+        "H",
+        "I"
+      ],
+      "persistent_rack_brier": "6049/6144",
+      "persistent_rack_support": 120,
+      "persistent_evidence_probability": "13/235200",
+      "persistent_true_type_probability": "1/2"
+    },
+    {
+      "seed": 8400129,
+      "pool_index": 2,
+      "true_type": "PAIR_RETENTION",
+      "observed_exchanges": [
+        [
+          "C",
+          "F",
+          "I"
+        ],
+        [
+          "B"
+        ]
+      ],
+      "true_current_rack": [
+        "E",
+        "H",
+        "I"
+      ],
+      "reset_rack_brier": "6049/6144",
+      "reset_rack_support": 120,
+      "reset_evidence_probability": "13/235200"
+    },
+    {
+      "seed": 8400130,
+      "pool_index": 2,
+      "true_type": "PAIR_RETENTION",
+      "observed_exchanges": [
+        [
+          "B"
+        ],
+        [
+          "E"
+        ]
+      ],
+      "true_current_rack": [
+        "B",
+        "G",
+        "H"
+      ],
+      "persistent_rack_brier": "3861743919/3878300176",
+      "persistent_rack_support": 120,
+      "persistent_evidence_probability": "15569/752640",
+      "persistent_true_type_probability": "1/2"
+    },
+    {
+      "seed": 8400130,
+      "pool_index": 2,
+      "true_type": "PAIR_RETENTION",
+      "observed_exchanges": [
+        [
+          "B"
+        ],
+        [
+          "E"
+        ]
+      ],
+      "true_current_rack": [
+        "B",
+        "G",
+        "H"
+      ],
+      "reset_rack_brier": "3861743919/3878300176",
+      "reset_rack_support": 120,
+      "reset_evidence_probability": "15569/752640"
+    },
+    {
+      "seed": 8400131,
+      "pool_index": 2,
+      "true_type": "PAIR_RETENTION",
+      "observed_exchanges": [
+        [
+          "B"
+        ],
+        [
+          "B"
+        ]
+      ],
+      "true_current_rack": [
+        "A",
+        "E",
+        "F"
+      ],
+      "persistent_rack_brier": "491404397/490329600",
+      "persistent_rack_support": 120,
+      "persistent_evidence_probability": "113/6272",
+      "persistent_true_type_probability": "1/2"
+    },
+    {
+      "seed": 8400131,
+      "pool_index": 2,
+      "true_type": "PAIR_RETENTION",
+      "observed_exchanges": [
+        [
+          "B"
+        ],
+        [
+          "B"
+        ]
+      ],
+      "true_current_rack": [
+        "A",
+        "E",
+        "F"
+      ],
+      "reset_rack_brier": "491404397/490329600",
+      "reset_rack_support": 120,
+      "reset_evidence_probability": "113/6272"
+    },
+    {
+      "seed": 8400132,
+      "pool_index": 2,
+      "true_type": "PAIR_RETENTION",
+      "observed_exchanges": [
+        [
+          "C"
+        ],
+        [
+          "B"
+        ]
+      ],
+      "true_current_rack": [
+        "B",
+        "G",
+        "I"
+      ],
+      "persistent_rack_brier": "2032888255/2030043136",
+      "persistent_rack_support": 120,
+      "persistent_evidence_probability": "11/735",
+      "persistent_true_type_probability": "1/2"
+    },
+    {
+      "seed": 8400132,
+      "pool_index": 2,
+      "true_type": "PAIR_RETENTION",
+      "observed_exchanges": [
+        [
+          "C"
+        ],
+        [
+          "B"
+        ]
+      ],
+      "true_current_rack": [
+        "B",
+        "G",
+        "I"
+      ],
+      "reset_rack_brier": "2032888255/2030043136",
+      "reset_rack_support": 120,
+      "reset_evidence_probability": "11/735"
+    },
+    {
+      "seed": 8400133,
+      "pool_index": 2,
+      "true_type": "PAIR_RETENTION",
+      "observed_exchanges": [
+        [
+          "F"
+        ],
+        [
+          "G"
+        ]
+      ],
+      "true_current_rack": [
+        "B",
+        "H",
+        "J"
+      ],
+      "persistent_rack_brier": "358825351/371255824",
+      "persistent_rack_support": 120,
+      "persistent_evidence_probability": "4817/752640",
+      "persistent_true_type_probability": "1/2"
+    },
+    {
+      "seed": 8400133,
+      "pool_index": 2,
+      "true_type": "PAIR_RETENTION",
+      "observed_exchanges": [
+        [
+          "F"
+        ],
+        [
+          "G"
+        ]
+      ],
+      "true_current_rack": [
+        "B",
+        "H",
+        "J"
+      ],
+      "reset_rack_brier": "358825351/371255824",
+      "reset_rack_support": 120,
+      "reset_evidence_probability": "4817/752640"
+    },
+    {
+      "seed": 8400134,
+      "pool_index": 2,
+      "true_type": "PAIR_RETENTION",
+      "observed_exchanges": [
+        [
+          "D"
+        ],
+        [
+          "J"
+        ]
+      ],
+      "true_current_rack": [
+        "D",
+        "E",
+        "G"
+      ],
+      "persistent_rack_brier": "20621613/20866624",
+      "persistent_rack_support": 120,
+      "persistent_evidence_probability": "571/376320",
+      "persistent_true_type_probability": "1/2"
+    },
+    {
+      "seed": 8400134,
+      "pool_index": 2,
+      "true_type": "PAIR_RETENTION",
+      "observed_exchanges": [
+        [
+          "D"
+        ],
+        [
+          "J"
+        ]
+      ],
+      "true_current_rack": [
+        "D",
+        "E",
+        "G"
+      ],
+      "reset_rack_brier": "20621613/20866624",
+      "reset_rack_support": 120,
+      "reset_evidence_probability": "571/376320"
+    },
+    {
+      "seed": 8400135,
+      "pool_index": 2,
+      "true_type": "PAIR_RETENTION",
+      "observed_exchanges": [
+        [
+          "B"
+        ],
+        [
+          "E"
+        ]
+      ],
+      "true_current_rack": [
+        "F",
+        "H",
+        "I"
+      ],
+      "persistent_rack_brier": "3683634559/3878300176",
+      "persistent_rack_support": 120,
+      "persistent_evidence_probability": "15569/752640",
+      "persistent_true_type_probability": "1/2"
+    },
+    {
+      "seed": 8400135,
+      "pool_index": 2,
+      "true_type": "PAIR_RETENTION",
+      "observed_exchanges": [
+        [
+          "B"
+        ],
+        [
+          "E"
+        ]
+      ],
+      "true_current_rack": [
+        "F",
+        "H",
+        "I"
+      ],
+      "reset_rack_brier": "3683634559/3878300176",
+      "reset_rack_support": 120,
+      "reset_evidence_probability": "15569/752640"
+    },
+    {
+      "seed": 8400136,
+      "pool_index": 2,
+      "true_type": "PAIR_RETENTION",
+      "observed_exchanges": [
+        [
+          "B"
+        ],
+        [
+          "D"
+        ]
+      ],
+      "true_current_rack": [
+        "C",
+        "E",
+        "G"
+      ],
+      "persistent_rack_brier": "8085795091/8099280016",
+      "persistent_rack_support": 120,
+      "persistent_evidence_probability": "22499/752640",
+      "persistent_true_type_probability": "1/2"
+    },
+    {
+      "seed": 8400136,
+      "pool_index": 2,
+      "true_type": "PAIR_RETENTION",
+      "observed_exchanges": [
+        [
+          "B"
+        ],
+        [
+          "D"
+        ]
+      ],
+      "true_current_rack": [
+        "C",
+        "E",
+        "G"
+      ],
+      "reset_rack_brier": "8085795091/8099280016",
+      "reset_rack_support": 120,
+      "reset_evidence_probability": "22499/752640"
+    },
+    {
+      "seed": 8400137,
+      "pool_index": 2,
+      "true_type": "PAIR_RETENTION",
+      "observed_exchanges": [
+        [
+          "C"
+        ],
+        [
+          "D"
+        ]
+      ],
+      "true_current_rack": [
+        "C",
+        "E",
+        "G"
+      ],
+      "persistent_rack_brier": "15768356103/15777984800",
+      "persistent_rack_support": 120,
+      "persistent_evidence_probability": "4441/150528",
+      "persistent_true_type_probability": "1/2"
+    },
+    {
+      "seed": 8400137,
+      "pool_index": 2,
+      "true_type": "PAIR_RETENTION",
+      "observed_exchanges": [
+        [
+          "C"
+        ],
+        [
+          "D"
+        ]
+      ],
+      "true_current_rack": [
+        "C",
+        "E",
+        "G"
+      ],
+      "reset_rack_brier": "15768356103/15777984800",
+      "reset_rack_support": 120,
+      "reset_evidence_probability": "4441/150528"
+    },
+    {
+      "seed": 8400138,
+      "pool_index": 2,
+      "true_type": "PAIR_RETENTION",
+      "observed_exchanges": [
+        [
+          "B"
+        ],
+        [
+          "D"
+        ]
+      ],
+      "true_current_rack": [
+        "B",
+        "F",
+        "H"
+      ],
+      "persistent_rack_brier": "8093714739/8099280016",
+      "persistent_rack_support": 120,
+      "persistent_evidence_probability": "22499/752640",
+      "persistent_true_type_probability": "1/2"
+    },
+    {
+      "seed": 8400138,
+      "pool_index": 2,
+      "true_type": "PAIR_RETENTION",
+      "observed_exchanges": [
+        [
+          "B"
+        ],
+        [
+          "D"
+        ]
+      ],
+      "true_current_rack": [
+        "B",
+        "F",
+        "H"
+      ],
+      "reset_rack_brier": "8093714739/8099280016",
+      "reset_rack_support": 120,
+      "reset_evidence_probability": "22499/752640"
+    },
+    {
+      "seed": 8400139,
+      "pool_index": 2,
+      "true_type": "PAIR_RETENTION",
+      "observed_exchanges": [
+        [
+          "A"
+        ],
+        [
+          "C"
+        ]
+      ],
+      "true_current_rack": [
+        "G",
+        "H",
+        "J"
+      ],
+      "persistent_rack_brier": "12532951/12814240",
+      "persistent_rack_support": 120,
+      "persistent_evidence_probability": "3113/75264",
+      "persistent_true_type_probability": "1/2"
+    },
+    {
+      "seed": 8400139,
+      "pool_index": 2,
+      "true_type": "PAIR_RETENTION",
+      "observed_exchanges": [
+        [
+          "A"
+        ],
+        [
+          "C"
+        ]
+      ],
+      "true_current_rack": [
+        "G",
+        "H",
+        "J"
+      ],
+      "reset_rack_brier": "12532951/12814240",
+      "reset_rack_support": 120,
+      "reset_evidence_probability": "3113/75264"
+    },
+    {
+      "seed": 8400140,
+      "pool_index": 2,
+      "true_type": "PAIR_RETENTION",
+      "observed_exchanges": [
+        [
+          "A"
+        ],
+        [
+          "C"
+        ]
+      ],
+      "true_current_rack": [
+        "D",
+        "F",
+        "I"
+      ],
+      "persistent_rack_brier": "12532951/12814240",
+      "persistent_rack_support": 120,
+      "persistent_evidence_probability": "3113/75264",
+      "persistent_true_type_probability": "1/2"
+    },
+    {
+      "seed": 8400140,
+      "pool_index": 2,
+      "true_type": "PAIR_RETENTION",
+      "observed_exchanges": [
+        [
+          "A"
+        ],
+        [
+          "C"
+        ]
+      ],
+      "true_current_rack": [
+        "D",
+        "F",
+        "I"
+      ],
+      "reset_rack_brier": "12532951/12814240",
+      "reset_rack_support": 120,
+      "reset_evidence_probability": "3113/75264"
+    },
+    {
+      "seed": 8400141,
+      "pool_index": 2,
+      "true_type": "PAIR_RETENTION",
+      "observed_exchanges": [
+        [
+          "C",
+          "D"
+        ],
+        [
+          "D"
+        ]
+      ],
+      "true_current_rack": [
+        "H",
+        "I",
+        "J"
+      ],
+      "persistent_rack_brier": "1864865/1926544",
+      "persistent_rack_support": 120,
+      "persistent_evidence_probability": "347/1693440",
+      "persistent_true_type_probability": "1/2"
+    },
+    {
+      "seed": 8400141,
+      "pool_index": 2,
+      "true_type": "PAIR_RETENTION",
+      "observed_exchanges": [
+        [
+          "C",
+          "D"
+        ],
+        [
+          "D"
+        ]
+      ],
+      "true_current_rack": [
+        "H",
+        "I",
+        "J"
+      ],
+      "reset_rack_brier": "1864865/1926544",
+      "reset_rack_support": 120,
+      "reset_evidence_probability": "347/1693440"
+    },
+    {
+      "seed": 8400142,
+      "pool_index": 2,
+      "true_type": "PAIR_RETENTION",
+      "observed_exchanges": [
+        [
+          "A",
+          "I"
+        ],
+        [
+          "C",
+          "H"
+        ]
+      ],
+      "true_current_rack": [
+        "D",
+        "F",
+        "J"
+      ],
+      "persistent_rack_brier": "77327/78408",
+      "persistent_rack_support": 120,
+      "persistent_evidence_probability": "11/1693440",
+      "persistent_true_type_probability": "1/2"
+    },
+    {
+      "seed": 8400142,
+      "pool_index": 2,
+      "true_type": "PAIR_RETENTION",
+      "observed_exchanges": [
+        [
+          "A",
+          "I"
+        ],
+        [
+          "C",
+          "H"
+        ]
+      ],
+      "true_current_rack": [
+        "D",
+        "F",
+        "J"
+      ],
+      "reset_rack_brier": "77327/78408",
+      "reset_rack_support": 120,
+      "reset_evidence_probability": "11/1693440"
+    },
+    {
+      "seed": 8400143,
+      "pool_index": 2,
+      "true_type": "PAIR_RETENTION",
+      "observed_exchanges": [
+        [
+          "E"
+        ],
+        [
+          "F"
+        ]
+      ],
+      "true_current_rack": [
+        "B",
+        "G",
+        "J"
+      ],
+      "persistent_rack_brier": "1339792555/1356006976",
+      "persistent_rack_support": 120,
+      "persistent_evidence_probability": "4603/376320",
+      "persistent_true_type_probability": "1/2"
+    },
+    {
+      "seed": 8400143,
+      "pool_index": 2,
+      "true_type": "PAIR_RETENTION",
+      "observed_exchanges": [
+        [
+          "E"
+        ],
+        [
+          "F"
+        ]
+      ],
+      "true_current_rack": [
+        "B",
+        "G",
+        "J"
+      ],
+      "reset_rack_brier": "1339792555/1356006976",
+      "reset_rack_support": 120,
+      "reset_evidence_probability": "4603/376320"
+    },
+    {
+      "seed": 8400144,
+      "pool_index": 2,
+      "true_type": "PAIR_RETENTION",
+      "observed_exchanges": [
+        [
+          "C"
+        ],
+        [
+          "G"
+        ]
+      ],
+      "true_current_rack": [
+        "D",
+        "G",
+        "J"
+      ],
+      "persistent_rack_brier": "1025448275/993866528",
+      "persistent_rack_support": 120,
+      "persistent_evidence_probability": "5573/752640",
+      "persistent_true_type_probability": "1/2"
+    },
+    {
+      "seed": 8400144,
+      "pool_index": 2,
+      "true_type": "PAIR_RETENTION",
+      "observed_exchanges": [
+        [
+          "C"
+        ],
+        [
+          "G"
+        ]
+      ],
+      "true_current_rack": [
+        "D",
+        "G",
+        "J"
+      ],
+      "reset_rack_brier": "1025448275/993866528",
+      "reset_rack_support": 120,
+      "reset_evidence_probability": "5573/752640"
+    }
+  ]
+}

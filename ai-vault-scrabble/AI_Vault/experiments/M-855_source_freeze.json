@@ -1,0 +1,81 @@
+{
+  "capture_command": [
+    ".venv/Scripts/python.exe",
+    "scripts/m855_run_supervised.py",
+    "--phase",
+    "capture",
+    "--artifact-dir",
+    "../ai-vault-scrabble/AI_Vault/experiments/M-855_children",
+    "--experiment-id",
+    "M-855",
+    "--seed-reservation",
+    "../ai-vault-scrabble/AI_Vault/experiments/M-855_seed_reservation.json"
+  ],
+  "cloud": false,
+  "diversity_exception": "protocol/correctness repair to finish M853; no hypothesis/gate change; M854 contaminated capture quarantined",
+  "experiment_id": "M-855",
+  "frozen_at_utc": "2026-11-22T14:38:17.088785+00:00",
+  "lexicon_sha256": "fe303b9bee29cfe56415913e8c16bdc7c457631297bb1b74d242b16461dd540b",
+  "macondo": false,
+  "official_seeds": false,
+  "preflight": {
+    "game_created": false,
+    "py_compile": "PASS",
+    "seed_binding_and_predicate_tests": "PASS 3",
+    "supervisor_help": "PASS",
+    "worker_help": "PASS"
+  },
+  "primary_family": "Search structure and endgame solving",
+  "production_defaults_changed": false,
+  "resource_limits": {
+    "capture_parent_seconds": 600,
+    "rollout_parent_seconds": 300,
+    "roots": 8,
+    "worker_capture_stop_seconds": 570,
+    "worlds_per_root": 16
+  },
+  "rollout_command": [
+    ".venv/Scripts/python.exe",
+    "scripts/m855_run_supervised.py",
+    "--phase",
+    "rollout",
+    "--artifact-dir",
+    "../ai-vault-scrabble/AI_Vault/experiments/M-855_children",
+    "--cohort",
+    "../ai-vault-scrabble/AI_Vault/experiments/M-855_children/capture_worker/positions.json",
+    "--cohort-freeze",
+    "../ai-vault-scrabble/AI_Vault/experiments/M-855_cohort_freeze.json",
+    "--experiment-id",
+    "M-855",
+    "--seed-reservation",
+    "../ai-vault-scrabble/AI_Vault/experiments/M-855_seed_reservation.json"
+  ],
+  "runtime": "3.13.14 (tags/v3.13.14:fd17997, Jun 10 2026, 13:03:48) [MSC v.1944 64 bit (AMD64)]",
+  "seed_range": [
+    8550101,
+    8550132
+  ],
+  "sha256": {
+    "ai-vault-scrabble/AI_Vault/experiments/M-853_results.json": "0d5585b653122415af303e60f23c85a8a885c9beefce986f6b157da3d345d4b2",
+    "ai-vault-scrabble/AI_Vault/experiments/M-854_results.json": "904199afcd2493d779c7ea2c482f626c667b791fd16b7c2944315124a493faa4",
+    "ai-vault-scrabble/AI_Vault/experiments/M-855_scrabble_ismcts_seed_binding_repair_preregistration.md": "ae428e49ee100313bac3104c3d2670bc848f348b6d74792f9b68fbcc5644c091",
+    "ai-vault-scrabble/AI_Vault/experiments/M-855_seed_reservation.json": "5e08aed061a2120e37339ec96dd0548d8157025ae9fafda237b382264465a03c",
+    "mitsake/lexicons/nwl23.txt": "fe303b9bee29cfe56415913e8c16bdc7c457631297bb1b74d242b16461dd540b",
+    "mitsake/scrabble_engine/agents.py": "12b105683e8b1c0ee126f12970935ceefef613acd8f19d2f7570d182af2ee3e1",
+    "mitsake/scrabble_engine/board.py": "418dbf7b346bc37321d3b7d883c233fb1f8f5961874b16e3bc5844b625630d5b",
+    "mitsake/scrabble_engine/evaluate.py": "aaa145b5650485ad823ea919c128fece1544033eb1c53b6dd27b9b5bc10f58c2",
+    "mitsake/scrabble_engine/game.py": "75db005303611ff73c5ec6bcc47ff34ae7fcd1818c918de0316c36d4e9db408e",
+    "mitsake/scrabble_engine/klv2_reader.py": "45f4f99b3760642e6af9bcb4a60831105a1a0b8e96497c3036ca5ec6bf3dbaf3",
+    "mitsake/scrabble_engine/lexicon.py": "2c7366125387af1aee779e4f392153e4126d158a0a2b90a1cbce62020082d0e0",
+    "mitsake/scrabble_engine/m851_information_set.py": "d4ad8a8c68a1f9be4a5e2cecee35a3abfaf5052ec0cb7ac5e0111403168294a4",
+    "mitsake/scrabble_engine/move_gen_context.py": "a3b0c309748b8208831fea7bf064f542f47393d422c8981a7db3c497946ac8a2",
+    "mitsake/scrabble_engine/moves.py": "8306a58d39e1cc090d46ddec0078e81c67e4e233ec37ac188a3574d8579f5a22",
+    "mitsake/scrabble_engine/rules.py": "d4284c0ae98ebebbe6a230c1cc7c10be33f346cd12859af99a052e146b336f68",
+    "mitsake/scrabble_engine/tiles.py": "84e67115f418dc058b718207ab5c11ba550745a053bf5b90450b6c75e0166c36",
+    "mitsake/scripts/m841_process_watchdog.py": "58642a732a9fb81bba6e78ab43a4dba402290cc29db7bb54e406f04d0b0e3dd1",
+    "mitsake/scripts/m855_ismcts_transfer_worker.py": "68eb3d1c71f583d6d23272fceb493490d43d4d76aecb44b449487e79daa2ed16",
+    "mitsake/scripts/m855_run_supervised.py": "66e0963012cc2237aa46b6f2faea4c6db952ef80e29cf700ff089e47bf851eef",
+    "mitsake/tests/test_m855_seed_binding.py": "d171c3bf04a190a08b000ce8b8cb75ded2c02e76bed5241d02cd77079ef787f0"
+  },
+  "status": "FROZEN_BEFORE_CAPTURE"
+}

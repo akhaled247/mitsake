@@ -1,0 +1,36 @@
+{
+  "experiment_id": "M-751",
+  "status": "COMPLETED_FIXTURE_FRAME_RETIRED",
+  "classification": "timing and legality feasibility only; no strength inference",
+  "local_fixture_seeds_inclusive": [7510001, 7510004],
+  "fixture_count": 4,
+  "one_shot": true,
+  "retire_entire_frame_after_any_collector_invocation": true,
+  "official_macondo_seed_consumed_or_reserved": false,
+  "next_fresh_official_macondo_seed": 20297180,
+  "collector": {
+    "path": "mitsake/scripts/m751_shared_position_timing.py",
+    "sha256": "E773176DC744F009533ED7B9654629937548A50CD1B8DAAD9680992286961329"
+  },
+  "source_files": {
+    "macondo_stopping_condition_go": {
+      "path": "%GOPATH%/pkg/mod/github.com/domino14/macondo@v0.13.9/montecarlo/stopping_condition.go",
+      "sha256": "15A8F262BCA31DB3585B81692D4AECABE38244AE4E87729B7BBB8776D91F0A2F"
+    },
+    "macondo_elite_go": {
+      "path": "%GOPATH%/pkg/mod/github.com/domino14/macondo@v0.13.9/ai/bot/elite.go",
+      "sha256": "EC89DE7D713D91A8320C4CEC6E2CDDD144F3A492F7C30708D806131E5D459D6F"
+    }
+  },
+  "binary": {
+    "path": ".tools/macondo-cgp-bot-v0.13.9.exe",
+    "sha256": "875551289B49A2A18B1FEC33ECB901BD07D4FBE2D13AF7CE8ED2E01B1B71953B",
+    "reported_macondo_dependency_revision": "8a2a24b89445e52162b37ff850e2c1f944fca797",
+    "reported_helper_source_revision": "d27488954d531b90a8911a65254953400e0b6239"
+  },
+  "data": {
+    "NWL23.kwg_sha256": "3E74AF981FDD974E107283F686DA0FE4B7EC84AD0D825D444330C338C33B91BA",
+    "NWL23.klv2_sha256": "37DEA945C29C3773EB4CD5A4117F3D3256C8B548CD3BF3B5CE8A219CB5E0A3FA"
+  },
+  "procedure": "See M-751_shared_position_timing_preregistration.md. M-751 is one-shot; no rerun or replacement after invocation."
+}

@@ -1,0 +1,220 @@
+{
+  "experiment_id": "M-751",
+  "classification": "timing feasibility only; no strength inference",
+  "utc_date": "2026-11-20",
+  "host": {
+    "platform": "Windows-11-10.0.26200-SP0",
+    "logical_cpus": 16
+  },
+  "mitsake": {
+    "root": "C:\\GitHub\\scrabble\\mitsake",
+    "backend": "rust",
+    "defaults": {
+      "candidates": 6,
+      "trials": 4,
+      "depth": 1
+    }
+  },
+  "macondo": {
+    "helper": "C:\\GitHub\\scrabble\\.tools\\macondo-cgp-bot-v0.13.9.exe",
+    "helper_sha256": "875551289b49a2a18b1fec33ecb901bd07d4fbe2d13af7ce8ed2e01b1b71953b",
+    "binary_label": "Macondo CGP helper v0.13.9, source revision d27488954d531b90a8911a65254953400e0b6239",
+    "macondo_dependency_source": "8a2a24b89445e52162b37ff850e2c1f944fca797",
+    "worker_policy": "runtime.NumCPU unless BotConfig.SimThreads is nonzero",
+    "stopping": "Stop99; stop checks every 128 iterations; ceiling 2000 + 625*simPlies",
+    "data_root": "C:\\GitHub\\scrabble\\.tools\\macondo-v0.13.9",
+    "data_files": {
+      "NWL23.kwg": {
+        "path": "C:\\GitHub\\scrabble\\.tools\\macondo-v0.13.9\\data\\lexica\\gaddag\\NWL23.kwg",
+        "sha256": "3e74af981fdd974e107283f686da0fe4b7ec84ad0d825d444330c338c33b91ba"
+      },
+      "NWL23.klv2": {
+        "path": "C:\\GitHub\\scrabble\\.tools\\macondo-v0.13.9\\data\\lexica\\gaddag\\NWL23.klv2",
+        "sha256": "37dea945c29c3773eb4cd5a4117f3d3256c8b548cd3bf3b5ce8a219cb5e0a3fa"
+      }
+    }
+  },
+  "position_protocol": "four local NWL23 games, each four legal Greedy plies from deterministic start seed; CGP hides opponent rack; same state to both engines",
+  "positions": [
+    {
+      "fixture_seed": 7510001,
+      "turn": 0,
+      "bag_count": 65,
+      "scores": [
+        58,
+        102
+      ],
+      "rack": "ONDLDWI",
+      "mitsake": {
+        "workers": 1,
+        "samples": [
+          {
+            "wall_seconds": 0.11365590011700988,
+            "process_cpu_seconds": 0.09375,
+            "notation": "9K DOWN 25",
+            "root_legal_moves": 0,
+            "rollout_count": 24
+          },
+          {
+            "wall_seconds": 0.16046629985794425,
+            "process_cpu_seconds": 0.15625,
+            "notation": "9K DOWN 25",
+            "root_legal_moves": 0,
+            "rollout_count": 24
+          },
+          {
+            "wall_seconds": 0.08769039995968342,
+            "process_cpu_seconds": 0.09375,
+            "notation": "9K DOWN 25",
+            "root_legal_moves": 0,
+            "rollout_count": 24
+          }
+        ],
+        "legal": true
+      },
+      "macondo": {
+        "play": "9K DOW",
+        "wall_seconds": 7.868045799899846,
+        "process_cpu_seconds": 109.53125,
+        "exit_code": 0,
+        "workers_expected_from_source": 16,
+        "legal": true
+      }
+    },
+    {
+      "fixture_seed": 7510002,
+      "turn": 0,
+      "bag_count": 72,
+      "scores": [
+        38,
+        56
+      ],
+      "rack": "RRVINGN",
+      "mitsake": {
+        "workers": 1,
+        "samples": [
+          {
+            "wall_seconds": 0.15690950024873018,
+            "process_cpu_seconds": 0.15625,
+            "notation": "D11 JINN 22",
+            "root_legal_moves": 0,
+            "rollout_count": 24
+          },
+          {
+            "wall_seconds": 0.15441760001704097,
+            "process_cpu_seconds": 0.125,
+            "notation": "D11 JINN 22",
+            "root_legal_moves": 0,
+            "rollout_count": 24
+          },
+          {
+            "wall_seconds": 0.05854600016027689,
+            "process_cpu_seconds": 0.046875,
+            "notation": "E10 RAVING 10",
+            "root_legal_moves": 0,
+            "rollout_count": 24
+          }
+        ],
+        "legal": true
+      },
+      "macondo": {
+        "play": "J6 VIN",
+        "wall_seconds": 7.047004499938339,
+        "process_cpu_seconds": 98.921875,
+        "exit_code": 0,
+        "workers_expected_from_source": 16,
+        "legal": true
+      }
+    },
+    {
+      "fixture_seed": 7510003,
+      "turn": 0,
+      "bag_count": 68,
+      "scores": [
+        65,
+        57
+      ],
+      "rack": "ATNEGRO",
+      "mitsake": {
+        "workers": 1,
+        "samples": [
+          {
+            "wall_seconds": 0.17178870039060712,
+            "process_cpu_seconds": 0.171875,
+            "notation": "9H NEGATOR 65",
+            "root_legal_moves": 0,
+            "rollout_count": 24
+          },
+          {
+            "wall_seconds": 0.09534549992531538,
+            "process_cpu_seconds": 0.078125,
+            "notation": "9H NEGATOR 65",
+            "root_legal_moves": 0,
+            "rollout_count": 24
+          },
+          {
+            "wall_seconds": 0.09664379991590977,
+            "process_cpu_seconds": 0.09375,
+            "notation": "9H NEGATOR 65",
+            "root_legal_moves": 0,
+            "rollout_count": 24
+          }
+        ],
+        "legal": true
+      },
+      "macondo": {
+        "play": "3D .RONTAGE",
+        "wall_seconds": 3.9158479999750853,
+        "process_cpu_seconds": 48.5,
+        "exit_code": 0,
+        "workers_expected_from_source": 16,
+        "legal": true
+      }
+    },
+    {
+      "fixture_seed": 7510004,
+      "turn": 0,
+      "bag_count": 68,
+      "scores": [
+        57,
+        127
+      ],
+      "rack": "TYRDWAN",
+      "mitsake": {
+        "workers": 1,
+        "samples": [
+          {
+            "wall_seconds": 0.2115981001406908,
+            "process_cpu_seconds": 0.203125,
+            "notation": "11E TRYMA 29",
+            "root_legal_moves": 0,
+            "rollout_count": 24
+          },
+          {
+            "wall_seconds": 0.2187188002280891,
+            "process_cpu_seconds": 0.1875,
+            "notation": "14M WRY 23",
+            "root_legal_moves": 0,
+            "rollout_count": 24
+          },
+          {
+            "wall_seconds": 0.20618290035054088,
+            "process_cpu_seconds": 0.1875,
+            "notation": "11E TRYMA 29",
+            "root_legal_moves": 0,
+            "rollout_count": 24
+          }
+        ],
+        "legal": true
+      },
+      "macondo": {
+        "play": "11E TRY.A",
+        "wall_seconds": 3.583367499988526,
+        "process_cpu_seconds": 46.84375,
+        "exit_code": 0,
+        "workers_expected_from_source": 16,
+        "legal": true
+      }
+    }
+  ]
+}

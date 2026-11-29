@@ -1,0 +1,82 @@
+{
+  "arms": {
+    "game_time_bank": [
+      {
+        "action_kind": "exchange",
+        "assigned_cap_ms": 6000.0,
+        "assigned_trials": 64,
+        "completed_trials": 0,
+        "decision_deadline_overrun_ms": 0.0,
+        "decision_wall_ms": 24.401499889791012,
+        "fixture_index": 0,
+        "game_bank_overrun_ms": 0.0,
+        "legal_action_returned": true,
+        "rack": "QZJXKFV",
+        "remaining_bank_ms": 71975.60760006309,
+        "stability_early_stop": false,
+        "transfer_credit_ms": 5975.607600063086
+      },
+      {
+        "action_kind": "play",
+        "assigned_cap_ms": 11975.607600063086,
+        "assigned_trials": 128,
+        "completed_trials": 1007,
+        "decision_deadline_overrun_ms": 0.0,
+        "decision_wall_ms": 11738.518100231886,
+        "fixture_index": 1,
+        "game_bank_overrun_ms": 0.0,
+        "legal_action_returned": true,
+        "rack": "HAAELRN",
+        "remaining_bank_ms": 60237.106499727815,
+        "stability_early_stop": false,
+        "transfer_credit_ms": 237.1064997278154
+      }
+    ],
+    "game_time_fixed": [
+      {
+        "action_kind": "exchange",
+        "assigned_cap_ms": 6000.0,
+        "assigned_trials": 64,
+        "completed_trials": 0,
+        "decision_deadline_overrun_ms": 0.0,
+        "decision_wall_ms": 26.059200055897236,
+        "fixture_index": 0,
+        "game_bank_overrun_ms": 0.0,
+        "legal_action_returned": true,
+        "rack": "QZJXKFV",
+        "remaining_bank_ms": 71973.96360011771,
+        "stability_early_stop": false,
+        "transfer_credit_ms": 0.0
+      },
+      {
+        "action_kind": "play",
+        "assigned_cap_ms": 6000.0,
+        "assigned_trials": 64,
+        "completed_trials": 494,
+        "decision_deadline_overrun_ms": 0.0,
+        "decision_wall_ms": 5766.15080004558,
+        "fixture_index": 1,
+        "game_bank_overrun_ms": 0.0,
+        "legal_action_returned": true,
+        "rack": "HAAELRN",
+        "remaining_bank_ms": 66207.84399984404,
+        "stability_early_stop": false,
+        "transfer_credit_ms": 0.0
+      }
+    ]
+  },
+  "experiment": "M785",
+  "lexicon": "NWL23",
+  "mechanism_checks": {
+    "all_actions_returned": true,
+    "all_caps_and_trial_budgets_within_registered_maxima": true,
+    "bank_later_cap_exceeds_fixed": true,
+    "bank_later_completed_trials_exceed_fixed": true,
+    "bank_later_trial_budget_exceeds_fixed": true,
+    "both_first_roots_use_legal_no_play_fallback": true,
+    "no_deadline_or_game_overrun": true,
+    "pass": true
+  },
+  "official_seeds_reserved_or_used": [],
+  "tier": "seedless mechanism isolation; not strength evidence"
+}

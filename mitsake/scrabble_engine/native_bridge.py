@@ -50,12 +50,9 @@ def _sync_macondo_klv2(lexicon: Lexicon) -> None:
     """Keep Rust leave table aligned with lexicon (global static in native code)."""
     import scrabble_native
 
-    from .klv2_reader import ensure_rust_klv2, lexicon_uses_klv2
+    from .klv2_reader import ensure_rust_klv2
 
-    if lexicon_uses_klv2(lexicon.name):
-        if not ensure_rust_klv2(lexicon.name) and hasattr(scrabble_native, "clear_nwl23_klv2"):
-            scrabble_native.clear_nwl23_klv2()
-    elif hasattr(scrabble_native, "clear_nwl23_klv2"):
+    if not ensure_rust_klv2(lexicon.name) and hasattr(scrabble_native, "clear_nwl23_klv2"):
         scrabble_native.clear_nwl23_klv2()
 
 
@@ -861,13 +858,16 @@ def native_heuristic_choose(view: PublicView) -> Move | None:
     )
 
 
-def native_search_choose(view: PublicView, agent, stats=None) -> Move | None:
+def native_search_choose(
+    view: PublicView, agent, stats=None, *, trie_ensured: bool = False
+) -> Move | None:
     """Champion depth-1 rollout in Rust (`search_choose`); one PyO3 round-trip per choose."""
     import time
 
     import scrabble_native
 
-    _ensure_trie(view.lexicon)
+    if not trie_ensured:
+        _ensure_trie(view.lexicon)
     unseen = [(letter, int(count)) for letter, count in view.unseen.items()]
     started = time.perf_counter()
     packed, new_rng = scrabble_native.search_choose(
@@ -902,13 +902,21 @@ def native_search_choose(view: PublicView, agent, stats=None) -> Move | None:
     return scored_tuple_to_move(packed)
 
 
-def native_search_choose_depth2(view: PublicView, agent, stats=None) -> Move | None:
+def native_search_choose_depth2(
+    view: PublicView,
+    agent,
+    stats=None,
+    *,
+    rollout_depth_override: int | None = None,
+    trie_ensured: bool = False,
+) -> Move | None:
     """Depth-2 legacy rollout in Rust (S3-D2); mirrors ``SearchAgent._evaluate_depth2``."""
     import time
 
     import scrabble_native
 
-    _ensure_trie(view.lexicon)
+    if not trie_ensured:
+        _ensure_trie(view.lexicon)
     unseen = [(letter, int(count)) for letter, count in view.unseen.items()]
     weight = agent.match_margin_weight
     if weight is None or weight == 0.0:
@@ -935,7 +943,15 @@ def native_search_choose_depth2(view: PublicView, agent, stats=None) -> Move | N
             view.bag_count,
             agent.candidates,
             agent.trials,
-            agent.rollout_depth_ms_cap,
+            agent._remaining_decision_budget_ms(
+                agent.rollout_depth_ms_cap,
+                agent.total_decision_deadline_ms,
+                (time.perf_counter() - agent._active_decision_started) * 1000.0
+                if agent.total_decision_deadline_ms is not None
+                and agent._active_decision_started is not None
+                else 0.0,
+                agent.search_decision_deadline_reserve_ms,
+            ),
             agent.reject_score_sacrifice_override,
             agent.rng.getstate(),
             agent.candidate_pool,
@@ -949,7 +965,7 @@ def native_search_choose_depth2(view: PublicView, agent, stats=None) -> Move | N
             agent.depth2_inner_eval,
             agent.depth2_sequential_halving,
             agent.depth2_peg1_worlds,
-            int(agent.rollout_depth),
+            int(agent.rollout_depth if rollout_depth_override is None else rollout_depth_override),
             agent.depth2_stop99,
             *_native_reply_policy_args(agent),
             bool(agent.depth2_reply_score_uniform),
@@ -979,6 +995,8 @@ def native_search_choose_depth2(view: PublicView, agent, stats=None) -> Move | N
             bool(getattr(agent, "depth2_peg1_preendgame", False)),
             bool(getattr(agent, "depth2_peg1_iterative_tt", False)),
             bool(getattr(agent, "depth2_peg1_shared_tt", False)),
+            bool(getattr(agent, "depth2_peg1_group_duplicate_draws", False)),
+            bool(getattr(agent, "depth2_peg1_round_robin_worlds", False)),
             bool(getattr(agent, "depth2_peg1_lmr", False)),
             bool(getattr(agent, "depth2_peg1_aspiration", False)),
             bool(getattr(agent, "depth2_peg1_pvs", False)),
@@ -989,11 +1007,13 @@ def native_search_choose_depth2(view: PublicView, agent, stats=None) -> Move | N
             bool(getattr(agent, "search_cooperative_movegen_deadline", False)),
             bool(getattr(agent, "diagnostic_depth2_stage_timing", False)),
             bool(getattr(agent, "diagnostic_response_cache_probe", False)),
+            bool(getattr(agent, "search_cached_equity_rank_keys", True)),
         )
     )
     native_search_call_ms = (time.perf_counter() - native_call_started) * 1000.0
     root_movegen_ms = float(scrabble_native.last_depth2_root_movegen_ms())
-    candidate_visits, candidate_root_ids, cap_meter_elapsed_ms, candidate_trial_elapsed_ms = candidate_visit_data
+    (candidate_visits, candidate_root_ids, cap_meter_elapsed_ms,
+     candidate_trial_elapsed_ms, candidate_trial_elapsed_ns) = candidate_visit_data
     peg1_base_diagnostics, peg1_iterative_tt_diagnostics, peg1_lmr_diagnostics, peg1_aspiration_diagnostics, peg1_pvs_diagnostics, cvar_diagnostics = peg1_preendgame_diagnostics
     cvar_active, cvar_eligible_candidates, cvar_mean_fallback, diagnostic_stage_times = cvar_diagnostics
     cvar_state_band, cvar_lower_active, cvar_upper_active = scrabble_native.last_depth2_cvar_diagnostics()
@@ -1132,6 +1152,9 @@ def native_search_choose_depth2(view: PublicView, agent, stats=None) -> Move | N
         stats.depth2_candidate_trial_elapsed_ms = [
             [float(value) for value in values] for values in candidate_trial_elapsed_ms
         ]
+        stats.depth2_candidate_trial_elapsed_ns = [
+            [int(value) for value in values] for values in candidate_trial_elapsed_ns
+        ]
         stats.gumbel_pool_ranks = list(gumbel_pool_ranks)
         stats.gumbel_selected_roots = list(gumbel_selected_roots)
         stats.gumbel_q_ranks = list(gumbel_q_ranks)
@@ -1245,6 +1268,9 @@ def native_search_choose_depth2(view: PublicView, agent, stats=None) -> Move | N
         agent.last_stats.depth2_candidate_root_ids = [str(value) for value in candidate_root_ids]
         agent.last_stats.depth2_candidate_trial_elapsed_ms = [
             [float(value) for value in values] for values in candidate_trial_elapsed_ms
+        ]
+        agent.last_stats.depth2_candidate_trial_elapsed_ns = [
+            [int(value) for value in values] for values in candidate_trial_elapsed_ns
         ]
         agent.last_stats.gumbel_pool_ranks = list(gumbel_pool_ranks)
         agent.last_stats.gumbel_selected_roots = list(gumbel_selected_roots)
@@ -1635,3 +1661,95 @@ def native_score_placements(
         row=row,
         col=col,
     )
+
+
+def native_bagless_horizon_search(
+    view: PublicView,
+    *,
+    budget_ms: int,
+    candidates: int = 12,
+    deep_width: int = 4,
+    max_depth: int = 6,
+    candidate_pool: str = "equity_score_union",
+    workers: int = 1,
+    conservation: bool = False,
+    fast_stuck_scan: bool = False,
+):
+    """Run the opt-in common-depth known-rack continuation for an empty bag."""
+    import scrabble_native
+
+    from .agents import _rank_search_candidates
+    from .endgame import game_from_public_view
+    from .moves import generate_plays, pass_move
+
+    if view.bag_count != 0:
+        raise ValueError("bagless horizon search requires an empty bag")
+    if not 1 <= int(workers) <= 4:
+        raise ValueError("bagless horizon workers must be between 1 and 4")
+    _ensure_trie(view.lexicon)
+    plays = generate_plays(view.board, view.rack, view.lexicon)
+    if not plays:
+        return pass_move(), {
+            "candidate_count": 0, "valid_candidates": 0, "completed_depth": 0,
+            "value": None, "nodes": 0, "elapsed_ms": 0.0, "fallback": True,
+        }
+
+    ranked = _rank_search_candidates(
+        plays, view, candidates=candidates, candidate_pool=candidate_pool
+    )
+    ranked_actions = list(ranked) + [pass_move()]
+    candidate_keys = [
+        (
+            move.direction == "H",
+            tuple((p.row, p.col, ord(p.letter) - ord("A"), bool(p.is_blank))
+                  for p in move.placements),
+        )
+        for move in ranked_actions
+    ]
+    game = game_from_public_view(view)
+    search = (
+        scrabble_native.evaluate_bounded_peg_endgame_root_candidates_broad_screen
+        if workers == 1
+        else scrabble_native.evaluate_bounded_peg_endgame_root_candidates_parallel_broad_screen
+    )
+    search_args = (
+        game.endgame_mode,
+        game.turn,
+        (game.scores[0], game.scores[1]),
+        game.consecutive_zeros,
+        game.over,
+        [tile.token() for tile in game.racks[0]],
+        [tile.token() for tile in game.racks[1]],
+        [tile.token() for tile in game.bag],
+        pack_board_cells(game.board),
+        _normalize_rng_state(game.rng.getstate()),
+        candidate_keys,
+        max(0, int(budget_ms)),
+        max(1, int(deep_width)),
+        max(1, int(max_depth)),
+    )
+    if workers == 1:
+        raw_valid, selected_key, value, completed_depth, nodes, elapsed_ms = search(
+            *search_args, bool(conservation), bool(fast_stuck_scan)
+        )
+    else:
+        raw_valid, selected_key, value, completed_depth, nodes, elapsed_ms = search(
+            *search_args, int(workers)
+        )
+    if not all(raw_valid):
+        raise RuntimeError("native bagless horizon search rejected a legal root candidate")
+    selected_key = (
+        None if selected_key is None
+        else (bool(selected_key[0]), tuple(tuple(item) for item in selected_key[1]))
+    )
+    by_key = dict(zip(candidate_keys, ranked_actions))
+    move = by_key.get(selected_key) if selected_key is not None else None
+    fallback = int(completed_depth) == 0 or move is None
+    if move is None:
+        move = ranked[0]
+    return move, {
+        "candidate_count": len(ranked_actions), "valid_candidates": sum(bool(x) for x in raw_valid),
+        "completed_depth": int(completed_depth),
+        "value": None if value is None else int(value), "nodes": int(nodes),
+        "elapsed_ms": float(elapsed_ms), "fallback": fallback,
+    }

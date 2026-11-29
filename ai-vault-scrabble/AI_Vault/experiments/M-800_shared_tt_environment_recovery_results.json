@@ -1,0 +1,927 @@
+{
+  "experiment_id": "M-800",
+  "failure": null,
+  "freeze_sha256": "6e62560dd4c48bef2525b79674d2f86326bbeeaead403a94720fb17f8bbea9ea",
+  "macondo_invocations": 0,
+  "mechanism_summary": {
+    "complete_pairs": 7,
+    "criteria": {
+      "actions_match_on_every_complete_pair": true,
+      "at_least_six_full_pairs": false,
+      "cross_world_hits_in_at_least_four_treatment_positions": false,
+      "median_node_ratio_le_0_75": false,
+      "median_wall_ratio_le_0_85": false
+    },
+    "full_pairs": 0,
+    "median_node_ratio": null,
+    "median_wall_ratio": null,
+    "treatment_positions_with_cross_world_hits": 3
+  },
+  "official_match_seeds_reserved": false,
+  "position_count": 7,
+  "position_results": [
+    {
+      "arm_order": [
+        "control",
+        "treatment"
+      ],
+      "arms": {
+        "control": {
+          "action": {
+            "exchange": [],
+            "kind": "play",
+            "placements": [
+              [
+                0,
+                9,
+                "A",
+                false
+              ],
+              [
+                1,
+                9,
+                "I",
+                false
+              ],
+              [
+                2,
+                9,
+                "R",
+                false
+              ],
+              [
+                3,
+                9,
+                "L",
+                false
+              ],
+              [
+                4,
+                9,
+                "I",
+                false
+              ],
+              [
+                5,
+                9,
+                "N",
+                false
+              ],
+              [
+                6,
+                9,
+                "E",
+                false
+              ]
+            ],
+            "score": 66
+          },
+          "legal_apply_and_tile_invariant": true,
+          "process_cpu_ms": 5750.0,
+          "shared_tt": false,
+          "stats": {
+            "depth2_cap_hit": true,
+            "depth2_effective_cap_ms": 6000.0,
+            "full_decision_wall_ms": 5860.884599853307,
+            "peg1_bstar_expansions": 1,
+            "peg1_bstar_proof_terminations": 0,
+            "peg1_iterative_tt_cross_world_hits": 0,
+            "peg1_iterative_tt_cross_world_probes": 0,
+            "peg1_iterative_tt_cutoffs": 0,
+            "peg1_iterative_tt_hits": 0,
+            "peg1_iterative_tt_max_completed_depth": 1,
+            "peg1_iterative_tt_probes": 1280,
+            "peg1_iterative_tt_stage0_candidates": 12,
+            "peg1_iterative_tt_stage0_worlds_per_candidate": 2,
+            "peg1_preendgame_elapsed_ms": 4500.156000000001,
+            "peg1_preendgame_fallback": true,
+            "peg1_preendgame_finalists": 4,
+            "peg1_preendgame_nodes": 52903,
+            "peg1_preendgame_worlds_completed": 2
+          },
+          "wall_ms_observed": 5860.889500007033
+        },
+        "treatment": {
+          "action": {
+            "exchange": [],
+            "kind": "play",
+            "placements": [
+              [
+                0,
+                9,
+                "A",
+                false
+              ],
+              [
+                1,
+                9,
+                "I",
+                false
+              ],
+              [
+                2,
+                9,
+                "R",
+                false
+              ],
+              [
+                3,
+                9,
+                "L",
+                false
+              ],
+              [
+                4,
+                9,
+                "I",
+                false
+              ],
+              [
+                5,
+                9,
+                "N",
+                false
+              ],
+              [
+                6,
+                9,
+                "E",
+                false
+              ]
+            ],
+            "score": 66
+          },
+          "legal_apply_and_tile_invariant": true,
+          "process_cpu_ms": 4390.625,
+          "shared_tt": true,
+          "stats": {
+            "depth2_cap_hit": true,
+            "depth2_effective_cap_ms": 6000.0,
+            "full_decision_wall_ms": 4584.884000010788,
+            "peg1_bstar_expansions": 1,
+            "peg1_bstar_proof_terminations": 0,
+            "peg1_iterative_tt_cross_world_hits": 0,
+            "peg1_iterative_tt_cross_world_probes": 0,
+            "peg1_iterative_tt_cutoffs": 0,
+            "peg1_iterative_tt_hits": 0,
+            "peg1_iterative_tt_max_completed_depth": 2,
+            "peg1_iterative_tt_probes": 1224,
+            "peg1_iterative_tt_stage0_candidates": 12,
+            "peg1_iterative_tt_stage0_worlds_per_candidate": 2,
+            "peg1_preendgame_elapsed_ms": 4500.1433,
+            "peg1_preendgame_fallback": true,
+            "peg1_preendgame_finalists": 4,
+            "peg1_preendgame_nodes": 52070,
+            "peg1_preendgame_worlds_completed": 1
+          },
+          "wall_ms_observed": 4584.888100158423
+        }
+      },
+      "complete_pair": true,
+      "local_seed": 7990002,
+      "paired_action_match": true,
+      "position_index": 0,
+      "same_full_world_set": false
+    },
+    {
+      "arm_order": [
+        "treatment",
+        "control"
+      ],
+      "arms": {
+        "control": {
+          "action": {
+            "exchange": [],
+            "kind": "play",
+            "placements": [
+              [
+                14,
+                0,
+                "N",
+                false
+              ],
+              [
+                14,
+                1,
+                "A",
+                false
+              ],
+              [
+                14,
+                2,
+                "U",
+                false
+              ],
+              [
+                14,
+                4,
+                "E",
+                false
+              ],
+              [
+                14,
+                5,
+                "A",
+                false
+              ]
+            ],
+            "score": 18
+          },
+          "legal_apply_and_tile_invariant": true,
+          "process_cpu_ms": 4421.875,
+          "shared_tt": false,
+          "stats": {
+            "depth2_cap_hit": true,
+            "depth2_effective_cap_ms": 6000.0,
+            "full_decision_wall_ms": 4548.442599829286,
+            "peg1_bstar_expansions": 1,
+            "peg1_bstar_proof_terminations": 0,
+            "peg1_iterative_tt_cross_world_hits": 0,
+            "peg1_iterative_tt_cross_world_probes": 0,
+            "peg1_iterative_tt_cutoffs": 0,
+            "peg1_iterative_tt_hits": 0,
+            "peg1_iterative_tt_max_completed_depth": 1,
+            "peg1_iterative_tt_probes": 2200,
+            "peg1_iterative_tt_stage0_candidates": 12,
+            "peg1_iterative_tt_stage0_worlds_per_candidate": 2,
+            "peg1_preendgame_elapsed_ms": 4500.1096,
+            "peg1_preendgame_fallback": true,
+            "peg1_preendgame_finalists": 4,
+            "peg1_preendgame_nodes": 30436,
+            "peg1_preendgame_worlds_completed": 6
+          },
+          "wall_ms_observed": 4548.445099964738
+        },
+        "treatment": {
+          "action": {
+            "exchange": [],
+            "kind": "play",
+            "placements": [
+              [
+                14,
+                0,
+                "N",
+                false
+              ],
+              [
+                14,
+                1,
+                "A",
+                false
+              ],
+              [
+                14,
+                2,
+                "U",
+                false
+              ],
+              [
+                14,
+                4,
+                "E",
+                false
+              ],
+              [
+                14,
+                5,
+                "A",
+                false
+              ]
+            ],
+            "score": 18
+          },
+          "legal_apply_and_tile_invariant": true,
+          "process_cpu_ms": 4453.125,
+          "shared_tt": true,
+          "stats": {
+            "depth2_cap_hit": true,
+            "depth2_effective_cap_ms": 6000.0,
+            "full_decision_wall_ms": 4556.813200004399,
+            "peg1_bstar_expansions": 1,
+            "peg1_bstar_proof_terminations": 0,
+            "peg1_iterative_tt_cross_world_hits": 6,
+            "peg1_iterative_tt_cross_world_probes": 6,
+            "peg1_iterative_tt_cutoffs": 6,
+            "peg1_iterative_tt_hits": 6,
+            "peg1_iterative_tt_max_completed_depth": 2,
+            "peg1_iterative_tt_probes": 1633,
+            "peg1_iterative_tt_stage0_candidates": 12,
+            "peg1_iterative_tt_stage0_worlds_per_candidate": 2,
+            "peg1_preendgame_elapsed_ms": 4500.2334,
+            "peg1_preendgame_fallback": true,
+            "peg1_preendgame_finalists": 4,
+            "peg1_preendgame_nodes": 33903,
+            "peg1_preendgame_worlds_completed": 6
+          },
+          "wall_ms_observed": 4556.816100142896
+        }
+      },
+      "complete_pair": true,
+      "local_seed": 7990003,
+      "paired_action_match": true,
+      "position_index": 1,
+      "same_full_world_set": false
+    },
+    {
+      "arm_order": [
+        "control",
+        "treatment"
+      ],
+      "arms": {
+        "control": {
+          "action": {
+            "exchange": [],
+            "kind": "play",
+            "placements": [
+              [
+                6,
+                8,
+                "L",
+                false
+              ],
+              [
+                7,
+                8,
+                "A",
+                false
+              ]
+            ],
+            "score": 17
+          },
+          "legal_apply_and_tile_invariant": true,
+          "process_cpu_ms": 4375.0,
+          "shared_tt": false,
+          "stats": {
+            "depth2_cap_hit": true,
+            "depth2_effective_cap_ms": 6000.0,
+            "full_decision_wall_ms": 4559.843599796295,
+            "peg1_bstar_expansions": 1,
+            "peg1_bstar_proof_terminations": 0,
+            "peg1_iterative_tt_cross_world_hits": 0,
+            "peg1_iterative_tt_cross_world_probes": 0,
+            "peg1_iterative_tt_cutoffs": 0,
+            "peg1_iterative_tt_hits": 0,
+            "peg1_iterative_tt_max_completed_depth": 1,
+            "peg1_iterative_tt_probes": 693,
+            "peg1_iterative_tt_stage0_candidates": 12,
+            "peg1_iterative_tt_stage0_worlds_per_candidate": 2,
+            "peg1_preendgame_elapsed_ms": 4500.1582,
+            "peg1_preendgame_fallback": true,
+            "peg1_preendgame_finalists": 4,
+            "peg1_preendgame_nodes": 22704,
+            "peg1_preendgame_worlds_completed": 1
+          },
+          "wall_ms_observed": 4559.846400283277
+        },
+        "treatment": {
+          "action": {
+            "exchange": [],
+            "kind": "play",
+            "placements": [
+              [
+                6,
+                8,
+                "L",
+                false
+              ],
+              [
+                7,
+                8,
+                "A",
+                false
+              ]
+            ],
+            "score": 17
+          },
+          "legal_apply_and_tile_invariant": true,
+          "process_cpu_ms": 4515.625,
+          "shared_tt": true,
+          "stats": {
+            "depth2_cap_hit": true,
+            "depth2_effective_cap_ms": 6000.0,
+            "full_decision_wall_ms": 4558.182300068438,
+            "peg1_bstar_expansions": 1,
+            "peg1_bstar_proof_terminations": 0,
+            "peg1_iterative_tt_cross_world_hits": 0,
+            "peg1_iterative_tt_cross_world_probes": 0,
+            "peg1_iterative_tt_cutoffs": 0,
+            "peg1_iterative_tt_hits": 0,
+            "peg1_iterative_tt_max_completed_depth": 1,
+            "peg1_iterative_tt_probes": 701,
+            "peg1_iterative_tt_stage0_candidates": 12,
+            "peg1_iterative_tt_stage0_worlds_per_candidate": 2,
+            "peg1_preendgame_elapsed_ms": 4500.7287,
+            "peg1_preendgame_fallback": true,
+            "peg1_preendgame_finalists": 4,
+            "peg1_preendgame_nodes": 23172,
+            "peg1_preendgame_worlds_completed": 1
+          },
+          "wall_ms_observed": 4558.184700086713
+        }
+      },
+      "complete_pair": true,
+      "local_seed": 7990004,
+      "paired_action_match": true,
+      "position_index": 2,
+      "same_full_world_set": false
+    },
+    {
+      "arm_order": [
+        "treatment",
+        "control"
+      ],
+      "arms": {
+        "control": {
+          "action": {
+            "exchange": [],
+            "kind": "play",
+            "placements": [
+              [
+                1,
+                11,
+                "G",
+                false
+              ],
+              [
+                2,
+                11,
+                "E",
+                false
+              ],
+              [
+                3,
+                11,
+                "N",
+                false
+              ],
+              [
+                4,
+                11,
+                "I",
+                false
+              ],
+              [
+                5,
+                11,
+                "C",
+                false
+              ]
+            ],
+            "score": 25
+          },
+          "legal_apply_and_tile_invariant": true,
+          "process_cpu_ms": 4437.5,
+          "shared_tt": false,
+          "stats": {
+            "depth2_cap_hit": true,
+            "depth2_effective_cap_ms": 6000.0,
+            "full_decision_wall_ms": 4549.245300237089,
+            "peg1_bstar_expansions": 1,
+            "peg1_bstar_proof_terminations": 0,
+            "peg1_iterative_tt_cross_world_hits": 0,
+            "peg1_iterative_tt_cross_world_probes": 0,
+            "peg1_iterative_tt_cutoffs": 0,
+            "peg1_iterative_tt_hits": 0,
+            "peg1_iterative_tt_max_completed_depth": 2,
+            "peg1_iterative_tt_probes": 911,
+            "peg1_iterative_tt_stage0_candidates": 12,
+            "peg1_iterative_tt_stage0_worlds_per_candidate": 2,
+            "peg1_preendgame_elapsed_ms": 4500.100200000001,
+            "peg1_preendgame_fallback": true,
+            "peg1_preendgame_finalists": 4,
+            "peg1_preendgame_nodes": 44440,
+            "peg1_preendgame_worlds_completed": 0
+          },
+          "wall_ms_observed": 4549.24779990688
+        },
+        "treatment": {
+          "action": {
+            "exchange": [],
+            "kind": "play",
+            "placements": [
+              [
+                1,
+                11,
+                "G",
+                false
+              ],
+              [
+                2,
+                11,
+                "E",
+                false
+              ],
+              [
+                3,
+                11,
+                "N",
+                false
+              ],
+              [
+                4,
+                11,
+                "I",
+                false
+              ],
+              [
+                5,
+                11,
+                "C",
+                false
+              ]
+            ],
+            "score": 25
+          },
+          "legal_apply_and_tile_invariant": true,
+          "process_cpu_ms": 4453.125,
+          "shared_tt": true,
+          "stats": {
+            "depth2_cap_hit": true,
+            "depth2_effective_cap_ms": 6000.0,
+            "full_decision_wall_ms": 4546.843400225043,
+            "peg1_bstar_expansions": 1,
+            "peg1_bstar_proof_terminations": 0,
+            "peg1_iterative_tt_cross_world_hits": 3,
+            "peg1_iterative_tt_cross_world_probes": 3,
+            "peg1_iterative_tt_cutoffs": 3,
+            "peg1_iterative_tt_hits": 3,
+            "peg1_iterative_tt_max_completed_depth": 3,
+            "peg1_iterative_tt_probes": 944,
+            "peg1_iterative_tt_stage0_candidates": 12,
+            "peg1_iterative_tt_stage0_worlds_per_candidate": 2,
+            "peg1_preendgame_elapsed_ms": 4500.1157,
+            "peg1_preendgame_fallback": true,
+            "peg1_preendgame_finalists": 4,
+            "peg1_preendgame_nodes": 45477,
+            "peg1_preendgame_worlds_completed": 2
+          },
+          "wall_ms_observed": 4546.846100129187
+        }
+      },
+      "complete_pair": true,
+      "local_seed": 7990005,
+      "paired_action_match": true,
+      "position_index": 3,
+      "same_full_world_set": false
+    },
+    {
+      "arm_order": [
+        "control",
+        "treatment"
+      ],
+      "arms": {
+        "control": {
+          "action": {
+            "exchange": [],
+            "kind": "play",
+            "placements": [
+              [
+                14,
+                0,
+                "R",
+                false
+              ],
+              [
+                14,
+                1,
+                "E",
+                false
+              ]
+            ],
+            "score": 59
+          },
+          "legal_apply_and_tile_invariant": true,
+          "process_cpu_ms": 4531.25,
+          "shared_tt": false,
+          "stats": {
+            "depth2_cap_hit": true,
+            "depth2_effective_cap_ms": 6000.0,
+            "full_decision_wall_ms": 4564.22849977389,
+            "peg1_bstar_expansions": 1,
+            "peg1_bstar_proof_terminations": 0,
+            "peg1_iterative_tt_cross_world_hits": 0,
+            "peg1_iterative_tt_cross_world_probes": 0,
+            "peg1_iterative_tt_cutoffs": 0,
+            "peg1_iterative_tt_hits": 0,
+            "peg1_iterative_tt_max_completed_depth": 2,
+            "peg1_iterative_tt_probes": 457,
+            "peg1_iterative_tt_stage0_candidates": 12,
+            "peg1_iterative_tt_stage0_worlds_per_candidate": 2,
+            "peg1_preendgame_elapsed_ms": 4500.3275,
+            "peg1_preendgame_fallback": true,
+            "peg1_preendgame_finalists": 4,
+            "peg1_preendgame_nodes": 26695,
+            "peg1_preendgame_worlds_completed": 0
+          },
+          "wall_ms_observed": 4564.231500029564
+        },
+        "treatment": {
+          "action": {
+            "exchange": [],
+            "kind": "play",
+            "placements": [
+              [
+                14,
+                0,
+                "R",
+                false
+              ],
+              [
+                14,
+                1,
+                "E",
+                false
+              ]
+            ],
+            "score": 59
+          },
+          "legal_apply_and_tile_invariant": true,
+          "process_cpu_ms": 4515.625,
+          "shared_tt": true,
+          "stats": {
+            "depth2_cap_hit": true,
+            "depth2_effective_cap_ms": 6000.0,
+            "full_decision_wall_ms": 4580.3530998528,
+            "peg1_bstar_expansions": 1,
+            "peg1_bstar_proof_terminations": 0,
+            "peg1_iterative_tt_cross_world_hits": 0,
+            "peg1_iterative_tt_cross_world_probes": 0,
+            "peg1_iterative_tt_cutoffs": 0,
+            "peg1_iterative_tt_hits": 0,
+            "peg1_iterative_tt_max_completed_depth": 2,
+            "peg1_iterative_tt_probes": 453,
+            "peg1_iterative_tt_stage0_candidates": 12,
+            "peg1_iterative_tt_stage0_worlds_per_candidate": 2,
+            "peg1_preendgame_elapsed_ms": 4500.2771,
+            "peg1_preendgame_fallback": true,
+            "peg1_preendgame_finalists": 4,
+            "peg1_preendgame_nodes": 25443,
+            "peg1_preendgame_worlds_completed": 0
+          },
+          "wall_ms_observed": 4580.3558002226055
+        }
+      },
+      "complete_pair": true,
+      "local_seed": 7990006,
+      "paired_action_match": true,
+      "position_index": 4,
+      "same_full_world_set": false
+    },
+    {
+      "arm_order": [
+        "treatment",
+        "control"
+      ],
+      "arms": {
+        "control": {
+          "action": {
+            "exchange": [],
+            "kind": "play",
+            "placements": [
+              [
+                9,
+                3,
+                "D",
+                false
+              ],
+              [
+                10,
+                3,
+                "I",
+                false
+              ],
+              [
+                11,
+                3,
+                "N",
+                false
+              ],
+              [
+                12,
+                3,
+                "E",
+                false
+              ],
+              [
+                13,
+                3,
+                "R",
+                false
+              ]
+            ],
+            "score": 14
+          },
+          "legal_apply_and_tile_invariant": true,
+          "process_cpu_ms": 4453.125,
+          "shared_tt": false,
+          "stats": {
+            "depth2_cap_hit": true,
+            "depth2_effective_cap_ms": 6000.0,
+            "full_decision_wall_ms": 4563.920199871063,
+            "peg1_bstar_expansions": 1,
+            "peg1_bstar_proof_terminations": 0,
+            "peg1_iterative_tt_cross_world_hits": 0,
+            "peg1_iterative_tt_cross_world_probes": 0,
+            "peg1_iterative_tt_cutoffs": 0,
+            "peg1_iterative_tt_hits": 0,
+            "peg1_iterative_tt_max_completed_depth": 2,
+            "peg1_iterative_tt_probes": 604,
+            "peg1_iterative_tt_stage0_candidates": 12,
+            "peg1_iterative_tt_stage0_worlds_per_candidate": 2,
+            "peg1_preendgame_elapsed_ms": 4500.0969,
+            "peg1_preendgame_fallback": true,
+            "peg1_preendgame_finalists": 4,
+            "peg1_preendgame_nodes": 24153,
+            "peg1_preendgame_worlds_completed": 1
+          },
+          "wall_ms_observed": 4563.923200126737
+        },
+        "treatment": {
+          "action": {
+            "exchange": [],
+            "kind": "play",
+            "placements": [
+              [
+                9,
+                3,
+                "D",
+                false
+              ],
+              [
+                10,
+                3,
+                "I",
+                false
+              ],
+              [
+                11,
+                3,
+                "N",
+                false
+              ],
+              [
+                12,
+                3,
+                "E",
+                false
+              ],
+              [
+                13,
+                3,
+                "R",
+                false
+              ]
+            ],
+            "score": 14
+          },
+          "legal_apply_and_tile_invariant": true,
+          "process_cpu_ms": 4437.5,
+          "shared_tt": true,
+          "stats": {
+            "depth2_cap_hit": true,
+            "depth2_effective_cap_ms": 6000.0,
+            "full_decision_wall_ms": 4553.9764999412,
+            "peg1_bstar_expansions": 1,
+            "peg1_bstar_proof_terminations": 0,
+            "peg1_iterative_tt_cross_world_hits": 6,
+            "peg1_iterative_tt_cross_world_probes": 6,
+            "peg1_iterative_tt_cutoffs": 6,
+            "peg1_iterative_tt_hits": 6,
+            "peg1_iterative_tt_max_completed_depth": 2,
+            "peg1_iterative_tt_probes": 802,
+            "peg1_iterative_tt_stage0_candidates": 12,
+            "peg1_iterative_tt_stage0_worlds_per_candidate": 2,
+            "peg1_preendgame_elapsed_ms": 4500.4555,
+            "peg1_preendgame_fallback": true,
+            "peg1_preendgame_finalists": 4,
+            "peg1_preendgame_nodes": 27909,
+            "peg1_preendgame_worlds_completed": 4
+          },
+          "wall_ms_observed": 4553.979400079697
+        }
+      },
+      "complete_pair": true,
+      "local_seed": 7990007,
+      "paired_action_match": true,
+      "position_index": 5,
+      "same_full_world_set": false
+    },
+    {
+      "arm_order": [
+        "control",
+        "treatment"
+      ],
+      "arms": {
+        "control": {
+          "action": {
+            "exchange": [],
+            "kind": "play",
+            "placements": [
+              [
+                7,
+                4,
+                "H",
+                false
+              ],
+              [
+                8,
+                4,
+                "O",
+                false
+              ],
+              [
+                9,
+                4,
+                "N",
+                false
+              ]
+            ],
+            "score": 18
+          },
+          "legal_apply_and_tile_invariant": true,
+          "process_cpu_ms": 4609.375,
+          "shared_tt": false,
+          "stats": {
+            "depth2_cap_hit": true,
+            "depth2_effective_cap_ms": 6000.0,
+            "full_decision_wall_ms": 4661.433599889278,
+            "peg1_bstar_expansions": 1,
+            "peg1_bstar_proof_terminations": 0,
+            "peg1_iterative_tt_cross_world_hits": 0,
+            "peg1_iterative_tt_cross_world_probes": 0,
+            "peg1_iterative_tt_cutoffs": 0,
+            "peg1_iterative_tt_hits": 0,
+            "peg1_iterative_tt_max_completed_depth": 2,
+            "peg1_iterative_tt_probes": 423,
+            "peg1_iterative_tt_stage0_candidates": 12,
+            "peg1_iterative_tt_stage0_worlds_per_candidate": 2,
+            "peg1_preendgame_elapsed_ms": 4500.8235,
+            "peg1_preendgame_fallback": true,
+            "peg1_preendgame_finalists": 4,
+            "peg1_preendgame_nodes": 14926,
+            "peg1_preendgame_worlds_completed": 0
+          },
+          "wall_ms_observed": 4661.436399910599
+        },
+        "treatment": {
+          "action": {
+            "exchange": [],
+            "kind": "play",
+            "placements": [
+              [
+                7,
+                4,
+                "H",
+                false
+              ],
+              [
+                8,
+                4,
+                "O",
+                false
+              ],
+              [
+                9,
+                4,
+                "N",
+                false
+              ]
+            ],
+            "score": 18
+          },
+          "legal_apply_and_tile_invariant": true,
+          "process_cpu_ms": 4562.5,
+          "shared_tt": true,
+          "stats": {
+            "depth2_cap_hit": true,
+            "depth2_effective_cap_ms": 6000.0,
+            "full_decision_wall_ms": 4630.569700151682,
+            "peg1_bstar_expansions": 1,
+            "peg1_bstar_proof_terminations": 0,
+            "peg1_iterative_tt_cross_world_hits": 0,
+            "peg1_iterative_tt_cross_world_probes": 0,
+            "peg1_iterative_tt_cutoffs": 0,
+            "peg1_iterative_tt_hits": 0,
+            "peg1_iterative_tt_max_completed_depth": 2,
+            "peg1_iterative_tt_probes": 459,
+            "peg1_iterative_tt_stage0_candidates": 12,
+            "peg1_iterative_tt_stage0_worlds_per_candidate": 2,
+            "peg1_preendgame_elapsed_ms": 4500.6543,
+            "peg1_preendgame_fallback": true,
+            "peg1_preendgame_finalists": 4,
+            "peg1_preendgame_nodes": 16402,
+            "peg1_preendgame_worlds_completed": 0
+          },
+          "wall_ms_observed": 4630.572199821472
+        }
+      },
+      "complete_pair": true,
+      "local_seed": 7990008,
+      "paired_action_match": true,
+      "position_index": 6,
+      "same_full_world_set": false
+    }
+  ],
+  "search_calls": 14,
+  "status": "MECHANISM_GATE_FAIL"
+}

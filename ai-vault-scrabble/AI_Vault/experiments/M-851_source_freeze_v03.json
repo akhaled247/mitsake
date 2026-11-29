@@ -1,0 +1,36 @@
+{
+  "amendments": [
+    "M-851_amendment01_test_workdir.md",
+    "M-851_amendment02_absolute_python.md"
+  ],
+  "experiment_id": "M-851",
+  "frozen_at_utc": "2026-11-22T14:20:39.473585+00:00",
+  "hard_timeout_seconds": 30,
+  "inputs": {
+    "M838/M846/M847 fixtures_reused": false,
+    "cloud": false,
+    "macondo": false,
+    "nwl23": false,
+    "official_seeds": false
+  },
+  "primary_family": "Search structure and endgame solving",
+  "production_defaults_changed": false,
+  "runtime": "3.13.14 (tags/v3.13.14:fd17997, Jun 10 2026, 13:03:48) [MSC v.1944 64 bit (AMD64)]",
+  "sha256": {
+    "ai-vault-scrabble/AI_Vault/experiments/M-851_amendment01_test_workdir.md": "e46b6cfa7d075fff532967f34d1f6d1c1a7fa3c6b0bdd72efdf1e6a1bb9b1631",
+    "ai-vault-scrabble/AI_Vault/experiments/M-851_amendment02_absolute_python.md": "1cfff88878e692a35742171d166454b7317d70c3ee35bce356c3aac5cbfa5ec5",
+    "ai-vault-scrabble/AI_Vault/experiments/M-851_scrabble_ismcts_preregistration.md": "33b57709ef73c728290d128df500ddab5d46fd7363aa41060b74e2e1efd88f09",
+    "mitsake/scrabble_engine/m851_information_set.py": "d4ad8a8c68a1f9be4a5e2cecee35a3abfaf5052ec0cb7ac5e0111403168294a4",
+    "mitsake/tests/test_m851_information_set.py": "a4657fe0b0171a3eeaeb82cc222ea50962d0605d300a89a17650a03e38e59f56"
+  },
+  "status": "FROZEN_BEFORE_TIER1_TEST_V03",
+  "supervision": "M841 direct-child watchdog",
+  "test_command": [
+    "C:\\GitHub\\scrabble\\mitsake\\.venv\\Scripts\\python.exe",
+    "-m",
+    "pytest",
+    "tests/test_m851_information_set.py",
+    "-q"
+  ],
+  "working_directory": "mitsake"
+}

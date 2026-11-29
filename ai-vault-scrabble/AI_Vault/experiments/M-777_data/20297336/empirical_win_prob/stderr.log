@@ -1,0 +1,25 @@
+Traceback (most recent call last):
+  File "C:\GitHub\scrabble\mitsake\scripts\ex043_macondo_panel.py", line 692, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "C:\GitHub\scrabble\mitsake\scripts\ex043_macondo_panel.py", line 502, in main
+    row = play_search_vs_macondo(
+        lexicon,
+    ...<68 lines>...
+        preserve_agent_racks_across_seat_swap=args.preserve_agent_racks,
+    )
+  File "C:\GitHub\scrabble\mitsake\scrabble_engine\macondo_match.py", line 253, in play_search_vs_macondo
+    search = _search_agent(
+        game_seed,
+    ...<55 lines>...
+        total_decision_deadline_ms=total_decision_deadline_ms,
+    )
+  File "C:\GitHub\scrabble\mitsake\scrabble_engine\macondo_match.py", line 91, in _search_agent
+    return SearchAgent(
+        seed=game_seed,
+    ...<56 lines>...
+        search_decision_deadline_reserve_ms=decision_deadline_reserve_ms,
+    )
+  File "C:\GitHub\scrabble\mitsake\scrabble_engine\agents.py", line 795, in __init__
+    raise ValueError("search_parallel_rollouts requires the frozen EX-182 depth-2 court")
+ValueError: search_parallel_rollouts requires the frozen EX-182 depth-2 court

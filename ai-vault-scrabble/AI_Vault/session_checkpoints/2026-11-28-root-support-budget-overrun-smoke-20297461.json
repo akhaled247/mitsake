@@ -1,0 +1,498 @@
+{
+  "status": "complete",
+  "classification": "fixed decision-time root-work profile; not strength evidence",
+  "fixture": "..\\ai-vault-scrabble\\AI_Vault\\experiments\\M-794_data\\20297461\\control\\turns.jsonl",
+  "source_use": "public predecision board, scores, player, bag and rack sizes; only unseen > 8; synthetic current rack",
+  "lexicon": "NWL23, local authorized environment only",
+  "macondo": {
+    "version": "v0.13.9",
+    "bot": "SIMMING_BOT",
+    "threads": 1,
+    "minimum_sim_plies": 5,
+    "stopping": "standard Stop99",
+    "decision_budget_ms": 2500,
+    "root_work_unit": "sum of per-root first-ply CandidateStats iterations"
+  },
+  "mitsake": {
+    "engine": "Rust",
+    "candidate_pool": "equity_score_union",
+    "candidates": 12,
+    "trials": 8,
+    "depth": 2,
+    "inner_reply": "static_equity",
+    "decision_budget_ms": 2500,
+    "root_work_unit": "completed full depth-2 root trials"
+  },
+  "work_unit_caveat": "Macondo 5-ply root trajectories and Mitsake 2-ply trials are reported separately; only decision wall budget is common.",
+  "repetitions_per_state": 1,
+  "eligible_trace_row_ordinals": [
+    0
+  ],
+  "process_timeout_seconds": 30.0,
+  "summary": {
+    "macondo": {
+      "calls": 1,
+      "median_decision_wall_seconds": 2.0494547,
+      "total_decision_wall_seconds": 2.0494547,
+      "median_root_candidates": 100,
+      "median_realized_root_trials": 2100,
+      "total_realized_root_trials": 2100,
+      "root_trials_per_second": 1024.6628042083585,
+      "calls_over_2500ms_budget": 0
+    },
+    "mitsake": {
+      "calls": 1,
+      "median_decision_wall_seconds": 1.4266352999839,
+      "total_decision_wall_seconds": 1.4266352999839,
+      "median_root_candidates": 12,
+      "median_realized_root_trials": 96,
+      "total_realized_root_trials": 96,
+      "root_trials_per_second": 67.29119908997302,
+      "calls_over_2500ms_budget": 0
+    }
+  },
+  "elapsed_profile_seconds": 3.6287593000160996,
+  "platform": "Windows-11-10.0.26200-SP0",
+  "rows": [
+    {
+      "position": 0,
+      "repetition": 0,
+      "macondo": {
+        "return_code": 0,
+        "decision_wall_seconds": 2.0494547,
+        "over_2500ms_budget": false,
+        "process_wall_seconds": 2.1969391999882646,
+        "context_error": "context deadline exceeded",
+        "inferred_racks": -1,
+        "root_candidates": 100,
+        "realized_root_trials": 2100,
+        "ignored_roots": 0,
+        "root_work": [
+          {
+            "first_ply_iterations": 21,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 21,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 21,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 21,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 21,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 21,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 21,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 21,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 21,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 21,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 21,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 21,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 21,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 21,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 21,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 21,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 21,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 21,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 21,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 21,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 21,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 21,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 21,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 21,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 21,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 21,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 21,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 21,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 21,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 21,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 21,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 21,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 21,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 21,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 21,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 21,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 21,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 21,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 21,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 21,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 21,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 21,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 21,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 21,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 21,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 21,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 21,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 21,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 21,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 21,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 21,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 21,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 21,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 21,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 21,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 21,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 21,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 21,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 21,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 21,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 21,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 21,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 21,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 21,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 21,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 21,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 21,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 21,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 21,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 21,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 21,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 21,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 21,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 21,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 21,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 21,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 21,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 21,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 21,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 21,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 21,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 21,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 21,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 21,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 21,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 21,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 21,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 21,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 21,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 21,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 21,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 21,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 21,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 21,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 21,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 21,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 21,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 21,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 21,
+            "ignored": false
+          },
+          {
+            "first_ply_iterations": 21,
+            "ignored": false
+          }
+        ]
+      },
+      "mitsake": {
+        "decision_wall_seconds": 1.4266352999839,
+        "over_2500ms_budget": false,
+        "root_candidates": 12,
+        "realized_root_trials": 96,
+        "fallback_depth1_trials": 0,
+        "candidate_visits": [
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8
+        ],
+        "deadline_hit": false,
+        "root_movegen_interrupted": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+# M849 amendment 02: embedded Python test environment
+
+The corrected test selector executed exactly one registered test, but `Python::initialize()` failed before entering the test body because the child did not inherit `PYTHONHOME`; stderr reports that Python could not import `encodings`. No fixture/search values were evaluated. Preserve attempt 02 and its frozen environment. Set `PYTHONHOME` to the already verified CPython 3.13 base prefix `C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0`, freeze this environment in v03, and execute once in a new child directory. No test, fixture, thresholds, or hypotheses change.
