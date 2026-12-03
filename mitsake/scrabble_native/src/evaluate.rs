@@ -1,6 +1,7 @@
 //! Heuristic equity (mirrors scrabble_engine.evaluate).
 
 use crate::board::{BOARD_SIZE, CELLS};
+use crate::rules::RACK_SIZE;
 use crate::score::ScoredPlacement;
 
 const OPEN_TW_PENALTY: f64 = 3.0;
@@ -165,9 +166,52 @@ pub fn remaining_letters(
     (letters, blanks)
 }
 
+/// Evaluate the leave after a play without allocating a rack Vec on the hot
+/// equity-ranking path. Legal Scrabble racks contain at most `RACK_SIZE`
+/// tiles; unusual oversized inputs keep the general allocation-based behavior.
+#[inline]
+fn leave_after_play(
+    rack_counts: &[i32; 27],
+    placements: &[(usize, usize, u8, bool)],
+) -> f64 {
+    let rack_size: usize = rack_counts.iter().map(|&count| count.max(0) as usize).sum();
+    if rack_size > RACK_SIZE {
+        let (letters, blanks) = remaining_letters(rack_counts, placements);
+        return leave_value(&letters, &blanks);
+    }
+
+    let mut remaining = *rack_counts;
+    for &(_, _, letter_idx, is_blank) in placements {
+        let idx = if is_blank {
+            26
+        } else if (letter_idx as usize) < 26 {
+            letter_idx as usize
+        } else {
+            continue;
+        };
+        if remaining[idx] > 0 {
+            remaining[idx] -= 1;
+        }
+    }
+
+    let mut letters = [0u8; RACK_SIZE];
+    let mut blanks = [false; RACK_SIZE];
+    let mut len = 0;
+    for (idx, &count) in remaining[..26].iter().enumerate() {
+        for _ in 0..count.max(0) {
+            letters[len] = idx as u8;
+            len += 1;
+        }
+    }
+    for _ in 0..remaining[26].max(0) {
+        blanks[len] = true;
+        len += 1;
+    }
+    leave_value(&letters[..len], &blanks[..len])
+}
+
 pub fn equity(board: &[u8; CELLS], rack_counts: &[i32; 27], play: &ScoredPlacement) -> f64 {
-    let (letters, blanks) = remaining_letters(rack_counts, &play.placements);
-    let leave = leave_value(&letters, &blanks);
+    let leave = leave_after_play(rack_counts, &play.placements);
     let exposure = if crate::klv2::is_loaded() {
         0.0
     } else {
@@ -272,4 +316,54 @@ pub fn best_by_equity(
         }
     }
     Some(best.clone())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::{leave_after_play, leave_value, remaining_letters};
+
+    #[test]
+    fn stack_leave_matches_allocation_path_for_racks_and_plays() {
+        let mut state = 0x9e37_79b9u32;
+        for _ in 0..20_000 {
+            let mut rack = [0i32; 27];
+            for _ in 0..7 {
+                state = state.wrapping_mul(1_664_525).wrapping_add(1_013_904_223);
+                rack[(state % 27) as usize] += 1;
+            }
+
+            let mut pool = Vec::new();
+            for (idx, &count) in rack.iter().enumerate() {
+                for _ in 0..count {
+                    pool.push(idx);
+                }
+            }
+            let mut placements = Vec::new();
+            let play_len = pool.len().min((state as usize) % 8);
+            for i in 0..play_len {
+                state = state.wrapping_mul(1_664_525).wrapping_add(1_013_904_223);
+                let j = (state as usize) % pool.len();
+                let idx = pool.swap_remove(j);
+                placements.push((7, i, if idx == 26 { 0 } else { idx as u8 }, idx == 26));
+            }
+
+            let (letters, blanks) = remaining_letters(&rack, &placements);
+            let expected = leave_value(&letters, &blanks);
+            let actual = leave_after_play(&rack, &placements);
+            assert_eq!(actual, expected, "rack={rack:?}, placements={placements:?}");
+        }
+    }
+
+    #[test]
+    fn oversized_racks_keep_general_allocation_behavior() {
+        let mut rack = [0i32; 27];
+        rack[0] = 8;
+        rack[26] = 2;
+        let placements = [(7, 0, 0, false), (7, 1, 0, true)];
+        let (letters, blanks) = remaining_letters(&rack, &placements);
+        assert_eq!(
+            leave_after_play(&rack, &placements),
+            leave_value(&letters, &blanks)
+        );
+    }
 }
