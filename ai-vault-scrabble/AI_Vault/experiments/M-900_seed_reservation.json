@@ -1,0 +1,57 @@
+{
+  "experiment_id": "M-900",
+  "status": "ANALYZED_SCREEN_FAIL_NO_PROMOTION",
+  "cluster_seeds": [
+    20297488,
+    20297489,
+    20297490,
+    20297491,
+    20297492,
+    20297493,
+    20297494,
+    20297495
+  ],
+  "seed_range_inclusive": [
+    20297488,
+    20297495
+  ],
+  "games_per_arm_cluster": 2,
+  "arm_count": 2,
+  "arms": [
+    "recompute_500ms",
+    "cached_onepass_400ms"
+  ],
+  "seat_swap": true,
+  "preserve_agent_racks": true,
+  "total_games": 32,
+  "macondo_version": "v0.13.9",
+  "macondo_bot": "SIMMING_BOT",
+  "macondo_sim_threads": 4,
+  "mitsake_search_processes": 1,
+  "valid_clusters_required": 7,
+  "cluster_order_alternates": true,
+  "retry_or_replacement_allowed": false,
+  "screen_only": true,
+  "promotion_authorized": false,
+  "preregistration": "M-900_onepass_reduced-budget_preregistration.md",
+  "seed_audit": "20297485-20297487 retired after quarantined M865-M867 id collision; this reservation begins at the next unused official seed",
+  "invoked_seeds": [
+    20297488,
+    20297489,
+    20297490,
+    20297491,
+    20297492,
+    20297493,
+    20297494,
+    20297495
+  ],
+  "started_at_utc": "2026-11-30T00:13:53Z",
+  "closed_at_utc": "2026-11-30T03:11:57Z",
+  "uninvoked_seeds_retired": [],
+  "valid_clusters": 8,
+  "stop_reason": "all clusters completed",
+  "outcome_analysis_performed": true,
+  "analysis_report": "ai-vault-scrabble/AI_Vault/experiments/M-900/results.md",
+  "analysis_sha256": "b6a18b0f20425df370d659a2cf19638963543933d700c0588008a68ddbed5c92",
+  "diagnostics_report": "ai-vault-scrabble/AI_Vault/experiments/M-900/diagnostics.md"
+}

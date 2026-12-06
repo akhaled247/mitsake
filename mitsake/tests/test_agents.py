@@ -1,4 +1,5 @@
 import random
+from collections import Counter
 
 import pytest
 
@@ -6,10 +7,12 @@ from scrabble_engine.agents import GreedyAgent, HeuristicAgent, RandomAgent, Sea
 from scrabble_engine.board import Board
 from scrabble_engine.evaluate import exposure_penalty, leave_value
 from scrabble_engine.game import Game
+from scrabble_engine.game import PublicView
 from scrabble_engine.lexicon import Lexicon
+from scrabble_engine.macondo_match import _search_agent
 from scrabble_engine.moves import generate_plays
 from scrabble_engine.rules import Placement
-from scrabble_engine.tiles import Tile
+from scrabble_engine.tiles import DISTRIBUTION, Tile
 from scrabble_engine.evaluate import equity
 
 
@@ -19,6 +22,96 @@ WORDS = Lexicon(["AT", "TA", "ATE", "EAT", "TEA", "ETA", "CAT", "HAT", "ACT", "A
 def test_search_agent_rejects_zero_candidate_support():
     with pytest.raises(ValueError, match="candidates must be at least 1"):
         SearchAgent(candidates=0)
+
+
+def test_search_agent_cached_equity_rank_flag_defaults_on_and_is_configurable():
+    assert SearchAgent().search_cached_equity_rank_keys is True
+    assert SearchAgent(search_cached_equity_rank_keys=False).search_cached_equity_rank_keys is False
+
+
+def test_symmetric_root_support_is_default_off_and_guarded_to_m952_court():
+    assert SearchAgent().search_depth2_symmetric_root_support is False
+    agent = SearchAgent(
+        candidates=12,
+        trials=8,
+        rollout_depth=2,
+        rollout_depth_ms_cap=6000.0,
+        candidate_pool="equity_score_union",
+        search_depth2_symmetric_root_support=True,
+    )
+    assert agent.search_depth2_symmetric_root_support is True
+    with pytest.raises(ValueError, match="registered M952"):
+        SearchAgent(
+            candidates=12,
+            trials=8,
+            rollout_depth=2,
+            rollout_depth_ms_cap=6000.0,
+            candidate_pool="equity_score_union",
+            pair_trial_samples=True,
+            search_depth2_symmetric_root_support=True,
+        )
+
+
+def test_wide_paired_halving_accepts_matched_24_by_4_budget():
+    agent = SearchAgent(
+        candidates=24,
+        trials=4,
+        rollout_depth=2,
+        rollout_depth_ms_cap=6000.0,
+        candidate_pool="equity_score_union",
+        search_depth2_allocator="wide_paired_sequential_halving",
+    )
+    assert (agent.candidates, agent.trials, agent.search_depth2_allocator) == (
+        24, 4, "wide_paired_sequential_halving"
+    )
+
+
+def test_wide_paired_halving_accepts_12_by_4_union_court_capped_at_24_roots():
+    agent = SearchAgent(
+        candidates=12,
+        trials=4,
+        rollout_depth=2,
+        rollout_depth_ms_cap=6000.0,
+        candidate_pool="equity_score_union",
+        search_depth2_allocator="wide_paired_sequential_halving",
+    )
+    assert (agent.candidates, agent.trials, agent.search_depth2_allocator) == (
+        12, 4, "wide_paired_sequential_halving"
+    )
+
+
+@pytest.mark.parametrize("candidate_width", [12, 24])
+def test_wide_paired_halving_runs_with_a_total_decision_deadline(candidate_width):
+    native = pytest.importorskip("scrabble_native")
+    rack = tuple(Tile(ch) if ch != "?" else Tile("?", True) for ch in "AEIRST?")
+    unseen = Counter(DISTRIBUTION)
+    for tile in rack:
+        unseen[tile.token()] -= 1
+    unseen = Counter({letter: count for letter, count in unseen.items() if count})
+    view = PublicView(
+        board=Board(), rack=rack, unseen=unseen, opponent_rack_size=7,
+        bag_count=sum(unseen.values()) - 7, scores=(0, 0), player=0, lexicon=WORDS,
+        endgame_mode="wespa_double", consecutive_zeros=0,
+    )
+    agent = SearchAgent(
+        candidates=candidate_width,
+        trials=4,
+        rollout_depth=2,
+        rollout_depth_ms_cap=6000.0,
+        total_decision_deadline_ms=400.0,
+        search_decision_deadline_reserve_ms=100.0,
+        candidate_pool="equity_score_union",
+        search_depth2_allocator="wide_paired_sequential_halving",
+        decision_trace=True,
+    )
+    move = agent.choose(view)
+    assert move is not None
+    assert agent.last_stats is not None
+
+
+def test_macondo_search_agent_builder_preserves_cached_equity_rank_flag():
+    assert _search_agent(1).search_cached_equity_rank_keys is True
+    assert _search_agent(1, search_cached_equity_rank_keys=False).search_cached_equity_rank_keys is False
 
 
 def test_native_search_entrypoints_reject_zero_candidate_support():

@@ -1,0 +1,68 @@
+{
+  "experiment_id": "M-900",
+  "status": "FROZEN_NOT_INVOKED",
+  "git_head": "3619ba702cafc1f6a00b15b9cd88b4807a7227dc",
+  "source_hashes": {
+    "mitsake/scrabble_engine/agents.py": "8b65212deefee3eb63414eda3dffb0bd2f1812e3d3ba720823099447bf61f887",
+    "mitsake/scrabble_engine/macondo_client.py": "9190c2d4eaae68f59d60f68e6ccc6152eb805a628a13ef80ce902eff3317438a",
+    "mitsake/scrabble_engine/macondo_match.py": "9de935107248d7f2a82b63dfeb97b91c5163ead36084e6082814473824fe97f3",
+    "mitsake/scrabble_engine/macondo_opponents.py": "3da03aee1ea6f4cc81265e7e87d58c8cb5a5de8691f9a3d9966c2a93e3124697",
+    "mitsake/scrabble_engine/native_bridge.py": "fb4ff02fce3f472f37e79b207872ffdefe4b00806c26b7fb10b6849bed018967",
+    "mitsake/scrabble_native/src/search.rs": "f0041ca079ada833609f398af4b9ead85ae09c55dbdf04340966911a4523a899",
+    "mitsake/scripts/ex043_macondo_panel.py": "f2c9a27eedbade2deaeccf69986791e7abbac34c17a300a7c94f684fc691886d",
+    "mitsake/scripts/m900_linux_runner.py": "3a5333756a76623865b9fe0a58e89151ff615021284f7ae3df424e905e3bc865",
+    "mitsake/scripts/build_macondo_cgp_bot_linux.sh": "a265745847e289053763099071a94444f40f9e2edf8df842d4f380629dc8746e",
+    "mitsake/scripts/build_macondo_shell_linux.sh": "2566c72d28c5b2f723a03f2bb1ac85eb1f596fe6a9260e26ee90224f780c2726",
+    "mitsake/tests/test_agents.py": "a90a5f62461e6957eceb478b0074e04a71ef82d6460e17ebee1709f37c1dcce2",
+    "mitsake/tests/test_macondo_cgp_bot.py": "9eadcdf7fbd6c0fda0155e709dbb9f934dacef1c890e8666570b1fd89d25f5eb",
+    "ai-vault-scrabble/AI_Vault/experiments/M-900_onepass_reduced-budget_preregistration.md": "717d94e1305a2bca3decc084f17dae1ff3227ddf56c0381166648d479ca0e658",
+    "ai-vault-scrabble/AI_Vault/experiments/M-900_seed_reservation.json": "68b45b31919afc06903be9f4cb220ed725fd34b97f424f48aff4ffae5bfc93eb",
+    "mitsake/lexicons/nwl23.txt": "5254d44586c3af6a8530427b14ef0251af5aa47906ce32a45e4c229261b1456b",
+    ".tools/macondo-v0.13.9/data/lexica/gaddag/NWL23.kwg": "3e74af981fdd974e107283f686da0fe4b7ec84ad0d825d444330c338c33b91ba",
+    ".tools/macondo-v0.13.9/data/lexica/gaddag/NWL23.klv2": "37dea945c29c3773eb4cd5a4117f3d3256c8b548cd3bf3b5ce8a219cb5e0a3fa",
+    ".tools/macondo-cgp-bot-linux": "7074cd76654cf7e09a376031e849fbce7604ed58503e758005ca93b7c48bf616",
+    ".tools/macondo-v0.13.9/macondo": "f4dc3f9b834d6c61520d4b4eea9b660710149d212716b1c1923971334c207a5a",
+    ".venv/lib/python3.12/site-packages/scrabble_native/scrabble_native.cpython-312-x86_64-linux-gnu.so": "45d4d5dda3b313bf356b51af739b8b4941d804b5f7c194b616677f327f61d480",
+    ".tools/go-1.26.1/bin/go": "548e61b2d08ae52043be2f1924ed3c1d2b2c41967e360f3e317667f6fa912fc2"
+  },
+  "macondo_source_tree_sha256": "3656a00faa1cd522d44e772d0bc8846cbdfdb3c3132819b48a56493542ca07b0",
+  "macondo_helper_source_tree_sha256": "e7327b231c5e0a0685395a331da3e0dd02f3b3bb7e1229723e2170e7cd39f39b",
+  "macondo_source_upstream_pin": "Macondo v0.13.9 behavioral source as used by M794; full local tree hash above",
+  "protocol_sha256": "717d94e1305a2bca3decc084f17dae1ff3227ddf56c0381166648d479ca0e658",
+  "reservation_sha256": "68b45b31919afc06903be9f4cb220ed725fd34b97f424f48aff4ffae5bfc93eb",
+  "master_seed_sha256": "179f6a072b631b9cc85f33ac91440981f854eb6b50a625e8dfce70f7c5985d82",
+  "seed_clusters": [
+    20297488,
+    20297489,
+    20297490,
+    20297491,
+    20297492,
+    20297493,
+    20297494,
+    20297495
+  ],
+  "arms": [
+    "recompute_500ms",
+    "cached_onepass_400ms"
+  ],
+  "rules": "WESPA standard, NWL23, double going-out adjustment",
+  "opponent": "pinned Macondo v0.13.9 SIMMING_BOT through Linux CGP helper",
+  "threads": {
+    "mitsake_search_processes": 1,
+    "macondo_sim_threads": 4
+  },
+  "runtime": {
+    "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+    "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+    "machine": "x86_64",
+    "processor": "",
+    "logical_cpu_count": 5,
+    "physical_cpu_count": 5,
+    "memory_bytes": 35743748096
+  },
+  "wall_limits_seconds": {
+    "arm": 1900.0,
+    "cluster": 3800.0,
+    "total": 28800
+  }
+}

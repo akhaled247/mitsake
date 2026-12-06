@@ -1,0 +1,54 @@
+{
+  "experiment_id": "M-917",
+  "git_head": "3619ba702cafc1f6a00b15b9cd88b4807a7227dc",
+  "files_sha256": {
+    "mitsake/scripts/m917_parallel_worker_cloud_profile.py": "de95b8b2f4718e19033d71534ae0928624635aaf458e9d2e5ffabd308cc52eeb",
+    "mitsake/scripts/m752_parallel_worker_bench.py": "b4d298f5bcfc1151158eabae7544b2a510b4944c725bb8d9f0adb2b659b4fe4d",
+    "mitsake/scrabble_engine/agents.py": "cca2978e0d86152feced4182f7109e21dcfac65ab33d95c669749bd7651cfa4a",
+    "mitsake/scrabble_engine/native_bridge.py": "2a2c8788fa489562aab62896fa9c0fc6a097c1a226758ed81724bdbbf5d83487",
+    "mitsake/scrabble_engine/search_stats.py": "0e11136252790c06824e777cda341631b617def06e515e11bf85f860367c4017",
+    "mitsake/scrabble_native/src/search.rs": "cd4b2ebf1d912b1658aa0e325a09314aaf3c9cdf451c95ce42509e7fb63d0076",
+    "mitsake/scrabble_native/src/lib.rs": "fe63395a0c37e02b6aec322f9418062676c86d5eafb1662ca295864b9b9f95be",
+    "ai-vault-scrabble/AI_Vault/experiments/M-917_worker_profile_preregistration.md": "a9e0186abce80895d578d5e601cbfd2dba94c7ab3583c205289c7c5ffe26b3b8",
+    "mitsake/lexicons/nwl23.txt": "5254d44586c3af6a8530427b14ef0251af5aa47906ce32a45e4c229261b1456b",
+    "mitsake/scrabble_native/target/release/libscrabble_native.so": "6a2502c55d774768dc26a855e4472b3b09b6ef6d6d2adc9675b6bd573e623131"
+  },
+  "seed_list": [
+    91700101,
+    91700102,
+    91700103,
+    91700104,
+    91700105,
+    91700106,
+    91700107,
+    91700108,
+    91700109,
+    91700110,
+    91700111,
+    91700112
+  ],
+  "workers": [
+    4,
+    5
+  ],
+  "lexicon": "NWL23",
+  "lexicon_words": 196601,
+  "host": {
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "machine": "x86_64",
+    "logical_cpus": 5,
+    "physical_cpus": 5,
+    "available_parallelism": 5,
+    "memory_bytes": 35743723520
+  },
+  "configuration": {
+    "candidates": 12,
+    "trials": 8,
+    "rollout_depth": 2,
+    "rollout_cap_ms": 6000,
+    "candidate_pool": "equity_score_union",
+    "root_policy": "legacy_fixed",
+    "exact_endgame": false
+  },
+  "preregistration_sha256": "a9e0186abce80895d578d5e601cbfd2dba94c7ab3583c205289c7c5ffe26b3b8"
+}

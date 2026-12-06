@@ -32,6 +32,8 @@ class SearchStats:
     depth2_candidate_root_ids: list[int] = field(default_factory=list)
     depth2_candidate_trial_elapsed_ms: list[list[float]] = field(default_factory=list)
     depth2_candidate_trial_elapsed_ns: list[list[int]] = field(default_factory=list)
+    depth2_candidate_mean_values: list[float | None] = field(default_factory=list)
+    depth2_selected_candidate_index: int | None = None
     gumbel_pool_ranks: list[int] = field(default_factory=list)
     gumbel_selected_roots: list[int] = field(default_factory=list)
     gumbel_q_ranks: list[float] = field(default_factory=list)

@@ -1,0 +1,234 @@
+{
+  "experiment_id": "M-916",
+  "clusters": [
+    {
+      "seed": 20297701,
+      "paired_spread_delta": 36,
+      "thinking_time_ratio": 1.0964675541802626
+    },
+    {
+      "seed": 20297702,
+      "paired_spread_delta": 8,
+      "thinking_time_ratio": 1.2529578931838568
+    },
+    {
+      "seed": 20297703,
+      "paired_spread_delta": 0,
+      "thinking_time_ratio": 0.9682789169937283
+    },
+    {
+      "seed": 20297704,
+      "paired_spread_delta": -117,
+      "thinking_time_ratio": 1.015614939690088
+    },
+    {
+      "seed": 20297705,
+      "paired_spread_delta": 0,
+      "thinking_time_ratio": 0.9484285002396246
+    }
+  ],
+  "paired_spread_delta": {
+    "n": 5,
+    "mean": -14.6,
+    "sd": 59.125290696959794,
+    "lower": -88.01374484174691,
+    "upper": 58.81374484174692,
+    "confidence": 0.95,
+    "one_sided": false
+  },
+  "absolute_spread": {
+    "fixed_depth2": {
+      "n": 5,
+      "mean": -34.4,
+      "sd": 99.55300095928801,
+      "lower": -158.01137720429273,
+      "upper": 89.21137720429272,
+      "confidence": 0.95,
+      "one_sided": false
+    },
+    "adaptive_depth6": {
+      "n": 5,
+      "mean": -49.0,
+      "sd": 90.0222194794152,
+      "lower": -160.77734896598747,
+      "upper": 62.77734896598746,
+      "confidence": 0.95,
+      "one_sided": false
+    }
+  },
+  "score_rate": {
+    "fixed_depth2": 0.4,
+    "adaptive_depth6": 0.2
+  },
+  "thinking_time_ratio_geomean": 1.0508319837373332,
+  "timing": {
+    "fixed_depth2": {
+      "decision_count": 62,
+      "decision_elapsed_ms": {
+        "p50": 172.341,
+        "p90": 435.155,
+        "p95": 519.645,
+        "p99": 683.386,
+        "max": 790.522
+      },
+      "mean_thinking_wall_ms_per_game": 2718.5892929996044,
+      "mean_full_game_wall_seconds": 132.41783806599992,
+      "mean_panel_cpu_seconds_per_game": 12.963999999999999,
+      "mean_helper_wall_seconds_per_game": 129.67900246419998,
+      "mean_helper_cpu_seconds_per_game": 511.45935479999997
+    },
+    "adaptive_depth6": {
+      "decision_count": 63,
+      "decision_elapsed_ms": {
+        "p50": 177.573,
+        "p90": 449.003,
+        "p95": 563.197,
+        "p99": 699.064,
+        "max": 757.714
+      },
+      "mean_thinking_wall_ms_per_game": 2811.9858280005246,
+      "mean_full_game_wall_seconds": 286.2142538383999,
+      "mean_panel_cpu_seconds_per_game": 13.536000000000001,
+      "mean_helper_wall_seconds_per_game": 283.3839650126,
+      "mean_helper_cpu_seconds_per_game": 1123.532993
+    }
+  },
+  "thinking_time_ratio_one_sided95_upper": 1.1704257114756484,
+  "dispatch": {
+    "fixed_depth2": {
+      "eligible": 2,
+      "depth6": 0,
+      "depth2": 61
+    },
+    "adaptive_depth6": {
+      "eligible": 3,
+      "depth6": 3,
+      "depth2": 58
+    }
+  },
+  "summaries": {
+    "fixed_depth2": {
+      "spread": -34.4,
+      "thinking_wall_ms": 2718.5892929996044,
+      "full_game_wall_seconds": 132.41783806599992,
+      "search_decisions": 12.4,
+      "depth2_trials_full": 1836.8,
+      "depth2_trials_fallback_depth1": 0.0,
+      "depth2_cap_hits": 0.0,
+      "helper_cpu_seconds": 511.45935479999997,
+      "helper_wall_seconds": 129.67900246419998,
+      "panel_cpu_seconds": 12.963999999999999
+    },
+    "adaptive_depth6": {
+      "spread": -49.0,
+      "thinking_wall_ms": 2811.9858280005246,
+      "full_game_wall_seconds": 286.2142538383999,
+      "search_decisions": 12.6,
+      "depth2_trials_full": 1785.6,
+      "depth2_trials_fallback_depth1": 0.0,
+      "depth2_cap_hits": 0.0,
+      "helper_cpu_seconds": 1123.532993,
+      "helper_wall_seconds": 283.3839650126,
+      "panel_cpu_seconds": 13.536000000000001
+    }
+  },
+  "crushed_screen": true,
+  "promotion_authorized": false,
+  "raw_sha256": {
+    "data/20297701/fixed_depth2/panel.json": "0429ac72a2a7eeebe3820bb51566fa1a654597e28d635617e8e17ac342e37255",
+    "data/20297701/fixed_depth2/turns.jsonl": "73388661743cba6a0533b9ad1d99cb56e36c25c3ad1dd6a17f5768799a409a91",
+    "data/20297701/fixed_depth2/helper_trace.jsonl": "455cc8903b0ff7c5c80831c373aa18cab43bf605bec6a40d35f9eca13855a5b5",
+    "data/20297701/fixed_depth2/process_record.json": "1fa383121dcd5301e5361d99637da82bd03b796ffa218cda5156b9f8bab969a9",
+    "data/20297701/fixed_depth2/command.json": "d00589ca90b4572a953ec9585eb3a9938344b1799c6aa7cfa6dc7c85e51836fe",
+    "data/20297701/fixed_depth2/stdout.log": "c26b01bbdfca2396ba9a40d500639d5f327638b30971b6ce89eadc15f4530645",
+    "data/20297701/fixed_depth2/stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "data/20297701/adaptive_depth6/panel.json": "2d83625829897c6bef85755f9b767f81af94b996ff6cac6cfd4d462b70ed6855",
+    "data/20297701/adaptive_depth6/turns.jsonl": "10652fa88d320126f8bebd453071e1bd1545d51bb9aef4aaa6141d3aaee3cee6",
+    "data/20297701/adaptive_depth6/helper_trace.jsonl": "c49630fb8327f1fd1dd71fc8ee8c361414d059cbe417263542dd7cb7e96b4e71",
+    "data/20297701/adaptive_depth6/process_record.json": "dfbcd1758636165510d109d272b8878f3a571209915eab28ebf245f2227be314",
+    "data/20297701/adaptive_depth6/command.json": "03a07f36d465877cdac8b3d07dafc4809228629e09ca47a02dd004b08fe4b8d2",
+    "data/20297701/adaptive_depth6/stdout.log": "640c403970d844ec8222e8f3651ad7b241696d5d81cd10cb75e6b27bc4a4af73",
+    "data/20297701/adaptive_depth6/stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "data/20297702/fixed_depth2/panel.json": "d58e60fef982e7b97872fe7783929d69a50b6e22e76060371848be9bb6781e6d",
+    "data/20297702/fixed_depth2/turns.jsonl": "380a9ff40036216e1e3eaa0f26ac073cefa91237b483cb4a2c04b94f1772b97f",
+    "data/20297702/fixed_depth2/helper_trace.jsonl": "b6b19c058079c0690dffe3c4e08aa3d436e914a383cb5c3c6f4ee7a90f153975",
+    "data/20297702/fixed_depth2/process_record.json": "11a09c88c62ddd8b0bfec3652cca8449e2ea61bf094b01ac54d946a5e419f7a6",
+    "data/20297702/fixed_depth2/command.json": "da6a6443e8b087b522be36cd41cfd9b631c8905997c9679ecd8e7d0a56190894",
+    "data/20297702/fixed_depth2/stdout.log": "31bbbf3d8bdcbf518971144d7bf59ad998e7d34271d8edb546da18639741bc24",
+    "data/20297702/fixed_depth2/stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "data/20297702/adaptive_depth6/panel.json": "1b3110530c3b50d7b8e266518626737f810d759339ade2d3792892005497d800",
+    "data/20297702/adaptive_depth6/turns.jsonl": "78e230c1b7c2dea6ed602699aa67c5f8e72b8f82f5392a3b5aca6a1517d30905",
+    "data/20297702/adaptive_depth6/helper_trace.jsonl": "a9674178d483c0b4d202f52aa0c3b322328d903a9cb21a7be120be9474c08208",
+    "data/20297702/adaptive_depth6/process_record.json": "b6b47fb84d7995fcaef16ddce91c00480bf646a379a18278895dc9c988e7ed2f",
+    "data/20297702/adaptive_depth6/command.json": "fef40cead0bf5a254f4cc9a29d6986449ce29878a39582682033332a1fc52a8d",
+    "data/20297702/adaptive_depth6/stdout.log": "7d78981eb89e381219a575dba0f4479671a61d9a6ada64479ce6b5b6ee434cd1",
+    "data/20297702/adaptive_depth6/stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "data/20297703/fixed_depth2/panel.json": "88378601e94eb2cc43d70296cf149e29972377acc0d0b1b302767295fb88ce90",
+    "data/20297703/fixed_depth2/turns.jsonl": "ed1294fda4afe1f31759d7b2a2a4d76568e0eef478226b96425b8739f0aa629b",
+    "data/20297703/fixed_depth2/helper_trace.jsonl": "e638e95c2d54bdb97ce3ea8aaf50b2358e42be52cbf59ba48ce10433384aed47",
+    "data/20297703/fixed_depth2/process_record.json": "ddf50bf78ed04dc5c9f65698096e180861243884237495e9358d60bd7b03bfb9",
+    "data/20297703/fixed_depth2/command.json": "44cb965146bb993381a9de070f9a6cf7baebff1e537933ab65f6761dedff08e7",
+    "data/20297703/fixed_depth2/stdout.log": "14fbfab4531c23f369405c657c662cfd007e13c9ce632c277dcca4fe7c9d94b4",
+    "data/20297703/fixed_depth2/stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "data/20297703/adaptive_depth6/panel.json": "ff89cc8300feb93ac0168f6045bd45ba184cbca40c59e6b749625783832cd547",
+    "data/20297703/adaptive_depth6/turns.jsonl": "ee642be03e3aa1e2e1d37b4f4b460bc00cd7134ca4b66a3b749fa8b2c49de77d",
+    "data/20297703/adaptive_depth6/helper_trace.jsonl": "508c284b6dd32ee44534ae1525768e1d05d609d0ff774323c02ac546db287419",
+    "data/20297703/adaptive_depth6/process_record.json": "7d71ec3fbf4b9c065bae2d9e92c2b7c0224b92d1cad7c3f8ee423a11ec24c575",
+    "data/20297703/adaptive_depth6/command.json": "7d00d0308ea137840fb8ff1e25c51dd6c9433d5f50412fed4922d4de8e51c1f1",
+    "data/20297703/adaptive_depth6/stdout.log": "c0a82d4fcc1f06122dff4ae3943ec47157e6e783c8943e374a23554237633ed1",
+    "data/20297703/adaptive_depth6/stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "data/20297704/fixed_depth2/panel.json": "ac9d70a4fcd12b2f6faf6dbc2de51cee06734187b060ba59537dac68823ec299",
+    "data/20297704/fixed_depth2/turns.jsonl": "7a5c320c2db219c2724e43fca449ab17cf21a3dd42a7a09ebe6fa3854d5f73da",
+    "data/20297704/fixed_depth2/helper_trace.jsonl": "d2b7ed4045d84d5d7e98759dab4480365b66ca1edacc2ae871145e2b35d04463",
+    "data/20297704/fixed_depth2/process_record.json": "86e47f1a624ee8669af18c5c82573d72fe91dd7cf12d1261df32f9554a720e6b",
+    "data/20297704/fixed_depth2/command.json": "b274887791a401db7398080bc39f256bdc2c49a00f145eb6af9a63afa45e996f",
+    "data/20297704/fixed_depth2/stdout.log": "3c73488362b691bfbfaa527565314d757c7417276ccd055cc11fb93bed7a0cda",
+    "data/20297704/fixed_depth2/stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "data/20297704/adaptive_depth6/panel.json": "4b68210882aee97e04ca280354986f896f69d58d2af9ea756a1ac822b14d4333",
+    "data/20297704/adaptive_depth6/turns.jsonl": "a9ec97429627d10a2ca2131af2b1d73050499fd6488b2d4c0df8919a8899bd6a",
+    "data/20297704/adaptive_depth6/helper_trace.jsonl": "fc156ff6ef2934ae361b9a97453f854b16003a7dbdb202e283afb58bfc85edcb",
+    "data/20297704/adaptive_depth6/process_record.json": "acabf7df6452df406c7f7ab050bae3978a6165eb2eb7679996da48f717fe438c",
+    "data/20297704/adaptive_depth6/command.json": "36b4a67b9a96ba1237200e2ca9da763ef20c764eab5c06f029f462952af66e7a",
+    "data/20297704/adaptive_depth6/stdout.log": "9aa3f44d0d0fb300812821a04d8fe837561f6174dc0a26e083f6b2d0d598741f",
+    "data/20297704/adaptive_depth6/stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "data/20297705/fixed_depth2/panel.json": "e8265918afb5758ed0f6e7e21e6e2b7b509e5fad37c1155dfb42b9f6c5ddb9bd",
+    "data/20297705/fixed_depth2/turns.jsonl": "aea58ac9b228da78455e18c4c0c98811a375f64d277750dd1a858de6a25fdef1",
+    "data/20297705/fixed_depth2/helper_trace.jsonl": "1e9e13bff51982ee45bcc72c466182c42a2928946dcf93e5c927ecf3708e8f72",
+    "data/20297705/fixed_depth2/process_record.json": "317332f14567d0c045676e990a97bc5ecb45dea5e1bb16859a941412cf39c11c",
+    "data/20297705/fixed_depth2/command.json": "b8915fab4792b24f32d24bea4d62a6e731334ac8db024eade7ed58acc7ca8feb",
+    "data/20297705/fixed_depth2/stdout.log": "bfbbe267634a93e7c46ab00ecd4fcff2fe38512f20bfcfc8d92293c5e6207db1",
+    "data/20297705/fixed_depth2/stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "data/20297705/adaptive_depth6/panel.json": "b78edf21ecf90d9ecb4cff1aab267c07e5417bd6ab1d710aaf1e61dc19081f76",
+    "data/20297705/adaptive_depth6/turns.jsonl": "b589e4157ddf8f980e57c857876f290446f7d956821627689b3a2b563e68ab1e",
+    "data/20297705/adaptive_depth6/helper_trace.jsonl": "6a90f854519abd9e3ecc795272845698c4dddfa318af39f6e46c73f68b8f2198",
+    "data/20297705/adaptive_depth6/process_record.json": "2f318b3c0503b446abd5393c034db1b44b065114cfa2cc7b3f1252df425b977e",
+    "data/20297705/adaptive_depth6/command.json": "d0aab4afb1f99b725c5de1f839fbc9ba6cd58bacb3a1e40d190b5c86f3d3bfa4",
+    "data/20297705/adaptive_depth6/stdout.log": "7d68e864fd5d94d380e32ee6fe1c9027d3b6cf9b0a394bf7df1b3f7e200c6ab3",
+    "data/20297705/adaptive_depth6/stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "post_analysis_validity": {
+    "status": "INVALID_FOR_STRENGTH_INFERENCE",
+    "recorded_at": "2026-12-02",
+    "cause": "Parallel uniform equity_score_union did not aggregate per-root parallel visits into selector direct_counts; selected static-equity fallback.",
+    "evidence": {
+      "fixed_depth2": {
+        "instrumented_search_decisions": 61,
+        "zero_visit_candidate_slots": 1148,
+        "selected_index_zero": 61,
+        "completed_full_calls": 9184,
+        "fallback_calls": 0
+      },
+      "adaptive_depth6": {
+        "instrumented_search_decisions": 61,
+        "zero_visit_candidate_slots": 1116,
+        "selected_index_zero": 61,
+        "completed_full_calls": 8928,
+        "fallback_calls": 0,
+        "depth6_decisions": 3
+      }
+    },
+    "strength_and_crushed_screen_inference": "void; preserve raw scores as descriptive only",
+    "20_game_confirmation": "not authorized from M916",
+    "source_fix": "parallel root result counts now populate direct selection counts and telemetry"
+  }
+}

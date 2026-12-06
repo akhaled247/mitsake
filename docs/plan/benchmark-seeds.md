@@ -1834,3 +1834,210 @@ EX-285 disposition: local labels **2850101-2850110** were invoked and retired. E
 
 Reserve local labels **2860101-2860110** for ten independent Greedy-vs-Greedy games. Capture one early state (bag 20-45) and one late state (bag 2-14, bag plus opponent rack >8) per game, target 20; require all 20, ten clusters and at least eight per stratum. Fresh positions only; retire all labels after any invocation. Compare control width12 x16 at 6,000ms with treatment width24 full union, adaptive halving, 8 trials/root at 12,000ms. Require expected root-work, completed root slots, and process CPU ratios all in [0.95,1.05] before interpreting action agreement. No official match seeds/cloud/promotion. Preregistration: `ai-vault-scrabble/AI_Vault/experiments/EX-286_wide_root_halving_completed_work_preregistration.md`.
 EX-286 disposition: labels **2860101-2860110** were invoked and are retired. Integrity passed 20/20; expected root-work ratio 0.9761 and CPU ratio 0.9890 passed, but realized completed-work ratio was 0.8234. Agreement was 7/20 treatment vs 5/20 control, cluster-bootstrap 95% [0,+25] points; registered advancement failed. No strength inference. See `ai-vault-scrabble/AI_Vault/experiments/EX-286_disposition.md`.
+
+## M909 fresh 24-root allocation screen (2026-12-01)
+
+Reserve fresh seeds **20297624-20297635** for twelve matched clusters (two seat-swapped games per arm per cluster). Compare uniform 24x4 with wide paired sequential halving 24x4, equal nominal 96 root-trial budget and identical 400 ms deadlines, against pinned Macondo v0.13.9 SIMMING_BOT under NWL23. Stop on the first integrity failure; all clusters must pass before one-shot outcome analysis. No retries, replacements, outcome peeks, or promotion. Reservation and protocol: `AI_Vault/experiments/M-909_seed_reservation.json` and `M-909_wide_halving_preregistration.md`.
+
+
+**M909 disposition (2026-12-01):** Seed 20297624 was invoked once. The uniform arm passed integrity, but the panel CLI rejected `wide_paired_sequential_halving` before any treatment game. Per stop rule, no M909 outcome analysis was performed; 20297624 and uninvoked 20297625-20297635 are retired. No retry or seed substitution. See `AI_Vault/experiments/M-909_seed_reservation.json` and `M-909/progress.jsonl`.
+
+## M910 fresh 24-root allocation screen (2026-12-01)
+
+Reserve fresh seeds **20297636-20297647** for twelve matched clusters. Compare uniform 24x4 with wide paired sequential halving 24x4 (both 96 nominal root trials and a 400 ms decision deadline), against pinned Macondo v0.13.9 SIMMING_BOT under NWL23. The corrected M910 preflight verifies that the panel CLI accepts the treatment allocator before any game invocation. Stop on first integrity failure; all clusters must pass before one-shot outcome analysis. No retries, replacements, outcome peeks, or promotion. Reservation/protocol: `AI_Vault/experiments/M-910_seed_reservation.json` and `M-910_wide_halving_preregistration.md`.
+
+
+**M910 disposition (2026-12-01):** Seed 20297636 was invoked once. Its uniform arm passed integrity, but the treatment's first native decision failed court validation because the effective remaining decision-time cap was below the old wide-allocator cap whitelist. No M910 outcomes were analyzed; all seeds 20297636-20297647 are retired. No retry or seed substitution. See `AI_Vault/experiments/M-910_seed_reservation.json` and progress log.
+
+## M911 fresh 24-root allocation screen (2026-12-01)
+
+Reserve fresh seeds **20297648-20297659** for twelve matched clusters. Compare uniform 24x4 with wide paired sequential halving 24x4 under the same nominal 96 root trials and 400 ms total decision deadline, against pinned Macondo v0.13.9 SIMMING_BOT under NWL23. The source change allows this allocator to honor the remaining total-decision cap; zero-game preflight runs a full synthetic NWL23 native-search decision through the treatment path. Stop at the first integrity failure; analyze outcomes only after all clusters pass. No retries, replacements, outcome peeks, or promotion. Reservation/protocol: `AI_Vault/experiments/M-911_seed_reservation.json` and `M-911_wide_halving_preregistration.md`.
+
+
+**M910 disposition (2026-12-01):** Seed 20297636 was invoked once. Its uniform arm passed integrity; the first treatment decision failed Rust court validation because the effective total-decision cap was below the old whitelist. No outcomes were analyzed; all seeds 20297636-20297647 are retired. No retries or replacements. See `AI_Vault/experiments/M-910_seed_reservation.json`.
+
+## M911 fresh 24-root allocation screen (2026-12-01)
+
+Reserve **20297648-20297659** for twelve matched clusters: uniform 24x4 vs wide paired sequential halving 24x4, equal 96 nominal root trials under 400 ms total-decision deadlines, pinned Macondo v0.13.9 SIMMING_BOT, NWL23, same cloud host and rules. The frozen zero-game preflight verifies CLI choice and runs a full synthetic NWL23 treatment decision before any seed invocation. Stop on first integrity failure; no outcome analysis until all 12 clusters pass. No retries, replacements, or promotion. See `AI_Vault/experiments/M-911_seed_reservation.json` and `M-911_wide_halving_preregistration.md`.
+
+**M911 post-analysis disposition (2026-12-01):** All 12 clusters passed game integrity, but source audit found that `candidates=24` with `equity_score_union` allowed up to 48 roots. The registered 24-root/96-trial interpretation is invalid; retain the measured result as exploratory wider-union evidence only. No promotion. See `AI_Vault/experiments/M-911/protocol_audit.md`.
+
+## M912 corrected true maximum-24-root screen (2026-12-01)
+
+Reserve fresh seeds **20297660-20297671** for twelve matched clusters. Both arms use `equity_score_union` with per-ranking width 12, giving at most 24 distinct roots; compare uniform allocation with wide paired sequential halving at four trials per actual root under a common 400 ms deadline. Require initial root-list parity, candidate-count cap, NWL23, pinned Macondo v0.13.9 SIMMING_BOT, same hardware and rules. Analyze only after all 12 clusters pass integrity. No retries, replacements, outcome peeks, or promotion. See `AI_Vault/experiments/M-912_seed_reservation.json` and `M-912_capped_union_halving_preregistration.md`.
+
+
+## M913 six-ply late-depth screen (2026-12-01)
+
+Reserve fresh seeds **20297672-20297683** for twelve matched clusters: fixed depth two versus six-ply continuation when 9-14 tiles remain unseen. Both arms use the same NWL23 roots, 12 candidate width per ranking, eight trials per root, parallel Rust search with four workers, and 6,000ms rollout cap against pinned Macondo v0.13.9 SIMMING_BOT. The six-position seedless cloud pilot passed at every unseen count 9-14, with legal moves, depth-six treatment dispatch, depth-two control, complete trials, and matching root lists. Per-decision traces now record actual depth and unseen-tile count. No seed invoked yet; frozen source and exact-command preflight are required before matches. No retries, replacements, outcome peeks, or promotion. See `AI_Vault/experiments/M-913_seed_reservation.json` and `M-913_six_ply_late_depth_preregistration.md`.
+
+
+**M913 disposition (2026-12-01 America/Chicago):** Seed 20297672 completed and passed integrity. The cloud executor disconnected during the control arm for seed 20297673; its pair is incomplete. Per the preregistered first-runtime-failure rule, seed 20297673 is retired partial, seeds 20297674-20297683 are retired unused, and no retries/replacements or outcome analysis occurred. The adaptive arm for 20297673 is preserved but not analyzed. No strength/efficiency inference or promotion. See `AI_Vault/experiments/M-913/disposition.md`.
+
+
+## M914 fresh adaptive six-ply screen (2026-12-01 America/Chicago)
+
+After M913 stopped at the first executor interruption with no outcome analysis, reserve fresh seeds **20297684-20297695** for twelve matched clusters. M914 repeats the same frozen six-ply-vs-depth-two hypothesis without pooling M913 data. Both arms use NWL23, candidate width 12 per ranking, eight trials per root, four parallel Mitsake workers, and the 6,000ms rollout cap against pinned Macondo v0.13.9 SIMMING_BOT. No seed invoked yet; source freeze and exact-command preflight are required. Stop on first runtime/integrity failure; no retries or replacements. See `AI_Vault/experiments/M-914_seed_reservation.json` and `M-914_six_ply_late_depth_preregistration.md`.
+
+
+**M914 disposition (2026-12-01 America/Chicago):** Superseded before analysis after finding the 12-cluster/48-game/24-hour design exceeded the active exploration policy (five-game/2-hour screen, optional 20-game/4-hour confirmation). One control arm for seed 20297684 completed, but its adaptive pair did not; this seed is retired unpaired, along with 20297685-20297695 unused. Raw outputs are preserved, no outcomes were inspected, and no strategic inference or promotion is made. See `AI_Vault/experiments/M-914/disposition.md`.
+
+## M916 post-analysis invalidation and M918 fresh reservation (2026-12-02)
+
+M916 seed block **20297701-20297705** remains consumed. A source-path audit found that its parallel uniform `equity_score_union` selector had zero direct root visits and used the static-equity fallback despite completing rollout calls. Preserve the original scores as descriptive records only; the registered “crushed” conclusion and treatment inference are void. Do not run the planned M916 confirmation or reuse this block.
+
+Reserve fresh seeds **20297706-20297710** for M918, five paired one-game clusters comparing serial and repaired four-worker parallel depth-two under the same eight trials per root, max-24 union, 6,000ms cap, NWL23, pinned Macondo v0.13.9 SIMMING_BOT, same host/rules. No game has been invoked. Preregistration: `AI_Vault/experiments/M-918_parallel_selection_preregistration.md`; reservation: `AI_Vault/experiments/M-918_seed_reservation.json`. Integrity requires nonzero finite per-root values and exact work reconciliation before outcome analysis. Any first failure retires the full block; no retries/replacements.
+
+
+## M919 serial/parallel depth-two confirmation (2026-12-02)
+
+Reserve fresh seeds **20297711–20297730** for twenty paired one-game clusters. This is the preregistered confirmation authorized by M918 screening only. Compare serial versus repaired four-worker parallel depth-two under the identical NWL23/Macondo v0.13.9 SIMMING_BOT, WESPA, max-24 root union, eight trials/root, 6,000ms cap, same Cloud host and binaries. Require one-sided 95% time-ratio upper bound <0.95 and paired-spread lower bound >−15 points/game; no retries or replacement. Maximum two hours per arm/four hours total. Reservation and protocol: `AI_Vault/experiments/M-919_seed_reservation.json` and `M-919_parallel_selection_confirmation_preregistration.md`.
+
+
+**M919 disposition (2026-12-02):** Seed 20297711 was invoked once and retired after the serial arm exited before opponent call because the generated Macondo master seed was 32 hex characters instead of the required 64. The pair failed integrity; seeds 20297712-20297730 are retired unused. No outcomes were inspected or analyzed, and no retry or replacement was made. See `AI_Vault/experiments/M-919/disposition.md`.
+
+
+## M920 serial/parallel depth-two confirmation (2026-12-02)
+
+Reserve fresh seeds **20297731–20297750** for twenty paired one-game clusters after M918 passed its registered screen gate. M919 retired before completing a pair due to a malformed master seed; none of its seeds are reused. Compare serial versus repaired four-worker parallel depth-two under identical NWL23/Macondo v0.13.9 SIMMING_BOT, WESPA, max-24 root union, eight trials/root, 6,000ms cap, same Cloud host and binaries. Require one-sided 95% time-ratio upper bound <0.95 and paired-spread lower bound >−15 points/game; no retries or replacements. Maximum two hours cumulative per arm/four hours total. Reservation and protocol: `AI_Vault/experiments/M-920_seed_reservation.json` and `M-920_parallel_selection_confirmation_preregistration.md`.
+
+
+**M921 disposition (2026-12-02):** Seeds 20297751–20297770 were all invoked and the 20 games completed within budget. The cohort was retired before analysis because the integrity checker required a game-level `search_seat` field absent from the panel metadata; seat labels were present in turn telemetry. No outcomes were analyzed; the block is not reused. See `AI_Vault/experiments/M-921_seed_reservation.json` and `M-921/integrity_stop.json`.
+
+
+## M922 fresh rack-posterior diagnostic (2026-12-02)
+
+Reserve fresh seeds **20297771–20297790** for twenty complete NWL23 games. This reruns the M921 predictive and decision-value protocol after correcting the seat-integrity validator; M921 outcomes and telemetry are not analyzed or reused. Validate seat alternation from the panel’s per-turn `game_index` and `search_seat`, requiring consistency across every row and agreement with game order. No analysis until all games pass tile, rack-label, actor, and game integrity checks. See `AI_Vault/experiments/M-922_seed_reservation.json` and `M-922_rack_posterior_predictive_diagnostic_preregistration.md`.
+
+**M922 disposition (2026-12-02):** All 20 fresh seeds 20297771–20297790 passed integrity and were analyzed once. The action-conditioned rack posterior was worse than the uniform prior on the primary Brier endpoint; the decision-value bridge was inconclusive and inference exceeded its 500ms budget on 13 updates. No competitive screen or promotion is authorized. See `AI_Vault/experiments/M-922_seed_reservation.json` and `M-922/results.md`.
+
+
+## M923 independent serial/parallel depth-two replication (2026-12-02)
+
+Reserve fresh seeds **20297791–20297890** for 100 paired clusters, one game per arm, independently replicating M920 without pooling its outcomes. Compare serial and repaired four-worker parallel depth-two under identical NWL23, pinned Macondo v0.13.9 SIMMING_BOT, WESPA rules, max-24 root union, eight trials/root, and 6,000ms cap on the same host and binaries. M920 had a large Search decision-wall reduction but failed strength non-inferiority, motivating a larger independent sample: 100 clusters were chosen using its paired SD and fixed before this cohort. Both the one-sided 95% thinking-wall ratio upper bound (<0.95) and paired-spread lower bound (>−15) must pass. All 100 pairs require integrity closure before one-shot analysis. Stop on first failure; no retries/replacements, interim looks, pooling, or champion promotion. See `AI_Vault/experiments/M-923_seed_reservation.json` and `M-923_parallel_selection_replication_preregistration.md`.
+
+
+## M924 stack-backed static-equity leave replication (2026-12-02)
+
+Reserve fresh seeds **20297891-20297910** for twenty paired games comparing the saved pre-change native extension with the stack-buffer rack-leave optimization. Both arms use identical NWL23, Macondo v0.13.9 SIMMING_BOT, rules, parallel four-worker depth-two search, eight trials per candidate, 12-candidate rankings, 6,000ms caps, and the same cloud host. Require full public-state/root parity and identical Mitsake move sequences in every pair. Analyze only after all 20 pairs pass integrity. Efficiency passes only with the preregistered one-sided 95% thinking-wall ratio upper bound below 0.95; strength requires the paired spread lower bound above -15. No retries, replacement seeds, interim outcome peeks, pooling, or champion promotion. See `AI_Vault/experiments/M-924_seed_reservation.json` and `M-924_equity_stack_leave_preregistration.md`.
+
+
+## M925 stack-backed static-equity leave timing and non-inferiority (2026-12-02)
+
+Reserve fresh seeds **20297911-20298010** for 100 paired games comparing the frozen pre-change and stack-buffer native extensions. Both arms use NWL23, Macondo v0.13.9 SIMMING_BOT, WESPA rules, four native parallel workers, eight trials per candidate, 12-candidate rankings, and the same cloud host. Require matched opening public state, rack, and ordered roots, plus full per-arm integrity. Analyze only after all 100 pairs pass. Efficiency requires one-sided 95% thinking-wall ratio upper bound <0.95; strength requires paired spread lower bound >-15. The gate uses M923-scale sampling and is explicitly underpowered at zero effect given M923 variance; a miss is inconclusive and blocks integration. No retries/replacements, interim outcome peeks, pooling, or champion promotion. See `AI_Vault/experiments/M-925_seed_reservation.json` and `M-925_equity_stack_timing_preregistration.md`.
+
+## M930 fresh close-exchange diagnostic (2026-12-03)
+
+Reserve **20298011-20298015** for exactly five new NWL23 static self-play source games. Select at most one prospectively eligible public state per game; no retries/replacements. Freeze before execution; separate eight-world selection and 64-world fixed-policy reference. This is a decision-value diagnostic, not a Macondo match or promotion. See M-930/preregistration.md. M925 outcomes remain uninspected and its reserved seeds remain retired.
+
+**M930 disposition:** All five seeds 20298011-20298015 were invoked once and completed. Zero states met the registered close-exchange eligibility rule, so no root simulations/reference comparisons ran. Retire the full block; no retry or replacement. This is collection ineligibility, not strength evidence. Next unused game seed is 20298016.
+
+## M933 corrected retained-leave screen (2026-12-03 America/Chicago)
+
+Reserve **20298016-20298020** for exactly five fresh paired one-game clusters, score-only versus corrected equity_charge, same corrected frozen native binary, identical serial 12x8 depth2 search and NWL23/WESPA/Macondo SIMMING configuration. No retries/replacements, interim outcome inspection or promotion. Freeze/preflight before games; stop on first integrity/runtime failure; max two hours total. Advance gate and uncertainty analysis: M-933_retained_leave_preregistration.md. M930 is retired and M925 outcomes stay closed.
+
+## M935 refill-order correction screen (2026-12-05 UTC)
+
+Reserve **20298021-20298030** for exactly ten fresh paired one-game clusters comparing the frozen pre-M934 corrected-binary snapshot with the M934 refill-order-corrected native binary. Same NWL23/WESPA/Macondo v0.13.9 SIMMING configuration and Mitsake 12x8 serial depth-two budget in both arms; alternate arm order, same seed/state within pair, integrity-first closure, no retries, and no promotion. See M-935_refill_order_screen_preregistration.md.
+
+**M935 disposition:** All ten seed pairs 20298021-20298030 passed integrity and the registered analysis completed once. Refill-corrected minus pre-M934 spread was -2.4 points/game (95% CI [-88.5,+83.7]); geometric total thinking-wall ratio was 1.152 (two-sided 95% log interval [0.860,1.545], one-sided upper 1.461). The screen did not advance; no promotion. See `AI_Vault/experiments/M-935/screen_summary.md` and `analysis.json`.
+
+
+## M936 bagless root playout correction (2026-12-05 UTC)
+
+M936 identified and corrected a deterministic terminal-state omission in the depth-two rollout: a root play that empties the rack with an empty bag ends the game, but the old rollout continued to opponent reply generation and omitted playout settlement. The correction is recorded in `AI_Vault/experiments/M-936_bagless_root_playout_correction.md`. No seed was reserved or consumed; next fresh official game seed remains **20298031**. M936 is unverified rules-fidelity work only, not a competitive result or promotion. Do not compare binaries until focused parity verification and a new preregistration are complete.
+
+
+## M937 bagless outplay prevalence (2026-12-05 UTC)
+
+Local diagnostic seeds 9371001-9371100 were used once and are retired. All 100 NWL23 Greedy-vs-Greedy games completed in 130.822 seconds. Of 229 reachable bagless states with more than six combined rack tiles, 38 (16.59%) had at least one legal immediate outplay; 166 outplay candidates were enumerated. Aggregate counts only were retained, with no moves, board states, scores, or outcomes. This measures recurrence only, not strength/runtime. Next official game seed remains 20298031. See `AI_Vault/experiments/M-937_bagless_outplay_prevalence_results.md`.
+
+
+## M938 bagless-playout screen reservation (2026-12-05 UTC)
+
+Reserve fresh official seeds **20298031-20298050** for 20 integrity-first paired games comparing the frozen pre-M936 native extension against the M936 bagless root playout correction. Both arms use NWL23, WESPA, Macondo v0.13.9 SIMMING, and matched Mitsake 12x8 serial depth-two budgets. Alternate arm order; require identical initial public state, acting rack, and ordered root list within each pair. No retries, interim outcome inspection, seed replacement, or promotion. See `AI_Vault/experiments/M-938_bagless_playout_screen_preregistration.md`.
+
+M938 seeds 20298031-20298050 were invoked or reserved and are all retired after an environment reset interrupted seed 20298046. Fifteen pairs passed integrity; seed 20298046 was partial; seeds 20298047-20298050 were uninvoked. The frozen preregistration required all 20 integrity passes before outcomes could be read, so no outcomes were analyzed. See `AI_Vault/experiments/M-938/interruption_closure.json`.
+
+M939 diagnostic seeds 9391001-9391100 were reserved and retired after the frozen control script failed at the first eligible position due to an action-ID serialization bug. No game completed, treatment did not start, and no position results were analyzed. See `AI_Vault/experiments/M-939/interruption_closure.json`.
+
+M940 reserved fresh local diagnostic seeds 9401001-9401100 for the preregistered bagless outplay value comparison. No seeds have been invoked. See `AI_Vault/experiments/M-940_bagless_value_diagnostic_preregistration.md`.
+
+Correction 2026-12-05: the M938 runner session remained alive after an earlier status check. It eventually logged 16 integrity-passed pairs and had started the control arm of seed 20298047 before manual termination. This protocol deviation is documented in `AI_Vault/experiments/M-938/interruption_closure.json`; all M938 seeds remain retired and no game outcomes were analyzed.
+M940 seeds 9401001-9401100 were also retired after the started control arm overlapped in time with the surviving M938 runner on the same host. No arm result file was written, treatment did not start, and no outcomes were inspected. See `AI_Vault/experiments/M-940/interruption_closure.json`.
+
+M941 reserved fresh local seeds 9411001-9411100 for the preregistered bagless outplay value diagnostic. Arms have not started. See `AI_Vault/experiments/M-941_bagless_value_diagnostic_preregistration.md`.
+
+M941 seeds 9411001-9411100 were fully run in both arms (100 deterministic Greedy self-play games/arm), but the preregistered exact constant-value-delta gate failed: 0/153 outplay actions matched the assumed treatment-minus-control +2*rack-face delta, while all 27426 non-outplay actions were unchanged. The verifier stopped before any best-action or selection-rate comparison. All seeds are retired. See `AI_Vault/experiments/M-941/interruption_closure.json`.
+
+M942 reserved fresh local diagnostic seeds 9421001-9421100 for the preregistered treatment-terminal-oracle check and paired action-selection diagnostic. Not invoked. See `AI_Vault/experiments/M-942_bagless_value_diagnostic_preregistration.md`.
+
+M942 completed and analyzed the fresh 100-seed local bagless value diagnostic. Integrity passed on 38 reachable outplay states and 20688 legal actions: treatment matched exact terminal values on 310/310 outplay candidates and preserved all 20378 non-outplay values. Best action matched in 38/38 states; outplay-choice rate was 29/38 in each arm, paired seed-cluster delta 0 (95% t CI [0,0]). This is a fixed-world Greedy-self-play diagnostic only, with no strength or production-time claim. Seeds 9421001-9421100 are retired. See `AI_Vault/experiments/M-942/results.md`.
+
+M943 reserved fresh diagnostic seeds 9431001-9431100. This is a single-binary, single-process comparison of the M936 terminal branch toggled off/on in the production legacy depth-2 path. Not invoked. See `AI_Vault/experiments/M-943_terminal_search_diagnostic_preregistration.md`.
+
+M943 diagnostic seeds 9431001-9431100 were invoked and retired after the first legacy batch call failed due to one extra nesting level in the sampled-rack argument. The paired evaluation did not run to completion, no result file was written, and no outcomes were analyzed. See `AI_Vault/experiments/M-943/interruption_closure.json`.
+
+M944 reserved fresh diagnostic seeds 9441001-9441100 for same-binary paired depth-two terminal toggle study; frozen and not invoked. See `AI_Vault/experiments/M-944_terminal_search_diagnostic_preregistration.md`.
+
+M944 completed fresh seeds 9441001-9441100. The frozen same-binary legacy depth-2 terminal toggle passed integrity on 34 reachable outplay states and 25614 legal actions: treatment matched exact terminal values on 118/118 outplays and kept 25496/25496 non-outplay values unchanged. Outplay-choice rate was 14.7% control vs 70.6% treatment; 19/34 selected actions changed. Paired seed-cluster rate delta +55.9pp, 95% CI [+38.3,+73.5]pp. This is a fixed-world Greedy-self-play diagnostic, not match strength. Diagnostic wall ratio 1.0044 is not per-game runtime evidence. Seeds retired; no promotion. See `AI_Vault/experiments/M-944/results.md`.
+
+
+M-945 seeds 20298051-20298070 are reserved fresh for a 20-pair integrity-first screen of the M936 bagless root terminal correction against pre-M936. NWL23/WESPA, Macondo v0.13.9 SIMMING, and matched 12-candidate x 8-trial serial depth-two budgets; no retries, interim outcome peeks, or promotion. See AI_Vault/experiments/M-945_bagless_playout_screen_preregistration.md.
+
+M945 deviation closure (2026-12-05): the M945 block 20298051-20298070 was retired after four complete integrity pairs and a partial seed 20298055. Its four-hour cap was infeasible at observed paired wall time (mean 828.0 seconds; projected 276 minutes for 20). No spreads, winners, or action outcomes were opened or analyzed; see `AI_Vault/experiments/M-945/interruption_closure.json`. All M945 seeds are retired. M946 reserves fresh seeds 20298071-20298090 for the same matched comparison with an eight-hour total cap and four-hour per-arm cap, sized from the integrity-only runtime audit.
+
+
+## M947 codegen specialization reservation (2026-12-05 UTC)
+
+Reserve local diagnostic seeds **9471001–9471020** for fresh NWL23 Greedy-vs-Greedy positions captured at ply 12. Compare runtime-bool and const-generic production instantiations of the same bagless terminal behavior with matched single-thread depth-two search. This is a codegen timing test, not a strength test or promotion. See `AI_Vault/experiments/M-947_codegen_specialization_preregistration.md`.
+
+
+M947 seeds 9471001-9471020 retired after a complete preregistered codegen timing panel. No cap hits or action mismatches; the const-generic specialization missed its runtime gate and was reverted. See `AI_Vault/experiments/M-947/results.md`.
+
+
+## M948 shared public state diagnostic reservation (2026-12-05 UTC)
+
+Reserve local seeds **9481001–9481020** for fresh NWL23/WESPA Greedy games, one public state after 12 plies each. Compare production support and selected move with static-equity and score ranks using the native legacy two-ply evaluator on 48 shared hidden-rack worlds split into 24 discovery and 24 holdout. Diagnostic only; no competitive-strength inference or promotion. See `AI_Vault/experiments/M-948_shared_public_reply_ranking_preregistration.md`.
+
+
+M948 local seeds 9481001-9481020 are retired after completed shared-public-state analysis; no candidate or model change passed a promotion gate. See `AI_Vault/experiments/M-948/results.md`.
+
+
+## M949 common-world stability diagnostic reservation (2026-12-05 UTC)
+
+Reserve local diagnostic seeds **9491001–9491020** for 20 fresh NWL23/WESPA public states after 12 completed plies. Compare existing independent and `pair_trial_samples` depth-two modes on identical root support, 8 trials/root, and 24 search-seed replicates; evaluate roots on 64 independent shared hidden-rack worlds. This is a mechanism/variance diagnostic, not match strength or promotion. See `AI_Vault/experiments/M-949_common_world_stability_preregistration.md`.
+
+
+## M949 common-world stability diagnostic reservation (2026-12-05 UTC)
+
+Reserve local diagnostic seeds **9491001–9491020** for 20 fresh NWL23/WESPA public states after 12 completed plies. Compare the native independent-rack and existing `pair_trial_samples` depth-two modes on identical root support, 8 trials/root, and 24 matched search-seed replicates; evaluate roots on 64 independent shared hidden-rack worlds. This is a mechanism/variance diagnostic, not match strength or promotion. See `AI_Vault/experiments/M-949_common_world_stability_preregistration.md`.
+
+
+M949 was retired before any registered panel positions were invoked: its out-of-panel pilot found that paired-world candidate values were accumulated without visit counts, causing selection to fall back rather than use paired trial means. The code correction passed its out-of-panel integrity pilot. M949's reserved seeds remain retired; see `AI_Vault/experiments/M-949/interruption_closure.json`.
+
+## M950 common-world stability diagnostic reservation (2026-12-05 UTC)
+
+Reserve fresh local diagnostic seeds **9501001-9501020** for the preregistered independent-vs-common-world ranking and heldout-value study after the selector-accounting correction. Panel collection and measurement have not started. See `AI_Vault/experiments/M-950_common_world_stability_preregistration.md`.
+
+
+## M951 paired-world match screen reservation (2026-12-05 UTC)
+
+Reserve fresh official seeds **20298091-20298110** for 20 integrity-first NWL23/WESPA paired one-game clusters comparing the current independent-world champion configuration with the same frozen binary using common-world depth-two sampling. Both arms use Macondo v0.13.9 SIMMING, 12 candidates x 8 serial trials, and matched 6,000 ms caps; paired mode is the only treatment change. This is an exploratory screen with no promotion. See `AI_Vault/experiments/M-951_common_world_match_screen_preregistration.md`.
+
+## M952 diagonal-symmetry root-support screen reservation (2026-12-05 UTC)
+Reserve official seeds **20298111-20298150** for 40 fresh NWL23/WESPA paired one-game clusters, comparing default independent-world root support with an opt-in exact transpose-orbit quotient. Same pinned Macondo v0.13.9 SIMMING, 12 roots x 8 depth-two trials, and one native worker per Mitsake arm. The treatment must pass all preregistered exact-symmetry/correctness preflight gates before any seed is invoked. No outcomes or promotion. See `AI_Vault/experiments/M-952_symmetric_root_support_preregistration.md`.
+
+## M952 integrity stop and M953 fresh reservation (2026-12-05 UTC)
+M952 seeds 20298111-20298150 are retired in full. Seed 20298111 was invoked but failed before either game started; zero panels, turns, spreads, or Macondo calls were produced. Cause: missing `play_search_vs_macondo` option forwarding, documented in `AI_Vault/experiments/M-952/integrity_stop_diagnosis.md`. No M952 outcome analysis was performed.
+Reserve new official seeds **20298151-20298190** for M953, a fresh 40-pair screen of the same default-off exact transpose-orbit root-support option after plumbing repair. The M953 source freeze and zero-game preflight must pass before any seed invocation. See `AI_Vault/experiments/M-953_symmetric_root_support_preregistration.md`.
+
+## M953 integrity stop and M954 fresh reservation (2026-12-05 UTC)
+M953 seeds 20298151-20298190 are retired in full. Both games for seed 20298151 completed, but the pair failed the runner's erroneous whole-game 96-visit assertion; the shared opening itself matched exactly at 12 roots x 8 trials in both arms. No outcome analysis was performed. Diagnosis: `AI_Vault/experiments/M-953/integrity_stop_diagnosis.md`.
+Reserve new official seeds **20298191-20298230** for M954, a fresh 40-pair screen with corrected integrity accounting and an explicit 96-visit check on the shared opening. No seed may be invoked before a fresh source freeze and clean preflight. No outcomes or promotion. See `AI_Vault/experiments/M-954_symmetric_root_support_preregistration.md`.
+
+## M954 integrity stop and M955 fresh reservation (2026-12-05 UTC)
+M954 seeds 20298191-20298230 are retired in full. Both games for seed 20298191 passed arm-level integrity, but equal-work integrity failed because control ranked 24 opening roots while treatment was capped at 12. No outcome analysis was performed. Diagnosis: `AI_Vault/experiments/M-954/integrity_stop_diagnosis.md`.
+Reserve new official seeds **20298231-20298270** for M955. Treatment now preserves the default union ranker's actual root count and uses a four-times-wider ranked support to replace transpose duplicates. Require equal initial root counts and eight trials/root, as well as all other preflight safeguards. No outcomes or promotion. See `AI_Vault/experiments/M-955_symmetric_root_support_preregistration.md`.
+
+M956 reserves 20298271–20298310 for the fresh symmetric opening support screen with a zero-placement integrity branch.

@@ -2872,7 +2872,7 @@ fn search_choose(
 }
 
 #[pyfunction]
-#[pyo3(signature = (board, rack_counts, cross_masks, unseen, opponent_rack_size, bag_count, candidates, trials, cap_ms, reject_score_sacrifice, rng_state, candidate_pool="equity", pair_trial_samples=false, depth2_equity_gap_max=None, match_margin_bias=0.0, trial_rebalance_top_k=0, leave_weighted_rack_sample=0.0, pv_placement_key=None, pv_candidate_first=false, depth2_inner_eval="score", sequential_halving=false, peg1_worlds=false, rollout_depth=2, stop99=false, reply_topk=0, reply_tau=10.0, reply_score_uniform=false, pure_depth2=false, posterior_racks=None, depth2_objective="spread", initial_spread=0.0, depth2_transition="legacy", endgame_mode="wespa_double", consecutive_zeros=0, bingo_stratified=false, board_bingo_stratified=false, clock_policy="flat", depth2_allocator="uniform", bingo_quiescence_extension=false, incremental_cross_masks=false, rave_rack_leave=false, parallel_rollouts=false, parallel_root_policy="legacy_fixed", parallel_root_movegen=false, rack_point_control_variate=false, antithetic_rack_pairs=false, complete_game_rollouts=false, mccfr_rack_response=false, ismcts_rack_response=false, movegen_context_cache=false, peg1_preendgame=false, peg1_iterative_tt=false, peg1_shared_tt=false, peg1_group_duplicate_draws=false, peg1_round_robin_worlds=false, peg1_lmr=false, peg1_aspiration=false, peg1_pvs=false, bingo_threat_extension=false, lead_flip_extension=false, gumbel_root_policy_improvement=false, include_root_gen_in_cap=false, cooperative_movegen_deadline=false, diagnostic_stage_timing=false, diagnostic_response_cache_probe=false, cached_equity_rank_keys=true))]
+#[pyo3(signature = (board, rack_counts, cross_masks, unseen, opponent_rack_size, bag_count, candidates, trials, cap_ms, reject_score_sacrifice, rng_state, candidate_pool="equity", pair_trial_samples=false, depth2_equity_gap_max=None, match_margin_bias=0.0, trial_rebalance_top_k=0, leave_weighted_rack_sample=0.0, pv_placement_key=None, pv_candidate_first=false, depth2_inner_eval="score", sequential_halving=false, peg1_worlds=false, rollout_depth=2, stop99=false, reply_topk=0, reply_tau=10.0, reply_score_uniform=false, pure_depth2=false, posterior_racks=None, depth2_objective="spread", initial_spread=0.0, depth2_transition="legacy", endgame_mode="wespa_double", consecutive_zeros=0, bingo_stratified=false, board_bingo_stratified=false, clock_policy="flat", depth2_allocator="uniform", bingo_quiescence_extension=false, incremental_cross_masks=false, rave_rack_leave=false, parallel_rollouts=false, parallel_root_policy="legacy_fixed", parallel_root_movegen=false, rack_point_control_variate=false, antithetic_rack_pairs=false, complete_game_rollouts=false, mccfr_rack_response=false, ismcts_rack_response=false, movegen_context_cache=false, peg1_preendgame=false, peg1_iterative_tt=false, peg1_shared_tt=false, peg1_group_duplicate_draws=false, peg1_round_robin_worlds=false, peg1_lmr=false, peg1_aspiration=false, peg1_pvs=false, bingo_threat_extension=false, lead_flip_extension=false, gumbel_root_policy_improvement=false, include_root_gen_in_cap=false, cooperative_movegen_deadline=false, diagnostic_stage_timing=false, diagnostic_response_cache_probe=false, cached_equity_rank_keys=true, decision_diagnostics=false, symmetric_root_support=false))]
 fn search_choose_depth2(
     py: Python<'_>,
     board: &[u8],
@@ -2941,6 +2941,8 @@ fn search_choose_depth2(
     diagnostic_stage_timing: bool,
     diagnostic_response_cache_probe: bool,
     cached_equity_rank_keys: bool,
+    decision_diagnostics: bool,
+    symmetric_root_support: bool,
 ) -> PyResult<(
     Option<(
         i32,
@@ -2957,7 +2959,15 @@ fn search_choose_depth2(
     u32,
     bool,
     f64,
-    (Vec<u32>, Vec<String>, f64, Vec<Vec<f64>>, Vec<Vec<u64>>),
+    (
+        Vec<u32>,
+        Vec<String>,
+        f64,
+        Vec<Vec<f64>>,
+        Vec<Vec<u64>>,
+        Vec<Option<f64>>,
+        Option<u32>,
+    ),
     u32,
     u64,
     (
@@ -3090,6 +3100,8 @@ fn search_choose_depth2(
         diagnostic_stage_timing,
         diagnostic_response_cache_probe,
         cached_equity_rank_keys,
+        decision_diagnostics,
+        symmetric_root_support,
         rng_state.into(),
         trie,
     )?;
@@ -3112,6 +3124,8 @@ fn search_choose_depth2(
             diag.cap_meter_elapsed_ms,
             diag.candidate_trial_elapsed_ms,
             diag.candidate_trial_elapsed_ns,
+            diag.candidate_mean_values,
+            diag.selected_candidate_index,
         ),
         diag.bingo_extension_trials,
         diag.cross_mask_entries_updated,
@@ -3254,6 +3268,7 @@ fn scrabble_native(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(diagnostic_parallel_depth_parity, m)?)?;
     m.add_function(wrap_pyfunction!(m793_force_serial_interrupt_after_ply, m)?)?;
     m.add_function(wrap_pyfunction!(diagnostic_depth2_trial_values, m)?)?;
+    m.add_function(wrap_pyfunction!(diagnostic_legacy_depth2_trial_values, m)?)?;
     m.add_function(wrap_pyfunction!(counter_search_reply, m)?)?;
     m.add_function(wrap_pyfunction!(counter_search_expected_reply_values, m)?)?;
     m.add_function(wrap_pyfunction!(
@@ -3497,6 +3512,38 @@ fn diagnostic_depth2_trial_values(
         trie,
         endgame_mode,
         consecutive_zeros,
+    )
+}
+
+#[pyfunction]
+fn diagnostic_legacy_depth2_trial_values(
+    py: Python<'_>,
+    board: &[u8],
+    rack_counts: Vec<i32>,
+    unseen: Vec<(String, u32)>,
+    sampled_worlds: Vec<Vec<String>>,
+    root_placements: Vec<Vec<(usize, usize, u8, bool)>>,
+    rng_states: Vec<Py<PyAny>>,
+    terminal_outplay_exact: bool,
+) -> PyResult<Vec<Vec<f64>>> {
+    let cells = parse_board(board)?;
+    let rack = parse_rack(&rack_counts)?;
+    let guard = TRIE
+        .lock()
+        .map_err(|_| PyValueError::new_err("trie lock poisoned"))?;
+    let trie = guard
+        .as_ref()
+        .ok_or_else(|| PyValueError::new_err("call init_trie first"))?;
+    search::diagnostic_legacy_depth2_trial_values(
+        py,
+        &cells,
+        &rack,
+        &unseen,
+        &sampled_worlds,
+        &root_placements,
+        &rng_states,
+        terminal_outplay_exact,
+        trie,
     )
 }
 

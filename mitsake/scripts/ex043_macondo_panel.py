@@ -22,6 +22,7 @@ from scrabble_engine.macondo_opponents import (
     DEFAULT_MACONDO_OPPONENT,
     assert_panel_ready,
     get_macondo_opponent,
+    macondo_shell_executable,
     require_cgp_bot_helper,
     resolve_lua_script,
 )
@@ -79,6 +80,11 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
         help="include public state snapshots only at Mitsake search decisions (requires --turn-jsonl-out)",
     )
+    parser.add_argument(
+        "--search-decision-diagnostics",
+        action="store_true",
+        help="include root-candidate trial summaries at search decisions; requires search public views and turn JSONL",
+    )
     parser.add_argument("--overwrite", action="store_true")
     parser.add_argument("--lexicon", default=str(default_lexicon_path()))
     parser.add_argument("--smoke-compat", action="store_true", help="run 3-game compat gate first")
@@ -107,6 +113,11 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--search-rollout-depth", type=int, default=None)
     parser.add_argument("--search-rollout-depth-ms-cap", type=float, default=None)
     parser.add_argument("--search-total-decision-deadline-ms", type=float, default=None)
+    parser.add_argument(
+        "--search-recompute-equity-for-rank-comparisons",
+        action="store_true",
+        help="Use the pre-cache comparator in equity-score-union ranking experiments",
+    )
     parser.add_argument(
         "--search-warmup-native",
         action="store_true",
@@ -141,7 +152,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--search-depth2-transition", choices=("legacy", "legal_state"), default="legacy")
     parser.add_argument("--search-depth2-rack-sampling", choices=("uniform", "bingo_stratified", "board_bingo_stratified"), default="uniform")
     parser.add_argument("--search-clock-policy", choices=("flat", "branch_complexity", "move_stability", "game_time_fixed", "game_time_bank"), default="flat")
-    parser.add_argument("--search-depth2-allocator", choices=("uniform", "uniform_fixed12", "puct_root", "progressive_widening", "uniform_total", "ucbv_root", "paired_sequential_halving", "parallel_paired_sequential_halving", "parallel_uniform_fixed12"), default="uniform")
+    parser.add_argument("--search-depth2-allocator", choices=("uniform", "uniform_fixed12", "puct_root", "progressive_widening", "uniform_total", "ucbv_root", "paired_sequential_halving", "wide_paired_sequential_halving", "parallel_paired_sequential_halving", "parallel_uniform_fixed12"), default="uniform")
     parser.add_argument("--search-bingo-quiescence-extension", action="store_true")
     parser.add_argument("--search-bingo-threat-extension", action="store_true")
     parser.add_argument("--search-lead-flip-extension", action="store_true")
@@ -170,6 +181,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--search-depth2-mccfr-rack-response", action="store_true")
     parser.add_argument("--search-depth2-ismcts-rack-response", action="store_true")
     parser.add_argument("--search-depth2-movegen-context-cache", action="store_true")
+    parser.add_argument("--search-depth2-symmetric-root-support", action="store_true")
     parser.add_argument("--search-gumbel-root-policy-improvement", action="store_true")
     parser.add_argument(
         "--search-opponent-rack-model",
@@ -356,12 +368,17 @@ def main(argv: list[str] | None = None) -> int:
     if args.include_search_public_views_in_turns and args.turn_jsonl_out is None:
         print("--include-search-public-views-in-turns requires --turn-jsonl-out", file=sys.stderr)
         return 2
+    if args.search_decision_diagnostics and not (
+        args.include_search_public_views_in_turns and args.turn_jsonl_out is not None
+    ):
+        print("--search-decision-diagnostics requires --include-search-public-views-in-turns and --turn-jsonl-out", file=sys.stderr)
+        return 2
     if args.include_search_rack_in_turns and args.include_macondo_rack_in_turns:
         print("select only one acting rack for a turn telemetry stream", file=sys.stderr)
         return 2
 
-    macondo_dir = args.macondo_dir
-    exe = macondo_dir / "macondo.exe"
+    macondo_dir = args.macondo_dir.expanduser().resolve()
+    exe = macondo_shell_executable(macondo_dir)
     if not exe.is_file():
         print(f"missing {exe}", file=sys.stderr)
         return 2
@@ -440,6 +457,8 @@ def main(argv: list[str] | None = None) -> int:
     search_reply_eval = "max_score" if args.search_reply_eval is None else args.search_reply_eval
     search_rollout_utility = "legacy" if args.search_rollout_utility is None else args.search_rollout_utility
     search_candidate_pool = "equity" if args.search_candidate_pool is None else args.search_candidate_pool
+    if args.search_recompute_equity_for_rank_comparisons and search_candidate_pool != "equity_score_union":
+        parser.error("--search-recompute-equity-for-rank-comparisons requires --search-candidate-pool equity_score_union")
     search_equity_lead_floor = args.search_equity_lead_floor
     search_depth2_equity_gap_max = args.search_depth2_equity_gap_max
     search_match_margin_weight = args.search_match_margin_weight
@@ -494,6 +513,7 @@ def main(argv: list[str] | None = None) -> int:
     search_depth2_mccfr_rack_response = bool(args.search_depth2_mccfr_rack_response)
     search_depth2_ismcts_rack_response = bool(args.search_depth2_ismcts_rack_response)
     search_depth2_movegen_context_cache = bool(args.search_depth2_movegen_context_cache)
+    search_depth2_symmetric_root_support = bool(args.search_depth2_symmetric_root_support)
     search_gumbel_root_policy_improvement = bool(args.search_gumbel_root_policy_improvement)
     search_pair_trial_samples = bool(args.search_pair_trial_samples)
     started = time.perf_counter()
@@ -588,7 +608,10 @@ def main(argv: list[str] | None = None) -> int:
             search_depth2_mccfr_rack_response=search_depth2_mccfr_rack_response,
             search_depth2_ismcts_rack_response=search_depth2_ismcts_rack_response,
             search_depth2_movegen_context_cache=search_depth2_movegen_context_cache,
+            search_depth2_symmetric_root_support=search_depth2_symmetric_root_support,
             search_gumbel_root_policy_improvement=search_gumbel_root_policy_improvement,
+            search_cached_equity_rank_keys=not args.search_recompute_equity_for_rank_comparisons,
+            search_decision_diagnostics=args.search_decision_diagnostics,
             turn_observer=turn_observer,
             turn_observer_capture_search_rack=args.include_search_rack_in_turns,
             turn_observer_capture_macondo_rack=args.include_macondo_rack_in_turns,
@@ -647,6 +670,7 @@ def main(argv: list[str] | None = None) -> int:
     report["search_clock_policy"] = search_clock_policy
     report["search_depth2_allocator"] = search_depth2_allocator
     report["search_total_decision_deadline_ms"] = search_total_decision_deadline_ms
+    report["search_cached_equity_rank_keys"] = not args.search_recompute_equity_for_rank_comparisons
     report["search_native_warmup_ms"] = search_native_warmup_ms
     report["search_exact_endgame_keep_completed_action"] = search_exact_endgame_keep_completed_action
     report["search_exact_endgame_root_order"] = search_exact_endgame_root_order
@@ -670,6 +694,7 @@ def main(argv: list[str] | None = None) -> int:
     report["search_depth2_mccfr_rack_response"] = search_depth2_mccfr_rack_response
     report["search_depth2_ismcts_rack_response"] = search_depth2_ismcts_rack_response
     report["search_depth2_movegen_context_cache"] = search_depth2_movegen_context_cache
+    report["search_depth2_symmetric_root_support"] = search_depth2_symmetric_root_support
     report["search_gumbel_root_policy_improvement"] = search_gumbel_root_policy_improvement
     report["search_depth2_peg1_preendgame"] = search_depth2_peg1_preendgame
     report["search_depth2_peg1_iterative_tt"] = search_depth2_peg1_iterative_tt
@@ -690,6 +715,7 @@ def main(argv: list[str] | None = None) -> int:
         report["turn_telemetry_includes_search_rack"] = bool(args.include_search_rack_in_turns)
         report["turn_telemetry_includes_macondo_rack"] = bool(args.include_macondo_rack_in_turns)
         report["turn_telemetry_includes_search_public_views"] = bool(args.include_search_public_views_in_turns)
+        report["search_decision_diagnostics"] = bool(args.search_decision_diagnostics)
     diag = aggregate_search_diagnostics(games)
     if diag:
         report["search_diagnostics"] = diag

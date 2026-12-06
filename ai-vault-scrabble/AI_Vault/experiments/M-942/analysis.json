@@ -1,0 +1,39 @@
+{
+  "experiment_id": "M-942",
+  "status": "INTEGRITY_PASS_ANALYZED",
+  "interpretation_limit": "Fresh Greedy self-play fixed-world position diagnostic; no match-strength, hidden-rack generalization, or promotion claim.",
+  "integrity": {
+    "state_count": 38,
+    "candidate_rows": 20688,
+    "outplay_rows": 310,
+    "outplay_exact_terminal_rows": 310,
+    "nonoutplay_rows": 20378,
+    "nonoutplay_unchanged_rows": 20378
+  },
+  "paired_seed_cluster_outplay_choice_rate_delta": {
+    "n_seed_clusters_with_eligible_positions": 35,
+    "mean_treatment_minus_control": 0.0,
+    "ci95_t": [
+      0.0,
+      0.0
+    ],
+    "confidence": 0.95
+  },
+  "paired_outplay_choice_rates": {
+    "n_states": 38,
+    "control": 0.7631578947368421,
+    "treatment": 0.7631578947368421
+  },
+  "best_action_disagreement_rate": 0.0,
+  "outplay_vs_best_nonoutplay_value_advantage_delta": {
+    "n_states": 38,
+    "mean": 0.0
+  },
+  "descriptive_runtime": {
+    "control_seconds": 144.0733845379982,
+    "treatment_seconds": 144.26970062100008,
+    "ratio_treatment_over_control": 1.0013626117247916,
+    "note": "includes matched deterministic game generation; not a production search latency estimate"
+  },
+  "promotion_authorized": false
+}

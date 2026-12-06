@@ -1,0 +1,56 @@
+from __future__ import annotations
+
+import random
+from collections import Counter
+
+import scrabble_native
+
+from scrabble_engine.board import Board
+from scrabble_engine.game import ENDGAME_DOUBLE, PublicView
+from scrabble_engine.lexicon import Lexicon
+from scrabble_engine.moves import generate_plays
+from scrabble_engine.native_bridge import _ensure_trie, _rack_counts, pack_board_cells
+from scrabble_engine.tiles import LETTERS, Tile
+
+
+def test_legacy_batch_terminal_toggle_matches_oracle_and_changes_real_root_choice():
+    lexicon = Lexicon([
+        "RETINAS", "AT", "TA", "ATE", "ETA", "RAT", "TAR", "ART", "AR", "ER",
+        "RE", "IN", "IS", "AS", "SA", "AN", "NA", "ET", "TI", "IT", "NE", "EN",
+        "SIN", "TIN", "RAN", "TEN", "NET", "SAT",
+    ])
+    rack = tuple(Tile(token) for token in "RETINAS")
+    opponent = list("ATSREIN")
+    view = PublicView(
+        board=Board(), rack=rack, unseen=Counter(opponent), opponent_rack_size=7,
+        bag_count=0, scores=(0, 0), player=0, lexicon=lexicon,
+        endgame_mode=ENDGAME_DOUBLE, consecutive_zeros=0,
+    )
+    plays = generate_plays(view.board, view.rack, lexicon)
+    assert any(len(play.placements) == len(rack) for play in plays)
+    _ensure_trie(lexicon)
+    placements = [[
+        (p.row, p.col, LETTERS.index(p.letter), bool(p.is_blank))
+        for p in play.placements
+    ] for play in plays]
+    args = (
+        pack_board_cells(view.board), _rack_counts(view.rack),
+        sorted((key, int(value)) for key, value in view.unseen.items()),
+        [opponent], placements, [random.Random(77).getstate()],
+    )
+
+    before_m936 = scrabble_native.diagnostic_legacy_depth2_trial_values(*args, False)
+    corrected = scrabble_native.diagnostic_legacy_depth2_trial_values(*args, True)
+    before_values = [row[0] for row in before_m936]
+    corrected_values = [row[0] for row in corrected]
+
+    opponent_face = sum(Tile(token).value for token in opponent)
+    for play, old_value, new_value in zip(plays, before_values, corrected_values):
+        if len(play.placements) == len(rack):
+            assert new_value == play.score + 2 * opponent_face
+        else:
+            assert new_value == old_value
+    old_best = max(range(len(plays)), key=before_values.__getitem__)
+    new_best = max(range(len(plays)), key=corrected_values.__getitem__)
+    assert old_best != new_best
+    assert len(plays[new_best].placements) == len(rack)

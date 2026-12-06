@@ -1,0 +1,9 @@
+# M-928 closed before position evaluation
+
+Structural preflight failed: the pinned NWL23 KLV2 table contains AEINST but lacks tested seven-tile racks AEINRST, AAAAAAA and AEIRST?. The reader's legacy missing-entry behavior returns 0.0. Consequently the proposed expected full-rack KLV objective is unsupported. It would silently conflate missing values with genuine zero values. No public-position expected-refill values or rankings were computed, no timing gate was evaluated, and no policy was promoted.
+
+This support check was added after preregistration and before position-value collection. Its exact probe list was recorded in source before its recorded invocation, but the same probes had already been inspected during diagnosis. It is a descriptive source/asset support check, not a fresh held-out experiment. Freeze includes the script, proposal, generic evaluator, table and table readers. The table was processed in place; no asset was copied to the experiment or uploaded.
+
+The tested generic hypergeometric refill enumerator is still valid for a supplied supported rack-value function. It remains experimental and disconnected from production. Seven mechanism tests pass; three prior endgame files plus the new tests pass 18 tests total. This is no evidence that the generic component improves Scrabble strength or runtime.
+
+Do not substitute TILE_LEAVE placeholders or silently fit a seven-tile table on this cohort. A viable successor requires a genuine full-rack continuation value, such as board-aware Scrabble simulation through a subsequent legal play, with a separate preregistration and explicit accounting for intervening opponent moves and bag depletion. That would be a materially different model with a substantially higher cost, not completion of this static-table proposal.

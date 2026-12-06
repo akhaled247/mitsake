@@ -431,6 +431,7 @@ class SearchAgent:
         search_depth2_mccfr_rack_response: bool = False,
         search_depth2_ismcts_rack_response: bool = False,
         search_depth2_movegen_context_cache: bool = False,
+        search_depth2_symmetric_root_support: bool = False,
         search_gumbel_root_policy_improvement: bool = False,
         search_cooperative_movegen_deadline: bool = False,
         search_decision_deadline_reserve_ms: float = 0.0,
@@ -439,6 +440,7 @@ class SearchAgent:
         bagless_horizon_workers: int = 1,
         bagless_horizon_conservation: bool = False,
         bagless_horizon_conservation_fast_scan: bool = False,
+        search_cached_equity_rank_keys: bool = True,
     ) -> None:
         if candidates < 1:
             raise ValueError("candidates must be at least 1")
@@ -581,6 +583,30 @@ class SearchAgent:
             raise ValueError("search_depth2_ismcts_rack_response requires the registered EX-242 court")
         if search_depth2_movegen_context_cache and (rollout_depth != 2 or search_parallel_rollouts):
             raise ValueError("search_depth2_movegen_context_cache requires serial depth-2 rollouts")
+        if search_depth2_symmetric_root_support and (
+            rollout_depth != 2 or candidates != 12 or trials != 8
+            or rollout_depth_ms_cap != 6000.0 or candidate_pool != "equity_score_union"
+            or pair_trial_samples or depth2_sequential_halving or depth2_stop99
+            or depth2_pure_trials or depth2_inner_eval != "score"
+            or depth2_objective != "spread" or depth2_transition != "legacy"
+            or search_depth2_allocator != "uniform" or search_parallel_rollouts
+            or search_parallel_root_policy != "legacy_fixed"
+            or search_parallel_root_movegen or search_rack_point_control_variate
+            or search_antithetic_rack_pairs or search_depth2_rave_rack_leave
+            or search_complete_game_rollouts or search_depth2_mccfr_rack_response
+            or search_depth2_ismcts_rack_response or search_depth2_movegen_context_cache
+            or search_gumbel_root_policy_improvement
+            or bingo_quiescence_extension or bingo_threat_extension or lead_flip_extension
+            or incremental_cross_masks or match_margin_weight is not None
+            or search_cooperative_movegen_deadline or total_decision_deadline_ms is not None
+            or depth2_trial_rebalance_top_k != 0 or leave_weighted_rack_sample != 0.0
+            or depth2_equity_gap_max is not None
+            or depth2_reply_topk > 0 or depth2_rack_sampling != "uniform"
+            or search_clock_policy != "flat"
+        ):
+            raise ValueError(
+                "search_depth2_symmetric_root_support requires the registered M952 12x8 serial independent-world depth-2 court"
+            )
         if search_gumbel_root_policy_improvement and (
             rollout_depth != 2 or candidates != 12 or trials != 64
             or rollout_depth_ms_cap != 6000.0 or candidate_pool != "equity_score_union"
@@ -1024,7 +1050,8 @@ class SearchAgent:
         ):
             raise ValueError("lead_flip_extension requires the preregistered EX-265 court")
         if search_depth2_allocator == "wide_paired_sequential_halving" and (
-            rollout_depth != 2 or candidates != 24 or trials != 8
+            rollout_depth != 2
+            or not ((candidates == 12 and trials == 4) or (candidates == 24 and trials in (4, 8)))
             or rollout_depth_ms_cap not in (6000.0, 12000.0)
             or exact_endgame_tile_threshold != 6
             or candidate_pool != "equity_score_union" or depth2_inner_eval != "score"
@@ -1035,7 +1062,10 @@ class SearchAgent:
             or depth2_trial_rebalance_top_k > 0 or leave_weighted_rack_sample > 0.0
             or search_parallel_rollouts or search_clock_policy != "flat"
         ):
-            raise ValueError("wide_paired_sequential_halving requires the frozen 24x8 serial depth-2 court")
+            raise ValueError(
+                "wide_paired_sequential_halving requires the serial depth-2 court: "
+                "12x4 for a maximum 24-root equity/score union, or 24x4/24x8 for wider unions"
+            )
         if search_depth2_allocator not in (
             "uniform", "ucbv_root", "uniform_total", "parallel_paired_sequential_halving",
             "wide_paired_sequential_halving",
@@ -1218,6 +1248,7 @@ class SearchAgent:
         self.search_depth2_mccfr_rack_response = bool(search_depth2_mccfr_rack_response)
         self.search_depth2_ismcts_rack_response = bool(search_depth2_ismcts_rack_response)
         self.search_depth2_movegen_context_cache = bool(search_depth2_movegen_context_cache)
+        self.search_depth2_symmetric_root_support = bool(search_depth2_symmetric_root_support)
         self.search_gumbel_root_policy_improvement = bool(search_gumbel_root_policy_improvement)
         self.search_cooperative_movegen_deadline = bool(
             search_cooperative_movegen_deadline
@@ -1227,6 +1258,7 @@ class SearchAgent:
         self.total_decision_deadline_ms = (
             None if total_decision_deadline_ms is None else float(total_decision_deadline_ms)
         )
+        self.search_cached_equity_rank_keys = bool(search_cached_equity_rank_keys)
         self.search_decision_deadline_reserve_ms = float(
             250.0
             if search_clock_policy in ("game_time_fixed", "game_time_bank")
@@ -1235,6 +1267,7 @@ class SearchAgent:
         self._active_decision_started: float | None = None
         self._last_chosen_placement_key: tuple | None = None
         self.last_decision_trace: DecisionTrace | None = None
+        self.last_decision_diagnostics: dict | None = None
         self.last_rollout_lead: float | None = None
         self.decision_index = 0
         self.root_playout_trials = 0
@@ -1678,7 +1711,7 @@ class SearchAgent:
             and not self.equity_reply_flip
             and self.reply_eval in ("max_score", "equity_softmax_all", "equity_softmax_stream", "equity_softmax_phase_stream", "equity_softmax_hasty_stream", "equity_softmax_simming_stream")
             and self.rollout_utility == "legacy"
-            and not self.decision_trace
+            and (not self.decision_trace or self.rollout_depth == 2)
             and self.equity_lead_floor is None
             and self.candidate_pool in (
                 "equity", "equity_score_union", "equity4_score8", "equity4_score8_budget96",
@@ -1930,6 +1963,7 @@ class SearchAgent:
         started = time.perf_counter()
         self.last_rollout_lead = None
         self.last_decision_trace = None
+        self.last_decision_diagnostics = None
         move_gen_context.clear_board_gen_context_cache()
         stats = SearchStats(candidates=self.candidates, trials=self.trials)
         posterior = self._current_rack_posterior
@@ -2029,6 +2063,15 @@ class SearchAgent:
                 self.last_stats = stats
                 if result.move is not None:
                     self.last_rollout_lead = None
+                    if self.decision_trace:
+                        self.last_decision_diagnostics = {
+                            "schema": "exact-endgame-decision-v1",
+                            "decision_index": int(self.decision_index),
+                            "selected_notation": notation(view.board, result.move),
+                            "exact_completed": bool(stats.exact_solves),
+                            "exact_nodes": int(stats.exact_nodes),
+                            "exact_elapsed_ms": float(stats.exact_seconds * 1000.0),
+                        }
                     self.decision_index += 1
                     _remember_placement_key(self, result.move)
                     return result.move
@@ -2070,6 +2113,17 @@ class SearchAgent:
             stats.rollout_elapsed_ms = stats.wall_seconds * 1000.0
             self._accumulate_decision_stats(stats)
             self.last_stats = stats
+            if self.decision_trace:
+                self.last_decision_diagnostics = {
+                    "schema": "bagless-horizon-decision-v1",
+                    "decision_index": int(self.decision_index),
+                    "selected_notation": notation(view.board, move),
+                    "candidate_count": int(horizon["candidate_count"]),
+                    "completed_depth": int(horizon["completed_depth"]),
+                    "nodes": int(horizon["nodes"]),
+                    "fallback": bool(horizon["fallback"]),
+                    "elapsed_ms": float(horizon["elapsed_ms"]),
+                }
             self.decision_index += 1
             _remember_placement_key(self, move)
             return move
@@ -2181,6 +2235,35 @@ class SearchAgent:
                         candidate_pool=self.candidate_pool,
                     )
                     move = ranked[0]
+            if move is None:
+                move = _fallback_exchange(view)
+            if self.decision_trace:
+                root_ids = list(stats.depth2_candidate_root_ids)
+                visits = list(stats.depth2_candidate_visits)
+                elapsed = list(stats.depth2_candidate_trial_elapsed_ms)
+                mean_values = list(stats.depth2_candidate_mean_values)
+                selected_root_id = _native_root_identity(move)
+                self.last_decision_diagnostics = {
+                    "schema": "native-depth2-root-work-v1",
+                    "decision_index": int(self.decision_index),
+                    "tiles_unseen": int(view.bag_count + view.opponent_rack_size),
+                    "rollout_depth_used": int(stats.rollout_depth_used),
+                    "selected_notation": notation(view.board, move) if move is not None else None,
+                    "selected_root_id": selected_root_id,
+                    "selected_index": stats.depth2_selected_candidate_index,
+                    "cap_hit": bool(stats.depth2_cap_hit),
+                    "candidate_count": len(root_ids),
+                    "candidates": [
+                        {
+                            "candidate_index": index,
+                            "root_id": root_id,
+                            "observed_trials": visits[index] if index < len(visits) else None,
+                            "mean_utility": mean_values[index] if index < len(mean_values) else None,
+                            "trial_elapsed_ms": elapsed[index] if index < len(elapsed) else [],
+                        }
+                        for index, root_id in enumerate(root_ids)
+                    ],
+                }
             stats.wall_seconds = time.perf_counter() - started
             stats.rollout_elapsed_ms = stats.wall_seconds * 1000.0
             if self.total_decision_deadline_ms is not None:
@@ -2195,6 +2278,16 @@ class SearchAgent:
                     exchanged = _exchange_if_strictly_better(view, move)
                     if exchanged is not None:
                         move = exchanged
+                if self.decision_trace and self.last_decision_diagnostics is not None:
+                    trace = self.last_decision_diagnostics
+                    trace["native_selected_notation"] = trace.get("selected_notation")
+                    final_root_id = _native_root_identity(move)
+                    trace["selected_notation"] = notation(view.board, move)
+                    trace["selected_root_id"] = final_root_id
+                    root_ids = [candidate["root_id"] for candidate in trace["candidates"]]
+                    trace["selected_index"] = (
+                        root_ids.index(final_root_id) if final_root_id in root_ids else None
+                    )
                 _remember_placement_key(self, move)
                 return move
             return _fallback_exchange(view)
@@ -2367,6 +2460,17 @@ class SearchAgent:
                 depth2_trials_per_root,
             )
             best = _apply_score_sacrifice_guard(best, ranked[0], self.reject_score_sacrifice_override)
+        if self.decision_trace and self.last_decision_diagnostics is not None:
+            trace = self.last_decision_diagnostics
+            evaluator_choice = trace.get("selected_notation")
+            final_choice = notation(view.board, best)
+            trace["evaluator_selected_notation"] = evaluator_choice
+            trace["selected_notation"] = final_choice
+            trace["score_sacrifice_guard_overrode_choice"] = evaluator_choice != final_choice
+            for candidate in trace.get("candidates", []):
+                if candidate.get("notation") == final_choice:
+                    trace["selected_index"] = candidate["candidate_index"]
+                    break
         stats.board_gen_context_lookups = move_gen_context.context_lookups
         stats.board_gen_context_hits = move_gen_context.context_hits
         stats.wall_seconds = time.perf_counter() - started
@@ -2486,6 +2590,8 @@ class SearchAgent:
             afters.append(after)
             candidate_ids.append(stable_candidate_id(move) if self.isolated_trial_sampling else 0)
         totals = [0.0] * len(ranked)
+        full_trials_by_root = [0] * len(ranked) if self.decision_trace else None
+        fallback_trials_by_root = [0] * len(ranked) if self.decision_trace else None
         margin_bias = _match_margin_bias(view, self.match_margin_weight)
         trial_alloc = _depth2_trial_allocation(
             view, ranked, trials_per_root, self.depth2_trial_rebalance_top_k
@@ -2536,6 +2642,8 @@ class SearchAgent:
                         logged_failure = True
                 if completed:
                     stats.depth2_trials_full += 1
+                    if full_trials_by_root is not None:
+                        full_trials_by_root[cand_index] += 1
                     totals[cand_index] += value
                     return
                 self.rng.setstate(rng_after_sample)
@@ -2545,6 +2653,8 @@ class SearchAgent:
                 cap_hit = True
                 stats.depth2_cap_hit = True
             stats.depth2_trials_fallback_depth1 += 1
+            if fallback_trials_by_root is not None:
+                fallback_trials_by_root[cand_index] += 1
             totals[cand_index] += _rollout_trial_value(
                 view,
                 move,
@@ -2592,6 +2702,38 @@ class SearchAgent:
             if mean > best_value:
                 best_value = mean
                 best = move
+        if self.decision_trace:
+            assert full_trials_by_root is not None and fallback_trials_by_root is not None
+            selected_index = next(index for index, move in enumerate(ranked) if move is best)
+            candidate_rows = []
+            for index, move in enumerate(ranked):
+                denominator = (
+                    stats.depth2_candidate_visits[index]
+                    if self.candidate_pool in ("equity4_score8_capfill", "equity_score_union_capfill")
+                    else trial_alloc[index]
+                )
+                candidate_rows.append({
+                    "candidate_index": index,
+                    "stable_id": stable_candidate_id(move),
+                    "notation": notation(view.board, move),
+                    "equity_rank": index + 1,
+                    "score": int(move.score),
+                    "planned_trials": int(trial_alloc[index]),
+                    "observed_trials": int(full_trials_by_root[index] + fallback_trials_by_root[index]),
+                    "completed_depth2_trials": int(full_trials_by_root[index]),
+                    "fallback_depth1_trials": int(fallback_trials_by_root[index]),
+                    "mean_utility": None if denominator <= 0 else float(totals[index] / denominator),
+                })
+            self.last_decision_diagnostics = {
+                "schema": "depth2-root-decision-v1",
+                "decision_index": int(self.decision_index),
+                "selected_index": selected_index,
+                "selected_notation": notation(view.board, best),
+                "equity_top_notation": notation(view.board, ranked[0]),
+                "cap_hit": bool(cap_hit),
+                "rollout_depth_ms_cap": float(self.rollout_depth_ms_cap),
+                "candidates": candidate_rows,
+            }
         return best
 
 
@@ -2657,6 +2799,21 @@ def _trial_record(
         utility=value,
         utility_kind=kind,
     )
+
+
+def _native_root_identity(move: Move | None) -> str | None:
+    """Mirror Rust's Debug rendering of ``placement_identity`` for trace joins."""
+    if move is None:
+        return None
+    placements = sorted(
+        (int(p.row), int(p.col), ord(p.letter) - ord("A"), bool(p.is_blank))
+        for p in move.placements
+    )
+    parts = [
+        f"({row}, {col}, {letter}, {'true' if is_blank else 'false'})"
+        for row, col, letter, is_blank in placements
+    ]
+    return "[" + ", ".join(parts) + "]"
 
 
 def _candidate_record(
