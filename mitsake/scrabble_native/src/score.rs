@@ -1,4 +1,4 @@
-use crate::board::{BOARD_SIZE, CELLS};
+use crate::board::{cell_letter, BOARD_SIZE, CELLS};
 use crate::trie::Trie;
 
 const BINGO_BONUS: i32 = 50;
@@ -42,6 +42,7 @@ pub(crate) fn premium_at(row: usize, col: usize) -> u8 {
 struct Occupant {
     letter_idx: u8,
     is_blank: bool,
+    is_new: bool,
 }
 
 pub(crate) fn face_value(letter_idx: u8, is_blank: bool) -> i32 {
@@ -63,45 +64,93 @@ fn occupant_at(
             return Some(Occupant {
                 letter_idx,
                 is_blank,
+                is_new: true,
             });
         }
     }
-    let cell = board[row * BOARD_SIZE + col];
-    if cell == 0 {
-        return None;
-    }
-    let blank = (cell & 0x80) != 0;
-    let letter_idx = (cell & 0x7f) - 1;
+    let (letter_idx, is_blank) = cell_letter(board[row * BOARD_SIZE + col])?;
     Some(Occupant {
         letter_idx,
-        is_blank: blank,
+        is_blank,
+        is_new: false,
     })
 }
 
-fn score_word(
-    span: &[(usize, usize)],
+fn accumulate_square(occ: Occupant, row: usize, col: usize, letter_sum: &mut i32, word_mult: &mut i32) {
+    let mut value = face_value(occ.letter_idx, occ.is_blank);
+    if occ.is_new {
+        match premium_at(row, col) {
+            1 => value *= 2,
+            2 => value *= 3,
+            3 => *word_mult *= 2,
+            4 => *word_mult *= 3,
+            _ => {}
+        }
+    }
+    *letter_sum += value;
+}
+
+/// One occupant lookup per square: gap check, face byte, and premium eligibility.
+fn collect_scored_span(
+    start: usize,
+    end: usize,
+    fixed: usize,
+    horizontal: bool,
     board: &[u8; CELLS],
     placed: &[(usize, usize, u8, bool)],
-    new_squares: &[(usize, usize, u8, bool)],
-) -> i32 {
+) -> Option<(Vec<(usize, usize)>, Vec<u8>, i32)> {
+    let n = end.saturating_sub(start) + 1;
+    let mut span = Vec::with_capacity(n);
+    let mut faces = Vec::with_capacity(n);
     let mut letter_sum = 0i32;
     let mut word_mult = 1i32;
-    for &(row, col) in span {
-        let occ = occupant_at(board, placed, row, col).expect("gap in word");
-        let mut value = face_value(occ.letter_idx, occ.is_blank);
-        let is_new = new_squares.iter().any(|&(r, c, _, _)| r == row && c == col);
-        if is_new {
-            match premium_at(row, col) {
-                1 => value *= 2,
-                2 => value *= 3,
-                3 => word_mult *= 2,
-                4 => word_mult *= 3,
-                _ => {}
-            }
+    for idx in start..=end {
+        let (row, col) = if horizontal {
+            (fixed, idx)
+        } else {
+            (idx, fixed)
+        };
+        let occ = occupant_at(board, placed, row, col)?;
+        if occ.letter_idx >= 26 {
+            return None;
         }
-        letter_sum += value;
+        span.push((row, col));
+        faces.push(b'A' + occ.letter_idx);
+        accumulate_square(occ, row, col, &mut letter_sum, &mut word_mult);
     }
-    letter_sum * word_mult
+    Some((span, faces, letter_sum * word_mult))
+}
+
+fn main_span_range(
+    placed: &[(usize, usize, u8, bool)],
+    axis_h: bool,
+    board: &[u8; CELLS],
+) -> (usize, usize, usize) {
+    let row0 = placed[0].0;
+    let col0 = placed[0].1;
+    if axis_h {
+        let row = row0;
+        let mut start = placed.iter().map(|p| p.1).min().unwrap();
+        let mut end = placed.iter().map(|p| p.1).max().unwrap();
+        while start > 0 && board[row * BOARD_SIZE + (start - 1)] != 0 {
+            start -= 1;
+        }
+        while end < BOARD_SIZE - 1 && board[row * BOARD_SIZE + (end + 1)] != 0 {
+            end += 1;
+        }
+        (row, start, end)
+    } else {
+        let col = col0;
+        let mut start = placed.iter().map(|p| p.0).min().unwrap();
+        let mut end = placed.iter().map(|p| p.0).max().unwrap();
+        while start > 0 && board[(start - 1) * BOARD_SIZE + col] != 0 {
+            start -= 1;
+        }
+        while end < BOARD_SIZE - 1 && board[(end + 1) * BOARD_SIZE + col] != 0 {
+            end += 1;
+        }
+        (col, start, end)
+    }
 }
 
 fn cross_span(
@@ -110,7 +159,7 @@ fn cross_span(
     axis_h: bool,
     board: &[u8; CELLS],
     placed: &[(usize, usize, u8, bool)],
-) -> (Vec<(usize, usize)>, Option<Vec<u8>>) {
+) -> Option<(Option<Vec<u8>>, i32)> {
     let (dr, dc) = if axis_h { (1i32, 0) } else { (0, 1) };
     let mut start_r = row as i32;
     let mut start_c = col as i32;
@@ -143,25 +192,72 @@ fn cross_span(
         end_c += dc;
     }
     if start_r == end_r && start_c == end_c {
-        return (vec![(row, col)], None);
+        return Some((None, 0));
     }
-    let mut span = Vec::new();
+    let n = if axis_h {
+        (end_r - start_r) as usize + 1
+    } else {
+        (end_c - start_c) as usize + 1
+    };
+    let mut word = Vec::with_capacity(n);
+    let mut letter_sum = 0i32;
+    let mut word_mult = 1i32;
     let mut cr = start_r;
     let mut cc = start_c;
     loop {
-        span.push((cr as usize, cc as usize));
+        let r = cr as usize;
+        let c = cc as usize;
+        let occ = occupant_at(board, placed, r, c)?;
+        if occ.letter_idx >= 26 {
+            return None;
+        }
+        word.push(b'A' + occ.letter_idx);
+        accumulate_square(occ, r, c, &mut letter_sum, &mut word_mult);
         if cr == end_r && cc == end_c {
             break;
         }
         cr += dr;
         cc += dc;
     }
-    let mut word = Vec::with_capacity(span.len());
-    for &(r, c) in &span {
-        let occ = occupant_at(board, placed, r, c).unwrap();
-        word.push(b'A' + occ.letter_idx);
+    Some((Some(word), letter_sum * word_mult))
+}
+
+fn evaluate_placement<const COLLECT_CROSSES: bool>(
+    board: &[u8; CELLS],
+    placed: &[(usize, usize, u8, bool)],
+    axis_h: bool,
+    trie: &Trie,
+) -> Option<(i32, Vec<(usize, usize)>, Vec<u8>, Vec<Vec<u8>>)> {
+    if placed.is_empty() {
+        return None;
     }
-    (span, Some(word))
+    for &(r, c, _, _) in placed {
+        if board[r * BOARD_SIZE + c] != 0 {
+            return None;
+        }
+    }
+    let (fixed, start, end) = main_span_range(placed, axis_h, board);
+    let (span, main_word, mut total) = collect_scored_span(start, end, fixed, axis_h, board, placed)?;
+    if main_word.len() < 2 || !trie.contains_word(&main_word) {
+        return None;
+    }
+    let mut crosses = Vec::new();
+    for &(pr, pc, _, _) in placed {
+        let (cross_word, cross_score) = cross_span(pr, pc, axis_h, board, placed)?;
+        if let Some(cw) = cross_word {
+            if cw.len() < 2 || !trie.contains_word(&cw) {
+                return None;
+            }
+            total += cross_score;
+            if COLLECT_CROSSES {
+                crosses.push(cw);
+            }
+        }
+    }
+    if placed.len() == 7 {
+        total += BINGO_BONUS;
+    }
+    Some((total, span, main_word, crosses))
 }
 
 /// Mirrors Python placement_score_total(..., enforce_connection=False).
@@ -171,77 +267,7 @@ pub fn placement_score_total(
     axis_h: bool,
     trie: &Trie,
 ) -> Option<i32> {
-    if placed.is_empty() {
-        return None;
-    }
-    let row0 = placed[0].0;
-    let col0 = placed[0].1;
-    for &(r, c, _, _) in placed {
-        if board[r * BOARD_SIZE + c] != 0 {
-            return None;
-        }
-    }
-
-    let (span, main_word) = if axis_h {
-        let row = row0;
-        let mut start = placed.iter().map(|p| p.1).min().unwrap();
-        let mut end = placed.iter().map(|p| p.1).max().unwrap();
-        while start > 0 && board[row * BOARD_SIZE + (start - 1)] != 0 {
-            start -= 1;
-        }
-        while end < BOARD_SIZE - 1 && board[row * BOARD_SIZE + (end + 1)] != 0 {
-            end += 1;
-        }
-        let span: Vec<(usize, usize)> = (start..=end).map(|col| (row, col)).collect();
-        let mut faces = Vec::with_capacity(span.len());
-        for &(r, c) in &span {
-            if occupant_at(board, placed, r, c).is_none() {
-                return None;
-            }
-            let occ = occupant_at(board, placed, r, c).unwrap();
-            faces.push(b'A' + occ.letter_idx);
-        }
-        (span, faces)
-    } else {
-        let col = col0;
-        let mut start = placed.iter().map(|p| p.0).min().unwrap();
-        let mut end = placed.iter().map(|p| p.0).max().unwrap();
-        while start > 0 && board[(start - 1) * BOARD_SIZE + col] != 0 {
-            start -= 1;
-        }
-        while end < BOARD_SIZE - 1 && board[(end + 1) * BOARD_SIZE + col] != 0 {
-            end += 1;
-        }
-        let span: Vec<(usize, usize)> = (start..=end).map(|row| (row, col)).collect();
-        let mut faces = Vec::with_capacity(span.len());
-        for &(r, c) in &span {
-            if occupant_at(board, placed, r, c).is_none() {
-                return None;
-            }
-            let occ = occupant_at(board, placed, r, c).unwrap();
-            faces.push(b'A' + occ.letter_idx);
-        }
-        (span, faces)
-    };
-
-    if main_word.len() < 2 || !trie.contains_word(&main_word) {
-        return None;
-    }
-
-    let mut total = score_word(&span, board, placed, placed);
-    for &(pr, pc, _, _) in placed {
-        let (cross_span, cross_word) = cross_span(pr, pc, axis_h, board, placed);
-        if let Some(cw) = cross_word {
-            if cw.len() < 2 || !trie.contains_word(&cw) {
-                return None;
-            }
-            total += score_word(&cross_span, board, placed, placed);
-        }
-    }
-    if placed.len() == 7 {
-        total += BINGO_BONUS;
-    }
-    Some(total)
+    evaluate_placement::<false>(board, placed, axis_h, trie).map(|(score, _, _, _)| score)
 }
 
 #[derive(Clone)]
@@ -301,78 +327,12 @@ pub fn placement_scored_play(
     axis_h: bool,
     trie: &Trie,
 ) -> Option<ScoredPlacement> {
-    if placed.is_empty() {
-        return None;
-    }
-    let row0 = placed[0].0;
-    let col0 = placed[0].1;
-    for &(r, c, _, _) in placed {
-        if board[r * BOARD_SIZE + c] != 0 {
-            return None;
-        }
-    }
-
-    let (span, main_word) = if axis_h {
-        let row = row0;
-        let mut start = placed.iter().map(|p| p.1).min().unwrap();
-        let mut end = placed.iter().map(|p| p.1).max().unwrap();
-        while start > 0 && board[row * BOARD_SIZE + (start - 1)] != 0 {
-            start -= 1;
-        }
-        while end < BOARD_SIZE - 1 && board[row * BOARD_SIZE + (end + 1)] != 0 {
-            end += 1;
-        }
-        let span: Vec<(usize, usize)> = (start..=end).map(|col| (row, col)).collect();
-        let mut faces = Vec::with_capacity(span.len());
-        for &(r, c) in &span {
-            if occupant_at(board, placed, r, c).is_none() {
-                return None;
-            }
-            let occ = occupant_at(board, placed, r, c).unwrap();
-            faces.push(b'A' + occ.letter_idx);
-        }
-        (span, faces)
-    } else {
-        let col = col0;
-        let mut start = placed.iter().map(|p| p.0).min().unwrap();
-        let mut end = placed.iter().map(|p| p.0).max().unwrap();
-        while start > 0 && board[(start - 1) * BOARD_SIZE + col] != 0 {
-            start -= 1;
-        }
-        while end < BOARD_SIZE - 1 && board[(end + 1) * BOARD_SIZE + col] != 0 {
-            end += 1;
-        }
-        let span: Vec<(usize, usize)> = (start..=end).map(|row| (row, col)).collect();
-        let mut faces = Vec::with_capacity(span.len());
-        for &(r, c) in &span {
-            if occupant_at(board, placed, r, c).is_none() {
-                return None;
-            }
-            let occ = occupant_at(board, placed, r, c).unwrap();
-            faces.push(b'A' + occ.letter_idx);
-        }
-        (span, faces)
-    };
-
-    if main_word.len() < 2 || !trie.contains_word(&main_word) {
-        return None;
-    }
-
+    let (total, span, main_word, crosses) = evaluate_placement::<true>(board, placed, axis_h, trie)?;
     let main_word_str = String::from_utf8(main_word).unwrap_or_default();
-    let mut total = score_word(&span, board, placed, placed);
-    let mut words = vec![main_word_str.clone()];
-    for &(pr, pc, _, _) in placed {
-        let (cross_span, cross_word) = cross_span(pr, pc, axis_h, board, placed);
-        if let Some(cw) = cross_word {
-            if cw.len() < 2 || !trie.contains_word(&cw) {
-                return None;
-            }
-            words.push(String::from_utf8(cw).unwrap_or_default());
-            total += score_word(&cross_span, board, placed, placed);
-        }
-    }
-    if placed.len() == 7 {
-        total += BINGO_BONUS;
+    let mut words = Vec::with_capacity(1 + crosses.len());
+    words.push(main_word_str.clone());
+    for cw in crosses {
+        words.push(String::from_utf8(cw).unwrap_or_default());
     }
     let (origin_row, origin_col) = span[0];
     Some(ScoredPlacement {
@@ -412,6 +372,10 @@ mod tests {
         let scored = placement_scored_play(&board, &placed, true, &trie).expect("legal AT");
         assert_eq!(scored.score, 4);
         assert_eq!(scored.main_word, "AT");
+        assert_eq!(
+            placement_score_total(&board, &placed, true, &trie),
+            Some(4)
+        );
     }
 
     #[test]
@@ -427,5 +391,157 @@ mod tests {
         let trie = test_trie();
         let scored = placement_scored_play(&board, &placed, true, &trie).expect("HELLO");
         assert_eq!(scored.score, 24);
+        assert_eq!(
+            placement_score_total(&board, &placed, true, &trie),
+            Some(24)
+        );
+    }
+
+    fn cell(letter_idx: u8, is_blank: bool) -> u8 {
+        let mut v = letter_idx + 1;
+        if is_blank {
+            v |= 0x80;
+        }
+        v
+    }
+
+    fn words_trie(words: &[&str]) -> Trie {
+        let mut nodes: Vec<(bool, Vec<(u8, usize)>)> = vec![(false, Vec::new())];
+        for word in words {
+            let mut node = 0usize;
+            for byte in word.bytes() {
+                let letter = byte - b'A';
+                let child =
+                    if let Some((_, child)) = nodes[node].1.iter().find(|(l, _)| *l == letter) {
+                        *child
+                    } else {
+                        let child = nodes.len();
+                        nodes.push((false, Vec::new()));
+                        nodes[node].1.push((letter, child));
+                        child
+                    };
+                node = child;
+            }
+            nodes[node].0 = true;
+        }
+        let mut bytes = (nodes.len() as u32).to_le_bytes().to_vec();
+        for (terminal, edges) in nodes {
+            bytes.push(u8::from(terminal));
+            bytes.push(edges.len() as u8);
+            for (letter, child) in edges {
+                bytes.push(letter);
+                bytes.extend_from_slice(&(child as u32).to_le_bytes());
+            }
+        }
+        Trie::from_bytes(&bytes).unwrap()
+    }
+
+    fn assert_score_only_full_parity(
+        board: &[u8; CELLS],
+        placed: &[(usize, usize, u8, bool)],
+        axis_h: bool,
+        trie: &Trie,
+    ) {
+        let total = placement_score_total(board, placed, axis_h, trie);
+        let scored = placement_scored_play(board, placed, axis_h, trie);
+        match (total, scored) {
+            (None, None) => {}
+            (Some(s), Some(p)) => assert_eq!(s, p.score),
+            (Some(_), None) => panic!("score-only Some, full None"),
+            (None, Some(_)) => panic!("score-only None, full Some"),
+        }
+    }
+
+    #[test]
+    fn blank_opening_at_zeroes_face_keeps_word_premium() {
+        let board = [0u8; CELLS];
+        let placed = vec![(7, 7, 0, true), (7, 8, 19, false)];
+        let trie = test_trie();
+        let scored = placement_scored_play(&board, &placed, true, &trie).expect("blank AT");
+        assert_eq!(scored.score, 2);
+        assert_eq!(scored.main_word, "AT");
+        assert_eq!(scored.words, vec!["AT".to_string()]);
+        assert_eq!(scored.row, 7);
+        assert_eq!(scored.col, 7);
+        assert!(scored.horizontal);
+        assert_eq!(scored.placements, placed);
+        assert_score_only_full_parity(&board, &placed, true, &trie);
+    }
+
+    #[test]
+    fn occupied_dws_does_not_reapply_when_extending_at() {
+        let mut board = [0u8; CELLS];
+        board[7 * BOARD_SIZE + 7] = cell(0, false);
+        let placed = vec![(7, 8, 19, false)];
+        let trie = test_trie();
+        let scored = placement_scored_play(&board, &placed, true, &trie).expect("extend AT");
+        assert_eq!(scored.score, 2);
+        assert_eq!(scored.main_word, "AT");
+        assert_eq!(scored.row, 7);
+        assert_eq!(scored.col, 7);
+        assert_score_only_full_parity(&board, &placed, true, &trie);
+    }
+
+    #[test]
+    fn crossing_ha_and_at_scores_cross_in_placement_order() {
+        let mut board = [0u8; CELLS];
+        board[6 * BOARD_SIZE + 7] = cell(7, false);
+        let placed = vec![(7, 7, 0, false), (7, 8, 19, false)];
+        let trie = words_trie(&["AT", "HA"]);
+        let scored = placement_scored_play(&board, &placed, true, &trie).expect("AT x HA");
+        assert_eq!(scored.main_word, "AT");
+        assert_eq!(scored.words, vec!["AT".to_string(), "HA".to_string()]);
+        assert_eq!(scored.score, 14);
+        assert_eq!(scored.row, 7);
+        assert_eq!(scored.col, 7);
+        assert!(scored.horizontal);
+        assert_score_only_full_parity(&board, &placed, true, &trie);
+    }
+
+    #[test]
+    fn vertical_at_matches_horizontal_metadata_shape() {
+        let board = [0u8; CELLS];
+        let placed = vec![(7, 7, 0, false), (8, 7, 19, false)];
+        let trie = test_trie();
+        let scored = placement_scored_play(&board, &placed, false, &trie).expect("vertical AT");
+        assert_eq!(scored.score, 4);
+        assert_eq!(scored.main_word, "AT");
+        assert!(!scored.horizontal);
+        assert_eq!(scored.row, 7);
+        assert_eq!(scored.col, 7);
+        assert_score_only_full_parity(&board, &placed, false, &trie);
+    }
+
+    #[test]
+    fn gap_and_overlap_reject_both_entry_points() {
+        let mut board = [0u8; CELLS];
+        let trie = test_trie();
+        let gapped = vec![(7, 7, 0, false), (7, 9, 19, false)];
+        assert_eq!(placement_score_total(&board, &gapped, true, &trie), None);
+        assert!(placement_scored_play(&board, &gapped, true, &trie).is_none());
+        board[7 * BOARD_SIZE + 7] = cell(0, false);
+        let overlap = vec![(7, 7, 0, false), (7, 8, 19, false)];
+        assert_eq!(placement_score_total(&board, &overlap, true, &trie), None);
+        assert!(placement_scored_play(&board, &overlap, true, &trie).is_none());
+        let mut invalid_board = [0u8; CELLS];
+        invalid_board[7 * BOARD_SIZE + 8] = 0x80;
+        let through_invalid = vec![(7, 7, 0, false), (7, 9, 19, false)];
+        assert_eq!(
+            placement_score_total(&invalid_board, &through_invalid, true, &trie),
+            None
+        );
+        assert!(placement_scored_play(&invalid_board, &through_invalid, true, &trie).is_none());
+    }
+
+    #[test]
+    fn invalid_placed_letter_index_rejects_both_entry_points() {
+        let board = [0u8; CELLS];
+        let trie = test_trie();
+        let ordinary = vec![(7, 7, 26, false), (7, 8, 19, false)];
+        assert_eq!(placement_score_total(&board, &ordinary, true, &trie), None);
+        assert!(placement_scored_play(&board, &ordinary, true, &trie).is_none());
+        let blank = vec![(7, 7, 26, true), (7, 8, 19, false)];
+        assert_eq!(placement_score_total(&board, &blank, true, &trie), None);
+        assert!(placement_scored_play(&board, &blank, true, &trie).is_none());
     }
 }
