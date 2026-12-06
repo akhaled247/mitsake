@@ -1,0 +1,103 @@
+--- a/mitsake/scrabble_native/src/search.rs
++++ b/mitsake/scrabble_native/src/search.rs
+@@ -1572,6 +1572,31 @@
+     Ok(chosen)
+ }
+ 
++fn add_tokens_to_rack(rack_counts: &mut [i32; 27], drawn: &[String]) {
++    for token in drawn {
++        if let Some(tile) = Tile::from_token(token) {
++            if tile.rack_blank {
++                rack_counts[26] += 1;
++            } else {
++                rack_counts[tile.letter_idx as usize] += 1;
++            }
++        }
++    }
++}
++
++fn refill_rack_from_world(
++    bag: &mut BagVec,
++    draw_order: &[String],
++    cursor: &mut usize,
++    rack_counts: &mut [i32; 27],
++) -> PyResult<()> {
++    let rack_size = rack_counts.iter().map(|&count| count.max(0) as usize).sum::<usize>();
++    let need = RACK_SIZE.saturating_sub(rack_size).min(bag_total(bag) as usize);
++    let drawn = draw_tiles_from_world(bag, draw_order, cursor, need)?;
++    add_tokens_to_rack(rack_counts, &drawn);
++    Ok(())
++}
++
+ fn legacy_trial_value(
+     board_after: &[u8; CELLS],
+     play: &ScoredPlacement,
+@@ -1671,6 +1696,10 @@
+     let mut cursor = 0usize;
+     let mut value = play.score as f64;
+ 
++    // Scrabble refills the player who just played before the opponent's turn.
++    // Draw those tiles first so the opponent's refill cannot consume them.
++    refill_rack_from_world(&mut bag, draw_order, &mut cursor, &mut our_counts).ok()?;
++
+     // Opponent's best immediate score reply.
+     if cap_reached(started, cap_ms) {
+         return None;
+@@ -2335,6 +2364,23 @@
+     let mut rng = rng;
+     let mut common_draw_cursor = 0usize;
+     let mut cached_counter = None;
++    if counter_search_mode == 0 {
++        // The root player's refill is the first draw after the root play. In
++        // this mode the opponent reply policy depends only on its rack and the
++        // public board, so sampling the hidden root refill here does not leak
++        // information into its choice.
++        if let Some(order) = common_draw_order {
++            refill_rack_from_world(bag_scratch, order, &mut common_draw_cursor, &mut our_counts)?;
++        } else {
++            let own_total = our_counts.iter().map(|&count| count.max(0) as usize).sum::<usize>();
++            let need = RACK_SIZE.saturating_sub(own_total).min(bag_total(bag_scratch) as usize);
++            if need > 0 {
++                let (drawn, new_rng) = draw_tiles(py, bag_scratch, need, rng)?;
++                rng = new_rng;
++                add_tokens_to_rack(&mut our_counts, &drawn);
++            }
++        }
++    }
+     if counter_search_mode == 1 {
+         // Reserve our root refill once, before comparing replies. All branches
+         // see the same hypothetical rack, never the actual hidden rack.
+@@ -11471,7 +11517,7 @@
+     use super::{
+         bag_total, draw_tiles_from_world, empirical_outcome, empirical_win_rate,
+         empirical_win_rate_beats, post_stratified_win_rate, record_empirical_trial, win_prob_beats,
+-        win_prob_from_margin, BagVec,
++        win_prob_from_margin, refill_rack_from_world, BagVec,
+     };
+ 
+     #[test]
+@@ -11564,6 +11610,24 @@
+     }
+ 
+     #[test]
++    fn root_refill_uses_world_tiles_before_opponent_refill() {
++        let order = vec!["A".to_owned(), "B".to_owned(), "C".to_owned()];
++        let mut bag: BagVec = order.iter().cloned().map(|tile| (tile, 1)).collect();
++        let mut root_rack = [0i32; 27];
++        root_rack[0] = 5;
++        let mut cursor = 0;
++
++        refill_rack_from_world(&mut bag, &order, &mut cursor, &mut root_rack).unwrap();
++        assert_eq!(root_rack[0], 6);
++        assert_eq!(root_rack[1], 1);
++        assert_eq!(cursor, 2);
++
++        let opponent_refill = draw_tiles_from_world(&mut bag, &order, &mut cursor, 1).unwrap();
++        assert_eq!(opponent_refill, vec!["C"]);
++        assert_eq!(bag_total(&bag), 0);
++    }
++
++    #[test]
+     fn win_prob_margin_is_monotone_and_hard_at_zero_tiles() {
+         assert_eq!(win_prob_from_margin(0.0, 0), 0.5);
+         assert_eq!(win_prob_from_margin(3.0, 0), 1.0);

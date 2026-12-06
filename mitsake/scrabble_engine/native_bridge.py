@@ -756,7 +756,7 @@ def native_diagnostic_depth2_trial_value(
             root_placements,
             random.Random(int(seed)).getstate(),
             transition,
-            "wespa_double",
+            view.endgame_mode,
             int(view.consecutive_zeros if consecutive_zeros is None else consecutive_zeros),
             reply_topk,
             reply_tau,
@@ -1008,12 +1008,15 @@ def native_search_choose_depth2(
             bool(getattr(agent, "diagnostic_depth2_stage_timing", False)),
             bool(getattr(agent, "diagnostic_response_cache_probe", False)),
             bool(getattr(agent, "search_cached_equity_rank_keys", True)),
+            bool(getattr(agent, "decision_trace", False)),
+            bool(getattr(agent, "search_depth2_symmetric_root_support", False)),
         )
     )
     native_search_call_ms = (time.perf_counter() - native_call_started) * 1000.0
     root_movegen_ms = float(scrabble_native.last_depth2_root_movegen_ms())
     (candidate_visits, candidate_root_ids, cap_meter_elapsed_ms,
-     candidate_trial_elapsed_ms, candidate_trial_elapsed_ns) = candidate_visit_data
+     candidate_trial_elapsed_ms, candidate_trial_elapsed_ns,
+     candidate_mean_values, selected_candidate_index) = candidate_visit_data
     peg1_base_diagnostics, peg1_iterative_tt_diagnostics, peg1_lmr_diagnostics, peg1_aspiration_diagnostics, peg1_pvs_diagnostics, cvar_diagnostics = peg1_preendgame_diagnostics
     cvar_active, cvar_eligible_candidates, cvar_mean_fallback, diagnostic_stage_times = cvar_diagnostics
     cvar_state_band, cvar_lower_active, cvar_upper_active = scrabble_native.last_depth2_cvar_diagnostics()
@@ -1155,6 +1158,12 @@ def native_search_choose_depth2(
         stats.depth2_candidate_trial_elapsed_ns = [
             [int(value) for value in values] for values in candidate_trial_elapsed_ns
         ]
+        stats.depth2_candidate_mean_values = [
+            None if value is None else float(value) for value in candidate_mean_values
+        ]
+        stats.depth2_selected_candidate_index = (
+            None if selected_candidate_index is None else int(selected_candidate_index)
+        )
         stats.gumbel_pool_ranks = list(gumbel_pool_ranks)
         stats.gumbel_selected_roots = list(gumbel_selected_roots)
         stats.gumbel_q_ranks = list(gumbel_q_ranks)
@@ -1272,6 +1281,12 @@ def native_search_choose_depth2(
         agent.last_stats.depth2_candidate_trial_elapsed_ns = [
             [int(value) for value in values] for values in candidate_trial_elapsed_ns
         ]
+        agent.last_stats.depth2_candidate_mean_values = [
+            None if value is None else float(value) for value in candidate_mean_values
+        ]
+        agent.last_stats.depth2_selected_candidate_index = (
+            None if selected_candidate_index is None else int(selected_candidate_index)
+        )
         agent.last_stats.gumbel_pool_ranks = list(gumbel_pool_ranks)
         agent.last_stats.gumbel_selected_roots = list(gumbel_selected_roots)
         agent.last_stats.gumbel_q_ranks = list(gumbel_q_ranks)

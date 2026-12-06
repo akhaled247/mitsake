@@ -1,0 +1,36 @@
+{
+  "experiment_id": "M-938",
+  "status": "RETIRED_STOP",
+  "closed_at_utc": "2026-12-05T07:17:22.046147+00:00",
+  "completed_integrity_pairs": 16,
+  "partial_pair_seed": 20298047,
+  "partial_pair_active_arm": "pre_m936",
+  "invoked_seeds": [
+    20298031,
+    20298032,
+    20298033,
+    20298034,
+    20298035,
+    20298036,
+    20298037,
+    20298038,
+    20298039,
+    20298040,
+    20298041,
+    20298042,
+    20298043,
+    20298044,
+    20298045,
+    20298046,
+    20298047
+  ],
+  "uninvoked_seeds_retired": [
+    20298048,
+    20298049,
+    20298050
+  ],
+  "outcomes_inspected": false,
+  "outcome_analysis_performed": false,
+  "protocol_deviation": "An earlier status check incorrectly concluded the runner was gone and the reservation was closed. The original process/session was still alive, continued under its already loaded reservation, and started seed 20298047. It was then terminated. Reservation metadata briefly reverted to IN_PROGRESS due to the live runner; it has now been closed again after process termination.",
+  "disposition": "All 20298031-20298050 seeds retired. Sixteen pairs passed integrity, the control arm of seed 20298047 was partial, and three seeds were uninvoked. No spread, winner, score, or per-arm game outcome was read or analyzed."
+}

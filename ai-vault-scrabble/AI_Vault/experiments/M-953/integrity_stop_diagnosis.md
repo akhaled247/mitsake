@@ -1,0 +1,7 @@
+# M953 integrity stop diagnosis
+
+M953 stopped after one paired cluster. Both arms passed their individual logging, native-extension, helper, legality, visit-count, cap, and timing-integrity checks. The shared opening public view and rack matched; each arm searched 12 roots for eight trials each on that opening, and the treatment roots occupied 12 distinct transpose orbits.
+
+The pair-level runner then incorrectly required `observed_root_visits == 96` for the entire game. The configured `equity_score_union` root ranker can return 12–24 roots on later turns; every logged root received eight trials, and each game's summed visits matched its panel total (control 1,664; treatment 1,888). Thus the integrity checker conflated the opening's 96 visits with the game's total work. M953 was retired immediately, no later seeds were invoked, and outcome analysis remained disabled. This record is strictly a harness diagnosis; no score, winner, spread, or strategic outcome is reported.
+
+Correction for M954: retain exact per-root eight-trial checks and per-game visit reconciliation; explicitly require both arms' identical initial public state/rack, exactly 12 initial roots, and 96 initial-root visits. Do not constrain a whole game's total visits to 96. The preregistered engine policy remains `equity_score_union`, so root counts may vary with legal move structure; per-game time and work are outcomes, while settings and the shared-state work remain matched.

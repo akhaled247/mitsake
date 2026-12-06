@@ -1,0 +1,14 @@
+{
+  "cause": "integrity checker compared four recorded source hashes to all twelve frozen-source entries, including sources not emitted by runner",
+  "corrected_analyzer_sha256": "24a05cd89d095ebdb939b8c017906eb7c060ea8a7addca01b891d915d119206f",
+  "correction": "compare each runtime-recorded source hash to its corresponding frozen-manifest entry; frozen manifest retains hashes for remaining protocol/source files",
+  "experiment_id": "M-948",
+  "initial_analyzer_sha256": "94fb7e635791673231f044e072eb9d8093632a32917a3ba93dc1ea2327b49a9c",
+  "initial_invocation_output": "integrity error only: source hash mismatch; no statistical summaries or position metrics returned",
+  "manual_value_inspection_before_correction": false,
+  "outcome_summaries_computed_or_emitted_before_correction": false,
+  "raw_file_deserialized_before_correction": true,
+  "raw_input_hash": "78ec3ca94a3d9b99363d992c59331638e938663f43b3f9b5cb7e11790ea150dd",
+  "raw_outcomes_inspected_before_correction": false,
+  "status": "ANALYSIS_CHECKER_CORRECTED_BEFORE_METRICS"
+}

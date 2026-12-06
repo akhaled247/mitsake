@@ -103,3 +103,47 @@ def test_expanded_threshold_solves_eight_rack_tiles():
     assert agent.choose(game.public_view()) is not None
     assert agent.last_stats is not None
     assert agent.last_stats.exact_seconds > 0
+
+
+def test_cutoff_bounds_are_not_reused_as_exact_scores(monkeypatch):
+    """A transposition first visited with a narrow window must be re-searched."""
+    import copy
+    import scrabble_engine.endgame as endgame
+
+    # True root values: A=5, B=8, C=7. Searching A first cuts off S
+    # after its 6-point child, though its exact value is 10. Reusing 6
+    # for B incorrectly selects C and reports 7 instead of B's 8.
+    edges = {
+        "root": ["A", "B", "C"],
+        "A": ["five", "S"],
+        "B": ["S", "eight"],
+        "S": ["six", "ten"],
+    }
+    values = {"five": 5, "eight": 8, "six": 6, "ten": 10, "C": 7}
+
+    class Position:
+        def __init__(self, name="root"):
+            self.name = name
+
+        @property
+        def turn(self):
+            return 1 if self.name in ("A", "B") else 0
+
+        @property
+        def over(self):
+            return self.name in values
+
+        def apply(self, move):
+            self.name = move
+
+    monkeypatch.setattr(endgame, "bag_empty_exact_eligible", lambda *args: True)
+    monkeypatch.setattr(endgame, "_state_key", lambda state, root: (state.name, root))
+    monkeypatch.setattr(endgame, "_clone_for_search", copy.copy)
+    monkeypatch.setattr(endgame, "_legal_actions", lambda state: edges[state.name])
+    monkeypatch.setattr(endgame, "_utility", lambda state, root: values[state.name])
+    memo = {}
+    result = endgame.solve_exact(Position(), memo=memo)
+    assert (result.move, result.score_diff) == ("B", 8)
+    # Reusing the same caller-owned exact-value memo preserves the answer.
+    repeated = endgame.solve_exact(Position(), memo=memo)
+    assert (repeated.move, repeated.score_diff) == ("B", 8)

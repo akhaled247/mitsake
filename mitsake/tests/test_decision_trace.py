@@ -2,6 +2,7 @@
 
 import json
 import random
+from pathlib import Path
 
 import pytest
 
@@ -22,6 +23,7 @@ from scrabble_engine.decision_trace import (
 from scrabble_engine.evaluate import equity, tie_key
 from scrabble_engine.game import Game
 from scrabble_engine.lexicon import Lexicon
+from scrabble_engine.macondo_match import _search_agent, play_search_vs_macondo
 from scrabble_engine.moves import generate_plays, generate_plays_max_score, notation
 from scrabble_engine.tiles import Tile
 from scrabble_engine.public_json import public_state
@@ -66,6 +68,90 @@ def test_repeated_trace_is_deterministic():
     second = SearchAgent(seed=5, candidates=3, trials=2, exact_endgame=False, decision_trace=True)
     assert first.choose(view).placement_key() == second.choose(view).placement_key()
     assert first.last_decision_trace.to_dict() == second.last_decision_trace.to_dict()
+
+
+def test_depth2_decision_diagnostics_record_root_scores_trials_and_choice():
+    _, view = _opening()
+    off = SearchAgent(
+        seed=17, candidates=2, trials=1, rollout_depth=2,
+        rollout_depth_ms_cap=2500.0, exact_endgame=False, decision_trace=False,
+        candidate_pool="equity_score_union",
+    )
+    agent = SearchAgent(
+        seed=17, candidates=2, trials=1, rollout_depth=2,
+        rollout_depth_ms_cap=2500.0, exact_endgame=False, decision_trace=True,
+        candidate_pool="equity_score_union",
+    )
+    untraced_move = off.choose(view)
+    move = agent.choose(view)
+    assert untraced_move.placement_key() == move.placement_key()
+    assert off.rng.getstate() == agent.rng.getstate()
+    trace = agent.last_decision_diagnostics
+    assert trace is not None
+    assert trace["schema"] == "depth2-root-decision-v1"
+    assert trace["selected_notation"] == notation(view.board, move)
+    assert trace["equity_top_notation"] == trace["candidates"][0]["notation"]
+    assert len(trace["candidates"]) == 2
+    assert all("mean_utility" in row and "completed_depth2_trials" in row for row in trace["candidates"])
+    assert sum(row["observed_trials"] for row in trace["candidates"]) == 2
+
+
+def test_native_depth2_diagnostics_preserve_choice_and_rng(monkeypatch):
+    monkeypatch.setenv("SCRABBLE_ENGINE", "rust")
+    _, view = _opening()
+    options = dict(
+        seed=23, candidates=2, trials=1, rollout_depth=2,
+        rollout_depth_ms_cap=2500.0, exact_endgame=False,
+        candidate_pool="equity_score_union",
+    )
+    off = SearchAgent(**options, decision_trace=False)
+    on = SearchAgent(**options, decision_trace=True)
+    move_off = off.choose(view)
+    move_on = on.choose(view)
+    assert move_off.placement_key() == move_on.placement_key()
+    assert off.rng.getstate() == on.rng.getstate()
+    trace = on.last_decision_diagnostics
+    assert trace is not None and trace["schema"] == "native-depth2-root-work-v1"
+    assert trace["selected_notation"] == notation(view.board, move_on)
+    assert trace["selected_index"] is not None
+    assert all("mean_utility" in candidate for candidate in trace["candidates"])
+
+
+def test_macondo_search_agent_builder_enables_depth2_diagnostics():
+    agent = _search_agent(1, decision_trace=True)
+    assert agent.decision_trace is True
+
+
+def test_macondo_turn_observer_emits_rack_and_depth2_decision_diagnostics(monkeypatch):
+    monkeypatch.setenv("SCRABBLE_ENGINE", "rust")
+    prepared_game, _ = _opening()
+    monkeypatch.setattr(
+        "scrabble_engine.macondo_match.Game.new",
+        staticmethod(lambda _lexicon, seed: prepared_game),
+    )
+    events = []
+    play_search_vs_macondo(
+        WORDS, 0, game_index=0,
+        macondo_exe=Path("/unused/macondo"), macondo_cwd=Path("/unused"),
+        lua_script=None, max_turns=1, search_candidates=2, search_trials=1,
+        search_candidate_pool="equity_score_union",
+        search_rollout_depth=2, search_exact_endgame_tile_threshold=0,
+        search_decision_diagnostics=True, turn_observer=events.append,
+        turn_observer_capture_search_rack=True,
+        turn_observer_capture_search_public_view=True,
+    )
+    assert len(events) == 1
+    event = events[0]
+    assert event["agent_id"] == "search"
+    assert event["acting_rack_before"]
+    assert event["public_view_before"]["rack"]
+    trace = event["search_decision_diagnostics"]
+    assert trace["schema"] == "native-depth2-root-work-v1"
+    assert trace["selected_notation"] == event["move_notation"]
+    assert trace["selected_index"] is not None
+    assert trace["candidate_count"] == len(trace["candidates"])
+    assert all("root_id" in candidate and "observed_trials" in candidate for candidate in trace["candidates"])
+    assert all("mean_utility" in candidate for candidate in trace["candidates"])
 
 
 def test_equal_utilities_keep_the_earlier_equity_candidate(monkeypatch):

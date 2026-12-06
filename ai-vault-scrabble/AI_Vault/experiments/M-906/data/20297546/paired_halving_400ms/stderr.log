@@ -1,0 +1,25 @@
+
+thread '<unnamed>' (177330) panicked at src/search.rs:7928:22:
+validated equal-budget sequential-halving schedule
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+Traceback (most recent call last):
+  File "/workspace/mitsake/mitsake/scripts/ex043_macondo_panel.py", line 742, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/workspace/mitsake/mitsake/scripts/ex043_macondo_panel.py", line 540, in main
+    row = play_search_vs_macondo(
+          ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/mitsake/mitsake/scrabble_engine/macondo_match.py", line 393, in play_search_vs_macondo
+    play_match(
+  File "/workspace/mitsake/mitsake/scrabble_engine/game.py", line 405, in play_match
+    move = agent.choose(public_view_before or game.public_view())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/mitsake/mitsake/scrabble_engine/agents.py", line 1883, in choose
+    move = self._choose_impl(view)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/mitsake/mitsake/scrabble_engine/agents.py", line 2179, in _choose_impl
+    move = native_search_choose_depth2(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/mitsake/mitsake/scrabble_engine/native_bridge.py", line 937, in native_search_choose_depth2
+    scrabble_native.search_choose_depth2(
+pyo3_runtime.PanicException: validated equal-budget sequential-halving schedule

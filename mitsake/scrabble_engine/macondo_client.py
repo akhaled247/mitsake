@@ -7,6 +7,7 @@ import json
 import os
 import re
 import subprocess
+import sys
 import tempfile
 import threading
 import time
@@ -489,7 +490,12 @@ def macondo_bot_play(
 
 def default_cgp_bot_exe(repo_root: Path | None = None) -> Path:
     root = repo_root or Path(__file__).resolve().parents[2]
-    return root / ".tools" / "macondo-cgp-bot.exe"
+    helper_dir = root / ".tools"
+    windows_helper = helper_dir / "macondo-cgp-bot.exe"
+    linux_helper = helper_dir / "macondo-cgp-bot-linux"
+    if sys.platform.startswith("linux") and linux_helper.is_file():
+        return linux_helper
+    return windows_helper
 
 
 def _commit_payload_to_plays(payload: str) -> list[str]:

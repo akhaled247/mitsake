@@ -210,6 +210,23 @@ def test_macondo_match_constructs_bagless_agent_under_registered_config(monkeypa
     assert disabled.bagless_horizon_endgame is False
 
 
+def test_macondo_match_constructs_symmetric_root_agent_under_registered_config(monkeypatch):
+    import scrabble_engine.agents as agents
+    from scrabble_engine.macondo_match import _search_agent
+
+    monkeypatch.setattr(agents, "rust_engine_enabled", lambda: True)
+    agent = _search_agent(
+        95201,
+        candidates=12,
+        trials=8,
+        rollout_depth=2,
+        rollout_depth_ms_cap=6000.0,
+        candidate_pool="equity_score_union",
+        search_depth2_symmetric_root_support=True,
+    )
+    assert agent.search_depth2_symmetric_root_support is True
+
+
 def test_macondo_match_forwards_bagless_endgame_flag(monkeypatch):
     import scrabble_engine.macondo_match as macondo_match
     from scrabble_engine.game import Game
@@ -243,6 +260,37 @@ def test_macondo_match_forwards_bagless_endgame_flag(monkeypatch):
     assert [kwargs["bagless_horizon_endgame"] for _, kwargs in captured] == [False, True]
 
 
+def test_macondo_match_forwards_symmetric_root_support_flag(monkeypatch):
+    import scrabble_engine.macondo_match as macondo_match
+    from scrabble_engine.game import Game
+    from scrabble_engine.lexicon import Lexicon
+
+    lexicon = Lexicon(["AT", "TA"])
+    finished_game = Game.new(lexicon, seed=95202)
+    finished_game.over = True
+    finished_game.end_reason = "fixture_complete"
+    monkeypatch.setattr(macondo_match.Game, "new", lambda _lex, seed: finished_game)
+    captured = []
+
+    def agent_factory(seed, **kwargs):
+        captured.append((seed, kwargs))
+        return object()
+
+    monkeypatch.setattr(macondo_match, "_search_agent", agent_factory)
+    monkeypatch.setattr(macondo_match, "search_agent_game_diagnostics", lambda _agent: {})
+    for enabled in (False, True):
+        macondo_match.play_search_vs_macondo(
+            lexicon,
+            95202,
+            game_index=0,
+            macondo_exe=Path("unused-macondo"),
+            macondo_cwd=Path("."),
+            lua_script=None,
+            search_depth2_symmetric_root_support=enabled,
+        )
+    assert [kwargs["search_depth2_symmetric_root_support"] for _, kwargs in captured] == [False, True]
+
+
 def test_ex043_cli_accepts_adaptive_late_depth():
     proc = subprocess.run(
         [sys.executable, str(ROOT / "scripts" / "ex043_macondo_panel.py"), "--help"],
@@ -259,6 +307,24 @@ def test_ex043_cli_accepts_bagless_horizon_endgame():
     )
     assert proc.returncode == 0
     assert "--search-bagless-horizon-endgame" in proc.stdout
+
+
+def test_ex043_cli_accepts_symmetric_root_support():
+    proc = subprocess.run(
+        [sys.executable, str(ROOT / "scripts" / "ex043_macondo_panel.py"), "--help"],
+        cwd=ROOT, capture_output=True, text=True,
+    )
+    assert proc.returncode == 0
+    assert "--search-depth2-symmetric-root-support" in proc.stdout
+
+
+def test_ex043_cli_exposes_wide_paired_halving_allocator():
+    proc = subprocess.run(
+        [sys.executable, str(ROOT / "scripts" / "ex043_macondo_panel.py"), "--help"],
+        cwd=ROOT, capture_output=True, text=True,
+    )
+    assert proc.returncode == 0
+    assert "wide_paired_sequential_halving" in proc.stdout
 
 
 def test_ex043_panel_routes_and_reports_bagless_flag(tmp_path, monkeypatch):

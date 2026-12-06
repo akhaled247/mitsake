@@ -23,14 +23,17 @@ from scrabble_engine.agents import (
     make_agent,
 )
 from scrabble_engine.board import Board
-from scrabble_engine.game import ENDGAME_DOUBLE, Game, PublicView
+from scrabble_engine.game import ENDGAME_DOUBLE, ENDGAME_TRANSFER, Game, PublicView
 from scrabble_engine.lexicon import Lexicon
 from scrabble_engine.moves import Move, generate_plays, generate_plays_best, pass_move
 from scrabble_engine.rules import Placement
 from scrabble_engine.search_stats import SearchStats
 from scrabble_engine.search_sampling import stable_candidate_id
 from scrabble_engine.evaluate import equity, tie_key
-from scrabble_engine.native_bridge import native_rank_search_candidates
+from scrabble_engine.native_bridge import (
+    native_diagnostic_depth2_trial_value,
+    native_rank_search_candidates,
+)
 from scrabble_engine.tiles import Tile
 
 WORDS = Lexicon(["AT", "TA", "AA", "ATE", "EAT", "TEA", "HAT", "CAT", "ACT", "THE", "HER", "HI"])
@@ -318,6 +321,31 @@ def _view(board, rack, lexicon, unseen, *, bag_count, opponent_rack_size):
     )
 
 
+@pytest.mark.parametrize("endgame_mode", [ENDGAME_DOUBLE, ENDGAME_TRANSFER])
+def test_bagless_root_outplay_depth2_value_is_terminal(endgame_mode):
+    lexicon = Lexicon(["RETINAS"])
+    rack = tuple(Tile(letter) for letter in "RETINAS")
+    sampled = ["A", "E", "I", "O", "U", "?", "Z"]
+    view = _view(
+        Board(), rack, lexicon, Counter(sampled), bag_count=0,
+        opponent_rack_size=len(sampled),
+    )
+    view = replace(view, endgame_mode=endgame_mode)
+    move = next(
+        play for play in generate_plays(view.board, view.rack, lexicon)
+        if len(play.placements) == 7
+    )
+
+    value = native_diagnostic_depth2_trial_value(
+        view, move, sampled, seed=93601, transition="legacy"
+    )
+
+    opponent_rack_value = sum(
+        Tile(token, is_blank=token == "?").value for token in sampled
+    )
+    assert value == pytest.approx(move.score + 2 * opponent_rack_value)
+
+
 def test_depth_defaults_and_rejected_combinations(monkeypatch):
     agent = SearchAgent()
     assert agent.rollout_depth == 1
@@ -387,7 +415,8 @@ def test_m795_adaptive_late_depth_routes_configured_ply_count(monkeypatch, late_
 
     monkeypatch.setattr(native_bridge, "_ensure_trie", lambda _lexicon: None)
 
-    def fake_native_depth2(call_view, agent, stats=None, *, rollout_depth_override=None):
+    def fake_native_depth2(call_view, agent, stats=None, *, rollout_depth_override=None,
+                           trie_ensured=False):
         observed["depth"] = rollout_depth_override
         observed["unseen"] = call_view.bag_count + call_view.opponent_rack_size
         return generate_plays(call_view.board, call_view.rack, call_view.lexicon)[0]
@@ -403,6 +432,7 @@ def test_m795_adaptive_late_depth_routes_configured_ply_count(monkeypatch, late_
         exact_endgame=False,
         adaptive_late_game_depth=True,
         adaptive_late_game_depth_plies=late_plies,
+        decision_trace=True,
     )
     selected = agent.choose(view)
     assert selected in generate_plays(view.board, view.rack, view.lexicon)
@@ -411,6 +441,8 @@ def test_m795_adaptive_late_depth_routes_configured_ply_count(monkeypatch, late_
     assert agent.last_stats.rollout_depth_used == late_plies
     assert agent.last_stats.to_dict()["rollout_depth_used"] == late_plies
     assert agent.cumulative_rollout_depths == [late_plies]
+    assert agent.last_decision_diagnostics["tiles_unseen"] == 9
+    assert agent.last_decision_diagnostics["rollout_depth_used"] == late_plies
 
 
 @pytest.mark.parametrize("depth", [2, 4, 6])
@@ -708,7 +740,9 @@ def test_parallel_rollouts_use_configured_native_workers(monkeypatch, worker_ove
     assert move is not None
     assert agent.last_stats is not None
     worker_count = len(agent.last_stats.parallel_worker_jobs)
-    assert worker_count == min(
+    # Rust also respects the process/cgroup CPU quota, which can be lower than
+    # Python's host-level os.cpu_count() in managed runners.
+    assert 1 <= worker_count <= min(
         expected_workers, os.cpu_count() or 1, agent.last_stats.depth2_trials_full
     )
     assert sum(agent.last_stats.parallel_worker_jobs) == agent.last_stats.depth2_trials_full
@@ -750,8 +784,10 @@ def test_m758_parallel_paired_halving_has_exact_shared_root_budget(monkeypatch):
             assert stats.depth2_trials_full == 96
             assert stats.depth2_trials_fallback_depth1 == 0
             assert sum(stats.parallel_worker_jobs) == 96
-            assert len(stats.parallel_worker_jobs) == min(16, os.cpu_count() or 1)
-            assert stats.parallel_root_peak_in_flight == min(16, os.cpu_count() or 1)
+            # Rust clamps to the process cgroup's available CPU quota, which
+            # can be lower than Python's host CPU count.
+            assert 1 <= len(stats.parallel_worker_jobs) <= min(16, os.cpu_count() or 1)
+            assert stats.parallel_root_peak_in_flight == len(stats.parallel_worker_jobs)
             assert agent.depth2_decision_budget_records[-1]["allocator_active"] is True
     assert roots["uniform"] == roots["parallel_paired_sequential_halving"]
     assert moves["uniform"] is not None
@@ -842,7 +878,7 @@ def test_m759_fixed12_allocators_share_roots_budget_and_16_worker_telemetry(monk
             assert 0 < len(stats.depth2_candidate_root_ids) <= 12
             assert len(set(stats.depth2_candidate_root_ids)) == len(stats.depth2_candidate_root_ids)
             root_lists[allocator] = list(stats.depth2_candidate_root_ids)
-            assert len(stats.parallel_worker_jobs) == 16
+            assert 1 <= len(stats.parallel_worker_jobs) <= 16
             record = agent.depth2_decision_budget_records[-1]
             assert record["root_ids"] == stats.depth2_candidate_root_ids
             assert record["parallel_root_visits"] == stats.parallel_root_visits
@@ -853,7 +889,7 @@ def test_m759_fixed12_allocators_share_roots_budget_and_16_worker_telemetry(monk
                 assert sum(stats.parallel_root_visits) == 96
                 assert sum(stats.parallel_worker_jobs) == stats.depth2_trials_full
                 assert stats.depth2_trials_full + stats.depth2_trials_fallback_depth1 == 96
-                assert stats.parallel_root_peak_in_flight == 16
+                assert stats.parallel_root_peak_in_flight == len(stats.parallel_worker_jobs)
                 if allocator == "parallel_paired_sequential_halving":
                     assert sorted(stats.depth2_candidate_visits) == [2] * 6 + [6] * 3 + [14] + [26] * 2
             else:
@@ -903,7 +939,7 @@ def test_m765_root_work_trace_is_opt_in_and_keeps_full_visit_schedule(monkeypatc
         assert stats.depth2_trials_full == 96
         assert stats.depth2_trials_fallback_depth1 == 0
         assert not stats.depth2_cap_hit
-        assert len(stats.parallel_worker_jobs) == 16
+        assert 1 <= len(stats.parallel_worker_jobs) <= 16
         assert sum(stats.parallel_worker_jobs) == 96
         return move, stats
 
@@ -954,7 +990,7 @@ def test_m767_persistent_halving_workers_preserve_decision_and_accounting(monkey
         assert stats.depth2_trials_full == 96
         assert stats.depth2_trials_fallback_depth1 == 0
         assert not stats.depth2_cap_hit
-        assert len(stats.parallel_worker_jobs) == 16
+        assert 1 <= len(stats.parallel_worker_jobs) <= 16
         assert sum(stats.parallel_worker_jobs) == 96
         results[enabled] = (move, stats)
     baseline_move, baseline_stats = results[False]
@@ -1003,7 +1039,7 @@ def test_m759_fixed12_allocators_fail_closed_symmetrically_below_12_roots(monkey
         assert stats.parallel_root_visits == [0, 0]
         assert stats.depth2_trials_full == 0
         assert stats.depth2_trials_fallback_depth1 == 0
-        assert len(stats.parallel_worker_jobs) == 16
+        assert 1 <= len(stats.parallel_worker_jobs) <= 16
         assert not any(stats.parallel_worker_jobs)
         assert agent.depth2_decision_budget_records[-1]["allocator_active"] is False
     assert results["parallel_uniform_fixed12"] == results["parallel_paired_sequential_halving"]
@@ -1030,7 +1066,7 @@ def test_m759_uniform_fixed12_cap_fallback_keeps_complete_accounting(monkeypatch
     assert stats.depth2_cap_hit
     assert stats.depth2_trials_full + stats.depth2_trials_fallback_depth1 == 96
     assert sum(stats.parallel_root_visits) == 96
-    assert len(stats.parallel_worker_jobs) == 16
+    assert 1 <= len(stats.parallel_worker_jobs) <= 16
     assert sum(stats.parallel_worker_jobs) == stats.depth2_trials_full
     assert agent.depth2_decision_budget_records[-1]["allocator_active"] is True
     with pytest.raises(ValueError, match="frozen EX-182"):
@@ -1042,6 +1078,37 @@ def test_m759_uniform_fixed12_cap_fallback_keeps_complete_accounting(monkeypatch
             search_parallel_rollouts=True,
             search_depth2_allocator="parallel_paired_sequential_halving",
         )
+
+
+def test_parallel_uniform_equity_score_union_selects_from_realized_root_values(monkeypatch):
+    monkeypatch.setenv("SCRABBLE_ENGINE", "rust")
+    game = Game.new(WORDS, seed=2)
+    agent = SearchAgent(
+        seed=20297702,
+        candidates=12,
+        trials=8,
+        rollout_depth=2,
+        rollout_depth_ms_cap=60000.0,
+        exact_endgame=False,
+        candidate_pool="equity_score_union",
+        search_parallel_rollouts=True,
+        decision_trace=True,
+        reject_score_sacrifice_override=False,
+    )
+
+    assert agent.choose(game.public_view()).kind == "play"
+    stats = agent.last_stats
+    diag = agent.last_decision_diagnostics
+    assert stats is not None and diag is not None
+    visits = stats.depth2_candidate_visits
+    values = stats.depth2_candidate_mean_values
+    assert len(visits) == len(stats.depth2_candidate_root_ids) > 1
+    assert sum(visits) == stats.depth2_trials_full + stats.depth2_trials_fallback_depth1
+    assert all(count == 8 for count in visits)
+    assert len(values) == len(visits) and all(value is not None for value in values)
+    best_index = max(range(len(values)), key=lambda index: values[index])
+    assert stats.depth2_selected_candidate_index == best_index
+    assert diag["selected_index"] == best_index
 
 
 @pytest.mark.parametrize("root_policy", ["fixed", "wu_uct"])

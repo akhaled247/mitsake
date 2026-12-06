@@ -1,0 +1,42 @@
+{
+  "experiment_id": "M-903",
+  "preflight_pass": true,
+  "game_invocations": 0,
+  "seed_consumed": false,
+  "source_freeze_valid": true,
+  "lexicon": "nwl23",
+  "lexicon_word_count": 196601,
+  "arms": [
+    {
+      "arm": "recompute_500ms",
+      "cached_equity_rank_keys": false,
+      "deadline_ms": 500.0,
+      "reserve_ms": 125.0
+    },
+    {
+      "arm": "cached_500ms",
+      "cached_equity_rank_keys": true,
+      "deadline_ms": 500.0,
+      "reserve_ms": 125.0
+    },
+    {
+      "arm": "recompute_400ms",
+      "cached_equity_rank_keys": false,
+      "deadline_ms": 400.0,
+      "reserve_ms": 100.0
+    },
+    {
+      "arm": "cached_400ms",
+      "cached_equity_rank_keys": true,
+      "deadline_ms": 400.0,
+      "reserve_ms": 100.0
+    }
+  ],
+  "search_rack_telemetry": true,
+  "public_view_telemetry": true,
+  "native_decision_diagnostics": true,
+  "macondo_shell": "/workspace/mitsake/.tools/macondo-v0.13.9/macondo",
+  "cgp_helper": "/workspace/mitsake/.tools/macondo-cgp-bot-linux",
+  "source_freeze_sha256": "7a4221585b313cfd3f7dd38f6dea7b36e2b51ba5f8c212e8975c741d1df90903",
+  "reservation_status": "RESERVED_NOT_INVOKED"
+}

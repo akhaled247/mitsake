@@ -1,0 +1,1449 @@
+{
+  "experiment_id": "M-900",
+  "analysis_type": "single preregistered cluster-level analysis",
+  "analysis_timestamp_utc": "2026-11-30T03:15:11.091940+00:00",
+  "protocol_sha256": "717d94e1305a2bca3decc084f17dae1ff3227ddf56c0381166648d479ca0e658",
+  "source_freeze_sha256": "18389bb28152c5149a0bc27805b39868897c492375212ceaa2f56f1c4389210a",
+  "valid_clusters": 8,
+  "cluster_spread_delta": {
+    "observations": [
+      -8.0,
+      0.0,
+      -9.5,
+      -144.0,
+      -60.5,
+      -67.0,
+      -27.5,
+      34.0
+    ],
+    "two_sided_95_t_ci": {
+      "n": 8,
+      "mean": -35.3125,
+      "sd": 54.7409075946473,
+      "se": 19.353833484240642,
+      "lower": -81.0770440181239,
+      "upper": 10.452044018123892,
+      "confidence": 0.95,
+      "one_sided": false,
+      "df": 7
+    },
+    "one_sided_95_lower": -71.97985884571689
+  },
+  "treatment_absolute_cluster_mean_spread": {
+    "observations": [
+      31.5,
+      -132.5,
+      -30.0,
+      -174.0,
+      -89.5,
+      -163.5,
+      18.5,
+      112.5
+    ],
+    "two_sided_95_t_ci": {
+      "n": 8,
+      "mean": -53.375,
+      "sd": 103.2848868767491,
+      "se": 36.51672195231737,
+      "lower": -139.72332631712024,
+      "upper": 32.97332631712024,
+      "confidence": 0.95,
+      "one_sided": false,
+      "df": 7
+    }
+  },
+  "thinking_time_cluster_log_ratio": {
+    "observations": [
+      -0.21531853360071918,
+      -0.21380730729830358,
+      -0.24645791875586726,
+      -0.2681985873436856,
+      -0.20859023813406755,
+      -0.204574465367618,
+      -0.2392785924608223,
+      -0.22023349784956153
+    ],
+    "geometric_mean_ratio": 0.7968750462458574,
+    "one_sided_95_upper_geometric_ratio": 0.8087695616869727
+  },
+  "aggregate_control": {
+    "mean_search_spread_per_game": -18.0625,
+    "total_search_thinking_wall_ms": 64694.33646803736,
+    "mean_search_thinking_wall_ms_per_game": 4043.396029252335,
+    "mean_full_game_wall_seconds": 319.0601757244376,
+    "search_wins": 9,
+    "search_draws": 0,
+    "search_losses": 7,
+    "full_depth2_trials": 32234,
+    "fallback_depth1_trials": 140,
+    "depth2_cap_hits": 146,
+    "deadline_overruns": 0,
+    "deadline_overruns_gt100ms": 0,
+    "max_deadline_overrun_ms": 0.0,
+    "macondo_helper_wall_seconds": 5039.673794464,
+    "macondo_helper_cpu_seconds": 19779.021928000002,
+    "panel_process_cpu_seconds": 127.0,
+    "panel_elapsed_seconds": 5147.5158138080005,
+    "exact_endgame_solves": 3,
+    "exact_endgame_nodes": 2089
+  },
+  "aggregate_treatment": {
+    "mean_search_spread_per_game": -53.375,
+    "total_search_thinking_wall_ms": 51563.512509957945,
+    "mean_search_thinking_wall_ms_per_game": 3222.7195318723716,
+    "mean_full_game_wall_seconds": 343.3327895493135,
+    "search_wins": 6,
+    "search_draws": 1,
+    "search_losses": 9,
+    "full_depth2_trials": 29121,
+    "fallback_depth1_trials": 153,
+    "depth2_cap_hits": 161,
+    "deadline_overruns": 0,
+    "deadline_overruns_gt100ms": 0,
+    "max_deadline_overrun_ms": 0.0,
+    "macondo_helper_wall_seconds": 5441.138468351,
+    "macondo_helper_cpu_seconds": 21362.708616,
+    "panel_process_cpu_seconds": 115.46,
+    "panel_elapsed_seconds": 5536.455192731999,
+    "exact_endgame_solves": 6,
+    "exact_endgame_nodes": 476
+  },
+  "clusters": [
+    {
+      "seed": 20297488,
+      "control_mean_spread": 39.5,
+      "treatment_mean_spread": 31.5,
+      "spread_delta_treatment_minus_control": -8.0,
+      "control_mean_thinking_wall_ms": 4110.623984497579,
+      "treatment_mean_thinking_wall_ms": 3314.3326939971303,
+      "thinking_time_ratio": 0.8062845705412349,
+      "log_thinking_time_ratio": -0.21531853360071918
+    },
+    {
+      "seed": 20297489,
+      "control_mean_spread": -132.5,
+      "treatment_mean_spread": -132.5,
+      "spread_delta_treatment_minus_control": 0.0,
+      "control_mean_thinking_wall_ms": 4186.441477000699,
+      "treatment_mean_thinking_wall_ms": 3380.568113494519,
+      "thinking_time_ratio": 0.80750397015378,
+      "log_thinking_time_ratio": -0.21380730729830358
+    },
+    {
+      "seed": 20297490,
+      "control_mean_spread": -20.5,
+      "treatment_mean_spread": -30.0,
+      "spread_delta_treatment_minus_control": -9.5,
+      "control_mean_thinking_wall_ms": 4198.069792502793,
+      "treatment_mean_thinking_wall_ms": 3281.0612689972913,
+      "thinking_time_ratio": 0.7815642500410166,
+      "log_thinking_time_ratio": -0.24645791875586726
+    },
+    {
+      "seed": 20297491,
+      "control_mean_spread": -30.0,
+      "treatment_mean_spread": -174.0,
+      "spread_delta_treatment_minus_control": -144.0,
+      "control_mean_thinking_wall_ms": 4036.3356829984696,
+      "treatment_mean_thinking_wall_ms": 3086.8115084995225,
+      "thinking_time_ratio": 0.7647558951802604,
+      "log_thinking_time_ratio": -0.2681985873436856
+    },
+    {
+      "seed": 20297492,
+      "control_mean_spread": -29.0,
+      "treatment_mean_spread": -89.5,
+      "spread_delta_treatment_minus_control": -60.5,
+      "control_mean_thinking_wall_ms": 4236.334710005394,
+      "treatment_mean_thinking_wall_ms": 3438.7505804916145,
+      "thinking_time_ratio": 0.8117277825970545,
+      "log_thinking_time_ratio": -0.20859023813406755
+    },
+    {
+      "seed": 20297493,
+      "control_mean_spread": -96.5,
+      "treatment_mean_spread": -163.5,
+      "spread_delta_treatment_minus_control": -67.0,
+      "control_mean_thinking_wall_ms": 3688.9372154982993,
+      "treatment_mean_thinking_wall_ms": 3006.4618845026416,
+      "thinking_time_ratio": 0.8149940508262433,
+      "log_thinking_time_ratio": -0.204574465367618
+    },
+    {
+      "seed": 20297494,
+      "control_mean_spread": 46.0,
+      "treatment_mean_spread": 18.5,
+      "spread_delta_treatment_minus_control": -27.5,
+      "control_mean_thinking_wall_ms": 3763.643887505168,
+      "treatment_mean_thinking_wall_ms": 2962.7237015010905,
+      "thinking_time_ratio": 0.7871955450771967,
+      "log_thinking_time_ratio": -0.2392785924608223
+    },
+    {
+      "seed": 20297495,
+      "control_mean_spread": 78.5,
+      "treatment_mean_spread": 112.5,
+      "spread_delta_treatment_minus_control": 34.0,
+      "control_mean_thinking_wall_ms": 4126.78148401028,
+      "treatment_mean_thinking_wall_ms": 3311.046503495163,
+      "thinking_time_ratio": 0.8023314334243812,
+      "log_thinking_time_ratio": -0.22023349784956153
+    }
+  ],
+  "arm_cluster_records": {
+    "recompute_500ms": [
+      {
+        "seed": 20297488,
+        "arm": "recompute_500ms",
+        "game_spreads": [
+          -98,
+          177
+        ],
+        "mean_spread": 39.5,
+        "game_thinking_wall_ms": [
+          3914.69560099722,
+          4306.552367997938
+        ],
+        "mean_thinking_wall_ms": 4110.623984497579,
+        "game_wall_seconds": [
+          125.4550668189986,
+          369.87238682199677
+        ],
+        "mean_game_wall_seconds": 247.6637268204977,
+        "search_outcomes": [
+          "loss",
+          "win"
+        ],
+        "depth2_trials_full": 4042,
+        "depth2_trials_fallback_depth1": 18,
+        "depth2_cap_hits": 20,
+        "deadline_overruns": 0,
+        "deadline_overrun_gt100ms": 0,
+        "deadline_overrun_ms_max": 0.0,
+        "exact_endgame_solves": 0,
+        "exact_endgame_nodes": 0,
+        "macondo_helper_wall_seconds": 487.017093103,
+        "macondo_helper_cpu_seconds": 1910.063378,
+        "panel_process_cpu_seconds": 16.64,
+        "panel_elapsed_seconds": 501.9213465290013,
+        "games": [
+          {
+            "index": 0,
+            "search_spread": -98,
+            "search_outcome": "loss",
+            "thinking_wall_ms": 3914.69560099722,
+            "game_wall_seconds": 125.4550668189986,
+            "search_decisions": 11,
+            "depth2_trials_full": 2078,
+            "depth2_trials_fallback_depth1": 9,
+            "depth2_cap_hits": 9,
+            "deadline_overruns": 0,
+            "deadline_overrun_gt100ms": 0,
+            "deadline_overrun_ms_max": 0.0,
+            "exact_endgame_solves": 0,
+            "exact_endgame_nodes": 0
+          },
+          {
+            "index": 1,
+            "search_spread": 177,
+            "search_outcome": "win",
+            "thinking_wall_ms": 4306.552367997938,
+            "game_wall_seconds": 369.87238682199677,
+            "search_decisions": 12,
+            "depth2_trials_full": 1964,
+            "depth2_trials_fallback_depth1": 9,
+            "depth2_cap_hits": 11,
+            "deadline_overruns": 0,
+            "deadline_overrun_gt100ms": 0,
+            "deadline_overrun_ms_max": 0.0,
+            "exact_endgame_solves": 0,
+            "exact_endgame_nodes": 0
+          }
+        ]
+      },
+      {
+        "seed": 20297489,
+        "arm": "recompute_500ms",
+        "game_spreads": [
+          -270,
+          5
+        ],
+        "mean_spread": -132.5,
+        "game_thinking_wall_ms": [
+          4239.195751997613,
+          4133.6872020037845
+        ],
+        "mean_thinking_wall_ms": 4186.441477000699,
+        "game_wall_seconds": [
+          104.85739728200133,
+          191.78581002899955
+        ],
+        "mean_game_wall_seconds": 148.32160365550044,
+        "search_outcomes": [
+          "loss",
+          "win"
+        ],
+        "depth2_trials_full": 4479,
+        "depth2_trials_fallback_depth1": 20,
+        "depth2_cap_hits": 20,
+        "deadline_overruns": 0,
+        "deadline_overrun_gt100ms": 0,
+        "deadline_overrun_ms_max": 0.0,
+        "exact_endgame_solves": 0,
+        "exact_endgame_nodes": 0,
+        "macondo_helper_wall_seconds": 288.20332027,
+        "macondo_helper_cpu_seconds": 1124.3666110000001,
+        "panel_process_cpu_seconds": 14.75,
+        "panel_elapsed_seconds": 301.9159757660018,
+        "games": [
+          {
+            "index": 0,
+            "search_spread": -270,
+            "search_outcome": "loss",
+            "thinking_wall_ms": 4239.195751997613,
+            "game_wall_seconds": 104.85739728200133,
+            "search_decisions": 12,
+            "depth2_trials_full": 2370,
+            "depth2_trials_fallback_depth1": 10,
+            "depth2_cap_hits": 10,
+            "deadline_overruns": 0,
+            "deadline_overrun_gt100ms": 0,
+            "deadline_overrun_ms_max": 0.0,
+            "exact_endgame_solves": 0,
+            "exact_endgame_nodes": 0
+          },
+          {
+            "index": 1,
+            "search_spread": 5,
+            "search_outcome": "win",
+            "thinking_wall_ms": 4133.6872020037845,
+            "game_wall_seconds": 191.78581002899955,
+            "search_decisions": 11,
+            "depth2_trials_full": 2109,
+            "depth2_trials_fallback_depth1": 10,
+            "depth2_cap_hits": 10,
+            "deadline_overruns": 0,
+            "deadline_overrun_gt100ms": 0,
+            "deadline_overrun_ms_max": 0.0,
+            "exact_endgame_solves": 0,
+            "exact_endgame_nodes": 0
+          }
+        ]
+      },
+      {
+        "seed": 20297490,
+        "arm": "recompute_500ms",
+        "game_spreads": [
+          -53,
+          12
+        ],
+        "mean_spread": -20.5,
+        "game_thinking_wall_ms": [
+          4052.142812000966,
+          4343.996773004619
+        ],
+        "mean_thinking_wall_ms": 4198.069792502793,
+        "game_wall_seconds": [
+          414.787614421999,
+          129.77797351099798
+        ],
+        "mean_game_wall_seconds": 272.2827939664985,
+        "search_outcomes": [
+          "loss",
+          "win"
+        ],
+        "depth2_trials_full": 4436,
+        "depth2_trials_fallback_depth1": 13,
+        "depth2_cap_hits": 13,
+        "deadline_overruns": 0,
+        "deadline_overrun_gt100ms": 0,
+        "deadline_overrun_ms_max": 0.0,
+        "exact_endgame_solves": 1,
+        "exact_endgame_nodes": 2037,
+        "macondo_helper_wall_seconds": 536.102426385,
+        "macondo_helper_cpu_seconds": 2105.866918,
+        "panel_process_cpu_seconds": 16.03,
+        "panel_elapsed_seconds": 549.9866607639997,
+        "games": [
+          {
+            "index": 0,
+            "search_spread": -53,
+            "search_outcome": "loss",
+            "thinking_wall_ms": 4052.142812000966,
+            "game_wall_seconds": 414.787614421999,
+            "search_decisions": 11,
+            "depth2_trials_full": 1959,
+            "depth2_trials_fallback_depth1": 6,
+            "depth2_cap_hits": 6,
+            "deadline_overruns": 0,
+            "deadline_overrun_gt100ms": 0,
+            "deadline_overrun_ms_max": 0.0,
+            "exact_endgame_solves": 0,
+            "exact_endgame_nodes": 2036
+          },
+          {
+            "index": 1,
+            "search_spread": 12,
+            "search_outcome": "win",
+            "thinking_wall_ms": 4343.996773004619,
+            "game_wall_seconds": 129.77797351099798,
+            "search_decisions": 13,
+            "depth2_trials_full": 2477,
+            "depth2_trials_fallback_depth1": 7,
+            "depth2_cap_hits": 7,
+            "deadline_overruns": 0,
+            "deadline_overrun_gt100ms": 0,
+            "deadline_overrun_ms_max": 0.0,
+            "exact_endgame_solves": 1,
+            "exact_endgame_nodes": 1
+          }
+        ]
+      },
+      {
+        "seed": 20297491,
+        "arm": "recompute_500ms",
+        "game_spreads": [
+          -140,
+          80
+        ],
+        "mean_spread": -30.0,
+        "game_thinking_wall_ms": [
+          4136.272738993284,
+          3936.398627003655
+        ],
+        "mean_thinking_wall_ms": 4036.3356829984696,
+        "game_wall_seconds": [
+          707.2999376490006,
+          574.296768567001
+        ],
+        "mean_game_wall_seconds": 640.7983531080008,
+        "search_outcomes": [
+          "loss",
+          "win"
+        ],
+        "depth2_trials_full": 3582,
+        "depth2_trials_fallback_depth1": 19,
+        "depth2_cap_hits": 20,
+        "deadline_overruns": 0,
+        "deadline_overrun_gt100ms": 0,
+        "deadline_overrun_ms_max": 0.0,
+        "exact_endgame_solves": 0,
+        "exact_endgame_nodes": 0,
+        "macondo_helper_wall_seconds": 1273.430847717,
+        "macondo_helper_cpu_seconds": 5027.11078,
+        "panel_process_cpu_seconds": 18.02,
+        "panel_elapsed_seconds": 1286.5564534820005,
+        "games": [
+          {
+            "index": 0,
+            "search_spread": -140,
+            "search_outcome": "loss",
+            "thinking_wall_ms": 4136.272738993284,
+            "game_wall_seconds": 707.2999376490006,
+            "search_decisions": 11,
+            "depth2_trials_full": 1781,
+            "depth2_trials_fallback_depth1": 11,
+            "depth2_cap_hits": 11,
+            "deadline_overruns": 0,
+            "deadline_overrun_gt100ms": 0,
+            "deadline_overrun_ms_max": 0.0,
+            "exact_endgame_solves": 0,
+            "exact_endgame_nodes": 0
+          },
+          {
+            "index": 1,
+            "search_spread": 80,
+            "search_outcome": "win",
+            "thinking_wall_ms": 3936.398627003655,
+            "game_wall_seconds": 574.296768567001,
+            "search_decisions": 11,
+            "depth2_trials_full": 1801,
+            "depth2_trials_fallback_depth1": 8,
+            "depth2_cap_hits": 9,
+            "deadline_overruns": 0,
+            "deadline_overrun_gt100ms": 0,
+            "deadline_overrun_ms_max": 0.0,
+            "exact_endgame_solves": 0,
+            "exact_endgame_nodes": 0
+          }
+        ]
+      },
+      {
+        "seed": 20297492,
+        "arm": "recompute_500ms",
+        "game_spreads": [
+          39,
+          -97
+        ],
+        "mean_spread": -29.0,
+        "game_thinking_wall_ms": [
+          4336.840256004507,
+          4135.829164006282
+        ],
+        "mean_thinking_wall_ms": 4236.334710005394,
+        "game_wall_seconds": [
+          163.9265930649999,
+          372.17709894600193
+        ],
+        "mean_game_wall_seconds": 268.0518460055009,
+        "search_outcomes": [
+          "win",
+          "loss"
+        ],
+        "depth2_trials_full": 4321,
+        "depth2_trials_fallback_depth1": 18,
+        "depth2_cap_hits": 19,
+        "deadline_overruns": 0,
+        "deadline_overrun_gt100ms": 0,
+        "deadline_overrun_ms_max": 0.0,
+        "exact_endgame_solves": 1,
+        "exact_endgame_nodes": 3,
+        "macondo_helper_wall_seconds": 527.557495803,
+        "macondo_helper_cpu_seconds": 2073.25259,
+        "panel_process_cpu_seconds": 15.64,
+        "panel_elapsed_seconds": 541.1196651909995,
+        "games": [
+          {
+            "index": 0,
+            "search_spread": 39,
+            "search_outcome": "win",
+            "thinking_wall_ms": 4336.840256004507,
+            "game_wall_seconds": 163.9265930649999,
+            "search_decisions": 12,
+            "depth2_trials_full": 2437,
+            "depth2_trials_fallback_depth1": 8,
+            "depth2_cap_hits": 8,
+            "deadline_overruns": 0,
+            "deadline_overrun_gt100ms": 0,
+            "deadline_overrun_ms_max": 0.0,
+            "exact_endgame_solves": 0,
+            "exact_endgame_nodes": 0
+          },
+          {
+            "index": 1,
+            "search_spread": -97,
+            "search_outcome": "loss",
+            "thinking_wall_ms": 4135.829164006282,
+            "game_wall_seconds": 372.17709894600193,
+            "search_decisions": 12,
+            "depth2_trials_full": 1884,
+            "depth2_trials_fallback_depth1": 10,
+            "depth2_cap_hits": 11,
+            "deadline_overruns": 0,
+            "deadline_overrun_gt100ms": 0,
+            "deadline_overrun_ms_max": 0.0,
+            "exact_endgame_solves": 1,
+            "exact_endgame_nodes": 3
+          }
+        ]
+      },
+      {
+        "seed": 20297493,
+        "arm": "recompute_500ms",
+        "game_spreads": [
+          -173,
+          -20
+        ],
+        "mean_spread": -96.5,
+        "game_thinking_wall_ms": [
+          3712.030666996725,
+          3665.8437639998738
+        ],
+        "mean_thinking_wall_ms": 3688.9372154982993,
+        "game_wall_seconds": [
+          369.5397567290056,
+          250.70327250400442
+        ],
+        "mean_game_wall_seconds": 310.121514616505,
+        "search_outcomes": [
+          "loss",
+          "loss"
+        ],
+        "depth2_trials_full": 3486,
+        "depth2_trials_fallback_depth1": 17,
+        "depth2_cap_hits": 17,
+        "deadline_overruns": 0,
+        "deadline_overrun_gt100ms": 0,
+        "deadline_overrun_ms_max": 0.0,
+        "exact_endgame_solves": 1,
+        "exact_endgame_nodes": 49,
+        "macondo_helper_wall_seconds": 612.80155498,
+        "macondo_helper_cpu_seconds": 2395.67908,
+        "panel_process_cpu_seconds": 14.67,
+        "panel_elapsed_seconds": 625.1621853309989,
+        "games": [
+          {
+            "index": 0,
+            "search_spread": -173,
+            "search_outcome": "loss",
+            "thinking_wall_ms": 3712.030666996725,
+            "game_wall_seconds": 369.5397567290056,
+            "search_decisions": 11,
+            "depth2_trials_full": 1852,
+            "depth2_trials_fallback_depth1": 8,
+            "depth2_cap_hits": 8,
+            "deadline_overruns": 0,
+            "deadline_overrun_gt100ms": 0,
+            "deadline_overrun_ms_max": 0.0,
+            "exact_endgame_solves": 1,
+            "exact_endgame_nodes": 49
+          },
+          {
+            "index": 1,
+            "search_spread": -20,
+            "search_outcome": "loss",
+            "thinking_wall_ms": 3665.8437639998738,
+            "game_wall_seconds": 250.70327250400442,
+            "search_decisions": 10,
+            "depth2_trials_full": 1634,
+            "depth2_trials_fallback_depth1": 9,
+            "depth2_cap_hits": 9,
+            "deadline_overruns": 0,
+            "deadline_overrun_gt100ms": 0,
+            "deadline_overrun_ms_max": 0.0,
+            "exact_endgame_solves": 0,
+            "exact_endgame_nodes": 0
+          }
+        ]
+      },
+      {
+        "seed": 20297494,
+        "arm": "recompute_500ms",
+        "game_spreads": [
+          37,
+          55
+        ],
+        "mean_spread": 46.0,
+        "game_thinking_wall_ms": [
+          3964.5710080149,
+          3562.716766995436
+        ],
+        "mean_thinking_wall_ms": 3763.643887505168,
+        "game_wall_seconds": [
+          567.7798289259954,
+          401.73880661399744
+        ],
+        "mean_game_wall_seconds": 484.7593177699964,
+        "search_outcomes": [
+          "win",
+          "win"
+        ],
+        "depth2_trials_full": 3998,
+        "depth2_trials_fallback_depth1": 15,
+        "depth2_cap_hits": 17,
+        "deadline_overruns": 0,
+        "deadline_overrun_gt100ms": 0,
+        "deadline_overrun_ms_max": 0.0,
+        "exact_endgame_solves": 0,
+        "exact_endgame_nodes": 0,
+        "macondo_helper_wall_seconds": 961.908620423,
+        "macondo_helper_cpu_seconds": 3760.941047,
+        "panel_process_cpu_seconds": 16.7,
+        "panel_elapsed_seconds": 975.1050171620009,
+        "games": [
+          {
+            "index": 0,
+            "search_spread": 37,
+            "search_outcome": "win",
+            "thinking_wall_ms": 3964.5710080149,
+            "game_wall_seconds": 567.7798289259954,
+            "search_decisions": 11,
+            "depth2_trials_full": 2280,
+            "depth2_trials_fallback_depth1": 8,
+            "depth2_cap_hits": 9,
+            "deadline_overruns": 0,
+            "deadline_overrun_gt100ms": 0,
+            "deadline_overrun_ms_max": 0.0,
+            "exact_endgame_solves": 0,
+            "exact_endgame_nodes": 0
+          },
+          {
+            "index": 1,
+            "search_spread": 55,
+            "search_outcome": "win",
+            "thinking_wall_ms": 3562.716766995436,
+            "game_wall_seconds": 401.73880661399744,
+            "search_decisions": 10,
+            "depth2_trials_full": 1718,
+            "depth2_trials_fallback_depth1": 7,
+            "depth2_cap_hits": 8,
+            "deadline_overruns": 0,
+            "deadline_overrun_gt100ms": 0,
+            "deadline_overrun_ms_max": 0.0,
+            "exact_endgame_solves": 0,
+            "exact_endgame_nodes": 0
+          }
+        ]
+      },
+      {
+        "seed": 20297495,
+        "arm": "recompute_500ms",
+        "game_spreads": [
+          137,
+          20
+        ],
+        "mean_spread": 78.5,
+        "game_thinking_wall_ms": [
+          4128.522722006892,
+          4125.040246013668
+        ],
+        "mean_thinking_wall_ms": 4126.78148401028,
+        "game_wall_seconds": [
+          194.02533491099894,
+          166.9391647950033
+        ],
+        "mean_game_wall_seconds": 180.48224985300112,
+        "search_outcomes": [
+          "win",
+          "win"
+        ],
+        "depth2_trials_full": 3890,
+        "depth2_trials_fallback_depth1": 20,
+        "depth2_cap_hits": 20,
+        "deadline_overruns": 0,
+        "deadline_overrun_gt100ms": 0,
+        "deadline_overrun_ms_max": 0.0,
+        "exact_endgame_solves": 0,
+        "exact_endgame_nodes": 0,
+        "macondo_helper_wall_seconds": 352.652435783,
+        "macondo_helper_cpu_seconds": 1381.741524,
+        "panel_process_cpu_seconds": 14.55,
+        "panel_elapsed_seconds": 365.74850958299794,
+        "games": [
+          {
+            "index": 0,
+            "search_spread": 137,
+            "search_outcome": "win",
+            "thinking_wall_ms": 4128.522722006892,
+            "game_wall_seconds": 194.02533491099894,
+            "search_decisions": 11,
+            "depth2_trials_full": 1682,
+            "depth2_trials_fallback_depth1": 10,
+            "depth2_cap_hits": 10,
+            "deadline_overruns": 0,
+            "deadline_overrun_gt100ms": 0,
+            "deadline_overrun_ms_max": 0.0,
+            "exact_endgame_solves": 0,
+            "exact_endgame_nodes": 0
+          },
+          {
+            "index": 1,
+            "search_spread": 20,
+            "search_outcome": "win",
+            "thinking_wall_ms": 4125.040246013668,
+            "game_wall_seconds": 166.9391647950033,
+            "search_decisions": 11,
+            "depth2_trials_full": 2208,
+            "depth2_trials_fallback_depth1": 10,
+            "depth2_cap_hits": 10,
+            "deadline_overruns": 0,
+            "deadline_overrun_gt100ms": 0,
+            "deadline_overrun_ms_max": 0.0,
+            "exact_endgame_solves": 0,
+            "exact_endgame_nodes": 0
+          }
+        ]
+      }
+    ],
+    "cached_onepass_400ms": [
+      {
+        "seed": 20297488,
+        "arm": "cached_onepass_400ms",
+        "game_spreads": [
+          -56,
+          119
+        ],
+        "mean_spread": 31.5,
+        "game_thinking_wall_ms": [
+          3307.2265689916094,
+          3321.438819002651
+        ],
+        "mean_thinking_wall_ms": 3314.3326939971303,
+        "game_wall_seconds": [
+          220.03644730199812,
+          604.6875962109989
+        ],
+        "mean_game_wall_seconds": 412.3620217564985,
+        "search_outcomes": [
+          "loss",
+          "win"
+        ],
+        "depth2_trials_full": 3125,
+        "depth2_trials_fallback_depth1": 20,
+        "depth2_cap_hits": 22,
+        "deadline_overruns": 0,
+        "deadline_overrun_gt100ms": 0,
+        "deadline_overrun_ms_max": 0.0,
+        "exact_endgame_solves": 0,
+        "exact_endgame_nodes": 0,
+        "macondo_helper_wall_seconds": 818.000483318,
+        "macondo_helper_cpu_seconds": 3223.218495,
+        "panel_process_cpu_seconds": 15.5,
+        "panel_elapsed_seconds": 830.3997269680003,
+        "games": [
+          {
+            "index": 0,
+            "search_spread": -56,
+            "search_outcome": "loss",
+            "thinking_wall_ms": 3307.2265689916094,
+            "game_wall_seconds": 220.03644730199812,
+            "search_decisions": 11,
+            "depth2_trials_full": 1638,
+            "depth2_trials_fallback_depth1": 10,
+            "depth2_cap_hits": 11,
+            "deadline_overruns": 0,
+            "deadline_overrun_gt100ms": 0,
+            "deadline_overrun_ms_max": 0.0,
+            "exact_endgame_solves": 0,
+            "exact_endgame_nodes": 0
+          },
+          {
+            "index": 1,
+            "search_spread": 119,
+            "search_outcome": "win",
+            "thinking_wall_ms": 3321.438819002651,
+            "game_wall_seconds": 604.6875962109989,
+            "search_decisions": 11,
+            "depth2_trials_full": 1487,
+            "depth2_trials_fallback_depth1": 10,
+            "depth2_cap_hits": 11,
+            "deadline_overruns": 0,
+            "deadline_overrun_gt100ms": 0,
+            "deadline_overrun_ms_max": 0.0,
+            "exact_endgame_solves": 0,
+            "exact_endgame_nodes": 0
+          }
+        ]
+      },
+      {
+        "seed": 20297489,
+        "arm": "cached_onepass_400ms",
+        "game_spreads": [
+          -270,
+          5
+        ],
+        "mean_spread": -132.5,
+        "game_thinking_wall_ms": [
+          3450.952075996611,
+          3310.184150992427
+        ],
+        "mean_thinking_wall_ms": 3380.568113494519,
+        "game_wall_seconds": [
+          97.86941161300274,
+          194.3510289870028
+        ],
+        "mean_game_wall_seconds": 146.11022030000277,
+        "search_outcomes": [
+          "loss",
+          "win"
+        ],
+        "depth2_trials_full": 4297,
+        "depth2_trials_fallback_depth1": 20,
+        "depth2_cap_hits": 21,
+        "deadline_overruns": 0,
+        "deadline_overrun_gt100ms": 0,
+        "deadline_overrun_ms_max": 0.0,
+        "exact_endgame_solves": 0,
+        "exact_endgame_nodes": 0,
+        "macondo_helper_wall_seconds": 285.382983465,
+        "macondo_helper_cpu_seconds": 1113.070047,
+        "panel_process_cpu_seconds": 13.35,
+        "panel_elapsed_seconds": 297.642812549002,
+        "games": [
+          {
+            "index": 0,
+            "search_spread": -270,
+            "search_outcome": "loss",
+            "thinking_wall_ms": 3450.952075996611,
+            "game_wall_seconds": 97.86941161300274,
+            "search_decisions": 12,
+            "depth2_trials_full": 2332,
+            "depth2_trials_fallback_depth1": 10,
+            "depth2_cap_hits": 10,
+            "deadline_overruns": 0,
+            "deadline_overrun_gt100ms": 0,
+            "deadline_overrun_ms_max": 0.0,
+            "exact_endgame_solves": 0,
+            "exact_endgame_nodes": 0
+          },
+          {
+            "index": 1,
+            "search_spread": 5,
+            "search_outcome": "win",
+            "thinking_wall_ms": 3310.184150992427,
+            "game_wall_seconds": 194.3510289870028,
+            "search_decisions": 11,
+            "depth2_trials_full": 1965,
+            "depth2_trials_fallback_depth1": 10,
+            "depth2_cap_hits": 11,
+            "deadline_overruns": 0,
+            "deadline_overrun_gt100ms": 0,
+            "deadline_overrun_ms_max": 0.0,
+            "exact_endgame_solves": 0,
+            "exact_endgame_nodes": 0
+          }
+        ]
+      },
+      {
+        "seed": 20297490,
+        "arm": "cached_onepass_400ms",
+        "game_spreads": [
+          -72,
+          12
+        ],
+        "mean_spread": -30.0,
+        "game_thinking_wall_ms": [
+          3092.992639998556,
+          3469.1298979960266
+        ],
+        "mean_thinking_wall_ms": 3281.0612689972913,
+        "game_wall_seconds": [
+          422.2351388220013,
+          141.1558203090026
+        ],
+        "mean_game_wall_seconds": 281.69547956550196,
+        "search_outcomes": [
+          "loss",
+          "win"
+        ],
+        "depth2_trials_full": 4070,
+        "depth2_trials_fallback_depth1": 16,
+        "depth2_cap_hits": 18,
+        "deadline_overruns": 0,
+        "deadline_overrun_gt100ms": 0,
+        "deadline_overrun_ms_max": 0.0,
+        "exact_endgame_solves": 2,
+        "exact_endgame_nodes": 293,
+        "macondo_helper_wall_seconds": 556.737134871,
+        "macondo_helper_cpu_seconds": 2184.1141279999997,
+        "panel_process_cpu_seconds": 14.11,
+        "panel_elapsed_seconds": 568.8473108530015,
+        "games": [
+          {
+            "index": 0,
+            "search_spread": -72,
+            "search_outcome": "loss",
+            "thinking_wall_ms": 3092.992639998556,
+            "game_wall_seconds": 422.2351388220013,
+            "search_decisions": 11,
+            "depth2_trials_full": 1839,
+            "depth2_trials_fallback_depth1": 8,
+            "depth2_cap_hits": 8,
+            "deadline_overruns": 0,
+            "deadline_overrun_gt100ms": 0,
+            "deadline_overrun_ms_max": 0.0,
+            "exact_endgame_solves": 1,
+            "exact_endgame_nodes": 292
+          },
+          {
+            "index": 1,
+            "search_spread": 12,
+            "search_outcome": "win",
+            "thinking_wall_ms": 3469.1298979960266,
+            "game_wall_seconds": 141.1558203090026,
+            "search_decisions": 13,
+            "depth2_trials_full": 2231,
+            "depth2_trials_fallback_depth1": 8,
+            "depth2_cap_hits": 10,
+            "deadline_overruns": 0,
+            "deadline_overrun_gt100ms": 0,
+            "deadline_overrun_ms_max": 0.0,
+            "exact_endgame_solves": 1,
+            "exact_endgame_nodes": 1
+          }
+        ]
+      },
+      {
+        "seed": 20297491,
+        "arm": "cached_onepass_400ms",
+        "game_spreads": [
+          -140,
+          -208
+        ],
+        "mean_spread": -174.0,
+        "game_thinking_wall_ms": [
+          3308.940458999132,
+          2864.682557999913
+        ],
+        "mean_thinking_wall_ms": 3086.8115084995225,
+        "game_wall_seconds": [
+          745.0604937909993,
+          158.19571730000098
+        ],
+        "mean_game_wall_seconds": 451.62810554550015,
+        "search_outcomes": [
+          "loss",
+          "loss"
+        ],
+        "depth2_trials_full": 3123,
+        "depth2_trials_fallback_depth1": 19,
+        "depth2_cap_hits": 20,
+        "deadline_overruns": 0,
+        "deadline_overrun_gt100ms": 0,
+        "deadline_overrun_ms_max": 0.0,
+        "exact_endgame_solves": 0,
+        "exact_endgame_nodes": 0,
+        "macondo_helper_wall_seconds": 897.00314256,
+        "macondo_helper_cpu_seconds": 3510.059771,
+        "panel_process_cpu_seconds": 15.239999999999998,
+        "panel_elapsed_seconds": 908.8875937569974,
+        "games": [
+          {
+            "index": 0,
+            "search_spread": -140,
+            "search_outcome": "loss",
+            "thinking_wall_ms": 3308.940458999132,
+            "game_wall_seconds": 745.0604937909993,
+            "search_decisions": 11,
+            "depth2_trials_full": 1644,
+            "depth2_trials_fallback_depth1": 11,
+            "depth2_cap_hits": 11,
+            "deadline_overruns": 0,
+            "deadline_overrun_gt100ms": 0,
+            "deadline_overrun_ms_max": 0.0,
+            "exact_endgame_solves": 0,
+            "exact_endgame_nodes": 0
+          },
+          {
+            "index": 1,
+            "search_spread": -208,
+            "search_outcome": "loss",
+            "thinking_wall_ms": 2864.682557999913,
+            "game_wall_seconds": 158.19571730000098,
+            "search_decisions": 10,
+            "depth2_trials_full": 1479,
+            "depth2_trials_fallback_depth1": 8,
+            "depth2_cap_hits": 9,
+            "deadline_overruns": 0,
+            "deadline_overrun_gt100ms": 0,
+            "deadline_overrun_ms_max": 0.0,
+            "exact_endgame_solves": 0,
+            "exact_endgame_nodes": 0
+          }
+        ]
+      },
+      {
+        "seed": 20297492,
+        "arm": "cached_onepass_400ms",
+        "game_spreads": [
+          -48,
+          -131
+        ],
+        "mean_spread": -89.5,
+        "game_thinking_wall_ms": [
+          3569.3106729886495,
+          3308.1904879945796
+        ],
+        "mean_thinking_wall_ms": 3438.7505804916145,
+        "game_wall_seconds": [
+          529.5870184530031,
+          535.8907282189975
+        ],
+        "mean_game_wall_seconds": 532.7388733360003,
+        "search_outcomes": [
+          "loss",
+          "loss"
+        ],
+        "depth2_trials_full": 4058,
+        "depth2_trials_fallback_depth1": 22,
+        "depth2_cap_hits": 22,
+        "deadline_overruns": 0,
+        "deadline_overrun_gt100ms": 0,
+        "deadline_overrun_ms_max": 0.0,
+        "exact_endgame_solves": 1,
+        "exact_endgame_nodes": 18,
+        "macondo_helper_wall_seconds": 1058.516172038,
+        "macondo_helper_cpu_seconds": 4168.2356039999995,
+        "panel_process_cpu_seconds": 16.31,
+        "panel_elapsed_seconds": 1070.6355479819977,
+        "games": [
+          {
+            "index": 0,
+            "search_spread": -48,
+            "search_outcome": "loss",
+            "thinking_wall_ms": 3569.3106729886495,
+            "game_wall_seconds": 529.5870184530031,
+            "search_decisions": 13,
+            "depth2_trials_full": 2225,
+            "depth2_trials_fallback_depth1": 11,
+            "depth2_cap_hits": 11,
+            "deadline_overruns": 0,
+            "deadline_overrun_gt100ms": 0,
+            "deadline_overrun_ms_max": 0.0,
+            "exact_endgame_solves": 1,
+            "exact_endgame_nodes": 18
+          },
+          {
+            "index": 1,
+            "search_spread": -131,
+            "search_outcome": "loss",
+            "thinking_wall_ms": 3308.1904879945796,
+            "game_wall_seconds": 535.8907282189975,
+            "search_decisions": 11,
+            "depth2_trials_full": 1833,
+            "depth2_trials_fallback_depth1": 11,
+            "depth2_cap_hits": 11,
+            "deadline_overruns": 0,
+            "deadline_overrun_gt100ms": 0,
+            "deadline_overrun_ms_max": 0.0,
+            "exact_endgame_solves": 0,
+            "exact_endgame_nodes": 0
+          }
+        ]
+      },
+      {
+        "seed": 20297493,
+        "arm": "cached_onepass_400ms",
+        "game_spreads": [
+          -173,
+          -154
+        ],
+        "mean_spread": -163.5,
+        "game_thinking_wall_ms": [
+          3007.025363993307,
+          3005.898405011976
+        ],
+        "mean_thinking_wall_ms": 3006.4618845026416,
+        "game_wall_seconds": [
+          375.9366758679971,
+          267.090426707
+        ],
+        "mean_game_wall_seconds": 321.51355128749856,
+        "search_outcomes": [
+          "loss",
+          "loss"
+        ],
+        "depth2_trials_full": 3297,
+        "depth2_trials_fallback_depth1": 18,
+        "depth2_cap_hits": 18,
+        "deadline_overruns": 0,
+        "deadline_overrun_gt100ms": 0,
+        "deadline_overrun_ms_max": 0.0,
+        "exact_endgame_solves": 1,
+        "exact_endgame_nodes": 49,
+        "macondo_helper_wall_seconds": 636.945719816,
+        "macondo_helper_cpu_seconds": 2479.278577,
+        "panel_process_cpu_seconds": 13.889999999999999,
+        "panel_elapsed_seconds": 648.4117308130008,
+        "games": [
+          {
+            "index": 0,
+            "search_spread": -173,
+            "search_outcome": "loss",
+            "thinking_wall_ms": 3007.025363993307,
+            "game_wall_seconds": 375.9366758679971,
+            "search_decisions": 11,
+            "depth2_trials_full": 1721,
+            "depth2_trials_fallback_depth1": 8,
+            "depth2_cap_hits": 8,
+            "deadline_overruns": 0,
+            "deadline_overrun_gt100ms": 0,
+            "deadline_overrun_ms_max": 0.0,
+            "exact_endgame_solves": 1,
+            "exact_endgame_nodes": 49
+          },
+          {
+            "index": 1,
+            "search_spread": -154,
+            "search_outcome": "loss",
+            "thinking_wall_ms": 3005.898405011976,
+            "game_wall_seconds": 267.090426707,
+            "search_decisions": 10,
+            "depth2_trials_full": 1576,
+            "depth2_trials_fallback_depth1": 10,
+            "depth2_cap_hits": 10,
+            "deadline_overruns": 0,
+            "deadline_overrun_gt100ms": 0,
+            "deadline_overrun_ms_max": 0.0,
+            "exact_endgame_solves": 0,
+            "exact_endgame_nodes": 0
+          }
+        ]
+      },
+      {
+        "seed": 20297494,
+        "arm": "cached_onepass_400ms",
+        "game_spreads": [
+          37,
+          0
+        ],
+        "mean_spread": 18.5,
+        "game_thinking_wall_ms": [
+          3216.6798719918006,
+          2708.7675310103805
+        ],
+        "mean_thinking_wall_ms": 2962.7237015010905,
+        "game_wall_seconds": [
+          573.6819668020034,
+          214.90605924600095
+        ],
+        "mean_game_wall_seconds": 394.2940130240022,
+        "search_outcomes": [
+          "win",
+          "draw"
+        ],
+        "depth2_trials_full": 3510,
+        "depth2_trials_fallback_depth1": 18,
+        "depth2_cap_hits": 19,
+        "deadline_overruns": 0,
+        "deadline_overrun_gt100ms": 0,
+        "deadline_overrun_ms_max": 0.0,
+        "exact_endgame_solves": 0,
+        "exact_endgame_nodes": 0,
+        "macondo_helper_wall_seconds": 782.5926399479999,
+        "macondo_helper_cpu_seconds": 3091.820874,
+        "panel_process_cpu_seconds": 14.06,
+        "panel_elapsed_seconds": 794.0090615989975,
+        "games": [
+          {
+            "index": 0,
+            "search_spread": 37,
+            "search_outcome": "win",
+            "thinking_wall_ms": 3216.6798719918006,
+            "game_wall_seconds": 573.6819668020034,
+            "search_decisions": 11,
+            "depth2_trials_full": 2171,
+            "depth2_trials_fallback_depth1": 9,
+            "depth2_cap_hits": 10,
+            "deadline_overruns": 0,
+            "deadline_overrun_gt100ms": 0,
+            "deadline_overrun_ms_max": 0.0,
+            "exact_endgame_solves": 0,
+            "exact_endgame_nodes": 0
+          },
+          {
+            "index": 1,
+            "search_spread": 0,
+            "search_outcome": "draw",
+            "thinking_wall_ms": 2708.7675310103805,
+            "game_wall_seconds": 214.90605924600095,
+            "search_decisions": 9,
+            "depth2_trials_full": 1339,
+            "depth2_trials_fallback_depth1": 9,
+            "depth2_cap_hits": 9,
+            "deadline_overruns": 0,
+            "deadline_overrun_gt100ms": 0,
+            "deadline_overrun_ms_max": 0.0,
+            "exact_endgame_solves": 0,
+            "exact_endgame_nodes": 0
+          }
+        ]
+      },
+      {
+        "seed": 20297495,
+        "arm": "cached_onepass_400ms",
+        "game_spreads": [
+          114,
+          111
+        ],
+        "mean_spread": 112.5,
+        "game_thinking_wall_ms": [
+          3295.139352994738,
+          3326.953653995588
+        ],
+        "mean_thinking_wall_ms": 3311.046503495163,
+        "game_wall_seconds": [
+          242.8041029090018,
+          169.83600025000487
+        ],
+        "mean_game_wall_seconds": 206.32005157950334,
+        "search_outcomes": [
+          "win",
+          "win"
+        ],
+        "depth2_trials_full": 3641,
+        "depth2_trials_fallback_depth1": 20,
+        "depth2_cap_hits": 21,
+        "deadline_overruns": 0,
+        "deadline_overrun_gt100ms": 0,
+        "deadline_overrun_ms_max": 0.0,
+        "exact_endgame_solves": 2,
+        "exact_endgame_nodes": 116,
+        "macondo_helper_wall_seconds": 405.960192335,
+        "macondo_helper_cpu_seconds": 1592.91112,
+        "panel_process_cpu_seconds": 13.0,
+        "panel_elapsed_seconds": 417.62140821100184,
+        "games": [
+          {
+            "index": 0,
+            "search_spread": 114,
+            "search_outcome": "win",
+            "thinking_wall_ms": 3295.139352994738,
+            "game_wall_seconds": 242.8041029090018,
+            "search_decisions": 12,
+            "depth2_trials_full": 1604,
+            "depth2_trials_fallback_depth1": 9,
+            "depth2_cap_hits": 10,
+            "deadline_overruns": 0,
+            "deadline_overrun_gt100ms": 0,
+            "deadline_overrun_ms_max": 0.0,
+            "exact_endgame_solves": 1,
+            "exact_endgame_nodes": 5
+          },
+          {
+            "index": 1,
+            "search_spread": 111,
+            "search_outcome": "win",
+            "thinking_wall_ms": 3326.953653995588,
+            "game_wall_seconds": 169.83600025000487,
+            "search_decisions": 12,
+            "depth2_trials_full": 2037,
+            "depth2_trials_fallback_depth1": 11,
+            "depth2_cap_hits": 11,
+            "deadline_overruns": 0,
+            "deadline_overrun_gt100ms": 0,
+            "deadline_overrun_ms_max": 0.0,
+            "exact_endgame_solves": 1,
+            "exact_endgame_nodes": 111
+          }
+        ]
+      }
+    ]
+  },
+  "preregistered_gates": {
+    "minimum_valid_clusters_7": true,
+    "noninferiority_lower_one_sided_gt_minus_5": false,
+    "treatment_absolute_mean_at_least_plus_10": false,
+    "treatment_absolute_two_sided_95_ci_lower_above_zero": false,
+    "thinking_time_geometric_ratio_one_sided_upper_below_0_90": true
+  },
+  "all_gates_pass": false,
+  "promotion_authorized": false,
+  "integrity": {
+    "all_clusters_integrity_pass": true,
+    "all_frozen_inputs_match": true,
+    "reservation_outcome_analysis_performed_before_this_script": false,
+    "data_file_sha256": {
+      "data/20297488/recompute_500ms/panel.json": "df66f09049ae82e67488589223e2bb568a0916c5fac8fca8a0a4728e8852330b",
+      "data/20297488/recompute_500ms/turns.jsonl": "97e0532da5c491d936124c36dc9035dddaca67dd6bc7d10296c276a2fc457b72",
+      "data/20297488/recompute_500ms/helper_trace.jsonl": "feed1f18ae2b9385d0f3eb325dee7540fa67e0d36d2d07af55d8a7e02b997269",
+      "data/20297488/recompute_500ms/process_record.json": "a3ca7287be5dc8afe0aab02d159c0561f9d06451f3f68323738f30f081ad595a",
+      "data/20297488/recompute_500ms/command.json": "dfdeccd34c00361db615c170d6dddbd79f4f9487d8793e7b50dc15145441b348",
+      "data/20297488/recompute_500ms/stdout.log": "0df4aaec1dad04c27e66c2b7db8461f73e1a710d2673fa049baceba36c636d9f",
+      "data/20297488/recompute_500ms/stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "data/20297488/cached_onepass_400ms/panel.json": "9faaee0cc1de5bde04b15d5aeb41b0c35f19367c4be3032b5bc456b9fbea6552",
+      "data/20297488/cached_onepass_400ms/turns.jsonl": "02de30bfb12bb6b7f892e2dc9fa0b2c5fec7f2dd46a65ff963ae6bbeb68e7798",
+      "data/20297488/cached_onepass_400ms/helper_trace.jsonl": "07b6b4ea5e94ae3f57bfec513415ad196f901f15ea74c24e89805fee327b49ec",
+      "data/20297488/cached_onepass_400ms/process_record.json": "dfe657f80176a80bc8de646b9b03023fdcda67c20a2f8f1bdb9ee5ef412277f9",
+      "data/20297488/cached_onepass_400ms/command.json": "e1820727b7ec9cb76e78514d454013b9c39d2187dcd3383d2b5abd322e4ea657",
+      "data/20297488/cached_onepass_400ms/stdout.log": "bc76a26eba91568feced32b64199aa83e280dad250015ffd1deee76281ba05a3",
+      "data/20297488/cached_onepass_400ms/stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "data/20297489/recompute_500ms/panel.json": "cca1002faa3265b25d0173813e6cd7a499a10c89331fc9a9343a1220cf05075b",
+      "data/20297489/recompute_500ms/turns.jsonl": "d8792cf93f0f77075fc74b3769192db729bb32c3a65459fb72222e34a8d61462",
+      "data/20297489/recompute_500ms/helper_trace.jsonl": "b6a033c54bba8ddc44ae0060dea3f128a9308fa18d82ba2a44b5aff6274711f0",
+      "data/20297489/recompute_500ms/process_record.json": "8b7624f12d9b342d06e2df811127ec68aa2c3ce311252bc36aa948f71941212e",
+      "data/20297489/recompute_500ms/command.json": "7e6bebb99c442f1e18223e6b83579a3068d46b4552de831f3ca6979e2300faa3",
+      "data/20297489/recompute_500ms/stdout.log": "233b2807bf9ca5f68c01a7f7d2c32bfec1ca1126d06a60649fc93092dd96a53f",
+      "data/20297489/recompute_500ms/stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "data/20297489/cached_onepass_400ms/panel.json": "2fba09fdbc04a7a8b242cbc97ad70e1734a85469aa2c99e0633700d413b4a23a",
+      "data/20297489/cached_onepass_400ms/turns.jsonl": "2be7b1ea872c3ed2c5694d122955d977505ed8797eb193d9efc954eeea435a61",
+      "data/20297489/cached_onepass_400ms/helper_trace.jsonl": "b9fe378552d74d8db6d2afab0314533a928bea75242f0990a80cf3766ccc6e1c",
+      "data/20297489/cached_onepass_400ms/process_record.json": "d23ed546327bf7b987a73e833a5b406a9c417d010ad483e1a5580fbb24e38efe",
+      "data/20297489/cached_onepass_400ms/command.json": "27d37ef2ad559be579c7da5937a00579fd90ff7a3b146ed0401d00e7f97de6e0",
+      "data/20297489/cached_onepass_400ms/stdout.log": "6741abaac14c214573f6a1fb1158b1c8d1d9c96c9d250431511156d8b8174f79",
+      "data/20297489/cached_onepass_400ms/stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "data/20297490/recompute_500ms/panel.json": "f301503c3916d11a623c57fab5642ccc35fc65f42ca5900c0d8382ce35eb502a",
+      "data/20297490/recompute_500ms/turns.jsonl": "823d6510fed17ac5146b88cf3fc6762beda0256f0fe889b11e35d630e3d14231",
+      "data/20297490/recompute_500ms/helper_trace.jsonl": "625bd1c9974c87409ed87f18d6f46384f7be66d722b34b9d5d559ec3bfe7e803",
+      "data/20297490/recompute_500ms/process_record.json": "4db6e3a77b992e7107d0702730759fdfac5ad3f7c80a0292c6bc6829874ba42f",
+      "data/20297490/recompute_500ms/command.json": "4aabff56c8938dadad608a17f7b9eb4bf95314de30707d8e194e7fd9ddfc8d30",
+      "data/20297490/recompute_500ms/stdout.log": "10f7179821d84e9e72b11c619cd4e918f434eb02fe41474de523c3ecffb21dce",
+      "data/20297490/recompute_500ms/stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "data/20297490/cached_onepass_400ms/panel.json": "3fe2d95ec9df9d680f5427c12333b4cfa11511ed0e12f42179c90c96efbf3b9c",
+      "data/20297490/cached_onepass_400ms/turns.jsonl": "436ff85d42b30d2f685642ed7e4995b9af65cb5e5f9b751a5e6cd6a928400d56",
+      "data/20297490/cached_onepass_400ms/helper_trace.jsonl": "5f7ca5b04c4610b71d1c4a45bc991b2d04e9f60101f52f64fb30237d87ff1b86",
+      "data/20297490/cached_onepass_400ms/process_record.json": "653c28005c349d5e7855181b3b3f0e1ad898706ee5d507f9bc0e3f906332423a",
+      "data/20297490/cached_onepass_400ms/command.json": "f5d3ea26caac1e0d7b5a053f5d9e9ee0b7d3469bb81bad2c2b70a0c7f725e94a",
+      "data/20297490/cached_onepass_400ms/stdout.log": "b2b04da52036e895d5d7d8653300cd6774ced99a279dd54b69e496f54ee80942",
+      "data/20297490/cached_onepass_400ms/stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "data/20297491/recompute_500ms/panel.json": "ca984c88ea2f47cec40833b90d3ceac2d9c401211e247dce19bc377f43b9c1f4",
+      "data/20297491/recompute_500ms/turns.jsonl": "a18e50eaae348c67141ee41a312adb32c3f1d4f37f564f259a3f39fe788e07f2",
+      "data/20297491/recompute_500ms/helper_trace.jsonl": "c32f8732ce6efa264924b7b721ac3154a8a918c872b5c93b6d6eaf2492e8895a",
+      "data/20297491/recompute_500ms/process_record.json": "4a88d03c38e0d3fbbe899b15c102b54b93bb67a60531cca91dd9ed05ba88b746",
+      "data/20297491/recompute_500ms/command.json": "7974a80b32895584713eec92378a3c1a5e8b9652b1f5d1bab73aee31e477d61d",
+      "data/20297491/recompute_500ms/stdout.log": "f097d22d86362b490193aa9116f8b23fa51df43d4453390b8b7e80cb8f470ce9",
+      "data/20297491/recompute_500ms/stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "data/20297491/cached_onepass_400ms/panel.json": "380d5d712e6a1c9e3f398a6eeb8fa7cacec5d3ab81e2ef23c37b877f1f5dbbce",
+      "data/20297491/cached_onepass_400ms/turns.jsonl": "1744eb486bf4a0e7bf12b72089c8a6fbb0fd91f27d569b39454a56b93bb84a0a",
+      "data/20297491/cached_onepass_400ms/helper_trace.jsonl": "98a112e74d187ceb1d7d65f30208edc430c540d0d747e968ec67397868e8f83f",
+      "data/20297491/cached_onepass_400ms/process_record.json": "a89d0b57867606192aa091aa8da3e4ed3fd461b18a07996b81e6794f50e39a83",
+      "data/20297491/cached_onepass_400ms/command.json": "ca181dda1f3c443e4e6e927ccb36ef54e5be8a68778a912e1a4ea945278cd0fb",
+      "data/20297491/cached_onepass_400ms/stdout.log": "c79821221928a875fb6d8358f83815e91aac5fffaeebfd68f4864dfea8719457",
+      "data/20297491/cached_onepass_400ms/stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "data/20297492/recompute_500ms/panel.json": "f4a91e9cb51fd44384c7ffae364e24eacb4aaed1386b6496406a5f0ab8192e8c",
+      "data/20297492/recompute_500ms/turns.jsonl": "515c61b3ad9bda5378ef57bef3916dd09e5994cbed797498953a0c72788e0bc5",
+      "data/20297492/recompute_500ms/helper_trace.jsonl": "d68be4cc78997a956fc62773d3261122bc00afadefd77673c79c8b868d5aa375",
+      "data/20297492/recompute_500ms/process_record.json": "414393c180dfe33325af75d01c506480dd212925bbc9f18cc2e59c0166262347",
+      "data/20297492/recompute_500ms/command.json": "a4be2ee3776c5a78aa5f5a90876a54ee3e0b38d7682b6601dcb5d0fd12a92abc",
+      "data/20297492/recompute_500ms/stdout.log": "d1e80d059062ec2bb83f8cecc45564ae83a02fa8ea0a2b577fa5cc7dd4609682",
+      "data/20297492/recompute_500ms/stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "data/20297492/cached_onepass_400ms/panel.json": "ce6849c457ba7e2c1920ca14bcda8c028b0aa67a07b438fadeb4a710e51b79e6",
+      "data/20297492/cached_onepass_400ms/turns.jsonl": "a807f365e8084892190f35b6028e076c4a5e9db7fcfe84013c36554774b896ae",
+      "data/20297492/cached_onepass_400ms/helper_trace.jsonl": "46e119b371392c067197c34433221205fc4b44284db5107e759b45b66c9698d4",
+      "data/20297492/cached_onepass_400ms/process_record.json": "b8d7f9b59230b5969980572502b592be27a8b3834851dc0194c3f6f0928b4467",
+      "data/20297492/cached_onepass_400ms/command.json": "c4be23c3824dac590e63ff0d2ea64f4537fdd394dd2cf19d068d2f2816e61d03",
+      "data/20297492/cached_onepass_400ms/stdout.log": "201bcf1252decf9fa811a78f254d3e37dcecef7451201beee73c7972c7dfd8d9",
+      "data/20297492/cached_onepass_400ms/stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "data/20297493/recompute_500ms/panel.json": "8b18106f0175398a33ddeb58f6942e41023a5a85dd882b17ec1ae525e68af0ea",
+      "data/20297493/recompute_500ms/turns.jsonl": "d75e94a7f0afb863fb0ab55a0f6885efa08087ae0d2e25f5fad92972979ca5e4",
+      "data/20297493/recompute_500ms/helper_trace.jsonl": "59da9d9afe22c4affcd8d22fd6a684ae58853baa40bd39156c092e12e2bed1c2",
+      "data/20297493/recompute_500ms/process_record.json": "57f5cde7a338e2b5f9a0c6c8e193888411e7fffc3b6e6bb74ffad33ed627f118",
+      "data/20297493/recompute_500ms/command.json": "63ad4b0810cc9387ec1f1844bc6022184cbfbb6531dccba574a321c864cee043",
+      "data/20297493/recompute_500ms/stdout.log": "68fadb0526ad888dd59333af3dc9c8a59c6e48579da10a08d11f8faf0b211ce0",
+      "data/20297493/recompute_500ms/stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "data/20297493/cached_onepass_400ms/panel.json": "5ce9f9bdbb2df9e0cda549267956e4944fc0ea2cc6bb41d7da1344eaa87ece62",
+      "data/20297493/cached_onepass_400ms/turns.jsonl": "67ee448a74d6e9a1b7c60da98ce9db3265a921397acded491e3ed3c90b34e6fb",
+      "data/20297493/cached_onepass_400ms/helper_trace.jsonl": "074d79af34fe7d741458b7e555c3fbecb7edbae6cfa6b3f56cc4147ed0cab75b",
+      "data/20297493/cached_onepass_400ms/process_record.json": "34df73479aa34cab574a664d667015c290d634996f7ab1d7382324749b891758",
+      "data/20297493/cached_onepass_400ms/command.json": "31fd96ff32768a9e198705ed0b2073bbcc440f3e7e59382abc7546148b92e7be",
+      "data/20297493/cached_onepass_400ms/stdout.log": "e9372bdfd9f860f3bce428ec019a6f438936f5f3b2367349440110c64caaf7ca",
+      "data/20297493/cached_onepass_400ms/stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "data/20297494/recompute_500ms/panel.json": "e9ef769be1a4581df3606d40bb4f3df82e4e9a1b4180e826aa025d791edefd1b",
+      "data/20297494/recompute_500ms/turns.jsonl": "4467f620546c814f5d7181e90c853198795b43c8002aa11a5204e7ae98c4dc31",
+      "data/20297494/recompute_500ms/helper_trace.jsonl": "761dddde7df4756edec8f83d00a3736671305d59017b99d7e591791f4f17b94f",
+      "data/20297494/recompute_500ms/process_record.json": "0a48cd56119cbb11f2455a32a1a7553d3f8ed64d1d4cd8c1bcd60f9e3c8ae749",
+      "data/20297494/recompute_500ms/command.json": "5ac8caf8d6e6bbff1f9f19f47cc057299d16ee8dac8cd615c5cf0dccd1db6c29",
+      "data/20297494/recompute_500ms/stdout.log": "dd0560666580f3c67ab7f9d89c8c06dd43797c3ec42c040857baad4212eb0ccd",
+      "data/20297494/recompute_500ms/stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "data/20297494/cached_onepass_400ms/panel.json": "ed14462cded7ab3c1011722e9d4b19010104b3930ce3162fd1e77b9192fb78d5",
+      "data/20297494/cached_onepass_400ms/turns.jsonl": "48a4b9c636f7a9b0eb03ec6d348e4cf8fae37cca4344efb99d1b71c31a205f70",
+      "data/20297494/cached_onepass_400ms/helper_trace.jsonl": "08c3f363b6cbfb1db77c5d0112ea386590fde0cd8fde53ce2c8d88093c39e811",
+      "data/20297494/cached_onepass_400ms/process_record.json": "10e48b439d09fef67206d841e59dbfc00cf9b283461d5c079ad9934d1eca0589",
+      "data/20297494/cached_onepass_400ms/command.json": "6e7ae0d2781257615633b50282e7704d47ff7a5e641e5be6254d1908cb015ca4",
+      "data/20297494/cached_onepass_400ms/stdout.log": "6d90dff645417d69bc82f14129b548a859c39bbc95b64366921a136332c66ba5",
+      "data/20297494/cached_onepass_400ms/stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "data/20297495/recompute_500ms/panel.json": "bd754d29cf7fbee3150ee8b67f9f3ef6e17e6928addaf88f9adae4003e34b093",
+      "data/20297495/recompute_500ms/turns.jsonl": "3525bbe1f491e7460a0165d438aa6b7e2ab13c1fe3f7fa76f2559f312100a852",
+      "data/20297495/recompute_500ms/helper_trace.jsonl": "3f0918e9c688c66ee6e0f880999bbd1846c58723869bb0e950c2246da77f2628",
+      "data/20297495/recompute_500ms/process_record.json": "be45d58f48c6f4e8433c1a05cc1d26749b42c6bc46e03e30033c98b7d24dc44f",
+      "data/20297495/recompute_500ms/command.json": "66811d4a95c0f584bed2a1d2874aacf4cec6ab26a98477c4b25dfcade773aa7c",
+      "data/20297495/recompute_500ms/stdout.log": "8e13df56b677ebfaa53bede43aaafd1a0de55fd595e3dba1a61d641d84065633",
+      "data/20297495/recompute_500ms/stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "data/20297495/cached_onepass_400ms/panel.json": "7ff26c0705d752ce12e2b431018da111ca399b32c19952831142225f98539e92",
+      "data/20297495/cached_onepass_400ms/turns.jsonl": "ae991dc10ab4853b6f11aaa925bc85f5be43a1a0bfde57f2ab6d37ca587b9cb2",
+      "data/20297495/cached_onepass_400ms/helper_trace.jsonl": "86e33bcbc420b005cbdd79594feea9861669757928e23ea2a74d81a697de940d",
+      "data/20297495/cached_onepass_400ms/process_record.json": "b9c2855d877ec5d3443cb14a2e019552b22a18f988d6afe78a4b52802701f093",
+      "data/20297495/cached_onepass_400ms/command.json": "7fb2c3c9230267ef68e0e32014478a81c94a688d72f5c701fe3409533c97eb76",
+      "data/20297495/cached_onepass_400ms/stdout.log": "c92d1167dff82c3ac58d51782414e12d122a3c5eb2ccacb783b35012019d9433",
+      "data/20297495/cached_onepass_400ms/stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "limitations": [
+    "Eight clusters form a development screen and can miss moderate effects.",
+    "Only Macondo v0.13.9 SIMMING_BOT, NWL23, this host, and the frozen settings were tested.",
+    "The screen does not establish strength against the full Mitsake ladder or strongest established engines.",
+    "Process CPU is the panel process only; Macondo helper CPU is separately aggregated from per-call traces.",
+    "The absolute strength and time gates must all pass for this package to justify an independent confirmation; no champion/default change is authorized."
+  ],
+  "analysis_environment": {
+    "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+    "scipy": "1.17.0"
+  },
+  "analysis_code_sha256": "a351d50a6666e12f96b4e3de3bc54aa29651a236931571ff24adc4f3b8bb2a5b",
+  "descriptive_diagnostics": {
+    "report": "diagnostics.md",
+    "json": "diagnostics.json",
+    "script_sha256": "743c668bd1d22fc745e0ca9c0ed1502b003e80aa59501985073424fdd975d235",
+    "inferential_reanalysis": false
+  }
+}

@@ -1,0 +1,215 @@
+{
+  "experiment_id": "M-933",
+  "clusters": [
+    {
+      "seed": 20298016,
+      "paired_spread_delta": 183,
+      "thinking_time_ratio": 1.3790720436946597
+    },
+    {
+      "seed": 20298017,
+      "paired_spread_delta": -49,
+      "thinking_time_ratio": 0.9261520206282665
+    },
+    {
+      "seed": 20298018,
+      "paired_spread_delta": 78,
+      "thinking_time_ratio": 1.0035106397183362
+    },
+    {
+      "seed": 20298019,
+      "paired_spread_delta": 0,
+      "thinking_time_ratio": 1.0176121593338299
+    },
+    {
+      "seed": 20298020,
+      "paired_spread_delta": 69,
+      "thinking_time_ratio": 0.9634038685500496
+    }
+  ],
+  "paired_spread_delta": {
+    "n": 5,
+    "mean": 56.2,
+    "sd": 87.95282826606544,
+    "lower": -53.00786039817184,
+    "upper": 165.40786039817186,
+    "confidence": 0.95,
+    "one_sided": false
+  },
+  "absolute_spread": {
+    "score": {
+      "n": 5,
+      "mean": -64.2,
+      "sd": 53.47148772944325,
+      "lower": -130.59362124404402,
+      "upper": 2.19362124404401,
+      "confidence": 0.95,
+      "one_sided": false
+    },
+    "equity_charge": {
+      "n": 5,
+      "mean": -8.0,
+      "sd": 122.86374566974588,
+      "lower": -160.55548968258708,
+      "upper": 144.55548968258708,
+      "confidence": 0.95,
+      "one_sided": false
+    }
+  },
+  "score_rate": {
+    "score": 0.2,
+    "equity_charge": 0.2
+  },
+  "thinking_time_ratio_geomean": 1.0467341120724933,
+  "thinking_time_log_ratio_95_ci": {
+    "n": 5,
+    "mean": 0.04567494746181686,
+    "sd": 0.15848224571704406,
+    "lower": -0.15110675139951943,
+    "upper": 0.24245664632315314,
+    "confidence": 0.95,
+    "one_sided": false
+  },
+  "timing": {
+    "score": {
+      "decision_count": 59,
+      "decision_elapsed_ms": {
+        "p50": 574.704,
+        "p90": 871.404,
+        "p95": 953.537,
+        "p99": 1258.546,
+        "max": 1508.142
+      },
+      "mean_thinking_wall_ms_per_game": 6365.8058047999475,
+      "mean_full_game_wall_seconds": 228.95977031579977,
+      "mean_panel_cpu_seconds_per_game": 11.76,
+      "mean_helper_wall_seconds_per_game": 222.5676085326,
+      "mean_helper_cpu_seconds_per_game": 878.5251306
+    },
+    "equity_charge": {
+      "decision_count": 62,
+      "decision_elapsed_ms": {
+        "p50": 427.718,
+        "p90": 962.534,
+        "p95": 1299.463,
+        "p99": 1492.602,
+        "max": 1926.825
+      },
+      "mean_thinking_wall_ms_per_game": 6903.79374459917,
+      "mean_full_game_wall_seconds": 282.5704408973999,
+      "mean_panel_cpu_seconds_per_game": 12.338,
+      "mean_helper_wall_seconds_per_game": 275.636094845,
+      "mean_helper_cpu_seconds_per_game": 1086.3055358
+    }
+  },
+  "thinking_time_ratio_one_sided95_upper": 1.2174645676561404,
+  "summaries": {
+    "score": {
+      "spread": -64.2,
+      "thinking_wall_ms": 6365.8058047999475,
+      "full_game_wall_seconds": 228.95977031579977,
+      "search_decisions": 11.8,
+      "depth2_trials_full": 1633.6,
+      "depth2_trials_fallback_depth1": 0.0,
+      "depth2_cap_hits": 0.0,
+      "observed_root_visits": 1633.6,
+      "helper_cpu_seconds": 878.5251306,
+      "helper_wall_seconds": 222.5676085326,
+      "panel_cpu_seconds": 11.76
+    },
+    "equity_charge": {
+      "spread": -8.0,
+      "thinking_wall_ms": 6903.79374459917,
+      "full_game_wall_seconds": 282.5704408973999,
+      "search_decisions": 12.4,
+      "depth2_trials_full": 1720.0,
+      "depth2_trials_fallback_depth1": 0.0,
+      "depth2_cap_hits": 0.0,
+      "observed_root_visits": 1720.0,
+      "helper_cpu_seconds": 1086.3055358,
+      "helper_wall_seconds": 275.636094845,
+      "panel_cpu_seconds": 12.338
+    }
+  },
+  "screen_advance_to_independent_stage": false,
+  "screen_gate": {
+    "time_ratio_geomean_max": 1.0,
+    "spread_delta_point_min": 5,
+    "absolute_treatment_spread_mean_min_exclusive": -40,
+    "treatment_score_rate_min_exclusive": 0.15,
+    "spread_delta_95_ci_lower_min": -50
+  },
+  "promotion_authorized": false,
+  "raw_sha256": {
+    "data/20298016/score/panel.json": "64f93a8c865da15d26fded36de2e379b32681e8e6586a011309534647c9270f7",
+    "data/20298016/score/turns.jsonl": "ce0d3d3498a15284f5ee870602785196d08f216176dc53c0c4f7b370c41e760d",
+    "data/20298016/score/helper_trace.jsonl": "f7fb3468f2f9725bfc8847a8452ca9f155eff339c09879631ee207543b9f9b90",
+    "data/20298016/score/process_record.json": "760f4d8e24b3b9cafe4328d35e24728a2562100372e283290d4c31e553751ab7",
+    "data/20298016/score/command.json": "797ed6ffd4b4a3c788d7e00643c0ad022b88e53ff206f03c515657693028d11b",
+    "data/20298016/score/stdout.log": "d692f3a4cc6b122585643c262907b922271eac37aca0fe2d4a223f3711864eaa",
+    "data/20298016/score/stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "data/20298016/equity_charge/panel.json": "d646b57bec03bebe1c5002009aa21af57a56b72355fefcbca52c3c8ec1ce6635",
+    "data/20298016/equity_charge/turns.jsonl": "dc9080b511f68cb366119bc23a4a9fcbd9b21e0361c38ac039cb13b6478d585e",
+    "data/20298016/equity_charge/helper_trace.jsonl": "da85441aa79131d687dc6ac1fe451c64cab11fcb33ed5801f06e1614500fbc6e",
+    "data/20298016/equity_charge/process_record.json": "8ab0a54b6a4cf50d82205e3dbec4a9b714d8ed553470d18055587308e5f65f9a",
+    "data/20298016/equity_charge/command.json": "aacdab446c210eab74c78802135cde48c5c183ef537cf38b679d0e18638e3708",
+    "data/20298016/equity_charge/stdout.log": "24383e38dbcd15a221f7306fd1ef8503cb961f5bd2cf07a20f40a5c62d3aee88",
+    "data/20298016/equity_charge/stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "data/20298017/score/panel.json": "b1d5006b447078ba190f18055a6381a4db9ca5da5cdafaf45d36edc287f7adb9",
+    "data/20298017/score/turns.jsonl": "eaab3e28824bd385645863de9b3b6848bfbd91c4b9ea8a469bc480430db14ab9",
+    "data/20298017/score/helper_trace.jsonl": "8ef26f5edaf1a01acbeab1e28791c858708eb315a12d15b66ce40598563ef271",
+    "data/20298017/score/process_record.json": "3c5ed4d3f2389abf9bf891bc2df5d90f150d3c3e1005339c5adcd9e89c0afe1a",
+    "data/20298017/score/command.json": "b8f81682e11a820a3e5f96c37fdcef4d596f1b2662390c245dc47272c69353de",
+    "data/20298017/score/stdout.log": "a875258db9473ec7eaad60b514b57509f80087dc80e50d4fb3c26480e20dd604",
+    "data/20298017/score/stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "data/20298017/equity_charge/panel.json": "45b5e7f1b9bded7c7ede5f82ee63879ce1d70b64c674333c56e098b2bab443ed",
+    "data/20298017/equity_charge/turns.jsonl": "a87f23960fb7e7aa295f7e881d9257b515c26bdfc9a69325a53591707acef695",
+    "data/20298017/equity_charge/helper_trace.jsonl": "51c4ad5c6daaddb6de53304dd2f1b6650edac516e19e03b975fb1e8959ce1989",
+    "data/20298017/equity_charge/process_record.json": "8e0b252977f57cb5cf186a9c489574ea95bc50698c6ef6d0e996884091277186",
+    "data/20298017/equity_charge/command.json": "b59a173e48f8567dd068adfea03ee1d5148fbe686425a9101059fe5954e51dca",
+    "data/20298017/equity_charge/stdout.log": "186cc34683c0ce9360fd5d224c0cda51471ea621387786555e65d72b5a366172",
+    "data/20298017/equity_charge/stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "data/20298018/score/panel.json": "297c0e2fc5b52bc86f7d1920e30fcb3d1345683c0454fcefd5665062ca3bade8",
+    "data/20298018/score/turns.jsonl": "c99270b963c1143b880a7585ff06b1d732973af531e2e0428ae62785febefd92",
+    "data/20298018/score/helper_trace.jsonl": "b6e04a3f184053d11a3a77cfeaa2f56f4721476d1d6f5566dc6c48f62266344f",
+    "data/20298018/score/process_record.json": "76e0b5d39e47210684fcd0dd25033b0d47d780578e1d006f7347d28c95cbfef2",
+    "data/20298018/score/command.json": "021039872e2def4269b1cec81386e55d15db85f7dcf873b224d7b6fa4b39ba76",
+    "data/20298018/score/stdout.log": "e4a79e5cd19dc9c9c487aefa6376248f9006935927cc5ac72403f2bf61a79f25",
+    "data/20298018/score/stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "data/20298018/equity_charge/panel.json": "7a3dfc05e9673ce75bb565162e6bb75a3c70b2652b3f9132f282c807b2860a90",
+    "data/20298018/equity_charge/turns.jsonl": "5673e2f25e0157fb5f9ab7d1faae0961cf63423a490419e66d3ab577dd3bf219",
+    "data/20298018/equity_charge/helper_trace.jsonl": "12cfb296646922acc1eaeed56121d92e2f2654b50e5faf1c1f7a8c938661893c",
+    "data/20298018/equity_charge/process_record.json": "cedb3a70dbb86f15e926b7722f45606e4e57b81241ccd3d4dd2a70cbca902121",
+    "data/20298018/equity_charge/command.json": "467913256b2819f34fa862c1624a85f64cc459844d06be9ad1faf8c5c42c3d5c",
+    "data/20298018/equity_charge/stdout.log": "3a1ce33e3ee7233c6dd720fa1241d42ecda43fbd25997940ed8df746f58dc4d2",
+    "data/20298018/equity_charge/stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "data/20298019/score/panel.json": "64ee3cf0f6e10368cad59b1d478ea5e38d24bcc5ca3027a169c154f7946992a5",
+    "data/20298019/score/turns.jsonl": "d4f309cccbd328053b73211ec0f31f8ca9a24295107519e89913e2e24cec387d",
+    "data/20298019/score/helper_trace.jsonl": "ef74058bd3e204afcc9de114574e1a4c2118ae98fcf602067666230c182f5859",
+    "data/20298019/score/process_record.json": "a767ab6b1021a841ddb44b55f2666f27cb5a96705326abaa4c7cc82d95b738ca",
+    "data/20298019/score/command.json": "a163fc232079ebca810ddbd294a0e4810c5ddaa5a1b6dbef4d1da6dc6e0938e5",
+    "data/20298019/score/stdout.log": "ba53d2c1350601e729f2c6af14ec3950044279115a8506c5b75f8900666b3539",
+    "data/20298019/score/stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "data/20298019/equity_charge/panel.json": "1df218f1c9123ac0664dc868af81b2621658cf95129ca59544251d6fb3d32c84",
+    "data/20298019/equity_charge/turns.jsonl": "2bb051e57a657d815095fdd0a2e206eb7cf88f341382c23801acddaafa952427",
+    "data/20298019/equity_charge/helper_trace.jsonl": "f18a93a457c5250fa6dd6444498920270bca5ac0df1d2a824dee6d4b28f815e8",
+    "data/20298019/equity_charge/process_record.json": "ceef1dff17bdfc195264ebc1bf62c1db02742a89c7a010b0b5f759a3006acaf2",
+    "data/20298019/equity_charge/command.json": "902ef27f4931bab21a4bf9d849559bf15161d0edec3e37f0484eec6814b9853f",
+    "data/20298019/equity_charge/stdout.log": "dd4ff8b86155ff09d87236d889c84b0f2431b4f88eeef710dc09975568c36263",
+    "data/20298019/equity_charge/stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "data/20298020/score/panel.json": "96ac887d1e3cc4de2455ed2c3404d88254565a2db38d7ce6a327742bb1a90dfd",
+    "data/20298020/score/turns.jsonl": "b1552a9c4d43691bd242b55b1830e27c88a923ef76fe9cdd5b9d1424ba82fea8",
+    "data/20298020/score/helper_trace.jsonl": "15c6ba282d3d78ab0335844e3dcc45d502c18f940dc2d89bf75eb48b1ea89331",
+    "data/20298020/score/process_record.json": "9c1434bf088114f9b5704b0596643c7c99cc4311128d1d148d39adcd87915918",
+    "data/20298020/score/command.json": "b0565a80d03aef1e4d59c5863f51b8cf776386b45e4e56cbfd520e2f044f8d4b",
+    "data/20298020/score/stdout.log": "69615200d35bec18bcccbb5be96bfd92e6060756e68015a62192055022c718b2",
+    "data/20298020/score/stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "data/20298020/equity_charge/panel.json": "5c89c124c103d05076519f0ebbaa93716b8f8a3304536c8a49384164a2fbe4f9",
+    "data/20298020/equity_charge/turns.jsonl": "c3247e8c19a8c6333e3516952b77eed55d3224b84c76eab50109956eb2e45932",
+    "data/20298020/equity_charge/helper_trace.jsonl": "7f5b49c65fc92aa5437105fe9678853b5b1653e7aabb252fa3f0b564c319a443",
+    "data/20298020/equity_charge/process_record.json": "ef51a84243c9308ff6bac562b44ee6d48d8bc6c93a06fd257992334119c2affe",
+    "data/20298020/equity_charge/command.json": "e7198baa8a030f692cc8f1f50851fec8a2c591a0808b5ad10639d43160471ff0",
+    "data/20298020/equity_charge/stdout.log": "c7536ec8fd71d9d782ab1e53472f1689984ee6c726ff53bd436e01ccf80d6cc2",
+    "data/20298020/equity_charge/stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}
