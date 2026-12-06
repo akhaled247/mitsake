@@ -1,0 +1,29 @@
+Traceback (most recent call last):
+  File "/workspace/mitsake/mitsake/scrabble_engine/macondo_client.py", line 284, in derive_macondo_bot_seed
+    master = bytes.fromhex(master_seed)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: non-hexadecimal number found in fromhex() arg at position 11
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/workspace/mitsake/mitsake/scripts/ex043_macondo_panel.py", line 720, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/workspace/mitsake/mitsake/scripts/ex043_macondo_panel.py", line 522, in main
+    row = play_search_vs_macondo(
+          ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/mitsake/mitsake/scrabble_engine/macondo_match.py", line 374, in play_search_vs_macondo
+    play_match(
+  File "/workspace/mitsake/mitsake/scrabble_engine/game.py", line 405, in play_match
+    move = agent.choose(public_view_before or game.public_view())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/mitsake/mitsake/scrabble_engine/macondo_match.py", line 446, in choose
+    candidates = macondo_bot_play(
+                 ^^^^^^^^^^^^^^^^^
+  File "/workspace/mitsake/mitsake/scrabble_engine/macondo_client.py", line 461, in macondo_bot_play
+    env["MACONDO_BOT_SEED"] = derive_macondo_bot_seed(master_seed, cgp)
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/mitsake/mitsake/scrabble_engine/macondo_client.py", line 286, in derive_macondo_bot_seed
+    raise ValueError("MACONDO_BOT_MASTER_SEED must be 64 hexadecimal characters") from exc
+ValueError: MACONDO_BOT_MASTER_SEED must be 64 hexadecimal characters

@@ -1,0 +1,88 @@
+--- mitsake/scrabble_native/src/search.rs
++++ mitsake/scrabble_native/src/search.rs
+@@ -2361,6 +2361,7 @@
+             elapsed.set(elapsed.get() + setup_started.elapsed().as_secs_f64() * 1000.0)
+         });
+     }
++    let mut opponent_retained_leave = 0.0;
+     let mut effective_depth = depth;
+     let mut ply = 0;
+     while ply < effective_depth {
+@@ -2527,6 +2528,12 @@
+                     BINGO_QUIESCENCE_EXTENSIONS.with(|count| count.set(count.get() + 1));
+                 }
+             }
++            // Leave tables value retained tiles, not the newly refilled rack.
++            // Save the latest opponent leave before its draw, matching our
++            // own pre-refill leave at the end of the continuation horizon.
++            if inner_charge_opp {
++                opponent_retained_leave = rack_counts_to_leave(&opp_counts);
++            }
+             let opp_total: usize = opp_counts.iter().map(|&c| c as usize).sum();
+             let remaining = bag_total(bag_scratch);
+             if opp_total < RACK_SIZE && remaining > 0 {
+@@ -2671,14 +2678,9 @@
+             return Ok((0.0, false, rng));
+         }
+     }
+-    // EX-206: in charge mode subtract the opponent's post-draw rack at the horizon
+-    // (Macondo-style leave correction); terminal own-leave from our final rack.
+-    let opp_rack_value = if inner_charge_opp {
+-        rack_counts_to_leave(&opp_counts)
+-    } else {
+-        0.0
+-    };
+-    let value = value + rack_counts_to_leave(&our_counts) - opp_rack_value;
++    // Charge only the opponent's last retained leave. A post-draw seven-tile
++    // rack is outside the KLV leave table's supported domain.
++    let value = value + rack_counts_to_leave(&our_counts) - opponent_retained_leave;
+     Ok((value, true, rng))
+ }
+ 
+@@ -11142,6 +11144,46 @@
+     }
+ 
+     #[test]
++    fn opponent_leave_charge_uses_retained_tiles_not_refill() {
++        Python::initialize();
++        Python::attach(|py| {
++            let trie = test_trie(&["AT", "ATE"]);
++            let before = [0u8; CELLS];
++            let root = ScoredPlacement {
++                score: 4, main_word: "AT".into(), words: vec!["AT".into()],
++                row: 7, col: 7, horizontal: true,
++                placements: vec![(7, 7, 0, false), (7, 8, 19, false)],
++            };
++            let after = apply_placements(&before, &root.placements);
++            let masks = pack_cross_masks(&after, &trie);
++            let own = rack_counts_from_tokens(&["A".into(), "T".into(), "S".into()]);
++            let sampled = vec!["E".to_string(), "S".to_string()];
++            let expected_charge = super::rack_counts_to_leave(
++                &rack_counts_from_tokens(&["S".into()])
++            );
++            assert_ne!(expected_charge, 0.0);
++            for refill_face in ["B", "Z"] {
++                let unseen = vec![("E".into(), 1), ("S".into(), 1), (refill_face.into(), 6)];
++                let draws = vec![refill_face.to_string(); 6];
++                let evaluate = |charge| {
++                    depth2_trial_value(
++                        py, &after, &root, &own, &unseen, &mut Vec::new(), 6,
++                        &sampled, Some(&draws), false, charge, 0, 2,
++                        0, 10.0, false, Instant::now(), f64::INFINITY,
++                        py.None(), &masks, &trie,
++                    ).unwrap()
++                };
++                let (uncharged, complete, _) = evaluate(false);
++                assert!(complete);
++                let (charged, complete, _) = evaluate(true);
++                assert!(complete);
++                assert!((uncharged - charged - expected_charge).abs() < 1e-9,
++                    "opponent's retained S must be charged before {refill_face} refill");
++            }
++        });
++    }
++
++    #[test]
+     fn depth2_trial_value_matches_with_incremental_masks_enabled() {
+         Python::initialize();
+         Python::attach(|py| {

@@ -1,0 +1,9 @@
+# M-934 position-audit results
+
+The preregistered M934 fixed-world audit completed both arms with matching imported binary hashes, exact four-root support, eight shared worlds per state, finite values, and ten paired states. Raw per-root/per-world values are in `baseline-raw.json` and `treatment-raw.json`; the derived data are in `position_analysis.json`.
+
+Across the ten public M916 states, the mean treatment-minus-baseline candidate utility change was **−3.58 points** when each of the five source-game seeds received equal weight. The five seed-cluster means were −5.53, −3.40, −7.47, +6.99, and −8.51. A descriptive two-sided 95% t interval across those five clusters is **[−11.31, +4.15]**. The best mean-valued root among the four tested static-KLV candidates changed in **5/10 states**. Individual root/world changes ranged from −112.78 to +93.23, showing substantial world dependence.
+
+These are repeated hidden-rack scenarios on two states per reused M916 game seed. The interval has only five clusters and is not a strength estimate. No ground-truth continuation or game outcome was used. A negative mean utility shift does not imply the correction is harmful: the diagnostic has no oracle that says which rollout trajectory better predicts play. The result shows that the transition defect materially changes some rollout values and root rankings, so the correction should be retained for rules fidelity and evaluated prospectively before any strategic claim. No runtime comparison was made.
+
+The binaries and input-selection protocol are frozen in `position_freeze.json`, with the pre-value fixture definition in `position_preregistration.md`. The baseline is the M932 corrected binary before M934; the treatment is the release binary with the refill-order correction. Their hashes are `a2b7cde91e7204adbaede734fde0b38c6d18ca860ee54acef91b196d476d9ce3` and `51da85e6f92cd3ada77a3066caac47addfd4fe13a0e5ed5530512c4537177894`.

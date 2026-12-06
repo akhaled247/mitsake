@@ -1,0 +1,13 @@
+# M-932 mechanism and default-path parity pass
+
+Five realistic public states (one per M916 source seed), three deterministic paired repetitions, two evaluation modes, two isolated release builds. Every candidate completed exactly eight trials with finite means and no fallback or cap; candidate supports and visits matched across builds.
+
+The default score-only path had identical candidate means and selected root in every paired run. The corrected equity_charge path changed all candidate means in each fixture (candidate counts 24,24,14,18,16), with maximum absolute mean shifts 8.956,7.851,5.420,8.408,10.136 points. It changed the selected root in two of five fixtures. All three repetitions reproduced those same numerical outputs; repetitions are not new independent positions.
+
+This passes the registered mechanism/no-regression gate. It provides no oracle that the new selections are better and no strength or promotion evidence. Inputs are reused M916 public trajectories; M916's historical parallel-selector defect invalidates its competitive conclusions, but these public board/rack observations are still legal diagnostic inputs. No old game outcome was used as a label for selecting corrected moves.
+
+Pooled whole-decision medians were 0.43515 seconds baseline and 0.44275 seconds corrected across both evaluation modes. These are descriptive values from three repeats on reused positions, not a matched speedup estimate or runtime superiority claim. The candidate does not establish lower thinking time.
+
+Build integrity: an initial shared Cargo target directory reused the historical artifact for the corrected manifest. This was detected by identical binary hashes before source/binary freeze and any candidate-value collection. Corrected was rebuilt in a separate target directory. Distinct binaries were required before scoring; workers verified their imported binary hash. Missing parity module files in the isolated source copy were also repaired before successful builds/freeze. Both test builds remain uninstalled. Full recursive source hashes, assets, Python sources, fixtures, input logs and both binaries are frozen in freeze.json; all candidate values/work/timing are in raw.json. No lexicon assets or binaries were published.
+
+Next stage: a new preregistered matched game screen or independent higher-budget position-reference diagnostic on fresh seeds. Preserve the historical EX206 binary/semantics when discussing those results; do not pool the corrected model with EX206. Keep default flags unchanged until a genuinely strength-bearing gate passes. Parallel integration requires separate serial/parallel fixed-world parity for the corrected charge; current pure parallel path does not implement this mode.

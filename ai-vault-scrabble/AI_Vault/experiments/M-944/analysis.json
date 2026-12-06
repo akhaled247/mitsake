@@ -1,0 +1,35 @@
+{
+  "experiment_id": "M-944",
+  "status": "INTEGRITY_PASS_ANALYZED",
+  "scope": "fresh Greedy self-play, actual opponent rack as one common fixed world, production legacy depth-2 path; diagnostic only",
+  "integrity": {
+    "states": 34,
+    "legal_action_rows": 25614,
+    "outplay_rows": 118,
+    "terminal_oracle_exact": 118,
+    "nonoutplay_rows": 25496,
+    "nonoutplay_unchanged": 25496
+  },
+  "paired_seed_cluster_outplay_choice_rate_delta": {
+    "n_seed_clusters": 34,
+    "mean_treatment_minus_control": 0.5588235294117647,
+    "ci95_t": [
+      0.38297145220654905,
+      0.7346756066169804
+    ],
+    "confidence": 0.95
+  },
+  "outplay_choice_rate": {
+    "n_states": 34,
+    "control": 0.14705882352941177,
+    "treatment": 0.7058823529411765
+  },
+  "best_action_disagreement_rate": 0.5588235294117647,
+  "evaluation_wall_seconds": {
+    "control_fix_disabled": 14.947618585996679,
+    "treatment_fix_enabled": 15.014120096002443,
+    "ratio_treatment_over_control": 1.0044489702237964,
+    "note": "diagnostic native evaluation only; not complete-game thinking time"
+  },
+  "promotion_authorized": false
+}

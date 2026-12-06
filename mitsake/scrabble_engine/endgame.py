@@ -159,6 +159,7 @@ def solve_exact(
             value = _utility(state, root_player)
             table[key] = value
             return value
+        alpha_original, beta_original = alpha, beta
         actions = _legal_actions(state)
         if not actions:
             actions = [pass_move()]
@@ -182,7 +183,11 @@ def solve_exact(
                 beta = min(beta, best)
                 if alpha >= beta:
                     break
-        table[key] = best
+        # Fail-low and fail-high results are bounds, not exact utilities.
+        # Keep the public memo contract (integer exact values) by caching
+        # only results strictly inside the original search window.
+        if alpha_original < best < beta_original:
+            table[key] = best
         return best
 
     actions = _legal_actions(game)

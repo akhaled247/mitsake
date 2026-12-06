@@ -1,0 +1,73 @@
+{
+  "experiment_id": "M-924-equity-stack-leave",
+  "git_head": "3619ba702cafc1f6a00b15b9cd88b4807a7227dc",
+  "files_sha256": {
+    "mitsake/scrabble_native/src/evaluate.rs": "9f1fdac69e36c288d8ad7436afa0090b6a7ff5312f79f8889958e317ab749806",
+    "mitsake/scrabble_native/src/rules.rs": "225fc30ae461827f60db2c9e54384448be07cdbd20b14b06aae1bc91f550ab35",
+    "mitsake/scrabble_native/src/klv2.rs": "0899fad91d36707ccf5907192442c1bb0b94f828caa443acec4a9cedf7b49c4a",
+    "mitsake/scrabble_native/src/lib.rs": "fe63395a0c37e02b6aec322f9418062676c86d5eafb1662ca295864b9b9f95be",
+    "mitsake/scrabble_native/src/search.rs": "2602f2341a6b2c2c6b58a3f8cdec12a16c4f9895263970574c219d4a1eb93af5",
+    "mitsake/scrabble_native/Cargo.toml": "9278dacbf7e4e50370685430d652889b3e66bb4b9f2034a6909e2ec03125c476",
+    "mitsake/scrabble_native/Cargo.lock": "56331b9f3330f53bb928de99967b68c6b67ceec335e90e8da6ed4617b85f5c44",
+    "mitsake/pyproject.toml": "41c6379f3d16585bc0181850ed36b9b39c160251e55464debffe360973da23c9",
+    "mitsake/scripts/ex043_macondo_panel.py": "7e449fdf94661bfaa51b9520d98799276db8f3d9b8e0c71e2f408cfab7750883",
+    "mitsake/scripts/m924_equity_stack_leave_replication.py": "e0b5f5d20efd366314a37b405efb280fafcfb4cfc511315ea6236ad64de8a76c",
+    "ai-vault-scrabble/AI_Vault/experiments/M-924_equity_stack_leave_preregistration.md": "c0ac8d3437f00660f402ad2a884effa74faf806666bd123626c8f9357466e6de",
+    "ai-vault-scrabble/AI_Vault/experiments/M-924_seed_reservation.json": "843bce945806e5dab3057c353b7cb49a268e7630bb9143c2ff7868ab62e11ec7",
+    "ai-vault-scrabble/AI_Vault/experiments/M-924_master_seed.txt": "59977d35bc25eda75ea8b115c091b746e89f02de2c0d93c01e973f8f93b62ca9",
+    "docs/plan/benchmark-seeds.md": "c95287e9782458ede5cee5e9bf7e7a8fc28ee6b2045bf21a2959e7770dafedc6",
+    ".tools/m924-baseline/scrabble_native.cpython-312-x86_64-linux-gnu.so": "67aa0531d46cd5e04f795dde75e5b302ccb6ef6ebc7d3943e6fdf558d9d1a395",
+    ".tools/m924-treatment/scrabble_native.cpython-312-x86_64-linux-gnu.so": "8bd3ee56cd46e98e3b520050dbf44bd029d1ee022274e63087117987bdab7c1c",
+    "mitsake/lexicons/nwl23.txt": "5254d44586c3af6a8530427b14ef0251af5aa47906ce32a45e4c229261b1456b",
+    ".tools/macondo-v0.13.9/data/lexica/gaddag/NWL23.klv2": "37dea945c29c3773eb4cd5a4117f3d3256c8b548cd3bf3b5ce8a219cb5e0a3fa",
+    ".tools/macondo-v0.13.9/macondo": "f4dc3f9b834d6c61520d4b4eea9b660710149d212716b1c1923971334c207a5a",
+    ".tools/macondo-cgp-bot-linux": "7074cd76654cf7e09a376031e849fbce7604ed58503e758005ca93b7c48bf616"
+  },
+  "runtime": {
+    "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "machine": "x86_64",
+    "logical_cpus": 5,
+    "physical_cpus": 5,
+    "memory_bytes": 35743723520
+  },
+  "lexicon_words": 196601,
+  "baseline_extension_sha256": "67aa0531d46cd5e04f795dde75e5b302ccb6ef6ebc7d3943e6fdf558d9d1a395",
+  "treatment_extension_sha256": "8bd3ee56cd46e98e3b520050dbf44bd029d1ee022274e63087117987bdab7c1c",
+  "seeds": [
+    20297891,
+    20297892,
+    20297893,
+    20297894,
+    20297895,
+    20297896,
+    20297897,
+    20297898,
+    20297899,
+    20297900,
+    20297901,
+    20297902,
+    20297903,
+    20297904,
+    20297905,
+    20297906,
+    20297907,
+    20297908,
+    20297909,
+    20297910
+  ],
+  "arms": {
+    "baseline": "pre-change binary",
+    "treatment": "stack-backed leave binary"
+  },
+  "threads": {
+    "native": 4,
+    "macondo": 4
+  },
+  "limits_seconds": {
+    "arm": 36000,
+    "total": 57600
+  },
+  "preregistration_sha256": "c0ac8d3437f00660f402ad2a884effa74faf806666bd123626c8f9357466e6de",
+  "master_seed_sha256": "59977d35bc25eda75ea8b115c091b746e89f02de2c0d93c01e973f8f93b62ca9"
+}

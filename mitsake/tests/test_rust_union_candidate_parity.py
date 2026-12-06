@@ -336,6 +336,16 @@ def test_union_rank_parity_for_top_two_24_root_pool():
     assert len(set(keys[:24])) == 24
 
 
+def test_union_rank_parity_for_top_two_12_root_pool_caps_support_at_24():
+    lexicon = get_cached_lexicon(str(default_lexicon_path()))
+    opening = Game.load(str(OPENING), lexicon)
+    keys = _rank_keys(
+        opening.public_view(0), candidates=12, candidate_pool="equity_score_union"
+    )
+    assert 12 <= len(keys) <= 24
+    assert len(set(keys)) == len(keys)
+
+
 def test_strategic_abstraction_rank_parity_and_anchor_coverage():
     lexicon = get_cached_lexicon(str(default_lexicon_path()))
     opening = Game.load(str(OPENING), lexicon)

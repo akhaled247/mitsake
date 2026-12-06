@@ -1,0 +1,25 @@
+Traceback (most recent call last):
+  File "/workspace/mitsake/mitsake/scripts/m955_panel_launcher.py", line 28, in <module>
+    main()
+  File "/workspace/mitsake/mitsake/scripts/m955_panel_launcher.py", line 24, in main
+    runpy.run_path(panel, run_name="__main__")
+  File "<frozen runpy>", line 287, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "/workspace/mitsake/mitsake/scripts/ex043_macondo_panel.py", line 746, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/workspace/mitsake/mitsake/scripts/ex043_macondo_panel.py", line 542, in main
+    row = play_search_vs_macondo(
+          ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/mitsake/mitsake/scrabble_engine/macondo_match.py", line 397, in play_search_vs_macondo
+    play_match(
+  File "/workspace/mitsake/mitsake/scrabble_engine/game.py", line 405, in play_match
+    move = agent.choose(public_view_before or game.public_view())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/mitsake/mitsake/scrabble_engine/macondo_match.py", line 469, in choose
+    candidates = macondo_bot_play(
+                 ^^^^^^^^^^^^^^^^^
+  File "/workspace/mitsake/mitsake/scrabble_engine/macondo_client.py", line 487, in macondo_bot_play
+    raise RuntimeError(_subprocess_failure_message(result, cwd=macondo_data_dir))
+RuntimeError: Macondo subprocess exited with code 1; cwd=/workspace/mitsake/.tools/macondo-v0.13.9; command='/workspace/mitsake/.tools/macondo-cgp-bot-linux'; stdout_tail=''; stderr_tail='{"level":"error","error":"Config File \\"config\\" Not Found in \\"[/home/agent/.config/macondo]\\"","time":"2026-12-06T01:37:46Z","message":"no config file found; falling back to environment variables"}\n{"level":"error","error":"stat : no such file or directory","time":"2026-12-06T01:37:46Z","message":"error-checking-for-datapath"}\nmacondo-cgp-bot: lexicon NWL23: NWL23.kwg: no such lexicon data file is published\n'

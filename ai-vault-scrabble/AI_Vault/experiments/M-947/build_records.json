@@ -1,0 +1,15 @@
+{
+  "build_command": "PATH=/tmp/mitsake-rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin:$PATH RUSTUP_HOME=/tmp/mitsake-rustup CARGO_HOME=/tmp/mitsake-cargo /workspace/mitsake/.venv/bin/python -m maturin develop --release",
+  "control": {
+    "extension_sha256": "4e795d377d337361b60801a432cb8469e8ecbd678ba068a9cfb53fea897963e7",
+    "source_before_build_sha256_observed_in_build_command": true,
+    "source_sha256_before_build": "bc67345095a1b45227bf9faa2b300860a824bac5db3d4fc2e25a0f594c894e1d"
+  },
+  "experiment_id": "M-947",
+  "timing_runner_metadata_note": "The control benchmark JSON runner recorded the mutable checkout search.rs hash, which by timing time had been restored to treatment source. Binary hashes and pre-build source hashes were separately frozen and match the preregistered arms; this metadata discrepancy is corrected here and disclosed in results.",
+  "treatment": {
+    "extension_sha256": "2615c6f2db9ae0159a31ae355872e23dc5396aae847d11d5cc5171bcece972f9",
+    "source_sha256_before_build": "7fbb2e9814012c65789a6b44097bf689ac88c283621f15e40aec244a6599b561",
+    "source_sha256_recorded_from_treatment_checkout_before_build": true
+  }
+}

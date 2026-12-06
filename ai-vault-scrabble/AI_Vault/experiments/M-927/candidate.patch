@@ -1,0 +1,248 @@
+diff --git a/mitsake/scrabble_native/src/movegen.rs b/mitsake/scrabble_native/src/movegen.rs
+index 888864e..6737f8b 100644
+--- a/mitsake/scrabble_native/src/movegen.rs
++++ b/mitsake/scrabble_native/src/movegen.rs
+@@ -34,18 +34,75 @@ pub struct StreamingPlaysResult {
+     pub generated: usize,
+ }
+ 
++/// Compact membership set for the at-most-225 cells on a Scrabble board.
++/// Anchor lookup is on the move-generation hot path; four words avoid hashing
++/// and heap allocation while preserving exact membership semantics.
++#[derive(Clone, Debug, Default, PartialEq, Eq)]
++struct AnchorSet([u64; 4]);
++
++impl AnchorSet {
++    #[inline]
++    fn bit(row: usize, col: usize) -> (usize, u64) {
++        debug_assert!(row < BOARD_SIZE && col < BOARD_SIZE);
++        let index = row * BOARD_SIZE + col;
++        (index / 64, 1u64 << (index % 64))
++    }
++
++    #[inline]
++    fn contains(&self, coord: &(usize, usize)) -> bool {
++        let (word, bit) = Self::bit(coord.0, coord.1);
++        self.0[word] & bit != 0
++    }
++
++    #[inline]
++    fn insert(&mut self, coord: (usize, usize)) -> bool {
++        let (word, bit) = Self::bit(coord.0, coord.1);
++        let was_present = self.0[word] & bit != 0;
++        self.0[word] |= bit;
++        !was_present
++    }
++
++    #[inline]
++    fn remove(&mut self, coord: &(usize, usize)) -> bool {
++        let (word, bit) = Self::bit(coord.0, coord.1);
++        let was_present = self.0[word] & bit != 0;
++        self.0[word] &= !bit;
++        was_present
++    }
++
++    #[inline]
++    fn clear(&mut self) {
++        self.0 = [0; 4];
++    }
++
++    #[inline]
++    fn is_empty(&self) -> bool {
++        self.0.iter().all(|&word| word == 0)
++    }
++}
++
++impl FromIterator<(usize, usize)> for AnchorSet {
++    fn from_iter<I: IntoIterator<Item = (usize, usize)>>(iter: I) -> Self {
++        let mut set = Self::default();
++        for coord in iter {
++            set.insert(coord);
++        }
++        set
++    }
++}
++
+ /// Immutable board-only data used by move generation. A depth-2 search asks for
+ /// replies on the same post-root board with many different racks, so anchors
+ /// and per-lane anchor indexes can be shared across those calls.
+ pub struct MovegenBoardContext {
+     board: [u8; CELLS],
+-    anchor_set: std::collections::HashSet<(usize, usize)>,
++    anchor_set: AnchorSet,
+     lane_anchor_indexes: Vec<Vec<usize>>,
+ }
+ 
+ impl MovegenBoardContext {
+     pub fn new(board: &[u8; CELLS]) -> Self {
+-        let anchor_set: std::collections::HashSet<(usize, usize)> =
++        let anchor_set: AnchorSet =
+             anchors(board).into_iter().collect();
+         let mut lane_anchor_indexes = vec![Vec::new(); 2 * BOARD_SIZE];
+         for (direction_index, horizontal) in [true, false].into_iter().enumerate() {
+@@ -376,7 +433,7 @@ pub fn generate_plays_max_score(
+             count: 0,
+         };
+     }
+-    let anchor_set: std::collections::HashSet<(usize, usize)> = anchor_set.into_iter().collect();
++    let anchor_set: AnchorSet = anchor_set.into_iter().collect();
+     let mut acc = ScanAcc {
+         running_max: 0,
+         running_count: 0,
+@@ -538,6 +595,7 @@ pub fn generate_plays_best(
+ #[cfg(test)]
+ mod movegen_context_tests {
+     use super::{
++        AnchorSet,
+         cache_child_context_after_placements, generate_plays_all, generate_plays_all_parallel,
+         generate_plays_best, generate_plays_best_static_equity, generate_plays_best_with_context,
+         generate_plays_max_score,
+@@ -545,6 +603,31 @@ mod movegen_context_tests {
+         MOVEGEN_TEST_VISIT_BUDGET, MOVEGEN_TEST_VISIT_COUNT,
+     };
+     use crate::board::{pack_cross_masks, BOARD_SIZE, CELLS, CENTER};
++
++    #[test]
++    fn anchor_set_matches_hash_set_for_every_board_cell() {
++        let mut compact = AnchorSet::default();
++        let mut reference = std::collections::HashSet::new();
++        for row in 0..BOARD_SIZE {
++            for col in 0..BOARD_SIZE {
++                if (row * BOARD_SIZE + col) % 3 == 1 {
++                    compact.insert((row, col));
++                    reference.insert((row, col));
++                }
++            }
++        }
++        for row in 0..BOARD_SIZE {
++            for col in 0..BOARD_SIZE {
++                assert_eq!(compact.contains(&(row, col)), reference.contains(&(row, col)));
++            }
++        }
++        compact.remove(&(CENTER, CENTER));
++        reference.remove(&(CENTER, CENTER));
++        assert_eq!(compact.contains(&(CENTER, CENTER)), reference.contains(&(CENTER, CENTER)));
++        compact.clear();
++        reference.clear();
++        assert_eq!(compact.is_empty(), reference.is_empty());
++    }
+     use crate::trie::Trie;
+     use std::cell::Cell;
+     use std::time::Instant;
+@@ -1397,7 +1480,7 @@ pub fn generate_plays_best_with_context(
+ }
+ 
+ struct ShadowLaneTask {
+-    anchors: std::collections::HashSet<(usize, usize)>,
++    anchors: AnchorSet,
+     anchor_indexes: Vec<usize>,
+     horizontal: bool,
+     fixed: usize,
+@@ -1710,7 +1793,7 @@ pub fn generate_plays_best_shadow_audit(
+     let mut all_anchor_bounds = Vec::with_capacity(anchor_list.len() * 2);
+     for horizontal in [true, false] {
+         for fixed in 0..BOARD_SIZE {
+-            let mut lane_anchors = std::collections::HashSet::new();
++            let mut lane_anchors = AnchorSet::default();
+             let mut anchor_indexes: Vec<usize> = Vec::new();
+             for &(row, col) in &anchor_list {
+                 if (horizontal && row != fixed) || (!horizontal && col != fixed) {
+@@ -1877,7 +1960,7 @@ pub fn generate_plays_best_static_equity(
+             count: 0,
+         };
+     }
+-    let anchor_set: std::collections::HashSet<(usize, usize)> = anchor_set.into_iter().collect();
++    let anchor_set: AnchorSet = anchor_set.into_iter().collect();
+     let mut acc = ScanAcc {
+         running_max: 0,
+         running_count: 0,
+@@ -2024,7 +2107,7 @@ pub fn generate_plays_softmax_probability(
+     if anchor_set.is_empty() {
+         return (0.0, 0);
+     }
+-    let anchor_set: std::collections::HashSet<(usize, usize)> = anchor_set.into_iter().collect();
++    let anchor_set: AnchorSet = anchor_set.into_iter().collect();
+     let observed_compact_key = compact_placement_key(observed_key);
+     let mut acc = ScanAcc {
+         running_max: 0,
+@@ -2102,7 +2185,7 @@ pub fn generate_plays_softmax_sample(
+     if anchor_set.is_empty() {
+         return (None, 0);
+     }
+-    let anchor_set: std::collections::HashSet<(usize, usize)> = anchor_set.into_iter().collect();
++    let anchor_set: AnchorSet = anchor_set.into_iter().collect();
+     let mut acc = ScanAcc {
+         running_max: 0,
+         running_count: 0,
+@@ -2176,7 +2259,7 @@ pub fn generate_plays_topk_static_equity(
+     if anchor_set.is_empty() {
+         return Vec::new();
+     }
+-    let anchor_set: std::collections::HashSet<(usize, usize)> = anchor_set.into_iter().collect();
++    let anchor_set: AnchorSet = anchor_set.into_iter().collect();
+     let mut acc = ScanAcc {
+         running_max: 0,
+         running_count: 0,
+@@ -2249,7 +2332,7 @@ pub fn generate_plays_topk_score(
+     if anchor_set.is_empty() {
+         return Vec::new();
+     }
+-    let anchor_set: std::collections::HashSet<(usize, usize)> = anchor_set.into_iter().collect();
++    let anchor_set: AnchorSet = anchor_set.into_iter().collect();
+     let mut acc = ScanAcc {
+         running_max: 0,
+         running_count: 0,
+@@ -2316,7 +2399,7 @@ pub fn generate_plays_all(
+     if anchor_set.is_empty() {
+         return AllPlaysResult { plays: Vec::new() };
+     }
+-    let anchor_set: std::collections::HashSet<(usize, usize)> = anchor_set.into_iter().collect();
++    let anchor_set: AnchorSet = anchor_set.into_iter().collect();
+     let lanes = movegen_lanes(&anchor_set);
+     let mut acc = all_plays_acc();
+     let mut counts = *rack_counts;
+@@ -2351,7 +2434,7 @@ pub fn generate_plays_all_streaming<F>(
+ where
+     F: FnMut(&ScoredPlacement) -> bool,
+ {
+-    let anchor_set: std::collections::HashSet<(usize, usize)> =
++    let anchor_set: AnchorSet =
+         anchors(board).into_iter().collect();
+     if anchor_set.is_empty() {
+         return StreamingPlaysResult {
+@@ -2410,7 +2493,7 @@ pub fn generate_plays_all_parallel(
+     trie: &Trie,
+     workers: usize,
+ ) -> AllPlaysResult {
+-    let anchor_set: std::collections::HashSet<(usize, usize)> =
++    let anchor_set: AnchorSet =
+         anchors(board).into_iter().collect();
+     if anchor_set.is_empty() {
+         return AllPlaysResult { plays: Vec::new() };
+@@ -2501,7 +2584,7 @@ fn all_plays_acc() -> ScanAcc {
+ }
+ 
+ fn movegen_lanes(
+-    anchor_set: &std::collections::HashSet<(usize, usize)>,
++    anchor_set: &AnchorSet,
+ ) -> Vec<(bool, usize, Vec<usize>)> {
+     let mut lanes = Vec::new();
+     for horizontal in [true, false] {
+@@ -2532,7 +2615,7 @@ pub fn generate_bingo_letter_patterns(
+     if anchor_set.is_empty() {
+         return std::collections::BTreeSet::new();
+     }
+-    let anchor_set: std::collections::HashSet<(usize, usize)> = anchor_set.into_iter().collect();
++    let anchor_set: AnchorSet = anchor_set.into_iter().collect();
+     let mut acc = ScanAcc {
+         running_max: 0,
+         running_count: 0,
+@@ -2608,7 +2691,7 @@ fn scan_line(
+     board: &[u8; CELLS],
+     trie: &Trie,
+     counts: &mut [i32; 27],
+-    anchors: &std::collections::HashSet<(usize, usize)>,
++    anchors: &AnchorSet,
+     horizontal: bool,
+     fixed: usize,
+     anchor_indexes: &[usize],

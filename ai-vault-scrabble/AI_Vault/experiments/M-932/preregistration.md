@@ -1,0 +1,9 @@
+# M-932 realistic-position retained-leave mechanism diagnostic
+
+Registered 2026-12-03 America/Chicago before candidate values. Compare isolated release builds from identical native sources except M931's retained-leave correction. All Python sources/assets/native source snapshots and binaries frozen before scoring. Do not install either build.
+
+Use first qualifying public state per source seed from sorted M916 logs: bag_count >=14, both racks nonempty. At most five source seeds. Freeze views and input hashes before values. Reused development positions, not fresh strength confirmation. M925 outcomes remain closed.
+
+Per fixture/implementation evaluate both score and equity_charge modes with fresh SearchAgent instances, seed 932, candidates=12, trials=8, serial rollout depth2, equity_score_union, cap6000ms, diagnostics enabled, exact endgame disabled. Same host/rules/NWL23/KLV2. Alternate implementation order by repetition, three paired repetitions; hard worker cap120s. Every decision must have finite candidate means, eight visits per candidate, no cap or fallback. Fail/record invalid if roots or work differ across builds for the same mode. Score-only candidate utilities and selected roots must be identical. Corrected charge must change at least one candidate mean on at least one fixture to establish exercised effect. Report charge-mode root changes and candidate-value differences without labeling a move better. No minimum rank-change requirement.
+
+Record whole-decision wall and worker CPU, reporting descriptive medians only; three repetitions on reused fixtures do not establish runtime superiority. This is a mechanism/no-regression check, not comparison with independent optimal values, calibrated win probabilities, a strength benchmark or promotion. A passing check permits designing a new matched strength/time screen on fresh game seeds; it does not justify revisiting retired EX206 seeds or pooling their results.

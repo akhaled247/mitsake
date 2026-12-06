@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import os
+import sys
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Final
@@ -177,7 +178,18 @@ def cgp_bot_helper_path(macondo_dir: Path) -> Path:
     override = os.environ.get("MACONDO_CGP_BOT_EXE")
     if override:
         return Path(override).expanduser().resolve()
-    return macondo_dir.parent / "macondo-cgp-bot.exe"
+    helper_dir = macondo_dir.expanduser().resolve().parent
+    windows_helper = helper_dir / "macondo-cgp-bot.exe"
+    linux_helper = helper_dir / "macondo-cgp-bot-linux"
+    if sys.platform.startswith("linux") and linux_helper.is_file():
+        return linux_helper
+    return windows_helper
+
+
+def macondo_shell_executable(macondo_dir: Path) -> Path:
+    """Return the platform-specific Macondo shell executable in its data directory."""
+    filename = "macondo" if sys.platform.startswith("linux") else "macondo.exe"
+    return macondo_dir / filename
 
 
 def require_cgp_bot_helper(macondo_dir: Path) -> Path:
@@ -186,6 +198,8 @@ def require_cgp_bot_helper(macondo_dir: Path) -> Path:
         raise FileNotFoundError(
             f"missing CGP bot helper {path}; build per docs/plan/macondo-cgp-bot.md"
         )
+    if sys.platform.startswith("linux") and not os.access(path, os.X_OK):
+        raise PermissionError(f"CGP bot helper is not executable: {path}")
     return path
 
 

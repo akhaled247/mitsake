@@ -1,0 +1,11 @@
+{
+  "experiment_id": "M-950",
+  "status": "ANALYZER_SERIALIZATION_CORRECTION",
+  "first_analysis_attempt": "All preregistered integrity checks completed successfully and all registered metrics were computed in memory, but Python's JSON encoder failed on a NumPy boolean gate value before analysis.json was written or any summary metrics were printed.",
+  "data_read": true,
+  "summary_output_written_on_first_attempt": false,
+  "correction": "Explicitly cast the three preregistered boolean gate expressions to built-in bool before serialization.",
+  "statistical_calculations_or_thresholds_changed": false,
+  "raw_panel_modified": false,
+  "reanalysis": "Rerun the same deterministic analyzer once after the serialization-only correction; preserve and disclose the first failed attempt."
+}

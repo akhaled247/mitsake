@@ -1,0 +1,21 @@
+Traceback (most recent call last):
+  File "/workspace/mitsake/mitsake/scripts/ex043_macondo_panel.py", line 742, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/workspace/mitsake/mitsake/scripts/ex043_macondo_panel.py", line 540, in main
+    row = play_search_vs_macondo(
+          ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/mitsake/mitsake/scrabble_engine/macondo_match.py", line 393, in play_search_vs_macondo
+    play_match(
+  File "/workspace/mitsake/mitsake/scrabble_engine/game.py", line 405, in play_match
+    move = agent.choose(public_view_before or game.public_view())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/mitsake/mitsake/scrabble_engine/macondo_match.py", line 465, in choose
+    candidates = macondo_bot_play(
+                 ^^^^^^^^^^^^^^^^^
+  File "/workspace/mitsake/mitsake/scrabble_engine/macondo_client.py", line 462, in macondo_bot_play
+    env["MACONDO_BOT_SEED"] = derive_macondo_bot_seed(master_seed, cgp)
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/mitsake/mitsake/scrabble_engine/macondo_client.py", line 289, in derive_macondo_bot_seed
+    raise ValueError("MACONDO_BOT_MASTER_SEED must be 64 hexadecimal characters")
+ValueError: MACONDO_BOT_MASTER_SEED must be 64 hexadecimal characters

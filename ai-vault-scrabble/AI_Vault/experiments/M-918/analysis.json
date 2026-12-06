@@ -1,0 +1,213 @@
+{
+  "experiment_id": "M-918",
+  "clusters": [
+    {
+      "seed": 20297706,
+      "paired_spread_delta": 3,
+      "thinking_time_ratio": 0.656741630028329
+    },
+    {
+      "seed": 20297707,
+      "paired_spread_delta": 40,
+      "thinking_time_ratio": 0.4103330354340008
+    },
+    {
+      "seed": 20297708,
+      "paired_spread_delta": 56,
+      "thinking_time_ratio": 0.28413438926721396
+    },
+    {
+      "seed": 20297709,
+      "paired_spread_delta": 0,
+      "thinking_time_ratio": 0.4234833891094639
+    },
+    {
+      "seed": 20297710,
+      "paired_spread_delta": -12,
+      "thinking_time_ratio": 0.17432610587071432
+    }
+  ],
+  "paired_spread_delta": {
+    "n": 5,
+    "mean": 17.4,
+    "sd": 29.048235746771265,
+    "lower": -18.668148538101512,
+    "upper": 53.46814853810151,
+    "confidence": 0.95,
+    "one_sided": false
+  },
+  "absolute_spread": {
+    "serial_depth2": {
+      "n": 5,
+      "mean": 18.6,
+      "sd": 114.90343772054864,
+      "lower": -124.07146188745364,
+      "upper": 161.27146188745363,
+      "confidence": 0.95,
+      "one_sided": false
+    },
+    "parallel_depth2": {
+      "n": 5,
+      "mean": 36.0,
+      "sd": 107.95832529267949,
+      "lower": -98.04796582229096,
+      "upper": 170.04796582229096,
+      "confidence": 0.95,
+      "one_sided": false
+    }
+  },
+  "score_rate": {
+    "serial_depth2": 0.4,
+    "parallel_depth2": 0.6
+  },
+  "thinking_time_ratio_geomean": 0.3551818195549885,
+  "thinking_time_log_ratio_95_ci": {
+    "n": 5,
+    "mean": -1.0351254528593317,
+    "sd": 0.4964643653267497,
+    "lower": -1.6515673816766379,
+    "upper": -0.41868352404202547,
+    "confidence": 0.95,
+    "one_sided": false
+  },
+  "timing": {
+    "serial_depth2": {
+      "decision_count": 62,
+      "decision_elapsed_ms": {
+        "p50": 565.995,
+        "p90": 1001.195,
+        "p95": 1478.289,
+        "p99": 2059.423,
+        "max": 2455.506
+      },
+      "mean_thinking_wall_ms_per_game": 7945.88794659976,
+      "mean_full_game_wall_seconds": 171.8064370035998,
+      "mean_panel_cpu_seconds_per_game": 12.864,
+      "mean_helper_wall_seconds_per_game": 163.841518747,
+      "mean_helper_cpu_seconds_per_game": 645.8122622
+    },
+    "parallel_depth2": {
+      "decision_count": 60,
+      "decision_elapsed_ms": {
+        "p50": 220.542,
+        "p90": 437.141,
+        "p95": 511.162,
+        "p99": 650.991,
+        "max": 1084.594
+      },
+      "mean_thinking_wall_ms_per_game": 2865.038224799355,
+      "mean_full_game_wall_seconds": 166.7967649729997,
+      "mean_panel_cpu_seconds_per_game": 13.26,
+      "mean_helper_wall_seconds_per_game": 163.9152796362,
+      "mean_helper_cpu_seconds_per_game": 641.6696748
+    }
+  },
+  "thinking_time_ratio_one_sided95_upper": 0.5701813211378527,
+  "summaries": {
+    "serial_depth2": {
+      "spread": 18.6,
+      "thinking_wall_ms": 7945.88794659976,
+      "full_game_wall_seconds": 171.8064370035998,
+      "search_decisions": 12.4,
+      "depth2_trials_full": 1713.6,
+      "depth2_trials_fallback_depth1": 0.0,
+      "depth2_cap_hits": 0.0,
+      "observed_root_visits": 1713.6,
+      "helper_cpu_seconds": 645.8122622,
+      "helper_wall_seconds": 163.841518747,
+      "panel_cpu_seconds": 12.864
+    },
+    "parallel_depth2": {
+      "spread": 36.0,
+      "thinking_wall_ms": 2865.038224799355,
+      "full_game_wall_seconds": 166.7967649729997,
+      "search_decisions": 12.0,
+      "depth2_trials_full": 1628.8,
+      "depth2_trials_fallback_depth1": 0.0,
+      "depth2_cap_hits": 0.0,
+      "observed_root_visits": 1628.8,
+      "helper_cpu_seconds": 641.6696748,
+      "helper_wall_seconds": 163.9152796362,
+      "panel_cpu_seconds": 13.26
+    }
+  },
+  "screen_advance_to_20_game_confirmation": true,
+  "screen_gate": {
+    "time_ratio_geomean_max": 0.95,
+    "spread_delta_point_min": -15,
+    "spread_delta_95_ci_lower_min": -50
+  },
+  "promotion_authorized": false,
+  "raw_sha256": {
+    "data/20297706/serial_depth2/panel.json": "ffdd4788d2c7e9a7bc28dbea1c6cdf10c1b7584bd164f5309d6208214263403d",
+    "data/20297706/serial_depth2/turns.jsonl": "2d92879731801ee46936d7f1a9c987be4f03e4488d6a9e4db39994dced9f8009",
+    "data/20297706/serial_depth2/helper_trace.jsonl": "29b1cc3a15da737cfdb7188a98a16fc1ce501e4a291929f635f5d182d7aee95c",
+    "data/20297706/serial_depth2/process_record.json": "b6b8a5ddbf6f39eb9e9b9552b3d9074fef2fe503407bcd54f4d8daa0a110d1c3",
+    "data/20297706/serial_depth2/command.json": "f6c44207426b3acfee5e7d90622fd1936e44ac1f9da9e4afbc89674508048c7b",
+    "data/20297706/serial_depth2/stdout.log": "429f35922b8359e91451bdd34ae2a0fd5dc536210d571f6d0ee11c17c4250ade",
+    "data/20297706/serial_depth2/stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "data/20297706/parallel_depth2/panel.json": "79a4331f3067f88d3f3a9eb2d8034efbb654873a34d625cd383a64da5a8cd8eb",
+    "data/20297706/parallel_depth2/turns.jsonl": "fe4a845e07d0ff18136a38012f7fc87a785aefdf2f73f98539d211c63bba8d2d",
+    "data/20297706/parallel_depth2/helper_trace.jsonl": "2e148c1bff73d61324eb0a4bfa6011c51a19dfecc076a600d50c2387c7bfa5ed",
+    "data/20297706/parallel_depth2/process_record.json": "8745fea0c83b6a5d37ba88d19e43e6b81c162eaf2895962b72c2ad9681bd312c",
+    "data/20297706/parallel_depth2/command.json": "a622f5a4b303336c81b61f521ff08cf24f7a38d1feae655f880318da22b3146d",
+    "data/20297706/parallel_depth2/stdout.log": "5139f6dcc9458eea083cd28292e418da46595507e4e6b85dc3fd8abd3d56fc12",
+    "data/20297706/parallel_depth2/stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "data/20297707/serial_depth2/panel.json": "270fad8a0c733c58115c08d6ea3901e3c1af1ee7d18aaf3cd8326ce344339781",
+    "data/20297707/serial_depth2/turns.jsonl": "f5261aab9a49f22a16d5cff3e83988076f136a91f78c5ffccd1c389907892f91",
+    "data/20297707/serial_depth2/helper_trace.jsonl": "cd1962072c462dd7c9780b6bb74b06a1408cce70b443f5bb17c344e4998d83b9",
+    "data/20297707/serial_depth2/process_record.json": "cc33115ea16f56dd851f8f2d74d71e48f0d60e944e414d15f1969babd0eab9b1",
+    "data/20297707/serial_depth2/command.json": "5c6201aa4065045e257d9109a3b764e9f2c577cb73620b40202f694c0b5713dc",
+    "data/20297707/serial_depth2/stdout.log": "0eec71d9a5334666a2b7b2ad3c836829fc905cdc8bf48a94fca90ba5426d46e1",
+    "data/20297707/serial_depth2/stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "data/20297707/parallel_depth2/panel.json": "481855197f2a4757331eb70764c552cb57eb7eb79ec4408f77185e61e19b8607",
+    "data/20297707/parallel_depth2/turns.jsonl": "c538588dc3cb54bb89f65d5248604cc993657b35df8974be8ca28d07a83e4bdc",
+    "data/20297707/parallel_depth2/helper_trace.jsonl": "c6c22ee1aee57c9dee0da3f84fd94305bdb2c4a6ebcfe445190edcae95d6aa5b",
+    "data/20297707/parallel_depth2/process_record.json": "bd6aa560a1e03d1186ab6fecae0b086ed11a3bbfbb1e19b3f21085a08916ba4a",
+    "data/20297707/parallel_depth2/command.json": "47e34170599640dccf9bc20f913adb8cb2782d8adc13dcab770d21455027ff24",
+    "data/20297707/parallel_depth2/stdout.log": "a7020b7630486ed061d70e179d18b9b06392e5d8c1a6c516befcf685165a9e0a",
+    "data/20297707/parallel_depth2/stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "data/20297708/serial_depth2/panel.json": "98162c03a7c17ff651221b5707b147af4557b57de1f13cab2718b04ad788a232",
+    "data/20297708/serial_depth2/turns.jsonl": "eca6b299ece419bc98abee5b7a3b253dc3a2a8a24f76d17cc626184dac946a43",
+    "data/20297708/serial_depth2/helper_trace.jsonl": "9c170dae4e0b9cd539de33e733c0638a41a27c6e5b49bb1542ccb8e71de5f114",
+    "data/20297708/serial_depth2/process_record.json": "8b7152b0e650b73f650d960dd630aa8625ed4e44d7254fde6cf3579fe694f48d",
+    "data/20297708/serial_depth2/command.json": "a1d80d94817fa03f31a7bfd42fe7d1d4d160910472e6276befea467e5ae05dbc",
+    "data/20297708/serial_depth2/stdout.log": "200da86e841a0a738de688bf225ab8b7c1704e4009d0ff996bddc6b6f2d66ef9",
+    "data/20297708/serial_depth2/stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "data/20297708/parallel_depth2/panel.json": "2b1ac7d79ecb6386f15be1207eafa17d24dfcf2b14294b667b1ea02c3f58bfdd",
+    "data/20297708/parallel_depth2/turns.jsonl": "3b964b67f0887e271b78bc0aa4753e42c46bd50739551a46e169b85cc9d6e7ab",
+    "data/20297708/parallel_depth2/helper_trace.jsonl": "342bdae19d162dcdcdae1575fa9ecc5a428fc3352647b80469b276c30d850bd4",
+    "data/20297708/parallel_depth2/process_record.json": "4f004256a0db5c557d6ec4d63bbf4219451663d6c7bbb523918d0be11e41bbc7",
+    "data/20297708/parallel_depth2/command.json": "c01726ad3d438d6c7d33a1a8dd9b2653c002993dd9a5e3447b39879f552931a1",
+    "data/20297708/parallel_depth2/stdout.log": "c430a394c34c3cd295a41a37b2b6b00633ca6fd5c50d59897259f9465f93c39c",
+    "data/20297708/parallel_depth2/stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "data/20297709/serial_depth2/panel.json": "495d9fd67b9d001b0509c90c519d8f43fb5b9557770d73399177f0acf6b534e3",
+    "data/20297709/serial_depth2/turns.jsonl": "ec3c756051be32472898c4a15a49362957bf2f01879eff9e497347d7f9547be5",
+    "data/20297709/serial_depth2/helper_trace.jsonl": "27d9e76e3150560e748a095fd705022beacfa545e426026e9729741cbc753467",
+    "data/20297709/serial_depth2/process_record.json": "64ee1a16262d5841a60f9755af93178d3f4950c651014d9039c5e3dc07fcc1fd",
+    "data/20297709/serial_depth2/command.json": "c1a7d03f4f0919f974910a579c9f8bd6bf5a95a7b2777218c9d16cb885ce6cf3",
+    "data/20297709/serial_depth2/stdout.log": "8b7e05649aa6d66bc72e333ff4ff341d58f6a016afaac0df7626328566b43bda",
+    "data/20297709/serial_depth2/stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "data/20297709/parallel_depth2/panel.json": "fab514b7f853132af669cf47438bede3343447d8dee4ea5f49a8ece51162a8b2",
+    "data/20297709/parallel_depth2/turns.jsonl": "7c2c5da3ec548de812a223cbd1e0661e3dd9de304861eeb975ed3eb2a104ae35",
+    "data/20297709/parallel_depth2/helper_trace.jsonl": "73694f547b15883992bde771da870f9f63b7cf7990c6b8b2e26238090f88cafe",
+    "data/20297709/parallel_depth2/process_record.json": "9248a90ca54b096a65262332f36092fe6f524acbbef50b1fb9f33f84a9fd53b8",
+    "data/20297709/parallel_depth2/command.json": "756b94a6f46ec8673ca83f93bb8eb885c56ecd203ee78a9634e9298d8590b164",
+    "data/20297709/parallel_depth2/stdout.log": "0a932d9f7b2d04f61608c0b20acc89d02bc2be5daa7a40e707cc57aba48ba32e",
+    "data/20297709/parallel_depth2/stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "data/20297710/serial_depth2/panel.json": "fac5d1a63657539bc6e393cb0b354c5055d0bdc5502b044484a665c16fb9e3c3",
+    "data/20297710/serial_depth2/turns.jsonl": "e65bd01b186a5e98b75cf0c092b463a08bdf1f2586ede0af90e4347fa1cb9e7c",
+    "data/20297710/serial_depth2/helper_trace.jsonl": "1e4365e6554ebeba8089520ce266a38d248bdd9d973f70c653714b6ea6eeb88f",
+    "data/20297710/serial_depth2/process_record.json": "dc04d967168f90f254a693bc69e15dbe368020cdca776c0989f07d6523dc6805",
+    "data/20297710/serial_depth2/command.json": "f1d980abf4aab38c104a9162e7f5ef5af33222b765e8acdc3f50803fb75e7a7c",
+    "data/20297710/serial_depth2/stdout.log": "716a7a826b39317e2d198ca10bdca6982ab01b05b35033c3cc85e90ea6b50e42",
+    "data/20297710/serial_depth2/stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "data/20297710/parallel_depth2/panel.json": "df22713453bdd4d5ff5b97a779a75e61965fa560782e74a4894cada18024254e",
+    "data/20297710/parallel_depth2/turns.jsonl": "65910ee18007f9f01ba9d191b62afeb642f9614181e9eac58856bf9b194763fe",
+    "data/20297710/parallel_depth2/helper_trace.jsonl": "bc179064454d9602d32f3b192d0f53504708b0df2380d77b8022e6ccce46fd54",
+    "data/20297710/parallel_depth2/process_record.json": "d0e65fe9c05cf5702caf1d683fe38ca08bc097aab99e944c431a2274c4800895",
+    "data/20297710/parallel_depth2/command.json": "2f000a6400733aadc1c1b551df264415aa3ee7d0896e51566df4c2aca474017e",
+    "data/20297710/parallel_depth2/stdout.log": "10df34f2a779396d677df21b1778910ccc1539bd69532a6401972a14fdad4e68",
+    "data/20297710/parallel_depth2/stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

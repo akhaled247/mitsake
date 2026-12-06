@@ -1,8 +1,0 @@
-local macondo = require("macondo")
-macondo.set("lexicon ENABLE1 english")
-local f = assert(io.open(os.getenv("CGP_FILE"), "r"))
-local cgp = f:read("*l")
-f:close()
-macondo.load("cgp " .. cgp)
-local out = macondo.gen("5")
-print("GEN_Q:", string.format("%q", out))

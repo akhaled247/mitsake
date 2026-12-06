@@ -90,7 +90,10 @@ def _search_agent(
     search_depth2_mccfr_rack_response: bool = False,
     search_depth2_ismcts_rack_response: bool = False,
     search_depth2_movegen_context_cache: bool = False,
+    search_depth2_symmetric_root_support: bool = False,
     search_gumbel_root_policy_improvement: bool = False,
+    search_cached_equity_rank_keys: bool = True,
+    decision_trace: bool = False,
 ) -> SearchAgent:
     return SearchAgent(
         seed=game_seed,
@@ -151,7 +154,10 @@ def _search_agent(
         search_depth2_mccfr_rack_response=search_depth2_mccfr_rack_response,
         search_depth2_ismcts_rack_response=search_depth2_ismcts_rack_response,
         search_depth2_movegen_context_cache=search_depth2_movegen_context_cache,
+        search_depth2_symmetric_root_support=search_depth2_symmetric_root_support,
         search_gumbel_root_policy_improvement=search_gumbel_root_policy_improvement,
+        search_cached_equity_rank_keys=search_cached_equity_rank_keys,
+        decision_trace=decision_trace,
         total_decision_deadline_ms=total_decision_deadline_ms,
         search_cooperative_movegen_deadline=cooperative_movegen_deadline,
         search_decision_deadline_reserve_ms=decision_deadline_reserve_ms,
@@ -229,7 +235,10 @@ def play_search_vs_macondo(
     search_depth2_mccfr_rack_response: bool = False,
     search_depth2_ismcts_rack_response: bool = False,
     search_depth2_movegen_context_cache: bool = False,
+    search_depth2_symmetric_root_support: bool = False,
     search_gumbel_root_policy_improvement: bool = False,
+    search_cached_equity_rank_keys: bool = True,
+    search_decision_diagnostics: bool = False,
     turn_observer: Callable[[dict], None] | None = None,
     turn_observer_capture_search_rack: bool = False,
     turn_observer_capture_macondo_rack: bool = False,
@@ -320,7 +329,10 @@ def play_search_vs_macondo(
         search_depth2_mccfr_rack_response=search_depth2_mccfr_rack_response,
         search_depth2_ismcts_rack_response=search_depth2_ismcts_rack_response,
         search_depth2_movegen_context_cache=search_depth2_movegen_context_cache,
+        search_depth2_symmetric_root_support=search_depth2_symmetric_root_support,
         search_gumbel_root_policy_improvement=search_gumbel_root_policy_improvement,
+        search_cached_equity_rank_keys=search_cached_equity_rank_keys,
+        decision_trace=search_decision_diagnostics,
         cooperative_movegen_deadline=search_cooperative_movegen_deadline,
         decision_deadline_reserve_ms=search_decision_deadline_reserve_ms,
         total_decision_deadline_ms=total_decision_deadline_ms,
@@ -366,6 +378,17 @@ def play_search_vs_macondo(
                     {"m695_policy_stats": dict(search.last_m695_stats)}
                     if event["player"] == search_seat
                     and getattr(search, "last_m695_stats", None)
+                    else {}
+                ),
+                **(
+                    {
+                        "search_decision_diagnostics": search.last_decision_diagnostics,
+                        "search_decision_trace": (
+                            search.last_decision_trace.to_dict()
+                            if search.last_decision_trace is not None else None
+                        ),
+                    }
+                    if event["player"] == search_seat and search_decision_diagnostics
                     else {}
                 ),
             }

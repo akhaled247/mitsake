@@ -9,6 +9,7 @@ from scrabble_engine.game import Game
 from scrabble_engine.lexicon import default_lexicon_path, get_cached_lexicon
 from scrabble_engine.macondo_client import (
     derive_macondo_bot_seed,
+    default_cgp_bot_exe,
     macondo_hasty_play,
     macondo_bot_play,
     normalize_bot_short_description,
@@ -21,6 +22,7 @@ from scrabble_engine.macondo_opponents import (
     cgp_bot_helper_path,
     get_macondo_opponent,
     iter_cgp_bot_opponents,
+    macondo_shell_executable,
     require_cgp_bot_helper,
 )
 
@@ -146,6 +148,51 @@ def test_cgp_bot_helper_path_can_select_seeded_runtime(tmp_path: Path, monkeypat
     assert cgp_bot_helper_path(tmp_path) == helper.resolve()
 
 
+def test_linux_cgp_bot_path_is_selected_when_available(monkeypatch):
+    if sys.platform == "win32":
+        return
+    monkeypatch.delenv("MACONDO_CGP_BOT_EXE", raising=False)
+    linux_helper = ROOT.parent / ".tools" / "macondo-cgp-bot-linux"
+    if not linux_helper.is_file():
+        return
+
+    assert cgp_bot_helper_path(ROOT.parent / ".tools" / "macondo-v0.13.9") == linux_helper
+    assert default_cgp_bot_exe(ROOT.parent) == linux_helper
+
+
+def test_linux_cgp_bot_path_is_not_selected_on_macos(tmp_path: Path, monkeypatch):
+    monkeypatch.setattr(sys, "platform", "darwin")
+    monkeypatch.delenv("MACONDO_CGP_BOT_EXE", raising=False)
+    linux_helper = tmp_path / "macondo-cgp-bot-linux"
+    linux_helper.touch()
+    tools_dir = tmp_path / ".tools"
+    tools_dir.mkdir()
+    (tools_dir / "macondo-cgp-bot-linux").touch()
+
+    assert cgp_bot_helper_path(tmp_path / "macondo-v0.13.9") == tmp_path / "macondo-cgp-bot.exe"
+    assert default_cgp_bot_exe(tmp_path) == tools_dir / "macondo-cgp-bot.exe"
+
+
+def test_macondo_shell_path_uses_linux_binary_on_linux(tmp_path: Path, monkeypatch):
+    monkeypatch.setattr(sys, "platform", "linux")
+    assert macondo_shell_executable(tmp_path) == tmp_path / "macondo"
+
+
+def test_macondo_shell_path_uses_windows_binary_off_linux(tmp_path: Path, monkeypatch):
+    monkeypatch.setattr(sys, "platform", "darwin")
+    assert macondo_shell_executable(tmp_path) == tmp_path / "macondo.exe"
+
+
+def test_relative_macondo_dir_resolves_cgp_helper_to_absolute_path(tmp_path: Path, monkeypatch):
+    monkeypatch.setattr(sys, "platform", "linux")
+    monkeypatch.delenv("MACONDO_CGP_BOT_EXE", raising=False)
+    monkeypatch.chdir(tmp_path)
+    helper = tmp_path / "macondo-cgp-bot-linux"
+    helper.touch()
+
+    assert cgp_bot_helper_path(Path("macondo-v0.13.9")) == helper
+
+
 def test_no_leave_opponent_uses_cgp_bot_oracle():
     spec = get_macondo_opponent("macondo-no-leave")
     assert spec.bot_code == "NO_LEAVE_BOT"
@@ -205,10 +252,24 @@ def test_require_cgp_bot_helper_missing(tmp_path: Path):
         raise AssertionError("expected FileNotFoundError")
 
 
+def test_require_cgp_bot_helper_rejects_non_executable_linux_helper(tmp_path: Path, monkeypatch):
+    monkeypatch.setattr(sys, "platform", "linux")
+    helper = tmp_path / "macondo-cgp-bot-linux"
+    helper.touch()
+    monkeypatch.setenv("MACONDO_CGP_BOT_EXE", str(helper))
+    with patch("scrabble_engine.macondo_opponents.os.access", return_value=False):
+        try:
+            require_cgp_bot_helper(tmp_path / "macondo-v0.13.9")
+        except PermissionError as exc:
+            assert "not executable" in str(exc)
+        else:
+            raise AssertionError("expected PermissionError")
+
+
 def test_ex043_cli_no_leave_missing_helper(tmp_path: Path):
     macondo_dir = tmp_path / "isolated" / "macondo-data"
     macondo_dir.mkdir(parents=True)
-    (macondo_dir / "macondo.exe").write_text("", encoding="utf-8")
+    macondo_shell_executable(macondo_dir).write_text("", encoding="utf-8")
     json_out = tmp_path / "panel.json"
     proc = subprocess.run(
         [
