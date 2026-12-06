@@ -1,0 +1,20 @@
+# Bulk experiment telemetry: keep out of codebase index.
+# Agents may still Read / @ a named path (not .cursorignore).
+
+**/AI_Vault/experiments/**/*.json
+**/AI_Vault/experiments/**/*.jsonl
+**/AI_Vault/experiments/**/*.log
+**/AI_Vault/experiments/**/*.npz
+**/AI_Vault/experiments/**/*.pt
+**/AI_Vault/experiments/**/*.zip
+**/AI_Vault/experiments/**/*.txt
+**/AI_Vault/experiments/**/*.cgp
+**/AI_Vault/experiments/**/*.gcg
+**/AI_Vault/session_checkpoints/**/*.json
+
+docs/context/catalog-files.jsonl
+docs/context/catalog-ids.jsonl
+
+mitsake/scrabble_native/target/
+**/.venv/
+**/__pycache__/

@@ -14,13 +14,13 @@ agent_load: default
 | --- | --- |
 | Max files before first code edit | **6** (including this file) |
 | Max combined markdown (bootstrap) | **~12k chars** — stop when you can name the next task id |
-| Never on bootstrap | `tasks/archive/plan-nwl23-phases-historical.md`, `tasks/archive/todo-nwl23-m118-m204-completed.md`, `COMMS_PROTOCOL.md`, `CURRENT_STATE.md`, `NEXT_ACTIONS.md`, bulk `experiments/*` grep |
+| Never on bootstrap | `tasks/archive/plan-nwl23-phases-historical.md`, `tasks/archive/todo-nwl23-m118-m204-completed.md`, `COMMS_PROTOCOL.md`, `CURRENT_STATE.md`, `NEXT_ACTIONS.md`, bulk `experiments/*` grep, `session_checkpoints/2026-12-05-AGENT_CURRENT-pre-slim.md` |
 
 ## Read order (task track)
 
 When `tasks/todo.md` has `NWL23-MACONDO-ELITE` (or any ACTIVE `LOOP`):
 
-1. **`AGENT_CURRENT.md`** — routing only (~25 lines); checkpoint path
+1. **`AGENT_CURRENT.md`** — routing only (~25 lines); checkpoint path. Optional map: repo-root `AGENTS.md` (auto-loaded by Cursor; do not also paste it)
 2. **This file** — caps + on-demand map (skim once per session)
 3. **`CONSTRAINTS.md`** — floor + pytest gate table
 4. **`tasks/todo.md`** — `LOOP|...` line + **`## Phase … (active)`** section only (ignore `## No open phase` until owner opens a LOOP)
@@ -57,6 +57,9 @@ No ACTIVE initiative in todo → `COMMS_PROTOCOL.md` + `CURRENT_STATE.md` + `NEX
 | Completed task bodies | `tasks/archive/todo-*.md` |
 | Old plan narratives | `tasks/archive/plan-nwl23-phases-historical.md` |
 | Session narrative archive | `session_checkpoints/` (named in `AGENT_CURRENT` only unless tracing history) |
+| Pre-slim routing diary | `session_checkpoints/2026-12-05-AGENT_CURRENT-pre-slim.md` (`agent_load: skip`) |
+| Context map / compaction | `docs/context/README.md`, `docs/plan/ai-context-compaction.md` |
+| Experiment id → path | `docs/context/catalog-ids.jsonl` (grep one id; never bootstrap the whole file) |
 
 ## Frontmatter contract (vault + tasks)
 

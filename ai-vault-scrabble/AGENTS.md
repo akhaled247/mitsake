@@ -1,0 +1,24 @@
+# AGENTS.md (ai-vault-scrabble)
+
+## Navigation
+
+- Up: [`../AGENTS.md`](../AGENTS.md)
+- L0: [`AI_Vault/AGENT_LOAD_RULES.md`](AI_Vault/AGENT_LOAD_RULES.md)
+- Route: [`AI_Vault/AGENT_CURRENT.md`](AI_Vault/AGENT_CURRENT.md)
+
+## Storage ≠ retrieval
+
+Keep experiment bytes on disk. Load one named file when the LOOP or checkpoint points at it.
+
+| Kind | Default |
+| --- | --- |
+| `AI_Vault/experiments/**/*.md` | On-demand (prereg, disposition, results) |
+| `AI_Vault/experiments/**/*.{json,jsonl,log,npz,pt,zip,txt}` | Originals; **index-excluded**; Read only by exact path |
+| `AI_Vault/session_checkpoints/` | One file named in `AGENT_CURRENT.md` |
+| `agent_load: skip` | Never bootstrap |
+
+Do not grep the experiments tree on session start. Catalog: [`../docs/context/README.md`](../docs/context/README.md). Lookup: grep one id in `docs/context/catalog-ids.jsonl`.
+
+## Writes
+
+New bulky dumps: prefer gitignored artifact dirs + a short `results.md` pointer. Do not append diaries onto `AGENT_CURRENT.md`.
