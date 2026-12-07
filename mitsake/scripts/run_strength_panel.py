@@ -44,7 +44,7 @@ def _build_match_eval_cmd(args: argparse.Namespace) -> list[str]:
         "--search-rollout-utility",
         "legacy",
         "--search-rollout-depth",
-        "1",
+        str(args.search_rollout_depth),
     ]
     if args.json_out:
         cmd.extend(["--json-out", str(args.json_out)])
@@ -59,11 +59,18 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         description=(
             "Champion panel: search vs heuristic (6 candidates, 4 trials, "
-            "max_score reply, legacy rollout, depth 1, exact endgame on)."
+            "max_score reply, legacy rollout, --search-rollout-depth default 1, "
+            "exact endgame on)."
         )
     )
     parser.add_argument("--base-seed", type=int, required=True, help="first game seed (game i uses base_seed + i)")
     parser.add_argument("--games", type=int, default=40)
+    parser.add_argument(
+        "--search-rollout-depth",
+        type=int,
+        default=1,
+        help="search rollout depth passed to match_eval (default 1)",
+    )
     parser.add_argument("--json-out", type=Path, default=None)
     parser.add_argument("--overwrite", action="store_true")
     parser.add_argument("--lexicon", default="", help="optional lexicon path (default: engine NWL23)")

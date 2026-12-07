@@ -26,7 +26,7 @@ def test_diagnostic_depth2_bridge_forwards_transition(monkeypatch, transition):
     placement = SimpleNamespace(row=7, col=7, letter="A", is_blank=False)
     view = SimpleNamespace(
         lexicon=object(), board=object(), rack=object(), unseen={"A": 2},
-        consecutive_zeros=0,
+        consecutive_zeros=0, endgame_mode="wespa_double",
     )
     move = SimpleNamespace(placements=[placement])
     value = native_bridge.native_diagnostic_depth2_trial_value(
@@ -53,7 +53,7 @@ def test_diagnostic_depth2_bridge_defaults_to_legal_state(monkeypatch):
     placement = SimpleNamespace(row=7, col=7, letter="A", is_blank=False)
     view = SimpleNamespace(
         lexicon=object(), board=object(), rack=object(), unseen={"A": 2},
-        consecutive_zeros=0,
+        consecutive_zeros=0, endgame_mode="wespa_double",
     )
     move = SimpleNamespace(placements=[placement])
 
@@ -86,7 +86,7 @@ def test_diagnostic_bridge_maps_frozen_m673_native_reply_modes(monkeypatch, mode
     placement = SimpleNamespace(row=7, col=7, letter="A", is_blank=False)
     view = SimpleNamespace(
         lexicon=object(), board=object(), rack=object(), unseen={"A": 2},
-        consecutive_zeros=0,
+        consecutive_zeros=0, endgame_mode="wespa_double",
     )
     move = SimpleNamespace(placements=[placement])
 

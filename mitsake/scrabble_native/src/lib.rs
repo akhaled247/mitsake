@@ -34,12 +34,15 @@ use game::{
 use kwg::{Kwg, WideKwg};
 use movegen::{
     generate_plays_all, generate_plays_best, generate_plays_best_audited,
-    generate_plays_best_static_equity, generate_plays_max_score,
-    generate_plays_softmax_probability, generate_plays_topk_static_equity,
+    generate_plays_best_profiled, generate_plays_best_static_equity, generate_plays_max_score,
+    generate_plays_softmax_probability,
+    generate_plays_topk_static_equity,
 };
+#[cfg(feature = "maxscore-profile")]
+use movegen::generate_plays_max_score_profiled;
 use pyo3::exceptions::PyValueError;
 use pyo3::prelude::*;
-use pyo3::types::PyBytes;
+use pyo3::types::{PyBytes, PyDict};
 use score::{beats_incumbent, placement_scored_play, ScoredPlacement};
 use std::sync::{Arc, Mutex};
 use trie::Trie;
@@ -266,6 +269,349 @@ fn max_play_score(
     Ok((result.max_score, result.count))
 }
 
+#[cfg(feature = "maxscore-profile")]
+#[pyfunction]
+fn max_play_score_profiled(
+    py: Python<'_>,
+    board: &[u8],
+    rack_counts: Vec<i32>,
+    cross_masks: Vec<u32>,
+) -> PyResult<Py<PyAny>> {
+    parse_cross_masks(&cross_masks)?;
+    let board_arr = parse_board(board)?;
+    let rack = parse_rack(&rack_counts)?;
+    let profile = with_trie(|trie| {
+        generate_plays_max_score_profiled(&board_arr, &rack, &cross_masks, trie)
+    })?;
+    let out = PyDict::new(py);
+    out.set_item("max_score", profile.result.max_score)?;
+    out.set_item("count", profile.result.count)?;
+    out.set_item("total_elapsed_ns", profile.total_elapsed_ns)?;
+    out.set_item("setup_elapsed_ns", profile.setup_elapsed_ns)?;
+    out.set_item("walk_elapsed_ns", profile.walk_elapsed_ns)?;
+    out.set_item(
+        "nested_dedup_key_construct_lookup_insert_ns",
+        profile.nested_dedup_key_construct_lookup_insert_ns,
+    )?;
+    out.set_item(
+        "nested_placement_scored_play_ns",
+        profile.nested_placement_scored_play_ns,
+    )?;
+    out.set_item(
+        "nested_remaining_traversal_ns",
+        profile.nested_remaining_traversal_ns,
+    )?;
+    out.set_item("walk_node_visits", profile.walk_node_visits)?;
+    out.set_item(
+        "movegen_context_cache_enabled",
+        profile.movegen_context_cache_enabled,
+    )?;
+    out.set_item(
+        "walk_split_sample_period",
+        profile.walk_split_sample_period,
+    )?;
+    out.set_item(
+        "walk_split_scale_method",
+        profile.walk_split_scale_method,
+    )?;
+    out.set_item(
+        "occupied_child_lookup_ops",
+        profile.occupied_child_lookup_ops,
+    )?;
+    out.set_item(
+        "occupied_child_lookup_sampled_ops",
+        profile.occupied_child_lookup_sampled_ops,
+    )?;
+    out.set_item(
+        "occupied_child_lookup_sampled_ns",
+        profile.occupied_child_lookup_sampled_ns,
+    )?;
+    out.set_item(
+        "occupied_child_lookup_scaled_ns",
+        profile.occupied_child_lookup_scaled_ns,
+    )?;
+    out.set_item("empty_cell_process_ops", profile.empty_cell_process_ops)?;
+    out.set_item(
+        "empty_cell_process_sampled_ops",
+        profile.empty_cell_process_sampled_ops,
+    )?;
+    out.set_item(
+        "empty_cell_process_sampled_ns",
+        profile.empty_cell_process_sampled_ns,
+    )?;
+    out.set_item(
+        "empty_cell_process_scaled_ns",
+        profile.empty_cell_process_scaled_ns,
+    )?;
+    out.set_item(
+        "terminal_record_prologue_ops",
+        profile.terminal_record_prologue_ops,
+    )?;
+    out.set_item(
+        "terminal_record_prologue_sampled_ops",
+        profile.terminal_record_prologue_sampled_ops,
+    )?;
+    out.set_item(
+        "terminal_record_prologue_sampled_ns",
+        profile.terminal_record_prologue_sampled_ns,
+    )?;
+    out.set_item(
+        "terminal_record_prologue_scaled_ns",
+        profile.terminal_record_prologue_scaled_ns,
+    )?;
+    out.set_item("walk_split_scaled_sum_ns", profile.walk_split_scaled_sum_ns)?;
+    out.set_item("walk_split_residual_ns", profile.walk_split_residual_ns)?;
+    out.set_item("walk_split_overshoot_ns", profile.walk_split_overshoot_ns)?;
+    out.set_item("walk_split_trustworthy", profile.walk_split_trustworthy)?;
+    out.set_item("record_calls", profile.record_calls)?;
+    out.set_item("covers_eval_calls", profile.covers_eval_calls)?;
+    out.set_item("placement_score_eval_calls", profile.placement_score_eval_calls)?;
+    out.set_item(
+        "covers_passing_records",
+        profile.covers_origin.covers_passing_records,
+    )?;
+    out.set_item("covers_origin_unique_keys", profile.covers_origin.unique_keys)?;
+    let histogram = PyDict::new(py);
+    for (multiplicity, keys) in &profile.covers_origin.multiplicity_histogram {
+        histogram.set_item(multiplicity.to_string(), *keys)?;
+    }
+    out.set_item("covers_origin_multiplicity_histogram", histogram)?;
+    out.set_item(
+        "opposite_orientation_single_tile_records",
+        profile.covers_origin.opposite_orientation_single_tile_records,
+    )?;
+    out.set_item(
+        "same_lane_extra_start_records",
+        profile.covers_origin.same_lane_extra_start_records,
+    )?;
+    out.set_item(
+        "leftmost_placed_ne_leftmost_covered_anchor_records",
+        profile
+            .covers_origin
+            .leftmost_placed_ne_leftmost_covered_anchor_records,
+    )?;
+    out.set_item(
+        "ambiguous_unclassifiable_records",
+        profile.covers_origin.ambiguous_unclassifiable_records,
+    )?;
+    let reasons = PyDict::new(py);
+    reasons.set_item(
+        "missing_leftmost_covered_anchor_records",
+        profile.covers_origin.missing_leftmost_covered_anchor_records,
+    )?;
+    reasons.set_item(
+        "mixed_orientation_multitile_records",
+        profile.covers_origin.mixed_orientation_multitile_records,
+    )?;
+    reasons.set_item(
+        "overlap_orientation_and_extra_start_records",
+        profile
+            .covers_origin
+            .overlap_orientation_and_extra_start_records,
+    )?;
+    reasons.set_item(
+        "same_key_same_orientation_multiple_fixed_records",
+        profile
+            .covers_origin
+            .same_key_same_orientation_multiple_fixed_records,
+    )?;
+    reasons.set_item(
+        "duplicate_same_start_records",
+        profile.covers_origin.duplicate_same_start_records,
+    )?;
+    out.set_item("covers_origin_ambiguous_reasons", reasons)?;
+    out.set_item(
+        "covers_false_records",
+        profile.covers_false.covers_false_records,
+    )?;
+    out.set_item(
+        "covers_false_no_future_anchor_records",
+        profile.covers_false.no_future_anchor_records,
+    )?;
+    out.set_item(
+        "covers_false_remaining_insufficient_records",
+        profile.covers_false.remaining_insufficient_records,
+    )?;
+    out.set_item(
+        "covers_false_reachable_records",
+        profile.covers_false.reachable_records,
+    )?;
+    let hist_u64 = |py: Python<'_>, pairs: &[(u64, u64)]| -> PyResult<Py<PyAny>> {
+        let dict = PyDict::new(py);
+        for (key, count) in pairs {
+            dict.set_item(key.to_string(), *count)?;
+        }
+        Ok(dict.into())
+    };
+    let hist_i64 = |py: Python<'_>, pairs: &[(i64, u64)]| -> PyResult<Py<PyAny>> {
+        let dict = PyDict::new(py);
+        for (key, count) in pairs {
+            dict.set_item(key.to_string(), *count)?;
+        }
+        Ok(dict.into())
+    };
+    out.set_item(
+        "covers_false_placed_len_histogram",
+        hist_u64(py, &profile.covers_false.placed_len_histogram)?,
+    )?;
+    out.set_item(
+        "covers_false_leftmost_histogram",
+        hist_i64(py, &profile.covers_false.leftmost_histogram)?,
+    )?;
+    out.set_item(
+        "covers_false_rightmost_histogram",
+        hist_i64(py, &profile.covers_false.rightmost_histogram)?,
+    )?;
+    out.set_item(
+        "covers_false_next_anchor_histogram",
+        hist_i64(py, &profile.covers_false.next_anchor_histogram)?,
+    )?;
+    out.set_item(
+        "covers_false_empty_span_histogram",
+        hist_i64(py, &profile.covers_false.empty_span_histogram)?,
+    )?;
+    out.set_item(
+        "covers_false_remaining_rack_histogram",
+        hist_u64(py, &profile.covers_false.remaining_rack_histogram)?,
+    )?;
+    out.set_item(
+        "covers_false_reachable_histogram",
+        hist_u64(py, &profile.covers_false.reachable_histogram)?,
+    )?;
+    out.set_item(
+        "covers_false_walk_start_histogram",
+        hist_u64(py, &profile.covers_false.walk_start_histogram)?,
+    )?;
+    out.set_item(
+        "covers_false_fixed_histogram",
+        hist_u64(py, &profile.covers_false.fixed_histogram)?,
+    )?;
+    out.set_item(
+        "covers_false_horizontal_histogram",
+        hist_u64(py, &profile.covers_false.horizontal_histogram)?,
+    )?;
+    let composite = PyDict::new(py);
+    for (key, count) in &profile.covers_false.composite_histogram {
+        composite.set_item(key, *count)?;
+    }
+    out.set_item("covers_false_composite_histogram", composite)?;
+    let definitions = PyDict::new(py);
+    definitions.set_item(
+        "setup_elapsed_ns",
+        "Bucket setup: Instant around anchors()+HashSet conversion and each per-lane Vec collect in the scan loop. Exclusive of scan_line_inner.",
+    )?;
+    definitions.set_item(
+        "walk_elapsed_ns",
+        "Bucket walk: Instant around scan_line_inner PROFILE specialization only. Exclusive of setup.",
+    )?;
+    definitions.set_item(
+        "nested_dedup_key_construct_lookup_insert_ns",
+        "Nested bucket (a) inside walk: Instant around HashSet key construct/lookup/insert only.",
+    )?;
+    definitions.set_item(
+        "nested_placement_scored_play_ns",
+        "Nested bucket (b) inside walk: Instant around placement_scored_play / placement_score_total only.",
+    )?;
+    definitions.set_item(
+        "nested_remaining_traversal_ns",
+        "Nested bucket (c) inside walk: walk_elapsed_ns minus nested (a) minus nested (b). Parent of sampled walk-split categories; do not sum split into setup/walk.",
+    )?;
+    definitions.set_item(
+        "occupied_child_lookup_scaled_ns",
+        "Sampled nested-of-(c) category (1): occupied-cell cell_letter+trie.child, excluding recursive walk. scaled_ns = sampled_ns * ops / sampled_ops. Not a speed claim.",
+    )?;
+    definitions.set_item(
+        "empty_cell_process_scaled_ns",
+        "Sampled nested-of-(c) category (2): empty-cell mask/coord/edges/rack/blank work, clocks paused across recursive walk. Scaled the same way. Not a speed claim.",
+    )?;
+    definitions.set_item(
+        "terminal_record_prologue_scaled_ns",
+        "Sampled nested-of-(c) category (3): terminal/next_empty/record prologue; nested (a)(b) Instants subtracted from the sampled window. Scaled the same way. Not a speed claim.",
+    )?;
+    definitions.set_item(
+        "walk_split_residual_ns",
+        "Sampled nested-of-(c) category (4): nested_remaining_traversal_ns minus scaled (1)(2)(3). Contains recursion/dynamic dispatch/deadline/TLS/node-count and sampling Instant overhead. Subtraction residual, not a measured exclusive bucket.",
+    )?;
+    definitions.set_item(
+        "walk_split_sample_period",
+        "Deterministic sample: each category op N is timed iff N % 32 == 0. First sample at op 32.",
+    )?;
+    definitions.set_item(
+        "walk_split_trustworthy",
+        "False when scaled (1)+(2)+(3) overshoot nested (c) or a category has zero samples. False means do not treat scaled ns as exclusive shares.",
+    )?;
+    definitions.set_item(
+        "total_elapsed_ns",
+        "Wall clock for generate_plays_max_score_profiled. Not a bucket; may exceed setup+walk because of profile bookkeeping.",
+    )?;
+    definitions.set_item(
+        "movegen_context_cache_enabled",
+        "TLS flag at call start. This diagnostic never consults MovegenBoardContext or the context cache.",
+    )?;
+    definitions.set_item(
+        "record_calls",
+        "Exact count of record callback entries on the diagnostic execution only. Integer, no Instant. Reset per profiled call. Guard-off ordinary max-score and best-play PROFILE paths do not increment.",
+    )?;
+    definitions.set_item(
+        "covers_eval_calls",
+        "Exact count of covers() evaluations inside record. Integer, no Instant. Short-circuit skips covers when placed is empty.",
+    )?;
+    definitions.set_item(
+        "placement_score_eval_calls",
+        "Exact count of placement_scored_play / placement_score_total evaluations on the diagnostic execution only. Integer, no Instant.",
+    )?;
+    definitions.set_item(
+        "covers_passing_records",
+        "Count-only: covers-passing record entries (non-empty placed and covers() true). Captures lane orientation, fixed line, walk start, leftmost placed index/coord, leftmost covered anchor, and compact canonical placement key. No Instant. Guard-off paths do not capture.",
+    )?;
+    definitions.set_item(
+        "covers_origin_multiplicity_histogram",
+        "Map multiplicity -> number of canonical keys with that many covers-passing records. Histogram of origin duplicates before HashSet scoring.",
+    )?;
+    definitions.set_item(
+        "opposite_orientation_single_tile_records",
+        "Category (a): covers-passing records with placed_len=1 whose canonical key appears in both orientations.",
+    )?;
+    definitions.set_item(
+        "same_lane_extra_start_records",
+        "Category (b): covers-passing records that share canonical key, orientation, and fixed line with a strictly smaller walk start (extra starts on the same lane).",
+    )?;
+    definitions.set_item(
+        "leftmost_placed_ne_leftmost_covered_anchor_records",
+        "Category (c): covers-passing records whose leftmost placed square differs from the leftmost covered anchor on that lane.",
+    )?;
+    definitions.set_item(
+        "ambiguous_unclassifiable_records",
+        "Covers-passing records that are missing a leftmost covered anchor, mixed-orientation multi-tile keys, overlap of (a) and (b), same-orientation multiple fixed lines, or duplicate same start. Categories (a)(b)(c) may overlap; this count is not an exclusive remainder.",
+    )?;
+    definitions.set_item(
+        "covers_false_records",
+        "Count-only: nonempty record callbacks where covers() is false. Identity: covers_eval_calls = covers_passing_records + covers_false_records. record_calls also includes empty-record short circuits that skip covers(). No Instant.",
+    )?;
+    definitions.set_item(
+        "covers_false_no_future_anchor_records",
+        "Covers-false records with no lane anchor strictly right of the rightmost placed tile.",
+    )?;
+    definitions.set_item(
+        "covers_false_remaining_insufficient_records",
+        "Covers-false records with a next rightward anchor whose empty squares after the rightmost placed tile exceed remaining rack tiles (including blanks). Occupied board squares are free.",
+    )?;
+    definitions.set_item(
+        "covers_false_reachable_records",
+        "Covers-false records whose next rightward anchor is reachable with remaining rack tiles: remaining >= empty squares in (rightmost placed, next anchor] inclusive.",
+    )?;
+    definitions.set_item(
+        "covers_false_empty_span_histogram",
+        "Empty board squares from rightmost placed through next rightward anchor inclusive; occupied cells omitted. Key -1 when no future anchor.",
+    )?;
+    definitions.set_item(
+        "covers_false_composite_histogram",
+        "Deterministic compact keys p{placed};l{left};r{right};a{next_or_-1};e{empty_span};rem{remaining};ok{reachable}. Count-only; no Instant.",
+    )?;
+    out.set_item("timing_definitions", definitions)?;
+    Ok(out.into())
+}
+
 #[pyfunction]
 fn max_play_score_batch(
     board: &[u8],
@@ -374,6 +720,74 @@ fn best_play(
             result.count,
         )
     }))
+}
+
+#[pyfunction]
+fn best_play_profiled(
+    py: Python<'_>,
+    board: &[u8],
+    rack_counts: Vec<i32>,
+    cross_masks: Vec<u32>,
+) -> PyResult<Py<PyAny>> {
+    parse_cross_masks(&cross_masks)?;
+    let board_arr = parse_board(board)?;
+    let rack = parse_rack(&rack_counts)?;
+    let profile = with_trie(|trie| {
+        generate_plays_best_profiled(&board_arr, &rack, &cross_masks, trie)
+    })?;
+    let out = PyDict::new(py);
+    out.set_item(
+        "best",
+        profile.result.best.as_ref().map(|play| {
+            let direction = if play.horizontal { "H" } else { "V" };
+            (
+                play.score,
+                play.main_word.clone(),
+                play.row,
+                play.col,
+                direction.to_string(),
+                play.placements.clone(),
+                profile.result.count,
+            )
+        }),
+    )?;
+    out.set_item("count", profile.result.count)?;
+    out.set_item("total_elapsed_ns", profile.total_elapsed_ns)?;
+    out.set_item("walk_elapsed_ns", profile.walk_elapsed_ns)?;
+    out.set_item(
+        "dedup_key_construct_lookup_insert_ns",
+        profile.dedup_key_construct_lookup_insert_ns,
+    )?;
+    out.set_item("placement_scored_play_ns", profile.placement_scored_play_ns)?;
+    out.set_item("remaining_traversal_ns", profile.remaining_traversal_ns)?;
+    out.set_item("walk_node_visits", profile.walk_node_visits)?;
+    let definitions = PyDict::new(py);
+    definitions.set_item(
+        "total_elapsed_ns",
+        "Wall clock for generate_plays_best_profiled, including context setup. Not a bucket; may exceed a+b+c.",
+    )?;
+    definitions.set_item(
+        "dedup_key_construct_lookup_insert_ns",
+        "Bucket (a): Instant around HashSet key to_vec/sort, contains, and insert only. Excludes covers() and incumbent updates.",
+    )?;
+    definitions.set_item(
+        "placement_scored_play_ns",
+        "Bucket (b): Instant around placement_scored_play only. Does not include insert or best-play selection.",
+    )?;
+    definitions.set_item(
+        "remaining_traversal_ns",
+        "Bucket (c): walk_elapsed_ns minus (a) minus (b). Trie walk, covers(), scoring-adjacent bookkeeping, and incumbent compare. No per-node clocks.",
+    )?;
+    definitions.set_item(
+        "walk_elapsed_ns",
+        "Instant around the two-axis scan_line loops only. Includes (a)+(b)+(c).",
+    )?;
+    definitions.set_item(
+        "walk_node_visits",
+        "Existing MOVEGEN_NODE_COUNT TLS, enabled only while this opt-in API's guard is live. Default generate_plays_best leaves it disabled.",
+    )?;
+    out.set_item("timing_definitions", definitions)?;
+    Ok(out.into())
 }
 
 #[pyfunction]
@@ -3286,8 +3700,11 @@ fn scrabble_native(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(set_nwl23_stack_lookup, m)?)?;
     m.add_function(wrap_pyfunction!(nwl23_macondo_leave, m)?)?;
     m.add_function(wrap_pyfunction!(max_play_score, m)?)?;
+    #[cfg(feature = "maxscore-profile")]
+    m.add_function(wrap_pyfunction!(max_play_score_profiled, m)?)?;
     m.add_function(wrap_pyfunction!(max_play_score_batch, m)?)?;
     m.add_function(wrap_pyfunction!(best_play, m)?)?;
+    m.add_function(wrap_pyfunction!(best_play_profiled, m)?)?;
     m.add_function(wrap_pyfunction!(best_play_gaddag, m)?)?;
     m.add_function(wrap_pyfunction!(best_play_gaddag_best_only, m)?)?;
     m.add_function(wrap_pyfunction!(best_play_static_equity, m)?)?;
@@ -3341,6 +3758,22 @@ fn scrabble_native(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(last_depth2_deadline_telemetry, m)?)?;
     m.add_function(wrap_pyfunction!(last_depth2_partial_root_comparison, m)?)?;
     m.add_function(wrap_pyfunction!(last_depth2_cvar_diagnostics, m)?)?;
+    m.add_function(wrap_pyfunction!(
+        arm_depth2_first_reply_best_play_profile,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(
+        last_depth2_first_reply_best_play_profile,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(
+        arm_depth2_first_own_response_best_play_profile,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(
+        last_depth2_first_own_response_best_play_profile,
+        m
+    )?)?;
     m.add_function(wrap_pyfunction!(solve_exact_endgame, m)?)?;
     m.add_function(wrap_pyfunction!(solve_exact_endgame_main_diagonal_key, m)?)?;
     m.add_function(wrap_pyfunction!(solve_exact_endgame_root_probe, m)?)?;
@@ -3391,6 +3824,101 @@ fn last_depth2_partial_root_comparison(
 #[pyfunction]
 fn last_depth2_cvar_diagnostics() -> (i8, bool, bool) {
     search::last_depth2_cvar_diagnostics()
+}
+
+#[pyfunction]
+fn arm_depth2_first_reply_best_play_profile() {
+    search::arm_depth2_first_reply_best_play_profile()
+}
+
+#[pyfunction]
+fn last_depth2_first_reply_best_play_profile(py: Python<'_>) -> PyResult<Option<Py<PyAny>>> {
+    depth2_best_play_profile_pydict(
+        py,
+        search::last_depth2_first_reply_best_play_profile(),
+        "Wall clock for generate_plays_best_profiled on the first depth-two opponent reply. Not a bucket; may exceed a+b+c. Diagnostic only.",
+        "Existing MOVEGEN_NODE_COUNT TLS, enabled only while this one-shot profiled reply runs. Default generate_plays_best leaves it disabled.",
+        "depth2_trial_value opponent ply generate_plays_best",
+    )
+}
+
+#[pyfunction]
+fn arm_depth2_first_own_response_best_play_profile() {
+    search::arm_depth2_first_own_response_best_play_profile()
+}
+
+#[pyfunction]
+fn last_depth2_first_own_response_best_play_profile(py: Python<'_>) -> PyResult<Option<Py<PyAny>>> {
+    depth2_best_play_profile_pydict(
+        py,
+        search::last_depth2_first_own_response_best_play_profile(),
+        "Wall clock for generate_plays_best_profiled on the first depth-two own-response generate_plays_best after the opponent reply. Not a bucket; may exceed a+b+c. Diagnostic only.",
+        "Existing MOVEGEN_NODE_COUNT TLS, enabled only while this one-shot profiled own-response runs. Default generate_plays_best leaves it disabled.",
+        "depth2_trial_value ply-1 own-response generate_plays_best",
+    )
+}
+
+fn depth2_best_play_profile_pydict(
+    py: Python<'_>,
+    capture: Option<search::Depth2FirstReplyBestPlayProfile>,
+    total_elapsed_ns_def: &str,
+    walk_node_visits_def: &str,
+    capture_site: &str,
+) -> PyResult<Option<Py<PyAny>>> {
+    let Some(capture) = capture else {
+        return Ok(None);
+    };
+    let out = PyDict::new(py);
+    out.set_item("board", capture.board)?;
+    out.set_item("rack_counts", capture.rack_counts)?;
+    out.set_item("cross_masks", capture.cross_masks)?;
+    out.set_item("total_elapsed_ns", capture.total_elapsed_ns)?;
+    out.set_item("walk_elapsed_ns", capture.walk_elapsed_ns)?;
+    out.set_item(
+        "dedup_key_construct_lookup_insert_ns",
+        capture.dedup_key_construct_lookup_insert_ns,
+    )?;
+    out.set_item("placement_scored_play_ns", capture.placement_scored_play_ns)?;
+    out.set_item("remaining_traversal_ns", capture.remaining_traversal_ns)?;
+    out.set_item("walk_node_visits", capture.walk_node_visits)?;
+    out.set_item("count", capture.count)?;
+    out.set_item(
+        "best",
+        capture.best.map(|(score, word, row, col, horizontal, placements)| {
+            let direction = if horizontal { "H" } else { "V" };
+            (
+                score,
+                word,
+                row,
+                col,
+                direction.to_string(),
+                placements,
+                capture.count,
+            )
+        }),
+    )?;
+    let definitions = PyDict::new(py);
+    definitions.set_item("total_elapsed_ns", total_elapsed_ns_def)?;
+    definitions.set_item(
+        "dedup_key_construct_lookup_insert_ns",
+        "Bucket (a): Instant around HashSet key to_vec/sort, contains, and insert only. Excludes covers() and incumbent updates.",
+    )?;
+    definitions.set_item(
+        "placement_scored_play_ns",
+        "Bucket (b): Instant around placement_scored_play only. Does not include insert or best-play selection.",
+    )?;
+    definitions.set_item(
+        "remaining_traversal_ns",
+        "Bucket (c): walk_elapsed_ns minus (a) minus (b). Trie walk, covers(), scoring-adjacent bookkeeping, and incumbent compare. No per-node clocks.",
+    )?;
+    definitions.set_item(
+        "walk_elapsed_ns",
+        "Instant around the two-axis scan_line loops only. Includes (a)+(b)+(c).",
+    )?;
+    definitions.set_item("walk_node_visits", walk_node_visits_def)?;
+    out.set_item("timing_definitions", definitions)?;
+    out.set_item("capture_site", capture_site)?;
+    Ok(Some(out.into()))
 }
 
 /// Research-only fixed-world native legacy trial value for EX-225 regression.

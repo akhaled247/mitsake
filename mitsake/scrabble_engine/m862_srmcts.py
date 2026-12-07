@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+from fractions import Fraction
 import math
 import random
 
@@ -86,11 +87,18 @@ def _rademacher_tape(seed: int, length: int) -> tuple[int, ...]:
     return tuple(1 if rng.getrandbits(1) else -1 for _ in range(length))
 
 
+def _as_rational(value) -> Fraction:
+    """Map a recorded leaf mean to a decimal rational (0.2 -> 1/5), not a binary float."""
+    if isinstance(value, Fraction):
+        return value
+    return Fraction(str(value))
+
+
 def exact_action_values(means=MEANS) -> tuple[float, ...]:
     """Exact finite max-min oracle; no sampler or search code is consulted."""
     if not means or any(not row for row in means):
         raise ValueError("max-min tree requires nonempty subtrees")
-    return tuple(min(float(value) for value in row) for row in means)
+    return tuple(float(min(_as_rational(value) for value in row)) for row in means)
 
 
 def srmcts(tape: LeafTape, budget: int) -> SearchResult:
@@ -105,7 +113,7 @@ def srmcts(tape: LeafTape, budget: int) -> SearchResult:
     if budget <= total_leaves:
         raise ValueError("SR-MCTS requires a budget greater than K*L")
     active = {(i, j) for i in range(k_count) for j in range(leaves_per_tree)}
-    sums = {(i, j): 0.0 for i, j in active}
+    sums = {(i, j): Fraction(0) for i, j in active}
     counts = {(i, j): 0 for i, j in active}
     eliminated: list[tuple[tuple[int, int], ...]] = []
     phase_targets: list[int] = []
@@ -119,7 +127,7 @@ def srmcts(tape: LeafTape, budget: int) -> SearchResult:
         for i, j in sorted(active):
             while counts[i, j] < target_n:
                 index = counts[i, j]
-                sums[i, j] += tape.value(i, j, index)
+                sums[i, j] += _as_rational(tape.value(i, j, index))
                 counts[i, j] += 1
 
         empirical = {leaf: sums[leaf] / counts[leaf] for leaf in active}
@@ -130,7 +138,7 @@ def srmcts(tape: LeafTape, budget: int) -> SearchResult:
         }
         best_tree = max(active_trees, key=lambda i: (minima[i], -i))
         best_value = minima[best_tree]
-        gaps: dict[tuple[int, int], float] = {}
+        gaps: dict[tuple[int, int], Fraction] = {}
         for i, j in active:
             if i == best_tree:
                 other_best = max(minima[q] for q in active_trees if q != best_tree)
@@ -157,18 +165,20 @@ def srmcts(tape: LeafTape, budget: int) -> SearchResult:
     if calls > budget:
         raise AssertionError(f"SR-MCTS exceeded budget: {calls}>{budget}")
     final_trees = sorted({i for i, _ in active})
-    final_values = tuple(
+    empirical_values = tuple(
         min(sums[i, j] / counts[i, j] for j in range(leaves_per_tree))
         for i in range(k_count)
     )
     if len(final_trees) == 1:
         action = final_trees[0]
     else:
-        action = max(final_trees, key=lambda i: (final_values[i], -i))
+        action = max(final_trees, key=lambda i: (empirical_values[i], -i))
     count_matrix = tuple(tuple(counts[i, j] for j in range(leaves_per_tree))
                          for i in range(k_count))
-    return SearchResult(action, final_values, count_matrix, calls,
-                        tuple(eliminated), tuple(phase_targets))
+    return SearchResult(
+        action, tuple(float(value) for value in empirical_values), count_matrix, calls,
+        tuple(eliminated), tuple(phase_targets),
+    )
 
 
 def uniform_search(tape: LeafTape, budget: int) -> SearchResult:

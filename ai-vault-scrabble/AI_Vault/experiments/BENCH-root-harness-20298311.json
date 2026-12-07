@@ -1,0 +1,77 @@
+{
+  "Moves/Sec": 243327.23042051005,
+  "Win Rate": 0.5,
+  "Win Rate vs. Baseline/Macondo": "skipped: Macondo panel not invoked; first baseline opponent is the documented frozen heuristic, not Macondo",
+  "opponent": "frozen heuristic (search vs heuristic; champion 6x4; max_score reply; legacy rollout; depth 1)",
+  "opponent_is_macondo": false,
+  "score_rate": 0.5,
+  "score_rate_se": 0.28867513459481287,
+  "score_rate_ci95": [
+    -0.06580326380583323,
+    1.0658032638058332
+  ],
+  "mean_spread": 62.0,
+  "spread_se": 69.6969631093541,
+  "spread_ci95": [
+    -74.60604769433402,
+    198.60604769433402
+  ],
+  "wins": 2,
+  "draws": 0,
+  "losses": 2,
+  "games": 4,
+  "git_revision": "d4f07ba4e522b980c80b48cebc75adea2bdd1149",
+  "dirty_tree": true,
+  "patch_sha256": "961204880484c07503f27119f66669923ff805797ec8b4bc46d63cac5593e3d5",
+  "status_porcelain": "M AGENTS.md\n M RESEARCH_LOG.md\n M TASK.md\n M ai-vault-scrabble/AI_Vault/AGENT_CURRENT.md\n M benchmarks/benchmark.py\n M docs/plan/benchmark-seeds.md\n M mitsake/scrabble_engine/agents.py\n M mitsake/scrabble_engine/m745_double_oracle.py\n M mitsake/scrabble_engine/m862_srmcts.py\n M mitsake/scrabble_engine/m863_frozen_eval.py\n M mitsake/scrabble_native/src/search.rs\n M mitsake/tests/test_m387_transition_bridge.py\n M mitsake/tests/test_m745_double_oracle.py\n M mitsake/tests/test_m842_supervised_information_set.py\n M mitsake/tests/test_m862_srmcts.py\n M mitsake/tests/test_m863_frozen_eval.py\n M mitsake/tests/test_ops_dashboard_state.py\n M mitsake/tests/test_rust_depth2_parity.py\n M mitsake/tests/test_rust_m952_symmetric_root_support.py\n M tasks/todo.md\n?? ai-vault-scrabble/AI_Vault/experiments/M-956/disposition.md\n?? ai-vault-scrabble/AI_Vault/session_checkpoints/2026-12-05-m952-correctness-root-count.md\n?? ai-vault-scrabble/AI_Vault/session_checkpoints/2026-12-05-macondo-bot-data-path-bind.md\n?? ai-vault-scrabble/AI_Vault/session_checkpoints/2026-12-05-shadow-interval-geometry-cache.md\n?? ai-vault-scrabble/AI_Vault/session_checkpoints/2026-12-05-shadow-interval-geometry-ref-hit.md\n?? ai-vault-scrabble/AI_Vault/session_checkpoints/2026-12-06-depth2-cap-hit-fallback-telemetry.md\n?? ai-vault-scrabble/AI_Vault/session_checkpoints/2026-12-06-depth2-opening-refill-parity.md\n?? ai-vault-scrabble/AI_Vault/session_checkpoints/2026-12-06-full-suite-gate-repair.md\n?? ai-vault-scrabble/AI_Vault/session_checkpoints/2026-12-06-m745-double-oracle-sequence-slice.md\n?? ai-vault-scrabble/AI_Vault/session_checkpoints/2026-12-06-m795-parallel-draw-order.md\n?? mitsake/tests/test_root_benchmark_harness.py",
+  "lexicon": "nwl23",
+  "lexicon_path": "C:\\GitHub\\scrabble\\mitsake\\lexicons\\nwl23.txt",
+  "engine_mode": "rust",
+  "native_movegen": true,
+  "search_engine": "rust",
+  "seeds": {
+    "base_seed": 20298311,
+    "games": 4,
+    "game_seeds": [
+      20298311,
+      20298312,
+      20298313,
+      20298314
+    ]
+  },
+  "budgets": {
+    "candidates": 6,
+    "trials": 4,
+    "search_reply_eval": "max_score",
+    "search_rollout_utility": "legacy",
+    "search_rollout_depth": 1
+  },
+  "wall_times": {
+    "movegen_timed_seconds": 0.033370699966326356,
+    "match_panel_seconds": 19.428894500015303,
+    "match_games_total_seconds": 16.216240099922288,
+    "harness_total_seconds": 23.356626600027084
+  },
+  "artifact_path": "C:\\GitHub\\scrabble\\ai-vault-scrabble\\AI_Vault\\experiments\\BENCH-root-harness-20298311.json",
+  "panel_json_path": "C:\\GitHub\\scrabble\\ai-vault-scrabble\\AI_Vault\\experiments\\BENCH-champion_vs_heuristic_20298311_4games.json",
+  "claim": "baseline-only; not a performance improvement; not promotion",
+  "movegen": {
+    "position": "after_one_greedy_opening",
+    "opening_path": "C:\\GitHub\\scrabble\\ai-vault-scrabble\\AI_Vault\\experiments\\sample_opening.json",
+    "lexicon_path": "C:\\GitHub\\scrabble\\mitsake\\lexicons\\nwl23.txt",
+    "lexicon": "nwl23",
+    "lexicon_size": 196601,
+    "warmup_reps": 3,
+    "timed_reps": 20,
+    "legal_play_count": 406,
+    "timed_wall_seconds": 0.033370699966326356,
+    "legal_plays_per_sec": 243327.23042051005,
+    "generation_calls_per_sec": 599.3281537450987,
+    "generator": "generate_plays_max_score",
+    "native_available": true,
+    "engine_mode": "rust",
+    "native_movegen": true,
+    "env_SCRABBLE_NATIVE": "1",
+    "env_SCRABBLE_ENGINE": "rust"
+  }
+}

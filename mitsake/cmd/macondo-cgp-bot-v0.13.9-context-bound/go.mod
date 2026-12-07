@@ -37,5 +37,3 @@ require (
 )
 
 replace lukechampine.com/frand => ../../third_party/frand-seedable
-
-replace github.com/domino14/macondo => ../../../.tools/macondo-v0.13.9-context-bound

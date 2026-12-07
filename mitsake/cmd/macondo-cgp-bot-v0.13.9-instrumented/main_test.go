@@ -1,6 +1,10 @@
 package main
 
-import "testing"
+import (
+	"context"
+	"encoding/json"
+	"testing"
+)
 
 func TestReadInferenceOptionsDefaultsPreserveMacondoDefaults(t *testing.T) {
 	got, err := readInferenceOptions(func(string) string { return "" })
@@ -44,5 +48,46 @@ func TestReadInferenceOptionsRejectsInvalidValues(t *testing.T) {
 				t.Fatalf("accepted %s=%q", key, value)
 			}
 		})
+	}
+}
+
+func TestBestplayMetricsJSONRequestedOnlyExactOne(t *testing.T) {
+	cases := map[string]bool{
+		"":     false,
+		"0":    false,
+		"true": false,
+		"1":    true,
+		" 1 ":  true,
+		"json": false,
+	}
+	for value, want := range cases {
+		got := bestplayMetricsJSONRequested(func(string) string { return value })
+		if got != want {
+			t.Fatalf("value %q: got %v want %v", value, got, want)
+		}
+	}
+}
+
+func TestFormatBestPlayMetricsJSONExactFields(t *testing.T) {
+	nilPayload, err := formatBestPlayMetricsJSON(1_500_000, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if string(nilPayload) != `{"bestplay_elapsed_ns":1500000,"context_error":""}` {
+		t.Fatalf("nil ctx payload = %s", nilPayload)
+	}
+	deadlinePayload, err := formatBestPlayMetricsJSON(0, context.DeadlineExceeded)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if string(deadlinePayload) != `{"bestplay_elapsed_ns":0,"context_error":"context deadline exceeded"}` {
+		t.Fatalf("deadline payload = %s", deadlinePayload)
+	}
+	var record map[string]any
+	if err := json.Unmarshal(deadlinePayload, &record); err != nil {
+		t.Fatal(err)
+	}
+	if len(record) != 2 {
+		t.Fatalf("unexpected keys: %v", record)
 	}
 }

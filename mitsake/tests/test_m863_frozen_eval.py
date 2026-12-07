@@ -18,6 +18,19 @@ def test_independent_evaluation_indices_and_equal_work():
     assert work_counts(result) == {"control_per_root": 240, "treatment_per_root": [120, 120]}
 
 
+def test_control_work_counts_every_policy_sample_not_selected_arm_only():
+    result = run_stream(8639002)
+    selected_arm_indices = sum(len(arm.evaluation_indices) for arm in result.control)
+    policies = 3
+    roots = 2
+    samples_per_policy = 40
+    assert selected_arm_indices == 80
+    assert result.control_evaluator_calls == samples_per_policy * policies * roots
+    assert work_counts(result)["control_per_root"] == 240
+    assert work_counts(result)["treatment_per_root"] == [20 * policies + 60, 20 * policies + 60]
+    assert work_counts(result)["control_per_root"] != selected_arm_indices
+
+
 def test_zero_noise_matches_exact_policy_value():
     result = run_stream(8639003, sigma=0.0)
     assert result.control_error == 0.0

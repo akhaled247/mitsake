@@ -1114,7 +1114,7 @@ class SearchAgent:
             ))
         ):
             raise ValueError(
-                "depth2_objective=empirical_win_prob requires depth 2 with uniform independent trials; parallel mode requires legacy_fixed roots without the rack-point control variate"
+                "depth2_objective=empirical_win_prob requires depth 2 with uniform independent trial allocation; parallel mode requires legacy_fixed roots without the rack-point control variate on the frozen EX-182 court"
             )
         if depth2_objective == "win_prob" and (
             depth2_sequential_halving or depth2_stop99 or depth2_pure_trials

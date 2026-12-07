@@ -2042,6 +2042,10 @@ Reserve new official seeds **20298231-20298270** for M955. Treatment now preserv
 
 M956 reserves 20298271–20298310 for the fresh symmetric opening support screen with a zero-placement integrity branch.
 
+## M957 root-value uncertainty diagnostic reservation (2026-12-06)
+
+The M957 actual consumed 20-game block is recorded in the lifecycle table (not a keep/revert performance cycle). The old proposed block was not invoked. The lifecycle table is the only place in this file that may name M957 numeric seed ranges; subsequent reservations must follow that table. Historical experiment JSON may still list an avoided unreserved prior proposal; that artifact is unchanged and is not a lifecycle reservation. Local-only NWL23/WESPA public-position root-value uncertainty / 8-trial move-selection stability diagnostic: one public state after 12 completed plies per seed; no hidden opponent rack; no replacement; not Macondo or promotion. Do not reuse M948 seeds 9481001–9481020. See `AI_Vault/experiments/M-957_root_value_uncertainty_preregistration.md`.
+
 ## Root AGENTS.md harness seed lifecycle
 
 `benchmarks/benchmark.py` and `benchmarks/paired_engine_benchmark.py` require `--base-seed` and `--games` (no reusable default). The paired runner additionally requires `--games >= 40`. The exact block must appear in the table below **before** invocation, with reservation marker `RESERVED_NOT_INVOKED`. The paired pre-screen uses **the same fresh block for both isolated arms** as one experiment (identical game seeds and starter schedule); it does not consume the block twice. Before the first arm subprocess the runner atomically sets that row to `INVOKED_RETIRED` (blocked). Both arms plus the summary artifact must succeed before `CONSUMED`. Any exception or nonzero arm exit leaves `INVOKED_RETIRED`; status is never rolled back to `RESERVED_NOT_INVOKED`. `--validate-only` is read-only. `--overwrite` may replace JSON only after that fresh-block check; it never reuses a consumed, invoked-retired, or retired seed. A missing or malformed lifecycle table rejects execution.
@@ -2080,6 +2084,16 @@ Do not reuse P0 (`20261601`-`20261640`), M952 (`20298111`-`20298150`), or any re
 | 20298595 | 40 | 20298634 | RETIRED | contiguous-trie-edges supplemental root block reserved never invoked; same metadata gate; not keep/revert; no match; no speed/strength inference |
 | 20298635 | 40 | 20298674 | CONSUMED | preregistered paired native pre-screen fused-word-score; `BENCH-fused-word-score-preregistration.md`; baseline ZIP `BENCH-scan-line-start-reach-baseline.zip`; candidate ZIP `BENCH-fused-word-score-candidate.zip`; keep/revert court n=40; no Macondo/promotion claim |
 | 20298675 | 40 | 20298714 | CONSUMED | preregistered supplemental descriptive-only root `benchmark.py` for fused-word-score cycle; n=40; not keep/revert; not Macondo; not promotion; not a paired-gate substitute; no match invocation |
+| 20298715 | 40 | 20298754 | RETIRED | rejected by seed overlap with M-957 JSON avoided range; never invoked |
+| 20298755 | 40 | 20298794 | RETIRED | rejected by seed overlap with M-957 JSON avoided range; never invoked |
+| 20298795 | 20 | 20298814 | CONSUMED | M-957 root-value uncertainty diagnostic completed; 20 NWL23/WESPA public states at ply 12; not keep/revert; not Macondo; not promotion |
+| 20298815 | 40 | 20298854 | CONSUMED | paired native pre-screen opening 2LS vowel penalty; `2026-12-06-opening-2ls-vowel-preregistration.md`; artifact `BENCH-paired-prescreen-20298815.json`; FAIL / REVERTED; not Macondo/promotion |
+| 20298855 | 40 | 20298894 | CONSUMED | supplemental descriptive-only root `benchmark.py` for opening-2LS cycle; artifact `BENCH-root-harness-20298855.json`; not keep/revert; not Macondo |
+| 20298895 | 40 | 20298934 | CONSUMED | paired native pre-screen search-root-exchanges; `2026-12-06-search-root-exchanges-preregistration.md`; artifacts `BENCH-paired-prescreen-20298895.json`, `BENCH-paired-prescreen-20298895_40games_baseline.json`, `BENCH-paired-prescreen-20298895_40games_candidate.json`; v3 native-only bundles; FAIL / REVERTED; not Macondo/promotion |
+| 20298935 | 40 | 20298974 | INVOKED_RETIRED | supplemental descriptive-only root `benchmark.py` for search-root-exchanges; not keep/revert; not Macondo |
+| 20298975 | 40 | 20299014 | CONSUMED | replacement supplemental descriptive-only root `benchmark.py` for search-root-exchanges after prior descriptive block INVOKED_RETIRED; n=40; `--search-rollout-depth 2`; artifacts `BENCH-root-harness-20298975.json`, `BENCH-champion_vs_heuristic_20298975_40games.json`; not keep/revert; not Macondo |
+| 20299015 | 40 | 20299054 | CONSUMED | preregistered paired native pre-screen lane-anchor-mask; `2026-12-07-lane-anchor-mask-preregistration.md`; artifact `BENCH-paired-prescreen-20299015.json`; KEEP: legal-plays/s geo 1.12926 CI [1.04714, 1.21781], wall geo 0.98255 CI [0.97402, 0.99116], outcomes/spreads identical 40/40; internal frozen-heuristic screen; not Macondo/promotion |
+| 20299055 | 40 | 20299094 | CONSUMED | supplemental descriptive-only root `benchmarks/benchmark.py` for lane-anchor-mask; artifact `BENCH-root-harness-20299055.json`; Moves/Sec 324784.41, score_rate 0.425 (17-23-0) vs frozen heuristic; not keep/revert; not Macondo/promotion |
 
 Register the next **keep/revert** cycle as a new row with the exact `base_seed`/`games>=40` and status `RESERVED_NOT_INVOKED` before running:
 

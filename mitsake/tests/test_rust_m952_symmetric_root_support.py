@@ -82,15 +82,24 @@ def test_opening_treatment_fills_distinct_transpose_orbits_at_equal_work():
 def test_nwl23_union_wide_opening_preserves_baseline_root_count_at_equal_work():
     lexicon_path = Path(__file__).parents[1] / "lexicons" / "nwl23.txt"
     lexicon = get_cached_lexicon(str(lexicon_path))
-    view = _view(rack_text="ACEHINR", lexicon=lexicon)
-    _, control = _choose(view, False)
-    _, treatment = _choose(view, True)
+    view = _view(rack_text="ADEILNO", lexicon=lexicon)
+    control_move, control = _choose(view, False)
+    treatment_move, treatment = _choose(view, True)
     control_roots = control.depth2_candidate_root_ids
     treatment_roots = treatment.depth2_candidate_root_ids
+    control_orbits = {_root_orbit(root) for root in control_roots}
+    treatment_orbits = {_root_orbit(root) for root in treatment_roots}
+    legal = generate_plays(view.board, view.rack, lexicon)
+    assert control_move is not None and treatment_move is not None
+    assert control_move in legal and treatment_move in legal
     assert len(control_roots) > 12
     assert len(treatment_roots) == len(control_roots)
-    assert len({_root_orbit(root) for root in treatment_roots}) == len(treatment_roots)
+    assert len(treatment_orbits) == len(treatment_roots)
+    assert not treatment_orbits <= control_orbits
+    assert all(visit == 8 for visit in control.depth2_candidate_visits)
+    assert all(visit == 8 for visit in treatment.depth2_candidate_visits)
     assert sum(control.depth2_candidate_visits) == sum(treatment.depth2_candidate_visits)
+    assert sum(control.depth2_candidate_visits) == 8 * len(control_roots)
     assert not control.depth2_cap_hit and not treatment.depth2_cap_hit
 
 

@@ -23,7 +23,7 @@ def _independent_reference(means, budget):
     total = k_count * l_count
     harmonic = sum(1 / r for r in range(1, total + 1))
     active = {(i, j) for i in range(k_count) for j in range(l_count)}
-    sums = {leaf: 0.0 for leaf in active}
+    sums = {leaf: F(0) for leaf in active}
     counts = {leaf: 0 for leaf in active}
     removed_history = []
     phase = 1
@@ -31,7 +31,7 @@ def _independent_reference(means, budget):
         n_target = math.ceil((budget - total) / (harmonic * (total + 1 - phase)))
         for i, j in sorted(active):
             while counts[i, j] < n_target:
-                sums[i, j] += float(means[i][j])
+                sums[i, j] += F(str(means[i][j]))
                 counts[i, j] += 1
         estimates = {leaf: sums[leaf] / counts[leaf] for leaf in active}
         trees = sorted({i for i, _ in active})
@@ -54,7 +54,10 @@ def _independent_reference(means, budget):
         phase += len(removed)
         if len({i for i, _ in active}) == 1:
             break
-    action_values = tuple(min(float(value) for value in row) for row in means)
+    action_values = tuple(
+        min(sums[i, j] / counts[i, j] for j in range(l_count))
+        for i in range(k_count)
+    )
     action = max(range(k_count), key=lambda i: (action_values[i], -i))
     return action, tuple(tuple(counts[i, j] for j in range(l_count)) for i in range(k_count)), tuple(removed_history)
 
@@ -108,6 +111,20 @@ def test_srmcts_matches_independent_pseudocode_reference_on_fixed_tree():
     assert (actual.action, actual.sample_counts, actual.eliminated) == expected
     assert actual.action_values == (0.2, 0.1, 0.0)
     assert actual.calls <= budget
+
+
+def test_srmcts_action_values_follow_observed_samples_not_population_oracle():
+    tape = LeafTape(8629001, "aligned", True, 256)
+    result = srmcts(tape, 256)
+    observed = []
+    for i, row in enumerate(result.sample_counts):
+        leaf_means = []
+        for j, n in enumerate(row):
+            total = sum((F(str(tape.value(i, j, t))) for t in range(n)), start=F(0))
+            leaf_means.append(total / n)
+        observed.append(float(min(leaf_means)))
+    assert result.action_values == tuple(observed)
+    assert result.action_values != exact_action_values(tape.means)
 
 
 def test_uniform_search_uses_the_full_leaf_budget_and_returns_a_supported_action():

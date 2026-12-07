@@ -1,11 +1,12 @@
-// macondo-cgp-bot: one-shot BestPlay(bot) on a CGP snapshot (Macondo v0.13.8 API).
-// Built against github.com/domino14/macondo v0.13.8; see docs/plan/macondo-cgp-bot.md.
+// macondo-cgp-bot: one-shot BestPlay(bot) on a CGP snapshot (Macondo v0.13.9 API).
+// Built against github.com/domino14/macondo v0.13.9; see docs/plan/macondo-cgp-bot.md.
 package main
 
 import (
 	"context"
 	"crypto/sha256"
 	"encoding/hex"
+	"encoding/json"
 	"fmt"
 	"math"
 	"os"
@@ -25,7 +26,25 @@ import (
 	"github.com/domino14/macondo/turnplayer"
 )
 
-const defaultHardTimeLimitSec = 180
+const (
+	defaultHardTimeLimitSec   = 180
+	bestplayMetricsJSONEnvKey = "MACONDO_BOT_BESTPLAY_METRICS_JSON"
+)
+
+func bestplayMetricsJSONRequested(getenv func(string) string) bool {
+	return strings.TrimSpace(getenv(bestplayMetricsJSONEnvKey)) == "1"
+}
+
+func formatBestPlayMetricsJSON(elapsedNS int64, ctxErr error) ([]byte, error) {
+	contextError := ""
+	if ctxErr != nil {
+		contextError = ctxErr.Error()
+	}
+	return json.Marshal(struct {
+		BestPlayElapsedNS int64  `json:"bestplay_elapsed_ns"`
+		ContextError      string `json:"context_error"`
+	}{BestPlayElapsedNS: elapsedNS, ContextError: contextError})
+}
 
 func main() {
 	zerolog.SetGlobalLevel(zerolog.WarnLevel)
@@ -172,7 +191,15 @@ func run() error {
 	bestPlayStarted := time.Now()
 	m, err := tp.BestPlay(ctx)
 	bestPlayElapsed := time.Since(bestPlayStarted)
-	fmt.Printf("METRICS: elapsed_ns=%d ctx_err=%v inferred=%d details=%q\n", bestPlayElapsed.Nanoseconds(), ctx.Err(), tp.LastInferenceCount(), tp.BestPlayDetails(ctx))
+	bestPlayContextErr := ctx.Err()
+	fmt.Printf("METRICS: elapsed_ns=%d ctx_err=%v inferred=%d details=%q\n", bestPlayElapsed.Nanoseconds(), bestPlayContextErr, tp.LastInferenceCount(), tp.BestPlayDetails(ctx))
+	if bestplayMetricsJSONRequested(os.Getenv) {
+		payload, marshalErr := formatBestPlayMetricsJSON(bestPlayElapsed.Nanoseconds(), bestPlayContextErr)
+		if marshalErr != nil {
+			return marshalErr
+		}
+		fmt.Printf("METRICS_JSON:%s\n", payload)
+	}
 	if err != nil {
 		return err
 	}

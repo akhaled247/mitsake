@@ -7,6 +7,21 @@ use std::sync::{mpsc, Mutex};
 use std::thread;
 use std::time::{Duration, Instant};
 
+#[derive(Clone)]
+pub struct Depth2FirstReplyBestPlayProfile {
+    pub board: Vec<u8>,
+    pub rack_counts: Vec<i32>,
+    pub cross_masks: Vec<u32>,
+    pub total_elapsed_ns: u64,
+    pub walk_elapsed_ns: u64,
+    pub dedup_key_construct_lookup_insert_ns: u64,
+    pub placement_scored_play_ns: u64,
+    pub remaining_traversal_ns: u64,
+    pub walk_node_visits: u64,
+    pub count: i32,
+    pub best: Option<(i32, String, usize, usize, bool, Vec<(usize, usize, u8, bool)>)>,
+}
+
 thread_local! {
     static LAST_DEPTH2_ROOT_MOVEGEN_MS: Cell<f64> = const { Cell::new(0.0) };
     static LAST_DEPTH2_ROOT_PLAY_COUNT: Cell<usize> = const { Cell::new(0) };
@@ -42,6 +57,12 @@ thread_local! {
     static LAST_DEPTH2_POST_CAP_FALLBACK_CALLS: Cell<u32> = const { Cell::new(0) };
     static LAST_DEPTH2_PARTIAL_ROOT_COMPARISON: RefCell<Option<(crate::score::ScoredPlacement, crate::score::ScoredPlacement)>> = const { RefCell::new(None) };
     static M793_FORCED_SERIAL_INTERRUPT_AFTER_PLY: Cell<Option<usize>> = const { Cell::new(None) };
+    static DEPTH2_FIRST_REPLY_PROFILE_ARMED: Cell<bool> = const { Cell::new(false) };
+    static LAST_DEPTH2_FIRST_REPLY_PROFILE: RefCell<Option<Depth2FirstReplyBestPlayProfile>> =
+        const { RefCell::new(None) };
+    static DEPTH2_FIRST_OWN_RESPONSE_PROFILE_ARMED: Cell<bool> = const { Cell::new(false) };
+    static LAST_DEPTH2_FIRST_OWN_RESPONSE_PROFILE:
+        RefCell<Option<Depth2FirstReplyBestPlayProfile>> = const { RefCell::new(None) };
 }
 
 pub fn set_m793_forced_serial_interrupt_after_ply(ply: Option<usize>) {
@@ -89,6 +110,102 @@ pub fn set_last_depth2_cvar_diagnostics(state_band: i8, lower_active: bool, uppe
 
 pub fn last_depth2_cvar_diagnostics() -> (i8, bool, bool) {
     LAST_DEPTH2_CVAR_DIAGNOSTICS.with(Cell::get)
+}
+
+/// Opt-in one-shot capture of the first `generate_plays_best` opponent reply
+/// inside `depth2_trial_value`. Ordinary search never arms this.
+pub fn arm_depth2_first_reply_best_play_profile() {
+    LAST_DEPTH2_FIRST_REPLY_PROFILE.with(|slot| *slot.borrow_mut() = None);
+    DEPTH2_FIRST_REPLY_PROFILE_ARMED.with(|armed| armed.set(true));
+}
+
+pub fn last_depth2_first_reply_best_play_profile() -> Option<Depth2FirstReplyBestPlayProfile> {
+    LAST_DEPTH2_FIRST_REPLY_PROFILE.with(|slot| slot.borrow().clone())
+}
+
+/// Opt-in one-shot capture of the first ply-1 own-response `generate_plays_best`
+/// inside `depth2_trial_value`. Separate arm from the opponent-reply capture.
+/// Ordinary search never arms this.
+pub fn arm_depth2_first_own_response_best_play_profile() {
+    LAST_DEPTH2_FIRST_OWN_RESPONSE_PROFILE.with(|slot| *slot.borrow_mut() = None);
+    DEPTH2_FIRST_OWN_RESPONSE_PROFILE_ARMED.with(|armed| armed.set(true));
+}
+
+pub fn last_depth2_first_own_response_best_play_profile() -> Option<Depth2FirstReplyBestPlayProfile>
+{
+    LAST_DEPTH2_FIRST_OWN_RESPONSE_PROFILE.with(|slot| slot.borrow().clone())
+}
+
+fn snapshot_generate_plays_best_profile(
+    board: &[u8; CELLS],
+    rack_counts: &[i32; 27],
+    cross_masks: &[u32],
+    trie: &Trie,
+) -> (
+    crate::movegen::BestPlayResult,
+    Depth2FirstReplyBestPlayProfile,
+) {
+    let profile = generate_plays_best_profiled(board, rack_counts, cross_masks, trie);
+    let best = profile.result.best.as_ref().map(|play| {
+        (
+            play.score,
+            play.main_word.clone(),
+            play.row,
+            play.col,
+            play.horizontal,
+            play.placements.clone(),
+        )
+    });
+    let capture = Depth2FirstReplyBestPlayProfile {
+        board: board.to_vec(),
+        rack_counts: rack_counts.to_vec(),
+        cross_masks: cross_masks.to_vec(),
+        total_elapsed_ns: profile.total_elapsed_ns,
+        walk_elapsed_ns: profile.walk_elapsed_ns,
+        dedup_key_construct_lookup_insert_ns: profile.dedup_key_construct_lookup_insert_ns,
+        placement_scored_play_ns: profile.placement_scored_play_ns,
+        remaining_traversal_ns: profile.remaining_traversal_ns,
+        walk_node_visits: profile.walk_node_visits,
+        count: profile.result.count,
+        best,
+    };
+    (profile.result, capture)
+}
+
+fn generate_plays_best_first_reply_maybe_profiled(
+    board: &[u8; CELLS],
+    rack_counts: &[i32; 27],
+    cross_masks: &[u32],
+    trie: &Trie,
+) -> crate::movegen::BestPlayResult {
+    if !DEPTH2_FIRST_REPLY_PROFILE_ARMED.with(Cell::get) {
+        return generate_plays_best(board, rack_counts, cross_masks, trie);
+    }
+    DEPTH2_FIRST_REPLY_PROFILE_ARMED.with(|armed| armed.set(false));
+    let (result, capture) =
+        snapshot_generate_plays_best_profile(board, rack_counts, cross_masks, trie);
+    LAST_DEPTH2_FIRST_REPLY_PROFILE.with(|slot| {
+        *slot.borrow_mut() = Some(capture);
+    });
+    result
+}
+
+fn generate_plays_best_first_own_response_maybe_profiled(
+    board: &[u8; CELLS],
+    rack_counts: &[i32; 27],
+    cross_masks: &[u32],
+    trie: &Trie,
+) -> crate::movegen::BestPlayResult {
+    if !DEPTH2_FIRST_OWN_RESPONSE_PROFILE_ARMED.with(Cell::get) {
+        return generate_plays_best(board, rack_counts, cross_masks, trie);
+    }
+    DEPTH2_FIRST_OWN_RESPONSE_PROFILE_ARMED.with(|armed| armed.set(false));
+    let (result, capture) =
+        snapshot_generate_plays_best_profile(board, rack_counts, cross_masks, trie);
+    LAST_DEPTH2_FIRST_OWN_RESPONSE_PROFILE.with(|slot| {
+        *slot.borrow_mut() = Some(capture);
+    });
+    result
 }
 
 struct Depth2TrialProfileGuard(Option<Instant>);
@@ -164,7 +281,8 @@ use crate::klv2;
 use crate::mccfr::MccfrPlus;
 use crate::movegen::{
     generate_bingo_letter_patterns, generate_plays_all, generate_plays_all_parallel,
-    generate_plays_best, generate_plays_best_static_equity, generate_plays_max_score,
+    generate_plays_best, generate_plays_best_profiled, generate_plays_best_static_equity,
+    generate_plays_max_score,
     generate_plays_softmax_sample, generate_plays_topk_score, generate_plays_topk_static_equity,
     MovegenContextCacheGuard, MovegenDeadlineGuard,
 };
@@ -1482,6 +1600,16 @@ fn subtract_keys_bag(bag: &mut BagVec, keys: &[String]) -> bool {
     true
 }
 
+fn add_keys_bag(bag: &mut BagVec, keys: &[String]) {
+    for key in keys {
+        if let Some((_, count)) = bag.iter_mut().find(|(letter, _)| letter == key) {
+            *count += 1;
+        } else {
+            bag.push((key.clone(), 1));
+        }
+    }
+}
+
 fn multiset_legal_sample(unseen: &[(String, u32)], sampled: &[String]) -> bool {
     let mut need: HashMap<String, u32> = HashMap::new();
     for key in sampled {
@@ -1628,6 +1756,7 @@ fn draw_tiles_from_world(
     Ok(chosen)
 }
 
+#[cfg(test)]
 fn add_tokens_to_rack(rack_counts: &mut [i32; 27], drawn: &[String]) {
     for token in drawn {
         if let Some(tile) = Tile::from_token(token) {
@@ -1640,6 +1769,7 @@ fn add_tokens_to_rack(rack_counts: &mut [i32; 27], drawn: &[String]) {
     }
 }
 
+#[cfg(test)]
 fn refill_rack_from_world(
     bag: &mut BagVec,
     draw_order: &[String],
@@ -1752,11 +1882,9 @@ fn parallel_legacy_trial_value(
     let mut cursor = 0usize;
     let mut value = play.score as f64;
 
-    // Scrabble refills the player who just played before the opponent's turn.
-    // Draw those tiles first so the opponent's refill cannot consume them.
-    refill_rack_from_world(&mut bag, draw_order, &mut cursor, &mut our_counts).ok()?;
-
-    // Opponent's best immediate score reply.
+    // Opponent's best immediate score reply. Mode 0 / EX-017 C.5 draws the
+    // opponent refill from the residual world first; the root refill is the
+    // ply-1 draw below, matching serial `depth2_trial_value`.
     if cap_reached(started, cap_ms) {
         return None;
     }
@@ -2439,36 +2567,19 @@ fn depth2_trial_value_with_terminal_mode(
     let setup_started = DEPTH2_STAGE_PROFILE_ENABLED
         .with(Cell::get)
         .then(Instant::now);
+    let mut opp_counts = rack_counts_from_tokens(sampled);
     reset_bag_from_unseen(bag_scratch, unseen);
     if !subtract_keys_bag(bag_scratch, sampled) {
         return Ok((0.0, false, rng));
     }
     let (rack1_letters, rack1_blanks) = remaining_letters(rack_counts, &play.placements);
-    let mut opp_counts = rack_counts_from_tokens(sampled);
     let mut our_counts = letters_to_rack_counts(&rack1_letters, &rack1_blanks);
+    let mut value = play.score as f64;
     let mut board = *board_after;
     let mut masks: Vec<u32> = root_reply_masks.to_vec();
-    let mut value = play.score as f64;
     let mut rng = rng;
     let mut common_draw_cursor = 0usize;
     let mut cached_counter = None;
-    if counter_search_mode == 0 {
-        // The root player's refill is the first draw after the root play. In
-        // this mode the opponent reply policy depends only on its rack and the
-        // public board, so sampling the hidden root refill here does not leak
-        // information into its choice.
-        if let Some(order) = common_draw_order {
-            refill_rack_from_world(bag_scratch, order, &mut common_draw_cursor, &mut our_counts)?;
-        } else {
-            let own_total = our_counts.iter().map(|&count| count.max(0) as usize).sum::<usize>();
-            let need = RACK_SIZE.saturating_sub(own_total).min(bag_total(bag_scratch) as usize);
-            if need > 0 {
-                let (drawn, new_rng) = draw_tiles(py, bag_scratch, need, rng)?;
-                rng = new_rng;
-                add_tokens_to_rack(&mut our_counts, &drawn);
-            }
-        }
-    }
     if counter_search_mode == 1 {
         // Reserve our root refill once, before comparing replies. All branches
         // see the same hypothetical rack, never the actual hidden rack.
@@ -2597,11 +2708,20 @@ fn depth2_trial_value_with_terminal_mode(
             } else if inner_select_equity {
                 generate_plays_best_static_equity(&board, &opp_counts, &masks, trie).best
             } else {
-                generate_plays_best(&board, &opp_counts, &masks, trie).best
+                generate_plays_best_first_reply_maybe_profiled(
+                    &board,
+                    &opp_counts,
+                    &masks,
+                    trie,
+                )
+                .best
             };
-            // The root refills immediately after its preceding play, before the
-            // opponent acts. Draw only after the reply was selected over the
-            // shared hidden-rack worlds, so the opponent cannot observe it.
+            // Modes 2-4 reserve the root refill after the opponent reply is
+            // chosen, so shared hidden-rack worlds do not leak those tiles
+            // into reply selection. Legacy mode 0 does not draw here: ply 1
+            // already refills the root after the opponent draw (Python
+            // `_depth2_trial_value` / EX-017 C.5). Mode 1 reserved the refill
+            // before comparing replies.
             if (counter_search_mode == 2 || counter_search_mode == 3 || counter_search_mode == 4)
                 && ply == 0
             {
@@ -2758,7 +2878,13 @@ fn depth2_trial_value_with_terminal_mode(
             } else if inner_select_equity {
                 generate_plays_best_static_equity(&board, &our_counts, &masks, trie).best
             } else {
-                generate_plays_best(&board, &our_counts, &masks, trie).best
+                generate_plays_best_first_own_response_maybe_profiled(
+                    &board,
+                    &our_counts,
+                    &masks,
+                    trie,
+                )
+                .best
             };
             if let Some(started) = response_started {
                 let ms = started.elapsed().as_secs_f64() * 1000.0;
@@ -5933,7 +6059,6 @@ fn evaluate_depth2_candidate_trial(
     }
     Ok(value)
 }
-
 pub fn search_choose_depth2(
     py: Python<'_>,
     board: &[u8; CELLS],
@@ -7502,6 +7627,7 @@ pub fn search_choose_depth2(
     let mut sh_counts: Vec<usize> = Vec::new();
     let mut uniform_union_counts: Vec<usize> = Vec::new();
     let mut uniform_union_selection_valid = true;
+    let mut account_pre_trial_deadline_fallbacks = false;
     if depth2_allocator == "uniform" && candidate_pool == "equity_score_union" {
         uniform_union_counts.resize(ranked.len(), 0);
     }
@@ -9617,13 +9743,23 @@ pub fn search_choose_depth2(
                 // schedule computing depth-1 fallback values for every root.
                 // A partial round is not a fair basis for choosing among roots,
                 // so use the existing equity-top fallback in that case.
+                // If the clock was already expired before any trial, still
+                // run the scheduled depth-1 estimates so fallback counts
+                // match work; do not rank them.
                 if !uniform_union_counts.is_empty() && (cap_hit || cap_reached(started, cap_ms)) {
                     cap_hit = true;
                     record_depth2_cap_crossing(started);
                     if cand_index != 0 {
                         uniform_union_selection_valid = false;
                     }
-                    break 'uniform_trial_rounds;
+                    if trials_full + trials_fallback == 0 {
+                        account_pre_trial_deadline_fallbacks = true;
+                        uniform_union_selection_valid = false;
+                    } else if !account_pre_trial_deadline_fallbacks {
+                        break 'uniform_trial_rounds;
+                    } else {
+                        uniform_union_selection_valid = false;
+                    }
                 }
                 let (sampled, new_rng) = sample_opponent_for_trial(
                     py,
@@ -9677,7 +9813,9 @@ pub fn search_choose_depth2(
                         // the depth-2 deadline. Discard the incomplete round so
                         // root order cannot decide which candidates are scored.
                         uniform_union_selection_valid = false;
-                        break 'uniform_trial_rounds;
+                        if !account_pre_trial_deadline_fallbacks {
+                            break 'uniform_trial_rounds;
+                        }
                     }
                 }
             }

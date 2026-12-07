@@ -29,6 +29,8 @@ class StreamResult:
     treatment_error: float
     control_regret: float
     treatment_regret: float
+    control_evaluator_calls: int
+    treatment_evaluator_calls: tuple[int, int]
 
     def jsonable(self):
         return asdict(self)
@@ -49,6 +51,11 @@ def _mean(xs):
     return sum(xs) / len(xs)
 
 
+def _evaluate(xs) -> tuple[float, int]:
+    """Return (mean, evaluator_calls) for one consumed outcome window."""
+    return _mean(xs), len(xs)
+
+
 def run_stream(seed: int, means=MEANS, sigma: float = 0.50) -> StreamResult:
     """Compare equal-work same-sample and train/freeze/evaluate estimators."""
     if sigma < 0:
@@ -64,16 +71,29 @@ def run_stream(seed: int, means=MEANS, sigma: float = 0.50) -> StreamResult:
     )
 
     control, treatment = [], []
+    control_calls = 0
+    treatment_calls = [0, 0]
     for root in range(2):
-        control_means = tuple(_mean(samples[root][p][:40]) for p in range(3))
+        control_means = []
+        for p in range(3):
+            mean, n = _evaluate(samples[root][p][:40])
+            control_means.append(mean)
+            control_calls += n
+        control_means = tuple(control_means)
         cp = max(range(3), key=lambda p: (control_means[p], -p))
         control.append(ArmResult(root, cp, control_means[cp], means[root][cp],
                                  tuple(range(40)), tuple(range(40))))
 
-        train_means = tuple(_mean(samples[root][p][:20]) for p in range(3))
+        train_means = []
+        for p in range(3):
+            mean, n = _evaluate(samples[root][p][:20])
+            train_means.append(mean)
+            treatment_calls[root] += n
+        train_means = tuple(train_means)
         tp = max(range(3), key=lambda p: (train_means[p], -p))
         eval_indices = tuple(range(20, 80))
-        estimate = _mean(tuple(samples[root][tp][i] for i in eval_indices))
+        estimate, n_eval = _evaluate(tuple(samples[root][tp][i] for i in eval_indices))
+        treatment_calls[root] += n_eval
         treatment.append(ArmResult(root, tp, estimate, means[root][tp],
                                    tuple(range(20)), eval_indices))
 
@@ -86,6 +106,8 @@ def run_stream(seed: int, means=MEANS, sigma: float = 0.50) -> StreamResult:
         control_error, treatment_error,
         oracle[0] - control[control_root].exact_value,
         oracle[0] - treatment[treatment_root].exact_value,
+        control_calls,
+        tuple(treatment_calls),
     )
 
 
@@ -102,9 +124,6 @@ def paired_bootstrap_lower(differences, seed=86308600, draws=20_000, alpha=0.05)
 
 def work_counts(result: StreamResult):
     return {
-        "control_per_root": sum(len(x.evaluation_indices) for x in result.control),
-        "treatment_per_root": [
-            len(x.selection_indices) * 3 + len(x.evaluation_indices)
-            for x in result.treatment
-        ],
+        "control_per_root": result.control_evaluator_calls,
+        "treatment_per_root": list(result.treatment_evaluator_calls),
     }

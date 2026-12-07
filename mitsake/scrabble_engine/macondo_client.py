@@ -11,7 +11,9 @@ import sys
 import tempfile
 import threading
 import time
+from collections.abc import Callable
 from pathlib import Path
+from typing import TypedDict
 
 from .macondo_move import macondo_paren_word_to_dots
 
@@ -19,6 +21,17 @@ _GEN_LINE = re.compile(r"^\s*(\d+):\s+(\S+)\s+(\S+)")
 _GEN_TABLE = re.compile(r"GEN_TABLE_START\s*(.*?)\s*GEN_TABLE_END", re.DOTALL)
 _PLAYED_RE = re.compile(r"played\s+(\S+)\s+(\S+)\s+for", re.IGNORECASE)
 _COMMIT_REF = re.compile(r"^#\d+$")
+_METRICS_JSON_PREFIX = "METRICS_JSON:"
+_MISSING = object()
+
+
+class MacondoBestPlayMetrics(TypedDict):
+    bestplay_elapsed_ns: int
+    context_error: str
+
+
+class MacondoBestPlayTelemetryError(RuntimeError):
+    """Helper stdout did not contain exactly one valid BestPlay METRICS_JSON record."""
 
 
 def _windows_process_times(handle: int) -> dict[str, float | int]:
@@ -437,6 +450,39 @@ def _plays_from_helper_stdout(combined: str) -> list[str]:
     raise RuntimeError(f"macondo-cgp-bot missing PLAY line: {combined[-1500:]}")
 
 
+def parse_macondo_bestplay_metrics(stdout: str) -> MacondoBestPlayMetrics:
+    """Parse exactly one context-bound helper ``METRICS_JSON`` record from stdout."""
+    payloads: list[str] = []
+    for line in stdout.splitlines():
+        text = line.strip()
+        if text.startswith(_METRICS_JSON_PREFIX):
+            payloads.append(text[len(_METRICS_JSON_PREFIX) :])
+    if len(payloads) != 1:
+        raise MacondoBestPlayTelemetryError(
+            "expected exactly one METRICS_JSON record on helper stdout"
+        )
+    try:
+        record = json.loads(payloads[0])
+    except json.JSONDecodeError as exc:
+        raise MacondoBestPlayTelemetryError("malformed METRICS_JSON") from exc
+    if not isinstance(record, dict):
+        raise MacondoBestPlayTelemetryError("malformed METRICS_JSON")
+    elapsed_ns = record.get("bestplay_elapsed_ns", _MISSING)
+    context_error = record.get("context_error", _MISSING)
+    if elapsed_ns is _MISSING or context_error is _MISSING:
+        raise MacondoBestPlayTelemetryError("METRICS_JSON missing required fields")
+    if isinstance(elapsed_ns, bool) or not isinstance(elapsed_ns, int) or elapsed_ns < 0:
+        raise MacondoBestPlayTelemetryError(
+            "bestplay_elapsed_ns must be a nonnegative integer"
+        )
+    if not isinstance(context_error, str):
+        raise MacondoBestPlayTelemetryError("context_error must be a string")
+    return {
+        "bestplay_elapsed_ns": elapsed_ns,
+        "context_error": context_error,
+    }
+
+
 def macondo_bot_play(
     cgp: str,
     *,
@@ -444,16 +490,28 @@ def macondo_bot_play(
     cgp_bot_exe: Path,
     macondo_data_dir: Path,
     timeout: float = 180.0,
+    on_bestplay_metrics: Callable[[MacondoBestPlayMetrics], None] | None = None,
 ) -> list[str]:
-    """Invoke ``macondo-cgp-bot`` (BestPlay for ``bot_code`` on CGP)."""
+    """Invoke ``macondo-cgp-bot`` (BestPlay for ``bot_code`` on CGP).
+
+    Default return is ``list[str]`` plays. When ``on_bestplay_metrics`` is set,
+    stdout must contain exactly one valid ``METRICS_JSON`` record; invalid
+    telemetry is raised and is never estimated from helper wall time.
+    """
     with tempfile.NamedTemporaryFile("w", delete=False, suffix=".cgp", encoding="utf-8") as handle:
         handle.write(cgp)
         cgp_path = handle.name
     env = os.environ.copy()
     env["CGP_FILE"] = cgp_path
     env["MACONDO_BOT_CODE"] = bot_code
-    env["MACONDO_DIR"] = str(macondo_data_dir)
+    data_root = str(Path(macondo_data_dir).resolve())
+    env["MACONDO_DIR"] = data_root
+    env["MACONDO_DATA_PATH"] = str(Path(macondo_data_dir).resolve() / "data")
     env["MACONDO_BOT_TIMEOUT_SEC"] = str(int(timeout))
+    if on_bestplay_metrics is not None:
+        env["MACONDO_BOT_BESTPLAY_METRICS_JSON"] = "1"
+    else:
+        env.pop("MACONDO_BOT_BESTPLAY_METRICS_JSON", None)
     helper_trace_path = env.pop("MITSAKE_MACONDO_HELPER_TRACE_JSONL", None)
     cpu_limit_value = env.pop("MITSAKE_MACONDO_HELPER_CPU_LIMIT_SEC", None)
     helper_cpu_limit = float(cpu_limit_value) if cpu_limit_value is not None else None
@@ -485,7 +543,10 @@ def macondo_bot_play(
     combined = result.stdout + result.stderr
     if result.returncode != 0:
         raise RuntimeError(_subprocess_failure_message(result, cwd=macondo_data_dir))
-    return _plays_from_helper_stdout(combined)
+    plays = _plays_from_helper_stdout(combined)
+    if on_bestplay_metrics is not None:
+        on_bestplay_metrics(parse_macondo_bestplay_metrics(result.stdout or ""))
+    return plays
 
 
 def default_cgp_bot_exe(repo_root: Path | None = None) -> Path:

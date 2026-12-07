@@ -38,9 +38,68 @@ def _edge_count(node: Node) -> int:
     return sum(1 + _edge_count(child) for child in children)
 
 
+def _terminal_path_count(node: Node) -> int:
+    if isinstance(node, Terminal):
+        return 1
+    children = (child for _, child in node.outcomes) if isinstance(node, Chance) else (
+        child for _, child in node.actions
+    )
+    return sum(_terminal_path_count(child) for child in children)
+
+
 def _embed_plan(restricted_sequences, restricted_plan, full_sequences):
     values = dict(zip(restricted_sequences, restricted_plan))
     return np.asarray([values.get(seq, 0.0) for seq in full_sequences], dtype=float)
+
+
+def _select_sequences(sequences, support):
+    selected = []
+    for seq in sequences:
+        if seq[0] == "empty":
+            selected.append(seq)
+            continue
+        info, action = seq
+        if action in support[info]:
+            selected.append(seq)
+    return tuple(selected)
+
+
+def _slice_compiled(
+    full: CompiledGame, support, row_index, col_index, *, terminal_paths: int,
+) -> CompiledGame:
+    """Restrict sequences on the full compiled game, keeping every infoset constraint.
+
+    Pruning unreachable tree branches drops infosets that still share a parent
+    sequence, so an embedded restricted plan can violate the full realization
+    polytope. Slicing columns while retaining all sequence-form equalities
+    keeps one legal action at every information set.
+    """
+    row_sequences = _select_sequences(full.row_sequences, support)
+    col_sequences = _select_sequences(full.col_sequences, support)
+    row_idx = [row_index[seq] for seq in row_sequences]
+    col_idx = [col_index[seq] for seq in col_sequences]
+    return CompiledGame(
+        payoff=full.payoff[np.ix_(row_idx, col_idx)],
+        row_sequences=row_sequences,
+        col_sequences=col_sequences,
+        row_constraints=full.row_constraints[:, row_idx],
+        row_rhs=full.row_rhs,
+        col_constraints=full.col_constraints[:, col_idx],
+        col_rhs=full.col_rhs,
+        information_sets=full.information_sets,
+        terminal_paths=terminal_paths,
+    )
+
+
+def _add_sequence_and_prefixes(support, parents, sequence) -> int:
+    added = 0
+    while sequence[0] != "empty":
+        info, action = sequence
+        if action not in support[info]:
+            support[info].add(action)
+            added += 1
+        sequence = parents[info]
+    return added
 
 
 def _best_response(compiled: CompiledGame, opponent_plan: np.ndarray, player: int):
@@ -60,7 +119,7 @@ def _best_response(compiled: CompiledGame, opponent_plan: np.ndarray, player: in
 def solve_restricted_double_oracle(root: Node, *, tolerance: float = 1e-8,
                                    max_iterations: int = 256) -> dict:
     """Solve an EFG by adding exact best-response sequences to a restricted game."""
-    actions, _ = _actions_by_infoset(root)
+    actions, parents = _actions_by_infoset(root)
     support = {info: {sorted(ids, key=repr)[0]} for info, ids in actions.items()}
     full = compile_game(root)
     full_row_index = {seq: i for i, seq in enumerate(full.row_sequences)}
@@ -72,7 +131,13 @@ def solve_restricted_double_oracle(root: Node, *, tolerance: float = 1e-8,
 
     for iteration in range(1, max_iterations + 1):
         restricted_root = _restrict_tree(root, support)
-        restricted = compile_game(restricted_root)
+        restricted = _slice_compiled(
+            full,
+            support,
+            full_row_index,
+            full_col_index,
+            terminal_paths=_terminal_path_count(restricted_root),
+        )
         traversals += restricted.terminal_paths
         edge_expansions += 3 * _edge_count(restricted_root)
         value, row_plan, _ = _maximin(restricted)
@@ -115,16 +180,11 @@ def solve_restricted_double_oracle(root: Node, *, tolerance: float = 1e-8,
             }
 
         added = 0
-        for player, plan, sequences in (
-            (0, br_x, full.row_sequences), (1, br_y, full.col_sequences),
-        ):
+        for plan, sequences in ((br_x, full.row_sequences), (br_y, full.col_sequences)):
             for sequence, mass in zip(sequences, plan):
                 if mass <= tolerance or sequence[0] == "empty":
                     continue
-                info, action = sequence
-                if action not in support[info]:
-                    support[info].add(action)
-                    added += 1
+                added += _add_sequence_and_prefixes(support, parents, sequence)
         if added == 0:
             raise RuntimeError(
                 f"M745 oracle made no support progress with exploitability "

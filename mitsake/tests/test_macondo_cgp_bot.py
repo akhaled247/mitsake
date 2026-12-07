@@ -66,6 +66,45 @@ def test_macondo_bot_play_parses_play_line(tmp_path: Path):
     assert plays == ["8D HALER"]
 
 
+def test_macondo_bot_play_sets_data_path_to_resolved_macondo_dir(
+    tmp_path: Path, monkeypatch
+):
+    fake_exe = tmp_path / "macondo-cgp-bot.exe"
+    fake_exe.write_text("", encoding="utf-8")
+    install_root = tmp_path / "macondo"
+    install_root.mkdir()
+    data_dir = install_root / "data"
+    data_dir.mkdir()
+    intended_dir = str(install_root.resolve())
+    intended_data = str(data_dir.resolve())
+    stale = str((tmp_path / "stale-datapath").resolve())
+    captured = {}
+
+    def fake_run(cmd, **kwargs):
+        captured.update(kwargs["env"])
+        proc = MagicMock()
+        proc.returncode = 0
+        proc.stdout = "PLAY: 8D HALER\n"
+        proc.stderr = ""
+        return proc
+
+    monkeypatch.setenv("MACONDO_DATA_PATH", stale)
+    with patch("scrabble_engine.macondo_client.subprocess.run", side_effect=fake_run):
+        plays = macondo_bot_play(
+            "board rack scores 0 lex ENABLE1;",
+            bot_code="NO_LEAVE_BOT",
+            cgp_bot_exe=fake_exe,
+            macondo_data_dir=install_root,
+        )
+    assert plays == ["8D HALER"]
+    assert "MACONDO_DIR" in captured
+    assert "MACONDO_DATA_PATH" in captured
+    assert captured["MACONDO_DIR"] == intended_dir
+    assert captured["MACONDO_DATA_PATH"] == intended_data
+    assert captured["MACONDO_DATA_PATH"] != stale
+    assert captured["MACONDO_DIR"] != captured["MACONDO_DATA_PATH"]
+
+
 def test_macondo_hasty_failure_preserves_empty_output_diagnostics(tmp_path: Path):
     macondo_exe = tmp_path / "macondo.exe"
     macondo_exe.write_text("", encoding="utf-8")

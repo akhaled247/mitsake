@@ -10,6 +10,8 @@ use crate::score::{
 };
 use crate::trie::Trie;
 use std::cell::{Cell, RefCell};
+#[cfg(feature = "maxscore-profile")]
+use std::collections::BTreeMap;
 use std::collections::HashMap;
 use std::thread;
 use std::time::Instant;
@@ -22,6 +24,813 @@ pub struct MaxScoreResult {
 pub struct BestPlayResult {
     pub best: Option<ScoredPlacement>,
     pub count: i32,
+}
+
+fn elapsed_ns(start: Instant) -> u64 {
+    start.elapsed().as_nanos().min(u128::from(u64::MAX)) as u64
+}
+
+#[cfg(feature = "maxscore-profile")]
+const WALK_SPLIT_SAMPLE_PERIOD: u64 = 32;
+#[cfg(feature = "maxscore-profile")]
+const WALK_SPLIT_SCALE_METHOD: &str =
+    "scaled_ns = sampled_ns * category_ops / sampled_ops; residual = nested_remaining - scaled_occupied - scaled_empty - scaled_terminal; overshoot if scaled sum exceeds remaining";
+
+#[cfg(feature = "maxscore-profile")]
+#[derive(Clone, Default)]
+struct CoversFalseAgg {
+    covers_false_records: u64,
+    no_future_anchor_records: u64,
+    remaining_insufficient_records: u64,
+    reachable_records: u64,
+    placed_len: BTreeMap<u64, u64>,
+    leftmost: BTreeMap<i64, u64>,
+    rightmost: BTreeMap<i64, u64>,
+    next_anchor: BTreeMap<i64, u64>,
+    empty_span: BTreeMap<i64, u64>,
+    remaining_rack: BTreeMap<u64, u64>,
+    reachable: BTreeMap<u64, u64>,
+    walk_start: BTreeMap<u64, u64>,
+    fixed: BTreeMap<u64, u64>,
+    horizontal: BTreeMap<u64, u64>,
+    composite: BTreeMap<(u8, u8, u8, i8, i8, u8, u8), u64>,
+}
+
+#[cfg(feature = "maxscore-profile")]
+fn hist_bump_u64(map: &mut BTreeMap<u64, u64>, key: u64) {
+    let slot = map.entry(key).or_insert(0);
+    *slot = slot.saturating_add(1);
+}
+
+#[cfg(feature = "maxscore-profile")]
+fn hist_bump_i64(map: &mut BTreeMap<i64, u64>, key: i64) {
+    let slot = map.entry(key).or_insert(0);
+    *slot = slot.saturating_add(1);
+}
+
+#[cfg(feature = "maxscore-profile")]
+fn scale_sampled_ns(sampled_ns: u64, sampled_ops: u64, total_ops: u64) -> u64 {
+    if sampled_ops == 0 {
+        return 0;
+    }
+    sampled_ns.saturating_mul(total_ops) / sampled_ops
+}
+
+#[cfg(feature = "maxscore-profile")]
+fn reset_walk_split_buckets() {
+    PROFILE_WALK_SPLIT_ENABLED.with(|cell| cell.set(false));
+    PROFILE_DIAG_COUNTS_ENABLED.with(|cell| cell.set(false));
+    PROFILE_SPLIT_OCCUPIED_OPS.with(|cell| cell.set(0));
+    PROFILE_SPLIT_OCCUPIED_SAMPLED.with(|cell| cell.set(0));
+    PROFILE_SPLIT_OCCUPIED_NS.with(|cell| cell.set(0));
+    PROFILE_SPLIT_EMPTY_OPS.with(|cell| cell.set(0));
+    PROFILE_SPLIT_EMPTY_SAMPLED.with(|cell| cell.set(0));
+    PROFILE_SPLIT_EMPTY_NS.with(|cell| cell.set(0));
+    PROFILE_SPLIT_TERMINAL_OPS.with(|cell| cell.set(0));
+    PROFILE_SPLIT_TERMINAL_SAMPLED.with(|cell| cell.set(0));
+    PROFILE_SPLIT_TERMINAL_NS.with(|cell| cell.set(0));
+    PROFILE_RECORD_CALLS.with(|cell| cell.set(0));
+    PROFILE_COVERS_EVAL_CALLS.with(|cell| cell.set(0));
+    PROFILE_PLACEMENT_SCORE_EVAL_CALLS.with(|cell| cell.set(0));
+    PROFILE_WALK_HORIZONTAL.with(|cell| cell.set(false));
+    PROFILE_WALK_FIXED.with(|cell| cell.set(0));
+    PROFILE_WALK_START.with(|cell| cell.set(0));
+    PROFILE_RACK_TILE_SUM.with(|cell| cell.set(0));
+    PROFILE_COVERS_ORIGIN_HITS.with(|hits| hits.borrow_mut().clear());
+    PROFILE_COVERS_FALSE_AGG.with(|agg| *agg.borrow_mut() = CoversFalseAgg::default());
+}
+
+#[cfg(feature = "maxscore-profile")]
+struct MaxScoreWalkSplitGuard;
+
+#[cfg(feature = "maxscore-profile")]
+impl MaxScoreWalkSplitGuard {
+    fn new() -> Self {
+        reset_walk_split_buckets();
+        PROFILE_WALK_SPLIT_ENABLED.with(|cell| cell.set(true));
+        PROFILE_DIAG_COUNTS_ENABLED.with(|cell| cell.set(true));
+        Self
+    }
+}
+
+#[cfg(feature = "maxscore-profile")]
+impl Drop for MaxScoreWalkSplitGuard {
+    fn drop(&mut self) {
+        PROFILE_WALK_SPLIT_ENABLED.with(|cell| cell.set(false));
+        PROFILE_DIAG_COUNTS_ENABLED.with(|cell| cell.set(false));
+    }
+}
+
+#[cfg(feature = "maxscore-profile")]
+#[inline(always)]
+fn bump_record_call() {
+    if PROFILE_DIAG_COUNTS_ENABLED.with(Cell::get) {
+        PROFILE_RECORD_CALLS.with(|slot| slot.set(slot.get().saturating_add(1)));
+    }
+}
+
+#[cfg(feature = "maxscore-profile")]
+#[inline(always)]
+fn bump_covers_eval() {
+    if PROFILE_DIAG_COUNTS_ENABLED.with(Cell::get) {
+        PROFILE_COVERS_EVAL_CALLS.with(|slot| slot.set(slot.get().saturating_add(1)));
+    }
+}
+
+#[cfg(feature = "maxscore-profile")]
+#[inline(always)]
+fn bump_placement_score_eval() {
+    if PROFILE_DIAG_COUNTS_ENABLED.with(Cell::get) {
+        PROFILE_PLACEMENT_SCORE_EVAL_CALLS.with(|slot| slot.set(slot.get().saturating_add(1)));
+    }
+}
+
+#[cfg(feature = "maxscore-profile")]
+#[derive(Clone, Copy)]
+struct CoversOriginHit {
+    horizontal: bool,
+    fixed: u8,
+    walk_start: u8,
+    leftmost_placed_index: u8,
+    leftmost_placed_row: u8,
+    leftmost_placed_col: u8,
+    leftmost_covered_anchor_index: i8,
+    leftmost_covered_anchor_row: i8,
+    leftmost_covered_anchor_col: i8,
+    placed_len: u8,
+    key: u128,
+}
+
+#[cfg(feature = "maxscore-profile")]
+#[derive(Clone)]
+pub struct CoversOriginSummary {
+    pub covers_passing_records: u64,
+    pub unique_keys: u64,
+    pub multiplicity_histogram: Vec<(u64, u64)>,
+    pub opposite_orientation_single_tile_records: u64,
+    pub same_lane_extra_start_records: u64,
+    pub leftmost_placed_ne_leftmost_covered_anchor_records: u64,
+    pub ambiguous_unclassifiable_records: u64,
+    pub missing_leftmost_covered_anchor_records: u64,
+    pub mixed_orientation_multitile_records: u64,
+    pub overlap_orientation_and_extra_start_records: u64,
+    pub same_key_same_orientation_multiple_fixed_records: u64,
+    pub duplicate_same_start_records: u64,
+}
+
+#[cfg(feature = "maxscore-profile")]
+fn empty_covers_origin_summary() -> CoversOriginSummary {
+    CoversOriginSummary {
+        covers_passing_records: 0,
+        unique_keys: 0,
+        multiplicity_histogram: Vec::new(),
+        opposite_orientation_single_tile_records: 0,
+        same_lane_extra_start_records: 0,
+        leftmost_placed_ne_leftmost_covered_anchor_records: 0,
+        ambiguous_unclassifiable_records: 0,
+        missing_leftmost_covered_anchor_records: 0,
+        mixed_orientation_multitile_records: 0,
+        overlap_orientation_and_extra_start_records: 0,
+        same_key_same_orientation_multiple_fixed_records: 0,
+        duplicate_same_start_records: 0,
+    }
+}
+
+fn lane_index(row: usize, col: usize, horizontal: bool) -> usize {
+    if horizontal {
+        col
+    } else {
+        row
+    }
+}
+
+fn lane_anchor_mask(anchor_indexes: &[usize]) -> u16 {
+    let mut mask = 0u16;
+    for &index in anchor_indexes {
+        mask |= 1u16 << index;
+    }
+    mask
+}
+
+#[cfg(feature = "maxscore-profile")]
+fn set_covers_origin_walk(horizontal: bool, fixed: usize, start: usize) {
+    if !PROFILE_DIAG_COUNTS_ENABLED.with(Cell::get) {
+        return;
+    }
+    PROFILE_WALK_HORIZONTAL.with(|cell| cell.set(horizontal));
+    PROFILE_WALK_FIXED.with(|cell| cell.set(fixed));
+    PROFILE_WALK_START.with(|cell| cell.set(start));
+}
+
+#[cfg(feature = "maxscore-profile")]
+fn capture_covers_origin_if_armed(
+    placed: &[(usize, usize, u8, bool)],
+    horizontal: bool,
+    fixed: usize,
+    anchors: &std::collections::HashSet<(usize, usize)>,
+    board_empty: bool,
+) {
+    if !PROFILE_DIAG_COUNTS_ENABLED.with(Cell::get) || placed.is_empty() {
+        return;
+    }
+    let mut leftmost_placed_index = usize::MAX;
+    let mut leftmost_placed_row = 0usize;
+    let mut leftmost_placed_col = 0usize;
+    for &(row, col, _, _) in placed {
+        let index = lane_index(row, col, horizontal);
+        if index < leftmost_placed_index {
+            leftmost_placed_index = index;
+            leftmost_placed_row = row;
+            leftmost_placed_col = col;
+        }
+    }
+    let mut leftmost_covered_anchor_index: Option<usize> = None;
+    let mut leftmost_covered_anchor_row = 0usize;
+    let mut leftmost_covered_anchor_col = 0usize;
+    for &(row, col, _, _) in placed {
+        let covered = if board_empty {
+            row == CENTER && col == CENTER
+        } else {
+            anchors.contains(&(row, col))
+        };
+        if !covered {
+            continue;
+        }
+        let index = lane_index(row, col, horizontal);
+        let better = match leftmost_covered_anchor_index {
+            None => true,
+            Some(best) => index < best,
+        };
+        if better {
+            leftmost_covered_anchor_index = Some(index);
+            leftmost_covered_anchor_row = row;
+            leftmost_covered_anchor_col = col;
+        }
+    }
+    let walk_start = PROFILE_WALK_START.with(Cell::get);
+    let (anchor_index, anchor_row, anchor_col) = match leftmost_covered_anchor_index {
+        Some(index) => (index as i8, leftmost_covered_anchor_row as i8, leftmost_covered_anchor_col as i8),
+        None => (-1, -1, -1),
+    };
+    PROFILE_COVERS_ORIGIN_HITS.with(|hits| {
+        hits.borrow_mut().push(CoversOriginHit {
+            horizontal,
+            fixed: fixed as u8,
+            walk_start: walk_start as u8,
+            leftmost_placed_index: leftmost_placed_index as u8,
+            leftmost_placed_row: leftmost_placed_row as u8,
+            leftmost_placed_col: leftmost_placed_col as u8,
+            leftmost_covered_anchor_index: anchor_index,
+            leftmost_covered_anchor_row: anchor_row,
+            leftmost_covered_anchor_col: anchor_col,
+            placed_len: placed.len() as u8,
+            key: compact_placement_key(placed),
+        });
+    });
+}
+
+#[cfg(feature = "maxscore-profile")]
+fn summarize_covers_origins(hits: &[CoversOriginHit]) -> CoversOriginSummary {
+    let mut summary = empty_covers_origin_summary();
+    summary.covers_passing_records = hits.len() as u64;
+    if hits.is_empty() {
+        return summary;
+    }
+    let mut by_key: HashMap<u128, Vec<usize>> = HashMap::new();
+    for (index, hit) in hits.iter().enumerate() {
+        by_key.entry(hit.key).or_default().push(index);
+        if hit.leftmost_covered_anchor_index < 0 {
+            summary.missing_leftmost_covered_anchor_records =
+                summary.missing_leftmost_covered_anchor_records.saturating_add(1);
+        } else if hit.leftmost_placed_index as i8 != hit.leftmost_covered_anchor_index
+            || hit.leftmost_placed_row != hit.leftmost_covered_anchor_row as u8
+            || hit.leftmost_placed_col != hit.leftmost_covered_anchor_col as u8
+        {
+            summary.leftmost_placed_ne_leftmost_covered_anchor_records = summary
+                .leftmost_placed_ne_leftmost_covered_anchor_records
+                .saturating_add(1);
+        }
+    }
+    summary.unique_keys = by_key.len() as u64;
+    let mut histogram: std::collections::BTreeMap<u64, u64> = std::collections::BTreeMap::new();
+    let mut ambiguous = vec![false; hits.len()];
+    for missing in hits.iter().enumerate().filter_map(|(i, hit)| {
+        if hit.leftmost_covered_anchor_index < 0 {
+            Some(i)
+        } else {
+            None
+        }
+    }) {
+        ambiguous[missing] = true;
+    }
+    for indices in by_key.values() {
+        let multiplicity = indices.len() as u64;
+        *histogram.entry(multiplicity).or_insert(0) += 1;
+        let both_orients = indices.iter().any(|&i| hits[i].horizontal)
+            && indices.iter().any(|&i| !hits[i].horizontal);
+        let all_single_tile = indices.iter().all(|&i| hits[i].placed_len == 1);
+        if both_orients && !all_single_tile {
+            for &i in indices {
+                summary.mixed_orientation_multitile_records =
+                    summary.mixed_orientation_multitile_records.saturating_add(1);
+                ambiguous[i] = true;
+            }
+        }
+        if both_orients && all_single_tile {
+            for &_i in indices {
+                summary.opposite_orientation_single_tile_records = summary
+                    .opposite_orientation_single_tile_records
+                    .saturating_add(1);
+            }
+        }
+        let mut by_orient_fixed: HashMap<(bool, u8), Vec<usize>> = HashMap::new();
+        for &i in indices {
+            by_orient_fixed
+                .entry((hits[i].horizontal, hits[i].fixed))
+                .or_default()
+                .push(i);
+        }
+        if both_orients && all_single_tile {
+            // expected: one lane per orientation (fixed = the other axis of the cell)
+        } else {
+            let mut orients_seen: HashMap<bool, u8> = HashMap::new();
+            for &i in indices {
+                match orients_seen.get(&hits[i].horizontal) {
+                    Some(&fixed) if fixed != hits[i].fixed => {
+                        summary.same_key_same_orientation_multiple_fixed_records = summary
+                            .same_key_same_orientation_multiple_fixed_records
+                            .saturating_add(1);
+                        ambiguous[i] = true;
+                    }
+                    None => {
+                        orients_seen.insert(hits[i].horizontal, hits[i].fixed);
+                    }
+                    _ => {}
+                }
+            }
+        }
+        for group in by_orient_fixed.values() {
+            let mut starts: Vec<u8> = group.iter().map(|&i| hits[i].walk_start).collect();
+            starts.sort_unstable();
+            let min_start = starts[0];
+            let mut seen_start: HashMap<u8, usize> = HashMap::new();
+            for &i in group {
+                let start = hits[i].walk_start;
+                let prior = seen_start.entry(start).or_insert(0);
+                *prior += 1;
+                if *prior > 1 {
+                    summary.duplicate_same_start_records =
+                        summary.duplicate_same_start_records.saturating_add(1);
+                    ambiguous[i] = true;
+                    continue;
+                }
+                if start > min_start {
+                    summary.same_lane_extra_start_records =
+                        summary.same_lane_extra_start_records.saturating_add(1);
+                }
+            }
+        }
+        if both_orients && all_single_tile {
+            let extra_in_key = by_orient_fixed.values().any(|group| {
+                group
+                    .iter()
+                    .map(|&i| hits[i].walk_start)
+                    .collect::<std::collections::HashSet<_>>()
+                    .len()
+                    > 1
+            });
+            if extra_in_key {
+                for &i in indices {
+                    summary.overlap_orientation_and_extra_start_records = summary
+                        .overlap_orientation_and_extra_start_records
+                        .saturating_add(1);
+                    ambiguous[i] = true;
+                }
+            }
+        }
+    }
+    summary.multiplicity_histogram = histogram.into_iter().collect();
+    summary.ambiguous_unclassifiable_records = ambiguous.iter().filter(|flag| **flag).count() as u64;
+    summary
+}
+
+#[cfg(feature = "maxscore-profile")]
+#[derive(Clone)]
+pub struct CoversFalseSummary {
+    pub covers_false_records: u64,
+    pub no_future_anchor_records: u64,
+    pub remaining_insufficient_records: u64,
+    pub reachable_records: u64,
+    pub placed_len_histogram: Vec<(u64, u64)>,
+    pub leftmost_histogram: Vec<(i64, u64)>,
+    pub rightmost_histogram: Vec<(i64, u64)>,
+    pub next_anchor_histogram: Vec<(i64, u64)>,
+    pub empty_span_histogram: Vec<(i64, u64)>,
+    pub remaining_rack_histogram: Vec<(u64, u64)>,
+    pub reachable_histogram: Vec<(u64, u64)>,
+    pub walk_start_histogram: Vec<(u64, u64)>,
+    pub fixed_histogram: Vec<(u64, u64)>,
+    pub horizontal_histogram: Vec<(u64, u64)>,
+    pub composite_histogram: Vec<(String, u64)>,
+}
+
+#[cfg(feature = "maxscore-profile")]
+fn empty_covers_false_summary() -> CoversFalseSummary {
+    CoversFalseSummary {
+        covers_false_records: 0,
+        no_future_anchor_records: 0,
+        remaining_insufficient_records: 0,
+        reachable_records: 0,
+        placed_len_histogram: Vec::new(),
+        leftmost_histogram: Vec::new(),
+        rightmost_histogram: Vec::new(),
+        next_anchor_histogram: Vec::new(),
+        empty_span_histogram: Vec::new(),
+        remaining_rack_histogram: Vec::new(),
+        reachable_histogram: Vec::new(),
+        walk_start_histogram: Vec::new(),
+        fixed_histogram: Vec::new(),
+        horizontal_histogram: Vec::new(),
+        composite_histogram: Vec::new(),
+    }
+}
+
+#[cfg(feature = "maxscore-profile")]
+fn capture_covers_false_if_armed(
+    placed: &[(usize, usize, u8, bool)],
+    board: &[u8; CELLS],
+    horizontal: bool,
+    fixed: usize,
+    anchor_indexes: &[usize],
+) {
+    if !PROFILE_DIAG_COUNTS_ENABLED.with(Cell::get) || placed.is_empty() {
+        return;
+    }
+    let mut leftmost = usize::MAX;
+    let mut rightmost = 0usize;
+    for &(row, col, _, _) in placed {
+        let index = lane_index(row, col, horizontal);
+        leftmost = leftmost.min(index);
+        rightmost = rightmost.max(index);
+    }
+    let next_anchor = anchor_indexes.iter().copied().find(|&anchor| anchor > rightmost);
+    let remaining = PROFILE_RACK_TILE_SUM
+        .with(Cell::get)
+        .saturating_sub(placed.len() as u64);
+    let walk_start = PROFILE_WALK_START.with(Cell::get);
+    let (next_key, empty_span, reachable, no_future, insufficient) = match next_anchor {
+        None => (-1i8, -1i8, false, true, false),
+        Some(anchor) => {
+            let mut empty_incl = 0u8;
+            let mut empty_after = 0u8;
+            for index in rightmost..=anchor {
+                let (row, col) = coord(fixed, index, horizontal);
+                if board[row * BOARD_SIZE + col] == 0 {
+                    empty_incl = empty_incl.saturating_add(1);
+                    if index > rightmost {
+                        empty_after = empty_after.saturating_add(1);
+                    }
+                }
+            }
+            let reachable = remaining >= u64::from(empty_after);
+            (
+                anchor as i8,
+                empty_incl as i8,
+                reachable,
+                false,
+                !reachable,
+            )
+        }
+    };
+    PROFILE_COVERS_FALSE_AGG.with(|agg| {
+        let mut agg = agg.borrow_mut();
+        agg.covers_false_records = agg.covers_false_records.saturating_add(1);
+        if no_future {
+            agg.no_future_anchor_records = agg.no_future_anchor_records.saturating_add(1);
+        } else if insufficient {
+            agg.remaining_insufficient_records =
+                agg.remaining_insufficient_records.saturating_add(1);
+        } else if reachable {
+            agg.reachable_records = agg.reachable_records.saturating_add(1);
+        }
+        hist_bump_u64(&mut agg.placed_len, placed.len() as u64);
+        hist_bump_i64(&mut agg.leftmost, leftmost as i64);
+        hist_bump_i64(&mut agg.rightmost, rightmost as i64);
+        hist_bump_i64(&mut agg.next_anchor, i64::from(next_key));
+        hist_bump_i64(&mut agg.empty_span, i64::from(empty_span));
+        hist_bump_u64(&mut agg.remaining_rack, remaining);
+        hist_bump_u64(&mut agg.reachable, u64::from(reachable));
+        hist_bump_u64(&mut agg.walk_start, walk_start as u64);
+        hist_bump_u64(&mut agg.fixed, fixed as u64);
+        hist_bump_u64(&mut agg.horizontal, u64::from(horizontal));
+        let composite_key = (
+            placed.len() as u8,
+            leftmost as u8,
+            rightmost as u8,
+            next_key,
+            empty_span,
+            remaining.min(u64::from(u8::MAX)) as u8,
+            u8::from(reachable),
+        );
+        let slot = agg.composite.entry(composite_key).or_insert(0);
+        *slot = slot.saturating_add(1);
+    });
+}
+
+#[cfg(feature = "maxscore-profile")]
+fn summarize_covers_false(agg: &CoversFalseAgg) -> CoversFalseSummary {
+    let mut summary = empty_covers_false_summary();
+    summary.covers_false_records = agg.covers_false_records;
+    summary.no_future_anchor_records = agg.no_future_anchor_records;
+    summary.remaining_insufficient_records = agg.remaining_insufficient_records;
+    summary.reachable_records = agg.reachable_records;
+    summary.placed_len_histogram = agg.placed_len.iter().map(|(&k, &v)| (k, v)).collect();
+    summary.leftmost_histogram = agg.leftmost.iter().map(|(&k, &v)| (k, v)).collect();
+    summary.rightmost_histogram = agg.rightmost.iter().map(|(&k, &v)| (k, v)).collect();
+    summary.next_anchor_histogram = agg.next_anchor.iter().map(|(&k, &v)| (k, v)).collect();
+    summary.empty_span_histogram = agg.empty_span.iter().map(|(&k, &v)| (k, v)).collect();
+    summary.remaining_rack_histogram = agg.remaining_rack.iter().map(|(&k, &v)| (k, v)).collect();
+    summary.reachable_histogram = agg.reachable.iter().map(|(&k, &v)| (k, v)).collect();
+    summary.walk_start_histogram = agg.walk_start.iter().map(|(&k, &v)| (k, v)).collect();
+    summary.fixed_histogram = agg.fixed.iter().map(|(&k, &v)| (k, v)).collect();
+    summary.horizontal_histogram = agg.horizontal.iter().map(|(&k, &v)| (k, v)).collect();
+    summary.composite_histogram = agg
+        .composite
+        .iter()
+        .map(|(key, &count)| {
+            (
+                format!(
+                    "p{};l{};r{};a{};e{};rem{};ok{}",
+                    key.0, key.1, key.2, key.3, key.4, key.5, key.6
+                ),
+                count,
+            )
+        })
+        .collect();
+    summary
+}
+
+struct PauseTimer {
+    active: bool,
+    start: Option<Instant>,
+    acc: u64,
+}
+
+impl PauseTimer {
+    fn new(active: bool) -> Self {
+        Self {
+            active,
+            start: if active { Some(Instant::now()) } else { None },
+            acc: 0,
+        }
+    }
+
+    #[inline(always)]
+    fn pause(&mut self) {
+        if let Some(start) = self.start.take() {
+            self.acc = self.acc.saturating_add(elapsed_ns(start));
+        }
+    }
+
+    #[inline(always)]
+    fn resume(&mut self) {
+        if self.active && self.start.is_none() {
+            self.start = Some(Instant::now());
+        }
+    }
+
+    #[allow(dead_code)]
+    fn finish(mut self) -> u64 {
+        self.pause();
+        self.acc
+    }
+}
+
+#[inline(always)]
+fn walk_split_occupied_begin<const PROFILE: bool>() -> Option<Instant> {
+    if !PROFILE {
+        return None;
+    }
+    #[cfg(feature = "maxscore-profile")]
+    {
+        let sample = PROFILE_WALK_SPLIT_ENABLED.with(Cell::get)
+            && PROFILE_SPLIT_OCCUPIED_OPS.with(|ops| {
+                let n = ops.get().saturating_add(1);
+                ops.set(n);
+                if n % WALK_SPLIT_SAMPLE_PERIOD == 0 {
+                    PROFILE_SPLIT_OCCUPIED_SAMPLED
+                        .with(|sampled| sampled.set(sampled.get().saturating_add(1)));
+                    true
+                } else {
+                    false
+                }
+            });
+        if sample {
+            return Some(Instant::now());
+        }
+    }
+    None
+}
+
+#[inline(always)]
+fn walk_split_occupied_end<const PROFILE: bool>(_started: Option<Instant>) {
+    if !PROFILE {
+        return;
+    }
+    #[cfg(feature = "maxscore-profile")]
+    if let Some(started) = _started {
+        PROFILE_SPLIT_OCCUPIED_NS
+            .with(|cell| cell.set(cell.get().saturating_add(elapsed_ns(started))));
+    }
+}
+
+#[inline(always)]
+fn walk_split_empty_begin<const PROFILE: bool>() -> PauseTimer {
+    if !PROFILE {
+        return PauseTimer::new(false);
+    }
+    #[cfg(feature = "maxscore-profile")]
+    {
+        let sample = PROFILE_WALK_SPLIT_ENABLED.with(Cell::get)
+            && PROFILE_SPLIT_EMPTY_OPS.with(|ops| {
+                let n = ops.get().saturating_add(1);
+                ops.set(n);
+                if n % WALK_SPLIT_SAMPLE_PERIOD == 0 {
+                    PROFILE_SPLIT_EMPTY_SAMPLED
+                        .with(|sampled| sampled.set(sampled.get().saturating_add(1)));
+                    true
+                } else {
+                    false
+                }
+            });
+        return PauseTimer::new(sample);
+    }
+    #[cfg(not(feature = "maxscore-profile"))]
+    PauseTimer::new(false)
+}
+
+#[inline(always)]
+fn walk_split_empty_end<const PROFILE: bool>(timer: PauseTimer) {
+    if !PROFILE {
+        return;
+    }
+    #[cfg(feature = "maxscore-profile")]
+    {
+        let elapsed = timer.finish();
+        if elapsed > 0 {
+            PROFILE_SPLIT_EMPTY_NS.with(|cell| cell.set(cell.get().saturating_add(elapsed)));
+        }
+    }
+    #[cfg(not(feature = "maxscore-profile"))]
+    {
+        let _ = timer;
+    }
+}
+
+#[inline(always)]
+fn walk_split_terminal_begin<const PROFILE: bool>() -> Option<(Instant, u64, u64)> {
+    if !PROFILE {
+        return None;
+    }
+    #[cfg(feature = "maxscore-profile")]
+    {
+        let sample = PROFILE_WALK_SPLIT_ENABLED.with(Cell::get)
+            && PROFILE_SPLIT_TERMINAL_OPS.with(|ops| {
+                let n = ops.get().saturating_add(1);
+                ops.set(n);
+                if n % WALK_SPLIT_SAMPLE_PERIOD == 0 {
+                    PROFILE_SPLIT_TERMINAL_SAMPLED
+                        .with(|sampled| sampled.set(sampled.get().saturating_add(1)));
+                    true
+                } else {
+                    false
+                }
+            });
+        if sample {
+            return Some((
+                Instant::now(),
+                PROFILE_DEDUP_NS.with(Cell::get),
+                PROFILE_SCORE_NS.with(Cell::get),
+            ));
+        }
+    }
+    None
+}
+
+#[inline(always)]
+fn walk_split_terminal_end<const PROFILE: bool>(_started: Option<(Instant, u64, u64)>) {
+    if !PROFILE {
+        return;
+    }
+    #[cfg(feature = "maxscore-profile")]
+    if let Some((started, dedup0, score0)) = _started {
+        let total = elapsed_ns(started);
+        let nested = PROFILE_DEDUP_NS
+            .with(Cell::get)
+            .saturating_sub(dedup0)
+            .saturating_add(PROFILE_SCORE_NS.with(Cell::get).saturating_sub(score0));
+        PROFILE_SPLIT_TERMINAL_NS
+            .with(|cell| cell.set(cell.get().saturating_add(total.saturating_sub(nested))));
+    }
+}
+
+fn sorted_placement_dedup_key(
+    placed: &[(usize, usize, u8, bool)],
+) -> Vec<(usize, usize, u8, bool)> {
+    let mut key = placed.to_vec();
+    key.sort_by(|a, b| (a.0, a.1, a.2, a.3).cmp(&(b.0, b.1, b.2, b.3)));
+    key
+}
+
+fn profiled_dedup_key<const PROFILE: bool>(
+    placed: &[(usize, usize, u8, bool)],
+    seen: &std::collections::HashSet<Vec<(usize, usize, u8, bool)>>,
+) -> Option<Vec<(usize, usize, u8, bool)>> {
+    if PROFILE {
+        let started = Instant::now();
+        let key = sorted_placement_dedup_key(placed);
+        let duplicate = seen.contains(&key);
+        PROFILE_DEDUP_NS.with(|cell| cell.set(cell.get().saturating_add(elapsed_ns(started))));
+        if duplicate {
+            None
+        } else {
+            Some(key)
+        }
+    } else {
+        let key = sorted_placement_dedup_key(placed);
+        if seen.contains(&key) {
+            None
+        } else {
+            Some(key)
+        }
+    }
+}
+
+fn profiled_seen_insert<const PROFILE: bool>(
+    seen: &mut std::collections::HashSet<Vec<(usize, usize, u8, bool)>>,
+    key: Vec<(usize, usize, u8, bool)>,
+) {
+    if PROFILE {
+        let started = Instant::now();
+        seen.insert(key);
+        PROFILE_DEDUP_NS.with(|cell| cell.set(cell.get().saturating_add(elapsed_ns(started))));
+    } else {
+        seen.insert(key);
+    }
+}
+
+fn profiled_placement_scored_play<const PROFILE: bool>(
+    board: &[u8; CELLS],
+    placed: &[(usize, usize, u8, bool)],
+    horizontal: bool,
+    trie: &Trie,
+) -> Option<ScoredPlacement> {
+    #[cfg(feature = "maxscore-profile")]
+    bump_placement_score_eval();
+    if PROFILE {
+        let started = Instant::now();
+        let scored = placement_scored_play(board, placed, horizontal, trie);
+        PROFILE_SCORE_NS.with(|cell| cell.set(cell.get().saturating_add(elapsed_ns(started))));
+        scored
+    } else {
+        placement_scored_play(board, placed, horizontal, trie)
+    }
+}
+
+fn profiled_placement_score_total<const PROFILE: bool>(
+    board: &[u8; CELLS],
+    placed: &[(usize, usize, u8, bool)],
+    horizontal: bool,
+    trie: &Trie,
+) -> Option<i32> {
+    #[cfg(feature = "maxscore-profile")]
+    bump_placement_score_eval();
+    if PROFILE {
+        let started = Instant::now();
+        let total = placement_score_total(board, placed, horizontal, trie);
+        PROFILE_SCORE_NS.with(|cell| cell.set(cell.get().saturating_add(elapsed_ns(started))));
+        total
+    } else {
+        placement_score_total(board, placed, horizontal, trie)
+    }
+}
+
+/// Opt-in `generate_plays_best` timings. Buckets (a) and (b) are disjoint; (c)
+/// is walk time minus (a) and (b). Clocks run only on this API.
+pub struct BestPlayProfile {
+    pub result: BestPlayResult,
+    /// Wall time of this profiling entry, including context setup.
+    pub total_elapsed_ns: u64,
+    /// Time of the `scan_line` loops only (includes record work).
+    pub walk_elapsed_ns: u64,
+    /// (a) Dedup key to_vec/sort, HashSet contains, and HashSet insert.
+    pub dedup_key_construct_lookup_insert_ns: u64,
+    /// (b) `placement_scored_play` only.
+    pub placement_scored_play_ns: u64,
+    /// (c) `walk_elapsed_ns - (a) - (b)`: trie walk, covers checks, best-update.
+    pub remaining_traversal_ns: u64,
+    /// Existing `MOVEGEN_NODE_COUNT` visits; enabled only while this API runs.
+    pub walk_node_visits: u64,
 }
 
 pub struct AllPlaysResult {
@@ -167,6 +976,64 @@ thread_local! {
     static MOVEGEN_DEADLINE_INTERRUPTED: Cell<bool> = const { Cell::new(false) };
     static MOVEGEN_NODE_COUNT_ENABLED: Cell<bool> = const { Cell::new(false) };
     static MOVEGEN_NODE_COUNT: Cell<u64> = const { Cell::new(0) };
+    static PROFILE_DEDUP_NS: Cell<u64> = const { Cell::new(0) };
+    static PROFILE_SCORE_NS: Cell<u64> = const { Cell::new(0) };
+    #[cfg(feature = "maxscore-profile")]
+    static PROFILE_WALK_SPLIT_ENABLED: Cell<bool> = const { Cell::new(false) };
+    #[cfg(feature = "maxscore-profile")]
+    static PROFILE_SPLIT_OCCUPIED_OPS: Cell<u64> = const { Cell::new(0) };
+    #[cfg(feature = "maxscore-profile")]
+    static PROFILE_SPLIT_OCCUPIED_SAMPLED: Cell<u64> = const { Cell::new(0) };
+    #[cfg(feature = "maxscore-profile")]
+    static PROFILE_SPLIT_OCCUPIED_NS: Cell<u64> = const { Cell::new(0) };
+    #[cfg(feature = "maxscore-profile")]
+    static PROFILE_SPLIT_EMPTY_OPS: Cell<u64> = const { Cell::new(0) };
+    #[cfg(feature = "maxscore-profile")]
+    static PROFILE_SPLIT_EMPTY_SAMPLED: Cell<u64> = const { Cell::new(0) };
+    #[cfg(feature = "maxscore-profile")]
+    static PROFILE_SPLIT_EMPTY_NS: Cell<u64> = const { Cell::new(0) };
+    #[cfg(feature = "maxscore-profile")]
+    static PROFILE_SPLIT_TERMINAL_OPS: Cell<u64> = const { Cell::new(0) };
+    #[cfg(feature = "maxscore-profile")]
+    static PROFILE_SPLIT_TERMINAL_SAMPLED: Cell<u64> = const { Cell::new(0) };
+    #[cfg(feature = "maxscore-profile")]
+    static PROFILE_SPLIT_TERMINAL_NS: Cell<u64> = const { Cell::new(0) };
+    #[cfg(feature = "maxscore-profile")]
+    static PROFILE_DIAG_COUNTS_ENABLED: Cell<bool> = const { Cell::new(false) };
+    #[cfg(feature = "maxscore-profile")]
+    static PROFILE_RECORD_CALLS: Cell<u64> = const { Cell::new(0) };
+    #[cfg(feature = "maxscore-profile")]
+    static PROFILE_COVERS_EVAL_CALLS: Cell<u64> = const { Cell::new(0) };
+    #[cfg(feature = "maxscore-profile")]
+    static PROFILE_PLACEMENT_SCORE_EVAL_CALLS: Cell<u64> = const { Cell::new(0) };
+    #[cfg(feature = "maxscore-profile")]
+    static PROFILE_WALK_HORIZONTAL: Cell<bool> = const { Cell::new(false) };
+    #[cfg(feature = "maxscore-profile")]
+    static PROFILE_WALK_FIXED: Cell<usize> = const { Cell::new(0) };
+    #[cfg(feature = "maxscore-profile")]
+    static PROFILE_WALK_START: Cell<usize> = const { Cell::new(0) };
+    #[cfg(feature = "maxscore-profile")]
+    static PROFILE_COVERS_ORIGIN_HITS: RefCell<Vec<CoversOriginHit>> = RefCell::new(Vec::new());
+    #[cfg(feature = "maxscore-profile")]
+    static PROFILE_RACK_TILE_SUM: Cell<u64> = const { Cell::new(0) };
+    #[cfg(feature = "maxscore-profile")]
+    static PROFILE_COVERS_FALSE_AGG: RefCell<CoversFalseAgg> = RefCell::new(CoversFalseAgg {
+        covers_false_records: 0,
+        no_future_anchor_records: 0,
+        remaining_insufficient_records: 0,
+        reachable_records: 0,
+        placed_len: BTreeMap::new(),
+        leftmost: BTreeMap::new(),
+        rightmost: BTreeMap::new(),
+        next_anchor: BTreeMap::new(),
+        empty_span: BTreeMap::new(),
+        remaining_rack: BTreeMap::new(),
+        reachable: BTreeMap::new(),
+        walk_start: BTreeMap::new(),
+        fixed: BTreeMap::new(),
+        horizontal: BTreeMap::new(),
+        composite: BTreeMap::new(),
+    });
     #[cfg(test)]
     static MOVEGEN_TEST_VISIT_BUDGET: Cell<Option<usize>> = const { Cell::new(None) };
     #[cfg(test)]
@@ -505,6 +1372,463 @@ fn generate_plays_max_score_with_context(
     MaxScoreResult {
         max_score: acc.running_max,
         count: acc.running_count,
+    }
+}
+
+/// Opt-in diagnostic for the official uncached max-score generator.
+/// Compiled only with `--features maxscore-profile`. Never consults
+/// `MovegenBoardContext` or the context cache.
+#[cfg(feature = "maxscore-profile")]
+pub struct MaxScoreProfile {
+    pub result: MaxScoreResult,
+    pub total_elapsed_ns: u64,
+    pub setup_elapsed_ns: u64,
+    pub walk_elapsed_ns: u64,
+    pub nested_dedup_key_construct_lookup_insert_ns: u64,
+    pub nested_placement_scored_play_ns: u64,
+    pub nested_remaining_traversal_ns: u64,
+    pub walk_node_visits: u64,
+    pub movegen_context_cache_enabled: bool,
+    pub walk_split_sample_period: u64,
+    pub walk_split_scale_method: &'static str,
+    pub occupied_child_lookup_ops: u64,
+    pub occupied_child_lookup_sampled_ops: u64,
+    pub occupied_child_lookup_sampled_ns: u64,
+    pub occupied_child_lookup_scaled_ns: u64,
+    pub empty_cell_process_ops: u64,
+    pub empty_cell_process_sampled_ops: u64,
+    pub empty_cell_process_sampled_ns: u64,
+    pub empty_cell_process_scaled_ns: u64,
+    pub terminal_record_prologue_ops: u64,
+    pub terminal_record_prologue_sampled_ops: u64,
+    pub terminal_record_prologue_sampled_ns: u64,
+    pub terminal_record_prologue_scaled_ns: u64,
+    pub walk_split_scaled_sum_ns: u64,
+    pub walk_split_residual_ns: u64,
+    pub walk_split_overshoot_ns: u64,
+    pub walk_split_trustworthy: bool,
+    pub record_calls: u64,
+    pub covers_eval_calls: u64,
+    pub placement_score_eval_calls: u64,
+    pub covers_origin: CoversOriginSummary,
+    pub covers_false: CoversFalseSummary,
+}
+
+#[cfg(feature = "maxscore-profile")]
+fn empty_max_score_profile(
+    total_started: Instant,
+    setup_elapsed_ns: u64,
+    cache_enabled: bool,
+    walk_node_visits: u64,
+) -> MaxScoreProfile {
+    MaxScoreProfile {
+        result: MaxScoreResult {
+            max_score: 0,
+            count: 0,
+        },
+        total_elapsed_ns: elapsed_ns(total_started),
+        setup_elapsed_ns,
+        walk_elapsed_ns: 0,
+        nested_dedup_key_construct_lookup_insert_ns: 0,
+        nested_placement_scored_play_ns: 0,
+        nested_remaining_traversal_ns: 0,
+        walk_node_visits,
+        movegen_context_cache_enabled: cache_enabled,
+        walk_split_sample_period: WALK_SPLIT_SAMPLE_PERIOD,
+        walk_split_scale_method: WALK_SPLIT_SCALE_METHOD,
+        occupied_child_lookup_ops: 0,
+        occupied_child_lookup_sampled_ops: 0,
+        occupied_child_lookup_sampled_ns: 0,
+        occupied_child_lookup_scaled_ns: 0,
+        empty_cell_process_ops: 0,
+        empty_cell_process_sampled_ops: 0,
+        empty_cell_process_sampled_ns: 0,
+        empty_cell_process_scaled_ns: 0,
+        terminal_record_prologue_ops: 0,
+        terminal_record_prologue_sampled_ops: 0,
+        terminal_record_prologue_sampled_ns: 0,
+        terminal_record_prologue_scaled_ns: 0,
+        walk_split_scaled_sum_ns: 0,
+        walk_split_residual_ns: 0,
+        walk_split_overshoot_ns: 0,
+        walk_split_trustworthy: false,
+        record_calls: 0,
+        covers_eval_calls: 0,
+        placement_score_eval_calls: 0,
+        covers_origin: empty_covers_origin_summary(),
+        covers_false: empty_covers_false_summary(),
+    }
+}
+
+#[cfg(feature = "maxscore-profile")]
+pub fn generate_plays_max_score_profiled(
+    board: &[u8; CELLS],
+    rack_counts: &[i32; 27],
+    cross_masks: &[u32],
+    trie: &Trie,
+) -> MaxScoreProfile {
+    let total_started = Instant::now();
+    PROFILE_DEDUP_NS.with(|cell| cell.set(0));
+    PROFILE_SCORE_NS.with(|cell| cell.set(0));
+    let split_guard = MaxScoreWalkSplitGuard::new();
+    let rack_tile_sum: u64 = rack_counts.iter().map(|&count| count.max(0) as u64).sum();
+    PROFILE_RACK_TILE_SUM.with(|cell| cell.set(rack_tile_sum));
+    let node_guard = MovegenNodeCountGuard::new();
+    let cache_enabled = MOVEGEN_CONTEXT_CACHE_ENABLED.with(Cell::get);
+
+    let setup_started = Instant::now();
+    let raw_anchors = anchors(board);
+    if raw_anchors.is_empty() {
+        let setup_elapsed_ns = elapsed_ns(setup_started);
+        let walk_node_visits = node_guard.count();
+        drop(node_guard);
+        return empty_max_score_profile(
+            total_started,
+            setup_elapsed_ns,
+            cache_enabled,
+            walk_node_visits,
+        );
+    }
+    let anchor_set: std::collections::HashSet<(usize, usize)> = raw_anchors.into_iter().collect();
+    let mut setup_elapsed_ns = elapsed_ns(setup_started);
+
+    let mut acc = ScanAcc {
+        running_max: 0,
+        running_count: 0,
+        seen: std::collections::HashSet::new(),
+        best: None,
+        track_best: false,
+        track_all: false,
+        track_equity: false,
+        track_softmax: false,
+        softmax_compact_dedup: false,
+        softmax_temperature: 1.0,
+        softmax_max: f64::NEG_INFINITY,
+        softmax_sum: 0.0,
+        softmax_observed_value: None,
+        softmax_observed_key: 0,
+        softmax_seen: std::collections::HashSet::new(),
+        softmax_sample_rng: None,
+        softmax_sampled: None,
+        best_equity: 0.0,
+        orig_counts: [0i32; 27],
+        topk: Vec::new(),
+        topk_k: 0,
+        topk_by_score: false,
+        all: Vec::new(),
+        track_bingo_patterns: false,
+        bingo_patterns: std::collections::BTreeSet::new(),
+    };
+    let mut counts = *rack_counts;
+    let mut walk_elapsed_ns = 0u64;
+
+    for horizontal in [true, false] {
+        for fixed in 0..BOARD_SIZE {
+            let collect_started = Instant::now();
+            let anchor_indexes: Vec<usize> = (0..BOARD_SIZE)
+                .filter(|&index| {
+                    let (row, col) = coord(fixed, index, horizontal);
+                    anchor_set.contains(&(row, col))
+                })
+                .collect();
+            setup_elapsed_ns = setup_elapsed_ns.saturating_add(elapsed_ns(collect_started));
+            if anchor_indexes.is_empty() {
+                continue;
+            }
+            let walk_started = Instant::now();
+            scan_line_inner::<true, true>(
+                board,
+                trie,
+                &mut counts,
+                &anchor_set,
+                horizontal,
+                fixed,
+                &anchor_indexes,
+                &mut acc,
+                cross_masks,
+                None,
+            );
+            walk_elapsed_ns = walk_elapsed_ns.saturating_add(elapsed_ns(walk_started));
+        }
+    }
+
+    let nested_dedup_key_construct_lookup_insert_ns = PROFILE_DEDUP_NS.with(Cell::get);
+    let nested_placement_scored_play_ns = PROFILE_SCORE_NS.with(Cell::get);
+    let nested_remaining_traversal_ns = walk_elapsed_ns
+        .saturating_sub(nested_dedup_key_construct_lookup_insert_ns)
+        .saturating_sub(nested_placement_scored_play_ns);
+    let occupied_child_lookup_ops = PROFILE_SPLIT_OCCUPIED_OPS.with(Cell::get);
+    let occupied_child_lookup_sampled_ops = PROFILE_SPLIT_OCCUPIED_SAMPLED.with(Cell::get);
+    let occupied_child_lookup_sampled_ns = PROFILE_SPLIT_OCCUPIED_NS.with(Cell::get);
+    let occupied_child_lookup_scaled_ns = scale_sampled_ns(
+        occupied_child_lookup_sampled_ns,
+        occupied_child_lookup_sampled_ops,
+        occupied_child_lookup_ops,
+    );
+    let empty_cell_process_ops = PROFILE_SPLIT_EMPTY_OPS.with(Cell::get);
+    let empty_cell_process_sampled_ops = PROFILE_SPLIT_EMPTY_SAMPLED.with(Cell::get);
+    let empty_cell_process_sampled_ns = PROFILE_SPLIT_EMPTY_NS.with(Cell::get);
+    let empty_cell_process_scaled_ns = scale_sampled_ns(
+        empty_cell_process_sampled_ns,
+        empty_cell_process_sampled_ops,
+        empty_cell_process_ops,
+    );
+    let terminal_record_prologue_ops = PROFILE_SPLIT_TERMINAL_OPS.with(Cell::get);
+    let terminal_record_prologue_sampled_ops = PROFILE_SPLIT_TERMINAL_SAMPLED.with(Cell::get);
+    let terminal_record_prologue_sampled_ns = PROFILE_SPLIT_TERMINAL_NS.with(Cell::get);
+    let terminal_record_prologue_scaled_ns = scale_sampled_ns(
+        terminal_record_prologue_sampled_ns,
+        terminal_record_prologue_sampled_ops,
+        terminal_record_prologue_ops,
+    );
+    let walk_split_scaled_sum_ns = occupied_child_lookup_scaled_ns
+        .saturating_add(empty_cell_process_scaled_ns)
+        .saturating_add(terminal_record_prologue_scaled_ns);
+    let walk_split_residual_ns =
+        nested_remaining_traversal_ns.saturating_sub(walk_split_scaled_sum_ns);
+    let walk_split_overshoot_ns =
+        walk_split_scaled_sum_ns.saturating_sub(nested_remaining_traversal_ns);
+    let walk_split_trustworthy = walk_split_overshoot_ns == 0
+        && occupied_child_lookup_sampled_ops > 0
+        && empty_cell_process_sampled_ops > 0
+        && terminal_record_prologue_sampled_ops > 0;
+    let record_calls = PROFILE_RECORD_CALLS.with(Cell::get);
+    let covers_eval_calls = PROFILE_COVERS_EVAL_CALLS.with(Cell::get);
+    let placement_score_eval_calls = PROFILE_PLACEMENT_SCORE_EVAL_CALLS.with(Cell::get);
+    let covers_origin = PROFILE_COVERS_ORIGIN_HITS.with(|hits| summarize_covers_origins(&hits.borrow()));
+    let covers_false = PROFILE_COVERS_FALSE_AGG.with(|agg| summarize_covers_false(&agg.borrow()));
+    let walk_node_visits = node_guard.count();
+    drop(node_guard);
+    drop(split_guard);
+    MaxScoreProfile {
+        result: MaxScoreResult {
+            max_score: acc.running_max,
+            count: acc.running_count,
+        },
+        total_elapsed_ns: elapsed_ns(total_started),
+        setup_elapsed_ns,
+        walk_elapsed_ns,
+        nested_dedup_key_construct_lookup_insert_ns,
+        nested_placement_scored_play_ns,
+        nested_remaining_traversal_ns,
+        walk_node_visits,
+        movegen_context_cache_enabled: cache_enabled,
+        walk_split_sample_period: WALK_SPLIT_SAMPLE_PERIOD,
+        walk_split_scale_method: WALK_SPLIT_SCALE_METHOD,
+        occupied_child_lookup_ops,
+        occupied_child_lookup_sampled_ops,
+        occupied_child_lookup_sampled_ns,
+        occupied_child_lookup_scaled_ns,
+        empty_cell_process_ops,
+        empty_cell_process_sampled_ops,
+        empty_cell_process_sampled_ns,
+        empty_cell_process_scaled_ns,
+        terminal_record_prologue_ops,
+        terminal_record_prologue_sampled_ops,
+        terminal_record_prologue_sampled_ns,
+        terminal_record_prologue_scaled_ns,
+        walk_split_scaled_sum_ns,
+        walk_split_residual_ns,
+        walk_split_overshoot_ns,
+        walk_split_trustworthy,
+        record_calls,
+        covers_eval_calls,
+        placement_score_eval_calls,
+        covers_origin,
+        covers_false,
+    }
+}
+
+#[cfg(all(test, feature = "maxscore-profile"))]
+mod maxscore_profile_tests {
+    use super::{
+        generate_plays_max_score, generate_plays_max_score_profiled, MovegenContextCacheGuard,
+    };
+    use crate::board::{CELLS, CENTER};
+    use crate::trie::Trie;
+
+    fn trie(words: &[&str]) -> Trie {
+        let mut nodes: Vec<(bool, Vec<(u8, usize)>)> = vec![(false, Vec::new())];
+        for word in words {
+            let mut node = 0usize;
+            for byte in word.bytes() {
+                let letter = byte - b'A';
+                let child =
+                    if let Some((_, child)) = nodes[node].1.iter().find(|(l, _)| *l == letter) {
+                        *child
+                    } else {
+                        let child = nodes.len();
+                        nodes.push((false, Vec::new()));
+                        nodes[node].1.push((letter, child));
+                        child
+                    };
+                node = child;
+            }
+            nodes[node].0 = true;
+        }
+        let mut bytes = (nodes.len() as u32).to_le_bytes().to_vec();
+        for (terminal, edges) in nodes {
+            bytes.push(u8::from(terminal));
+            bytes.push(edges.len() as u8);
+            for (letter, child) in edges {
+                bytes.push(letter);
+                bytes.extend_from_slice(&(child as u32).to_le_bytes());
+            }
+        }
+        Trie::from_bytes(&bytes).unwrap()
+    }
+
+    #[test]
+    fn profiled_max_score_matches_ordinary_uncached_generator() {
+        let lexicon = trie(&["AT", "ATE", "ATEA", "CAT", "CATS", "SAT", "TAS", "SEA"]);
+        let mut board = [0u8; CELLS];
+        board[CENTER * crate::board::BOARD_SIZE + CENTER + 1] = 19;
+        let masks = vec![u32::MAX; 2 * CELLS];
+        let mut rack = [0i32; 27];
+        rack[0] = 1;
+        rack[18] = 1;
+        rack[4] = 1;
+        rack[26] = 1;
+        let uncached = MovegenContextCacheGuard::new(false);
+        let expected = generate_plays_max_score(&board, &rack, &masks, &lexicon);
+        let profiled = generate_plays_max_score_profiled(&board, &rack, &masks, &lexicon);
+        drop(uncached);
+        assert_eq!(expected.max_score, profiled.result.max_score);
+        assert_eq!(expected.count, profiled.result.count);
+        assert!(!profiled.movegen_context_cache_enabled);
+        assert_eq!(profiled.walk_split_sample_period, 32);
+        assert_eq!(
+            profiled
+                .nested_remaining_traversal_ns
+                .saturating_add(profiled.walk_split_overshoot_ns),
+            profiled
+                .walk_split_residual_ns
+                .saturating_add(profiled.walk_split_scaled_sum_ns)
+        );
+        assert_eq!(
+            profiled.walk_split_scaled_sum_ns,
+            profiled
+                .occupied_child_lookup_scaled_ns
+                .saturating_add(profiled.empty_cell_process_scaled_ns)
+                .saturating_add(profiled.terminal_record_prologue_scaled_ns)
+        );
+        if profiled.walk_split_overshoot_ns > 0 {
+            assert!(!profiled.walk_split_trustworthy);
+        }
+        assert!(profiled.record_calls >= profiled.result.count as u64);
+        assert!(profiled.covers_eval_calls <= profiled.record_calls);
+        assert!(profiled.placement_score_eval_calls >= profiled.result.count as u64);
+        assert!(profiled.record_calls <= profiled.terminal_record_prologue_ops);
+        assert!(profiled.covers_origin.covers_passing_records <= profiled.covers_eval_calls);
+        assert_eq!(
+            profiled.covers_eval_calls,
+            profiled
+                .covers_origin
+                .covers_passing_records
+                .saturating_add(profiled.covers_false.covers_false_records)
+        );
+        assert_eq!(
+            profiled.covers_false.covers_false_records,
+            profiled
+                .covers_false
+                .no_future_anchor_records
+                .saturating_add(profiled.covers_false.remaining_insufficient_records)
+                .saturating_add(profiled.covers_false.reachable_records)
+        );
+        let false_placed: u64 = profiled
+            .covers_false
+            .placed_len_histogram
+            .iter()
+            .map(|(_, count)| *count)
+            .sum();
+        assert_eq!(false_placed, profiled.covers_false.covers_false_records);
+        let hist_records: u64 = profiled
+            .covers_origin
+            .multiplicity_histogram
+            .iter()
+            .map(|(multiplicity, keys)| multiplicity * keys)
+            .sum();
+        assert_eq!(hist_records, profiled.covers_origin.covers_passing_records);
+        assert!(profiled.covers_origin.unique_keys >= profiled.result.count as u64);
+        assert!(
+            profiled.covers_origin.opposite_orientation_single_tile_records
+                <= profiled.covers_origin.covers_passing_records
+        );
+        assert!(
+            profiled.covers_origin.same_lane_extra_start_records
+                <= profiled.covers_origin.covers_passing_records
+        );
+        assert!(
+            profiled
+                .covers_origin
+                .leftmost_placed_ne_leftmost_covered_anchor_records
+                <= profiled.covers_origin.covers_passing_records
+        );
+        assert!(
+            profiled.covers_origin.ambiguous_unclassifiable_records
+                <= profiled.covers_origin.covers_passing_records
+        );
+    }
+
+    #[test]
+    fn profiled_max_score_does_not_consult_context_cache() {
+        let lexicon = trie(&["AT", "ATE", "ATEA", "CAT", "CATS", "SAT", "TAS", "SEA"]);
+        let mut board = [0u8; CELLS];
+        board[CENTER * crate::board::BOARD_SIZE + CENTER + 1] = 19;
+        let masks = vec![u32::MAX; 2 * CELLS];
+        let mut rack = [0i32; 27];
+        rack[0] = 1;
+        rack[18] = 1;
+        rack[4] = 1;
+        let mut alternate = [0i32; 27];
+        alternate[2] = 1;
+        alternate[19] = 1;
+        alternate[0] = 1;
+
+        let expected_guard = MovegenContextCacheGuard::new(false);
+        let expected = generate_plays_max_score(&board, &rack, &masks, &lexicon);
+        let expected_alt = generate_plays_max_score(&board, &alternate, &masks, &lexicon);
+        drop(expected_guard);
+
+        let guard = MovegenContextCacheGuard::new(true);
+        assert_eq!(guard.stats(), (0, 0));
+        let profiled = generate_plays_max_score_profiled(&board, &rack, &masks, &lexicon);
+        assert_eq!(guard.stats(), (0, 0));
+        let profiled_alt = generate_plays_max_score_profiled(&board, &alternate, &masks, &lexicon);
+        assert_eq!(guard.stats(), (0, 0));
+        assert_eq!(expected.max_score, profiled.result.max_score);
+        assert_eq!(expected.count, profiled.result.count);
+        assert_eq!(expected_alt.max_score, profiled_alt.result.max_score);
+        assert_eq!(expected_alt.count, profiled_alt.result.count);
+        assert!(profiled.movegen_context_cache_enabled);
+        let cached = generate_plays_max_score(&board, &rack, &masks, &lexicon);
+        assert_eq!(expected.max_score, cached.max_score);
+        assert_eq!(guard.stats(), (1, 0));
+    }
+
+    #[test]
+    fn official_worker_source_does_not_enable_movegen_context_cache() {
+        let src = include_str!("search.rs");
+        let mut cursor = 0usize;
+        let mut spawn_count = 0usize;
+        while let Some(rel) = src[cursor..].find("scope.spawn") {
+            let start = cursor + rel;
+            let body = &src[start..start.saturating_add(2500).min(src.len())];
+            if body.contains("parallel_legacy_trial_value") || body.contains("PersistentLegacyWorkers")
+            {
+                spawn_count += 1;
+                assert!(
+                    !body.contains("MovegenContextCacheGuard"),
+                    "official worker spawn must not construct MovegenContextCacheGuard"
+                );
+            }
+            cursor = start + 11;
+        }
+        assert!(
+            spawn_count >= 1,
+            "expected at least one official parallel worker spawn to inspect"
+        );
+        assert!(src.contains("MovegenContextCacheGuard::new(movegen_context_cache)"));
     }
 }
 
@@ -1394,6 +2718,145 @@ pub fn generate_plays_best_with_context(
         best: acc.best,
         count: acc.running_count,
     }
+}
+
+/// Same search as `generate_plays_best`, with record/walk clocks on a separate
+/// monomorphization. Default `generate_plays_best` does not take this path.
+pub fn generate_plays_best_profiled(
+    board: &[u8; CELLS],
+    rack_counts: &[i32; 27],
+    cross_masks: &[u32],
+    trie: &Trie,
+) -> BestPlayProfile {
+    let total_started = Instant::now();
+    PROFILE_DEDUP_NS.with(|cell| cell.set(0));
+    PROFILE_SCORE_NS.with(|cell| cell.set(0));
+    let node_guard = MovegenNodeCountGuard::new();
+    let cached = MOVEGEN_CONTEXT_CACHE_ENABLED.with(Cell::get);
+    let (result, walk_elapsed_ns) = if cached {
+        MOVEGEN_CONTEXT_CACHE.with(|cache| {
+            let mut cache = cache.borrow_mut();
+            let context = if let Some(context) = cache.get(board) {
+                MOVEGEN_CONTEXTS_REUSED.with(|count| count.set(count.get().saturating_add(1)));
+                context
+            } else {
+                let context = MovegenBoardContext::new(board);
+                cache.insert(*board, context);
+                MOVEGEN_CONTEXTS_BUILT.with(|count| count.set(count.get().saturating_add(1)));
+                cache.get(board).expect("inserted movegen context")
+            };
+            generate_plays_best_with_context_profiled(
+                board,
+                rack_counts,
+                cross_masks,
+                trie,
+                context,
+            )
+        })
+    } else {
+        let context = MovegenBoardContext::new(board);
+        generate_plays_best_with_context_profiled(
+            board,
+            rack_counts,
+            cross_masks,
+            trie,
+            &context,
+        )
+    };
+    let dedup_key_construct_lookup_insert_ns = PROFILE_DEDUP_NS.with(Cell::get);
+    let placement_scored_play_ns = PROFILE_SCORE_NS.with(Cell::get);
+    let remaining_traversal_ns = walk_elapsed_ns
+        .saturating_sub(dedup_key_construct_lookup_insert_ns)
+        .saturating_sub(placement_scored_play_ns);
+    let walk_node_visits = node_guard.count();
+    drop(node_guard);
+    BestPlayProfile {
+        result,
+        total_elapsed_ns: elapsed_ns(total_started),
+        walk_elapsed_ns,
+        dedup_key_construct_lookup_insert_ns,
+        placement_scored_play_ns,
+        remaining_traversal_ns,
+        walk_node_visits,
+    }
+}
+
+fn generate_plays_best_with_context_profiled(
+    board: &[u8; CELLS],
+    rack_counts: &[i32; 27],
+    cross_masks: &[u32],
+    trie: &Trie,
+    context: &MovegenBoardContext,
+) -> (BestPlayResult, u64) {
+    debug_assert_eq!(
+        &context.board, board,
+        "movegen context used with a changed board"
+    );
+    if context.anchor_set.is_empty() {
+        return (
+            BestPlayResult {
+                best: None,
+                count: 0,
+            },
+            0,
+        );
+    }
+    let mut acc = ScanAcc {
+        running_max: 0,
+        running_count: 0,
+        seen: std::collections::HashSet::new(),
+        best: None,
+        track_best: true,
+        track_all: false,
+        track_equity: false,
+        track_softmax: false,
+        softmax_compact_dedup: false,
+        softmax_temperature: 1.0,
+        softmax_max: f64::NEG_INFINITY,
+        softmax_sum: 0.0,
+        softmax_observed_value: None,
+        softmax_observed_key: 0,
+        softmax_seen: std::collections::HashSet::new(),
+        softmax_sample_rng: None,
+        softmax_sampled: None,
+        best_equity: 0.0,
+        orig_counts: [0i32; 27],
+        topk: Vec::new(),
+        topk_k: 0,
+        topk_by_score: false,
+        all: Vec::new(),
+        track_bingo_patterns: false,
+        bingo_patterns: std::collections::BTreeSet::new(),
+    };
+    let mut counts = *rack_counts;
+    let walk_started = Instant::now();
+    for horizontal in [true, false] {
+        for fixed in 0..BOARD_SIZE {
+            let anchor_indexes = context.lane_anchor_indexes(horizontal, fixed);
+            if anchor_indexes.is_empty() {
+                continue;
+            }
+            scan_line_inner::<true, false>(
+                board,
+                trie,
+                &mut counts,
+                &context.anchor_set,
+                horizontal,
+                fixed,
+                &anchor_indexes,
+                &mut acc,
+                cross_masks,
+                None,
+            );
+        }
+    }
+    (
+        BestPlayResult {
+            best: acc.best,
+            count: acc.running_count,
+        },
+        elapsed_ns(walk_started),
+    )
 }
 
 struct ShadowLaneTask {
@@ -2614,10 +4077,38 @@ fn scan_line(
     anchor_indexes: &[usize],
     acc: &mut ScanAcc,
     cross_masks: &[u32],
+    stream_callback: Option<&mut dyn FnMut(&ScoredPlacement) -> bool>,
+) -> bool {
+    scan_line_inner::<false, false>(
+        board,
+        trie,
+        counts,
+        anchors,
+        horizontal,
+        fixed,
+        anchor_indexes,
+        acc,
+        cross_masks,
+        stream_callback,
+    )
+}
+
+fn scan_line_inner<const PROFILE: bool, const WALK_SPLIT: bool>(
+    board: &[u8; CELLS],
+    trie: &Trie,
+    counts: &mut [i32; 27],
+    #[cfg_attr(not(feature = "maxscore-profile"), allow(unused_variables))]
+    anchors: &std::collections::HashSet<(usize, usize)>,
+    horizontal: bool,
+    fixed: usize,
+    anchor_indexes: &[usize],
+    acc: &mut ScanAcc,
+    cross_masks: &[u32],
     mut stream_callback: Option<&mut dyn FnMut(&ScoredPlacement) -> bool>,
 ) -> bool {
     let stopped = Cell::new(false);
     let board_empty = board_empty(board);
+    let lane_mask = lane_anchor_mask(anchor_indexes);
 
     let mask_at = |index: usize| -> u32 {
         let (row, col) = coord(fixed, index, horizontal);
@@ -2626,20 +4117,36 @@ fn scan_line(
     };
 
     let covers = |placed: &[(usize, usize, u8, bool)]| -> bool {
+        #[cfg(feature = "maxscore-profile")]
+        bump_covers_eval();
         if board_empty {
             return placed
                 .iter()
                 .any(|&(row, col, _, _)| row == CENTER && col == CENTER);
         }
-        placed
-            .iter()
-            .any(|&(row, col, _, _)| anchors.contains(&(row, col)))
+        placed.iter().any(|&(row, col, _, _)| {
+            (lane_mask & (1u16 << lane_index(row, col, horizontal))) != 0
+        })
     };
 
     let mut record = |placed: &[(usize, usize, u8, bool)]| {
+        #[cfg(feature = "maxscore-profile")]
+        bump_record_call();
         if placed.is_empty() || !covers(placed) {
+            #[cfg(feature = "maxscore-profile")]
+            if !placed.is_empty() {
+                capture_covers_false_if_armed(
+                    placed,
+                    board,
+                    horizontal,
+                    fixed,
+                    anchor_indexes,
+                );
+            }
             return;
         }
+        #[cfg(feature = "maxscore-profile")]
+        capture_covers_origin_if_armed(placed, horizontal, fixed, anchors, board_empty);
         if acc.track_bingo_patterns {
             if placed.len() == 7 {
                 let mut pattern = [0u8; 27];
@@ -2699,17 +4206,14 @@ fn scan_line(
             }
             return;
         }
-        let key: Vec<(usize, usize, u8, bool)> = {
-            let mut k = placed.to_vec();
-            k.sort_by(|a, b| (a.0, a.1, a.2, a.3).cmp(&(b.0, b.1, b.2, b.3)));
-            k
-        };
-        if acc.seen.contains(&key) {
+        let Some(key) = profiled_dedup_key::<PROFILE>(placed, &acc.seen) else {
             return;
-        }
+        };
         if acc.topk_by_score {
-            if let Some(scored) = placement_scored_play(board, placed, horizontal, trie) {
-                acc.seen.insert(key);
+            if let Some(scored) =
+                profiled_placement_scored_play::<PROFILE>(board, placed, horizontal, trie)
+            {
+                profiled_seen_insert::<PROFILE>(&mut acc.seen, key);
                 acc.running_count += 1;
                 acc.topk.push((scored.score as f64, scored));
                 acc.topk
@@ -2719,8 +4223,10 @@ fn scan_line(
             return;
         }
         if acc.track_equity {
-            if let Some(scored) = placement_scored_play(board, placed, horizontal, trie) {
-                acc.seen.insert(key);
+            if let Some(scored) =
+                profiled_placement_scored_play::<PROFILE>(board, placed, horizontal, trie)
+            {
+                profiled_seen_insert::<PROFILE>(&mut acc.seen, key);
                 acc.running_count += 1;
                 let (leave_letters, leave_blanks) = remaining_letters(&acc.orig_counts, placed);
                 let static_equity = scored.score as f64
@@ -2739,8 +4245,10 @@ fn scan_line(
             return;
         }
         if acc.track_best {
-            if let Some(scored) = placement_scored_play(board, placed, horizontal, trie) {
-                acc.seen.insert(key);
+            if let Some(scored) =
+                profiled_placement_scored_play::<PROFILE>(board, placed, horizontal, trie)
+            {
+                profiled_seen_insert::<PROFILE>(&mut acc.seen, key);
                 acc.running_count += 1;
                 if acc.best.is_none() || beats_incumbent(&scored, acc.best.as_ref().unwrap()) {
                     acc.best = Some(scored);
@@ -2749,8 +4257,10 @@ fn scan_line(
             return;
         }
         if acc.track_all {
-            if let Some(scored) = placement_scored_play(board, placed, horizontal, trie) {
-                acc.seen.insert(key);
+            if let Some(scored) =
+                profiled_placement_scored_play::<PROFILE>(board, placed, horizontal, trie)
+            {
+                profiled_seen_insert::<PROFILE>(&mut acc.seen, key);
                 acc.running_count += 1;
                 if let Some(callback) = stream_callback.as_deref_mut() {
                     stopped.set(callback(&scored));
@@ -2760,8 +4270,10 @@ fn scan_line(
             }
             return;
         }
-        if let Some(total) = placement_score_total(board, placed, horizontal, trie) {
-            acc.seen.insert(key);
+        if let Some(total) =
+            profiled_placement_score_total::<PROFILE>(board, placed, horizontal, trie)
+        {
+            profiled_seen_insert::<PROFILE>(&mut acc.seen, key);
             acc.running_count += 1;
             if total > acc.running_max {
                 acc.running_max = total;
@@ -2774,7 +4286,7 @@ fn scan_line(
         board[row * BOARD_SIZE + col]
     }
 
-    fn walk(
+    fn walk<const SPLIT: bool>(
         trie: &Trie,
         board: &[u8; CELLS],
         counts: &mut [i32; 27],
@@ -2794,7 +4306,21 @@ fn scan_line(
             return;
         }
         if index > 0 || !placed.is_empty() {
-            if trie.is_terminal(node) {
+            if SPLIT {
+                let terminal_clock = walk_split_terminal_begin::<SPLIT>();
+                if trie.is_terminal(node) {
+                    let next_empty =
+                        index == BOARD_SIZE || cell_at(board, fixed, index, horizontal) == 0;
+                    if next_empty {
+                        record(placed);
+                        if stopped.get() {
+                            walk_split_terminal_end::<SPLIT>(terminal_clock);
+                            return;
+                        }
+                    }
+                }
+                walk_split_terminal_end::<SPLIT>(terminal_clock);
+            } else if trie.is_terminal(node) {
                 let next_empty =
                     index == BOARD_SIZE || cell_at(board, fixed, index, horizontal) == 0;
                 if next_empty {
@@ -2810,9 +4336,32 @@ fn scan_line(
         }
         let cell = cell_at(board, fixed, index, horizontal);
         if cell != 0 {
-            if let Some((letter_idx, _)) = cell_letter(cell) {
+            if SPLIT {
+                let occupied_clock = walk_split_occupied_begin::<SPLIT>();
+                let child = if let Some((letter_idx, _)) = cell_letter(cell) {
+                    trie.child(node, letter_idx)
+                } else {
+                    None
+                };
+                walk_split_occupied_end::<SPLIT>(occupied_clock);
+                if let Some(child) = child {
+                    walk::<SPLIT>(
+                        trie,
+                        board,
+                        counts,
+                        horizontal,
+                        fixed,
+                        child,
+                        index + 1,
+                        placed,
+                        mask_at,
+                        record,
+                        stopped,
+                    );
+                }
+            } else if let Some((letter_idx, _)) = cell_letter(cell) {
                 if let Some(child) = trie.child(node, letter_idx) {
-                    walk(
+                    walk::<SPLIT>(
                         trie,
                         board,
                         counts,
@@ -2829,65 +4378,136 @@ fn scan_line(
             }
             return;
         }
-        let mask = mask_at(index);
-        let (row, col) = coord(fixed, index, horizontal);
-        let (letters, children) = trie.edges(node);
-        for (pos, &letter_idx) in letters.iter().enumerate() {
-            if (mask & (1u32 << letter_idx)) == 0 {
-                continue;
-            }
-            let on_rack = counts[letter_idx as usize];
-            if on_rack > 0 {
-                counts[letter_idx as usize] = on_rack - 1;
-                placed.push((row, col, letter_idx, false));
-                walk(
-                    trie,
-                    board,
-                    counts,
-                    horizontal,
-                    fixed,
-                    children[pos],
-                    index + 1,
-                    placed,
-                    mask_at,
-                    record,
-                    stopped,
-                );
-                placed.pop();
-                counts[letter_idx as usize] = on_rack;
-                if stopped.get() {
-                    return;
-                }
-            }
-        }
-        let blanks = counts[BLANK_RACK_IDX];
-        if blanks > 0 {
+        if SPLIT {
+            let mut empty_timer = walk_split_empty_begin::<SPLIT>();
+            let mask = mask_at(index);
+            let (row, col) = coord(fixed, index, horizontal);
+            let (letters, children) = trie.edges(node);
             for (pos, &letter_idx) in letters.iter().enumerate() {
                 if (mask & (1u32 << letter_idx)) == 0 {
                     continue;
                 }
-                counts[BLANK_RACK_IDX] = blanks - 1;
-                placed.push((row, col, letter_idx, true));
-                walk(
-                    trie,
-                    board,
-                    counts,
-                    horizontal,
-                    fixed,
-                    children[pos],
-                    index + 1,
-                    placed,
-                    mask_at,
-                    record,
-                    stopped,
-                );
-                placed.pop();
-                if stopped.get() {
-                    counts[BLANK_RACK_IDX] = blanks;
-                    return;
+                let on_rack = counts[letter_idx as usize];
+                if on_rack > 0 {
+                    counts[letter_idx as usize] = on_rack - 1;
+                    placed.push((row, col, letter_idx, false));
+                    empty_timer.pause();
+                    walk::<SPLIT>(
+                        trie,
+                        board,
+                        counts,
+                        horizontal,
+                        fixed,
+                        children[pos],
+                        index + 1,
+                        placed,
+                        mask_at,
+                        record,
+                        stopped,
+                    );
+                    empty_timer.resume();
+                    placed.pop();
+                    counts[letter_idx as usize] = on_rack;
+                    if stopped.get() {
+                        walk_split_empty_end::<SPLIT>(empty_timer);
+                        return;
+                    }
                 }
             }
-            counts[BLANK_RACK_IDX] = blanks;
+            let blanks = counts[BLANK_RACK_IDX];
+            if blanks > 0 {
+                for (pos, &letter_idx) in letters.iter().enumerate() {
+                    if (mask & (1u32 << letter_idx)) == 0 {
+                        continue;
+                    }
+                    counts[BLANK_RACK_IDX] = blanks - 1;
+                    placed.push((row, col, letter_idx, true));
+                    empty_timer.pause();
+                    walk::<SPLIT>(
+                        trie,
+                        board,
+                        counts,
+                        horizontal,
+                        fixed,
+                        children[pos],
+                        index + 1,
+                        placed,
+                        mask_at,
+                        record,
+                        stopped,
+                    );
+                    empty_timer.resume();
+                    placed.pop();
+                    if stopped.get() {
+                        counts[BLANK_RACK_IDX] = blanks;
+                        walk_split_empty_end::<SPLIT>(empty_timer);
+                        return;
+                    }
+                }
+                counts[BLANK_RACK_IDX] = blanks;
+            }
+            walk_split_empty_end::<SPLIT>(empty_timer);
+        } else {
+            let mask = mask_at(index);
+            let (row, col) = coord(fixed, index, horizontal);
+            let (letters, children) = trie.edges(node);
+            for (pos, &letter_idx) in letters.iter().enumerate() {
+                if (mask & (1u32 << letter_idx)) == 0 {
+                    continue;
+                }
+                let on_rack = counts[letter_idx as usize];
+                if on_rack > 0 {
+                    counts[letter_idx as usize] = on_rack - 1;
+                    placed.push((row, col, letter_idx, false));
+                    walk::<SPLIT>(
+                        trie,
+                        board,
+                        counts,
+                        horizontal,
+                        fixed,
+                        children[pos],
+                        index + 1,
+                        placed,
+                        mask_at,
+                        record,
+                        stopped,
+                    );
+                    placed.pop();
+                    counts[letter_idx as usize] = on_rack;
+                    if stopped.get() {
+                        return;
+                    }
+                }
+            }
+            let blanks = counts[BLANK_RACK_IDX];
+            if blanks > 0 {
+                for (pos, &letter_idx) in letters.iter().enumerate() {
+                    if (mask & (1u32 << letter_idx)) == 0 {
+                        continue;
+                    }
+                    counts[BLANK_RACK_IDX] = blanks - 1;
+                    placed.push((row, col, letter_idx, true));
+                    walk::<SPLIT>(
+                        trie,
+                        board,
+                        counts,
+                        horizontal,
+                        fixed,
+                        children[pos],
+                        index + 1,
+                        placed,
+                        mask_at,
+                        record,
+                        stopped,
+                    );
+                    placed.pop();
+                    if stopped.get() {
+                        counts[BLANK_RACK_IDX] = blanks;
+                        return;
+                    }
+                }
+                counts[BLANK_RACK_IDX] = blanks;
+            }
         }
     }
 
@@ -2900,7 +4520,9 @@ fn scan_line(
             continue;
         }
         let mut placed: Vec<(usize, usize, u8, bool)> = Vec::new();
-        walk(
+        #[cfg(feature = "maxscore-profile")]
+        set_covers_origin_walk(horizontal, fixed, start);
+        walk::<WALK_SPLIT>(
             trie,
             board,
             counts,
@@ -2918,6 +4540,176 @@ fn scan_line(
         }
     }
     false
+}
+
+#[cfg(test)]
+mod lane_anchor_mask_tests {
+    use super::{
+        generate_plays_all, generate_plays_max_score, lane_anchor_mask, lane_index,
+        MovegenContextCacheGuard,
+    };
+    use crate::board::{anchors, coord, pack_cross_masks, BOARD_SIZE, CELLS, CENTER};
+    use crate::trie::Trie;
+
+    fn trie(words: &[&str]) -> Trie {
+        let mut nodes: Vec<(bool, Vec<(u8, usize)>)> = vec![(false, Vec::new())];
+        for word in words {
+            let mut node = 0usize;
+            for byte in word.bytes() {
+                let letter = byte - b'A';
+                let child =
+                    if let Some((_, child)) = nodes[node].1.iter().find(|(l, _)| *l == letter) {
+                        *child
+                    } else {
+                        let child = nodes.len();
+                        nodes.push((false, Vec::new()));
+                        nodes[node].1.push((letter, child));
+                        child
+                    };
+                node = child;
+            }
+            nodes[node].0 = true;
+        }
+        let mut bytes = (nodes.len() as u32).to_le_bytes().to_vec();
+        for (terminal, edges) in nodes {
+            bytes.push(u8::from(terminal));
+            bytes.push(edges.len() as u8);
+            for (letter, child) in edges {
+                bytes.push(letter);
+                bytes.extend_from_slice(&(child as u32).to_le_bytes());
+            }
+        }
+        Trie::from_bytes(&bytes).unwrap()
+    }
+
+    fn rack_from_letters(letters: &str) -> [i32; 27] {
+        let mut rack = [0i32; 27];
+        for byte in letters.bytes() {
+            if byte == b'?' {
+                rack[26] += 1;
+            } else {
+                rack[(byte - b'A') as usize] += 1;
+            }
+        }
+        rack
+    }
+
+    fn occupy(board: &mut [u8; CELLS], row: usize, col: usize, letter: u8) {
+        board[row * BOARD_SIZE + col] = letter + 1;
+    }
+
+    fn assert_plays_cover_lane_anchors(
+        board: &[u8; CELLS],
+        plays: &[crate::score::ScoredPlacement],
+    ) {
+        let empty = board.iter().all(|cell| *cell == 0);
+        let anchor_set: std::collections::HashSet<(usize, usize)> =
+            anchors(board).into_iter().collect();
+        for play in plays {
+            if empty {
+                assert!(
+                    play.placements
+                        .iter()
+                        .any(|&(row, col, _, _)| row == CENTER && col == CENTER),
+                    "empty-board play must cover center"
+                );
+                continue;
+            }
+            let expected_any = play.placements.iter().any(|&(row, col, _, _)| {
+                anchor_set.contains(&(row, col))
+            });
+            let mask = lane_anchor_mask(
+                &(0..BOARD_SIZE)
+                    .filter(|&index| {
+                        let (row, col) = coord(
+                            if play.horizontal {
+                                play.placements[0].0
+                            } else {
+                                play.placements[0].1
+                            },
+                            index,
+                            play.horizontal,
+                        );
+                        anchor_set.contains(&(row, col))
+                    })
+                    .collect::<Vec<_>>(),
+            );
+            let mask_any = play.placements.iter().any(|&(row, col, _, _)| {
+                (mask & (1u16 << lane_index(row, col, play.horizontal))) != 0
+            });
+            assert_eq!(mask_any, expected_any);
+            assert!(
+                expected_any,
+                "nonempty-board play must cover a lane anchor"
+            );
+        }
+    }
+
+    #[test]
+    fn lane_anchor_mask_matches_anchor_set_membership() {
+        let cases: [&[usize]; 5] = [&[0], &[14], &[0, 14], &[0, 3, 7, 14], &[7, 8, 9]];
+        for horizontal in [true, false] {
+            for &indexes in &cases {
+                let mask = lane_anchor_mask(indexes);
+                let fixed = 4usize;
+                let mut set = std::collections::HashSet::new();
+                for &index in indexes {
+                    set.insert(coord(fixed, index, horizontal));
+                }
+                for index in 0..BOARD_SIZE {
+                    let (row, col) = coord(fixed, index, horizontal);
+                    let bit =
+                        (mask & (1u16 << lane_index(row, col, horizontal))) != 0;
+                    assert_eq!(bit, set.contains(&(row, col)), "h={horizontal} i={index}");
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn empty_board_center_and_hook_lane_generator_parity() {
+        let lexicon = trie(&[
+            "AT", "TA", "ATE", "EAT", "TEA", "CAT", "ACT", "SAT", "TAS", "AS",
+        ]);
+        let empty = [0u8; CELLS];
+        let mut rack = rack_from_letters("AEINRST");
+        let empty_masks = pack_cross_masks(&empty, &lexicon);
+
+        let uncached = MovegenContextCacheGuard::new(false);
+        let empty_all = generate_plays_all(&empty, &rack, &empty_masks, &lexicon);
+        let empty_max = generate_plays_max_score(&empty, &rack, &empty_masks, &lexicon);
+        drop(uncached);
+        assert_eq!(empty_max.count, empty_all.plays.len() as i32);
+        assert!(empty_max.count > 0);
+        assert_plays_cover_lane_anchors(&empty, &empty_all.plays);
+
+        let cached = MovegenContextCacheGuard::new(true);
+        let empty_cached = generate_plays_max_score(&empty, &rack, &empty_masks, &lexicon);
+        let empty_cached_again = generate_plays_max_score(&empty, &rack, &empty_masks, &lexicon);
+        drop(cached);
+        assert_eq!(empty_cached.max_score, empty_max.max_score);
+        assert_eq!(empty_cached.count, empty_max.count);
+        assert_eq!(empty_cached_again.count, empty_max.count);
+
+        let mut hooked = [0u8; CELLS];
+        occupy(&mut hooked, 0, 1, 19);
+        occupy(&mut hooked, CENTER, CENTER, 0);
+        occupy(&mut hooked, 14, 13, 19);
+        let hooked_masks = pack_cross_masks(&hooked, &lexicon);
+        rack = rack_from_letters("ATE?");
+        let uncached = MovegenContextCacheGuard::new(false);
+        let hooked_all = generate_plays_all(&hooked, &rack, &hooked_masks, &lexicon);
+        let hooked_max = generate_plays_max_score(&hooked, &rack, &hooked_masks, &lexicon);
+        drop(uncached);
+        assert_eq!(hooked_max.count, hooked_all.plays.len() as i32);
+        assert_plays_cover_lane_anchors(&hooked, &hooked_all.plays);
+
+        let cached = MovegenContextCacheGuard::new(true);
+        let hooked_cached = generate_plays_max_score(&hooked, &rack, &hooked_masks, &lexicon);
+        drop(cached);
+        assert_eq!(hooked_cached.max_score, hooked_max.max_score);
+        assert_eq!(hooked_cached.count, hooked_max.count);
+    }
 }
 
 #[cfg(test)]

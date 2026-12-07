@@ -11,7 +11,7 @@ from .agents import SearchAgent
 from .game import Game, play_match
 from .lexicon import Lexicon
 from .macondo_cgp import game_to_cgp
-from .macondo_client import macondo_bot_play, macondo_hasty_play
+from .macondo_client import MacondoBestPlayMetrics, macondo_bot_play, macondo_hasty_play
 from .macondo_move import parse_macondo_play_line
 from .macondo_opponents import (
     CGP_BOT_ORACLE,
@@ -239,14 +239,32 @@ def play_search_vs_macondo(
     search_gumbel_root_policy_improvement: bool = False,
     search_cached_equity_rank_keys: bool = True,
     search_decision_diagnostics: bool = False,
+    collect_decision_wall: bool = False,
+    collect_macondo_bestplay_wall: bool = False,
     turn_observer: Callable[[dict], None] | None = None,
     turn_observer_capture_search_rack: bool = False,
     turn_observer_capture_macondo_rack: bool = False,
     turn_observer_capture_search_public_view: bool = False,
     preserve_agent_racks_across_seat_swap: bool = False,
 ) -> dict:
-    """Search sits on even ``game_index`` (match_eval seat rule)."""
+    """Search sits on even ``game_index`` (match_eval seat rule).
+
+    ``collect_decision_wall=False`` keeps the historical result keys and does not
+    wrap ``choose``. When True, the row gains end-to-end per-decision wall-ms
+    arrays and totals for Mitsake and Macondo, timed with the same
+    ``time.perf_counter`` boundary around ``agent.choose(view)`` only (move
+    application and turn observers are excluded). Macondo samples include
+    subprocess startup, IPC, and parsing; they are not engine-only BestPlay.
+
+    ``collect_macondo_bestplay_wall=False`` does not parse helper telemetry.
+    When True, CGP-helper oracles only: per-turn BestPlay ms, total, and
+    ``context_error`` strings from one stdout ``METRICS_JSON`` record each call.
+    """
     spec = opponent_spec or get_macondo_opponent(opponent_id)
+    if collect_macondo_bestplay_wall and spec.oracle != CGP_BOT_ORACLE:
+        raise ValueError(
+            "collect_macondo_bestplay_wall requires a CGP bot helper oracle"
+        )
     if turn_observer_capture_search_rack and turn_observer_capture_macondo_rack:
         raise ValueError("capture only one actor rack per turn telemetry stream")
     if (turn_observer_capture_search_rack or turn_observer_capture_macondo_rack) and turn_observer is None:
@@ -338,18 +356,39 @@ def play_search_vs_macondo(
         total_decision_deadline_ms=total_decision_deadline_ms,
     )
     started = time.perf_counter()
+    mitsake_decision_wall_ms: list[float] = []
+    macondo_decision_wall_ms: list[float] = []
+    macondo_bestplay_wall_ms: list[float] = []
+    macondo_bestplay_context_errors: list[str] = []
 
     def agent_for_turn(player: int):
         if player == search_seat:
-            return search
-        return _MacondoAgent(
-            game,
-            spec=spec,
-            macondo_exe=macondo_exe,
-            macondo_cwd=macondo_cwd,
-            lua_script=lua_script,
-            cgp_bot_exe=cgp_bot_exe,
-        )
+            agent = search
+        else:
+            agent = _MacondoAgent(
+                game,
+                spec=spec,
+                macondo_exe=macondo_exe,
+                macondo_cwd=macondo_cwd,
+                lua_script=lua_script,
+                cgp_bot_exe=cgp_bot_exe,
+                **(
+                    {
+                        "bestplay_wall_ms": macondo_bestplay_wall_ms,
+                        "bestplay_context_errors": macondo_bestplay_context_errors,
+                    }
+                    if collect_macondo_bestplay_wall
+                    else {}
+                ),
+            )
+        if collect_decision_wall:
+            sink = (
+                mitsake_decision_wall_ms
+                if player == search_seat
+                else macondo_decision_wall_ms
+            )
+            return _EndToEndDecisionWallAgent(agent, sink)
+        return agent
 
     def observe_turn(event: dict) -> None:
         if turn_observer is None:
@@ -430,7 +469,36 @@ def play_search_vs_macondo(
         "macondo_bot_code": spec.bot_code,
     }
     row.update(search_agent_game_diagnostics(search))
+    if collect_decision_wall:
+        row["mitsake_end_to_end_decision_wall_ms_by_decision"] = mitsake_decision_wall_ms
+        row["mitsake_end_to_end_decision_wall_ms_total"] = sum(mitsake_decision_wall_ms)
+        row["macondo_end_to_end_decision_wall_ms_by_decision"] = macondo_decision_wall_ms
+        row["macondo_end_to_end_decision_wall_ms_total"] = sum(macondo_decision_wall_ms)
+    if collect_macondo_bestplay_wall:
+        row["macondo_bestplay_wall_ms_by_decision"] = macondo_bestplay_wall_ms
+        row["macondo_bestplay_wall_ms_total"] = sum(macondo_bestplay_wall_ms)
+        row["macondo_bestplay_context_errors"] = macondo_bestplay_context_errors
     return row
+
+
+class _EndToEndDecisionWallAgent:
+    """Record wall ms around ``choose`` only; inner agent is otherwise unused.
+
+    Macondo timings include subprocess startup, IPC, and parsing. They do not
+    measure engine-only BestPlay. Search diagnostics must keep using the
+    unwrapped SearchAgent — ``agent_for_turn`` builds a fresh wrapper each turn.
+    """
+
+    def __init__(self, agent: object, sink: list[float]) -> None:
+        self._agent = agent
+        self._sink = sink
+
+    def choose(self, view):  # noqa: ANN001 - agent protocol
+        started = time.perf_counter()
+        try:
+            return self._agent.choose(view)
+        finally:
+            self._sink.append((time.perf_counter() - started) * 1000.0)
 
 
 class _MacondoAgent:
@@ -443,6 +511,8 @@ class _MacondoAgent:
         macondo_cwd: Path,
         lua_script: Path | None,
         cgp_bot_exe: Path | None,
+        bestplay_wall_ms: list[float] | None = None,
+        bestplay_context_errors: list[str] | None = None,
     ) -> None:
         self._game = game
         self._spec = spec
@@ -450,6 +520,8 @@ class _MacondoAgent:
         self._macondo_cwd = macondo_cwd
         self._lua_script = lua_script
         self._cgp_bot_exe = cgp_bot_exe or cgp_bot_helper_path(macondo_cwd)
+        self._bestplay_wall_ms = bestplay_wall_ms
+        self._bestplay_context_errors = bestplay_context_errors
 
     def choose(self, view):  # noqa: ANN001 - agent protocol
         del view
@@ -466,12 +538,28 @@ class _MacondoAgent:
                 on_turn_rack_size=len(self._game.racks[player]),
                 opponent_rack_size=len(self._game.racks[opponent]),
             )
+            on_bestplay_metrics = None
+            if self._bestplay_wall_ms is not None:
+                wall_ms = self._bestplay_wall_ms
+                context_errors = self._bestplay_context_errors
+                if context_errors is None:
+                    raise RuntimeError("bestplay wall collection requires a context-error sink")
+
+                def on_bestplay_metrics(metrics: MacondoBestPlayMetrics) -> None:
+                    wall_ms.append(metrics["bestplay_elapsed_ns"] / 1_000_000.0)
+                    context_errors.append(metrics["context_error"])
+
             candidates = macondo_bot_play(
                 cgp,
                 bot_code=bot_code,
                 cgp_bot_exe=self._cgp_bot_exe,
                 macondo_data_dir=self._macondo_cwd,
                 timeout=cgp_bot_timeout_seconds(self._spec),
+                **(
+                    {"on_bestplay_metrics": on_bestplay_metrics}
+                    if on_bestplay_metrics is not None
+                    else {}
+                ),
             )
         else:
             if self._lua_script is None:

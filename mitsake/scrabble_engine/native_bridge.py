@@ -128,6 +128,27 @@ def native_max_play_score(board, rack: tuple[Tile, ...] | list[Tile], lexicon: L
     return PlaySearchSummary(max_score=max_score, count=count)
 
 
+def native_max_play_score_profiled(
+    board, rack: tuple[Tile, ...] | list[Tile], lexicon: Lexicon
+) -> dict:
+    """Opt-in max-score PROFILE diagnostic. Requires --features maxscore-profile."""
+    import scrabble_native
+
+    if not hasattr(scrabble_native, "max_play_score_profiled"):
+        raise RuntimeError(
+            "scrabble_native.max_play_score_profiled is absent; "
+            "rebuild with maturin --features maxscore-profile"
+        )
+    _ensure_trie(lexicon)
+    return dict(
+        scrabble_native.max_play_score_profiled(
+            pack_board_cells(board),
+            _rack_counts(rack),
+            pack_cross_masks(board, lexicon),
+        )
+    )
+
+
 def native_max_play_score_batch(
     board, racks: list[tuple[Tile, ...] | list[Tile]], lexicon: Lexicon
 ) -> list[PlaySearchSummary]:

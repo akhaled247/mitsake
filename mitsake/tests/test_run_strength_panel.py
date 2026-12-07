@@ -48,6 +48,7 @@ def test_match_eval_command_uses_champion_defaults(tmp_path):
         json_out=out,
         overwrite=False,
         lexicon="",
+        search_rollout_depth=1,
     )
     cmd = _build_match_eval_cmd(ns)
     assert "scrabble_engine.match_eval" in cmd
@@ -55,8 +56,29 @@ def test_match_eval_command_uses_champion_defaults(tmp_path):
     assert "--search-reply-eval" in cmd and "max_score" in cmd
     assert "--search-rollout-utility" in cmd and "legacy" in cmd
     assert "--search-rollout-depth" in cmd and "1" in cmd
+    assert cmd[cmd.index("--search-rollout-depth") + 1] == "1"
     assert cmd[cmd.index("--seed") + 1] == "20261601"
     assert cmd[cmd.index("--games") + 1] == "2"
+
+
+def test_match_eval_command_forwards_search_rollout_depth(tmp_path):
+    import argparse
+
+    out = tmp_path / "panel.json"
+    ns = argparse.Namespace(
+        games=2,
+        base_seed=20261601,
+        json_out=out,
+        overwrite=False,
+        lexicon="",
+        search_rollout_depth=2,
+    )
+    cmd = _build_match_eval_cmd(ns)
+    assert cmd[cmd.index("--search-rollout-depth") + 1] == "2"
+    assert "--search-reply-eval" in cmd and "max_score" in cmd
+    assert "--search-rollout-utility" in cmd and "legacy" in cmd
+    assert cmd[cmd.index("--candidates") + 1] == "6"
+    assert cmd[cmd.index("--trials") + 1] == "4"
 
 
 def test_main_success_when_match_eval_succeeds(tmp_path, monkeypatch):
@@ -97,3 +119,27 @@ def test_subprocess_env_sets_search_engine_and_native(monkeypatch):
     assert code == 0
     assert captured["env"]["SCRABBLE_ENGINE"] == "rust"
     assert captured["env"]["SCRABBLE_NATIVE"] == "1"
+
+
+def test_main_forwards_search_rollout_depth(monkeypatch):
+    from scripts import run_strength_panel as rsp
+
+    captured: dict = {}
+
+    def fake_run(cmd, cwd, env=None):
+        captured["cmd"] = list(cmd)
+        return subprocess.CompletedProcess(cmd, 0)
+
+    monkeypatch.setattr(rsp.subprocess, "run", fake_run)
+    code = rsp.main(
+        [
+            "--base-seed",
+            "20261601",
+            "--games",
+            "1",
+            "--search-rollout-depth",
+            "2",
+        ]
+    )
+    assert code == 0
+    assert captured["cmd"][captured["cmd"].index("--search-rollout-depth") + 1] == "2"

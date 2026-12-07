@@ -1,5 +1,5 @@
-// macondo-cgp-bot: one-shot BestPlay(bot) on a CGP snapshot (Macondo v0.13.8 API).
-// Built against github.com/domino14/macondo v0.13.8; see docs/plan/macondo-cgp-bot.md.
+// macondo-cgp-bot: one-shot BestPlay(bot) on a CGP snapshot (Macondo v0.13.9 API).
+// Built against github.com/domino14/macondo v0.13.9; see docs/plan/macondo-cgp-bot.md.
 package main
 
 import (
@@ -205,16 +205,12 @@ func run() error {
 	if ctx.Err() != nil {
 		ctxErr = ctx.Err().Error()
 	}
-	metrics := struct {
-		BestPlayElapsedNS int64                      `json:"bestplay_elapsed_ns"`
-		ContextError      string                     `json:"context_error"`
-		InferredRacks     int                        `json:"inferred_racks"`
-		Inference         aibot.InferenceDiagnostics `json:"inference"`
-		Details           string                     `json:"details"`
-		TrueLeaveScore    map[string]any             `json:"true_leave_score,omitempty"`
-	}{BestPlayElapsedNS: bestPlayElapsed.Nanoseconds(), ContextError: ctxErr,
-		InferredRacks: tp.LastInferenceCount(), Inference: tp.LastInferenceDiagnostics(),
-		Details: tp.BestPlayDetails(ctx)}
+	metrics := helperMetrics{
+		BestPlayElapsedNS: bestPlayElapsed.Nanoseconds(),
+		ContextError:      ctxErr,
+		InferredRacks:     tp.LastInferenceCount(),
+		Details:           tp.BestPlayDetails(ctx),
+	}
 	if trueLeave := strings.TrimSpace(os.Getenv("MACONDO_BOT_TRUE_LEAVE")); trueLeave != "" {
 		leave, err := tilemapping.ToMachineLetters(trueLeave, tp.Game.Alphabet())
 		if err != nil {
@@ -232,7 +228,10 @@ func run() error {
 			}
 		}
 	}
-	metricsJSON, _ := json.Marshal(metrics)
+	metricsJSON, errMarshal := marshalHelperMetrics(metrics)
+	if errMarshal != nil {
+		return fmt.Errorf("metrics json: %w", errMarshal)
+	}
 	fmt.Printf("METRICS_JSON:%s\n", metricsJSON)
 	if err != nil {
 		return err
@@ -240,6 +239,18 @@ func run() error {
 	desc := strings.TrimSpace(m.ShortDescription())
 	fmt.Printf("PLAY: %s\n", desc)
 	return nil
+}
+
+type helperMetrics struct {
+	BestPlayElapsedNS int64          `json:"bestplay_elapsed_ns"`
+	ContextError      string         `json:"context_error"`
+	InferredRacks     int            `json:"inferred_racks"`
+	Details           string         `json:"details"`
+	TrueLeaveScore    map[string]any `json:"true_leave_score,omitempty"`
+}
+
+func marshalHelperMetrics(m helperMetrics) ([]byte, error) {
+	return json.Marshal(m)
 }
 
 func assertPublicStateParity(snapshot, replayed *game.Game) error {
