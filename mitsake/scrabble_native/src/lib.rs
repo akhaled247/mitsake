@@ -1,3 +1,4 @@
+mod bag_empty_id_exact;
 mod board;
 mod endgame;
 mod evaluate;
@@ -39,7 +40,10 @@ use movegen::{
     generate_plays_topk_static_equity,
 };
 #[cfg(feature = "maxscore-profile")]
-use movegen::generate_plays_max_score_profiled;
+use movegen::{
+    generate_plays_best_profiled_tsc, generate_plays_best_profiled_tsc_lines,
+    generate_plays_best_profiled_without_timers, generate_plays_max_score_profiled,
+};
 use pyo3::exceptions::PyValueError;
 use pyo3::prelude::*;
 use pyo3::types::{PyBytes, PyDict};
@@ -723,17 +727,68 @@ fn best_play(
 }
 
 #[pyfunction]
+#[pyo3(signature = (board, rack_counts, cross_masks, split_timers=true, split_clock="instant"))]
 fn best_play_profiled(
     py: Python<'_>,
     board: &[u8],
     rack_counts: Vec<i32>,
     cross_masks: Vec<u32>,
+    split_timers: bool,
+    split_clock: &str,
 ) -> PyResult<Py<PyAny>> {
     parse_cross_masks(&cross_masks)?;
     let board_arr = parse_board(board)?;
     let rack = parse_rack(&rack_counts)?;
+    let want_tsc = match split_clock {
+        "instant" | "tsc_lines" => false,
+        "tsc" | "rdtscp" => true,
+        _ => {
+            return Err(PyValueError::new_err(
+                "split_clock must be 'instant', 'tsc', 'rdtscp', or 'tsc_lines'",
+            ));
+        }
+    };
+    let want_tsc_lines = split_clock == "tsc_lines";
+    #[cfg(not(feature = "maxscore-profile"))]
+    if want_tsc || want_tsc_lines {
+        return Err(PyValueError::new_err(
+            "TSC split clocks require --features maxscore-profile",
+        ));
+    }
     let profile = with_trie(|trie| {
-        generate_plays_best_profiled(&board_arr, &rack, &cross_masks, trie)
+        #[cfg(feature = "maxscore-profile")]
+        {
+            if !split_timers {
+                return generate_plays_best_profiled_without_timers(
+                    &board_arr,
+                    &rack,
+                    &cross_masks,
+                    trie,
+                );
+            }
+            if want_tsc_lines {
+                return generate_plays_best_profiled_tsc_lines(
+                    &board_arr,
+                    &rack,
+                    &cross_masks,
+                    trie,
+                );
+            }
+            if want_tsc {
+                return generate_plays_best_profiled_tsc(
+                    &board_arr,
+                    &rack,
+                    &cross_masks,
+                    trie,
+                );
+            }
+            generate_plays_best_profiled(&board_arr, &rack, &cross_masks, trie)
+        }
+        #[cfg(not(feature = "maxscore-profile"))]
+        {
+            let _ = (split_timers, want_tsc, want_tsc_lines);
+            generate_plays_best_profiled(&board_arr, &rack, &cross_masks, trie)
+        }
     })?;
     let out = PyDict::new(py);
     out.set_item(
@@ -761,6 +816,130 @@ fn best_play_profiled(
     out.set_item("placement_scored_play_ns", profile.placement_scored_play_ns)?;
     out.set_item("remaining_traversal_ns", profile.remaining_traversal_ns)?;
     out.set_item("walk_node_visits", profile.walk_node_visits)?;
+    #[cfg(feature = "maxscore-profile")]
+    {
+        out.set_item("walk_split_sample_period", profile.walk_split_sample_period)?;
+        out.set_item("walk_split_sample_phase", profile.walk_split_sample_phase)?;
+        out.set_item(
+            "walk_line_profiles",
+            profile
+                .walk_line_profiles
+                .iter()
+                .map(|line| {
+                    (
+                        line.horizontal,
+                        line.fixed,
+                        line.elapsed_ticks,
+                        line.occupied_ops,
+                        line.empty_ops,
+                        line.terminal_ops,
+                    )
+                })
+                .collect::<Vec<_>>(),
+        )?;
+        out.set_item("walk_split_timing_enabled", profile.walk_split_timing_enabled)?;
+        out.set_item(
+            "walk_split_timer_pair_overhead_ns",
+            profile.walk_split_timer_pair_overhead_ns,
+        )?;
+        out.set_item("occupied_child_lookup_ops", profile.occupied_child_lookup_ops)?;
+        out.set_item(
+            "occupied_child_lookup_sampled_ops",
+            profile.occupied_child_lookup_sampled_ops,
+        )?;
+        out.set_item(
+            "occupied_child_lookup_sampled_ns",
+            profile.occupied_child_lookup_sampled_ns,
+        )?;
+        out.set_item(
+            "occupied_child_lookup_scaled_ns",
+            profile.occupied_child_lookup_scaled_ns,
+        )?;
+        out.set_item("empty_cell_process_ops", profile.empty_cell_process_ops)?;
+        out.set_item(
+            "empty_cell_process_sampled_ops",
+            profile.empty_cell_process_sampled_ops,
+        )?;
+        out.set_item(
+            "empty_cell_process_sampled_ns",
+            profile.empty_cell_process_sampled_ns,
+        )?;
+        out.set_item(
+            "empty_cell_process_sampled_segments",
+            profile.empty_cell_process_sampled_segments,
+        )?;
+        out.set_item(
+            "empty_cell_process_scaled_ns",
+            profile.empty_cell_process_scaled_ns,
+        )?;
+        out.set_item("placed_stack_sampled_ops", profile.placed_stack_sampled_ops)?;
+        out.set_item(
+            "terminal_record_prologue_ops",
+            profile.terminal_record_prologue_ops,
+        )?;
+        out.set_item(
+            "terminal_record_prologue_sampled_ops",
+            profile.terminal_record_prologue_sampled_ops,
+        )?;
+        out.set_item(
+            "terminal_record_prologue_sampled_ns",
+            profile.terminal_record_prologue_sampled_ns,
+        )?;
+        out.set_item(
+            "terminal_callback_scaled_ns",
+            profile.terminal_callback_scaled_ns,
+        )?;
+        out.set_item("walk_split_scaled_sum_ns", profile.walk_split_scaled_sum_ns)?;
+        out.set_item(
+            "traversal_control_residual_ns",
+            profile.traversal_control_residual_ns,
+        )?;
+        out.set_item("split_overshoot_ns", profile.split_overshoot_ns)?;
+        out.set_item("split_trustworthy", profile.split_trustworthy)?;
+        out.set_item("walk_split_clock", profile.walk_split_clock)?;
+        out.set_item("walk_split_unit", profile.walk_split_unit)?;
+        out.set_item("walk_split_tsc_available", profile.walk_split_tsc_available)?;
+        out.set_item(
+            "walk_split_tsc_unavailable_reason",
+            profile.walk_split_tsc_unavailable_reason,
+        )?;
+        out.set_item("walk_elapsed_ticks", profile.walk_elapsed_ticks)?;
+        out.set_item(
+            "occupied_child_lookup_sampled_ticks",
+            profile.occupied_child_lookup_sampled_ticks,
+        )?;
+        out.set_item(
+            "occupied_child_lookup_scaled_ticks",
+            profile.occupied_child_lookup_scaled_ticks,
+        )?;
+        out.set_item(
+            "empty_cell_process_sampled_ticks",
+            profile.empty_cell_process_sampled_ticks,
+        )?;
+        out.set_item(
+            "empty_cell_process_scaled_ticks",
+            profile.empty_cell_process_scaled_ticks,
+        )?;
+        out.set_item(
+            "terminal_record_prologue_sampled_ticks",
+            profile.terminal_record_prologue_sampled_ticks,
+        )?;
+        out.set_item(
+            "terminal_callback_scaled_ticks",
+            profile.terminal_callback_scaled_ticks,
+        )?;
+        out.set_item("walk_split_scaled_sum_ticks", profile.walk_split_scaled_sum_ticks)?;
+        out.set_item(
+            "traversal_control_residual_ticks",
+            profile.traversal_control_residual_ticks,
+        )?;
+        out.set_item("split_overshoot_ticks", profile.split_overshoot_ticks)?;
+        out.set_item(
+            "tsc_migration_rejected_intervals",
+            profile.tsc_migration_rejected_intervals,
+        )?;
+        out.set_item("split_trustworthy_ticks", profile.split_trustworthy_ticks)?;
+    }
     let definitions = PyDict::new(py);
     definitions.set_item(
         "total_elapsed_ns",
@@ -786,6 +965,65 @@ fn best_play_profiled(
         "walk_node_visits",
         "Existing MOVEGEN_NODE_COUNT TLS, enabled only while this opt-in API's guard is live. Default generate_plays_best leaves it disabled.",
     )?;
+    #[cfg(feature = "maxscore-profile")]
+    {
+        definitions.set_item(
+            "walk_split_sample_period",
+            "Instant mode samples one of each 32 operations with a rotating phase. Supported TSC mode times every category operation (period 1, phase 0). TSC line mode records all operation counts and one elapsed TSC interval per scan line. TSC values are raw ticks; calls with rejected migration intervals are incomplete.",
+        )?;
+        definitions.set_item(
+            "walk_split_timing_enabled",
+            "Whether occupied, empty-cell and terminal timers ran using the selected split_clock. Instant mode is sampled; tsc mode times every operation; tsc_lines mode records coarse scan-line intervals and counters. Pass split_timers=false to best_play_profiled for a counts-only control.",
+        )?;
+        definitions.set_item(
+            "walk_split_timer_pair_overhead_ns",
+            "Mean elapsed duration of 512 back-to-back Instant::now/elapsed_ns pairs measured before this call's walk; an overhead diagnostic, not automatically subtracted from category times.",
+        )?;
+        definitions.set_item(
+            "occupied_child_lookup_scaled_ns",
+            "Sample-scaled cell_letter plus trie.child work on occupied cells.",
+        )?;
+        definitions.set_item(
+            "empty_cell_process_sampled_segments",
+            "Number of timed active intervals accumulated by sampled empty-cell PauseTimer instances, including intervals split around recursive child walks.",
+        )?;
+        definitions.set_item(
+            "placed_stack_sampled_ops",
+            "Count of rack count mutations and placed Vec push/pop operations inside sampled empty-cell work; included in the empty-cell timing bucket and not separately timed.",
+        )?;
+        definitions.set_item(
+            "terminal_callback_scaled_ns",
+            "Sample-scaled terminal check and record callback, excluding nested dedup-key and placement-scoring timers.",
+        )?;
+        definitions.set_item(
+            "traversal_control_residual_ns",
+            "remaining_traversal_ns minus the sampled occupied, empty-cell, and terminal buckets; includes recursion and unclassified lane/anchor control work.",
+        )?;
+        definitions.set_item(
+            "split_trustworthy",
+            "True only when each component received samples, the nested placed-stack estimate fits its parent empty-cell estimate, and component sum did not exceed remaining traversal. This is an integrity check, not a confidence bound.",
+        )?;
+        definitions.set_item(
+            "walk_split_clock",
+            "instant (default Instant/ns split), tsc (per-operation RDTSCP ticks), tsc_lines (coarse per-scan-line RDTSCP ticks), or tsc_unavailable (requested TSC but CPUID RDTSCP bit 27 was clear or not x86; Instant fallback, RDTSCP not executed).",
+        )?;
+        definitions.set_item(
+            "walk_split_unit",
+            "ns, tsc_ticks, or none. tsc_ticks are raw timestamp-counter ticks from ordered RDTSCP samples, not core cycles and not nanoseconds. No Instant-to-ns conversion is applied in tsc mode.",
+        )?;
+        definitions.set_item(
+            "walk_elapsed_ticks",
+            "Whole best-play scan_line traversal in TSC ticks when walk_split_clock=tsc or tsc_lines. Same tick unit as sampled occupied/empty/terminal buckets in tsc mode. Zero when Instant fallback or TSC unavailable.",
+        )?;
+        definitions.set_item(
+            "tsc_migration_rejected_intervals",
+            "Count of TSC intervals discarded because TSC_AUX differed between the ordered start and end samples (core migration). Rejected intervals contribute no ticks.",
+        )?;
+        definitions.set_item(
+            "walk_line_profiles",
+            "For split_clock='tsc_lines': tuples (horizontal, fixed_lane, elapsed_ticks_or_None, occupied_ops, empty_ops, terminal_ops), one per traversed scan line. Empty/non-anchor lanes are omitted; None elapsed ticks indicates a rejected TSC_AUX mismatch.",
+        )?;
+    }
     out.set_item("timing_definitions", definitions)?;
     Ok(out.into())
 }
@@ -2925,6 +3163,102 @@ fn solve_exact_endgame_bounded_diagnostic(
 }
 
 #[pyfunction]
+#[pyo3(signature = (
+    endgame_mode,
+    turn,
+    scores,
+    consecutive_zeros,
+    over,
+    rack0,
+    rack1,
+    bag,
+    board,
+    rng_state,
+    end_reason = None,
+    root_player = None,
+))]
+fn solve_bag_empty_id_exact_endgame(
+    py: Python<'_>,
+    endgame_mode: String,
+    turn: usize,
+    scores: (i32, i32),
+    consecutive_zeros: u32,
+    over: bool,
+    rack0: Vec<String>,
+    rack1: Vec<String>,
+    bag: Vec<String>,
+    board: &[u8],
+    rng_state: Bound<'_, PyAny>,
+    end_reason: Option<String>,
+    root_player: Option<usize>,
+) -> PyResult<(
+    i32,
+    u64,
+    Option<(
+        i32,
+        String,
+        usize,
+        usize,
+        String,
+        Vec<(usize, usize, u8, bool)>,
+        Vec<String>,
+    )>,
+    bool,
+    bool,
+    bool,
+    f64,
+    u8,
+    u64,
+    u32,
+    String,
+    u8,
+)> {
+    let trie_guard = TRIE
+        .lock()
+        .map_err(|_| PyValueError::new_err("trie lock poisoned"))?;
+    let trie = trie_guard.as_ref().ok_or_else(|| {
+        PyValueError::new_err("call init_trie before solve_bag_empty_id_exact_endgame")
+    })?;
+    let snap = snapshot_from_python(
+        py,
+        endgame_mode,
+        turn,
+        [scores.0, scores.1],
+        consecutive_zeros,
+        over,
+        end_reason,
+        rack0,
+        rack1,
+        bag,
+        board,
+        rng_state,
+    )
+    .map_err(|e| e.into_pyerr())?;
+    let root = root_player.unwrap_or(turn);
+    let (result, stats) = bag_empty_id_exact::solve_bag_empty_id_exact_with_default_deadline(
+        &snap,
+        root,
+        trie,
+    )
+    .map_err(PyValueError::new_err)?;
+    let play_tuple = result.best_play.as_ref().map(scored_to_tuple);
+    Ok((
+        result.score_diff,
+        result.nodes,
+        play_tuple,
+        result.is_pass,
+        stats.complete,
+        stats.fallback,
+        stats.elapsed_ms,
+        stats.completed_depth,
+        stats.greedy_leaves,
+        stats.pv_root_matches,
+        stats.stop_reason.as_str().to_string(),
+        stats.ply_cap,
+    ))
+}
+
+#[pyfunction]
 #[pyo3(signature = (endgame_mode, turn, scores, consecutive_zeros, over, rack0, rack1, bag, board, rng_state, candidate_keys, per_action_budget_ms, preserve_last_completed=false))]
 fn evaluate_bounded_peg_endgame_actions(
     py: Python<'_>,
@@ -3780,6 +4114,7 @@ fn scrabble_native(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(solve_exact_endgame_child_window_probe, m)?)?;
     m.add_function(wrap_pyfunction!(solve_exact_endgame_bounded, m)?)?;
     m.add_function(wrap_pyfunction!(solve_exact_endgame_bounded_diagnostic, m)?)?;
+    m.add_function(wrap_pyfunction!(solve_bag_empty_id_exact_endgame, m)?)?;
     m.add_function(wrap_pyfunction!(evaluate_bounded_peg_endgame_actions, m)?)?;
     m.add_function(wrap_pyfunction!(
         evaluate_bounded_peg_endgame_root_candidates,

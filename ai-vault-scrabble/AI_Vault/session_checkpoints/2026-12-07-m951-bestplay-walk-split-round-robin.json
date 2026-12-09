@@ -1,0 +1,2830 @@
+{
+  "status": "ok",
+  "diagnostic_rng_seed": 0,
+  "estimator": {
+    "name": "round_robin_phase",
+    "sample_period": 32,
+    "scale_method_in_extension": "scaled_ns = sampled_ns * category_ops / sampled_ops; residual = nested_remaining - scaled_occupied - scaled_empty - scaled_terminal; overshoot if scaled sum exceeds remaining",
+    "pooled_formula": "pooled_estimate_ns = (sum(sampled_ns) / sum(sampled_ops)) * sum(total_ops) when sum(sampled_ops)>0 else 0; placed_stack uses empty_cell sampled_ops as its sample denominator (nested inside empty-cell samples). Old-style = sum of per-call scaled_ns already computed as sampled_ns * total_ops / sampled_ops (integer division) on each call.",
+    "exclusive_categories": [
+      "occupied_child_lookup",
+      "empty_cell_process",
+      "terminal_record_prologue"
+    ],
+    "nested_category": "placed_stack"
+  },
+  "workload_protocol": {
+    "source": "ai-vault-scrabble/AI_Vault/session_checkpoints/2026-12-07-m951-perfview-etw-smoke.py and 2026-12-07-m951-bestplay-walk-split.md",
+    "position_loader": "sorted M-951/data/*/independent_sampling/turns.jsonl; player==search_seat and turn_index>0 and bag_count_before>=7; eligible[len//2]",
+    "api": "scrabble_native.best_play (ordinary warmup + per recorded pair) vs best_play_profiled",
+    "warmup_passes": 1,
+    "recorded_passes": 80,
+    "position_count": 20,
+    "expected_recorded_profiled_calls": 1600,
+    "loop": "1 ordinary pass over 20 states; then 80 passes of ordinary+profiled per state in pass-major order"
+  },
+  "native_module": "C:\\Users\\abdul\\AppData\\Local\\Temp\\m951_bestplay_rr_phase_20261207-131316\\isolated_site\\scrabble_native\\__init__.py",
+  "native_pyd_sha256": "c1ba02fb6d5d1c6e4000dd62b09d45ecaa846ef5f2f3feaae7a45fac9c18c4ec",
+  "has_best_play_profiled": true,
+  "recorded_profiled_calls": 1600,
+  "action_count_sum": 1678800,
+  "recorded_loop_s": 13.216878400067799,
+  "aggregate_best_parity_ok": 1600,
+  "aggregate_count_parity_ok": 1600,
+  "aggregate_split_trustworthy_ok": 1,
+  "aggregate_split_overshoot_calls": 1599,
+  "phase_rotation": {
+    "unique_phases": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31
+    ],
+    "missing_phases": [],
+    "extra_phases": [],
+    "covers_0_31": true,
+    "phase_counts": {
+      "0": 50,
+      "1": 50,
+      "2": 50,
+      "3": 50,
+      "4": 50,
+      "5": 50,
+      "6": 50,
+      "7": 50,
+      "8": 50,
+      "9": 50,
+      "10": 50,
+      "11": 50,
+      "12": 50,
+      "13": 50,
+      "14": 50,
+      "15": 50,
+      "16": 50,
+      "17": 50,
+      "18": 50,
+      "19": 50,
+      "20": 50,
+      "21": 50,
+      "22": 50,
+      "23": 50,
+      "24": 50,
+      "25": 50,
+      "26": 50,
+      "27": 50,
+      "28": 50,
+      "29": 50,
+      "30": 50,
+      "31": 50
+    },
+    "call_index_mod_32_matches_reported_phase": true,
+    "deviations_from_call_index_mod_32": 0
+  },
+  "cohort_raw_and_pooled": {
+    "remaining_traversal_ns_sum": 5480749900,
+    "walk_split_scaled_sum_ns": 25269913526,
+    "old_style_exclusive_scaled_sum_ns": 25269913526,
+    "pooled_exclusive_estimate_ns": 25269949344.74733,
+    "sum_of_per_position_pooled_exclusive_ns": 25269944063.642864,
+    "pooled_minus_remaining_ns": 19789199444.74733,
+    "old_style_minus_remaining_ns": 19789163626,
+    "per_position_pooled_sum_minus_remaining_ns": 19789194163.642864,
+    "categories": {
+      "occupied_child_lookup": {
+        "category": "occupied_child_lookup",
+        "total_ops": 11226400,
+        "sampled_ops": 350810,
+        "sampled_ns": 21675800,
+        "pooled_estimate_ns": 693655258.1739403,
+        "old_style_sum_scaled_ns": 693651634,
+        "sample_rate": 0.031248663863749734,
+        "ns_per_sampled_op": 61.787862375644934
+      },
+      "empty_cell_process": {
+        "category": "empty_cell_process",
+        "total_ops": 53364000,
+        "sampled_ops": 1667620,
+        "sampled_ns": 641751900,
+        "pooled_estimate_ns": 20536122372.962666,
+        "old_style_sum_scaled_ns": 20536113935,
+        "sample_rate": 0.031249906303875273,
+        "ns_per_sampled_op": 384.83101665847136
+      },
+      "placed_stack": {
+        "category": "placed_stack",
+        "total_ops": 53364000,
+        "sampled_ops": 1667620,
+        "sampled_ns": 205975500,
+        "pooled_estimate_ns": 6591235762.343939,
+        "old_style_sum_scaled_ns": 6591249603,
+        "sample_rate": 0.031249906303875273,
+        "ns_per_sampled_op": 123.51464962041712
+      },
+      "terminal_record_prologue": {
+        "category": "terminal_record_prologue",
+        "total_ops": 65017200,
+        "sampled_ops": 2031780,
+        "sampled_ns": 126254900,
+        "pooled_estimate_ns": 4040171713.6107254,
+        "old_style_sum_scaled_ns": 4040147957,
+        "sample_rate": 0.031249884645909082,
+        "ns_per_sampled_op": 62.14004468987784
+      }
+    },
+    "zero_sampled_call_counts": {
+      "occupied_child_lookup": 0,
+      "empty_cell_process": 0,
+      "terminal_record_prologue": 0,
+      "placed_stack": 0
+    },
+    "placed_stack_scaled_gt_empty_calls": 0
+  },
+  "parent_metrics": {
+    "remaining_traversal_ns": {
+      "n": 1600,
+      "sum": 5480749900,
+      "min": 151600,
+      "max": 23932900,
+      "mean": 3425468.6875,
+      "median": 1380450.0,
+      "stdev": 4925805.866727624
+    },
+    "walk_elapsed_ns": {
+      "n": 1600,
+      "sum": 7550412700,
+      "min": 165600,
+      "max": 28480200,
+      "mean": 4719007.9375,
+      "median": 2001950.0,
+      "stdev": 6332837.196539024
+    },
+    "total_elapsed_ns": {
+      "n": 1600,
+      "sum": 7656830300,
+      "min": 187700,
+      "max": 28795500,
+      "mean": 4785518.9375,
+      "median": 2054750.0,
+      "stdev": 6374992.477918905
+    },
+    "walk_split_scaled_sum_ns": {
+      "n": 1600,
+      "sum": 25269913526,
+      "min": 689514,
+      "max": 91852002,
+      "mean": 15793695.95375,
+      "median": 6417299.5,
+      "stdev": 23041860.64644328
+    },
+    "split_overshoot_ns": {
+      "n": 1600,
+      "sum": 19789483042,
+      "min": 0,
+      "max": 71956971,
+      "mean": 12368426.90125,
+      "median": 4702925.0,
+      "stdev": 18174264.218352444
+    }
+  },
+  "positions": [
+    {
+      "trace_path": "C:\\GitHub\\scrabble\\ai-vault-scrabble\\AI_Vault\\experiments\\M-951\\data\\20298091\\independent_sampling\\turns.jsonl",
+      "trace_seed": 20298091,
+      "eligible_midbag_count": 10,
+      "selected_index": 5,
+      "turn_index": 12,
+      "bag_count_before": 40,
+      "position_index": 0,
+      "recorded_calls": 80,
+      "ordinary_count": 1803,
+      "action_count_sum": 144240,
+      "best_parity_ok": 80,
+      "count_parity_ok": 80,
+      "split_trustworthy_ok": 0,
+      "split_overshoot_calls": 80,
+      "phases_seen": [
+        0,
+        4,
+        8,
+        12,
+        16,
+        20,
+        24,
+        28
+      ],
+      "phase_counts": {
+        "0": 10,
+        "4": 10,
+        "8": 10,
+        "12": 10,
+        "16": 10,
+        "20": 10,
+        "24": 10,
+        "28": 10
+      },
+      "remaining_traversal_ns_sum": 635252200,
+      "old_style_exclusive_scaled_sum_ns": 3384713071,
+      "pooled_exclusive_estimate_ns": 3384710654.223881,
+      "pooled_minus_remaining_ns": 2749458454.223881,
+      "old_style_minus_remaining_ns": 2749460871,
+      "categories": {
+        "occupied_child_lookup": {
+          "category": "occupied_child_lookup",
+          "total_ops": 802000,
+          "sampled_ops": 25060,
+          "sampled_ns": 1512600,
+          "pooled_estimate_ns": 48408028.73104549,
+          "old_style_sum_scaled_ns": 48407417,
+          "sample_rate": 0.031246882793017457,
+          "ns_per_sampled_op": 60.359138068635275
+        },
+        "empty_cell_process": {
+          "category": "empty_cell_process",
+          "total_ops": 7830640,
+          "sampled_ops": 244700,
+          "sampled_ns": 88449400,
+          "pooled_estimate_ns": 2830467550.5353494,
+          "old_style_sum_scaled_ns": 2830470425,
+          "sample_rate": 0.03124904222387953,
+          "ns_per_sampled_op": 361.4605639558643
+        },
+        "placed_stack": {
+          "category": "placed_stack",
+          "total_ops": 7830640,
+          "sampled_ops": 244700,
+          "sampled_ns": 28431000,
+          "pooled_estimate_ns": 909819884.9203106,
+          "old_style_sum_scaled_ns": 909820728,
+          "sample_rate": 0.03124904222387953,
+          "ns_per_sampled_op": 116.18716796076829
+        },
+        "terminal_record_prologue": {
+          "category": "terminal_record_prologue",
+          "total_ops": 8656080,
+          "sampled_ops": 270500,
+          "sampled_ns": 15807200,
+          "pooled_estimate_ns": 505835074.9574861,
+          "old_style_sum_scaled_ns": 505835229,
+          "sample_rate": 0.03124971118566372,
+          "ns_per_sampled_op": 58.436968576709795
+        }
+      },
+      "parent_metrics": {
+        "remaining_traversal_ns": {
+          "n": 80,
+          "sum": 635252200,
+          "min": 7119600,
+          "max": 10391100,
+          "mean": 7940652.5,
+          "median": 7735100.0,
+          "stdev": 774355.2051505498
+        },
+        "walk_elapsed_ns": {
+          "n": 80,
+          "sum": 820730100,
+          "min": 9224500,
+          "max": 14261400,
+          "mean": 10259126.25,
+          "median": 9961150.0,
+          "stdev": 1066818.4585185698
+        },
+        "total_elapsed_ns": {
+          "n": 80,
+          "sum": 827932200,
+          "min": 9306300,
+          "max": 14345000,
+          "mean": 10349152.5,
+          "median": 10043250.0,
+          "stdev": 1071853.5562257327
+        },
+        "walk_split_scaled_sum_ns": {
+          "n": 80,
+          "sum": 3384713071,
+          "min": 38994586,
+          "max": 50618964,
+          "mean": 42308913.3875,
+          "median": 41712178.0,
+          "stdev": 2195656.922370481
+        },
+        "split_overshoot_ns": {
+          "n": 80,
+          "sum": 2749460871,
+          "min": 30383895,
+          "max": 41753664,
+          "mean": 34368260.8875,
+          "median": 33939828.0,
+          "stdev": 1869083.7513151597
+        }
+      }
+    },
+    {
+      "trace_path": "C:\\GitHub\\scrabble\\ai-vault-scrabble\\AI_Vault\\experiments\\M-951\\data\\20298092\\independent_sampling\\turns.jsonl",
+      "trace_seed": 20298092,
+      "eligible_midbag_count": 7,
+      "selected_index": 3,
+      "turn_index": 8,
+      "bag_count_before": 47,
+      "position_index": 1,
+      "recorded_calls": 80,
+      "ordinary_count": 787,
+      "action_count_sum": 62960,
+      "best_parity_ok": 80,
+      "count_parity_ok": 80,
+      "split_trustworthy_ok": 0,
+      "split_overshoot_calls": 80,
+      "phases_seen": [
+        1,
+        5,
+        9,
+        13,
+        17,
+        21,
+        25,
+        29
+      ],
+      "phase_counts": {
+        "1": 10,
+        "5": 10,
+        "9": 10,
+        "13": 10,
+        "17": 10,
+        "21": 10,
+        "25": 10,
+        "29": 10
+      },
+      "remaining_traversal_ns_sum": 184403100,
+      "old_style_exclusive_scaled_sum_ns": 903849111,
+      "pooled_exclusive_estimate_ns": 903848340.3636364,
+      "pooled_minus_remaining_ns": 719445240.3636364,
+      "old_style_minus_remaining_ns": 719446011,
+      "categories": {
+        "occupied_child_lookup": {
+          "category": "occupied_child_lookup",
+          "total_ops": 351760,
+          "sampled_ops": 11000,
+          "sampled_ns": 644400,
+          "pooled_estimate_ns": 20606740.363636363,
+          "old_style_sum_scaled_ns": 20607348,
+          "sample_rate": 0.03127132135546964,
+          "ns_per_sampled_op": 58.58181818181818
+        },
+        "empty_cell_process": {
+          "category": "empty_cell_process",
+          "total_ops": 1951360,
+          "sampled_ops": 60980,
+          "sampled_ns": 23015700,
+          "pooled_estimate_ns": 736502400.0,
+          "old_style_sum_scaled_ns": 736503530,
+          "sample_rate": 0.03125,
+          "ns_per_sampled_op": 377.4303050180387
+        },
+        "placed_stack": {
+          "category": "placed_stack",
+          "total_ops": 1951360,
+          "sampled_ops": 60980,
+          "sampled_ns": 7349000,
+          "pooled_estimate_ns": 235168000.0,
+          "old_style_sum_scaled_ns": 235169470,
+          "sample_rate": 0.03125,
+          "ns_per_sampled_op": 120.51492292554936
+        },
+        "terminal_record_prologue": {
+          "category": "terminal_record_prologue",
+          "total_ops": 2351040,
+          "sampled_ops": 73470,
+          "sampled_ns": 4585600,
+          "pooled_estimate_ns": 146739200.0,
+          "old_style_sum_scaled_ns": 146738233,
+          "sample_rate": 0.03125,
+          "ns_per_sampled_op": 62.41459098951953
+        }
+      },
+      "parent_metrics": {
+        "remaining_traversal_ns": {
+          "n": 80,
+          "sum": 184403100,
+          "min": 2056700,
+          "max": 3718700,
+          "mean": 2305038.75,
+          "median": 2198100.0,
+          "stdev": 300114.4246340677
+        },
+        "walk_elapsed_ns": {
+          "n": 80,
+          "sum": 253203800,
+          "min": 2846800,
+          "max": 4811000,
+          "mean": 3165047.5,
+          "median": 3018650.0,
+          "stdev": 400006.49431446736
+        },
+        "total_elapsed_ns": {
+          "n": 80,
+          "sum": 257693600,
+          "min": 2894800,
+          "max": 4860400,
+          "mean": 3221170.0,
+          "median": 3075800.0,
+          "stdev": 408089.9228111373
+        },
+        "walk_split_scaled_sum_ns": {
+          "n": 80,
+          "sum": 903849111,
+          "min": 10060279,
+          "max": 14854760,
+          "mean": 11298113.8875,
+          "median": 11002783.0,
+          "stdev": 993192.9092956462
+        },
+        "split_overshoot_ns": {
+          "n": 80,
+          "sum": 719446011,
+          "min": 7774864,
+          "max": 11926560,
+          "mean": 8993075.1375,
+          "median": 8810277.0,
+          "stdev": 827561.2825615203
+        }
+      }
+    },
+    {
+      "trace_path": "C:\\GitHub\\scrabble\\ai-vault-scrabble\\AI_Vault\\experiments\\M-951\\data\\20298093\\independent_sampling\\turns.jsonl",
+      "trace_seed": 20298093,
+      "eligible_midbag_count": 9,
+      "selected_index": 4,
+      "turn_index": 10,
+      "bag_count_before": 42,
+      "position_index": 2,
+      "recorded_calls": 80,
+      "ordinary_count": 2415,
+      "action_count_sum": 193200,
+      "best_parity_ok": 80,
+      "count_parity_ok": 80,
+      "split_trustworthy_ok": 0,
+      "split_overshoot_calls": 80,
+      "phases_seen": [
+        2,
+        6,
+        10,
+        14,
+        18,
+        22,
+        26,
+        30
+      ],
+      "phase_counts": {
+        "2": 10,
+        "6": 10,
+        "10": 10,
+        "14": 10,
+        "18": 10,
+        "22": 10,
+        "26": 10,
+        "30": 10
+      },
+      "remaining_traversal_ns_sum": 1378352700,
+      "old_style_exclusive_scaled_sum_ns": 6544415833,
+      "pooled_exclusive_estimate_ns": 6544417353.8380575,
+      "pooled_minus_remaining_ns": 5166064653.8380575,
+      "old_style_minus_remaining_ns": 5166063133,
+      "categories": {
+        "occupied_child_lookup": {
+          "category": "occupied_child_lookup",
+          "total_ops": 3716160,
+          "sampled_ops": 116130,
+          "sampled_ns": 6886100,
+          "pooled_estimate_ns": 220355200.0,
+          "old_style_sum_scaled_ns": 220355686,
+          "sample_rate": 0.03125,
+          "ns_per_sampled_op": 59.29647808490485
+        },
+        "empty_cell_process": {
+          "category": "empty_cell_process",
+          "total_ops": 13218880,
+          "sampled_ops": 413090,
+          "sampled_ns": 167341500,
+          "pooled_estimate_ns": 5354928000.0,
+          "old_style_sum_scaled_ns": 5354925557,
+          "sample_rate": 0.03125,
+          "ns_per_sampled_op": 405.0969522380111
+        },
+        "placed_stack": {
+          "category": "placed_stack",
+          "total_ops": 13218880,
+          "sampled_ops": 413090,
+          "sampled_ns": 53908600,
+          "pooled_estimate_ns": 1725075200.0,
+          "old_style_sum_scaled_ns": 1725072459,
+          "sample_rate": 0.03125,
+          "ns_per_sampled_op": 130.50085937689124
+        },
+        "terminal_record_prologue": {
+          "category": "terminal_record_prologue",
+          "total_ops": 17025360,
+          "sampled_ops": 532040,
+          "sampled_ns": 30285300,
+          "pooled_estimate_ns": 969134153.8380573,
+          "old_style_sum_scaled_ns": 969134590,
+          "sample_rate": 0.03124985316022686,
+          "ns_per_sampled_op": 56.92297571611157
+        }
+      },
+      "parent_metrics": {
+        "remaining_traversal_ns": {
+          "n": 80,
+          "sum": 1378352700,
+          "min": 15551100,
+          "max": 23932900,
+          "mean": 17229408.75,
+          "median": 16820500.0,
+          "stdev": 1528547.4783428998
+        },
+        "walk_elapsed_ns": {
+          "n": 80,
+          "sum": 1620503400,
+          "min": 18287500,
+          "max": 28480200,
+          "mean": 20256292.5,
+          "median": 19885950.0,
+          "stdev": 1836574.4259881629
+        },
+        "total_elapsed_ns": {
+          "n": 80,
+          "sum": 1630243400,
+          "min": 18394300,
+          "max": 28795500,
+          "mean": 20378042.5,
+          "median": 19996600.0,
+          "stdev": 1855947.671324208
+        },
+        "walk_split_scaled_sum_ns": {
+          "n": 80,
+          "sum": 6544415833,
+          "min": 76150317,
+          "max": 91852002,
+          "mean": 81805197.9125,
+          "median": 81019760.5,
+          "stdev": 3035478.12792693
+        },
+        "split_overshoot_ns": {
+          "n": 80,
+          "sum": 5166063133,
+          "min": 60394524,
+          "max": 71956971,
+          "mean": 64575789.1625,
+          "median": 64286534.0,
+          "stdev": 2280667.429495626
+        }
+      }
+    },
+    {
+      "trace_path": "C:\\GitHub\\scrabble\\ai-vault-scrabble\\AI_Vault\\experiments\\M-951\\data\\20298094\\independent_sampling\\turns.jsonl",
+      "trace_seed": 20298094,
+      "eligible_midbag_count": 8,
+      "selected_index": 4,
+      "turn_index": 10,
+      "bag_count_before": 33,
+      "position_index": 3,
+      "recorded_calls": 80,
+      "ordinary_count": 277,
+      "action_count_sum": 22160,
+      "best_parity_ok": 80,
+      "count_parity_ok": 80,
+      "split_trustworthy_ok": 0,
+      "split_overshoot_calls": 80,
+      "phases_seen": [
+        3,
+        7,
+        11,
+        15,
+        19,
+        23,
+        27,
+        31
+      ],
+      "phase_counts": {
+        "3": 10,
+        "7": 10,
+        "11": 10,
+        "15": 10,
+        "19": 10,
+        "23": 10,
+        "27": 10,
+        "31": 10
+      },
+      "remaining_traversal_ns_sum": 78288500,
+      "old_style_exclusive_scaled_sum_ns": 391720942,
+      "pooled_exclusive_estimate_ns": 391692904.4584148,
+      "pooled_minus_remaining_ns": 313404404.4584148,
+      "old_style_minus_remaining_ns": 313432442,
+      "categories": {
+        "occupied_child_lookup": {
+          "category": "occupied_child_lookup",
+          "total_ops": 156320,
+          "sampled_ops": 4880,
+          "sampled_ns": 279000,
+          "pooled_estimate_ns": 8937147.540983606,
+          "old_style_sum_scaled_ns": 8937106,
+          "sample_rate": 0.031218014329580348,
+          "ns_per_sampled_op": 57.17213114754098
+        },
+        "empty_cell_process": {
+          "category": "empty_cell_process",
+          "total_ops": 872080,
+          "sampled_ops": 27250,
+          "sampled_ns": 9999700,
+          "pooled_estimate_ns": 320019756.9174312,
+          "old_style_sum_scaled_ns": 320044974,
+          "sample_rate": 0.031247133290523806,
+          "ns_per_sampled_op": 366.96146788990825
+        },
+        "placed_stack": {
+          "category": "placed_stack",
+          "total_ops": 872080,
+          "sampled_ops": 27250,
+          "sampled_ns": 3307200,
+          "pooled_estimate_ns": 105840109.21100917,
+          "old_style_sum_scaled_ns": 105858170,
+          "sample_rate": 0.031247133290523806,
+          "ns_per_sampled_op": 121.3651376146789
+        },
+        "terminal_record_prologue": {
+          "category": "terminal_record_prologue",
+          "total_ops": 1048000,
+          "sampled_ops": 32750,
+          "sampled_ns": 1960500,
+          "pooled_estimate_ns": 62736000.0,
+          "old_style_sum_scaled_ns": 62738862,
+          "sample_rate": 0.03125,
+          "ns_per_sampled_op": 59.86259541984733
+        }
+      },
+      "parent_metrics": {
+        "remaining_traversal_ns": {
+          "n": 80,
+          "sum": 78288500,
+          "min": 891400,
+          "max": 1533600,
+          "mean": 978606.25,
+          "median": 920800.0,
+          "stdev": 145258.39334075502
+        },
+        "walk_elapsed_ns": {
+          "n": 80,
+          "sum": 102700700,
+          "min": 1175000,
+          "max": 1985400,
+          "mean": 1283758.75,
+          "median": 1210750.0,
+          "stdev": 188411.96929451564
+        },
+        "total_elapsed_ns": {
+          "n": 80,
+          "sum": 105838500,
+          "min": 1211900,
+          "max": 2023300,
+          "mean": 1322981.25,
+          "median": 1248400.0,
+          "stdev": 192354.55550476964
+        },
+        "walk_split_scaled_sum_ns": {
+          "n": 80,
+          "sum": 391720942,
+          "min": 4400397,
+          "max": 14186318,
+          "mean": 4896511.775,
+          "median": 4664946.5,
+          "stdev": 1121582.827079391
+        },
+        "split_overshoot_ns": {
+          "n": 80,
+          "sum": 313432442,
+          "min": 3477697,
+          "max": 12652718,
+          "mean": 3917905.525,
+          "median": 3729782.5,
+          "stdev": 1039732.5690460141
+        }
+      }
+    },
+    {
+      "trace_path": "C:\\GitHub\\scrabble\\ai-vault-scrabble\\AI_Vault\\experiments\\M-951\\data\\20298095\\independent_sampling\\turns.jsonl",
+      "trace_seed": 20298095,
+      "eligible_midbag_count": 9,
+      "selected_index": 4,
+      "turn_index": 10,
+      "bag_count_before": 47,
+      "position_index": 4,
+      "recorded_calls": 80,
+      "ordinary_count": 481,
+      "action_count_sum": 38480,
+      "best_parity_ok": 80,
+      "count_parity_ok": 80,
+      "split_trustworthy_ok": 0,
+      "split_overshoot_calls": 80,
+      "phases_seen": [
+        0,
+        4,
+        8,
+        12,
+        16,
+        20,
+        24,
+        28
+      ],
+      "phase_counts": {
+        "0": 10,
+        "4": 10,
+        "8": 10,
+        "12": 10,
+        "16": 10,
+        "20": 10,
+        "24": 10,
+        "28": 10
+      },
+      "remaining_traversal_ns_sum": 154613600,
+      "old_style_exclusive_scaled_sum_ns": 755823418,
+      "pooled_exclusive_estimate_ns": 755825483.654142,
+      "pooled_minus_remaining_ns": 601211883.654142,
+      "old_style_minus_remaining_ns": 601209818,
+      "categories": {
+        "occupied_child_lookup": {
+          "category": "occupied_child_lookup",
+          "total_ops": 275120,
+          "sampled_ops": 8590,
+          "sampled_ns": 520000,
+          "pooled_estimate_ns": 16654528.52153667,
+          "old_style_sum_scaled_ns": 16656863,
+          "sample_rate": 0.031222739168362896,
+          "ns_per_sampled_op": 60.53550640279395
+        },
+        "empty_cell_process": {
+          "category": "empty_cell_process",
+          "total_ops": 1770560,
+          "sampled_ops": 55330,
+          "sampled_ns": 19350900,
+          "pooled_estimate_ns": 619228800.0,
+          "old_style_sum_scaled_ns": 619225526,
+          "sample_rate": 0.03125,
+          "ns_per_sampled_op": 349.7361286824507
+        },
+        "placed_stack": {
+          "category": "placed_stack",
+          "total_ops": 1770560,
+          "sampled_ops": 55330,
+          "sampled_ns": 6152500,
+          "pooled_estimate_ns": 196880000.0,
+          "old_style_sum_scaled_ns": 196877570,
+          "sample_rate": 0.03125,
+          "ns_per_sampled_op": 111.19645761792879
+        },
+        "terminal_record_prologue": {
+          "category": "terminal_record_prologue",
+          "total_ops": 2051360,
+          "sampled_ops": 64100,
+          "sampled_ns": 3747900,
+          "pooled_estimate_ns": 119942155.1326053,
+          "old_style_sum_scaled_ns": 119941029,
+          "sample_rate": 0.03124756259262148,
+          "ns_per_sampled_op": 58.46957878315133
+        }
+      },
+      "parent_metrics": {
+        "remaining_traversal_ns": {
+          "n": 80,
+          "sum": 154613600,
+          "min": 1734800,
+          "max": 2827600,
+          "mean": 1932670.0,
+          "median": 1825050.0,
+          "stdev": 259612.00203380428
+        },
+        "walk_elapsed_ns": {
+          "n": 80,
+          "sum": 200506800,
+          "min": 2269600,
+          "max": 3728700,
+          "mean": 2506335.0,
+          "median": 2357100.0,
+          "stdev": 346482.1031092371
+        },
+        "total_elapsed_ns": {
+          "n": 80,
+          "sum": 204183300,
+          "min": 2312500,
+          "max": 3785700,
+          "mean": 2552291.25,
+          "median": 2401600.0,
+          "stdev": 351337.8019064238
+        },
+        "walk_split_scaled_sum_ns": {
+          "n": 80,
+          "sum": 755823418,
+          "min": 8497145,
+          "max": 11510807,
+          "mean": 9447792.725,
+          "median": 9462920.5,
+          "stdev": 607619.1810545067
+        },
+        "split_overshoot_ns": {
+          "n": 80,
+          "sum": 601209818,
+          "min": 6750576,
+          "max": 9296282,
+          "mean": 7515122.725,
+          "median": 7528875.0,
+          "stdev": 461831.4081208091
+        }
+      }
+    },
+    {
+      "trace_path": "C:\\GitHub\\scrabble\\ai-vault-scrabble\\AI_Vault\\experiments\\M-951\\data\\20298096\\independent_sampling\\turns.jsonl",
+      "trace_seed": 20298096,
+      "eligible_midbag_count": 8,
+      "selected_index": 4,
+      "turn_index": 10,
+      "bag_count_before": 35,
+      "position_index": 5,
+      "recorded_calls": 80,
+      "ordinary_count": 510,
+      "action_count_sum": 40800,
+      "best_parity_ok": 80,
+      "count_parity_ok": 80,
+      "split_trustworthy_ok": 0,
+      "split_overshoot_calls": 80,
+      "phases_seen": [
+        1,
+        5,
+        9,
+        13,
+        17,
+        21,
+        25,
+        29
+      ],
+      "phase_counts": {
+        "1": 10,
+        "5": 10,
+        "9": 10,
+        "13": 10,
+        "17": 10,
+        "21": 10,
+        "25": 10,
+        "29": 10
+      },
+      "remaining_traversal_ns_sum": 125500900,
+      "old_style_exclusive_scaled_sum_ns": 592494105,
+      "pooled_exclusive_estimate_ns": 592485382.3713502,
+      "pooled_minus_remaining_ns": 466984482.37135017,
+      "old_style_minus_remaining_ns": 466993205,
+      "categories": {
+        "occupied_child_lookup": {
+          "category": "occupied_child_lookup",
+          "total_ops": 264160,
+          "sampled_ops": 8260,
+          "sampled_ns": 498400,
+          "pooled_estimate_ns": 15939145.762711866,
+          "old_style_sum_scaled_ns": 15940656,
+          "sample_rate": 0.031268927922471226,
+          "ns_per_sampled_op": 60.33898305084746
+        },
+        "empty_cell_process": {
+          "category": "empty_cell_process",
+          "total_ops": 1232800,
+          "sampled_ops": 38530,
+          "sampled_ns": 14986800,
+          "pooled_estimate_ns": 479515365.6890735,
+          "old_style_sum_scaled_ns": 479522463,
+          "sample_rate": 0.03125405580791694,
+          "ns_per_sampled_op": 388.96444329094214
+        },
+        "placed_stack": {
+          "category": "placed_stack",
+          "total_ops": 1232800,
+          "sampled_ops": 38530,
+          "sampled_ns": 4882100,
+          "pooled_estimate_ns": 156206926.55073968,
+          "old_style_sum_scaled_ns": 156209891,
+          "sample_rate": 0.03125405580791694,
+          "ns_per_sampled_op": 126.70905787697897
+        },
+        "terminal_record_prologue": {
+          "category": "terminal_record_prologue",
+          "total_ops": 1499600,
+          "sampled_ops": 46870,
+          "sampled_ns": 3032700,
+          "pooled_estimate_ns": 97030870.91956475,
+          "old_style_sum_scaled_ns": 97030986,
+          "sample_rate": 0.031255001333688984,
+          "ns_per_sampled_op": 64.70450181352678
+        }
+      },
+      "parent_metrics": {
+        "remaining_traversal_ns": {
+          "n": 80,
+          "sum": 125500900,
+          "min": 1339500,
+          "max": 3710100,
+          "mean": 1568761.25,
+          "median": 1410950.0,
+          "stdev": 372565.431331783
+        },
+        "walk_elapsed_ns": {
+          "n": 80,
+          "sum": 172057500,
+          "min": 1847700,
+          "max": 4673800,
+          "mean": 2150718.75,
+          "median": 1934000.0,
+          "stdev": 480230.2026356084
+        },
+        "total_elapsed_ns": {
+          "n": 80,
+          "sum": 175750900,
+          "min": 1889900,
+          "max": 4723400,
+          "mean": 2196886.25,
+          "median": 1978200.0,
+          "stdev": 484515.84642397147
+        },
+        "walk_split_scaled_sum_ns": {
+          "n": 80,
+          "sum": 592494105,
+          "min": 6294241,
+          "max": 12135897,
+          "mean": 7406176.3125,
+          "median": 7090661.5,
+          "stdev": 1222269.796287941
+        },
+        "split_overshoot_ns": {
+          "n": 80,
+          "sum": 466993205,
+          "min": 4940341,
+          "max": 9538785,
+          "mean": 5837415.0625,
+          "median": 5654873.0,
+          "stdev": 914361.3253807182
+        }
+      }
+    },
+    {
+      "trace_path": "C:\\GitHub\\scrabble\\ai-vault-scrabble\\AI_Vault\\experiments\\M-951\\data\\20298097\\independent_sampling\\turns.jsonl",
+      "trace_seed": 20298097,
+      "eligible_midbag_count": 9,
+      "selected_index": 4,
+      "turn_index": 10,
+      "bag_count_before": 40,
+      "position_index": 6,
+      "recorded_calls": 80,
+      "ordinary_count": 1480,
+      "action_count_sum": 118400,
+      "best_parity_ok": 80,
+      "count_parity_ok": 80,
+      "split_trustworthy_ok": 0,
+      "split_overshoot_calls": 80,
+      "phases_seen": [
+        2,
+        6,
+        10,
+        14,
+        18,
+        22,
+        26,
+        30
+      ],
+      "phase_counts": {
+        "2": 10,
+        "6": 10,
+        "10": 10,
+        "14": 10,
+        "18": 10,
+        "22": 10,
+        "26": 10,
+        "30": 10
+      },
+      "remaining_traversal_ns_sum": 161429200,
+      "old_style_exclusive_scaled_sum_ns": 572666283,
+      "pooled_exclusive_estimate_ns": 572667158.5831063,
+      "pooled_minus_remaining_ns": 411237958.5831063,
+      "old_style_minus_remaining_ns": 411237083,
+      "categories": {
+        "occupied_child_lookup": {
+          "category": "occupied_child_lookup",
+          "total_ops": 469680,
+          "sampled_ops": 14680,
+          "sampled_ns": 888400,
+          "pooled_estimate_ns": 28423958.58310627,
+          "old_style_sum_scaled_ns": 28423973,
+          "sample_rate": 0.031255322772951795,
+          "ns_per_sampled_op": 60.51771117166213
+        },
+        "empty_cell_process": {
+          "category": "empty_cell_process",
+          "total_ops": 977920,
+          "sampled_ops": 30560,
+          "sampled_ns": 13281600,
+          "pooled_estimate_ns": 425011200.0,
+          "old_style_sum_scaled_ns": 425011200,
+          "sample_rate": 0.03125,
+          "ns_per_sampled_op": 434.60732984293196
+        },
+        "placed_stack": {
+          "category": "placed_stack",
+          "total_ops": 977920,
+          "sampled_ops": 30560,
+          "sampled_ns": 4291300,
+          "pooled_estimate_ns": 137321600.0,
+          "old_style_sum_scaled_ns": 137321600,
+          "sample_rate": 0.03125,
+          "ns_per_sampled_op": 140.42212041884818
+        },
+        "terminal_record_prologue": {
+          "category": "terminal_record_prologue",
+          "total_ops": 1450880,
+          "sampled_ops": 45340,
+          "sampled_ns": 3726000,
+          "pooled_estimate_ns": 119232000.0,
+          "old_style_sum_scaled_ns": 119231110,
+          "sample_rate": 0.03125,
+          "ns_per_sampled_op": 82.17909131010146
+        }
+      },
+      "parent_metrics": {
+        "remaining_traversal_ns": {
+          "n": 80,
+          "sum": 161429200,
+          "min": 1815300,
+          "max": 3309600,
+          "mean": 2017865.0,
+          "median": 1912800.0,
+          "stdev": 266695.18091821607
+        },
+        "walk_elapsed_ns": {
+          "n": 80,
+          "sum": 292716900,
+          "min": 3334100,
+          "max": 6296200,
+          "mean": 3658961.25,
+          "median": 3471550.0,
+          "stdev": 487702.0641471979
+        },
+        "total_elapsed_ns": {
+          "n": 80,
+          "sum": 298974500,
+          "min": 3404600,
+          "max": 6411800,
+          "mean": 3737181.25,
+          "median": 3550200.0,
+          "stdev": 495499.5973998743
+        },
+        "walk_split_scaled_sum_ns": {
+          "n": 80,
+          "sum": 572666283,
+          "min": 6441116,
+          "max": 10064244,
+          "mean": 7158328.5375,
+          "median": 7100132.5,
+          "stdev": 633380.1950439787
+        },
+        "split_overshoot_ns": {
+          "n": 80,
+          "sum": 411237083,
+          "min": 4436132,
+          "max": 7442744,
+          "mean": 5140463.5375,
+          "median": 5139974.5,
+          "stdev": 504574.03190594696
+        }
+      }
+    },
+    {
+      "trace_path": "C:\\GitHub\\scrabble\\ai-vault-scrabble\\AI_Vault\\experiments\\M-951\\data\\20298098\\independent_sampling\\turns.jsonl",
+      "trace_seed": 20298098,
+      "eligible_midbag_count": 9,
+      "selected_index": 4,
+      "turn_index": 10,
+      "bag_count_before": 43,
+      "position_index": 7,
+      "recorded_calls": 80,
+      "ordinary_count": 433,
+      "action_count_sum": 34640,
+      "best_parity_ok": 80,
+      "count_parity_ok": 80,
+      "split_trustworthy_ok": 0,
+      "split_overshoot_calls": 80,
+      "phases_seen": [
+        3,
+        7,
+        11,
+        15,
+        19,
+        23,
+        27,
+        31
+      ],
+      "phase_counts": {
+        "3": 10,
+        "7": 10,
+        "11": 10,
+        "15": 10,
+        "19": 10,
+        "23": 10,
+        "27": 10,
+        "31": 10
+      },
+      "remaining_traversal_ns_sum": 149219000,
+      "old_style_exclusive_scaled_sum_ns": 756596230,
+      "pooled_exclusive_estimate_ns": 756598128.5996056,
+      "pooled_minus_remaining_ns": 607379128.5996056,
+      "old_style_minus_remaining_ns": 607377230,
+      "categories": {
+        "occupied_child_lookup": {
+          "category": "occupied_child_lookup",
+          "total_ops": 324640,
+          "sampled_ops": 10140,
+          "sampled_ns": 591200,
+          "pooled_estimate_ns": 18927728.599605523,
+          "old_style_sum_scaled_ns": 18928342,
+          "sample_rate": 0.031234598324297685,
+          "ns_per_sampled_op": 58.303747534516766
+        },
+        "empty_cell_process": {
+          "category": "empty_cell_process",
+          "total_ops": 1615680,
+          "sampled_ops": 50490,
+          "sampled_ns": 19440000,
+          "pooled_estimate_ns": 622080000.0,
+          "old_style_sum_scaled_ns": 622078061,
+          "sample_rate": 0.03125,
+          "ns_per_sampled_op": 385.0267379679144
+        },
+        "placed_stack": {
+          "category": "placed_stack",
+          "total_ops": 1615680,
+          "sampled_ops": 50490,
+          "sampled_ns": 6321300,
+          "pooled_estimate_ns": 202281600.0,
+          "old_style_sum_scaled_ns": 202281169,
+          "sample_rate": 0.03125,
+          "ns_per_sampled_op": 125.19904931669637
+        },
+        "terminal_record_prologue": {
+          "category": "terminal_record_prologue",
+          "total_ops": 1970880,
+          "sampled_ops": 61590,
+          "sampled_ns": 3612200,
+          "pooled_estimate_ns": 115590400.0,
+          "old_style_sum_scaled_ns": 115589827,
+          "sample_rate": 0.03125,
+          "ns_per_sampled_op": 58.64913135249229
+        }
+      },
+      "parent_metrics": {
+        "remaining_traversal_ns": {
+          "n": 80,
+          "sum": 149219000,
+          "min": 1638500,
+          "max": 5750500,
+          "mean": 1865237.5,
+          "median": 1696850.0,
+          "stdev": 560951.4705781152
+        },
+        "walk_elapsed_ns": {
+          "n": 80,
+          "sum": 189869400,
+          "min": 2089400,
+          "max": 6257300,
+          "mean": 2373367.5,
+          "median": 2161250.0,
+          "stdev": 652120.6580792775
+        },
+        "total_elapsed_ns": {
+          "n": 80,
+          "sum": 193091400,
+          "min": 2125500,
+          "max": 6297000,
+          "mean": 2413642.5,
+          "median": 2201200.0,
+          "stdev": 654894.3471612425
+        },
+        "walk_split_scaled_sum_ns": {
+          "n": 80,
+          "sum": 756596230,
+          "min": 8538438,
+          "max": 12689473,
+          "mean": 9457452.875,
+          "median": 9360941.0,
+          "stdev": 747746.2980379672
+        },
+        "split_overshoot_ns": {
+          "n": 80,
+          "sum": 607377230,
+          "min": 3093921,
+          "max": 10236073,
+          "mean": 7592215.375,
+          "median": 7609752.5,
+          "stdev": 763833.9084767443
+        }
+      }
+    },
+    {
+      "trace_path": "C:\\GitHub\\scrabble\\ai-vault-scrabble\\AI_Vault\\experiments\\M-951\\data\\20298099\\independent_sampling\\turns.jsonl",
+      "trace_seed": 20298099,
+      "eligible_midbag_count": 8,
+      "selected_index": 4,
+      "turn_index": 10,
+      "bag_count_before": 41,
+      "position_index": 8,
+      "recorded_calls": 80,
+      "ordinary_count": 552,
+      "action_count_sum": 44160,
+      "best_parity_ok": 80,
+      "count_parity_ok": 80,
+      "split_trustworthy_ok": 0,
+      "split_overshoot_calls": 80,
+      "phases_seen": [
+        0,
+        4,
+        8,
+        12,
+        16,
+        20,
+        24,
+        28
+      ],
+      "phase_counts": {
+        "0": 10,
+        "4": 10,
+        "8": 10,
+        "12": 10,
+        "16": 10,
+        "20": 10,
+        "24": 10,
+        "28": 10
+      },
+      "remaining_traversal_ns_sum": 96549000,
+      "old_style_exclusive_scaled_sum_ns": 441267098,
+      "pooled_exclusive_estimate_ns": 441269896.86522865,
+      "pooled_minus_remaining_ns": 344720896.86522865,
+      "old_style_minus_remaining_ns": 344718098,
+      "categories": {
+        "occupied_child_lookup": {
+          "category": "occupied_child_lookup",
+          "total_ops": 212160,
+          "sampled_ops": 6630,
+          "sampled_ns": 379500,
+          "pooled_estimate_ns": 12144000.0,
+          "old_style_sum_scaled_ns": 12144143,
+          "sample_rate": 0.03125,
+          "ns_per_sampled_op": 57.23981900452489
+        },
+        "empty_cell_process": {
+          "category": "empty_cell_process",
+          "total_ops": 946720,
+          "sampled_ops": 29580,
+          "sampled_ns": 10977600,
+          "pooled_estimate_ns": 351342578.49898577,
+          "old_style_sum_scaled_ns": 351341697,
+          "sample_rate": 0.0312447186074024,
+          "ns_per_sampled_op": 371.1156186612576
+        },
+        "placed_stack": {
+          "category": "placed_stack",
+          "total_ops": 946720,
+          "sampled_ops": 29580,
+          "sampled_ns": 3580300,
+          "pooled_estimate_ns": 114588966.05814739,
+          "old_style_sum_scaled_ns": 114588259,
+          "sample_rate": 0.0312447186074024,
+          "ns_per_sampled_op": 121.03786342123055
+        },
+        "terminal_record_prologue": {
+          "category": "terminal_record_prologue",
+          "total_ops": 1183200,
+          "sampled_ops": 36970,
+          "sampled_ns": 2430400,
+          "pooled_estimate_ns": 77783318.3662429,
+          "old_style_sum_scaled_ns": 77781258,
+          "sample_rate": 0.03124577417173766,
+          "ns_per_sampled_op": 65.7397890181228
+        }
+      },
+      "parent_metrics": {
+        "remaining_traversal_ns": {
+          "n": 80,
+          "sum": 96549000,
+          "min": 1117000,
+          "max": 1684100,
+          "mean": 1206862.5,
+          "median": 1161100.0,
+          "stdev": 122189.29308147257
+        },
+        "walk_elapsed_ns": {
+          "n": 80,
+          "sum": 150557200,
+          "min": 1743000,
+          "max": 2816100,
+          "mean": 1881965.0,
+          "median": 1795700.0,
+          "stdev": 220799.71133359754
+        },
+        "total_elapsed_ns": {
+          "n": 80,
+          "sum": 154302200,
+          "min": 1786500,
+          "max": 2863600,
+          "mean": 1928777.5,
+          "median": 1842250.0,
+          "stdev": 224424.35416805814
+        },
+        "walk_split_scaled_sum_ns": {
+          "n": 80,
+          "sum": 441267098,
+          "min": 4897366,
+          "max": 6851717,
+          "mean": 5515838.725,
+          "median": 5420648.5,
+          "stdev": 337108.73246487457
+        },
+        "split_overshoot_ns": {
+          "n": 80,
+          "sum": 344718098,
+          "min": 3779566,
+          "max": 5217616,
+          "mean": 4308976.225,
+          "median": 4230669.0,
+          "stdev": 273153.133147781
+        }
+      }
+    },
+    {
+      "trace_path": "C:\\GitHub\\scrabble\\ai-vault-scrabble\\AI_Vault\\experiments\\M-951\\data\\20298100\\independent_sampling\\turns.jsonl",
+      "trace_seed": 20298100,
+      "eligible_midbag_count": 8,
+      "selected_index": 4,
+      "turn_index": 10,
+      "bag_count_before": 37,
+      "position_index": 9,
+      "recorded_calls": 80,
+      "ordinary_count": 443,
+      "action_count_sum": 35440,
+      "best_parity_ok": 80,
+      "count_parity_ok": 80,
+      "split_trustworthy_ok": 0,
+      "split_overshoot_calls": 80,
+      "phases_seen": [
+        1,
+        5,
+        9,
+        13,
+        17,
+        21,
+        25,
+        29
+      ],
+      "phase_counts": {
+        "1": 10,
+        "5": 10,
+        "9": 10,
+        "13": 10,
+        "17": 10,
+        "21": 10,
+        "25": 10,
+        "29": 10
+      },
+      "remaining_traversal_ns_sum": 43740400,
+      "old_style_exclusive_scaled_sum_ns": 153290260,
+      "pooled_exclusive_estimate_ns": 153315518.66622886,
+      "pooled_minus_remaining_ns": 109575118.66622886,
+      "old_style_minus_remaining_ns": 109549860,
+      "categories": {
+        "occupied_child_lookup": {
+          "category": "occupied_child_lookup",
+          "total_ops": 90960,
+          "sampled_ops": 2850,
+          "sampled_ns": 175700,
+          "pooled_estimate_ns": 5607604.2105263155,
+          "old_style_sum_scaled_ns": 5605021,
+          "sample_rate": 0.03133245382585752,
+          "ns_per_sampled_op": 61.64912280701754
+        },
+        "empty_cell_process": {
+          "category": "empty_cell_process",
+          "total_ops": 279120,
+          "sampled_ops": 8730,
+          "sampled_ns": 3625100,
+          "pooled_estimate_ns": 115903540.8934708,
+          "old_style_sum_scaled_ns": 115875268,
+          "sample_rate": 0.03127687016337059,
+          "ns_per_sampled_op": 415.2462772050401
+        },
+        "placed_stack": {
+          "category": "placed_stack",
+          "total_ops": 279120,
+          "sampled_ops": 8730,
+          "sampled_ns": 1056600,
+          "pooled_estimate_ns": 33782152.577319585,
+          "old_style_sum_scaled_ns": 33780995,
+          "sample_rate": 0.03127687016337059,
+          "ns_per_sampled_op": 121.03092783505154
+        },
+        "terminal_record_prologue": {
+          "category": "terminal_record_prologue",
+          "total_ops": 372720,
+          "sampled_ops": 11650,
+          "sampled_ns": 994100,
+          "pooled_estimate_ns": 31804373.56223176,
+          "old_style_sum_scaled_ns": 31809971,
+          "sample_rate": 0.031256707447950206,
+          "ns_per_sampled_op": 85.3304721030043
+        }
+      },
+      "parent_metrics": {
+        "remaining_traversal_ns": {
+          "n": 80,
+          "sum": 43740400,
+          "min": 484300,
+          "max": 1191800,
+          "mean": 546755.0,
+          "median": 502850.0,
+          "stdev": 109293.15497779356
+        },
+        "walk_elapsed_ns": {
+          "n": 80,
+          "sum": 83405100,
+          "min": 905700,
+          "max": 2526200,
+          "mean": 1042563.75,
+          "median": 928300.0,
+          "stdev": 275689.66440716904
+        },
+        "total_elapsed_ns": {
+          "n": 80,
+          "sum": 87405300,
+          "min": 942400,
+          "max": 2567700,
+          "mean": 1092566.25,
+          "median": 967400.0,
+          "stdev": 310765.8797003582
+        },
+        "walk_split_scaled_sum_ns": {
+          "n": 80,
+          "sum": 153290260,
+          "min": 1521602,
+          "max": 8986466,
+          "mean": 1916128.25,
+          "median": 1793046.0,
+          "stdev": 872922.8308475283
+        },
+        "split_overshoot_ns": {
+          "n": 80,
+          "sum": 109549860,
+          "min": 878774,
+          "max": 7794666,
+          "mean": 1369373.25,
+          "median": 1275563.0,
+          "stdev": 794615.0277901007
+        }
+      }
+    },
+    {
+      "trace_path": "C:\\GitHub\\scrabble\\ai-vault-scrabble\\AI_Vault\\experiments\\M-951\\data\\20298101\\independent_sampling\\turns.jsonl",
+      "trace_seed": 20298101,
+      "eligible_midbag_count": 11,
+      "selected_index": 5,
+      "turn_index": 12,
+      "bag_count_before": 37,
+      "position_index": 10,
+      "recorded_calls": 80,
+      "ordinary_count": 18,
+      "action_count_sum": 1440,
+      "best_parity_ok": 80,
+      "count_parity_ok": 80,
+      "split_trustworthy_ok": 0,
+      "split_overshoot_calls": 80,
+      "phases_seen": [
+        2,
+        6,
+        10,
+        14,
+        18,
+        22,
+        26,
+        30
+      ],
+      "phase_counts": {
+        "2": 10,
+        "6": 10,
+        "10": 10,
+        "14": 10,
+        "18": 10,
+        "22": 10,
+        "26": 10,
+        "30": 10
+      },
+      "remaining_traversal_ns_sum": 13389300,
+      "old_style_exclusive_scaled_sum_ns": 64204802,
+      "pooled_exclusive_estimate_ns": 64223675.75175944,
+      "pooled_minus_remaining_ns": 50834375.75175944,
+      "old_style_minus_remaining_ns": 50815502,
+      "categories": {
+        "occupied_child_lookup": {
+          "category": "occupied_child_lookup",
+          "total_ops": 26800,
+          "sampled_ops": 840,
+          "sampled_ns": 49000,
+          "pooled_estimate_ns": 1563333.3333333335,
+          "old_style_sum_scaled_ns": 1561997,
+          "sample_rate": 0.03134328358208955,
+          "ns_per_sampled_op": 58.333333333333336
+        },
+        "empty_cell_process": {
+          "category": "empty_cell_process",
+          "total_ops": 166560,
+          "sampled_ops": 5210,
+          "sampled_ns": 1630000,
+          "pooled_estimate_ns": 52109942.418426104,
+          "old_style_sum_scaled_ns": 52096555,
+          "sample_rate": 0.03128001921229587,
+          "ns_per_sampled_op": 312.8598848368522
+        },
+        "placed_stack": {
+          "category": "placed_stack",
+          "total_ops": 166560,
+          "sampled_ops": 5210,
+          "sampled_ns": 503900,
+          "pooled_estimate_ns": 16109325.143953934,
+          "old_style_sum_scaled_ns": 16103337,
+          "sample_rate": 0.03128001921229587,
+          "ns_per_sampled_op": 96.71785028790786
+        },
+        "terminal_record_prologue": {
+          "category": "terminal_record_prologue",
+          "total_ops": 192640,
+          "sampled_ops": 6020,
+          "sampled_ns": 329700,
+          "pooled_estimate_ns": 10550400.0,
+          "old_style_sum_scaled_ns": 10546250,
+          "sample_rate": 0.03125,
+          "ns_per_sampled_op": 54.76744186046512
+        }
+      },
+      "parent_metrics": {
+        "remaining_traversal_ns": {
+          "n": 80,
+          "sum": 13389300,
+          "min": 151600,
+          "max": 375700,
+          "mean": 167366.25,
+          "median": 156600.0,
+          "stdev": 32083.235278529814
+        },
+        "walk_elapsed_ns": {
+          "n": 80,
+          "sum": 14828900,
+          "min": 165600,
+          "max": 395100,
+          "mean": 185361.25,
+          "median": 172700.0,
+          "stdev": 38512.02894470116
+        },
+        "total_elapsed_ns": {
+          "n": 80,
+          "sum": 16668400,
+          "min": 187700,
+          "max": 420200,
+          "mean": 208355.0,
+          "median": 195200.0,
+          "stdev": 39802.34572233149
+        },
+        "walk_split_scaled_sum_ns": {
+          "n": 80,
+          "sum": 64204802,
+          "min": 689514,
+          "max": 1205934,
+          "mean": 802560.025,
+          "median": 783870.5,
+          "stdev": 72442.31826356315
+        },
+        "split_overshoot_ns": {
+          "n": 80,
+          "sum": 50815502,
+          "min": 509918,
+          "max": 967234,
+          "mean": 635193.775,
+          "median": 623289.5,
+          "stdev": 65178.26297661955
+        }
+      }
+    },
+    {
+      "trace_path": "C:\\GitHub\\scrabble\\ai-vault-scrabble\\AI_Vault\\experiments\\M-951\\data\\20298102\\independent_sampling\\turns.jsonl",
+      "trace_seed": 20298102,
+      "eligible_midbag_count": 9,
+      "selected_index": 4,
+      "turn_index": 10,
+      "bag_count_before": 39,
+      "position_index": 11,
+      "recorded_calls": 80,
+      "ordinary_count": 61,
+      "action_count_sum": 4880,
+      "best_parity_ok": 80,
+      "count_parity_ok": 80,
+      "split_trustworthy_ok": 0,
+      "split_overshoot_calls": 80,
+      "phases_seen": [
+        3,
+        7,
+        11,
+        15,
+        19,
+        23,
+        27,
+        31
+      ],
+      "phase_counts": {
+        "3": 10,
+        "7": 10,
+        "11": 10,
+        "15": 10,
+        "19": 10,
+        "23": 10,
+        "27": 10,
+        "31": 10
+      },
+      "remaining_traversal_ns_sum": 18842200,
+      "old_style_exclusive_scaled_sum_ns": 87157185,
+      "pooled_exclusive_estimate_ns": 87163935.8974359,
+      "pooled_minus_remaining_ns": 68321735.8974359,
+      "old_style_minus_remaining_ns": 68314985,
+      "categories": {
+        "occupied_child_lookup": {
+          "category": "occupied_child_lookup",
+          "total_ops": 38720,
+          "sampled_ops": 1210,
+          "sampled_ns": 97900,
+          "pooled_estimate_ns": 3132800.0,
+          "old_style_sum_scaled_ns": 3132060,
+          "sample_rate": 0.03125,
+          "ns_per_sampled_op": 80.9090909090909
+        },
+        "empty_cell_process": {
+          "category": "empty_cell_process",
+          "total_ops": 199760,
+          "sampled_ops": 6240,
+          "sampled_ns": 2179000,
+          "pooled_estimate_ns": 69755935.8974359,
+          "old_style_sum_scaled_ns": 69755895,
+          "sample_rate": 0.031237484981978373,
+          "ns_per_sampled_op": 349.19871794871796
+        },
+        "placed_stack": {
+          "category": "placed_stack",
+          "total_ops": 199760,
+          "sampled_ops": 6240,
+          "sampled_ns": 697400,
+          "pooled_estimate_ns": 22325741.025641024,
+          "old_style_sum_scaled_ns": 22325701,
+          "sample_rate": 0.031237484981978373,
+          "ns_per_sampled_op": 111.76282051282051
+        },
+        "terminal_record_prologue": {
+          "category": "terminal_record_prologue",
+          "total_ops": 238720,
+          "sampled_ops": 7460,
+          "sampled_ns": 446100,
+          "pooled_estimate_ns": 14275200.0,
+          "old_style_sum_scaled_ns": 14269230,
+          "sample_rate": 0.03125,
+          "ns_per_sampled_op": 59.79892761394102
+        }
+      },
+      "parent_metrics": {
+        "remaining_traversal_ns": {
+          "n": 80,
+          "sum": 18842200,
+          "min": 199100,
+          "max": 960400,
+          "mean": 235527.5,
+          "median": 207950.0,
+          "stdev": 101605.60266909498
+        },
+        "walk_elapsed_ns": {
+          "n": 80,
+          "sum": 23841300,
+          "min": 252800,
+          "max": 1271900,
+          "mean": 298016.25,
+          "median": 264700.0,
+          "stdev": 129973.27171744774
+        },
+        "total_elapsed_ns": {
+          "n": 80,
+          "sum": 25857000,
+          "min": 274800,
+          "max": 1302600,
+          "mean": 323212.5,
+          "median": 289350.0,
+          "stdev": 134471.87380173596
+        },
+        "walk_split_scaled_sum_ns": {
+          "n": 80,
+          "sum": 87157185,
+          "min": 755998,
+          "max": 4389518,
+          "mean": 1089464.8125,
+          "median": 1003271.5,
+          "stdev": 467964.5438746961
+        },
+        "split_overshoot_ns": {
+          "n": 80,
+          "sum": 68314985,
+          "min": 556898,
+          "max": 3429118,
+          "mean": 853937.3125,
+          "median": 791019.0,
+          "stdev": 375060.93624208565
+        }
+      }
+    },
+    {
+      "trace_path": "C:\\GitHub\\scrabble\\ai-vault-scrabble\\AI_Vault\\experiments\\M-951\\data\\20298103\\independent_sampling\\turns.jsonl",
+      "trace_seed": 20298103,
+      "eligible_midbag_count": 8,
+      "selected_index": 4,
+      "turn_index": 10,
+      "bag_count_before": 40,
+      "position_index": 12,
+      "recorded_calls": 80,
+      "ordinary_count": 324,
+      "action_count_sum": 25920,
+      "best_parity_ok": 80,
+      "count_parity_ok": 80,
+      "split_trustworthy_ok": 0,
+      "split_overshoot_calls": 80,
+      "phases_seen": [
+        0,
+        4,
+        8,
+        12,
+        16,
+        20,
+        24,
+        28
+      ],
+      "phase_counts": {
+        "0": 10,
+        "4": 10,
+        "8": 10,
+        "12": 10,
+        "16": 10,
+        "20": 10,
+        "24": 10,
+        "28": 10
+      },
+      "remaining_traversal_ns_sum": 54654200,
+      "old_style_exclusive_scaled_sum_ns": 238100361,
+      "pooled_exclusive_estimate_ns": 238108033.29300255,
+      "pooled_minus_remaining_ns": 183453833.29300255,
+      "old_style_minus_remaining_ns": 183446161,
+      "categories": {
+        "occupied_child_lookup": {
+          "category": "occupied_child_lookup",
+          "total_ops": 86960,
+          "sampled_ops": 2710,
+          "sampled_ns": 164100,
+          "pooled_estimate_ns": 5265732.841328413,
+          "old_style_sum_scaled_ns": 5264269,
+          "sample_rate": 0.031163753449862004,
+          "ns_per_sampled_op": 60.55350553505535
+        },
+        "empty_cell_process": {
+          "category": "empty_cell_process",
+          "total_ops": 538320,
+          "sampled_ops": 16820,
+          "sampled_ns": 5936900,
+          "pooled_estimate_ns": 190009037.33650416,
+          "old_style_sum_scaled_ns": 190006100,
+          "sample_rate": 0.031245355922128102,
+          "ns_per_sampled_op": 352.9667063020214
+        },
+        "placed_stack": {
+          "category": "placed_stack",
+          "total_ops": 538320,
+          "sampled_ops": 16820,
+          "sampled_ns": 1936100,
+          "pooled_estimate_ns": 61964408.56123663,
+          "old_style_sum_scaled_ns": 61965032,
+          "sample_rate": 0.031245355922128102,
+          "ns_per_sampled_op": 115.10701545778835
+        },
+        "terminal_record_prologue": {
+          "category": "terminal_record_prologue",
+          "total_ops": 630880,
+          "sampled_ops": 19710,
+          "sampled_ns": 1338200,
+          "pooled_estimate_ns": 42833263.115169965,
+          "old_style_sum_scaled_ns": 42829992,
+          "sample_rate": 0.03124207456251585,
+          "ns_per_sampled_op": 67.89446981227803
+        }
+      },
+      "parent_metrics": {
+        "remaining_traversal_ns": {
+          "n": 80,
+          "sum": 54654200,
+          "min": 605700,
+          "max": 1125700,
+          "mean": 683177.5,
+          "median": 638400.0,
+          "stdev": 106114.70441814366
+        },
+        "walk_elapsed_ns": {
+          "n": 80,
+          "sum": 83892600,
+          "min": 927600,
+          "max": 1687600,
+          "mean": 1048657.5,
+          "median": 967450.0,
+          "stdev": 174667.72939999535
+        },
+        "total_elapsed_ns": {
+          "n": 80,
+          "sum": 86905200,
+          "min": 959300,
+          "max": 1761800,
+          "mean": 1086315.0,
+          "median": 1001650.0,
+          "stdev": 180346.58514926198
+        },
+        "walk_split_scaled_sum_ns": {
+          "n": 80,
+          "sum": 238100361,
+          "min": 2410890,
+          "max": 5924819,
+          "mean": 2976254.5125,
+          "median": 2927217.5,
+          "stdev": 425657.1051252109
+        },
+        "split_overshoot_ns": {
+          "n": 80,
+          "sum": 183446161,
+          "min": 1805190,
+          "max": 4984519,
+          "mean": 2293077.0125,
+          "median": 2267379.5,
+          "stdev": 381242.2284345772
+        }
+      }
+    },
+    {
+      "trace_path": "C:\\GitHub\\scrabble\\ai-vault-scrabble\\AI_Vault\\experiments\\M-951\\data\\20298104\\independent_sampling\\turns.jsonl",
+      "trace_seed": 20298104,
+      "eligible_midbag_count": 10,
+      "selected_index": 5,
+      "turn_index": 12,
+      "bag_count_before": 30,
+      "position_index": 13,
+      "recorded_calls": 80,
+      "ordinary_count": 133,
+      "action_count_sum": 10640,
+      "best_parity_ok": 80,
+      "count_parity_ok": 80,
+      "split_trustworthy_ok": 0,
+      "split_overshoot_calls": 80,
+      "phases_seen": [
+        1,
+        5,
+        9,
+        13,
+        17,
+        21,
+        25,
+        29
+      ],
+      "phase_counts": {
+        "1": 10,
+        "5": 10,
+        "9": 10,
+        "13": 10,
+        "17": 10,
+        "21": 10,
+        "25": 10,
+        "29": 10
+      },
+      "remaining_traversal_ns_sum": 27886300,
+      "old_style_exclusive_scaled_sum_ns": 108407584,
+      "pooled_exclusive_estimate_ns": 108415324.13310805,
+      "pooled_minus_remaining_ns": 80529024.13310805,
+      "old_style_minus_remaining_ns": 80521284,
+      "categories": {
+        "occupied_child_lookup": {
+          "category": "occupied_child_lookup",
+          "total_ops": 65680,
+          "sampled_ops": 2060,
+          "sampled_ns": 135800,
+          "pooled_estimate_ns": 4329778.640776699,
+          "old_style_sum_scaled_ns": 4325255,
+          "sample_rate": 0.03136419001218027,
+          "ns_per_sampled_op": 65.92233009708738
+        },
+        "empty_cell_process": {
+          "category": "empty_cell_process",
+          "total_ops": 250720,
+          "sampled_ops": 7840,
+          "sampled_ns": 2605000,
+          "pooled_estimate_ns": 83306836.73469387,
+          "old_style_sum_scaled_ns": 83306800,
+          "sample_rate": 0.031269942565411615,
+          "ns_per_sampled_op": 332.2704081632653
+        },
+        "placed_stack": {
+          "category": "placed_stack",
+          "total_ops": 250720,
+          "sampled_ops": 7840,
+          "sampled_ns": 807700,
+          "pooled_estimate_ns": 25829916.32653061,
+          "old_style_sum_scaled_ns": 25829876,
+          "sample_rate": 0.031269942565411615,
+          "ns_per_sampled_op": 103.02295918367346
+        },
+        "terminal_record_prologue": {
+          "category": "terminal_record_prologue",
+          "total_ops": 314160,
+          "sampled_ops": 9820,
+          "sampled_ns": 649500,
+          "pooled_estimate_ns": 20778708.757637475,
+          "old_style_sum_scaled_ns": 20775529,
+          "sample_rate": 0.03125795772854596,
+          "ns_per_sampled_op": 66.14052953156823
+        }
+      },
+      "parent_metrics": {
+        "remaining_traversal_ns": {
+          "n": 80,
+          "sum": 27886300,
+          "min": 311000,
+          "max": 970600,
+          "mean": 348578.75,
+          "median": 323600.0,
+          "stdev": 80824.56571759294
+        },
+        "walk_elapsed_ns": {
+          "n": 80,
+          "sum": 40048400,
+          "min": 444800,
+          "max": 1560200,
+          "mean": 500605.0,
+          "median": 461050.0,
+          "stdev": 133916.04450176985
+        },
+        "total_elapsed_ns": {
+          "n": 80,
+          "sum": 42357800,
+          "min": 470100,
+          "max": 1626600,
+          "mean": 529472.5,
+          "median": 488050.0,
+          "stdev": 139098.5226152672
+        },
+        "walk_split_scaled_sum_ns": {
+          "n": 80,
+          "sum": 108407584,
+          "min": 1102952,
+          "max": 2558704,
+          "mean": 1355094.8,
+          "median": 1339550.0,
+          "stdev": 211140.27089765467
+        },
+        "split_overshoot_ns": {
+          "n": 80,
+          "sum": 80521284,
+          "min": 791352,
+          "max": 2049078,
+          "mean": 1006516.05,
+          "median": 1002638.0,
+          "stdev": 163415.26658079564
+        }
+      }
+    },
+    {
+      "trace_path": "C:\\GitHub\\scrabble\\ai-vault-scrabble\\AI_Vault\\experiments\\M-951\\data\\20298105\\independent_sampling\\turns.jsonl",
+      "trace_seed": 20298105,
+      "eligible_midbag_count": 10,
+      "selected_index": 5,
+      "turn_index": 12,
+      "bag_count_before": 38,
+      "position_index": 14,
+      "recorded_calls": 80,
+      "ordinary_count": 3727,
+      "action_count_sum": 298160,
+      "best_parity_ok": 80,
+      "count_parity_ok": 80,
+      "split_trustworthy_ok": 0,
+      "split_overshoot_calls": 80,
+      "phases_seen": [
+        2,
+        6,
+        10,
+        14,
+        18,
+        22,
+        26,
+        30
+      ],
+      "phase_counts": {
+        "2": 10,
+        "6": 10,
+        "10": 10,
+        "14": 10,
+        "18": 10,
+        "22": 10,
+        "26": 10,
+        "30": 10
+      },
+      "remaining_traversal_ns_sum": 1060525700,
+      "old_style_exclusive_scaled_sum_ns": 5080096091,
+      "pooled_exclusive_estimate_ns": 5080094774.417111,
+      "pooled_minus_remaining_ns": 4019569074.4171114,
+      "old_style_minus_remaining_ns": 4019570391,
+      "categories": {
+        "occupied_child_lookup": {
+          "category": "occupied_child_lookup",
+          "total_ops": 1496080,
+          "sampled_ops": 46750,
+          "sampled_ns": 3023800,
+          "pooled_estimate_ns": 96766774.4171123,
+          "old_style_sum_scaled_ns": 96766871,
+          "sample_rate": 0.031248328966365434,
+          "ns_per_sampled_op": 64.68021390374332
+        },
+        "empty_cell_process": {
+          "category": "empty_cell_process",
+          "total_ops": 11446080,
+          "sampled_ops": 357690,
+          "sampled_ns": 130732000,
+          "pooled_estimate_ns": 4183423999.9999995,
+          "old_style_sum_scaled_ns": 4183424750,
+          "sample_rate": 0.03125,
+          "ns_per_sampled_op": 365.4896698258268
+        },
+        "placed_stack": {
+          "category": "placed_stack",
+          "total_ops": 11446080,
+          "sampled_ops": 357690,
+          "sampled_ns": 41714600,
+          "pooled_estimate_ns": 1334867200.0,
+          "old_style_sum_scaled_ns": 1334867765,
+          "sample_rate": 0.03125,
+          "ns_per_sampled_op": 116.622214766977
+        },
+        "terminal_record_prologue": {
+          "category": "terminal_record_prologue",
+          "total_ops": 12969920,
+          "sampled_ops": 405310,
+          "sampled_ns": 24997000,
+          "pooled_estimate_ns": 799904000.0,
+          "old_style_sum_scaled_ns": 799904470,
+          "sample_rate": 0.03125,
+          "ns_per_sampled_op": 61.67378056302583
+        }
+      },
+      "parent_metrics": {
+        "remaining_traversal_ns": {
+          "n": 80,
+          "sum": 1060525700,
+          "min": 11976800,
+          "max": 17167800,
+          "mean": 13256571.25,
+          "median": 13038000.0,
+          "stdev": 930156.8674414211
+        },
+        "walk_elapsed_ns": {
+          "n": 80,
+          "sum": 1454474700,
+          "min": 16622200,
+          "max": 22501500,
+          "mean": 18180933.75,
+          "median": 17968250.0,
+          "stdev": 1142321.0886112265
+        },
+        "total_elapsed_ns": {
+          "n": 80,
+          "sum": 1467618300,
+          "min": 16771100,
+          "max": 22826000,
+          "mean": 18345228.75,
+          "median": 18120500.0,
+          "stdev": 1158828.6317650413
+        },
+        "walk_split_scaled_sum_ns": {
+          "n": 80,
+          "sum": 5080096091,
+          "min": 58674240,
+          "max": 80717019,
+          "mean": 63501201.1375,
+          "median": 62158863.0,
+          "stdev": 3627232.0016675484
+        },
+        "split_overshoot_ns": {
+          "n": 80,
+          "sum": 4019570391,
+          "min": 46092944,
+          "max": 67703119,
+          "mean": 50244629.8875,
+          "median": 49292371.5,
+          "stdev": 3310139.836343655
+        }
+      }
+    },
+    {
+      "trace_path": "C:\\GitHub\\scrabble\\ai-vault-scrabble\\AI_Vault\\experiments\\M-951\\data\\20298106\\independent_sampling\\turns.jsonl",
+      "trace_seed": 20298106,
+      "eligible_midbag_count": 9,
+      "selected_index": 4,
+      "turn_index": 10,
+      "bag_count_before": 40,
+      "position_index": 15,
+      "recorded_calls": 80,
+      "ordinary_count": 1034,
+      "action_count_sum": 82720,
+      "best_parity_ok": 80,
+      "count_parity_ok": 80,
+      "split_trustworthy_ok": 0,
+      "split_overshoot_calls": 80,
+      "phases_seen": [
+        3,
+        7,
+        11,
+        15,
+        19,
+        23,
+        27,
+        31
+      ],
+      "phase_counts": {
+        "3": 10,
+        "7": 10,
+        "11": 10,
+        "15": 10,
+        "19": 10,
+        "23": 10,
+        "27": 10,
+        "31": 10
+      },
+      "remaining_traversal_ns_sum": 144509500,
+      "old_style_exclusive_scaled_sum_ns": 629870395,
+      "pooled_exclusive_estimate_ns": 629859519.4413651,
+      "pooled_minus_remaining_ns": 485350019.4413651,
+      "old_style_minus_remaining_ns": 485360895,
+      "categories": {
+        "occupied_child_lookup": {
+          "category": "occupied_child_lookup",
+          "total_ops": 249040,
+          "sampled_ops": 7780,
+          "sampled_ns": 458700,
+          "pooled_estimate_ns": 14683116.709511569,
+          "old_style_sum_scaled_ns": 14681621,
+          "sample_rate": 0.031239961451975586,
+          "ns_per_sampled_op": 58.958868894601544
+        },
+        "empty_cell_process": {
+          "category": "empty_cell_process",
+          "total_ops": 1315360,
+          "sampled_ops": 41100,
+          "sampled_ns": 15672900,
+          "pooled_estimate_ns": 501593813.7226277,
+          "old_style_sum_scaled_ns": 501607859,
+          "sample_rate": 0.031246198759275028,
+          "ns_per_sampled_op": 381.33576642335765
+        },
+        "placed_stack": {
+          "category": "placed_stack",
+          "total_ops": 1315360,
+          "sampled_ops": 41100,
+          "sampled_ns": 4996500,
+          "pooled_estimate_ns": 159907451.0948905,
+          "old_style_sum_scaled_ns": 159912025,
+          "sample_rate": 0.031246198759275028,
+          "ns_per_sampled_op": 121.56934306569343
+        },
+        "terminal_record_prologue": {
+          "category": "terminal_record_prologue",
+          "total_ops": 1595680,
+          "sampled_ops": 49860,
+          "sampled_ns": 3549100,
+          "pooled_estimate_ns": 113582589.00922583,
+          "old_style_sum_scaled_ns": 113580915,
+          "sample_rate": 0.031246866539657074,
+          "ns_per_sampled_op": 71.18130766145207
+        }
+      },
+      "parent_metrics": {
+        "remaining_traversal_ns": {
+          "n": 80,
+          "sum": 144509500,
+          "min": 1621700,
+          "max": 3596500,
+          "mean": 1806368.75,
+          "median": 1687850.0,
+          "stdev": 301302.4126993302
+        },
+        "walk_elapsed_ns": {
+          "n": 80,
+          "sum": 244200600,
+          "min": 2750900,
+          "max": 5869200,
+          "mean": 3052507.5,
+          "median": 2836150.0,
+          "stdev": 541805.6526040956
+        },
+        "total_elapsed_ns": {
+          "n": 80,
+          "sum": 249278900,
+          "min": 2809600,
+          "max": 5932100,
+          "mean": 3115986.25,
+          "median": 2899600.0,
+          "stdev": 544623.8348033783
+        },
+        "walk_split_scaled_sum_ns": {
+          "n": 80,
+          "sum": 629870395,
+          "min": 7003929,
+          "max": 12254312,
+          "mean": 7873379.9375,
+          "median": 7708904.5,
+          "stdev": 802634.9300643217
+        },
+        "split_overshoot_ns": {
+          "n": 80,
+          "sum": 485360895,
+          "min": 5032668,
+          "max": 8657812,
+          "mean": 6067011.1875,
+          "median": 5968624.5,
+          "stdev": 561996.9750222882
+        }
+      }
+    },
+    {
+      "trace_path": "C:\\GitHub\\scrabble\\ai-vault-scrabble\\AI_Vault\\experiments\\M-951\\data\\20298107\\independent_sampling\\turns.jsonl",
+      "trace_seed": 20298107,
+      "eligible_midbag_count": 7,
+      "selected_index": 3,
+      "turn_index": 8,
+      "bag_count_before": 48,
+      "position_index": 16,
+      "recorded_calls": 80,
+      "ordinary_count": 938,
+      "action_count_sum": 75040,
+      "best_parity_ok": 80,
+      "count_parity_ok": 80,
+      "split_trustworthy_ok": 1,
+      "split_overshoot_calls": 79,
+      "phases_seen": [
+        0,
+        4,
+        8,
+        12,
+        16,
+        20,
+        24,
+        28
+      ],
+      "phase_counts": {
+        "0": 10,
+        "4": 10,
+        "8": 10,
+        "12": 10,
+        "16": 10,
+        "20": 10,
+        "24": 10,
+        "28": 10
+      },
+      "remaining_traversal_ns_sum": 76056700,
+      "old_style_exclusive_scaled_sum_ns": 231883496,
+      "pooled_exclusive_estimate_ns": 231883804.9568667,
+      "pooled_minus_remaining_ns": 155827104.9568667,
+      "old_style_minus_remaining_ns": 155826796,
+      "categories": {
+        "occupied_child_lookup": {
+          "category": "occupied_child_lookup",
+          "total_ops": 131120,
+          "sampled_ops": 4090,
+          "sampled_ns": 274600,
+          "pooled_estimate_ns": 8803313.447432762,
+          "old_style_sum_scaled_ns": 8804333,
+          "sample_rate": 0.031192800488102503,
+          "ns_per_sampled_op": 67.13936430317848
+        },
+        "empty_cell_process": {
+          "category": "empty_cell_process",
+          "total_ops": 412480,
+          "sampled_ops": 12890,
+          "sampled_ns": 5170800,
+          "pooled_estimate_ns": 165465600.0,
+          "old_style_sum_scaled_ns": 165464313,
+          "sample_rate": 0.03125,
+          "ns_per_sampled_op": 401.14817688130336
+        },
+        "placed_stack": {
+          "category": "placed_stack",
+          "total_ops": 412480,
+          "sampled_ops": 12890,
+          "sampled_ns": 1671800,
+          "pooled_estimate_ns": 53497599.99999999,
+          "old_style_sum_scaled_ns": 53496533,
+          "sample_rate": 0.03125,
+          "ns_per_sampled_op": 129.69743987587276
+        },
+        "terminal_record_prologue": {
+          "category": "terminal_record_prologue",
+          "total_ops": 542800,
+          "sampled_ops": 16960,
+          "sampled_ns": 1800200,
+          "pooled_estimate_ns": 57614891.50943396,
+          "old_style_sum_scaled_ns": 57614850,
+          "sample_rate": 0.03124539425202653,
+          "ns_per_sampled_op": 106.14386792452831
+        }
+      },
+      "parent_metrics": {
+        "remaining_traversal_ns": {
+          "n": 80,
+          "sum": 76056700,
+          "min": 814700,
+          "max": 3701200,
+          "mean": 950708.75,
+          "median": 852900.0,
+          "stdev": 348166.062818359
+        },
+        "walk_elapsed_ns": {
+          "n": 80,
+          "sum": 173108300,
+          "min": 1939800,
+          "max": 5796000,
+          "mean": 2163853.75,
+          "median": 1982000.0,
+          "stdev": 507798.3686818396
+        },
+        "total_elapsed_ns": {
+          "n": 80,
+          "sum": 177460400,
+          "min": 1990700,
+          "max": 5863800,
+          "mean": 2218255.0,
+          "median": 2035150.0,
+          "stdev": 510830.4498314485
+        },
+        "walk_split_scaled_sum_ns": {
+          "n": 80,
+          "sum": 231883496,
+          "min": 2507400,
+          "max": 5459990,
+          "mean": 2898543.7,
+          "median": 2819730.0,
+          "stdev": 448658.9418767166
+        },
+        "split_overshoot_ns": {
+          "n": 80,
+          "sum": 156146212,
+          "min": 0,
+          "max": 3892890,
+          "mean": 1951827.65,
+          "median": 1958377.5,
+          "stdev": 397808.0296266058
+        }
+      }
+    },
+    {
+      "trace_path": "C:\\GitHub\\scrabble\\ai-vault-scrabble\\AI_Vault\\experiments\\M-951\\data\\20298108\\independent_sampling\\turns.jsonl",
+      "trace_seed": 20298108,
+      "eligible_midbag_count": 9,
+      "selected_index": 4,
+      "turn_index": 10,
+      "bag_count_before": 39,
+      "position_index": 17,
+      "recorded_calls": 80,
+      "ordinary_count": 682,
+      "action_count_sum": 54560,
+      "best_parity_ok": 80,
+      "count_parity_ok": 80,
+      "split_trustworthy_ok": 0,
+      "split_overshoot_calls": 80,
+      "phases_seen": [
+        1,
+        5,
+        9,
+        13,
+        17,
+        21,
+        25,
+        29
+      ],
+      "phase_counts": {
+        "1": 10,
+        "5": 10,
+        "9": 10,
+        "13": 10,
+        "17": 10,
+        "21": 10,
+        "25": 10,
+        "29": 10
+      },
+      "remaining_traversal_ns_sum": 52617800,
+      "old_style_exclusive_scaled_sum_ns": 153499986,
+      "pooled_exclusive_estimate_ns": 153492872.3251546,
+      "pooled_minus_remaining_ns": 100875072.3251546,
+      "old_style_minus_remaining_ns": 100882186,
+      "categories": {
+        "occupied_child_lookup": {
+          "category": "occupied_child_lookup",
+          "total_ops": 84160,
+          "sampled_ops": 2630,
+          "sampled_ns": 174400,
+          "pooled_estimate_ns": 5580800.0,
+          "old_style_sum_scaled_ns": 5583031,
+          "sample_rate": 0.03125,
+          "ns_per_sampled_op": 66.31178707224335
+        },
+        "empty_cell_process": {
+          "category": "empty_cell_process",
+          "total_ops": 270960,
+          "sampled_ops": 8470,
+          "sampled_ns": 3442400,
+          "pooled_estimate_ns": 110124286.18654072,
+          "old_style_sum_scaled_ns": 110130256,
+          "sample_rate": 0.03125922645408916,
+          "ns_per_sampled_op": 406.42266824085004
+        },
+        "placed_stack": {
+          "category": "placed_stack",
+          "total_ops": 270960,
+          "sampled_ops": 8470,
+          "sampled_ns": 1093000,
+          "pooled_estimate_ns": 34965676.50531287,
+          "old_style_sum_scaled_ns": 34965882,
+          "sample_rate": 0.03125922645408916,
+          "ns_per_sampled_op": 129.04368358913814
+        },
+        "terminal_record_prologue": {
+          "category": "terminal_record_prologue",
+          "total_ops": 355360,
+          "sampled_ops": 11110,
+          "sampled_ns": 1181400,
+          "pooled_estimate_ns": 37787786.138613865,
+          "old_style_sum_scaled_ns": 37786699,
+          "sample_rate": 0.031264070238631245,
+          "ns_per_sampled_op": 106.33663366336634
+        }
+      },
+      "parent_metrics": {
+        "remaining_traversal_ns": {
+          "n": 80,
+          "sum": 52617800,
+          "min": 588300,
+          "max": 1416300,
+          "mean": 657722.5,
+          "median": 611650.0,
+          "stdev": 139399.33372778364
+        },
+        "walk_elapsed_ns": {
+          "n": 80,
+          "sum": 117039300,
+          "min": 1329400,
+          "max": 3343300,
+          "mean": 1462991.25,
+          "median": 1356950.0,
+          "stdev": 313076.3661607779
+        },
+        "total_elapsed_ns": {
+          "n": 80,
+          "sum": 124261400,
+          "min": 1374600,
+          "max": 5854100,
+          "mean": 1553267.5,
+          "median": 1403950.0,
+          "stdev": 565219.4075699719
+        },
+        "walk_split_scaled_sum_ns": {
+          "n": 80,
+          "sum": 153499986,
+          "min": 1635874,
+          "max": 3760538,
+          "mean": 1918749.825,
+          "median": 1842933.5,
+          "stdev": 342249.7434189606
+        },
+        "split_overshoot_ns": {
+          "n": 80,
+          "sum": 100882186,
+          "min": 1040574,
+          "max": 2344238,
+          "mean": 1261027.325,
+          "median": 1214710.0,
+          "stdev": 218509.04196673277
+        }
+      }
+    },
+    {
+      "trace_path": "C:\\GitHub\\scrabble\\ai-vault-scrabble\\AI_Vault\\experiments\\M-951\\data\\20298109\\independent_sampling\\turns.jsonl",
+      "trace_seed": 20298109,
+      "eligible_midbag_count": 9,
+      "selected_index": 4,
+      "turn_index": 10,
+      "bag_count_before": 42,
+      "position_index": 18,
+      "recorded_calls": 80,
+      "ordinary_count": 301,
+      "action_count_sum": 24080,
+      "best_parity_ok": 80,
+      "count_parity_ok": 80,
+      "split_trustworthy_ok": 0,
+      "split_overshoot_calls": 80,
+      "phases_seen": [
+        2,
+        6,
+        10,
+        14,
+        18,
+        22,
+        26,
+        30
+      ],
+      "phase_counts": {
+        "2": 10,
+        "6": 10,
+        "10": 10,
+        "14": 10,
+        "18": 10,
+        "22": 10,
+        "26": 10,
+        "30": 10
+      },
+      "remaining_traversal_ns_sum": 45329200,
+      "old_style_exclusive_scaled_sum_ns": 191791359,
+      "pooled_exclusive_estimate_ns": 191807250.61839604,
+      "pooled_minus_remaining_ns": 146478050.61839604,
+      "old_style_minus_remaining_ns": 146462159,
+      "categories": {
+        "occupied_child_lookup": {
+          "category": "occupied_child_lookup",
+          "total_ops": 88720,
+          "sampled_ops": 2770,
+          "sampled_ns": 162800,
+          "pooled_estimate_ns": 5214301.805054151,
+          "old_style_sum_scaled_ns": 5214412,
+          "sample_rate": 0.031221821460775474,
+          "ns_per_sampled_op": 58.772563176895304
+        },
+        "empty_cell_process": {
+          "category": "empty_cell_process",
+          "total_ops": 404160,
+          "sampled_ops": 12630,
+          "sampled_ns": 4768900,
+          "pooled_estimate_ns": 152604800.0,
+          "old_style_sum_scaled_ns": 152590911,
+          "sample_rate": 0.03125,
+          "ns_per_sampled_op": 377.58511480601743
+        },
+        "placed_stack": {
+          "category": "placed_stack",
+          "total_ops": 404160,
+          "sampled_ops": 12630,
+          "sampled_ns": 1531800,
+          "pooled_estimate_ns": 49017600.0,
+          "old_style_sum_scaled_ns": 49013299,
+          "sample_rate": 0.03125,
+          "ns_per_sampled_op": 121.28266033254157
+        },
+        "terminal_record_prologue": {
+          "category": "terminal_record_prologue",
+          "total_ops": 498800,
+          "sampled_ops": 15590,
+          "sampled_ns": 1062300,
+          "pooled_estimate_ns": 33988148.813341886,
+          "old_style_sum_scaled_ns": 33986036,
+          "sample_rate": 0.03125501202886929,
+          "ns_per_sampled_op": 68.1398332264272
+        }
+      },
+      "parent_metrics": {
+        "remaining_traversal_ns": {
+          "n": 80,
+          "sum": 45329200,
+          "min": 514800,
+          "max": 1088000,
+          "mean": 566615.0,
+          "median": 539750.0,
+          "stdev": 97675.71358838388
+        },
+        "walk_elapsed_ns": {
+          "n": 80,
+          "sum": 71531300,
+          "min": 820900,
+          "max": 1566100,
+          "mean": 894141.25,
+          "median": 850450.0,
+          "stdev": 145836.58979637965
+        },
+        "total_elapsed_ns": {
+          "n": 80,
+          "sum": 74295700,
+          "min": 852700,
+          "max": 1620500,
+          "mean": 928696.25,
+          "median": 883300.0,
+          "stdev": 150717.87090765813
+        },
+        "walk_split_scaled_sum_ns": {
+          "n": 80,
+          "sum": 191791359,
+          "min": 2029867,
+          "max": 3442858,
+          "mean": 2397391.9875,
+          "median": 2365528.0,
+          "stdev": 260483.20818478367
+        },
+        "split_overshoot_ns": {
+          "n": 80,
+          "sum": 146462159,
+          "min": 1507767,
+          "max": 2599558,
+          "mean": 1830776.9875,
+          "median": 1816743.5,
+          "stdev": 205931.12888381482
+        }
+      }
+    },
+    {
+      "trace_path": "C:\\GitHub\\scrabble\\ai-vault-scrabble\\AI_Vault\\experiments\\M-951\\data\\20298110\\independent_sampling\\turns.jsonl",
+      "trace_seed": 20298110,
+      "eligible_midbag_count": 7,
+      "selected_index": 3,
+      "turn_index": 8,
+      "bag_count_before": 45,
+      "position_index": 19,
+      "recorded_calls": 80,
+      "ordinary_count": 4586,
+      "action_count_sum": 366880,
+      "best_parity_ok": 80,
+      "count_parity_ok": 80,
+      "split_trustworthy_ok": 0,
+      "split_overshoot_calls": 80,
+      "phases_seen": [
+        3,
+        7,
+        11,
+        15,
+        19,
+        23,
+        27,
+        31
+      ],
+      "phase_counts": {
+        "3": 10,
+        "7": 10,
+        "11": 10,
+        "15": 10,
+        "19": 10,
+        "23": 10,
+        "27": 10,
+        "31": 10
+      },
+      "remaining_traversal_ns_sum": 979590400,
+      "old_style_exclusive_scaled_sum_ns": 3988065916,
+      "pooled_exclusive_estimate_ns": 3988064051.1850142,
+      "pooled_minus_remaining_ns": 3008473651.1850142,
+      "old_style_minus_remaining_ns": 3008475516,
+      "categories": {
+        "occupied_child_lookup": {
+          "category": "occupied_child_lookup",
+          "total_ops": 2296160,
+          "sampled_ops": 71750,
+          "sampled_ns": 4759400,
+          "pooled_estimate_ns": 152311413.29616722,
+          "old_style_sum_scaled_ns": 152311230,
+          "sample_rate": 0.031247822451397116,
+          "ns_per_sampled_op": 66.33310104529616
+        },
+        "empty_cell_process": {
+          "category": "empty_cell_process",
+          "total_ops": 7663840,
+          "sampled_ops": 239490,
+          "sampled_ns": 99145700,
+          "pooled_estimate_ns": 3172728637.888847,
+          "old_style_sum_scaled_ns": 3172731795,
+          "sample_rate": 0.031249347585544582,
+          "ns_per_sampled_op": 413.9868052945843
+        },
+        "placed_stack": {
+          "category": "placed_stack",
+          "total_ops": 7663840,
+          "sampled_ops": 239490,
+          "sampled_ns": 31742800,
+          "pooled_estimate_ns": 1015790806.9313958,
+          "old_style_sum_scaled_ns": 1015789842,
+          "sample_rate": 0.031249347585544582,
+          "ns_per_sampled_op": 132.54332122426823
+        },
+        "terminal_record_prologue": {
+          "category": "terminal_record_prologue",
+          "total_ops": 10069120,
+          "sampled_ops": 314660,
+          "sampled_ns": 20719500,
+          "pooled_estimate_ns": 663024000.0,
+          "old_style_sum_scaled_ns": 663022891,
+          "sample_rate": 0.03125,
+          "ns_per_sampled_op": 65.84726371321426
+        }
+      },
+      "parent_metrics": {
+        "remaining_traversal_ns": {
+          "n": 80,
+          "sum": 979590400,
+          "min": 10739900,
+          "max": 19893500,
+          "mean": 12244880.0,
+          "median": 11866050.0,
+          "stdev": 1483460.0942054356
+        },
+        "walk_elapsed_ns": {
+          "n": 80,
+          "sum": 1441196400,
+          "min": 16028800,
+          "max": 28234400,
+          "mean": 18014955.0,
+          "median": 17574900.0,
+          "stdev": 2074089.7669158392
+        },
+        "total_elapsed_ns": {
+          "n": 80,
+          "sum": 1456711900,
+          "min": 16200000,
+          "max": 28524500,
+          "mean": 18208898.75,
+          "median": 17764600.0,
+          "stdev": 2092014.5566829685
+        },
+        "walk_split_scaled_sum_ns": {
+          "n": 80,
+          "sum": 3988065916,
+          "min": 45892159,
+          "max": 68495800,
+          "mean": 49850823.95,
+          "median": 49119490.5,
+          "stdev": 3200500.3686590395
+        },
+        "split_overshoot_ns": {
+          "n": 80,
+          "sum": 3008475516,
+          "min": 34985318,
+          "max": 56491200,
+          "mean": 37605943.95,
+          "median": 37226008.0,
+          "stdev": 2560171.9762964454
+        }
+      }
+    }
+  ],
+  "pythonpath_env": null,
+  "pythonhome_env": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0",
+  "pyo3_python_env": "C:\\GitHub\\scrabble\\mitsake\\.venv\\Scripts\\python.exe",
+  "sys_executable": "C:\\GitHub\\scrabble\\mitsake\\.venv\\Scripts\\python.exe",
+  "sys_path_head": [
+    "C:\\GitHub\\scrabble\\mitsake",
+    "C:\\Users\\abdul\\AppData\\Local\\Temp\\m951_bestplay_rr_phase_20261207-131316\\isolated_site",
+    "C:\\Users\\abdul\\AppData\\Local\\Temp\\m951_bestplay_rr_phase_20261207-131316",
+    "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\python313.zip",
+    "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\DLLs"
+  ]
+}

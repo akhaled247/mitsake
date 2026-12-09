@@ -1,0 +1,293 @@
+{
+  "status": "OK",
+  "diagnostic_rng_seed": 0,
+  "threshold": 6,
+  "schema_mapping": {
+    "opponent_rack_size_before": "rack_sizes_before[1-player] == public_view_before.opponent_rack_size",
+    "own_rack_size": "len(acting_rack_before) == rack_sizes_before[player] == len(public_view_before.rack)",
+    "top_level_opponent_rack_size_before": false
+  },
+  "census": {
+    "n_traces": 20,
+    "search_seat_decisions": 236,
+    "eligible_total": 8,
+    "bag_empty_over_threshold_total": 21,
+    "by_trace": [
+      {
+        "trace": "20298091",
+        "search_seat_decisions": 13,
+        "eligible": 0,
+        "bag_empty_over_threshold": 2
+      },
+      {
+        "trace": "20298092",
+        "search_seat_decisions": 12,
+        "eligible": 1,
+        "bag_empty_over_threshold": 2
+      },
+      {
+        "trace": "20298093",
+        "search_seat_decisions": 12,
+        "eligible": 1,
+        "bag_empty_over_threshold": 0
+      },
+      {
+        "trace": "20298094",
+        "search_seat_decisions": 12,
+        "eligible": 1,
+        "bag_empty_over_threshold": 2
+      },
+      {
+        "trace": "20298095",
+        "search_seat_decisions": 13,
+        "eligible": 1,
+        "bag_empty_over_threshold": 1
+      },
+      {
+        "trace": "20298096",
+        "search_seat_decisions": 10,
+        "eligible": 0,
+        "bag_empty_over_threshold": 1
+      },
+      {
+        "trace": "20298097",
+        "search_seat_decisions": 11,
+        "eligible": 0,
+        "bag_empty_over_threshold": 1
+      },
+      {
+        "trace": "20298098",
+        "search_seat_decisions": 11,
+        "eligible": 0,
+        "bag_empty_over_threshold": 0
+      },
+      {
+        "trace": "20298099",
+        "search_seat_decisions": 11,
+        "eligible": 0,
+        "bag_empty_over_threshold": 1
+      },
+      {
+        "trace": "20298100",
+        "search_seat_decisions": 11,
+        "eligible": 0,
+        "bag_empty_over_threshold": 1
+      },
+      {
+        "trace": "20298101",
+        "search_seat_decisions": 14,
+        "eligible": 0,
+        "bag_empty_over_threshold": 1
+      },
+      {
+        "trace": "20298102",
+        "search_seat_decisions": 11,
+        "eligible": 0,
+        "bag_empty_over_threshold": 0
+      },
+      {
+        "trace": "20298103",
+        "search_seat_decisions": 11,
+        "eligible": 0,
+        "bag_empty_over_threshold": 1
+      },
+      {
+        "trace": "20298104",
+        "search_seat_decisions": 13,
+        "eligible": 1,
+        "bag_empty_over_threshold": 1
+      },
+      {
+        "trace": "20298105",
+        "search_seat_decisions": 13,
+        "eligible": 0,
+        "bag_empty_over_threshold": 2
+      },
+      {
+        "trace": "20298106",
+        "search_seat_decisions": 12,
+        "eligible": 0,
+        "bag_empty_over_threshold": 1
+      },
+      {
+        "trace": "20298107",
+        "search_seat_decisions": 11,
+        "eligible": 1,
+        "bag_empty_over_threshold": 1
+      },
+      {
+        "trace": "20298108",
+        "search_seat_decisions": 11,
+        "eligible": 0,
+        "bag_empty_over_threshold": 1
+      },
+      {
+        "trace": "20298109",
+        "search_seat_decisions": 13,
+        "eligible": 1,
+        "bag_empty_over_threshold": 1
+      },
+      {
+        "trace": "20298110",
+        "search_seat_decisions": 11,
+        "eligible": 1,
+        "bag_empty_over_threshold": 1
+      }
+    ]
+  },
+  "solves": [
+    {
+      "record_type": "solve",
+      "status": "ok",
+      "trace": "20298092",
+      "turn_index": 22,
+      "own_rack_size": 2,
+      "opponent_rack_size_before": 1,
+      "combined_rack_tiles": 3,
+      "bag_count_before": 0,
+      "diagnostic_rng_seed": 0,
+      "wall_ms": 3.603799967095256,
+      "exact_seconds": 0.003425200004130602,
+      "exact_nodes": 35,
+      "exact_solves": 1,
+      "exact_endgame_fallback": false,
+      "exact_solve_verified": true,
+      "includes_trie_warmup_cost": false,
+      "sample_index": 0
+    },
+    {
+      "record_type": "solve",
+      "status": "ok",
+      "trace": "20298093",
+      "turn_index": 22,
+      "own_rack_size": 3,
+      "opponent_rack_size_before": 2,
+      "combined_rack_tiles": 5,
+      "bag_count_before": 0,
+      "diagnostic_rng_seed": 0,
+      "wall_ms": 41.50980000849813,
+      "exact_seconds": 0.041436499974224716,
+      "exact_nodes": 422,
+      "exact_solves": 1,
+      "exact_endgame_fallback": false,
+      "exact_solve_verified": true,
+      "includes_trie_warmup_cost": false,
+      "sample_index": 1
+    },
+    {
+      "record_type": "solve",
+      "status": "ok",
+      "trace": "20298094",
+      "turn_index": 22,
+      "own_rack_size": 2,
+      "opponent_rack_size_before": 1,
+      "combined_rack_tiles": 3,
+      "bag_count_before": 0,
+      "diagnostic_rng_seed": 0,
+      "wall_ms": 7.880399993155152,
+      "exact_seconds": 0.007783000008203089,
+      "exact_nodes": 73,
+      "exact_solves": 1,
+      "exact_endgame_fallback": false,
+      "exact_solve_verified": true,
+      "includes_trie_warmup_cost": false,
+      "sample_index": 2
+    },
+    {
+      "record_type": "solve",
+      "status": "ok",
+      "trace": "20298095",
+      "turn_index": 24,
+      "own_rack_size": 1,
+      "opponent_rack_size_before": 2,
+      "combined_rack_tiles": 3,
+      "bag_count_before": 0,
+      "diagnostic_rng_seed": 0,
+      "wall_ms": 1.1893999762833118,
+      "exact_seconds": 0.0011130999773740768,
+      "exact_nodes": 5,
+      "exact_solves": 1,
+      "exact_endgame_fallback": false,
+      "exact_solve_verified": true,
+      "includes_trie_warmup_cost": false,
+      "sample_index": 3
+    },
+    {
+      "record_type": "solve",
+      "status": "ok",
+      "trace": "20298104",
+      "turn_index": 24,
+      "own_rack_size": 2,
+      "opponent_rack_size_before": 1,
+      "combined_rack_tiles": 3,
+      "bag_count_before": 0,
+      "diagnostic_rng_seed": 0,
+      "wall_ms": 6.203699973411858,
+      "exact_seconds": 0.006105500040575862,
+      "exact_nodes": 93,
+      "exact_solves": 1,
+      "exact_endgame_fallback": false,
+      "exact_solve_verified": true,
+      "includes_trie_warmup_cost": false,
+      "sample_index": 4
+    },
+    {
+      "record_type": "solve",
+      "status": "ok",
+      "trace": "20298107",
+      "turn_index": 20,
+      "own_rack_size": 4,
+      "opponent_rack_size_before": 2,
+      "combined_rack_tiles": 6,
+      "bag_count_before": 0,
+      "diagnostic_rng_seed": 0,
+      "wall_ms": 266.3567999843508,
+      "exact_seconds": 0.26625639997655526,
+      "exact_nodes": 3194,
+      "exact_solves": 1,
+      "exact_endgame_fallback": false,
+      "exact_solve_verified": true,
+      "includes_trie_warmup_cost": false,
+      "sample_index": 5
+    },
+    {
+      "record_type": "solve",
+      "status": "ok",
+      "trace": "20298109",
+      "turn_index": 24,
+      "own_rack_size": 4,
+      "opponent_rack_size_before": 2,
+      "combined_rack_tiles": 6,
+      "bag_count_before": 0,
+      "diagnostic_rng_seed": 0,
+      "wall_ms": 360.0614999886602,
+      "exact_seconds": 0.35994590003974736,
+      "exact_nodes": 8186,
+      "exact_solves": 1,
+      "exact_endgame_fallback": false,
+      "exact_solve_verified": true,
+      "includes_trie_warmup_cost": false,
+      "sample_index": 6
+    },
+    {
+      "record_type": "solve",
+      "status": "ok",
+      "trace": "20298110",
+      "turn_index": 20,
+      "own_rack_size": 4,
+      "opponent_rack_size_before": 2,
+      "combined_rack_tiles": 6,
+      "bag_count_before": 0,
+      "diagnostic_rng_seed": 0,
+      "wall_ms": 436.26859999494627,
+      "exact_seconds": 0.43615480000153184,
+      "exact_nodes": 9553,
+      "exact_solves": 1,
+      "exact_endgame_fallback": false,
+      "exact_solve_verified": true,
+      "includes_trie_warmup_cost": false,
+      "sample_index": 7
+    }
+  ],
+  "failure": null
+}

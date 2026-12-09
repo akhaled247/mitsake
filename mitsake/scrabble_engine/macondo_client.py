@@ -23,6 +23,27 @@ _PLAYED_RE = re.compile(r"played\s+(\S+)\s+(\S+)\s+for", re.IGNORECASE)
 _COMMIT_REF = re.compile(r"^#\d+$")
 _METRICS_JSON_PREFIX = "METRICS_JSON:"
 _MISSING = object()
+_HELPER_OUTPUT_ENCODING = "utf-8"
+
+
+def _decode_helper_output(raw: bytes | str | None) -> str:
+    """Decode helper stdout/stderr without using the Windows ANSI code page."""
+    if raw is None:
+        return ""
+    if isinstance(raw, str):
+        return raw
+    return raw.decode(_HELPER_OUTPUT_ENCODING, errors="replace")
+
+
+def _helper_output_sha256(raw: bytes | str | None) -> str:
+    """Hash captured helper bytes/text; None is treated as empty, never encoded."""
+    if raw is None:
+        payload = b""
+    elif isinstance(raw, bytes):
+        payload = raw
+    else:
+        payload = raw.encode(_HELPER_OUTPUT_ENCODING)
+    return hashlib.sha256(payload).hexdigest()
 
 
 class MacondoBestPlayMetrics(TypedDict):
@@ -106,8 +127,6 @@ def _run_posix_traced_helper(
     if cpu_limit_seconds is not None and (cpu_limit_seconds <= 0 or not Path("/proc/self/stat").exists()):
         raise ValueError("a positive CPU limit requires Linux procfs telemetry")
 
-    import locale
-
     started_ns = time.perf_counter_ns()
     created_filetime = _filetime_100ns(time.time_ns())
     timed_out = False
@@ -167,9 +186,10 @@ def _run_posix_traced_helper(
             exited_filetime = _filetime_100ns(time.time_ns())
             out_file.seek(0)
             err_file.seek(0)
-            encoding = locale.getpreferredencoding(False)
-            stdout = out_file.read().decode(encoding)
-            stderr = err_file.read().decode(encoding)
+            stdout_raw = out_file.read()
+            stderr_raw = err_file.read()
+            stdout = _decode_helper_output(stdout_raw)
+            stderr = _decode_helper_output(stderr_raw)
             if rusage is not None:
                 _append_helper_trace(
                     trace_path,
@@ -182,8 +202,8 @@ def _run_posix_traced_helper(
                         "returncode": process.returncode,
                         "timed_out": timed_out,
                         "cpu_limit_fired": cpu_limit_fired,
-                        "stdout_sha256": hashlib.sha256(stdout.encode()).hexdigest(),
-                        "stderr_sha256": hashlib.sha256(stderr.encode()).hexdigest(),
+                        "stdout_sha256": _helper_output_sha256(stdout),
+                        "stderr_sha256": _helper_output_sha256(stderr),
                         "create_filetime_100ns": created_filetime,
                         "exit_filetime_100ns": exited_filetime,
                         "kernel_cpu_seconds": rusage.ru_stime,
@@ -214,12 +234,19 @@ def _run_traced_helper(
     timed_out = False
     cpu_limit_fired = threading.Event()
     stop_monitor = threading.Event()
-    stdout = stderr = ""
+    stdout = stderr = None
     monitor_errors: list[BaseException] = []
     if cpu_limit_seconds is not None and cpu_limit_seconds <= 0:
         raise ValueError("helper CPU limit must be positive")
     with subprocess.Popen(
-        command, cwd=cwd, env=env, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True
+        command,
+        cwd=cwd,
+        env=env,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        text=True,
+        encoding=_HELPER_OUTPUT_ENCODING,
+        errors="replace",
     ) as process:
         monitor = None
         if cpu_limit_seconds is not None:
@@ -251,6 +278,8 @@ def _run_traced_helper(
             timed_out = True
             process.kill()
             stdout, stderr = process.communicate()
+            stdout = _decode_helper_output(stdout)
+            stderr = _decode_helper_output(stderr)
             raise subprocess.TimeoutExpired(
                 process.args, timeout, output=stdout, stderr=stderr
             ) from exc
@@ -258,10 +287,10 @@ def _run_traced_helper(
             stop_monitor.set()
             if monitor is not None:
                 monitor.join()
-            if monitor_errors:
-                raise RuntimeError("Macondo helper CPU monitor failed") from monitor_errors[0]
             ended_ns = time.perf_counter_ns()
             process_times = _windows_process_times(process._handle)
+            stdout = _decode_helper_output(stdout)
+            stderr = _decode_helper_output(stderr)
             _append_helper_trace(
                 trace_path,
                 {
@@ -273,12 +302,14 @@ def _run_traced_helper(
                     "returncode": process.returncode,
                     "timed_out": timed_out,
                     "cpu_limit_fired": cpu_limit_fired.is_set(),
-                    "stdout_sha256": hashlib.sha256(stdout.encode()).hexdigest(),
-                    "stderr_sha256": hashlib.sha256(stderr.encode()).hexdigest(),
+                    "stdout_sha256": _helper_output_sha256(stdout),
+                    "stderr_sha256": _helper_output_sha256(stderr),
                     **process_times,
                 },
             )
-    return subprocess.CompletedProcess(command, process.returncode, stdout, stderr)
+            if monitor_errors:
+                raise RuntimeError("Macondo helper CPU monitor failed") from monitor_errors[0]
+    return subprocess.CompletedProcess(command, process.returncode, stdout or "", stderr or "")
 
 
 def _subprocess_failure_message(result: subprocess.CompletedProcess[str], *, cwd: Path) -> str:
@@ -362,13 +393,15 @@ def macondo_gen_from_cgp(
             env=env,
             capture_output=True,
             text=True,
+            encoding=_HELPER_OUTPUT_ENCODING,
+            errors="replace",
             timeout=timeout,
         )
     finally:
         Path(cgp_path).unlink(missing_ok=True)
     if result.returncode != 0:
         raise RuntimeError(_subprocess_failure_message(result, cwd=macondo_cwd))
-    combined = result.stdout + result.stderr
+    combined = _decode_helper_output(result.stdout) + _decode_helper_output(result.stderr)
     table_match = _GEN_TABLE.search(combined)
     if not table_match:
         raise RuntimeError(f"macondo gen missing table: {combined[-1500:]}")
@@ -395,13 +428,15 @@ def macondo_hasty_play(
             env=env,
             capture_output=True,
             text=True,
+            encoding=_HELPER_OUTPUT_ENCODING,
+            errors="replace",
             timeout=timeout,
         )
     finally:
         Path(cgp_path).unlink(missing_ok=True)
     if result.returncode != 0:
         raise RuntimeError(_subprocess_failure_message(result, cwd=macondo_cwd))
-    combined = result.stdout + result.stderr
+    combined = _decode_helper_output(result.stdout) + _decode_helper_output(result.stderr)
     table_match = _GEN_TABLE.search(combined)
     if table_match:
         try:
@@ -536,16 +571,18 @@ def macondo_bot_play(
                 env=env,
                 capture_output=True,
                 text=True,
+                encoding=_HELPER_OUTPUT_ENCODING,
+                errors="replace",
                 timeout=timeout,
             )
     finally:
         Path(cgp_path).unlink(missing_ok=True)
-    combined = result.stdout + result.stderr
+    combined = _decode_helper_output(result.stdout) + _decode_helper_output(result.stderr)
     if result.returncode != 0:
         raise RuntimeError(_subprocess_failure_message(result, cwd=macondo_data_dir))
     plays = _plays_from_helper_stdout(combined)
     if on_bestplay_metrics is not None:
-        on_bestplay_metrics(parse_macondo_bestplay_metrics(result.stdout or ""))
+        on_bestplay_metrics(parse_macondo_bestplay_metrics(_decode_helper_output(result.stdout)))
     return plays
 
 

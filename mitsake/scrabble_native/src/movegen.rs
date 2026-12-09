@@ -13,6 +13,8 @@ use std::cell::{Cell, RefCell};
 #[cfg(feature = "maxscore-profile")]
 use std::collections::BTreeMap;
 use std::collections::HashMap;
+#[cfg(feature = "maxscore-profile")]
+use std::sync::OnceLock;
 use std::thread;
 use std::time::Instant;
 
@@ -26,12 +28,187 @@ pub struct BestPlayResult {
     pub count: i32,
 }
 
+#[cfg(feature = "maxscore-profile")]
+#[derive(Clone, Debug)]
+pub struct WalkLineProfile {
+    pub horizontal: bool,
+    pub fixed: usize,
+    pub elapsed_ticks: Option<u64>,
+    pub occupied_ops: u64,
+    pub empty_ops: u64,
+    pub terminal_ops: u64,
+}
+
 fn elapsed_ns(start: Instant) -> u64 {
     start.elapsed().as_nanos().min(u128::from(u64::MAX)) as u64
 }
 
+/// One ordered TSC sample. Values are raw timestamp-counter ticks, not core
+/// cycles and not nanoseconds.
+#[cfg(feature = "maxscore-profile")]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+struct TscRead {
+    tsc: u64,
+    aux: u32,
+}
+
+#[derive(Clone, Copy)]
+enum SplitMark {
+    Instant(Instant),
+    #[cfg(feature = "maxscore-profile")]
+    Tsc(TscRead),
+}
+
+#[cfg(feature = "maxscore-profile")]
+fn rdtscp_supported_cached() -> bool {
+    static CACHED: OnceLock<bool> = OnceLock::new();
+    *CACHED.get_or_init(cpuid_rdtscp_edx27)
+}
+
+/// CPUID extended leaf `0x80000001` EDX bit 27 (RDTSCP). Never executes RDTSCP.
+#[cfg(feature = "maxscore-profile")]
+fn cpuid_rdtscp_edx27() -> bool {
+    #[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
+    {
+        #[cfg(target_arch = "x86_64")]
+        use std::arch::x86_64::__cpuid;
+        #[cfg(target_arch = "x86")]
+        use std::arch::x86::__cpuid;
+        let max_ext = __cpuid(0x8000_0000);
+        if max_ext.eax < 0x8000_0001 {
+            return false;
+        }
+        let ext = __cpuid(0x8000_0001);
+        (ext.edx & (1u32 << 27)) != 0
+    }
+    #[cfg(not(any(target_arch = "x86", target_arch = "x86_64")))]
+    false
+}
+
+#[cfg(feature = "maxscore-profile")]
+fn rdtscp_supported() -> bool {
+    #[cfg(all(test, feature = "maxscore-profile"))]
+    if TEST_FORCE_RDTSCP_UNAVAILABLE.with(Cell::get) {
+        return false;
+    }
+    rdtscp_supported_cached()
+}
+
+#[cfg(feature = "maxscore-profile")]
+fn rdtscp_unavailable_reason() -> Option<&'static str> {
+    #[cfg(not(any(target_arch = "x86", target_arch = "x86_64")))]
+    {
+        let _ = rdtscp_supported();
+        return Some("not_x86");
+    }
+    #[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
+    {
+        if rdtscp_supported() {
+            None
+        } else {
+            Some("rdtscp_cpuid_unsupported")
+        }
+    }
+}
+
+/// Elapsed TSC ticks between two ordered samples. `None` if `TSC_AUX` differs
+/// (thread migrated across cores). Not a nanosecond or core-cycle conversion.
+#[cfg(feature = "maxscore-profile")]
+fn tsc_interval_ticks(start: TscRead, end: TscRead) -> Option<u64> {
+    if start.aux != end.aux {
+        None
+    } else {
+        Some(end.tsc.wrapping_sub(start.tsc))
+    }
+}
+
+#[cfg(feature = "maxscore-profile")]
+#[inline(always)]
+fn tsc_start_ordered() -> TscRead {
+    debug_assert!(
+        rdtscp_supported(),
+        "RDTSCP must be CPUID-available before tsc_start_ordered"
+    );
+    #[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
+    {
+        #[cfg(target_arch = "x86_64")]
+        use std::arch::x86_64::{__rdtscp, _mm_lfence};
+        #[cfg(target_arch = "x86")]
+        use std::arch::x86::{__rdtscp, _mm_lfence};
+        // Equivalent ordered start: LFENCE then RDTSCP so the start sample
+        // includes TSC_AUX. RDTSCP waits for prior instructions; LFENCE
+        // additionally orders prior loads. Not a cycle or ns conversion.
+        // SAFETY: caller checked CPUID RDTSCP bit 27.
+        unsafe {
+            _mm_lfence();
+            let mut aux = 0u32;
+            let tsc = __rdtscp(&mut aux);
+            TscRead { tsc, aux }
+        }
+    }
+    #[cfg(not(any(target_arch = "x86", target_arch = "x86_64")))]
+    {
+        TscRead { tsc: 0, aux: 0 }
+    }
+}
+
+#[cfg(feature = "maxscore-profile")]
+#[inline(always)]
+fn tsc_end_ordered() -> TscRead {
+    debug_assert!(
+        rdtscp_supported(),
+        "RDTSCP must be CPUID-available before tsc_end_ordered"
+    );
+    #[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
+    {
+        #[cfg(target_arch = "x86_64")]
+        use std::arch::x86_64::{__rdtscp, _mm_lfence};
+        #[cfg(target_arch = "x86")]
+        use std::arch::x86::{__rdtscp, _mm_lfence};
+        // End: RDTSCP then LFENCE so later instructions cannot start before
+        // the sample. SAFETY: caller checked CPUID RDTSCP bit 27.
+        unsafe {
+            let mut aux = 0u32;
+            let tsc = __rdtscp(&mut aux);
+            _mm_lfence();
+            TscRead { tsc, aux }
+        }
+    }
+    #[cfg(not(any(target_arch = "x86", target_arch = "x86_64")))]
+    {
+        TscRead { tsc: 0, aux: 0 }
+    }
+}
+
+#[inline(always)]
+fn split_mark_begin() -> SplitMark {
+    #[cfg(feature = "maxscore-profile")]
+    if PROFILE_SPLIT_CLOCK_TSC.with(Cell::get) {
+        return SplitMark::Tsc(tsc_start_ordered());
+    }
+    SplitMark::Instant(Instant::now())
+}
+
+#[inline(always)]
+fn split_mark_elapsed(mark: SplitMark) -> Option<u64> {
+    match mark {
+        SplitMark::Instant(started) => Some(elapsed_ns(started)),
+        #[cfg(feature = "maxscore-profile")]
+        SplitMark::Tsc(start) => match tsc_interval_ticks(start, tsc_end_ordered()) {
+            Some(ticks) => Some(ticks),
+            None => {
+                PROFILE_SPLIT_TSC_MIGRATION_REJECTS
+                    .with(|cell| cell.set(cell.get().saturating_add(1)));
+                None
+            }
+        },
+    }
+}
+
 #[cfg(feature = "maxscore-profile")]
 const WALK_SPLIT_SAMPLE_PERIOD: u64 = 32;
+#[cfg(feature = "maxscore-profile")]
+const WALK_SPLIT_TIMER_CALIBRATION_PAIRS: u64 = 512;
 #[cfg(feature = "maxscore-profile")]
 const WALK_SPLIT_SCALE_METHOD: &str =
     "scaled_ns = sampled_ns * category_ops / sampled_ops; residual = nested_remaining - scaled_occupied - scaled_empty - scaled_terminal; overshoot if scaled sum exceeds remaining";
@@ -78,7 +255,16 @@ fn scale_sampled_ns(sampled_ns: u64, sampled_ops: u64, total_ops: u64) -> u64 {
 
 #[cfg(feature = "maxscore-profile")]
 fn reset_walk_split_buckets() {
+    PROFILE_SPLIT_SAMPLE_PHASE.with(|phase| {
+        let next = PROFILE_SPLIT_SAMPLE_PHASE_NEXT.with(|next| {
+            let phase = next.get();
+            next.set((phase + 1) % WALK_SPLIT_SAMPLE_PERIOD);
+            phase
+        });
+        phase.set(next);
+    });
     PROFILE_WALK_SPLIT_ENABLED.with(|cell| cell.set(false));
+    PROFILE_SPLIT_TIMING_ENABLED.with(|cell| cell.set(false));
     PROFILE_DIAG_COUNTS_ENABLED.with(|cell| cell.set(false));
     PROFILE_SPLIT_OCCUPIED_OPS.with(|cell| cell.set(0));
     PROFILE_SPLIT_OCCUPIED_SAMPLED.with(|cell| cell.set(0));
@@ -86,6 +272,18 @@ fn reset_walk_split_buckets() {
     PROFILE_SPLIT_EMPTY_OPS.with(|cell| cell.set(0));
     PROFILE_SPLIT_EMPTY_SAMPLED.with(|cell| cell.set(0));
     PROFILE_SPLIT_EMPTY_NS.with(|cell| cell.set(0));
+    PROFILE_SPLIT_EMPTY_SEGMENTS.with(|cell| cell.set(0));
+    PROFILE_SPLIT_PLACED_STACK_SAMPLED.with(|cell| cell.set(0));
+    PROFILE_SPLIT_TIMER_PAIR_OVERHEAD_NS.with(|cell| cell.set(0));
+    PROFILE_SPLIT_CLOCK_TSC.with(|cell| cell.set(false));
+    PROFILE_SPLIT_CLOCK_TSC_LINES.with(|cell| cell.set(false));
+    PROFILE_SPLIT_TSC_UNAVAILABLE_REASON.with(|cell| cell.set(""));
+    PROFILE_SPLIT_TSC_MIGRATION_REJECTS.with(|cell| cell.set(0));
+    PROFILE_WALK_ELAPSED_TICKS.with(|cell| cell.set(0));
+    PROFILE_SPLIT_OCCUPIED_TICKS.with(|cell| cell.set(0));
+    PROFILE_SPLIT_EMPTY_TICKS.with(|cell| cell.set(0));
+    PROFILE_SPLIT_TERMINAL_TICKS.with(|cell| cell.set(0));
+    PROFILE_WALK_LINE_PROFILES.with(|profiles| profiles.borrow_mut().clear());
     PROFILE_SPLIT_TERMINAL_OPS.with(|cell| cell.set(0));
     PROFILE_SPLIT_TERMINAL_SAMPLED.with(|cell| cell.set(0));
     PROFILE_SPLIT_TERMINAL_NS.with(|cell| cell.set(0));
@@ -101,6 +299,21 @@ fn reset_walk_split_buckets() {
 }
 
 #[cfg(feature = "maxscore-profile")]
+#[inline(always)]
+fn walk_split_should_sample(operation_index: u64) -> bool {
+    if PROFILE_SPLIT_CLOCK_TSC.with(Cell::get)
+        || PROFILE_SPLIT_CLOCK_TSC_LINES.with(Cell::get)
+    {
+        // TSC reads are ordered and their fixed cost dominates small sampled
+        // intervals. Time every operation in this diagnostic so category
+        // totals are not amplified by 1-in-32 sampling.
+        return true;
+    }
+    let phase = PROFILE_SPLIT_SAMPLE_PHASE.with(Cell::get);
+    operation_index % WALK_SPLIT_SAMPLE_PERIOD == phase
+}
+
+#[cfg(feature = "maxscore-profile")]
 struct MaxScoreWalkSplitGuard;
 
 #[cfg(feature = "maxscore-profile")]
@@ -108,8 +321,60 @@ impl MaxScoreWalkSplitGuard {
     fn new() -> Self {
         reset_walk_split_buckets();
         PROFILE_WALK_SPLIT_ENABLED.with(|cell| cell.set(true));
+        PROFILE_SPLIT_TIMING_ENABLED.with(|cell| cell.set(true));
         PROFILE_DIAG_COUNTS_ENABLED.with(|cell| cell.set(true));
         Self
+    }
+}
+
+#[cfg(feature = "maxscore-profile")]
+struct BestPlayWalkSplitGuard;
+
+#[cfg(feature = "maxscore-profile")]
+impl BestPlayWalkSplitGuard {
+    fn new(enable_timing: bool, want_tsc: bool, want_tsc_lines: bool) -> Self {
+        reset_walk_split_buckets();
+        let wants_rdtscp = want_tsc || want_tsc_lines;
+        let unavailable = if wants_rdtscp {
+            rdtscp_unavailable_reason()
+        } else {
+            None
+        };
+        if let Some(reason) = unavailable {
+            PROFILE_SPLIT_TSC_UNAVAILABLE_REASON.with(|cell| cell.set(reason));
+        }
+        let use_tsc = enable_timing && want_tsc && !want_tsc_lines && unavailable.is_none();
+        let use_tsc_lines = enable_timing && want_tsc_lines && unavailable.is_none();
+        PROFILE_SPLIT_CLOCK_TSC.with(|cell| cell.set(use_tsc));
+        PROFILE_SPLIT_CLOCK_TSC_LINES.with(|cell| cell.set(use_tsc_lines));
+        if use_tsc || use_tsc_lines {
+            PROFILE_SPLIT_SAMPLE_PHASE.with(|phase| phase.set(0));
+        }
+        if enable_timing && !use_tsc && !use_tsc_lines {
+            let timer_pair_overhead_ns = measure_instant_pair_overhead_ns();
+            PROFILE_SPLIT_TIMER_PAIR_OVERHEAD_NS.with(|cell| cell.set(timer_pair_overhead_ns));
+        }
+        PROFILE_DIAG_COUNTS_ENABLED.with(|cell| cell.set(false));
+        PROFILE_WALK_SPLIT_ENABLED.with(|cell| cell.set(true));
+        PROFILE_SPLIT_TIMING_ENABLED.with(|cell| cell.set(enable_timing && !use_tsc_lines));
+        Self
+    }
+}
+
+#[cfg(feature = "maxscore-profile")]
+fn measure_instant_pair_overhead_ns() -> u64 {
+    let mut elapsed_sum = 0u64;
+    for _ in 0..WALK_SPLIT_TIMER_CALIBRATION_PAIRS {
+        elapsed_sum = elapsed_sum.saturating_add(elapsed_ns(Instant::now()));
+    }
+    elapsed_sum / WALK_SPLIT_TIMER_CALIBRATION_PAIRS
+}
+
+#[cfg(feature = "maxscore-profile")]
+impl Drop for BestPlayWalkSplitGuard {
+    fn drop(&mut self) {
+        PROFILE_WALK_SPLIT_ENABLED.with(|cell| cell.set(false));
+        PROFILE_SPLIT_TIMING_ENABLED.with(|cell| cell.set(false));
     }
 }
 
@@ -117,6 +382,7 @@ impl MaxScoreWalkSplitGuard {
 impl Drop for MaxScoreWalkSplitGuard {
     fn drop(&mut self) {
         PROFILE_WALK_SPLIT_ENABLED.with(|cell| cell.set(false));
+        PROFILE_SPLIT_TIMING_ENABLED.with(|cell| cell.set(false));
         PROFILE_DIAG_COUNTS_ENABLED.with(|cell| cell.set(false));
     }
 }
@@ -572,42 +838,81 @@ fn summarize_covers_false(agg: &CoversFalseAgg) -> CoversFalseSummary {
 
 struct PauseTimer {
     active: bool,
-    start: Option<Instant>,
+    start: Option<SplitMark>,
     acc: u64,
+    #[cfg(feature = "maxscore-profile")]
+    segments: u64,
+    #[cfg(feature = "maxscore-profile")]
+    sampled: bool,
 }
 
 impl PauseTimer {
-    fn new(active: bool) -> Self {
+    fn new(active: bool, _sampled: bool) -> Self {
         Self {
             active,
-            start: if active { Some(Instant::now()) } else { None },
+            start: if active { Some(split_mark_begin()) } else { None },
             acc: 0,
+            #[cfg(feature = "maxscore-profile")]
+            segments: u64::from(active),
+            #[cfg(feature = "maxscore-profile")]
+            sampled: _sampled,
         }
     }
 
     #[inline(always)]
     fn pause(&mut self) {
         if let Some(start) = self.start.take() {
-            self.acc = self.acc.saturating_add(elapsed_ns(start));
+            if let Some(delta) = split_mark_elapsed(start) {
+                self.acc = self.acc.saturating_add(delta);
+            }
         }
     }
 
     #[inline(always)]
     fn resume(&mut self) {
         if self.active && self.start.is_none() {
-            self.start = Some(Instant::now());
+            self.start = Some(split_mark_begin());
+            #[cfg(feature = "maxscore-profile")]
+            {
+                self.segments = self.segments.saturating_add(1);
+            }
         }
     }
 
+    #[cfg(feature = "maxscore-profile")]
+    #[inline(always)]
+    fn is_active(&self) -> bool {
+        self.active
+    }
+
+    #[cfg(feature = "maxscore-profile")]
+    #[inline(always)]
+    fn is_sampled(&self) -> bool {
+        self.sampled
+    }
+
     #[allow(dead_code)]
-    fn finish(mut self) -> u64 {
+    fn finish(mut self) -> (u64, u64) {
         self.pause();
-        self.acc
+        #[cfg(feature = "maxscore-profile")]
+        return (self.acc, self.segments);
+        #[cfg(not(feature = "maxscore-profile"))]
+        (self.acc, 0)
+    }
+}
+
+#[cfg(feature = "maxscore-profile")]
+#[inline(always)]
+fn walk_split_placed_stack_mutation<const SPLIT: bool>(timer: &PauseTimer) {
+    if SPLIT && timer.is_sampled() {
+        PROFILE_SPLIT_PLACED_STACK_SAMPLED.with(|sampled| {
+            sampled.set(sampled.get().saturating_add(1));
+        });
     }
 }
 
 #[inline(always)]
-fn walk_split_occupied_begin<const PROFILE: bool>() -> Option<Instant> {
+fn walk_split_occupied_begin<const PROFILE: bool>() -> Option<SplitMark> {
     if !PROFILE {
         return None;
     }
@@ -617,7 +922,7 @@ fn walk_split_occupied_begin<const PROFILE: bool>() -> Option<Instant> {
             && PROFILE_SPLIT_OCCUPIED_OPS.with(|ops| {
                 let n = ops.get().saturating_add(1);
                 ops.set(n);
-                if n % WALK_SPLIT_SAMPLE_PERIOD == 0 {
+                if walk_split_should_sample(n) {
                     PROFILE_SPLIT_OCCUPIED_SAMPLED
                         .with(|sampled| sampled.set(sampled.get().saturating_add(1)));
                     true
@@ -625,29 +930,36 @@ fn walk_split_occupied_begin<const PROFILE: bool>() -> Option<Instant> {
                     false
                 }
             });
-        if sample {
-            return Some(Instant::now());
+        if sample && PROFILE_SPLIT_TIMING_ENABLED.with(Cell::get) {
+            return Some(split_mark_begin());
         }
     }
     None
 }
 
 #[inline(always)]
-fn walk_split_occupied_end<const PROFILE: bool>(_started: Option<Instant>) {
+fn walk_split_occupied_end<const PROFILE: bool>(_started: Option<SplitMark>) {
     if !PROFILE {
         return;
     }
     #[cfg(feature = "maxscore-profile")]
     if let Some(started) = _started {
-        PROFILE_SPLIT_OCCUPIED_NS
-            .with(|cell| cell.set(cell.get().saturating_add(elapsed_ns(started))));
+        if let Some(delta) = split_mark_elapsed(started) {
+            if PROFILE_SPLIT_CLOCK_TSC.with(Cell::get) {
+                PROFILE_SPLIT_OCCUPIED_TICKS
+                    .with(|cell| cell.set(cell.get().saturating_add(delta)));
+            } else {
+                PROFILE_SPLIT_OCCUPIED_NS
+                    .with(|cell| cell.set(cell.get().saturating_add(delta)));
+            }
+        }
     }
 }
 
 #[inline(always)]
 fn walk_split_empty_begin<const PROFILE: bool>() -> PauseTimer {
     if !PROFILE {
-        return PauseTimer::new(false);
+        return PauseTimer::new(false, false);
     }
     #[cfg(feature = "maxscore-profile")]
     {
@@ -655,7 +967,7 @@ fn walk_split_empty_begin<const PROFILE: bool>() -> PauseTimer {
             && PROFILE_SPLIT_EMPTY_OPS.with(|ops| {
                 let n = ops.get().saturating_add(1);
                 ops.set(n);
-                if n % WALK_SPLIT_SAMPLE_PERIOD == 0 {
+                if walk_split_should_sample(n) {
                     PROFILE_SPLIT_EMPTY_SAMPLED
                         .with(|sampled| sampled.set(sampled.get().saturating_add(1)));
                     true
@@ -663,10 +975,11 @@ fn walk_split_empty_begin<const PROFILE: bool>() -> PauseTimer {
                     false
                 }
             });
-        return PauseTimer::new(sample);
+        let timing_enabled = PROFILE_SPLIT_TIMING_ENABLED.with(Cell::get);
+        return PauseTimer::new(sample && timing_enabled, sample);
     }
     #[cfg(not(feature = "maxscore-profile"))]
-    PauseTimer::new(false)
+    PauseTimer::new(false, false)
 }
 
 #[inline(always)]
@@ -676,9 +989,16 @@ fn walk_split_empty_end<const PROFILE: bool>(timer: PauseTimer) {
     }
     #[cfg(feature = "maxscore-profile")]
     {
-        let elapsed = timer.finish();
+        let (elapsed, segments) = timer.finish();
+        PROFILE_SPLIT_EMPTY_SEGMENTS
+            .with(|cell| cell.set(cell.get().saturating_add(segments)));
         if elapsed > 0 {
-            PROFILE_SPLIT_EMPTY_NS.with(|cell| cell.set(cell.get().saturating_add(elapsed)));
+            if PROFILE_SPLIT_CLOCK_TSC.with(Cell::get) {
+                PROFILE_SPLIT_EMPTY_TICKS
+                    .with(|cell| cell.set(cell.get().saturating_add(elapsed)));
+            } else {
+                PROFILE_SPLIT_EMPTY_NS.with(|cell| cell.set(cell.get().saturating_add(elapsed)));
+            }
         }
     }
     #[cfg(not(feature = "maxscore-profile"))]
@@ -688,7 +1008,7 @@ fn walk_split_empty_end<const PROFILE: bool>(timer: PauseTimer) {
 }
 
 #[inline(always)]
-fn walk_split_terminal_begin<const PROFILE: bool>() -> Option<(Instant, u64, u64)> {
+fn walk_split_terminal_begin<const PROFILE: bool>() -> Option<(SplitMark, u64, u64)> {
     if !PROFILE {
         return None;
     }
@@ -698,7 +1018,7 @@ fn walk_split_terminal_begin<const PROFILE: bool>() -> Option<(Instant, u64, u64
             && PROFILE_SPLIT_TERMINAL_OPS.with(|ops| {
                 let n = ops.get().saturating_add(1);
                 ops.set(n);
-                if n % WALK_SPLIT_SAMPLE_PERIOD == 0 {
+                if walk_split_should_sample(n) {
                     PROFILE_SPLIT_TERMINAL_SAMPLED
                         .with(|sampled| sampled.set(sampled.get().saturating_add(1)));
                     true
@@ -706,9 +1026,9 @@ fn walk_split_terminal_begin<const PROFILE: bool>() -> Option<(Instant, u64, u64
                     false
                 }
             });
-        if sample {
+        if sample && PROFILE_SPLIT_TIMING_ENABLED.with(Cell::get) {
             return Some((
-                Instant::now(),
+                split_mark_begin(),
                 PROFILE_DEDUP_NS.with(Cell::get),
                 PROFILE_SCORE_NS.with(Cell::get),
             ));
@@ -718,19 +1038,30 @@ fn walk_split_terminal_begin<const PROFILE: bool>() -> Option<(Instant, u64, u64
 }
 
 #[inline(always)]
-fn walk_split_terminal_end<const PROFILE: bool>(_started: Option<(Instant, u64, u64)>) {
+fn walk_split_terminal_end<const PROFILE: bool>(_started: Option<(SplitMark, u64, u64)>) {
     if !PROFILE {
         return;
     }
     #[cfg(feature = "maxscore-profile")]
     if let Some((started, dedup0, score0)) = _started {
-        let total = elapsed_ns(started);
-        let nested = PROFILE_DEDUP_NS
-            .with(Cell::get)
-            .saturating_sub(dedup0)
-            .saturating_add(PROFILE_SCORE_NS.with(Cell::get).saturating_sub(score0));
-        PROFILE_SPLIT_TERMINAL_NS
-            .with(|cell| cell.set(cell.get().saturating_add(total.saturating_sub(nested))));
+        if let Some(total) = split_mark_elapsed(started) {
+            let contrib = if PROFILE_SPLIT_CLOCK_TSC.with(Cell::get) {
+                total
+            } else {
+                let nested = PROFILE_DEDUP_NS
+                    .with(Cell::get)
+                    .saturating_sub(dedup0)
+                    .saturating_add(PROFILE_SCORE_NS.with(Cell::get).saturating_sub(score0));
+                total.saturating_sub(nested)
+            };
+            if PROFILE_SPLIT_CLOCK_TSC.with(Cell::get) {
+                PROFILE_SPLIT_TERMINAL_TICKS
+                    .with(|cell| cell.set(cell.get().saturating_add(contrib)));
+            } else {
+                PROFILE_SPLIT_TERMINAL_NS
+                    .with(|cell| cell.set(cell.get().saturating_add(contrib)));
+            }
+        }
     }
 }
 
@@ -742,11 +1073,30 @@ fn sorted_placement_dedup_key(
     key
 }
 
+#[inline(always)]
+fn nested_profile_timing_enabled<const PROFILE: bool>() -> bool {
+    if !PROFILE {
+        return false;
+    }
+    #[cfg(feature = "maxscore-profile")]
+    {
+        // TSC category timing measures the complete callback window. Avoid
+        // nesting Instant timers inside it; those counters are intentionally
+        // left at zero for the TSC diagnostic.
+        !PROFILE_SPLIT_CLOCK_TSC.with(Cell::get)
+            && !PROFILE_SPLIT_CLOCK_TSC_LINES.with(Cell::get)
+    }
+    #[cfg(not(feature = "maxscore-profile"))]
+    {
+        true
+    }
+}
+
 fn profiled_dedup_key<const PROFILE: bool>(
     placed: &[(usize, usize, u8, bool)],
     seen: &std::collections::HashSet<Vec<(usize, usize, u8, bool)>>,
 ) -> Option<Vec<(usize, usize, u8, bool)>> {
-    if PROFILE {
+    if nested_profile_timing_enabled::<PROFILE>() {
         let started = Instant::now();
         let key = sorted_placement_dedup_key(placed);
         let duplicate = seen.contains(&key);
@@ -770,7 +1120,7 @@ fn profiled_seen_insert<const PROFILE: bool>(
     seen: &mut std::collections::HashSet<Vec<(usize, usize, u8, bool)>>,
     key: Vec<(usize, usize, u8, bool)>,
 ) {
-    if PROFILE {
+    if nested_profile_timing_enabled::<PROFILE>() {
         let started = Instant::now();
         seen.insert(key);
         PROFILE_DEDUP_NS.with(|cell| cell.set(cell.get().saturating_add(elapsed_ns(started))));
@@ -787,7 +1137,7 @@ fn profiled_placement_scored_play<const PROFILE: bool>(
 ) -> Option<ScoredPlacement> {
     #[cfg(feature = "maxscore-profile")]
     bump_placement_score_eval();
-    if PROFILE {
+    if nested_profile_timing_enabled::<PROFILE>() {
         let started = Instant::now();
         let scored = placement_scored_play(board, placed, horizontal, trie);
         PROFILE_SCORE_NS.with(|cell| cell.set(cell.get().saturating_add(elapsed_ns(started))));
@@ -805,7 +1155,7 @@ fn profiled_placement_score_total<const PROFILE: bool>(
 ) -> Option<i32> {
     #[cfg(feature = "maxscore-profile")]
     bump_placement_score_eval();
-    if PROFILE {
+    if nested_profile_timing_enabled::<PROFILE>() {
         let started = Instant::now();
         let total = placement_score_total(board, placed, horizontal, trie);
         PROFILE_SCORE_NS.with(|cell| cell.set(cell.get().saturating_add(elapsed_ns(started))));
@@ -831,6 +1181,84 @@ pub struct BestPlayProfile {
     pub remaining_traversal_ns: u64,
     /// Existing `MOVEGEN_NODE_COUNT` visits; enabled only while this API runs.
     pub walk_node_visits: u64,
+    #[cfg(feature = "maxscore-profile")]
+    pub walk_split_sample_period: u64,
+    #[cfg(feature = "maxscore-profile")]
+    pub walk_split_sample_phase: u64,
+    #[cfg(feature = "maxscore-profile")]
+    pub walk_line_profiles: Vec<WalkLineProfile>,
+    #[cfg(feature = "maxscore-profile")]
+    pub walk_split_timing_enabled: bool,
+    #[cfg(feature = "maxscore-profile")]
+    pub walk_split_timer_pair_overhead_ns: u64,
+    #[cfg(feature = "maxscore-profile")]
+    pub occupied_child_lookup_ops: u64,
+    #[cfg(feature = "maxscore-profile")]
+    pub occupied_child_lookup_sampled_ops: u64,
+    #[cfg(feature = "maxscore-profile")]
+    pub occupied_child_lookup_sampled_ns: u64,
+    #[cfg(feature = "maxscore-profile")]
+    pub occupied_child_lookup_scaled_ns: u64,
+    #[cfg(feature = "maxscore-profile")]
+    pub empty_cell_process_ops: u64,
+    #[cfg(feature = "maxscore-profile")]
+    pub empty_cell_process_sampled_ops: u64,
+    #[cfg(feature = "maxscore-profile")]
+    pub empty_cell_process_sampled_ns: u64,
+    #[cfg(feature = "maxscore-profile")]
+    pub empty_cell_process_sampled_segments: u64,
+    #[cfg(feature = "maxscore-profile")]
+    pub empty_cell_process_scaled_ns: u64,
+    #[cfg(feature = "maxscore-profile")]
+    pub placed_stack_sampled_ops: u64,
+    #[cfg(feature = "maxscore-profile")]
+    pub terminal_record_prologue_ops: u64,
+    #[cfg(feature = "maxscore-profile")]
+    pub terminal_record_prologue_sampled_ops: u64,
+    #[cfg(feature = "maxscore-profile")]
+    pub terminal_record_prologue_sampled_ns: u64,
+    #[cfg(feature = "maxscore-profile")]
+    pub terminal_callback_scaled_ns: u64,
+    #[cfg(feature = "maxscore-profile")]
+    pub walk_split_scaled_sum_ns: u64,
+    #[cfg(feature = "maxscore-profile")]
+    pub traversal_control_residual_ns: u64,
+    #[cfg(feature = "maxscore-profile")]
+    pub split_overshoot_ns: u64,
+    #[cfg(feature = "maxscore-profile")]
+    pub split_trustworthy: bool,
+    #[cfg(feature = "maxscore-profile")]
+    pub walk_split_clock: &'static str,
+    #[cfg(feature = "maxscore-profile")]
+    pub walk_split_unit: &'static str,
+    #[cfg(feature = "maxscore-profile")]
+    pub walk_split_tsc_available: bool,
+    #[cfg(feature = "maxscore-profile")]
+    pub walk_split_tsc_unavailable_reason: &'static str,
+    #[cfg(feature = "maxscore-profile")]
+    pub walk_elapsed_ticks: u64,
+    #[cfg(feature = "maxscore-profile")]
+    pub occupied_child_lookup_sampled_ticks: u64,
+    #[cfg(feature = "maxscore-profile")]
+    pub occupied_child_lookup_scaled_ticks: u64,
+    #[cfg(feature = "maxscore-profile")]
+    pub empty_cell_process_sampled_ticks: u64,
+    #[cfg(feature = "maxscore-profile")]
+    pub empty_cell_process_scaled_ticks: u64,
+    #[cfg(feature = "maxscore-profile")]
+    pub terminal_record_prologue_sampled_ticks: u64,
+    #[cfg(feature = "maxscore-profile")]
+    pub terminal_callback_scaled_ticks: u64,
+    #[cfg(feature = "maxscore-profile")]
+    pub walk_split_scaled_sum_ticks: u64,
+    #[cfg(feature = "maxscore-profile")]
+    pub traversal_control_residual_ticks: u64,
+    #[cfg(feature = "maxscore-profile")]
+    pub split_overshoot_ticks: u64,
+    #[cfg(feature = "maxscore-profile")]
+    pub tsc_migration_rejected_intervals: u64,
+    #[cfg(feature = "maxscore-profile")]
+    pub split_trustworthy_ticks: bool,
 }
 
 pub struct AllPlaysResult {
@@ -981,6 +1409,12 @@ thread_local! {
     #[cfg(feature = "maxscore-profile")]
     static PROFILE_WALK_SPLIT_ENABLED: Cell<bool> = const { Cell::new(false) };
     #[cfg(feature = "maxscore-profile")]
+    static PROFILE_SPLIT_TIMING_ENABLED: Cell<bool> = const { Cell::new(false) };
+    #[cfg(feature = "maxscore-profile")]
+    static PROFILE_SPLIT_SAMPLE_PHASE: Cell<u64> = const { Cell::new(0) };
+    #[cfg(feature = "maxscore-profile")]
+    static PROFILE_SPLIT_SAMPLE_PHASE_NEXT: Cell<u64> = const { Cell::new(0) };
+    #[cfg(feature = "maxscore-profile")]
     static PROFILE_SPLIT_OCCUPIED_OPS: Cell<u64> = const { Cell::new(0) };
     #[cfg(feature = "maxscore-profile")]
     static PROFILE_SPLIT_OCCUPIED_SAMPLED: Cell<u64> = const { Cell::new(0) };
@@ -992,6 +1426,32 @@ thread_local! {
     static PROFILE_SPLIT_EMPTY_SAMPLED: Cell<u64> = const { Cell::new(0) };
     #[cfg(feature = "maxscore-profile")]
     static PROFILE_SPLIT_EMPTY_NS: Cell<u64> = const { Cell::new(0) };
+    #[cfg(feature = "maxscore-profile")]
+    static PROFILE_SPLIT_EMPTY_SEGMENTS: Cell<u64> = const { Cell::new(0) };
+    #[cfg(feature = "maxscore-profile")]
+    static PROFILE_SPLIT_PLACED_STACK_SAMPLED: Cell<u64> = const { Cell::new(0) };
+    #[cfg(feature = "maxscore-profile")]
+    static PROFILE_SPLIT_TIMER_PAIR_OVERHEAD_NS: Cell<u64> = const { Cell::new(0) };
+    #[cfg(feature = "maxscore-profile")]
+    static PROFILE_SPLIT_CLOCK_TSC: Cell<bool> = const { Cell::new(false) };
+    #[cfg(feature = "maxscore-profile")]
+    static PROFILE_SPLIT_CLOCK_TSC_LINES: Cell<bool> = const { Cell::new(false) };
+    #[cfg(feature = "maxscore-profile")]
+    static PROFILE_SPLIT_TSC_UNAVAILABLE_REASON: Cell<&'static str> = const { Cell::new("") };
+    #[cfg(feature = "maxscore-profile")]
+    static PROFILE_SPLIT_TSC_MIGRATION_REJECTS: Cell<u64> = const { Cell::new(0) };
+    #[cfg(feature = "maxscore-profile")]
+    static PROFILE_WALK_ELAPSED_TICKS: Cell<u64> = const { Cell::new(0) };
+    #[cfg(feature = "maxscore-profile")]
+    static PROFILE_SPLIT_OCCUPIED_TICKS: Cell<u64> = const { Cell::new(0) };
+    #[cfg(feature = "maxscore-profile")]
+    static PROFILE_SPLIT_EMPTY_TICKS: Cell<u64> = const { Cell::new(0) };
+    #[cfg(feature = "maxscore-profile")]
+    static PROFILE_SPLIT_TERMINAL_TICKS: Cell<u64> = const { Cell::new(0) };
+    #[cfg(feature = "maxscore-profile")]
+    static PROFILE_WALK_LINE_PROFILES: RefCell<Vec<WalkLineProfile>> = RefCell::new(Vec::new());
+    #[cfg(all(test, feature = "maxscore-profile"))]
+    static TEST_FORCE_RDTSCP_UNAVAILABLE: Cell<bool> = const { Cell::new(false) };
     #[cfg(feature = "maxscore-profile")]
     static PROFILE_SPLIT_TERMINAL_OPS: Cell<u64> = const { Cell::new(0) };
     #[cfg(feature = "maxscore-profile")]
@@ -1642,10 +2102,44 @@ pub fn generate_plays_max_score_profiled(
 #[cfg(all(test, feature = "maxscore-profile"))]
 mod maxscore_profile_tests {
     use super::{
+        generate_plays_best, generate_plays_best_profiled, generate_plays_best_profiled_tsc,
+        generate_plays_best_profiled_tsc_lines, generate_plays_best_profiled_without_timers,
         generate_plays_max_score, generate_plays_max_score_profiled, MovegenContextCacheGuard,
     };
     use crate::board::{CELLS, CENTER};
     use crate::trie::Trie;
+
+    #[test]
+    fn pause_timer_counts_each_sampled_active_interval() {
+        let mut timer = super::PauseTimer::new(true, true);
+        timer.pause();
+        timer.resume();
+        timer.pause();
+        timer.resume();
+        let (_, segments) = timer.finish();
+        assert_eq!(segments, 3);
+    }
+
+    #[test]
+    fn walk_split_sampling_phase_rotates_across_all_offsets() {
+        let mut phases = Vec::with_capacity(super::WALK_SPLIT_SAMPLE_PERIOD as usize);
+        let mut sampled = [0u8; (super::WALK_SPLIT_SAMPLE_PERIOD * 8) as usize];
+        for _ in 0..super::WALK_SPLIT_SAMPLE_PERIOD {
+            super::reset_walk_split_buckets();
+            phases.push(super::PROFILE_SPLIT_SAMPLE_PHASE.with(std::cell::Cell::get));
+            for operation_index in 1..=sampled.len() as u64 {
+                if super::walk_split_should_sample(operation_index) {
+                    sampled[(operation_index - 1) as usize] += 1;
+                }
+            }
+        }
+        phases.sort_unstable();
+        assert_eq!(
+            phases,
+            (0..super::WALK_SPLIT_SAMPLE_PERIOD).collect::<Vec<_>>()
+        );
+        assert!(sampled.into_iter().all(|count| count == 1));
+    }
 
     fn trie(words: &[&str]) -> Trie {
         let mut nodes: Vec<(bool, Vec<(u8, usize)>)> = vec![(false, Vec::new())];
@@ -1829,6 +2323,303 @@ mod maxscore_profile_tests {
             "expected at least one official parallel worker spawn to inspect"
         );
         assert!(src.contains("MovegenContextCacheGuard::new(movegen_context_cache)"));
+    }
+
+    #[test]
+    fn profiled_best_play_split_matches_ordinary_move_and_bucket_identity() {
+        let lexicon = trie(&["AT", "ATE", "ATEA", "CAT", "CATS", "SAT", "TAS", "SEA"]);
+        let mut board = [0u8; CELLS];
+        board[CENTER * crate::board::BOARD_SIZE + CENTER + 1] = 19;
+        let masks = vec![u32::MAX; 2 * CELLS];
+        let mut rack = [0i32; 27];
+        rack[0] = 1;
+        rack[18] = 1;
+        rack[4] = 1;
+        rack[26] = 1;
+
+        let expected = generate_plays_best(&board, &rack, &masks, &lexicon);
+        let profiled = generate_plays_best_profiled(&board, &rack, &masks, &lexicon);
+        let counts_only =
+            generate_plays_best_profiled_without_timers(&board, &rack, &masks, &lexicon);
+        assert_eq!(expected.count, profiled.result.count);
+        assert_eq!(expected.count, counts_only.result.count);
+        assert_eq!(
+            expected
+                .best
+                .as_ref()
+                .map(|play| (&play.placements, play.horizontal, play.score)),
+            profiled
+                .result
+                .best
+                .as_ref()
+                .map(|play| (&play.placements, play.horizontal, play.score))
+        );
+        assert_eq!(
+            expected
+                .best
+                .as_ref()
+                .map(|play| (&play.placements, play.horizontal, play.score)),
+            counts_only
+                .result
+                .best
+                .as_ref()
+                .map(|play| (&play.placements, play.horizontal, play.score))
+        );
+        assert!(profiled.walk_split_sample_phase < profiled.walk_split_sample_period);
+        assert!(!counts_only.walk_split_timing_enabled);
+        assert!(counts_only.empty_cell_process_sampled_ops > 0);
+        assert_eq!(counts_only.empty_cell_process_sampled_ns, 0);
+        assert!(profiled.empty_cell_process_sampled_segments > 0);
+        assert!(profiled.placed_stack_sampled_ops > 0);
+        assert_eq!(
+            profiled.walk_split_scaled_sum_ns,
+            profiled
+                .occupied_child_lookup_scaled_ns
+                .saturating_add(profiled.empty_cell_process_scaled_ns)
+                .saturating_add(profiled.terminal_callback_scaled_ns)
+        );
+        assert_eq!(
+            profiled
+                .walk_split_scaled_sum_ns
+                .saturating_add(profiled.traversal_control_residual_ns),
+            profiled
+                .remaining_traversal_ns
+                .saturating_add(profiled.split_overshoot_ns)
+        );
+        assert_eq!(profiled.walk_split_clock, "instant");
+        assert_eq!(profiled.walk_split_unit, "ns");
+        assert_eq!(profiled.walk_elapsed_ticks, 0);
+    }
+
+    #[test]
+    fn tsc_interval_rejects_aux_mismatch_and_accepts_matching_aux() {
+        let start = super::TscRead { tsc: 100, aux: 1 };
+        let migrated = super::TscRead { tsc: 250, aux: 2 };
+        let same_core = super::TscRead { tsc: 250, aux: 1 };
+        assert_eq!(super::tsc_interval_ticks(start, migrated), None);
+        assert_eq!(super::tsc_interval_ticks(start, same_core), Some(150));
+    }
+
+    #[test]
+    fn rdtscp_availability_is_explicit_and_never_executes_on_unsupported() {
+        #[cfg(not(any(target_arch = "x86", target_arch = "x86_64")))]
+        {
+            assert!(!super::rdtscp_supported());
+            assert_eq!(super::rdtscp_unavailable_reason(), Some("not_x86"));
+        }
+        #[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
+        {
+            assert_eq!(super::rdtscp_supported(), super::cpuid_rdtscp_edx27());
+            if super::rdtscp_supported() {
+                assert_eq!(super::rdtscp_unavailable_reason(), None);
+                let start = super::tsc_start_ordered();
+                let end = super::tsc_end_ordered();
+                let ticks = super::tsc_interval_ticks(start, end);
+                assert!(ticks.is_some(), "same-core ordered pair must keep TSC_AUX");
+            } else {
+                assert_eq!(
+                    super::rdtscp_unavailable_reason(),
+                    Some("rdtscp_cpuid_unsupported")
+                );
+            }
+        }
+    }
+
+    struct ForceRdtscpUnavailable;
+
+    impl ForceRdtscpUnavailable {
+        fn arm() -> Self {
+            super::TEST_FORCE_RDTSCP_UNAVAILABLE.with(|cell| cell.set(true));
+            Self
+        }
+    }
+
+    impl Drop for ForceRdtscpUnavailable {
+        fn drop(&mut self) {
+            super::TEST_FORCE_RDTSCP_UNAVAILABLE.with(|cell| cell.set(false));
+        }
+    }
+
+    #[test]
+    fn tsc_split_falls_back_without_rdtscp_when_forced_unavailable() {
+        let _force = ForceRdtscpUnavailable::arm();
+        let lexicon = trie(&["AT", "ATE", "ATEA", "CAT", "CATS", "SAT", "TAS", "SEA"]);
+        let mut board = [0u8; CELLS];
+        board[CENTER * crate::board::BOARD_SIZE + CENTER + 1] = 19;
+        let masks = vec![u32::MAX; 2 * CELLS];
+        let mut rack = [0i32; 27];
+        rack[0] = 1;
+        rack[18] = 1;
+        rack[4] = 1;
+        rack[26] = 1;
+        let expected = generate_plays_best(&board, &rack, &masks, &lexicon);
+        let profiled = generate_plays_best_profiled_tsc(&board, &rack, &masks, &lexicon);
+        assert_eq!(expected.count, profiled.result.count);
+        assert!(!profiled.walk_split_tsc_available);
+        assert_eq!(profiled.walk_split_clock, "tsc_unavailable");
+        assert!(!profiled.walk_split_tsc_unavailable_reason.is_empty());
+        assert_eq!(profiled.walk_split_unit, "ns");
+        assert_eq!(profiled.walk_elapsed_ticks, 0);
+        assert_eq!(profiled.occupied_child_lookup_sampled_ticks, 0);
+        assert!(profiled.walk_split_timing_enabled);
+        assert_eq!(profiled.tsc_migration_rejected_intervals, 0);
+    }
+
+    #[test]
+    fn tsc_split_matches_ordinary_move_and_op_counters_when_available() {
+        let lexicon = trie(&["AT", "ATE", "ATEA", "CAT", "CATS", "SAT", "TAS", "SEA"]);
+        let mut board = [0u8; CELLS];
+        board[CENTER * crate::board::BOARD_SIZE + CENTER + 1] = 19;
+        let masks = vec![u32::MAX; 2 * CELLS];
+        let mut rack = [0i32; 27];
+        rack[0] = 1;
+        rack[18] = 1;
+        rack[4] = 1;
+        rack[26] = 1;
+
+        let expected = generate_plays_best(&board, &rack, &masks, &lexicon);
+        let instant = generate_plays_best_profiled(&board, &rack, &masks, &lexicon);
+        let tsc = generate_plays_best_profiled_tsc(&board, &rack, &masks, &lexicon);
+        assert_eq!(expected.count, tsc.result.count);
+        assert_eq!(
+            expected
+                .best
+                .as_ref()
+                .map(|play| (&play.placements, play.horizontal, play.score)),
+            tsc.result
+                .best
+                .as_ref()
+                .map(|play| (&play.placements, play.horizontal, play.score))
+        );
+        assert_eq!(
+            instant.occupied_child_lookup_ops,
+            tsc.occupied_child_lookup_ops
+        );
+        assert_eq!(instant.empty_cell_process_ops, tsc.empty_cell_process_ops);
+        assert_eq!(
+            instant.terminal_record_prologue_ops,
+            tsc.terminal_record_prologue_ops
+        );
+        if super::rdtscp_supported() {
+            assert!(tsc.walk_split_tsc_available);
+            assert_eq!(tsc.walk_split_clock, "tsc");
+            assert_eq!(tsc.walk_split_unit, "tsc_ticks");
+            assert_eq!(tsc.walk_split_sample_period, 1);
+            assert_eq!(tsc.walk_split_sample_phase, 0);
+            assert_eq!(
+                tsc.occupied_child_lookup_sampled_ops,
+                tsc.occupied_child_lookup_ops
+            );
+            assert_eq!(
+                tsc.empty_cell_process_sampled_ops,
+                tsc.empty_cell_process_ops
+            );
+            assert_eq!(
+                tsc.terminal_record_prologue_sampled_ops,
+                tsc.terminal_record_prologue_ops
+            );
+            assert_eq!(tsc.walk_split_timer_pair_overhead_ns, 0);
+            assert_eq!(tsc.dedup_key_construct_lookup_insert_ns, 0);
+            assert_eq!(tsc.placement_scored_play_ns, 0);
+            assert_eq!(tsc.occupied_child_lookup_sampled_ns, 0);
+            assert_eq!(tsc.empty_cell_process_sampled_ns, 0);
+            assert_eq!(tsc.terminal_record_prologue_sampled_ns, 0);
+            if tsc.tsc_migration_rejected_intervals == 0 {
+                assert!(tsc.walk_elapsed_ticks > 0);
+            } else {
+                assert!(
+                    !tsc.split_trustworthy_ticks,
+                    "a rejected migrated TSC interval cannot be marked trustworthy"
+                );
+            }
+            assert_eq!(
+                tsc.walk_split_scaled_sum_ticks,
+                tsc.occupied_child_lookup_scaled_ticks
+                    .saturating_add(tsc.empty_cell_process_scaled_ticks)
+                    .saturating_add(tsc.terminal_callback_scaled_ticks)
+            );
+            assert_eq!(
+                tsc.walk_split_scaled_sum_ticks
+                    .saturating_add(tsc.traversal_control_residual_ticks),
+                tsc.walk_elapsed_ticks
+                    .saturating_add(tsc.split_overshoot_ticks)
+            );
+            assert!(
+                tsc.walk_split_unit != "ns",
+                "tsc ticks are not nanoseconds or core cycles"
+            );
+        } else {
+            assert_eq!(tsc.walk_split_clock, "tsc_unavailable");
+            assert_eq!(tsc.walk_elapsed_ticks, 0);
+        }
+    }
+
+    #[test]
+    fn tsc_line_profile_encloses_scan_lines_and_preserves_operation_counts() {
+        let lexicon = trie(&["AT", "ATE", "ATEA", "CAT", "CATS", "SAT", "TAS", "SEA"]);
+        let mut board = [0u8; CELLS];
+        board[CENTER * crate::board::BOARD_SIZE + CENTER + 1] = 19;
+        let masks = vec![u32::MAX; 2 * CELLS];
+        let mut rack = [0i32; 27];
+        rack[0] = 1;
+        rack[18] = 1;
+        rack[4] = 1;
+        rack[26] = 1;
+
+        let expected = generate_plays_best(&board, &rack, &masks, &lexicon);
+        let profile = generate_plays_best_profiled_tsc_lines(&board, &rack, &masks, &lexicon);
+        assert_eq!(expected.count, profile.result.count);
+        assert_eq!(
+            expected
+                .best
+                .as_ref()
+                .map(|play| (&play.placements, play.horizontal, play.score)),
+            profile
+                .result
+                .best
+                .as_ref()
+                .map(|play| (&play.placements, play.horizontal, play.score))
+        );
+
+        if super::rdtscp_supported() {
+            assert_eq!(profile.walk_split_clock, "tsc_lines");
+            assert_eq!(profile.walk_split_unit, "tsc_ticks");
+            assert_eq!(profile.walk_split_sample_period, 1);
+            assert_eq!(profile.walk_split_sample_phase, 0);
+            assert!(!profile.walk_split_timing_enabled);
+            assert!(!profile.walk_line_profiles.is_empty());
+            assert_eq!(
+                profile.occupied_child_lookup_sampled_ops,
+                profile.occupied_child_lookup_ops
+            );
+            assert_eq!(
+                profile.empty_cell_process_sampled_ops,
+                profile.empty_cell_process_ops
+            );
+            assert_eq!(
+                profile.terminal_record_prologue_sampled_ops,
+                profile.terminal_record_prologue_ops
+            );
+            assert!(
+                profile.walk_line_profiles.iter().all(|line| {
+                    line.occupied_ops + line.empty_ops + line.terminal_ops > 0
+                })
+            );
+            if profile.tsc_migration_rejected_intervals == 0 {
+                let line_ticks = profile
+                    .walk_line_profiles
+                    .iter()
+                    .map(|line| line.elapsed_ticks.expect("no migration rejects"))
+                    .sum::<u64>();
+                assert!(profile.walk_elapsed_ticks > 0);
+                assert!(line_ticks <= profile.walk_elapsed_ticks);
+            } else {
+                assert!(profile.walk_line_profiles.iter().any(|line| line.elapsed_ticks.is_none()));
+            }
+        } else {
+            assert_eq!(profile.walk_split_clock, "tsc_unavailable");
+            assert!(profile.walk_line_profiles.is_empty());
+        }
     }
 }
 
@@ -2728,9 +3519,55 @@ pub fn generate_plays_best_profiled(
     cross_masks: &[u32],
     trie: &Trie,
 ) -> BestPlayProfile {
+    generate_plays_best_profiled_with_timing(board, rack_counts, cross_masks, trie, true, false, false)
+}
+
+#[cfg(feature = "maxscore-profile")]
+pub fn generate_plays_best_profiled_without_timers(
+    board: &[u8; CELLS],
+    rack_counts: &[i32; 27],
+    cross_masks: &[u32],
+    trie: &Trie,
+) -> BestPlayProfile {
+    generate_plays_best_profiled_with_timing(board, rack_counts, cross_masks, trie, false, false, false)
+}
+
+#[cfg(feature = "maxscore-profile")]
+pub fn generate_plays_best_profiled_tsc(
+    board: &[u8; CELLS],
+    rack_counts: &[i32; 27],
+    cross_masks: &[u32],
+    trie: &Trie,
+) -> BestPlayProfile {
+    generate_plays_best_profiled_with_timing(board, rack_counts, cross_masks, trie, true, true, false)
+}
+
+#[cfg(feature = "maxscore-profile")]
+pub fn generate_plays_best_profiled_tsc_lines(
+    board: &[u8; CELLS],
+    rack_counts: &[i32; 27],
+    cross_masks: &[u32],
+    trie: &Trie,
+) -> BestPlayProfile {
+    generate_plays_best_profiled_with_timing(board, rack_counts, cross_masks, trie, true, false, true)
+}
+
+fn generate_plays_best_profiled_with_timing(
+    board: &[u8; CELLS],
+    rack_counts: &[i32; 27],
+    cross_masks: &[u32],
+    trie: &Trie,
+    enable_split_timing: bool,
+    want_tsc: bool,
+    want_tsc_lines: bool,
+) -> BestPlayProfile {
     let total_started = Instant::now();
     PROFILE_DEDUP_NS.with(|cell| cell.set(0));
     PROFILE_SCORE_NS.with(|cell| cell.set(0));
+    #[cfg(feature = "maxscore-profile")]
+    let split_guard = BestPlayWalkSplitGuard::new(enable_split_timing, want_tsc, want_tsc_lines);
+    #[cfg(not(feature = "maxscore-profile"))]
+    let _ = (enable_split_timing, want_tsc, want_tsc_lines);
     let node_guard = MovegenNodeCountGuard::new();
     let cached = MOVEGEN_CONTEXT_CACHE_ENABLED.with(Cell::get);
     let (result, walk_elapsed_ns) = if cached {
@@ -2770,6 +3607,176 @@ pub fn generate_plays_best_profiled(
         .saturating_sub(placement_scored_play_ns);
     let walk_node_visits = node_guard.count();
     drop(node_guard);
+    #[cfg(feature = "maxscore-profile")]
+    let (
+        walk_split_sample_phase,
+        walk_split_timing_enabled,
+        walk_split_timer_pair_overhead_ns,
+        occupied_child_lookup_ops,
+        occupied_child_lookup_sampled_ops,
+        occupied_child_lookup_sampled_ns,
+        occupied_child_lookup_scaled_ns,
+        empty_cell_process_ops,
+        empty_cell_process_sampled_ops,
+        empty_cell_process_sampled_ns,
+        empty_cell_process_sampled_segments,
+        empty_cell_process_scaled_ns,
+        placed_stack_sampled_ops,
+        terminal_record_prologue_ops,
+        terminal_record_prologue_sampled_ops,
+        terminal_record_prologue_sampled_ns,
+        terminal_callback_scaled_ns,
+        walk_split_scaled_sum_ns,
+        traversal_control_residual_ns,
+        split_overshoot_ns,
+        split_trustworthy,
+        walk_split_clock,
+        walk_split_unit,
+        walk_split_tsc_available,
+        walk_split_tsc_unavailable_reason,
+        walk_elapsed_ticks,
+        occupied_child_lookup_sampled_ticks,
+        occupied_child_lookup_scaled_ticks,
+        empty_cell_process_sampled_ticks,
+        empty_cell_process_scaled_ticks,
+        terminal_record_prologue_sampled_ticks,
+        terminal_callback_scaled_ticks,
+        walk_split_scaled_sum_ticks,
+        traversal_control_residual_ticks,
+        split_overshoot_ticks,
+        tsc_migration_rejected_intervals,
+        split_trustworthy_ticks,
+    ) = {
+        let sample_phase = PROFILE_SPLIT_SAMPLE_PHASE.with(Cell::get);
+        let timing_enabled = PROFILE_SPLIT_TIMING_ENABLED.with(Cell::get);
+        let timer_pair_overhead_ns = PROFILE_SPLIT_TIMER_PAIR_OVERHEAD_NS.with(Cell::get);
+        let occupied_ops = PROFILE_SPLIT_OCCUPIED_OPS.with(Cell::get);
+        let occupied_sampled_ops = PROFILE_SPLIT_OCCUPIED_SAMPLED.with(Cell::get);
+        let occupied_sampled_ns = PROFILE_SPLIT_OCCUPIED_NS.with(Cell::get);
+        let occupied_scaled_ns =
+            scale_sampled_ns(occupied_sampled_ns, occupied_sampled_ops, occupied_ops);
+
+        let empty_ops = PROFILE_SPLIT_EMPTY_OPS.with(Cell::get);
+        let empty_sampled_ops = PROFILE_SPLIT_EMPTY_SAMPLED.with(Cell::get);
+        let empty_sampled_ns = PROFILE_SPLIT_EMPTY_NS.with(Cell::get);
+        let empty_sampled_segments = PROFILE_SPLIT_EMPTY_SEGMENTS.with(Cell::get);
+        let empty_scaled_ns = scale_sampled_ns(empty_sampled_ns, empty_sampled_ops, empty_ops);
+        let placed_stack_sampled_ops = PROFILE_SPLIT_PLACED_STACK_SAMPLED.with(Cell::get);
+
+        let terminal_ops = PROFILE_SPLIT_TERMINAL_OPS.with(Cell::get);
+        let terminal_sampled_ops = PROFILE_SPLIT_TERMINAL_SAMPLED.with(Cell::get);
+        let terminal_sampled_ns = PROFILE_SPLIT_TERMINAL_NS.with(Cell::get);
+        let terminal_scaled_ns =
+            scale_sampled_ns(terminal_sampled_ns, terminal_sampled_ops, terminal_ops);
+
+        let split_sum_ns = occupied_scaled_ns
+            .saturating_add(empty_scaled_ns)
+            .saturating_add(terminal_scaled_ns);
+        let residual_ns = remaining_traversal_ns.saturating_sub(split_sum_ns);
+        let overshoot_ns = split_sum_ns.saturating_sub(remaining_traversal_ns);
+        let trustworthy = overshoot_ns == 0
+            && timing_enabled
+            && occupied_sampled_ops > 0
+            && empty_sampled_ops > 0
+            && terminal_sampled_ops > 0;
+
+        let tsc_available = rdtscp_supported();
+        let tsc_reason = PROFILE_SPLIT_TSC_UNAVAILABLE_REASON.with(Cell::get);
+        let used_tsc = PROFILE_SPLIT_CLOCK_TSC.with(Cell::get);
+        let used_tsc_lines = PROFILE_SPLIT_CLOCK_TSC_LINES.with(Cell::get);
+        let walk_split_clock = if used_tsc_lines {
+            "tsc_lines"
+        } else if used_tsc {
+            "tsc"
+        } else if want_tsc || want_tsc_lines {
+            "tsc_unavailable"
+        } else {
+            "instant"
+        };
+        let walk_split_unit = if used_tsc || used_tsc_lines {
+            "tsc_ticks"
+        } else if timing_enabled {
+            "ns"
+        } else {
+            "none"
+        };
+        let walk_ticks = PROFILE_WALK_ELAPSED_TICKS.with(Cell::get);
+        let occupied_sampled_ticks = PROFILE_SPLIT_OCCUPIED_TICKS.with(Cell::get);
+        let occupied_scaled_ticks =
+            scale_sampled_ns(occupied_sampled_ticks, occupied_sampled_ops, occupied_ops);
+        let empty_sampled_ticks = PROFILE_SPLIT_EMPTY_TICKS.with(Cell::get);
+        let empty_scaled_ticks =
+            scale_sampled_ns(empty_sampled_ticks, empty_sampled_ops, empty_ops);
+        let terminal_sampled_ticks = PROFILE_SPLIT_TERMINAL_TICKS.with(Cell::get);
+        let terminal_scaled_ticks =
+            scale_sampled_ns(terminal_sampled_ticks, terminal_sampled_ops, terminal_ops);
+        let split_sum_ticks = occupied_scaled_ticks
+            .saturating_add(empty_scaled_ticks)
+            .saturating_add(terminal_scaled_ticks);
+        let residual_ticks = walk_ticks.saturating_sub(split_sum_ticks);
+        let overshoot_ticks = split_sum_ticks.saturating_sub(walk_ticks);
+        let migration_rejects = PROFILE_SPLIT_TSC_MIGRATION_REJECTS.with(Cell::get);
+        let trustworthy_ticks = used_tsc
+            && overshoot_ticks == 0
+            && walk_ticks > 0
+            && migration_rejects == 0
+            && occupied_sampled_ops > 0
+            && empty_sampled_ops > 0
+            && terminal_sampled_ops > 0;
+
+        (
+            sample_phase,
+            timing_enabled,
+            timer_pair_overhead_ns,
+            occupied_ops,
+            occupied_sampled_ops,
+            occupied_sampled_ns,
+            occupied_scaled_ns,
+            empty_ops,
+            empty_sampled_ops,
+            empty_sampled_ns,
+            empty_sampled_segments,
+            empty_scaled_ns,
+            placed_stack_sampled_ops,
+            terminal_ops,
+            terminal_sampled_ops,
+            terminal_sampled_ns,
+            terminal_scaled_ns,
+            split_sum_ns,
+            residual_ns,
+            overshoot_ns,
+            trustworthy,
+            walk_split_clock,
+            walk_split_unit,
+            tsc_available,
+            tsc_reason,
+            walk_ticks,
+            occupied_sampled_ticks,
+            occupied_scaled_ticks,
+            empty_sampled_ticks,
+            empty_scaled_ticks,
+            terminal_sampled_ticks,
+            terminal_scaled_ticks,
+            split_sum_ticks,
+            residual_ticks,
+            overshoot_ticks,
+            migration_rejects,
+            trustworthy_ticks,
+        )
+    };
+    #[cfg(feature = "maxscore-profile")]
+    let walk_split_sample_period = if PROFILE_SPLIT_CLOCK_TSC.with(Cell::get)
+        || PROFILE_SPLIT_CLOCK_TSC_LINES.with(Cell::get)
+    {
+        1
+    } else {
+        WALK_SPLIT_SAMPLE_PERIOD
+    };
+    #[cfg(feature = "maxscore-profile")]
+    let walk_line_profiles = PROFILE_WALK_LINE_PROFILES
+        .with(|profiles| std::mem::take(&mut *profiles.borrow_mut()));
+    #[cfg(feature = "maxscore-profile")]
+    drop(split_guard);
     BestPlayProfile {
         result,
         total_elapsed_ns: elapsed_ns(total_started),
@@ -2778,6 +3785,84 @@ pub fn generate_plays_best_profiled(
         placement_scored_play_ns,
         remaining_traversal_ns,
         walk_node_visits,
+        #[cfg(feature = "maxscore-profile")]
+        walk_split_sample_period,
+        #[cfg(feature = "maxscore-profile")]
+        walk_split_sample_phase,
+        #[cfg(feature = "maxscore-profile")]
+        walk_line_profiles,
+        #[cfg(feature = "maxscore-profile")]
+        walk_split_timing_enabled,
+        #[cfg(feature = "maxscore-profile")]
+        walk_split_timer_pair_overhead_ns,
+        #[cfg(feature = "maxscore-profile")]
+        occupied_child_lookup_ops,
+        #[cfg(feature = "maxscore-profile")]
+        occupied_child_lookup_sampled_ops,
+        #[cfg(feature = "maxscore-profile")]
+        occupied_child_lookup_sampled_ns,
+        #[cfg(feature = "maxscore-profile")]
+        occupied_child_lookup_scaled_ns,
+        #[cfg(feature = "maxscore-profile")]
+        empty_cell_process_ops,
+        #[cfg(feature = "maxscore-profile")]
+        empty_cell_process_sampled_ops,
+        #[cfg(feature = "maxscore-profile")]
+        empty_cell_process_sampled_ns,
+        #[cfg(feature = "maxscore-profile")]
+        empty_cell_process_sampled_segments,
+        #[cfg(feature = "maxscore-profile")]
+        empty_cell_process_scaled_ns,
+        #[cfg(feature = "maxscore-profile")]
+        placed_stack_sampled_ops,
+        #[cfg(feature = "maxscore-profile")]
+        terminal_record_prologue_ops,
+        #[cfg(feature = "maxscore-profile")]
+        terminal_record_prologue_sampled_ops,
+        #[cfg(feature = "maxscore-profile")]
+        terminal_record_prologue_sampled_ns,
+        #[cfg(feature = "maxscore-profile")]
+        terminal_callback_scaled_ns,
+        #[cfg(feature = "maxscore-profile")]
+        walk_split_scaled_sum_ns,
+        #[cfg(feature = "maxscore-profile")]
+        traversal_control_residual_ns,
+        #[cfg(feature = "maxscore-profile")]
+        split_overshoot_ns,
+        #[cfg(feature = "maxscore-profile")]
+        split_trustworthy,
+        #[cfg(feature = "maxscore-profile")]
+        walk_split_clock,
+        #[cfg(feature = "maxscore-profile")]
+        walk_split_unit,
+        #[cfg(feature = "maxscore-profile")]
+        walk_split_tsc_available,
+        #[cfg(feature = "maxscore-profile")]
+        walk_split_tsc_unavailable_reason,
+        #[cfg(feature = "maxscore-profile")]
+        walk_elapsed_ticks,
+        #[cfg(feature = "maxscore-profile")]
+        occupied_child_lookup_sampled_ticks,
+        #[cfg(feature = "maxscore-profile")]
+        occupied_child_lookup_scaled_ticks,
+        #[cfg(feature = "maxscore-profile")]
+        empty_cell_process_sampled_ticks,
+        #[cfg(feature = "maxscore-profile")]
+        empty_cell_process_scaled_ticks,
+        #[cfg(feature = "maxscore-profile")]
+        terminal_record_prologue_sampled_ticks,
+        #[cfg(feature = "maxscore-profile")]
+        terminal_callback_scaled_ticks,
+        #[cfg(feature = "maxscore-profile")]
+        walk_split_scaled_sum_ticks,
+        #[cfg(feature = "maxscore-profile")]
+        traversal_control_residual_ticks,
+        #[cfg(feature = "maxscore-profile")]
+        split_overshoot_ticks,
+        #[cfg(feature = "maxscore-profile")]
+        tsc_migration_rejected_intervals,
+        #[cfg(feature = "maxscore-profile")]
+        split_trustworthy_ticks,
     }
 }
 
@@ -2830,12 +3915,77 @@ fn generate_plays_best_with_context_profiled(
     };
     let mut counts = *rack_counts;
     let walk_started = Instant::now();
+    #[cfg(feature = "maxscore-profile")]
+    let tsc_walk_start = if PROFILE_SPLIT_CLOCK_TSC.with(Cell::get)
+        || PROFILE_SPLIT_CLOCK_TSC_LINES.with(Cell::get)
+    {
+        Some(tsc_start_ordered())
+    } else {
+        None
+    };
     for horizontal in [true, false] {
         for fixed in 0..BOARD_SIZE {
             let anchor_indexes = context.lane_anchor_indexes(horizontal, fixed);
             if anchor_indexes.is_empty() {
                 continue;
             }
+            #[cfg(feature = "maxscore-profile")]
+            let line_tsc_start = if PROFILE_SPLIT_CLOCK_TSC_LINES.with(Cell::get) {
+                Some(tsc_start_ordered())
+            } else {
+                None
+            };
+            #[cfg(feature = "maxscore-profile")]
+            let line_op_starts = line_tsc_start.map(|_| {
+                (
+                    PROFILE_SPLIT_OCCUPIED_OPS.with(Cell::get),
+                    PROFILE_SPLIT_EMPTY_OPS.with(Cell::get),
+                    PROFILE_SPLIT_TERMINAL_OPS.with(Cell::get),
+                )
+            });
+            #[cfg(feature = "maxscore-profile")]
+            scan_line_inner::<true, true>(
+                board,
+                trie,
+                &mut counts,
+                &context.anchor_set,
+                horizontal,
+                fixed,
+                &anchor_indexes,
+                &mut acc,
+                cross_masks,
+                None,
+            );
+            #[cfg(feature = "maxscore-profile")]
+            if let (Some(start), Some((occupied_start, empty_start, terminal_start))) =
+                (line_tsc_start, line_op_starts)
+            {
+                let elapsed_ticks = match tsc_interval_ticks(start, tsc_end_ordered()) {
+                    Some(ticks) => Some(ticks),
+                    None => {
+                        PROFILE_SPLIT_TSC_MIGRATION_REJECTS
+                            .with(|cell| cell.set(cell.get().saturating_add(1)));
+                        None
+                    }
+                };
+                let occupied_ops = PROFILE_SPLIT_OCCUPIED_OPS
+                    .with(|cell| cell.get().saturating_sub(occupied_start));
+                let empty_ops = PROFILE_SPLIT_EMPTY_OPS
+                    .with(|cell| cell.get().saturating_sub(empty_start));
+                let terminal_ops = PROFILE_SPLIT_TERMINAL_OPS
+                    .with(|cell| cell.get().saturating_sub(terminal_start));
+                PROFILE_WALK_LINE_PROFILES.with(|profiles| {
+                    profiles.borrow_mut().push(WalkLineProfile {
+                        horizontal,
+                        fixed,
+                        elapsed_ticks,
+                        occupied_ops,
+                        empty_ops,
+                        terminal_ops,
+                    });
+                });
+            }
+            #[cfg(not(feature = "maxscore-profile"))]
             scan_line_inner::<true, false>(
                 board,
                 trie,
@@ -2848,6 +3998,17 @@ fn generate_plays_best_with_context_profiled(
                 cross_masks,
                 None,
             );
+        }
+    }
+    #[cfg(feature = "maxscore-profile")]
+    if let Some(start) = tsc_walk_start {
+        match tsc_interval_ticks(start, tsc_end_ordered()) {
+            Some(ticks) => PROFILE_WALK_ELAPSED_TICKS.with(|cell| cell.set(ticks)),
+            None => {
+                PROFILE_SPLIT_TSC_MIGRATION_REJECTS
+                    .with(|cell| cell.set(cell.get().saturating_add(1)));
+                PROFILE_WALK_ELAPSED_TICKS.with(|cell| cell.set(0));
+            }
         }
     }
     (
@@ -4391,6 +5552,8 @@ fn scan_line_inner<const PROFILE: bool, const WALK_SPLIT: bool>(
                 if on_rack > 0 {
                     counts[letter_idx as usize] = on_rack - 1;
                     placed.push((row, col, letter_idx, false));
+                    #[cfg(feature = "maxscore-profile")]
+                    walk_split_placed_stack_mutation::<SPLIT>(&empty_timer);
                     empty_timer.pause();
                     walk::<SPLIT>(
                         trie,
@@ -4408,6 +5571,8 @@ fn scan_line_inner<const PROFILE: bool, const WALK_SPLIT: bool>(
                     empty_timer.resume();
                     placed.pop();
                     counts[letter_idx as usize] = on_rack;
+                    #[cfg(feature = "maxscore-profile")]
+                    walk_split_placed_stack_mutation::<SPLIT>(&empty_timer);
                     if stopped.get() {
                         walk_split_empty_end::<SPLIT>(empty_timer);
                         return;
@@ -4422,6 +5587,8 @@ fn scan_line_inner<const PROFILE: bool, const WALK_SPLIT: bool>(
                     }
                     counts[BLANK_RACK_IDX] = blanks - 1;
                     placed.push((row, col, letter_idx, true));
+                    #[cfg(feature = "maxscore-profile")]
+                    walk_split_placed_stack_mutation::<SPLIT>(&empty_timer);
                     empty_timer.pause();
                     walk::<SPLIT>(
                         trie,
@@ -4438,13 +5605,19 @@ fn scan_line_inner<const PROFILE: bool, const WALK_SPLIT: bool>(
                     );
                     empty_timer.resume();
                     placed.pop();
+                    #[cfg(feature = "maxscore-profile")]
+                    walk_split_placed_stack_mutation::<SPLIT>(&empty_timer);
                     if stopped.get() {
                         counts[BLANK_RACK_IDX] = blanks;
+                        #[cfg(feature = "maxscore-profile")]
+                        walk_split_placed_stack_mutation::<SPLIT>(&empty_timer);
                         walk_split_empty_end::<SPLIT>(empty_timer);
                         return;
                     }
                 }
                 counts[BLANK_RACK_IDX] = blanks;
+                #[cfg(feature = "maxscore-profile")]
+                walk_split_placed_stack_mutation::<SPLIT>(&empty_timer);
             }
             walk_split_empty_end::<SPLIT>(empty_timer);
         } else {

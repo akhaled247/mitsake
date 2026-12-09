@@ -1627,6 +1627,76 @@ def native_solve_exact_bounded_diagnostic(
     return EndgameResult(score_diff=score_diff, move=move, nodes=nodes, exact=complete), complete, elapsed_ms, stats
 
 
+BAG_EMPTY_ID_EXACT_DEADLINE_MS = 5000
+
+
+def bag_empty_id_exact_public_eligible(game) -> bool:
+    """True when public bag count is empty and the game is unfinished.
+
+    Combined rack sizes are read only to size the diagnostic ply cap; they are
+    not a hidden-info threshold and do not exclude over-threshold bags.
+    """
+    if getattr(game, "over", False) or len(game.bag) != 0:
+        return False
+    _ = (len(game.racks[0]), len(game.racks[1]))
+    return True
+
+
+def native_solve_bag_empty_id_exact(game, *, root_player: int | None = None):
+    """Opt-in diagnostic bag-empty ID exact search. Always uses a 5000ms deadline."""
+    import scrabble_native
+
+    from .endgame import EndgameResult
+    from .moves import pass_move
+
+    if not bag_empty_id_exact_public_eligible(game):
+        raise ValueError("bag-empty ID exact requires an unfinished position with an empty bag")
+    if not hasattr(scrabble_native, "solve_bag_empty_id_exact_endgame"):
+        raise RuntimeError("installed native extension has no bag-empty ID exact diagnostic")
+    _ensure_trie(game.lexicon)
+    rng_state = _normalize_rng_state(game.to_dict()["rng_state"])
+    (
+        score_diff,
+        nodes,
+        play_raw,
+        is_pass,
+        complete,
+        fallback,
+        elapsed_ms,
+        completed_depth,
+        greedy_leaves,
+        pv_root_matches,
+        stop_reason,
+        ply_cap,
+    ) = scrabble_native.solve_bag_empty_id_exact_endgame(
+        game.endgame_mode,
+        game.turn,
+        (game.scores[0], game.scores[1]),
+        game.consecutive_zeros,
+        game.over,
+        [tile.token() for tile in game.racks[0]],
+        [tile.token() for tile in game.racks[1]],
+        [tile.token() for tile in game.bag],
+        pack_board_cells(game.board),
+        rng_state,
+        game.end_reason,
+        root_player,
+    )
+    move = pass_move() if is_pass or play_raw is None else scored_tuple_to_move(play_raw)
+    stats = {
+        "completed_depth": completed_depth,
+        "greedy_leaves": greedy_leaves,
+        "pv_root_matches": pv_root_matches,
+        "stop_reason": stop_reason,
+        "complete": complete,
+        "fallback": fallback,
+        "elapsed_ms": elapsed_ms,
+        "ply_cap": ply_cap,
+        "deadline_ms": BAG_EMPTY_ID_EXACT_DEADLINE_MS,
+    }
+    return EndgameResult(score_diff=score_diff, move=move, nodes=nodes, exact=False), stats
+
+
 def native_game_apply(snap: dict, move: Move, *, lexicon: Lexicon) -> dict:
     """Apply one move in Rust; returns updated snapshot fields (R1-3)."""
     import scrabble_native

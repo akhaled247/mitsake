@@ -1,0 +1,4417 @@
+{
+  "status": "ok",
+  "diagnostic_rng_seed": 0,
+  "workload_protocol": {
+    "source": "ai-vault-scrabble/AI_Vault/session_checkpoints/2026-12-07-m951-perfview-etw-smoke.py and 2026-12-07-m951-wpr-samply-debuginfo-source-feasibility.md",
+    "position_loader": "sorted M-951/data/*/independent_sampling/turns.jsonl; player==search_seat and turn_index>0 and bag_count_before>=7; eligible[len//2]",
+    "api": "scrabble_native.best_play (ordinary) vs best_play_profiled (recorded)",
+    "warmup_passes": 1,
+    "recorded_passes": 80,
+    "position_count": 20,
+    "expected_recorded_profiled_calls": 1600
+  },
+  "native_module": "C:\\Users\\abdul\\AppData\\Local\\Temp\\m951_bestplay_split_6342901c\\isolated_site\\scrabble_native\\__init__.py",
+  "native_pyd_sha256": "e4cb0e904df7678ec61ffff815ef24b9d8bbe6cbdb56c7b232ac88a99a0cc0b3",
+  "has_max_play_score_profiled": true,
+  "walk_split_sample_period": 32,
+  "recorded_profiled_calls": 1600,
+  "action_count_sum": 1678800,
+  "recorded_loop_s": 8.13988050003536,
+  "aggregate_best_parity_ok": 1600,
+  "aggregate_count_parity_ok": 1600,
+  "aggregate_split_trustworthy_ok": 0,
+  "aggregate_split_overshoot_calls": 1600,
+  "aggregate_metrics": {
+    "total_elapsed_ns": {
+      "n": 1600,
+      "sum": 8068241400,
+      "min": 194000,
+      "max": 31153900,
+      "mean": 5042650.875,
+      "median": 2201650.0
+    },
+    "walk_elapsed_ns": {
+      "n": 1600,
+      "sum": 7960832000,
+      "min": 171200,
+      "max": 31008000,
+      "mean": 4975520.0,
+      "median": 2143750.0
+    },
+    "dedup_key_construct_lookup_insert_ns": {
+      "n": 1600,
+      "sum": 908164600,
+      "min": 5700,
+      "max": 6039700,
+      "mean": 567602.875,
+      "median": 275050.0
+    },
+    "placement_scored_play_ns": {
+      "n": 1600,
+      "sum": 1222731900,
+      "min": 8100,
+      "max": 5070400,
+      "mean": 764207.4375,
+      "median": 377100.0
+    },
+    "remaining_traversal_ns": {
+      "n": 1600,
+      "sum": 5829935500,
+      "min": 156400,
+      "max": 25402800,
+      "mean": 3643709.6875,
+      "median": 1487850.0
+    },
+    "walk_node_visits": {
+      "n": 1600,
+      "sum": 65060480,
+      "min": 2433,
+      "max": 212839,
+      "mean": 40662.8,
+      "median": 16490.5
+    },
+    "occupied_child_lookup_ops": {
+      "n": 1600,
+      "sum": 11226400,
+      "min": 335,
+      "max": 46452,
+      "mean": 7016.5,
+      "median": 2882.5
+    },
+    "occupied_child_lookup_sampled_ops": {
+      "n": 1600,
+      "sum": 350000,
+      "min": 10,
+      "max": 1451,
+      "mean": 218.75,
+      "median": 89.5
+    },
+    "occupied_child_lookup_sampled_ns": {
+      "n": 1600,
+      "sum": 23496700,
+      "min": 400,
+      "max": 108100,
+      "mean": 14685.4375,
+      "median": 6000.0
+    },
+    "occupied_child_lookup_scaled_ns": {
+      "n": 1600,
+      "sum": 753808505,
+      "min": 13400,
+      "max": 3460690,
+      "mean": 471130.315625,
+      "median": 193902.0
+    },
+    "empty_cell_process_ops": {
+      "n": 1600,
+      "sum": 53364000,
+      "min": 2082,
+      "max": 165236,
+      "mean": 33352.5,
+      "median": 12029.0
+    },
+    "empty_cell_process_sampled_ops": {
+      "n": 1600,
+      "sum": 1666880,
+      "min": 65,
+      "max": 5163,
+      "mean": 1041.8,
+      "median": 375.5
+    },
+    "empty_cell_process_sampled_ns": {
+      "n": 1600,
+      "sum": 646011800,
+      "min": 17800,
+      "max": 2399500,
+      "mean": 403757.375,
+      "median": 149050.0
+    },
+    "empty_cell_process_scaled_ns": {
+      "n": 1600,
+      "sum": 20681601465,
+      "min": 570147,
+      "max": 76793294,
+      "mean": 12926000.915625,
+      "median": 4769600.0
+    },
+    "empty_cell_non_stack_scaled_ns": {
+      "n": 1600,
+      "sum": 14132962277,
+      "min": 352338,
+      "max": 54942336,
+      "mean": 8833101.423125,
+      "median": 3278400.0
+    },
+    "placed_stack_sampled_ns": {
+      "n": 1600,
+      "sum": 204554700,
+      "min": 5000,
+      "max": 775200,
+      "mean": 127846.6875,
+      "median": 46000.0
+    },
+    "placed_stack_scaled_ns": {
+      "n": 1600,
+      "sum": 6548639188,
+      "min": 160153,
+      "max": 24809402,
+      "mean": 4092899.4925,
+      "median": 1473420.5
+    },
+    "terminal_record_prologue_ops": {
+      "n": 1600,
+      "sum": 65017200,
+      "min": 2408,
+      "max": 212817,
+      "mean": 40635.75,
+      "median": 16463.0
+    },
+    "terminal_record_prologue_sampled_ops": {
+      "n": 1600,
+      "sum": 2031040,
+      "min": 75,
+      "max": 6650,
+      "mean": 1269.4,
+      "median": 514.0
+    },
+    "terminal_record_prologue_sampled_ns": {
+      "n": 1600,
+      "sum": 128907200,
+      "min": 2200,
+      "max": 511700,
+      "mean": 80567.0,
+      "median": 34550.0
+    },
+    "terminal_callback_scaled_ns": {
+      "n": 1600,
+      "sum": 4126780190,
+      "min": 70634,
+      "max": 16375612,
+      "mean": 2579237.61875,
+      "median": 1107076.0
+    },
+    "walk_split_scaled_sum_ns": {
+      "n": 1600,
+      "sum": 25562190160,
+      "min": 686506,
+      "max": 93288605,
+      "mean": 15976368.85,
+      "median": 6509991.0
+    },
+    "traversal_control_residual_ns": {
+      "n": 1600,
+      "sum": 0,
+      "min": 0,
+      "max": 0,
+      "mean": 0.0,
+      "median": 0.0
+    },
+    "split_overshoot_ns": {
+      "n": 1600,
+      "sum": 19732254660,
+      "min": 18998,
+      "max": 72804555,
+      "mean": 12332659.1625,
+      "median": 4497932.0
+    }
+  },
+  "positions": [
+    {
+      "trace_path": "C:\\GitHub\\scrabble\\ai-vault-scrabble\\AI_Vault\\experiments\\M-951\\data\\20298091\\independent_sampling\\turns.jsonl",
+      "trace_seed": 20298091,
+      "eligible_midbag_count": 10,
+      "selected_index": 5,
+      "turn_index": 12,
+      "bag_count_before": 40,
+      "position_index": 0,
+      "ordinary_count": 1803,
+      "recorded_calls": 80,
+      "best_parity_ok": 80,
+      "count_parity_ok": 80,
+      "split_trustworthy_ok": 0,
+      "split_overshoot_calls": 80,
+      "metrics": {
+        "total_elapsed_ns": {
+          "n": 80,
+          "sum": 859290200,
+          "min": 9448700,
+          "max": 15872500,
+          "mean": 10741127.5,
+          "median": 10276350.0
+        },
+        "walk_elapsed_ns": {
+          "n": 80,
+          "sum": 851800000,
+          "min": 9364300,
+          "max": 15773700,
+          "mean": 10647500.0,
+          "median": 10189250.0
+        },
+        "dedup_key_construct_lookup_insert_ns": {
+          "n": 80,
+          "sum": 83108800,
+          "min": 897600,
+          "max": 2313100,
+          "mean": 1038860.0,
+          "median": 969550.0
+        },
+        "placement_scored_play_ns": {
+          "n": 80,
+          "sum": 106997700,
+          "min": 1187200,
+          "max": 2170600,
+          "mean": 1337471.25,
+          "median": 1249300.0
+        },
+        "remaining_traversal_ns": {
+          "n": 80,
+          "sum": 661693500,
+          "min": 7279200,
+          "max": 12314500,
+          "mean": 8271168.75,
+          "median": 7921350.0
+        },
+        "walk_node_visits": {
+          "n": 80,
+          "sum": 8658160,
+          "min": 108227,
+          "max": 108227,
+          "mean": 108227.0,
+          "median": 108227.0
+        },
+        "occupied_child_lookup_ops": {
+          "n": 80,
+          "sum": 802000,
+          "min": 10025,
+          "max": 10025,
+          "mean": 10025.0,
+          "median": 10025.0
+        },
+        "occupied_child_lookup_sampled_ops": {
+          "n": 80,
+          "sum": 25040,
+          "min": 313,
+          "max": 313,
+          "mean": 313.0,
+          "median": 313.0
+        },
+        "occupied_child_lookup_sampled_ns": {
+          "n": 80,
+          "sum": 1551800,
+          "min": 15000,
+          "max": 28600,
+          "mean": 19397.5,
+          "median": 18900.0
+        },
+        "occupied_child_lookup_scaled_ns": {
+          "n": 80,
+          "sum": 49702179,
+          "min": 480431,
+          "max": 916022,
+          "mean": 621277.2375,
+          "median": 605343.0
+        },
+        "empty_cell_process_ops": {
+          "n": 80,
+          "sum": 7830640,
+          "min": 97883,
+          "max": 97883,
+          "mean": 97883.0,
+          "median": 97883.0
+        },
+        "empty_cell_process_sampled_ops": {
+          "n": 80,
+          "sum": 244640,
+          "min": 3058,
+          "max": 3058,
+          "mean": 3058.0,
+          "median": 3058.0
+        },
+        "empty_cell_process_sampled_ns": {
+          "n": 80,
+          "sum": 89039500,
+          "min": 1053500,
+          "max": 1871900,
+          "mean": 1112993.75,
+          "median": 1082450.0
+        },
+        "empty_cell_process_scaled_ns": {
+          "n": 80,
+          "sum": 2850050117,
+          "min": 33721301,
+          "max": 59917327,
+          "mean": 35625626.4625,
+          "median": 34647957.0
+        },
+        "empty_cell_non_stack_scaled_ns": {
+          "n": 80,
+          "sum": 1948729537,
+          "min": 22627041,
+          "max": 47904414,
+          "mean": 24359119.2125,
+          "median": 23569701.0
+        },
+        "placed_stack_sampled_ns": {
+          "n": 80,
+          "sum": 28158500,
+          "min": 329700,
+          "max": 441500,
+          "mean": 351981.25,
+          "median": 344850.0
+        },
+        "placed_stack_scaled_ns": {
+          "n": 80,
+          "sum": 901320580,
+          "min": 10553311,
+          "max": 14131898,
+          "mean": 11266507.25,
+          "median": 11038244.0
+        },
+        "terminal_record_prologue_ops": {
+          "n": 80,
+          "sum": 8656080,
+          "min": 108201,
+          "max": 108201,
+          "mean": 108201.0,
+          "median": 108201.0
+        },
+        "terminal_record_prologue_sampled_ops": {
+          "n": 80,
+          "sum": 270480,
+          "min": 3381,
+          "max": 3381,
+          "mean": 3381.0,
+          "median": 3381.0
+        },
+        "terminal_record_prologue_sampled_ns": {
+          "n": 80,
+          "sum": 16071000,
+          "min": 186000,
+          "max": 418100,
+          "mean": 200887.5,
+          "median": 194800.0
+        },
+        "terminal_callback_scaled_ns": {
+          "n": 80,
+          "sum": 514314741,
+          "min": 5952495,
+          "max": 13380312,
+          "mean": 6428934.2625,
+          "median": 6234118.0
+        },
+        "walk_split_scaled_sum_ns": {
+          "n": 80,
+          "sum": 3414067037,
+          "min": 40394340,
+          "max": 74088749,
+          "mean": 42675837.9625,
+          "median": 41596251.5
+        },
+        "traversal_control_residual_ns": {
+          "n": 80,
+          "sum": 0,
+          "min": 0,
+          "max": 0,
+          "mean": 0.0,
+          "median": 0.0
+        },
+        "split_overshoot_ns": {
+          "n": 80,
+          "sum": 2752373537,
+          "min": 32784644,
+          "max": 62089949,
+          "mean": 34404669.2125,
+          "median": 33555556.5
+        }
+      }
+    },
+    {
+      "trace_path": "C:\\GitHub\\scrabble\\ai-vault-scrabble\\AI_Vault\\experiments\\M-951\\data\\20298092\\independent_sampling\\turns.jsonl",
+      "trace_seed": 20298092,
+      "eligible_midbag_count": 7,
+      "selected_index": 3,
+      "turn_index": 8,
+      "bag_count_before": 47,
+      "position_index": 1,
+      "ordinary_count": 787,
+      "recorded_calls": 80,
+      "best_parity_ok": 80,
+      "count_parity_ok": 80,
+      "split_trustworthy_ok": 0,
+      "split_overshoot_calls": 80,
+      "metrics": {
+        "total_elapsed_ns": {
+          "n": 80,
+          "sum": 279160700,
+          "min": 3074600,
+          "max": 5922400,
+          "mean": 3489508.75,
+          "median": 3231350.0
+        },
+        "walk_elapsed_ns": {
+          "n": 80,
+          "sum": 274163200,
+          "min": 3020000,
+          "max": 5864700,
+          "mean": 3427040.0,
+          "median": 3176100.0
+        },
+        "dedup_key_construct_lookup_insert_ns": {
+          "n": 80,
+          "sum": 31701600,
+          "min": 340200,
+          "max": 708200,
+          "mean": 396270.0,
+          "median": 366300.0
+        },
+        "placement_scored_play_ns": {
+          "n": 80,
+          "sum": 40555900,
+          "min": 441900,
+          "max": 818500,
+          "mean": 506948.75,
+          "median": 471500.0
+        },
+        "remaining_traversal_ns": {
+          "n": 80,
+          "sum": 201905700,
+          "min": 2217900,
+          "max": 4459700,
+          "mean": 2523821.25,
+          "median": 2333150.0
+        },
+        "walk_node_visits": {
+          "n": 80,
+          "sum": 2353120,
+          "min": 29414,
+          "max": 29414,
+          "mean": 29414.0,
+          "median": 29414.0
+        },
+        "occupied_child_lookup_ops": {
+          "n": 80,
+          "sum": 351760,
+          "min": 4397,
+          "max": 4397,
+          "mean": 4397.0,
+          "median": 4397.0
+        },
+        "occupied_child_lookup_sampled_ops": {
+          "n": 80,
+          "sum": 10960,
+          "min": 137,
+          "max": 137,
+          "mean": 137.0,
+          "median": 137.0
+        },
+        "occupied_child_lookup_sampled_ns": {
+          "n": 80,
+          "sum": 685500,
+          "min": 6500,
+          "max": 13800,
+          "mean": 8568.75,
+          "median": 8400.0
+        },
+        "occupied_child_lookup_scaled_ns": {
+          "n": 80,
+          "sum": 22001012,
+          "min": 208616,
+          "max": 442909,
+          "mean": 275012.65,
+          "median": 269597.0
+        },
+        "empty_cell_process_ops": {
+          "n": 80,
+          "sum": 1951360,
+          "min": 24392,
+          "max": 24392,
+          "mean": 24392.0,
+          "median": 24392.0
+        },
+        "empty_cell_process_sampled_ops": {
+          "n": 80,
+          "sum": 60960,
+          "min": 762,
+          "max": 762,
+          "mean": 762.0,
+          "median": 762.0
+        },
+        "empty_cell_process_sampled_ns": {
+          "n": 80,
+          "sum": 23439300,
+          "min": 277000,
+          "max": 415000,
+          "mean": 292991.25,
+          "median": 282450.0
+        },
+        "empty_cell_process_scaled_ns": {
+          "n": 80,
+          "sum": 750303640,
+          "min": 8866908,
+          "max": 13284356,
+          "mean": 9378795.5,
+          "median": 9041364.5
+        },
+        "empty_cell_non_stack_scaled_ns": {
+          "n": 80,
+          "sum": 512901022,
+          "min": 5870726,
+          "max": 9103785,
+          "mean": 6411262.775,
+          "median": 6226042.5
+        },
+        "placed_stack_sampled_ns": {
+          "n": 80,
+          "sum": 7416400,
+          "min": 84200,
+          "max": 147800,
+          "mean": 92705.0,
+          "median": 90550.0
+        },
+        "placed_stack_scaled_ns": {
+          "n": 80,
+          "sum": 237402618,
+          "min": 2695283,
+          "max": 4731151,
+          "mean": 2967532.725,
+          "median": 2898550.5
+        },
+        "terminal_record_prologue_ops": {
+          "n": 80,
+          "sum": 2351040,
+          "min": 29388,
+          "max": 29388,
+          "mean": 29388.0,
+          "median": 29388.0
+        },
+        "terminal_record_prologue_sampled_ops": {
+          "n": 80,
+          "sum": 73440,
+          "min": 918,
+          "max": 918,
+          "mean": 918.0,
+          "median": 918.0
+        },
+        "terminal_record_prologue_sampled_ns": {
+          "n": 80,
+          "sum": 4701400,
+          "min": 50700,
+          "max": 273000,
+          "mean": 58767.5,
+          "median": 54600.0
+        },
+        "terminal_callback_scaled_ns": {
+          "n": 80,
+          "sum": 150506221,
+          "min": 1623062,
+          "max": 8739568,
+          "mean": 1881327.7625,
+          "median": 1747913.5
+        },
+        "walk_split_scaled_sum_ns": {
+          "n": 80,
+          "sum": 922810873,
+          "min": 10772262,
+          "max": 20856435,
+          "mean": 11535135.9125,
+          "median": 11071684.0
+        },
+        "traversal_control_residual_ns": {
+          "n": 80,
+          "sum": 0,
+          "min": 0,
+          "max": 0,
+          "mean": 0.0,
+          "median": 0.0
+        },
+        "split_overshoot_ns": {
+          "n": 80,
+          "sum": 720905173,
+          "min": 8356120,
+          "max": 17681735,
+          "mean": 9011314.6625,
+          "median": 8709625.0
+        }
+      }
+    },
+    {
+      "trace_path": "C:\\GitHub\\scrabble\\ai-vault-scrabble\\AI_Vault\\experiments\\M-951\\data\\20298093\\independent_sampling\\turns.jsonl",
+      "trace_seed": 20298093,
+      "eligible_midbag_count": 9,
+      "selected_index": 4,
+      "turn_index": 10,
+      "bag_count_before": 42,
+      "position_index": 2,
+      "ordinary_count": 2415,
+      "recorded_calls": 80,
+      "best_parity_ok": 80,
+      "count_parity_ok": 80,
+      "split_trustworthy_ok": 0,
+      "split_overshoot_calls": 80,
+      "metrics": {
+        "total_elapsed_ns": {
+          "n": 80,
+          "sum": 1705534400,
+          "min": 18992100,
+          "max": 29920300,
+          "mean": 21319180.0,
+          "median": 20916300.0
+        },
+        "walk_elapsed_ns": {
+          "n": 80,
+          "sum": 1695803200,
+          "min": 18892600,
+          "max": 29672700,
+          "mean": 21197540.0,
+          "median": 20805650.0
+        },
+        "dedup_key_construct_lookup_insert_ns": {
+          "n": 80,
+          "sum": 103650600,
+          "min": 1145800,
+          "max": 2310300,
+          "mean": 1295632.5,
+          "median": 1233650.0
+        },
+        "placement_scored_play_ns": {
+          "n": 80,
+          "sum": 140064200,
+          "min": 1566400,
+          "max": 2632700,
+          "mean": 1750802.5,
+          "median": 1696100.0
+        },
+        "remaining_traversal_ns": {
+          "n": 80,
+          "sum": 1452088400,
+          "min": 16113100,
+          "max": 25402800,
+          "mean": 18151105.0,
+          "median": 17902700.0
+        },
+        "walk_node_visits": {
+          "n": 80,
+          "sum": 17027120,
+          "min": 212839,
+          "max": 212839,
+          "mean": 212839.0,
+          "median": 212839.0
+        },
+        "occupied_child_lookup_ops": {
+          "n": 80,
+          "sum": 3716160,
+          "min": 46452,
+          "max": 46452,
+          "mean": 46452.0,
+          "median": 46452.0
+        },
+        "occupied_child_lookup_sampled_ops": {
+          "n": 80,
+          "sum": 116080,
+          "min": 1451,
+          "max": 1451,
+          "mean": 1451.0,
+          "median": 1451.0
+        },
+        "occupied_child_lookup_sampled_ns": {
+          "n": 80,
+          "sum": 7219000,
+          "min": 80600,
+          "max": 108100,
+          "mean": 90237.5,
+          "median": 88750.0
+        },
+        "occupied_child_lookup_scaled_ns": {
+          "n": 80,
+          "sum": 231107465,
+          "min": 2580310,
+          "max": 3460690,
+          "mean": 2888843.3125,
+          "median": 2841222.5
+        },
+        "empty_cell_process_ops": {
+          "n": 80,
+          "sum": 13218880,
+          "min": 165236,
+          "max": 165236,
+          "mean": 165236.0,
+          "median": 165236.0
+        },
+        "empty_cell_process_sampled_ops": {
+          "n": 80,
+          "sum": 413040,
+          "min": 5163,
+          "max": 5163,
+          "mean": 5163.0,
+          "median": 5163.0
+        },
+        "empty_cell_process_sampled_ns": {
+          "n": 80,
+          "sum": 167416300,
+          "min": 1997000,
+          "max": 2399500,
+          "mean": 2092703.75,
+          "median": 2068100.0
+        },
+        "empty_cell_process_scaled_ns": {
+          "n": 80,
+          "sum": 5357970084,
+          "min": 63911735,
+          "max": 76793294,
+          "mean": 66974626.05,
+          "median": 66187211.0
+        },
+        "empty_cell_non_stack_scaled_ns": {
+          "n": 80,
+          "sum": 3641099918,
+          "min": 42945998,
+          "max": 52108707,
+          "mean": 45513748.975,
+          "median": 45067854.5
+        },
+        "placed_stack_sampled_ns": {
+          "n": 80,
+          "sum": 53645700,
+          "min": 644100,
+          "max": 775200,
+          "mean": 670571.25,
+          "median": 664200.0
+        },
+        "placed_stack_scaled_ns": {
+          "n": 80,
+          "sum": 1716870166,
+          "min": 20613695,
+          "max": 24809402,
+          "mean": 21460877.075,
+          "median": 21256972.5
+        },
+        "terminal_record_prologue_ops": {
+          "n": 80,
+          "sum": 17025360,
+          "min": 212817,
+          "max": 212817,
+          "mean": 212817.0,
+          "median": 212817.0
+        },
+        "terminal_record_prologue_sampled_ops": {
+          "n": 80,
+          "sum": 532000,
+          "min": 6650,
+          "max": 6650,
+          "mean": 6650.0,
+          "median": 6650.0
+        },
+        "terminal_record_prologue_sampled_ns": {
+          "n": 80,
+          "sum": 30246900,
+          "min": 358000,
+          "max": 452000,
+          "mean": 378086.25,
+          "median": 372450.0
+        },
+        "terminal_callback_scaled_ns": {
+          "n": 80,
+          "sum": 967978084,
+          "min": 11456915,
+          "max": 14465155,
+          "mean": 12099726.05,
+          "median": 11919351.5
+        },
+        "walk_split_scaled_sum_ns": {
+          "n": 80,
+          "sum": 6557055633,
+          "min": 78227445,
+          "max": 93288605,
+          "mean": 81963195.4125,
+          "median": 80941431.0
+        },
+        "traversal_control_residual_ns": {
+          "n": 80,
+          "sum": 0,
+          "min": 0,
+          "max": 0,
+          "mean": 0.0,
+          "median": 0.0
+        },
+        "split_overshoot_ns": {
+          "n": 80,
+          "sum": 5104967233,
+          "min": 61191564,
+          "max": 68408721,
+          "mean": 63812090.4125,
+          "median": 63264034.5
+        }
+      }
+    },
+    {
+      "trace_path": "C:\\GitHub\\scrabble\\ai-vault-scrabble\\AI_Vault\\experiments\\M-951\\data\\20298094\\independent_sampling\\turns.jsonl",
+      "trace_seed": 20298094,
+      "eligible_midbag_count": 8,
+      "selected_index": 4,
+      "turn_index": 10,
+      "bag_count_before": 33,
+      "position_index": 3,
+      "ordinary_count": 277,
+      "recorded_calls": 80,
+      "best_parity_ok": 80,
+      "count_parity_ok": 80,
+      "split_trustworthy_ok": 0,
+      "split_overshoot_calls": 80,
+      "metrics": {
+        "total_elapsed_ns": {
+          "n": 80,
+          "sum": 113952900,
+          "min": 1259700,
+          "max": 2517200,
+          "mean": 1424411.25,
+          "median": 1312150.0
+        },
+        "walk_elapsed_ns": {
+          "n": 80,
+          "sum": 110278900,
+          "min": 1217400,
+          "max": 2458600,
+          "mean": 1378486.25,
+          "median": 1269100.0
+        },
+        "dedup_key_construct_lookup_insert_ns": {
+          "n": 80,
+          "sum": 11440800,
+          "min": 121200,
+          "max": 483000,
+          "mean": 143010.0,
+          "median": 130800.0
+        },
+        "placement_scored_play_ns": {
+          "n": 80,
+          "sum": 14587800,
+          "min": 155300,
+          "max": 476000,
+          "mean": 182347.5,
+          "median": 170550.0
+        },
+        "remaining_traversal_ns": {
+          "n": 80,
+          "sum": 84250300,
+          "min": 935800,
+          "max": 2070600,
+          "mean": 1053128.75,
+          "median": 977350.0
+        },
+        "walk_node_visits": {
+          "n": 80,
+          "sum": 1050400,
+          "min": 13130,
+          "max": 13130,
+          "mean": 13130.0,
+          "median": 13130.0
+        },
+        "occupied_child_lookup_ops": {
+          "n": 80,
+          "sum": 156320,
+          "min": 1954,
+          "max": 1954,
+          "mean": 1954.0,
+          "median": 1954.0
+        },
+        "occupied_child_lookup_sampled_ops": {
+          "n": 80,
+          "sum": 4880,
+          "min": 61,
+          "max": 61,
+          "mean": 61.0,
+          "median": 61.0
+        },
+        "occupied_child_lookup_sampled_ns": {
+          "n": 80,
+          "sum": 337100,
+          "min": 3200,
+          "max": 7100,
+          "mean": 4213.75,
+          "median": 4100.0
+        },
+        "occupied_child_lookup_scaled_ns": {
+          "n": 80,
+          "sum": 10798215,
+          "min": 102504,
+          "max": 227432,
+          "mean": 134977.6875,
+          "median": 131334.0
+        },
+        "empty_cell_process_ops": {
+          "n": 80,
+          "sum": 872080,
+          "min": 10901,
+          "max": 10901,
+          "mean": 10901.0,
+          "median": 10901.0
+        },
+        "empty_cell_process_sampled_ops": {
+          "n": 80,
+          "sum": 27200,
+          "min": 340,
+          "max": 340,
+          "mean": 340.0,
+          "median": 340.0
+        },
+        "empty_cell_process_sampled_ns": {
+          "n": 80,
+          "sum": 10968400,
+          "min": 128300,
+          "max": 247500,
+          "mean": 137105.0,
+          "median": 131200.0
+        },
+        "empty_cell_process_scaled_ns": {
+          "n": 80,
+          "sum": 351666220,
+          "min": 4113524,
+          "max": 7935286,
+          "mean": 4395827.75,
+          "median": 4206503.0
+        },
+        "empty_cell_non_stack_scaled_ns": {
+          "n": 80,
+          "sum": 237398126,
+          "min": 2686776,
+          "max": 5370345,
+          "mean": 2967476.575,
+          "median": 2848687.5
+        },
+        "placed_stack_sampled_ns": {
+          "n": 80,
+          "sum": 3564000,
+          "min": 40100,
+          "max": 100200,
+          "mean": 44550.0,
+          "median": 43000.0
+        },
+        "placed_stack_scaled_ns": {
+          "n": 80,
+          "sum": 114268094,
+          "min": 1285676,
+          "max": 3212588,
+          "mean": 1428351.175,
+          "median": 1378655.0
+        },
+        "terminal_record_prologue_ops": {
+          "n": 80,
+          "sum": 1048000,
+          "min": 13100,
+          "max": 13100,
+          "mean": 13100.0,
+          "median": 13100.0
+        },
+        "terminal_record_prologue_sampled_ops": {
+          "n": 80,
+          "sum": 32720,
+          "min": 409,
+          "max": 409,
+          "mean": 409.0,
+          "median": 409.0
+        },
+        "terminal_record_prologue_sampled_ns": {
+          "n": 80,
+          "sum": 1864400,
+          "min": 20200,
+          "max": 41900,
+          "mean": 23305.0,
+          "median": 22350.0
+        },
+        "terminal_callback_scaled_ns": {
+          "n": 80,
+          "sum": 59715458,
+          "min": 646992,
+          "max": 1342029,
+          "mean": 746443.225,
+          "median": 715855.5
+        },
+        "walk_split_scaled_sum_ns": {
+          "n": 80,
+          "sum": 422179893,
+          "min": 4914296,
+          "max": 9395842,
+          "mean": 5277248.6625,
+          "median": 5058483.0
+        },
+        "traversal_control_residual_ns": {
+          "n": 80,
+          "sum": 0,
+          "min": 0,
+          "max": 0,
+          "mean": 0.0,
+          "median": 0.0
+        },
+        "split_overshoot_ns": {
+          "n": 80,
+          "sum": 337929593,
+          "min": 3752208,
+          "max": 7325242,
+          "mean": 4224119.9125,
+          "median": 4077973.5
+        }
+      }
+    },
+    {
+      "trace_path": "C:\\GitHub\\scrabble\\ai-vault-scrabble\\AI_Vault\\experiments\\M-951\\data\\20298095\\independent_sampling\\turns.jsonl",
+      "trace_seed": 20298095,
+      "eligible_midbag_count": 9,
+      "selected_index": 4,
+      "turn_index": 10,
+      "bag_count_before": 47,
+      "position_index": 4,
+      "ordinary_count": 481,
+      "recorded_calls": 80,
+      "best_parity_ok": 80,
+      "count_parity_ok": 80,
+      "split_trustworthy_ok": 0,
+      "split_overshoot_calls": 80,
+      "metrics": {
+        "total_elapsed_ns": {
+          "n": 80,
+          "sum": 221681900,
+          "min": 2412300,
+          "max": 4590800,
+          "mean": 2771023.75,
+          "median": 2519450.0
+        },
+        "walk_elapsed_ns": {
+          "n": 80,
+          "sum": 218179000,
+          "min": 2373600,
+          "max": 4540500,
+          "mean": 2727237.5,
+          "median": 2478850.0
+        },
+        "dedup_key_construct_lookup_insert_ns": {
+          "n": 80,
+          "sum": 22683200,
+          "min": 237800,
+          "max": 710100,
+          "mean": 283540.0,
+          "median": 250450.0
+        },
+        "placement_scored_play_ns": {
+          "n": 80,
+          "sum": 27406300,
+          "min": 276400,
+          "max": 1188600,
+          "mean": 342578.75,
+          "median": 302150.0
+        },
+        "remaining_traversal_ns": {
+          "n": 80,
+          "sum": 168089500,
+          "min": 1839600,
+          "max": 3336700,
+          "mean": 2101118.75,
+          "median": 1930150.0
+        },
+        "walk_node_visits": {
+          "n": 80,
+          "sum": 2053600,
+          "min": 25670,
+          "max": 25670,
+          "mean": 25670.0,
+          "median": 25670.0
+        },
+        "occupied_child_lookup_ops": {
+          "n": 80,
+          "sum": 275120,
+          "min": 3439,
+          "max": 3439,
+          "mean": 3439.0,
+          "median": 3439.0
+        },
+        "occupied_child_lookup_sampled_ops": {
+          "n": 80,
+          "sum": 8560,
+          "min": 107,
+          "max": 107,
+          "mean": 107.0,
+          "median": 107.0
+        },
+        "occupied_child_lookup_sampled_ns": {
+          "n": 80,
+          "sum": 592800,
+          "min": 5100,
+          "max": 10600,
+          "mean": 7410.0,
+          "median": 7250.0
+        },
+        "occupied_child_lookup_scaled_ns": {
+          "n": 80,
+          "sum": 19052671,
+          "min": 163914,
+          "max": 340685,
+          "mean": 238158.3875,
+          "median": 233016.0
+        },
+        "empty_cell_process_ops": {
+          "n": 80,
+          "sum": 1770560,
+          "min": 22132,
+          "max": 22132,
+          "mean": 22132.0,
+          "median": 22132.0
+        },
+        "empty_cell_process_sampled_ops": {
+          "n": 80,
+          "sum": 55280,
+          "min": 691,
+          "max": 691,
+          "mean": 691.0,
+          "median": 691.0
+        },
+        "empty_cell_process_sampled_ns": {
+          "n": 80,
+          "sum": 20789200,
+          "min": 241300,
+          "max": 393100,
+          "mean": 259865.0,
+          "median": 249200.0
+        },
+        "empty_cell_process_scaled_ns": {
+          "n": 80,
+          "sum": 665856075,
+          "min": 7728584,
+          "max": 12590577,
+          "mean": 8323200.9375,
+          "median": 7981612.0
+        },
+        "empty_cell_non_stack_scaled_ns": {
+          "n": 80,
+          "sum": 456777576,
+          "min": 5163066,
+          "max": 9733596,
+          "mean": 5709719.7,
+          "median": 5496166.0
+        },
+        "placed_stack_sampled_ns": {
+          "n": 80,
+          "sum": 6527800,
+          "min": 72800,
+          "max": 132300,
+          "mean": 81597.5,
+          "median": 79250.0
+        },
+        "placed_stack_scaled_ns": {
+          "n": 80,
+          "sum": 209078499,
+          "min": 2331707,
+          "max": 4237429,
+          "mean": 2613481.2375,
+          "median": 2538293.5
+        },
+        "terminal_record_prologue_ops": {
+          "n": 80,
+          "sum": 2051360,
+          "min": 25642,
+          "max": 25642,
+          "mean": 25642.0,
+          "median": 25642.0
+        },
+        "terminal_record_prologue_sampled_ops": {
+          "n": 80,
+          "sum": 64080,
+          "min": 801,
+          "max": 801,
+          "mean": 801.0,
+          "median": 801.0
+        },
+        "terminal_record_prologue_sampled_ns": {
+          "n": 80,
+          "sum": 3906400,
+          "min": 43500,
+          "max": 111700,
+          "mean": 48830.0,
+          "median": 46700.0
+        },
+        "terminal_callback_scaled_ns": {
+          "n": 80,
+          "sum": 125053536,
+          "min": 1392543,
+          "max": 3575794,
+          "mean": 1563169.2,
+          "median": 1494983.0
+        },
+        "walk_split_scaled_sum_ns": {
+          "n": 80,
+          "sum": 809962282,
+          "min": 9429468,
+          "max": 15124117,
+          "mean": 10124528.525,
+          "median": 9701627.0
+        },
+        "traversal_control_residual_ns": {
+          "n": 80,
+          "sum": 0,
+          "min": 0,
+          "max": 0,
+          "mean": 0.0,
+          "median": 0.0
+        },
+        "split_overshoot_ns": {
+          "n": 80,
+          "sum": 641872782,
+          "min": 7491595,
+          "max": 12318017,
+          "mean": 8023409.775,
+          "median": 7759408.5
+        }
+      }
+    },
+    {
+      "trace_path": "C:\\GitHub\\scrabble\\ai-vault-scrabble\\AI_Vault\\experiments\\M-951\\data\\20298096\\independent_sampling\\turns.jsonl",
+      "trace_seed": 20298096,
+      "eligible_midbag_count": 8,
+      "selected_index": 4,
+      "turn_index": 10,
+      "bag_count_before": 35,
+      "position_index": 5,
+      "ordinary_count": 510,
+      "recorded_calls": 80,
+      "best_parity_ok": 80,
+      "count_parity_ok": 80,
+      "split_trustworthy_ok": 0,
+      "split_overshoot_calls": 80,
+      "metrics": {
+        "total_elapsed_ns": {
+          "n": 80,
+          "sum": 184738300,
+          "min": 1996800,
+          "max": 4795300,
+          "mean": 2309228.75,
+          "median": 2104400.0
+        },
+        "walk_elapsed_ns": {
+          "n": 80,
+          "sum": 180824300,
+          "min": 1955200,
+          "max": 4679300,
+          "mean": 2260303.75,
+          "median": 2062100.0
+        },
+        "dedup_key_construct_lookup_insert_ns": {
+          "n": 80,
+          "sum": 20357100,
+          "min": 215900,
+          "max": 619300,
+          "mean": 254463.75,
+          "median": 225100.0
+        },
+        "placement_scored_play_ns": {
+          "n": 80,
+          "sum": 26884600,
+          "min": 285400,
+          "max": 705300,
+          "mean": 336057.5,
+          "median": 304650.0
+        },
+        "remaining_traversal_ns": {
+          "n": 80,
+          "sum": 133582600,
+          "min": 1441200,
+          "max": 3354700,
+          "mean": 1669782.5,
+          "median": 1532450.0
+        },
+        "walk_node_visits": {
+          "n": 80,
+          "sum": 1502000,
+          "min": 18775,
+          "max": 18775,
+          "mean": 18775.0,
+          "median": 18775.0
+        },
+        "occupied_child_lookup_ops": {
+          "n": 80,
+          "sum": 264160,
+          "min": 3302,
+          "max": 3302,
+          "mean": 3302.0,
+          "median": 3302.0
+        },
+        "occupied_child_lookup_sampled_ops": {
+          "n": 80,
+          "sum": 8240,
+          "min": 103,
+          "max": 103,
+          "mean": 103.0,
+          "median": 103.0
+        },
+        "occupied_child_lookup_sampled_ns": {
+          "n": 80,
+          "sum": 538000,
+          "min": 5400,
+          "max": 10300,
+          "mean": 6725.0,
+          "median": 6500.0
+        },
+        "occupied_child_lookup_scaled_ns": {
+          "n": 80,
+          "sum": 17247295,
+          "min": 173114,
+          "max": 330200,
+          "mean": 215591.1875,
+          "median": 208378.0
+        },
+        "empty_cell_process_ops": {
+          "n": 80,
+          "sum": 1232800,
+          "min": 15410,
+          "max": 15410,
+          "mean": 15410.0,
+          "median": 15410.0
+        },
+        "empty_cell_process_sampled_ops": {
+          "n": 80,
+          "sum": 38480,
+          "min": 481,
+          "max": 481,
+          "mean": 481.0,
+          "median": 481.0
+        },
+        "empty_cell_process_sampled_ns": {
+          "n": 80,
+          "sum": 14634600,
+          "min": 167200,
+          "max": 358600,
+          "mean": 182932.5,
+          "median": 170900.0
+        },
+        "empty_cell_process_scaled_ns": {
+          "n": 80,
+          "sum": 468854815,
+          "min": 5356656,
+          "max": 11488619,
+          "mean": 5860685.1875,
+          "median": 5475195.0
+        },
+        "empty_cell_non_stack_scaled_ns": {
+          "n": 80,
+          "sum": 324356469,
+          "min": 3543339,
+          "max": 8877570,
+          "mean": 4054455.8625,
+          "median": 3765999.0
+        },
+        "placed_stack_sampled_ns": {
+          "n": 80,
+          "sum": 4510300,
+          "min": 49700,
+          "max": 96800,
+          "mean": 56378.75,
+          "median": 54250.0
+        },
+        "placed_stack_scaled_ns": {
+          "n": 80,
+          "sum": 144498346,
+          "min": 1592259,
+          "max": 3101222,
+          "mean": 1806229.325,
+          "median": 1738030.0
+        },
+        "terminal_record_prologue_ops": {
+          "n": 80,
+          "sum": 1499600,
+          "min": 18745,
+          "max": 18745,
+          "mean": 18745.0,
+          "median": 18745.0
+        },
+        "terminal_record_prologue_sampled_ops": {
+          "n": 80,
+          "sum": 46800,
+          "min": 585,
+          "max": 585,
+          "mean": 585.0,
+          "median": 585.0
+        },
+        "terminal_record_prologue_sampled_ns": {
+          "n": 80,
+          "sum": 3087500,
+          "min": 32900,
+          "max": 123700,
+          "mean": 38593.75,
+          "median": 36500.0
+        },
+        "terminal_callback_scaled_ns": {
+          "n": 80,
+          "sum": 98931902,
+          "min": 1054205,
+          "max": 3963686,
+          "mean": 1236648.775,
+          "median": 1169559.0
+        },
+        "walk_split_scaled_sum_ns": {
+          "n": 80,
+          "sum": 585034012,
+          "min": 6641675,
+          "max": 13593986,
+          "mean": 7312925.15,
+          "median": 6843528.5
+        },
+        "traversal_control_residual_ns": {
+          "n": 80,
+          "sum": 0,
+          "min": 0,
+          "max": 0,
+          "mean": 0.0,
+          "median": 0.0
+        },
+        "split_overshoot_ns": {
+          "n": 80,
+          "sum": 451451412,
+          "min": 4552474,
+          "max": 10363148,
+          "mean": 5643142.65,
+          "median": 5322084.0
+        }
+      }
+    },
+    {
+      "trace_path": "C:\\GitHub\\scrabble\\ai-vault-scrabble\\AI_Vault\\experiments\\M-951\\data\\20298097\\independent_sampling\\turns.jsonl",
+      "trace_seed": 20298097,
+      "eligible_midbag_count": 9,
+      "selected_index": 4,
+      "turn_index": 10,
+      "bag_count_before": 40,
+      "position_index": 6,
+      "ordinary_count": 1480,
+      "recorded_calls": 80,
+      "best_parity_ok": 80,
+      "count_parity_ok": 80,
+      "split_trustworthy_ok": 0,
+      "split_overshoot_calls": 80,
+      "metrics": {
+        "total_elapsed_ns": {
+          "n": 80,
+          "sum": 325603800,
+          "min": 3561500,
+          "max": 8056700,
+          "mean": 4070047.5,
+          "median": 3762550.0
+        },
+        "walk_elapsed_ns": {
+          "n": 80,
+          "sum": 319218400,
+          "min": 3490400,
+          "max": 7942600,
+          "mean": 3990230.0,
+          "median": 3678450.0
+        },
+        "dedup_key_construct_lookup_insert_ns": {
+          "n": 80,
+          "sum": 59328900,
+          "min": 645200,
+          "max": 1491200,
+          "mean": 741611.25,
+          "median": 674950.0
+        },
+        "placement_scored_play_ns": {
+          "n": 80,
+          "sum": 79649000,
+          "min": 855700,
+          "max": 3183300,
+          "mean": 995612.5,
+          "median": 889350.0
+        },
+        "remaining_traversal_ns": {
+          "n": 80,
+          "sum": 180240500,
+          "min": 1977700,
+          "max": 3268100,
+          "mean": 2253006.25,
+          "median": 2123000.0
+        },
+        "walk_node_visits": {
+          "n": 80,
+          "sum": 1453280,
+          "min": 18166,
+          "max": 18166,
+          "mean": 18166.0,
+          "median": 18166.0
+        },
+        "occupied_child_lookup_ops": {
+          "n": 80,
+          "sum": 469680,
+          "min": 5871,
+          "max": 5871,
+          "mean": 5871.0,
+          "median": 5871.0
+        },
+        "occupied_child_lookup_sampled_ops": {
+          "n": 80,
+          "sum": 14640,
+          "min": 183,
+          "max": 183,
+          "mean": 183.0,
+          "median": 183.0
+        },
+        "occupied_child_lookup_sampled_ns": {
+          "n": 80,
+          "sum": 989700,
+          "min": 9900,
+          "max": 22300,
+          "mean": 12371.25,
+          "median": 11800.0
+        },
+        "occupied_child_lookup_scaled_ns": {
+          "n": 80,
+          "sum": 31751482,
+          "min": 317611,
+          "max": 715427,
+          "mean": 396893.525,
+          "median": 378567.0
+        },
+        "empty_cell_process_ops": {
+          "n": 80,
+          "sum": 977920,
+          "min": 12224,
+          "max": 12224,
+          "mean": 12224.0,
+          "median": 12224.0
+        },
+        "empty_cell_process_sampled_ops": {
+          "n": 80,
+          "sum": 30560,
+          "min": 382,
+          "max": 382,
+          "mean": 382.0,
+          "median": 382.0
+        },
+        "empty_cell_process_sampled_ns": {
+          "n": 80,
+          "sum": 12594100,
+          "min": 146400,
+          "max": 252400,
+          "mean": 157426.25,
+          "median": 151400.0
+        },
+        "empty_cell_process_scaled_ns": {
+          "n": 80,
+          "sum": 403011200,
+          "min": 4684800,
+          "max": 8076800,
+          "mean": 5037640.0,
+          "median": 4844800.0
+        },
+        "empty_cell_non_stack_scaled_ns": {
+          "n": 80,
+          "sum": 279628800,
+          "min": 3094400,
+          "max": 6144000,
+          "mean": 3495360.0,
+          "median": 3358400.0
+        },
+        "placed_stack_sampled_ns": {
+          "n": 80,
+          "sum": 3855700,
+          "min": 43100,
+          "max": 65600,
+          "mean": 48196.25,
+          "median": 47000.0
+        },
+        "placed_stack_scaled_ns": {
+          "n": 80,
+          "sum": 123382400,
+          "min": 1379200,
+          "max": 2099200,
+          "mean": 1542280.0,
+          "median": 1504000.0
+        },
+        "terminal_record_prologue_ops": {
+          "n": 80,
+          "sum": 1450880,
+          "min": 18136,
+          "max": 18136,
+          "mean": 18136.0,
+          "median": 18136.0
+        },
+        "terminal_record_prologue_sampled_ops": {
+          "n": 80,
+          "sum": 45280,
+          "min": 566,
+          "max": 566,
+          "mean": 566.0,
+          "median": 566.0
+        },
+        "terminal_record_prologue_sampled_ns": {
+          "n": 80,
+          "sum": 3826200,
+          "min": 41600,
+          "max": 105400,
+          "mean": 47827.5,
+          "median": 45800.0
+        },
+        "terminal_callback_scaled_ns": {
+          "n": 80,
+          "sum": 122600606,
+          "min": 1332963,
+          "max": 3377269,
+          "mean": 1532507.575,
+          "median": 1467542.0
+        },
+        "walk_split_scaled_sum_ns": {
+          "n": 80,
+          "sum": 557363288,
+          "min": 6437930,
+          "max": 10573618,
+          "mean": 6967041.1,
+          "median": 6706939.0
+        },
+        "traversal_control_residual_ns": {
+          "n": 80,
+          "sum": 0,
+          "min": 0,
+          "max": 0,
+          "mean": 0.0,
+          "median": 0.0
+        },
+        "split_overshoot_ns": {
+          "n": 80,
+          "sum": 377122788,
+          "min": 4197985,
+          "max": 7347918,
+          "mean": 4714034.85,
+          "median": 4558142.5
+        }
+      }
+    },
+    {
+      "trace_path": "C:\\GitHub\\scrabble\\ai-vault-scrabble\\AI_Vault\\experiments\\M-951\\data\\20298098\\independent_sampling\\turns.jsonl",
+      "trace_seed": 20298098,
+      "eligible_midbag_count": 9,
+      "selected_index": 4,
+      "turn_index": 10,
+      "bag_count_before": 43,
+      "position_index": 7,
+      "ordinary_count": 433,
+      "recorded_calls": 80,
+      "best_parity_ok": 80,
+      "count_parity_ok": 80,
+      "split_trustworthy_ok": 0,
+      "split_overshoot_calls": 80,
+      "metrics": {
+        "total_elapsed_ns": {
+          "n": 80,
+          "sum": 195694400,
+          "min": 2206700,
+          "max": 3343400,
+          "mean": 2446180.0,
+          "median": 2323250.0
+        },
+        "walk_elapsed_ns": {
+          "n": 80,
+          "sum": 192303300,
+          "min": 2168700,
+          "max": 3283000,
+          "mean": 2403791.25,
+          "median": 2284150.0
+        },
+        "dedup_key_construct_lookup_insert_ns": {
+          "n": 80,
+          "sum": 16579300,
+          "min": 180400,
+          "max": 328300,
+          "mean": 207241.25,
+          "median": 195600.0
+        },
+        "placement_scored_play_ns": {
+          "n": 80,
+          "sum": 24105700,
+          "min": 263000,
+          "max": 505500,
+          "mean": 301321.25,
+          "median": 284850.0
+        },
+        "remaining_traversal_ns": {
+          "n": 80,
+          "sum": 151618300,
+          "min": 1714100,
+          "max": 2612100,
+          "mean": 1895228.75,
+          "median": 1807400.0
+        },
+        "walk_node_visits": {
+          "n": 80,
+          "sum": 1972960,
+          "min": 24662,
+          "max": 24662,
+          "mean": 24662.0,
+          "median": 24662.0
+        },
+        "occupied_child_lookup_ops": {
+          "n": 80,
+          "sum": 324640,
+          "min": 4058,
+          "max": 4058,
+          "mean": 4058.0,
+          "median": 4058.0
+        },
+        "occupied_child_lookup_sampled_ops": {
+          "n": 80,
+          "sum": 10080,
+          "min": 126,
+          "max": 126,
+          "mean": 126.0,
+          "median": 126.0
+        },
+        "occupied_child_lookup_sampled_ns": {
+          "n": 80,
+          "sum": 697500,
+          "min": 7400,
+          "max": 17400,
+          "mean": 8718.75,
+          "median": 8500.0
+        },
+        "occupied_child_lookup_scaled_ns": {
+          "n": 80,
+          "sum": 22463886,
+          "min": 238326,
+          "max": 560390,
+          "mean": 280798.575,
+          "median": 273753.0
+        },
+        "empty_cell_process_ops": {
+          "n": 80,
+          "sum": 1615680,
+          "min": 20196,
+          "max": 20196,
+          "mean": 20196.0,
+          "median": 20196.0
+        },
+        "empty_cell_process_sampled_ops": {
+          "n": 80,
+          "sum": 50480,
+          "min": 631,
+          "max": 631,
+          "mean": 631.0,
+          "median": 631.0
+        },
+        "empty_cell_process_sampled_ns": {
+          "n": 80,
+          "sum": 19556700,
+          "min": 233900,
+          "max": 330800,
+          "mean": 244458.75,
+          "median": 239350.0
+        },
+        "empty_cell_process_scaled_ns": {
+          "n": 80,
+          "sum": 625938334,
+          "min": 7486282,
+          "max": 10587696,
+          "mean": 7824229.175,
+          "median": 7660716.5
+        },
+        "empty_cell_non_stack_scaled_ns": {
+          "n": 80,
+          "sum": 425351444,
+          "min": 4823355,
+          "max": 7159818,
+          "mean": 5316893.05,
+          "median": 5226635.0
+        },
+        "placed_stack_sampled_ns": {
+          "n": 80,
+          "sum": 6267100,
+          "min": 72100,
+          "max": 107400,
+          "mean": 78338.75,
+          "median": 77250.0
+        },
+        "placed_stack_scaled_ns": {
+          "n": 80,
+          "sum": 200586890,
+          "min": 2307657,
+          "max": 3437480,
+          "mean": 2507336.125,
+          "median": 2472489.5
+        },
+        "terminal_record_prologue_ops": {
+          "n": 80,
+          "sum": 1970880,
+          "min": 24636,
+          "max": 24636,
+          "mean": 24636.0,
+          "median": 24636.0
+        },
+        "terminal_record_prologue_sampled_ops": {
+          "n": 80,
+          "sum": 61520,
+          "min": 769,
+          "max": 769,
+          "mean": 769.0,
+          "median": 769.0
+        },
+        "terminal_record_prologue_sampled_ns": {
+          "n": 80,
+          "sum": 3739000,
+          "min": 42200,
+          "max": 64900,
+          "mean": 46737.5,
+          "median": 46200.0
+        },
+        "terminal_callback_scaled_ns": {
+          "n": 80,
+          "sum": 119784101,
+          "min": 1351936,
+          "max": 2079163,
+          "mean": 1497301.2625,
+          "median": 1480081.5
+        },
+        "walk_split_scaled_sum_ns": {
+          "n": 80,
+          "sum": 768186321,
+          "min": 9140737,
+          "max": 12905882,
+          "mean": 9602329.0125,
+          "median": 9408188.0
+        },
+        "traversal_control_residual_ns": {
+          "n": 80,
+          "sum": 0,
+          "min": 0,
+          "max": 0,
+          "mean": 0.0,
+          "median": 0.0
+        },
+        "split_overshoot_ns": {
+          "n": 80,
+          "sum": 616568021,
+          "min": 7361837,
+          "max": 10293782,
+          "mean": 7707100.2625,
+          "median": 7569214.5
+        }
+      }
+    },
+    {
+      "trace_path": "C:\\GitHub\\scrabble\\ai-vault-scrabble\\AI_Vault\\experiments\\M-951\\data\\20298099\\independent_sampling\\turns.jsonl",
+      "trace_seed": 20298099,
+      "eligible_midbag_count": 8,
+      "selected_index": 4,
+      "turn_index": 10,
+      "bag_count_before": 41,
+      "position_index": 8,
+      "ordinary_count": 552,
+      "recorded_calls": 80,
+      "best_parity_ok": 80,
+      "count_parity_ok": 80,
+      "split_trustworthy_ok": 0,
+      "split_overshoot_calls": 80,
+      "metrics": {
+        "total_elapsed_ns": {
+          "n": 80,
+          "sum": 167382900,
+          "min": 1865200,
+          "max": 3621000,
+          "mean": 2092286.25,
+          "median": 1924850.0
+        },
+        "walk_elapsed_ns": {
+          "n": 80,
+          "sum": 163410600,
+          "min": 1820400,
+          "max": 3564000,
+          "mean": 2042632.5,
+          "median": 1877750.0
+        },
+        "dedup_key_construct_lookup_insert_ns": {
+          "n": 80,
+          "sum": 23712200,
+          "min": 261400,
+          "max": 561400,
+          "mean": 296402.5,
+          "median": 272200.0
+        },
+        "placement_scored_play_ns": {
+          "n": 80,
+          "sum": 33606900,
+          "min": 353700,
+          "max": 1111900,
+          "mean": 420086.25,
+          "median": 376600.0
+        },
+        "remaining_traversal_ns": {
+          "n": 80,
+          "sum": 106091500,
+          "min": 1185800,
+          "max": 2453900,
+          "mean": 1326143.75,
+          "median": 1231350.0
+        },
+        "walk_node_visits": {
+          "n": 80,
+          "sum": 1185200,
+          "min": 14815,
+          "max": 14815,
+          "mean": 14815.0,
+          "median": 14815.0
+        },
+        "occupied_child_lookup_ops": {
+          "n": 80,
+          "sum": 212160,
+          "min": 2652,
+          "max": 2652,
+          "mean": 2652.0,
+          "median": 2652.0
+        },
+        "occupied_child_lookup_sampled_ops": {
+          "n": 80,
+          "sum": 6560,
+          "min": 82,
+          "max": 82,
+          "mean": 82.0,
+          "median": 82.0
+        },
+        "occupied_child_lookup_sampled_ns": {
+          "n": 80,
+          "sum": 505600,
+          "min": 4800,
+          "max": 20700,
+          "mean": 6320.0,
+          "median": 6100.0
+        },
+        "occupied_child_lookup_scaled_ns": {
+          "n": 80,
+          "sum": 16351804,
+          "min": 155239,
+          "max": 669468,
+          "mean": 204397.55,
+          "median": 197282.0
+        },
+        "empty_cell_process_ops": {
+          "n": 80,
+          "sum": 946720,
+          "min": 11834,
+          "max": 11834,
+          "mean": 11834.0,
+          "median": 11834.0
+        },
+        "empty_cell_process_sampled_ops": {
+          "n": 80,
+          "sum": 29520,
+          "min": 369,
+          "max": 369,
+          "mean": 369.0,
+          "median": 369.0
+        },
+        "empty_cell_process_sampled_ns": {
+          "n": 80,
+          "sum": 11543000,
+          "min": 133000,
+          "max": 447600,
+          "mean": 144287.5,
+          "median": 136850.0
+        },
+        "empty_cell_process_scaled_ns": {
+          "n": 80,
+          "sum": 370189290,
+          "min": 4265371,
+          "max": 14354738,
+          "mean": 4627366.125,
+          "median": 4388842.5
+        },
+        "empty_cell_non_stack_scaled_ns": {
+          "n": 80,
+          "sum": 256589342,
+          "min": 2777302,
+          "max": 12334299,
+          "mean": 3207366.775,
+          "median": 3000191.5
+        },
+        "placed_stack_sampled_ns": {
+          "n": 80,
+          "sum": 3542200,
+          "min": 38700,
+          "max": 63000,
+          "mean": 44277.5,
+          "median": 43850.0
+        },
+        "placed_stack_scaled_ns": {
+          "n": 80,
+          "sum": 113599948,
+          "min": 1241126,
+          "max": 2020439,
+          "mean": 1419999.35,
+          "median": 1406289.5
+        },
+        "terminal_record_prologue_ops": {
+          "n": 80,
+          "sum": 1183200,
+          "min": 14790,
+          "max": 14790,
+          "mean": 14790.0,
+          "median": 14790.0
+        },
+        "terminal_record_prologue_sampled_ops": {
+          "n": 80,
+          "sum": 36960,
+          "min": 462,
+          "max": 462,
+          "mean": 462.0,
+          "median": 462.0
+        },
+        "terminal_record_prologue_sampled_ns": {
+          "n": 80,
+          "sum": 2401500,
+          "min": 25900,
+          "max": 41800,
+          "mean": 30018.75,
+          "median": 29450.0
+        },
+        "terminal_callback_scaled_ns": {
+          "n": 80,
+          "sum": 76879148,
+          "min": 829136,
+          "max": 1338142,
+          "mean": 960989.35,
+          "median": 942782.0
+        },
+        "walk_split_scaled_sum_ns": {
+          "n": 80,
+          "sum": 463420242,
+          "min": 5323769,
+          "max": 15945143,
+          "mean": 5792753.025,
+          "median": 5520878.5
+        },
+        "traversal_control_residual_ns": {
+          "n": 80,
+          "sum": 0,
+          "min": 0,
+          "max": 0,
+          "mean": 0.0,
+          "median": 0.0
+        },
+        "split_overshoot_ns": {
+          "n": 80,
+          "sum": 357328742,
+          "min": 3693709,
+          "max": 13858343,
+          "mean": 4466609.275,
+          "median": 4280960.5
+        }
+      }
+    },
+    {
+      "trace_path": "C:\\GitHub\\scrabble\\ai-vault-scrabble\\AI_Vault\\experiments\\M-951\\data\\20298100\\independent_sampling\\turns.jsonl",
+      "trace_seed": 20298100,
+      "eligible_midbag_count": 8,
+      "selected_index": 4,
+      "turn_index": 10,
+      "bag_count_before": 37,
+      "position_index": 9,
+      "ordinary_count": 443,
+      "recorded_calls": 80,
+      "best_parity_ok": 80,
+      "count_parity_ok": 80,
+      "split_trustworthy_ok": 0,
+      "split_overshoot_calls": 80,
+      "metrics": {
+        "total_elapsed_ns": {
+          "n": 80,
+          "sum": 89248700,
+          "min": 1013500,
+          "max": 1838600,
+          "mean": 1115608.75,
+          "median": 1060450.0
+        },
+        "walk_elapsed_ns": {
+          "n": 80,
+          "sum": 85631300,
+          "min": 974500,
+          "max": 1660800,
+          "mean": 1070391.25,
+          "median": 1021550.0
+        },
+        "dedup_key_construct_lookup_insert_ns": {
+          "n": 80,
+          "sum": 14883700,
+          "min": 166000,
+          "max": 288000,
+          "mean": 186046.25,
+          "median": 176200.0
+        },
+        "placement_scored_play_ns": {
+          "n": 80,
+          "sum": 22571100,
+          "min": 248500,
+          "max": 476900,
+          "mean": 282138.75,
+          "median": 266500.0
+        },
+        "remaining_traversal_ns": {
+          "n": 80,
+          "sum": 48176500,
+          "min": 547200,
+          "max": 928800,
+          "mean": 602206.25,
+          "median": 576700.0
+        },
+        "walk_node_visits": {
+          "n": 80,
+          "sum": 374960,
+          "min": 4687,
+          "max": 4687,
+          "mean": 4687.0,
+          "median": 4687.0
+        },
+        "occupied_child_lookup_ops": {
+          "n": 80,
+          "sum": 90960,
+          "min": 1137,
+          "max": 1137,
+          "mean": 1137.0,
+          "median": 1137.0
+        },
+        "occupied_child_lookup_sampled_ops": {
+          "n": 80,
+          "sum": 2800,
+          "min": 35,
+          "max": 35,
+          "mean": 35.0,
+          "median": 35.0
+        },
+        "occupied_child_lookup_sampled_ns": {
+          "n": 80,
+          "sum": 214900,
+          "min": 1600,
+          "max": 4200,
+          "mean": 2686.25,
+          "median": 2700.0
+        },
+        "occupied_child_lookup_scaled_ns": {
+          "n": 80,
+          "sum": 6981148,
+          "min": 51977,
+          "max": 136440,
+          "mean": 87264.35,
+          "median": 87711.0
+        },
+        "empty_cell_process_ops": {
+          "n": 80,
+          "sum": 279120,
+          "min": 3489,
+          "max": 3489,
+          "mean": 3489.0,
+          "median": 3489.0
+        },
+        "empty_cell_process_sampled_ops": {
+          "n": 80,
+          "sum": 8720,
+          "min": 109,
+          "max": 109,
+          "mean": 109.0,
+          "median": 109.0
+        },
+        "empty_cell_process_sampled_ns": {
+          "n": 80,
+          "sum": 3395600,
+          "min": 39500,
+          "max": 82100,
+          "mean": 42445.0,
+          "median": 41300.0
+        },
+        "empty_cell_process_scaled_ns": {
+          "n": 80,
+          "sum": 108690312,
+          "min": 1264362,
+          "max": 2627953,
+          "mean": 1358628.9,
+          "median": 1321978.0
+        },
+        "empty_cell_non_stack_scaled_ns": {
+          "n": 80,
+          "sum": 75640878,
+          "min": 816233,
+          "max": 2070994,
+          "mean": 945510.975,
+          "median": 921864.5
+        },
+        "placed_stack_sampled_ns": {
+          "n": 80,
+          "sum": 1032500,
+          "min": 11200,
+          "max": 17400,
+          "mean": 12906.25,
+          "median": 12900.0
+        },
+        "placed_stack_scaled_ns": {
+          "n": 80,
+          "sum": 33049434,
+          "min": 358502,
+          "max": 556959,
+          "mean": 413117.925,
+          "median": 412918.0
+        },
+        "terminal_record_prologue_ops": {
+          "n": 80,
+          "sum": 372720,
+          "min": 4659,
+          "max": 4659,
+          "mean": 4659.0,
+          "median": 4659.0
+        },
+        "terminal_record_prologue_sampled_ops": {
+          "n": 80,
+          "sum": 11600,
+          "min": 145,
+          "max": 145,
+          "mean": 145.0,
+          "median": 145.0
+        },
+        "terminal_record_prologue_sampled_ns": {
+          "n": 80,
+          "sum": 1149100,
+          "min": 11600,
+          "max": 59900,
+          "mean": 14363.75,
+          "median": 13600.0
+        },
+        "terminal_callback_scaled_ns": {
+          "n": 80,
+          "sum": 36921731,
+          "min": 372720,
+          "max": 1924648,
+          "mean": 461521.6375,
+          "median": 436982.0
+        },
+        "walk_split_scaled_sum_ns": {
+          "n": 80,
+          "sum": 152593191,
+          "min": 1727899,
+          "max": 3331041,
+          "mean": 1907414.8875,
+          "median": 1851317.5
+        },
+        "traversal_control_residual_ns": {
+          "n": 80,
+          "sum": 0,
+          "min": 0,
+          "max": 0,
+          "mean": 0.0,
+          "median": 0.0
+        },
+        "split_overshoot_ns": {
+          "n": 80,
+          "sum": 104416691,
+          "min": 1159297,
+          "max": 2677341,
+          "mean": 1305208.6375,
+          "median": 1273552.5
+        }
+      }
+    },
+    {
+      "trace_path": "C:\\GitHub\\scrabble\\ai-vault-scrabble\\AI_Vault\\experiments\\M-951\\data\\20298101\\independent_sampling\\turns.jsonl",
+      "trace_seed": 20298101,
+      "eligible_midbag_count": 11,
+      "selected_index": 5,
+      "turn_index": 12,
+      "bag_count_before": 37,
+      "position_index": 10,
+      "ordinary_count": 18,
+      "recorded_calls": 80,
+      "best_parity_ok": 80,
+      "count_parity_ok": 80,
+      "split_trustworthy_ok": 0,
+      "split_overshoot_calls": 80,
+      "metrics": {
+        "total_elapsed_ns": {
+          "n": 80,
+          "sum": 18069300,
+          "min": 194000,
+          "max": 660900,
+          "mean": 225866.25,
+          "median": 204200.0
+        },
+        "walk_elapsed_ns": {
+          "n": 80,
+          "sum": 15982500,
+          "min": 171200,
+          "max": 625600,
+          "mean": 199781.25,
+          "median": 180200.0
+        },
+        "dedup_key_construct_lookup_insert_ns": {
+          "n": 80,
+          "sum": 605200,
+          "min": 5700,
+          "max": 16900,
+          "mean": 7565.0,
+          "median": 6900.0
+        },
+        "placement_scored_play_ns": {
+          "n": 80,
+          "sum": 844400,
+          "min": 8100,
+          "max": 99900,
+          "mean": 10555.0,
+          "median": 8700.0
+        },
+        "remaining_traversal_ns": {
+          "n": 80,
+          "sum": 14532900,
+          "min": 156400,
+          "max": 593600,
+          "mean": 181661.25,
+          "median": 164750.0
+        },
+        "walk_node_visits": {
+          "n": 80,
+          "sum": 194640,
+          "min": 2433,
+          "max": 2433,
+          "mean": 2433.0,
+          "median": 2433.0
+        },
+        "occupied_child_lookup_ops": {
+          "n": 80,
+          "sum": 26800,
+          "min": 335,
+          "max": 335,
+          "mean": 335.0,
+          "median": 335.0
+        },
+        "occupied_child_lookup_sampled_ops": {
+          "n": 80,
+          "sum": 800,
+          "min": 10,
+          "max": 10,
+          "mean": 10.0,
+          "median": 10.0
+        },
+        "occupied_child_lookup_sampled_ns": {
+          "n": 80,
+          "sum": 68600,
+          "min": 400,
+          "max": 2100,
+          "mean": 857.5,
+          "median": 800.0
+        },
+        "occupied_child_lookup_scaled_ns": {
+          "n": 80,
+          "sum": 2298100,
+          "min": 13400,
+          "max": 70350,
+          "mean": 28726.25,
+          "median": 26800.0
+        },
+        "empty_cell_process_ops": {
+          "n": 80,
+          "sum": 166560,
+          "min": 2082,
+          "max": 2082,
+          "mean": 2082.0,
+          "median": 2082.0
+        },
+        "empty_cell_process_sampled_ops": {
+          "n": 80,
+          "sum": 5200,
+          "min": 65,
+          "max": 65,
+          "mean": 65.0,
+          "median": 65.0
+        },
+        "empty_cell_process_sampled_ns": {
+          "n": 80,
+          "sum": 1595400,
+          "min": 17800,
+          "max": 36800,
+          "mean": 19942.5,
+          "median": 19450.0
+        },
+        "empty_cell_process_scaled_ns": {
+          "n": 80,
+          "sum": 51101853,
+          "min": 570147,
+          "max": 1178732,
+          "mean": 638773.1625,
+          "median": 622998.0
+        },
+        "empty_cell_non_stack_scaled_ns": {
+          "n": 80,
+          "sum": 35080102,
+          "min": 352338,
+          "max": 816785,
+          "mean": 438501.275,
+          "median": 429212.5
+        },
+        "placed_stack_sampled_ns": {
+          "n": 80,
+          "sum": 500200,
+          "min": 5000,
+          "max": 11300,
+          "mean": 6252.5,
+          "median": 6150.0
+        },
+        "placed_stack_scaled_ns": {
+          "n": 80,
+          "sum": 16021751,
+          "min": 160153,
+          "max": 361947,
+          "mean": 200271.8875,
+          "median": 196988.5
+        },
+        "terminal_record_prologue_ops": {
+          "n": 80,
+          "sum": 192640,
+          "min": 2408,
+          "max": 2408,
+          "mean": 2408.0,
+          "median": 2408.0
+        },
+        "terminal_record_prologue_sampled_ops": {
+          "n": 80,
+          "sum": 6000,
+          "min": 75,
+          "max": 75,
+          "mean": 75.0,
+          "median": 75.0
+        },
+        "terminal_record_prologue_sampled_ns": {
+          "n": 80,
+          "sum": 346300,
+          "min": 2200,
+          "max": 47000,
+          "mean": 4328.75,
+          "median": 3800.0
+        },
+        "terminal_callback_scaled_ns": {
+          "n": 80,
+          "sum": 11118513,
+          "min": 70634,
+          "max": 1509013,
+          "mean": 138981.4125,
+          "median": 122005.0
+        },
+        "walk_split_scaled_sum_ns": {
+          "n": 80,
+          "sum": 64518466,
+          "min": 686506,
+          "max": 2221124,
+          "mean": 806480.825,
+          "median": 770143.0
+        },
+        "traversal_control_residual_ns": {
+          "n": 80,
+          "sum": 0,
+          "min": 0,
+          "max": 0,
+          "mean": 0.0,
+          "median": 0.0
+        },
+        "split_overshoot_ns": {
+          "n": 80,
+          "sum": 49985566,
+          "min": 335082,
+          "max": 1988324,
+          "mean": 624819.575,
+          "median": 600966.0
+        }
+      }
+    },
+    {
+      "trace_path": "C:\\GitHub\\scrabble\\ai-vault-scrabble\\AI_Vault\\experiments\\M-951\\data\\20298102\\independent_sampling\\turns.jsonl",
+      "trace_seed": 20298102,
+      "eligible_midbag_count": 9,
+      "selected_index": 4,
+      "turn_index": 10,
+      "bag_count_before": 39,
+      "position_index": 11,
+      "ordinary_count": 61,
+      "recorded_calls": 80,
+      "best_parity_ok": 80,
+      "count_parity_ok": 80,
+      "split_trustworthy_ok": 0,
+      "split_overshoot_calls": 80,
+      "metrics": {
+        "total_elapsed_ns": {
+          "n": 80,
+          "sum": 26928200,
+          "min": 293500,
+          "max": 860100,
+          "mean": 336602.5,
+          "median": 310100.0
+        },
+        "walk_elapsed_ns": {
+          "n": 80,
+          "sum": 24840100,
+          "min": 270600,
+          "max": 806200,
+          "mean": 310501.25,
+          "median": 285500.0
+        },
+        "dedup_key_construct_lookup_insert_ns": {
+          "n": 80,
+          "sum": 1939100,
+          "min": 21000,
+          "max": 75600,
+          "mean": 24238.75,
+          "median": 22100.0
+        },
+        "placement_scored_play_ns": {
+          "n": 80,
+          "sum": 2467700,
+          "min": 26100,
+          "max": 70400,
+          "mean": 30846.25,
+          "median": 27700.0
+        },
+        "remaining_traversal_ns": {
+          "n": 80,
+          "sum": 20433300,
+          "min": 221800,
+          "max": 703500,
+          "mean": 255416.25,
+          "median": 235100.0
+        },
+        "walk_node_visits": {
+          "n": 80,
+          "sum": 240880,
+          "min": 3011,
+          "max": 3011,
+          "mean": 3011.0,
+          "median": 3011.0
+        },
+        "occupied_child_lookup_ops": {
+          "n": 80,
+          "sum": 38720,
+          "min": 484,
+          "max": 484,
+          "mean": 484.0,
+          "median": 484.0
+        },
+        "occupied_child_lookup_sampled_ops": {
+          "n": 80,
+          "sum": 1200,
+          "min": 15,
+          "max": 15,
+          "mean": 15.0,
+          "median": 15.0
+        },
+        "occupied_child_lookup_sampled_ns": {
+          "n": 80,
+          "sum": 118200,
+          "min": 600,
+          "max": 9400,
+          "mean": 1477.5,
+          "median": 1300.0
+        },
+        "occupied_child_lookup_scaled_ns": {
+          "n": 80,
+          "sum": 3813892,
+          "min": 19360,
+          "max": 303306,
+          "mean": 47673.65,
+          "median": 41946.0
+        },
+        "empty_cell_process_ops": {
+          "n": 80,
+          "sum": 199760,
+          "min": 2497,
+          "max": 2497,
+          "mean": 2497.0,
+          "median": 2497.0
+        },
+        "empty_cell_process_sampled_ops": {
+          "n": 80,
+          "sum": 6240,
+          "min": 78,
+          "max": 78,
+          "mean": 78.0,
+          "median": 78.0
+        },
+        "empty_cell_process_sampled_ns": {
+          "n": 80,
+          "sum": 2332700,
+          "min": 23900,
+          "max": 281900,
+          "mean": 29158.75,
+          "median": 25100.0
+        },
+        "empty_cell_process_scaled_ns": {
+          "n": 80,
+          "sum": 74676269,
+          "min": 765106,
+          "max": 9024414,
+          "mean": 933453.3625,
+          "median": 803521.0
+        },
+        "empty_cell_non_stack_scaled_ns": {
+          "n": 80,
+          "sum": 45883971,
+          "min": 492997,
+          "max": 1050021,
+          "mean": 573549.6375,
+          "median": 553822.0
+        },
+        "placed_stack_sampled_ns": {
+          "n": 80,
+          "sum": 899400,
+          "min": 6700,
+          "max": 249100,
+          "mean": 11242.5,
+          "median": 7950.0
+        },
+        "placed_stack_scaled_ns": {
+          "n": 80,
+          "sum": 28792298,
+          "min": 214485,
+          "max": 7974393,
+          "mean": 359903.725,
+          "median": 254501.5
+        },
+        "terminal_record_prologue_ops": {
+          "n": 80,
+          "sum": 238720,
+          "min": 2984,
+          "max": 2984,
+          "mean": 2984.0,
+          "median": 2984.0
+        },
+        "terminal_record_prologue_sampled_ops": {
+          "n": 80,
+          "sum": 7440,
+          "min": 93,
+          "max": 93,
+          "mean": 93.0,
+          "median": 93.0
+        },
+        "terminal_record_prologue_sampled_ns": {
+          "n": 80,
+          "sum": 452900,
+          "min": 4600,
+          "max": 9900,
+          "mean": 5661.25,
+          "median": 5400.0
+        },
+        "terminal_callback_scaled_ns": {
+          "n": 80,
+          "sum": 14531718,
+          "min": 147595,
+          "max": 317651,
+          "mean": 181646.475,
+          "median": 173264.0
+        },
+        "walk_split_scaled_sum_ns": {
+          "n": 80,
+          "sum": 93021879,
+          "min": 964208,
+          "max": 9422731,
+          "mean": 1162773.4875,
+          "median": 1025094.5
+        },
+        "traversal_control_residual_ns": {
+          "n": 80,
+          "sum": 0,
+          "min": 0,
+          "max": 0,
+          "mean": 0.0,
+          "median": 0.0
+        },
+        "split_overshoot_ns": {
+          "n": 80,
+          "sum": 72588579,
+          "min": 610171,
+          "max": 8719231,
+          "mean": 907357.2375,
+          "median": 789527.5
+        }
+      }
+    },
+    {
+      "trace_path": "C:\\GitHub\\scrabble\\ai-vault-scrabble\\AI_Vault\\experiments\\M-951\\data\\20298103\\independent_sampling\\turns.jsonl",
+      "trace_seed": 20298103,
+      "eligible_midbag_count": 8,
+      "selected_index": 4,
+      "turn_index": 10,
+      "bag_count_before": 40,
+      "position_index": 12,
+      "ordinary_count": 324,
+      "recorded_calls": 80,
+      "best_parity_ok": 80,
+      "count_parity_ok": 80,
+      "split_trustworthy_ok": 0,
+      "split_overshoot_calls": 80,
+      "metrics": {
+        "total_elapsed_ns": {
+          "n": 80,
+          "sum": 91450800,
+          "min": 1018700,
+          "max": 3536200,
+          "mean": 1143135.0,
+          "median": 1064100.0
+        },
+        "walk_elapsed_ns": {
+          "n": 80,
+          "sum": 88437300,
+          "min": 985700,
+          "max": 3483400,
+          "mean": 1105466.25,
+          "median": 1029550.0
+        },
+        "dedup_key_construct_lookup_insert_ns": {
+          "n": 80,
+          "sum": 11815100,
+          "min": 130400,
+          "max": 230500,
+          "mean": 147688.75,
+          "median": 139150.0
+        },
+        "placement_scored_play_ns": {
+          "n": 80,
+          "sum": 17181000,
+          "min": 190200,
+          "max": 336600,
+          "mean": 214762.5,
+          "median": 203300.0
+        },
+        "remaining_traversal_ns": {
+          "n": 80,
+          "sum": 59441200,
+          "min": 655100,
+          "max": 2942100,
+          "mean": 743015.0,
+          "median": 686400.0
+        },
+        "walk_node_visits": {
+          "n": 80,
+          "sum": 632960,
+          "min": 7912,
+          "max": 7912,
+          "mean": 7912.0,
+          "median": 7912.0
+        },
+        "occupied_child_lookup_ops": {
+          "n": 80,
+          "sum": 86960,
+          "min": 1087,
+          "max": 1087,
+          "mean": 1087.0,
+          "median": 1087.0
+        },
+        "occupied_child_lookup_sampled_ops": {
+          "n": 80,
+          "sum": 2640,
+          "min": 33,
+          "max": 33,
+          "mean": 33.0,
+          "median": 33.0
+        },
+        "occupied_child_lookup_sampled_ns": {
+          "n": 80,
+          "sum": 189000,
+          "min": 1700,
+          "max": 4100,
+          "mean": 2362.5,
+          "median": 2300.0
+        },
+        "occupied_child_lookup_scaled_ns": {
+          "n": 80,
+          "sum": 6225497,
+          "min": 55996,
+          "max": 135051,
+          "mean": 77818.7125,
+          "median": 75760.0
+        },
+        "empty_cell_process_ops": {
+          "n": 80,
+          "sum": 538320,
+          "min": 6729,
+          "max": 6729,
+          "mean": 6729.0,
+          "median": 6729.0
+        },
+        "empty_cell_process_sampled_ops": {
+          "n": 80,
+          "sum": 16800,
+          "min": 210,
+          "max": 210,
+          "mean": 210.0,
+          "median": 210.0
+        },
+        "empty_cell_process_sampled_ns": {
+          "n": 80,
+          "sum": 5086100,
+          "min": 60200,
+          "max": 73900,
+          "mean": 63576.25,
+          "median": 62650.0
+        },
+        "empty_cell_process_scaled_ns": {
+          "n": 80,
+          "sum": 162973143,
+          "min": 1928980,
+          "max": 2367967,
+          "mean": 2037164.2875,
+          "median": 2007484.5
+        },
+        "empty_cell_non_stack_scaled_ns": {
+          "n": 80,
+          "sum": 114207151,
+          "min": 1259284,
+          "max": 1739927,
+          "mean": 1427589.3875,
+          "median": 1405079.0
+        },
+        "placed_stack_sampled_ns": {
+          "n": 80,
+          "sum": 1521900,
+          "min": 17000,
+          "max": 23300,
+          "mean": 19023.75,
+          "median": 18850.0
+        },
+        "placed_stack_scaled_ns": {
+          "n": 80,
+          "sum": 48765992,
+          "min": 544728,
+          "max": 746598,
+          "mean": 609574.9,
+          "median": 604007.5
+        },
+        "terminal_record_prologue_ops": {
+          "n": 80,
+          "sum": 630880,
+          "min": 7886,
+          "max": 7886,
+          "mean": 7886.0,
+          "median": 7886.0
+        },
+        "terminal_record_prologue_sampled_ops": {
+          "n": 80,
+          "sum": 19680,
+          "min": 246,
+          "max": 246,
+          "mean": 246.0,
+          "median": 246.0
+        },
+        "terminal_record_prologue_sampled_ns": {
+          "n": 80,
+          "sum": 1211300,
+          "min": 13200,
+          "max": 25200,
+          "mean": 15141.25,
+          "median": 14800.0
+        },
+        "terminal_callback_scaled_ns": {
+          "n": 80,
+          "sum": 38830499,
+          "min": 423151,
+          "max": 807834,
+          "mean": 485381.2375,
+          "median": 474442.0
+        },
+        "walk_split_scaled_sum_ns": {
+          "n": 80,
+          "sum": 208029139,
+          "min": 2443743,
+          "max": 2989405,
+          "mean": 2600364.2375,
+          "median": 2562311.0
+        },
+        "traversal_control_residual_ns": {
+          "n": 80,
+          "sum": 0,
+          "min": 0,
+          "max": 0,
+          "mean": 0.0,
+          "median": 0.0
+        },
+        "split_overshoot_ns": {
+          "n": 80,
+          "sum": 148587939,
+          "min": 18998,
+          "max": 2186625,
+          "mean": 1857349.2375,
+          "median": 1871482.5
+        }
+      }
+    },
+    {
+      "trace_path": "C:\\GitHub\\scrabble\\ai-vault-scrabble\\AI_Vault\\experiments\\M-951\\data\\20298104\\independent_sampling\\turns.jsonl",
+      "trace_seed": 20298104,
+      "eligible_midbag_count": 10,
+      "selected_index": 5,
+      "turn_index": 12,
+      "bag_count_before": 30,
+      "position_index": 13,
+      "ordinary_count": 133,
+      "recorded_calls": 80,
+      "best_parity_ok": 80,
+      "count_parity_ok": 80,
+      "split_trustworthy_ok": 0,
+      "split_overshoot_calls": 80,
+      "metrics": {
+        "total_elapsed_ns": {
+          "n": 80,
+          "sum": 47739300,
+          "min": 514900,
+          "max": 1342800,
+          "mean": 596741.25,
+          "median": 546200.0
+        },
+        "walk_elapsed_ns": {
+          "n": 80,
+          "sum": 45295200,
+          "min": 486200,
+          "max": 1285700,
+          "mean": 566190.0,
+          "median": 516750.0
+        },
+        "dedup_key_construct_lookup_insert_ns": {
+          "n": 80,
+          "sum": 5524600,
+          "min": 55400,
+          "max": 228700,
+          "mean": 69057.5,
+          "median": 59100.0
+        },
+        "placement_scored_play_ns": {
+          "n": 80,
+          "sum": 7103300,
+          "min": 69800,
+          "max": 518600,
+          "mean": 88791.25,
+          "median": 73050.0
+        },
+        "remaining_traversal_ns": {
+          "n": 80,
+          "sum": 32667300,
+          "min": 355200,
+          "max": 867600,
+          "mean": 408341.25,
+          "median": 382900.0
+        },
+        "walk_node_visits": {
+          "n": 80,
+          "sum": 316560,
+          "min": 3957,
+          "max": 3957,
+          "mean": 3957.0,
+          "median": 3957.0
+        },
+        "occupied_child_lookup_ops": {
+          "n": 80,
+          "sum": 65680,
+          "min": 821,
+          "max": 821,
+          "mean": 821.0,
+          "median": 821.0
+        },
+        "occupied_child_lookup_sampled_ops": {
+          "n": 80,
+          "sum": 2000,
+          "min": 25,
+          "max": 25,
+          "mean": 25.0,
+          "median": 25.0
+        },
+        "occupied_child_lookup_sampled_ns": {
+          "n": 80,
+          "sum": 160300,
+          "min": 900,
+          "max": 5900,
+          "mean": 2003.75,
+          "median": 1900.0
+        },
+        "occupied_child_lookup_scaled_ns": {
+          "n": 80,
+          "sum": 5264252,
+          "min": 29556,
+          "max": 193756,
+          "mean": 65803.15,
+          "median": 62396.0
+        },
+        "empty_cell_process_ops": {
+          "n": 80,
+          "sum": 250720,
+          "min": 3134,
+          "max": 3134,
+          "mean": 3134.0,
+          "median": 3134.0
+        },
+        "empty_cell_process_sampled_ops": {
+          "n": 80,
+          "sum": 7760,
+          "min": 97,
+          "max": 97,
+          "mean": 97.0,
+          "median": 97.0
+        },
+        "empty_cell_process_sampled_ns": {
+          "n": 80,
+          "sum": 2867200,
+          "min": 32900,
+          "max": 76500,
+          "mean": 35840.0,
+          "median": 34750.0
+        },
+        "empty_cell_process_scaled_ns": {
+          "n": 80,
+          "sum": 92637123,
+          "min": 1062975,
+          "max": 2471659,
+          "mean": 1157964.0375,
+          "median": 1122746.5
+        },
+        "empty_cell_non_stack_scaled_ns": {
+          "n": 80,
+          "sum": 64570089,
+          "min": 675263,
+          "max": 1906247,
+          "mean": 807126.1125,
+          "median": 788346.0
+        },
+        "placed_stack_sampled_ns": {
+          "n": 80,
+          "sum": 868700,
+          "min": 8800,
+          "max": 18300,
+          "mean": 10858.75,
+          "median": 10650.0
+        },
+        "placed_stack_scaled_ns": {
+          "n": 80,
+          "sum": 28067034,
+          "min": 284321,
+          "max": 591259,
+          "mean": 350837.925,
+          "median": 344093.5
+        },
+        "terminal_record_prologue_ops": {
+          "n": 80,
+          "sum": 314160,
+          "min": 3927,
+          "max": 3927,
+          "mean": 3927.0,
+          "median": 3927.0
+        },
+        "terminal_record_prologue_sampled_ops": {
+          "n": 80,
+          "sum": 9760,
+          "min": 122,
+          "max": 122,
+          "mean": 122.0,
+          "median": 122.0
+        },
+        "terminal_record_prologue_sampled_ns": {
+          "n": 80,
+          "sum": 766200,
+          "min": 7800,
+          "max": 23100,
+          "mean": 9577.5,
+          "median": 9300.0
+        },
+        "terminal_callback_scaled_ns": {
+          "n": 80,
+          "sum": 24662811,
+          "min": 251070,
+          "max": 743554,
+          "mean": 308285.1375,
+          "median": 299353.0
+        },
+        "walk_split_scaled_sum_ns": {
+          "n": 80,
+          "sum": 122564186,
+          "min": 1402117,
+          "max": 3408969,
+          "mean": 1532052.325,
+          "median": 1476374.0
+        },
+        "traversal_control_residual_ns": {
+          "n": 80,
+          "sum": 0,
+          "min": 0,
+          "max": 0,
+          "mean": 0.0,
+          "median": 0.0
+        },
+        "split_overshoot_ns": {
+          "n": 80,
+          "sum": 89896886,
+          "min": 995697,
+          "max": 2541369,
+          "mean": 1123711.075,
+          "median": 1095396.0
+        }
+      }
+    },
+    {
+      "trace_path": "C:\\GitHub\\scrabble\\ai-vault-scrabble\\AI_Vault\\experiments\\M-951\\data\\20298105\\independent_sampling\\turns.jsonl",
+      "trace_seed": 20298105,
+      "eligible_midbag_count": 10,
+      "selected_index": 5,
+      "turn_index": 12,
+      "bag_count_before": 38,
+      "position_index": 14,
+      "ordinary_count": 3727,
+      "recorded_calls": 80,
+      "best_parity_ok": 80,
+      "count_parity_ok": 80,
+      "split_trustworthy_ok": 0,
+      "split_overshoot_calls": 80,
+      "metrics": {
+        "total_elapsed_ns": {
+          "n": 80,
+          "sum": 1560175700,
+          "min": 17271900,
+          "max": 31153900,
+          "mean": 19502196.25,
+          "median": 19055950.0
+        },
+        "walk_elapsed_ns": {
+          "n": 80,
+          "sum": 1546381700,
+          "min": 17129900,
+          "max": 31008000,
+          "mean": 19329771.25,
+          "median": 18900350.0
+        },
+        "dedup_key_construct_lookup_insert_ns": {
+          "n": 80,
+          "sum": 174347800,
+          "min": 1921400,
+          "max": 6039700,
+          "mean": 2179347.5,
+          "median": 2094650.0
+        },
+        "placement_scored_play_ns": {
+          "n": 80,
+          "sum": 238716500,
+          "min": 2684000,
+          "max": 5070400,
+          "mean": 2983956.25,
+          "median": 2866650.0
+        },
+        "remaining_traversal_ns": {
+          "n": 80,
+          "sum": 1133317400,
+          "min": 12412100,
+          "max": 19897900,
+          "mean": 14166467.5,
+          "median": 13842200.0
+        },
+        "walk_node_visits": {
+          "n": 80,
+          "sum": 12972240,
+          "min": 162153,
+          "max": 162153,
+          "mean": 162153.0,
+          "median": 162153.0
+        },
+        "occupied_child_lookup_ops": {
+          "n": 80,
+          "sum": 1496080,
+          "min": 18701,
+          "max": 18701,
+          "mean": 18701.0,
+          "median": 18701.0
+        },
+        "occupied_child_lookup_sampled_ops": {
+          "n": 80,
+          "sum": 46720,
+          "min": 584,
+          "max": 584,
+          "mean": 584.0,
+          "median": 584.0
+        },
+        "occupied_child_lookup_sampled_ns": {
+          "n": 80,
+          "sum": 3397700,
+          "min": 38300,
+          "max": 56200,
+          "mean": 42471.25,
+          "median": 41950.0
+        },
+        "occupied_child_lookup_scaled_ns": {
+          "n": 80,
+          "sum": 108801999,
+          "min": 1226452,
+          "max": 1799651,
+          "mean": 1360024.9875,
+          "median": 1343333.0
+        },
+        "empty_cell_process_ops": {
+          "n": 80,
+          "sum": 11446080,
+          "min": 143076,
+          "max": 143076,
+          "mean": 143076.0,
+          "median": 143076.0
+        },
+        "empty_cell_process_sampled_ops": {
+          "n": 80,
+          "sum": 357680,
+          "min": 4471,
+          "max": 4471,
+          "mean": 4471.0,
+          "median": 4471.0
+        },
+        "empty_cell_process_sampled_ns": {
+          "n": 80,
+          "sum": 132646700,
+          "min": 1579300,
+          "max": 2289800,
+          "mean": 1658083.75,
+          "median": 1626550.0
+        },
+        "empty_cell_process_scaled_ns": {
+          "n": 80,
+          "sum": 4244813030,
+          "min": 50539012,
+          "max": 73275648,
+          "mean": 53060162.875,
+          "median": 52051054.5
+        },
+        "empty_cell_non_stack_scaled_ns": {
+          "n": 80,
+          "sum": 2913844660,
+          "min": 34048952,
+          "max": 54942336,
+          "mean": 36423058.25,
+          "median": 35613795.5
+        },
+        "placed_stack_sampled_ns": {
+          "n": 80,
+          "sum": 41591600,
+          "min": 490600,
+          "max": 576700,
+          "mean": 519895.0,
+          "median": 514450.0
+        },
+        "placed_stack_scaled_ns": {
+          "n": 80,
+          "sum": 1330968370,
+          "min": 15699638,
+          "max": 18454915,
+          "mean": 16637104.625,
+          "median": 16462860.0
+        },
+        "terminal_record_prologue_ops": {
+          "n": 80,
+          "sum": 12969920,
+          "min": 162124,
+          "max": 162124,
+          "mean": 162124.0,
+          "median": 162124.0
+        },
+        "terminal_record_prologue_sampled_ops": {
+          "n": 80,
+          "sum": 405280,
+          "min": 5066,
+          "max": 5066,
+          "mean": 5066.0,
+          "median": 5066.0
+        },
+        "terminal_record_prologue_sampled_ns": {
+          "n": 80,
+          "sum": 25690300,
+          "min": 299400,
+          "max": 511700,
+          "mean": 321128.75,
+          "median": 313050.0
+        },
+        "terminal_callback_scaled_ns": {
+          "n": 80,
+          "sum": 822150417,
+          "min": 9581509,
+          "max": 16375612,
+          "mean": 10276880.2125,
+          "median": 10018341.0
+        },
+        "walk_split_scaled_sum_ns": {
+          "n": 80,
+          "sum": 5175765446,
+          "min": 61522991,
+          "max": 91082655,
+          "mean": 64697068.075,
+          "median": 63499089.0
+        },
+        "traversal_control_residual_ns": {
+          "n": 80,
+          "sum": 0,
+          "min": 0,
+          "max": 0,
+          "mean": 0.0,
+          "median": 0.0
+        },
+        "split_overshoot_ns": {
+          "n": 80,
+          "sum": 4042448046,
+          "min": 47964346,
+          "max": 72804555,
+          "mean": 50530600.575,
+          "median": 49669429.0
+        }
+      }
+    },
+    {
+      "trace_path": "C:\\GitHub\\scrabble\\ai-vault-scrabble\\AI_Vault\\experiments\\M-951\\data\\20298106\\independent_sampling\\turns.jsonl",
+      "trace_seed": 20298106,
+      "eligible_midbag_count": 9,
+      "selected_index": 4,
+      "turn_index": 10,
+      "bag_count_before": 40,
+      "position_index": 15,
+      "ordinary_count": 1034,
+      "recorded_calls": 80,
+      "best_parity_ok": 80,
+      "count_parity_ok": 80,
+      "split_trustworthy_ok": 0,
+      "split_overshoot_calls": 80,
+      "metrics": {
+        "total_elapsed_ns": {
+          "n": 80,
+          "sum": 265292300,
+          "min": 2946400,
+          "max": 5576700,
+          "mean": 3316153.75,
+          "median": 3114300.0
+        },
+        "walk_elapsed_ns": {
+          "n": 80,
+          "sum": 259367200,
+          "min": 2883800,
+          "max": 5483000,
+          "mean": 3242090.0,
+          "median": 3045750.0
+        },
+        "dedup_key_construct_lookup_insert_ns": {
+          "n": 80,
+          "sum": 44614800,
+          "min": 487600,
+          "max": 931300,
+          "mean": 557685.0,
+          "median": 517050.0
+        },
+        "placement_scored_play_ns": {
+          "n": 80,
+          "sum": 59343500,
+          "min": 654800,
+          "max": 2073200,
+          "mean": 741793.75,
+          "median": 687500.0
+        },
+        "remaining_traversal_ns": {
+          "n": 80,
+          "sum": 155408900,
+          "min": 1709200,
+          "max": 3489200,
+          "mean": 1942611.25,
+          "median": 1813300.0
+        },
+        "walk_node_visits": {
+          "n": 80,
+          "sum": 1598080,
+          "min": 19976,
+          "max": 19976,
+          "mean": 19976.0,
+          "median": 19976.0
+        },
+        "occupied_child_lookup_ops": {
+          "n": 80,
+          "sum": 249040,
+          "min": 3113,
+          "max": 3113,
+          "mean": 3113.0,
+          "median": 3113.0
+        },
+        "occupied_child_lookup_sampled_ops": {
+          "n": 80,
+          "sum": 7760,
+          "min": 97,
+          "max": 97,
+          "mean": 97.0,
+          "median": 97.0
+        },
+        "occupied_child_lookup_sampled_ns": {
+          "n": 80,
+          "sum": 517600,
+          "min": 4900,
+          "max": 10500,
+          "mean": 6470.0,
+          "median": 6300.0
+        },
+        "occupied_child_lookup_scaled_ns": {
+          "n": 80,
+          "sum": 16611185,
+          "min": 157254,
+          "max": 336974,
+          "mean": 207639.8125,
+          "median": 202184.0
+        },
+        "empty_cell_process_ops": {
+          "n": 80,
+          "sum": 1315360,
+          "min": 16442,
+          "max": 16442,
+          "mean": 16442.0,
+          "median": 16442.0
+        },
+        "empty_cell_process_sampled_ops": {
+          "n": 80,
+          "sum": 41040,
+          "min": 513,
+          "max": 513,
+          "mean": 513.0,
+          "median": 513.0
+        },
+        "empty_cell_process_sampled_ns": {
+          "n": 80,
+          "sum": 15336000,
+          "min": 173500,
+          "max": 455600,
+          "mean": 191700.0,
+          "median": 178200.0
+        },
+        "empty_cell_process_scaled_ns": {
+          "n": 80,
+          "sum": 491529227,
+          "min": 5560793,
+          "max": 14602290,
+          "mean": 6144115.3375,
+          "median": 5711431.0
+        },
+        "empty_cell_non_stack_scaled_ns": {
+          "n": 80,
+          "sum": 332003404,
+          "min": 3679418,
+          "max": 9041497,
+          "mean": 4150042.55,
+          "median": 3956656.5
+        },
+        "placed_stack_sampled_ns": {
+          "n": 80,
+          "sum": 4977300,
+          "min": 51800,
+          "max": 330900,
+          "mean": 62216.25,
+          "median": 55800.0
+        },
+        "placed_stack_scaled_ns": {
+          "n": 80,
+          "sum": 159525823,
+          "min": 1660225,
+          "max": 10605570,
+          "mean": 1994072.7875,
+          "median": 1788428.0
+        },
+        "terminal_record_prologue_ops": {
+          "n": 80,
+          "sum": 1595680,
+          "min": 19946,
+          "max": 19946,
+          "mean": 19946.0,
+          "median": 19946.0
+        },
+        "terminal_record_prologue_sampled_ops": {
+          "n": 80,
+          "sum": 49840,
+          "min": 623,
+          "max": 623,
+          "mean": 623.0,
+          "median": 623.0
+        },
+        "terminal_record_prologue_sampled_ns": {
+          "n": 80,
+          "sum": 3911200,
+          "min": 43800,
+          "max": 72800,
+          "mean": 48890.0,
+          "median": 47250.0
+        },
+        "terminal_callback_scaled_ns": {
+          "n": 80,
+          "sum": 125221140,
+          "min": 1402303,
+          "max": 2330768,
+          "mean": 1565264.25,
+          "median": 1512758.0
+        },
+        "walk_split_scaled_sum_ns": {
+          "n": 80,
+          "sum": 633361552,
+          "min": 7226156,
+          "max": 16273980,
+          "mean": 7917019.4,
+          "median": 7437582.5
+        },
+        "traversal_control_residual_ns": {
+          "n": 80,
+          "sum": 0,
+          "min": 0,
+          "max": 0,
+          "mean": 0.0,
+          "median": 0.0
+        },
+        "split_overshoot_ns": {
+          "n": 80,
+          "sum": 477952652,
+          "min": 5257827,
+          "max": 14057080,
+          "mean": 5974408.15,
+          "median": 5623446.5
+        }
+      }
+    },
+    {
+      "trace_path": "C:\\GitHub\\scrabble\\ai-vault-scrabble\\AI_Vault\\experiments\\M-951\\data\\20298107\\independent_sampling\\turns.jsonl",
+      "trace_seed": 20298107,
+      "eligible_midbag_count": 7,
+      "selected_index": 3,
+      "turn_index": 8,
+      "bag_count_before": 48,
+      "position_index": 16,
+      "ordinary_count": 938,
+      "recorded_calls": 80,
+      "best_parity_ok": 80,
+      "count_parity_ok": 80,
+      "split_trustworthy_ok": 0,
+      "split_overshoot_calls": 80,
+      "metrics": {
+        "total_elapsed_ns": {
+          "n": 80,
+          "sum": 186501600,
+          "min": 2084000,
+          "max": 4353400,
+          "mean": 2331270.0,
+          "median": 2170900.0
+        },
+        "walk_elapsed_ns": {
+          "n": 80,
+          "sum": 181804400,
+          "min": 2033000,
+          "max": 4287200,
+          "mean": 2272555.0,
+          "median": 2114900.0
+        },
+        "dedup_key_construct_lookup_insert_ns": {
+          "n": 80,
+          "sum": 44747300,
+          "min": 505900,
+          "max": 1064200,
+          "mean": 559341.25,
+          "median": 519650.0
+        },
+        "placement_scored_play_ns": {
+          "n": 80,
+          "sum": 55648900,
+          "min": 612900,
+          "max": 2280400,
+          "mean": 695611.25,
+          "median": 632200.0
+        },
+        "remaining_traversal_ns": {
+          "n": 80,
+          "sum": 81408200,
+          "min": 904200,
+          "max": 1662100,
+          "mean": 1017602.5,
+          "median": 967400.0
+        },
+        "walk_node_visits": {
+          "n": 80,
+          "sum": 544560,
+          "min": 6807,
+          "max": 6807,
+          "mean": 6807.0,
+          "median": 6807.0
+        },
+        "occupied_child_lookup_ops": {
+          "n": 80,
+          "sum": 131120,
+          "min": 1639,
+          "max": 1639,
+          "mean": 1639.0,
+          "median": 1639.0
+        },
+        "occupied_child_lookup_sampled_ops": {
+          "n": 80,
+          "sum": 4080,
+          "min": 51,
+          "max": 51,
+          "mean": 51.0,
+          "median": 51.0
+        },
+        "occupied_child_lookup_sampled_ns": {
+          "n": 80,
+          "sum": 279000,
+          "min": 2800,
+          "max": 5200,
+          "mean": 3487.5,
+          "median": 3500.0
+        },
+        "occupied_child_lookup_scaled_ns": {
+          "n": 80,
+          "sum": 8966257,
+          "min": 89984,
+          "max": 167113,
+          "mean": 112078.2125,
+          "median": 112480.0
+        },
+        "empty_cell_process_ops": {
+          "n": 80,
+          "sum": 412480,
+          "min": 5156,
+          "max": 5156,
+          "mean": 5156.0,
+          "median": 5156.0
+        },
+        "empty_cell_process_sampled_ops": {
+          "n": 80,
+          "sum": 12880,
+          "min": 161,
+          "max": 161,
+          "mean": 161.0,
+          "median": 161.0
+        },
+        "empty_cell_process_sampled_ns": {
+          "n": 80,
+          "sum": 4924700,
+          "min": 57300,
+          "max": 114000,
+          "mean": 61558.75,
+          "median": 59800.0
+        },
+        "empty_cell_process_scaled_ns": {
+          "n": 80,
+          "sum": 157712715,
+          "min": 1835023,
+          "max": 3650832,
+          "mean": 1971408.9375,
+          "median": 1915085.0
+        },
+        "empty_cell_non_stack_scaled_ns": {
+          "n": 80,
+          "sum": 109480135,
+          "min": 1207336,
+          "max": 2600418,
+          "mean": 1368501.6875,
+          "median": 1338638.0
+        },
+        "placed_stack_sampled_ns": {
+          "n": 80,
+          "sum": 1506100,
+          "min": 16400,
+          "max": 32800,
+          "mean": 18826.25,
+          "median": 18600.0
+        },
+        "placed_stack_scaled_ns": {
+          "n": 80,
+          "sum": 48232580,
+          "min": 525207,
+          "max": 1050414,
+          "mean": 602907.25,
+          "median": 595662.0
+        },
+        "terminal_record_prologue_ops": {
+          "n": 80,
+          "sum": 542800,
+          "min": 6785,
+          "max": 6785,
+          "mean": 6785.0,
+          "median": 6785.0
+        },
+        "terminal_record_prologue_sampled_ops": {
+          "n": 80,
+          "sum": 16960,
+          "min": 212,
+          "max": 212,
+          "mean": 212.0,
+          "median": 212.0
+        },
+        "terminal_record_prologue_sampled_ns": {
+          "n": 80,
+          "sum": 1787500,
+          "min": 19400,
+          "max": 39500,
+          "mean": 22343.75,
+          "median": 21700.0
+        },
+        "terminal_callback_scaled_ns": {
+          "n": 80,
+          "sum": 57208389,
+          "min": 620891,
+          "max": 1264186,
+          "mean": 715104.8625,
+          "median": 694502.0
+        },
+        "walk_split_scaled_sum_ns": {
+          "n": 80,
+          "sum": 223887361,
+          "min": 2590744,
+          "max": 5033925,
+          "mean": 2798592.0125,
+          "median": 2718841.0
+        },
+        "traversal_control_residual_ns": {
+          "n": 80,
+          "sum": 0,
+          "min": 0,
+          "max": 0,
+          "mean": 0.0,
+          "median": 0.0
+        },
+        "split_overshoot_ns": {
+          "n": 80,
+          "sum": 142479161,
+          "min": 1562133,
+          "max": 3432525,
+          "mean": 1780989.5125,
+          "median": 1753895.5
+        }
+      }
+    },
+    {
+      "trace_path": "C:\\GitHub\\scrabble\\ai-vault-scrabble\\AI_Vault\\experiments\\M-951\\data\\20298108\\independent_sampling\\turns.jsonl",
+      "trace_seed": 20298108,
+      "eligible_midbag_count": 9,
+      "selected_index": 4,
+      "turn_index": 10,
+      "bag_count_before": 39,
+      "position_index": 17,
+      "ordinary_count": 682,
+      "recorded_calls": 80,
+      "best_parity_ok": 80,
+      "count_parity_ok": 80,
+      "split_trustworthy_ok": 0,
+      "split_overshoot_calls": 80,
+      "metrics": {
+        "total_elapsed_ns": {
+          "n": 80,
+          "sum": 131514800,
+          "min": 1475200,
+          "max": 3390000,
+          "mean": 1643935.0,
+          "median": 1534400.0
+        },
+        "walk_elapsed_ns": {
+          "n": 80,
+          "sum": 127305000,
+          "min": 1427600,
+          "max": 3319500,
+          "mean": 1591312.5,
+          "median": 1483200.0
+        },
+        "dedup_key_construct_lookup_insert_ns": {
+          "n": 80,
+          "sum": 26707800,
+          "min": 295100,
+          "max": 695900,
+          "mean": 333847.5,
+          "median": 308500.0
+        },
+        "placement_scored_play_ns": {
+          "n": 80,
+          "sum": 38336400,
+          "min": 433000,
+          "max": 1003300,
+          "mean": 479205.0,
+          "median": 445200.0
+        },
+        "remaining_traversal_ns": {
+          "n": 80,
+          "sum": 62260800,
+          "min": 677600,
+          "max": 1757700,
+          "mean": 778260.0,
+          "median": 730400.0
+        },
+        "walk_node_visits": {
+          "n": 80,
+          "sum": 357440,
+          "min": 4468,
+          "max": 4468,
+          "mean": 4468.0,
+          "median": 4468.0
+        },
+        "occupied_child_lookup_ops": {
+          "n": 80,
+          "sum": 84160,
+          "min": 1052,
+          "max": 1052,
+          "mean": 1052.0,
+          "median": 1052.0
+        },
+        "occupied_child_lookup_sampled_ops": {
+          "n": 80,
+          "sum": 2560,
+          "min": 32,
+          "max": 32,
+          "mean": 32.0,
+          "median": 32.0
+        },
+        "occupied_child_lookup_sampled_ns": {
+          "n": 80,
+          "sum": 203300,
+          "min": 1600,
+          "max": 4200,
+          "mean": 2541.25,
+          "median": 2400.0
+        },
+        "occupied_child_lookup_scaled_ns": {
+          "n": 80,
+          "sum": 6683471,
+          "min": 52600,
+          "max": 138075,
+          "mean": 83543.3875,
+          "median": 78900.0
+        },
+        "empty_cell_process_ops": {
+          "n": 80,
+          "sum": 270960,
+          "min": 3387,
+          "max": 3387,
+          "mean": 3387.0,
+          "median": 3387.0
+        },
+        "empty_cell_process_sampled_ops": {
+          "n": 80,
+          "sum": 8400,
+          "min": 105,
+          "max": 105,
+          "mean": 105.0,
+          "median": 105.0
+        },
+        "empty_cell_process_sampled_ns": {
+          "n": 80,
+          "sum": 3876100,
+          "min": 44900,
+          "max": 71000,
+          "mean": 48451.25,
+          "median": 47400.0
+        },
+        "empty_cell_process_scaled_ns": {
+          "n": 80,
+          "sum": 125031875,
+          "min": 1448345,
+          "max": 2290257,
+          "mean": 1562898.4375,
+          "median": 1528988.0
+        },
+        "empty_cell_non_stack_scaled_ns": {
+          "n": 80,
+          "sum": 86810421,
+          "min": 935458,
+          "max": 1674146,
+          "mean": 1085130.2625,
+          "median": 1058034.0
+        },
+        "placed_stack_sampled_ns": {
+          "n": 80,
+          "sum": 1184900,
+          "min": 12600,
+          "max": 19100,
+          "mean": 14811.25,
+          "median": 14750.0
+        },
+        "placed_stack_scaled_ns": {
+          "n": 80,
+          "sum": 38221454,
+          "min": 406440,
+          "max": 616111,
+          "mean": 477768.175,
+          "median": 475792.5
+        },
+        "terminal_record_prologue_ops": {
+          "n": 80,
+          "sum": 355360,
+          "min": 4442,
+          "max": 4442,
+          "mean": 4442.0,
+          "median": 4442.0
+        },
+        "terminal_record_prologue_sampled_ops": {
+          "n": 80,
+          "sum": 11040,
+          "min": 138,
+          "max": 138,
+          "mean": 138.0,
+          "median": 138.0
+        },
+        "terminal_record_prologue_sampled_ns": {
+          "n": 80,
+          "sum": 1139100,
+          "min": 12300,
+          "max": 25700,
+          "mean": 14238.75,
+          "median": 14000.0
+        },
+        "terminal_callback_scaled_ns": {
+          "n": 80,
+          "sum": 36665773,
+          "min": 395917,
+          "max": 827242,
+          "mean": 458322.1625,
+          "median": 450637.0
+        },
+        "walk_split_scaled_sum_ns": {
+          "n": 80,
+          "sum": 168381119,
+          "min": 1958116,
+          "max": 3255574,
+          "mean": 2104763.9875,
+          "median": 2055272.0
+        },
+        "traversal_control_residual_ns": {
+          "n": 80,
+          "sum": 0,
+          "min": 0,
+          "max": 0,
+          "mean": 0.0,
+          "median": 0.0
+        },
+        "split_overshoot_ns": {
+          "n": 80,
+          "sum": 106120319,
+          "min": 672050,
+          "max": 1672741,
+          "mean": 1326503.9875,
+          "median": 1326651.5
+        }
+      }
+    },
+    {
+      "trace_path": "C:\\GitHub\\scrabble\\ai-vault-scrabble\\AI_Vault\\experiments\\M-951\\data\\20298109\\independent_sampling\\turns.jsonl",
+      "trace_seed": 20298109,
+      "eligible_midbag_count": 9,
+      "selected_index": 4,
+      "turn_index": 10,
+      "bag_count_before": 42,
+      "position_index": 18,
+      "ordinary_count": 301,
+      "recorded_calls": 80,
+      "best_parity_ok": 80,
+      "count_parity_ok": 80,
+      "split_trustworthy_ok": 0,
+      "split_overshoot_calls": 80,
+      "metrics": {
+        "total_elapsed_ns": {
+          "n": 80,
+          "sum": 81029400,
+          "min": 894300,
+          "max": 1633100,
+          "mean": 1012867.5,
+          "median": 927450.0
+        },
+        "walk_elapsed_ns": {
+          "n": 80,
+          "sum": 78067700,
+          "min": 861300,
+          "max": 1584000,
+          "mean": 975846.25,
+          "median": 893400.0
+        },
+        "dedup_key_construct_lookup_insert_ns": {
+          "n": 80,
+          "sum": 11172400,
+          "min": 122300,
+          "max": 231200,
+          "mean": 139655.0,
+          "median": 126550.0
+        },
+        "placement_scored_play_ns": {
+          "n": 80,
+          "sum": 17157300,
+          "min": 183300,
+          "max": 327200,
+          "mean": 214466.25,
+          "median": 201050.0
+        },
+        "remaining_traversal_ns": {
+          "n": 80,
+          "sum": 49738000,
+          "min": 544600,
+          "max": 1114500,
+          "mean": 621725.0,
+          "median": 568150.0
+        },
+        "walk_node_visits": {
+          "n": 80,
+          "sum": 501040,
+          "min": 6263,
+          "max": 6263,
+          "mean": 6263.0,
+          "median": 6263.0
+        },
+        "occupied_child_lookup_ops": {
+          "n": 80,
+          "sum": 88720,
+          "min": 1109,
+          "max": 1109,
+          "mean": 1109.0,
+          "median": 1109.0
+        },
+        "occupied_child_lookup_sampled_ops": {
+          "n": 80,
+          "sum": 2720,
+          "min": 34,
+          "max": 34,
+          "mean": 34.0,
+          "median": 34.0
+        },
+        "occupied_child_lookup_sampled_ns": {
+          "n": 80,
+          "sum": 199300,
+          "min": 1700,
+          "max": 4400,
+          "mean": 2491.25,
+          "median": 2400.0
+        },
+        "occupied_child_lookup_scaled_ns": {
+          "n": 80,
+          "sum": 6500660,
+          "min": 55450,
+          "max": 143517,
+          "mean": 81258.25,
+          "median": 78282.0
+        },
+        "empty_cell_process_ops": {
+          "n": 80,
+          "sum": 404160,
+          "min": 5052,
+          "max": 5052,
+          "mean": 5052.0,
+          "median": 5052.0
+        },
+        "empty_cell_process_sampled_ops": {
+          "n": 80,
+          "sum": 12560,
+          "min": 157,
+          "max": 157,
+          "mean": 157.0,
+          "median": 157.0
+        },
+        "empty_cell_process_sampled_ns": {
+          "n": 80,
+          "sum": 4594300,
+          "min": 53500,
+          "max": 79700,
+          "mean": 57428.75,
+          "median": 55600.0
+        },
+        "empty_cell_process_scaled_ns": {
+          "n": 80,
+          "sum": 147836926,
+          "min": 1721541,
+          "max": 2564614,
+          "mean": 1847961.575,
+          "median": 1789115.0
+        },
+        "empty_cell_non_stack_scaled_ns": {
+          "n": 80,
+          "sum": 101969954,
+          "min": 1132678,
+          "max": 2004711,
+          "mean": 1274624.425,
+          "median": 1240475.5
+        },
+        "placed_stack_sampled_ns": {
+          "n": 80,
+          "sum": 1425400,
+          "min": 15700,
+          "max": 34900,
+          "mean": 17817.5,
+          "median": 17350.0
+        },
+        "placed_stack_scaled_ns": {
+          "n": 80,
+          "sum": 45866972,
+          "min": 505200,
+          "max": 1123024,
+          "mean": 573337.15,
+          "median": 558294.0
+        },
+        "terminal_record_prologue_ops": {
+          "n": 80,
+          "sum": 498800,
+          "min": 6235,
+          "max": 6235,
+          "mean": 6235.0,
+          "median": 6235.0
+        },
+        "terminal_record_prologue_sampled_ops": {
+          "n": 80,
+          "sum": 15520,
+          "min": 194,
+          "max": 194,
+          "mean": 194.0,
+          "median": 194.0
+        },
+        "terminal_record_prologue_sampled_ns": {
+          "n": 80,
+          "sum": 1250500,
+          "min": 12000,
+          "max": 116100,
+          "mean": 15631.25,
+          "median": 13900.0
+        },
+        "terminal_callback_scaled_ns": {
+          "n": 80,
+          "sum": 40189996,
+          "min": 385670,
+          "max": 3731358,
+          "mean": 502374.95,
+          "median": 446734.0
+        },
+        "walk_split_scaled_sum_ns": {
+          "n": 80,
+          "sum": 194527582,
+          "min": 2210988,
+          "max": 5853360,
+          "mean": 2431594.775,
+          "median": 2309224.5
+        },
+        "traversal_control_residual_ns": {
+          "n": 80,
+          "sum": 0,
+          "min": 0,
+          "max": 0,
+          "mean": 0.0,
+          "median": 0.0
+        },
+        "split_overshoot_ns": {
+          "n": 80,
+          "sum": 144789582,
+          "min": 1610009,
+          "max": 4738860,
+          "mean": 1809869.775,
+          "median": 1737013.5
+        }
+      }
+    },
+    {
+      "trace_path": "C:\\GitHub\\scrabble\\ai-vault-scrabble\\AI_Vault\\experiments\\M-951\\data\\20298110\\independent_sampling\\turns.jsonl",
+      "trace_seed": 20298110,
+      "eligible_midbag_count": 7,
+      "selected_index": 3,
+      "turn_index": 8,
+      "bag_count_before": 45,
+      "position_index": 19,
+      "ordinary_count": 4586,
+      "recorded_calls": 80,
+      "best_parity_ok": 80,
+      "count_parity_ok": 80,
+      "split_trustworthy_ok": 0,
+      "split_overshoot_calls": 80,
+      "metrics": {
+        "total_elapsed_ns": {
+          "n": 80,
+          "sum": 1517251800,
+          "min": 16615700,
+          "max": 26893300,
+          "mean": 18965647.5,
+          "median": 18487950.0
+        },
+        "walk_elapsed_ns": {
+          "n": 80,
+          "sum": 1501738700,
+          "min": 16447800,
+          "max": 26631900,
+          "mean": 18771733.75,
+          "median": 18292150.0
+        },
+        "dedup_key_construct_lookup_insert_ns": {
+          "n": 80,
+          "sum": 199244300,
+          "min": 2204500,
+          "max": 3653000,
+          "mean": 2490553.75,
+          "median": 2388900.0
+        },
+        "placement_scored_play_ns": {
+          "n": 80,
+          "sum": 269503700,
+          "min": 2994100,
+          "max": 4991800,
+          "mean": 3368796.25,
+          "median": 3242750.0
+        },
+        "remaining_traversal_ns": {
+          "n": 80,
+          "sum": 1032990700,
+          "min": 11217800,
+          "max": 17987100,
+          "mean": 12912383.75,
+          "median": 12661550.0
+        },
+        "walk_node_visits": {
+          "n": 80,
+          "sum": 10071280,
+          "min": 125891,
+          "max": 125891,
+          "mean": 125891.0,
+          "median": 125891.0
+        },
+        "occupied_child_lookup_ops": {
+          "n": 80,
+          "sum": 2296160,
+          "min": 28702,
+          "max": 28702,
+          "mean": 28702.0,
+          "median": 28702.0
+        },
+        "occupied_child_lookup_sampled_ops": {
+          "n": 80,
+          "sum": 71680,
+          "min": 896,
+          "max": 896,
+          "mean": 896.0,
+          "median": 896.0
+        },
+        "occupied_child_lookup_sampled_ns": {
+          "n": 80,
+          "sum": 5031800,
+          "min": 55600,
+          "max": 77000,
+          "mean": 62897.5,
+          "median": 62100.0
+        },
+        "occupied_child_lookup_scaled_ns": {
+          "n": 80,
+          "sum": 161186035,
+          "min": 1781061,
+          "max": 2466578,
+          "mean": 2014825.4375,
+          "median": 1989279.0
+        },
+        "empty_cell_process_ops": {
+          "n": 80,
+          "sum": 7663840,
+          "min": 95798,
+          "max": 95798,
+          "mean": 95798.0,
+          "median": 95798.0
+        },
+        "empty_cell_process_sampled_ops": {
+          "n": 80,
+          "sum": 239440,
+          "min": 2993,
+          "max": 2993,
+          "mean": 2993.0,
+          "median": 2993.0
+        },
+        "empty_cell_process_sampled_ns": {
+          "n": 80,
+          "sum": 99375900,
+          "min": 1179000,
+          "max": 1456000,
+          "mean": 1242198.75,
+          "median": 1223550.0
+        },
+        "empty_cell_process_scaled_ns": {
+          "n": 80,
+          "sum": 3180759217,
+          "min": 37736666,
+          "max": 46602702,
+          "mean": 39759490.2125,
+          "median": 39162593.0
+        },
+        "empty_cell_non_stack_scaled_ns": {
+          "n": 80,
+          "sum": 2170639278,
+          "min": 25433041,
+          "max": 33460484,
+          "mean": 27132990.975,
+          "median": 26647719.5
+        },
+        "placed_stack_sampled_ns": {
+          "n": 80,
+          "sum": 31559000,
+          "min": 374100,
+          "max": 459400,
+          "mean": 394487.5,
+          "median": 389750.0
+        },
+        "placed_stack_scaled_ns": {
+          "n": 80,
+          "sum": 1010119939,
+          "min": 11973949,
+          "max": 14704176,
+          "mean": 12626499.2375,
+          "median": 12474864.5
+        },
+        "terminal_record_prologue_ops": {
+          "n": 80,
+          "sum": 10069120,
+          "min": 125864,
+          "max": 125864,
+          "mean": 125864.0,
+          "median": 125864.0
+        },
+        "terminal_record_prologue_sampled_ops": {
+          "n": 80,
+          "sum": 314640,
+          "min": 3933,
+          "max": 3933,
+          "mean": 3933.0,
+          "median": 3933.0
+        },
+        "terminal_record_prologue_sampled_ns": {
+          "n": 80,
+          "sum": 21358500,
+          "min": 251000,
+          "max": 312500,
+          "mean": 266981.25,
+          "median": 263950.0
+        },
+        "terminal_callback_scaled_ns": {
+          "n": 80,
+          "sum": 683515406,
+          "min": 8032510,
+          "max": 10000635,
+          "mean": 8543942.575,
+          "median": 8446936.0
+        },
+        "walk_split_scaled_sum_ns": {
+          "n": 80,
+          "sum": 4025460658,
+          "min": 47719848,
+          "max": 58160807,
+          "mean": 50318258.225,
+          "median": 49666065.0
+        },
+        "traversal_control_residual_ns": {
+          "n": 80,
+          "sum": 0,
+          "min": 0,
+          "max": 0,
+          "mean": 0.0,
+          "median": 0.0
+        },
+        "split_overshoot_ns": {
+          "n": 80,
+          "sum": 2992469958,
+          "min": 36104334,
+          "max": 41441151,
+          "mean": 37405874.475,
+          "median": 37120241.5
+        }
+      }
+    }
+  ],
+  "deviations": [],
+  "timing_definitions": {
+    "total_elapsed_ns": "Wall clock for generate_plays_best_profiled, including context setup. Not a bucket; may exceed a+b+c.",
+    "dedup_key_construct_lookup_insert_ns": "Bucket (a): Instant around HashSet key to_vec/sort, contains, and insert only. Excludes covers() and incumbent updates.",
+    "placement_scored_play_ns": "Bucket (b): Instant around placement_scored_play only. Does not include insert or best-play selection.",
+    "remaining_traversal_ns": "Bucket (c): walk_elapsed_ns minus (a) minus (b). Trie walk, covers(), scoring-adjacent bookkeeping, and incumbent compare. No per-node clocks.",
+    "walk_elapsed_ns": "Instant around the two-axis scan_line loops only. Includes (a)+(b)+(c).",
+    "walk_node_visits": "Existing MOVEGEN_NODE_COUNT TLS, enabled only while this opt-in API's guard is live. Default generate_plays_best leaves it disabled.",
+    "walk_split_sample_period": "The component timers sample every 32th operation. Scaled values are estimates, not wall-clock measurements.",
+    "occupied_child_lookup_scaled_ns": "Sample-scaled cell_letter plus trie.child work on occupied cells.",
+    "empty_cell_non_stack_scaled_ns": "Sample-scaled empty-cell masks, trie edge access, rack eligibility checks and loop control, with nested placed-stack/rack mutations subtracted.",
+    "placed_stack_scaled_ns": "Sample-scaled rack count mutations and placed Vec push/pop, timed only inside sampled empty-cell work.",
+    "terminal_callback_scaled_ns": "Sample-scaled terminal check and record callback, excluding nested dedup-key and placement-scoring timers.",
+    "traversal_control_residual_ns": "remaining_traversal_ns minus the sampled occupied, empty-cell, and terminal buckets; includes recursion and unclassified lane/anchor control work.",
+    "split_trustworthy": "True only when each component received samples, the nested placed-stack estimate fits its parent empty-cell estimate, and component sum did not exceed remaining traversal. This is an integrity check, not a confidence bound."
+  },
+  "extra_definition_profile_ignored": true
+}

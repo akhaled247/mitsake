@@ -1,13 +1,22 @@
 """CGP bot helper client and opponent dispatch."""
 
+import hashlib
+import json
+import os
 import subprocess
 import sys
 from pathlib import Path
 from unittest.mock import MagicMock, patch
 
+import pytest
+
 from scrabble_engine.game import Game
 from scrabble_engine.lexicon import default_lexicon_path, get_cached_lexicon
 from scrabble_engine.macondo_client import (
+    _decode_helper_output,
+    _helper_output_sha256,
+    _run_traced_helper,
+    _subprocess_failure_message,
     derive_macondo_bot_seed,
     default_cgp_bot_exe,
     macondo_hasty_play,
@@ -331,3 +340,115 @@ def test_ex043_cli_no_leave_missing_helper(tmp_path: Path):
     )
     assert proc.returncode == 2
     assert "cgp" in proc.stderr.lower() or "helper" in proc.stderr.lower()
+
+
+def test_helper_output_replaces_cp1252_undefined_byte_0x8d():
+    raw = b"PLAY: PASS\n\x8d"
+    with pytest.raises(UnicodeDecodeError):
+        raw.decode("cp1252")
+    decoded = _decode_helper_output(raw)
+    assert decoded.startswith("PLAY: PASS")
+    assert "\ufffd" in decoded
+    assert _decode_helper_output(None) == ""
+    assert _decode_helper_output("PLAY: PASS") == "PLAY: PASS"
+
+
+def test_helper_output_sha256_treats_none_as_empty():
+    empty = hashlib.sha256(b"").hexdigest()
+    assert _helper_output_sha256(None) == empty
+    assert _helper_output_sha256(b"") == empty
+    assert _helper_output_sha256("") == empty
+
+
+def test_subprocess_failure_message_none_streams(tmp_path: Path):
+    failed = subprocess.CompletedProcess(args=["helper"], returncode=11, stdout=None, stderr=None)
+    message = _subprocess_failure_message(failed, cwd=tmp_path)
+    assert "exited with code 11" in message
+    assert "stdout_tail=''" in message
+    assert "stderr_tail=''" in message
+
+
+def test_macondo_bot_play_none_streams_do_not_mask_nonzero_exit(tmp_path: Path):
+    fake_exe = tmp_path / "macondo-cgp-bot.exe"
+    fake_exe.write_text("", encoding="utf-8")
+    data_dir = tmp_path / "macondo"
+    data_dir.mkdir()
+    failed = subprocess.CompletedProcess(args=[str(fake_exe)], returncode=5, stdout=None, stderr=None)
+    with patch("scrabble_engine.macondo_client.subprocess.run", return_value=failed):
+        with pytest.raises(RuntimeError, match="exited with code 5"):
+            macondo_bot_play(
+                "board rack scores 0 lex ENABLE1;",
+                bot_code="NO_LEAVE_BOT",
+                cgp_bot_exe=fake_exe,
+                macondo_data_dir=data_dir,
+            )
+
+
+def test_traced_helper_decodes_byte_0x8d_without_unicodedecodeerror(tmp_path: Path):
+    trace_path = tmp_path / "helper-trace.jsonl"
+    result = _run_traced_helper(
+        [
+            sys.executable,
+            "-c",
+            "import sys; sys.stdout.buffer.write(b'PLAY: PASS\\n\\x8d')",
+        ],
+        cwd=tmp_path,
+        env=os.environ.copy(),
+        timeout=15.0,
+        trace_path=str(trace_path),
+    )
+    assert result.returncode == 0
+    assert "PLAY: PASS" in result.stdout
+    assert "\ufffd" in result.stdout
+    record = json.loads(trace_path.read_text(encoding="utf-8").splitlines()[0])
+    assert record["stdout_sha256"] == _helper_output_sha256(result.stdout)
+    assert record["stderr_sha256"] == _helper_output_sha256(result.stderr)
+
+
+def test_traced_helper_hashes_none_streams_when_capture_fails(tmp_path: Path, monkeypatch):
+    class FakeProcess:
+        pid = 4242
+        returncode = 1
+        args = ["helper"]
+        _handle = 1
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *_args):
+            return False
+
+        def communicate(self, timeout=None):
+            raise OSError("pipe closed")
+
+        def kill(self):
+            return None
+
+        def poll(self):
+            return 1
+
+    monkeypatch.setattr(
+        "scrabble_engine.macondo_client.subprocess.Popen",
+        lambda *_args, **_kwargs: FakeProcess(),
+    )
+    monkeypatch.setattr(
+        "scrabble_engine.macondo_client._windows_process_times",
+        lambda _handle: {
+            "create_filetime_100ns": 1,
+            "exit_filetime_100ns": 2,
+            "kernel_cpu_seconds": 0.0,
+            "user_cpu_seconds": 0.0,
+        },
+    )
+    trace_path = tmp_path / "helper-trace.jsonl"
+    with pytest.raises(OSError, match="pipe closed"):
+        _run_traced_helper(
+            ["helper"],
+            cwd=tmp_path,
+            env={},
+            timeout=5.0,
+            trace_path=str(trace_path),
+        )
+    record = json.loads(trace_path.read_text(encoding="utf-8").splitlines()[0])
+    assert record["stdout_sha256"] == _helper_output_sha256(None)
+    assert record["stderr_sha256"] == _helper_output_sha256(None)
