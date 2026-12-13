@@ -6,6 +6,7 @@ import (
 	"context"
 	"crypto/sha256"
 	"encoding/hex"
+	"encoding/json"
 	"fmt"
 	"os"
 	"path/filepath"
@@ -152,13 +153,42 @@ func run() error {
 	tp.SetStateStackLength(1)
 	tp.RecalculateBoard()
 
+	bestPlayStarted := time.Now()
 	m, err := tp.BestPlay(ctx)
+	bestPlayElapsed := time.Since(bestPlayStarted)
+	if bestplayMetricsJSONRequested(os.Getenv) {
+		payload, marshalErr := formatBestPlayMetricsJSON(bestPlayElapsed.Nanoseconds(), ctx.Err())
+		if marshalErr != nil {
+			return marshalErr
+		}
+		fmt.Printf("METRICS_JSON:%s\n", payload)
+	}
 	if err != nil {
 		return err
 	}
 	desc := strings.TrimSpace(m.ShortDescription())
 	fmt.Printf("PLAY: %s\n", desc)
 	return nil
+}
+
+type bestPlayMetricsRecord struct {
+	BestPlayElapsedNS int64  `json:"bestplay_elapsed_ns"`
+	ContextError      string `json:"context_error"`
+}
+
+func bestplayMetricsJSONRequested(getenv func(string) string) bool {
+	return strings.TrimSpace(getenv("MACONDO_BOT_BESTPLAY_METRICS_JSON")) == "1"
+}
+
+func formatBestPlayMetricsJSON(elapsedNS int64, contextErr error) ([]byte, error) {
+	contextError := ""
+	if contextErr != nil {
+		contextError = contextErr.Error()
+	}
+	return json.Marshal(bestPlayMetricsRecord{
+		BestPlayElapsedNS: elapsedNS,
+		ContextError:      contextError,
+	})
 }
 
 func lexiconFromCGP(cgpstr string) string {
