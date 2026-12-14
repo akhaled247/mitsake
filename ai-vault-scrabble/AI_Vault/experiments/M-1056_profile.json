@@ -1,0 +1,121 @@
+{
+  "experiment_id": "M-1056",
+  "status": "COMPLETE",
+  "source_freeze": "ai-vault-scrabble\\AI_Vault\\experiments\\M-1056_frozen_positions.json",
+  "progress_file": "ai-vault-scrabble\\AI_Vault\\experiments\\M-1056_progress.jsonl",
+  "budget_ms": 5000,
+  "wall_limit_ms": 5500.0,
+  "candidate_settings": {
+    "exact_endgame_tile_threshold": 10,
+    "bounded_native": true
+  },
+  "baseline_settings": {
+    "name": "champion",
+    "candidates": 6,
+    "trials": 4,
+    "rollout_depth": 1,
+    "exact_endgame_tile_threshold": 6
+  },
+  "positions": [
+    {
+      "seed": 20298091,
+      "turn_index": 20,
+      "player": 0,
+      "rack_total": 8,
+      "view_sha256": "7425665e59164e17b8cff332394ea11b44a91d0b0fc362750fab2f92ec8c665f",
+      "candidate": {
+        "action": "Move(kind='play', placements=(Placement(row=6, col=14, letter='D', is_blank=False), Placement(row=7, col=14, letter='E', is_blank=False), Placement(row=8, col=14, letter='C', is_blank=False), Placement(row=9, col=14, letter='E', is_blank=False), Placement(row=11, col=14, letter='N', is_blank=False)), score=30, words=('DECERN',), main_word='DECERN', direction='V', row=6, col=14, exchange=())",
+        "legal": true,
+        "exact_complete": true,
+        "value": 46,
+        "outcome": "win",
+        "nodes": 462,
+        "native_elapsed_ms": 123.99730000000001,
+        "external_wall_ms": 125.15749991871417,
+        "fallback_origin": null
+      },
+      "threshold6": {
+        "action": "Move(kind='play', placements=(Placement(row=5, col=14, letter='D', is_blank=False), Placement(row=6, col=14, letter='I', is_blank=False), Placement(row=7, col=14, letter='C', is_blank=False), Placement(row=8, col=14, letter='I', is_blank=False), Placement(row=9, col=14, letter='E', is_blank=False)), score=27, words=('DICIER',), main_word='DICIER', direction='V', row=5, col=14, exchange=())",
+        "legal": true,
+        "choose_wall_ms": 10.200399905443192,
+        "continuation_exact": true,
+        "value": 43,
+        "outcome": "win",
+        "continuation_nodes": 3,
+        "continuation_native_ms": 1.4358000000000002,
+        "continuation_external_wall_ms": 2.5251000188291073,
+        "fallback_origin": null
+      },
+      "threshold6_regret": 3
+    },
+    {
+      "seed": 20298092,
+      "turn_index": 26,
+      "player": 0,
+      "rack_total": 7,
+      "view_sha256": "dee852a49a8ea9bf47384d48c4aae9f50d79a4d7b7f0cf4395025bb635000ad7",
+      "candidate": {
+        "action": "Move(kind='play', placements=(Placement(row=4, col=2, letter='G', is_blank=False), Placement(row=5, col=2, letter='A', is_blank=False), Placement(row=6, col=2, letter='L', is_blank=False), Placement(row=7, col=2, letter='S', is_blank=False)), score=16, words=('GALS', 'ELL', 'HES'), main_word='GALS', direction='V', row=4, col=2, exchange=())",
+        "legal": true,
+        "exact_complete": true,
+        "value": -30,
+        "outcome": "loss",
+        "nodes": 7038,
+        "native_elapsed_ms": 1038.2983,
+        "external_wall_ms": 1042.456700000912,
+        "fallback_origin": null
+      },
+      "threshold6": {
+        "action": "Move(kind='play', placements=(Placement(row=4, col=2, letter='G', is_blank=False), Placement(row=5, col=2, letter='A', is_blank=False), Placement(row=6, col=2, letter='L', is_blank=False)), score=9, words=('GAL', 'ELL'), main_word='GAL', direction='V', row=4, col=2, exchange=())",
+        "legal": true,
+        "choose_wall_ms": 8.31190007738769,
+        "continuation_exact": true,
+        "value": -39,
+        "outcome": "loss",
+        "continuation_nodes": 47,
+        "continuation_native_ms": 11.6099,
+        "continuation_external_wall_ms": 13.109100051224232,
+        "fallback_origin": null
+      },
+      "threshold6_regret": 9
+    },
+    {
+      "seed": 20298095,
+      "turn_index": 22,
+      "player": 0,
+      "rack_total": 9,
+      "view_sha256": "4dac0f1e3854d2967a6f1a82ed75c1a3fb0d1980f97ef5e945f4c46865525f8a",
+      "candidate": {
+        "action": "Move(kind='play', placements=(Placement(row=3, col=1, letter='A', is_blank=False), Placement(row=5, col=1, letter='A', is_blank=False)), score=19, words=('AVA', 'MAM', 'PAT'), main_word='AVA', direction='V', row=3, col=1, exchange=())",
+        "legal": true,
+        "exact_complete": false,
+        "value": null,
+        "outcome": null,
+        "nodes": 30428,
+        "native_elapsed_ms": 5000.0686,
+        "external_wall_ms": 5023.774800123647,
+        "fallback_origin": "native_immediate_score_fallback"
+      },
+      "threshold6": {
+        "action": "Move(kind='play', placements=(Placement(row=2, col=6, letter='A', is_blank=False), Placement(row=3, col=6, letter='Y', is_blank=False)), score=18, words=('AY', 'AT', 'YAW'), main_word='AY', direction='V', row=2, col=6, exchange=())",
+        "legal": true,
+        "choose_wall_ms": 15.559600200504065,
+        "continuation_exact": true,
+        "value": -74,
+        "outcome": "loss",
+        "continuation_nodes": 6539,
+        "continuation_native_ms": 895.6769999999999,
+        "continuation_external_wall_ms": 898.0396999977529,
+        "fallback_origin": null
+      }
+    }
+  ],
+  "gates": {
+    "candidate_completed_all": false,
+    "candidate_wall_within_5500ms_all": true,
+    "threshold6_continuations_exact_all": true,
+    "all_actions_legal": true
+  },
+  "authorize_local_match": false,
+  "no_m1038_change": true
+}

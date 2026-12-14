@@ -1,0 +1,9 @@
+# M-1056 closeout — threshold-10 archived endgame diagnostic
+
+**Status: LOCAL DECISION DIAGNOSTIC COMPLETE / MATCH GATE FAILED.** Three untouched public views were frozen before any solver call from complete M951 common-world games. Selection used search-seat decisions with empty bag and 7–10 total rack tiles; source seed/turn and public-view hashes are in `M-1056_frozen_positions.json`. No future board, opponent rack, or ordered bag data was passed to either arm.
+
+The existing exact threshold-10 solver completed two positions within its 5,000 ms bounded API: rack totals 8 and 7, external walls 125 ms and 1,042 ms, nodes 462 and 7,038. Their exact final spreads were +46 (win) and -30 (loss). Threshold-6 champion actions, valued by exact continuations, were +43 and -39, giving regrets 3 and 9 points. Both actions had the same W/L category as the threshold-10 optimum.
+
+On the 9-tile position, threshold-10 reached 30,428 nodes and hit the 5,000 ms bound (5,024 ms external). It returned the native legal immediate-score fallback; the action successfully applied to the reconstructed legal game. Exact candidate value is therefore unknown. Threshold-6 continuation completed in 898 ms at -74. The exact completion gate failed, so no local game comparison was run and no competitive seeds were reserved. M1038 is untouched.
+
+The failure is localized to solver growth at 9 combined rack tiles, not a legality defect. The focused Rust/Python expanded-threshold parity test passed (`tests/test_rust_endgame_parity.py::test_expanded_rack_threshold_matches_python`). No solver source change was justified by this three-position diagnostic. Artifacts: `M-1056_profile.json`, `M-1056_progress.jsonl`, preregistration, frozen position manifest, and runner `mitsake/scripts/m1056_threshold10_archived_endgame.py`.
