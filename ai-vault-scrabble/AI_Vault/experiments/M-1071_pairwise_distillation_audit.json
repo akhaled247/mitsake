@@ -1,0 +1,21 @@
+{
+  "experiment": "M1071",
+  "status": "INTEGRITY_PASS",
+  "cohort_sha256": "c714da488ced42104333150ceab155b3f28e4b9083a9fa2c9be1499b24f11f01",
+  "model_sha256": "25132c3e90b62da3c0604d07d36b03c8905fb43b75dd5a6488e3bde47c83678f",
+  "result_sha256": "85e83097e9438a37bb7120b2eb6c4faa109880d129539aad45f7682e3ed3eeab",
+  "code_sha256": "e458a4a7cb27c9bc32f3878b6e814736bfcb11fa9d44f14746438f43c1fd79d8",
+  "dataset_checks": {
+    "48_roots_exactly_once": true,
+    "seed_cluster_split_disjoint": true,
+    "24_clusters_14_dev_10_holdout": true,
+    "archived_action_in_legal_candidate_support": true,
+    "all_features_and_teacher_values_finite": true,
+    "public_views_have_no_hidden_or_future_fields": true,
+    "source_progress_hashes_match": true,
+    "holdout_validation_world_count_128_per_root": true,
+    "model_and_result_hashes_match": true
+  },
+  "notes": "Candidate actions are reconstructed from the public legal generator; archived action placement identity was matched into that legal support.",
+  "audit_sha256": "29fd89960721d58b94d646148c3e2ea926218e984d502d6d919ee8f0217924d4"
+}

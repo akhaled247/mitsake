@@ -1,0 +1,13 @@
+# M1071 pairwise search distillation closeout
+
+**Decision: reject the reranker; no source integration or self-play.** The model lost to both baselines on independent heldout worlds, and the native teacher did not produce enough stable pairwise gaps to justify more training effort.
+
+The frozen cohort contains **48 legal public decision views from 24 seed clusters**: 28 development views from 14 clusters, 20 heldout views from 10 disjoint clusters. Each cluster contributes one early and one mid-bag view across its seat-swapped games. Candidate support was the eight static-equity leaders plus the archived budget96 action when excluded. All 48 archived actions matched a legal generated action; all teacher features and values were finite; source hashes, cluster separation, public-view fields, per-root coverage, and artifact checksums pass (`M-1071_pairwise_distillation_audit.json`). The source event traces' hidden racks and future events were not used.
+
+Pairwise labels use common-world native legal-state depth-2 max-score values. Starting at 32 worlds, ambiguous gaps received 32 additional worlds; gaps still crossing zero were omitted. Only **355/800 development pairs (44%)** became training labels; the other 445 remained ambiguous after 64 worlds. On heldout roots, paired-gap signs agreed **391/528 (74.1%)** between independent 32-world batches where both were available. This is too noisy for reliable pairwise distillation.
+
+One root-balanced 33-feature linear ranker was fit on development clusters only. It selected a different action on 10/20 heldout roots versus equity and 7/20 versus budget96. Fresh 128-world paired validation across 10 heldout clusters gave model-minus-equity utility **-3.07** (cluster-bootstrap 95% CI **[-5.54,-0.91]**) and model-minus-budget96 **-3.00** (**[-5.34,-1.07]**). Positive favors the model, so both comparisons reject it. Inference itself was cheap (**0.162 ms mean, 0.201 ms p95**); the bottleneck was label reliability/generalization, not CPU scoring. Discovery cost was 252 s native across 48 roots; heldout validation used 3,840 native calls and 30 s total native wall.
+
+The exact screened model is preserved for audit, not deployment. Reproduce with `mitsake/.venv/Scripts/python.exe mitsake/scripts/m1071_pairwise_distillation.py`; the seedless batch parity preflight is `--preflight` (already recorded; outputs are exclusive-create). No matches, official seeds, defaults, or engine source changed. M1038 remains held and untouched.
+
+Artifacts: preregistration, frozen cohort, preflight(s), `M-1071_pairwise_distillation_values.jsonl`, model, result, audit, and runner. The paired utility result is model-based decision regret, not W/D strength evidence.
