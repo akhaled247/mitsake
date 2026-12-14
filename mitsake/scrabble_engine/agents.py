@@ -536,9 +536,9 @@ class SearchAgent:
                 "the 12- or 24-candidate equity-score-union depth-2 court, and a 6000 ms cap"
             )
         if total_decision_deadline_ms is not None and (
-            total_decision_deadline_ms <= 0.0 or rollout_depth != 2
+            total_decision_deadline_ms <= 0.0 or rollout_depth not in (1, 2)
         ):
-            raise ValueError("total_decision_deadline_ms requires a positive deadline and rollout_depth=2")
+            raise ValueError("total_decision_deadline_ms requires a positive deadline and rollout_depth 1 or 2")
         if search_decision_deadline_reserve_ms < 0.0:
             raise ValueError("search_decision_deadline_reserve_ms must be nonnegative")
         if search_decision_deadline_reserve_ms > 0.0 and (

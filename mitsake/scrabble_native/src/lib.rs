@@ -3563,7 +3563,7 @@ fn evaluate_bounded_peg_endgame_root_candidates_protected_broad_screen(
 }
 
 #[pyfunction]
-#[pyo3(signature = (board, rack_counts, cross_masks, unseen, opponent_rack_size, seed, candidates, trials, reject_score_sacrifice, rng_state, candidate_pool="equity"))]
+#[pyo3(signature = (board, rack_counts, cross_masks, unseen, opponent_rack_size, seed, candidates, trials, reject_score_sacrifice, rng_state, candidate_pool="equity", deadline_ms=None))]
 fn search_choose(
     py: Python<'_>,
     board: &[u8],
@@ -3577,6 +3577,7 @@ fn search_choose(
     reject_score_sacrifice: bool,
     rng_state: Bound<'_, PyAny>,
     candidate_pool: &str,
+    deadline_ms: Option<f64>,
 ) -> PyResult<(
     Option<(
         i32,
@@ -3588,9 +3589,13 @@ fn search_choose(
         Vec<String>,
     )>,
     Py<PyAny>,
+    usize,
 )> {
     if candidates == 0 {
         return Err(PyValueError::new_err("candidates must be at least 1"));
+    }
+    if deadline_ms.is_some_and(|limit| !limit.is_finite() || limit < 0.0) {
+        return Err(PyValueError::new_err("deadline_ms must be finite and nonnegative"));
     }
     parse_cross_masks(&cross_masks)?;
     let board_arr = parse_board(board)?;
@@ -3601,7 +3606,7 @@ fn search_choose(
     let trie = trie_guard
         .as_ref()
         .ok_or_else(|| PyValueError::new_err("call init_trie first"))?;
-    let (play, new_rng) = search::search_choose_legacy(
+    let (play, new_rng, completed_trials) = search::search_choose_legacy(
         py,
         &board_arr,
         &rack,
@@ -3615,8 +3620,9 @@ fn search_choose(
         candidate_pool,
         rng_state.into(),
         trie,
+        deadline_ms,
     )?;
-    Ok((play.map(|p| scored_to_tuple(&p)), new_rng))
+    Ok((play.map(|p| scored_to_tuple(&p)), new_rng, completed_trials))
 }
 
 #[pyfunction]

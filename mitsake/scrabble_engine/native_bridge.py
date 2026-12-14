@@ -891,7 +891,21 @@ def native_search_choose(
         _ensure_trie(view.lexicon)
     unseen = [(letter, int(count)) for letter, count in view.unseen.items()]
     started = time.perf_counter()
-    packed, new_rng = scrabble_native.search_choose(
+    decision_deadline_ms = None
+    decision_budget = getattr(agent, "total_decision_deadline_ms", None)
+    if decision_budget is not None:
+        elapsed_ms = (
+            (time.perf_counter() - agent._active_decision_started) * 1000.0
+            if agent._active_decision_started is not None
+            else 0.0
+        )
+        decision_deadline_ms = agent._remaining_decision_budget_ms(
+            decision_budget,
+            decision_budget,
+            elapsed_ms,
+            agent.search_decision_deadline_reserve_ms,
+        )
+    packed, new_rng, completed_trials = scrabble_native.search_choose(
         pack_board_cells(view.board),
         _rack_counts(view.rack),
         pack_cross_masks(view.board, view.lexicon),
@@ -903,6 +917,7 @@ def native_search_choose(
         agent.reject_score_sacrifice_override,
         agent.rng.getstate(),
         agent.candidate_pool,
+        deadline_ms=decision_deadline_ms,
     )
     elapsed = time.perf_counter() - started
     agent.rng.setstate(_normalize_rng_state(new_rng))
@@ -910,14 +925,14 @@ def native_search_choose(
         stats.root_generations += 1
         stats.root_gen_seconds += elapsed
         stats.opponent_reply_max_score_calls = 0
-        stats.opponent_reply_generations = agent.candidates * agent.trials
-        stats.simulations = agent.candidates * agent.trials
+        stats.opponent_reply_generations = completed_trials
+        stats.simulations = completed_trials
     elif agent.last_stats is not None:
         agent.last_stats.root_generations += 1
         agent.last_stats.root_gen_seconds += elapsed
         agent.last_stats.opponent_reply_max_score_calls = 0
-        agent.last_stats.opponent_reply_generations = agent.candidates * agent.trials
-        agent.last_stats.simulations = agent.candidates * agent.trials
+        agent.last_stats.opponent_reply_generations = completed_trials
+        agent.last_stats.simulations = completed_trials
     if packed is None:
         return None
     return scored_tuple_to_move(packed)

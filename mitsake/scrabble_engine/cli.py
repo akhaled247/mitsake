@@ -113,10 +113,8 @@ def _search_agent(seed: int, candidates: int, trials: int, decision_budget_ms: f
     if not rust_engine_enabled():
         raise ValueError("--decision-budget-ms requires SCRABBLE_ENGINE=rust")
     return SearchAgent(seed=seed, candidates=candidates, trials=trials,
-                       exact_endgame=True, reply_eval="max_score", rollout_depth=2,
+                       exact_endgame=True, reply_eval="max_score", rollout_depth=1,
                        rollout_depth_ms_cap=decision_budget_ms,
-                       candidate_pool="equity_score_union", depth2_inner_eval="score",
-                       depth2_objective="spread", search_depth2_allocator="uniform",
                        total_decision_deadline_ms=decision_budget_ms,
                        search_decision_deadline_reserve_ms=15.0)
 
@@ -203,6 +201,8 @@ def _dispatch(args: argparse.Namespace) -> int:
         if args.decision_budget_ms is not None:
             payload["decision_budget_ms"] = args.decision_budget_ms
             payload["decision_deadline_overrun_ms"] = agent.last_stats.decision_deadline_overrun_ms
+            payload["rollout_depth_used"] = agent.last_stats.rollout_depth_used
+            payload["completed_trials"] = agent.last_stats.simulations
         print(json.dumps(payload, indent=2))
         return 0
     if args.command == "play":

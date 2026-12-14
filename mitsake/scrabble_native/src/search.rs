@@ -1404,10 +1404,12 @@ pub fn search_choose_legacy(
     candidate_pool: &str,
     rng_state: Py<PyAny>,
     trie: &Trie,
-) -> PyResult<(Option<ScoredPlacement>, Py<PyAny>)> {
+    deadline_ms: Option<f64>,
+) -> PyResult<(Option<ScoredPlacement>, Py<PyAny>, usize)> {
+    let started = Instant::now();
     let all = generate_plays_all(board, rack_counts, cross_masks, trie);
     if all.plays.is_empty() {
-        return Ok((None, rng_state));
+        return Ok((None, rng_state, 0));
     }
     let ranked = rank_search_candidates(board, rack_counts, all.plays, candidates, candidate_pool)
         .map_err(PyValueError::new_err)?;
@@ -1416,6 +1418,8 @@ pub fn search_choose_legacy(
     let mut best = equity_top.clone();
     let mut best_value = -1e18f64;
     let mut rng = rng_state;
+    let mut completed_trials = 0usize;
+    let mut interrupted = false;
 
     for play in &ranked {
         let mut board_after = *board;
@@ -1431,6 +1435,10 @@ pub fn search_choose_legacy(
         let leave = crate::evaluate::leave_value(&leave_letters, &leave_blanks);
         let mut total = 0.0;
         for _ in 0..trials {
+            if deadline_ms.is_some_and(|limit| started.elapsed().as_secs_f64() * 1000.0 >= limit) {
+                interrupted = true;
+                break;
+            }
             let (sampled, new_rng) = sample_opponent(py, unseen, opponent_rack_size, rng.bind(py))?;
             rng = new_rng;
             let reply_counts = rack_counts_from_tokens(&sampled);
@@ -1438,6 +1446,14 @@ pub fn search_choose_legacy(
             let reply = generate_plays_max_score(&board_after, &reply_counts, &reply_masks, trie);
             let value = play.score as f64 - reply.max_score as f64 + leave;
             total += value;
+            completed_trials += 1;
+            if deadline_ms.is_some_and(|limit| started.elapsed().as_secs_f64() * 1000.0 >= limit) {
+                interrupted = true;
+                break;
+            }
+        }
+        if interrupted {
+            break;
         }
         let mean = total / trials as f64;
         if mean > best_value {
@@ -1445,9 +1461,13 @@ pub fn search_choose_legacy(
             best = play.clone();
         }
     }
-    let chosen = apply_score_sacrifice_guard(&best, &equity_top, reject_sacrifice);
+    let chosen = if interrupted {
+        equity_top
+    } else {
+        apply_score_sacrifice_guard(&best, &equity_top, reject_sacrifice)
+    };
     let _ = seed;
-    Ok((Some(chosen), rng))
+    Ok((Some(chosen), rng, completed_trials))
 }
 
 fn cap_reached(start: Instant, cap_ms: f64) -> bool {
@@ -7378,7 +7398,7 @@ pub fn search_choose_depth2(
             let top_eq = crate::evaluate::equity(board, rack_counts, &ranked[0]);
             let second_eq = crate::evaluate::equity(board, rack_counts, &ranked[1]);
             if top_eq - second_eq > gap_max {
-                let (play, new_rng) = search_choose_legacy(
+                let (play, new_rng, _) = search_choose_legacy(
                     py,
                     board,
                     rack_counts,
@@ -7392,6 +7412,7 @@ pub fn search_choose_depth2(
                     candidate_pool,
                     rng_state,
                     trie,
+                    None,
                 )?;
                 return Ok((
                     play,

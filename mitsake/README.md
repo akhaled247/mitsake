@@ -34,7 +34,7 @@ Agents: `random`, `uniform`, `greedy`, `heuristic`, `search`.
 
 `search` is a seeded two-ply sample. It draws the opponent's rack from the combined unseen tiles. It does not see the real hidden rack.
 
-`best` and `analyze` accept `--decision-budget-ms` for an opt-in cooperative total decision budget on native two-ply search (`SCRABBLE_ENGINE=rust`), including bounded exact-endgame work. The budget must exceed 15 ms; the engine reserves 15 ms for finalization and returns its legal search result or fallback if work is interrupted. This is a cooperative search budget, not an operating-system hard stop. Omitting the option preserves the existing search behavior.
+`best` and `analyze` accept `--decision-budget-ms` for an opt-in cooperative total decision budget on the native depth-1 search (`SCRABBLE_ENGINE=rust`), including bounded exact-endgame work. The budget must exceed 15 ms; the engine reserves 15 ms for finalization. Root generation remains complete, and rollout interruption is checked between complete trials; when interrupted, the engine keeps the legal equity-ranked fallback. One in-flight trial and complete root generation can overrun the budget, so this is not an operating-system hard stop. Omitting the option preserves the existing search behavior.
 
 Project memory for the next session is in `AI_Vault/README.md`.
 

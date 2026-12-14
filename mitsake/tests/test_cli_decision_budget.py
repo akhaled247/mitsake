@@ -4,6 +4,7 @@ import subprocess
 import sys
 from pathlib import Path
 
+from scrabble_engine.agents import SearchAgent
 from scrabble_engine.board import Board
 from scrabble_engine.game import Game
 from scrabble_engine.lexicon import load_wordlist
@@ -12,6 +13,30 @@ from scrabble_engine.tiles import Tile, make_bag
 
 ROOT = Path(__file__).resolve().parents[1]
 TINY = ROOT / "tests" / "data" / "tiny.txt"
+
+
+def test_budgeted_depth1_preserves_complete_search_choice_and_rng_when_uninterrupted():
+    lexicon = load_wordlist(TINY)
+    game = Game.new(lexicon, seed=1)
+    control = SearchAgent(seed=918, candidates=6, trials=4)
+    budgeted = SearchAgent(
+        seed=918,
+        candidates=6,
+        trials=4,
+        rollout_depth=1,
+        total_decision_deadline_ms=10_000.0,
+        search_decision_deadline_reserve_ms=15.0,
+    )
+
+    control_move = control.choose(game.public_view())
+    budgeted_move = budgeted.choose(game.public_view())
+
+    assert (budgeted_move.kind, budgeted_move.placement_key()) == (
+        control_move.kind,
+        control_move.placement_key(),
+    )
+    assert budgeted.rng.getstate() == control.rng.getstate()
+    assert budgeted.last_stats.simulations == control.last_stats.simulations == 24
 
 
 def run(*args: str, engine: str = "rust") -> subprocess.CompletedProcess[str]:
@@ -89,6 +114,7 @@ def test_installed_cli_exposes_opt_in_budget_and_preserves_default_path(tmp_path
     assert default_repeat.returncode == 0, default_repeat.stderr
     assert bounded.returncode == 0, bounded.stderr
     assert default_repeat.stdout == default.stdout
+    assert bounded.stdout == default.stdout
     assert_cli_action_legal(Game.load(game_path, load_wordlist(TINY)), default.stdout)
     from scrabble_engine.macondo_move import parse_macondo_play_line
     bounded_move = parse_macondo_play_line(game.board, bounded.stdout.strip(), game.lexicon)
@@ -140,5 +166,7 @@ def test_analyze_reports_applied_cooperative_budget(tmp_path):
     report = json.loads(result.stdout)
     assert report["decision_budget_ms"] == 100.0
     assert report["decision_deadline_overrun_ms"] >= 0
+    assert report["rollout_depth_used"] == 1
+    assert 0 <= report["completed_trials"] <= report["candidates"] * report["trials"]
     action = report["choice"]
     assert action
