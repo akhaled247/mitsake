@@ -14,10 +14,12 @@ python -m scrabble_engine new --seed 1 --out game.json
 python -m scrabble_engine show --game game.json
 python -m scrabble_engine moves --game game.json
 python -m scrabble_engine best --game game.json --agent heuristic
+python -m scrabble_engine best --game game.json --agent search --decision-budget-ms 2500
 python -m scrabble_engine play --game game.json --at 8H --word HELLO
 python -m scrabble_engine exchange --game game.json --tiles AE
 python -m scrabble_engine pass --game game.json
 python -m scrabble_engine analyze --game game.json --candidates 5 --trials 4
+python -m scrabble_engine analyze --game game.json --decision-budget-ms 2500
 python -m scrabble_engine selfplay --games 20 --seed 20261010 --agent-a heuristic --agent-b greedy
 python -m scrabble_engine.match_eval --agent-a search --agent-b heuristic --games 20 --seed 20261010 --json-out match_report.json
 ```
@@ -31,6 +33,8 @@ A lowercase letter in `--word` is a blank. Coordinates use the usual convention:
 Agents: `random`, `uniform`, `greedy`, `heuristic`, `search`.
 
 `search` is a seeded two-ply sample. It draws the opponent's rack from the combined unseen tiles. It does not see the real hidden rack.
+
+`best` and `analyze` accept `--decision-budget-ms` for an opt-in cooperative total decision budget on native two-ply search (`SCRABBLE_ENGINE=rust`), including bounded exact-endgame work. The budget must exceed 15 ms; the engine reserves 15 ms for finalization and returns its legal search result or fallback if work is interrupted. This is a cooperative search budget, not an operating-system hard stop. Omitting the option preserves the existing search behavior.
 
 Project memory for the next session is in `AI_Vault/README.md`.
 

@@ -4,11 +4,12 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import sys
 from pathlib import Path
 
 from . import __version__
-from .agents import make_agent
+from .agents import SearchAgent, make_agent, rust_engine_enabled
 from .benchmark import play_series
 from .game import Game
 from .lexicon import default_lexicon_path, get_cached_lexicon, load_wordlist
@@ -49,6 +50,8 @@ def main(argv: list[str] | None = None) -> int:
     best.add_argument("--seed", type=int, default=0)
     best.add_argument("--candidates", type=int, default=6)
     best.add_argument("--trials", type=int, default=4)
+    best.add_argument("--decision-budget-ms", type=_decision_budget_ms, default=None,
+                      help="opt-in cooperative total search budget in ms (reserves 15 ms for finalization)")
 
     play = sub.add_parser("play", help="apply a play and save")
     _add_game(play)
@@ -67,6 +70,8 @@ def main(argv: list[str] | None = None) -> int:
     analyze.add_argument("--trials", type=int, default=4)
     analyze.add_argument("--candidates", type=int, default=5)
     analyze.add_argument("--seed", type=int, default=0)
+    analyze.add_argument("--decision-budget-ms", type=_decision_budget_ms, default=None,
+                         help="opt-in cooperative total search budget in ms (reserves 15 ms for finalization)")
 
     selfplay = sub.add_parser("selfplay", help="play a series and print a summary")
     _add_lexicon(selfplay)
@@ -90,6 +95,30 @@ def main(argv: list[str] | None = None) -> int:
 
 def _add_lexicon(parser: argparse.ArgumentParser) -> None:
     parser.add_argument("--lexicon", default=str(default_lexicon_path()))
+
+
+def _decision_budget_ms(value: str) -> float:
+    try:
+        budget = float(value)
+    except ValueError as error:
+        raise argparse.ArgumentTypeError("decision budget must be a number greater than 15 ms") from error
+    if not math.isfinite(budget) or budget <= 15.0:
+        raise argparse.ArgumentTypeError("decision budget must be finite and greater than the 15 ms finalization reserve")
+    return budget
+
+
+def _search_agent(seed: int, candidates: int, trials: int, decision_budget_ms: float | None):
+    if decision_budget_ms is None:
+        return make_agent("search", seed=seed, candidates=candidates, trials=trials)
+    if not rust_engine_enabled():
+        raise ValueError("--decision-budget-ms requires SCRABBLE_ENGINE=rust")
+    return SearchAgent(seed=seed, candidates=candidates, trials=trials,
+                       exact_endgame=True, reply_eval="max_score", rollout_depth=2,
+                       rollout_depth_ms_cap=decision_budget_ms,
+                       candidate_pool="equity_score_union", depth2_inner_eval="score",
+                       depth2_objective="spread", search_depth2_allocator="uniform",
+                       total_decision_deadline_ms=decision_budget_ms,
+                       search_decision_deadline_reserve_ms=15.0)
 
 
 def _add_game(parser: argparse.ArgumentParser) -> None:
@@ -149,12 +178,18 @@ def _dispatch(args: argparse.Namespace) -> int:
         _print_score(game, args.at, args.word)
         return 0
     if args.command == "best":
-        agent = make_agent(args.agent, seed=args.seed, candidates=args.candidates, trials=args.trials)
+        if args.decision_budget_ms is not None and args.agent != "search":
+            raise ValueError("--decision-budget-ms requires --agent search")
+        agent = (
+            _search_agent(args.seed, args.candidates, args.trials, args.decision_budget_ms)
+            if args.agent == "search"
+            else make_agent(args.agent, seed=args.seed, candidates=args.candidates, trials=args.trials)
+        )
         move = agent.choose(game.public_view())
         print(notation(game.board, move))
         return 0
     if args.command == "analyze":
-        agent = make_agent("search", seed=args.seed, candidates=args.candidates, trials=args.trials)
+        agent = _search_agent(args.seed, args.candidates, args.trials, args.decision_budget_ms)
         move = agent.choose(game.public_view())
         payload = {
             "agent": "search",
@@ -165,6 +200,9 @@ def _dispatch(args: argparse.Namespace) -> int:
             "score": move.score,
             "words": list(move.words),
         }
+        if args.decision_budget_ms is not None:
+            payload["decision_budget_ms"] = args.decision_budget_ms
+            payload["decision_deadline_overrun_ms"] = agent.last_stats.decision_deadline_overrun_ms
         print(json.dumps(payload, indent=2))
         return 0
     if args.command == "play":
