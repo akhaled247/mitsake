@@ -2113,3 +2113,8 @@ The 4-game `20298311`-`20298314` heuristic root result is preliminary only and m
 ## M1118 Quackle panel invocation
 
 Seed clusters `20301871`-`20301890` were marked `INVOKED_RETIRED` immediately before launching the frozen 80-game external screen on 2026-12-18. The block must remain retired if any game or audit fails.
+
+
+## M1118 Quackle panel disposition
+
+The 20301871-20301890 block completed 80/80 games and passed independent audit: 80 legal public-view replays, 20 paired clusters, zero game errors, all clocks within 60 seconds. Afterstate W/D/L 17/0/23; champion W/D/L 23/0/17; paired match-point delta -0.150 (cluster-bootstrap 95% CI -0.275 to -0.025); paired mean spread delta -28.225 (95% CI -60.750 to 0.325). Exploratory only; no champion promotion. Detailed evidence: `../scrabble-proof-clock/ai-vault-scrabble/AI_Vault/experiments/M1118_quackle_external_results.md`. The initial audit schema mismatch and correction are documented there and in the retained failure record.
