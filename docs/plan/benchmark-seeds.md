@@ -2104,3 +2104,7 @@ The 4-game `20298311`-`20298314` heuristic root result is preliminary only and m
 ## M1118 official local panel disposition
 
 **M1118 disposition (2026-12-18):** Consume official local NWL23 seeds **20301859–20301870** after 12 seat-swapped clusters / 24 games completed and the independent trace, selector, clock, score, and WDL audit passed. Descriptive treatment W/D/L 14/0/10; match points 0.5833; mean spread -0.75. The original runner audit exit 1 and stderr are preserved with the independent reconciliation; no champion promotion. Full evidence: `../scrabble-proof-clock/ai-vault-scrabble/AI_Vault/experiments/M1118_afterstate_paired_results.md`. M1038 remains held.
+
+## M1118 external Quackle panel reservation
+
+**M1118 external reservation (2026-12-18):** Reserve fresh official local NWL23 seeds **20301871–20301890** for 20 paired clusters / 80 games: the frozen M1118 afterstate treatment and champion each play pinned Quackle Toronto in both seats, using the M1094 adapter and equal 60,000 ms actor clocks. Status `RESERVED_NOT_INVOKED`; invoke once after source freeze and preflight. Prereg `../scrabble-proof-clock/ai-vault-scrabble/AI_Vault/experiments/M1118_quackle_external_preregistration.md`; freeze `../scrabble-proof-clock/ai-vault-scrabble/AI_Vault/experiments/M1118_quackle_source_freeze.json`. Exploratory/no promotion; M1038 held.
