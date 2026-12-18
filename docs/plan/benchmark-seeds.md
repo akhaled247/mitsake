@@ -2108,3 +2108,8 @@ The 4-game `20298311`-`20298314` heuristic root result is preliminary only and m
 ## M1118 external Quackle panel reservation
 
 **M1118 external reservation (2026-12-18):** Reserve fresh official local NWL23 seeds **20301871–20301890** for 20 paired clusters / 80 games: the frozen M1118 afterstate treatment and champion each play pinned Quackle Toronto in both seats, using the M1094 adapter and equal 60,000 ms actor clocks. Status `RESERVED_NOT_INVOKED`; invoke once after source freeze and preflight. Prereg `../scrabble-proof-clock/ai-vault-scrabble/AI_Vault/experiments/M1118_quackle_external_preregistration.md`; freeze `../scrabble-proof-clock/ai-vault-scrabble/AI_Vault/experiments/M1118_quackle_source_freeze.json`. Exploratory/no promotion; M1038 held.
+
+
+## M1118 Quackle panel invocation
+
+Seed clusters `20301871`-`20301890` were marked `INVOKED_RETIRED` immediately before launching the frozen 80-game external screen on 2026-12-18. The block must remain retired if any game or audit fails.
