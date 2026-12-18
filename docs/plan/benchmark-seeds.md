@@ -2100,3 +2100,7 @@ Register the next **keep/revert** cycle as a new row with the exact `base_seed`/
 `python3 benchmarks/paired_engine_benchmark.py --baseline-bundle <zip> --candidate-bundle <zip> --base-seed <seed> --games <n>`
 
 The 4-game `20298311`-`20298314` heuristic root result is preliminary only and must never be reused. The freeze zip `BENCH-root-harness-20298311-engine-snapshot.zip` is a current tested correctness-gate snapshot; baseline match identity is unproven. Do not hand-edit a row back to `RESERVED_NOT_INVOKED` after an invocation attempt. Lexicon remains local NWL23 (`mitsake/lexicons/nwl23.txt`); opponent is frozen heuristic, not Macondo. This paired runner is an internal pre-screen, not a Macondo panel.
+
+## M1118 official local panel disposition
+
+**M1118 disposition (2026-12-18):** Consume official local NWL23 seeds **20301859–20301870** after 12 seat-swapped clusters / 24 games completed and the independent trace, selector, clock, score, and WDL audit passed. Descriptive treatment W/D/L 14/0/10; match points 0.5833; mean spread -0.75. The original runner audit exit 1 and stderr are preserved with the independent reconciliation; no champion promotion. Full evidence: `../scrabble-proof-clock/ai-vault-scrabble/AI_Vault/experiments/M1118_afterstate_paired_results.md`. M1038 remains held.
