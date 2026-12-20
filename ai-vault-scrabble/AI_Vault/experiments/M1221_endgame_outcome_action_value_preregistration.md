@@ -1,0 +1,9 @@
+﻿# M1221 endgame outcome action-value diagnostic
+
+**Retrospective seedless position diagnostic. No full-game outcome or strength inference.** M1220 found only one changed move with a completed root proof, so it did not establish that the new action improves on Mitsake's recorded action. M1221 compares exact W/D/L categories of the outcome solver's action and the recorded action on a disjoint frozen cohort.
+
+Use the earliest eligible bag-empty Mitsake decision in each of M1126 depth-2 clusters 13–24 (game0 before game1, chronological order); include every eligible state and do not require a fixed count. Eligibility: 7–10 total rack tiles, a recorded legal decision completion immediately after start, and public unseen inventory sufficient to reconstruct the opponent rack exactly because bag count is zero. No terminal game outcomes or later moves may be read.
+
+For each state, reconstruct complete-information game state and validate tile conservation. Run `native_solve_endgame_outcome_bounded` (250 ms, max rack tiles 10) to obtain candidate move/category. Independently apply both the recorded action and candidate action to cloned states and run `native_prove_endgame_outcome_bounded` for the acting player (250 ms each). Record categories only when proved; compare candidate-minus-recorded category on paired complete proofs. Apply the same legality and tile checks to both actions. Record all progress incrementally; persist no rack, board, move notation, hidden-state detail, or actual game outcomes.
+
+This is a mechanism validation on retrospective positions, not a counterfactual win estimate or strength result. No official seeds or engine/default changes. Integration requires a measurable paired W/D improvement with uncertainty, a strict wall bound, correctness coverage, and a fresh prospective external panel.
