@@ -1,0 +1,5 @@
+# M1190 Macondo v1.0.8 GCG line-format closeout
+
+The single-game (non-paired) integration completed on NWL23 with Macondo v1.0.8 HASTY_BOT as player 1 and Mitsake CUSTOM_BOT as player 2. Macondo completed 22 total turns (11 each), accepted all 11 Mitsake actions, and exited successfully. The bridge trace has 11 decision rows and zero errors. This validates the adapter on this seat and this one game only; no strength or fair-clock conclusion follows. Development seed `118500604` was used only for seedless integration, not an official match seed.
+
+The bridge profile was deliberately 1 candidate × 1 trial for this plumbing check. Mean custom endpoint wall was 3,018 ms/action (max 3,123 ms), including Python process startup and lexicon construction. This is a substantial repeated overhead and makes a persistent local service the next engineering improvement. Artifacts: `.tools/macondo-v1.0.8/m1190-diagnostic/`, `M1190_macondo_v108_gcg_line_format_preregistration.md`, and `mitsake/scripts/m1186_macondo_v1_custom_bot.py`.

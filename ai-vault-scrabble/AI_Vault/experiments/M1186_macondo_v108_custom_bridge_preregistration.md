@@ -1,0 +1,7 @@
+# M1186 Macondo v1.0.8 custom-engine bridge preflight
+
+**Scope: seedless integration preflight only.** Macondo's official v1.0.8 Windows release is installed under `.tools/` and checksum-verified. Its new autoplay shell supports per-turn external engines through a GCG history file, acting rack, and one JSON action. This preflight checks whether current Mitsake can act through that interface under NWL23 without modifying champion behavior or invoking official match seeds.
+
+The bridge will reconstruct the public board, scores, bag count, current player and scoreless-turn count by replaying the GCG history; it will use only the supplied acting rack and public history. It will reject malformed histories, illegal move/rack accounting, rule/score mismatches, lexicon mismatches and inconsistent rack arguments. It will choose with the current default SearchAgent (6 candidates, 4 trials, one local process per decision) and return a standard place/exchange/pass JSON response. Per-call wall time and selected move are logged locally.
+
+The integration smoke is one seat-swapped game pair with development seed 118500600 against Macondo v1.0.8 HASTY_BOT, NWL23, standard English distribution and WESPA end conditions. This tests protocol, legality, GCG replay, both seat mappings and clock telemetry only. Outcomes are not a strength comparison; no formal seeds or champion-adoption criteria are involved. The head-to-head M1.0.8 SIMMING profile requires a separate prospective registration and a fresh official seed reservation after this bridge passes.

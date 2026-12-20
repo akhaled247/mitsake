@@ -1,0 +1,7 @@
+# M1193 Macondo v1.0.8 custom bridge seat-swap diagnostic
+
+**Scope: seedless bridge plumbing only.** M1190's single p2 game passed. M1187–M1189 exposed paired-mode actor mismatches. M1191 stopped before game start because its JSON had a UTF-8 BOM; M1192 stopped before game start because the bridge script path was omitted from external-engine arguments. This run uses BOM-free JSON and the exact M1190 argument-vector form.
+
+Run exactly two one-game NWL23 `autoplay` invocations at development seed `118500607`: (A) HASTY_BOT p1, Mitsake CUSTOM_BOT p2; (B) Mitsake CUSTOM_BOT p1, HASTY_BOT p2. Use one thread and the M1190 1 candidate × 1 trial profile. Do not use `gamePairs`. Give each invocation a separate output directory, experiment ID, and trace. Do not inspect or compare game outcomes. Record exit status, Macondo completed turns by seat, successful bridge actions, external player index, bridge errors, and endpoint wall times. Stop at the first nonzero exit or bridge error; no retries or replacement games. The development seed is not an official match seed and must not be entered in the benchmark seed registry.
+
+Plumbing pass requires both invocations to exit zero, complete a game, and show one successful bridge action per Macondo-reported custom turn, with every trace row assigned to the expected seat and zero errors. This does not establish strength, fairness, paired-game correctness, or clock suitability.

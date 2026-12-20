@@ -1,0 +1,5 @@
+# M1187 Macondo v1.0.8 custom-engine bridge integrity stop
+
+The corrected bridge passed six focused parser/action tests and Macondo accepted 13 Mitsake actions in a seedless seat-swapped pair. The pair then stopped on a GCG actor-order assertion (`expected p1, received p2`); the failing GCG input was temporary and the runner did not preserve a public actor/move digest. No game completed and no strength inference is valid. The seedless development seed `118500601` is retired for this preflight and was not an official match seed.
+
+Measured custom-process time was about 3.4–4.0 seconds per action because each external call rebuilt Mitsake's Python lexicon. This direct process-per-turn design is unsuitable for competitive clock use. Next: preserve a public-only GCG actor/move digest on failure, diagnose the turn mapping, then move engine state into a persistent local service before further integration measurement. Evidence: `.tools/macondo-v1.0.8/m1187-smoke/` and `M1187_macondo_v108_custom_bridge_preregistration.md`.

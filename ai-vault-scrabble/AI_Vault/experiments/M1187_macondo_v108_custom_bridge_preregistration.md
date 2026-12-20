@@ -1,0 +1,7 @@
+# M1187 corrected Macondo v1.0.8 custom-engine bridge preflight
+
+**Scope: seedless integration preflight only.** M1186 stopped at the first action because its placement response omitted board-through tiles and used the wrong word origin. The bridge now encodes the full main word with `.` at occupied squares. It also detects the acting seat from GCG player names and has focused coverage for through tiles, blanks, exchanges and seat-swapped openings.
+
+Before any official head-to-head seed reservation, run exactly one seat-swapped game pair with development seed `118500601` against Macondo v1.0.8 HASTY_BOT on local NWL23. The current champion SearchAgent uses 6 candidates × 4 trials. Both games must terminate, the current adapter must return legal actions accepted by Macondo, all GCG replay/score/tile/rack checks must pass, each arm must use its configured custom seat, and the durable Mitsake decision trace must cover every custom turn. Any cluster failure stops the preflight with no outcome inference and no retry or seed substitution.
+
+This preflight is not a strength measurement. Macondo's new autoplay process has fixed-work bot controls rather than a bilateral per-player wall-clock cap, and the local seat-swapped smoke is intended only to establish adapter correctness and measure actual custom-process cost. A separate fair-clock design and prospective registration must precede any competitive panel against v1.0.8 SIMMING/Elite. No official match seeds or champion changes are authorized here.
