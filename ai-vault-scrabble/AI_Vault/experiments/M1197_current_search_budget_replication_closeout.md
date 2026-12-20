@@ -1,0 +1,7 @@
+# M1197 current-source search-budget replication
+
+**CLOSED / NO ADVANCE.** Ten legal midgame views from M1126 control clusters 21–30 were evaluated with current worktree source. The 32-trial arm changed **0/10** selected roots. Mean 32-minus-4 heldout one-reply utility was **0.000 points/view**, cluster-bootstrap 95% CI **[0.000, 0.000]**; all 1,280 paired holdout-world deltas were zero because every selected action matched. The registered +1.0 mean and positive-lower-bound gates both failed.
+
+The extra work increased measured decision time without changing a root: 4-trial mean **236 ms** (median 82 ms, max 1,423 ms); 32-trial mean **777 ms** (median 748 ms, max 1,984 ms). The naive 25-turn mean extrapolations were 5.90 s and 19.43 s, respectively. These are descriptive only: arm order was fixed and a separate synthetic smoke exposed one-time native warm-up, so they do not establish matched cold-start or game-clock performance.
+
+Independent audit confirmed all ten input hashes, current source/native/lexicon/KLV hashes, twenty legal selected actions, 128 holdout worlds per view, nested 4-in-32 search samples for all views, and exact bootstrap reproduction. No strength inference or default change follows. Do not retune this cohort. Evidence: preregistration, `M1197_current_search_budget_replication_results.json`, progress JSONL, runner `mitsake/scripts/m1197_current_search_budget_replication.py`, and audit performed from those artifacts.
