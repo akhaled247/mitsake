@@ -1,0 +1,11 @@
+# M1210 Quackle rank-likelihood calibration closeout
+
+**Verdict: REJECT THIS RANK-BIN POLICY FOR THIS COHORT. No engine or strength claim.** Cross-fold evaluation covered 616 legal Quackle Toronto play decisions from all 40 M1126 seed clusters, bag >=20. Five folds held out eight complete clusters each. No score, spread, winner, or game-summary outcome fields were used; the actor's own rack was read only to form its legal moves and static ranks. Hashes for all 80 source traces, script, lexicon, evaluator, and move generator are recorded in the result JSON.
+
+The learned percentile-bin likelihood underperformed the existing temperature-6 equity softmax by **0.1608 nats/action** (paired difference defined as softmax NLL minus rank-bin NLL; negative favors softmax), cluster-bootstrap 95% CI **[-0.2939, -0.0348]**. Every fold had higher mean NLL for rank bins. The preregistered advancement threshold failed. No rack-posterior or root-transfer code was changed.
+
+M1099 could not support the proposed Macondo calibration: its 496 `macondo-elite` decision events contain zero private decision views by design. M1209 closed NOT_MEASURED_INPUT_INSUFFICIENT. M1210 is a Quackle-specific retrospective policy diagnostic, not evidence about Macondo's policy. The rank-bin model is rejected; no criteria were changed after results.
+
+Artifacts: `M1209_macondo_rank_likelihood_preregistration.md`, `M1209_macondo_rank_likelihood_closeout.md`, `M1209_macondo_rank_likelihood_results.json`, `M1210_quackle_rank_likelihood_preregistration.md`, `M1210_quackle_rank_likelihood_results.json`, and `mitsake/scripts/m1209_macondo_rank_likelihood_screen.py`, `mitsake/scripts/m1210_quackle_rank_likelihood_screen.py`.
+
+Research reference: Richards and Amir, “Opponent Modeling in Scrabble,” IJCAI 2007, [official paper](https://www.ijcai.org/Proceedings/07/Papers/239.pdf). Their model uses a deterministic static top-move likelihood; M1164 rejected that assumption on Quackle data. M1210's learned coarse rank-bin alternative did not improve held-out action likelihood over softmax temperature 6.
