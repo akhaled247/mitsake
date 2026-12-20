@@ -1,0 +1,7 @@
+# M1211 Pareto root-admission screen closeout
+
+**Verdict: NO ADVANCE; registered gate failed. No engine/default or strength change.** On ten first qualifying early-game public Mitsake views from M1126 control clusters 11–20, the treatment (`pareto_score_leave_exposure`, three discovery roots) changed 1/10 selected actions against the six-equity-root control. Treatment root count never exceeded control. Mean treatment-minus-control held-out one-reply utility was **+0.5594 points/view**, cluster-bootstrap 95% CI **[0.0000, +1.6781]**. The preregistered requirements (>=3 action changes, mean >=+1.0, strictly positive CI lower bound) all failed or were not met. The CI endpoint at zero is not evidence of positive improvement.
+
+Independent audit verified all ten disjoint cluster inputs and source/asset hashes (152), legal selected actions, root-count bounds, 128 common holdout worlds per position, and exact bootstrap reproduction. Outcomes were not read. This is a frozen-position utility diagnostic only. Do not retune clusters 11–20. M643 remains unadjudicated; this M1211 small cohort does not establish that Pareto admission is generally unhelpful or that the full-action M643 question is answered.
+
+Artifacts: `M1211_pareto_root_admission_preregistration.md`, `M1211_pareto_root_admission_results.json`, `M1211_pareto_root_admission_progress.jsonl`, `M1211_pareto_root_admission_audit.json`, and `mitsake/scripts/m1211_pareto_root_admission_screen.py`.
