@@ -1,0 +1,7 @@
+# M1198 score-diverse root admission diagnostic
+
+**CLOSED / NO ADVANCE.** On ten legal M1126 control views from clusters 31–40, the score-diverse top-3-equity + top-3-score pool changed **0/10** selected actions. Mean treatment-minus-control heldout one-reply utility was **0.000 points/view**, cluster-bootstrap 95% CI **[0.000, 0.000]**; the registered +1.0 mean and positive-lower-bound gates failed. The treatment admitted a score-only root outside the six-root equity control on just three views; its pool size ranged from three to six roots, never exceeding the six-root control.
+
+Independent audit verified all ten input/source hashes, all 20 selected actions legal, identical four search-rack samples across each arm pair, 128 common holdout racks per view, root counts and overlap, and exact bootstrap reproduction. More depth-one root sampling and this score-diverse admission change both left the selected move unchanged on their disjoint ten-view cohorts. These are two small frozen-position diagnostics, not evidence that the engine's root policy is generally solved or that deeper search cannot help.
+
+No strength inference, engine/default change, match, or official seed. Do not retune clusters 31–40. Evidence: preregistration, `M1198_score_diverse_root_admission_results.json`, progress JSONL, runner `mitsake/scripts/m1198_score_diverse_root_admission.py`, and independent artifact audit.
