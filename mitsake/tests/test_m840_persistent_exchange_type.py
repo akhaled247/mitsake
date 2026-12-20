@@ -49,6 +49,19 @@ def test_m840_one_observation_persistent_and_reset_rack_posteriors_are_equal():
     assert _rack_marginal(persistent) == _rack_marginal(reset)
 
 
+def test_m840_redraw_excludes_exchanged_tiles_until_after_draw():
+    pool = Counter({"A": 1, "B": 9})
+    posterior = exchange_sequence_posterior(pool, 3, (("A",),))
+    assert _rack_marginal(posterior) == {("B", "B", "B"): 1}
+    oracle, _ = physical_instance_posterior(
+        pool, 3, (("A",),), persistent_type=True
+    )
+    oracle_rack = Counter()
+    for (_, rack), probability in oracle.items():
+        oracle_rack[rack] += probability
+    assert _rack_marginal(posterior) == dict(oracle_rack)
+
+
 def test_m840_episode_generation_is_seed_reproducible_and_conserves_pool():
     first = sample_episode(POOLS[0], "DIVERSITY", 8400001)
     second = sample_episode(POOLS[0], "DIVERSITY", 8400001)

@@ -76,7 +76,8 @@ def exchange_conditioned_rack_belief(
     ``unseen`` is the physical tile multiset partitioned between the opponent's
     old rack and the pre-exchange bag. The observed action is a face multiset.
     Conditional on an old rack, every distinct legal exchange multiset is
-    assigned equal probability. Returned tiles are included in the redraw bag.
+    assigned equal probability. The redraw comes from the pre-exchange bag;
+    returned tiles join the bag only after the redraw.
     """
     pool = {str(tile): int(count) for tile, count in unseen.items() if count}
     if any(count < 0 for count in pool.values()):
@@ -118,7 +119,6 @@ def exchange_conditioned_rack_belief(
         prior = Fraction(physical_ways, prior_denominator)
         bag = Counter(pool)
         bag.subtract(old_counts)
-        bag.update(exchanged_counts)
         if any(count < 0 for count in bag.values()):
             raise AssertionError("old rack is not contained in unseen pool")
         bag += Counter()  # discard zero counts

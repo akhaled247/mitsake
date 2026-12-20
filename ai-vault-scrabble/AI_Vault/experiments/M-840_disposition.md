@@ -23,3 +23,7 @@ This is not a general rejection of persistent latent opponent types. The impleme
 - Result summary/raw rows: `M-840_results.md`, `M-840_results.json`; source/preflight hashes: `M-840_source_freeze.json`, `M-840_preflight.json`, `M-840_manifest.json`.
 
 No production integration, strength claim, champion/default change, or promotion follows.
+
+## Transition-semantics audit correction
+
+An audit against live `Game._exchange` found that the exact posterior, physical-instance oracle, and episode generator all added returned tiles before the redraw. Live Mitsake draws from the pre-exchange bag and returns exchanged tiles afterward. The historical synthetic results and consumed episodes therefore describe the coded return-before-draw process only; they do not validate transfer to Scrabble's live exchange transition. The posterior, oracle, and generator now use draw-before-return semantics, with a forced-tile regression and the existing exact multi-exchange oracle comparison passing. The frozen historical results are preserved and are not reinterpreted as fresh evidence.

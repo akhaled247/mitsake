@@ -60,7 +60,8 @@ def physical_instance_posterior(
             likelihood1 = action_probability(rack, evidence[0], type1)
             if not likelihood1:
                 continue
-            exchange_bag1 = tuple((*bag_ids, *returned1))
+            # Scrabble draws before returning exchanged tiles.
+            exchange_bag1 = bag_ids
             branch1 = Fraction(1, rack_prior_denominator) * TYPE_PRIOR * likelihood1
             for draw_ids in itertools.combinations(exchange_bag1, len(evidence[0])):
                 draw_set = set(draw_ids)
@@ -78,7 +79,9 @@ def physical_instance_posterior(
                         rack_mass[rack1] = rack_mass.get(rack1, Fraction(0)) + first_weight
                     continue
 
-                bag1_ids = tuple(i for i in exchange_bag1 if i not in draw_set)
+                bag1_ids = tuple(
+                    i for i in exchange_bag1 if i not in draw_set
+                ) + returned1
                 second_types = ((type1, Fraction(1)),) if persistent_type else tuple(
                     (type2, TYPE_PRIOR) for type2 in TYPES
                 )
@@ -90,7 +93,7 @@ def physical_instance_posterior(
                     likelihood2 = action_probability(rack1, evidence[1], type2)
                     if not likelihood2:
                         continue
-                    exchange_bag2 = tuple((*bag1_ids, *returned2))
+                    exchange_bag2 = bag1_ids
                     branch2 = first_weight * type2_prior * likelihood2
                     draw_probability2 = Fraction(
                         1, math.comb(len(exchange_bag2), len(evidence[1]))

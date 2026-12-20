@@ -182,12 +182,11 @@ def exchange_sequence_posterior(
             likelihood1 = action_probability(rack, evidence[0], type1)
             if not likelihood1:
                 continue
-            bag_after_exchange = bag_before + Counter(evidence[0])
             kept = old - Counter(evidence[0])
             if any(n < 0 for n in kept.values()):
                 continue
             for draw1, draw1_probability in _draw_multisets(
-                bag_after_exchange, len(evidence[0])
+                bag_before, len(evidence[0])
             ):
                 rack1 = tuple(sorted((*kept.elements(), *draw1)))
                 branch1 = prior * likelihood1 * draw1_probability
@@ -207,7 +206,9 @@ def exchange_sequence_posterior(
                     if not likelihood2:
                         continue
                     rack1_counts = Counter(rack1)
-                    bag2 = pool - rack1_counts + Counter(evidence[1])
+                    # Draw from the bag before this exchange's returned tiles
+                    # are added. The public unseen pool is invariant.
+                    bag2 = pool - rack1_counts
                     kept2 = rack1_counts - Counter(evidence[1])
                     if any(n < 0 for n in kept2.values()):
                         continue

@@ -25,3 +25,7 @@ Run a bounded synthetic robustness study before any real collection. Compare the
 ## External provenance
 
 The M835 slate records the QRE and imperfect-information opponent-modeling sources consulted, their transferable mechanisms and limitations, and the OpenSpiel chance-outcome API precedent. No external source code was copied.
+
+## Transition-semantics audit correction
+
+Subsequent comparison with the live `Game._exchange` transition found that both the M835 posterior and its physical-instance test oracle added returned tiles to the bag before drawing. Live Mitsake draws from the pre-exchange bag, then returns the exchanged tiles. Thus the historical exact-parity result remains valid only for the originally coded return-before-draw model; it does **not** validate the live Scrabble transition or any live-game inference claim. The research implementation and independent oracle now both draw first, and a forced-tile regression verifies that an exchanged tile cannot be redrawn immediately. Historical preregistration and result files remain unchanged.

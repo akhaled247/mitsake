@@ -48,11 +48,11 @@ def _draw(rng: random.Random, rack: list[str], bag: list[str], action: tuple[str
             kept.append(face)
     if any(needed.values()):
         raise AssertionError("sampled exchange action is absent from rack")
-    bag.extend(action)
     indices = rng.sample(range(len(bag)), len(action))
     selected = set(indices)
     replacement = [bag[i] for i in indices]
     remainder = [face for i, face in enumerate(bag) if i not in selected]
+    remainder.extend(action)
     return sorted(kept + replacement), remainder
 
 

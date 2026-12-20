@@ -39,10 +39,9 @@ def _physical_oracle(
             continue
         selected = Counter(exchanged)
         bag_faces = Counter(face for i, (face, _) in enumerate(tiles) if i not in rack_indexes)
-        bag_faces.update(selected)
         kept = Counter(rack_faces) - selected
         draw_size = len(exchanged)
-        draw_denominator = comb(bag_size + draw_size, draw_size)
+        draw_denominator = comb(bag_size, draw_size)
         physical_draws = tuple(
             (face, copy)
             for face, count in sorted(bag_faces.items())
@@ -97,4 +96,11 @@ def test_exchange_must_be_legal_and_available():
         exchange_conditioned_rack_belief({"A": 8}, 1, ("B",))
     with pytest.raises(ValueError, match="at least one"):
         exchange_conditioned_rack_belief({"A": 8}, 1, ())
+
+
+def test_exchange_redraw_excludes_tiles_until_after_the_draw():
+    posterior = exchange_conditioned_rack_belief(
+        {"A": 1, "B": 7}, 1, ("A",)
+    )
+    assert posterior.probabilities == ((("B",), Fraction(1)),)
 
