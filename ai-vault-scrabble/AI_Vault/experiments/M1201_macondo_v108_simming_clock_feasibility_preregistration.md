@@ -1,0 +1,7 @@
+# M1201 Macondo v1.0.8 SIMMING clock feasibility
+
+**Scope: one-game seedless protocol and timing feasibility only.** M1199 stopped before play because `simThreads` is not accepted by the v1.0.8 autoplay schema. M1200 completed one game and the worker trace passed, but Macondo's logger suppressed the preregistered timing records. M1201 changes only the timing-output sink to a direct stdout line.
+
+Use source tag v1.0.8 (`47c8c952c477f90d117659651773e526d16bb69e`) with a single instrumentation-only `fmt.Printf` around each existing `BestPlay` call. The record must contain player index, turn index, and elapsed nanoseconds. No bot, search, rules, timeout, or game behavior may change. Record the exact source diff and binary hash. Use one autoplay game thread, Macondo `SIMMING_BOT` p1 (`minSimPlies=2`; no unsupported `simThreads` field), Mitsake persistent `CUSTOM_BOT` p2 (six equity roots, four depth-one trials), local NWL23, and development seed `118500613`.
+
+Trace every worker action and every Macondo `BestPlay` duration. Stop at the first nonzero exit or worker error; do not retry. Do not inspect winner, score, spread, or game outcome. Feasibility pass requires a completed game, equal worker-action/custom-turn counts, p2-only worker rows, zero bridge errors, a timing record for every completed decision, finite nonnegative durations, and each actor's summed decision wall ≤60,000 ms. Passing authorizes only a prospective formal time-controlled panel; it is not a strength result.

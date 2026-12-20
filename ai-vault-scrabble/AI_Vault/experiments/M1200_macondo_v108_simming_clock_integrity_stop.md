@@ -1,0 +1,3 @@
+# M1200 integrity stop
+
+The one unpaired game completed and the persistent worker accepted ten p2 actions with zero reported worker errors. However, the instrumentation-only `log.Info` timing records were suppressed by Macondo's logger configuration: the expected timing marker count was zero. The preregistered bilateral-clock gate cannot be evaluated. No winner, score, spread, or other outcome field was opened. Development seed `118500612` is retired for this diagnostic and is not an official benchmark seed. No timing inference or strength claim follows. M1201 replaces only the measurement sink with a direct stdout line and uses a fresh development seed.

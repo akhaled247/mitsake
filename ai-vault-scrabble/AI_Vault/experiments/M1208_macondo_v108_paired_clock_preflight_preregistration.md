@@ -1,0 +1,7 @@
+# M1208 Macondo v1.0.8 paired clock preflight, actor-order reconstruction
+
+M1207 failed before the pair completed: the GCG's named participant differed from the next actor derived from the move sequence. The adapter now derives current actor from alternating GCG move order when moves exist; the explicit player-name tag is used only for an empty opening history. The focused adapter suite passes 7 tests. M1208 is a new seedless check, not a retry.
+
+Run one `gamePairs=true` pair (two seat-swapped games) at development seed `118500620`, one thread, NWL23/English, SIMMING_BOT (`minSimPlies=2`) vs persistent Mitsake CUSTOM_BOT (6 roots × 4 depth-one trials), loopback only. Instrumented Macondo v1.0.8 source commit `47c8c952c477f90d117659651773e526d16bb69e`, binary SHA-256 `83D537502A05945D050DE8D85196DB2676E108EA40E5C0C894B2504BC90E49C3`. Independent cumulative decision-wall banks: 60,000 ms per player per game.
+
+PASS: process exit 0, both games complete, every timing row has valid continuous accounting and respects remaining clock/turn cap, each side remains <=60s in each game, worker action records match all CUSTOM_BOT timing calls in either seat, zero worker errors. Do not inspect scores, winner, spread, or outcomes. Stop on first failure; no strength inference.

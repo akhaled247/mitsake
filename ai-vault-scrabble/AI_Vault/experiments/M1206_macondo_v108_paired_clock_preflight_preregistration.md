@@ -1,0 +1,5 @@
+# M1206 Macondo v1.0.8 paired clock preflight
+
+Seedless one-pair validation of the exact Macondo `gamePairs` path for a future seat-swapped panel. Use one pair (two games), one thread, development master seed `118500618`, NWL23/English. Player slots: Mitsake CUSTOM_BOT (6 equity roots × 4 depth-one trials) and SIMMING_BOT (`minSimPlies=2`), with `gamePairs=true`. Persistent worker binds only to loopback. Instrumented Macondo v1.0.8 source commit `47c8c952c477f90d117659651773e526d16bb69e`, binary SHA-256 `83D537502A05945D050DE8D85196DB2676E108EA40E5C0C894B2504BC90E49C3`. Each player receives an independent 60,000 ms cumulative decision-wall bank in each game.
+
+PASS: two games complete; valid per-game, per-player timing continuity and 60s bounds; custom worker records map to custom-player timing rows in both seats; zero bridge errors. Do not inspect score, winner, spread, or outcome. Stop on first failure. Harness/seat-mapping preflight only, no strength inference.

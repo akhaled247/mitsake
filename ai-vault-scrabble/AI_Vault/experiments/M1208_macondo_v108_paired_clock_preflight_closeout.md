@@ -1,0 +1,7 @@
+# M1208 Macondo v1.0.8 paired clock preflight closeout
+
+**Verdict: INCOMPLETE / CLOCK CONTROL NOT ESTABLISHED. No strength inference or outcome inspection.** The seedless, one-pair run at development seed `118500620` advanced past the previous GCG actor-mapping errors but stopped making progress at 21 timing records and 11 successful bridge actions. The SIMMING process remained CPU-active while Macondo's `BestPlay` call did not return, so the instrumented wrapper could not charge or enforce the remaining cumulative clock. The process was terminated by the local harness after the timing trace stopped progressing. Seed retired.
+
+The M1208 pair did not complete; its public result fields were not read. Adapter actor-order changes remain an unverified candidate: focused test file passes 7/7, and M1208 progressed beyond prior mapping failure, but this run did not validate both seats or the full paired route. A reliable hard process deadline is needed for built-in SIMMING calls before this v1 autoplay path can qualify for competitive matches. Existing M1099 v0.13.9 panel remains the valid SIMMING strength evidence.
+
+Evidence: `.tools/macondo-v1.0.8/m1208-paired-clock-preflight/`; preregistration `M1208_macondo_v108_paired_clock_preflight_preregistration.md`; pending adapter edits `mitsake/scripts/m1186_macondo_v1_custom_bot.py` and `mitsake/tests/test_m1186_macondo_v1_custom_bot.py`.

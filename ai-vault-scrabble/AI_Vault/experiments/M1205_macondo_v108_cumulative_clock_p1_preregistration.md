@@ -1,0 +1,7 @@
+# M1205 Macondo v1.0.8 cumulative clock preflight, Mitsake p1
+
+M1203 and M1204 both stopped before game construction (unsupported/split bridge arguments, then UTF-8 BOM in JSON); neither emitted a worker action or decision timing row. Their development seeds `118500615` and `118500616` are retired and will not be reused. This new preregistration corrects both setup defects: use bridge `--serve` and `--server-trace=<path>`, and write JSON as UTF-8 without BOM.
+
+Run one seedless NWL23/English game at development seed `118500617`, one thread: persistent Mitsake CUSTOM_BOT p1 (6 equity roots × 4 depth-one trials), SIMMING_BOT p2 (`minSimPlies=2`), loopback bridge. Instrumented Macondo v1.0.8 source commit `47c8c952c477f90d117659651773e526d16bb69e`, binary SHA-256 `83D537502A05945D050DE8D85196DB2676E108EA40E5C0C894B2504BC90E49C3`. Both sides have independent 60,000 ms cumulative decision-wall banks.
+
+PASS requires exit 0, one complete game, continuous valid clock accounting, every call within remaining time, both totals <=60,000 ms, p1 worker action count equal p1 timing rows, and zero bridge errors. Do not inspect game outcome fields. Stop on first failure. Feasibility only; no strength inference.

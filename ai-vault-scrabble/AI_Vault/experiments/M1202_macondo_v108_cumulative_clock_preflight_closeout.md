@@ -1,0 +1,9 @@
+# M1202 Macondo v1.0.8 cumulative clock preflight closeout
+
+**Verdict: PASS for cumulative clock enforcement and this p2 bridge path; no strength inference.** The single preregistered, unpaired seedless NWL23 game completed at development seed `118500614` with SIMMING p1 and persistent Mitsake CUSTOM_BOT p2 (6 equity roots × 4 depth-one trials), one game thread.
+
+The instrumented v1.0.8 runner enforced independent 60,000 ms cumulative decision-wall banks. It emitted 27 valid decision records: SIMMING p1 14 turns / 28,895.0 ms, Mitsake p2 13 turns / 6,714.9 ms. Remaining-time continuity and each `elapsed <= remaining_before` check passed; both totals were below 60 seconds. The 13 worker actions match the 13 p2 records, with zero worker errors. Game outcomes were not inspected. This validates only this clock-control implementation and p2 bridge route.
+
+The runner was built from Macondo v1.0.8 source commit `47c8c952c477f90d117659651773e526d16bb69e` with instrumentation and cumulative clock accounting. Binary SHA-256: `83D537502A05945D050DE8D85196DB2676E108EA40E5C0C894B2504BC90E49C3`. Full per-call evidence: `.tools/macondo-v1.0.8/m1202-cumulative-clock-p2/stdout.log`; bridge records: `.tools/macondo-v1.0.8/m1202-cumulative-clock-p2/worker-trace.jsonl`.
+
+`go build` succeeded. `go test ./automatic` did not pass because of local test environment/platform issues: missing Macondo data-path configuration in corpus/ML tests, Windows symlink privilege failure, and a Windows path expectation mismatch in `TestTurnLogFor`. No strength or engine correctness claim relies on that suite. Preregistration: `M1202_macondo_v108_cumulative_clock_preflight_preregistration.md`.

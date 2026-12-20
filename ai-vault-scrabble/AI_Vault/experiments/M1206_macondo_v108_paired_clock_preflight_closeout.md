@@ -1,0 +1,7 @@
+# M1206 Macondo v1.0.8 paired clock preflight closeout
+
+**Verdict: INTEGRITY STOP; paired external bridge route failed. No strength inference or outcome inspection.** The preregistered one-pair seedless run used Macondo `gamePairs=true`, development seed `118500618`, SIMMING_BOT and the persistent Mitsake bridge. Macondo exited 1 after 26 timing records and 13 successful worker actions. The next custom request failed with `GCG actor order mismatch: expected=0, got=1`, showing that the GCG adapter assumed player 1 always opened. No score, winner, or spread was inspected.
+
+The failure is in adapter actor-order reconstruction, not clock control. The p1/p2 one-game clock preflights passed separately (M1202 and M1205). A corrected parser now initializes replay order from the first GCG move and verifies that the current next actor is the named custom player; a focused regression covers player 2 opening. The corrected path is being tested prospectively under M1207 with a new development seed. M1206 seed `118500618` is retired.
+
+Evidence: `.tools/macondo-v1.0.8/m1206-paired-clock-preflight/`; source change in `mitsake/scripts/m1186_macondo_v1_custom_bot.py`; focused suite `tests/test_m1186_macondo_v1_custom_bot.py`: 7 passed.
