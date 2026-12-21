@@ -29,7 +29,8 @@ PREREG = EXP / "M1279_teacher_root_terminal_transfer_preregistration.md"
 OUTPUT = EXP / "M1279_teacher_root_terminal_transfer.json"
 PROGRESS = EXP / "M1279_teacher_root_terminal_transfer_progress.jsonl"
 PREFLIGHT = EXP / "M1279_teacher_root_terminal_transfer_preflight.json"
-SEED = 127909041
+SEED = 127909042
+PREFLIGHT_SEED_BASE = 127909041
 WORLDS = 32
 BOOTSTRAPS = 20_000
 POLICIES = ("max_score", "depth1_search")
@@ -207,7 +208,7 @@ def main() -> int:
         legal_map = {teacher.move_key(move): move for move in legal}
         roots = [legal_map[key] for key in frozen["candidate_root_ids"]]
         template = root_game(view)
-        assignment_seed = SEED ^ 0x7F000001
+        assignment_seed = PREFLIGHT_SEED_BASE ^ 0x7F000001
         hidden_rack, bag_order = physical_assignment(view.unseen, view.opponent_rack_size, assignment_seed)
         world_id = hashlib.sha256(f"M1279:preflight:{assignment_seed}".encode()).hexdigest()[:24]
         cells = {}
@@ -277,7 +278,7 @@ def main() -> int:
                     started = time.perf_counter()
                     game = play_full_game(template, hidden_rack, bag_order, roots[root_index], policy, world_id)
                     elapsed = (time.perf_counter() - started) * 1000.0
-                    model_root_ms = float(frozen["decision_compute_ms"]) if label == "model" else 0.0
+                    model_root_ms = float(frozen["model_decision_compute_ms"]) if label == "model" else 0.0
                     game["charged_wall_ms_by_seat"][0] += model_root_ms
                     game.update({
                         "view_index": index, "cluster": int(pos["cluster"]), "bag_count": int(pos["bag_count"]),
@@ -319,7 +320,7 @@ def main() -> int:
             "legal_root_count": 6,
             "mean_model_arm_game_total_thinking_ms": statistics.mean(sum(g["charged_wall_ms_by_seat"]) for g in all_games if g["root_candidate"] == "model"),
             "mean_equity_arm_game_total_thinking_ms": statistics.mean(sum(g["charged_wall_ms_by_seat"]) for g in all_games if g["root_candidate"] == "equity"),
-            "model_root_compute_mean_ms": statistics.mean(float(r["decision_compute_ms"]) for r in result_rows),
+            "model_root_compute_mean_ms": statistics.mean(float(r["model_decision_compute_ms"]) for r in result_rows),
             "registered_primary_gate_pass": primary["mean_model_minus_equity_match_points"] > 0
                 and primary["hierarchical_cluster_world_bootstrap_95_ci"][0] > 0
                 and all(g["terminal"] for g in all_games),
