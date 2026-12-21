@@ -1,0 +1,24 @@
+{
+  "experiment": "M1279",
+  "status": "INVALID_SEED_COLLISION",
+  "interpretation_permitted": false,
+  "registered_games_completed": 1024,
+  "unique_hidden_world_assignment_seeds": 256,
+  "retired_partial_attempt01_assignment_seed": 126877105,
+  "reused_cells": [
+    {
+      "cluster": 1,
+      "world_index": 3,
+      "cells": [
+        "max_score/equity",
+        "max_score/model",
+        "depth1_search/equity",
+        "depth1_search/model"
+      ]
+    }
+  ],
+  "invalid_result_sha256": "d429f7a36dbc1123f1567730c259dd69b41a97c7c21ad65d1025f29b98f1a707",
+  "invalid_progress_sha256": "dbde3af8c7b5231d8e138249ac52a3624a0fd1c0b0c28f98b5c4c6eec8bf313e",
+  "partial_attempt01_sha256": "e0cc699e45f276fd4908770cc3029d8ed07a8c5ef57fb164638d37d33c866777",
+  "reason": "XOR-composed world seeds overlapped the retired partial attempt's world assignment. The entire run is preserved and excluded; no outcome summary is used for development decisions."
+}

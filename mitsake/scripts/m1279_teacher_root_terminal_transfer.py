@@ -29,7 +29,7 @@ PREREG = EXP / "M1279_teacher_root_terminal_transfer_preregistration.md"
 OUTPUT = EXP / "M1279_teacher_root_terminal_transfer.json"
 PROGRESS = EXP / "M1279_teacher_root_terminal_transfer_progress.jsonl"
 PREFLIGHT = EXP / "M1279_teacher_root_terminal_transfer_preflight.json"
-SEED = 127909042
+SEED = 127909073
 PREFLIGHT_SEED_BASE = 127909041
 WORLDS = 32
 BOOTSTRAPS = 20_000
@@ -117,6 +117,12 @@ def physical_assignment(unseen, rack_size: int, seed: int):
 def search_seed(world_id: str, policy: str, player: int) -> int:
     payload = f"M1279:continuation:{world_id}:{policy}:{player}".encode()
     return int.from_bytes(hashlib.sha256(payload).digest()[:8], "big")
+
+
+def world_assignment_seed(cluster: int, bag_count: int, world_index: int) -> int:
+    if not 0 <= cluster < (1 << 16) or not 0 <= bag_count < (1 << 8) or not 0 <= world_index < (1 << 8):
+        raise ValueError("M1279 world seed field is out of range")
+    return (SEED << 32) | (cluster << 16) | (bag_count << 8) | world_index
 
 
 def play_full_game(template: Game, hidden_rack: tuple[str, ...], bag_order: tuple[str, ...],
@@ -266,7 +272,7 @@ def main() -> int:
         template = root_game(view)
         local_games = {policy: [] for policy in POLICIES}
         for world_index in range(WORLDS):
-            assignment_seed = SEED ^ (int(pos["cluster"]) << 20) ^ (int(pos["bag_count"]) << 8) ^ world_index
+            assignment_seed = world_assignment_seed(int(pos["cluster"]), int(pos["bag_count"]), world_index)
             hidden_rack, bag_order = physical_assignment(view.unseen, view.opponent_rack_size, assignment_seed)
             world_id = hashlib.sha256(f"M1279:{assignment_seed}".encode()).hexdigest()[:24]
             for policy in POLICIES:

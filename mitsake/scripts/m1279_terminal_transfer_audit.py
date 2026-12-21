@@ -14,7 +14,7 @@ RESULT = EXP / "M1279_teacher_root_terminal_transfer.json"
 M1277 = EXP / "M1277_macondo_model_root_transfer.json"
 OUTPUT = EXP / "M1279_teacher_root_terminal_transfer_audit.json"
 NCLUSTERS, NWORLDS, BOOTSTRAPS = 8, 32, 20_000
-SEED = 127909042
+SEED = 127909073
 
 
 def sha(path: Path) -> str:
@@ -96,9 +96,15 @@ def main() -> int:
     expected = NCLUSTERS * NWORLDS * 2 * 2
     if len(progress) != expected or progress.keys() != output.keys():
         raise RuntimeError(f"incomplete or mismatched durable progress: {len(progress)}/{expected}")
-    partial = json.loads((EXP / "M1279_teacher_root_terminal_transfer_partial_attempt01.jsonl").read_text(encoding="utf-8").splitlines()[0])
-    if any(game["assignment_seed"] == partial["assignment_seed"] for game in progress.values()):
-        raise RuntimeError("retired partial world assignment was reused")
+    prior_seed_files = list(EXP.glob("M1279_teacher_root_terminal_transfer_partial_*.jsonl"))
+    prior_seed_files += list(EXP.glob("M1279_teacher_root_terminal_transfer_invalid_attempt*_progress.jsonl"))
+    prior_seeds = set()
+    for path in prior_seed_files:
+        prior_seeds.update(int(json.loads(line)["assignment_seed"])
+                           for line in path.read_text(encoding="utf-8").splitlines() if line.strip())
+    current_seeds = {int(game["assignment_seed"]) for game in progress.values()}
+    if prior_seeds & current_seeds:
+        raise RuntimeError(f"retired world assignments were reused: {len(prior_seeds & current_seeds)}")
     for key, game in progress.items():
         if game != output[key]:
             raise RuntimeError(f"progress/result payload mismatch at {key}")
