@@ -5,6 +5,7 @@ Status: registered before M1245 invocation. This is a descriptive follow-up to t
 ## Inputs and eligibility
 
 - Run only after all 200 M1245 games complete and the independent M1245 audit reports `integrity_pass_strength_summary_complete`.
+- The local `M1245_phase_diagnostic_after_audit.ps1` watcher may wait for the registered panel launcher and invoke the analysis only after that audit passes.
 - Use the audited panel summary and public turn JSONL. Do not use private racks or reconstruct tile identities.
 - Require exactly the registered 200 game indices, a nonempty turn history for each, valid public bag counts, both actors' decision times, and no rack-valued or public-view fields in turn records.
 - The panel audit remains authoritative. Any integrity failure stops this diagnostic and produces no phase summary.
