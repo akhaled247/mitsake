@@ -1,0 +1,69 @@
+{
+  "asset_hashes": {
+    ".tools/macondo-cgp-bot-v0.13.9-context-bound-m964.exe": {
+      "actual": "5fd165327903aefc617ace8c9d07820555e9a77ad222aad375589ed3fd898e54",
+      "expected": "5fd165327903aefc617ace8c9d07820555e9a77ad222aad375589ed3fd898e54"
+    },
+    ".tools/macondo-v0.13.9-localdata/data/letterdistributions/english": {
+      "actual": "7e32b6d3bcb390417367944161ec3b454e4b18d5a5f10019b28604aa47ea32e6",
+      "expected": "7e32b6d3bcb390417367944161ec3b454e4b18d5a5f10019b28604aa47ea32e6"
+    },
+    ".tools/macondo-v0.13.9-localdata/data/lexica/gaddag/NWL23.klv2": {
+      "actual": "37dea945c29c3773eb4cd5a4117f3d3256c8b548cd3bf3b5ce8a219cb5e0a3fa",
+      "expected": "37dea945c29c3773eb4cd5a4117f3d3256c8b548cd3bf3b5ce8a219cb5e0a3fa"
+    },
+    ".tools/macondo-v0.13.9-localdata/data/lexica/gaddag/NWL23.kwg": {
+      "actual": "3e74af981fdd974e107283f686da0fe4b7ec84ad0d825d444330c338c33b91ba",
+      "expected": "3e74af981fdd974e107283f686da0fe4b7ec84ad0d825d444330c338c33b91ba"
+    },
+    ".tools/macondo-v0.13.9-localdata/macondo.exe": {
+      "actual": "25d0cca69144b2f309fdb80ae1d56c311f6a996b06c41b1c1bd52d2c8220e070",
+      "expected": "25d0cca69144b2f309fdb80ae1d56c311f6a996b06c41b1c1bd52d2c8220e070"
+    }
+  },
+  "cases": [
+    {
+      "action_kind": "play",
+      "bot_code": "SIMMING_BOT",
+      "cap_sec": 45.0,
+      "clock_remaining_after_sec": 41.01530800014734,
+      "error": null,
+      "exact_proof": true,
+      "helper_outer_wall_ms": 18984.691999852657,
+      "legal": true,
+      "line": "15A ZEAL",
+      "metric": {
+        "bestplay_elapsed_ns": 18806794300,
+        "context_error": "",
+        "details": "[Value: +27] 1) 15A ZEAL (54) | 2) 11A TAV(E)R(N) (24) | 3)  2L (A)VA (12) | 4) 14L NI(N)E (9) "
+      },
+      "metric_count": 1,
+      "name": "exact",
+      "reserve_15s_preserved": true
+    }
+  ],
+  "checks": {
+    "15s_clock_reserve": true,
+    "all_emitted_actions_legal": true,
+    "capped_case_has_static_legal_fallback": true,
+    "exact_proof_on_difficult_14_tile_view": true
+  },
+  "experiment_id": "M1097",
+  "helper_sha256": "5fd165327903aefc617ace8c9d07820555e9a77ad222aad375589ed3fd898e54",
+  "macondo_sha256": "25d0cca69144b2f309fdb80ae1d56c311f6a996b06c41b1c1bd52d2c8220e070",
+  "policy": "45-second maximum exact slice from 60-second actor bank; 15-second reserve; static legal fallback only",
+  "source_view": {
+    "bag": 0,
+    "game": 1,
+    "opponent_rack_size": 7,
+    "rack": "AAELPVZ",
+    "scores": [
+      383,
+      333
+    ],
+    "seed": 20301607,
+    "turn": 19
+  },
+  "stage": 3,
+  "status": "PASS"
+}

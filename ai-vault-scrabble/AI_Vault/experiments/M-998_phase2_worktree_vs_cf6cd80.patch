@@ -1,0 +1,550 @@
+diff --git a/mitsake/scrabble_engine/agents.py b/mitsake/scrabble_engine/agents.py
+index ec1d6239..8b340608 100644
+--- a/mitsake/scrabble_engine/agents.py
++++ b/mitsake/scrabble_engine/agents.py
+@@ -652,7 +652,7 @@ class SearchAgent:
+             raise ValueError("depth2_trial_rebalance_top_k incompatible with pair_trial_samples")
+         if leave_weighted_rack_sample < 0:
+             raise ValueError(leave_weighted_rack_sample)
+-        if depth2_inner_eval not in ("score", "static_equity", "equity_select", "equity_charge", "counter_search", "counter_search_expected", "counter_search_expected4", "counter_search_racing"):
++        if depth2_inner_eval not in ("score", "score_exch", "static_equity", "equity_select", "equity_charge", "counter_search", "counter_search_expected", "counter_search_expected4", "counter_search_racing"):
+             raise ValueError(depth2_inner_eval)
+         if depth2_inner_eval in ("counter_search", "counter_search_expected", "counter_search_expected4", "counter_search_racing") and (rollout_depth != 2 or depth2_reply_topk > 0):
+             raise ValueError("counter_search modes require depth 2 and no stochastic reply overlay")
+diff --git a/mitsake/scrabble_engine/macondo_client.py b/mitsake/scrabble_engine/macondo_client.py
+index 86f33d2a..cea903d3 100644
+--- a/mitsake/scrabble_engine/macondo_client.py
++++ b/mitsake/scrabble_engine/macondo_client.py
+@@ -55,6 +55,9 @@ class MacondoBestPlayTelemetryError(RuntimeError):
+     """Helper stdout did not contain exactly one valid BestPlay METRICS_JSON record."""
+ 
+ 
++EXPECTED_CONTEXT_DEADLINE = "context deadline exceeded"
++
++
+ def _windows_process_times(handle: int) -> dict[str, float | int]:
+     """Read exact lifecycle and CPU counters from a retained Windows process handle."""
+     if os.name != "nt":
+@@ -518,6 +521,38 @@ def parse_macondo_bestplay_metrics(stdout: str) -> MacondoBestPlayMetrics:
+     }
+ 
+ 
++def classify_macondo_helper_deadline_contract(
++    *,
++    returncode: int,
++    stdout: str,
++    timed_out: bool = False,
++    cpu_limit_fired: bool = False,
++) -> str:
++    """Classify a successful helper BestPlay as ordinary or a deadline cap.
++
++    Returns ``\"ok\"`` when ``context_error`` is empty, or ``\"cap\"`` when it is
++    the expected Go deadline string. Actual BestPlay elapsed is not clipped.
++    Hard-fails on watchdog, nonzero exit, missing/invalid PLAY, malformed
++    metrics, missing/invalid elapsed, or any other context error.
++    """
++    if timed_out:
++        raise MacondoBestPlayTelemetryError("helper watchdog timed_out")
++    if cpu_limit_fired:
++        raise MacondoBestPlayTelemetryError("helper cpu_limit_fired")
++    if returncode != 0:
++        raise MacondoBestPlayTelemetryError("helper returncode is not success")
++    _plays_from_helper_stdout(stdout)
++    metrics = parse_macondo_bestplay_metrics(stdout)
++    context_error = metrics["context_error"]
++    if context_error == "":
++        return "ok"
++    if context_error == EXPECTED_CONTEXT_DEADLINE:
++        return "cap"
++    raise MacondoBestPlayTelemetryError(
++        f"unexpected Macondo context_error {context_error!r}"
++    )
++
++
+ def macondo_bot_play(
+     cgp: str,
+     *,
+@@ -582,7 +617,12 @@ def macondo_bot_play(
+         raise RuntimeError(_subprocess_failure_message(result, cwd=macondo_data_dir))
+     plays = _plays_from_helper_stdout(combined)
+     if on_bestplay_metrics is not None:
+-        on_bestplay_metrics(parse_macondo_bestplay_metrics(_decode_helper_output(result.stdout)))
++        stdout_text = _decode_helper_output(result.stdout)
++        classify_macondo_helper_deadline_contract(
++            returncode=result.returncode,
++            stdout=stdout_text,
++        )
++        on_bestplay_metrics(parse_macondo_bestplay_metrics(stdout_text))
+     return plays
+ 
+ 
+diff --git a/mitsake/scrabble_native/src/lib.rs b/mitsake/scrabble_native/src/lib.rs
+index 29816b30..dea15f02 100644
+--- a/mitsake/scrabble_native/src/lib.rs
++++ b/mitsake/scrabble_native/src/lib.rs
+@@ -4092,6 +4092,7 @@ fn scrabble_native(m: &Bound<'_, PyModule>) -> PyResult<()> {
+     m.add_function(wrap_pyfunction!(last_depth2_deadline_telemetry, m)?)?;
+     m.add_function(wrap_pyfunction!(last_depth2_partial_root_comparison, m)?)?;
+     m.add_function(wrap_pyfunction!(last_depth2_cvar_diagnostics, m)?)?;
++    m.add_function(wrap_pyfunction!(last_inner_exchange_activation_count, m)?)?;
+     m.add_function(wrap_pyfunction!(
+         arm_depth2_first_reply_best_play_profile,
+         m
+@@ -4161,6 +4162,11 @@ fn last_depth2_cvar_diagnostics() -> (i8, bool, bool) {
+     search::last_depth2_cvar_diagnostics()
+ }
+ 
++#[pyfunction]
++fn last_inner_exchange_activation_count() -> u64 {
++    search::last_inner_exchange_activation_count()
++}
++
+ #[pyfunction]
+ fn arm_depth2_first_reply_best_play_profile() {
+     search::arm_depth2_first_reply_best_play_profile()
+diff --git a/mitsake/scrabble_native/src/search.rs b/mitsake/scrabble_native/src/search.rs
+index 5b77cfce..311092b7 100644
+--- a/mitsake/scrabble_native/src/search.rs
++++ b/mitsake/scrabble_native/src/search.rs
+@@ -63,6 +63,8 @@ thread_local! {
+     static DEPTH2_FIRST_OWN_RESPONSE_PROFILE_ARMED: Cell<bool> = const { Cell::new(false) };
+     static LAST_DEPTH2_FIRST_OWN_RESPONSE_PROFILE:
+         RefCell<Option<Depth2FirstReplyBestPlayProfile>> = const { RefCell::new(None) };
++    static INNER_EXCHANGES_ENABLED: Cell<bool> = const { Cell::new(false) };
++    static INNER_EXCHANGE_ACTIVATION_COUNT: Cell<u64> = const { Cell::new(0) };
+ }
+ 
+ pub fn set_m793_forced_serial_interrupt_after_ply(ply: Option<usize>) {
+@@ -112,6 +114,10 @@ pub fn last_depth2_cvar_diagnostics() -> (i8, bool, bool) {
+     LAST_DEPTH2_CVAR_DIAGNOSTICS.with(Cell::get)
+ }
+ 
++pub fn last_inner_exchange_activation_count() -> u64 {
++    INNER_EXCHANGE_ACTIVATION_COUNT.with(Cell::get)
++}
++
+ /// Opt-in one-shot capture of the first `generate_plays_best` opponent reply
+ /// inside `depth2_trial_value`. Ordinary search never arms this.
+ pub fn arm_depth2_first_reply_best_play_profile() {
+@@ -287,7 +293,7 @@ use crate::movegen::{
+     MovegenContextCacheGuard, MovegenDeadlineGuard,
+ };
+ use crate::py_rng::{random_u64, shuffle_strings, standard_gumbels, weighted_index};
+-use crate::rules::{Tile, LETTER_VALUES, RACK_SIZE};
++use crate::rules::{Tile, EXCHANGE_MIN_BAG, LETTER_VALUES, RACK_SIZE};
+ use crate::score::{tie_key_gt, ScoredPlacement};
+ use crate::trie::Trie;
+ use pyo3::exceptions::PyValueError;
+@@ -1629,6 +1635,137 @@ fn multiset_legal_sample(unseen: &[(String, u32)], sampled: &[String]) -> bool {
+     true
+ }
+ 
++fn rack_idx_token(idx: usize) -> String {
++    if idx == 26 {
++        "?".to_string()
++    } else {
++        ((b'A' + idx as u8) as char).to_string()
++    }
++}
++
++/// Macondo `GenBestStaticTurn` includes exchanges when the bag has at least
++/// `EXCHANGE_MIN_BAG` tiles. Static exchange equity is the leave of kept tiles.
++fn best_exchange_keep_leave(
++    rack: &[i32; 27],
++    bag_remaining: usize,
++) -> Option<(f64, Vec<usize>)> {
++    if bag_remaining < EXCHANGE_MIN_BAG {
++        return None;
++    }
++    let mut tiles = Vec::with_capacity(RACK_SIZE);
++    for idx in 0..27 {
++        for _ in 0..rack[idx].max(0) {
++            tiles.push(idx);
++        }
++    }
++    if tiles.is_empty() || tiles.len() > 16 {
++        return None;
++    }
++    let max_exch = tiles.len().min(bag_remaining);
++    let n = tiles.len();
++    let mut best_leave = f64::NEG_INFINITY;
++    let mut best_mask = 0u32;
++    for mask in 1u32..(1u32 << n) {
++        let exch = mask.count_ones() as usize;
++        if exch > max_exch {
++            continue;
++        }
++        let mut keep = *rack;
++        for (i, &idx) in tiles.iter().enumerate() {
++            if (mask & (1 << i)) != 0 {
++                keep[idx] -= 1;
++            }
++        }
++        let leave = rack_counts_to_leave(&keep);
++        if leave > best_leave {
++            best_leave = leave;
++            best_mask = mask;
++        }
++    }
++    if !best_leave.is_finite() {
++        return None;
++    }
++    let exchanged = (0..n)
++        .filter(|i| (best_mask & (1 << i)) != 0)
++        .map(|i| tiles[i])
++        .collect();
++    Some((best_leave, exchanged))
++}
++
++fn prefer_inner_exchange(
++    board: &[u8; CELLS],
++    rack: &[i32; 27],
++    bag_remaining: usize,
++    play: Option<&ScoredPlacement>,
++) -> Option<Vec<usize>> {
++    if !INNER_EXCHANGES_ENABLED.with(Cell::get) {
++        return None;
++    }
++    let (leave, tiles) = best_exchange_keep_leave(rack, bag_remaining)?;
++    let play_eq = play
++        .map(|mv| equity(board, rack, mv))
++        .unwrap_or(f64::NEG_INFINITY);
++    if leave > play_eq {
++        Some(tiles)
++    } else {
++        None
++    }
++}
++
++fn dump_exchange_to_bag(rack: &mut [i32; 27], bag: &mut BagVec, exchanged: &[usize]) {
++    let keys: Vec<String> = exchanged.iter().copied().map(rack_idx_token).collect();
++    for &idx in exchanged {
++        if rack[idx] > 0 {
++            rack[idx] -= 1;
++        }
++    }
++    add_keys_bag(bag, &keys);
++}
++
++#[cfg(test)]
++mod inner_exchange_tests {
++    use super::*;
++
++    #[test]
++    fn exchange_ineligible_when_bag_below_minimum() {
++        let mut rack = [0i32; 27];
++        rack[0] = 7;
++        assert!(best_exchange_keep_leave(&rack, EXCHANGE_MIN_BAG - 1).is_none());
++    }
++
++    #[test]
++    fn exchange_returns_nonempty_subset_and_matching_keep_leave() {
++        let mut rack = [0i32; 27];
++        rack[0] = 7;
++        let (leave, exchanged) = best_exchange_keep_leave(&rack, 100).expect("eligible");
++        assert!(!exchanged.is_empty());
++        assert!(exchanged.len() <= 7);
++        assert!(exchanged.iter().all(|&idx| idx == 0));
++        let mut keep = rack;
++        for &idx in &exchanged {
++            keep[idx] -= 1;
++        }
++        assert_eq!(leave, rack_counts_to_leave(&keep));
++    }
++
++    #[test]
++    fn dump_exchange_returns_selected_tiles_to_bag() {
++        let mut rack = [0i32; 27];
++        rack[0] = 3;
++        rack[1] = 1;
++        let mut bag: BagVec = vec![("C".to_string(), 10)];
++        dump_exchange_to_bag(&mut rack, &mut bag, &[0, 0]);
++        assert_eq!(rack[0], 1);
++        assert_eq!(rack[1], 1);
++        let a_count = bag
++            .iter()
++            .find(|(letter, _)| letter == "A")
++            .map(|(_, count)| *count)
++            .unwrap_or(0);
++        assert_eq!(a_count, 2);
++    }
++}
++
+ fn rack_counts_to_leave(rack_counts: &[i32; 27]) -> f64 {
+     let mut letters = Vec::new();
+     let mut blanks = Vec::new();
+@@ -2756,7 +2893,46 @@ fn depth2_trial_value_with_terminal_mode(
+             if cap_reached(started, cap_ms) {
+                 return Ok((0.0, false, rng));
+             }
+-            if let Some(mv) = chosen_reply.as_ref() {
++            let inner_exchange = prefer_inner_exchange(
++                &board,
++                &opp_counts,
++                bag_total(bag_scratch) as usize,
++                chosen_reply.as_ref(),
++            );
++            if let Some(exchanged) = inner_exchange.as_ref() {
++                INNER_EXCHANGE_ACTIVATION_COUNT.with(|count| count.set(count.get() + 1));
++                dump_exchange_to_bag(&mut opp_counts, bag_scratch, exchanged);
++                placements_since_masks.clear();
++                if inner_charge_opp {
++                    opponent_retained_leave = rack_counts_to_leave(&opp_counts);
++                }
++                let opp_total: usize = opp_counts.iter().map(|&c| c as usize).sum();
++                let remaining = bag_total(bag_scratch);
++                if opp_total < RACK_SIZE && remaining > 0 {
++                    let need = (RACK_SIZE - opp_total).min(remaining as usize);
++                    let drawn = if let Some(world_order) = common_draw_order {
++                        draw_tiles_from_world(
++                            bag_scratch,
++                            world_order,
++                            &mut common_draw_cursor,
++                            need,
++                        )?
++                    } else {
++                        let (drawn, new_rng) = draw_tiles(py, bag_scratch, need, rng)?;
++                        rng = new_rng;
++                        drawn
++                    };
++                    for token in drawn {
++                        if let Some(tile) = Tile::from_token(&token) {
++                            if tile.rack_blank {
++                                opp_counts[26] += 1;
++                            } else {
++                                opp_counts[tile.letter_idx as usize] += 1;
++                            }
++                        }
++                    }
++                }
++            } else if let Some(mv) = chosen_reply.as_ref() {
+                 if ply == 2 && BINGO_THREAT_ENABLED.with(Cell::get) && mv.placements.len() == 7 {
+                     BINGO_THREAT_BINGOS.with(|count| count.set(count.get() + 1));
+                 }
+@@ -2899,7 +3075,17 @@ fn depth2_trial_value_with_terminal_mode(
+             if cap_reached(started, cap_ms) {
+                 return Ok((0.0, false, rng));
+             }
+-            if let Some(mv) = counter.as_ref() {
++            let inner_exchange = prefer_inner_exchange(
++                &board,
++                &our_counts,
++                bag_total(bag_scratch) as usize,
++                counter.as_ref(),
++            );
++            if let Some(exchanged) = inner_exchange.as_ref() {
++                INNER_EXCHANGE_ACTIVATION_COUNT.with(|count| count.set(count.get() + 1));
++                dump_exchange_to_bag(&mut our_counts, bag_scratch, exchanged);
++                placements_since_masks.clear();
++            } else if let Some(mv) = counter.as_ref() {
+                 board = apply_placements(&board, &mv.placements);
+                 placements_since_masks.clone_from(&mv.placements);
+                 value += mv.score as f64;
+@@ -6202,6 +6388,8 @@ pub fn search_choose_depth2(
+     let movegen_deadline_guard = MovegenDeadlineGuard::new(movegen_deadline);
+     BINGO_QUIESCENCE_ENABLED.with(|enabled| enabled.set(bingo_quiescence_extension));
+     BINGO_QUIESCENCE_EXTENSIONS.with(|count| count.set(0));
++    INNER_EXCHANGES_ENABLED.with(|enabled| enabled.set(depth2_inner_eval == "score_exch"));
++    INNER_EXCHANGE_ACTIVATION_COUNT.with(|count| count.set(0));
+     BINGO_THREAT_ENABLED.with(|enabled| enabled.set(bingo_threat_extension));
+     BINGO_THREAT_TESTS.with(|count| count.set(0));
+     BINGO_THREATS_FOUND.with(|count| count.set(0));
+@@ -6931,6 +7119,7 @@ pub fn search_choose_depth2(
+     }
+     let (inner_select_equity, inner_charge_opp) = match depth2_inner_eval {
+         "score"
++        | "score_exch"
+         | "counter_search"
+         | "counter_search_expected"
+         | "counter_search_expected4"
+diff --git a/mitsake/scripts/ex043_macondo_panel.py b/mitsake/scripts/ex043_macondo_panel.py
+index be9a01ec..9a0ccf6c 100644
+--- a/mitsake/scripts/ex043_macondo_panel.py
++++ b/mitsake/scripts/ex043_macondo_panel.py
+@@ -258,7 +258,7 @@ def main(argv: list[str] | None = None) -> int:
+     parser.add_argument(
+         "--search-depth2-inner-eval",
+         default=None,
+-        choices=("score", "static_equity", "equity_select", "equity_charge", "counter_search", "counter_search_expected", "counter_search_expected4", "counter_search_racing"),
++        choices=("score", "score_exch", "static_equity", "equity_select", "equity_charge", "counter_search", "counter_search_expected", "counter_search_expected4", "counter_search_racing"),
+         help="Depth-2 inner reply/counter selection policy (EX-206/M507/M513)",
+     )
+     parser.add_argument(
+diff --git a/mitsake/scripts/run_bench_external.py b/mitsake/scripts/run_bench_external.py
+index 8c4f06dd..37485236 100644
+--- a/mitsake/scripts/run_bench_external.py
++++ b/mitsake/scripts/run_bench_external.py
+@@ -69,6 +69,15 @@ _SEARCH_DIAG_KEYS = (
+     "posterior_effective_sample_size_sum",
+     "posterior_sampling_seconds",
+     "posterior_fallbacks",
++    "macondo_bestplay_wall_ms_total",
++    "macondo_bestplay_wall_ms_by_decision",
++    "macondo_bestplay_context_errors",
++    "macondo_process_cpu_seconds",
++    "macondo_helper_wall_seconds_total",
++    "macondo_helper_call_count",
++    "macondo_helper_timed_out",
++    "macondo_helper_cpu_limit_fired",
++    "mitsake_process_cpu_seconds",
+ )
+ 
+ CHAMPION_CANDIDATES = 6
+diff --git a/mitsake/tests/test_bench_external.py b/mitsake/tests/test_bench_external.py
+index 01a38ee3..fbd130b4 100644
+--- a/mitsake/tests/test_bench_external.py
++++ b/mitsake/tests/test_bench_external.py
+@@ -565,6 +565,54 @@ def test_merge_external_preserves_depth2_decision_budget_records():
+     assert report["games_detail"][0]["depth2_decision_budget_records"] == records
+ 
+ 
++def test_merge_external_preserves_m962_wrapper_telemetry_fields():
++    manifest = build_seed_manifest(
++        experiment_id="M-966-TELEMETRY-TEST",
++        base_seed=20266780,
++        games=1,
++        opponent="macondo-elite",
++        opponent_version="test",
++        lexicon_label="nwl23",
++    )
++    telemetry = {
++        "macondo_bestplay_wall_ms_total": 12.5,
++        "macondo_bestplay_wall_ms_by_decision": [5.0, 7.5],
++        "macondo_bestplay_context_errors": ["", "context deadline exceeded"],
++        "macondo_process_cpu_seconds": 0.75,
++        "macondo_helper_wall_seconds_total": 2.0,
++        "macondo_helper_call_count": 2,
++        "macondo_helper_timed_out": False,
++        "macondo_helper_cpu_limit_fired": False,
++        "mitsake_process_cpu_seconds": 1.5,
++    }
++    expected_types = {
++        "macondo_bestplay_wall_ms_total": float,
++        "macondo_bestplay_wall_ms_by_decision": list,
++        "macondo_bestplay_context_errors": list,
++        "macondo_process_cpu_seconds": float,
++        "macondo_helper_wall_seconds_total": float,
++        "macondo_helper_call_count": int,
++        "macondo_helper_timed_out": bool,
++        "macondo_helper_cpu_limit_fired": bool,
++        "mitsake_process_cpu_seconds": float,
++    }
++    games = [
++        {
++            "seed": 20266780,
++            "score_search": 400,
++            "score_opponent": 350,
++            **telemetry,
++        }
++    ]
++
++    report = merge_external_scores(manifest, games, git_revision=None, wall_seconds=1.0)
++    row = report["games_detail"][0]
++    for key, value in telemetry.items():
++        assert key in row
++        assert type(row[key]) is expected_types[key]
++        assert row[key] == value
++
++
+ def test_merge_external_records_reply_rollout_kwargs():
+     manifest = build_seed_manifest(
+         experiment_id="EX-101",
+diff --git a/mitsake/tests/test_macondo_bestplay_wall.py b/mitsake/tests/test_macondo_bestplay_wall.py
+index b0e44250..b39ebb00 100644
+--- a/mitsake/tests/test_macondo_bestplay_wall.py
++++ b/mitsake/tests/test_macondo_bestplay_wall.py
+@@ -8,7 +8,9 @@ import pytest
+ 
+ from scrabble_engine.lexicon import Lexicon
+ from scrabble_engine.macondo_client import (
++    EXPECTED_CONTEXT_DEADLINE,
+     MacondoBestPlayTelemetryError,
++    classify_macondo_helper_deadline_contract,
+     macondo_bot_play,
+ )
+ from scrabble_engine.macondo_match import play_search_vs_macondo
+@@ -106,16 +108,82 @@ def test_macondo_bot_play_default_ignores_metrics_and_returns_plays(tmp_path: Pa
+     assert plays == ["PASS"]
+ 
+ 
++def test_macondo_bot_play_callback_accepts_expected_deadline_cap(tmp_path: Path):
++    stdout = _metrics_line(2_600_000_000, EXPECTED_CONTEXT_DEADLINE) + "\nPLAY: PASS\n"
++    captured: list = []
++    plays = _call_bot(tmp_path, stdout=stdout, on_bestplay_metrics=captured.append)
++    assert plays == ["PASS"]
++    assert captured == [
++        {
++            "bestplay_elapsed_ns": 2_600_000_000,
++            "context_error": EXPECTED_CONTEXT_DEADLINE,
++        }
++    ]
++
++
+ def test_macondo_bot_play_callback_parses_one_record(tmp_path: Path):
+-    stdout = _metrics_line(1_500_000, "deadline") + "\nPLAY: PASS\n"
++    stdout = _metrics_line(1_500_000, "") + "\nPLAY: PASS\n"
+     captured: list = []
+     plays = _call_bot(tmp_path, stdout=stdout, on_bestplay_metrics=captured.append)
+     assert plays == ["PASS"]
+     assert captured == [
+-        {"bestplay_elapsed_ns": 1_500_000, "context_error": "deadline"}
++        {"bestplay_elapsed_ns": 1_500_000, "context_error": ""}
+     ]
+ 
+ 
++def test_deadline_contract_accepts_expected_deadline_with_valid_telemetry():
++    stdout = _metrics_line(2_500_000_000, EXPECTED_CONTEXT_DEADLINE) + "\nPLAY: PASS\n"
++    assert (
++        classify_macondo_helper_deadline_contract(returncode=0, stdout=stdout)
++        == "cap"
++    )
++    metrics = {
++        "bestplay_elapsed_ns": 2_500_000_000,
++        "context_error": EXPECTED_CONTEXT_DEADLINE,
++    }
++    assert metrics["bestplay_elapsed_ns"] == 2_500_000_000
++
++
++def test_deadline_contract_rejects_deadline_without_play():
++    stdout = _metrics_line(2_500_000_000, EXPECTED_CONTEXT_DEADLINE) + "\n"
++    with pytest.raises(RuntimeError, match="missing PLAY"):
++        classify_macondo_helper_deadline_contract(returncode=0, stdout=stdout)
++
++
++def test_deadline_contract_rejects_unexpected_context_error():
++    stdout = _metrics_line(1_500_000, "deadline") + "\nPLAY: PASS\n"
++    with pytest.raises(MacondoBestPlayTelemetryError, match="unexpected Macondo context_error"):
++        classify_macondo_helper_deadline_contract(returncode=0, stdout=stdout)
++
++
++def test_deadline_contract_ordinary_empty_context_passes():
++    stdout = _metrics_line(1_500_000, "") + "\nPLAY: PASS\n"
++    assert classify_macondo_helper_deadline_contract(returncode=0, stdout=stdout) == "ok"
++
++
++@pytest.mark.parametrize(
++    "stdout, match",
++    [
++        ("PLAY: PASS\n", "exactly one METRICS_JSON"),
++        (
++            "METRICS_JSON:" + json.dumps({"context_error": ""}) + "\nPLAY: PASS\n",
++            "missing required fields",
++        ),
++        (
++            _metrics_line(float("nan"), "") + "\nPLAY: PASS\n",
++            "nonnegative integer",
++        ),
++        (
++            _metrics_line(-1, "") + "\nPLAY: PASS\n",
++            "nonnegative integer",
++        ),
++    ],
++)
++def test_deadline_contract_rejects_missing_nonfinite_negative_elapsed(stdout, match):
++    with pytest.raises(MacondoBestPlayTelemetryError, match=match):
++        classify_macondo_helper_deadline_contract(returncode=0, stdout=stdout)
++
++
+ def test_macondo_bot_play_rejects_bool_duplicate_missing_malformed(tmp_path: Path):
+     cases = [
+         _metrics_line(True) + "\nPLAY: PASS\n",

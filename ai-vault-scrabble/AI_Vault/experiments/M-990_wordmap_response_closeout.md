@@ -1,0 +1,7 @@
+# M-990 closeout: word-map response prototype failed performance gate
+
+The in-memory rack-subset word-map generator matched the existing native generator's selected result and legal-play count on two focused Rust fixtures and all 10 sampled local positions. It failed the preregistered latency gate: the treatment was slower at every sampled position. The median of position latency ratios was **2.443×** on development positions and **3.373×** on held-out positions. Comparing cohort medians gives candidate/control ratios of **3.723×** and **3.373×**, respectively. The required result was at most **0.90×** on both cohorts, with no p90 regression.
+
+Index build took **0.121 s**. The index reported a rough **6,368,482-byte** word/key payload estimate, excluding allocator and hash-table bucket overhead. No strength, whole-decision, or game-total time inference is supported. The cohorts were five positions each, generated from separate deterministic local GreedyAgent games; no matches or official seeds were used.
+
+The candidate prototype was removed, including its native diagnostic API. The unrelated pre-existing edits in `lib.rs` were preserved. Do not retune this word-map path against these results. Focused fixture command before rollback: `cargo test wordmap::tests -- --nocapture` (**2 passed**). The final in-memory cohort profile has exact per-position timings in `M-990_wordmap_response_profile.json`.

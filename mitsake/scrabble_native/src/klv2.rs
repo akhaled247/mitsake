@@ -180,6 +180,23 @@ pub fn is_loaded() -> bool {
     KLV2.lock().map(|g| g.is_some()).unwrap_or(false)
 }
 
+/// Maximum absolute leave in the loaded KLV2 table, or 0 if unloaded/nonfinite.
+pub fn leave_abs_bound() -> f64 {
+    let Ok(guard) = KLV2.lock() else {
+        return 0.0;
+    };
+    let Some(state) = guard.as_ref() else {
+        return 0.0;
+    };
+    state.leave_values.iter().fold(0.0f64, |max_abs, &value| {
+        if value.is_finite() {
+            max_abs.max(value.abs() as f64)
+        } else {
+            max_abs
+        }
+    })
+}
+
 pub fn leave_for_machine_tiles(machine: &[u32]) -> Option<f64> {
     let mut letters: Vec<u8> = Vec::new();
     let mut blanks: Vec<bool> = Vec::new();

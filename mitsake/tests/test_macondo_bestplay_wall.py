@@ -43,7 +43,11 @@ def _proc(*, stdout: str, stderr: str = "", returncode: int = 0) -> MagicMock:
 
 def _metrics_line(ns: object, context_error: object = "") -> str:
     return "METRICS_JSON:" + json.dumps(
-        {"bestplay_elapsed_ns": ns, "context_error": context_error}
+        {
+            "bestplay_elapsed_ns": ns,
+            "context_error": context_error,
+            "details": "1)  8G REAVOW (58.7%) ; iters = 37",
+        }
     )
 
 
@@ -112,7 +116,11 @@ def test_macondo_bot_play_callback_parses_one_record(tmp_path: Path):
     plays = _call_bot(tmp_path, stdout=stdout, on_bestplay_metrics=captured.append)
     assert plays == ["PASS"]
     assert captured == [
-        {"bestplay_elapsed_ns": 1_500_000, "context_error": "deadline"}
+        {
+            "bestplay_elapsed_ns": 1_500_000,
+            "context_error": "deadline",
+            "details": "1)  8G REAVOW (58.7%) ; iters = 37",
+        }
     ]
 
 
@@ -131,7 +139,29 @@ def test_macondo_bot_play_rejects_bool_duplicate_missing_malformed(tmp_path: Pat
             _call_bot(tmp_path, stdout=stdout, on_bestplay_metrics=lambda _m: None)
 
 
-def test_macondo_bot_play_checks_subprocess_success_before_telemetry(tmp_path: Path):
+def test_missing_metrics_retains_returncode_and_sanitized_bounded_diagnostics(tmp_path: Path):
+    fake_cgp = r"C:\Users\person\AppData\Local\Temp\private.cgp"
+    stdout = "x" * 3000 + f"\nfatal input {fake_cgp}"
+    stderr = "exact solver stopped"
+    with pytest.raises(MacondoBestPlayTelemetryError) as caught:
+        _call_bot(
+            tmp_path,
+            stdout=stdout,
+            stderr=stderr,
+            returncode=17,
+            on_bestplay_metrics=lambda _m: None,
+        )
+    error = caught.value
+    assert error.helper_returncode == 17
+    assert error.helper_stdout_sha256
+    assert error.helper_stderr_sha256
+    assert len(error.helper_stdout_tail) == 2000
+    assert "private.cgp" not in error.helper_stdout_tail
+    assert "<CGP_FILE>" in error.helper_stdout_tail
+    assert error.helper_stderr_tail == stderr
+
+
+def test_macondo_bot_play_preserves_metrics_before_nonzero_helper_error(tmp_path: Path):
     called = []
     stdout = _metrics_line(3) + "\nPLAY: PASS\n"
     with pytest.raises(RuntimeError, match="exited with code 7"):
@@ -141,7 +171,27 @@ def test_macondo_bot_play_checks_subprocess_success_before_telemetry(tmp_path: P
             returncode=7,
             on_bestplay_metrics=called.append,
         )
-    assert called == []
+    assert called == [
+        {
+            "bestplay_elapsed_ns": 3,
+            "context_error": "",
+            "details": "1)  8G REAVOW (58.7%) ; iters = 37",
+        }
+    ]
+
+
+def test_macondo_bot_play_records_exact_endgame_deadline_without_play(tmp_path: Path):
+    called = []
+    stdout = _metrics_line(2_500_000_000, "context deadline exceeded") + "\n"
+    with pytest.raises(RuntimeError, match="exited with code 7"):
+        _call_bot(
+            tmp_path,
+            stdout=stdout,
+            returncode=7,
+            on_bestplay_metrics=called.append,
+        )
+    assert called[0]["context_error"] == "context deadline exceeded"
+    assert "iters = 37" in called[0]["details"]
 
 
 def test_bestplay_wall_absent_by_default_and_lua_rejected_before_game(monkeypatch):
@@ -231,3 +281,38 @@ def test_toy_match_bestplay_order_sum_and_context_errors(monkeypatch, tmp_path: 
     assert "mitsake_end_to_end_decision_wall_ms_total" in row
     assert "macondo_end_to_end_decision_wall_ms_total" in row
     assert len(row["macondo_end_to_end_decision_wall_ms_by_decision"]) == 2
+
+
+def test_helper_telemetry_error_is_flushed_with_provenance(monkeypatch, tmp_path: Path):
+    fake_exe = tmp_path / "macondo-cgp-bot.exe"
+    fake_exe.write_text("", encoding="utf-8")
+    monkeypatch.setattr(
+        "scrabble_engine.macondo_match._search_agent",
+        lambda *_a, **_k: _PassAgent(),
+    )
+    monkeypatch.setattr(
+        "scrabble_engine.macondo_match.search_agent_game_diagnostics",
+        lambda _agent: {},
+    )
+
+    def telemetry_failure(*_args, **_kwargs):
+        raise MacondoBestPlayTelemetryError("missing metric")
+
+    monkeypatch.setattr("scrabble_engine.macondo_match.macondo_bot_play", telemetry_failure)
+    events = []
+    with pytest.raises(MacondoBestPlayTelemetryError, match="missing metric"):
+        play_search_vs_macondo(
+            TOY, 2, game_index=0, macondo_exe=Path("/unused/macondo"),
+            macondo_cwd=tmp_path, lua_script=None,
+            opponent_id="macondo-no-leave", cgp_bot_exe=fake_exe,
+            max_turns=4, search_candidates=1, search_trials=1,
+            search_exact_endgame_tile_threshold=0,
+            collect_macondo_bestplay_wall=True, collect_decision_wall=True,
+            turn_observer=events.append,
+        )
+    assert len(events) == 2
+    error = events[-1]
+    assert error["event_type"] == "decision_error"
+    assert error["decision_elapsed_ms"] >= 0
+    assert error["decision_provenance"]["fallback_reason"] == "helper_or_telemetry_error"
+    assert error["decision_provenance"]["error_type"] == "MacondoBestPlayTelemetryError"

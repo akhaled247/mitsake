@@ -8,24 +8,22 @@ agent_load: default
 
 **Principle:** storage ≠ retrieval. Full history stays in vault + `tasks/archive/`; bootstrap loads the **smallest sufficient** set to execute the current `LOOP`.
 
-## Bootstrap budget
+## Bootstrap
 
-| Cap | Value |
-| --- | --- |
-| Max files before first code edit | **6** (including this file) |
-| Max combined markdown (bootstrap) | **~12k chars** — stop when you can name the next task id |
-| Never on bootstrap | `tasks/archive/plan-nwl23-phases-historical.md`, `tasks/archive/todo-nwl23-m118-m204-completed.md`, `COMMS_PROTOCOL.md`, `CURRENT_STATE.md`, `NEXT_ACTIONS.md`, bulk `experiments/*` grep, `session_checkpoints/2026-12-05-AGENT_CURRENT-pre-slim.md` |
+Load the live route plus **named** evidence the current task needs. Prefer the smallest sufficient set; there is **no** file-count or character-count cap that forbids reading further named specs, preregs, or source when the next action is still unclear.
+
+| Default skip on bootstrap | `tasks/archive/plan-nwl23-phases-historical.md`, `tasks/archive/todo-nwl23-m118-m204-completed.md`, `COMMS_PROTOCOL.md` (task track), `CURRENT_STATE.md`, `NEXT_ACTIONS.md`, bulk `experiments/*` grep, `session_checkpoints/2026-12-05-AGENT_CURRENT-pre-slim.md` |
 
 ## Read order (task track)
 
-When `tasks/todo.md` has `NWL23-MACONDO-ELITE` (or any ACTIVE `LOOP`):
+When root `TASK.md` or `AGENT_CURRENT.md` has an ACTIVE `LOOP` (todo/plan LOOP strings are supporting and may be stale):
 
-1. **`AGENT_CURRENT.md`** — routing only (~25 lines); checkpoint path. Optional map: repo-root `AGENTS.md` (auto-loaded by Cursor; do not also paste it)
-2. **This file** — caps + on-demand map (skim once per session)
+1. **Root `TASK.md`** (current-phase header first) + **`AGENT_CURRENT.md`** (slim routing). Stale `LOOP|…` strings in `tasks/todo.md` / `tasks/plan.md` do not override these. Optional map: repo-root `AGENTS.md` (auto-loaded by Cursor; do not also paste it)
+2. **This file** — skip list + on-demand map (skim once per session)
 3. **`CONSTRAINTS.md`** — floor + pytest gate table
-4. **`tasks/todo.md`** — `LOOP|...` line + **`## Phase … (active)`** section only (ignore `## No open phase` until owner opens a LOOP)
-5. **`tasks/plan.md`** — header + **Operational snapshot** only (do not load `tasks/archive/plan-*` unless debugging)
-6. **Checkpoint** named in `AGENT_CURRENT.md` (one file)
+4. **`tasks/todo.md`** — supporting plan: `LOOP|...` line + **`## Phase … (active)`** only (ignore `## No open phase` unless `TASK.md` / `AGENT_CURRENT.md` open a LOOP)
+5. **`tasks/plan.md`** — supporting snapshot: header + **Operational snapshot** only (do not load `tasks/archive/plan-*` unless debugging)
+6. **Checkpoint** named in `AGENT_CURRENT.md` (plus further named evidence if the task requires it)
 7. **`git status`** + `git rev-parse --short HEAD` (shell, not markdown)
 
 **Engine cwd:** `mitsake/` for pytest, `maturin develop`, and `scripts/*.py`.
@@ -36,12 +34,12 @@ When `tasks/todo.md` has `NWL23-MACONDO-ELITE` (or any ACTIVE `LOOP`):
 
 ## Current owner mission override
 
-Read docs/plan/mitsake-integration-efficiency-mission.md as the active directive. Established-method integration and lower-time SIMMING strength take priority over open-ended discovery. The previous three-family slate and two-in-a-row rule are suspended for this phase. Prior frozen protocols, seed exclusions, correctness and adoption gates remain binding. CURRENT_STATE/NEXT_ACTIONS and archived routing are historical evidence, not active queues.
+Read docs/plan/mitsake-integration-efficiency-mission.md as the active directive. Playing strength against serious opponents under fair game clocks takes priority. The previous three-family slate and two-in-a-row rule are suspended for this phase. Prior frozen protocols, seed exclusions, correctness and adoption gates remain binding. CURRENT_STATE/NEXT_ACTIONS and archived routing are historical evidence, not active queues.
 ## Legacy vault track
 
-No ACTIVE initiative in todo → `COMMS_PROTOCOL.md` + `CURRENT_STATE.md` + `NEXT_ACTIONS.md` + latest checkpoint (see `scrabble-comms.mdc`).
+No ACTIVE LOOP in `TASK.md` / `AGENT_CURRENT.md` → `COMMS_PROTOCOL.md` + `CURRENT_STATE.md` + `NEXT_ACTIONS.md` + latest checkpoint (see `scrabble-comms.mdc`). Stale `CLOSED` / `BLOCKED_ON_RIGHTS` strings in `tasks/plan.md` do not halt other valid work.
 
-## On-demand map (one file per need)
+## On-demand map (named files by need; load what the task requires)
 
 | Need | Load |
 | --- | --- |

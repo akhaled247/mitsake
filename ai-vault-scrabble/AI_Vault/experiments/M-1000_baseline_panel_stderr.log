@@ -1,0 +1,25 @@
+Traceback (most recent call last):
+  File "C:\GitHub\scrabble\ai-vault-scrabble\AI_Vault\experiments\M-1000_run_panel.py", line 2050, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "C:\GitHub\scrabble\ai-vault-scrabble\AI_Vault\experiments\M-1000_run_panel.py", line 2036, in main
+    return execute_arm_inprocess(wrapper, panel_argv, env, native, site)
+  File "C:\GitHub\scrabble\ai-vault-scrabble\AI_Vault\experiments\M-1000_run_panel.py", line 1230, in execute_arm_inprocess
+    return int(module.main(panel_argv))
+               ~~~~~~~~~~~^^^^^^^^^^^^
+  File "C:\GitHub\scrabble-wt-m969-score-exch\mitsake\scripts\m962_outcome_blind_panel.py", line 575, in main
+    rc = int(panel.main(panel_argv))
+             ~~~~~~~~~~^^^^^^^^^^^^
+  File "C:\GitHub\scrabble-wt-m969-score-exch\mitsake\scripts\ex043_macondo_panel.py", line 542, in main
+    row = play_search_vs_macondo(
+        lexicon,
+    ...<75 lines>...
+        preserve_agent_racks_across_seat_swap=args.preserve_agent_racks,
+    )
+  File "C:\GitHub\scrabble-wt-m969-score-exch\mitsake\scripts\m962_outcome_blind_panel.py", line 208, in wrapped
+    return attach_and_validate_game_telemetry(row, records, cpu_elapsed)
+  File "C:\GitHub\scrabble-wt-m969-score-exch\mitsake\scripts\m962_outcome_blind_panel.py", line 150, in attach_and_validate_game_telemetry
+    raise M962IntegrityError(
+        f"Macondo context_error is not empty at decision {index}: {context_error!r}"
+    )
+m962_outcome_blind_panel.M962IntegrityError: Macondo context_error is not empty at decision 0: 'context deadline exceeded'

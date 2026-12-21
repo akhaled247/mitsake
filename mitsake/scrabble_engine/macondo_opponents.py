@@ -12,6 +12,7 @@ REPO_MACONDO_LUA = Path(__file__).resolve().parents[1] / "macondo_lua"
 
 CGP_BOT_ORACLE: Final[str] = "cgp_bot"
 LUA_ORACLE: Final[str] = "lua"
+SIU_ORACLE: Final[str] = "siu"
 
 # Bot codes that use Macondo simming / elite BestPlay (longer subprocess timeout).
 # Macondo v0.13.8: HASTY_PLUS_ENDGAME uses eliteBestPlay without initializing simmer (opening panic).
@@ -111,6 +112,15 @@ def _helper_bot_code(inventory_code: str) -> str:
 
 def _build_macondo_opponents() -> dict[str, MacondoOpponentSpec]:
     opponents: dict[str, MacondoOpponentSpec] = {
+        "macondo-zig-auto": MacondoOpponentSpec(
+            opponent_id="macondo-zig-auto",
+            bot_code="auto",
+            lua_script="",
+            oracle=SIU_ORACLE,
+            cgp_feasible=False,
+            ladder_rung=None,
+            notes="Macondo Zig SIU auto search; configure the executable and local DataPath explicitly",
+        ),
         "macondo-hasty": MacondoOpponentSpec(
             opponent_id="macondo-hasty",
             bot_code="HASTY_BOT",

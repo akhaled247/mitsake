@@ -1,0 +1,9 @@
+# M1241 closeout — no advance
+
+The preregistered 12-position frozen-state cohort completed with finite held-out values and no integrity stop (350.839 s). Partial-draw activation occurred on all 12 treatment positions. Treatment changed 6/12 choices and reduced held-out regret by 0.4171 points/view; the position-bootstrap 95% interval was [-1.5091, +2.8766]. Candidate/control root-wall geometric mean was 0.8395, but the worst ratio was 1.7305. The registered positive lower-bound and worst-position wall gates both failed. No external-strength route, default change, or strength claim.
+
+The runner verified that each selected action belonged to the independently regenerated held-out support and that actual root count and visit totals were internally consistent. It did not verify equality of the full ordered native and Python-generated root supports; this is a protocol limitation to preserve in interpretation. The result is descriptive evidence over the generated held-out support, not a clean estimate of regret over identical full candidate sets. This limitation cannot rescue the failed gates.
+
+M1240 is separately corrected as an invalid work-counter stop: a smoke state showed eight actual `equity_score_union` roots × four visits (32 evaluations) despite the configured 6×4 telemetry product. M1240's artifact lacks counters, so cap and fallback status remain unknown. M1241 used new seeds and durable progress; it does not repair or reuse M1240 data.
+
+Artifacts: preregistration, runner, `M1241_clocked_crn_partial_draw_screen_results.json`, and `M1241_clocked_crn_partial_draw_screen_progress.jsonl`. The court-enablement guard remains explicit opt-in research plumbing; the measured gameplay treatment is not promoted and no default changes. Do not retune these positions or promote this treatment based on the observed point estimate.

@@ -1,0 +1,76 @@
+{
+  "experiment_id": "M-972",
+  "status": "pre_smoke_frozen_no_official_invocation",
+  "opponent_source": "https://github.com/domino14/macondo.git",
+  "opponent_commit": "14c080b576080ab38d090bfd238a83092f7f59d3",
+  "opponent_tag_lineage": "v0.13.8 (tag d69baf9821d3a954c6da968e5daca20d8e20f07d; post-tag ladder pin)",
+  "opponent_license": "GPL-3.0; LICENSE.md blob ef7e7efc09c9d471c391f05b9567966928085840",
+  "opponent_fast_ml_source_blob": "8ccd41c78b6bd8025b1dc7dda2c4ef0133d16804",
+  "opponent_elite_source_blob": "c15d5575c0b50f31bc6fabd5fd0c6c22de7413bd",
+  "opponent_binary_build_info": "go1.27.2 github.com/domino14/macondo/cmd/shell vcs.revision=14c080b576080ab38d090bfd238a83092f7f59d3 vcs.modified=false",
+  "bridge_module": "m972-cgp-bridge; replace github.com/domino14/macondo => ../macondo-m972-14c080b; replace lukechampine.com/frand => ../../mitsake/third_party/frand-seedable",
+  "bridge_telemetry_diff_git_blob": "df080bafa98c4a52933045ce24841d4fd6d6595d",
+  "bridge_diff_command": "git diff --no-index -- mitsake/cmd/macondo-cgp-bot/main.go .tools/m972-bridge/main.go | git hash-object --stdin",
+  "candidate_head": "cf6cd80f7ba9545256b1a399a4bfde6c51121958",
+  "candidate_diff_git_blob": "471beffa39d58b21e1aa3b110a2bbaa480dc8c6a",
+  "reserved_official_seeds": "20300175-20300274 RESERVED_NOT_INVOKED",
+  "diagnostic_seed": 97200001,
+  "files": {
+    "opponent_exe": {
+      "path": "C:\\GitHub\\scrabble\\.tools\\macondo-m972-14c080b\\macondo.exe",
+      "sha256": "530a44ba0c824b21ba93a6e4d598492c81b8c8aa869c3f18db5a130fa0e43b46"
+    },
+    "bridge_exe": {
+      "path": "C:\\GitHub\\scrabble\\.tools\\m972-bridge\\macondo-cgp-bot.exe",
+      "sha256": "bf19b0bdea96ff22831c38c5bce4b4ffe812c791fed9675adca096a2ca5be591"
+    },
+    "bridge_source": {
+      "path": "C:\\GitHub\\scrabble\\.tools\\m972-bridge\\main.go",
+      "sha256": "b68856d3fd69ab2426decd2afebf47bcc5b8a28fe129928efa83759ac3b7c5fe"
+    },
+    "bridge_module_file": {
+      "path": "C:\\GitHub\\scrabble\\.tools\\m972-bridge\\go.mod",
+      "sha256": "94f044632a6ba8237d74b7e1c8a060c2b6dae1a3e1cd4566c6a8d68142548048"
+    },
+    "nwl23_kwg": {
+      "path": "C:\\GitHub\\scrabble\\.tools\\macondo-v0.13.8\\data\\lexica\\gaddag\\NWL23.kwg",
+      "sha256": "3e74af981fdd974e107283f686da0fe4b7ec84ad0d825d444330c338c33b91ba"
+    },
+    "nwl23_klv2": {
+      "path": "C:\\GitHub\\scrabble\\.tools\\macondo-v0.13.8\\data\\lexica\\gaddag\\NWL23.klv2",
+      "sha256": "37dea945c29c3773eb4cd5a4117f3d3256c8b548cd3bf3b5ce8a219cb5e0a3fa"
+    },
+    "fast_ml_onnx": {
+      "path": "C:\\GitHub\\scrabble\\.tools\\macondo-v0.13.8\\data\\strategy\\default\\models\\macondo-nn\\1\\model.onnx",
+      "sha256": "3a10cd7a0e12707c2bdf734035cc7dbb9077f481ef0c6ea30e7685f53d697f52"
+    },
+    "mitsake_nwl23_text": {
+      "path": "C:\\GitHub\\scrabble\\mitsake\\lexicons\\nwl23.txt",
+      "sha256": "fe303b9bee29cfe56415913e8c16bdc7c457631297bb1b74d242b16461dd540b"
+    },
+    "native_wheel": {
+      "path": "C:\\GitHub\\scrabble-wt-m972-fast-ml\\mitsake\\scrabble_native\\target-m972iso\\wheels\\scrabble_native-0.1.0-cp313-cp313-win_amd64.whl",
+      "sha256": "2ca328695edb5a33b104fab890cdd84149f66a8e7095bfd528783916327334a3"
+    },
+    "native_loaded_pyd": {
+      "path": "C:\\GitHub\\scrabble-wt-m972-fast-ml\\mitsake\\isolated_native_site\\scrabble_native\\scrabble_native.cp313-win_amd64.pyd",
+      "sha256": "b39eb40b90697553d79b4bf73d754ca30067b291ba1ed208bc7a4c2bf540a328"
+    },
+    "candidate_search_source": {
+      "path": "C:\\GitHub\\scrabble-wt-m972-fast-ml\\mitsake\\scrabble_native\\src\\search.rs",
+      "sha256": "00fc4c7836c9215a23b56e7ddce09832d5416c708c1d5c3067a02e1f65d76ae6"
+    },
+    "base_panel_wrapper": {
+      "path": "C:\\GitHub\\scrabble\\mitsake\\scripts\\m962_outcome_blind_panel.py",
+      "sha256": "0501bb8c876f8bdc2d8ac11a958d6bc89533065eca67c8e2185da95fbb61b103"
+    },
+    "m972_panel_wrapper": {
+      "path": "C:\\GitHub\\scrabble\\ai-vault-scrabble\\AI_Vault\\experiments\\M-972_outcome_blind_panel.py",
+      "sha256": "e40ba8d6b540612716db1786210f0d2a1131e1732a219db4babcb59797c88af5"
+    },
+    "launcher": {
+      "path": "C:\\GitHub\\scrabble\\ai-vault-scrabble\\AI_Vault\\experiments\\M-972_launch.ps1",
+      "sha256": "3f96437ba988c1de3c7c53fd34c7c342a61c764ba4e00d83d09ad49d14cee0be"
+    }
+  }
+}

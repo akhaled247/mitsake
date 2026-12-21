@@ -1,0 +1,730 @@
+{
+  "experiment": "M1246",
+  "artifact": "dependency_freeze_supplement",
+  "captured_unix_ns": 1797842554501818500,
+  "stage": "control_running_before_outcome_inspection",
+  "original_source_freeze": "M1246_retry02_source_freeze.json",
+  "original_freeze_unix_ns": 1797841456670301500,
+  "runner_started_unix_ns": 1797841472038054500,
+  "covered_files": 179,
+  "files": {
+    "mitsake/.venv/Lib/site-packages/scrabble_native/__init__.py": {
+      "sha256": "b9fe3702d508f4551ff983392c5d74e5e56395e80146a298f8a1a149d9f2038b",
+      "mtime_ns": 1797806281240724200
+    },
+    "mitsake/.venv/Lib/site-packages/scrabble_native/scrabble_native.cp313-win_amd64.pyd": {
+      "sha256": "9192bfc222eec70c129390fcf1fd90d819b3d2209a65e303a51efaef153fe25e",
+      "mtime_ns": 1797806281256870100
+    },
+    "mitsake/lexicons/nwl23.txt": {
+      "sha256": "fe303b9bee29cfe56415913e8c16bdc7c457631297bb1b74d242b16461dd540b",
+      "mtime_ns": 1792344560257060600
+    },
+    "mitsake/scrabble_engine/__init__.py": {
+      "sha256": "a283743e71b5f1e0fba55c4db8b37dff1ddca576b1ce05692042151a4ec50c44",
+      "mtime_ns": 1791673673119485900
+    },
+    "mitsake/scrabble_engine/__main__.py": {
+      "sha256": "307299fda7b77d22c64cb51430ec75e5f59d78e9c948786afb3b2544fe45e4b7",
+      "mtime_ns": 1791673673654308400
+    },
+    "mitsake/scrabble_engine/agents.py": {
+      "sha256": "1950e077ace00d23642cbfcdcc3d26169403a6f8fdf4f00de1a881ea82be22ba",
+      "mtime_ns": 1797806224014188400
+    },
+    "mitsake/scrabble_engine/ambiguity_clock.py": {
+      "sha256": "b982ca7d5efd633c412b197d69dec20e23c0c758c6ef07f47b79dea78c920ccf",
+      "mtime_ns": 1797772008351341600
+    },
+    "mitsake/scrabble_engine/analysis.py": {
+      "sha256": "f84ef8c48b3245cf63cf492440d44ec0e52cb940c9060ad9b4ea827bc22ed9a6",
+      "mtime_ns": 1793020139412830600
+    },
+    "mitsake/scrabble_engine/bayesian_action_mixture.py": {
+      "sha256": "9330f2b8a1c1f40fdb99f0f3928d5547433072ee51fb1b4c53bfec35a6ab7606",
+      "mtime_ns": 1794829559996703300
+    },
+    "mitsake/scrabble_engine/benchmark.py": {
+      "sha256": "69dcb4a8c2b5c4cf260aaa57a2f90443b0ae3410a1ccb48d8085a9606eea632a",
+      "mtime_ns": 1793020139463729900
+    },
+    "mitsake/scrabble_engine/benchmark_seeds.py": {
+      "sha256": "6fe889e44dff7196b5822be2216a48832d46cccab457ee65f6ddf0e1950b6757",
+      "mtime_ns": 1793020139525194800
+    },
+    "mitsake/scrabble_engine/board.py": {
+      "sha256": "418dbf7b346bc37321d3b7d883c233fb1f8f5961874b16e3bc5844b625630d5b",
+      "mtime_ns": 1793020139586118300
+    },
+    "mitsake/scrabble_engine/calibration_reply.py": {
+      "sha256": "40981588a2dd5917b864647237b10a51b670a7a1c2b855df02bb4c58ef6978c4",
+      "mtime_ns": 1793020162782672900
+    },
+    "mitsake/scrabble_engine/cgp_parity_audit.py": {
+      "sha256": "e14bebf2b80a7a347656a1959ccf10521314cfe91f22fd9fcb73cae6bb73932b",
+      "mtime_ns": 1793020538066783100
+    },
+    "mitsake/scrabble_engine/cli.py": {
+      "sha256": "ef61d6c1e0a7f74d302e5041a02af4835b7135e9b2259799f851ccdd9376710d",
+      "mtime_ns": 1797809247770221100
+    },
+    "mitsake/scrabble_engine/decision_trace.py": {
+      "sha256": "0e1098d8e0eb156bb962cdf3f251920b7c32eb8fc2c0f06531a32a65f89cb93f",
+      "mtime_ns": 1793020139806376000
+    },
+    "mitsake/scrabble_engine/endgame.py": {
+      "sha256": "15748f8c296d1e724cbc78aab08a3105f4c03ba3f10acd112e6938a4c5b7e0d1",
+      "mtime_ns": 1796522377839484200
+    },
+    "mitsake/scrabble_engine/endgame_pruned_word_graph.py": {
+      "sha256": "a71b305ba864a01c9888778a36a789b415dd6634bf2fd966f495c9c7df15dd70",
+      "mtime_ns": 1796656176301313600
+    },
+    "mitsake/scrabble_engine/evaluate.py": {
+      "sha256": "a43993c80ebe04652993b3ee33555066c2f0a1d1f82bd2945f9de5670f0795a4",
+      "mtime_ns": 1795702692414100100
+    },
+    "mitsake/scrabble_engine/exact_rack_belief.py": {
+      "sha256": "7cc6eb930729f9d00715e85aa3bd3ba4a43cfd2fa12ce4c5cad7290af363825c",
+      "mtime_ns": 1794870518757509300
+    },
+    "mitsake/scrabble_engine/exchange_simulation.py": {
+      "sha256": "88144ad54d639f5785136c7dd24388c85261d0c4cff89909ad753d4446118f67",
+      "mtime_ns": 1796522377841223600
+    },
+    "mitsake/scrabble_engine/experiment_seed_guard.py": {
+      "sha256": "d8e13cbe91f113fa01d7ab0b424dd49ba41aabc9721a971a98d1d038ac4b0e5f",
+      "mtime_ns": 1795393684222998000
+    },
+    "mitsake/scrabble_engine/factorized_value.py": {
+      "sha256": "e044cdfdbcc2b81d277435757626cbf4a7b0eb105f64557370eda7fb157f183e",
+      "mtime_ns": 1794785159731609700
+    },
+    "mitsake/scrabble_engine/game.py": {
+      "sha256": "a003d5b3c5a908b54d5e2861a7a98cd5c2ca84402598538323b4108c7824721d",
+      "mtime_ns": 1797758202304664900
+    },
+    "mitsake/scrabble_engine/game_search_budget.py": {
+      "sha256": "fdc59ffdce24f95b53fa7f2ce44d38059e8d90b2b83c0c960091085f6d02ab5e",
+      "mtime_ns": 1794752532588015500
+    },
+    "mitsake/scrabble_engine/game_time_bank.py": {
+      "sha256": "59e0d703c55efa244ec5c95ec37b886fda5e0360e5f7b017dc46b74c9d871bb8",
+      "mtime_ns": 1795229149743046500
+    },
+    "mitsake/scrabble_engine/joint_policy_belief.py": {
+      "sha256": "e709f421898a72c0bf918a3828bad23ddc2930b701f162c79018ec821fc65e11",
+      "mtime_ns": 1794898158195151300
+    },
+    "mitsake/scrabble_engine/klv2_reader.py": {
+      "sha256": "f18c03feb65eac0033a0783e771afe20827bcd8ea4ce1dd063f3a94a459794b2",
+      "mtime_ns": 1795702554321637500
+    },
+    "mitsake/scrabble_engine/kwg_reader.py": {
+      "sha256": "4980840dcf6960a9fe47727e81b702860ec22258426cb28d8054a45e7f91b65d",
+      "mtime_ns": 1793020140084929400
+    },
+    "mitsake/scrabble_engine/lexicon.py": {
+      "sha256": "2c7366125387af1aee779e4f392153e4126d158a0a2b90a1cbce62020082d0e0",
+      "mtime_ns": 1793020140141136100
+    },
+    "mitsake/scrabble_engine/m675_exact_search.py": {
+      "sha256": "763e70a30959a64a394c3136bdc5d5f24c687d6dea3359ba6c51bca4072114eb",
+      "mtime_ns": 1794865004354592200
+    },
+    "mitsake/scrabble_engine/m675_information_set.py": {
+      "sha256": "7140bd6f73b19825c3a5be4d80caab226eeabea2de3f09d42a51622275392555",
+      "mtime_ns": 1794863200005650000
+    },
+    "mitsake/scrabble_engine/m675_oracle.py": {
+      "sha256": "a701712bb4abaf9b04380a147437835887314cf0ca53c8e5895bf6d372ba838e",
+      "mtime_ns": 1794865022348320600
+    },
+    "mitsake/scrabble_engine/m676_action_belief.py": {
+      "sha256": "4b8d95d02ede5adf33ad8b538e71f92385ae11fb1f7908d52a2576da03f48174",
+      "mtime_ns": 1794867434962958000
+    },
+    "mitsake/scrabble_engine/m677_streaming_likelihood.py": {
+      "sha256": "0356e7d58b42a205097b1ff922b639e3fada83cd2ba1365d9ee8ccdc253ac59d",
+      "mtime_ns": 1794867888683102000
+    },
+    "mitsake/scrabble_engine/m680_composition_belief.py": {
+      "sha256": "086774c3e435bb1d86dac413b43d06383703f425742394f9dfd80bf07c1088dc",
+      "mtime_ns": 1794869933012477000
+    },
+    "mitsake/scrabble_engine/m681_oracle.py": {
+      "sha256": "e7428d543de271d5ab68c5d2154f39a591263b537f95d523d724e719da79965f",
+      "mtime_ns": 1794872913875016400
+    },
+    "mitsake/scrabble_engine/m681_root_policy.py": {
+      "sha256": "9e55683cec1f2f7250520366da639aa076ba5b1bdbec69f20a488bc2f15c4e8f",
+      "mtime_ns": 1794872969983692200
+    },
+    "mitsake/scrabble_engine/m682_bai.py": {
+      "sha256": "ad4ae12cfd08a44e1418ee92b8f4b2afae08f5230c928556122fd7a591cff7cd",
+      "mtime_ns": 1794875584968570900
+    },
+    "mitsake/scrabble_engine/m682_oracle.py": {
+      "sha256": "74262bcd5992811aef36a070bfdbf96c003886d236cfeeb223c81a9a0e4456b4",
+      "mtime_ns": 1794875394277417600
+    },
+    "mitsake/scrabble_engine/m682_rollout.py": {
+      "sha256": "e392fb205855d5ec994c41168b70190af8d6748aa63a5a6279e14cbf7f03e7c8",
+      "mtime_ns": 1794876081601532000
+    },
+    "mitsake/scrabble_engine/m683_exact.py": {
+      "sha256": "f5c76b0e568625ca17b19f58451a8ddce05ec5532a92c9c2e53ae2b1769de1ab",
+      "mtime_ns": 1794878852085035600
+    },
+    "mitsake/scrabble_engine/m683_information_mcts.py": {
+      "sha256": "2eeb4a864eb769bc5111b2ccfbce806c7ae23f5e9da343a5eb413dd02ad7d73a",
+      "mtime_ns": 1794878268514554700
+    },
+    "mitsake/scrabble_engine/m683_protocol.py": {
+      "sha256": "3691bb4623d042a2ba59bce56dc23dc9423627b366b2ff096c1e0b64795fd28f",
+      "mtime_ns": 1794879451490447200
+    },
+    "mitsake/scrabble_engine/m683_rollout.py": {
+      "sha256": "f5e82fce9555718af4f96f3c8eb14533f5b75f27a52194ae0698939f49ed03e7",
+      "mtime_ns": 1794878738939089800
+    },
+    "mitsake/scrabble_engine/m683_runtime.py": {
+      "sha256": "7476be8da4b22c422e2fd243dd0ad9c9c629c6c300952fa6ecf4d656ca98664f",
+      "mtime_ns": 1794879375455783800
+    },
+    "mitsake/scrabble_engine/m688_public_search.py": {
+      "sha256": "bb4ce8e9976b65df67e13950f959ba8426e4902d5445fa92e67d161041fd9594",
+      "mtime_ns": 1794882286337575200
+    },
+    "mitsake/scrabble_engine/m689_support_search.py": {
+      "sha256": "958e568e79448c32b879a5c730f7dfe47d459373e3cbc1291c7f0788223cd527",
+      "mtime_ns": 1794882870225692400
+    },
+    "mitsake/scrabble_engine/m690_allocator.py": {
+      "sha256": "bdeba2cddb316eedc51fd79777ba363bd3850dd290fed204d79da4d230d3d0e1",
+      "mtime_ns": 1794885889986658000
+    },
+    "mitsake/scrabble_engine/m690_rollout.py": {
+      "sha256": "5bf8bf22a18aed638e378f046886bf470bf530f1f523853a5065c7b225a1e5e7",
+      "mtime_ns": 1794885999868134800
+    },
+    "mitsake/scrabble_engine/m691_voc.py": {
+      "sha256": "8ef1ba2e54794ac367d9d6e1e12ab9e0664dcf5aac3cd314dc466716ecca5b6a",
+      "mtime_ns": 1794887143055869700
+    },
+    "mitsake/scrabble_engine/m692_public_data.py": {
+      "sha256": "cdd1785089e26cd8bdaf9d0baf940fffd5d874149d4733fb11d498a0cd78d0d5",
+      "mtime_ns": 1797758212526953500
+    },
+    "mitsake/scrabble_engine/m694_decision_value.py": {
+      "sha256": "06e3bf31bb99962142657d3d400c00bc9e412d9104a8eb7049a39d6730f66522",
+      "mtime_ns": 1794890838174329500
+    },
+    "mitsake/scrabble_engine/m698_search_audit.py": {
+      "sha256": "8c0f6c1eab63dad660840207429837f53dbfa853cef5ce58cede41861dbeabfe",
+      "mtime_ns": 1794902682443294400
+    },
+    "mitsake/scrabble_engine/m699_belief_dag.py": {
+      "sha256": "65aace8e228fe3fd95ddd5d80a70bd73914f503cc606636ee5fac0093285be49",
+      "mtime_ns": 1794904372478515800
+    },
+    "mitsake/scrabble_engine/m705_model.py": {
+      "sha256": "d114c2c20dfaab06cd40e8958797afbc6a4f25cf76ea5e4d7ad8458bdc1d8888",
+      "mtime_ns": 1794915973679269200
+    },
+    "mitsake/scrabble_engine/m707_model.py": {
+      "sha256": "0608cc09665a513d3562010493440dfe75452250b51bd84e018b95a26ffc774e",
+      "mtime_ns": 1794919953544115600
+    },
+    "mitsake/scrabble_engine/m708_adaptive_mixture.py": {
+      "sha256": "58865f82cc5662a65aff6047b8befab4fa99d6214cdfc7125c126d3eafb4b1af",
+      "mtime_ns": 1794920949472626400
+    },
+    "mitsake/scrabble_engine/m709_one_reply.py": {
+      "sha256": "1c315264de8012b9c00939bc2be8583f975544780b769fd31dcf166a0f682718",
+      "mtime_ns": 1794922798279368900
+    },
+    "mitsake/scrabble_engine/m711_one_reply.py": {
+      "sha256": "11140ed0c4e05f8d35f8cc59b8c8d0e573645dc75c7b1eaa0b8ee8d7d8917244",
+      "mtime_ns": 1794924116071908500
+    },
+    "mitsake/scrabble_engine/m713_sampling.py": {
+      "sha256": "69aab9b51b3763b92d782735a49126122c623ec16385ff4e74c6fdbb9449aff1",
+      "mtime_ns": 1794928661550247900
+    },
+    "mitsake/scrabble_engine/m714_value_distillation.py": {
+      "sha256": "05fdd0882b4260b2f76ac5e7c4d86fdf64b306935a5fdbcbf7004f715e2e6b18",
+      "mtime_ns": 1794934133671775300
+    },
+    "mitsake/scrabble_engine/m716_contextual_value.py": {
+      "sha256": "3520e280bf60e367530f3355ca46bcf01bc8999e9329bd17a2504e32066c2341",
+      "mtime_ns": 1794937850296268800
+    },
+    "mitsake/scrabble_engine/m717_box_thirding.py": {
+      "sha256": "e335bb007e590d79aa913854c2c01c119a06474a1e59d6c4b49f9d620d671dce",
+      "mtime_ns": 1794939697529014300
+    },
+    "mitsake/scrabble_engine/m718_delayed_resolution.py": {
+      "sha256": "bbc4e39aace3cf94925d73dd955623d9648ab40300e404498bb9c702a60fe7ce",
+      "mtime_ns": 1794942237019156500
+    },
+    "mitsake/scrabble_engine/m719_pairwise_ranker.py": {
+      "sha256": "597c4b9e8e3588227a25d833a81fa0e5184e837b8338b9c803c01ce314e437e6",
+      "mtime_ns": 1794942669940926100
+    },
+    "mitsake/scrabble_engine/m720_behavior_cell_support.py": {
+      "sha256": "7ff5a087e58b1621efac496059e5956b5dddef3c028e69dad1a988ecd5022286",
+      "mtime_ns": 1794943358060819200
+    },
+    "mitsake/scrabble_engine/m721_transfer.py": {
+      "sha256": "310c3fb4d3ecfa47e90ab60a0a10436e82da8cf60331324c68ab25f1b9f814b4",
+      "mtime_ns": 1794945066567313900
+    },
+    "mitsake/scrabble_engine/m722_equal_call_screen.py": {
+      "sha256": "9421dc28dd7dbfe05c3b71da01656f480877a09b744df6c7dc152c7995cece80",
+      "mtime_ns": 1794946992464682900
+    },
+    "mitsake/scrabble_engine/m723_canonical_support.py": {
+      "sha256": "3c6032bb6375fc7586f83f3fee19aa1f6a2ad9429eb7c5bcca9b007dcdb87fb4",
+      "mtime_ns": 1794947940820235700
+    },
+    "mitsake/scrabble_engine/m724_candidate_support.py": {
+      "sha256": "9e8aeb28358eb5d71f739ce82ca21bfcda24a0a3aafa95bd436c95199f2e3180",
+      "mtime_ns": 1794949276609243100
+    },
+    "mitsake/scrabble_engine/m724_successive_halving.py": {
+      "sha256": "e37f5922df8a161452d3be6ca1a04fc49496ca2db2dbfd61ed461ab6c8587587",
+      "mtime_ns": 1794948887306069600
+    },
+    "mitsake/scrabble_engine/m725_profile_posterior.py": {
+      "sha256": "8a2adcb352272c966bc999388558662d12551e6b7f413e2229bee9fa838b9cfc",
+      "mtime_ns": 1794950190020148700
+    },
+    "mitsake/scrabble_engine/m726_fill12_support.py": {
+      "sha256": "8a6ca27db06187efdc21848f60caae0b9858701817fcfc412d1452b2487d2474",
+      "mtime_ns": 1794952791200906000
+    },
+    "mitsake/scrabble_engine/m727_data.py": {
+      "sha256": "4202db7b868153202ab7e1652913dfc910fa5d7c674ac9eb89e51460297a332d",
+      "mtime_ns": 1794955352014217500
+    },
+    "mitsake/scrabble_engine/m727_decision_value.py": {
+      "sha256": "f2dd6b354299131ec757d0f2b3b6666a9fde7bf32fa41417f00c721d0232e1fe",
+      "mtime_ns": 1794955524949748700
+    },
+    "mitsake/scrabble_engine/m730_symbolic.py": {
+      "sha256": "3594dfde222890e126bb90aeabc32a7cee7f949d838c08933036b7836ee12b16",
+      "mtime_ns": 1794963366321999800
+    },
+    "mitsake/scrabble_engine/m731_oracle.py": {
+      "sha256": "cfe4d3bc73780caac26e86e714e54230ce8b5412f23be42ac2d8f06ed237d99c",
+      "mtime_ns": 1794964807643256300
+    },
+    "mitsake/scrabble_engine/m737_agent.py": {
+      "sha256": "064bf8f0e73bc365938986a48caf4ccf7d5b3ef18bcb310def782b6591232af2",
+      "mtime_ns": 1795113120163636000
+    },
+    "mitsake/scrabble_engine/m738_analysis.py": {
+      "sha256": "dd1886cc6bf72fbb76116f1ce0b3a6ff4ad80674f454030b04ce23e2741591bc",
+      "mtime_ns": 1795115439567200000
+    },
+    "mitsake/scrabble_engine/m738_discovery.py": {
+      "sha256": "34a6f7b6a0c51166eece4694295971e68f1bc7ec23c2a2655f14de506d30c1c6",
+      "mtime_ns": 1795115875241076900
+    },
+    "mitsake/scrabble_engine/m738_exact.py": {
+      "sha256": "12d55757250fc53181bc81c4497c508721ad0dc6daf21568d50542477f03c80e",
+      "mtime_ns": 1795114605851605000
+    },
+    "mitsake/scrabble_engine/m738_oracle.py": {
+      "sha256": "d9869468ea336f150c21a1aae1248b03216361096b65e6bbf5bc211a070aeb10",
+      "mtime_ns": 1795114768864200900
+    },
+    "mitsake/scrabble_engine/m738_qd.py": {
+      "sha256": "4537c77ae3794946a6afa971d96d6ae4b6cb801ed616f2db900610561a8510f4",
+      "mtime_ns": 1795115057204019500
+    },
+    "mitsake/scrabble_engine/m739_conditional_reply.py": {
+      "sha256": "4e00e54fc53e266b7952a2e00e69787457dcda847e278b41f5997f88e8972bd9",
+      "mtime_ns": 1795118925409242500
+    },
+    "mitsake/scrabble_engine/m739_offline.py": {
+      "sha256": "fa76c154baf64a7c529d744a45f225e616b1d2f3abefa4da8a174d1ca15d47fd",
+      "mtime_ns": 1795119265220000400
+    },
+    "mitsake/scrabble_engine/m740_qd.py": {
+      "sha256": "9a3a222f2d051b1e661d8571ae2c1b3d9e2b6d33c839076cf3240f670edfb5d8",
+      "mtime_ns": 1795121428732602400
+    },
+    "mitsake/scrabble_engine/m741_coupling.py": {
+      "sha256": "57574dddcb263568dbf4d2aafea5c1b9db6e1ceaa8c3bc4f8561564d5256ef8e",
+      "mtime_ns": 1795122296033493900
+    },
+    "mitsake/scrabble_engine/m741_fixtures.py": {
+      "sha256": "fb65a1e466c7afee99482819adc42a3ca82dcbb6487c60707d5d330b36869ea4",
+      "mtime_ns": 1795122674717807000
+    },
+    "mitsake/scrabble_engine/m742_scrabble_adapter.py": {
+      "sha256": "7736dea56cce12ffb35c5611239af8df8a78861d386fc5ecbae971a47f19c24c",
+      "mtime_ns": 1797773877701552900
+    },
+    "mitsake/scrabble_engine/m742_subgame.py": {
+      "sha256": "7ac88465e9e9466ca64755897f22301c2423516fb9c4088ea094aefa4f275023",
+      "mtime_ns": 1795124022557491400
+    },
+    "mitsake/scrabble_engine/m743_calibration_data.py": {
+      "sha256": "4d2ce86d4ba11dad06dc28e54fe728905dcc0f6bbcc0cc98274fde75b4dbb99d",
+      "mtime_ns": 1795126650759030600
+    },
+    "mitsake/scrabble_engine/m745_double_oracle.py": {
+      "sha256": "64a99041f41413bd9b8056785477dd3337d73149246443341fd4b33a2db85ca1",
+      "mtime_ns": 1796539639518641500
+    },
+    "mitsake/scrabble_engine/m745_fixtures.py": {
+      "sha256": "5320315553b24e7382afd62ea19aaa8f8b0b3d9685c736e44910d2ae2a229775",
+      "mtime_ns": 1795139991879699000
+    },
+    "mitsake/scrabble_engine/m746_fixtures.py": {
+      "sha256": "c3cde5125531cb53dda199ef0a622c62d66c76b7125472e5c4e45b29ce1e7a3d",
+      "mtime_ns": 1795140868456470400
+    },
+    "mitsake/scrabble_engine/m746_scenario_compression.py": {
+      "sha256": "0a3524f79fbec8975190d766530d7036e53b552d41e29be97e4f7d55e803c3d6",
+      "mtime_ns": 1795140868456470400
+    },
+    "mitsake/scrabble_engine/m747_fixtures.py": {
+      "sha256": "4706f835efd06d0a9390375cbac1820b2a1b38dc2b4c05610c56e2e30c15062b",
+      "mtime_ns": 1795141455470371300
+    },
+    "mitsake/scrabble_engine/m747_rank_coverage.py": {
+      "sha256": "7dce8e58299e193ebe01699451c6c7a11a8255620e97e232b28d91bc892c0048",
+      "mtime_ns": 1795141367489955800
+    },
+    "mitsake/scrabble_engine/m749_sequential_halving.py": {
+      "sha256": "73d32b0a1d023b4c57278510f66e17e1e839dfdff5da278add8cdb15602ac035",
+      "mtime_ns": 1795142902493913700
+    },
+    "mitsake/scrabble_engine/m835_exchange_belief.py": {
+      "sha256": "1e41e7d7726c51d86cce518c8c856de3f2cea38768c2b549c06685356ce78bb5",
+      "mtime_ns": 1797756127726041900
+    },
+    "mitsake/scrabble_engine/m840_latent_exchange_policy.py": {
+      "sha256": "953b0b56e5bc21f2fc2788e2542bd44808b6f979b457947ca2471e1de16520ec",
+      "mtime_ns": 1797754414361673600
+    },
+    "mitsake/scrabble_engine/m840_physical_oracle.py": {
+      "sha256": "fb05b4cbc401a6352f1b2d333134537cc6b1e78ac262c3fc5134f7ef4baed51b",
+      "mtime_ns": 1797754421100914500
+    },
+    "mitsake/scrabble_engine/m843_decision_voi.py": {
+      "sha256": "943272697f906d1476f114af07561eb85c3578b646ec8d001ebd4a353c4e972b",
+      "mtime_ns": 1795352239662152900
+    },
+    "mitsake/scrabble_engine/m844_play_choice_belief.py": {
+      "sha256": "23df07ca3d637d24da687c008efc566a5e3979233df16b7a4b0ee8755b06279c",
+      "mtime_ns": 1795352809742078000
+    },
+    "mitsake/scrabble_engine/m851_information_set.py": {
+      "sha256": "d4ad8a8c68a1f9be4a5e2cecee35a3abfaf5052ec0cb7ac5e0111403168294a4",
+      "mtime_ns": 1795357135493859000
+    },
+    "mitsake/scrabble_engine/m857_tail_utility.py": {
+      "sha256": "fe33f0697ebb76141618a9cbc175d6ffc97fb2518f0d1952363dcd48bb8bfcc7",
+      "mtime_ns": 1795359134242338400
+    },
+    "mitsake/scrabble_engine/m859_dynamic_voc.py": {
+      "sha256": "bd91888e01b78ee832604179fb2f10fba40cd1b8b508aa0401d0931a7b271c39",
+      "mtime_ns": 1795381395636251300
+    },
+    "mitsake/scrabble_engine/m860_oos.py": {
+      "sha256": "5e77f0e5cf5b6aeac25fda30bd95bf6a3f697bd0f4ffb34be231e6e74a6f1097",
+      "mtime_ns": 1795383075295097800
+    },
+    "mitsake/scrabble_engine/m861_pomcp.py": {
+      "sha256": "d5356afd04d6f10eb2096b6a8b4bbe0ba07a7b164f5c0182534e9379f893e7e9",
+      "mtime_ns": 1795383904703005900
+    },
+    "mitsake/scrabble_engine/m862_srmcts.py": {
+      "sha256": "c4ee1a6f8a1c76306d4905f1de6c5d04433ab98e4543067d6d00a2dcdcf666de",
+      "mtime_ns": 1796538853610282800
+    },
+    "mitsake/scrabble_engine/m863_frozen_eval.py": {
+      "sha256": "4915a71df3d2cfa7f9f628feaa4b727f254d722bded3530c3a6aef34e39b46df",
+      "mtime_ns": 1796538716008195800
+    },
+    "mitsake/scrabble_engine/m865_qd.py": {
+      "sha256": "7b8963a881f01621f72a070a557137a52f177dc37def079186161ec2f9418257",
+      "mtime_ns": 1795386903968909900
+    },
+    "mitsake/scrabble_engine/m867_source_population.py": {
+      "sha256": "e23b0cf89d0f1f246391e7c891058b9468c702e76ea10dbe5d8f2d754dc52374",
+      "mtime_ns": 1795388150915294200
+    },
+    "mitsake/scrabble_engine/m869_qd_source.py": {
+      "sha256": "7d2a131cdf907ad4cd6a47172ac1914dbf463cd28b453da2efc163da971b3952",
+      "mtime_ns": 1795390931715335900
+    },
+    "mitsake/scrabble_engine/m871_qd_source.py": {
+      "sha256": "808ffe9e9043d07e5dee92b3ab5cf18f3a01ec42de1ad4e3ea87160f24bdcd75",
+      "mtime_ns": 1795392245542301100
+    },
+    "mitsake/scrabble_engine/m873_active_context.py": {
+      "sha256": "505f464f0da1b517c0b2e19de8f711b74f0da118e4e9859866d5a988729d25ae",
+      "mtime_ns": 1795394298879410000
+    },
+    "mitsake/scrabble_engine/macondo_cgp.py": {
+      "sha256": "e168e5d8d2aa6a88594a877fdb50d8d6dd7899b73d30da553a84f29699c43ebe",
+      "mtime_ns": 1793020140212108600
+    },
+    "mitsake/scrabble_engine/macondo_client.py": {
+      "sha256": "35a4ea004865a2ffc27dea8c637eb7930d55e624939e71c6b4e2900decc7d474",
+      "mtime_ns": 1797225573577402600
+    },
+    "mitsake/scrabble_engine/macondo_match.py": {
+      "sha256": "56ae210e79ec44c328692bf3de4a02c985323db9226d9f3847984fdb71ff2e17",
+      "mtime_ns": 1797840854451778900
+    },
+    "mitsake/scrabble_engine/macondo_move.py": {
+      "sha256": "a1a59dba027e21ab85a88591b07df4c57e9ac303a6b3297976c69086d37c5c3e",
+      "mtime_ns": 1797827689180748900
+    },
+    "mitsake/scrabble_engine/macondo_opponents.py": {
+      "sha256": "1b01651068c6c95bfc66da3468037acfb39f3ec5cb7fc2212e190b17a382da14",
+      "mtime_ns": 1797826911319401000
+    },
+    "mitsake/scrabble_engine/macondo_siu.py": {
+      "sha256": "e528576ff63e1726f3cfb2bb52845ab66cbe872a9c87e563292e45755130f2fa",
+      "mtime_ns": 1797840854451778900
+    },
+    "mitsake/scrabble_engine/match_eval.py": {
+      "sha256": "fb5fd6e64ee6b66086bd63a1afbcbe589c391eb1479ccce91e6a6ac6e3b179fe",
+      "mtime_ns": 1794918973926662800
+    },
+    "mitsake/scrabble_engine/move_gen_context.py": {
+      "sha256": "a3b0c309748b8208831fea7bf064f542f47393d422c8981a7db3c497946ac8a2",
+      "mtime_ns": 1793020140656373700
+    },
+    "mitsake/scrabble_engine/moves.py": {
+      "sha256": "8306a58d39e1cc090d46ddec0078e81c67e4e233ec37ac188a3574d8579f5a22",
+      "mtime_ns": 1797739325426728100
+    },
+    "mitsake/scrabble_engine/native_bridge.py": {
+      "sha256": "c83698c163e6fc3a0e1535e136d2f480b3b3ba190d8b055c6c675d9cb2002d43",
+      "mtime_ns": 1797809216860228800
+    },
+    "mitsake/scrabble_engine/native_capability.py": {
+      "sha256": "dfc51a59e81e3707c25ac8de21f6fd04da51ee3c9d5ca45e0aa0e0c03585870e",
+      "mtime_ns": 1793020002015275500
+    },
+    "mitsake/scrabble_engine/opponent_belief.py": {
+      "sha256": "a20c77d8a640849f31bc03025a8139374ea4e93981a39608fa32e56e470b44cd",
+      "mtime_ns": 1794954748125021200
+    },
+    "mitsake/scrabble_engine/opponent_model_choice.py": {
+      "sha256": "cce6523e1a86023f2d4df9aa6f86392f00b9d84c00f5d900944e8502519c69e9",
+      "mtime_ns": 1794806562165233500
+    },
+    "mitsake/scrabble_engine/profile_rack_inference.py": {
+      "sha256": "43cf4b3d79b5f795e18b61f0139411951a30842c25eef2fa05eb09e5263b6fc0",
+      "mtime_ns": 1794901067481799500
+    },
+    "mitsake/scrabble_engine/public_json.py": {
+      "sha256": "2e65684c8d39cc26d344847834f6a8bfed44e78cd2a6f302c1849ebc736b59fe",
+      "mtime_ns": 1793020140854489100
+    },
+    "mitsake/scrabble_engine/rack_support.py": {
+      "sha256": "33b8bee019df3c4e9284ca3f50f3a707d5a07846ea59b5cdc3375a590611809d",
+      "mtime_ns": 1794868556750321300
+    },
+    "mitsake/scrabble_engine/refill_expectation.py": {
+      "sha256": "be253c9c1fda83b8a9a22b45478b8c5589c8de6e5d76e96fecce7510928a0ea5",
+      "mtime_ns": 1796522377847309000
+    },
+    "mitsake/scrabble_engine/repo_layout.py": {
+      "sha256": "fbdac9b9673320f666ba65f3d3288c6b18cefab3e578d4af0c249fc44e610eb1",
+      "mtime_ns": 1793020633800826500
+    },
+    "mitsake/scrabble_engine/research_fileio.py": {
+      "sha256": "ef6374203cc5ffeaee294b3972d69a131398bc036b8b13ff19ee142c68fd9290",
+      "mtime_ns": 1794962492096191200
+    },
+    "mitsake/scrabble_engine/research_supervisor.py": {
+      "sha256": "0f26a99c8bbe5fcb42807b884ac0a815f889b43b53d2efacfaa3f553111c89f1",
+      "mtime_ns": 1794962261341944300
+    },
+    "mitsake/scrabble_engine/robust_reply_collection.py": {
+      "sha256": "5eefa6535f92fa0816844f556c2ed51124c037575b354674a272a3036c7b9948",
+      "mtime_ns": 1794850353450199100
+    },
+    "mitsake/scrabble_engine/robust_reply_diagnostic.py": {
+      "sha256": "28afc92be9bd238a0c88be1460bdbe5a85b2c79f4f9fe59fa8f00503b718deda",
+      "mtime_ns": 1794848137006342000
+    },
+    "mitsake/scrabble_engine/robust_reply_experiment.py": {
+      "sha256": "0a4e3a0bbf69ced3b61e56692b6ec05248ded448836a838a49090abd4088a3dc",
+      "mtime_ns": 1794849597974155000
+    },
+    "mitsake/scrabble_engine/robust_reply_online.py": {
+      "sha256": "4cb852291f4d92244e60a2bea1be59837642815d93c7f74657891e254c644319",
+      "mtime_ns": 1794893310843437200
+    },
+    "mitsake/scrabble_engine/robust_reply_policy.py": {
+      "sha256": "e14bb0e1d35cc78fdc20d8ddedcd75b13dcaf808c28adc4fbbf178fdf4a489be",
+      "mtime_ns": 1794847562845876200
+    },
+    "mitsake/scrabble_engine/robust_reply_racing.py": {
+      "sha256": "b9a6bb851340aa07cceb00a84d6d662768d4b36547ac2508b6ced6c40178adbf",
+      "mtime_ns": 1794856931684793000
+    },
+    "mitsake/scrabble_engine/robust_reply_racing_experiment.py": {
+      "sha256": "0c58a477c2a4870e3d3c983e30500437cfd486ba9410b982d4c5bd2fd3950192",
+      "mtime_ns": 1794857269177279300
+    },
+    "mitsake/scrabble_engine/root_census_audit.py": {
+      "sha256": "6af0e25e41145631cc7e6a23c17d42e6d5ff02f8a2ec56e8d8150dae1ee47882",
+      "mtime_ns": 1796651837879011400
+    },
+    "mitsake/scrabble_engine/rules.py": {
+      "sha256": "d4284c0ae98ebebbe6a230c1cc7c10be33f346cd12859af99a052e146b336f68",
+      "mtime_ns": 1793020140994658100
+    },
+    "mitsake/scrabble_engine/s4_ladder_gates.py": {
+      "sha256": "c58b242d97d889a0155a3dbecdfe2358dac3f2ad7165001829f15affd9c30083",
+      "mtime_ns": 1793020141055648000
+    },
+    "mitsake/scrabble_engine/search_benchmark.py": {
+      "sha256": "a60675ab679eda437cf603e913c7290540f99edabb72d11ebc69c64b77dab143",
+      "mtime_ns": 1793020141115638100
+    },
+    "mitsake/scrabble_engine/search_diagnostics.py": {
+      "sha256": "5a6963340bfc3cf6098699be5c3b37217c7086c0e93d93133322340aa487fc62",
+      "mtime_ns": 1795258041713589200
+    },
+    "mitsake/scrabble_engine/search_sampling.py": {
+      "sha256": "f7ffbab6941556a77362eec9f2e88a4c48ef8242bfcfe31a7ce0400eba30bb13",
+      "mtime_ns": 1797089180670772900
+    },
+    "mitsake/scrabble_engine/search_stats.py": {
+      "sha256": "f3eca35044e1cfe9d70406ae7c975ae428697cfc64388ddf5426ca87db5ae1de",
+      "mtime_ns": 1797809245107576500
+    },
+    "mitsake/scrabble_engine/style_belief.py": {
+      "sha256": "ba407b8d94035ad064575e74209dae1ec0b889b361c34a9a8aafa3189ac4c082",
+      "mtime_ns": 1794748791998399000
+    },
+    "mitsake/scrabble_engine/tiles.py": {
+      "sha256": "84e67115f418dc058b718207ab5c11ba550745a053bf5b90450b6c75e0166c36",
+      "mtime_ns": 1793020141354899400
+    },
+    "mitsake/scrabble_engine/winprob_calibration.py": {
+      "sha256": "52aa9a22af76d04bea7edefe3ad802178ad1d4a5326adfebc394633e0de08ae6",
+      "mtime_ns": 1795125945298641200
+    },
+    "mitsake/scrabble_native/src/bag_empty_id_exact.rs": {
+      "sha256": "1cda03bb7bdc85ac403f9a911080c68d2501df1a466d79f161ab2fe1b9442357",
+      "mtime_ns": 1796685158713194700
+    },
+    "mitsake/scrabble_native/src/bai.rs": {
+      "sha256": "e17eb1401aca72ad496c51b7bad89bc6c63ed21af8375847d9e7f9dc76874096",
+      "mtime_ns": 1797014981117819100
+    },
+    "mitsake/scrabble_native/src/board.rs": {
+      "sha256": "51e5a16f6ced011d3264052463108a10782821718b09315823fddfc42f857abb",
+      "mtime_ns": 1797160573802273100
+    },
+    "mitsake/scrabble_native/src/endgame.rs": {
+      "sha256": "020d05d576517f9cba5679cdc80304271f60d7dca22a0866352443fabddb68cd",
+      "mtime_ns": 1797208830306888700
+    },
+    "mitsake/scrabble_native/src/evaluate.rs": {
+      "sha256": "9ce9b1ba60f283c0ca8b63c183e8d0e21e824f272095cbc13482ae0f239e879a",
+      "mtime_ns": 1796595815878138100
+    },
+    "mitsake/scrabble_native/src/gaddag.rs": {
+      "sha256": "cb7b263c7b08262e804fedca6d5e2b0ba15b4a591ebfbfa2b2ea3d6efaddad64",
+      "mtime_ns": 1794395194805918200
+    },
+    "mitsake/scrabble_native/src/game.rs": {
+      "sha256": "fde2992c0e9ce6b91fa0db655bc3c8ebaf50cd5bbcc8576c848a0457ea6e289d",
+      "mtime_ns": 1793547031884684900
+    },
+    "mitsake/scrabble_native/src/heuristic.rs": {
+      "sha256": "07014dc217fed2bdc897340077eedd3c04a1287658233bf214d16bdc6e748708",
+      "mtime_ns": 1792248364470274600
+    },
+    "mitsake/scrabble_native/src/ismcts.rs": {
+      "sha256": "266121fd7b73774ef0030c077627a2cca00b5f24cbf4080b8ddf86de91005395",
+      "mtime_ns": 1793547031884684900
+    },
+    "mitsake/scrabble_native/src/klv2.rs": {
+      "sha256": "a515b8542c47a97461da697931b989a6ee58e40043757f60d9c263b9f52ef696",
+      "mtime_ns": 1797013114352635200
+    },
+    "mitsake/scrabble_native/src/kwg.rs": {
+      "sha256": "77dad94b23b3228eac82f63991fa753915c6cde9ed7736918cb3fbba1333bcf9",
+      "mtime_ns": 1794049268158935100
+    },
+    "mitsake/scrabble_native/src/lib.rs": {
+      "sha256": "43a1fb1d548c896f9a3beade04e0006ee9b9d9f69f1231eba8ee4f5013a34596",
+      "mtime_ns": 1797739345893867400
+    },
+    "mitsake/scrabble_native/src/mccfr.rs": {
+      "sha256": "e6595b5e283646f6756521ff5237e7a89e14a6c70c2e9ccbc756de6384708470",
+      "mtime_ns": 1793547031901117300
+    },
+    "mitsake/scrabble_native/src/movegen.rs": {
+      "sha256": "c7a637bc50c313610962e8ef8968dd9611c7448f9623f3248a8ffa1bbd21d20b",
+      "mtime_ns": 1797194888179548100
+    },
+    "mitsake/scrabble_native/src/parity/mod.rs": {
+      "sha256": "bdfa0c37cc1d1d8c91f1f0709be875cdf61cc9999411ee786e0b533ad8976203",
+      "mtime_ns": 1792245098810633100
+    },
+    "mitsake/scrabble_native/src/py_rng.rs": {
+      "sha256": "750a6d7b190161d97ddffaddbc4b1383b6dd245aa3102bdce38ff29683f27918",
+      "mtime_ns": 1797143157610187700
+    },
+    "mitsake/scrabble_native/src/rules.rs": {
+      "sha256": "65248d867bbc30fee286e726d5a586a3b35a04ca80d3fdc4fa99646625299566",
+      "mtime_ns": 1793865373324967100
+    },
+    "mitsake/scrabble_native/src/score.rs": {
+      "sha256": "1879ea65a74eddd8d27cb44cf99ecd30929bf579c3a0e7ffdf5c86c778660836",
+      "mtime_ns": 1797118666398445300
+    },
+    "mitsake/scrabble_native/src/search.rs": {
+      "sha256": "b4d23fa74ef00a7519b5f507e3c6455242d8de2317f17f992500281a94a56d5f",
+      "mtime_ns": 1797806224022879700
+    },
+    "mitsake/scrabble_native/src/trie.rs": {
+      "sha256": "782f7760d951d8777a1548e10a59a46387e09c63973e9e0b5460ed1dc08991e6",
+      "mtime_ns": 1796663534231107200
+    },
+    "mitsake/scripts/ex043_macondo_panel.py": {
+      "sha256": "a909b2708201d06fb69ae2494010042659e030caf55970d94088d402869b3cb3",
+      "mtime_ns": 1797840854453826200
+    },
+    "mitsake/scripts/m1246_run_panels.py": {
+      "sha256": "7c93d40c9e7e8c37f4158cc89362ac63742d02a83c1a55b2954f69efdad2b361",
+      "mtime_ns": 1797841439641769800
+    },
+    "mitsake/scripts/m1246_trial_strength_audit.py": {
+      "sha256": "404d9bc33f5eab4e587d6be139e695cf7e5b4ec90b7c517ba16f6418a4d5c2a8",
+      "mtime_ns": 1797841439659586100
+    },
+    "mitsake/tests/test_m1246_trial_strength_audit.py": {
+      "sha256": "bf052b1447934780c2dfd04da44500795fe018b61580ab84c8ec3a420d9cc2bd",
+      "mtime_ns": 1797841306302636200
+    },
+    "mitsake/tests/test_macondo_decision_wall.py": {
+      "sha256": "16a7e983e8555521bb2a478e6d30104397ba815b48f9e2a4258f1ca41ee8d9aa",
+      "mtime_ns": 1796568564868663200
+    },
+    "mitsake/tests/test_macondo_siu.py": {
+      "sha256": "1837f491ed7f9418fbd3a97e49c28180b05a8c0ac7483dd9860344de39f90e05",
+      "mtime_ns": 1797840754282825900
+    }
+  },
+  "files_modified_after_original_freeze": [],
+  "note": "Supplemental provenance only. It does not change registered gates. Original freeze hashes the directly changed adapters/harness; this supplement captures the full engine Python tree, native Rust source, and installed native extension. File mtimes are compared to the original pre-invocation freeze."
+}

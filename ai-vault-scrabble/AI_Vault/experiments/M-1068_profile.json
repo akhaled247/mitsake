@@ -1,0 +1,118 @@
+{
+  "experiment_id": "M1068",
+  "position_count": 6,
+  "terminal_worlds": 384,
+  "policy_action_agreement": "6/6",
+  "paired_wd_score_difference": 0.0,
+  "terminal_wdl": [
+    243,
+    0,
+    141
+  ],
+  "overall_decisive_win_rate": 0.6328125,
+  "overall_wd_score_rate": 0.6328125,
+  "mean_win_prob_forecast": 0.6525500978409259,
+  "decisive_binary_brier": 0.18453153320585494,
+  "mean_absolute_position_calibration_gap": 0.11065577875632664,
+  "cells": [
+    {
+      "phase": "early",
+      "role": "loss",
+      "forecast": 0.6050770195728287,
+      "wins": 28,
+      "losses": 36,
+      "draws": 0,
+      "empirical_decisive_win_rate": 0.4375,
+      "wilson95": [
+        0.32293817065427327,
+        0.5591400822171212
+      ],
+      "wd_score_rate": 0.4375
+    },
+    {
+      "phase": "early",
+      "role": "control",
+      "forecast": 0.7389531635860113,
+      "wins": 49,
+      "losses": 15,
+      "draws": 0,
+      "empirical_decisive_win_rate": 0.765625,
+      "wilson95": [
+        0.6486650974929234,
+        0.8525023278036498
+      ],
+      "wd_score_rate": 0.765625
+    },
+    {
+      "phase": "mid",
+      "role": "loss",
+      "forecast": 0.7002967982213774,
+      "wins": 35,
+      "losses": 29,
+      "draws": 0,
+      "empirical_decisive_win_rate": 0.546875,
+      "wilson95": [
+        0.42573382520679776,
+        0.6627074851396563
+      ],
+      "wd_score_rate": 0.546875
+    },
+    {
+      "phase": "mid",
+      "role": "control",
+      "forecast": 0.8041684571524447,
+      "wins": 61,
+      "losses": 3,
+      "draws": 0,
+      "empirical_decisive_win_rate": 0.953125,
+      "wilson95": [
+        0.8710013921145747,
+        0.9839312745678148
+      ],
+      "wd_score_rate": 0.953125
+    },
+    {
+      "phase": "late",
+      "role": "loss",
+      "forecast": 0.3045563119975517,
+      "wins": 15,
+      "losses": 49,
+      "draws": 0,
+      "empirical_decisive_win_rate": 0.234375,
+      "wilson95": [
+        0.1474976721963502,
+        0.35133490250707655
+      ],
+      "wd_score_rate": 0.234375
+    },
+    {
+      "phase": "late",
+      "role": "control",
+      "forecast": 0.7622488365153419,
+      "wins": 55,
+      "losses": 9,
+      "draws": 0,
+      "empirical_decisive_win_rate": 0.859375,
+      "wilson95": [
+        0.7538349160536257,
+        0.9242151299358556
+      ],
+      "wd_score_rate": 0.859375
+    }
+  ],
+  "activation": {
+    "win_prob_objective_enabled": true,
+    "selected_action_changes": 0,
+    "selected_forecasts_unsaturated": true,
+    "depth2_full_trials": 582,
+    "depth2_fallback_trials": 0,
+    "cap_hits": 0
+  },
+  "limits": [
+    "M1062 cohort selected by prior candidate win/loss outcome, so calibration cells are outcome-stratified",
+    "continuation policy was GreedyAgent, not a serious opponent or equilibrium",
+    "only six positions and 64 worlds/cell",
+    "no terminal draws observed, so W/D tie behavior is untested",
+    "all paired policy outcomes identical because both policies selected same move"
+  ]
+}

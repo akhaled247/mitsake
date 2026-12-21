@@ -1,0 +1,913 @@
+{
+  "experiment_id": "M1181",
+  "status": "COMPLETE_DIAGNOSTIC_ONLY",
+  "preregistration": "ai-vault-scrabble\\AI_Vault\\experiments\\M1181_m1099_root_budget_saturation_preregistration.md",
+  "preregistration_sha256": "c66a0ddefffff05760b5d387efab88e38b0482b8bac89be365ffd557df3dbcd2",
+  "input": "ai-vault-scrabble\\AI_Vault\\experiments\\M1099_turn_progress.jsonl",
+  "input_sha256": "fa296ef609bfabb1f5f5002450e2030a756ac538fbef2af4607bede0811655fa",
+  "engine_source": "mitsake\\scrabble_engine\\agents.py",
+  "engine_source_sha256": "983da512372c9010b3b44f8cbb432293490bee912390f163adc2cc205b12704c",
+  "native_binary": "mitsake\\.venv\\Lib\\site-packages\\scrabble_native\\scrabble_native.cp313-win_amd64.pyd",
+  "native_binary_sha256": "ae4b7d0916ca3a37df2ed67fecc731ebf0011614ccf0e2a8f0016455add92e51",
+  "selected_positions": 40,
+  "changed_actions": 20,
+  "change_rate": 0.5,
+  "phase_summary": {
+    "early": {
+      "n": 20,
+      "changed": 17,
+      "change_rate": 0.85
+    },
+    "mid": {
+      "n": 20,
+      "changed": 3,
+      "change_rate": 0.15
+    }
+  },
+  "positions": [
+    {
+      "cluster_index": 0,
+      "phase": "early",
+      "game_index": 0,
+      "turn_index": 0,
+      "source_seed": 20301827,
+      "view_sha256": "58fd3b0c0e4efef5838369e029ff39ab32d2bf2d35c0f97b56b4693142039f95",
+      "diagnostic_seed": 11810000,
+      "control_4_trials": {
+        "action": "8H YEA 12",
+        "kind": "play",
+        "elapsed_ms": 52.22030007280409,
+        "legal_play_count": 262
+      },
+      "treatment_32_trials": {
+        "action": "8F YEA 12",
+        "kind": "play",
+        "elapsed_ms": 570.7970000803471,
+        "legal_play_count": 262
+      },
+      "action_changed": true
+    },
+    {
+      "cluster_index": 0,
+      "phase": "mid",
+      "game_index": 0,
+      "turn_index": 12,
+      "source_seed": 20301827,
+      "view_sha256": "ed4a159775a4c362304845bf15601b76e34076c070788ddf8a16237be9386969",
+      "diagnostic_seed": 11810001,
+      "control_4_trials": {
+        "action": "O2 ORIFICE 36",
+        "kind": "play",
+        "elapsed_ms": 27.503299992531538,
+        "legal_play_count": 229
+      },
+      "treatment_32_trials": {
+        "action": "O2 ORIFICE 36",
+        "kind": "play",
+        "elapsed_ms": 484.92070008069277,
+        "legal_play_count": 229
+      },
+      "action_changed": false
+    },
+    {
+      "cluster_index": 1,
+      "phase": "early",
+      "game_index": 0,
+      "turn_index": 0,
+      "source_seed": 20301828,
+      "view_sha256": "26b2304c9fac0e488fdd00c427c001b53c3da88ddcfd8610349c5c0dd8c3a3cd",
+      "diagnostic_seed": 11810010,
+      "control_4_trials": {
+        "action": "H8 MEATY 28",
+        "kind": "play",
+        "elapsed_ms": 70.35119994543493,
+        "legal_play_count": 364
+      },
+      "treatment_32_trials": {
+        "action": "H8 MATEY 28",
+        "kind": "play",
+        "elapsed_ms": 452.13769981637597,
+        "legal_play_count": 364
+      },
+      "action_changed": true
+    },
+    {
+      "cluster_index": 1,
+      "phase": "mid",
+      "game_index": 0,
+      "turn_index": 10,
+      "source_seed": 20301828,
+      "view_sha256": "e433d034914258d7118f59455662734e47a2e43579b7fb51a5defbd727dc43da",
+      "diagnostic_seed": 11810011,
+      "control_4_trials": {
+        "action": "O9 VASTIER 90",
+        "kind": "play",
+        "elapsed_ms": 66.27690000459552,
+        "legal_play_count": 1009
+      },
+      "treatment_32_trials": {
+        "action": "O9 VASTIER 90",
+        "kind": "play",
+        "elapsed_ms": 493.9023000188172,
+        "legal_play_count": 1009
+      },
+      "action_changed": false
+    },
+    {
+      "cluster_index": 2,
+      "phase": "early",
+      "game_index": 0,
+      "turn_index": 0,
+      "source_seed": 20301829,
+      "view_sha256": "42eb9eae78e2813605753eb5a65f4bdd816503b3f26479437fc8816fd6222f6c",
+      "diagnostic_seed": 11810020,
+      "control_4_trials": {
+        "action": "8H AWAIT 18",
+        "kind": "play",
+        "elapsed_ms": 94.21769995242357,
+        "legal_play_count": 142
+      },
+      "treatment_32_trials": {
+        "action": "8D AWAIT 18",
+        "kind": "play",
+        "elapsed_ms": 689.4612000323832,
+        "legal_play_count": 142
+      },
+      "action_changed": true
+    },
+    {
+      "cluster_index": 2,
+      "phase": "mid",
+      "game_index": 0,
+      "turn_index": 10,
+      "source_seed": 20301829,
+      "view_sha256": "38743f7c2b8afebd7bae33b7d41be384cdcfbfddda4386c05878394f345bb2c7",
+      "diagnostic_seed": 11810021,
+      "control_4_trials": {
+        "action": "1H QI 35",
+        "kind": "play",
+        "elapsed_ms": 94.47410004213452,
+        "legal_play_count": 436
+      },
+      "treatment_32_trials": {
+        "action": "1H QI 35",
+        "kind": "play",
+        "elapsed_ms": 484.8325999919325,
+        "legal_play_count": 436
+      },
+      "action_changed": false
+    },
+    {
+      "cluster_index": 3,
+      "phase": "early",
+      "game_index": 0,
+      "turn_index": 0,
+      "source_seed": 20301830,
+      "view_sha256": "22e8831cfba5fb3a296891b9299329192136ceb3a8e5dc31b436228c9df6a950",
+      "diagnostic_seed": 11810030,
+      "control_4_trials": {
+        "action": "8G PELTRY 30",
+        "kind": "play",
+        "elapsed_ms": 73.3315001707524,
+        "legal_play_count": 736
+      },
+      "treatment_32_trials": {
+        "action": "8G PERTLY 30",
+        "kind": "play",
+        "elapsed_ms": 644.8071000631899,
+        "legal_play_count": 736
+      },
+      "action_changed": true
+    },
+    {
+      "cluster_index": 3,
+      "phase": "mid",
+      "game_index": 0,
+      "turn_index": 8,
+      "source_seed": 20301830,
+      "view_sha256": "14a3e1ad23f96f4c55a1eecf2b26a888203d8d12465810165744390407bc43b7",
+      "diagnostic_seed": 11810031,
+      "control_4_trials": {
+        "action": "N10 MET 32",
+        "kind": "play",
+        "elapsed_ms": 149.30290007032454,
+        "legal_play_count": 388
+      },
+      "treatment_32_trials": {
+        "action": "N10 MET 32",
+        "kind": "play",
+        "elapsed_ms": 977.6155999861658,
+        "legal_play_count": 388
+      },
+      "action_changed": false
+    },
+    {
+      "cluster_index": 4,
+      "phase": "early",
+      "game_index": 0,
+      "turn_index": 0,
+      "source_seed": 20301831,
+      "view_sha256": "4034f2741735fc54c2ec8cad78f382c1688a2d357f9ccecfda57b543dcdeb2f4",
+      "diagnostic_seed": 11810040,
+      "control_4_trials": {
+        "action": "H4 QUEEN 48",
+        "kind": "play",
+        "elapsed_ms": 62.75649997405708,
+        "legal_play_count": 90
+      },
+      "treatment_32_trials": {
+        "action": "8D QUEEN 48",
+        "kind": "play",
+        "elapsed_ms": 520.2564999926835,
+        "legal_play_count": 90
+      },
+      "action_changed": true
+    },
+    {
+      "cluster_index": 4,
+      "phase": "mid",
+      "game_index": 0,
+      "turn_index": 10,
+      "source_seed": 20301831,
+      "view_sha256": "3228120b296630e8300d82f251a47771d51312c41537ca3e961b1f70f32a09c6",
+      "diagnostic_seed": 11810041,
+      "control_4_trials": {
+        "action": "L4 NETOP 20",
+        "kind": "play",
+        "elapsed_ms": 56.13680020906031,
+        "legal_play_count": 190
+      },
+      "treatment_32_trials": {
+        "action": "L4 NETOP 20",
+        "kind": "play",
+        "elapsed_ms": 501.90010014921427,
+        "legal_play_count": 190
+      },
+      "action_changed": false
+    },
+    {
+      "cluster_index": 5,
+      "phase": "early",
+      "game_index": 0,
+      "turn_index": 0,
+      "source_seed": 20301832,
+      "view_sha256": "7bd4515fbf13e4c20a27b9588f0c8c6e0575506b71a15a81aa498f2538fc2bcd",
+      "diagnostic_seed": 11810050,
+      "control_4_trials": {
+        "action": "8G ATELIC 22",
+        "kind": "play",
+        "elapsed_ms": 90.25550005026162,
+        "legal_play_count": 578
+      },
+      "treatment_32_trials": {
+        "action": "8G ATELIC 22",
+        "kind": "play",
+        "elapsed_ms": 550.8161999750882,
+        "legal_play_count": 578
+      },
+      "action_changed": false
+    },
+    {
+      "cluster_index": 5,
+      "phase": "mid",
+      "game_index": 0,
+      "turn_index": 10,
+      "source_seed": 20301832,
+      "view_sha256": "a230752d79510a5e1bbbeac86299250acd3e0a77b129c10d23b74ca11c36c365",
+      "diagnostic_seed": 11810051,
+      "control_4_trials": {
+        "action": "12A KNAWE 36",
+        "kind": "play",
+        "elapsed_ms": 86.99440001510084,
+        "legal_play_count": 739
+      },
+      "treatment_32_trials": {
+        "action": "12A KNAWE 36",
+        "kind": "play",
+        "elapsed_ms": 554.4672000687569,
+        "legal_play_count": 739
+      },
+      "action_changed": false
+    },
+    {
+      "cluster_index": 6,
+      "phase": "early",
+      "game_index": 0,
+      "turn_index": 0,
+      "source_seed": 20301833,
+      "view_sha256": "24c2782c29d20de5921b8c817f05b9482d13feed9e7f97443c37c948973ac861",
+      "diagnostic_seed": 11810060,
+      "control_4_trials": {
+        "action": "H2 AMYLASE 82",
+        "kind": "play",
+        "elapsed_ms": 76.44609990529716,
+        "legal_play_count": 746
+      },
+      "treatment_32_trials": {
+        "action": "8B AMYLASE 82",
+        "kind": "play",
+        "elapsed_ms": 638.6740000452846,
+        "legal_play_count": 746
+      },
+      "action_changed": true
+    },
+    {
+      "cluster_index": 6,
+      "phase": "mid",
+      "game_index": 0,
+      "turn_index": 10,
+      "source_seed": 20301833,
+      "view_sha256": "4dac2cbd581d6aded224215e98118c5cbfafa67aa07a20aeb3768ebf6e24e32d",
+      "diagnostic_seed": 11810061,
+      "control_4_trials": {
+        "action": "D2 PIOUSLY 24",
+        "kind": "play",
+        "elapsed_ms": 52.60529997758567,
+        "legal_play_count": 577
+      },
+      "treatment_32_trials": {
+        "action": "D2 PIOUSLY 24",
+        "kind": "play",
+        "elapsed_ms": 452.7353998273611,
+        "legal_play_count": 577
+      },
+      "action_changed": false
+    },
+    {
+      "cluster_index": 7,
+      "phase": "early",
+      "game_index": 0,
+      "turn_index": 0,
+      "source_seed": 20301834,
+      "view_sha256": "d45bbb7de1f2ce5b73e55766b32eba39ea2b1069e79b54270e545838366250b5",
+      "diagnostic_seed": 11810070,
+      "control_4_trials": {
+        "action": "8H TAXA 22",
+        "kind": "play",
+        "elapsed_ms": 50.059699919074774,
+        "legal_play_count": 156
+      },
+      "treatment_32_trials": {
+        "action": "H7 TAXA 22",
+        "kind": "play",
+        "elapsed_ms": 445.1516999397427,
+        "legal_play_count": 156
+      },
+      "action_changed": true
+    },
+    {
+      "cluster_index": 7,
+      "phase": "mid",
+      "game_index": 0,
+      "turn_index": 10,
+      "source_seed": 20301834,
+      "view_sha256": "64a38c34f2ec49a0abd425617393dd4b656525180a68e7e49cfb8ec6176f3229",
+      "diagnostic_seed": 11810071,
+      "control_4_trials": {
+        "action": "12A JUKED 50",
+        "kind": "play",
+        "elapsed_ms": 94.22089997678995,
+        "legal_play_count": 181
+      },
+      "treatment_32_trials": {
+        "action": "12A JUKED 50",
+        "kind": "play",
+        "elapsed_ms": 562.7535001840442,
+        "legal_play_count": 181
+      },
+      "action_changed": false
+    },
+    {
+      "cluster_index": 8,
+      "phase": "early",
+      "game_index": 0,
+      "turn_index": 0,
+      "source_seed": 20301835,
+      "view_sha256": "8fe88a1e820795e0132072319c5e4614f49c2b9270a0a0e51f13ef655c2a612e",
+      "diagnostic_seed": 11810080,
+      "control_4_trials": {
+        "action": "H7 FANBOY 36",
+        "kind": "play",
+        "elapsed_ms": 93.42880011536181,
+        "legal_play_count": 348
+      },
+      "treatment_32_trials": {
+        "action": "8D FANBOY 36",
+        "kind": "play",
+        "elapsed_ms": 555.0216000992805,
+        "legal_play_count": 348
+      },
+      "action_changed": true
+    },
+    {
+      "cluster_index": 8,
+      "phase": "mid",
+      "game_index": 0,
+      "turn_index": 10,
+      "source_seed": 20301835,
+      "view_sha256": "49de5681b306ab9b9cd795fc741c734ddbccdc0b580d916c0434d2d84512fc59",
+      "diagnostic_seed": 11810081,
+      "control_4_trials": {
+        "action": "D12 JURY 36",
+        "kind": "play",
+        "elapsed_ms": 68.35279986262321,
+        "legal_play_count": 309
+      },
+      "treatment_32_trials": {
+        "action": "D12 JURY 36",
+        "kind": "play",
+        "elapsed_ms": 491.84000003151596,
+        "legal_play_count": 309
+      },
+      "action_changed": false
+    },
+    {
+      "cluster_index": 9,
+      "phase": "early",
+      "game_index": 0,
+      "turn_index": 0,
+      "source_seed": 20301836,
+      "view_sha256": "561ba6522afa44786cda5480849b414986829afe9937a32cbcf4a6edd270669c",
+      "diagnostic_seed": 11810090,
+      "control_4_trials": {
+        "action": "H8 INVAR 18",
+        "kind": "play",
+        "elapsed_ms": 71.12109987065196,
+        "legal_play_count": 476
+      },
+      "treatment_32_trials": {
+        "action": "8D RAVIN 18",
+        "kind": "play",
+        "elapsed_ms": 487.3975000809878,
+        "legal_play_count": 476
+      },
+      "action_changed": true
+    },
+    {
+      "cluster_index": 9,
+      "phase": "mid",
+      "game_index": 0,
+      "turn_index": 10,
+      "source_seed": 20301836,
+      "view_sha256": "77c8e6c5bac6590e99fa33b98878a110a04c5cc04a1edb15e16b78b095a1ff03",
+      "diagnostic_seed": 11810091,
+      "control_4_trials": {
+        "action": "D10 QAT 24",
+        "kind": "play",
+        "elapsed_ms": 162.2769001405686,
+        "legal_play_count": 117
+      },
+      "treatment_32_trials": {
+        "action": "D10 QAT 24",
+        "kind": "play",
+        "elapsed_ms": 1128.0934000387788,
+        "legal_play_count": 117
+      },
+      "action_changed": false
+    },
+    {
+      "cluster_index": 10,
+      "phase": "early",
+      "game_index": 0,
+      "turn_index": 0,
+      "source_seed": 20301837,
+      "view_sha256": "6e6c04d2d7212106f9ca0985af1a3fc160d695a319b19a13d8c3d3e87dceb041",
+      "diagnostic_seed": 11810100,
+      "control_4_trials": {
+        "action": "8D ZUKES 56",
+        "kind": "play",
+        "elapsed_ms": 36.58650000579655,
+        "legal_play_count": 138
+      },
+      "treatment_32_trials": {
+        "action": "H4 ZUKES 56",
+        "kind": "play",
+        "elapsed_ms": 345.6741999834776,
+        "legal_play_count": 138
+      },
+      "action_changed": true
+    },
+    {
+      "cluster_index": 10,
+      "phase": "mid",
+      "game_index": 0,
+      "turn_index": 12,
+      "source_seed": 20301837,
+      "view_sha256": "88a9461249739ed40aae5b3fa5f467435f97a6a63b9df20fcb8ea71d6c25cf18",
+      "diagnostic_seed": 11810101,
+      "control_4_trials": {
+        "action": "15G iNDOXYL 115",
+        "kind": "play",
+        "elapsed_ms": 74.77499986998737,
+        "legal_play_count": 1258
+      },
+      "treatment_32_trials": {
+        "action": "15G iNDOXYL 115",
+        "kind": "play",
+        "elapsed_ms": 442.7596000023186,
+        "legal_play_count": 1258
+      },
+      "action_changed": false
+    },
+    {
+      "cluster_index": 11,
+      "phase": "early",
+      "game_index": 0,
+      "turn_index": 0,
+      "source_seed": 20301838,
+      "view_sha256": "88dff7af3b81cf3119742467eb5de4d751c2eae77c44557b96a211820c143610",
+      "diagnostic_seed": 11810110,
+      "control_4_trials": {
+        "action": "8F MIFF 24",
+        "kind": "play",
+        "elapsed_ms": 50.51179998554289,
+        "legal_play_count": 70
+      },
+      "treatment_32_trials": {
+        "action": "8E MIFF 24",
+        "kind": "play",
+        "elapsed_ms": 381.6947001032531,
+        "legal_play_count": 70
+      },
+      "action_changed": true
+    },
+    {
+      "cluster_index": 11,
+      "phase": "mid",
+      "game_index": 0,
+      "turn_index": 12,
+      "source_seed": 20301838,
+      "view_sha256": "d8cdb08d6794da2475d68f76008c2174bef09e68ccd1b2e4ce1f1850fb47a002",
+      "diagnostic_seed": 11810111,
+      "control_4_trials": {
+        "action": "11B ARISTAE 72",
+        "kind": "play",
+        "elapsed_ms": 125.31419983133674,
+        "legal_play_count": 460
+      },
+      "treatment_32_trials": {
+        "action": "11B ARISTAE 72",
+        "kind": "play",
+        "elapsed_ms": 675.572199979797,
+        "legal_play_count": 460
+      },
+      "action_changed": false
+    },
+    {
+      "cluster_index": 12,
+      "phase": "early",
+      "game_index": 0,
+      "turn_index": 0,
+      "source_seed": 20301839,
+      "view_sha256": "b718b1bf034d3daebf9c053382357dd5b1ea991a4661a17fa9ec5b1efd94d244",
+      "diagnostic_seed": 11810120,
+      "control_4_trials": {
+        "action": "8C ACHING 30",
+        "kind": "play",
+        "elapsed_ms": 63.417800003662705,
+        "legal_play_count": 578
+      },
+      "treatment_32_trials": {
+        "action": "H8 GINCH 30",
+        "kind": "play",
+        "elapsed_ms": 463.5507999919355,
+        "legal_play_count": 578
+      },
+      "action_changed": true
+    },
+    {
+      "cluster_index": 12,
+      "phase": "mid",
+      "game_index": 0,
+      "turn_index": 12,
+      "source_seed": 20301839,
+      "view_sha256": "043fa0639f0d96b6cda5c20699e26c49634e7633705cc0d2c6423737e04c04bb",
+      "diagnostic_seed": 11810121,
+      "control_4_trials": {
+        "action": "14I PING 7",
+        "kind": "play",
+        "elapsed_ms": 145.61060001142323,
+        "legal_play_count": 43
+      },
+      "treatment_32_trials": {
+        "action": "14I VIG 7",
+        "kind": "play",
+        "elapsed_ms": 1382.145999930799,
+        "legal_play_count": 43
+      },
+      "action_changed": true
+    },
+    {
+      "cluster_index": 13,
+      "phase": "early",
+      "game_index": 0,
+      "turn_index": 0,
+      "source_seed": 20301840,
+      "view_sha256": "27c19c902dee9eb1c6b45ecf9e789c123dc5da450cf7ce6839aaaafb598a3744",
+      "diagnostic_seed": 11810130,
+      "control_4_trials": {
+        "action": "8D HINDER 28",
+        "kind": "play",
+        "elapsed_ms": 65.12470007874072,
+        "legal_play_count": 558
+      },
+      "treatment_32_trials": {
+        "action": "8D HINDER 28",
+        "kind": "play",
+        "elapsed_ms": 560.990700032562,
+        "legal_play_count": 558
+      },
+      "action_changed": false
+    },
+    {
+      "cluster_index": 13,
+      "phase": "mid",
+      "game_index": 0,
+      "turn_index": 10,
+      "source_seed": 20301840,
+      "view_sha256": "61f9ba2a6d243eb5ac37a2d38fe498c9c6de2c644ab5ff971651444d7cf50990",
+      "diagnostic_seed": 11810131,
+      "control_4_trials": {
+        "action": "7C VAW 25",
+        "kind": "play",
+        "elapsed_ms": 38.10069989413023,
+        "legal_play_count": 438
+      },
+      "treatment_32_trials": {
+        "action": "7C VAW 25",
+        "kind": "play",
+        "elapsed_ms": 243.25009994208813,
+        "legal_play_count": 438
+      },
+      "action_changed": false
+    },
+    {
+      "cluster_index": 14,
+      "phase": "early",
+      "game_index": 0,
+      "turn_index": 0,
+      "source_seed": 20301841,
+      "view_sha256": "a7d0b5d8bb9f4017f566dc3d887987f3a0c8c6d6e487a838a569d5c6726a4a7e",
+      "diagnostic_seed": 11810140,
+      "control_4_trials": {
+        "action": "8C THENaRS 76",
+        "kind": "play",
+        "elapsed_ms": 166.49390012025833,
+        "legal_play_count": 10136
+      },
+      "treatment_32_trials": {
+        "action": "H3 SHuNTER 76",
+        "kind": "play",
+        "elapsed_ms": 450.6143000908196,
+        "legal_play_count": 10136
+      },
+      "action_changed": true
+    },
+    {
+      "cluster_index": 14,
+      "phase": "mid",
+      "game_index": 0,
+      "turn_index": 10,
+      "source_seed": 20301841,
+      "view_sha256": "7f71505a71af9406e930f2dc35505b1ac34e97e4999730b684bc9ec9e4d38e02",
+      "diagnostic_seed": 11810141,
+      "control_4_trials": {
+        "action": "O10 BOTNET 27",
+        "kind": "play",
+        "elapsed_ms": 41.321299970149994,
+        "legal_play_count": 476
+      },
+      "treatment_32_trials": {
+        "action": "O10 BOTNET 27",
+        "kind": "play",
+        "elapsed_ms": 312.18800018541515,
+        "legal_play_count": 476
+      },
+      "action_changed": false
+    },
+    {
+      "cluster_index": 15,
+      "phase": "early",
+      "game_index": 0,
+      "turn_index": 0,
+      "source_seed": 20301842,
+      "view_sha256": "7d442542df8686c45dffe03a86ada39ac7418942cfaea8773e3d24b020676330",
+      "diagnostic_seed": 11810150,
+      "control_4_trials": {
+        "action": "8D CULET 20",
+        "kind": "play",
+        "elapsed_ms": 66.45869999192655,
+        "legal_play_count": 342
+      },
+      "treatment_32_trials": {
+        "action": "H4 CULET 20",
+        "kind": "play",
+        "elapsed_ms": 500.1508998684585,
+        "legal_play_count": 342
+      },
+      "action_changed": true
+    },
+    {
+      "cluster_index": 15,
+      "phase": "mid",
+      "game_index": 0,
+      "turn_index": 10,
+      "source_seed": 20301842,
+      "view_sha256": "6bfbb98fab0b67d9e8df1469703b5efb9af4fc9ecd5224446bdb0db502dc16ef",
+      "diagnostic_seed": 11810151,
+      "control_4_trials": {
+        "action": "5G JURAL 24",
+        "kind": "play",
+        "elapsed_ms": 90.8852000720799,
+        "legal_play_count": 267
+      },
+      "treatment_32_trials": {
+        "action": "5G JURAL 24",
+        "kind": "play",
+        "elapsed_ms": 426.30409984849393,
+        "legal_play_count": 267
+      },
+      "action_changed": false
+    },
+    {
+      "cluster_index": 16,
+      "phase": "early",
+      "game_index": 0,
+      "turn_index": 0,
+      "source_seed": 20301843,
+      "view_sha256": "2a91d97a19f9ef3d8851a755667a1ddff51b5935687d7de0f7699927c6149b33",
+      "diagnostic_seed": 11810160,
+      "control_4_trials": {
+        "action": "8H OIK 14",
+        "kind": "play",
+        "elapsed_ms": 28.059600153937936,
+        "legal_play_count": 172
+      },
+      "treatment_32_trials": {
+        "action": "H8 OIK 14",
+        "kind": "play",
+        "elapsed_ms": 392.15820003300905,
+        "legal_play_count": 172
+      },
+      "action_changed": true
+    },
+    {
+      "cluster_index": 16,
+      "phase": "mid",
+      "game_index": 0,
+      "turn_index": 10,
+      "source_seed": 20301843,
+      "view_sha256": "37dead118e0428ece12dca426f732dfb127b44bd6791dcf24be14c42ed84b9b9",
+      "diagnostic_seed": 11810161,
+      "control_4_trials": {
+        "action": "G3 XI 28",
+        "kind": "play",
+        "elapsed_ms": 26.585499988868833,
+        "legal_play_count": 158
+      },
+      "treatment_32_trials": {
+        "action": "9D WAX 18",
+        "kind": "play",
+        "elapsed_ms": 171.4594999793917,
+        "legal_play_count": 158
+      },
+      "action_changed": true
+    },
+    {
+      "cluster_index": 17,
+      "phase": "early",
+      "game_index": 0,
+      "turn_index": 0,
+      "source_seed": 20301844,
+      "view_sha256": "5fb12ee88b40e0bddc3fee760635ca0116e293432ba983560b64936ee39eee59",
+      "diagnostic_seed": 11810170,
+      "control_4_trials": {
+        "action": "8G tRAINER 64",
+        "kind": "play",
+        "elapsed_ms": 93.35960005410016,
+        "legal_play_count": 8078
+      },
+      "treatment_32_trials": {
+        "action": "8C tRAINER 64",
+        "kind": "play",
+        "elapsed_ms": 382.0807000156492,
+        "legal_play_count": 8078
+      },
+      "action_changed": true
+    },
+    {
+      "cluster_index": 17,
+      "phase": "mid",
+      "game_index": 0,
+      "turn_index": 8,
+      "source_seed": 20301844,
+      "view_sha256": "466c5b3fce9ef3b3e257120303b4ccdd4cb0271366a56ad5a018bc90bbd3cdd4",
+      "diagnostic_seed": 11810171,
+      "control_4_trials": {
+        "action": "H4 QUOTE 25",
+        "kind": "play",
+        "elapsed_ms": 63.518699957057834,
+        "legal_play_count": 832
+      },
+      "treatment_32_trials": {
+        "action": "H4 QUOTE 25",
+        "kind": "play",
+        "elapsed_ms": 451.01910014636815,
+        "legal_play_count": 832
+      },
+      "action_changed": false
+    },
+    {
+      "cluster_index": 18,
+      "phase": "early",
+      "game_index": 0,
+      "turn_index": 0,
+      "source_seed": 20301845,
+      "view_sha256": "49a1beb6802013af9d8d68bbfe2e85eb56f8cfeef12db3c11c844766ffa9f6b6",
+      "diagnostic_seed": 11810180,
+      "control_4_trials": {
+        "action": "8D COVEN 26",
+        "kind": "play",
+        "elapsed_ms": 27.318099979311228,
+        "legal_play_count": 352
+      },
+      "treatment_32_trials": {
+        "action": "8D COVEN 26",
+        "kind": "play",
+        "elapsed_ms": 380.16510009765625,
+        "legal_play_count": 352
+      },
+      "action_changed": false
+    },
+    {
+      "cluster_index": 18,
+      "phase": "mid",
+      "game_index": 0,
+      "turn_index": 10,
+      "source_seed": 20301845,
+      "view_sha256": "9728a7f7022cd8ad9690b44c822ea29c30bb5a7bdf48c43d41831d30a0bfc5d7",
+      "diagnostic_seed": 11810181,
+      "control_4_trials": {
+        "action": "L4 QUA 24",
+        "kind": "play",
+        "elapsed_ms": 118.64940007217228,
+        "legal_play_count": 434
+      },
+      "treatment_32_trials": {
+        "action": "L4 QUA 24",
+        "kind": "play",
+        "elapsed_ms": 1007.8255999833345,
+        "legal_play_count": 434
+      },
+      "action_changed": false
+    },
+    {
+      "cluster_index": 19,
+      "phase": "early",
+      "game_index": 0,
+      "turn_index": 0,
+      "source_seed": 20301846,
+      "view_sha256": "9a232a7c67dc5a905525d917e821a1c9ccfc44bf19347c2c1877bc65a4ecaa86",
+      "diagnostic_seed": 11810190,
+      "control_4_trials": {
+        "action": "8H MOTEY 28",
+        "kind": "play",
+        "elapsed_ms": 93.74279994517565,
+        "legal_play_count": 498
+      },
+      "treatment_32_trials": {
+        "action": "8H ATOMY 28",
+        "kind": "play",
+        "elapsed_ms": 570.8562999498099,
+        "legal_play_count": 498
+      },
+      "action_changed": true
+    },
+    {
+      "cluster_index": 19,
+      "phase": "mid",
+      "game_index": 0,
+      "turn_index": 8,
+      "source_seed": 20301846,
+      "view_sha256": "3926b01aaed2fb8fdf975378f7ec561f4901859a8620a91501992c9082c31f03",
+      "diagnostic_seed": 11810191,
+      "control_4_trials": {
+        "action": "H1 GEEK 27",
+        "kind": "play",
+        "elapsed_ms": 59.825200121849775,
+        "legal_play_count": 581
+      },
+      "treatment_32_trials": {
+        "action": "A11 AGENE 24",
+        "kind": "play",
+        "elapsed_ms": 489.48320001363754,
+        "legal_play_count": 581
+      },
+      "action_changed": true
+    }
+  ],
+  "limits": [
+    "No games, Macondo calls, official seed reservations, or outcome fields were used.",
+    "Action sensitivity is not action quality, playing strength, or a default-adoption result."
+  ]
+}

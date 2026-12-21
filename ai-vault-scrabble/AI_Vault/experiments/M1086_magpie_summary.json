@@ -1,0 +1,82 @@
+{
+  "adapter_sha256": "6da119c5aba209c9f6a3ac8e2900a946939aad3e4175974275ade6d228c156d6",
+  "all_games_completed": true,
+  "base_seed": 20301680,
+  "champion": {
+    "candidates": 6,
+    "depth": 1,
+    "rollout": "legacy/max_score",
+    "trials": 4
+  },
+  "clock_cap_ms_per_side_per_game": 60000.0,
+  "cluster_progress_path": "..\\ai-vault-scrabble\\AI_Vault\\experiments\\M1086_magpie_cluster_progress.jsonl",
+  "clusters": 1,
+  "comparison": "current Mitsake champion vs MAGPIE v0.2.0",
+  "experiment": "M1084 official-table MAGPIE exploratory panel",
+  "magpie_exact_endgame_cap_seconds": 1.0,
+  "magpie_sha256": "265bab7140c1d3a36e2260f4f3a19b236926a61557611f59d73532c93cbad40c",
+  "magpie_simulation_cap_seconds": 0.35,
+  "magpie_source_commit": "ee66d1627a30082281916c3d7d90c05f67689d8f",
+  "primary": "MAGPIE win/draw match-point rate, paired by seed cluster",
+  "progress_path": "..\\ai-vault-scrabble\\AI_Vault\\experiments\\M1086_magpie_progress.jsonl",
+  "rules_lexicon": "NWL23",
+  "runner_sha256": "7eafdfac7ce83c3731ac47cef1ba374d0702080974a342b6954b9b31fd3a361a",
+  "search_provenance_audit": {
+    "finished_exact_decisions": 2,
+    "magpie_decisions": 26
+  },
+  "seed_block": [
+    20301680,
+    20301680
+  ],
+  "statistics": {
+    "bootstrap_replicates": 20000,
+    "bootstrap_rng_seed": 1084,
+    "charged_wall_total_ms": {
+      "MAGPIE": 17213.843,
+      "Mitsake champion": 1352.841
+    },
+    "clusters": 1,
+    "draws": 0,
+    "games": 2,
+    "magpie_losses": 2,
+    "magpie_mean_spread_ci95_cluster_bootstrap": [
+      -217.5,
+      -217.5
+    ],
+    "magpie_mean_spread_per_game": -217.5,
+    "magpie_score_rate": 0.0,
+    "magpie_score_rate_ci95_cluster_bootstrap": [
+      0.0,
+      0.0
+    ],
+    "magpie_wins": 0,
+    "paired_score_rate_delta_ci95_cluster_bootstrap": [
+      -0.5,
+      -0.5
+    ],
+    "paired_score_rate_delta_vs_0_5": -0.5,
+    "unit": "seat-swapped seed cluster"
+  },
+  "strength_inference": "exploratory; report cluster bootstrap interval, no promotion",
+  "table": {
+    "bytes": 397459,
+    "data_commit": "130416c41b961a4b31550d5796867517630aae16",
+    "documented_training": "10 million CSW24 self-play games; English tile distribution",
+    "heldout_domain_limit": "games use NWL23; table training lexicon is CSW24",
+    "path": "data/strategy/winpct_english.csv",
+    "sha256": "34c072d285e64973cfa0bd044f4d70f128677578c30993a35d85a5c607bc0417",
+    "source": "official jvc56/MAGPIE-DATA"
+  },
+  "trace_audit": {
+    "bag_empty_exact_completions": 2,
+    "blank_actions": 6,
+    "completed_public_turns": 52,
+    "games": 2,
+    "hidden_state_fields": 0,
+    "magpie_passes": 0,
+    "magpie_turns": 26,
+    "through_tile_actions": 17
+  },
+  "workers_each": 4
+}

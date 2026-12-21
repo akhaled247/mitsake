@@ -1,0 +1,56 @@
+Traceback (most recent call last):
+  File "C:\GitHub\scrabble-wt-m967-depth2-deadline\mitsake\scripts\m982_outcome_blind_panel.py", line 62, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "C:\GitHub\scrabble-wt-m967-depth2-deadline\mitsake\scripts\m982_outcome_blind_panel.py", line 58, in main
+    return base.main()
+           ~~~~~~~~~^^
+  File "C:\GitHub\scrabble-wt-m967-depth2-deadline\mitsake\scripts\m962_outcome_blind_panel.py", line 534, in main
+    rc = int(panel.main(panel_argv))
+             ~~~~~~~~~~^^^^^^^^^^^^
+  File "C:\GitHub\scrabble-wt-m967-depth2-deadline\mitsake\scripts\ex043_macondo_panel.py", line 542, in main
+    row = play_search_vs_macondo(
+        lexicon,
+    ...<75 lines>...
+        preserve_agent_racks_across_seat_swap=args.preserve_agent_racks,
+    )
+  File "C:\GitHub\scrabble-wt-m967-depth2-deadline\mitsake\scripts\m962_outcome_blind_panel.py", line 211, in wrapped
+    row = original(*args, **kwargs)
+  File "C:\GitHub\scrabble-wt-m967-depth2-deadline\mitsake\scrabble_engine\macondo_match.py", line 438, in play_search_vs_macondo
+    play_match(
+    ~~~~~~~~~~^
+        game,
+        ^^^^^
+    ...<14 lines>...
+        ),
+        ^^
+    )
+    ^
+  File "C:\GitHub\scrabble-wt-m967-depth2-deadline\mitsake\scrabble_engine\game.py", line 388, in play_match
+    game.apply(agent.choose(game.public_view()))
+               ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "C:\GitHub\scrabble-wt-m967-depth2-deadline\mitsake\scrabble_engine\macondo_match.py", line 502, in choose
+    return self._agent.choose(view)
+           ~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\GitHub\scrabble-wt-m967-depth2-deadline\mitsake\scrabble_engine\macondo_match.py", line 567, in choose
+    candidates = macondo_bot_play(
+        cgp,
+    ...<8 lines>...
+        ),
+    )
+  File "C:\GitHub\scrabble-wt-m967-depth2-deadline\mitsake\scrabble_engine\macondo_client.py", line 665, in macondo_bot_play
+    classify_macondo_helper_deadline_contract(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        returncode=result.returncode,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        stdout=stdout_text,
+        ^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\GitHub\scrabble-wt-m967-depth2-deadline\mitsake\scrabble_engine\macondo_client.py", line 585, in classify_macondo_helper_deadline_contract
+    metrics = parse_macondo_bestplay_metrics(stdout)
+  File "C:\GitHub\scrabble-wt-m967-depth2-deadline\mitsake\scrabble_engine\macondo_client.py", line 548, in parse_macondo_bestplay_metrics
+    raise MacondoBestPlayTelemetryError(
+        "bestplay_elapsed_ns must be a positive integer"
+    )
+scrabble_engine.macondo_client.MacondoBestPlayTelemetryError: bestplay_elapsed_ns must be a positive integer

@@ -66,6 +66,23 @@ def test_reconstruct_view_uses_custom_seat_when_game_has_no_moves(tmp_path):
     assert view.bag_count == 86
 
 
+def test_reconstruct_view_accepts_player_two_as_opening_actor(tmp_path):
+    gcg = tmp_path / "paired_second_game.gcg"
+    gcg.write_text(
+        "#player1 p1 SimmingBot\n"
+        "#player2 p2 CustomBot\n"
+        ">p2: EILUVYZ 8F IVY +18 18\n",
+        encoding="utf-8",
+    )
+
+    view = reconstruct_view(gcg, "EGKLNOT", _lexicon())
+
+    assert view.player == 0
+    assert view.board.tile_count() == 3
+    assert view.scores == (0, 18)
+    assert view.bag_count == 83
+
+
 def test_response_encodes_horizontal_play_and_blank_as_lowercase():
     move = Move(
         kind="play",

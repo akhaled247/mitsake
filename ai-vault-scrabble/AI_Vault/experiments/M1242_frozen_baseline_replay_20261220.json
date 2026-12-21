@@ -1,0 +1,41 @@
+{
+  "experiment": "M1242",
+  "stage": "frozen_baseline_full_suite_replay_complete",
+  "baseline_commit": "bb0058c714c66267d4df37840b6b80424107d262",
+  "baseline_worktree": "C:\\Temp\\scrabble-m1242-baseline-20261220",
+  "command": "python -m pytest --tb=line --override-ini addopts= -q",
+  "duration_seconds": 1256.54,
+  "pytest_summary": {
+    "passed": 1683,
+    "skipped": 15,
+    "failed": 8
+  },
+  "failed_nodes": [
+    "tests/test_depth2_rollout.py::test_total_decision_deadline_budget_accounting",
+    "tests/test_m688_public_search.py::test_budgeted_agent_returns_legal_root_move",
+    "tests/test_m958_symmetric_root_support_screen.py::test_command_toggles_only_symmetric_root_support",
+    "tests/test_m958_symmetric_root_support_screen.py::test_command_passes_preregistered_search_settings_explicitly",
+    "tests/test_m959_symmetric_root_support_screen.py::test_command_toggles_only_symmetric_root_support",
+    "tests/test_m959_symmetric_root_support_screen.py::test_command_passes_preregistered_search_settings_explicitly",
+    "tests/test_macondo_opponents.py::test_ex043_cli_unknown_opponent",
+    "tests/test_rust_engine_smoke.py::test_cargo_test_workspace_smoke"
+  ],
+  "baseline_process_exit_code": "not captured; pytest summary reports failures",
+  "candidate_summary_from_M1242_closeout": {
+    "passed": 1978,
+    "skipped": 22,
+    "failed": 7,
+    "duration_seconds": 1619.46
+  },
+  "comparison": {
+    "test_inventories_match": false,
+    "candidate_failures_are_not_matched_to_baseline_failures": true,
+    "baseline_failure_exception_eligible": false,
+    "commit_authorized_by_this_replay": false
+  },
+  "logs": {
+    "stdout": "M1242_frozen_baseline_replay_20261220.stdout.log",
+    "stderr": "M1242_frozen_baseline_replay_20261220.stderr.log",
+    "process": "M1242_frozen_baseline_replay_20261220.process.json"
+  }
+}

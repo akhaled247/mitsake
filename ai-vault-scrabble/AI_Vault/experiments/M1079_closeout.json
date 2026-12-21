@@ -1,0 +1,36 @@
+{
+  "experiment_id": "M1079",
+  "status": "FEASIBILITY_FAIL_NO_STRENGTH_INFERENCE",
+  "seed": 20301637,
+  "seed_disposition": "CONSUMED",
+  "games": 2,
+  "turn_events": 45,
+  "seat_swapped": [
+    0,
+    1
+  ],
+  "outcomes_descriptive_only": [
+    {
+      "game_index": 0,
+      "result": "W",
+      "exact_no_proof_forfeit_ms": 2606.2232,
+      "metric_calls": 12
+    },
+    {
+      "game_index": 1,
+      "result": "W",
+      "exact_no_proof_forfeit_ms": 2614.7155,
+      "metric_calls": 11
+    }
+  ],
+  "integrity": {
+    "failed_checks": [
+      "no_operational_forfeit"
+    ],
+    "all_other_checks_pass": true,
+    "expected_exact_no_proof_events": 2
+  },
+  "runner_postsummary_error": "seed status helper expected an exact M1079 column delimiter; durable 2-game summary and audit succeeded before the error. Ledger transitioned to CONSUMED after independent audit; runner not edited or rerun.",
+  "interpretation": "SIMMING exact search is operationally unsuitable at this configured 2.5 s cap on these game states; both seats produced no proven result. This is feasibility evidence only, not comparative strength.",
+  "m1038": "RESERVED_NOT_INVOKED preserved"
+}

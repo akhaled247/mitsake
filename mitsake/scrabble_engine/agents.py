@@ -382,6 +382,7 @@ class SearchAgent:
         isolated_trial_sampling: bool = False,
         rollout_depth: int = 1,
         rollout_depth_ms_cap: float = 2500.0,
+        adaptive_early_game_depth4: bool = False,
         adaptive_late_game_depth: bool = False,
         adaptive_late_game_depth_plies: int = 4,
         equity_lead_floor: float | None = None,
@@ -427,10 +428,12 @@ class SearchAgent:
         search_parallel_root_movegen: bool = False,
         search_rack_point_control_variate: bool = False,
         search_antithetic_rack_pairs: bool = False,
+        search_native_partial_opponent_rack: bool = False,
         search_complete_game_rollouts: bool = False,
         search_depth2_mccfr_rack_response: bool = False,
         search_depth2_ismcts_rack_response: bool = False,
         search_depth2_movegen_context_cache: bool = False,
+        search_depth2_parallel_inner_movegen: bool = False,
         search_depth2_symmetric_root_support: bool = False,
         search_gumbel_root_policy_improvement: bool = False,
         search_cooperative_movegen_deadline: bool = False,
@@ -441,9 +444,20 @@ class SearchAgent:
         bagless_horizon_conservation: bool = False,
         bagless_horizon_conservation_fast_scan: bool = False,
         search_cached_equity_rank_keys: bool = True,
+        pair_trial_extra_roots: int = 0,
     ) -> None:
         if candidates < 1:
             raise ValueError("candidates must be at least 1")
+        if isinstance(pair_trial_extra_roots, bool) or not isinstance(pair_trial_extra_roots, int):
+            raise ValueError("pair_trial_extra_roots must be a nonnegative integer")
+        if pair_trial_extra_roots < 0 or pair_trial_extra_roots > candidates:
+            raise ValueError("pair_trial_extra_roots must not exceed candidate count")
+        if pair_trial_extra_roots and (
+            not pair_trial_samples or rollout_depth != 1 or not rust_engine_enabled() or trials < 1
+        ):
+            raise ValueError(
+                "pair_trial_extra_roots requires Rust, paired sampling, depth 1, and base trials"
+            )
         if reply_eval not in ("max_score", "max_equity", "level5_mix", "equity_softmax_all", "equity_softmax_stream", "equity_softmax_phase_stream", "equity_softmax_hasty_stream", "equity_softmax_simming_stream", "minimax_regret"):
             raise ValueError(reply_eval)
         if not 0 <= exact_endgame_tile_threshold <= 14:
@@ -462,6 +476,20 @@ class SearchAgent:
             raise ValueError(rollout_utility)
         if rollout_depth not in (1, 2, 4):
             raise ValueError(rollout_depth)
+        if adaptive_early_game_depth4 and (
+            rollout_depth != 1
+            or not rust_engine_enabled()
+            or reply_eval != "max_score"
+            or rollout_utility != "legacy"
+            or opponent_rack_model != "uniform"
+            or exact_endgame_tile_threshold != 6
+            or search_depth2_allocator != "uniform"
+            or pair_trial_samples
+            or isolated_trial_sampling
+            or search_parallel_rollouts
+            or adaptive_late_game_depth
+        ):
+            raise ValueError("adaptive_early_game_depth4 requires the default Rust depth-1 search path")
         if adaptive_late_game_depth_plies not in (4, 6):
             raise ValueError("adaptive_late_game_depth_plies must be four or six")
         if adaptive_late_game_depth and (
@@ -583,9 +611,43 @@ class SearchAgent:
             raise ValueError("search_depth2_ismcts_rack_response requires the registered EX-242 court")
         if search_depth2_movegen_context_cache and (rollout_depth != 2 or search_parallel_rollouts):
             raise ValueError("search_depth2_movegen_context_cache requires serial depth-2 rollouts")
+        if search_depth2_parallel_inner_movegen and (
+            rollout_depth != 2
+            or candidates != 12
+            or trials != 64
+            or search_parallel_rollouts
+            or search_parallel_root_movegen
+            or search_depth2_movegen_context_cache
+            or incremental_cross_masks
+            or candidate_pool != "equity_score_union"
+            or depth2_inner_eval != "score"
+            or depth2_objective != "spread"
+            or depth2_transition != "legacy"
+            or search_depth2_allocator != "uniform"
+            or pair_trial_samples
+            or depth2_sequential_halving
+            or depth2_stop99
+            or depth2_pure_trials
+            or depth2_reply_topk > 0
+            or depth2_rack_sampling != "uniform"
+            or bingo_quiescence_extension
+            or bingo_threat_extension
+            or lead_flip_extension
+            or search_depth2_rave_rack_leave
+            or search_antithetic_rack_pairs
+            or search_complete_game_rollouts
+            or search_depth2_mccfr_rack_response
+            or search_depth2_ismcts_rack_response
+            or search_native_partial_opponent_rack
+            or leave_weighted_rack_sample != 0.0
+            or depth2_trial_rebalance_top_k > 0
+        ):
+            raise ValueError(
+                "search_depth2_parallel_inner_movegen requires the M-1016 serial 12x64 legacy depth-2 court"
+            )
         if search_depth2_symmetric_root_support and (
-            rollout_depth != 2 or candidates != 12 or trials != 8
-            or rollout_depth_ms_cap != 6000.0 or candidate_pool != "equity_score_union"
+            rollout_depth != 2 or candidates != 12 or candidate_pool != "equity_score_union"
+            or not (trials == 8 and rollout_depth_ms_cap == 6000.0)
             or pair_trial_samples or depth2_sequential_halving or depth2_stop99
             or depth2_pure_trials or depth2_inner_eval != "score"
             or depth2_objective != "spread" or depth2_transition != "legacy"
@@ -605,7 +667,7 @@ class SearchAgent:
             or search_clock_policy != "flat"
         ):
             raise ValueError(
-                "search_depth2_symmetric_root_support requires the registered M952 12x8 serial independent-world depth-2 court"
+                "search_depth2_symmetric_root_support requires the registered M952 12x8@6000ms serial independent-world depth-2 court"
             )
         if search_gumbel_root_policy_improvement and (
             rollout_depth != 2 or candidates != 12 or trials != 64
@@ -652,9 +714,24 @@ class SearchAgent:
             raise ValueError("depth2_trial_rebalance_top_k incompatible with pair_trial_samples")
         if leave_weighted_rack_sample < 0:
             raise ValueError(leave_weighted_rack_sample)
-        if depth2_inner_eval not in ("score", "static_equity", "equity_select", "equity_charge", "counter_search", "counter_search_expected", "counter_search_expected4", "counter_search_racing"):
+        if depth2_inner_eval not in (
+            "score",
+            "score_exch",
+            "static_equity",
+            "equity_select",
+            "equity_charge",
+            "counter_search",
+            "counter_search_expected",
+            "counter_search_expected4",
+            "counter_search_racing",
+        ):
             raise ValueError(depth2_inner_eval)
-        if depth2_inner_eval in ("counter_search", "counter_search_expected", "counter_search_expected4", "counter_search_racing") and (rollout_depth != 2 or depth2_reply_topk > 0):
+        if depth2_inner_eval in (
+            "counter_search",
+            "counter_search_expected",
+            "counter_search_expected4",
+            "counter_search_racing",
+        ) and (rollout_depth != 2 or depth2_reply_topk > 0):
             raise ValueError("counter_search modes require depth 2 and no stochastic reply overlay")
         if depth2_inner_eval != "score" and rollout_depth not in (2, 4):
             raise ValueError("depth2_inner_eval requires rollout_depth=2 or 4")
@@ -843,9 +920,36 @@ class SearchAgent:
             "uniform", "puct_root", "progressive_widening", "uniform_total", "ucbv_root",
             "paired_sequential_halving", "parallel_paired_sequential_halving",
             "wide_paired_sequential_halving", "uniform_fixed12",
-            "parallel_uniform_fixed12",
+            "parallel_uniform_fixed12", "serial_top_two_ids_gk16",
         ):
             raise ValueError(search_depth2_allocator)
+        if search_depth2_allocator == "serial_top_two_ids_gk16" and (
+            rollout_depth != 2 or candidates != 12 or trials != 256
+            or rollout_depth_ms_cap != 120000.0
+            or candidate_pool != "equity_score_union" or depth2_inner_eval != "score"
+            or depth2_objective != "spread" or depth2_transition != "legacy"
+            or depth2_rack_sampling != "uniform" or opponent_rack_model != "uniform"
+            or reply_eval != "max_score" or rollout_utility != "legacy"
+            or search_parallel_rollouts or pair_trial_samples
+            or depth2_sequential_halving or depth2_peg1_worlds or depth2_stop99
+            or depth2_pure_trials or depth2_reply_topk > 0 or depth2_reply_score_uniform
+            or depth2_trial_rebalance_top_k > 0 or leave_weighted_rack_sample > 0.0
+            or bingo_quiescence_extension or bingo_threat_extension or lead_flip_extension
+            or match_margin_weight not in (None, 0, 0.0)
+            or incremental_cross_masks or search_depth2_rave_rack_leave
+            or search_antithetic_rack_pairs or search_complete_game_rollouts
+            or search_depth2_mccfr_rack_response or search_depth2_ismcts_rack_response
+            or search_depth2_movegen_context_cache or search_gumbel_root_policy_improvement
+            or search_rack_point_control_variate or search_clock_policy != "flat"
+            or depth2_pv_candidate_first or depth2_equity_gap_max is not None
+            or depth2_peg1_preendgame or depth2_peg1_iterative_tt or depth2_peg1_shared_tt
+            or depth2_peg1_group_duplicate_draws or depth2_peg1_round_robin_worlds
+            or depth2_peg1_lmr or depth2_peg1_aspiration or depth2_peg1_pvs
+            or consider_exchanges
+        ):
+            raise ValueError(
+                "serial_top_two_ids_gk16 requires the serial 12x256 spread court without extensions"
+            )
         if search_depth2_rave_rack_leave and (
             rollout_depth != 2 or candidates != 12 or trials != 8
             or candidate_pool != "equity_score_union" or depth2_inner_eval != "score"
@@ -937,6 +1041,36 @@ class SearchAgent:
             or match_margin_weight not in (None, 0, 0.0)
         ):
             raise ValueError("search_antithetic_rack_pairs requires the serial frozen EX-182 depth-2 court")
+        partial_rack_clocked_court = (
+            candidates == 6 and trials == 4 and rollout_depth_ms_cap == 2000.0
+        )
+        partial_rack_m1005_court = (
+            candidates == 12 and trials == 64 and rollout_depth_ms_cap == 3_600_000.0
+        )
+        if search_native_partial_opponent_rack and (
+            reply_eval != "max_score" or rollout_utility != "legacy"
+            or rollout_depth != 2 or not (partial_rack_clocked_court or partial_rack_m1005_court)
+            or candidate_pool != "equity_score_union" or depth2_inner_eval != "score"
+            or depth2_objective != "spread" or depth2_transition != "legacy"
+            or exact_endgame_tile_threshold != 6 or depth2_rack_sampling != "uniform"
+            or opponent_rack_model != "uniform" or equity_lead_floor is not None
+            or not pair_trial_samples
+            or search_depth2_allocator != "uniform"
+            or depth2_sequential_halving or depth2_peg1_worlds or depth2_stop99
+            or depth2_pure_trials or depth2_reply_topk > 0 or bingo_quiescence_extension
+            or incremental_cross_masks or search_depth2_rave_rack_leave or search_parallel_rollouts
+            or search_antithetic_rack_pairs or search_complete_game_rollouts
+            or search_depth2_mccfr_rack_response or search_depth2_ismcts_rack_response
+            or search_depth2_movegen_context_cache
+            or depth2_equity_gap_max is not None or depth2_trial_rebalance_top_k > 0
+            or leave_weighted_rack_sample > 0 or search_clock_policy != "flat"
+            or depth2_pv_candidate_first or depth2_reply_score_uniform
+            or depth2_reply_tau != 10.0 or consider_exchanges
+            or match_margin_weight not in (None, 0, 0.0)
+        ):
+            raise ValueError(
+                "search_native_partial_opponent_rack requires the M-1005 serial 12x64 or M1241 clocked 6x4 pair_trial_samples court"
+            )
         if search_complete_game_rollouts and (
             reply_eval != "max_score" or rollout_utility != "legacy"
             or rollout_depth != 2 or candidates != 12 or trials != 8
@@ -956,7 +1090,7 @@ class SearchAgent:
         ):
             raise ValueError("search_complete_game_rollouts requires the registered EX-240 court")
         if bingo_quiescence_extension and (
-            rollout_depth != 2 or candidates != 12 or trials != 8
+            rollout_depth != 2 or candidates != 12 or trials not in (8, 64)
             or candidate_pool != "equity_score_union" or depth2_inner_eval != "score" or depth2_transition != "legacy"
             or pair_trial_samples or depth2_sequential_halving or depth2_peg1_worlds
             or depth2_stop99 or depth2_pure_trials or depth2_reply_topk > 0
@@ -1068,7 +1202,7 @@ class SearchAgent:
             )
         if search_depth2_allocator not in (
             "uniform", "ucbv_root", "uniform_total", "parallel_paired_sequential_halving",
-            "wide_paired_sequential_halving",
+            "wide_paired_sequential_halving", "serial_top_two_ids_gk16",
         ) and (
             rollout_depth != 2 or candidates != 12
             or (trials != 8 and not (
@@ -1101,7 +1235,7 @@ class SearchAgent:
             or opponent_rack_model != "uniform"
         ):
             raise ValueError("legal_state requires the EX-225 depth-2 court")
-        if depth2_objective == "win_prob" and rollout_depth != 2:
+        if depth2_objective == "win_prob" and rollout_depth != 2 and not adaptive_early_game_depth4:
             raise ValueError("depth2_objective=win_prob requires rollout_depth=2")
         if depth2_objective == "empirical_win_prob" and (
             rollout_depth != 2 or depth2_sequential_halving or depth2_stop99
@@ -1188,8 +1322,10 @@ class SearchAgent:
         self.last_m695_stats: dict = {}
         self.rollout_utility = rollout_utility
         self.pair_trial_samples = pair_trial_samples
+        self.pair_trial_extra_roots = pair_trial_extra_roots
         self.isolated_trial_sampling = isolated_trial_sampling
         self.rollout_depth = rollout_depth
+        self.adaptive_early_game_depth4 = bool(adaptive_early_game_depth4)
         self.adaptive_late_game_depth = bool(adaptive_late_game_depth)
         self.adaptive_late_game_depth_plies = int(adaptive_late_game_depth_plies)
         self.rollout_depth_ms_cap = float(rollout_depth_ms_cap)
@@ -1244,10 +1380,12 @@ class SearchAgent:
         self.search_parallel_root_movegen = bool(search_parallel_root_movegen)
         self.search_rack_point_control_variate = bool(search_rack_point_control_variate)
         self.search_antithetic_rack_pairs = bool(search_antithetic_rack_pairs)
+        self.search_native_partial_opponent_rack = bool(search_native_partial_opponent_rack)
         self.search_complete_game_rollouts = bool(search_complete_game_rollouts)
         self.search_depth2_mccfr_rack_response = bool(search_depth2_mccfr_rack_response)
         self.search_depth2_ismcts_rack_response = bool(search_depth2_ismcts_rack_response)
         self.search_depth2_movegen_context_cache = bool(search_depth2_movegen_context_cache)
+        self.search_depth2_parallel_inner_movegen = bool(search_depth2_parallel_inner_movegen)
         self.search_depth2_symmetric_root_support = bool(search_depth2_symmetric_root_support)
         self.search_gumbel_root_policy_improvement = bool(search_gumbel_root_policy_improvement)
         self.search_cooperative_movegen_deadline = bool(
@@ -1259,6 +1397,7 @@ class SearchAgent:
             None if total_decision_deadline_ms is None else float(total_decision_deadline_ms)
         )
         self.search_cached_equity_rank_keys = bool(search_cached_equity_rank_keys)
+        self.diagnostic_fixed_root_keys = None
         self.search_decision_deadline_reserve_ms = float(
             250.0
             if search_clock_policy in ("game_time_fixed", "game_time_bank")
@@ -1700,8 +1839,8 @@ class SearchAgent:
                 self.cumulative_posterior_fallback_reasons.get(reason, 0) + 1
             )
 
-    def _rust_rollout_eligible(self) -> bool:
-        pair_ok = not self.pair_trial_samples or self.rollout_depth in (2, 4)
+    def _rust_rollout_eligible(self, *, ignore_decision_trace: bool = False) -> bool:
+        pair_ok = not self.pair_trial_samples or self.rollout_depth in (1, 2, 4)
         return (
             rust_engine_enabled()
             and self.rollout_depth in (1, 2, 4)
@@ -1711,7 +1850,7 @@ class SearchAgent:
             and not self.equity_reply_flip
             and self.reply_eval in ("max_score", "equity_softmax_all", "equity_softmax_stream", "equity_softmax_phase_stream", "equity_softmax_hasty_stream", "equity_softmax_simming_stream")
             and self.rollout_utility == "legacy"
-            and (not self.decision_trace or self.rollout_depth == 2)
+            and (ignore_decision_trace or not self.decision_trace or self.rollout_depth == 2)
             and self.equity_lead_floor is None
             and self.candidate_pool in (
                 "equity", "equity_score_union", "equity4_score8", "equity4_score8_budget96",
@@ -2000,6 +2139,8 @@ class SearchAgent:
             raise ValueError("search_depth2_ismcts_rack_response requires the Rust depth-2 court")
         if self.search_depth2_movegen_context_cache and not self._rust_rollout_eligible():
             raise ValueError("search_depth2_movegen_context_cache requires the Rust depth-2 court")
+        if self.search_depth2_parallel_inner_movegen and not self._rust_rollout_eligible():
+            raise ValueError("search_depth2_parallel_inner_movegen requires the Rust depth-2 court")
         if self.search_gumbel_root_policy_improvement and not self._rust_rollout_eligible():
             raise ValueError("search_gumbel_root_policy_improvement requires the Rust depth-2 court")
         if self.depth2_peg1_preendgame and not self._rust_rollout_eligible():
@@ -2175,6 +2316,11 @@ class SearchAgent:
             )
         if self.depth2_objective == "imm_backup" and not self._rust_rollout_eligible():
             raise ValueError("depth2_objective=imm_backup requires SCRABBLE_ENGINE=rust depth-2 rollouts")
+        if self.search_depth2_allocator == "serial_top_two_ids_gk16" and not self._rust_rollout_eligible():
+            raise ValueError(
+                "serial_top_two_ids_gk16 requires the rust depth-2 court "
+                "(SCRABBLE_ENGINE=rust, reply_eval=max_score, rollout_utility=legacy)"
+            )
         if self._rust_rollout_eligible():
             from .native_bridge import (
                 _ensure_trie,
@@ -2183,15 +2329,16 @@ class SearchAgent:
             )
 
             _ensure_trie(view.lexicon)
-            effective_rollout_depth = (
-                adaptive_late_rollout_depth(
+            if self.adaptive_early_game_depth4:
+                effective_rollout_depth = 4 if view.bag_count > 45 else 1
+            elif self.rollout_depth == 2:
+                effective_rollout_depth = adaptive_late_rollout_depth(
                     view.bag_count + view.opponent_rack_size,
                     self.adaptive_late_game_depth,
                     self.adaptive_late_game_depth_plies,
                 )
-                if self.rollout_depth == 2
-                else self.rollout_depth
-            )
+            else:
+                effective_rollout_depth = self.rollout_depth
             stats.rollout_depth_used = effective_rollout_depth
             self.cumulative_rollout_depths.append(effective_rollout_depth)
             if self.rollout_depth == 2 or self.adaptive_late_game_depth:
@@ -2219,6 +2366,7 @@ class SearchAgent:
                 self.search_cooperative_movegen_deadline
                 and stats.root_movegen_interrupted
                 and not stats.depth2_cap_hit
+                and self.total_decision_deadline_ms is None
             ):
                 # Native root movegen may return an incomplete candidate list.
                 # Rebuild the full legal list so search never ranks a prefix.
@@ -2448,6 +2596,17 @@ class SearchAgent:
                     selected_index,
                     formula=_utility_formula(self.reply_eval, self.rollout_utility),
                     trial_count=self.trials,
+                )
+                native_available_without_trace = self._rust_rollout_eligible(
+                    ignore_decision_trace=True
+                )
+                self.last_decision_trace.extras.update(
+                    {
+                        "execution_backend": "python",
+                        "native_backend_eligible_without_trace": native_available_without_trace,
+                        "trace_changes_backend": native_available_without_trace
+                        and self.rollout_depth == 1,
+                    }
                 )
         elif self.reply_eval != "minimax_regret":
             best = self._evaluate_depth2(

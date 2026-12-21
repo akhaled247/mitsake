@@ -1,0 +1,40 @@
+Traceback (most recent call last):
+  File "C:\GitHub\scrabble-wt-m967-depth2-deadline\mitsake\scripts\m962_outcome_blind_panel.py", line 566, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "C:\GitHub\scrabble-wt-m967-depth2-deadline\mitsake\scripts\m962_outcome_blind_panel.py", line 534, in main
+    rc = int(panel.main(panel_argv))
+             ~~~~~~~~~~^^^^^^^^^^^^
+  File "C:\GitHub\scrabble-wt-m967-depth2-deadline\mitsake\scripts\ex043_macondo_panel.py", line 542, in main
+    row = play_search_vs_macondo(
+        lexicon,
+    ...<75 lines>...
+        preserve_agent_racks_across_seat_swap=args.preserve_agent_racks,
+    )
+  File "C:\GitHub\scrabble-wt-m967-depth2-deadline\mitsake\scripts\m962_outcome_blind_panel.py", line 211, in wrapped
+    row = original(*args, **kwargs)
+  File "C:\GitHub\scrabble-wt-m967-depth2-deadline\mitsake\scrabble_engine\macondo_match.py", line 436, in play_search_vs_macondo
+    play_match(
+    ~~~~~~~~~~^
+        game,
+        ^^^^^
+    ...<14 lines>...
+        ),
+        ^^
+    )
+    ^
+  File "C:\GitHub\scrabble-wt-m967-depth2-deadline\mitsake\scrabble_engine\game.py", line 388, in play_match
+    game.apply(agent.choose(game.public_view()))
+               ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "C:\GitHub\scrabble-wt-m967-depth2-deadline\mitsake\scrabble_engine\macondo_match.py", line 499, in choose
+    return self._agent.choose(view)
+           ~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\GitHub\scrabble-wt-m967-depth2-deadline\mitsake\scrabble_engine\macondo_match.py", line 552, in choose
+    candidates = macondo_bot_play(
+        cgp,
+    ...<8 lines>...
+        ),
+    )
+  File "C:\GitHub\scrabble-wt-m967-depth2-deadline\mitsake\scrabble_engine\macondo_client.py", line 617, in macondo_bot_play
+    raise RuntimeError(_subprocess_failure_message(result, cwd=macondo_data_dir))
+RuntimeError: Macondo subprocess exited with code 2; cwd=C:\GitHub\scrabble\.tools\macondo-v0.13.9-localdata; command='C:\\GitHub\\scrabble\\.tools\\macondo-cgp-bot-v0.13.9-context-bound-m964.exe'; stdout_tail=''; stderr_tail='{"level":"error","error":"context deadline exceeded","time":"2026-12-12T01:02:49-06:00","message":"abdada-error"}\npanic: runtime error: index out of range [0] with length 0\n\ngoroutine 1 [running]:\ngithub.com/domino14/macondo/ai/bot.endGameBest({0x7ff70ddf45b0, 0x275ff02d0150}, 0x275ff02104b0, 0xb)\n\tC:/Users/abdul/go/pkg/mod/github.com/domino14/macondo@v0.13.9/ai/bot/elite.go:166 +0x65f\ngithub.com/domino14/macondo/ai/bot.eliteBestPlay({0x7ff70ddf45b0, 0x275ff02d0150}, 0x275ff02104b0)\n\tC:/Users/abdul/go/pkg/mod/github.com/domino14/macondo@v0.13.9/ai/bot/elite.go:83 +0x470\ngithub.com/domino14/macondo/ai/bot.(*BotTurnPlayer).BestPlay(0x275ff01ba4e0?, {0x7ff70ddf45b0?, 0x275ff02d0150?})\n\tC:/Users/abdul/go/pkg/mod/github.com/domino14/macondo@v0.13.9/ai/bot/bot_player.go:339 +0x65\nmain.run()\n\tC:/GitHub/scrabble-wt-m964-helper-deadline/mitsake/cmd/macondo-cgp-bot-v0.13.9-context-bound/main.go:202 +0x107f\nmain.main()\n\tC:/GitHub/scrabble-wt-m964-helper-deadline/mitsake/cmd/macondo-cgp-bot-v0.13.9-context-bound/main.go:36 +0x25\n'

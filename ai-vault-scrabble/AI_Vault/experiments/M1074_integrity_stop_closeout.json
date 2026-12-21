@@ -1,0 +1,50 @@
+{
+  "experiment_id": "M1074",
+  "date": "2026-12-13",
+  "status": "INTEGRITY_STOP_NO_STRENGTH_INFERENCE",
+  "seed_block": {
+    "first": 20301603,
+    "last": 20301614,
+    "disposition": "INVOKED_RETIRED",
+    "reuse_permitted": false
+  },
+  "coverage": {
+    "terminal_game_rows": 21,
+    "expected_game_rows": 48,
+    "turn_events": 497,
+    "summary_written": false
+  },
+  "integrity_failure": {
+    "seed": 20301608,
+    "arm": "budget96",
+    "game_index": 1,
+    "turn_index": 20,
+    "event_type": "decision_error",
+    "bestplay_mode": "exact_endgame",
+    "helper_bestplay_metric_emitted": false,
+    "error_type": "MacondoBestPlayTelemetryError",
+    "error": "expected exactly one METRICS_JSON record on helper stdout",
+    "action_applied": false,
+    "classification": "Adapter failed closed because the pinned helper response lacked exactly one required metrics record. The adapter parses metrics before reporting process return-code failures, and this event did not retain raw helper stdout/stderr or return code, so the underlying helper termination cannot be distinguished.",
+    "not_a_move_parser_failure": true
+  },
+  "parser_fix_evidence": {
+    "source": "mitsake/scrabble_engine/macondo_move.py",
+    "parenthesized_run": "one dot per character; board blank identity recovered from board tile",
+    "captured_rank_play_pairs": 70,
+    "semantic_matches": 70,
+    "canonical_notation_roundtrips": 70,
+    "applied_board_transition_matches": 65,
+    "multi_tile_parenthesized_pairs": 5,
+    "corpus_audit": "M1074_macondo_notation_corpus_audit.json"
+  },
+  "disposition": {
+    "no_retry_or_replacement": true,
+    "no_strength_aggregate_or_inference": true,
+    "frozen_runner_unchanged_after_invocation": true,
+    "M1072_20301579_20301590": "INVOKED_RETIRED preserved",
+    "M1073_20301591_20301602": "INVOKED_RETIRED preserved",
+    "M1038_20301475_20301514": "RESERVED_NOT_INVOKED preserved",
+    "next": "A future prospective run must capture subprocess return code and a privacy-safe hash/diagnostic for missing metrics before reserving another block; do not reuse this block."
+  }
+}

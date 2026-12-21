@@ -1,0 +1,2372 @@
+{
+  "available_bingo_rows": 159,
+  "baseline_features": [
+    "mid_phase"
+  ],
+  "bootstrap_replicates": 20000,
+  "brier_reduction_cluster_bootstrap_95": [
+    0.027066540409480994,
+    0.10088599098493455
+  ],
+  "clusters": 40,
+  "elapsed_seconds": 114.082,
+  "experiment": "M1233",
+  "features": [
+    "mid_phase",
+    "bag_count_over_100",
+    "magpie_score_margin_over_200",
+    "board_occupied_over_100",
+    "consecutive_zeros_over_6",
+    "mitsake_rack_vowels_over_7",
+    "mitsake_rack_blanks",
+    "mitsake_rack_face_value_over_40",
+    "magpie_rack_vowels_over_7",
+    "magpie_rack_blanks",
+    "magpie_rack_face_value_over_40",
+    "log1p_bingo_count",
+    "best_bingo_score_over_100",
+    "best_nonbingo_score_over_100",
+    "bingo_minus_nonbingo_score_over_100"
+  ],
+  "fold_assignment": [
+    {
+      "fold": 0,
+      "heldout_cluster_hashes": [
+        "24969ac65fc2131a7b4074f5592c66838efe87edc0a193a488228fcdddebdc15",
+        "41fecf4e5855246ee3f3fd58d3244fa93ee63820deb5189523e985e0427aaabb",
+        "4cf9e526c946388baeb4ea4ba45f71fcae908d1ad0a1b8533b5afee7edb79427",
+        "6a8ae725178493a9189a6ad246c4f970f236bd5e8c9ede98d79e522e337c9f5b",
+        "6d2d24c7d30922b079252bf13a1c0586d64bcc9fcff0f2b6740c516ba88c97ab",
+        "8a08d4618c03bba3159388142442935e15193f890966faa2d19e74998e5e222c",
+        "d501a5d022460766a08ac7a9ed18c8dde5c5263aacee11a3cc90545c2470ef28",
+        "db6579a51ea5c5072863680e285709bb4bc3e4b1df23a54701bebe6ea39d375a"
+      ],
+      "heldout_rows": 34,
+      "models": {
+        "phase_baseline": {
+          "coefficients": [
+            1.0908524782475966,
+            -0.543265005007032
+          ],
+          "columns": [
+            0
+          ],
+          "converged": true,
+          "iterations": 5,
+          "training_means": [
+            0.312
+          ],
+          "training_scales": [
+            0.4633098315382483
+          ]
+        },
+        "rack_conditioned": {
+          "coefficients": [
+            1.587115078154832,
+            0.5234178709633859,
+            0.5452415206631922,
+            1.122694573567671,
+            -0.5452415206631926,
+            0.0,
+            -0.25212043626598235,
+            -0.23635635381415476,
+            0.11403794336651822,
+            -0.000604419202832057,
+            -1.2224855652280595,
+            -0.26186791402771,
+            1.0602681206155917,
+            0.2984589057996693,
+            0.01903338921224254,
+            0.2699858153796858
+          ],
+          "columns": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14
+          ],
+          "converged": true,
+          "iterations": 7,
+          "training_means": [
+            0.312,
+            0.56568,
+            -0.31576,
+            0.29431999999999997,
+            0.0,
+            0.4171428571428571,
+            0.112,
+            0.321,
+            0.38171428571428573,
+            0.512,
+            0.2424,
+            1.6394493167398179,
+            0.7865599999999999,
+            0.35336,
+            0.4332
+          ],
+          "training_scales": [
+            0.4633098315382483,
+            0.18724672921041904,
+            0.438490162261367,
+            0.18724672921041904,
+            1.0,
+            0.16815930250928185,
+            0.31536645351083237,
+            0.12158947322856531,
+            0.13735222114353018,
+            0.6015446783074387,
+            0.05824293948625876,
+            1.0019575214743752,
+            0.11296090651194332,
+            0.09116090390074025,
+            0.11844728785413365
+          ]
+        }
+      },
+      "training_rows": 125
+    },
+    {
+      "fold": 1,
+      "heldout_cluster_hashes": [
+        "4ac49b4b2637a3ba317757ceeb0abb3d117a876962836003c758c4fe754b6dbc",
+        "66a7b04cdd44650313c48b3e2a398166ab8623c1269364144105009c34592fb2",
+        "6dc95bea364c3d375d6fc94aa9bfd725e2f5994b34ec965aa9adeb8e176ffb52",
+        "8dc278344bb72f59efe1befb74ec8d2103b57a842dfc6f545a1f9901460fcef7",
+        "979ab164650aaaeed93e006cc9437db02e2d0faca9695379b525552838ddda65",
+        "9e6015a57a30350ecd958250a4ded84ec21cbb20a958bdb64b3943bc9e00ea37",
+        "abbb74dacb1c0513da47c2064d10711c2b2a6719c63a6f23390b46beff566225",
+        "b633df0a0bbfd96fd612d76737356603ee0ece5e3dfd27328f434bd0189ed471"
+      ],
+      "heldout_rows": 31,
+      "models": {
+        "phase_baseline": {
+          "coefficients": [
+            1.0128036847005781,
+            -0.40987631806544794
+          ],
+          "columns": [
+            0
+          ],
+          "converged": true,
+          "iterations": 4,
+          "training_means": [
+            0.28125
+          ],
+          "training_scales": [
+            0.4496092053105675
+          ]
+        },
+        "rack_conditioned": {
+          "coefficients": [
+            1.3773862251090199,
+            0.1989557585710882,
+            0.24570860034991762,
+            0.814727475996262,
+            -0.24570860034991837,
+            0.0,
+            -0.19303937679513938,
+            -0.03319783037029842,
+            -0.15587388678750816,
+            -0.07141835067493031,
+            -1.0566570807220814,
+            -0.03643340519009118,
+            1.133899062877392,
+            0.05564194210231765,
+            -0.28387692780999385,
+            0.24556184696736574
+          ],
+          "columns": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14
+          ],
+          "converged": true,
+          "iterations": 7,
+          "training_means": [
+            0.28125,
+            0.5734375,
+            -0.313046875,
+            0.2865625,
+            0.0,
+            0.421875,
+            0.1171875,
+            0.3228515625,
+            0.3794642857142857,
+            0.5625,
+            0.244921875,
+            1.6354073768367132,
+            0.79,
+            0.354375,
+            0.435625
+          ],
+          "training_scales": [
+            0.4496092053105675,
+            0.17903141091369973,
+            0.4360087237404022,
+            0.17903141091369973,
+            1.0,
+            0.1793370862299513,
+            0.3216435757849828,
+            0.12816414583965594,
+            0.13996799470170432,
+            0.6091746465505602,
+            0.06542822992779473,
+            0.9821028058275926,
+            0.1259526200600845,
+            0.09753004344816012,
+            0.14128732913817857
+          ]
+        }
+      },
+      "training_rows": 128
+    },
+    {
+      "fold": 2,
+      "heldout_cluster_hashes": [
+        "39af66035f01c741d830493c64deb28a42291f3cb01374c3db1f802828e0c0f8",
+        "49f59d81e94397193e987ea73b1acebb073e382e82df5aa110a8dabe83abcf25",
+        "6866fe1569b3fbec58b3dbe02be4ce2458dd6e9a90e131796a2fb36f783627d5",
+        "91cbaa91c0fec9b8b01cd75bdb4f44485c32bc07687ecffc3f7c900ab6eb4b9b",
+        "ad2f9a95d1f35c2bc01785cd231cfdc235ce26a0e8a9e735cf0add95b4c4c401",
+        "af963532e3e9cec3dd3e91757626a3e8abd9c83bce056979fed91c03928a1257",
+        "f1213a8d61c94c13a264704e22f1a6db839036aa43442947e7240010682e7adf",
+        "fcd8aaeaef7419b6faf5285ded3586e1e99db79f48f7a4e0805ec049261a3131"
+      ],
+      "heldout_rows": 22,
+      "models": {
+        "phase_baseline": {
+          "coefficients": [
+            1.0404626175746978,
+            -0.457770889157735
+          ],
+          "columns": [
+            0
+          ],
+          "converged": true,
+          "iterations": 5,
+          "training_means": [
+            0.34306569343065696
+          ],
+          "training_scales": [
+            0.47473321289077663
+          ]
+        },
+        "rack_conditioned": {
+          "coefficients": [
+            1.3507575293794991,
+            -0.009296864970652685,
+            0.1130665564452099,
+            1.1747926943346774,
+            -0.1130665564452101,
+            0.0,
+            -0.3079138587079938,
+            -0.1814405832189634,
+            -0.24269470224191006,
+            -0.28421810937287406,
+            -1.0722664898923273,
+            0.01865559948613733,
+            1.0139683858549333,
+            0.17841895321822632,
+            -0.209593738910209,
+            0.3079772988768645
+          ],
+          "columns": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14
+          ],
+          "converged": true,
+          "iterations": 7,
+          "training_means": [
+            0.34306569343065696,
+            0.5464233576642336,
+            -0.3372992700729927,
+            0.31357664233576643,
+            0.0,
+            0.40980187695516157,
+            0.1386861313868613,
+            0.32645985401459854,
+            0.3743482794577685,
+            0.5182481751824818,
+            0.2425182481751825,
+            1.587737803853094,
+            0.7944525547445256,
+            0.35883211678832116,
+            0.43562043795620436
+          ],
+          "training_scales": [
+            0.47473321289077663,
+            0.18407685330201842,
+            0.4552620223317221,
+            0.18407685330201842,
+            1.0,
+            0.17755604394304536,
+            0.34561870370078,
+            0.12635276851311011,
+            0.14142281706551554,
+            0.6053555362515426,
+            0.05952710260357349,
+            0.9794444395675365,
+            0.12903301059008285,
+            0.09647105911040975,
+            0.14040536368541273
+          ]
+        }
+      },
+      "training_rows": 137
+    },
+    {
+      "fold": 3,
+      "heldout_cluster_hashes": [
+        "15a155bb276d8753675b333cc5b1a61caaad484f2f04dc3e0fe8bff0f518b4cc",
+        "1fae801d83392f76c4a9d53f190d43ec40620cbc61e78bef2a0845b81dbaf1ae",
+        "3fe97fb4be09d905a3b4aab8e69f7c4e9d2ddcf763cb66b99fa42fe9281a6e0a",
+        "4642264f094d22fac8e7f30338825def75028653f965f569d64ab795b05dfdd8",
+        "597c49ae026cbff16b8f784323d0bf3eb47140a5a06ea83de0bd09639e695a9b",
+        "5d20a067247469f847fd059a7d1d7987a8b335148f5eb82db29299be356e8286",
+        "88b779df26991bcc07c04707a5f45f63c66183a9d7e49c6b93d574d9c5d8ebab",
+        "dbff95309238128d848e784da0c10b4d78f9a7dba307a17f6bbdbfa0ef180131"
+      ],
+      "heldout_rows": 34,
+      "models": {
+        "phase_baseline": {
+          "coefficients": [
+            1.3878851468985998,
+            -0.4180862012020037
+          ],
+          "columns": [
+            0
+          ],
+          "converged": true,
+          "iterations": 5,
+          "training_means": [
+            0.328
+          ],
+          "training_scales": [
+            0.4694848240358787
+          ]
+        },
+        "rack_conditioned": {
+          "coefficients": [
+            1.9244370510366047,
+            0.327800554317627,
+            0.4208677136901799,
+            0.9490080340889954,
+            -0.4208677136901805,
+            0.0,
+            -0.4662440952986655,
+            -0.2442996580984715,
+            -0.09271926598006094,
+            -0.4890650940204867,
+            -0.8357645366397144,
+            -0.2611971823176712,
+            0.6665046353696487,
+            0.14076416512485174,
+            -0.1288367937279569,
+            0.21945973446513672
+          ],
+          "columns": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14
+          ],
+          "converged": true,
+          "iterations": 7,
+          "training_means": [
+            0.328,
+            0.56656,
+            -0.25128,
+            0.29344,
+            0.0,
+            0.41142857142857137,
+            0.136,
+            0.3206,
+            0.392,
+            0.456,
+            0.2414,
+            1.5971687493001352,
+            0.792,
+            0.34136,
+            0.45064
+          ],
+          "training_scales": [
+            0.4694848240358787,
+            0.19048613177866783,
+            0.34849499508601267,
+            0.19048613177866783,
+            1.0,
+            0.16718558672374623,
+            0.3427885645700568,
+            0.12165788096132532,
+            0.1386865501181476,
+            0.5292107330733193,
+            0.06124573454535426,
+            0.9757752070530313,
+            0.12609837429562681,
+            0.08448757541792758,
+            0.1304806131193443
+          ]
+        }
+      },
+      "training_rows": 125
+    },
+    {
+      "fold": 4,
+      "heldout_cluster_hashes": [
+        "4fc92d75f623e91b59c17b82fd0d426657cb1648024f429b69807692788e45c7",
+        "80ff0bd11776880ecc1b26680e4ed6fb9a6942d467440c6066f6a6a02b4f71ce",
+        "95a38426f9b8c4d8f4645a1c42a0cad9d5b3ef20f3c3615c701c89c74a32ef41",
+        "b47a45ad6f7b0ac35221a3a33dda86f4bf61e6fe5892f72a9f1c81f01f538049",
+        "c8e20669150395459502e4a43620b5ff00190d477c824824a5ca17501bffc67b",
+        "d269850e9986b6587ee725182a06e3d4918c07fc01925b9efe1be64e7e9c5288",
+        "e54caa247419b283376780808ffe96eaa1a1b9731dd78c606fe0dd39b55e118a",
+        "f83532504e48fa2d3f77e8ba7c360ce5d6fa8eec1538f5975b7f48e2d268021c"
+      ],
+      "heldout_rows": 38,
+      "models": {
+        "phase_baseline": {
+          "coefficients": [
+            1.0146080010364982,
+            -0.3931713867719297
+          ],
+          "columns": [
+            0
+          ],
+          "converged": true,
+          "iterations": 4,
+          "training_means": [
+            0.33884297520661155
+          ],
+          "training_scales": [
+            0.4733163987859952
+          ]
+        },
+        "rack_conditioned": {
+          "coefficients": [
+            1.4591162043802328,
+            0.2617222810096735,
+            0.24354126081597152,
+            1.1579796535390143,
+            -0.24354126081597152,
+            0.0,
+            -0.4791842579632965,
+            -0.21304858347148656,
+            -0.08011484910316183,
+            0.031583990082463674,
+            -1.0452857431068,
+            -0.3052720610127399,
+            1.0652206304209526,
+            0.15131743078879406,
+            -0.2176796457526518,
+            0.28852406887120696
+          ],
+          "columns": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14
+          ],
+          "converged": true,
+          "iterations": 7,
+          "training_means": [
+            0.33884297520661155,
+            0.5534710743801653,
+            -0.35074380165289254,
+            0.30652892561983475,
+            0.0,
+            0.42502951593860683,
+            0.12396694214876033,
+            0.3243801652892562,
+            0.3778040141676505,
+            0.5619834710743802,
+            0.24338842975206612,
+            1.6366987598642448,
+            0.7900826446280991,
+            0.3603305785123967,
+            0.4297520661157025
+          ],
+          "training_scales": [
+            0.4733163987859952,
+            0.18824860801479215,
+            0.46434378346053046,
+            0.18824860801479215,
+            1.0,
+            0.1727446626509741,
+            0.32954383532854353,
+            0.1322665888109131,
+            0.1432809582647279,
+            0.6015484424819122,
+            0.06188904653495153,
+            1.0215955608387908,
+            0.12242383949072408,
+            0.09961856082074215,
+            0.1393637419789516
+          ]
+        }
+      },
+      "training_rows": 121
+    }
+  ],
+  "folds": 5,
+  "heldout_predictions": [
+    {
+      "baseline_probability": 0.8110267439773206,
+      "brier_reduction": 0.6466662094481697,
+      "candidate_probability": 0.10534785236674062,
+      "cluster_hash": "24969ac65fc2131a7b4074f5592c66838efe87edc0a193a488228fcdddebdc15",
+      "fold": 0,
+      "label": 0,
+      "logloss_reduction": 1.554829478342268,
+      "phase": "early",
+      "row_hash": "ee429acb4b133b8a34fffec1ba590adfa8710be5dd31d53a8680c7df408e6bd8"
+    },
+    {
+      "baseline_probability": 0.5705564107166777,
+      "brier_reduction": 0.32322681475754433,
+      "candidate_probability": 0.04803959879468092,
+      "cluster_hash": "24969ac65fc2131a7b4074f5592c66838efe87edc0a193a488228fcdddebdc15",
+      "fold": 0,
+      "label": 0,
+      "logloss_reduction": 0.7960330461899296,
+      "phase": "middle",
+      "row_hash": "b0b4898c068d807ab4c331c3b727ebc630aaafecab8b832ac3607179cd2260fa"
+    },
+    {
+      "baseline_probability": 0.5705564107166777,
+      "brier_reduction": 0.32552313017714096,
+      "candidate_probability": 0.003389341050597979,
+      "cluster_hash": "24969ac65fc2131a7b4074f5592c66838efe87edc0a193a488228fcdddebdc15",
+      "fold": 0,
+      "label": 0,
+      "logloss_reduction": 0.8418697887398173,
+      "phase": "middle",
+      "row_hash": "2fcf119bc06abd586b93f1828062707b3f62e0803ed772e4c85ac8a08f3cba68"
+    },
+    {
+      "baseline_probability": 0.5705564107166777,
+      "brier_reduction": -0.7067173023051676,
+      "candidate_probability": 0.055998358750520894,
+      "cluster_hash": "24969ac65fc2131a7b4074f5592c66838efe87edc0a193a488228fcdddebdc15",
+      "fold": 0,
+      "label": 1,
+      "logloss_reduction": -2.3212896615678984,
+      "phase": "middle",
+      "row_hash": "fb64ac2ca62f573aa3f0ffabc48170e153c633dd287cca59dc0d44df06c703c0"
+    },
+    {
+      "baseline_probability": 0.8110267439773206,
+      "brier_reduction": 0.5413582470939653,
+      "candidate_probability": 0.3411834291880087,
+      "cluster_hash": "24969ac65fc2131a7b4074f5592c66838efe87edc0a193a488228fcdddebdc15",
+      "fold": 0,
+      "label": 0,
+      "logloss_reduction": 1.2488396484891096,
+      "phase": "early",
+      "row_hash": "b21c93edc2f4771daffca7fb8436d93f8ba2ee9c97d29c92b581ebe3f8861edc"
+    },
+    {
+      "baseline_probability": 0.8110267439773206,
+      "brier_reduction": -0.1920601640339905,
+      "candidate_probability": 0.5227463404794012,
+      "cluster_hash": "24969ac65fc2131a7b4074f5592c66838efe87edc0a193a488228fcdddebdc15",
+      "fold": 0,
+      "label": 1,
+      "logloss_reduction": -0.4392046923492726,
+      "phase": "early",
+      "row_hash": "1810388dd108cd8ce40cd0dd737aa02087eb9776d6dd5a7e410ded1f520ef084"
+    },
+    {
+      "baseline_probability": 0.8110267439773206,
+      "brier_reduction": 0.030633180459450383,
+      "candidate_probability": 0.9287419405795894,
+      "cluster_hash": "24969ac65fc2131a7b4074f5592c66838efe87edc0a193a488228fcdddebdc15",
+      "fold": 0,
+      "label": 1,
+      "logloss_reduction": 0.13552988817141337,
+      "phase": "early",
+      "row_hash": "1bc5bf08b77df10060b04faeb7a3a9bd8288b0744604f65696caecda82ebb747"
+    },
+    {
+      "baseline_probability": 0.8110267439773206,
+      "brier_reduction": 0.0028422203318409986,
+      "candidate_probability": 0.8187028098398319,
+      "cluster_hash": "d501a5d022460766a08ac7a9ed18c8dde5c5263aacee11a3cc90545c2470ef28",
+      "fold": 0,
+      "label": 1,
+      "logloss_reduction": 0.00942011833568182,
+      "phase": "early",
+      "row_hash": "4df090912a96027ca0b115feea21a927449c53c24320151d12f7da6de45a96a3"
+    },
+    {
+      "baseline_probability": 0.8110267439773206,
+      "brier_reduction": 0.035258134010467734,
+      "candidate_probability": 0.9787219013691209,
+      "cluster_hash": "d501a5d022460766a08ac7a9ed18c8dde5c5263aacee11a3cc90545c2470ef28",
+      "fold": 0,
+      "label": 1,
+      "logloss_reduction": 0.18794650808649008,
+      "phase": "early",
+      "row_hash": "b52e0163b0179a57878aaa1757d377f61c924bea0b53b3756172fac13dc0ef4f"
+    },
+    {
+      "baseline_probability": 0.8110267439773206,
+      "brier_reduction": -0.007020892026531951,
+      "candidate_probability": 0.7932833254951476,
+      "cluster_hash": "d501a5d022460766a08ac7a9ed18c8dde5c5263aacee11a3cc90545c2470ef28",
+      "fold": 0,
+      "label": 1,
+      "logloss_reduction": -0.02212058919540122,
+      "phase": "early",
+      "row_hash": "dd15abc5d8762e78e8c15429346a219544c2e9bd2fa3bc8101a340fe939c1b33"
+    },
+    {
+      "baseline_probability": 0.8110267439773206,
+      "brier_reduction": -0.13947214508570865,
+      "candidate_probability": 0.5814512733533623,
+      "cluster_hash": "6a8ae725178493a9189a6ad246c4f970f236bd5e8c9ede98d79e522e337c9f5b",
+      "fold": 0,
+      "label": 1,
+      "logloss_reduction": -0.33277385641728596,
+      "phase": "early",
+      "row_hash": "9ee48c99b31f5c6ca1431a19e2adc80f91a0b3992899aadbc260c90f2e66cc58"
+    },
+    {
+      "baseline_probability": 0.8110267439773206,
+      "brier_reduction": -0.002615971330432579,
+      "candidate_probability": 0.8042275228173129,
+      "cluster_hash": "6a8ae725178493a9189a6ad246c4f970f236bd5e8c9ede98d79e522e337c9f5b",
+      "fold": 0,
+      "label": 1,
+      "logloss_reduction": -0.008418812391868535,
+      "phase": "early",
+      "row_hash": "6b39c68aa14ed917bdeddf08705afef609d0427cfa42e188b6058ce4c7d9bebd"
+    },
+    {
+      "baseline_probability": 0.8110267439773206,
+      "brier_reduction": 0.03554719022909071,
+      "candidate_probability": 0.9872054205726626,
+      "cluster_hash": "6a8ae725178493a9189a6ad246c4f970f236bd5e8c9ede98d79e522e337c9f5b",
+      "fold": 0,
+      "label": 1,
+      "logloss_reduction": 0.1965771138757961,
+      "phase": "early",
+      "row_hash": "d1cbb563caf9560fa03ef6ab6efef63b659aebda07862bbb2b0be2b692b473c6"
+    },
+    {
+      "baseline_probability": 0.8110267439773206,
+      "brier_reduction": 0.034091658402856585,
+      "candidate_probability": 0.9597603045618314,
+      "cluster_hash": "41fecf4e5855246ee3f3fd58d3244fa93ee63820deb5189523e985e0427aaabb",
+      "fold": 0,
+      "label": 1,
+      "logloss_reduction": 0.16838254042199574,
+      "phase": "early",
+      "row_hash": "fa6667b55421fd46c686ceaf4c410ba3bf36dce71cc3c6a314e2dc7d08f3abb2"
+    },
+    {
+      "baseline_probability": 0.5705564107166777,
+      "brier_reduction": 0.057511291991672486,
+      "candidate_probability": 0.6437549938807979,
+      "cluster_hash": "41fecf4e5855246ee3f3fd58d3244fa93ee63820deb5189523e985e0427aaabb",
+      "fold": 0,
+      "label": 1,
+      "logloss_reduction": 0.12070616558544489,
+      "phase": "middle",
+      "row_hash": "f4c874ca1625da498c8c97bbc394da90fa526d1272fec4ed29f2fadbe239c171"
+    },
+    {
+      "baseline_probability": 0.5705564107166777,
+      "brier_reduction": 0.17239198698078004,
+      "candidate_probability": 0.8903195122377605,
+      "cluster_hash": "41fecf4e5855246ee3f3fd58d3244fa93ee63820deb5189523e985e0427aaabb",
+      "fold": 0,
+      "label": 1,
+      "logloss_reduction": 0.44496835696739295,
+      "phase": "middle",
+      "row_hash": "894851e6bbddc401e48f3fc749499284259cc6b87139fa2768cfe879936b588a"
+    },
+    {
+      "baseline_probability": 0.8110267439773206,
+      "brier_reduction": 0.035149870647497104,
+      "candidate_probability": 0.9763141214155766,
+      "cluster_hash": "41fecf4e5855246ee3f3fd58d3244fa93ee63820deb5189523e985e0427aaabb",
+      "fold": 0,
+      "label": 1,
+      "logloss_reduction": 0.18548335022868512,
+      "phase": "early",
+      "row_hash": "fd330f6a9a130dd90fc8b4f18b6ffcd023a0a8bb7d9c27614ca5906bc66e03e3"
+    },
+    {
+      "baseline_probability": 0.5705564107166777,
+      "brier_reduction": 0.18318722986266847,
+      "candidate_probability": 0.9648636012961724,
+      "cluster_hash": "41fecf4e5855246ee3f3fd58d3244fa93ee63820deb5189523e985e0427aaabb",
+      "fold": 0,
+      "label": 1,
+      "logloss_reduction": 0.5253747016945042,
+      "phase": "middle",
+      "row_hash": "4abdcdbc860cdbba7a04bbcc1edfec3b709c10aba100f8e2d73b6a28ffdd3265"
+    },
+    {
+      "baseline_probability": 0.5705564107166777,
+      "brier_reduction": 0.16318879168373482,
+      "candidate_probability": 0.8542845077117468,
+      "cluster_hash": "41fecf4e5855246ee3f3fd58d3244fa93ee63820deb5189523e985e0427aaabb",
+      "fold": 0,
+      "label": 1,
+      "logloss_reduction": 0.4036522416636663,
+      "phase": "middle",
+      "row_hash": "33530b0bf46139b44c76bae8ef37dbc84a1a38ee0d362433d707a8c7a5358f43"
+    },
+    {
+      "baseline_probability": 0.8110267439773206,
+      "brier_reduction": 0.020926060393902275,
+      "candidate_probability": 0.8784071091802202,
+      "cluster_hash": "4cf9e526c946388baeb4ea4ba45f71fcae908d1ad0a1b8533b5afee7edb79427",
+      "fold": 0,
+      "label": 1,
+      "logloss_reduction": 0.0798091339356787,
+      "phase": "early",
+      "row_hash": "0b99a81bb58f06e3159070e381e76fa3c67cf72352d4cce23b6d59cb3b446925"
+    },
+    {
+      "baseline_probability": 0.8110267439773206,
+      "brier_reduction": 0.5865375380477303,
+      "candidate_probability": 0.26688357274048163,
+      "cluster_hash": "4cf9e526c946388baeb4ea4ba45f71fcae908d1ad0a1b8533b5afee7edb79427",
+      "fold": 0,
+      "label": 0,
+      "logloss_reduction": 1.3556990233950095,
+      "phase": "early",
+      "row_hash": "a9b7260e3511a816da740d7f2027e05beaad07c306d30a7a2dc60401b3bf6df2"
+    },
+    {
+      "baseline_probability": 0.5705564107166777,
+      "brier_reduction": 0.1203444648403522,
+      "candidate_probability": 0.7468649934596351,
+      "cluster_hash": "4cf9e526c946388baeb4ea4ba45f71fcae908d1ad0a1b8533b5afee7edb79427",
+      "fold": 0,
+      "label": 1,
+      "logloss_reduction": 0.26927239330466374,
+      "phase": "middle",
+      "row_hash": "92f67c520fc6013d09faaaa3acc3feb648aa4116f752149803a2eb1fec5e090d"
+    },
+    {
+      "baseline_probability": 0.8110267439773206,
+      "brier_reduction": 0.00036347498976799925,
+      "candidate_probability": 0.8119909137779635,
+      "cluster_hash": "db6579a51ea5c5072863680e285709bb4bc3e4b1df23a54701bebe6ea39d375a",
+      "fold": 0,
+      "label": 1,
+      "logloss_reduction": 0.0011881200545868498,
+      "phase": "early",
+      "row_hash": "ec7366fe40ecd70a7b8954d7583bb0f8415327c38bc9df8c70b81e81ec44d297"
+    },
+    {
+      "baseline_probability": 0.8110267439773206,
+      "brier_reduction": 0.655289744631771,
+      "candidate_probability": 0.049745701469406295,
+      "cluster_hash": "db6579a51ea5c5072863680e285709bb4bc3e4b1df23a54701bebe6ea39d375a",
+      "fold": 0,
+      "label": 0,
+      "logloss_reduction": 1.6151241289160474,
+      "phase": "early",
+      "row_hash": "09fca71218996e9cf717e726f9ef88214732bd263114e409aaa0cc2eaa505a0d"
+    },
+    {
+      "baseline_probability": 0.8110267439773206,
+      "brier_reduction": 0.03570803464644034,
+      "candidate_probability": 0.9983097794898838,
+      "cluster_hash": "db6579a51ea5c5072863680e285709bb4bc3e4b1df23a54701bebe6ea39d375a",
+      "fold": 0,
+      "label": 1,
+      "logloss_reduction": 0.207762598321858,
+      "phase": "early",
+      "row_hash": "88431b9440ebd8ab39b646610d58dcaef21bdd1beead7490c657ba7e08724261"
+    },
+    {
+      "baseline_probability": 0.8110267439773206,
+      "brier_reduction": 0.034311102544838455,
+      "candidate_probability": 0.9625862465532433,
+      "cluster_hash": "db6579a51ea5c5072863680e285709bb4bc3e4b1df23a54701bebe6ea39d375a",
+      "fold": 0,
+      "label": 1,
+      "logloss_reduction": 0.1713226388401865,
+      "phase": "early",
+      "row_hash": "829cb438368ada62537e89488a4a1a57d521d5faba299476d21f4aaa4b32e092"
+    },
+    {
+      "baseline_probability": 0.8110267439773206,
+      "brier_reduction": 0.03459218155950398,
+      "candidate_probability": 0.966552878564678,
+      "cluster_hash": "6d2d24c7d30922b079252bf13a1c0586d64bcc9fcff0f2b6740c516ba88c97ab",
+      "fold": 0,
+      "label": 1,
+      "logloss_reduction": 0.17543497843236408,
+      "phase": "early",
+      "row_hash": "3efb280c4c93de5e0b4679b5e46b5c9fff22247409be46c70fc8c5d580ac1f98"
+    },
+    {
+      "baseline_probability": 0.8110267439773206,
+      "brier_reduction": 0.44277321850451623,
+      "candidate_probability": 0.4636713932753864,
+      "cluster_hash": "6d2d24c7d30922b079252bf13a1c0586d64bcc9fcff0f2b6740c516ba88c97ab",
+      "fold": 0,
+      "label": 0,
+      "logloss_reduction": 1.0431415429444892,
+      "phase": "early",
+      "row_hash": "730e66c413179e9326c3a7a2fb7aaf9bd701e89e30f36848a3b8d3e998a4457e"
+    },
+    {
+      "baseline_probability": 0.8110267439773206,
+      "brier_reduction": -0.04730655421510449,
+      "candidate_probability": 0.7118725183067092,
+      "cluster_hash": "6d2d24c7d30922b079252bf13a1c0586d64bcc9fcff0f2b6740c516ba88c97ab",
+      "fold": 0,
+      "label": 1,
+      "logloss_reduction": -0.13040218205681423,
+      "phase": "early",
+      "row_hash": "bae61143296bba39cf20a6094239e9f14bb71fcc791e8129e7e113b863d410d6"
+    },
+    {
+      "baseline_probability": 0.5705564107166777,
+      "brier_reduction": 0.15330910628450972,
+      "candidate_probability": 0.8236121033289612,
+      "cluster_hash": "6d2d24c7d30922b079252bf13a1c0586d64bcc9fcff0f2b6740c516ba88c97ab",
+      "fold": 0,
+      "label": 1,
+      "logloss_reduction": 0.3670876268383346,
+      "phase": "middle",
+      "row_hash": "1bfeba4506ea149e0fbcfae67bccc564cdc0bec0da1a87cf2736efe9f300fd7d"
+    },
+    {
+      "baseline_probability": 0.5705564107166777,
+      "brier_reduction": -0.672328477091706,
+      "candidate_probability": 0.9989309760446936,
+      "cluster_hash": "6d2d24c7d30922b079252bf13a1c0586d64bcc9fcff0f2b6740c516ba88c97ab",
+      "fold": 0,
+      "label": 0,
+      "logloss_reduction": -5.995744351492052,
+      "phase": "middle",
+      "row_hash": "f5d4c690e6e4444023b27798334137d0984051da58e1fea812fde1a665e3a0b8"
+    },
+    {
+      "baseline_probability": 0.5705564107166777,
+      "brier_reduction": 0.18415857961226664,
+      "candidate_probability": 0.9837760435073267,
+      "cluster_hash": "6d2d24c7d30922b079252bf13a1c0586d64bcc9fcff0f2b6740c516ba88c97ab",
+      "fold": 0,
+      "label": 1,
+      "logloss_reduction": 0.5447862292390776,
+      "phase": "middle",
+      "row_hash": "bffacc5e649a0ddfb1ce4d5127ad47fd75bb47fef222b346dad3fbe5fc62d707"
+    },
+    {
+      "baseline_probability": 0.5705564107166777,
+      "brier_reduction": 0.14196432372452078,
+      "candidate_probability": 0.7939478885038496,
+      "cluster_hash": "6d2d24c7d30922b079252bf13a1c0586d64bcc9fcff0f2b6740c516ba88c97ab",
+      "fold": 0,
+      "label": 1,
+      "logloss_reduction": 0.33040578363889866,
+      "phase": "middle",
+      "row_hash": "669851eb2eb91d8a01d2bc11672d33677f3bb195dbfbb1f1e5c3b778b6ae54db"
+    },
+    {
+      "baseline_probability": 0.8110267439773206,
+      "brier_reduction": 0.03198744635270073,
+      "candidate_probability": 0.9389799611675606,
+      "cluster_hash": "8a08d4618c03bba3159388142442935e15193f890966faa2d19e74998e5e222c",
+      "fold": 0,
+      "label": 1,
+      "logloss_reduction": 0.14649310825505518,
+      "phase": "early",
+      "row_hash": "f225d861bd2f9bfcabe0551ea8e7f57be8c57b191bfc88ffd519b2e0dbf7693d"
+    },
+    {
+      "baseline_probability": 0.7806056068952062,
+      "brier_reduction": 0.028438539388553778,
+      "candidate_probability": 0.8596598406112241,
+      "cluster_hash": "4ac49b4b2637a3ba317757ceeb0abb3d117a876962836003c758c4fe754b6dbc",
+      "fold": 1,
+      "label": 1,
+      "logloss_reduction": 0.0964667393076108,
+      "phase": "early",
+      "row_hash": "e52e87520837777bc51d239a3a40dfa9dae2e214fdaafe4a0f657689c72c05b9"
+    },
+    {
+      "baseline_probability": 0.7806056068952062,
+      "brier_reduction": 0.0005734533748229381,
+      "candidate_probability": 0.7819164234725644,
+      "cluster_hash": "4ac49b4b2637a3ba317757ceeb0abb3d117a876962836003c758c4fe754b6dbc",
+      "fold": 1,
+      "label": 1,
+      "logloss_reduction": 0.0016778219562828545,
+      "phase": "early",
+      "row_hash": "ea77e7388949bef9a0ccdd9152b92751182fc2419ce646c2b5f0e114381d272f"
+    },
+    {
+      "baseline_probability": 0.588452337934473,
+      "brier_reduction": 0.1514149035462215,
+      "candidate_probability": 0.8659978559672284,
+      "cluster_hash": "4ac49b4b2637a3ba317757ceeb0abb3d117a876962836003c758c4fe754b6dbc",
+      "fold": 1,
+      "label": 1,
+      "logloss_reduction": 0.3863864984167267,
+      "phase": "middle",
+      "row_hash": "72a3dd29af08ae7eccdc8c320da4b0428debef24e1db461c5948c707cea4de85"
+    },
+    {
+      "baseline_probability": 0.7806056068952062,
+      "brier_reduction": 0.14650048790131343,
+      "candidate_probability": 0.6803268520460733,
+      "cluster_hash": "6dc95bea364c3d375d6fc94aa9bfd725e2f5994b34ec965aa9adeb8e176ffb52",
+      "fold": 1,
+      "label": 0,
+      "logloss_reduction": 0.37642806922218686,
+      "phase": "early",
+      "row_hash": "a98c4e2723958bd4e0de07c3c4e6389c33d132fb2fca4b1140c6bd8c8721e52e"
+    },
+    {
+      "baseline_probability": 0.588452337934473,
+      "brier_reduction": -0.10770140527719221,
+      "candidate_probability": 0.47362286958038025,
+      "cluster_hash": "6dc95bea364c3d375d6fc94aa9bfd725e2f5994b34ec965aa9adeb8e176ffb52",
+      "fold": 1,
+      "label": 1,
+      "logloss_reduction": -0.2170845631403705,
+      "phase": "middle",
+      "row_hash": "7554586884fcea180bb9f665d94e544fff29e1f56dc0262dc84f78065c0f11d2"
+    },
+    {
+      "baseline_probability": 0.7806056068952062,
+      "brier_reduction": 0.04776354022461922,
+      "candidate_probability": 0.9807552734183731,
+      "cluster_hash": "6dc95bea364c3d375d6fc94aa9bfd725e2f5994b34ec965aa9adeb8e176ffb52",
+      "fold": 1,
+      "label": 1,
+      "logloss_reduction": 0.228252924476696,
+      "phase": "early",
+      "row_hash": "eb04e14591d9f355171c5cf4a810474ab7a7b50ed5d39af1626683fa4fbd6105"
+    },
+    {
+      "baseline_probability": 0.7806056068952062,
+      "brier_reduction": 0.0369901576050864,
+      "candidate_probability": 0.8944360756662846,
+      "cluster_hash": "6dc95bea364c3d375d6fc94aa9bfd725e2f5994b34ec965aa9adeb8e176ffb52",
+      "fold": 1,
+      "label": 1,
+      "logloss_reduction": 0.13612339911200205,
+      "phase": "early",
+      "row_hash": "9a630954a03a19464caeb424cfbde74e3b42bc7bca4c4986c222d7c5b419c42e"
+    },
+    {
+      "baseline_probability": 0.588452337934473,
+      "brier_reduction": 0.14281179865930782,
+      "candidate_probability": 0.8370285930222932,
+      "cluster_hash": "6dc95bea364c3d375d6fc94aa9bfd725e2f5994b34ec965aa9adeb8e176ffb52",
+      "fold": 1,
+      "label": 1,
+      "logloss_reduction": 0.3523622968687241,
+      "phase": "middle",
+      "row_hash": "47be2a1edc43ccf900e787431b4bc5a8fe66972facd3caed0006767869b00bf9"
+    },
+    {
+      "baseline_probability": 0.588452337934473,
+      "brier_reduction": 0.23752620495104249,
+      "candidate_probability": 0.3297725717361964,
+      "cluster_hash": "979ab164650aaaeed93e006cc9437db02e2d0faca9695379b525552838ddda65",
+      "fold": 1,
+      "label": 0,
+      "logloss_reduction": 0.4876922613568692,
+      "phase": "middle",
+      "row_hash": "ab5ac0d839719ccba9be823aac8c8e72dc404224cf730c9e7784e28fd0106fd5"
+    },
+    {
+      "baseline_probability": 0.588452337934473,
+      "brier_reduction": 0.1803521195550982,
+      "candidate_probability": 0.40733774004559054,
+      "cluster_hash": "979ab164650aaaeed93e006cc9437db02e2d0faca9695379b525552838ddda65",
+      "fold": 1,
+      "label": 0,
+      "logloss_reduction": 0.36469985338106714,
+      "phase": "middle",
+      "row_hash": "34d130dae2510427674ead0b102ac8ecb30c3085ee1f779501c08d46f2e90015"
+    },
+    {
+      "baseline_probability": 0.7806056068952062,
+      "brier_reduction": 0.031209233621647566,
+      "candidate_probability": 0.8699051649596602,
+      "cluster_hash": "979ab164650aaaeed93e006cc9437db02e2d0faca9695379b525552838ddda65",
+      "fold": 1,
+      "label": 1,
+      "logloss_reduction": 0.10831416239089853,
+      "phase": "early",
+      "row_hash": "0d5457d8d16365aa8036c5f727e90ac9bdc2fbe2a078c0a2b734cf2aba2e14e5"
+    },
+    {
+      "baseline_probability": 0.588452337934473,
+      "brier_reduction": -0.3292481870203577,
+      "candidate_probability": 0.8219028781072037,
+      "cluster_hash": "979ab164650aaaeed93e006cc9437db02e2d0faca9695379b525552838ddda65",
+      "fold": 1,
+      "label": 0,
+      "logloss_reduction": -0.8375958084973874,
+      "phase": "middle",
+      "row_hash": "914ba00bace3cd5b6aad0f030adebb1c9bbc729f0f4fef67809bf5eb65a3381e"
+    },
+    {
+      "baseline_probability": 0.588452337934473,
+      "brier_reduction": -0.07525505243204927,
+      "candidate_probability": 0.5054026581312325,
+      "cluster_hash": "979ab164650aaaeed93e006cc9437db02e2d0faca9695379b525552838ddda65",
+      "fold": 1,
+      "label": 1,
+      "logloss_reduction": -0.15214047995366708,
+      "phase": "middle",
+      "row_hash": "b028dab5367a1baab6583328ae7676b0d481a71ec45dc41cd00c313e4a36d14f"
+    },
+    {
+      "baseline_probability": 0.7806056068952062,
+      "brier_reduction": -0.07991057903359775,
+      "candidate_probability": 0.6421669680431689,
+      "cluster_hash": "b633df0a0bbfd96fd612d76737356603ee0ece5e3dfd27328f434bd0189ed471",
+      "fold": 1,
+      "label": 1,
+      "logloss_reduction": -0.19522169281271298,
+      "phase": "early",
+      "row_hash": "cf61a7caaeb52583b4d70f6d7777b6c5e39222f500c159c959808a9dfc64302b"
+    },
+    {
+      "baseline_probability": 0.588452337934473,
+      "brier_reduction": 0.001918582544268882,
+      "candidate_probability": 0.5907899126275938,
+      "cluster_hash": "b633df0a0bbfd96fd612d76737356603ee0ece5e3dfd27328f434bd0189ed471",
+      "fold": 1,
+      "label": 1,
+      "logloss_reduction": 0.003964542067179111,
+      "phase": "middle",
+      "row_hash": "49aa3d87007bcf49528824f3b0f371ea0ef7a041e02d37b96196ea09a9c28e6c"
+    },
+    {
+      "baseline_probability": 0.7806056068952062,
+      "brier_reduction": 0.03547670122023754,
+      "candidate_probability": 0.8874957844986098,
+      "cluster_hash": "abbb74dacb1c0513da47c2064d10711c2b2a6719c63a6f23390b46beff566225",
+      "fold": 1,
+      "label": 1,
+      "logloss_reduction": 0.12833373395489528,
+      "phase": "early",
+      "row_hash": "446b24deb1af55e0b9b9483e067a5c2639d442f59daa51ebd35d09fdce8d8e61"
+    },
+    {
+      "baseline_probability": 0.588452337934473,
+      "brier_reduction": 0.10934549963351309,
+      "candidate_probability": 0.7549980030324486,
+      "cluster_hash": "abbb74dacb1c0513da47c2064d10711c2b2a6719c63a6f23390b46beff566225",
+      "fold": 1,
+      "label": 1,
+      "logloss_reduction": 0.24921916990116844,
+      "phase": "middle",
+      "row_hash": "8859b204309214bf09fb137b430c14127688b9c494c11eef4c95104f3e7390a9"
+    },
+    {
+      "baseline_probability": 0.588452337934473,
+      "brier_reduction": 0.08720521188187125,
+      "candidate_probability": 0.7133534122482357,
+      "cluster_hash": "abbb74dacb1c0513da47c2064d10711c2b2a6719c63a6f23390b46beff566225",
+      "fold": 1,
+      "label": 1,
+      "logloss_reduction": 0.19248103260896104,
+      "phase": "middle",
+      "row_hash": "361cfaefa07d35680c2dbb009b96358cf2161e42183488e8c4e8c5a6d1075d03"
+    },
+    {
+      "baseline_probability": 0.7806056068952062,
+      "brier_reduction": 0.04608595450980608,
+      "candidate_probability": 0.954745771291351,
+      "cluster_hash": "9e6015a57a30350ecd958250a4ded84ec21cbb20a958bdb64b3943bc9e00ea37",
+      "fold": 1,
+      "label": 1,
+      "logloss_reduction": 0.20137505944651443,
+      "phase": "early",
+      "row_hash": "6b5447235b9fa07c852b68fff6457c1819725031872df2106b3c92d3a8cfb0a4"
+    },
+    {
+      "baseline_probability": 0.7806056068952062,
+      "brier_reduction": 0.02652075605830297,
+      "candidate_probability": 0.8529859065683911,
+      "cluster_hash": "9e6015a57a30350ecd958250a4ded84ec21cbb20a958bdb64b3943bc9e00ea37",
+      "fold": 1,
+      "label": 1,
+      "logloss_reduction": 0.08867298763836387,
+      "phase": "early",
+      "row_hash": "8324f32029a8476f1be384d579aed1da85443c690a1d736ff331640b42fc119f"
+    },
+    {
+      "baseline_probability": 0.7806056068952062,
+      "brier_reduction": 0.048132907723404714,
+      "candidate_probability": 0.9990040068192599,
+      "cluster_hash": "9e6015a57a30350ecd958250a4ded84ec21cbb20a958bdb64b3943bc9e00ea37",
+      "fold": 1,
+      "label": 1,
+      "logloss_reduction": 0.24668875194792664,
+      "phase": "early",
+      "row_hash": "7c1d9910bb91b306d1f58377d51a8752f28aa3cb6290ca986008c4c1b3b27efa"
+    },
+    {
+      "baseline_probability": 0.7806056068952062,
+      "brier_reduction": 0.025627944972417792,
+      "candidate_probability": 0.8499801521351158,
+      "cluster_hash": "8dc278344bb72f59efe1befb74ec8d2103b57a842dfc6f545a1f9901460fcef7",
+      "fold": 1,
+      "label": 1,
+      "logloss_reduction": 0.08514296125978754,
+      "phase": "early",
+      "row_hash": "56a634273d331180b77f7531514b902dbb4eeb5e182abb2e65ca9fc50c66ef0e"
+    },
+    {
+      "baseline_probability": 0.588452337934473,
+      "brier_reduction": 0.17419012625484112,
+      "candidate_probability": 0.41483252978244867,
+      "cluster_hash": "8dc278344bb72f59efe1befb74ec8d2103b57a842dfc6f545a1f9901460fcef7",
+      "fold": 1,
+      "label": 0,
+      "logloss_reduction": 0.35197324153994414,
+      "phase": "middle",
+      "row_hash": "863522823297702b726163d85a529b5765bdb2051adf93775e6c3b18b031ece3"
+    },
+    {
+      "baseline_probability": 0.588452337934473,
+      "brier_reduction": 0.11951325419818834,
+      "candidate_probability": 0.47619628287331156,
+      "cluster_hash": "8dc278344bb72f59efe1befb74ec8d2103b57a842dfc6f545a1f9901460fcef7",
+      "fold": 1,
+      "label": 0,
+      "logloss_reduction": 0.24119218991070612,
+      "phase": "middle",
+      "row_hash": "57d6da52329b616fa2210be957bf53c9f1ffc423ab599ad3b05504c5ad126746"
+    },
+    {
+      "baseline_probability": 0.7806056068952062,
+      "brier_reduction": 0.044471721357750425,
+      "candidate_probability": 0.9394840651723005,
+      "cluster_hash": "8dc278344bb72f59efe1befb74ec8d2103b57a842dfc6f545a1f9901460fcef7",
+      "fold": 1,
+      "label": 1,
+      "logloss_reduction": 0.185260820220856,
+      "phase": "early",
+      "row_hash": "adc82ea20e864569284aee19556ed2500453e3a73119334eabe0ecdee96cfff4"
+    },
+    {
+      "baseline_probability": 0.588452337934473,
+      "brier_reduction": 0.10210529529185598,
+      "candidate_probability": 0.7406427505163097,
+      "cluster_hash": "8dc278344bb72f59efe1befb74ec8d2103b57a842dfc6f545a1f9901460fcef7",
+      "fold": 1,
+      "label": 1,
+      "logloss_reduction": 0.23002245662392223,
+      "phase": "middle",
+      "row_hash": "d3b4e3cdc6fb141ea725c0f1144a3891b5d417bbf3994c5453ec6307da7464d3"
+    },
+    {
+      "baseline_probability": 0.588452337934473,
+      "brier_reduction": 0.15222037292892895,
+      "candidate_probability": 0.869037771771124,
+      "cluster_hash": "8dc278344bb72f59efe1befb74ec8d2103b57a842dfc6f545a1f9901460fcef7",
+      "fold": 1,
+      "label": 1,
+      "logloss_reduction": 0.3898906557561138,
+      "phase": "middle",
+      "row_hash": "b07fcdac56dcbeecf9fe66f0e3fcf22627dbf236c88ad0b78fd1cf9677a36d78"
+    },
+    {
+      "baseline_probability": 0.7806056068952062,
+      "brier_reduction": 0.047906846427784894,
+      "candidate_probability": 0.9849317121730471,
+      "cluster_hash": "66a7b04cdd44650313c48b3e2a398166ab8623c1269364144105009c34592fb2",
+      "fold": 1,
+      "label": 1,
+      "logloss_reduction": 0.23250227350303687,
+      "phase": "early",
+      "row_hash": "5ac69fe31c38430b642737e0d01e9f62868be75cc0e30f340622486ba4e874b3"
+    },
+    {
+      "baseline_probability": 0.7806056068952062,
+      "brier_reduction": 0.042972844706993085,
+      "candidate_probability": 0.9281595168527681,
+      "cluster_hash": "66a7b04cdd44650313c48b3e2a398166ab8623c1269364144105009c34592fb2",
+      "fold": 1,
+      "label": 1,
+      "logloss_reduction": 0.17313357365190096,
+      "phase": "early",
+      "row_hash": "d62d1c5d625879372075ec1612d00ea27cf96723410e4b2fab8aad44e26344b8"
+    },
+    {
+      "baseline_probability": 0.7806056068952062,
+      "brier_reduction": 0.023351208959326113,
+      "candidate_probability": 0.8425748089837758,
+      "cluster_hash": "66a7b04cdd44650313c48b3e2a398166ab8623c1269364144105009c34592fb2",
+      "fold": 1,
+      "label": 1,
+      "logloss_reduction": 0.07639241480790995,
+      "phase": "early",
+      "row_hash": "e968de5965af5a5e632574b4759d9ae6a9f00658f3c5b4e450d931b5113fc159"
+    },
+    {
+      "baseline_probability": 0.588452337934473,
+      "brier_reduction": 0.1353949575429751,
+      "candidate_probability": 0.815672789288651,
+      "cluster_hash": "66a7b04cdd44650313c48b3e2a398166ab8623c1269364144105009c34592fb2",
+      "fold": 1,
+      "label": 1,
+      "logloss_reduction": 0.32651734667167276,
+      "phase": "middle",
+      "row_hash": "1f831d32adbad6f2d92886bdfa58c3dbd1154e8ad831ab6c7d5d3b86bcd2e6f8"
+    },
+    {
+      "baseline_probability": 0.7975853439446919,
+      "brier_reduction": -0.054264345997968415,
+      "candidate_probability": 0.6913966316062686,
+      "cluster_hash": "39af66035f01c741d830493c64deb28a42291f3cb01374c3db1f802828e0c0f8",
+      "fold": 2,
+      "label": 1,
+      "logloss_reduction": -0.142875187653569,
+      "phase": "early",
+      "row_hash": "15cc1857f6f5fe69b1e691771adf0c9d4953f912432a936df15d1426e1b6b98e"
+    },
+    {
+      "baseline_probability": 0.7975853439446919,
+      "brier_reduction": -0.09652196435695004,
+      "candidate_probability": 0.8559581445563343,
+      "cluster_hash": "39af66035f01c741d830493c64deb28a42291f3cb01374c3db1f802828e0c0f8",
+      "fold": 2,
+      "label": 0,
+      "logloss_reduction": -0.3402144259872053,
+      "phase": "early",
+      "row_hash": "b6d9bf0b64eeaf0b1832e05d2b97a31873c0b6ae4b35a415dfde814503df31c6"
+    },
+    {
+      "baseline_probability": 0.6003684903186749,
+      "brier_reduction": 0.14969656558933328,
+      "candidate_probability": 0.8999561199230969,
+      "cluster_hash": "39af66035f01c741d830493c64deb28a42291f3cb01374c3db1f802828e0c0f8",
+      "fold": 2,
+      "label": 1,
+      "logloss_reduction": 0.40480238926069895,
+      "phase": "middle",
+      "row_hash": "f1b032a381ab6a62d56304676651d3b3008ecc0ca57a8831ebd8fa117a4e4e89"
+    },
+    {
+      "baseline_probability": 0.7975853439446919,
+      "brier_reduction": 0.03751945350173396,
+      "candidate_probability": 0.9412442387143635,
+      "cluster_hash": "6866fe1569b3fbec58b3dbe02be4ce2458dd6e9a90e131796a2fb36f783627d5",
+      "fold": 2,
+      "label": 1,
+      "logloss_reduction": 0.16561381492349278,
+      "phase": "early",
+      "row_hash": "61b79b44f054fe7741a7994c46b154a01df345ff96fb2f4ebbabf0cff2e81dbb"
+    },
+    {
+      "baseline_probability": 0.7975853439446919,
+      "brier_reduction": -0.06837195958142966,
+      "candidate_probability": 0.6693284823765157,
+      "cluster_hash": "ad2f9a95d1f35c2bc01785cd231cfdc235ce26a0e8a9e735cf0add95b4c4c401",
+      "fold": 2,
+      "label": 1,
+      "logloss_reduction": -0.17531389861228086,
+      "phase": "early",
+      "row_hash": "2d7fc19877bed443253a310774b5e8f135007936ee820ce9a2b15963cd5f6f64"
+    },
+    {
+      "baseline_probability": 0.7975853439446919,
+      "brier_reduction": 0.04089901395929568,
+      "candidate_probability": 0.99147480048955,
+      "cluster_hash": "ad2f9a95d1f35c2bc01785cd231cfdc235ce26a0e8a9e735cf0add95b4c4c401",
+      "fold": 2,
+      "label": 1,
+      "logloss_reduction": 0.21760468881022507,
+      "phase": "early",
+      "row_hash": "05ae4075a141a441670a07374c8f9ced2eab492e8ec09e8ac8d9120728afe7a1"
+    },
+    {
+      "baseline_probability": 0.7975853439446919,
+      "brier_reduction": 0.040612416448234254,
+      "candidate_probability": 0.9810454085310601,
+      "cluster_hash": "f1213a8d61c94c13a264704e22f1a6db839036aa43442947e7240010682e7adf",
+      "fold": 2,
+      "label": 1,
+      "logloss_reduction": 0.20702990321314255,
+      "phase": "early",
+      "row_hash": "03930bbdb7f5c640ec034f2b91cc5426299d80648961a6b5cd8359eac93ca28f"
+    },
+    {
+      "baseline_probability": 0.7975853439446919,
+      "brier_reduction": 0.0409500511613685,
+      "candidate_probability": 0.9953479225479192,
+      "cluster_hash": "f1213a8d61c94c13a264704e22f1a6db839036aa43442947e7240010682e7adf",
+      "fold": 2,
+      "label": 1,
+      "logloss_reduction": 0.22150350365631835,
+      "phase": "early",
+      "row_hash": "0f07071e1519395cb050711723fe5c326199f578e247b7118e09e60dc5b17ba5"
+    },
+    {
+      "baseline_probability": 0.7975853439446919,
+      "brier_reduction": 0.03686569934108757,
+      "candidate_probability": 0.93592197221433,
+      "cluster_hash": "f1213a8d61c94c13a264704e22f1a6db839036aa43442947e7240010682e7adf",
+      "fold": 2,
+      "label": 1,
+      "logloss_reduction": 0.15994326669974093,
+      "phase": "early",
+      "row_hash": "3496af600ea3a2644acd57e78c6b83e38428bc1308085e6f111212febce6e47f"
+    },
+    {
+      "baseline_probability": 0.7975853439446919,
+      "brier_reduction": 0.002488781029300391,
+      "candidate_probability": 0.7960236176433914,
+      "cluster_hash": "fcd8aaeaef7419b6faf5285ded3586e1e99db79f48f7a4e0805ec049261a3131",
+      "fold": 2,
+      "label": 0,
+      "logloss_reduction": 0.007685868248119787,
+      "phase": "early",
+      "row_hash": "69e5cad1db3436e4a29870e69df2f150f547f74cd2d76528d6b2464a085c8a48"
+    },
+    {
+      "baseline_probability": 0.7975853439446919,
+      "brier_reduction": 0.017625155695883233,
+      "candidate_probability": 0.8472042628536207,
+      "cluster_hash": "af963532e3e9cec3dd3e91757626a3e8abd9c83bce056979fed91c03928a1257",
+      "fold": 2,
+      "label": 1,
+      "logloss_reduction": 0.060352982687362694,
+      "phase": "early",
+      "row_hash": "b588dc663a6058013826e0280feac22ef16da3c656c0bfb87a2ea5dba2ccc112"
+    },
+    {
+      "baseline_probability": 0.7975853439446919,
+      "brier_reduction": 0.04094974555191478,
+      "candidate_probability": 0.9953151911379562,
+      "cluster_hash": "af963532e3e9cec3dd3e91757626a3e8abd9c83bce056979fed91c03928a1257",
+      "fold": 2,
+      "label": 1,
+      "logloss_reduction": 0.22147061872491947,
+      "phase": "early",
+      "row_hash": "437751696740f723ff3ee6b555e4066249b9353d62690d3b48a53edb010db32e"
+    },
+    {
+      "baseline_probability": 0.7975853439446919,
+      "brier_reduction": -0.24435801543635052,
+      "candidate_probability": 0.465837376427048,
+      "cluster_hash": "af963532e3e9cec3dd3e91757626a3e8abd9c83bce056979fed91c03928a1257",
+      "fold": 2,
+      "label": 1,
+      "logloss_reduction": -0.5377522476896597,
+      "phase": "early",
+      "row_hash": "92d7eb9089970d6ae833d0d23c35cb1326bb9affe174a20120181583cdbb2d47"
+    },
+    {
+      "baseline_probability": 0.7975853439446919,
+      "brier_reduction": 0.040738303555123194,
+      "candidate_probability": 0.984722911571066,
+      "cluster_hash": "91cbaa91c0fec9b8b01cd75bdb4f44485c32bc07687ecffc3f7c900ab6eb4b9b",
+      "fold": 2,
+      "label": 1,
+      "logloss_reduction": 0.21077145026379493,
+      "phase": "early",
+      "row_hash": "df22da78a7c76d2ab17b6c43583fe75980eb6cc6e20c2051b1fb450f1feed287"
+    },
+    {
+      "baseline_probability": 0.6003684903186749,
+      "brier_reduction": 0.10195777186100143,
+      "candidate_probability": 0.7596927556872793,
+      "cluster_hash": "91cbaa91c0fec9b8b01cd75bdb4f44485c32bc07687ecffc3f7c900ab6eb4b9b",
+      "fold": 2,
+      "label": 1,
+      "logloss_reduction": 0.23537046547516133,
+      "phase": "middle",
+      "row_hash": "3f162ac14b7bfe0901714f48a7ea01e235266d712da9fbf02f6dc1a157ee4330"
+    },
+    {
+      "baseline_probability": 0.6003684903186749,
+      "brier_reduction": 0.09673346103607056,
+      "candidate_probability": 0.5135259128140023,
+      "cluster_hash": "91cbaa91c0fec9b8b01cd75bdb4f44485c32bc07687ecffc3f7c900ab6eb4b9b",
+      "fold": 2,
+      "label": 0,
+      "logloss_reduction": 0.1966407397362332,
+      "phase": "middle",
+      "row_hash": "6c5fadd763b6ecd2f346d53891b17f87b467b2553de1c031ce878becd3e2747e"
+    },
+    {
+      "baseline_probability": 0.7975853439446919,
+      "brier_reduction": -0.02793390038509138,
+      "candidate_probability": 0.7375012507247319,
+      "cluster_hash": "91cbaa91c0fec9b8b01cd75bdb4f44485c32bc07687ecffc3f7c900ab6eb4b9b",
+      "fold": 2,
+      "label": 1,
+      "logloss_reduction": -0.07832105917360493,
+      "phase": "early",
+      "row_hash": "37cec429b80d69c34d2d87a0b6eb1c40d9b4ed87d5c947b7c1df426e1128e65e"
+    },
+    {
+      "baseline_probability": 0.7975853439446919,
+      "brier_reduction": 0.3168177915494947,
+      "candidate_probability": 0.5650881252741716,
+      "cluster_hash": "91cbaa91c0fec9b8b01cd75bdb4f44485c32bc07687ecffc3f7c900ab6eb4b9b",
+      "fold": 2,
+      "label": 0,
+      "logloss_reduction": 0.764825077595832,
+      "phase": "early",
+      "row_hash": "6b7e09a3a3f6d30e4c9c681624f51ec194adf1bd0ae8fb256efbb31da7528462"
+    },
+    {
+      "baseline_probability": 0.7975853439446919,
+      "brier_reduction": 0.006377058880091213,
+      "candidate_probability": 0.8140036717945823,
+      "cluster_hash": "91cbaa91c0fec9b8b01cd75bdb4f44485c32bc07687ecffc3f7c900ab6eb4b9b",
+      "fold": 2,
+      "label": 1,
+      "logloss_reduction": 0.02037603351243847,
+      "phase": "early",
+      "row_hash": "963653c35572d5be79b35552975cde30ba0bed9bebf0af4cc2b20d117d56cbae"
+    },
+    {
+      "baseline_probability": 0.7975853439446919,
+      "brier_reduction": 0.03568347453654828,
+      "candidate_probability": 0.9272798621464426,
+      "cluster_hash": "49f59d81e94397193e987ea73b1acebb073e382e82df5aa110a8dabe83abcf25",
+      "fold": 2,
+      "label": 1,
+      "logloss_reduction": 0.15066657763196006,
+      "phase": "early",
+      "row_hash": "0542766a302328876ae8c4f0a02bafeb56a1dd183d466979acee432b426e501a"
+    },
+    {
+      "baseline_probability": 0.6003684903186749,
+      "brier_reduction": 0.03857700042132545,
+      "candidate_probability": 0.6519650260263351,
+      "cluster_hash": "49f59d81e94397193e987ea73b1acebb073e382e82df5aa110a8dabe83abcf25",
+      "fold": 2,
+      "label": 1,
+      "logloss_reduction": 0.08244730219000296,
+      "phase": "middle",
+      "row_hash": "58546490213f17634b37fc8076aad5536aebda949ffdef7198d9ded247d29e9d"
+    },
+    {
+      "baseline_probability": 0.7975853439446919,
+      "brier_reduction": -0.01919353127860362,
+      "candidate_probability": 0.7547139949679308,
+      "cluster_hash": "49f59d81e94397193e987ea73b1acebb073e382e82df5aa110a8dabe83abcf25",
+      "fold": 2,
+      "label": 1,
+      "logloss_reduction": -0.055249980415451205,
+      "phase": "early",
+      "row_hash": "ba2c5a4260b42aa1b2094b5255c6ca5efa8d68f6b7d8e493f25e023fa43e99db"
+    },
+    {
+      "baseline_probability": 0.6877142713805647,
+      "brier_reduction": -0.06578001589581228,
+      "candidate_probability": 0.7339829255209642,
+      "cluster_hash": "597c49ae026cbff16b8f784323d0bf3eb47140a5a06ea83de0bd09639e695a9b",
+      "fold": 3,
+      "label": 0,
+      "logloss_reduction": -0.16035806908811545,
+      "phase": "middle",
+      "row_hash": "c2824239ef0b75625277abc66bf7b7040dabe5c671425782a9e669c7669b9f78"
+    },
+    {
+      "baseline_probability": 0.6877142713805647,
+      "brier_reduction": -0.08111781143157,
+      "candidate_probability": 0.577341523531183,
+      "cluster_hash": "597c49ae026cbff16b8f784323d0bf3eb47140a5a06ea83de0bd09639e695a9b",
+      "fold": 3,
+      "label": 1,
+      "logloss_reduction": -0.17493946183656878,
+      "phase": "middle",
+      "row_hash": "83c06723ae28246f0ddf68314d9c58a7328402edee01fea69e1c9cda7d089757"
+    },
+    {
+      "baseline_probability": 0.8429013675404388,
+      "brier_reduction": 0.01568991277777124,
+      "candidate_probability": 0.9051840332913645,
+      "cluster_hash": "597c49ae026cbff16b8f784323d0bf3eb47140a5a06ea83de0bd09639e695a9b",
+      "fold": 3,
+      "label": 1,
+      "logloss_reduction": 0.07128832530470677,
+      "phase": "early",
+      "row_hash": "64a555c8445f0a66d57d89e3833b3d68d3d993688c09108f8647a6a2ed6360e1"
+    },
+    {
+      "baseline_probability": 0.8429013675404388,
+      "brier_reduction": 0.2913099741456952,
+      "candidate_probability": 0.6474355112718537,
+      "cluster_hash": "1fae801d83392f76c4a9d53f190d43ec40620cbc61e78bef2a0845b81dbaf1ae",
+      "fold": 3,
+      "label": 0,
+      "logloss_reduction": 0.8083597119465644,
+      "phase": "early",
+      "row_hash": "73f4f5e377eac30ed967522750b968ab02e44170f2a7bee99a1baab3ce394793"
+    },
+    {
+      "baseline_probability": 0.8429013675404388,
+      "brier_reduction": -0.24978595443244367,
+      "candidate_probability": 0.47610503461752185,
+      "cluster_hash": "1fae801d83392f76c4a9d53f190d43ec40620cbc61e78bef2a0845b81dbaf1ae",
+      "fold": 3,
+      "label": 1,
+      "logloss_reduction": -0.5712114585746783,
+      "phase": "early",
+      "row_hash": "90314bedb07e346a85146ce1bee2dce2335477caae72c838e281eedef615e7a1"
+    },
+    {
+      "baseline_probability": 0.8429013675404388,
+      "brier_reduction": 0.02467776079577359,
+      "candidate_probability": 0.998510193002191,
+      "cluster_hash": "1fae801d83392f76c4a9d53f190d43ec40620cbc61e78bef2a0845b81dbaf1ae",
+      "fold": 3,
+      "label": 1,
+      "logloss_reduction": 0.16941441169319887,
+      "phase": "early",
+      "row_hash": "69346c1c276af976a2aa30f97e8100e305497d74a44ce6aff1ce6a48cccbafc2"
+    },
+    {
+      "baseline_probability": 0.8429013675404388,
+      "brier_reduction": 0.02440946930208038,
+      "candidate_probability": 0.9835527808251995,
+      "cluster_hash": "1fae801d83392f76c4a9d53f190d43ec40620cbc61e78bef2a0845b81dbaf1ae",
+      "fold": 3,
+      "label": 1,
+      "logloss_reduction": 0.15432135328336954,
+      "phase": "early",
+      "row_hash": "5b2714f8031bc512095352919fca5743a4cca443d4e686194707623644d85e5a"
+    },
+    {
+      "baseline_probability": 0.8429013675404388,
+      "brier_reduction": 0.007429628526209306,
+      "candidate_probability": 0.8686594053825893,
+      "cluster_hash": "1fae801d83392f76c4a9d53f190d43ec40620cbc61e78bef2a0845b81dbaf1ae",
+      "fold": 3,
+      "label": 1,
+      "logloss_reduction": 0.03010116044207306,
+      "phase": "early",
+      "row_hash": "04887520f63981e83884a2ffd58ceaa3bb67935f0140917e6907cadcfae7d2d1"
+    },
+    {
+      "baseline_probability": 0.8429013675404388,
+      "brier_reduction": 0.024670504970040585,
+      "candidate_probability": 0.9969217942525355,
+      "cluster_hash": "15a155bb276d8753675b333cc5b1a61caaad484f2f04dc3e0fe8bff0f518b4cc",
+      "fold": 3,
+      "label": 1,
+      "logloss_reduction": 0.16782237638927053,
+      "phase": "early",
+      "row_hash": "e7d90d2fb497be6c6b86c6eb60cff37da51b20bfda85dda6f0f49261cbe5e0c3"
+    },
+    {
+      "baseline_probability": 0.8429013675404388,
+      "brier_reduction": 0.01776080008420508,
+      "candidate_probability": 0.91681839003446,
+      "cluster_hash": "15a155bb276d8753675b333cc5b1a61caaad484f2f04dc3e0fe8bff0f518b4cc",
+      "fold": 3,
+      "label": 1,
+      "logloss_reduction": 0.08405945527217853,
+      "phase": "early",
+      "row_hash": "315d82a3c69bbfc2065658038adadc26b7801e2676cd9f6fae7bda7d649f51d6"
+    },
+    {
+      "baseline_probability": 0.8429013675404388,
+      "brier_reduction": 0.5128244559476659,
+      "candidate_probability": 0.4445877410071896,
+      "cluster_hash": "15a155bb276d8753675b333cc5b1a61caaad484f2f04dc3e0fe8bff0f518b4cc",
+      "fold": 3,
+      "label": 0,
+      "logloss_reduction": 1.2628368066768716,
+      "phase": "early",
+      "row_hash": "0a7e2ffd93fc48af34bf580cda9b1d0d9b7a860142fd2187da405e95d720466a"
+    },
+    {
+      "baseline_probability": 0.8429013675404388,
+      "brier_reduction": 0.7067760131127774,
+      "candidate_probability": 0.06088269285079688,
+      "cluster_hash": "15a155bb276d8753675b333cc5b1a61caaad484f2f04dc3e0fe8bff0f518b4cc",
+      "fold": 3,
+      "label": 0,
+      "logloss_reduction": 1.788066558827315,
+      "phase": "early",
+      "row_hash": "3f39e4d57b4492532f7a530f65fd2a9f85853f2c7f2df11ba775f9568787b4bc"
+    },
+    {
+      "baseline_probability": 0.8429013675404388,
+      "brier_reduction": 0.7079192450812165,
+      "candidate_probability": 0.05063072506221244,
+      "cluster_hash": "15a155bb276d8753675b333cc5b1a61caaad484f2f04dc3e0fe8bff0f518b4cc",
+      "fold": 3,
+      "label": 0,
+      "logloss_reduction": 1.798924002663686,
+      "phase": "early",
+      "row_hash": "b571481ed0b3069f57002b971fd54e86c12ac38c430a0a675e9b934626ee8d7b"
+    },
+    {
+      "baseline_probability": 0.6877142713805647,
+      "brier_reduction": 0.4729501294516982,
+      "candidate_probability": 0.0008885993488838795,
+      "cluster_hash": "15a155bb276d8753675b333cc5b1a61caaad484f2f04dc3e0fe8bff0f518b4cc",
+      "fold": 3,
+      "label": 0,
+      "logloss_reduction": 1.1629477190142634,
+      "phase": "middle",
+      "row_hash": "552e26df6b71215eba9493adb808c17c25bc43e073ef42a3067cfadf27e9ca72"
+    },
+    {
+      "baseline_probability": 0.6877142713805647,
+      "brier_reduction": 0.4729509155037366,
+      "candidate_probability": 5.963861513646501e-05,
+      "cluster_hash": "15a155bb276d8753675b333cc5b1a61caaad484f2f04dc3e0fe8bff0f518b4cc",
+      "fold": 3,
+      "label": 0,
+      "logloss_reduction": 1.1637770730079973,
+      "phase": "middle",
+      "row_hash": "0d89bef72b98d29d998ab356f0329c0f12e73d51081769b2c0525bcb8250c6e5"
+    },
+    {
+      "baseline_probability": 0.8429013675404388,
+      "brier_reduction": 0.011135526260426085,
+      "candidate_probability": 0.8836193570208593,
+      "cluster_hash": "88b779df26991bcc07c04707a5f45f63c66183a9d7e49c6b93d574d9c5d8ebab",
+      "fold": 3,
+      "label": 1,
+      "logloss_reduction": 0.04717642887586526,
+      "phase": "early",
+      "row_hash": "0986407a68a8749c01832cb3cd2301d8ccecca7b3b857d4de24f3f4074639f38"
+    },
+    {
+      "baseline_probability": 0.8429013675404388,
+      "brier_reduction": -0.0028692062208351965,
+      "candidate_probability": 0.8446016348684018,
+      "cluster_hash": "88b779df26991bcc07c04707a5f45f63c66183a9d7e49c6b93d574d9c5d8ebab",
+      "fold": 3,
+      "label": 0,
+      "logloss_reduction": -0.010881922830036306,
+      "phase": "early",
+      "row_hash": "09e48cf55e347e383ee017f3784d320dd33e2b9901b07b81561f830681918819"
+    },
+    {
+      "baseline_probability": 0.8429013675404388,
+      "brier_reduction": 0.017789622714964252,
+      "candidate_probability": 0.9169918220552935,
+      "cluster_hash": "88b779df26991bcc07c04707a5f45f63c66183a9d7e49c6b93d574d9c5d8ebab",
+      "fold": 3,
+      "label": 1,
+      "logloss_reduction": 0.08424860464020717,
+      "phase": "early",
+      "row_hash": "8af21294a0417e862ec55026f84546df2f4accc5daa5f2f3bb209d2931bbe8bf"
+    },
+    {
+      "baseline_probability": 0.6877142713805647,
+      "brier_reduction": 0.39379966620281276,
+      "candidate_probability": 0.28133832454482316,
+      "cluster_hash": "88b779df26991bcc07c04707a5f45f63c66183a9d7e49c6b93d574d9c5d8ebab",
+      "fold": 3,
+      "label": 0,
+      "logloss_reduction": 0.8334721326566347,
+      "phase": "middle",
+      "row_hash": "b33c79708c3b18c0ffea9f6a26d89151e16ac69f2315e3bbc5564b85986d342b"
+    },
+    {
+      "baseline_probability": 0.6877142713805647,
+      "brier_reduction": -0.7440100792072025,
+      "candidate_probability": 0.08264921894262602,
+      "cluster_hash": "88b779df26991bcc07c04707a5f45f63c66183a9d7e49c6b93d574d9c5d8ebab",
+      "fold": 3,
+      "label": 1,
+      "logloss_reduction": -2.1187680744027353,
+      "phase": "middle",
+      "row_hash": "d5bce0dc181724e10ba294cdbd0eb4d5f902f3c5cb4d51290c5df7ac1f27a740"
+    },
+    {
+      "baseline_probability": 0.8429013675404388,
+      "brier_reduction": 0.022379707936674494,
+      "candidate_probability": 0.9520388450515439,
+      "cluster_hash": "3fe97fb4be09d905a3b4aab8e69f7c4e9d2ddcf763cb66b99fa42fe9281a6e0a",
+      "fold": 3,
+      "label": 1,
+      "logloss_reduction": 0.12175588815926179,
+      "phase": "early",
+      "row_hash": "dd632e7a6e7349ecd51e7dca55a2c8689f649a3f0f67a5a21b0d4c45745a72a4"
+    },
+    {
+      "baseline_probability": 0.6877142713805647,
+      "brier_reduction": -0.004177206345606976,
+      "candidate_probability": 0.6810962799762622,
+      "cluster_hash": "3fe97fb4be09d905a3b4aab8e69f7c4e9d2ddcf763cb66b99fa42fe9281a6e0a",
+      "fold": 3,
+      "label": 1,
+      "logloss_reduction": -0.009669772000693022,
+      "phase": "middle",
+      "row_hash": "09a7428bcd10c83509c14f86b9560550cbf265c6ee9d662b57a9c7f1f262b50d"
+    },
+    {
+      "baseline_probability": 0.8429013675404388,
+      "brier_reduction": 0.02283910515373684,
+      "candidate_probability": 0.9570945788165707,
+      "cluster_hash": "3fe97fb4be09d905a3b4aab8e69f7c4e9d2ddcf763cb66b99fa42fe9281a6e0a",
+      "fold": 3,
+      "label": 1,
+      "logloss_reduction": 0.127052265583984,
+      "phase": "early",
+      "row_hash": "d6df7a096f7808a6018fca22a7a79f42de3a3ae48e9e593edaaf20f01cdae659"
+    },
+    {
+      "baseline_probability": 0.6877142713805647,
+      "brier_reduction": 0.4649597902653022,
+      "candidate_probability": 0.08939311380189657,
+      "cluster_hash": "4642264f094d22fac8e7f30338825def75028653f965f569d64ab795b05dfdd8",
+      "fold": 3,
+      "label": 0,
+      "logloss_reduction": 1.070192719556092,
+      "phase": "middle",
+      "row_hash": "6825fbe96e5f083d7b34944aa31e74043720fa555cbf9918ad8700e192cd71fd"
+    },
+    {
+      "baseline_probability": 0.8429013675404388,
+      "brier_reduction": 0.20356716834465116,
+      "candidate_probability": 0.7119800187202522,
+      "cluster_hash": "4642264f094d22fac8e7f30338825def75028653f965f569d64ab795b05dfdd8",
+      "fold": 3,
+      "label": 0,
+      "logloss_reduction": 0.6061560168533147,
+      "phase": "early",
+      "row_hash": "b955e23fbaa0644b4841c4ad46e40c6cc0b97ef7b24c77e3a3e268fab4cd827b"
+    },
+    {
+      "baseline_probability": 0.8429013675404388,
+      "brier_reduction": -0.2553361252510156,
+      "candidate_probability": 0.47083451967113354,
+      "cluster_hash": "4642264f094d22fac8e7f30338825def75028653f965f569d64ab795b05dfdd8",
+      "fold": 3,
+      "label": 1,
+      "logloss_reduction": -0.5823432554204127,
+      "phase": "early",
+      "row_hash": "4b4418602ccbdd0225a33d2aab478ec85757fbdfdb2ab76b8d9e47251f8b4482"
+    },
+    {
+      "baseline_probability": 0.8429013675404388,
+      "brier_reduction": 0.012688709589421317,
+      "candidate_probability": 0.8904953392259353,
+      "cluster_hash": "4642264f094d22fac8e7f30338825def75028653f965f569d64ab795b05dfdd8",
+      "fold": 3,
+      "label": 1,
+      "logloss_reduction": 0.054927919406382614,
+      "phase": "early",
+      "row_hash": "14ea03ddfe06924ff292c0a9aa1d452d46ea80bce6990195fc76a0635edf31f9"
+    },
+    {
+      "baseline_probability": 0.6877142713805647,
+      "brier_reduction": 0.4715892132144099,
+      "candidate_probability": 0.03690129870466766,
+      "cluster_hash": "5d20a067247469f847fd059a7d1d7987a8b335148f5eb82db29299be356e8286",
+      "fold": 3,
+      "label": 0,
+      "logloss_reduction": 1.1262373345224084,
+      "phase": "middle",
+      "row_hash": "695eb88043d44df19271238a5500834075c55600cd4f94fe0b7095d5979c5025"
+    },
+    {
+      "baseline_probability": 0.8429013675404388,
+      "brier_reduction": -0.019333039939613442,
+      "candidate_probability": 0.7902071968339291,
+      "cluster_hash": "5d20a067247469f847fd059a7d1d7987a8b335148f5eb82db29299be356e8286",
+      "fold": 3,
+      "label": 1,
+      "logloss_reduction": -0.06455476387877143,
+      "phase": "early",
+      "row_hash": "ac68290e2c4c05965f489004d519e5a79fbbfd60ce8627b9865fa5182abe3ce8"
+    },
+    {
+      "baseline_probability": 0.8429013675404388,
+      "brier_reduction": 0.01759976976439108,
+      "candidate_probability": 0.9158560129523611,
+      "cluster_hash": "dbff95309238128d848e784da0c10b4d78f9a7dba307a17f6bbdbfa0ef180131",
+      "fold": 3,
+      "label": 1,
+      "logloss_reduction": 0.08300921179304241,
+      "phase": "early",
+      "row_hash": "603dc4a039f10d57a0de2fb4d5598fa62d09dd201396688700006a490d421d0c"
+    },
+    {
+      "baseline_probability": 0.8429013675404388,
+      "brier_reduction": 0.3180666653151952,
+      "candidate_probability": 0.6264312013991215,
+      "cluster_hash": "dbff95309238128d848e784da0c10b4d78f9a7dba307a17f6bbdbfa0ef180131",
+      "fold": 3,
+      "label": 0,
+      "logloss_reduction": 0.8662283470252405,
+      "phase": "early",
+      "row_hash": "5cfa4acec2be8451d525174eda998bbde862121bd5cb8f215ef6fb9d95d6cc49"
+    },
+    {
+      "baseline_probability": 0.8429013675404388,
+      "brier_reduction": 0.13612017917293107,
+      "candidate_probability": 0.7578670966789697,
+      "cluster_hash": "dbff95309238128d848e784da0c10b4d78f9a7dba307a17f6bbdbfa0ef180131",
+      "fold": 3,
+      "label": 0,
+      "logloss_reduction": 0.4326129223659707,
+      "phase": "early",
+      "row_hash": "f7c32f68af9eaa80e2a9fcb93dc8b0359c64957724d1af02a17c7a1b1e64c7c7"
+    },
+    {
+      "baseline_probability": 0.8429013675404388,
+      "brier_reduction": -0.02711655125030919,
+      "candidate_probability": 0.772411486293852,
+      "cluster_hash": "dbff95309238128d848e784da0c10b4d78f9a7dba307a17f6bbdbfa0ef180131",
+      "fold": 3,
+      "label": 1,
+      "logloss_reduction": -0.08733252806759853,
+      "phase": "early",
+      "row_hash": "58992a96003165f4a674f8fa2352eb9e6716535e5e778943fc131b774ffd0635"
+    },
+    {
+      "baseline_probability": 0.6877142713805647,
+      "brier_reduction": 0.10891838392157305,
+      "candidate_probability": 0.6033510877912859,
+      "cluster_hash": "dbff95309238128d848e784da0c10b4d78f9a7dba307a17f6bbdbfa0ef180131",
+      "fold": 3,
+      "label": 0,
+      "logloss_reduction": 0.23913297171749925,
+      "phase": "middle",
+      "row_hash": "8d009c4f595028aadbe46980334bec7ae6c6aa115f3f9edaeb81187f9d1a9258"
+    },
+    {
+      "baseline_probability": 0.7851738191888428,
+      "brier_reduction": -0.10758159672101053,
+      "candidate_probability": 0.8509286239518589,
+      "cluster_hash": "e54caa247419b283376780808ffe96eaa1a1b9731dd78c606fe0dd39b55e118a",
+      "fold": 4,
+      "label": 0,
+      "logloss_reduction": -0.3654040146775892,
+      "phase": "early",
+      "row_hash": "dab16ec35329c7046e0849611f19fef11547ace3c1053619835c7fe8d8cde3b3"
+    },
+    {
+      "baseline_probability": 0.7851738191888428,
+      "brier_reduction": -0.06010814536754388,
+      "candidate_probability": 0.6740269438596928,
+      "cluster_hash": "e54caa247419b283376780808ffe96eaa1a1b9731dd78c606fe0dd39b55e118a",
+      "fold": 4,
+      "label": 1,
+      "logloss_reduction": -0.15263503282338076,
+      "phase": "early",
+      "row_hash": "a4d58876fbba1fe006c9b539aaca844fd109f8604309c74d32b8625704fa249d"
+    },
+    {
+      "baseline_probability": 0.7851738191888428,
+      "brier_reduction": 0.04515026036803402,
+      "candidate_probability": 0.9683767871038694,
+      "cluster_hash": "e54caa247419b283376780808ffe96eaa1a1b9731dd78c606fe0dd39b55e118a",
+      "fold": 4,
+      "label": 1,
+      "logloss_reduction": 0.20971613542749598,
+      "phase": "early",
+      "row_hash": "ce5bab7d4a734a88beb85073d48d0bb2b0a7ffebf260384c57a68afef3bb733b"
+    },
+    {
+      "baseline_probability": 0.7851738191888428,
+      "brier_reduction": 0.00046062253074727333,
+      "candidate_probability": 0.7862485896393646,
+      "cluster_hash": "e54caa247419b283376780808ffe96eaa1a1b9731dd78c606fe0dd39b55e118a",
+      "fold": 4,
+      "label": 1,
+      "logloss_reduction": 0.0013678952420058954,
+      "phase": "early",
+      "row_hash": "c1c64e5dfb46ccf6387313d9b374ff9749f21ad536b13d5a6fe6b14bd2421fe4"
+    },
+    {
+      "baseline_probability": 0.7851738191888428,
+      "brier_reduction": 0.04177925723049534,
+      "candidate_probability": 0.9338862288822315,
+      "cluster_hash": "e54caa247419b283376780808ffe96eaa1a1b9731dd78c606fe0dd39b55e118a",
+      "fold": 4,
+      "label": 1,
+      "logloss_reduction": 0.17344950120110758,
+      "phase": "early",
+      "row_hash": "5f27f0f256573f0c0a89f31d4a00938aa9987afe8e96e5cb1d428c4c25e6b5e5"
+    },
+    {
+      "baseline_probability": 0.7851738191888428,
+      "brier_reduction": 0.020805260136534675,
+      "candidate_probability": 0.8407987819601453,
+      "cluster_hash": "c8e20669150395459502e4a43620b5ff00190d477c824824a5ca17501bffc67b",
+      "fold": 4,
+      "label": 1,
+      "logloss_reduction": 0.06844725190430631,
+      "phase": "early",
+      "row_hash": "e52c39a04d02fb4c0008dac7a122a1a32d5ab89fa305a0522693f50eebdd6e89"
+    },
+    {
+      "baseline_probability": 0.7851738191888428,
+      "brier_reduction": 0.02047406456930059,
+      "candidate_probability": 0.8397619789419271,
+      "cluster_hash": "c8e20669150395459502e4a43620b5ff00190d477c824824a5ca17501bffc67b",
+      "fold": 4,
+      "label": 1,
+      "logloss_reduction": 0.06721337429169066,
+      "phase": "early",
+      "row_hash": "480f80e0bf70ac117ec47ccaa3ea0483feea6c2aef2cc0a2ea12476068661864"
+    },
+    {
+      "baseline_probability": 0.7851738191888428,
+      "brier_reduction": -0.014777802155637954,
+      "candidate_probability": 0.7531638395260006,
+      "cluster_hash": "c8e20669150395459502e4a43620b5ff00190d477c824824a5ca17501bffc67b",
+      "fold": 4,
+      "label": 1,
+      "logloss_reduction": -0.041622332485494185,
+      "phase": "early",
+      "row_hash": "b6018bdbb8be9cb6ebf7bdddfb378d72c4815224d814b23938f92e6b2b8d6298"
+    },
+    {
+      "baseline_probability": 0.6142949869485996,
+      "brier_reduction": 0.13866403237080369,
+      "candidate_probability": 0.8994797297945473,
+      "cluster_hash": "c8e20669150395459502e4a43620b5ff00190d477c824824a5ca17501bffc67b",
+      "fold": 4,
+      "label": 1,
+      "logloss_reduction": 0.3813412706217251,
+      "phase": "middle",
+      "row_hash": "7a11ab8222a485a3614f72e1ffc394c5d0454ff479b12942f7be6a973cac8045"
+    },
+    {
+      "baseline_probability": 0.7851738191888428,
+      "brier_reduction": 0.040237924076572285,
+      "candidate_probability": 0.9231081026028377,
+      "cluster_hash": "c8e20669150395459502e4a43620b5ff00190d477c824824a5ca17501bffc67b",
+      "fold": 4,
+      "label": 1,
+      "logloss_reduction": 0.16184122956826047,
+      "phase": "early",
+      "row_hash": "194683f88b98588bbd677eecd2d201b9c552834e908ce9b088f8cbfdf472ab43"
+    },
+    {
+      "baseline_probability": 0.7851738191888428,
+      "brier_reduction": 0.03925746761787497,
+      "candidate_probability": 0.9169769890690957,
+      "cluster_hash": "c8e20669150395459502e4a43620b5ff00190d477c824824a5ca17501bffc67b",
+      "fold": 4,
+      "label": 1,
+      "logloss_reduction": 0.15517725924326042,
+      "phase": "early",
+      "row_hash": "08c1620c7111d7ac074d25a0cb77d4c1f581103030931f9ee4359587a67efbd8"
+    },
+    {
+      "baseline_probability": 0.7851738191888428,
+      "brier_reduction": 0.042599931858031626,
+      "candidate_probability": 0.9404151352785257,
+      "cluster_hash": "f83532504e48fa2d3f77e8ba7c360ce5d6fa8eec1538f5975b7f48e2d268021c",
+      "fold": 4,
+      "label": 1,
+      "logloss_reduction": 0.18041629205818135,
+      "phase": "early",
+      "row_hash": "942b59e7168a83e26be2519ddf54c16443175d41542a4497b9a833a760cee1a1"
+    },
+    {
+      "baseline_probability": 0.7851738191888428,
+      "brier_reduction": 0.012085553997423615,
+      "candidate_probability": 0.7774396261718141,
+      "cluster_hash": "f83532504e48fa2d3f77e8ba7c360ce5d6fa8eec1538f5975b7f48e2d268021c",
+      "fold": 4,
+      "label": 0,
+      "logloss_reduction": 0.035369168044365074,
+      "phase": "early",
+      "row_hash": "87ddacb42fb6076f755e1307f7d967d59921352a6051c19aa39aad355c64243d"
+    },
+    {
+      "baseline_probability": 0.6142949869485996,
+      "brier_reduction": 0.10500804949909676,
+      "candidate_probability": 0.7908103549554037,
+      "cluster_hash": "f83532504e48fa2d3f77e8ba7c360ce5d6fa8eec1538f5975b7f48e2d268021c",
+      "fold": 4,
+      "label": 1,
+      "logloss_reduction": 0.2525829379441738,
+      "phase": "middle",
+      "row_hash": "a11d1d6c0a905b607ee61e43157b85eb79f50bcd77b1329a5c3f49eadde83f0d"
+    },
+    {
+      "baseline_probability": 0.7851738191888428,
+      "brier_reduction": 0.04614947528992261,
+      "candidate_probability": 0.9990985167858434,
+      "cluster_hash": "f83532504e48fa2d3f77e8ba7c360ce5d6fa8eec1538f5975b7f48e2d268021c",
+      "fold": 4,
+      "label": 1,
+      "logloss_reduction": 0.2409482701979958,
+      "phase": "early",
+      "row_hash": "e275efc3c9bd2f0f6cee2481c7602d0071d17a77d8de38ff7ba9db236f0d5d80"
+    },
+    {
+      "baseline_probability": 0.7851738191888428,
+      "brier_reduction": 0.4493346909693729,
+      "candidate_probability": 0.4088560081131506,
+      "cluster_hash": "f83532504e48fa2d3f77e8ba7c360ce5d6fa8eec1538f5975b7f48e2d268021c",
+      "fold": 4,
+      "label": 0,
+      "logloss_reduction": 1.0122303890218367,
+      "phase": "early",
+      "row_hash": "b3d1035a9964fe17fd1e7440173f804ac1e8b19c282ef6c31f9475a32da0e600"
+    },
+    {
+      "baseline_probability": 0.6142949869485996,
+      "brier_reduction": -0.27598855351834534,
+      "candidate_probability": 0.8082987594377005,
+      "cluster_hash": "f83532504e48fa2d3f77e8ba7c360ce5d6fa8eec1538f5975b7f48e2d268021c",
+      "fold": 4,
+      "label": 0,
+      "logloss_reduction": -0.6991347410068685,
+      "phase": "middle",
+      "row_hash": "dd7ef9e7a4c2061106192e561be62c4c114b09cfe9a0612d4bae2cb6b974f34e"
+    },
+    {
+      "baseline_probability": 0.7851738191888428,
+      "brier_reduction": 0.0461377459184711,
+      "candidate_probability": 0.9964585252454775,
+      "cluster_hash": "95a38426f9b8c4d8f4645a1c42a0cad9d5b3ef20f3c3615c701c89c74a32ef41",
+      "fold": 4,
+      "label": 1,
+      "logloss_reduction": 0.2383023993710586,
+      "phase": "early",
+      "row_hash": "3d35d5d4936948f3a092e8767824932a77e3f146fc4e078dfdc0b2692f712399"
+    },
+    {
+      "baseline_probability": 0.7851738191888428,
+      "brier_reduction": -0.26058182555983866,
+      "candidate_probability": 0.936525361055125,
+      "cluster_hash": "95a38426f9b8c4d8f4645a1c42a0cad9d5b3ef20f3c3615c701c89c74a32ef41",
+      "fold": 4,
+      "label": 0,
+      "logloss_reduction": -1.219188800375433,
+      "phase": "early",
+      "row_hash": "7e82ac7d9681c76174c4555d432f67dabf5fad8fc45452fe5272a8e87ed7fcc7"
+    },
+    {
+      "baseline_probability": 0.7851738191888428,
+      "brier_reduction": 0.045281414799326715,
+      "candidate_probability": 0.9705233454649056,
+      "cluster_hash": "95a38426f9b8c4d8f4645a1c42a0cad9d5b3ef20f3c3615c701c89c74a32ef41",
+      "fold": 4,
+      "label": 1,
+      "logloss_reduction": 0.21193033842018505,
+      "phase": "early",
+      "row_hash": "d4cd8f2e76965996ce6eafc5ebf0e5b8d94a9b0afeace7c8a03c8b3e6abb1154"
+    },
+    {
+      "baseline_probability": 0.7851738191888428,
+      "brier_reduction": -0.17314728150295491,
+      "candidate_probability": 0.5317078161394716,
+      "cluster_hash": "80ff0bd11776880ecc1b26680e4ed6fb9a6942d467440c6066f6a6a02b4f71ce",
+      "fold": 4,
+      "label": 1,
+      "logloss_reduction": -0.38981099830625837,
+      "phase": "early",
+      "row_hash": "ae67114f70b8c59a484f4d99913bf5b66d8e0746a6e960e3b97f2132e78173a9"
+    },
+    {
+      "baseline_probability": 0.6142949869485996,
+      "brier_reduction": 0.13917789272315104,
+      "candidate_probability": 0.9020690836873775,
+      "cluster_hash": "80ff0bd11776880ecc1b26680e4ed6fb9a6942d467440c6066f6a6a02b4f71ce",
+      "fold": 4,
+      "label": 1,
+      "logloss_reduction": 0.38421585903864086,
+      "phase": "middle",
+      "row_hash": "ed9d9aa0ee0d3efa79f6f12565dc2ac93a5e4cfb7efe9cdc9c966b682d7fa328"
+    },
+    {
+      "baseline_probability": 0.6142949869485996,
+      "brier_reduction": -0.5061399266400108,
+      "candidate_probability": 0.9399458801602308,
+      "cluster_hash": "80ff0bd11776880ecc1b26680e4ed6fb9a6942d467440c6066f6a6a02b4f71ce",
+      "fold": 4,
+      "label": 0,
+      "logloss_reduction": -1.8598267094145742,
+      "phase": "middle",
+      "row_hash": "ba0ef1e0f9b9a6377bafd559b8ac109581c09cb68a8f162f468fa07ee96a6cf0"
+    },
+    {
+      "baseline_probability": 0.7851738191888428,
+      "brier_reduction": 0.04533712537170296,
+      "candidate_probability": 0.9714839941400438,
+      "cluster_hash": "80ff0bd11776880ecc1b26680e4ed6fb9a6942d467440c6066f6a6a02b4f71ce",
+      "fold": 4,
+      "label": 1,
+      "logloss_reduction": 0.21291967428303446,
+      "phase": "early",
+      "row_hash": "9f81dc95bc2c791772b248f2e435a130991cbf33f2376f3b12b2373d2194b0f3"
+    },
+    {
+      "baseline_probability": 0.6142949869485996,
+      "brier_reduction": 0.09524108532686504,
+      "candidate_probability": 0.5311471036006081,
+      "cluster_hash": "80ff0bd11776880ecc1b26680e4ed6fb9a6942d467440c6066f6a6a02b4f71ce",
+      "fold": 4,
+      "label": 0,
+      "logloss_reduction": 0.1952162031029936,
+      "phase": "middle",
+      "row_hash": "ed0b4de194edda250196c1d8d1280234fa5144ff0692683dae4b4fe55c78acb4"
+    },
+    {
+      "baseline_probability": 0.6142949869485996,
+      "brier_reduction": 0.14713962711064654,
+      "candidate_probability": 0.9596424730399102,
+      "cluster_hash": "80ff0bd11776880ecc1b26680e4ed6fb9a6942d467440c6066f6a6a02b4f71ce",
+      "fold": 4,
+      "label": 1,
+      "logloss_reduction": 0.44608554363309605,
+      "phase": "middle",
+      "row_hash": "37da8f9cede81f65352db75bf2b555170ffef33cd50564b3d1530d4890449a3b"
+    },
+    {
+      "baseline_probability": 0.7851738191888428,
+      "brier_reduction": 0.04097221111413026,
+      "candidate_probability": 0.9280411447577315,
+      "cluster_hash": "b47a45ad6f7b0ac35221a3a33dda86f4bf61e6fe5892f72a9f1c81f01f538049",
+      "fold": 4,
+      "label": 1,
+      "logloss_reduction": 0.16717094983713804,
+      "phase": "early",
+      "row_hash": "cf9f68a2e527ecf71756c185b679381ee8af7e12305ee671205834e661c12e30"
+    },
+    {
+      "baseline_probability": 0.7851738191888428,
+      "brier_reduction": 0.045233471353844174,
+      "candidate_probability": 0.9697210203595986,
+      "cluster_hash": "b47a45ad6f7b0ac35221a3a33dda86f4bf61e6fe5892f72a9f1c81f01f538049",
+      "fold": 4,
+      "label": 1,
+      "logloss_reduction": 0.21110330326402552,
+      "phase": "early",
+      "row_hash": "2937412a4f5b7de5f1b85007b07f576da4170cca76272c36945683c0764143d0"
+    },
+    {
+      "baseline_probability": 0.7851738191888428,
+      "brier_reduction": 0.04465712279186235,
+      "candidate_probability": 0.9613585045573328,
+      "cluster_hash": "b47a45ad6f7b0ac35221a3a33dda86f4bf61e6fe5892f72a9f1c81f01f538049",
+      "fold": 4,
+      "label": 1,
+      "logloss_reduction": 0.2024422740631274,
+      "phase": "early",
+      "row_hash": "fadd9d2fdd38a484a6bba95080e510f91322aa0c037983437e8bb9a321a57b55"
+    },
+    {
+      "baseline_probability": 0.6142949869485996,
+      "brier_reduction": 0.1371693814609925,
+      "candidate_probability": 0.8923014594714096,
+      "cluster_hash": "b47a45ad6f7b0ac35221a3a33dda86f4bf61e6fe5892f72a9f1c81f01f538049",
+      "fold": 4,
+      "label": 1,
+      "logloss_reduction": 0.37332878698836347,
+      "phase": "middle",
+      "row_hash": "7737b689d10f1381be226a50a95e24f7e9656a12c2db6baa8ad6d450eae03502"
+    },
+    {
+      "baseline_probability": 0.7851738191888428,
+      "brier_reduction": 0.04558624912959169,
+      "candidate_probability": 0.9762504982722515,
+      "cluster_hash": "b47a45ad6f7b0ac35221a3a33dda86f4bf61e6fe5892f72a9f1c81f01f538049",
+      "fold": 4,
+      "label": 1,
+      "logloss_reduction": 0.21781409255825385,
+      "phase": "early",
+      "row_hash": "4a400da14a18c0ca9e42341304b4e12f03e8521be9ddb0fc437a97c3cbb62f33"
+    },
+    {
+      "baseline_probability": 0.6142949869485996,
+      "brier_reduction": -0.2223465405404051,
+      "candidate_probability": 0.7744061412014921,
+      "cluster_hash": "b47a45ad6f7b0ac35221a3a33dda86f4bf61e6fe5892f72a9f1c81f01f538049",
+      "fold": 4,
+      "label": 0,
+      "logloss_reduction": -0.536336564795457,
+      "phase": "middle",
+      "row_hash": "2b87cb32db14149dc5c2c3a3b7e53ddd9a94d3921c4fe02499be63ba9960f504"
+    },
+    {
+      "baseline_probability": 0.7851738191888428,
+      "brier_reduction": 0.04535697419095401,
+      "candidate_probability": 0.9718341737036883,
+      "cluster_hash": "4fc92d75f623e91b59c17b82fd0d426657cb1648024f429b69807692788e45c7",
+      "fold": 4,
+      "label": 1,
+      "logloss_reduction": 0.21328006773093108,
+      "phase": "early",
+      "row_hash": "a1e42dfa0ad79d2a2929b0a6b35854f2ac68bf25a8997839295a071b3a0a2acd"
+    },
+    {
+      "baseline_probability": 0.7851738191888428,
+      "brier_reduction": 0.03091136481630017,
+      "candidate_probability": 0.8765539666671794,
+      "cluster_hash": "4fc92d75f623e91b59c17b82fd0d426657cb1648024f429b69807692788e45c7",
+      "fold": 4,
+      "label": 1,
+      "logloss_reduction": 0.11009315411766302,
+      "phase": "early",
+      "row_hash": "f3fd5acf26072c53af2b0171ad6f85a20a1f7a61e76f6b247d3b60ec26c8564f"
+    },
+    {
+      "baseline_probability": 0.6142949869485996,
+      "brier_reduction": -0.27171627538151627,
+      "candidate_probability": 0.35155213588562323,
+      "cluster_hash": "4fc92d75f623e91b59c17b82fd0d426657cb1648024f429b69807692788e45c7",
+      "fold": 4,
+      "label": 1,
+      "logloss_reduction": -0.5581172232942847,
+      "phase": "middle",
+      "row_hash": "dba5f550618753a9236bfef5c7df4591e4c1c999bc4f8f191ac813ac41d5a9db"
+    },
+    {
+      "baseline_probability": 0.7851738191888428,
+      "brier_reduction": 0.04131170034700757,
+      "candidate_probability": 0.9304400430211429,
+      "cluster_hash": "d269850e9986b6587ee725182a06e3d4918c07fc01925b9efe1be64e7e9c5288",
+      "fold": 4,
+      "label": 1,
+      "logloss_reduction": 0.16975251978950015,
+      "phase": "early",
+      "row_hash": "e489e2e9bcaa1d0bdc7c54fe109d1935cd737f47006df086c76e9dbf15f3f3ad"
+    },
+    {
+      "baseline_probability": 0.7851738191888428,
+      "brier_reduction": 0.04415738627738566,
+      "candidate_probability": 0.955358072571602,
+      "cluster_hash": "d269850e9986b6587ee725182a06e3d4918c07fc01925b9efe1be64e7e9c5288",
+      "fold": 4,
+      "label": 1,
+      "logloss_reduction": 0.1961810963179119,
+      "phase": "early",
+      "row_hash": "aaa650f5adb492e649729c0efab53570f0de05fcba6f5222af9745da1f271e19"
+    },
+    {
+      "baseline_probability": 0.7851738191888428,
+      "brier_reduction": 0.04409462700239218,
+      "candidate_probability": 0.9546606025677906,
+      "cluster_hash": "d269850e9986b6587ee725182a06e3d4918c07fc01925b9efe1be64e7e9c5288",
+      "fold": 4,
+      "label": 1,
+      "logloss_reduction": 0.19545076834375028,
+      "phase": "early",
+      "row_hash": "073921ca5d055916c126e2a25b1106aeb380bef9d2d1a0f04433f137c7e43490"
+    }
+  ],
+  "l2": 1.0,
+  "lexicon": {
+    "filename": "nwl23.txt",
+    "sha256": "fe303b9bee29cfe56415913e8c16bdc7c457631297bb1b74d242b16461dd540b"
+  },
+  "limitations": [
+    "heldout examples use the actual MAGPIE rack; runtime features must come only from sampled racks",
+    "conditional on bingo availability and only 159 decisions; not end-to-end calibration",
+    "prediction gain is not root transfer or playing strength",
+    "public reply utility and longer continuation are not evaluated"
+  ],
+  "logloss_reduction_cluster_bootstrap_95": [
+    0.03025008510697548,
+    0.2551660331855537
+  ],
+  "mean_brier_reduction_baseline_minus_candidate": 0.06042612267246525,
+  "mean_logloss_reduction_baseline_minus_candidate": 0.13742806719594866,
+  "phase_results": {
+    "early": {
+      "brier_reduction": 0.062193919677285145,
+      "brier_reduction_cluster_bootstrap_95": [
+        0.02561147158744384,
+        0.10520972029558068
+      ],
+      "logloss_reduction": 0.19188628552977538,
+      "logloss_reduction_cluster_bootstrap_95": [
+        0.09742159452618528,
+        0.29821955898264835
+      ],
+      "rows": 108
+    },
+    "middle": {
+      "brier_reduction": 0.056682552544611374,
+      "brier_reduction_cluster_bootstrap_95": [
+        0.00282971764735909,
+        0.11838140992832145
+      ],
+      "logloss_reduction": 0.02210478131255093,
+      "logloss_reduction_cluster_bootstrap_95": [
+        -0.23046844281060658,
+        0.25636220027233597
+      ],
+      "rows": 51
+    }
+  },
+  "positive_labels": 118,
+  "preregistration_sha256": "1fbc0165c5b717a90901c9d694ab4b208d3f005eaf9d5cfb113e57593926777e",
+  "rows": 159,
+  "runner_sha256": "6f15ad8cc326146b37c176a4656710dad1020d5b702cbb17dd0f8ed4315ead57",
+  "status": "CLUSTER_HELDOUT_SAMPLED_RACK_POLICY_PREDICTION",
+  "trace": "M1089_magpie_progress.jsonl",
+  "trace_sha256": "83ca5750ea3b939081fa9e0d09eb9c428dd8d7992863c97aca8ff4d18e3dcac8"
+}

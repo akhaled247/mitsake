@@ -402,7 +402,29 @@ def play_match(
                 else None
             )
             started = time.perf_counter()
-            move = agent.choose(public_view_before or game.public_view())
+            try:
+                move = agent.choose(public_view_before or game.public_view())
+            except Exception as exc:
+                decision_elapsed_ms = (time.perf_counter() - started) * 1000.0
+                error_event = {
+                    "event_type": "decision_error",
+                    "turn_index": guard,
+                    "player": player,
+                    "decision_elapsed_ms": round(decision_elapsed_ms, 3),
+                    "error_type": type(exc).__name__,
+                    "error": str(exc),
+                    "decision_provenance": getattr(agent, "last_turn_provenance", None),
+                    "scores_before": list(scores_before),
+                    "bag_count_before": bag_before,
+                    "rack_sizes_before": racks_before,
+                    "board_before": board_before,
+                }
+                if public_view_before is not None:
+                    from .m692_public_data import serialize_view
+
+                    error_event["public_view_before"] = serialize_view(public_view_before)
+                turn_observer(error_event)
+                raise
             decision_elapsed_ms = (time.perf_counter() - started) * 1000.0
             move_notation = notation(game.board, move)
             game.apply(move)
@@ -414,6 +436,8 @@ def play_match(
                 "move_words": list(move.words),
                 "move_score": game.scores[player] - scores_before[player],
                 "decision_elapsed_ms": round(decision_elapsed_ms, 3),
+                "event_type": "completed_decision",
+                "decision_provenance": getattr(agent, "last_turn_provenance", None),
                 "scores_before": list(scores_before),
                 "scores_after": list(game.scores),
                 "bag_count_before": bag_before,

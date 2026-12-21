@@ -1,0 +1,26 @@
+{
+  "experiment": "M1246",
+  "stage": "seedless_hard_stop_preflight_pass",
+  "checked_local": "2026-12-21T02:12:55.7382910-06:00",
+  "match_seed_used": false,
+  "engine": "Macondo Zig v1.0.8 SIU",
+  "engine_sha256": "3bd4846d97021063702eb89135e17825afddbf712d29bd9d8c8f3943decf4b28",
+  "protocol": "SIU 0.3",
+  "search": "go auto movetime 1000",
+  "workers": 1,
+  "hard_deadline_ms": 250,
+  "stop_reserve_ms": 20,
+  "stop_grace_ms": 500,
+  "result": {
+    "stop_requested": true,
+    "bestmove_returned": true,
+    "search_elapsed_ms": 230.989,
+    "bestmove_nonempty": true
+  },
+  "source_sha256": {
+    "scrabble_engine/macondo_siu.py": "17d68ea08739434139d49a3a948c336680bb7651f9b0c67d9c3d482be0b6a86e",
+    "scrabble_engine/macondo_match.py": "128613f002de271c2d0ff3ee636c51a9725f5d14a76f60ffe7204e8a36b23040",
+    "tests/test_macondo_siu.py": "1837f491ed7f9418fbd3a97e49c28180b05a8c0ac7483dd9860344de39f90e05"
+  },
+  "evidence_scope": "protocol feasibility only; no match outcome or strength inference"
+}

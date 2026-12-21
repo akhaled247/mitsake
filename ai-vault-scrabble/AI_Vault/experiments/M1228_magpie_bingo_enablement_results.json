@@ -1,0 +1,162 @@
+{
+  "bootstrap_replicates": 20000,
+  "by_magpie_game_outcome": {
+    "magpie_loss": {
+      "eligible_bingos": 81,
+      "mean_actual_score": 78.18518518518519,
+      "mean_score_before_if_preexisting": 78.36363636363636,
+      "newly_enabled": 26,
+      "newly_enabled_rate": 0.32098765432098764,
+      "newly_enabled_rate_cluster_bootstrap_95": [
+        0.2222222222222222,
+        0.42105263157894735
+      ],
+      "preexisting": 55
+    },
+    "magpie_win": {
+      "eligible_bingos": 66,
+      "mean_actual_score": 76.45454545454545,
+      "mean_score_before_if_preexisting": 76.74418604651163,
+      "newly_enabled": 23,
+      "newly_enabled_rate": 0.3484848484848485,
+      "newly_enabled_rate_cluster_bootstrap_95": [
+        0.2571428571428571,
+        0.43661971830985913
+      ],
+      "preexisting": 43
+    }
+  },
+  "cluster_unit": "M1089 source seed, retaining both seat-swapped games",
+  "clusters": 40,
+  "eligible_magpie_bingos_after_mitsake_play": 147,
+  "experiment": "M1228",
+  "games": 80,
+  "hidden_information": "MAGPIE rack read only from its actor-only view for retrospective legality; no hidden-state fields emitted",
+  "limitations": [
+    "This is outcome-stratified retrospective association, not causal attribution.",
+    "A bingo newly legal after one Mitsake play may also have been enabled by earlier plays.",
+    "It does not estimate whether the opponent would choose the bingo under public information.",
+    "The panel compares only the pinned MAGPIE 0.2.0 profile and current champion on that host."
+  ],
+  "outcome_join_key": [
+    "source_seed",
+    "magpie_seat"
+  ],
+  "phase_bingo_rates": {
+    "MAGPIE": {
+      "early": {
+        "magpie_loss": {
+          "bingos": 49,
+          "cluster_bootstrap_95": [
+            0.156,
+            0.23076923076923078
+          ],
+          "plays": 254,
+          "rate": 0.19291338582677164
+        },
+        "magpie_win": {
+          "bingos": 38,
+          "cluster_bootstrap_95": [
+            0.26126126126126126,
+            0.42857142857142855
+          ],
+          "plays": 113,
+          "rate": 0.336283185840708
+        },
+        "magpie_win_minus_loss_delta": {
+          "cluster_bootstrap_95": [
+            0.059417502404176425,
+            0.2387757151053192
+          ],
+          "estimate": 0.14336980001393634
+        }
+      },
+      "middle": {
+        "magpie_loss": {
+          "bingos": 14,
+          "cluster_bootstrap_95": [
+            0.043209876543209874,
+            0.12574850299401197
+          ],
+          "plays": 171,
+          "rate": 0.08187134502923976
+        },
+        "magpie_win": {
+          "bingos": 17,
+          "cluster_bootstrap_95": [
+            0.13846153846153847,
+            0.391304347826087
+          ],
+          "plays": 66,
+          "rate": 0.25757575757575757
+        },
+        "magpie_win_minus_loss_delta": {
+          "cluster_bootstrap_95": [
+            0.04727554239896503,
+            0.31514713544553563
+          ],
+          "estimate": 0.1757044125465178
+        }
+      }
+    },
+    "Mitsake champion": {
+      "early": {
+        "magpie_loss": {
+          "bingos": 84,
+          "cluster_bootstrap_95": [
+            0.24210526315789474,
+            0.3356164383561644
+          ],
+          "plays": 293,
+          "rate": 0.28668941979522183
+        },
+        "magpie_win": {
+          "bingos": 20,
+          "cluster_bootstrap_95": [
+            0.11267605633802817,
+            0.22950819672131148
+          ],
+          "plays": 119,
+          "rate": 0.16806722689075632
+        },
+        "magpie_win_minus_loss_delta": {
+          "cluster_bootstrap_95": [
+            -0.19042752557376372,
+            -0.04444178906652605
+          ],
+          "estimate": -0.11862219290446552
+        }
+      },
+      "middle": {
+        "magpie_loss": {
+          "bingos": 37,
+          "cluster_bootstrap_95": [
+            0.16339869281045752,
+            0.2708366935483868
+          ],
+          "plays": 171,
+          "rate": 0.21637426900584794
+        },
+        "magpie_win": {
+          "bingos": 8,
+          "cluster_bootstrap_95": [
+            0.04938271604938271,
+            0.17647058823529413
+          ],
+          "plays": 75,
+          "rate": 0.10666666666666667
+        },
+        "magpie_win_minus_loss_delta": {
+          "cluster_bootstrap_95": [
+            -0.18988464231775415,
+            -0.02469065175014838
+          ],
+          "estimate": -0.10970760233918127
+        }
+      }
+    }
+  },
+  "status": "RETROSPECTIVE_PUBLIC_BOARD_BINGO_ENABLEMENT_DIAGNOSTIC",
+  "trace": "M1089_magpie_progress.jsonl",
+  "trace_sha256": "83ca5750ea3b939081fa9e0d09eb9c428dd8d7992863c97aca8ff4d18e3dcac8"
+}

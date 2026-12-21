@@ -5,6 +5,7 @@ from scrabble_engine.lexicon import Lexicon
 from scrabble_engine.moves import Move, placements_from_word
 from scrabble_engine.rules import IllegalMove
 from scrabble_engine.tiles import Tile
+from scrabble_engine.m692_public_data import deserialize_view, serialize_view
 
 
 WORDS = Lexicon(["AT", "TA", "CAT", "HAT", "ACT", "AA", "HI"])

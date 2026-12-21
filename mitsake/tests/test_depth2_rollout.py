@@ -25,7 +25,7 @@ from scrabble_engine.agents import (
 from scrabble_engine.board import Board
 from scrabble_engine.game import ENDGAME_DOUBLE, ENDGAME_TRANSFER, Game, PublicView
 from scrabble_engine.lexicon import Lexicon
-from scrabble_engine.moves import Move, generate_plays, generate_plays_best, pass_move
+from scrabble_engine.moves import Move, generate_plays, generate_plays_best, notation, pass_move
 from scrabble_engine.rules import Placement
 from scrabble_engine.search_stats import SearchStats
 from scrabble_engine.search_sampling import stable_candidate_id
@@ -51,8 +51,7 @@ def test_total_decision_deadline_budget_accounting():
     assert agent._remaining_decision_budget_ms(6000.0, 6000.0, 0.0, 250.0) == 5750.0
     assert agent._remaining_decision_budget_ms(6000.0, 6000.0, 50.0, 250.0) == 5700.0
     assert agent._remaining_decision_budget_ms(6000.0, 6000.0, 0.0, 0.0) == 6000.0
-    with pytest.raises(ValueError, match="total_decision_deadline_ms"):
-        SearchAgent(total_decision_deadline_ms=6000.0, rollout_depth=1)
+    assert SearchAgent(total_decision_deadline_ms=6000.0, rollout_depth=1).total_decision_deadline_ms == 6000.0
     with pytest.raises(ValueError, match="decision reserve"):
         SearchAgent(search_decision_deadline_reserve_ms=250.0)
 
@@ -98,6 +97,45 @@ def test_total_decision_deadline_is_enforced_by_rust_depth2_bridge(monkeypatch):
     assert diagnostics["decision_deadline_overrun_ms"] >= 0.0
     assert diagnostics["decision_deadline_overrun_ms"] < 100.0
     assert diagnostics["depth2_cap_hit"] is True
+
+
+def test_depth1_deadline_uses_cooperative_path_and_returns_legal_move(monkeypatch):
+    monkeypatch.setenv("SCRABBLE_ENGINE", "rust")
+    game = _playable_game()
+    view = game.public_view()
+    agent = SearchAgent(
+        seed=267, candidates=6, trials=64, rollout_depth=1,
+        rollout_depth_ms_cap=1.0, total_decision_deadline_ms=0.001,
+        exact_endgame=False,
+    )
+    started = time.perf_counter()
+    move = agent.choose(view)
+    elapsed_ms = (time.perf_counter() - started) * 1000.0
+    assert move is not None
+    assert (
+        move in generate_plays(view.board, view.rack, view.lexicon)
+        or move.kind == "pass"
+        or (move.kind == "exchange" and view.bag_count >= 7
+            and all(sum(tile.letter == token for tile in view.rack) >= count
+                    for token, count in __import__("collections").Counter(move.exchange).items()))
+    )
+    assert elapsed_ms < 100.0
+    assert agent.last_stats is not None
+    assert agent.last_stats.decision_deadline_overrun_ms < 100.0
+
+
+def test_depth1_large_deadline_preserves_legacy_move(monkeypatch):
+    monkeypatch.setenv("SCRABBLE_ENGINE", "rust")
+    game = _playable_game()
+    view = game.public_view()
+    baseline = SearchAgent(seed=918, candidates=6, trials=4, rollout_depth=1, exact_endgame=False)
+    bounded = SearchAgent(seed=918, candidates=6, trials=4, rollout_depth=1,
+                          total_decision_deadline_ms=10000.0, exact_endgame=False)
+    bounded_move = bounded.choose(view)
+    baseline_move = baseline.choose(view)
+    assert bounded_move.score == baseline_move.score
+    assert bounded.last_stats is not None and bounded.last_stats.trials > 0
+    assert notation(view.board, bounded_move)
 
 
 @pytest.mark.parametrize("cap_ms", [6000.0, 0.001])

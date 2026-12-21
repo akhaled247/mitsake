@@ -1,0 +1,29 @@
+{
+  "id": "M-978",
+  "status": "INTEGRITY_STOP",
+  "command": "cd C:\\GitHub\\scrabble\\mitsake; .\\.venv\\Scripts\\python.exe scripts\\m978_native_draw_order_profile.py --run",
+  "freeze_sha256": "02cf3bac79200737ec95ff2483d1c9ddcf61ccceeafec223cf5aed94007f5c7f",
+  "binary_sha256": "0bff3ce7b4a37893170e0bbb69c02f4c6c56f749ae71c5e4545ba7e3f4c21331",
+  "pairs": [],
+  "failed_checks": [
+    {
+      "position_index": 0,
+      "repeat": 0,
+      "arm": "control",
+      "wall_ns": 2456324100,
+      "root_ids": [],
+      "visits": [],
+      "full_trials": 136,
+      "simulations": 136,
+      "fallback": 0,
+      "cap_hit": false,
+      "root_count": 0,
+      "failed_fields": [
+        "root_ids_empty",
+        "full_trials",
+        "simulations"
+      ]
+    }
+  ],
+  "error": "RuntimeError(\"decision integrity: ['root_ids_empty', 'full_trials', 'simulations']\")"
+}

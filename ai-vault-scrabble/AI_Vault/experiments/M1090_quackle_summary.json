@@ -1,0 +1,59 @@
+{
+  "experiment": "M1090",
+  "status": "FEASIBILITY_PAIR_COMPLETE_EXIT_STATUS_CAPTURE_DEFECT",
+  "seed": 20301801,
+  "games": [
+    {
+      "game_index": 0,
+      "seed": 20301801,
+      "mitsake_seat": 0,
+      "terminal": true,
+      "plies": 19,
+      "mitsake_score": 583,
+      "quackle_score": 419,
+      "mitsake_spread": 164,
+      "charged_ms": {
+        "Mitsake": 2491.802651,
+        "Quackle Toronto": 3464.8386519999995
+      },
+      "decision_rows": 19,
+      "mitsake_decisions": 10,
+      "quackle_decisions": 9,
+      "clock_overruns_gt_2100ms": 0,
+      "host_exit_code": null,
+      "raw_exit_marker": "EXIT_CODE="
+    },
+    {
+      "game_index": 1,
+      "seed": 20301801,
+      "mitsake_seat": 1,
+      "terminal": true,
+      "plies": 21,
+      "mitsake_score": 431,
+      "quackle_score": 456,
+      "mitsake_spread": -25,
+      "charged_ms": {
+        "Mitsake": 1844.0541710000002,
+        "Quackle Toronto": 3215.377618
+      },
+      "decision_rows": 21,
+      "mitsake_decisions": 10,
+      "quackle_decisions": 11,
+      "clock_overruns_gt_2100ms": 0,
+      "host_exit_code": null,
+      "raw_exit_marker": "EXIT_CODE=n"
+    }
+  ],
+  "wins": {
+    "mitsake": 1,
+    "draws": 0,
+    "quackle": 1
+  },
+  "total_charged_ms": {
+    "mitsake": 4335.856822,
+    "quackle_toronto": 6680.216269999999
+  },
+  "issues": [],
+  "inference": "none; one seat-swapped feasibility cluster",
+  "integrity_note": "The adapter emitted a terminal JSON record for each game and all recorded decision wall sums reconcile, but the shell wrapper failed to persist a valid child process exit marker (raw records end with malformed EXIT_CODE text). Seed remains INVOKED_RETIRED; do not rerun or consume."
+}

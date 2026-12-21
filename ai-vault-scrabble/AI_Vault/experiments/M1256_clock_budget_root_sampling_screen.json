@@ -1,0 +1,716 @@
+{
+  "experiment": "M1256",
+  "stage": "clock_budget_development_screen",
+  "strength_inference_permitted": false,
+  "configuration": {
+    "backend": "Rust native",
+    "workers_env": 4,
+    "clock_ms": 2000.0,
+    "reserve_ms": 20,
+    "control": "6 candidates x 4 trials",
+    "candidate": "6 candidates x 64 trials",
+    "paired_replicates_per_position": 4
+  },
+  "seed": 125603021,
+  "positions": 12,
+  "metrics": {
+    "mean_independent_depth2_delta_6x64_minus_6x4": 0.9771355027138876,
+    "position_bootstrap_ci95": [
+      0.3052408311050385,
+      1.783553105565564
+    ],
+    "mean_control_wall_ms": 68.2192625196573,
+    "mean_candidate_wall_ms": 844.161841693373,
+    "candidate_p95_wall_ms": 1987.2164998669177,
+    "candidate_deadline_near_count_ge1900ms": 6,
+    "mean_control_completed_trials": 24.0,
+    "mean_candidate_completed_trials": 380.875,
+    "candidate_partial_trial_decisions": 4
+  },
+  "rows": [
+    {
+      "phase": "early",
+      "cluster": 5,
+      "game_index": 0,
+      "bag_count": 51,
+      "paired_decisions": [
+        [
+          {
+            "root": 0,
+            "completed_trials": 24,
+            "wall_ms": 99.73040013574064
+          },
+          {
+            "root": 0,
+            "completed_trials": 384,
+            "wall_ms": 1233.2785001490265
+          }
+        ],
+        [
+          {
+            "root": 0,
+            "completed_trials": 24,
+            "wall_ms": 63.111300114542246
+          },
+          {
+            "root": 0,
+            "completed_trials": 384,
+            "wall_ms": 1129.9918999429792
+          }
+        ],
+        [
+          {
+            "root": 0,
+            "completed_trials": 24,
+            "wall_ms": 73.84890015237033
+          },
+          {
+            "root": 0,
+            "completed_trials": 384,
+            "wall_ms": 1091.4017998147756
+          }
+        ],
+        [
+          {
+            "root": 0,
+            "completed_trials": 24,
+            "wall_ms": 39.97979988344014
+          },
+          {
+            "root": 0,
+            "completed_trials": 384,
+            "wall_ms": 1371.9540000893176
+          }
+        ]
+      ],
+      "mean_independent_depth2_delta_6x64_minus_6x4": 0.0
+    },
+    {
+      "phase": "early",
+      "cluster": 15,
+      "game_index": 0,
+      "bag_count": 49,
+      "paired_decisions": [
+        [
+          {
+            "root": 0,
+            "completed_trials": 24,
+            "wall_ms": 29.449700145050883
+          },
+          {
+            "root": 0,
+            "completed_trials": 384,
+            "wall_ms": 895.4760001506656
+          }
+        ],
+        [
+          {
+            "root": 0,
+            "completed_trials": 24,
+            "wall_ms": 100.44619999825954
+          },
+          {
+            "root": 0,
+            "completed_trials": 384,
+            "wall_ms": 910.1241000462323
+          }
+        ],
+        [
+          {
+            "root": 0,
+            "completed_trials": 24,
+            "wall_ms": 44.34769996441901
+          },
+          {
+            "root": 0,
+            "completed_trials": 384,
+            "wall_ms": 889.4935001153499
+          }
+        ],
+        [
+          {
+            "root": 5,
+            "completed_trials": 24,
+            "wall_ms": 76.06230000965297
+          },
+          {
+            "root": 0,
+            "completed_trials": 384,
+            "wall_ms": 978.1266998033971
+          }
+        ]
+      ],
+      "mean_independent_depth2_delta_6x64_minus_6x4": 2.4345533517189324
+    },
+    {
+      "phase": "early",
+      "cluster": 25,
+      "game_index": 1,
+      "bag_count": 66,
+      "paired_decisions": [
+        [
+          {
+            "root": 0,
+            "completed_trials": 24,
+            "wall_ms": 102.42110001854599
+          },
+          {
+            "root": 0,
+            "completed_trials": 384,
+            "wall_ms": 1867.5659000873566
+          }
+        ],
+        [
+          {
+            "root": 0,
+            "completed_trials": 24,
+            "wall_ms": 180.1682999357581
+          },
+          {
+            "root": 0,
+            "completed_trials": 323,
+            "wall_ms": 1994.3159001413733
+          }
+        ],
+        [
+          {
+            "root": 0,
+            "completed_trials": 24,
+            "wall_ms": 91.4375998545438
+          },
+          {
+            "root": 0,
+            "completed_trials": 384,
+            "wall_ms": 1930.6437999475747
+          }
+        ],
+        [
+          {
+            "root": 0,
+            "completed_trials": 24,
+            "wall_ms": 108.89229993335903
+          },
+          {
+            "root": 0,
+            "completed_trials": 384,
+            "wall_ms": 1878.9705000817776
+          }
+        ]
+      ],
+      "mean_independent_depth2_delta_6x64_minus_6x4": 0.0
+    },
+    {
+      "phase": "early",
+      "cluster": 35,
+      "game_index": 1,
+      "bag_count": 64,
+      "paired_decisions": [
+        [
+          {
+            "root": 1,
+            "completed_trials": 24,
+            "wall_ms": 45.241800136864185
+          },
+          {
+            "root": 1,
+            "completed_trials": 384,
+            "wall_ms": 507.427099859342
+          }
+        ],
+        [
+          {
+            "root": 3,
+            "completed_trials": 24,
+            "wall_ms": 19.79429996572435
+          },
+          {
+            "root": 1,
+            "completed_trials": 384,
+            "wall_ms": 488.38900006376207
+          }
+        ],
+        [
+          {
+            "root": 1,
+            "completed_trials": 24,
+            "wall_ms": 57.92769999243319
+          },
+          {
+            "root": 1,
+            "completed_trials": 384,
+            "wall_ms": 588.7103998102248
+          }
+        ],
+        [
+          {
+            "root": 0,
+            "completed_trials": 24,
+            "wall_ms": 33.981099957600236
+          },
+          {
+            "root": 1,
+            "completed_trials": 384,
+            "wall_ms": 467.846300220117
+          }
+        ]
+      ],
+      "mean_independent_depth2_delta_6x64_minus_6x4": 2.1936591751873493
+    },
+    {
+      "phase": "middle",
+      "cluster": 6,
+      "game_index": 0,
+      "bag_count": 25,
+      "paired_decisions": [
+        [
+          {
+            "root": 3,
+            "completed_trials": 24,
+            "wall_ms": 68.92440002411604
+          },
+          {
+            "root": 5,
+            "completed_trials": 384,
+            "wall_ms": 515.5595999676734
+          }
+        ],
+        [
+          {
+            "root": 2,
+            "completed_trials": 24,
+            "wall_ms": 84.8753999453038
+          },
+          {
+            "root": 0,
+            "completed_trials": 384,
+            "wall_ms": 643.846700200811
+          }
+        ],
+        [
+          {
+            "root": 0,
+            "completed_trials": 24,
+            "wall_ms": 66.36720011010766
+          },
+          {
+            "root": 5,
+            "completed_trials": 384,
+            "wall_ms": 534.9189999978989
+          }
+        ],
+        [
+          {
+            "root": 3,
+            "completed_trials": 24,
+            "wall_ms": 66.04219996370375
+          },
+          {
+            "root": 3,
+            "completed_trials": 384,
+            "wall_ms": 512.8013000357896
+          }
+        ]
+      ],
+      "mean_independent_depth2_delta_6x64_minus_6x4": 0.0
+    },
+    {
+      "phase": "middle",
+      "cluster": 16,
+      "game_index": 1,
+      "bag_count": 44,
+      "paired_decisions": [
+        [
+          {
+            "root": 4,
+            "completed_trials": 24,
+            "wall_ms": 348.4582998789847
+          },
+          {
+            "root": 1,
+            "completed_trials": 384,
+            "wall_ms": 1903.4853000193834
+          }
+        ],
+        [
+          {
+            "root": 0,
+            "completed_trials": 24,
+            "wall_ms": 188.74980020336807
+          },
+          {
+            "root": 0,
+            "completed_trials": 363,
+            "wall_ms": 2071.3176000863314
+          }
+        ],
+        [
+          {
+            "root": 1,
+            "completed_trials": 24,
+            "wall_ms": 128.59510001726449
+          },
+          {
+            "root": 0,
+            "completed_trials": 376,
+            "wall_ms": 1987.2164998669177
+          }
+        ],
+        [
+          {
+            "root": 1,
+            "completed_trials": 24,
+            "wall_ms": 92.06929989159107
+          },
+          {
+            "root": 0,
+            "completed_trials": 324,
+            "wall_ms": 1983.4185000509024
+          }
+        ]
+      ],
+      "mean_independent_depth2_delta_6x64_minus_6x4": 4.114950163755566
+    },
+    {
+      "phase": "middle",
+      "cluster": 26,
+      "game_index": 0,
+      "bag_count": 36,
+      "paired_decisions": [
+        [
+          {
+            "root": 0,
+            "completed_trials": 24,
+            "wall_ms": 37.82110009342432
+          },
+          {
+            "root": 0,
+            "completed_trials": 384,
+            "wall_ms": 524.156600004062
+          }
+        ],
+        [
+          {
+            "root": 0,
+            "completed_trials": 24,
+            "wall_ms": 42.509099934250116
+          },
+          {
+            "root": 0,
+            "completed_trials": 384,
+            "wall_ms": 552.1609000861645
+          }
+        ],
+        [
+          {
+            "root": 0,
+            "completed_trials": 24,
+            "wall_ms": 30.960300005972385
+          },
+          {
+            "root": 1,
+            "completed_trials": 384,
+            "wall_ms": 522.6548998616636
+          }
+        ],
+        [
+          {
+            "root": 1,
+            "completed_trials": 24,
+            "wall_ms": 39.94980012066662
+          },
+          {
+            "root": 0,
+            "completed_trials": 384,
+            "wall_ms": 518.4806999750435
+          }
+        ]
+      ],
+      "mean_independent_depth2_delta_6x64_minus_6x4": 0.0
+    },
+    {
+      "phase": "middle",
+      "cluster": 36,
+      "game_index": 0,
+      "bag_count": 28,
+      "paired_decisions": [
+        [
+          {
+            "root": 0,
+            "completed_trials": 24,
+            "wall_ms": 67.51980003900826
+          },
+          {
+            "root": 0,
+            "completed_trials": 384,
+            "wall_ms": 462.47230004519224
+          }
+        ],
+        [
+          {
+            "root": 0,
+            "completed_trials": 24,
+            "wall_ms": 55.872200056910515
+          },
+          {
+            "root": 0,
+            "completed_trials": 384,
+            "wall_ms": 466.8922999408096
+          }
+        ],
+        [
+          {
+            "root": 0,
+            "completed_trials": 24,
+            "wall_ms": 65.86880004033446
+          },
+          {
+            "root": 0,
+            "completed_trials": 384,
+            "wall_ms": 462.85750018432736
+          }
+        ],
+        [
+          {
+            "root": 1,
+            "completed_trials": 24,
+            "wall_ms": 57.78970010578632
+          },
+          {
+            "root": 0,
+            "completed_trials": 384,
+            "wall_ms": 560.2867000270635
+          }
+        ]
+      ],
+      "mean_independent_depth2_delta_6x64_minus_6x4": 1.22833662154153
+    },
+    {
+      "phase": "late",
+      "cluster": 6,
+      "game_index": 0,
+      "bag_count": 9,
+      "paired_decisions": [
+        [
+          {
+            "root": 0,
+            "completed_trials": 24,
+            "wall_ms": 40.78529984690249
+          },
+          {
+            "root": 0,
+            "completed_trials": 384,
+            "wall_ms": 657.5962998904288
+          }
+        ],
+        [
+          {
+            "root": 0,
+            "completed_trials": 24,
+            "wall_ms": 44.64700003154576
+          },
+          {
+            "root": 0,
+            "completed_trials": 384,
+            "wall_ms": 665.4105999041349
+          }
+        ],
+        [
+          {
+            "root": 0,
+            "completed_trials": 24,
+            "wall_ms": 39.42819987423718
+          },
+          {
+            "root": 0,
+            "completed_trials": 384,
+            "wall_ms": 727.3351999465376
+          }
+        ],
+        [
+          {
+            "root": 0,
+            "completed_trials": 24,
+            "wall_ms": 46.73770000226796
+          },
+          {
+            "root": 0,
+            "completed_trials": 384,
+            "wall_ms": 638.0290000233799
+          }
+        ]
+      ],
+      "mean_independent_depth2_delta_6x64_minus_6x4": 0.0
+    },
+    {
+      "phase": "late",
+      "cluster": 15,
+      "game_index": 0,
+      "bag_count": 8,
+      "paired_decisions": [
+        [
+          {
+            "root": 1,
+            "completed_trials": 24,
+            "wall_ms": 23.585299961268902
+          },
+          {
+            "root": 0,
+            "completed_trials": 384,
+            "wall_ms": 326.2795000337064
+          }
+        ],
+        [
+          {
+            "root": 0,
+            "completed_trials": 24,
+            "wall_ms": 22.671099985018373
+          },
+          {
+            "root": 0,
+            "completed_trials": 384,
+            "wall_ms": 323.22370004840195
+          }
+        ],
+        [
+          {
+            "root": 0,
+            "completed_trials": 24,
+            "wall_ms": 23.981699952855706
+          },
+          {
+            "root": 0,
+            "completed_trials": 384,
+            "wall_ms": 332.0042002014816
+          }
+        ],
+        [
+          {
+            "root": 0,
+            "completed_trials": 24,
+            "wall_ms": 26.257800171151757
+          },
+          {
+            "root": 0,
+            "completed_trials": 384,
+            "wall_ms": 336.25819999724627
+          }
+        ]
+      ],
+      "mean_independent_depth2_delta_6x64_minus_6x4": 1.7541267203632742
+    },
+    {
+      "phase": "late",
+      "cluster": 26,
+      "game_index": 1,
+      "bag_count": 16,
+      "paired_decisions": [
+        [
+          {
+            "root": 0,
+            "completed_trials": 24,
+            "wall_ms": 52.908800076693296
+          },
+          {
+            "root": 0,
+            "completed_trials": 384,
+            "wall_ms": 581.956900190562
+          }
+        ],
+        [
+          {
+            "root": 0,
+            "completed_trials": 24,
+            "wall_ms": 59.79210021905601
+          },
+          {
+            "root": 0,
+            "completed_trials": 384,
+            "wall_ms": 503.1491001136601
+          }
+        ],
+        [
+          {
+            "root": 0,
+            "completed_trials": 24,
+            "wall_ms": 54.95480005629361
+          },
+          {
+            "root": 0,
+            "completed_trials": 384,
+            "wall_ms": 510.20250003784895
+          }
+        ],
+        [
+          {
+            "root": 0,
+            "completed_trials": 24,
+            "wall_ms": 81.96120010688901
+          },
+          {
+            "root": 0,
+            "completed_trials": 384,
+            "wall_ms": 568.5586000327021
+          }
+        ]
+      ],
+      "mean_independent_depth2_delta_6x64_minus_6x4": 0.0
+    },
+    {
+      "phase": "late",
+      "cluster": 36,
+      "game_index": 0,
+      "bag_count": 11,
+      "paired_decisions": [
+        [
+          {
+            "root": 0,
+            "completed_trials": 24,
+            "wall_ms": 35.765100037679076
+          },
+          {
+            "root": 0,
+            "completed_trials": 384,
+            "wall_ms": 457.91320013813674
+          }
+        ],
+        [
+          {
+            "root": 0,
+            "completed_trials": 24,
+            "wall_ms": 36.69110010378063
+          },
+          {
+            "root": 0,
+            "completed_trials": 384,
+            "wall_ms": 440.8144000917673
+          }
+        ],
+        [
+          {
+            "root": 0,
+            "completed_trials": 24,
+            "wall_ms": 35.79110000282526
+          },
+          {
+            "root": 0,
+            "completed_trials": 384,
+            "wall_ms": 419.7263999376446
+          }
+        ],
+        [
+          {
+            "root": 0,
+            "completed_trials": 24,
+            "wall_ms": 39.353299885988235
+          },
+          {
+            "root": 0,
+            "completed_trials": 384,
+            "wall_ms": 585.068800020963
+          }
+        ]
+      ],
+      "mean_independent_depth2_delta_6x64_minus_6x4": 0.0
+    }
+  ]
+}

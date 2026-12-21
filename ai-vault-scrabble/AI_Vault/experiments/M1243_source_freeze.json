@@ -1,0 +1,34 @@
+{
+  "experiment": "M1243",
+  "stage": "source_frozen_before_smoke_and_partition_generation",
+  "parent_commit": "bb0058c7",
+  "preregistration": "M1243_spatial_value_auxiliary_preregistration.md",
+  "preregistration_sha256": "52d644d4de6dc86acf599376afc4683369eab0909c0585293d11a436ec17884d",
+  "generator": "mitsake/scripts/m1243_generate_spatial_selfplay.py",
+  "generator_sha256": "ee8808f2196288b822198a57d6f480f72c5ab007b2a94451eb39f081a80a62a1",
+  "generator_core": "mitsake/scripts/m1122_leaf_selfplay.py",
+  "generator_core_sha256": "afaacf3b66dfb49aca99249e5813e50610fd6080bd15b79815c97d78581eb886",
+  "trainer": "training/m1243_spatial_value.py",
+  "trainer_sha256": "2d1bc2c2711bcd81b468a7c0d45721ac80e703d0d079f43669fdccfb49e8a35a",
+  "lexicon": "mitsake/lexicons/nwl23.txt",
+  "lexicon_sha256": "fe303b9bee29cfe56415913e8c16bdc7c457631297bb1b74d242b16461dd540b",
+  "local_selfplay_seed_blocks": {
+    "smoke_excluded": [124309999, 124309999],
+    "train": [124300000, 124301199],
+    "validation": [124302000, 124302199],
+    "heldout": [124303000, 124303399]
+  },
+  "runtime": {
+    "python": "3.13",
+    "pytorch": "2.13.0+cpu",
+    "os": "Windows",
+    "cpu": "AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD",
+    "logical_processors": 16,
+    "training_device": "cpu"
+  },
+  "notes": [
+    "NWL23 remains local; no external transfer.",
+    "Self-play seeds are dataset seeds, not benchmark match seeds.",
+    "No M1243 game or model result was inspected when this freeze was written."
+  ]
+}

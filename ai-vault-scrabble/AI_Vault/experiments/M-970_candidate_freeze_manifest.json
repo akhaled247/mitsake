@@ -1,0 +1,123 @@
+{
+  "experiment_id": "M-970",
+  "status": "STRICT_SMOKE_BLOCK_10000MS_OFFICIAL_NOT_INVOKED",
+  "frozen_utc": "2026-12-12T13:35:00Z",
+  "base_head": "cf6cd80f7ba9545256b1a399a4bfde6c51121958",
+  "worktree_path": "C:\\GitHub\\scrabble-wt-m970-rackout-macondo",
+  "worktree_head": "cf6cd80f7ba9545256b1a399a4bfde6c51121958",
+  "worktree_dirty": true,
+  "scoped_source_delta": "Reviewed opponent bagless rack-out settlement in search.rs plus M-969-class helper/telemetry overlay; not score_exch; not 12x8",
+  "seed_block": "20299975-20300074",
+  "seed_lifecycle": "RESERVED_NOT_INVOKED",
+  "ceiling_ms": 10000,
+  "macondo_decision_timeout_sec": "10.0",
+  "helper_watchdog_sec": 600,
+  "helper_watchdog_is_thinking_time": false,
+  "package": {
+    "rollout_depth": 2,
+    "candidates": 6,
+    "trials": 4,
+    "candidate_pool": "equity",
+    "depth2_inner_eval": "score",
+    "total_decision_deadline_ms": 10000,
+    "rollout_depth_ms_cap": 10000,
+    "workers": 1
+  },
+  "engine_candidate_files": [
+    {
+      "path": "mitsake/scrabble_native/src/search.rs",
+      "absolute_path": "C:\\GitHub\\scrabble-wt-m970-rackout-macondo\\mitsake\\scrabble_native\\src\\search.rs",
+      "sha256": "eab40a274c90027b78dc0b9c9a1948fcaba75a301ad24564d75c051a5f79e3d7",
+      "bytes": 470532
+    }
+  ],
+  "harness_overlay_files": [
+    {
+      "path": "mitsake/scripts/run_bench_external.py",
+      "sha256": "3f67e6957dddd72c0143a15e7e0cdcf4bba326c21994d81ac477595dc7ed93fa",
+      "bytes": 16421,
+      "role": "telemetry whitelist"
+    },
+    {
+      "path": "mitsake/tests/test_bench_external.py",
+      "sha256": "6ff85107df358cc7d5b25a6081ad186e15dc5b1b957467fc60fe9d3783da640c",
+      "bytes": 25759,
+      "role": "merge telemetry test"
+    },
+    {
+      "path": "mitsake/scripts/m962_outcome_blind_panel.py",
+      "sha256": "20f7f536fe18cff73a7f7ac1dcf9d00aca66b91faedbc07288a6bcd1d4dfe9fb",
+      "bytes": 26880,
+      "role": "allow empty or context deadline exceeded"
+    },
+    {
+      "path": "mitsake/tests/test_m962_outcome_blind_panel.py",
+      "sha256": "a8c7706d811439698d5dfb27fcaf4288215a805a9218b06794e2496d28bdcfbb",
+      "bytes": 14394
+    },
+    {
+      "path": "mitsake/scrabble_engine/macondo_client.py",
+      "sha256": "65478bc25924323d508be74a3afaf351ae3580177690c4cf2d1c8a2112329dc9",
+      "bytes": 26306
+    },
+    {
+      "path": "mitsake/tests/test_macondo_bestplay_wall.py",
+      "sha256": "9158b64113481d028832856b4474293e3aeb23e858ec3130682832592b9b7b0d",
+      "bytes": 10844
+    }
+  ],
+  "compiled_isolated_native_extension": {
+    "path": "C:\\GitHub\\scrabble-wt-m970-rackout-macondo\\mitsake\\isolated_native_site\\scrabble_native\\scrabble_native.cp313-win_amd64.pyd",
+    "sha256": "51777e8b7bc7f47538c170aad1152d92dc5b760da8254c333717416d89056417",
+    "bytes": 2968576
+  },
+  "shared_venv_pyd_must_not_load": {
+    "path": "C:\\GitHub\\scrabble\\mitsake\\.venv\\Lib\\site-packages\\scrabble_native\\scrabble_native.cp313-win_amd64.pyd",
+    "sha256": "ed46b73caa0e1a33d1370feb86e6f34d3afa5c8454e0cc77b928b468f089db6c",
+    "bytes": 3042816
+  },
+  "corrected_helper_executable": {
+    "path": "C:\\GitHub\\scrabble\\.tools\\macondo-cgp-bot-v0.13.9-context-bound-m964.exe",
+    "sha256": "5fd165327903aefc617ace8c9d07820555e9a77ad222aad375589ed3fd898e54",
+    "bytes": 29042688
+  },
+  "pinned_m963_helper_unmodified": {
+    "path": "C:\\GitHub\\scrabble\\.tools\\macondo-cgp-bot-v0.13.9-context-bound.exe",
+    "sha256": "a71a1a830d35479bdce880bac6b5ecd2b51d14b1fe61564ad9c6f8c7b7267e7d",
+    "bytes": 28987904,
+    "note": "do not invoke"
+  },
+  "opponent_and_lexicon_assets": {
+    "macondo_exe": {
+      "path": "C:\\GitHub\\scrabble\\.tools\\macondo-v0.13.9-localdata\\macondo.exe",
+      "sha256": "25d0cca69144b2f309fdb80ae1d56c311f6a996b06c41b1c1bd52d2c8220e070",
+      "bytes": 81399353
+    },
+    "nwl23_kwg": {
+      "path": "C:\\GitHub\\scrabble\\.tools\\macondo-v0.13.9-localdata\\data\\lexica\\gaddag\\NWL23.kwg",
+      "sha256": "3e74af981fdd974e107283f686da0fe4b7ec84ad0d825d444330c338c33b91ba",
+      "bytes": 4719596
+    },
+    "nwl23_klv2": {
+      "path": "C:\\GitHub\\scrabble\\.tools\\macondo-v0.13.9-localdata\\data\\lexica\\gaddag\\NWL23.klv2",
+      "sha256": "37dea945c29c3773eb4cd5a4117f3d3256c8b548cd3bf3b5ce8a219cb5e0a3fa",
+      "bytes": 3667340
+    }
+  },
+  "preregistration": {
+    "path": "ai-vault-scrabble/AI_Vault/experiments/M-970_rackout_macondo_preregistration.md"
+  },
+  "detached_launcher": {
+    "path": "C:\\GitHub\\scrabble\\ai-vault-scrabble\\AI_Vault\\experiments\\M-970_launch.ps1",
+    "relative_path": "ai-vault-scrabble/AI_Vault/experiments/M-970_launch.ps1"
+  },
+  "reused_m964_stage_a": {
+    "path": "ai-vault-scrabble/AI_Vault/experiments/M-964_seedless_helper_diagnostic.json",
+    "bytes": 333,
+    "sha256": "05f1db9954b7573ca84a227502d1e53fe26b8e936cdc02fc678c61ef76105fb7"
+  },
+  "not_invoked": true,
+  "no_official_games": true,
+  "unofficial_smokes": [97000001, 97000002],
+  "strict_smoke_pass": false
+}

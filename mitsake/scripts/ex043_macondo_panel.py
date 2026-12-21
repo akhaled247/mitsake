@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 import subprocess
@@ -17,8 +18,13 @@ if str(ROOT) not in sys.path:
 from scrabble_engine.benchmark_seeds import panel_game_seeds, validate_panel_seeds
 from scrabble_engine.lexicon import default_lexicon_path, get_cached_lexicon
 from scrabble_engine.macondo_match import play_search_vs_macondo
+from scrabble_engine.macondo_siu import (
+    DEFAULT_EXTERNAL_STOP_GRACE_MS,
+    DEFAULT_EXTERNAL_STOP_RESERVE_MS,
+)
 from scrabble_engine.macondo_opponents import (
     CGP_BOT_ORACLE,
+    SIU_ORACLE,
     DEFAULT_MACONDO_OPPONENT,
     assert_panel_ready,
     get_macondo_opponent,
@@ -31,7 +37,6 @@ from scripts.run_bench_external import build_seed_manifest, merge_external_score
 
 DEFAULT_MACONDO = Path(__file__).resolve().parents[2] / ".tools" / "macondo-v0.13.8"
 DEFAULT_EX_ID = "EX-043"
-OPPONENT_VERSION = os.environ.get("EX043_OPPONENT_VERSION", "v0.13.8+NWL23.kwg+cgp-bot")
 
 
 def _warm_native_search(lexicon) -> float:
@@ -41,6 +46,12 @@ def _warm_native_search(lexicon) -> float:
 
     _ensure_trie(lexicon)
     return (time.perf_counter() - started) * 1000.0
+
+
+def _write_progress(handle, record: dict) -> None:  # noqa: ANN001
+    handle.write(json.dumps(record, separators=(",", ":"), ensure_ascii=True) + "\n")
+    handle.flush()
+    os.fsync(handle.fileno())
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -58,7 +69,17 @@ def main(argv: list[str] | None = None) -> int:
         help="with --seat-swap-pairs, keep each engine's initial rack fixed as seats reverse",
     )
     parser.add_argument("--macondo-dir", type=Path, default=DEFAULT_MACONDO)
+    parser.add_argument("--macondo-exe", type=Path, default=None)
+    parser.add_argument("--opponent-version", default=None)
+    parser.add_argument("--siu-data-path", type=Path, default=None)
+    parser.add_argument("--siu-model", default=None)
+    parser.add_argument("--siu-onnx-runtime-lib", type=Path, default=None)
+    parser.add_argument("--siu-threads", type=int, default=1)
+    parser.add_argument("--siu-onnx-threads", type=int, default=1)
+    parser.add_argument("--siu-movetime-ms", type=int, default=1000)
+    parser.add_argument("--search-workers", type=int, choices=(1, 2, 4), default=4)
     parser.add_argument("--json-out", type=Path, required=True)
+    parser.add_argument("--progress-jsonl-out", type=Path, default=None)
     parser.add_argument(
         "--turn-jsonl-out",
         type=Path,
@@ -210,6 +231,11 @@ def main(argv: list[str] | None = None) -> int:
         help="SearchAgent rollout_utility override (default champion legacy)",
     )
     parser.add_argument(
+        "--search-allow-score-sacrifice",
+        action="store_true",
+        help="Disable the production score-sacrifice guard for a paired research comparison",
+    )
+    parser.add_argument(
         "--search-candidate-pool",
         default=None,
         choices=("equity", "equity_score_union", "equity_score_union_capfill", "equity4_score8", "equity4_score8_budget96", "equity4_score8_capfill", "equity4_score8_fill12", "equity4_score4_fill8", "strategic_action_abstraction"),
@@ -219,6 +245,16 @@ def main(argv: list[str] | None = None) -> int:
         "--search-pair-trial-samples",
         action="store_true",
         help="Share sampled opponent racks and residual draw worlds across candidates (EX-220)",
+    )
+    parser.add_argument(
+        "--search-native-partial-opponent-rack",
+        action="store_true",
+        help="M-1005 opt-in native partial opponent-rack draw (requires --search-pair-trial-samples and 12x64 spread court)",
+    )
+    parser.add_argument(
+        "--search-depth2-parallel-inner-movegen",
+        action="store_true",
+        help="M-1016 opt-in parallel inner-trial generate_plays_best (12x64 legacy spread court)",
     )
     parser.add_argument(
         "--search-equity-lead-floor",
@@ -258,7 +294,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--search-depth2-inner-eval",
         default=None,
-        choices=("score", "static_equity", "equity_select", "equity_charge", "counter_search", "counter_search_expected", "counter_search_expected4", "counter_search_racing"),
+        choices=("score", "score_exch", "static_equity", "equity_select", "equity_charge", "counter_search", "counter_search_expected", "counter_search_expected4", "counter_search_racing"),
         help="Depth-2 inner reply/counter selection policy (EX-206/M507/M513)",
     )
     parser.add_argument(
@@ -334,6 +370,7 @@ def main(argv: list[str] | None = None) -> int:
         help="Do not mix depth-1 fallback values into depth-2 means (EX-219)",
     )
     args = parser.parse_args(argv)
+    os.environ["MITSAKE_SEARCH_PARALLEL_WORKERS"] = str(args.search_workers)
     if args.search_bagless_horizon_workers > 1 and not args.search_bagless_horizon_endgame:
         parser.error("--search-bagless-horizon-workers > 1 requires --search-bagless-horizon-endgame")
     ex_id = args.experiment_id
@@ -352,9 +389,21 @@ def main(argv: list[str] | None = None) -> int:
     if args.json_out.exists() and not args.overwrite:
         print(f"refusing to overwrite {args.json_out}", file=sys.stderr)
         return 2
+    progress_jsonl_out = args.progress_jsonl_out or args.json_out.with_name(
+        args.json_out.stem + ".progress.jsonl"
+    )
+    if progress_jsonl_out.resolve() == args.json_out.resolve():
+        print("progress JSONL and panel JSON outputs must be different files", file=sys.stderr)
+        return 2
+    if progress_jsonl_out.exists() and not args.overwrite:
+        print(f"refusing to overwrite {progress_jsonl_out}", file=sys.stderr)
+        return 2
     if args.turn_jsonl_out is not None:
         if args.turn_jsonl_out.resolve() == args.json_out.resolve():
             print("turn JSONL and panel JSON outputs must be different files", file=sys.stderr)
+            return 2
+        if args.turn_jsonl_out.resolve() == progress_jsonl_out.resolve():
+            print("turn and progress JSONL outputs must be different files", file=sys.stderr)
             return 2
         if args.turn_jsonl_out.exists() and not args.overwrite:
             print(f"refusing to overwrite {args.turn_jsonl_out}", file=sys.stderr)
@@ -378,18 +427,27 @@ def main(argv: list[str] | None = None) -> int:
         return 2
 
     macondo_dir = args.macondo_dir.expanduser().resolve()
-    exe = macondo_shell_executable(macondo_dir)
+    exe = args.macondo_exe.expanduser().resolve() if args.macondo_exe else macondo_shell_executable(macondo_dir)
     if not exe.is_file():
         print(f"missing {exe}", file=sys.stderr)
         return 2
     try:
         opp = get_macondo_opponent(args.macondo_opponent)
         assert_panel_ready(opp)
+        opponent_version = (
+            args.opponent_version
+            or os.environ.get("EX043_OPPONENT_VERSION")
+            or ("v0.13.8+NWL23.kwg+cgp-bot" if opp.oracle != SIU_ORACLE else None)
+        )
+        if not opponent_version:
+            raise ValueError("SIU panels require an explicit --opponent-version fingerprint")
+        if opp.oracle == SIU_ORACLE and args.search_workers != args.siu_threads:
+            raise ValueError("SIU panels require equal Mitsake and Macondo search worker counts")
         lua = None
         cgp_bot_exe = None
         if opp.oracle == CGP_BOT_ORACLE:
             cgp_bot_exe = require_cgp_bot_helper(macondo_dir)
-        else:
+        elif opp.oracle != SIU_ORACLE:
             lua = resolve_lua_script(args.macondo_opponent, macondo_dir)
     except (ValueError, FileNotFoundError) as exc:
         print(str(exc), file=sys.stderr)
@@ -413,6 +471,22 @@ def main(argv: list[str] | None = None) -> int:
                 return 1
 
     lexicon = get_cached_lexicon(args.lexicon)
+    from scrabble_engine.klv2_reader import configured_klv2_path, ensure_rust_klv2
+
+    search_nwl23_klv2_loaded = (
+        ensure_rust_klv2(lexicon.name)
+        if lexicon.name.strip().lower() in {"nwl23", "nwl2023"}
+        else None
+    )
+    if search_nwl23_klv2_loaded is False:
+        print("NWL23 champion run requires the official NWL23 KLV2 leave table loaded in native search", file=sys.stderr)
+        return 2
+    nwl23_klv2_path = configured_klv2_path()
+    search_nwl23_klv2_sha256 = (
+        hashlib.sha256(nwl23_klv2_path.read_bytes()).hexdigest()
+        if search_nwl23_klv2_loaded is True
+        else None
+    )
     search_native_warmup_ms = (
         _warm_native_search(lexicon) if args.search_warmup_native else None
     )
@@ -429,7 +503,7 @@ def main(argv: list[str] | None = None) -> int:
         base_seed=args.base_seed,
         games=seed_count,
         opponent="macondo",
-        opponent_version=OPPONENT_VERSION,
+        opponent_version=opponent_version,
         lexicon_label=lexicon.name,
     )
     if args.seat_swap_pairs:
@@ -456,6 +530,7 @@ def main(argv: list[str] | None = None) -> int:
     search_opponent_rack_model = str(args.search_opponent_rack_model)
     search_reply_eval = "max_score" if args.search_reply_eval is None else args.search_reply_eval
     search_rollout_utility = "legacy" if args.search_rollout_utility is None else args.search_rollout_utility
+    search_reject_score_sacrifice_override = not bool(args.search_allow_score_sacrifice)
     search_candidate_pool = "equity" if args.search_candidate_pool is None else args.search_candidate_pool
     if args.search_recompute_equity_for_rank_comparisons and search_candidate_pool != "equity_score_union":
         parser.error("--search-recompute-equity-for-rank-comparisons requires --search-candidate-pool equity_score_union")
@@ -516,17 +591,39 @@ def main(argv: list[str] | None = None) -> int:
     search_depth2_symmetric_root_support = bool(args.search_depth2_symmetric_root_support)
     search_gumbel_root_policy_improvement = bool(args.search_gumbel_root_policy_improvement)
     search_pair_trial_samples = bool(args.search_pair_trial_samples)
+    search_native_partial_opponent_rack = bool(args.search_native_partial_opponent_rack)
+    search_depth2_parallel_inner_movegen = bool(args.search_depth2_parallel_inner_movegen)
+    if search_native_partial_opponent_rack and not search_pair_trial_samples:
+        parser.error(
+            "--search-native-partial-opponent-rack requires --search-pair-trial-samples"
+        )
     started = time.perf_counter()
     games: list[dict] = []
     turn_handle = None
     if args.turn_jsonl_out is not None:
         args.turn_jsonl_out.parent.mkdir(parents=True, exist_ok=True)
         turn_handle = args.turn_jsonl_out.open("w", encoding="utf-8")
+    progress_jsonl_out.parent.mkdir(parents=True, exist_ok=True)
+    progress_handle = progress_jsonl_out.open("w", encoding="utf-8")
+    _write_progress(progress_handle, {
+        "record_type": "panel_start",
+        "experiment_id": ex_id,
+        "opponent_id": opp.opponent_id,
+        "opponent_version": opponent_version,
+        "base_seed": args.base_seed,
+        "games": args.games,
+        "started_unix_ns": time.time_ns(),
+    })
     game_seeds = (
         [args.base_seed + index // 2 for index in range(args.games)]
         if args.seat_swap_pairs
         else panel_game_seeds(args.base_seed, args.games)
     )
+    _write_progress(progress_handle, {
+        "record_type": "panel_seed_schedule",
+        "experiment_id": ex_id,
+        "game_seeds": game_seeds,
+    })
     for index, game_seed in enumerate(game_seeds):
         turn_observer = None
         if turn_handle is not None:
@@ -539,7 +636,15 @@ def main(argv: list[str] | None = None) -> int:
                 turn_handle.write(json.dumps(row, separators=(",", ":")) + "\n")
                 turn_handle.flush()
 
-        row = play_search_vs_macondo(
+        _write_progress(progress_handle, {
+            "record_type": "game_start",
+            "experiment_id": ex_id,
+            "game_index": index,
+            "seed": game_seed,
+            "started_unix_ns": time.time_ns(),
+        })
+        try:
+            row = play_search_vs_macondo(
             lexicon,
             game_seed,
             game_index=index,
@@ -549,6 +654,12 @@ def main(argv: list[str] | None = None) -> int:
             opponent_id=opp.opponent_id,
             opponent_spec=opp,
             cgp_bot_exe=cgp_bot_exe,
+            siu_data_path=args.siu_data_path,
+            siu_model=args.siu_model,
+            siu_onnx_runtime_lib=args.siu_onnx_runtime_lib,
+            siu_threads=args.siu_threads,
+            siu_onnx_threads=args.siu_onnx_threads,
+            siu_movetime_ms=args.siu_movetime_ms,
             search_trials=search_trials,
             search_candidates=search_candidates,
             search_rollout_depth=search_rollout_depth,
@@ -562,6 +673,7 @@ def main(argv: list[str] | None = None) -> int:
             search_opponent_rack_model=search_opponent_rack_model,
             search_reply_eval=search_reply_eval,
             search_rollout_utility=search_rollout_utility,
+            search_reject_score_sacrifice_override=search_reject_score_sacrifice_override,
             search_candidate_pool=search_candidate_pool,
             search_equity_lead_floor=search_equity_lead_floor,
             search_depth2_equity_gap_max=search_depth2_equity_gap_max,
@@ -583,6 +695,8 @@ def main(argv: list[str] | None = None) -> int:
             search_depth2_reply_tau=search_depth2_reply_tau,
             search_depth2_reply_score_uniform=search_depth2_reply_score_uniform,
             search_pair_trial_samples=search_pair_trial_samples,
+            search_native_partial_opponent_rack=search_native_partial_opponent_rack,
+            search_depth2_parallel_inner_movegen=search_depth2_parallel_inner_movegen,
             search_consider_exchanges=search_consider_exchanges,
             search_depth2_pure_trials=search_depth2_pure_trials,
             search_depth2_objective=search_depth2_objective,
@@ -615,16 +729,43 @@ def main(argv: list[str] | None = None) -> int:
             turn_observer=turn_observer,
             turn_observer_capture_search_rack=args.include_search_rack_in_turns,
             turn_observer_capture_macondo_rack=args.include_macondo_rack_in_turns,
-            turn_observer_capture_search_public_view=args.include_search_public_views_in_turns,
-            preserve_agent_racks_across_seat_swap=args.preserve_agent_racks,
-        )
+            turn_observer_capture_search_public_view=(
+                args.turn_jsonl_out is not None
+                or args.include_search_public_views_in_turns
+            ),
+            collect_decision_wall=(args.turn_jsonl_out is not None or opp.oracle == SIU_ORACLE),
+            collect_macondo_bestplay_wall=bool(
+                args.turn_jsonl_out is not None and opp.oracle == CGP_BOT_ORACLE
+            ),
+                preserve_agent_racks_across_seat_swap=args.preserve_agent_racks,
+            )
+        except BaseException as exc:
+            _write_progress(progress_handle, {
+                "record_type": "game_error",
+                "experiment_id": ex_id,
+                "game_index": index,
+                "seed": game_seed,
+                "error_type": type(exc).__name__,
+                "error": str(exc),
+                "failed_unix_ns": time.time_ns(),
+            })
+            raise
         games.append(row)
+        _write_progress(progress_handle, {
+            "record_type": "game_complete",
+            "experiment_id": ex_id,
+            "game_index": index,
+            "seed": game_seed,
+            "row": row,
+            "completed_unix_ns": time.time_ns(),
+        })
         print(
             f"game {index + 1}/{args.games} seed={game_seed} spread={row['spread_search']} wall={row['wall_seconds']:.1f}s"
         )
 
     if turn_handle is not None:
         turn_handle.close()
+    progress_handle.close()
 
     wall = time.perf_counter() - started
     report = merge_external_scores(
@@ -661,17 +802,24 @@ def main(argv: list[str] | None = None) -> int:
         search_depth2_reply_tau=search_depth2_reply_tau,
         search_depth2_reply_score_uniform=search_depth2_reply_score_uniform,
         search_pair_trial_samples=search_pair_trial_samples,
+        search_native_partial_opponent_rack=search_native_partial_opponent_rack,
+        search_depth2_parallel_inner_movegen=search_depth2_parallel_inner_movegen,
         search_consider_exchanges=search_consider_exchanges,
         search_depth2_pure_trials=search_depth2_pure_trials,
     )
+    report["search_native_partial_opponent_rack"] = search_native_partial_opponent_rack
+    report["search_depth2_parallel_inner_movegen"] = search_depth2_parallel_inner_movegen
     report["search_depth2_objective"] = search_depth2_objective
     report["search_depth2_transition"] = search_depth2_transition
     report["search_depth2_rack_sampling"] = search_depth2_rack_sampling
     report["search_clock_policy"] = search_clock_policy
     report["search_depth2_allocator"] = search_depth2_allocator
     report["search_total_decision_deadline_ms"] = search_total_decision_deadline_ms
+    report["search_reject_score_sacrifice_override"] = search_reject_score_sacrifice_override
     report["search_cached_equity_rank_keys"] = not args.search_recompute_equity_for_rank_comparisons
     report["search_native_warmup_ms"] = search_native_warmup_ms
+    report["search_nwl23_klv2_loaded"] = search_nwl23_klv2_loaded
+    report["search_nwl23_klv2_sha256"] = search_nwl23_klv2_sha256
     report["search_exact_endgame_keep_completed_action"] = search_exact_endgame_keep_completed_action
     report["search_exact_endgame_root_order"] = search_exact_endgame_root_order
     report["search_cooperative_movegen_deadline"] = search_cooperative_movegen_deadline
@@ -703,9 +851,26 @@ def main(argv: list[str] | None = None) -> int:
     report["search_depth2_peg1_aspiration"] = search_depth2_peg1_aspiration
     report["search_depth2_peg1_pvs"] = search_depth2_peg1_pvs
     report["experiment_id"] = ex_id
+    report["progress_jsonl"] = str(progress_jsonl_out)
     report["opponent_bot"] = opp.opponent_id
     report["macondo_bot_code"] = opp.bot_code
     report["macondo_oracle"] = opp.oracle
+    report["search_workers"] = args.search_workers
+    report["siu_threads"] = args.siu_threads if opp.oracle == SIU_ORACLE else None
+    report["siu_onnx_threads"] = args.siu_onnx_threads if opp.oracle == SIU_ORACLE else None
+    report["siu_model"] = args.siu_model if opp.oracle == SIU_ORACLE else None
+    report["siu_movetime_ms"] = args.siu_movetime_ms if opp.oracle == SIU_ORACLE else None
+    report["siu_hard_wall_deadline_ms"] = (
+        args.search_total_decision_deadline_ms
+        if opp.oracle == SIU_ORACLE
+        else None
+    )
+    report["siu_external_stop_reserve_ms"] = (
+        DEFAULT_EXTERNAL_STOP_RESERVE_MS if opp.oracle == SIU_ORACLE else None
+    )
+    report["siu_external_stop_grace_ms"] = (
+        DEFAULT_EXTERNAL_STOP_GRACE_MS if opp.oracle == SIU_ORACLE else None
+    )
     report["protocol"] = "macondo ToCGP(formatForBot); docs/plan/bench-external-protocol.md"
     if args.seat_swap_pairs:
         report["seat_swap_pairs"] = True
@@ -714,7 +879,16 @@ def main(argv: list[str] | None = None) -> int:
         report["turn_telemetry_jsonl"] = str(args.turn_jsonl_out)
         report["turn_telemetry_includes_search_rack"] = bool(args.include_search_rack_in_turns)
         report["turn_telemetry_includes_macondo_rack"] = bool(args.include_macondo_rack_in_turns)
-        report["turn_telemetry_includes_search_public_views"] = bool(args.include_search_public_views_in_turns)
+        report["turn_telemetry_includes_search_public_views"] = bool(
+            args.turn_jsonl_out is not None or args.include_search_public_views_in_turns
+        )
+        report["turn_telemetry_clock_contract"] = {
+            "charged_actor_decision_wall": "decision_elapsed_ms around agent.choose for both actors",
+            "search_internal": "SearchStats full_decision_wall_ms, native_search_call_ms, rollout_elapsed_ms when emitted",
+            "macondo_internal": "CGP helper BestPlay elapsed only when METRICS_JSON is emitted; Macondo charged wall includes subprocess/protocol overhead",
+            "siu_external_stop": "SIU stop is sent before the actor-wall deadline by the configured parsing reserve; stop response remains inside the decision clock",
+            "timeout_provenance": "decision_error JSONL event is flushed before panel abort",
+        }
         report["search_decision_diagnostics"] = bool(args.search_decision_diagnostics)
     diag = aggregate_search_diagnostics(games)
     if diag:

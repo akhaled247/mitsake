@@ -24,6 +24,15 @@ pub struct EndgameSolveResult {
     pub nodes: u64,
 }
 
+#[derive(Clone)]
+pub struct EndgameOutcomeSolveResult {
+    /// Some(1)=win, Some(0)=draw, Some(-1)=loss, None=unproven.
+    pub category: Option<i8>,
+    pub best_play: Option<ScoredPlacement>,
+    pub is_pass: bool,
+    pub nodes: u64,
+}
+
 #[derive(Clone, Debug, Default)]
 pub struct ExactRootActionProbe {
     pub action_found: bool,
@@ -1037,6 +1046,155 @@ pub fn solve_exact_bounded(
         0,
         &mut stats,
     )
+}
+
+/// Prove a final win/draw/loss category without searching for the exact spread.
+/// The root must be the player to move. Each action is tested with integer
+/// null windows at 0/1; incomplete proof returns the legal immediate-score
+/// fallback and never labels it as a proven category.
+pub fn solve_outcome_bounded(
+    snap: &GameSnapshot,
+    root_player: usize,
+    lex_generation: u64,
+    trie: &Trie,
+    max_rack_tiles: usize,
+    budget: Duration,
+) -> Result<(EndgameOutcomeSolveResult, bool, f64), String> {
+    let started = Instant::now();
+    let deadline = started + budget;
+    if root_player != snap.turn {
+        return Err("outcome solver requires root player to move".to_string());
+    }
+    if !bag_empty_exact_eligible(snap, max_rack_tiles) {
+        return Err("outcome solver requires an eligible unfinished empty-bag position".to_string());
+    }
+    let (mut actions, generation_complete) = legal_actions_until(snap, trie, Some(deadline));
+    let fallback = select_fallback(&actions, snap, root_player, 0);
+    let mut nodes = 0u64;
+    let fallback_result = |category, action: &Action, nodes| {
+        let (best_play, is_pass) = match action {
+            Action::Pass => (None, true),
+            Action::Play(play) => (Some(play.clone()), false),
+        };
+        EndgameOutcomeSolveResult { category, best_play, is_pass, nodes }
+    };
+    if !generation_complete || Instant::now() >= deadline {
+        return Ok((fallback_result(None, &fallback, nodes), false,
+                   started.elapsed().as_secs_f64() * 1000.0));
+    }
+
+    // Rack-outs and high-tile plays often settle favorable outcomes quickly;
+    // this changes order only and keeps the complete legal action set.
+    order_root_actions(&mut actions, true, snap.racks[root_player].len(), 2);
+    let mut memo: HashMap<StateKey, TranspositionEntry> = HashMap::new();
+    let mut action_memo: HashMap<StateKey, CachedAction> = HashMap::new();
+    let mut history: HashMap<HistoryKey, u64> = HashMap::new();
+    let mut stats = ExactSearchWorkStats::default();
+
+    for action in &actions {
+        if Instant::now() >= deadline {
+            return Ok((fallback_result(None, &fallback, nodes), false,
+                       started.elapsed().as_secs_f64() * 1000.0));
+        }
+        let mut child = clone_for_search(snap);
+        if apply_action(&mut child, action, trie).is_err() {
+            continue;
+        }
+        let value = if child.over {
+            Some(utility(&child, root_player))
+        } else {
+            alphabeta_until_mode(
+                &child, root_player, lex_generation, trie, &mut memo, &mut action_memo,
+                &mut history, 0, 1, &mut nodes, deadline, 0, false, false, &mut stats,
+            )
+        };
+        let Some(value) = value else {
+            return Ok((fallback_result(None, &fallback, nodes), false,
+                       started.elapsed().as_secs_f64() * 1000.0));
+        };
+        if value >= 1 {
+            return Ok((fallback_result(Some(1), action, nodes), true,
+                       started.elapsed().as_secs_f64() * 1000.0));
+        }
+    }
+
+    // A complete first pass proves no move wins. Now prove a draw if one
+    // exists; the shared TT retains only correctly classified alpha-beta bounds.
+    for action in &actions {
+        if Instant::now() >= deadline {
+            return Ok((fallback_result(None, &fallback, nodes), false,
+                       started.elapsed().as_secs_f64() * 1000.0));
+        }
+        let mut child = clone_for_search(snap);
+        if apply_action(&mut child, action, trie).is_err() {
+            continue;
+        }
+        let value = if child.over {
+            Some(utility(&child, root_player))
+        } else {
+            alphabeta_until_mode(
+                &child, root_player, lex_generation, trie, &mut memo, &mut action_memo,
+                &mut history, -1, 0, &mut nodes, deadline, 0, false, false, &mut stats,
+            )
+        };
+        let Some(value) = value else {
+            return Ok((fallback_result(None, &fallback, nodes), false,
+                       started.elapsed().as_secs_f64() * 1000.0));
+        };
+        if value >= 0 {
+            return Ok((fallback_result(Some(0), action, nodes), true,
+                       started.elapsed().as_secs_f64() * 1000.0));
+        }
+    }
+    Ok((fallback_result(Some(-1), &fallback, nodes), true,
+        started.elapsed().as_secs_f64() * 1000.0))
+}
+
+/// Prove the W/D/L category of a fixed state from a player's perspective.
+/// Unlike `solve_outcome_bounded`, the player need not be on turn; this is
+/// used to assess a selected root action after applying it to a child state.
+pub fn prove_outcome_value_bounded(
+    snap: &GameSnapshot,
+    root_player: usize,
+    lex_generation: u64,
+    trie: &Trie,
+    max_rack_tiles: usize,
+    budget: Duration,
+) -> Result<(Option<i8>, u64, bool, f64), String> {
+    let started = Instant::now();
+    let deadline = started + budget;
+    if root_player > 1 {
+        return Err("root player must be 0 or 1".to_string());
+    }
+    if !bag_empty_exact_eligible(snap, max_rack_tiles) {
+        return Err("outcome proof requires an eligible unfinished empty-bag position".to_string());
+    }
+    let mut memo: HashMap<StateKey, TranspositionEntry> = HashMap::new();
+    let mut action_memo: HashMap<StateKey, CachedAction> = HashMap::new();
+    let mut history: HashMap<HistoryKey, u64> = HashMap::new();
+    let mut stats = ExactSearchWorkStats::default();
+    let mut nodes = 0u64;
+
+    let win_value = alphabeta_until_mode(
+        snap, root_player, lex_generation, trie, &mut memo, &mut action_memo,
+        &mut history, 0, 1, &mut nodes, deadline, 0, false, false, &mut stats,
+    );
+    let Some(win_value) = win_value else {
+        return Ok((None, nodes, false, started.elapsed().as_secs_f64() * 1000.0));
+    };
+    if win_value >= 1 {
+        return Ok((Some(1), nodes, true, started.elapsed().as_secs_f64() * 1000.0));
+    }
+
+    let draw_value = alphabeta_until_mode(
+        snap, root_player, lex_generation, trie, &mut memo, &mut action_memo,
+        &mut history, -1, 0, &mut nodes, deadline, 0, false, false, &mut stats,
+    );
+    let Some(draw_value) = draw_value else {
+        return Ok((None, nodes, false, started.elapsed().as_secs_f64() * 1000.0));
+    };
+    let category = if draw_value >= 0 { 0 } else { -1 };
+    Ok((Some(category), nodes, true, started.elapsed().as_secs_f64() * 1000.0))
 }
 
 pub fn solve_exact_bounded_diagnostic(
@@ -4211,7 +4369,8 @@ mod tests {
         legal_actions_for_rack, legal_actions_with_cross_masks, m669_fallback_value, order_actions,
         probe_entry, screened_root_indices, select_fallback,
         solve_exact, solve_exact_bounded, solve_exact_bounded_diagnostic,
-        solve_exact_bounded_diagnostic_with_fallback, solve_exact_with_key, state_key, utility,
+        solve_exact_bounded_diagnostic_with_fallback, solve_exact_with_key,
+        prove_outcome_value_bounded, solve_outcome_bounded, state_key, utility,
         all_scoring_faces_single_playable, conservation_penalty, stuck_scores, stuck_scores_cached,
         Action, BoundKind, CompactStateKeyPrototype, EndgameSolveResult, HistoryKey,
         Peg1ContinuationStats, Peg1TranspositionTable, StateKey, TranspositionEntry,
@@ -4888,6 +5047,108 @@ mod tests {
             }
         }
         best
+    }
+
+    #[test]
+    fn bounded_outcome_solver_proves_win_draw_loss_pass_and_keeps_fallback() {
+        let mut winning = snapshot();
+        winning.board = [0; CELLS];
+        winning.board[7 * 15 + 7] = Tile::from_token("A").unwrap().to_board_cell();
+        let mut filled = 0usize;
+        for cell in 0..CELLS {
+            let row = cell / 15;
+            let col = cell % 15;
+            if (row, col) == (7, 7) || (row, col) == (6, 8)
+                || (row, col) == (7, 8) || (row, col) == (8, 8)
+            {
+                continue;
+            }
+            if filled == 97 {
+                break;
+            }
+            let token = if filled < 2 { "z" } else { "Z" };
+            winning.board[cell] = Tile::from_token(token).unwrap().to_board_cell();
+            filled += 1;
+        }
+        winning.racks = [
+            vec![Tile::from_token("A").unwrap()],
+            vec![Tile::from_token("E").unwrap()],
+        ];
+        winning.scores = [0, 0];
+        let win_trie = test_trie(&["A", "AA"]);
+        let exact = oracle_value(&winning, 0, &win_trie);
+        let (proved, complete, _) = solve_outcome_bounded(
+            &winning, 0, 77, &win_trie, 10, Duration::from_secs(2),
+        ).unwrap();
+        assert!(complete);
+        assert_eq!(proved.category, Some(1));
+        assert!(!proved.is_pass);
+        let mut child = clone_for_search(&winning);
+        apply_action(&mut child, &Action::Play(proved.best_play.unwrap()), &win_trie).unwrap();
+        assert!(child.over);
+        assert_eq!(utility(&child, 0), exact);
+        assert!(exact > 0);
+
+        let pass_trie = test_trie(&[]);
+        for (lead, category) in [(1, 1), (0, 0), (-1, -1)] {
+            let mut state = snapshot();
+            state.scores = [lead, 0];
+            state.consecutive_zeros = 5;
+            let (result, complete, _) = solve_outcome_bounded(
+                &state, 0, 77, &pass_trie, 10, Duration::from_secs(2),
+            ).unwrap();
+            assert!(complete);
+            assert_eq!(result.category, Some(category));
+            assert!(result.is_pass);
+            let mut terminal = clone_for_search(&state);
+            apply_action(&mut terminal, &Action::Pass, &pass_trie).unwrap();
+            assert_eq!(utility(&terminal, 0).signum() as i8, category);
+        }
+
+        let (incomplete, complete, _) = solve_outcome_bounded(
+            &winning, 0, 77, &win_trie, 10, Duration::ZERO,
+        ).unwrap();
+        assert!(!complete);
+        assert_eq!(incomplete.category, None);
+        let fallback = incomplete.best_play.map(Action::Play).unwrap_or(Action::Pass);
+        let mut fallback_child = clone_for_search(&winning);
+        apply_action(&mut fallback_child, &fallback, &win_trie).unwrap();
+    }
+
+    #[test]
+    fn bounded_outcome_category_matches_exact_oracle_on_recursive_endgame() {
+        let trie = test_trie(&[
+            "AT", "TA", "AS", "SA", "AR", "RA", "TEA", "EAT", "ATE", "TAR", "RAT", "ART",
+        ]);
+        let state = snapshot();
+        let exact = oracle_value(&state, state.turn, &trie);
+        let (result, complete, _) = solve_outcome_bounded(
+            &state, state.turn, 91, &trie, 10, Duration::from_secs(2),
+        ).unwrap();
+        let expected = if exact > 0 { 1 } else if exact == 0 { 0 } else { -1 };
+        assert!(complete);
+        assert_eq!(result.category, Some(expected));
+        let action = match result.best_play {
+            Some(play) => Action::Play(play),
+            None => Action::Pass,
+        };
+        let mut child = clone_for_search(&state);
+        apply_action(&mut child, &action, &trie).unwrap();
+
+        for root in 0..=1 {
+            let exact_value = oracle_value(&state, root, &trie);
+            let (category, _, complete, _) = prove_outcome_value_bounded(
+                &state, root, 91, &trie, 10, Duration::from_secs(2),
+            ).unwrap();
+            let expected = if exact_value > 0 { 1 } else if exact_value == 0 { 0 } else { -1 };
+            assert!(complete);
+            assert_eq!(category, Some(expected));
+        }
+        let (unknown, _, complete, _) = prove_outcome_value_bounded(
+            &state, state.turn, 91, &trie, 10, Duration::ZERO,
+        ).unwrap();
+        assert!(!complete);
+        assert_eq!(unknown, None);
     }
 
     #[test]

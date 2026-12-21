@@ -1,0 +1,357 @@
+{
+  "experiment_id": "M-1057",
+  "status": "LOCAL_SCREEN_COMPLETE",
+  "positions_frozen": "ai-vault-scrabble\\AI_Vault\\experiments\\M-1057_frozen_positions.json",
+  "progress": "ai-vault-scrabble\\AI_Vault\\experiments\\M-1057_progress.jsonl",
+  "budget_ms": 5000,
+  "rows": [
+    {
+      "seed": 20298097,
+      "turn_index": 20,
+      "stratum": "competitive_can_flip",
+      "rack_total": 10,
+      "public_lead": 51,
+      "view_sha256": "49aee45a0082a8c2dbb552ab1b2dd19e075e1a1733dd09b68fa2e088cedb13b7",
+      "arm_order": [
+        "winfirst",
+        "champion"
+      ],
+      "winfirst": {
+        "category": 1,
+        "complete": true,
+        "nodes": 190,
+        "native_ms": 35.7636,
+        "wall_ms": 37.957499967888,
+        "fallback_origin": null,
+        "action": "Move(kind='play', placements=(Placement(row=4, col=14, letter='E', is_blank=False), Placement(row=5, col=14, letter='O', is_blank=False), Placement(row=6, col=14, letter='M', is_blank=False), Placement(row=7, col=14, letter='E', is_blank=False), Placement(row=8, col=14, letter='N', is_blank=True)), score=37, words=('YEOMEN', 'OE', 'WO'), main_word='YEOMEN', direction='V', row=3, col=14, exchange=())",
+        "legal": true
+      },
+      "champion": {
+        "complete": true,
+        "wall_ms": 32.19149983488023,
+        "settings": "champion depth1 6x4 exact threshold6",
+        "action": "Move(kind='play', placements=(Placement(row=5, col=9, letter='B', is_blank=False), Placement(row=5, col=10, letter='E', is_blank=False)), score=27, words=('BE', 'WEB', 'ARE'), main_word='BE', direction='H', row=5, col=9, exchange=())",
+        "legal": true
+      },
+      "exact_oracle": {
+        "complete": false,
+        "margin": null,
+        "category": null,
+        "nodes": 29702,
+        "native_ms": 5000.6265,
+        "wall_ms": 5011.817800113931
+      },
+      "winfirst_action_value": {
+        "complete": true,
+        "margin": 61,
+        "nodes": 192,
+        "native_ms": 34.5028,
+        "wall_ms": 35.94329999759793
+      },
+      "champion_action_value": {
+        "complete": false,
+        "margin": null,
+        "nodes": 26495,
+        "native_ms": 5000.5375,
+        "wall_ms": 5012.181099969894
+      },
+      "proof_matches_exact_oracle": null,
+      "winfirst_action_category": 1,
+      "champion_action_category": null,
+      "winfirst_action_regret": null,
+      "champion_action_regret": null
+    },
+    {
+      "seed": 20298109,
+      "turn_index": 24,
+      "stratum": "competitive_can_flip",
+      "rack_total": 7,
+      "public_lead": 21,
+      "view_sha256": "b343d0d8bb4c11c0305feb6d479aa6bf9b4f2a438693e96638b310cdc0513d32",
+      "arm_order": [
+        "champion",
+        "winfirst"
+      ],
+      "winfirst": {
+        "category": 1,
+        "complete": true,
+        "nodes": 0,
+        "native_ms": 0.7768999999999999,
+        "wall_ms": 1.4606998302042484,
+        "fallback_origin": null,
+        "action": "Move(kind='play', placements=(Placement(row=12, col=0, letter='S', is_blank=False), Placement(row=12, col=1, letter='A', is_blank=False), Placement(row=12, col=2, letter='L', is_blank=False), Placement(row=12, col=4, letter='N', is_blank=False)), score=10, words=('SALON',), main_word='SALON', direction='H', row=12, col=0, exchange=())",
+        "legal": true
+      },
+      "champion": {
+        "complete": true,
+        "wall_ms": 9.643000084906816,
+        "settings": "champion depth1 6x4 exact threshold6",
+        "action": "Move(kind='play', placements=(Placement(row=14, col=0, letter='L', is_blank=False), Placement(row=14, col=1, letter='A', is_blank=False), Placement(row=14, col=2, letter='N', is_blank=False)), score=24, words=('LANK',), main_word='LANK', direction='H', row=14, col=0, exchange=())",
+        "legal": true
+      },
+      "exact_oracle": {
+        "complete": true,
+        "margin": 39,
+        "category": 1,
+        "nodes": 29113,
+        "native_ms": 4233.6384,
+        "wall_ms": 4245.821699965745
+      },
+      "winfirst_action_value": {
+        "complete": true,
+        "margin": 39,
+        "nodes": 0,
+        "wall_ms": 0.0
+      },
+      "champion_action_value": {
+        "complete": true,
+        "margin": 30,
+        "nodes": 42,
+        "native_ms": 15.0486,
+        "wall_ms": 16.244300175458193
+      },
+      "proof_matches_exact_oracle": true,
+      "winfirst_action_category": 1,
+      "champion_action_category": 1,
+      "winfirst_action_regret": 0,
+      "champion_action_regret": 9
+    },
+    {
+      "seed": 20298110,
+      "turn_index": 20,
+      "stratum": "competitive_can_flip",
+      "rack_total": 7,
+      "public_lead": -20,
+      "view_sha256": "8a1f8279ef2f08f8f930e3701da3ffd07e210095bb535e7b5f3f2eec425e5bc5",
+      "arm_order": [
+        "champion",
+        "winfirst"
+      ],
+      "winfirst": {
+        "category": 1,
+        "complete": true,
+        "nodes": 0,
+        "native_ms": 0.9713,
+        "wall_ms": 2.406700048595667,
+        "fallback_origin": null,
+        "action": "Move(kind='play', placements=(Placement(row=14, col=9, letter='R', is_blank=False), Placement(row=14, col=10, letter='Y', is_blank=False), Placement(row=14, col=11, letter='A', is_blank=False)), score=14, words=('RYA', 'KA'), main_word='RYA', direction='H', row=14, col=9, exchange=())",
+        "legal": true
+      },
+      "champion": {
+        "complete": true,
+        "wall_ms": 15.99700003862381,
+        "settings": "champion depth1 6x4 exact threshold6",
+        "action": "Move(kind='play', placements=(Placement(row=13, col=1, letter='A', is_blank=False), Placement(row=14, col=1, letter='Y', is_blank=False)), score=37, words=('AY', 'ZA', 'OY'), main_word='AY', direction='V', row=13, col=1, exchange=())",
+        "legal": true
+      },
+      "exact_oracle": {
+        "complete": true,
+        "margin": 7,
+        "category": 1,
+        "nodes": 4323,
+        "native_ms": 934.1861,
+        "wall_ms": 936.2007000017911
+      },
+      "winfirst_action_value": {
+        "complete": true,
+        "margin": 2,
+        "nodes": 0,
+        "wall_ms": 0.0
+      },
+      "champion_action_value": {
+        "complete": true,
+        "margin": 7,
+        "nodes": 118,
+        "native_ms": 27.632299999999997,
+        "wall_ms": 28.55940000154078
+      },
+      "proof_matches_exact_oracle": true,
+      "winfirst_action_category": 1,
+      "champion_action_category": 1,
+      "winfirst_action_regret": 5,
+      "champion_action_regret": 0
+    },
+    {
+      "seed": 20298101,
+      "turn_index": 22,
+      "stratum": "ordinary_losing_control",
+      "rack_total": 8,
+      "public_lead": -169,
+      "view_sha256": "0d4a7bdb5538bc45a6ae8b77cf4522f6406d8edaae299caafc298a858d08cff5",
+      "arm_order": [
+        "champion",
+        "winfirst"
+      ],
+      "winfirst": {
+        "category": -1,
+        "complete": true,
+        "nodes": 27966,
+        "native_ms": 3591.4617,
+        "wall_ms": 3608.648599823937,
+        "fallback_origin": null,
+        "action": "Move(kind='play', placements=(Placement(row=9, col=10, letter='S', is_blank=False), Placement(row=10, col=10, letter='A', is_blank=False), Placement(row=11, col=10, letter='G', is_blank=False), Placement(row=12, col=10, letter='E', is_blank=False)), score=32, words=('SAGE', 'UNTRUTHS', 'HOGG', 'AE'), main_word='SAGE', direction='V', row=9, col=10, exchange=())",
+        "legal": true
+      },
+      "champion": {
+        "complete": true,
+        "wall_ms": 8.46750009804964,
+        "settings": "champion depth1 6x4 exact threshold6",
+        "action": "Move(kind='play', placements=(Placement(row=5, col=7, letter='L', is_blank=False),), score=11, words=('AXEL',), main_word='AXEL', direction='H', row=5, col=4, exchange=())",
+        "legal": true
+      },
+      "exact_oracle": {
+        "complete": false,
+        "margin": null,
+        "category": null,
+        "nodes": 32313,
+        "native_ms": 5000.0878999999995,
+        "wall_ms": 5033.2714999094605
+      },
+      "winfirst_action_value": {
+        "complete": true,
+        "margin": -153,
+        "nodes": 91,
+        "native_ms": 13.6363,
+        "wall_ms": 14.736200217157602
+      },
+      "champion_action_value": {
+        "complete": true,
+        "margin": -176,
+        "nodes": 1006,
+        "native_ms": 207.5362,
+        "wall_ms": 209.28139984607697
+      },
+      "proof_matches_exact_oracle": null,
+      "winfirst_action_category": -1,
+      "champion_action_category": -1,
+      "winfirst_action_regret": null,
+      "champion_action_regret": null
+    },
+    {
+      "seed": 20298102,
+      "turn_index": 22,
+      "stratum": "ordinary_losing_control",
+      "rack_total": 7,
+      "public_lead": -179,
+      "view_sha256": "6b5cec8db77f0b193df8d2c4bc4ffa0b0156afe1f7de8b0177206713973d180d",
+      "arm_order": [
+        "champion",
+        "winfirst"
+      ],
+      "winfirst": {
+        "category": -1,
+        "complete": true,
+        "nodes": 4282,
+        "native_ms": 622.5511,
+        "wall_ms": 625.0817000400275,
+        "fallback_origin": null,
+        "action": "Move(kind='play', placements=(Placement(row=10, col=3, letter='A', is_blank=False), Placement(row=11, col=3, letter='R', is_blank=False)), score=12, words=('AR', 'ADOBE'), main_word='AR', direction='V', row=10, col=3, exchange=())",
+        "legal": true
+      },
+      "champion": {
+        "complete": true,
+        "wall_ms": 12.08420004695654,
+        "settings": "champion depth1 6x4 exact threshold6",
+        "action": "Move(kind='play', placements=(Placement(row=0, col=8, letter='R', is_blank=False), Placement(row=0, col=9, letter='U', is_blank=False)), score=12, words=('CRU', 'RIN', 'UDO'), main_word='CRU', direction='H', row=0, col=7, exchange=())",
+        "legal": true
+      },
+      "exact_oracle": {
+        "complete": true,
+        "margin": -164,
+        "category": -1,
+        "nodes": 4793,
+        "native_ms": 674.0425,
+        "wall_ms": 675.8008999750018
+      },
+      "winfirst_action_value": {
+        "complete": true,
+        "margin": -181,
+        "nodes": 80,
+        "native_ms": 14.0713,
+        "wall_ms": 14.971000142395496
+      },
+      "champion_action_value": {
+        "complete": true,
+        "margin": -183,
+        "nodes": 220,
+        "native_ms": 48.7127,
+        "wall_ms": 49.9694999307394
+      },
+      "proof_matches_exact_oracle": true,
+      "winfirst_action_category": -1,
+      "champion_action_category": -1,
+      "winfirst_action_regret": 17,
+      "champion_action_regret": 19
+    },
+    {
+      "seed": 20298104,
+      "turn_index": 22,
+      "stratum": "ordinary_losing_control",
+      "rack_total": 10,
+      "public_lead": -99,
+      "view_sha256": "ab4b7385b0e8c6e273572e49f342ae0bf8b8c7afb639de2f90b3c0ea227cfc93",
+      "arm_order": [
+        "winfirst",
+        "champion"
+      ],
+      "winfirst": {
+        "category": null,
+        "complete": false,
+        "nodes": 50405,
+        "native_ms": 5000.1554,
+        "wall_ms": 5029.228099854663,
+        "fallback_origin": "immediate_score_legal_fallback",
+        "action": "Move(kind='play', placements=(Placement(row=5, col=0, letter='A', is_blank=False), Placement(row=6, col=0, letter='V', is_blank=False), Placement(row=7, col=0, letter='E', is_blank=False), Placement(row=8, col=0, letter='R', is_blank=False)), score=24, words=('AVER', 'AG'), main_word='AVER', direction='V', row=5, col=0, exchange=())",
+        "legal": true
+      },
+      "champion": {
+        "complete": true,
+        "wall_ms": 17.13309995830059,
+        "settings": "champion depth1 6x4 exact threshold6",
+        "action": "Move(kind='play', placements=(Placement(row=8, col=0, letter='G', is_blank=False), Placement(row=8, col=1, letter='A', is_blank=False)), score=20, words=('GAZED', 'AM'), main_word='GAZED', direction='H', row=8, col=0, exchange=())",
+        "legal": true
+      },
+      "exact_oracle": {
+        "complete": false,
+        "margin": null,
+        "category": null,
+        "nodes": 52669,
+        "native_ms": 5000.1341999999995,
+        "wall_ms": 5028.80740002729
+      },
+      "winfirst_action_value": {
+        "complete": true,
+        "margin": -109,
+        "nodes": 111,
+        "native_ms": 15.374,
+        "wall_ms": 16.411300050094724
+      },
+      "champion_action_value": {
+        "complete": true,
+        "margin": -121,
+        "nodes": 52936,
+        "native_ms": 4197.3211,
+        "wall_ms": 4230.6448998861015
+      },
+      "proof_matches_exact_oracle": null,
+      "winfirst_action_category": -1,
+      "champion_action_category": -1,
+      "winfirst_action_regret": null,
+      "champion_action_regret": null
+    }
+  ],
+  "critical_positions": 3,
+  "comparable_action_categories": 5,
+  "strict_category_upgrades": 0,
+  "category_regressions": 0,
+  "gates": {
+    "competitive_proofs_complete_all": true,
+    "proof_oracle_agreement_all_observed": true,
+    "no_action_category_regressions": true,
+    "strict_competitive_category_upgrade": false,
+    "actions_legal": true
+  },
+  "authorize_local_match": false,
+  "default_changed": false,
+  "m1038": "held_reserved_not_invoked"
+}

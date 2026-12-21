@@ -1,0 +1,86 @@
+{
+  "all_games_completed": true,
+  "champion": {
+    "candidates": 6,
+    "depth": 1,
+    "native_workers": 4,
+    "rollout": "legacy/max_score",
+    "trials": 4
+  },
+  "clock_cap_ms_per_side": 60000.0,
+  "decision_sim_cap_seconds": 0.35,
+  "empty_bag_search_cap_seconds": 1.0,
+  "experiment": "M1083 MAGPIE seat-swapped feasibility pair",
+  "games": [
+    {
+      "charged_game_wall_ms_by_engine": {
+        "MAGPIE": 10939.175,
+        "Mitsake champion": 1780.959
+      },
+      "charged_game_wall_ms_by_seat": [
+        1780.959,
+        10939.175
+      ],
+      "clock_cap_ms_per_side": 60000.0,
+      "completed_decisions": 26,
+      "decision_clock_definition": "wall from choose entry through selected-action parse; agent and MAGPIE helper are resident before game clock starts",
+      "end_reason": "playout",
+      "event_type": "game_end",
+      "forfeit_player": null,
+      "magpie_seat": 1,
+      "resident_setup_wall_ms_excluded": 85.182,
+      "scores": [
+        553,
+        404
+      ],
+      "source_seed": 20301638,
+      "spread": 149,
+      "winner": 0
+    },
+    {
+      "charged_game_wall_ms_by_engine": {
+        "MAGPIE": 7197.242,
+        "Mitsake champion": 876.148
+      },
+      "charged_game_wall_ms_by_seat": [
+        7197.242,
+        876.148
+      ],
+      "clock_cap_ms_per_side": 60000.0,
+      "completed_decisions": 23,
+      "decision_clock_definition": "wall from choose entry through selected-action parse; agent and MAGPIE helper are resident before game clock starts",
+      "end_reason": "playout",
+      "event_type": "game_end",
+      "forfeit_player": null,
+      "magpie_seat": 0,
+      "resident_setup_wall_ms_excluded": 97.623,
+      "scores": [
+        453,
+        393
+      ],
+      "source_seed": 20301638,
+      "spread": 60,
+      "winner": 0
+    }
+  ],
+  "magpie_draws": 0,
+  "magpie_sha256": "265bab7140c1d3a36e2260f4f3a19b236926a61557611f59d73532c93cbad40c",
+  "magpie_wins": 1,
+  "magpie_workers": 4,
+  "progress_path": "..\\ai-vault-scrabble\\AI_Vault\\experiments\\M1083_magpie_progress.jsonl",
+  "runner_sha256": "af9ec725b464ca85af93a1bce6673c135f6ebfb325aca704d0fa6fa82f6bb551",
+  "seat_swapped_coverage": true,
+  "source_seed": 20301638,
+  "trace_audit": {
+    "bag_empty_exact_completions": 3,
+    "blank_actions": 4,
+    "completed_public_turns": 49,
+    "games": 2,
+    "hidden_state_fields": 0,
+    "magpie_passes": 0,
+    "magpie_turns": 25,
+    "through_tile_actions": 10
+  },
+  "winpct_sha256": "a13fc0790b13962cbf20e729dd2dcfb5d6bde673d76eab33d61113a98e6e5b5c",
+  "winpct_use": "20-game sparse development table, feasibility only; no strength inference"
+}

@@ -1,0 +1,99 @@
+{
+  "experiment_id": "M1076",
+  "status": "PASS",
+  "purpose": "seedless exact-helper, semantics, and two-arm native preflight",
+  "no_game_seed_used": true,
+  "level5": {
+    "status": "PASS",
+    "opponent_id": "macondo-level5-prob",
+    "cases": [
+      {
+        "case": "ordinary",
+        "source_seed": 20301614,
+        "source_turn": 0,
+        "bag_count": 86,
+        "bot_code": "LEVEL5_PROBABILISTIC",
+        "metric_count": 1,
+        "bestplay_elapsed_ns": 3126600,
+        "helper_details": "(No summary)",
+        "helper_outer_wall_ms": 68.528,
+        "move": "8D FElTIER",
+        "move_kind": "play",
+        "legal": true,
+        "uses_blank": true,
+        "uses_through_tile": false
+      },
+      {
+        "case": "bag_empty",
+        "source_seed": 20301611,
+        "source_turn": 20,
+        "bag_count": 0,
+        "bot_code": "LEVEL5_PROBABILISTIC",
+        "metric_count": 1,
+        "bestplay_elapsed_ns": 2646100,
+        "helper_details": "(No summary)",
+        "helper_outer_wall_ms": 59.382,
+        "move": "2E AX",
+        "move_kind": "play",
+        "legal": true,
+        "uses_blank": false,
+        "uses_through_tile": false
+      },
+      {
+        "case": "bag_empty_tight",
+        "source_seed": 20301612,
+        "source_turn": 21,
+        "bag_count": 0,
+        "bot_code": "LEVEL5_PROBABILISTIC",
+        "metric_count": 1,
+        "bestplay_elapsed_ns": 520800,
+        "helper_details": "(No summary)",
+        "helper_outer_wall_ms": 54.173,
+        "move": "15A ZEDS",
+        "move_kind": "play",
+        "legal": true,
+        "uses_blank": false,
+        "uses_through_tile": false
+      },
+      {
+        "case": "one_tile_bag",
+        "source_seed": 20301614,
+        "source_turn": 20,
+        "bag_count": 1,
+        "bot_code": "LEVEL5_PROBABILISTIC",
+        "metric_count": 1,
+        "bestplay_elapsed_ns": 535000,
+        "helper_details": "(No summary)",
+        "helper_outer_wall_ms": 58.249,
+        "move": "H1 GE.UP",
+        "move_kind": "play",
+        "legal": true,
+        "uses_blank": false,
+        "uses_through_tile": true
+      }
+    ]
+  },
+  "native_arms": {
+    "status": "PASS",
+    "arms": [
+      {
+        "arm": "champion",
+        "legal": true,
+        "active_roots": 0,
+        "decision_stats": true
+      },
+      {
+        "arm": "budget96",
+        "legal": true,
+        "active_roots": 8,
+        "decision_stats": true
+      }
+    ]
+  },
+  "semantics": {
+    "parent_feasibility_semantics_hash": "949dea595177ce030521660cd454c6964c9bb3876506b6995866835bcce5abb1",
+    "captured_notation_corpus_hash": "c8cd961d49f293125e649922fcbd62db1fa8f03086a22df5dd749978b98b08e3",
+    "current_macondo_client_hash": "35a4ea004865a2ffc27dea8c637eb7930d55e624939e71c6b4e2900decc7d474",
+    "current_macondo_move_hash": "7177012b9a0c1765ad2964937edcdad7192d20054bc6b2eb4f2392ef5d7d181e"
+  }
+}

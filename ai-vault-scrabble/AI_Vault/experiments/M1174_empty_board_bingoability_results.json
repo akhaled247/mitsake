@@ -1,0 +1,153 @@
+{
+  "experiment": "M1174",
+  "status": "RETROSPECTIVE_DESCRIPTIVE_ONLY",
+  "runtime_seconds": 304.6984218999278,
+  "summary_rebuild_runtime_seconds": 1.3960607000626624,
+  "traces": 160,
+  "decision_rows": 1893,
+  "distinct_racks_empty_board_cached": 1723,
+  "lexicon_sha256": "fe303b9bee29cfe56415913e8c16bdc7c457631297bb1b74d242b16461dd540b",
+  "arms_by_outcome": {
+    "M1126_control": {
+      "win": {
+        "decisions": 500,
+        "empty_board_bingo_positions": 95,
+        "actual_board_bingo_positions": 112,
+        "board_suppressed_positions": 19,
+        "board_created_bingo_positions": 36,
+        "empty_board_bingo_rate": 0.19,
+        "actual_board_bingo_rate": 0.224,
+        "board_suppression_given_empty_bingo": 0.2,
+        "board_created_bingo_rate": 0.072
+      },
+      "draw": {
+        "decisions": 0,
+        "empty_board_bingo_positions": 0,
+        "actual_board_bingo_positions": 0,
+        "board_suppressed_positions": 0,
+        "board_created_bingo_positions": 0,
+        "empty_board_bingo_rate": null,
+        "actual_board_bingo_rate": null,
+        "board_suppression_given_empty_bingo": null,
+        "board_created_bingo_rate": null
+      },
+      "loss": {
+        "decisions": 441,
+        "empty_board_bingo_positions": 53,
+        "actual_board_bingo_positions": 50,
+        "board_suppressed_positions": 19,
+        "board_created_bingo_positions": 16,
+        "empty_board_bingo_rate": 0.12018140589569161,
+        "actual_board_bingo_rate": 0.11337868480725624,
+        "board_suppression_given_empty_bingo": 0.3584905660377358,
+        "board_created_bingo_rate": 0.036281179138321996
+      }
+    },
+    "M1126_depth2": {
+      "win": {
+        "decisions": 529,
+        "empty_board_bingo_positions": 95,
+        "actual_board_bingo_positions": 111,
+        "board_suppressed_positions": 18,
+        "board_created_bingo_positions": 34,
+        "empty_board_bingo_rate": 0.17958412098298676,
+        "actual_board_bingo_rate": 0.20982986767485823,
+        "board_suppression_given_empty_bingo": 0.18947368421052632,
+        "board_created_bingo_rate": 0.06427221172022685
+      },
+      "draw": {
+        "decisions": 0,
+        "empty_board_bingo_positions": 0,
+        "actual_board_bingo_positions": 0,
+        "board_suppressed_positions": 0,
+        "board_created_bingo_positions": 0,
+        "empty_board_bingo_rate": null,
+        "actual_board_bingo_rate": null,
+        "board_suppression_given_empty_bingo": null,
+        "board_created_bingo_rate": null
+      },
+      "loss": {
+        "decisions": 423,
+        "empty_board_bingo_positions": 41,
+        "actual_board_bingo_positions": 50,
+        "board_suppressed_positions": 13,
+        "board_created_bingo_positions": 22,
+        "empty_board_bingo_rate": 0.09692671394799054,
+        "actual_board_bingo_rate": 0.1182033096926714,
+        "board_suppression_given_empty_bingo": 0.3170731707317073,
+        "board_created_bingo_rate": 0.05200945626477541
+      }
+    }
+  },
+  "win_loss_differences": {
+    "M1126_control": {
+      "empty_board_bingo_rate": {
+        "win_minus_loss": 0.06981859410430839,
+        "cluster_bootstrap_95_ci": [
+          0.03468501451665834,
+          0.1053730755374211
+        ]
+      },
+      "actual_board_bingo_rate": {
+        "win_minus_loss": 0.11062131519274376,
+        "cluster_bootstrap_95_ci": [
+          0.08102746341440631,
+          0.13886599394360805
+        ]
+      },
+      "board_suppression_given_empty_bingo": {
+        "win_minus_loss": -0.1584905660377358,
+        "cluster_bootstrap_95_ci": [
+          -0.29787810644063883,
+          -0.018867924528301883
+        ]
+      },
+      "board_created_bingo_rate": {
+        "win_minus_loss": 0.035718820861678,
+        "cluster_bootstrap_95_ci": [
+          0.008291306981549285,
+          0.06279739086451377
+        ]
+      }
+    },
+    "M1126_depth2": {
+      "empty_board_bingo_rate": {
+        "win_minus_loss": 0.08265740703499622,
+        "cluster_bootstrap_95_ci": [
+          0.03962271747723854,
+          0.12914520686637002
+        ]
+      },
+      "actual_board_bingo_rate": {
+        "win_minus_loss": 0.09162655798218683,
+        "cluster_bootstrap_95_ci": [
+          0.05676687647165573,
+          0.12717014686280328
+        ]
+      },
+      "board_suppression_given_empty_bingo": {
+        "win_minus_loss": -0.127599486521181,
+        "cluster_bootstrap_95_ci": [
+          -0.29234809398178563,
+          0.05507161964843436
+        ]
+      },
+      "board_created_bingo_rate": {
+        "win_minus_loss": 0.012262755455451434,
+        "cluster_bootstrap_95_ci": [
+          -0.019936441140877035,
+          0.04162987932829699
+        ]
+      }
+    }
+  },
+  "bootstrap": {
+    "unit": "M1126 seed cluster",
+    "resamples": 10000,
+    "seed": 1174
+  },
+  "limitations": [
+    "retrospective outcome grouping is descriptive, not causal",
+    "empty-board bingoability is rack potential, not future draw or win probability"
+  ]
+}

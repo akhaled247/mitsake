@@ -1,0 +1,7 @@
+# M-987 smoke integrity stop
+
+The one registered smoke `98700001` ran once and exited **1** after **15.32 seconds**, before a complete game or results JSON. The outcome-blind audit failed closed. One helper process returned **0** and emitted telemetry, but the pinned M-972 bridge's `METRICS_JSON` contains only `bestplay_elapsed_ns` and `context_error`; the M-985 provenance parser requires explicit `call_id`, `bestplay_entered`, and `response_present`. Therefore the call could not be joined to the sequential callback provenance and BestPlay/response integrity could not be established from this contract.
+
+The raw clock record reported **6,747,153,400 ns** and `context deadline exceeded` under the registered 5.0 second helper deadline. The time exceeded the matched budget, so the smoke fails the no-context-error/within-budget criteria even though the helper process returned zero. No official seeds were reserved or invoked. No scores, plays, wins, spreads, or game outcomes were inspected; no strength or efficiency inference is allowed.
+
+Retire smoke seed `98700001`; do not retry it. M-987 is closed under its preregistered fail-closed rule. Planned official block `20300875–20300974` was never reserved and cannot be used on this route. A new route must freeze a bridge that reports explicit call identity, entry/response state, elapsed/context fields, and matched budgets that pass the smoke integrity gates. No default change.

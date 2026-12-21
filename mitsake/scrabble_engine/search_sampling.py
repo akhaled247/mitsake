@@ -51,8 +51,7 @@ def sample_opponent_rack(unseen: dict[str, int], size: int, rng: random.Random) 
         raise ValueError(f"cannot sample {size} tiles from pool of {len(pool)}")
     if size < 0:
         raise ValueError(size)
-    rng.shuffle(pool)
-    chosen = pool[:size]
+    chosen = rng.sample(pool, size)
     tiles: list[Tile] = []
     for letter in chosen:
         if letter == "?":

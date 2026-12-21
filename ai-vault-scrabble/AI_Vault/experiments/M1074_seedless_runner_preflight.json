@@ -1,0 +1,206 @@
+{
+  "experiment_id": "M1074",
+  "status": "PASS",
+  "purpose": "seedless actual runner/policy/clock preflight; no match games or registered seeds",
+  "checks": {
+    "pinned_simming_policy": true,
+    "native_candidate_and_champion_legal": true,
+    "budget96_multi_root_active": true,
+    "same_choose_wall_clock_charges_actor_only": true,
+    "cumulative_clock_expiry_forfeits_before_application": true,
+    "exact_endgame_no_result_is_distinct_forfeit": true,
+    "no_game_seed_used": true,
+    "public_cgp_hides_opponent_rack": true,
+    "captured_corpus_audit_pass": true
+  },
+  "clock_ms_per_side": 60000.0,
+  "decision_cap_sec": 2.5,
+  "simming_policy": {
+    "status": "PASS",
+    "assets": {
+      ".tools/macondo-cgp-bot-v0.13.9-context-bound-m964.exe": {
+        "sha256": "5fd165327903aefc617ace8c9d07820555e9a77ad222aad375589ed3fd898e54",
+        "bytes": 29042688
+      },
+      ".tools/macondo-v0.13.9-localdata/macondo.exe": {
+        "sha256": "25d0cca69144b2f309fdb80ae1d56c311f6a996b06c41b1c1bd52d2c8220e070",
+        "bytes": 81399353
+      },
+      ".tools/macondo-v0.13.9-localdata/data/lexica/gaddag/NWL23.kwg": {
+        "sha256": "3e74af981fdd974e107283f686da0fe4b7ec84ad0d825d444330c338c33b91ba",
+        "bytes": 4719596
+      },
+      ".tools/macondo-v0.13.9-localdata/data/lexica/gaddag/NWL23.klv2": {
+        "sha256": "37dea945c29c3773eb4cd5a4117f3d3256c8b548cd3bf3b5ce8a219cb5e0a3fa",
+        "bytes": 3667340
+      },
+      ".tools/macondo-v0.13.9-localdata/data/letterdistributions/english": {
+        "sha256": "7e32b6d3bcb390417367944161ec3b454e4b18d5a5f10019b28604aa47ea32e6",
+        "bytes": 244
+      }
+    },
+    "checks": {
+      "pinned_v0139_simming_resolved": true,
+      "one_metric_each": true,
+      "ordinary_rank1_completed_iterations_legal": true,
+      "exact_endgame_rule_classified": true,
+      "pass_rule_classified": true,
+      "public_cgp_hides_opponent_rack": true,
+      "semantic_action_fixtures": true,
+      "blank_through_helper_choice_legal": true,
+      "exchange_helper_choice_legal": true,
+      "pass_helper_choice_legal": true,
+      "exact_helper_completed_without_cap": true
+    },
+    "semantic_fixtures": {
+      "through_notation_equivalence": true,
+      "blank_identity_equal_and_face_value_distinct": true,
+      "blank_action_legal": true,
+      "exchange_notation_and_legality": true,
+      "pass_notation_equivalence": true
+    },
+    "cases": [
+      {
+        "class": "ordinary",
+        "source_seed": 20301075,
+        "source_turn": 0,
+        "mode": "simming",
+        "metric_count": 1,
+        "bestplay_elapsed_ns": 2536893800,
+        "context_error": "context deadline exceeded",
+        "details": "1)  8G REAVOW (57.3%)  2)  8D REAVOW (56.9%)  3)  8D AVOWER (56.5%)  4)  8C AVOWER (56.5%)  ; iters = 41",
+        "helper_error": null,
+        "candidate_lines": [
+          "8G REAVOW"
+        ],
+        "helper_outer_wall_ms": 2621.8413000460714,
+        "public_only_cgp": true,
+        "rank1": "8G REAVOW",
+        "completed_iterations": 41,
+        "decision_policy": "deadline_best_so_far",
+        "legal": true,
+        "legal_move_count": 426,
+        "action_kind": "play",
+        "uses_blank": false,
+        "uses_through_tile": false
+      },
+      {
+        "class": "bag_empty_play",
+        "source_seed": 20301075,
+        "source_turn": 32,
+        "mode": "exact_endgame",
+        "metric_count": 1,
+        "bestplay_elapsed_ns": 22335700,
+        "context_error": "",
+        "details": "[Value: -38] 1) E11 Q(I) (22) | 2) B12 (UP)BY (22) ",
+        "helper_error": null,
+        "candidate_lines": [
+          "E11 Q."
+        ],
+        "helper_outer_wall_ms": 107.75649989955127,
+        "public_only_cgp": true,
+        "decision_policy": "completed_without_deadline",
+        "legal": true,
+        "legal_move_count": 28,
+        "action_kind": "play",
+        "uses_blank": false,
+        "uses_through_tile": true
+      },
+      {
+        "class": "pass",
+        "source_seed": 20301076,
+        "source_turn": 33,
+        "mode": "exact_endgame",
+        "metric_count": 1,
+        "bestplay_elapsed_ns": 581527100,
+        "context_error": "",
+        "details": "[Value: -100] 1) (Pass) (0) | 2)  4F (NIX)E (14) | 3) (Pass) (0) | 4) 12M I(T) (8) | 5) (Pass) (0) | 6) M11 (KI)T (14) ",
+        "helper_error": null,
+        "candidate_lines": [
+          "PASS"
+        ],
+        "helper_outer_wall_ms": 686.3435001578182,
+        "public_only_cgp": true,
+        "decision_policy": "completed_without_deadline",
+        "legal": true,
+        "legal_move_count": 0,
+        "action_kind": "pass",
+        "uses_blank": false,
+        "uses_through_tile": false
+      },
+      {
+        "class": "blank_through",
+        "source_seed": null,
+        "source_turn": null,
+        "mode": "simming",
+        "metric_count": 1,
+        "bestplay_elapsed_ns": 2509646600,
+        "context_error": "context deadline exceeded",
+        "details": "1)  H7 z(A) (27.2%)  2)  8G z(A) (27.0%)  3)  H7 y(A) (26.9%)  4)  8G k(A) (26.7%)  ; iters = 132",
+        "helper_error": null,
+        "candidate_lines": [
+          "H7 z."
+        ],
+        "helper_outer_wall_ms": 2581.2939000315964,
+        "public_only_cgp": true,
+        "rank1": "H7 z(A)",
+        "completed_iterations": 132,
+        "decision_policy": "deadline_best_so_far",
+        "legal": true,
+        "legal_move_count": 58,
+        "action_kind": "play",
+        "uses_blank": true,
+        "uses_through_tile": true
+      },
+      {
+        "class": "exchange",
+        "source_seed": null,
+        "source_turn": null,
+        "mode": "simming",
+        "metric_count": 1,
+        "bestplay_elapsed_ns": 2503546700,
+        "context_error": "context deadline exceeded",
+        "details": "1) (exch QVW) (49.7%)  2) (exch JQVWX) (49.5%)  3) (exch JQV) (49.1%)  4) (exch JKQVW) (48.6%)  ; iters = 41",
+        "helper_error": null,
+        "candidate_lines": [
+          "EXCH QVW"
+        ],
+        "helper_outer_wall_ms": 2567.19550001435,
+        "public_only_cgp": true,
+        "rank1": "(exch QVW)",
+        "completed_iterations": 41,
+        "decision_policy": "deadline_best_so_far",
+        "legal": true,
+        "legal_move_count": 0,
+        "action_kind": "exchange",
+        "uses_blank": false,
+        "uses_through_tile": false
+      }
+    ]
+  },
+  "assets": {
+    ".tools/macondo-cgp-bot-v0.13.9-context-bound-m964.exe": {
+      "sha256": "5fd165327903aefc617ace8c9d07820555e9a77ad222aad375589ed3fd898e54",
+      "bytes": 29042688
+    },
+    ".tools/macondo-v0.13.9-localdata/macondo.exe": {
+      "sha256": "25d0cca69144b2f309fdb80ae1d56c311f6a996b06c41b1c1bd52d2c8220e070",
+      "bytes": 81399353
+    },
+    ".tools/macondo-v0.13.9-localdata/data/lexica/gaddag/NWL23.kwg": {
+      "sha256": "3e74af981fdd974e107283f686da0fe4b7ec84ad0d825d444330c338c33b91ba",
+      "bytes": 4719596
+    },
+    ".tools/macondo-v0.13.9-localdata/data/lexica/gaddag/NWL23.klv2": {
+      "sha256": "37dea945c29c3773eb4cd5a4117f3d3256c8b548cd3bf3b5ce8a219cb5e0a3fa",
+      "bytes": 3667340
+    },
+    ".tools/macondo-v0.13.9-localdata/data/letterdistributions/english": {
+      "sha256": "7e32b6d3bcb390417367944161ec3b454e4b18d5a5f10019b28604aa47ea32e6",
+      "bytes": 244
+    }
+  },
+  "notation_corpus_audit": "ai-vault-scrabble/AI_Vault/experiments/M1074_macondo_notation_corpus_audit.json",
+  "notation_corpus_audit_sha256": "c8cd961d49f293125e649922fcbd62db1fa8f03086a22df5dd749978b98b08e3",
+  "no_game_seed_used": true
+}

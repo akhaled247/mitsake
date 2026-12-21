@@ -1,4 +1,4 @@
-"""R1-13: Document rust rollout support matrix (champion kwargs)."""
+"""Document the native rollout support matrix."""
 
 from __future__ import annotations
 
@@ -9,7 +9,6 @@ from scrabble_engine.agents import SearchAgent
 pytest.importorskip("scrabble_native")
 
 UNSUPPORTED = {
-    "pair_trial_samples_depth1": True,
     "isolated_trial_sampling": True,
     "equity_reply_flip": True,
     "decision_trace": True,
@@ -51,7 +50,7 @@ def test_pair_trial_samples_depth2_uses_rust(monkeypatch):
     assert agent._rust_rollout_eligible() is True
 
 
-def test_pair_trial_samples_depth1_not_rust(monkeypatch):
+def test_pair_trial_samples_depth1_uses_rust(monkeypatch):
     monkeypatch.delenv("SCRABBLE_ENGINE", raising=False)
     agent = SearchAgent(
         rollout_depth=1,
@@ -59,4 +58,4 @@ def test_pair_trial_samples_depth1_not_rust(monkeypatch):
         reply_eval="max_score",
         rollout_utility="legacy",
     )
-    assert agent._rust_rollout_eligible() is False
+    assert agent._rust_rollout_eligible() is True

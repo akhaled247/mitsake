@@ -1,0 +1,18 @@
+Traceback (most recent call last):
+  File "C:\GitHub\scrabble\ai-vault-scrabble\AI_Vault\experiments\M-998_run_panel.py", line 2005, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "C:\GitHub\scrabble\ai-vault-scrabble\AI_Vault\experiments\M-998_run_panel.py", line 1991, in main
+    return execute_arm_inprocess(wrapper, panel_argv, env, native, site)
+  File "C:\GitHub\scrabble\ai-vault-scrabble\AI_Vault\experiments\M-998_run_panel.py", line 1190, in execute_arm_inprocess
+    return int(module.main(panel_argv))
+               ~~~~~~~~~~~^^^^^^^^^^^^
+  File "C:\GitHub\scrabble-wt-m969-score-exch\mitsake\scripts\m962_outcome_blind_panel.py", line 558, in main
+    runtime = configure_worktree_runtime(mitsake_root)
+  File "C:\GitHub\scrabble\ai-vault-scrabble\AI_Vault\experiments\M-998_run_panel.py", line 1170, in configure_isolated
+    runtime = configure(mitsake_root)
+  File "C:\GitHub\scrabble-wt-m969-score-exch\mitsake\scripts\m962_outcome_blind_panel.py", line 275, in configure_worktree_runtime
+    raise M962IntegrityError(
+    ...<2 lines>...
+    )
+m962_outcome_blind_panel.M962IntegrityError: PYTHONPATH must start with isolated native site then worktree mitsake ['C:\\GitHub\\scrabble-wt-m969-score-exch\\mitsake\\isolated_native_site', 'C:\\GitHub\\scrabble-wt-m969-score-exch\\mitsake']; got C:\GitHub\scrabble-wt-m969-score-exch\mitsake

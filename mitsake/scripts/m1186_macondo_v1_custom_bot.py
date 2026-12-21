@@ -77,7 +77,9 @@ def reconstruct_view(gcg_path: Path, acting_rack: str, lexicon: Lexicon,
     scores = [0, 0]
     rack_sizes = [7, 7]
     bag_count = 86
-    turn = 0
+    # Macondo game pairs reverse the opening seat in the second game. The
+    # first GCG actor is therefore not always player 1.
+    turn: int | None = None
     consecutive_zeros = 0
     names: dict[str, int] = {}
     own_player: int | None = None
@@ -96,6 +98,8 @@ def reconstruct_view(gcg_path: Path, acting_rack: str, lexicon: Lexicon,
             continue
         player, rack_text, move_text, recorded_score, recorded_total = match.groups()
         actor = names.get(player, int(player[1]) - 1)
+        if turn is None:
+            turn = actor
         if actor != turn:
             raise ValueError(f"GCG actor order mismatch: expected={turn}, got={actor}")
         pre_rack = _rack(rack_text)
@@ -122,11 +126,12 @@ def reconstruct_view(gcg_path: Path, acting_rack: str, lexicon: Lexicon,
 
     if own_player is None:
         raise ValueError(f"GCG does not identify custom player {player_name!r}")
-    if not any(GCG_MOVE.match(line.strip()) for line in lines):
+    if turn is None:
+        # With no recorded moves, player tags identify the opening seat.
         turn = own_player
-    elif turn != own_player:
-        raise ValueError(f"external engine called for player {own_player}, GCG expects player {turn}")
-
+    # Once the history has moves, its alternating actor sequence determines
+    # the side to move. The rack supplied by Macondo belongs to that actor;
+    # player names can be re-labelled when a paired game swaps seats.
     rack = _rack(acting_rack)
     if rack_sizes[turn] != len(rack):
         # The external protocol is authoritative for the acting rack; this also

@@ -1,0 +1,334 @@
+{
+  "experiment_id": "M-966",
+  "audit_class": "INTEGRITY_ONLY",
+  "outcome_blind": true,
+  "strength_analysis": "not_started",
+  "overall": "pass",
+  "panel_exit_code": 0,
+  "utc_start": "2026-12-12T02:46:29Z",
+  "utc_end": "2026-12-12T04:58:42Z",
+  "seed_block": "20299575-20299674",
+  "seed_lifecycle": "INVOKED_RETIRED",
+  "counts": {
+    "stdout_log_present_bytes": 18048,
+    "stderr_log_present_bytes": 0,
+    "process_status_utc_elapsed_seconds": 7933.0,
+    "freeze_paths_checked": 26,
+    "complete_game_rows": 200,
+    "scheduled_games": 200,
+    "games_field": 200,
+    "panel_elapsed_source": "provenance_process_clocks",
+    "panel_elapsed_seconds_metadata": 7930.651495900005,
+    "helper_trace_records": 3247,
+    "end_reason_is_legal_terminal_only": true,
+    "distinct_end_reason_count": 2,
+    "end_reason_labels": [
+      "playout",
+      "six_zeros"
+    ],
+    "mitsake_arm_wall_within_36000s": true,
+    "mitsake_decision_count": 3150,
+    "games_with_persisted_macondo_bestplay_fields": 200,
+    "macondo_arm_wall_within_36000s": true,
+    "macondo_decision_count": 3247,
+    "stdout_progress_lines": 200,
+    "stdout_has_trailing_json_echo": true,
+    "seed_block": "20299575-20299674",
+    "seed_lifecycle": "INVOKED_RETIRED"
+  },
+  "criteria": [
+    {
+      "id": "required_artifacts_present",
+      "status": "pass"
+    },
+    {
+      "id": "panel_process_exited_zero",
+      "status": "pass"
+    },
+    {
+      "id": "process_status_experiment_id",
+      "status": "pass"
+    },
+    {
+      "id": "process_status_utc_window_parseable",
+      "status": "pass"
+    },
+    {
+      "id": "panel_elapsed_utc_limit",
+      "status": "pass"
+    },
+    {
+      "id": "freeze_and_pin_hashes",
+      "status": "pass"
+    },
+    {
+      "id": "worktree_head",
+      "status": "pass"
+    },
+    {
+      "id": "results_json_object",
+      "status": "pass"
+    },
+    {
+      "id": "games_detail_present",
+      "status": "pass"
+    },
+    {
+      "id": "exactly_200_games",
+      "status": "pass"
+    },
+    {
+      "id": "experiment_id",
+      "status": "pass"
+    },
+    {
+      "id": "opponent_bot",
+      "status": "pass"
+    },
+    {
+      "id": "macondo_bot_code",
+      "status": "pass"
+    },
+    {
+      "id": "lexicon_nwl23",
+      "status": "pass"
+    },
+    {
+      "id": "frozen_deadline_flag_2500",
+      "status": "pass"
+    },
+    {
+      "id": "required_warmup",
+      "status": "pass"
+    },
+    {
+      "id": "no_turn_jsonl_in_report",
+      "status": "pass"
+    },
+    {
+      "id": "no_turn_jsonl_file",
+      "status": "pass"
+    },
+    {
+      "id": "seat_swap_pairs_flag",
+      "status": "pass"
+    },
+    {
+      "id": "preserve_agent_racks_off",
+      "status": "pass"
+    },
+    {
+      "id": "candidate_knobs_recorded",
+      "status": "pass"
+    },
+    {
+      "id": "extra_search_packages_off",
+      "status": "pass"
+    },
+    {
+      "id": "parallel_root_policy_is_champion_legacy_fixed",
+      "status": "pass"
+    },
+    {
+      "id": "reject_score_sacrifice_override",
+      "status": "pass"
+    },
+    {
+      "id": "provenance_present",
+      "status": "pass"
+    },
+    {
+      "id": "workers_and_timeout_env",
+      "status": "pass"
+    },
+    {
+      "id": "provenance_native_pyd",
+      "status": "pass"
+    },
+    {
+      "id": "provenance_macondo_exe",
+      "status": "pass"
+    },
+    {
+      "id": "provenance_corrected_helper",
+      "status": "pass"
+    },
+    {
+      "id": "provenance_kwg",
+      "status": "pass"
+    },
+    {
+      "id": "provenance_klv2",
+      "status": "pass"
+    },
+    {
+      "id": "m963_truncated_helper_not_used",
+      "status": "pass"
+    },
+    {
+      "id": "opponent_version_env",
+      "status": "pass"
+    },
+    {
+      "id": "panel_elapsed_trackable",
+      "status": "pass"
+    },
+    {
+      "id": "panel_elapsed_le_57600s",
+      "status": "pass"
+    },
+    {
+      "id": "wrapper_sha256_frozen",
+      "status": "pass"
+    },
+    {
+      "id": "worktree_path_isolated",
+      "status": "pass"
+    },
+    {
+      "id": "helper_trace_structurally_complete",
+      "status": "pass"
+    },
+    {
+      "id": "helper_returncodes_zero",
+      "status": "pass"
+    },
+    {
+      "id": "helper_trace_no_watchdog_or_timeout",
+      "status": "pass"
+    },
+    {
+      "id": "helper_trace_corrected_m964_executable",
+      "status": "pass"
+    },
+    {
+      "id": "helper_trace_ipc_fields_finite_nonnegative",
+      "status": "pass"
+    },
+    {
+      "id": "helper_trace_not_m963_truncated_binary",
+      "status": "pass"
+    },
+    {
+      "id": "ordered_game_index_0_199",
+      "status": "pass"
+    },
+    {
+      "id": "exactly_100_adjacent_seat_swap_pairs",
+      "status": "pass"
+    },
+    {
+      "id": "seeds_base_plus_index_over_2",
+      "status": "pass"
+    },
+    {
+      "id": "seat_swap_within_pairs",
+      "status": "pass"
+    },
+    {
+      "id": "no_replacements_retries",
+      "status": "pass"
+    },
+    {
+      "id": "no_truncation",
+      "status": "pass"
+    },
+    {
+      "id": "truncated_games_aggregate_zero",
+      "status": "pass"
+    },
+    {
+      "id": "legal_completed_games",
+      "status": "pass"
+    },
+    {
+      "id": "mitsake_decision_walls_finite_positive",
+      "status": "pass"
+    },
+    {
+      "id": "positive_whole_game_mitsake_wall_totals",
+      "status": "pass"
+    },
+    {
+      "id": "mitsake_arm_decision_wall_le_36000s",
+      "status": "pass"
+    },
+    {
+      "id": "persisted_macondo_bestplay_and_cpu_fields",
+      "status": "pass"
+    },
+    {
+      "id": "context_error_allowed_values_only",
+      "status": "pass"
+    },
+    {
+      "id": "bestplay_elapsed_nonnegative_unclipped",
+      "status": "pass"
+    },
+    {
+      "id": "positive_whole_game_macondo_wall_totals",
+      "status": "pass"
+    },
+    {
+      "id": "helper_trace_count_equals_macondo_decisions",
+      "status": "pass"
+    },
+    {
+      "id": "macondo_arm_decision_wall_le_36000s",
+      "status": "pass"
+    },
+    {
+      "id": "stderr_no_watchdog_timeout",
+      "status": "pass"
+    },
+    {
+      "id": "logs_no_turn_jsonl_flag",
+      "status": "pass"
+    },
+    {
+      "id": "logs_no_replacement_language",
+      "status": "pass"
+    },
+    {
+      "id": "no_constructor_deadline_valueerror",
+      "status": "pass"
+    },
+    {
+      "id": "stdout_progress_seed_index_only",
+      "status": "pass"
+    },
+    {
+      "id": "stdout_trailing_report_echo_after_progress",
+      "status": "pass"
+    },
+    {
+      "id": "seed_block_identity",
+      "status": "pass"
+    },
+    {
+      "id": "seed_lifecycle_reflects_launched_panel",
+      "status": "pass"
+    },
+    {
+      "id": "merge_script_hash",
+      "status": "pass"
+    },
+    {
+      "id": "focused_test_hash",
+      "status": "pass"
+    },
+    {
+      "id": "stage_a_helper_contract_hash",
+      "status": "pass"
+    }
+  ],
+  "integrity_failure_causes": [],
+  "unverifiable": [],
+  "notes": [
+    "No scores, winners, spreads, win rates, timing ratios, means, CIs, or arm comparisons are included.",
+    "Decision-wall sums were compared to 36000s internally; only pass/fail is stored.",
+    "M-963 and M-964 helper traces/results were not opened.",
+    "M-965 results/logs/trace were not reopened.",
+    "Seed registry was not modified."
+  ]
+}

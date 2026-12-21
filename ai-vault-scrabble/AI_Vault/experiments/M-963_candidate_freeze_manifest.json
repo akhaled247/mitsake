@@ -1,0 +1,100 @@
+{
+  "experiment_id": "M-963",
+  "status": "IMPLEMENTATION_FROZEN_PRE_INVOCATION",
+  "frozen_utc": "2026-12-11T22:01:00Z",
+  "base_head": "cf6cd80f7ba9545256b1a399a4bfde6c51121958",
+  "branch": "codex/m963-depth1-deadline",
+  "worktree_path": "C:\\GitHub\\scrabble-wt-m963-depth1-deadline",
+  "worktree_head": "cf6cd80f7ba9545256b1a399a4bfde6c51121958",
+  "worktree_dirty": true,
+  "seed_block": "20299275-20299374",
+  "seed_lifecycle": "RESERVED_NOT_INVOKED",
+  "candidate_files": [
+    {
+      "path": "mitsake/scrabble_engine/agents.py",
+      "absolute_path": "C:\\GitHub\\scrabble-wt-m963-depth1-deadline\\mitsake\\scrabble_engine\\agents.py",
+      "sha256": "59f48978265faf5e0c64358e7064df5913c75d83332d63f8dcef02265a9c200e",
+      "bytes": 183453
+    },
+    {
+      "path": "mitsake/scrabble_engine/moves.py",
+      "absolute_path": "C:\\GitHub\\scrabble-wt-m963-depth1-deadline\\mitsake\\scrabble_engine\\moves.py",
+      "sha256": "029831195b77cceb00fa6182d26f9e7cc25b8afc2d0d2cf5768262a80340957b",
+      "bytes": 16784
+    },
+    {
+      "path": "mitsake/scrabble_engine/native_bridge.py",
+      "absolute_path": "C:\\GitHub\\scrabble-wt-m963-depth1-deadline\\mitsake\\scrabble_engine\\native_bridge.py",
+      "sha256": "9a139c157cd60642534c5ba8cb7f077732b7151f6e99fb189a54ca4010ac1238",
+      "bytes": 81109
+    },
+    {
+      "path": "mitsake/scrabble_engine/search_stats.py",
+      "absolute_path": "C:\\GitHub\\scrabble-wt-m963-depth1-deadline\\mitsake\\scrabble_engine\\search_stats.py",
+      "sha256": "9379c9aa7020495acaba9fba424350d3464f729ebc56908288ecaec04eceeaa6",
+      "bytes": 20162
+    },
+    {
+      "path": "mitsake/scrabble_native/src/lib.rs",
+      "absolute_path": "C:\\GitHub\\scrabble-wt-m963-depth1-deadline\\mitsake\\scrabble_native\\src\\lib.rs",
+      "sha256": "6351b9b13e6335b7076288b90a42cf8104e58e1eda32092c037d8b09b9a23b87",
+      "bytes": 154068
+    },
+    {
+      "path": "mitsake/scrabble_native/src/search.rs",
+      "absolute_path": "C:\\GitHub\\scrabble-wt-m963-depth1-deadline\\mitsake\\scrabble_native\\src\\search.rs",
+      "sha256": "f5ad653279c2a86bcea94791ccb06f365a9bcab0fdbe21905b0c924c8080136d",
+      "bytes": 484147
+    },
+    {
+      "path": "mitsake/tests/test_depth2_rollout.py",
+      "absolute_path": "C:\\GitHub\\scrabble-wt-m963-depth1-deadline\\mitsake\\tests\\test_depth2_rollout.py",
+      "sha256": "f74b972f17c108407a91c22cd152d2034d6cc3f868f95fc979d94cf80d6eb9f0",
+      "bytes": 87107
+    },
+    {
+      "path": "mitsake/tests/test_m963_depth1_total_decision_deadline.py",
+      "absolute_path": "C:\\GitHub\\scrabble-wt-m963-depth1-deadline\\mitsake\\tests\\test_m963_depth1_total_decision_deadline.py",
+      "sha256": "a25b9cb4fbc38a7f5db61e17320af3c843364b8968917356d5a155d80aae46e7",
+      "bytes": 13497,
+      "tracked": false
+    }
+  ],
+  "compiled_interpreter_native_extension": {
+    "path": "C:\\GitHub\\scrabble\\mitsake\\.venv\\Lib\\site-packages\\scrabble_native\\scrabble_native.cp313-win_amd64.pyd",
+    "sha256": "5473525b98f735aa2597beca9eb54197ab1876cbe3b40d13b3e9df27227e18e7",
+    "bytes": 2979328
+  },
+  "outcome_blind_wrapper": {
+    "path": "C:\\GitHub\\scrabble\\mitsake\\scripts\\m962_outcome_blind_panel.py",
+    "sha256": "e062e404fe25d365a6fe7c97bb431d57a6c100ef4ed8dd955c104bcba96705ed",
+    "bytes": 23347
+  },
+  "focused_test_evidence": {
+    "independently_verified": true,
+    "rerun_this_freeze_session": false,
+    "verified_utc": "2026-12-11T21:58:38Z",
+    "cwd": "C:\\GitHub\\scrabble-wt-m963-depth1-deadline\\mitsake",
+    "interpreter": "C:\\GitHub\\scrabble\\mitsake\\.venv\\Scripts\\python.exe",
+    "command": "python -m pytest tests\\test_m963_depth1_total_decision_deadline.py tests\\test_depth2_rollout.py tests\\test_moves.py tests\\test_agents.py --override-ini addopts= -q --tb=line",
+    "targeted_files": [
+      "mitsake/tests/test_m963_depth1_total_decision_deadline.py",
+      "mitsake/tests/test_depth2_rollout.py",
+      "mitsake/tests/test_moves.py",
+      "mitsake/tests/test_agents.py"
+    ],
+    "passed": 146,
+    "failed": 0,
+    "elapsed_s": 10.15,
+    "exit_code": 0,
+    "summary_line": "146 passed in 10.15s"
+  },
+  "implementation_limit": {
+    "match_backend": "rust",
+    "python_depth1_rootgen_and_search_deadline": "tested",
+    "python_exact_endgame": "fails closed; Python solve_exact is unbounded",
+    "rust_exact_endgame": "uses remaining full-decision budget"
+  },
+  "not_invoked": true,
+  "no_outcomes": true
+}

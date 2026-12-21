@@ -1,0 +1,529 @@
+{
+  "experiment_id": "M-968",
+  "audit_class": "INTEGRITY_ONLY",
+  "outcome_blind": true,
+  "strength_analysis": "permitted",
+  "outcome_analysis_prohibited": false,
+  "one_shot_strength_analysis_permitted": true,
+  "audit_verdict": "INTEGRITY_PASS",
+  "overall": "pass",
+  "panel_exit_code": 0,
+  "utc_start": "2026-12-12T07:13:50Z",
+  "utc_end": "2026-12-12T11:01:26Z",
+  "seed_block": "20299775-20299874",
+  "seed_lifecycle": "INVOKED_RETIRED",
+  "counts": {
+    "stdout_log_present_bytes": 18518,
+    "stderr_log_present_bytes": 0,
+    "process_status_utc_elapsed_seconds": 13656.0,
+    "freeze_paths_checked": 20,
+    "complete_game_rows": 200,
+    "scheduled_games": 200,
+    "games_field": 200,
+    "panel_elapsed_source": "provenance_process_clocks",
+    "panel_elapsed_seconds_metadata": 13654.090793799958,
+    "helper_trace_records": 2425,
+    "end_reason_is_legal_terminal_only": true,
+    "distinct_end_reason_count": 1,
+    "end_reason_labels": [
+      "playout"
+    ],
+    "mitsake_arm_wall_within_36000s": true,
+    "mitsake_decision_count": 2379,
+    "games_with_persisted_macondo_bestplay_fields": 200,
+    "macondo_arm_wall_within_36000s": true,
+    "macondo_decision_count": 2425,
+    "stdout_progress_lines": 200,
+    "stdout_has_trailing_json_echo": true,
+    "seed_block": "20299775-20299874",
+    "seed_lifecycle": "INVOKED_RETIRED"
+  },
+  "criteria": [
+    {
+      "id": "required_artifacts_present",
+      "status": "pass",
+      "evidence": "experiments/M-968_{results,helper_trace,process_status,panel_stdout,panel_stderr,launch.ps1,candidate_freeze_manifest,prereg} + M-964_seedless_helper_diagnostic.json"
+    },
+    {
+      "id": "panel_process_exited_zero",
+      "status": "pass",
+      "evidence": "M-968_process_status.json panel_exit_code"
+    },
+    {
+      "id": "process_status_experiment_id",
+      "status": "pass",
+      "evidence": "M-968_process_status.json experiment_id"
+    },
+    {
+      "id": "process_status_utc_window_parseable",
+      "status": "pass",
+      "evidence": "M-968_process_status.json utc_start/utc_end"
+    },
+    {
+      "id": "panel_elapsed_utc_limit",
+      "status": "pass",
+      "evidence": "M-968_process_status.json utc_end-utc_start vs 57600s"
+    },
+    {
+      "id": "freeze_and_pin_hashes",
+      "status": "pass",
+      "evidence": "M-968_candidate_freeze_manifest.json engine_head_files/m967_harness_overlay_files/m964_helper_wrapper_files + pinned pyd/helper/macondo/kwg/klv2/prereg/launcher/stage_a"
+    },
+    {
+      "id": "worktree_head",
+      "status": "pass",
+      "evidence": "git rev-parse HEAD in C:\\GitHub\\scrabble-wt-m967-depth2-deadline"
+    },
+    {
+      "id": "results_json_object",
+      "status": "pass",
+      "evidence": "M-968_results.json root object"
+    },
+    {
+      "id": "games_detail_present",
+      "status": "pass",
+      "evidence": "M-968_results.json games_detail"
+    },
+    {
+      "id": "exactly_200_games",
+      "status": "pass",
+      "evidence": "M-968_results.json games/scheduled_games/len(games_detail)"
+    },
+    {
+      "id": "experiment_id",
+      "status": "pass",
+      "evidence": "M-968_results.json experiment_id"
+    },
+    {
+      "id": "opponent_bot",
+      "status": "pass",
+      "evidence": "M-968_results.json opponent_bot"
+    },
+    {
+      "id": "macondo_bot_code",
+      "status": "pass",
+      "evidence": "M-968_results.json macondo_bot_code"
+    },
+    {
+      "id": "lexicon_nwl23",
+      "status": "pass",
+      "evidence": "M-968_results.json lexicon"
+    },
+    {
+      "id": "frozen_deadline_flag_5000",
+      "status": "pass",
+      "evidence": "M-968_results.json search_total_decision_deadline_ms"
+    },
+    {
+      "id": "required_warmup",
+      "status": "pass",
+      "evidence": "M-968_results.json search_native_warmup_ms"
+    },
+    {
+      "id": "no_turn_jsonl_in_report",
+      "status": "pass",
+      "evidence": "M-968_results.json top-level keys excluding games_detail"
+    },
+    {
+      "id": "no_turn_jsonl_file",
+      "status": "pass",
+      "evidence": "experiments glob M-968*turn*"
+    },
+    {
+      "id": "seat_swap_pairs_flag",
+      "status": "pass",
+      "evidence": "M-968_results.json seat_swap_pairs"
+    },
+    {
+      "id": "preserve_agent_racks_off",
+      "status": "pass",
+      "evidence": "M-968_results.json preserve_agent_racks"
+    },
+    {
+      "id": "candidate_knobs_recorded",
+      "status": "pass",
+      "evidence": "M-968_results.json depth/cap/deadline/candidates/trials/pool/reply_eval/allocator"
+    },
+    {
+      "id": "extra_search_packages_off",
+      "status": "pass",
+      "evidence": "M-968_results.json extra search_* flags"
+    },
+    {
+      "id": "parallel_root_policy_is_champion_legacy_fixed",
+      "status": "pass",
+      "evidence": "M-968_results.json search_parallel_root_policy"
+    },
+    {
+      "id": "reject_score_sacrifice_override",
+      "status": "pass",
+      "evidence": "M-968_results.json search_reject_score_sacrifice_override"
+    },
+    {
+      "id": "provenance_present",
+      "status": "pass",
+      "evidence": "M-968_results.json m962_provenance"
+    },
+    {
+      "id": "workers_and_timeout_env",
+      "status": "pass",
+      "evidence": "m962_provenance.workers MITSAKE_SEARCH_PARALLEL_WORKERS/MACONDO_BOT_SIM_THREADS/GOMAXPROCS/MACONDO_BOT_DECISION_TIMEOUT_SEC=5.0/MACONDO_CGP_BOT_TIMEOUT_SIM=600"
+    },
+    {
+      "id": "provenance_native_pyd",
+      "status": "pass",
+      "evidence": "m962_provenance.native_extension.sha256"
+    },
+    {
+      "id": "provenance_macondo_exe",
+      "status": "pass",
+      "evidence": "m962_provenance.macondo_exe.sha256"
+    },
+    {
+      "id": "provenance_corrected_helper",
+      "status": "pass",
+      "evidence": "m962_provenance.macondo_helper.sha256"
+    },
+    {
+      "id": "provenance_kwg",
+      "status": "pass",
+      "evidence": "m962_provenance.nwl23_kwg.sha256"
+    },
+    {
+      "id": "provenance_klv2",
+      "status": "pass",
+      "evidence": "m962_provenance.nwl23_klv2.sha256"
+    },
+    {
+      "id": "m963_truncated_helper_not_used",
+      "status": "pass",
+      "evidence": "m962_provenance.macondo_helper.sha256 != m963 pin"
+    },
+    {
+      "id": "opponent_version_env",
+      "status": "pass",
+      "evidence": "m962_provenance.opponent_version"
+    },
+    {
+      "id": "panel_elapsed_trackable",
+      "status": "pass",
+      "evidence": "m962_provenance.process_clocks.panel_elapsed_seconds"
+    },
+    {
+      "id": "panel_elapsed_le_57600s",
+      "status": "pass",
+      "evidence": "m962_provenance.process_clocks.panel_elapsed_seconds vs 57600"
+    },
+    {
+      "id": "wrapper_sha256_frozen",
+      "status": "pass",
+      "evidence": "m962_provenance.wrapper_sha256"
+    },
+    {
+      "id": "worktree_path_isolated",
+      "status": "pass",
+      "evidence": "m962_provenance.worktree"
+    },
+    {
+      "id": "helper_trace_structurally_complete",
+      "status": "pass",
+      "evidence": "M-968_helper_trace.jsonl records 1-2425"
+    },
+    {
+      "id": "helper_returncodes_zero",
+      "status": "pass",
+      "evidence": "M-968_helper_trace.jsonl returncode all records"
+    },
+    {
+      "id": "helper_trace_no_watchdog_or_timeout",
+      "status": "pass",
+      "evidence": "M-968_helper_trace.jsonl timed_out/cpu_limit_fired (600s watchdog classification)"
+    },
+    {
+      "id": "helper_trace_corrected_m964_executable",
+      "status": "pass",
+      "evidence": "M-968_helper_trace.jsonl executable"
+    },
+    {
+      "id": "helper_trace_ipc_fields_finite_nonnegative",
+      "status": "pass",
+      "evidence": "M-968_helper_trace.jsonl wall_seconds/user_cpu_seconds/kernel_cpu_seconds"
+    },
+    {
+      "id": "helper_trace_not_m963_truncated_binary",
+      "status": "pass",
+      "evidence": "M-968_helper_trace.jsonl executable name"
+    },
+    {
+      "id": "ordered_game_index_0_199",
+      "status": "pass",
+      "evidence": "games_detail[].index 0-199"
+    },
+    {
+      "id": "exactly_100_adjacent_seat_swap_pairs",
+      "status": "pass",
+      "evidence": "games_detail pairs (2k,2k+1) shared seed"
+    },
+    {
+      "id": "seeds_base_plus_index_over_2",
+      "status": "pass",
+      "evidence": "games_detail[].seed == 20299775 + index//2"
+    },
+    {
+      "id": "seat_swap_within_pairs",
+      "status": "pass",
+      "evidence": "games_detail[].agent_a_starts swapped within pairs"
+    },
+    {
+      "id": "no_replacements_retries",
+      "status": "pass",
+      "evidence": "games_detail[].external_source"
+    },
+    {
+      "id": "no_truncation",
+      "status": "pass",
+      "evidence": "games_detail[].truncated"
+    },
+    {
+      "id": "truncated_games_aggregate_zero",
+      "status": "pass",
+      "evidence": "M-968_results.json truncated_games"
+    },
+    {
+      "id": "legal_completed_games",
+      "status": "pass",
+      "evidence": "games_detail[].end_reason terminal labels only"
+    },
+    {
+      "id": "mitsake_decision_walls_finite_positive",
+      "status": "pass",
+      "evidence": "games_detail[].full_decision_wall_ms_by_decision"
+    },
+    {
+      "id": "positive_whole_game_mitsake_wall_totals",
+      "status": "pass",
+      "evidence": "games_detail[].full_decision_wall_ms_total"
+    },
+    {
+      "id": "mitsake_arm_decision_wall_le_36000s",
+      "status": "pass",
+      "evidence": "sum full_decision_wall_ms_total compared internally to 36000s"
+    },
+    {
+      "id": "persisted_macondo_bestplay_and_cpu_fields",
+      "status": "pass",
+      "evidence": "games_detail required BestPlay/context/helper/CPU keys 0-199"
+    },
+    {
+      "id": "context_error_allowed_values_only",
+      "status": "pass",
+      "evidence": "games_detail[].macondo_bestplay_context_errors in {\"\",\"context deadline exceeded\"}"
+    },
+    {
+      "id": "bestplay_elapsed_nonnegative_unclipped",
+      "status": "pass",
+      "evidence": "games_detail[].macondo_bestplay_wall_ms_by_decision"
+    },
+    {
+      "id": "positive_whole_game_macondo_wall_totals",
+      "status": "pass",
+      "evidence": "games_detail[].macondo_bestplay_wall_ms_total"
+    },
+    {
+      "id": "helper_trace_count_equals_macondo_decisions",
+      "status": "pass",
+      "evidence": "helper_trace 2425 == summed macondo_bestplay_wall_ms_by_decision lengths"
+    },
+    {
+      "id": "macondo_arm_decision_wall_le_36000s",
+      "status": "pass",
+      "evidence": "sum macondo_bestplay_wall_ms_total compared internally to 36000s"
+    },
+    {
+      "id": "stderr_no_watchdog_timeout",
+      "status": "pass",
+      "evidence": "M-968_panel_stderr.log empty"
+    },
+    {
+      "id": "logs_no_turn_jsonl_flag",
+      "status": "pass",
+      "evidence": "stdout/stderr token scan"
+    },
+    {
+      "id": "logs_no_replacement_language",
+      "status": "pass",
+      "evidence": "stdout/stderr token scan"
+    },
+    {
+      "id": "no_constructor_deadline_valueerror",
+      "status": "pass",
+      "evidence": "stdout/stderr token scan (M-962 class)"
+    },
+    {
+      "id": "stdout_progress_seed_index_only",
+      "status": "pass",
+      "evidence": "M-968_panel_stdout.log progress lines 1-200"
+    },
+    {
+      "id": "stdout_trailing_report_echo_after_progress",
+      "status": "pass",
+      "evidence": "M-968_panel_stdout.log after L200"
+    },
+    {
+      "id": "seed_block_identity",
+      "status": "pass",
+      "evidence": "docs/plan/benchmark-seeds.md | 20299775 |"
+    },
+    {
+      "id": "seed_lifecycle_reflects_launched_panel",
+      "status": "pass",
+      "evidence": "docs/plan/benchmark-seeds.md status INVOKED_RETIRED"
+    },
+    {
+      "id": "launcher_matched_5000ms_ceilings",
+      "status": "pass",
+      "evidence": "M-968_launch.ps1 argv/env 5000ms and 5.0s"
+    },
+    {
+      "id": "launcher_watchdog_600s_not_thinking_time",
+      "status": "pass",
+      "evidence": "M-968_launch.ps1 MACONDO_CGP_BOT_TIMEOUT_SIM=600"
+    },
+    {
+      "id": "launcher_base_seed_20299775",
+      "status": "pass",
+      "evidence": "M-968_launch.ps1 --base-seed 20299775"
+    },
+    {
+      "id": "launcher_no_turn_jsonl",
+      "status": "pass",
+      "evidence": "M-968_launch.ps1 argv"
+    },
+    {
+      "id": "launcher_corrected_helper_env",
+      "status": "pass",
+      "evidence": "M-968_launch.ps1 MACONDO_CGP_BOT_EXE m964"
+    },
+    {
+      "id": "merge_script_hash",
+      "status": "pass",
+      "evidence": "worktree mitsake/scripts/run_bench_external.py"
+    },
+    {
+      "id": "focused_test_hash",
+      "status": "pass",
+      "evidence": "worktree mitsake/tests/test_bench_external.py"
+    },
+    {
+      "id": "stage_a_helper_contract_hash",
+      "status": "pass",
+      "evidence": "M-964_seedless_helper_diagnostic.json"
+    }
+  ],
+  "integrity_failure_causes": [],
+  "unverifiable": [],
+  "notes": [
+    "No scores, winners, spreads, win rates, timing ratios, means, CIs, or arm comparisons are included.",
+    "Decision-wall sums were compared to 36000s internally; only pass/fail is stored.",
+    "M-963 and M-964 helper traces/results were not opened.",
+    "M-963/M-964 traces and M-965/M-966/M-967 outcome fields were not opened for this audit.",
+    "Seed registry was not modified."
+  ],
+  "evidence": {
+    "preregistration": "ai-vault-scrabble/AI_Vault/experiments/M-968_depth2_deadline_macondo_preregistration.md#Integrity",
+    "prereg_integrity_items": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "prereg_integrity_items_failed": [],
+    "process_status": {
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-968_process_status.json",
+      "fields": [
+        "experiment_id=M-968",
+        "panel_exit_code=0",
+        "results_json_exists=true",
+        "helper_trace_jsonl_exists=true",
+        "panel_stdout_log_exists=true",
+        "panel_stderr_log_exists=true",
+        "utc_start=2026-12-12T07:13:50Z",
+        "utc_end=2026-12-12T11:01:26Z"
+      ]
+    },
+    "results": {
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-968_results.json",
+      "records": "games_detail index 0-199",
+      "fields_inspected": [
+        "index",
+        "seed",
+        "pairing_key",
+        "agent_a_starts",
+        "truncated",
+        "end_reason",
+        "external_source",
+        "full_decision_wall_ms_total",
+        "full_decision_wall_ms_by_decision",
+        "macondo_bestplay_wall_ms_total",
+        "macondo_bestplay_wall_ms_by_decision",
+        "macondo_bestplay_context_errors",
+        "macondo_process_cpu_seconds",
+        "macondo_helper_wall_seconds_total",
+        "macondo_helper_call_count",
+        "macondo_helper_timed_out",
+        "macondo_helper_cpu_limit_fired",
+        "mitsake_process_cpu_seconds"
+      ],
+      "play_score_winner_spread_fields": "not_inspected"
+    },
+    "helper_trace": {
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-968_helper_trace.jsonl",
+      "records": "1-2425",
+      "fields_inspected": [
+        "returncode",
+        "timed_out",
+        "cpu_limit_fired",
+        "executable",
+        "wall_seconds",
+        "user_cpu_seconds",
+        "kernel_cpu_seconds"
+      ],
+      "play_or_score_fields": "not_inspected"
+    },
+    "stdout": {
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-968_panel_stdout.log",
+      "lines": "progress L1-L200 then trailing JSON echo",
+      "first_line": "game 1/200 seed=20299775",
+      "last_progress_line": "game 200/200 seed=20299874",
+      "note": "counts/order/seed only; no spread= tokens; outcome JSON echo not parsed for scores"
+    },
+    "stderr": {
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-968_panel_stderr.log",
+      "bytes": 0
+    },
+    "launcher": {
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-968_launch.ps1",
+      "registered_flags_present": [
+        "--search-rollout-depth 2",
+        "--search-total-decision-deadline-ms 5000",
+        "--search-rollout-depth-ms-cap 5000",
+        "--search-candidates 12",
+        "--search-trials 8",
+        "--search-candidate-pool equity_score_union",
+        "--search-warmup-native",
+        "--base-seed 20299775",
+        "--games 200",
+        "--seat-swap-pairs",
+        "--macondo-opponent macondo-elite"
+      ],
+      "helper_env": "MACONDO_CGP_BOT_EXE=...context-bound-m964.exe; MACONDO_BOT_DECISION_TIMEOUT_SEC=5.0; MACONDO_CGP_BOT_TIMEOUT_SIM=600"
+    },
+    "freeze_manifest": "ai-vault-scrabble/AI_Vault/experiments/M-968_candidate_freeze_manifest.json",
+    "worktree": "C:\\GitHub\\scrabble-wt-m967-depth2-deadline HEAD cf6cd80f7ba9545256b1a399a4bfde6c51121958",
+    "seed_registry_row": "docs/plan/benchmark-seeds.md line starting | 20299775 | status INVOKED_RETIRED (read-only)"
+  },
+  "exact_integrity_failures": []
+}

@@ -1,0 +1,172 @@
+{
+  "experiment": "M1106",
+  "status": "COMPLETE_PAIRED_FULL_GAME_DIAGNOSTIC",
+  "frozen_sha256": "58597746526577ceeb7873662f928e09cb8eaa9bb73282be2ede0776ad390836",
+  "preregistration_sha256": "998031e66488ebd7fddcbccbb90fda8cb91c788d65b9a6e79432131e1bf39dd8",
+  "worlds_per_view": 8,
+  "positions": [
+    {
+      "view_index": 0,
+      "source": "M1094_Quackle",
+      "outcome_stratum": "L",
+      "seed_cluster": 20301821,
+      "candidate_actions": {
+        "equity": "12F AUREI 17",
+        "max_score": "C2 AIRER 20"
+      },
+      "paired_policy_results": {
+        "max_score": {
+          "worlds": 8,
+          "score_root_minus_equity_root_wdl_points": -0.25,
+          "paired_world_bootstrap_95_ci": [
+            -0.75,
+            0.25
+          ],
+          "score_root_favorable_worlds": 1,
+          "score_root_minus_equity_root_mean_spread": -19.625,
+          "paired_spread_bootstrap_95_ci": [
+            -78.5,
+            39.25
+          ]
+        },
+        "depth1_search": {
+          "worlds": 8,
+          "score_root_minus_equity_root_wdl_points": 0.25,
+          "paired_world_bootstrap_95_ci": [
+            0.0,
+            0.5
+          ],
+          "score_root_favorable_worlds": 2,
+          "score_root_minus_equity_root_mean_spread": 13.875,
+          "paired_spread_bootstrap_95_ci": [
+            -23.625,
+            50.5
+          ]
+        }
+      }
+    },
+    {
+      "view_index": 1,
+      "source": "M1094_Quackle",
+      "outcome_stratum": "W",
+      "seed_cluster": 20301811,
+      "candidate_actions": {
+        "equity": "H7 GOY 7",
+        "max_score": "K3 STING 26"
+      },
+      "paired_policy_results": {
+        "max_score": {
+          "worlds": 8,
+          "score_root_minus_equity_root_wdl_points": 0.0,
+          "paired_world_bootstrap_95_ci": [
+            -0.5,
+            0.5
+          ],
+          "score_root_favorable_worlds": 2,
+          "score_root_minus_equity_root_mean_spread": -9.75,
+          "paired_spread_bootstrap_95_ci": [
+            -107.125,
+            93.75
+          ]
+        },
+        "depth1_search": {
+          "worlds": 8,
+          "score_root_minus_equity_root_wdl_points": 0.25,
+          "paired_world_bootstrap_95_ci": [
+            0.0,
+            0.625
+          ],
+          "score_root_favorable_worlds": 2,
+          "score_root_minus_equity_root_mean_spread": 46.5,
+          "paired_spread_bootstrap_95_ci": [
+            -33.75,
+            105.875
+          ]
+        }
+      }
+    },
+    {
+      "view_index": 2,
+      "source": "M1099_SIMMING",
+      "outcome_stratum": "L",
+      "seed_cluster": 20301827,
+      "candidate_actions": {
+        "equity": "I11 TIE 13",
+        "max_score": "I11 TIRE 16"
+      },
+      "paired_policy_results": {
+        "max_score": {
+          "worlds": 8,
+          "score_root_minus_equity_root_wdl_points": 0.125,
+          "paired_world_bootstrap_95_ci": [
+            -0.25,
+            0.5
+          ],
+          "score_root_favorable_worlds": 2,
+          "score_root_minus_equity_root_mean_spread": 4.125,
+          "paired_spread_bootstrap_95_ci": [
+            -61.25,
+            81.62812499999995
+          ]
+        },
+        "depth1_search": {
+          "worlds": 8,
+          "score_root_minus_equity_root_wdl_points": -0.25,
+          "paired_world_bootstrap_95_ci": [
+            -0.625,
+            0.0
+          ],
+          "score_root_favorable_worlds": 0,
+          "score_root_minus_equity_root_mean_spread": -47.125,
+          "paired_spread_bootstrap_95_ci": [
+            -120.50625,
+            26.0
+          ]
+        }
+      }
+    },
+    {
+      "view_index": 3,
+      "source": "M1099_SIMMING",
+      "outcome_stratum": "W",
+      "seed_cluster": 20301838,
+      "candidate_actions": {
+        "equity": "M6 MOOED 25",
+        "max_score": "L6 OMS 27"
+      },
+      "paired_policy_results": {
+        "max_score": {
+          "worlds": 8,
+          "score_root_minus_equity_root_wdl_points": -0.25,
+          "paired_world_bootstrap_95_ci": [
+            -0.625,
+            0.25
+          ],
+          "score_root_favorable_worlds": 1,
+          "score_root_minus_equity_root_mean_spread": -42.5,
+          "paired_spread_bootstrap_95_ci": [
+            -98.125,
+            6.75
+          ]
+        },
+        "depth1_search": {
+          "worlds": 8,
+          "score_root_minus_equity_root_wdl_points": -0.125,
+          "paired_world_bootstrap_95_ci": [
+            -0.5,
+            0.25
+          ],
+          "score_root_favorable_worlds": 1,
+          "score_root_minus_equity_root_mean_spread": -32.375,
+          "paired_spread_bootstrap_95_ci": [
+            -108.75625,
+            29.125
+          ]
+        }
+      }
+    }
+  ],
+  "full_game_records": 128,
+  "no_game_seeds": true,
+  "interpretation_limit": "Outcome-stratified archived positions and eight hidden worlds per view are exploratory; bootstrap intervals are discrete and do not establish strength against Quackle or SIMMING."
+}

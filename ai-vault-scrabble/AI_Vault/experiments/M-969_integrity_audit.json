@@ -1,0 +1,394 @@
+{
+  "experiment_id": "M-969",
+  "audit_class": "INTEGRITY_ONLY",
+  "outcome_blind": true,
+  "strength_analysis": "prohibited",
+  "outcome_analysis_prohibited": true,
+  "overall": "fail",
+  "audit_verdict": "INTEGRITY_STOP",
+  "panel_exit_code": 1,
+  "utc_start": "2026-12-12T12:57:46Z",
+  "utc_end": "2026-12-12T12:59:00Z",
+  "seed_block": "20299875-20299974",
+  "seed_lifecycle": "INVOKED_RETIRED",
+  "exact_failure_reason": "Panel child exited 1 without writing M-969_results.json. UTC 2026-12-12T12:57:46Z\u201312:59:00Z (74.0 s). Stdout empty (0/200 progress lines). stderr: M962IntegrityError from worktree m962_outcome_blind_panel.py:150 (attach_and_validate_game_telemetry) wrapping nonempty Macondo context_error at decision 0 after the first game row. Helper trace 12 records; returncode nonzero=0; timed_out/cpu_limit_fired=0; executable macondo-cgp-bot-v0.13.9-context-bound-m964.exe. Exact context_error string unobserved (JSONL has stdout_sha256 only). Prereg Integrity items 4 and 5 fail: fewer than 200 complete legal games / 100 pairs; missing results JSON; nonempty context_error rejected by wrapper (prereg allows empty or 'context deadline exceeded'). Not a Python communicate/watchdog timeout. Not a constructor ValueError. Same wrapper-empty-context_error class as M-963. Outcome analysis is prohibited.",
+  "counts": {
+    "results_json_exists": false,
+    "stdout_log_present_bytes": 0,
+    "stderr_log_present_bytes": 1146,
+    "helper_trace_present_bytes": 6850,
+    "process_status_utc_elapsed_seconds": 74.0,
+    "freeze_paths_checked": 19,
+    "manifest_sha256": "e90b52258d572d06c44c6c11dca6097618e60f7a07e04bebd3e685b33136873c",
+    "prereg_sha256": "7922b0bb405c6997bd8bc843e52195ffa2845d338e46f089a11f099e6df3f7bd",
+    "launcher_sha256": "482e04fcaee0c8a3d91287fb7d96e61e84cb978417703398ff4198eeb5d73dd8",
+    "isolated_pyd_sha256": "71751729ff53b61395cc61834b2836ec82047fd894a3a9ba45c4c8ce4b7636dc",
+    "shared_venv_pyd_sha256": "ed46b73caa0e1a33d1370feb86e6f34d3afa5c8454e0cc77b928b468f089db6c",
+    "helper_trace_records": 12,
+    "helper_nonzero_returncode_count": 0,
+    "helper_watchdog_or_timeout_count": 0,
+    "helper_trace_key_union": [
+      "cpu_limit_fired",
+      "create_filetime_100ns",
+      "ended_monotonic_ns",
+      "executable",
+      "exit_filetime_100ns",
+      "kernel_cpu_seconds",
+      "pid",
+      "returncode",
+      "started_monotonic_ns",
+      "stderr_sha256",
+      "stdout_sha256",
+      "timed_out",
+      "user_cpu_seconds",
+      "wall_seconds"
+    ],
+    "stdout_progress_lines": 0,
+    "stdout_has_trailing_json_echo": false,
+    "seed_block": "20299875-20299974",
+    "seed_lifecycle": "INVOKED_RETIRED"
+  },
+  "evidence": {
+    "preregistration": "ai-vault-scrabble/AI_Vault/experiments/M-969_score_exch_macondo_preregistration.md#Integrity",
+    "prereg_integrity_items_failed": [
+      4,
+      5
+    ],
+    "process_status": {
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-969_process_status.json",
+      "fields": [
+        "panel_exit_code=1",
+        "results_json_exists=false",
+        "helper_trace_jsonl_exists=true"
+      ]
+    },
+    "stdout": {
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-969_panel_stdout.log",
+      "bytes": 0,
+      "lines": "empty",
+      "note": "0 progress lines; no trailing JSON echo; wrap failed before first game print"
+    },
+    "stderr": {
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-969_panel_stderr.log",
+      "lines": "L1-L16",
+      "raise_site": "mitsake/scripts/m962_outcome_blind_panel.py:150 (worktree)",
+      "wrapper_frames": [
+        "m962_outcome_blind_panel.py:605/573",
+        "ex043_macondo_panel.py:542",
+        "m962_outcome_blind_panel.py:206"
+      ],
+      "exception": "M962IntegrityError: Macondo context_error is not empty at decision 0"
+    },
+    "helper_trace": {
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-969_helper_trace.jsonl",
+      "records": 12,
+      "failing_fields_inspected": [
+        "returncode",
+        "timed_out",
+        "cpu_limit_fired",
+        "executable",
+        "wall_seconds",
+        "user_cpu_seconds",
+        "kernel_cpu_seconds"
+      ],
+      "play_or_score_fields": "not_inspected",
+      "context_error_in_jsonl_keys": false
+    },
+    "launcher": {
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-969_launch.ps1",
+      "registered_flags_present": [
+        "--search-rollout-depth 2",
+        "--search-depth2-inner-eval score_exch",
+        "--search-total-decision-deadline-ms 5000",
+        "--search-candidates 12",
+        "--search-trials 8",
+        "--search-candidate-pool equity_score_union",
+        "--search-warmup-native",
+        "--base-seed 20299875",
+        "--games 200",
+        "--seat-swap-pairs",
+        "--macondo-opponent macondo-elite"
+      ],
+      "no_turn_jsonl_out": true,
+      "helper_env": "MACONDO_CGP_BOT_EXE=...context-bound-m964.exe",
+      "macondo_decision_timeout_sec": "5.0",
+      "isolated_worktree": "C:\\GitHub\\scrabble-wt-m969-score-exch"
+    },
+    "freeze_manifest": "ai-vault-scrabble/AI_Vault/experiments/M-969_candidate_freeze_manifest.json",
+    "worktree_head": "cf6cd80f7ba9545256b1a399a4bfde6c51121958",
+    "engine_three_file_git_diff_sha256": "19edfdbcfd3983a799ea327a49dfc05f254a4d7d2eb646ef91eaaa135b5658c9",
+    "seed_registry_row": "docs/plan/benchmark-seeds.md line starting | 20299875 | status INVOKED_RETIRED (read-only)"
+  },
+  "criteria": [
+    {
+      "id": "required_artifacts_present",
+      "status": "fail",
+      "cause": "M-969_results.json missing; other required logs/trace/status/prereg/manifest/launcher/stage-A present"
+    },
+    {
+      "id": "panel_process_exited_zero",
+      "status": "fail",
+      "cause": "panel_exit_code=1"
+    },
+    {
+      "id": "process_status_experiment_id",
+      "status": "pass"
+    },
+    {
+      "id": "process_status_utc_window_parseable",
+      "status": "pass"
+    },
+    {
+      "id": "panel_elapsed_utc_limit",
+      "status": "pass"
+    },
+    {
+      "id": "shared_venv_pyd_unmodified",
+      "status": "pass"
+    },
+    {
+      "id": "freeze_and_pin_hashes",
+      "status": "pass"
+    },
+    {
+      "id": "worktree_head",
+      "status": "pass"
+    },
+    {
+      "id": "engine_three_file_git_diff_sha256",
+      "status": "pass"
+    },
+    {
+      "id": "score_exch_sources_present_on_worktree",
+      "status": "pass"
+    },
+    {
+      "id": "launcher_registered_flags",
+      "status": "pass"
+    },
+    {
+      "id": "helper_trace_structurally_complete",
+      "status": "pass"
+    },
+    {
+      "id": "helper_returncodes_zero",
+      "status": "pass"
+    },
+    {
+      "id": "helper_trace_no_watchdog_or_timeout",
+      "status": "pass"
+    },
+    {
+      "id": "helper_trace_corrected_m964_executable",
+      "status": "pass"
+    },
+    {
+      "id": "helper_trace_ipc_fields_finite_nonnegative",
+      "status": "pass"
+    },
+    {
+      "id": "helper_trace_not_m963_truncated_binary",
+      "status": "pass"
+    },
+    {
+      "id": "helper_trace_no_play_score_keys",
+      "status": "pass"
+    },
+    {
+      "id": "exactly_200_games",
+      "status": "fail",
+      "cause": "M-969_results.json absent; 0 complete legal games / 0 pairs persisted"
+    },
+    {
+      "id": "exactly_100_adjacent_seat_swap_pairs",
+      "status": "fail",
+      "cause": "no results JSON"
+    },
+    {
+      "id": "stdout_progress_seed_index_only",
+      "status": "fail",
+      "cause": "progress_lines=0"
+    },
+    {
+      "id": "stderr_shows_wrapper_integrity_error",
+      "status": "pass"
+    },
+    {
+      "id": "context_error_allowed_values_only",
+      "status": "fail",
+      "cause": "wrapper rejected nonempty context_error at decision 0; exact string unobserved (not stored in helper JSONL); prereg allows empty or 'context deadline exceeded'"
+    },
+    {
+      "id": "no_turn_jsonl_file",
+      "status": "pass"
+    },
+    {
+      "id": "logs_no_turn_jsonl_flag",
+      "status": "pass"
+    },
+    {
+      "id": "logs_no_replacement_language",
+      "status": "pass"
+    },
+    {
+      "id": "no_constructor_deadline_valueerror",
+      "status": "pass"
+    },
+    {
+      "id": "seed_lifecycle_reflects_launched_panel",
+      "status": "pass"
+    },
+    {
+      "id": "merge_script_hash",
+      "status": "pass"
+    },
+    {
+      "id": "focused_test_hash",
+      "status": "pass"
+    },
+    {
+      "id": "stage_a_helper_contract_hash",
+      "status": "pass"
+    },
+    {
+      "id": "wrapper_file_hash",
+      "status": "pass"
+    },
+    {
+      "id": "results_json_object",
+      "status": "fail",
+      "cause": "unverifiable: M-969_results.json absent"
+    },
+    {
+      "id": "games_detail_present",
+      "status": "fail",
+      "cause": "unverifiable: M-969_results.json absent"
+    },
+    {
+      "id": "experiment_id",
+      "status": "fail",
+      "cause": "unverifiable: M-969_results.json absent"
+    },
+    {
+      "id": "opponent_bot",
+      "status": "fail",
+      "cause": "unverifiable: M-969_results.json absent"
+    },
+    {
+      "id": "macondo_bot_code",
+      "status": "fail",
+      "cause": "unverifiable: M-969_results.json absent"
+    },
+    {
+      "id": "lexicon_nwl23",
+      "status": "fail",
+      "cause": "unverifiable: M-969_results.json absent"
+    },
+    {
+      "id": "frozen_deadline_flag_5000",
+      "status": "fail",
+      "cause": "unverifiable: M-969_results.json absent"
+    },
+    {
+      "id": "required_warmup",
+      "status": "fail",
+      "cause": "unverifiable: M-969_results.json absent"
+    },
+    {
+      "id": "candidate_knobs_recorded",
+      "status": "fail",
+      "cause": "unverifiable: M-969_results.json absent"
+    },
+    {
+      "id": "provenance_present",
+      "status": "fail",
+      "cause": "unverifiable: M-969_results.json absent"
+    },
+    {
+      "id": "persisted_macondo_bestplay_and_cpu_fields",
+      "status": "fail",
+      "cause": "unverifiable: M-969_results.json absent"
+    },
+    {
+      "id": "helper_trace_count_equals_macondo_decisions",
+      "status": "fail",
+      "cause": "unverifiable: M-969_results.json absent"
+    },
+    {
+      "id": "mitsake_decision_walls_finite_positive",
+      "status": "fail",
+      "cause": "unverifiable: M-969_results.json absent"
+    },
+    {
+      "id": "positive_whole_game_mitsake_wall_totals",
+      "status": "fail",
+      "cause": "unverifiable: M-969_results.json absent"
+    },
+    {
+      "id": "positive_whole_game_macondo_wall_totals",
+      "status": "fail",
+      "cause": "unverifiable: M-969_results.json absent"
+    },
+    {
+      "id": "ordered_game_index_0_199",
+      "status": "fail",
+      "cause": "unverifiable: M-969_results.json absent"
+    },
+    {
+      "id": "seeds_base_plus_index_over_2",
+      "status": "fail",
+      "cause": "unverifiable: M-969_results.json absent"
+    },
+    {
+      "id": "seat_swap_within_pairs",
+      "status": "fail",
+      "cause": "unverifiable: M-969_results.json absent"
+    },
+    {
+      "id": "no_truncation",
+      "status": "fail",
+      "cause": "unverifiable: M-969_results.json absent"
+    },
+    {
+      "id": "legal_completed_games",
+      "status": "fail",
+      "cause": "unverifiable: M-969_results.json absent"
+    }
+  ],
+  "integrity_failure_causes": [
+    "required_artifacts_present: M-969_results.json missing; other required logs/trace/status/prereg/manifest/launcher/stage-A present",
+    "panel_process_exited_zero: panel_exit_code=1",
+    "exactly_200_games: M-969_results.json absent; 0 complete legal games / 0 pairs persisted",
+    "exactly_100_adjacent_seat_swap_pairs: no results JSON",
+    "stdout_progress_seed_index_only: progress_lines=0",
+    "context_error_allowed_values_only: wrapper rejected nonempty context_error at decision 0; exact string unobserved (not stored in helper JSONL); prereg allows empty or 'context deadline exceeded'",
+    "results_json_object: unverifiable: M-969_results.json absent",
+    "games_detail_present: unverifiable: M-969_results.json absent",
+    "experiment_id: unverifiable: M-969_results.json absent",
+    "opponent_bot: unverifiable: M-969_results.json absent",
+    "macondo_bot_code: unverifiable: M-969_results.json absent",
+    "lexicon_nwl23: unverifiable: M-969_results.json absent",
+    "frozen_deadline_flag_5000: unverifiable: M-969_results.json absent",
+    "required_warmup: unverifiable: M-969_results.json absent",
+    "candidate_knobs_recorded: unverifiable: M-969_results.json absent",
+    "provenance_present: unverifiable: M-969_results.json absent",
+    "persisted_macondo_bestplay_and_cpu_fields: unverifiable: M-969_results.json absent",
+    "helper_trace_count_equals_macondo_decisions: unverifiable: M-969_results.json absent",
+    "mitsake_decision_walls_finite_positive: unverifiable: M-969_results.json absent",
+    "positive_whole_game_mitsake_wall_totals: unverifiable: M-969_results.json absent",
+    "positive_whole_game_macondo_wall_totals: unverifiable: M-969_results.json absent",
+    "ordered_game_index_0_199: unverifiable: M-969_results.json absent",
+    "seeds_base_plus_index_over_2: unverifiable: M-969_results.json absent",
+    "seat_swap_within_pairs: unverifiable: M-969_results.json absent",
+    "no_truncation: unverifiable: M-969_results.json absent",
+    "legal_completed_games: unverifiable: M-969_results.json absent"
+  ],
+  "unverifiable": [],
+  "notes": [
+    "Outcome-blind integrity/protocol audit only. No scores, winners, spreads, win rates, timing ratios, means, CIs, or arm comparisons.",
+    "Helper-trace play/score/stdout/stderr payloads were not inspected; only structure, count, returncode, timed_out, cpu_limit_fired, executable, and IPC field finiteness.",
+    "context_error exact string is unobserved: helper JSONL stores stdout_sha256 not stdout. Wrapper exception reports nonempty at decision 0.",
+    "M-963/M-964/M-967 traces not opened. M-965/M-966/M-968 results not reopened for outcomes.",
+    "Seed registry was not modified."
+  ]
+}

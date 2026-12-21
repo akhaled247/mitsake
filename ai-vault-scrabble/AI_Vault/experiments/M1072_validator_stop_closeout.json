@@ -1,0 +1,87 @@
+{
+  "experiment_id": "M1072",
+  "date": "2026-12-13",
+  "status": "STOPPED_BEFORE_RESULT_VALIDATOR_BUG_CONFIRMED",
+  "seed_block": {
+    "first": 20301579,
+    "last": 20301590,
+    "disposition": "INVOKED_RETIRED",
+    "rerun_permitted": false
+  },
+  "failed_first_decision": {
+    "seed": 20301582,
+    "arm": "budget96",
+    "game_index": 0,
+    "turn_index": 1,
+    "helper_mode": "SIMMING_BOT",
+    "bestplay_context_error": "context deadline exceeded",
+    "completed_iterations": 29,
+    "rank1": "6F JA(R)L",
+    "emitted_play": "6F JA.L",
+    "rank1_matches_play_semantically": true,
+    "rank1_placement_key": [
+      [
+        5,
+        5,
+        "J",
+        false
+      ],
+      [
+        5,
+        6,
+        "A",
+        false
+      ],
+      [
+        5,
+        8,
+        "L",
+        false
+      ]
+    ],
+    "emitted_placement_key": [
+      [
+        5,
+        5,
+        "J",
+        false
+      ],
+      [
+        5,
+        6,
+        "A",
+        false
+      ],
+      [
+        5,
+        8,
+        "L",
+        false
+      ]
+    ],
+    "rank1_score": 27,
+    "emitted_score": 27,
+    "game_outcome": null,
+    "root_cause": "runner compared Macondo's blank spelling in details with PLAY using literal notation equality; helper completed 29 iterations and returned the legal best-so-far rank-1 action",
+    "illegal_candidate_count": 0
+  },
+  "correction": {
+    "path": "mitsake/scripts/m1072_simming_clocked_panel.py",
+    "change": "validate rank-1 against emitted PLAY by parsed action kind, placement key, and exchange, including blank identity",
+    "seedless_regression_probe": "PASS",
+    "ordinary_completed_iterations": 36,
+    "ordinary_legal": true,
+    "bag_empty_exact_legal": true,
+    "pass_legal": true,
+    "adapter_semantics_changed": false
+  },
+  "verification": {
+    "py_compile": "PASS",
+    "focused_pytest": "11 passed",
+    "primary_trace_semantic_reparse": "PASS",
+    "formal_strength_inference": false,
+    "M1038": "held and untouched",
+    "captured_turn_wrapper_replay": "PASS: same action accepted as deadline_best_so_far"
+  },
+  "source_contract": "ai-vault-scrabble/AI_Vault/experiments/M1072_simming_cancellation_contract.json"
+}

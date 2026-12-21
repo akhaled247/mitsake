@@ -1,0 +1,54 @@
+{
+  "experiment_id": "M1078",
+  "status": "PASS",
+  "seedless_only": true,
+  "opponent": "macondo-v0.13.9-SIMMING_BOT",
+  "clock_ms_per_side": 60000.0,
+  "probe_sha256": "95a4e91fa81841c9033d06863055db328e300d260b2176dddafa570f26eabbb4",
+  "checks": {
+    "pinned_assets_verified": true,
+    "cold_ordinary_has_one_metric_legal_rank1_completed_work": true,
+    "late_exact_completed_uncapped_and_legal": true,
+    "pass_completed_uncapped_and_legal": true,
+    "prior_actor_clock_and_exact_timeout_rules_passed": true,
+    "native_champion_legal_and_instrumented": true
+  },
+  "probe_summary": {
+    "cold_ordinary": {
+      "metric": {
+        "bestplay_elapsed_ns": 2541191100,
+        "context_error": "context deadline exceeded",
+        "details": "1)  8C AVOWER (56.9%)  2)  8G VOW (56.6%)  3)  8G REAVOW (56.2%)  4)  8H VOWER (55.0%)  ; iters = 32"
+      },
+      "legal": true,
+      "outer_wall_ms": 2616.076,
+      "lines": [
+        "8C AVOWER"
+      ]
+    },
+    "public_pass": {
+      "metric": {
+        "bestplay_elapsed_ns": 588701500,
+        "context_error": "",
+        "details": "[Value: -100] 1) (Pass) (0) | 2)  4F (NIX)E (14) | 3) (Pass) (0) | 4) 12M I(T) (8) | 5) (Pass) (0) | 6) M11 (KI)T (14) "
+      },
+      "legal": true,
+      "outer_wall_ms": 698.184,
+      "lines": [
+        "PASS"
+      ]
+    },
+    "bag_empty_late": {
+      "metric": {
+        "bestplay_elapsed_ns": 24380500,
+        "context_error": "",
+        "details": "[Value: -38] 1) E11 Q(I) (22) | 2) B12 (UP)BY (22) "
+      },
+      "legal": true,
+      "outer_wall_ms": 107.624,
+      "lines": [
+        "E11 Q."
+      ]
+    }
+  }
+}

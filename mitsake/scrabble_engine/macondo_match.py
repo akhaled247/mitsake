@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import hashlib
+import os
+import subprocess
 import time
 from collections.abc import Callable
 from pathlib import Path
@@ -11,10 +13,21 @@ from .agents import SearchAgent
 from .game import Game, play_match
 from .lexicon import Lexicon
 from .macondo_cgp import game_to_cgp
-from .macondo_client import MacondoBestPlayMetrics, macondo_bot_play, macondo_hasty_play
+from .macondo_client import (
+    MacondoBestPlayMetrics,
+    MacondoBestPlayTelemetryError,
+    macondo_bot_play,
+    macondo_hasty_play,
+)
+from .macondo_siu import (
+    DEFAULT_EXTERNAL_STOP_GRACE_MS,
+    DEFAULT_EXTERNAL_STOP_RESERVE_MS,
+    MacondoSiuClient,
+)
 from .macondo_move import parse_macondo_play_line
 from .macondo_opponents import (
     CGP_BOT_ORACLE,
+    SIU_ORACLE,
     MacondoOpponentSpec,
     cgp_bot_helper_path,
     cgp_bot_timeout_seconds,
@@ -42,6 +55,7 @@ def _search_agent(
     exact_endgame_keep_completed_action: bool = False,
     exact_endgame_root_order: int = 0,
     opponent_rack_model: str = "uniform",
+    reject_score_sacrifice_override: bool = True,
     reply_eval: str = "max_score",
     rollout_utility: str = "legacy",
     candidate_pool: str = "equity",
@@ -65,6 +79,8 @@ def _search_agent(
     depth2_reply_tau: float = 10.0,
     depth2_reply_score_uniform: bool = False,
     pair_trial_samples: bool = False,
+    search_native_partial_opponent_rack: bool = False,
+    search_depth2_parallel_inner_movegen: bool = False,
     consider_exchanges: bool = False,
     depth2_pure_trials: bool = False,
     depth2_objective: str = "spread",
@@ -78,6 +94,7 @@ def _search_agent(
     incremental_cross_masks: bool = False,
     search_depth2_rave_rack_leave: bool = False,
     search_parallel_rollouts: bool = False,
+    search_adaptive_early_game_depth4: bool = False,
     search_adaptive_late_game_depth: bool = False,
     search_adaptive_late_game_depth_plies: int = 4,
     bagless_horizon_endgame: bool = False,
@@ -107,7 +124,7 @@ def _search_agent(
         exact_endgame_keep_completed_action=exact_endgame_keep_completed_action,
         exact_endgame_root_order=exact_endgame_root_order,
         opponent_rack_model=opponent_rack_model,
-        reject_score_sacrifice_override=True,
+        reject_score_sacrifice_override=reject_score_sacrifice_override,
         candidate_pool=candidate_pool,
         equity_lead_floor=equity_lead_floor,
         depth2_equity_gap_max=depth2_equity_gap_max,
@@ -129,6 +146,8 @@ def _search_agent(
         depth2_reply_tau=depth2_reply_tau,
         depth2_reply_score_uniform=depth2_reply_score_uniform,
         pair_trial_samples=pair_trial_samples,
+        search_native_partial_opponent_rack=search_native_partial_opponent_rack,
+        search_depth2_parallel_inner_movegen=search_depth2_parallel_inner_movegen,
         consider_exchanges=consider_exchanges,
         depth2_pure_trials=depth2_pure_trials,
         depth2_objective=depth2_objective,
@@ -142,6 +161,7 @@ def _search_agent(
         incremental_cross_masks=incremental_cross_masks,
         search_depth2_rave_rack_leave=search_depth2_rave_rack_leave,
         search_parallel_rollouts=search_parallel_rollouts,
+        adaptive_early_game_depth4=search_adaptive_early_game_depth4,
         adaptive_late_game_depth=search_adaptive_late_game_depth,
         adaptive_late_game_depth_plies=search_adaptive_late_game_depth_plies,
         bagless_horizon_endgame=bagless_horizon_endgame,
@@ -189,6 +209,7 @@ def play_search_vs_macondo(
     search_opponent_rack_model: str = "uniform",
     search_reply_eval: str = "max_score",
     search_rollout_utility: str = "legacy",
+    search_reject_score_sacrifice_override: bool = True,
     search_candidate_pool: str = "equity",
     search_equity_lead_floor: float | None = None,
     search_depth2_equity_gap_max: float | None = None,
@@ -210,6 +231,8 @@ def play_search_vs_macondo(
     search_depth2_reply_tau: float = 10.0,
     search_depth2_reply_score_uniform: bool = False,
     search_pair_trial_samples: bool = False,
+    search_native_partial_opponent_rack: bool = False,
+    search_depth2_parallel_inner_movegen: bool = False,
     search_consider_exchanges: bool = False,
     search_depth2_pure_trials: bool = False,
     search_depth2_objective: str = "spread",
@@ -223,6 +246,7 @@ def play_search_vs_macondo(
     search_incremental_cross_masks: bool = False,
     search_depth2_rave_rack_leave: bool = False,
     search_parallel_rollouts: bool = False,
+    search_adaptive_early_game_depth4: bool = False,
     search_adaptive_late_game_depth: bool = False,
     search_adaptive_late_game_depth_plies: int = 4,
     search_bagless_horizon_endgame: bool = False,
@@ -246,6 +270,12 @@ def play_search_vs_macondo(
     turn_observer_capture_macondo_rack: bool = False,
     turn_observer_capture_search_public_view: bool = False,
     preserve_agent_racks_across_seat_swap: bool = False,
+    siu_data_path: Path | None = None,
+    siu_model: str | Path | None = None,
+    siu_onnx_runtime_lib: Path | None = None,
+    siu_threads: int = 1,
+    siu_onnx_threads: int = 1,
+    siu_movetime_ms: int = 1000,
 ) -> dict:
     """Search sits on even ``game_index`` (match_eval seat rule).
 
@@ -254,13 +284,24 @@ def play_search_vs_macondo(
     arrays and totals for Mitsake and Macondo, timed with the same
     ``time.perf_counter`` boundary around ``agent.choose(view)`` only (move
     application and turn observers are excluded). Macondo samples include
-    subprocess startup, IPC, and parsing; they are not engine-only BestPlay.
+    IPC, and parsing; CGP helpers start per decision, while the SIU engine is
+    initialized once per game before its decision clock starts.
 
     ``collect_macondo_bestplay_wall=False`` does not parse helper telemetry.
     When True, CGP-helper oracles only: per-turn BestPlay ms, total, and
     ``context_error`` strings from one stdout ``METRICS_JSON`` record each call.
     """
     spec = opponent_spec or get_macondo_opponent(opponent_id)
+    if spec.oracle == SIU_ORACLE:
+        if total_decision_deadline_ms is None or abs(total_decision_deadline_ms - siu_movetime_ms) > 0.5:
+            raise ValueError("SIU matches require equal SIU movetime and SearchAgent decision deadline")
+        if not collect_decision_wall:
+            raise ValueError("SIU matches require per-side game-total decision-wall accounting")
+        if not search_cooperative_movegen_deadline:
+            raise ValueError("SIU matches require cooperative SearchAgent deadline enforcement")
+        requested_workers = max(1, int(os.environ.get("MITSAKE_SEARCH_PARALLEL_WORKERS", "4")))
+        if requested_workers != siu_threads:
+            raise ValueError("SIU matches require equal Mitsake and Macondo search worker counts")
     if collect_macondo_bestplay_wall and spec.oracle != CGP_BOT_ORACLE:
         raise ValueError(
             "collect_macondo_bestplay_wall requires a CGP bot helper oracle"
@@ -299,6 +340,7 @@ def play_search_vs_macondo(
         exact_endgame_keep_completed_action=search_exact_endgame_keep_completed_action,
         exact_endgame_root_order=search_exact_endgame_root_order,
         opponent_rack_model=search_opponent_rack_model,
+        reject_score_sacrifice_override=search_reject_score_sacrifice_override,
         reply_eval=search_reply_eval,
         rollout_utility=search_rollout_utility,
         candidate_pool=search_candidate_pool,
@@ -322,6 +364,8 @@ def play_search_vs_macondo(
         depth2_reply_tau=search_depth2_reply_tau,
         depth2_reply_score_uniform=search_depth2_reply_score_uniform,
         pair_trial_samples=search_pair_trial_samples,
+        search_native_partial_opponent_rack=search_native_partial_opponent_rack,
+        search_depth2_parallel_inner_movegen=search_depth2_parallel_inner_movegen,
         consider_exchanges=search_consider_exchanges,
         depth2_pure_trials=search_depth2_pure_trials,
         depth2_objective=search_depth2_objective,
@@ -335,6 +379,7 @@ def play_search_vs_macondo(
         incremental_cross_masks=search_incremental_cross_masks,
         search_depth2_rave_rack_leave=search_depth2_rave_rack_leave,
         search_parallel_rollouts=search_parallel_rollouts,
+        search_adaptive_early_game_depth4=search_adaptive_early_game_depth4,
         search_adaptive_late_game_depth=search_adaptive_late_game_depth,
         search_adaptive_late_game_depth_plies=search_adaptive_late_game_depth_plies,
         bagless_horizon_endgame=search_bagless_horizon_endgame,
@@ -355,11 +400,36 @@ def play_search_vs_macondo(
         decision_deadline_reserve_ms=search_decision_deadline_reserve_ms,
         total_decision_deadline_ms=total_decision_deadline_ms,
     )
+    siu_client = None
+    if spec.oracle == SIU_ORACLE:
+        if siu_movetime_ms < 1:
+            raise ValueError("siu_movetime_ms must be positive")
+        siu_client = MacondoSiuClient(
+            macondo_exe,
+            data_path=siu_data_path or (macondo_cwd / "data"),
+            lexicon=cgp_lexicon_from_game_lexicon(lexicon.name),
+            threads=siu_threads,
+            model=siu_model,
+            onnx_runtime_lib=siu_onnx_runtime_lib,
+            onnx_threads=siu_onnx_threads,
+        )
+        try:
+            siu_client.prepare_position(
+                game_to_cgp(
+                    game,
+                    on_turn=macondo_seat,
+                    lexicon=cgp_lexicon_from_game_lexicon(lexicon.name),
+                )
+            )
+        except BaseException:
+            siu_client.close()
+            raise
     started = time.perf_counter()
     mitsake_decision_wall_ms: list[float] = []
     macondo_decision_wall_ms: list[float] = []
     macondo_bestplay_wall_ms: list[float] = []
     macondo_bestplay_context_errors: list[str] = []
+    current_macondo_agent: dict[str, object] = {}
 
     def agent_for_turn(player: int):
         if player == search_seat:
@@ -372,6 +442,10 @@ def play_search_vs_macondo(
                 macondo_cwd=macondo_cwd,
                 lua_script=lua_script,
                 cgp_bot_exe=cgp_bot_exe,
+                siu_client=siu_client,
+                siu_movetime_ms=siu_movetime_ms,
+                total_decision_deadline_ms=total_decision_deadline_ms,
+                siu_seed_base=game_seed,
                 **(
                     {
                         "bestplay_wall_ms": macondo_bestplay_wall_ms,
@@ -381,6 +455,7 @@ def play_search_vs_macondo(
                     else {}
                 ),
             )
+            current_macondo_agent["agent"] = agent
         if collect_decision_wall and turn_observer is None:
             sink = (
                 mitsake_decision_wall_ms
@@ -400,8 +475,18 @@ def play_search_vs_macondo(
                 else macondo_decision_wall_ms
             )
             sink.append(float(event["decision_elapsed_ms"]))
+        if event.get("event_type") == "decision_error":
+            turn_observer({
+                **event,
+                "seed": game_seed,
+                "game_index": game_index,
+                "search_seat": search_seat,
+                "agent_id": "search" if event["player"] == search_seat else spec.opponent_id,
+            })
+            return
         before = event["scores_before"]
         after = event["scores_after"]
+        search_stats = getattr(search, "last_stats", None)
         turn_observer(
             {
                 **event,
@@ -409,8 +494,27 @@ def play_search_vs_macondo(
                 "game_index": game_index,
                 "search_seat": search_seat,
                 "agent_id": "search" if event["player"] == search_seat else spec.opponent_id,
+                **(
+                    {"opponent_decision_provenance": dict(
+                        getattr(current_macondo_agent.get("agent"), "last_turn_provenance", {}) or {}
+                    )}
+                    if event["player"] == macondo_seat
+                    else {}
+                ),
                 "spread_search_before": before[search_seat] - before[macondo_seat],
                 "spread_search_after": after[search_seat] - after[macondo_seat],
+                **({
+                    "search_full_decision_wall_ms": float(search.last_stats.full_decision_wall_ms),
+                    "search_native_call_ms": float(search.last_stats.native_search_call_ms),
+                    "search_algorithm_elapsed_ms": float(search.last_stats.rollout_elapsed_ms),
+                    "search_fallback_provenance": {
+                        "depth2_trials_fallback_depth1": int(search.last_stats.depth2_trials_fallback_depth1),
+                        "exact_endgame_fallback": bool(search.last_stats.exact_endgame_fallback),
+                        "bagless_horizon_fallback": bool(search.last_stats.bagless_horizon_fallback),
+                        "posterior_fallbacks": int(search.last_stats.posterior_fallbacks),
+                        "posterior_fallback_reason": search.last_stats.posterior_fallback_reason,
+                    },
+                } if event["player"] == search_seat and search_stats is not None else {}),
                 **(
                     {
                         "initial_search_rack_fingerprint": initial_search_rack_fingerprint,
@@ -440,24 +544,28 @@ def play_search_vs_macondo(
             }
         )
 
-    play_match(
-        game,
-        agent_for_turn,
-        max_turns=max_turns,
-        turn_observer=observe_turn if turn_observer is not None else None,
-        rack_capture_player=(
-            search_seat
-            if turn_observer is not None and turn_observer_capture_search_rack
-            else macondo_seat
-            if turn_observer is not None and turn_observer_capture_macondo_rack
-            else None
-        ),
-        public_view_capture_player=(
+    try:
+        play_match(
+            game,
+            agent_for_turn,
+            max_turns=max_turns,
+            turn_observer=observe_turn if turn_observer is not None else None,
+            rack_capture_player=(
+                search_seat
+                if turn_observer is not None and turn_observer_capture_search_rack
+                else macondo_seat
+                if turn_observer is not None and turn_observer_capture_macondo_rack
+                else None
+            ),
+            public_view_capture_player=(
             search_seat
             if turn_observer is not None and turn_observer_capture_search_public_view
             else None
-        ),
-    )
+            ),
+        )
+    finally:
+        if siu_client is not None:
+            siu_client.close()
     elapsed = time.perf_counter() - started
     score_search = game.scores[search_seat]
     score_macondo = game.scores[macondo_seat]
@@ -507,6 +615,10 @@ class _EndToEndDecisionWallAgent:
         finally:
             self._sink.append((time.perf_counter() - started) * 1000.0)
 
+    @property
+    def last_turn_provenance(self):
+        return getattr(self._agent, "last_turn_provenance", None)
+
 
 class _MacondoAgent:
     def __init__(
@@ -518,6 +630,10 @@ class _MacondoAgent:
         macondo_cwd: Path,
         lua_script: Path | None,
         cgp_bot_exe: Path | None,
+        siu_client: MacondoSiuClient | None = None,
+        siu_movetime_ms: int = 1000,
+        total_decision_deadline_ms: float | None = None,
+        siu_seed_base: int = 1,
         bestplay_wall_ms: list[float] | None = None,
         bestplay_context_errors: list[str] | None = None,
     ) -> None:
@@ -527,11 +643,21 @@ class _MacondoAgent:
         self._macondo_cwd = macondo_cwd
         self._lua_script = lua_script
         self._cgp_bot_exe = cgp_bot_exe or cgp_bot_helper_path(macondo_cwd)
+        self._siu_client = siu_client
+        self._siu_movetime_ms = siu_movetime_ms
+        self._total_decision_deadline_ms = total_decision_deadline_ms
+        self._siu_seed_base = siu_seed_base
         self._bestplay_wall_ms = bestplay_wall_ms
         self._bestplay_context_errors = bestplay_context_errors
+        self.last_turn_provenance = None
 
     def choose(self, view):  # noqa: ANN001 - agent protocol
         del view
+        hard_deadline_at = None
+        if self._total_decision_deadline_ms is not None:
+            hard_deadline_at = (
+                time.perf_counter() + self._total_decision_deadline_ms / 1000.0
+            )
         player = self._game.turn
         lex_token = cgp_lexicon_from_game_lexicon(self._game.lexicon.name)
         cgp = game_to_cgp(self._game, on_turn=player, lexicon=lex_token)
@@ -546,6 +672,16 @@ class _MacondoAgent:
                 opponent_rack_size=len(self._game.racks[opponent]),
             )
             on_bestplay_metrics = None
+            emitted_bestplay: list[float] = []
+            emitted_bestplay_ns: list[int] = []
+            emitted_errors: list[str] = []
+            emitted_details: list[str] = []
+            unseen_tiles = len(self._game.bag) + len(self._game.racks[opponent])
+            bestplay_mode = (
+                "exact_endgame" if unseen_tiles <= 7
+                else "preendgame" if unseen_tiles == 8
+                else "simming"
+            )
             if self._bestplay_wall_ms is not None:
                 wall_ms = self._bestplay_wall_ms
                 context_errors = self._bestplay_context_errors
@@ -553,21 +689,121 @@ class _MacondoAgent:
                     raise RuntimeError("bestplay wall collection requires a context-error sink")
 
                 def on_bestplay_metrics(metrics: MacondoBestPlayMetrics) -> None:
-                    wall_ms.append(metrics["bestplay_elapsed_ns"] / 1_000_000.0)
+                    elapsed_ms = metrics["bestplay_elapsed_ns"] / 1_000_000.0
+                    wall_ms.append(elapsed_ms)
                     context_errors.append(metrics["context_error"])
+                    emitted_bestplay.append(elapsed_ms)
+                    emitted_bestplay_ns.append(metrics["bestplay_elapsed_ns"])
+                    emitted_errors.append(metrics["context_error"])
+                    emitted_details.append(metrics["details"])
 
-            candidates = macondo_bot_play(
-                cgp,
-                bot_code=bot_code,
-                cgp_bot_exe=self._cgp_bot_exe,
-                macondo_data_dir=self._macondo_cwd,
-                timeout=cgp_bot_timeout_seconds(self._spec),
-                **(
-                    {"on_bestplay_metrics": on_bestplay_metrics}
-                    if on_bestplay_metrics is not None
-                    else {}
+            self.last_turn_provenance = {
+                "oracle": self._spec.oracle,
+                "configured_bot_code": self._spec.bot_code,
+                "effective_bot_code": bot_code,
+                "bestplay_mode": bestplay_mode,
+                "candidate_count": None,
+                "helper_bestplay_elapsed_ms": None,
+                "helper_bestplay_elapsed_ns": None,
+                "helper_bestplay_metric_emitted": False,
+                "helper_context_error": None,
+                "helper_bestplay_details": None,
+                "decision_status": "started",
+                "fallback_reason": None,
+            }
+            try:
+                candidates = macondo_bot_play(
+                    cgp,
+                    bot_code=bot_code,
+                    cgp_bot_exe=self._cgp_bot_exe,
+                    macondo_data_dir=self._macondo_cwd,
+                    timeout=cgp_bot_timeout_seconds(self._spec),
+                    **(
+                        {"on_bestplay_metrics": on_bestplay_metrics}
+                        if on_bestplay_metrics is not None
+                        else {}
+                    ),
+                )
+            except Exception as exc:
+                self.last_turn_provenance.update({
+                    "decision_status": "error",
+                    "error_type": type(exc).__name__,
+                    "error": str(exc),
+                    **({
+                        "helper_returncode": exc.helper_returncode,
+                        "helper_stdout_sha256": exc.helper_stdout_sha256,
+                        "helper_stderr_sha256": exc.helper_stderr_sha256,
+                        "helper_stdout_tail": exc.helper_stdout_tail,
+                        "helper_stderr_tail": exc.helper_stderr_tail,
+                    } if isinstance(exc, MacondoBestPlayTelemetryError) else {}),
+                    "helper_bestplay_elapsed_ms": emitted_bestplay[0] if emitted_bestplay else None,
+                    "helper_bestplay_elapsed_ns": emitted_bestplay_ns[0] if emitted_bestplay_ns else None,
+                    "helper_bestplay_metric_emitted": bool(emitted_bestplay),
+                    "helper_context_error": emitted_errors[0] if emitted_errors else None,
+                    "helper_bestplay_details": emitted_details[0] if emitted_details else None,
+                    "fallback_reason": "helper_timeout" if isinstance(exc, subprocess.TimeoutExpired) else (
+                        "bestplay_context_deadline_no_result"
+                        if emitted_errors and emitted_errors[0] == "context deadline exceeded"
+                        else "helper_or_telemetry_error"
+                    ),
+                })
+                raise
+            self.last_turn_provenance.update({
+                "candidate_count": len(candidates),
+                "helper_bestplay_elapsed_ms": emitted_bestplay[0] if emitted_bestplay else None,
+                "helper_bestplay_elapsed_ns": emitted_bestplay_ns[0] if emitted_bestplay_ns else None,
+                "helper_bestplay_metric_emitted": bool(emitted_bestplay),
+                "helper_context_error": emitted_errors[0] if emitted_errors else None,
+                "helper_bestplay_details": emitted_details[0] if emitted_details else None,
+                "decision_cap_status": (
+                    "deadline_best_so_far"
+                    if emitted_errors and emitted_errors[0] == "context deadline exceeded"
+                    else "completed_without_deadline"
                 ),
+                "decision_status": "completed",
+            })
+        elif self._spec.oracle == SIU_ORACLE:
+            if self._siu_client is None:
+                raise RuntimeError("SIU opponent client was not initialized")
+            siu_seed = (
+                self._siu_seed_base + len(self._game.history) * 0x9E3779B97F4A7C15
+            ) & ((1 << 64) - 1)
+            result = self._siu_client.search(
+                cgp,
+                mode="auto",
+                movetime_ms=self._siu_movetime_ms,
+                seed=siu_seed,
+                hard_deadline_at=hard_deadline_at,
+                stop_reserve_ms=DEFAULT_EXTERNAL_STOP_RESERVE_MS,
+                stop_grace_ms=DEFAULT_EXTERNAL_STOP_GRACE_MS,
             )
+            self.last_turn_provenance = {
+                "oracle": SIU_ORACLE,
+                "configured_bot_code": "auto",
+                "effective_bot_code": "auto",
+                "candidate_count": 1,
+                "siu_bestmove": result.bestmove,
+                "siu_elapsed_ms": result.elapsed_ms,
+                "siu_movetime_ms": self._siu_movetime_ms,
+                "siu_seed": siu_seed,
+                "siu_external_stop_requested": result.stop_requested,
+                "siu_external_stop_deadline_ms": self._total_decision_deadline_ms,
+                "siu_external_stop_reserve_ms": DEFAULT_EXTERNAL_STOP_RESERVE_MS,
+                "decision_status": "completed",
+            }
+            try:
+                move = parse_macondo_play_line(
+                    self._game.board, result.bestmove, self._game.lexicon
+                )
+                self.last_turn_provenance["selected_candidate_line"] = result.bestmove
+                self.last_turn_provenance["illegal_candidate_count"] = 0
+                return move
+            except IllegalMove as exc:
+                self.last_turn_provenance.update({
+                    "decision_status": "illegal_move",
+                    "fallback_reason": str(exc),
+                })
+                raise
         else:
             if self._lua_script is None:
                 raise RuntimeError(f"Lua script required for opponent {self._spec.opponent_id}")
@@ -577,9 +813,29 @@ class _MacondoAgent:
                 macondo_cwd=self._macondo_cwd,
                 lua_script=self._lua_script,
             )
+            self.last_turn_provenance = {
+                "oracle": self._spec.oracle,
+                "configured_bot_code": self._spec.bot_code,
+                "effective_bot_code": self._spec.bot_code,
+                "candidate_count": len(candidates),
+                "helper_bestplay_elapsed_ms": None,
+                "helper_bestplay_elapsed_ns": None,
+                "helper_bestplay_metric_emitted": False,
+                "helper_context_error": None,
+                "fallback_reason": None,
+                "decision_status": "completed",
+            }
+        illegal_candidates = 0
         for play_line in candidates:
             try:
-                return parse_macondo_play_line(self._game.board, play_line, self._game.lexicon)
+                move = parse_macondo_play_line(self._game.board, play_line, self._game.lexicon)
+                self.last_turn_provenance["selected_candidate"] = len(candidates) - illegal_candidates
+                self.last_turn_provenance["selected_candidate_line"] = play_line
+                self.last_turn_provenance["illegal_candidate_count"] = illegal_candidates
+                return move
             except IllegalMove:
+                illegal_candidates += 1
                 continue
+        self.last_turn_provenance["illegal_candidate_count"] = illegal_candidates
+        self.last_turn_provenance["fallback_reason"] = "no_legal_candidate_returned_pass"
         return pass_move()

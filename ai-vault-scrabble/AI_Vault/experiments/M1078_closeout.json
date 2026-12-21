@@ -1,0 +1,20 @@
+{
+  "experiment_id": "M1078",
+  "status": "PREMATURE_RUNNER_STOP_AFTER_VALID_EXACT_NO_PROOF",
+  "seed": 20301636,
+  "seed_disposition": "INVOKED_RETIRED",
+  "durable_games": 1,
+  "durable_turn_events": 22,
+  "event": {
+    "type": "decision_error",
+    "mode": "exact_endgame",
+    "context_error": "context deadline exceeded",
+    "metric_emitted": true,
+    "fallback": null,
+    "action_applied": false,
+    "adjudication": "exact_endgame_no_proven_result",
+    "charged_wall_ms": 2614.174
+  },
+  "interpretation": "The frozen runner stopped on all decision_error events, including this expected provenance-verified no-proof adjudication. Helper telemetry is present and legal action application was correctly withheld. Pair coverage is incomplete; no outcome analysis or inference. No retry or seed reuse.",
+  "m1038": "RESERVED_NOT_INVOKED preserved"
+}

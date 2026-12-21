@@ -1,0 +1,51 @@
+{
+  "experiment": "M1258",
+  "stage": "analyzed_after_both_integrity_passes",
+  "seed_base": 20302747,
+  "seed_clusters": 40,
+  "games_per_arm": 80,
+  "control_audit_sha256": "826df6f99f56dfa201dff13c8254e3f0e894b18285e37c56c77f2ec733527931",
+  "candidate_audit_sha256": "bf2f7ed93fb52cc8e5e4ebf01c2e951e02fe894ba8a1c5ceaf56a9061156a751",
+  "control_panel_sha256": "f73d49cfac3a7fa73a1bd6562749d03541eaad7f6eddfb12594ca3b086447c15",
+  "candidate_panel_sha256": "1b7bcd6b69025f4ec6705feb57d08c7bb717dea6cc1618ee84c91ea1f35e6aca",
+  "control_wdl": {
+    "wins": 38,
+    "draws": 0,
+    "losses": 42
+  },
+  "candidate_wdl": {
+    "wins": 38,
+    "draws": 0,
+    "losses": 42
+  },
+  "control_mp": 0.475,
+  "control_mp_ci95": [
+    0.375,
+    0.575
+  ],
+  "candidate_mp": 0.475,
+  "candidate_mp_ci95": [
+    0.3625,
+    0.5875
+  ],
+  "paired_mp_delta_candidate_minus_control": 0.0,
+  "paired_mp_delta_ci95": [
+    -0.1375,
+    0.125
+  ],
+  "control_mean_spread": -4.8625,
+  "candidate_mean_spread": -8.2625,
+  "paired_spread_delta": -3.4,
+  "paired_spread_delta_ci95": [
+    -28.975,
+    21.775
+  ],
+  "mean_game_total_search_ms_control": 961.826875,
+  "mean_game_total_search_ms_candidate": 11620.583875,
+  "mean_game_total_macondo_ms": 17728.92118125,
+  "search_to_macondo_time_ratio_control": 0.054251855776606545,
+  "search_to_macondo_time_ratio_candidate": 0.6554591650669562,
+  "primary_gate_lower_ci_gt_zero": false,
+  "bootstrap_seed": 125803021,
+  "bootstrap_resamples": 20000
+}

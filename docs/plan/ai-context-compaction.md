@@ -1,6 +1,6 @@
 # Plan: lossless AI-context compaction
 
-Status: Phase 1 in progress (2026-12-05). Does **not** replace `tasks/plan.md` / `tasks/todo.md` (active LOOP `M952_SYMMETRIC_ROOT_SUPPORT`). Physical lossless bar is already specified in [`cleanup-agent-instructions.md`](cleanup-agent-instructions.md); this plan adds measured inventory, current agent-harness research, and an order of operations that can run beside engine work.
+Status: Phase 1 in progress (2026-12-05). Compaction-only; **not** the live engine route (`TASK.md` + `AGENT_CURRENT.md` govern that). Does **not** replace those files or `tasks/plan.md` / `tasks/todo.md`. Physical lossless bar is already specified in [`cleanup-agent-instructions.md`](cleanup-agent-instructions.md); this plan adds measured inventory, current agent-harness research, and an order of operations that can run beside engine work.
 
 ## Goal alignment
 
@@ -69,7 +69,7 @@ Compression of JSON/JSONL with gzip/zstd is lossless for bytes **inside an archi
 - [x] Add `.cursorindexingignore` for experiment bulk extensions; do **not** ignore `mitsake/` source or vault `*.md` results.
 - [x] Tighten always-on Cursor rules if they still duplicate `COMMS_PROTOCOL` (keep `.cursor/rules/scrabble-comms.mdc` as packet syntax only). *(No change: comms rule is already packet-only.)*
 
-**Verification:** bootstrap ≤ 6 files and ~12k chars can name the next engine task **and** the next compaction task. `git diff` is markdown/ignore only. Pytest not required unless routing scripts change.
+**Verification (phase-1 historical):** then-target was bootstrap ≤ 6 files / ~12k chars. Live load rules no longer use those numeric caps; skip archives and bulk greps instead. `git diff` is markdown/ignore only. Pytest not required unless routing scripts change.
 
 Phase 1 landed 2026-12-05: slim `AGENT_CURRENT.md` is 809 chars / 19 lines; five map files sum to 10,433 chars. Copy hash of pre-slim diary verified. `tasks/todo.md` unchanged.
 

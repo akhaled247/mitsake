@@ -18,6 +18,8 @@ Interpreter: `.\.venv\Scripts\python.exe` (or `mitsake/.venv` from repo root). A
 
 Panels: `scripts/run_strength_panel.py`, `scripts/ex043_macondo_panel.py`.
 
+Retain/commit/promote: route-required checks in [`../CONSTRAINTS.md`](../CONSTRAINTS.md), including the pre-existing baseline-failure exception. Focused commands above are for inner iteration.
+
 ## Layout
 
 | Path | Role |

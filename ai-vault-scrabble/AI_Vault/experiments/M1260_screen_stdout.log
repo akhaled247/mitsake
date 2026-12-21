@@ -1,0 +1,54 @@
+win early game=28 turn=8 actual_in_top12=True heldout_delta=0.00
+win early game=43 turn=1 actual_in_top12=True heldout_delta=0.00
+win early game=44 turn=8 actual_in_top12=True heldout_delta=7.21
+win early game=60 turn=4 actual_in_top12=True heldout_delta=2.55
+win middle game=11 turn=11 actual_in_top12=True heldout_delta=0.00
+win middle game=28 turn=10 actual_in_top12=True heldout_delta=0.00
+win middle game=34 turn=10 actual_in_top12=True heldout_delta=-2.77
+win middle game=41 turn=11 actual_in_top12=True heldout_delta=-3.55
+win late game=2 turn=20 actual_in_top12=True heldout_delta=16.53
+win late game=3 turn=25 actual_in_top12=True heldout_delta=9.35
+win late game=18 turn=22 actual_in_top12=True heldout_delta=3.07
+win late game=66 turn=14 actual_in_top12=True heldout_delta=0.00
+loss early game=1 turn=9 actual_in_top12=True heldout_delta=-0.51
+loss early game=49 turn=3 actual_in_top12=True heldout_delta=-0.60
+loss early game=59 turn=5 actual_in_top12=True heldout_delta=-7.54
+loss early game=78 turn=4 actual_in_top12=True heldout_delta=3.06
+loss middle game=45 turn=17 actual_in_top12=True heldout_delta=-5.07
+loss middle game=55 turn=9 actual_in_top12=True heldout_delta=0.00
+loss middle game=57 turn=13 actual_in_top12=True heldout_delta=-1.02
+loss middle game=79 turn=11 actual_in_top12=True heldout_delta=0.00
+loss late game=37 turn=19 actual_in_top12=True heldout_delta=0.73
+loss late game=39 turn=15 actual_in_top12=True heldout_delta=5.18
+loss late game=48 turn=16 actual_in_top12=True heldout_delta=0.00
+loss late game=53 turn=19 actual_in_top12=True heldout_delta=11.94
+{
+  "output": "C:\\GitHub\\scrabble\\ai-vault-scrabble\\AI_Vault\\experiments\\M1260_M1253_loss_turn_reference_audit.json",
+  "metrics": {
+    "actual_action_outside_top12_count": 0,
+    "mean_heldout_reference_delta_equal_weighted": 1.607736383448355,
+    "mean_delta_win_positions": 2.7004061397941164,
+    "mean_delta_loss_positions": 0.5150666271025935,
+    "loss_minus_win_delta": -2.185339512691523,
+    "stratified_bootstrap_ci95": {
+      "overall": [
+        -0.3205656602901096,
+        2.388156938056151
+      ],
+      "win": [
+        -0.3477911844383925,
+        4.456342973358308
+      ],
+      "loss": [
+        -0.2933401361418267,
+        0.31997090275399387
+      ],
+      "loss_minus_win": [
+        -4.136372070604314,
+        0.05445104829656583
+      ]
+    }
+  },
+  "wall_seconds": 238.65009820018895,
+  "cpu_seconds": 234.375
+}

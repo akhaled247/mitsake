@@ -1,0 +1,118 @@
+{
+  "calibration": {
+    "calibrated_spread_mae": 47.03391678485583,
+    "clusters": 15,
+    "decisions": 733,
+    "games": 30,
+    "labels_split": "holdout",
+    "linear_brier": 0.3961731257331236,
+    "linear_game_weighted_nll": 0.6412697759230556,
+    "linear_minus_mlp_nll": 0.02957642133992411,
+    "linear_spread_baseline_mae": 40.49925174643603,
+    "mean_observed_spread": 0.7613364834906313,
+    "mean_spread_prediction": -2.748838856488579,
+    "mlp_brier": 0.3981431596265808,
+    "mlp_ece_10bin": 0.11866889156065728,
+    "mlp_game_weighted_nll": 0.6116933545831315,
+    "nll_delta_cluster_bootstrap_ci95": [
+      0.0039562856157620745,
+      0.05759050895770391
+    ],
+    "predicted_spread_slope": 0.6758386245448993,
+    "wdl_class_prevalence": [
+      370,
+      0,
+      363
+    ]
+  },
+  "counterfactual": {
+    "action_change_positions": 4,
+    "continued_from_frozen_progress_without_world_replay": true,
+    "feature_score_latency_ms": {
+      "max": 2096.035699825734,
+      "median": 1000.937549979426,
+      "p95": 2039.1552498331293
+    },
+    "mean_spread_delta": -9.09375,
+    "mean_wd_delta": -0.026041666666666668,
+    "paired_rollout_worlds_per_position": 16,
+    "phase_mean_wd_delta": {
+      "early": -0.046875,
+      "late": 0.0,
+      "mid": -0.03125
+    },
+    "position_cluster_bootstrap_ci95": [
+      -0.11458333333333333,
+      0.052083333333333336
+    ],
+    "positions": [
+      {
+        "champion_action": "8H ZILL 26",
+        "cluster_seed": 110300001,
+        "mean_spread_delta": -56.375,
+        "mean_wd_delta": -0.21875,
+        "model_action": "H5 NAZI 26",
+        "phase": "early",
+        "position_id": "HO1-early-00"
+      },
+      {
+        "champion_action": "8G TOLU 8",
+        "cluster_seed": 110300002,
+        "mean_spread_delta": 35.4375,
+        "mean_wd_delta": 0.125,
+        "model_action": "8E LOAN 8",
+        "phase": "early",
+        "position_id": "HO1-early-01"
+      },
+      {
+        "champion_action": "M4 PYRROL 13",
+        "cluster_seed": 110300006,
+        "mean_spread_delta": -16.625,
+        "mean_wd_delta": -0.0625,
+        "model_action": "EXCH LNPRR",
+        "phase": "mid",
+        "position_id": "HO1-mid-05"
+      },
+      {
+        "champion_action": "A8 KARAHI 51",
+        "cluster_seed": 110300007,
+        "mean_spread_delta": 0.0,
+        "mean_wd_delta": 0.0,
+        "model_action": "A8 KARAHI 51",
+        "phase": "mid",
+        "position_id": "HO1-mid-06"
+      },
+      {
+        "champion_action": "10J ZA 64",
+        "cluster_seed": 110300011,
+        "mean_spread_delta": 0.0,
+        "mean_wd_delta": 0.0,
+        "model_action": "10J ZA 64",
+        "phase": "late",
+        "position_id": "HO1-late-10"
+      },
+      {
+        "champion_action": "B1 CRAP 25",
+        "cluster_seed": 110300012,
+        "mean_spread_delta": -17.0,
+        "mean_wd_delta": 0.0,
+        "model_action": "3A PAREIRA 10",
+        "phase": "late",
+        "position_id": "HO1-late-11"
+      }
+    ],
+    "total_paired_worlds": 96
+  },
+  "experiment_id": "M1102-HO1",
+  "gates": {
+    "counterfactual_wd_mean_positive": false,
+    "mlp_ece_at_most_0_10": false,
+    "mlp_nll_improves_cluster_ci_lower_positive": true,
+    "no_negative_phase_mean": false,
+    "spread_mae_beats_frozen_linear_baseline": false
+  },
+  "interpretation_limit": "Fresh development holdout only; not competitive strength or promotion evidence.",
+  "recovery_freeze_sha256": "d485d386f492aa4fa39ac082675d36a60e5f54c2cf1d178eb3c83ffbc5379c3b",
+  "recovery_note": "Recovered deterministic summary from complete frozen rows after serialization-only defect; no additional worlds or tuning.",
+  "status": "OUTCOME_SCREEN_FAILED"
+}

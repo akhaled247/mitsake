@@ -1,0 +1,26 @@
+{
+    "seed":  118500600,
+    "description":  "M1186 seedless integration pair",
+    "block":  true,
+    "gamePairs":  true,
+    "threads":  1,
+    "numGames":  1,
+    "experimentId":  "m1186-v108-pair",
+    "letterDistribution":  "English",
+    "player1":  {
+                    "botCode":  "HASTY_BOT"
+                },
+    "player2":  {
+                    "externalEngineBinary":  "C:\\GitHub\\scrabble\\mitsake\\.venv\\Scripts\\python.exe",
+                    "externalEngineArgs":  [
+                                               "C:\\GitHub\\scrabble\\mitsake\\scripts\\m1186_macondo_v1_custom_bot.py",
+                                               "--player=CustomBot",
+                                               "--trace=C:\\GitHub\\scrabble\\mitsake\\.tools\\macondo-v1.0.8\\m1186-smoke\\mitsake-decisions.jsonl",
+                                               "--candidates=6",
+                                               "--trials=4"
+                                           ],
+                    "botCode":  "CUSTOM_BOT"
+                },
+    "lexicon":  "NWL23",
+    "outputDir":  "C:\\GitHub\\scrabble\\mitsake\\.tools\\macondo-v1.0.8\\m1186-smoke"
+}

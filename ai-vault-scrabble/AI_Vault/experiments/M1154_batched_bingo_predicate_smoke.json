@@ -1,0 +1,22 @@
+{
+  "experiment": "M1153_BATCH_BINGO_SMOKE",
+  "positions": 24,
+  "sampled_racks_per_position": 16,
+  "rack_board_pairs": 384,
+  "exact_mismatches_vs_generate_plays": 0,
+  "batched_native_total_seconds": 8.790340601000935,
+  "python_fullgen_total_seconds": 33.988232200499624,
+  "measured_speedup": 3.866543259612655,
+  "board_policy": "sixteen public-unseen paired refill samples per board; no outcome data",
+  "notes": [
+    "Smoke is a development-speed and exactness check, not an engine-strength result.",
+    "Single-rack native predicate was discarded after a 120-case correctness check showed it was slower than Python full generation.",
+    "Batch predicate computes board-legal bingo letter patterns once per board then tests all rack multisets."
+  ],
+  "sha256": {
+    "mitsake/scrabble_native/src/lib.rs": "43a1fb1d548c896f9a3beade04e0006ee9b9d9f69f1231eba8ee4f5013a34596",
+    "mitsake/scrabble_native/src/movegen.rs": "c7a637bc50c313610962e8ef8968dd9611c7448f9623f3248a8ffa1bbd21d20b",
+    "mitsake/scrabble_native/src/search.rs": "a03941a87787d4d32ef73da3d5dbe88a17c97886a8ccfd513431d8b412eb57d6",
+    "mitsake/scrabble_engine/native_bridge.py": "c83698c163e6fc3a0e1535e136d2f480b3b3ba190d8b055c6c675d9cb2002d43"
+  }
+}

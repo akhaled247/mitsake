@@ -1,0 +1,178 @@
+﻿{
+    "experiment": "M1244",
+    "stage": "local_wordgraph_siugen_and_onnx_mleval_smoke_pass_no_games",
+    "date": "2026-12-20",
+    "opponent": {
+        "name": "Macondo",
+        "version": "v1.0.8",
+        "release_commit": "47c8c95",
+        "official_release": "https://github.com/domino14/macondo/releases/tag/v1.0.8",
+        "official_changelog": "https://macondo.xword.club/changelog.html",
+        "official_siU_spec": "https://github.com/woogles-io/open-protocols/blob/main/siu/siu.md"
+    },
+    "acquisition": {
+        "asset": "macondo-v1.0.8-win64.zip",
+        "asset_size": 71972537,
+        "official_checksum_manifest": "SHA256SUMS",
+        "sha256": "0b3062ea1371f7ea544c76552db71dbd5d98f0a0e9dcc69bde03bd15ce66b629",
+        "local_path": ".tools/macondo-v1.0.8/unpacked",
+        "executables": [
+            "macondo.exe",
+            "macondo-zig.exe",
+            "macondo-gui.exe"
+        ],
+        "ignored_local_tools": true
+    },
+    "siu_smoke": {
+        "binary": "macondo-zig.exe",
+        "binary_sha256": "3bd4846d97021063702eb89135e17825afddbf712d29bd9d8c8f3943decf4b28",
+        "input": [
+            "siu",
+            "quit"
+        ],
+        "protocol": "siu 0.3",
+        "handshake": "siuok",
+        "capabilities": [
+            "gen",
+            "sim",
+            "infer",
+            "endgame",
+            "peg",
+            "auto",
+            "stream",
+            "stop",
+            "seed",
+            "top"
+        ],
+        "result": "PASS",
+        "position": "empty board, rack AEINRST, NWL23",
+        "searched_mode": "gen",
+        "result_bestmove": "8B.ANESTRI",
+        "bestmove_word_found_in_local_source": true,
+        "local_wordgraph_sha256": "3e74af981fdd974e107283f686da0fe4b7ec84ad0d825d444330c338c33b91ba",
+        "engine_threads": 1
+    },
+    "scope": {
+        "games_run": 0,
+        "positions_searched": 3,
+        "strength_inference": false,
+        "nwl23_transferred": false,
+        "model_weights_downloaded_from_upstream": true,
+        "lexicon_downloaded": false,
+        "model_weights_transferred_to_cloud": false
+    },
+    "next": "Complete the M1243 fixed fit/gate first. Then run the separately preregistered 100-pair Macondo v1.0.8 go-auto panel at equal one-second per-decision clocks, with per-side game-total wall time and durable progress logging.",
+    "local_lexicon_build": {
+        "source": "mitsake/lexicons/nwl23.txt",
+        "sha256": "fe303b9bee29cfe56415913e8c16bdc7c457631297bb1b74d242b16461dd540b",
+        "source_sent_to_cloud": false,
+        "wolges_commit": "d4c31eff9b3aad86df2ab7bea7305dad0e150e7b",
+        "wolges_license": "MIT",
+        "wordgraph_bytes": 4719596,
+        "wordgraph_sha256": "3e74af981fdd974e107283f686da0fe4b7ec84ad0d825d444330c338c33b91ba",
+        "build": "PASS: Wolges buildlex produced NWL23.kwg locally from the existing word list"
+    },
+    "local_model": {
+        "source": "official Macondo value model from Hugging Face snapshot",
+        "upstream_commit": "f3748d3c1289b7fa9ab6090c7bddb4063a90c3df",
+        "license": "GPL-3.0",
+        "runtime": "ONNX Runtime 1.29.0 CPU DLL, local path explicitly configured",
+        "model_name": "macondo-tf",
+        "model_version": "1",
+        "model_path_ignored_local": ".tools/macondo-v1.0.8/unpacked/data/strategy/default/models/macondo-tf/1/model.onnx",
+        "bytes": 38548945,
+        "sha256": "14e9dc41f2f5a245409d8e222569747d5b9db0f7a1dd329b3dfd423aa56cee52",
+        "locally_cached": true
+    },
+    "model_inference_smoke": {
+        "status": "PASS",
+        "protocol_command": "mleval 8B.ANESTRI",
+        "position": "empty board, AEINRST, NWL23, English distribution",
+        "model_loaded_and_evaluated": true,
+        "response": "mleval 8B.ANESTRI value 3ec3b170 spread bdda7683 oppbingoprob 3e815122 oppscore 4215e61b",
+        "wordmap_response": "info string wordmap NWL23 read lexica/NWL23.wmp 122 MB (122 MB in memory) in 49 ms",
+        "games_run": 0,
+        "strength_inference": false
+    },
+    "seeded_siu_smoke": {
+        "status": "PASS",
+        "mode": "gen",
+        "go_movetime_ms": 100,
+        "seed": 124400001,
+        "position": "empty board, AEINRST, NWL23",
+        "bestmove": "8B.ANESTRI",
+        "elapsed_ms": 58.3337,
+        "games_run": 0,
+        "purpose": "verify SIU per-search seed syntax and the local persistent client"
+    },
+    "siu_match_adapter_smoke": {
+        "status": "PASS",
+        "opponent_id": "macondo-zig-auto",
+        "protocol": "SIU 0.3",
+        "binary": "MacondoZig/v1.0.8",
+        "lexicon": "NWL23 built locally; no transfer",
+        "threads": {
+            "search": 1,
+            "onnx_configured": 1,
+            "model_loaded_for_auto": false
+        },
+        "movetime_ms": 250,
+        "seed": 124400777,
+        "position": "empty board with a local NWL23 Game rack, opponent rack hidden",
+        "siu_bestmove": "8H.RUMINA",
+        "mitsake_parsed_move_kind": "play",
+        "mitsake_rescored_points": 18,
+        "decision_wall_ms": 265.34,
+        "full_game_run": false,
+        "games_run": 0,
+        "scope": "single decision interoperability smoke, not a competitive match",
+        "configured_model_option": null,
+        "model_used_by_go_auto": false,
+        "model_evaluated_in_this_decision": false,
+        "actual_configuration": "MacondoZig v1.0.8 go auto elite search; static net option is not used by go auto",
+        "source_basis": {
+            "go_auto": "https://github.com/domino14/macondo/blob/v1.0.8/zigcore/src/siu/autoplay.zig",
+            "ml_bot_mode": "https://github.com/domino14/macondo/blob/v1.0.8/zigcore/SIU.md"
+        },
+        "position_preload": {
+            "status": "PASS",
+            "wordmap": "NWL23",
+            "time_ms": 41,
+            "included_in_decision_clock": false,
+            "purpose": "load local lexicon data before the first timed move"
+        },
+        "clock_integrity": {
+            "matched_per_decision_budget_required": true,
+            "search_agent_total_deadline_equals_siu_movetime": true,
+            "cooperative_search_agent_deadline_required": true,
+            "per_side_game_total_decision_wall_required": true,
+            "preload_wordmap_before_clock": true,
+            "durable_progress_jsonl_added": true,
+            "progress_records": [
+                "panel_start",
+                "panel_seed_schedule",
+                "game_start",
+                "game_complete",
+                "game_error"
+            ],
+            "formal_panel_invoked": false,
+            "equal_worker_count_required": true,
+            "panel_search_workers": "explicit CLI selection; must equal SIU Threads",
+            "budget_smoke_overshoot_tolerance_ms": 100
+        }
+    },
+    "clock_budget_smoke": {
+        "status": "PASS",
+        "opponent": "MacondoZig v1.0.8 go auto (elite search)",
+        "preloaded_local_nwl23_wordmap": true,
+        "threads": 1,
+        "movetime_ms": 1000,
+        "seed": 124400779,
+        "siu_bestmove": "8G.FIR",
+        "mitsake_parsed_move_kind": "play",
+        "mitsake_rescored_points": 12,
+        "decision_wall_ms": 1027.25,
+        "overshoot_ms": 27.25,
+        "games_run": 0
+    }
+}

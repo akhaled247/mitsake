@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "C:\GitHub\scrabble\mitsake\scripts\ex043_macondo_panel.py", line 911, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "C:\GitHub\scrabble\mitsake\scripts\ex043_macondo_panel.py", line 641, in main
+    row = play_search_vs_macondo(
+    lexicon,
+    ...<90 lines>...
+        preserve_agent_racks_across_seat_swap=args.preserve_agent_racks,
+    )
+  File "C:\GitHub\scrabble\mitsake\scrabble_engine\macondo_match.py", line 299, in play_search_vs_macondo
+    raise ValueError("SIU matches require cooperative SearchAgent deadline enforcement")
+ValueError: SIU matches require cooperative SearchAgent deadline enforcement

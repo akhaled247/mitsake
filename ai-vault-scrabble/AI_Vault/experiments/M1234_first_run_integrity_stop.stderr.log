@@ -1,0 +1,10 @@
+﻿Traceback (most recent call last):
+  File "C:\\GitHub\\scrabble\\ai-vault-scrabble\\AI_Vault\\experiments\\M1234_sampled_rack_policy_root_transfer.py", line 375, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "C:\\GitHub\\scrabble\\ai-vault-scrabble\\AI_Vault\\experiments\\M1234_sampled_rack_policy_root_transfer.py", line 287, in main
+    control_index = max(range(4), key=lambda idx: means(discovery["max_score_values"][idx]))
+  File "C:\\GitHub\\scrabble\\ai-vault-scrabble\\AI_Vault\\experiments\\M1234_sampled_rack_policy_root_transfer.py", line 226, in means
+    return [sum(row) / len(row) for row in matrix]
+            ~~~^^^^^
+TypeError: 'float' object is not iterable

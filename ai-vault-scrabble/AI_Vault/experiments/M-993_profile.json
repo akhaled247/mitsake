@@ -1,0 +1,590 @@
+{
+  "experiment": "M-993",
+  "court": "EX-182_parallel_rollouts",
+  "position_seeds": [
+    99310007,
+    99310017,
+    99310027
+  ],
+  "parity_ok": true,
+  "per_position_median_ratio": {
+    "99310007": {
+      "median_ratio": 1.000877565679609,
+      "pairs": 8,
+      "ratios": [
+        1.074208424962217,
+        1.0968512133271975,
+        1.0221204190645485,
+        1.1699566158404389,
+        0.9796347122946695,
+        0.8853034469415315,
+        0.9481008321124789,
+        0.9100601522366825
+      ]
+    },
+    "99310017": {
+      "median_ratio": 0.9763575248657616,
+      "pairs": 8,
+      "ratios": [
+        0.9845798097618008,
+        0.8863546337831848,
+        1.0024800448832232,
+        1.1097105482187772,
+        0.8874161497797566,
+        1.0808932166009741,
+        0.9370057584632342,
+        0.9681352399697223
+      ]
+    },
+    "99310027": {
+      "median_ratio": 1.04556334028877,
+      "pairs": 8,
+      "ratios": [
+        1.0801515682503513,
+        1.0403554134892572,
+        1.0538948554165657,
+        0.9776510573282686,
+        0.9442299891252828,
+        0.9842270266627889,
+        1.0995553760348589,
+        1.0507712670882832
+      ]
+    }
+  },
+  "pooled_median_of_position_medians": 1.000877565679609,
+  "control_p90_wall": 0.37917140003992245,
+  "treatment_p90_wall": 0.3848217999911867,
+  "p90_relative_regression": 0.014901967687091844,
+  "gate_latency_pass": false,
+  "verdict": "FAIL_OR_INTEGRITY",
+  "samples": [
+    {
+      "position_seed": 99310007,
+      "repeat": 0,
+      "arm": "control",
+      "incremental": false,
+      "wall_seconds": 0.35231040010694414,
+      "notation": "L12 LIRI 10",
+      "depth2_trials_full": 120,
+      "depth2_trials_fallback_depth1": 0,
+      "depth2_cap_hit": false
+    },
+    {
+      "position_seed": 99310007,
+      "repeat": 0,
+      "arm": "treatment",
+      "incremental": true,
+      "wall_seconds": 0.37845479999668896,
+      "notation": "L12 LIRI 10",
+      "depth2_trials_full": 120,
+      "depth2_trials_fallback_depth1": 0,
+      "depth2_cap_hit": false
+    },
+    {
+      "position_seed": 99310007,
+      "repeat": 1,
+      "arm": "control",
+      "incremental": false,
+      "wall_seconds": 0.3622442999621853,
+      "notation": "L12 LIRI 10",
+      "depth2_trials_full": 120,
+      "depth2_trials_fallback_depth1": 0,
+      "depth2_cap_hit": false
+    },
+    {
+      "position_seed": 99310007,
+      "repeat": 1,
+      "arm": "treatment",
+      "incremental": true,
+      "wall_seconds": 0.3973280999343842,
+      "notation": "L12 LIRI 10",
+      "depth2_trials_full": 120,
+      "depth2_trials_fallback_depth1": 0,
+      "depth2_cap_hit": false
+    },
+    {
+      "position_seed": 99310007,
+      "repeat": 2,
+      "arm": "control",
+      "incremental": false,
+      "wall_seconds": 0.3454817000310868,
+      "notation": "L12 LIRI 10",
+      "depth2_trials_full": 120,
+      "depth2_trials_fallback_depth1": 0,
+      "depth2_cap_hit": false
+    },
+    {
+      "position_seed": 99310007,
+      "repeat": 2,
+      "arm": "treatment",
+      "incremental": true,
+      "wall_seconds": 0.3531239000149071,
+      "notation": "L12 LIRI 10",
+      "depth2_trials_full": 120,
+      "depth2_trials_fallback_depth1": 0,
+      "depth2_cap_hit": false
+    },
+    {
+      "position_seed": 99310007,
+      "repeat": 3,
+      "arm": "control",
+      "incremental": false,
+      "wall_seconds": 0.33436179999262094,
+      "notation": "L12 LIRI 10",
+      "depth2_trials_full": 120,
+      "depth2_trials_fallback_depth1": 0,
+      "depth2_cap_hit": false
+    },
+    {
+      "position_seed": 99310007,
+      "repeat": 3,
+      "arm": "treatment",
+      "incremental": true,
+      "wall_seconds": 0.39118879998568445,
+      "notation": "L12 LIRI 10",
+      "depth2_trials_full": 120,
+      "depth2_trials_fallback_depth1": 0,
+      "depth2_cap_hit": false
+    },
+    {
+      "position_seed": 99310007,
+      "repeat": 4,
+      "arm": "control",
+      "incremental": false,
+      "wall_seconds": 0.3854548999806866,
+      "notation": "L12 LIRI 10",
+      "depth2_trials_full": 120,
+      "depth2_trials_fallback_depth1": 0,
+      "depth2_cap_hit": false
+    },
+    {
+      "position_seed": 99310007,
+      "repeat": 4,
+      "arm": "treatment",
+      "incremental": true,
+      "wall_seconds": 0.3776050000451505,
+      "notation": "L12 LIRI 10",
+      "depth2_trials_full": 120,
+      "depth2_trials_fallback_depth1": 0,
+      "depth2_cap_hit": false
+    },
+    {
+      "position_seed": 99310007,
+      "repeat": 5,
+      "arm": "control",
+      "incremental": false,
+      "wall_seconds": 0.3804272999987006,
+      "notation": "L12 LIRI 10",
+      "depth2_trials_full": 120,
+      "depth2_trials_fallback_depth1": 0,
+      "depth2_cap_hit": false
+    },
+    {
+      "position_seed": 99310007,
+      "repeat": 5,
+      "arm": "treatment",
+      "incremental": true,
+      "wall_seconds": 0.33679359999950975,
+      "notation": "L12 LIRI 10",
+      "depth2_trials_full": 120,
+      "depth2_trials_fallback_depth1": 0,
+      "depth2_cap_hit": false
+    },
+    {
+      "position_seed": 99310007,
+      "repeat": 6,
+      "arm": "control",
+      "incremental": false,
+      "wall_seconds": 0.3779155000811443,
+      "notation": "L12 LIRI 10",
+      "depth2_trials_full": 120,
+      "depth2_trials_fallback_depth1": 0,
+      "depth2_cap_hit": false
+    },
+    {
+      "position_seed": 99310007,
+      "repeat": 6,
+      "arm": "treatment",
+      "incremental": true,
+      "wall_seconds": 0.35830200009513646,
+      "notation": "L12 LIRI 10",
+      "depth2_trials_full": 120,
+      "depth2_trials_fallback_depth1": 0,
+      "depth2_cap_hit": false
+    },
+    {
+      "position_seed": 99310007,
+      "repeat": 7,
+      "arm": "control",
+      "incremental": false,
+      "wall_seconds": 0.3699606000445783,
+      "notation": "L12 LIRI 10",
+      "depth2_trials_full": 120,
+      "depth2_trials_fallback_depth1": 0,
+      "depth2_cap_hit": false
+    },
+    {
+      "position_seed": 99310007,
+      "repeat": 7,
+      "arm": "treatment",
+      "incremental": true,
+      "wall_seconds": 0.3366863999981433,
+      "notation": "L12 LIRI 10",
+      "depth2_trials_full": 120,
+      "depth2_trials_fallback_depth1": 0,
+      "depth2_cap_hit": false
+    },
+    {
+      "position_seed": 99310017,
+      "repeat": 0,
+      "arm": "control",
+      "incremental": false,
+      "wall_seconds": 0.34730439994018525,
+      "notation": "15A HYMNS 52",
+      "depth2_trials_full": 136,
+      "depth2_trials_fallback_depth1": 0,
+      "depth2_cap_hit": false
+    },
+    {
+      "position_seed": 99310017,
+      "repeat": 0,
+      "arm": "treatment",
+      "incremental": true,
+      "wall_seconds": 0.34194890002254397,
+      "notation": "15A HYMNS 52",
+      "depth2_trials_full": 136,
+      "depth2_trials_fallback_depth1": 0,
+      "depth2_cap_hit": false
+    },
+    {
+      "position_seed": 99310017,
+      "repeat": 1,
+      "arm": "control",
+      "incremental": false,
+      "wall_seconds": 0.3728819000534713,
+      "notation": "15A HYMNS 52",
+      "depth2_trials_full": 136,
+      "depth2_trials_fallback_depth1": 0,
+      "depth2_cap_hit": false
+    },
+    {
+      "position_seed": 99310017,
+      "repeat": 1,
+      "arm": "treatment",
+      "incremental": true,
+      "wall_seconds": 0.3305055999662727,
+      "notation": "15A HYMNS 52",
+      "depth2_trials_full": 136,
+      "depth2_trials_fallback_depth1": 0,
+      "depth2_cap_hit": false
+    },
+    {
+      "position_seed": 99310017,
+      "repeat": 2,
+      "arm": "control",
+      "incremental": false,
+      "wall_seconds": 0.3443486000178382,
+      "notation": "15A HYMNS 52",
+      "depth2_trials_full": 136,
+      "depth2_trials_fallback_depth1": 0,
+      "depth2_cap_hit": false
+    },
+    {
+      "position_seed": 99310017,
+      "repeat": 2,
+      "arm": "treatment",
+      "incremental": true,
+      "wall_seconds": 0.3452026000013575,
+      "notation": "15A HYMNS 52",
+      "depth2_trials_full": 136,
+      "depth2_trials_fallback_depth1": 0,
+      "depth2_cap_hit": false
+    },
+    {
+      "position_seed": 99310017,
+      "repeat": 3,
+      "arm": "control",
+      "incremental": false,
+      "wall_seconds": 0.3361663999967277,
+      "notation": "15A HYMNS 52",
+      "depth2_trials_full": 136,
+      "depth2_trials_fallback_depth1": 0,
+      "depth2_cap_hit": false
+    },
+    {
+      "position_seed": 99310017,
+      "repeat": 3,
+      "arm": "treatment",
+      "incremental": true,
+      "wall_seconds": 0.37304740003310144,
+      "notation": "15A HYMNS 52",
+      "depth2_trials_full": 136,
+      "depth2_trials_fallback_depth1": 0,
+      "depth2_cap_hit": false
+    },
+    {
+      "position_seed": 99310017,
+      "repeat": 4,
+      "arm": "control",
+      "incremental": false,
+      "wall_seconds": 0.3643852999666706,
+      "notation": "15A HYMNS 52",
+      "depth2_trials_full": 136,
+      "depth2_trials_fallback_depth1": 0,
+      "depth2_cap_hit": false
+    },
+    {
+      "position_seed": 99310017,
+      "repeat": 4,
+      "arm": "treatment",
+      "incremental": true,
+      "wall_seconds": 0.32336139993276447,
+      "notation": "15A HYMNS 52",
+      "depth2_trials_full": 136,
+      "depth2_trials_fallback_depth1": 0,
+      "depth2_cap_hit": false
+    },
+    {
+      "position_seed": 99310017,
+      "repeat": 5,
+      "arm": "control",
+      "incremental": false,
+      "wall_seconds": 0.3436209000647068,
+      "notation": "15A HYMNS 52",
+      "depth2_trials_full": 136,
+      "depth2_trials_fallback_depth1": 0,
+      "depth2_cap_hit": false
+    },
+    {
+      "position_seed": 99310017,
+      "repeat": 5,
+      "arm": "treatment",
+      "incremental": true,
+      "wall_seconds": 0.3714174999622628,
+      "notation": "15A HYMNS 52",
+      "depth2_trials_full": 136,
+      "depth2_trials_fallback_depth1": 0,
+      "depth2_cap_hit": false
+    },
+    {
+      "position_seed": 99310017,
+      "repeat": 6,
+      "arm": "control",
+      "incremental": false,
+      "wall_seconds": 0.36624300002586097,
+      "notation": "15A HYMNS 52",
+      "depth2_trials_full": 136,
+      "depth2_trials_fallback_depth1": 0,
+      "depth2_cap_hit": false
+    },
+    {
+      "position_seed": 99310017,
+      "repeat": 6,
+      "arm": "treatment",
+      "incremental": true,
+      "wall_seconds": 0.34317180002108216,
+      "notation": "15A HYMNS 52",
+      "depth2_trials_full": 136,
+      "depth2_trials_fallback_depth1": 0,
+      "depth2_cap_hit": false
+    },
+    {
+      "position_seed": 99310017,
+      "repeat": 7,
+      "arm": "control",
+      "incremental": false,
+      "wall_seconds": 0.37408410001080483,
+      "notation": "15A HYMNS 52",
+      "depth2_trials_full": 136,
+      "depth2_trials_fallback_depth1": 0,
+      "depth2_cap_hit": false
+    },
+    {
+      "position_seed": 99310017,
+      "repeat": 7,
+      "arm": "treatment",
+      "incremental": true,
+      "wall_seconds": 0.3621639999328181,
+      "notation": "15A HYMNS 52",
+      "depth2_trials_full": 136,
+      "depth2_trials_fallback_depth1": 0,
+      "depth2_cap_hit": false
+    },
+    {
+      "position_seed": 99310027,
+      "repeat": 0,
+      "arm": "control",
+      "incremental": false,
+      "wall_seconds": 0.33299909997731447,
+      "notation": "1G COPALM 36",
+      "depth2_trials_full": 120,
+      "depth2_trials_fallback_depth1": 0,
+      "depth2_cap_hit": false
+    },
+    {
+      "position_seed": 99310027,
+      "repeat": 0,
+      "arm": "treatment",
+      "incremental": true,
+      "wall_seconds": 0.35968950006645173,
+      "notation": "1G COPALM 36",
+      "depth2_trials_full": 120,
+      "depth2_trials_fallback_depth1": 0,
+      "depth2_cap_hit": false
+    },
+    {
+      "position_seed": 99310027,
+      "repeat": 1,
+      "arm": "control",
+      "incremental": false,
+      "wall_seconds": 0.33655459992587566,
+      "notation": "1G COPALM 36",
+      "depth2_trials_full": 120,
+      "depth2_trials_fallback_depth1": 0,
+      "depth2_cap_hit": false
+    },
+    {
+      "position_seed": 99310027,
+      "repeat": 1,
+      "arm": "treatment",
+      "incremental": true,
+      "wall_seconds": 0.35013639996759593,
+      "notation": "1G COPALM 36",
+      "depth2_trials_full": 120,
+      "depth2_trials_fallback_depth1": 0,
+      "depth2_cap_hit": false
+    },
+    {
+      "position_seed": 99310027,
+      "repeat": 2,
+      "arm": "control",
+      "incremental": false,
+      "wall_seconds": 0.349775500013493,
+      "notation": "1G COPALM 36",
+      "depth2_trials_full": 120,
+      "depth2_trials_fallback_depth1": 0,
+      "depth2_cap_hit": false
+    },
+    {
+      "position_seed": 99310027,
+      "repeat": 2,
+      "arm": "treatment",
+      "incremental": true,
+      "wall_seconds": 0.36862660001497716,
+      "notation": "1G COPALM 36",
+      "depth2_trials_full": 120,
+      "depth2_trials_fallback_depth1": 0,
+      "depth2_cap_hit": false
+    },
+    {
+      "position_seed": 99310027,
+      "repeat": 3,
+      "arm": "control",
+      "incremental": false,
+      "wall_seconds": 0.3539719999535009,
+      "notation": "1G COPALM 36",
+      "depth2_trials_full": 120,
+      "depth2_trials_fallback_depth1": 0,
+      "depth2_cap_hit": false
+    },
+    {
+      "position_seed": 99310027,
+      "repeat": 3,
+      "arm": "treatment",
+      "incremental": true,
+      "wall_seconds": 0.34606110001914203,
+      "notation": "1G COPALM 36",
+      "depth2_trials_full": 120,
+      "depth2_trials_fallback_depth1": 0,
+      "depth2_cap_hit": false
+    },
+    {
+      "position_seed": 99310027,
+      "repeat": 4,
+      "arm": "control",
+      "incremental": false,
+      "wall_seconds": 0.3556032999185845,
+      "notation": "1G COPALM 36",
+      "depth2_trials_full": 120,
+      "depth2_trials_fallback_depth1": 0,
+      "depth2_cap_hit": false
+    },
+    {
+      "position_seed": 99310027,
+      "repeat": 4,
+      "arm": "treatment",
+      "incremental": true,
+      "wall_seconds": 0.33577130001503974,
+      "notation": "1G COPALM 36",
+      "depth2_trials_full": 120,
+      "depth2_trials_fallback_depth1": 0,
+      "depth2_cap_hit": false
+    },
+    {
+      "position_seed": 99310027,
+      "repeat": 5,
+      "arm": "control",
+      "incremental": false,
+      "wall_seconds": 0.3421866000862792,
+      "notation": "1G COPALM 36",
+      "depth2_trials_full": 120,
+      "depth2_trials_fallback_depth1": 0,
+      "depth2_cap_hit": false
+    },
+    {
+      "position_seed": 99310027,
+      "repeat": 5,
+      "arm": "treatment",
+      "incremental": true,
+      "wall_seconds": 0.33678929996676743,
+      "notation": "1G COPALM 36",
+      "depth2_trials_full": 120,
+      "depth2_trials_fallback_depth1": 0,
+      "depth2_cap_hit": false
+    },
+    {
+      "position_seed": 99310027,
+      "repeat": 6,
+      "arm": "control",
+      "incremental": false,
+      "wall_seconds": 0.3216199999442324,
+      "notation": "1G COPALM 36",
+      "depth2_trials_full": 120,
+      "depth2_trials_fallback_depth1": 0,
+      "depth2_cap_hit": false
+    },
+    {
+      "position_seed": 99310027,
+      "repeat": 6,
+      "arm": "treatment",
+      "incremental": true,
+      "wall_seconds": 0.3536389999790117,
+      "notation": "1G COPALM 36",
+      "depth2_trials_full": 120,
+      "depth2_trials_fallback_depth1": 0,
+      "depth2_cap_hit": false
+    },
+    {
+      "position_seed": 99310027,
+      "repeat": 7,
+      "arm": "control",
+      "incremental": false,
+      "wall_seconds": 0.33444310002960265,
+      "notation": "1G COPALM 36",
+      "depth2_trials_full": 120,
+      "depth2_trials_fallback_depth1": 0,
+      "depth2_cap_hit": false
+    },
+    {
+      "position_seed": 99310027,
+      "repeat": 7,
+      "arm": "treatment",
+      "incremental": true,
+      "wall_seconds": 0.35142319998703897,
+      "notation": "1G COPALM 36",
+      "depth2_trials_full": 120,
+      "depth2_trials_fallback_depth1": 0,
+      "depth2_cap_hit": false
+    }
+  ]
+}

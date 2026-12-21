@@ -1,0 +1,108 @@
+{
+  "experiment": "M1142",
+  "preflight": "PASS_EXACT_FAILED_VIEW",
+  "fixture": {
+    "stratum": "historical_slow",
+    "cluster": 22,
+    "trace_index": 0,
+    "historical_wall_ms": 1995.250112,
+    "historical_root_count": 108,
+    "view": {
+      "actor_seat": 0,
+      "bag_count": 86,
+      "board": [
+        "...............",
+        "...............",
+        "...............",
+        "...............",
+        "...............",
+        "...............",
+        "...............",
+        "...............",
+        "...............",
+        "...............",
+        "...............",
+        "...............",
+        "...............",
+        "...............",
+        "..............."
+      ],
+      "consecutive_zeros": 0,
+      "opponent_rack_size": 7,
+      "rack": "ADNNRVX",
+      "remaining_ms": 60000,
+      "scores": [
+        0,
+        0
+      ],
+      "unseen": {
+        "?": 2,
+        "A": 8,
+        "B": 2,
+        "C": 2,
+        "D": 3,
+        "E": 12,
+        "F": 2,
+        "G": 3,
+        "H": 2,
+        "I": 9,
+        "J": 1,
+        "K": 1,
+        "L": 4,
+        "M": 2,
+        "N": 4,
+        "O": 8,
+        "P": 2,
+        "Q": 1,
+        "R": 5,
+        "S": 4,
+        "T": 6,
+        "U": 4,
+        "V": 1,
+        "W": 2,
+        "Y": 2,
+        "Z": 1
+      }
+    },
+    "action": {
+      "col": 6,
+      "direction": "H",
+      "kind": "play",
+      "notation": "8G VAX",
+      "placements": [
+        {
+          "col": 6,
+          "is_blank": false,
+          "letter": "V",
+          "row": 7
+        },
+        {
+          "col": 7,
+          "is_blank": false,
+          "letter": "A",
+          "row": 7
+        },
+        {
+          "col": 8,
+          "is_blank": false,
+          "letter": "X",
+          "row": 7
+        }
+      ],
+      "row": 7
+    },
+    "view_action_sha256": "c3bde0fc57f5d82b0d73470466fc5e996a3810d93caa43ece7a48339035dbce8"
+  },
+  "config": {
+    "candidates": 6,
+    "trials": 4,
+    "rollout_depth": 2,
+    "rollout_depth_ms_cap": 2000.0,
+    "total_decision_deadline_ms": 2000.0,
+    "candidate_pool": "equity",
+    "exact_endgame": true,
+    "exact_endgame_tile_threshold": 6,
+    "reject_score_sacrifice_override": true,
+    "search_cooperative_movegen_deadline": true
+  }
+}

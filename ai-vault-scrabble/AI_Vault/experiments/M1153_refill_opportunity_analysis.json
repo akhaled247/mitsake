@@ -1,0 +1,72 @@
+{
+  "experiment": "M1153",
+  "status": "ANALYSIS_COMPLETE",
+  "bootstrap_replicates": 10000,
+  "early_middle_records": 1250,
+  "clusters": 40,
+  "expected_opportunity_gap_mitsake_minus_quackle": -0.039149664741147366,
+  "expected_opportunity_gap_95_ci": [
+    -0.060354374307862696,
+    -0.017968680223934497
+  ],
+  "mitsake_realized_minus_expected": -0.007097791798107253,
+  "mitsake_realized_minus_expected_95_ci": [
+    -0.03565830721003135,
+    0.021790808240887482
+  ],
+  "strata": {
+    "Mitsake|early|win": {
+      "n": 218,
+      "expected": 0.20871559633027523,
+      "realized": 0.23394495412844038,
+      "residual": 0.02522935779816514
+    },
+    "Mitsake|early|loss": {
+      "n": 174,
+      "expected": 0.19300766283524906,
+      "realized": 0.1206896551724138,
+      "residual": -0.07231800766283525
+    },
+    "Mitsake|middle|win": {
+      "n": 142,
+      "expected": 0.1637323943661972,
+      "realized": 0.19718309859154928,
+      "residual": 0.03345070422535211
+    },
+    "Mitsake|middle|loss": {
+      "n": 100,
+      "expected": 0.19166666666666668,
+      "realized": 0.17,
+      "residual": -0.021666666666666664
+    },
+    "Quackle Toronto|early|win": {
+      "n": 172,
+      "expected": 0.2194767441860465,
+      "realized": 0.3313953488372093,
+      "residual": 0.1119186046511628
+    },
+    "Quackle Toronto|early|loss": {
+      "n": 206,
+      "expected": 0.21885113268608417,
+      "realized": 0.15048543689320387,
+      "residual": -0.06836569579288025
+    },
+    "Quackle Toronto|middle|win": {
+      "n": 103,
+      "expected": 0.2394822006472492,
+      "realized": 0.22330097087378642,
+      "residual": -0.016181229773462782
+    },
+    "Quackle Toronto|middle|loss": {
+      "n": 135,
+      "expected": 0.2567901234567901,
+      "realized": 0.15555555555555556,
+      "residual": -0.10123456790123457
+    }
+  },
+  "limitations": [
+    "different boards/racks/actions and retrospective outcome strata confound actor comparison",
+    "public-unseen uniform opponent-rack assumption",
+    "immediate post-own-play board excludes opponent reply"
+  ]
+}

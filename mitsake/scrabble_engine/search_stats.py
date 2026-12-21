@@ -83,6 +83,7 @@ class SearchStats:
     rack_point_cv_raw_variance: float = 0.0
     rack_point_cv_adjusted_variance: float = 0.0
     rack_point_cv_covariance: float = 0.0
+    native_partial_opponent_rack_active: bool = False
     antithetic_pair_count: int = 0
     antithetic_pair_covariance: float = 0.0
     antithetic_pair_correlation: float = 0.0
@@ -151,6 +152,11 @@ class SearchStats:
     depth2_equity_gated: bool = False
     depth2_trials_full: int = 0
     depth2_trials_fallback_depth1: int = 0
+    bai_samples_scheduled: int = 0
+    bai_samples_folded: int = 0
+    bai_trials_full: int = 0
+    bai_trials_fallback: int = 0
+    bai_stop_reason: str = ""
     root_playout_trials: int = 0
     opponent_legal_moves_total: int = 0
     opponent_legal_moves_max: int = 0
@@ -191,6 +197,17 @@ class SearchStats:
             return None
         return self.opponent_reply_generations / self.wall_seconds
 
+    @property
+    def completed_trials(self) -> int:
+        """Return completed rollout trials, including depth-1 fallbacks.
+
+        ``simulations`` retains its configured-product meaning on the native
+        depth-2 path for compatibility with existing experiment artifacts.
+        """
+        if self.rollout_depth_used == 2:
+            return self.depth2_trials_full + self.depth2_trials_fallback_depth1
+        return self.simulations
+
     def to_dict(self) -> dict:
         rps = self.replies_per_second()
         return {
@@ -198,6 +215,7 @@ class SearchStats:
             "candidates": self.candidates,
             "trials": self.trials,
             "simulations": self.simulations,
+            "completed_trials": self.completed_trials,
             "opponent_reply_generations": self.opponent_reply_generations,
             "root_generations": self.root_generations,
             "opponent_reply_max_score_calls": self.opponent_reply_max_score_calls,

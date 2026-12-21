@@ -7,7 +7,11 @@ from math import comb
 
 import pytest
 
-from scrabble_engine.m835_exchange_belief import exchange_conditioned_rack_belief
+from scrabble_engine.m835_exchange_belief import (
+    exchange_conditioned_rack_belief,
+    exchange_conditioned_rack_probability,
+    exchange_count_conditioned_rack_probability,
+)
 
 
 def _action_multisets(rack: tuple[str, ...], maximum: int) -> tuple[tuple[str, ...], ...]:
@@ -103,4 +107,70 @@ def test_exchange_redraw_excludes_tiles_until_after_the_draw():
         {"A": 1, "B": 7}, 1, ("A",)
     )
     assert posterior.probabilities == ((("B",), Fraction(1)),)
+
+
+def test_target_rack_probability_matches_full_exact_posterior():
+    unseen = {"A": 2, "B": 2, "C": 4}
+    rack_size = 2
+    possible_racks = {
+        tuple(sorted(unseen_tiles[i] for i in indexes))
+        for unseen_tiles in [tuple(face for face, count in unseen.items() for _ in range(count))]
+        for indexes in combinations(range(len(unseen_tiles)), rack_size)
+    }
+    for exchanged in (("A",), ("B",), ("A", "B")):
+        full = exchange_conditioned_rack_belief(
+            unseen, rack_size, exchanged, minimum_exchange_bag=1
+        )
+        expected = dict(full.probabilities)
+        for rack in possible_racks:
+            actual = exchange_conditioned_rack_probability(
+                unseen, rack_size, exchanged, rack, minimum_exchange_bag=1
+            )
+            assert actual == expected.get(rack, Fraction())
+        assert sum(
+            exchange_conditioned_rack_probability(
+                unseen, rack_size, exchanged, rack, minimum_exchange_bag=1
+            )
+            for rack in possible_racks
+        ) == 1
+
+
+def test_count_only_posterior_matches_physical_exchange_oracle():
+    unseen = {"A": 3, "B": 2, "C": 3}
+    rack_size = 2
+    tiles = tuple(face for face, count in unseen.items() for _ in range(count))
+    bag_size = len(tiles) - rack_size
+    prior_denominator = comb(len(tiles), rack_size)
+    draw_denominator = comb(bag_size, 1)
+    masses: Counter[tuple[str, ...]] = Counter()
+    evidence = Fraction()
+
+    for rack_indexes in combinations(range(len(tiles)), rack_size):
+        rack_faces = tuple(sorted(tiles[i] for i in rack_indexes))
+        actions = _action_multisets(rack_faces, bag_size)
+        bag_tiles = tuple(tiles[i] for i in range(len(tiles)) if i not in rack_indexes)
+        for action in actions:
+            if len(action) != 1:
+                continue
+            kept = Counter(rack_faces) - Counter(action)
+            for draw_index in range(len(bag_tiles)):
+                drawn = Counter((bag_tiles[draw_index],))
+                new_rack = tuple(sorted((kept + drawn).elements()))
+                weight = Fraction(
+                    1, prior_denominator * len(actions) * draw_denominator
+                )
+                masses[new_rack] += weight
+                evidence += weight
+
+    for rack, mass in masses.items():
+        actual = exchange_count_conditioned_rack_probability(
+            unseen, rack_size, 1, rack, minimum_exchange_bag=1
+        )
+        assert actual == mass / evidence
+    assert sum(
+        exchange_count_conditioned_rack_probability(
+            unseen, rack_size, 1, rack, minimum_exchange_bag=1
+        )
+        for rack in masses
+    ) == 1
 

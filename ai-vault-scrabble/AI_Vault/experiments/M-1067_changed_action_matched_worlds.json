@@ -1,0 +1,40 @@
+[
+  {
+    "stratum": "mid",
+    "role": "loss",
+    "seed": 20301577,
+    "bag": 22,
+    "baseline_action": "4D AX 31",
+    "rebalance_action": "D4 FLUX 28",
+    "baseline_wall_ms": 860.3825001046062,
+    "rebalance_wall_ms": 792.5631999969482,
+    "worlds": 32,
+    "rebalance_minus_baseline_reference_utility": 14.2280313083902,
+    "ci95": [
+      6.056031358428299,
+      22.832781300880015
+    ],
+    "positive_worlds": 22,
+    "negative_worlds": 10,
+    "reference": "full depth-2 max-score continuation; common independently sampled opponent rack and paired bag-order RNG"
+  },
+  {
+    "stratum": "late",
+    "role": "loss",
+    "seed": 20301576,
+    "bag": 8,
+    "baseline_action": "H1 AB 23",
+    "rebalance_action": "1E QuINT 39",
+    "baseline_wall_ms": 338.4146997705102,
+    "rebalance_wall_ms": 277.84940018318594,
+    "worlds": 32,
+    "rebalance_minus_baseline_reference_utility": -9.074625029694289,
+    "ci95": [
+      -17.83043748466298,
+      -0.9299376150593162
+    ],
+    "positive_worlds": 15,
+    "negative_worlds": 17,
+    "reference": "full depth-2 max-score continuation; common independently sampled opponent rack and paired bag-order RNG"
+  }
+]

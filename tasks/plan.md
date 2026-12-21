@@ -1,4 +1,7 @@
 # Active mission: established-method integration and efficient SIMMING strength
+
+> Live experiment route is root `TASK.md` and `ai-vault-scrabble/AI_Vault/AGENT_CURRENT.md` (plus `AGENT_LOAD_RULES.md`). This file is a supporting operational snapshot; stale `LOOP|…` strings here do not override the current TASK. `BLOCKED_ON_RIGHTS_AND_HOST` and a stale `CLOSED` LOOP line block only the comparison that needs missing local Macondo/lexicon resources, not other valid work.
+
 OWNER REASSERTION (2026-11-22): Stop the M869/M873 discovery route at a safe boundary; do not launch M874 or further discovery experiments. The 2026-11-19 integration-efficiency directive is restored as controlling. Preserve discovery artifacts as history. Resume pinned Macondo/Quackle/MAGPIE integration and the lower-total-thinking-time SIMMING objective. First reconcile live process/seed use, then continue from the source-to-Mitsake gap matrix. No research-family slate/rotation in this phase.
 
 

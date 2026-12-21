@@ -1,0 +1,7797 @@
+{
+  "experiment": "M1166",
+  "status": "PUBLIC_COHORT_FROZEN_BEFORE_RACK_LABEL_READ",
+  "fixtures": [
+    {
+      "cluster": 31,
+      "game": 0,
+      "trace": "C:\\GitHub\\scrabble\\ai-vault-scrabble\\AI_Vault\\experiments\\M1126_control_cluster31_game0.trace.jsonl",
+      "previous_decision": 0,
+      "current_decision": 2,
+      "truth_decision": 3,
+      "phase": "early",
+      "previous_view": {
+        "actor_seat": 0,
+        "bag_count": 86,
+        "board": [
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          "..............."
+        ],
+        "consecutive_zeros": 0,
+        "opponent_rack_size": 7,
+        "rack": "?AAEFLT",
+        "remaining_ms": 60000,
+        "scores": [
+          0,
+          0
+        ],
+        "unseen": {
+          "?": 1,
+          "A": 7,
+          "B": 2,
+          "C": 2,
+          "D": 4,
+          "E": 11,
+          "F": 1,
+          "G": 3,
+          "H": 2,
+          "I": 9,
+          "J": 1,
+          "K": 1,
+          "L": 3,
+          "M": 2,
+          "N": 6,
+          "O": 8,
+          "P": 2,
+          "Q": 1,
+          "R": 6,
+          "S": 4,
+          "T": 5,
+          "U": 4,
+          "V": 2,
+          "W": 2,
+          "X": 1,
+          "Y": 2,
+          "Z": 1
+        }
+      },
+      "previous_action": {
+        "col": 3,
+        "direction": "H",
+        "kind": "play",
+        "notation": "8D FALcATE",
+        "placements": [
+          {
+            "col": 3,
+            "is_blank": false,
+            "letter": "F",
+            "row": 7
+          },
+          {
+            "col": 4,
+            "is_blank": false,
+            "letter": "A",
+            "row": 7
+          },
+          {
+            "col": 5,
+            "is_blank": false,
+            "letter": "L",
+            "row": 7
+          },
+          {
+            "col": 6,
+            "is_blank": true,
+            "letter": "C",
+            "row": 7
+          },
+          {
+            "col": 7,
+            "is_blank": false,
+            "letter": "A",
+            "row": 7
+          },
+          {
+            "col": 8,
+            "is_blank": false,
+            "letter": "T",
+            "row": 7
+          },
+          {
+            "col": 9,
+            "is_blank": false,
+            "letter": "E",
+            "row": 7
+          }
+        ],
+        "row": 7
+      },
+      "current_view": {
+        "actor_seat": 0,
+        "bag_count": 72,
+        "board": [
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          ".........D.....",
+          ".........U.....",
+          ".........V.....",
+          "...FALcATE.....",
+          ".........T.....",
+          ".........I.....",
+          ".........N.....",
+          ".........E.....",
+          "...............",
+          "...............",
+          "..............."
+        ],
+        "consecutive_zeros": 0,
+        "opponent_rack_size": 7,
+        "rack": "AINOSTX",
+        "remaining_ms": 57992.72008,
+        "scores": [
+          76,
+          66
+        ],
+        "unseen": {
+          "?": 1,
+          "A": 6,
+          "B": 2,
+          "C": 2,
+          "D": 3,
+          "E": 10,
+          "F": 1,
+          "G": 3,
+          "H": 2,
+          "I": 7,
+          "J": 1,
+          "K": 1,
+          "L": 3,
+          "M": 2,
+          "N": 4,
+          "O": 7,
+          "P": 2,
+          "Q": 1,
+          "R": 6,
+          "S": 3,
+          "T": 3,
+          "U": 3,
+          "V": 1,
+          "W": 2,
+          "Y": 2,
+          "Z": 1
+        }
+      },
+      "observed_action": {
+        "col": 9,
+        "direction": "V",
+        "kind": "play",
+        "notation": "J5 DUV.TINE",
+        "placements": [
+          {
+            "col": 9,
+            "is_blank": false,
+            "letter": "D",
+            "row": 4
+          },
+          {
+            "col": 9,
+            "is_blank": false,
+            "letter": "U",
+            "row": 5
+          },
+          {
+            "col": 9,
+            "is_blank": false,
+            "letter": "V",
+            "row": 6
+          },
+          {
+            "col": 9,
+            "is_blank": false,
+            "letter": "T",
+            "row": 8
+          },
+          {
+            "col": 9,
+            "is_blank": false,
+            "letter": "I",
+            "row": 9
+          },
+          {
+            "col": 9,
+            "is_blank": false,
+            "letter": "N",
+            "row": 10
+          },
+          {
+            "col": 9,
+            "is_blank": false,
+            "letter": "E",
+            "row": 11
+          }
+        ],
+        "row": 4
+      },
+      "current_action": {
+        "col": 6,
+        "direction": "H",
+        "kind": "play",
+        "notation": "5G OXI.ANTS",
+        "placements": [
+          {
+            "col": 6,
+            "is_blank": false,
+            "letter": "O",
+            "row": 4
+          },
+          {
+            "col": 7,
+            "is_blank": false,
+            "letter": "X",
+            "row": 4
+          },
+          {
+            "col": 8,
+            "is_blank": false,
+            "letter": "I",
+            "row": 4
+          },
+          {
+            "col": 10,
+            "is_blank": false,
+            "letter": "A",
+            "row": 4
+          },
+          {
+            "col": 11,
+            "is_blank": false,
+            "letter": "N",
+            "row": 4
+          },
+          {
+            "col": 12,
+            "is_blank": false,
+            "letter": "T",
+            "row": 4
+          },
+          {
+            "col": 13,
+            "is_blank": false,
+            "letter": "S",
+            "row": 4
+          }
+        ],
+        "row": 4
+      },
+      "root_keys": [
+        [
+          [
+            4,
+            6,
+            "O",
+            false
+          ],
+          [
+            4,
+            7,
+            "X",
+            false
+          ],
+          [
+            4,
+            8,
+            "I",
+            false
+          ],
+          [
+            4,
+            10,
+            "A",
+            false
+          ],
+          [
+            4,
+            11,
+            "N",
+            false
+          ],
+          [
+            4,
+            12,
+            "T",
+            false
+          ],
+          [
+            4,
+            13,
+            "S",
+            false
+          ]
+        ],
+        [
+          [
+            10,
+            10,
+            "O",
+            false
+          ],
+          [
+            11,
+            10,
+            "X",
+            false
+          ]
+        ],
+        [
+          [
+            8,
+            5,
+            "O",
+            false
+          ],
+          [
+            9,
+            5,
+            "X",
+            false
+          ]
+        ],
+        [
+          [
+            9,
+            10,
+            "T",
+            false
+          ],
+          [
+            10,
+            10,
+            "O",
+            false
+          ],
+          [
+            11,
+            10,
+            "X",
+            false
+          ],
+          [
+            12,
+            10,
+            "I",
+            false
+          ],
+          [
+            13,
+            10,
+            "N",
+            false
+          ]
+        ],
+        [
+          [
+            10,
+            10,
+            "A",
+            false
+          ],
+          [
+            11,
+            10,
+            "X",
+            false
+          ]
+        ],
+        [
+          [
+            9,
+            10,
+            "T",
+            false
+          ],
+          [
+            10,
+            10,
+            "A",
+            false
+          ],
+          [
+            11,
+            10,
+            "X",
+            false
+          ],
+          [
+            12,
+            10,
+            "O",
+            false
+          ],
+          [
+            13,
+            10,
+            "N",
+            false
+          ]
+        ]
+      ],
+      "identity": "f2c033bc86bea3583c2f5c42981a6d43ffd58ee8c7d976f75cb9cd704d9e82c3"
+    },
+    {
+      "cluster": 31,
+      "game": 0,
+      "trace": "C:\\GitHub\\scrabble\\ai-vault-scrabble\\AI_Vault\\experiments\\M1126_control_cluster31_game0.trace.jsonl",
+      "previous_decision": 6,
+      "current_decision": 8,
+      "truth_decision": 9,
+      "phase": "middle",
+      "previous_view": {
+        "actor_seat": 0,
+        "bag_count": 51,
+        "board": [
+          "...........B...",
+          "...........R...",
+          "...........A.M.",
+          "...OVATE...W.O.",
+          "......OXIDANTS.",
+          ".........U...Q.",
+          ".........V...U.",
+          "...FALcATE...E.",
+          ".........T.....",
+          ".........I.....",
+          ".........N.....",
+          ".........E.....",
+          "...............",
+          "...............",
+          "..............."
+        ],
+        "consecutive_zeros": 0,
+        "opponent_rack_size": 7,
+        "rack": "BGHISTW",
+        "remaining_ms": 57678.108185,
+        "scores": [
+          184,
+          133
+        ],
+        "unseen": {
+          "?": 1,
+          "A": 4,
+          "C": 2,
+          "D": 3,
+          "E": 8,
+          "F": 1,
+          "G": 2,
+          "H": 1,
+          "I": 6,
+          "J": 1,
+          "K": 1,
+          "L": 3,
+          "M": 1,
+          "N": 4,
+          "O": 5,
+          "P": 2,
+          "R": 5,
+          "S": 2,
+          "T": 1,
+          "U": 2,
+          "Y": 2,
+          "Z": 1
+        }
+      },
+      "previous_action": {
+        "col": 14,
+        "direction": "V",
+        "kind": "play",
+        "notation": "O8 WIGHT",
+        "placements": [
+          {
+            "col": 14,
+            "is_blank": false,
+            "letter": "W",
+            "row": 7
+          },
+          {
+            "col": 14,
+            "is_blank": false,
+            "letter": "I",
+            "row": 8
+          },
+          {
+            "col": 14,
+            "is_blank": false,
+            "letter": "G",
+            "row": 9
+          },
+          {
+            "col": 14,
+            "is_blank": false,
+            "letter": "H",
+            "row": 10
+          },
+          {
+            "col": 14,
+            "is_blank": false,
+            "letter": "T",
+            "row": 11
+          }
+        ],
+        "row": 7
+      },
+      "current_view": {
+        "actor_seat": 0,
+        "bag_count": 43,
+        "board": [
+          "...........BUOY",
+          "...........R...",
+          "...........A.M.",
+          "...OVATE...W.O.",
+          "......OXIDANTS.",
+          ".........U...Q.",
+          ".........V...U.",
+          "...FALcATE...EW",
+          ".........T....I",
+          ".........I....G",
+          ".........N....H",
+          ".........E....T",
+          "...............",
+          "...............",
+          "..............."
+        ],
+        "consecutive_zeros": 0,
+        "opponent_rack_size": 7,
+        "rack": "ABCDJRS",
+        "remaining_ms": 57504.597897,
+        "scores": [
+          238,
+          160
+        ],
+        "unseen": {
+          "?": 1,
+          "A": 3,
+          "C": 1,
+          "D": 2,
+          "E": 8,
+          "F": 1,
+          "G": 2,
+          "H": 1,
+          "I": 6,
+          "K": 1,
+          "L": 3,
+          "M": 1,
+          "N": 4,
+          "O": 4,
+          "P": 2,
+          "R": 4,
+          "S": 2,
+          "T": 1,
+          "U": 1,
+          "Y": 1,
+          "Z": 1
+        }
+      },
+      "observed_action": {
+        "col": 11,
+        "direction": "H",
+        "kind": "play",
+        "notation": "1L .UOY",
+        "placements": [
+          {
+            "col": 12,
+            "is_blank": false,
+            "letter": "U",
+            "row": 0
+          },
+          {
+            "col": 13,
+            "is_blank": false,
+            "letter": "O",
+            "row": 0
+          },
+          {
+            "col": 14,
+            "is_blank": false,
+            "letter": "Y",
+            "row": 0
+          }
+        ],
+        "row": 0
+      },
+      "current_action": {
+        "col": 7,
+        "direction": "V",
+        "kind": "play",
+        "notation": "H1 CAR..",
+        "placements": [
+          {
+            "col": 7,
+            "is_blank": false,
+            "letter": "C",
+            "row": 0
+          },
+          {
+            "col": 7,
+            "is_blank": false,
+            "letter": "A",
+            "row": 1
+          },
+          {
+            "col": 7,
+            "is_blank": false,
+            "letter": "R",
+            "row": 2
+          }
+        ],
+        "row": 0
+      },
+      "root_keys": [
+        [
+          [
+            0,
+            7,
+            "C",
+            false
+          ],
+          [
+            1,
+            7,
+            "A",
+            false
+          ],
+          [
+            2,
+            7,
+            "R",
+            false
+          ]
+        ],
+        [
+          [
+            12,
+            11,
+            "J",
+            false
+          ],
+          [
+            12,
+            12,
+            "A",
+            false
+          ],
+          [
+            12,
+            13,
+            "B",
+            false
+          ],
+          [
+            12,
+            14,
+            "S",
+            false
+          ]
+        ],
+        [
+          [
+            12,
+            6,
+            "J",
+            false
+          ],
+          [
+            12,
+            7,
+            "A",
+            false
+          ],
+          [
+            12,
+            8,
+            "B",
+            false
+          ],
+          [
+            12,
+            9,
+            "S",
+            false
+          ]
+        ],
+        [
+          [
+            8,
+            2,
+            "J",
+            false
+          ],
+          [
+            8,
+            3,
+            "A",
+            false
+          ],
+          [
+            8,
+            4,
+            "B",
+            false
+          ]
+        ],
+        [
+          [
+            2,
+            1,
+            "J",
+            false
+          ],
+          [
+            2,
+            2,
+            "A",
+            false
+          ],
+          [
+            2,
+            3,
+            "B",
+            false
+          ]
+        ],
+        [
+          [
+            12,
+            10,
+            "C",
+            false
+          ],
+          [
+            12,
+            11,
+            "R",
+            false
+          ],
+          [
+            12,
+            12,
+            "A",
+            false
+          ],
+          [
+            12,
+            13,
+            "B",
+            false
+          ],
+          [
+            12,
+            14,
+            "S",
+            false
+          ]
+        ]
+      ],
+      "identity": "5150995e438006a3360e102d9567586347bf2d75006b9b99677084be29d06c40"
+    },
+    {
+      "cluster": 32,
+      "game": 0,
+      "trace": "C:\\GitHub\\scrabble\\ai-vault-scrabble\\AI_Vault\\experiments\\M1126_control_cluster32_game0.trace.jsonl",
+      "previous_decision": 0,
+      "current_decision": 2,
+      "truth_decision": 3,
+      "phase": "early",
+      "previous_view": {
+        "actor_seat": 0,
+        "bag_count": 86,
+        "board": [
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          "..............."
+        ],
+        "consecutive_zeros": 0,
+        "opponent_rack_size": 7,
+        "rack": "EEOTUVY",
+        "remaining_ms": 60000,
+        "scores": [
+          0,
+          0
+        ],
+        "unseen": {
+          "?": 2,
+          "A": 9,
+          "B": 2,
+          "C": 2,
+          "D": 4,
+          "E": 10,
+          "F": 2,
+          "G": 3,
+          "H": 2,
+          "I": 9,
+          "J": 1,
+          "K": 1,
+          "L": 4,
+          "M": 2,
+          "N": 6,
+          "O": 7,
+          "P": 2,
+          "Q": 1,
+          "R": 6,
+          "S": 4,
+          "T": 5,
+          "U": 3,
+          "V": 1,
+          "W": 2,
+          "X": 1,
+          "Y": 1,
+          "Z": 1
+        }
+      },
+      "previous_action": {
+        "col": 7,
+        "direction": "V",
+        "kind": "play",
+        "notation": "H8 YOU",
+        "placements": [
+          {
+            "col": 7,
+            "is_blank": false,
+            "letter": "Y",
+            "row": 7
+          },
+          {
+            "col": 7,
+            "is_blank": false,
+            "letter": "O",
+            "row": 8
+          },
+          {
+            "col": 7,
+            "is_blank": false,
+            "letter": "U",
+            "row": 9
+          }
+        ],
+        "row": 7
+      },
+      "current_view": {
+        "actor_seat": 0,
+        "bag_count": 80,
+        "board": [
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          "........U......",
+          "........D......",
+          ".......YO......",
+          ".......O.......",
+          ".......U.......",
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          "..............."
+        ],
+        "consecutive_zeros": 0,
+        "opponent_rack_size": 7,
+        "rack": "EELNOTV",
+        "remaining_ms": 58253.234524,
+        "scores": [
+          12,
+          11
+        ],
+        "unseen": {
+          "?": 2,
+          "A": 9,
+          "B": 2,
+          "C": 2,
+          "D": 3,
+          "E": 10,
+          "F": 2,
+          "G": 3,
+          "H": 2,
+          "I": 9,
+          "J": 1,
+          "K": 1,
+          "L": 3,
+          "M": 2,
+          "N": 5,
+          "O": 5,
+          "P": 2,
+          "Q": 1,
+          "R": 6,
+          "S": 4,
+          "T": 5,
+          "U": 2,
+          "V": 1,
+          "W": 2,
+          "X": 1,
+          "Y": 1,
+          "Z": 1
+        }
+      },
+      "observed_action": {
+        "col": 8,
+        "direction": "V",
+        "kind": "play",
+        "notation": "I6 UDO",
+        "placements": [
+          {
+            "col": 8,
+            "is_blank": false,
+            "letter": "U",
+            "row": 5
+          },
+          {
+            "col": 8,
+            "is_blank": false,
+            "letter": "D",
+            "row": 6
+          },
+          {
+            "col": 8,
+            "is_blank": false,
+            "letter": "O",
+            "row": 7
+          }
+        ],
+        "row": 5
+      },
+      "current_action": {
+        "col": 7,
+        "direction": "V",
+        "kind": "play",
+        "notation": "H1 ELEVON",
+        "placements": [
+          {
+            "col": 7,
+            "is_blank": false,
+            "letter": "E",
+            "row": 0
+          },
+          {
+            "col": 7,
+            "is_blank": false,
+            "letter": "L",
+            "row": 1
+          },
+          {
+            "col": 7,
+            "is_blank": false,
+            "letter": "E",
+            "row": 2
+          },
+          {
+            "col": 7,
+            "is_blank": false,
+            "letter": "V",
+            "row": 3
+          },
+          {
+            "col": 7,
+            "is_blank": false,
+            "letter": "O",
+            "row": 4
+          },
+          {
+            "col": 7,
+            "is_blank": false,
+            "letter": "N",
+            "row": 5
+          }
+        ],
+        "row": 0
+      },
+      "root_keys": [
+        [
+          [
+            0,
+            7,
+            "E",
+            false
+          ],
+          [
+            1,
+            7,
+            "L",
+            false
+          ],
+          [
+            2,
+            7,
+            "E",
+            false
+          ],
+          [
+            3,
+            7,
+            "V",
+            false
+          ],
+          [
+            4,
+            7,
+            "O",
+            false
+          ],
+          [
+            5,
+            7,
+            "N",
+            false
+          ]
+        ],
+        [
+          [
+            7,
+            9,
+            "N",
+            false
+          ],
+          [
+            8,
+            9,
+            "O",
+            false
+          ],
+          [
+            9,
+            9,
+            "V",
+            false
+          ],
+          [
+            10,
+            9,
+            "E",
+            false
+          ],
+          [
+            11,
+            9,
+            "L",
+            false
+          ]
+        ],
+        [
+          [
+            4,
+            4,
+            "N",
+            false
+          ],
+          [
+            4,
+            5,
+            "O",
+            false
+          ],
+          [
+            4,
+            6,
+            "V",
+            false
+          ],
+          [
+            4,
+            7,
+            "E",
+            false
+          ],
+          [
+            4,
+            8,
+            "L",
+            false
+          ]
+        ],
+        [
+          [
+            4,
+            7,
+            "E",
+            false
+          ],
+          [
+            4,
+            8,
+            "L",
+            false
+          ],
+          [
+            4,
+            9,
+            "E",
+            false
+          ],
+          [
+            4,
+            10,
+            "V",
+            false
+          ],
+          [
+            4,
+            11,
+            "O",
+            false
+          ],
+          [
+            4,
+            12,
+            "N",
+            false
+          ]
+        ],
+        [
+          [
+            4,
+            8,
+            "L",
+            false
+          ],
+          [
+            4,
+            9,
+            "O",
+            false
+          ],
+          [
+            4,
+            10,
+            "V",
+            false
+          ],
+          [
+            4,
+            11,
+            "E",
+            false
+          ]
+        ],
+        [
+          [
+            4,
+            8,
+            "L",
+            false
+          ],
+          [
+            4,
+            9,
+            "E",
+            false
+          ],
+          [
+            4,
+            10,
+            "V",
+            false
+          ],
+          [
+            4,
+            11,
+            "O",
+            false
+          ]
+        ]
+      ],
+      "identity": "1b23cd152d750494016e6599e579147f7609115df60a8e5df2f93ac147fda708"
+    },
+    {
+      "cluster": 32,
+      "game": 0,
+      "trace": "C:\\GitHub\\scrabble\\ai-vault-scrabble\\AI_Vault\\experiments\\M1126_control_cluster32_game0.trace.jsonl",
+      "previous_decision": 8,
+      "current_decision": 10,
+      "truth_decision": 11,
+      "phase": "middle",
+      "previous_view": {
+        "actor_seat": 0,
+        "bag_count": 48,
+        "board": [
+          ".......E.......",
+          "...ArEOLATE....",
+          ".......E.......",
+          ".......V.......",
+          ".......O.......",
+          ".......NUB.....",
+          "........DAH....",
+          ".......YONI....",
+          "....MUCOSAE....",
+          ".......U.L.....",
+          ".SIGNALS.......",
+          "...............",
+          "...............",
+          "...............",
+          "..............."
+        ],
+        "consecutive_zeros": 0,
+        "opponent_rack_size": 7,
+        "rack": "AEEEGOY",
+        "remaining_ms": 58063.266989,
+        "scores": [
+          145,
+          139
+        ],
+        "unseen": {
+          "?": 1,
+          "A": 3,
+          "B": 1,
+          "C": 1,
+          "D": 3,
+          "E": 4,
+          "F": 2,
+          "G": 1,
+          "H": 1,
+          "I": 7,
+          "J": 1,
+          "K": 1,
+          "L": 1,
+          "M": 1,
+          "N": 3,
+          "O": 3,
+          "P": 2,
+          "Q": 1,
+          "R": 6,
+          "S": 1,
+          "T": 5,
+          "U": 1,
+          "V": 1,
+          "W": 2,
+          "X": 1,
+          "Z": 1
+        }
+      },
+      "previous_action": {
+        "col": 10,
+        "direction": "H",
+        "kind": "play",
+        "notation": "1K YOGEE",
+        "placements": [
+          {
+            "col": 10,
+            "is_blank": false,
+            "letter": "Y",
+            "row": 0
+          },
+          {
+            "col": 11,
+            "is_blank": false,
+            "letter": "O",
+            "row": 0
+          },
+          {
+            "col": 12,
+            "is_blank": false,
+            "letter": "G",
+            "row": 0
+          },
+          {
+            "col": 13,
+            "is_blank": false,
+            "letter": "E",
+            "row": 0
+          },
+          {
+            "col": 14,
+            "is_blank": false,
+            "letter": "E",
+            "row": 0
+          }
+        ],
+        "row": 0
+      },
+      "current_view": {
+        "actor_seat": 0,
+        "bag_count": 41,
+        "board": [
+          ".......EW.YOGEE",
+          "...ArEOLATE....",
+          ".......EW......",
+          ".......V.......",
+          ".......O.......",
+          ".......NUB.....",
+          "........DAH....",
+          ".......YONI....",
+          "....MUCOSAE....",
+          ".......U.L.....",
+          ".SIGNALS.......",
+          "...............",
+          "...............",
+          "...............",
+          "..............."
+        ],
+        "consecutive_zeros": 0,
+        "opponent_rack_size": 7,
+        "rack": "ABEIOPS",
+        "remaining_ms": 57982.528445,
+        "scores": [
+          180,
+          166
+        ],
+        "unseen": {
+          "?": 1,
+          "A": 3,
+          "C": 1,
+          "D": 3,
+          "E": 4,
+          "F": 2,
+          "G": 1,
+          "H": 1,
+          "I": 6,
+          "J": 1,
+          "K": 1,
+          "L": 1,
+          "M": 1,
+          "N": 3,
+          "O": 2,
+          "P": 1,
+          "Q": 1,
+          "R": 6,
+          "T": 5,
+          "U": 1,
+          "V": 1,
+          "X": 1,
+          "Z": 1
+        }
+      },
+      "observed_action": {
+        "col": 8,
+        "direction": "V",
+        "kind": "play",
+        "notation": "I1 W.W",
+        "placements": [
+          {
+            "col": 8,
+            "is_blank": false,
+            "letter": "W",
+            "row": 0
+          },
+          {
+            "col": 8,
+            "is_blank": false,
+            "letter": "W",
+            "row": 2
+          }
+        ],
+        "row": 0
+      },
+      "current_action": {
+        "col": 0,
+        "direction": "H",
+        "kind": "play",
+        "notation": "1A OBIA",
+        "placements": [
+          {
+            "col": 0,
+            "is_blank": false,
+            "letter": "O",
+            "row": 0
+          },
+          {
+            "col": 1,
+            "is_blank": false,
+            "letter": "B",
+            "row": 0
+          },
+          {
+            "col": 2,
+            "is_blank": false,
+            "letter": "I",
+            "row": 0
+          },
+          {
+            "col": 3,
+            "is_blank": false,
+            "letter": "A",
+            "row": 0
+          }
+        ],
+        "row": 0
+      },
+      "root_keys": [
+        [
+          [
+            0,
+            0,
+            "O",
+            false
+          ],
+          [
+            0,
+            1,
+            "B",
+            false
+          ],
+          [
+            0,
+            2,
+            "I",
+            false
+          ],
+          [
+            0,
+            3,
+            "A",
+            false
+          ]
+        ],
+        [
+          [
+            9,
+            1,
+            "P",
+            false
+          ],
+          [
+            11,
+            1,
+            "O",
+            false
+          ],
+          [
+            12,
+            1,
+            "A",
+            false
+          ],
+          [
+            13,
+            1,
+            "I",
+            false
+          ]
+        ],
+        [
+          [
+            9,
+            1,
+            "P",
+            false
+          ],
+          [
+            11,
+            1,
+            "O",
+            false
+          ],
+          [
+            12,
+            1,
+            "A",
+            false
+          ],
+          [
+            13,
+            1,
+            "E",
+            false
+          ]
+        ],
+        [
+          [
+            9,
+            1,
+            "O",
+            false
+          ],
+          [
+            9,
+            2,
+            "B",
+            false
+          ],
+          [
+            9,
+            3,
+            "A",
+            false
+          ]
+        ],
+        [
+          [
+            0,
+            3,
+            "B",
+            false
+          ],
+          [
+            0,
+            4,
+            "O",
+            false
+          ],
+          [
+            0,
+            5,
+            "A",
+            false
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            "S",
+            false
+          ],
+          [
+            0,
+            1,
+            "O",
+            false
+          ],
+          [
+            0,
+            2,
+            "A",
+            false
+          ],
+          [
+            0,
+            3,
+            "P",
+            false
+          ]
+        ]
+      ],
+      "identity": "a67cfcbbb38b58be58e4ebaf1be16d2d9ca12045cd9d8a78a508d91c577769f8"
+    },
+    {
+      "cluster": 33,
+      "game": 0,
+      "trace": "C:\\GitHub\\scrabble\\ai-vault-scrabble\\AI_Vault\\experiments\\M1126_control_cluster33_game0.trace.jsonl",
+      "previous_decision": 0,
+      "current_decision": 2,
+      "truth_decision": 3,
+      "phase": "early",
+      "previous_view": {
+        "actor_seat": 0,
+        "bag_count": 86,
+        "board": [
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          "..............."
+        ],
+        "consecutive_zeros": 0,
+        "opponent_rack_size": 7,
+        "rack": "BEFINOR",
+        "remaining_ms": 60000,
+        "scores": [
+          0,
+          0
+        ],
+        "unseen": {
+          "?": 2,
+          "A": 9,
+          "B": 1,
+          "C": 2,
+          "D": 4,
+          "E": 11,
+          "F": 1,
+          "G": 3,
+          "H": 2,
+          "I": 8,
+          "J": 1,
+          "K": 1,
+          "L": 4,
+          "M": 2,
+          "N": 5,
+          "O": 7,
+          "P": 2,
+          "Q": 1,
+          "R": 5,
+          "S": 4,
+          "T": 6,
+          "U": 4,
+          "V": 2,
+          "W": 2,
+          "X": 1,
+          "Y": 2,
+          "Z": 1
+        }
+      },
+      "previous_action": {
+        "col": 3,
+        "direction": "H",
+        "kind": "play",
+        "notation": "8D BONFIRE",
+        "placements": [
+          {
+            "col": 3,
+            "is_blank": false,
+            "letter": "B",
+            "row": 7
+          },
+          {
+            "col": 4,
+            "is_blank": false,
+            "letter": "O",
+            "row": 7
+          },
+          {
+            "col": 5,
+            "is_blank": false,
+            "letter": "N",
+            "row": 7
+          },
+          {
+            "col": 6,
+            "is_blank": false,
+            "letter": "F",
+            "row": 7
+          },
+          {
+            "col": 7,
+            "is_blank": false,
+            "letter": "I",
+            "row": 7
+          },
+          {
+            "col": 8,
+            "is_blank": false,
+            "letter": "R",
+            "row": 7
+          },
+          {
+            "col": 9,
+            "is_blank": false,
+            "letter": "E",
+            "row": 7
+          }
+        ],
+        "row": 7
+      },
+      "current_view": {
+        "actor_seat": 0,
+        "bag_count": 76,
+        "board": [
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          ".........W.....",
+          ".........O.....",
+          ".........V.....",
+          "...BONFIRE.....",
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          "..............."
+        ],
+        "consecutive_zeros": 0,
+        "opponent_rack_size": 7,
+        "rack": "?AIIMNU",
+        "remaining_ms": 58055.917204,
+        "scores": [
+          80,
+          12
+        ],
+        "unseen": {
+          "?": 1,
+          "A": 8,
+          "B": 1,
+          "C": 2,
+          "D": 4,
+          "E": 11,
+          "F": 1,
+          "G": 3,
+          "H": 2,
+          "I": 6,
+          "J": 1,
+          "K": 1,
+          "L": 4,
+          "M": 1,
+          "N": 4,
+          "O": 6,
+          "P": 2,
+          "Q": 1,
+          "R": 5,
+          "S": 4,
+          "T": 6,
+          "U": 3,
+          "V": 1,
+          "W": 1,
+          "X": 1,
+          "Y": 2,
+          "Z": 1
+        }
+      },
+      "observed_action": {
+        "col": 9,
+        "direction": "V",
+        "kind": "play",
+        "notation": "J5 WOV.",
+        "placements": [
+          {
+            "col": 9,
+            "is_blank": false,
+            "letter": "W",
+            "row": 4
+          },
+          {
+            "col": 9,
+            "is_blank": false,
+            "letter": "O",
+            "row": 5
+          },
+          {
+            "col": 9,
+            "is_blank": false,
+            "letter": "V",
+            "row": 6
+          }
+        ],
+        "row": 4
+      },
+      "current_action": {
+        "col": 4,
+        "direction": "V",
+        "kind": "play",
+        "notation": "E5 MIA.UINg",
+        "placements": [
+          {
+            "col": 4,
+            "is_blank": false,
+            "letter": "M",
+            "row": 4
+          },
+          {
+            "col": 4,
+            "is_blank": false,
+            "letter": "I",
+            "row": 5
+          },
+          {
+            "col": 4,
+            "is_blank": false,
+            "letter": "A",
+            "row": 6
+          },
+          {
+            "col": 4,
+            "is_blank": false,
+            "letter": "U",
+            "row": 8
+          },
+          {
+            "col": 4,
+            "is_blank": false,
+            "letter": "I",
+            "row": 9
+          },
+          {
+            "col": 4,
+            "is_blank": false,
+            "letter": "N",
+            "row": 10
+          },
+          {
+            "col": 4,
+            "is_blank": true,
+            "letter": "G",
+            "row": 11
+          }
+        ],
+        "row": 4
+      },
+      "root_keys": [
+        [
+          [
+            4,
+            4,
+            "M",
+            false
+          ],
+          [
+            5,
+            4,
+            "I",
+            false
+          ],
+          [
+            6,
+            4,
+            "A",
+            false
+          ],
+          [
+            8,
+            4,
+            "U",
+            false
+          ],
+          [
+            9,
+            4,
+            "I",
+            false
+          ],
+          [
+            10,
+            4,
+            "N",
+            false
+          ],
+          [
+            11,
+            4,
+            "G",
+            true
+          ]
+        ],
+        [
+          [
+            5,
+            6,
+            "M",
+            false
+          ],
+          [
+            5,
+            7,
+            "I",
+            false
+          ],
+          [
+            5,
+            8,
+            "A",
+            false
+          ],
+          [
+            5,
+            10,
+            "U",
+            false
+          ],
+          [
+            5,
+            11,
+            "I",
+            false
+          ],
+          [
+            5,
+            12,
+            "N",
+            false
+          ],
+          [
+            5,
+            13,
+            "G",
+            true
+          ]
+        ],
+        [
+          [
+            4,
+            4,
+            "M",
+            false
+          ],
+          [
+            5,
+            4,
+            "I",
+            false
+          ],
+          [
+            6,
+            4,
+            "A",
+            false
+          ],
+          [
+            8,
+            4,
+            "U",
+            false
+          ]
+        ],
+        [
+          [
+            6,
+            4,
+            "I",
+            false
+          ],
+          [
+            8,
+            4,
+            "N",
+            false
+          ],
+          [
+            9,
+            4,
+            "I",
+            false
+          ],
+          [
+            10,
+            4,
+            "U",
+            false
+          ],
+          [
+            11,
+            4,
+            "M",
+            false
+          ]
+        ],
+        [
+          [
+            5,
+            5,
+            "M",
+            false
+          ],
+          [
+            6,
+            5,
+            "U",
+            false
+          ],
+          [
+            8,
+            5,
+            "I",
+            false
+          ]
+        ],
+        [
+          [
+            6,
+            5,
+            "A",
+            false
+          ],
+          [
+            6,
+            6,
+            "I",
+            false
+          ],
+          [
+            6,
+            7,
+            "M",
+            false
+          ]
+        ]
+      ],
+      "identity": "b8989562f9cb950e99326b09d4226fc8e7e34d578c335267e1a366d9b825d67e"
+    },
+    {
+      "cluster": 33,
+      "game": 0,
+      "trace": "C:\\GitHub\\scrabble\\ai-vault-scrabble\\AI_Vault\\experiments\\M1126_control_cluster33_game0.trace.jsonl",
+      "previous_decision": 8,
+      "current_decision": 10,
+      "truth_decision": 11,
+      "phase": "middle",
+      "previous_view": {
+        "actor_seat": 0,
+        "bag_count": 48,
+        "board": [
+          "...............",
+          "...............",
+          "...............",
+          ".....C....V....",
+          "....MA...WO....",
+          "...TIN...OX....",
+          "....A....V.....",
+          "...BONFIRE.....",
+          "....U..........",
+          "....I..TACRINE.",
+          ".TRINoDAL......",
+          "....g..........",
+          "...............",
+          "...............",
+          "..............."
+        ],
+        "consecutive_zeros": 0,
+        "opponent_rack_size": 7,
+        "rack": "GHIIOOS",
+        "remaining_ms": 57731.831939,
+        "scores": [
+          269,
+          101
+        ],
+        "unseen": {
+          "A": 5,
+          "B": 1,
+          "D": 3,
+          "E": 10,
+          "F": 1,
+          "G": 2,
+          "H": 1,
+          "I": 2,
+          "J": 1,
+          "K": 1,
+          "L": 3,
+          "M": 1,
+          "N": 2,
+          "O": 3,
+          "P": 2,
+          "Q": 1,
+          "R": 3,
+          "S": 3,
+          "T": 3,
+          "U": 3,
+          "W": 1,
+          "Y": 2,
+          "Z": 1
+        }
+      },
+      "previous_action": {
+        "col": 10,
+        "direction": "V",
+        "kind": "play",
+        "notation": "K8 SO.GHO",
+        "placements": [
+          {
+            "col": 10,
+            "is_blank": false,
+            "letter": "S",
+            "row": 7
+          },
+          {
+            "col": 10,
+            "is_blank": false,
+            "letter": "O",
+            "row": 8
+          },
+          {
+            "col": 10,
+            "is_blank": false,
+            "letter": "G",
+            "row": 10
+          },
+          {
+            "col": 10,
+            "is_blank": false,
+            "letter": "H",
+            "row": 11
+          },
+          {
+            "col": 10,
+            "is_blank": false,
+            "letter": "O",
+            "row": 12
+          }
+        ],
+        "row": 7
+      },
+      "current_view": {
+        "actor_seat": 0,
+        "bag_count": 36,
+        "board": [
+          "...............",
+          "...............",
+          "...............",
+          ".....C....V..F.",
+          "....MA...WO..O.",
+          "...TIN...OX..M.",
+          "....A....V...E.",
+          "...BONFIRES..N.",
+          "....U.....O..T.",
+          "....I..TACRINE.",
+          ".TRINoDAL.G..D.",
+          "....g.....H....",
+          "..........O....",
+          "...............",
+          "..............."
+        ],
+        "consecutive_zeros": 0,
+        "opponent_rack_size": 7,
+        "rack": "EEHIIUY",
+        "remaining_ms": 57676.886106,
+        "scores": [
+          302,
+          171
+        ],
+        "unseen": {
+          "A": 5,
+          "B": 1,
+          "D": 2,
+          "E": 7,
+          "G": 2,
+          "I": 2,
+          "J": 1,
+          "K": 1,
+          "L": 3,
+          "N": 1,
+          "O": 2,
+          "P": 2,
+          "Q": 1,
+          "R": 3,
+          "S": 3,
+          "T": 2,
+          "U": 2,
+          "W": 1,
+          "Y": 1,
+          "Z": 1
+        }
+      },
+      "observed_action": {
+        "col": 13,
+        "direction": "V",
+        "kind": "play",
+        "notation": "N4 FOMENT.D",
+        "placements": [
+          {
+            "col": 13,
+            "is_blank": false,
+            "letter": "F",
+            "row": 3
+          },
+          {
+            "col": 13,
+            "is_blank": false,
+            "letter": "O",
+            "row": 4
+          },
+          {
+            "col": 13,
+            "is_blank": false,
+            "letter": "M",
+            "row": 5
+          },
+          {
+            "col": 13,
+            "is_blank": false,
+            "letter": "E",
+            "row": 6
+          },
+          {
+            "col": 13,
+            "is_blank": false,
+            "letter": "N",
+            "row": 7
+          },
+          {
+            "col": 13,
+            "is_blank": false,
+            "letter": "T",
+            "row": 8
+          },
+          {
+            "col": 13,
+            "is_blank": false,
+            "letter": "D",
+            "row": 10
+          }
+        ],
+        "row": 3
+      },
+      "current_action": {
+        "col": 12,
+        "direction": "V",
+        "kind": "play",
+        "notation": "M7 HEI.IE",
+        "placements": [
+          {
+            "col": 12,
+            "is_blank": false,
+            "letter": "H",
+            "row": 6
+          },
+          {
+            "col": 12,
+            "is_blank": false,
+            "letter": "E",
+            "row": 7
+          },
+          {
+            "col": 12,
+            "is_blank": false,
+            "letter": "I",
+            "row": 8
+          },
+          {
+            "col": 12,
+            "is_blank": false,
+            "letter": "I",
+            "row": 10
+          },
+          {
+            "col": 12,
+            "is_blank": false,
+            "letter": "E",
+            "row": 11
+          }
+        ],
+        "row": 6
+      },
+      "root_keys": [
+        [
+          [
+            6,
+            12,
+            "H",
+            false
+          ],
+          [
+            7,
+            12,
+            "E",
+            false
+          ],
+          [
+            8,
+            12,
+            "I",
+            false
+          ],
+          [
+            10,
+            12,
+            "I",
+            false
+          ],
+          [
+            11,
+            12,
+            "E",
+            false
+          ]
+        ],
+        [
+          [
+            6,
+            14,
+            "H",
+            false
+          ],
+          [
+            7,
+            14,
+            "U",
+            false
+          ],
+          [
+            8,
+            14,
+            "E",
+            false
+          ]
+        ],
+        [
+          [
+            8,
+            2,
+            "H",
+            false
+          ],
+          [
+            9,
+            2,
+            "I",
+            false
+          ],
+          [
+            11,
+            2,
+            "E",
+            false
+          ],
+          [
+            12,
+            2,
+            "E",
+            false
+          ]
+        ],
+        [
+          [
+            4,
+            12,
+            "Y",
+            false
+          ],
+          [
+            5,
+            12,
+            "E",
+            false
+          ],
+          [
+            6,
+            12,
+            "H",
+            false
+          ]
+        ],
+        [
+          [
+            4,
+            12,
+            "H",
+            false
+          ],
+          [
+            5,
+            12,
+            "E",
+            false
+          ],
+          [
+            6,
+            12,
+            "Y",
+            false
+          ]
+        ],
+        [
+          [
+            8,
+            2,
+            "E",
+            false
+          ],
+          [
+            9,
+            2,
+            "Y",
+            false
+          ],
+          [
+            11,
+            2,
+            "I",
+            false
+          ],
+          [
+            12,
+            2,
+            "E",
+            false
+          ]
+        ]
+      ],
+      "identity": "1cfbbb385fefb5032dfc142d7dee762414b62746eff0f815861e01c823ce8513"
+    },
+    {
+      "cluster": 34,
+      "game": 0,
+      "trace": "C:\\GitHub\\scrabble\\ai-vault-scrabble\\AI_Vault\\experiments\\M1126_control_cluster34_game0.trace.jsonl",
+      "previous_decision": 2,
+      "current_decision": 4,
+      "truth_decision": 5,
+      "phase": "early",
+      "previous_view": {
+        "actor_seat": 0,
+        "bag_count": 81,
+        "board": [
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          ".......L.......",
+          ".......I.......",
+          ".......T.......",
+          ".......A.......",
+          ".......I.......",
+          "...............",
+          "...............",
+          "..............."
+        ],
+        "consecutive_zeros": 1,
+        "opponent_rack_size": 7,
+        "rack": "AAEKNPU",
+        "remaining_ms": 58143.19688,
+        "scores": [
+          12,
+          0
+        ],
+        "unseen": {
+          "?": 2,
+          "A": 6,
+          "B": 2,
+          "C": 2,
+          "D": 4,
+          "E": 11,
+          "F": 2,
+          "G": 3,
+          "H": 2,
+          "I": 7,
+          "J": 1,
+          "L": 3,
+          "M": 2,
+          "N": 5,
+          "O": 8,
+          "P": 1,
+          "Q": 1,
+          "R": 6,
+          "S": 4,
+          "T": 5,
+          "U": 3,
+          "V": 2,
+          "W": 2,
+          "X": 1,
+          "Y": 2,
+          "Z": 1
+        }
+      },
+      "previous_action": {
+        "col": 6,
+        "direction": "V",
+        "kind": "play",
+        "notation": "G9 KUNA",
+        "placements": [
+          {
+            "col": 6,
+            "is_blank": false,
+            "letter": "K",
+            "row": 8
+          },
+          {
+            "col": 6,
+            "is_blank": false,
+            "letter": "U",
+            "row": 9
+          },
+          {
+            "col": 6,
+            "is_blank": false,
+            "letter": "N",
+            "row": 10
+          },
+          {
+            "col": 6,
+            "is_blank": false,
+            "letter": "A",
+            "row": 11
+          }
+        ],
+        "row": 8
+      },
+      "current_view": {
+        "actor_seat": 0,
+        "bag_count": 73,
+        "board": [
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          ".......L.......",
+          "......KIF......",
+          "......UTE......",
+          "......NAM......",
+          "......AIS......",
+          "...............",
+          "...............",
+          "..............."
+        ],
+        "consecutive_zeros": 0,
+        "opponent_rack_size": 7,
+        "rack": "AAEPRST",
+        "remaining_ms": 58073.289084000004,
+        "scores": [
+          42,
+          38
+        ],
+        "unseen": {
+          "?": 2,
+          "A": 5,
+          "B": 2,
+          "C": 2,
+          "D": 4,
+          "E": 10,
+          "F": 1,
+          "G": 3,
+          "H": 2,
+          "I": 7,
+          "J": 1,
+          "L": 3,
+          "M": 1,
+          "N": 5,
+          "O": 8,
+          "P": 1,
+          "Q": 1,
+          "R": 5,
+          "S": 2,
+          "T": 4,
+          "U": 3,
+          "V": 2,
+          "W": 2,
+          "X": 1,
+          "Y": 2,
+          "Z": 1
+        }
+      },
+      "observed_action": {
+        "col": 8,
+        "direction": "V",
+        "kind": "play",
+        "notation": "I9 FEMS",
+        "placements": [
+          {
+            "col": 8,
+            "is_blank": false,
+            "letter": "F",
+            "row": 8
+          },
+          {
+            "col": 8,
+            "is_blank": false,
+            "letter": "E",
+            "row": 9
+          },
+          {
+            "col": 8,
+            "is_blank": false,
+            "letter": "M",
+            "row": 10
+          },
+          {
+            "col": 8,
+            "is_blank": false,
+            "letter": "S",
+            "row": 11
+          }
+        ],
+        "row": 8
+      },
+      "current_action": {
+        "col": 4,
+        "direction": "H",
+        "kind": "play",
+        "notation": "11E PA...AS",
+        "placements": [
+          {
+            "col": 4,
+            "is_blank": false,
+            "letter": "P",
+            "row": 10
+          },
+          {
+            "col": 5,
+            "is_blank": false,
+            "letter": "A",
+            "row": 10
+          },
+          {
+            "col": 9,
+            "is_blank": false,
+            "letter": "A",
+            "row": 10
+          },
+          {
+            "col": 10,
+            "is_blank": false,
+            "letter": "S",
+            "row": 10
+          }
+        ],
+        "row": 10
+      },
+      "root_keys": [
+        [
+          [
+            10,
+            4,
+            "P",
+            false
+          ],
+          [
+            10,
+            5,
+            "A",
+            false
+          ],
+          [
+            10,
+            9,
+            "A",
+            false
+          ],
+          [
+            10,
+            10,
+            "S",
+            false
+          ]
+        ],
+        [
+          [
+            10,
+            4,
+            "P",
+            false
+          ],
+          [
+            10,
+            5,
+            "A",
+            false
+          ],
+          [
+            10,
+            9,
+            "A",
+            false
+          ]
+        ],
+        [
+          [
+            11,
+            5,
+            "P",
+            false
+          ],
+          [
+            11,
+            9,
+            "A",
+            false
+          ]
+        ],
+        [
+          [
+            11,
+            5,
+            "R",
+            false
+          ],
+          [
+            12,
+            5,
+            "A",
+            false
+          ],
+          [
+            13,
+            5,
+            "P",
+            false
+          ]
+        ],
+        [
+          [
+            11,
+            5,
+            "R",
+            false
+          ],
+          [
+            12,
+            5,
+            "A",
+            false
+          ],
+          [
+            13,
+            5,
+            "P",
+            false
+          ],
+          [
+            14,
+            5,
+            "E",
+            false
+          ]
+        ],
+        [
+          [
+            5,
+            9,
+            "P",
+            false
+          ],
+          [
+            6,
+            9,
+            "A",
+            false
+          ],
+          [
+            7,
+            9,
+            "T",
+            false
+          ],
+          [
+            8,
+            9,
+            "S",
+            false
+          ]
+        ]
+      ],
+      "identity": "15d881181fd4053f993db723cd9c0b6520c007e236b3ccd9017e984f0b5944a1"
+    },
+    {
+      "cluster": 34,
+      "game": 0,
+      "trace": "C:\\GitHub\\scrabble\\ai-vault-scrabble\\AI_Vault\\experiments\\M1126_control_cluster34_game0.trace.jsonl",
+      "previous_decision": 10,
+      "current_decision": 12,
+      "truth_decision": 13,
+      "phase": "middle",
+      "previous_view": {
+        "actor_seat": 0,
+        "bag_count": 47,
+        "board": [
+          "..............C",
+          "..............l",
+          "..............O",
+          "..............G",
+          "..........G...g",
+          ".........GO...I",
+          ".........OI...E",
+          ".......L..TWYER",
+          "......KIF.R....",
+          ".....CUTE.E....",
+          "....PANAMAS....",
+          ".....DAIS......",
+          ".....I.........",
+          "...............",
+          "..............."
+        ],
+        "consecutive_zeros": 0,
+        "opponent_rack_size": 7,
+        "rack": "ADINNRX",
+        "remaining_ms": 57658.544963,
+        "scores": [
+          185,
+          129
+        ],
+        "unseen": {
+          "A": 4,
+          "B": 2,
+          "D": 2,
+          "E": 8,
+          "F": 1,
+          "H": 2,
+          "I": 3,
+          "J": 1,
+          "L": 3,
+          "M": 1,
+          "N": 3,
+          "O": 5,
+          "P": 1,
+          "Q": 1,
+          "R": 3,
+          "S": 2,
+          "T": 4,
+          "U": 3,
+          "V": 2,
+          "W": 1,
+          "Y": 1,
+          "Z": 1
+        }
+      },
+      "previous_action": {
+        "col": 13,
+        "direction": "V",
+        "kind": "play",
+        "notation": "N5 AX",
+        "placements": [
+          {
+            "col": 13,
+            "is_blank": false,
+            "letter": "A",
+            "row": 4
+          },
+          {
+            "col": 13,
+            "is_blank": false,
+            "letter": "X",
+            "row": 5
+          }
+        ],
+        "row": 4
+      },
+      "current_view": {
+        "actor_seat": 0,
+        "bag_count": 41,
+        "board": [
+          "..............C",
+          "............Q.l",
+          "............U.O",
+          "............I.G",
+          "..........G.TAg",
+          ".........GO..XI",
+          ".........OI...E",
+          ".......L..TWYER",
+          "......KIF.R....",
+          ".....CUTE.E....",
+          "....PANAMAS....",
+          ".....DAIS......",
+          ".....I.........",
+          "...............",
+          "..............."
+        ],
+        "consecutive_zeros": 0,
+        "opponent_rack_size": 7,
+        "rack": "DIJNNRV",
+        "remaining_ms": 57616.980225,
+        "scores": [
+          236,
+          157
+        ],
+        "unseen": {
+          "A": 4,
+          "B": 2,
+          "D": 2,
+          "E": 8,
+          "F": 1,
+          "H": 2,
+          "I": 2,
+          "L": 3,
+          "M": 1,
+          "N": 3,
+          "O": 5,
+          "P": 1,
+          "R": 3,
+          "S": 2,
+          "T": 3,
+          "U": 2,
+          "V": 1,
+          "W": 1,
+          "Y": 1,
+          "Z": 1
+        }
+      },
+      "observed_action": {
+        "col": 12,
+        "direction": "V",
+        "kind": "play",
+        "notation": "M2 QUIT",
+        "placements": [
+          {
+            "col": 12,
+            "is_blank": false,
+            "letter": "Q",
+            "row": 1
+          },
+          {
+            "col": 12,
+            "is_blank": false,
+            "letter": "U",
+            "row": 2
+          },
+          {
+            "col": 12,
+            "is_blank": false,
+            "letter": "I",
+            "row": 3
+          },
+          {
+            "col": 12,
+            "is_blank": false,
+            "letter": "T",
+            "row": 4
+          }
+        ],
+        "row": 1
+      },
+      "current_action": {
+        "col": 0,
+        "direction": "H",
+        "kind": "play",
+        "notation": "13A DJINN.",
+        "placements": [
+          {
+            "col": 0,
+            "is_blank": false,
+            "letter": "D",
+            "row": 12
+          },
+          {
+            "col": 1,
+            "is_blank": false,
+            "letter": "J",
+            "row": 12
+          },
+          {
+            "col": 2,
+            "is_blank": false,
+            "letter": "I",
+            "row": 12
+          },
+          {
+            "col": 3,
+            "is_blank": false,
+            "letter": "N",
+            "row": 12
+          },
+          {
+            "col": 4,
+            "is_blank": false,
+            "letter": "N",
+            "row": 12
+          }
+        ],
+        "row": 12
+      },
+      "root_keys": [
+        [
+          [
+            12,
+            0,
+            "D",
+            false
+          ],
+          [
+            12,
+            1,
+            "J",
+            false
+          ],
+          [
+            12,
+            2,
+            "I",
+            false
+          ],
+          [
+            12,
+            3,
+            "N",
+            false
+          ],
+          [
+            12,
+            4,
+            "N",
+            false
+          ]
+        ],
+        [
+          [
+            12,
+            1,
+            "J",
+            false
+          ],
+          [
+            12,
+            2,
+            "I",
+            false
+          ],
+          [
+            12,
+            3,
+            "N",
+            false
+          ],
+          [
+            12,
+            4,
+            "N",
+            false
+          ]
+        ],
+        [
+          [
+            8,
+            13,
+            "N",
+            false
+          ],
+          [
+            9,
+            13,
+            "D",
+            false
+          ],
+          [
+            10,
+            13,
+            "R",
+            false
+          ],
+          [
+            11,
+            13,
+            "I",
+            false
+          ],
+          [
+            12,
+            13,
+            "N",
+            false
+          ]
+        ],
+        [
+          [
+            6,
+            12,
+            "R",
+            false
+          ],
+          [
+            8,
+            12,
+            "N",
+            false
+          ],
+          [
+            9,
+            12,
+            "D",
+            false
+          ]
+        ],
+        [
+          [
+            12,
+            1,
+            "I",
+            false
+          ],
+          [
+            12,
+            2,
+            "N",
+            false
+          ],
+          [
+            12,
+            3,
+            "D",
+            false
+          ],
+          [
+            12,
+            4,
+            "R",
+            false
+          ]
+        ],
+        [
+          [
+            5,
+            6,
+            "J",
+            false
+          ],
+          [
+            5,
+            7,
+            "I",
+            false
+          ],
+          [
+            5,
+            8,
+            "N",
+            false
+          ]
+        ]
+      ],
+      "identity": "cc6304ceed0c1e07ae8937d9c91b9a22b4dbc5aac4d20c616640a562df73444b"
+    },
+    {
+      "cluster": 35,
+      "game": 0,
+      "trace": "C:\\GitHub\\scrabble\\ai-vault-scrabble\\AI_Vault\\experiments\\M1126_control_cluster35_game0.trace.jsonl",
+      "previous_decision": 0,
+      "current_decision": 2,
+      "truth_decision": 3,
+      "phase": "early",
+      "previous_view": {
+        "actor_seat": 0,
+        "bag_count": 86,
+        "board": [
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          "..............."
+        ],
+        "consecutive_zeros": 0,
+        "opponent_rack_size": 7,
+        "rack": "?AAGUWY",
+        "remaining_ms": 60000,
+        "scores": [
+          0,
+          0
+        ],
+        "unseen": {
+          "?": 1,
+          "A": 7,
+          "B": 2,
+          "C": 2,
+          "D": 4,
+          "E": 12,
+          "F": 2,
+          "G": 2,
+          "H": 2,
+          "I": 9,
+          "J": 1,
+          "K": 1,
+          "L": 4,
+          "M": 2,
+          "N": 6,
+          "O": 8,
+          "P": 2,
+          "Q": 1,
+          "R": 6,
+          "S": 4,
+          "T": 6,
+          "U": 3,
+          "V": 2,
+          "W": 1,
+          "X": 1,
+          "Y": 1,
+          "Z": 1
+        }
+      },
+      "previous_action": {
+        "col": 3,
+        "direction": "H",
+        "kind": "play",
+        "notation": "8D WAGYU",
+        "placements": [
+          {
+            "col": 3,
+            "is_blank": false,
+            "letter": "W",
+            "row": 7
+          },
+          {
+            "col": 4,
+            "is_blank": false,
+            "letter": "A",
+            "row": 7
+          },
+          {
+            "col": 5,
+            "is_blank": false,
+            "letter": "G",
+            "row": 7
+          },
+          {
+            "col": 6,
+            "is_blank": false,
+            "letter": "Y",
+            "row": 7
+          },
+          {
+            "col": 7,
+            "is_blank": false,
+            "letter": "U",
+            "row": 7
+          }
+        ],
+        "row": 7
+      },
+      "current_view": {
+        "actor_seat": 0,
+        "bag_count": 77,
+        "board": [
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          ".OLEA..........",
+          "...WAGYU.......",
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          "..............."
+        ],
+        "consecutive_zeros": 0,
+        "opponent_rack_size": 7,
+        "rack": "?ABGHRT",
+        "remaining_ms": 58374.670937,
+        "scores": [
+          32,
+          12
+        ],
+        "unseen": {
+          "?": 1,
+          "A": 6,
+          "B": 1,
+          "C": 2,
+          "D": 4,
+          "E": 11,
+          "F": 2,
+          "G": 1,
+          "H": 1,
+          "I": 9,
+          "J": 1,
+          "K": 1,
+          "L": 3,
+          "M": 2,
+          "N": 6,
+          "O": 7,
+          "P": 2,
+          "Q": 1,
+          "R": 5,
+          "S": 4,
+          "T": 5,
+          "U": 3,
+          "V": 2,
+          "W": 1,
+          "X": 1,
+          "Y": 1,
+          "Z": 1
+        }
+      },
+      "observed_action": {
+        "col": 1,
+        "direction": "H",
+        "kind": "play",
+        "notation": "7B OLEA",
+        "placements": [
+          {
+            "col": 1,
+            "is_blank": false,
+            "letter": "O",
+            "row": 6
+          },
+          {
+            "col": 2,
+            "is_blank": false,
+            "letter": "L",
+            "row": 6
+          },
+          {
+            "col": 3,
+            "is_blank": false,
+            "letter": "E",
+            "row": 6
+          },
+          {
+            "col": 4,
+            "is_blank": false,
+            "letter": "A",
+            "row": 6
+          }
+        ],
+        "row": 6
+      },
+      "current_action": {
+        "col": 0,
+        "direction": "H",
+        "kind": "play",
+        "notation": "6A GHAT",
+        "placements": [
+          {
+            "col": 0,
+            "is_blank": false,
+            "letter": "G",
+            "row": 5
+          },
+          {
+            "col": 1,
+            "is_blank": false,
+            "letter": "H",
+            "row": 5
+          },
+          {
+            "col": 2,
+            "is_blank": false,
+            "letter": "A",
+            "row": 5
+          },
+          {
+            "col": 3,
+            "is_blank": false,
+            "letter": "T",
+            "row": 5
+          }
+        ],
+        "row": 5
+      },
+      "root_keys": [
+        [
+          [
+            5,
+            0,
+            "G",
+            false
+          ],
+          [
+            5,
+            1,
+            "H",
+            false
+          ],
+          [
+            5,
+            2,
+            "A",
+            false
+          ],
+          [
+            5,
+            3,
+            "T",
+            false
+          ]
+        ],
+        [
+          [
+            5,
+            1,
+            "B",
+            false
+          ],
+          [
+            5,
+            2,
+            "A",
+            false
+          ],
+          [
+            5,
+            3,
+            "H",
+            false
+          ]
+        ],
+        [
+          [
+            5,
+            1,
+            "H",
+            false
+          ],
+          [
+            5,
+            2,
+            "A",
+            false
+          ],
+          [
+            5,
+            3,
+            "T",
+            false
+          ]
+        ],
+        [
+          [
+            5,
+            1,
+            "B",
+            false
+          ],
+          [
+            5,
+            2,
+            "A",
+            false
+          ],
+          [
+            5,
+            3,
+            "T",
+            false
+          ]
+        ],
+        [
+          [
+            5,
+            1,
+            "G",
+            false
+          ],
+          [
+            5,
+            2,
+            "A",
+            false
+          ],
+          [
+            5,
+            3,
+            "T",
+            false
+          ]
+        ],
+        [
+          [
+            5,
+            1,
+            "B",
+            false
+          ],
+          [
+            7,
+            1,
+            "G",
+            false
+          ]
+        ]
+      ],
+      "identity": "2a401ef4ed0f7576c61c64d1f42b5d40400edcbf2688a595e097b68a6c830979"
+    },
+    {
+      "cluster": 35,
+      "game": 0,
+      "trace": "C:\\GitHub\\scrabble\\ai-vault-scrabble\\AI_Vault\\experiments\\M1126_control_cluster35_game0.trace.jsonl",
+      "previous_decision": 10,
+      "current_decision": 12,
+      "truth_decision": 13,
+      "phase": "middle",
+      "previous_view": {
+        "actor_seat": 0,
+        "bag_count": 39,
+        "board": [
+          ".......V.......",
+          "......TOTALISE.",
+          ".......W.......",
+          ".......E..H....",
+          "......OR..E....",
+          "GHAT..K...J....",
+          ".OLEA.A...I....",
+          "...WAGYU..R....",
+          "......E...A....",
+          "..BAyADERES....",
+          "..OXO..........",
+          "...............",
+          "...............",
+          "...............",
+          "..............."
+        ],
+        "consecutive_zeros": 1,
+        "opponent_rack_size": 7,
+        "rack": "?AEINPU",
+        "remaining_ms": 58072.596851,
+        "scores": [
+          266,
+          133
+        ],
+        "unseen": {
+          "B": 1,
+          "C": 2,
+          "D": 3,
+          "E": 4,
+          "F": 2,
+          "G": 1,
+          "I": 6,
+          "L": 2,
+          "M": 2,
+          "N": 5,
+          "O": 3,
+          "P": 1,
+          "Q": 1,
+          "R": 3,
+          "S": 2,
+          "T": 3,
+          "U": 2,
+          "V": 1,
+          "Y": 1,
+          "Z": 1
+        }
+      },
+      "previous_action": {
+        "col": 1,
+        "direction": "V",
+        "kind": "play",
+        "notation": "B1 AUdIP..NE",
+        "placements": [
+          {
+            "col": 1,
+            "is_blank": false,
+            "letter": "A",
+            "row": 0
+          },
+          {
+            "col": 1,
+            "is_blank": false,
+            "letter": "U",
+            "row": 1
+          },
+          {
+            "col": 1,
+            "is_blank": true,
+            "letter": "D",
+            "row": 2
+          },
+          {
+            "col": 1,
+            "is_blank": false,
+            "letter": "I",
+            "row": 3
+          },
+          {
+            "col": 1,
+            "is_blank": false,
+            "letter": "P",
+            "row": 4
+          },
+          {
+            "col": 1,
+            "is_blank": false,
+            "letter": "N",
+            "row": 7
+          },
+          {
+            "col": 1,
+            "is_blank": false,
+            "letter": "E",
+            "row": 8
+          }
+        ],
+        "row": 0
+      },
+      "current_view": {
+        "actor_seat": 0,
+        "bag_count": 29,
+        "board": [
+          ".A.....V...Z...",
+          ".U....TOTALISE.",
+          ".d.....W...N...",
+          ".I.....E..HE...",
+          ".P....OR..E....",
+          "GHAT..K...J....",
+          ".OLEA.A...I....",
+          ".N.WAGYU..R....",
+          ".E....E...A....",
+          "..BAyADERES....",
+          "..OXO..........",
+          "...............",
+          "...............",
+          "...............",
+          "..............."
+        ],
+        "consecutive_zeros": 0,
+        "opponent_rack_size": 7,
+        "rack": "BIIINRT",
+        "remaining_ms": 57980.57292,
+        "scores": [
+          342,
+          189
+        ],
+        "unseen": {
+          "C": 2,
+          "D": 3,
+          "E": 3,
+          "F": 2,
+          "G": 1,
+          "I": 3,
+          "L": 2,
+          "M": 2,
+          "N": 3,
+          "O": 3,
+          "P": 1,
+          "Q": 1,
+          "R": 2,
+          "S": 2,
+          "T": 2,
+          "U": 2,
+          "V": 1,
+          "Y": 1
+        }
+      },
+      "observed_action": {
+        "col": 11,
+        "direction": "V",
+        "kind": "play",
+        "notation": "L1 Z.NE",
+        "placements": [
+          {
+            "col": 11,
+            "is_blank": false,
+            "letter": "Z",
+            "row": 0
+          },
+          {
+            "col": 11,
+            "is_blank": false,
+            "letter": "N",
+            "row": 2
+          },
+          {
+            "col": 11,
+            "is_blank": false,
+            "letter": "E",
+            "row": 3
+          }
+        ],
+        "row": 0
+      },
+      "current_action": {
+        "col": 11,
+        "direction": "H",
+        "kind": "play",
+        "notation": "1L .ITI",
+        "placements": [
+          {
+            "col": 12,
+            "is_blank": false,
+            "letter": "I",
+            "row": 0
+          },
+          {
+            "col": 13,
+            "is_blank": false,
+            "letter": "T",
+            "row": 0
+          },
+          {
+            "col": 14,
+            "is_blank": false,
+            "letter": "I",
+            "row": 0
+          }
+        ],
+        "row": 0
+      },
+      "root_keys": [
+        [
+          [
+            0,
+            12,
+            "I",
+            false
+          ],
+          [
+            0,
+            13,
+            "T",
+            false
+          ],
+          [
+            0,
+            14,
+            "I",
+            false
+          ]
+        ],
+        [
+          [
+            0,
+            14,
+            "B",
+            false
+          ],
+          [
+            1,
+            14,
+            "R",
+            false
+          ],
+          [
+            2,
+            14,
+            "I",
+            false
+          ],
+          [
+            3,
+            14,
+            "T",
+            false
+          ]
+        ],
+        [
+          [
+            0,
+            14,
+            "B",
+            false
+          ],
+          [
+            1,
+            14,
+            "R",
+            false
+          ],
+          [
+            2,
+            14,
+            "I",
+            false
+          ],
+          [
+            3,
+            14,
+            "N",
+            false
+          ]
+        ],
+        [
+          [
+            7,
+            0,
+            "I",
+            false
+          ],
+          [
+            8,
+            0,
+            "N",
+            false
+          ],
+          [
+            9,
+            0,
+            "T",
+            false
+          ],
+          [
+            10,
+            0,
+            "I",
+            false
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            "R",
+            false
+          ],
+          [
+            0,
+            2,
+            "B",
+            false
+          ],
+          [
+            0,
+            3,
+            "I",
+            false
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            "B",
+            false
+          ],
+          [
+            0,
+            2,
+            "I",
+            false
+          ],
+          [
+            0,
+            3,
+            "R",
+            false
+          ],
+          [
+            0,
+            4,
+            "N",
+            false
+          ]
+        ]
+      ],
+      "identity": "73bccc32150934262a052399869232dd9ff1e759ef7ba29dc4ac1ae2908a9844"
+    },
+    {
+      "cluster": 36,
+      "game": 0,
+      "trace": "C:\\GitHub\\scrabble\\ai-vault-scrabble\\AI_Vault\\experiments\\M1126_control_cluster36_game0.trace.jsonl",
+      "previous_decision": 0,
+      "current_decision": 2,
+      "truth_decision": 3,
+      "phase": "early",
+      "previous_view": {
+        "actor_seat": 0,
+        "bag_count": 86,
+        "board": [
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          "..............."
+        ],
+        "consecutive_zeros": 0,
+        "opponent_rack_size": 7,
+        "rack": "DEEKOTU",
+        "remaining_ms": 60000,
+        "scores": [
+          0,
+          0
+        ],
+        "unseen": {
+          "?": 2,
+          "A": 9,
+          "B": 2,
+          "C": 2,
+          "D": 3,
+          "E": 10,
+          "F": 2,
+          "G": 3,
+          "H": 2,
+          "I": 9,
+          "J": 1,
+          "L": 4,
+          "M": 2,
+          "N": 6,
+          "O": 7,
+          "P": 2,
+          "Q": 1,
+          "R": 6,
+          "S": 4,
+          "T": 5,
+          "U": 3,
+          "V": 2,
+          "W": 2,
+          "X": 1,
+          "Y": 2,
+          "Z": 1
+        }
+      },
+      "previous_action": {
+        "col": 7,
+        "direction": "V",
+        "kind": "play",
+        "notation": "H8 TOKED",
+        "placements": [
+          {
+            "col": 7,
+            "is_blank": false,
+            "letter": "T",
+            "row": 7
+          },
+          {
+            "col": 7,
+            "is_blank": false,
+            "letter": "O",
+            "row": 8
+          },
+          {
+            "col": 7,
+            "is_blank": false,
+            "letter": "K",
+            "row": 9
+          },
+          {
+            "col": 7,
+            "is_blank": false,
+            "letter": "E",
+            "row": 10
+          },
+          {
+            "col": 7,
+            "is_blank": false,
+            "letter": "D",
+            "row": 11
+          }
+        ],
+        "row": 7
+      },
+      "current_view": {
+        "actor_seat": 0,
+        "bag_count": 76,
+        "board": [
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          ".......T.......",
+          ".......O.......",
+          ".......K.......",
+          ".......E.......",
+          "..FORGED.......",
+          "...............",
+          "...............",
+          "..............."
+        ],
+        "consecutive_zeros": 0,
+        "opponent_rack_size": 7,
+        "rack": "DEILUUY",
+        "remaining_ms": 58242.381422,
+        "scores": [
+          24,
+          22
+        ],
+        "unseen": {
+          "?": 2,
+          "A": 9,
+          "B": 2,
+          "C": 2,
+          "D": 2,
+          "E": 9,
+          "F": 1,
+          "G": 2,
+          "H": 2,
+          "I": 8,
+          "J": 1,
+          "L": 3,
+          "M": 2,
+          "N": 6,
+          "O": 6,
+          "P": 2,
+          "Q": 1,
+          "R": 5,
+          "S": 4,
+          "T": 5,
+          "U": 2,
+          "V": 2,
+          "W": 2,
+          "X": 1,
+          "Y": 1,
+          "Z": 1
+        }
+      },
+      "observed_action": {
+        "col": 2,
+        "direction": "H",
+        "kind": "play",
+        "notation": "12C FORGE.",
+        "placements": [
+          {
+            "col": 2,
+            "is_blank": false,
+            "letter": "F",
+            "row": 11
+          },
+          {
+            "col": 3,
+            "is_blank": false,
+            "letter": "O",
+            "row": 11
+          },
+          {
+            "col": 4,
+            "is_blank": false,
+            "letter": "R",
+            "row": 11
+          },
+          {
+            "col": 5,
+            "is_blank": false,
+            "letter": "G",
+            "row": 11
+          },
+          {
+            "col": 6,
+            "is_blank": false,
+            "letter": "E",
+            "row": 11
+          }
+        ],
+        "row": 11
+      },
+      "current_action": {
+        "col": 5,
+        "direction": "H",
+        "kind": "play",
+        "notation": "10F YU.ED",
+        "placements": [
+          {
+            "col": 5,
+            "is_blank": false,
+            "letter": "Y",
+            "row": 9
+          },
+          {
+            "col": 6,
+            "is_blank": false,
+            "letter": "U",
+            "row": 9
+          },
+          {
+            "col": 8,
+            "is_blank": false,
+            "letter": "E",
+            "row": 9
+          },
+          {
+            "col": 9,
+            "is_blank": false,
+            "letter": "D",
+            "row": 9
+          }
+        ],
+        "row": 9
+      },
+      "root_keys": [
+        [
+          [
+            9,
+            5,
+            "Y",
+            false
+          ],
+          [
+            9,
+            6,
+            "U",
+            false
+          ],
+          [
+            9,
+            8,
+            "E",
+            false
+          ],
+          [
+            9,
+            9,
+            "D",
+            false
+          ]
+        ],
+        [
+          [
+            9,
+            5,
+            "Y",
+            false
+          ],
+          [
+            9,
+            6,
+            "U",
+            false
+          ]
+        ],
+        [
+          [
+            9,
+            5,
+            "Y",
+            false
+          ],
+          [
+            9,
+            6,
+            "U",
+            false
+          ],
+          [
+            9,
+            8,
+            "E",
+            false
+          ]
+        ],
+        [
+          [
+            12,
+            5,
+            "U",
+            false
+          ],
+          [
+            13,
+            5,
+            "Y",
+            false
+          ]
+        ],
+        [
+          [
+            9,
+            8,
+            "U",
+            false
+          ],
+          [
+            9,
+            9,
+            "D",
+            false
+          ],
+          [
+            9,
+            10,
+            "U",
+            false
+          ]
+        ],
+        [
+          [
+            8,
+            2,
+            "D",
+            false
+          ],
+          [
+            9,
+            2,
+            "E",
+            false
+          ],
+          [
+            10,
+            2,
+            "I",
+            false
+          ],
+          [
+            12,
+            2,
+            "Y",
+            false
+          ]
+        ]
+      ],
+      "identity": "c1061a0a4c267a9bebb1302e35dfbd1593f82581570614fbfb9b80f0c48a5fc4"
+    },
+    {
+      "cluster": 36,
+      "game": 0,
+      "trace": "C:\\GitHub\\scrabble\\ai-vault-scrabble\\AI_Vault\\experiments\\M1126_control_cluster36_game0.trace.jsonl",
+      "previous_decision": 10,
+      "current_decision": 12,
+      "truth_decision": 13,
+      "phase": "middle",
+      "previous_view": {
+        "actor_seat": 0,
+        "bag_count": 51,
+        "board": [
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          ".....Z.........",
+          ".....L..G......",
+          ".....o.TI......",
+          ".....T.OM......",
+          "...A.YUKED.....",
+          "...G...EL......",
+          "..FORGED.......",
+          ".BEN..X........",
+          "RANI...........",
+          "EH.C..........."
+        ],
+        "consecutive_zeros": 0,
+        "opponent_rack_size": 7,
+        "rack": "BELNQRU",
+        "remaining_ms": 57920.617556,
+        "scores": [
+          126,
+          109
+        ],
+        "unseen": {
+          "?": 1,
+          "A": 7,
+          "C": 1,
+          "D": 2,
+          "E": 6,
+          "F": 1,
+          "H": 1,
+          "I": 7,
+          "J": 1,
+          "L": 1,
+          "M": 1,
+          "N": 3,
+          "O": 6,
+          "P": 2,
+          "R": 3,
+          "S": 4,
+          "T": 4,
+          "U": 2,
+          "V": 2,
+          "W": 2,
+          "Y": 1
+        }
+      },
+      "previous_action": {
+        "col": 1,
+        "direction": "H",
+        "kind": "play",
+        "notation": "10B QU.",
+        "placements": [
+          {
+            "col": 1,
+            "is_blank": false,
+            "letter": "Q",
+            "row": 9
+          },
+          {
+            "col": 2,
+            "is_blank": false,
+            "letter": "U",
+            "row": 9
+          }
+        ],
+        "row": 9
+      },
+      "current_view": {
+        "actor_seat": 0,
+        "bag_count": 44,
+        "board": [
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          ".....Z.........",
+          "W....L..G......",
+          "H....o.TI......",
+          "E....T.OM......",
+          "AQUA.YUKED.....",
+          "T..G...EL......",
+          "..FORGED.......",
+          ".BEN..X........",
+          "RANI...........",
+          "EH.C..........."
+        ],
+        "consecutive_zeros": 0,
+        "opponent_rack_size": 7,
+        "rack": "BELNORT",
+        "remaining_ms": 57876.583199,
+        "scores": [
+          158,
+          155
+        ],
+        "unseen": {
+          "?": 1,
+          "A": 6,
+          "C": 1,
+          "D": 2,
+          "E": 5,
+          "F": 1,
+          "I": 7,
+          "J": 1,
+          "L": 1,
+          "M": 1,
+          "N": 3,
+          "O": 5,
+          "P": 2,
+          "R": 3,
+          "S": 4,
+          "T": 2,
+          "U": 2,
+          "V": 2,
+          "W": 1,
+          "Y": 1
+        }
+      },
+      "observed_action": {
+        "col": 0,
+        "direction": "V",
+        "kind": "play",
+        "notation": "A7 WHEAT",
+        "placements": [
+          {
+            "col": 0,
+            "is_blank": false,
+            "letter": "W",
+            "row": 6
+          },
+          {
+            "col": 0,
+            "is_blank": false,
+            "letter": "H",
+            "row": 7
+          },
+          {
+            "col": 0,
+            "is_blank": false,
+            "letter": "E",
+            "row": 8
+          },
+          {
+            "col": 0,
+            "is_blank": false,
+            "letter": "A",
+            "row": 9
+          },
+          {
+            "col": 0,
+            "is_blank": false,
+            "letter": "T",
+            "row": 10
+          }
+        ],
+        "row": 6
+      },
+      "current_action": {
+        "col": 3,
+        "direction": "H",
+        "kind": "play",
+        "notation": "15D .ORBEL",
+        "placements": [
+          {
+            "col": 4,
+            "is_blank": false,
+            "letter": "O",
+            "row": 14
+          },
+          {
+            "col": 5,
+            "is_blank": false,
+            "letter": "R",
+            "row": 14
+          },
+          {
+            "col": 6,
+            "is_blank": false,
+            "letter": "B",
+            "row": 14
+          },
+          {
+            "col": 7,
+            "is_blank": false,
+            "letter": "E",
+            "row": 14
+          },
+          {
+            "col": 8,
+            "is_blank": false,
+            "letter": "L",
+            "row": 14
+          }
+        ],
+        "row": 14
+      },
+      "root_keys": [
+        [
+          [
+            14,
+            4,
+            "O",
+            false
+          ],
+          [
+            14,
+            5,
+            "R",
+            false
+          ],
+          [
+            14,
+            6,
+            "B",
+            false
+          ],
+          [
+            14,
+            7,
+            "E",
+            false
+          ],
+          [
+            14,
+            8,
+            "L",
+            false
+          ]
+        ],
+        [
+          [
+            14,
+            4,
+            "O",
+            false
+          ],
+          [
+            14,
+            5,
+            "B",
+            false
+          ],
+          [
+            14,
+            6,
+            "L",
+            false
+          ],
+          [
+            14,
+            7,
+            "E",
+            false
+          ]
+        ],
+        [
+          [
+            5,
+            1,
+            "B",
+            false
+          ],
+          [
+            5,
+            2,
+            "O",
+            false
+          ],
+          [
+            5,
+            3,
+            "R",
+            false
+          ],
+          [
+            5,
+            4,
+            "T",
+            false
+          ]
+        ],
+        [
+          [
+            14,
+            4,
+            "O",
+            false
+          ],
+          [
+            14,
+            5,
+            "R",
+            false
+          ],
+          [
+            14,
+            6,
+            "N",
+            false
+          ],
+          [
+            14,
+            7,
+            "E",
+            false
+          ],
+          [
+            14,
+            8,
+            "T",
+            false
+          ]
+        ],
+        [
+          [
+            12,
+            5,
+            "O",
+            false
+          ],
+          [
+            13,
+            5,
+            "B",
+            false
+          ]
+        ],
+        [
+          [
+            5,
+            1,
+            "B",
+            false
+          ],
+          [
+            5,
+            2,
+            "R",
+            false
+          ],
+          [
+            5,
+            3,
+            "O",
+            false
+          ],
+          [
+            5,
+            4,
+            "N",
+            false
+          ],
+          [
+            5,
+            6,
+            "E",
+            false
+          ]
+        ]
+      ],
+      "identity": "b31cb170e7263c85882392de4011102ab0a9817ff4c7d7a635a0f5acd4711b82"
+    },
+    {
+      "cluster": 37,
+      "game": 0,
+      "trace": "C:\\GitHub\\scrabble\\ai-vault-scrabble\\AI_Vault\\experiments\\M1126_control_cluster37_game0.trace.jsonl",
+      "previous_decision": 0,
+      "current_decision": 2,
+      "truth_decision": 3,
+      "phase": "early",
+      "previous_view": {
+        "actor_seat": 0,
+        "bag_count": 86,
+        "board": [
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          "..............."
+        ],
+        "consecutive_zeros": 0,
+        "opponent_rack_size": 7,
+        "rack": "EEIILOS",
+        "remaining_ms": 60000,
+        "scores": [
+          0,
+          0
+        ],
+        "unseen": {
+          "?": 2,
+          "A": 9,
+          "B": 2,
+          "C": 2,
+          "D": 4,
+          "E": 10,
+          "F": 2,
+          "G": 3,
+          "H": 2,
+          "I": 7,
+          "J": 1,
+          "K": 1,
+          "L": 3,
+          "M": 2,
+          "N": 6,
+          "O": 7,
+          "P": 2,
+          "Q": 1,
+          "R": 6,
+          "S": 3,
+          "T": 6,
+          "U": 4,
+          "V": 2,
+          "W": 2,
+          "X": 1,
+          "Y": 2,
+          "Z": 1
+        }
+      },
+      "previous_action": {
+        "col": 7,
+        "direction": "V",
+        "kind": "play",
+        "notation": "H8 OI",
+        "placements": [
+          {
+            "col": 7,
+            "is_blank": false,
+            "letter": "O",
+            "row": 7
+          },
+          {
+            "col": 7,
+            "is_blank": false,
+            "letter": "I",
+            "row": 8
+          }
+        ],
+        "row": 7
+      },
+      "current_view": {
+        "actor_seat": 0,
+        "bag_count": 77,
+        "board": [
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          ".......O.......",
+          "...DEPRIVED....",
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          "..............."
+        ],
+        "consecutive_zeros": 0,
+        "opponent_rack_size": 7,
+        "rack": "?EEILSY",
+        "remaining_ms": 58078.221712,
+        "scores": [
+          4,
+          70
+        ],
+        "unseen": {
+          "?": 1,
+          "A": 9,
+          "B": 2,
+          "C": 2,
+          "D": 2,
+          "E": 8,
+          "F": 2,
+          "G": 3,
+          "H": 2,
+          "I": 7,
+          "J": 1,
+          "K": 1,
+          "L": 3,
+          "M": 2,
+          "N": 6,
+          "O": 7,
+          "P": 1,
+          "Q": 1,
+          "R": 5,
+          "S": 3,
+          "T": 6,
+          "U": 4,
+          "V": 1,
+          "W": 2,
+          "X": 1,
+          "Y": 1,
+          "Z": 1
+        }
+      },
+      "observed_action": {
+        "col": 3,
+        "direction": "H",
+        "kind": "play",
+        "notation": "9D DEPR.VED",
+        "placements": [
+          {
+            "col": 3,
+            "is_blank": false,
+            "letter": "D",
+            "row": 8
+          },
+          {
+            "col": 4,
+            "is_blank": false,
+            "letter": "E",
+            "row": 8
+          },
+          {
+            "col": 5,
+            "is_blank": false,
+            "letter": "P",
+            "row": 8
+          },
+          {
+            "col": 6,
+            "is_blank": false,
+            "letter": "R",
+            "row": 8
+          },
+          {
+            "col": 8,
+            "is_blank": false,
+            "letter": "V",
+            "row": 8
+          },
+          {
+            "col": 9,
+            "is_blank": false,
+            "letter": "E",
+            "row": 8
+          },
+          {
+            "col": 10,
+            "is_blank": false,
+            "letter": "D",
+            "row": 8
+          }
+        ],
+        "row": 8
+      },
+      "current_action": {
+        "col": 10,
+        "direction": "V",
+        "kind": "play",
+        "notation": "K5 YIEL.ErS",
+        "placements": [
+          {
+            "col": 10,
+            "is_blank": false,
+            "letter": "Y",
+            "row": 4
+          },
+          {
+            "col": 10,
+            "is_blank": false,
+            "letter": "I",
+            "row": 5
+          },
+          {
+            "col": 10,
+            "is_blank": false,
+            "letter": "E",
+            "row": 6
+          },
+          {
+            "col": 10,
+            "is_blank": false,
+            "letter": "L",
+            "row": 7
+          },
+          {
+            "col": 10,
+            "is_blank": false,
+            "letter": "E",
+            "row": 9
+          },
+          {
+            "col": 10,
+            "is_blank": true,
+            "letter": "R",
+            "row": 10
+          },
+          {
+            "col": 10,
+            "is_blank": false,
+            "letter": "S",
+            "row": 11
+          }
+        ],
+        "row": 4
+      },
+      "root_keys": [
+        [
+          [
+            4,
+            10,
+            "Y",
+            false
+          ],
+          [
+            5,
+            10,
+            "I",
+            false
+          ],
+          [
+            6,
+            10,
+            "E",
+            false
+          ],
+          [
+            7,
+            10,
+            "L",
+            false
+          ],
+          [
+            9,
+            10,
+            "E",
+            false
+          ],
+          [
+            10,
+            10,
+            "R",
+            true
+          ],
+          [
+            11,
+            10,
+            "S",
+            false
+          ]
+        ],
+        [
+          [
+            4,
+            10,
+            "S",
+            false
+          ],
+          [
+            5,
+            10,
+            "P",
+            true
+          ],
+          [
+            6,
+            10,
+            "E",
+            false
+          ],
+          [
+            7,
+            10,
+            "E",
+            false
+          ],
+          [
+            9,
+            10,
+            "I",
+            false
+          ],
+          [
+            10,
+            10,
+            "L",
+            false
+          ],
+          [
+            11,
+            10,
+            "Y",
+            false
+          ]
+        ],
+        [
+          [
+            4,
+            3,
+            "Y",
+            false
+          ],
+          [
+            5,
+            3,
+            "I",
+            false
+          ],
+          [
+            6,
+            3,
+            "E",
+            false
+          ],
+          [
+            7,
+            3,
+            "L",
+            false
+          ],
+          [
+            9,
+            3,
+            "E",
+            false
+          ],
+          [
+            10,
+            3,
+            "R",
+            true
+          ],
+          [
+            11,
+            3,
+            "S",
+            false
+          ]
+        ],
+        [
+          [
+            4,
+            3,
+            "S",
+            false
+          ],
+          [
+            5,
+            3,
+            "P",
+            true
+          ],
+          [
+            6,
+            3,
+            "E",
+            false
+          ],
+          [
+            7,
+            3,
+            "E",
+            false
+          ],
+          [
+            9,
+            3,
+            "I",
+            false
+          ],
+          [
+            10,
+            3,
+            "L",
+            false
+          ],
+          [
+            11,
+            3,
+            "Y",
+            false
+          ]
+        ],
+        [
+          [
+            7,
+            5,
+            "S",
+            false
+          ],
+          [
+            9,
+            5,
+            "E",
+            false
+          ],
+          [
+            10,
+            5,
+            "E",
+            false
+          ],
+          [
+            11,
+            5,
+            "D",
+            true
+          ],
+          [
+            12,
+            5,
+            "I",
+            false
+          ],
+          [
+            13,
+            5,
+            "L",
+            false
+          ],
+          [
+            14,
+            5,
+            "Y",
+            false
+          ]
+        ],
+        [
+          [
+            4,
+            5,
+            "S",
+            false
+          ],
+          [
+            5,
+            5,
+            "L",
+            false
+          ],
+          [
+            6,
+            5,
+            "E",
+            false
+          ],
+          [
+            7,
+            5,
+            "E",
+            false
+          ],
+          [
+            9,
+            5,
+            "I",
+            false
+          ],
+          [
+            10,
+            5,
+            "L",
+            true
+          ],
+          [
+            11,
+            5,
+            "Y",
+            false
+          ]
+        ]
+      ],
+      "identity": "33dcf56454ef66fad573ad3121d749bbc2697f204b08108b4d004073e4e34cb6"
+    },
+    {
+      "cluster": 37,
+      "game": 0,
+      "trace": "C:\\GitHub\\scrabble\\ai-vault-scrabble\\AI_Vault\\experiments\\M1126_control_cluster37_game0.trace.jsonl",
+      "previous_decision": 8,
+      "current_decision": 10,
+      "truth_decision": 11,
+      "phase": "middle",
+      "previous_view": {
+        "actor_seat": 0,
+        "bag_count": 45,
+        "board": [
+          "...............",
+          "...............",
+          ".........W.....",
+          ".........O.....",
+          ".........MY....",
+          ".........BI....",
+          "...I.....YE....",
+          "...N...O..L....",
+          "...DEPRIVED....",
+          "...E......E....",
+          "...C......r....",
+          "...E......S....",
+          "...N..ZAG......",
+          ".ANTICAR.......",
+          ".......FOHN...."
+        ],
+        "consecutive_zeros": 0,
+        "opponent_rack_size": 7,
+        "rack": "DHIMRTU",
+        "remaining_ms": 57592.537857999996,
+        "scores": [
+          176,
+          235
+        ],
+        "unseen": {
+          "?": 1,
+          "A": 6,
+          "B": 1,
+          "D": 1,
+          "E": 6,
+          "F": 1,
+          "G": 2,
+          "I": 4,
+          "J": 1,
+          "K": 1,
+          "L": 3,
+          "N": 2,
+          "O": 5,
+          "P": 1,
+          "Q": 1,
+          "R": 3,
+          "S": 3,
+          "T": 4,
+          "U": 3,
+          "V": 1,
+          "W": 1,
+          "X": 1
+        }
+      },
+      "previous_action": {
+        "col": 9,
+        "direction": "H",
+        "kind": "play",
+        "notation": "10J H.RMIT",
+        "placements": [
+          {
+            "col": 9,
+            "is_blank": false,
+            "letter": "H",
+            "row": 9
+          },
+          {
+            "col": 11,
+            "is_blank": false,
+            "letter": "R",
+            "row": 9
+          },
+          {
+            "col": 12,
+            "is_blank": false,
+            "letter": "M",
+            "row": 9
+          },
+          {
+            "col": 13,
+            "is_blank": false,
+            "letter": "I",
+            "row": 9
+          },
+          {
+            "col": 14,
+            "is_blank": false,
+            "letter": "T",
+            "row": 9
+          }
+        ],
+        "row": 9
+      },
+      "current_view": {
+        "actor_seat": 0,
+        "bag_count": 37,
+        "board": [
+          "...............",
+          "...............",
+          ".........W.....",
+          ".........O.....",
+          ".........MY....",
+          ".........BI....",
+          "..VIAL...YE....",
+          "...N...O..L....",
+          "...DEPRIVED....",
+          "...E.....HERMIT",
+          "...C......r....",
+          "...E......S....",
+          "...N..ZAG......",
+          ".ANTICAR.......",
+          ".......FOHN...."
+        ],
+        "consecutive_zeros": 0,
+        "opponent_rack_size": 7,
+        "rack": "?BDEGIU",
+        "remaining_ms": 57426.461795,
+        "scores": [
+          210,
+          246
+        ],
+        "unseen": {
+          "A": 5,
+          "D": 1,
+          "E": 5,
+          "F": 1,
+          "G": 1,
+          "I": 3,
+          "J": 1,
+          "K": 1,
+          "L": 2,
+          "N": 2,
+          "O": 5,
+          "P": 1,
+          "Q": 1,
+          "R": 3,
+          "S": 3,
+          "T": 4,
+          "U": 3,
+          "W": 1,
+          "X": 1
+        }
+      },
+      "observed_action": {
+        "col": 2,
+        "direction": "H",
+        "kind": "play",
+        "notation": "7C V.AL",
+        "placements": [
+          {
+            "col": 2,
+            "is_blank": false,
+            "letter": "V",
+            "row": 6
+          },
+          {
+            "col": 4,
+            "is_blank": false,
+            "letter": "A",
+            "row": 6
+          },
+          {
+            "col": 5,
+            "is_blank": false,
+            "letter": "L",
+            "row": 6
+          }
+        ],
+        "row": 6
+      },
+      "current_action": {
+        "col": 14,
+        "direction": "V",
+        "kind": "play",
+        "notation": "O6 DEBU.InG",
+        "placements": [
+          {
+            "col": 14,
+            "is_blank": false,
+            "letter": "D",
+            "row": 5
+          },
+          {
+            "col": 14,
+            "is_blank": false,
+            "letter": "E",
+            "row": 6
+          },
+          {
+            "col": 14,
+            "is_blank": false,
+            "letter": "B",
+            "row": 7
+          },
+          {
+            "col": 14,
+            "is_blank": false,
+            "letter": "U",
+            "row": 8
+          },
+          {
+            "col": 14,
+            "is_blank": false,
+            "letter": "I",
+            "row": 10
+          },
+          {
+            "col": 14,
+            "is_blank": true,
+            "letter": "N",
+            "row": 11
+          },
+          {
+            "col": 14,
+            "is_blank": false,
+            "letter": "G",
+            "row": 12
+          }
+        ],
+        "row": 5
+      },
+      "root_keys": [
+        [
+          [
+            5,
+            14,
+            "D",
+            false
+          ],
+          [
+            6,
+            14,
+            "E",
+            false
+          ],
+          [
+            7,
+            14,
+            "B",
+            false
+          ],
+          [
+            8,
+            14,
+            "U",
+            false
+          ],
+          [
+            10,
+            14,
+            "I",
+            false
+          ],
+          [
+            11,
+            14,
+            "N",
+            true
+          ],
+          [
+            12,
+            14,
+            "G",
+            false
+          ]
+        ],
+        [
+          [
+            0,
+            6,
+            "B",
+            false
+          ],
+          [
+            1,
+            6,
+            "U",
+            false
+          ],
+          [
+            2,
+            6,
+            "D",
+            false
+          ],
+          [
+            3,
+            6,
+            "G",
+            false
+          ],
+          [
+            4,
+            6,
+            "I",
+            false
+          ],
+          [
+            5,
+            6,
+            "E",
+            false
+          ],
+          [
+            6,
+            6,
+            "S",
+            true
+          ]
+        ],
+        [
+          [
+            12,
+            1,
+            "B",
+            false
+          ],
+          [
+            12,
+            2,
+            "U",
+            false
+          ],
+          [
+            12,
+            4,
+            "G",
+            false
+          ]
+        ],
+        [
+          [
+            4,
+            14,
+            "B",
+            false
+          ],
+          [
+            5,
+            14,
+            "U",
+            false
+          ],
+          [
+            6,
+            14,
+            "D",
+            false
+          ],
+          [
+            7,
+            14,
+            "G",
+            false
+          ],
+          [
+            8,
+            14,
+            "E",
+            false
+          ]
+        ],
+        [
+          [
+            11,
+            2,
+            "B",
+            false
+          ],
+          [
+            12,
+            2,
+            "U",
+            false
+          ],
+          [
+            14,
+            2,
+            "G",
+            false
+          ]
+        ],
+        [
+          [
+            12,
+            1,
+            "B",
+            false
+          ],
+          [
+            12,
+            2,
+            "I",
+            false
+          ],
+          [
+            12,
+            4,
+            "G",
+            false
+          ]
+        ]
+      ],
+      "identity": "d6c04cba28c9ab220f75a4915bdd35cfc790ab237008bbdc2f4e90371d9f4586"
+    },
+    {
+      "cluster": 38,
+      "game": 0,
+      "trace": "C:\\GitHub\\scrabble\\ai-vault-scrabble\\AI_Vault\\experiments\\M1126_control_cluster38_game0.trace.jsonl",
+      "previous_decision": 0,
+      "current_decision": 2,
+      "truth_decision": 3,
+      "phase": "early",
+      "previous_view": {
+        "actor_seat": 0,
+        "bag_count": 86,
+        "board": [
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          "..............."
+        ],
+        "consecutive_zeros": 0,
+        "opponent_rack_size": 7,
+        "rack": "ABDJMOP",
+        "remaining_ms": 60000,
+        "scores": [
+          0,
+          0
+        ],
+        "unseen": {
+          "?": 2,
+          "A": 8,
+          "B": 1,
+          "C": 2,
+          "D": 3,
+          "E": 12,
+          "F": 2,
+          "G": 3,
+          "H": 2,
+          "I": 9,
+          "K": 1,
+          "L": 4,
+          "M": 1,
+          "N": 6,
+          "O": 7,
+          "P": 1,
+          "Q": 1,
+          "R": 6,
+          "S": 4,
+          "T": 6,
+          "U": 4,
+          "V": 2,
+          "W": 2,
+          "X": 1,
+          "Y": 2,
+          "Z": 1
+        }
+      },
+      "previous_action": {
+        "col": 6,
+        "direction": "H",
+        "kind": "play",
+        "notation": "8G JAMB",
+        "placements": [
+          {
+            "col": 6,
+            "is_blank": false,
+            "letter": "J",
+            "row": 7
+          },
+          {
+            "col": 7,
+            "is_blank": false,
+            "letter": "A",
+            "row": 7
+          },
+          {
+            "col": 8,
+            "is_blank": false,
+            "letter": "M",
+            "row": 7
+          },
+          {
+            "col": 9,
+            "is_blank": false,
+            "letter": "B",
+            "row": 7
+          }
+        ],
+        "row": 7
+      },
+      "current_view": {
+        "actor_seat": 0,
+        "bag_count": 77,
+        "board": [
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          "..........G....",
+          "......JAMBE....",
+          "..........C....",
+          "..........K....",
+          "..........O....",
+          "...............",
+          "...............",
+          "...............",
+          "..............."
+        ],
+        "consecutive_zeros": 0,
+        "opponent_rack_size": 7,
+        "rack": "DIIOPTY",
+        "remaining_ms": 58241.862065,
+        "scores": [
+          30,
+          40
+        ],
+        "unseen": {
+          "?": 2,
+          "A": 8,
+          "B": 1,
+          "C": 1,
+          "D": 3,
+          "E": 11,
+          "F": 2,
+          "G": 2,
+          "H": 2,
+          "I": 7,
+          "L": 4,
+          "M": 1,
+          "N": 6,
+          "O": 6,
+          "P": 1,
+          "Q": 1,
+          "R": 6,
+          "S": 4,
+          "T": 5,
+          "U": 4,
+          "V": 2,
+          "W": 2,
+          "X": 1,
+          "Y": 1,
+          "Z": 1
+        }
+      },
+      "observed_action": {
+        "col": 10,
+        "direction": "V",
+        "kind": "play",
+        "notation": "K7 GECKO",
+        "placements": [
+          {
+            "col": 10,
+            "is_blank": false,
+            "letter": "G",
+            "row": 6
+          },
+          {
+            "col": 10,
+            "is_blank": false,
+            "letter": "E",
+            "row": 7
+          },
+          {
+            "col": 10,
+            "is_blank": false,
+            "letter": "C",
+            "row": 8
+          },
+          {
+            "col": 10,
+            "is_blank": false,
+            "letter": "K",
+            "row": 9
+          },
+          {
+            "col": 10,
+            "is_blank": false,
+            "letter": "O",
+            "row": 10
+          }
+        ],
+        "row": 6
+      },
+      "current_action": {
+        "col": 11,
+        "direction": "V",
+        "kind": "play",
+        "notation": "L4 PYOID",
+        "placements": [
+          {
+            "col": 11,
+            "is_blank": false,
+            "letter": "P",
+            "row": 3
+          },
+          {
+            "col": 11,
+            "is_blank": false,
+            "letter": "Y",
+            "row": 4
+          },
+          {
+            "col": 11,
+            "is_blank": false,
+            "letter": "O",
+            "row": 5
+          },
+          {
+            "col": 11,
+            "is_blank": false,
+            "letter": "I",
+            "row": 6
+          },
+          {
+            "col": 11,
+            "is_blank": false,
+            "letter": "D",
+            "row": 7
+          }
+        ],
+        "row": 3
+      },
+      "root_keys": [
+        [
+          [
+            3,
+            11,
+            "P",
+            false
+          ],
+          [
+            4,
+            11,
+            "Y",
+            false
+          ],
+          [
+            5,
+            11,
+            "O",
+            false
+          ],
+          [
+            6,
+            11,
+            "I",
+            false
+          ],
+          [
+            7,
+            11,
+            "D",
+            false
+          ]
+        ],
+        [
+          [
+            10,
+            11,
+            "P",
+            false
+          ],
+          [
+            11,
+            11,
+            "Y",
+            false
+          ],
+          [
+            12,
+            11,
+            "O",
+            false
+          ],
+          [
+            13,
+            11,
+            "I",
+            false
+          ],
+          [
+            14,
+            11,
+            "D",
+            false
+          ]
+        ],
+        [
+          [
+            6,
+            11,
+            "I",
+            false
+          ],
+          [
+            7,
+            11,
+            "D",
+            false
+          ]
+        ],
+        [
+          [
+            8,
+            5,
+            "T",
+            false
+          ],
+          [
+            8,
+            6,
+            "O",
+            false
+          ],
+          [
+            8,
+            7,
+            "D",
+            false
+          ],
+          [
+            8,
+            8,
+            "Y",
+            false
+          ]
+        ],
+        [
+          [
+            8,
+            5,
+            "D",
+            false
+          ],
+          [
+            8,
+            6,
+            "O",
+            false
+          ],
+          [
+            8,
+            7,
+            "T",
+            false
+          ],
+          [
+            8,
+            8,
+            "Y",
+            false
+          ]
+        ],
+        [
+          [
+            5,
+            11,
+            "Y",
+            false
+          ],
+          [
+            6,
+            11,
+            "O",
+            false
+          ],
+          [
+            7,
+            11,
+            "D",
+            false
+          ]
+        ]
+      ],
+      "identity": "284af3eaa09a3f8bf5e91b51752378b6bc325c8075edb5662c5d18443dabcd5f"
+    },
+    {
+      "cluster": 38,
+      "game": 0,
+      "trace": "C:\\GitHub\\scrabble\\ai-vault-scrabble\\AI_Vault\\experiments\\M1126_control_cluster38_game0.trace.jsonl",
+      "previous_decision": 8,
+      "current_decision": 10,
+      "truth_decision": 11,
+      "phase": "middle",
+      "previous_view": {
+        "actor_seat": 0,
+        "bag_count": 50,
+        "board": [
+          "...............",
+          "........SHARERS",
+          "..........T....",
+          "..........OP...",
+          "..........MY...",
+          "...........OI..",
+          "..........GIF..",
+          "......JAMBED...",
+          "......ODA.C....",
+          "RETINUE...K....",
+          "..........O....",
+          "...............",
+          "...............",
+          "...............",
+          "..............."
+        ],
+        "consecutive_zeros": 0,
+        "opponent_rack_size": 7,
+        "rack": "FIOPRVV",
+        "remaining_ms": 57771.135158,
+        "scores": [
+          178,
+          178
+        ],
+        "unseen": {
+          "?": 2,
+          "A": 6,
+          "B": 1,
+          "C": 1,
+          "D": 2,
+          "E": 8,
+          "G": 2,
+          "H": 1,
+          "I": 5,
+          "L": 4,
+          "N": 5,
+          "O": 3,
+          "Q": 1,
+          "R": 2,
+          "S": 2,
+          "T": 4,
+          "U": 3,
+          "W": 2,
+          "X": 1,
+          "Y": 1,
+          "Z": 1
+        }
+      },
+      "previous_action": {
+        "col": 3,
+        "direction": "H",
+        "kind": "play",
+        "notation": "11D FOP",
+        "placements": [
+          {
+            "col": 3,
+            "is_blank": false,
+            "letter": "F",
+            "row": 10
+          },
+          {
+            "col": 4,
+            "is_blank": false,
+            "letter": "O",
+            "row": 10
+          },
+          {
+            "col": 5,
+            "is_blank": false,
+            "letter": "P",
+            "row": 10
+          }
+        ],
+        "row": 10
+      },
+      "current_view": {
+        "actor_seat": 0,
+        "bag_count": 44,
+        "board": [
+          "............NEE",
+          "........SHARERS",
+          "..........T....",
+          "..........OP...",
+          "..........MY...",
+          "...........OI..",
+          "..........GIF..",
+          "......JAMBED...",
+          "......ODA.C....",
+          "RETINUE...K....",
+          "...FOP....O....",
+          "...............",
+          "...............",
+          "...............",
+          "..............."
+        ],
+        "consecutive_zeros": 0,
+        "opponent_rack_size": 7,
+        "rack": "GILRVVY",
+        "remaining_ms": 57534.623778,
+        "scores": [
+          207,
+          197
+        ],
+        "unseen": {
+          "?": 2,
+          "A": 6,
+          "B": 1,
+          "C": 1,
+          "D": 2,
+          "E": 6,
+          "G": 1,
+          "H": 1,
+          "I": 5,
+          "L": 3,
+          "N": 4,
+          "O": 3,
+          "Q": 1,
+          "R": 2,
+          "S": 2,
+          "T": 4,
+          "U": 3,
+          "W": 2,
+          "X": 1,
+          "Z": 1
+        }
+      },
+      "observed_action": {
+        "col": 12,
+        "direction": "H",
+        "kind": "play",
+        "notation": "1M NEE",
+        "placements": [
+          {
+            "col": 12,
+            "is_blank": false,
+            "letter": "N",
+            "row": 0
+          },
+          {
+            "col": 13,
+            "is_blank": false,
+            "letter": "E",
+            "row": 0
+          },
+          {
+            "col": 14,
+            "is_blank": false,
+            "letter": "E",
+            "row": 0
+          }
+        ],
+        "row": 0
+      },
+      "current_action": {
+        "col": 0,
+        "direction": "V",
+        "kind": "play",
+        "notation": "A8 GI.LY",
+        "placements": [
+          {
+            "col": 0,
+            "is_blank": false,
+            "letter": "G",
+            "row": 7
+          },
+          {
+            "col": 0,
+            "is_blank": false,
+            "letter": "I",
+            "row": 8
+          },
+          {
+            "col": 0,
+            "is_blank": false,
+            "letter": "L",
+            "row": 10
+          },
+          {
+            "col": 0,
+            "is_blank": false,
+            "letter": "Y",
+            "row": 11
+          }
+        ],
+        "row": 7
+      },
+      "root_keys": [
+        [
+          [
+            6,
+            3,
+            "V",
+            false
+          ],
+          [
+            7,
+            3,
+            "I",
+            false
+          ],
+          [
+            8,
+            3,
+            "V",
+            false
+          ],
+          [
+            11,
+            3,
+            "Y",
+            false
+          ]
+        ],
+        [
+          [
+            7,
+            0,
+            "G",
+            false
+          ],
+          [
+            8,
+            0,
+            "I",
+            false
+          ],
+          [
+            10,
+            0,
+            "L",
+            false
+          ],
+          [
+            11,
+            0,
+            "Y",
+            false
+          ]
+        ],
+        [
+          [
+            6,
+            3,
+            "V",
+            false
+          ],
+          [
+            7,
+            3,
+            "I",
+            false
+          ],
+          [
+            8,
+            3,
+            "L",
+            false
+          ],
+          [
+            11,
+            3,
+            "Y",
+            false
+          ]
+        ],
+        [
+          [
+            8,
+            1,
+            "V",
+            false
+          ],
+          [
+            10,
+            1,
+            "R",
+            false
+          ],
+          [
+            11,
+            1,
+            "I",
+            false
+          ],
+          [
+            12,
+            1,
+            "L",
+            false
+          ],
+          [
+            13,
+            1,
+            "Y",
+            false
+          ]
+        ],
+        [
+          [
+            7,
+            0,
+            "V",
+            false
+          ],
+          [
+            8,
+            0,
+            "I",
+            false
+          ],
+          [
+            10,
+            0,
+            "L",
+            false
+          ]
+        ],
+        [
+          [
+            0,
+            5,
+            "G",
+            false
+          ],
+          [
+            0,
+            6,
+            "Y",
+            false
+          ],
+          [
+            0,
+            7,
+            "R",
+            false
+          ],
+          [
+            0,
+            8,
+            "I",
+            false
+          ]
+        ]
+      ],
+      "identity": "5a13a1c26ffc9ec143c5f14b5f84c96650ee7a60544098e4beacff4e450ab12d"
+    },
+    {
+      "cluster": 39,
+      "game": 0,
+      "trace": "C:\\GitHub\\scrabble\\ai-vault-scrabble\\AI_Vault\\experiments\\M1126_control_cluster39_game0.trace.jsonl",
+      "previous_decision": 0,
+      "current_decision": 2,
+      "truth_decision": 3,
+      "phase": "early",
+      "previous_view": {
+        "actor_seat": 0,
+        "bag_count": 86,
+        "board": [
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          "..............."
+        ],
+        "consecutive_zeros": 0,
+        "opponent_rack_size": 7,
+        "rack": "IIKOQSU",
+        "remaining_ms": 60000,
+        "scores": [
+          0,
+          0
+        ],
+        "unseen": {
+          "?": 2,
+          "A": 9,
+          "B": 2,
+          "C": 2,
+          "D": 4,
+          "E": 12,
+          "F": 2,
+          "G": 3,
+          "H": 2,
+          "I": 7,
+          "J": 1,
+          "L": 4,
+          "M": 2,
+          "N": 6,
+          "O": 7,
+          "P": 2,
+          "R": 6,
+          "S": 3,
+          "T": 6,
+          "U": 3,
+          "V": 2,
+          "W": 2,
+          "X": 1,
+          "Y": 2,
+          "Z": 1
+        }
+      },
+      "previous_action": {
+        "col": 7,
+        "direction": "V",
+        "kind": "play",
+        "notation": "H6 OIK",
+        "placements": [
+          {
+            "col": 7,
+            "is_blank": false,
+            "letter": "O",
+            "row": 5
+          },
+          {
+            "col": 7,
+            "is_blank": false,
+            "letter": "I",
+            "row": 6
+          },
+          {
+            "col": 7,
+            "is_blank": false,
+            "letter": "K",
+            "row": 7
+          }
+        ],
+        "row": 5
+      },
+      "current_view": {
+        "actor_seat": 0,
+        "bag_count": 78,
+        "board": [
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          ".......OBJETS..",
+          ".......I.......",
+          ".......K.......",
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          "..............."
+        ],
+        "consecutive_zeros": 0,
+        "opponent_rack_size": 7,
+        "rack": "ADIQRSU",
+        "remaining_ms": 58153.347158,
+        "scores": [
+          14,
+          31
+        ],
+        "unseen": {
+          "?": 2,
+          "A": 8,
+          "B": 1,
+          "C": 2,
+          "D": 3,
+          "E": 11,
+          "F": 2,
+          "G": 3,
+          "H": 2,
+          "I": 7,
+          "L": 4,
+          "M": 2,
+          "N": 6,
+          "O": 7,
+          "P": 2,
+          "R": 5,
+          "S": 2,
+          "T": 5,
+          "U": 3,
+          "V": 2,
+          "W": 2,
+          "X": 1,
+          "Y": 2,
+          "Z": 1
+        }
+      },
+      "observed_action": {
+        "col": 7,
+        "direction": "H",
+        "kind": "play",
+        "notation": "6H .BJETS",
+        "placements": [
+          {
+            "col": 8,
+            "is_blank": false,
+            "letter": "B",
+            "row": 5
+          },
+          {
+            "col": 9,
+            "is_blank": false,
+            "letter": "J",
+            "row": 5
+          },
+          {
+            "col": 10,
+            "is_blank": false,
+            "letter": "E",
+            "row": 5
+          },
+          {
+            "col": 11,
+            "is_blank": false,
+            "letter": "T",
+            "row": 5
+          },
+          {
+            "col": 12,
+            "is_blank": false,
+            "letter": "S",
+            "row": 5
+          }
+        ],
+        "row": 5
+      },
+      "current_action": {
+        "col": 10,
+        "direction": "V",
+        "kind": "play",
+        "notation": "K4 QU.RIDAS",
+        "placements": [
+          {
+            "col": 10,
+            "is_blank": false,
+            "letter": "Q",
+            "row": 3
+          },
+          {
+            "col": 10,
+            "is_blank": false,
+            "letter": "U",
+            "row": 4
+          },
+          {
+            "col": 10,
+            "is_blank": false,
+            "letter": "R",
+            "row": 6
+          },
+          {
+            "col": 10,
+            "is_blank": false,
+            "letter": "I",
+            "row": 7
+          },
+          {
+            "col": 10,
+            "is_blank": false,
+            "letter": "D",
+            "row": 8
+          },
+          {
+            "col": 10,
+            "is_blank": false,
+            "letter": "A",
+            "row": 9
+          },
+          {
+            "col": 10,
+            "is_blank": false,
+            "letter": "S",
+            "row": 10
+          }
+        ],
+        "row": 3
+      },
+      "root_keys": [
+        [
+          [
+            3,
+            10,
+            "Q",
+            false
+          ],
+          [
+            4,
+            10,
+            "U",
+            false
+          ],
+          [
+            6,
+            10,
+            "R",
+            false
+          ],
+          [
+            7,
+            10,
+            "I",
+            false
+          ],
+          [
+            8,
+            10,
+            "D",
+            false
+          ],
+          [
+            9,
+            10,
+            "A",
+            false
+          ],
+          [
+            10,
+            10,
+            "S",
+            false
+          ]
+        ],
+        [
+          [
+            0,
+            11,
+            "D",
+            false
+          ],
+          [
+            1,
+            11,
+            "I",
+            false
+          ],
+          [
+            2,
+            11,
+            "Q",
+            false
+          ],
+          [
+            3,
+            11,
+            "U",
+            false
+          ],
+          [
+            4,
+            11,
+            "A",
+            false
+          ]
+        ],
+        [
+          [
+            1,
+            12,
+            "Q",
+            false
+          ],
+          [
+            2,
+            12,
+            "U",
+            false
+          ],
+          [
+            3,
+            12,
+            "I",
+            false
+          ],
+          [
+            4,
+            12,
+            "D",
+            false
+          ]
+        ],
+        [
+          [
+            3,
+            10,
+            "Q",
+            false
+          ],
+          [
+            4,
+            10,
+            "U",
+            false
+          ],
+          [
+            6,
+            10,
+            "R",
+            false
+          ],
+          [
+            7,
+            10,
+            "I",
+            false
+          ],
+          [
+            8,
+            10,
+            "D",
+            false
+          ],
+          [
+            9,
+            10,
+            "A",
+            false
+          ]
+        ],
+        [
+          [
+            1,
+            10,
+            "Q",
+            false
+          ],
+          [
+            2,
+            10,
+            "U",
+            false
+          ],
+          [
+            3,
+            10,
+            "I",
+            false
+          ],
+          [
+            4,
+            10,
+            "R",
+            false
+          ],
+          [
+            6,
+            10,
+            "D",
+            false
+          ]
+        ],
+        [
+          [
+            1,
+            12,
+            "Q",
+            false
+          ],
+          [
+            2,
+            12,
+            "U",
+            false
+          ],
+          [
+            3,
+            12,
+            "A",
+            false
+          ],
+          [
+            4,
+            12,
+            "D",
+            false
+          ]
+        ]
+      ],
+      "identity": "a309b729314467ecc8bb83ae62881dc2cf96d66c3041a099b1f6cfba23940772"
+    },
+    {
+      "cluster": 39,
+      "game": 0,
+      "trace": "C:\\GitHub\\scrabble\\ai-vault-scrabble\\AI_Vault\\experiments\\M1126_control_cluster39_game0.trace.jsonl",
+      "previous_decision": 6,
+      "current_decision": 8,
+      "truth_decision": 9,
+      "phase": "middle",
+      "previous_view": {
+        "actor_seat": 0,
+        "bag_count": 58,
+        "board": [
+          "...............",
+          "...............",
+          "...............",
+          ".........EQUITY",
+          "..........U....",
+          ".......OBJETS..",
+          ".......I.AR....",
+          ".......K.WIZENS",
+          ".........AD....",
+          ".........NA....",
+          "..........S....",
+          "...............",
+          "...............",
+          "...............",
+          "..............."
+        ],
+        "consecutive_zeros": 0,
+        "opponent_rack_size": 7,
+        "rack": "AEEPRST",
+        "remaining_ms": 57845.533777,
+        "scores": [
+          162,
+          159
+        ],
+        "unseen": {
+          "?": 2,
+          "A": 5,
+          "B": 1,
+          "C": 2,
+          "D": 3,
+          "E": 7,
+          "F": 2,
+          "G": 3,
+          "H": 2,
+          "I": 6,
+          "L": 4,
+          "M": 2,
+          "N": 4,
+          "O": 7,
+          "P": 1,
+          "R": 4,
+          "T": 3,
+          "U": 2,
+          "V": 2,
+          "W": 1,
+          "X": 1,
+          "Y": 1
+        }
+      },
+      "previous_action": {
+        "col": 1,
+        "direction": "H",
+        "kind": "play",
+        "notation": "9B EPATERS",
+        "placements": [
+          {
+            "col": 1,
+            "is_blank": false,
+            "letter": "E",
+            "row": 8
+          },
+          {
+            "col": 2,
+            "is_blank": false,
+            "letter": "P",
+            "row": 8
+          },
+          {
+            "col": 3,
+            "is_blank": false,
+            "letter": "A",
+            "row": 8
+          },
+          {
+            "col": 4,
+            "is_blank": false,
+            "letter": "T",
+            "row": 8
+          },
+          {
+            "col": 5,
+            "is_blank": false,
+            "letter": "E",
+            "row": 8
+          },
+          {
+            "col": 6,
+            "is_blank": false,
+            "letter": "R",
+            "row": 8
+          },
+          {
+            "col": 7,
+            "is_blank": false,
+            "letter": "S",
+            "row": 8
+          }
+        ],
+        "row": 8
+      },
+      "current_view": {
+        "actor_seat": 0,
+        "bag_count": 44,
+        "board": [
+          "...............",
+          "...............",
+          "...............",
+          ".........EQUITY",
+          "....E.....U....",
+          "....N..OBJETS..",
+          "....T..I.AR....",
+          "....I..K.WIZENS",
+          ".EPATERS.AD....",
+          "....L....NA....",
+          "....E.....S....",
+          "....D..........",
+          "...............",
+          "...............",
+          "..............."
+        ],
+        "consecutive_zeros": 0,
+        "opponent_rack_size": 7,
+        "rack": "CEILOOR",
+        "remaining_ms": 57667.775162,
+        "scores": [
+          233,
+          245
+        ],
+        "unseen": {
+          "?": 2,
+          "A": 5,
+          "B": 1,
+          "C": 1,
+          "D": 2,
+          "E": 4,
+          "F": 2,
+          "G": 3,
+          "H": 2,
+          "I": 4,
+          "L": 2,
+          "M": 2,
+          "N": 3,
+          "O": 5,
+          "P": 1,
+          "R": 3,
+          "T": 2,
+          "U": 2,
+          "V": 2,
+          "W": 1,
+          "X": 1,
+          "Y": 1
+        }
+      },
+      "observed_action": {
+        "col": 4,
+        "direction": "V",
+        "kind": "play",
+        "notation": "E5 ENTI.LED",
+        "placements": [
+          {
+            "col": 4,
+            "is_blank": false,
+            "letter": "E",
+            "row": 4
+          },
+          {
+            "col": 4,
+            "is_blank": false,
+            "letter": "N",
+            "row": 5
+          },
+          {
+            "col": 4,
+            "is_blank": false,
+            "letter": "T",
+            "row": 6
+          },
+          {
+            "col": 4,
+            "is_blank": false,
+            "letter": "I",
+            "row": 7
+          },
+          {
+            "col": 4,
+            "is_blank": false,
+            "letter": "L",
+            "row": 9
+          },
+          {
+            "col": 4,
+            "is_blank": false,
+            "letter": "E",
+            "row": 10
+          },
+          {
+            "col": 4,
+            "is_blank": false,
+            "letter": "D",
+            "row": 11
+          }
+        ],
+        "row": 4
+      },
+      "current_action": {
+        "col": 14,
+        "direction": "V",
+        "kind": "play",
+        "notation": "O1 COR.",
+        "placements": [
+          {
+            "col": 14,
+            "is_blank": false,
+            "letter": "C",
+            "row": 0
+          },
+          {
+            "col": 14,
+            "is_blank": false,
+            "letter": "O",
+            "row": 1
+          },
+          {
+            "col": 14,
+            "is_blank": false,
+            "letter": "R",
+            "row": 2
+          }
+        ],
+        "row": 0
+      },
+      "root_keys": [
+        [
+          [
+            0,
+            14,
+            "O",
+            false
+          ],
+          [
+            1,
+            14,
+            "I",
+            false
+          ],
+          [
+            2,
+            14,
+            "L",
+            false
+          ]
+        ],
+        [
+          [
+            7,
+            0,
+            "C",
+            false
+          ],
+          [
+            7,
+            1,
+            "O",
+            false
+          ],
+          [
+            7,
+            2,
+            "O",
+            false
+          ]
+        ],
+        [
+          [
+            0,
+            14,
+            "C",
+            false
+          ],
+          [
+            1,
+            14,
+            "O",
+            false
+          ],
+          [
+            2,
+            14,
+            "L",
+            false
+          ]
+        ],
+        [
+          [
+            0,
+            14,
+            "C",
+            false
+          ],
+          [
+            1,
+            14,
+            "L",
+            false
+          ],
+          [
+            2,
+            14,
+            "O",
+            false
+          ]
+        ],
+        [
+          [
+            0,
+            14,
+            "C",
+            false
+          ],
+          [
+            1,
+            14,
+            "O",
+            false
+          ],
+          [
+            2,
+            14,
+            "R",
+            false
+          ]
+        ],
+        [
+          [
+            11,
+            3,
+            "O",
+            false
+          ],
+          [
+            12,
+            3,
+            "L",
+            false
+          ],
+          [
+            13,
+            3,
+            "I",
+            false
+          ],
+          [
+            14,
+            3,
+            "O",
+            false
+          ]
+        ]
+      ],
+      "identity": "007937ed80f0e00933d0b2f26167388ad4f7ec6b50ae6696c5e316631376d05f"
+    },
+    {
+      "cluster": 40,
+      "game": 0,
+      "trace": "C:\\GitHub\\scrabble\\ai-vault-scrabble\\AI_Vault\\experiments\\M1126_control_cluster40_game0.trace.jsonl",
+      "previous_decision": 0,
+      "current_decision": 2,
+      "truth_decision": 3,
+      "phase": "early",
+      "previous_view": {
+        "actor_seat": 0,
+        "bag_count": 86,
+        "board": [
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          "..............."
+        ],
+        "consecutive_zeros": 0,
+        "opponent_rack_size": 7,
+        "rack": "DHIJLLN",
+        "remaining_ms": 60000,
+        "scores": [
+          0,
+          0
+        ],
+        "unseen": {
+          "?": 2,
+          "A": 9,
+          "B": 2,
+          "C": 2,
+          "D": 3,
+          "E": 12,
+          "F": 2,
+          "G": 3,
+          "H": 1,
+          "I": 8,
+          "K": 1,
+          "L": 2,
+          "M": 2,
+          "N": 5,
+          "O": 8,
+          "P": 2,
+          "Q": 1,
+          "R": 6,
+          "S": 4,
+          "T": 6,
+          "U": 4,
+          "V": 2,
+          "W": 2,
+          "X": 1,
+          "Y": 2,
+          "Z": 1
+        }
+      },
+      "previous_action": {
+        "col": 6,
+        "direction": "H",
+        "kind": "play",
+        "notation": "8G JILL",
+        "placements": [
+          {
+            "col": 6,
+            "is_blank": false,
+            "letter": "J",
+            "row": 7
+          },
+          {
+            "col": 7,
+            "is_blank": false,
+            "letter": "I",
+            "row": 7
+          },
+          {
+            "col": 8,
+            "is_blank": false,
+            "letter": "L",
+            "row": 7
+          },
+          {
+            "col": 9,
+            "is_blank": false,
+            "letter": "L",
+            "row": 7
+          }
+        ],
+        "row": 7
+      },
+      "current_view": {
+        "actor_seat": 0,
+        "bag_count": 75,
+        "board": [
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          "..........V....",
+          "..........I....",
+          "......JILLS....",
+          "..........i....",
+          "..........B....",
+          "..........L....",
+          "..........e....",
+          "...............",
+          "...............",
+          "..............."
+        ],
+        "consecutive_zeros": 0,
+        "opponent_rack_size": 7,
+        "rack": "DEEHINR",
+        "remaining_ms": 58157.283219,
+        "scores": [
+          22,
+          82
+        ],
+        "unseen": {
+          "A": 9,
+          "B": 1,
+          "C": 2,
+          "D": 3,
+          "E": 10,
+          "F": 2,
+          "G": 3,
+          "H": 1,
+          "I": 6,
+          "K": 1,
+          "L": 1,
+          "M": 2,
+          "N": 5,
+          "O": 8,
+          "P": 2,
+          "Q": 1,
+          "R": 5,
+          "S": 3,
+          "T": 6,
+          "U": 4,
+          "V": 1,
+          "W": 2,
+          "X": 1,
+          "Y": 2,
+          "Z": 1
+        }
+      },
+      "observed_action": {
+        "col": 10,
+        "direction": "V",
+        "kind": "play",
+        "notation": "K6 VISiBLe",
+        "placements": [
+          {
+            "col": 10,
+            "is_blank": false,
+            "letter": "V",
+            "row": 5
+          },
+          {
+            "col": 10,
+            "is_blank": false,
+            "letter": "I",
+            "row": 6
+          },
+          {
+            "col": 10,
+            "is_blank": false,
+            "letter": "S",
+            "row": 7
+          },
+          {
+            "col": 10,
+            "is_blank": true,
+            "letter": "I",
+            "row": 8
+          },
+          {
+            "col": 10,
+            "is_blank": false,
+            "letter": "B",
+            "row": 9
+          },
+          {
+            "col": 10,
+            "is_blank": false,
+            "letter": "L",
+            "row": 10
+          },
+          {
+            "col": 10,
+            "is_blank": true,
+            "letter": "E",
+            "row": 11
+          }
+        ],
+        "row": 5
+      },
+      "current_action": {
+        "col": 11,
+        "direction": "V",
+        "kind": "play",
+        "notation": "L12 HIED",
+        "placements": [
+          {
+            "col": 11,
+            "is_blank": false,
+            "letter": "H",
+            "row": 11
+          },
+          {
+            "col": 11,
+            "is_blank": false,
+            "letter": "I",
+            "row": 12
+          },
+          {
+            "col": 11,
+            "is_blank": false,
+            "letter": "E",
+            "row": 13
+          },
+          {
+            "col": 11,
+            "is_blank": false,
+            "letter": "D",
+            "row": 14
+          }
+        ],
+        "row": 11
+      },
+      "root_keys": [
+        [
+          [
+            3,
+            10,
+            "I",
+            false
+          ],
+          [
+            4,
+            10,
+            "N",
+            false
+          ]
+        ],
+        [
+          [
+            11,
+            11,
+            "H",
+            false
+          ],
+          [
+            12,
+            11,
+            "I",
+            false
+          ],
+          [
+            13,
+            11,
+            "E",
+            false
+          ],
+          [
+            14,
+            11,
+            "D",
+            false
+          ]
+        ],
+        [
+          [
+            11,
+            11,
+            "H",
+            false
+          ],
+          [
+            12,
+            11,
+            "E",
+            false
+          ]
+        ],
+        [
+          [
+            11,
+            11,
+            "H",
+            false
+          ],
+          [
+            12,
+            11,
+            "I",
+            false
+          ],
+          [
+            13,
+            11,
+            "D",
+            false
+          ],
+          [
+            14,
+            11,
+            "E",
+            false
+          ]
+        ],
+        [
+          [
+            11,
+            11,
+            "H",
+            false
+          ],
+          [
+            12,
+            11,
+            "E",
+            false
+          ],
+          [
+            13,
+            11,
+            "R",
+            false
+          ],
+          [
+            14,
+            11,
+            "D",
+            false
+          ]
+        ],
+        [
+          [
+            3,
+            10,
+            "D",
+            false
+          ],
+          [
+            4,
+            10,
+            "I",
+            false
+          ]
+        ]
+      ],
+      "identity": "26c74146b69c1adc37dacaee8392a1836dcee8cac93067b31285f72fdd546b79"
+    },
+    {
+      "cluster": 40,
+      "game": 0,
+      "trace": "C:\\GitHub\\scrabble\\ai-vault-scrabble\\AI_Vault\\experiments\\M1126_control_cluster40_game0.trace.jsonl",
+      "previous_decision": 8,
+      "current_decision": 10,
+      "truth_decision": 11,
+      "phase": "middle",
+      "previous_view": {
+        "actor_seat": 0,
+        "bag_count": 56,
+        "board": [
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          "..........V....",
+          "..........I....",
+          "......JILLS....",
+          "..........i....",
+          "..........B....",
+          "..........L....",
+          ".........HeH...",
+          ".....P.TWA.I...",
+          "....CAF..D.E...",
+          ".....YEAREND..."
+        ],
+        "consecutive_zeros": 0,
+        "opponent_rack_size": 7,
+        "rack": "DENOTUU",
+        "remaining_ms": 58024.736133,
+        "scores": [
+          113,
+          119
+        ],
+        "unseen": {
+          "A": 6,
+          "B": 1,
+          "C": 1,
+          "D": 1,
+          "E": 8,
+          "F": 1,
+          "G": 3,
+          "I": 6,
+          "K": 1,
+          "L": 1,
+          "M": 2,
+          "N": 4,
+          "O": 7,
+          "P": 1,
+          "Q": 1,
+          "R": 5,
+          "S": 3,
+          "T": 4,
+          "U": 2,
+          "V": 1,
+          "W": 1,
+          "X": 1,
+          "Y": 1,
+          "Z": 1
+        }
+      },
+      "previous_action": {
+        "col": 6,
+        "direction": "H",
+        "kind": "play",
+        "notation": "6G UNDE.OUT",
+        "placements": [
+          {
+            "col": 6,
+            "is_blank": false,
+            "letter": "U",
+            "row": 5
+          },
+          {
+            "col": 7,
+            "is_blank": false,
+            "letter": "N",
+            "row": 5
+          },
+          {
+            "col": 8,
+            "is_blank": false,
+            "letter": "D",
+            "row": 5
+          },
+          {
+            "col": 9,
+            "is_blank": false,
+            "letter": "E",
+            "row": 5
+          },
+          {
+            "col": 11,
+            "is_blank": false,
+            "letter": "O",
+            "row": 5
+          },
+          {
+            "col": 12,
+            "is_blank": false,
+            "letter": "U",
+            "row": 5
+          },
+          {
+            "col": 13,
+            "is_blank": false,
+            "letter": "T",
+            "row": 5
+          }
+        ],
+        "row": 5
+      },
+      "current_view": {
+        "actor_seat": 0,
+        "bag_count": 42,
+        "board": [
+          "...............",
+          "...............",
+          ".............G.",
+          ".............I.",
+          ".............T.",
+          "......UNDEVOUT.",
+          "..........I..E.",
+          "......JILLS..R.",
+          "..........i..N.",
+          "..........B..S.",
+          "..........L....",
+          ".........HeH...",
+          ".....P.TWA.I...",
+          "....CAF..D.E...",
+          ".....YEAREND..."
+        ],
+        "consecutive_zeros": 0,
+        "opponent_rack_size": 7,
+        "rack": "AEOOORY",
+        "remaining_ms": 57978.129358,
+        "scores": [
+          179,
+          180
+        ],
+        "unseen": {
+          "A": 5,
+          "B": 1,
+          "C": 1,
+          "D": 1,
+          "E": 6,
+          "F": 1,
+          "G": 2,
+          "I": 5,
+          "K": 1,
+          "L": 1,
+          "M": 2,
+          "N": 3,
+          "O": 4,
+          "P": 1,
+          "Q": 1,
+          "R": 3,
+          "S": 2,
+          "T": 3,
+          "U": 2,
+          "V": 1,
+          "W": 1,
+          "X": 1,
+          "Z": 1
+        }
+      },
+      "observed_action": {
+        "col": 13,
+        "direction": "V",
+        "kind": "play",
+        "notation": "N3 GIT.ERNS",
+        "placements": [
+          {
+            "col": 13,
+            "is_blank": false,
+            "letter": "G",
+            "row": 2
+          },
+          {
+            "col": 13,
+            "is_blank": false,
+            "letter": "I",
+            "row": 3
+          },
+          {
+            "col": 13,
+            "is_blank": false,
+            "letter": "T",
+            "row": 4
+          },
+          {
+            "col": 13,
+            "is_blank": false,
+            "letter": "E",
+            "row": 6
+          },
+          {
+            "col": 13,
+            "is_blank": false,
+            "letter": "R",
+            "row": 7
+          },
+          {
+            "col": 13,
+            "is_blank": false,
+            "letter": "N",
+            "row": 8
+          },
+          {
+            "col": 13,
+            "is_blank": false,
+            "letter": "S",
+            "row": 9
+          }
+        ],
+        "row": 2
+      },
+      "current_action": {
+        "col": 11,
+        "direction": "H",
+        "kind": "play",
+        "notation": "3L YO.A",
+        "placements": [
+          {
+            "col": 11,
+            "is_blank": false,
+            "letter": "Y",
+            "row": 2
+          },
+          {
+            "col": 12,
+            "is_blank": false,
+            "letter": "O",
+            "row": 2
+          },
+          {
+            "col": 14,
+            "is_blank": false,
+            "letter": "A",
+            "row": 2
+          }
+        ],
+        "row": 2
+      },
+      "root_keys": [
+        [
+          [
+            2,
+            11,
+            "Y",
+            false
+          ],
+          [
+            2,
+            12,
+            "O",
+            false
+          ],
+          [
+            2,
+            14,
+            "A",
+            false
+          ]
+        ],
+        [
+          [
+            3,
+            10,
+            "O",
+            false
+          ],
+          [
+            3,
+            11,
+            "O",
+            false
+          ],
+          [
+            3,
+            12,
+            "R",
+            false
+          ],
+          [
+            3,
+            14,
+            "E",
+            false
+          ]
+        ],
+        [
+          [
+            8,
+            4,
+            "R",
+            false
+          ],
+          [
+            8,
+            5,
+            "O",
+            false
+          ],
+          [
+            8,
+            6,
+            "O",
+            false
+          ]
+        ],
+        [
+          [
+            9,
+            9,
+            "O",
+            false
+          ],
+          [
+            9,
+            11,
+            "O",
+            false
+          ],
+          [
+            9,
+            12,
+            "E",
+            false
+          ]
+        ],
+        [
+          [
+            8,
+            3,
+            "A",
+            false
+          ],
+          [
+            8,
+            4,
+            "E",
+            false
+          ],
+          [
+            8,
+            5,
+            "R",
+            false
+          ],
+          [
+            8,
+            6,
+            "O",
+            false
+          ]
+        ],
+        [
+          [
+            0,
+            14,
+            "R",
+            false
+          ],
+          [
+            1,
+            14,
+            "O",
+            false
+          ],
+          [
+            2,
+            14,
+            "O",
+            false
+          ]
+        ]
+      ],
+      "identity": "dec7d3bcf4e0264ab82723c868513cca8ecc5617ae83a809e30614a547992ec0"
+    }
+  ]
+}

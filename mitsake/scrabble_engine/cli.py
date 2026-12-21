@@ -202,7 +202,7 @@ def _dispatch(args: argparse.Namespace) -> int:
             payload["decision_budget_ms"] = args.decision_budget_ms
             payload["decision_deadline_overrun_ms"] = agent.last_stats.decision_deadline_overrun_ms
             payload["rollout_depth_used"] = agent.last_stats.rollout_depth_used
-            payload["completed_trials"] = agent.last_stats.simulations
+            payload["completed_trials"] = agent.last_stats.completed_trials
         print(json.dumps(payload, indent=2))
         return 0
     if args.command == "play":

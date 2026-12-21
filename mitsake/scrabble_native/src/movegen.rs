@@ -1396,6 +1396,7 @@ fn set_lane_anchor(indexes: &mut Vec<usize>, index: usize, present: bool) {
 }
 
 thread_local! {
+    static PARALLEL_INNER_BEST_MOVEGEN_ENABLED: Cell<bool> = const { Cell::new(false) };
     static MOVEGEN_CONTEXT_CACHE_ENABLED: Cell<bool> = const { Cell::new(false) };
     static MOVEGEN_CONTEXT_CACHE: RefCell<HashMap<[u8; CELLS], MovegenBoardContext>> = RefCell::new(HashMap::new());
     static MOVEGEN_CONTEXTS_BUILT: Cell<u32> = const { Cell::new(0) };
@@ -1540,6 +1541,19 @@ impl MovegenDeadlineGuard {
     pub fn was_interrupted(&self) -> bool {
         MOVEGEN_DEADLINE_INTERRUPTED.with(Cell::get)
     }
+
+    pub fn current_deadline() -> Option<Instant> {
+        MOVEGEN_DEADLINE.with(Cell::get)
+    }
+
+    pub fn mark_current_interrupted() {
+        MOVEGEN_DEADLINE_INTERRUPTED.with(|interrupted| interrupted.set(true));
+    }
+
+    pub fn deadline_expired_current() -> bool {
+        MOVEGEN_DEADLINE.with(Cell::get).is_some() && movegen_deadline_expired()
+    }
+
 }
 
 impl Drop for MovegenDeadlineGuard {
@@ -1597,6 +1611,26 @@ impl MovegenContextCacheGuard {
 }
 
 impl Drop for MovegenContextCacheGuard {
+    fn drop(&mut self) {
+        MOVEGEN_CONTEXT_CACHE_ENABLED.with(|flag| flag.set(false));
+        MOVEGEN_CONTEXT_CACHE.with(|cache| cache.borrow_mut().clear());
+    }
+}
+
+/// Enables the per-thread movegen board context cache for one parallel worker batch.
+pub struct WorkerMovegenCacheScope;
+
+impl WorkerMovegenCacheScope {
+    pub fn enable() -> Self {
+        MOVEGEN_CONTEXT_CACHE.with(|cache| cache.borrow_mut().clear());
+        MOVEGEN_CONTEXTS_BUILT.with(|count| count.set(0));
+        MOVEGEN_CONTEXTS_REUSED.with(|count| count.set(0));
+        MOVEGEN_CONTEXT_CACHE_ENABLED.with(|flag| flag.set(true));
+        Self
+    }
+}
+
+impl Drop for WorkerMovegenCacheScope {
     fn drop(&mut self) {
         MOVEGEN_CONTEXT_CACHE_ENABLED.with(|flag| flag.set(false));
         MOVEGEN_CONTEXT_CACHE.with(|cache| cache.borrow_mut().clear());
@@ -2623,12 +2657,163 @@ mod maxscore_profile_tests {
     }
 }
 
+pub fn set_parallel_inner_best_movegen(enabled: bool) {
+    PARALLEL_INNER_BEST_MOVEGEN_ENABLED.with(|flag| flag.set(enabled));
+}
+
+fn best_play_scan_acc(rack_counts: &[i32; 27]) -> ScanAcc {
+    ScanAcc {
+        running_max: 0,
+        running_count: 0,
+        seen: std::collections::HashSet::new(),
+        best: None,
+        track_best: true,
+        track_all: false,
+        track_equity: false,
+        track_softmax: false,
+        softmax_compact_dedup: false,
+        softmax_temperature: 1.0,
+        softmax_max: f64::NEG_INFINITY,
+        softmax_sum: 0.0,
+        softmax_observed_value: None,
+        softmax_observed_key: 0,
+        softmax_seen: std::collections::HashSet::new(),
+        softmax_sample_rng: None,
+        softmax_sampled: None,
+        best_equity: 0.0,
+        orig_counts: *rack_counts,
+        topk: Vec::new(),
+        topk_k: 0,
+        topk_by_score: false,
+        all: Vec::new(),
+        track_bingo_patterns: false,
+        bingo_patterns: std::collections::BTreeSet::new(),
+    }
+}
+
+fn merge_lane_best(into: &mut BestPlayResult, lane: BestPlayResult) {
+    into.count = into.count.saturating_add(lane.count);
+    match (into.best.take(), lane.best) {
+        (None, None) => {}
+        (Some(a), None) => into.best = Some(a),
+        (None, Some(b)) => into.best = Some(b),
+        (Some(a), Some(b)) => {
+            if beats_incumbent(&b, &a) {
+                into.best = Some(b);
+            } else {
+                into.best = Some(a);
+            }
+        }
+    }
+}
+
+const PARALLEL_INNER_BEST_WORKERS: usize = 4;
+
+pub fn generate_plays_best_with_context_parallel(
+    board: &[u8; CELLS],
+    rack_counts: &[i32; 27],
+    cross_masks: &[u32],
+    trie: &Trie,
+    context: &MovegenBoardContext,
+) -> BestPlayResult {
+    debug_assert_eq!(
+        &context.board, board,
+        "movegen context used with a changed board"
+    );
+    if context.anchor_set.is_empty() {
+        return BestPlayResult {
+            best: None,
+            count: 0,
+        };
+    }
+    let mut lanes: Vec<(usize, bool, usize, Vec<usize>)> = Vec::new();
+    let mut lane_index = 0usize;
+    for horizontal in [true, false] {
+        for fixed in 0..BOARD_SIZE {
+            let anchor_indexes = context.lane_anchor_indexes(horizontal, fixed);
+            if anchor_indexes.is_empty() {
+                continue;
+            }
+            lanes.push((lane_index, horizontal, fixed, anchor_indexes.to_vec()));
+            lane_index += 1;
+        }
+    }
+    let worker_count = PARALLEL_INNER_BEST_WORKERS
+        .max(1)
+        .min(lanes.len().max(1));
+    let deadline = MovegenDeadlineGuard::current_deadline();
+    let lane_results = thread::scope(|scope| {
+        let mut handles = Vec::with_capacity(worker_count);
+        for worker in 0..worker_count {
+            let worker_lanes = lanes.clone();
+            handles.push(scope.spawn(move || {
+                let deadline_guard = MovegenDeadlineGuard::new(deadline);
+                let mut local = Vec::new();
+                for (lane_index, horizontal, fixed, anchor_indexes) in worker_lanes {
+                    if lane_index % worker_count != worker {
+                        continue;
+                    }
+                    if deadline_guard.was_interrupted() {
+                        break;
+                    }
+                    let mut acc = best_play_scan_acc(rack_counts);
+                    let mut counts = *rack_counts;
+                    scan_line(
+                        board,
+                        trie,
+                        &mut counts,
+                        &context.anchor_set,
+                        horizontal,
+                        fixed,
+                        &anchor_indexes,
+                        &mut acc,
+                        cross_masks,
+                        None,
+                    );
+                    local.push((
+                        lane_index,
+                        BestPlayResult {
+                            best: acc.best,
+                            count: acc.running_count,
+                        },
+                    ));
+                }
+                (local, deadline_guard.was_interrupted())
+            }));
+        }
+        let mut combined = Vec::new();
+        let mut interrupted = false;
+        for handle in handles {
+            let (results, worker_interrupted) = handle
+                .join()
+                .expect("parallel inner best movegen worker panicked");
+            combined.extend(results);
+            interrupted |= worker_interrupted;
+        }
+        (combined, interrupted)
+    });
+    let (mut lane_results, interrupted) = lane_results;
+    if interrupted {
+        MovegenDeadlineGuard::mark_current_interrupted();
+    }
+    lane_results.sort_by_key(|(lane_index, _)| *lane_index);
+    let mut merged = BestPlayResult {
+        best: None,
+        count: 0,
+    };
+    for (_, lane_best) in lane_results {
+        merge_lane_best(&mut merged, lane_best);
+    }
+    merged
+}
+
 pub fn generate_plays_best(
     board: &[u8; CELLS],
     rack_counts: &[i32; 27],
     cross_masks: &[u32],
     trie: &Trie,
 ) -> BestPlayResult {
+    let parallel_inner = PARALLEL_INNER_BEST_MOVEGEN_ENABLED.with(Cell::get);
     let cached = MOVEGEN_CONTEXT_CACHE_ENABLED.with(Cell::get);
     if cached {
         MOVEGEN_CONTEXT_CACHE.with(|cache| {
@@ -2642,11 +2827,27 @@ pub fn generate_plays_best(
                 MOVEGEN_CONTEXTS_BUILT.with(|count| count.set(count.get().saturating_add(1)));
                 cache.get(board).expect("inserted movegen context")
             };
-            generate_plays_best_with_context(board, rack_counts, cross_masks, trie, context)
+            if parallel_inner {
+                generate_plays_best_with_context_parallel(
+                    board, rack_counts, cross_masks, trie, context,
+                )
+            } else {
+                generate_plays_best_with_context(board, rack_counts, cross_masks, trie, context)
+            }
         })
     } else {
         let context = MovegenBoardContext::new(board);
-        generate_plays_best_with_context(board, rack_counts, cross_masks, trie, &context)
+        if parallel_inner {
+            generate_plays_best_with_context_parallel(
+                board,
+                rack_counts,
+                cross_masks,
+                trie,
+                &context,
+            )
+        } else {
+            generate_plays_best_with_context(board, rack_counts, cross_masks, trie, &context)
+        }
     }
 }
 
@@ -2655,7 +2856,7 @@ mod movegen_context_tests {
     use super::{
         cache_child_context_after_placements, generate_plays_all, generate_plays_all_parallel,
         generate_plays_best, generate_plays_best_static_equity, generate_plays_best_with_context,
-        generate_plays_max_score,
+        generate_plays_max_score, set_parallel_inner_best_movegen,
         MovegenBoardContext, MovegenContextCacheGuard, MovegenDeadlineGuard,
         MOVEGEN_TEST_VISIT_BUDGET, MOVEGEN_TEST_VISIT_COUNT,
     };
@@ -2730,6 +2931,7 @@ mod movegen_context_tests {
                 .as_ref()
                 .map(|p| (&p.placements, p.horizontal, p.score))
         );
+
     }
 
     #[test]
@@ -3282,6 +3484,45 @@ mod movegen_context_tests {
             }
         }
         assert_eq!(guard.stats(), (boards.len() as u32, (boards.len() * 3) as u32));
+    }
+
+    #[test]
+    fn parallel_inner_best_matches_serial_best_play() {
+        let lexicon = trie(&["AT", "ATE", "CAT", "CATS", "SAT", "TAS", "SEA", "TEA"]);
+        let mut board = [0u8; CELLS];
+        board[CENTER * BOARD_SIZE + CENTER + 1] = 19;
+        let mut rack = [0i32; 27];
+        rack[0] = 1;
+        rack[18] = 1;
+        rack[4] = 1;
+        rack[26] = 1;
+        let masks = vec![u32::MAX; 2 * CELLS];
+        set_parallel_inner_best_movegen(false);
+        let serial = generate_plays_best(&board, &rack, &masks, &lexicon);
+        set_parallel_inner_best_movegen(true);
+        let parallel = generate_plays_best(&board, &rack, &masks, &lexicon);
+        set_parallel_inner_best_movegen(false);
+        assert_eq!(serial.count, parallel.count);
+        assert_eq!(
+            serial
+                .best
+                .as_ref()
+                .map(|p| (&p.placements, p.horizontal, p.score)),
+            parallel
+                .best
+                .as_ref()
+                .map(|p| (&p.placements, p.horizontal, p.score))
+        );
+
+        let expired = MovegenDeadlineGuard::new(Some(
+            Instant::now() - std::time::Duration::from_millis(1),
+        ));
+        set_parallel_inner_best_movegen(true);
+        let interrupted = generate_plays_best(&board, &rack, &masks, &lexicon);
+        set_parallel_inner_best_movegen(false);
+        assert!(expired.was_interrupted());
+        assert!(interrupted.best.is_none());
+
     }
 
     #[test]

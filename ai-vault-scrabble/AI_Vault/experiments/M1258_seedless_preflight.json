@@ -1,0 +1,50 @@
+{
+  "experiment": "M1258",
+  "stage": "seedless_preflight_pass",
+  "official_seeds_invoked": false,
+  "seed": "12580801 development only",
+  "arms": [
+    {
+      "experiment": "M1258_smoke_control",
+      "games": 2,
+      "candidates": 6,
+      "trials": 4,
+      "search_workers": 4,
+      "siu_model": "macondo-tf",
+      "outcome_fields_excluded_from_preflight_record": true,
+      "panel_sha256": "5101c1c31cd9b421e6d3b644a94060320d90e3b06b463b88a589642e0043689e"
+    },
+    {
+      "experiment": "M1258_smoke_candidate",
+      "games": 2,
+      "candidates": 6,
+      "trials": 64,
+      "search_workers": 4,
+      "siu_model": "macondo-tf",
+      "outcome_fields_excluded_from_preflight_record": true,
+      "panel_sha256": "0f0b84cc21a001250e357a6018fab79eb0b29823a71454e6c304d9e6a61ce8b8"
+    }
+  ],
+  "legal_replay_audits": {
+    "M1258_smoke_control": {
+      "stage": "integrity_pass",
+      "errors": 0,
+      "audit_sha256": "c01c1f4f5754172b291da0006c18a320883decb5ad62693023cb27a0b29cad88",
+      "input_sha256": {
+        "M1258_smoke_control_panel.json": "5101c1c31cd9b421e6d3b644a94060320d90e3b06b463b88a589642e0043689e",
+        "M1258_smoke_control_progress.jsonl": "342dc14abe7a7b4acd9cd9c295553b7a1627e043807ba420dbd529183c0a9dcf",
+        "M1258_smoke_control_turns.jsonl": "1a201cc8c7f036a43fd064a94c2f807adc8911f3dd21a28e5fc63158b6f50db0"
+      }
+    },
+    "M1258_smoke_candidate": {
+      "stage": "integrity_pass",
+      "errors": 0,
+      "audit_sha256": "0d63fbb476d38eb68c30fa2332a6bf1bb06aa0631466ee1f7380534ea717b8aa",
+      "input_sha256": {
+        "M1258_smoke_candidate_panel.json": "0f0b84cc21a001250e357a6018fab79eb0b29823a71454e6c304d9e6a61ce8b8",
+        "M1258_smoke_candidate_progress.jsonl": "f5ebbe65874c4c1e8407270e0cdbc8d09f1f494173009d452a31a211e5d6fa33",
+        "M1258_smoke_candidate_turns.jsonl": "1b6858609423ccf85069e21550d17b11744b4e9fa1329d5e1caf80a216914735"
+      }
+    }
+  }
+}

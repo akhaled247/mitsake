@@ -1,0 +1,127 @@
+{
+  "experiment_id": "M-989",
+  "calls_per_arm_per_repeat": 10000,
+  "repeats_per_pool_size": 5,
+  "python": "3.13.14 (tags/v3.13.14:fd17997, Jun 10 2026, 13:03:48) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "processor": "AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD",
+  "logical_cpus": 16,
+  "agents_source_sha256": "1c72af147b2e9482faab5dc0bd9887dd0c0ed84c2f3dce8593744ced62c0d7fe",
+  "runner_sha256": "cd8201f2062b35498fbe75fcb6933fc4899aa97630d3333da6033829ba391411",
+  "pool_records": [
+    {
+      "pool_size": 20,
+      "rack_size": 7,
+      "pairs": [
+        {
+          "repeat": 0,
+          "control_ns": 101656000,
+          "candidate_ns": 78847100,
+          "ratio": 0.7756266231211143
+        },
+        {
+          "repeat": 1,
+          "control_ns": 100682100,
+          "candidate_ns": 80831100,
+          "ratio": 0.8028348633967707
+        },
+        {
+          "repeat": 2,
+          "control_ns": 99241900,
+          "candidate_ns": 79030900,
+          "ratio": 0.7963460997824507
+        },
+        {
+          "repeat": 3,
+          "control_ns": 99514500,
+          "candidate_ns": 87140300,
+          "ratio": 0.8756543016344351
+        },
+        {
+          "repeat": 4,
+          "control_ns": 107946100,
+          "candidate_ns": 81312800,
+          "ratio": 0.7532722349394744
+        }
+      ],
+      "median_ratio": 0.7963460997824507
+    },
+    {
+      "pool_size": 40,
+      "rack_size": 7,
+      "pairs": [
+        {
+          "repeat": 0,
+          "control_ns": 155797700,
+          "candidate_ns": 83534400,
+          "ratio": 0.536172228473206
+        },
+        {
+          "repeat": 1,
+          "control_ns": 155498900,
+          "candidate_ns": 82828500,
+          "ratio": 0.532662932020741
+        },
+        {
+          "repeat": 2,
+          "control_ns": 148589400,
+          "candidate_ns": 88032200,
+          "ratio": 0.5924527590797191
+        },
+        {
+          "repeat": 3,
+          "control_ns": 151709500,
+          "candidate_ns": 84850200,
+          "ratio": 0.559293913696901
+        },
+        {
+          "repeat": 4,
+          "control_ns": 154289300,
+          "candidate_ns": 93089200,
+          "ratio": 0.6033419038131613
+        }
+      ],
+      "median_ratio": 0.559293913696901
+    },
+    {
+      "pool_size": 80,
+      "rack_size": 7,
+      "pairs": [
+        {
+          "repeat": 0,
+          "control_ns": 252850400,
+          "candidate_ns": 92799600,
+          "ratio": 0.367013854832739
+        },
+        {
+          "repeat": 1,
+          "control_ns": 261356600,
+          "candidate_ns": 89879400,
+          "ratio": 0.3438956582692
+        },
+        {
+          "repeat": 2,
+          "control_ns": 252362200,
+          "candidate_ns": 87984800,
+          "ratio": 0.3486449238435867
+        },
+        {
+          "repeat": 3,
+          "control_ns": 261514700,
+          "candidate_ns": 87972400,
+          "ratio": 0.3363956213551284
+        },
+        {
+          "repeat": 4,
+          "control_ns": 256159100,
+          "candidate_ns": 89210300,
+          "ratio": 0.34826129542147827
+        }
+      ],
+      "median_ratio": 0.34826129542147827
+    }
+  ],
+  "gate": "median candidate/control ratio < 0.75 for every pool size",
+  "verdict": "FAIL",
+  "scope": "direct sampler cost only; no decision/game-time or strength claim"
+}

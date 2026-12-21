@@ -50,6 +50,7 @@ def test_rust_depth2_cap_hit_zero_ms(monkeypatch):
     assert stats.depth2_cap_hit is True
     assert stats.depth2_trials_full == 0
     assert stats.depth2_trials_fallback_depth1 == stats.simulations
+    assert stats.completed_trials == stats.depth2_trials_full + stats.depth2_trials_fallback_depth1
     assert agent.cumulative_depth2_cap_hits == 1
 
 
@@ -70,6 +71,7 @@ def test_rust_depth2_full_trials_high_cap(monkeypatch):
     assert stats is not None
     assert stats.depth2_trials_full == stats.simulations
     assert stats.depth2_trials_fallback_depth1 == 0
+    assert stats.completed_trials == stats.depth2_trials_full
     assert stats.depth2_cap_hit is False
 
 
@@ -115,6 +117,7 @@ def test_cap_meter_timing_telemetry_preserves_frozen_decision(
     assert stats.depth2_trials_full == expected_full
     assert stats.depth2_trials_fallback_depth1 == expected_fallback
     assert stats.simulations == 4
+    assert stats.completed_trials == expected_full + expected_fallback
     assert stats.depth2_cap_meter_elapsed_ms >= 0.0
     assert stats.native_search_call_ms + 0.05 >= stats.depth2_cap_meter_elapsed_ms
     assert stats.to_dict()["depth2_cap_meter_elapsed_ms"] == round(

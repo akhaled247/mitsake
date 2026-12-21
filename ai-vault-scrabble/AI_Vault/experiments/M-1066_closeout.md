@@ -1,0 +1,11 @@
+# M1066/M1067 competitive-feedback closeout
+
+**Decision: candidate omission is unsupported in this small slice; no change retained and no new clocked games.** All seven archived M1062 actions were in the current native E4+S8 budget96 admitted roots. In each position, the highest-equity/score outside-root sentinel was lower than the best admitted action on 32 matched hidden worlds; all seven paired 95% intervals were below zero. This is not exhaustive over the full legal set.
+
+The 32-world, full depth-2 max-score reference usually found small, uncertain ranking differences among admitted actions. On the verified clock-forfeit position, though, admitted L3 JAW beat chosen 15C SAWING by 13.7 utility (95% paired CI [4.26,23.45]); the live means had ranked them in the opposite order (9.35 vs 10.35). That decision was made while ahead by 183, so it diagnoses rollout ranking noise but does not explain a lost competitive game. On the near-tied late loss, admitted TABID was +5.5 vs BIMAS, but its interval crossed zero. No other loss-position regret estimate was decisive.
+
+A disjoint six-view screen from M1065 tested the existing opt-in `depth2_trial_rebalance_top_k=2`, reallocating the same ~96/99/100 planned trials toward the top two equity roots. It changed two loss decisions, with no cap hits or fallbacks. Paired-world reference favored the change on one mid loss (+14.23; 95% CI [6.06,22.83]) but disfavored it on one late loss (-9.07; [-17.83,-0.93]). Other four actions stayed the same. Since the two changes conflict, the prospective keep condition failed. Do not integrate it as a new default or spend match seeds.
+
+Cohorts and actions were frozen before reference sampling: `M-1066_budget96_loss_control_decision_reference_freeze.json`, `M-1066_candidate_manifest.json`, `M-1066_matched_continuations.jsonl`, `M-1067_budget96_trial_rebalance_disjoint_freeze.json`, `M-1067_rebalance2_disjoint_screen.json`, `M-1067_changed_action_pairs_freeze.json`, `M-1067_changed_action_matched_worlds.json`. These are model-based decision diagnostics, not win-rate estimates. M1038 remains held. No engine source changed; no commit.
+
+**Next:** target stronger value estimation within admitted roots, but require multiple independently frozen loss views to show favorable regret before spending more game-clock or match budget.

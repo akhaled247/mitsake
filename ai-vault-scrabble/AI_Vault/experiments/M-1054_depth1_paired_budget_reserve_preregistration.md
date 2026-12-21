@@ -1,0 +1,5 @@
+# M-1054 whole-decision return reserve check
+
+M-1053 completed the paired-depth-1 6-root treatment in 302–304 ms against its 300 ms whole-decision budget; the paired-world reference was inconclusive (early +3.15, bootstrap CI approximately [-60,+56], mid/late actions unchanged). Freeze a 10 ms return-path reserve in the already implemented 300 ms native budget and verify the actual whole `SearchAgent.choose()` stays at or below 300 ms while retaining legal actions, six roots, equal selected rounds, and complete-work accounting.
+
+Use only the champion 6x4 and paired-budget 6x64 configurations, warmed, randomized, on fresh early/mid/late positions **10551007/17/27**. Rescore selected actions on disjoint **10552007/17/27** positions with 48 independent shared racks and the same reference evaluator. This validates clock fit and checks that the source reserve does not materially alter the observed local decision pattern; no strength inference, games, official seeds, M1038, or default change. Runner/profile: `mitsake/scripts/m1054_depth1_paired_budget_reserve_screen.py`, `M-1054_profile.json`.

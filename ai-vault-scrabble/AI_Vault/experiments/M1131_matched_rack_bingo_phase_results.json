@@ -1,0 +1,93 @@
+{
+  "experiment": "M1131",
+  "status": "RETROSPECTIVE_MATCHED_CLUSTER_DIAGNOSTIC",
+  "cluster_count": 40,
+  "runtime_seconds": 111.72741979989223,
+  "by_phase": {
+    "early": {
+      "arms": {
+        "M1126_control": {
+          "positions": 401,
+          "rack_bingoable": 68,
+          "rate": 0.16957605985037408
+        },
+        "M1126_depth2": {
+          "positions": 397,
+          "rack_bingoable": 55,
+          "rate": 0.1385390428211587
+        }
+      },
+      "paired_cluster_rate_delta_depth2_minus_control": -0.034652777777777775,
+      "paired_cluster_bootstrap_95_ci": [
+        -0.06554292929292929,
+        -0.004412878787878787
+      ],
+      "paired_clusters": 40
+    },
+    "middle": {
+      "arms": {
+        "M1126_control": {
+          "positions": 233,
+          "rack_bingoable": 45,
+          "rate": 0.19313304721030042
+        },
+        "M1126_depth2": {
+          "positions": 242,
+          "rack_bingoable": 43,
+          "rate": 0.17768595041322313
+        }
+      },
+      "paired_cluster_rate_delta_depth2_minus_control": -0.01860119047619048,
+      "paired_cluster_bootstrap_95_ci": [
+        -0.08369047619047619,
+        0.04613095238095238
+      ],
+      "paired_clusters": 40
+    },
+    "late": {
+      "arms": {
+        "M1126_control": {
+          "positions": 307,
+          "rack_bingoable": 35,
+          "rate": 0.11400651465798045
+        },
+        "M1126_depth2": {
+          "positions": 313,
+          "rack_bingoable": 38,
+          "rate": 0.12140575079872204
+        }
+      },
+      "paired_cluster_rate_delta_depth2_minus_control": 0.015618686868686869,
+      "paired_cluster_bootstrap_95_ci": [
+        -0.04078282828282828,
+        0.07285353535353535
+      ],
+      "paired_clusters": 40
+    }
+  },
+  "overall": {
+    "arms": {
+      "M1126_control": {
+        "positions": 941,
+        "rack_bingoable": 148,
+        "rate": 0.15727948990435706
+      },
+      "M1126_depth2": {
+        "positions": 952,
+        "rack_bingoable": 136,
+        "rate": 0.14285714285714285
+      }
+    },
+    "paired_cluster_rate_delta_depth2_minus_control": -0.01448518007757138,
+    "paired_cluster_bootstrap_95_ci": [
+      -0.04050923211249298,
+      0.012354557680644635
+    ],
+    "paired_clusters": 40
+  },
+  "limitations": [
+    "outcome-conditioned M1126 analysis is retrospective",
+    "rack-intrinsic bingoability ignores board geometry and strategic value",
+    "paired cluster differences are descriptive, not an adoption test"
+  ]
+}

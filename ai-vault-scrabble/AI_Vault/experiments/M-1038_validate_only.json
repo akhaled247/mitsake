@@ -1,0 +1,35 @@
+{
+  "validate_only": true,
+  "experiment_id": "M-1038",
+  "utc": "2026-12-13T18:44:07.765668+00:00",
+  "git_head": "cf6cd80f7ba9545256b1a399a4bfde6c51121958",
+  "opponent_version": "v0.13.8+14c080b57608+NWL23.kwg+NWL23.klv2+cgp-bot+LEVEL5_PROBABILISTIC",
+  "base_seed": 20301475,
+  "last_seed": 20301514,
+  "games_per_arm": 80,
+  "seed_registry_row": {
+    "base": "20301475",
+    "clusters": "40",
+    "last": "20301514",
+    "status": "RESERVED_NOT_INVOKED"
+  },
+  "collision_sample_count": 0,
+  "pins": {
+    "macondo_exe": "19ebb9088898d76bb34fa419949620e3c6ae23c718fca008905f46b8e3435330",
+    "nwl23_kwg": "3e74af981fdd974e107283f686da0fe4b7ec84ad0d825d444330c338c33b91ba",
+    "nwl23_klv2": "37dea945c29c3773eb4cd5a4117f3d3256c8b548cd3bf3b5ce8a219cb5e0a3fa",
+    "cgp_helper": "12cd2a02b00bf1372961a02bc90d892067e7578341176c02b9bd7ae0ccb83283",
+    "native_pyd": "c603f41b53a27873c09198d90b0d4c7534872540980e4c0dfb333061cf83ca3f",
+    "native_pyd_path": "C:\\GitHub\\scrabble\\mitsake\\.venv\\Lib\\site-packages\\scrabble_native\\scrabble_native.cp313-win_amd64.pyd"
+  },
+  "search_kwargs": {
+    "control_search_depth2_parallel_inner_movegen": false,
+    "treatment_search_depth2_parallel_inner_movegen": true
+  },
+  "required_env": {
+    "MITSAKE_SEARCH_PARALLEL_WORKERS": "1",
+    "MACONDO_BOT_DECISION_TIMEOUT_SEC": "1.2",
+    "MACONDO_CGP_BOT_TIMEOUT": "180",
+    "SCRABBLE_ENGINE": "rust"
+  }
+}

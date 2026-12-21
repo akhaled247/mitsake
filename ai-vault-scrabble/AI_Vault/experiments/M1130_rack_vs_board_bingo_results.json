@@ -1,0 +1,40 @@
+{
+  "experiment": "M1130",
+  "status": "RETROSPECTIVE_DESCRIPTIVE_ONLY",
+  "arm": "M1126_depth2",
+  "runtime_seconds": 155.83606850006618,
+  "by_game_result": {
+    "win": {
+      "positions": 529,
+      "actual_board_bingo_opportunity": 111,
+      "rack_intrinsic_bingoability": 95,
+      "rack_possible_but_board_blocked": 18,
+      "board_opportunity_without_rack_bingo": 34,
+      "actual_opportunity_rate": 0.20982986767485823,
+      "rack_intrinsic_rate": 0.17958412098298676,
+      "board_block_rate_given_rack_bingo": 0.18947368421052632,
+      "board_enables_bingo_rate_given_no_rack_bingo": 0.07834101382488479
+    },
+    "loss": {
+      "positions": 423,
+      "actual_board_bingo_opportunity": 50,
+      "rack_intrinsic_bingoability": 41,
+      "rack_possible_but_board_blocked": 13,
+      "board_opportunity_without_rack_bingo": 22,
+      "actual_opportunity_rate": 0.1182033096926714,
+      "rack_intrinsic_rate": 0.09692671394799054,
+      "board_block_rate_given_rack_bingo": 0.3170731707317073,
+      "board_enables_bingo_rate_given_no_rack_bingo": 0.05759162303664921
+    },
+    "draw": {
+      "actual_opportunity_rate": 0.0,
+      "rack_intrinsic_rate": 0.0,
+      "board_block_rate_given_rack_bingo": 0.0,
+      "board_enables_bingo_rate_given_no_rack_bingo": 0.0
+    }
+  },
+  "limitations": [
+    "retrospective outcome split is confounded",
+    "empty-board rack bingoability is a proxy and ignores strategic value"
+  ]
+}

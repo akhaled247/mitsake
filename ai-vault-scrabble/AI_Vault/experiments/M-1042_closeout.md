@@ -1,0 +1,11 @@
+# M-1042 closeout - aligned depth-2 deadline origin
+
+**STATUS: INTEGRITY GATES PASS / OPT-IN RETAINED.** Cooperative inner-movegen work uses the same `started` instant as the depth-2 cap, with the existing 15 ms finalization reserve. Outer root generation keeps its prior deadline behavior. No default or strength claim. M-1038 remains reserved and uninvoked.
+
+The M-1042 fresh local fixtures were 10403007/17/27, with four randomized repeats per phase. Support was 22, 18, and 14 roots (ceilings 1408, 1152, 896); root IDs/support matched across arms. All 12 no-deadline parity pairs matched action, support, and full work, with no interruption. Bounded actions were legal, and `full + fallback <= scheduled <= support * 64`. T1200 interrupted in 12/12 and max root wall was 1200.22 ms, below the preregistered 1320 ms limit.
+
+C1185 vs T1200 mean full trials: early 200.8 vs 175.0 (-25.8); mid 377.2 vs 323.8 (-53.5); late 554.2 vs 532.5 (-21.8). This is an opt-in clock-correctness result, not a strength claim. M-1043 tested amortized polling and failed its frozen 98% work floor mid (92.11%) and late (97.29%), so only that cadence hunk was reverted; early was 99.56%. See `M-1043_closeout.md` and profile.
+
+Validation after reverting M-1043: release maturin build passed; focused Rust cancellation and parallel/no-deadline parity tests passed; `tests/test_m1016_depth2_parallel_inner_movegen.py` passed. Full pytest: 1937 passed, 10 skipped, 4 failed in 1229.24 s. Three failures are the same baseline failures reproduced on frozen pre-M1039 sources: `test_m1011_validate_only_passes` (missing activation telemetry), `test_m1013_mechanism_activation_on_first_fixture` (expected action change), and `test_native_bridge_passes_fixed_root_keys_in_final_positional_slot` (bridge flag). The fourth failure was a TASK pointer formatting regression introduced during route correction; it was fixed, and `test_lifecycle_section_does_not_name_next_fresh_seed` passed in a focused rerun. No full rerun. This meets the documented baseline-failure exception; no candidate-caused source failures were observed.
+
+Artifacts: `M-1042_profile.json`, `M-1042_progress.jsonl`, preregistration `M-1042_depth2_clock_origin_deadline_preregistration.md`, runner `mitsake/scripts/m1042_depth2_clock_origin_deadline.py`. M-1038 official seeds were untouched.

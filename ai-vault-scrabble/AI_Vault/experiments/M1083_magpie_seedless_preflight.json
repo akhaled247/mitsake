@@ -1,0 +1,80 @@
+{
+  "experiment": "M1083 seedless MAGPIE runner preflight",
+  "local_sparse_winpct_sha256": "a13fc0790b13962cbf20e729dd2dcfb5d6bde673d76eab33d61113a98e6e5b5c",
+  "magpie_sha256": "265bab7140c1d3a36e2260f4f3a19b236926a61557611f59d73532c93cbad40c",
+  "magpie_version": "0.2.0",
+  "preflight": {
+    "blank": {
+      "blank_used": true,
+      "iterations": 854,
+      "legal_applied": true,
+      "local_fixture_seed": 733007,
+      "mode": "monte_carlo_native_unseen",
+      "move_kind": "play",
+      "rack_policy": "magpie_native_random_unseen",
+      "search_seconds": 0.37,
+      "worker_threads": 4
+    },
+    "exact": {
+      "action": "14D V(EX)",
+      "bag_count": 0,
+      "endgame_depth": 4,
+      "exact_complete": true,
+      "legal_applied": true,
+      "local_fixture_seed": 732000,
+      "mode": "exact_bag_empty",
+      "move_kind": "play",
+      "opponent_rack_size": 5,
+      "rack_policy": "publicly_deduced_empty_bag",
+      "search_seconds": 0.433,
+      "turn_index": 35,
+      "worker_threads": 4
+    },
+    "full_game_preflight": {
+      "blank_actions": 0,
+      "charged_game_wall_ms_by_engine": {
+        "MAGPIE": 9035.535,
+        "Mitsake champion": 1688.144
+      },
+      "completed_turns": 26,
+      "empty_bag_exact_completions": 2,
+      "end_reason": "playout",
+      "example_through_action": "A8 EEJ(I)T",
+      "example_through_turn": 9,
+      "hidden_state_fields": 0,
+      "local_fixture_seed": 744204,
+      "magpie_turns": 13,
+      "through_tile_actions": 7
+    },
+    "ordinary": {
+      "blank_used": false,
+      "iterations": 1120,
+      "legal_applied": true,
+      "local_fixture_seed": 991084,
+      "mode": "monte_carlo_native_unseen",
+      "move_kind": "play",
+      "rack_policy": "magpie_native_random_unseen",
+      "search_seconds": 0.36,
+      "worker_threads": 4
+    },
+    "pass": {
+      "action": "PASS",
+      "bag_count": 0,
+      "endgame_depth": 6,
+      "exact_complete": true,
+      "legal_applied": true,
+      "local_fixture_seed": 732000,
+      "mode": "exact_bag_empty",
+      "move_kind": "pass",
+      "opponent_rack_size": 1,
+      "rack_policy": "publicly_deduced_empty_bag",
+      "search_seconds": 0.013,
+      "turn_index": 43,
+      "worker_threads": 4
+    }
+  },
+  "privacy": "only serialized public views and actions; no actual hidden rack values recorded",
+  "source_commit": "ee66d1627a30082281916c3d7d90c05f67689d8f",
+  "winpct_use": "feasibility-only, generated from 20 local self-play games",
+  "workers": 4
+}

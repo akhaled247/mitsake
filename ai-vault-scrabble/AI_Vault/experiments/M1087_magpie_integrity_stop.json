@@ -1,0 +1,42 @@
+{
+  "experiment": "M1087 official-table MAGPIE panel with clock-bounded champion",
+  "status": "INVOKED_RETIRED",
+  "seed_block": [20301681, 20301720],
+  "stop": {
+    "seed": 20301711,
+    "magpie_seat": 0,
+    "turn_index": 6,
+    "reason": "MAGPIE live `simulate` command timed out waiting for its appended version terminator after the unchanged 0.35 s search cap plus 5 s watchdog",
+    "decision_start_public_view_persisted": true,
+    "action_returned": false
+  },
+  "progress": {
+    "games_ended": 61,
+    "games_verified": 61,
+    "complete_seat_swapped_clusters": 30,
+    "partial_cluster_games": 1,
+    "decision_start_views": 1552,
+    "completed_decisions": 1551,
+    "clock_forfeits": 0,
+    "max_completed_side_game_wall_ms": 13620.623
+  },
+  "completed_work": {
+    "charged_choose_wall_ms": {
+      "MAGPIE": 554204.562,
+      "Mitsake champion": 87757.007
+    },
+    "champion_completed_decisions": 770,
+    "champion_max_decision_wall_ms": 3788.103,
+    "champion_decisions_with_budget_and_stats": 770,
+    "champion_exact_fallbacks": 0,
+    "champion_interrupted_root_generations": 0,
+    "champion_deadline_overruns_gt_1ms": 0
+  },
+  "analysis": {
+    "w_d_inference": "withheld by frozen completion gate",
+    "paired_uncertainty": "not computed",
+    "final_summary_emitted": false,
+    "m1086_feasibility_pooled": false
+  },
+  "m1038": "RESERVED_NOT_INVOKED; unchanged"
+}

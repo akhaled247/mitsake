@@ -1,0 +1,239 @@
+{
+  "experiment_id": "M-966",
+  "status": "IMPLEMENTATION_FROZEN_TELEMETRY_PERSISTENCE_ONLY",
+  "frozen_utc": "2026-12-12T02:40:00Z",
+  "base_head": "cf6cd80f7ba9545256b1a399a4bfde6c51121958",
+  "branch": "codex/m964-helper-deadline",
+  "worktree_path": "C:\\GitHub\\scrabble-wt-m964-helper-deadline",
+  "worktree_head": "cf6cd80f7ba9545256b1a399a4bfde6c51121958",
+  "worktree_dirty": true,
+  "scoped_source_delta": "mitsake/scripts/run_bench_external.py merge whitelist plus tests/test_bench_external.py regression; engine/helper/search unchanged",
+  "m965_integrity_stop": {
+    "audit_path": "ai-vault-scrabble/AI_Vault/experiments/M-965_integrity_audit.json",
+    "sha256": "b92be8a6d6c277e0248f30c2a17cbafd4a2b88bab2784aee1ac5469e53a30818",
+    "bytes": 8007,
+    "overall": "fail",
+    "class": "instrumentation_integrity_only_not_strength",
+    "m965_results_opened_for_integrity_only": true,
+    "m965_helper_trace_opened_for_integrity_only": true,
+    "m965_panel_logs_opened_for_integrity_only": true,
+    "m965_strength_analysis_started": false,
+    "m965_outcome_fields_analyzed_or_reported": false,
+    "m963_helper_trace_unopened": true,
+    "m964_helper_trace_unopened": true
+  },
+  "seed_block": "20299575-20299674",
+  "seed_lifecycle": "RESERVED_NOT_INVOKED",
+  "seedless_diagnostic_does_not_consume_official_seeds": true,
+  "candidate_files_from_m963": [
+    {
+      "path": "mitsake/scrabble_engine/agents.py",
+      "absolute_path": "C:\\GitHub\\scrabble-wt-m964-helper-deadline\\mitsake\\scrabble_engine\\agents.py",
+      "sha256": "59f48978265faf5e0c64358e7064df5913c75d83332d63f8dcef02265a9c200e",
+      "bytes": 183453,
+      "unchanged_vs_m965": true
+    },
+    {
+      "path": "mitsake/scrabble_engine/moves.py",
+      "absolute_path": "C:\\GitHub\\scrabble-wt-m964-helper-deadline\\mitsake\\scrabble_engine\\moves.py",
+      "sha256": "029831195b77cceb00fa6182d26f9e7cc25b8afc2d0d2cf5768262a80340957b",
+      "bytes": 16784,
+      "unchanged_vs_m965": true
+    },
+    {
+      "path": "mitsake/scrabble_engine/native_bridge.py",
+      "absolute_path": "C:\\GitHub\\scrabble-wt-m964-helper-deadline\\mitsake\\scrabble_engine\\native_bridge.py",
+      "sha256": "9a139c157cd60642534c5ba8cb7f077732b7151f6e99fb189a54ca4010ac1238",
+      "bytes": 81109,
+      "unchanged_vs_m965": true
+    },
+    {
+      "path": "mitsake/scrabble_engine/search_stats.py",
+      "absolute_path": "C:\\GitHub\\scrabble-wt-m964-helper-deadline\\mitsake\\scrabble_engine\\search_stats.py",
+      "sha256": "9379c9aa7020495acaba9fba424350d3464f729ebc56908288ecaec04eceeaa6",
+      "bytes": 20162,
+      "unchanged_vs_m965": true
+    },
+    {
+      "path": "mitsake/scrabble_native/src/lib.rs",
+      "absolute_path": "C:\\GitHub\\scrabble-wt-m964-helper-deadline\\mitsake\\scrabble_native\\src\\lib.rs",
+      "sha256": "6351b9b13e6335b7076288b90a42cf8104e58e1eda32092c037d8b09b9a23b87",
+      "bytes": 154068,
+      "unchanged_vs_m965": true
+    },
+    {
+      "path": "mitsake/scrabble_native/src/search.rs",
+      "absolute_path": "C:\\GitHub\\scrabble-wt-m964-helper-deadline\\mitsake\\scrabble_native\\src\\search.rs",
+      "sha256": "f5ad653279c2a86bcea94791ccb06f365a9bcab0fdbe21905b0c924c8080136d",
+      "bytes": 484147,
+      "unchanged_vs_m965": true
+    },
+    {
+      "path": "mitsake/tests/test_depth2_rollout.py",
+      "absolute_path": "C:\\GitHub\\scrabble-wt-m964-helper-deadline\\mitsake\\tests\\test_depth2_rollout.py",
+      "sha256": "f74b972f17c108407a91c22cd152d2034d6cc3f868f95fc979d94cf80d6eb9f0",
+      "bytes": 87107,
+      "unchanged_vs_m965": true
+    },
+    {
+      "path": "mitsake/tests/test_m963_depth1_total_decision_deadline.py",
+      "absolute_path": "C:\\GitHub\\scrabble-wt-m964-helper-deadline\\mitsake\\tests\\test_m963_depth1_total_decision_deadline.py",
+      "sha256": "a25b9cb4fbc38a7f5db61e17320af3c843364b8968917356d5a155d80aae46e7",
+      "bytes": 13497,
+      "tracked": false,
+      "unchanged_vs_m965": true
+    }
+  ],
+  "m966_telemetry_persistence_files": [
+    {
+      "path": "mitsake/scripts/run_bench_external.py",
+      "absolute_path": "C:\\GitHub\\scrabble-wt-m964-helper-deadline\\mitsake\\scripts\\run_bench_external.py",
+      "sha256": "3f67e6957dddd72c0143a15e7e0cdcf4bba326c21994d81ac477595dc7ed93fa",
+      "bytes": 16421,
+      "role": "merge_external_scores whitelist now includes M-962 wrapper telemetry keys"
+    },
+    {
+      "path": "mitsake/tests/test_bench_external.py",
+      "absolute_path": "C:\\GitHub\\scrabble-wt-m964-helper-deadline\\mitsake\\tests\\test_bench_external.py",
+      "sha256": "6ff85107df358cc7d5b25a6081ad186e15dc5b1b957467fc60fe9d3783da640c",
+      "bytes": 25759,
+      "role": "focused regression test_merge_external_preserves_m962_wrapper_telemetry_fields"
+    }
+  ],
+  "m964_helper_wrapper_files": [
+    {
+      "path": "mitsake/cmd/macondo-cgp-bot-v0.13.9-context-bound/main.go",
+      "absolute_path": "C:\\GitHub\\scrabble-wt-m964-helper-deadline\\mitsake\\cmd\\macondo-cgp-bot-v0.13.9-context-bound\\main.go",
+      "sha256": "ec88ff10732365be75843dc3531c6b3988ba36980a2402957feb97af0c89fea5",
+      "bytes": 11270,
+      "unchanged_vs_m965": true
+    },
+    {
+      "path": "mitsake/cmd/macondo-cgp-bot-v0.13.9-context-bound/main_test.go",
+      "absolute_path": "C:\\GitHub\\scrabble-wt-m964-helper-deadline\\mitsake\\cmd\\macondo-cgp-bot-v0.13.9-context-bound\\main_test.go",
+      "sha256": "fa4d200fd22458ae85f04221c61d5f97a7c80e92a8339be78a6a7bb7f992d856",
+      "bytes": 3759,
+      "unchanged_vs_m965": true
+    },
+    {
+      "path": "mitsake/cmd/macondo-cgp-bot-v0.13.9-context-bound/go.mod",
+      "absolute_path": "C:\\GitHub\\scrabble-wt-m964-helper-deadline\\mitsake\\cmd\\macondo-cgp-bot-v0.13.9-context-bound\\go.mod",
+      "sha256": "0d5c86724c4abfc057a0c91de97b967604cbf8b0a954b04408a8520a454d5d5e",
+      "bytes": 1495,
+      "unchanged_vs_m965": true
+    },
+    {
+      "path": "mitsake/scripts/m962_outcome_blind_panel.py",
+      "absolute_path": "C:\\GitHub\\scrabble-wt-m964-helper-deadline\\mitsake\\scripts\\m962_outcome_blind_panel.py",
+      "sha256": "01c35edf2e741215e23d90d53845d2786d652d3e7e1bd8113b2b3e4d96e9de1a",
+      "bytes": 24364,
+      "unchanged_vs_m965": true
+    },
+    {
+      "path": "mitsake/tests/test_m962_outcome_blind_panel.py",
+      "absolute_path": "C:\\GitHub\\scrabble-wt-m964-helper-deadline\\mitsake\\tests\\test_m962_outcome_blind_panel.py",
+      "sha256": "a8c7706d811439698d5dfb27fcaf4288215a805a9218b06794e2496d28bdcfbb",
+      "bytes": 14394,
+      "unchanged_vs_m965": true
+    },
+    {
+      "path": "mitsake/scrabble_engine/macondo_client.py",
+      "absolute_path": "C:\\GitHub\\scrabble-wt-m964-helper-deadline\\mitsake\\scrabble_engine\\macondo_client.py",
+      "sha256": "65478bc25924323d508be74a3afaf351ae3580177690c4cf2d1c8a2112329dc9",
+      "bytes": 26306,
+      "unchanged_vs_m965": true
+    },
+    {
+      "path": "mitsake/tests/test_macondo_bestplay_wall.py",
+      "absolute_path": "C:\\GitHub\\scrabble-wt-m964-helper-deadline\\mitsake\\tests\\test_macondo_bestplay_wall.py",
+      "sha256": "9158b64113481d028832856b4474293e3aeb23e858ec3130682832592b9b7b0d",
+      "bytes": 10844,
+      "unchanged_vs_m965": true
+    }
+  ],
+  "compiled_interpreter_native_extension": {
+    "path": "C:\\GitHub\\scrabble\\mitsake\\.venv\\Lib\\site-packages\\scrabble_native\\scrabble_native.cp313-win_amd64.pyd",
+    "sha256": "99b67a799e190d6d83f1275b7e9a576369bff608dde43955b14e66d21cecc549",
+    "bytes": 2979328,
+    "unchanged_vs_m965": true
+  },
+  "corrected_helper_executable": {
+    "path": "C:\\GitHub\\scrabble\\.tools\\macondo-cgp-bot-v0.13.9-context-bound-m964.exe",
+    "sha256": "5fd165327903aefc617ace8c9d07820555e9a77ad222aad375589ed3fd898e54",
+    "bytes": 29042688,
+    "unchanged_vs_m965": true
+  },
+  "pinned_m963_helper_unmodified": {
+    "path": "C:\\GitHub\\scrabble\\.tools\\macondo-cgp-bot-v0.13.9-context-bound.exe",
+    "sha256": "a71a1a830d35479bdce880bac6b5ecd2b51d14b1fe61564ad9c6f8c7b7267e7d",
+    "bytes": 28987904,
+    "note": "M-963 pin retained; M-966 must not invoke this truncated-duration binary"
+  },
+  "opponent_and_lexicon_assets": {
+    "macondo_exe": {
+      "path": "C:\\GitHub\\scrabble\\.tools\\macondo-v0.13.9-localdata\\macondo.exe",
+      "sha256": "25d0cca69144b2f309fdb80ae1d56c311f6a996b06c41b1c1bd52d2c8220e070",
+      "bytes": 81399353
+    },
+    "nwl23_kwg": {
+      "path": "C:\\GitHub\\scrabble\\.tools\\macondo-v0.13.9-localdata\\data\\lexica\\gaddag\\NWL23.kwg",
+      "sha256": "3e74af981fdd974e107283f686da0fe4b7ec84ad0d825d444330c338c33b91ba",
+      "bytes": 4719596
+    },
+    "nwl23_klv2": {
+      "path": "C:\\GitHub\\scrabble\\.tools\\macondo-v0.13.9-localdata\\data\\lexica\\gaddag\\NWL23.klv2",
+      "sha256": "37dea945c29c3773eb4cd5a4117f3d3256c8b548cd3bf3b5ce8a219cb5e0a3fa",
+      "bytes": 3667340
+    }
+  },
+  "focused_test_evidence": {
+    "independently_verified": true,
+    "rerun_this_freeze_session": true,
+    "cwd": "C:\\GitHub\\scrabble-wt-m964-helper-deadline\\mitsake",
+    "interpreter": "C:\\GitHub\\scrabble\\mitsake\\.venv\\Scripts\\python.exe",
+    "pythonpath": "C:\\GitHub\\scrabble-wt-m964-helper-deadline\\mitsake",
+    "telemetry_merge": {
+      "command": "python -m pytest tests\\test_bench_external.py::test_merge_external_preserves_m962_wrapper_telemetry_fields --override-ini addopts= -q --tb=short",
+      "passed": 1,
+      "failed": 0,
+      "elapsed_s": 0.21,
+      "exit_code": 0,
+      "summary_line": "1 passed in 0.21s"
+    }
+  },
+  "not_invoked": true,
+  "launcher_not_invoked": true,
+  "seed_registry_unchanged_reserved_not_invoked": true,
+  "no_helper_execution": true,
+  "no_games": true,
+  "no_outcomes": true,
+  "m963_helper_trace_unopened": true,
+  "m964_helper_trace_unopened": true,
+  "m965_results_opened_for_integrity_only": true,
+  "m965_helper_trace_opened_for_integrity_only": true,
+  "m965_panel_logs_opened_for_integrity_only": true,
+  "m965_strength_analysis_started": false,
+  "m965_outcome_fields_analyzed_or_reported": false,
+  "m965_manifest": "ai-vault-scrabble/AI_Vault/experiments/M-965_candidate_freeze_manifest.json",
+  "m965_manifest_sha256": "b6cbb1675e14457e3fa8b9e8ac94421e7c2517f2382b68144d203100e21623a2",
+  "preregistration": {
+    "path": "ai-vault-scrabble/AI_Vault/experiments/M-966_telemetry_persistence_macondo_preregistration.md",
+    "sha256": "0b952abca05172d37b3ce8c3abbf13b793c5b5ad62c7439b05a70e0c1153eb72",
+    "bytes": 21965
+  },
+  "detached_launcher": {
+    "path": "C:\\GitHub\\scrabble\\ai-vault-scrabble\\AI_Vault\\experiments\\M-966_launch.ps1",
+    "relative_path": "ai-vault-scrabble/AI_Vault/experiments/M-966_launch.ps1",
+    "sha256": "a80b822073e41267bf442d25224fd473fcd09dce89e1780fd7d8344659b23df2",
+    "bytes": 6197,
+    "role": "runs the preregistered panel Python command once; captures child stdio to M-966 logs; writes process-status JSON after exit; does not mutate the seed registry",
+    "not_invoked": true
+  },
+  "reused_m964_stage_a": {
+    "path": "ai-vault-scrabble/AI_Vault/experiments/M-964_seedless_helper_diagnostic.json",
+    "bytes": 333,
+    "sha256": "05f1db9954b7573ca84a227502d1e53fe26b8e936cdc02fc678c61ef76105fb7",
+    "role": "one-call seedless helper contract evidence; not strength",
+    "helper_and_source_hashes_match_freeze": true
+  }
+}

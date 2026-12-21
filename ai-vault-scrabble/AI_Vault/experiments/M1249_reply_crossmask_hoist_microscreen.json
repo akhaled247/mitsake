@@ -1,0 +1,155 @@
+{
+  "experiment": "M1249",
+  "status": "REVERTED_FULL_SUITE_DELTA",
+  "question": "Lazy reuse of post-move cross masks in native depth-one reply evaluation",
+  "position": "M1241 deterministic fixture seed 124039999 after four GreedyAgent turns",
+  "repetitions_per_build": 12,
+  "settings": {
+    "candidates": 6,
+    "configured_trials": 4,
+    "rollout_depth": 2,
+    "rollout_depth_ms_cap": 2000,
+    "pair_trial_samples": true,
+    "search_native_partial_opponent_rack": true,
+    "candidate_pool": "equity_score_union"
+  },
+  "baseline": {
+    "variant": "rebuild reply masks for every trial",
+    "wall_seconds": [
+      0.11566330003552139,
+      0.11287299985997379,
+      0.1170151000842452,
+      0.11930130003020167,
+      0.11126150004565716,
+      0.11449700011871755,
+      0.11033480009064078,
+      0.1167947999201715,
+      0.13200360001064837,
+      0.14007429988123477,
+      0.11534070014022291,
+      0.1139924000017345
+    ],
+    "median_wall_seconds": 0.11550200008787215,
+    "full_trials_per_run": [
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40
+    ],
+    "legal_moves_per_run": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "source_sha256": "4c4e9791fcdd13ea6e07d73c6a9b8620a4be41015fb933f6fc96a9cdbe75c11e"
+  },
+  "candidate": {
+    "variant": "lazily build one reply mask vector per candidate board",
+    "wall_seconds": [
+      0.11126010003499687,
+      0.11424729996360838,
+      0.11197989992797375,
+      0.11926329997368157,
+      0.11114190006628633,
+      0.11591470008715987,
+      0.11230330006219447,
+      0.11295360000804067,
+      0.11794180003926158,
+      0.11338640004396439,
+      0.11171599989756942,
+      0.11905830004252493
+    ],
+    "median_wall_seconds": 0.11317000002600253,
+    "full_trials_per_run": [
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40
+    ],
+    "legal_moves_per_run": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "source_sha256": "467bf0fe6c1ee3f026145d741698b9d3a6bd9094606d65f9803f7580726e3a46"
+  },
+  "median_wall_ratio_candidate_over_baseline": 0.9798098729018071,
+  "median_wall_change_percent": -2.01901270981929,
+  "crossmask_builds_per_10_roots": {
+    "baseline": 40,
+    "candidate": 10
+  },
+  "host": {
+    "os": "Windows-11-10.0.26200-SP0",
+    "cpu_count": 16
+  },
+  "limits": [
+    "single deterministic smoke position",
+    "not a game-strength claim",
+    "not a champion-promotion result"
+  ],
+  "preregistration": "M1249_reply_crossmask_hoist_preregistration.md",
+  "retention_gate": {
+    "candidate_full_suite": {
+      "passed": 2021,
+      "skipped": 11,
+      "failed": 7
+    },
+    "baseline_full_suite": {
+      "passed": 2022,
+      "skipped": 11,
+      "failed": 6
+    },
+    "common_failures": 6,
+    "candidate_only_full_suite_failure": "tests/test_m1026_move_stability_screen.py::test_m1026_move_stability_court_on_first_fixture",
+    "isolated_reruns": {
+      "baseline_m1026": "passed",
+      "candidate_m1026": "passed"
+    },
+    "decision": "revert optimization because the full candidate run added a failure relative to full baseline; isolated passes do not clear the route-required full-suite delta"
+  },
+  "additional_artifacts": [
+    "M1249_full_pytest_stdout.log",
+    "M1249_full_pytest_stderr.log",
+    "M1249_full_pytest_exit.json",
+    "M1249_baseline_full_pytest_stdout.log",
+    "M1249_baseline_full_pytest_stderr.log",
+    "M1249_baseline_full_pytest_exit.json",
+    "M1249_baseline_failed_nodes_stdout.log",
+    "M1249_baseline_failed_nodes_exit.json"
+  ]
+}

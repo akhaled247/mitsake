@@ -1,0 +1,7 @@
+# M-1055 exact late-endgame threshold screen
+
+M-1054 failed the paired depth-1 clock gate and that package was reverted. Test the already shipped `exact_endgame_tile_threshold` path as a distinct late-game quality lever: champion threshold 6 versus opt-in threshold 10, both with otherwise identical depth-1 6x4 settings. Generate legal complete-game development states using fixed fresh NWL23 seeds **10561007–10561297** (step 10), with a seeded `RandomAgent` playing both seats; take the first three states in seed/turn order with empty bag, 7–10 total rack tiles, and game not over. Do not replace missing states after examining search results. Greedy generation proved too slow before producing any selected position; this implementation choice is frozen before collecting results.
+
+Require candidate exact activation/completion, legal actions, and full `choose()` wall <=300 ms on every fixture. Compare candidate choice with a separate exact oracle from the same public state; evaluate champion action by applying it to a cloned game and exactly solving the remainder. Report nodes, wall, exact action value/regret, and activation. If all three gates pass, authorize one small prospectively registered local seat-swapped Mitsake-vs-Mitsake screen with fresh seeds, equal game budget, win/draw primary, and whole-game wall; otherwise stop without games. No official seeds, M1038 invocation, or champion default change.
+
+Runner/profile: `mitsake/scripts/m1055_exact_late_endgame_screen.py`, `M-1055_profile.json`.

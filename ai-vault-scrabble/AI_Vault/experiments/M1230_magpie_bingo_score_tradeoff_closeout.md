@@ -1,0 +1,11 @@
+# M1230 MAGPIE bingo score tradeoff diagnostic
+
+**Retrospective diagnostic only; no source or policy change.** On the same M1089 trace and local NWL23 lexicon as M1229, reconstructed all 1,995 completed decisions and 1,935 recorded plays. Outcome joins use `(source_seed, magpie_seat)` across 80 games and 40 seed clusters. Trace and lexicon hashes match M1229. Every phase/outcome count of available and selected bingoes matches M1229. The output contains only aggregate counts and statistics.
+
+For each available bingo that MAGPIE did not select but instead made a non-bingo play, compared that play's generated raw score with the highest raw score among available bingoes. In MAGPIE-win games, all 3 early skips and all 3 middle skips scored below the best bingo; mean chosen-minus-best-bingo gaps were -61.3 and -69.0 points. In MAGPIE-loss games, all 18 early skips and 15 of 16 middle non-bingo skips also scored below the best bingo; mean gaps were -55.5 and -59.3 points. One additional middle loss decision passed/exchanged with a bingo available. The sole non-bingo play tying or beating the best bingo was 1/16 middle loss skips (6.25%, cluster-bootstrap CI [0%,20%]); early it was 0/18 in losses and 0/3 in wins. A spot check for one skipped-bingo play per actor confirmed generated chosen score equals the recorded turn score.
+
+This shows the MAGPIE conversion pattern is not explained by its choosing a higher raw-score play instead. It does **not** show those skips were mistakes: the bingo may weaken the leave, expose premium squares, or allow a stronger reply; raw score omits all those effects. The outcome groups and small skip counts are retrospective. No causal claim or engine change follows.
+
+Next useful test: compare MAGPIE's chosen non-bingo and the best available bingo on matched hidden-rack worlds, with the same continuation policy and common random numbers, measuring total score swing and win probability. Treat that as a diagnostic of action value, not as a Mitsake policy candidate until an analogous controllable Mitsake loss is found.
+
+Artifacts: `M1230_magpie_bingo_score_tradeoff_diagnostic.py` and `M1230_magpie_bingo_score_tradeoff_results.json`. Input `M1089_magpie_progress.jsonl` SHA-256 `83ca5750ea3b939081fa9e0d09eb9c428dd8d7992863c97aca8ff4d18e3dcac8`.

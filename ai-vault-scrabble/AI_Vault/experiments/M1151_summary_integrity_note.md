@@ -1,0 +1,3 @@
+# M1151 aggregate summary correction
+
+The per-game phase leads, bootstrap intervals, first-crossing counts and never-ahead counts in `M1151_deficit_onset_results.json` are valid. One derived field, `early_or_mid_or_never_ahead_fraction`, incorrectly added the count nonpositive at first middle view to the never-ahead count, double-counting their overlap (and yielding >1). The preregistered routing rule uses the first-middle count or never-ahead condition; recomputation on per-game rows gives the union **32/36 (88.9%)**, not the invalid arithmetic field. No underlying rows or criteria changed. Use `M1151_corrected_routing_summary.json` for this derived value.

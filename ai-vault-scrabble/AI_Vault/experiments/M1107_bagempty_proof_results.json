@@ -1,0 +1,234 @@
+{
+  "experiment_id": "M1107",
+  "status": "COMPLETE",
+  "budget_ms_per_exact_call": 5000,
+  "positions": [
+    {
+      "opponent": "quackle",
+      "seed": 20301805,
+      "game_index": 1,
+      "turn_index": 38,
+      "rack_total": 10,
+      "public_lead": 1,
+      "view_sha256": "1762bb4998aea2b49f112b1fef0cfa2edcb6ba18dc7805a9c116aaffdbc8880f",
+      "recorded_notation": "K10 .D..N",
+      "historical_legal": true,
+      "calls": [
+        {
+          "arm": "root_wdl",
+          "category": 1,
+          "complete": true,
+          "nodes": 170,
+          "native_ms": 36.3877,
+          "action": "Move(kind='play', placements=(Placement(row=2, col=0, letter='D', is_blank=False), Placement(row=2, col=1, letter='U', is_blank=False), Placement(row=2, col=2, letter='N', is_blank=False), Placement(row=2, col=3, letter='E', is_blank=False)), score=15, words=('DUNE', 'EW'), main_word='DUNE', direction='H', row=2, col=0, exchange=())",
+          "fallback_legal": true,
+          "wall_ms": 10731.831700075418,
+          "budget_ms": 5000
+        },
+        {
+          "arm": "root_spread",
+          "complete": false,
+          "margin": null,
+          "category": null,
+          "nodes": 35100,
+          "native_ms": 5000.0893,
+          "wall_ms": 5012.972800061107,
+          "budget_ms": 5000
+        },
+        {
+          "arm": "recorded_action_child_spread",
+          "complete": true,
+          "margin": -8,
+          "category": -1,
+          "nodes": 10934,
+          "native_ms": 1732.336,
+          "wall_ms": 13434.740399941802,
+          "budget_ms": 5000
+        }
+      ],
+      "independent_exact_agreement": null,
+      "proven_missed_win": false,
+      "historical_result": "L",
+      "historical_spread": -15,
+      "strict_verified_loss_miss": false,
+      "verified_counterfactual_win_in_control": false,
+      "screen_flag_before_historical_outcome": false,
+      "historical_decision_wall_ms": 9.920833
+    },
+    {
+      "opponent": "quackle",
+      "seed": 20301823,
+      "game_index": 1,
+      "turn_index": 46,
+      "rack_total": 7,
+      "public_lead": -15,
+      "view_sha256": "f8f2228efc68fcdf6a872e479ea20c119093d2971d970ec100ab38a4e25a10a6",
+      "recorded_notation": "14E .D",
+      "historical_legal": true,
+      "calls": [
+        {
+          "arm": "root_wdl",
+          "category": 1,
+          "complete": true,
+          "nodes": 0,
+          "native_ms": 0.865,
+          "action": "Move(kind='play', placements=(Placement(row=12, col=12, letter='I', is_blank=False), Placement(row=12, col=13, letter='D', is_blank=False), Placement(row=12, col=14, letter='S', is_blank=False)), score=12, words=('IDS', 'SI'), main_word='IDS', direction='H', row=12, col=12, exchange=())",
+          "fallback_legal": true,
+          "wall_ms": 17284.9871001672,
+          "budget_ms": 5000
+        },
+        {
+          "arm": "root_spread",
+          "complete": true,
+          "margin": 7,
+          "category": 1,
+          "nodes": 5612,
+          "native_ms": 879.3471000000001,
+          "wall_ms": 1014.9658999871463,
+          "budget_ms": 5000
+        },
+        {
+          "arm": "recorded_action_child_spread",
+          "complete": true,
+          "margin": -4,
+          "category": -1,
+          "nodes": 2214,
+          "native_ms": 309.21840000000003,
+          "wall_ms": 12743.704300140962,
+          "budget_ms": 5000
+        }
+      ],
+      "independent_exact_agreement": true,
+      "proven_missed_win": false,
+      "historical_result": "W",
+      "historical_spread": 26,
+      "strict_verified_loss_miss": false,
+      "verified_counterfactual_win_in_control": true,
+      "screen_flag_before_historical_outcome": true,
+      "historical_decision_wall_ms": 10.137359
+    },
+    {
+      "opponent": "simming",
+      "seed": 20301836,
+      "game_index": 0,
+      "turn_index": 22,
+      "rack_total": 8,
+      "public_lead": -21,
+      "view_sha256": "1dee025ab1f98776919af5cb42991e38697e1aa9545c362dd618d06c9d6860ea",
+      "recorded_notation": [
+        "TOLA",
+        "IT",
+        "TO",
+        "NA"
+      ],
+      "historical_legal": true,
+      "calls": [
+        {
+          "arm": "root_wdl",
+          "category": null,
+          "complete": false,
+          "nodes": 36545,
+          "native_ms": 5000.0998,
+          "action": "Move(kind='play', placements=(Placement(row=1, col=13, letter='T', is_blank=False), Placement(row=2, col=13, letter='A', is_blank=False)), score=17, words=('TAU', 'TI', 'WAG'), main_word='TAU', direction='V', row=1, col=13, exchange=())",
+          "fallback_legal": true,
+          "wall_ms": 19558.16820007749,
+          "budget_ms": 5000
+        },
+        {
+          "arm": "root_spread",
+          "complete": false,
+          "margin": null,
+          "category": null,
+          "nodes": 34523,
+          "native_ms": 5000.0396,
+          "wall_ms": 5164.856999879703,
+          "budget_ms": 5000
+        },
+        {
+          "arm": "recorded_action_child_spread",
+          "complete": true,
+          "margin": -20,
+          "category": -1,
+          "nodes": 689,
+          "native_ms": 97.0444,
+          "wall_ms": 14765.197899891064,
+          "budget_ms": 5000
+        }
+      ],
+      "independent_exact_agreement": null,
+      "proven_missed_win": false,
+      "historical_result": "L",
+      "historical_spread": -20,
+      "strict_verified_loss_miss": false,
+      "verified_counterfactual_win_in_control": false,
+      "screen_flag_before_historical_outcome": false,
+      "historical_decision_wall_ms": 8.449400076642632
+    },
+    {
+      "opponent": "simming",
+      "seed": 20301840,
+      "game_index": 1,
+      "turn_index": 23,
+      "rack_total": 7,
+      "public_lead": 16,
+      "view_sha256": "f4fc8001ee0c72239cdff478f5eaeaec8ba3d8e99c61eb07f17f1d4fee80b6df",
+      "recorded_notation": [
+        "PAH",
+        "WEEP"
+      ],
+      "historical_legal": true,
+      "calls": [
+        {
+          "arm": "root_wdl",
+          "category": 1,
+          "complete": true,
+          "nodes": 0,
+          "native_ms": 0.4285,
+          "action": "Move(kind='play', placements=(Placement(row=3, col=13, letter='P', is_blank=False), Placement(row=4, col=13, letter='A', is_blank=False), Placement(row=5, col=13, letter='H', is_blank=False)), score=25, words=('PAH', 'WEEP'), main_word='PAH', direction='V', row=3, col=13, exchange=())",
+          "fallback_legal": true,
+          "wall_ms": 15994.570199865848,
+          "budget_ms": 5000
+        },
+        {
+          "arm": "root_spread",
+          "complete": true,
+          "margin": 49,
+          "category": 1,
+          "nodes": 9886,
+          "native_ms": 1562.446,
+          "wall_ms": 1714.7590999957174,
+          "budget_ms": 5000
+        },
+        {
+          "arm": "recorded_action_child_spread",
+          "complete": true,
+          "margin": 49,
+          "category": 1,
+          "nodes": 0,
+          "native_ms": 0.0,
+          "wall_ms": 12531.795300077647,
+          "budget_ms": 5000
+        }
+      ],
+      "independent_exact_agreement": true,
+      "proven_missed_win": false,
+      "historical_result": "W",
+      "historical_spread": 49,
+      "strict_verified_loss_miss": false,
+      "verified_counterfactual_win_in_control": false,
+      "screen_flag_before_historical_outcome": false,
+      "historical_decision_wall_ms": 10.392700089141726
+    }
+  ],
+  "summary": {
+    "n": 4,
+    "legal_actions": 4,
+    "complete_root_wdl": 3,
+    "complete_root_spread": 2,
+    "independent_agreements": 2,
+    "proven_missed_wins": 0,
+    "strict_verified_loss_misses": 0,
+    "verified_counterfactual_wins_in_actual_wins": 1,
+    "note": "Strict missed-win gate requires actual historical loss, complete root WDL + exact-spread agreement, and completed nonwinning recorded-action continuation."
+  }
+}

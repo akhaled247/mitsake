@@ -1,0 +1,11 @@
+# M-1057 bounded win-first bag-empty proof diagnostic
+
+**Hypothesis.** At 7–10 combined rack tiles, proving a win (`final spread >= 1`) and then a draw (`>= 0`) with null-window alpha-beta can return a competitive category sooner than proving exact spread. The prototype uses the existing full legal move generation, alpha-beta TT bound semantics, 5,000 ms absolute budget, and deterministic immediate-score legal fallback. It is a separate native API; no SearchAgent dispatch/default changes.
+
+**Frozen positions.** `M-1057_frozen_positions.json` contains six untouched complete M951 public views, disjoint by digest from all M1056 positions. Three competitive/can-flip states have current lead within ±60; three ordinary losing controls have lead ≤−90. All have empty bags and 7–10 rack tiles. Selection uses only the public pre-move view and the completed-game status required to admit the archived source. No hidden/future state is passed to the solver.
+
+**Per position.** Randomized fixed order runs the 5,000 ms win-first proof and champion threshold-6 root action (6 candidates ×4 trials, depth1). Record category, completion, action legality, proof nodes, external wall and fallback. Separately run bounded full exact root, plus bounded exact continuations for the win-first and threshold-6 actions, each with a 5,000 ms cap. Record exact oracle category/spread and action regret only when complete. Incomplete exact values are missing, not treated as losses. Persist a progress record before each call. No position replacement.
+
+**Conditional local-game screen.** A fresh registered, seat-swapped local Mitsake-vs-Mitsake comparison is eligible only if all three competitive proofs complete, no proof category disagrees with any completed exact oracle, the win-first action has no category regression versus threshold-6 on comparable competitive positions, and at least one strict W/D category upgrade is observed. All returned actions must be legal; capped paths must return the verified legal fallback. Otherwise stop without games. Any game block must be separately registered/reserved before invocation. No strength claim from this diagnostic; M1038 remains held.
+
+**Artifacts.** Native API prototype `solve_endgame_outcome_bounded`; runner `mitsake/scripts/m1057_winfirst_diagnostic.py`; profile `M-1057_profile.json`.

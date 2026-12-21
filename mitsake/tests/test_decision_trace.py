@@ -21,7 +21,7 @@ from scrabble_engine.decision_trace import (
     component_delta,
 )
 from scrabble_engine.evaluate import equity, tie_key
-from scrabble_engine.game import Game
+from scrabble_engine.game import Game, play_match
 from scrabble_engine.lexicon import Lexicon
 from scrabble_engine.macondo_match import _search_agent, play_search_vs_macondo
 from scrabble_engine.moves import generate_plays, generate_plays_max_score, notation
@@ -60,6 +60,20 @@ def test_trace_disabled_matches_enabled_choice_and_rng():
     assert on.last_decision_trace.research_artifact is True
     assert on.last_decision_trace.selected_notation == notation(view.board, move_on)
     assert on.last_decision_trace.formula == "score - reply_score + leave"
+
+
+def test_depth1_trace_identifies_python_backend_override(monkeypatch):
+    monkeypatch.setenv("SCRABBLE_ENGINE", "rust")
+    _, view = _opening()
+    agent = SearchAgent(
+        seed=5, candidates=3, trials=2, exact_endgame=False, decision_trace=True
+    )
+    agent.choose(view)
+    assert agent.last_decision_trace is not None
+    extras = agent.last_decision_trace.to_dict()["extras"]
+    assert extras["execution_backend"] == "python"
+    assert extras["native_backend_eligible_without_trace"] is True
+    assert extras["trace_changes_backend"] is True
 
 
 def test_repeated_trace_is_deterministic():
@@ -152,6 +166,31 @@ def test_macondo_turn_observer_emits_rack_and_depth2_decision_diagnostics(monkey
     assert trace["candidate_count"] == len(trace["candidates"])
     assert all("root_id" in candidate and "observed_trials" in candidate for candidate in trace["candidates"])
     assert all("mean_utility" in candidate for candidate in trace["candidates"])
+
+
+def test_decision_error_keeps_replayable_public_view_without_hidden_rack():
+    game, _ = _opening()
+    events = []
+
+    class FailingAgent:
+        def choose(self, _view):
+            raise RuntimeError("synthetic decision cap")
+
+    with pytest.raises(RuntimeError, match="synthetic decision cap"):
+        play_match(
+            game,
+            lambda _player: FailingAgent(),
+            max_turns=1,
+            turn_observer=events.append,
+            public_view_capture_player=0,
+        )
+    assert len(events) == 1
+    event = events[0]
+    assert event["event_type"] == "decision_error"
+    assert event["public_view_before"]["rack"]
+    assert event["public_view_before"]["opponent_rack_size"] == 7
+    assert "opponent_rack" not in event["public_view_before"]
+    assert "bag_tiles" not in event["public_view_before"]
 
 
 def test_equal_utilities_keep_the_earlier_equity_candidate(monkeypatch):

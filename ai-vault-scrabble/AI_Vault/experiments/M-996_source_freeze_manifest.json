@@ -1,0 +1,100 @@
+﻿{
+    "experiment_id":  "M-996",
+    "status":  "FROZEN_PRE_INVOCATION",
+    "frozen_utc":  "2026-12-13T01:06:05Z",
+    "base_head":  "cf6cd80f7ba9545256b1a399a4bfde6c51121958",
+    "worktree":  "C:\\GitHub\\scrabble-wt-m964-helper-deadline",
+    "worktree_head":  "cf6cd80f7ba9545256b1a399a4bfde6c51121958",
+    "engine_source_reference":  {
+                                    "manifest":  "ai-vault-scrabble/AI_Vault/experiments/M-966_candidate_freeze_manifest.json",
+                                    "sha256":  "544d5082b16d6aafdc549482c757335b5535bd433ef8b5f54b40d533e58d4149",
+                                    "candidate_files_rechecked":  8,
+                                    "candidate_file_hashes_match_reference":  true,
+                                    "engine_behavior_source_delta":  "none from M-966 frozen package; arm difference is search trials 4 vs 64"
+                                },
+    "instrumentation":  {
+                            "merge_external_scores_path":  "mitsake/scripts/run_bench_external.py",
+                            "merge_external_scores_sha256":  "3f67e6957dddd72c0143a15e7e0cdcf4bba326c21994d81ac477595dc7ed93fa",
+                            "merge_regression_test_sha256":  "6ff85107df358cc7d5b25a6081ad186e15dc5b1b957467fc60fe9d3783da640c",
+                            "ex043_panel_sha256":  "2041c733cf02ab7f868e87817c6d3e5bf351bcd332cb1266c047cdb236bf88b5",
+                            "m966_reference_wrapper_sha256":  "01c35edf2e741215e23d90d53845d2786d652d3e7e1bd8113b2b3e4d96e9de1a",
+                            "m996_panel_wrapper_sha256":  "3b7b80d74ae4ce9e57d1fa94da0514af9962c108aa2013c4d7e1e4cbeeae7f25",
+                            "m996_paired_analyzer_sha256":  "3c5edd565a8134d48e753df3cf5d20ca06040b539859153c89e20514cf98ad0e",
+                            "m996_turn_analyzer_sha256":  "a8a3741dfdb0bc81691f1657f7574126bf46143f0692b6fcbdb677fffeb3cbad",
+                            "turn_capture":  {
+                                                 "search_public_view":  true,
+                                                 "search_acting_rack":  true,
+                                                 "macondo_rack":  false,
+                                                 "search_decision_diagnostics":  false
+                                             },
+                            "m996_arm_launcher_sha256":  "e66d2b7b6d072f2c14c6365a6f04a72c896311bcd1d03e2e0e8386e989fd9bdf"
+                        },
+    "native_extension":  {
+                             "build":  "maturin 1.15.0 --release from frozen worktree source",
+                             "python":  "CPython 3.13 isolated worktree venv with system site packages",
+                             "path":  "C:\\GitHub\\scrabble-wt-m964-helper-deadline\\mitsake\\.venv\\Lib\\site-packages\\scrabble_native\\scrabble_native.cp313-win_amd64.pyd",
+                             "bytes":  2979328,
+                             "sha256":  "f5e2e43cb543b582fa65d1a954e3d4486193510ff88ce802ef37871661ecbf85",
+                             "root_workspace_extension_modified":  false
+                         },
+    "opponent_and_lexicon":  {
+                                 "opponent":  "Macondo v0.13.9 SIMMING_BOT / macondo-elite",
+                                 "opponent_version":  "v0.13.9+8a2a24b+NWL23.kwg+NWL23.klv2+cgp-bot-context-bound-m964+SIMMING_BOT",
+                                 "macondo_sha256":  "25d0cca69144b2f309fdb80ae1d56c311f6a996b06c41b1c1bd52d2c8220e070",
+                                 "helper_sha256":  "5fd165327903aefc617ace8c9d07820555e9a77ad222aad375589ed3fd898e54",
+                                 "nwl23_kwg_sha256":  "3e74af981fdd974e107283f686da0fe4b7ec84ad0d825d444330c338c33b91ba",
+                                 "nwl23_klv2_sha256":  "37dea945c29c3773eb4cd5a4117f3d3256c8b548cd3bf3b5ce8a219cb5e0a3fa",
+                                 "asset_location":  "local only; no NWL23 asset contents transferred"
+                             },
+    "arms":  {
+                 "baseline":  {
+                                  "candidates":  6,
+                                  "trials":  4,
+                                  "rollout_depth":  1,
+                                  "rollout_utility":  "legacy",
+                                  "reply_eval":  "max_score",
+                                  "total_decision_deadline_ms":  2500,
+                                  "exact_endgame_tile_threshold":  6
+                              },
+                 "candidate":  {
+                                   "candidates":  6,
+                                   "trials":  64,
+                                   "rollout_depth":  1,
+                                   "rollout_utility":  "legacy",
+                                   "reply_eval":  "max_score",
+                                   "total_decision_deadline_ms":  2500,
+                                   "exact_endgame_tile_threshold":  6
+                               }
+             },
+    "workers_and_clock":  {
+                              "MITSAKE_SEARCH_PARALLEL_WORKERS":  "1",
+                              "MACONDO_BOT_SIM_THREADS":  "1",
+                              "GOMAXPROCS":  "1",
+                              "MACONDO_BOT_DECISION_TIMEOUT_SEC":  "2.5",
+                              "MACONDO_CGP_BOT_TIMEOUT_SIM":  "600",
+                              "watchdog_is_thinking_time":  false
+                          },
+    "host":  {
+                 "cpu":  "AMD Ryzen 7 PRO 8840HS w/ Radeon 780M Graphics",
+                 "physical_cores":  8,
+                 "logical_processors":  16,
+                 "os":  "Microsoft Windows 11 Pro",
+                 "version":  "10.0.26200",
+                 "build":  "26200"
+             },
+    "seeds":  {
+                  "base_seed":  20301075,
+                  "clusters":  20,
+                  "last_seed":  20301094,
+                  "games_per_arm":  40,
+                  "shared_across_arms":  true,
+                  "status":  "CONSUMED"
+              },
+    "verification":  {
+                         "focused_pytest_nodes":  41,
+                         "focused_pytest_result":  "passed 2026-12-13",
+                         "result_artifact_check":  "validate-only passed for both arms; no games invoked",
+                         "frozen_reference_wrapper_sha256":  "verified",
+                         "pinned_assets_sha256":  "verified locally"
+                     }
+}

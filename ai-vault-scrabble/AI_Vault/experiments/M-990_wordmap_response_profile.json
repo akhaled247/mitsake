@@ -1,0 +1,50 @@
+{
+  "experiment": "M-990",
+  "date": "2026-12-12",
+  "route": "local native best-play response diagnostic",
+  "status": "NO_CANDIDATE_PERFORMANCE_GATE_FAILED",
+  "lexicon": {
+    "name": "repository default local lexicon",
+    "words": 196601,
+    "transferred": false
+  },
+  "candidate": "opt-in in-memory rack-subset multiset index and word-map response generator",
+  "correctness": {
+    "fixture_tests": "2 passed",
+    "production_lexicon_position_parity": "10/10 selected result tuples and legal-play counts matched",
+    "selected_tuple": "score, word, row, column, direction, placements, legal count"
+  },
+  "index": {
+    "build_seconds": 0.12123440008144826,
+    "reported_payload_bytes_estimate": 6368482,
+    "memory_note": "rough payload estimate; excludes allocator and HashMap bucket overhead"
+  },
+  "measurement": {
+    "paired_repeats_per_position": 7,
+    "order": "alternating control-treatment and treatment-control",
+    "positions": {
+      "development": {
+        "count": 5,
+        "control_median_ms_by_position": [1.5300000086426735, 4.696199903264642, 1.4936999650672078, 2.88609997369349, 0.9879000717774034],
+        "candidate_median_ms_by_position": [3.737799939699471, 10.906800045631826, 5.696300067938864, 6.848299992270768, 4.255000036209822],
+        "median_of_position_latency_ratios": 2.443006482735532,
+        "median_candidate_latency_over_median_control_latency": 3.723071918798411
+      },
+      "heldout": {
+        "count": 5,
+        "control_median_ms_by_position": [6.797900074161589, 1.003999961540103, 1.452399999834597, 1.4175999676808715, 0.7444999646395445],
+        "candidate_median_ms_by_position": [9.771700017154217, 5.151999997906387, 3.9612000109627843, 4.782099975273013, 3.535500029101968],
+        "median_of_position_latency_ratios": 3.3733775989684234,
+        "median_candidate_latency_over_median_control_latency": 3.3733775989684234
+      }
+    },
+    "gate": "FAIL: preregistered requirement was at least 10% lower median response latency on both cohorts and no p90 regression; candidate was slower on every sampled position in both cohorts."
+  },
+  "limitations": [
+    "small development and held-out cohorts; no confidence interval claimed",
+    "positions generated locally from two deterministic GreedyAgent games, not competitive matches",
+    "diagnostic is not evidence of strength, whole-decision time, or game-total time"
+  ],
+  "rollback": "M-990 source prototype removed after the registered performance failure; unrelated work in lib.rs preserved",
+  "benchmark_environment": "Windows x86_64, CPython 3.13, Rust release extension, local repository workspace"
+}

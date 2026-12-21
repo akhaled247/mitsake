@@ -1,0 +1,74 @@
+{
+  "counterfactual_actions_legal": true,
+  "counterfactual_pipeline": {
+    "action_change_positions": 1,
+    "continuation": "current champion SearchAgent from the compared root action to terminal",
+    "feature_score_latency_ms": {
+      "max": 2293.5857998672873,
+      "median": 1597.4530999083072,
+      "p95": 2223.9725298713893
+    },
+    "mean_spread_delta": -105.0,
+    "mean_wd_delta": -0.5,
+    "paired_rollout_worlds_per_position": 1,
+    "phase_mean_wd_delta": {
+      "early": -0.5
+    },
+    "position_cluster_bootstrap_ci95": [
+      -1.0,
+      0.0
+    ],
+    "positions": [
+      {
+        "champion_action": "9F SWIM 41",
+        "cluster_seed": 20301805,
+        "mean_spread_delta": -210.0,
+        "mean_wd_delta": -1.0,
+        "model_action": "9F AW 22",
+        "phase": "early",
+        "position_id": "DEV-M1101-L01"
+      },
+      {
+        "champion_action": "6H DEF 34",
+        "cluster_seed": 20301806,
+        "mean_spread_delta": 0.0,
+        "mean_wd_delta": 0.0,
+        "model_action": "6H DEF 34",
+        "phase": "early",
+        "position_id": "DEV-M1101-C01"
+      }
+    ],
+    "total_paired_worlds": 2
+  },
+  "counterfactual_positions_source": "archived M1101 development views, not M1102 test",
+  "experiment_id": "M1102",
+  "independent_worlds_per_position": 1,
+  "status": "NON_TEST_PIPELINE_SMOKE_PASS",
+  "validation_calibration_pipeline": {
+    "calibrated_spread_mae": 49.16089525430017,
+    "clusters": 15,
+    "decisions": 722,
+    "games": 30,
+    "labels_split": "validation",
+    "linear_brier": 0.24958001988413087,
+    "linear_game_weighted_nll": 0.3896334233427744,
+    "linear_minus_mlp_nll": 0.01967852091742034,
+    "linear_spread_baseline_mae": 44.83181812084624,
+    "mean_observed_spread": 0.20409968560693148,
+    "mean_spread_prediction": 0.20409973262174375,
+    "mlp_brier": 0.23904966392013868,
+    "mlp_ece_10bin": 0.025527162441256322,
+    "mlp_game_weighted_nll": 0.36995490242535406,
+    "nll_delta_cluster_bootstrap_ci95": [
+      -0.004649651112655798,
+      0.04783003355065982
+    ],
+    "predicted_spread_slope": 0.9906861180176357,
+    "wdl_class_prevalence": [
+      360,
+      0,
+      362
+    ]
+  },
+  "worlds_are_smoke_only": true
+}

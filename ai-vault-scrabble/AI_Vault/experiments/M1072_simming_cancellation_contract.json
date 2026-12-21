@@ -1,0 +1,43 @@
+﻿{
+  "experiment": "M1072_simming_cancellation_contract",
+  "date": "2026-12-13",
+  "status": "BEST_SO_FAR_CAP_VALIDATED",
+  "pinned_helper": {
+    "binary_sha256": "5fd165327903aefc617ace8c9d07820555e9a77ad222aad375589ed3fd898e54",
+    "source": "mitsake/cmd/macondo-cgp-bot-v0.13.9-context-bound/main.go",
+    "source_sha256_from_M964_freeze": "ec88ff10732365be75843dc3531c6b3988ba36980a2402957feb97af0c89fea5",
+    "source_provenance": "M-964 candidate freeze manifest; exact helper source in C:/GitHub/scrabble-wt-m964-helper-deadline",
+    "macondo_module": "github.com/domino14/macondo v0.13.9",
+    "relevant_source_contract": [
+      "main.go records ctx.Err and elapsed after tp.BestPlay(ctx)",
+      "main.go emits METRICS_JSON, returns an error before PLAY only when BestPlay returned a non-nil error",
+      "v0.13.9 montecarlo.Simmer.simulate sorts plays and treats context.Canceled/context.DeadlineExceeded as normal stops"
+    ]
+  },
+  "seedless_probe": {
+    "state": "M996 public opening, seed 20301075 turn 0; opponent rack hidden",
+    "decision_timeout_sec": 2.5,
+    "process_returncode": 0,
+    "context_error": "context deadline exceeded",
+    "bestplay_elapsed_ns": 2539759300,
+    "completed_iterations": 37,
+    "bestplay_ranking": [
+      {"rank":1,"action":"8G REAVOW","win_pct":58.7},
+      {"rank":2,"action":"8C AVOWER","win_pct":58.1},
+      {"rank":3,"action":"8F REAVOW","win_pct":58.1},
+      {"rank":4,"action":"8H REAVOW","win_pct":57.9}
+    ],
+    "emitted_play": "8G REAVOW",
+    "emitted_play_matches_rank_1": true,
+    "emitted_play_legal": true,
+    "legal_move_count": 426,
+    "outer_helper_wall_ms": 2603.7
+  },
+  "adapter": {
+    "path": "mitsake/scrabble_engine/macondo_client.py",
+    "behavior": "parses one METRICS_JSON and PLAY; context_error is telemetry, not an exception or replacement move",
+    "decision": "No adapter change is warranted. A capped completed-iteration best-so-far action is not a static fallback. Preserve and report the context deadline as cap provenance."
+  },
+  "panel_readiness": "Supported pinned 2.5-second decision cap may be used prospectively with explicit per-call cap/fallback provenance and equal charged outer choose wall. Cumulative game-clock runner/preflight remains a separate gate.",
+  "correction": "Supersedes M1072_simming_panel_preflight_stop.json's preliminary claim that ordinary BestPlay did not produce a completed policy choice; the timeout is the configured cap and the helper returned the best choice from 37 completed iterations."
+}

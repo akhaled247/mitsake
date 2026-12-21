@@ -1,0 +1,7 @@
+# M1107 competitive bag-empty champion proof audit
+
+Audit four complete-panel public decisions frozen before solver calls: a near-tie Quackle loss and win control, and a near-tie SIMMING loss and win control. Each view has an empty bag and 7–10 combined rack tiles. The historical champion's recorded move is fixed. M1094 trace hashes and M1099 turn-progress hash are retained; unseen tiles are used as the exact opponent rack only because the public bag is empty.
+
+For every frozen state, run three bounded calls in a deterministic shuffled order: (1) current W/D/L root proof, `native_solve_endgame_outcome_bounded`, max rack 10 and 5,000 ms; (2) exact-spread root reference, `native_solve_exact_bounded`, max rack 10 and 5,000 ms; (3) exact-spread proof of the recorded champion action's child state, same bound. Each timeout is censored/incomplete; a legal fallback is never labeled a proof. The full-spread root result independently checks every completed W/D root category. A missed proven win requires a completed root win proof plus a completed champion-child exact value <=0. Report wall/nodes/legal move and the historical actual decision wall.
+
+No tuning, games, or seeds. A source correction is justified only if a recorded champion loss has a root win independently cross-checked by completed exact spread, and the champion's fixed action is exactly proved non-winning within the same 5 s cap. Otherwise preserve the existing opt-in proof API and report search-limit versus no-miss evidence. This is a four-position diagnostic, not a strength estimate.

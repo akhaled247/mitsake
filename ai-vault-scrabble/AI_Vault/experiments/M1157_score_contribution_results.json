@@ -1,0 +1,190 @@
+{
+  "experiment": "M1157",
+  "status": "RETROSPECTIVE_SCORE_DECOMPOSITION",
+  "games": 80,
+  "clusters": 40,
+  "actors": {
+    "Mitsake": {
+      "early": {
+        "points": 15675,
+        "bingos": 82,
+        "bingo_points": 6383,
+        "ordinary_plays": 310,
+        "ordinary_points": 9292,
+        "exchanges": 5,
+        "passes": 0,
+        "plays": 392
+      },
+      "middle": {
+        "points": 9916,
+        "bingos": 45,
+        "bingo_points": 3499,
+        "ordinary_plays": 197,
+        "ordinary_points": 6417,
+        "exchanges": 0,
+        "passes": 0,
+        "plays": 242
+      },
+      "late": {
+        "points": 4882,
+        "bingos": 19,
+        "bingo_points": 1544,
+        "ordinary_plays": 112,
+        "ordinary_points": 3338,
+        "exchanges": 0,
+        "passes": 0,
+        "plays": 131
+      },
+      "endgame": {
+        "points": 4718,
+        "bingos": 13,
+        "bingo_points": 1005,
+        "ordinary_plays": 165,
+        "ordinary_points": 3713,
+        "exchanges": 0,
+        "passes": 4,
+        "plays": 178
+      }
+    },
+    "Quackle Toronto": {
+      "early": {
+        "points": 14594,
+        "bingos": 89,
+        "bingo_points": 6848,
+        "ordinary_plays": 289,
+        "ordinary_points": 7746,
+        "exchanges": 17,
+        "passes": 0,
+        "plays": 378
+      },
+      "middle": {
+        "points": 8403,
+        "bingos": 41,
+        "bingo_points": 3365,
+        "ordinary_plays": 197,
+        "ordinary_points": 5038,
+        "exchanges": 6,
+        "passes": 0,
+        "plays": 238
+      },
+      "late": {
+        "points": 4573,
+        "bingos": 21,
+        "bingo_points": 1762,
+        "ordinary_plays": 105,
+        "ordinary_points": 2811,
+        "exchanges": 6,
+        "passes": 0,
+        "plays": 126
+      },
+      "endgame": {
+        "points": 5100,
+        "bingos": 17,
+        "bingo_points": 1279,
+        "ordinary_plays": 177,
+        "ordinary_points": 3821,
+        "exchanges": 0,
+        "passes": 2,
+        "plays": 194
+      }
+    }
+  },
+  "mean_cluster_differences_mitsake_minus_quackle": {
+    "points_early": {
+      "mean": 13.5125,
+      "cluster_bootstrap_95_ci": [
+        -1.2,
+        28.6625
+      ]
+    },
+    "points_middle": {
+      "mean": 18.9125,
+      "cluster_bootstrap_95_ci": [
+        4.125,
+        33.3375
+      ]
+    },
+    "points_late": {
+      "mean": 3.8625,
+      "cluster_bootstrap_95_ci": [
+        -5.9625,
+        14.0
+      ]
+    },
+    "points_endgame": {
+      "mean": -4.775,
+      "cluster_bootstrap_95_ci": [
+        -13.25,
+        3.7
+      ]
+    },
+    "bingo_points_early": {
+      "mean": -5.8125,
+      "cluster_bootstrap_95_ci": [
+        -26.8375,
+        14.65
+      ]
+    },
+    "bingo_points_middle": {
+      "mean": 1.675,
+      "cluster_bootstrap_95_ci": [
+        -13.3125,
+        16.6125
+      ]
+    },
+    "bingo_points_late": {
+      "mean": -2.725,
+      "cluster_bootstrap_95_ci": [
+        -14.7375,
+        9.2125
+      ]
+    },
+    "bingo_points_endgame": {
+      "mean": -3.425,
+      "cluster_bootstrap_95_ci": [
+        -12.7625,
+        5.75
+      ]
+    },
+    "ordinary_points_early": {
+      "mean": 19.325,
+      "cluster_bootstrap_95_ci": [
+        8.1375,
+        31.2125
+      ]
+    },
+    "ordinary_points_middle": {
+      "mean": 17.2375,
+      "cluster_bootstrap_95_ci": [
+        6.3875,
+        28.4125
+      ]
+    },
+    "ordinary_points_late": {
+      "mean": 6.5875,
+      "cluster_bootstrap_95_ci": [
+        -0.3625,
+        13.4625
+      ]
+    },
+    "ordinary_points_endgame": {
+      "mean": -1.35,
+      "cluster_bootstrap_95_ci": [
+        -7.1875,
+        4.4875
+      ]
+    },
+    "final_spread": {
+      "mean": 25.7625,
+      "cluster_bootstrap_95_ci": [
+        3.65,
+        48.4875
+      ]
+    }
+  },
+  "limitations": [
+    "retrospective descriptive analysis",
+    "does not attribute causality to moves",
+    "game score may include terminal rack adjustments not present in move-point totals"
+  ]
+}

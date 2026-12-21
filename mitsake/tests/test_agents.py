@@ -40,7 +40,7 @@ def test_symmetric_root_support_is_default_off_and_guarded_to_m952_court():
         search_depth2_symmetric_root_support=True,
     )
     assert agent.search_depth2_symmetric_root_support is True
-    with pytest.raises(ValueError, match="registered M952"):
+    with pytest.raises(ValueError, match="M952"):
         SearchAgent(
             candidates=12,
             trials=8,

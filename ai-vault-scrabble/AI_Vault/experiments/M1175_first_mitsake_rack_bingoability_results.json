@@ -1,0 +1,1364 @@
+{
+  "experiment": "M1175",
+  "status": "RETROSPECTIVE_DESCRIPTIVE_ONLY",
+  "records": 160,
+  "outcome_rates": {
+    "M1126_control": {
+      "win": {
+        "games": 43,
+        "empty_board_bingo_games": 10,
+        "actual_board_bingo_games": 13,
+        "empty_board_bingo_rate": 0.23255813953488372,
+        "actual_board_bingo_rate": 0.3023255813953488
+      },
+      "loss": {
+        "games": 37,
+        "empty_board_bingo_games": 3,
+        "actual_board_bingo_games": 3,
+        "empty_board_bingo_rate": 0.08108108108108109,
+        "actual_board_bingo_rate": 0.08108108108108109
+      }
+    },
+    "M1126_depth2": {
+      "win": {
+        "games": 44,
+        "empty_board_bingo_games": 11,
+        "actual_board_bingo_games": 13,
+        "empty_board_bingo_rate": 0.25,
+        "actual_board_bingo_rate": 0.29545454545454547
+      },
+      "loss": {
+        "games": 36,
+        "empty_board_bingo_games": 2,
+        "actual_board_bingo_games": 4,
+        "empty_board_bingo_rate": 0.05555555555555555,
+        "actual_board_bingo_rate": 0.1111111111111111
+      }
+    }
+  },
+  "win_loss_differences": {
+    "M1126_control": {
+      "empty_board_bingo_rate": {
+        "win_minus_loss": 0.15147705845380263,
+        "cluster_bootstrap_95_ci": [
+          0.007483739837398411,
+          0.304517543859649
+        ]
+      },
+      "actual_board_bingo_rate": {
+        "win_minus_loss": 0.22124450031426773,
+        "cluster_bootstrap_95_ci": [
+          0.04962778159114331,
+          0.40318323306695386
+        ]
+      }
+    },
+    "M1126_depth2": {
+      "empty_board_bingo_rate": {
+        "win_minus_loss": 0.19444444444444445,
+        "cluster_bootstrap_95_ci": [
+          0.034519509065898464,
+          0.36
+        ]
+      },
+      "actual_board_bingo_rate": {
+        "win_minus_loss": 0.18434343434343436,
+        "cluster_bootstrap_95_ci": [
+          0.0006443400802628871,
+          0.3746882992327364
+        ]
+      }
+    }
+  },
+  "bootstrap": {
+    "unit": "M1126 seed cluster",
+    "resamples": 10000,
+    "seed": 1175
+  },
+  "raw_first_turn_rows": [
+    {
+      "arm": "M1126_control",
+      "cluster": 1,
+      "outcome": "win",
+      "empty_board_bingo": false,
+      "actual_board_bingo": false,
+      "bag_count": 86
+    },
+    {
+      "arm": "M1126_control",
+      "cluster": 1,
+      "outcome": "loss",
+      "empty_board_bingo": false,
+      "actual_board_bingo": false,
+      "bag_count": 83
+    },
+    {
+      "arm": "M1126_control",
+      "cluster": 2,
+      "outcome": "loss",
+      "empty_board_bingo": false,
+      "actual_board_bingo": false,
+      "bag_count": 86
+    },
+    {
+      "arm": "M1126_control",
+      "cluster": 2,
+      "outcome": "loss",
+      "empty_board_bingo": false,
+      "actual_board_bingo": false,
+      "bag_count": 86
+    },
+    {
+      "arm": "M1126_control",
+      "cluster": 3,
+      "outcome": "win",
+      "empty_board_bingo": false,
+      "actual_board_bingo": false,
+      "bag_count": 86
+    },
+    {
+      "arm": "M1126_control",
+      "cluster": 3,
+      "outcome": "loss",
+      "empty_board_bingo": false,
+      "actual_board_bingo": false,
+      "bag_count": 81
+    },
+    {
+      "arm": "M1126_control",
+      "cluster": 4,
+      "outcome": "win",
+      "empty_board_bingo": true,
+      "actual_board_bingo": true,
+      "bag_count": 86
+    },
+    {
+      "arm": "M1126_control",
+      "cluster": 4,
+      "outcome": "loss",
+      "empty_board_bingo": false,
+      "actual_board_bingo": false,
+      "bag_count": 79
+    },
+    {
+      "arm": "M1126_control",
+      "cluster": 5,
+      "outcome": "loss",
+      "empty_board_bingo": false,
+      "actual_board_bingo": false,
+      "bag_count": 86
+    },
+    {
+      "arm": "M1126_control",
+      "cluster": 5,
+      "outcome": "win",
+      "empty_board_bingo": true,
+      "actual_board_bingo": true,
+      "bag_count": 84
+    },
+    {
+      "arm": "M1126_control",
+      "cluster": 6,
+      "outcome": "loss",
+      "empty_board_bingo": false,
+      "actual_board_bingo": false,
+      "bag_count": 86
+    },
+    {
+      "arm": "M1126_control",
+      "cluster": 6,
+      "outcome": "win",
+      "empty_board_bingo": false,
+      "actual_board_bingo": false,
+      "bag_count": 86
+    },
+    {
+      "arm": "M1126_control",
+      "cluster": 7,
+      "outcome": "loss",
+      "empty_board_bingo": false,
+      "actual_board_bingo": false,
+      "bag_count": 86
+    },
+    {
+      "arm": "M1126_control",
+      "cluster": 7,
+      "outcome": "win",
+      "empty_board_bingo": false,
+      "actual_board_bingo": false,
+      "bag_count": 81
+    },
+    {
+      "arm": "M1126_control",
+      "cluster": 8,
+      "outcome": "loss",
+      "empty_board_bingo": false,
+      "actual_board_bingo": false,
+      "bag_count": 86
+    },
+    {
+      "arm": "M1126_control",
+      "cluster": 8,
+      "outcome": "loss",
+      "empty_board_bingo": true,
+      "actual_board_bingo": true,
+      "bag_count": 86
+    },
+    {
+      "arm": "M1126_control",
+      "cluster": 9,
+      "outcome": "loss",
+      "empty_board_bingo": false,
+      "actual_board_bingo": false,
+      "bag_count": 86
+    },
+    {
+      "arm": "M1126_control",
+      "cluster": 9,
+      "outcome": "win",
+      "empty_board_bingo": false,
+      "actual_board_bingo": false,
+      "bag_count": 86
+    },
+    {
+      "arm": "M1126_control",
+      "cluster": 10,
+      "outcome": "loss",
+      "empty_board_bingo": false,
+      "actual_board_bingo": false,
+      "bag_count": 86
+    },
+    {
+      "arm": "M1126_control",
+      "cluster": 10,
+      "outcome": "win",
+      "empty_board_bingo": true,
+      "actual_board_bingo": true,
+      "bag_count": 86
+    },
+    {
+      "arm": "M1126_control",
+      "cluster": 11,
+      "outcome": "win",
+      "empty_board_bingo": true,
+      "actual_board_bingo": true,
+      "bag_count": 86
+    },
+    {
+      "arm": "M1126_control",
+      "cluster": 11,
+      "outcome": "loss",
+      "empty_board_bingo": false,
+      "actual_board_bingo": false,
+      "bag_count": 79
+    },
+    {
+      "arm": "M1126_control",
+      "cluster": 12,
+      "outcome": "loss",
+      "empty_board_bingo": false,
+      "actual_board_bingo": false,
+      "bag_count": 86
+    },
+    {
+      "arm": "M1126_control",
+      "cluster": 12,
+      "outcome": "loss",
+      "empty_board_bingo": false,
+      "actual_board_bingo": false,
+      "bag_count": 80
+    },
+    {
+      "arm": "M1126_control",
+      "cluster": 13,
+      "outcome": "win",
+      "empty_board_bingo": false,
+      "actual_board_bingo": false,
+      "bag_count": 86
+    },
+    {
+      "arm": "M1126_control",
+      "cluster": 13,
+      "outcome": "loss",
+      "empty_board_bingo": false,
+      "actual_board_bingo": false,
+      "bag_count": 82
+    },
+    {
+      "arm": "M1126_control",
+      "cluster": 14,
+      "outcome": "win",
+      "empty_board_bingo": false,
+      "actual_board_bingo": false,
+      "bag_count": 86
+    },
+    {
+      "arm": "M1126_control",
+      "cluster": 14,
+      "outcome": "win",
+      "empty_board_bingo": false,
+      "actual_board_bingo": false,
+      "bag_count": 86
+    },
+    {
+      "arm": "M1126_control",
+      "cluster": 15,
+      "outcome": "loss",
+      "empty_board_bingo": false,
+      "actual_board_bingo": false,
+      "bag_count": 86
+    },
+    {
+      "arm": "M1126_control",
+      "cluster": 15,
+      "outcome": "loss",
+      "empty_board_bingo": false,
+      "actual_board_bingo": false,
+      "bag_count": 86
+    },
+    {
+      "arm": "M1126_control",
+      "cluster": 16,
+      "outcome": "loss",
+      "empty_board_bingo": false,
+      "actual_board_bingo": false,
+      "bag_count": 86
+    },
+    {
+      "arm": "M1126_control",
+      "cluster": 16,
+      "outcome": "win",
+      "empty_board_bingo": false,
+      "actual_board_bingo": false,
+      "bag_count": 82
+    },
+    {
+      "arm": "M1126_control",
+      "cluster": 17,
+      "outcome": "win",
+      "empty_board_bingo": false,
+      "actual_board_bingo": false,
+      "bag_count": 86
+    },
+    {
+      "arm": "M1126_control",
+      "cluster": 17,
+      "outcome": "loss",
+      "empty_board_bingo": false,
+      "actual_board_bingo": false,
+      "bag_count": 83
+    },
+    {
+      "arm": "M1126_control",
+      "cluster": 18,
+      "outcome": "loss",
+      "empty_board_bingo": true,
+      "actual_board_bingo": true,
+      "bag_count": 86
+    },
+    {
+      "arm": "M1126_control",
+      "cluster": 18,
+      "outcome": "win",
+      "empty_board_bingo": true,
+      "actual_board_bingo": true,
+      "bag_count": 79
+    },
+    {
+      "arm": "M1126_control",
+      "cluster": 19,
+      "outcome": "win",
+      "empty_board_bingo": false,
+      "actual_board_bingo": false,
+      "bag_count": 86
+    },
+    {
+      "arm": "M1126_control",
+      "cluster": 19,
+      "outcome": "win",
+      "empty_board_bingo": false,
+      "actual_board_bingo": false,
+      "bag_count": 82
+    },
+    {
+      "arm": "M1126_control",
+      "cluster": 20,
+      "outcome": "win",
+      "empty_board_bingo": false,
+      "actual_board_bingo": false,
+      "bag_count": 86
+    },
+    {
+      "arm": "M1126_control",
+      "cluster": 20,
+      "outcome": "win",
+      "empty_board_bingo": false,
+      "actual_board_bingo": false,
+      "bag_count": 83
+    },
+    {
+      "arm": "M1126_control",
+      "cluster": 21,
+      "outcome": "win",
+      "empty_board_bingo": false,
+      "actual_board_bingo": false,
+      "bag_count": 86
+    },
+    {
+      "arm": "M1126_control",
+      "cluster": 21,
+      "outcome": "win",
+      "empty_board_bingo": false,
+      "actual_board_bingo": false,
+      "bag_count": 83
+    },
+    {
+      "arm": "M1126_control",
+      "cluster": 22,
+      "outcome": "loss",
+      "empty_board_bingo": false,
+      "actual_board_bingo": false,
+      "bag_count": 86
+    },
+    {
+      "arm": "M1126_control",
+      "cluster": 22,
+      "outcome": "win",
+      "empty_board_bingo": true,
+      "actual_board_bingo": true,
+      "bag_count": 86
+    },
+    {
+      "arm": "M1126_control",
+      "cluster": 23,
+      "outcome": "win",
+      "empty_board_bingo": false,
+      "actual_board_bingo": false,
+      "bag_count": 86
+    },
+    {
+      "arm": "M1126_control",
+      "cluster": 23,
+      "outcome": "win",
+      "empty_board_bingo": false,
+      "actual_board_bingo": false,
+      "bag_count": 86
+    },
+    {
+      "arm": "M1126_control",
+      "cluster": 24,
+      "outcome": "loss",
+      "empty_board_bingo": false,
+      "actual_board_bingo": false,
+      "bag_count": 86
+    },
+    {
+      "arm": "M1126_control",
+      "cluster": 24,
+      "outcome": "win",
+      "empty_board_bingo": false,
+      "actual_board_bingo": true,
+      "bag_count": 82
+    },
+    {
+      "arm": "M1126_control",
+      "cluster": 25,
+      "outcome": "loss",
+      "empty_board_bingo": false,
+      "actual_board_bingo": false,
+      "bag_count": 86
+    },
+    {
+      "arm": "M1126_control",
+      "cluster": 25,
+      "outcome": "win",
+      "empty_board_bingo": false,
+      "actual_board_bingo": false,
+      "bag_count": 84
+    },
+    {
+      "arm": "M1126_control",
+      "cluster": 26,
+      "outcome": "win",
+      "empty_board_bingo": true,
+      "actual_board_bingo": true,
+      "bag_count": 86
+    },
+    {
+      "arm": "M1126_control",
+      "cluster": 26,
+      "outcome": "win",
+      "empty_board_bingo": false,
+      "actual_board_bingo": true,
+      "bag_count": 79
+    },
+    {
+      "arm": "M1126_control",
+      "cluster": 27,
+      "outcome": "win",
+      "empty_board_bingo": false,
+      "actual_board_bingo": false,
+      "bag_count": 86
+    },
+    {
+      "arm": "M1126_control",
+      "cluster": 27,
+      "outcome": "loss",
+      "empty_board_bingo": false,
+      "actual_board_bingo": false,
+      "bag_count": 83
+    },
+    {
+      "arm": "M1126_control",
+      "cluster": 28,
+      "outcome": "win",
+      "empty_board_bingo": false,
+      "actual_board_bingo": false,
+      "bag_count": 86
+    },
+    {
+      "arm": "M1126_control",
+      "cluster": 28,
+      "outcome": "loss",
+      "empty_board_bingo": true,
+      "actual_board_bingo": true,
+      "bag_count": 80
+    },
+    {
+      "arm": "M1126_control",
+      "cluster": 29,
+      "outcome": "win",
+      "empty_board_bingo": false,
+      "actual_board_bingo": false,
+      "bag_count": 86
+    },
+    {
+      "arm": "M1126_control",
+      "cluster": 29,
+      "outcome": "loss",
+      "empty_board_bingo": false,
+      "actual_board_bingo": false,
+      "bag_count": 80
+    },
+    {
+      "arm": "M1126_control",
+      "cluster": 30,
+      "outcome": "loss",
+      "empty_board_bingo": false,
+      "actual_board_bingo": false,
+      "bag_count": 86
+    },
+    {
+      "arm": "M1126_control",
+      "cluster": 30,
+      "outcome": "loss",
+      "empty_board_bingo": false,
+      "actual_board_bingo": false,
+      "bag_count": 81
+    },
+    {
+      "arm": "M1126_control",
+      "cluster": 31,
+      "outcome": "win",
+      "empty_board_bingo": true,
+      "actual_board_bingo": true,
+      "bag_count": 86
+    },
+    {
+      "arm": "M1126_control",
+      "cluster": 31,
+      "outcome": "win",
+      "empty_board_bingo": false,
+      "actual_board_bingo": true,
+      "bag_count": 79
+    },
+    {
+      "arm": "M1126_control",
+      "cluster": 32,
+      "outcome": "win",
+      "empty_board_bingo": false,
+      "actual_board_bingo": false,
+      "bag_count": 86
+    },
+    {
+      "arm": "M1126_control",
+      "cluster": 32,
+      "outcome": "loss",
+      "empty_board_bingo": false,
+      "actual_board_bingo": false,
+      "bag_count": 86
+    },
+    {
+      "arm": "M1126_control",
+      "cluster": 33,
+      "outcome": "win",
+      "empty_board_bingo": true,
+      "actual_board_bingo": true,
+      "bag_count": 86
+    },
+    {
+      "arm": "M1126_control",
+      "cluster": 33,
+      "outcome": "loss",
+      "empty_board_bingo": false,
+      "actual_board_bingo": false,
+      "bag_count": 79
+    },
+    {
+      "arm": "M1126_control",
+      "cluster": 34,
+      "outcome": "loss",
+      "empty_board_bingo": false,
+      "actual_board_bingo": false,
+      "bag_count": 86
+    },
+    {
+      "arm": "M1126_control",
+      "cluster": 34,
+      "outcome": "win",
+      "empty_board_bingo": false,
+      "actual_board_bingo": false,
+      "bag_count": 83
+    },
+    {
+      "arm": "M1126_control",
+      "cluster": 35,
+      "outcome": "win",
+      "empty_board_bingo": false,
+      "actual_board_bingo": false,
+      "bag_count": 86
+    },
+    {
+      "arm": "M1126_control",
+      "cluster": 35,
+      "outcome": "loss",
+      "empty_board_bingo": false,
+      "actual_board_bingo": false,
+      "bag_count": 81
+    },
+    {
+      "arm": "M1126_control",
+      "cluster": 36,
+      "outcome": "win",
+      "empty_board_bingo": false,
+      "actual_board_bingo": false,
+      "bag_count": 86
+    },
+    {
+      "arm": "M1126_control",
+      "cluster": 36,
+      "outcome": "win",
+      "empty_board_bingo": false,
+      "actual_board_bingo": false,
+      "bag_count": 83
+    },
+    {
+      "arm": "M1126_control",
+      "cluster": 37,
+      "outcome": "win",
+      "empty_board_bingo": false,
+      "actual_board_bingo": false,
+      "bag_count": 86
+    },
+    {
+      "arm": "M1126_control",
+      "cluster": 37,
+      "outcome": "loss",
+      "empty_board_bingo": false,
+      "actual_board_bingo": false,
+      "bag_count": 86
+    },
+    {
+      "arm": "M1126_control",
+      "cluster": 38,
+      "outcome": "loss",
+      "empty_board_bingo": false,
+      "actual_board_bingo": false,
+      "bag_count": 86
+    },
+    {
+      "arm": "M1126_control",
+      "cluster": 38,
+      "outcome": "win",
+      "empty_board_bingo": false,
+      "actual_board_bingo": false,
+      "bag_count": 82
+    },
+    {
+      "arm": "M1126_control",
+      "cluster": 39,
+      "outcome": "win",
+      "empty_board_bingo": false,
+      "actual_board_bingo": false,
+      "bag_count": 86
+    },
+    {
+      "arm": "M1126_control",
+      "cluster": 39,
+      "outcome": "loss",
+      "empty_board_bingo": false,
+      "actual_board_bingo": false,
+      "bag_count": 82
+    },
+    {
+      "arm": "M1126_control",
+      "cluster": 40,
+      "outcome": "loss",
+      "empty_board_bingo": false,
+      "actual_board_bingo": false,
+      "bag_count": 86
+    },
+    {
+      "arm": "M1126_control",
+      "cluster": 40,
+      "outcome": "win",
+      "empty_board_bingo": true,
+      "actual_board_bingo": true,
+      "bag_count": 82
+    },
+    {
+      "arm": "M1126_depth2",
+      "cluster": 1,
+      "outcome": "loss",
+      "empty_board_bingo": false,
+      "actual_board_bingo": false,
+      "bag_count": 86
+    },
+    {
+      "arm": "M1126_depth2",
+      "cluster": 1,
+      "outcome": "loss",
+      "empty_board_bingo": false,
+      "actual_board_bingo": false,
+      "bag_count": 83
+    },
+    {
+      "arm": "M1126_depth2",
+      "cluster": 2,
+      "outcome": "win",
+      "empty_board_bingo": false,
+      "actual_board_bingo": false,
+      "bag_count": 86
+    },
+    {
+      "arm": "M1126_depth2",
+      "cluster": 2,
+      "outcome": "win",
+      "empty_board_bingo": false,
+      "actual_board_bingo": false,
+      "bag_count": 84
+    },
+    {
+      "arm": "M1126_depth2",
+      "cluster": 3,
+      "outcome": "loss",
+      "empty_board_bingo": false,
+      "actual_board_bingo": false,
+      "bag_count": 86
+    },
+    {
+      "arm": "M1126_depth2",
+      "cluster": 3,
+      "outcome": "loss",
+      "empty_board_bingo": false,
+      "actual_board_bingo": false,
+      "bag_count": 83
+    },
+    {
+      "arm": "M1126_depth2",
+      "cluster": 4,
+      "outcome": "loss",
+      "empty_board_bingo": true,
+      "actual_board_bingo": true,
+      "bag_count": 86
+    },
+    {
+      "arm": "M1126_depth2",
+      "cluster": 4,
+      "outcome": "loss",
+      "empty_board_bingo": false,
+      "actual_board_bingo": false,
+      "bag_count": 79
+    },
+    {
+      "arm": "M1126_depth2",
+      "cluster": 5,
+      "outcome": "loss",
+      "empty_board_bingo": false,
+      "actual_board_bingo": false,
+      "bag_count": 86
+    },
+    {
+      "arm": "M1126_depth2",
+      "cluster": 5,
+      "outcome": "win",
+      "empty_board_bingo": true,
+      "actual_board_bingo": true,
+      "bag_count": 84
+    },
+    {
+      "arm": "M1126_depth2",
+      "cluster": 6,
+      "outcome": "loss",
+      "empty_board_bingo": false,
+      "actual_board_bingo": false,
+      "bag_count": 86
+    },
+    {
+      "arm": "M1126_depth2",
+      "cluster": 6,
+      "outcome": "win",
+      "empty_board_bingo": false,
+      "actual_board_bingo": false,
+      "bag_count": 86
+    },
+    {
+      "arm": "M1126_depth2",
+      "cluster": 7,
+      "outcome": "loss",
+      "empty_board_bingo": false,
+      "actual_board_bingo": false,
+      "bag_count": 86
+    },
+    {
+      "arm": "M1126_depth2",
+      "cluster": 7,
+      "outcome": "loss",
+      "empty_board_bingo": false,
+      "actual_board_bingo": false,
+      "bag_count": 81
+    },
+    {
+      "arm": "M1126_depth2",
+      "cluster": 8,
+      "outcome": "win",
+      "empty_board_bingo": false,
+      "actual_board_bingo": false,
+      "bag_count": 86
+    },
+    {
+      "arm": "M1126_depth2",
+      "cluster": 8,
+      "outcome": "loss",
+      "empty_board_bingo": true,
+      "actual_board_bingo": true,
+      "bag_count": 86
+    },
+    {
+      "arm": "M1126_depth2",
+      "cluster": 9,
+      "outcome": "loss",
+      "empty_board_bingo": false,
+      "actual_board_bingo": false,
+      "bag_count": 86
+    },
+    {
+      "arm": "M1126_depth2",
+      "cluster": 9,
+      "outcome": "win",
+      "empty_board_bingo": false,
+      "actual_board_bingo": false,
+      "bag_count": 86
+    },
+    {
+      "arm": "M1126_depth2",
+      "cluster": 10,
+      "outcome": "loss",
+      "empty_board_bingo": false,
+      "actual_board_bingo": false,
+      "bag_count": 86
+    },
+    {
+      "arm": "M1126_depth2",
+      "cluster": 10,
+      "outcome": "win",
+      "empty_board_bingo": true,
+      "actual_board_bingo": true,
+      "bag_count": 86
+    },
+    {
+      "arm": "M1126_depth2",
+      "cluster": 11,
+      "outcome": "win",
+      "empty_board_bingo": true,
+      "actual_board_bingo": true,
+      "bag_count": 86
+    },
+    {
+      "arm": "M1126_depth2",
+      "cluster": 11,
+      "outcome": "loss",
+      "empty_board_bingo": false,
+      "actual_board_bingo": false,
+      "bag_count": 79
+    },
+    {
+      "arm": "M1126_depth2",
+      "cluster": 12,
+      "outcome": "win",
+      "empty_board_bingo": false,
+      "actual_board_bingo": false,
+      "bag_count": 86
+    },
+    {
+      "arm": "M1126_depth2",
+      "cluster": 12,
+      "outcome": "loss",
+      "empty_board_bingo": false,
+      "actual_board_bingo": false,
+      "bag_count": 80
+    },
+    {
+      "arm": "M1126_depth2",
+      "cluster": 13,
+      "outcome": "win",
+      "empty_board_bingo": false,
+      "actual_board_bingo": false,
+      "bag_count": 86
+    },
+    {
+      "arm": "M1126_depth2",
+      "cluster": 13,
+      "outcome": "loss",
+      "empty_board_bingo": false,
+      "actual_board_bingo": false,
+      "bag_count": 82
+    },
+    {
+      "arm": "M1126_depth2",
+      "cluster": 14,
+      "outcome": "loss",
+      "empty_board_bingo": false,
+      "actual_board_bingo": false,
+      "bag_count": 86
+    },
+    {
+      "arm": "M1126_depth2",
+      "cluster": 14,
+      "outcome": "win",
+      "empty_board_bingo": false,
+      "actual_board_bingo": false,
+      "bag_count": 86
+    },
+    {
+      "arm": "M1126_depth2",
+      "cluster": 15,
+      "outcome": "loss",
+      "empty_board_bingo": false,
+      "actual_board_bingo": false,
+      "bag_count": 86
+    },
+    {
+      "arm": "M1126_depth2",
+      "cluster": 15,
+      "outcome": "win",
+      "empty_board_bingo": false,
+      "actual_board_bingo": false,
+      "bag_count": 86
+    },
+    {
+      "arm": "M1126_depth2",
+      "cluster": 16,
+      "outcome": "loss",
+      "empty_board_bingo": false,
+      "actual_board_bingo": false,
+      "bag_count": 86
+    },
+    {
+      "arm": "M1126_depth2",
+      "cluster": 16,
+      "outcome": "win",
+      "empty_board_bingo": false,
+      "actual_board_bingo": false,
+      "bag_count": 83
+    },
+    {
+      "arm": "M1126_depth2",
+      "cluster": 17,
+      "outcome": "loss",
+      "empty_board_bingo": false,
+      "actual_board_bingo": false,
+      "bag_count": 86
+    },
+    {
+      "arm": "M1126_depth2",
+      "cluster": 17,
+      "outcome": "loss",
+      "empty_board_bingo": false,
+      "actual_board_bingo": false,
+      "bag_count": 82
+    },
+    {
+      "arm": "M1126_depth2",
+      "cluster": 18,
+      "outcome": "win",
+      "empty_board_bingo": true,
+      "actual_board_bingo": true,
+      "bag_count": 86
+    },
+    {
+      "arm": "M1126_depth2",
+      "cluster": 18,
+      "outcome": "win",
+      "empty_board_bingo": true,
+      "actual_board_bingo": true,
+      "bag_count": 79
+    },
+    {
+      "arm": "M1126_depth2",
+      "cluster": 19,
+      "outcome": "win",
+      "empty_board_bingo": false,
+      "actual_board_bingo": false,
+      "bag_count": 86
+    },
+    {
+      "arm": "M1126_depth2",
+      "cluster": 19,
+      "outcome": "loss",
+      "empty_board_bingo": false,
+      "actual_board_bingo": true,
+      "bag_count": 82
+    },
+    {
+      "arm": "M1126_depth2",
+      "cluster": 20,
+      "outcome": "win",
+      "empty_board_bingo": false,
+      "actual_board_bingo": false,
+      "bag_count": 86
+    },
+    {
+      "arm": "M1126_depth2",
+      "cluster": 20,
+      "outcome": "win",
+      "empty_board_bingo": false,
+      "actual_board_bingo": false,
+      "bag_count": 83
+    },
+    {
+      "arm": "M1126_depth2",
+      "cluster": 21,
+      "outcome": "win",
+      "empty_board_bingo": false,
+      "actual_board_bingo": false,
+      "bag_count": 86
+    },
+    {
+      "arm": "M1126_depth2",
+      "cluster": 21,
+      "outcome": "loss",
+      "empty_board_bingo": false,
+      "actual_board_bingo": false,
+      "bag_count": 81
+    },
+    {
+      "arm": "M1126_depth2",
+      "cluster": 22,
+      "outcome": "loss",
+      "empty_board_bingo": false,
+      "actual_board_bingo": false,
+      "bag_count": 86
+    },
+    {
+      "arm": "M1126_depth2",
+      "cluster": 22,
+      "outcome": "win",
+      "empty_board_bingo": true,
+      "actual_board_bingo": true,
+      "bag_count": 83
+    },
+    {
+      "arm": "M1126_depth2",
+      "cluster": 23,
+      "outcome": "win",
+      "empty_board_bingo": false,
+      "actual_board_bingo": false,
+      "bag_count": 86
+    },
+    {
+      "arm": "M1126_depth2",
+      "cluster": 23,
+      "outcome": "win",
+      "empty_board_bingo": false,
+      "actual_board_bingo": false,
+      "bag_count": 86
+    },
+    {
+      "arm": "M1126_depth2",
+      "cluster": 24,
+      "outcome": "win",
+      "empty_board_bingo": false,
+      "actual_board_bingo": false,
+      "bag_count": 86
+    },
+    {
+      "arm": "M1126_depth2",
+      "cluster": 24,
+      "outcome": "loss",
+      "empty_board_bingo": false,
+      "actual_board_bingo": false,
+      "bag_count": 83
+    },
+    {
+      "arm": "M1126_depth2",
+      "cluster": 25,
+      "outcome": "win",
+      "empty_board_bingo": false,
+      "actual_board_bingo": false,
+      "bag_count": 86
+    },
+    {
+      "arm": "M1126_depth2",
+      "cluster": 25,
+      "outcome": "win",
+      "empty_board_bingo": false,
+      "actual_board_bingo": false,
+      "bag_count": 84
+    },
+    {
+      "arm": "M1126_depth2",
+      "cluster": 26,
+      "outcome": "win",
+      "empty_board_bingo": true,
+      "actual_board_bingo": true,
+      "bag_count": 86
+    },
+    {
+      "arm": "M1126_depth2",
+      "cluster": 26,
+      "outcome": "loss",
+      "empty_board_bingo": false,
+      "actual_board_bingo": true,
+      "bag_count": 79
+    },
+    {
+      "arm": "M1126_depth2",
+      "cluster": 27,
+      "outcome": "win",
+      "empty_board_bingo": false,
+      "actual_board_bingo": false,
+      "bag_count": 86
+    },
+    {
+      "arm": "M1126_depth2",
+      "cluster": 27,
+      "outcome": "win",
+      "empty_board_bingo": false,
+      "actual_board_bingo": false,
+      "bag_count": 86
+    },
+    {
+      "arm": "M1126_depth2",
+      "cluster": 28,
+      "outcome": "loss",
+      "empty_board_bingo": false,
+      "actual_board_bingo": false,
+      "bag_count": 86
+    },
+    {
+      "arm": "M1126_depth2",
+      "cluster": 28,
+      "outcome": "win",
+      "empty_board_bingo": true,
+      "actual_board_bingo": true,
+      "bag_count": 81
+    },
+    {
+      "arm": "M1126_depth2",
+      "cluster": 29,
+      "outcome": "win",
+      "empty_board_bingo": false,
+      "actual_board_bingo": false,
+      "bag_count": 86
+    },
+    {
+      "arm": "M1126_depth2",
+      "cluster": 29,
+      "outcome": "win",
+      "empty_board_bingo": false,
+      "actual_board_bingo": false,
+      "bag_count": 80
+    },
+    {
+      "arm": "M1126_depth2",
+      "cluster": 30,
+      "outcome": "loss",
+      "empty_board_bingo": false,
+      "actual_board_bingo": false,
+      "bag_count": 86
+    },
+    {
+      "arm": "M1126_depth2",
+      "cluster": 30,
+      "outcome": "loss",
+      "empty_board_bingo": false,
+      "actual_board_bingo": false,
+      "bag_count": 81
+    },
+    {
+      "arm": "M1126_depth2",
+      "cluster": 31,
+      "outcome": "win",
+      "empty_board_bingo": true,
+      "actual_board_bingo": true,
+      "bag_count": 86
+    },
+    {
+      "arm": "M1126_depth2",
+      "cluster": 31,
+      "outcome": "win",
+      "empty_board_bingo": false,
+      "actual_board_bingo": true,
+      "bag_count": 79
+    },
+    {
+      "arm": "M1126_depth2",
+      "cluster": 32,
+      "outcome": "win",
+      "empty_board_bingo": false,
+      "actual_board_bingo": false,
+      "bag_count": 86
+    },
+    {
+      "arm": "M1126_depth2",
+      "cluster": 32,
+      "outcome": "win",
+      "empty_board_bingo": false,
+      "actual_board_bingo": false,
+      "bag_count": 82
+    },
+    {
+      "arm": "M1126_depth2",
+      "cluster": 33,
+      "outcome": "win",
+      "empty_board_bingo": true,
+      "actual_board_bingo": true,
+      "bag_count": 86
+    },
+    {
+      "arm": "M1126_depth2",
+      "cluster": 33,
+      "outcome": "loss",
+      "empty_board_bingo": false,
+      "actual_board_bingo": false,
+      "bag_count": 79
+    },
+    {
+      "arm": "M1126_depth2",
+      "cluster": 34,
+      "outcome": "win",
+      "empty_board_bingo": false,
+      "actual_board_bingo": false,
+      "bag_count": 86
+    },
+    {
+      "arm": "M1126_depth2",
+      "cluster": 34,
+      "outcome": "loss",
+      "empty_board_bingo": false,
+      "actual_board_bingo": false,
+      "bag_count": 83
+    },
+    {
+      "arm": "M1126_depth2",
+      "cluster": 35,
+      "outcome": "win",
+      "empty_board_bingo": false,
+      "actual_board_bingo": false,
+      "bag_count": 86
+    },
+    {
+      "arm": "M1126_depth2",
+      "cluster": 35,
+      "outcome": "loss",
+      "empty_board_bingo": false,
+      "actual_board_bingo": false,
+      "bag_count": 81
+    },
+    {
+      "arm": "M1126_depth2",
+      "cluster": 36,
+      "outcome": "win",
+      "empty_board_bingo": false,
+      "actual_board_bingo": false,
+      "bag_count": 86
+    },
+    {
+      "arm": "M1126_depth2",
+      "cluster": 36,
+      "outcome": "loss",
+      "empty_board_bingo": false,
+      "actual_board_bingo": false,
+      "bag_count": 83
+    },
+    {
+      "arm": "M1126_depth2",
+      "cluster": 37,
+      "outcome": "loss",
+      "empty_board_bingo": false,
+      "actual_board_bingo": false,
+      "bag_count": 86
+    },
+    {
+      "arm": "M1126_depth2",
+      "cluster": 37,
+      "outcome": "win",
+      "empty_board_bingo": false,
+      "actual_board_bingo": true,
+      "bag_count": 84
+    },
+    {
+      "arm": "M1126_depth2",
+      "cluster": 38,
+      "outcome": "win",
+      "empty_board_bingo": false,
+      "actual_board_bingo": false,
+      "bag_count": 86
+    },
+    {
+      "arm": "M1126_depth2",
+      "cluster": 38,
+      "outcome": "loss",
+      "empty_board_bingo": false,
+      "actual_board_bingo": false,
+      "bag_count": 83
+    },
+    {
+      "arm": "M1126_depth2",
+      "cluster": 39,
+      "outcome": "loss",
+      "empty_board_bingo": false,
+      "actual_board_bingo": false,
+      "bag_count": 86
+    },
+    {
+      "arm": "M1126_depth2",
+      "cluster": 39,
+      "outcome": "win",
+      "empty_board_bingo": false,
+      "actual_board_bingo": false,
+      "bag_count": 83
+    },
+    {
+      "arm": "M1126_depth2",
+      "cluster": 40,
+      "outcome": "win",
+      "empty_board_bingo": false,
+      "actual_board_bingo": false,
+      "bag_count": 86
+    },
+    {
+      "arm": "M1126_depth2",
+      "cluster": 40,
+      "outcome": "win",
+      "empty_board_bingo": true,
+      "actual_board_bingo": true,
+      "bag_count": 82
+    }
+  ],
+  "limitations": [
+    "outcome conditioning is retrospective and noncausal",
+    "first-turn rack may be observed after the opponent opening move"
+  ]
+}

@@ -9,8 +9,8 @@ Entry for agents and humans. **Originals are the evidence.** This page and `cata
 | Mission | `docs/plan/mitsake-integration-efficiency-mission.md` |
 | Constraints | `CONSTRAINTS.md` |
 | Agent map | `AGENTS.md` |
-| Load caps | `ai-vault-scrabble/AI_Vault/AGENT_LOAD_RULES.md` |
-| LOOP / next | `ai-vault-scrabble/AI_Vault/AGENT_CURRENT.md` then `tasks/todo.md` `LOOP` line |
+| Load / skip map | `ai-vault-scrabble/AI_Vault/AGENT_LOAD_RULES.md` |
+| LOOP / next | root `TASK.md` then `ai-vault-scrabble/AI_Vault/AGENT_CURRENT.md` (`tasks/todo.md` is supporting) |
 | Active checkpoint | named in `AGENT_CURRENT.md` |
 | Gap matrix | `docs/plan/mitsake-integration-efficiency-gap-matrix.md` |
 | Seeds | `docs/plan/benchmark-seeds.md` |
@@ -36,6 +36,6 @@ Do not load these catalogs at bootstrap. Grep one id, then open that original.
 
 Pre-slim routing diary (verbatim): `ai-vault-scrabble/AI_Vault/session_checkpoints/2026-12-05-AGENT_CURRENT-pre-slim.md`.
 
-## Bootstrap budget
+## Bootstrap
 
-≤6 files, ~12k chars, then stop. Do not load `tasks/archive/`, vault `CURRENT_STATE.md` / `NEXT_ACTIONS.md`, or bulk experiments.
+Follow `AGENT_LOAD_RULES.md`. Skip archives, vault `CURRENT_STATE.md` / `NEXT_ACTIONS.md`, and bulk experiments unless a named ID requires them. No file-count or character-count cap.

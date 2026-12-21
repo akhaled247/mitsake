@@ -1,0 +1,63 @@
+{
+  "adoption": "Exploratory only; no promotion/default change. Result is against tested 7-ply/1.2s, 3s-exact MAGPIE profile only, not a claim about the strongest available MAGPIE configuration.",
+  "analysis_source": "M1089_magpie_postrun_audit.json; same frozen completed games/clusters as original runner summary",
+  "experiment": "M1089 MAGPIE deeper-search exploratory panel",
+  "forfeits": 0,
+  "integrity": "PASS",
+  "magpie_modes": {
+    "exact_bag_empty": 138,
+    "monte_carlo_native_unseen": 868
+  },
+  "max_side_game_clock_ms": 25413.825,
+  "original_runner_summary": "M1089_magpie_summary.json (preserved unchanged; its reused runner metadata reports M1088 and bootstrap seed 1084)",
+  "registered_bootstrap_seed": 1089,
+  "registered_statistics": {
+    "bootstrap_replicates": 20000,
+    "bootstrap_rng_seed": 1089,
+    "charged_wall_total_ms": {
+      "MAGPIE": 1488299.926,
+      "Mitsake champion": 99587.61
+    },
+    "clusters": 40,
+    "draws": 0,
+    "games": 80,
+    "magpie_losses": 56,
+    "magpie_mean_spread_ci95_cluster_bootstrap": [
+      -100.675,
+      -54.68718750000003
+    ],
+    "magpie_mean_spread_per_game": -77.625,
+    "magpie_score_rate": 0.3,
+    "magpie_score_rate_ci95_cluster_bootstrap": [
+      0.2,
+      0.4
+    ],
+    "magpie_wins": 24,
+    "paired_score_rate_delta_ci95_cluster_bootstrap": [
+      -0.3,
+      -0.09999999999999998
+    ],
+    "paired_score_rate_delta_vs_0_5": -0.2,
+    "unit": "seat-swapped seed cluster"
+  },
+  "search_provenance_audit": {
+    "finished_exact_decisions": 138,
+    "magpie_decisions": 1006
+  },
+  "startup_events": 160,
+  "startup_phases": {
+    "attempt_started": 80,
+    "ready": 80
+  },
+  "table_domain_limit": "games use NWL23; table training lexicon is CSW24",
+  "trace_audit": {
+    "bag_empty_exact_completions": 138,
+    "blank_actions": 142,
+    "completed_public_turns": 1995,
+    "games": 80,
+    "hidden_state_fields": 0,
+    "magpie_passes": 0,
+    "magpie_turns": 1006,
+    "through_tile_actions": 576
+  }
+}

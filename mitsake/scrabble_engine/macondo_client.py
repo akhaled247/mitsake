@@ -49,10 +49,31 @@ def _helper_output_sha256(raw: bytes | str | None) -> str:
 class MacondoBestPlayMetrics(TypedDict):
     bestplay_elapsed_ns: int
     context_error: str
+    details: str
 
 
 class MacondoBestPlayTelemetryError(RuntimeError):
     """Helper stdout did not contain exactly one valid BestPlay METRICS_JSON record."""
+
+    def __init__(self, message: str):
+        super().__init__(message)
+        self.helper_returncode: int | None = None
+        self.helper_stdout_sha256: str | None = None
+        self.helper_stderr_sha256: str | None = None
+        self.helper_stdout_tail: str | None = None
+        self.helper_stderr_tail: str | None = None
+
+    def attach_process_result(self, result: subprocess.CompletedProcess[str]) -> None:
+        """Retain bounded local diagnostics without leaking the temporary CGP path."""
+        self.helper_returncode = int(result.returncode)
+        stdout = _decode_helper_output(result.stdout)
+        stderr = _decode_helper_output(result.stderr)
+        stdout = re.sub(r"(?i)(?:[A-Z]:)?[/\\][^\s\"']+\.cgp", "<CGP_FILE>", stdout)
+        stderr = re.sub(r"(?i)(?:[A-Z]:)?[/\\][^\s\"']+\.cgp", "<CGP_FILE>", stderr)
+        self.helper_stdout_sha256 = _helper_output_sha256(result.stdout)
+        self.helper_stderr_sha256 = _helper_output_sha256(result.stderr)
+        self.helper_stdout_tail = stdout[-2000:]
+        self.helper_stderr_tail = stderr[-4000:]
 
 
 def _windows_process_times(handle: int) -> dict[str, float | int]:
@@ -504,6 +525,7 @@ def parse_macondo_bestplay_metrics(stdout: str) -> MacondoBestPlayMetrics:
         raise MacondoBestPlayTelemetryError("malformed METRICS_JSON")
     elapsed_ns = record.get("bestplay_elapsed_ns", _MISSING)
     context_error = record.get("context_error", _MISSING)
+    details = record.get("details", "")
     if elapsed_ns is _MISSING or context_error is _MISSING:
         raise MacondoBestPlayTelemetryError("METRICS_JSON missing required fields")
     if isinstance(elapsed_ns, bool) or not isinstance(elapsed_ns, int) or elapsed_ns < 0:
@@ -512,9 +534,12 @@ def parse_macondo_bestplay_metrics(stdout: str) -> MacondoBestPlayMetrics:
         )
     if not isinstance(context_error, str):
         raise MacondoBestPlayTelemetryError("context_error must be a string")
+    if not isinstance(details, str):
+        raise MacondoBestPlayTelemetryError("details must be a string")
     return {
         "bestplay_elapsed_ns": elapsed_ns,
         "context_error": context_error,
+        "details": details,
     }
 
 
@@ -578,11 +603,20 @@ def macondo_bot_play(
     finally:
         Path(cgp_path).unlink(missing_ok=True)
     combined = _decode_helper_output(result.stdout) + _decode_helper_output(result.stderr)
+    metrics = None
+    if on_bestplay_metrics is not None:
+        try:
+            metrics = parse_macondo_bestplay_metrics(_decode_helper_output(result.stdout))
+        except MacondoBestPlayTelemetryError as exc:
+            exc.attach_process_result(result)
+            raise
+        # The pinned helper writes metrics before returning a BestPlay error.
+        # Preserve that provenance (notably exact-endgame deadline failures)
+        # before propagating a nonzero exit; it never turns the error into a move.
+        on_bestplay_metrics(metrics)
     if result.returncode != 0:
         raise RuntimeError(_subprocess_failure_message(result, cwd=macondo_data_dir))
     plays = _plays_from_helper_stdout(combined)
-    if on_bestplay_metrics is not None:
-        on_bestplay_metrics(parse_macondo_bestplay_metrics(_decode_helper_output(result.stdout)))
     return plays
 
 

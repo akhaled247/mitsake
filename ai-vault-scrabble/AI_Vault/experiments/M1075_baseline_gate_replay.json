@@ -1,0 +1,75 @@
+{
+  "experiment_id": "M1075",
+  "purpose": "Replay and disposition of the four failures from the full Mitsake gate before M1075 helper diagnostics were added.",
+  "pre_diagnostic_full_gate": {
+    "command": "python -m pytest --tb=line --override-ini addopts= -q",
+    "result": {
+      "passed": 1949,
+      "failed": 4,
+      "skipped": 10
+    },
+    "failures": [
+      {
+        "node": "test_m1011_depth2_spread_min_top4_screen.py::test_m1011_validate_only_passes",
+        "signature": "native extension lacks last_spread_min_top4_activation_count"
+      },
+      {
+        "node": "test_m1013_depth2_static_equity_screen.py::test_m1013_mechanism_activation_on_first_fixture",
+        "signature": "control and treatment action_digest identical"
+      },
+      {
+        "node": "test_root_benchmark_harness.py::test_lifecycle_section_does_not_name_next_fresh_seed",
+        "signature": "TASK points to 20301515, already present in lifecycle registry"
+      },
+      {
+        "node": "test_serial_bai_top_two_ids_gk16.py::test_native_bridge_passes_fixed_root_keys_in_final_positional_slot",
+        "signature": "test assumes symmetric_root_support is the last optional bool, but parallel_inner_movegen precedes fixed_root_keys"
+      }
+    ]
+  },
+  "isolated_replay_after_fixes": {
+    "command": "python -m pytest --tb=short --override-ini addopts= -q <four nodes>",
+    "result": {
+      "passed": 2,
+      "failed": 2
+    },
+    "passed_nodes": [
+      "test_root_benchmark_harness.py::test_lifecycle_section_does_not_name_next_fresh_seed",
+      "test_serial_bai_top_two_ids_gk16.py::test_native_bridge_passes_fixed_root_keys_in_final_positional_slot"
+    ],
+    "remaining_preexisting_nodes": [
+      "test_m1011_depth2_spread_min_top4_screen.py::test_m1011_validate_only_passes",
+      "test_m1013_depth2_static_equity_screen.py::test_m1013_mechanism_activation_on_first_fixture"
+    ]
+  },
+  "fixes": [
+    {
+      "scope": "TASK.md",
+      "change": "Advanced the stale pointer from 20301515 to 20301615; after registering and consuming the M1075 pair, advanced it again to 20301616."
+    },
+    {
+      "scope": "test_serial_bai_top_two_ids_gk16.py",
+      "change": "Updated positional assertions to check symmetric_root_support at -3 and parallel_inner_movegen at -2, matching the frozen PyO3 signature."
+    }
+  ],
+  "baseline_disposition": {
+    "m1011_m1013_unchanged_by_this_cycle": true,
+    "reason": "Failures were observed in the full run before helper diagnostics changes and reproduced identically. This cycle changed only Macondo client/match diagnostics, TASK seed pointers, and the serial bridge test assertion; M1011/M1013 source, tests, native source, and installed extension were not edited.",
+    "m1011_activation_api_present_in_rust_source": false,
+    "m1013_activation_observed": false,
+    "no_tests_skipped_or_removed": true
+  },
+  "focused_correctness": {
+    "command": "tests/test_macondo_bestplay_wall.py tests/test_macondo_move_notation.py plus the two repaired nodes",
+    "result": "16 passed"
+  },
+  "no_strength_claim": true,
+  "post_pair_recheck": {
+    "nodes": [
+      "test_root_benchmark_harness.py::test_lifecycle_section_does_not_name_next_fresh_seed",
+      "test_serial_bai_top_two_ids_gk16.py::test_native_bridge_passes_fixed_root_keys_in_final_positional_slot"
+    ],
+    "result": "2 passed",
+    "task_next_unused_seed": "20301616"
+  }
+}

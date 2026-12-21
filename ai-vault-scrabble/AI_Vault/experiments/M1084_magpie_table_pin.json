@@ -1,0 +1,30 @@
+{
+  "artifact": "M1084 pinned MAGPIE win percentage table",
+  "magpie_release": "v0.2.0",
+  "magpie_source_commit": "ee66d1627a30082281916c3d7d90c05f67689d8f",
+  "magpie_executable_sha256": "265bab7140c1d3a36e2260f4f3a19b236926a61557611f59d73532c93cbad40c",
+  "data_repository": "https://github.com/jvc56/MAGPIE-DATA",
+  "data_commit": "130416c41b961a4b31550d5796867517630aae16",
+  "data_version": "20260925",
+  "relative_path": "data/strategy/winpct_english.csv",
+  "git_blob_sha": "24461c69ea147d0ebba1bf4667089336305229f0",
+  "bytes": 397459,
+  "sha256": "34c072d285e64973cfa0bd044f4d70f128677578c30993a35d85a5c607bc0417",
+  "format_header": "winpct 2 7 86 500",
+  "documented_training": "10 million CSW24 self-play games; English letter distribution",
+  "rules_lexicon_in_comparison": "NWL23",
+  "domain_limitation": "table trained under CSW24, evaluated in NWL23 games",
+  "seedless_runtime_probe": {
+    "development_seed": 29022028,
+    "legal_move_kind": "play",
+    "completed_iterations": 616,
+    "search": "monte_carlo_native_unseen",
+    "table_hash_matched": true
+  },
+  "previous_sparse_table": {
+    "backup_name": "winpct_english_local20.csv",
+    "sha256": "a13fc0790b13962cbf20e729dd2dcfb5d6bde673d76eab33d61113a98e6e5b5c",
+    "use": "feasibility only; excluded from M1084"
+  },
+  "provenance": "Official MAGPIE README describes the state-keyed table format and generation; the pinned data commit identifies the English table as trained from 10M CSW24 games. No NWL23 data uploaded."
+}

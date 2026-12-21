@@ -1,0 +1,60 @@
+{
+  "experiment": "M1088 official-table MAGPIE panel with pre-game startup recovery",
+  "status": "CONSUMED",
+  "seed_block": [20301721, 20301760],
+  "integrity": {
+    "games": 80,
+    "clusters": 40,
+    "complete_seat_swaps": true,
+    "completed_public_turns": 2054,
+    "decision_start_views": 2054,
+    "hidden_state_fields": 0,
+    "clock_forfeits": 0,
+    "max_side_clock_ms_per_game": 17667.868
+  },
+  "startup": {
+    "processes": 80,
+    "ready_first_attempt": 80,
+    "retries": 0,
+    "startup_failures": 0,
+    "mean_ms": 79.637,
+    "p95_ms": 90.158,
+    "max_ms": 100.770,
+    "live_search_retries": 0,
+    "clean_no_game_preflight_exit_code": 0
+  },
+  "champion_search": {
+    "decisions": 1016,
+    "max_decision_wall_ms": 10049.876,
+    "completed_exact_solves": 27,
+    "exact_fallbacks": 0,
+    "interrupted_root_generations": 0,
+    "depth2_cap_hits": 0,
+    "deadline_overruns_gt_1ms": 0
+  },
+  "magpie_search": {
+    "decisions": 1038,
+    "native_unseen_monte_carlo": 895,
+    "finished_exact": 143,
+    "fallback_modes": 0,
+    "live_search_timeouts": 0
+  },
+  "results": {
+    "magpie_wins": 20,
+    "draws": 0,
+    "magpie_losses": 60,
+    "match_point_rate": 0.25,
+    "match_point_rate_cluster_bootstrap_ci95": [0.1625, 0.35],
+    "delta_from_0_5": -0.25,
+    "delta_cluster_bootstrap_ci95": [-0.3375, -0.15],
+    "mean_signed_spread": -83.325,
+    "mean_signed_spread_cluster_bootstrap_ci95": [-103.35, -62.2375],
+    "inference_scope": "exploratory performance evidence for this pinned MAGPIE build/config; no champion promotion"
+  },
+  "charged_choose_wall_seconds": {
+    "MAGPIE": 764.121342,
+    "Mitsake champion": 107.849897
+  },
+  "lexicon_domain_limit": "Official table documented as trained on CSW24; panel games use NWL23",
+  "m1038": "RESERVED_NOT_INVOKED; unchanged"
+}

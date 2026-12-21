@@ -1,0 +1,62 @@
+{
+  "status": "STOP_ZERO_AGGREGATE_LOWER_BOUND",
+  "purpose": "seedless_current_helper_clock_quantum_three_state_feasibility",
+  "go_version": "go1.27.2 windows/amd64 from go version -m",
+  "helper_sha256": "4CC6D4F4F0A639FDB8674C9DDDC3CD363B4A14A5A15119B9BF4982AC050B9C42",
+  "opponent": "macondo-hasty-cgp",
+  "timer_model_ns_per_call": "[max(0,d-100), d+100), d divisible by 100",
+  "cases": [
+    {
+      "case": "ordinary",
+      "source_seed": 20301075,
+      "source_turn": 0,
+      "source_action": "8C AVOWER 32",
+      "bag_count": 86,
+      "metric_record_count": 1,
+      "elapsed_ns": 0,
+      "lower_ns": 0,
+      "upper_ns": 100,
+      "action": "8G REAVOW",
+      "kind": "play",
+      "legal": true,
+      "context_error": "",
+      "helper_outer_wall_ms_separate": 141.00529998540878
+    },
+    {
+      "case": "bag_empty",
+      "source_seed": 20301075,
+      "source_turn": 30,
+      "source_action": "9G DIB 13",
+      "bag_count": 0,
+      "metric_record_count": 1,
+      "elapsed_ns": 0,
+      "lower_ns": 0,
+      "upper_ns": 100,
+      "action": "13J BIRR",
+      "kind": "play",
+      "legal": true,
+      "context_error": "",
+      "helper_outer_wall_ms_separate": 78.94390006549656
+    },
+    {
+      "case": "pass",
+      "source_seed": 20301082,
+      "source_turn": 37,
+      "source_action": "PASS",
+      "bag_count": 0,
+      "metric_record_count": 1,
+      "elapsed_ns": 0,
+      "lower_ns": 0,
+      "upper_ns": 100,
+      "action": "PASS",
+      "kind": "pass",
+      "legal": true,
+      "context_error": "",
+      "helper_outer_wall_ms_separate": 83.51929998025298
+    }
+  ],
+  "record_count": 3,
+  "lower_bound_sum_ns": 0,
+  "helper_wall_substituted": false,
+  "seed_used": null
+}

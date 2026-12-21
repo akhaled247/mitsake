@@ -1,0 +1,111 @@
+{
+  "analysis_status": "EXPLORATORY_AFTER_ALL_INTEGRITY_PASSED",
+  "charged_total_ms": {
+    "champion": 39300.16420199536,
+    "macondo": 1510826.7292007804
+  },
+  "checks": {
+    "40_games": true,
+    "all_game_integrity_pass": true,
+    "no_hidden_state": true
+  },
+  "cluster_bootstrap_95_ci": [
+    0.325,
+    0.625
+  ],
+  "experiment_id": "M1099",
+  "forfeits": 0,
+  "interpretation": "Losses usually entered deficit in early play; score balance also worsened in midgame. This is phase localization only, not action regret or causal attribution. Opponent consumed substantially more clock than champion despite equal 60s cumulative caps.",
+  "loss_first_score_deficit_phase_games": {
+    "early": 19,
+    "empty_bag": 1,
+    "mid": 1
+  },
+  "macondo_phase_policy_counts_by_result": {
+    "L": {
+      "exact_timeout_static_legal_fallback": 8,
+      "exact_uncancelled_proof": 22,
+      "ordinary_completed_work_or_deadline_best_so_far": 221,
+      "preendgame_timeout_static_legal_fallback": 5,
+      "static_legal_fallback_no_exact_budget": 6
+    },
+    "W": {
+      "exact_timeout_static_legal_fallback": 9,
+      "exact_uncancelled_proof": 14,
+      "ordinary_completed_work_or_deadline_best_so_far": 200,
+      "preendgame_timeout_static_legal_fallback": 1,
+      "static_legal_fallback_no_exact_budget": 10
+    }
+  },
+  "match_point_rate": 0.475,
+  "phase_definition": "bag_count_before >45 early; 16..45 mid; 1..15 late; 0 empty bag",
+  "result": {
+    "D": 0,
+    "L": 21,
+    "W": 19
+  },
+  "score_points_by_result_phase": {
+    "L": {
+      "early": {
+        "games": 21,
+        "net_search_points_per_game": -19.19,
+        "opponent_points_per_game": 194.714,
+        "search_points_per_game": 175.524,
+        "turns": 207
+      },
+      "empty_bag": {
+        "games": 21,
+        "net_search_points_per_game": -19.333,
+        "opponent_points_per_game": 49.0,
+        "search_points_per_game": 29.667,
+        "turns": 66
+      },
+      "late": {
+        "games": 21,
+        "net_search_points_per_game": 2.476,
+        "opponent_points_per_game": 60.762,
+        "search_points_per_game": 63.238,
+        "turns": 77
+      },
+      "mid": {
+        "games": 21,
+        "net_search_points_per_game": -38.095,
+        "opponent_points_per_game": 151.571,
+        "search_points_per_game": 113.476,
+        "turns": 169
+      }
+    },
+    "W": {
+      "early": {
+        "games": 19,
+        "net_search_points_per_game": 45.684,
+        "opponent_points_per_game": 158.632,
+        "search_points_per_game": 204.316,
+        "turns": 189
+      },
+      "empty_bag": {
+        "games": 19,
+        "net_search_points_per_game": -25.684,
+        "opponent_points_per_game": 51.737,
+        "search_points_per_game": 26.053,
+        "turns": 56
+      },
+      "late": {
+        "games": 19,
+        "net_search_points_per_game": 45.579,
+        "opponent_points_per_game": 43.263,
+        "search_points_per_game": 88.842,
+        "turns": 81
+      },
+      "mid": {
+        "games": 19,
+        "net_search_points_per_game": 52.263,
+        "opponent_points_per_game": 110.632,
+        "search_points_per_game": 162.895,
+        "turns": 137
+      }
+    }
+  },
+  "source_summary": "M1099_panel_summary.json",
+  "source_turn_trace": "M1099_turn_progress.jsonl"
+}

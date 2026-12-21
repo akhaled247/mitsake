@@ -1,0 +1,84 @@
+{
+  "seed": 20302198,
+  "games": [
+    {
+      "seed": 20302198,
+      "seat": 0,
+      "returncode": 0,
+      "started_unix": 1797720219.5996053,
+      "finished_unix": 1797720234.2795851,
+      "stdout": "M1126_depth2_cluster28_game0.stdout.log",
+      "stderr": "M1126_depth2_cluster28_game0.stderr.log",
+      "trace": "M1126_depth2_cluster28_game0.trace.jsonl",
+      "audit_status": "PASS",
+      "trace_audit": {
+        "decisions": 25,
+        "legal_actions": 25,
+        "continuity": "board, actor, scores and bag verified",
+        "charged_ms_by_actor": [
+          4224.108493,
+          4698.646017
+        ],
+        "terminal_record": true
+      },
+      "terminal": true,
+      "plies": 25,
+      "charged_game_wall_ms_by_engine": {
+        "Mitsake": 4224.108493,
+        "Quackle Toronto": 4698.646017
+      },
+      "game_summary": {
+        "mitsake_score": 418,
+        "quackle_score": 497,
+        "mitsake_spread": -79,
+        "deadline_overruns_gt_2100ms": 0
+      }
+    },
+    {
+      "seed": 20302198,
+      "seat": 1,
+      "returncode": 0,
+      "started_unix": 1797720234.3073864,
+      "finished_unix": 1797720251.9568481,
+      "stdout": "M1126_depth2_cluster28_game1.stdout.log",
+      "stderr": "M1126_depth2_cluster28_game1.stderr.log",
+      "trace": "M1126_depth2_cluster28_game1.trace.jsonl",
+      "audit_status": "PASS",
+      "trace_audit": {
+        "decisions": 20,
+        "legal_actions": 20,
+        "continuity": "board, actor, scores and bag verified",
+        "charged_ms_by_actor": [
+          6420.349977,
+          4845.959750999999
+        ],
+        "terminal_record": true
+      },
+      "terminal": true,
+      "plies": 20,
+      "charged_game_wall_ms_by_engine": {
+        "Mitsake": 4845.959750999999,
+        "Quackle Toronto": 6420.349977
+      },
+      "game_summary": {
+        "mitsake_score": 711,
+        "quackle_score": 283,
+        "mitsake_spread": 428,
+        "deadline_overruns_gt_2100ms": 1
+      }
+    }
+  ],
+  "mitsake_wins": 1,
+  "draws": 0,
+  "quackle_wins": 1,
+  "mitsake_match_points": 1.0,
+  "match_point_rate": 0.5,
+  "spread_by_game": [
+    -79,
+    428
+  ],
+  "charged_game_wall_ms_by_engine": {
+    "Mitsake": 9070.068243999998,
+    "Quackle Toronto": 11118.995994
+  }
+}

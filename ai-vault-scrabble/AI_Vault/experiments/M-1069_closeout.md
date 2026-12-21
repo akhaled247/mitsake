@@ -1,0 +1,11 @@
+# M1069 closeout: premium frontier / bingo access
+
+**Decision: no feature retained and no self-play.** M1062 M1066 action counterfactuals did not show repeatable premium/bingo exposure explaining reference regret. Across seven positions, archived-vs-reference alternatives produced mixed immediate reply effects: early-loss reference lowered opponent max reply by 2.44 and bingo replies by 3.75 per sampled rack; mid-loss reference raised them by 1.88 and 3.44 despite slightly higher reference utility; the +183 clock-forfeit alternative improved reference utility by 13.68 while increasing max reply by 3.44. The premium-frontier deltas also had mixed signs.
+
+I audited prior features before prototyping. `exposure_penalty` only penalizes empty TW squares adjacent to a play; EX-026 found dropping exposure did not change the selected action on its overrides. Current two-ply `max_score` already evaluates each sampled opponent rack's best legal immediate reply. EX-261's refill-aware predictive bingo extension was crushed at -40.8 mean spread and hit its cap on 93% of decisions. M-1036's alternative bingo detector had a pre-refill gate and reversed score tie-break; its treatment was removed. I did not repeat those mechanisms.
+
+The distinct prototype was a one-parameter premium-anchor frontier reranker: marginal newly reachable empty TW/DW/TL/DL anchors, weights 3/2/1.5/1. A zero-intercept coefficient fit on the seven M1062 development pairs was **-1.355**, which rewards more premium frontier and is a warning that the tiny training slice is unstable. On six disjoint M1065 views it changed two actions; feature computation added 0.84-1.24 ms per decision. Fresh 32-world continuation checks were mixed: mid-loss change -5.40 utility (95% CI [-14.43,3.37]) and mid-control +2.10 ([-4.08,9.07]). The loss change was not favorable, so the keep gate failed. No clocked games or seeds were used.
+
+Evidence: `M-1069_premium_frontier_bingo_diagnostic_preregistration.md`, freeze, legal counterfactual metrics, frozen development-only model, disjoint M1065 screen, changed-action freeze/reference and profile. M1066 closeout is present at `M-1066_closeout.md`; M1038 remains held. No source/default change or commit.
+
+**Next:** choose a new loss-supported mechanism; do not promote the premium-frontier reranker from this sample.

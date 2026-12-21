@@ -47,6 +47,29 @@ def test_merge_external_produces_match_eval_summary_fields():
     assert len(report["games_detail"]) == 2
 
 
+def test_ex043_native_partial_flag_requires_pair_trial_samples():
+    proc = subprocess.run(
+        [
+            sys.executable,
+            str(ROOT / "scripts" / "ex043_macondo_panel.py"),
+            "--macondo-opponent",
+            "macondo-level5-prob",
+            "--base-seed",
+            "20261681",
+            "--games",
+            "2",
+            "--json-out",
+            str(ROOT / "tests" / "_ex043_should_not_run.json"),
+            "--search-native-partial-opponent-rack",
+        ],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+    )
+    assert proc.returncode != 0
+    assert "pair-trial-samples" in proc.stderr.lower() or "pair_trial" in proc.stderr.lower()
+
+
 def test_merge_external_records_search_kwargs():
     manifest = build_seed_manifest(
         experiment_id="EX-098",
@@ -67,11 +90,13 @@ def test_merge_external_records_search_kwargs():
         search_trials=4,
         search_candidates=6,
         search_pair_trial_samples=True,
+        search_native_partial_opponent_rack=True,
         search_exact_endgame_tile_threshold=10,
     )
     assert report["search_rollout_depth"] == 2
     assert report["search_rollout_depth_ms_cap"] == 1200.0
     assert report["search_pair_trial_samples"] is True
+    assert report["search_native_partial_opponent_rack"] is True
     assert report["search_exact_endgame_tile_threshold"] == 10
 
 
@@ -563,6 +588,54 @@ def test_merge_external_preserves_depth2_decision_budget_records():
     report = merge_external_scores(manifest, games, git_revision=None, wall_seconds=1.0)
 
     assert report["games_detail"][0]["depth2_decision_budget_records"] == records
+
+
+def test_merge_external_preserves_m962_wrapper_telemetry_fields():
+    manifest = build_seed_manifest(
+        experiment_id="M-967-TELEMETRY-TEST",
+        base_seed=20266780,
+        games=1,
+        opponent="macondo-elite",
+        opponent_version="test",
+        lexicon_label="nwl23",
+    )
+    telemetry = {
+        "macondo_bestplay_wall_ms_total": 12.5,
+        "macondo_bestplay_wall_ms_by_decision": [5.0, 7.5],
+        "macondo_bestplay_context_errors": ["", "context deadline exceeded"],
+        "macondo_process_cpu_seconds": 0.75,
+        "macondo_helper_wall_seconds_total": 2.0,
+        "macondo_helper_call_count": 2,
+        "macondo_helper_timed_out": False,
+        "macondo_helper_cpu_limit_fired": False,
+        "mitsake_process_cpu_seconds": 1.5,
+    }
+    expected_types = {
+        "macondo_bestplay_wall_ms_total": float,
+        "macondo_bestplay_wall_ms_by_decision": list,
+        "macondo_bestplay_context_errors": list,
+        "macondo_process_cpu_seconds": float,
+        "macondo_helper_wall_seconds_total": float,
+        "macondo_helper_call_count": int,
+        "macondo_helper_timed_out": bool,
+        "macondo_helper_cpu_limit_fired": bool,
+        "mitsake_process_cpu_seconds": float,
+    }
+    games = [
+        {
+            "seed": 20266780,
+            "score_search": 400,
+            "score_opponent": 350,
+            **telemetry,
+        }
+    ]
+
+    report = merge_external_scores(manifest, games, git_revision=None, wall_seconds=1.0)
+    row = report["games_detail"][0]
+    for key, value in telemetry.items():
+        assert key in row
+        assert type(row[key]) is expected_types[key]
+        assert row[key] == value
 
 
 def test_merge_external_records_reply_rollout_kwargs():

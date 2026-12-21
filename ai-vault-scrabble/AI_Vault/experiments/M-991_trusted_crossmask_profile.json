@@ -1,0 +1,73 @@
+{
+  "experiment": "M-991",
+  "date": "2026-12-12",
+  "status": "NO_CANDIDATE_TIMING_GATE_FAILED",
+  "candidate": "diagnostic best-play scorer trusts GADDAG main-word traversal and exact cross masks to skip repeated Trie membership checks",
+  "environment": "Windows x86_64, CPython 3.13, Rust release extension",
+  "correctness": {
+    "focused_rust_tests": "2 passed",
+    "development_states": "8/8 exact result tuple and legal-count parity",
+    "heldout_states": "8/8 exact result tuple and legal-count parity",
+    "false_positive_mask_guard": "ordinary generator rejected invalid cross words; trusted diagnostic intentionally requires exact fresh masks"
+  },
+  "protocol": {
+    "repeats_per_position": 7,
+    "order": "alternating AB/BA",
+    "warmups_per_arm_per_position": 1,
+    "positions": "plies 2,4,...,16 from separate deterministic GreedyAgent games",
+    "development_game_seed": 703,
+    "heldout_game_seed": 1703,
+    "cohort_size_each": 8,
+    "seed_scope": "local position generation only; no match or official seeds"
+  },
+  "gates": {
+    "required_cohort_median_treatment_control_ratio": "<=0.90 on both cohorts",
+    "required_p90": "no regression in either cohort",
+    "observed": "FAIL"
+  },
+  "cohorts": {
+    "development": {
+      "control_median_ms": 0.7663999567739666,
+      "treatment_median_ms": 0.7520000217482448,
+      "cohort_median_ratio": 0.981210939668713,
+      "median_of_position_ratios": 0.948658164487785,
+      "control_p90_nearest_rank_ms": 13.406399986706674,
+      "treatment_p90_nearest_rank_ms": 12.54180003888905,
+      "positions": [
+        {"ply":2,"legal_count":98,"control_ms":0.2535000676289201,"treatment_ms":0.23740006145089865},
+        {"ply":4,"legal_count":119,"control_ms":0.25079993065446615,"treatment_ms":0.24779990781098604},
+        {"ply":6,"legal_count":374,"control_ms":0.9891999652609229,"treatment_ms":0.8442000253126025},
+        {"ply":8,"legal_count":202,"control_ms":0.5184999899938703,"treatment_ms":0.5320000927895308},
+        {"ply":10,"legal_count":288,"control_ms":0.686699990183115,"treatment_ms":0.659800018183887},
+        {"ply":12,"legal_count":572,"control_ms":1.7740000039339066,"treatment_ms":1.5219999477267265},
+        {"ply":14,"legal_count":4158,"control_ms":13.406399986706674,"treatment_ms":12.54180003888905},
+        {"ply":16,"legal_count":326,"control_ms":0.8460999233648181,"treatment_ms":0.8650000672787428}
+      ]
+    },
+    "heldout": {
+      "control_median_ms": 1.099900051485747,
+      "treatment_median_ms": 1.002649951260537,
+      "cohort_median_ratio": 0.911582784186759,
+      "median_of_position_ratios": 0.9488817321149341,
+      "control_p90_nearest_rank_ms": 9.623500052839518,
+      "treatment_p90_nearest_rank_ms": 10.358599945902824,
+      "positions": [
+        {"ply":2,"legal_count":285,"control_ms":0.8788000559434295,"treatment_ms":0.7596999639645219},
+        {"ply":4,"legal_count":132,"control_ms":0.5260000471025705,"treatment_ms":0.4789000377058983},
+        {"ply":6,"legal_count":129,"control_ms":0.5007000872865319,"treatment_ms":0.5234000273048878},
+        {"ply":8,"legal_count":64,"control_ms":0.368500011973083,"treatment_ms":0.34509995020926},
+        {"ply":10,"legal_count":1445,"control_ms":5.679600057192147,"treatment_ms":5.922800046391785},
+        {"ply":12,"legal_count":349,"control_ms":1.3210000470280647,"treatment_ms":1.245599938556552},
+        {"ply":14,"legal_count":2385,"control_ms":9.623500052839518,"treatment_ms":10.358599945902824},
+        {"ply":16,"legal_count":581,"control_ms":1.4127999311313033,"treatment_ms":1.349000027403235}
+      ]
+    }
+  },
+  "limitations": [
+    "small local cohorts; no uncertainty interval claimed",
+    "position-level best-play latency only, not full decision or game-total time",
+    "trusted diagnostic is unsafe with stale, incomplete, or false-positive cross masks; ordinary API retains defensive validation",
+    "no competitive match, strength claim, or production-default conclusion"
+  ],
+  "decision": "Remove the M-991 diagnostic implementation; do not enable it in production."
+}

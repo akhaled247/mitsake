@@ -1,0 +1,78 @@
+{
+  "experiment_id": "M1080",
+  "status": "SEEDLESS_FAST_ML_PREFLIGHT",
+  "opponent_id": "macondo-fast-ml",
+  "bot_code": "FAST_ML_BOT",
+  "cgp_feasible": true,
+  "cases": [
+    {
+      "case": "ordinary",
+      "source_seed": 20301075,
+      "source_turn": 0,
+      "bag_count": 86,
+      "metric_count": 1,
+      "metrics": [
+        {
+          "bestplay_elapsed_ns": 2148200,
+          "context_error": "",
+          "details": "(No summary)"
+        }
+      ],
+      "lines": [],
+      "legal": null,
+      "outer_wall_ms": 65.43090008199215,
+      "error": {
+        "type": "RuntimeError",
+        "message": "Macondo subprocess exited with code 1; cwd=C:\\GitHub\\scrabble\\.tools\\macondo-v0.13.9-localdata; command='C:\\\\GitHub\\\\scrabble\\\\.tools\\\\macondo-cgp-bot-v0.13.9-context-bound-m964.exe'; stdout_tail='METRICS_JSON:{\"bestplay_elapsed_ns\":2148200,\"context_error\":\"\",\"inferred_racks\":-1,\"details\":\"(No summary)\"}\\n'; stderr_tail='{\"level\":\"error\",\"error\":\"local ONNX inference needs a cgo build; use Triton (triton-use-triton)\",\"time\":\"2026-12-14T00:20:48-06:00\",\"message\":\"Failed to evaluate moves for fast",
+        "returncode": null,
+        "stdout": "",
+        "stderr": ""
+      }
+    },
+    {
+      "case": "pass",
+      "source_seed": 20301076,
+      "source_turn": 33,
+      "bag_count": 0,
+      "metric_count": 1,
+      "metrics": [
+        {
+          "bestplay_elapsed_ns": 0,
+          "context_error": "",
+          "details": "(No summary)"
+        }
+      ],
+      "lines": [
+        "PASS"
+      ],
+      "legal": true,
+      "outer_wall_ms": 59.86770009621978,
+      "error": null
+    },
+    {
+      "case": "bag_empty",
+      "source_seed": 20301075,
+      "source_turn": 32,
+      "bag_count": 0,
+      "metric_count": 1,
+      "metrics": [
+        {
+          "bestplay_elapsed_ns": 1604100,
+          "context_error": "",
+          "details": "(No summary)"
+        }
+      ],
+      "lines": [],
+      "legal": null,
+      "outer_wall_ms": 57.71000008098781,
+      "error": {
+        "type": "RuntimeError",
+        "message": "Macondo subprocess exited with code 1; cwd=C:\\GitHub\\scrabble\\.tools\\macondo-v0.13.9-localdata; command='C:\\\\GitHub\\\\scrabble\\\\.tools\\\\macondo-cgp-bot-v0.13.9-context-bound-m964.exe'; stdout_tail='METRICS_JSON:{\"bestplay_elapsed_ns\":1604100,\"context_error\":\"\",\"inferred_racks\":-1,\"details\":\"(No summary)\"}\\n'; stderr_tail='{\"level\":\"error\",\"error\":\"local ONNX inference needs a cgo build; use Triton (triton-use-triton)\",\"time\":\"2026-12-14T00:20:48-06:00\",\"message\":\"Failed to evaluate moves for fast",
+        "returncode": null,
+        "stdout": "",
+        "stderr": ""
+      }
+    }
+  ],
+  "no_seeds_or_games": true
+}

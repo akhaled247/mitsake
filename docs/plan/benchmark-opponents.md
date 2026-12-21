@@ -15,17 +15,18 @@ Quackle remains an external opponent/test harness only. M627's pinned Toronto cr
 
 ## Protocol notes
 
-- Record opponent version, lexicon, clock/limit settings, and seed or game file mapping.
+- Record opponent version, lexicon, clock/limit settings, hardware, workers/budgets, **game-total thinking time**, and seed or game file mapping.
 - Results JSON lives under `ai-vault-scrabble/AI_Vault/experiments/bench-external/`.
-- Compare only after internal held-out baseline exists (`BENCH-champion_vs_heuristic_*` on seeds in [`benchmark-seeds.md`](benchmark-seeds.md)).
+- HeuristicAgent / `BENCH-champion_vs_heuristic_*` ([`benchmark-seeds.md`](benchmark-seeds.md)) is an **internal regression guardrail**, not the adoption or leadership court.
 
-## Internal reference
+## Courts (do not conflate)
 
-Until external runs exist, the reference opponent for adoption is **`heuristic`** on the held-out panel (`base_seed=20261601`, 40 games).
+- **Regression guardrail:** frozen **`heuristic`** (held-out panel `base_seed=20261601`, 40 games, and later paired pre-screens). KEEP may retain an opt-in candidate for external evaluation; it does **not** promote champion defaults.
+- **External strength court:** pinned **Macondo SIMMING** / ladder (and other serious engines) with matched rules, lexicon, hardware, workers, and total-time accounting. Ladder inventory below is **v0.13.8**. Efficiency / SIMMING integration work uses pinned **v0.13.9** source and binaries (see `docs/plan/mitsake-integration-efficiency-gap-matrix.md` and experiment artifacts). Do not relabel a v0.13.8 ladder result as a v0.13.9 efficiency result, or the reverse.
 
 ## S4 Macondo ladder (`LADDER_ORDER`)
 
-Pinned **Macondo v0.13.8** `BotRequest.BotCode` inventory. **Climb order** is CGP-oracle feasible rungs only (see `scrabble_engine/macondo_opponents.py`).
+Pinned **Macondo v0.13.8** `BotRequest.BotCode` inventory (**ladder reference**, not the v0.13.9 efficiency pin). **Climb order** is CGP-oracle feasible rungs only (see `scrabble_engine/macondo_opponents.py`).
 
 | Rung | Opponent id | `BotCode` | CGP oracle | Status |
 | --- | --- | --- | --- | --- |

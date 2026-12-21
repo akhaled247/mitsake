@@ -1,0 +1,21 @@
+# M-983 — static-equity inner replies vs pinned Macondo SIMMING
+
+Registered prospectively after M-981's strict smoke stop and M-982's interrupted smoke. M-981 did not reach its match, and M-982 produced no valid smoke result; neither supplies a strength verdict. M-982 smoke seed `98200001` is retired as possibly invoked. This route uses new smoke seed `98300001` and, only after smoke integrity passes, the previously unreserved official block `20300475–20300574`.
+
+## Question and treatment
+
+At equal 5000 ms per-decision ceilings, does Mitsake's existing opt-in Rust depth-two `depth2_inner_eval=static_equity` (reply selection plus opponent-rack horizon charge) beat pinned Macondo v0.13.9 `SIMMING_BOT` by the registered pair-spread threshold while using less actual whole-game engine decision wall? This is a fresh execution of a previously unmeasured treatment, not evidence that the treatment is beneficial. EX-206's earlier five-game, 1200 ms result remains a cautionary prior and is not pooled with this protocol.
+
+Mitsake settings: Rust, depth 2, 12 candidates × 8 trials, `equity_score_union`, root reply `max_score`, inner reply `static_equity`, legacy utility, uniform allocator/racks, one worker, exact endgame threshold 6, matched 5000 ms depth and total-decision deadlines. Macondo is the pinned v0.13.9 SIMMING bot, one worker, 5000 ms timeout. NWL23/WESPA double-challenge rules and identical host/hardware. No champion/default changes.
+
+## Provenance and integrity
+
+Use the isolated M982 worktree and its pinned release extension, Go helper, Macondo binary, NWL23 assets, and exact changed-source hashes from `M-982_freeze.json`; verify the freeze before smoke and again before the official invocation. The M982 instrumentation tests passed, but M982 itself did not produce a valid smoke. For every actual helper request, require unique sequential call ID, `BestPlay` entered, positive raw `bestplay_elapsed_ns`, response present, helper return code zero, and exact agreement across helper trace, callback, merged game row, and total-wall accounting. No helper-wall substitution. Preserve launch status and process exit code even when the child exits nonzero. Outcome fields remain unopened until all integrity gates pass.
+
+First run exactly one nonofficial full-game smoke on `98300001`. Require one legal completed game, all provenance and wall gates, matched configuration, and finite telemetry. Any smoke failure or missing process status closes M-983 as an integrity stop; do not retry this seed or launch official games. Only after smoke passes, reserve `20300475–20300574` as `RESERVED_NOT_INVOKED`, rehash every pinned input, then mark it `INVOKED_RETIRED` immediately before the one panel invocation. Run one 100-pair / 200-game seat-swapped panel, no retries, replacement seeds, peeking, or prefix stopping. Retire the block permanently on any failed arm; mark `CONSUMED` only after the complete panel and summary succeed.
+
+## Prospective analysis and decision gates
+
+Audit 200 legal games, 100 exact seed pairs, helper identity and every BestPlay call before viewing outcomes. If integrity fails, make no strength or efficiency claim. After integrity passes, compute `d_k=(spread_search[2k]+spread_search[2k+1])/2`, mean and sample SD, two-sided 95% Student-t interval and one-sided 95% lower bound (df=99). Strength passes only when pair mean spread is at least +8 and the one-sided lower bound is above 0. Actual wall is each game's sum of positive Mitsake decision walls versus positive raw Macondo `BestPlay` elapsed; compute geometric paired ratio and one-sided 95% upper confidence bound on log ratios. Efficiency passes only when the upper bound is below 1.00. Both co-primary gates must pass. CPU, helper wall, elapsed panel time, W-D-L, and cap counts are secondary. No heuristic benchmark substitutes for this court.
+
+No default change. If both co-primary gates pass, run the route-required correctness gate under `CONSTRAINTS.md` (including its documented baseline-failure exception), then stage only explicit M-983-owned files and commit. Otherwise do not commit or retune on these seeds; report the exact result and uncertainty. Never push unless separately asked.

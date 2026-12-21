@@ -1,0 +1,81 @@
+{
+  "experiment_id": "M1074",
+  "status": "PASS",
+  "purpose": "notation-integrity audit only; no new game or seed; no outcome metrics analyzed",
+  "source_hashes": {
+    "M1072_turn_progress.jsonl": {
+      "sha256": "291f8dc4a063cc6b533977b74a2481108185f5a1e93934c5cb528e526a926857",
+      "bytes": 5446
+    },
+    "M1073_turn_progress.jsonl": {
+      "sha256": "43ffef079e78e4b84b44cc24e9b3f4e138c588abb9a8c8c150fd1ba5a8ecca3b",
+      "bytes": 396216
+    }
+  },
+  "captured_rank_play_pairs": 70,
+  "semantic_matches": 70,
+  "canonical_notation_roundtrips": 70,
+  "applied_board_transition_matches": 65,
+  "multi_tile_parenthesized_pairs": 5,
+  "single_tile_parenthesized_pairs": 37,
+  "pair_failures": [],
+  "transition_failures": [],
+  "examples": [
+    {
+      "source": "M1072_turn_progress.jsonl",
+      "seed": 20301582,
+      "turn": 1,
+      "rank1": "6F JA(R)L",
+      "emitted": "6F JA.L"
+    },
+    {
+      "source": "M1073_turn_progress.jsonl",
+      "seed": 20301599,
+      "turn": 1,
+      "rank1": "9E UNH(I)P",
+      "emitted": "9E UNH.P"
+    },
+    {
+      "source": "M1073_turn_progress.jsonl",
+      "seed": 20301599,
+      "turn": 3,
+      "rank1": "D5 FLE(A)",
+      "emitted": "D5 FLE."
+    },
+    {
+      "source": "M1073_turn_progress.jsonl",
+      "seed": 20301599,
+      "turn": 5,
+      "rank1": "1E (P)LIGHT",
+      "emitted": "1E .LIGHT"
+    },
+    {
+      "source": "M1073_turn_progress.jsonl",
+      "seed": 20301599,
+      "turn": 7,
+      "rank1": "3C AR(A)KS",
+      "emitted": "3C AR.KS"
+    },
+    {
+      "source": "M1073_turn_progress.jsonl",
+      "seed": 20301599,
+      "turn": 11,
+      "rank1": "B2 (E)YED",
+      "emitted": "B2 .YED"
+    },
+    {
+      "source": "M1073_turn_progress.jsonl",
+      "seed": 20301599,
+      "turn": 15,
+      "rank1": "(exch AIIU)",
+      "emitted": "EXCH AIIU"
+    },
+    {
+      "source": "M1073_turn_progress.jsonl",
+      "seed": 20301599,
+      "turn": 19,
+      "rank1": "4N B(I)",
+      "emitted": "4N B."
+    }
+  ]
+}

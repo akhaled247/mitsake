@@ -1,0 +1,4048 @@
+{
+  "experiment": "M1166",
+  "status": "COMPLETE_RANK_POSTERIOR_ROOT_SCREEN",
+  "views": 20,
+  "clusters": 10,
+  "phase_counts": {
+    "early": 10,
+    "middle": 10
+  },
+  "rank_mean_regret": 0.535699987411499,
+  "softmax_t3_mean_regret": 0.535699987411499,
+  "uniform_mean_regret": 0.9650999784469605,
+  "rank_regret_reduction_vs_softmax": 0.0,
+  "cluster_bootstrap_95_ci": [
+    0.0,
+    0.0
+  ],
+  "rank_changed_root_vs_softmax": 0,
+  "phase_summary": {
+    "early": {
+      "views": 10,
+      "rank_regret": 0.0,
+      "softmax_regret": 0.0
+    },
+    "middle": {
+      "views": 10,
+      "rank_regret": 1.071399974822998,
+      "softmax_regret": 1.071399974822998
+    }
+  },
+  "phase_max_harm": 0.0,
+  "advance": false,
+  "records": [
+    {
+      "cluster": 31,
+      "game": 0,
+      "phase": "early",
+      "root_count": 6,
+      "root_keys": [
+        [
+          [
+            4,
+            6,
+            "O",
+            false
+          ],
+          [
+            4,
+            7,
+            "X",
+            false
+          ],
+          [
+            4,
+            8,
+            "I",
+            false
+          ],
+          [
+            4,
+            10,
+            "A",
+            false
+          ],
+          [
+            4,
+            11,
+            "N",
+            false
+          ],
+          [
+            4,
+            12,
+            "T",
+            false
+          ],
+          [
+            4,
+            13,
+            "S",
+            false
+          ]
+        ],
+        [
+          [
+            10,
+            10,
+            "O",
+            false
+          ],
+          [
+            11,
+            10,
+            "X",
+            false
+          ]
+        ],
+        [
+          [
+            8,
+            5,
+            "O",
+            false
+          ],
+          [
+            9,
+            5,
+            "X",
+            false
+          ]
+        ],
+        [
+          [
+            9,
+            10,
+            "T",
+            false
+          ],
+          [
+            10,
+            10,
+            "O",
+            false
+          ],
+          [
+            11,
+            10,
+            "X",
+            false
+          ],
+          [
+            12,
+            10,
+            "I",
+            false
+          ],
+          [
+            13,
+            10,
+            "N",
+            false
+          ]
+        ],
+        [
+          [
+            10,
+            10,
+            "A",
+            false
+          ],
+          [
+            11,
+            10,
+            "X",
+            false
+          ]
+        ],
+        [
+          [
+            9,
+            10,
+            "T",
+            false
+          ],
+          [
+            10,
+            10,
+            "A",
+            false
+          ],
+          [
+            11,
+            10,
+            "X",
+            false
+          ],
+          [
+            12,
+            10,
+            "O",
+            false
+          ],
+          [
+            13,
+            10,
+            "N",
+            false
+          ]
+        ]
+      ],
+      "exact_utilities": [
+        52.0,
+        21.131999969482422,
+        16.131999969482422,
+        7.765000343322754,
+        15.63800048828125,
+        14.65399980545044
+      ],
+      "oracle_index": 0,
+      "arms": {
+        "uniform": {
+          "selected": 0,
+          "regret": 0.0,
+          "ess": 64.0,
+          "tile_count_brier": 0.1872287326388889,
+          "predicted_root_utility": 35.375
+        },
+        "softmax_t3": {
+          "selected": 0,
+          "regret": 0.0,
+          "ess": 64.0,
+          "tile_count_brier": 0.1872287326388889,
+          "predicted_root_utility": 35.375
+        },
+        "rank_lambda_0262": {
+          "selected": 0,
+          "regret": 0.0,
+          "ess": 64.0,
+          "tile_count_brier": 0.1872287326388889,
+          "predicted_root_utility": 35.375
+        }
+      },
+      "rank_gain_vs_softmax": 0.0,
+      "rank_change_vs_softmax": false,
+      "true_rack_size": 7,
+      "sampled_worlds": 64
+    },
+    {
+      "cluster": 31,
+      "game": 0,
+      "phase": "middle",
+      "root_count": 6,
+      "root_keys": [
+        [
+          [
+            0,
+            7,
+            "C",
+            false
+          ],
+          [
+            1,
+            7,
+            "A",
+            false
+          ],
+          [
+            2,
+            7,
+            "R",
+            false
+          ]
+        ],
+        [
+          [
+            12,
+            11,
+            "J",
+            false
+          ],
+          [
+            12,
+            12,
+            "A",
+            false
+          ],
+          [
+            12,
+            13,
+            "B",
+            false
+          ],
+          [
+            12,
+            14,
+            "S",
+            false
+          ]
+        ],
+        [
+          [
+            12,
+            6,
+            "J",
+            false
+          ],
+          [
+            12,
+            7,
+            "A",
+            false
+          ],
+          [
+            12,
+            8,
+            "B",
+            false
+          ],
+          [
+            12,
+            9,
+            "S",
+            false
+          ]
+        ],
+        [
+          [
+            8,
+            2,
+            "J",
+            false
+          ],
+          [
+            8,
+            3,
+            "A",
+            false
+          ],
+          [
+            8,
+            4,
+            "B",
+            false
+          ]
+        ],
+        [
+          [
+            2,
+            1,
+            "J",
+            false
+          ],
+          [
+            2,
+            2,
+            "A",
+            false
+          ],
+          [
+            2,
+            3,
+            "B",
+            false
+          ]
+        ],
+        [
+          [
+            12,
+            10,
+            "C",
+            false
+          ],
+          [
+            12,
+            11,
+            "R",
+            false
+          ],
+          [
+            12,
+            12,
+            "A",
+            false
+          ],
+          [
+            12,
+            13,
+            "B",
+            false
+          ],
+          [
+            12,
+            14,
+            "S",
+            false
+          ]
+        ]
+      ],
+      "exact_utilities": [
+        -6.527999997138977,
+        -10.111999988555908,
+        -12.111999988555908,
+        -21.955999851226807,
+        -14.955999851226807,
+        -19.144999980926514
+      ],
+      "oracle_index": 0,
+      "arms": {
+        "uniform": {
+          "selected": 0,
+          "regret": 0.0,
+          "ess": 64.0,
+          "tile_count_brier": 0.15285011574074073,
+          "predicted_root_utility": -0.996749997138977
+        },
+        "softmax_t3": {
+          "selected": 0,
+          "regret": 0.0,
+          "ess": 18.886047791980644,
+          "tile_count_brier": 0.1645954268369468,
+          "predicted_root_utility": -7.225312767233696
+        },
+        "rank_lambda_0262": {
+          "selected": 0,
+          "regret": 0.0,
+          "ess": 36.98510119080445,
+          "tile_count_brier": 0.14946720687511558,
+          "predicted_root_utility": -2.6609361280733097
+        }
+      },
+      "rank_gain_vs_softmax": 0.0,
+      "rank_change_vs_softmax": false,
+      "true_rack_size": 7,
+      "sampled_worlds": 64
+    },
+    {
+      "cluster": 32,
+      "game": 0,
+      "phase": "early",
+      "root_count": 6,
+      "root_keys": [
+        [
+          [
+            0,
+            7,
+            "E",
+            false
+          ],
+          [
+            1,
+            7,
+            "L",
+            false
+          ],
+          [
+            2,
+            7,
+            "E",
+            false
+          ],
+          [
+            3,
+            7,
+            "V",
+            false
+          ],
+          [
+            4,
+            7,
+            "O",
+            false
+          ],
+          [
+            5,
+            7,
+            "N",
+            false
+          ]
+        ],
+        [
+          [
+            7,
+            9,
+            "N",
+            false
+          ],
+          [
+            8,
+            9,
+            "O",
+            false
+          ],
+          [
+            9,
+            9,
+            "V",
+            false
+          ],
+          [
+            10,
+            9,
+            "E",
+            false
+          ],
+          [
+            11,
+            9,
+            "L",
+            false
+          ]
+        ],
+        [
+          [
+            4,
+            4,
+            "N",
+            false
+          ],
+          [
+            4,
+            5,
+            "O",
+            false
+          ],
+          [
+            4,
+            6,
+            "V",
+            false
+          ],
+          [
+            4,
+            7,
+            "E",
+            false
+          ],
+          [
+            4,
+            8,
+            "L",
+            false
+          ]
+        ],
+        [
+          [
+            4,
+            7,
+            "E",
+            false
+          ],
+          [
+            4,
+            8,
+            "L",
+            false
+          ],
+          [
+            4,
+            9,
+            "E",
+            false
+          ],
+          [
+            4,
+            10,
+            "V",
+            false
+          ],
+          [
+            4,
+            11,
+            "O",
+            false
+          ],
+          [
+            4,
+            12,
+            "N",
+            false
+          ]
+        ],
+        [
+          [
+            4,
+            8,
+            "L",
+            false
+          ],
+          [
+            4,
+            9,
+            "O",
+            false
+          ],
+          [
+            4,
+            10,
+            "V",
+            false
+          ],
+          [
+            4,
+            11,
+            "E",
+            false
+          ]
+        ],
+        [
+          [
+            4,
+            8,
+            "L",
+            false
+          ],
+          [
+            4,
+            9,
+            "E",
+            false
+          ],
+          [
+            4,
+            10,
+            "V",
+            false
+          ],
+          [
+            4,
+            11,
+            "O",
+            false
+          ]
+        ]
+      ],
+      "exact_utilities": [
+        5.687000006437302,
+        1.0810000896453857,
+        -2.9189999103546143,
+        -5.312999993562698,
+        -1.3819999694824219,
+        0.6180000305175781
+      ],
+      "oracle_index": 0,
+      "arms": {
+        "uniform": {
+          "selected": 0,
+          "regret": 0.0,
+          "ess": 64.0,
+          "tile_count_brier": 0.24428530092592593,
+          "predicted_root_utility": -10.578624993562698
+        },
+        "softmax_t3": {
+          "selected": 0,
+          "regret": 0.0,
+          "ess": 14.671706187016857,
+          "tile_count_brier": 0.2391518479809413,
+          "predicted_root_utility": -10.044885353917074
+        },
+        "rank_lambda_0262": {
+          "selected": 0,
+          "regret": 0.0,
+          "ess": 8.225613518912196,
+          "tile_count_brier": 0.22727126888359042,
+          "predicted_root_utility": -8.528103123750526
+        }
+      },
+      "rank_gain_vs_softmax": 0.0,
+      "rank_change_vs_softmax": false,
+      "true_rack_size": 7,
+      "sampled_worlds": 64
+    },
+    {
+      "cluster": 32,
+      "game": 0,
+      "phase": "middle",
+      "root_count": 6,
+      "root_keys": [
+        [
+          [
+            0,
+            0,
+            "O",
+            false
+          ],
+          [
+            0,
+            1,
+            "B",
+            false
+          ],
+          [
+            0,
+            2,
+            "I",
+            false
+          ],
+          [
+            0,
+            3,
+            "A",
+            false
+          ]
+        ],
+        [
+          [
+            9,
+            1,
+            "P",
+            false
+          ],
+          [
+            11,
+            1,
+            "O",
+            false
+          ],
+          [
+            12,
+            1,
+            "A",
+            false
+          ],
+          [
+            13,
+            1,
+            "I",
+            false
+          ]
+        ],
+        [
+          [
+            9,
+            1,
+            "P",
+            false
+          ],
+          [
+            11,
+            1,
+            "O",
+            false
+          ],
+          [
+            12,
+            1,
+            "A",
+            false
+          ],
+          [
+            13,
+            1,
+            "E",
+            false
+          ]
+        ],
+        [
+          [
+            9,
+            1,
+            "O",
+            false
+          ],
+          [
+            9,
+            2,
+            "B",
+            false
+          ],
+          [
+            9,
+            3,
+            "A",
+            false
+          ]
+        ],
+        [
+          [
+            0,
+            3,
+            "B",
+            false
+          ],
+          [
+            0,
+            4,
+            "O",
+            false
+          ],
+          [
+            0,
+            5,
+            "A",
+            false
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            "S",
+            false
+          ],
+          [
+            0,
+            1,
+            "O",
+            false
+          ],
+          [
+            0,
+            2,
+            "A",
+            false
+          ],
+          [
+            0,
+            3,
+            "P",
+            false
+          ]
+        ]
+      ],
+      "exact_utilities": [
+        0.8979997634887695,
+        -6.543000221252441,
+        -10.14900016784668,
+        -10.15999984741211,
+        -4.159999847412109,
+        -4.671000003814697
+      ],
+      "oracle_index": 0,
+      "arms": {
+        "uniform": {
+          "selected": 0,
+          "regret": 0.0,
+          "ess": 64.0,
+          "tile_count_brier": 0.27562572337962965,
+          "predicted_root_utility": -4.8207502365112305
+        },
+        "softmax_t3": {
+          "selected": 0,
+          "regret": 0.0,
+          "ess": 22.972779053686928,
+          "tile_count_brier": 0.2994390683563257,
+          "predicted_root_utility": -12.30011296531876
+        },
+        "rank_lambda_0262": {
+          "selected": 0,
+          "regret": 0.0,
+          "ess": 45.66084193697778,
+          "tile_count_brier": 0.2784752855342101,
+          "predicted_root_utility": -9.70145281378371
+        }
+      },
+      "rank_gain_vs_softmax": 0.0,
+      "rank_change_vs_softmax": false,
+      "true_rack_size": 7,
+      "sampled_worlds": 64
+    },
+    {
+      "cluster": 33,
+      "game": 0,
+      "phase": "early",
+      "root_count": 6,
+      "root_keys": [
+        [
+          [
+            4,
+            4,
+            "M",
+            false
+          ],
+          [
+            5,
+            4,
+            "I",
+            false
+          ],
+          [
+            6,
+            4,
+            "A",
+            false
+          ],
+          [
+            8,
+            4,
+            "U",
+            false
+          ],
+          [
+            9,
+            4,
+            "I",
+            false
+          ],
+          [
+            10,
+            4,
+            "N",
+            false
+          ],
+          [
+            11,
+            4,
+            "G",
+            true
+          ]
+        ],
+        [
+          [
+            5,
+            6,
+            "M",
+            false
+          ],
+          [
+            5,
+            7,
+            "I",
+            false
+          ],
+          [
+            5,
+            8,
+            "A",
+            false
+          ],
+          [
+            5,
+            10,
+            "U",
+            false
+          ],
+          [
+            5,
+            11,
+            "I",
+            false
+          ],
+          [
+            5,
+            12,
+            "N",
+            false
+          ],
+          [
+            5,
+            13,
+            "G",
+            true
+          ]
+        ],
+        [
+          [
+            4,
+            4,
+            "M",
+            false
+          ],
+          [
+            5,
+            4,
+            "I",
+            false
+          ],
+          [
+            6,
+            4,
+            "A",
+            false
+          ],
+          [
+            8,
+            4,
+            "U",
+            false
+          ]
+        ],
+        [
+          [
+            6,
+            4,
+            "I",
+            false
+          ],
+          [
+            8,
+            4,
+            "N",
+            false
+          ],
+          [
+            9,
+            4,
+            "I",
+            false
+          ],
+          [
+            10,
+            4,
+            "U",
+            false
+          ],
+          [
+            11,
+            4,
+            "M",
+            false
+          ]
+        ],
+        [
+          [
+            5,
+            5,
+            "M",
+            false
+          ],
+          [
+            6,
+            5,
+            "U",
+            false
+          ],
+          [
+            8,
+            5,
+            "I",
+            false
+          ]
+        ],
+        [
+          [
+            6,
+            5,
+            "A",
+            false
+          ],
+          [
+            6,
+            6,
+            "I",
+            false
+          ],
+          [
+            6,
+            7,
+            "M",
+            false
+          ]
+        ]
+      ],
+      "exact_utilities": [
+        66.0,
+        23.0,
+        25.469999313354492,
+        15.37700080871582,
+        25.036998748779297,
+        7.867000579833984
+      ],
+      "oracle_index": 0,
+      "arms": {
+        "uniform": {
+          "selected": 0,
+          "regret": 0.0,
+          "ess": 64.0,
+          "tile_count_brier": 0.2456958912037037,
+          "predicted_root_utility": 47.140625
+        },
+        "softmax_t3": {
+          "selected": 0,
+          "regret": 0.0,
+          "ess": 33.43892312696625,
+          "tile_count_brier": 0.2566357593104939,
+          "predicted_root_utility": 47.15516765591597
+        },
+        "rank_lambda_0262": {
+          "selected": 0,
+          "regret": 0.0,
+          "ess": 10.602529171438094,
+          "tile_count_brier": 0.26749149923598564,
+          "predicted_root_utility": 44.17379192041503
+        }
+      },
+      "rank_gain_vs_softmax": 0.0,
+      "rank_change_vs_softmax": false,
+      "true_rack_size": 7,
+      "sampled_worlds": 64
+    },
+    {
+      "cluster": 33,
+      "game": 0,
+      "phase": "middle",
+      "root_count": 6,
+      "root_keys": [
+        [
+          [
+            6,
+            12,
+            "H",
+            false
+          ],
+          [
+            7,
+            12,
+            "E",
+            false
+          ],
+          [
+            8,
+            12,
+            "I",
+            false
+          ],
+          [
+            10,
+            12,
+            "I",
+            false
+          ],
+          [
+            11,
+            12,
+            "E",
+            false
+          ]
+        ],
+        [
+          [
+            6,
+            14,
+            "H",
+            false
+          ],
+          [
+            7,
+            14,
+            "U",
+            false
+          ],
+          [
+            8,
+            14,
+            "E",
+            false
+          ]
+        ],
+        [
+          [
+            8,
+            2,
+            "H",
+            false
+          ],
+          [
+            9,
+            2,
+            "I",
+            false
+          ],
+          [
+            11,
+            2,
+            "E",
+            false
+          ],
+          [
+            12,
+            2,
+            "E",
+            false
+          ]
+        ],
+        [
+          [
+            4,
+            12,
+            "Y",
+            false
+          ],
+          [
+            5,
+            12,
+            "E",
+            false
+          ],
+          [
+            6,
+            12,
+            "H",
+            false
+          ]
+        ],
+        [
+          [
+            4,
+            12,
+            "H",
+            false
+          ],
+          [
+            5,
+            12,
+            "E",
+            false
+          ],
+          [
+            6,
+            12,
+            "Y",
+            false
+          ]
+        ],
+        [
+          [
+            8,
+            2,
+            "E",
+            false
+          ],
+          [
+            9,
+            2,
+            "Y",
+            false
+          ],
+          [
+            11,
+            2,
+            "I",
+            false
+          ],
+          [
+            12,
+            2,
+            "E",
+            false
+          ]
+        ]
+      ],
+      "exact_utilities": [
+        -9.157999992370605,
+        -18.038000106811523,
+        -21.14799976348877,
+        -16.19700050354004,
+        -21.19700050354004,
+        -24.77299976348877
+      ],
+      "oracle_index": 0,
+      "arms": {
+        "uniform": {
+          "selected": 0,
+          "regret": 0.0,
+          "ess": 64.0,
+          "tile_count_brier": 0.15657552083333334,
+          "predicted_root_utility": -19.142374992370605
+        },
+        "softmax_t3": {
+          "selected": 0,
+          "regret": 0.0,
+          "ess": 64.0,
+          "tile_count_brier": 0.15657552083333334,
+          "predicted_root_utility": -19.142374992370605
+        },
+        "rank_lambda_0262": {
+          "selected": 0,
+          "regret": 0.0,
+          "ess": 64.0,
+          "tile_count_brier": 0.15657552083333334,
+          "predicted_root_utility": -19.142374992370605
+        }
+      },
+      "rank_gain_vs_softmax": 0.0,
+      "rank_change_vs_softmax": false,
+      "true_rack_size": 7,
+      "sampled_worlds": 64
+    },
+    {
+      "cluster": 34,
+      "game": 0,
+      "phase": "early",
+      "root_count": 6,
+      "root_keys": [
+        [
+          [
+            10,
+            4,
+            "P",
+            false
+          ],
+          [
+            10,
+            5,
+            "A",
+            false
+          ],
+          [
+            10,
+            9,
+            "A",
+            false
+          ],
+          [
+            10,
+            10,
+            "S",
+            false
+          ]
+        ],
+        [
+          [
+            10,
+            4,
+            "P",
+            false
+          ],
+          [
+            10,
+            5,
+            "A",
+            false
+          ],
+          [
+            10,
+            9,
+            "A",
+            false
+          ]
+        ],
+        [
+          [
+            11,
+            5,
+            "P",
+            false
+          ],
+          [
+            11,
+            9,
+            "A",
+            false
+          ]
+        ],
+        [
+          [
+            11,
+            5,
+            "R",
+            false
+          ],
+          [
+            12,
+            5,
+            "A",
+            false
+          ],
+          [
+            13,
+            5,
+            "P",
+            false
+          ]
+        ],
+        [
+          [
+            11,
+            5,
+            "R",
+            false
+          ],
+          [
+            12,
+            5,
+            "A",
+            false
+          ],
+          [
+            13,
+            5,
+            "P",
+            false
+          ],
+          [
+            14,
+            5,
+            "E",
+            false
+          ]
+        ],
+        [
+          [
+            5,
+            9,
+            "P",
+            false
+          ],
+          [
+            6,
+            9,
+            "A",
+            false
+          ],
+          [
+            7,
+            9,
+            "T",
+            false
+          ],
+          [
+            8,
+            9,
+            "S",
+            false
+          ]
+        ]
+      ],
+      "exact_utilities": [
+        16.83300018310547,
+        7.941999435424805,
+        6.993000030517578,
+        -13.076000213623047,
+        -20.156999588012695,
+        -32.54199981689453
+      ],
+      "oracle_index": 0,
+      "arms": {
+        "uniform": {
+          "selected": 0,
+          "regret": 0.0,
+          "ess": 64.0,
+          "tile_count_brier": 0.1503363715277778,
+          "predicted_root_utility": 11.942375183105469
+        },
+        "softmax_t3": {
+          "selected": 0,
+          "regret": 0.0,
+          "ess": 21.65248830169258,
+          "tile_count_brier": 0.16805696679350102,
+          "predicted_root_utility": 9.620339799009592
+        },
+        "rank_lambda_0262": {
+          "selected": 0,
+          "regret": 0.0,
+          "ess": 48.65160886926499,
+          "tile_count_brier": 0.1533988448104934,
+          "predicted_root_utility": 10.868012935714923
+        }
+      },
+      "rank_gain_vs_softmax": 0.0,
+      "rank_change_vs_softmax": false,
+      "true_rack_size": 7,
+      "sampled_worlds": 64
+    },
+    {
+      "cluster": 34,
+      "game": 0,
+      "phase": "middle",
+      "root_count": 6,
+      "root_keys": [
+        [
+          [
+            12,
+            0,
+            "D",
+            false
+          ],
+          [
+            12,
+            1,
+            "J",
+            false
+          ],
+          [
+            12,
+            2,
+            "I",
+            false
+          ],
+          [
+            12,
+            3,
+            "N",
+            false
+          ],
+          [
+            12,
+            4,
+            "N",
+            false
+          ]
+        ],
+        [
+          [
+            12,
+            1,
+            "J",
+            false
+          ],
+          [
+            12,
+            2,
+            "I",
+            false
+          ],
+          [
+            12,
+            3,
+            "N",
+            false
+          ],
+          [
+            12,
+            4,
+            "N",
+            false
+          ]
+        ],
+        [
+          [
+            8,
+            13,
+            "N",
+            false
+          ],
+          [
+            9,
+            13,
+            "D",
+            false
+          ],
+          [
+            10,
+            13,
+            "R",
+            false
+          ],
+          [
+            11,
+            13,
+            "I",
+            false
+          ],
+          [
+            12,
+            13,
+            "N",
+            false
+          ]
+        ],
+        [
+          [
+            6,
+            12,
+            "R",
+            false
+          ],
+          [
+            8,
+            12,
+            "N",
+            false
+          ],
+          [
+            9,
+            12,
+            "D",
+            false
+          ]
+        ],
+        [
+          [
+            12,
+            1,
+            "I",
+            false
+          ],
+          [
+            12,
+            2,
+            "N",
+            false
+          ],
+          [
+            12,
+            3,
+            "D",
+            false
+          ],
+          [
+            12,
+            4,
+            "R",
+            false
+          ]
+        ],
+        [
+          [
+            5,
+            6,
+            "J",
+            false
+          ],
+          [
+            5,
+            7,
+            "I",
+            false
+          ],
+          [
+            5,
+            8,
+            "N",
+            false
+          ]
+        ]
+      ],
+      "exact_utilities": [
+        -23.03499984741211,
+        -29.44700002670288,
+        -22.907000064849854,
+        -22.064000129699707,
+        -37.092000007629395,
+        -35.46199989318848
+      ],
+      "oracle_index": 3,
+      "arms": {
+        "uniform": {
+          "selected": 1,
+          "regret": 7.382999897003174,
+          "ess": 64.0,
+          "tile_count_brier": 0.12181712962962964,
+          "predicted_root_utility": -15.60325002670288
+        },
+        "softmax_t3": {
+          "selected": 1,
+          "regret": 7.382999897003174,
+          "ess": 33.31708652853327,
+          "tile_count_brier": 0.13168805572496597,
+          "predicted_root_utility": -16.010590666605644
+        },
+        "rank_lambda_0262": {
+          "selected": 1,
+          "regret": 7.382999897003174,
+          "ess": 45.99987006625716,
+          "tile_count_brier": 0.12468347139948481,
+          "predicted_root_utility": -16.11029476085598
+        }
+      },
+      "rank_gain_vs_softmax": 0.0,
+      "rank_change_vs_softmax": false,
+      "true_rack_size": 7,
+      "sampled_worlds": 64
+    },
+    {
+      "cluster": 35,
+      "game": 0,
+      "phase": "early",
+      "root_count": 6,
+      "root_keys": [
+        [
+          [
+            5,
+            0,
+            "G",
+            false
+          ],
+          [
+            5,
+            1,
+            "H",
+            false
+          ],
+          [
+            5,
+            2,
+            "A",
+            false
+          ],
+          [
+            5,
+            3,
+            "T",
+            false
+          ]
+        ],
+        [
+          [
+            5,
+            1,
+            "B",
+            false
+          ],
+          [
+            5,
+            2,
+            "A",
+            false
+          ],
+          [
+            5,
+            3,
+            "H",
+            false
+          ]
+        ],
+        [
+          [
+            5,
+            1,
+            "H",
+            false
+          ],
+          [
+            5,
+            2,
+            "A",
+            false
+          ],
+          [
+            5,
+            3,
+            "T",
+            false
+          ]
+        ],
+        [
+          [
+            5,
+            1,
+            "B",
+            false
+          ],
+          [
+            5,
+            2,
+            "A",
+            false
+          ],
+          [
+            5,
+            3,
+            "T",
+            false
+          ]
+        ],
+        [
+          [
+            5,
+            1,
+            "G",
+            false
+          ],
+          [
+            5,
+            2,
+            "A",
+            false
+          ],
+          [
+            5,
+            3,
+            "T",
+            false
+          ]
+        ],
+        [
+          [
+            5,
+            1,
+            "B",
+            false
+          ],
+          [
+            7,
+            1,
+            "G",
+            false
+          ]
+        ]
+      ],
+      "exact_utilities": [
+        36.25699996948242,
+        19.375999450683594,
+        28.326000213623047,
+        16.482999801635742,
+        11.840999603271484,
+        4.629001617431641
+      ],
+      "oracle_index": 0,
+      "arms": {
+        "uniform": {
+          "selected": 0,
+          "regret": 0.0,
+          "ess": 64.0,
+          "tile_count_brier": 0.24723307291666666,
+          "predicted_root_utility": 30.225749969482422
+        },
+        "softmax_t3": {
+          "selected": 0,
+          "regret": 0.0,
+          "ess": 8.687056492932035,
+          "tile_count_brier": 0.22645323646375903,
+          "predicted_root_utility": 22.222520677166912
+        },
+        "rank_lambda_0262": {
+          "selected": 0,
+          "regret": 0.0,
+          "ess": 3.2870748992108134,
+          "tile_count_brier": 0.23128885853635156,
+          "predicted_root_utility": 13.364724189022581
+        }
+      },
+      "rank_gain_vs_softmax": 0.0,
+      "rank_change_vs_softmax": false,
+      "true_rack_size": 7,
+      "sampled_worlds": 64
+    },
+    {
+      "cluster": 35,
+      "game": 0,
+      "phase": "middle",
+      "root_count": 6,
+      "root_keys": [
+        [
+          [
+            0,
+            12,
+            "I",
+            false
+          ],
+          [
+            0,
+            13,
+            "T",
+            false
+          ],
+          [
+            0,
+            14,
+            "I",
+            false
+          ]
+        ],
+        [
+          [
+            0,
+            14,
+            "B",
+            false
+          ],
+          [
+            1,
+            14,
+            "R",
+            false
+          ],
+          [
+            2,
+            14,
+            "I",
+            false
+          ],
+          [
+            3,
+            14,
+            "T",
+            false
+          ]
+        ],
+        [
+          [
+            0,
+            14,
+            "B",
+            false
+          ],
+          [
+            1,
+            14,
+            "R",
+            false
+          ],
+          [
+            2,
+            14,
+            "I",
+            false
+          ],
+          [
+            3,
+            14,
+            "N",
+            false
+          ]
+        ],
+        [
+          [
+            7,
+            0,
+            "I",
+            false
+          ],
+          [
+            8,
+            0,
+            "N",
+            false
+          ],
+          [
+            9,
+            0,
+            "T",
+            false
+          ],
+          [
+            10,
+            0,
+            "I",
+            false
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            "R",
+            false
+          ],
+          [
+            0,
+            2,
+            "B",
+            false
+          ],
+          [
+            0,
+            3,
+            "I",
+            false
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            "B",
+            false
+          ],
+          [
+            0,
+            2,
+            "I",
+            false
+          ],
+          [
+            0,
+            3,
+            "R",
+            false
+          ],
+          [
+            0,
+            4,
+            "N",
+            false
+          ]
+        ]
+      ],
+      "exact_utilities": [
+        -3.728999972343445,
+        -22.35200023651123,
+        -24.463000297546387,
+        -26.82200002670288,
+        -22.026000022888184,
+        -24.463000297546387
+      ],
+      "oracle_index": 0,
+      "arms": {
+        "uniform": {
+          "selected": 0,
+          "regret": 0.0,
+          "ess": 64.0,
+          "tile_count_brier": 0.2286060474537037,
+          "predicted_root_utility": -5.103999972343445
+        },
+        "softmax_t3": {
+          "selected": 0,
+          "regret": 0.0,
+          "ess": 30.124147107803836,
+          "tile_count_brier": 0.20260626349994287,
+          "predicted_root_utility": -4.5171330425083696
+        },
+        "rank_lambda_0262": {
+          "selected": 0,
+          "regret": 0.0,
+          "ess": 57.86673503147782,
+          "tile_count_brier": 0.21960569490007129,
+          "predicted_root_utility": -5.604728698216789
+        }
+      },
+      "rank_gain_vs_softmax": 0.0,
+      "rank_change_vs_softmax": false,
+      "true_rack_size": 7,
+      "sampled_worlds": 64
+    },
+    {
+      "cluster": 36,
+      "game": 0,
+      "phase": "early",
+      "root_count": 6,
+      "root_keys": [
+        [
+          [
+            9,
+            5,
+            "Y",
+            false
+          ],
+          [
+            9,
+            6,
+            "U",
+            false
+          ],
+          [
+            9,
+            8,
+            "E",
+            false
+          ],
+          [
+            9,
+            9,
+            "D",
+            false
+          ]
+        ],
+        [
+          [
+            9,
+            5,
+            "Y",
+            false
+          ],
+          [
+            9,
+            6,
+            "U",
+            false
+          ]
+        ],
+        [
+          [
+            9,
+            5,
+            "Y",
+            false
+          ],
+          [
+            9,
+            6,
+            "U",
+            false
+          ],
+          [
+            9,
+            8,
+            "E",
+            false
+          ]
+        ],
+        [
+          [
+            12,
+            5,
+            "U",
+            false
+          ],
+          [
+            13,
+            5,
+            "Y",
+            false
+          ]
+        ],
+        [
+          [
+            9,
+            8,
+            "U",
+            false
+          ],
+          [
+            9,
+            9,
+            "D",
+            false
+          ],
+          [
+            9,
+            10,
+            "U",
+            false
+          ]
+        ],
+        [
+          [
+            8,
+            2,
+            "D",
+            false
+          ],
+          [
+            9,
+            2,
+            "E",
+            false
+          ],
+          [
+            10,
+            2,
+            "I",
+            false
+          ],
+          [
+            12,
+            2,
+            "Y",
+            false
+          ]
+        ]
+      ],
+      "exact_utilities": [
+        -8.263999938964844,
+        -16.454999923706055,
+        -12.293000221252441,
+        -19.454999923706055,
+        -16.185999989509583,
+        -20.915000915527344
+      ],
+      "oracle_index": 0,
+      "arms": {
+        "uniform": {
+          "selected": 0,
+          "regret": 0.0,
+          "ess": 64.0,
+          "tile_count_brier": 0.2437427662037037,
+          "predicted_root_utility": -26.435874938964844
+        },
+        "softmax_t3": {
+          "selected": 0,
+          "regret": 0.0,
+          "ess": 26.0643348230944,
+          "tile_count_brier": 0.2580798528805614,
+          "predicted_root_utility": -23.301668389853603
+        },
+        "rank_lambda_0262": {
+          "selected": 0,
+          "regret": 0.0,
+          "ess": 11.826881315786729,
+          "tile_count_brier": 0.25572630833262816,
+          "predicted_root_utility": -29.751602879750827
+        }
+      },
+      "rank_gain_vs_softmax": 0.0,
+      "rank_change_vs_softmax": false,
+      "true_rack_size": 7,
+      "sampled_worlds": 64
+    },
+    {
+      "cluster": 36,
+      "game": 0,
+      "phase": "middle",
+      "root_count": 6,
+      "root_keys": [
+        [
+          [
+            14,
+            4,
+            "O",
+            false
+          ],
+          [
+            14,
+            5,
+            "R",
+            false
+          ],
+          [
+            14,
+            6,
+            "B",
+            false
+          ],
+          [
+            14,
+            7,
+            "E",
+            false
+          ],
+          [
+            14,
+            8,
+            "L",
+            false
+          ]
+        ],
+        [
+          [
+            14,
+            4,
+            "O",
+            false
+          ],
+          [
+            14,
+            5,
+            "B",
+            false
+          ],
+          [
+            14,
+            6,
+            "L",
+            false
+          ],
+          [
+            14,
+            7,
+            "E",
+            false
+          ]
+        ],
+        [
+          [
+            5,
+            1,
+            "B",
+            false
+          ],
+          [
+            5,
+            2,
+            "O",
+            false
+          ],
+          [
+            5,
+            3,
+            "R",
+            false
+          ],
+          [
+            5,
+            4,
+            "T",
+            false
+          ]
+        ],
+        [
+          [
+            14,
+            4,
+            "O",
+            false
+          ],
+          [
+            14,
+            5,
+            "R",
+            false
+          ],
+          [
+            14,
+            6,
+            "N",
+            false
+          ],
+          [
+            14,
+            7,
+            "E",
+            false
+          ],
+          [
+            14,
+            8,
+            "T",
+            false
+          ]
+        ],
+        [
+          [
+            12,
+            5,
+            "O",
+            false
+          ],
+          [
+            13,
+            5,
+            "B",
+            false
+          ]
+        ],
+        [
+          [
+            5,
+            1,
+            "B",
+            false
+          ],
+          [
+            5,
+            2,
+            "R",
+            false
+          ],
+          [
+            5,
+            3,
+            "O",
+            false
+          ],
+          [
+            5,
+            4,
+            "N",
+            false
+          ],
+          [
+            5,
+            6,
+            "E",
+            false
+          ]
+        ]
+      ],
+      "exact_utilities": [
+        3.294000029563904,
+        1.6019999980926514,
+        -16.078999996185303,
+        -4.039000034332275,
+        -2.5789999961853027,
+        -18.028000116348267
+      ],
+      "oracle_index": 0,
+      "arms": {
+        "uniform": {
+          "selected": 0,
+          "regret": 0.0,
+          "ess": 64.0,
+          "tile_count_brier": 0.1660698784722222,
+          "predicted_root_utility": -3.924749970436096
+        },
+        "softmax_t3": {
+          "selected": 0,
+          "regret": 0.0,
+          "ess": 31.259144542917557,
+          "tile_count_brier": 0.14777009216435563,
+          "predicted_root_utility": -6.807204778663596
+        },
+        "rank_lambda_0262": {
+          "selected": 0,
+          "regret": 0.0,
+          "ess": 51.926513307891376,
+          "tile_count_brier": 0.1508788230043719,
+          "predicted_root_utility": -4.213799396043413
+        }
+      },
+      "rank_gain_vs_softmax": 0.0,
+      "rank_change_vs_softmax": false,
+      "true_rack_size": 7,
+      "sampled_worlds": 64
+    },
+    {
+      "cluster": 37,
+      "game": 0,
+      "phase": "early",
+      "root_count": 6,
+      "root_keys": [
+        [
+          [
+            4,
+            10,
+            "Y",
+            false
+          ],
+          [
+            5,
+            10,
+            "I",
+            false
+          ],
+          [
+            6,
+            10,
+            "E",
+            false
+          ],
+          [
+            7,
+            10,
+            "L",
+            false
+          ],
+          [
+            9,
+            10,
+            "E",
+            false
+          ],
+          [
+            10,
+            10,
+            "R",
+            true
+          ],
+          [
+            11,
+            10,
+            "S",
+            false
+          ]
+        ],
+        [
+          [
+            4,
+            10,
+            "S",
+            false
+          ],
+          [
+            5,
+            10,
+            "P",
+            true
+          ],
+          [
+            6,
+            10,
+            "E",
+            false
+          ],
+          [
+            7,
+            10,
+            "E",
+            false
+          ],
+          [
+            9,
+            10,
+            "I",
+            false
+          ],
+          [
+            10,
+            10,
+            "L",
+            false
+          ],
+          [
+            11,
+            10,
+            "Y",
+            false
+          ]
+        ],
+        [
+          [
+            4,
+            3,
+            "Y",
+            false
+          ],
+          [
+            5,
+            3,
+            "I",
+            false
+          ],
+          [
+            6,
+            3,
+            "E",
+            false
+          ],
+          [
+            7,
+            3,
+            "L",
+            false
+          ],
+          [
+            9,
+            3,
+            "E",
+            false
+          ],
+          [
+            10,
+            3,
+            "R",
+            true
+          ],
+          [
+            11,
+            3,
+            "S",
+            false
+          ]
+        ],
+        [
+          [
+            4,
+            3,
+            "S",
+            false
+          ],
+          [
+            5,
+            3,
+            "P",
+            true
+          ],
+          [
+            6,
+            3,
+            "E",
+            false
+          ],
+          [
+            7,
+            3,
+            "E",
+            false
+          ],
+          [
+            9,
+            3,
+            "I",
+            false
+          ],
+          [
+            10,
+            3,
+            "L",
+            false
+          ],
+          [
+            11,
+            3,
+            "Y",
+            false
+          ]
+        ],
+        [
+          [
+            7,
+            5,
+            "S",
+            false
+          ],
+          [
+            9,
+            5,
+            "E",
+            false
+          ],
+          [
+            10,
+            5,
+            "E",
+            false
+          ],
+          [
+            11,
+            5,
+            "D",
+            true
+          ],
+          [
+            12,
+            5,
+            "I",
+            false
+          ],
+          [
+            13,
+            5,
+            "L",
+            false
+          ],
+          [
+            14,
+            5,
+            "Y",
+            false
+          ]
+        ],
+        [
+          [
+            4,
+            5,
+            "S",
+            false
+          ],
+          [
+            5,
+            5,
+            "L",
+            false
+          ],
+          [
+            6,
+            5,
+            "E",
+            false
+          ],
+          [
+            7,
+            5,
+            "E",
+            false
+          ],
+          [
+            9,
+            5,
+            "I",
+            false
+          ],
+          [
+            10,
+            5,
+            "L",
+            true
+          ],
+          [
+            11,
+            5,
+            "Y",
+            false
+          ]
+        ]
+      ],
+      "exact_utilities": [
+        20.0,
+        20.0,
+        2.0,
+        2.0,
+        -8.0,
+        -24.0
+      ],
+      "oracle_index": 0,
+      "arms": {
+        "uniform": {
+          "selected": 1,
+          "regret": 0.0,
+          "ess": 64.0,
+          "tile_count_brier": 0.25636574074074076,
+          "predicted_root_utility": 46.296875
+        },
+        "softmax_t3": {
+          "selected": 1,
+          "regret": 0.0,
+          "ess": 64.0,
+          "tile_count_brier": 0.25636574074074076,
+          "predicted_root_utility": 46.296875
+        },
+        "rank_lambda_0262": {
+          "selected": 1,
+          "regret": 0.0,
+          "ess": 64.0,
+          "tile_count_brier": 0.25636574074074076,
+          "predicted_root_utility": 46.296875
+        }
+      },
+      "rank_gain_vs_softmax": 0.0,
+      "rank_change_vs_softmax": false,
+      "true_rack_size": 7,
+      "sampled_worlds": 64
+    },
+    {
+      "cluster": 37,
+      "game": 0,
+      "phase": "middle",
+      "root_count": 6,
+      "root_keys": [
+        [
+          [
+            5,
+            14,
+            "D",
+            false
+          ],
+          [
+            6,
+            14,
+            "E",
+            false
+          ],
+          [
+            7,
+            14,
+            "B",
+            false
+          ],
+          [
+            8,
+            14,
+            "U",
+            false
+          ],
+          [
+            10,
+            14,
+            "I",
+            false
+          ],
+          [
+            11,
+            14,
+            "N",
+            true
+          ],
+          [
+            12,
+            14,
+            "G",
+            false
+          ]
+        ],
+        [
+          [
+            0,
+            6,
+            "B",
+            false
+          ],
+          [
+            1,
+            6,
+            "U",
+            false
+          ],
+          [
+            2,
+            6,
+            "D",
+            false
+          ],
+          [
+            3,
+            6,
+            "G",
+            false
+          ],
+          [
+            4,
+            6,
+            "I",
+            false
+          ],
+          [
+            5,
+            6,
+            "E",
+            false
+          ],
+          [
+            6,
+            6,
+            "S",
+            true
+          ]
+        ],
+        [
+          [
+            12,
+            1,
+            "B",
+            false
+          ],
+          [
+            12,
+            2,
+            "U",
+            false
+          ],
+          [
+            12,
+            4,
+            "G",
+            false
+          ]
+        ],
+        [
+          [
+            4,
+            14,
+            "B",
+            false
+          ],
+          [
+            5,
+            14,
+            "U",
+            false
+          ],
+          [
+            6,
+            14,
+            "D",
+            false
+          ],
+          [
+            7,
+            14,
+            "G",
+            false
+          ],
+          [
+            8,
+            14,
+            "E",
+            false
+          ]
+        ],
+        [
+          [
+            11,
+            2,
+            "B",
+            false
+          ],
+          [
+            12,
+            2,
+            "U",
+            false
+          ],
+          [
+            14,
+            2,
+            "G",
+            false
+          ]
+        ],
+        [
+          [
+            12,
+            1,
+            "B",
+            false
+          ],
+          [
+            12,
+            2,
+            "I",
+            false
+          ],
+          [
+            12,
+            4,
+            "G",
+            false
+          ]
+        ]
+      ],
+      "exact_utilities": [
+        41.0,
+        15.0,
+        14.729000091552734,
+        15.726999282836914,
+        11.729000091552734,
+        10.120000839233398
+      ],
+      "oracle_index": 0,
+      "arms": {
+        "uniform": {
+          "selected": 0,
+          "regret": 0.0,
+          "ess": 64.0,
+          "tile_count_brier": 0.18948929398148148,
+          "predicted_root_utility": 46.828125
+        },
+        "softmax_t3": {
+          "selected": 0,
+          "regret": 0.0,
+          "ess": 15.30045912292805,
+          "tile_count_brier": 0.18414908066938887,
+          "predicted_root_utility": 47.00624093162351
+        },
+        "rank_lambda_0262": {
+          "selected": 0,
+          "regret": 0.0,
+          "ess": 2.8820412282456576,
+          "tile_count_brier": 0.18812909552064921,
+          "predicted_root_utility": 51.98969416474537
+        }
+      },
+      "rank_gain_vs_softmax": 0.0,
+      "rank_change_vs_softmax": false,
+      "true_rack_size": 7,
+      "sampled_worlds": 64
+    },
+    {
+      "cluster": 38,
+      "game": 0,
+      "phase": "early",
+      "root_count": 6,
+      "root_keys": [
+        [
+          [
+            3,
+            11,
+            "P",
+            false
+          ],
+          [
+            4,
+            11,
+            "Y",
+            false
+          ],
+          [
+            5,
+            11,
+            "O",
+            false
+          ],
+          [
+            6,
+            11,
+            "I",
+            false
+          ],
+          [
+            7,
+            11,
+            "D",
+            false
+          ]
+        ],
+        [
+          [
+            10,
+            11,
+            "P",
+            false
+          ],
+          [
+            11,
+            11,
+            "Y",
+            false
+          ],
+          [
+            12,
+            11,
+            "O",
+            false
+          ],
+          [
+            13,
+            11,
+            "I",
+            false
+          ],
+          [
+            14,
+            11,
+            "D",
+            false
+          ]
+        ],
+        [
+          [
+            6,
+            11,
+            "I",
+            false
+          ],
+          [
+            7,
+            11,
+            "D",
+            false
+          ]
+        ],
+        [
+          [
+            8,
+            5,
+            "T",
+            false
+          ],
+          [
+            8,
+            6,
+            "O",
+            false
+          ],
+          [
+            8,
+            7,
+            "D",
+            false
+          ],
+          [
+            8,
+            8,
+            "Y",
+            false
+          ]
+        ],
+        [
+          [
+            8,
+            5,
+            "D",
+            false
+          ],
+          [
+            8,
+            6,
+            "O",
+            false
+          ],
+          [
+            8,
+            7,
+            "T",
+            false
+          ],
+          [
+            8,
+            8,
+            "Y",
+            false
+          ]
+        ],
+        [
+          [
+            5,
+            11,
+            "Y",
+            false
+          ],
+          [
+            6,
+            11,
+            "O",
+            false
+          ],
+          [
+            7,
+            11,
+            "D",
+            false
+          ]
+        ]
+      ],
+      "exact_utilities": [
+        10.97599995136261,
+        -57.02400004863739,
+        -9.17000000178814,
+        -12.08899974822998,
+        -13.08899974822998,
+        -13.73799991607666
+      ],
+      "oracle_index": 0,
+      "arms": {
+        "uniform": {
+          "selected": 0,
+          "regret": 0.0,
+          "ess": 64.0,
+          "tile_count_brier": 0.11521629050925926,
+          "predicted_root_utility": 7.60099995136261
+        },
+        "softmax_t3": {
+          "selected": 0,
+          "regret": 0.0,
+          "ess": 51.571041356393394,
+          "tile_count_brier": 0.12178503933656602,
+          "predicted_root_utility": 9.431723558568564
+        },
+        "rank_lambda_0262": {
+          "selected": 0,
+          "regret": 0.0,
+          "ess": 62.91672670225434,
+          "tile_count_brier": 0.11601865958860594,
+          "predicted_root_utility": 7.877632923491888
+        }
+      },
+      "rank_gain_vs_softmax": 0.0,
+      "rank_change_vs_softmax": false,
+      "true_rack_size": 7,
+      "sampled_worlds": 64
+    },
+    {
+      "cluster": 38,
+      "game": 0,
+      "phase": "middle",
+      "root_count": 6,
+      "root_keys": [
+        [
+          [
+            6,
+            3,
+            "V",
+            false
+          ],
+          [
+            7,
+            3,
+            "I",
+            false
+          ],
+          [
+            8,
+            3,
+            "V",
+            false
+          ],
+          [
+            11,
+            3,
+            "Y",
+            false
+          ]
+        ],
+        [
+          [
+            7,
+            0,
+            "G",
+            false
+          ],
+          [
+            8,
+            0,
+            "I",
+            false
+          ],
+          [
+            10,
+            0,
+            "L",
+            false
+          ],
+          [
+            11,
+            0,
+            "Y",
+            false
+          ]
+        ],
+        [
+          [
+            6,
+            3,
+            "V",
+            false
+          ],
+          [
+            7,
+            3,
+            "I",
+            false
+          ],
+          [
+            8,
+            3,
+            "L",
+            false
+          ],
+          [
+            11,
+            3,
+            "Y",
+            false
+          ]
+        ],
+        [
+          [
+            8,
+            1,
+            "V",
+            false
+          ],
+          [
+            10,
+            1,
+            "R",
+            false
+          ],
+          [
+            11,
+            1,
+            "I",
+            false
+          ],
+          [
+            12,
+            1,
+            "L",
+            false
+          ],
+          [
+            13,
+            1,
+            "Y",
+            false
+          ]
+        ],
+        [
+          [
+            7,
+            0,
+            "V",
+            false
+          ],
+          [
+            8,
+            0,
+            "I",
+            false
+          ],
+          [
+            10,
+            0,
+            "L",
+            false
+          ]
+        ],
+        [
+          [
+            0,
+            5,
+            "G",
+            false
+          ],
+          [
+            0,
+            6,
+            "Y",
+            false
+          ],
+          [
+            0,
+            7,
+            "R",
+            false
+          ],
+          [
+            0,
+            8,
+            "I",
+            false
+          ]
+        ]
+      ],
+      "exact_utilities": [
+        -64.34800004959106,
+        -72.9359998703003,
+        -73.87600040435791,
+        -81.94499969482422,
+        -83.62600040435791,
+        -81.79699993133545
+      ],
+      "oracle_index": 0,
+      "arms": {
+        "uniform": {
+          "selected": 1,
+          "regret": 8.587999820709229,
+          "ess": 64.0,
+          "tile_count_brier": 0.2903645833333333,
+          "predicted_root_utility": -24.264124870300293
+        },
+        "softmax_t3": {
+          "selected": 0,
+          "regret": 0.0,
+          "ess": 9.75067015752213,
+          "tile_count_brier": 0.28234305976060364,
+          "predicted_root_utility": -16.146614811947956
+        },
+        "rank_lambda_0262": {
+          "selected": 0,
+          "regret": 0.0,
+          "ess": 9.273691001453624,
+          "tile_count_brier": 0.27771431115595124,
+          "predicted_root_utility": -21.867281792021842
+        }
+      },
+      "rank_gain_vs_softmax": 0.0,
+      "rank_change_vs_softmax": false,
+      "true_rack_size": 7,
+      "sampled_worlds": 64
+    },
+    {
+      "cluster": 39,
+      "game": 0,
+      "phase": "early",
+      "root_count": 6,
+      "root_keys": [
+        [
+          [
+            3,
+            10,
+            "Q",
+            false
+          ],
+          [
+            4,
+            10,
+            "U",
+            false
+          ],
+          [
+            6,
+            10,
+            "R",
+            false
+          ],
+          [
+            7,
+            10,
+            "I",
+            false
+          ],
+          [
+            8,
+            10,
+            "D",
+            false
+          ],
+          [
+            9,
+            10,
+            "A",
+            false
+          ],
+          [
+            10,
+            10,
+            "S",
+            false
+          ]
+        ],
+        [
+          [
+            0,
+            11,
+            "D",
+            false
+          ],
+          [
+            1,
+            11,
+            "I",
+            false
+          ],
+          [
+            2,
+            11,
+            "Q",
+            false
+          ],
+          [
+            3,
+            11,
+            "U",
+            false
+          ],
+          [
+            4,
+            11,
+            "A",
+            false
+          ]
+        ],
+        [
+          [
+            1,
+            12,
+            "Q",
+            false
+          ],
+          [
+            2,
+            12,
+            "U",
+            false
+          ],
+          [
+            3,
+            12,
+            "I",
+            false
+          ],
+          [
+            4,
+            12,
+            "D",
+            false
+          ]
+        ],
+        [
+          [
+            3,
+            10,
+            "Q",
+            false
+          ],
+          [
+            4,
+            10,
+            "U",
+            false
+          ],
+          [
+            6,
+            10,
+            "R",
+            false
+          ],
+          [
+            7,
+            10,
+            "I",
+            false
+          ],
+          [
+            8,
+            10,
+            "D",
+            false
+          ],
+          [
+            9,
+            10,
+            "A",
+            false
+          ]
+        ],
+        [
+          [
+            1,
+            10,
+            "Q",
+            false
+          ],
+          [
+            2,
+            10,
+            "U",
+            false
+          ],
+          [
+            3,
+            10,
+            "I",
+            false
+          ],
+          [
+            4,
+            10,
+            "R",
+            false
+          ],
+          [
+            6,
+            10,
+            "D",
+            false
+          ]
+        ],
+        [
+          [
+            1,
+            12,
+            "Q",
+            false
+          ],
+          [
+            2,
+            12,
+            "U",
+            false
+          ],
+          [
+            3,
+            12,
+            "A",
+            false
+          ],
+          [
+            4,
+            12,
+            "D",
+            false
+          ]
+        ]
+      ],
+      "exact_utilities": [
+        38.0,
+        -22.071999549865723,
+        -42.45400047302246,
+        -41.47599983215332,
+        -15.234999656677246,
+        -11.95300006866455
+      ],
+      "oracle_index": 0,
+      "arms": {
+        "uniform": {
+          "selected": 0,
+          "regret": 0.0,
+          "ess": 64.0,
+          "tile_count_brier": 0.21867766203703703,
+          "predicted_root_utility": 76.546875
+        },
+        "softmax_t3": {
+          "selected": 0,
+          "regret": 0.0,
+          "ess": 30.117392637659965,
+          "tile_count_brier": 0.213385263170863,
+          "predicted_root_utility": 76.4491216427877
+        },
+        "rank_lambda_0262": {
+          "selected": 0,
+          "regret": 0.0,
+          "ess": 41.02875829542033,
+          "tile_count_brier": 0.20693931803283325,
+          "predicted_root_utility": 74.41569254666561
+        }
+      },
+      "rank_gain_vs_softmax": 0.0,
+      "rank_change_vs_softmax": false,
+      "true_rack_size": 7,
+      "sampled_worlds": 64
+    },
+    {
+      "cluster": 39,
+      "game": 0,
+      "phase": "middle",
+      "root_count": 6,
+      "root_keys": [
+        [
+          [
+            0,
+            14,
+            "O",
+            false
+          ],
+          [
+            1,
+            14,
+            "I",
+            false
+          ],
+          [
+            2,
+            14,
+            "L",
+            false
+          ]
+        ],
+        [
+          [
+            7,
+            0,
+            "C",
+            false
+          ],
+          [
+            7,
+            1,
+            "O",
+            false
+          ],
+          [
+            7,
+            2,
+            "O",
+            false
+          ]
+        ],
+        [
+          [
+            0,
+            14,
+            "C",
+            false
+          ],
+          [
+            1,
+            14,
+            "O",
+            false
+          ],
+          [
+            2,
+            14,
+            "L",
+            false
+          ]
+        ],
+        [
+          [
+            0,
+            14,
+            "C",
+            false
+          ],
+          [
+            1,
+            14,
+            "L",
+            false
+          ],
+          [
+            2,
+            14,
+            "O",
+            false
+          ]
+        ],
+        [
+          [
+            0,
+            14,
+            "C",
+            false
+          ],
+          [
+            1,
+            14,
+            "O",
+            false
+          ],
+          [
+            2,
+            14,
+            "R",
+            false
+          ]
+        ],
+        [
+          [
+            11,
+            3,
+            "O",
+            false
+          ],
+          [
+            12,
+            3,
+            "L",
+            false
+          ],
+          [
+            13,
+            3,
+            "I",
+            false
+          ],
+          [
+            14,
+            3,
+            "O",
+            false
+          ]
+        ]
+      ],
+      "exact_utilities": [
+        -23.576000213623047,
+        -25.985000133514404,
+        -25.31599998474121,
+        -25.31599998474121,
+        -26.80999994277954,
+        -32.48199987411499
+      ],
+      "oracle_index": 0,
+      "arms": {
+        "uniform": {
+          "selected": 1,
+          "regret": 2.4089999198913574,
+          "ess": 64.0,
+          "tile_count_brier": 0.23222294560185186,
+          "predicted_root_utility": -14.906875133514404
+        },
+        "softmax_t3": {
+          "selected": 1,
+          "regret": 2.4089999198913574,
+          "ess": 64.0,
+          "tile_count_brier": 0.23222294560185186,
+          "predicted_root_utility": -14.906875133514404
+        },
+        "rank_lambda_0262": {
+          "selected": 1,
+          "regret": 2.4089999198913574,
+          "ess": 64.0,
+          "tile_count_brier": 0.23222294560185186,
+          "predicted_root_utility": -14.906875133514404
+        }
+      },
+      "rank_gain_vs_softmax": 0.0,
+      "rank_change_vs_softmax": false,
+      "true_rack_size": 7,
+      "sampled_worlds": 64
+    },
+    {
+      "cluster": 40,
+      "game": 0,
+      "phase": "early",
+      "root_count": 6,
+      "root_keys": [
+        [
+          [
+            3,
+            10,
+            "I",
+            false
+          ],
+          [
+            4,
+            10,
+            "N",
+            false
+          ]
+        ],
+        [
+          [
+            11,
+            11,
+            "H",
+            false
+          ],
+          [
+            12,
+            11,
+            "I",
+            false
+          ],
+          [
+            13,
+            11,
+            "E",
+            false
+          ],
+          [
+            14,
+            11,
+            "D",
+            false
+          ]
+        ],
+        [
+          [
+            11,
+            11,
+            "H",
+            false
+          ],
+          [
+            12,
+            11,
+            "E",
+            false
+          ]
+        ],
+        [
+          [
+            11,
+            11,
+            "H",
+            false
+          ],
+          [
+            12,
+            11,
+            "I",
+            false
+          ],
+          [
+            13,
+            11,
+            "D",
+            false
+          ],
+          [
+            14,
+            11,
+            "E",
+            false
+          ]
+        ],
+        [
+          [
+            11,
+            11,
+            "H",
+            false
+          ],
+          [
+            12,
+            11,
+            "E",
+            false
+          ],
+          [
+            13,
+            11,
+            "R",
+            false
+          ],
+          [
+            14,
+            11,
+            "D",
+            false
+          ]
+        ],
+        [
+          [
+            3,
+            10,
+            "D",
+            false
+          ],
+          [
+            4,
+            10,
+            "I",
+            false
+          ]
+        ]
+      ],
+      "exact_utilities": [
+        2.1459999084472656,
+        -3.8509998321533203,
+        -11.847999572753906,
+        -7.85099983215332,
+        -6.200999975204468,
+        -2.312999963760376
+      ],
+      "oracle_index": 0,
+      "arms": {
+        "uniform": {
+          "selected": 0,
+          "regret": 0.0,
+          "ess": 64.0,
+          "tile_count_brier": 0.16261574074074073,
+          "predicted_root_utility": -3.9165000915527344
+        },
+        "softmax_t3": {
+          "selected": 0,
+          "regret": 0.0,
+          "ess": 64.0,
+          "tile_count_brier": 0.16261574074074073,
+          "predicted_root_utility": -3.9165000915527344
+        },
+        "rank_lambda_0262": {
+          "selected": 0,
+          "regret": 0.0,
+          "ess": 64.0,
+          "tile_count_brier": 0.16261574074074073,
+          "predicted_root_utility": -3.9165000915527344
+        }
+      },
+      "rank_gain_vs_softmax": 0.0,
+      "rank_change_vs_softmax": false,
+      "true_rack_size": 7,
+      "sampled_worlds": 64
+    },
+    {
+      "cluster": 40,
+      "game": 0,
+      "phase": "middle",
+      "root_count": 6,
+      "root_keys": [
+        [
+          [
+            2,
+            11,
+            "Y",
+            false
+          ],
+          [
+            2,
+            12,
+            "O",
+            false
+          ],
+          [
+            2,
+            14,
+            "A",
+            false
+          ]
+        ],
+        [
+          [
+            3,
+            10,
+            "O",
+            false
+          ],
+          [
+            3,
+            11,
+            "O",
+            false
+          ],
+          [
+            3,
+            12,
+            "R",
+            false
+          ],
+          [
+            3,
+            14,
+            "E",
+            false
+          ]
+        ],
+        [
+          [
+            8,
+            4,
+            "R",
+            false
+          ],
+          [
+            8,
+            5,
+            "O",
+            false
+          ],
+          [
+            8,
+            6,
+            "O",
+            false
+          ]
+        ],
+        [
+          [
+            9,
+            9,
+            "O",
+            false
+          ],
+          [
+            9,
+            11,
+            "O",
+            false
+          ],
+          [
+            9,
+            12,
+            "E",
+            false
+          ]
+        ],
+        [
+          [
+            8,
+            3,
+            "A",
+            false
+          ],
+          [
+            8,
+            4,
+            "E",
+            false
+          ],
+          [
+            8,
+            5,
+            "R",
+            false
+          ],
+          [
+            8,
+            6,
+            "O",
+            false
+          ]
+        ],
+        [
+          [
+            0,
+            14,
+            "R",
+            false
+          ],
+          [
+            1,
+            14,
+            "O",
+            false
+          ],
+          [
+            2,
+            14,
+            "O",
+            false
+          ]
+        ]
+      ],
+      "exact_utilities": [
+        -24.478000164031982,
+        -25.40000009536743,
+        -25.460999965667725,
+        -25.491999983787537,
+        -27.083999633789062,
+        -27.460999965667725
+      ],
+      "oracle_index": 0,
+      "arms": {
+        "uniform": {
+          "selected": 1,
+          "regret": 0.9219999313354492,
+          "ess": 64.0,
+          "tile_count_brier": 0.3096245659722222,
+          "predicted_root_utility": -25.35312509536743
+        },
+        "softmax_t3": {
+          "selected": 1,
+          "regret": 0.9219999313354492,
+          "ess": 64.0,
+          "tile_count_brier": 0.3096245659722222,
+          "predicted_root_utility": -25.35312509536743
+        },
+        "rank_lambda_0262": {
+          "selected": 1,
+          "regret": 0.9219999313354492,
+          "ess": 64.0,
+          "tile_count_brier": 0.3096245659722222,
+          "predicted_root_utility": -25.35312509536743
+        }
+      },
+      "rank_gain_vs_softmax": 0.0,
+      "rank_change_vs_softmax": false,
+      "true_rack_size": 7,
+      "sampled_worlds": 64
+    }
+  ],
+  "limitations": [
+    "restricted six-root set and one-reply max-score proxy",
+    "retrospective Quackle rack scoring truth",
+    "20 or fewer development-trace views; not win probability or strength",
+    "Python rank likelihood runtime is not production performance"
+  ],
+  "sha256": {
+    "C:\\GitHub\\scrabble\\ai-vault-scrabble\\AI_Vault\\experiments\\M1166_rank_posterior_root_screen.py": "df9a4e63589445e8fcd99390ee122d9be6ac8a56ae8884d50067ff50111ed86b",
+    "C:\\GitHub\\scrabble\\ai-vault-scrabble\\AI_Vault\\experiments\\M1166_frozen_public_fixtures.json": "301594be32be1c1da6d19d538e148eb47a618edafbdb86faa502d31e3cdd614f",
+    "C:\\GitHub\\scrabble\\mitsake\\lexicons\\nwl23.txt": "fe303b9bee29cfe56415913e8c16bdc7c457631297bb1b74d242b16461dd540b",
+    "C:\\GitHub\\scrabble\\mitsake\\scrabble_engine\\opponent_belief.py": "a20c77d8a640849f31bc03025a8139374ea4e93981a39608fa32e56e470b44cd",
+    "C:\\GitHub\\scrabble\\mitsake\\scrabble_engine\\moves.py": "8306a58d39e1cc090d46ddec0078e81c67e4e233ec37ac188a3574d8579f5a22"
+  }
+}

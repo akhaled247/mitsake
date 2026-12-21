@@ -105,6 +105,68 @@ def test_expanded_threshold_solves_eight_rack_tiles():
     assert agent.last_stats.exact_seconds > 0
 
 
+def test_bounded_outcome_solver_matches_exact_category_and_keeps_legal_fallback():
+    from scrabble_engine.native_bridge import (
+        native_prove_endgame_outcome_bounded,
+        native_solve_endgame_outcome_bounded,
+        native_solve_exact,
+    )
+
+    def pass_only_game(lead):
+        game = Game(Lexicon([]), seed=1)
+        game.board = Board()
+        pool = make_bag()
+        racks = [[Tile("E")] * 4, [Tile("R")] * 4]
+        for rack in racks:
+            _consume_tiles(pool, rack)
+        game.racks = racks
+        cell = 0
+        for tile in pool:
+            placed = Tile("Z", is_blank=True) if tile.is_blank else tile
+            game.board.place(cell // 15, cell % 15, placed)
+            cell += 1
+        game.bag = []
+        game.scores = [20 + lead, 20]
+        game.turn = 0
+        game.consecutive_zeros = 5
+        game.over = False
+        game.assert_tile_invariant()
+        return game
+
+    # Empty lexicon gives valid, pass-only 8-tile states, covering W/D/L and pass.
+    for lead, expected in ((1, 1), (0, 0), (-1, -1)):
+        state = pass_only_game(lead)
+        oracle = native_solve_exact(state, root_player=state.turn, max_rack_tiles=10)
+        category, move, complete, _, _ = native_solve_endgame_outcome_bounded(
+            state, time_budget_ms=2000, root_player=state.turn, max_rack_tiles=10
+        )
+        assert complete
+        assert category == expected == (1 if oracle.score_diff > 0 else 0 if oracle.score_diff == 0 else -1)
+        assert move.kind == "pass"
+        state.apply(move)
+
+        fixed = pass_only_game(lead)
+        fixed.turn = 1
+        fixed.consecutive_zeros = 4
+        oracle_fixed = native_solve_exact(fixed, root_player=0, max_rack_tiles=10)
+        fixed_category, _, fixed_complete, _ = native_prove_endgame_outcome_bounded(
+            fixed, root_player=0, time_budget_ms=2000, max_rack_tiles=10
+        )
+        assert fixed_complete
+        assert fixed_category == (1 if oracle_fixed.score_diff > 0 else 0 if oracle_fixed.score_diff == 0 else -1)
+
+    timed = pass_only_game(0)
+    category, move, complete, _, _ = native_solve_endgame_outcome_bounded(
+        timed, time_budget_ms=0, root_player=timed.turn, max_rack_tiles=10
+    )
+    assert not complete and category is None and move.kind == "pass"
+    unknown, _, completed, _ = native_prove_endgame_outcome_bounded(
+        timed, root_player=0, time_budget_ms=0, max_rack_tiles=10
+    )
+    assert not completed and unknown is None
+    timed.apply(move)
+
+
 def test_cutoff_bounds_are_not_reused_as_exact_scores(monkeypatch):
     """A transposition first visited with a narrow window must be re-searched."""
     import copy

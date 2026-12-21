@@ -1,0 +1,203 @@
+{
+  "assets": {
+    ".tools/macondo-cgp-bot-v0.13.9-context-bound-m964.exe": {
+      "expected": "5fd165327903aefc617ace8c9d07820555e9a77ad222aad375589ed3fd898e54",
+      "sha256": "5fd165327903aefc617ace8c9d07820555e9a77ad222aad375589ed3fd898e54"
+    },
+    ".tools/macondo-v0.13.9-localdata/data/letterdistributions/english": {
+      "expected": "7e32b6d3bcb390417367944161ec3b454e4b18d5a5f10019b28604aa47ea32e6",
+      "sha256": "7e32b6d3bcb390417367944161ec3b454e4b18d5a5f10019b28604aa47ea32e6"
+    },
+    ".tools/macondo-v0.13.9-localdata/data/lexica/gaddag/NWL23.klv2": {
+      "expected": "37dea945c29c3773eb4cd5a4117f3d3256c8b548cd3bf3b5ce8a219cb5e0a3fa",
+      "sha256": "37dea945c29c3773eb4cd5a4117f3d3256c8b548cd3bf3b5ce8a219cb5e0a3fa"
+    },
+    ".tools/macondo-v0.13.9-localdata/data/lexica/gaddag/NWL23.kwg": {
+      "expected": "3e74af981fdd974e107283f686da0fe4b7ec84ad0d825d444330c338c33b91ba",
+      "sha256": "3e74af981fdd974e107283f686da0fe4b7ec84ad0d825d444330c338c33b91ba"
+    },
+    ".tools/macondo-v0.13.9-localdata/macondo.exe": {
+      "expected": "25d0cca69144b2f309fdb80ae1d56c311f6a996b06c41b1c1bd52d2c8220e070",
+      "sha256": "25d0cca69144b2f309fdb80ae1d56c311f6a996b06c41b1c1bd52d2c8220e070"
+    }
+  },
+  "cases": [
+    {
+      "action_kind": "play",
+      "bag_count": 7,
+      "bot_code": "SIMMING_BOT",
+      "candidate_lines": [
+        "3E .OL"
+      ],
+      "cap_sec": 2.5,
+      "emitted_matches_rank1": true,
+      "helper_error": null,
+      "helper_outer_wall_ms": 2919.599700020626,
+      "legal": true,
+      "metric": {
+        "bestplay_elapsed_ns": 2533690000,
+        "context_error": "context deadline exceeded",
+        "details": "1)  3E (C)OL (71.4%)  2) H12 (YA)GE (67.9%)  3)  N1 LO(P) (67.9%)  4) H12 (YA)GI (66.1%)  ; iters = 28"
+      },
+      "metric_count": 1,
+      "name": "ordinary_control",
+      "opponent_rack_size": 7,
+      "public_cgp_hides_opponent_rack": true,
+      "rack": "EGILNOR",
+      "rank1": "3E (C)OL",
+      "rank1_completed_work": true,
+      "score_gap": 4,
+      "source": {
+        "game_index": 1,
+        "seed": 20301614,
+        "turn_index": 17
+      }
+    },
+    {
+      "action_kind": "play",
+      "bag_count": 0,
+      "bot_code": "SIMMING_BOT",
+      "candidate_lines": [
+        "A10 LURI."
+      ],
+      "cap_sec": 20.0,
+      "clock_reserve_preserved": true,
+      "emitted_matches_rank1": false,
+      "helper_error": null,
+      "helper_outer_wall_ms": 20197.83700001426,
+      "legal": true,
+      "metric": {
+        "bestplay_elapsed_ns": 20001882400,
+        "context_error": "context deadline exceeded",
+        "details": "[Value: +10] 1) A10 LURI(D) (7) | 2)  2M PUG (24) | 3) 14J ION (17) "
+      },
+      "metric_count": 1,
+      "name": "exact_a_exact",
+      "opponent_rack_size": 5,
+      "proof_accepted": false,
+      "public_cgp_hides_opponent_rack": true,
+      "rack": "IILNORU",
+      "rank1": null,
+      "rank1_completed_work": false,
+      "score_gap": 58,
+      "simulated_clock_after_sec": 39.80216299998574,
+      "simulated_clock_before_sec": 60.0,
+      "source": {
+        "game_index": 1,
+        "seed": 20301614,
+        "turn_index": 19
+      }
+    },
+    {
+      "action_kind": "play",
+      "bag_count": 0,
+      "bot_code": "SIMMING_BOT_NO_EG",
+      "candidate_lines": [
+        "6G INRO"
+      ],
+      "cap_sec": 2.5,
+      "emitted_matches_rank1": false,
+      "helper_error": null,
+      "helper_outer_wall_ms": 55.82809983752668,
+      "legal": true,
+      "metric": {
+        "bestplay_elapsed_ns": 539500,
+        "context_error": "",
+        "details": ""
+      },
+      "metric_count": 1,
+      "name": "exact_a_no_eg_fallback",
+      "opponent_rack_size": 5,
+      "public_cgp_hides_opponent_rack": true,
+      "rack": "IILNORU",
+      "rank1": null,
+      "rank1_completed_work": false,
+      "score_gap": 58,
+      "source": {
+        "game_index": 1,
+        "seed": 20301614,
+        "turn_index": 19
+      }
+    },
+    {
+      "action_kind": "play",
+      "bag_count": 0,
+      "bot_code": "SIMMING_BOT",
+      "candidate_lines": [
+        "15A ZEDS"
+      ],
+      "cap_sec": 20.0,
+      "clock_reserve_preserved": true,
+      "emitted_matches_rank1": false,
+      "helper_error": null,
+      "helper_outer_wall_ms": 20243.304299889132,
+      "legal": true,
+      "metric": {
+        "bestplay_elapsed_ns": 19993869900,
+        "context_error": "context deadline exceeded",
+        "details": "[Value: +31] 1) 15A ZEDS (55) | 2) B10 TANGL(E) (18) "
+      },
+      "metric_count": 1,
+      "name": "exact_b_exact",
+      "opponent_rack_size": 5,
+      "proof_accepted": false,
+      "public_cgp_hides_opponent_rack": true,
+      "rack": "DERRSTZ",
+      "rank1": null,
+      "rank1_completed_work": false,
+      "score_gap": 65,
+      "simulated_clock_after_sec": 39.75669570011087,
+      "simulated_clock_before_sec": 60.0,
+      "source": {
+        "game_index": 1,
+        "seed": 20301612,
+        "turn_index": 21
+      }
+    },
+    {
+      "action_kind": "play",
+      "bag_count": 0,
+      "bot_code": "SIMMING_BOT_NO_EG",
+      "candidate_lines": [
+        "15A ZEDS"
+      ],
+      "cap_sec": 2.5,
+      "emitted_matches_rank1": false,
+      "helper_error": null,
+      "helper_outer_wall_ms": 55.989200016483665,
+      "legal": true,
+      "metric": {
+        "bestplay_elapsed_ns": 572200,
+        "context_error": "",
+        "details": ""
+      },
+      "metric_count": 1,
+      "name": "exact_b_no_eg_fallback",
+      "opponent_rack_size": 5,
+      "public_cgp_hides_opponent_rack": true,
+      "rack": "DERRSTZ",
+      "rank1": null,
+      "rank1_completed_work": false,
+      "score_gap": 65,
+      "source": {
+        "game_index": 1,
+        "seed": 20301612,
+        "turn_index": 21
+      }
+    }
+  ],
+  "checks": {
+    "all_outputs_legal": true,
+    "at_least_one_uncancelled_exact": false,
+    "exact_cap_strictly_below_60s": true,
+    "fallbacks_completed_rank1_work": false,
+    "ordinary_control_legal_completed_work": true,
+    "reserve_preserved": true
+  },
+  "experiment_id": "M1097",
+  "helper_resolved": "C:\\GitHub\\scrabble\\.tools\\macondo-cgp-bot-v0.13.9-context-bound-m964.exe",
+  "helper_sha256": "5fd165327903aefc617ace8c9d07820555e9a77ad222aad375589ed3fd898e54",
+  "policy": "v0.13.9 SIMMING_BOT; 2.5s ordinary cap; max 20s exact cap with 15s simulated cumulative-clock reserve; SIMMING_BOT_NO_EG 2.5s fallback",
+  "runtime_macondo_sha256": "25d0cca69144b2f309fdb80ae1d56c311f6a996b06c41b1c1bd52d2c8220e070",
+  "status": "BLOCKED"
+}

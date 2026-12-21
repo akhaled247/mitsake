@@ -1,0 +1,117 @@
+{
+  "experiment": "M1094 panel preregistration checks",
+  "frozen_hashes": {
+    "m1090_adapter.cpp": "B202DDA4E8D72150AD1E7A81DD7CA1907EBFA85810F1EDC6F9EB08294DFC5DC4",
+    "m1094_runner.py": "A857F3C9C9F0C7472224B3A328EF60771B7ACB933269C66074242BDC4B7CFA85",
+    "m1090_adapter": "3133AE1BDEC87E74FB301E214D20ED2566B2F8F1D84672DE4CAF5674D44CE735"
+  },
+  "runner_checks": {
+    "process_status_probes": {
+      "nonzero_returncode": 37,
+      "zero_returncode": 0
+    },
+    "public_replay_regression": {
+      "fixtures": {
+        "M1091_archived_trace": {
+          "charged_ms_by_actor": [
+            3076.260483,
+            5693.204978
+          ],
+          "continuity": "board, actor, scores and bag verified",
+          "decisions": 23,
+          "legal_actions": 23,
+          "terminal_record": false
+        },
+        "M1092_game0_trace": {
+          "charged_ms_by_actor": [
+            1981.522466,
+            1694.660741
+          ],
+          "continuity": "board, actor, scores and bag verified",
+          "decisions": 22,
+          "legal_actions": 22,
+          "terminal_record": false
+        },
+        "M1092_game1_trace": {
+          "charged_ms_by_actor": [
+            4117.6280879999995,
+            2140.8412940000003
+          ],
+          "continuity": "board, actor, scores and bag verified",
+          "decisions": 23,
+          "legal_actions": 23,
+          "terminal_record": false
+        },
+        "blank": {
+          "charged_ms_by_actor": [
+            100.0,
+            0.0
+          ],
+          "continuity": "board, actor, scores and bag verified",
+          "decisions": 1,
+          "legal_actions": 1,
+          "terminal_record": false
+        },
+        "clock": {
+          "charged_ms_by_actor": [
+            59999.0,
+            3000.0
+          ],
+          "continuity": "board, actor, scores and bag verified",
+          "decisions": 3,
+          "legal_actions": 3,
+          "terminal_record": false
+        },
+        "clock_forfeit": {
+          "reason": "cumulative clock forfeit at line 2",
+          "rejected": true
+        },
+        "exchange": {
+          "charged_ms_by_actor": [
+            100.0,
+            0.0
+          ],
+          "continuity": "board, actor, scores and bag verified",
+          "decisions": 1,
+          "legal_actions": 1,
+          "terminal_record": false
+        },
+        "ordinary": {
+          "charged_ms_by_actor": [
+            2501.0,
+            0.0
+          ],
+          "continuity": "board, actor, scores and bag verified",
+          "decisions": 1,
+          "legal_actions": 1,
+          "terminal_record": false
+        },
+        "pass": {
+          "charged_ms_by_actor": [
+            100.0,
+            0.0
+          ],
+          "continuity": "board, actor, scores and bag verified",
+          "decisions": 1,
+          "legal_actions": 1,
+          "terminal_record": false
+        },
+        "terminal": {
+          "charged_ms_by_actor": [
+            100.0,
+            0.0
+          ],
+          "continuity": "board, actor, scores and bag verified",
+          "decisions": 1,
+          "legal_actions": 1,
+          "terminal_record": true
+        }
+      },
+      "pass_exchange_blank_terminal_clock_covered": true
+    }
+  },
+  "output_collision_scan": "pass: 20 clusters, 40 games, all per-game logs/traces/status and summaries absent",
+  "seed_block_collision_scan": "20301805-20301824 absent before preregistration",
+  "M1093": "2/2 complete audited; no additional feasibility pair planned",
+  "no_engine_preflight_repeat": true
+}

@@ -1,0 +1,9 @@
+# M1105 disjoint public-view allocator screen
+
+M1104 showed that the allocator assigned larger caps but its 4-to-8-trial scaling spent far below those caps. This fresh screen uses public views from complete M1094/M1099 clusters excluded from M1103/M1104. The already frozen `M1105_frozen_early_views.json` selects three loss and three win-control clusters per opponent by nearest final spread, then earliest eligible public decision (after two own actions, bag >=50, absolute actor-relative lead <=75). Outcomes only stratify; decisions use actor-public views.
+
+Treatment is the same 60,000 ms game bank, 500 ms base, 3,000 ms per-decision max, 250 ms reserve, 12-point public static-equity ambiguity gap, and top-two equity root fallback. Trial scaling is prospectively set to 40 trials per usable second (minimum baseline 4, maximum 128). A time bank may be spent only in proportion to current early-game top-two gap; non-early turns cannot consume transfer credit. Baseline remains six-root, four-trial native depth 1. Every target warms each arm on the same game's preceding public decision views, without opponent hidden state.
+
+After each action is chosen, compare baseline and treatment on 64 independently sampled, paired public-unseen opponent racks via the fixed native two-ply continuation evaluator. The evaluator worlds are disjoint from both agents' search RNG. Report W/D points and spread, legal decisions, per-decision wall/cap/trial use, game-bank residue/overrun and time spent classifying.
+
+Proceed to a separately registered fresh equal-cumulative-clock SIMMING panel only if all 12 target moves are legal, no treatment decision overruns its cap by >250 ms, the treatment increases measured target wall on at least three loss views from each opponent, combined held-out W/D points improve on the six losses, and neither opponent's three win controls has a negative aggregate held-out W/D delta. Otherwise stop without game seeds or a strength claim.

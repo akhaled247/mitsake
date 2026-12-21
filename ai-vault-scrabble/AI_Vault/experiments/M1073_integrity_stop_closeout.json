@@ -1,0 +1,47 @@
+{
+  "experiment_id": "M1073",
+  "date": "2026-12-13",
+  "status": "INTEGRITY_STOP_NO_STRENGTH_INFERENCE",
+  "seed_block": {
+    "first": 20301591,
+    "last": 20301602,
+    "disposition": "INVOKED_RETIRED",
+    "reuse_permitted": false
+  },
+  "invocation": {
+    "frozen_source_sha256": "46593c4f62f482b0426c10c4a76d49c64856833a56f3cb9a41d202c3310e7e40",
+    "completed_game_rows": 5,
+    "total_expected_games": 48,
+    "summary_written": false,
+    "process_exit": 1
+  },
+  "failure": {
+    "seed": 20301598,
+    "arm": "budget96",
+    "game_index": 1,
+    "turn_index": 20,
+    "bestplay_mode": "simming",
+    "context_error": "context deadline exceeded",
+    "completed_iterations": 120,
+    "metric_emitted": true,
+    "illegal_candidate_count": 0,
+    "rank1": "M13 (WO)K",
+    "emitted_play": "M13 ..K",
+    "board_through_tiles": [
+      "W",
+      "O"
+    ],
+    "selected_action_applied": false,
+    "validator_error": "capped SIMMING choice lacked positive completed work or rank-1 match",
+    "root_cause": "scrabble_engine.macondo_move.macondo_paren_word_to_dots maps any parenthesized run to one dot; Macondo uses (WO) here for two existing through tiles, equivalent to .. in PLAY. Our parser made rank 1 parse as WK rather than WOK and rejected a valid best-so-far notation-equivalent action.",
+    "opponent_contract_issue": false
+  },
+  "disposition": {
+    "no_retry_or_replacement": true,
+    "no_engine_or_runner_changes_after_invocation": true,
+    "no_strength_aggregate_or_inference": true,
+    "M1072_20301579_20301590": "INVOKED_RETIRED preserved",
+    "M1038_20301475_20301514": "RESERVED_NOT_INVOKED preserved",
+    "next": "A separately registered future attempt needs semantic parsing of every tile inside Macondo parenthesized through-runs, frozen preflight, and a new exact seed block."
+  }
+}

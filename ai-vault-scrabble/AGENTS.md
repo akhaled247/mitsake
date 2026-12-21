@@ -8,7 +8,7 @@
 
 ## Storage ≠ retrieval
 
-Keep experiment bytes on disk. Load one named file when the LOOP or checkpoint points at it.
+Keep experiment bytes on disk. Load the **named** files the live LOOP or checkpoint points at (not the whole experiments tree).
 
 | Kind | Default |
 | --- | --- |

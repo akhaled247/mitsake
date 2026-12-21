@@ -1,0 +1,25 @@
+# M-984 — QPC tick bounds for BestPlay wall time and fresh static-equity comparison
+
+Registered after M-983's official integrity stop and before any M-984 code change or invocation. M-983's official block `20300475–20300574` and smoke `98300001` are retired and will not be reused. M-983 had no valid match result; its call-39 raw duration was 0 despite recorded BestPlay entry, successful helper response, and empty errors.
+
+## Source diagnosis and question
+
+The pinned helper measured `time.Since(start).Nanoseconds()`. The installed Windows Go 1.27.2 runtime's `runtime.nanotime1` in `src/runtime/sys_windows_amd64.s` reads `time_lo` from `_INTERRUPT_TIME` and multiplies by 100, so its monotonic clock is quantized in 100 ns increments. A local 100,000-pair Windows `QueryPerformanceCounter` probe measured frequency **10,000,000 Hz** (also 100 ns/tick); therefore replacing the Go timer alone cannot guarantee a nonzero result. M-983 does not establish why call 39 was zero. Use QPC around the exact `tp.BestPlay(ctx)` call and preserve the raw counter delta and frequency. Do not clip, impute, or substitute a positive duration.
+
+The primary question is whether raw QPC ticks plus explicit censoring bounds permit a valid per-game Macondo decision-wall total, allowing a fresh test of the unchanged opt-in inner `static_equity` treatment against pinned Macondo v0.13.9 SIMMING_BOT. No engine search behavior, budgets, opponent, or strength threshold changes.
+
+## Clock validation and source freeze
+
+Before smoke, test QPC frequency availability, monotonicity, counter-to-nanosecond conversion, and calibration against repeated fixed sleeps. Report zero-delta counts from `time.Since` and QPC on the same 100,000-pair no-op workload, but do not require QPC to eliminate zeros. Pass only if frequency is positive and stable, QPC never moves backward, tick conversion is finite and monotonic, and repeated sleep brackets are within 2 ms of requested total sleep. These are timer validation, not BestPlay or strength results. At this host's measured frequency, each recorded QPC delta `d` represents an elapsed-time interval `[d/f, (d+1)/f)`; in nanoseconds the tick width is 100 ns. Preserve the exact integer tick delta and per-run frequency.
+
+Freeze the modified helper source and binary, unchanged Rust extension/source, wrapper/harness, Macondo executable, KWG/KLV2, Go version, QPC frequency, host, and configuration. Run focused Go/Python changed-surface checks only. If any clock/source/test gate fails, stop before game invocation and record the exact predicate.
+
+## Smoke and conditional panel
+
+After clock validation, run exactly one nonofficial full-game smoke on fresh seed `98400001`. Require legal completion, every BestPlay entered and response-present, unique sequential request IDs, helper rc 0/no timeout/no unexpected context error, nonnegative integer QPC delta for every call, exact trace/callback/game-row agreement, strictly positive per-game Macondo wall lower bound, matching sums, full source/data/binary identity, and terminal process status. A zero-delta call is recorded as `[0, one QPC tick)`; it is not substituted with a positive value. Do not inspect outcomes. Failure closes the route; never retry or reuse the smoke seed.
+
+Only after smoke passes, collision-check and reserve `20300575–20300674` as `RESERVED_NOT_INVOKED`, rehash every frozen input, then mark `INVOKED_RETIRED` immediately before one 100-pair/200-game seat-swapped panel. Same host, NWL23/WESPA, one worker per engine, 5000 ms decision/depth ceilings, Mitsake 12 candidates × 8 trials, root reply `max_score`, inner reply `static_equity`, legacy utility, uniform allocator/racks, exact endgame threshold 6, pinned Macondo v0.13.9 SIMMING_BOT at one thread. No replacement, retries, peeking, or prefix stopping. Any failed arm permanently retires the block. Integrity audit precedes outcome analysis.
+
+## Frozen strength and time gates
+
+Strength passes only if mean of 100 seat-swap pair spread deltas is at least **+8** and its one-sided 95% Student-t lower bound (df=99) is **>0**. Mitsake whole-game decision wall is the sum of its strictly positive recorded decision walls. For Macondo, sum raw QPC ticks per game to obtain the elapsed-time lower bound; the upper bound adds one tick for every zero-delta call. For each paired cluster, compute a conservative wall-ratio upper endpoint using Mitsake wall divided by Macondo's lower-bound wall; calculate the one-sided 95% Student-t upper bound on the 100 pair log-ratio upper endpoints. Efficiency passes only if this conservative upper bound is **<1.00**. Strength and efficiency gates are co-primary and both required. Report exact tick totals, number of zero-tick calls, total-time bounds, two-sided 95% strength interval, CPU/helper totals, W-D-L, cap counts, panel time, and provenance. No heuristic metric substitutes for the external court. No defaults change. Commit only if both gates pass and route-required correctness checks pass under `CONSTRAINTS.md`; otherwise no commit or candidate adoption.

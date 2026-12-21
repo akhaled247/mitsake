@@ -1,0 +1,25 @@
+{
+  "experiment": "M1091",
+  "status": "INCOMPLETE_PAIR_RETIRED",
+  "seed": 20301802,
+  "games_completed": 1,
+  "seat0_process_returncode": 0,
+  "game_terminal": true,
+  "plies": 23,
+  "trace_audit_after_auditor_shape_fix": {
+    "decisions": 23,
+    "legal_actions": 23,
+    "continuity": "board, actor, scores and bag verified"
+  },
+  "action_counts": {
+    "play": 23
+  },
+  "charged_wall_ms": {
+    "Mitsake": 3076.260483,
+    "Quackle Toronto": 5693.204978
+  },
+  "clock_overruns_gt_2100ms": 1,
+  "seat1_invoked": false,
+  "strength_inference": "none",
+  "failure": "Initial auditor compared board-row arrays to serialized row strings; the archived trace passed after normalizing the view shape. The preregistered runner had already aborted, so this seed was retired and not resumed."
+}

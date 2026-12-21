@@ -1,0 +1,42 @@
+{
+  "bootstrap_replicates": 20000,
+  "by_magpie_game_outcome": {
+    "magpie_loss": {
+      "eligible_bingos": 60,
+      "mean_actual_score": 78.5,
+      "mean_score_before_if_preexisting": 78.95348837209302,
+      "newly_enabled": 17,
+      "newly_enabled_rate": 0.2833333333333333,
+      "newly_enabled_rate_cluster_bootstrap_95": [
+        0.1774193548387097,
+        0.3968253968253968
+      ],
+      "preexisting": 43
+    },
+    "magpie_win": {
+      "eligible_bingos": 88,
+      "mean_actual_score": 76.76136363636364,
+      "mean_score_before_if_preexisting": 76.63636363636364,
+      "newly_enabled": 33,
+      "newly_enabled_rate": 0.375,
+      "newly_enabled_rate_cluster_bootstrap_95": [
+        0.2891499330655957,
+        0.46511627906976744
+      ],
+      "preexisting": 55
+    }
+  },
+  "cluster_unit": "M1089 source seed, retaining both seat-swapped games",
+  "eligible_magpie_bingos_after_mitsake_play": 148,
+  "experiment": "M1228",
+  "hidden_information": "MAGPIE rack read only from its actor-only view for retrospective legality; no hidden-state fields emitted",
+  "limitations": [
+    "This is outcome-stratified retrospective association, not causal attribution.",
+    "A bingo newly legal after one Mitsake play may also have been enabled by earlier plays.",
+    "It does not estimate whether the opponent would choose the bingo under public information.",
+    "The panel compares only the pinned MAGPIE 0.2.0 profile and current champion on that host."
+  ],
+  "status": "RETROSPECTIVE_PUBLIC_BOARD_BINGO_ENABLEMENT_DIAGNOSTIC",
+  "trace": "M1089_magpie_progress.jsonl",
+  "trace_sha256": "83ca5750ea3b939081fa9e0d09eb9c428dd8d7992863c97aca8ff4d18e3dcac8"
+}

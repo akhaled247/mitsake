@@ -1,0 +1,5 @@
+# EX043 M996 paired hidden-world decision evaluation
+
+Frozen before any new hidden-world draw in `EX043_m996_action_freeze_before_worlds_20261213.json`. It locks two public positions and both actions (archived and local 64-trial reference), verified legal from the public view.
+
+For each position, draw 12 independent unseen-tile allocations from the public unseen multiset, splitting the exact opponent rack size and permuting the remaining bag. Reuse each world identically for both root actions. Apply the frozen action to a reconstructed legal game, then let the same local SearchAgent policy (6 candidates x 64 trials, depth-1 legacy) choose exactly one opponent reply from its resulting public view. Report paired Mitsake-seat spread after that reply, paired reference-minus-recorded differences with uncertainty, and the full per-world scores/actions. This is not a full-game result or independent policy oracle. Any benefit is conditional on the common continuation model. No game seed, formal match, clock probe, or M1038 disposition is involved.

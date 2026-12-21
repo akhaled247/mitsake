@@ -1,0 +1,33 @@
+﻿{
+    "seed_status":  "INVOKED_RETIRED",
+    "experiment_id":  "EX043-REPLAY-CLUSTER-20301516",
+    "seat_swap_pairs":  true,
+    "args":  [
+                 "scripts\\ex043_macondo_panel.py",
+                 "--base-seed",
+                 "20301516",
+                 "--games",
+                 "2",
+                 "--seat-swap-pairs",
+                 "--macondo-opponent",
+                 "macondo-hasty-cgp",
+                 "--experiment-id",
+                 "EX043-REPLAY-CLUSTER-20301516",
+                 "--json-out",
+                 "C:\\GitHub\\scrabble\\ai-vault-scrabble\\AI_Vault\\experiments\\EX043_replay_cluster_20301516_panel.json",
+                 "--turn-jsonl-out",
+                 "C:\\GitHub\\scrabble\\ai-vault-scrabble\\AI_Vault\\experiments\\EX043_replay_cluster_20301516_turns.jsonl"
+             ],
+    "pid":  23472,
+    "started_utc":  "2026-12-13T21:50:45.2903536Z",
+    "helper_sha256":  "4CC6D4F4F0A639FDB8674C9DDDC3CD363B4A14A5A15119B9BF4982AC050B9C42",
+    "games":  2,
+    "base_seed":  20301516,
+    "helper":  "C:\\GitHub\\scrabble\\.tools\\macondo-cgp-bot-metrics.exe",
+    "status":  "PANEL_AND_REPLAY_WRITTEN_CLOCK_INTEGRITY_FAILED",
+    "env_override":  "MACONDO_CGP_BOT_EXE",
+    "panel_exit_code_observed":  null,
+    "replay_consumer":  "PASS; 2 complete games; 2 ordinary and 5 clock-heavy loss positions",
+    "helper_clock_gate":  "FAIL; 5 of 24 emitted BestPlay readings were 0 ns",
+    "finished_utc":  "2026-12-13T22:00:39.7921783Z"
+}

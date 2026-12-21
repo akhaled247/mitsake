@@ -1,0 +1,293 @@
+{
+  "experiment_id": "M-997",
+  "status": "GATES_FAILED",
+  "disclaimer": "local held-out backup proxy; not Macondo strength",
+  "lexicon_path": "C:\\GitHub\\scrabble\\mitsake\\lexicons\\nwl23.txt",
+  "host": "Windows-11-10.0.26200-SP0",
+  "court": {
+    "greedy_plies": 4,
+    "candidates": 6,
+    "trials": 4,
+    "candidate_pool": "equity",
+    "rollout_depth": 1,
+    "held_out_racks_per_position": 32,
+    "fixture_seeds": [
+      99710007,
+      99710017,
+      99710027,
+      99710037,
+      99710047,
+      99710057,
+      99710067,
+      99710077,
+      99710087,
+      99710097,
+      99710107,
+      99710117
+    ]
+  },
+  "summary": {
+    "positions": 12,
+    "action_change_count": 1,
+    "held_out_mean_delta": -0.49756770410264534,
+    "held_out_delta_ci95": [
+      -1.492703112307936,
+      0.0
+    ],
+    "root_wall_geomean_ratio": 5.4736251981055775,
+    "root_wall_worst_ratio": 11.195544382527569
+  },
+  "gates": {
+    "correctness_legacy_repeatable": true,
+    "correctness_imm_backup_repeatable": true,
+    "effect_mean_at_least_2p0": false,
+    "effect_ci_lower_gt_0": false,
+    "action_changes_at_least_4_of_12": false,
+    "wall_geomean_ratio_at_most_2p5": false,
+    "wall_worst_ratio_at_most_4p0": false,
+    "all_pass": false
+  },
+  "positions": [
+    {
+      "fixture_seed": 99710007,
+      "search_seed": 2625664055,
+      "position_digest": "4de41b86b4fd9f1d",
+      "control_action_digest": "c0053d6754e8bcce",
+      "treatment_action_digest": "c0053d6754e8bcce",
+      "action_changed": false,
+      "control_root_wall_seconds": 0.07266940001863986,
+      "treatment_root_wall_seconds": 0.3956132000312209,
+      "root_wall_ratio": 5.444013572834581,
+      "held_out_control_mean_backup": 79.24593748315237,
+      "held_out_treatment_mean_backup": 79.24593748315237,
+      "held_out_delta_treatment_minus_control": 0.0,
+      "held_out_rack_digest_count": 32,
+      "root_opponent_sample_parity": {
+        "digests_match": true,
+        "mismatch_count": 0,
+        "limitation": null
+      }
+    },
+    {
+      "fixture_seed": 99710017,
+      "search_seed": 2625664065,
+      "position_digest": "cfce89c3ffbded77",
+      "control_action_digest": "a4d7b5eea9b2ebcb",
+      "treatment_action_digest": "a4d7b5eea9b2ebcb",
+      "action_changed": false,
+      "control_root_wall_seconds": 0.1027341999579221,
+      "treatment_root_wall_seconds": 0.9327307000057772,
+      "root_wall_ratio": 9.079067149866406,
+      "held_out_control_mean_backup": 48.68806240987033,
+      "held_out_treatment_mean_backup": 48.68806240987033,
+      "held_out_delta_treatment_minus_control": 0.0,
+      "held_out_rack_digest_count": 32,
+      "root_opponent_sample_parity": {
+        "digests_match": true,
+        "mismatch_count": 0,
+        "limitation": null
+      }
+    },
+    {
+      "fixture_seed": 99710027,
+      "search_seed": 2625664075,
+      "position_digest": "cfce89c3ffbded77",
+      "control_action_digest": "96f2e84be9f6e9fe",
+      "treatment_action_digest": "96f2e84be9f6e9fe",
+      "action_changed": false,
+      "control_root_wall_seconds": 0.07185990002471954,
+      "treatment_root_wall_seconds": 0.8045107000507414,
+      "root_wall_ratio": 11.195544382527569,
+      "held_out_control_mean_backup": 76.06434373231605,
+      "held_out_treatment_mean_backup": 76.06434373231605,
+      "held_out_delta_treatment_minus_control": 0.0,
+      "held_out_rack_digest_count": 32,
+      "root_opponent_sample_parity": {
+        "digests_match": true,
+        "mismatch_count": 0,
+        "limitation": null
+      }
+    },
+    {
+      "fixture_seed": 99710037,
+      "search_seed": 2625664085,
+      "position_digest": "cfce89c3ffbded77",
+      "control_action_digest": "0f351bc9d06cb2d5",
+      "treatment_action_digest": "0f351bc9d06cb2d5",
+      "action_changed": false,
+      "control_root_wall_seconds": 0.05167389998678118,
+      "treatment_root_wall_seconds": 0.14183500001672655,
+      "root_wall_ratio": 2.744809276114435,
+      "held_out_control_mean_backup": 11.10200001578778,
+      "held_out_treatment_mean_backup": 11.10200001578778,
+      "held_out_delta_treatment_minus_control": 0.0,
+      "held_out_rack_digest_count": 32,
+      "root_opponent_sample_parity": {
+        "digests_match": true,
+        "mismatch_count": 0,
+        "limitation": null
+      }
+    },
+    {
+      "fixture_seed": 99710047,
+      "search_seed": 2625664095,
+      "position_digest": "cfce89c3ffbded77",
+      "control_action_digest": "9515483a144dde96",
+      "treatment_action_digest": "9515483a144dde96",
+      "action_changed": false,
+      "control_root_wall_seconds": 0.05105030001141131,
+      "treatment_root_wall_seconds": 0.20378510002046824,
+      "root_wall_ratio": 3.9918492148903337,
+      "held_out_control_mean_backup": 52.881937575526536,
+      "held_out_treatment_mean_backup": 52.881937575526536,
+      "held_out_delta_treatment_minus_control": 0.0,
+      "held_out_rack_digest_count": 32,
+      "root_opponent_sample_parity": {
+        "digests_match": true,
+        "mismatch_count": 0,
+        "limitation": null
+      }
+    },
+    {
+      "fixture_seed": 99710057,
+      "search_seed": 2625664105,
+      "position_digest": "4edeacebb43788cf",
+      "control_action_digest": "3c4cc54993c99049",
+      "treatment_action_digest": "3c4cc54993c99049",
+      "action_changed": false,
+      "control_root_wall_seconds": 0.12710060004610568,
+      "treatment_root_wall_seconds": 1.0226293000159785,
+      "root_wall_ratio": 8.045825902041534,
+      "held_out_control_mean_backup": 64.59946881141514,
+      "held_out_treatment_mean_backup": 64.59946881141514,
+      "held_out_delta_treatment_minus_control": 0.0,
+      "held_out_rack_digest_count": 32,
+      "root_opponent_sample_parity": {
+        "digests_match": true,
+        "mismatch_count": 0,
+        "limitation": null
+      }
+    },
+    {
+      "fixture_seed": 99710067,
+      "search_seed": 2625664115,
+      "position_digest": "4edeacebb43788cf",
+      "control_action_digest": "09b927c224ec5aa1",
+      "treatment_action_digest": "09b927c224ec5aa1",
+      "action_changed": false,
+      "control_root_wall_seconds": 0.031214999966323376,
+      "treatment_root_wall_seconds": 0.14350089989602566,
+      "root_wall_ratio": 4.597177640584433,
+      "held_out_control_mean_backup": 24.434312502853572,
+      "held_out_treatment_mean_backup": 24.434312502853572,
+      "held_out_delta_treatment_minus_control": 0.0,
+      "held_out_rack_digest_count": 32,
+      "root_opponent_sample_parity": {
+        "digests_match": true,
+        "mismatch_count": 0,
+        "limitation": null
+      }
+    },
+    {
+      "fixture_seed": 99710077,
+      "search_seed": 2625664125,
+      "position_digest": "e002866067556554",
+      "control_action_digest": "1fb85989095cc071",
+      "treatment_action_digest": "1fb85989095cc071",
+      "action_changed": false,
+      "control_root_wall_seconds": 0.0404205999802798,
+      "treatment_root_wall_seconds": 0.1434911999385804,
+      "root_wall_ratio": 3.5499522522819094,
+      "held_out_control_mean_backup": 38.241000002250075,
+      "held_out_treatment_mean_backup": 38.241000002250075,
+      "held_out_delta_treatment_minus_control": 0.0,
+      "held_out_rack_digest_count": 32,
+      "root_opponent_sample_parity": {
+        "digests_match": true,
+        "mismatch_count": 0,
+        "limitation": null
+      }
+    },
+    {
+      "fixture_seed": 99710087,
+      "search_seed": 2625664135,
+      "position_digest": "e002866067556554",
+      "control_action_digest": "5656e4589c441238",
+      "treatment_action_digest": "5656e4589c441238",
+      "action_changed": false,
+      "control_root_wall_seconds": 0.13183430000208318,
+      "treatment_root_wall_seconds": 1.0996365000028163,
+      "root_wall_ratio": 8.341050090799135,
+      "held_out_control_mean_backup": 63.80362512357533,
+      "held_out_treatment_mean_backup": 63.80362512357533,
+      "held_out_delta_treatment_minus_control": 0.0,
+      "held_out_rack_digest_count": 32,
+      "root_opponent_sample_parity": {
+        "digests_match": true,
+        "mismatch_count": 0,
+        "limitation": null
+      }
+    },
+    {
+      "fixture_seed": 99710097,
+      "search_seed": 2625664145,
+      "position_digest": "e002866067556554",
+      "control_action_digest": "54b69b037bce0573",
+      "treatment_action_digest": "54b69b037bce0573",
+      "action_changed": false,
+      "control_root_wall_seconds": 0.04654280003160238,
+      "treatment_root_wall_seconds": 0.2183035999769345,
+      "root_wall_ratio": 4.6903839010267365,
+      "held_out_control_mean_backup": 37.219531333306804,
+      "held_out_treatment_mean_backup": 37.219531333306804,
+      "held_out_delta_treatment_minus_control": 0.0,
+      "held_out_rack_digest_count": 32,
+      "root_opponent_sample_parity": {
+        "digests_match": true,
+        "mismatch_count": 0,
+        "limitation": null
+      }
+    },
+    {
+      "fixture_seed": 99710107,
+      "search_seed": 2625664155,
+      "position_digest": "cfce89c3ffbded77",
+      "control_action_digest": "295bd0dbc2a1f32d",
+      "treatment_action_digest": "295bd0dbc2a1f32d",
+      "action_changed": false,
+      "control_root_wall_seconds": 0.13549579994287342,
+      "treatment_root_wall_seconds": 0.6731655000476167,
+      "root_wall_ratio": 4.968165067341061,
+      "held_out_control_mean_backup": 27.83037502784282,
+      "held_out_treatment_mean_backup": 27.83037502784282,
+      "held_out_delta_treatment_minus_control": 0.0,
+      "held_out_rack_digest_count": 32,
+      "root_opponent_sample_parity": {
+        "digests_match": true,
+        "mismatch_count": 0,
+        "limitation": null
+      }
+    },
+    {
+      "fixture_seed": 99710117,
+      "search_seed": 2625664165,
+      "position_digest": "a22e92568a6d8a57",
+      "control_action_digest": "c6e5ec6066680341",
+      "treatment_action_digest": "1a1bbc1d420f170f",
+      "action_changed": true,
+      "control_root_wall_seconds": 0.035209699999541044,
+      "treatment_root_wall_seconds": 0.1645741000538692,
+      "root_wall_ratio": 4.674112533080781,
+      "held_out_control_mean_backup": 19.847937382292002,
+      "held_out_treatment_mean_backup": 13.877124933060259,
+      "held_out_delta_treatment_minus_control": -5.970812449231744,
+      "held_out_rack_digest_count": 32,
+      "root_opponent_sample_parity": {
+        "digests_match": true,
+        "mismatch_count": 0,
+        "limitation": null
+      }
+    }
+  ],
+  "preregistration": "ai-vault-scrabble\\AI_Vault\\experiments\\M-997_depth1_imm_backup_local_screen_preregistration.md"
+}

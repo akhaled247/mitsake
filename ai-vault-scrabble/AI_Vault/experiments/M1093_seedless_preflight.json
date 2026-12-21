@@ -1,0 +1,40 @@
+{
+  "experiment": "M1093 seedless Quackle pass/exchange/blank/terminal/clock and replay gates",
+  "quackle_commit": "35e11bb21a3bf362c533541d0b5fe8ad92a0c08f",
+  "frozen_hashes": {
+    "m1090_adapter.cpp": "B202DDA4E8D72150AD1E7A81DD7CA1907EBFA85810F1EDC6F9EB08294DFC5DC4",
+    "m1093_runner.py": "A5EAB68708D891014E00B06B3A9EE54BEADB258C51F002F43BDCD1B197AA6791",
+    "m1090_adapter": "3133AE1BDEC87E74FB301E214D20ED2566B2F8F1D84672DE4CAF5674D44CE735"
+  },
+  "preflight_returncode": 0,
+  "preflight_result": {
+    "champion_decisions_legal": true,
+    "champion_ordinary": "H7 MAC",
+    "champion_workers": 4,
+    "exchange_valid": true,
+    "late_move": "8H AM",
+    "late_valid": true,
+    "late_wall_ms": 115.748534,
+    "mapped_exchange": "-A",
+    "mapped_pass": "- ",
+    "ordinary_move": "8H MAC",
+    "ordinary_valid": true,
+    "ordinary_wall_ms": 344.286469,
+    "pass_valid": true,
+    "preflight": true
+  },
+  "decision_trace_audit": {
+    "decisions": 1,
+    "legal_actions": 1,
+    "continuity": "board, actor, scores and bag verified",
+    "charged_ms_by_actor": [
+      344.286469,
+      0.0
+    ],
+    "terminal_record": false
+  },
+  "regression_file": "M1093_audit_regression.json",
+  "clock": "60000ms cumulative per side/game; 2501ms turn accepted under cap; >60000 cumulative explicitly forfeits",
+  "no_hidden_state": "actor rack plus combined unseen only",
+  "M1091_status": "retired; full 23-turn trace included in regression"
+}

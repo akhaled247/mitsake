@@ -1,0 +1,13 @@
+# M1234 sampled-rack policy root-transfer screen
+
+**Registered advance gate failed; no engine source/default change.** Across 12 frozen Mitsake roots from 12 distinct M1089 seed clusters (six early and six middle), the M1233 fold-excluded rack-conditioned MAGPIE bingo model changed the discovery-selected root once. On 64 held-out worlds per root, candidate-minus-control one-reply utility under the modeled policy averaged **-0.37370 points/root**, with a 12-cluster percentile-bootstrap 95% CI **[-1.12109, 0.00000]**. The preregistered requirement was a positive mean and a strictly positive lower confidence bound; neither was met.
+
+Under the maximum-score reply policy, the held-out difference was **-0.32422 points/root** (95% CI **[-0.97266, 0.00000]**). The only root switch was early and had a modeled-policy difference of **-4.48438** points; the other 11 candidate/control roots were identical. The middle-phase difference was zero throughout this cohort. These data do not support transferring M1233's prediction gain into better root decisions.
+
+Integrity checks: all 12 roots map to folds whose training excluded the whole root cluster; all 4-action discovery means, selected indexes, 64 paired action values per policy, and derived differences were present and replayed. Independent recomputation reproduced both 20,000-replicate cluster-bootstrap intervals and verified trace, model, preregistration, runner, and lexicon hashes. Runtime was **720.072 s** total, including **701.480 s** position evaluation. No sampled rack, board identity, or move identity was persisted.
+
+The runner's first invocation completed world calculations for one root but failed before writing a progress row due to a discovery-mean aggregation bug. The traceback is preserved in `M1234_first_run_integrity_stop.stderr.log`; the aggregation was corrected without changing the preregistered cohort, model, worlds, policies, metric, or gate. The deterministic corrected run completed all 12 roots.
+
+This is a small retrospective one-reply utility screen, not a game-strength comparison or evidence of sampled-rack calibration. The result rejects this specific root-transfer candidate for further development in its current form; any new policy or search change needs a separate prospective design and, for strength claims, a fresh-seed opponent panel with game-total thinking-time accounting.
+
+Artifacts: preregistration, `M1234_sampled_rack_policy_root_transfer.py`, progress JSONL, results JSON, and first-run stderr log. Input M1089 trace SHA-256: `83ca5750ea3b939081fa9e0d09eb9c428dd8d7992863c97aca8ff4d18e3dcac8`.

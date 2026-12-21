@@ -1,0 +1,9 @@
+# M-970 strict preflight stop (outcome-blind)
+
+The original nonofficial 5s smoke `97000001` failed: 11/12 Macondo BestPlay context errors. Source diagnosis: `mitsake/cmd/macondo-cgp-bot-v0.13.9-context-bound/main.go` creates `context.WithTimeout` before `BestPlay`; pinned Macondo `ai/bot/elite.go::nonEndgameBest` calls `simmer.Simulate(ctx)`. A legal return and helper rc 0 do not establish that the BestPlay context remained live. No outcome fields inspected.
+
+Before any repeat, prereg, launcher and freeze changed both per-turn ceilings from 5s to **10s**; original strength/efficiency hurdles, 36000s per-side and 57600s panel limits stayed fixed. Projection from the first smoke's 12 Macondo decisions/game: 24000s per side; two sides 48000s, leaving 9600s panel overhead (estimate only; no guarantee). Nonofficial seed `97000002` chosen; no official seeds used.
+
+Focused rackout/harness/ops parser tests: **92 passed**. The one amended smoke `97000002` ran once: panel rc **0**, **108.86s**, one complete legal playout (`truncated=false`), exact frozen source/helper/Macondo/lexicon/native hashes and loaded isolated native path matched, 11/11 helper rows returned rc 0 with no watchdog or CPU-limit flags, no illegal-turn field. **10/11** Macondo BestPlay rows had `context_error="context deadline exceeded"` (one empty). Strict zero-error smoke gate **FAIL**. Integrity-only report `experiments/M-970_amended_smoke_97000002_integrity.json`; raw amended panel/trace/logs retained without score/play/win inspection. First smoke and M-969 smoke untouched.
+
+Official `20299975–20300074` stays `RESERVED_NOT_INVOKED`; `M-970_launch.ps1` never launched. No official result or strength inference, commit, stage, reset, clean, push, or default change. Do not retry this route. Any future solution to SIMMING's deadline behavior needs a new prospective protocol and a new nonofficial smoke with zero context errors before an official panel.

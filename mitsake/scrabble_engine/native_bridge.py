@@ -192,6 +192,20 @@ def native_best_play(board, rack: tuple[Tile, ...] | list[Tile], lexicon: Lexico
     return BestPlayResult(best=move, count=count)
 
 
+def native_board_has_legal_bingos(
+    board, racks: list[tuple[Tile, ...] | list[Tile]], lexicon: Lexicon
+) -> list[bool]:
+    """Check racks on one board while sharing legal bingo-pattern generation."""
+    import scrabble_native
+
+    _ensure_trie(lexicon)
+    return list(
+        scrabble_native.board_has_legal_bingo_batch(
+            pack_board_cells(board), [_rack_counts(rack) for rack in racks]
+        )
+    )
+
+
 def native_best_play_gaddag(board, rack, lexicon: Lexicon) -> BestPlayResult:
     """Diagnostic best-score search by wide-GADDAG enumeration and exact tie reduction."""
     import scrabble_native
@@ -918,6 +932,8 @@ def native_search_choose(
         agent.rng.getstate(),
         agent.candidate_pool,
         deadline_ms=decision_deadline_ms,
+        pair_trial_samples=bool(getattr(agent, "pair_trial_samples", False)),
+        pair_trial_extra_roots=int(getattr(agent, "pair_trial_extra_roots", 0)),
     )
     elapsed = time.perf_counter() - started
     agent.rng.setstate(_normalize_rng_state(new_rng))
@@ -940,6 +956,66 @@ def native_search_choose(
     return scored_tuple_to_move(packed)
 
 
+_BAI_STOP_REASONS = {1: "gk16", 2: "budget", 3: "deadline", 4: "trial_error"}
+
+
+def _bai_stop_reason_from_code(stop_code) -> str:
+    try:
+        code = int(stop_code)
+    except (TypeError, ValueError):
+        return ""
+    return _BAI_STOP_REASONS.get(code, "")
+
+
+def _require_native_serial_bai(agent, native_mod) -> None:
+    """Fail closed: serial BAI must use the native Rust path, never Python uniform."""
+    if str(getattr(agent, "search_depth2_allocator", "uniform")) != "serial_top_two_ids_gk16":
+        return
+    if not hasattr(native_mod, "search_choose_depth2") or not hasattr(
+        native_mod, "last_depth2_bai_telemetry"
+    ):
+        raise ValueError(
+            "serial_top_two_ids_gk16 requires native Rust BAI "
+            "(search_choose_depth2 and last_depth2_bai_telemetry)"
+        )
+
+
+def _require_native_serial_bai_result(
+    agent, scheduled, folded, full, fallback, stop_code
+) -> str:
+    """Fail closed after native return: never treat missing BAI telemetry as uniform."""
+    reason = _bai_stop_reason_from_code(stop_code)
+    if str(getattr(agent, "search_depth2_allocator", "uniform")) != "serial_top_two_ids_gk16":
+        return reason
+    try:
+        scheduled_i = int(scheduled)
+        folded_i = int(folded)
+        full_i = int(full)
+        fallback_i = int(fallback)
+    except (TypeError, ValueError) as exc:
+        raise ValueError(
+            "serial_top_two_ids_gk16 requires valid native BAI telemetry"
+        ) from exc
+    # Native BAI folds only complete trials into both `folded` and `full`.
+    # Deadline/trial_error may leave folded << scheduled and fallback 0 or 1.
+    if (
+        not reason
+        or scheduled_i < 0
+        or folded_i < 0
+        or full_i < 0
+        or fallback_i < 0
+        or folded_i != full_i
+        or folded_i > scheduled_i
+        or fallback_i > scheduled_i - folded_i
+    ):
+        raise ValueError(
+            "serial_top_two_ids_gk16 requires valid native BAI telemetry "
+            f"(stop_reason={reason!r}, scheduled={scheduled_i}, folded={folded_i}, "
+            f"full={full_i}, fallback={fallback_i})"
+        )
+    return reason
+
+
 def native_search_choose_depth2(
     view: PublicView,
     agent,
@@ -953,6 +1029,7 @@ def native_search_choose_depth2(
 
     import scrabble_native
 
+    _require_native_serial_bai(agent, scrabble_native)
     if not trie_ensured:
         _ensure_trie(view.lexicon)
     unseen = [(letter, int(count)) for letter, count in view.unseen.items()]
@@ -1047,7 +1124,10 @@ def native_search_choose_depth2(
             bool(getattr(agent, "diagnostic_response_cache_probe", False)),
             bool(getattr(agent, "search_cached_equity_rank_keys", True)),
             bool(getattr(agent, "decision_trace", False)),
+            bool(getattr(agent, "search_native_partial_opponent_rack", False)),
             bool(getattr(agent, "search_depth2_symmetric_root_support", False)),
+            bool(getattr(agent, "search_depth2_parallel_inner_movegen", False)),
+            getattr(agent, "diagnostic_fixed_root_keys", None),
         )
     )
     native_search_call_ms = (time.perf_counter() - native_call_started) * 1000.0
@@ -1058,6 +1138,14 @@ def native_search_choose_depth2(
     peg1_base_diagnostics, peg1_iterative_tt_diagnostics, peg1_lmr_diagnostics, peg1_aspiration_diagnostics, peg1_pvs_diagnostics, cvar_diagnostics = peg1_preendgame_diagnostics
     cvar_active, cvar_eligible_candidates, cvar_mean_fallback, diagnostic_stage_times = cvar_diagnostics
     cvar_state_band, cvar_lower_active, cvar_upper_active = scrabble_native.last_depth2_cvar_diagnostics()
+    bai_scheduled, bai_folded, bai_full, bai_fallback, bai_stop_code = (0, 0, 0, 0, 0)
+    if hasattr(scrabble_native, "last_depth2_bai_telemetry"):
+        bai_scheduled, bai_folded, bai_full, bai_fallback, bai_stop_code = (
+            scrabble_native.last_depth2_bai_telemetry()
+        )
+    bai_stop_reason = _require_native_serial_bai_result(
+        agent, bai_scheduled, bai_folded, bai_full, bai_fallback, bai_stop_code
+    )
     (
         peg1_preendgame_finalists,
         peg1_preendgame_worlds_completed,
@@ -1236,6 +1324,9 @@ def native_search_choose_depth2(
         stats.rack_point_cv_raw_variance = float(rack_point_cv_raw_variance)
         stats.rack_point_cv_adjusted_variance = float(rack_point_cv_adjusted_variance)
         stats.rack_point_cv_covariance = float(rack_point_cv_covariance)
+        stats.native_partial_opponent_rack_active = bool(
+            getattr(agent, "search_native_partial_opponent_rack", False)
+        )
         stats.antithetic_pair_count = int(antithetic_pair_count)
         stats.antithetic_pair_covariance = float(antithetic_pair_covariance)
         stats.antithetic_pair_correlation = float(antithetic_pair_correlation)
@@ -1289,6 +1380,11 @@ def native_search_choose_depth2(
         stats.peg1_pvs_researches = int(peg1_pvs_researches)
         stats.depth2_trials_full = int(trials_full)
         stats.depth2_trials_fallback_depth1 = int(trials_fallback)
+        stats.bai_samples_scheduled = int(bai_scheduled)
+        stats.bai_samples_folded = int(bai_folded)
+        stats.bai_trials_full = int(bai_full)
+        stats.bai_trials_fallback = int(bai_fallback)
+        stats.bai_stop_reason = bai_stop_reason
         stats.depth2_equity_gated = bool(equity_gated)
         stats.diagnostic_movegen_ms = float(diagnostic_movegen_ms)
         stats.diagnostic_ranking_ms = float(diagnostic_ranking_ms)
@@ -1348,6 +1444,11 @@ def native_search_choose_depth2(
         agent.last_stats.root_movegen_interrupted = bool(root_movegen_interrupted)
         agent.last_stats.depth2_trials_full = int(trials_full)
         agent.last_stats.depth2_trials_fallback_depth1 = int(trials_fallback)
+        agent.last_stats.bai_samples_scheduled = int(bai_scheduled)
+        agent.last_stats.bai_samples_folded = int(bai_folded)
+        agent.last_stats.bai_trials_full = int(bai_full)
+        agent.last_stats.bai_trials_fallback = int(bai_fallback)
+        agent.last_stats.bai_stop_reason = bai_stop_reason
         agent.last_stats.depth2_equity_gated = bool(equity_gated)
         agent.last_stats.diagnostic_movegen_ms = float(diagnostic_movegen_ms)
         agent.last_stats.diagnostic_ranking_ms = float(diagnostic_ranking_ms)
@@ -1365,6 +1466,9 @@ def native_search_choose_depth2(
         agent.last_stats.rave_shared_samples = int(rave_shared_samples)
         agent.last_stats.rave_mean_abs_adjustment = float(rave_mean_abs_adjustment)
         agent.last_stats.parallel_worker_jobs = [int(value) for value in parallel_worker_jobs]
+        agent.last_stats.native_partial_opponent_rack_active = bool(
+            getattr(agent, "search_native_partial_opponent_rack", False)
+        )
         agent.last_stats.antithetic_pair_count = int(antithetic_pair_count)
         agent.last_stats.antithetic_pair_covariance = float(antithetic_pair_covariance)
         agent.last_stats.antithetic_pair_correlation = float(antithetic_pair_correlation)
@@ -1558,6 +1662,65 @@ def native_solve_exact_bounded(
     )
     move = pass_move() if is_pass or play_raw is None else scored_tuple_to_move(play_raw)
     return EndgameResult(score_diff=score_diff, move=move, nodes=nodes, exact=complete), complete, elapsed_ms
+
+
+def native_solve_endgame_outcome_bounded(
+    game, *, time_budget_ms: int, root_player: int | None = None,
+    max_rack_tiles: int = 10,
+):
+    """Bounded win/draw/loss proof; incomplete results retain a legal fallback."""
+    import scrabble_native
+
+    from .moves import pass_move
+
+    _ensure_trie(game.lexicon)
+    rng_state = _normalize_rng_state(game.to_dict()["rng_state"])
+    category, nodes, play_raw, is_pass, complete, elapsed_ms = (
+        scrabble_native.solve_endgame_outcome_bounded(
+            game.endgame_mode,
+            game.turn,
+            (game.scores[0], game.scores[1]),
+            game.consecutive_zeros,
+            game.over,
+            [tile.token() for tile in game.racks[0]],
+            [tile.token() for tile in game.racks[1]],
+            [tile.token() for tile in game.bag],
+            pack_board_cells(game.board),
+            rng_state,
+            max(0, int(time_budget_ms)),
+            game.end_reason,
+            root_player,
+            max_rack_tiles,
+        )
+    )
+    move = pass_move() if is_pass or play_raw is None else scored_tuple_to_move(play_raw)
+    return category, move, bool(complete), int(nodes), float(elapsed_ms)
+
+
+def native_prove_endgame_outcome_bounded(
+    game, *, root_player: int, time_budget_ms: int, max_rack_tiles: int = 10,
+):
+    """Prove W/D/L for a fixed game state without selecting a move."""
+    import scrabble_native
+
+    _ensure_trie(game.lexicon)
+    rng_state = _normalize_rng_state(game.to_dict()["rng_state"])
+    return scrabble_native.prove_endgame_outcome_bounded(
+        game.endgame_mode,
+        game.turn,
+        (game.scores[0], game.scores[1]),
+        game.consecutive_zeros,
+        game.over,
+        [tile.token() for tile in game.racks[0]],
+        [tile.token() for tile in game.racks[1]],
+        [tile.token() for tile in game.bag],
+        pack_board_cells(game.board),
+        rng_state,
+        max(0, int(time_budget_ms)),
+        game.end_reason,
+        root_player,
+        max_rack_tiles,
+    )
 
 
 def native_solve_exact_bounded_diagnostic(

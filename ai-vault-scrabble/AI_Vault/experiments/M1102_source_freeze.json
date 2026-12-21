@@ -1,0 +1,101 @@
+{
+  "clusters": 60,
+  "experiment_id": "M1102",
+  "games": 120,
+  "local_lexicon_sha256": "fe303b9bee29cfe56415913e8c16bdc7c457631297bb1b74d242b16461dd540b",
+  "policy_assignments": {
+    "0-19": "C-G",
+    "20-39": "C-D",
+    "40-59": "G-D"
+  },
+  "preregistration_sha256": "7ce848a357976f530d1c18c6922198b04fa4958537c78e74b7ed1f7eacfa1ea7",
+  "seed_start": 110200001,
+  "source_files": {
+    "ai-vault-scrabble/AI_Vault/experiments/M1102_local_outcome_value_preregistration.md": {
+      "bytes": 6056,
+      "sha256": "7ce848a357976f530d1c18c6922198b04fa4958537c78e74b7ed1f7eacfa1ea7"
+    },
+    "ai-vault-scrabble/AI_Vault/experiments/M1102_preflight.json": {
+      "bytes": 539,
+      "sha256": "2d600c151996e2b0fa7f57a72d8c588125d2aae657327cf34313cc006ef31133"
+    },
+    "mitsake/.venv/Lib/site-packages/scrabble_native/__init__.py": {
+      "bytes": 143,
+      "sha256": "b9fe3702d508f4551ff983392c5d74e5e56395e80146a298f8a1a149d9f2038b"
+    },
+    "mitsake/lexicons/nwl23.txt": {
+      "bytes": 2476609,
+      "sha256": "fe303b9bee29cfe56415913e8c16bdc7c457631297bb1b74d242b16461dd540b"
+    },
+    "mitsake/pyproject.toml": {
+      "bytes": 580,
+      "sha256": "41c6379f3d16585bc0181850ed36b9b39c160251e55464debffe360973da23c9"
+    },
+    "mitsake/scrabble_engine/agents.py": {
+      "bytes": 188886,
+      "sha256": "5df549137adc2ad76d895bbea4863a339197fbcbeeab3ff75105b6b3d7594ba2"
+    },
+    "mitsake/scrabble_engine/board.py": {
+      "bytes": 3785,
+      "sha256": "418dbf7b346bc37321d3b7d883c233fb1f8f5961874b16e3bc5844b625630d5b"
+    },
+    "mitsake/scrabble_engine/evaluate.py": {
+      "bytes": 4402,
+      "sha256": "a43993c80ebe04652993b3ee33555066c2f0a1d1f82bd2945f9de5670f0795a4"
+    },
+    "mitsake/scrabble_engine/game.py": {
+      "bytes": 17784,
+      "sha256": "a003d5b3c5a908b54d5e2861a7a98cd5c2ca84402598538323b4108c7824721d"
+    },
+    "mitsake/scrabble_engine/lexicon.py": {
+      "bytes": 5520,
+      "sha256": "2c7366125387af1aee779e4f392153e4126d158a0a2b90a1cbce62020082d0e0"
+    },
+    "mitsake/scrabble_engine/m692_public_data.py": {
+      "bytes": 5657,
+      "sha256": "cdd1785089e26cd8bdaf9d0baf940fffd5d874149d4733fb11d498a0cd78d0d5"
+    },
+    "mitsake/scrabble_engine/moves.py": {
+      "bytes": 15557,
+      "sha256": "8306a58d39e1cc090d46ddec0078e81c67e4e233ec37ac188a3574d8579f5a22"
+    },
+    "mitsake/scrabble_engine/native_bridge.py": {
+      "bytes": 86535,
+      "sha256": "6362e434d658408e8fff9784ff0e433ae4efa4f818c899171f1f3e2a8fce0503"
+    },
+    "mitsake/scrabble_native/src/lib.rs": {
+      "bytes": 160099,
+      "sha256": "2b7560f78ae037a84f32ab7a0d8b4aa73b168450557b6f2f195c586ffd70e6e8"
+    },
+    "mitsake/scrabble_native/src/search.rs": {
+      "bytes": 528234,
+      "sha256": "14543808b48e79eecebba8e64c2720f7d7fa2a76d3a304fc22ae554bd8a5201f"
+    },
+    "mitsake/scripts/m1102_counterfactual_eval.py": {
+      "bytes": 21380,
+      "sha256": "394de3b3147be4bb7121a8c872547842fd23bc68182e925f743a63c7448dbcd8"
+    },
+    "mitsake/scripts/m1102_local_outcome_selfplay.py": {
+      "bytes": 12733,
+      "sha256": "1c3387105b3b8d0e5709ea0a254a8909d87682d731bb74aae7929b5ca971a673"
+    },
+    "mitsake/scripts/m1102_local_outcome_train.py": {
+      "bytes": 18751,
+      "sha256": "112164c23d11fe8a1d039bbea58780e47af27c4864911aa27aff326ea0914dd1"
+    },
+    "mitsake/scripts/m657_dataset.py": {
+      "bytes": 27868,
+      "sha256": "7a0fe5ace1a82ad92d37ec3c7e896e817e735f86e9a07aafc2aaf8977aa00b03"
+    },
+    "mitsake/scripts/m659_cpu_feasibility.py": {
+      "bytes": 13586,
+      "sha256": "50b05a302b1444658312bbc9a77a9401f37c06a693b08efe6390ace60fa66bcb"
+    }
+  },
+  "status": "FROZEN_BEFORE_SELFPLAY",
+  "within_pair_split": {
+    "0-9": "training",
+    "10-14": "validation",
+    "15-19": "test"
+  }
+}

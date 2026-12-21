@@ -105,6 +105,27 @@ def test_samples_legal_vs_oracle():
         assert len(sampled) == 4
 
 
+def test_partial_rack_draw_has_multiset_law_and_boundaries():
+    from collections import Counter
+
+    unseen = {"A": 2, "B": 1, "?": 1}
+    draws = Counter()
+    rng = random.Random(974)
+    for _ in range(6000):
+        rack = sample_opponent_rack(unseen, 2, rng)
+        assert multiset_legal_sample(unseen, rack)
+        draws[tuple(sorted("?" if tile.is_blank else tile.letter for tile in rack))] += 1
+    expected = {("A", "A"): 1, ("A", "B"): 2, ("?", "A"): 2, ("?", "B"): 1}
+    for rack, multiplicity in expected.items():
+        assert abs(draws[rack] / 6000 - multiplicity / 6) < 0.03
+    assert len(draws) == len(expected)
+    assert sample_opponent_rack(unseen, 0, rng) == []
+    with pytest.raises(ValueError):
+        sample_opponent_rack(unseen, 5, rng)
+    with pytest.raises(ValueError):
+        sample_opponent_rack(unseen, -1, rng)
+
+
 def test_reorder_candidates_same_isolated_samples():
     from scrabble_engine.lexicon import default_lexicon_path, get_cached_lexicon
     from scrabble_engine.search_benchmark import build_after_one_greedy_opening

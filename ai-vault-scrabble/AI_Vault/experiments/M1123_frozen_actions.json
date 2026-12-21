@@ -1,0 +1,4965 @@
+{
+  "experiment": "M1123",
+  "status": "ACTIONS_FROZEN_BEFORE_HOLDOUT",
+  "preregistration_sha256": "b6297de4bc547aaca918d6230bd3bfeb88dbb8e078ebe556e5c3401917e5f356",
+  "source_hashes": {
+    "mitsake\\scrabble_engine\\agents.py": "026a31b2e7afbb53fafaffd26171ebc18e0b963df2635db45c500fe9f8abd0a5",
+    "mitsake\\scrabble_engine\\native_bridge.py": "f426794ddd417f3114ecf293fc63ed519a2c86e6d3b9927e32a47fa2104d0f70",
+    "mitsake\\scrabble_native\\src\\search.rs": "6be80b6c3b7f3fca8093460300ac5fa861b8ffc7e84188a41e037f74222a7857",
+    "mitsake\\scrabble_native\\src\\lib.rs": "6b264ed2985aa7855254a15ed0c7f2567c8a85a133dc4c0cf4bb207e8751cfb9",
+    "mitsake\\.venv\\Lib\\site-packages\\scrabble_native\\__init__.py": "b9fe3702d508f4551ff983392c5d74e5e56395e80146a298f8a1a149d9f2038b",
+    "mitsake\\lexicons\\nwl23.txt": "fe303b9bee29cfe56415913e8c16bdc7c457631297bb1b74d242b16461dd540b",
+    "ai-vault-scrabble\\AI_Vault\\experiments\\M1099_turn_progress.jsonl": "fa296ef609bfabb1f5f5002450e2030a756ac538fbef2af4607bede0811655fa",
+    "ai-vault-scrabble\\AI_Vault\\experiments\\M1099_panel_summary.json": "a340b6913c8a55171b80f767bdde6209f66403cb799b6071435d1ddabcc9d6bc"
+  },
+  "search_trials_per_root": 4,
+  "candidate_root_count": 6,
+  "selected": [
+    {
+      "source": "M1099_SIMMING",
+      "seed": 20301829,
+      "game_index": 0,
+      "own_index": 0,
+      "result": "L",
+      "spread": 0,
+      "lead": 0,
+      "bag_count": 86,
+      "cluster_ordinal": 0,
+      "view": {
+        "bag_count": 86,
+        "board": [
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        ],
+        "consecutive_zeros": 0,
+        "endgame_mode": "wespa_double",
+        "opponent_rack_size": 7,
+        "player": 0,
+        "rack": [
+          "A",
+          "A",
+          "A",
+          "I",
+          "O",
+          "T",
+          "W"
+        ],
+        "scores": [
+          0,
+          0
+        ],
+        "unseen": {
+          "?": 2,
+          "A": 6,
+          "B": 2,
+          "C": 2,
+          "D": 4,
+          "E": 12,
+          "F": 2,
+          "G": 3,
+          "H": 2,
+          "I": 8,
+          "J": 1,
+          "K": 1,
+          "L": 4,
+          "M": 2,
+          "N": 6,
+          "O": 7,
+          "P": 2,
+          "Q": 1,
+          "R": 6,
+          "S": 4,
+          "T": 5,
+          "U": 4,
+          "V": 2,
+          "W": 1,
+          "X": 1,
+          "Y": 2,
+          "Z": 1
+        }
+      },
+      "source_trace": "M1099_turn_progress.jsonl",
+      "source_trace_line_identity": {
+        "seed": 20301829,
+        "game_index": 0,
+        "turn_index": 0,
+        "agent_id": "search"
+      },
+      "candidate_roots": [
+        {
+          "key": [
+            [
+              7,
+              7,
+              "A",
+              false
+            ],
+            [
+              8,
+              7,
+              "W",
+              false
+            ],
+            [
+              9,
+              7,
+              "A",
+              false
+            ],
+            [
+              10,
+              7,
+              "I",
+              false
+            ],
+            [
+              11,
+              7,
+              "T",
+              false
+            ]
+          ],
+          "notation": "H8 AWAIT 18",
+          "score": 18
+        },
+        {
+          "key": [
+            [
+              7,
+              7,
+              "A",
+              false
+            ],
+            [
+              7,
+              8,
+              "W",
+              false
+            ],
+            [
+              7,
+              9,
+              "A",
+              false
+            ],
+            [
+              7,
+              10,
+              "I",
+              false
+            ],
+            [
+              7,
+              11,
+              "T",
+              false
+            ]
+          ],
+          "notation": "8H AWAIT 18",
+          "score": 18
+        },
+        {
+          "key": [
+            [
+              7,
+              3,
+              "A",
+              false
+            ],
+            [
+              7,
+              4,
+              "W",
+              false
+            ],
+            [
+              7,
+              5,
+              "A",
+              false
+            ],
+            [
+              7,
+              6,
+              "I",
+              false
+            ],
+            [
+              7,
+              7,
+              "T",
+              false
+            ]
+          ],
+          "notation": "8D AWAIT 18",
+          "score": 18
+        },
+        {
+          "key": [
+            [
+              3,
+              7,
+              "A",
+              false
+            ],
+            [
+              4,
+              7,
+              "W",
+              false
+            ],
+            [
+              5,
+              7,
+              "A",
+              false
+            ],
+            [
+              6,
+              7,
+              "I",
+              false
+            ],
+            [
+              7,
+              7,
+              "T",
+              false
+            ]
+          ],
+          "notation": "H4 AWAIT 18",
+          "score": 18
+        },
+        {
+          "key": [
+            [
+              7,
+              6,
+              "A",
+              false
+            ],
+            [
+              7,
+              7,
+              "W",
+              false
+            ],
+            [
+              7,
+              8,
+              "A",
+              false
+            ],
+            [
+              7,
+              9,
+              "I",
+              false
+            ],
+            [
+              7,
+              10,
+              "T",
+              false
+            ]
+          ],
+          "notation": "8G AWAIT 16",
+          "score": 16
+        },
+        {
+          "key": [
+            [
+              7,
+              5,
+              "A",
+              false
+            ],
+            [
+              7,
+              6,
+              "W",
+              false
+            ],
+            [
+              7,
+              7,
+              "A",
+              false
+            ],
+            [
+              7,
+              8,
+              "I",
+              false
+            ],
+            [
+              7,
+              9,
+              "T",
+              false
+            ]
+          ],
+          "notation": "8F AWAIT 16",
+          "score": 16
+        }
+      ],
+      "actions": {
+        "independent": {
+          "key": [
+            [
+              7,
+              7,
+              "A",
+              false
+            ],
+            [
+              7,
+              8,
+              "W",
+              false
+            ],
+            [
+              7,
+              9,
+              "A",
+              false
+            ],
+            [
+              7,
+              10,
+              "I",
+              false
+            ],
+            [
+              7,
+              11,
+              "T",
+              false
+            ]
+          ],
+          "notation": "8H AWAIT 18",
+          "score": 18
+        },
+        "common_world": {
+          "key": [
+            [
+              7,
+              7,
+              "A",
+              false
+            ],
+            [
+              8,
+              7,
+              "W",
+              false
+            ],
+            [
+              9,
+              7,
+              "A",
+              false
+            ],
+            [
+              10,
+              7,
+              "I",
+              false
+            ],
+            [
+              11,
+              7,
+              "T",
+              false
+            ]
+          ],
+          "notation": "H8 AWAIT 18",
+          "score": 18
+        }
+      },
+      "search_wall_ms": {
+        "independent": 42.67909983173013,
+        "common_world": 39.70260010100901
+      },
+      "simulations": {
+        "independent": 24,
+        "common_world": 24
+      }
+    },
+    {
+      "source": "M1099_SIMMING",
+      "seed": 20301839,
+      "game_index": 0,
+      "own_index": 0,
+      "result": "L",
+      "spread": 0,
+      "lead": 0,
+      "bag_count": 86,
+      "cluster_ordinal": 1,
+      "view": {
+        "bag_count": 86,
+        "board": [
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        ],
+        "consecutive_zeros": 0,
+        "endgame_mode": "wespa_double",
+        "opponent_rack_size": 7,
+        "player": 0,
+        "rack": [
+          "A",
+          "C",
+          "G",
+          "H",
+          "I",
+          "L",
+          "N"
+        ],
+        "scores": [
+          0,
+          0
+        ],
+        "unseen": {
+          "?": 2,
+          "A": 8,
+          "B": 2,
+          "C": 1,
+          "D": 4,
+          "E": 12,
+          "F": 2,
+          "G": 2,
+          "H": 1,
+          "I": 8,
+          "J": 1,
+          "K": 1,
+          "L": 3,
+          "M": 2,
+          "N": 5,
+          "O": 8,
+          "P": 2,
+          "Q": 1,
+          "R": 6,
+          "S": 4,
+          "T": 6,
+          "U": 4,
+          "V": 2,
+          "W": 2,
+          "X": 1,
+          "Y": 2,
+          "Z": 1
+        }
+      },
+      "source_trace": "M1099_turn_progress.jsonl",
+      "source_trace_line_identity": {
+        "seed": 20301839,
+        "game_index": 0,
+        "turn_index": 0,
+        "agent_id": "search"
+      },
+      "candidate_roots": [
+        {
+          "key": [
+            [
+              7,
+              7,
+              "G",
+              false
+            ],
+            [
+              8,
+              7,
+              "I",
+              false
+            ],
+            [
+              9,
+              7,
+              "N",
+              false
+            ],
+            [
+              10,
+              7,
+              "C",
+              false
+            ],
+            [
+              11,
+              7,
+              "H",
+              false
+            ]
+          ],
+          "notation": "H8 GINCH 30",
+          "score": 30
+        },
+        {
+          "key": [
+            [
+              7,
+              7,
+              "G",
+              false
+            ],
+            [
+              7,
+              8,
+              "I",
+              false
+            ],
+            [
+              7,
+              9,
+              "N",
+              false
+            ],
+            [
+              7,
+              10,
+              "C",
+              false
+            ],
+            [
+              7,
+              11,
+              "H",
+              false
+            ]
+          ],
+          "notation": "8H GINCH 30",
+          "score": 30
+        },
+        {
+          "key": [
+            [
+              7,
+              2,
+              "A",
+              false
+            ],
+            [
+              7,
+              3,
+              "C",
+              false
+            ],
+            [
+              7,
+              4,
+              "H",
+              false
+            ],
+            [
+              7,
+              5,
+              "I",
+              false
+            ],
+            [
+              7,
+              6,
+              "N",
+              false
+            ],
+            [
+              7,
+              7,
+              "G",
+              false
+            ]
+          ],
+          "notation": "8C ACHING 30",
+          "score": 30
+        },
+        {
+          "key": [
+            [
+              2,
+              7,
+              "A",
+              false
+            ],
+            [
+              3,
+              7,
+              "C",
+              false
+            ],
+            [
+              4,
+              7,
+              "H",
+              false
+            ],
+            [
+              5,
+              7,
+              "I",
+              false
+            ],
+            [
+              6,
+              7,
+              "N",
+              false
+            ],
+            [
+              7,
+              7,
+              "G",
+              false
+            ]
+          ],
+          "notation": "H3 ACHING 30",
+          "score": 30
+        },
+        {
+          "key": [
+            [
+              7,
+              3,
+              "C",
+              false
+            ],
+            [
+              7,
+              4,
+              "H",
+              false
+            ],
+            [
+              7,
+              5,
+              "I",
+              false
+            ],
+            [
+              7,
+              6,
+              "N",
+              false
+            ],
+            [
+              7,
+              7,
+              "G",
+              false
+            ]
+          ],
+          "notation": "8D CHING 28",
+          "score": 28
+        },
+        {
+          "key": [
+            [
+              3,
+              7,
+              "C",
+              false
+            ],
+            [
+              4,
+              7,
+              "H",
+              false
+            ],
+            [
+              5,
+              7,
+              "I",
+              false
+            ],
+            [
+              6,
+              7,
+              "N",
+              false
+            ],
+            [
+              7,
+              7,
+              "G",
+              false
+            ]
+          ],
+          "notation": "H4 CHING 28",
+          "score": 28
+        }
+      ],
+      "actions": {
+        "independent": {
+          "key": [
+            [
+              7,
+              7,
+              "G",
+              false
+            ],
+            [
+              7,
+              8,
+              "I",
+              false
+            ],
+            [
+              7,
+              9,
+              "N",
+              false
+            ],
+            [
+              7,
+              10,
+              "C",
+              false
+            ],
+            [
+              7,
+              11,
+              "H",
+              false
+            ]
+          ],
+          "notation": "8H GINCH 30",
+          "score": 30
+        },
+        "common_world": {
+          "key": [
+            [
+              7,
+              7,
+              "G",
+              false
+            ],
+            [
+              8,
+              7,
+              "I",
+              false
+            ],
+            [
+              9,
+              7,
+              "N",
+              false
+            ],
+            [
+              10,
+              7,
+              "C",
+              false
+            ],
+            [
+              11,
+              7,
+              "H",
+              false
+            ]
+          ],
+          "notation": "H8 GINCH 30",
+          "score": 30
+        }
+      },
+      "search_wall_ms": {
+        "independent": 57.0231000892818,
+        "common_world": 128.5069000441581
+      },
+      "simulations": {
+        "independent": 24,
+        "common_world": 24
+      }
+    },
+    {
+      "source": "M1099_SIMMING",
+      "seed": 20301841,
+      "game_index": 0,
+      "own_index": 0,
+      "result": "L",
+      "spread": 0,
+      "lead": 0,
+      "bag_count": 86,
+      "cluster_ordinal": 2,
+      "view": {
+        "bag_count": 86,
+        "board": [
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        ],
+        "consecutive_zeros": 0,
+        "endgame_mode": "wespa_double",
+        "opponent_rack_size": 7,
+        "player": 0,
+        "rack": [
+          "?",
+          "E",
+          "H",
+          "N",
+          "R",
+          "S",
+          "T"
+        ],
+        "scores": [
+          0,
+          0
+        ],
+        "unseen": {
+          "?": 1,
+          "A": 9,
+          "B": 2,
+          "C": 2,
+          "D": 4,
+          "E": 11,
+          "F": 2,
+          "G": 3,
+          "H": 1,
+          "I": 9,
+          "J": 1,
+          "K": 1,
+          "L": 4,
+          "M": 2,
+          "N": 5,
+          "O": 8,
+          "P": 2,
+          "Q": 1,
+          "R": 5,
+          "S": 3,
+          "T": 5,
+          "U": 4,
+          "V": 2,
+          "W": 2,
+          "X": 1,
+          "Y": 2,
+          "Z": 1
+        }
+      },
+      "source_trace": "M1099_turn_progress.jsonl",
+      "source_trace_line_identity": {
+        "seed": 20301841,
+        "game_index": 0,
+        "turn_index": 0,
+        "agent_id": "search"
+      },
+      "candidate_roots": [
+        {
+          "key": [
+            [
+              7,
+              2,
+              "T",
+              false
+            ],
+            [
+              7,
+              3,
+              "H",
+              false
+            ],
+            [
+              7,
+              4,
+              "R",
+              false
+            ],
+            [
+              7,
+              5,
+              "O",
+              true
+            ],
+            [
+              7,
+              6,
+              "N",
+              false
+            ],
+            [
+              7,
+              7,
+              "E",
+              false
+            ],
+            [
+              7,
+              8,
+              "S",
+              false
+            ]
+          ],
+          "notation": "8C THRoNES 76",
+          "score": 76
+        },
+        {
+          "key": [
+            [
+              2,
+              7,
+              "T",
+              false
+            ],
+            [
+              3,
+              7,
+              "H",
+              false
+            ],
+            [
+              4,
+              7,
+              "R",
+              false
+            ],
+            [
+              5,
+              7,
+              "O",
+              true
+            ],
+            [
+              6,
+              7,
+              "N",
+              false
+            ],
+            [
+              7,
+              7,
+              "E",
+              false
+            ],
+            [
+              8,
+              7,
+              "S",
+              false
+            ]
+          ],
+          "notation": "H3 THRoNES 76",
+          "score": 76
+        },
+        {
+          "key": [
+            [
+              7,
+              2,
+              "T",
+              false
+            ],
+            [
+              7,
+              3,
+              "H",
+              false
+            ],
+            [
+              7,
+              4,
+              "E",
+              false
+            ],
+            [
+              7,
+              5,
+              "N",
+              false
+            ],
+            [
+              7,
+              6,
+              "A",
+              true
+            ],
+            [
+              7,
+              7,
+              "R",
+              false
+            ],
+            [
+              7,
+              8,
+              "S",
+              false
+            ]
+          ],
+          "notation": "8C THENaRS 76",
+          "score": 76
+        },
+        {
+          "key": [
+            [
+              2,
+              7,
+              "T",
+              false
+            ],
+            [
+              3,
+              7,
+              "H",
+              false
+            ],
+            [
+              4,
+              7,
+              "E",
+              false
+            ],
+            [
+              5,
+              7,
+              "N",
+              false
+            ],
+            [
+              6,
+              7,
+              "A",
+              true
+            ],
+            [
+              7,
+              7,
+              "R",
+              false
+            ],
+            [
+              8,
+              7,
+              "S",
+              false
+            ]
+          ],
+          "notation": "H3 THENaRS 76",
+          "score": 76
+        },
+        {
+          "key": [
+            [
+              7,
+              2,
+              "S",
+              false
+            ],
+            [
+              7,
+              3,
+              "H",
+              false
+            ],
+            [
+              7,
+              4,
+              "U",
+              true
+            ],
+            [
+              7,
+              5,
+              "N",
+              false
+            ],
+            [
+              7,
+              6,
+              "T",
+              false
+            ],
+            [
+              7,
+              7,
+              "E",
+              false
+            ],
+            [
+              7,
+              8,
+              "R",
+              false
+            ]
+          ],
+          "notation": "8C SHuNTER 76",
+          "score": 76
+        },
+        {
+          "key": [
+            [
+              2,
+              7,
+              "S",
+              false
+            ],
+            [
+              3,
+              7,
+              "H",
+              false
+            ],
+            [
+              4,
+              7,
+              "U",
+              true
+            ],
+            [
+              5,
+              7,
+              "N",
+              false
+            ],
+            [
+              6,
+              7,
+              "T",
+              false
+            ],
+            [
+              7,
+              7,
+              "E",
+              false
+            ],
+            [
+              8,
+              7,
+              "R",
+              false
+            ]
+          ],
+          "notation": "H3 SHuNTER 76",
+          "score": 76
+        }
+      ],
+      "actions": {
+        "independent": {
+          "key": [
+            [
+              7,
+              2,
+              "T",
+              false
+            ],
+            [
+              7,
+              3,
+              "H",
+              false
+            ],
+            [
+              7,
+              4,
+              "E",
+              false
+            ],
+            [
+              7,
+              5,
+              "N",
+              false
+            ],
+            [
+              7,
+              6,
+              "A",
+              true
+            ],
+            [
+              7,
+              7,
+              "R",
+              false
+            ],
+            [
+              7,
+              8,
+              "S",
+              false
+            ]
+          ],
+          "notation": "8C THENaRS 76",
+          "score": 76
+        },
+        "common_world": {
+          "key": [
+            [
+              7,
+              2,
+              "T",
+              false
+            ],
+            [
+              7,
+              3,
+              "H",
+              false
+            ],
+            [
+              7,
+              4,
+              "R",
+              false
+            ],
+            [
+              7,
+              5,
+              "O",
+              true
+            ],
+            [
+              7,
+              6,
+              "N",
+              false
+            ],
+            [
+              7,
+              7,
+              "E",
+              false
+            ],
+            [
+              7,
+              8,
+              "S",
+              false
+            ]
+          ],
+          "notation": "8C THRoNES 76",
+          "score": 76
+        }
+      },
+      "search_wall_ms": {
+        "independent": 108.71460009366274,
+        "common_world": 84.71349999308586
+      },
+      "simulations": {
+        "independent": 24,
+        "common_world": 24
+      }
+    },
+    {
+      "source": "M1099_SIMMING",
+      "seed": 20301842,
+      "game_index": 1,
+      "own_index": 1,
+      "result": "L",
+      "spread": -16,
+      "lead": -16,
+      "bag_count": 81,
+      "cluster_ordinal": 3,
+      "view": {
+        "bag_count": 81,
+        "board": [
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            "G",
+            "L",
+            "U",
+            "T",
+            "E",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        ],
+        "consecutive_zeros": 0,
+        "endgame_mode": "wespa_double",
+        "opponent_rack_size": 7,
+        "player": 1,
+        "rack": [
+          "D",
+          "E",
+          "E",
+          "G",
+          "N",
+          "T",
+          "W"
+        ],
+        "scores": [
+          16,
+          0
+        ],
+        "unseen": {
+          "?": 2,
+          "A": 9,
+          "B": 2,
+          "C": 2,
+          "D": 3,
+          "E": 9,
+          "F": 2,
+          "G": 1,
+          "H": 2,
+          "I": 9,
+          "J": 1,
+          "K": 1,
+          "L": 3,
+          "M": 2,
+          "N": 5,
+          "O": 8,
+          "P": 2,
+          "Q": 1,
+          "R": 6,
+          "S": 4,
+          "T": 4,
+          "U": 3,
+          "V": 2,
+          "W": 1,
+          "X": 1,
+          "Y": 2,
+          "Z": 1
+        }
+      },
+      "source_trace": "M1099_turn_progress.jsonl",
+      "source_trace_line_identity": {
+        "seed": 20301842,
+        "game_index": 1,
+        "turn_index": 1,
+        "agent_id": "search"
+      },
+      "candidate_roots": [
+        {
+          "key": [
+            [
+              8,
+              5,
+              "T",
+              false
+            ],
+            [
+              8,
+              6,
+              "E",
+              false
+            ],
+            [
+              8,
+              7,
+              "W",
+              false
+            ],
+            [
+              8,
+              8,
+              "E",
+              false
+            ],
+            [
+              8,
+              9,
+              "D",
+              false
+            ]
+          ],
+          "notation": "9F TEWED 21",
+          "score": 21
+        },
+        {
+          "key": [
+            [
+              8,
+              5,
+              "T",
+              false
+            ],
+            [
+              8,
+              6,
+              "E",
+              false
+            ],
+            [
+              8,
+              7,
+              "W",
+              false
+            ]
+          ],
+          "notation": "9F TEW 17",
+          "score": 17
+        },
+        {
+          "key": [
+            [
+              4,
+              4,
+              "D",
+              false
+            ],
+            [
+              5,
+              4,
+              "W",
+              false
+            ],
+            [
+              6,
+              4,
+              "E",
+              false
+            ],
+            [
+              8,
+              4,
+              "T",
+              false
+            ]
+          ],
+          "notation": "E5 DWELT 18",
+          "score": 18
+        },
+        {
+          "key": [
+            [
+              5,
+              4,
+              "W",
+              false
+            ],
+            [
+              6,
+              4,
+              "E",
+              false
+            ],
+            [
+              8,
+              4,
+              "T",
+              false
+            ],
+            [
+              9,
+              4,
+              "E",
+              false
+            ],
+            [
+              10,
+              4,
+              "D",
+              false
+            ]
+          ],
+          "notation": "E6 WELTED 20",
+          "score": 20
+        },
+        {
+          "key": [
+            [
+              8,
+              5,
+              "N",
+              false
+            ],
+            [
+              8,
+              6,
+              "E",
+              false
+            ],
+            [
+              8,
+              7,
+              "W",
+              false
+            ],
+            [
+              8,
+              8,
+              "T",
+              false
+            ]
+          ],
+          "notation": "9F NEWT 19",
+          "score": 19
+        },
+        {
+          "key": [
+            [
+              6,
+              5,
+              "N",
+              false
+            ],
+            [
+              6,
+              6,
+              "E",
+              false
+            ],
+            [
+              6,
+              7,
+              "W",
+              false
+            ],
+            [
+              6,
+              8,
+              "T",
+              false
+            ]
+          ],
+          "notation": "7F NEWT 19",
+          "score": 19
+        }
+      ],
+      "actions": {
+        "independent": {
+          "key": [
+            [
+              8,
+              5,
+              "T",
+              false
+            ],
+            [
+              8,
+              6,
+              "E",
+              false
+            ],
+            [
+              8,
+              7,
+              "W",
+              false
+            ],
+            [
+              8,
+              8,
+              "E",
+              false
+            ],
+            [
+              8,
+              9,
+              "D",
+              false
+            ]
+          ],
+          "notation": "9F TEWED 21",
+          "score": 21
+        },
+        "common_world": {
+          "key": [
+            [
+              8,
+              5,
+              "T",
+              false
+            ],
+            [
+              8,
+              6,
+              "E",
+              false
+            ],
+            [
+              8,
+              7,
+              "W",
+              false
+            ],
+            [
+              8,
+              8,
+              "E",
+              false
+            ],
+            [
+              8,
+              9,
+              "D",
+              false
+            ]
+          ],
+          "notation": "9F TEWED 21",
+          "score": 21
+        }
+      },
+      "search_wall_ms": {
+        "independent": 58.379000052809715,
+        "common_world": 94.89599987864494
+      },
+      "simulations": {
+        "independent": 24,
+        "common_world": 24
+      }
+    },
+    {
+      "source": "M1099_SIMMING",
+      "seed": 20301828,
+      "game_index": 1,
+      "own_index": 1,
+      "result": "W",
+      "spread": -16,
+      "lead": -16,
+      "bag_count": 83,
+      "cluster_ordinal": 4,
+      "view": {
+        "bag_count": 83,
+        "board": [
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            "M",
+            "A",
+            "Y",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        ],
+        "consecutive_zeros": 0,
+        "endgame_mode": "wespa_double",
+        "opponent_rack_size": 7,
+        "player": 1,
+        "rack": [
+          "C",
+          "F",
+          "G",
+          "N",
+          "R",
+          "R",
+          "T"
+        ],
+        "scores": [
+          16,
+          0
+        ],
+        "unseen": {
+          "?": 2,
+          "A": 8,
+          "B": 2,
+          "C": 1,
+          "D": 4,
+          "E": 12,
+          "F": 1,
+          "G": 2,
+          "H": 2,
+          "I": 9,
+          "J": 1,
+          "K": 1,
+          "L": 4,
+          "M": 1,
+          "N": 5,
+          "O": 8,
+          "P": 2,
+          "Q": 1,
+          "R": 4,
+          "S": 4,
+          "T": 5,
+          "U": 4,
+          "V": 2,
+          "W": 2,
+          "X": 1,
+          "Y": 1,
+          "Z": 1
+        }
+      },
+      "source_trace": "M1099_turn_progress.jsonl",
+      "source_trace_line_identity": {
+        "seed": 20301828,
+        "game_index": 1,
+        "turn_index": 1,
+        "agent_id": "search"
+      },
+      "candidate_roots": [
+        {
+          "key": [
+            [
+              5,
+              6,
+              "C",
+              false
+            ],
+            [
+              6,
+              6,
+              "R",
+              false
+            ],
+            [
+              8,
+              6,
+              "F",
+              false
+            ],
+            [
+              9,
+              6,
+              "T",
+              false
+            ]
+          ],
+          "notation": "G6 CRAFT 15",
+          "score": 15
+        },
+        {
+          "key": [
+            [
+              5,
+              6,
+              "G",
+              false
+            ],
+            [
+              6,
+              6,
+              "R",
+              false
+            ],
+            [
+              8,
+              6,
+              "F",
+              false
+            ],
+            [
+              9,
+              6,
+              "T",
+              false
+            ]
+          ],
+          "notation": "G6 GRAFT 14",
+          "score": 14
+        },
+        {
+          "key": [
+            [
+              5,
+              6,
+              "F",
+              false
+            ],
+            [
+              6,
+              6,
+              "R",
+              false
+            ],
+            [
+              8,
+              6,
+              "G",
+              false
+            ]
+          ],
+          "notation": "G6 FRAG 11",
+          "score": 11
+        },
+        {
+          "key": [
+            [
+              5,
+              6,
+              "F",
+              false
+            ],
+            [
+              6,
+              6,
+              "R",
+              false
+            ],
+            [
+              8,
+              6,
+              "N",
+              false
+            ],
+            [
+              9,
+              6,
+              "C",
+              false
+            ]
+          ],
+          "notation": "G6 FRANC 12",
+          "score": 12
+        },
+        {
+          "key": [
+            [
+              6,
+              6,
+              "R",
+              false
+            ],
+            [
+              8,
+              6,
+              "F",
+              false
+            ],
+            [
+              9,
+              6,
+              "T",
+              false
+            ]
+          ],
+          "notation": "G7 RAFT 12",
+          "score": 12
+        },
+        {
+          "key": [
+            [
+              6,
+              6,
+              "F",
+              false
+            ],
+            [
+              8,
+              6,
+              "R",
+              false
+            ],
+            [
+              9,
+              6,
+              "T",
+              false
+            ]
+          ],
+          "notation": "G7 FART 12",
+          "score": 12
+        }
+      ],
+      "actions": {
+        "independent": {
+          "key": [
+            [
+              5,
+              6,
+              "C",
+              false
+            ],
+            [
+              6,
+              6,
+              "R",
+              false
+            ],
+            [
+              8,
+              6,
+              "F",
+              false
+            ],
+            [
+              9,
+              6,
+              "T",
+              false
+            ]
+          ],
+          "notation": "G6 CRAFT 15",
+          "score": 15
+        },
+        "common_world": {
+          "key": [
+            [
+              5,
+              6,
+              "C",
+              false
+            ],
+            [
+              6,
+              6,
+              "R",
+              false
+            ],
+            [
+              8,
+              6,
+              "F",
+              false
+            ],
+            [
+              9,
+              6,
+              "T",
+              false
+            ]
+          ],
+          "notation": "G6 CRAFT 15",
+          "score": 15
+        }
+      },
+      "search_wall_ms": {
+        "independent": 72.24550005048513,
+        "common_world": 112.59569996036589
+      },
+      "simulations": {
+        "independent": 24,
+        "common_world": 24
+      }
+    },
+    {
+      "source": "M1099_SIMMING",
+      "seed": 20301830,
+      "game_index": 0,
+      "own_index": 0,
+      "result": "W",
+      "spread": 0,
+      "lead": 0,
+      "bag_count": 86,
+      "cluster_ordinal": 5,
+      "view": {
+        "bag_count": 86,
+        "board": [
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        ],
+        "consecutive_zeros": 0,
+        "endgame_mode": "wespa_double",
+        "opponent_rack_size": 7,
+        "player": 0,
+        "rack": [
+          "E",
+          "L",
+          "P",
+          "R",
+          "S",
+          "T",
+          "Y"
+        ],
+        "scores": [
+          0,
+          0
+        ],
+        "unseen": {
+          "?": 2,
+          "A": 9,
+          "B": 2,
+          "C": 2,
+          "D": 4,
+          "E": 11,
+          "F": 2,
+          "G": 3,
+          "H": 2,
+          "I": 9,
+          "J": 1,
+          "K": 1,
+          "L": 3,
+          "M": 2,
+          "N": 6,
+          "O": 8,
+          "P": 1,
+          "Q": 1,
+          "R": 5,
+          "S": 3,
+          "T": 5,
+          "U": 4,
+          "V": 2,
+          "W": 2,
+          "X": 1,
+          "Y": 1,
+          "Z": 1
+        }
+      },
+      "source_trace": "M1099_turn_progress.jsonl",
+      "source_trace_line_identity": {
+        "seed": 20301830,
+        "game_index": 0,
+        "turn_index": 0,
+        "agent_id": "search"
+      },
+      "candidate_roots": [
+        {
+          "key": [
+            [
+              7,
+              6,
+              "P",
+              false
+            ],
+            [
+              7,
+              7,
+              "E",
+              false
+            ],
+            [
+              7,
+              8,
+              "R",
+              false
+            ],
+            [
+              7,
+              9,
+              "T",
+              false
+            ],
+            [
+              7,
+              10,
+              "L",
+              false
+            ],
+            [
+              7,
+              11,
+              "Y",
+              false
+            ]
+          ],
+          "notation": "8G PERTLY 30",
+          "score": 30
+        },
+        {
+          "key": [
+            [
+              6,
+              7,
+              "P",
+              false
+            ],
+            [
+              7,
+              7,
+              "E",
+              false
+            ],
+            [
+              8,
+              7,
+              "R",
+              false
+            ],
+            [
+              9,
+              7,
+              "T",
+              false
+            ],
+            [
+              10,
+              7,
+              "L",
+              false
+            ],
+            [
+              11,
+              7,
+              "Y",
+              false
+            ]
+          ],
+          "notation": "H7 PERTLY 30",
+          "score": 30
+        },
+        {
+          "key": [
+            [
+              7,
+              6,
+              "P",
+              false
+            ],
+            [
+              7,
+              7,
+              "E",
+              false
+            ],
+            [
+              7,
+              8,
+              "L",
+              false
+            ],
+            [
+              7,
+              9,
+              "T",
+              false
+            ],
+            [
+              7,
+              10,
+              "R",
+              false
+            ],
+            [
+              7,
+              11,
+              "Y",
+              false
+            ]
+          ],
+          "notation": "8G PELTRY 30",
+          "score": 30
+        },
+        {
+          "key": [
+            [
+              6,
+              7,
+              "P",
+              false
+            ],
+            [
+              7,
+              7,
+              "E",
+              false
+            ],
+            [
+              8,
+              7,
+              "L",
+              false
+            ],
+            [
+              9,
+              7,
+              "T",
+              false
+            ],
+            [
+              10,
+              7,
+              "R",
+              false
+            ],
+            [
+              11,
+              7,
+              "Y",
+              false
+            ]
+          ],
+          "notation": "H7 PELTRY 30",
+          "score": 30
+        },
+        {
+          "key": [
+            [
+              7,
+              7,
+              "P",
+              false
+            ],
+            [
+              8,
+              7,
+              "L",
+              false
+            ],
+            [
+              9,
+              7,
+              "Y",
+              false
+            ]
+          ],
+          "notation": "H8 PLY 16",
+          "score": 16
+        },
+        {
+          "key": [
+            [
+              7,
+              7,
+              "P",
+              false
+            ],
+            [
+              7,
+              8,
+              "L",
+              false
+            ],
+            [
+              7,
+              9,
+              "Y",
+              false
+            ]
+          ],
+          "notation": "8H PLY 16",
+          "score": 16
+        }
+      ],
+      "actions": {
+        "independent": {
+          "key": [
+            [
+              7,
+              6,
+              "P",
+              false
+            ],
+            [
+              7,
+              7,
+              "E",
+              false
+            ],
+            [
+              7,
+              8,
+              "L",
+              false
+            ],
+            [
+              7,
+              9,
+              "T",
+              false
+            ],
+            [
+              7,
+              10,
+              "R",
+              false
+            ],
+            [
+              7,
+              11,
+              "Y",
+              false
+            ]
+          ],
+          "notation": "8G PELTRY 30",
+          "score": 30
+        },
+        "common_world": {
+          "key": [
+            [
+              7,
+              6,
+              "P",
+              false
+            ],
+            [
+              7,
+              7,
+              "E",
+              false
+            ],
+            [
+              7,
+              8,
+              "R",
+              false
+            ],
+            [
+              7,
+              9,
+              "T",
+              false
+            ],
+            [
+              7,
+              10,
+              "L",
+              false
+            ],
+            [
+              7,
+              11,
+              "Y",
+              false
+            ]
+          ],
+          "notation": "8G PERTLY 30",
+          "score": 30
+        }
+      },
+      "search_wall_ms": {
+        "independent": 47.88100020959973,
+        "common_world": 37.64280001632869
+      },
+      "simulations": {
+        "independent": 24,
+        "common_world": 24
+      }
+    },
+    {
+      "source": "M1099_SIMMING",
+      "seed": 20301832,
+      "game_index": 1,
+      "own_index": 1,
+      "result": "W",
+      "spread": -20,
+      "lead": -20,
+      "bag_count": 81,
+      "cluster_ordinal": 6,
+      "view": {
+        "bag_count": 81,
+        "board": [
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            "I",
+            "L",
+            "E",
+            "A",
+            "C",
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        ],
+        "consecutive_zeros": 0,
+        "endgame_mode": "wespa_double",
+        "opponent_rack_size": 7,
+        "player": 1,
+        "rack": [
+          "?",
+          "E",
+          "P",
+          "S",
+          "T",
+          "U",
+          "V"
+        ],
+        "scores": [
+          20,
+          0
+        ],
+        "unseen": {
+          "?": 1,
+          "A": 8,
+          "B": 2,
+          "C": 1,
+          "D": 4,
+          "E": 10,
+          "F": 2,
+          "G": 3,
+          "H": 2,
+          "I": 8,
+          "J": 1,
+          "K": 1,
+          "L": 3,
+          "M": 2,
+          "N": 6,
+          "O": 8,
+          "P": 1,
+          "Q": 1,
+          "R": 6,
+          "S": 3,
+          "T": 5,
+          "U": 3,
+          "V": 1,
+          "W": 2,
+          "X": 1,
+          "Y": 2,
+          "Z": 1
+        }
+      },
+      "source_trace": "M1099_turn_progress.jsonl",
+      "source_trace_line_identity": {
+        "seed": 20301832,
+        "game_index": 1,
+        "turn_index": 1,
+        "agent_id": "search"
+      },
+      "candidate_roots": [
+        {
+          "key": [
+            [
+              5,
+              9,
+              "V",
+              false
+            ],
+            [
+              6,
+              9,
+              "E",
+              false
+            ],
+            [
+              8,
+              9,
+              "P",
+              false
+            ]
+          ],
+          "notation": "J6 VEEP 17",
+          "score": 17
+        },
+        {
+          "key": [
+            [
+              5,
+              9,
+              "V",
+              false
+            ],
+            [
+              6,
+              9,
+              "E",
+              false
+            ]
+          ],
+          "notation": "J6 VEE 14",
+          "score": 14
+        },
+        {
+          "key": [
+            [
+              8,
+              8,
+              "U",
+              false
+            ],
+            [
+              9,
+              8,
+              "V",
+              false
+            ]
+          ],
+          "notation": "I8 LUV 7",
+          "score": 7
+        },
+        {
+          "key": [
+            [
+              6,
+              9,
+              "V",
+              false
+            ],
+            [
+              8,
+              9,
+              "E",
+              false
+            ],
+            [
+              9,
+              9,
+              "P",
+              false
+            ]
+          ],
+          "notation": "J7 VEEP 15",
+          "score": 15
+        },
+        {
+          "key": [
+            [
+              4,
+              10,
+              "U",
+              false
+            ],
+            [
+              5,
+              10,
+              "V",
+              false
+            ],
+            [
+              6,
+              10,
+              "E",
+              false
+            ]
+          ],
+          "notation": "K5 UVEA 14",
+          "score": 14
+        },
+        {
+          "key": [
+            [
+              6,
+              10,
+              "V",
+              false
+            ],
+            [
+              8,
+              10,
+              "U",
+              false
+            ]
+          ],
+          "notation": "K7 VAU 6",
+          "score": 6
+        }
+      ],
+      "actions": {
+        "independent": {
+          "key": [
+            [
+              5,
+              9,
+              "V",
+              false
+            ],
+            [
+              6,
+              9,
+              "E",
+              false
+            ],
+            [
+              8,
+              9,
+              "P",
+              false
+            ]
+          ],
+          "notation": "J6 VEEP 17",
+          "score": 17
+        },
+        "common_world": {
+          "key": [
+            [
+              5,
+              9,
+              "V",
+              false
+            ],
+            [
+              6,
+              9,
+              "E",
+              false
+            ],
+            [
+              8,
+              9,
+              "P",
+              false
+            ]
+          ],
+          "notation": "J6 VEEP 17",
+          "score": 17
+        }
+      },
+      "search_wall_ms": {
+        "independent": 79.5022000093013,
+        "common_world": 64.44950005970895
+      },
+      "simulations": {
+        "independent": 24,
+        "common_world": 24
+      }
+    },
+    {
+      "source": "M1099_SIMMING",
+      "seed": 20301833,
+      "game_index": 1,
+      "own_index": 1,
+      "result": "W",
+      "spread": -76,
+      "lead": -76,
+      "bag_count": 79,
+      "cluster_ordinal": 7,
+      "view": {
+        "bag_count": 79,
+        "board": [
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            "A",
+            "M",
+            "Y",
+            "L",
+            "A",
+            "S",
+            "E",
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        ],
+        "consecutive_zeros": 0,
+        "endgame_mode": "wespa_double",
+        "opponent_rack_size": 7,
+        "player": 1,
+        "rack": [
+          "D",
+          "E",
+          "N",
+          "O",
+          "O",
+          "S",
+          "T"
+        ],
+        "scores": [
+          76,
+          0
+        ],
+        "unseen": {
+          "?": 2,
+          "A": 7,
+          "B": 2,
+          "C": 2,
+          "D": 3,
+          "E": 10,
+          "F": 2,
+          "G": 3,
+          "H": 2,
+          "I": 9,
+          "J": 1,
+          "K": 1,
+          "L": 3,
+          "M": 1,
+          "N": 5,
+          "O": 6,
+          "P": 2,
+          "Q": 1,
+          "R": 6,
+          "S": 2,
+          "T": 5,
+          "U": 4,
+          "V": 2,
+          "W": 2,
+          "X": 1,
+          "Y": 1,
+          "Z": 1
+        }
+      },
+      "source_trace": "M1099_turn_progress.jsonl",
+      "source_trace_line_identity": {
+        "seed": 20301833,
+        "game_index": 1,
+        "turn_index": 1,
+        "agent_id": "search"
+      },
+      "candidate_roots": [
+        {
+          "key": [
+            [
+              7,
+              10,
+              "S",
+              false
+            ],
+            [
+              8,
+              10,
+              "N",
+              false
+            ],
+            [
+              9,
+              10,
+              "O",
+              false
+            ],
+            [
+              10,
+              10,
+              "O",
+              false
+            ],
+            [
+              11,
+              10,
+              "T",
+              false
+            ],
+            [
+              12,
+              10,
+              "E",
+              false
+            ],
+            [
+              13,
+              10,
+              "D",
+              false
+            ]
+          ],
+          "notation": "K8 SNOOTED 79",
+          "score": 79
+        },
+        {
+          "key": [
+            [
+              3,
+              3,
+              "O",
+              false
+            ],
+            [
+              4,
+              3,
+              "D",
+              false
+            ],
+            [
+              5,
+              3,
+              "O",
+              false
+            ],
+            [
+              6,
+              3,
+              "N",
+              false
+            ],
+            [
+              8,
+              3,
+              "T",
+              false
+            ],
+            [
+              9,
+              3,
+              "E",
+              false
+            ],
+            [
+              10,
+              3,
+              "S",
+              false
+            ]
+          ],
+          "notation": "D4 ODONATES 68",
+          "score": 68
+        },
+        {
+          "key": [
+            [
+              3,
+              7,
+              "O",
+              false
+            ],
+            [
+              4,
+              7,
+              "D",
+              false
+            ],
+            [
+              5,
+              7,
+              "O",
+              false
+            ],
+            [
+              6,
+              7,
+              "N",
+              false
+            ],
+            [
+              8,
+              7,
+              "T",
+              false
+            ],
+            [
+              9,
+              7,
+              "E",
+              false
+            ],
+            [
+              10,
+              7,
+              "S",
+              false
+            ]
+          ],
+          "notation": "H4 ODONATES 60",
+          "score": 60
+        },
+        {
+          "key": [
+            [
+              4,
+              4,
+              "E",
+              false
+            ],
+            [
+              5,
+              4,
+              "N",
+              false
+            ],
+            [
+              6,
+              4,
+              "D",
+              false
+            ],
+            [
+              8,
+              4,
+              "O",
+              false
+            ],
+            [
+              9,
+              4,
+              "S",
+              false
+            ],
+            [
+              10,
+              4,
+              "T",
+              false
+            ]
+          ],
+          "notation": "E5 ENDMOST 40",
+          "score": 40
+        },
+        {
+          "key": [
+            [
+              8,
+              4,
+              "O",
+              false
+            ],
+            [
+              9,
+              4,
+              "O",
+              false
+            ],
+            [
+              10,
+              4,
+              "D",
+              false
+            ]
+          ],
+          "notation": "E8 MOOD 14",
+          "score": 14
+        },
+        {
+          "key": [
+            [
+              4,
+              4,
+              "D",
+              false
+            ],
+            [
+              5,
+              4,
+              "O",
+              false
+            ],
+            [
+              6,
+              4,
+              "O",
+              false
+            ]
+          ],
+          "notation": "E5 DOOM 14",
+          "score": 14
+        }
+      ],
+      "actions": {
+        "independent": {
+          "key": [
+            [
+              7,
+              10,
+              "S",
+              false
+            ],
+            [
+              8,
+              10,
+              "N",
+              false
+            ],
+            [
+              9,
+              10,
+              "O",
+              false
+            ],
+            [
+              10,
+              10,
+              "O",
+              false
+            ],
+            [
+              11,
+              10,
+              "T",
+              false
+            ],
+            [
+              12,
+              10,
+              "E",
+              false
+            ],
+            [
+              13,
+              10,
+              "D",
+              false
+            ]
+          ],
+          "notation": "K8 SNOOTED 79",
+          "score": 79
+        },
+        "common_world": {
+          "key": [
+            [
+              7,
+              10,
+              "S",
+              false
+            ],
+            [
+              8,
+              10,
+              "N",
+              false
+            ],
+            [
+              9,
+              10,
+              "O",
+              false
+            ],
+            [
+              10,
+              10,
+              "O",
+              false
+            ],
+            [
+              11,
+              10,
+              "T",
+              false
+            ],
+            [
+              12,
+              10,
+              "E",
+              false
+            ],
+            [
+              13,
+              10,
+              "D",
+              false
+            ]
+          ],
+          "notation": "K8 SNOOTED 79",
+          "score": 79
+        }
+      },
+      "search_wall_ms": {
+        "independent": 106.51589999906719,
+        "common_world": 357.6154001057148
+      },
+      "simulations": {
+        "independent": 24,
+        "common_world": 24
+      }
+    }
+  ],
+  "holdout_worlds_per_view": 64,
+  "holdout_world_generation_started": false
+}

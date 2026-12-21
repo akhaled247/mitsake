@@ -1,0 +1,44 @@
+{
+  "experiment": "M1122",
+  "status": "heldout_evaluated",
+  "feature_version": "m1122-board-letter-rack-phase-v1",
+  "seed_start": 112202000,
+  "seed_end": 112202199,
+  "games": 200,
+  "rows": 4776,
+  "source_header": {
+    "experiment": "M1122",
+    "seed_start": 112202000,
+    "games": 200,
+    "split": "heldout",
+    "lexicon_sha256": "fe303b9bee29cfe56415913e8c16bdc7c457631297bb1b74d242b16461dd540b",
+    "policies": "native top-2 greedy; stochastic native top-4; stochastic native top-8",
+    "features": "post-action actor rack after refill; terminal afterstates excluded",
+    "target": "actor-relative terminal margin residual and terminal W/D/L"
+  },
+  "model_sha256": "b61e455d82d7ff6ce825d85b84b15ffac62b9744897246038164e7f3dd842b64",
+  "heldout_sha256": "b50e126dc12f444cb0acdc513fd8849603ca513e1bfad0f8f3f0738c9192a163",
+  "fit_result_sha256": "2781faed2bd9ff1b5a549286e79f7f1e6b0c5295a0cc67cafb125b059adbb0ff",
+  "bootstrap_seed": 112220001,
+  "bootstrap_replicates": 20000,
+  "residual_mae_model": 52.47635259518406,
+  "residual_mae_baseline": 52.52843093898936,
+  "residual_mae_relative_improvement": 0.0009914315519111508,
+  "residual_mae_improvement_ci95": [
+    -0.5344930727649928,
+    0.6459700287267243
+  ],
+  "wdl_logloss_model": 0.723067560063277,
+  "wdl_logloss_baseline": 0.7443231983087816,
+  "wdl_logloss_relative_improvement": 0.028557000902028475,
+  "wdl_logloss_improvement_ci95": [
+    -0.00660997039781436,
+    0.043642188197451706
+  ],
+  "wdl_class_counts_loss_draw_win": [
+    2365,
+    51,
+    2360
+  ],
+  "gate_pass": false
+}

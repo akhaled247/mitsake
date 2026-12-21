@@ -1,0 +1,25 @@
+# M-988: instrumented rung-17 FAST_ML at matched 10-second budgets
+
+Status: **prospectively registered; no M-988 invocation yet**. M-985, M-986, and M-987 all stopped before valid external outcomes. M-987 confirmed the complete Macondo data tree was present, but the old M972 helper's JSON schema omitted explicit call ID, BestPlay-entry, and response fields required by the frozen M985 callback, while its 5 s context produced a 6.747 s wall observation and `context deadline exceeded`. M-988 is a fresh route with a distinct research-only helper build, explicit provenance fields, fresh seeds, and a matched 10 s budget. It changes measurement instrumentation and budget prospectively; it does not alter Macondo's FAST_ML ranking or Mitsake engine behavior.
+
+## Candidate and opponent
+
+- **Mitsake candidate:** existing opt-in Rust depth-two `depth2_inner_eval=static_equity`, source based on `cf6cd80f7ba9545256b1a399a4bfde6c51121958`; `equity_score_union`, 12 candidates × 8 trials, root reply `max_score`, legacy utility/transition, uniform allocator/racks, exact endgame threshold 6, one worker, total decision/depth ceilings **10,000 ms**.
+- **Opponent:** S4 rung 17 `FAST_ML_BOT` / `macondo-fast-ml`; exact Macondo commit `14c080b576080ab38d090bfd238a83092f7f59d3`, unchanged FAST_ML policy/model, one worker, context deadline **10.0 seconds**. Build a separate helper from the exact M972 module and patched research bridge source; pin the new helper binary, source diff, Go build info, and module hashes. The helper must emit one `METRICS_JSON` after `BestPlay` with `call_id`, `call_sequence`, `bestplay_entered`, `response_present`, `bestplay_elapsed_ns`, `context_error`, and `bestplay_error`; call ID/sequence come from Python's `MITSAKE_BESTPLAY_CALL_ID` / `MITSAKE_BESTPLAY_CALL_SEQUENCE`. `bestplay_entered` is true only immediately before the call; response is true only when `BestPlay` returns a nonnil move without error.
+- **Data and rules:** use a fresh bundle containing the pinned opponent binary and all **25,413** files under the pinned local Macondo `data/` tree. Require exact source-to-copy relative-path and SHA-256 equality, plus NWL23 KWG/KLV2, FAST_ML model, and English distribution hashes. Pass the bundle root as `--macondo-dir`, which Python forwards to helper `MACONDO_DIR` and `MACONDO_DATA_PATH`. NWL23, WESPA/double challenge, same Windows host, one worker per engine, matched 10,000 ms ceilings.
+
+M-985/M-986/M-987 smoke seeds are permanently retired and never reused. M-987 official seeds `20300875–20300974` were never reserved and remain unused; M-988 uses its own fresh seeds. No champion/default change.
+
+## Smoke and official gate
+
+Before the single smoke, build/test the helper, verify the exact Macondo commit and all helper/source/module/native/data hashes, freeze source and runner, and check the smoke seed is collision-free. Run exactly one full-game smoke on `98800001`. Integrity requires legal completion, correct FAST_ML BotCode and NWL23/WESPA, unique sequential helper call IDs and sequences, exact per-call callback/trace/result linkage, BestPlay entered and response present, helper rc 0/no timeout/no CPU cap/no panic, **empty context_error**, no BestPlay error, each raw Go duration a nonnegative 100 ns multiple, no actual decision over 10,000 ms except at most the registered 100 ns endpoint quantization, positive conservative whole-game opponent lower wall, consistent positive Mitsake wall totals, no truncation, terminal status, and all frozen hashes stable. Inspect integrity only. A failed smoke permanently retires `98800001`, closes M-988, and forbids official launch or retry.
+
+Only after smoke PASS, exact-scan all experiment JSON and seed registry. Reserve `20300975–20301074` (100 paired clusters / 200 games), rehash source/config/assets, and set the lifecycle row to `INVOKED_RETIRED` immediately before one seat-swapped panel. Any launcher attempt retires the block. No retry, replacement, prefix stop, overwrite, outcome peeking, or post-result criterion changes.
+
+## Co-primary analysis gates
+
+For each seat-swapped pair, compute Mitsake spread minus FAST_ML spread. Strength passes only if the mean of 100 pair deltas is **at least +8** and the one-sided 95% Student-t lower bound (df=99) is **above zero**; report its two-sided 95% interval.
+
+For every game, sum Mitsake's positive per-decision wall. Treat each FAST_ML raw Go delta `d` as `[max(0,d-100),d+100)` ns; sum conservative game-total lower and upper bounds, preserving zero as `[0,100 ns)`. Compute paired game-total ratios as Mitsake wall / FAST_ML lower-bound wall. Efficiency passes only when the one-sided 95% Student-t upper bound on mean paired log upper-ratios, exponentiated, is **<1.00**. Both gates are required; heuristic metrics cannot substitute. Any integrity failure prohibits outcome analysis. No default promotion.
+
+Commit only if the registered external hurdle, provenance and uncertainty are complete and route-required correctness checks pass under `CONSTRAINTS.md`. Otherwise, record the exact failure and keep the candidate unpromoted.

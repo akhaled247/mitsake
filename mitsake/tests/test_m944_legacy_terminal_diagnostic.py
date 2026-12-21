@@ -53,7 +53,23 @@ def test_legacy_batch_terminal_toggle_matches_oracle_and_changes_synthetic_root_
         if len(play.placements) == len(rack):
             assert new_value == play.score + 2 * opponent_face
         else:
-            assert new_value == old_value
+            board_after = view.board.copy()
+            for p in play.placements:
+                board_after.place(p.row, p.col, Tile(p.letter, p.is_blank))
+            replies = generate_plays(board_after, tuple(Tile(t) for t in opponent), view.lexicon)
+            reply_score = max((reply.score for reply in replies), default=0)
+            best_replies = [reply for reply in replies if reply.score == reply_score]
+            outplay = [len(reply.placements) == len(opponent) for reply in best_replies]
+            root_face = sum(t.value for t in rack) - sum(
+                Tile(p.letter, p.is_blank).value for p in play.placements
+            )
+            settled = play.score - reply_score - 2 * root_face
+            if outplay and all(outplay):
+                assert new_value == settled
+            elif any(outplay):
+                assert new_value in (old_value, settled)
+            else:
+                assert new_value == old_value
     old_best = max(range(len(plays)), key=before_values.__getitem__)
     new_best = max(range(len(plays)), key=corrected_values.__getitem__)
     assert old_best != new_best

@@ -1,0 +1,52 @@
+{
+  "cases": [
+    {
+      "bot_code": "SIMMING_BOT",
+      "case": "preendgame_primary",
+      "completed_iterations": 0,
+      "legal": true,
+      "line": "C10 E.UI",
+      "metric": {
+        "bestplay_elapsed_ns": 2501294600,
+        "context_error": "context deadline exceeded",
+        "details": "C10 E(T)UI          8.33    % \ud83e\udd1d: [?] \ud83d\udc4e: [G] [L] [N] [P] [W]  "
+      },
+      "outer_wall_ms": 2595.4823999200016,
+      "rank1": null,
+      "rank1_match": false
+    },
+    {
+      "bot_code": "SIMMING_BOT_NO_EG",
+      "case": "preendgame_no_eg_fallback",
+      "completed_iterations": 0,
+      "legal": true,
+      "line": "H1 GE.UP",
+      "metric": {
+        "bestplay_elapsed_ns": 518400,
+        "context_error": "",
+        "details": ""
+      },
+      "outer_wall_ms": 62.36140010878444,
+      "rank1": null,
+      "rank1_match": false
+    }
+  ],
+  "checks": {
+    "no_eg_fallback_legal_with_metric": true,
+    "primary_legal_and_proven_or_completed_work": true
+  },
+  "experiment_id": "M1099",
+  "source_view": {
+    "bag": 1,
+    "game": 0,
+    "opponent_rack_size": 7,
+    "rack": "EGIOPUU",
+    "scores": [
+      423,
+      424
+    ],
+    "seed": 20301614,
+    "turn": 20
+  },
+  "status": "PASS"
+}

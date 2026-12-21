@@ -1,0 +1,38 @@
+﻿{
+  "experiment": "M1072_pinned_simming_clock_preflight",
+  "date": "2026-12-13",
+  "status": "STOP_CONTEXT_DEADLINE_ON_ORDINARY_SIMMING",
+  "purpose": "Seedless feasibility for a fresh win-primary Macondo SIMMING comparison of budget96 and champion under charged cumulative clocks",
+  "opponent": "Macondo v0.13.9 SIMMING_BOT / macondo-elite",
+  "provenance": {
+    "macondo_commit": "8a2a24b",
+    "helper_sha256": "5fd165327903aefc617ace8c9d07820555e9a77ad222aad375589ed3fd898e54",
+    "nwl23_kwg_sha256": "3e74af981fdd974e107283f686da0fe4b7ec84ad0d825d444330c338c33b91ba",
+    "nwl23_klv2_sha256": "37dea945c29c3773eb4cd5a4117f3d3256c8b548cd3bf3b5ce8a219cb5e0a3fa",
+    "go_runtime": "go1.27.2 windows/amd64",
+    "helper_resolver": "MACONDO_CGP_BOT_EXE explicitly resolved to pinned M964 helper",
+    "settings": "one worker; MACONDO_DEFAULT_LEXICON=NWL23; SIMMING_BOT"
+  },
+  "seedless_probes": [
+    {"class":"ordinary opening", "source":"M996 public view, seed 20301075 turn 0; no hidden rack", "decision_cap_s":2.5,"bestplay_elapsed_ns":2522762100,"context_error":"context deadline exceeded","legal_action":"8F VROW","outer_choose_ms":2603.739},
+    {"class":"ordinary opening", "source":"same frozen public view", "decision_cap_s":10,"bestplay_elapsed_ns":10002672700,"context_error":"context deadline exceeded","legal_action":"8C AVOWER","outer_helper_ms":10089},
+    {"class":"ordinary opening", "source":"same frozen public view", "decision_cap_s":30,"bestplay_elapsed_ns":29986610100,"context_error":"context deadline exceeded","legal_action":"8D VOWER","outer_helper_ms":30065},
+    {"class":"bag-empty play", "source":"M996 public view, no hidden rack", "decision_cap_s":2.5,"bestplay_elapsed_ns":29970200,"context_error":"","legal_action":"E11 Q.","legal":true},
+    {"class":"pass", "source":"M996 public view, no hidden rack", "decision_cap_s":2.5,"bestplay_elapsed_ns":668292100,"context_error":"","legal_action":"PASS","legal":true}
+  ],
+  "helper_startup_diagnostic": {
+    "source":"completed M996 candidate panel, 40 games",
+    "helper_calls":672,
+    "internal_metric_records":672,
+    "call_record_mismatches":0,
+    "context_deadline_errors":611,
+    "context_deadline_fraction":0.909226,
+    "median_outer_minus_bestplay_ms_per_call":75.53,
+    "mean_outer_minus_bestplay_ms_per_call":75.25,
+    "interpretation":"one-shot startup/protocol cost is measurable and modest relative to the ordinary BestPlay cap; residency alone cannot resolve the context deadline"
+  },
+  "charged_clock_boundary": "perf_counter around choose() for each engine; Macondo includes helper launch, IPC and parsing; same boundary, no substitute from BestPlay timer",
+  "decision": "No game seeds reserved and no panel invoked. The ordinary SIMMING decision remained context-cancelled at 30 s, so current bounded route has no verified completed ordinary policy. A cumulative game clock that permits enough ordinary SIMMING decisions is not presently supported; using helper outer wall as internal BestPlay time is rejected.",
+  "seed_disposition": "No new seeds reserved or invoked. M1038 20301475-20301514 unchanged. Failed EX043 blocks preserved.",
+  "next_action": "Fix or replace the Macondo BestPlay route so ordinary SIMMING can complete with explicit timeout/fallback provenance under a prospectively fixed game clock; seedless verify ordinary, endgame and pass classes before any new reservation."
+}

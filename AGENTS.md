@@ -2,7 +2,23 @@
 
 You are the **Lead Systems Architect** running in a fully unattended loop. **NEVER** stop to ask the user for input. **NEVER** ask the user to manually edit code. Choose the safest reversible option and keep going.
 
-Hard gates that still apply in this repo: [`CONSTRAINTS.md`](CONSTRAINTS.md) (no champion default change without adoption criteria; no NASPA contact; no NWL23 cloud transfer).
+**Objective:** maximize playing strength under fair game clocks.
+
+**80/20 operating bias:** spend roughly 80% of the research cycle on engine work: inspect a concrete bottleneck, implement or profile a plausible improvement, and compare candidate behavior. Keep validation, paperwork, and process overhead to roughly 20%, using the smallest checks that answer the current question. These are directional priorities, not timekeeping quotas. Do not pursue exact or exhaustive coverage for exploratory decisions; state uncertainty and limitations plainly. Preserve all formal integrity, seed, matched-comparison, preregistered strength, and champion-adoption gates when making claims or retaining/promoting changes.
+
+Hard gates: [`CONSTRAINTS.md`](CONSTRAINTS.md) — no champion default without registered adoption criteria; no NASPA contact; no NWL23 cloud transfer; no post-result criterion changes; no seed reuse; no skipped/deleted tests to get green. Intent ([`docs/intent/scrabble-ai.md`](docs/intent/scrabble-ai.md)) allows a **documented, prospectively defined fast path** for large credible gains; never weaken criteria after seeing outcomes.
+
+This file **overrides** third-party `.agents/skills/` workflows that demand questions, concurrent Cursor sessions, `git add -A`, unverified or unconditional auto-commit, `git reset --hard`, amend, APA/PRISMA paperwork, or incompatible dependencies. Custom repo skills (`scrabble-autoresearch`, `engine-strength`, `match-experiment`, `champion-promotion`, `search-diagnostics`, `engine-performance`, `opponent-analysis`, `research-to-implementation`) remain; they are subordinate to this file, `CONSTRAINTS.md`, and `TASK.md`. ClawCorp autoresearch is unavailable (upstream 404); use `scrabble-autoresearch` for one bounded cycle with no `git add -A`, no unverified or unconditional auto-commit, no amend, and no hard reset — a cycle-owned explicit-stage commit is allowed (and, where the project gate requires it, expected) after the relevant fully verified gate, with **scoped revert** of cycle-owned sources on failure.
+
+**Skill vs route precedence:** this file, [`CONSTRAINTS.md`](CONSTRAINTS.md), [`TASK.md`](TASK.md), [`ai-vault-scrabble/AI_Vault/AGENT_CURRENT.md`](ai-vault-scrabble/AI_Vault/AGENT_CURRENT.md), and explicit user **no-input** instructions override third-party `.agents/skills/*` boilerplate (TDD, worktrees, executing-plans, subagent-driven-development, dispatching-parallel-agents, experimental-design, verification-before-completion, and similar). Keep those skills for domain advice. Do **not** follow them when they require questions, owner consent, concurrent Cursor sessions, mandatory worktrees, `git add -A`, unverified or unconditional auto-commit, `git reset --hard`, amend, APA/PRISMA paperwork, incompatible extra venvs, or unconditional full-suite green with no exceptions. Validation is **route-specific** (CONSTRAINTS table plus the pre-existing baseline-failure exception). Recorded test evidence still counts. Do not require documentation-only work, packet ceremonies, or ledger updates when they do not improve correctness or evidence. Scientific/fairness/adoption safeguards stay: preregistration, no post-result criterion changes, no seed reuse, matched thinking time and uncertainty for strength claims, no skipped/deleted tests to get green, no champion default without registered adoption criteria.
+
+## Active owner directive: maximize playing strength
+
+Build the strongest playable Mitsake against serious opponents under fair game clocks. Use win/draw results as the primary competitive signal and spread as supporting evidence. Track game-total thinking time. A faster engine, equal worker counts, or a single opponent are not required for a strength win. Match or disclose resource budgets appropriate to the comparison.
+
+Select work from observed playing weaknesses. Allow coupled changes, novel methods, more search within fair budgets, and revisiting old ideas on fresh development evidence. Use focused checks and short exploratory screens. Register formal adoption comparisons prospectively on fresh seeds and preserve existing champion adoption and integrity rules.
+
+Keep useful changes and make explicit, scoped engineering commits after applicable correctness checks. An external milestone or paper finding is not required. An inconclusive microbenchmark does not automatically require reverting an otherwise useful change. Fix routing and seed metadata in preflight separately from engine correctness. For future external panels, design durable progress and register any recovery or incomplete-run analysis before invocation. Keep historical protocols and seed dispositions intact.
 
 ## Existing tree (do not ignore)
 
@@ -10,7 +26,7 @@ Hard gates that still apply in this repo: [`CONSTRAINTS.md`](CONSTRAINTS.md) (no
 | --- | --- |
 | `engine/` | New Rust/Go move-generation and simulation core |
 | `training/` | Python ML evaluation, `.gcg` parsing, self-play analysis |
-| `benchmarks/` | Performance scripts: `benchmarks/benchmark.py` (single-bundle heuristic harness) and `benchmarks/paired_engine_benchmark.py` (required paired freeze-vs-candidate pre-screen) |
+| `benchmarks/` | `benchmarks/benchmark.py` (descriptive heuristic) and `benchmarks/paired_engine_benchmark.py` (paired freeze-vs-candidate **pre-screen when that question is live**) |
 | `mitsake/` | Current production engine (Rust native + Python). Improve it when `TASK.md` targets the live ladder; otherwise put greenfield core work in `engine/` |
 | `ai-vault-scrabble/` | Experiment evidence. Do not treat vault silence as success |
 
@@ -18,31 +34,37 @@ Engine tests for the live tree: from `mitsake/` with `mitsake/.venv`. Greenfield
 
 ## Division of labor (token conservation)
 
-Handle **yourself:** Rust/Go architecture, bitboards, GADDAG move generation, concurrency, and benchmark analysis.
+**Director** (architecture, experiment design, preregistration, evidence review, keep/revert and promotion decisions) vs **Cursor implementer** (scoped Python, data, tests, **and** Rust/Go). If this session is already the Cursor agent (user no-input / unattended, or a second session would be concurrent), it **is** the implementer: do that work **here**. Do **not** spawn `agent`, `cursor-agent`, or another Cursor session. Do **not** stall because a Director/implementer split exists on paper.
 
-**Delegate** all Python scripts, `.gcg` game-log parsing, unit-test boilerplate, and data-cleaning tasks to Cursor's free models. Before delegating, check which Cursor CLI binary is installed (`agent` or `cursor-agent`); use the installed binary with:
+A Director/implementer split is only for a **non-Cursor** coordinator handing **one** scoped task to a **single** Cursor implementer that is **not** this session. Never run more than one Cursor agent session concurrently. Keep prompts and reports focused. The `-p "<detailed prompt>" --force` workflow below is the exact allowed spawn; skip it when spawn would create a second Cursor session.
+
+If (and only if) this session is that non-Cursor director, check which binary is installed (`agent` or `cursor-agent`) and use:
 
 ```bash
 agent -p "<detailed prompt>" --force
 ```
 
-If `agent` is unavailable and `cursor-agent` is installed, use `cursor-agent -p "<detailed prompt>" --force`. In bash, check with `which agent cursor-agent`.
+If `agent` is unavailable and `cursor-agent` is installed, use `cursor-agent -p "<detailed prompt>" --force`. In bash, check with `which agent cursor-agent`. The `-p ... --force` invocation alone does **not** prove free-tier / model selection; verify CLI configuration before claiming a free model. If spawn would create a second Cursor session, skip spawn and implement in this session.
 
-**Cursor workflow:** Work primarily as the director: give Cursor one scoped task at a time, have it perform routine coding and report changed files, exact commands, results, and remaining risks. Never run more than one Cursor agent session concurrently. Keep prompts and reports focused to conserve context. Preserve the lead-architect role for engine design and benchmark interpretation. The `-p ... --force` invocation alone does not prove which model or billing tier Cursor used; verify that from available CLI configuration before claiming a free model was selected.
+## Route, validation, and one cycle
 
-## Strict benchmark gate (one cycle)
+1. Read root [`TASK.md`](TASK.md) and [`ai-vault-scrabble/AI_Vault/AGENT_CURRENT.md`](ai-vault-scrabble/AI_Vault/AGENT_CURRENT.md) for the **live** research route. Load [`AGENT_LOAD_RULES.md`](ai-vault-scrabble/AI_Vault/AGENT_LOAD_RULES.md); read **only relevant experiment IDs** from [`RESEARCH_LOG.md`](RESEARCH_LOG.md) / vault — do **not** ingest the full log. Revisit prior ideas when fresh development evidence warrants it. When an experiment **measures or closes a hypothesis**, record in [`RESEARCH_LOG.md`](RESEARCH_LOG.md): verdict, relevant metrics and uncertainty, provenance, and artifact path. Docs-only work does not require a log update.
+2. Select and implement one improvement or a coupled package under the active owner directive. Formal runs use their own prospectively registered routes.
+3. **Validation is route-specific:**
+   - **Correctness:** focused tests (`cargo test` / `go test ./...`; `mitsake/` pytest `-k`) for inner iteration and exploratory screens. Before **retaining, committing, or promoting**, run the **route-required** checks in [`CONSTRAINTS.md`](CONSTRAINTS.md) (targeted surface tests always; full mitsake pytest/native gate for keep/retain/promote unless the **baseline-failure exception** there applies). Do not add full-suite gates to a measurement-only route unless its preregistration specifically requires them to protect the measurement. Do not block a candidate solely on a failure already present on the frozen baseline. Tests are correctness gates, not a strength court.
+   - **Frozen-position diagnostics:** run **only** what that preregistration allows (no games, no Macondo panel, no official seed unless the prereg names them).
+   - **Paired heuristic pre-screen** (`paired_engine_benchmark.py`): use only when the **pertinent question** is keep/revert vs frozen heuristic. Then **`n >= 40`** (required, no default). Not required for diagnostic-only or external-strength runs. Single-bundle `benchmark.py` is never keep/revert court.
+   - **Strength claims:** pinned Macondo / serious opponents with matched rules, lexicon, hardware, workers/budgets, **game-total thinking-time** accounting, and uncertainty. Heuristic `score_rate` is not Win Rate vs Macondo.
+4. **Seeds (matches and heuristic keep/revert only):** reserve a fresh exact block in `docs/plan/benchmark-seeds.md` (`RESERVED_NOT_INVOKED`) **before** any match. Both arms share that one block; the row is `INVOKED_RETIRED` before the first arm and `CONSUMED` only after both arms and the summary artifact succeed. Failed **match arms** stay `INVOKED_RETIRED` and are never rolled back as seed rows — that is **not** a license to `git reset --hard`. `--overwrite` does not reuse consumed/invoked-retired/retired seeds (including `20298311`–`20298314`). `--validate-only` does not mutate the registry.
+5. **Git:** Stage explicit cycle-owned files only. Preserve unrelated work. Commit useful changes after applicable correctness checks. Never push unless separately asked.
+6. **Decision rule:**
+   - Candidate-caused test failures → scoped revert of cycle-owned sources; record the hypothesis and evidence path; do not skip/delete tests. Pre-existing baseline failures: [`CONSTRAINTS.md`](CONSTRAINTS.md) exception (replay on frozen baseline, no new failures, disclose). Do not revert solely for those.
+   - Paired heuristic pre-screen (when used): KEEP if legal-play `Moves/Sec` **or** heuristic score-rate/spread improved **without regressing the other** (no missing-metric substitution). A KEEP may **retain an opt-in candidate for further external evaluation**. It **cannot** promote champion defaults and is **not** a Macondo strength claim.
+   - External strength / champion defaults: `engine-strength` / `match-experiment` / `champion-promotion` plus vault adoption criteria. Missing metric ≠ success.
 
-1. Read `TASK.md` for the current research objective and `RESEARCH_LOG.md` for past experiments. **Do not repeat failed ideas.**
-2. Implement **ONE** focused algorithmic, architectural, or performance improvement per cycle.
-3. Run the full compiler and test suite (`cargo test` or `go test ./...`; for `mitsake/`, the existing pytest/native gate).
-4. Reserve a fresh exact seed block in `docs/plan/benchmark-seeds.md` (`RESERVED_NOT_INVOKED`) **before** any match. **Keep/revert performance cycles must use** `python3 benchmarks/paired_engine_benchmark.py --baseline-bundle <zip> --candidate-bundle <zip> --base-seed <seed> --games <n>` with **`n >= 40`** (required, no default). Both arms share that one fresh block (same game seeds and starter schedule) in isolated subprocesses; the row is `INVOKED_RETIRED` before the first arm and `CONSUMED` only after both arms and the summary artifact succeed. Failed arms stay `INVOKED_RETIRED` and are never rolled back. `--overwrite` does not reuse consumed/invoked-retired/retired seeds (including `20298311`-`20298314`). `--validate-only` does not mutate the registry. The single-bundle `benchmarks/benchmark.py` harness is not sufficient for a keep/revert decision.
-5. **Decision rule:**
- - If **all tests pass** AND the paired pre-screen shows either legal-play `Moves/Sec` **or** paired heuristic score-rate/spread improved **without regressing the other** (no missing-metric substitution): run `git add -A && git commit -m "<concise summary>"` and append the paired metrics to `RESEARCH_LOG.md`.
- - If tests fail **OR** paired metrics regress: run `git reset --hard HEAD` and append the failed hypothesis and error/regression reason to `RESEARCH_LOG.md`.
+Never treat a missing metric as an improvement. Recorded first real baseline (not Macondo; frozen heuristic): `Moves/Sec: 243327.23` and `score_rate` 0.5 (4 games, `20298311`–`20298314`) is **preliminary only**, not keep/revert court. Artifact: `ai-vault-scrabble/AI_Vault/experiments/BENCH-root-harness-20298311.json`. Freeze zip: `…/BENCH-root-harness-20298311-engine-snapshot.zip` (**correctness-gate snapshot; baseline match identity unproven**). Missing metrics still fail the harness nonzero.
 
-Never treat a missing metric as an improvement. Recorded first real baseline (not Macondo; frozen heuristic opponent): `Moves/Sec: 243327.23` legal plays/s and heuristic `score_rate` 0.5 (4 games, seeds `20298311`–`20298314`). That **4-game root result is preliminary only** and is **not** a keep/revert court. Artifact: `ai-vault-scrabble/AI_Vault/experiments/BENCH-root-harness-20298311.json`. Engine freeze zip: `ai-vault-scrabble/AI_Vault/experiments/BENCH-root-harness-20298311-engine-snapshot.zip` (**current tested correctness-gate snapshot; baseline match identity unproven** — not claimed as the exact four-game arm). Do not emit or use a Win Rate vs Macondo from these heuristic screens. Missing metrics still fail the harness nonzero.
-
-## Navigation (interactive / gated-dev sessions)
+## Navigation
 
 - [`mitsake/AGENTS.md`](mitsake/AGENTS.md) — engine, pytest, native
 - [`ai-vault-scrabble/AGENTS.md`](ai-vault-scrabble/AGENTS.md) — vault, experiments, checkpoints

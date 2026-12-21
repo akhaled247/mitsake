@@ -1,0 +1,56 @@
+{
+  "experiment": "M1126",
+  "status": "INTEGRITY_PASS_PAIRED_ANALYSIS",
+  "seed_start": 20302171,
+  "clusters": 40,
+  "games_per_arm": 80,
+  "bootstrap_resamples": 10000,
+  "bootstrap_seed": 1126,
+  "control": {
+    "wins": 43,
+    "draws": 0,
+    "losses": 37,
+    "match_point_rate": 0.5375,
+    "mean_spread": 24.4625,
+    "charged_game_wall_ms_by_engine": {
+      "Mitsake": 232129.475504,
+      "Quackle Toronto": 384067.352509
+    },
+    "mean_charged_wall_ms_per_game_by_engine": {
+      "Mitsake": 2901.6184438,
+      "Quackle Toronto": 4800.8419063625
+    }
+  },
+  "candidate": {
+    "wins": 44,
+    "draws": 0,
+    "losses": 36,
+    "match_point_rate": 0.55,
+    "mean_spread": 25.7625,
+    "charged_game_wall_ms_by_engine": {
+      "Mitsake": 369735.459019,
+      "Quackle Toronto": 381884.400709
+    },
+    "mean_charged_wall_ms_per_game_by_engine": {
+      "Mitsake": 4621.6932377375,
+      "Quackle Toronto": 4773.5550088625005
+    }
+  },
+  "candidate_minus_control": {
+    "cluster_match_point_delta_mean": 0.0125,
+    "cluster_match_point_delta_bootstrap_95_ci": [
+      -0.1,
+      0.1375
+    ],
+    "cluster_spread_delta_mean": 1.3,
+    "cluster_spread_delta_bootstrap_95_ci": [
+      -25.475,
+      28.4625
+    ]
+  },
+  "integrity": {
+    "all_80_games_per_arm_terminal_replayable_and_under_clock": true,
+    "all_40_seed_clusters_paired": true
+  },
+  "interpretation": "exploratory external strength comparison; no champion promotion"
+}

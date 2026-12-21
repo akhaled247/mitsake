@@ -1,0 +1,65 @@
+{
+  "experiment": "M1092",
+  "status": "FEASIBILITY_PASS",
+  "seed": 20301803,
+  "games": [
+    {
+      "game_index": 0,
+      "seed": 20301803,
+      "mitsake_seat": 0,
+      "returncode": 0,
+      "audit_status": "PASS",
+      "terminal": true,
+      "plies": 22,
+      "legal_replayed_decisions": 22,
+      "mitsake_score": 603,
+      "quackle_score": 329,
+      "mitsake_spread": 274,
+      "charged_ms": {
+        "Mitsake": 1981.522466,
+        "Quackle Toronto": 1694.660741
+      },
+      "turns_over_2100ms": 0,
+      "hidden_state_fields": 0
+    },
+    {
+      "game_index": 1,
+      "seed": 20301803,
+      "mitsake_seat": 1,
+      "returncode": 0,
+      "audit_status": "PASS",
+      "terminal": true,
+      "plies": 23,
+      "legal_replayed_decisions": 23,
+      "mitsake_score": 349,
+      "quackle_score": 408,
+      "mitsake_spread": -59,
+      "charged_ms": {
+        "Mitsake": 2140.8412940000003,
+        "Quackle Toronto": 4117.6280879999995
+      },
+      "turns_over_2100ms": 0,
+      "hidden_state_fields": 0
+    }
+  ],
+  "wdl": {
+    "mitsake_wins": 1,
+    "draws": 0,
+    "quackle_wins": 1
+  },
+  "total_charged_ms": {
+    "mitsake": 4122.36376,
+    "quackle_toronto": 5812.288828999999
+  },
+  "total_replayed_decisions": 45,
+  "threads": {
+    "mitsake": 4,
+    "quackle": 1
+  },
+  "clock_cap_ms_per_side_per_game": 60000,
+  "cooperative_decision_budget_ms": 2000,
+  "hard_per_turn_cap_claimed": false,
+  "issues": [],
+  "inference": "one seat-swapped feasibility pair only; no strength inference or promotion",
+  "prior_blocks": "M1090 seed 20301801 and M1091 seed 20301802 remain INVOKED_RETIRED"
+}

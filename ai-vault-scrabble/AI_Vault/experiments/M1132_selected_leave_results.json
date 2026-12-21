@@ -1,0 +1,128 @@
+{
+  "experiment": "M1132",
+  "status": "RETROSPECTIVE_DESCRIPTIVE_ONLY",
+  "runtime_seconds": 226.7542051000055,
+  "lexicon": "C:\\GitHub\\scrabble\\mitsake\\lexicons\\nwl23.txt",
+  "klv2_path": "C:\\GitHub\\scrabble\\.tools\\macondo-v0.13.8\\data\\lexica\\gaddag\\NWL23.klv2",
+  "klv2_sha256": "37dea945c29c3773eb4cd5a4117f3d3256c8b548cd3bf3b5ce8a219cb5e0a3fa",
+  "leave_model": "current local KLV2 through evaluate.equity/leave_value",
+  "by_phase": {
+    "early": {
+      "arms": {
+        "M1126_control": {
+          "plays": 399,
+          "mean_selected_leave": 2.376561386235301,
+          "mean_best_static_equity_leave": 3.2145438582022536,
+          "mean_selected_minus_best_equity_leave": -0.8379824719669526,
+          "mean_static_equity_regret": 0.3918671837464012,
+          "static_equity_top_action_rate": 0.87468671679198,
+          "alternative_leave_change_rate": 0.12531328320802004
+        },
+        "M1126_depth2": {
+          "plays": 392,
+          "mean_selected_leave": 1.3346989722542313,
+          "mean_best_static_equity_leave": 2.4992627512725374,
+          "mean_selected_minus_best_equity_leave": -1.164563779018306,
+          "mean_static_equity_regret": 0.6109923504468776,
+          "static_equity_top_action_rate": 0.8214285714285714,
+          "alternative_leave_change_rate": 0.17857142857142858
+        }
+      },
+      "paired_cluster_selected_leave_delta_depth2_minus_control": -1.0122154063229083,
+      "paired_cluster_bootstrap_95_ci": [
+        -2.295409420886726,
+        0.2563214446388825
+      ],
+      "paired_clusters": 40
+    },
+    "middle": {
+      "arms": {
+        "M1126_control": {
+          "plays": 233,
+          "mean_selected_leave": 1.585858376752665,
+          "mean_best_static_equity_leave": 2.3480987156153748,
+          "mean_selected_minus_best_equity_leave": -0.7622403388627097,
+          "mean_static_equity_regret": 0.33305578950648657,
+          "static_equity_top_action_rate": 0.8583690987124464,
+          "alternative_leave_change_rate": 0.14163090128755365
+        },
+        "M1126_depth2": {
+          "plays": 242,
+          "mean_selected_leave": 1.8645702530899324,
+          "mean_best_static_equity_leave": 2.8069916997443545,
+          "mean_selected_minus_best_equity_leave": -0.9424214466544222,
+          "mean_static_equity_regret": 0.5044049177288024,
+          "static_equity_top_action_rate": 0.8471074380165289,
+          "alternative_leave_change_rate": 0.15289256198347106
+        }
+      },
+      "paired_cluster_selected_leave_delta_depth2_minus_control": 0.26485243513825396,
+      "paired_cluster_bootstrap_95_ci": [
+        -2.3023183570340984,
+        3.07274265642677
+      ],
+      "paired_clusters": 40
+    },
+    "late": {
+      "arms": {
+        "M1126_control": {
+          "plays": 305,
+          "mean_selected_leave": 3.0027573814524002,
+          "mean_best_static_equity_leave": 4.3932786730453985,
+          "mean_selected_minus_best_equity_leave": -1.390521291592998,
+          "mean_static_equity_regret": 0.8823245702815227,
+          "static_equity_top_action_rate": 0.819672131147541,
+          "alternative_leave_change_rate": 0.18032786885245902
+        },
+        "M1126_depth2": {
+          "plays": 309,
+          "mean_selected_leave": 1.970524239013255,
+          "mean_best_static_equity_leave": 3.4764659879216775,
+          "mean_selected_minus_best_equity_leave": -1.5059417489084226,
+          "mean_static_equity_regret": 1.1402459560281637,
+          "static_equity_top_action_rate": 0.7896440129449838,
+          "alternative_leave_change_rate": 0.21035598705501618
+        }
+      },
+      "paired_cluster_selected_leave_delta_depth2_minus_control": -1.1682240647691184,
+      "paired_cluster_bootstrap_95_ci": [
+        -3.911902701163484,
+        1.6322344148818346
+      ],
+      "paired_clusters": 40
+    }
+  },
+  "all_phases": {
+    "arms": {
+      "M1126_control": {
+        "plays": 937,
+        "mean_selected_leave": 2.383771607507191,
+        "mean_best_static_equity_leave": 3.3827748083670524,
+        "mean_selected_minus_best_equity_leave": -0.9990032008598612,
+        "mean_static_equity_regret": 0.5368900738587938,
+        "static_equity_top_action_rate": 0.8527214514407684,
+        "alternative_leave_change_rate": 0.1472785485592316
+      },
+      "M1126_depth2": {
+        "plays": 943,
+        "mean_selected_leave": 1.679024377758768,
+        "mean_best_static_equity_leave": 2.8984421846285966,
+        "mean_selected_minus_best_equity_leave": -1.219417806869829,
+        "mean_static_equity_regret": 0.7570636181105501,
+        "static_equity_top_action_rate": 0.8176033934252386,
+        "alternative_leave_change_rate": 0.1823966065747614
+      }
+    },
+    "paired_cluster_selected_leave_delta_depth2_minus_control": -0.7349476787258072,
+    "paired_cluster_bootstrap_95_ci": [
+      -2.039013226529495,
+      0.612997452468559
+    ],
+    "paired_clusters": 40
+  },
+  "limitations": [
+    "retrospective panel diagnostic, not a strength endpoint",
+    "static equity is only a comparator, not an oracle",
+    "depth2 actions and resulting boards/racks differ across arms"
+  ]
+}

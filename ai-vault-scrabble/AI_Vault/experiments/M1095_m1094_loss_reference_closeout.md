@@ -1,0 +1,9 @@
+# M1095 M1094 loss/control reference closeout
+
+**No repeatable W/D correction identified.** The frozen sample selected six narrow losses (-1 to -26) and four nearest wins (+11 to +30) from ten distinct M1094 seed clusters. Each selected historical action replayed as legal, and each action was present in the champion's six-root equity pool. Root omission is therefore unsupported in this slice.
+
+For each public view, the recorded action and up to seven legal roots were evaluated on 128 discovery and 256 held-out common unseen-rack worlds using native legacy depth-two continuations. Win/draw/loss came from the public actor-relative lead plus modeled continuation margin; this is a shallow position estimate, not full-game W/D. The held-out W/D policy improved match-point estimate in 2/6 loss positions; mean paired delta was +0.028, seed-cluster bootstrap 95% CI [-0.001, +0.059]. Four controls averaged +0.033 [0.000, +0.100]. The same action policy did not show a loss-specific effect. Mean modeled spread delta on loss views was +1.4 points (per-position pooled); do not read this as recovered wins. Discovery-selected W/D and spread actions differed in 4/6 losses and 1/4 controls.
+
+Decision: no source change or opt-in correction is supported; leave champion defaults unchanged. Move the competitive route to pinned Macondo v0.13.9 `LEVEL5_PROBABILISTIC` (`macondo-level5-prob`), the strongest operational Macondo profile available locally. SIMMING remains unsuitable at the current clock boundary: M1079's two seat-swapped games both exact-no-proof forfeited. Use fresh seeds and a new prospective panel; M1038 remains held.
+
+Artifacts: `M1095_toronto_loss_reference_preregistration.md`, `M1095_frozen_sample.json`, `M1095_paired_continuation_progress.jsonl`, `M1095_paired_continuation_results.json`, and runner `mitsake/scripts/m1095_m1094_loss_reference.py`. No games or official seeds were used.

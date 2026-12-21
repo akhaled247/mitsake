@@ -1,0 +1,7 @@
+# M1065 preregistration: independent clock-aware budget96 feasibility
+
+M1064 used seeds 20301571-20301574, then stopped after one unrecorded game because its frozen metadata omitted `git_head`; that block is permanently retired and excluded. No game result is used. M1065 is a separate fresh exploratory feasibility block with the same frozen criteria, not pooled with M1064. M1038 remains held.
+
+Compare unchanged E4+S8 budget96 with an otherwise identical clock-aware candidate: existing absolute cooperative decision deadline, 100 ms internal reserve, and per-call ceiling `min(2500 ms, max(100 ms, remaining_side_clock - 200 ms))`. Control is production champion. Four fresh NWL23/WESPA-double seat-swapped clusters, seeds 20301575-20301578, one worker, 15,000 ms cumulative game clock per side. Primary descriptive W/D points and paired cluster outcomes; N=4 is exploratory with no strength/promotion claim. Report clock forfeits/overrun, legality/completion, spread excluding forfeits, bilateral charged clocks, whole-game wall, full/fallback trials and multi-root activation. No tuning, pooled inference or replacement seeds. Persist each whole game before continuing; interruption retires the block.
+
+Proceed only after corrected source freeze including `git_head`, synthetic clock/side-independence pilot, legal candidate/champion smoke, and >=2 roots on cold-opening plus replay views. No M1038 modification or NWL23 cloud transfer.

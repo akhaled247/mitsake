@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "C:\GitHub\scrabble\ai-vault-scrabble\AI_Vault\experiments\M1233_magpie_sampled_rack_policy_prediction.py", line 298, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "C:\GitHub\scrabble\ai-vault-scrabble\AI_Vault\experiments\M1233_magpie_sampled_rack_policy_prediction.py", line 267, in main
+    ll,llci,_=clustered_metrics(predictions,seeds,"logloss_reduction")
+              ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\GitHub\scrabble\ai-vault-scrabble\AI_Vault\experiments\M1233_magpie_sampled_rack_policy_prediction.py", line 215, in clustered_metrics
+    seed_to_hash = {row["seed_for_fold"]: row["cluster_hash"] for row in predictions}
+                    ~~~^^^^^^^^^^^^^^^^^
+KeyError: 'seed_for_fold'

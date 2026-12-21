@@ -1,0 +1,11 @@
+# M-985 official launcher freeze stop and prospective seed amendment
+
+M-985's nonofficial smoke `98500001` completed and passed the corrected outcome-blind integrity audit. The first audit version had two metadata expectation defects: it expected a smoke-suffixed experiment ID and a false-valued `seat_swap_pairs` field, while the harness emits `M-985` and omits that field when seat swapping is disabled. The initial failed audit is preserved as `M-985_smoke_98500001_integrity_auditor_bug.json`; the corrected report is `M-985_smoke_98500001_integrity.json`.
+
+The first official seed block, `20300575–20300674`, was marked `INVOKED_RETIRED` before attempting the frozen launcher, as required. The launcher rejected the run before starting its panel child because the corrected audit script's hash differed from the original freeze. No helper, official game, or result JSON was produced. This is a launch-integrity stop, not an engine or measurement result. Retire the entire block permanently; do not roll the registry back or reuse it.
+
+## Prospective amendment
+
+Before any official game, reserve fresh block `20300675–20300774` after a zero-hit exact collision scan of repository experiment JSON. Use the unchanged M-985 treatment, comparison, clock interval model, paired 100-game-cluster analysis, thresholds, and runtime budgets. The seed change exists only because the first block was retired at the launcher gate; it does not change any criterion or depend on outcomes. Mark the replacement block `INVOKED_RETIRED` immediately before one launcher attempt. Any failure permanently retires it. The smoke remains valid because the corrected smoke audit and run-affecting panel/helper/native/engine sources are frozen and unchanged; the corrected audit hash is recorded in the amended freeze metadata.
+
+The amended M-985 freeze verified successfully after recording both the original and corrected audit hashes. The replacement block was later invoked once and is documented in `M-985_integrity_stop.md`: the panel ended after 10,330.24 seconds with no results JSON because pinned Macondo v0.13.9 panicked in `endGameBest` after its endgame solver returned an empty sequence. The block remains permanently retired; no official outcomes were accessed.

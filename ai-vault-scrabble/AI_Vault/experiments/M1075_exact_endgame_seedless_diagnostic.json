@@ -1,0 +1,112 @@
+{
+  "experiment_id": "M1075",
+  "status": "SEEDLESS_DIAGNOSTIC_ONLY",
+  "cases": [
+    {
+      "status": "completed",
+      "plays": [
+        "O3 AnOXIA"
+      ],
+      "metrics": [
+        {
+          "bestplay_elapsed_ns": 2496222600,
+          "context_error": "context deadline exceeded",
+          "details": "[Value: +43] 1)  O3 AnOXIA (47) | 2)  2F FO(R)E (32) | 3) ~13B (D)E (16) "
+        }
+      ],
+      "case": "empty_bag_control",
+      "source_seed": 20301611,
+      "source_game": 0,
+      "source_turn": 20,
+      "mode": "exact_endgame",
+      "bag_count": 0,
+      "scores": [
+        351,
+        292
+      ],
+      "current_rack": "?AAEIOX",
+      "elapsed_wall_ms": 2629.166,
+      "seedless": true
+    },
+    {
+      "status": "completed",
+      "plays": [
+        "15A ZEDS"
+      ],
+      "metrics": [
+        {
+          "bestplay_elapsed_ns": 2491840200,
+          "context_error": "context deadline exceeded",
+          "details": "[Value: +31] 1) 15A ZEDS (55) | 2) B10 TANGL(E) (18) "
+        }
+      ],
+      "case": "empty_bag_tight_position",
+      "source_seed": 20301612,
+      "source_game": 1,
+      "source_turn": 21,
+      "mode": "exact_endgame",
+      "bag_count": 0,
+      "scores": [
+        420,
+        355
+      ],
+      "current_rack": "DERRSTZ",
+      "elapsed_wall_ms": 2626.611,
+      "seedless": true
+    },
+    {
+      "status": "completed",
+      "plays": [
+        "C10 E.UI"
+      ],
+      "metrics": [
+        {
+          "bestplay_elapsed_ns": 2488672700,
+          "context_error": "context deadline exceeded",
+          "details": "C10 E(T)UI          8.33    % \ud83e\udd1d: [?] \ud83d\udc4e: [G] [L] [N] [P] [W]  "
+        }
+      ],
+      "case": "one_tile_bag_near_empty",
+      "source_seed": 20301614,
+      "source_game": 0,
+      "source_turn": 20,
+      "mode": "simming",
+      "bag_count": 1,
+      "scores": [
+        423,
+        424
+      ],
+      "current_rack": "EGIOPUU",
+      "elapsed_wall_ms": 2590.808,
+      "seedless": true
+    }
+  ],
+  "m1074_failure_recovery": {
+    "source_event": {
+      "seed": 20301608,
+      "game_index": 1,
+      "turn_index": 20,
+      "player": 0,
+      "bag_count_before": 0,
+      "scores_before": [
+        361,
+        311
+      ]
+    },
+    "recovered_public_board": true,
+    "recovered_acting_rack": false,
+    "raw_helper_stdout_stderr_or_return_code_in_original_event": false,
+    "replayable_exact_failure": false,
+    "reason": "M1074 persisted public board and rack sizes at decision_error but omitted acting Macondo rack; prior turn is the other actor and does not reveal it. Original adapter event retained neither helper bytes nor process return code."
+  },
+  "interpretation": {
+    "all_three_seedless_calls_returned_one_legal_play_and_metric": true,
+    "exact_endgame_probe_count": 2,
+    "exact_endgame_probes_completed_without_adapter_error": 2,
+    "exact_endgame_probes_hit_context_deadline": 2,
+    "exact_endgame_capped_result_is_acceptable_for_feasibility": false,
+    "near_empty_simming_probe_completed": true,
+    "new_48_game_block_authorized": false,
+    "next_gate": "Treat capped exact/no-proof as unresolved under existing M1074 rules; run a separately preregistered small seat-swapped feasibility pair only after helper behavior has an explicit operational policy and diagnostics are frozen."
+  }
+}

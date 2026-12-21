@@ -69,6 +69,15 @@ _SEARCH_DIAG_KEYS = (
     "posterior_effective_sample_size_sum",
     "posterior_sampling_seconds",
     "posterior_fallbacks",
+    "macondo_bestplay_wall_ms_total",
+    "macondo_bestplay_wall_ms_by_decision",
+    "macondo_bestplay_context_errors",
+    "macondo_process_cpu_seconds",
+    "macondo_helper_wall_seconds_total",
+    "macondo_helper_call_count",
+    "macondo_helper_timed_out",
+    "macondo_helper_cpu_limit_fired",
+    "mitsake_process_cpu_seconds",
 )
 
 CHAMPION_CANDIDATES = 6
@@ -178,6 +187,8 @@ def merge_external_scores(
     search_depth2_reply_tau: float = 10.0,
     search_depth2_reply_score_uniform: bool = False,
     search_pair_trial_samples: bool = False,
+    search_native_partial_opponent_rack: bool = False,
+    search_depth2_parallel_inner_movegen: bool = False,
     search_consider_exchanges: bool = False,
     search_depth2_pure_trials: bool = False,
 ) -> dict[str, Any]:
@@ -276,6 +287,8 @@ def merge_external_scores(
             "search_depth2_reply_tau": search_depth2_reply_tau,
             "search_depth2_reply_score_uniform": search_depth2_reply_score_uniform,
             "search_pair_trial_samples": search_pair_trial_samples,
+            "search_native_partial_opponent_rack": search_native_partial_opponent_rack,
+            "search_depth2_parallel_inner_movegen": search_depth2_parallel_inner_movegen,
             "search_consider_exchanges": search_consider_exchanges,
             "search_depth2_pure_trials": search_depth2_pure_trials,
         }

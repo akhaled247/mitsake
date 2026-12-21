@@ -1,0 +1,22 @@
+{
+  "experiment": "M1243",
+  "stage": "smoke_pass_before_partition_generation",
+  "source_freeze_sha256": "712a01f5c0a9e061bc5687018904b197649bb51080de454b031769afe6d4400c",
+  "seed": 124309999,
+  "output": "M1243_spatial_smoke_124309999.jsonl",
+  "output_sha256": "b46be97071196b6c623069a70289de60bb0ed10d4ec240fbf33f66a061b8374f",
+  "complete_games": 1,
+  "positions": 23,
+  "next_opponent_targets_available": 22,
+  "next_self_targets_available": 21,
+  "wdl_label_counts_loss_draw_win": [11, 0, 12],
+  "checks": {
+    "seed_is_excluded_from_partitions": true,
+    "game_completed_and_rows_nonempty": true,
+    "board_transitions_add_tiles_only": true,
+    "owner_history_snapshot_no_future_leakage": true,
+    "tile_distribution_conserved_for_all_rows": true,
+    "split_and_seed_recorded": true
+  },
+  "inference": "mechanism/data smoke only; no model fit or strength inference"
+}

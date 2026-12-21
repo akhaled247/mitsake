@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "C:\GitHub\scrabble\ai-vault-scrabble\AI_Vault\experiments\M1239_m1099_mitsake_bingo_opportunity_conversion.py", line 178, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "C:\GitHub\scrabble\ai-vault-scrabble\AI_Vault\experiments\M1239_m1099_mitsake_bingo_opportunity_conversion.py", line 161, in main
+    contrasts = {f"{phase}_{metric}": contrast(game_rows, phase, metric)
+                                      ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\GitHub\scrabble\ai-vault-scrabble\AI_Vault\experiments\M1239_m1099_mitsake_bingo_opportunity_conversion.py", line 77, in contrast
+    w, l = get(sample)
+           ~~~^^^^^^^^
+  File "C:\GitHub\scrabble\ai-vault-scrabble\AI_Vault\experiments\M1239_m1099_mitsake_bingo_opportunity_conversion.py", line 70, in get
+    return value(wins), value(losses)
+                        ~~~~~^^^^^^^^
+  File "C:\GitHub\scrabble\ai-vault-scrabble\AI_Vault\experiments\M1239_m1099_mitsake_bingo_opportunity_conversion.py", line 60, in value
+    raise ValueError("M1239 outcome sample has a zero phase denominator")
+ValueError: M1239 outcome sample has a zero phase denominator

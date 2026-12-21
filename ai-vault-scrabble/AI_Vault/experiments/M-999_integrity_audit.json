@@ -1,0 +1,50 @@
+{
+  "experiment_id": "M-999",
+  "audit_class": "INTEGRITY_ONLY",
+  "outcome_blind": true,
+  "strength_analysis": "prohibited",
+  "outcome_analysis_prohibited": true,
+  "audit_verdict": "INTEGRITY_STOP",
+  "overall": "fail",
+  "exact_failure_reason": "baseline arm exited 1; candidate arm not started",
+  "panel_exit_codes": {
+    "baseline": 1,
+    "candidate": null
+  },
+  "seed_block": "20301195-20301294",
+  "seed_lifecycle": "INVOKED_RETIRED",
+  "counts": {},
+  "criteria": [],
+  "orchestration_provenance": {
+    "runner": {
+      "absolute_path": "C:\\GitHub\\scrabble\\ai-vault-scrabble\\AI_Vault\\experiments\\M-999_run_panel.py",
+      "sha256": "7c93c91aad641fba8f3d7dee3fc4f6756aaaf2c389acdf59c51ad0d9c681a142"
+    },
+    "phase2_source_freeze_json": {
+      "absolute_path": "C:\\GitHub\\scrabble\\ai-vault-scrabble\\AI_Vault\\experiments\\M-999_phase2_source_freeze.json",
+      "sha256": "a2f949a42ad51bf9777868630925009e50f419f9d1da0f28db60aed5efe4e465"
+    },
+    "preregistration": {
+      "absolute_path": "C:\\GitHub\\scrabble\\ai-vault-scrabble\\AI_Vault\\experiments\\M-999_depth2_inner_score_exch_macondo_preregistration.md",
+      "sha256": "0bb215e00a4b1807dc7ab2fbbcf93a80e7e760fae4d8c851501be87e6f6a7839"
+    },
+    "source_bundle": {
+      "patch": {
+        "absolute_path": "C:\\GitHub\\scrabble\\ai-vault-scrabble\\AI_Vault\\experiments\\M-998_phase2_worktree_vs_cf6cd80.patch",
+        "relative_path": "ai-vault-scrabble/AI_Vault/experiments/M-998_phase2_worktree_vs_cf6cd80.patch",
+        "sha256": "69dcb6f6cf40e5dc459c5a7291670a31d6496683cd092a8080823ea711bca5ae",
+        "bytes": 22503
+      },
+      "zip": {
+        "absolute_path": "C:\\GitHub\\scrabble\\ai-vault-scrabble\\AI_Vault\\experiments\\M-998_phase2_source_bundle.zip",
+        "relative_path": "ai-vault-scrabble/AI_Vault/experiments/M-998_phase2_source_bundle.zip",
+        "sha256": "cc14846e986785e5bb836d9c72d5cdb73ec915b70c9d73feabb0905cde2cdbf6",
+        "bytes": 1065845
+      }
+    },
+    "effective_subprocess_environment": {
+      "PYTHONPATH": "C:\\GitHub\\scrabble-wt-m969-score-exch\\mitsake\\isolated_native_site;C:\\GitHub\\scrabble-wt-m969-score-exch\\mitsake",
+      "PYO3_PYTHON": "C:\\GitHub\\scrabble\\mitsake\\.venv\\Scripts\\python.exe"
+    }
+  }
+}

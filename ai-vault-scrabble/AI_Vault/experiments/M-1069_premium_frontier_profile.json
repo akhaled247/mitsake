@@ -1,0 +1,42 @@
+{
+  "experiment_id": "M1069",
+  "diagnostic_positions": 7,
+  "matched_opponent_rack_worlds_per_position": 32,
+  "reference_action_differences": 5,
+  "premium_frontier_model_coefficient": -1.355315177994115,
+  "holdout_positions": 6,
+  "holdout_action_changes": 2,
+  "mean_frontier_feature_cost_ms": 1.0053500688324373,
+  "max_frontier_feature_cost_ms": 1.2380999978631735,
+  "holdout_cap_hits": 2,
+  "holdout_changed_action_reference": [
+    {
+      "stratum": "mid",
+      "role": "loss",
+      "baseline_action": "F3 FAQUIR 20",
+      "reranker_action": "4H CAURI 16",
+      "paired_reference_delta": -5.401812476105988,
+      "ci95": [
+        -14.428812448866665,
+        3.367218753322959
+      ],
+      "positive_worlds": 18,
+      "negative_worlds": 14
+    },
+    {
+      "stratum": "mid",
+      "role": "control",
+      "baseline_action": "7G WAX 55",
+      "reranker_action": "15A WAX 52",
+      "paired_reference_delta": 2.1046875859610736,
+      "ci95": [
+        -4.079468623269349,
+        9.072093724738806
+      ],
+      "positive_worlds": 15,
+      "negative_worlds": 16
+    }
+  ],
+  "retained": false,
+  "clocked_selfplay_run": false
+}

@@ -1,0 +1,47 @@
+{
+  "experiment": "M1092 seedless Quackle replay/clock preflight",
+  "quackle_commit": "35e11bb21a3bf362c533541d0b5fe8ad92a0c08f",
+  "frozen_hashes": {
+    "m1090_adapter.cpp": "E8931853F98F6A51CCABC61792B02E734F0F3A075DA0A4312B738485699AFA99",
+    "m1092_runner.py": "230E2EBB29FA7D50E80E83869F711E5D841F47E9B513C55CC3150815E4E6EB5A",
+    "m1090_adapter": "8DCFF67E11CE522491B1C32E50BFD567127DAAB8DC1856362963E6CCEC26F13D"
+  },
+  "adapter_returncode": 0,
+  "adapter_preflight": {
+    "champion_decisions_legal": true,
+    "champion_ordinary": "H7 WAX",
+    "champion_workers": 4,
+    "exchange_valid": true,
+    "late_move": "8G WO",
+    "late_valid": true,
+    "late_wall_ms": 72.710187,
+    "mapped_exchange": "-A",
+    "mapped_pass": "- ",
+    "ordinary_move": "8G WAX",
+    "ordinary_valid": true,
+    "ordinary_wall_ms": 218.910293,
+    "pass_valid": true,
+    "preflight": true
+  },
+  "actual_quackle_decision_trace_audit": {
+    "decisions": 1,
+    "legal_actions": 1,
+    "continuity": "board, actor, scores and bag verified"
+  },
+  "synthetic_process_returncodes": {
+    "nonzero_returncode": 37,
+    "zero_returncode": 0
+  },
+  "two_turn_synthetic_replay_audit": {
+    "continuity": "board, actor, scores and bag verified",
+    "decisions": 2,
+    "fixture": "two alternating legal actions from a fresh valid Mitsake game",
+    "legal_actions": 2
+  },
+  "clock": "equal 60000ms cumulative per side; cooperative 2s dispatch only; overrun forfeit",
+  "threads": {
+    "quackle": 1,
+    "mitsake": 4
+  },
+  "NWL23": "local generated only"
+}

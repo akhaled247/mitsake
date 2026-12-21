@@ -1,0 +1,466 @@
+{
+  "experiment_id": "M-967",
+  "audit_class": "INTEGRITY_ONLY",
+  "outcome_blind": true,
+  "strength_analysis": "prohibited",
+  "outcome_analysis_prohibited": true,
+  "overall": "fail",
+  "audit_verdict": "INTEGRITY_STOP",
+  "panel_exit_code": 1,
+  "utc_start": "2026-12-12T05:20:52Z",
+  "utc_end": "2026-12-12T07:02:50Z",
+  "seed_block": "20299675-20299774",
+  "seed_lifecycle": "INVOKED_RETIRED",
+  "exact_failure_reason": "Panel child exited 1 without writing M-967_results.json. After 144/200 outcome-blind progress lines (stdout L144: game 144/200 seed=20299746), Macondo helper macondo-cgp-bot-v0.13.9-context-bound-m964.exe helper-trace record 1808/1808 returned returncode=2 (timed_out=false, cpu_limit_fired=false). stderr L1-41: RuntimeError from worktree macondo_client.py:617 (macondo_bot_play) wrapping helper exit 2; helper stderr_tail contains JSON log error=context deadline exceeded message=abdada-error then panic: runtime error: index out of range [0] with length 0 in github.com/domino14/macondo/ai/bot.endGameBest (elite.go:166). Prereg Integrity items 4 and 5 fail: fewer than 200 complete legal games / 100 pairs; missing results JSON; helper returncode != 0. Not a Python communicate/watchdog timeout. Outcome analysis is prohibited.",
+  "counts": {
+    "stdout_log_present_bytes": 3924,
+    "stderr_log_present_bytes": 3178,
+    "helper_trace_present_bytes": 1032071,
+    "results_json_exists": false,
+    "process_status_utc_elapsed_seconds": 6118.0,
+    "freeze_paths_checked": 20,
+    "complete_game_rows": 0,
+    "scheduled_games": 200,
+    "games_field": null,
+    "stdout_progress_lines": 144,
+    "stdout_has_trailing_json_echo": false,
+    "helper_trace_records": 1808,
+    "helper_nonzero_returncode_count": 1,
+    "helper_watchdog_or_timeout_count": 0,
+    "seed_block": "20299675-20299774",
+    "seed_lifecycle": "INVOKED_RETIRED"
+  },
+  "evidence": {
+    "preregistration": "ai-vault-scrabble/AI_Vault/experiments/M-967_depth2_deadline_macondo_preregistration.md#Integrity",
+    "prereg_integrity_items_failed": [4, 5],
+    "process_status": {
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-967_process_status.json",
+      "fields": ["panel_exit_code=1", "results_json_exists=false", "helper_trace_jsonl_exists=true"]
+    },
+    "stdout": {
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-967_panel_stdout.log",
+      "lines": "L1-L144",
+      "last_line": "game 144/200 seed=20299746",
+      "note": "144 consecutive progress lines; seed=20299675+((g-1)//2); no spread= tokens; no trailing JSON echo"
+    },
+    "stderr": {
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-967_panel_stderr.log",
+      "lines": "L1-L41",
+      "raise_site": "mitsake/scrabble_engine/macondo_client.py:617 (worktree)",
+      "wrapper_frames": ["m962_outcome_blind_panel.py:566/534", "ex043_macondo_panel.py:542", "m962_outcome_blind_panel.py:211", "macondo_match.py:436/499/552", "game.py:388"],
+      "helper_exit": 2,
+      "helper_panic": "index out of range [0] with length 0 at elite.go:166 endGameBest"
+    },
+    "helper_trace": {
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-967_helper_trace.jsonl",
+      "records": 1808,
+      "failing_record": 1808,
+      "failing_fields_inspected": ["returncode", "timed_out", "cpu_limit_fired", "executable", "wall_seconds", "user_cpu_seconds", "kernel_cpu_seconds"],
+      "play_or_score_fields": "not_inspected"
+    },
+    "launcher": {
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-967_launch.ps1",
+      "registered_flags_present": ["--search-rollout-depth 2", "--search-total-decision-deadline-ms 2500", "--search-candidates 12", "--search-trials 8", "--search-candidate-pool equity_score_union", "--search-warmup-native", "--base-seed 20299675", "--games 200", "--seat-swap-pairs", "--macondo-opponent macondo-elite"],
+      "no_turn_jsonl_out": true,
+      "helper_env": "MACONDO_CGP_BOT_EXE=...context-bound-m964.exe"
+    },
+    "freeze_manifest": "ai-vault-scrabble/AI_Vault/experiments/M-967_candidate_freeze_manifest.json",
+    "seed_registry_row": "docs/plan/benchmark-seeds.md line starting | 20299675 | status INVOKED_RETIRED (read-only)"
+  },
+  "criteria": [
+    {
+      "id": "required_artifacts_present",
+      "status": "fail",
+      "cause": "M-967_results.json missing; other required logs/trace/status/prereg/manifest/launcher/stage-A present"
+    },
+    {
+      "id": "panel_process_exited_zero",
+      "status": "fail",
+      "cause": "M-967_process_status.json panel_exit_code=1"
+    },
+    {
+      "id": "process_status_experiment_id",
+      "status": "pass"
+    },
+    {
+      "id": "process_status_utc_window_parseable",
+      "status": "pass"
+    },
+    {
+      "id": "panel_elapsed_utc_limit",
+      "status": "pass"
+    },
+    {
+      "id": "freeze_and_pin_hashes",
+      "status": "pass"
+    },
+    {
+      "id": "worktree_head",
+      "status": "pass"
+    },
+    {
+      "id": "results_json_object",
+      "status": "fail",
+      "cause": "M-967_results.json does not exist"
+    },
+    {
+      "id": "games_detail_present",
+      "status": "fail",
+      "cause": "M-967_results.json does not exist"
+    },
+    {
+      "id": "exactly_200_games",
+      "status": "fail",
+      "cause": "no results JSON; stdout progress stopped at 144/200"
+    },
+    {
+      "id": "experiment_id",
+      "status": "fail",
+      "cause": "unrecorded in results JSON (absent)"
+    },
+    {
+      "id": "opponent_bot",
+      "status": "fail",
+      "cause": "unrecorded in results JSON (absent); launcher did pass --macondo-opponent macondo-elite"
+    },
+    {
+      "id": "macondo_bot_code",
+      "status": "fail",
+      "cause": "unrecorded in results JSON (absent)"
+    },
+    {
+      "id": "lexicon_nwl23",
+      "status": "fail",
+      "cause": "unrecorded in results JSON (absent); launcher did pass --lexicon lexicons\\nwl23.txt"
+    },
+    {
+      "id": "frozen_deadline_flag_2500",
+      "status": "fail",
+      "cause": "unrecorded in results JSON (absent); launcher did pass --search-total-decision-deadline-ms 2500"
+    },
+    {
+      "id": "required_warmup",
+      "status": "fail",
+      "cause": "unrecorded in results JSON (absent); launcher did pass --search-warmup-native"
+    },
+    {
+      "id": "no_turn_jsonl_in_report",
+      "status": "fail",
+      "cause": "no results JSON to inspect; launcher argv has no --turn-jsonl-out"
+    },
+    {
+      "id": "no_turn_jsonl_file",
+      "status": "pass"
+    },
+    {
+      "id": "seat_swap_pairs_flag",
+      "status": "fail",
+      "cause": "unrecorded in results JSON (absent); launcher did pass --seat-swap-pairs"
+    },
+    {
+      "id": "preserve_agent_racks_off",
+      "status": "fail",
+      "cause": "unrecorded in results JSON (absent)"
+    },
+    {
+      "id": "candidate_knobs_recorded",
+      "status": "fail",
+      "cause": "unrecorded in results JSON (absent); launcher argv has depth 2, cap 2500, 12x8, equity_score_union"
+    },
+    {
+      "id": "extra_search_packages_off",
+      "status": "fail",
+      "cause": "unrecorded in results JSON (absent)"
+    },
+    {
+      "id": "parallel_root_policy_is_champion_legacy_fixed",
+      "status": "fail",
+      "cause": "unrecorded in results JSON (absent)"
+    },
+    {
+      "id": "reject_score_sacrifice_override",
+      "status": "fail",
+      "cause": "unrecorded in results JSON (absent)"
+    },
+    {
+      "id": "provenance_present",
+      "status": "fail",
+      "cause": "M-967_results.json absent"
+    },
+    {
+      "id": "workers_and_timeout_env",
+      "status": "fail",
+      "cause": "unrecorded in results provenance; launcher set MITSAKE_SEARCH_PARALLEL_WORKERS=1, MACONDO_BOT_SIM_THREADS=1, GOMAXPROCS=1, MACONDO_BOT_DECISION_TIMEOUT_SEC=2.5, MACONDO_CGP_BOT_TIMEOUT_SIM=600"
+    },
+    {
+      "id": "provenance_native_pyd",
+      "status": "fail",
+      "cause": "unrecorded in results JSON; freeze/live .pyd SHA-256 still matches pin d24e2475..."
+    },
+    {
+      "id": "provenance_macondo_exe",
+      "status": "fail",
+      "cause": "unrecorded in results JSON; freeze/live macondo.exe SHA-256 still matches pin"
+    },
+    {
+      "id": "provenance_corrected_helper",
+      "status": "fail",
+      "cause": "unrecorded in results JSON; freeze/live m964 helper SHA-256 still matches pin; trace executable basename is context-bound-m964.exe"
+    },
+    {
+      "id": "provenance_kwg",
+      "status": "fail",
+      "cause": "unrecorded in results JSON; freeze/live NWL23.kwg SHA-256 still matches pin"
+    },
+    {
+      "id": "provenance_klv2",
+      "status": "fail",
+      "cause": "unrecorded in results JSON; freeze/live NWL23.klv2 SHA-256 still matches pin"
+    },
+    {
+      "id": "m963_truncated_helper_not_used",
+      "status": "pass"
+    },
+    {
+      "id": "opponent_version_env",
+      "status": "fail",
+      "cause": "unrecorded in results JSON; launcher set EX043_OPPONENT_VERSION to the registered m964 SIMMING string"
+    },
+    {
+      "id": "panel_elapsed_trackable",
+      "status": "fail",
+      "cause": "no results provenance.process_clocks; UTC window from process_status is parseable separately"
+    },
+    {
+      "id": "panel_elapsed_le_57600s",
+      "status": "pass",
+      "cause": "evaluated from process_status utc_start/utc_end only (6118s)"
+    },
+    {
+      "id": "wrapper_sha256_frozen",
+      "status": "fail",
+      "cause": "unrecorded in results JSON; worktree wrapper SHA-256 still matches pin 01c35edf..."
+    },
+    {
+      "id": "worktree_path_isolated",
+      "status": "fail",
+      "cause": "unrecorded in results JSON; launcher WorkingDirectory/isolated-worktree is C:\\GitHub\\scrabble-wt-m967-depth2-deadline"
+    },
+    {
+      "id": "helper_trace_structurally_complete",
+      "status": "pass"
+    },
+    {
+      "id": "helper_returncodes_zero",
+      "status": "fail",
+      "cause": "helper_trace.jsonl record 1808 returncode=2; records 1-1807 returncode=0"
+    },
+    {
+      "id": "helper_trace_no_watchdog_or_timeout",
+      "status": "pass"
+    },
+    {
+      "id": "helper_trace_corrected_m964_executable",
+      "status": "pass"
+    },
+    {
+      "id": "helper_trace_ipc_fields_finite_nonnegative",
+      "status": "pass"
+    },
+    {
+      "id": "helper_trace_not_m963_truncated_binary",
+      "status": "pass"
+    },
+    {
+      "id": "ordered_game_index_0_199",
+      "status": "fail",
+      "cause": "no games_detail"
+    },
+    {
+      "id": "exactly_100_adjacent_seat_swap_pairs",
+      "status": "fail",
+      "cause": "panel stopped after 144 progress lines; no 100 complete pairs in results"
+    },
+    {
+      "id": "seeds_base_plus_index_over_2",
+      "status": "fail",
+      "cause": "cannot verify 200 games; stdout L1-L144 seeds match 20299675+((g-1)//2) only for completed progress"
+    },
+    {
+      "id": "seat_swap_within_pairs",
+      "status": "fail",
+      "cause": "no games_detail"
+    },
+    {
+      "id": "no_replacements_retries",
+      "status": "pass"
+    },
+    {
+      "id": "no_truncation",
+      "status": "fail",
+      "cause": "panel aborted mid-game 145; no complete 200-row games_detail"
+    },
+    {
+      "id": "truncated_games_aggregate_zero",
+      "status": "fail",
+      "cause": "no results JSON truncated_games field"
+    },
+    {
+      "id": "legal_completed_games",
+      "status": "fail",
+      "cause": "fewer than 200 complete legal games"
+    },
+    {
+      "id": "mitsake_decision_walls_finite_positive",
+      "status": "unverifiable",
+      "cause": "no games_detail; not inspected"
+    },
+    {
+      "id": "positive_whole_game_mitsake_wall_totals",
+      "status": "unverifiable",
+      "cause": "no games_detail; not inspected"
+    },
+    {
+      "id": "mitsake_arm_decision_wall_le_36000s",
+      "status": "unverifiable",
+      "cause": "prereg item 6 only if trackable; games_detail absent"
+    },
+    {
+      "id": "persisted_macondo_bestplay_and_cpu_fields",
+      "status": "fail",
+      "cause": "no games_detail rows"
+    },
+    {
+      "id": "context_error_allowed_values_only",
+      "status": "unverifiable",
+      "cause": "no games_detail; helper stdout/play payloads not opened"
+    },
+    {
+      "id": "bestplay_elapsed_nonnegative_unclipped",
+      "status": "unverifiable",
+      "cause": "no games_detail"
+    },
+    {
+      "id": "positive_whole_game_macondo_wall_totals",
+      "status": "unverifiable",
+      "cause": "no games_detail"
+    },
+    {
+      "id": "helper_trace_count_equals_macondo_decisions",
+      "status": "fail",
+      "cause": "cannot equalize 1808 trace rows to Macondo decisions without games_detail; last row is a failed helper call"
+    },
+    {
+      "id": "macondo_arm_decision_wall_le_36000s",
+      "status": "unverifiable",
+      "cause": "prereg item 6 only if trackable; games_detail absent"
+    },
+    {
+      "id": "stderr_no_watchdog_timeout",
+      "status": "fail",
+      "cause": "stderr L1-L41 is a nonempty RuntimeError traceback (helper exit 2 / Go panic); helper timed_out=false and cpu_limit_fired=false on all 1808 records"
+    },
+    {
+      "id": "logs_no_turn_jsonl_flag",
+      "status": "pass"
+    },
+    {
+      "id": "logs_no_replacement_language",
+      "status": "pass"
+    },
+    {
+      "id": "no_constructor_deadline_valueerror",
+      "status": "pass"
+    },
+    {
+      "id": "stdout_progress_seed_index_only",
+      "status": "fail",
+      "cause": "progress lines L1-L144 are seed/index-only and correctly sequenced, but count is 144 not 200"
+    },
+    {
+      "id": "stdout_trailing_report_echo_after_progress",
+      "status": "fail",
+      "cause": "no trailing JSON report echo; log ends at progress L144"
+    },
+    {
+      "id": "seed_block_identity",
+      "status": "pass"
+    },
+    {
+      "id": "seed_lifecycle_reflects_launched_panel",
+      "status": "pass"
+    },
+    {
+      "id": "merge_script_hash",
+      "status": "pass"
+    },
+    {
+      "id": "focused_test_hash",
+      "status": "pass"
+    },
+    {
+      "id": "stage_a_helper_contract_hash",
+      "status": "pass"
+    },
+    {
+      "id": "prereg_integrity_1_freeze_pins_head",
+      "status": "pass"
+    },
+    {
+      "id": "prereg_integrity_2_launched_command_knobs",
+      "status": "pass"
+    },
+    {
+      "id": "prereg_integrity_3_no_m962_constructor_valueerror",
+      "status": "pass"
+    },
+    {
+      "id": "prereg_integrity_4_complete_legal_panel_json_trace",
+      "status": "fail",
+      "cause": "144/200 progress; missing results JSON; incomplete pairs"
+    },
+    {
+      "id": "prereg_integrity_5_helper_returncode_and_telemetry",
+      "status": "fail",
+      "cause": "helper returncode 2 on trace record 1808; no games_detail telemetry keys"
+    },
+    {
+      "id": "prereg_integrity_6_elapsed_caps",
+      "status": "pass",
+      "cause": "UTC elapsed 6118s <= 57600s; arm wall sums not trackable"
+    },
+    {
+      "id": "prereg_integrity_7_no_interim_peek_or_retry_paths",
+      "status": "pass"
+    }
+  ],
+  "integrity_failure_causes": [
+    "required_artifacts_present: M-967_results.json missing; other required logs/trace/status/prereg/manifest/launcher/stage-A present",
+    "panel_process_exited_zero: M-967_process_status.json panel_exit_code=1",
+    "results_json_object: M-967_results.json does not exist",
+    "games_detail_present: M-967_results.json does not exist",
+    "exactly_200_games: no results JSON; stdout progress stopped at 144/200",
+    "helper_returncodes_zero: helper_trace.jsonl record 1808 returncode=2; records 1-1807 returncode=0",
+    "exactly_100_adjacent_seat_swap_pairs: panel stopped after 144 progress lines; no 100 complete pairs in results",
+    "legal_completed_games: fewer than 200 complete legal games",
+    "prereg_integrity_4_complete_legal_panel_json_trace: 144/200 progress; missing results JSON; incomplete pairs",
+    "prereg_integrity_5_helper_returncode_and_telemetry: helper returncode 2 on trace record 1808; no games_detail telemetry keys"
+  ],
+  "unverifiable": [
+    "mitsake_decision_walls_finite_positive: no games_detail; not inspected",
+    "positive_whole_game_mitsake_wall_totals: no games_detail; not inspected",
+    "mitsake_arm_decision_wall_le_36000s: prereg item 6 only if trackable; games_detail absent",
+    "context_error_allowed_values_only: no games_detail; helper stdout/play payloads not opened",
+    "bestplay_elapsed_nonnegative_unclipped: no games_detail",
+    "positive_whole_game_macondo_wall_totals: no games_detail",
+    "macondo_arm_decision_wall_le_36000s: prereg item 6 only if trackable; games_detail absent"
+  ],
+  "notes": [
+    "No scores, winners, spreads, win rates, timing ratios, means, CIs, or arm comparisons are included.",
+    "Helper-trace play/stdout/stderr payloads and hashes were not decoded beyond returncode, timed_out, cpu_limit_fired, executable basename, and finite nonnegative IPC clocks.",
+    "M-963 and M-964 helper traces/results were not opened.",
+    "M-965/M-966 results/logs/trace were not reopened.",
+    "Seed registry was not modified. No retry was started. Experiment data and runner artifacts were not rewritten.",
+    "Go panic after context deadline exceeded in Macondo endGameBest is an opponent-helper process failure, not a Mitsake constructor ValueError."
+  ]
+}

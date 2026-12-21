@@ -3,6 +3,28 @@
 use pyo3::prelude::*;
 use pyo3::types::PyList;
 
+/// Uniform ``k``-subset without replacement via CPython ``Random.sample``.
+pub fn sample_strings_subset(
+    py: Python<'_>,
+    rng_state: &Bound<'_, PyAny>,
+    population: &[String],
+    k: usize,
+) -> PyResult<(Vec<String>, Py<PyAny>)> {
+    if k > population.len() {
+        return Err(pyo3::exceptions::PyValueError::new_err(format!(
+            "cannot sample {k} tiles from pool of {}",
+            population.len()
+        )));
+    }
+    let random = py.import("random")?;
+    let rnd = random.getattr("Random")?.call0()?;
+    rnd.call_method1("setstate", (rng_state,))?;
+    let py_list = PyList::new(py, population)?;
+    let sampled = rnd.call_method1("sample", (py_list, k))?;
+    let out: Vec<String> = sampled.extract()?;
+    Ok((out, rnd.call_method0("getstate")?.unbind()))
+}
+
 pub fn shuffle_strings(
     py: Python<'_>,
     rng_state: &Bound<'_, PyAny>,

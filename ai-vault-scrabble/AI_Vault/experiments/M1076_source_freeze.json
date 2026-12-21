@@ -1,0 +1,419 @@
+{
+  "experiment_id": "M1076",
+  "status": "FROZEN_AFTER_SEEDLESS_PREFLIGHT_BEFORE_GAMES",
+  "git_head": "b5f148c62e322123b202982dde2fb230f759c6cd",
+  "dirty_worktree": true,
+  "seed_block": [
+    20301616,
+    20301635
+  ],
+  "clusters": 20,
+  "games": 80,
+  "preregistration": "ai-vault-scrabble/AI_Vault/experiments/M1076_level5_champion_budget96_preregistration.md",
+  "preregistration_sha256": "a0723d066cf627bfccc6a63b6f241a7978ac4e69a2e584fe5bd184f3df1883ad",
+  "preflight_sha256": "9e3124c8a0fd51492b587d3c9bb33f5a4161cdbd725d200982c0ef6eca83f058",
+  "parent_evidence": {
+    "ai-vault-scrabble/AI_Vault/experiments/M1075_level5_source_freeze.json": "949dea595177ce030521660cd454c6964c9bb3876506b6995866835bcce5abb1",
+    "ai-vault-scrabble/AI_Vault/experiments/M1075_level5_seedless_preflight.json": "f8487aacc2e265ce7d586a4696147319b94874d2dbfd75d5e3c13e38ec1ad9c6",
+    "ai-vault-scrabble/AI_Vault/experiments/M1075_level5_feasibility_summary.json": "fdd2cb70306fd4c9fd0f5e1c49e14ac8012ef6d37f979be6e52d2940f274a0c7",
+    "ai-vault-scrabble/AI_Vault/experiments/M1074_macondo_notation_corpus_audit.json": "c8cd961d49f293125e649922fcbd62db1fa8f03086a22df5dd749978b98b08e3"
+  },
+  "pinned_runtime_source": {
+    "C:\\GitHub\\scrabble-wt-m964-helper-deadline\\mitsake\\cmd\\macondo-cgp-bot-v0.13.9-context-bound\\main.go": {
+      "sha256": "ec88ff10732365be75843dc3531c6b3988ba36980a2402957feb97af0c89fea5",
+      "bytes": 11270
+    },
+    "C:\\Users\\abdul\\go\\pkg\\mod\\github.com\\domino14\\macondo@v0.13.9\\montecarlo\\montecarlo.go": {
+      "sha256": "124a681939f372754d01b0525cae3aeaed2f73be14272e5be0898619dfd55b54",
+      "bytes": 45144
+    }
+  },
+  "helper_sha256": "5fd165327903aefc617ace8c9d07820555e9a77ad222aad375589ed3fd898e54",
+  "semantic_hashes": {
+    "parent_feasibility_semantics_hash": "949dea595177ce030521660cd454c6964c9bb3876506b6995866835bcce5abb1",
+    "captured_notation_corpus_hash": "c8cd961d49f293125e649922fcbd62db1fa8f03086a22df5dd749978b98b08e3",
+    "current_macondo_client_hash": "35a4ea004865a2ffc27dea8c637eb7930d55e624939e71c6b4e2900decc7d474",
+    "current_macondo_move_hash": "7177012b9a0c1765ad2964937edcdad7192d20054bc6b2eb4f2392ef5d7d181e"
+  },
+  "source": {
+    "mitsake/lexicons/nwl23.txt": {
+      "sha256": "fe303b9bee29cfe56415913e8c16bdc7c457631297bb1b74d242b16461dd540b",
+      "bytes": 2476609
+    },
+    "mitsake/scrabble_engine/agents.py": {
+      "sha256": "80cf8fbbb04e319b29f257168e905df8e9785de0b4edd0c031f4abe0194fc76f",
+      "bytes": 187782
+    },
+    "mitsake/scrabble_engine/board.py": {
+      "sha256": "418dbf7b346bc37321d3b7d883c233fb1f8f5961874b16e3bc5844b625630d5b",
+      "bytes": 3785
+    },
+    "mitsake/scrabble_engine/game.py": {
+      "sha256": "a003d5b3c5a908b54d5e2861a7a98cd5c2ca84402598538323b4108c7824721d",
+      "bytes": 17784
+    },
+    "mitsake/scrabble_engine/lexicon.py": {
+      "sha256": "2c7366125387af1aee779e4f392153e4126d158a0a2b90a1cbce62020082d0e0",
+      "bytes": 5520
+    },
+    "mitsake/scrabble_engine/m692_public_data.py": {
+      "sha256": "cdd1785089e26cd8bdaf9d0baf940fffd5d874149d4733fb11d498a0cd78d0d5",
+      "bytes": 5657
+    },
+    "mitsake/scrabble_engine/macondo_cgp.py": {
+      "sha256": "e168e5d8d2aa6a88594a877fdb50d8d6dd7899b73d30da553a84f29699c43ebe",
+      "bytes": 1679
+    },
+    "mitsake/scrabble_engine/macondo_client.py": {
+      "sha256": "35a4ea004865a2ffc27dea8c637eb7930d55e624939e71c6b4e2900decc7d474",
+      "bytes": 26562
+    },
+    "mitsake/scrabble_engine/macondo_match.py": {
+      "sha256": "e50bd0f55faa41dda54c88c6de981a0cd7af2c3ac6f53a31be8d6d4eb5bf3744",
+      "bytes": 33966
+    },
+    "mitsake/scrabble_engine/macondo_move.py": {
+      "sha256": "7177012b9a0c1765ad2964937edcdad7192d20054bc6b2eb4f2392ef5d7d181e",
+      "bytes": 3225
+    },
+    "mitsake/scrabble_engine/macondo_opponents.py": {
+      "sha256": "96fbec8d91463b2d7b8a719941b0319479132758bd05f9c0a59f38233bbdbe0f",
+      "bytes": 9428
+    },
+    "mitsake/scrabble_engine/moves.py": {
+      "sha256": "8306a58d39e1cc090d46ddec0078e81c67e4e233ec37ac188a3574d8579f5a22",
+      "bytes": 15557
+    },
+    "mitsake/scrabble_engine/native_bridge.py": {
+      "sha256": "6362e434d658408e8fff9784ff0e433ae4efa4f818c899171f1f3e2a8fce0503",
+      "bytes": 86535
+    },
+    "mitsake/scrabble_engine/search_diagnostics.py": {
+      "sha256": "5a6963340bfc3cf6098699be5c3b37217c7086c0e93d93133322340aa487fc62",
+      "bytes": 59469
+    },
+    "mitsake/scrabble_engine/search_sampling.py": {
+      "sha256": "f7ffbab6941556a77362eec9f2e88a4c48ef8242bfcfe31a7ce0400eba30bb13",
+      "bytes": 3335
+    },
+    "mitsake/scrabble_engine/search_stats.py": {
+      "sha256": "33dda63f9b4029733d88a7ac4161df6f59b0dd6621b064278eefca366125207e",
+      "bytes": 20262
+    },
+    "mitsake/scrabble_engine/tiles.py": {
+      "sha256": "84e67115f418dc058b718207ab5c11ba550745a053bf5b90450b6c75e0166c36",
+      "bytes": 2580
+    },
+    "mitsake/scrabble_native/src/bag_empty_id_exact.rs": {
+      "sha256": "1cda03bb7bdc85ac403f9a911080c68d2501df1a466d79f161ab2fe1b9442357",
+      "bytes": 34209
+    },
+    "mitsake/scrabble_native/src/bai.rs": {
+      "sha256": "e17eb1401aca72ad496c51b7bad89bc6c63ed21af8375847d9e7f9dc76874096",
+      "bytes": 18719
+    },
+    "mitsake/scrabble_native/src/board.rs": {
+      "sha256": "51e5a16f6ced011d3264052463108a10782821718b09315823fddfc42f857abb",
+      "bytes": 10121
+    },
+    "mitsake/scrabble_native/src/endgame.rs": {
+      "sha256": "020d05d576517f9cba5679cdc80304271f60d7dca22a0866352443fabddb68cd",
+      "bytes": 223814
+    },
+    "mitsake/scrabble_native/src/evaluate.rs": {
+      "sha256": "9ce9b1ba60f283c0ca8b63c183e8d0e21e824f272095cbc13482ae0f239e879a",
+      "bytes": 11095
+    },
+    "mitsake/scrabble_native/src/gaddag.rs": {
+      "sha256": "cb7b263c7b08262e804fedca6d5e2b0ba15b4a591ebfbfa2b2ea3d6efaddad64",
+      "bytes": 15846
+    },
+    "mitsake/scrabble_native/src/game.rs": {
+      "sha256": "fde2992c0e9ce6b91fa0db655bc3c8ebaf50cd5bbcc8576c848a0457ea6e289d",
+      "bytes": 10924
+    },
+    "mitsake/scrabble_native/src/heuristic.rs": {
+      "sha256": "07014dc217fed2bdc897340077eedd3c04a1287658233bf214d16bdc6e748708",
+      "bytes": 551
+    },
+    "mitsake/scrabble_native/src/ismcts.rs": {
+      "sha256": "266121fd7b73774ef0030c077627a2cca00b5f24cbf4080b8ddf86de91005395",
+      "bytes": 2818
+    },
+    "mitsake/scrabble_native/src/klv2.rs": {
+      "sha256": "a515b8542c47a97461da697931b989a6ee58e40043757f60d9c263b9f52ef696",
+      "bytes": 13576
+    },
+    "mitsake/scrabble_native/src/kwg.rs": {
+      "sha256": "77dad94b23b3228eac82f63991fa753915c6cde9ed7736918cb3fbba1333bcf9",
+      "bytes": 11680
+    },
+    "mitsake/scrabble_native/src/lib.rs": {
+      "sha256": "f8c0386dcd4c1d01cec45a92bb29cb90b0c72823f7d31634392f520b93b4fdc1",
+      "bytes": 159822
+    },
+    "mitsake/scrabble_native/src/mccfr.rs": {
+      "sha256": "e6595b5e283646f6756521ff5237e7a89e14a6c70c2e9ccbc756de6384708470",
+      "bytes": 4819
+    },
+    "mitsake/scrabble_native/src/movegen.rs": {
+      "sha256": "c7a637bc50c313610962e8ef8968dd9611c7448f9623f3248a8ffa1bbd21d20b",
+      "bytes": 239357
+    },
+    "mitsake/scrabble_native/src/py_rng.rs": {
+      "sha256": "750a6d7b190161d97ddffaddbc4b1383b6dd245aa3102bdce38ff29683f27918",
+      "bytes": 3401
+    },
+    "mitsake/scrabble_native/src/rules.rs": {
+      "sha256": "65248d867bbc30fee286e726d5a586a3b35a04ca80d3fdc4fa99646625299566",
+      "bytes": 2295
+    },
+    "mitsake/scrabble_native/src/score.rs": {
+      "sha256": "1879ea65a74eddd8d27cb44cf99ecd30929bf579c3a0e7ffdf5c86c778660836",
+      "bytes": 18043
+    },
+    "mitsake/scrabble_native/src/search.rs": {
+      "sha256": "8ab79f1fcdc1ef70e2ed929c90fb554d6d3f7dd704c47deff48475652d930489",
+      "bytes": 527927
+    },
+    "mitsake/scrabble_native/src/trie.rs": {
+      "sha256": "782f7760d951d8777a1548e10a59a46387e09c63973e9e0b5460ed1dc08991e6",
+      "bytes": 7750
+    },
+    "mitsake/scripts/m1074_simming_clocked_panel.py": {
+      "sha256": "a3c443e54d2cb858af71d555d485b3473d96cbf2d58ccc850c7534c845f58358",
+      "bytes": 50682
+    },
+    "mitsake/scripts/m1075_level5_feasibility_pair.py": {
+      "sha256": "6f604df85bb33a3e1b727caf21869c6cded4fcc0704adaa50d26d713860c6e77",
+      "bytes": 14468
+    },
+    "mitsake/scripts/m1076_analyze_losses.py": {
+      "sha256": "e33d9c969453f4098b0259126a4a35d739c3efe81cb712a953da747eb5820bde",
+      "bytes": 11903
+    },
+    "mitsake/scripts/m1076_level5_champion_budget96_panel.py": {
+      "sha256": "c8aeb996d9e71c7624565ca2c906ca303ca18d616508b35db38addea8418fec7",
+      "bytes": 25009
+    },
+    "mitsake/tests/test_macondo_move_notation.py": {
+      "sha256": "c1d22d8ff38c410d318b251779a0eac99625ff01227c37b59d3445664689ad88",
+      "bytes": 2397
+    },
+    "mitsake/.venv/Lib/site-packages/scrabble_native/__init__.py": {
+      "sha256": "b9fe3702d508f4551ff983392c5d74e5e56395e80146a298f8a1a149d9f2038b",
+      "bytes": 143
+    },
+    ".tools/macondo-cgp-bot-v0.13.9-context-bound-m964.exe": {
+      "sha256": "5fd165327903aefc617ace8c9d07820555e9a77ad222aad375589ed3fd898e54",
+      "bytes": 29042688
+    },
+    ".tools/macondo-v0.13.9-localdata/macondo.exe": {
+      "sha256": "25d0cca69144b2f309fdb80ae1d56c311f6a996b06c41b1c1bd52d2c8220e070",
+      "bytes": 81399353
+    },
+    ".tools/macondo-v0.13.9-localdata/data/lexica/gaddag/NWL23.kwg": {
+      "sha256": "3e74af981fdd974e107283f686da0fe4b7ec84ad0d825d444330c338c33b91ba",
+      "bytes": 4719596
+    },
+    ".tools/macondo-v0.13.9-localdata/data/lexica/gaddag/NWL23.klv2": {
+      "sha256": "37dea945c29c3773eb4cd5a4117f3d3256c8b548cd3bf3b5ce8a219cb5e0a3fa",
+      "bytes": 3667340
+    },
+    ".tools/macondo-v0.13.9-localdata/data/letterdistributions/english": {
+      "sha256": "7e32b6d3bcb390417367944161ec3b454e4b18d5a5f10019b28604aa47ea32e6",
+      "bytes": 244
+    },
+    ".tools/macondo-v0.13.9-localdata/data/letterdistributions/catalan": {
+      "sha256": "dd5a63a914f148a22253ab04571972443036e0786a00c4a3074807c70b553fee",
+      "bytes": 254
+    },
+    ".tools/macondo-v0.13.9-localdata/data/letterdistributions/dutch": {
+      "sha256": "b4d27f6ea3caaba2f180bae16008035364d1f23989b08fba2adb4cb697781665",
+      "bytes": 246
+    },
+    ".tools/macondo-v0.13.9-localdata/data/letterdistributions/english_super": {
+      "sha256": "cd602a188326ae89e2de28c1a87f41cff8817ee9e5f95caa665e11348d7812ff",
+      "bytes": 251
+    },
+    ".tools/macondo-v0.13.9-localdata/data/letterdistributions/french": {
+      "sha256": "c6decc70838af99aee3e805ca85d726049c62082186ab3aa7f1f09dab3adc62f",
+      "bytes": 247
+    },
+    ".tools/macondo-v0.13.9-localdata/data/letterdistributions/german": {
+      "sha256": "b05dc4a6cfe0385d73a71c3a15669976c37ea3cdf938ac3dbeefd3c86790462e",
+      "bytes": 274
+    },
+    ".tools/macondo-v0.13.9-localdata/data/letterdistributions/norwegian": {
+      "sha256": "cef67c4b5ccf881411898ab3380a736a1f1ce07a26e05ef2b609152f7e5b6bff",
+      "bytes": 302
+    },
+    ".tools/macondo-v0.13.9-localdata/data/letterdistributions/polish": {
+      "sha256": "2ea5164a7625355a494eae31032bd137459043a6e7575cfd72da7bf14b2582b2",
+      "bytes": 304
+    },
+    ".tools/macondo-v0.13.9-localdata/data/letterdistributions/slovene": {
+      "sha256": "8af793b598718093e10fe981b2fc06abafadbe9b1f4804fb5d5d876adffff926",
+      "bytes": 277
+    },
+    ".tools/macondo-v0.13.9-localdata/data/letterdistributions/spanish": {
+      "sha256": "5e213818607b7fea8c966791e7828f8e62bc3fe5f6228e26148cad5f454cc7e6",
+      "bytes": 272
+    },
+    ".tools/macondo-v0.13.9-localdata/data/lexica/NWL23.wmp": {
+      "sha256": "214a46d74fb6540fec309c4181b14ebd8f1c019cec76d7373d3c412cb08fc187",
+      "bytes": 128361169
+    },
+    ".tools/macondo-v0.13.9-localdata/data/strategy/default/models/macondo-tf/1/model.onnx": {
+      "sha256": "0f7f59060f30f3c0f075f628da73d4a0ee01600e41dda54a20c719a0377fa545",
+      "bytes": 14712508
+    },
+    ".tools/macondo-v0.13.9-localdata/data/strategy/default/models/macondo-tf/config.pbtxt": {
+      "sha256": "37afdb21a2731302c7f9ff365354aa49312bd01b463923d21e39c9300932967e",
+      "bytes": 760
+    },
+    ".tools/macondo-v0.13.9-localdata/data/strategy/default/models/macondo-tf-selfplay/1/model.onnx": {
+      "sha256": "8a98f1dfb175d66db3cb43f1e2a1e1f95167178d537cf2614afc959c9c02eacb",
+      "bytes": 14712508
+    },
+    ".tools/macondo-v0.13.9-localdata/data/strategy/default/models/macondo-tf-selfplay/config.pbtxt": {
+      "sha256": "c1975c046910345a31352b8ab02333fd279a1412362daec25709aa5df1ec96d0",
+      "bytes": 769
+    },
+    ".tools/macondo-v0.13.9-localdata/data/strategy/default/preendgame.json": {
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "bytes": 2
+    },
+    ".tools/macondo-v0.13.9-localdata/data/strategy/default/quackle_preendgame.json": {
+      "sha256": "16bbf0861578b205ede11af36a965cd18682cf8d85ef9ea4e4d2c9ba414c1124",
+      "bytes": 53
+    },
+    ".tools/macondo-v0.13.9-localdata/data/strategy/default/winpct.csv": {
+      "sha256": "470a9c67074954ec97005d797f60b5b412f2a6016c8ecf124597d12d1289f10e",
+      "bytes": 507600
+    },
+    ".tools/macondo-v0.13.9-localdata/data/temp-250186350.kwg": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    }
+  },
+  "pilot": {
+    "experiment_id": "M1076",
+    "status": "PASS",
+    "purpose": "seedless exact-helper, semantics, and two-arm native preflight",
+    "no_game_seed_used": true,
+    "level5": {
+      "status": "PASS",
+      "opponent_id": "macondo-level5-prob",
+      "cases": [
+        {
+          "case": "ordinary",
+          "source_seed": 20301614,
+          "source_turn": 0,
+          "bag_count": 86,
+          "bot_code": "LEVEL5_PROBABILISTIC",
+          "metric_count": 1,
+          "bestplay_elapsed_ns": 3126600,
+          "helper_details": "(No summary)",
+          "helper_outer_wall_ms": 68.528,
+          "move": "8D FElTIER",
+          "move_kind": "play",
+          "legal": true,
+          "uses_blank": true,
+          "uses_through_tile": false
+        },
+        {
+          "case": "bag_empty",
+          "source_seed": 20301611,
+          "source_turn": 20,
+          "bag_count": 0,
+          "bot_code": "LEVEL5_PROBABILISTIC",
+          "metric_count": 1,
+          "bestplay_elapsed_ns": 2646100,
+          "helper_details": "(No summary)",
+          "helper_outer_wall_ms": 59.382,
+          "move": "2E AX",
+          "move_kind": "play",
+          "legal": true,
+          "uses_blank": false,
+          "uses_through_tile": false
+        },
+        {
+          "case": "bag_empty_tight",
+          "source_seed": 20301612,
+          "source_turn": 21,
+          "bag_count": 0,
+          "bot_code": "LEVEL5_PROBABILISTIC",
+          "metric_count": 1,
+          "bestplay_elapsed_ns": 520800,
+          "helper_details": "(No summary)",
+          "helper_outer_wall_ms": 54.173,
+          "move": "15A ZEDS",
+          "move_kind": "play",
+          "legal": true,
+          "uses_blank": false,
+          "uses_through_tile": false
+        },
+        {
+          "case": "one_tile_bag",
+          "source_seed": 20301614,
+          "source_turn": 20,
+          "bag_count": 1,
+          "bot_code": "LEVEL5_PROBABILISTIC",
+          "metric_count": 1,
+          "bestplay_elapsed_ns": 535000,
+          "helper_details": "(No summary)",
+          "helper_outer_wall_ms": 58.249,
+          "move": "H1 GE.UP",
+          "move_kind": "play",
+          "legal": true,
+          "uses_blank": false,
+          "uses_through_tile": true
+        }
+      ]
+    },
+    "native_arms": {
+      "status": "PASS",
+      "arms": [
+        {
+          "arm": "champion",
+          "legal": true,
+          "active_roots": 0,
+          "decision_stats": true
+        },
+        {
+          "arm": "budget96",
+          "legal": true,
+          "active_roots": 8,
+          "decision_stats": true
+        }
+      ]
+    },
+    "semantics": {
+      "parent_feasibility_semantics_hash": "949dea595177ce030521660cd454c6964c9bb3876506b6995866835bcce5abb1",
+      "captured_notation_corpus_hash": "c8cd961d49f293125e649922fcbd62db1fa8f03086a22df5dd749978b98b08e3",
+      "current_macondo_client_hash": "35a4ea004865a2ffc27dea8c637eb7930d55e624939e71c6b4e2900decc7d474",
+      "current_macondo_move_hash": "7177012b9a0c1765ad2964937edcdad7192d20054bc6b2eb4f2392ef5d7d181e"
+    }
+  },
+  "configuration": {
+    "opponent": "Macondo v0.13.9 LEVEL5_PROBABILISTIC",
+    "champion": {
+      "depth": 1,
+      "roots": 6,
+      "trials": 4,
+      "pool": "equity",
+      "rollout_cap_ms": 1200
+    },
+    "budget96": {
+      "depth": 2,
+      "roots": 12,
+      "trials": 8,
+      "pool": "equity4_score8_budget96",
+      "rollout_cap_ms": 1200
+    },
+    "per_side_game_clock_ms": 60000.0,
+    "helper_workers": 1,
+    "strength_claim": "exploratory fixed-opponent paired W/D only; no promotion"
+  }
+}

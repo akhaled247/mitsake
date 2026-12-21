@@ -1,0 +1,17 @@
+{
+  "experiment_id": "M1069",
+  "model": "one-parameter linear reranker: live spread mean + coefficient * marginal premium-anchor frontier",
+  "coefficient": -1.355315177994115,
+  "training_positions": 7,
+  "training_source": "frozen M1062 M1066 cohort only",
+  "training_data_sha256": "ed775984b6988eb7c3a97b320b1fe2b0029ee0f8ad60fb9a7ee510fa437c9c26",
+  "frontier_weights": {
+    "TW": 3.0,
+    "DW": 2.0,
+    "TL": 1.5,
+    "DL": 1.0
+  },
+  "estimator": "zero-intercept least squares fit to best-admitted 32-world utility delta vs archived action",
+  "holdout": "frozen M1065 six-position M1067 cohort, never use to refit",
+  "decision_threshold": 0.0
+}

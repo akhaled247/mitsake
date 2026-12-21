@@ -1,0 +1,77 @@
+{
+  "status": "COMPLETE_DEVELOPMENT_POSITION_DIAGNOSTIC",
+  "worlds_per_position": 12,
+  "world_records": 48,
+  "position_summaries": [
+    {
+      "position": "ordinary_median_wall",
+      "n": 12,
+      "archived_action": "1C AE 8",
+      "reference_action": "10J WEARY 44",
+      "paired_spread_differences_reference_minus_archived": [
+        36,
+        36,
+        38,
+        50,
+        44,
+        34,
+        51,
+        36,
+        36,
+        33,
+        34,
+        81
+      ],
+      "mean_paired_spread": 42.416666666666664,
+      "sd": 13.60787428014539,
+      "se": 3.9282549393702633,
+      "t_95_two_sided_critical_df11": 2.201,
+      "ci95": [
+        33.770577545112715,
+        51.06275578822061
+      ],
+      "positive_pairs": 12,
+      "negative_pairs": 0,
+      "ties": 0
+    },
+    {
+      "position": "suspicious_negative_interval",
+      "n": 12,
+      "archived_action": "2D FIR 14",
+      "reference_action": "O8 RITZY 63",
+      "paired_spread_differences_reference_minus_archived": [
+        49,
+        49,
+        49,
+        49,
+        53,
+        73,
+        49,
+        47,
+        49,
+        49,
+        49,
+        55
+      ],
+      "mean_paired_spread": 51.666666666666664,
+      "sd": 7.049607769015926,
+      "se": 2.035046471561311,
+      "t_95_two_sided_critical_df11": 2.201,
+      "ci95": [
+        47.18752938276022,
+        56.14580395057311
+      ],
+      "positive_pairs": 12,
+      "negative_pairs": 0,
+      "ties": 0
+    }
+  ],
+  "score_rate_or_win_draw_loss": "not measured; one reply only",
+  "full_rollouts": "not run; time and model limits make this screen unsuitable for score-rate inference",
+  "continuation_wall_ms_range": [
+    1194.1521998960525,
+    4325.072599807754
+  ],
+  "synthetic_world_manifest": "EX043_m996_synthetic_worlds_20261213.json",
+  "integrity": "Each row survived Game.tile_invariant and Game.apply for frozen root move and SearchAgent reply; paired worlds share identical synthetic rack and bag permutation."
+}

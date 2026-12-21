@@ -1,0 +1,89 @@
+{
+  "experiment_id": "M1077",
+  "status": "SEEDLESS_SIMMING_CONTRACT_PROBE",
+  "bot_code": "SIMMING_BOT",
+  "assets": {
+    ".tools/macondo-cgp-bot-v0.13.9-context-bound-m964.exe": {
+      "sha256": "5fd165327903aefc617ace8c9d07820555e9a77ad222aad375589ed3fd898e54",
+      "bytes": 29042688
+    },
+    ".tools/macondo-v0.13.9-localdata/macondo.exe": {
+      "sha256": "25d0cca69144b2f309fdb80ae1d56c311f6a996b06c41b1c1bd52d2c8220e070",
+      "bytes": 81399353
+    },
+    ".tools/macondo-v0.13.9-localdata/data/lexica/gaddag/NWL23.kwg": {
+      "sha256": "3e74af981fdd974e107283f686da0fe4b7ec84ad0d825d444330c338c33b91ba",
+      "bytes": 4719596
+    },
+    ".tools/macondo-v0.13.9-localdata/data/lexica/gaddag/NWL23.klv2": {
+      "sha256": "37dea945c29c3773eb4cd5a4117f3d3256c8b548cd3bf3b5ce8a219cb5e0a3fa",
+      "bytes": 3667340
+    },
+    ".tools/macondo-v0.13.9-localdata/data/letterdistributions/english": {
+      "sha256": "7e32b6d3bcb390417367944161ec3b454e4b18d5a5f10019b28604aa47ea32e6",
+      "bytes": 244
+    }
+  },
+  "decision_cap_sec": 2.5,
+  "cases": [
+    {
+      "case": "cold_ordinary",
+      "source_seed": 20301075,
+      "source_turn": 0,
+      "bag_count": 86,
+      "metric_count": 1,
+      "metric": {
+        "bestplay_elapsed_ns": 2541191100,
+        "context_error": "context deadline exceeded",
+        "details": "1)  8C AVOWER (56.9%)  2)  8G VOW (56.6%)  3)  8G REAVOW (56.2%)  4)  8H VOWER (55.0%)  ; iters = 32"
+      },
+      "lines": [
+        "8C AVOWER"
+      ],
+      "legal": true,
+      "action": "8C AVOWER",
+      "outer_wall_ms": 2616.076,
+      "error": null
+    },
+    {
+      "case": "public_pass",
+      "source_seed": 20301076,
+      "source_turn": 33,
+      "bag_count": 0,
+      "metric_count": 1,
+      "metric": {
+        "bestplay_elapsed_ns": 588701500,
+        "context_error": "",
+        "details": "[Value: -100] 1) (Pass) (0) | 2)  4F (NIX)E (14) | 3) (Pass) (0) | 4) 12M I(T) (8) | 5) (Pass) (0) | 6) M11 (KI)T (14) "
+      },
+      "lines": [
+        "PASS"
+      ],
+      "legal": true,
+      "action": "PASS",
+      "outer_wall_ms": 698.184,
+      "error": null
+    },
+    {
+      "case": "bag_empty_late",
+      "source_seed": 20301075,
+      "source_turn": 32,
+      "bag_count": 0,
+      "metric_count": 1,
+      "metric": {
+        "bestplay_elapsed_ns": 24380500,
+        "context_error": "",
+        "details": "[Value: -38] 1) E11 Q(I) (22) | 2) B12 (UP)BY (22) "
+      },
+      "lines": [
+        "E11 Q."
+      ],
+      "legal": true,
+      "action": "E11 Q.",
+      "outer_wall_ms": 107.624,
+      "error": null
+    }
+  ],
+  "exact_completed_legal": true,
+  "note": "No seeds or games; each call used a fresh helper process. Prior M1074/M1075 failure evidence preserved."
+}
