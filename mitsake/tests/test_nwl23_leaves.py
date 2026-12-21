@@ -1,4 +1,4 @@
-"""NWL23.klv2 leave parity (Macondo equity calculator fixtures)."""
+"""NWL23.klv2 leave fixtures for the official 2026 Macondo data release."""
 
 import pytest
 
@@ -16,11 +16,11 @@ def klv2() -> KLV2:
 
 def test_macondo_nwl23_leave_fixtures(klv2: KLV2):
     cases = [
-        ("?", 28.6560001373291),
-        ("Q", -6.289999961853027),
-        ("?I", 27.726999282836914),
-        ("AEINST", 33.792999267578125),
-        ("HMRRSS", -4.744999885559082),
+        ("?", 27.813936233520508),
+        ("Q", -4.765872478485107),
+        ("?I", 27.964431762695312),
+        ("AEINST", 34.272239685058594),
+        ("HMRRSS", -3.482311487197876),
     ]
     for rack, expected in cases:
         letters = ["?" if ch == "?" else ch for ch in rack]
