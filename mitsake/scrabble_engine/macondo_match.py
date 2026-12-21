@@ -381,7 +381,7 @@ def play_search_vs_macondo(
                     else {}
                 ),
             )
-        if collect_decision_wall:
+        if collect_decision_wall and turn_observer is None:
             sink = (
                 mitsake_decision_wall_ms
                 if player == search_seat
@@ -393,6 +393,13 @@ def play_search_vs_macondo(
     def observe_turn(event: dict) -> None:
         if turn_observer is None:
             return
+        if collect_decision_wall and event.get("event_type") == "completed_decision":
+            sink = (
+                mitsake_decision_wall_ms
+                if event["player"] == search_seat
+                else macondo_decision_wall_ms
+            )
+            sink.append(float(event["decision_elapsed_ms"]))
         before = event["scores_before"]
         after = event["scores_after"]
         turn_observer(

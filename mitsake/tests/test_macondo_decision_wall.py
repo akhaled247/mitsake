@@ -68,7 +68,6 @@ def test_collect_decision_wall_absent_by_default_and_records_both_seats(monkeypa
     _stub_match(monkeypatch, _DelayedPass(clock, [0.0, 0.0]), _DelayedPass(clock, [0.0, 0.0]))
     default_row = play_search_vs_macondo(TOY, 1, **common)
     assert all(key not in default_row for key in WALL_KEYS)
-
     clock = _Clock()
     search_agent = _DelayedPass(clock, [0.125, 0.250])
     macondo_agent = _DelayedPass(clock, [0.375, 0.500])
@@ -93,3 +92,45 @@ def test_collect_decision_wall_absent_by_default_and_records_both_seats(monkeypa
     assert enabled["macondo_end_to_end_decision_wall_ms_total"] == sum(
         enabled["macondo_end_to_end_decision_wall_ms_by_decision"]
     )
+
+
+def test_collected_wall_matches_charged_turn_clock_including_view_build(monkeypatch):
+    from scrabble_engine.game import Game
+
+    clock = _Clock()
+    search_agent = _DelayedPass(clock, [0.125, 0.250])
+    macondo_agent = _DelayedPass(clock, [0.375, 0.500])
+    _stub_match(monkeypatch, search_agent, macondo_agent, clock=clock)
+    original_public_view = Game.public_view
+
+    def delayed_public_view(game):
+        clock.t += 0.001
+        return original_public_view(game)
+
+    monkeypatch.setattr(Game, "public_view", delayed_public_view)
+    events = []
+    row = play_search_vs_macondo(
+        TOY,
+        1,
+        collect_decision_wall=True,
+        turn_observer=events.append,
+        game_index=0,
+        macondo_exe=Path("/unused/macondo"),
+        macondo_cwd=Path("/unused"),
+        lua_script=None,
+        max_turns=4,
+        search_candidates=1,
+        search_trials=1,
+        search_exact_endgame_tile_threshold=0,
+    )
+
+    for player, key in (
+        (row["search_seat"], "mitsake_end_to_end_decision_wall_ms_by_decision"),
+        (1 - row["search_seat"], "macondo_end_to_end_decision_wall_ms_by_decision"),
+    ):
+        event_times = [
+            event["decision_elapsed_ms"]
+            for event in events
+            if event["event_type"] == "completed_decision" and event["player"] == player
+        ]
+        assert row[key] == event_times
