@@ -130,6 +130,25 @@ def test_m383_nested_search_timers_cover_native_and_capped_choices(monkeypatch, 
         assert stats.depth2_cap_hit
 
 
+def test_m1268_depth1_native_call_timer_is_recorded(monkeypatch):
+    monkeypatch.setenv("SCRABBLE_ENGINE", "rust")
+    game = _playable_game()
+    agent = SearchAgent(
+        seed=1268,
+        candidates=6,
+        trials=4,
+        rollout_depth=1,
+        exact_endgame=False,
+        total_decision_deadline_ms=2000.0,
+        rollout_depth_ms_cap=2000.0,
+    )
+    assert agent.choose(game.public_view()) is not None
+    assert agent.last_stats is not None
+    assert math.isfinite(agent.last_stats.native_search_call_ms)
+    assert agent.last_stats.native_search_call_ms > 0.0
+    assert agent.last_stats.native_search_call_ms <= agent.last_stats.full_decision_wall_ms + 2.0
+
+
 def _playable_game() -> Game:
     for seed in range(40):
         game = Game.new(WORDS, seed=seed)

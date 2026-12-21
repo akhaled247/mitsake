@@ -924,12 +924,14 @@ def native_search_choose(
     if stats is not None:
         stats.root_generations += 1
         stats.root_gen_seconds += elapsed
+        stats.native_search_call_ms = elapsed * 1000.0
         stats.opponent_reply_max_score_calls = 0
         stats.opponent_reply_generations = completed_trials
         stats.simulations = completed_trials
     elif agent.last_stats is not None:
         agent.last_stats.root_generations += 1
         agent.last_stats.root_gen_seconds += elapsed
+        agent.last_stats.native_search_call_ms = elapsed * 1000.0
         agent.last_stats.opponent_reply_max_score_calls = 0
         agent.last_stats.opponent_reply_generations = completed_trials
         agent.last_stats.simulations = completed_trials
