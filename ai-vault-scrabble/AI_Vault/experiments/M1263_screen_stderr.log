@@ -1,0 +1,18 @@
+Traceback (most recent call last):
+  File "C:\GitHub\scrabble\mitsake\scripts\m1263_draw_aware_exchange_action_screen.py", line 271, in <module>
+    raise SystemExit(freeze_contexts() if sys.argv[1:] == ["--freeze"] else evaluate())
+                                                                            ~~~~~~~~^^
+  File "C:\GitHub\scrabble\mitsake\scripts\m1263_draw_aware_exchange_action_screen.py", line 202, in evaluate
+    exchange_values = all_exchange_values(view, exchange_actions, choice_opp, choice_draws)
+  File "C:\GitHub\scrabble\mitsake\scripts\m1263_draw_aware_exchange_action_screen.py", line 140, in all_exchange_values
+    leave_value(kept_tiles + replacement_draws[count][world], lexicon_name=view.lexicon.name)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\GitHub\scrabble\mitsake\scrabble_engine\evaluate.py", line 42, in leave_value
+    macondo_leave = klv2_leave(letters, lexicon_name=lexicon_name)
+  File "C:\GitHub\scrabble\mitsake\scrabble_engine\klv2_reader.py", line 107, in klv2_leave
+    return klv.leave_value_for_machine_letters(_letters_to_machine(letters))
+                                               ~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\GitHub\scrabble\mitsake\scrabble_engine\klv2_reader.py", line 63, in _letters_to_machine
+    mapped.append((1, ord(ch.upper()) - ord("A") + 1))
+                          ^^^^^^^^
+AttributeError: 'Tile' object has no attribute 'upper'
