@@ -507,6 +507,7 @@ def play_search_vs_macondo(
                     "search_full_decision_wall_ms": float(search.last_stats.full_decision_wall_ms),
                     "search_native_call_ms": float(search.last_stats.native_search_call_ms),
                     "search_algorithm_elapsed_ms": float(search.last_stats.rollout_elapsed_ms),
+                    "search_completed_simulations": int(search.last_stats.simulations),
                     "search_fallback_provenance": {
                         "depth2_trials_fallback_depth1": int(search.last_stats.depth2_trials_fallback_depth1),
                         "exact_endgame_fallback": bool(search.last_stats.exact_endgame_fallback),
