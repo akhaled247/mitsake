@@ -22,6 +22,12 @@ The terminal strength signal passes only if candidate mean match-point delta is 
 
 ## Seeds and artifacts
 
-Reserve fresh block **20302867–20302906** (40 paired clusters; two seat-swapped games per cluster/arm) in `docs/plan/benchmark-seeds.md` before smoke or official invocation. Seedless preflight base is `12840801`, never an official seed. Run both arms' two-game smoke and independent integrity audits; freeze exact sources/dependencies and verify official output paths absent. Mark the block `INVOKED_RETIRED` immediately before control. Change to `CONSUMED` only after both official arms, both audits, and paired summary succeed.
+Reserve fresh block **20302867–20302906** (40 paired clusters; two seat-swapped games per cluster/arm) in `docs/plan/benchmark-seeds.md` before smoke or official invocation. Seedless preflight base is `12840802`, never an official seed. Run both arms' two-game smoke and independent integrity audits; freeze exact sources/dependencies and verify official output paths absent. Mark the block `INVOKED_RETIRED` immediately before control. Change to `CONSUMED` only after both official arms, both audits, and paired summary succeed.
 
 Record raw panel/progress/turn files, exit/stdout/stderr, audits, source/dependency freeze, paired summary/results, and seed disposition. Never inspect terminal outcomes before both arms pass independent audit.
+
+## Seedless-preflight amendment 01
+
+The first control smoke used seed 12840801, completed two games, then failed its outcome-excluding audit because the M1284 settings validator looked for `search_candidates`/`search_trials` while the panel JSON schema records `candidates`/`trials`. Its artifacts are preserved under `M1284_smoke_control_*`; no outcomes were read, and no paired smoke or official game was started. Seed 12840801 is retired from further use. The validator now checks the recorded schema fields. Use fresh seedless base 12840802 under the `M1284_smoke2_*` artifact prefix. Official block, engine arms, strength criterion, and analysis remain unchanged.
+
+The smoke2 control and paired arms each completed two seat-swapped games and passed independent legal/clock audits with zero integrity errors. Smoke2 is excluded from official analysis; no smoke outcome fields were read.
