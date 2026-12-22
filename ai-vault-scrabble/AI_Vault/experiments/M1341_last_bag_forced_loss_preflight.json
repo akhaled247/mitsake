@@ -1,0 +1,803 @@
+{
+  "experiment": "M1341",
+  "source_freeze": {
+    "git_head": "3e006252fb94661c9111d7d32a8c50d99ec05a01",
+    "sha256": {
+      "mitsake/scripts/m1341_last_bag_forced_loss_preflight.py": "892100faee0a735007a5cdbba750bda2ec4f4c29a5232ba493f95087dfcfcfee",
+      "ai-vault-scrabble/AI_Vault/experiments/M1341_last_bag_forced_loss_preflight_preregistration.md": "b41ef5e86bb75c66ff4418ad2bfcc402302e68d7738b441cfa80fd7c0623635b",
+      "ai-vault-scrabble/AI_Vault/experiments/M1331_main_control_turns.jsonl": "0923ad2d9fba27cb65038e5013a0ebbb404a3fcf88c1c76a4825605b6b16d4b3",
+      "ai-vault-scrabble/AI_Vault/experiments/M1331_main_control_audit.json": "7de898ad12d1f24f0244147966500c02abc12bdf4ac2d5c3d62049b51342fc3d",
+      "ai-vault-scrabble/AI_Vault/experiments/M1332_source_roots.json": "24523296418eb014e6dd33a48bdd9a56c5ab6f4222b32c1db61eff86c3df5dac",
+      "mitsake/scrabble_engine/agents.py": "09663db02c1bb408226ed5502db0aeef2d95cdbaeed38f4a8c556e349e7e98b6",
+      "mitsake/scrabble_engine/game.py": "a003d5b3c5a908b54d5e2861a7a98cd5c2ca84402598538323b4108c7824721d",
+      "mitsake/scrabble_engine/moves.py": "8306a58d39e1cc090d46ddec0078e81c67e4e233ec37ac188a3574d8579f5a22",
+      "mitsake/scrabble_engine/evaluate.py": "a43993c80ebe04652993b3ee33555066c2f0a1d1f82bd2945f9de5670f0795a4",
+      "mitsake/scrabble_engine/m682_rollout.py": "e392fb205855d5ec994c41168b70190af8d6748aa63a5a6279e14cbf7f03e7c8",
+      "mitsake/scrabble_engine/m692_public_data.py": "cdd1785089e26cd8bdaf9d0baf940fffd5d874149d4733fb11d498a0cd78d0d5",
+      "mitsake/scrabble_native/src/lib.rs": "5e47e3e2c459819ae5327587a7e1116067b1b45af79f19622f114fb5d0f69b8b",
+      "mitsake/scrabble_native/src/search.rs": "2de4c72a644fda06a64d1ce142a0f4847a9bffb11ded5d7422ae75735aaed509",
+      "mitsake/lexicons/nwl23.txt": "fe303b9bee29cfe56415913e8c16bdc7c457631297bb1b74d242b16461dd540b",
+      "mitsake/.venv/Lib/site-packages/scrabble_native/__init__.py": "b9fe3702d508f4551ff983392c5d74e5e56395e80146a298f8a1a149d9f2038b"
+    },
+    "m1331_turn_source_sha256": "0923ad2d9fba27cb65038e5013a0ebbb404a3fcf88c1c76a4825605b6b16d4b3",
+    "selected_root_count": 20,
+    "fresh_worlds_per_root": 32
+  },
+  "available_unused_seed_clusters": 37,
+  "roots_analyzed": 20,
+  "worlds_per_root_action": 32,
+  "current_immediate_winning_rackout_probability": 0.04375,
+  "current_risk_cluster_bootstrap_95": [
+    0.0109375,
+    0.084375
+  ],
+  "mean_best_admissible_risk_reduction": 0.01875,
+  "roots_with_reduction_at_least_12_5pp": 1,
+  "preflight_gate_passed": false,
+  "mean_current_decision_wall_ms": 104.58964499412104,
+  "elapsed_seconds": 217.21230669994839,
+  "hidden_information_persisted": false,
+  "world_assignments_persisted": false,
+  "root_records": [
+    {
+      "seed_cluster": 20303036,
+      "root_id": "da505e7a00479bc20a85c696",
+      "selected_action_id": "2d27d5103c51326e8a902bbd2f233c3ee451bbda92243d6d88fa00c12436482e",
+      "support_size": 6,
+      "worlds": 32,
+      "selected_risk_count": 0,
+      "selected_risk_rate": 0.0,
+      "best_admissible_risk_rate": 0.0,
+      "risk_reduction": 0.0,
+      "decision_wall_ms": 900.0303999055177,
+      "action_numeric_records": {
+        "2d27d5103c51326e8a902bbd2f233c3ee451bbda92243d6d88fa00c12436482e": {
+          "risk_count": 0,
+          "equity": 81.0
+        },
+        "63f10719223bf54a66bbef733bc2a6212496911f27c0bc387ead1d573a4a23ff": {
+          "risk_count": 0,
+          "equity": 73.0
+        },
+        "e6363c9fd390e5336765065eb983681d93fa550de02da0ebd1bb717b9574b39a": {
+          "risk_count": 0,
+          "equity": 66.0
+        },
+        "8c1b09d824acea58c43c8b32ebbdec6eff0a8a7e60350acc8d0bfeaf3a134382": {
+          "risk_count": 0,
+          "equity": 42.26972198486328
+        },
+        "213e9a71b19d08e71c348cc56542b21da068668539c02f4fd754565321a064b6": {
+          "risk_count": 3,
+          "equity": 40.48495960235596
+        },
+        "4099931ba2f4648746e9c8cbeb6144837a16d3c8ddd517a9458c0142b89cafeb": {
+          "risk_count": 3,
+          "equity": 40.48495960235596
+        }
+      }
+    },
+    {
+      "seed_cluster": 20303048,
+      "root_id": "6a36d4fe9f9f7ab34e8df8d1",
+      "selected_action_id": "f3773d154c80782ea8d75dbe002ff73db8d924bea4c6b3460921592b854f98ce",
+      "support_size": 6,
+      "worlds": 32,
+      "selected_risk_count": 4,
+      "selected_risk_rate": 0.125,
+      "best_admissible_risk_rate": 0.125,
+      "risk_reduction": 0.0,
+      "decision_wall_ms": 250.05259993486106,
+      "action_numeric_records": {
+        "f3773d154c80782ea8d75dbe002ff73db8d924bea4c6b3460921592b854f98ce": {
+          "risk_count": 4,
+          "equity": 19.90790367126465
+        },
+        "a7e285db8581145e6fec13e4c9b8073a79ff7001f430ac5e447e6a35a00cabf9": {
+          "risk_count": 8,
+          "equity": 17.925941467285156
+        },
+        "4f381d602adc11637daf64a911978686632f25de1b1f4898d8e2c851a62c5804": {
+          "risk_count": 4,
+          "equity": 14.701652526855469
+        },
+        "8e63b11cb1a14cc1f52c74671a54a4dac6f20160e4c34c8f7b7f667cafc77816": {
+          "risk_count": 5,
+          "equity": 14.038131713867188
+        },
+        "7a53f378700c57791e462fc75116d9af9624e7998edb45abfceb491577b479cf": {
+          "risk_count": 7,
+          "equity": 13.86989688873291
+        },
+        "8d229c295be8f44c7ae8fbf8717b50e8b0dddab750e7e5f25ff088c9d19b86fe": {
+          "risk_count": 4,
+          "equity": 12.86989688873291
+        }
+      }
+    },
+    {
+      "seed_cluster": 20303022,
+      "root_id": "5ff231f1b3f17248cd039472",
+      "selected_action_id": "3648f0e893b680fc07d63cefff3b018926b5624eb85c6046ea1adf9a4ce65873",
+      "support_size": 6,
+      "worlds": 32,
+      "selected_risk_count": 0,
+      "selected_risk_rate": 0.0,
+      "best_admissible_risk_rate": 0.0,
+      "risk_reduction": 0.0,
+      "decision_wall_ms": 39.86110002733767,
+      "action_numeric_records": {
+        "5e75f5c7c8101166329f066a1f9e51a1494892ab25e9658774cebf963b868031": {
+          "risk_count": 0,
+          "equity": 50.71382141113281
+        },
+        "3648f0e893b680fc07d63cefff3b018926b5624eb85c6046ea1adf9a4ce65873": {
+          "risk_count": 0,
+          "equity": 50.606285095214844
+        },
+        "b89e0c482a7b594d1e8e450112408ad378dfb16227abbc413851d179da1b2c9e": {
+          "risk_count": 0,
+          "equity": 49.44076919555664
+        },
+        "363d18a1375788e91e9adf3a2767a9a4ebcac5ff0009887cab5829fd9f183cde": {
+          "risk_count": 0,
+          "equity": 48.38518714904785
+        },
+        "39fb520b355fa6a7fe567d49d8032ccad139e05455d31a5a0908a41db714de42": {
+          "risk_count": 0,
+          "equity": 47.71382141113281
+        },
+        "a84a30d2ecf37d57ce3bee092037d12d0931b1a523de252b736a2216f07e619f": {
+          "risk_count": 0,
+          "equity": 47.606285095214844
+        }
+      }
+    },
+    {
+      "seed_cluster": 20303021,
+      "root_id": "084315828c72b9ec72ffaf8a",
+      "selected_action_id": "07c82eebf1ba8db0431f7ec984152eb53f465893932f18d202f6c8e202b3cdca",
+      "support_size": 6,
+      "worlds": 32,
+      "selected_risk_count": 0,
+      "selected_risk_rate": 0.0,
+      "best_admissible_risk_rate": 0.0,
+      "risk_reduction": 0.0,
+      "decision_wall_ms": 19.83969984576106,
+      "action_numeric_records": {
+        "07c82eebf1ba8db0431f7ec984152eb53f465893932f18d202f6c8e202b3cdca": {
+          "risk_count": 0,
+          "equity": 48.8153715133667
+        },
+        "59a3c21401e31200edfce51ac837823c3d22dd2944f36ab0cfd261ca1ab011b1": {
+          "risk_count": 0,
+          "equity": 40.66444516181946
+        },
+        "cd228b3b5840f2035fc26cb172d549b6fc30dd5cfae133c90d3c9695f3a8e8c5": {
+          "risk_count": 0,
+          "equity": 37.782304763793945
+        },
+        "a751abc76208888f7375ff8c5d2952238bdc2864959f23e66f206e283fdabaa9": {
+          "risk_count": 0,
+          "equity": 33.870946407318115
+        },
+        "0aaba7e16ead566d83a67eaa11a9bfd4b4b3575b02b99bf3581d1eb1f9b4e34f": {
+          "risk_count": 0,
+          "equity": 32.569284200668335
+        },
+        "0b8950f2e4ca199a73701572e699e1cf772476a57e5a9c745b09ac48dea4ef86": {
+          "risk_count": 0,
+          "equity": 32.19110107421875
+        }
+      }
+    },
+    {
+      "seed_cluster": 20303047,
+      "root_id": "bcad4620160732f24897177b",
+      "selected_action_id": "92f02502d8906f05c73c02af12e9f3f130911adbfef158d154baf0e1cc8f739d",
+      "support_size": 6,
+      "worlds": 32,
+      "selected_risk_count": 0,
+      "selected_risk_rate": 0.0,
+      "best_admissible_risk_rate": 0.0,
+      "risk_reduction": 0.0,
+      "decision_wall_ms": 32.01080020517111,
+      "action_numeric_records": {
+        "2030bc4afb41f1b7fc12b3a1a486535951282315b836dd8959d2160aeed992f3": {
+          "risk_count": 0,
+          "equity": 34.71419143676758
+        },
+        "92f02502d8906f05c73c02af12e9f3f130911adbfef158d154baf0e1cc8f739d": {
+          "risk_count": 0,
+          "equity": 32.53358381986618
+        },
+        "b518975756c942a6566cfc79bc79a81a9b0b23a65b5e6c3af629e913505602c6": {
+          "risk_count": 0,
+          "equity": 29.835148572921753
+        },
+        "af4fede89f2154a566390f7de4475c192b85896f76c0aa8444990854dd749166": {
+          "risk_count": 0,
+          "equity": 29.746285557746887
+        },
+        "43cb0c06f5d93cf7c056c4b9841273b32d4be5c6c028c0685815c24a7d919135": {
+          "risk_count": 0,
+          "equity": 29.697301387786865
+        },
+        "91437f5e8a2de0c097ce18e0526735b0805d848d0c54d0ae04ea0f5225c67be2": {
+          "risk_count": 0,
+          "equity": 27.951751232147217
+        }
+      }
+    },
+    {
+      "seed_cluster": 20303015,
+      "root_id": "4b93ee092eb5f18ee3849d61",
+      "selected_action_id": "194d7bdaa4bb56aeefb5240c491727531591fa3e49d7ff575e29b0f7200cad69",
+      "support_size": 6,
+      "worlds": 32,
+      "selected_risk_count": 0,
+      "selected_risk_rate": 0.0,
+      "best_admissible_risk_rate": 0.0,
+      "risk_reduction": 0.0,
+      "decision_wall_ms": 36.8585002142936,
+      "action_numeric_records": {
+        "194d7bdaa4bb56aeefb5240c491727531591fa3e49d7ff575e29b0f7200cad69": {
+          "risk_count": 0,
+          "equity": 60.0
+        },
+        "60c58e643620582b60b5bbee0086c6a6e4b361a6e20aba8717e8cc357545fe70": {
+          "risk_count": 0,
+          "equity": 59.0
+        },
+        "4e1475ad1c47d54848c0843cc6cd2738a453b02c1a25b38eb3dd472da207ef05": {
+          "risk_count": 0,
+          "equity": 47.865577697753906
+        },
+        "9c6d3adb6660a7a33b176d634af2d1daeb42d2ec26622dd7c0f5fbc181f3c336": {
+          "risk_count": 0,
+          "equity": 47.56419563293457
+        },
+        "3eea43301078fa4e972f953e70097a8bd88c416677dcab878ceb15de197240fe": {
+          "risk_count": 0,
+          "equity": 47.31140899658203
+        },
+        "1484d579451e90077f3d568f5a22dcc16aca518126b83236a35dead5b860d8e5": {
+          "risk_count": 0,
+          "equity": 46.60733711719513
+        }
+      }
+    },
+    {
+      "seed_cluster": 20303020,
+      "root_id": "38e2651d299031185e385ce3",
+      "selected_action_id": "29bfa0b0c97aa664bad811db0f679d871d314871f174fc57a0adcf7578290f52",
+      "support_size": 6,
+      "worlds": 32,
+      "selected_risk_count": 6,
+      "selected_risk_rate": 0.1875,
+      "best_admissible_risk_rate": 0.1875,
+      "risk_reduction": 0.0,
+      "decision_wall_ms": 24.49069987051189,
+      "action_numeric_records": {
+        "29bfa0b0c97aa664bad811db0f679d871d314871f174fc57a0adcf7578290f52": {
+          "risk_count": 6,
+          "equity": 17.27323341369629
+        },
+        "a5e77e48b41d02aa70ea8c5876f091bb95db00129ca168b737356aa2d4e68c80": {
+          "risk_count": 6,
+          "equity": 11.826227188110352
+        },
+        "2a42ee4535663347a7a123eb4b67817db26deae84d5e2ea664f61b4bfa6a378d": {
+          "risk_count": 6,
+          "equity": 11.77862548828125
+        },
+        "1271dc9dc4802f47cbc3ea99513d440700a4b50489784778a8ae45d8feeb32b8": {
+          "risk_count": 6,
+          "equity": 9.623095989227295
+        },
+        "c86c64c493b25864e617573ffc5de35e1b3de00e88c0fc61ae2c3e624a4e1f0a": {
+          "risk_count": 6,
+          "equity": 9.273233413696289
+        },
+        "3ff7db5a3ff7fe7e3bade35f27fb7d795fb488845afdf62e3ec61a9403881d8a": {
+          "risk_count": 6,
+          "equity": 8.689701795578003
+        }
+      }
+    },
+    {
+      "seed_cluster": 20303017,
+      "root_id": "e979bd1f64e50278365d1f9a",
+      "selected_action_id": "81a49fc2365dc027e9e57eba38119441378075525504f1a2f854fdf3cbe4d1dd",
+      "support_size": 6,
+      "worlds": 32,
+      "selected_risk_count": 0,
+      "selected_risk_rate": 0.0,
+      "best_admissible_risk_rate": 0.0,
+      "risk_reduction": 0.0,
+      "decision_wall_ms": 140.9771000035107,
+      "action_numeric_records": {
+        "81a49fc2365dc027e9e57eba38119441378075525504f1a2f854fdf3cbe4d1dd": {
+          "risk_count": 0,
+          "equity": 92.0
+        },
+        "8fbc63f9468d0976a606f8a4ba4810592f72da73d44863701cbe35984bd05488": {
+          "risk_count": 0,
+          "equity": 71.0
+        },
+        "3b32698c96d700c42abcd033d2c377ab913226a97057569b78d62d894eaad302": {
+          "risk_count": 9,
+          "equity": 34.94734001159668
+        },
+        "4b7773ff38e1c61e89420d6303884ffcb220fd8f33002d173a34aaa38fe93d6d": {
+          "risk_count": 9,
+          "equity": 34.22815704345703
+        },
+        "d8fe76e6edfdc65b40e5c48dd534dd68704f36f940deead93c3007826c3875d5": {
+          "risk_count": 9,
+          "equity": 33.627737045288086
+        },
+        "ab2f15348e33135ee6e0374be23b3d30270fb585901307217a3e2cbd0a696bb4": {
+          "risk_count": 9,
+          "equity": 32.42609405517578
+        }
+      }
+    },
+    {
+      "seed_cluster": 20303037,
+      "root_id": "4ef64e4577e91bc61a97c98e",
+      "selected_action_id": "7aab07b485e250510a474a6d7290e4e8ffb69f0936359d161c4f0db3ac9f1b29",
+      "support_size": 6,
+      "worlds": 32,
+      "selected_risk_count": 0,
+      "selected_risk_rate": 0.0,
+      "best_admissible_risk_rate": 0.0,
+      "risk_reduction": 0.0,
+      "decision_wall_ms": 32.823999878019094,
+      "action_numeric_records": {
+        "7aab07b485e250510a474a6d7290e4e8ffb69f0936359d161c4f0db3ac9f1b29": {
+          "risk_count": 0,
+          "equity": 25.704439163208008
+        },
+        "de44cc528b740e3121c69012fc6bccff17e03041a1f1639ac0d532b317e0668d": {
+          "risk_count": 0,
+          "equity": 22.339767456054688
+        },
+        "243dcbbcb2a01d84ee3b22a4655b734c6004d1d9a2011cf6b5ba989ba70499fa": {
+          "risk_count": 0,
+          "equity": 22.190675735473633
+        },
+        "705e2013b6ca7e29f2081eee55dcb44b16d83388a32c6a8359f227c6badcbce3": {
+          "risk_count": 0,
+          "equity": 22.16343116760254
+        },
+        "085b8f367c2d6b76dee5a19a11bebf7865199ec81d8f7aaf6ebdf5c284dcc9aa": {
+          "risk_count": 0,
+          "equity": 22.114532470703125
+        },
+        "4501265652b8cd08dd356565b8cc39f5e8cf276ce24916501b561590e942c035": {
+          "risk_count": 0,
+          "equity": 21.75440216064453
+        }
+      }
+    },
+    {
+      "seed_cluster": 20303024,
+      "root_id": "5267c77acfc0eaa9d9422120",
+      "selected_action_id": "8b91dcdd3d3abe122a2fb5955b27b6b451cf17dedbb289b25a41b3b6be2c9cf3",
+      "support_size": 6,
+      "worlds": 32,
+      "selected_risk_count": 0,
+      "selected_risk_rate": 0.0,
+      "best_admissible_risk_rate": 0.0,
+      "risk_reduction": 0.0,
+      "decision_wall_ms": 14.477899996563792,
+      "action_numeric_records": {
+        "8b91dcdd3d3abe122a2fb5955b27b6b451cf17dedbb289b25a41b3b6be2c9cf3": {
+          "risk_count": 0,
+          "equity": -0.15202903747558594
+        },
+        "2398d431c22abd65331b8ffb434da8fd6fe84385855088f73e0b772c19775785": {
+          "risk_count": 0,
+          "equity": -1.152029037475586
+        },
+        "cafa5f65800a4403b91ffff9d293f95a197decf8f7fc0046c84e0258deb674b6": {
+          "risk_count": 0,
+          "equity": -2.152029037475586
+        },
+        "62ea438626eb88c36e146484c0fc0e6d4e015092de234dcbf1f4b1dc5ae5ea93": {
+          "risk_count": 0,
+          "equity": -2.412689208984375
+        },
+        "5d4477d882f7bc67aedb76074937347b64960b4bf35fa0baee6ed6a70e20df7e": {
+          "risk_count": 0,
+          "equity": -2.6037368774414062
+        },
+        "45dd5dc8b9630b81505640cef188a1ee41d6b6963e0c74a1938a95110ea7e755": {
+          "risk_count": 0,
+          "equity": -2.6407413482666016
+        }
+      }
+    },
+    {
+      "seed_cluster": 20303011,
+      "root_id": "16cb32f9565f026e83d6881c",
+      "selected_action_id": "9ac7cb6cf6d51571f30d9a73e330e7bb1e657c15115e3c8a88aaca3838be1c36",
+      "support_size": 6,
+      "worlds": 32,
+      "selected_risk_count": 0,
+      "selected_risk_rate": 0.0,
+      "best_admissible_risk_rate": 0.0,
+      "risk_reduction": 0.0,
+      "decision_wall_ms": 21.99269994162023,
+      "action_numeric_records": {
+        "9ac7cb6cf6d51571f30d9a73e330e7bb1e657c15115e3c8a88aaca3838be1c36": {
+          "risk_count": 0,
+          "equity": 9.43685531616211
+        },
+        "944b2a39d47a4581d72f61be35a7b1a959a412fe25eb82799217b7db1285953c": {
+          "risk_count": 0,
+          "equity": 9.43685531616211
+        },
+        "39ba05f9d31dc4fc028b242a0ade787ac4baa87a5ceb0df55491c23d31489d2d": {
+          "risk_count": 0,
+          "equity": 7.436855316162109
+        },
+        "0931e0f0365e328a5dff47c7c62ba0be47c80e4f0daced7b77aee07446e32170": {
+          "risk_count": 0,
+          "equity": 2.191181182861328
+        },
+        "8610a92ebd742273e4bd300a4abbeb3c5324e5d8f9a36ee8943c3472f3096a58": {
+          "risk_count": 0,
+          "equity": 1.4368553161621094
+        },
+        "9c95b0ef75dff5d7a8d819b16631cbcac4dc653ff66b905dc1feae1536d0938b": {
+          "risk_count": 0,
+          "equity": 1.2526054382324219
+        }
+      }
+    },
+    {
+      "seed_cluster": 20303031,
+      "root_id": "0bdac580f2acffe0b5ac63dd",
+      "selected_action_id": "2a2251276ddf2cca9a8a8f9bb24e444141445ef9b6ab01001147143987211149",
+      "support_size": 6,
+      "worlds": 32,
+      "selected_risk_count": 10,
+      "selected_risk_rate": 0.3125,
+      "best_admissible_risk_rate": 0.0,
+      "risk_reduction": 0.3125,
+      "decision_wall_ms": 101.11650009639561,
+      "action_numeric_records": {
+        "b44b1bb57846d20eeed5cb5e5da72378553ce435a8cb4a252ff5cccfe3e7211a": {
+          "risk_count": 10,
+          "equity": 38.83687782287598
+        },
+        "2a2251276ddf2cca9a8a8f9bb24e444141445ef9b6ab01001147143987211149": {
+          "risk_count": 10,
+          "equity": 36.20852279663086
+        },
+        "0084eeff22a6550779c8af0b6d8f511eb6e7f3766c0c3e268b04967d15f375f7": {
+          "risk_count": 13,
+          "equity": 35.448774337768555
+        },
+        "fed47ee8e99e1219a720a5ef26199e3be971af711a2e2ed961b98b5006ff3121": {
+          "risk_count": 13,
+          "equity": 35.259634017944336
+        },
+        "88c61335c9b6835efd4004b24021870ba6eafd43ce377c7de74a72c173ecd348": {
+          "risk_count": 0,
+          "equity": 34.448774337768555
+        },
+        "a8a8442d7e277a84323a02ef12f083cf639d96ad82e3d1f6093a593866a14734": {
+          "risk_count": 8,
+          "equity": 34.259634017944336
+        }
+      }
+    },
+    {
+      "seed_cluster": 20303033,
+      "root_id": "8dae8940b69db443c2a5afe4",
+      "selected_action_id": "9bc92a67e00298b00690dbf0ac36780d8520daf58db03041798cd27222cc8149",
+      "support_size": 6,
+      "worlds": 32,
+      "selected_risk_count": 5,
+      "selected_risk_rate": 0.15625,
+      "best_admissible_risk_rate": 0.09375,
+      "risk_reduction": 0.0625,
+      "decision_wall_ms": 83.27469998039305,
+      "action_numeric_records": {
+        "9bc92a67e00298b00690dbf0ac36780d8520daf58db03041798cd27222cc8149": {
+          "risk_count": 5,
+          "equity": 74.0
+        },
+        "9451e9751acfc2680fc5ce5eedba4083b3db5edbf73f2297649801d89c1f5d0f": {
+          "risk_count": 7,
+          "equity": 73.0
+        },
+        "d124ea8c010b63c69ce0596f3dd9aefd1acfb335fc4ee72f1b391e0895bc8c7d": {
+          "risk_count": 3,
+          "equity": 73.0
+        },
+        "9d5b70fdfa6b8d7f3ae796be842213eb22fd3a2651ee15139faef9d16c786780": {
+          "risk_count": 6,
+          "equity": 73.0
+        },
+        "3d2b3de3f199a36f3c2f47b26a0bf7d925ded39066e839d7ec6af76e235e7979": {
+          "risk_count": 7,
+          "equity": 73.0
+        },
+        "9dbfcee8d5fe9ffe4c593d8e94b0e6ebf41a6c9d0f951555b188324031b952e5": {
+          "risk_count": 5,
+          "equity": 73.0
+        }
+      }
+    },
+    {
+      "seed_cluster": 20303041,
+      "root_id": "ac22cc140a5e4eb32f298365",
+      "selected_action_id": "89201695d082fc8bd9645f4c66d90edc35605da18b32d10e5a39d9493b36a059",
+      "support_size": 6,
+      "worlds": 32,
+      "selected_risk_count": 0,
+      "selected_risk_rate": 0.0,
+      "best_admissible_risk_rate": 0.0,
+      "risk_reduction": 0.0,
+      "decision_wall_ms": 30.738299945369363,
+      "action_numeric_records": {
+        "db1a160c97636283d1bce6732f4d357a6249260dac38d1f32b254b74c6ecd78c": {
+          "risk_count": 0,
+          "equity": 50.55940532684326
+        },
+        "189be04f18ae6db534b271a7400d36b49f4f4a32631185f170bed4afd1f00314": {
+          "risk_count": 0,
+          "equity": 44.83620548248291
+        },
+        "89201695d082fc8bd9645f4c66d90edc35605da18b32d10e5a39d9493b36a059": {
+          "risk_count": 0,
+          "equity": 44.44913899898529
+        },
+        "398c82475bacd216b162084bb04b5dad04b87fe2165e7bbc348707c44cf6d430": {
+          "risk_count": 0,
+          "equity": 43.3843879699707
+        },
+        "4d5e86cb2669ba1302cba70ef61e985d8c71f31f63fc6c65de758c1f353a1885": {
+          "risk_count": 0,
+          "equity": 43.3843879699707
+        },
+        "fc1afdc23c29c3ea52b9c5f4727bc9b1a6fd0326054104dbb0f89a5e2830f57c": {
+          "risk_count": 0,
+          "equity": 41.26220750808716
+        }
+      }
+    },
+    {
+      "seed_cluster": 20303014,
+      "root_id": "1391a4931600a3f640e7d5a7",
+      "selected_action_id": "095ffd2088fbf7ac9ed3485a195bde2b824332478d17735f91eed17f17906819",
+      "support_size": 6,
+      "worlds": 32,
+      "selected_risk_count": 0,
+      "selected_risk_rate": 0.0,
+      "best_admissible_risk_rate": 0.0,
+      "risk_reduction": 0.0,
+      "decision_wall_ms": 35.53800005465746,
+      "action_numeric_records": {
+        "095ffd2088fbf7ac9ed3485a195bde2b824332478d17735f91eed17f17906819": {
+          "risk_count": 0,
+          "equity": 37.05607032775879
+        },
+        "9fea8817fbd8509aa1472b10f376268e1ec20d03ecbb8805bb6feffd4d7af687": {
+          "risk_count": 0,
+          "equity": 36.64594650268555
+        },
+        "76912d932a1382ebf05ac9cb9fe18b37f086eaf17157e4c69e73e0fcff48a257": {
+          "risk_count": 0,
+          "equity": 36.64594650268555
+        },
+        "225f438b37efca77e94d62f5dbf5736174a050882cd236faf6e928d507e212d8": {
+          "risk_count": 0,
+          "equity": 35.58922100067139
+        },
+        "3cf6b9d39e8367a3fd1d6989474f3ef303b8b73501e2ede5fa69d9eea359e257": {
+          "risk_count": 0,
+          "equity": 35.05607032775879
+        },
+        "956120e583fb8a0725eca9e2432662f0a2157f9c43bede10a4bb15fa9edde589": {
+          "risk_count": 0,
+          "equity": 34.803497314453125
+        }
+      }
+    },
+    {
+      "seed_cluster": 20303038,
+      "root_id": "08df833da06f5bb86830b302",
+      "selected_action_id": "e24b71c38d6921c8483a91bf4d2c3d2134834fc51300ecb88efd1f2bceb728bc",
+      "support_size": 6,
+      "worlds": 32,
+      "selected_risk_count": 0,
+      "selected_risk_rate": 0.0,
+      "best_admissible_risk_rate": 0.0,
+      "risk_reduction": 0.0,
+      "decision_wall_ms": 21.856999956071377,
+      "action_numeric_records": {
+        "e24b71c38d6921c8483a91bf4d2c3d2134834fc51300ecb88efd1f2bceb728bc": {
+          "risk_count": 0,
+          "equity": 48.844581604003906
+        },
+        "e77841b912ee8197eee7cc328072dc46c6687fdd271c6bf7cfb4159e9c826bb4": {
+          "risk_count": 0,
+          "equity": 45.844581604003906
+        },
+        "03a9ede0e20dbeabdeb62196ebf665239b1b20a34d365f05228be0c35d3d57f5": {
+          "risk_count": 0,
+          "equity": 42.860042572021484
+        },
+        "b356393aabf4743a808f20c3609879f5d6e1af5a2aa84f039cd67dd5d3e75136": {
+          "risk_count": 0,
+          "equity": 42.860042572021484
+        },
+        "43f83246c11e53131ac5feaab06dcc8e44e8d948e33c69cb0d6dbdca6f2b2590": {
+          "risk_count": 0,
+          "equity": 40.860042572021484
+        },
+        "a6be639090c1a1e7dc5f34a856c4936f54241cc71b2754532880db984bd4c04f": {
+          "risk_count": 0,
+          "equity": 39.860042572021484
+        }
+      }
+    },
+    {
+      "seed_cluster": 20303039,
+      "root_id": "5cdb24e431488ef67ce1fe67",
+      "selected_action_id": "f7a80a4b7aa27638e92b3c078f3bd2a29ae14d47f2b90f10d2988c1c21270ed0",
+      "support_size": 6,
+      "worlds": 32,
+      "selected_risk_count": 0,
+      "selected_risk_rate": 0.0,
+      "best_admissible_risk_rate": 0.0,
+      "risk_reduction": 0.0,
+      "decision_wall_ms": 33.76150014810264,
+      "action_numeric_records": {
+        "81f33d393b70a5917e50e4bd37dd727046187d345a37380ae295d19826fe7ec0": {
+          "risk_count": 0,
+          "equity": 60.23431396484375
+        },
+        "9c0ad8ef8ccb5d8ec9825f66ba8d18dd00672e1cce17ef3867a92bb42398508e": {
+          "risk_count": 0,
+          "equity": 60.06244659423828
+        },
+        "f7a80a4b7aa27638e92b3c078f3bd2a29ae14d47f2b90f10d2988c1c21270ed0": {
+          "risk_count": 0,
+          "equity": 55.39911460876465
+        },
+        "ec561ca7f2c28366afa12006addf3d09bbfe520bb02ab62be4ae965b597f8ad0": {
+          "risk_count": 0,
+          "equity": 54.656005859375
+        },
+        "25e164e0b086d8930928e77ef3319d0d3992ee40cae1e087daf8d8e8d590755a": {
+          "risk_count": 0,
+          "equity": 52.26286315917969
+        },
+        "302487a3406a6a746e456e5e68777921d4c3e65de6a6e9477ec4a3918b542290": {
+          "risk_count": 0,
+          "equity": 50.394020080566406
+        }
+      }
+    },
+    {
+      "seed_cluster": 20303028,
+      "root_id": "0cb3666b902abb7aa867d7e2",
+      "selected_action_id": "3e07516c9bc093e5a5063c516819c274482a187a2a77035e91960064f4b25de8",
+      "support_size": 6,
+      "worlds": 32,
+      "selected_risk_count": 0,
+      "selected_risk_rate": 0.0,
+      "best_admissible_risk_rate": 0.0,
+      "risk_reduction": 0.0,
+      "decision_wall_ms": 21.483399905264378,
+      "action_numeric_records": {
+        "3e07516c9bc093e5a5063c516819c274482a187a2a77035e91960064f4b25de8": {
+          "risk_count": 0,
+          "equity": 42.66024112701416
+        },
+        "445102608a002201516e614ecbacfb58139e5224e24584ba2657657a7c608cb0": {
+          "risk_count": 0,
+          "equity": 39.05933892726898
+        },
+        "8c5609312328ec0befd6c53412f2ea3a6b0ecdac423b71cb004e25cd02edfaca": {
+          "risk_count": 0,
+          "equity": 31.113097190856934
+        },
+        "09c3c3568cc549e87d3504704978d31be946a2e3a684139d04c99c419c21f257": {
+          "risk_count": 0,
+          "equity": 25.07100009918213
+        },
+        "6ab0d3237f0f1d2d1c9c38c67288a264ca9de352d438ee30078f57d389e728d2": {
+          "risk_count": 0,
+          "equity": 21.824456691741943
+        },
+        "8bda78c9eedcd7e2bf133246c996b2388072a9a2430bdb43bdf59d47eab0e393": {
+          "risk_count": 0,
+          "equity": 21.361928462982178
+        }
+      }
+    },
+    {
+      "seed_cluster": 20303035,
+      "root_id": "197524b250a2f428f2d803b7",
+      "selected_action_id": "14b0253781c7619c953f15eaf195ef8c6f44d899fcecdcac88faaf3bc0e87733",
+      "support_size": 6,
+      "worlds": 32,
+      "selected_risk_count": 0,
+      "selected_risk_rate": 0.0,
+      "best_admissible_risk_rate": 0.0,
+      "risk_reduction": 0.0,
+      "decision_wall_ms": 33.73200003989041,
+      "action_numeric_records": {
+        "14b0253781c7619c953f15eaf195ef8c6f44d899fcecdcac88faaf3bc0e87733": {
+          "risk_count": 0,
+          "equity": 24.390989899635315
+        },
+        "c46dce8e5b70151fd37dfa230bd3da0c719a15daaccff0788b47df82af1a7707": {
+          "risk_count": 0,
+          "equity": 18.9136381149292
+        },
+        "f7932a1346ffc1c64b4c01c1924278edccf1b479d909e3efe6ef9d7960b205d4": {
+          "risk_count": 0,
+          "equity": 18.83061981201172
+        },
+        "2314251dd5589a8655b6c598410b398a02b53892af6c3908772210f1012f3531": {
+          "risk_count": 0,
+          "equity": 18.30793571472168
+        },
+        "0cea2627373fc0a89e06cf7fe0f6548cc1e338782d8949128767f1f3aa9846da": {
+          "risk_count": 0,
+          "equity": 18.30793571472168
+        },
+        "1ad14bc381d517e592d9d552a40c82045982e274a841e5a011919bd9addaea21": {
+          "risk_count": 0,
+          "equity": 18.30793571472168
+        }
+      }
+    },
+    {
+      "seed_cluster": 20303045,
+      "root_id": "081239bf0c6cdc1b6b00f88c",
+      "selected_action_id": "293e9e04b1abf9f93fdd5f52d6c8877afda2efb537556024094f48271c75aedf",
+      "support_size": 6,
+      "worlds": 32,
+      "selected_risk_count": 3,
+      "selected_risk_rate": 0.09375,
+      "best_admissible_risk_rate": 0.09375,
+      "risk_reduction": 0.0,
+      "decision_wall_ms": 216.8759999331087,
+      "action_numeric_records": {
+        "293e9e04b1abf9f93fdd5f52d6c8877afda2efb537556024094f48271c75aedf": {
+          "risk_count": 3,
+          "equity": 72.0
+        },
+        "2b19e00ab1e0487aca8b6b56554159f648598e4b377716a90bb3d94f40f79918": {
+          "risk_count": 5,
+          "equity": 70.0
+        },
+        "acf1b746b5381484bc26b7f86f44499097e3515ab7a0bb04dfb8b5a7f94f583f": {
+          "risk_count": 5,
+          "equity": 70.0
+        },
+        "75109cd6054c92b577e513709fdf2fb312ea553856e965b3a2442b8cd4a5dec6": {
+          "risk_count": 3,
+          "equity": 67.0
+        },
+        "c8f3aa8b15d06c8eaa18f89fca6b2f77fed63e12ac6d6082a80afd745b7f6c10": {
+          "risk_count": 0,
+          "equity": 62.47969436645508
+        },
+        "4728f05280de9145d2542e401bece7f94387438b2e4b705260662df8eb0e4cfe": {
+          "risk_count": 3,
+          "equity": 62.0
+        }
+      }
+    }
+  ]
+}
