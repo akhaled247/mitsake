@@ -22,7 +22,13 @@ M1288 BLOCKED / REGISTERED COHORT INFEASIBLE: after excluding M1286/M1287 cluste
 
 M1289 CLOSED / LATE SCORE-ROOT RULE REJECTED: all 12 remaining clusters, without outcome grouping; 16 matched choices/arm/view, exact 6x4 work. Candidate-minus-control D2-reference regret +0.0365 (95% cluster CI [-0.1828,+0.3286]); gate +0.50 and CI lower >0 failed. Choices changed 2.60%; mean wall 64.03 vs 58.12 ms. Separate deterministic replay audit passed. Engine prototype reverted. Evidence: `experiments/M1289_late_root_replacement_unstratified_closeout.md`.
 
-Next: implement an opt-in late-only root replacement under a fixed six-root/four-trial work budget, then compare on fresh public positions with independent hidden-world samples. Require a serious-opponent panel before any default change.
+M1290 CLOSED / INVALID-RUN TERMINAL CONTINUATION: the exact solver rejected a post-move terminal state; 40/50 progress rows are preserved without aggregate inference. M1291 is the terminal-safe rerun of the same cohort, not an independent replication.
+
+M1291 CLOSED / NO ENDGAME FOLLOW-UP: independent audit passed all 50 public bag-empty turns / 35 clusters; 7 exact roots, 34 continuations including one terminal settlement, 7 paired solves, zero W/D/L category misses. Registered gate failed (required 3 misses and 8 pairs). No endgame dispatch change. `experiments/M1291_bag_empty_terminal_safe_exact_rerun_closeout.md`.
+
+M1292 CLOSED / PHASE SUBSTITUTION GATE FAILED: 8 clusters / 16 seat-swapped games per arm against Macondo Zig v1.0.8 `go auto`; all 32 games passed blind legal/routing/clock/deal audit. Both arms 4-0-12 W-D-L; paired MP delta 0.000 (95% CI [-0.3125,+0.3125]); spread +24.0 ([-15.94,+66.94]); 3/8 clusters favored hybrid. Only 10/16 games reached 3 teacher calls; mean challenger game-total time 1.381s control / 5.457s hybrid. No strength/default inference. `experiments/M1292_phase_policy_substitution_closeout.md`.
+
+Next: inspect the historical E4+S8/budget96 package for current Macondo v1.0.8 and 2,000 ms feasibility. M1076 lost match points against v0.13.9 and M1258 rejected raw trial multiplication, so require a seedless work/deadline falsification screen before any game panel. Do not reopen late-root admission or exact bag-empty dispatch.
 
 
 

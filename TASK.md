@@ -24,6 +24,12 @@ M1289 CLOSED / LATE SCORE-ROOT RULE REJECTED: all 12 remaining clusters, without
 
 Next: select a materially different mechanism from observed decision errors; late score-only candidate admission is closed on this evidence line.
 
+M1290 CLOSED / INVALID-RUN TERMINAL CONTINUATION: the bounded exact solver correctly rejected a continuation that the recorded move had already ended. Forty of 50 rows are preserved, but no partial aggregate or inference. M1291 is the terminal-safe rerun of the same frozen public cohort; it is not an independent replication.
+
+M1291 CLOSED / NO ENDGAME FOLLOW-UP: all 50 public bag-empty turns / 35 clusters passed independent audit; exact roots 7/50, continuations 34/50 (one direct terminal settlement), paired solves 7, W/D/L category misses 0. Gate required 3 misses and 8 pairs and failed. Mean exact spread loss +4.0 on seven states is descriptive only. No dispatch/threshold change. `experiments/M1291_bag_empty_terminal_safe_exact_rerun_closeout.md`.
+
+M1292 CLOSED / PHASE SUBSTITUTION GATE FAILED: 8 fresh clusters / 16 seat-swapped games per arm vs pinned Macondo Zig v1.0.8 `go auto`, equal four-worker 2,000 ms per-decision clocks. Independent outcome-blind audit passed all 32 legal terminal replays, exact public bag-band routing, matched initial deals, and game-total clock reconciliation. Both arms 4-0-12 W-D-L; hybrid-minus-control MP 0.000 (cluster-bootstrap 95% CI [-0.3125,+0.3125]); spread +24.0 ([-15.94,+66.94]); only 3/8 clusters favored hybrid. Teacher activated 45 times, but only 10/16 hybrid games had >=3 calls (gate required 12/16). Challenger game-total thinking averaged 1.381s control / 5.457s hybrid. No strength or default change. `experiments/M1292_phase_policy_substitution_closeout.md`.
+
 
 
 M1242 FROZEN BASELINE REPLAY COMPLETE / GATE UNRESOLVED: Frozen HEAD full suite 1,683 passed, 15 skipped, 8 failed in 1,256.54 s. Candidate run 1,978 passed, 22 skipped, 7 failed; test inventories and failure sets differ, so the baseline exception is not established and M1242 remains uncommitted. Evidence `ai-vault-scrabble/AI_Vault/experiments/M1242_frozen_baseline_replay_20261220.json`.

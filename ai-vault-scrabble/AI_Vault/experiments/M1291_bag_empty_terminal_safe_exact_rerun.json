@@ -1,0 +1,3812 @@
+{
+  "experiment": "M1291",
+  "status": "COMPLETE_TERMINAL_SAFE_EXACT_RERUN",
+  "freeze_sha256": "a8e1183d1de62934b930c82ca6ebafe837dd08a528158fbcfc4c82cb950a3413",
+  "source_sha256": "d9e5a88bea6bcfa594492d99c53605654ba74acb42d43f916680106ba54b5325",
+  "preregistration_sha256": "c590b050c0358a3a77616217301b4c61a683c64bce7c39a82a8d62d2fc5eeb5c",
+  "runner_sha256": "b6d60d85ffa1e81997cd1dba9588d1ae7505ae730f8d76fdc02377b2230a84bc",
+  "native_binary_path": "C:\\GitHub\\scrabble\\mitsake\\.venv\\Lib\\site-packages\\scrabble_native\\__init__.py",
+  "native_binary_sha256": "b9fe3702d508f4551ff983392c5d74e5e56395e80146a298f8a1a149d9f2038b",
+  "prior_invalid_m1290_sha256": "81195e346de3178a8f8f920deb288530d0ecaeff7a03dd5a8864f272b2b59d11",
+  "views": 50,
+  "clusters": 35,
+  "paired_complete": 7,
+  "root_complete": 7,
+  "continuation_complete": 34,
+  "direct_terminal_continuations": 1,
+  "confirmed_wdl_misses": 0,
+  "mean_exact_spread_loss_on_paired": 4.0,
+  "followup_gate": false,
+  "solver_budget_ms_per_call": 1980.0,
+  "max_rack_tiles": 10,
+  "seed_namespace": 129101121,
+  "rows": [
+    {
+      "index": 0,
+      "cluster": 20302867,
+      "game_index": 1,
+      "turn_index": 21,
+      "source_line": 48,
+      "combined_rack_tiles": 9,
+      "actual_action_id": "[\"play\",[[2,12,\"U\",false]]]",
+      "exact_root": {
+        "complete": false,
+        "direct_terminal": false,
+        "score_diff": 0,
+        "category": 0,
+        "nodes": 10273,
+        "native_ms": 1980.0371,
+        "host_ms": 1986.2856001127511,
+        "move": [
+          "play",
+          [
+            [
+              8,
+              5,
+              "A",
+              false
+            ],
+            [
+              10,
+              5,
+              "E",
+              false
+            ],
+            [
+              11,
+              5,
+              "R",
+              false
+            ],
+            [
+              12,
+              5,
+              "N",
+              false
+            ]
+          ],
+          []
+        ]
+      },
+      "actual_continuation": {
+        "complete": true,
+        "direct_terminal": false,
+        "score_diff": 163,
+        "category": 1,
+        "nodes": 3031,
+        "native_ms": 626.1238,
+        "host_ms": 627.9141001868993,
+        "move": [
+          "play",
+          [
+            [
+              8,
+              9,
+              "N",
+              false
+            ],
+            [
+              11,
+              9,
+              "T",
+              false
+            ]
+          ],
+          []
+        ]
+      },
+      "paired_complete": false,
+      "confirmed_wdl_miss": false,
+      "exact_spread_loss": null
+    },
+    {
+      "index": 1,
+      "cluster": 20302868,
+      "game_index": 2,
+      "turn_index": 26,
+      "source_line": 76,
+      "combined_rack_tiles": 7,
+      "actual_action_id": "[\"play\",[[13,6,\"A\",false]]]",
+      "exact_root": {
+        "complete": false,
+        "direct_terminal": false,
+        "score_diff": 0,
+        "category": 0,
+        "nodes": 14795,
+        "native_ms": 1980.1883,
+        "host_ms": 1985.4723999742419,
+        "move": [
+          "play",
+          [
+            [
+              9,
+              0,
+              "L",
+              false
+            ],
+            [
+              9,
+              1,
+              "A",
+              false
+            ],
+            [
+              9,
+              2,
+              "S",
+              true
+            ]
+          ],
+          []
+        ]
+      },
+      "actual_continuation": {
+        "complete": true,
+        "direct_terminal": false,
+        "score_diff": -48,
+        "category": -1,
+        "nodes": 9812,
+        "native_ms": 1159.1118000000001,
+        "host_ms": 1162.8996001090854,
+        "move": [
+          "play",
+          [
+            [
+              1,
+              11,
+              "C",
+              false
+            ],
+            [
+              1,
+              12,
+              "I",
+              false
+            ],
+            [
+              1,
+              13,
+              "A",
+              false
+            ]
+          ],
+          []
+        ]
+      },
+      "paired_complete": false,
+      "confirmed_wdl_miss": false,
+      "exact_spread_loss": null
+    },
+    {
+      "index": 2,
+      "cluster": 20302869,
+      "game_index": 4,
+      "turn_index": 18,
+      "source_line": 119,
+      "combined_rack_tiles": 10,
+      "actual_action_id": "[\"play\",[[1,0,\"Q\",false],[1,1,\"A\",false],[1,2,\"T\",false]]]",
+      "exact_root": {
+        "complete": false,
+        "direct_terminal": false,
+        "score_diff": 0,
+        "category": 0,
+        "nodes": 10826,
+        "native_ms": 1980.3125000000002,
+        "host_ms": 1986.7018000222743,
+        "move": [
+          "play",
+          [
+            [
+              1,
+              0,
+              "Q",
+              false
+            ],
+            [
+              1,
+              1,
+              "A",
+              false
+            ],
+            [
+              1,
+              2,
+              "T",
+              false
+            ],
+            [
+              1,
+              3,
+              "S",
+              false
+            ]
+          ],
+          []
+        ]
+      },
+      "actual_continuation": {
+        "complete": false,
+        "direct_terminal": false,
+        "score_diff": 0,
+        "category": 0,
+        "nodes": 11896,
+        "native_ms": 1980.1031,
+        "host_ms": 1985.498300055042,
+        "move": [
+          "play",
+          [
+            [
+              5,
+              5,
+              "I",
+              false
+            ],
+            [
+              5,
+              6,
+              "N",
+              false
+            ]
+          ],
+          []
+        ]
+      },
+      "paired_complete": false,
+      "confirmed_wdl_miss": false,
+      "exact_spread_loss": null
+    },
+    {
+      "index": 3,
+      "cluster": 20302869,
+      "game_index": 5,
+      "turn_index": 21,
+      "source_line": 142,
+      "combined_rack_tiles": 10,
+      "actual_action_id": "[\"play\",[[10,14,\"G\",false],[11,14,\"A\",false],[12,14,\"Z\",false],[14,14,\"R\",false]]]",
+      "exact_root": {
+        "complete": false,
+        "direct_terminal": false,
+        "score_diff": 0,
+        "category": 0,
+        "nodes": 8957,
+        "native_ms": 1980.1359,
+        "host_ms": 1987.0414000470191,
+        "move": [
+          "play",
+          [
+            [
+              10,
+              14,
+              "G",
+              false
+            ],
+            [
+              11,
+              14,
+              "A",
+              false
+            ],
+            [
+              12,
+              14,
+              "Z",
+              false
+            ],
+            [
+              14,
+              14,
+              "R",
+              false
+            ]
+          ],
+          []
+        ]
+      },
+      "actual_continuation": {
+        "complete": true,
+        "direct_terminal": false,
+        "score_diff": 117,
+        "category": 1,
+        "nodes": 4624,
+        "native_ms": 640.2963000000001,
+        "host_ms": 643.0810000747442,
+        "move": [
+          "play",
+          [
+            [
+              2,
+              4,
+              "A",
+              false
+            ],
+            [
+              3,
+              4,
+              "N",
+              false
+            ],
+            [
+              4,
+              4,
+              "E",
+              false
+            ]
+          ],
+          []
+        ]
+      },
+      "paired_complete": false,
+      "confirmed_wdl_miss": false,
+      "exact_spread_loss": null
+    },
+    {
+      "index": 4,
+      "cluster": 20302870,
+      "game_index": 6,
+      "turn_index": 24,
+      "source_line": 168,
+      "combined_rack_tiles": 9,
+      "actual_action_id": "[\"play\",[[4,9,\"L\",false],[5,9,\"I\",false],[6,9,\"E\",false],[7,9,\"U\",false]]]",
+      "exact_root": {
+        "complete": false,
+        "direct_terminal": false,
+        "score_diff": 0,
+        "category": 0,
+        "nodes": 10971,
+        "native_ms": 1980.0412999999999,
+        "host_ms": 1985.7636999804527,
+        "move": [
+          "play",
+          [
+            [
+              9,
+              13,
+              "E",
+              false
+            ],
+            [
+              10,
+              13,
+              "I",
+              false
+            ],
+            [
+              11,
+              13,
+              "D",
+              false
+            ],
+            [
+              12,
+              13,
+              "E",
+              false
+            ]
+          ],
+          []
+        ]
+      },
+      "actual_continuation": {
+        "complete": true,
+        "direct_terminal": false,
+        "score_diff": -38,
+        "category": -1,
+        "nodes": 98,
+        "native_ms": 16.2363,
+        "host_ms": 16.852499917149544,
+        "move": [
+          "play",
+          [
+            [
+              13,
+              6,
+              "A",
+              false
+            ],
+            [
+              14,
+              6,
+              "E",
+              false
+            ]
+          ],
+          []
+        ]
+      },
+      "paired_complete": false,
+      "confirmed_wdl_miss": false,
+      "exact_spread_loss": null
+    },
+    {
+      "index": 5,
+      "cluster": 20302871,
+      "game_index": 8,
+      "turn_index": 22,
+      "source_line": 216,
+      "combined_rack_tiles": 7,
+      "actual_action_id": "[\"play\",[[2,8,\"D\",false]]]",
+      "exact_root": {
+        "complete": false,
+        "direct_terminal": false,
+        "score_diff": 0,
+        "category": 0,
+        "nodes": 15614,
+        "native_ms": 1980.0091,
+        "host_ms": 1985.6300000101328,
+        "move": [
+          "play",
+          [
+            [
+              3,
+              10,
+              "B",
+              false
+            ],
+            [
+              3,
+              11,
+              "I",
+              true
+            ]
+          ],
+          []
+        ]
+      },
+      "actual_continuation": {
+        "complete": true,
+        "direct_terminal": false,
+        "score_diff": 15,
+        "category": 1,
+        "nodes": 4010,
+        "native_ms": 573.7679999999999,
+        "host_ms": 575.8539000526071,
+        "move": [
+          "play",
+          [
+            [
+              7,
+              12,
+              "V",
+              false
+            ],
+            [
+              7,
+              13,
+              "U",
+              false
+            ],
+            [
+              7,
+              14,
+              "M",
+              false
+            ]
+          ],
+          []
+        ]
+      },
+      "paired_complete": false,
+      "confirmed_wdl_miss": false,
+      "exact_spread_loss": null
+    },
+    {
+      "index": 6,
+      "cluster": 20302873,
+      "game_index": 12,
+      "turn_index": 24,
+      "source_line": 311,
+      "combined_rack_tiles": 10,
+      "actual_action_id": "[\"play\",[[11,0,\"W\",false],[11,1,\"I\",false],[11,3,\"T\",false]]]",
+      "exact_root": {
+        "complete": false,
+        "direct_terminal": false,
+        "score_diff": 0,
+        "category": 0,
+        "nodes": 16723,
+        "native_ms": 1980.1231000000002,
+        "host_ms": 1985.7395999133587,
+        "move": [
+          "play",
+          [
+            [
+              11,
+              0,
+              "W",
+              false
+            ],
+            [
+              11,
+              1,
+              "I",
+              false
+            ],
+            [
+              11,
+              3,
+              "T",
+              false
+            ]
+          ],
+          []
+        ]
+      },
+      "actual_continuation": {
+        "complete": true,
+        "direct_terminal": false,
+        "score_diff": 1,
+        "category": 1,
+        "nodes": 720,
+        "native_ms": 141.9043,
+        "host_ms": 142.9012999869883,
+        "move": [
+          "play",
+          [
+            [
+              10,
+              0,
+              "S",
+              false
+            ],
+            [
+              12,
+              0,
+              "A",
+              false
+            ],
+            [
+              13,
+              0,
+              "T",
+              false
+            ],
+            [
+              14,
+              0,
+              "H",
+              false
+            ]
+          ],
+          []
+        ]
+      },
+      "paired_complete": false,
+      "confirmed_wdl_miss": false,
+      "exact_spread_loss": null
+    },
+    {
+      "index": 7,
+      "cluster": 20302873,
+      "game_index": 13,
+      "turn_index": 19,
+      "source_line": 332,
+      "combined_rack_tiles": 9,
+      "actual_action_id": "[\"play\",[[0,8,\"C\",false],[1,8,\"U\",false],[2,8,\"R\",false]]]",
+      "exact_root": {
+        "complete": false,
+        "direct_terminal": false,
+        "score_diff": 0,
+        "category": 0,
+        "nodes": 9475,
+        "native_ms": 1980.0619,
+        "host_ms": 1985.5597000569105,
+        "move": [
+          "play",
+          [
+            [
+              0,
+              7,
+              "T",
+              false
+            ],
+            [
+              1,
+              7,
+              "I",
+              false
+            ],
+            [
+              4,
+              7,
+              "S",
+              false
+            ]
+          ],
+          []
+        ]
+      },
+      "actual_continuation": {
+        "complete": true,
+        "direct_terminal": false,
+        "score_diff": -106,
+        "category": -1,
+        "nodes": 127,
+        "native_ms": 41.6265,
+        "host_ms": 42.31479996815324,
+        "move": [
+          "play",
+          [
+            [
+              0,
+              6,
+              "A",
+              false
+            ],
+            [
+              0,
+              7,
+              "R",
+              false
+            ]
+          ],
+          []
+        ]
+      },
+      "paired_complete": false,
+      "confirmed_wdl_miss": false,
+      "exact_spread_loss": null
+    },
+    {
+      "index": 8,
+      "cluster": 20302874,
+      "game_index": 15,
+      "turn_index": 21,
+      "source_line": 379,
+      "combined_rack_tiles": 10,
+      "actual_action_id": "[\"play\",[[8,1,\"D\",false],[9,1,\"Z\",false]]]",
+      "exact_root": {
+        "complete": false,
+        "direct_terminal": false,
+        "score_diff": 0,
+        "category": 0,
+        "nodes": 13407,
+        "native_ms": 1980.0388,
+        "host_ms": 1986.3787000067532,
+        "move": [
+          "play",
+          [
+            [
+              5,
+              1,
+              "Z",
+              false
+            ],
+            [
+              6,
+              1,
+              "E",
+              false
+            ],
+            [
+              8,
+              1,
+              "L",
+              false
+            ],
+            [
+              9,
+              1,
+              "S",
+              false
+            ]
+          ],
+          []
+        ]
+      },
+      "actual_continuation": {
+        "complete": true,
+        "direct_terminal": false,
+        "score_diff": -48,
+        "category": -1,
+        "nodes": 10632,
+        "native_ms": 1608.3555999999999,
+        "host_ms": 1613.9475000090897,
+        "move": [
+          "play",
+          [
+            [
+              1,
+              14,
+              "I",
+              false
+            ],
+            [
+              2,
+              14,
+              "R",
+              false
+            ],
+            [
+              3,
+              14,
+              "T",
+              false
+            ]
+          ],
+          []
+        ]
+      },
+      "paired_complete": false,
+      "confirmed_wdl_miss": false,
+      "exact_spread_loss": null
+    },
+    {
+      "index": 9,
+      "cluster": 20302875,
+      "game_index": 16,
+      "turn_index": 24,
+      "source_line": 405,
+      "combined_rack_tiles": 7,
+      "actual_action_id": "[\"play\",[[4,9,\"G\",false]]]",
+      "exact_root": {
+        "complete": true,
+        "direct_terminal": false,
+        "score_diff": 132,
+        "category": 1,
+        "nodes": 384,
+        "native_ms": 56.780499999999996,
+        "host_ms": 57.51399998553097,
+        "move": [
+          "play",
+          [
+            [
+              3,
+              6,
+              "D",
+              false
+            ]
+          ],
+          []
+        ]
+      },
+      "actual_continuation": {
+        "complete": true,
+        "direct_terminal": false,
+        "score_diff": 131,
+        "category": 1,
+        "nodes": 220,
+        "native_ms": 32.8421,
+        "host_ms": 33.54099998250604,
+        "move": [
+          "play",
+          [
+            [
+              6,
+              3,
+              "T",
+              false
+            ],
+            [
+              7,
+              3,
+              "A",
+              false
+            ],
+            [
+              8,
+              3,
+              "J",
+              false
+            ],
+            [
+              9,
+              3,
+              "E",
+              false
+            ],
+            [
+              10,
+              3,
+              "S",
+              false
+            ]
+          ],
+          []
+        ]
+      },
+      "paired_complete": true,
+      "confirmed_wdl_miss": false,
+      "exact_spread_loss": 1
+    },
+    {
+      "index": 10,
+      "cluster": 20302876,
+      "game_index": 18,
+      "turn_index": 24,
+      "source_line": 457,
+      "combined_rack_tiles": 7,
+      "actual_action_id": "[\"play\",[[8,2,\"O\",false],[9,2,\"I\",false]]]",
+      "exact_root": {
+        "complete": true,
+        "direct_terminal": false,
+        "score_diff": 64,
+        "category": 1,
+        "nodes": 4596,
+        "native_ms": 497.8598,
+        "host_ms": 499.557200120762,
+        "move": [
+          "play",
+          [
+            [
+              8,
+              2,
+              "O",
+              false
+            ],
+            [
+              9,
+              2,
+              "I",
+              false
+            ]
+          ],
+          []
+        ]
+      },
+      "actual_continuation": {
+        "complete": true,
+        "direct_terminal": false,
+        "score_diff": 64,
+        "category": 1,
+        "nodes": 309,
+        "native_ms": 40.0123,
+        "host_ms": 40.70549993775785,
+        "move": [
+          "play",
+          [
+            [
+              2,
+              4,
+              "G",
+              false
+            ],
+            [
+              4,
+              4,
+              "V",
+              false
+            ]
+          ],
+          []
+        ]
+      },
+      "paired_complete": true,
+      "confirmed_wdl_miss": false,
+      "exact_spread_loss": 0
+    },
+    {
+      "index": 11,
+      "cluster": 20302876,
+      "game_index": 19,
+      "turn_index": 23,
+      "source_line": 483,
+      "combined_rack_tiles": 8,
+      "actual_action_id": "[\"play\",[[4,6,\"F\",false],[4,7,\"I\",false],[4,8,\"D\",false]]]",
+      "exact_root": {
+        "complete": false,
+        "direct_terminal": false,
+        "score_diff": 0,
+        "category": 0,
+        "nodes": 17254,
+        "native_ms": 1980.1054,
+        "host_ms": 1985.6887999922037,
+        "move": [
+          "play",
+          [
+            [
+              4,
+              6,
+              "F",
+              false
+            ],
+            [
+              4,
+              7,
+              "I",
+              false
+            ],
+            [
+              4,
+              8,
+              "D",
+              false
+            ]
+          ],
+          []
+        ]
+      },
+      "actual_continuation": {
+        "complete": true,
+        "direct_terminal": false,
+        "score_diff": -90,
+        "category": -1,
+        "nodes": 75,
+        "native_ms": 11.2892,
+        "host_ms": 12.129700044170022,
+        "move": [
+          "play",
+          [
+            [
+              12,
+              14,
+              "V",
+              false
+            ],
+            [
+              13,
+              14,
+              "E",
+              false
+            ],
+            [
+              14,
+              14,
+              "N",
+              false
+            ]
+          ],
+          []
+        ]
+      },
+      "paired_complete": false,
+      "confirmed_wdl_miss": false,
+      "exact_spread_loss": null
+    },
+    {
+      "index": 12,
+      "cluster": 20302877,
+      "game_index": 20,
+      "turn_index": 24,
+      "source_line": 510,
+      "combined_rack_tiles": 10,
+      "actual_action_id": "[\"play\",[[6,8,\"E\",false]]]",
+      "exact_root": {
+        "complete": false,
+        "direct_terminal": false,
+        "score_diff": 0,
+        "category": 0,
+        "nodes": 16544,
+        "native_ms": 1980.049,
+        "host_ms": 1986.0487999394536,
+        "move": [
+          "play",
+          [
+            [
+              13,
+              5,
+              "P",
+              false
+            ],
+            [
+              13,
+              6,
+              "A",
+              false
+            ]
+          ],
+          []
+        ]
+      },
+      "actual_continuation": {
+        "complete": false,
+        "direct_terminal": false,
+        "score_diff": 0,
+        "category": 0,
+        "nodes": 15416,
+        "native_ms": 1980.0753,
+        "host_ms": 1992.7791999652982,
+        "move": [
+          "play",
+          [
+            [
+              1,
+              8,
+              "A",
+              false
+            ],
+            [
+              1,
+              9,
+              "H",
+              false
+            ]
+          ],
+          []
+        ]
+      },
+      "paired_complete": false,
+      "confirmed_wdl_miss": false,
+      "exact_spread_loss": null
+    },
+    {
+      "index": 13,
+      "cluster": 20302877,
+      "game_index": 20,
+      "turn_index": 26,
+      "source_line": 512,
+      "combined_rack_tiles": 7,
+      "actual_action_id": "[\"play\",[[13,5,\"P\",false],[13,6,\"A\",false]]]",
+      "exact_root": {
+        "complete": true,
+        "direct_terminal": false,
+        "score_diff": -77,
+        "category": -1,
+        "nodes": 4610,
+        "native_ms": 548.5953999999999,
+        "host_ms": 553.4447999671102,
+        "move": [
+          "play",
+          [
+            [
+              11,
+              13,
+              "A",
+              false
+            ],
+            [
+              12,
+              13,
+              "P",
+              false
+            ],
+            [
+              13,
+              13,
+              "E",
+              false
+            ]
+          ],
+          []
+        ]
+      },
+      "actual_continuation": {
+        "complete": true,
+        "direct_terminal": false,
+        "score_diff": -84,
+        "category": -1,
+        "nodes": 41,
+        "native_ms": 6.1651,
+        "host_ms": 6.825000047683716,
+        "move": [
+          "play",
+          [
+            [
+              4,
+              4,
+              "R",
+              false
+            ]
+          ],
+          []
+        ]
+      },
+      "paired_complete": true,
+      "confirmed_wdl_miss": false,
+      "exact_spread_loss": 7
+    },
+    {
+      "index": 14,
+      "cluster": 20302877,
+      "game_index": 21,
+      "turn_index": 23,
+      "source_line": 538,
+      "combined_rack_tiles": 8,
+      "actual_action_id": "[\"play\",[[10,4,\"P\",false],[12,4,\"V\",false],[13,4,\"A\",false]]]",
+      "exact_root": {
+        "complete": false,
+        "direct_terminal": false,
+        "score_diff": 0,
+        "category": 0,
+        "nodes": 9642,
+        "native_ms": 1980.1476,
+        "host_ms": 1986.3559000659734,
+        "move": [
+          "play",
+          [
+            [
+              10,
+              4,
+              "P",
+              false
+            ],
+            [
+              12,
+              4,
+              "V",
+              false
+            ],
+            [
+              13,
+              4,
+              "A",
+              false
+            ]
+          ],
+          []
+        ]
+      },
+      "actual_continuation": {
+        "complete": true,
+        "direct_terminal": false,
+        "score_diff": 85,
+        "category": 1,
+        "nodes": 294,
+        "native_ms": 49.5082,
+        "host_ms": 50.246099941432476,
+        "move": [
+          "play",
+          [
+            [
+              1,
+              0,
+              "A",
+              false
+            ],
+            [
+              1,
+              1,
+              "E",
+              false
+            ]
+          ],
+          []
+        ]
+      },
+      "paired_complete": false,
+      "confirmed_wdl_miss": false,
+      "exact_spread_loss": null
+    },
+    {
+      "index": 15,
+      "cluster": 20302878,
+      "game_index": 22,
+      "turn_index": 24,
+      "source_line": 564,
+      "combined_rack_tiles": 9,
+      "actual_action_id": "[\"play\",[[3,11,\"A\",false]]]",
+      "exact_root": {
+        "complete": false,
+        "direct_terminal": false,
+        "score_diff": 0,
+        "category": 0,
+        "nodes": 12728,
+        "native_ms": 1980.0396,
+        "host_ms": 1985.0604999810457,
+        "move": [
+          "play",
+          [
+            [
+              10,
+              0,
+              "S",
+              false
+            ],
+            [
+              10,
+              1,
+              "C",
+              false
+            ],
+            [
+              10,
+              2,
+              "A",
+              false
+            ],
+            [
+              10,
+              4,
+              "E",
+              false
+            ]
+          ],
+          []
+        ]
+      },
+      "actual_continuation": {
+        "complete": false,
+        "direct_terminal": false,
+        "score_diff": 0,
+        "category": 0,
+        "nodes": 12851,
+        "native_ms": 1980.8301,
+        "host_ms": 1989.3342000432312,
+        "move": [
+          "play",
+          [
+            [
+              6,
+              12,
+              "A",
+              false
+            ],
+            [
+              6,
+              13,
+              "J",
+              false
+            ],
+            [
+              6,
+              14,
+              "I",
+              false
+            ]
+          ],
+          []
+        ]
+      },
+      "paired_complete": false,
+      "confirmed_wdl_miss": false,
+      "exact_spread_loss": null
+    },
+    {
+      "index": 16,
+      "cluster": 20302878,
+      "game_index": 23,
+      "turn_index": 19,
+      "source_line": 587,
+      "combined_rack_tiles": 7,
+      "actual_action_id": "[\"play\",[[3,0,\"E\",false],[3,1,\"C\",false],[3,3,\"T\",false]]]",
+      "exact_root": {
+        "complete": true,
+        "direct_terminal": false,
+        "score_diff": 33,
+        "category": 1,
+        "nodes": 12066,
+        "native_ms": 1619.2956000000001,
+        "host_ms": 1623.608099995181,
+        "move": [
+          "play",
+          [
+            [
+              3,
+              0,
+              "E",
+              false
+            ],
+            [
+              3,
+              1,
+              "C",
+              false
+            ],
+            [
+              3,
+              3,
+              "T",
+              false
+            ]
+          ],
+          []
+        ]
+      },
+      "actual_continuation": {
+        "complete": true,
+        "direct_terminal": false,
+        "score_diff": 33,
+        "category": 1,
+        "nodes": 47,
+        "native_ms": 8.0852,
+        "host_ms": 8.88499990105629,
+        "move": [
+          "play",
+          [
+            [
+              6,
+              8,
+              "J",
+              false
+            ],
+            [
+              6,
+              10,
+              "D",
+              false
+            ],
+            [
+              6,
+              11,
+              "I",
+              false
+            ]
+          ],
+          []
+        ]
+      },
+      "paired_complete": true,
+      "confirmed_wdl_miss": false,
+      "exact_spread_loss": 0
+    },
+    {
+      "index": 17,
+      "cluster": 20302879,
+      "game_index": 24,
+      "turn_index": 22,
+      "source_line": 611,
+      "combined_rack_tiles": 10,
+      "actual_action_id": "[\"play\",[[13,13,\"B\",false]]]",
+      "exact_root": {
+        "complete": false,
+        "direct_terminal": false,
+        "score_diff": 0,
+        "category": 0,
+        "nodes": 13574,
+        "native_ms": 1980.0421999999999,
+        "host_ms": 1985.314100049436,
+        "move": [
+          "play",
+          [
+            [
+              1,
+              2,
+              "S",
+              false
+            ],
+            [
+              2,
+              2,
+              "E",
+              false
+            ]
+          ],
+          []
+        ]
+      },
+      "actual_continuation": {
+        "complete": false,
+        "direct_terminal": false,
+        "score_diff": 0,
+        "category": 0,
+        "nodes": 15668,
+        "native_ms": 1980.0448,
+        "host_ms": 1986.3998999353498,
+        "move": [
+          "play",
+          [
+            [
+              5,
+              14,
+              "G",
+              false
+            ],
+            [
+              9,
+              14,
+              "E",
+              false
+            ]
+          ],
+          []
+        ]
+      },
+      "paired_complete": false,
+      "confirmed_wdl_miss": false,
+      "exact_spread_loss": null
+    },
+    {
+      "index": 18,
+      "cluster": 20302879,
+      "game_index": 25,
+      "turn_index": 21,
+      "source_line": 634,
+      "combined_rack_tiles": 9,
+      "actual_action_id": "[\"play\",[[6,6,\"A\",false],[6,7,\"N\",false]]]",
+      "exact_root": {
+        "complete": false,
+        "direct_terminal": false,
+        "score_diff": 0,
+        "category": 0,
+        "nodes": 17504,
+        "native_ms": 1980.1,
+        "host_ms": 1985.4953000321984,
+        "move": [
+          "play",
+          [
+            [
+              9,
+              12,
+              "A",
+              false
+            ],
+            [
+              10,
+              12,
+              "R",
+              false
+            ],
+            [
+              11,
+              12,
+              "L",
+              false
+            ],
+            [
+              12,
+              12,
+              "S",
+              false
+            ]
+          ],
+          []
+        ]
+      },
+      "actual_continuation": {
+        "complete": false,
+        "direct_terminal": false,
+        "score_diff": 0,
+        "category": 0,
+        "nodes": 21295,
+        "native_ms": 1980.0172,
+        "host_ms": 1987.8102000802755,
+        "move": [
+          "play",
+          [
+            [
+              7,
+              14,
+              "O",
+              false
+            ],
+            [
+              9,
+              14,
+              "I",
+              false
+            ],
+            [
+              10,
+              14,
+              "S",
+              false
+            ]
+          ],
+          []
+        ]
+      },
+      "paired_complete": false,
+      "confirmed_wdl_miss": false,
+      "exact_spread_loss": null
+    },
+    {
+      "index": 19,
+      "cluster": 20302880,
+      "game_index": 27,
+      "turn_index": 21,
+      "source_line": 682,
+      "combined_rack_tiles": 10,
+      "actual_action_id": "[\"play\",[[9,2,\"O\",false],[10,2,\"V\",false],[11,2,\"O\",false],[12,2,\"L\",false],[13,2,\"I\",false]]]",
+      "exact_root": {
+        "complete": false,
+        "direct_terminal": false,
+        "score_diff": 0,
+        "category": 0,
+        "nodes": 16458,
+        "native_ms": 1980.1533,
+        "host_ms": 1987.6581002026796,
+        "move": [
+          "play",
+          [
+            [
+              12,
+              13,
+              "K",
+              false
+            ],
+            [
+              13,
+              13,
+              "I",
+              false
+            ]
+          ],
+          []
+        ]
+      },
+      "actual_continuation": {
+        "complete": true,
+        "direct_terminal": false,
+        "score_diff": -116,
+        "category": -1,
+        "nodes": 13997,
+        "native_ms": 1798.9831000000001,
+        "host_ms": 1804.4483000412583,
+        "move": [
+          "play",
+          [
+            [
+              11,
+              3,
+              "F",
+              false
+            ],
+            [
+              12,
+              3,
+              "A",
+              true
+            ],
+            [
+              13,
+              3,
+              "T",
+              false
+            ]
+          ],
+          []
+        ]
+      },
+      "paired_complete": false,
+      "confirmed_wdl_miss": false,
+      "exact_spread_loss": null
+    },
+    {
+      "index": 20,
+      "cluster": 20302881,
+      "game_index": 29,
+      "turn_index": 23,
+      "source_line": 731,
+      "combined_rack_tiles": 8,
+      "actual_action_id": "[\"play\",[[1,1,\"T\",false],[1,3,\"A\",false],[1,4,\"R\",false]]]",
+      "exact_root": {
+        "complete": false,
+        "direct_terminal": false,
+        "score_diff": 0,
+        "category": 0,
+        "nodes": 9903,
+        "native_ms": 1980.1897,
+        "host_ms": 1985.544600058347,
+        "move": [
+          "play",
+          [
+            [
+              1,
+              1,
+              "T",
+              false
+            ],
+            [
+              1,
+              3,
+              "A",
+              false
+            ],
+            [
+              1,
+              4,
+              "R",
+              false
+            ]
+          ],
+          []
+        ]
+      },
+      "actual_continuation": {
+        "complete": true,
+        "direct_terminal": false,
+        "score_diff": 12,
+        "category": 1,
+        "nodes": 138,
+        "native_ms": 24.810499999999998,
+        "host_ms": 25.651699863374233,
+        "move": [
+          "play",
+          [
+            [
+              0,
+              3,
+              "H",
+              false
+            ],
+            [
+              0,
+              4,
+              "E",
+              false
+            ],
+            [
+              0,
+              5,
+              "R",
+              false
+            ],
+            [
+              0,
+              6,
+              "L",
+              false
+            ]
+          ],
+          []
+        ]
+      },
+      "paired_complete": false,
+      "confirmed_wdl_miss": false,
+      "exact_spread_loss": null
+    },
+    {
+      "index": 21,
+      "cluster": 20302882,
+      "game_index": 31,
+      "turn_index": 23,
+      "source_line": 781,
+      "combined_rack_tiles": 9,
+      "actual_action_id": "[\"play\",[[10,8,\"E\",false],[10,10,\"E\",false]]]",
+      "exact_root": {
+        "complete": false,
+        "direct_terminal": false,
+        "score_diff": 0,
+        "category": 0,
+        "nodes": 17290,
+        "native_ms": 1980.0232,
+        "host_ms": 1988.4991999715567,
+        "move": [
+          "play",
+          [
+            [
+              11,
+              1,
+              "T",
+              false
+            ],
+            [
+              11,
+              2,
+              "I",
+              false
+            ],
+            [
+              11,
+              3,
+              "E",
+              false
+            ],
+            [
+              11,
+              4,
+              "S",
+              true
+            ]
+          ],
+          []
+        ]
+      },
+      "actual_continuation": {
+        "complete": false,
+        "direct_terminal": false,
+        "score_diff": 0,
+        "category": 0,
+        "nodes": 16801,
+        "native_ms": 1980.0948,
+        "host_ms": 1986.3040000200272,
+        "move": [
+          "play",
+          [
+            [
+              4,
+              12,
+              "D",
+              false
+            ]
+          ],
+          []
+        ]
+      },
+      "paired_complete": false,
+      "confirmed_wdl_miss": false,
+      "exact_spread_loss": null
+    },
+    {
+      "index": 22,
+      "cluster": 20302884,
+      "game_index": 34,
+      "turn_index": 22,
+      "source_line": 851,
+      "combined_rack_tiles": 9,
+      "actual_action_id": "[\"play\",[[3,1,\"N\",false],[3,3,\"B\",false]]]",
+      "exact_root": {
+        "complete": false,
+        "direct_terminal": false,
+        "score_diff": 0,
+        "category": 0,
+        "nodes": 18845,
+        "native_ms": 1980.0699000000002,
+        "host_ms": 1986.0302999150008,
+        "move": [
+          "play",
+          [
+            [
+              6,
+              14,
+              "B",
+              false
+            ]
+          ],
+          []
+        ]
+      },
+      "actual_continuation": {
+        "complete": true,
+        "direct_terminal": false,
+        "score_diff": -163,
+        "category": -1,
+        "nodes": 24055,
+        "native_ms": 1922.5057,
+        "host_ms": 1931.936200009659,
+        "move": [
+          "play",
+          [
+            [
+              5,
+              3,
+              "C",
+              false
+            ],
+            [
+              6,
+              3,
+              "A",
+              false
+            ],
+            [
+              8,
+              3,
+              "N",
+              false
+            ]
+          ],
+          []
+        ]
+      },
+      "paired_complete": false,
+      "confirmed_wdl_miss": false,
+      "exact_spread_loss": null
+    },
+    {
+      "index": 23,
+      "cluster": 20302885,
+      "game_index": 37,
+      "turn_index": 23,
+      "source_line": 923,
+      "combined_rack_tiles": 9,
+      "actual_action_id": "[\"play\",[[14,0,\"I\",false],[14,1,\"D\",false],[14,2,\"E\",false],[14,3,\"A\",false]]]",
+      "exact_root": {
+        "complete": false,
+        "direct_terminal": false,
+        "score_diff": 0,
+        "category": 0,
+        "nodes": 16378,
+        "native_ms": 1980.0757,
+        "host_ms": 1985.9279999509454,
+        "move": [
+          "play",
+          [
+            [
+              14,
+              0,
+              "I",
+              false
+            ],
+            [
+              14,
+              1,
+              "D",
+              false
+            ],
+            [
+              14,
+              2,
+              "E",
+              false
+            ],
+            [
+              14,
+              3,
+              "A",
+              false
+            ]
+          ],
+          []
+        ]
+      },
+      "actual_continuation": {
+        "complete": true,
+        "direct_terminal": false,
+        "score_diff": 21,
+        "category": 1,
+        "nodes": 169,
+        "native_ms": 26.1389,
+        "host_ms": 26.83909982442856,
+        "move": [
+          "play",
+          [
+            [
+              10,
+              11,
+              "S",
+              false
+            ],
+            [
+              11,
+              11,
+              "N",
+              false
+            ],
+            [
+              12,
+              11,
+              "E",
+              false
+            ],
+            [
+              14,
+              11,
+              "K",
+              false
+            ]
+          ],
+          []
+        ]
+      },
+      "paired_complete": false,
+      "confirmed_wdl_miss": false,
+      "exact_spread_loss": null
+    },
+    {
+      "index": 24,
+      "cluster": 20302886,
+      "game_index": 38,
+      "turn_index": 18,
+      "source_line": 943,
+      "combined_rack_tiles": 10,
+      "actual_action_id": "[\"play\",[[9,8,\"E\",false],[9,9,\"K\",false]]]",
+      "exact_root": {
+        "complete": false,
+        "direct_terminal": false,
+        "score_diff": 0,
+        "category": 0,
+        "nodes": 13299,
+        "native_ms": 1980.0636,
+        "host_ms": 1986.170700052753,
+        "move": [
+          "play",
+          [
+            [
+              9,
+              8,
+              "E",
+              false
+            ],
+            [
+              9,
+              9,
+              "K",
+              false
+            ]
+          ],
+          []
+        ]
+      },
+      "actual_continuation": {
+        "complete": false,
+        "direct_terminal": false,
+        "score_diff": 0,
+        "category": 0,
+        "nodes": 13115,
+        "native_ms": 1980.05,
+        "host_ms": 1985.7461000792682,
+        "move": [
+          "play",
+          [
+            [
+              7,
+              9,
+              "H",
+              false
+            ],
+            [
+              10,
+              9,
+              "E",
+              false
+            ],
+            [
+              11,
+              9,
+              "D",
+              false
+            ]
+          ],
+          []
+        ]
+      },
+      "paired_complete": false,
+      "confirmed_wdl_miss": false,
+      "exact_spread_loss": null
+    },
+    {
+      "index": 25,
+      "cluster": 20302886,
+      "game_index": 39,
+      "turn_index": 19,
+      "source_line": 964,
+      "combined_rack_tiles": 8,
+      "actual_action_id": "[\"play\",[[5,4,\"I\",false],[5,5,\"D\",false],[5,6,\"E\",false],[5,7,\"A\",false]]]",
+      "exact_root": {
+        "complete": false,
+        "direct_terminal": false,
+        "score_diff": 0,
+        "category": 0,
+        "nodes": 9206,
+        "native_ms": 1980.0724,
+        "host_ms": 1985.0079000461847,
+        "move": [
+          "play",
+          [
+            [
+              11,
+              11,
+              "H",
+              false
+            ],
+            [
+              12,
+              11,
+              "E",
+              false
+            ],
+            [
+              14,
+              11,
+              "D",
+              false
+            ]
+          ],
+          []
+        ]
+      },
+      "actual_continuation": {
+        "complete": true,
+        "direct_terminal": false,
+        "score_diff": 116,
+        "category": 1,
+        "nodes": 179,
+        "native_ms": 44.3817,
+        "host_ms": 45.311600202694535,
+        "move": [
+          "play",
+          [
+            [
+              13,
+              1,
+              "M",
+              false
+            ],
+            [
+              13,
+              2,
+              "A",
+              false
+            ]
+          ],
+          []
+        ]
+      },
+      "paired_complete": false,
+      "confirmed_wdl_miss": false,
+      "exact_spread_loss": null
+    },
+    {
+      "index": 26,
+      "cluster": 20302887,
+      "game_index": 40,
+      "turn_index": 24,
+      "source_line": 990,
+      "combined_rack_tiles": 7,
+      "actual_action_id": "[\"play\",[[11,13,\"U\",false],[11,14,\"S\",false]]]",
+      "exact_root": {
+        "complete": true,
+        "direct_terminal": false,
+        "score_diff": 7,
+        "category": 1,
+        "nodes": 11643,
+        "native_ms": 1474.0500000000002,
+        "host_ms": 1478.5519000142813,
+        "move": [
+          "play",
+          [
+            [
+              6,
+              11,
+              "S",
+              false
+            ],
+            [
+              7,
+              11,
+              "I",
+              false
+            ],
+            [
+              8,
+              11,
+              "E",
+              false
+            ],
+            [
+              9,
+              11,
+              "U",
+              false
+            ]
+          ],
+          []
+        ]
+      },
+      "actual_continuation": {
+        "complete": true,
+        "direct_terminal": false,
+        "score_diff": 3,
+        "category": 1,
+        "nodes": 382,
+        "native_ms": 55.4319,
+        "host_ms": 56.213000090792775,
+        "move": [
+          "play",
+          [
+            [
+              4,
+              10,
+              "E",
+              false
+            ],
+            [
+              4,
+              11,
+              "R",
+              false
+            ],
+            [
+              4,
+              12,
+              "R",
+              false
+            ]
+          ],
+          []
+        ]
+      },
+      "paired_complete": true,
+      "confirmed_wdl_miss": false,
+      "exact_spread_loss": 4
+    },
+    {
+      "index": 27,
+      "cluster": 20302888,
+      "game_index": 42,
+      "turn_index": 24,
+      "source_line": 1039,
+      "combined_rack_tiles": 8,
+      "actual_action_id": "[\"play\",[[13,3,\"V\",false],[13,4,\"O\",false],[13,5,\"E\",false]]]",
+      "exact_root": {
+        "complete": false,
+        "direct_terminal": false,
+        "score_diff": 0,
+        "category": 0,
+        "nodes": 14170,
+        "native_ms": 1980.1756,
+        "host_ms": 1989.2965001054108,
+        "move": [
+          "play",
+          [
+            [
+              12,
+              2,
+              "V",
+              false
+            ],
+            [
+              12,
+              3,
+              "E",
+              false
+            ]
+          ],
+          []
+        ]
+      },
+      "actual_continuation": {
+        "complete": true,
+        "direct_terminal": false,
+        "score_diff": 87,
+        "category": 1,
+        "nodes": 120,
+        "native_ms": 18.4554,
+        "host_ms": 19.186799880117178,
+        "move": [
+          "play",
+          [
+            [
+              5,
+              13,
+              "T",
+              false
+            ],
+            [
+              6,
+              13,
+              "A",
+              false
+            ],
+            [
+              7,
+              13,
+              "R",
+              false
+            ],
+            [
+              8,
+              13,
+              "T",
+              false
+            ]
+          ],
+          []
+        ]
+      },
+      "paired_complete": false,
+      "confirmed_wdl_miss": false,
+      "exact_spread_loss": null
+    },
+    {
+      "index": 28,
+      "cluster": 20302888,
+      "game_index": 43,
+      "turn_index": 19,
+      "source_line": 1060,
+      "combined_rack_tiles": 10,
+      "actual_action_id": "[\"play\",[[4,1,\"A\",false],[5,1,\"J\",false],[6,1,\"I\",false]]]",
+      "exact_root": {
+        "complete": false,
+        "direct_terminal": false,
+        "score_diff": 0,
+        "category": 0,
+        "nodes": 17706,
+        "native_ms": 1980.0541,
+        "host_ms": 1985.2495999075472,
+        "move": [
+          "play",
+          [
+            [
+              4,
+              1,
+              "A",
+              false
+            ],
+            [
+              5,
+              1,
+              "J",
+              false
+            ],
+            [
+              6,
+              1,
+              "I",
+              false
+            ]
+          ],
+          []
+        ]
+      },
+      "actual_continuation": {
+        "complete": false,
+        "direct_terminal": false,
+        "score_diff": 0,
+        "category": 0,
+        "nodes": 14356,
+        "native_ms": 1980.0249999999999,
+        "host_ms": 1984.7062998451293,
+        "move": [
+          "play",
+          [
+            [
+              13,
+              13,
+              "Y",
+              false
+            ],
+            [
+              13,
+              14,
+              "O",
+              false
+            ]
+          ],
+          []
+        ]
+      },
+      "paired_complete": false,
+      "confirmed_wdl_miss": false,
+      "exact_spread_loss": null
+    },
+    {
+      "index": 29,
+      "cluster": 20302889,
+      "game_index": 44,
+      "turn_index": 22,
+      "source_line": 1084,
+      "combined_rack_tiles": 8,
+      "actual_action_id": "[\"play\",[[14,0,\"T\",false],[14,1,\"A\",false]]]",
+      "exact_root": {
+        "complete": false,
+        "direct_terminal": false,
+        "score_diff": 0,
+        "category": 0,
+        "nodes": 15173,
+        "native_ms": 1980.0425000000002,
+        "host_ms": 1985.4672001674771,
+        "move": [
+          "play",
+          [
+            [
+              14,
+              0,
+              "T",
+              false
+            ],
+            [
+              14,
+              1,
+              "E",
+              false
+            ]
+          ],
+          []
+        ]
+      },
+      "actual_continuation": {
+        "complete": true,
+        "direct_terminal": false,
+        "score_diff": 30,
+        "category": 1,
+        "nodes": 2754,
+        "native_ms": 352.0462,
+        "host_ms": 353.52239990606904,
+        "move": [
+          "play",
+          [
+            [
+              0,
+              5,
+              "U",
+              false
+            ],
+            [
+              1,
+              5,
+              "M",
+              false
+            ]
+          ],
+          []
+        ]
+      },
+      "paired_complete": false,
+      "confirmed_wdl_miss": false,
+      "exact_spread_loss": null
+    },
+    {
+      "index": 30,
+      "cluster": 20302890,
+      "game_index": 46,
+      "turn_index": 22,
+      "source_line": 1134,
+      "combined_rack_tiles": 7,
+      "actual_action_id": "[\"play\",[[12,0,\"W\",false],[13,0,\"A\",false],[14,0,\"E\",false]]]",
+      "exact_root": {
+        "complete": false,
+        "direct_terminal": false,
+        "score_diff": 0,
+        "category": 0,
+        "nodes": 12730,
+        "native_ms": 1980.1096,
+        "host_ms": 1986.975299892947,
+        "move": [
+          "play",
+          [
+            [
+              12,
+              0,
+              "W",
+              false
+            ],
+            [
+              13,
+              0,
+              "A",
+              false
+            ],
+            [
+              14,
+              0,
+              "E",
+              false
+            ]
+          ],
+          []
+        ]
+      },
+      "actual_continuation": {
+        "complete": true,
+        "direct_terminal": false,
+        "score_diff": 61,
+        "category": 1,
+        "nodes": 85,
+        "native_ms": 16.0447,
+        "host_ms": 16.746400156989694,
+        "move": [
+          "play",
+          [
+            [
+              12,
+              2,
+              "L",
+              false
+            ],
+            [
+              12,
+              3,
+              "T",
+              false
+            ]
+          ],
+          []
+        ]
+      },
+      "paired_complete": false,
+      "confirmed_wdl_miss": false,
+      "exact_spread_loss": null
+    },
+    {
+      "index": 31,
+      "cluster": 20302890,
+      "game_index": 47,
+      "turn_index": 23,
+      "source_line": 1159,
+      "combined_rack_tiles": 7,
+      "actual_action_id": "[\"play\",[[5,12,\"L\",false],[5,13,\"E\",false],[5,14,\"T\",false]]]",
+      "exact_root": {
+        "complete": false,
+        "direct_terminal": false,
+        "score_diff": 0,
+        "category": 0,
+        "nodes": 14760,
+        "native_ms": 1980.0640999999998,
+        "host_ms": 1987.4628998804837,
+        "move": [
+          "play",
+          [
+            [
+              5,
+              12,
+              "R",
+              false
+            ],
+            [
+              5,
+              13,
+              "E",
+              false
+            ],
+            [
+              5,
+              14,
+              "T",
+              false
+            ]
+          ],
+          []
+        ]
+      },
+      "actual_continuation": {
+        "complete": true,
+        "direct_terminal": false,
+        "score_diff": 41,
+        "category": 1,
+        "nodes": 42,
+        "native_ms": 9.6789,
+        "host_ms": 10.612299898639321,
+        "move": [
+          "play",
+          [
+            [
+              1,
+              2,
+              "U",
+              false
+            ],
+            [
+              2,
+              2,
+              "L",
+              false
+            ],
+            [
+              5,
+              2,
+              "E",
+              false
+            ]
+          ],
+          []
+        ]
+      },
+      "paired_complete": false,
+      "confirmed_wdl_miss": false,
+      "exact_spread_loss": null
+    },
+    {
+      "index": 32,
+      "cluster": 20302892,
+      "game_index": 50,
+      "turn_index": 22,
+      "source_line": 1227,
+      "combined_rack_tiles": 7,
+      "actual_action_id": "[\"play\",[[6,14,\"I\",false],[7,14,\"N\",false]]]",
+      "exact_root": {
+        "complete": false,
+        "direct_terminal": false,
+        "score_diff": 0,
+        "category": 0,
+        "nodes": 10603,
+        "native_ms": 1980.0909,
+        "host_ms": 1985.9333999920636,
+        "move": [
+          "play",
+          [
+            [
+              7,
+              10,
+              "A",
+              false
+            ],
+            [
+              7,
+              11,
+              "N",
+              false
+            ],
+            [
+              7,
+              12,
+              "E",
+              false
+            ],
+            [
+              7,
+              14,
+              "R",
+              false
+            ]
+          ],
+          []
+        ]
+      },
+      "actual_continuation": {
+        "complete": true,
+        "direct_terminal": false,
+        "score_diff": -187,
+        "category": -1,
+        "nodes": 168,
+        "native_ms": 35.1052,
+        "host_ms": 35.88109998963773,
+        "move": [
+          "play",
+          [
+            [
+              8,
+              5,
+              "N",
+              false
+            ],
+            [
+              8,
+              7,
+              "T",
+              false
+            ]
+          ],
+          []
+        ]
+      },
+      "paired_complete": false,
+      "confirmed_wdl_miss": false,
+      "exact_spread_loss": null
+    },
+    {
+      "index": 33,
+      "cluster": 20302892,
+      "game_index": 51,
+      "turn_index": 23,
+      "source_line": 1252,
+      "combined_rack_tiles": 7,
+      "actual_action_id": "[\"play\",[[10,14,\"I\",false],[11,14,\"N\",false],[12,14,\"T\",false],[13,14,\"R\",false],[14,14,\"O\",false]]]",
+      "exact_root": {
+        "complete": true,
+        "direct_terminal": false,
+        "score_diff": 96,
+        "category": 1,
+        "nodes": 359,
+        "native_ms": 58.4642,
+        "host_ms": 60.04850007593632,
+        "move": [
+          "play",
+          [
+            [
+              1,
+              9,
+              "N",
+              false
+            ],
+            [
+              1,
+              10,
+              "I",
+              false
+            ],
+            [
+              1,
+              11,
+              "T",
+              false
+            ],
+            [
+              1,
+              12,
+              "R",
+              false
+            ],
+            [
+              1,
+              13,
+              "O",
+              false
+            ],
+            [
+              1,
+              14,
+              "S",
+              false
+            ]
+          ],
+          []
+        ]
+      },
+      "actual_continuation": {
+        "complete": true,
+        "direct_terminal": false,
+        "score_diff": 88,
+        "category": 1,
+        "nodes": 1,
+        "native_ms": 0.8664999999999999,
+        "host_ms": 1.775299897417426,
+        "move": [
+          "play",
+          [
+            [
+              4,
+              6,
+              "N",
+              false
+            ]
+          ],
+          []
+        ]
+      },
+      "paired_complete": true,
+      "confirmed_wdl_miss": false,
+      "exact_spread_loss": 8
+    },
+    {
+      "index": 34,
+      "cluster": 20302893,
+      "game_index": 52,
+      "turn_index": 20,
+      "source_line": 1274,
+      "combined_rack_tiles": 10,
+      "actual_action_id": "[\"play\",[[13,4,\"I\",false],[13,5,\"F\",false]]]",
+      "exact_root": {
+        "complete": false,
+        "direct_terminal": false,
+        "score_diff": 0,
+        "category": 0,
+        "nodes": 14857,
+        "native_ms": 1980.0456,
+        "host_ms": 1985.3054999839514,
+        "move": [
+          "play",
+          [
+            [
+              13,
+              3,
+              "L",
+              false
+            ],
+            [
+              13,
+              4,
+              "I",
+              false
+            ],
+            [
+              13,
+              5,
+              "F",
+              false
+            ],
+            [
+              13,
+              6,
+              "E",
+              false
+            ]
+          ],
+          []
+        ]
+      },
+      "actual_continuation": {
+        "complete": false,
+        "direct_terminal": false,
+        "score_diff": 0,
+        "category": 0,
+        "nodes": 10889,
+        "native_ms": 1980.0655,
+        "host_ms": 1985.1341000758111,
+        "move": [
+          "play",
+          [
+            [
+              13,
+              8,
+              "T",
+              false
+            ],
+            [
+              13,
+              9,
+              "A",
+              false
+            ]
+          ],
+          []
+        ]
+      },
+      "paired_complete": false,
+      "confirmed_wdl_miss": false,
+      "exact_spread_loss": null
+    },
+    {
+      "index": 35,
+      "cluster": 20302894,
+      "game_index": 55,
+      "turn_index": 19,
+      "source_line": 1343,
+      "combined_rack_tiles": 10,
+      "actual_action_id": "[\"play\",[[7,14,\"J\",false],[8,14,\"A\",false],[10,14,\"L\",false]]]",
+      "exact_root": {
+        "complete": false,
+        "direct_terminal": false,
+        "score_diff": 0,
+        "category": 0,
+        "nodes": 11337,
+        "native_ms": 1980.3273,
+        "host_ms": 1988.827799912542,
+        "move": [
+          "play",
+          [
+            [
+              11,
+              0,
+              "J",
+              false
+            ],
+            [
+              12,
+              0,
+              "A",
+              false
+            ],
+            [
+              14,
+              0,
+              "E",
+              true
+            ]
+          ],
+          []
+        ]
+      },
+      "actual_continuation": {
+        "complete": false,
+        "direct_terminal": false,
+        "score_diff": 0,
+        "category": 0,
+        "nodes": 14571,
+        "native_ms": 1980.1349,
+        "host_ms": 1986.3037001341581,
+        "move": [
+          "play",
+          [
+            [
+              14,
+              0,
+              "U",
+              false
+            ],
+            [
+              14,
+              1,
+              "M",
+              false
+            ]
+          ],
+          []
+        ]
+      },
+      "paired_complete": false,
+      "confirmed_wdl_miss": false,
+      "exact_spread_loss": null
+    },
+    {
+      "index": 36,
+      "cluster": 20302895,
+      "game_index": 56,
+      "turn_index": 22,
+      "source_line": 1367,
+      "combined_rack_tiles": 8,
+      "actual_action_id": "[\"play\",[[8,6,\"D\",false],[8,7,\"O\",false]]]",
+      "exact_root": {
+        "complete": false,
+        "direct_terminal": false,
+        "score_diff": 0,
+        "category": 0,
+        "nodes": 12445,
+        "native_ms": 1980.0659,
+        "host_ms": 1986.8974001146853,
+        "move": [
+          "play",
+          [
+            [
+              14,
+              11,
+              "D",
+              false
+            ],
+            [
+              14,
+              12,
+              "O",
+              false
+            ],
+            [
+              14,
+              13,
+              "S",
+              false
+            ],
+            [
+              14,
+              14,
+              "A",
+              false
+            ]
+          ],
+          []
+        ]
+      },
+      "actual_continuation": {
+        "complete": true,
+        "direct_terminal": false,
+        "score_diff": 37,
+        "category": 1,
+        "nodes": 501,
+        "native_ms": 101.32339999999999,
+        "host_ms": 102.2166998591274,
+        "move": [
+          "play",
+          [
+            [
+              1,
+              12,
+              "N",
+              false
+            ],
+            [
+              3,
+              12,
+              "L",
+              false
+            ]
+          ],
+          []
+        ]
+      },
+      "paired_complete": false,
+      "confirmed_wdl_miss": false,
+      "exact_spread_loss": null
+    },
+    {
+      "index": 37,
+      "cluster": 20302896,
+      "game_index": 59,
+      "turn_index": 21,
+      "source_line": 1441,
+      "combined_rack_tiles": 10,
+      "actual_action_id": "[\"play\",[[12,9,\"W\",false],[12,11,\"T\",false]]]",
+      "exact_root": {
+        "complete": false,
+        "direct_terminal": false,
+        "score_diff": 0,
+        "category": 0,
+        "nodes": 13518,
+        "native_ms": 1980.0512,
+        "host_ms": 1985.7858000323176,
+        "move": [
+          "play",
+          [
+            [
+              12,
+              9,
+              "W",
+              false
+            ],
+            [
+              12,
+              11,
+              "T",
+              false
+            ]
+          ],
+          []
+        ]
+      },
+      "actual_continuation": {
+        "complete": true,
+        "direct_terminal": false,
+        "score_diff": -21,
+        "category": -1,
+        "nodes": 9543,
+        "native_ms": 1390.8981,
+        "host_ms": 1394.9271999299526,
+        "move": [
+          "play",
+          [
+            [
+              14,
+              0,
+              "A",
+              false
+            ],
+            [
+              14,
+              2,
+              "R",
+              false
+            ],
+            [
+              14,
+              3,
+              "O",
+              false
+            ]
+          ],
+          []
+        ]
+      },
+      "paired_complete": false,
+      "confirmed_wdl_miss": false,
+      "exact_spread_loss": null
+    },
+    {
+      "index": 38,
+      "cluster": 20302897,
+      "game_index": 60,
+      "turn_index": 22,
+      "source_line": 1465,
+      "combined_rack_tiles": 7,
+      "actual_action_id": "[\"play\",[[12,12,\"I\",false],[13,12,\"R\",false]]]",
+      "exact_root": {
+        "complete": false,
+        "direct_terminal": false,
+        "score_diff": 0,
+        "category": 0,
+        "nodes": 14959,
+        "native_ms": 1980.0276000000001,
+        "host_ms": 1986.9380998425186,
+        "move": [
+          "play",
+          [
+            [
+              12,
+              12,
+              "I",
+              false
+            ],
+            [
+              12,
+              13,
+              "R",
+              false
+            ],
+            [
+              12,
+              14,
+              "K",
+              true
+            ]
+          ],
+          []
+        ]
+      },
+      "actual_continuation": {
+        "complete": true,
+        "direct_terminal": false,
+        "score_diff": -207,
+        "category": -1,
+        "nodes": 60,
+        "native_ms": 40.3986,
+        "host_ms": 41.21349984779954,
+        "move": [
+          "play",
+          [
+            [
+              1,
+              6,
+              "F",
+              false
+            ],
+            [
+              1,
+              8,
+              "R",
+              false
+            ],
+            [
+              1,
+              9,
+              "C",
+              false
+            ],
+            [
+              1,
+              10,
+              "Y",
+              false
+            ]
+          ],
+          []
+        ]
+      },
+      "paired_complete": false,
+      "confirmed_wdl_miss": false,
+      "exact_spread_loss": null
+    },
+    {
+      "index": 39,
+      "cluster": 20302897,
+      "game_index": 61,
+      "turn_index": 21,
+      "source_line": 1488,
+      "combined_rack_tiles": 9,
+      "actual_action_id": "[\"play\",[[6,14,\"W\",false],[7,14,\"E\",false]]]",
+      "exact_root": {
+        "complete": false,
+        "direct_terminal": false,
+        "score_diff": 0,
+        "category": 0,
+        "nodes": 19157,
+        "native_ms": 1980.1671999999999,
+        "host_ms": 1989.5704998634756,
+        "move": [
+          "play",
+          [
+            [
+              6,
+              14,
+              "W",
+              false
+            ],
+            [
+              7,
+              14,
+              "E",
+              false
+            ]
+          ],
+          []
+        ]
+      },
+      "actual_continuation": {
+        "complete": false,
+        "direct_terminal": false,
+        "score_diff": 0,
+        "category": 0,
+        "nodes": 19549,
+        "native_ms": 1980.0221,
+        "host_ms": 1985.412900103256,
+        "move": [
+          "play",
+          [
+            [
+              1,
+              2,
+              "N",
+              false
+            ],
+            [
+              1,
+              3,
+              "O",
+              false
+            ],
+            [
+              1,
+              4,
+              "S",
+              false
+            ],
+            [
+              1,
+              5,
+              "Y",
+              false
+            ]
+          ],
+          []
+        ]
+      },
+      "paired_complete": false,
+      "confirmed_wdl_miss": false,
+      "exact_spread_loss": null
+    },
+    {
+      "index": 40,
+      "cluster": 20302898,
+      "game_index": 62,
+      "turn_index": 20,
+      "source_line": 1510,
+      "combined_rack_tiles": 9,
+      "actual_action_id": "[\"play\",[[14,3,\"R\",false],[14,4,\"E\",false],[14,5,\"L\",false],[14,6,\"E\",false],[14,7,\"N\",false],[14,8,\"D\",false],[14,9,\"S\",true]]]",
+      "exact_root": {
+        "complete": false,
+        "direct_terminal": false,
+        "score_diff": 0,
+        "category": 0,
+        "nodes": 13771,
+        "native_ms": 1980.0282,
+        "host_ms": 1987.314899917692,
+        "move": [
+          "play",
+          [
+            [
+              14,
+              3,
+              "R",
+              false
+            ],
+            [
+              14,
+              4,
+              "E",
+              false
+            ],
+            [
+              14,
+              5,
+              "L",
+              false
+            ],
+            [
+              14,
+              6,
+              "E",
+              false
+            ],
+            [
+              14,
+              7,
+              "N",
+              false
+            ],
+            [
+              14,
+              8,
+              "D",
+              false
+            ],
+            [
+              14,
+              9,
+              "S",
+              true
+            ]
+          ],
+          []
+        ]
+      },
+      "actual_continuation": {
+        "complete": true,
+        "direct_terminal": true,
+        "score_diff": 64,
+        "category": 1,
+        "nodes": 0,
+        "native_ms": 0.0,
+        "host_ms": 0.0,
+        "move": null
+      },
+      "paired_complete": false,
+      "confirmed_wdl_miss": false,
+      "exact_spread_loss": null
+    },
+    {
+      "index": 41,
+      "cluster": 20302898,
+      "game_index": 63,
+      "turn_index": 25,
+      "source_line": 1536,
+      "combined_rack_tiles": 10,
+      "actual_action_id": "[\"play\",[[11,11,\"D\",false],[12,11,\"E\",false],[13,11,\"X\",false]]]",
+      "exact_root": {
+        "complete": false,
+        "direct_terminal": false,
+        "score_diff": 0,
+        "category": 0,
+        "nodes": 19960,
+        "native_ms": 1980.3024,
+        "host_ms": 1988.1353001110256,
+        "move": [
+          "play",
+          [
+            [
+              11,
+              11,
+              "N",
+              true
+            ],
+            [
+              11,
+              12,
+              "D",
+              false
+            ],
+            [
+              11,
+              13,
+              "E",
+              false
+            ],
+            [
+              11,
+              14,
+              "X",
+              false
+            ]
+          ],
+          []
+        ]
+      },
+      "actual_continuation": {
+        "complete": false,
+        "direct_terminal": false,
+        "score_diff": 0,
+        "category": 0,
+        "nodes": 16559,
+        "native_ms": 1980.0827000000002,
+        "host_ms": 1986.4311998244375,
+        "move": [
+          "play",
+          [
+            [
+              12,
+              12,
+              "L",
+              false
+            ],
+            [
+              13,
+              12,
+              "I",
+              false
+            ],
+            [
+              14,
+              12,
+              "B",
+              false
+            ]
+          ],
+          []
+        ]
+      },
+      "paired_complete": false,
+      "confirmed_wdl_miss": false,
+      "exact_spread_loss": null
+    },
+    {
+      "index": 42,
+      "cluster": 20302899,
+      "game_index": 64,
+      "turn_index": 20,
+      "source_line": 1558,
+      "combined_rack_tiles": 10,
+      "actual_action_id": "[\"play\",[[0,2,\"V\",false],[1,2,\"I\",false],[2,2,\"A\",false]]]",
+      "exact_root": {
+        "complete": false,
+        "direct_terminal": false,
+        "score_diff": 0,
+        "category": 0,
+        "nodes": 17089,
+        "native_ms": 1980.1302,
+        "host_ms": 1989.2678998876363,
+        "move": [
+          "play",
+          [
+            [
+              2,
+              12,
+              "V",
+              false
+            ],
+            [
+              4,
+              12,
+              "L",
+              false
+            ],
+            [
+              5,
+              12,
+              "A",
+              false
+            ]
+          ],
+          []
+        ]
+      },
+      "actual_continuation": {
+        "complete": true,
+        "direct_terminal": false,
+        "score_diff": 109,
+        "category": 1,
+        "nodes": 13965,
+        "native_ms": 1628.4184000000002,
+        "host_ms": 1632.9807001166046,
+        "move": [
+          "play",
+          [
+            [
+              0,
+              3,
+              "I",
+              false
+            ],
+            [
+              0,
+              4,
+              "E",
+              false
+            ]
+          ],
+          []
+        ]
+      },
+      "paired_complete": false,
+      "confirmed_wdl_miss": false,
+      "exact_spread_loss": null
+    },
+    {
+      "index": 43,
+      "cluster": 20302901,
+      "game_index": 68,
+      "turn_index": 24,
+      "source_line": 1657,
+      "combined_rack_tiles": 10,
+      "actual_action_id": "[\"play\",[[0,12,\"H\",false],[0,13,\"U\",false],[0,14,\"G\",false]]]",
+      "exact_root": {
+        "complete": false,
+        "direct_terminal": false,
+        "score_diff": 0,
+        "category": 0,
+        "nodes": 12918,
+        "native_ms": 1980.1203,
+        "host_ms": 1985.1295999251306,
+        "move": [
+          "play",
+          [
+            [
+              0,
+              12,
+              "H",
+              false
+            ],
+            [
+              0,
+              13,
+              "U",
+              false
+            ],
+            [
+              0,
+              14,
+              "G",
+              false
+            ]
+          ],
+          []
+        ]
+      },
+      "actual_continuation": {
+        "complete": false,
+        "direct_terminal": false,
+        "score_diff": 0,
+        "category": 0,
+        "nodes": 12374,
+        "native_ms": 1980.1519999999998,
+        "host_ms": 1987.5759999267757,
+        "move": [
+          "play",
+          [
+            [
+              1,
+              10,
+              "A",
+              false
+            ],
+            [
+              3,
+              10,
+              "O",
+              false
+            ]
+          ],
+          []
+        ]
+      },
+      "paired_complete": false,
+      "confirmed_wdl_miss": false,
+      "exact_spread_loss": null
+    },
+    {
+      "index": 44,
+      "cluster": 20302901,
+      "game_index": 69,
+      "turn_index": 23,
+      "source_line": 1682,
+      "combined_rack_tiles": 7,
+      "actual_action_id": "[\"play\",[[7,0,\"N\",false],[7,1,\"E\",false],[7,3,\"D\",false]]]",
+      "exact_root": {
+        "complete": false,
+        "direct_terminal": false,
+        "score_diff": 0,
+        "category": 0,
+        "nodes": 11690,
+        "native_ms": 1980.119,
+        "host_ms": 1986.3199999090284,
+        "move": [
+          "play",
+          [
+            [
+              7,
+              0,
+              "R",
+              false
+            ],
+            [
+              7,
+              1,
+              "E",
+              false
+            ],
+            [
+              7,
+              3,
+              "D",
+              false
+            ]
+          ],
+          []
+        ]
+      },
+      "actual_continuation": {
+        "complete": true,
+        "direct_terminal": false,
+        "score_diff": 41,
+        "category": 1,
+        "nodes": 150,
+        "native_ms": 30.604200000000002,
+        "host_ms": 31.276899855583906,
+        "move": [
+          "play",
+          [
+            [
+              14,
+              13,
+              "A",
+              false
+            ],
+            [
+              14,
+              14,
+              "U",
+              false
+            ]
+          ],
+          []
+        ]
+      },
+      "paired_complete": false,
+      "confirmed_wdl_miss": false,
+      "exact_spread_loss": null
+    },
+    {
+      "index": 45,
+      "cluster": 20302902,
+      "game_index": 70,
+      "turn_index": 22,
+      "source_line": 1706,
+      "combined_rack_tiles": 10,
+      "actual_action_id": "[\"play\",[[0,14,\"A\",false],[1,14,\"S\",false],[2,14,\"S\",false],[3,14,\"E\",false],[4,14,\"T\",false]]]",
+      "exact_root": {
+        "complete": false,
+        "direct_terminal": false,
+        "score_diff": 0,
+        "category": 0,
+        "nodes": 14377,
+        "native_ms": 1980.0729999999999,
+        "host_ms": 1986.154600046575,
+        "move": [
+          "play",
+          [
+            [
+              0,
+              14,
+              "A",
+              false
+            ],
+            [
+              1,
+              14,
+              "S",
+              false
+            ],
+            [
+              2,
+              14,
+              "S",
+              false
+            ],
+            [
+              3,
+              14,
+              "E",
+              false
+            ],
+            [
+              4,
+              14,
+              "T",
+              false
+            ]
+          ],
+          []
+        ]
+      },
+      "actual_continuation": {
+        "complete": true,
+        "direct_terminal": false,
+        "score_diff": -2,
+        "category": -1,
+        "nodes": 425,
+        "native_ms": 58.009100000000004,
+        "host_ms": 58.82430006749928,
+        "move": [
+          "play",
+          [
+            [
+              13,
+              5,
+              "G",
+              false
+            ],
+            [
+              13,
+              6,
+              "I",
+              false
+            ],
+            [
+              13,
+              7,
+              "G",
+              false
+            ]
+          ],
+          []
+        ]
+      },
+      "paired_complete": false,
+      "confirmed_wdl_miss": false,
+      "exact_spread_loss": null
+    },
+    {
+      "index": 46,
+      "cluster": 20302903,
+      "game_index": 72,
+      "turn_index": 20,
+      "source_line": 1751,
+      "combined_rack_tiles": 9,
+      "actual_action_id": "[\"play\",[[13,13,\"E\",false],[13,14,\"W\",false]]]",
+      "exact_root": {
+        "complete": false,
+        "direct_terminal": false,
+        "score_diff": 0,
+        "category": 0,
+        "nodes": 28457,
+        "native_ms": 1980.0611,
+        "host_ms": 1986.643600044772,
+        "move": [
+          "play",
+          [
+            [
+              13,
+              13,
+              "E",
+              false
+            ],
+            [
+              13,
+              14,
+              "W",
+              false
+            ]
+          ],
+          []
+        ]
+      },
+      "actual_continuation": {
+        "complete": false,
+        "direct_terminal": false,
+        "score_diff": 0,
+        "category": 0,
+        "nodes": 21454,
+        "native_ms": 1980.0797,
+        "host_ms": 1991.1090000532568,
+        "move": [
+          "play",
+          [
+            [
+              3,
+              4,
+              "A",
+              false
+            ],
+            [
+              4,
+              4,
+              "Z",
+              false
+            ],
+            [
+              5,
+              4,
+              "O",
+              false
+            ]
+          ],
+          []
+        ]
+      },
+      "paired_complete": false,
+      "confirmed_wdl_miss": false,
+      "exact_spread_loss": null
+    },
+    {
+      "index": 47,
+      "cluster": 20302903,
+      "game_index": 73,
+      "turn_index": 19,
+      "source_line": 1780,
+      "combined_rack_tiles": 10,
+      "actual_action_id": "[\"play\",[[9,4,\"W\",false],[9,5,\"I\",false],[9,6,\"T\",false]]]",
+      "exact_root": {
+        "complete": false,
+        "direct_terminal": false,
+        "score_diff": 0,
+        "category": 0,
+        "nodes": 9407,
+        "native_ms": 1980.4006,
+        "host_ms": 1988.5768999811262,
+        "move": [
+          "play",
+          [
+            [
+              9,
+              4,
+              "W",
+              false
+            ],
+            [
+              9,
+              5,
+              "O",
+              false
+            ],
+            [
+              9,
+              6,
+              "T",
+              false
+            ]
+          ],
+          []
+        ]
+      },
+      "actual_continuation": {
+        "complete": false,
+        "direct_terminal": false,
+        "score_diff": 0,
+        "category": 0,
+        "nodes": 13178,
+        "native_ms": 1980.1095,
+        "host_ms": 1984.3075999524444,
+        "move": [
+          "play",
+          [
+            [
+              5,
+              4,
+              "H",
+              false
+            ],
+            [
+              5,
+              5,
+              "A",
+              false
+            ],
+            [
+              5,
+              6,
+              "O",
+              false
+            ]
+          ],
+          []
+        ]
+      },
+      "paired_complete": false,
+      "confirmed_wdl_miss": false,
+      "exact_spread_loss": null
+    },
+    {
+      "index": 48,
+      "cluster": 20302905,
+      "game_index": 77,
+      "turn_index": 25,
+      "source_line": 1882,
+      "combined_rack_tiles": 10,
+      "actual_action_id": "[\"play\",[[13,9,\"N\",false]]]",
+      "exact_root": {
+        "complete": false,
+        "direct_terminal": false,
+        "score_diff": 0,
+        "category": 0,
+        "nodes": 17316,
+        "native_ms": 1980.0574,
+        "host_ms": 1993.6655000783503,
+        "move": [
+          "play",
+          [
+            [
+              12,
+              10,
+              "S",
+              true
+            ]
+          ],
+          []
+        ]
+      },
+      "actual_continuation": {
+        "complete": false,
+        "direct_terminal": false,
+        "score_diff": 0,
+        "category": 0,
+        "nodes": 12104,
+        "native_ms": 1980.1203,
+        "host_ms": 1984.2179999686778,
+        "move": [
+          "play",
+          [
+            [
+              13,
+              13,
+              "H",
+              false
+            ]
+          ],
+          []
+        ]
+      },
+      "paired_complete": false,
+      "confirmed_wdl_miss": false,
+      "exact_spread_loss": null
+    },
+    {
+      "index": 49,
+      "cluster": 20302906,
+      "game_index": 78,
+      "turn_index": 24,
+      "source_line": 1908,
+      "combined_rack_tiles": 7,
+      "actual_action_id": "[\"play\",[[7,5,\"I\",false]]]",
+      "exact_root": {
+        "complete": true,
+        "direct_terminal": false,
+        "score_diff": 10,
+        "category": 1,
+        "nodes": 7814,
+        "native_ms": 1378.9624000000001,
+        "host_ms": 1383.416999829933,
+        "move": [
+          "play",
+          [
+            [
+              9,
+              7,
+              "S",
+              false
+            ]
+          ],
+          []
+        ]
+      },
+      "actual_continuation": {
+        "complete": true,
+        "direct_terminal": false,
+        "score_diff": 2,
+        "category": 1,
+        "nodes": 898,
+        "native_ms": 148.63209999999998,
+        "host_ms": 149.74719984456897,
+        "move": [
+          "play",
+          [
+            [
+              0,
+              13,
+              "P",
+              false
+            ],
+            [
+              1,
+              13,
+              "R",
+              false
+            ],
+            [
+              2,
+              13,
+              "O",
+              false
+            ]
+          ],
+          []
+        ]
+      },
+      "paired_complete": true,
+      "confirmed_wdl_miss": false,
+      "exact_spread_loss": 8
+    }
+  ]
+}
