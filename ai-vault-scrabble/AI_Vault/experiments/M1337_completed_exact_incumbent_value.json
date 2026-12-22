@@ -1,0 +1,2014 @@
+{
+  "experiment": "M1337",
+  "source_freeze": {
+    "git_head": "d569ecc3f9cac0be25a80913475b824374dd68de",
+    "sha256": {
+      "mitsake/scripts/m1337_completed_exact_incumbent_value.py": "e4684be110ccca4a70f1b4b1c1357882557e7b7a67b14d0c69e893e24318a00d",
+      "ai-vault-scrabble/AI_Vault/experiments/M1337_completed_exact_incumbent_value_preregistration.md": "91fb79fccd6282437d1d1fcb00707380eea2c68f9e288bfac7e8a57dbaec8399",
+      "mitsake/scripts/m1336_competitive_bagless_exact_value.py": "880f006984dece099320850ea1411165d2a950b3cb9b24f06c792565e398e88b",
+      "ai-vault-scrabble/AI_Vault/experiments/M1336_competitive_bagless_exact_value.json": "ae8a0ef25f8500d47e7442db4f9886c5d881fb9577403239271c6f8bab20c53b",
+      "ai-vault-scrabble/AI_Vault/experiments/M1331_main_control_turns.jsonl": "0923ad2d9fba27cb65038e5013a0ebbb404a3fcf88c1c76a4825605b6b16d4b3",
+      "ai-vault-scrabble/AI_Vault/experiments/M1331_main_control_audit.json": "7de898ad12d1f24f0244147966500c02abc12bdf4ac2d5c3d62049b51342fc3d",
+      "ai-vault-scrabble/AI_Vault/experiments/M1332_source_roots.json": "24523296418eb014e6dd33a48bdd9a56c5ab6f4222b32c1db61eff86c3df5dac",
+      "mitsake/lexicons/nwl23.txt": "fe303b9bee29cfe56415913e8c16bdc7c457631297bb1b74d242b16461dd540b"
+    },
+    "decision_ms": 2000.0,
+    "value_ms": 10000
+  },
+  "eligible_public_states": 27,
+  "roots": 20,
+  "incumbent_on_changed": 9,
+  "all_forced_continuations_exact": false,
+  "root_records": [
+    {
+      "root_id": "e696e58dc852fb5d9d7cd3b3",
+      "seed_cluster": 20303012,
+      "control_stats": {
+        "elapsed_ms": 904.0949000045657,
+        "exact_completed": false,
+        "exact_fallback": false,
+        "exact_nodes": 0,
+        "exact_ms": 0.0
+      },
+      "incumbent_off_stats": {
+        "elapsed_ms": 1995.8658998366445,
+        "exact_completed": false,
+        "exact_fallback": true,
+        "exact_nodes": 29672,
+        "exact_ms": 1979.4811000000002
+      },
+      "incumbent_on_stats": {
+        "elapsed_ms": 1993.439800105989,
+        "exact_completed": false,
+        "exact_fallback": true,
+        "exact_nodes": 29960,
+        "exact_ms": 1979.3564
+      },
+      "control_action": [
+        "pass",
+        [],
+        []
+      ],
+      "incumbent_off_action": [
+        "pass",
+        [],
+        []
+      ],
+      "incumbent_on_action": [
+        "pass",
+        [],
+        []
+      ],
+      "incumbent_changed": false,
+      "terminal": {
+        "control": {
+          "spread": null,
+          "complete": false,
+          "elapsed_ms": 10000.2236
+        },
+        "incumbent_off": {
+          "spread": null,
+          "complete": false,
+          "elapsed_ms": 10000.2236
+        },
+        "incumbent_on": {
+          "spread": null,
+          "complete": false,
+          "elapsed_ms": 10000.2236
+        }
+      }
+    },
+    {
+      "root_id": "27593066221d8b7a1db91e1c",
+      "seed_cluster": 20303019,
+      "control_stats": {
+        "elapsed_ms": 9.058200055733323,
+        "exact_completed": false,
+        "exact_fallback": false,
+        "exact_nodes": 0,
+        "exact_ms": 0.0
+      },
+      "incumbent_off_stats": {
+        "elapsed_ms": 65.01480005681515,
+        "exact_completed": true,
+        "exact_fallback": false,
+        "exact_nodes": 366,
+        "exact_ms": 63.455999999999996
+      },
+      "incumbent_on_stats": {
+        "elapsed_ms": 56.029200088232756,
+        "exact_completed": true,
+        "exact_fallback": false,
+        "exact_nodes": 366,
+        "exact_ms": 54.586299999999994
+      },
+      "control_action": [
+        "play",
+        [
+          [
+            9,
+            14,
+            "M",
+            false
+          ],
+          [
+            10,
+            14,
+            "O",
+            false
+          ],
+          [
+            11,
+            14,
+            "W",
+            false
+          ]
+        ],
+        []
+      ],
+      "incumbent_off_action": [
+        "play",
+        [
+          [
+            9,
+            14,
+            "M",
+            false
+          ],
+          [
+            10,
+            14,
+            "O",
+            false
+          ],
+          [
+            11,
+            14,
+            "W",
+            false
+          ]
+        ],
+        []
+      ],
+      "incumbent_on_action": [
+        "play",
+        [
+          [
+            9,
+            14,
+            "M",
+            false
+          ],
+          [
+            10,
+            14,
+            "O",
+            false
+          ],
+          [
+            11,
+            14,
+            "W",
+            false
+          ]
+        ],
+        []
+      ],
+      "incumbent_changed": false,
+      "terminal": {
+        "control": {
+          "spread": -114,
+          "complete": true,
+          "elapsed_ms": 2.3241
+        },
+        "incumbent_off": {
+          "spread": -114,
+          "complete": true,
+          "elapsed_ms": 2.3241
+        },
+        "incumbent_on": {
+          "spread": -114,
+          "complete": true,
+          "elapsed_ms": 2.3241
+        }
+      }
+    },
+    {
+      "root_id": "2552f09627d34e3d77024b1b",
+      "seed_cluster": 20303020,
+      "control_stats": {
+        "elapsed_ms": 8.153599919751287,
+        "exact_completed": false,
+        "exact_fallback": false,
+        "exact_nodes": 0,
+        "exact_ms": 0.0
+      },
+      "incumbent_off_stats": {
+        "elapsed_ms": 1988.183100009337,
+        "exact_completed": false,
+        "exact_fallback": true,
+        "exact_nodes": 14210,
+        "exact_ms": 1979.1325
+      },
+      "incumbent_on_stats": {
+        "elapsed_ms": 1990.811700001359,
+        "exact_completed": false,
+        "exact_fallback": true,
+        "exact_nodes": 13986,
+        "exact_ms": 1979.1185
+      },
+      "control_action": [
+        "play",
+        [
+          [
+            13,
+            7,
+            "E",
+            false
+          ],
+          [
+            14,
+            7,
+            "V",
+            false
+          ]
+        ],
+        []
+      ],
+      "incumbent_off_action": [
+        "play",
+        [
+          [
+            5,
+            2,
+            "E",
+            false
+          ],
+          [
+            6,
+            2,
+            "T",
+            false
+          ]
+        ],
+        []
+      ],
+      "incumbent_on_action": [
+        "play",
+        [
+          [
+            2,
+            5,
+            "V",
+            false
+          ],
+          [
+            2,
+            6,
+            "I",
+            false
+          ],
+          [
+            2,
+            8,
+            "E",
+            false
+          ]
+        ],
+        []
+      ],
+      "incumbent_changed": true,
+      "terminal": {
+        "control": {
+          "spread": 35,
+          "complete": true,
+          "elapsed_ms": 318.9191
+        },
+        "incumbent_off": {
+          "spread": 33,
+          "complete": true,
+          "elapsed_ms": 301.815
+        },
+        "incumbent_on": {
+          "spread": 32,
+          "complete": true,
+          "elapsed_ms": 15.1718
+        }
+      }
+    },
+    {
+      "root_id": "ca71b0b40aed7f939ef31494",
+      "seed_cluster": 20303021,
+      "control_stats": {
+        "elapsed_ms": 8.103800006210804,
+        "exact_completed": false,
+        "exact_fallback": false,
+        "exact_nodes": 0,
+        "exact_ms": 0.0
+      },
+      "incumbent_off_stats": {
+        "elapsed_ms": 922.4556998815387,
+        "exact_completed": true,
+        "exact_fallback": false,
+        "exact_nodes": 8188,
+        "exact_ms": 917.2518
+      },
+      "incumbent_on_stats": {
+        "elapsed_ms": 919.9299002066255,
+        "exact_completed": true,
+        "exact_fallback": false,
+        "exact_nodes": 8188,
+        "exact_ms": 907.6939000000001
+      },
+      "control_action": [
+        "play",
+        [
+          [
+            2,
+            5,
+            "Z",
+            false
+          ],
+          [
+            4,
+            5,
+            "G",
+            false
+          ]
+        ],
+        []
+      ],
+      "incumbent_off_action": [
+        "play",
+        [
+          [
+            14,
+            10,
+            "S",
+            false
+          ],
+          [
+            14,
+            11,
+            "E",
+            false
+          ],
+          [
+            14,
+            12,
+            "Z",
+            false
+          ]
+        ],
+        []
+      ],
+      "incumbent_on_action": [
+        "play",
+        [
+          [
+            14,
+            10,
+            "S",
+            false
+          ],
+          [
+            14,
+            11,
+            "E",
+            false
+          ],
+          [
+            14,
+            12,
+            "Z",
+            false
+          ]
+        ],
+        []
+      ],
+      "incumbent_changed": false,
+      "terminal": {
+        "control": {
+          "spread": -109,
+          "complete": true,
+          "elapsed_ms": 11.6785
+        },
+        "incumbent_off": {
+          "spread": -98,
+          "complete": true,
+          "elapsed_ms": 6.1748
+        },
+        "incumbent_on": {
+          "spread": -98,
+          "complete": true,
+          "elapsed_ms": 6.1748
+        }
+      }
+    },
+    {
+      "root_id": "e993f040ad0e1d35c988fecc",
+      "seed_cluster": 20303022,
+      "control_stats": {
+        "elapsed_ms": 17.503099981695414,
+        "exact_completed": false,
+        "exact_fallback": false,
+        "exact_nodes": 0,
+        "exact_ms": 0.0
+      },
+      "incumbent_off_stats": {
+        "elapsed_ms": 1992.1854001004249,
+        "exact_completed": false,
+        "exact_fallback": true,
+        "exact_nodes": 14729,
+        "exact_ms": 1979.5414
+      },
+      "incumbent_on_stats": {
+        "elapsed_ms": 1993.539100047201,
+        "exact_completed": false,
+        "exact_fallback": true,
+        "exact_nodes": 14460,
+        "exact_ms": 1979.4634
+      },
+      "control_action": [
+        "play",
+        [
+          [
+            7,
+            9,
+            "L",
+            false
+          ],
+          [
+            7,
+            10,
+            "A",
+            false
+          ],
+          [
+            7,
+            11,
+            "R",
+            false
+          ]
+        ],
+        []
+      ],
+      "incumbent_off_action": [
+        "play",
+        [
+          [
+            13,
+            12,
+            "S",
+            true
+          ]
+        ],
+        []
+      ],
+      "incumbent_on_action": [
+        "play",
+        [
+          [
+            13,
+            12,
+            "S",
+            true
+          ]
+        ],
+        []
+      ],
+      "incumbent_changed": false,
+      "terminal": {
+        "control": {
+          "spread": -42,
+          "complete": true,
+          "elapsed_ms": 129.6639
+        },
+        "incumbent_off": {
+          "spread": -46,
+          "complete": true,
+          "elapsed_ms": 1771.9392
+        },
+        "incumbent_on": {
+          "spread": -46,
+          "complete": true,
+          "elapsed_ms": 1771.9392
+        }
+      }
+    },
+    {
+      "root_id": "db54a7cf333855049cf83f97",
+      "seed_cluster": 20303027,
+      "control_stats": {
+        "elapsed_ms": 48.495300114154816,
+        "exact_completed": false,
+        "exact_fallback": false,
+        "exact_nodes": 0,
+        "exact_ms": 0.0
+      },
+      "incumbent_off_stats": {
+        "elapsed_ms": 863.0023000296205,
+        "exact_completed": true,
+        "exact_fallback": false,
+        "exact_nodes": 4035,
+        "exact_ms": 855.5479
+      },
+      "incumbent_on_stats": {
+        "elapsed_ms": 830.7244000025094,
+        "exact_completed": true,
+        "exact_fallback": false,
+        "exact_nodes": 4035,
+        "exact_ms": 824.5138
+      },
+      "control_action": [
+        "play",
+        [
+          [
+            7,
+            4,
+            "S",
+            false
+          ]
+        ],
+        []
+      ],
+      "incumbent_off_action": [
+        "play",
+        [
+          [
+            3,
+            14,
+            "I",
+            false
+          ],
+          [
+            4,
+            14,
+            "D",
+            false
+          ],
+          [
+            5,
+            14,
+            "L",
+            false
+          ],
+          [
+            6,
+            14,
+            "E",
+            true
+          ],
+          [
+            7,
+            14,
+            "S",
+            false
+          ],
+          [
+            8,
+            14,
+            "T",
+            false
+          ]
+        ],
+        []
+      ],
+      "incumbent_on_action": [
+        "play",
+        [
+          [
+            3,
+            14,
+            "I",
+            false
+          ],
+          [
+            4,
+            14,
+            "D",
+            false
+          ],
+          [
+            5,
+            14,
+            "L",
+            false
+          ],
+          [
+            6,
+            14,
+            "E",
+            true
+          ],
+          [
+            7,
+            14,
+            "S",
+            false
+          ],
+          [
+            8,
+            14,
+            "T",
+            false
+          ]
+        ],
+        []
+      ],
+      "incumbent_changed": false,
+      "terminal": {
+        "control": {
+          "spread": -79,
+          "complete": true,
+          "elapsed_ms": 9.6274
+        },
+        "incumbent_off": {
+          "spread": -45,
+          "complete": true,
+          "elapsed_ms": 0.0
+        },
+        "incumbent_on": {
+          "spread": -45,
+          "complete": true,
+          "elapsed_ms": 0.0
+        }
+      }
+    },
+    {
+      "root_id": "65fdd985506d777438495da3",
+      "seed_cluster": 20303028,
+      "control_stats": {
+        "elapsed_ms": 13.651899993419647,
+        "exact_completed": false,
+        "exact_fallback": false,
+        "exact_nodes": 0,
+        "exact_ms": 0.0
+      },
+      "incumbent_off_stats": {
+        "elapsed_ms": 1990.3968998696655,
+        "exact_completed": false,
+        "exact_fallback": true,
+        "exact_nodes": 15346,
+        "exact_ms": 1979.2512
+      },
+      "incumbent_on_stats": {
+        "elapsed_ms": 1988.0756000056863,
+        "exact_completed": false,
+        "exact_fallback": true,
+        "exact_nodes": 15237,
+        "exact_ms": 1979.1346999999998
+      },
+      "control_action": [
+        "play",
+        [
+          [
+            3,
+            1,
+            "I",
+            false
+          ]
+        ],
+        []
+      ],
+      "incumbent_off_action": [
+        "play",
+        [
+          [
+            2,
+            5,
+            "S",
+            true
+          ],
+          [
+            3,
+            5,
+            "I",
+            false
+          ]
+        ],
+        []
+      ],
+      "incumbent_on_action": [
+        "play",
+        [
+          [
+            8,
+            0,
+            "A",
+            true
+          ],
+          [
+            8,
+            1,
+            "N",
+            false
+          ],
+          [
+            8,
+            2,
+            "I",
+            false
+          ]
+        ],
+        []
+      ],
+      "incumbent_changed": true,
+      "terminal": {
+        "control": {
+          "spread": -231,
+          "complete": true,
+          "elapsed_ms": 238.3854
+        },
+        "incumbent_off": {
+          "spread": -228,
+          "complete": true,
+          "elapsed_ms": 11.7972
+        },
+        "incumbent_on": {
+          "spread": -198,
+          "complete": true,
+          "elapsed_ms": 0.0
+        }
+      }
+    },
+    {
+      "root_id": "0e3549b1e42dc7e3513cd963",
+      "seed_cluster": 20303030,
+      "control_stats": {
+        "elapsed_ms": 37.224399857223034,
+        "exact_completed": false,
+        "exact_fallback": false,
+        "exact_nodes": 0,
+        "exact_ms": 0.0
+      },
+      "incumbent_off_stats": {
+        "elapsed_ms": 1800.7730001118034,
+        "exact_completed": true,
+        "exact_fallback": false,
+        "exact_nodes": 7464,
+        "exact_ms": 1795.922
+      },
+      "incumbent_on_stats": {
+        "elapsed_ms": 1829.175499966368,
+        "exact_completed": true,
+        "exact_fallback": false,
+        "exact_nodes": 7464,
+        "exact_ms": 1823.6639
+      },
+      "control_action": [
+        "play",
+        [
+          [
+            12,
+            5,
+            "A",
+            false
+          ],
+          [
+            12,
+            6,
+            "G",
+            false
+          ]
+        ],
+        []
+      ],
+      "incumbent_off_action": [
+        "play",
+        [
+          [
+            2,
+            8,
+            "D",
+            false
+          ],
+          [
+            2,
+            9,
+            "A",
+            false
+          ],
+          [
+            2,
+            10,
+            "G",
+            false
+          ],
+          [
+            2,
+            11,
+            "G",
+            false
+          ]
+        ],
+        []
+      ],
+      "incumbent_on_action": [
+        "play",
+        [
+          [
+            2,
+            8,
+            "D",
+            false
+          ],
+          [
+            2,
+            9,
+            "A",
+            false
+          ],
+          [
+            2,
+            10,
+            "G",
+            false
+          ],
+          [
+            2,
+            11,
+            "G",
+            false
+          ]
+        ],
+        []
+      ],
+      "incumbent_changed": false,
+      "terminal": {
+        "control": {
+          "spread": -18,
+          "complete": true,
+          "elapsed_ms": 1736.6107
+        },
+        "incumbent_off": {
+          "spread": 5,
+          "complete": true,
+          "elapsed_ms": 0.0
+        },
+        "incumbent_on": {
+          "spread": 5,
+          "complete": true,
+          "elapsed_ms": 0.0
+        }
+      }
+    },
+    {
+      "root_id": "72b255c6178ff9a7da755b22",
+      "seed_cluster": 20303031,
+      "control_stats": {
+        "elapsed_ms": 9.362300159409642,
+        "exact_completed": false,
+        "exact_fallback": false,
+        "exact_nodes": 0,
+        "exact_ms": 0.0
+      },
+      "incumbent_off_stats": {
+        "elapsed_ms": 1984.3250000849366,
+        "exact_completed": false,
+        "exact_fallback": true,
+        "exact_nodes": 12977,
+        "exact_ms": 1979.1054
+      },
+      "incumbent_on_stats": {
+        "elapsed_ms": 1988.8551998883486,
+        "exact_completed": false,
+        "exact_fallback": true,
+        "exact_nodes": 14045,
+        "exact_ms": 1979.1284
+      },
+      "control_action": [
+        "play",
+        [
+          [
+            13,
+            7,
+            "U",
+            false
+          ],
+          [
+            14,
+            7,
+            "R",
+            false
+          ]
+        ],
+        []
+      ],
+      "incumbent_off_action": [
+        "play",
+        [
+          [
+            13,
+            0,
+            "U",
+            false
+          ],
+          [
+            13,
+            1,
+            "S",
+            false
+          ]
+        ],
+        []
+      ],
+      "incumbent_on_action": [
+        "play",
+        [
+          [
+            13,
+            0,
+            "U",
+            false
+          ],
+          [
+            13,
+            1,
+            "S",
+            false
+          ]
+        ],
+        []
+      ],
+      "incumbent_changed": false,
+      "terminal": {
+        "control": {
+          "spread": -61,
+          "complete": true,
+          "elapsed_ms": 1201.7439000000002
+        },
+        "incumbent_off": {
+          "spread": -60,
+          "complete": true,
+          "elapsed_ms": 615.1152
+        },
+        "incumbent_on": {
+          "spread": -60,
+          "complete": true,
+          "elapsed_ms": 615.1152
+        }
+      }
+    },
+    {
+      "root_id": "80b5f22e924e96adb540f1c0",
+      "seed_cluster": 20303032,
+      "control_stats": {
+        "elapsed_ms": 12.542400043457747,
+        "exact_completed": false,
+        "exact_fallback": false,
+        "exact_nodes": 0,
+        "exact_ms": 0.0
+      },
+      "incumbent_off_stats": {
+        "elapsed_ms": 1985.075700096786,
+        "exact_completed": false,
+        "exact_fallback": true,
+        "exact_nodes": 15285,
+        "exact_ms": 1979.083
+      },
+      "incumbent_on_stats": {
+        "elapsed_ms": 1986.892299959436,
+        "exact_completed": false,
+        "exact_fallback": true,
+        "exact_nodes": 15867,
+        "exact_ms": 1979.0593
+      },
+      "control_action": [
+        "play",
+        [
+          [
+            9,
+            12,
+            "D",
+            false
+          ],
+          [
+            10,
+            12,
+            "I",
+            false
+          ],
+          [
+            12,
+            12,
+            "E",
+            false
+          ]
+        ],
+        []
+      ],
+      "incumbent_off_action": [
+        "play",
+        [
+          [
+            9,
+            12,
+            "D",
+            false
+          ],
+          [
+            10,
+            12,
+            "I",
+            false
+          ],
+          [
+            12,
+            12,
+            "E",
+            false
+          ]
+        ],
+        []
+      ],
+      "incumbent_on_action": [
+        "play",
+        [
+          [
+            1,
+            13,
+            "S",
+            false
+          ]
+        ],
+        []
+      ],
+      "incumbent_changed": true,
+      "terminal": {
+        "control": {
+          "spread": -1,
+          "complete": true,
+          "elapsed_ms": 7.5528
+        },
+        "incumbent_off": {
+          "spread": -1,
+          "complete": true,
+          "elapsed_ms": 7.5528
+        },
+        "incumbent_on": {
+          "spread": -16,
+          "complete": true,
+          "elapsed_ms": 360.2685
+        }
+      }
+    },
+    {
+      "root_id": "8ad1c6a6fa1b8d5387c8835f",
+      "seed_cluster": 20303033,
+      "control_stats": {
+        "elapsed_ms": 9.935499867424369,
+        "exact_completed": false,
+        "exact_fallback": false,
+        "exact_nodes": 0,
+        "exact_ms": 0.0
+      },
+      "incumbent_off_stats": {
+        "elapsed_ms": 1989.6837999112904,
+        "exact_completed": false,
+        "exact_fallback": true,
+        "exact_nodes": 8544,
+        "exact_ms": 1979.3007999999998
+      },
+      "incumbent_on_stats": {
+        "elapsed_ms": 1987.3693000990897,
+        "exact_completed": false,
+        "exact_fallback": true,
+        "exact_nodes": 8423,
+        "exact_ms": 1979.2885999999999
+      },
+      "control_action": [
+        "play",
+        [
+          [
+            0,
+            11,
+            "I",
+            false
+          ]
+        ],
+        []
+      ],
+      "incumbent_off_action": [
+        "play",
+        [
+          [
+            10,
+            4,
+            "I",
+            false
+          ],
+          [
+            10,
+            5,
+            "S",
+            true
+          ]
+        ],
+        []
+      ],
+      "incumbent_on_action": [
+        "play",
+        [
+          [
+            0,
+            11,
+            "E",
+            false
+          ]
+        ],
+        []
+      ],
+      "incumbent_changed": true,
+      "terminal": {
+        "control": {
+          "spread": -45,
+          "complete": true,
+          "elapsed_ms": 755.8312000000001
+        },
+        "incumbent_off": {
+          "spread": -45,
+          "complete": true,
+          "elapsed_ms": 7.755
+        },
+        "incumbent_on": {
+          "spread": -45,
+          "complete": true,
+          "elapsed_ms": 745.2185999999999
+        }
+      }
+    },
+    {
+      "root_id": "59ef6bd6e8fd89151e48bf7d",
+      "seed_cluster": 20303035,
+      "control_stats": {
+        "elapsed_ms": 8.863600203767419,
+        "exact_completed": false,
+        "exact_fallback": false,
+        "exact_nodes": 0,
+        "exact_ms": 0.0
+      },
+      "incumbent_off_stats": {
+        "elapsed_ms": 1985.4260999709368,
+        "exact_completed": false,
+        "exact_fallback": true,
+        "exact_nodes": 14329,
+        "exact_ms": 1979.0587
+      },
+      "incumbent_on_stats": {
+        "elapsed_ms": 1987.0253999251872,
+        "exact_completed": false,
+        "exact_fallback": true,
+        "exact_nodes": 13854,
+        "exact_ms": 1979.0355
+      },
+      "control_action": [
+        "play",
+        [
+          [
+            4,
+            5,
+            "I",
+            false
+          ]
+        ],
+        []
+      ],
+      "incumbent_off_action": [
+        "play",
+        [
+          [
+            10,
+            8,
+            "S",
+            false
+          ],
+          [
+            10,
+            9,
+            "E",
+            false
+          ]
+        ],
+        []
+      ],
+      "incumbent_on_action": [
+        "play",
+        [
+          [
+            4,
+            0,
+            "S",
+            false
+          ],
+          [
+            4,
+            1,
+            "E",
+            false
+          ],
+          [
+            4,
+            2,
+            "E",
+            false
+          ]
+        ],
+        []
+      ],
+      "incumbent_changed": true,
+      "terminal": {
+        "control": {
+          "spread": -44,
+          "complete": true,
+          "elapsed_ms": 722.1069
+        },
+        "incumbent_off": {
+          "spread": -39,
+          "complete": true,
+          "elapsed_ms": 162.167
+        },
+        "incumbent_on": {
+          "spread": -48,
+          "complete": true,
+          "elapsed_ms": 13.781099999999999
+        }
+      }
+    },
+    {
+      "root_id": "9a1fe62d5315e03d28e8f4f8",
+      "seed_cluster": 20303036,
+      "control_stats": {
+        "elapsed_ms": 10.694700060412288,
+        "exact_completed": false,
+        "exact_fallback": false,
+        "exact_nodes": 0,
+        "exact_ms": 0.0
+      },
+      "incumbent_off_stats": {
+        "elapsed_ms": 1986.9502999354154,
+        "exact_completed": false,
+        "exact_fallback": true,
+        "exact_nodes": 13228,
+        "exact_ms": 1979.2449
+      },
+      "incumbent_on_stats": {
+        "elapsed_ms": 1987.8674999345094,
+        "exact_completed": false,
+        "exact_fallback": true,
+        "exact_nodes": 12916,
+        "exact_ms": 1979.1663
+      },
+      "control_action": [
+        "play",
+        [
+          [
+            3,
+            5,
+            "N",
+            false
+          ],
+          [
+            4,
+            5,
+            "I",
+            false
+          ],
+          [
+            5,
+            5,
+            "B",
+            false
+          ]
+        ],
+        []
+      ],
+      "incumbent_off_action": [
+        "play",
+        [
+          [
+            3,
+            5,
+            "S",
+            false
+          ],
+          [
+            4,
+            5,
+            "I",
+            false
+          ],
+          [
+            5,
+            5,
+            "B",
+            false
+          ]
+        ],
+        []
+      ],
+      "incumbent_on_action": [
+        "play",
+        [
+          [
+            3,
+            5,
+            "S",
+            false
+          ],
+          [
+            4,
+            5,
+            "I",
+            false
+          ],
+          [
+            5,
+            5,
+            "B",
+            false
+          ]
+        ],
+        []
+      ],
+      "incumbent_changed": false,
+      "terminal": {
+        "control": {
+          "spread": 99,
+          "complete": true,
+          "elapsed_ms": 23.4999
+        },
+        "incumbent_off": {
+          "spread": 99,
+          "complete": true,
+          "elapsed_ms": 24.8717
+        },
+        "incumbent_on": {
+          "spread": 99,
+          "complete": true,
+          "elapsed_ms": 24.8717
+        }
+      }
+    },
+    {
+      "root_id": "aed00fd8ed509025196da236",
+      "seed_cluster": 20303037,
+      "control_stats": {
+        "elapsed_ms": 8.14490020275116,
+        "exact_completed": false,
+        "exact_fallback": false,
+        "exact_nodes": 0,
+        "exact_ms": 0.0
+      },
+      "incumbent_off_stats": {
+        "elapsed_ms": 1987.7720999065787,
+        "exact_completed": false,
+        "exact_fallback": true,
+        "exact_nodes": 16521,
+        "exact_ms": 1979.0448000000001
+      },
+      "incumbent_on_stats": {
+        "elapsed_ms": 1989.245800068602,
+        "exact_completed": false,
+        "exact_fallback": true,
+        "exact_nodes": 17302,
+        "exact_ms": 1979.1079
+      },
+      "control_action": [
+        "play",
+        [
+          [
+            10,
+            0,
+            "Y",
+            false
+          ],
+          [
+            11,
+            0,
+            "O",
+            false
+          ]
+        ],
+        []
+      ],
+      "incumbent_off_action": [
+        "play",
+        [
+          [
+            12,
+            14,
+            "S",
+            false
+          ]
+        ],
+        []
+      ],
+      "incumbent_on_action": [
+        "play",
+        [
+          [
+            2,
+            8,
+            "R",
+            false
+          ],
+          [
+            2,
+            9,
+            "Y",
+            false
+          ]
+        ],
+        []
+      ],
+      "incumbent_changed": true,
+      "terminal": {
+        "control": {
+          "spread": -51,
+          "complete": true,
+          "elapsed_ms": 190.621
+        },
+        "incumbent_off": {
+          "spread": -55,
+          "complete": true,
+          "elapsed_ms": 526.9603000000001
+        },
+        "incumbent_on": {
+          "spread": -56,
+          "complete": true,
+          "elapsed_ms": 251.22379999999998
+        }
+      }
+    },
+    {
+      "root_id": "7f90892ee046d62887c1b335",
+      "seed_cluster": 20303039,
+      "control_stats": {
+        "elapsed_ms": 13.495600083842874,
+        "exact_completed": false,
+        "exact_fallback": false,
+        "exact_nodes": 0,
+        "exact_ms": 0.0
+      },
+      "incumbent_off_stats": {
+        "elapsed_ms": 1991.4045999757946,
+        "exact_completed": false,
+        "exact_fallback": true,
+        "exact_nodes": 10760,
+        "exact_ms": 1979.4587999999999
+      },
+      "incumbent_on_stats": {
+        "elapsed_ms": 1984.6270999405533,
+        "exact_completed": false,
+        "exact_fallback": true,
+        "exact_nodes": 10744,
+        "exact_ms": 1979.1588
+      },
+      "control_action": [
+        "play",
+        [
+          [
+            13,
+            5,
+            "I",
+            false
+          ],
+          [
+            13,
+            6,
+            "T",
+            false
+          ]
+        ],
+        []
+      ],
+      "incumbent_off_action": [
+        "play",
+        [
+          [
+            14,
+            0,
+            "O",
+            true
+          ],
+          [
+            14,
+            1,
+            "I",
+            false
+          ]
+        ],
+        []
+      ],
+      "incumbent_on_action": [
+        "play",
+        [
+          [
+            0,
+            0,
+            "I",
+            false
+          ],
+          [
+            0,
+            1,
+            "T",
+            false
+          ]
+        ],
+        []
+      ],
+      "incumbent_changed": true,
+      "terminal": {
+        "control": {
+          "spread": -29,
+          "complete": true,
+          "elapsed_ms": 1193.3054
+        },
+        "incumbent_off": {
+          "spread": -23,
+          "complete": true,
+          "elapsed_ms": 97.9461
+        },
+        "incumbent_on": {
+          "spread": -31,
+          "complete": true,
+          "elapsed_ms": 1046.7681
+        }
+      }
+    },
+    {
+      "root_id": "67e96cfc39f0510835757cfb",
+      "seed_cluster": 20303040,
+      "control_stats": {
+        "elapsed_ms": 8.41389992274344,
+        "exact_completed": false,
+        "exact_fallback": false,
+        "exact_nodes": 0,
+        "exact_ms": 0.0
+      },
+      "incumbent_off_stats": {
+        "elapsed_ms": 857.928599929437,
+        "exact_completed": true,
+        "exact_fallback": false,
+        "exact_nodes": 5560,
+        "exact_ms": 853.5498
+      },
+      "incumbent_on_stats": {
+        "elapsed_ms": 908.5092998575419,
+        "exact_completed": true,
+        "exact_fallback": false,
+        "exact_nodes": 5560,
+        "exact_ms": 903.6988
+      },
+      "control_action": [
+        "play",
+        [
+          [
+            4,
+            3,
+            "Y",
+            false
+          ],
+          [
+            4,
+            4,
+            "A",
+            false
+          ]
+        ],
+        []
+      ],
+      "incumbent_off_action": [
+        "play",
+        [
+          [
+            4,
+            4,
+            "A",
+            false
+          ],
+          [
+            4,
+            5,
+            "N",
+            false
+          ],
+          [
+            4,
+            6,
+            "Y",
+            false
+          ]
+        ],
+        []
+      ],
+      "incumbent_on_action": [
+        "play",
+        [
+          [
+            4,
+            4,
+            "A",
+            false
+          ],
+          [
+            4,
+            5,
+            "N",
+            false
+          ],
+          [
+            4,
+            6,
+            "Y",
+            false
+          ]
+        ],
+        []
+      ],
+      "incumbent_changed": false,
+      "terminal": {
+        "control": {
+          "spread": 80,
+          "complete": true,
+          "elapsed_ms": 9.9241
+        },
+        "incumbent_off": {
+          "spread": 98,
+          "complete": true,
+          "elapsed_ms": 0.0
+        },
+        "incumbent_on": {
+          "spread": 98,
+          "complete": true,
+          "elapsed_ms": 0.0
+        }
+      }
+    },
+    {
+      "root_id": "37d04e66d8f7442ba83504b9",
+      "seed_cluster": 20303041,
+      "control_stats": {
+        "elapsed_ms": 7.756900042295456,
+        "exact_completed": false,
+        "exact_fallback": false,
+        "exact_nodes": 0,
+        "exact_ms": 0.0
+      },
+      "incumbent_off_stats": {
+        "elapsed_ms": 1988.242199877277,
+        "exact_completed": false,
+        "exact_fallback": true,
+        "exact_nodes": 16173,
+        "exact_ms": 1979.0958
+      },
+      "incumbent_on_stats": {
+        "elapsed_ms": 1992.372800130397,
+        "exact_completed": false,
+        "exact_fallback": true,
+        "exact_nodes": 14598,
+        "exact_ms": 1979.2968
+      },
+      "control_action": [
+        "play",
+        [
+          [
+            11,
+            2,
+            "P",
+            false
+          ]
+        ],
+        []
+      ],
+      "incumbent_off_action": [
+        "play",
+        [
+          [
+            1,
+            13,
+            "E",
+            false
+          ],
+          [
+            2,
+            13,
+            "T",
+            false
+          ]
+        ],
+        []
+      ],
+      "incumbent_on_action": [
+        "play",
+        [
+          [
+            1,
+            4,
+            "P",
+            false
+          ],
+          [
+            1,
+            5,
+            "E",
+            false
+          ]
+        ],
+        []
+      ],
+      "incumbent_changed": true,
+      "terminal": {
+        "control": {
+          "spread": -40,
+          "complete": true,
+          "elapsed_ms": 477.1558
+        },
+        "incumbent_off": {
+          "spread": -39,
+          "complete": true,
+          "elapsed_ms": 105.8363
+        },
+        "incumbent_on": {
+          "spread": -41,
+          "complete": true,
+          "elapsed_ms": 146.4017
+        }
+      }
+    },
+    {
+      "root_id": "ed97f7193d662ec87c77be10",
+      "seed_cluster": 20303043,
+      "control_stats": {
+        "elapsed_ms": 26.43470000475645,
+        "exact_completed": false,
+        "exact_fallback": false,
+        "exact_nodes": 0,
+        "exact_ms": 0.0
+      },
+      "incumbent_off_stats": {
+        "elapsed_ms": 1986.38919997029,
+        "exact_completed": false,
+        "exact_fallback": true,
+        "exact_nodes": 11755,
+        "exact_ms": 1979.0893
+      },
+      "incumbent_on_stats": {
+        "elapsed_ms": 1988.1434999406338,
+        "exact_completed": false,
+        "exact_fallback": true,
+        "exact_nodes": 11749,
+        "exact_ms": 1979.7637
+      },
+      "control_action": [
+        "play",
+        [
+          [
+            0,
+            14,
+            "T",
+            false
+          ],
+          [
+            1,
+            14,
+            "R",
+            false
+          ],
+          [
+            2,
+            14,
+            "E",
+            false
+          ]
+        ],
+        []
+      ],
+      "incumbent_off_action": [
+        "play",
+        [
+          [
+            0,
+            14,
+            "T",
+            false
+          ],
+          [
+            1,
+            14,
+            "R",
+            false
+          ],
+          [
+            2,
+            14,
+            "E",
+            false
+          ]
+        ],
+        []
+      ],
+      "incumbent_on_action": [
+        "play",
+        [
+          [
+            1,
+            12,
+            "T",
+            false
+          ],
+          [
+            1,
+            13,
+            "E",
+            false
+          ],
+          [
+            1,
+            14,
+            "D",
+            false
+          ]
+        ],
+        []
+      ],
+      "incumbent_changed": true,
+      "terminal": {
+        "control": {
+          "spread": -55,
+          "complete": true,
+          "elapsed_ms": 17.6477
+        },
+        "incumbent_off": {
+          "spread": -55,
+          "complete": true,
+          "elapsed_ms": 17.6477
+        },
+        "incumbent_on": {
+          "spread": -61,
+          "complete": true,
+          "elapsed_ms": 19.4241
+        }
+      }
+    },
+    {
+      "root_id": "b27ce7ca88a542b66e6e8e9b",
+      "seed_cluster": 20303044,
+      "control_stats": {
+        "elapsed_ms": 10.188600048422813,
+        "exact_completed": false,
+        "exact_fallback": false,
+        "exact_nodes": 0,
+        "exact_ms": 0.0
+      },
+      "incumbent_off_stats": {
+        "elapsed_ms": 26.956700021401048,
+        "exact_completed": true,
+        "exact_fallback": false,
+        "exact_nodes": 118,
+        "exact_ms": 25.4919
+      },
+      "incumbent_on_stats": {
+        "elapsed_ms": 21.523999981582165,
+        "exact_completed": true,
+        "exact_fallback": false,
+        "exact_nodes": 118,
+        "exact_ms": 20.3325
+      },
+      "control_action": [
+        "play",
+        [
+          [
+            12,
+            12,
+            "K",
+            false
+          ],
+          [
+            13,
+            12,
+            "Y",
+            false
+          ]
+        ],
+        []
+      ],
+      "incumbent_off_action": [
+        "play",
+        [
+          [
+            12,
+            12,
+            "K",
+            false
+          ],
+          [
+            13,
+            12,
+            "Y",
+            false
+          ]
+        ],
+        []
+      ],
+      "incumbent_on_action": [
+        "play",
+        [
+          [
+            12,
+            12,
+            "K",
+            false
+          ],
+          [
+            13,
+            12,
+            "Y",
+            false
+          ]
+        ],
+        []
+      ],
+      "incumbent_changed": false,
+      "terminal": {
+        "control": {
+          "spread": 17,
+          "complete": true,
+          "elapsed_ms": 2.5077
+        },
+        "incumbent_off": {
+          "spread": 17,
+          "complete": true,
+          "elapsed_ms": 2.5077
+        },
+        "incumbent_on": {
+          "spread": 17,
+          "complete": true,
+          "elapsed_ms": 2.5077
+        }
+      }
+    },
+    {
+      "root_id": "45fc6564c56833d8178dc4a5",
+      "seed_cluster": 20303048,
+      "control_stats": {
+        "elapsed_ms": 2.316199941560626,
+        "exact_completed": false,
+        "exact_fallback": false,
+        "exact_nodes": 0,
+        "exact_ms": 0.0
+      },
+      "incumbent_off_stats": {
+        "elapsed_ms": 0.8183999452739954,
+        "exact_completed": true,
+        "exact_fallback": false,
+        "exact_nodes": 0,
+        "exact_ms": 0.30229999999999996
+      },
+      "incumbent_on_stats": {
+        "elapsed_ms": 0.6760000251233578,
+        "exact_completed": true,
+        "exact_fallback": false,
+        "exact_nodes": 0,
+        "exact_ms": 0.1849
+      },
+      "control_action": [
+        "pass",
+        [],
+        []
+      ],
+      "incumbent_off_action": [
+        "pass",
+        [],
+        []
+      ],
+      "incumbent_on_action": [
+        "pass",
+        [],
+        []
+      ],
+      "incumbent_changed": false,
+      "terminal": {
+        "control": {
+          "spread": 83,
+          "complete": true,
+          "elapsed_ms": 0.0
+        },
+        "incumbent_off": {
+          "spread": 83,
+          "complete": true,
+          "elapsed_ms": 0.0
+        },
+        "incumbent_on": {
+          "spread": 83,
+          "complete": true,
+          "elapsed_ms": 0.0
+        }
+      }
+    }
+  ],
+  "strength_inference": false,
+  "advance_to_independent_development": false
+}
