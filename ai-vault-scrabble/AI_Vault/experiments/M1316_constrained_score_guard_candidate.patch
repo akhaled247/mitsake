@@ -1,0 +1,490 @@
+﻿diff --git a/mitsake/scrabble_engine/agents.py b/mitsake/scrabble_engine/agents.py
+index 232ee4bd..a37c1dfc 100644
+--- a/mitsake/scrabble_engine/agents.py
++++ b/mitsake/scrabble_engine/agents.py
+@@ -390,6 +390,7 @@ class SearchAgent:
+         equity_reply_scope: str = "all",
+         decision_trace: bool = False,
+         reject_score_sacrifice_override: bool = True,
++        constrained_score_guard_choice: bool = False,
+         candidate_pool: str = "equity",
+         depth2_equity_gap_max: float | None = None,
+         match_margin_weight: float | None = None,
+@@ -529,6 +530,21 @@ class SearchAgent:
+             raise ValueError("minimax_regret requires rollout_depth=2")
+         if equity_lead_floor is not None and rollout_depth != 1:
+             raise ValueError("equity_lead_floor requires rollout_depth=1")
++        if constrained_score_guard_choice and (
++            rollout_depth != 1
++            or trials == 0
++            or candidate_pool != "equity"
++            or pair_trial_extra_roots != 0
++            or not reject_score_sacrifice_override
++            or reply_eval != "max_score"
++            or rollout_utility != "legacy"
++            or equity_reply_flip
++        ):
++            raise ValueError(
++                "constrained_score_guard_choice requires native-compatible legacy "
++                "depth-one equity search with the score guard enabled and no extra-root "
++                "or equity-reply-flip policy"
++            )
+         if equity_reply_scope not in ("all", "narrow"):
+             raise ValueError(equity_reply_scope)
+         if equity_reply_flip and (rollout_depth != 1 or rollout_utility != "legacy"):
+@@ -1334,6 +1350,7 @@ class SearchAgent:
+         self.equity_reply_scope = equity_reply_scope
+         self.decision_trace = decision_trace
+         self.reject_score_sacrifice_override = reject_score_sacrifice_override
++        self.constrained_score_guard_choice = bool(constrained_score_guard_choice)
+         self.candidate_pool = candidate_pool
+         self.depth2_equity_gap_max = depth2_equity_gap_max
+         self.match_margin_weight = match_margin_weight
+@@ -2515,6 +2532,9 @@ class SearchAgent:
+             best = self._evaluate_equity_reply_flip(view, ranked, trial_samples, decision_seed, stats)
+         elif rollout_depth == 1:
+             equity_value: float | None = None
++            root_means: list[float] | None = (
++                [] if self.constrained_score_guard_choice else None
++            )
+             trace_candidates: list[CandidateRecord] | None = [] if self.decision_trace else None
+             for move in ranked:
+                 after = view.board.copy()
+@@ -2570,6 +2590,8 @@ class SearchAgent:
+                             )
+                         )
+                 mean = total / self.trials
++                if root_means is not None:
++                    root_means.append(mean)
+                 if move is ranked[0]:
+                     equity_value = mean
+                 if mean > best_value:
+@@ -2586,7 +2608,20 @@ class SearchAgent:
+                 best is ranked[0],
+             ):
+                 best = ranked[0]
+-            best = _apply_score_sacrifice_guard(best, ranked[0], self.reject_score_sacrifice_override)
++            elif self.constrained_score_guard_choice:
++                assert root_means is not None
++                minimum_mean = (
++                    float("-inf")
++                    if self.equity_lead_floor is None or equity_value is None
++                    else equity_value + self.equity_lead_floor
++                )
++                best = _constrained_score_guard_choice(
++                    ranked, root_means, minimum_mean=minimum_mean
++                )
++            else:
++                best = _apply_score_sacrifice_guard(
++                    best, ranked[0], self.reject_score_sacrifice_override
++                )
+             if trace_candidates:
+                 selected_index = next(index for index, move in enumerate(ranked) if move is best)
+                 self.last_decision_trace = _finish_decision_trace(
+@@ -3481,6 +3516,27 @@ def _apply_score_sacrifice_guard(chosen: Move, equity_top: Move, enabled: bool)
+     return chosen
+ 
+ 
++def _constrained_score_guard_choice(
++    ranked: list[Move], means: list[float], *, minimum_mean: float = float("-inf")
++) -> Move:
++    """Choose the highest-mean root that meets equity rank one's score."""
++    if not ranked or len(ranked) != len(means):
++        raise ValueError("ranked candidates and rollout means must have equal nonzero length")
++    score_floor = ranked[0].score
++    best_index: int | None = None
++    best_value = float("-inf")
++    for index, mean in enumerate(means):
++        if (
++            ranked[index].score >= score_floor
++            and math.isfinite(mean)
++            and mean >= minimum_mean
++            and mean > best_value
++        ):
++            best_index = index
++            best_value = means[index]
++    return ranked[0 if best_index is None else best_index]
++
++
+ def flip_index(means: list[float], equity_index: int = 0) -> int:
+     """Rollout winner only when its mean strictly beats equity rank 1."""
+     best = max(range(len(means)), key=lambda index: (means[index], -index))
+diff --git a/mitsake/scrabble_engine/macondo_match.py b/mitsake/scrabble_engine/macondo_match.py
+index 05f3af98..c24527bd 100644
+--- a/mitsake/scrabble_engine/macondo_match.py
++++ b/mitsake/scrabble_engine/macondo_match.py
+@@ -56,6 +56,7 @@ def _search_agent(
+     exact_endgame_root_order: int = 0,
+     opponent_rack_model: str = "uniform",
+     reject_score_sacrifice_override: bool = True,
++    constrained_score_guard_choice: bool = False,
+     reply_eval: str = "max_score",
+     rollout_utility: str = "legacy",
+     candidate_pool: str = "equity",
+@@ -125,6 +126,7 @@ def _search_agent(
+         exact_endgame_root_order=exact_endgame_root_order,
+         opponent_rack_model=opponent_rack_model,
+         reject_score_sacrifice_override=reject_score_sacrifice_override,
++        constrained_score_guard_choice=constrained_score_guard_choice,
+         candidate_pool=candidate_pool,
+         equity_lead_floor=equity_lead_floor,
+         depth2_equity_gap_max=depth2_equity_gap_max,
+@@ -210,6 +212,7 @@ def play_search_vs_macondo(
+     search_reply_eval: str = "max_score",
+     search_rollout_utility: str = "legacy",
+     search_reject_score_sacrifice_override: bool = True,
++    search_constrained_score_guard_choice: bool = False,
+     search_candidate_pool: str = "equity",
+     search_equity_lead_floor: float | None = None,
+     search_depth2_equity_gap_max: float | None = None,
+@@ -341,6 +344,7 @@ def play_search_vs_macondo(
+         exact_endgame_root_order=search_exact_endgame_root_order,
+         opponent_rack_model=search_opponent_rack_model,
+         reject_score_sacrifice_override=search_reject_score_sacrifice_override,
++        constrained_score_guard_choice=search_constrained_score_guard_choice,
+         reply_eval=search_reply_eval,
+         rollout_utility=search_rollout_utility,
+         candidate_pool=search_candidate_pool,
+diff --git a/mitsake/scrabble_engine/match_eval.py b/mitsake/scrabble_engine/match_eval.py
+index 8ef1702f..d2f6d682 100644
+--- a/mitsake/scrabble_engine/match_eval.py
++++ b/mitsake/scrabble_engine/match_eval.py
+@@ -53,6 +53,7 @@ def play_series_recorded(
+     search_equity_reply_flip: bool = False,
+     search_equity_reply_scope: str = "all",
+     search_reject_score_sacrifice_override: bool = True,
++    search_constrained_score_guard_choice: bool = False,
+     include_history: bool = False,
+     max_turns: int = TURN_GUARD,
+ ) -> dict:
+@@ -83,6 +84,7 @@ def play_series_recorded(
+             search_equity_reply_flip,
+             search_equity_reply_scope,
+             search_reject_score_sacrifice_override,
++            search_constrained_score_guard_choice,
+         )
+         right = _make_side(
+             agent_b if first_is_a else agent_a,
+@@ -100,6 +102,7 @@ def play_series_recorded(
+             search_equity_reply_flip,
+             search_equity_reply_scope,
+             search_reject_score_sacrifice_override,
++            search_constrained_score_guard_choice,
+         )
+         play_match(
+             game,
+@@ -173,6 +176,7 @@ def play_series_recorded(
+             "search_equity_reply_flip": search_equity_reply_flip,
+             "search_equity_reply_scope": search_equity_reply_scope,
+             "search_reject_score_sacrifice_override": search_reject_score_sacrifice_override,
++            "search_constrained_score_guard_choice": search_constrained_score_guard_choice,
+             "max_turns": max_turns,
+             "movegen_backend": (
+                 "native"
+@@ -214,6 +218,7 @@ def _make_side(
+     equity_reply_flip: bool = False,
+     equity_reply_scope: str = "all",
+     reject_score_sacrifice_override: bool = False,
++    constrained_score_guard_choice: bool = False,
+ ):
+     if name == "search":
+         from .agents import SearchAgent
+@@ -233,6 +238,7 @@ def _make_side(
+             equity_reply_flip=equity_reply_flip,
+             equity_reply_scope=equity_reply_scope,
+             reject_score_sacrifice_override=reject_score_sacrifice_override,
++            constrained_score_guard_choice=constrained_score_guard_choice,
+         )
+     return make_agent(name, seed=seed, candidates=candidates, trials=trials)
+ 
+@@ -306,6 +312,7 @@ def main(argv: list[str] | None = None) -> int:
+         default=True,
+         help="EX-041: keep equity rank-1 when rollout would pick a lower immediate score (default on)",
+     )
++    parser.add_argument("--search-constrained-score-guard-choice", action="store_true")
+     parser.add_argument("--max-turns", type=int, default=TURN_GUARD)
+     parser.add_argument("--json-out", default="")
+     parser.add_argument(
+@@ -340,6 +347,7 @@ def main(argv: list[str] | None = None) -> int:
+         search_equity_reply_flip=args.search_equity_reply_flip,
+         search_equity_reply_scope=args.search_equity_reply_scope,
+         search_reject_score_sacrifice_override=args.search_reject_score_sacrifice_override,
++        search_constrained_score_guard_choice=args.search_constrained_score_guard_choice,
+         max_turns=args.max_turns,
+     )
+     summary = {key: report[key] for key in report if key != "games_detail"}
+diff --git a/mitsake/scrabble_engine/native_bridge.py b/mitsake/scrabble_engine/native_bridge.py
+index 7ed556aa..84a4478f 100644
+--- a/mitsake/scrabble_engine/native_bridge.py
++++ b/mitsake/scrabble_engine/native_bridge.py
+@@ -935,6 +935,9 @@ def native_search_choose(
+         pair_trial_samples=bool(getattr(agent, "pair_trial_samples", False)),
+         pair_trial_extra_roots=int(getattr(agent, "pair_trial_extra_roots", 0)),
+         equity_lead_floor=agent.equity_lead_floor,
++        constrained_score_guard_choice=bool(
++            getattr(agent, "constrained_score_guard_choice", False)
++        ),
+     )
+     elapsed = time.perf_counter() - started
+     agent.rng.setstate(_normalize_rng_state(new_rng))
+diff --git a/mitsake/scrabble_native/src/lib.rs b/mitsake/scrabble_native/src/lib.rs
+index d8421d4c..ce12b6b1 100644
+--- a/mitsake/scrabble_native/src/lib.rs
++++ b/mitsake/scrabble_native/src/lib.rs
+@@ -3743,7 +3743,7 @@ fn evaluate_bounded_peg_endgame_root_candidates_protected_broad_screen(
+ }
+ 
+ #[pyfunction]
+-#[pyo3(signature = (board, rack_counts, cross_masks, unseen, opponent_rack_size, seed, candidates, trials, reject_score_sacrifice, rng_state, candidate_pool="equity", deadline_ms=None, pair_trial_samples=false, pair_trial_extra_roots=0, equity_lead_floor=None))]
++#[pyo3(signature = (board, rack_counts, cross_masks, unseen, opponent_rack_size, seed, candidates, trials, reject_score_sacrifice, rng_state, candidate_pool="equity", deadline_ms=None, pair_trial_samples=false, pair_trial_extra_roots=0, equity_lead_floor=None, constrained_score_guard_choice=false))]
+ fn search_choose(
+     py: Python<'_>,
+     board: &[u8],
+@@ -3761,6 +3761,7 @@ fn search_choose(
+     pair_trial_samples: bool,
+     pair_trial_extra_roots: usize,
+     equity_lead_floor: Option<f64>,
++    constrained_score_guard_choice: bool,
+ ) -> PyResult<(
+     Option<(
+         i32,
+@@ -3777,6 +3778,16 @@ fn search_choose(
+     if candidates == 0 {
+         return Err(PyValueError::new_err("candidates must be at least 1"));
+     }
++    if constrained_score_guard_choice
++        && (!reject_score_sacrifice
++            || candidate_pool != "equity"
++            || pair_trial_extra_roots != 0
++            || trials == 0)
++    {
++        return Err(PyValueError::new_err(
++            "constrained score guard choice requires guarded equity search without extra roots or a lead floor",
++        ));
++    }
+     if deadline_ms.is_some_and(|limit| !limit.is_finite() || limit < 0.0) {
+         return Err(PyValueError::new_err("deadline_ms must be finite and nonnegative"));
+     }
+@@ -3807,6 +3818,7 @@ fn search_choose(
+         pair_trial_samples,
+         pair_trial_extra_roots,
+         equity_lead_floor,
++        constrained_score_guard_choice,
+     )?;
+     Ok((play.map(|p| scored_to_tuple(&p)), new_rng, completed_trials))
+ }
+diff --git a/mitsake/scrabble_native/src/search.rs b/mitsake/scrabble_native/src/search.rs
+index 98819133..247b0e58 100644
+--- a/mitsake/scrabble_native/src/search.rs
++++ b/mitsake/scrabble_native/src/search.rs
+@@ -770,6 +770,36 @@ fn apply_score_sacrifice_guard(
+     equity_top.clone()
+ }
+ 
++fn constrained_score_choice_index(
++    scores: &[i32],
++    means: &[f64],
++    minimum_mean: f64,
++) -> Option<usize> {
++    if scores.is_empty() || scores.len() != means.len() {
++        return None;
++    }
++    if minimum_mean.is_nan() {
++        return Some(0);
++    }
++    let floor = scores[0];
++    let mut best_index = 0;
++    let mut best_value = if means[0].is_finite() && means[0] >= minimum_mean {
++        means[0]
++    } else {
++        f64::NEG_INFINITY
++    };
++    for (index, (&score, &mean)) in scores.iter().zip(means).enumerate() {
++        if index == 0 || score < floor || !mean.is_finite() || mean < minimum_mean {
++            continue;
++        }
++        if mean > best_value {
++            best_value = mean;
++            best_index = index;
++        }
++    }
++    Some(best_index)
++}
++
+ fn cmp_score_rank(a: &ScoredPlacement, b: &ScoredPlacement) -> std::cmp::Ordering {
+     match b.score.cmp(&a.score) {
+         std::cmp::Ordering::Equal => {}
+@@ -1451,7 +1481,18 @@ pub fn search_choose_legacy(
+     pair_trial_samples: bool,
+     pair_trial_extra_roots: usize,
+     equity_lead_floor: Option<f64>,
++    constrained_score_guard_choice: bool,
+ ) -> PyResult<(Option<ScoredPlacement>, Py<PyAny>, usize)> {
++    if constrained_score_guard_choice
++        && (!reject_sacrifice
++            || candidate_pool != "equity"
++            || pair_trial_extra_roots != 0
++            || trials == 0)
++    {
++        return Err(PyValueError::new_err(
++            "constrained score guard choice requires guarded equity search with trials and no extra roots",
++        ));
++    }
+     let started = Instant::now();
+     let all = generate_plays_all(board, rack_counts, cross_masks, trie);
+     if all.plays.is_empty() {
+@@ -1473,6 +1514,11 @@ pub fn search_choose_legacy(
+ 
+     let mut best = equity_top.clone();
+     let mut best_value = -1e18f64;
++    let mut root_means = if constrained_score_guard_choice {
++        Vec::with_capacity(ranked.len())
++    } else {
++        Vec::new()
++    };
+     let mut rng = rng_state;
+     let mut completed_trials = 0usize;
+     let mut interrupted = false;
+@@ -1639,6 +1685,9 @@ pub fn search_choose_legacy(
+             break;
+         }
+         let mean = total / trials as f64;
++        if constrained_score_guard_choice {
++            root_means.push(mean);
++        }
+         if index == 0 {
+             equity_value = mean;
+         }
+@@ -1653,6 +1702,14 @@ pub fn search_choose_legacy(
+         equity_top
+     } else if equity_lead_floor.is_some_and(|floor| best_value - equity_value < floor) {
+         equity_top
++    } else if constrained_score_guard_choice {
++        let scores = ranked.iter().map(|play| play.score).collect::<Vec<_>>();
++        let minimum_mean = equity_lead_floor
++            .map(|floor| equity_value + floor)
++            .unwrap_or(f64::NEG_INFINITY);
++        constrained_score_choice_index(&scores, &root_means, minimum_mean)
++            .map(|index| ranked[index].clone())
++            .unwrap_or(equity_top)
+     } else {
+         apply_score_sacrifice_guard(&best, &equity_top, reject_sacrifice)
+     };
+@@ -8384,6 +8441,7 @@ pub fn search_choose_depth2(
+                     false,
+                     0,
+                     None,
++                    false,
+                 )?;
+                 return Ok((
+                     play,
+@@ -13977,3 +14035,69 @@ mod movegen_context_reply_tests {
+         assert_eq!(guard.stats(), (1, 1));
+     }
+ }
++
++#[cfg(test)]
++mod constrained_score_choice_tests {
++    use super::constrained_score_choice_index;
++
++    #[test]
++    fn chooses_best_rollout_root_that_meets_static_score() {
++        let scores = [30, 27, 31, 29];
++        let means = [10.0, 14.0, 11.0, 12.0];
++        assert_eq!(
++            constrained_score_choice_index(&scores, &means, f64::NEG_INFINITY),
++            Some(2)
++        );
++    }
++
++    #[test]
++    fn falls_back_to_static_when_no_other_root_is_feasible() {
++        let scores = [30, 27, 28];
++        let means = [2.0, 20.0, 10.0];
++        assert_eq!(
++            constrained_score_choice_index(&scores, &means, f64::NEG_INFINITY),
++            Some(0)
++        );
++    }
++
++    #[test]
++    fn keeps_the_existing_rollout_lead_floor() {
++        let scores = [30, 31, 32];
++        let means = [10.0, 11.0, 15.0];
++        assert_eq!(constrained_score_choice_index(&scores, &means, 13.0), Some(2));
++        assert_eq!(constrained_score_choice_index(&scores, &means, 20.0), Some(0));
++        assert_eq!(
++            constrained_score_choice_index(&scores, &means, f64::NAN),
++            Some(0)
++        );
++    }
++
++    #[test]
++    fn ties_keep_the_earlier_equity_rank() {
++        let scores = [30, 32, 31, 33];
++        let means = [8.0, 11.0, 11.0, 12.0];
++        assert_eq!(
++            constrained_score_choice_index(&scores, &means, f64::NEG_INFINITY),
++            Some(3)
++        );
++        let means = [8.0, 11.0, 11.0, 10.0];
++        assert_eq!(
++            constrained_score_choice_index(&scores, &means, f64::NEG_INFINITY),
++            Some(1)
++        );
++    }
++
++    #[test]
++    fn falls_back_to_static_for_malformed_or_nonfinite_candidate_values() {
++        assert_eq!(constrained_score_choice_index(&[], &[], 0.0), None);
++        assert_eq!(constrained_score_choice_index(&[30, 31], &[1.0], 0.0), None);
++        assert_eq!(
++            constrained_score_choice_index(
++                &[30, 31],
++                &[f64::NAN, f64::INFINITY],
++                f64::NEG_INFINITY
++            ),
++            Some(0)
++        );
++    }
++}
+diff --git a/mitsake/scripts/ex043_macondo_panel.py b/mitsake/scripts/ex043_macondo_panel.py
+index 4c28da48..a8853c1a 100644
+--- a/mitsake/scripts/ex043_macondo_panel.py
++++ b/mitsake/scripts/ex043_macondo_panel.py
+@@ -235,6 +235,11 @@ def main(argv: list[str] | None = None) -> int:
+         action="store_true",
+         help="Disable the production score-sacrifice guard for a paired research comparison",
+     )
++    parser.add_argument(
++        "--search-constrained-score-guard-choice",
++        action="store_true",
++        help="Among rollout roots meeting static rank one's score, choose the highest rollout value",
++    )
+     parser.add_argument(
+         "--search-candidate-pool",
+         default=None,
+@@ -531,6 +536,7 @@ def main(argv: list[str] | None = None) -> int:
+     search_reply_eval = "max_score" if args.search_reply_eval is None else args.search_reply_eval
+     search_rollout_utility = "legacy" if args.search_rollout_utility is None else args.search_rollout_utility
+     search_reject_score_sacrifice_override = not bool(args.search_allow_score_sacrifice)
++    search_constrained_score_guard_choice = bool(args.search_constrained_score_guard_choice)
+     search_candidate_pool = "equity" if args.search_candidate_pool is None else args.search_candidate_pool
+     if args.search_recompute_equity_for_rank_comparisons and search_candidate_pool != "equity_score_union":
+         parser.error("--search-recompute-equity-for-rank-comparisons requires --search-candidate-pool equity_score_union")
+@@ -674,6 +680,7 @@ def main(argv: list[str] | None = None) -> int:
+             search_reply_eval=search_reply_eval,
+             search_rollout_utility=search_rollout_utility,
+             search_reject_score_sacrifice_override=search_reject_score_sacrifice_override,
++            search_constrained_score_guard_choice=search_constrained_score_guard_choice,
+             search_candidate_pool=search_candidate_pool,
+             search_equity_lead_floor=search_equity_lead_floor,
+             search_depth2_equity_gap_max=search_depth2_equity_gap_max,
+@@ -816,6 +823,7 @@ def main(argv: list[str] | None = None) -> int:
+     report["search_depth2_allocator"] = search_depth2_allocator
+     report["search_total_decision_deadline_ms"] = search_total_decision_deadline_ms
+     report["search_reject_score_sacrifice_override"] = search_reject_score_sacrifice_override
++    report["search_constrained_score_guard_choice"] = search_constrained_score_guard_choice
+     report["search_cached_equity_rank_keys"] = not args.search_recompute_equity_for_rank_comparisons
+     report["search_native_warmup_ms"] = search_native_warmup_ms
+     report["search_nwl23_klv2_loaded"] = search_nwl23_klv2_loaded

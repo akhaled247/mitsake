@@ -1,0 +1,75 @@
+{
+  "experiment": "M1315",
+  "status": "SCREEN_ANALYZED_AFTER_BLIND_AUDIT",
+  "clusters": 32,
+  "games_per_arm": 64,
+  "rollout_minus_static_mean_match_points": -0.015625,
+  "rollout_minus_static_match_points_ci95": [
+    -0.15625,
+    0.125
+  ],
+  "static_minus_rollout_cluster_deltas_match_points": [
+    -0.0,
+    -0.5,
+    0.5,
+    1.0,
+    -0.0,
+    -0.0,
+    -0.0,
+    -0.0,
+    -0.5,
+    -0.5,
+    0.5,
+    -0.0,
+    -0.0,
+    0.5,
+    -0.0,
+    -0.0,
+    -0.0,
+    -0.5,
+    -0.5,
+    -0.0,
+    -0.5,
+    -0.0,
+    -0.0,
+    0.5,
+    -0.5,
+    0.5,
+    -0.0,
+    0.5,
+    -0.0,
+    -0.0,
+    -0.0,
+    -1.0
+  ],
+  "static_minus_rollout_mean_spread": -3.203125,
+  "static_minus_rollout_spread_ci95": [
+    -29.515625,
+    21.703125
+  ],
+  "paired_action_states": 217,
+  "changed_actions": 52,
+  "action_change_fraction_on_exact_shared_public_states": 0.23963133640552994,
+  "arm_totals": {
+    "rollout": {
+      "search_ms": 54944.68599999998,
+      "macondo_ms": 1093824.991999999,
+      "wins": 27,
+      "draws": 0,
+      "losses": 37
+    },
+    "static": {
+      "search_ms": 49762.63099999997,
+      "macondo_ms": 1080990.4850000003,
+      "wins": 28,
+      "draws": 0,
+      "losses": 36
+    }
+  },
+  "bootstrap_resamples": 20000,
+  "bootstrap_seed": 13151001,
+  "audit_sha256": {
+    "M1315_panel_rollout": "2b3f5b1a9eb518c34ac1390c30b6500b2d60ef29ac952f269080a2071b2373f7",
+    "M1315_panel_static": "6fbe62c94242b827c0619f14c0a2beb4076b4f5c382f3fa5e24a6bcd2a9cc930"
+  }
+}

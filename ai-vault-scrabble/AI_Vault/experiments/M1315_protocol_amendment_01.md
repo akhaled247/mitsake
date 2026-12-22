@@ -1,0 +1,3 @@
+# M1315 protocol amendment 01
+
+The first registered smoke cluster, seed 20302989, completed both two-game arms and both independent outcome-blind audits passed. The smoke controller then called the M1311 helper instead of the M1315 helper; the pre-existing M1311 smoke-summary path caused a deliberate no-overwrite stop. No game outcomes were opened or analyzed. Seed 20302989 is permanently retired. The source/controller path is corrected and a fresh smoke is registered at seed **20302990**, with the same two-game-per-arm gates and no other protocol changes. Main block 20302957–20302988 remains RESERVED_NOT_INVOKED.
