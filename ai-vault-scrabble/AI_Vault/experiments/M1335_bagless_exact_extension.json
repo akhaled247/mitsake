@@ -1,0 +1,309 @@
+{
+  "experiment": "M1335",
+  "stage": "BAGLESS_EXACT_EXTENSION_COMPLETE",
+  "source_freeze": {
+    "git_head": "c09ad08629acb0659a5c11b8b4b287520cf9756c",
+    "files_sha256": {
+      "mitsake/scripts/m1335_bagless_exact_extension.py": "46732c6a4a530613ce31115c4b59d2e7478ff76307dd2e3b6bf30e74b9188814",
+      "ai-vault-scrabble/AI_Vault/experiments/M1335_bagless_exact_extension_preregistration.md": "e7e6fe0a5d74d748b34e51ddb6d16c88f735b19b1f2e99512d99c6b764cc7bad",
+      "mitsake/scrabble_engine/agents.py": "09663db02c1bb408226ed5502db0aeef2d95cdbaeed38f4a8c556e349e7e98b6",
+      "mitsake/scrabble_engine/endgame.py": "15748f8c296d1e724cbc78aab08a3105f4c03ba3f10acd112e6938a4c5b7e0d1",
+      "mitsake/scrabble_engine/game.py": "a003d5b3c5a908b54d5e2861a7a98cd5c2ca84402598538323b4108c7824721d",
+      "mitsake/scrabble_engine/native_bridge.py": "ae419a7f79a079280b9dc112826a1d1a372bf26c267de3251c3b7b491167d0fe",
+      "mitsake/scrabble_native/src/lib.rs": "5e47e3e2c459819ae5327587a7e1116067b1b45af79f19622f114fb5d0f69b8b",
+      "mitsake/scrabble_native/src/endgame.rs": "020d05d576517f9cba5679cdc80304271f60d7dca22a0866352443fabddb68cd",
+      "mitsake/scrabble_native/src/search.rs": "2de4c72a644fda06a64d1ce142a0f4847a9bffb11ded5d7422ae75735aaed509",
+      "mitsake/lexicons/nwl23.txt": "fe303b9bee29cfe56415913e8c16bdc7c457631297bb1b74d242b16461dd540b",
+      "mitsake/.venv/Lib/site-packages/scrabble_native/__init__.py": "b9fe3702d508f4551ff983392c5d74e5e56395e80146a298f8a1a149d9f2038b"
+    },
+    "development_seed_range": [
+      13350001,
+      13350032
+    ],
+    "decision_ms": 2000.0,
+    "value_solver_budget_ms": 10000
+  },
+  "roots": 32,
+  "selected_roots": 8,
+  "value_complete_roots": 0,
+  "changed_actions": 5,
+  "candidate_exact_completed_roots": 5,
+  "candidate_exact_completion_fraction": 0.625,
+  "mean_control_decision_ms": 9.80327499564737,
+  "mean_candidate_decision_ms": 1082.469975022832,
+  "mean_terminal_spread_delta": null,
+  "candidate_minus_control_mp": null,
+  "cluster_bootstrap_95": [
+    null,
+    null
+  ],
+  "candidate_only_win_tie_control_only_win": [
+    0,
+    0,
+    0
+  ],
+  "activation_passed": false,
+  "value_gate_passed": false,
+  "gate_passed": false,
+  "value_solver_budget_ms": 10000,
+  "elapsed_seconds": 12.91587380017154,
+  "hidden_information_persisted": false,
+  "root_records": [
+    {
+      "root_id": "51a00f44cd93e367ab27f602",
+      "complete": false
+    },
+    {
+      "root_id": "32d2782c56f85d261b407cc6",
+      "complete": false
+    },
+    {
+      "root_id": "5150b0175810a81871d7f31b",
+      "complete": true,
+      "changed": true,
+      "control": {
+        "elapsed_ms": 11.28840004093945,
+        "exact_solves": 0,
+        "exact_fallback": false,
+        "exact_nodes": 0,
+        "exact_ms": 0.0
+      },
+      "candidate": {
+        "elapsed_ms": 922.6907999254763,
+        "exact_solves": 1,
+        "exact_fallback": false,
+        "exact_nodes": 6371,
+        "exact_ms": 917.5897
+      },
+      "candidate_exact_completed": true
+    },
+    {
+      "root_id": "b2bbfd334fc5b881c2abfa23",
+      "complete": true,
+      "changed": true,
+      "control": {
+        "elapsed_ms": 11.415099957957864,
+        "exact_solves": 0,
+        "exact_fallback": false,
+        "exact_nodes": 0,
+        "exact_ms": 0.0
+      },
+      "candidate": {
+        "elapsed_ms": 1649.2159001063555,
+        "exact_solves": 1,
+        "exact_fallback": false,
+        "exact_nodes": 12574,
+        "exact_ms": 1638.7575000000002
+      },
+      "candidate_exact_completed": true
+    },
+    {
+      "root_id": "0a64c0f1bf47794deca01538",
+      "complete": false
+    },
+    {
+      "root_id": "eb86acab7fb7ec68693b2ab2",
+      "complete": false
+    },
+    {
+      "root_id": "187db69fb2de7f0a87c9fa7f",
+      "complete": false
+    },
+    {
+      "root_id": "8ced091304d7a286922bfc58",
+      "complete": true,
+      "changed": true,
+      "control": {
+        "elapsed_ms": 12.277999892830849,
+        "exact_solves": 0,
+        "exact_fallback": false,
+        "exact_nodes": 0,
+        "exact_ms": 0.0
+      },
+      "candidate": {
+        "elapsed_ms": 1987.374700140208,
+        "exact_solves": 0,
+        "exact_fallback": true,
+        "exact_nodes": 14893,
+        "exact_ms": 1979.0674
+      },
+      "candidate_exact_completed": false
+    },
+    {
+      "root_id": "2c2d4276bc61853d0a998b42",
+      "complete": false
+    },
+    {
+      "root_id": "4a26a640f1d050a843d41a60",
+      "complete": true,
+      "changed": false,
+      "control": {
+        "elapsed_ms": 7.720499997958541,
+        "exact_solves": 0,
+        "exact_fallback": false,
+        "exact_nodes": 0,
+        "exact_ms": 0.0
+      },
+      "candidate": {
+        "elapsed_ms": 52.98469983972609,
+        "exact_solves": 1,
+        "exact_fallback": false,
+        "exact_nodes": 445,
+        "exact_ms": 51.9299
+      },
+      "candidate_exact_completed": true
+    },
+    {
+      "root_id": "7c0687adbffd13ce64b821da",
+      "complete": false
+    },
+    {
+      "root_id": "043c4f529a1105a162cdcc9d",
+      "complete": false
+    },
+    {
+      "root_id": "c4960e515474d671a2bdc1f8",
+      "complete": false
+    },
+    {
+      "root_id": "02dca7720bcb30ae199f09a6",
+      "complete": false
+    },
+    {
+      "root_id": "130e6280ebd575012bfe1da6",
+      "complete": true,
+      "changed": true,
+      "control": {
+        "elapsed_ms": 10.12969994917512,
+        "exact_solves": 0,
+        "exact_fallback": false,
+        "exact_nodes": 0,
+        "exact_ms": 0.0
+      },
+      "candidate": {
+        "elapsed_ms": 24.804099928587675,
+        "exact_solves": 1,
+        "exact_fallback": false,
+        "exact_nodes": 141,
+        "exact_ms": 24.040300000000002
+      },
+      "candidate_exact_completed": true
+    },
+    {
+      "root_id": "0fb5218b4602752c1fe4ae74",
+      "complete": false
+    },
+    {
+      "root_id": "ec7818fb4f14fb9d4bf8e7d2",
+      "complete": false
+    },
+    {
+      "root_id": "d8a2798585a555409c7f1ef8",
+      "complete": false
+    },
+    {
+      "root_id": "9fb4aecf6e0b4ce4c2a9e12e",
+      "complete": true,
+      "changed": false,
+      "control": {
+        "elapsed_ms": 7.638100069016218,
+        "exact_solves": 0,
+        "exact_fallback": false,
+        "exact_nodes": 0,
+        "exact_ms": 0.0
+      },
+      "candidate": {
+        "elapsed_ms": 1984.8527000285685,
+        "exact_solves": 0,
+        "exact_fallback": true,
+        "exact_nodes": 11479,
+        "exact_ms": 1979.0432
+      },
+      "candidate_exact_completed": false
+    },
+    {
+      "root_id": "49e0570a85d568813e92137c",
+      "complete": false
+    },
+    {
+      "root_id": "a0eeb1116d3e72c29709faa1",
+      "complete": false
+    },
+    {
+      "root_id": "a18d07a2dcd0e890a95935c2",
+      "complete": false
+    },
+    {
+      "root_id": "e8c62377b0b50de8d9541374",
+      "complete": false
+    },
+    {
+      "root_id": "03c8da1aa711fcaf8e5277e4",
+      "complete": false
+    },
+    {
+      "root_id": "e9f57f5af0d05d5e88adb408",
+      "complete": true,
+      "changed": false,
+      "control": {
+        "elapsed_ms": 8.467300096526742,
+        "exact_solves": 0,
+        "exact_fallback": false,
+        "exact_nodes": 0,
+        "exact_ms": 0.0
+      },
+      "candidate": {
+        "elapsed_ms": 52.411000011488795,
+        "exact_solves": 1,
+        "exact_fallback": false,
+        "exact_nodes": 342,
+        "exact_ms": 51.5131
+      },
+      "candidate_exact_completed": true
+    },
+    {
+      "root_id": "5f0c09b78e659176cb307091",
+      "complete": false
+    },
+    {
+      "root_id": "0a6543746fbd0048cf538893",
+      "complete": false
+    },
+    {
+      "root_id": "797ad4f3fb5514f90c522628",
+      "complete": true,
+      "changed": true,
+      "control": {
+        "elapsed_ms": 9.489099960774183,
+        "exact_solves": 0,
+        "exact_fallback": false,
+        "exact_nodes": 0,
+        "exact_ms": 0.0
+      },
+      "candidate": {
+        "elapsed_ms": 1985.4259002022445,
+        "exact_solves": 0,
+        "exact_fallback": true,
+        "exact_nodes": 13705,
+        "exact_ms": 1979.0949
+      },
+      "candidate_exact_completed": false
+    },
+    {
+      "root_id": "8c178197aeeb6e919c6462dd",
+      "complete": false
+    },
+    {
+      "root_id": "90d65cbe0e4052062b9877f0",
+      "complete": false
+    },
+    {
+      "root_id": "19cd8e97f208d160125169d5",
+      "complete": false
+    },
+    {
+      "root_id": "d9f3a4c1438bdbeaf99d885f",
+      "complete": false
+    }
+  ]
+}
