@@ -14,7 +14,12 @@ M1284 CLOSED / PAIRING HURT ON THIS MACONDO PANEL: Both 80-game arms passed inde
 
 M1285 CLOSED / MULTI-FIDELITY CORRECTION REJECTED: On 12 unique public clusters, mean D1/D2 action-gap correlation was 0.706, but at equal measured cost pure D2 regret was 1.455 vs 2.709 for fixed-beta paired correction; pure-D2-minus-correction delta -1.254 points (95% cluster CI [-1.782,-0.757]); action-gap error variance 37.00 vs 88.93. Independent replay verified all 768 replicates. No engine change. Evidence: M1285_multifidelity_gap_feasibility_closeout.md.
 
-Next: use the now-audited M1284 terminal games and turn traces to localize recurring loss decisions, then test a distinct root-cause mechanism on development data. Preserve Macondo adoption gates and game-total clock accounting.
+M1286 CLOSED / NO GENERAL ERROR ASSOCIATION: On 12 M1284 control clusters balanced by phase and W/L, loss-minus-win actual-root D2-reference regret was +0.810 points (95% stratified cluster CI [-4.154,+5.581]); D1-best regret +2.421 [-0.933,+5.682]; four-world sampling regret -0.217 [-0.609,+0.173]. A single late loss had a +15.03 outside-equity-six D2 proxy candidate. Audit passed 768 schedules; hidden tiles excluded. Evidence: M1286_audited_game_loss_decision_diagnostic_closeout.md.
+
+M1287 CLOSED / RARE LATE OMISSION REPLICATED: In 16 disjoint late views (8W/8L), D2 union-best was outside equity-six once, in a loss, with +4.45 proxy points; none in wins. Mean omission delta 0.278; loss-minus-win +0.556 (95% CI [0.000,+1.669]). Combined with M1286: 2/20 late views, both losses, 0/10 wins. A bounded late-only candidate-admission prototype is justified; no production or strength inference. Evidence: M1287_late_root_omission_replication_closeout.md.
+
+Next: implement an opt-in late-only root replacement under a fixed six-root/four-trial work budget, then compare on fresh public positions with independent hidden-world samples. Require a serious-opponent panel before any default change.
+
 
 
 M1242 FROZEN BASELINE REPLAY COMPLETE / GATE UNRESOLVED: Frozen HEAD full suite 1,683 passed, 15 skipped, 8 failed in 1,256.54 s. Candidate run 1,978 passed, 22 skipped, 7 failed; test inventories and failure sets differ. The baseline exception is not established; M1242 remains uncommitted. Evidence `experiments/M1242_frozen_baseline_replay_20261220.json`.
