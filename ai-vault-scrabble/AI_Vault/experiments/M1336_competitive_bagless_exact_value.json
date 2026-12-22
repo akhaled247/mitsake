@@ -1,0 +1,461 @@
+{
+  "experiment": "M1336",
+  "source_freeze": {
+    "git_head": "d15f5940d325cf7e5bf4910c39a8456a86719692",
+    "files_sha256": {
+      "mitsake/scripts/m1336_competitive_bagless_exact_value.py": "880f006984dece099320850ea1411165d2a950b3cb9b24f06c792565e398e88b",
+      "ai-vault-scrabble/AI_Vault/experiments/M1336_competitive_bagless_exact_value_preregistration.md": "193f6ecd12a197ddce48729d537ebcbc1eaf549f5ae1b409e664e4f1fdc047ca",
+      "ai-vault-scrabble/AI_Vault/experiments/M1331_main_control_turns.jsonl": "0923ad2d9fba27cb65038e5013a0ebbb404a3fcf88c1c76a4825605b6b16d4b3",
+      "ai-vault-scrabble/AI_Vault/experiments/M1331_main_control_audit.json": "7de898ad12d1f24f0244147966500c02abc12bdf4ac2d5c3d62049b51342fc3d",
+      "ai-vault-scrabble/AI_Vault/experiments/M1332_source_roots.json": "24523296418eb014e6dd33a48bdd9a56c5ab6f4222b32c1db61eff86c3df5dac",
+      "mitsake/scrabble_engine/agents.py": "09663db02c1bb408226ed5502db0aeef2d95cdbaeed38f4a8c556e349e7e98b6",
+      "mitsake/scrabble_engine/endgame.py": "15748f8c296d1e724cbc78aab08a3105f4c03ba3f10acd112e6938a4c5b7e0d1",
+      "mitsake/scrabble_engine/game.py": "a003d5b3c5a908b54d5e2861a7a98cd5c2ca84402598538323b4108c7824721d",
+      "mitsake/scrabble_engine/m692_public_data.py": "cdd1785089e26cd8bdaf9d0baf940fffd5d874149d4733fb11d498a0cd78d0d5",
+      "mitsake/scrabble_engine/native_bridge.py": "ae419a7f79a079280b9dc112826a1d1a372bf26c267de3251c3b7b491167d0fe",
+      "mitsake/scrabble_native/src/lib.rs": "5e47e3e2c459819ae5327587a7e1116067b1b45af79f19622f114fb5d0f69b8b",
+      "mitsake/scrabble_native/src/endgame.rs": "020d05d576517f9cba5679cdc80304271f60d7dca22a0866352443fabddb68cd",
+      "mitsake/scrabble_native/src/search.rs": "2de4c72a644fda06a64d1ce142a0f4847a9bffb11ded5d7422ae75735aaed509",
+      "mitsake/lexicons/nwl23.txt": "fe303b9bee29cfe56415913e8c16bdc7c457631297bb1b74d242b16461dd540b",
+      "mitsake/.venv/Lib/site-packages/scrabble_native/__init__.py": "b9fe3702d508f4551ff983392c5d74e5e56395e80146a298f8a1a149d9f2038b"
+    },
+    "decision_ms": 2000.0,
+    "value_solver_budget_ms": 10000
+  },
+  "selected_roots": 20,
+  "eligible_public_states": 27,
+  "source_clusters": 20,
+  "m1332_roots_excluded": 120,
+  "candidate_exact_completed": 7,
+  "changed_actions": 14,
+  "activation_passed": false,
+  "value_complete_roots": 0,
+  "mean_candidate_minus_control_mp": null,
+  "cluster_bootstrap_95": [
+    null,
+    null
+  ],
+  "candidate_vs_control_wdl_matrix": {
+    "W": {
+      "W": 0,
+      "D": 0,
+      "L": 0
+    },
+    "D": {
+      "W": 0,
+      "D": 0,
+      "L": 0
+    },
+    "L": {
+      "W": 0,
+      "D": 0,
+      "L": 0
+    }
+  },
+  "mean_terminal_spread_delta": null,
+  "gate_passed": false,
+  "strength_inference": false,
+  "hidden_information_persisted": false,
+  "root_records": [
+    {
+      "root_id": "e696e58dc852fb5d9d7cd3b3",
+      "seed_cluster": 20303012,
+      "rack_total": 8,
+      "changed": false,
+      "control": {
+        "elapsed_ms": 949.2750000208616,
+        "exact_completed": false,
+        "exact_fallback": false,
+        "exact_nodes": 0,
+        "exact_ms": 0.0
+      },
+      "candidate": {
+        "elapsed_ms": 1993.6110000126064,
+        "exact_completed": false,
+        "exact_fallback": true,
+        "exact_nodes": 31697,
+        "exact_ms": 1979.1809
+      }
+    },
+    {
+      "root_id": "27593066221d8b7a1db91e1c",
+      "seed_cluster": 20303019,
+      "rack_total": 8,
+      "changed": false,
+      "control": {
+        "elapsed_ms": 10.913100093603134,
+        "exact_completed": false,
+        "exact_fallback": false,
+        "exact_nodes": 0,
+        "exact_ms": 0.0
+      },
+      "candidate": {
+        "elapsed_ms": 60.537299839779735,
+        "exact_completed": true,
+        "exact_fallback": false,
+        "exact_nodes": 366,
+        "exact_ms": 58.8311
+      }
+    },
+    {
+      "root_id": "2552f09627d34e3d77024b1b",
+      "seed_cluster": 20303020,
+      "rack_total": 7,
+      "changed": true,
+      "control": {
+        "elapsed_ms": 8.884300012141466,
+        "exact_completed": false,
+        "exact_fallback": false,
+        "exact_nodes": 0,
+        "exact_ms": 0.0
+      },
+      "candidate": {
+        "elapsed_ms": 1987.302799941972,
+        "exact_completed": false,
+        "exact_fallback": true,
+        "exact_nodes": 14103,
+        "exact_ms": 1979.0448000000001
+      }
+    },
+    {
+      "root_id": "ca71b0b40aed7f939ef31494",
+      "seed_cluster": 20303021,
+      "rack_total": 7,
+      "changed": true,
+      "control": {
+        "elapsed_ms": 6.814600201323628,
+        "exact_completed": false,
+        "exact_fallback": false,
+        "exact_nodes": 0,
+        "exact_ms": 0.0
+      },
+      "candidate": {
+        "elapsed_ms": 916.3975999690592,
+        "exact_completed": true,
+        "exact_fallback": false,
+        "exact_nodes": 8188,
+        "exact_ms": 910.32
+      }
+    },
+    {
+      "root_id": "e993f040ad0e1d35c988fecc",
+      "seed_cluster": 20303022,
+      "rack_total": 8,
+      "changed": true,
+      "control": {
+        "elapsed_ms": 17.66370004042983,
+        "exact_completed": false,
+        "exact_fallback": false,
+        "exact_nodes": 0,
+        "exact_ms": 0.0
+      },
+      "candidate": {
+        "elapsed_ms": 1988.7439999729395,
+        "exact_completed": false,
+        "exact_fallback": true,
+        "exact_nodes": 15368,
+        "exact_ms": 1979.2952000000002
+      }
+    },
+    {
+      "root_id": "db54a7cf333855049cf83f97",
+      "seed_cluster": 20303027,
+      "rack_total": 7,
+      "changed": true,
+      "control": {
+        "elapsed_ms": 27.491699904203415,
+        "exact_completed": false,
+        "exact_fallback": false,
+        "exact_nodes": 0,
+        "exact_ms": 0.0
+      },
+      "candidate": {
+        "elapsed_ms": 845.5735000316054,
+        "exact_completed": true,
+        "exact_fallback": false,
+        "exact_nodes": 4035,
+        "exact_ms": 839.8715
+      }
+    },
+    {
+      "root_id": "65fdd985506d777438495da3",
+      "seed_cluster": 20303028,
+      "rack_total": 7,
+      "changed": true,
+      "control": {
+        "elapsed_ms": 11.046000057831407,
+        "exact_completed": false,
+        "exact_fallback": false,
+        "exact_nodes": 0,
+        "exact_ms": 0.0
+      },
+      "candidate": {
+        "elapsed_ms": 1992.1726000029594,
+        "exact_completed": false,
+        "exact_fallback": true,
+        "exact_nodes": 14734,
+        "exact_ms": 1979.047
+      }
+    },
+    {
+      "root_id": "0e3549b1e42dc7e3513cd963",
+      "seed_cluster": 20303030,
+      "rack_total": 8,
+      "changed": true,
+      "control": {
+        "elapsed_ms": 38.09969988651574,
+        "exact_completed": false,
+        "exact_fallback": false,
+        "exact_nodes": 0,
+        "exact_ms": 0.0
+      },
+      "candidate": {
+        "elapsed_ms": 1799.9980000313371,
+        "exact_completed": true,
+        "exact_fallback": false,
+        "exact_nodes": 7464,
+        "exact_ms": 1795.1540000000002
+      }
+    },
+    {
+      "root_id": "72b255c6178ff9a7da755b22",
+      "seed_cluster": 20303031,
+      "rack_total": 8,
+      "changed": true,
+      "control": {
+        "elapsed_ms": 21.40039997175336,
+        "exact_completed": false,
+        "exact_fallback": false,
+        "exact_nodes": 0,
+        "exact_ms": 0.0
+      },
+      "candidate": {
+        "elapsed_ms": 1985.3485999628901,
+        "exact_completed": false,
+        "exact_fallback": true,
+        "exact_nodes": 15359,
+        "exact_ms": 1979.1137
+      }
+    },
+    {
+      "root_id": "80b5f22e924e96adb540f1c0",
+      "seed_cluster": 20303032,
+      "rack_total": 8,
+      "changed": false,
+      "control": {
+        "elapsed_ms": 9.985900018364191,
+        "exact_completed": false,
+        "exact_fallback": false,
+        "exact_nodes": 0,
+        "exact_ms": 0.0
+      },
+      "candidate": {
+        "elapsed_ms": 1988.896100083366,
+        "exact_completed": false,
+        "exact_fallback": true,
+        "exact_nodes": 15577,
+        "exact_ms": 1979.1135
+      }
+    },
+    {
+      "root_id": "8ad1c6a6fa1b8d5387c8835f",
+      "seed_cluster": 20303033,
+      "rack_total": 7,
+      "changed": true,
+      "control": {
+        "elapsed_ms": 11.15909987129271,
+        "exact_completed": false,
+        "exact_fallback": false,
+        "exact_nodes": 0,
+        "exact_ms": 0.0
+      },
+      "candidate": {
+        "elapsed_ms": 1983.5717999376357,
+        "exact_completed": false,
+        "exact_fallback": true,
+        "exact_nodes": 9332,
+        "exact_ms": 1979.1244
+      }
+    },
+    {
+      "root_id": "59ef6bd6e8fd89151e48bf7d",
+      "seed_cluster": 20303035,
+      "rack_total": 7,
+      "changed": true,
+      "control": {
+        "elapsed_ms": 9.42920008674264,
+        "exact_completed": false,
+        "exact_fallback": false,
+        "exact_nodes": 0,
+        "exact_ms": 0.0
+      },
+      "candidate": {
+        "elapsed_ms": 1988.8394000008702,
+        "exact_completed": false,
+        "exact_fallback": true,
+        "exact_nodes": 14417,
+        "exact_ms": 1979.063
+      }
+    },
+    {
+      "root_id": "9a1fe62d5315e03d28e8f4f8",
+      "seed_cluster": 20303036,
+      "rack_total": 8,
+      "changed": true,
+      "control": {
+        "elapsed_ms": 13.47039989195764,
+        "exact_completed": false,
+        "exact_fallback": false,
+        "exact_nodes": 0,
+        "exact_ms": 0.0
+      },
+      "candidate": {
+        "elapsed_ms": 1984.6371000166982,
+        "exact_completed": false,
+        "exact_fallback": true,
+        "exact_nodes": 14394,
+        "exact_ms": 1979.1368
+      }
+    },
+    {
+      "root_id": "aed00fd8ed509025196da236",
+      "seed_cluster": 20303037,
+      "rack_total": 8,
+      "changed": true,
+      "control": {
+        "elapsed_ms": 6.841100053861737,
+        "exact_completed": false,
+        "exact_fallback": false,
+        "exact_nodes": 0,
+        "exact_ms": 0.0
+      },
+      "candidate": {
+        "elapsed_ms": 1990.268599940464,
+        "exact_completed": false,
+        "exact_fallback": true,
+        "exact_nodes": 17494,
+        "exact_ms": 1979.0435
+      }
+    },
+    {
+      "root_id": "7f90892ee046d62887c1b335",
+      "seed_cluster": 20303039,
+      "rack_total": 7,
+      "changed": true,
+      "control": {
+        "elapsed_ms": 15.562999993562698,
+        "exact_completed": false,
+        "exact_fallback": false,
+        "exact_nodes": 0,
+        "exact_ms": 0.0
+      },
+      "candidate": {
+        "elapsed_ms": 1989.5093000959605,
+        "exact_completed": false,
+        "exact_fallback": true,
+        "exact_nodes": 9822,
+        "exact_ms": 1979.0682
+      }
+    },
+    {
+      "root_id": "67e96cfc39f0510835757cfb",
+      "seed_cluster": 20303040,
+      "rack_total": 8,
+      "changed": true,
+      "control": {
+        "elapsed_ms": 12.03380012884736,
+        "exact_completed": false,
+        "exact_fallback": false,
+        "exact_nodes": 0,
+        "exact_ms": 0.0
+      },
+      "candidate": {
+        "elapsed_ms": 830.5879000108689,
+        "exact_completed": true,
+        "exact_fallback": false,
+        "exact_nodes": 5560,
+        "exact_ms": 826.5359
+      }
+    },
+    {
+      "root_id": "37d04e66d8f7442ba83504b9",
+      "seed_cluster": 20303041,
+      "rack_total": 7,
+      "changed": true,
+      "control": {
+        "elapsed_ms": 8.44789994880557,
+        "exact_completed": false,
+        "exact_fallback": false,
+        "exact_nodes": 0,
+        "exact_ms": 0.0
+      },
+      "candidate": {
+        "elapsed_ms": 1990.0227999314666,
+        "exact_completed": false,
+        "exact_fallback": true,
+        "exact_nodes": 15992,
+        "exact_ms": 1979.2052
+      }
+    },
+    {
+      "root_id": "ed97f7193d662ec87c77be10",
+      "seed_cluster": 20303043,
+      "rack_total": 7,
+      "changed": false,
+      "control": {
+        "elapsed_ms": 12.903700117021799,
+        "exact_completed": false,
+        "exact_fallback": false,
+        "exact_nodes": 0,
+        "exact_ms": 0.0
+      },
+      "candidate": {
+        "elapsed_ms": 1989.8711000569165,
+        "exact_completed": false,
+        "exact_fallback": true,
+        "exact_nodes": 12336,
+        "exact_ms": 1979.1525000000001
+      }
+    },
+    {
+      "root_id": "b27ce7ca88a542b66e6e8e9b",
+      "seed_cluster": 20303044,
+      "rack_total": 8,
+      "changed": false,
+      "control": {
+        "elapsed_ms": 8.404700085520744,
+        "exact_completed": false,
+        "exact_fallback": false,
+        "exact_nodes": 0,
+        "exact_ms": 0.0
+      },
+      "candidate": {
+        "elapsed_ms": 27.816900052130222,
+        "exact_completed": true,
+        "exact_fallback": false,
+        "exact_nodes": 118,
+        "exact_ms": 26.4026
+      }
+    },
+    {
+      "root_id": "45fc6564c56833d8178dc4a5",
+      "seed_cluster": 20303048,
+      "rack_total": 8,
+      "changed": false,
+      "control": {
+        "elapsed_ms": 3.315200097858906,
+        "exact_completed": false,
+        "exact_fallback": false,
+        "exact_nodes": 0,
+        "exact_ms": 0.0
+      },
+      "candidate": {
+        "elapsed_ms": 1.2361998669803143,
+        "exact_completed": true,
+        "exact_fallback": false,
+        "exact_nodes": 0,
+        "exact_ms": 0.40190000000000003
+      }
+    }
+  ]
+}
