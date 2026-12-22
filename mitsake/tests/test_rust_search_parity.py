@@ -52,3 +52,22 @@ def test_search_matches_python_opening(monkeypatch):
     rust_move = _agent().choose(view)
     assert py_move.placement_key() == rust_move.placement_key()
 
+
+def test_native_search_exposes_complete_per_root_means_without_changing_choice(monkeypatch):
+    game_rack = [Tile("A"), Tile("T"), Tile("E"), Tile("S"), Tile("R"), Tile("I"), Tile("N")]
+    view = _view(Board(), game_rack)
+    monkeypatch.setenv("SCRABBLE_ENGINE", "rust")
+    agent = _agent()
+    chosen = agent.choose(view)
+    estimates = agent.last_native_rollout_candidate_estimates
+    assert chosen is not None
+    assert 1 <= len(estimates) <= 6
+    assert all(isinstance(score, int) and mean == mean for score, mean in estimates)
+    assert agent.last_native_rollout_selected_index in range(len(estimates))
+    scores = [score for score, _ in estimates]
+    means = [mean for _, mean in estimates]
+    native_index = __import__("scrabble_native").constrained_score_guard_index(scores, means)
+    from scrabble_engine.agents import _constrained_rollout_choice_index
+
+    assert native_index == _constrained_rollout_choice_index(scores, means)
+

@@ -1451,11 +1451,17 @@ pub fn search_choose_legacy(
     pair_trial_samples: bool,
     pair_trial_extra_roots: usize,
     equity_lead_floor: Option<f64>,
-) -> PyResult<(Option<ScoredPlacement>, Py<PyAny>, usize)> {
+) -> PyResult<(
+    Option<ScoredPlacement>,
+    Py<PyAny>,
+    usize,
+    Vec<(i32, f64)>,
+    Option<usize>,
+)> {
     let started = Instant::now();
     let all = generate_plays_all(board, rack_counts, cross_masks, trie);
     if all.plays.is_empty() {
-        return Ok((None, rng_state, 0));
+        return Ok((None, rng_state, 0, Vec::new(), None));
     }
     let ranked = rank_search_candidates(board, rack_counts, all.plays, candidates, candidate_pool)
         .map_err(PyValueError::new_err)?;
@@ -1539,7 +1545,7 @@ pub fn search_choose_legacy(
         }
 
         if interrupted || root_rows.len() != ranked.len() {
-            return Ok((Some(equity_top), rng, completed_trials));
+            return Ok((Some(equity_top), rng, completed_trials, Vec::new(), Some(0)));
         }
 
         let mut order: Vec<usize> = (0..root_rows.len()).collect();
@@ -1567,9 +1573,17 @@ pub fn search_choose_legacy(
             }
         }
         if interrupted {
-            return Ok((Some(equity_top), rng, completed_trials));
+            return Ok((Some(equity_top), rng, completed_trials, Vec::new(), Some(0)));
         }
 
+        let candidate_estimates: Vec<(i32, f64)> = root_rows
+            .iter()
+            .enumerate()
+            .map(|(index, (play, _, _, total))| {
+                let sample_count = trials + if refined[index] { 1 } else { 0 };
+                (play.score, total / sample_count as f64)
+            })
+            .collect();
         let mut best = equity_top.clone();
         let mut best_value = f64::NEG_INFINITY;
         let mut equity_value = f64::NEG_INFINITY;
@@ -1591,11 +1605,21 @@ pub fn search_choose_legacy(
         } else {
             apply_score_sacrifice_guard(&best, &equity_top, reject_sacrifice)
         };
+        let selected_index = ranked
+            .iter()
+            .position(|play| play.placements == chosen.placements);
         let _ = seed;
-        return Ok((Some(chosen), rng, completed_trials));
+        return Ok((
+            Some(chosen),
+            rng,
+            completed_trials,
+            candidate_estimates,
+            selected_index,
+        ));
     }
 
     let mut equity_value = f64::NEG_INFINITY;
+    let mut candidate_estimates = Vec::with_capacity(ranked.len());
     for (index, play) in ranked.iter().enumerate() {
         if interrupted {
             break;
@@ -1639,6 +1663,7 @@ pub fn search_choose_legacy(
             break;
         }
         let mean = total / trials as f64;
+        candidate_estimates.push((play.score, mean));
         if index == 0 {
             equity_value = mean;
         }
@@ -1657,7 +1682,45 @@ pub fn search_choose_legacy(
         apply_score_sacrifice_guard(&best, &equity_top, reject_sacrifice)
     };
     let _ = seed;
-    Ok((Some(chosen), rng, completed_trials))
+    if interrupted {
+        candidate_estimates.clear();
+    }
+    let selected_index = ranked
+        .iter()
+        .position(|play| play.placements == chosen.placements);
+    Ok((
+        Some(chosen),
+        rng,
+        completed_trials,
+        candidate_estimates,
+        selected_index,
+    ))
+}
+
+/// Select the highest-estimate root that meets static rank one's score floor.
+/// Ties preserve candidate order; an unmet equity lead floor returns rank one.
+pub fn constrained_score_guard_index(
+    scores: &[i32],
+    means: &[f64],
+    lead_floor: Option<f64>,
+) -> Option<usize> {
+    if scores.is_empty() || scores.len() != means.len() || !means[0].is_finite() {
+        return None;
+    }
+    let mut best = 0usize;
+    for index in 1..scores.len() {
+        if scores[index] >= scores[0]
+            && means[index].is_finite()
+            && means[index] > means[best]
+        {
+            best = index;
+        }
+    }
+    if lead_floor.is_some_and(|floor| means[best] - means[0] < floor) {
+        Some(0)
+    } else {
+        Some(best)
+    }
 }
 
 fn cap_reached(start: Instant, cap_ms: f64) -> bool {
@@ -8366,7 +8429,7 @@ pub fn search_choose_depth2(
             let top_eq = crate::evaluate::equity(board, rack_counts, &ranked[0]);
             let second_eq = crate::evaluate::equity(board, rack_counts, &ranked[1]);
             if top_eq - second_eq > gap_max {
-                let (play, new_rng, _) = search_choose_legacy(
+                let (play, new_rng, _, _, _) = search_choose_legacy(
                     py,
                     board,
                     rack_counts,

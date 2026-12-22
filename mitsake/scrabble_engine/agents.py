@@ -3481,6 +3481,24 @@ def _apply_score_sacrifice_guard(chosen: Move, equity_top: Move, enabled: bool) 
     return chosen
 
 
+def _constrained_rollout_choice_index(
+    scores: list[int] | tuple[int, ...],
+    means: list[float] | tuple[float, ...],
+    lead_floor: float | None = None,
+) -> int | None:
+    """Best ranked rollout estimate satisfying static rank one's score floor."""
+    if not scores or len(scores) != len(means) or not math.isfinite(float(means[0])):
+        return None
+    best = 0
+    for index in range(1, len(scores)):
+        if scores[index] >= scores[0] and math.isfinite(float(means[index])):
+            if means[index] > means[best]:
+                best = index
+    if lead_floor is not None and means[best] - means[0] < lead_floor:
+        return 0
+    return best
+
+
 def flip_index(means: list[float], equity_index: int = 0) -> int:
     """Rollout winner only when its mean strictly beats equity rank 1."""
     best = max(range(len(means)), key=lambda index: (means[index], -index))

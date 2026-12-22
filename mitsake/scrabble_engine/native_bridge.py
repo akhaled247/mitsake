@@ -919,7 +919,7 @@ def native_search_choose(
             elapsed_ms,
             agent.search_decision_deadline_reserve_ms,
         )
-    packed, new_rng, completed_trials = scrabble_native.search_choose(
+    packed, new_rng, completed_trials, candidate_estimates, selected_index = scrabble_native.search_choose(
         pack_board_cells(view.board),
         _rack_counts(view.rack),
         pack_cross_masks(view.board, view.lexicon),
@@ -937,6 +937,8 @@ def native_search_choose(
         equity_lead_floor=agent.equity_lead_floor,
     )
     elapsed = time.perf_counter() - started
+    agent.last_native_rollout_candidate_estimates = candidate_estimates
+    agent.last_native_rollout_selected_index = selected_index
     agent.rng.setstate(_normalize_rng_state(new_rng))
     if stats is not None:
         stats.root_generations += 1

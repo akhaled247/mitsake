@@ -47,7 +47,8 @@ def test_pair_trial_depth1_reaches_lightweight_native_search(monkeypatch):
 
     def capture(*args, **kwargs):
         result = original(*args, **kwargs)
-        observed.append({"paired": kwargs.get("pair_trial_samples"), "completed": result[2]})
+        observed.append({"paired": kwargs.get("pair_trial_samples"), "completed": result[2],
+                         "estimates": len(result[3]), "selected": result[4]})
         return result
 
     monkeypatch.setattr(scrabble_native, "search_choose", capture)
@@ -56,7 +57,11 @@ def test_pair_trial_depth1_reaches_lightweight_native_search(monkeypatch):
     move = agent.choose(view)
 
     assert agent._rust_rollout_eligible()
-    assert observed == [{"paired": True, "completed": 8}]
+    assert len(observed) == 1
+    assert observed[0]["paired"] is True
+    assert observed[0]["completed"] == 8
+    assert observed[0]["estimates"] == 4
+    assert 0 <= observed[0]["selected"] < 4
     assert move is not None
     assert move.placement_key() in {candidate.placement_key() for candidate in generate_plays(view.board, view.rack, view.lexicon)}
     assert agent.last_stats is not None

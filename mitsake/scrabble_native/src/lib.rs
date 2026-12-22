@@ -3773,6 +3773,8 @@ fn search_choose(
     )>,
     Py<PyAny>,
     usize,
+    Vec<(i32, f64)>,
+    Option<usize>,
 )> {
     if candidates == 0 {
         return Err(PyValueError::new_err("candidates must be at least 1"));
@@ -3789,7 +3791,7 @@ fn search_choose(
     let trie = trie_guard
         .as_ref()
         .ok_or_else(|| PyValueError::new_err("call init_trie first"))?;
-    let (play, new_rng, completed_trials) = search::search_choose_legacy(
+    let (play, new_rng, completed_trials, candidate_estimates, selected_index) = search::search_choose_legacy(
         py,
         &board_arr,
         &rack,
@@ -3808,7 +3810,23 @@ fn search_choose(
         pair_trial_extra_roots,
         equity_lead_floor,
     )?;
-    Ok((play.map(|p| scored_to_tuple(&p)), new_rng, completed_trials))
+    Ok((
+        play.map(|p| scored_to_tuple(&p)),
+        new_rng,
+        completed_trials,
+        candidate_estimates,
+        selected_index,
+    ))
+}
+
+#[pyfunction]
+#[pyo3(signature = (scores, means, lead_floor=None))]
+fn constrained_score_guard_index(
+    scores: Vec<i32>,
+    means: Vec<f64>,
+    lead_floor: Option<f64>,
+) -> Option<usize> {
+    search::constrained_score_guard_index(&scores, &means, lead_floor)
 }
 
 #[pyfunction]
@@ -4290,6 +4308,7 @@ fn scrabble_native(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(compare_gaddag_movegen, m)?)?;
     m.add_function(wrap_pyfunction!(heuristic_choose, m)?)?;
     m.add_function(wrap_pyfunction!(search_choose, m)?)?;
+    m.add_function(wrap_pyfunction!(constrained_score_guard_index, m)?)?;
     m.add_function(wrap_pyfunction!(search_choose_depth2, m)?)?;
     m.add_function(wrap_pyfunction!(last_depth2_root_movegen_ms, m)?)?;
     m.add_function(wrap_pyfunction!(last_depth2_root_play_count, m)?)?;
