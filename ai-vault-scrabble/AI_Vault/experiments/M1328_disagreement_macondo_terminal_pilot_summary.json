@@ -1,0 +1,182 @@
+{
+  "experiment": "M1328",
+  "source_freeze": {
+    "git_head": "61c3640c2c80c4b3d242079604e1f4b8431c94f8",
+    "source_sha256": {
+      "mitsake/scripts/m1328_disagreement_macondo_terminal_pilot.py": "c8e522a14094ad3f25f30af389eb35600f575eb83189e2e4590a934e406387e5",
+      "ai-vault-scrabble/AI_Vault/experiments/M1328_disagreement_macondo_terminal_pilot_preregistration.md": "0d553bd8d70e352c938788e2d7ac01dcf4c06057ce06cb29e661315147ae0814",
+      "mitsake/scrabble_engine/agents.py": "269144e7612d278f7ac8a3e4d929d9b9d0c32342c9767dfe76817f8acda80361",
+      "mitsake/scrabble_engine/game.py": "a003d5b3c5a908b54d5e2861a7a98cd5c2ca84402598538323b4108c7824721d",
+      "mitsake/scrabble_engine/macondo_cgp.py": "e168e5d8d2aa6a88594a877fdb50d8d6dd7899b73d30da553a84f29699c43ebe",
+      "mitsake/scrabble_engine/macondo_move.py": "a1a59dba027e21ab85a88591b07df4c57e9ac303a6b3297976c69086d37c5c3e",
+      "mitsake/scrabble_engine/macondo_siu.py": "e528576ff63e1726f3cfb2bb52845ab66cbe872a9c87e563292e45755130f2fa",
+      "mitsake/scrabble_engine/native_bridge.py": "77e2fcd4b38e5a1a90f56f5fece8c545ec150deaf43818885ffdec2101aaa70f",
+      "mitsake/scrabble_engine/m683_rollout.py": "f5e82fce9555718af4f96f3c8eb14533f5b75f27a52194ae0698939f49ed03e7",
+      "mitsake/scrabble_native/src/lib.rs": "3edef2239143c583ec3caa85bec9f3f8068ae24ef0dabc455df46122b72535de"
+    },
+    "native_extension_sha256": "b9fe3702d508f4551ff983392c5d74e5e56395e80146a298f8a1a149d9f2038b",
+    "macondo": {
+      "revision": "v1.0.8+NWL23",
+      "binary_sha256": "3bd4846d97021063702eb89135e17825afddbf712d29bd9d8c8f3943decf4b28",
+      "model_sha256": "14e9dc41f2f5a245409d8e222569747d5b9db0f7a1dd329b3dfd423aa56cee52"
+    }
+  },
+  "root_seeds": [
+    13280001,
+    13280002,
+    13280003,
+    13280004,
+    13280005,
+    13280006,
+    13280007,
+    13280008,
+    13280009,
+    13280010,
+    13280011,
+    13280012,
+    13280013,
+    13280014,
+    13280015,
+    13280016
+  ],
+  "roots": 16,
+  "changed_roots": 9,
+  "activation_fraction": 0.5625,
+  "terminal_worlds_per_changed_root": 4,
+  "clock_ms_per_decision": 2000,
+  "strength_inference": false,
+  "macondo_adapter_smoke_passed": true,
+  "macondo_adapter_smoke_elapsed_ms": 1391.9598,
+  "status": "CLOSED_NO_VALUE_SIGNAL",
+  "terminal_games": 72,
+  "all_terminal_replays_passed": true,
+  "paired_wdl_transition_counts": {
+    "current_win_static_nonwin": 4,
+    "tie": 30,
+    "current_nonwin_static_win": 2
+  },
+  "mean_match_point_delta_all_roots_including_zeros": 0.03125,
+  "root_cluster_bootstrap_ci95": [
+    -0.03125,
+    0.09375
+  ],
+  "mean_spread_delta_all_roots_including_zeros": 8.03125,
+  "root_clusters": [
+    {
+      "seed": 13280001,
+      "changed": true,
+      "worlds": 4,
+      "mean_mp_delta": -0.25,
+      "mean_spread_delta": 0.0
+    },
+    {
+      "seed": 13280002,
+      "changed": false,
+      "worlds": 0,
+      "mean_mp_delta": 0.0,
+      "mean_spread_delta": 0.0
+    },
+    {
+      "seed": 13280003,
+      "changed": true,
+      "worlds": 4,
+      "mean_mp_delta": 0.0,
+      "mean_spread_delta": 36.0
+    },
+    {
+      "seed": 13280004,
+      "changed": false,
+      "worlds": 0,
+      "mean_mp_delta": 0.0,
+      "mean_spread_delta": 0.0
+    },
+    {
+      "seed": 13280005,
+      "changed": true,
+      "worlds": 4,
+      "mean_mp_delta": 0.25,
+      "mean_spread_delta": 35.5
+    },
+    {
+      "seed": 13280006,
+      "changed": false,
+      "worlds": 0,
+      "mean_mp_delta": 0.0,
+      "mean_spread_delta": 0.0
+    },
+    {
+      "seed": 13280007,
+      "changed": true,
+      "worlds": 4,
+      "mean_mp_delta": 0.0,
+      "mean_spread_delta": 44.0
+    },
+    {
+      "seed": 13280008,
+      "changed": true,
+      "worlds": 4,
+      "mean_mp_delta": 0.0,
+      "mean_spread_delta": 43.5
+    },
+    {
+      "seed": 13280009,
+      "changed": false,
+      "worlds": 0,
+      "mean_mp_delta": 0.0,
+      "mean_spread_delta": 0.0
+    },
+    {
+      "seed": 13280010,
+      "changed": false,
+      "worlds": 0,
+      "mean_mp_delta": 0.0,
+      "mean_spread_delta": 0.0
+    },
+    {
+      "seed": 13280011,
+      "changed": true,
+      "worlds": 4,
+      "mean_mp_delta": 0.0,
+      "mean_spread_delta": -18.0
+    },
+    {
+      "seed": 13280012,
+      "changed": true,
+      "worlds": 4,
+      "mean_mp_delta": 0.25,
+      "mean_spread_delta": 40.0
+    },
+    {
+      "seed": 13280013,
+      "changed": false,
+      "worlds": 0,
+      "mean_mp_delta": 0.0,
+      "mean_spread_delta": 0.0
+    },
+    {
+      "seed": 13280014,
+      "changed": true,
+      "worlds": 4,
+      "mean_mp_delta": 0.0,
+      "mean_spread_delta": -36.75
+    },
+    {
+      "seed": 13280015,
+      "changed": true,
+      "worlds": 4,
+      "mean_mp_delta": 0.25,
+      "mean_spread_delta": -15.75
+    },
+    {
+      "seed": 13280016,
+      "changed": false,
+      "worlds": 0,
+      "mean_mp_delta": 0.0,
+      "mean_spread_delta": 0.0
+    }
+  ],
+  "mean_terminal_game_seconds": 8.882854281944068,
+  "max_terminal_game_seconds": 17.84746010019444,
+  "elapsed_seconds": 644.3611093000509,
+  "hidden_worlds_and_traces_written": false
+}
