@@ -1,0 +1,9 @@
+# M1280 closeout: external-panel root-error decomposition
+
+**Disposition: NO CANDIDATE-ADMISSION SIGNAL; WITHIN-POOL INSTABILITY OBSERVED.** The outcome-blind cohort used 12 source-cluster-disjoint public decisions from the valid M1272 raw arm (four per phase), 16 independent raw 6x4 SearchAgent choices per view, and 32 fresh common worlds for each deduplicated equity-six/immediate-score-six union.
+
+All 12 logged actions were legal and inside the production equity six. The depth-two legacy reference's best root was also inside that six in all 12 views; the union-minus-equity-six value delta was exactly **0.000** in every view. Thus this fresh serious-opponent view cohort supplies no case for wider score-root admission.
+
+Repeated production-style choice was unstable: mean modal action share **0.578** (range **0.250–0.875**). Mean charged decision time was **85.5 ms**, max **426.8 ms**, with zero calls above 2,050 ms. Against the depth-two legacy reference, static equity top had mean regret **4.196 points** (12-view cluster-bootstrap 95% CI **[1.305, 7.495]**); immediate-score top had **5.087** (**[1.369, 9.852]**). The logged action was **4.130 points** below the best reference-valued equity-six root on average. Exploratory descriptive decomposition: modal roots averaged **2.998** points regret; the modal root matched the logged action on 6/12 views. This suggests sample-sensitive choices inside the existing six, but the depth-two reference is not W/D/L truth and the repeated-vote result does not justify another uniform trial increase (M1258 already failed that external test).
+
+No M1272 terminal outcomes, M1253 outcomes, or hidden-information fields were used. This is a 12-view outcome-blind diagnosis, not a strength claim or source/default change. Source telemetry hash and raw per-root/world values are in `M1280_external_view_root_error_diagnostic.json`; preregistration is `M1280_external_view_root_error_diagnostic_preregistration.md`.
