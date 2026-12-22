@@ -3743,7 +3743,7 @@ fn evaluate_bounded_peg_endgame_root_candidates_protected_broad_screen(
 }
 
 #[pyfunction]
-#[pyo3(signature = (board, rack_counts, cross_masks, unseen, opponent_rack_size, seed, candidates, trials, reject_score_sacrifice, rng_state, candidate_pool="equity", deadline_ms=None, pair_trial_samples=false, pair_trial_extra_roots=0, equity_lead_floor=None))]
+#[pyo3(signature = (board, rack_counts, cross_masks, unseen, opponent_rack_size, seed, candidates, trials, reject_score_sacrifice, rng_state, candidate_pool="equity", deadline_ms=None, pair_trial_samples=false, pair_trial_extra_roots=0, equity_lead_floor=None, skip_sole_feasible_guard=false))]
 fn search_choose(
     py: Python<'_>,
     board: &[u8],
@@ -3761,6 +3761,7 @@ fn search_choose(
     pair_trial_samples: bool,
     pair_trial_extra_roots: usize,
     equity_lead_floor: Option<f64>,
+    skip_sole_feasible_guard: bool,
 ) -> PyResult<(
     Option<(
         i32,
@@ -3809,6 +3810,7 @@ fn search_choose(
         pair_trial_samples,
         pair_trial_extra_roots,
         equity_lead_floor,
+        skip_sole_feasible_guard,
     )?;
     Ok((
         play.map(|p| scored_to_tuple(&p)),

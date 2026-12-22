@@ -1,0 +1,3 @@
+﻿# M1330 protocol amendment 01 — isolated implementation smoke
+
+Before invoking the registered 40-root cohort, run a two-root implementation-only smoke using seeds 13309991 and 13309992, which are outside the registered M1330 root block. Compare disabled/enabled fast path with the same 2,000ms configuration and require action and post-decision RNG equality; on sole-feasible roots require zero treatment simulations, otherwise require ordinary-work fallthrough. Smoke output contains only pass status and eligibility bits. These roots are validation-only and will not enter M1330 results or be reused.

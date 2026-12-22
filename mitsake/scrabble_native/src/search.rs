@@ -1451,6 +1451,7 @@ pub fn search_choose_legacy(
     pair_trial_samples: bool,
     pair_trial_extra_roots: usize,
     equity_lead_floor: Option<f64>,
+    skip_sole_feasible_guard: bool,
 ) -> PyResult<(
     Option<ScoredPlacement>,
     Py<PyAny>,
@@ -1475,6 +1476,24 @@ pub fn search_choose_legacy(
         return Err(PyValueError::new_err(
             "pair_trial_extra_roots cannot exceed the ranked candidate count",
         ));
+    }
+
+    if skip_sole_feasible_guard
+        && reject_sacrifice
+        && trials > 0
+        && !pair_trial_samples
+        && pair_trial_extra_roots == 0
+        && ranked
+            .iter()
+            .skip(1)
+            .all(|play| play.score < equity_top.score)
+    {
+        let mut rng = rng_state;
+        for _ in 0..ranked.len().saturating_mul(trials) {
+            let (_, next_rng) = sample_opponent(py, unseen, opponent_rack_size, rng.bind(py))?;
+            rng = next_rng;
+        }
+        return Ok((Some(equity_top), rng, 0, Vec::new(), Some(0)));
     }
 
     let mut best = equity_top.clone();
@@ -8447,6 +8466,7 @@ pub fn search_choose_depth2(
                     false,
                     0,
                     None,
+                    false,
                 )?;
                 return Ok((
                     play,

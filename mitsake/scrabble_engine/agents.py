@@ -390,6 +390,7 @@ class SearchAgent:
         equity_reply_scope: str = "all",
         decision_trace: bool = False,
         reject_score_sacrifice_override: bool = True,
+        skip_sole_feasible_guard: bool = False,
         candidate_pool: str = "equity",
         depth2_equity_gap_max: float | None = None,
         match_margin_weight: float | None = None,
@@ -1334,6 +1335,7 @@ class SearchAgent:
         self.equity_reply_scope = equity_reply_scope
         self.decision_trace = decision_trace
         self.reject_score_sacrifice_override = reject_score_sacrifice_override
+        self.skip_sole_feasible_guard = skip_sole_feasible_guard
         self.candidate_pool = candidate_pool
         self.depth2_equity_gap_max = depth2_equity_gap_max
         self.match_margin_weight = match_margin_weight
