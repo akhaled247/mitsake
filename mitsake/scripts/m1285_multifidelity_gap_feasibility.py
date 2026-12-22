@@ -89,6 +89,24 @@ def selected_rows() -> tuple[list[dict], list[int]]:
     return chosen, clusters
 
 
+def smoke_row(excluded_clusters: set[int]) -> dict:
+    records = [json.loads(line) for line in SOURCE.read_text(encoding="utf-8-sig").splitlines() if line.strip()]
+    excluded = excluded_clusters | set(m1280.select_rows()[1]) | set(m1282.select_rows()[1])
+    by_cluster: dict[int, list[dict]] = {}
+    for row in records:
+        if (row.get("agent_id") == "search" and row.get("event_type") == "completed_decision"
+                and row.get("move_kind") == "play"):
+            cluster = int(row["seed"])
+            if cluster not in excluded:
+                by_cluster.setdefault(cluster, []).append(row)
+    if not by_cluster:
+        raise RuntimeError("M1285 requires an unused public cluster for the excluded smoke")
+    cluster = min(by_cluster, key=lambda c: hashlib.sha256(f"M1285-smoke:{c}".encode()).digest())
+    return min(by_cluster[cluster], key=lambda r: (
+        abs(int(r["bag_count_before"]) - 65), int(r["game_index"]), int(r["turn_index"])
+    ))
+
+
 def position(raw: dict, lexicon, namespace: int, reps: int) -> dict:
     view = codec.parse_view(raw["public_view_before"], lexicon)
     legal = generate_plays(view.board, view.rack, view.lexicon)
@@ -208,7 +226,7 @@ def main() -> int:
         raise SystemExit(f"refusing to overwrite {OUTPUT}")
     chosen, clusters = selected_rows()
     if args.smoke:
-        chosen = chosen[:1]
+        chosen = [smoke_row(set(clusters))]
     os.environ["MITSAKE_SEARCH_PARALLEL_WORKERS"] = "4"
     lexicon = get_cached_lexicon(str(default_lexicon_path()))
     _ensure_trie(lexicon)
