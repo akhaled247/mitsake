@@ -236,6 +236,11 @@ def main(argv: list[str] | None = None) -> int:
         help="Disable the production score-sacrifice guard for a paired research comparison",
     )
     parser.add_argument(
+        "--search-skip-sole-feasible-guard",
+        action="store_true",
+        help="Opt in to skipping rollouts when static rank one is the only score-feasible root",
+    )
+    parser.add_argument(
         "--search-candidate-pool",
         default=None,
         choices=("equity", "equity_score_union", "equity_score_union_capfill", "equity4_score8", "equity4_score8_budget96", "equity4_score8_capfill", "equity4_score8_fill12", "equity4_score4_fill8", "strategic_action_abstraction"),
@@ -531,6 +536,7 @@ def main(argv: list[str] | None = None) -> int:
     search_reply_eval = "max_score" if args.search_reply_eval is None else args.search_reply_eval
     search_rollout_utility = "legacy" if args.search_rollout_utility is None else args.search_rollout_utility
     search_reject_score_sacrifice_override = not bool(args.search_allow_score_sacrifice)
+    search_skip_sole_feasible_guard = bool(args.search_skip_sole_feasible_guard)
     search_candidate_pool = "equity" if args.search_candidate_pool is None else args.search_candidate_pool
     if args.search_recompute_equity_for_rank_comparisons and search_candidate_pool != "equity_score_union":
         parser.error("--search-recompute-equity-for-rank-comparisons requires --search-candidate-pool equity_score_union")
@@ -674,6 +680,7 @@ def main(argv: list[str] | None = None) -> int:
             search_reply_eval=search_reply_eval,
             search_rollout_utility=search_rollout_utility,
             search_reject_score_sacrifice_override=search_reject_score_sacrifice_override,
+                search_skip_sole_feasible_guard=search_skip_sole_feasible_guard,
             search_candidate_pool=search_candidate_pool,
             search_equity_lead_floor=search_equity_lead_floor,
             search_depth2_equity_gap_max=search_depth2_equity_gap_max,
@@ -816,6 +823,9 @@ def main(argv: list[str] | None = None) -> int:
     report["search_depth2_allocator"] = search_depth2_allocator
     report["search_total_decision_deadline_ms"] = search_total_decision_deadline_ms
     report["search_reject_score_sacrifice_override"] = search_reject_score_sacrifice_override
+    report["search_skip_sole_feasible_guard"] = search_skip_sole_feasible_guard
+    # Historical alias retained so M1322's blind audit contract remains readable.
+    report["search_skip_sole_feasible_guarded_rollout"] = search_skip_sole_feasible_guard
     report["search_cached_equity_rank_keys"] = not args.search_recompute_equity_for_rank_comparisons
     report["search_native_warmup_ms"] = search_native_warmup_ms
     report["search_nwl23_klv2_loaded"] = search_nwl23_klv2_loaded
