@@ -1,0 +1,9 @@
+# M1279 closeout: teacher-root transfer to terminal outcomes
+
+**Disposition: CLOSED / NO WDL TRANSFER.** Across eight frozen public views and 32 fresh paired worlds per view, model-root minus equity-root match points under the depth1-search continuation were **-0.0332 per game** (hierarchical cluster/world bootstrap 95% CI **[-0.1133,+0.0430]**). Mean spread difference was **-2.30 points** (95% CI **[-14.91,+10.10]**). Under the secondary max-score continuation, match-point difference was **-0.0156** (95% CI **[-0.0977,+0.0625]**). The model changed the root on 5/8 views.
+
+All **1,024** paired full games reached terminal, and the independent audit reproduced both bootstraps and validated progress/result equality, paired world assignments, root traces, and terminal W/D/L consistency. The registered positive-mean and positive-lower-CI gate failed. Thus M1277's negative points-reference result was not hiding a positive WDL effect on these local continuations.
+
+The model arm averaged **949 ms** game-total thinking time versus **725 ms** for equity, including the measured **223 ms** mean model feature-plus-inference root cost; shared candidate-pool enumeration is excluded. This is fixed-root local development evidence, not an external strength comparison. Eight views and policy-dependent continuations limit generalization. No model integration or default change.
+
+Preregistration: `M1279_teacher_root_terminal_transfer_preregistration.md`. Runner: `mitsake/scripts/m1279_teacher_root_terminal_transfer.py`. Independent auditor: `mitsake/scripts/m1279_terminal_transfer_audit.py`. Raw progress, aggregate, preflight, and audit artifacts are retained alongside this closeout. The XOR-seed collision in attempt 2 is separately preserved and excluded in `M1279_terminal_transfer_invalid_attempt02_audit.json`.

@@ -134,9 +134,7 @@ def main() -> int:
         "primary_depth1_search": close(primary, result["metrics"]["primary_depth1_search"]),
         "secondary_max_score": close(secondary, result["metrics"]["secondary_max_score"]),
         "model_compute_mean_ms": math.isclose(frozen_compute, result["metrics"]["model_root_compute_mean_ms"], abs_tol=1e-12),
-        "registered_gate": (primary["mean_model_minus_equity_match_points"] > 0
-                            and primary["hierarchical_cluster_world_bootstrap_95_ci"][0] > 0),
-        "registered_gate_matches_result": result["metrics"]["registered_primary_gate_pass"] == (
+        "registered_gate_status_matches_result": result["metrics"]["registered_primary_gate_pass"] == (
             primary["mean_model_minus_equity_match_points"] > 0
             and primary["hierarchical_cluster_world_bootstrap_95_ci"][0] > 0
         ),

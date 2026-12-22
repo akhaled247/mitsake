@@ -1,0 +1,42 @@
+{
+  "experiment": "M1279",
+  "status": "AUDIT_PASS",
+  "progress_sha256": "8364452ea1335737b3bdfb4514f15d269a5f40fc7704124e7864d432c9cbc526",
+  "result_sha256": "b00ca164e6b803500c745154a0767f124f1e9129e733ae59fefa1b547f31417b",
+  "frozen_model_screen_sha256": "88d5586bd07a825d51abc3a4079348300cabbb2004449db9c34c7a50786ad4be",
+  "progress_records": 1024,
+  "expected_records": 1024,
+  "checks": {
+    "primary_depth1_search": true,
+    "secondary_max_score": true,
+    "model_compute_mean_ms": true,
+    "registered_gate_status_matches_result": true
+  },
+  "independent_primary_metrics": {
+    "mean_model_minus_equity_match_points": -0.033203125,
+    "hierarchical_cluster_world_bootstrap_95_ci": [
+      -0.11328125,
+      0.04296875
+    ],
+    "mean_model_minus_equity_spread": -2.30078125,
+    "spread_hierarchical_bootstrap_95_ci": [
+      -14.9140625,
+      10.1015625
+    ],
+    "worlds": 32
+  },
+  "independent_secondary_metrics": {
+    "mean_model_minus_equity_match_points": -0.015625,
+    "hierarchical_cluster_world_bootstrap_95_ci": [
+      -0.09765625,
+      0.0625
+    ],
+    "mean_model_minus_equity_spread": -0.19921875,
+    "spread_hierarchical_bootstrap_95_ci": [
+      -12.50390625,
+      12.39453125
+    ],
+    "worlds": 32
+  },
+  "registered_primary_gate_pass": false
+}
