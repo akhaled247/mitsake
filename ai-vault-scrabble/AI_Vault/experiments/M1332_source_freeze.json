@@ -1,0 +1,56 @@
+{
+  "experiment": "M1332",
+  "stage": "FROZEN_BEFORE_PUBLIC_ROOT_SCREEN",
+  "git_head": "5ff5aebb2d8ed035c4fd64d1212e7959fd6c48d5",
+  "python": "3.15.2 (tags/v3.15.2:5e58eaa, Oct 25 2026, 17:27:03) [MSC v.1951 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "files_sha256": {
+    "mitsake/scripts/m1332_competitive_state_disagreement_terminal.py": "242263c5d242c133fd738221da3d94544ca9d2d285bf41c5415c32e21c996843",
+    "ai-vault-scrabble/AI_Vault/experiments/M1332_competitive_state_disagreement_terminal_preregistration.md": "8a7fe8dd30c7943a5e0f2168413b849bef5d08951a2d7e89147ecad1f77a8a9b",
+    "ai-vault-scrabble/AI_Vault/experiments/M1331_main_control_turns.jsonl": "0923ad2d9fba27cb65038e5013a0ebbb404a3fcf88c1c76a4825605b6b16d4b3",
+    "ai-vault-scrabble/AI_Vault/experiments/M1331_main_control_audit.json": "7de898ad12d1f24f0244147966500c02abc12bdf4ac2d5c3d62049b51342fc3d",
+    "ai-vault-scrabble/AI_Vault/experiments/M1331_source_freeze.json": "b768df7bdbe9155bf67be47aa84db869f674d3d08be466a9aadfe9d923e6cc90",
+    "mitsake/scripts/m1328_disagreement_macondo_terminal_pilot.py": "c8e522a14094ad3f25f30af389eb35600f575eb83189e2e4590a934e406387e5",
+    "mitsake/scrabble_engine/agents.py": "09663db02c1bb408226ed5502db0aeef2d95cdbaeed38f4a8c556e349e7e98b6",
+    "mitsake/scrabble_engine/game.py": "a003d5b3c5a908b54d5e2861a7a98cd5c2ca84402598538323b4108c7824721d",
+    "mitsake/scrabble_engine/m692_public_data.py": "cdd1785089e26cd8bdaf9d0baf940fffd5d874149d4733fb11d498a0cd78d0d5",
+    "mitsake/scrabble_engine/macondo_cgp.py": "e168e5d8d2aa6a88594a877fdb50d8d6dd7899b73d30da553a84f29699c43ebe",
+    "mitsake/scrabble_engine/macondo_move.py": "a1a59dba027e21ab85a88591b07df4c57e9ac303a6b3297976c69086d37c5c3e",
+    "mitsake/scrabble_engine/macondo_siu.py": "e528576ff63e1726f3cfb2bb52845ab66cbe872a9c87e563292e45755130f2fa",
+    "mitsake/scrabble_engine/m683_rollout.py": "f5e82fce9555718af4f96f3c8eb14533f5b75f27a52194ae0698939f49ed03e7",
+    "mitsake/scrabble_engine/native_bridge.py": "ae419a7f79a079280b9dc112826a1d1a372bf26c267de3251c3b7b491167d0fe",
+    "mitsake/scrabble_native/src/lib.rs": "5e47e3e2c459819ae5327587a7e1116067b1b45af79f19622f114fb5d0f69b8b",
+    "mitsake/scrabble_native/src/search.rs": "2de4c72a644fda06a64d1ce142a0f4847a9bffb11ded5d7422ae75735aaed509",
+    "mitsake/lexicons/nwl23.txt": "fe303b9bee29cfe56415913e8c16bdc7c457631297bb1b74d242b16461dd540b",
+    ".tools/macondo-v0.13.8/data/lexica/gaddag/NWL23.klv2": "c9526d6e2e4bd7735e9542dc257a337064ee776048c81773625c4bbfb18cb02a",
+    "mitsake/.venv/Lib/site-packages/scrabble_native/__init__.py": "b9fe3702d508f4551ff983392c5d74e5e56395e80146a298f8a1a149d9f2038b",
+    ".tools/macondo-v1.0.8/unpacked/macondo-zig.exe": "3bd4846d97021063702eb89135e17825afddbf712d29bd9d8c8f3943decf4b28",
+    ".tools/macondo-v1.0.8/unpacked/data/strategy/default/models/macondo-tf/1/model.onnx": "14e9dc41f2f5a245409d8e222569747d5b9db0f7a1dd329b3dfd423aa56cee52"
+  },
+  "pip_freeze_sha256": "640de439381dea1fd2af2316a5bdd2a6bf51c17d4040c9ae37038b3d25346e9b",
+  "source_seed_clusters": [
+    20303010,
+    20303049
+  ],
+  "phases": [
+    {
+      "name": "opening",
+      "bag_min": 45,
+      "bag_max": 86
+    },
+    {
+      "name": "middle",
+      "bag_min": 20,
+      "bag_max": 44
+    },
+    {
+      "name": "late",
+      "bag_min": 0,
+      "bag_max": 19
+    }
+  ],
+  "worlds_per_changed_root": 6,
+  "decision_ms": 2000,
+  "bootstrap_resamples": 20000,
+  "bootstrap_seed": 13320101
+}
