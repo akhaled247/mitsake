@@ -1,0 +1,11 @@
+# M1282 closeout: depth1 sampling and evaluator decomposition
+
+**Disposition: DIAGNOSIS COMPLETE / NO SOURCE CHANGE.** On 12 M1272 raw public views from clusters disjoint from M1280, the per-view emulation of independent four-trial depth1 choice lost **2.536 points** on the same 32-world depth1 utility reference (cluster-bootstrap 95% CI **[1.742, 3.381]**). Even the full-32-world depth1-best root was **2.013 points** below the depth2 legacy reference best on average (**[0.220, 4.877]**). Both sample variance and evaluator/search-horizon disagreement are present; the first is not the whole problem.
+
+Depth1/depth2 pairwise action-gap correlation was **0.599** on this fresh cohort. The depth2 reference selected outside equity-six on **1/12** views, with mean union-over-equity-six delta **0.125**; this sparse proxy signal does not justify widening the pool. The score guard changed the modal root on **5/12** views. Exploratory depth2-proxy modal regret was 3.478 raw vs 2.343 guarded, difference **-1.135 points** (cluster-bootstrap 95% CI **[-2.978, -0.024]**). M1272's separate 80-game Macondo panel found no guard WDL gain, so the proxy shift is not a strength result.
+
+Raw/guarded repeated-call mean times were **110.8/106.9 ms**; max was **794.4 ms**, far below the requested 2,000 ms cap. All roots used the same 32 fresh generated racks per view for both value matrices; the result and independent audit record the source hash, disjoint clusters, exact matrix means, and reproducible bootstrap. Only M1272 raw turn telemetry was read; M1272 outcomes and M1253 outcomes were not read.
+
+The next distinct mechanism is common-random-number pairing across root candidates at the existing four-trial budget. M1258 already rejects simply multiplying raw trials; M1282 shows enough finite-sample regret to test variance reduction without increasing work. Any promising result needs fresh terminal W/D/L confirmation before adoption.
+
+Artifacts: `M1282_depth1_sampling_bias_preregistration.md`, `M1282_depth1_sampling_bias_decomposition.json`, `M1282_depth1_sampling_bias_audit.json`, runner `mitsake/scripts/m1282_depth1_sampling_bias_decomposition.py`, and audit `mitsake/scripts/m1282_depth1_sampling_bias_audit.py`.
