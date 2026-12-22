@@ -30,6 +30,8 @@ M1291 CLOSED / NO ENDGAME FOLLOW-UP: all 50 public bag-empty turns / 35 clusters
 
 M1292 CLOSED / PHASE SUBSTITUTION GATE FAILED: 8 fresh clusters / 16 seat-swapped games per arm vs pinned Macondo Zig v1.0.8 `go auto`, equal four-worker 2,000 ms per-decision clocks. Independent outcome-blind audit passed all 32 legal terminal replays, exact public bag-band routing, matched initial deals, and game-total clock reconciliation. Both arms 4-0-12 W-D-L; hybrid-minus-control MP 0.000 (cluster-bootstrap 95% CI [-0.3125,+0.3125]); spread +24.0 ([-15.94,+66.94]); only 3/8 clusters favored hybrid. Teacher activated 45 times, but only 10/16 hybrid games had >=3 calls (gate required 12/16). Challenger game-total thinking averaged 1.381s control / 5.457s hybrid. No strength or default change. `experiments/M1292_phase_policy_substitution_closeout.md`.
 
+M1293 STOPPED BEFORE CANDIDATE / NO PACKAGE INFERENCE: the seedless smoke exceeded its 2,050 ms clock ceiling on the first 6x4 control decision (2,060.824 ms), before invoking E4+S8 budget96. No official seeds or outcomes. Do not retry or revise the gate on this smoke. The package remains untested against current Macondo v1.0.8. `experiments/M1293_budget96_clock_feasibility_closeout.md`.
+
 
 
 M1242 FROZEN BASELINE REPLAY COMPLETE / GATE UNRESOLVED: Frozen HEAD full suite 1,683 passed, 15 skipped, 8 failed in 1,256.54 s. Candidate run 1,978 passed, 22 skipped, 7 failed; test inventories and failure sets differ, so the baseline exception is not established and M1242 remains uncommitted. Evidence `ai-vault-scrabble/AI_Vault/experiments/M1242_frozen_baseline_replay_20261220.json`.

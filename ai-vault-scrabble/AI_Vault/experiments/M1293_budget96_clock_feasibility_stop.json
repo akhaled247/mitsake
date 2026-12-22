@@ -1,0 +1,28 @@
+{
+  "experiment": "M1293",
+  "status": "STOPPED_CONTROL_CLOCK_INTEGRITY_BEFORE_CANDIDATE",
+  "phase": "seedless_full_game_smoke",
+  "arm": "control",
+  "seed": 12930001,
+  "game_index": 0,
+  "decision_index": 0,
+  "search_config": {
+    "candidates": 6,
+    "trials": 4,
+    "rollout_depth": 1,
+    "decision_trace": true
+  },
+  "measured_decision_wall_ms": 2060.824,
+  "registered_max_decision_wall_ms": 2050.0,
+  "candidate_invoked": false,
+  "official_seeds_reserved_or_invoked": false,
+  "outcomes_or_spread_inspected": false,
+  "strength_inference": "NONE",
+  "runner": "mitsake/scripts/m1293_budget96_clock_feasibility_smoke.py",
+  "preregistration": "ai-vault-scrabble/AI_Vault/experiments/M1293_budget96_clock_feasibility_preregistration.md",
+  "limitations": [
+    "The registered candidate was never evaluated.",
+    "A diagnostic decision trace was enabled in both arms and is part of this feasibility setup.",
+    "The event does not establish whether the historical E4+S8 package is feasible or strong."
+  ]
+}

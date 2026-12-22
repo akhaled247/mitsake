@@ -30,6 +30,10 @@ M1292 CLOSED / PHASE SUBSTITUTION GATE FAILED: 8 clusters / 16 seat-swapped game
 
 Next: inspect the historical E4+S8/budget96 package for current Macondo v1.0.8 and 2,000 ms feasibility. M1076 lost match points against v0.13.9 and M1258 rejected raw trial multiplication, so require a seedless work/deadline falsification screen before any game panel. Do not reopen late-root admission or exact bag-empty dispatch.
 
+M1293 STOPPED BEFORE CANDIDATE / NO PACKAGE INFERENCE: the seedless smoke exceeded the 2,050 ms clock ceiling on the first 6x4 control decision (2,060.824 ms), so budget96 never ran. No official seeds or outcomes; do not retry or revise the gate. `experiments/M1293_budget96_clock_feasibility_closeout.md`.
+
+Next: select a materially distinct direct terminal-outcome policy experiment from measured public loss mechanisms; M1238's bingo conversion gap is descriptive motivation only, not an established causal feature. First cheap test must show action activation and a usable paired terminal signal before any learner or game panel. Do not reopen the M1292 phase band or interpret M1293 as package evidence.
+
 
 
 M1242 FROZEN BASELINE REPLAY COMPLETE / GATE UNRESOLVED: Frozen HEAD full suite 1,683 passed, 15 skipped, 8 failed in 1,256.54 s. Candidate run 1,978 passed, 22 skipped, 7 failed; test inventories and failure sets differ. The baseline exception is not established; M1242 remains uncommitted. Evidence `experiments/M1242_frozen_baseline_replay_20261220.json`.
