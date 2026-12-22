@@ -15,3 +15,7 @@ Seeds 20303010–20303049 are consumed after both panels, blind audits, and the 
 ## Disposition
 
 Retain the existing opt-in optimization. Do not promote it by default or claim a strength gain. Next work should seek a decision-changing improvement that uses computation on positions where it can alter the selected move, with fresh development evidence and a separate fair-clock strength comparison.
+
+## Validation
+
+The focused changed-surface suite passed **10/10** (`test_search_score_sacrifice_guard.py`, `test_ex043_progress.py`, and `test_ex043_replay_positions.py`). Python compilation and the panel CLI help check passed. Full Python and native pytest each stopped during collection on the same **16 missing-dependency import errors** already recorded on the frozen baseline in M1322/M1330 (SciPy, psutil, and torch unavailable); neither run reached the test suite, and no new collection errors appeared. The repository's baseline-failure exception applies.
