@@ -1851,7 +1851,6 @@ class SearchAgent:
             and self.reply_eval in ("max_score", "equity_softmax_all", "equity_softmax_stream", "equity_softmax_phase_stream", "equity_softmax_hasty_stream", "equity_softmax_simming_stream")
             and self.rollout_utility == "legacy"
             and (ignore_decision_trace or not self.decision_trace or self.rollout_depth == 2)
-            and self.equity_lead_floor is None
             and self.candidate_pool in (
                 "equity", "equity_score_union", "equity4_score8", "equity4_score8_budget96",
                 "equity4_score8_capfill", "equity_score_union_capfill",

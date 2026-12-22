@@ -1450,6 +1450,7 @@ pub fn search_choose_legacy(
     deadline_ms: Option<f64>,
     pair_trial_samples: bool,
     pair_trial_extra_roots: usize,
+    equity_lead_floor: Option<f64>,
 ) -> PyResult<(Option<ScoredPlacement>, Py<PyAny>, usize)> {
     let started = Instant::now();
     let all = generate_plays_all(board, rack_counts, cross_masks, trie);
@@ -1571,20 +1572,31 @@ pub fn search_choose_legacy(
 
         let mut best = equity_top.clone();
         let mut best_value = f64::NEG_INFINITY;
+        let mut equity_value = f64::NEG_INFINITY;
         for (index, (play, _, _, total)) in root_rows.iter().enumerate() {
             let sample_count = trials + if refined[index] { 1 } else { 0 };
             let mean = total / sample_count as f64;
+            if index == 0 {
+                equity_value = mean;
+            }
             if mean > best_value {
                 best_value = mean;
                 best = play.clone();
             }
         }
-        let chosen = apply_score_sacrifice_guard(&best, &equity_top, reject_sacrifice);
+        let chosen = if equity_lead_floor
+            .is_some_and(|floor| best_value - equity_value < floor)
+        {
+            equity_top
+        } else {
+            apply_score_sacrifice_guard(&best, &equity_top, reject_sacrifice)
+        };
         let _ = seed;
         return Ok((Some(chosen), rng, completed_trials));
     }
 
-    for play in &ranked {
+    let mut equity_value = f64::NEG_INFINITY;
+    for (index, play) in ranked.iter().enumerate() {
         if interrupted {
             break;
         }
@@ -1627,6 +1639,9 @@ pub fn search_choose_legacy(
             break;
         }
         let mean = total / trials as f64;
+        if index == 0 {
+            equity_value = mean;
+        }
         if mean > best_value {
             best_value = mean;
             best = play.clone();
@@ -1635,6 +1650,8 @@ pub fn search_choose_legacy(
     let chosen = if interrupted {
         // The incumbent is only meaningful after every root received its full
         // configured sample count. Keep the legal static-equity fallback.
+        equity_top
+    } else if equity_lead_floor.is_some_and(|floor| best_value - equity_value < floor) {
         equity_top
     } else {
         apply_score_sacrifice_guard(&best, &equity_top, reject_sacrifice)
@@ -8366,6 +8383,7 @@ pub fn search_choose_depth2(
                     None,
                     false,
                     0,
+                    None,
                 )?;
                 return Ok((
                     play,

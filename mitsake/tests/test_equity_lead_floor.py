@@ -31,3 +31,23 @@ def test_depth2_rejects_floor():
     except ValueError:
         return
     raise AssertionError("expected ValueError")
+
+
+def test_native_depth1_floor_keeps_static_root_without_leaving_rust(monkeypatch):
+    from scrabble_engine.game import Game
+    from scrabble_engine.lexicon import default_lexicon_path, get_cached_lexicon
+    from scrabble_engine.native_bridge import native_rank_search_candidates
+
+    monkeypatch.setenv("SCRABBLE_ENGINE", "rust")
+    lexicon = get_cached_lexicon(str(default_lexicon_path()))
+    view = Game.new(lexicon, seed=13110001).public_view()
+    expected = native_rank_search_candidates(view, candidates=6, candidate_pool="equity")[0]
+    agent = SearchAgent(candidates=6, trials=4, rollout_depth=1,
+                        equity_lead_floor=1_000_000.0, consider_exchanges=False)
+
+    assert agent._rust_rollout_eligible() is True
+    chosen = agent.choose(view)
+
+    assert chosen.placement_key() == expected.placement_key()
+    assert agent.last_stats is not None
+    assert agent.last_stats.simulations == 24
