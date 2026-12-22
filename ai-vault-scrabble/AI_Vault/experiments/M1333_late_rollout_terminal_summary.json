@@ -1,0 +1,51 @@
+{
+  "experiment": "M1333",
+  "status": "CLOSED",
+  "source_freeze": {
+    "git_head": "a9738e27560b48b623c59b98e905ad589d5ad115",
+    "files_sha256": {
+      "mitsake/scripts/m1333_late_rollout_terminal_screen.py": "e357a858819ade7c7ac46dcd7c2b906fdade7412144ed1675e40b74b835af1d8",
+      "ai-vault-scrabble/AI_Vault/experiments/M1333_late_rollout_terminal_preregistration.md": "a364aa5075a89a35294e72b62287b7f1ab965965352d34569fae55940bf4848f",
+      "ai-vault-scrabble/AI_Vault/experiments/M1333_late_rollout_budget_activation.json": "eae4d7e1135ce17d84c2c70496ad3fbdae8897e0a05c125cd9a462161c8f2704",
+      "mitsake/scripts/m1333_late_rollout_budget_activation.py": "8d10b6c8a4ecba5e09b9b657288e8038c5013b5a0d8adc37163172e3d79f1fab",
+      "mitsake/scrabble_engine/agents.py": "09663db02c1bb408226ed5502db0aeef2d95cdbaeed38f4a8c556e349e7e98b6",
+      "mitsake/scrabble_engine/game.py": "a003d5b3c5a908b54d5e2861a7a98cd5c2ca84402598538323b4108c7824721d",
+      "mitsake/scrabble_engine/macondo_cgp.py": "e168e5d8d2aa6a88594a877fdb50d8d6dd7899b73d30da553a84f29699c43ebe",
+      "mitsake/scrabble_engine/macondo_move.py": "a1a59dba027e21ab85a88591b07df4c57e9ac303a6b3297976c69086d37c5c3e",
+      "mitsake/scrabble_engine/macondo_siu.py": "e528576ff63e1726f3cfb2bb52845ab66cbe872a9c87e563292e45755130f2fa",
+      "mitsake/scrabble_engine/m683_rollout.py": "f5e82fce9555718af4f96f3c8eb14533f5b75f27a52194ae0698939f49ed03e7",
+      "mitsake/scripts/m1328_disagreement_macondo_terminal_pilot.py": "c8e522a14094ad3f25f30af389eb35600f575eb83189e2e4590a934e406387e5",
+      "mitsake/scrabble_native/src/lib.rs": "5e47e3e2c459819ae5327587a7e1116067b1b45af79f19622f114fb5d0f69b8b",
+      "mitsake/scrabble_native/src/search.rs": "2de4c72a644fda06a64d1ce142a0f4847a9bffb11ded5d7422ae75735aaed509",
+      "mitsake/lexicons/nwl23.txt": "fe303b9bee29cfe56415913e8c16bdc7c457631297bb1b74d242b16461dd540b",
+      "mitsake/.venv/Lib/site-packages/scrabble_native/__init__.py": "b9fe3702d508f4551ff983392c5d74e5e56395e80146a298f8a1a149d9f2038b",
+      ".tools/macondo-v1.0.8/unpacked/macondo-zig.exe": "3bd4846d97021063702eb89135e17825afddbf712d29bd9d8c8f3943decf4b28",
+      ".tools/macondo-v1.0.8/unpacked/data/strategy/default/models/macondo-tf/1/model.onnx": "14e9dc41f2f5a245409d8e222569747d5b9db0f7a1dd329b3dfd423aa56cee52"
+    },
+    "macondo_version": "v1.0.8+NWL23",
+    "roots": 32,
+    "worlds_per_changed_root": 12,
+    "decision_ms": 2000,
+    "workers": 4
+  },
+  "roots": 32,
+  "changed_roots": 8,
+  "paired_worlds": 96,
+  "terminal_games": 192,
+  "replay_passes": 96,
+  "candidate_minus_control_mean_mp": 0.0078125,
+  "cluster_bootstrap_95": [
+    -0.010416666666666666,
+    0.028645833333333332
+  ],
+  "transitions_candidate_only_win_tie_control_only_win": [
+    8,
+    83,
+    5
+  ],
+  "mean_root_spread_delta": 2.997395833333333,
+  "local_value_gate_passed": false,
+  "elapsed_seconds": 718.449541100068,
+  "hidden_assignments_or_move_traces_persisted": false,
+  "strength_inference": false
+}
