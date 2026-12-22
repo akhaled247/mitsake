@@ -1,0 +1,43 @@
+{
+  "experiment": "M1285",
+  "status": "AUDIT_PASS_WITH_SECONDARY_METRIC_SEMANTIC_ISSUE",
+  "source_hash_verified": true,
+  "runner_hash_verified": true,
+  "native_hash_verified": true,
+  "clusters": [
+    20302843,
+    20302835,
+    20302848,
+    20302850,
+    20302838,
+    20302864,
+    20302857,
+    20302860,
+    20302828,
+    20302833,
+    20302859,
+    20302851
+  ],
+  "matrix_rows_verified": 12,
+  "replicates_verified": 768,
+  "mean_gap_correlation": 0.7064295298840454,
+  "mean_affordable_depth2_worlds": 12.333333333333334,
+  "mean_regret_by_estimator": {
+    "depth1_32": 1.7920490302300702,
+    "depth2_equal_cost": 1.4549527618667828,
+    "depth2_4": 3.2799592705462906,
+    "multifidelity": 2.7089379078922016
+  },
+  "pure_depth2_minus_multifidelity_regret_ci95": [
+    -1.781698220651985,
+    -0.7569638267123082
+  ],
+  "mean_gap_error_variance_by_estimator": {
+    "depth2_equal_cost": 37.00399040571226,
+    "multifidelity": 88.92574431182402
+  },
+  "multifidelity_vs_equal_cost_depth2_action_change_rate": 0.6510416666666666,
+  "runner_field_named_action_change_rate_vs_depth2_equal_cost": 0.4010416666666667,
+  "runner_field_semantics": "This field actually reports the equal-cost depth2 sample's choice change against the full-32 depth2 reference; the name is incorrect.",
+  "outcome_rows_read": 0
+}
