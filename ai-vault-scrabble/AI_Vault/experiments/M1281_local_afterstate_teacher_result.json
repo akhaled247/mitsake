@@ -1,0 +1,97 @@
+{
+  "experiment": "M1281",
+  "status": "COMPLETE_SCREEN",
+  "source_sha256": "b00ca164e6b803500c745154a0767f124f1e9129e733ae59fefa1b547f31417b",
+  "feature_data_sha256": "2a12ca5b2409df7206a31984f7569376aafe7476fd624a833beb41bddf17f0de",
+  "samples": 6695,
+  "feature_width": 316,
+  "clusters": [
+    1,
+    10,
+    11,
+    20,
+    21,
+    30,
+    31,
+    40
+  ],
+  "ridge_lambda": 10.0,
+  "heldout_action_mse": {
+    "1": 0.15088109774457262,
+    "10": 0.18511108453178993,
+    "11": 0.08501701564133561,
+    "20": 0.08943391412549616,
+    "21": 0.13376698555528385,
+    "30": 0.17303485843026353,
+    "31": 0.002158223767296642,
+    "40": 0.14132223752546214
+  },
+  "heldout_fold_mean_mse": {
+    "1": 0.2501517924381296,
+    "10": 0.2500065277074322,
+    "11": 0.25020635273484043,
+    "20": 0.24991499370201561,
+    "21": 0.2499163322747867,
+    "30": 0.24614957740413804,
+    "31": 0.24987473105974692,
+    "40": 0.24290760288051458
+  },
+  "mean_heldout_mse": 0.12009067716518756,
+  "mean_fold_mean_mse": 0.24864098877520052,
+  "root_picks": {
+    "1": "model",
+    "10": "equity",
+    "11": "equity",
+    "20": "equity",
+    "21": "model",
+    "30": "equity",
+    "31": "equity",
+    "40": "equity"
+  },
+  "root_predictions": {
+    "1": {
+      "equity": 0.09233419011447508,
+      "model": 0.2986037539601528
+    },
+    "10": {
+      "equity": 0.5346140692669372,
+      "model": 0.5245084376339278
+    },
+    "11": {
+      "equity": 0.13620685996631401,
+      "model": 0.012204720990954876
+    },
+    "20": {
+      "equity": 0.7237391005964882,
+      "model": 0.7237391005964882
+    },
+    "21": {
+      "equity": 0.7034629413901091,
+      "model": 0.7584639364380634
+    },
+    "30": {
+      "equity": 0.552281756682236,
+      "model": 0.42699225297625176
+    },
+    "31": {
+      "equity": 1.0,
+      "model": 1.0
+    },
+    "40": {
+      "equity": 0.42630745246030843,
+      "model": 0.42630745246030843
+    }
+  },
+  "root_switches": 2,
+  "root_match_point_delta": 0.0,
+  "root_match_point_hierarchical_bootstrap_95_ci": [
+    -0.05859375,
+    0.0546875
+  ],
+  "root_mean_spread_delta": 2.20703125,
+  "limitations": [
+    "Cross-fitted reuse of M1279 worlds; not independent confirmation.",
+    "Eight independent source clusters; training continuations are policy-dependent.",
+    "No production integration, external strength claim, or champion inference."
+  ]
+}
