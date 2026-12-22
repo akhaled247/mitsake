@@ -31,3 +31,7 @@ Record raw panel/progress/turn files, exit/stdout/stderr, audits, source/depende
 The first control smoke used seed 12840801, completed two games, then failed its outcome-excluding audit because the M1284 settings validator looked for `search_candidates`/`search_trials` while the panel JSON schema records `candidates`/`trials`. Its artifacts are preserved under `M1284_smoke_control_*`; no outcomes were read, and no paired smoke or official game was started. Seed 12840801 is retired from further use. The validator now checks the recorded schema fields. Use fresh seedless base 12840802 under the `M1284_smoke2_*` artifact prefix. Official block, engine arms, strength criterion, and analysis remain unchanged.
 
 The smoke2 control and paired arms each completed two seat-swapped games and passed independent legal/clock audits with zero integrity errors. Smoke2 is excluded from official analysis; no smoke outcome fields were read.
+
+## Freeze-preflight amendment 02
+
+The first official launch attempt stopped before invocation after source/dependency freeze attempt 01 because PowerShell `String.Split` made the reserved-row uniqueness check ambiguous. Both attempt-01 freeze JSON files are preserved. The launcher now checks uniqueness with ordinal `IndexOf`. No official output was created and the 20302867–20302906 block remains `RESERVED_NOT_INVOKED`; rerun the source/dependency freeze and output-absence check before invoking.

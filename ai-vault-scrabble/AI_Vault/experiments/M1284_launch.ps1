@@ -88,7 +88,10 @@ $seedPath = Join-Path $repo 'docs\plan\benchmark-seeds.md'
 $old = '| 20302867 | 40 | 20302906 | RESERVED_NOT_INVOKED |'
 $new = '| 20302867 | 40 | 20302906 | INVOKED_RETIRED |'
 $text = [System.IO.File]::ReadAllText($seedPath)
-if ($text.Split($old).Length -ne 2) { throw 'M1284 seed row is not unique.' }
+if ($text.IndexOf($old, [System.StringComparison]::Ordinal) -lt 0 -or
+    $text.IndexOf($old, $text.IndexOf($old, [System.StringComparison]::Ordinal) + $old.Length, [System.StringComparison]::Ordinal) -ge 0) {
+    throw 'M1284 seed row is not unique.'
+}
 [System.IO.File]::WriteAllText($seedPath, $text.Replace($old, $new), [System.Text.UTF8Encoding]::new($false))
 $sourceHash = (Get-FileHash (Join-Path $exp 'M1284_source_freeze.json') -Algorithm SHA256).Hash.ToLowerInvariant()
 $dependencyHash = (Get-FileHash (Join-Path $exp 'M1284_dependency_freeze.json') -Algorithm SHA256).Hash.ToLowerInvariant()
