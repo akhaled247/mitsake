@@ -18,7 +18,11 @@ M1286 CLOSED / NO GENERAL ERROR ASSOCIATION: On 12 M1284 control clusters balanc
 
 M1287 CLOSED / RARE LATE OMISSION REPLICATED: In 16 disjoint late views (8W/8L), D2 union-best was outside equity-six once, in a loss, with +4.45 proxy points; none in wins. Mean omission delta 0.278; loss-minus-win +0.556 (95% CI [0.000,+1.669]). Combined with M1286: 2/20 late views, both losses, 0/10 wins. A bounded late-only candidate-admission prototype is justified; no production or strength inference. Evidence: M1287_late_root_omission_replication_closeout.md.
 
-Next: implement an opt-in late-only root replacement under a fixed six-root/four-trial work budget, then compare on fresh public positions with independent hidden-world samples. Require a serious-opponent panel before any default change.
+M1288 BLOCKED / REGISTERED COHORT INFEASIBLE: after excluding M1286/M1287 clusters, eligible M1284 late views are 8 wins and 4 losses; M1288 requires 6/6. The balanced proxy screen was not invoked. A disjoint implementation smoke confirmed Python/Rust six-root parity; no value or strength inference. Evidence: `experiments/M1288_late_score_root_replacement_closeout.md` and preflight JSON.
+
+M1289 CLOSED / LATE SCORE-ROOT RULE REJECTED: all 12 remaining clusters, without outcome grouping; 16 matched choices/arm/view, exact 6x4 work. Candidate-minus-control D2-reference regret +0.0365 (95% cluster CI [-0.1828,+0.3286]); gate +0.50 and CI lower >0 failed. Choices changed 2.60%; mean wall 64.03 vs 58.12 ms. Separate deterministic replay audit passed. Engine prototype reverted. Evidence: `experiments/M1289_late_root_replacement_unstratified_closeout.md`.
+
+Next: select a materially different mechanism from observed decision errors; late score-only candidate admission is closed on this evidence line.
 
 
 

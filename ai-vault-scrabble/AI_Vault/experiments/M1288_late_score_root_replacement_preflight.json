@@ -1,0 +1,27 @@
+{
+  "experiment": "M1288",
+  "status": "BLOCKED_REGISTERED_COHORT_INFEASIBLE",
+  "source": "M1284_panel_control_turns.jsonl",
+  "excluded_prior_clusters": 28,
+  "remaining_eligible_late_clusters": {
+    "win": 8,
+    "loss": 4
+  },
+  "registered_required_clusters": {
+    "win": 6,
+    "loss": 6
+  },
+  "screen_invoked": false,
+  "official_seeds_reserved_or_consumed": false,
+  "smoke": {
+    "cluster": 20302871,
+    "purpose": "disjoint implementation parity only",
+    "root_count": 6,
+    "python_rust_root_order_match": true
+  },
+  "focused_python_tests": "8 passed",
+  "focused_rust_tests": "1 passed",
+  "native_release_build": "passed",
+  "full_python_suite": "blocked at collection by missing scipy and torch in the existing venv after installing missing numpy and psutil; no test nodes ran",
+  "decision": "Do not alter the registered cohort or infer candidate value. A new prospectively registered screen needs a feasible independent cohort."
+}
