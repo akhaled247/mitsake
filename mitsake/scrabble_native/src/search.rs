@@ -770,6 +770,39 @@ fn apply_score_sacrifice_guard(
     equity_top.clone()
 }
 
+const GUARDED_SKIP_MIN_DEADLINE_SLACK_MS: f64 = 500.0;
+
+fn should_skip_sole_feasible_guarded_rollout(
+    ranked: &[ScoredPlacement],
+    skip_enabled: bool,
+    reject_sacrifice: bool,
+    trials: usize,
+    pair_trial_samples: bool,
+    pair_trial_extra_roots: usize,
+    equity_lead_floor: Option<f64>,
+    deadline_ms: Option<f64>,
+    elapsed_ms: f64,
+) -> bool {
+    if !skip_enabled
+        || !reject_sacrifice
+        || trials == 0
+        || ranked.len() < 2
+        || pair_trial_samples
+        || pair_trial_extra_roots > 0
+        || equity_lead_floor.is_some()
+        || deadline_ms.is_some_and(|limit| limit - elapsed_ms < GUARDED_SKIP_MIN_DEADLINE_SLACK_MS)
+    {
+        return false;
+    }
+    let score_floor = ranked[0].score;
+    ranked
+        .iter()
+        .filter(|candidate| candidate.score >= score_floor)
+        .take(2)
+        .count()
+        == 1
+}
+
 fn cmp_score_rank(a: &ScoredPlacement, b: &ScoredPlacement) -> std::cmp::Ordering {
     match b.score.cmp(&a.score) {
         std::cmp::Ordering::Equal => {}
@@ -1451,6 +1484,7 @@ pub fn search_choose_legacy(
     pair_trial_samples: bool,
     pair_trial_extra_roots: usize,
     equity_lead_floor: Option<f64>,
+    skip_sole_feasible_guarded_rollout: bool,
 ) -> PyResult<(Option<ScoredPlacement>, Py<PyAny>, usize)> {
     let started = Instant::now();
     let all = generate_plays_all(board, rack_counts, cross_masks, trie);
@@ -1476,6 +1510,25 @@ pub fn search_choose_legacy(
     let mut rng = rng_state;
     let mut completed_trials = 0usize;
     let mut interrupted = false;
+    if should_skip_sole_feasible_guarded_rollout(
+        &ranked,
+        skip_sole_feasible_guarded_rollout,
+        reject_sacrifice,
+        trials,
+        pair_trial_samples,
+        pair_trial_extra_roots,
+        equity_lead_floor,
+        deadline_ms,
+        started.elapsed().as_secs_f64() * 1000.0,
+    ) {
+        // Preserve the RNG transition of the ordinary completed 6x4 search.
+        // These rack draws are cheap; only reply move generation is redundant.
+        for _ in 0..ranked.len() * trials {
+            let (_, new_rng) = sample_opponent(py, unseen, opponent_rack_size, rng.bind(py))?;
+            rng = new_rng;
+        }
+        return Ok((Some(equity_top), rng, 0));
+    }
     let common_sample_count = trials + if pair_trial_extra_roots > 0 { 1 } else { 0 };
     let mut common_reply_racks =
         Vec::with_capacity(if pair_trial_samples { common_sample_count } else { 0 });
@@ -1976,6 +2029,54 @@ fn rack_counts_to_leave(rack_counts: &[i32; 27]) -> f64 {
 #[cfg(test)]
 mod inner_exchange_tests {
     use super::*;
+
+    fn play(score: i32) -> ScoredPlacement {
+        ScoredPlacement {
+            score,
+            main_word: String::new(),
+            words: Vec::new(),
+            row: 0,
+            col: 0,
+            horizontal: true,
+            placements: Vec::new(),
+        }
+    }
+
+    #[test]
+    fn guarded_skip_requires_one_score_feasible_root_and_supported_mode() {
+        let sole = vec![play(40), play(39), play(35)];
+        let multiple = vec![play(40), play(40), play(35)];
+        let empty: Vec<ScoredPlacement> = Vec::new();
+        let allowed = |ranked: &[ScoredPlacement]| {
+            should_skip_sole_feasible_guarded_rollout(
+                ranked, true, true, 4, false, 0, None, Some(2000.0), 100.0,
+            )
+        };
+        assert!(allowed(&sole));
+        assert!(!allowed(&multiple));
+        assert!(!allowed(&empty));
+        assert!(!should_skip_sole_feasible_guarded_rollout(
+            &sole, false, true, 4, false, 0, None, Some(2000.0), 100.0,
+        ));
+        assert!(!should_skip_sole_feasible_guarded_rollout(
+            &sole, true, false, 4, false, 0, None, Some(2000.0), 100.0,
+        ));
+        assert!(!should_skip_sole_feasible_guarded_rollout(
+            &sole, true, true, 0, false, 0, None, Some(2000.0), 100.0,
+        ));
+        assert!(!should_skip_sole_feasible_guarded_rollout(
+            &sole, true, true, 4, true, 0, None, Some(2000.0), 100.0,
+        ));
+        assert!(!should_skip_sole_feasible_guarded_rollout(
+            &sole, true, true, 4, false, 1, None, Some(2000.0), 100.0,
+        ));
+        assert!(!should_skip_sole_feasible_guarded_rollout(
+            &sole, true, true, 4, false, 0, Some(0.25), Some(2000.0), 100.0,
+        ));
+        assert!(!should_skip_sole_feasible_guarded_rollout(
+            &sole, true, true, 4, false, 0, None, Some(2000.0), 1500.1,
+        ));
+    }
 
     #[test]
     fn exchange_ineligible_when_bag_below_minimum() {
@@ -8384,6 +8485,7 @@ pub fn search_choose_depth2(
                     false,
                     0,
                     None,
+                    false,
                 )?;
                 return Ok((
                     play,

@@ -1,0 +1,9 @@
+# M1320 sole-feasible-root skip integrity closeout
+
+**Verdict: no candidate retained; contract screen could not verify the complete preregistered matrix.** The sole-feasible subgroup passed, but four non-sole roots did not reproduce the historical actions because the M1319 frozen views omitted the SearchAgent RNG state at the start of the recorded decision.
+
+The prototype was restricted to guarded native depth one, required one score-feasible root and >=500ms deadline slack, consumed the same 24 rack draws, and reported zero simulations. On all 8 sole-feasible roots, all 8 repeats selected static rank one, completed zero simulations, advanced RNG exactly as 24 native-equivalent shuffles, and stayed under the clock. The other 8 roots correctly performed 24 simulations, but 4 chose different actions from M1319's saved historical action. Their current root seed alone cannot reconstruct the old RNG state after prior game decisions. The preregistered whole-matrix action criterion is therefore **not verified**; no criteria were changed after observation.
+
+The experiment does not show a candidate-caused move-selection difference on non-sole roots; the optimization branch is ineligible there. It also does not establish the 24-draw RNG equality of historical calls under deadline interruption. The candidate source was removed from the working tree, its scoped patch was archived, and the installed release extension was rebuilt from baseline. No default change, strength inference, or official seed use.
+
+Evidence: `M1319_sole_feasible_root_skip_preflight_views.json`, `M1320_sole_feasible_skip_contract_results.json`, `M1320_sole_feasible_skip_candidate.patch`, and `M1320_sole_feasible_skip_source_freeze.json`. Next test must capture each public view and exact pre-decision RNG state together, then run baseline and opt-in candidate from that same state.

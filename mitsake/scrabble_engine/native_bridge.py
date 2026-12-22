@@ -935,6 +935,9 @@ def native_search_choose(
         pair_trial_samples=bool(getattr(agent, "pair_trial_samples", False)),
         pair_trial_extra_roots=int(getattr(agent, "pair_trial_extra_roots", 0)),
         equity_lead_floor=agent.equity_lead_floor,
+        skip_sole_feasible_guarded_rollout=bool(
+            getattr(agent, "skip_sole_feasible_guarded_rollout", False)
+        ),
     )
     elapsed = time.perf_counter() - started
     agent.rng.setstate(_normalize_rng_state(new_rng))
