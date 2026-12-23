@@ -1,0 +1,5 @@
+# M1350 protocol amendment 01 — SIU executable and replacement smoke seed
+
+The first smoke invocation on seed 20303051 launched the Macondo v1.0.8 shell (`macondo.exe`) instead of the SIU engine (`macondo-zig.exe`). The SIU handshake failed before any game completed. Seed 20303051 is permanently `INVOKED_RETIRED`; no outcome was analyzed. A seedless direct SIU handshake against the correct local `macondo-zig.exe` then passed, identifying MacondoZig v1.0.8 / SIU 0.3 with `auto` capability under four threads and the frozen `macondo-tf` model.
+
+This amendment changes only the executable path and smoke seed. Retire smoke seed 20303051 and use fresh smoke seed **20303084** in a separately named `smoke02` output set. The main block **20303052–20303083**, both arm configurations, the 2,000 ms clocks, sample size, analyses, gates and eight-hour main cap are unchanged. Main remains reserved and uninvoked until smoke02 passes both blind audits. Freeze v02 includes this amendment and the explicit `macondo-zig.exe` path. Do not reuse or aggregate the failed smoke attempt.

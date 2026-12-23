@@ -17,10 +17,10 @@ ROOT = Path(__file__).resolve().parents[1]
 REPO = ROOT.parent
 EXP = REPO / "ai-vault-scrabble/AI_Vault/experiments"
 PREREG = EXP / "M1350_macondo_v108_capfill_confirmation_preregistration.md"
-FREEZE = EXP / "M1350_source_freeze.json"
+FREEZE = EXP / "M1350_source_freeze_v02.json"
 BASE_SEED = 20303052
 CLUSTERS = 32
-SMOKE_SEED = 20303051
+SMOKE_SEED = 20303084
 BOOTSTRAP_SEED = 13500001
 N_BOOT = 20_000
 MACONDO = REPO / ".tools/macondo-v1.0.8/unpacked"
@@ -60,7 +60,7 @@ def freeze() -> None:
     from scrabble_engine.lexicon import default_lexicon_path
     lexicon = default_lexicon_path()
     files = {
-        PREREG, Path(__file__).resolve(), ROOT / "scripts/ex043_macondo_panel.py",
+        PREREG, EXP / "M1350_protocol_amendment_01.md", Path(__file__).resolve(), ROOT / "scripts/ex043_macondo_panel.py",
         ROOT / "scripts/m1247_view_generation_audit.py", ROOT / "scrabble_engine/agents.py",
         ROOT / "scrabble_engine/macondo_match.py", ROOT / "scrabble_engine/native_bridge.py",
         ROOT / "scrabble_native/src/search.rs", ROOT / "scrabble_native/src/lib.rs",
@@ -68,8 +68,8 @@ def freeze() -> None:
         MACONDO / "macondo-zig.exe",
     }
     files.update(p for p in (MACONDO / "data").rglob("*") if p.is_file())
-    outputs = [p for stage in ("smoke", "main") for arm in ARMS for p in artifact_paths(stem(stage, arm)).values()]
-    outputs += [EXP / "M1350_smoke_summary.json", EXP / "M1350_summary.json"]
+    outputs = [p for stage in ("smoke02", "main") for arm in ARMS for p in artifact_paths(stem(stage, arm)).values()]
+    outputs += [EXP / "M1350_smoke02_summary.json", EXP / "M1350_summary.json"]
     present = [str(p) for p in outputs if p.exists()]
     if present:
         raise SystemExit(f"M1350 output collision: {present[:5]}")
@@ -101,11 +101,12 @@ def verify_freeze() -> dict:
 
 
 def command(stage: str, arm: str) -> list[str]:
-    base, clusters = (SMOKE_SEED, 1) if stage == "smoke" else (BASE_SEED, CLUSTERS)
+    base, clusters = (SMOKE_SEED, 1) if stage == "smoke02" else (BASE_SEED, CLUSTERS)
     args = [
         str(PYTHON), "scripts/ex043_macondo_panel.py", "--base-seed", str(base),
         "--games", str(2 * clusters), "--seat-swap-pairs", "--preserve-agent-racks",
-        "--macondo-dir", str(MACONDO), "--macondo-opponent", "macondo-zig-auto",
+        "--macondo-dir", str(MACONDO), "--macondo-exe", str(MACONDO / "macondo-zig.exe"),
+        "--macondo-opponent", "macondo-zig-auto",
         "--opponent-version", "macondo-zig-v1.0.8+NWL23", "--siu-model", "macondo-tf",
         "--siu-threads", "4", "--siu-onnx-threads", "1", "--siu-movetime-ms", "2000",
         "--search-workers", "4", "--search-candidates", "12", "--search-trials", "8",
@@ -127,8 +128,8 @@ def command(stage: str, arm: str) -> list[str]:
 
 def run_stage(stage: str) -> None:
     verify_freeze()
-    if stage not in ("smoke", "main"):
-        raise SystemExit("stage must be smoke or main")
+    if stage not in ("smoke02", "main"):
+        raise SystemExit("stage must be smoke02 or main")
     arms = list(ARMS)
     started = time.monotonic()
     for arm in arms:
@@ -140,7 +141,7 @@ def run_stage(stage: str) -> None:
             base = r"C:\Users\abdul\AppData\Local\Programs\Python\Python315"
             env["PYTHONHOME"] = base
             env["PATH"] = base + ";" + str(Path(base) / "DLLs") + ";" + env.get("PATH", "")
-            remaining = (30 * 60 if stage == "smoke" else 8 * 60 * 60) - (time.monotonic() - started)
+            remaining = (30 * 60 if stage == "smoke02" else 8 * 60 * 60) - (time.monotonic() - started)
             if remaining <= 0:
                 raise SystemExit(f"M1350 {stage} combined wall cap exhausted")
             proc = subprocess.run(command(stage, arm), cwd=ROOT, env=env,
@@ -149,11 +150,11 @@ def run_stage(stage: str) -> None:
             raise SystemExit(f"M1350 {stage} {arm} exited {proc.returncode}; no retry or analysis")
     for arm in arms:
         audit_arm(stage, arm)
-    if stage == "smoke":
+    if stage == "smoke02":
         summary = {"experiment": "M1350", "stage": "SMOKE_INTEGRITY_PASS",
                    "seed": SMOKE_SEED, "outcomes_read": False,
                    "audit_sha256": {arm: sha(artifact_paths(stem(stage, arm))["audit"]) for arm in arms}}
-        with (EXP / "M1350_smoke_summary.json").open("x", encoding="utf-8", newline="\n") as f:
+        with (EXP / "M1350_smoke02_summary.json").open("x", encoding="utf-8", newline="\n") as f:
             json.dump(summary, f, indent=2)
             f.write("\n")
         print(json.dumps(summary, indent=2))
@@ -166,7 +167,7 @@ def audit_arm(stage: str, arm: str) -> dict:
     paths = artifact_paths(stem(stage, arm))
     if paths["audit"].exists():
         raise SystemExit(f"refusing to overwrite audit {paths['audit']}")
-    base, clusters = (SMOKE_SEED, 1) if stage == "smoke" else (BASE_SEED, CLUSTERS)
+    base, clusters = (SMOKE_SEED, 1) if stage == "smoke02" else (BASE_SEED, CLUSTERS)
     replay.EXPERIMENT_ID, replay.BASE_SEED = stem(stage, arm), base
     replay.CLUSTERS, replay.GAMES, replay.DECISION_LIMIT_MS = clusters, clusters * 2, 2050.0
     replay.EXPECTED_WORKERS, replay.EXPECTED_SIU_MODEL = 4, "macondo-tf"
@@ -278,7 +279,7 @@ def analyze() -> None:
 
 def main() -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("stage", choices=("freeze", "smoke", "main"))
+    parser.add_argument("stage", choices=("freeze", "smoke02", "main"))
     args = parser.parse_args()
     if args.stage == "freeze":
         freeze()
