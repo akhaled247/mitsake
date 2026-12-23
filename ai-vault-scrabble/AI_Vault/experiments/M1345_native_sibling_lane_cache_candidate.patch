@@ -1,0 +1,614 @@
+diff --git a/mitsake/scrabble_engine/agents.py b/mitsake/scrabble_engine/agents.py
+index bb3b8d80..1ce6cabe 100644
+--- a/mitsake/scrabble_engine/agents.py
++++ b/mitsake/scrabble_engine/agents.py
+@@ -434,6 +434,7 @@ class SearchAgent:
+         search_depth2_mccfr_rack_response: bool = False,
+         search_depth2_ismcts_rack_response: bool = False,
+         search_depth2_movegen_context_cache: bool = False,
++        search_depth2_sibling_lane_cache: bool = False,
+         search_depth2_parallel_inner_movegen: bool = False,
+         search_depth2_symmetric_root_support: bool = False,
+         search_gumbel_root_policy_improvement: bool = False,
+@@ -612,6 +613,16 @@ class SearchAgent:
+             raise ValueError("search_depth2_ismcts_rack_response requires the registered EX-242 court")
+         if search_depth2_movegen_context_cache and (rollout_depth != 2 or search_parallel_rollouts):
+             raise ValueError("search_depth2_movegen_context_cache requires serial depth-2 rollouts")
++        if search_depth2_sibling_lane_cache and (
++            not search_depth2_movegen_context_cache
++            or rollout_depth != 2
++            or search_parallel_rollouts
++            or search_cooperative_movegen_deadline
++            or total_decision_deadline_ms is not None
++        ):
++            raise ValueError(
++                "search_depth2_sibling_lane_cache requires context caching and serial depth-2 rollouts without a cooperative deadline"
++            )
+         if search_depth2_parallel_inner_movegen and (
+             rollout_depth != 2
+             or candidates != 12
+@@ -1387,6 +1398,7 @@ class SearchAgent:
+         self.search_depth2_mccfr_rack_response = bool(search_depth2_mccfr_rack_response)
+         self.search_depth2_ismcts_rack_response = bool(search_depth2_ismcts_rack_response)
+         self.search_depth2_movegen_context_cache = bool(search_depth2_movegen_context_cache)
++        self.search_depth2_sibling_lane_cache = bool(search_depth2_sibling_lane_cache)
+         self.search_depth2_parallel_inner_movegen = bool(search_depth2_parallel_inner_movegen)
+         self.search_depth2_symmetric_root_support = bool(search_depth2_symmetric_root_support)
+         self.search_gumbel_root_policy_improvement = bool(search_gumbel_root_policy_improvement)
+diff --git a/mitsake/scrabble_engine/native_bridge.py b/mitsake/scrabble_engine/native_bridge.py
+index 6ce4d9af..6a528aef 100644
+--- a/mitsake/scrabble_engine/native_bridge.py
++++ b/mitsake/scrabble_engine/native_bridge.py
+@@ -1132,6 +1132,7 @@ def native_search_choose_depth2(
+             bool(getattr(agent, "search_depth2_symmetric_root_support", False)),
+             bool(getattr(agent, "search_depth2_parallel_inner_movegen", False)),
+             getattr(agent, "diagnostic_fixed_root_keys", None),
++            bool(getattr(agent, "search_depth2_sibling_lane_cache", False)),
+         )
+     )
+     native_search_call_ms = (time.perf_counter() - native_call_started) * 1000.0
+diff --git a/mitsake/scrabble_native/src/lib.rs b/mitsake/scrabble_native/src/lib.rs
+index 92acd796..8ef2c52c 100644
+--- a/mitsake/scrabble_native/src/lib.rs
++++ b/mitsake/scrabble_native/src/lib.rs
+@@ -3932,7 +3932,7 @@ fn constrained_score_guard_index(
+ }
+ 
+ #[pyfunction]
+-#[pyo3(signature = (board, rack_counts, cross_masks, unseen, opponent_rack_size, bag_count, candidates, trials, cap_ms, reject_score_sacrifice, rng_state, candidate_pool="equity", pair_trial_samples=false, depth2_equity_gap_max=None, match_margin_bias=0.0, trial_rebalance_top_k=0, leave_weighted_rack_sample=0.0, pv_placement_key=None, pv_candidate_first=false, depth2_inner_eval="score", sequential_halving=false, peg1_worlds=false, rollout_depth=2, stop99=false, reply_topk=0, reply_tau=10.0, reply_score_uniform=false, pure_depth2=false, posterior_racks=None, depth2_objective="spread", initial_spread=0.0, depth2_transition="legacy", endgame_mode="wespa_double", consecutive_zeros=0, bingo_stratified=false, board_bingo_stratified=false, clock_policy="flat", depth2_allocator="uniform", bingo_quiescence_extension=false, incremental_cross_masks=false, rave_rack_leave=false, parallel_rollouts=false, parallel_root_policy="legacy_fixed", parallel_root_movegen=false, rack_point_control_variate=false, antithetic_rack_pairs=false, complete_game_rollouts=false, mccfr_rack_response=false, ismcts_rack_response=false, movegen_context_cache=false, peg1_preendgame=false, peg1_iterative_tt=false, peg1_shared_tt=false, peg1_group_duplicate_draws=false, peg1_round_robin_worlds=false, peg1_lmr=false, peg1_aspiration=false, peg1_pvs=false, bingo_threat_extension=false, lead_flip_extension=false, gumbel_root_policy_improvement=false, include_root_gen_in_cap=false, cooperative_movegen_deadline=false, diagnostic_stage_timing=false, diagnostic_response_cache_probe=false, cached_equity_rank_keys=true, decision_diagnostics=false, partial_opponent_rack_draw=false, symmetric_root_support=false, parallel_inner_movegen=false, fixed_root_keys=None))]
++#[pyo3(signature = (board, rack_counts, cross_masks, unseen, opponent_rack_size, bag_count, candidates, trials, cap_ms, reject_score_sacrifice, rng_state, candidate_pool="equity", pair_trial_samples=false, depth2_equity_gap_max=None, match_margin_bias=0.0, trial_rebalance_top_k=0, leave_weighted_rack_sample=0.0, pv_placement_key=None, pv_candidate_first=false, depth2_inner_eval="score", sequential_halving=false, peg1_worlds=false, rollout_depth=2, stop99=false, reply_topk=0, reply_tau=10.0, reply_score_uniform=false, pure_depth2=false, posterior_racks=None, depth2_objective="spread", initial_spread=0.0, depth2_transition="legacy", endgame_mode="wespa_double", consecutive_zeros=0, bingo_stratified=false, board_bingo_stratified=false, clock_policy="flat", depth2_allocator="uniform", bingo_quiescence_extension=false, incremental_cross_masks=false, rave_rack_leave=false, parallel_rollouts=false, parallel_root_policy="legacy_fixed", parallel_root_movegen=false, rack_point_control_variate=false, antithetic_rack_pairs=false, complete_game_rollouts=false, mccfr_rack_response=false, ismcts_rack_response=false, movegen_context_cache=false, peg1_preendgame=false, peg1_iterative_tt=false, peg1_shared_tt=false, peg1_group_duplicate_draws=false, peg1_round_robin_worlds=false, peg1_lmr=false, peg1_aspiration=false, peg1_pvs=false, bingo_threat_extension=false, lead_flip_extension=false, gumbel_root_policy_improvement=false, include_root_gen_in_cap=false, cooperative_movegen_deadline=false, diagnostic_stage_timing=false, diagnostic_response_cache_probe=false, cached_equity_rank_keys=true, decision_diagnostics=false, partial_opponent_rack_draw=false, symmetric_root_support=false, parallel_inner_movegen=false, fixed_root_keys=None, sibling_lane_cache=false))]
+ fn search_choose_depth2(
+     py: Python<'_>,
+     board: &[u8],
+@@ -4006,6 +4006,7 @@ fn search_choose_depth2(
+     symmetric_root_support: bool,
+     parallel_inner_movegen: bool,
+     fixed_root_keys: Option<Vec<Vec<(usize, usize, u8, bool)>>>,
++    sibling_lane_cache: bool,
+ ) -> PyResult<(
+     Option<(
+         i32,
+@@ -4169,6 +4170,7 @@ fn search_choose_depth2(
+         partial_opponent_rack_draw,
+         symmetric_root_support,
+         fixed_root_keys.as_deref(),
++        sibling_lane_cache,
+         rng_state.into(),
+         trie,
+     )?;
+@@ -4418,6 +4420,7 @@ fn scrabble_native(m: &Bound<'_, PyModule>) -> PyResult<()> {
+     m.add_function(wrap_pyfunction!(last_depth2_deadline_telemetry, m)?)?;
+     m.add_function(wrap_pyfunction!(last_depth2_partial_root_comparison, m)?)?;
+     m.add_function(wrap_pyfunction!(last_depth2_cvar_diagnostics, m)?)?;
++    m.add_function(wrap_pyfunction!(last_sibling_lane_cache_stats, m)?)?;
+     m.add_function(wrap_pyfunction!(last_depth2_bai_telemetry, m)?)?;
+     m.add_function(wrap_pyfunction!(
+         arm_depth2_first_reply_best_play_profile,
+@@ -4496,6 +4499,11 @@ fn last_depth2_cvar_diagnostics() -> (i8, bool, bool) {
+     search::last_depth2_cvar_diagnostics()
+ }
+ 
++#[pyfunction]
++fn last_sibling_lane_cache_stats() -> (u32, u32, u32) {
++    movegen::last_sibling_lane_cache_stats()
++}
++
+ #[pyfunction]
+ fn last_depth2_bai_telemetry() -> (u32, u32, u32, u32, u8) {
+     search::last_depth2_bai_telemetry()
+diff --git a/mitsake/scrabble_native/src/movegen.rs b/mitsake/scrabble_native/src/movegen.rs
+index 50e71cfb..2f50f5d1 100644
+--- a/mitsake/scrabble_native/src/movegen.rs
++++ b/mitsake/scrabble_native/src/movegen.rs
+@@ -1399,6 +1399,12 @@ thread_local! {
+     static PARALLEL_INNER_BEST_MOVEGEN_ENABLED: Cell<bool> = const { Cell::new(false) };
+     static MOVEGEN_CONTEXT_CACHE_ENABLED: Cell<bool> = const { Cell::new(false) };
+     static MOVEGEN_CONTEXT_CACHE: RefCell<HashMap<[u8; CELLS], MovegenBoardContext>> = RefCell::new(HashMap::new());
++    static SIBLING_LANE_CACHE_ENABLED: Cell<bool> = const { Cell::new(false) };
++    static SIBLING_LANE_CACHE: RefCell<HashMap<Vec<u8>, LaneScoreSummary>> = RefCell::new(HashMap::new());
++    static SIBLING_LANE_HITS: Cell<u32> = const { Cell::new(0) };
++    static SIBLING_LANE_MISSES: Cell<u32> = const { Cell::new(0) };
++    static SIBLING_LANE_PEAK: Cell<u32> = const { Cell::new(0) };
++    static LAST_SIBLING_LANE_STATS: RefCell<(u32, u32, u32)> = const { RefCell::new((0, 0, 0)) };
+     static MOVEGEN_CONTEXTS_BUILT: Cell<u32> = const { Cell::new(0) };
+     static MOVEGEN_CONTEXTS_REUSED: Cell<u32> = const { Cell::new(0) };
+     static MOVEGEN_DEADLINE: Cell<Option<Instant>> = const { Cell::new(None) };
+@@ -1501,6 +1507,44 @@ thread_local! {
+     static MOVEGEN_TEST_VISIT_COUNT: Cell<usize> = const { Cell::new(0) };
+ }
+ 
++#[derive(Clone)]
++struct LaneScoreSummary {
++    max_score: i32,
++    legal_count: i32,
++    single_tile_keys: Vec<Vec<(usize, usize, u8, bool)>>,
++    best: Option<ScoredPlacement>,
++}
++
++pub struct SiblingLaneCacheGuard;
++
++impl SiblingLaneCacheGuard {
++    pub fn new(enabled: bool) -> Self {
++        SIBLING_LANE_CACHE.with(|cache| cache.borrow_mut().clear());
++        SIBLING_LANE_HITS.with(|count| count.set(0));
++        SIBLING_LANE_MISSES.with(|count| count.set(0));
++        SIBLING_LANE_PEAK.with(|count| count.set(0));
++        SIBLING_LANE_CACHE_ENABLED.with(|flag| flag.set(enabled));
++        Self
++    }
++}
++
++impl Drop for SiblingLaneCacheGuard {
++    fn drop(&mut self) {
++        let stats = (
++            SIBLING_LANE_HITS.with(Cell::get),
++            SIBLING_LANE_MISSES.with(Cell::get),
++            SIBLING_LANE_PEAK.with(Cell::get),
++        );
++        LAST_SIBLING_LANE_STATS.with(|slot| *slot.borrow_mut() = stats);
++        SIBLING_LANE_CACHE_ENABLED.with(|flag| flag.set(false));
++        SIBLING_LANE_CACHE.with(|cache| cache.borrow_mut().clear());
++    }
++}
++
++pub fn last_sibling_lane_cache_stats() -> (u32, u32, u32) {
++    LAST_SIBLING_LANE_STATS.with(|slot| *slot.borrow())
++}
++
+ /// Installs a cooperative deadline for GADDAG traversals on the current thread.
+ /// The normal move-generation APIs remain exhaustive when no guard is active.
+ pub struct MovegenDeadlineGuard {
+@@ -1815,6 +1859,17 @@ fn generate_plays_max_score_with_context(
+             count: 0,
+         };
+     }
++    if SIBLING_LANE_CACHE_ENABLED.with(Cell::get)
++        && MOVEGEN_DEADLINE.with(Cell::get).is_none()
++    {
++        return generate_plays_max_score_with_sibling_lane_cache(
++            board,
++            rack_counts,
++            cross_masks,
++            trie,
++            context,
++        );
++    }
+     let mut acc = ScanAcc {
+         running_max: 0,
+         running_count: 0,
+@@ -1869,6 +1924,178 @@ fn generate_plays_max_score_with_context(
+     }
+ }
+ 
++fn sibling_lane_signature(
++    board: &[u8; CELLS],
++    rack_counts: &[i32; 27],
++    cross_masks: &[u32],
++    horizontal: bool,
++    fixed: usize,
++    anchors: &[usize],
++    mode: u8,
++) -> Vec<u8> {
++    let mut key = Vec::with_capacity(160);
++    key.push(mode);
++    key.push(u8::from(horizontal));
++    key.push(fixed as u8);
++    for count in rack_counts {
++        key.push((*count).clamp(0, u8::MAX as i32) as u8);
++    }
++    for index in 0..BOARD_SIZE {
++        let (row, col) = coord(fixed, index, horizontal);
++        key.push(board[row * BOARD_SIZE + col]);
++    }
++    key.push(anchors.len() as u8);
++    for &anchor in anchors {
++        key.push(anchor as u8);
++    }
++    for index in 0..BOARD_SIZE {
++        let (row, col) = coord(fixed, index, horizontal);
++        if board[row * BOARD_SIZE + col] != 0 {
++            continue;
++        }
++        let cell = row * BOARD_SIZE + col;
++        let mask_index = cell * 2 + usize::from(!horizontal);
++        key.extend_from_slice(&cross_masks.get(mask_index).copied().unwrap_or(0).to_le_bytes());
++
++        let (dr, dc) = if horizontal { (1isize, 0isize) } else { (0, 1) };
++        let mut before = Vec::with_capacity(BOARD_SIZE);
++        let (mut r, mut c) = (row as isize - dr, col as isize - dc);
++        while r >= 0 && c >= 0 && r < BOARD_SIZE as isize && c < BOARD_SIZE as isize {
++            let tile = board[r as usize * BOARD_SIZE + c as usize];
++            if tile == 0 {
++                break;
++            }
++            before.push(tile);
++            r -= dr;
++            c -= dc;
++        }
++        before.reverse();
++        let mut after = Vec::with_capacity(BOARD_SIZE);
++        let (mut r, mut c) = (row as isize + dr, col as isize + dc);
++        while r >= 0 && c >= 0 && r < BOARD_SIZE as isize && c < BOARD_SIZE as isize {
++            let tile = board[r as usize * BOARD_SIZE + c as usize];
++            if tile == 0 {
++                break;
++            }
++            after.push(tile);
++            r += dr;
++            c += dc;
++        }
++        key.push(before.len() as u8);
++        key.extend_from_slice(&before);
++        key.push(after.len() as u8);
++        key.extend_from_slice(&after);
++    }
++    key
++}
++
++fn generate_plays_max_score_with_sibling_lane_cache(
++    board: &[u8; CELLS],
++    rack_counts: &[i32; 27],
++    cross_masks: &[u32],
++    trie: &Trie,
++    context: &MovegenBoardContext,
++) -> MaxScoreResult {
++    let mut result = MaxScoreResult {
++        max_score: 0,
++        count: 0,
++    };
++    let mut seen_single = std::collections::HashSet::new();
++    let mut counts = *rack_counts;
++    for horizontal in [true, false] {
++        for fixed in 0..BOARD_SIZE {
++            let anchors = context.lane_anchor_indexes(horizontal, fixed);
++            if anchors.is_empty() {
++                continue;
++            }
++            let key = sibling_lane_signature(
++                board,
++                rack_counts,
++                cross_masks,
++                horizontal,
++                fixed,
++                anchors,
++                1,
++            );
++            let cached = SIBLING_LANE_CACHE.with(|cache| cache.borrow().get(&key).cloned());
++            let summary = if let Some(summary) = cached {
++                SIBLING_LANE_HITS.with(|count| count.set(count.get().saturating_add(1)));
++                summary
++            } else {
++                SIBLING_LANE_MISSES.with(|count| count.set(count.get().saturating_add(1)));
++                let mut lane_acc = ScanAcc {
++                    running_max: 0,
++                    running_count: 0,
++                    seen: std::collections::HashSet::new(),
++                    best: None,
++                    track_best: false,
++                    track_all: false,
++                    track_equity: false,
++                    track_softmax: false,
++                    softmax_compact_dedup: false,
++                    softmax_temperature: 1.0,
++                    softmax_max: f64::NEG_INFINITY,
++                    softmax_sum: 0.0,
++                    softmax_observed_value: None,
++                    softmax_observed_key: 0,
++                    softmax_seen: std::collections::HashSet::new(),
++                    softmax_sample_rng: None,
++                    softmax_sampled: None,
++                    best_equity: 0.0,
++                    orig_counts: [0; 27],
++                    topk: Vec::new(),
++                    topk_k: 0,
++                    topk_by_score: false,
++                    all: Vec::new(),
++                    track_bingo_patterns: false,
++                    bingo_patterns: std::collections::BTreeSet::new(),
++                };
++                counts.copy_from_slice(rack_counts);
++                scan_line(
++                    board,
++                    trie,
++                    &mut counts,
++                    &context.anchor_set,
++                    horizontal,
++                    fixed,
++                    anchors,
++                    &mut lane_acc,
++                    cross_masks,
++                    None,
++                );
++                let summary = LaneScoreSummary {
++                    max_score: lane_acc.running_max,
++                    legal_count: lane_acc.running_count,
++                    single_tile_keys: lane_acc
++                        .seen
++                        .into_iter()
++                        .filter(|placement| placement.len() == 1)
++                        .collect(),
++                    best: None,
++                };
++                SIBLING_LANE_CACHE.with(|cache| {
++                    let mut cache = cache.borrow_mut();
++                    if cache.len() < 4096 {
++                        cache.insert(key, summary.clone());
++                        SIBLING_LANE_PEAK.with(|peak| {
++                            peak.set(peak.get().max(cache.len() as u32))
++                        });
++                    }
++                });
++                summary
++            };
++            let duplicate_singles = summary
++                .single_tile_keys
++                .iter()
++                .filter(|placement| !seen_single.insert((*placement).clone()))
++                .count() as i32;
++            result.max_score = result.max_score.max(summary.max_score);
++            result.count += summary.legal_count - duplicate_singles;
++        }
++    }
++    result
++}
++
+ /// Opt-in diagnostic for the official uncached max-score generator.
+ /// Compiled only with `--features maxscore-profile`. Never consults
+ /// `MovegenBoardContext` or the context cache.
+@@ -2858,6 +3085,7 @@ mod movegen_context_tests {
+         generate_plays_best, generate_plays_best_static_equity, generate_plays_best_with_context,
+         generate_plays_max_score, set_parallel_inner_best_movegen,
+         MovegenBoardContext, MovegenContextCacheGuard, MovegenDeadlineGuard,
++        SiblingLaneCacheGuard,
+         MOVEGEN_TEST_VISIT_BUDGET, MOVEGEN_TEST_VISIT_COUNT,
+     };
+     use crate::board::{pack_cross_masks, BOARD_SIZE, CELLS, CENTER};
+@@ -3364,6 +3592,68 @@ mod movegen_context_tests {
+         assert_eq!(guard.stats(), (1, 2));
+     }
+ 
++    #[test]
++    fn sibling_lane_cache_preserves_max_score_and_unique_legal_count() {
++        let lexicon = trie(&[
++            "AT", "ATE", "CAT", "CATS", "SAT", "SEA", "TEA", "EAT", "TAS", "ACT",
++        ]);
++        let mut parent = [0u8; CELLS];
++        parent[CENTER * BOARD_SIZE + CENTER] = 2;
++        parent[CENTER * BOARD_SIZE + CENTER + 1] = 1;
++        let child_a = apply_fixture_placements(
++            &parent,
++            &[(CENTER + 1, CENTER, 19, false), (CENTER + 1, CENTER + 1, 0, true)],
++        );
++        let child_b = apply_fixture_placements(
++            &parent,
++            &[(CENTER - 1, CENTER, 18, false), (CENTER - 1, CENTER + 1, 4, false)],
++        );
++        let mut rack = [0i32; 27];
++        for letter in [0usize, 4, 18, 19, 26] {
++            rack[letter] += 1;
++        }
++        let masks_a = pack_cross_masks(&child_a, &lexicon);
++        let masks_b = pack_cross_masks(&child_b, &lexicon);
++        let uncached_context = MovegenContextCacheGuard::new(false);
++        let expected_a = generate_plays_max_score(&child_a, &rack, &masks_a, &lexicon);
++        let expected_b = generate_plays_max_score(&child_b, &rack, &masks_b, &lexicon);
++        let expected_best_a = super::generate_plays_best(&child_a, &rack, &masks_a, &lexicon);
++        let expected_best_b = super::generate_plays_best(&child_b, &rack, &masks_b, &lexicon);
++        drop(uncached_context);
++
++        let context_guard = MovegenContextCacheGuard::new(true);
++        let lane_guard = SiblingLaneCacheGuard::new(true);
++        let actual_a = generate_plays_max_score(&child_a, &rack, &masks_a, &lexicon);
++        let actual_b = generate_plays_max_score(&child_b, &rack, &masks_b, &lexicon);
++        let actual_a_again = generate_plays_max_score(&child_a, &rack, &masks_a, &lexicon);
++        let actual_best_a = super::generate_plays_best(&child_a, &rack, &masks_a, &lexicon);
++        let actual_best_b = super::generate_plays_best(&child_b, &rack, &masks_b, &lexicon);
++        for (expected, actual) in [
++            (&expected_a, &actual_a),
++            (&expected_b, &actual_b),
++            (&expected_a, &actual_a_again),
++        ] {
++            assert_eq!(expected.max_score, actual.max_score);
++            assert_eq!(expected.count, actual.count);
++        }
++        assert_eq!(expected_best_a.count, actual_best_a.count);
++        assert_eq!(expected_best_b.count, actual_best_b.count);
++        let best_identity = |best: &Option<super::ScoredPlacement>| {
++            best.as_ref().map(|play| {
++                (
++                    play.score,
++                    play.placements.clone(),
++                    play.main_word.clone(),
++                    play.horizontal,
++                )
++            })
++        };
++        assert_eq!(best_identity(&expected_best_a.best), best_identity(&actual_best_a.best));
++        assert_eq!(best_identity(&expected_best_b.best), best_identity(&actual_best_b.best));
++        drop(lane_guard);
++        drop(context_guard);
++    }
++
+     #[test]
+     fn cached_max_score_parity_spans_board_crossings_blanks_and_racks() {
+         let lexicon = trie(&[
+@@ -3697,6 +3987,17 @@ pub fn generate_plays_best_with_context(
+             count: 0,
+         };
+     }
++    if SIBLING_LANE_CACHE_ENABLED.with(Cell::get)
++        && MOVEGEN_DEADLINE.with(Cell::get).is_none()
++    {
++        return generate_plays_best_with_sibling_lane_cache(
++            board,
++            rack_counts,
++            cross_masks,
++            trie,
++            context,
++        );
++    }
+     let mut acc = ScanAcc {
+         running_max: 0,
+         running_count: 0,
+@@ -3752,6 +4053,121 @@ pub fn generate_plays_best_with_context(
+     }
+ }
+ 
++fn generate_plays_best_with_sibling_lane_cache(
++    board: &[u8; CELLS],
++    rack_counts: &[i32; 27],
++    cross_masks: &[u32],
++    trie: &Trie,
++    context: &MovegenBoardContext,
++) -> BestPlayResult {
++    let mut result = BestPlayResult {
++        best: None,
++        count: 0,
++    };
++    let mut seen_single = std::collections::HashSet::new();
++    let mut counts = *rack_counts;
++    for horizontal in [true, false] {
++        for fixed in 0..BOARD_SIZE {
++            let anchors = context.lane_anchor_indexes(horizontal, fixed);
++            if anchors.is_empty() {
++                continue;
++            }
++            let key = sibling_lane_signature(
++                board,
++                rack_counts,
++                cross_masks,
++                horizontal,
++                fixed,
++                anchors,
++                2,
++            );
++            let cached = SIBLING_LANE_CACHE.with(|cache| cache.borrow().get(&key).cloned());
++            let summary = if let Some(summary) = cached {
++                SIBLING_LANE_HITS.with(|count| count.set(count.get().saturating_add(1)));
++                summary
++            } else {
++                SIBLING_LANE_MISSES.with(|count| count.set(count.get().saturating_add(1)));
++                let mut lane_acc = ScanAcc {
++                    running_max: 0,
++                    running_count: 0,
++                    seen: std::collections::HashSet::new(),
++                    best: None,
++                    track_best: true,
++                    track_all: false,
++                    track_equity: false,
++                    track_softmax: false,
++                    softmax_compact_dedup: false,
++                    softmax_temperature: 1.0,
++                    softmax_max: f64::NEG_INFINITY,
++                    softmax_sum: 0.0,
++                    softmax_observed_value: None,
++                    softmax_observed_key: 0,
++                    softmax_seen: std::collections::HashSet::new(),
++                    softmax_sample_rng: None,
++                    softmax_sampled: None,
++                    best_equity: 0.0,
++                    orig_counts: [0; 27],
++                    topk: Vec::new(),
++                    topk_k: 0,
++                    topk_by_score: false,
++                    all: Vec::new(),
++                    track_bingo_patterns: false,
++                    bingo_patterns: std::collections::BTreeSet::new(),
++                };
++                counts.copy_from_slice(rack_counts);
++                scan_line(
++                    board,
++                    trie,
++                    &mut counts,
++                    &context.anchor_set,
++                    horizontal,
++                    fixed,
++                    anchors,
++                    &mut lane_acc,
++                    cross_masks,
++                    None,
++                );
++                let summary = LaneScoreSummary {
++                    max_score: 0,
++                    legal_count: lane_acc.running_count,
++                    single_tile_keys: lane_acc
++                        .seen
++                        .into_iter()
++                        .filter(|placement| placement.len() == 1)
++                        .collect(),
++                    best: lane_acc.best,
++                };
++                SIBLING_LANE_CACHE.with(|cache| {
++                    let mut cache = cache.borrow_mut();
++                    if cache.len() < 4096 {
++                        cache.insert(key, summary.clone());
++                        SIBLING_LANE_PEAK.with(|peak| {
++                            peak.set(peak.get().max(cache.len() as u32))
++                        });
++                    }
++                });
++                summary
++            };
++            let duplicate_singles = summary
++                .single_tile_keys
++                .iter()
++                .filter(|placement| !seen_single.insert((*placement).clone()))
++                .count() as i32;
++            result.count += summary.legal_count - duplicate_singles;
++            if let Some(candidate) = summary.best {
++                if result
++                    .best
++                    .as_ref()
++                    .is_none_or(|incumbent| beats_incumbent(&candidate, incumbent))
++                {
++                    result.best = Some(candidate);
++                }
++            }
++        }
++    }
++    result
++}
++
+ /// Same search as `generate_plays_best`, with record/walk clocks on a separate
+ /// monomorphization. Default `generate_plays_best` does not take this path.
+ pub fn generate_plays_best_profiled(
+diff --git a/mitsake/scrabble_native/src/search.rs b/mitsake/scrabble_native/src/search.rs
+index e4b5112b..7ed49f24 100644
+--- a/mitsake/scrabble_native/src/search.rs
++++ b/mitsake/scrabble_native/src/search.rs
+@@ -321,6 +321,7 @@ use crate::movegen::{
+     generate_plays_max_score,
+     generate_plays_softmax_sample, generate_plays_topk_score, generate_plays_topk_static_equity,
+     set_parallel_inner_best_movegen, MovegenContextCacheGuard, MovegenDeadlineGuard,
++    SiblingLaneCacheGuard,
+     WorkerMovegenCacheScope,
+ };
+ use crate::py_rng::{
+@@ -7005,6 +7006,7 @@ pub fn search_choose_depth2(
+     partial_opponent_rack_draw: bool,
+     symmetric_root_support: bool,
+     diagnostic_fixed_root_keys: Option<&[Vec<(usize, usize, u8, bool)>]>,
++    sibling_lane_cache: bool,
+     mut rng_state: Py<PyAny>,
+     trie: &Trie,
+ ) -> PyResult<(Option<ScoredPlacement>, Py<PyAny>, Depth2DecisionStats)> {
+@@ -7394,6 +7396,11 @@ pub fn search_choose_depth2(
+             "movegen_context_cache requires serial depth-2 rollouts",
+         ));
+     }
++    if sibling_lane_cache && (!movegen_context_cache || rollout_depth != 2 || parallel_rollouts) {
++        return Err(PyValueError::new_err(
++            "sibling_lane_cache requires serial depth-2 rollouts and movegen_context_cache",
++        ));
++    }
+     if parallel_inner_movegen
+         && (rollout_depth != 2
+             || parallel_rollouts
+@@ -8127,6 +8134,7 @@ pub fn search_choose_depth2(
+         ));
+     }
+     let movegen_context_cache_guard = MovegenContextCacheGuard::new(movegen_context_cache);
++    let _sibling_lane_cache_guard = SiblingLaneCacheGuard::new(sibling_lane_cache);
+     let tiles_unseen = bag_count.saturating_add(opponent_rack_size);
+     let root_movegen_started = Instant::now();
+     let movegen_started = diagnostic_stage_timing.then(Instant::now);
