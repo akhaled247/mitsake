@@ -1,0 +1,5 @@
+# M1347 closeout — supported-action opponent bingo exposure
+
+**Result: registered mechanism gate failed.** On 20 outcome-blind public roots from 20 M1315 seed clusters, with six current supported actions and 32 common physical opponent-rack samples per root, the current policy's mean legal-bingo exposure was 11.41%. The lowest-exposure admissible supported alternative averaged 8.91%, a mean reduction of 2.50 percentage points. Zero roots met both registered thresholds (current exposure ≥12.5% and reduction ≥12.5pp); the gate required four. No terminal continuation, strength panel, or default change follows.
+
+The descriptive M1315 loss association did not translate into a recurring supported-action fix. The cohort was selected from public views without using game outcomes; the actual opponent rack was never read. Complete Python legal move generation took 321.2 seconds for 3,840 action/world checks. Source, lexicon, and trace hashes plus per-root rates and action hashes are in `M1347_opponent_bingo_exposure_preflight.json`.
