@@ -1,0 +1,54 @@
+{
+  "experiment": "M1350",
+  "stage": "ANALYZED_AFTER_BOTH_BLIND_AUDITS",
+  "clusters": 32,
+  "games_per_arm": 64,
+  "arms": {
+    "control": {
+      "games": 64,
+      "wins": 23,
+      "draws": 0,
+      "losses": 41,
+      "mean_game_spread": -14.875
+    },
+    "treatment": {
+      "games": 64,
+      "wins": 26,
+      "draws": 0,
+      "losses": 38,
+      "mean_game_spread": -5.921875
+    }
+  },
+  "absolute_candidate_mean_spread": -5.921875,
+  "absolute_candidate_spread_ci95_cluster": [
+    -28.0,
+    17.71875
+  ],
+  "candidate_minus_control_mean_match_points_per_cluster": 0.046875,
+  "candidate_minus_control_match_points_ci95_cluster": [
+    -0.109375,
+    0.21875
+  ],
+  "candidate_minus_control_mean_spread_per_cluster": 8.953125,
+  "candidate_minus_control_spread_ci95_cluster": [
+    -22.046875,
+    41.1875
+  ],
+  "search_and_opponent_total_decision_ms": {
+    "control": {
+      "search": 686360.215,
+      "macondo-zig-auto": 1230758.122
+    },
+    "treatment": {
+      "search": 878375.043,
+      "macondo-zig-auto": 1122304.498
+    }
+  },
+  "bootstrap_resamples": 20000,
+  "bootstrap_seed": 13500001,
+  "adoption_review_eligible": false,
+  "audit_sha256": {
+    "control": "feae6e48a14b686d6deca47cf0f199927ebfe09996afab473d5cb797819c4408",
+    "treatment": "85d61a8cc5d75d69f67de65199c8de163278aab63e6de703f65a1e33dc49b30f"
+  }
+}
