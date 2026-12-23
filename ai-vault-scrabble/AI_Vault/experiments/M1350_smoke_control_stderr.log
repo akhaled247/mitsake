@@ -1,0 +1,38 @@
+Traceback (most recent call last):
+  File "C:\GitHub\scrabble\mitsake\scrabble_engine\macondo_siu.py", line 82, in __init__
+    hello = self._read_until(lambda line: line == "siuok", startup_timeout)
+  File "C:\GitHub\scrabble\mitsake\scrabble_engine\macondo_siu.py", line 155, in _read_until
+    raise SiuProtocolError(
+        f"SIU engine exited with status {self._process.poll()}"
+    )
+scrabble_engine.macondo_siu.SiuProtocolError: SIU engine exited with status None
+
+During handling of the above exception, another exception occurred:
+
+OSError: [Errno 22] Invalid argument
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\GitHub\scrabble\mitsake\scripts\ex043_macondo_panel.py", line 930, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "C:\GitHub\scrabble\mitsake\scripts\ex043_macondo_panel.py", line 653, in main
+    row = play_search_vs_macondo(
+    lexicon,
+    ...<92 lines>...
+        preserve_agent_racks_across_seat_swap=args.preserve_agent_racks,
+    )
+  File "C:\GitHub\scrabble\mitsake\scrabble_engine\macondo_match.py", line 411, in play_search_vs_macondo
+    siu_client = MacondoSiuClient(
+        macondo_exe,
+    ...<5 lines>...
+        onnx_threads=siu_onnx_threads,
+    )
+  File "C:\GitHub\scrabble\mitsake\scrabble_engine\macondo_siu.py", line 109, in __init__
+    self.close()
+    ~~~~~~~~~~^^
+  File "C:\GitHub\scrabble\mitsake\scrabble_engine\macondo_siu.py", line 292, in close
+    stream.close()
+    ~~~~~~~~~~~~^^
+OSError: [Errno 22] Invalid argument
