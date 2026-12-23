@@ -36,3 +36,28 @@ func TestFormatBestPlayMetricsJSON(t *testing.T) {
 		t.Fatalf("deadline metric = %v", record)
 	}
 }
+
+func TestLexiconFromCGPReadsOpcodeTail(t *testing.T) {
+	for _, tc := range []struct {
+		name string
+		cgp  string
+		want string
+	}{
+		{
+			name: "lexicon followed by another opcode",
+			cgp:  "15/15/15/15/15/15/15/15/15/15/15/15/15/15/15 ABCDEFG/- 0/0 0 lex NWL23; ld english;",
+			want: "NWL23",
+		},
+		{
+			name: "no opcode tail",
+			cgp:  "15/15/15/15/15/15/15/15/15/15/15/15/15/15/15 ABCDEFG/- 0/0 0",
+			want: "",
+		},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			if got := lexiconFromCGP(tc.cgp); got != tc.want {
+				t.Fatalf("lexiconFromCGP() = %q, want %q", got, tc.want)
+			}
+		})
+	}
+}

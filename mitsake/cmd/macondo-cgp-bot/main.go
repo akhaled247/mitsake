@@ -192,15 +192,18 @@ func formatBestPlayMetricsJSON(elapsedNS int64, contextErr error) ([]byte, error
 }
 
 func lexiconFromCGP(cgpstr string) string {
-	fields := strings.Fields(cgpstr)
-	if len(fields) < 5 {
+	// CGP reserves its first four space-delimited fields for board, racks,
+	// scores, and scoreless-turn count. The fifth field contains semicolon-
+	// delimited opcodes, whose parameters include spaces (for example
+	// "lex NWL23;"). SplitN preserves that opcode field as one string.
+	fields := strings.SplitN(strings.TrimSpace(cgpstr), " ", 5)
+	if len(fields) != 5 {
 		return ""
 	}
 	for _, op := range strings.Split(fields[4], ";") {
-		op = strings.TrimSpace(op)
-		parts := strings.SplitN(op, " ", 2)
+		parts := strings.Fields(op)
 		if len(parts) == 2 && parts[0] == "lex" {
-			return strings.TrimSpace(parts[1])
+			return parts[1]
 		}
 	}
 	return ""
