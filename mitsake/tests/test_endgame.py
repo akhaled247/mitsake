@@ -108,6 +108,7 @@ def test_expanded_threshold_solves_eight_rack_tiles():
 def test_bounded_outcome_solver_matches_exact_category_and_keeps_legal_fallback():
     from scrabble_engine.native_bridge import (
         native_prove_endgame_outcome_bounded,
+        native_solve_endgame_outcome_dfpn_bounded,
         native_solve_endgame_outcome_bounded,
         native_solve_exact,
     )
@@ -143,6 +144,13 @@ def test_bounded_outcome_solver_matches_exact_category_and_keeps_legal_fallback(
         assert complete
         assert category == expected == (1 if oracle.score_diff > 0 else 0 if oracle.score_diff == 0 else -1)
         assert move.kind == "pass"
+        dfpn = native_solve_endgame_outcome_dfpn_bounded(
+            state, time_budget_ms=2000, root_player=state.turn,
+            max_rack_tiles=10, node_limit=100_000,
+        )
+        assert dfpn["complete"]
+        assert dfpn["category"] == expected
+        assert dfpn["move"].kind == "pass"
         state.apply(move)
 
         fixed = pass_only_game(lead)
@@ -160,6 +168,13 @@ def test_bounded_outcome_solver_matches_exact_category_and_keeps_legal_fallback(
         timed, time_budget_ms=0, root_player=timed.turn, max_rack_tiles=10
     )
     assert not complete and category is None and move.kind == "pass"
+    dfpn_timed = native_solve_endgame_outcome_dfpn_bounded(
+        timed, time_budget_ms=0, root_player=timed.turn,
+        max_rack_tiles=10, node_limit=100_000,
+    )
+    assert not dfpn_timed["complete"]
+    assert dfpn_timed["category"] is None
+    assert dfpn_timed["move"].kind == "pass"
     unknown, _, completed, _ = native_prove_endgame_outcome_bounded(
         timed, root_player=0, time_budget_ms=0, max_rack_tiles=10
     )

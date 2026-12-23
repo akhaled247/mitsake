@@ -1197,6 +1197,255 @@ pub fn prove_outcome_value_bounded(
     Ok((Some(category), nodes, true, started.elapsed().as_secs_f64() * 1000.0))
 }
 
+const DFPN_INFINITY: u64 = u64::MAX / 8;
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+struct DfpnNumbers {
+    proof: u64,
+    disproof: u64,
+}
+
+impl DfpnNumbers {
+    fn unknown() -> Self {
+        Self { proof: 1, disproof: 1 }
+    }
+
+    fn proven() -> Self {
+        Self { proof: 0, disproof: DFPN_INFINITY }
+    }
+
+    fn disproven() -> Self {
+        Self { proof: DFPN_INFINITY, disproof: 0 }
+    }
+}
+
+#[derive(Clone, Default)]
+struct DfpnEntry {
+    children: Vec<DfpnNumbers>,
+}
+
+#[derive(Clone, Copy, Debug, Default)]
+pub struct DfpnWorkStats {
+    pub nodes: u64,
+    pub expanded_states: u64,
+    pub generated_actions: u64,
+    pub tt_entries: u64,
+}
+
+fn dfpn_aggregate(children: &[DfpnNumbers], or_node: bool) -> DfpnNumbers {
+    if children.is_empty() {
+        return DfpnNumbers::disproven();
+    }
+    if or_node {
+        DfpnNumbers {
+            proof: children.iter().map(|value| value.proof).min().unwrap_or(DFPN_INFINITY),
+            disproof: children.iter().fold(0u64, |sum, value| {
+                sum.saturating_add(value.disproof).min(DFPN_INFINITY)
+            }),
+        }
+    } else {
+        DfpnNumbers {
+            proof: children.iter().fold(0u64, |sum, value| {
+                sum.saturating_add(value.proof).min(DFPN_INFINITY)
+            }),
+            disproof: children.iter().map(|value| value.disproof).min().unwrap_or(DFPN_INFINITY),
+        }
+    }
+}
+
+#[allow(clippy::too_many_arguments)]
+fn dfpn_search_until(
+    snap: &GameSnapshot,
+    root_player: usize,
+    target: i32,
+    lex_generation: u64,
+    trie: &Trie,
+    table: &mut HashMap<StateKey, DfpnEntry>,
+    phi: u64,
+    delta: u64,
+    deadline: Instant,
+    node_limit: u64,
+    stats: &mut DfpnWorkStats,
+) -> Option<DfpnNumbers> {
+    if Instant::now() >= deadline || stats.nodes >= node_limit {
+        return None;
+    }
+    stats.nodes += 1;
+    if snap.over {
+        return Some(if utility(snap, root_player) >= target {
+            DfpnNumbers::proven()
+        } else {
+            DfpnNumbers::disproven()
+        });
+    }
+
+    let key = state_key(snap, root_player, lex_generation);
+    let or_node = snap.turn == root_player;
+    let cached_children = table.get(&key).map(|entry| entry.children.clone());
+    if let Some(children) = &cached_children {
+        let numbers = dfpn_aggregate(children, or_node);
+        if numbers.proof == 0 || numbers.disproof == 0 {
+            return Some(numbers);
+        }
+    }
+
+    let (actions, generation_complete) = legal_actions_until(snap, trie, Some(deadline));
+    if !generation_complete {
+        return None;
+    }
+    stats.generated_actions = stats.generated_actions.saturating_add(actions.len() as u64);
+    let mut children = match cached_children {
+        Some(values) if values.len() == actions.len() => values,
+        _ => {
+            stats.expanded_states = stats.expanded_states.saturating_add(1);
+            vec![DfpnNumbers::unknown(); actions.len()]
+        }
+    };
+
+    loop {
+        let numbers = dfpn_aggregate(&children, or_node);
+        if numbers.proof == 0 || numbers.disproof == 0 {
+            table.insert(key, DfpnEntry { children });
+            stats.tt_entries = table.len() as u64;
+            return Some(numbers);
+        }
+        if numbers.proof >= phi || numbers.disproof >= delta {
+            table.insert(key, DfpnEntry { children });
+            stats.tt_entries = table.len() as u64;
+            return Some(numbers);
+        }
+        if Instant::now() >= deadline || stats.nodes >= node_limit {
+            table.insert(key, DfpnEntry { children });
+            stats.tt_entries = table.len() as u64;
+            return None;
+        }
+
+        let mut order: Vec<usize> = (0..children.len()).collect();
+        if or_node {
+            order.sort_by_key(|&index| (children[index].proof, index));
+        } else {
+            order.sort_by_key(|&index| (children[index].disproof, index));
+        }
+        let best_index = order[0];
+        let best = children[best_index];
+        let second = order.get(1).map(|&index| children[index]).unwrap_or_else(|| {
+            DfpnNumbers { proof: DFPN_INFINITY, disproof: DFPN_INFINITY }
+        });
+        let (child_phi, child_delta) = if or_node {
+            let other_disproof = numbers.disproof.saturating_sub(best.disproof);
+            (
+                phi.min(second.proof.saturating_add(1).min(DFPN_INFINITY)),
+                delta.saturating_sub(other_disproof).max(best.disproof.saturating_add(1).min(DFPN_INFINITY)),
+            )
+        } else {
+            let other_proof = numbers.proof.saturating_sub(best.proof);
+            (
+                phi.saturating_sub(other_proof).max(best.proof.saturating_add(1).min(DFPN_INFINITY)),
+                delta.min(second.disproof.saturating_add(1).min(DFPN_INFINITY)),
+            )
+        };
+
+        let mut child = clone_for_search(snap);
+        if apply_action(&mut child, &actions[best_index], trie).is_err() {
+            // A generated legal child that cannot be applied invalidates the proof.
+            table.insert(key, DfpnEntry { children });
+            stats.tt_entries = table.len() as u64;
+            return None;
+        }
+        let child_numbers = dfpn_search_until(
+            &child, root_player, target, lex_generation, trie, table,
+            child_phi.max(1), child_delta.max(1), deadline, node_limit, stats,
+        );
+        let Some(child_numbers) = child_numbers else {
+            table.insert(key, DfpnEntry { children });
+            stats.tt_entries = table.len() as u64;
+            return None;
+        };
+        children[best_index] = child_numbers;
+    }
+}
+
+/// Outcome-focused root policy using depth-first proof-number search.
+/// Incomplete search returns a legal immediate-score fallback and no category.
+pub fn solve_outcome_dfpn_bounded(
+    snap: &GameSnapshot,
+    root_player: usize,
+    lex_generation: u64,
+    trie: &Trie,
+    max_rack_tiles: usize,
+    budget: Duration,
+    node_limit: u64,
+) -> Result<(EndgameOutcomeSolveResult, bool, f64, DfpnWorkStats), String> {
+    let started = Instant::now();
+    let deadline = started + budget;
+    if root_player != snap.turn {
+        return Err("DFPN outcome solver requires root player to move".to_string());
+    }
+    if !bag_empty_exact_eligible(snap, max_rack_tiles) {
+        return Err("DFPN outcome solver requires an eligible unfinished empty-bag position".to_string());
+    }
+    let (mut actions, generation_complete) = legal_actions_until(snap, trie, Some(deadline));
+    let fallback = select_fallback(&actions, snap, root_player, 0);
+    let mut stats = DfpnWorkStats::default();
+    let make_result = |category, action: &Action, nodes| {
+        let (best_play, is_pass) = match action {
+            Action::Pass => (None, true),
+            Action::Play(play) => (Some(play.clone()), false),
+        };
+        EndgameOutcomeSolveResult { category, best_play, is_pass, nodes }
+    };
+    if !generation_complete || Instant::now() >= deadline {
+        return Ok((make_result(None, &fallback, stats.nodes), false,
+                   started.elapsed().as_secs_f64() * 1000.0, stats));
+    }
+    order_root_actions(&mut actions, true, snap.racks[root_player].len(), 2);
+
+    for target in [1, 0] {
+        let mut table: HashMap<StateKey, DfpnEntry> = HashMap::new();
+        for action in &actions {
+            if Instant::now() >= deadline {
+                stats.tt_entries = stats.tt_entries.max(table.len() as u64);
+                return Ok((make_result(None, &fallback, stats.nodes), false,
+                           started.elapsed().as_secs_f64() * 1000.0, stats));
+            }
+            let mut child = clone_for_search(snap);
+            apply_action(&mut child, action, trie).map_err(|error| {
+                format!("DFPN root legal action failed to apply: {error}")
+            })?;
+            let proved = if child.over {
+                utility(&child, root_player) >= target
+            } else {
+                let result = dfpn_search_until(
+                    &child, root_player, target, lex_generation, trie, &mut table,
+                    DFPN_INFINITY, DFPN_INFINITY, deadline, node_limit, &mut stats,
+                );
+                let Some(numbers) = result else {
+                    stats.tt_entries = stats.tt_entries.max(table.len() as u64);
+                    return Ok((make_result(None, &fallback, stats.nodes), false,
+                               started.elapsed().as_secs_f64() * 1000.0, stats));
+                };
+                if numbers.disproof == 0 {
+                    false
+                } else if numbers.proof == 0 {
+                    true
+                } else {
+                    stats.tt_entries = stats.tt_entries.max(table.len() as u64);
+                    return Ok((make_result(None, &fallback, stats.nodes), false,
+                               started.elapsed().as_secs_f64() * 1000.0, stats));
+                }
+            };
+            if proved {
+                stats.tt_entries = stats.tt_entries.max(table.len() as u64);
+                return Ok((make_result(Some(target as i8), action, stats.nodes), true,
+                           started.elapsed().as_secs_f64() * 1000.0, stats));
+            }
+        }
+        stats.tt_entries = stats.tt_entries.max(table.len() as u64);
+    }
+    Ok((make_result(Some(-1), &fallback, stats.nodes), true,
+        started.elapsed().as_secs_f64() * 1000.0, stats))
+}
+
 pub fn solve_exact_bounded_diagnostic(
     snap: &GameSnapshot,
     root_player: usize,
@@ -4370,7 +4619,8 @@ mod tests {
         probe_entry, screened_root_indices, select_fallback,
         solve_exact, solve_exact_bounded, solve_exact_bounded_diagnostic,
         solve_exact_bounded_diagnostic_with_fallback, solve_exact_with_key,
-        prove_outcome_value_bounded, solve_outcome_bounded, state_key, utility,
+        prove_outcome_value_bounded, solve_outcome_bounded, solve_outcome_dfpn_bounded,
+        state_key, utility,
         all_scoring_faces_single_playable, conservation_penalty, stuck_scores, stuck_scores_cached,
         Action, BoundKind, CompactStateKeyPrototype, EndgameSolveResult, HistoryKey,
         Peg1ContinuationStats, Peg1TranspositionTable, StateKey, TranspositionEntry,
@@ -5149,6 +5399,42 @@ mod tests {
         ).unwrap();
         assert!(!complete);
         assert_eq!(unknown, None);
+    }
+
+    #[test]
+    fn dfpn_outcome_root_matches_exhaustive_and_keeps_timeout_fallback() {
+        let trie = test_trie(&[
+            "AT", "TA", "AS", "SA", "AR", "RA", "TEA", "EAT", "ATE", "TAR", "RAT", "ART",
+        ]);
+        let state = snapshot();
+        let exact = oracle_value(&state, state.turn, &trie);
+        let expected = if exact > 0 { 1 } else if exact == 0 { 0 } else { -1 };
+        let (result, complete, _, stats) = solve_outcome_dfpn_bounded(
+            &state,
+            state.turn,
+            91,
+            &trie,
+            10,
+            Duration::from_secs(2),
+            100_000,
+        )
+        .unwrap();
+        assert!(complete);
+        assert_eq!(result.category, Some(expected));
+        assert!(stats.nodes > 0);
+        let action = result.best_play.map(Action::Play).unwrap_or(Action::Pass);
+        let mut child = clone_for_search(&state);
+        apply_action(&mut child, &action, &trie).unwrap();
+
+        let (incomplete, complete, _, _) = solve_outcome_dfpn_bounded(
+            &state, state.turn, 91, &trie, 10, Duration::ZERO, 100_000,
+        )
+        .unwrap();
+        assert!(!complete);
+        assert_eq!(incomplete.category, None);
+        let fallback = incomplete.best_play.map(Action::Play).unwrap_or(Action::Pass);
+        let mut fallback_child = clone_for_search(&state);
+        apply_action(&mut fallback_child, &fallback, &trie).unwrap();
     }
 
     #[test]

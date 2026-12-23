@@ -1701,6 +1701,50 @@ def native_solve_endgame_outcome_bounded(
     return category, move, bool(complete), int(nodes), float(elapsed_ms)
 
 
+def native_solve_endgame_outcome_dfpn_bounded(
+    game, *, time_budget_ms: int, root_player: int | None = None,
+    max_rack_tiles: int = 10, node_limit: int = 100_000,
+):
+    """Research-only DFPN W/D/L root solver with a legal incomplete fallback."""
+    import scrabble_native
+
+    from .moves import pass_move
+
+    _ensure_trie(game.lexicon)
+    rng_state = _normalize_rng_state(game.to_dict()["rng_state"])
+    (category, nodes, play_raw, is_pass, complete, elapsed_ms,
+     expanded_states, generated_actions, tt_entries) = (
+        scrabble_native.solve_endgame_outcome_dfpn_bounded(
+            game.endgame_mode,
+            game.turn,
+            (game.scores[0], game.scores[1]),
+            game.consecutive_zeros,
+            game.over,
+            [tile.token() for tile in game.racks[0]],
+            [tile.token() for tile in game.racks[1]],
+            [tile.token() for tile in game.bag],
+            pack_board_cells(game.board),
+            rng_state,
+            max(0, int(time_budget_ms)),
+            game.end_reason,
+            root_player,
+            max_rack_tiles,
+            max(0, int(node_limit)),
+        )
+    )
+    move = pass_move() if is_pass or play_raw is None else scored_tuple_to_move(play_raw)
+    return {
+        "category": category,
+        "move": move,
+        "complete": bool(complete),
+        "nodes": int(nodes),
+        "elapsed_ms": float(elapsed_ms),
+        "expanded_states": int(expanded_states),
+        "generated_actions": int(generated_actions),
+        "tt_entries": int(tt_entries),
+    }
+
+
 def native_prove_endgame_outcome_bounded(
     game, *, root_player: int, time_budget_ms: int, max_rack_tiles: int = 10,
 ):
