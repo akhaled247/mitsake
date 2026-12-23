@@ -27,6 +27,8 @@ MACONDO = REPO / ".tools/macondo-v1.0.8/unpacked"
 PYTHON = ROOT / ".venv/Scripts/python.exe"
 EXT = ROOT / ".venv/Lib/site-packages/scrabble_native/scrabble_native.cp315-win_amd64.pyd"
 ARMS = {"control": "equity_score_union", "treatment": "equity4_score8_capfill"}
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 
 
 def sha(path: Path) -> str:
