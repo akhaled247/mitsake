@@ -7,7 +7,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from scrabble_engine.macondo_siu import MacondoSiuClient, SiuProtocolError
+from scrabble_engine.macondo_siu import MacondoSiuClient, SiuAutoOptions, SiuProtocolError
 from scrabble_engine.game import Game
 from scrabble_engine.lexicon import Lexicon
 from scrabble_engine.macondo_match import _MacondoAgent
@@ -103,6 +103,36 @@ def test_siu_client_sends_stop_at_external_wall_deadline() -> None:
     assert result.stop_requested is True
     assert "info string stop received" in result.lines
     assert result.elapsed_ms < 500
+
+
+def test_siu_client_sends_explicit_auto_profile_options() -> None:
+    with _client() as client:
+        result = client.search(
+            "15/15/15/15/15/15/15/15/15/15/15/15/15/15/15 AEINRST/ 0/0 0",
+            mode="auto",
+            movetime_ms=2000,
+            auto_options=SiuAutoOptions(),
+        )
+    assert (
+        "info string command go auto movetime 2000 inferbudget 0 candidates 100 "
+        "stopcondition 99 cap 1000 bestcap 10000 cycle 1 leaves 1 leafbag 2 leafplies 2"
+    ) in result.lines
+
+
+def test_siu_client_rejects_auto_options_for_other_modes() -> None:
+    with _client() as client:
+        with pytest.raises(ValueError, match="only for mode='auto'"):
+            client.search(
+                "15/15/15/15/15/15/15/15/15/15/15/15/15/15/15 AEINRST/ 0/0 0",
+                mode="sim",
+                movetime_ms=2000,
+                auto_options=SiuAutoOptions(),
+            )
+
+
+def test_siu_auto_options_reject_invalid_limits() -> None:
+    with pytest.raises(ValueError, match="stop_condition"):
+        SiuAutoOptions(stop_condition=101).command_suffix()
 
 
 def test_siu_client_rejects_multiline_position() -> None:

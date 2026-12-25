@@ -27,6 +27,44 @@ class SiuSearchResult:
     stop_requested: bool = False
 
 
+@dataclass(frozen=True, slots=True)
+class SiuAutoOptions:
+    """Validated explicit parameters for Macondo's `go auto` profile."""
+
+    infer_budget: int = 0
+    candidates: int = 100
+    stop_condition: int = 99
+    cap: int = 1000
+    best_cap: int = 10000
+    cycle: bool = True
+    leaves: bool = True
+    leaf_bag: int = 2
+    leaf_plies: int = 2
+
+    def command_suffix(self) -> str:
+        if self.infer_budget < 0 or self.candidates < 1:
+            raise ValueError("auto inference budget must be nonnegative and candidates positive")
+        if not 1 <= self.stop_condition <= 100:
+            raise ValueError("auto stop_condition must be in [1, 100]")
+        if self.cap < 1 or self.best_cap < 1:
+            raise ValueError("auto rollout caps must be positive")
+        if self.leaf_bag < 0 or self.leaf_plies < 0:
+            raise ValueError("auto leaf limits must be nonnegative")
+        return " ".join(
+            (
+                f"inferbudget {self.infer_budget}",
+                f"candidates {self.candidates}",
+                f"stopcondition {self.stop_condition}",
+                f"cap {self.cap}",
+                f"bestcap {self.best_cap}",
+                f"cycle {int(self.cycle)}",
+                f"leaves {int(self.leaves)}",
+                f"leafbag {self.leaf_bag}",
+                f"leafplies {self.leaf_plies}",
+            )
+        )
+
+
 class MacondoSiuClient:
     """Keep one SIU engine process alive across positions in a game.
 
@@ -172,9 +210,12 @@ class MacondoSiuClient:
         hard_deadline_at: float | None = None,
         stop_reserve_ms: float = DEFAULT_EXTERNAL_STOP_RESERVE_MS,
         stop_grace_ms: float = DEFAULT_EXTERNAL_STOP_GRACE_MS,
+        auto_options: SiuAutoOptions | None = None,
     ) -> SiuSearchResult:
         if mode not in {"gen", "sim", "infer", "endgame", "peg", "auto"}:
             raise ValueError(f"unsupported SIU mode: {mode}")
+        if auto_options is not None and mode != "auto":
+            raise ValueError("auto_options are valid only for mode='auto'")
         if movetime_ms < 1:
             raise ValueError("movetime_ms must be positive")
         if hard_deadline_at is not None and not math.isfinite(hard_deadline_at):
@@ -193,6 +234,8 @@ class MacondoSiuClient:
         self._send(f"position cgp {cgp}")
         started = time.perf_counter_ns()
         command = f"go {mode} movetime {movetime_ms}"
+        if auto_options is not None:
+            command += " " + auto_options.command_suffix()
         if seed is not None:
             command += f" seed {seed}"
         stop_requested = threading.Event()
