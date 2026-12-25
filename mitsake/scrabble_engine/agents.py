@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import logging
 import math
 import os
@@ -3130,8 +3131,51 @@ def _equity_gap_top2(view: PublicView, ranked: list[Move]) -> float:
 
 def _level5_mix_pick(rack_key: tuple[tuple[str, bool], ...], n_choices: int, weights: tuple[float, ...]) -> int:
     """Deterministic mixed reply among top equity lines (approximates LEVEL5 mixing)."""
-    rng = random.Random(hash(rack_key) & 0xFFFFFFFF)
+    material = "\x1f".join(f"{letter}:{int(is_blank)}" for letter, is_blank in rack_key).encode("utf-8")
+    seed = int.from_bytes(hashlib.sha256(material).digest()[:4], "big")
+    rng = random.Random(seed)
     return rng.choices(range(n_choices), weights=list(weights), k=1)[0]
+
+
+def _level5_top_replies(after, sampled: list[Tile], lexicon, stats: SearchStats) -> tuple[list[Move], int]:
+    """Return the exact LEVEL5 top-three order using native shortlisting when available."""
+    if not rust_engine_enabled():
+        plays = generate_plays(after, sampled, lexicon)
+        return sorted(
+            plays,
+            key=lambda reply: (equity(after, sampled, reply, lexicon_name=lexicon.name),
+                               reply.score, tie_key(reply)),
+            reverse=True,
+        )[:3], len(plays)
+
+    from .native_bridge import native_topk_static_equity
+
+    shortlist_size = 32
+    shortlist = native_topk_static_equity(after, sampled, lexicon, k=shortlist_size)
+    summary = generate_plays_max_score(after, sampled, lexicon)
+    plays = [move for _, move in shortlist]
+    ranked = sorted(
+        plays,
+        key=lambda reply: (equity(after, sampled, reply, lexicon_name=lexicon.name),
+                           reply.score, tie_key(reply)),
+        reverse=True,
+    )
+    top = ranked[:3]
+    # If the top-three equity reaches the shortlist cutoff, unseen tied plays
+    # could precede it under Python's full tie key. Preserve exact semantics.
+    cutoff = min((float(value) for value, _ in shortlist), default=float("-inf"))
+    if len(shortlist) == shortlist_size and len(top) == 3:
+        third = equity(after, sampled, top[2], lexicon_name=lexicon.name)
+        if third <= cutoff + 1e-9:
+            full = generate_plays(after, sampled, lexicon)
+            ranked = sorted(
+                full,
+                key=lambda reply: (equity(after, sampled, reply, lexicon_name=lexicon.name),
+                                   reply.score, tie_key(reply)),
+                reverse=True,
+            )
+            top = ranked[:3]
+    return top, summary.count
 
 
 def _rollout_trial_value(
@@ -3147,10 +3191,9 @@ def _rollout_trial_value(
 ) -> float:
     if reply_eval == "level5_mix":
         reply_started = time.perf_counter()
-        reply_plays = generate_plays(after, sampled, view.lexicon)
+        reply_plays, count = _level5_top_replies(after, sampled, view.lexicon, stats)
         stats.reply_seconds += time.perf_counter() - reply_started
         stats.opponent_reply_generations += 1
-        count = len(reply_plays)
         stats.opponent_legal_moves_total += count
         if count > stats.opponent_legal_moves_max:
             stats.opponent_legal_moves_max = count
@@ -3158,16 +3201,7 @@ def _rollout_trial_value(
         if not reply_plays:
             reply_score = 0
         else:
-            ranked = sorted(
-                reply_plays,
-                key=lambda reply: (
-                    equity(after, sampled, reply, lexicon_name=lex),
-                    reply.score,
-                    tie_key(reply),
-                ),
-                reverse=True,
-            )
-            top = ranked[:3]
+            top = reply_plays
             weights = (0.5, 0.3, 0.2)[: len(top)]
             rack_key = tuple((tile.letter, tile.is_blank) for tile in sampled)
             pick = _level5_mix_pick(rack_key, len(top), weights)

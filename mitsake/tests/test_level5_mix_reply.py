@@ -32,8 +32,10 @@ def test_level5_mix_pick_stable():
     key = (("A", False), ("E", False))
     a = _level5_mix_pick(key, 3, (0.5, 0.3, 0.2))
     b = _level5_mix_pick(key, 3, (0.5, 0.3, 0.2))
-    assert a == b
+    assert a == b == 1
     assert 0 <= a < 3
+    # Cross-process golden values: Python's salted hash() must not change replies.
+    assert _level5_mix_pick((("?", True), ("S", False), ("T", False), ("R", False)), 3, (0.5, 0.3, 0.2)) == 2
 
 
 def test_search_agent_accepts_level5_mix():
