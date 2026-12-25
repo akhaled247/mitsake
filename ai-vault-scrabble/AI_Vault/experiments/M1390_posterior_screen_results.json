@@ -1,0 +1,67 @@
+{
+  "experiment": "M1390",
+  "stage": "posterior_quality_screen_complete",
+  "clusters": 20,
+  "actions": 131,
+  "metrics": {
+    "uniform": {
+      "brier": 0.31802917575488543,
+      "mae": 0.31419135852131,
+      "exact_rack_probability": 0.0,
+      "median_ess": 41.0,
+      "median_unique_support": 41.0
+    },
+    "T3": {
+      "brier": 0.33550042493242554,
+      "mae": 0.3075973253358871,
+      "exact_rack_probability": 0.0,
+      "median_ess": 12.414631724519014,
+      "median_unique_support": 41.0
+    },
+    "LEVEL5": {
+      "brier": 0.3552153490892353,
+      "mae": 0.30780045051548427,
+      "exact_rack_probability": 0.0,
+      "median_ess": 13.715246844610752,
+      "median_unique_support": 41.0
+    }
+  },
+  "LEVEL5_minus_baselines": {
+    "uniform": {
+      "mean_brier_improvement": -0.03518253056684405,
+      "relative_improvement": -0.11131996332111477,
+      "cluster_bootstrap_ci95": [
+        -0.04750597690347191,
+        -0.023178749638826546
+      ]
+    },
+    "T3": {
+      "mean_brier_improvement": -0.01780990303773021,
+      "relative_improvement": -0.05341560706323002,
+      "cluster_bootstrap_ci95": [
+        -0.02925924606836554,
+        -0.007141053147821116
+      ]
+    }
+  },
+  "total_shared_proposal_cpu_seconds": 248.484375,
+  "total_shared_proposal_wall_seconds": 256.91120950179175,
+  "t3_total_cpu_seconds": 51.21875,
+  "level5_total_cpu_seconds": 182.6875,
+  "t3_total_full_inference_wall_seconds": 69.18227505590767,
+  "level5_total_full_inference_wall_seconds": 202.6429055086337,
+  "t3_p95_full_inference_wall_seconds": 0.921976595884189,
+  "level5_p95_full_inference_wall_seconds": 3.2655282008927315,
+  "process_cpu_seconds": 299.1875,
+  "process_wall_seconds": 309.42410050006583,
+  "replay_integrity": {
+    "moves_resolved": 496,
+    "search_views_matched": 246,
+    "games_replayed": 20
+  },
+  "cohort_sha256": "c41ba6392a8a92982f5a48b7e4e82f91484b5cbf4d94f6199a1d7a4d61c098ee",
+  "source_sha256": "c181dbfd736458bf6eb6cf67ebbd384f90fc161390d9f15104685cb9e1de101c",
+  "preregistration_sha256": "18e86038894fffa0d9dd99fdde923f0b113b23ec5bf5e809c3d8e28938e97537",
+  "bootstrap_seed": 1390001,
+  "advance": false
+}

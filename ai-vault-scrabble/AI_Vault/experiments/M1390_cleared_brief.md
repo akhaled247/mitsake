@@ -1,0 +1,3 @@
+# M1390 cleared manager brief
+
+Review the proposed inference experiment, not any project data: compare a physical conditional rack prior, a normalized T=3 static-equity action likelihood, and a fixed top-three 0.5/0.3/0.2 likelihood with a 2% uniform legal-action floor. Keep physical proposals and refill transitions identical; score the transient posterior against the true retained rack on disjoint replay clusters. Recommend one low-cost falsification or identify a flaw that would invalidate the posterior-quality comparison. Do not propose fitting on the heldout cohort or changing the production default.
