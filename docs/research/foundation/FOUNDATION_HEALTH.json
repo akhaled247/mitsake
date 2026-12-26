@@ -1,0 +1,673 @@
+{
+  "schema": "mitsake-foundation-health/v1",
+  "generated_at": "2026-12-26T23:30:23Z",
+  "basis": "register + identity manifest + independent verification records; status categories only, no composite score",
+  "register_validation": {
+    "ok": true,
+    "errors": []
+  },
+  "status_vocabulary": [
+    "verified",
+    "failed",
+    "unknown",
+    "stale",
+    "not_applicable"
+  ],
+  "counts": {
+    "verified": 0,
+    "failed": 0,
+    "unknown": 11,
+    "stale": 0,
+    "not_applicable": 0
+  },
+  "production_release_blockers": [
+    "FOUND-INFO-01",
+    "FOUND-ATOM-02",
+    "FOUND-INV-03",
+    "FOUND-EXACT-04"
+  ],
+  "active_blockers": [
+    "FOUND-ATOM-02",
+    "FOUND-EXACT-04",
+    "FOUND-INFO-01",
+    "FOUND-INV-03"
+  ],
+  "active_experiment_restrictions": [
+    {
+      "restriction": "Do not claim strength confirmation from panels whose frozen source predates verified canonical public-information/distribution fixes when interpretation depends on employee ordering or sampling equivalence.",
+      "affected_experiments": [
+        "M1461",
+        "M1463"
+      ],
+      "why": "public unseen ordering defect",
+      "removal_condition": "FOUND-INFO-01 RESOLVED_VERIFIED"
+    },
+    {
+      "restriction": "Do not use exact-search proof outcomes or caches as confirmatory evidence until failure propagation and cache-integrity audit closes.",
+      "affected_mechanisms": [
+        "endgame exact solver",
+        "DFPN/outcome proofs"
+      ],
+      "why": "silent skip of failed generated actions",
+      "removal_condition": "FOUND-EXACT-04 RESOLVED_VERIFIED"
+    },
+    {
+      "restriction": "Do not launch new timed panels that mutate source or rely on unverified deadline/global-state behavior until budget/config audit dispositions are verified for the specific path.",
+      "affected_mechanisms": [
+        "nested deadline scopes",
+        "thread-local feature flags"
+      ],
+      "why": "budget/config isolation not yet independently verified",
+      "removal_condition": "FOUND-BUDGET-06/FOUND-CONFIG-07 verified for path"
+    }
+  ],
+  "outstanding_remediation": [
+    "FOUND-INFO-01",
+    "FOUND-ATOM-02",
+    "FOUND-INV-03",
+    "FOUND-EXACT-04",
+    "FOUND-EVAL-05",
+    "FOUND-BUDGET-06",
+    "FOUND-CONFIG-07",
+    "FOUND-PARITY-08",
+    "FOUND-MOVEGEN-09",
+    "FOUND-SUBSYSTEMS-10",
+    "FOUND-INTEGRATION-11"
+  ],
+  "items": [
+    {
+      "id": "FOUND-INFO-01",
+      "title": "Canonical public-information ordering (F-004/F-015/F-021)",
+      "register_status": "IN_PROGRESS",
+      "foundation_status": "unknown",
+      "severity": "critical",
+      "owner": "development",
+      "dependencies": [],
+      "release_blocker": true,
+      "acceptance_criteria": "Game.public_view derives unseen from physical inventory minus public board/acting rack with sorted keys; Python/native boundaries canonicalize; hidden-world permutation and PublicView insertion-order invariance tests pass.",
+      "verification_records": [
+        {
+          "check_id": "info_set_canonical",
+          "status": "pass",
+          "freshness": "fresh",
+          "method": "live_read_only_small_fixture",
+          "path": "C:\\GitHub\\scrabble\\docs\\research\\foundation\\verification\\info_set_canonical.json"
+        }
+      ],
+      "implementation_evidence": [
+        "mitsake/scrabble_engine/game.py public_view canonical sorted unseen",
+        "agents.py _sample_tiles sorted unseen",
+        "native_bridge.py sorted unseen packing"
+      ],
+      "independent_verification_evidence": [],
+      "remaining_uncertainty": "Unverified until listed acceptance tests pass."
+    },
+    {
+      "id": "FOUND-ATOM-02",
+      "title": "Transactional exchange/play/pass state transitions (F-016/F-017)",
+      "register_status": "IN_PROGRESS",
+      "foundation_status": "unknown",
+      "severity": "critical",
+      "owner": "development",
+      "dependencies": [],
+      "release_blocker": true,
+      "acceptance_criteria": "Python and native rejected exchange/play/pass leave full state unchanged; native API commits only after successful working copy; regression tests cover missing tile, insufficient bag, empty exchange, occupied square, over/malformed input, invalid endgame mode.",
+      "verification_records": [
+        {
+          "check_id": "atomic_exchange",
+          "status": "pass",
+          "freshness": "fresh",
+          "method": "live_read_only_small_fixture",
+          "path": "C:\\GitHub\\scrabble\\docs\\research\\foundation\\verification\\atomic_exchange.json"
+        }
+      ],
+      "implementation_evidence": [
+        "game.py apply snapshot rollback; _take_letters validate-then-remove",
+        "native game.rs/lib.rs clone transaction and take_letters validation"
+      ],
+      "independent_verification_evidence": [],
+      "remaining_uncertainty": "Unverified until listed acceptance tests pass."
+    },
+    {
+      "id": "FOUND-INV-03",
+      "title": "Complete physical tile multiplicity invariant",
+      "register_status": "IN_PROGRESS",
+      "foundation_status": "unknown",
+      "severity": "high",
+      "owner": "development",
+      "dependencies": [
+        "FOUND-ATOM-02"
+      ],
+      "release_blocker": true,
+      "acceptance_criteria": "Python/native invariants compare exact per-letter + blank multiset against DISTRIBUTION; mutation test swapping letter fails; all state construction/deserialization/apply tests pass.",
+      "verification_records": [
+        {
+          "check_id": "tile_conservation",
+          "status": "pass",
+          "freshness": "fresh",
+          "method": "live_read_only_small_fixture",
+          "path": "C:\\GitHub\\scrabble\\docs\\research\\foundation\\verification\\tile_conservation.json"
+        }
+      ],
+      "implementation_evidence": [
+        "game.py assert_tile_invariant exact Counter comparison"
+      ],
+      "independent_verification_evidence": [],
+      "remaining_uncertainty": "Unverified until listed acceptance tests pass."
+    },
+    {
+      "id": "FOUND-EXACT-04",
+      "title": "Exact-search/proof failure propagation and cache integrity (F-022/F-027/F-028)",
+      "register_status": "IN_PROGRESS",
+      "foundation_status": "unknown",
+      "severity": "critical",
+      "owner": "development",
+      "dependencies": [
+        "FOUND-ATOM-02"
+      ],
+      "release_blocker": true,
+      "acceptance_criteria": "All production exact solvers propagate application failures; no silent continue on generated legal actions; caches/TT not polluted by failures; bagless ordering limitation documented/tested; existing oracle tests pass.",
+      "verification_records": [],
+      "implementation_evidence": [
+        "endgame.rs alphabeta_with_key now Result propagation (partially applied)"
+      ],
+      "independent_verification_evidence": [],
+      "remaining_uncertainty": "Unverified until listed acceptance tests pass."
+    },
+    {
+      "id": "FOUND-EVAL-05",
+      "title": "Evaluation mathematical semantics, KLV2 missing vs zero, inert terms (F-002/F-018/F-025/F-026/F-031)",
+      "register_status": "INVESTIGATING",
+      "foundation_status": "unknown",
+      "severity": "high",
+      "owner": "development",
+      "dependencies": [],
+      "release_blocker": false,
+      "acceptance_criteria": "Missing KLV2 entries return None/distinct sentinel and use portable fallback; genuine zero preserved; inert parameters rejected or explicitly scoped/documented with proof; evaluator semantics documented and verified by tests.",
+      "verification_records": [
+        {
+          "check_id": "blank_scoring",
+          "status": "pass",
+          "freshness": "fresh",
+          "method": "live_read_only_small_fixture",
+          "path": "C:\\GitHub\\scrabble\\docs\\research\\foundation\\verification\\blank_scoring.json"
+        }
+      ],
+      "implementation_evidence": [],
+      "independent_verification_evidence": [],
+      "remaining_uncertainty": "Some opt-in evaluators are archival; prioritize production depth1 legacy and exact endgame semantics."
+    },
+    {
+      "id": "FOUND-BUDGET-06",
+      "title": "Decision-budget and interruption contract (F-006/F-022/F-029/F-030)",
+      "register_status": "PENDING",
+      "foundation_status": "unknown",
+      "severity": "high",
+      "owner": "development",
+      "dependencies": [],
+      "release_blocker": false,
+      "acceptance_criteria": "Audit and test nested deadline propagation, partial movegen interruption, fallback accounting, and clock maxima on representative paths.",
+      "verification_records": [],
+      "implementation_evidence": [],
+      "independent_verification_evidence": [],
+      "remaining_uncertainty": "Unverified until listed acceptance tests pass."
+    },
+    {
+      "id": "FOUND-CONFIG-07",
+      "title": "Per-agent configuration and mutable global/thread-local isolation (F-001)",
+      "register_status": "INVESTIGATING",
+      "foundation_status": "unknown",
+      "severity": "high",
+      "owner": "development",
+      "dependencies": [],
+      "release_blocker": false,
+      "acceptance_criteria": "Interleaved/nested agents with conflicting configurations and exception recovery produce identical actions to isolated runs; mutable flags restored via RAII or explicit safe handling.",
+      "verification_records": [],
+      "implementation_evidence": [],
+      "independent_verification_evidence": [],
+      "remaining_uncertainty": "Unverified until listed acceptance tests pass."
+    },
+    {
+      "id": "FOUND-PARITY-08",
+      "title": "Native/Python semantic parity at authoritative boundary",
+      "register_status": "PENDING",
+      "foundation_status": "unknown",
+      "severity": "high",
+      "owner": "development",
+      "dependencies": [
+        "FOUND-ATOM-02",
+        "FOUND-INV-03"
+      ],
+      "release_blocker": false,
+      "acceptance_criteria": "Shared conformance fixtures pass both backends including malformed inputs, blanks, exchanges, terminal modes, deadlines; no silent coercion/default substitution.",
+      "verification_records": [],
+      "implementation_evidence": [],
+      "independent_verification_evidence": [],
+      "remaining_uncertainty": "Unverified until listed acceptance tests pass."
+    },
+    {
+      "id": "FOUND-MOVEGEN-09",
+      "title": "Trustworthy move generation completeness/soundness",
+      "register_status": "PENDING",
+      "foundation_status": "unknown",
+      "severity": "high",
+      "owner": "development",
+      "dependencies": [],
+      "release_blocker": false,
+      "acceptance_criteria": "Independent oracle tests (naive placement/lexicon checker) and exhaustive small lexicons match generated moves/scores; interrupted generation never treated as complete.",
+      "verification_records": [
+        {
+          "check_id": "blank_scoring",
+          "status": "pass",
+          "freshness": "fresh",
+          "method": "live_read_only_small_fixture",
+          "path": "C:\\GitHub\\scrabble\\docs\\research\\foundation\\verification\\blank_scoring.json"
+        },
+        {
+          "check_id": "small_movegen_reference",
+          "status": "pass",
+          "freshness": "fresh",
+          "method": "live_read_only_small_fixture",
+          "path": "C:\\GitHub\\scrabble\\docs\\research\\foundation\\verification\\small_movegen_reference.json"
+        }
+      ],
+      "implementation_evidence": [],
+      "independent_verification_evidence": [],
+      "remaining_uncertainty": "Unverified until listed acceptance tests pass."
+    },
+    {
+      "id": "FOUND-SUBSYSTEMS-10",
+      "title": "Repository-wide subsystem coverage and deferred-risk register",
+      "register_status": "IN_PROGRESS",
+      "foundation_status": "unknown",
+      "severity": "medium",
+      "owner": "development",
+      "dependencies": [],
+      "release_blocker": false,
+      "acceptance_criteria": "All 24 subsystem coverage rows have invariants/dependencies/coverage/risks/production relevance and owner/status disposition.",
+      "verification_records": [],
+      "implementation_evidence": [
+        "Register created with subsystem coverage table."
+      ],
+      "independent_verification_evidence": [],
+      "remaining_uncertainty": "Unverified until listed acceptance tests pass."
+    },
+    {
+      "id": "FOUND-INTEGRATION-11",
+      "title": "Research experiment prerequisite restrictions and reconciliation",
+      "register_status": "IN_PROGRESS",
+      "foundation_status": "unknown",
+      "severity": "medium",
+      "owner": "development",
+      "dependencies": [
+        "FOUND-INFO-01",
+        "FOUND-ATOM-02",
+        "FOUND-EXACT-04"
+      ],
+      "release_blocker": false,
+      "acceptance_criteria": "Deterministic gate checks all items dispositions/evidence and active restrictions; experiment routing documents affected mechanism dependencies.",
+      "verification_records": [],
+      "implementation_evidence": [],
+      "independent_verification_evidence": [],
+      "remaining_uncertainty": "Unverified until listed acceptance tests pass."
+    }
+  ],
+  "subsystems": [
+    {
+      "id": "rules_scoring",
+      "name": "Board/rack/bag/game-state representation and scoring",
+      "foundation_status": "unknown",
+      "related_items": [
+        "FOUND-INV-03",
+        "FOUND-EVAL-05"
+      ],
+      "critical_invariants": "Documented in foundational directives/audit register; verified per linked findings or focused baseline checks.",
+      "verification_coverage": "Active audit register tracks findings; historical parity tests exist, independent coverage to be expanded per disposition.",
+      "unresolved_risks": "See linked open remediation items; unknown remains until independently verified.",
+      "production_relevance": "affects or constrains production search/evaluation/benchmarking"
+    },
+    {
+      "id": "lexicon_assets",
+      "name": "Lexicon and asset integrity",
+      "foundation_status": "unknown",
+      "related_items": [
+        "FOUND-EVAL-05",
+        "FOUND-SUBSYSTEMS-10"
+      ],
+      "critical_invariants": "Documented in foundational directives/audit register; verified per linked findings or focused baseline checks.",
+      "verification_coverage": "Active audit register tracks findings; historical parity tests exist, independent coverage to be expanded per disposition.",
+      "unresolved_risks": "See linked open remediation items; unknown remains until independently verified.",
+      "production_relevance": "affects or constrains production search/evaluation/benchmarking"
+    },
+    {
+      "id": "move_generation",
+      "name": "Legal move generation",
+      "foundation_status": "unknown",
+      "related_items": [
+        "FOUND-MOVEGEN-09"
+      ],
+      "critical_invariants": "Documented in foundational directives/audit register; verified per linked findings or focused baseline checks.",
+      "verification_coverage": "Active audit register tracks findings; historical parity tests exist, independent coverage to be expanded per disposition.",
+      "unresolved_risks": "See linked open remediation items; unknown remains until independently verified.",
+      "production_relevance": "affects or constrains production search/evaluation/benchmarking"
+    },
+    {
+      "id": "state_transitions",
+      "name": "State transitions and atomicity",
+      "foundation_status": "unknown",
+      "related_items": [
+        "FOUND-ATOM-02"
+      ],
+      "critical_invariants": "Documented in foundational directives/audit register; verified per linked findings or focused baseline checks.",
+      "verification_coverage": "Active audit register tracks findings; historical parity tests exist, independent coverage to be expanded per disposition.",
+      "unresolved_risks": "See linked open remediation items; unknown remains until independently verified.",
+      "production_relevance": "affects or constrains production search/evaluation/benchmarking"
+    },
+    {
+      "id": "public_information",
+      "name": "Public-information isolation and deterministic information sets",
+      "foundation_status": "unknown",
+      "related_items": [
+        "FOUND-INFO-01"
+      ],
+      "critical_invariants": "Documented in foundational directives/audit register; verified per linked findings or focused baseline checks.",
+      "verification_coverage": "Active audit register tracks findings; historical parity tests exist, independent coverage to be expanded per disposition.",
+      "unresolved_risks": "See linked open remediation items; unknown remains until independently verified.",
+      "production_relevance": "affects or constrains production search/evaluation/benchmarking"
+    },
+    {
+      "id": "randomness_worlds",
+      "name": "Randomness and hypothetical-world construction",
+      "foundation_status": "unknown",
+      "related_items": [
+        "FOUND-INFO-01",
+        "FOUND-MOVEGEN-09"
+      ],
+      "critical_invariants": "Documented in foundational directives/audit register; verified per linked findings or focused baseline checks.",
+      "verification_coverage": "Active audit register tracks findings; historical parity tests exist, independent coverage to be expanded per disposition.",
+      "unresolved_risks": "See linked open remediation items; unknown remains until independently verified.",
+      "production_relevance": "affects or constrains production search/evaluation/benchmarking"
+    },
+    {
+      "id": "static_eval",
+      "name": "Static evaluation and KLV2 semantics",
+      "foundation_status": "unknown",
+      "related_items": [
+        "FOUND-EVAL-05"
+      ],
+      "critical_invariants": "Documented in foundational directives/audit register; verified per linked findings or focused baseline checks.",
+      "verification_coverage": "Active audit register tracks findings; historical parity tests exist, independent coverage to be expanded per disposition.",
+      "unresolved_risks": "See linked open remediation items; unknown remains until independently verified.",
+      "production_relevance": "affects or constrains production search/evaluation/benchmarking"
+    },
+    {
+      "id": "search_rollouts",
+      "name": "Search and rollout semantics",
+      "foundation_status": "unknown",
+      "related_items": [
+        "FOUND-EXACT-04",
+        "FOUND-EVAL-05",
+        "FOUND-BUDGET-06"
+      ],
+      "critical_invariants": "Documented in foundational directives/audit register; verified per linked findings or focused baseline checks.",
+      "verification_coverage": "Active audit register tracks findings; historical parity tests exist, independent coverage to be expanded per disposition.",
+      "unresolved_risks": "See linked open remediation items; unknown remains until independently verified.",
+      "production_relevance": "affects or constrains production search/evaluation/benchmarking"
+    },
+    {
+      "id": "exact_endgame",
+      "name": "Exact endgame solving and proof semantics",
+      "foundation_status": "unknown",
+      "related_items": [
+        "FOUND-EXACT-04",
+        "FOUND-BUDGET-06"
+      ],
+      "critical_invariants": "Documented in foundational directives/audit register; verified per linked findings or focused baseline checks.",
+      "verification_coverage": "Active audit register tracks findings; historical parity tests exist, independent coverage to be expanded per disposition.",
+      "unresolved_risks": "See linked open remediation items; unknown remains until independently verified.",
+      "production_relevance": "affects or constrains production search/evaluation/benchmarking"
+    },
+    {
+      "id": "opponent_inference",
+      "name": "Opponent inference",
+      "foundation_status": "unknown",
+      "related_items": [
+        "FOUND-EVAL-05",
+        "FOUND-SUBSYSTEMS-10"
+      ],
+      "critical_invariants": "Documented in foundational directives/audit register; verified per linked findings or focused baseline checks.",
+      "verification_coverage": "Active audit register tracks findings; historical parity tests exist, independent coverage to be expanded per disposition.",
+      "unresolved_risks": "See linked open remediation items; unknown remains until independently verified.",
+      "production_relevance": "affects or constrains production search/evaluation/benchmarking"
+    },
+    {
+      "id": "native_interop",
+      "name": "Native/Python interoperability",
+      "foundation_status": "unknown",
+      "related_items": [
+        "FOUND-PARITY-08"
+      ],
+      "critical_invariants": "Documented in foundational directives/audit register; verified per linked findings or focused baseline checks.",
+      "verification_coverage": "Active audit register tracks findings; historical parity tests exist, independent coverage to be expanded per disposition.",
+      "unresolved_risks": "See linked open remediation items; unknown remains until independently verified.",
+      "production_relevance": "affects or constrains production search/evaluation/benchmarking"
+    },
+    {
+      "id": "caching_tt",
+      "name": "Caching and transposition tables",
+      "foundation_status": "unknown",
+      "related_items": [
+        "FOUND-EXACT-04"
+      ],
+      "critical_invariants": "Documented in foundational directives/audit register; verified per linked findings or focused baseline checks.",
+      "verification_coverage": "Active audit register tracks findings; historical parity tests exist, independent coverage to be expanded per disposition.",
+      "unresolved_risks": "See linked open remediation items; unknown remains until independently verified.",
+      "production_relevance": "affects or constrains production search/evaluation/benchmarking"
+    },
+    {
+      "id": "concurrency_global",
+      "name": "Concurrency, thread-local state and mutable global flags",
+      "foundation_status": "unknown",
+      "related_items": [
+        "FOUND-CONFIG-07"
+      ],
+      "critical_invariants": "Documented in foundational directives/audit register; verified per linked findings or focused baseline checks.",
+      "verification_coverage": "Active audit register tracks findings; historical parity tests exist, independent coverage to be expanded per disposition.",
+      "unresolved_risks": "See linked open remediation items; unknown remains until independently verified.",
+      "production_relevance": "affects or constrains production search/evaluation/benchmarking"
+    },
+    {
+      "id": "deadlines",
+      "name": "Decision-budget and deadline enforcement",
+      "foundation_status": "unknown",
+      "related_items": [
+        "FOUND-BUDGET-06"
+      ],
+      "critical_invariants": "Documented in foundational directives/audit register; verified per linked findings or focused baseline checks.",
+      "verification_coverage": "Active audit register tracks findings; historical parity tests exist, independent coverage to be expanded per disposition.",
+      "unresolved_risks": "See linked open remediation items; unknown remains until independently verified.",
+      "production_relevance": "affects or constrains production search/evaluation/benchmarking"
+    },
+    {
+      "id": "production_config",
+      "name": "Production configuration and defaults",
+      "foundation_status": "unknown",
+      "related_items": [
+        "FOUND-CONFIG-07",
+        "FOUND-INTEGRATION-11"
+      ],
+      "critical_invariants": "Documented in foundational directives/audit register; verified per linked findings or focused baseline checks.",
+      "verification_coverage": "Active audit register tracks findings; historical parity tests exist, independent coverage to be expanded per disposition.",
+      "unresolved_risks": "See linked open remediation items; unknown remains until independently verified.",
+      "production_relevance": "affects or constrains production search/evaluation/benchmarking"
+    },
+    {
+      "id": "external_opponents",
+      "name": "External opponent integration",
+      "foundation_status": "unknown",
+      "related_items": [
+        "FOUND-BUDGET-06",
+        "FOUND-INTEGRATION-11"
+      ],
+      "critical_invariants": "Documented in foundational directives/audit register; verified per linked findings or focused baseline checks.",
+      "verification_coverage": "Active audit register tracks findings; historical parity tests exist, independent coverage to be expanded per disposition.",
+      "unresolved_risks": "See linked open remediation items; unknown remains until independently verified.",
+      "production_relevance": "affects or constrains production search/evaluation/benchmarking"
+    },
+    {
+      "id": "experiment_execution",
+      "name": "Experiment execution and seed lifecycle",
+      "foundation_status": "unknown",
+      "related_items": [
+        "FOUND-INTEGRATION-11"
+      ],
+      "critical_invariants": "Documented in foundational directives/audit register; verified per linked findings or focused baseline checks.",
+      "verification_coverage": "Active audit register tracks findings; historical parity tests exist, independent coverage to be expanded per disposition.",
+      "unresolved_risks": "See linked open remediation items; unknown remains until independently verified.",
+      "production_relevance": "affects or constrains production search/evaluation/benchmarking"
+    },
+    {
+      "id": "statistical_analysis",
+      "name": "Statistical analysis and integrity gates",
+      "foundation_status": "unknown",
+      "related_items": [
+        "FOUND-INTEGRATION-11"
+      ],
+      "critical_invariants": "Documented in foundational directives/audit register; verified per linked findings or focused baseline checks.",
+      "verification_coverage": "Active audit register tracks findings; historical parity tests exist, independent coverage to be expanded per disposition.",
+      "unresolved_risks": "See linked open remediation items; unknown remains until independently verified.",
+      "production_relevance": "affects or constrains production search/evaluation/benchmarking"
+    },
+    {
+      "id": "training_data",
+      "name": "Training and dataset provenance",
+      "foundation_status": "unknown",
+      "related_items": [
+        "FOUND-INTEGRATION-11"
+      ],
+      "critical_invariants": "Documented in foundational directives/audit register; verified per linked findings or focused baseline checks.",
+      "verification_coverage": "Active audit register tracks findings; historical parity tests exist, independent coverage to be expanded per disposition.",
+      "unresolved_risks": "See linked open remediation items; unknown remains until independently verified.",
+      "production_relevance": "governance/provenance"
+    },
+    {
+      "id": "research_memory",
+      "name": "Research memory and checkpointing",
+      "foundation_status": "unknown",
+      "related_items": [
+        "FOUND-SUBSYSTEMS-10"
+      ],
+      "critical_invariants": "Documented in foundational directives/audit register; verified per linked findings or focused baseline checks.",
+      "verification_coverage": "Active audit register tracks findings; historical parity tests exist, independent coverage to be expanded per disposition.",
+      "unresolved_risks": "See linked open remediation items; unknown remains until independently verified.",
+      "production_relevance": "affects or constrains production search/evaluation/benchmarking"
+    },
+    {
+      "id": "agent_persistence",
+      "name": "Agent persistence and continuation",
+      "foundation_status": "unknown",
+      "related_items": [
+        "FOUND-SUBSYSTEMS-10"
+      ],
+      "critical_invariants": "Documented in foundational directives/audit register; verified per linked findings or focused baseline checks.",
+      "verification_coverage": "Active audit register tracks findings; historical parity tests exist, independent coverage to be expanded per disposition.",
+      "unresolved_risks": "See linked open remediation items; unknown remains until independently verified.",
+      "production_relevance": "affects or constrains production search/evaluation/benchmarking"
+    },
+    {
+      "id": "observability",
+      "name": "Operational observability",
+      "foundation_status": "unknown",
+      "related_items": [
+        "FOUND-INTEGRATION-11"
+      ],
+      "critical_invariants": "Documented in foundational directives/audit register; verified per linked findings or focused baseline checks.",
+      "verification_coverage": "Active audit register tracks findings; historical parity tests exist, independent coverage to be expanded per disposition.",
+      "unresolved_risks": "See linked open remediation items; unknown remains until independently verified.",
+      "production_relevance": "affects or constrains production search/evaluation/benchmarking"
+    },
+    {
+      "id": "resource_efficiency",
+      "name": "Resource efficiency",
+      "foundation_status": "unknown",
+      "related_items": [
+        "FOUND-SUBSYSTEMS-10"
+      ],
+      "critical_invariants": "Documented in foundational directives/audit register; verified per linked findings or focused baseline checks.",
+      "verification_coverage": "Active audit register tracks findings; historical parity tests exist, independent coverage to be expanded per disposition.",
+      "unresolved_risks": "See linked open remediation items; unknown remains until independently verified.",
+      "production_relevance": "affects or constrains production search/evaluation/benchmarking"
+    },
+    {
+      "id": "licensing",
+      "name": "Licensing and restricted-asset restrictions",
+      "foundation_status": "unknown",
+      "related_items": [
+        "FOUND-SUBSYSTEMS-10"
+      ],
+      "critical_invariants": "Documented in foundational directives/audit register; verified per linked findings or focused baseline checks.",
+      "verification_coverage": "Active audit register tracks findings; historical parity tests exist, independent coverage to be expanded per disposition.",
+      "unresolved_risks": "See linked open remediation items; unknown remains until independently verified.",
+      "production_relevance": "governance/provenance"
+    }
+  ],
+  "production_identity": {
+    "current_production_id": "current_worktree_production",
+    "current_status": "dirty_worktree_unverified_native_binary_stale",
+    "fingerprint_sha256": "5831fde0fa65d0c8f9029f7f08c04852e1b341d4294a7ab924ab8c428c9f3ef7",
+    "source_revision": "c17130b92c57acef661a12403e687e8548e5ee4a",
+    "worktree_status": "dirty",
+    "historical_champion": "historical_validated_champion",
+    "external_match_comparator": "m1425_external_match_comparator",
+    "experimental_baseline": "current_worktree_experimental_baseline",
+    "best_unpromoted_candidate": "none_validated_current",
+    "known_divergences": [
+      {
+        "field": "reject_score_sacrifice_override",
+        "historical_champion": true,
+        "m1425_comparator": false,
+        "reason": "M1425 preregistration explicitly disabled score-sacrifice override for production comparator; this is a declared experiment comparator, not champion."
+      }
+    ],
+    "manifest_generated_at": "2026-12-26T23:22:19Z"
+  },
+  "identity_drift": {
+    "ok": true,
+    "status": "verified_match_native_binary_stale",
+    "stored_fingerprint_sha256": "5831fde0fa65d0c8f9029f7f08c04852e1b341d4294a7ab924ab8c428c9f3ef7",
+    "current_fingerprint_sha256": "5831fde0fa65d0c8f9029f7f08c04852e1b341d4294a7ab924ab8c428c9f3ef7",
+    "changed_components": [],
+    "file_differences": [],
+    "missing_assets": [],
+    "native_source_newer_than_binary": true,
+    "worktree_status": "dirty",
+    "git_head": "c17130b92c57acef661a12403e687e8548e5ee4a",
+    "errors": [],
+    "identity_manifest": "C:\\GitHub\\scrabble\\docs\\research\\foundation\\PRODUCTION_IDENTITIES.json"
+  },
+  "roi": {
+    "registered_experiments": 16,
+    "outcome_counts": {
+      "no_advance": 10,
+      "invalid_or_aborted": 2,
+      "pending_validation": 2,
+      "diagnostic_or_other": 2
+    },
+    "recorded_game_total_search_ms_sum": 17302.36,
+    "records_with_search_time": 6,
+    "verification_records": 5,
+    "verification_statuses": {
+      "pass": 5
+    },
+    "cautions": [
+      "Counts/time are descriptive, not acceptance-rate targets; compute sum covers only records with explicit game-total search metrics, not wall-clock or inference cost.",
+      "Subscription/allowance and token telemetry remain in existing observability efficiency collectors."
+    ]
+  },
+  "provenance": {
+    "register": "docs/research/foundation/REMEDIATION_REGISTER.json",
+    "identity": "docs/research/foundation/PRODUCTION_IDENTITIES.json",
+    "verification_dir": "docs/research/foundation/verification/",
+    "read_only": true
+  }
+}

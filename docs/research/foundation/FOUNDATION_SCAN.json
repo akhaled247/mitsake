@@ -1,0 +1,67 @@
+{
+  "schema": "mitsake-foundation-scan/v1",
+  "generated_at": "2026-12-26T23:30:12Z",
+  "findings": [
+    {
+      "id": "duplicate_panel_tools",
+      "category": "duplicate_implementation",
+      "severity": "warn",
+      "key": "45f240e387b3",
+      "files": [
+        "m1467_panel_tools.py",
+        "m1468_panel_tools.py"
+      ],
+      "message": "2 panel_tools scripts are near-duplicates after normalizing experiment ids/seeds",
+      "recommendation": "Consider a shared tested toolkit in a future experiment phase; do not rewrite frozen historical scripts."
+    },
+    {
+      "id": "historical_vs_m1425_divergence",
+      "category": "config_identity",
+      "severity": "info",
+      "fields": {
+        "reject_score_sacrifice_override": {
+          "a": true,
+          "b": false
+        }
+      },
+      "undeclared": [],
+      "message": "Historical champion and M1425 comparator differ in resolved configuration (declared in identity manifest).",
+      "recommendation": "Keep roles explicit; use authoritative PRODUCTION_IDENTITIES.json rather than prose registry alone."
+    },
+    {
+      "id": "native_binary_stale_vs_source",
+      "category": "binary_identity",
+      "severity": "warn",
+      "binary": {
+        "path": "mitsake/.venv/Lib/site-packages/scrabble_native/scrabble_native.cp315-win_amd64.pyd",
+        "sha256": "465e3613b92a62a40420bf8445b20e2b4716659b4f180d3513bcf065e4247d45",
+        "mtime": 1798266006.8474796
+      },
+      "message": "Native source is newer than installed extension; compiled binary may not represent current source.",
+      "recommendation": "Rebuild extension and rerun independent parity/verification before timed panels."
+    },
+    {
+      "id": "champion_registry_dated",
+      "category": "stale_documentation",
+      "severity": "info",
+      "file": "ai-vault-scrabble/AI_Vault/CHAMPION_REGISTRY.md",
+      "message": "Human champion registry text is dated 2026-10-16 and contains historical revision/hashes; use machine-readable PRODUCTION_IDENTITIES.json for current identities.",
+      "recommendation": "Preserve historical registry; do not silently rewrite; cross-check identities before claims."
+    },
+    {
+      "id": "open_foundation_release_blockers",
+      "category": "research_integrity",
+      "severity": "warn",
+      "blockers": [
+        "FOUND-INFO-01",
+        "FOUND-ATOM-02",
+        "FOUND-INV-03",
+        "FOUND-EXACT-04"
+      ],
+      "message": "4 production release blockers remain open in remediation register.",
+      "recommendation": "Follow remediation register; do not make production/strength claims until relevant prerequisites verified."
+    }
+  ],
+  "read_only": true,
+  "note": "Static/deterministic findings only; no files modified/deleted."
+}

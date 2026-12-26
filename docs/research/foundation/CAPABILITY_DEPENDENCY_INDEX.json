@@ -1,0 +1,505 @@
+{
+  "schema": "mitsake-foundation-capability-index/v1",
+  "generated_at": "2026-12-26T23:30:12Z",
+  "authority": "Derived index; remediation register and production identities remain authoritative.",
+  "layers": [
+    {
+      "layer": 0,
+      "id": "L0_normative_assets",
+      "name": "Normative assets and rules facts",
+      "purpose": "Lexicon/letter-distribution/rule facts that all higher layers depend on.",
+      "depends_on": [],
+      "capabilities": [
+        "lexicon and asset hashing",
+        "NWL23 ruleset metadata",
+        "tile distribution/rules references"
+      ],
+      "artifacts": [
+        "mitsake/lexicons/nwl23.txt",
+        ".tools/macondo-v1.0.8/unpacked/data/letterdistributions/english"
+      ],
+      "verified_by": [
+        "tile_conservation",
+        "blank_scoring",
+        "small_movegen_reference"
+      ]
+    },
+    {
+      "layer": 1,
+      "id": "L1_engine_semantics",
+      "name": "Engine state, rules and search semantics",
+      "purpose": "Canonical public state, tile conservation, atomic transitions, move generation, evaluation, search/exact semantics.",
+      "depends_on": [
+        "L0_normative_assets"
+      ],
+      "capabilities": [
+        "public-information canonicalization",
+        "transactional transitions",
+        "move generation",
+        "score/evaluation contracts",
+        "exact-search proof semantics",
+        "native/Python parity"
+      ],
+      "artifacts": [
+        "mitsake/scrabble_engine/",
+        "mitsake/scrabble_native/src/"
+      ],
+      "verified_by": [
+        "info_set_canonical",
+        "atomic_exchange",
+        "small_movegen_reference",
+        "validate_native_python_parity"
+      ]
+    },
+    {
+      "layer": 2,
+      "id": "L2_identity_config_clock",
+      "name": "Authoritative identities, config and clock contracts",
+      "purpose": "Separate historical champion, M1425 comparator, current production and experimental baseline; resolve F-032; declare budget boundaries.",
+      "depends_on": [
+        "L0_normative_assets",
+        "L1_engine_semantics"
+      ],
+      "capabilities": [
+        "production identity snapshot/check",
+        "declared config deviations",
+        "clock contract validation"
+      ],
+      "artifacts": [
+        "docs/research/foundation/PRODUCTION_IDENTITIES.json",
+        "docs/research/foundation/foundation_guard.py"
+      ],
+      "verified_by": [
+        "identity_check",
+        "validate_clock_contract"
+      ]
+    },
+    {
+      "layer": 3,
+      "id": "L3_semantic_contracts",
+      "name": "Semantic quantities and evidence levels",
+      "purpose": "Prevent incompatible quantity comparison and unsupported evidence promotion; validate provenance/contamination.",
+      "depends_on": [
+        "L2_identity_config_clock"
+      ],
+      "capabilities": [
+        "10-level evidence ladder",
+        "22 semantic quantity contracts",
+        "provenance/contamination validator"
+      ],
+      "artifacts": [
+        "docs/research/foundation/contracts.py",
+        "docs/research/foundation/SEMANTIC_CONTRACTS.json"
+      ],
+      "verified_by": [
+        "contracts unit/mutation tests"
+      ]
+    },
+    {
+      "layer": 4,
+      "id": "L4_independent_verification",
+      "name": "Independent verification and regression protection",
+      "purpose": "Pure reference validators/mutants plus read-only live probes keyed to dependency component hashes.",
+      "depends_on": [
+        "L0_normative_assets",
+        "L1_engine_semantics",
+        "L2_identity_config_clock",
+        "L3_semantic_contracts"
+      ],
+      "capabilities": [
+        "pure independent validators",
+        "tiny live engine probes",
+        "dependency-keyed verification records",
+        "regression-detected admission block"
+      ],
+      "artifacts": [
+        "docs/research/foundation/foundation_checks.py",
+        "docs/research/foundation/verification/"
+      ],
+      "verified_by": [
+        "foundation tests (fixtures + mutants)"
+      ]
+    },
+    {
+      "layer": 5,
+      "id": "L5_admission_controls",
+      "name": "Dependency-aware admission and reuse",
+      "purpose": "Fail-closed preflight for identities, assets, verification cache freshness, clock contract, seed ledger, statistical registration, provenance, early falsification and register restrictions/blockers.",
+      "depends_on": [
+        "L2_identity_config_clock",
+        "L3_semantic_contracts",
+        "L4_independent_verification",
+        "docs/plan/benchmark-seeds.md",
+        "docs/research/foundation/REMEDIATION_REGISTER.json"
+      ],
+      "capabilities": [
+        "admission manifest validation",
+        "dependency-keyed verification cache reuse/invalidation",
+        "active restriction/blocker enforcement",
+        "seed block availability",
+        "provenance/contamination checks",
+        "early falsification plan",
+        "regression protection"
+      ],
+      "artifacts": [
+        "docs/research/foundation/foundation_guard.py admission"
+      ],
+      "verified_by": [
+        "admission fixture tests"
+      ]
+    },
+    {
+      "layer": 6,
+      "id": "L6_observability_roi",
+      "name": "Foundation health, ROI, complexity and capability observability",
+      "purpose": "Evidence-backed status categories without composite score, identity drift, descriptive ROI, static complexity findings, capability/dependency index.",
+      "depends_on": [
+        "L2_identity_config_clock",
+        "L3_semantic_contracts",
+        "L4_independent_verification",
+        "L5_admission_controls"
+      ],
+      "capabilities": [
+        "foundation health snapshot",
+        "identity drift detection",
+        "ROI indicators",
+        "complexity/duplication scan",
+        "capability/dependency index",
+        "observability dashboard Foundation tab"
+      ],
+      "artifacts": [
+        "docs/research/foundation/FOUNDATION_HEALTH.json",
+        "docs/research/foundation/FOUNDATION_SCAN.json",
+        "docs/research/foundation/CAPABILITY_DEPENDENCY_INDEX.json",
+        "observability/"
+      ],
+      "verified_by": [
+        "health/scan tests",
+        "observability tests"
+      ]
+    }
+  ],
+  "reused_capabilities": [
+    {
+      "id": "remediation_register",
+      "path": "docs/research/foundation/REMEDIATION_REGISTER.json",
+      "owner": "main research agent",
+      "role": "authoritative remediation items, blockers, restrictions",
+      "reuse": "read-only consumed by admission/health/scan; not duplicated or modified by harness"
+    },
+    {
+      "id": "reliability_gate",
+      "path": "docs/research/reliability/",
+      "owner": "existing research infrastructure",
+      "role": "reliability records/gates/baseline failure exception",
+      "reuse": "referenced for verification record conventions and risk-tiered checks; no parallel reliability system"
+    },
+    {
+      "id": "persistence_supervisor",
+      "path": "docs/research/persistence/",
+      "owner": "existing persistence infrastructure",
+      "role": "session continuity/supervisor state",
+      "reuse": "consumed by observability; untouched by foundation guard"
+    },
+    {
+      "id": "observability_dashboard",
+      "path": "observability/",
+      "owner": "harness engineering",
+      "role": "read-only localhost operational/foundation visibility",
+      "reuse": "extended with FoundationHealthCollector and Foundation health tab; no separate dashboard process"
+    },
+    {
+      "id": "research_evidence",
+      "path": "docs/research/tools/research_evidence.py",
+      "owner": "harness engineering",
+      "role": "FTS5 evidence/seed-ledger/status retrieval",
+      "reuse": "query layer; foundation guard reads seed ledger directly for admission availability checks"
+    },
+    {
+      "id": "position_lab",
+      "path": "docs/research/tools/position_lab.py",
+      "owner": "harness engineering",
+      "role": "hidden-information-safe public position corpus",
+      "reuse": "public-only diagnostic inputs for future checks; not a replacement for production invariants"
+    },
+    {
+      "id": "harness_evaluation",
+      "path": "docs/research/harness/evaluation/harness_eval.py",
+      "owner": "harness engineering",
+      "role": "deterministic harness intervention evaluation",
+      "reuse": "extended to include foundation unit tests/results; no inference"
+    },
+    {
+      "id": "vcs_policy",
+      "path": "docs/research/workflow/VERSION_CONTROL_POLICY.md",
+      "owner": "repository policy (committed separately)",
+      "role": "Conventional Commits, authorship, staged-content hooks",
+      "reuse": "enforced independently by .githooks/pre-commit and commit-msg; foundation docs/commits comply"
+    }
+  ],
+  "remediation_dependencies": [
+    {
+      "id": "FOUND-ATOM-02",
+      "title": "Transactional exchange/play/pass state transitions (F-016/F-017)",
+      "status": "IN_PROGRESS",
+      "severity": "critical",
+      "depends_on": [],
+      "release_blocker": true
+    },
+    {
+      "id": "FOUND-BUDGET-06",
+      "title": "Decision-budget and interruption contract (F-006/F-022/F-029/F-030)",
+      "status": "PENDING",
+      "severity": "high",
+      "depends_on": [],
+      "release_blocker": false
+    },
+    {
+      "id": "FOUND-CONFIG-07",
+      "title": "Per-agent configuration and mutable global/thread-local isolation (F-001)",
+      "status": "INVESTIGATING",
+      "severity": "high",
+      "depends_on": [],
+      "release_blocker": false
+    },
+    {
+      "id": "FOUND-EVAL-05",
+      "title": "Evaluation mathematical semantics, KLV2 missing vs zero, inert terms (F-002/F-018/F-025/F-026/F-031)",
+      "status": "INVESTIGATING",
+      "severity": "high",
+      "depends_on": [],
+      "release_blocker": false
+    },
+    {
+      "id": "FOUND-EXACT-04",
+      "title": "Exact-search/proof failure propagation and cache integrity (F-022/F-027/F-028)",
+      "status": "IN_PROGRESS",
+      "severity": "critical",
+      "depends_on": [
+        "FOUND-ATOM-02"
+      ],
+      "release_blocker": true
+    },
+    {
+      "id": "FOUND-INFO-01",
+      "title": "Canonical public-information ordering (F-004/F-015/F-021)",
+      "status": "IN_PROGRESS",
+      "severity": "critical",
+      "depends_on": [],
+      "release_blocker": true
+    },
+    {
+      "id": "FOUND-INTEGRATION-11",
+      "title": "Research experiment prerequisite restrictions and reconciliation",
+      "status": "IN_PROGRESS",
+      "severity": "medium",
+      "depends_on": [
+        "FOUND-INFO-01",
+        "FOUND-ATOM-02",
+        "FOUND-EXACT-04"
+      ],
+      "release_blocker": false
+    },
+    {
+      "id": "FOUND-INV-03",
+      "title": "Complete physical tile multiplicity invariant",
+      "status": "IN_PROGRESS",
+      "severity": "high",
+      "depends_on": [
+        "FOUND-ATOM-02"
+      ],
+      "release_blocker": true
+    },
+    {
+      "id": "FOUND-MOVEGEN-09",
+      "title": "Trustworthy move generation completeness/soundness",
+      "status": "PENDING",
+      "severity": "high",
+      "depends_on": [],
+      "release_blocker": false
+    },
+    {
+      "id": "FOUND-PARITY-08",
+      "title": "Native/Python semantic parity at authoritative boundary",
+      "status": "PENDING",
+      "severity": "high",
+      "depends_on": [
+        "FOUND-ATOM-02",
+        "FOUND-INV-03"
+      ],
+      "release_blocker": false
+    },
+    {
+      "id": "FOUND-SUBSYSTEMS-10",
+      "title": "Repository-wide subsystem coverage and deferred-risk register",
+      "status": "IN_PROGRESS",
+      "severity": "medium",
+      "depends_on": [],
+      "release_blocker": false
+    }
+  ],
+  "subsystem_item_map": {
+    "rules_scoring": [
+      "FOUND-INV-03",
+      "FOUND-EVAL-05"
+    ],
+    "lexicon_assets": [
+      "FOUND-EVAL-05",
+      "FOUND-SUBSYSTEMS-10"
+    ],
+    "move_generation": [
+      "FOUND-MOVEGEN-09"
+    ],
+    "state_transitions": [
+      "FOUND-ATOM-02"
+    ],
+    "public_information": [
+      "FOUND-INFO-01"
+    ],
+    "randomness_worlds": [
+      "FOUND-INFO-01",
+      "FOUND-MOVEGEN-09"
+    ],
+    "static_eval": [
+      "FOUND-EVAL-05"
+    ],
+    "search_rollouts": [
+      "FOUND-EVAL-05",
+      "FOUND-BUDGET-06",
+      "FOUND-EXACT-04"
+    ],
+    "exact_endgame": [
+      "FOUND-EXACT-04",
+      "FOUND-BUDGET-06"
+    ],
+    "opponent_inference": [
+      "FOUND-EVAL-05",
+      "FOUND-SUBSYSTEMS-10"
+    ],
+    "native_interop": [
+      "FOUND-PARITY-08"
+    ],
+    "caching_tt": [
+      "FOUND-EXACT-04"
+    ],
+    "concurrency_global": [
+      "FOUND-CONFIG-07"
+    ],
+    "deadlines": [
+      "FOUND-BUDGET-06"
+    ],
+    "production_config": [
+      "FOUND-CONFIG-07",
+      "FOUND-INTEGRATION-11"
+    ],
+    "external_opponents": [
+      "FOUND-BUDGET-06",
+      "FOUND-INTEGRATION-11"
+    ],
+    "experiment_execution": [
+      "FOUND-INTEGRATION-11"
+    ],
+    "statistical_analysis": [
+      "FOUND-INTEGRATION-11"
+    ],
+    "training_data": [
+      "FOUND-INTEGRATION-11"
+    ],
+    "research_memory": [
+      "FOUND-SUBSYSTEMS-10"
+    ],
+    "agent_persistence": [
+      "FOUND-SUBSYSTEMS-10"
+    ],
+    "observability": [
+      "FOUND-INTEGRATION-11"
+    ],
+    "resource_efficiency": [
+      "FOUND-SUBSYSTEMS-10"
+    ],
+    "licensing": [
+      "FOUND-SUBSYSTEMS-10"
+    ]
+  },
+  "verification_records": [
+    {
+      "check_id": "atomic_exchange",
+      "status": "pass",
+      "depends_on": [
+        "source",
+        "config"
+      ],
+      "item_ids": [
+        "FOUND-ATOM-02"
+      ]
+    },
+    {
+      "check_id": "blank_scoring",
+      "status": "pass",
+      "depends_on": [
+        "source",
+        "rules",
+        "config"
+      ],
+      "item_ids": [
+        "FOUND-EVAL-05",
+        "FOUND-MOVEGEN-09"
+      ]
+    },
+    {
+      "check_id": "info_set_canonical",
+      "status": "pass",
+      "depends_on": [
+        "source",
+        "config"
+      ],
+      "item_ids": [
+        "FOUND-INFO-01"
+      ]
+    },
+    {
+      "check_id": "small_movegen_reference",
+      "status": "pass",
+      "depends_on": [
+        "source",
+        "rules",
+        "config"
+      ],
+      "item_ids": [
+        "FOUND-MOVEGEN-09"
+      ]
+    },
+    {
+      "check_id": "tile_conservation",
+      "status": "pass",
+      "depends_on": [
+        "source",
+        "config"
+      ],
+      "item_ids": [
+        "FOUND-INV-03"
+      ]
+    }
+  ],
+  "admission_controls": [
+    "identity",
+    "comparator_config",
+    "assets",
+    "verification_cache",
+    "clock_contract",
+    "statistical_registration",
+    "dataset_split",
+    "provenance_contamination",
+    "falsification_plan",
+    "output_schema",
+    "seed_block",
+    "foundation_restrictions",
+    "regression_protection",
+    "resource_requirements"
+  ],
+  "limitations": [
+    "Index is descriptive/derived; it does not prove any capability works in production.",
+    "Independent verification records are only as current as their dependency hashes; stale records fail closed.",
+    "Harness never edits engine source, remediation register, or historical research evidence."
+  ]
+}

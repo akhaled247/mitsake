@@ -1,0 +1,42 @@
+{
+  "ok": true,
+  "written": null,
+  "fingerprint_sha256": "5831fde0fa65d0c8f9029f7f08c04852e1b341d4294a7ab924ab8c428c9f3ef7",
+  "identities": {
+    "historical_validated_champion": {
+      "id": "champion-guarded-legacy-depth1",
+      "status": "historical_documented_not_reverified_on_current_worktree",
+      "role": "historical_validated_champion"
+    },
+    "m1425_external_match_comparator": {
+      "id": "m1425_production_comparator",
+      "status": "historical_experiment_comparator_declared_divergence",
+      "role": "external_match_comparator"
+    },
+    "current_worktree_production": {
+      "id": "current_worktree_production",
+      "status": "dirty_worktree_unverified_native_binary_stale",
+      "role": "current_production_engine_candidate"
+    },
+    "current_worktree_experimental_baseline": {
+      "id": "current_worktree_experimental_baseline",
+      "status": "dirty_worktree_unverified_native_binary_stale",
+      "role": "experimental_development_baseline"
+    },
+    "best_unpromoted_candidate": {
+      "id": "none_validated_current",
+      "status": "no_validated_unpromoted_candidate",
+      "role": "best_unpromoted_candidate"
+    }
+  },
+  "worktree_status": "dirty",
+  "native_source_newer_than_binary": true,
+  "known_divergences": [
+    {
+      "field": "reject_score_sacrifice_override",
+      "historical_champion": true,
+      "m1425_comparator": false,
+      "reason": "M1425 preregistration explicitly disabled score-sacrifice override for production comparator; this is a declared experiment comparator, not champion."
+    }
+  ]
+}

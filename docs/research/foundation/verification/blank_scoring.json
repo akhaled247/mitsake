@@ -1,0 +1,32 @@
+{
+  "schema": "mitsake-foundation-verification/v1",
+  "check_id": "blank_scoring",
+  "status": "pass",
+  "method": "live_read_only_small_fixture",
+  "item_ids": [
+    "FOUND-EVAL-05",
+    "FOUND-MOVEGEN-09"
+  ],
+  "depends_on": [
+    "source",
+    "rules",
+    "config"
+  ],
+  "dependency_hashes": {
+    "source": "ceace1eb6ac4bc2d8b6560f8f4e3feabc524d92bcc77e42217df6b1d23c8c4c7",
+    "rules": "708b769d676bf3db9aab96fe54049befdf0f9e2e08ce889600a689806138bd11",
+    "config": "bd187dc9a0c567183a4319b89b27f35b5c885035e6df54265134190fc9391bc6"
+  },
+  "timestamp": "2026-12-26T23:30:09Z",
+  "duration_seconds": 0.0001,
+  "description": "Blank scores 0 but word premium still multiplies (independent score).",
+  "evidence": {
+    "errors": [],
+    "actual": 8,
+    "expected": 8
+  },
+  "worktree_status": "dirty",
+  "git_head": "c17130b92c57acef661a12403e687e8548e5ee4a",
+  "native_source_newer_than_binary": true,
+  "caveat": "Live small-fixture probe only; not a full engine suite or strength claim."
+}
