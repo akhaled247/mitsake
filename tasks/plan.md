@@ -1,3 +1,5 @@
+<!-- CONTEXT_HYGIENE 2026-12-26: SUPPORTING/HISTORICAL SNAPSHOT ONLY. Live authority is TASK.md + AGENTS.md + ai-vault-scrabble/AI_Vault/AGENT_CURRENT.md + docs/research/SESSION_CHECKPOINT.md + docs/research/foundation/REMEDIATION_REGISTER.json. Stale LOOP/phase/active text below must not override current directives. -->
+
 # Active mission: established-method integration and efficient SIMMING strength
 
 > Live experiment route is root `TASK.md` and `ai-vault-scrabble/AI_Vault/AGENT_CURRENT.md` (plus `AGENT_LOAD_RULES.md`). This file is a supporting operational snapshot; stale `LOOP|…` strings here do not override the current TASK. `BLOCKED_ON_RIGHTS_AND_HOST` and a stale `CLOSED` LOOP line block only the comparison that needs missing local Macondo/lexicon resources, not other valid work.

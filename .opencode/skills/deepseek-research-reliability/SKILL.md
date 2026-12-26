@@ -298,8 +298,7 @@ findings, reproduced counterexamples, false-positive reviews, verification
 failures, benchmark results, limitations. Detailed checklists and review packet
 template: `references/checklists.md`; do not duplicate documentation.
 
-Subordinate skills: `test-driven-development`, `systematic-debugging`,
-`verification-before-completion`, `requesting-code-review`, `receiving-code-review`,
-`experimental-design`, `statistical-analysis`, `statistical-power`,
+Subordinate skills: `systematic-debugging`, `experimental-design`,
+`statistical-analysis`, `statistical-power`,
 `hypothesis-generation`, `scientific-critical-thinking`, `peer-review`,
 `scrabble-search-and-opponent-modeling`, `continuous-context-management`.

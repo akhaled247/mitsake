@@ -1,3 +1,5 @@
+> **Derived/historical summary overlay (entries below end at 2026-12-25; not current authority).** Verify every claim against the cited original artifact; later results through M1472+ exist in `EXPERIMENTS.jsonl`/vault and are not summarized here. Do not use this page as current experiment status.
+
 # Results overlay
 
 Canonical results and uncertainty live in:

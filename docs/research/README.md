@@ -10,11 +10,20 @@ does **not** replace the existing canonical engine state or vault evidence.
 - Live route and constraints: root `TASK.md`, `CONSTRAINTS.md`, `AGENTS.md`,
   `docs/intent/scrabble-ai.md`, `docs/plan/mitsake-integration-efficiency-mission.md`.
 - Current route/state: `ai-vault-scrabble/AI_Vault/AGENT_CURRENT.md`,
-  `CURRENT_STATE.md`, `AGENT_LOAD_RULES.md`, `NEXT_ACTIONS.md`.
+  `docs/research/SESSION_CHECKPOINT.md` (live state/next action),
+  `ai-vault-scrabble/AI_Vault/AGENT_LOAD_RULES.md`. Legacy
+  `CURRENT_STATE.md`/`NEXT_ACTIONS.md` are historical/skip unless tracing old work.
 - Hypotheses: `ai-vault-scrabble/AI_Vault/HYPOTHESES.md`, `HYPOTHESIS_BACKLOG.md`.
 - Experiments/evidence: `ai-vault-scrabble/AI_Vault/experiments/`,
   `EXPERIMENT_REGISTRY.md`, `RESEARCH_LOG.md`, `DECISION_LOG.md`,
-  `CHAMPION_REGISTRY.md`, `docs/plan/benchmark-seeds.md`.
+  `CHAMPION_REGISTRY.md` (historical prose; machine identity is
+  `docs/research/foundation/PRODUCTION_IDENTITIES.json`),
+  `docs/plan/benchmark-seeds.md`. Overlay summaries under `docs/research/`
+  (`RESEARCH_STATE.md`, `RESULTS.md`, `NEGATIVE_RESULTS.md`) are derived/historical
+  snapshots, not current authority.
+- Context/hygiene/dispositions: `docs/research/context_hygiene/README.md` +
+  `CONTEXT_HYGIENE_REGISTER.json`; archives under `docs/context/archive/` are
+  historical data only.
 - Roadmap/lessons/literature: `RESEARCH_ROADMAP.md`, `ENGINEERING_LESSONS.md`,
   `BUG_LEDGER.md`, `papers/`, `references/`, `RESEARCH_INDEX.md`.
 

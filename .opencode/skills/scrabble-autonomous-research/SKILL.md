@@ -64,8 +64,10 @@ they demonstrably transfer to playing strength. Reserve fresh seeds per
    `statistical-power` as needed. Separate exploratory screens from confirmatory
    tests.
 7. **Implement minimally and reversibly.** Isolate scope; preserve unrelated work;
-   use `writing-plans` for multi-step changes and `using-git-worktrees` only when
-   the active route permits isolation. No engine source edits from side sessions.
+   use `docs/context/README.md` / the active root policy for plan/code changes and
+   work in the existing checkout; do not create another worktree/session unless
+   an active route explicitly permits isolation. No engine source edits from side
+   sessions.
 8. **Run correctness checks** appropriate to the changed surface (or the
    route-required gate before retain/commit/promote). Treat correctness as a hard
    constraint, separate from optimization targets.
@@ -208,14 +210,13 @@ into the prompt otherwise.
 | Priority / portfolio / strategic synthesis | `scientific-brainstorming`, `scientific-critical-thinking`, `peer-review` |
 | Experiment design, sample size, sequential stopping | `experimental-design`, `statistical-power` |
 | Search / opponent-model / domain mechanism | `scrabble-search-and-opponent-modeling` |
-| Implementation plan / code changes | `writing-plans`, `test-driven-development`, `research-to-implementation` |
+| Implementation plan / code changes | `research-to-implementation`; `deepseek-research-reliability` for tests/verification |
 | Correctness failure / bug | `systematic-debugging` |
 | Profiling / performance bottleneck | `rust-performance`, `performance-optimization`, `search-diagnostics` |
 | Experimental evaluation / effect sizes / uncertainty | `statistical-analysis`, `exploratory-data-analysis` |
 | External evidence / literature | `literature-review`, `paper-lookup` |
-| Independent branch / worktree (only if permitted) | `using-git-worktrees` |
-| Code review feedback / self-review | `requesting-code-review`, `receiving-code-review` |
-| Retain / close / claim / promote | `verification-before-completion`, `champion-promotion`, `engine-strength`, `match-experiment` |
+| Self-review / fresh-context review | `deepseek-research-reliability` + `systematic-debugging`; follow root `AGENTS.md` (no spawned sessions) |
+| Retain / close / claim / promote | `deepseek-research-reliability` + `champion-promotion`, `engine-strength`, `match-experiment` |
 | Context thresholds, degradation, compaction, recovery, model change, allowance review | `continuous-context-management` (load only at those stages; use `context-degradation`, `context-compression`, `context-optimization`, `filesystem-context`, `runtime-continuity` as needed) |
 | Consequential experiments, material implementation, new/edited tests, math derivations, correctness failures, review/acceptance, infra changes, behavioral drift | `deepseek-research-reliability` (risk-tier gates, requirements matrices, discriminating tests, adversarial review, evidence records; load `references/checklists.md` when needed) |
 | Continuation/idle diagnosis, native goal/automation, supervisor, quota waiting, restart/compaction recovery, duplicate protection | `persistent-research-execution` (state machine, event-driven continuation, bounded recovery; `docs/research/persistence/`) |

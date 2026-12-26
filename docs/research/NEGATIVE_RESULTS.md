@@ -1,3 +1,5 @@
+> **Derived/historical summary overlay (entries below are historical lessons; not current authority).** Verify each closed/negative claim against its original experiment artifact; later negatives through M1472+ exist in the vault/`EXPERIMENTS.jsonl`. This page cannot override later evidence or reopen closed routes.
+
 # Negative results and lessons overlay
 
 Canonical records:

@@ -173,8 +173,8 @@ You MUST complete each phase before proceeding to the next.
    - Simplest possible reproduction
    - Automated test if possible
    - One-off test script if no framework
-   - MUST have before fixing
-   - Use the `superpowers:test-driven-development` skill for writing proper failing tests
+   - MUST have before fixing. Write a focused failing regression test and run it
+     (per `deepseek-research-reliability` / `CONSTRAINTS.md` route checks).
 
 2. **Implement Single Fix**
    - Address the root cause identified
@@ -185,8 +185,8 @@ You MUST complete each phase before proceeding to the next.
 3. **Verify Fix**
    - Test passes now?
    - No other tests broken?
-   - Issue actually resolved?
-   - Use the `superpowers:verification-before-completion` skill before claiming success
+   - Issue actually resolved? Verify with recorded command/test evidence before
+     claiming success (per `deepseek-research-reliability` / `CONSTRAINTS.md`).
 
 4. **If Fix Doesn't Work**
    - STOP

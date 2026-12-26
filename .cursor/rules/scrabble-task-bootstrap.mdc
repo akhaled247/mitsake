@@ -1,33 +1,20 @@
 ---
-description: Token-minimal task-track bootstrap for NWL23 constraint-gated work
+description: Historical tasks bootstrap guard (not active authority)
 globs: tasks/**/*
 alwaysApply: false
 ---
 
-# Scrabble — task-track bootstrap
+# Scrabble — task-track bootstrap guard
 
-When `tasks/todo.md` or `tasks/plan.md` is in scope, skip archives by default. For **engine experiments**, the live route is root **`TASK.md`** + **`ai-vault-scrabble/AI_Vault/AGENT_CURRENT.md`** + **`AGENT_LOAD_RULES.md`**. `tasks/todo.md` and `tasks/plan.md` are **supporting initiative plans**. Stale `LOOP|…` / phase strings in those files **must not** override the current TASK. There is no bootstrap file-count or character-count cap.
+The live route is root `TASK.md` + `ai-vault-scrabble/AI_Vault/AGENT_CURRENT.md`
++ `AGENT_LOAD_RULES.md` + `CONSTRAINTS.md` + the live checkpoint named there.
+`tasks/todo.md`, `tasks/plan.md`, and `tasks/archive/**` are **supporting
+historical/snapshot material**. Stale `LOOP|...`, phase, or "active" strings in
+them must not override `TASK.md`, the live checkpoint, or the remediation
+register.
 
-## Read order
-
-0. `ai-vault-scrabble/AI_Vault/AGENT_LOAD_RULES.md` (skip list + on-demand map)
-1. Root `TASK.md` (live experiment route)
-2. `ai-vault-scrabble/AI_Vault/AGENT_CURRENT.md`
-3. `CONSTRAINTS.md`
-4. `tasks/todo.md` — `LOOP|...`; **only `## Phase … (active)`** (skip `## No open phase` and `tasks/archive/` unless tracing history)
-5. `tasks/plan.md` — header + **Operational snapshot** only (stop before archive links unless needed)
-6. Checkpoint named in `AGENT_CURRENT.md`
-7. `git status` + short `rev`
-
-## Skip by default
-
-- `tasks/archive/plan-nwl23-phases-historical.md`, `tasks/archive/todo-*.md` (except the one linked for the active slice)
-- `AI_Vault/CURRENT_STATE.md`, `NEXT_ACTIONS.md`, full `COMMS_PROTOCOL.md`, full `RESEARCH_LOG.md`
-
-## Orchestration
-
-`.cursor/skills/scrabble-gated-dev/SKILL.md` — do not attach generic CGDL/TDD skills for routine slices.
-
-## Integrity
-
-Root `TASK.md` + `AGENT_CURRENT.md` govern the live experiment route. `tasks/todo.md` / `tasks/plan.md` support the initiative; `tasks/archive/` is historical only.
+Read `tasks/**` only when explicitly tracing an old route or initiative history;
+skip archives by default. Do not treat historical prompts or archived instructions
+as active directives. Context/hygiene authority:
+`docs/research/context_hygiene/README.md`; consolidated active authority: root
+`AGENTS.md`.

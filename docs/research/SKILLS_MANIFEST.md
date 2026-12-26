@@ -239,3 +239,26 @@ assumptions, or strategic synthesis boundaries; never routine code/experiments.
 - **Deterministic helper:** `docs/research/tools/humanities_reasoning.py`
   (`ach`, `check-case`, `check-argument`) + 5 tests; no LLM calls/dependencies.
   Harness evidence: H-012 in `docs/research/harness/interventions.jsonl`.
+
+## Context hygiene consolidation (2026-12-26)
+
+Audit of the effective skill surface (46 active skills advertised across
+`.agents/skills`, `.opencode/skills`, and `.cursor/skills`) found many generic
+third-party process skills whose workflows conflict with root `AGENTS.md` /
+`CONSTRAINTS.md` or duplicate the unified research protocol. They were archived
+(not deleted) under `docs/context/archive/moved/` with hashes in
+`docs/context/archive/ARCHIVE_MANIFEST.json` and removed from active discovery;
+`skills-lock.json` entries for archived `.agents` skills were removed.
+
+Archived (10): `.agents/skills/{dispatching-parallel-agents,executing-plans,requesting-code-review,subagent-driven-development,test-driven-development,using-git-worktrees,verification-before-completion}`,
+`.opencode/skills/{receiving-code-review,writing-plans}`,
+`.cursor/skills/scrabble-gated-dev`.
+
+Replacement authority/guidance: root `AGENTS.md` + `CONSTRAINTS.md` +
+`docs/research/workflow/VERSION_CONTROL_POLICY.md` + unified
+`scrabble-autonomous-research` / `deepseek-research-reliability` /
+`systematic-debugging` (references updated). Retained complementary domain skills
+(statistics/experiments/literature/humanities/search/context/rust/performance)
+and repo route skills. Active skill count after consolidation: **36**; duplicate
+exact skill names across active roots: **0**. Verification:
+`docs/research/context_hygiene/context_hygiene.py check --json`.

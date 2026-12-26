@@ -1,3 +1,5 @@
+<!-- CONTEXT_HYGIENE 2026-12-26: SUPPORTING/HISTORICAL SNAPSHOT ONLY. Live authority is TASK.md + AGENTS.md + ai-vault-scrabble/AI_Vault/AGENT_CURRENT.md + docs/research/SESSION_CHECKPOINT.md + docs/research/foundation/REMEDIATION_REGISTER.json. Stale LOOP/phase/active text below must not override current directives. -->
+
 # Active mission: established-method integration and efficient SIMMING strength
 
 ## 2026-11-30 goal continuation; M906 integrity stop, no promotion

@@ -1,0 +1,32 @@
+---
+description: Token-minimal research comms — load vault bootstrap + evidence in files
+alwaysApply: true
+---
+
+# Scrabble AI — session comms (minimal)
+
+Full schema (on demand only): `ai-vault-scrabble/AI_Vault/COMMS_PROTOCOL.md`.
+
+## Session start
+
+1. Read `ai-vault-scrabble/AI_Vault/AGENT_LOAD_RULES.md` then `AGENT_CURRENT.md` (routing only).
+2. **Task track** (NWL23 or `LOOP` in todo): per load rules — `TASK.md` + `AGENT_CURRENT.md`, `CONSTRAINTS.md`, named checkpoint (plus further named evidence if needed); skill `scrabble-gated-dev`. Do **not** load `tasks/archive/plan-nwl23-phases-historical.md` or bulk todo archives on bootstrap. Stale plan/todo strings do not override `TASK.md`.
+3. **Legacy vault track** (no task initiative): `COMMS_PROTOCOL.md`, `CURRENT_STATE.md`, `NEXT_ACTIONS.md`, latest checkpoint.
+4. `git status` + short `rev` (dirty flag); never reset/clean/stash.
+5. Other files only per `AGENT_LOAD_RULES.md` on-demand table.
+
+Research discipline: `DEVELOPMENT_IMPROVEMENT_PROTOCOL.md` when running experiments (not session bootstrap).
+
+Unattended: **never ask the owner**. Choose the safest reversible option and continue. Diagnostic no-games limits are route-scoped (`TASK.md` / `AGENT_CURRENT.md`); **no candidate selected** is a selection-and-prereg task, not a halt.
+
+## While working
+
+- Keep evidence in files; cite `path#section` and key metrics.
+- Never treat a missing field as success. Never claim a test, experiment, or action without artifact or command evidence.
+- Do not change research criteria after seeing results. Do not change engine defaults or overwrite experiment JSON except per existing decision rules (`--overwrite`, new `EX-###`, documented fast path).
+
+## Messages
+
+Do **not** emit routine one-line packets or write a new checkpoint every turn. Use packets (`REQ`/`ACK`/`STAT`/`DEC`/`ERR`/`DONE`) and an updated checkpoint only for a **meaningful experiment verdict** or a **routing change**. Prefer concise evidence in files.
+
+End such sessions with a **plain-language** report of what ran, the verdict, and what to do next. Constraint-gated **loop exit** (DONE or HALTED) still appends **Plain language summary** and **What you should do next** per `tasks/loop-exit-report-template.md`. When a panel ran, pair **mean spread** with **95% CI**.

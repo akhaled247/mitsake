@@ -1,27 +1,60 @@
-# Champion registry
+---
+title: Champion registry (reconciled historical record)
+audience: agent
+agent_load: optional
+status: historical_reconciled
+updated: 2026-12-26
+---
 
-Updated: 2026-10-16 session 39. EX-041 promoted (D-041).
+# Champion registry — reconciled historical record
 
-## Validated champion
+**Authority note:** this prose record is **historical**. The authoritative,
+machine-readable identities and resolved configurations for the current worktree,
+historical champion, external comparator, experimental baseline and best
+unpromoted candidate are in
+[`docs/research/foundation/PRODUCTION_IDENTITIES.json`](../../docs/research/foundation/PRODUCTION_IDENTITIES.json).
+Do not derive current defaults, comparators, or promotion claims from old tables.
+Original 2026-10-16 file preserved at
+`docs/context/archive/snapshots/CHAMPION_REGISTRY_pre_hygiene_2026-10-16.md`.
 
-| Field | Value |
-| --- | --- |
-| ID | `champion-guarded-legacy-depth1` |
-| Behavior | `SearchAgent` defaults: `rollout_depth=1`, `rollout_utility=legacy`, `reply_eval=max_score`, `reject_score_sacrifice_override=True`, `exact_endgame=True`, `pair_trial_samples=False`, `isolated_trial_sampling=False`, candidates 6, trials 4 |
-| Git HEAD | `4ee5c1e54821204ae6d306fb7bbf45caa061940d` (`main`). Parent `bdd88d6` committed the session 27–29 notes. `agents.py` was not in that commit |
-| Tree | Clean at `bdd88d6` before EX-027. After sessions 27 and 28 the tree is dirty: sampling tests, the EX-028 script and test, and vault notes. Defaults are unchanged. Do not treat the dirty files as a new champion. `agents.py` sha256 `196f8f0daa6d081674ace0c8753dabc1b75f54c2df781ec858b7bcabaefc709d`. Pre-EX-017 `agents.py` sha256 `ff577f1ed45c49d44d73b3bb4d8c58898ad6570cdd28c00c040afd56220c9d62` remains in `experiments/research_snapshot_EX-017_pre_impl_2026-10-13/` |
-| Backend | **Rust default** (`SCRABBLE_ENGINE=rust`, D-R1-3). Native movegen on champion path. Opt-out: `SCRABBLE_ENGINE=python` |
-| Lexicon | NWL23 (`lexicons/nwl23.txt`). Not CSW24 |
-| Tests | Session 28: `python -m pytest --tb=line --override-ini addopts= -q` exit 0, 203 passed, 2 skipped, 94.23 s. `SCRABBLE_NATIVE=1` same command exit 0, 203 passed, 2 skipped, 89.29 s. Defaults unchanged |
-| Strength | P0 held-out panel `20261601`×40 vs heuristic: mean spread **+4.0** (EX-041 guard); paired Δ vs legacy champion **+53.25** (CI lower **+13.61**) |
-| Last promotion | Session 39, D-041 |
-| Reproduce | `python scripts/run_strength_panel.py --games 40 --base-seed 20261601` with `SCRABBLE_NATIVE=1` (guard is default). Legacy: `--no-search-reject-score-sacrifice-override` on `match_eval` |
-| Rollback | Defaults are already this champion. To drop the unused depth-2 code, restore `agents.py`, `search_stats.py`, `match_eval.py`, and `scripts/profile_search_three_positions.py` from `experiments/research_snapshot_EX-017_pre_impl_2026-10-13/`. Do not `git reset` or `git clean` |
+## Historical validated champion (documented, not re-verified on current worktree)
 
-## Best unpromoted candidate
+- Identity: `historical_validated_champion` (`champion-guarded-legacy-depth1`).
+- Configuration: `SearchAgent` candidates 6, trials 4, `rollout_depth=1`,
+  `rollout_utility=legacy`, `reply_eval=max_score`, candidate pool equity,
+  `reject_score_sacrifice_override=True`, `pair_trial_samples=False`,
+  `isolated_trial_sampling=False`, exact endgame threshold 6, Rust backend,
+  2,000 ms actor/requested clock (20 ms reserve).
+- Evidence references: historical M1372/M1392-era records and
+  `docs/research/SESSION_CHECKPOINT.md`; identity status is
+  `historical_documented_not_reverified_on_current_worktree` in the identity
+  manifest. M1372 462-game panel vs pinned Macondo Zig v1.0.8 `go auto` scored
+  228-0-234 (49.35% MP, CI 44.81–54.11) and did not prove superiority.
+- Lexicon: NWL23 local asset; not CSW24.
 
-`rollout_depth=2` with `generate_plays_best` (EX-018 mechanism, EX-019 match). Match invalid on wall time. Not champion. See `experiments/EX-019_depth2_strength_results.md`.
+## M1425 external-match comparator (separate role, not champion)
 
-## Known limits of this champion
+- Identity: `m1425_external_match_comparator` (`m1425_production_comparator`),
+  parsed from `mitsake/scripts/m1425_production_transfer.py`.
+- Declared F-032 divergence: **`reject_score_sacrifice_override=False`** was an
+  intentional M1425 experiment-comparator setting, not the historical champion.
+  Admission requires explicit declaration of comparator config differences.
+- Source/freeze and preregistration evidence are recorded in the identity
+  manifest; this comparator is not a promotional identity.
 
-Guarded search is **ahead** of heuristic on P0 held-out panel (+4.0 mean, 40 games); unpaired CI still wide. One-ply legacy utility. Root move generation is Python. No challenge, clock, or CSW24. Details: `KNOWN_LIMITATIONS.md`.
+## Current worktree and best unpromoted candidate
+
+- `current_worktree_production` / `current_worktree_experimental_baseline`:
+  dirty/unverified snapshot with stale native binary at last capture; see
+  manifest for fingerprint/status. Not a validated champion; open foundation
+  blockers/restrictions apply.
+- `best_unpromoted_candidate`: no validated unpromoted candidate currently
+  asserted (`rollout_depth=2`/`generate_plays_best` historical EX-018/EX-019
+  match was invalid on wall time). Not champion.
+
+## Promotion rule
+
+No prose entry, old experiment, or comparator row authorizes a default change.
+Champion adoption requires the existing registered adoption criteria,
+fresh-seed matched-rule/clock external evidence with uncertainty, independent
+integrity audits, and applicable remediation gates.

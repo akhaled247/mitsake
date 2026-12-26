@@ -1,3 +1,5 @@
+> **Derived/historical overlay (snapshot 2026-12-25; do not treat as current state).** Current live state/next action: `docs/research/SESSION_CHECKPOINT.md` and `TASK.md`; authoritative evidence: vault originals + `docs/research/EXPERIMENTS.jsonl`. This file is preserved as a point-in-time derived summary and does not override originals or later results (through M1472+).
+
 # Research state (overlay)
 
 Protocol installed: 2026-12-25 by side session `ses_d4f64a12effeZo9Hd3fPmpVCQD`.
