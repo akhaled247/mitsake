@@ -1,0 +1,80 @@
+# Single-agent research harness tools
+
+Shared deterministic tooling maintained by the parallel harness engineering
+thread; the main research agent owns research/engine decisions. Nothing here
+changes engine source, seed policy, formal acceptance gates, or the main model.
+
+## Quick commands
+
+```powershell
+$py = 'C:\GitHub\scrabble\mitsake\.venv\Scripts\python.exe'
+
+# 1) Evidence / seed-ledger / compact status (local SQLite FTS5; read-only queries)
+& $py docs\research\tools\research_evidence.py status
+& $py docs\research\tools\research_evidence.py related M1468
+& $py docs\research\tools\research_evidence.py closed "depth-2"
+& $py docs\research\tools\research_evidence.py search "paired sampling" --limit 6
+& $py docs\research\tools\research_evidence.py ledger --experiment M1472
+& $py docs\research\tools\research_evidence.py ledger --seed 20304312
+& $py docs\research\tools\research_evidence.py build        # refresh after new records
+
+# 2) Public position laboratory (hidden-information-safe public_view only)
+& $py docs\research\tools\position_lab.py sync
+& $py docs\research\tools\position_lab.py list --category endgame --limit 20
+& $py docs\research\tools\position_lab.py show M1056-...
+& $py docs\research\tools\position_lab.py validate
+& $py docs\research\tools\position_lab.py stats
+
+# 3) Deterministic harness evaluation (tests + live known-answer checks)
+& $py docs\research\harness\evaluation\harness_eval.py --out docs\research\harness\evaluation\latest_results.json
+```
+
+## Files
+
+| Path | Purpose |
+| --- | --- |
+| `docs/research/tools/research_evidence.py` | FTS5 index/search/related/closed/ledger/status CLI |
+| `docs/research/tools/tests/test_research_evidence.py` | 12 isolated tests |
+| `docs/research/tools/index/research_index.sqlite` | Generated cache (rebuildable, ~30 MB; not authority) |
+| `docs/research/tools/position_lab.py` | Public position corpus sync/add/list/show/validate/stats |
+| `docs/research/tools/tests/test_position_lab.py` | 5 isolated tests (hidden-field/split safety) |
+| `docs/research/tools/humanities_reasoning.py` | Deterministic ACH / case-precedent / argument-reconstruction validation |
+| `docs/research/tools/tests/test_humanities_reasoning.py` | 5 isolated tests |
+| `docs/research/humanities/` | Evidence review, concrete applications, and validated examples for expert/humanities reasoning |
+| `docs/research/position_lab/positions.jsonl` | Normalized public-only corpus (59 seeded records) |
+| `docs/research/position_lab/manifest.json` | Counts/source report/rejections/manifest |
+| `docs/research/harness/CAPABILITY_BACKLOG.md` | Audit, bottleneck evidence, prioritized backlog |
+| `docs/research/harness/HARNESS_EVIDENCE.md` | Human-readable intervention evidence/overhead/rollback |
+| `docs/research/harness/interventions.jsonl` | Append-only intervention records |
+| `docs/research/harness/evaluation/harness_eval.py` | Deterministic eval suite for new capabilities |
+| `docs/research/harness/evaluation/latest_results.json` | Latest evaluation output |
+| `docs/research/foundation/` | Foundation integrity layer: identities, contracts, independent checks, admission, health/ROI/scan/capability index |
+| `docs/research/workflow/VERSION_CONTROL_POLICY.md` | Conventional Commits, authorship and staged-content policy (tracked hooks) |
+
+## Design rules
+
+- Read-only queries never edit authoritative research records; the seed ledger
+  is parsed, never mutated by `research_evidence.py`.
+- The evidence index is a cache built from existing artifacts; it does not
+  replace canonical vault logs/closeouts/`EXPERIMENTS.jsonl`.
+- Position lab imports only verified public sources, allowlists public fields,
+  rejects hidden-information keys, preserves provenance, and keeps split labels
+  without relabeling exploratory data as validation/heldout.
+- No inference calls, external services, new dependencies, daemons, or main
+  prompt changes are introduced by these tools.
+- During an active timing-sensitive panel (`research_evidence.py status` shows
+  `timing_sensitive_active=True`), avoid CPU-heavy harness work; index rebuild
+  is explicit and measured at ~8 s on one idle-priority core.
+
+## Rollback
+
+Each tool is self-contained and additive:
+
+- H-003: remove `docs/research/tools/research_evidence.py`, its test, and
+  `docs/research/tools/index/`.
+- H-004: remove `docs/research/tools/position_lab.py`, its test, and
+  `docs/research/position_lab/`.
+- Earlier H-001/H-002 rollback details are in `HARNESS_EVIDENCE.md`.
+
+`interventions.jsonl` is append-only; add a new status/rollback record rather
+than rewriting past evidence.
