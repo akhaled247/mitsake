@@ -208,3 +208,34 @@ not override gates or require routine use.
   `docs/research/discovery/tests/test_discovery_tools.py`.
 - **Directive:** `docs/research/MAIN_SESSION_DISCOVERY_DIRECTIVE.md` (queued
   non-interrupting via `resume:false`, message `msg_2b483b27b001O7Q9aJiUXEtcWx`).
+
+## Expert cognition and humanities reasoning capability (installed 2026-12-26)
+
+Project-local original skill
+`.opencode/skills/expert-cognition-and-humanities-reasoning/SKILL.md` (+ 3
+references) installed by the parallel harness engineering session and verified
+advertised by the skill mechanism immediately after creation. Selective
+activation only: consequential conceptual bottlenecks, unexplained expert/
+engine behavior, conflicting representations, surprising findings, inherited
+assumptions, or strategic synthesis boundaries; never routine code/experiments.
+
+- **Scope/complement:** evidence discipline for expert/humanities claims
+  (established/empirical/theory/interpretive/anecdote/speculative/adaptation);
+  functional expertise/cognition lenses for engine hypotheses (situation
+  awareness, strategic affordances, recognition-primed intentions, representation
+  conflict, trajectories, linguistic availability, pragmatic opponent evidence);
+  researcher conceptual moves (defamiliarization, conceptual blending, close
+  reading/argument reconstruction, ACH/abduction, case precedents, calibrated
+  humility, targeted bias checks). Complements `interdisciplinary-algorithm-
+  discovery`, `deepseek-research-reliability`, scientific brainstorming/
+  critical-thinking, literature, and domain search skills without duplicating
+  math transfer validation or gate workflows.
+- **Evidence review/applications:** `docs/research/humanities/` with verified
+  expert Scrabble evidence (Nigel Richards public reports/analyses, Tuffiash et
+  al. 2007), foundational papers (Chase & Simon, Gobet, Ericsson, Klein, etc.)
+  and limitations, public expert observations separated from private-state
+  speculation, prioritized opportunities HU-01..HU-12, and concrete repo
+  applications; no engine/default/seed changes.
+- **Deterministic helper:** `docs/research/tools/humanities_reasoning.py`
+  (`ach`, `check-case`, `check-argument`) + 5 tests; no LLM calls/dependencies.
+  Harness evidence: H-012 in `docs/research/harness/interventions.jsonl`.

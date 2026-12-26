@@ -1,0 +1,71 @@
+{
+  "hypotheses": [
+    {"id": "H1_replicate", "description": "Common-rack paired sampling has a real positive effect that should replicate in M1468."},
+    {"id": "H2_screen_noise", "description": "M1466 positive screen was sampling noise / winner's curse; true average effect near zero or negative."},
+    {"id": "H3_context_dependent", "description": "Mechanism changes actions and helps only in a state/phase/opponent subset; fresh-cohort average is near zero."},
+    {"id": "H4_model_bias", "description": "Utility/opponent-model misspecification dominates any variance reduction; pairing sharpens an imperfect estimate."},
+    {"id": "H5_process_artifact", "description": "Unexplained process/implementation/context artifact produced discrepancy despite audits."}
+  ],
+  "evidence": [
+    {
+      "id": "E1_M1466_screen",
+      "description": "M1466 screen: candidate 21-1-18 vs control 17-0-23, delta MP +0.1125, CI [-0.0625,+0.3000], audits/freeze passed.",
+      "source": "ai-vault-scrabble/AI_Vault/experiments/M1466_results.md",
+      "ratings": {
+        "H1_replicate": "consistent",
+        "H2_screen_noise": "consistent",
+        "H3_context_dependent": "consistent",
+        "H4_model_bias": "consistent",
+        "H5_process_artifact": "neutral"
+      }
+    },
+    {
+      "id": "E2_M1468_confirmation",
+      "description": "M1468 60-cluster confirmation: candidate 39-0-81 vs control 42-0-78, delta MP -0.0250, CI [-0.1417,+0.0833], audits/freeze passed.",
+      "source": "ai-vault-scrabble/AI_Vault/experiments/M1468_results.md",
+      "ratings": {
+        "H1_replicate": "inconsistent",
+        "H2_screen_noise": "consistent",
+        "H3_context_dependent": "consistent",
+        "H4_model_bias": "consistent",
+        "H5_process_artifact": "neutral"
+      }
+    },
+    {
+      "id": "E3_M1465_uniform_trials",
+      "description": "M1465 6x16 screen failed: delta MP -0.0375, CI [-0.2375,+0.1625], audits/freeze passed; uniform trial increase did not help on its cohort.",
+      "source": "ai-vault-scrabble/AI_Vault/experiments/M1465_results.md",
+      "ratings": {
+        "H1_replicate": "neutral",
+        "H2_screen_noise": "neutral",
+        "H3_context_dependent": "consistent",
+        "H4_model_bias": "consistent",
+        "H5_process_artifact": "neutral"
+      }
+    },
+    {
+      "id": "E4_M1464_instability_idle_clock",
+      "description": "M1464: 7/36 roots changed action across seeds with ~96% clock idle; paired-variance theory reduces variance but not model bias.",
+      "source": "ai-vault-scrabble/AI_Vault/experiments/M1464_postmortem.md",
+      "ratings": {
+        "H1_replicate": "consistent",
+        "H2_screen_noise": "consistent",
+        "H3_context_dependent": "neutral",
+        "H4_model_bias": "consistent",
+        "H5_process_artifact": "neutral"
+      }
+    },
+    {
+      "id": "E5_audits_freeze",
+      "description": "Both M1466 and M1468 arms passed blind legality/deal/config/KLV2/clock audits and explicit source freeze.",
+      "source": "docs/research/reliability/records/M1468_verification.json",
+      "ratings": {
+        "H1_replicate": "neutral",
+        "H2_screen_noise": "neutral",
+        "H3_context_dependent": "neutral",
+        "H4_model_bias": "neutral",
+        "H5_process_artifact": "inconsistent"
+      }
+    }
+  ]
+}

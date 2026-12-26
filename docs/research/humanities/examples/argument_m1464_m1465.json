@@ -1,0 +1,36 @@
+{
+  "claim": "Increasing depth-1 trials uniformly from 6x4 to 6x16 should improve match-point strength by reducing 4-trial selection instability.",
+  "premises": [
+    "M1464 found 6x4 action changed across four seeds on 7/36 retrospective roots and 6x16 differed from the 4-trial mode on 3/36 roots (all from loss games).",
+    "M1464 measured 4-trial decisions using only about 3-4% of the 2,000 ms clock; 6x16 remained within clock."
+  ],
+  "implicit_premises": [
+    "The reference/6x16 action is closer to the true decision-optimal action than the 4-trial action.",
+    "Selection variance is a dominant cause of lost match points rather than utility/model misspecification or game-state distribution.",
+    "Using more trials improves decisions without offsetting harms from changed actions/clock/correlated noise."
+  ],
+  "evidence": [
+    {"claim": "M1464 observed seed instability on 7/36 roots", "source": "M1464_postmortem.md", "status": "diagnostic_empirical"},
+    {"claim": "M1465 6x16 screen: candidate 16-1-24 vs control 17-1-22; delta MP -0.0375, CI [-0.2375,+0.1625]; audits passed; clock within limits", "source": "M1465_results.md", "status": "empirical"},
+    {"claim": "M1466 paired sampling screen positive then M1468 confirmation failed", "source": "M1468_results.md", "status": "empirical"}
+  ],
+  "alternative_explanations": [
+    "4-trial seed instability may reflect high-variance utility estimates around a biased objective rather than selection error relative to optimal play.",
+    "High-trial action may be a noisy proxy for terminal strength and can change strategically important actions unfavorably.",
+    "Screen result was sampling noise/winner's curse under a small 20-cluster cohort."
+  ],
+  "assumptions": [
+    "Same clock/opponent/lexicon and champion configuration as tested; no unmeasured clock penalty in game context.",
+    "High-trial reference agreement is a meaningful intermediate proxy."
+  ],
+  "scope_limitations": [
+    "M1465 was a 20-cluster Macondo screen on its seed cohort; it refutes the simple uniform-trial claim there, not every variance-reduction mechanism.",
+    "M1464 roots were retrospective/outcome-conditioned diagnostics, not causal strength evidence."
+  ],
+  "qualifier": "The simple claim 'uniformly more trials should help' lacks support and failed its screen; variance reduction remains a hypothesis only when separated from model bias, allocation, and terminal objectives.",
+  "rebuttal_conditions": [
+    "A fresh preregistered equal-work allocation-variance screen plus independent confirmation showing decision/terminal improvement without clock/objectivity regression.",
+    "Evidence that the high-trial reference itself predicts terminal gains on independent positions."
+  ],
+  "conclusion_strength": "provisional"
+}

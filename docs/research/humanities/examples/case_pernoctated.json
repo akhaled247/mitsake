@@ -1,0 +1,43 @@
+{
+  "case_id": "CASE-PERNOCTATED-2024",
+  "source": {
+    "citation": "Fatsis, S. (2024-03-12). From TED To PERNOCTATED, Scrabble's Best Player Knows No Limits. Defector.",
+    "identifier": "https://defector.com/scrabbles-best-player-knows-no-limits",
+    "source_type": "secondary"
+  },
+  "observable_facts": [
+    "After earlier bingos including ERUPTION, the reported public rack was ACENORT; reporter lists ENACTOR (70), COPARENT (82), SORTANCE (83), SARCONET (89) as available words.",
+    "The player placed letters between P and TED and hooked NON into ANON, forming (P)ERNOCTA(TED) for 92 points per the report/board analysis.",
+    "The report says the opponent had earlier left the L triple-word column open and quotes him as saying the game was effectively over before this play."
+  ],
+  "evidence_status": "anecdote",
+  "decision_or_behavior": "Chose a long bridging/hooking placement spanning existing board anchors instead of the listed shorter obvious plays.",
+  "consequence": "Reported score 92 versus listed alternatives 70/82/83/89; final game reported 748-301. No independent replay/optimality proof performed here.",
+  "similarities": [
+    "Public board anchors and rack tiles interact across non-contiguous positions.",
+    "Candidate selection must rank bridge/hook placements against simpler high-scoring words."
+  ],
+  "material_differences": [
+    "Engine already has complete legal move generation and lexicon; human word recall is not the bottleneck.",
+    "Single highlighted example is not a base rate; opponent board leave and game state are specific.",
+    "No raw board replay/timing data were independently verified in this review."
+  ],
+  "analogy_limits": [
+    "Does not show the player's play was optimal or that Mitsake misses this move class.",
+    "Cannot infer private cognitive process or timing from the play alone; reporter/player statements are not introspective measurements."
+  ],
+  "competing_explanations": [
+    "Unusual long-word lexicon recall plus spatial bridge recognition (human-specific).",
+    "Routine exhaustive legal move search over the board, if computational candidate generation retains bridge placements.",
+    "Candidate ranking/pool pruning may omit low-static-equity high-bridge moves in Mitsake; this is untested.",
+    "Opponent's prior leave made the spot available; the play may not generalize to contested boards."
+  ],
+  "transfer_hypothesis": "Audit whether Mitsake's candidate pool/ranking omits high-value legal bridge/hook placements that are present in complete legal move generation.",
+  "falsification_test": {
+    "change": "On frozen public roots, compare candidate-pool support with exhaustive legal moves and a high-budget/reference value; flag high-value omitted bridge placements.",
+    "metric": "Omission rate and reference-value regret of legal bridge/hook moves excluded from current candidate pool",
+    "criterion": ">=5% of root positions have an omitted legal move with reference value >=+10 points; if below threshold, manual examination/single-case hypothesis not pursued",
+    "budget": "<=30 CPU-minutes, <=30 frozen public roots, zero game/Macondo seeds, no engine/default edits"
+  },
+  "confidence_limits": "Secondary narrative/board analysis of one play; no base-rate, timing, or independent optimality evidence. Treat as a hypothesis generator only."
+}
