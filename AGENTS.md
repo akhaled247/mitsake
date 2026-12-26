@@ -106,7 +106,7 @@ Load only what the current question needs:
    [`ai-vault-scrabble/AI_Vault/AGENT_CURRENT.md`](ai-vault-scrabble/AI_Vault/AGENT_CURRENT.md),
    `AGENT_LOAD_RULES.md`, `CONSTRAINTS.md`, and the live checkpoint pointer.
    Read only relevant experiment IDs from research records; never ingest full
-   archives or logs by default. Historical files in `docs/context/archive/`
+   archives or logs by default. Historical files in `docs/archive/`
    are evidence only, not active goals.
 2. Select implemented work per the active task/owner directive. Formal runs use
    their own prospectively registered routes.
@@ -164,7 +164,7 @@ Canonical source-of-truth pointers:
   `docs/research/EXPERIMENTS.jsonl`, vault logs; derived summaries carry
   provenance/freshness and never override originals.
 - Context hygiene/dispositions → `docs/research/context_hygiene/README.md` +
-  `CONTEXT_HYGIENE_REGISTER.json`; archived originals under `docs/context/archive/`
+  `CONTEXT_HYGIENE_REGISTER.json`; archived originals under `docs/archive/`
   with `ARCHIVE_MANIFEST.json`.
 
 ## Navigation

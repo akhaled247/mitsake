@@ -22,26 +22,24 @@ def make_fixture() -> Path:
                      "docs/research/SESSION_CHECKPOINT.md docs/research/foundation/PRODUCTION_IDENTITIES.json "
                      "docs/research/foundation/REMEDIATION_REGISTER.json docs/research/context_hygiene/README.md\n",
         "TASK.md": "# T\ncurrent task docs/research/SESSION_CHECKPOINT.md "
-                   "docs/research/foundation/REMEDIATION_REGISTER.json docs/context/archive/\n",
+                   "docs/research/foundation/REMEDIATION_REGISTER.json docs/archive/\n",
         "ai-vault-scrabble/AI_Vault/AGENT_CURRENT.md": "# C\ndocs/research/SESSION_CHECKPOINT.md "
-            "docs/research/foundation/PRODUCTION_IDENTITIES.json docs/context/archive/\n",
+            "docs/research/foundation/PRODUCTION_IDENTITIES.json docs/archive/\n",
         "ai-vault-scrabble/AI_Vault/KNOWN_LIMITATIONS.md": "# L\ndocs/research/foundation/REMEDIATION_REGISTER.json "
             "docs/research/foundation/PRODUCTION_IDENTITIES.json\n",
         "ai-vault-scrabble/AI_Vault/CHAMPION_REGISTRY.md": "# H\nhistorical identity F-032 "
             "docs/research/foundation/PRODUCTION_IDENTITIES.json\n",
         "ai-vault-scrabble/AI_Vault/AGENT_LOAD_RULES.md": "# R\ndocs/research/SESSION_CHECKPOINT.md "
-            "docs/research/context_hygiene/README.md docs/context/archive/\n",
+            "docs/research/context_hygiene/README.md docs/archive/\n",
         "docs/context/README.md": "# Context\ndocs/research/SESSION_CHECKPOINT.md "
             "docs/research/foundation/PRODUCTION_IDENTITIES.json "
-            "docs/research/context_hygiene/README.md docs/context/archive/ARCHIVE_MANIFEST.json\n",
+            "docs/research/context_hygiene/README.md docs/archive/ARCHIVE_MANIFEST.json\n",
         "docs/plan/mitsake-integration-efficiency-mission.md": "# Mission\n",
         "docs/research/context_hygiene/README.md": "# Policy\nlink to [AGENTS](../../../AGENTS.md)\n",
         "docs/research/SESSION_CHECKPOINT.md": "# Checkpoint\n",
         "docs/research/foundation/PRODUCTION_IDENTITIES.json": "{}\n",
         "docs/research/foundation/REMEDIATION_REGISTER.json": "{}\n",
-        "docs/context/archive/README.md": "# Archive\n",
-        ".cursor/rules/scrabble-comms.mdc": "# Comms\n",
-        ".cursor/rules/scrabble-task-bootstrap.mdc": "# Bootstrap\n",
+        "docs/archive/README.md": "# Archive\n",
         "mitsake/AGENTS.md": "# Engine\n",
         "ai-vault-scrabble/AGENTS.md": "# Vault\n",
     }.items():
@@ -54,19 +52,19 @@ def make_fixture() -> Path:
     sk.write_text("---\nname: demo-skill\ndescription: test\n---\nbody\n", encoding="utf-8")
     # archive one moved skill
     orig = root / ".agents" / "skills" / "old-skill" / "SKILL.md"
-    arch = root / "docs/context/archive/moved/.agents/skills/old-skill/SKILL.md"
+    arch = root / "docs/archive/moved/.agents/skills/old-skill/SKILL.md"
     arch.parent.mkdir(parents=True, exist_ok=True)
     arch.write_text("---\nname: old-skill\n---\nold\n", encoding="utf-8")
     manifest = {
         "schema": "mitsake-context-archive-manifest/v1",
         "entries": [{
             "original_path": ".agents/skills/old-skill/SKILL.md",
-            "archive_path": "docs/context/archive/moved/.agents/skills/old-skill/SKILL.md",
+            "archive_path": "docs/archive/moved/.agents/skills/old-skill/SKILL.md",
             "sha256": H.sha256_file(arch), "bytes": arch.stat().st_size,
             "action": "moved_archive", "category": "SUPERSEDED", "reason": "fixture",
         }],
     }
-    (root / "docs/context/archive/ARCHIVE_MANIFEST.json").write_text(json.dumps(manifest), encoding="utf-8")
+    (root / "docs/archive/ARCHIVE_MANIFEST.json").write_text(json.dumps(manifest), encoding="utf-8")
     reg = {
         "schema": "mitsake-context-hygiene-register/v1",
         "entries": [{"id": "CH-T", "source": "fixture", "category": "test", "exposure": "test",
@@ -146,10 +144,10 @@ class ContextHygieneFixtureTests(unittest.TestCase):
 
     def test_archive_tamper_path_escape_and_restore(self):
         root = make_fixture()
-        manifest_path = root / "docs/context/archive/ARCHIVE_MANIFEST.json"
+        manifest_path = root / "docs/archive/ARCHIVE_MANIFEST.json"
         m = json.loads(manifest_path.read_text(encoding="utf-8"))
         m["entries"].append({"original_path": "../escape.md",
-                             "archive_path": "docs/context/archive/moved/.agents/skills/old-skill/SKILL.md",
+                             "archive_path": "docs/archive/moved/.agents/skills/old-skill/SKILL.md",
                              "sha256": "0" * 64, "bytes": 1})
         manifest_path.write_text(json.dumps(m), encoding="utf-8")
         out = H.run_check(root)

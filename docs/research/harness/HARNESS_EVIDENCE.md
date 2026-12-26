@@ -248,7 +248,7 @@ persists, and H-010 dependency requests only with concrete mathematical need.
   and lacked deterministic untrusted-content guard/restore mapping.
 - **Mechanism:** `docs/research/context_hygiene/` adds policy, register,
   stdlib check/restore CLI, and 6 isolated tests; byte-exact archive under
-  `docs/context/archive/` (59 entries, 706,034 B) with hash manifest + restore;
+  `docs/archive/` (59 entries, 706,034 B) with hash manifest + restore;
   authority docs (`AGENTS.md`, `TASK.md`, `AGENT_CURRENT.md`, limitations,
   champion, load rules, nested/Cursor rules, context map) reconciled/slimmed;
   duplicate nested vault tree + 10 redundant process skills moved to archive;
@@ -266,3 +266,22 @@ persists, and H-010 dependency requests only with concrete mathematical need.
   separation; no session reset; future drift caught by deterministic check.
 - **Rollback:** explicit verified restore from archive manifest; remove new
   tooling/integration; no engine/research evidence deleted.
+
+
+## H-015 - Target repository layout alignment
+
+- **Change:** moved canonical archive from `docs/context/archive` to
+  `docs/archive`; relocated historical `tasks/`, `reports/`, `rl_tasks/`,
+  `codex_usage_report/`, and 25 unreferenced root historical notes/scripts into
+  `docs/archive` with SHA-256 manifest entries; moved 18 active `.agents` skills
+  into `.opencode/skills` and retired `.agents`/`.cursor` (pre-hygiene Cursor
+  originals archived); rewrote `docs/intent/scrabble-ai.md` to current
+  objective/gates and archived the old snapshot.
+- **Retained:** `docs/plan` (active seed ledger/mission/gap matrix), `docs/context`
+  (active navigation/catalogs), `docs/spec` (historical reference) because live
+  tools or historical records reference them; main engine/research files untouched.
+- **Verification:** context check ok (128 hash-verified archive entries, 36
+  active skills under `.opencode/skills` only, 0 archived refs, 0 injection
+  findings across 21 active untrusted/generated docs); 6 hygiene tests pass;
+  harness_eval 13 checks/59 tests all_ok.
+- **Rollback:** archive manifest restore tool or git revert; no evidence deleted.

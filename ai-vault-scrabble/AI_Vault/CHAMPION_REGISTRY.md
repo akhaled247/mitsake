@@ -15,7 +15,7 @@ unpromoted candidate are in
 [`docs/research/foundation/PRODUCTION_IDENTITIES.json`](../../docs/research/foundation/PRODUCTION_IDENTITIES.json).
 Do not derive current defaults, comparators, or promotion claims from old tables.
 Original 2026-10-16 file preserved at
-`docs/context/archive/snapshots/CHAMPION_REGISTRY_pre_hygiene_2026-10-16.md`.
+`docs/archive/snapshots/CHAMPION_REGISTRY_pre_hygiene_2026-10-16.md`.
 
 ## Historical validated champion (documented, not re-verified on current worktree)
 

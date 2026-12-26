@@ -246,8 +246,8 @@ Audit of the effective skill surface (46 active skills advertised across
 `.agents/skills`, `.opencode/skills`, and `.cursor/skills`) found many generic
 third-party process skills whose workflows conflict with root `AGENTS.md` /
 `CONSTRAINTS.md` or duplicate the unified research protocol. They were archived
-(not deleted) under `docs/context/archive/moved/` with hashes in
-`docs/context/archive/ARCHIVE_MANIFEST.json` and removed from active discovery;
+(not deleted) under `docs/archive/moved/` with hashes in
+`docs/archive/ARCHIVE_MANIFEST.json` and removed from active discovery;
 `skills-lock.json` entries for archived `.agents` skills were removed.
 
 Archived (10): `.agents/skills/{dispatching-parallel-agents,executing-plans,requesting-code-review,subagent-driven-development,test-driven-development,using-git-worktrees,verification-before-completion}`,
@@ -262,3 +262,12 @@ Replacement authority/guidance: root `AGENTS.md` + `CONSTRAINTS.md` +
 and repo route skills. Active skill count after consolidation: **36**; duplicate
 exact skill names across active roots: **0**. Verification:
 `docs/research/context_hygiene/context_hygiene.py check --json`.
+
+### Target-layout consolidation (2026-12-26, later)
+
+All active skills previously under `.agents/skills/` were relocated into
+`.opencode/skills/` so `.opencode/` is the single active capability root; the
+`.agents/` and `.cursor/` directories were retired. No skill bodies changed in
+this move; provenance/hashes remain in `skills-lock.json` and historical
+original paths remain recorded in `docs/archive/ARCHIVE_MANIFEST.json` for
+previously archived skills. Active skill count remains 36.

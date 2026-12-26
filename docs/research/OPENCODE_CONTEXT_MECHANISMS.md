@@ -80,7 +80,7 @@ included Go usage).
   parts appear as `messages[i].content[0]` for assistant messages, and
   `context/usage` buckets include `reasoning` tokens (e.g. ~50k tokens over 59
   items in the side session at inspection). Plan for reasoning growth.
-- Skill discovery: project `.opencode/skills/<id>/SKILL.md` (plus `.agents/skills`
+- Skill discovery: project `.opencode/skills/<id>/SKILL.md` (plus `.opencode/skills (formerly .agents/skills)`
   compatibility). At each model step OpenCode advertises skill id/name/description
   only; `skill` tool loads the Markdown body into the conversation. Newly
   installed skills were discovered live in the running session (verified).

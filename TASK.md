@@ -56,9 +56,9 @@ Binding gates: [`CONSTRAINTS.md`](CONSTRAINTS.md).
 
 The prior TASK snapshot (214,943 bytes, containing M1420-M1427-era entries and
 older accumulated history) is preserved byte-for-byte at
-`docs/context/archive/snapshots/TASK_pre_hygiene_2026-12-26.md` with SHA-256
-recorded in `docs/context/archive/ARCHIVE_MANIFEST.json`. Historical entries,
+`docs/archive/snapshots/TASK_pre_hygiene_2026-12-26.md` with SHA-256
+recorded in `docs/archive/ARCHIVE_MANIFEST.json`. Historical entries,
 seed dispositions, artifacts, and negative results remain accessible there and
 through `docs/context/catalog-ids.jsonl` + original vault artifacts. They are
-**historical evidence, not active instructions**; `tasks/todo.md` and
-`tasks/plan.md` are supporting historical snapshots and do not override this file.
+**historical evidence, not active instructions**; `docs/archive/tasks/todo.md` and
+`docs/archive/tasks/plan.md` are supporting historical snapshots and do not override this file.

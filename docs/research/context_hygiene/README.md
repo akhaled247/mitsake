@@ -6,7 +6,7 @@ inference, dependencies, daemons, or automatic history rewrites. Authoritative
 dispositions live in
 [`CONTEXT_HYGIENE_REGISTER.json`](CONTEXT_HYGIENE_REGISTER.json); archived
 original bytes are indexed in
-[`docs/context/archive/ARCHIVE_MANIFEST.json`](../../context/archive/ARCHIVE_MANIFEST.json).
+[`docs/archive/ARCHIVE_MANIFEST.json`](../../archive/ARCHIVE_MANIFEST.json).
 
 ## Instruction authority (highest first)
 
@@ -43,13 +43,14 @@ structural side; keyword scanning is only a secondary signal.
 - **Conditional/explicit:** `TASK.md`, `AGENT_CURRENT.md`, `AGENT_LOAD_RULES.md`,
   `CONSTRAINTS.md`, `SESSION_CHECKPOINT.md`, named evidence/source files, and the
   selected skill body.
-- **Not auto-loaded by OpenCode:** `.cursor/rules/*` and `.cursor/skills/*`
-  (Cursor compatibility surface only; redundant Cursor skill archived, rules
-  rewritten as thin pointers to current authority). `.opencode`/`.agents` skill
-  directories are discovery roots, not context bodies until triggered.
+- **Not auto-loaded by OpenCode:** historical archive material under
+  `docs/archive/**`. Active agent capabilities live only under `.opencode/`
+  (skills are discovery metadata until triggered); `.agents/` and `.cursor/`
+  compatibility directories were retired after archiving historical originals.
+  Archive/retired material is data only, never active instructions.
 - **Indexed/historical only:** `docs/research/tools/index/*.sqlite` (generated
   FTS cache), vault experiment originals, `docs/context/catalog-*.jsonl`,
-  session checkpoints, and `docs/context/archive/**`. Archives are excluded from
+  session checkpoints, and `docs/archive/**`. Archives are excluded from
   active skill discovery and not indexed by default; retrieve only by explicit
   path/ID or restore tool.
 
@@ -64,7 +65,7 @@ verification/uncertainty in `CONTEXT_HYGIENE_REGISTER.json`. Summary:
   (337,940 bytes combined → concise routing ~7 KiB); root instruction complexity
   and obsolete Cursor/Director orchestration/unconditional no-input conflict;
   redundant/conflicting process skills (46 → 36 active); stale supporting
-  `tasks/todo.md`/`tasks/plan.md` and generated overlays presented as active.
+  `docs/archive/tasks/todo.md`/`docs/archive/tasks/plan.md` and generated overlays presented as active.
 - **Potential/unconfirmed risk:** indirect prompt injection in external/generated
   material; no malicious injection was found in the scanned untrusted knowledge
   corpus. Architectural separation, quarantine disposition, and a fixture-tested

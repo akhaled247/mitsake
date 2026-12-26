@@ -8,7 +8,7 @@ under fair clocks; see `docs/plan/mitsake-integration-efficiency-mission.md` and
 
 ## Floor (always block)
 
-- Loop exit (DONE or HALTED): owner-facing reply includes **Plain language summary** + **What you should do next** per `tasks/loop-exit-report-template.md`.
+- Loop exit (DONE or HALTED): owner-facing reply includes **Plain language summary** + **What you should do next** per `docs/archive/tasks/loop-exit-report-template.md`.
 - No secrets in repo; no weakening thresholds in this file to pass a gate.
 - No new test skips, deleted tests, or linter suppressions to clear failures.
 - No champion **default** changes without vault adoption criteria (`CHAMPION_REGISTRY`, `DECISION_LOG`).

@@ -18,10 +18,12 @@ from pathlib import Path
 from typing import Any
 
 ROOT_DEFAULT = Path(__file__).resolve().parents[3]
-ARCHIVE_REL = "docs/context/archive"
+ARCHIVE_REL = "docs/archive"
 MANIFEST_REL = f"{ARCHIVE_REL}/ARCHIVE_MANIFEST.json"
 REGISTER_REL = "docs/research/context_hygiene/CONTEXT_HYGIENE_REGISTER.json"
-SKILL_ROOTS = (".agents/skills", ".opencode/skills", ".cursor/skills")
+SKILL_ROOTS = (".opencode/skills",)
+ARCHIVED_SKILL_ROOTS = (".agents/skills", ".opencode/skills", ".cursor/skills")
+LEGACY_CAPABILITY_ROOTS = (".agents", ".cursor")
 ACTIVE_STATE_LIMITS = {
     "TASK.md": (20_000, "current task routing"),
     "ai-vault-scrabble/AI_Vault/AGENT_CURRENT.md": (12_000, "current routing"),
@@ -50,12 +52,12 @@ REQUIRED_AUTHORITIES = {
     "TASK.md": [
         "docs/research/SESSION_CHECKPOINT.md",
         "docs/research/foundation/REMEDIATION_REGISTER.json",
-        "docs/context/archive/",
+        "docs/archive/",
     ],
     "ai-vault-scrabble/AI_Vault/AGENT_CURRENT.md": [
         "docs/research/SESSION_CHECKPOINT.md",
         "docs/research/foundation/PRODUCTION_IDENTITIES.json",
-        "docs/context/archive/",
+        "docs/archive/",
     ],
     "ai-vault-scrabble/AI_Vault/KNOWN_LIMITATIONS.md": [
         "docs/research/foundation/REMEDIATION_REGISTER.json",
@@ -69,13 +71,13 @@ REQUIRED_AUTHORITIES = {
     "ai-vault-scrabble/AI_Vault/AGENT_LOAD_RULES.md": [
         "docs/research/SESSION_CHECKPOINT.md",
         "docs/research/context_hygiene/README.md",
-        "docs/context/archive/",
+        "docs/archive/",
     ],
     "docs/context/README.md": [
         "docs/research/SESSION_CHECKPOINT.md",
         "docs/research/foundation/PRODUCTION_IDENTITIES.json",
         "docs/research/context_hygiene/README.md",
-        "docs/context/archive/ARCHIVE_MANIFEST.json",
+        "docs/archive/ARCHIVE_MANIFEST.json",
     ],
 }
 ACTIVE_DOCS_FOR_LINK_CHECK = (
@@ -88,7 +90,7 @@ ACTIVE_DOCS_FOR_LINK_CHECK = (
     "mitsake/AGENTS.md",
     "ai-vault-scrabble/AGENTS.md",
     "docs/context/README.md",
-    "docs/context/archive/README.md",
+    "docs/archive/README.md",
     "docs/research/context_hygiene/README.md",
     ".cursor/rules/scrabble-comms.mdc",
     ".cursor/rules/scrabble-task-bootstrap.mdc",
@@ -120,9 +122,6 @@ UNTRUSTED_SCAN_ROOTS = (
     "docs/research/humanities",
     "docs/research/discovery",
     "docs/research/reliability",
-    "reports",
-    "rl_tasks",
-    "codex_usage_report",
 )
 UNTRUSTED_SCAN_EXTS = (".md", ".txt")
 SKIP_PARTS = {".git", ".venv", "target", "node_modules", "__pycache__", ".tools"}
@@ -205,7 +204,7 @@ def archived_skill_paths(root: Path) -> list[str]:
     out = set()
     for e in manifest.get("entries") or []:
         orig = str(e.get("original_path") or "").replace("\\", "/")
-        for sr in SKILL_ROOTS:
+        for sr in ARCHIVED_SKILL_ROOTS:
             prefix = sr.rstrip("/") + "/"
             if orig.startswith(prefix):
                 rest = orig[len(prefix):].split("/")
@@ -219,6 +218,9 @@ def scan_skills(root: Path) -> dict[str, Any]:
     warnings: list[str] = []
     active: list[dict[str, Any]] = []
     names: dict[str, list[str]] = {}
+    for legacy in LEGACY_CAPABILITY_ROOTS:
+        if (root / legacy).exists():
+            errors.append(f"legacy capability root present (active skills belong under .opencode/skills): {legacy}")
     for sr in SKILL_ROOTS:
         base = root / sr
         if not base.is_dir():

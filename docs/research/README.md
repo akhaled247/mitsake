@@ -22,7 +22,7 @@ does **not** replace the existing canonical engine state or vault evidence.
   (`RESEARCH_STATE.md`, `RESULTS.md`, `NEGATIVE_RESULTS.md`) are derived/historical
   snapshots, not current authority.
 - Context/hygiene/dispositions: `docs/research/context_hygiene/README.md` +
-  `CONTEXT_HYGIENE_REGISTER.json`; archives under `docs/context/archive/` are
+  `CONTEXT_HYGIENE_REGISTER.json`; archives under `docs/archive/` are
   historical data only.
 - Roadmap/lessons/literature: `RESEARCH_ROADMAP.md`, `ENGINEERING_LESSONS.md`,
   `BUG_LEDGER.md`, `papers/`, `references/`, `RESEARCH_INDEX.md`.

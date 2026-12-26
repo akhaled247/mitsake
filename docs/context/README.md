@@ -26,7 +26,7 @@ original artifacts. Authority order and untrusted-data rules are in root
 | Negative results/history | vault originals, `RESEARCH_LOG.md`, `NEGATIVE_RESULTS.md` (derived overlay) | verify original path/date/config |
 | Skill activation/provenance | `docs/research/SKILLS_MANIFEST.md` + `CONTEXT_HYGIENE_REGISTER.json` | archived skills unavailable |
 | Context hygiene/contamination register | `docs/research/context_hygiene/README.md` + `CONTEXT_HYGIENE_REGISTER.json` | deterministic check via `context_hygiene.py` |
-| Historical snapshots/archives | `docs/context/archive/ARCHIVE_MANIFEST.json` + `docs/context/archive/README.md` | data only; explicit restore; never active instructions |
+| Historical snapshots/archives | `docs/archive/ARCHIVE_MANIFEST.json` + `docs/archive/README.md` | data only; explicit restore; never active instructions |
 
 Do not maintain independently editable duplicate copies of these facts. Derived
 summaries must state their source and freshness, and must not override originals.
@@ -56,12 +56,16 @@ Do not load these catalogs at bootstrap. Grep one ID, then open the original.
 
 ## Historical archive and superseded routing
 
-- `docs/context/archive/README.md` and `ARCHIVE_MANIFEST.json` record every
+- `docs/archive/README.md` and `ARCHIVE_MANIFEST.json` record every
   archived/moved file, original path, SHA-256, and restore procedure.
 - Archived pre-hygiene `TASK.md`, `AGENT_CURRENT.md`, `KNOWN_LIMITATIONS.md`,
-  `CHAMPION_REGISTRY.md`, stale duplicate vault tree, Cursor rules, skill lock,
-  and archived skills are **not active instructions/current state**.
-- `tasks/todo.md` and `tasks/plan.md` are supporting historical snapshots; stale
-  LOOP/phase strings never override `TASK.md` or live checkpoint.
+  `CHAMPION_REGISTRY.md`, old intent, stale duplicate vault tree, Cursor rules,
+  skill lock, historical tasks/reports/RL notes/root prompts, and archived
+  skills are **not active instructions/current state**.
+- `docs/archive/tasks/todo.md` and `docs/archive/tasks/plan.md` are supporting
+  historical snapshots; stale LOOP/phase strings never override `TASK.md` or
+  live checkpoint.
+- Active agent capabilities live under `.opencode/` only; `.agents/` and
+  `.cursor/` were retired/reorganized into that active surface/archive.
 - Historical routing diary: `ai-vault-scrabble/AI_Vault/session_checkpoints/`.
   Read only an explicitly named checkpoint/artifact.

@@ -1,41 +1,55 @@
-# Statement of intent — Scrabble AI (confirmed 2026-10-16)
+---
+title: Statement of intent — Scrabble AI / Mitsake
+audience: agent
+agent_load: default
+status: current
+updated: 2026-12-26
+---
 
-Source: `/interview-me` session. Explicit **yes** from project owner.
+# Statement of intent — Mitsake
+
+This is the current strategic objective, reconciled with the active owner
+directive in
+[`docs/plan/mitsake-integration-efficiency-mission.md`](../plan/mitsake-integration-efficiency-mission.md),
+[`CONSTRAINTS.md`](../../CONSTRAINTS.md), and root [`AGENTS.md`](../../AGENTS.md).
 
 ## Outcome
 
-Build **mitsake** as the **strongest Scrabble engine** in the open-source ecosystem — the **Stockfish of Scrabble**: beat **every serious engine opponent** on a fair, reproducible harness (Macondo ladder through simming/elite first), then use that strength as the base for a **~6-month path toward elite human play**. The heuristic agent remains a **regression sanity check**, not the definition of “best engine.”
+Build **Mitsake** into the strongest playable Scrabble engine feasible against
+serious opponents under **fair, matched game clocks**. Competitive progress is
+judged primarily by win/draw match points in matched-rule/clock external panels
+with uncertainty and integrity audits; score spread and efficiency are
+supporting evidence. Heuristic scores, proxies, small local screens, and
+historical experiments are not competitive-strength evidence.
 
-## User
+## Operating priorities
 
-**Project owner** — strength that can be **benchmarked** (including vs other engines), not a mass-market product.
+- Select work from observed playing weaknesses and concrete bottlenecks.
+- Allow coupled changes, novel methods, more search within fair budgets, and
+  revisiting old ideas on fresh development evidence.
+- Keep useful changes and make explicit, scoped commits after applicable checks.
+- Preserve all scientific-integrity, seed, adoption, licensing, and
+  no-NWL23-cloud-transfer constraints. No champion/default promotion without
+  prospectively registered adoption evidence and independent audits.
+- Keep historical protocols, negative results, and seed dispositions intact;
+  historical intent is evidence, not current policy.
 
-## Why now
+## Constraints and scope
 
-The research loop has produced **signal without adoption** (`SearchAgent` still behind `HeuristicAgent` on ENABLE). The priority is **top-human trajectory**, so **timeline beats perfect process** when gains are real.
+- Local authorized assets only; restricted NWL23/lexicon/KLV2 data stays local.
+- No NASPA contact, no cloud transfer of restricted assets, no paid inference or
+  plugin/dependency/OS-task changes without explicit authorization.
+- The engine is not a full WESPA tournament director; challenge/forfeit/
+  resignation/official tournament clock remain out of scope unless explicitly
+  authorized and registered.
+- Current limitations/restrictions: `ai-vault-scrabble/AI_Vault/KNOWN_LIMITATIONS.md`
+  and `docs/research/foundation/REMEDIATION_REGISTER.json`.
+- Machine identities: `docs/research/foundation/PRODUCTION_IDENTITIES.json`.
 
-## Success
+## Provenance
 
-- **Adoption bar (ideal):** Preregistered match where treatment beats control with **95% CI lower bound > 0** and **~+8 mean spread** (existing vault win bar) before promoting champion defaults.
-- **Speed path:** When **significant strength improvements** are visible, **speed > rigor** — faster iteration, looser gates, or default changes **without** waiting for a full inconclusive streak — but not “tune after every peek.”
-- **Milestones:** **Dominance on the Macondo difficulty ladder** (default rungs through simming, then elite); **meaningful progress toward elite humans within six months** (not deferred to “someday”).
-
-## Constraint
-
-**Speed > rigor** only when tied to **significant result improvements**; discipline remains useful for major champion promotions, not as a straitjacket under deadline pressure.
-
-## Out of scope (six months)
-
-| Item | Notes |
-| --- | --- |
-| Full WESPA tournament director | No clock/challenge/resign product |
-| Mobile | — |
-| SaaS | — |
-| Importing Quackle/Macondo wholesale | **Allowed** as **opponents / test harnesses only** |
-| Polished public launch | Keep **local** play/analyze UI honest and usable |
-
-## Related docs
-
-- Spec: [`../spec/scrabble-strength-initiative.md`](../spec/scrabble-strength-initiative.md)
-- Plan: [`../plan/six-month-strength-roadmap.md`](../plan/six-month-strength-roadmap.md)
-- **Active engine-supremacy plan:** [`../../tasks/plan.md`](../../tasks/plan.md) (`NWL23-MACONDO-ELITE`)
+The superseded 2026-10-16 "speed > rigor" intent wording was preserved
+byte-for-byte at
+`docs/archive/snapshots/scrabble-ai_pre_hygiene_2026-12-26.md` (hash in
+`docs/archive/ARCHIVE_MANIFEST.json`). It is historical context and does not
+override current owner policy or hard gates.

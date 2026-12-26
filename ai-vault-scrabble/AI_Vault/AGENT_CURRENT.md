@@ -10,7 +10,7 @@ updated: 2026-12-26
 
 Keep this file routing-only (target <= 8 KiB); do not append experiment diaries
 or duplicate historical results here. History belongs in vault artifacts,
-checkpoints, and `docs/context/archive/`.
+checkpoints, and `docs/archive/`.
 
 ## Current state
 
@@ -47,7 +47,7 @@ instructions.
 
 The prior `AGENT_CURRENT.md` (122,997 bytes; stale M1241-M1427 diary and
 mojibake) is preserved byte-for-byte at
-`docs/context/archive/snapshots/AGENT_CURRENT_pre_hygiene_2026-12-26.md`
-(hash in `docs/context/archive/ARCHIVE_MANIFEST.json`). Unresolved obligations
+`docs/archive/snapshots/AGENT_CURRENT_pre_hygiene_2026-12-26.md`
+(hash in `docs/archive/ARCHIVE_MANIFEST.json`). Unresolved obligations
 and seed dispositions remain in the live checkpoint, seed ledger, and archived
 originals; do not treat archived diary text as current state.

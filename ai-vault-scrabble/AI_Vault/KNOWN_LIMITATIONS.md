@@ -14,7 +14,7 @@ authoritative in
 identity/config facts are authoritative in
 [`PRODUCTION_IDENTITIES.json`](../../docs/research/foundation/PRODUCTION_IDENTITIES.json).
 The superseded 2026-10-13 ENABLE-era list is preserved at
-`docs/context/archive/snapshots/KNOWN_LIMITATIONS_pre_hygiene_2026-10-13.md`.
+`docs/archive/snapshots/KNOWN_LIMITATIONS_pre_hygiene_2026-10-13.md`.
 
 ## Active foundation/configuration restrictions (2026-12-26)
 
