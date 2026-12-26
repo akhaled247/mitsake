@@ -32,6 +32,9 @@ keeps producing its normal research records; the dashboard consumes them.
     compatible condition groups, baseline champion/backlog/negative excerpts.
   - `EfficiencyCollector` (12 s): main/harness/other session token/cache
     counters from `session_v2`.
+  - `FoundationHealthCollector` (60 s): read-only foundation health, production
+    identity/drift, restrictions/blockers, descriptive ROI and capability index
+    presence via `docs/research/foundation/foundation_guard.compute_health`.
 - **Backend (`observability/server.py`):** stdlib `ThreadingHTTPServer` bound to
   `127.0.0.1`; precomputed snapshots served JSON; strict read-only (POST/PUT/
   DELETE/PATCH return 405); `/api/health`; CSP/security headers; artifact viewer
@@ -42,9 +45,11 @@ keeps producing its normal research records; the dashboard consumes them.
   avoid persistent connections while localhost polling is ~57 ms snapshot avg and
   no LLM cost). Tabs: Overview (current experiment, latest completed, processes,
   agent state), Experiment history (search/filter, CI chart by compatible config
-  group, outcomes, backlog/negative excerpts), Context & allowance, System &
-  provenance. All dynamic text is inserted via DOM `textContent` nodes; no
-  `innerHTML`, no external resources.
+  group, outcomes, backlog/negative excerpts), Context & allowance,
+  Foundation health (identity status/drift, verified/failed/unknown/stale/
+  not_applicable counts with no composite score, blockers/restrictions, ROI,
+  remediation items/subsystems), System & provenance. All dynamic text is
+  inserted via DOM `textContent` nodes; no `innerHTML`, no external resources.
 
 ## Run / stop / health
 
@@ -120,13 +125,15 @@ excerpts) is displayed as source excerpts, not interpreted into new conclusions.
 
 ## Verification
 
-- 23 isolated unit/integration tests:
+- 26 isolated unit/integration tests:
   `mitsake\.venv\Scripts\python.exe -m unittest discover -s observability\tests -p "test_*.py" -v`
   covering parsers, malformed/partial/rotated JSONL, outcomes, compatible config
   groups, ETA stable/variable/indeterminate/complete/paused, command parsing,
   concurrent experiments, latest completed/pending/missing records, process
   attribution/PID reuse/start/stop/CPU, stale collector preservation, allowance
-  projection, HTTP health/security/read-only/artifact restrictions, frontend JS
-  syntax, and no hard-coded live research values.
+  projection, foundation collector fixture/missing/unavailable wrapping,
+  foundation snapshot alerts/tab/status labels, HTTP health/security/read-only/
+  artifact restrictions, frontend JS syntax, and no hard-coded live research
+  values.
 - Live verification evidence and measured resource overhead:
   `observability/LIVE_VERIFICATION.md`.

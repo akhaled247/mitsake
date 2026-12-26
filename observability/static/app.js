@@ -649,6 +649,120 @@
     return root;
   }
 
+  function foundationTone(status) {
+    return ({ verified: 'good', failed: 'bad', stale: 'warn', unknown: 'neutral', not_applicable: 'neutral' })[status] || 'neutral';
+  }
+
+  function renderFoundation() {
+    const snap = S.snapshot;
+    const f = snap.foundation || {};
+    const root = document.createDocumentFragment();
+    if (!f.available) {
+      const c = h('section', { class: 'card' });
+      c.appendChild(h('h2', null, 'Foundation health unavailable'));
+      c.appendChild(h('div', { class: 'muted prose' }, f.reason || 'Foundation collector has no data yet.'));
+      root.appendChild(c);
+      return root;
+    }
+    const counts = f.counts || {};
+    const idn = f.production_identity || {};
+    const grid = h('div', { class: 'grid two' });
+    const c1 = h('section', { class: 'card' });
+    c1.appendChild(h('h2', null, 'Production identity'));
+    c1.appendChild(h('div', { class: 'pill-row' },
+      badge(idn.current_status || 'unknown', /unverified|stale|dirty/.test(idn.current_status || '') ? 'warn' : 'good'),
+      idn.fingerprint_sha256 ? h('span', { class: 'mono' }, `fp ${idn.fingerprint_sha256.slice(0, 12)}`) : null,
+      badge(`worktree ${idn.worktree_status || '?'}`, idn.worktree_status === 'clean' ? 'good' : 'warn')));
+    c1.appendChild(kv([
+      ['Current production', idn.current_production_id || 'unknown'],
+      ['Historical champion', idn.historical_champion || '—'],
+      ['External comparator', idn.external_match_comparator || '—'],
+      ['Experimental baseline', idn.experimental_baseline || '—'],
+      ['Best unpromoted', idn.best_unpromoted_candidate || '—'],
+      ['Source revision', idn.source_revision || '—'],
+      ['Manifest generated', idn.manifest_generated_at || '—'],
+      ['Identity drift', f.identity_drift ? `${f.identity_drift.status}${(f.identity_drift.changed_components || []).length ? ' · ' + f.identity_drift.changed_components.join(',') : ''}` : 'not checked'],
+    ], true));
+    if ((idn.known_divergences || []).length) {
+      c1.appendChild(h('div', { class: 'section-label' }, 'Declared configuration divergences'));
+      for (const d of idn.known_divergences) {
+        c1.appendChild(h('div', { class: 'tiny prose' }, `${d.field}: champion=${JSON.stringify(d.historical_champion)} comparator=${JSON.stringify(d.m1425_comparator)} — ${d.reason}`));
+      }
+    }
+    if (f.identity_drift && (f.identity_drift.file_differences || []).length) {
+      c1.appendChild(h('div', { class: 'section-label' }, 'Identity file differences'));
+      c1.appendChild(h('div', { class: 'tiny prose' }, f.identity_drift.file_differences.slice(0, 12).map(x => `${x.status} ${x.path}`).join('\n')));
+    }
+
+    const c2 = h('section', { class: 'card' });
+    c2.appendChild(h('h2', null, 'Foundational health (no composite score)'));
+    c2.appendChild(h('div', { class: 'pill-row' },
+      ...['verified', 'failed', 'unknown', 'stale', 'not_applicable'].map(k => badge(`${k}: ${counts[k] ?? 0}`, foundationTone(k)))));
+    const blockers = f.production_release_blockers || [];
+    c2.appendChild(kv([
+      ['Register validation', (f.register_validation?.ok ? 'ok' : 'errors: ' + (f.register_validation?.errors || []).slice(0, 3).join('; '))],
+      ['Release blockers', blockers.length ? blockers.join(', ') : 'none'],
+      ['Outstanding remediation', `${(f.outstanding_remediation || []).length} item(s)`],
+      ['Basis', f.basis || '—'],
+    ], true));
+    if ((f.active_experiment_restrictions || []).length) {
+      c2.appendChild(h('div', { class: 'section-label' }, 'Active experiment restrictions'));
+      for (const r of f.active_experiment_restrictions) {
+        c2.appendChild(h('div', { class: 'tiny prose' }, `${r.restriction} — ${r.why || ''} (removal: ${r.removal_condition || '?'})`));
+      }
+    }
+    const roi = f.roi || {};
+    c2.appendChild(h('div', { class: 'section-label' }, 'Research ROI indicators (descriptive)'));
+    c2.appendChild(h('div', { class: 'tiny prose' },
+      `registered experiments: ${roi.registered_experiments ?? '?'}\noutcomes: ${JSON.stringify(roi.outcome_counts || {})}\n` +
+      `verification records: ${roi.verification_records ?? '?'} ${JSON.stringify(roi.verification_statuses || {})}\n` +
+      `recorded game-total search ms sum: ${roi.recorded_game_total_search_ms_sum ?? '?'} (${roi.records_with_search_time ?? 0} records)\n` +
+      (roi.cautions || []).join('\n')));
+    grid.append(c1, c2);
+    root.appendChild(grid);
+
+    const tableCard = h('section', { class: 'card' });
+    tableCard.appendChild(h('h2', null, `Remediation items (${(f.items || []).length})`));
+    const table = h('table');
+    table.appendChild(h('thead', null, h('tr', null, ['ID', 'Title', 'Register', 'Health', 'Severity', 'Blocker', 'Verification records'].map(x => h('th', null, x)))));
+    const tb = h('tbody');
+    for (const it of (f.items || [])) {
+      const recs = (it.verification_records || []).map(r => `${r.check_id}:${r.status}/${r.freshness}`).join(' · ') || '—';
+      tb.appendChild(h('tr', null,
+        h('td', { class: 'mono' }, it.id),
+        h('td', null, it.title),
+        h('td', null, it.register_status),
+        h('td', null, badge(it.foundation_status, foundationTone(it.foundation_status))),
+        h('td', null, it.severity || '—'),
+        h('td', null, it.release_blocker ? badge('BLOCKER', 'bad') : '—'),
+        h('td', { class: 'tiny' }, recs)));
+    }
+    table.appendChild(tb);
+    tableCard.appendChild(h('div', { class: 'table-wrap' }, table));
+    root.appendChild(tableCard);
+
+    const subCard = h('section', { class: 'card' });
+    subCard.appendChild(h('details', null,
+      h('summary', null, `Subsystem coverage (${(f.subsystems || []).length})`),
+      (() => {
+        const st = h('table');
+        st.appendChild(h('thead', null, h('tr', null, ['Subsystem', 'Name', 'Health', 'Related items', 'Coverage'].map(x => h('th', null, x)))));
+        const sb = h('tbody');
+        for (const s of (f.subsystems || [])) {
+          sb.appendChild(h('tr', null,
+            h('td', { class: 'mono' }, s.id),
+            h('td', null, s.name),
+            h('td', null, badge(s.foundation_status, foundationTone(s.foundation_status))),
+            h('td', { class: 'mono' }, (s.related_items || []).join(', ')),
+            h('td', { class: 'tiny' }, s.verification_coverage || '—')));
+        }
+        st.appendChild(sb);
+        return h('div', { class: 'table-wrap' }, st);
+      })()));
+    root.appendChild(subCard);
+    return root;
+  }
+
   function renderSystem() {
     const snap = S.snapshot;
     const root = document.createDocumentFragment();
@@ -703,6 +817,7 @@
     let view;
     if (S.tab === 'history') view = renderHistory();
     else if (S.tab === 'efficiency') view = renderEfficiency();
+    else if (S.tab === 'foundation') view = renderFoundation();
     else if (S.tab === 'system') view = renderSystem();
     else view = renderOverview();
     content.appendChild(view);

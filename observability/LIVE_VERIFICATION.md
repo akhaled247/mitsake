@@ -74,3 +74,19 @@ source scan containing no hard-coded live research values/session IDs.
   integration is documented but **not registered/activated** in this task.
 - Live verification is a snapshot at the times shown; progress advances during
   experiment execution.
+
+
+## Addendum: foundation health tab (2026-12-26, later verification)
+
+- Re-ran `mitsake\.venv\Scripts\python.exe -m unittest discover -s observability\tests -p "test_*.py" -v`:
+  **26 tests passed** (added fixture/unavailable foundation collector, snapshot
+  foundation alerts, Foundation tab/status-label checks).
+- Stopped old pid 36096 and restarted via `stop_dashboard.ps1` /
+  `start_dashboard.ps1`; new pid **12984** on `http://127.0.0.1:8787`.
+- `/api/health`: status `ok`, all 9 collectors including `foundation` healthy.
+  First foundation collector run took ~1494 ms (cold caches), 60 s interval.
+- `/api/snapshot` (~104 KB): `foundation.available=true`, counts
+  `{verified:0, failed:0, unknown:11, stale:0, not_applicable:0}`, identity
+  drift `verified_match_native_binary_stale`, alert `foundation_blockers`.
+- Served `/app.js` contains `renderFoundation`; `/` contains
+  `data-tab="foundation"`. No static live values added to production code.

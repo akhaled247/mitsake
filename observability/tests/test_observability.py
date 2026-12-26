@@ -322,6 +322,86 @@ class CollectorIntegrationTests(unittest.TestCase):
         self.assertAlmostEqual(p["rolling"]["rate_pct_per_hour"], 2.0, places=2); self.assertEqual(p["monthly"]["eta_hours_to_100"], None)
 
 
+class FoundationObservabilityTests(unittest.TestCase):
+    def test_collector_unavailable_and_wrapped_fixture(self):
+        root = mk_temp()
+        missing = collectors.FoundationHealthCollector(root).collect()
+        self.assertFalse(missing["available"])
+        self.assertIn("foundation_guard.py missing", missing["reason"])
+        fdir = root / "docs" / "research" / "foundation"
+        fdir.mkdir(parents=True)
+        (fdir / "foundation_guard.py").write_text(
+            "def compute_health(root, check_identity=False):\n"
+            "    return {'schema': 'fixture', 'counts': {'verified': 1, 'failed': 0},\n"
+            "            'items': [], 'subsystems': [], 'roi': {}, 'root': str(root),\n"
+            "            'check_identity': check_identity}\n",
+            encoding="utf-8")
+        data = collectors.FoundationHealthCollector(root).collect()
+        self.assertTrue(data["available"])
+        self.assertTrue(data["check_identity"])
+        self.assertEqual(Path(data["root"]), root.resolve())
+        self.assertEqual(data["counts"]["verified"], 1)
+        self.assertTrue(data["collected_at"])
+
+    def test_snapshot_surfaces_foundation_status_and_alerts(self):
+        class FakeCollector:
+            def __init__(self, data):
+                self._data = data
+                self.interval = 60
+            def get_data(self):
+                return self._data
+            def health(self):
+                return {"healthy": True, "stale": False, "age_seconds": 0, "error": None}
+        class FakeCfg:
+            host = "127.0.0.1"
+            port = 1
+            db = "fixture.sqlite"
+            def main_session_id(self):
+                return ("sid_fixture", "fixture")
+        foundation = {
+            "available": True,
+            "counts": {"verified": 0, "failed": 1, "unknown": 1, "stale": 0, "not_applicable": 0},
+            "production_release_blockers": ["FOUND-INFO-01", "FOUND-ATOM-02"],
+            "identity_drift": {"ok": False, "status": "drift", "changed_components": ["source"]},
+            "items": [
+                {"id": "FOUND-INFO-01", "foundation_status": "failed"},
+                {"id": "FOUND-ATOM-02", "foundation_status": "unknown"},
+            ],
+            "subsystems": [],
+            "roi": {"registered_experiments": 16},
+        }
+        data = {
+            "runtime": {}, "context": {}, "allowance": {}, "processes": {"processes": []},
+            "experiments": {"active_experiments": [], "between_experiments": True, "checkpoint": {}},
+            "supervisor": {"state": "ACTIVE_RESEARCH", "healthy": True}, "history": {},
+            "efficiency": {}, "foundation": foundation,
+        }
+        svc = collectors.DashboardService.__new__(collectors.DashboardService)
+        svc.cfg = FakeCfg()
+        svc.collectors = {name: FakeCollector(value) for name, value in data.items()}
+        svc.started_at = time.time()
+        svc.last_snapshot_ms = None
+        svc._file_mtime_ms = lambda p: None
+        snap = svc.snapshot()
+        self.assertEqual(snap["foundation"]["production_release_blockers"], ["FOUND-INFO-01", "FOUND-ATOM-02"])
+        alerts = {(a["kind"], a["severity"]) for a in snap["alerts"]}
+        self.assertIn(("foundation_blockers", "warn"), alerts)
+        self.assertIn(("foundation_identity", "warn"), alerts)
+        self.assertIn(("foundation_failed", "bad"), alerts)
+        failed_alert = next(a for a in snap["alerts"] if a["kind"] == "foundation_failed")
+        self.assertIn("FOUND-INFO-01", failed_alert["message"])
+        self.assertIn("foundation", snap["provenance"]["sources"])
+
+    def test_foundation_ui_tab_and_status_labels(self):
+        index = (OBS / "static" / "index.html").read_text(encoding="utf-8")
+        self.assertIn('data-tab="foundation"', index)
+        app = (OBS / "static" / "app.js").read_text(encoding="utf-8")
+        for token in ("renderFoundation", "foundationTone", "Foundation health unavailable",
+                      "no composite score", "verified", "failed", "unknown", "stale", "not_applicable"):
+            self.assertIn(token, app)
+        self.assertIn("S.tab === 'foundation'", app)
+
+
 class SecurityAndHttpTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

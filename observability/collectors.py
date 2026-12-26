@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import base64
 import collections
+import importlib.util
 import json
 import os
 import re
@@ -31,6 +32,7 @@ from parsers import (
 
 ROOT = Path(__file__).resolve().parents[1]
 RESEARCH_DIR = ROOT / "docs" / "research"
+FOUNDATION_DIR = RESEARCH_DIR / "foundation"
 PERSISTENCE_DIR = RESEARCH_DIR / "persistence"
 VAULT = ROOT / "ai-vault-scrabble" / "AI_Vault"
 EXPERIMENTS_DIR = VAULT / "experiments"
@@ -1303,6 +1305,42 @@ class EfficiencyCollector(BaseCollector):
         }
 
 
+class FoundationHealthCollector(BaseCollector):
+    """Read-only foundation health/identity/ROI view from docs/research/foundation."""
+
+    def __init__(self, root=ROOT):
+        super().__init__("foundation", interval=60, stale_after_s=240)
+        self.root = Path(root)
+        self._module = None
+
+    def _load(self):
+        if self._module is not None:
+            return self._module
+        p = self.root / "docs" / "research" / "foundation" / "foundation_guard.py"
+        if not p.is_file():
+            raise FileNotFoundError(f"foundation guard not found: {p}")
+        spec = importlib.util.spec_from_file_location("_mitsake_foundation_guard_obs", str(p))
+        if not spec or not spec.loader:
+            raise RuntimeError("cannot load foundation guard")
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        self._module = mod
+        return mod
+
+    def collect(self):
+        p = self.root / "docs" / "research" / "foundation" / "foundation_guard.py"
+        if not p.is_file():
+            return {"schema": "mitsake-foundation-health/v1", "available": False,
+                    "reason": "docs/research/foundation/foundation_guard.py missing",
+                    "counts": {}, "items": [], "subsystems": [], "roi": {},
+                    "collected_at": iso_from_ms(now_ms())}
+        mod = self._load()
+        data = mod.compute_health(self.root, check_identity=True)
+        data["available"] = True
+        data["collected_at"] = iso_from_ms(now_ms())
+        return data
+
+
 class DashboardService:
     def __init__(self, cfg: ServiceConfig):
         self.cfg = cfg
@@ -1317,6 +1355,7 @@ class DashboardService:
             "supervisor": SupervisorCollector(),
             "history": HistoryCollector(self.json_cache, self.dir_cache),
             "efficiency": EfficiencyCollector(cfg),
+            "foundation": FoundationHealthCollector(ROOT),
         }
         self.started_at = time.time()
         self._stop = threading.Event()
@@ -1359,6 +1398,7 @@ class DashboardService:
         sup = get("supervisor") or {}
         history = get("history") or {}
         eff = get("efficiency") or {}
+        foundation = get("foundation") or {}
         main_sid, main_sid_source = self.cfg.main_session_id()
         # process attribution
         active = expdata.get("active_experiments") or []
@@ -1495,6 +1535,22 @@ class DashboardService:
             alerts.append({"severity": "info", "kind": "between_experiments", "message": "No active benchmark job detected; agent may be reasoning/implementing/analyzing between experiments"})
         if runtime.get("api", {}).get("error"):
             alerts.append({"severity": "bad", "kind": "opencode_api", "message": f"OpenCode API unavailable: {runtime['api']['error']}", "source": "localhost API"})
+        if foundation and foundation.get("available"):
+            blockers = foundation.get("production_release_blockers") or []
+            if blockers:
+                alerts.append({"severity": "warn", "kind": "foundation_blockers",
+                               "message": f"Foundation release blockers open: {', '.join(blockers)}",
+                               "source": "docs/research/foundation/REMEDIATION_REGISTER.json"})
+            drift = foundation.get("identity_drift") or {}
+            if drift and not drift.get("ok"):
+                alerts.append({"severity": "warn", "kind": "foundation_identity",
+                               "message": f"Production identity drift: {drift.get('status')} ({', '.join(drift.get('changed_components') or [])})",
+                               "source": "docs/research/foundation/PRODUCTION_IDENTITIES.json"})
+            failed = [i.get("id") for i in foundation.get("items") or [] if i.get("foundation_status") == "failed"]
+            if failed:
+                alerts.append({"severity": "bad", "kind": "foundation_failed",
+                               "message": f"Foundation verification failed for: {', '.join(failed)}",
+                               "source": "docs/research/foundation/verification"})
         snapshot = {
             "schema": "mitsake-observability-snapshot/v1",
             "generated_at": iso_from_ms(now_ms()), "generated_ms": now_ms(),
@@ -1532,6 +1588,7 @@ class DashboardService:
                 "compaction_history": {"count": context.get("compaction_count"), "compacted": context.get("compacted"),
                                        "note": "full event history not persisted by OpenCode local API; current counter shown"},
             },
+            "foundation": foundation,
             "alerts": alerts,
             "known_gaps": [
                 "GPU utilization unavailable (no supported local telemetry configured)",
@@ -1550,6 +1607,7 @@ class DashboardService:
                     "opencode_api": "localhost read-only /api/session*, /api/experimental/* (no inference endpoints)",
                     "supervisor": "docs/research/persistence/EXECUTION_STATE.json",
                     "processes": "Windows Win32_Process (read-only CIM query)",
+                    "foundation": "docs/research/foundation/{REMEDIATION_REGISTER.json,PRODUCTION_IDENTITIES.json,verification/} via foundation_guard.compute_health",
                 },
                 "collector_health": health,
                 "derived_values": {
