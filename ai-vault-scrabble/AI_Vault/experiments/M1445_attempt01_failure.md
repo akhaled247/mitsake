@@ -1,0 +1,9 @@
+# M1445 attempt 01: preflight parser failure
+
+Attempt 01 returned `INFEASIBLE` because the runner's fast line filter expected a space after the JSON colon. The source JSONL uses compact separators, so the filter skipped every row. The runner stopped before starting MAGPIE or reading any outcome-bearing row. The preregistered cohort and decision criteria remain unchanged. The initial output and stdout are preserved as `M1445_attempt01_preflight.json` and `M1445_attempt01.stdout.log`.
+
+Amendment 01 changes only the outcome-blind `event_type` parser to accept JSON whitespace variation. It rescreens the same closed public source file, still parsing only `decision_start` rows, and uses the original registered selection rule, settings, sample size and activation gate. This is a runner correctness repair, not a protocol or outcome-based change.
+
+Attempt 02 selected the source cohort but timed out twice during MAGPIE's startup handshake, before any simulation command. Its log is `M1445_attempt02_startup.log`. The default ten-second setup timeout is separate from decision clocks; the next amendment raises only that setup handshake to 30 seconds to accommodate cold local data initialization. Search settings, source roots, selection, clock cap, and advancement gate remain unchanged.
+
+The 30-second startup also expired because this fresh local data install is building MAGPIE's NWL23 rack information table (the binary reports a one-time build of about 1.89 GB on disk and up to 2.40 GB memory). The diagnostic process was terminated before that build completed. The host has 11,995 MB free RAM and 174.6 GB free disk. No profile command or game was run. Amendment 03 allows one setup attempt up to 600 seconds so the documented cold table build can finish; setup remains outside all decision clocks.
