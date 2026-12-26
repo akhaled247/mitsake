@@ -1,0 +1,7 @@
+# M1403 closeout ? late root omission recurrence
+
+**Verdict: registered recurrence gate failed.** Across 26 M1284 control clusters disjoint from M1286's analyzed and smoke clusters (11 losses, 15 wins), the 32-common-world depth-2 union-best root was outside production equity-six in 2/26 roots: one win with +0.03 points and one loss with +1.73. No loss cluster met the registered ?5-point omission threshold (0/11), so the ?3-loss recurrence criterion failed. Loss-minus-win prevalence was 0.00; continuous omission delta was +0.156 points [cluster bootstrap 95% CI ?0.003,+0.472]. The isolated M1286 +15.03-point late omission did not recur.
+
+All 26 D1/D2 matrices were independently recomputed from the frozen public views and exact common-world namespace; every stored outside-six flag and omission delta matched. Actual hidden racks and draws were excluded. These M1284 games are exposed development data, and depth-2 is a shallow proxy, not counterfactual game outcome. No fresh-strength or causal claim, no source/default change. Close the late-only wider-admission lead.
+
+The primary runner wrote its result JSON, then exited nonzero on a final-print key typo (`win_prevalence` vs stored `win_omissions_ge5`). The independent matrix recomputation and aggregate audit passed. Evidence: `M1403_late_root_omission_recurrence.json`, `M1403_matrix_recomputation_audit.json`, `M1403_progress.jsonl`, source freeze, preregistration, and both M1403 scripts.

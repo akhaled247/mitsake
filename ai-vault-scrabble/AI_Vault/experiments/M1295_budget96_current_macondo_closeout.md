@@ -1,0 +1,11 @@
+# M1295 closeout: E4+S8 budget96 current-Macondo screen
+
+**Decision: NO ADVANCE.** Both 40-game arms completed and passed the independent outcome-blind legality, deal, routing and clock audits. Candidate match points were lower by 0.0875/game (paired 20-cluster bootstrap 95% CI [-0.2250,+0.0500]); the registered minimum +0.05 and lower-bound-above-zero gate failed. Candidate spread delta was +4.75 (95% CI [-25.525,+34.650]), too uncertain to change that decision. The 20-cluster interval does not establish that budget96 is weaker.
+
+The candidate had 12-1-27 W-D-L vs control 16-0-24. It used a mean 7,822 ms Mitsake game-total decision wall vs 838 ms for control (9.34x), with 43,261 full depth-2 trials, 1,716 fallback trials and 70 cap hits. It failed the separate registered requirement of zero cap hits and fallbacks. Macondo average game-total time was 17,486 ms against candidate and 18,054 ms against control. Both requested identical 2,000 ms actor clocks, four workers, and every recorded decision stayed within the 2,050 ms integrity ceiling.
+
+Seeds 20302915-20302934 are **CONSUMED** after both completed arms, both blind audits and the paired summary. Smoke seed 12950001 remains development-only and excluded. No retries, replacement seeds or interim outcome peeking occurred. No source/default/adoption change is authorized.
+
+M1294 established warmed decision feasibility, not value. M1295 directly tested the exact E4+S8 budget96 package against the current pinned Macondo opponent and did not advance; close this package on this opponent and do not tune its budget after seeing results. Continue with a distinct fresh-data investigation: paired terminal counterfactual action advantages on current-policy trajectory states under two legal continuation policies, beginning with a small sign-stability and cost falsification pilot. M1106's earlier four-view equity-vs-max-score pilot found continuation-dependent signs, so any follow-up must use fresh states and assess cross-policy agreement before training.
+
+Artifacts: `M1295_budget96_current_macondo_preregistration.md`, `M1295_budget96_current_macondo_results.md`, `M1295_summary.json`, both panel/audit sets and `M1295_source_freeze.json`.

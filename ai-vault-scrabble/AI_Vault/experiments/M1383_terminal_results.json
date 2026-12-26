@@ -1,0 +1,57 @@
+{
+  "experiment": "M1383",
+  "stage": "terminal_complete",
+  "roots": 100,
+  "paired_worlds": 400,
+  "action_changes": 21,
+  "mp_delta_candidate_minus_d1": {
+    "mean_per_root": 0.0125,
+    "cluster_bootstrap_ci95": [
+      -0.0025,
+      0.0325
+    ]
+  },
+  "spread_delta_candidate_minus_d1": {
+    "mean_per_root": 2.3275,
+    "cluster_bootstrap_ci95": [
+      0.145,
+      4.962562499999995
+    ]
+  },
+  "policy_wdl": {
+    "current_d1": {
+      "W": 232,
+      "D": 2,
+      "L": 166
+    },
+    "conditional_d2": {
+      "W": 237,
+      "D": 2,
+      "L": 161
+    }
+  },
+  "policy_mean_spread": {
+    "current_d1": 18.6325,
+    "conditional_d2": 20.96
+  },
+  "latency": {
+    "current_d1": {
+      "p50_ms": 69.7311,
+      "p95_ms": 231.08935999999997,
+      "max_ms": 421.5471,
+      "mean_ms": 93.154619,
+      "projected_game_chooser_ms": 1146.453896033
+    },
+    "conditional_d2": {
+      "p50_ms": 125.58735,
+      "p95_ms": 466.16129999999936,
+      "max_ms": 1693.5106,
+      "mean_ms": 198.139683,
+      "projected_game_chooser_ms": 2438.5050786809998
+    }
+  },
+  "bootstrap_seed": 138350001,
+  "advance": false,
+  "preregistration_sha256": "abe2cf7ea44dd1c493bb040fc42b3430232a1bba000231993e3433b93b983b2e",
+  "source_turns_sha256": "c181dbfd736458bf6eb6cf67ebbd384f90fc161390d9f15104685cb9e1de101c"
+}

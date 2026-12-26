@@ -1,0 +1,100 @@
+{
+  "schema": "mitsake-requirements-to-test-matrix/v1",
+  "experiment_id": "M1450",
+  "revision": "working-tree-final-pending",
+  "risk_tier": 2,
+  "spec_reference": "ai-vault-scrabble/AI_Vault/experiments/M1450_opponent_leave_utility_macondo_screen_preregistration.md",
+  "requirements": [
+    {
+      "id": "R1",
+      "requirement": "The opponent-leave utility is opt-in, default-off, and valid only for depth-1 max_score rollouts.",
+      "expected_behavior": "SearchAgent().rollout_utility remains legacy; legacy_minus_opponent_leave is accepted for candidates=6, trials=4, rollout_depth=1, reply_eval=max_score; invalid depth/reply combinations raise ValueError.",
+      "invariant": "Champion default behavior is unchanged when the option is absent.",
+      "failure_mode": "Accidental default change or invalid combination silently falling back to another formula.",
+      "implementation_location": "mitsake/scrabble_engine/agents.py SearchAgent.__init__ and _rust_rollout_eligible",
+      "test_or_verification": "mitsake/tests/test_m1450_opponent_leave_utility.py::test_opponent_leave_utility_is_opt_in_and_depth1_only",
+      "expected_result": "Default equals legacy; explicit option accepted and eligible for native route; invalid depth raises ValueError.",
+      "acceptance_criterion": "All assertions pass on final revision.",
+      "error_and_boundary_cases": ["rollout_depth=2", "reply_eval!=max_score", "default omission"],
+      "certification": null
+    },
+    {
+      "id": "R2",
+      "requirement": "The utility value equals our_score - opponent_max_score_reply + our_leave - opponent_leave, where opponent_leave is the leave after the max-score reply or the entire sampled rack when no reply exists.",
+      "expected_behavior": "Direct value matches an independent Python oracle using generate_plays_best and leave_value for both reply-present and no-reply cases.",
+      "invariant": "Legacy value minus the opponent leave component yields the new value; no hidden tiles or future draws enter the computation.",
+      "failure_mode": "Sign error, omitted opponent leave, wrong no-reply leave, or using hidden rack.",
+      "implementation_location": "mitsake/scrabble_engine/agents.py::_rollout_trial_value",
+      "test_or_verification": "mitsake/tests/test_m1450_opponent_leave_utility.py::test_opponent_leave_utility_formula_matches_independent_oracle and ::test_opponent_leave_utility_no_reply_charges_full_opponent_leave",
+      "expected_result": "Exact formula equality in both reply-present and no-reply fixtures.",
+      "acceptance_criterion": "Both tests pass on final revision.",
+      "error_and_boundary_cases": ["no legal opponent reply", "empty rack", "multiple tied max-score replies"],
+      "certification": null
+    },
+    {
+      "id": "R3",
+      "requirement": "The fast runtime accelerator preserves legacy actions and produces the intended candidate action/utility without touching frozen default paths.",
+      "expected_behavior": "For fixed public fixture(s), patched legacy action equals unpatched native legacy action; candidate action equals Python candidate action; candidate and legacy differ on a discriminating fixture.",
+      "invariant": "No hidden-rack input; candidate uses only public view fields; accelerator installs only on explicit panel request and is restored in tests.",
+      "failure_mode": "Patched ranking changes legacy support, option ignored, or runtime patch leaks into default process/tests.",
+      "implementation_location": "mitsake/scrabble_engine/m1450_opponent_leave.py; mitsake/scripts/ex043_macondo_panel.py",
+      "test_or_verification": "mitsake/tests/test_m1450_opponent_leave_utility.py::test_opponent_leave_utility_changes_root_choice_on_fixed_fixture and ::test_fast_runtime_patch_preserves_legacy_and_candidate_actions",
+      "expected_result": "Patched legacy action equals 9I CRYER 24; candidate action equals 10E HYENIC 28; determinism and restore pass.",
+      "acceptance_criterion": "Fixture/patched tests pass on final sources; parity check reports 24/24 completed trials for candidate.",
+      "error_and_boundary_cases": ["reply tie", "candidate ranking tie", "runtime patch restore"],
+      "certification": null
+    },
+    {
+      "id": "R4",
+      "requirement": "Changing the option does not alter champion defaults or legacy native behavior when the flag is false.",
+      "expected_behavior": "Legacy fixture action and focused pre-existing tests remain identical; runtime accelerator is installed only for explicit candidate panel requests.",
+      "invariant": "Default rollout_utility remains legacy; native source/build frozen for M1446 remains untouched; plugin restore returns module state.",
+      "failure_mode": "Accidental change to legacy rollout values, guard/endgame defaults, or global monkeypatch leakage.",
+      "implementation_location": "mitsake/scrabble_engine/agents.py; mitsake/scrabble_engine/m1450_opponent_leave.py",
+      "test_or_verification": "Existing focused rollout/search tests plus legacy action fixture assertion and runtime patch test in M1450 test",
+      "expected_result": "Legacy action fixture remains fixed; targeted tests pass with no new failures.",
+      "acceptance_criterion": "No new failure in focused search/agents tests and default fixture parity.",
+      "error_and_boundary_cases": ["pair_trial_samples=true legacy", "pair_trial_extra_roots legacy", "repeated install/restore"],
+      "certification": null
+    },
+    {
+      "id": "R5",
+      "requirement": "The candidate decision path stays within the public 2,000 ms actor clock on outcome-blind public decision samples.",
+      "expected_behavior": "Native candidate search completes 24/24 trials and per-decision wall stays below 2,000 ms on a broad outcome-blind sample with p95 reported.",
+      "invariant": "No retry/fallback hidden; clock telemetry is measured on actual candidate choose calls.",
+      "failure_mode": "Python slow path used, native route missing, or rare >2s outliers that would fail panel audit.",
+      "implementation_location": "native_bridge.native_search_choose; M1450 development preflight script",
+      "test_or_verification": "Outcome-blind timing preflight artifact M1450_development_preflight.md/json (after final build).",
+      "expected_result": "All sampled decisions <=2,000 ms; p95 reported; zero cap overruns.",
+      "acceptance_criterion": "Preflight max <=2000 ms on final revision before smoke.",
+      "error_and_boundary_cases": ["early open board", "bag-empty exact path", "candidate call cold/warm"],
+      "certification": null
+    },
+    {
+      "id": "R6",
+      "requirement": "The M1450 panel arms are audited for legality, deal parity, configuration including search_rollout_utility, and clock before outcomes.",
+      "expected_behavior": "Both smoke and main arms pass independent outcome-excluding audits; candidate panel records search_rollout_utility=legacy_minus_opponent_leave and control records legacy.",
+      "invariant": "No outcome fields used in audit; seed rows follow RESERVED_NOT_INVOKED -> INVOKED_RETIRED -> CONSUMED lifecycle.",
+      "failure_mode": "Wrong option in candidate/control, missing audit field, seed reuse, or clock overrun.",
+      "implementation_location": "mitsake/scripts/m1450_panel_tools.py; docs/plan/benchmark-seeds.md",
+      "test_or_verification": "m1450_panel_tools.py verify/audit/analyze after smoke and both main arms",
+      "expected_result": "Both audits integrity_pass; summary only written after both audits.",
+      "acceptance_criterion": "Audit errors empty for both arms and source/native freeze verification passes.",
+      "error_and_boundary_cases": ["smoke failure", "one arm failure", "missing metric"],
+      "certification": null
+    },
+    {
+      "id": "R7",
+      "requirement": "The panel decision rule is preregistered and not changed after outcomes.",
+      "expected_behavior": "Advance only if both audits pass, paired cluster MP delta >= +0.02, and paired spread delta > 0; report 95% bootstrap intervals and game-total times; no default change.",
+      "invariant": "Fresh seed block 20303648-20303667 and smoke 20303668; no M1446 artifact/seed reuse.",
+      "failure_mode": "Post-result threshold change, outcome peeking between arms, or default promotion without confirmation.",
+      "implementation_location": "M1450 preregistration; m1450_panel_tools.py analyze",
+      "test_or_verification": "Preregistration and panel summary artifact after invocation.",
+      "expected_result": "Summary records gate result exactly as preregistered.",
+      "acceptance_criterion": "No criterion changed after outcomes; independent confirmation required before adoption.",
+      "error_and_boundary_cases": ["inconclusive result", "audit failure"],
+      "certification": null
+    }
+  ]
+}

@@ -1,0 +1,1651 @@
+{
+  "experiment": "M1274",
+  "stage": "cluster_disjoint_candidate_pool_confirmation",
+  "strength_inference_permitted": false,
+  "protocol_outcomes_read": false,
+  "positions": 12,
+  "replicates_per_view": 8,
+  "reference_worlds_per_root": 64,
+  "reference_split": "32 discovery / 32 holdout",
+  "seed": 127404031,
+  "lexicon_sha256": "fe303b9bee29cfe56415913e8c16bdc7c457631297bb1b74d242b16461dd540b",
+  "trace_sha256": {
+    "ai-vault-scrabble\\AI_Vault\\experiments\\M1126_control_cluster01_game0.trace.jsonl": "14323c4c0072a168b85b72fac551909b06e31f8363da06133e54305e515a606f",
+    "ai-vault-scrabble\\AI_Vault\\experiments\\M1126_control_cluster02_game1.trace.jsonl": "fee7a98b98a865b161d824d35a3204942c0b205eac0918eebdf2644d69038a2d",
+    "ai-vault-scrabble\\AI_Vault\\experiments\\M1126_control_cluster03_game0.trace.jsonl": "e6a0f291086d15815ba9c6ff2b4a68efea8e29f1dfe07497d2aeefba9723775f",
+    "ai-vault-scrabble\\AI_Vault\\experiments\\M1126_control_cluster04_game0.trace.jsonl": "2f546d1b547134308f5f0d6b0d97319f4f53ca7e5a34448c73b08a80527e83e4",
+    "ai-vault-scrabble\\AI_Vault\\experiments\\M1126_control_cluster07_game1.trace.jsonl": "b74772d84106e1a5e0fd2d8ab109570a865dd68b79a4ed65caf832da0cc09817",
+    "ai-vault-scrabble\\AI_Vault\\experiments\\M1126_control_cluster08_game1.trace.jsonl": "be97e0759339fd814ae998985c97bdcc458b14f90004bc496b303b3bab62880d",
+    "ai-vault-scrabble\\AI_Vault\\experiments\\M1126_control_cluster09_game0.trace.jsonl": "b079e656b8179614d7c2d2376f178c9a5f7a457c607e1de8b223a8579b0c56a7",
+    "ai-vault-scrabble\\AI_Vault\\experiments\\M1126_control_cluster10_game0.trace.jsonl": "1d092c6e028e3cefa4b0d66b5bb8b791aa7464162d8adb421b34a89ea791f66b",
+    "ai-vault-scrabble\\AI_Vault\\experiments\\M1126_control_cluster11_game0.trace.jsonl": "3c5a4052cb49ab232da1abe175a719b12d79df39d0f3ee94d1f312ae620c0fc5",
+    "ai-vault-scrabble\\AI_Vault\\experiments\\M1126_control_cluster12_game0.trace.jsonl": "4e6c1798f015f59ec06c20022bf0475fc04b97eb42586cb04612e84c78708cfc",
+    "ai-vault-scrabble\\AI_Vault\\experiments\\M1126_control_cluster13_game0.trace.jsonl": "4165081933d57227fbe7b2863bb722bdd10b8a369b1f732fb68b47352b169f3e",
+    "ai-vault-scrabble\\AI_Vault\\experiments\\M1126_control_cluster14_game0.trace.jsonl": "7607de28848ba63a2983d9449e6f4ff541cc3523e16a3bc85ec55576dc7a38ab",
+    "ai-vault-scrabble\\AI_Vault\\experiments\\M1126_control_cluster17_game1.trace.jsonl": "32bdc6b8993464442c49ea5e0637bbf69cf40a18894b85b96331ced60830341e",
+    "ai-vault-scrabble\\AI_Vault\\experiments\\M1126_control_cluster18_game1.trace.jsonl": "42a6f2508973b3a7897a872987055595807d80075eb159b92b2513626fbefdb5",
+    "ai-vault-scrabble\\AI_Vault\\experiments\\M1126_control_cluster19_game0.trace.jsonl": "c64157e14f9a3ef3f330e401ea9f4b509c34c54ad0b830f576249f3434990593",
+    "ai-vault-scrabble\\AI_Vault\\experiments\\M1126_control_cluster20_game0.trace.jsonl": "00eb6e6719ee883ce63d513e131c64cfc2cb4d2fd1d8003589f878f34490190d",
+    "ai-vault-scrabble\\AI_Vault\\experiments\\M1126_control_cluster21_game1.trace.jsonl": "bd2e3314efa64f46878a65651aa9250eea9ab127cefc8114acd2047a05d3ff04",
+    "ai-vault-scrabble\\AI_Vault\\experiments\\M1126_control_cluster22_game0.trace.jsonl": "a10706bf9e01b639878a2ef84af7f81f7d085d477353b65236cd24215b0deb14",
+    "ai-vault-scrabble\\AI_Vault\\experiments\\M1126_control_cluster23_game0.trace.jsonl": "9100e47220b3ced95c251f38a92477fa805737a3c6b888cc26e0a2d2b24b73ef",
+    "ai-vault-scrabble\\AI_Vault\\experiments\\M1126_control_cluster24_game0.trace.jsonl": "b39a2278931f6ed02704ee8c82274a5f9cf0b749c1a77e57e0df9811a2a085f6",
+    "ai-vault-scrabble\\AI_Vault\\experiments\\M1126_control_cluster27_game1.trace.jsonl": "bb07be18a8a0ce2b277790d76e38c2ee15ea0ac4c72da85665426ddf8ea96548",
+    "ai-vault-scrabble\\AI_Vault\\experiments\\M1126_control_cluster28_game0.trace.jsonl": "7642b7a508002da42934a0100d8a8a6911a3d0caa360b435372fcd15767401f4",
+    "ai-vault-scrabble\\AI_Vault\\experiments\\M1126_control_cluster29_game1.trace.jsonl": "12740f19ae296f693947f9c42e23d247da0f504233e49f935ce842d4f23ea5d8",
+    "ai-vault-scrabble\\AI_Vault\\experiments\\M1126_control_cluster30_game0.trace.jsonl": "cbc2fc4c632cdd89ae0006130ffbca19ad596ae8af1c6a0541d0b6e36b272f47",
+    "ai-vault-scrabble\\AI_Vault\\experiments\\M1126_control_cluster31_game0.trace.jsonl": "8dcba36ce567005ef6590c986f6bbdf1d595f0f0def574da0c189e829e34553f",
+    "ai-vault-scrabble\\AI_Vault\\experiments\\M1126_control_cluster32_game0.trace.jsonl": "060bdd8100e72dfcf356303930b874c918a16a5f08d0bdd40865dcd45e92af12",
+    "ai-vault-scrabble\\AI_Vault\\experiments\\M1126_control_cluster33_game1.trace.jsonl": "1372f9795c92546681434f33edceacfaef1fc863d6614752b380b1076347d504",
+    "ai-vault-scrabble\\AI_Vault\\experiments\\M1126_control_cluster34_game0.trace.jsonl": "bcb645182b87f4959e6d263d31cf8f5bbedabca23c1de8ea3c32d73f71318f16",
+    "ai-vault-scrabble\\AI_Vault\\experiments\\M1126_control_cluster37_game1.trace.jsonl": "a5053459be4852d31fa84b282695f608c84c2f45d450dfd4c65efde73e001902",
+    "ai-vault-scrabble\\AI_Vault\\experiments\\M1126_control_cluster38_game0.trace.jsonl": "1fc605f4131b0d00bdbef4ac49b833252a5174ab7b36715ef2818e7467d376a4",
+    "ai-vault-scrabble\\AI_Vault\\experiments\\M1126_control_cluster39_game0.trace.jsonl": "3b32d768b9f9aa7c5350232583e3576312dfee2f54e6de11c93044f0b8634714",
+    "ai-vault-scrabble\\AI_Vault\\experiments\\M1126_control_cluster40_game0.trace.jsonl": "7a8cf4291fb97f3028fdae921b9d3e34a4c414d7db360584f913a593587d175c"
+  },
+  "excluded_clusters": [
+    5,
+    6,
+    15,
+    16,
+    25,
+    26,
+    35,
+    36
+  ],
+  "selected_clusters": [
+    2,
+    7,
+    9,
+    12,
+    17,
+    19,
+    22,
+    24,
+    29,
+    32,
+    34,
+    39
+  ],
+  "metrics": {
+    "mean_union_minus_equity_holdout_value": -0.11337745133399342,
+    "cluster_bootstrap_ci95": [
+      -0.3401323540019803,
+      0.0
+    ],
+    "union_selected_root_outside_equity6_rate": 0.03125,
+    "mean_union_to_equity_call_time_ratio": 1.4367308267636032
+  },
+  "rows": [
+    {
+      "cluster": 2,
+      "game_index": 1,
+      "bag_count": 32,
+      "legal_moves": 226,
+      "equity_root_count": 6,
+      "union_root_count": 8,
+      "choices_equity_union": [
+        [
+          {
+            "index": 0,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ]
+      ],
+      "paired_union_minus_equity_holdout_values": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mean_union_minus_equity_holdout_value": 0.0,
+      "call_elapsed_ms_equity_union": [
+        32.79171246686019,
+        43.12275000847876
+      ],
+      "completed_work_per_call": [
+        24,
+        32
+      ],
+      "union_root_ids": [
+        "[\"play\",[[11,10,\"E\",false],[11,11,\"T\",false]]]",
+        "[\"play\",[[4,10,\"C\",false],[5,10,\"O\",false],[6,10,\"T\",false]]]",
+        "[\"play\",[[4,10,\"C\",false],[5,10,\"O\",false],[6,10,\"L\",false]]]",
+        "[\"play\",[[4,10,\"C\",false],[5,10,\"O\",false],[6,10,\"N\",false]]]",
+        "[\"play\",[[11,11,\"T\",false],[13,11,\"L\",false],[14,11,\"C\",false]]]",
+        "[\"play\",[[1,7,\"C\",false],[1,8,\"O\",false],[1,9,\"N\",false],[1,10,\"T\",false],[1,11,\"E\",false],[1,13,\"T\",false]]]",
+        "[\"play\",[[11,10,\"E\",false],[11,11,\"N\",false]]]",
+        "[\"play\",[[1,9,\"C\",false],[1,10,\"L\",false],[1,11,\"O\",false],[1,13,\"E\",false]]]"
+      ],
+      "reference_holdout_means": [
+        25.03241055831313,
+        19.54975420795381,
+        18.527195368893445,
+        17.426694311201572,
+        18.183054907247424,
+        12.220497980713844,
+        22.680680917575955,
+        10.376462899148464
+      ]
+    },
+    {
+      "cluster": 7,
+      "game_index": 1,
+      "bag_count": 30,
+      "legal_moves": 3479,
+      "equity_root_count": 6,
+      "union_root_count": 12,
+      "choices_equity_union": [
+        [
+          {
+            "index": 5,
+            "in_production_equity6": true
+          },
+          {
+            "index": 5,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 1,
+            "in_production_equity6": true
+          },
+          {
+            "index": 1,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 4,
+            "in_production_equity6": true
+          },
+          {
+            "index": 4,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 3,
+            "in_production_equity6": true
+          },
+          {
+            "index": 3,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 4,
+            "in_production_equity6": true
+          },
+          {
+            "index": 4,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 1,
+            "in_production_equity6": true
+          },
+          {
+            "index": 1,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 1,
+            "in_production_equity6": true
+          },
+          {
+            "index": 1,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 3,
+            "in_production_equity6": true
+          },
+          {
+            "index": 3,
+            "in_production_equity6": true
+          }
+        ]
+      ],
+      "paired_union_minus_equity_holdout_values": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mean_union_minus_equity_holdout_value": 0.0,
+      "call_elapsed_ms_equity_union": [
+        37.23851247923449,
+        60.7084124640096
+      ],
+      "completed_work_per_call": [
+        24,
+        48
+      ],
+      "union_root_ids": [
+        "[\"play\",[[8,11,\"L\",false],[9,11,\"A\",false],[10,11,\"N\",false],[11,11,\"D\",false]]]",
+        "[\"play\",[[8,11,\"L\",false],[9,11,\"A\",false],[10,11,\"R\",false],[11,11,\"N\",false],[12,11,\"T\",false]]]",
+        "[\"play\",[[8,11,\"L\",false],[9,11,\"A\",false],[10,11,\"R\",false],[11,11,\"D\",false]]]",
+        "[\"play\",[[8,11,\"D\",false],[9,11,\"A\",false],[10,11,\"R\",false],[11,11,\"N\",false]]]",
+        "[\"play\",[[8,11,\"D\",false],[9,11,\"A\",false],[10,11,\"R\",false],[11,11,\"T\",false]]]",
+        "[\"play\",[[8,11,\"R\",false],[9,11,\"A\",false],[10,11,\"N\",false],[11,11,\"D\",false]]]",
+        "[\"play\",[[7,11,\"A\",false],[7,12,\"L\",false],[7,13,\"E\",true],[7,14,\"D\",false]]]",
+        "[\"play\",[[7,11,\"A\",false],[7,12,\"N\",false],[7,13,\"E\",true],[7,14,\"D\",false]]]",
+        "[\"play\",[[7,11,\"A\",false],[7,12,\"N\",false],[7,13,\"D\",false],[7,14,\"S\",true]]]",
+        "[\"play\",[[7,11,\"A\",false],[7,12,\"R\",false],[7,13,\"E\",true],[7,14,\"D\",false]]]",
+        "[\"play\",[[7,11,\"A\",false],[7,12,\"R\",false],[7,13,\"D\",false],[7,14,\"S\",true]]]",
+        "[\"play\",[[7,11,\"A\",false],[7,12,\"D\",false],[7,13,\"E\",true],[7,14,\"R\",false]]]"
+      ],
+      "reference_holdout_means": [
+        43.86545450985432,
+        38.84110388159752,
+        39.69912944920361,
+        42.57623577490449,
+        41.13351487927139,
+        43.383266505785286,
+        32.363161073066294,
+        32.28818123135716,
+        31.354972450062633,
+        29.239086183719337,
+        23.438398378901184,
+        29.084831501357257
+      ]
+    },
+    {
+      "cluster": 9,
+      "game_index": 0,
+      "bag_count": 29,
+      "legal_moves": 356,
+      "equity_root_count": 6,
+      "union_root_count": 9,
+      "choices_equity_union": [
+        [
+          {
+            "index": 0,
+            "in_production_equity6": true
+          },
+          {
+            "index": 6,
+            "in_production_equity6": false
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 3,
+            "in_production_equity6": true
+          },
+          {
+            "index": 3,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 5,
+            "in_production_equity6": true
+          },
+          {
+            "index": 6,
+            "in_production_equity6": false
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "in_production_equity6": true
+          },
+          {
+            "index": 7,
+            "in_production_equity6": false
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ]
+      ],
+      "paired_union_minus_equity_holdout_values": [
+        -6.420982304029167,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        -4.463253024034202,
+        0.0,
+        0.0
+      ],
+      "mean_union_minus_equity_holdout_value": -1.360529416007921,
+      "call_elapsed_ms_equity_union": [
+        30.914725008187816,
+        44.35552505310625
+      ],
+      "completed_work_per_call": [
+        24,
+        36
+      ],
+      "union_root_ids": [
+        "[\"play\",[[3,0,\"B\",false],[3,1,\"I\",false],[3,3,\"G\",false]]]",
+        "[\"play\",[[13,0,\"B\",false],[13,1,\"I\",false],[13,2,\"G\",false]]]",
+        "[\"play\",[[4,0,\"G\",false],[4,1,\"I\",false],[4,3,\"B\",false],[4,4,\"A\",false],[4,5,\"L\",false]]]",
+        "[\"play\",[[4,0,\"L\",false],[4,1,\"I\",false],[4,3,\"B\",false],[4,4,\"I\",false],[4,5,\"C\",false]]]",
+        "[\"play\",[[13,0,\"C\",false],[13,1,\"I\",false],[13,2,\"G\",false]]]",
+        "[\"play\",[[12,0,\"I\",false],[13,0,\"G\",false],[14,0,\"A\",false]]]",
+        "[\"play\",[[12,0,\"A\",false],[13,0,\"G\",false],[14,0,\"I\",false]]]",
+        "[\"play\",[[4,0,\"I\",false],[4,1,\"A\",false],[4,3,\"B\",false],[4,4,\"I\",false],[4,5,\"C\",false]]]",
+        "[\"play\",[[7,10,\"C\",false],[7,12,\"B\",false],[7,13,\"A\",false],[7,14,\"L\",false]]]"
+      ],
+      "reference_holdout_means": [
+        24.533518535085022,
+        18.77783458866179,
+        24.892470382153988,
+        19.445370432920754,
+        12.630624516867101,
+        18.112536231055856,
+        18.112536231055856,
+        20.07026551105082,
+        9.29252845607698
+      ]
+    },
+    {
+      "cluster": 12,
+      "game_index": 0,
+      "bag_count": 30,
+      "legal_moves": 373,
+      "equity_root_count": 6,
+      "union_root_count": 7,
+      "choices_equity_union": [
+        [
+          {
+            "index": 0,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ]
+      ],
+      "paired_union_minus_equity_holdout_values": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mean_union_minus_equity_holdout_value": 0.0,
+      "call_elapsed_ms_equity_union": [
+        36.32441256195307,
+        39.8592374403961
+      ],
+      "completed_work_per_call": [
+        24,
+        28
+      ],
+      "union_root_ids": [
+        "[\"play\",[[1,9,\"J\",false],[1,10,\"E\",false],[1,11,\"A\",false],[1,12,\"N\",false]]]",
+        "[\"play\",[[5,13,\"J\",false],[6,13,\"E\",false],[7,13,\"A\",false],[8,13,\"N\",false]]]",
+        "[\"play\",[[1,10,\"J\",false],[1,11,\"A\",false],[1,12,\"M\",false]]]",
+        "[\"play\",[[9,4,\"Z\",false],[10,4,\"A\",false]]]",
+        "[\"play\",[[9,11,\"M\",false],[10,11,\"E\",false],[11,11,\"Z\",false]]]",
+        "[\"play\",[[9,11,\"M\",false],[10,11,\"A\",false],[11,11,\"Z\",false]]]",
+        "[\"play\",[[8,13,\"T\",false],[9,13,\"A\",false],[10,13,\"M\",false],[11,13,\"E\",false]]]"
+      ],
+      "reference_holdout_means": [
+        35.927944680675864,
+        33.116276836022735,
+        21.56082375627011,
+        34.86077560670674,
+        35.27558021713048,
+        33.12641056627035,
+        31.894839391112328
+      ]
+    },
+    {
+      "cluster": 17,
+      "game_index": 1,
+      "bag_count": 34,
+      "legal_moves": 472,
+      "equity_root_count": 6,
+      "union_root_count": 9,
+      "choices_equity_union": [
+        [
+          {
+            "index": 0,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 1,
+            "in_production_equity6": true
+          },
+          {
+            "index": 1,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 5,
+            "in_production_equity6": true
+          },
+          {
+            "index": 5,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 1,
+            "in_production_equity6": true
+          },
+          {
+            "index": 1,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 1,
+            "in_production_equity6": true
+          },
+          {
+            "index": 1,
+            "in_production_equity6": true
+          }
+        ]
+      ],
+      "paired_union_minus_equity_holdout_values": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mean_union_minus_equity_holdout_value": 0.0,
+      "call_elapsed_ms_equity_union": [
+        32.47826249571517,
+        45.27158755809069
+      ],
+      "completed_work_per_call": [
+        24,
+        36
+      ],
+      "union_root_ids": [
+        "[\"play\",[[1,13,\"U\",false],[1,14,\"D\",false]]]",
+        "[\"play\",[[6,8,\"D\",false],[8,8,\"U\",false],[9,8,\"G\",false]]]",
+        "[\"play\",[[11,9,\"G\",false],[12,9,\"U\",false]]]",
+        "[\"play\",[[1,4,\"A\",false],[1,5,\"I\",false],[1,6,\"D\",false],[1,8,\"N\",false],[1,9,\"G\",false]]]",
+        "[\"play\",[[1,3,\"A\",false],[1,4,\"T\",false],[1,5,\"I\",false],[1,6,\"G\",false]]]",
+        "[\"play\",[[1,3,\"I\",false],[2,3,\"G\",false],[3,3,\"N\",false],[4,3,\"U\",false],[5,3,\"T\",false]]]",
+        "[\"play\",[[1,4,\"T\",false],[1,5,\"I\",false],[1,6,\"D\",false],[1,8,\"N\",false],[1,9,\"G\",false]]]",
+        "[\"play\",[[1,3,\"U\",false],[2,3,\"N\",false],[3,3,\"D\",false],[4,3,\"I\",false],[5,3,\"T\",false]]]",
+        "[\"play\",[[1,4,\"D\",false],[1,5,\"I\",false],[1,6,\"G\",false],[1,8,\"T\",false]]]"
+      ],
+      "reference_holdout_means": [
+        27.97526823822409,
+        16.416819953359663,
+        22.158706001006067,
+        19.385386673733592,
+        20.185049392282963,
+        19.749343120492995,
+        13.196624543517828,
+        16.285839665681124,
+        13.000488806515932
+      ]
+    },
+    {
+      "cluster": 19,
+      "game_index": 0,
+      "bag_count": 34,
+      "legal_moves": 21172,
+      "equity_root_count": 6,
+      "union_root_count": 6,
+      "choices_equity_union": [
+        [
+          {
+            "index": 0,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ]
+      ],
+      "paired_union_minus_equity_holdout_values": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mean_union_minus_equity_holdout_value": 0.0,
+      "call_elapsed_ms_equity_union": [
+        258.59571251203306,
+        306.80648755514994
+      ],
+      "completed_work_per_call": [
+        24,
+        24
+      ],
+      "union_root_ids": [
+        "[\"play\",[[1,1,\"S\",true],[1,2,\"T\",false],[1,3,\"A\",false],[1,4,\"U\",false],[1,5,\"M\",false],[1,7,\"E\",false],[1,8,\"L\",true]]]",
+        "[\"play\",[[8,13,\"M\",false],[9,13,\"U\",false],[10,13,\"T\",false],[11,13,\"A\",false],[12,13,\"S\",true],[13,13,\"E\",false],[14,13,\"S\",true]]]",
+        "[\"play\",[[2,1,\"A\",false],[2,2,\"T\",false],[2,3,\"H\",true],[2,4,\"E\",false],[2,5,\"N\",true],[2,7,\"U\",false],[2,8,\"M\",false]]]",
+        "[\"play\",[[6,13,\"M\",true],[7,13,\"A\",false],[8,13,\"U\",false],[9,13,\"M\",false],[10,13,\"E\",false],[11,13,\"T\",false],[12,13,\"S\",true]]]",
+        "[\"play\",[[1,1,\"V\",true],[1,2,\"E\",false],[1,3,\"R\",true],[1,4,\"A\",false],[1,5,\"T\",false],[1,7,\"U\",false],[1,8,\"M\",false]]]",
+        "[\"play\",[[1,1,\"T\",false],[1,2,\"E\",false],[1,3,\"M\",false],[1,4,\"P\",true],[1,5,\"U\",false],[1,7,\"A\",false],[1,8,\"S\",true]]]"
+      ],
+      "reference_holdout_means": [
+        64.50216501299292,
+        66.25859649479389,
+        69.98187345359474,
+        53.52361138910055,
+        61.946410653181374,
+        58.683508111163974
+      ]
+    },
+    {
+      "cluster": 22,
+      "game_index": 0,
+      "bag_count": 34,
+      "legal_moves": 277,
+      "equity_root_count": 6,
+      "union_root_count": 11,
+      "choices_equity_union": [
+        [
+          {
+            "index": 5,
+            "in_production_equity6": true
+          },
+          {
+            "index": 5,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 5,
+            "in_production_equity6": true
+          },
+          {
+            "index": 5,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ]
+      ],
+      "paired_union_minus_equity_holdout_values": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mean_union_minus_equity_holdout_value": 0.0,
+      "call_elapsed_ms_equity_union": [
+        88.3511500142049,
+        145.58943751035258
+      ],
+      "completed_work_per_call": [
+        24,
+        44
+      ],
+      "union_root_ids": [
+        "[\"play\",[[0,13,\"I\",false],[1,13,\"N\",false],[2,13,\"F\",false],[3,13,\"O\",false]]]",
+        "[\"play\",[[0,13,\"F\",false],[1,13,\"I\",false],[2,13,\"N\",false],[3,13,\"O\",false]]]",
+        "[\"play\",[[1,13,\"F\",false],[2,13,\"I\",false],[3,13,\"E\",false]]]",
+        "[\"play\",[[11,8,\"I\",false],[13,8,\"F\",false]]]",
+        "[\"play\",[[0,12,\"F\",false],[1,12,\"I\",false],[2,12,\"E\",false]]]",
+        "[\"play\",[[3,10,\"E\",false],[4,10,\"F\",false]]]",
+        "[\"play\",[[13,4,\"I\",false],[13,5,\"F\",false],[13,6,\"S\",false]]]",
+        "[\"play\",[[13,2,\"N\",false],[13,3,\"E\",false],[13,4,\"I\",false],[13,5,\"F\",false],[13,6,\"S\",false]]]",
+        "[\"play\",[[13,7,\"F\",false],[13,8,\"E\",false],[13,9,\"N\",false],[13,10,\"S\",false]]]",
+        "[\"play\",[[13,8,\"E\",false],[13,9,\"N\",false],[13,10,\"S\",false]]]",
+        "[\"play\",[[13,4,\"E\",false],[13,5,\"F\",false],[13,6,\"S\",false]]]"
+      ],
+      "reference_holdout_means": [
+        13.755205947905779,
+        20.745394217781723,
+        34.068378733471036,
+        7.700344042852521,
+        25.04132908862084,
+        16.78528699837625,
+        14.779921675100923,
+        6.31761827878654,
+        -10.113354153931141,
+        -4.459685888141394,
+        -0.420095844194293
+      ]
+    },
+    {
+      "cluster": 24,
+      "game_index": 0,
+      "bag_count": 32,
+      "legal_moves": 302,
+      "equity_root_count": 6,
+      "union_root_count": 9,
+      "choices_equity_union": [
+        [
+          {
+            "index": 0,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ]
+      ],
+      "paired_union_minus_equity_holdout_values": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mean_union_minus_equity_holdout_value": 0.0,
+      "call_elapsed_ms_equity_union": [
+        117.64138747821562,
+        185.92411244753748
+      ],
+      "completed_work_per_call": [
+        24,
+        36
+      ],
+      "union_root_ids": [
+        "[\"play\",[[1,5,\"T\",false],[1,6,\"R\",false],[1,7,\"I\",false],[1,8,\"L\",false],[1,9,\"I\",false],[1,10,\"N\",false],[1,11,\"E\",false]]]",
+        "[\"play\",[[12,0,\"I\",false],[13,0,\"R\",false],[14,0,\"L\",false]]]",
+        "[\"play\",[[3,10,\"N\",false],[3,11,\"I\",false],[3,14,\"L\",false]]]",
+        "[\"play\",[[12,0,\"L\",false],[13,0,\"E\",false],[14,0,\"I\",false]]]",
+        "[\"play\",[[12,0,\"I\",false],[13,0,\"L\",false],[14,0,\"E\",false]]]",
+        "[\"play\",[[12,0,\"E\",false],[13,0,\"I\",false],[14,0,\"L\",false]]]",
+        "[\"play\",[[5,0,\"L\",false],[5,1,\"I\",false],[5,2,\"T\",false],[5,3,\"R\",false],[5,4,\"E\",false]]]",
+        "[\"play\",[[5,0,\"N\",false],[5,1,\"I\",false],[5,2,\"T\",false],[5,3,\"R\",false],[5,4,\"E\",false]]]",
+        "[\"play\",[[12,0,\"I\",false],[13,0,\"N\",false],[14,0,\"E\",false]]]"
+      ],
+      "reference_holdout_means": [
+        49.54060157574713,
+        14.01500353589654,
+        18.87137246504426,
+        17.054966025985777,
+        20.359034174121916,
+        14.074471005238593,
+        14.27149111032486,
+        10.844926938414574,
+        3.447374922223389
+      ]
+    },
+    {
+      "cluster": 29,
+      "game_index": 1,
+      "bag_count": 35,
+      "legal_moves": 1105,
+      "equity_root_count": 6,
+      "union_root_count": 9,
+      "choices_equity_union": [
+        [
+          {
+            "index": 0,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ]
+      ],
+      "paired_union_minus_equity_holdout_values": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mean_union_minus_equity_holdout_value": 0.0,
+      "call_elapsed_ms_equity_union": [
+        149.2797624960076,
+        233.37386251660064
+      ],
+      "completed_work_per_call": [
+        24,
+        36
+      ],
+      "union_root_ids": [
+        "[\"play\",[[3,6,\"O\",false],[3,7,\"X\",false]]]",
+        "[\"play\",[[0,4,\"A\",false],[0,5,\"G\",false],[0,6,\"E\",false],[0,7,\"R\",false]]]",
+        "[\"play\",[[0,13,\"G\",false],[1,13,\"O\",false],[2,13,\"X\",false]]]",
+        "[\"play\",[[1,13,\"O\",false],[2,13,\"X\",false],[3,13,\"E\",false],[4,13,\"R\",false]]]",
+        "[\"play\",[[12,5,\"O\",false],[13,5,\"X\",false]]]",
+        "[\"play\",[[1,13,\"O\",false],[2,13,\"X\",false]]]",
+        "[\"play\",[[12,8,\"O\",false],[12,9,\"A\",false],[12,10,\"X\",false],[12,11,\"E\",false],[12,12,\"D\",false]]]",
+        "[\"play\",[[1,13,\"A\",false],[2,13,\"X\",false],[3,13,\"E\",false]]]",
+        "[\"play\",[[12,8,\"O\",false],[12,9,\"A\",false],[12,10,\"X\",false],[12,11,\"E\",false],[12,12,\"R\",false]]]"
+      ],
+      "reference_holdout_means": [
+        40.87861445080489,
+        42.093290604650974,
+        30.11357958242297,
+        28.78302270360291,
+        33.247004648670554,
+        28.03588538710028,
+        32.251769445836544,
+        23.23785669915378,
+        27.247698709368706
+      ]
+    },
+    {
+      "cluster": 32,
+      "game_index": 0,
+      "bag_count": 32,
+      "legal_moves": 565,
+      "equity_root_count": 6,
+      "union_root_count": 11,
+      "choices_equity_union": [
+        [
+          {
+            "index": 0,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ]
+      ],
+      "paired_union_minus_equity_holdout_values": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mean_union_minus_equity_holdout_value": 0.0,
+      "call_elapsed_ms_equity_union": [
+        22.889874991960824,
+        39.00672507006675
+      ],
+      "completed_work_per_call": [
+        24,
+        44
+      ],
+      "union_root_ids": [
+        "[\"play\",[[0,6,\"T\",false],[2,6,\"P\",false]]]",
+        "[\"play\",[[0,6,\"P\",false],[2,6,\"T\",false]]]",
+        "[\"play\",[[2,10,\"P\",false],[2,11,\"E\",false],[2,12,\"L\",false],[2,13,\"T\",false]]]",
+        "[\"play\",[[2,10,\"P\",false],[2,11,\"E\",false],[2,12,\"T\",false]]]",
+        "[\"play\",[[0,6,\"T\",false],[2,6,\"E\",false]]]",
+        "[\"play\",[[2,6,\"P\",false]]]",
+        "[\"play\",[[3,11,\"T\",false],[4,11,\"E\",false],[5,11,\"E\",false],[6,11,\"L\",false],[7,11,\"S\",false]]]",
+        "[\"play\",[[3,11,\"P\",false],[4,11,\"E\",false],[5,11,\"E\",false],[6,11,\"L\",false],[7,11,\"S\",false]]]",
+        "[\"play\",[[4,11,\"T\",false],[5,11,\"E\",false],[6,11,\"L\",false],[7,11,\"S\",false]]]",
+        "[\"play\",[[0,6,\"S\",false],[2,6,\"P\",false]]]",
+        "[\"play\",[[1,1,\"L\",false],[2,1,\"E\",false],[3,1,\"E\",false],[4,1,\"P\",false],[5,1,\"S\",false]]]"
+      ],
+      "reference_holdout_means": [
+        37.28367163427174,
+        33.584679091349244,
+        36.81114802137017,
+        28.985769774764776,
+        26.569575254805386,
+        40.34861555695534,
+        22.016931808553636,
+        19.75556822773069,
+        21.736647584475577,
+        19.233480975963175,
+        10.212552020326257
+      ]
+    },
+    {
+      "cluster": 34,
+      "game_index": 0,
+      "bag_count": 31,
+      "legal_moves": 290,
+      "equity_root_count": 6,
+      "union_root_count": 10,
+      "choices_equity_union": [
+        [
+          {
+            "index": 1,
+            "in_production_equity6": true
+          },
+          {
+            "index": 1,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 1,
+            "in_production_equity6": true
+          },
+          {
+            "index": 1,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 1,
+            "in_production_equity6": true
+          },
+          {
+            "index": 1,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 1,
+            "in_production_equity6": true
+          },
+          {
+            "index": 1,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 1,
+            "in_production_equity6": true
+          },
+          {
+            "index": 1,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 3,
+            "in_production_equity6": true
+          },
+          {
+            "index": 3,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 2,
+            "in_production_equity6": true
+          },
+          {
+            "index": 2,
+            "in_production_equity6": true
+          }
+        ]
+      ],
+      "paired_union_minus_equity_holdout_values": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mean_union_minus_equity_holdout_value": 0.0,
+      "call_elapsed_ms_equity_union": [
+        35.68528749747202,
+        57.31263748020865
+      ],
+      "completed_work_per_call": [
+        24,
+        40
+      ],
+      "union_root_ids": [
+        "[\"play\",[[13,1,\"O\",false]]]",
+        "[\"play\",[[6,1,\"V\",false],[7,1,\"I\",false],[8,1,\"R\",false],[9,1,\"E\",false],[10,1,\"O\",false]]]",
+        "[\"play\",[[13,1,\"O\",false],[14,1,\"T\",false]]]",
+        "[\"play\",[[8,11,\"O\",false],[8,12,\"O\",false],[8,13,\"T\",false]]]",
+        "[\"play\",[[8,11,\"O\",false],[8,12,\"O\",false]]]",
+        "[\"play\",[[8,1,\"T\",false],[9,1,\"O\",false],[10,1,\"O\",false]]]",
+        "[\"play\",[[13,1,\"O\",false],[14,1,\"E\",false]]]",
+        "[\"play\",[[6,1,\"O\",false],[7,1,\"O\",false],[8,1,\"R\",false],[9,1,\"I\",false],[10,1,\"E\",false]]]",
+        "[\"play\",[[5,1,\"V\",false],[6,1,\"I\",false],[7,1,\"E\",false],[8,1,\"R\",false]]]",
+        "[\"play\",[[13,1,\"E\",false],[14,1,\"T\",false]]]"
+      ],
+      "reference_holdout_means": [
+        3.9002082319930196,
+        24.755513034760952,
+        21.58699630200863,
+        21.932664535939693,
+        27.158258250914514,
+        26.082197519019246,
+        12.58247814886272,
+        7.261815905570984,
+        21.143901112489402,
+        1.2391254678368568
+      ]
+    },
+    {
+      "cluster": 39,
+      "game_index": 0,
+      "bag_count": 32,
+      "legal_moves": 7699,
+      "equity_root_count": 6,
+      "union_root_count": 6,
+      "choices_equity_union": [
+        [
+          {
+            "index": 0,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ]
+      ],
+      "paired_union_minus_equity_holdout_values": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mean_union_minus_equity_holdout_value": 0.0,
+      "call_elapsed_ms_equity_union": [
+        137.70226246560924,
+        148.8927374884952
+      ],
+      "completed_work_per_call": [
+        24,
+        24
+      ],
+      "union_root_ids": [
+        "[\"play\",[[6,13,\"U\",true],[8,13,\"H\",false],[9,13,\"A\",false],[10,13,\"I\",false],[11,13,\"R\",false],[12,13,\"E\",false],[13,13,\"R\",false]]]",
+        "[\"play\",[[8,12,\"A\",false],[9,12,\"R\",false],[10,12,\"T\",true],[11,12,\"H\",false],[12,12,\"I\",false],[13,12,\"E\",false],[14,12,\"R\",false]]]",
+        "[\"play\",[[2,3,\"H\",false],[2,4,\"O\",true],[2,5,\"A\",false],[2,6,\"R\",false],[2,7,\"I\",false],[2,8,\"E\",false],[2,9,\"R\",false]]]",
+        "[\"play\",[[2,3,\"H\",false],[2,4,\"A\",false],[2,5,\"R\",true],[2,6,\"R\",false],[2,7,\"I\",false],[2,8,\"E\",false],[2,9,\"R\",false]]]",
+        "[\"play\",[[2,3,\"H\",false],[2,4,\"A\",false],[2,5,\"I\",true],[2,6,\"R\",false],[2,7,\"I\",false],[2,8,\"E\",false],[2,9,\"R\",false]]]",
+        "[\"play\",[[2,3,\"H\",false],[2,4,\"A\",false],[2,5,\"I\",false],[2,6,\"R\",false],[2,7,\"I\",true],[2,8,\"E\",false],[2,9,\"R\",false]]]"
+      ],
+      "reference_holdout_means": [
+        75.29169262293726,
+        73.51917383167893,
+        65.5365817034617,
+        66.90049639903009,
+        64.73898889496922,
+        65.03967309277505
+      ]
+    }
+  ]
+}

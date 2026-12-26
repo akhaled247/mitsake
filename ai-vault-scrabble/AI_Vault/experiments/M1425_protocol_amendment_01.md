@@ -1,0 +1,3 @@
+# M1425 protocol amendment 01 — pin the repository runtime
+
+The first smoke attempt used global Python and failed because it imported an older installed `scrabble_native` extension that does not match the shared `native_bridge.py`. The repository instructions require `mitsake/.venv`; that environment's extension passed the same smoke. No pilot or main outcomes were opened. All further M1425 commands use `.venv/Scripts/python.exe`, and source freeze v2 pins both that interpreter and its imported native extension plus the successful smoke artifact. Candidate policy, seeds, clocks, and strength criteria are unchanged.

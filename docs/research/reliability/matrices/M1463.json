@@ -1,0 +1,78 @@
+{
+  "schema": "mitsake-requirements-to-test-matrix/v1",
+  "experiment_id": "M1463",
+  "revision": "M1463-freeze-5e51e51d2c2c4d6a27612b7d7dcc46d2129693d80225d1cfd06d55d173a39113",
+  "risk_tier": 2,
+  "spec_reference": "ai-vault-scrabble/AI_Vault/experiments/M1463_canonical_unseen_macondo_screen_preregistration.md",
+  "requirements": [
+    {
+      "id": "R1",
+      "requirement": "Opt-in canonical unseen ordering implemented/tested; default champion unchanged when absent.",
+      "expected_behavior": "M1462 test passes raw dependence, patched equality, idempotent restore; no frozen source changed.",
+      "invariant": "Default rollout_utility legacy and unseen order/current behavior unchanged.",
+      "failure_mode": "Default leakage or patch fails invariance.",
+      "implementation_location": "mitsake/scrabble_engine/m1462_canonical_unseen.py; tests/test_m1462_canonical_unseen.py",
+      "test_or_verification": "pytest test_m1462_canonical_unseen.py; M1463_development_preflight.json",
+      "expected_result": "1 passed; 12/60 action changes; invariance 60/60; max 332.5ms",
+      "acceptance_criterion": "Focused test/preflight pass on final revision",
+      "error_and_boundary_cases": [
+        "live vs sorted order",
+        "repeated install/restore"
+      ],
+      "certification": {
+        "command": "mitsake/.venv/Scripts/python.exe -m pytest mitsake/tests/test_m1462_canonical_unseen.py -q; m1463_panel_tools.py freeze/verify/audit/analyze/consume-main",
+        "artifact": "ai-vault-scrabble/AI_Vault/experiments/M1463_results.md; M1463_summary.json; M1463_development_preflight.json; audits",
+        "result": "test 1 passed; preflight 12/60 action changes, invariance 60/60, cand max 332.5ms; both 40-game audits integrity_pass; freeze verified; screen gate false; ledger CONSUMED",
+        "revision": "M1463-freeze-5e51e51d2c2c4d6a27612b7d7dcc46d2129693d80225d1cfd06d55d173a39113",
+        "exit_code": 0,
+        "status": "certified"
+      }
+    },
+    {
+      "id": "R2",
+      "requirement": "Both Macondo panel arms pass blind legality/deal/config/clock audits and explicit source/pyd/KLV2 freeze.",
+      "expected_behavior": "Control records search_canonical_unseen_order=false, candidate true with m1462 module; all 40 games/arm pass; zero >2100ms.",
+      "invariant": "Fresh seeds 20304062-20304081; smoke 20304082 retired.",
+      "failure_mode": "Config leak, clock overrun, freeze mismatch.",
+      "implementation_location": "mitsake/scripts/m1463_panel_tools.py; m1463_canonical_unseen_panel.py",
+      "test_or_verification": "m1463_panel_tools verify/audit main control/candidate 20304062 20",
+      "expected_result": "freeze verified; both audits integrity_pass; clocks max 904.677/1374.852 Search, 1999.131/1999.339 Macondo",
+      "acceptance_criterion": "All audits pass",
+      "error_and_boundary_cases": [
+        "missing pyd/KLV2",
+        "wrong flag",
+        "clock >2100"
+      ],
+      "certification": {
+        "command": "mitsake/.venv/Scripts/python.exe -m pytest mitsake/tests/test_m1462_canonical_unseen.py -q; m1463_panel_tools.py freeze/verify/audit/analyze/consume-main",
+        "artifact": "ai-vault-scrabble/AI_Vault/experiments/M1463_results.md; M1463_summary.json; M1463_development_preflight.json; audits",
+        "result": "test 1 passed; preflight 12/60 action changes, invariance 60/60, cand max 332.5ms; both 40-game audits integrity_pass; freeze verified; screen gate false; ledger CONSUMED",
+        "revision": "M1463-freeze-5e51e51d2c2c4d6a27612b7d7dcc46d2129693d80225d1cfd06d55d173a39113",
+        "exit_code": 0,
+        "status": "certified"
+      }
+    },
+    {
+      "id": "R3",
+      "requirement": "Preregistered screen gate and reporting honored without post-hoc change.",
+      "expected_behavior": "Analyze asserts 20 clusters/40 games arm, reports CIs/clock/action diffs; gate delta MP>=+0.02 and spread>0; no adoption.",
+      "invariant": "No retune/default change.",
+      "failure_mode": "Criterion change or missing metrics.",
+      "implementation_location": "m1463_panel_tools.py analyze; M1463 prereg",
+      "test_or_verification": "M1463_summary.json/results.md",
+      "expected_result": "candidate 19-0-21 vs control 20-0-20; delta MP -0.025 CI [-0.2,+0.175]; spread -10.575 CI [-43.725,+20.1]; advance_screen=false; adoption_authorized=false",
+      "acceptance_criterion": "Summary integrity PASS; gate false",
+      "error_and_boundary_cases": [
+        "negative/inconclusive screen"
+      ],
+      "certification": {
+        "command": "mitsake/.venv/Scripts/python.exe -m pytest mitsake/tests/test_m1462_canonical_unseen.py -q; m1463_panel_tools.py freeze/verify/audit/analyze/consume-main",
+        "artifact": "ai-vault-scrabble/AI_Vault/experiments/M1463_results.md; M1463_summary.json; M1463_development_preflight.json; audits",
+        "result": "test 1 passed; preflight 12/60 action changes, invariance 60/60, cand max 332.5ms; both 40-game audits integrity_pass; freeze verified; screen gate false; ledger CONSUMED",
+        "revision": "M1463-freeze-5e51e51d2c2c4d6a27612b7d7dcc46d2129693d80225d1cfd06d55d173a39113",
+        "exit_code": 0,
+        "status": "certified"
+      }
+    }
+  ]
+}

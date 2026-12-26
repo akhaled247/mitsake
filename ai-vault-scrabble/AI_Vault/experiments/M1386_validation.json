@@ -1,0 +1,41 @@
+{
+  "experiment": "M1386",
+  "stage": "heldout_validation_complete",
+  "selected_training_model": "level5_mix",
+  "validation_clusters": 48,
+  "validation_actions": 768,
+  "validation_metrics": {
+    "actions": 768,
+    "clusters": 48,
+    "log_loss_nats_per_action": {
+      "max_score": 5.788334349965531,
+      "max_equity": 5.321293676109643,
+      "level5_mix": 4.0959869691558355
+    },
+    "top1_or_policy_support_rate": {
+      "max_score": 0.42578125,
+      "max_equity": 0.4622395833333333,
+      "level5_mix": 0.6458333333333334
+    },
+    "equity_top3_coverage": 0.6458333333333334,
+    "actions_by_dataset": {
+      "M1372": 768
+    }
+  },
+  "replay_integrity": {
+    "games_replayed": 96,
+    "search_views_matched": 1177,
+    "logged_moves_resolved": 2370,
+    "macondo_choices_reconstructed": 768
+  },
+  "log_loss_reduction_candidate_minus_maxscore_nats_per_action": 1.6923473808096958,
+  "cluster_bootstrap_ci95": [
+    1.391505492217597,
+    1.9871308454349732
+  ],
+  "bootstrap_seed": 138650001,
+  "validation_source_sha256": "c181dbfd736458bf6eb6cf67ebbd384f90fc161390d9f15104685cb9e1de101c",
+  "train_source_sha256": "2ea1138cd7ea24b2bc7aa93eccdb8929d86172df4591a49e131a9b510c029319",
+  "preregistration_sha256": "d56d5dd9f8442a4c58bf9ea363475c93e0e9a983ded26c9f6430e8295662b61f",
+  "advance": true
+}

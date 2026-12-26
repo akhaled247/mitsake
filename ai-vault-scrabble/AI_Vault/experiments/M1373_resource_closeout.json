@@ -1,0 +1,42 @@
+{
+  "experiment": "M1373",
+  "purpose": "supplemental frozen-model CPU inference latency",
+  "data_partition": "first state from M1373 validation; labels unused",
+  "model_sha256": {
+    "wdl_only": "501b23c08bdedc9a05f0b393f4efe171cb4b1321caf1f55bb77b61a29f6e3b28",
+    "unconditional": "2fab2fa9052ab028c6d223cea22fab7b1bf9fe67ae59ea02b5aa9808794abc5d",
+    "candidate": "5b6e44851f1f50d03424999c85c7f9a26e39b9ca556edbf78d47998951143f31"
+  },
+  "measurements": {
+    "wdl_only": {
+      "model_bytes": 363983,
+      "single_state_batch": 1,
+      "threads": 4,
+      "warmup_calls": 5,
+      "measured_calls": 50,
+      "median_ms": 2.30565,
+      "p95_ms": 2.832894999999999,
+      "mean_ms": 2.332502
+    },
+    "unconditional": {
+      "model_bytes": 364238,
+      "single_state_batch": 1,
+      "threads": 4,
+      "warmup_calls": 5,
+      "measured_calls": 50,
+      "median_ms": 2.3129,
+      "p95_ms": 2.74133,
+      "mean_ms": 2.344598
+    },
+    "candidate": {
+      "model_bytes": 364034,
+      "single_state_batch": 1,
+      "threads": 4,
+      "warmup_calls": 5,
+      "measured_calls": 50,
+      "median_ms": 2.35635,
+      "p95_ms": 2.6083000000000003,
+      "mean_ms": 2.443
+    }
+  }
+}

@@ -1,0 +1,9 @@
+# M1296 closeout: counterfactual label-feasibility pilot
+
+**Decision: PASS TO A DISJOINT DATASET/TRAIN-HOLDOUT PILOT; NO ENGINE OR STRENGTH CLAIM.** The 8-view fresh on-policy pilot produced 128/128 terminal paired rollouts, independently replayed without integrity errors. Five views had nonzero mean W/D differences under both continuation policies; all five signs agreed. This exceeded the prospective minimum of four useful views and 75% sign agreement. Three views were tied under one or more continuations. Max-score was better on one stable view and worse on four, so the pilot supports only sparse local labels with mixed direction.
+
+M1295 showed the exact E4+S8/budget96 package spent 9.34x the champion's Mitsake game-total wall without advancing against current Macondo. M1296 tests a different mechanism: whether observed champion-vs-max-score root alternatives have stable terminal preferences on current-policy states under two continuation policies. It used no M1295 states, outcomes, or seeds. The pilot does not authorize a learner, source change, official match, or champion default.
+
+Next, M1297 prospectively allocates disjoint fresh on-policy seed blocks to a small linear pairwise model and held-out counterfactual evaluation. Train only on stable nonzero terminal pair labels, report coverage and feature/inference cost, and require positive held-out W/D improvement under both continuations before considering an executable prototype. If the data do not meet minimum class coverage or the held-out gate fails, stop this learner route.
+
+Research grounding: Bertsekas's differential rollout training estimates cost-to-go differences, while Ross, Gordon and Bagnell address the state-distribution shift induced by a learner's actions. Neither paper implies Scrabble transfer. Evidence is local and small-sample. See the M1296 preregistration and result table.

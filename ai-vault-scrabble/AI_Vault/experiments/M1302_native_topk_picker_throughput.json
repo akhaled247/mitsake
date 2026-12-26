@@ -1,0 +1,90 @@
+{
+  "experiment": "M1302",
+  "status": "COMPLETE",
+  "matched_games_per_arm": 96,
+  "workers": 4,
+  "per_round_candidate_speedup": [
+    0.9976082310726152,
+    0.9908240483389302,
+    0.9859767635298524,
+    1.018047992918389
+  ],
+  "geometric_mean_throughput_speedup": 0.9980398302672931,
+  "candidate_improvement_fraction": -0.0019601697327068512,
+  "all_game_traces_scores_terminal_reasons_identical": true,
+  "every_round_candidate_not_over_5pct_slower": false,
+  "registered_keep_gate": false,
+  "native_extension_sha256": "b2335a178df335d67bbe02e81722b0f31f2688b443ccec3fed62dccb54b0ce89",
+  "runner_sha256": "a2b1080ec375a71f8e2a45b310658fc5222a726791864131f7d1a3da2efcb4ef",
+  "lexicon_sha256": "fe303b9bee29cfe56415913e8c16bdc7c457631297bb1b74d242b16461dd540b",
+  "python": "3.15.2 (tags/v3.15.2:5e58eaa, Oct 25 2026, 17:27:03) [MSC v.1951 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "cpu_count": 16,
+  "batches": [
+    {
+      "round": 0,
+      "arm": "reference",
+      "games": 24,
+      "wall_seconds": 7.437988099874929,
+      "games_per_hour": 11616.044398007687,
+      "selection_cpu_seconds": 7.3789023
+    },
+    {
+      "round": 0,
+      "arm": "candidate",
+      "games": 24,
+      "wall_seconds": 7.4558207001537085,
+      "games_per_hour": 11588.26150395741,
+      "selection_cpu_seconds": 7.302946
+    },
+    {
+      "round": 1,
+      "arm": "reference",
+      "games": 24,
+      "wall_seconds": 7.426241599954665,
+      "games_per_hour": 11634.418142351771,
+      "selection_cpu_seconds": 7.7759826
+    },
+    {
+      "round": 1,
+      "arm": "candidate",
+      "games": 24,
+      "wall_seconds": 7.495015499880537,
+      "games_per_hour": 11527.661283872878,
+      "selection_cpu_seconds": 7.9227175
+    },
+    {
+      "round": 2,
+      "arm": "reference",
+      "games": 24,
+      "wall_seconds": 7.352332100039348,
+      "games_per_hour": 11751.373417903362,
+      "selection_cpu_seconds": 7.6680592
+    },
+    {
+      "round": 2,
+      "arm": "candidate",
+      "games": 24,
+      "wall_seconds": 7.456902000121772,
+      "games_per_hour": 11586.581129615097,
+      "selection_cpu_seconds": 7.6408417
+    },
+    {
+      "round": 3,
+      "arm": "reference",
+      "games": 24,
+      "wall_seconds": 7.338133200071752,
+      "games_per_hour": 11774.11170448026,
+      "selection_cpu_seconds": 7.478542
+    },
+    {
+      "round": 3,
+      "arm": "candidate",
+      "games": 24,
+      "wall_seconds": 7.208042500074953,
+      "games_per_hour": 11986.61078914304,
+      "selection_cpu_seconds": 7.1374184
+    }
+  ],
+  "limitations": "local self-play throughput only; no strength inference"
+}

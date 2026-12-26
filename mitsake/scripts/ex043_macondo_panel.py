@@ -156,6 +156,7 @@ def main(argv: list[str] | None = None) -> int:
     )
     parser.add_argument("--search-cooperative-movegen-deadline", action="store_true")
     parser.add_argument("--search-decision-deadline-reserve-ms", type=float, default=0.0)
+    parser.add_argument("--search-immediate-rackout-override", action="store_true")
     parser.add_argument(
         "--search-exact-endgame-tile-threshold",
         type=int,
@@ -237,7 +238,10 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--search-rollout-utility",
         default=None,
-        choices=("legacy", "equity_minus_reply_score", "root_playout_spread"),
+        choices=(
+            "legacy", "equity_minus_reply_score", "root_playout_spread",
+            "legacy_minus_opponent_leave",
+        ),
         help="SearchAgent rollout_utility override (default champion legacy)",
     )
     parser.add_argument(
@@ -253,7 +257,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--search-candidate-pool",
         default=None,
-        choices=("equity", "equity_score_union", "equity_score_union_capfill", "equity4_score8", "equity4_score8_budget96", "equity4_score8_capfill", "equity4_score8_fill12", "equity4_score4_fill8", "strategic_action_abstraction"),
+        choices=("equity", "equity_score_union", "equity_score_union_capfill", "equity4_score8", "equity4_score8_budget96", "equity4_score8_capfill", "equity4_score8_fill12", "equity4_score4_fill8", "strategic_action_abstraction", "pareto_score_leave_exposure"),
         help="Root candidates: equity, equity-score union, or strategic action abstraction",
     )
     parser.add_argument(
@@ -545,6 +549,19 @@ def main(argv: list[str] | None = None) -> int:
     search_opponent_rack_model = str(args.search_opponent_rack_model)
     search_reply_eval = "max_score" if args.search_reply_eval is None else args.search_reply_eval
     search_rollout_utility = "legacy" if args.search_rollout_utility is None else args.search_rollout_utility
+    if search_rollout_utility == "legacy_minus_opponent_leave":
+        if (
+            args.search_rollout_depth not in (None, 1)
+            or args.search_reply_eval not in (None, "max_score")
+            or args.search_immediate_rackout_override
+        ):
+            parser.error(
+                "legacy_minus_opponent_leave requires depth-1 max_score without "
+                "immediate rackout override"
+            )
+        from scrabble_engine.m1451_opponent_leave import install_fast_opponent_leave
+
+        install_fast_opponent_leave()
     search_reject_score_sacrifice_override = not bool(args.search_allow_score_sacrifice)
     search_endgame_aware_eval = bool(args.search_endgame_aware_eval)
     search_pre_endgame_aware_eval = bool(args.search_pre_endgame_aware_eval)
@@ -747,6 +764,7 @@ def main(argv: list[str] | None = None) -> int:
             search_gumbel_root_policy_improvement=search_gumbel_root_policy_improvement,
             search_cached_equity_rank_keys=not args.search_recompute_equity_for_rank_comparisons,
             search_decision_diagnostics=args.search_decision_diagnostics,
+            search_immediate_rackout_override=args.search_immediate_rackout_override,
             turn_observer=turn_observer,
             turn_observer_capture_search_rack=args.include_search_rack_in_turns,
             turn_observer_capture_macondo_rack=args.include_macondo_rack_in_turns,
@@ -838,6 +856,7 @@ def main(argv: list[str] | None = None) -> int:
     report["search_total_decision_deadline_ms"] = search_total_decision_deadline_ms
     report["search_reject_score_sacrifice_override"] = search_reject_score_sacrifice_override
     report["search_endgame_aware_eval"] = search_endgame_aware_eval
+    report["search_immediate_rackout_override"] = bool(args.search_immediate_rackout_override)
     report["search_pre_endgame_aware_eval"] = search_pre_endgame_aware_eval
     report["search_skip_sole_feasible_guard"] = search_skip_sole_feasible_guard
     # Historical alias retained so M1322's blind audit contract remains readable.

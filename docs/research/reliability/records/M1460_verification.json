@@ -1,0 +1,100 @@
+{
+  "schema": "mitsake-verification-record/v1",
+  "experiment_id": "M1460",
+  "revision": "M1460-freeze-e520f28b7f87c38697546b69f0d9a9e9cdb396ac945d191da13aca4ff27c4fb4",
+  "risk_tier": 2,
+  "hypothesis": "Independent confirmation of opponent-leave depth-1 rollout utility improves match points vs Macondo go auto",
+  "expected_mechanism": "Same M1451 symmetric leave utility; confirmation of screen signal",
+  "competing_explanations": [
+    "Screen result was small-sample noise",
+    "Different/equal opponent response sampling not issue after parity checks"
+  ],
+  "primary_outcome": "paired cluster match points",
+  "controls": "Native champion 6x4 depth-1 legacy utility, same seeds/clocks/opponent",
+  "acceptance_criterion": "Confirmation gate: both audits pass, delta MP >= +0.03, 95% CI lower >0, spread delta >0",
+  "stopping_rule": "Fixed 60 clusters / 120 games per arm; no interim outcome inspection",
+  "budget": "2000ms actor clock, 20ms reserve, 4 workers each, 2100ms audit ceiling",
+  "preregistered": true,
+  "verified_after_final_edit": true,
+  "claims": [
+    {
+      "text": "Same M1451 implementation passed focused tests and parity preflight on frozen source.",
+      "level": "Unit-tested",
+      "evidence": {
+        "command": "pytest mitsake/tests/test_m1451_opponent_leave_utility.py -q",
+        "artifact": "ai-vault-scrabble/AI_Vault/experiments/M1451_development_preflight.json",
+        "result": "6 passed; parity 20/20, 6/6, 10/10, 10/10",
+        "revision": "M1460-freeze-e520f28b7f87c38697546b69f0d9a9e9cdb396ac945d191da13aca4ff27c4fb4",
+        "exit_code": 0
+      }
+    },
+    {
+      "text": "Both M1460 arms passed blind audits and explicit freeze verification.",
+      "level": "Independently verified",
+      "evidence": {
+        "command": "m1460_panel_tools.py verify; audit main control/candidate 20304001 60",
+        "artifact": "ai-vault-scrabble/AI_Vault/experiments/M1460_main_control_audit.json; M1460_main_candidate_audit.json",
+        "result": "freeze verified; both audits integrity_pass 120 games",
+        "revision": "M1460-freeze-e520f28b7f87c38697546b69f0d9a9e9cdb396ac945d191da13aca4ff27c4fb4",
+        "exit_code": 0
+      }
+    },
+    {
+      "text": "Confirmation failed: candidate 53-0-67 vs control 56-1-63; delta MP -0.02917 CI [-0.09583,+0.0375], spread -11.85; no default/adoption change.",
+      "level": "Inconclusive",
+      "evidence": {
+        "command": "m1460_panel_tools.py analyze",
+        "artifact": "ai-vault-scrabble/AI_Vault/experiments/M1460_summary.json; M1460_results.md",
+        "result": "confirmation_gate_passed=false; adoption_authorized=false",
+        "revision": "M1460-freeze-e520f28b7f87c38697546b69f0d9a9e9cdb396ac945d191da13aca4ff27c4fb4",
+        "exit_code": 0
+      }
+    }
+  ],
+  "requirements_matrix": "docs/research/reliability/matrices/M1460.json",
+  "test_discrimination": [
+    {
+      "id": "TD1",
+      "incorrect_implementation": "Opponent leave sign flipped in utility branch (M1451 mutation probe)",
+      "mutant_or_defect_application": "Disposable temp copy of agents.py; active checkout untouched",
+      "observed_failure": "4 tests failed in M1451 test suite",
+      "reproduced": true
+    },
+    {
+      "id": "TD2",
+      "incorrect_implementation": "Accelerator ranker returns empty candidate list (M1451 mutation probe)",
+      "mutant_or_defect_application": "Disposable temp copy of m1451_opponent_leave.py",
+      "observed_failure": "fixed-fixture patched candidate test failed",
+      "reproduced": true
+    }
+  ],
+  "diff_audit": {
+    "base": "6b583c5d",
+    "unjustified_changes": [],
+    "justification_file": "docs/research/reliability/M1451_mutation_probe.md"
+  },
+  "regression_test_changes": [],
+  "review": {
+    "type": "fresh_context",
+    "packet": "M1451/M1460 implementation/review and amendment 01; M1460 prereg and audit output",
+    "findings": [
+      "M1451 defects fixed before M1460; M1460 freeze explicit includes pyd/KLV2; audits passed; confirmation failed as reported."
+    ],
+    "reproduced_findings": []
+  },
+  "statistical": {
+    "primary_metric": "paired cluster match points",
+    "effect_size": -0.0291666667,
+    "ci_low": -0.0958333333,
+    "ci_high": 0.0375,
+    "independent_validation_seeds": "20304001-20304060",
+    "preregistered": true,
+    "stopping_rule": "fixed 60 clusters / 120 games per arm",
+    "outcome": "rejected",
+    "confirmatory_validation": true
+  },
+  "raw_results_artifact": "ai-vault-scrabble/AI_Vault/experiments/M1460_summary.json",
+  "outcome": "rejected",
+  "implementation_accepted": true,
+  "experiment_accepted": false
+}

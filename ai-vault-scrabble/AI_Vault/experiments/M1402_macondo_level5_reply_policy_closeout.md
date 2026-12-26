@@ -1,0 +1,7 @@
+# M1402 closeout ? Macondo LEVEL5 reply policy activation
+
+**Verdict: action-activation gate failed; stop before terminal evaluation.** On 20 fresh outcome-blind roots and 24/24 trials per arm, M1386's fixed 0.5/0.3/0.2 top-three static-equity reply policy changed only 1 root action (1/20; gate ?4). Every result was legal and within the 2,050ms screen cap. Max-score control median/p95/max wall was 75.3/171.0/230.0ms; LEVEL5 was 553.1/745.2/788.8ms. The candidate used the Python reference path; the control used native search. The sixfold median cost and sparse root changes make terminal-value evaluation a poor next spend.
+
+M1386's strong held-out log-likelihood gain (1.692 nats/action) therefore did not translate into frequent top-level action changes on this fixed 20-root cohort. This is not a strength comparison, and the 20-root screen cannot rule out rare high-value cases. The smoke changed one action, but the preregistered cohort did not replicate that activation. No source/default change or terminal outcomes.
+
+OpenCode manager selection was attempted after verifying the current Artificial Analysis comparison, but its free tier and configured fallback both returned a usage-limit error. Luna continued locally. Evidence: `M1402_activation_smoke.json`, `M1402_activation_screen.json`, `M1402_source_freeze05.json`, `M1402_macondo_level5_reply_policy_preregistration.md`, and `mitsake/scripts/m1402_level5_reply_policy_activation.py`.

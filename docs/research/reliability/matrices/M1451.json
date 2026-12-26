@@ -1,0 +1,180 @@
+{
+  "schema": "mitsake-requirements-to-test-matrix/v1",
+  "experiment_id": "M1451",
+  "revision": "M1451-freeze-32bfc4453c2468b527b4597d000f9507b3c5a175e662cfec613f11af07704341",
+  "risk_tier": 2,
+  "spec_reference": "ai-vault-scrabble/AI_Vault/experiments/M1451_opponent_leave_utility_macondo_screen_preregistration.md",
+  "requirements": [
+    {
+      "id": "R1",
+      "requirement": "The opponent-leave utility is opt-in/default-off; the panel route accepts it only for depth-1 max_score without immediate rackout override.",
+      "expected_behavior": "SearchAgent().rollout_utility is legacy; explicit utility accepted for 6x4 depth1 max_score; depth2 raises ValueError; ex043 parser rejects incompatible depth/reply/immediate-rackout combinations.",
+      "invariant": "Champion default behavior is unchanged when option is absent.",
+      "failure_mode": "Default change, silently accepted invalid combination, or wrong panel config.",
+      "implementation_location": "mitsake/scrabble_engine/agents.py; mitsake/scripts/ex043_macondo_panel.py; mitsake/scripts/m1451_panel_tools.py",
+      "test_or_verification": "pytest tests/test_m1451_opponent_leave_utility.py::test_opponent_leave_utility_is_opt_in_and_depth1_only; panel audit expected-config checks",
+      "expected_result": "6 tests pass; smoke and main panel audits check search_rollout_depth=1, reply=max_score, immediate_rackout_override=false.",
+      "acceptance_criterion": "Unit test passes and both arm audits pass on final revision.",
+      "error_and_boundary_cases": [
+        "rollout_depth=2",
+        "reply_eval!=max_score",
+        "immediate rackout flag",
+        "default omission"
+      ],
+      "certification": {
+        "command": "mitsake/.venv/Scripts/python.exe -m pytest mitsake/tests/test_m1451_opponent_leave_utility.py -q --tb=short",
+        "artifact": "ai-vault-scrabble/AI_Vault/experiments/M1451_development_preflight.json",
+        "result": "6 passed on final revision; smoke control/candidate audits integrity_pass",
+        "revision": "M1451-freeze-32bfc4453c2468b527b4597d000f9507b3c5a175e662cfec613f11af07704341",
+        "exit_code": 0,
+        "status": "certified"
+      }
+    },
+    {
+      "id": "R2",
+      "requirement": "The utility equals our_score - opponent_max_score_reply + our_leave - opponent_leave, including explicit no-reply table values and reply-present oracle.",
+      "expected_behavior": "No-reply Q/blank leave penalties match hard-coded TILE_LEAVE rules; reply-present value matches independent formula; no hidden state.",
+      "invariant": "Opponent leave uses the max-score reply placements (or whole sampled rack when no reply).",
+      "failure_mode": "Sign error, omitted leave, blank/Q misvaluation, or hidden rack input.",
+      "implementation_location": "mitsake/scrabble_engine/agents.py::_rollout_trial_value",
+      "test_or_verification": "pytest tests/test_m1451_opponent_leave_utility.py (no_reply explicit Q, no_reply blank, reply_present oracle)",
+      "expected_result": "Explicit Q test yields move.score+8.0; blank test yields move.score-18.0; reply test equals independent oracle.",
+      "acceptance_criterion": "All formula tests pass; mutation probe sign flip causes failures.",
+      "error_and_boundary_cases": [
+        "no legal reply",
+        "blank in opponent rack",
+        "reply tie",
+        "empty leave"
+      ],
+      "certification": {
+        "command": "mitsake/.venv/Scripts/python.exe -m pytest mitsake/tests/test_m1451_opponent_leave_utility.py -q --tb=short",
+        "artifact": "docs/research/reliability/M1451_mutation_probe.md",
+        "result": "6 passed; sign-flip mutant detected by 4 failures",
+        "revision": "M1451-freeze-32bfc4453c2468b527b4597d000f9507b3c5a175e662cfec613f11af07704341",
+        "exit_code": 0,
+        "status": "certified"
+      }
+    },
+    {
+      "id": "R3",
+      "requirement": "The fixed runtime accelerator uses the same candidate support/order comparator as the native control and does not alter candidate actions relative to the unpatched Python implementation.",
+      "expected_behavior": "Native rank_search_candidates matches original Python ranking 20/20 sampled views including ties; patched candidate action matches unpatched Python candidate 6/6; fixed fixture candidate equals 10E HYENIC 28.",
+      "invariant": "Ranking keys are equity, score, tie_key; candidate support unchanged; accelerator only replaces slow summarization/ranking.",
+      "failure_mode": "Native topk static-equity tie mismatch, candidate support shift, or plugin silently ignored.",
+      "implementation_location": "mitsake/scrabble_engine/m1451_opponent_leave.py; mitsake/scripts/m1451_development_preflight.py",
+      "test_or_verification": "M1451_development_preflight.json ranking_parity=20/20 and patched_unpatched_candidate_matches=6/6; pytest native ranking and fixture tests",
+      "expected_result": "20/20 exact list equality, 6/6 patched/unpatched match, candidate differs from legacy on fixture.",
+      "acceptance_criterion": "Preflight ranking/parity checks pass and fixture/mutation tests pass.",
+      "error_and_boundary_cases": [
+        "equity ties",
+        "score ties",
+        "tie_key order",
+        "candidate_pool fallback"
+      ],
+      "certification": {
+        "command": "mitsake/.venv/Scripts/python.exe mitsake/scripts/m1451_development_preflight.py",
+        "artifact": "ai-vault-scrabble/AI_Vault/experiments/M1451_development_preflight.json",
+        "result": "ranking 20/20 exact; patched/unpatched candidate 6/6",
+        "revision": "M1451-freeze-32bfc4453c2468b527b4597d000f9507b3c5a175e662cfec613f11af07704341",
+        "exit_code": 0,
+        "status": "certified"
+      }
+    },
+    {
+      "id": "R4",
+      "requirement": "Forced-Python legacy path matches native control action and post-decision RNG state on shared worlds; plugin install is explicit and restores cleanly.",
+      "expected_behavior": "decision_trace forced-Python legacy action matches native control 10/10 and RNG state matches 10/10; restore returns original function objects; repeated install/restore safe.",
+      "invariant": "Same candidate support, sampled racks, and RNG stream as native control; defaults unchanged.",
+      "failure_mode": "Patch not exercised by parity check, RNG stream mismatch, or global monkeypatch leakage.",
+      "implementation_location": "mitsake/scrabble_engine/m1451_opponent_leave.py; mitsake/tests/test_m1451_opponent_leave_utility.py",
+      "test_or_verification": "M1451_development_preflight.json forced_python_legacy_action_matches=10 and rng_state_matches=10; pytest fixture restore test",
+      "expected_result": "10/10 action and RNG matches; original function identities restored.",
+      "acceptance_criterion": "Preflight parity and unit tests pass on final revision.",
+      "error_and_boundary_cases": [
+        "decision_trace forcing Python path",
+        "double install/restore",
+        "RNG state"
+      ],
+      "certification": {
+        "command": "mitsake/.venv/Scripts/python.exe mitsake/scripts/m1451_development_preflight.py",
+        "artifact": "ai-vault-scrabble/AI_Vault/experiments/M1451_development_preflight.json",
+        "result": "forced_python_legacy_action_matches=10/10; rng_state_matches=10/10",
+        "revision": "M1451-freeze-32bfc4453c2468b527b4597d000f9507b3c5a175e662cfec613f11af07704341",
+        "exit_code": 0,
+        "status": "certified"
+      }
+    },
+    {
+      "id": "R5",
+      "requirement": "Candidate decision path completes configured work and stays below the 2,000 ms actor clock on outcome-blind public views.",
+      "expected_behavior": "60 sampled roots complete 24/24 trials; candidate p95/max well below 2,000 ms; action changes observed; no outcome fields read.",
+      "invariant": "Preflight is public only; timing includes actual candidate choose call.",
+      "failure_mode": "Trace/ranker mismatch causing wrong work, Python outliers over clock, or no activation.",
+      "implementation_location": "mitsake/scripts/m1451_development_preflight.py; mitsake/scrabble_engine/m1451_opponent_leave.py",
+      "test_or_verification": "M1451_development_preflight.json",
+      "expected_result": "candidate 60 roots, 24/24 trials each, mean 127.9 ms, p95 219.2 ms, max 277.6 ms, 13 action changes, zero >2000 ms.",
+      "acceptance_criterion": "Max <=2000 ms and activation >0 before panel invocation.",
+      "error_and_boundary_cases": [
+        "open-board early positions",
+        "exact endgame path",
+        "concurrent local load"
+      ],
+      "certification": {
+        "command": "mitsake/.venv/Scripts/python.exe mitsake/scripts/m1451_development_preflight.py",
+        "artifact": "ai-vault-scrabble/AI_Vault/experiments/M1451_development_preflight.json",
+        "result": "60 roots; candidate max 277.6 ms; 0 >2000 ms; 24/24 trials; 13/60 action changes",
+        "revision": "M1451-freeze-32bfc4453c2468b527b4597d000f9507b3c5a175e662cfec613f11af07704341",
+        "exit_code": 0,
+        "status": "certified"
+      }
+    },
+    {
+      "id": "R6",
+      "requirement": "Panel arms pass independent legality/deal/configuration/KLV2/clock audits; source and KLV2 hashes are frozen; ledger lifecycle transitions are guarded.",
+      "expected_behavior": "Smoke and main both arms integrity_pass; KLV2 path/hash in source freeze; expected config includes champion settings and search_nwl23_klv2_loaded=true; ledger moves RESERVED->INVOKED_RETIRED->CONSUMED only via guarded commands.",
+      "invariant": "No outcome analysis before both audits; seeds 20303669-20303688/20303689 never reused.",
+      "failure_mode": "Wrong option/config, missing KLV2 hash, or seed status mismatch.",
+      "implementation_location": "mitsake/scripts/m1451_panel_tools.py",
+      "test_or_verification": "m1451_panel_tools.py freeze/verify/retire-smoke/invoke-main/audit/consume-main",
+      "expected_result": "All audits pass and ledger statuses follow guarded lifecycle.",
+      "acceptance_criterion": "Both arm audits integrity_pass and ledger CONSUMED after summary.",
+      "error_and_boundary_cases": [
+        "smoke failure",
+        "arm clock overrun",
+        "ledger already invoked",
+        "KLV2 missing"
+      ],
+      "certification": {
+        "command": "mitsake/.venv/Scripts/python.exe mitsake/scripts/m1451_integrity_audit.py; m1451_panel_tools.py audit main control/candidate 20303669 20; consume-main",
+        "artifact": "ai-vault-scrabble/AI_Vault/experiments/M1451_scoped_integrity_audit.json; M1451_main_control_audit.json; M1451_main_candidate_audit.json",
+        "result": "scoped_ok=true; both smoke and main arm audits integrity_pass; KLV2/native-module/extra-config checks pass; ledger main CONSUMED smoke INVOKED_RETIRED",
+        "revision": "M1451-freeze-32bfc4453c2468b527b4597d000f9507b3c5a175e662cfec613f11af07704341",
+        "exit_code": 0,
+        "status": "certified"
+      }
+    },
+    {
+      "id": "R7",
+      "requirement": "Preregistered decision rule and reporting are honored without post-hoc changes.",
+      "expected_behavior": "analyze asserts N=20 clusters/40 games per arm, reports W/D/L, MP delta + 95% CI, spread delta + CI, game-total times, decision-clock max/buckets, action-difference stats; advance iff audits pass, delta_mp>=0.02 and delta_spread>0; no adoption.",
+      "invariant": "Fixed seeds/endpoints; no threshold changes after outcomes.",
+      "failure_mode": "Changed criteria, missing reporting, or default promotion.",
+      "implementation_location": "mitsake/scripts/m1451_panel_tools.py::analyze; M1451 preregistration",
+      "test_or_verification": "M1451_summary.json and M1451_results.md after both main audits",
+      "expected_result": "Summary/results contain required metrics and exact gate disposition; adoption_authorized=false.",
+      "acceptance_criterion": "No criterion changed; summary integrity PASS.",
+      "error_and_boundary_cases": [
+        "inconclusive result",
+        "audit failure"
+      ],
+      "certification": {
+        "command": "mitsake/.venv/Scripts/python.exe mitsake/scripts/m1451_panel_tools.py analyze",
+        "artifact": "ai-vault-scrabble/AI_Vault/experiments/M1451_summary.json; M1451_results.md",
+        "result": "clusters=20 games_per_arm=40; delta_mp=+0.075 CI[-0.075,+0.225]; spread=+9.9 CI[-15.475,+34.825]; clock maxima and action differences reported; advance_screen=true; adoption_authorized=false",
+        "revision": "M1451-freeze-32bfc4453c2468b527b4597d000f9507b3c5a175e662cfec613f11af07704341",
+        "exit_code": 0,
+        "status": "certified"
+      }
+    }
+  ]
+}

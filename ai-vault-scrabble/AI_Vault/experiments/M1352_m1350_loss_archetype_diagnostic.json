@@ -1,0 +1,183 @@
+{
+  "experiment": "M1352",
+  "stage": "POST_HOC_DESCRIPTIVE_DIAGNOSIS",
+  "question": "Which terminal patterns accompanied the M1350 cap-fill panel outcomes?",
+  "strength_inference": false,
+  "methods_note": "Outcomes are used descriptively after M1350's registered analysis. This file does not alter M1350 gates or establish causality.",
+  "arms": {
+    "control": {
+      "games": 64,
+      "wdl": {
+        "L": 41,
+        "W": 23
+      },
+      "terminal_actor_count": {
+        "search": 15,
+        "macondo-zig-auto": 49
+      },
+      "terminal_actor_wdl_reason": {
+        "search|L|playout": 10,
+        "macondo-zig-auto|W|playout": 19,
+        "macondo-zig-auto|L|playout": 30,
+        "search|W|playout": 4,
+        "search|L|six_zeros": 1
+      },
+      "search_terminal_playouts": 14,
+      "search_states_bag_1_to_6": 65,
+      "search_moves_emptying_bag": 48,
+      "immediate_macondo_rackouts_after_search_emptying_move": [
+        {
+          "game_index": 3,
+          "seed_cluster": 20303053,
+          "outcome": "L",
+          "final_spread": -5,
+          "bag_before": 2,
+          "safe_alternative_exists": true,
+          "actual_score": 45,
+          "safe_best_score": 21,
+          "safe_score_sacrifice": 24
+        },
+        {
+          "game_index": 6,
+          "seed_cluster": 20303055,
+          "outcome": "L",
+          "final_spread": -193,
+          "bag_before": 1,
+          "safe_alternative_exists": false,
+          "actual_score": 18,
+          "safe_best_score": null,
+          "safe_score_sacrifice": null
+        },
+        {
+          "game_index": 25,
+          "seed_cluster": 20303064,
+          "outcome": "L",
+          "final_spread": -196,
+          "bag_before": 1,
+          "safe_alternative_exists": false,
+          "actual_score": 12,
+          "safe_best_score": null,
+          "safe_score_sacrifice": null
+        },
+        {
+          "game_index": 34,
+          "seed_cluster": 20303069,
+          "outcome": "L",
+          "final_spread": -72,
+          "bag_before": 1,
+          "safe_alternative_exists": false,
+          "actual_score": 37,
+          "safe_best_score": null,
+          "safe_score_sacrifice": null
+        },
+        {
+          "game_index": 37,
+          "seed_cluster": 20303070,
+          "outcome": "L",
+          "final_spread": -119,
+          "bag_before": 1,
+          "safe_alternative_exists": false,
+          "actual_score": 63,
+          "safe_best_score": null,
+          "safe_score_sacrifice": null
+        }
+      ]
+    },
+    "treatment": {
+      "games": 64,
+      "wdl": {
+        "L": 38,
+        "W": 26
+      },
+      "terminal_actor_count": {
+        "macondo-zig-auto": 45,
+        "search": 19
+      },
+      "terminal_actor_wdl_reason": {
+        "macondo-zig-auto|L|playout": 29,
+        "macondo-zig-auto|W|playout": 16,
+        "search|W|playout": 10,
+        "search|L|playout": 9
+      },
+      "search_terminal_playouts": 19,
+      "search_states_bag_1_to_6": 56,
+      "search_moves_emptying_bag": 41,
+      "immediate_macondo_rackouts_after_search_emptying_move": [
+        {
+          "game_index": 6,
+          "seed_cluster": 20303055,
+          "outcome": "L",
+          "final_spread": -56,
+          "bag_before": 2,
+          "safe_alternative_exists": true,
+          "actual_score": 15,
+          "safe_best_score": 6,
+          "safe_score_sacrifice": 9
+        },
+        {
+          "game_index": 10,
+          "seed_cluster": 20303057,
+          "outcome": "L",
+          "final_spread": -77,
+          "bag_before": 2,
+          "safe_alternative_exists": true,
+          "actual_score": 27,
+          "safe_best_score": 11,
+          "safe_score_sacrifice": 16
+        },
+        {
+          "game_index": 61,
+          "seed_cluster": 20303082,
+          "outcome": "L",
+          "final_spread": -23,
+          "bag_before": 2,
+          "safe_alternative_exists": true,
+          "actual_score": 42,
+          "safe_best_score": 14,
+          "safe_score_sacrifice": 28
+        },
+        {
+          "game_index": 62,
+          "seed_cluster": 20303083,
+          "outcome": "W",
+          "final_spread": 134,
+          "bag_before": 1,
+          "safe_alternative_exists": false,
+          "actual_score": 33,
+          "safe_best_score": null,
+          "safe_score_sacrifice": null
+        }
+      ]
+    }
+  },
+  "paired_public_state_action_divergence": {
+    "bag0": {
+      "identical_public_states": 2,
+      "action_changes": 0,
+      "control_mean_decision_ms": 1054.8084999999999,
+      "treatment_mean_decision_ms": 1416.6075
+    },
+    "bag20+": {
+      "identical_public_states": 149,
+      "action_changes": 47,
+      "control_mean_decision_ms": 1031.2967919463088,
+      "treatment_mean_decision_ms": 1179.5190939597317
+    },
+    "bag7-19": {
+      "identical_public_states": 3,
+      "action_changes": 1,
+      "control_mean_decision_ms": 1189.0006666666666,
+      "treatment_mean_decision_ms": 1188.0153333333335
+    }
+  },
+  "input_freeze_sha256": {
+    "ai-vault-scrabble\\AI_Vault\\experiments\\M1350_main_control_audit.json": "feae6e48a14b686d6deca47cf0f199927ebfe09996afab473d5cb797819c4408",
+    "ai-vault-scrabble\\AI_Vault\\experiments\\M1350_main_control_panel.json": "a94aa08299a88f80bd20431d27d6254b6d256d9378533db083a4e32410153bd0",
+    "ai-vault-scrabble\\AI_Vault\\experiments\\M1350_main_control_turns.jsonl": "2ea1138cd7ea24b2bc7aa93eccdb8929d86172df4591a49e131a9b510c029319",
+    "ai-vault-scrabble\\AI_Vault\\experiments\\M1350_main_treatment_audit.json": "85d61a8cc5d75d69f67de65199c8de163278aab63e6de703f65a1e33dc49b30f",
+    "ai-vault-scrabble\\AI_Vault\\experiments\\M1350_main_treatment_panel.json": "678545c46b49d9196d72b953333404e13f69465f0ceb8f559c247dc53bb8fda8",
+    "ai-vault-scrabble\\AI_Vault\\experiments\\M1350_main_treatment_turns.jsonl": "d7236216c3d25b66fe6371a811e29c8871898f9bdd316fdc46cca1c9ce044c60"
+  },
+  "loaded_extension_sha256": "545b8c7314bb7c83e5032b4e85834566c2c325b4d96fbc39108b7af71a109bf9",
+  "lexicon_sha256": "fe303b9bee29cfe56415913e8c16bdc7c457631297bb1b74d242b16461dd540b"
+}

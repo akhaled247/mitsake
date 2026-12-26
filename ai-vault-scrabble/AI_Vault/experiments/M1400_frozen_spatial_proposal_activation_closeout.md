@@ -1,0 +1,7 @@
+# M1400 closeout ? frozen spatial proposal activation
+
+**Verdict: proposal-feasibility gate passed; no strength claim.** The preregistered 120 fresh local games completed with 2,805 observed own play-to-play transitions. The frozen M1373 actor-win spatial head achieved mean AP 0.07983 (game-cluster 95% CI 0.07661?0.08318), versus premium-square 0.04563 (0.04411?0.04724) and length-matched random 0.03894 (0.03863?0.03926). Paired AP deltas were +0.03420 [0.03043, 0.03806] and +0.04089 [0.03764, 0.04422]. Both lower bounds exceed zero. Top-20 legal-placement coverage was 0.44334 [0.42730, 0.45930], with +0.23697 [0.22691, 0.24703] over premium. Runtime averaged 0.530s/game on the local CPU.
+
+This establishes that the correctly timed frozen spatial signal predicts future occupied squares and intersects the current legal-placement union. It does not show that it ranks legal actions usefully, improves terminal value, or wins games. M1401 should test legal-action ordering on fresh public roots, with fixed static chooser and independent evaluator. No production change.
+
+Reproducible artifacts: `M1400_frozen_spatial_proposal_activation_preregistration.md`, `M1400_frozen_spatial_proposal_activation_results.json`, `M1400_source_freeze.json`, and `training/m1400_frozen_spatial_proposal_screen.py`. The candidate model SHA-256 is `5b6e44851f1f50d03424999c85c7f9a26e39b9ca556edbf78d47998951143f31`.

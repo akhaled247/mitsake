@@ -24,14 +24,18 @@ def _load_lexicon(name: str) -> Lexicon:
     return Lexicon(path.read_text(encoding="utf-8").splitlines(), name=name, path=str(path))
 
 
-def _decide(request: dict, lexicon: Lexicon) -> dict:
+def _decide(request: dict, lexicon: Lexicon, *, decision_cap_ms: float,
+            decision_reserve_ms: float) -> dict:
     gcg = Path(request["gcg"])
     rack = request["rack"]
     view = reconstruct_view(gcg, rack, lexicon, request.get("player", "CustomBot"))
     seed_bytes = hashlib.sha256(gcg.read_bytes() + rack.encode("ascii")).digest()[:8]
     agent = SearchAgent(seed=int.from_bytes(seed_bytes, "little"),
                         candidates=int(request.get("candidates", 6)),
-                        trials=int(request.get("trials", 4)))
+                        trials=int(request.get("trials", 4)),
+                        total_decision_deadline_ms=decision_cap_ms,
+                        search_cooperative_movegen_deadline=True,
+                        search_decision_deadline_reserve_ms=decision_reserve_ms)
     move = agent.choose(view)
     return {"action": _response(move, view.board), "player": view.player,
             "board_tiles": view.board.tile_count(), "elapsed_ms": 0.0}
@@ -43,7 +47,9 @@ class _Handler(socketserver.StreamRequestHandler):
             raw = self.rfile.readline(16 * 1024 * 1024)
             request = json.loads(raw)
             started = time.perf_counter()
-            response = _decide(request, self.server.lexicon)
+            response = _decide(request, self.server.lexicon,
+                               decision_cap_ms=self.server.decision_cap_ms,
+                               decision_reserve_ms=self.server.decision_reserve_ms)
             response["elapsed_ms"] = (time.perf_counter() - started) * 1000.0
         except Exception as exc:
             response = {"error": f"{type(exc).__name__}: {exc}"}
@@ -61,10 +67,13 @@ class _Server(socketserver.ThreadingTCPServer):
     daemon_threads = True
 
     def __init__(self, address: tuple[str, int], lexicon: Lexicon,
-                 trace_path: Path | None = None):
+                 trace_path: Path | None = None, *, decision_cap_ms: float,
+                 decision_reserve_ms: float):
         self.lexicon = lexicon
         self.trace_path = trace_path
         self.trace_lock = threading.Lock()
+        self.decision_cap_ms = decision_cap_ms
+        self.decision_reserve_ms = decision_reserve_ms
         super().__init__(address, _Handler)
 
 
@@ -94,13 +103,19 @@ def main() -> int:
     parser.add_argument("--server-trace", type=Path)
     parser.add_argument("--candidates", type=int, default=6)
     parser.add_argument("--trials", type=int, default=4)
+    parser.add_argument("--decision-cap-ms", type=float, default=2000.0)
+    parser.add_argument("--decision-reserve-ms", type=float, default=20.0)
     args = parser.parse_args()
     try:
         if args.serve:
             if args.host not in {"127.0.0.1", "::1", "localhost"}:
                 raise ValueError("persistent bridge accepts loopback hosts only")
+            if args.decision_cap_ms <= 0 or not 0 <= args.decision_reserve_ms < args.decision_cap_ms:
+                raise ValueError("invalid decision deadline/reserve")
             lexicon = _load_lexicon(args.lexicon)
-            with _Server((args.host, args.port), lexicon, args.server_trace) as server:
+            with _Server((args.host, args.port), lexicon, args.server_trace,
+                         decision_cap_ms=args.decision_cap_ms,
+                         decision_reserve_ms=args.decision_reserve_ms) as server:
                 print(f"READY {args.host}:{args.port}", flush=True)
                 server.serve_forever()
             return 0

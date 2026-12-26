@@ -3843,7 +3843,7 @@ fn evaluate_bounded_peg_endgame_root_candidates_protected_broad_screen(
 }
 
 #[pyfunction]
-#[pyo3(signature = (board, rack_counts, cross_masks, unseen, opponent_rack_size, seed, candidates, trials, reject_score_sacrifice, rng_state, candidate_pool="equity", deadline_ms=None, pair_trial_samples=false, pair_trial_extra_roots=0, equity_lead_floor=None, skip_sole_feasible_guard=false, endgame_aware_eval=false, pre_endgame_aware_eval=false))]
+#[pyo3(signature = (board, rack_counts, cross_masks, unseen, opponent_rack_size, seed, candidates, trials, reject_score_sacrifice, rng_state, candidate_pool="equity", deadline_ms=None, pair_trial_samples=false, pair_trial_extra_roots=0, equity_lead_floor=None, skip_sole_feasible_guard=false, endgame_aware_eval=false, pre_endgame_aware_eval=false, root_score_diff=None, enable_immediate_rackout=false, double_rackout=false))]
 fn search_choose(
     py: Python<'_>,
     board: &[u8],
@@ -3864,6 +3864,9 @@ fn search_choose(
     skip_sole_feasible_guard: bool,
     endgame_aware_eval: bool,
     pre_endgame_aware_eval: bool,
+    root_score_diff: Option<i32>,
+    enable_immediate_rackout: bool,
+    double_rackout: bool,
 ) -> PyResult<(
     Option<(
         i32,
@@ -3878,6 +3881,7 @@ fn search_choose(
     usize,
     Vec<(i32, f64)>,
     Option<usize>,
+    bool,
 )> {
     if candidates == 0 {
         return Err(PyValueError::new_err("candidates must be at least 1"));
@@ -3894,7 +3898,7 @@ fn search_choose(
     let trie = trie_guard
         .as_ref()
         .ok_or_else(|| PyValueError::new_err("call init_trie first"))?;
-    let (play, new_rng, completed_trials, candidate_estimates, selected_index) = search::search_choose_legacy(
+    let (play, new_rng, completed_trials, candidate_estimates, selected_index, immediate_rackout_override) = search::search_choose_legacy(
         py,
         &board_arr,
         &rack,
@@ -3915,6 +3919,9 @@ fn search_choose(
         skip_sole_feasible_guard,
         endgame_aware_eval,
         pre_endgame_aware_eval,
+        root_score_diff,
+        enable_immediate_rackout,
+        double_rackout,
     )?;
     Ok((
         play.map(|p| scored_to_tuple(&p)),
@@ -3922,6 +3929,7 @@ fn search_choose(
         completed_trials,
         candidate_estimates,
         selected_index,
+        immediate_rackout_override,
     ))
 }
 

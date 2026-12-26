@@ -1587,19 +1587,33 @@ pub fn search_choose_legacy(
     skip_sole_feasible_guard: bool,
     endgame_aware_eval: bool,
     pre_endgame_aware_eval: bool,
+    root_score_diff: Option<i32>,
+    enable_immediate_rackout: bool,
+    double_rackout: bool,
 ) -> PyResult<(
     Option<ScoredPlacement>,
     Py<PyAny>,
     usize,
     Vec<(i32, f64)>,
     Option<usize>,
+    bool,
 )> {
     let started = Instant::now();
     let all = generate_plays_all(board, rack_counts, cross_masks, trie);
     if all.plays.is_empty() {
-        return Ok((None, rng_state, 0, Vec::new(), None));
+        return Ok((None, rng_state, 0, Vec::new(), None, false));
     }
     let unseen_total: usize = unseen.iter().map(|(_, count)| *count as usize).sum();
+    let immediate_rackout = immediate_winning_rackout(
+        &all.plays,
+        rack_counts,
+        unseen_total,
+        opponent_rack_size,
+        root_score_diff,
+        enable_immediate_rackout,
+        double_rackout,
+        unseen,
+    );
     let bag_before = unseen_total.saturating_sub(opponent_rack_size);
     let endgame_active =
         endgame_aware_eval && opponent_rack_size > 0 && unseen_total == opponent_rack_size;
@@ -1644,6 +1658,10 @@ pub fn search_choose_legacy(
         ));
     }
 
+    if let Some(play) = immediate_rackout {
+        return Ok((Some(play), rng_state, 0, Vec::new(), None, true));
+    }
+
     if skip_sole_feasible_guard
         && !endgame_active
         && !pre_endgame_active
@@ -1661,7 +1679,7 @@ pub fn search_choose_legacy(
             let (_, next_rng) = sample_opponent(py, unseen, opponent_rack_size, rng.bind(py))?;
             rng = next_rng;
         }
-        return Ok((Some(equity_top), rng, 0, Vec::new(), Some(0)));
+        return Ok((Some(equity_top), rng, 0, Vec::new(), Some(0), false));
     }
 
     let mut best = equity_top.clone();
@@ -1732,7 +1750,7 @@ pub fn search_choose_legacy(
         }
 
         if interrupted || root_rows.len() != ranked.len() {
-            return Ok((Some(equity_top), rng, completed_trials, Vec::new(), Some(0)));
+            return Ok((Some(equity_top), rng, completed_trials, Vec::new(), Some(0), false));
         }
 
         let mut order: Vec<usize> = (0..root_rows.len()).collect();
@@ -1760,7 +1778,7 @@ pub fn search_choose_legacy(
             }
         }
         if interrupted {
-            return Ok((Some(equity_top), rng, completed_trials, Vec::new(), Some(0)));
+            return Ok((Some(equity_top), rng, completed_trials, Vec::new(), Some(0), false));
         }
 
         let candidate_estimates: Vec<(i32, f64)> = root_rows
@@ -1802,6 +1820,7 @@ pub fn search_choose_legacy(
             completed_trials,
             candidate_estimates,
             selected_index,
+            false,
         ));
     }
 
@@ -1908,7 +1927,130 @@ pub fn search_choose_legacy(
         completed_trials,
         candidate_estimates,
         selected_index,
+        false,
     ))
+}
+
+fn immediate_winning_rackout(
+    plays: &[ScoredPlacement],
+    rack_counts: &[i32; 27],
+    unseen_total: usize,
+    opponent_rack_size: usize,
+    root_score_diff: Option<i32>,
+    enable_immediate_rackout: bool,
+    double_rackout: bool,
+    unseen: &[(String, u32)],
+) -> Option<ScoredPlacement> {
+    if !enable_immediate_rackout || !double_rackout || opponent_rack_size == 0 || unseen_total != opponent_rack_size {
+        return None;
+    }
+    let root_score_diff = root_score_diff?;
+    let rack_size: usize = rack_counts.iter().map(|count| (*count).max(0) as usize).sum();
+    best_winning_rackout(
+        plays,
+        rack_size,
+        root_score_diff,
+        opponent_face_value_from_unseen(unseen),
+    )
+}
+
+fn best_winning_rackout(
+    plays: &[ScoredPlacement],
+    rack_size: usize,
+    root_score_diff: i32,
+    opponent_face: f64,
+) -> Option<ScoredPlacement> {
+    if rack_size == 0 {
+        return None;
+    }
+    let mut best: Option<&ScoredPlacement> = None;
+    for play in plays {
+        if play.placements.len() != rack_size
+            || root_score_diff as f64 + play.score as f64 + 2.0 * opponent_face <= 0.0
+        {
+            continue;
+        }
+        if best.map_or(true, |incumbent| play.score > incumbent.score) {
+            best = Some(play);
+        }
+    }
+    best.cloned()
+}
+
+#[cfg(test)]
+mod immediate_rackout_tests {
+    use super::*;
+
+    fn play(score: i32, placements: usize) -> ScoredPlacement {
+        ScoredPlacement {
+            score,
+            main_word: String::new(),
+            words: Vec::new(),
+            row: 0,
+            col: 0,
+            horizontal: true,
+            placements: (0..placements).map(|i| (0, i, 0, false)).collect(),
+        }
+    }
+
+    #[test]
+    fn selects_highest_scoring_strict_winning_full_rack_play() {
+        let plays = vec![play(19, 2), play(15, 1), play(21, 2), play(18, 2)];
+        let chosen = best_winning_rackout(&plays, 2, -30, 6.0).expect("winning rackout");
+        assert_eq!(chosen.score, 21);
+    }
+
+    #[test]
+    fn rejects_losing_rackouts_and_non_rackouts() {
+        let plays = vec![play(15, 1), play(17, 2), play(18, 2)];
+        assert!(best_winning_rackout(&plays, 2, -31, 6.0).is_none());
+    }
+
+    #[test]
+    fn rejects_exact_draw_when_no_winning_rackout_exists() {
+        let plays = vec![play(18, 2), play(17, 2), play(18, 1)];
+        assert!(best_winning_rackout(&plays, 2, -30, 6.0).is_none());
+    }
+
+    #[test]
+    fn override_requires_bag_empty_known_margin_and_double_mode() {
+        let plays = vec![play(20, 2)];
+        let mut rack_counts = [0; 27];
+        rack_counts[0] = 2;
+        let unseen = vec![("A".to_string(), 2)];
+        assert!(immediate_winning_rackout(
+            &plays, &rack_counts, 3, 2, Some(-30), true, true, &unseen
+        )
+        .is_none());
+        assert!(immediate_winning_rackout(
+            &plays, &rack_counts, 2, 2, Some(-30), true, false, &unseen
+        )
+        .is_none());
+        assert!(immediate_winning_rackout(
+            &plays, &rack_counts, 2, 2, Some(-30), false, true, &unseen
+        )
+        .is_none());
+        assert!(immediate_winning_rackout(
+            &plays, &rack_counts, 2, 2, None, true, true, &unseen
+        )
+        .is_none());
+        assert!(immediate_winning_rackout(
+            &plays, &rack_counts, 2, 2, Some(-20), true, true, &unseen
+        )
+        .is_some());
+    }
+
+    #[test]
+    fn opponent_face_value_counts_letters_but_not_blanks() {
+        let unseen = vec![("Q".to_string(), 1), ("?".to_string(), 1)];
+        assert_eq!(opponent_face_value_from_unseen(&unseen), 10.0);
+    }
+
+    #[test]
+    fn empty_own_rack_cannot_trigger_override() {
+        let plays = vec![play(50, 0)];
+        assert!(best_winning_rackout(&plays, 0, -1, 10.0).is_none());
+    }
 }
 
 /// Select the highest-estimate root that meets static rank one's score floor.
@@ -8643,7 +8785,7 @@ pub fn search_choose_depth2(
             let top_eq = crate::evaluate::equity(board, rack_counts, &ranked[0]);
             let second_eq = crate::evaluate::equity(board, rack_counts, &ranked[1]);
             if top_eq - second_eq > gap_max {
-                let (play, new_rng, _, _, _) = search_choose_legacy(
+                let (play, new_rng, _, _, _, _) = search_choose_legacy(
                     py,
                     board,
                     rack_counts,
@@ -8662,6 +8804,9 @@ pub fn search_choose_depth2(
                     0,
                     None,
                     false,
+                    false,
+                    false,
+                    None,
                     false,
                     false,
                 )?;

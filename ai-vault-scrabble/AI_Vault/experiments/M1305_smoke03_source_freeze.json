@@ -1,0 +1,27 @@
+{
+  "experiment": "M1305",
+  "stage": "pre_terminal_evaluation",
+  "inputs_sha256": {
+    "views": "ba07baaa31c7a98480f91f4ef44ac4e9a002ed95c9213cde57136c32cb230ae5",
+    "runner": "c07ce50614fe4eaa02e69cb2326581766beda1e6dfc3ae30960d72f75af56b0a",
+    "rollout": "9d853e4a93ee7f086a5f6ae2cff2baee154eebbea5ac102a84fb5111fae0abcf",
+    "policy_helper": "1f6ffe8e98627252dc79c21fbe392e5e0b86bdaafb0685103dd7f0962c75cccd",
+    "agents": "997b2ed75e8ae4fc13a6be603782d0b0d562efdad841f1b1dda3b6aab95a7ee5",
+    "evaluation": "a43993c80ebe04652993b3ee33555066c2f0a1d1f82bd2945f9de5670f0795a4",
+    "native_extension": "a5283e8709f9ffe284064875cfbc15e05b993c343015f29c3bec8d51a2d43113",
+    "lexicon": "fe303b9bee29cfe56415913e8c16bdc7c457631297bb1b74d242b16461dd540b",
+    "klv2": "c9526d6e2e4bd7735e9542dc257a337064ee776048c81773625c4bbfb18cb02a",
+    "pip_freeze": "78eff55dbadd2df0be8a6b6f9d8076118673c13e1b3beb5c1665639fea31e7d2"
+  },
+  "policy": {
+    "late_bag_min": 8,
+    "late_bag_max": 14,
+    "bonus": 0.5,
+    "root_pool": 6,
+    "worlds_per_view": 8,
+    "continuations": [
+      "max_score",
+      "depth1_search"
+    ]
+  }
+}

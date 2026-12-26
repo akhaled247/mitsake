@@ -1,0 +1,9 @@
+# M1306 current rollout marginal-value preflight: closeout
+
+**STAGE A ACTION GATE FAILED; NO MACONDO PANEL.** Across 12 fresh distinct-seed current-policy public play states (bag 15–60), production 6×4 completed 24 simulations per call and the opt-in native static ablation completed zero. Static rank-one identity matched the exact production candidate-order function on all 12 states. The two actions differed only **1/12** times; Stage A required at least 3/12 before invoking any official seeds. Mean decision time was **79.9 ms** for rollout and **9.8 ms** for static root generation/selection. Thus the ablation is about 8.2× faster on this small development sample, but it supplies no competitive W/D evidence.
+
+The first attempt stopped because a separate top-K utility has different stable tie ordering; amendment 01 switched identity verification to the shared `rank_search_candidates` function. The second stopped after detecting repeated states from one seed; amendment 02 fixed the per-seed stop and used a fresh range. The final 12-root preflight passed its mechanics but failed the prospectively registered action-divergence threshold. The summary's `PREFLIGHT_PASS` label means implementation/contract pass only; it does not mean the Stage A advance gate passed. No official seed was reserved or invoked, and no M1295 outcome or M1297 heldout data was used.
+
+**Decision:** remove the unused opt-in ablation from production source after this measurement. It failed to show enough root influence to justify a direct game panel under the registered rule. Next inspect M1307's rack-local KLV memoization opportunity: repeated subrack leaves share the same leave lookup, and native top-K is the measured local hot path. First count unique subracks and lookup cost; implement only if repeats are substantial and preserve exact ordering/value bits.
+
+Evidence: `M1306_static_root_action_preflight.json`, `_views.json`, protocol amendments 01–02, and this closeout.

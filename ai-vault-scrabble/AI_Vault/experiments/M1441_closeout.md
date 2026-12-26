@@ -1,0 +1,7 @@
+# M1441 closeout — real tile flow to exact bag-empty value
+
+**Stopped after seedless smoke; no main screen or strength inference.** The two preregistered smoke roots used 8 shared physical worlds each. All 32 branches reached terminal or the bag-empty exact boundary. The 250 ms solver completed only 6/16 paired action values (37.5%); the other 10 pairs remained unknown. Every completed pair was W/D/L 1.0 for both actions, with zero roots showing a resolved category difference. The conservative all-pair candidate-minus-baseline MP bounds are [-0.625,+0.625].
+
+The screen required 48/96 complete main pairs and at least three roots with a resolved action difference to justify further work. The small smoke cannot formally evaluate those main gates, but it provides a cheap falsification signal: below-half exact paired coverage, no category separation, and roughly 342 CPU seconds for 16 pairs because each branch must play through real tile flow before proof. We stopped before spending the estimated several tens of minutes on the 12-root main. No criterion was changed and no main outcomes were inspected.
+
+An initial runner smoke exposed the solver's side-to-move contract; amendment 01 records the correction and leaves all thresholds unchanged. The corrected smoke is preserved in `M1441_smoke.json` and `M1441_progress.jsonl`; source/native hashes are in `M1441_source_freeze.json`. No production source, native build, match seed, or default changed.

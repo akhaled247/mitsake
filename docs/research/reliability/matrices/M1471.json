@@ -1,0 +1,77 @@
+{
+  "schema": "mitsake-requirements-to-test-matrix/v1",
+  "experiment_id": "M1471",
+  "revision": "M1471-freeze-ffc84b5da1ff47f2188e7b2bf3600561d06360158167174b209355752ee774da",
+  "risk_tier": 2,
+  "spec_reference": "ai-vault-scrabble/AI_Vault/experiments/M1471_full_depth2_macondo_screen_preregistration.md",
+  "requirements": [
+    {
+      "id": "R1",
+      "requirement": "Full depth-2 candidate differs from champion only by rollout_depth 2 with inner cap 1800ms, same 6 candidates x 4 trials and defaults.",
+      "expected_behavior": "Control 6x4 depth1 cap2500; candidate 6x4 depth2 cap1800; both legacy utility/max_score reply/paired off/canonical off.",
+      "invariant": "Only search horizon/cap changes.",
+      "failure_mode": "Wrong arm config/default leak.",
+      "implementation_location": "mitsake/scripts/m1471_panel_tools.py; mitsake/scripts/ex043_macondo_panel.py",
+      "test_or_verification": "m1471_panel_tools.py verify; audit main control/candidate 20304270 20; M1471_development_preflight.json",
+      "expected_result": "freeze verified; both audits integrity_pass; clocks Search max 1008.091/1666.383ms zero >2000; Macondo max 2010.504/2003.522ms; preflight 12/60 changes.",
+      "acceptance_criterion": "All audits pass and frozen source verified.",
+      "error_and_boundary_cases": [
+        "wrong depth/cap",
+        "clock >2100ms",
+        "freeze mismatch"
+      ],
+      "certification": {
+        "command": "m1471_panel_tools.py check-ledger/freeze/verify/audit/analyze/consume-main; m1471_depth2_preflight.py",
+        "artifact": "ai-vault-scrabble/AI_Vault/experiments/M1471_results.md; M1471_summary.json; M1471_development_preflight.json; audits; source freeze",
+        "result": "preflight 12/60 action changes, candidate max 827.0ms zero >2000ms; both 40-game audits integrity_pass; freeze verified; screen gate false; seeds CONSUMED",
+        "revision": "M1471-freeze-ffc84b5da1ff47f2188e7b2bf3600561d06360158167174b209355752ee774da",
+        "exit_code": 0,
+        "status": "certified"
+      }
+    },
+    {
+      "id": "R2",
+      "requirement": "Preregistered screen gate and reporting honored without post-hoc change.",
+      "expected_behavior": "20 clusters/40 games arm; gate delta MP>=+0.02 and spread>0; report CIs, clocks, action diffs.",
+      "invariant": "No retune/default change.",
+      "failure_mode": "Post-hoc criterion change or adoption.",
+      "implementation_location": "m1471_panel_tools.py analyze; M1471 prereg",
+      "test_or_verification": "M1471_summary.json; M1471_results.md",
+      "expected_result": "control 18-0-22 vs candidate 16-0-24; delta MP -0.05 CI [-0.175,0.1]; spread -15.575 CI [-37.8,7.425]; advance_screen=false.",
+      "acceptance_criterion": "Summary integrity PASS; gate false.",
+      "error_and_boundary_cases": [
+        "negative screen"
+      ],
+      "certification": {
+        "command": "m1471_panel_tools.py check-ledger/freeze/verify/audit/analyze/consume-main; m1471_depth2_preflight.py",
+        "artifact": "ai-vault-scrabble/AI_Vault/experiments/M1471_results.md; M1471_summary.json; M1471_development_preflight.json; audits; source freeze",
+        "result": "preflight 12/60 action changes, candidate max 827.0ms zero >2000ms; both 40-game audits integrity_pass; freeze verified; screen gate false; seeds CONSUMED",
+        "revision": "M1471-freeze-ffc84b5da1ff47f2188e7b2bf3600561d06360158167174b209355752ee774da",
+        "exit_code": 0,
+        "status": "certified"
+      }
+    },
+    {
+      "id": "R3",
+      "requirement": "Seed lifecycle preserved.",
+      "expected_behavior": "Main 20304270-20304289 CONSUMED after both arms/audits/summary; smoke 20304290 retired.",
+      "invariant": "No seed reuse; audited inputs hash-verified.",
+      "failure_mode": "Seed status inconsistency.",
+      "implementation_location": "docs/plan/benchmark-seeds.md; m1471_panel_tools.py",
+      "test_or_verification": "ledger rows; consume-main",
+      "expected_result": "main CONSUMED; smoke INVOKED_RETIRED.",
+      "acceptance_criterion": "Ledger verified.",
+      "error_and_boundary_cases": [
+        "failed arm stays INVOKED_RETIRED"
+      ],
+      "certification": {
+        "command": "m1471_panel_tools.py check-ledger/freeze/verify/audit/analyze/consume-main; m1471_depth2_preflight.py",
+        "artifact": "ai-vault-scrabble/AI_Vault/experiments/M1471_results.md; M1471_summary.json; M1471_development_preflight.json; audits; source freeze",
+        "result": "preflight 12/60 action changes, candidate max 827.0ms zero >2000ms; both 40-game audits integrity_pass; freeze verified; screen gate false; seeds CONSUMED",
+        "revision": "M1471-freeze-ffc84b5da1ff47f2188e7b2bf3600561d06360158167174b209355752ee774da",
+        "exit_code": 0,
+        "status": "certified"
+      }
+    }
+  ]
+}

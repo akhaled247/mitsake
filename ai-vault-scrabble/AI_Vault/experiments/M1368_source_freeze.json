@@ -1,0 +1,77 @@
+﻿{
+    "stage":  "PREFLIGHT_SOURCE_ASSET_FREEZE",
+    "simming_stop_cap_ms":  2000,
+    "files":  [
+                  {
+                      "path":  "mitsake/scripts/m1194_macondo_persistent_bridge.py",
+                      "sha256":  "a0d0d881494530f7105729516b581700a21947c1d2576f4536d587763bb6fa5d",
+                      "bytes":  6420
+                  },
+                  {
+                      "path":  "mitsake/.venv/Lib/site-packages/scrabble_native/scrabble_native.cp315-win_amd64.pyd",
+                      "sha256":  "8c7a5017bd9ff6828d73cd1536e7b6715fcce71096e91f88f43a8f3b4adc2c34",
+                      "bytes":  3224576
+                  },
+                  {
+                      "path":  "ai-vault-scrabble/AI_Vault/experiments/M1368_simming_v108_panel/main.go",
+                      "sha256":  "1ba6d6da1d107994df5cbe21f3f24d12e1d27af0d9ff632e50a699cb8dbe9d2a",
+                      "bytes":  6524
+                  },
+                  {
+                      "path":  "ai-vault-scrabble/AI_Vault/experiments/M1368_simming_v108_panel/go.mod",
+                      "sha256":  "1e8c5a15a2be0bd4a9cdad488df0e4d0da571a658a069cb1594559d8def7d8c3",
+                      "bytes":  1192
+                  },
+                  {
+                      "path":  "ai-vault-scrabble/AI_Vault/experiments/M1368_simming_v108_panel/go.sum",
+                      "sha256":  "6b65a8824af2d6fa63c10ebdf7fdd149f306b1261d4dba4a5c3d87b689b850de",
+                      "bytes":  4156
+                  },
+                  {
+                      "path":  ".tools/macondo-v1.0.8/unpacked/macondo-zig.exe",
+                      "sha256":  "3bd4846d97021063702eb89135e17825afddbf712d29bd9d8c8f3943decf4b28",
+                      "bytes":  3620352
+                  },
+                  {
+                      "path":  ".tools/macondo-v1.0.8/unpacked/data/lexica/NWL23.wmp",
+                      "sha256":  "214a46d74fb6540fec309c4181b14ebd8f1c019cec76d7373d3c412cb08fc187",
+                      "bytes":  128361169
+                  },
+                  {
+                      "path":  ".tools/macondo-v1.0.8/unpacked/data/lexica/gaddag/NWL23.kwg",
+                      "sha256":  "950492fe8d4c75ad5e595c756d10c5ec671a711fe5b21a5dd05eef63b21d688f",
+                      "bytes":  4918448
+                  },
+                  {
+                      "path":  ".tools/macondo-v1.0.8/unpacked/data/letterdistributions/english",
+                      "sha256":  "7e32b6d3bcb390417367944161ec3b454e4b18d5a5f10019b28604aa47ea32e6",
+                      "bytes":  244
+                  },
+                  {
+                      "path":  ".tools/macondo-v1.0.8/unpacked/data/strategy/default/preendgame.json",
+                      "sha256":  "28305c219ddaf380e496cfa458c2accc87ccce44938b795bf6d31bffacabd676",
+                      "bytes":  82
+                  },
+                  {
+                      "path":  ".tools/macondo-v1.0.8/unpacked/data/strategy/default/winpct.csv",
+                      "sha256":  "470a9c67074954ec97005d797f60b5b412f2a6016c8ecf124597d12d1289f10e",
+                      "bytes":  507600
+                  },
+                  {
+                      "path":  ".tools/macondo-v1.0.8/unpacked/data/strategy/default/models/macondo-tf/1/model.onnx",
+                      "sha256":  "14e9dc41f2f5a245409d8e222569747d5b9db0f7a1dd329b3dfd423aa56cee52",
+                      "bytes":  38548945
+                  }
+              ],
+    "runner":  "automatic.GameRunner",
+    "decision_cap_ms":  2000,
+    "experiment":  "M1368",
+    "simming_play_cap":  10000,
+    "macondo_module":  "github.com/domino14/macondo v1.0.8",
+    "bot":  "SIMMING_BOT",
+    "cooperative_movegen_deadline":  true,
+    "mitsake_candidates":  6,
+    "mitsake_workers":  1,
+    "decision_reserve_ms":  20,
+    "mitsake_trials":  4
+}

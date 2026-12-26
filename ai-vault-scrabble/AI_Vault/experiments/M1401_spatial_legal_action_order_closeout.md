@@ -1,0 +1,7 @@
+# M1401 closeout ? spatial legal-action order
+
+**Stopped after isolated smoke; the registered 120-game cohort was not invoked.** The first M1401 invocation used seeds 14010001?14010120 and reached its metric aggregation, then raised a transition-count bookkeeping error before writing results or emitting metrics. That seed block is retired. The counter was fixed and checked on three separate smoke seeds (14019001?14019003; 69 transitions).
+
+In the smoke, using summed frozen per-square win probabilities to rank each legal play gave mean reciprocal rank 0.197 versus 0.758 for static equity (paired difference ?0.561); top-8 hit rates were 0.294 versus 1.000. These are descriptive debugging results from only three game clusters, not a formal estimate. The static policy itself generated the observed actions from its own top-2/4/8 pool, so this behavior target structurally favors static rank. The evidence says this fixed additive head score is not a promising direct replacement for static move ranking; it does not invalidate M1400's square-level predictive signal or test proposal support as a secondary source.
+
+No engine/default change. The corrected registered cohort (14020001?14020120) was not started. M1401 smoke artifact: `M1401_smoke_results.json`; frozen source: `M1401_spatial_legal_action_order.py`; preregistration and seed retirement note: `M1401_spatial_legal_action_order_preregistration.md`.

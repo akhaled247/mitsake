@@ -6,7 +6,7 @@ import pytest
 
 from scrabble_engine.agents import SearchAgent
 from scrabble_engine.board import Board
-from scrabble_engine.game import ENDGAME_DOUBLE, PublicView
+from scrabble_engine.game import ENDGAME_DOUBLE, Game, PublicView
 from scrabble_engine.lexicon import Lexicon
 from scrabble_engine.tiles import Tile
 from collections import Counter
@@ -51,6 +51,59 @@ def test_search_matches_python_opening(monkeypatch):
     monkeypatch.setenv("SCRABBLE_ENGINE", "rust")
     rust_move = _agent().choose(view)
     assert py_move.placement_key() == rust_move.placement_key()
+
+
+@pytest.mark.parametrize("engine", ["rust", "python"])
+@pytest.mark.parametrize(
+    ("opponent_score", "expected_override", "expected_spread"),
+    [(150, True, 12), (162, False, 0)],
+)
+def test_immediate_winning_rackout_override_matches_terminal_game_score(
+    monkeypatch, engine, opponent_score, expected_override, expected_spread
+):
+    lexicon = Lexicon(["RETINAS"])
+    board = Board()
+    rack = [Tile(letter) for letter in "RETINAS"]
+    opponent_rack = [Tile(letter) for letter in "QJXVVWZ"]
+    view = PublicView(
+        board=board,
+        rack=tuple(rack),
+        unseen=Counter(tile.letter for tile in opponent_rack),
+        opponent_rack_size=len(opponent_rack),
+        bag_count=0,
+        scores=(0, opponent_score),
+        player=0,
+        lexicon=lexicon,
+        endgame_mode=ENDGAME_DOUBLE,
+        consecutive_zeros=0,
+    )
+    monkeypatch.setenv("SCRABBLE_ENGINE", engine)
+    agent = SearchAgent(
+        seed=21,
+        candidates=1,
+        trials=1,
+        exact_endgame=False,
+        immediate_rackout_override=True,
+    )
+    rng_before = agent.rng.getstate()
+    move = agent.choose(view)
+    assert move is not None and move.kind == "play"
+    assert len(move.placements) == len(rack)
+    assert agent.last_stats is not None
+    assert agent.last_stats.immediate_rackout_override is expected_override
+    if expected_override:
+        assert agent.rng.getstate() == rng_before
+
+    game = Game(lexicon, seed=21, endgame_mode=ENDGAME_DOUBLE)
+    game.board = board
+    game.racks = [list(rack), list(opponent_rack)]
+    game.bag = []
+    game.scores = [0, opponent_score]
+    game.turn = 0
+    game._play(move)
+    assert game.over is True
+    assert game.end_reason == "playout"
+    assert game.scores[0] - game.scores[1] == expected_spread
 
 
 def test_native_search_exposes_complete_per_root_means_without_changing_choice(monkeypatch):

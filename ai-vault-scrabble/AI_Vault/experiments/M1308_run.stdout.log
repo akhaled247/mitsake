@@ -1,0 +1,56 @@
+{
+  "experiment": "M1308",
+  "status": "COMPLETE_TERMINAL_ACTION_LENGTH_PILOT",
+  "roots": 8,
+  "worlds_per_root": 12,
+  "root_pairs": 192,
+  "continuations": [
+    "max_score",
+    "depth1_search"
+  ],
+  "stable_nonzero_sign_clusters": 5,
+  "advance_screen_passed": false,
+  "by_policy": {
+    "max_score": {
+      "mean_delta_wdl": -0.0625,
+      "delta_wdl_ci95": [
+        -0.20833333333333334,
+        0.046875
+      ],
+      "positive_clusters": 3,
+      "negative_clusters": 3,
+      "zero_clusters": 2,
+      "mean_absolute_cluster_effect": 0.125,
+      "mean_delta_spread": -9.0625,
+      "delta_spread_ci95": [
+        -21.802083333333336,
+        3.9375
+      ]
+    },
+    "depth1_search": {
+      "mean_delta_wdl": 0.015624999999999997,
+      "delta_wdl_ci95": [
+        -0.10416666666666667,
+        0.140625
+      ],
+      "positive_clusters": 3,
+      "negative_clusters": 4,
+      "zero_clusters": 1,
+      "mean_absolute_cluster_effect": 0.15104166666666666,
+      "mean_delta_spread": 2.697916666666666,
+      "delta_spread_ci95": [
+        -10.260416666666668,
+        14.427083333333332
+      ]
+    }
+  },
+  "collection_seconds": 13.328612599987537,
+  "rollout_seconds": 300.79380379989743,
+  "integrity": "PASS",
+  "replay_checks": 384,
+  "deterministic_repeat": "PASS",
+  "strength_claim": false,
+  "views_sha256": "ae2320e8fe58bc64fe4ee49bf2796803f1688cf45d3fbc9f7a762dcb0e48f93d",
+  "progress_sha256": "0d88c1c76e300c2381387107bd54a895ab6eed5827b8463ed78d8d55ec653556",
+  "source_freeze_sha256": "761529f8b9f251ddac9929650b414a96a439eb382d41dd5d449792c7b9f9ee0b"
+}

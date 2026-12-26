@@ -1,0 +1,63 @@
+{
+  "experiment": "M1382",
+  "stage": "terminal_complete",
+  "roots": 96,
+  "paired_worlds": 384,
+  "mp_delta_depth2_minus_depth1": {
+    "mean_per_root": 0.015625,
+    "cluster_bootstrap_ci95": [
+      -0.0078125,
+      0.041666666666666664
+    ],
+    "roots_positive": 8,
+    "roots_negative": 4
+  },
+  "spread_delta_depth2_minus_depth1": {
+    "mean_per_root": 3.0598958333333335,
+    "cluster_bootstrap_ci95": [
+      -0.5546875,
+      6.981770833333333
+    ]
+  },
+  "policy_wdl": {
+    "current_d1": {
+      "W": 220,
+      "D": 1,
+      "L": 163
+    },
+    "d2_spread": {
+      "W": 226,
+      "D": 1,
+      "L": 157
+    }
+  },
+  "policy_mean_spread": {
+    "current_d1": 14.2890625,
+    "d2_spread": 17.348958333333332
+  },
+  "action_changes": 29,
+  "latency": {
+    "current_d1": {
+      "p50_ms": 54.737849999999995,
+      "p95_ms": 225.16095,
+      "max_ms": 692.1785,
+      "mean_ms": 87.54046666666666,
+      "projected_12_307_decisions_ms": 1077.3605232666666
+    },
+    "d2_spread": {
+      "p50_ms": 114.0069,
+      "p95_ms": 639.170725,
+      "max_ms": 898.9224,
+      "mean_ms": 208.843790625,
+      "projected_12_307_decisions_ms": 2570.2405312218752
+    }
+  },
+  "projected_game_total_chooser_ms": {
+    "current_d1": 1077.3605232666666,
+    "d2_spread": 2570.2405312218752
+  },
+  "bootstrap_seed": 138240001,
+  "decision_gate_passed": false,
+  "preregistration_sha256": "12e9c7a373dc488d7d53b18d5b342faf006375607a5f8844a2c9da4695e46e92",
+  "source_turns_sha256": "c181dbfd736458bf6eb6cf67ebbd384f90fc161390d9f15104685cb9e1de101c"
+}

@@ -24,6 +24,11 @@ def test_search_agent_rejects_zero_candidate_support():
         SearchAgent(candidates=0)
 
 
+def test_immediate_rackout_override_is_opt_in():
+    assert SearchAgent().immediate_rackout_override is False
+    assert SearchAgent(immediate_rackout_override=True).immediate_rackout_override is True
+
+
 def test_search_agent_cached_equity_rank_flag_defaults_on_and_is_configurable():
     assert SearchAgent().search_cached_equity_rank_keys is True
     assert SearchAgent(search_cached_equity_rank_keys=False).search_cached_equity_rank_keys is False

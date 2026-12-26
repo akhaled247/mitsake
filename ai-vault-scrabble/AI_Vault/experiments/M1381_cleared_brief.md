@@ -1,0 +1,7 @@
+﻿Mitsake strength cycle input (cleared aggregate facts only)
+
+Current serious-opponent result: 462 games vs pinned Macondo Zig v1.0.8 SIU go auto at 2,000 ms actor clocks; W-D-L 228-0-234, mean paired match points 0.4935 (95% CI [0.4481, 0.5411]), mean spread +14.251. One worker each. Mean Mitsake search time about 0.934 s/game. This narrowly losing panel is the latest independent WDL evidence.
+
+M1380 trained a fixed 90-feature antisymmetric linear gate on 1,344 direct terminal action pairs. On 1,344 fresh roots it changed 370 actions but improved only +0.00446 match points/root (95% CI [-0.01079,+0.02009]); registered +0.02 and positive-lower-CI criteria failed. The ungated alternate teacher was +0.01190. Reject the gate. A previous production depth1 rollout screen changed 6/32 actions and stopped before outcome evaluation. Increasing a per-decision cap in another screen changed 2/20 actions. No champion source/default changed.
+
+Recommend one highest-value, materially distinct engineering research route to improve actual W/D/L against serious opponents. Use a mechanism, cheapest falsification test and credible follow-up comparison. Prefer diagnosing a causal decision weakness from public competitive states and improving win conversion. Avoid another direct teacher-gate fit, generic rollout multiplier, or closed exact-endgame route. Keep local CPU practicality, fair 2 s clocks, existing adoption gates, fresh seeds, and independent confirmation. Do not assume that a proxy improvement predicts matches.

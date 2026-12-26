@@ -1,0 +1,39 @@
+{
+  "experiment": "M1309",
+  "stage": "pre_terminal_worlds",
+  "inputs_sha256": {
+    "views": "c456959acdc9be4831a6034cb93c9934bd35e401ff48808eafc32d29c80e19f1",
+    "runner": "fe851457aea5ba251c8a07f6e1aaa8b7bea1bf29d8fe33dee0b37e5afe15341f",
+    "agents": "997b2ed75e8ae4fc13a6be603782d0b0d562efdad841f1b1dda3b6aab95a7ee5",
+    "native_extension": "24f40332c0abedda3ace95b9ebeaadc44ae72f22065ddd31ee9266af4690d2bf",
+    "lexicon": "fe303b9bee29cfe56415913e8c16bdc7c457631297bb1b74d242b16461dd540b",
+    "klv2": "c9526d6e2e4bd7735e9542dc257a337064ee776048c81773625c4bbfb18cb02a",
+    "rollout": "9d853e4a93ee7f086a5f6ae2cff2baee154eebbea5ac102a84fb5111fae0abcf",
+    "helper": "1f6ffe8e98627252dc79c21fbe392e5e0b86bdaafb0685103dd7f0962c75cccd"
+  },
+  "protocol": {
+    "roots": 8,
+    "search_replicates": 8,
+    "worlds": 8,
+    "discovery_worlds": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "heldout_worlds": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "continuations": [
+      "max_score",
+      "depth1_search"
+    ],
+    "bag_range": [
+      15,
+      60
+    ]
+  }
+}

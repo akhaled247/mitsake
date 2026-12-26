@@ -1,0 +1,105 @@
+{
+  "schema": "mitsake-discovery-triggers-v1",
+  "triggered": true,
+  "highest_severity": "high",
+  "triggers": [
+    {
+      "id": "no_accepted_in_window",
+      "severity": "high",
+      "evidence": "0 accepted in last 10 evaluated records (M1416..M1471)",
+      "recommendation": "At the next safe boundary, run a bounded strategic reconsideration: challenge the dominant representation/assumptions and consider a distinct family."
+    },
+    {
+      "id": "consecutive_no_advance",
+      "severity": "high",
+      "evidence": "5 consecutive no-advance evaluated outcomes: M1460, M1463, M1468, M1469, M1471",
+      "recommendation": "Avoid another routine variant in the same family before a strategic check."
+    },
+    {
+      "id": "repeated_screen_confirmation_failure",
+      "severity": "high",
+      "evidence": "2 screen-pass -> confirmation-failure pairs: M1417->M1418 (candidate_width), M1451->M1460 (opponent_leave)",
+      "recommendation": "Treat screen-level proxy/decision signals in these directions as non-predictive until a distinct mechanism or representation is proposed."
+    },
+    {
+      "id": "repeated_closed_directions",
+      "severity": "medium",
+      "evidence": "candidate_width: M1418, M1419; depth2_search: M1469, M1471",
+      "recommendation": "Do not retune these directions on the same cohort; reopen only with a genuinely different mechanism, representation, or fresh development evidence."
+    },
+    {
+      "id": "diagnostic_or_invalid_drift",
+      "severity": "low",
+      "evidence": "2/8 recent records were diagnostic, aborted, or inconclusive (M1461, M1464)",
+      "recommendation": "Convert diagnostics into a decisive falsification test or a distinct hypothesis; avoid accumulating proxy-only diagnostics."
+    }
+  ],
+  "window_evaluated": 10,
+  "evaluated_total": 12,
+  "records_total": 15,
+  "direction_summary": {
+    "candidate_width": {
+      "total": 3,
+      "no_advance": 2,
+      "pending": 1,
+      "accepted": 0,
+      "ids": [
+        "M1417",
+        "M1418",
+        "M1419"
+      ]
+    },
+    "canonical_order": {
+      "total": 1,
+      "no_advance": 1,
+      "pending": 0,
+      "accepted": 0,
+      "ids": [
+        "M1463"
+      ]
+    },
+    "depth2_search": {
+      "total": 2,
+      "no_advance": 2,
+      "pending": 0,
+      "accepted": 0,
+      "ids": [
+        "M1469",
+        "M1471"
+      ]
+    },
+    "endgame": {
+      "total": 1,
+      "no_advance": 1,
+      "pending": 0,
+      "accepted": 0,
+      "ids": [
+        "M1416"
+      ]
+    },
+    "opponent_leave": {
+      "total": 2,
+      "no_advance": 1,
+      "pending": 1,
+      "accepted": 0,
+      "ids": [
+        "M1451",
+        "M1460"
+      ]
+    },
+    "paired_sampling": {
+      "total": 1,
+      "no_advance": 1,
+      "pending": 0,
+      "accepted": 0,
+      "ids": [
+        "M1468"
+      ]
+    }
+  },
+  "recommended_action": "At the next safe research boundary (never interrupt/cancel an in-flight job), load interdisciplinary-algorithm-discovery and run one bounded reconsideration: independent divergent proposals, first-principles reformulation, verified external transfer candidates, and one cheapest discriminating test. Preserve all gates.",
+  "source": "C:\\GitHub\\scrabble\\docs\\research\\EXPERIMENTS.jsonl",
+  "parse_issues": [
+    "line 12: malformed JSON (Expecting value)"
+  ]
+}

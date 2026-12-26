@@ -1,0 +1,14 @@
+{
+  "experiment": "M1410",
+  "stage": "independent_summary_audit",
+  "roots": 15,
+  "proxy_cpu_seconds_per_root": 0.2677083333333333,
+  "six_world_terminal_cpu_seconds_per_root": 0.483984375,
+  "proxy_cpu_fraction": 0.5531342480495023,
+  "registered_cost_gate_pass": false,
+  "rmse_gate_pass": false,
+  "disposition_unchanged": "NO_ADVANCE",
+  "progress_sha256": "93b42bcf0e2189598e1336d52dd3f0314bb9f21e0de2a9d111ddff0a579431f2",
+  "original_result_sha256": "9836e70cbc89f3d1b331cd98c5cb9df7241b38e0c8d29a49417dc46d87ff8793",
+  "finding": "The runner final summary summed an empty comprehension for proxy_cpu_seconds_per_root; per-root progress rows contain the measured values. This audit recomputes cost only and does not rerun or re-score worlds."
+}

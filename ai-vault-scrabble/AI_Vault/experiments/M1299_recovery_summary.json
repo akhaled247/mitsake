@@ -1,0 +1,98 @@
+{
+  "experiment": "M1299",
+  "status": "COMPLETE_SWITCHED_ROOT_COUNTERFACTUAL_DIAGNOSTIC",
+  "clusters": 20,
+  "worlds_per_cluster": 4,
+  "policies": [
+    "max_score",
+    "depth1_search"
+  ],
+  "terminal_root_pairs": 160,
+  "rollout_wall_seconds": null,
+  "integrity": "PASS",
+  "all_traces_replayed_by_runner": true,
+  "same_world_repeat": "PASS before analysis failure",
+  "by_policy": {
+    "max_score": {
+      "cluster_mean_delta_wdl": 0.0125,
+      "cluster_bootstrap_95_ci_wdl": [
+        -0.1,
+        0.125
+      ],
+      "positive_clusters": 6,
+      "negative_clusters": 7,
+      "zero_clusters": 7,
+      "cluster_mean_delta_spread": 4.425,
+      "cluster_bootstrap_95_ci_spread": [
+        -24.725,
+        32.225
+      ],
+      "cluster_wdl_values": [
+        0.5,
+        0.0,
+        0.0,
+        0.25,
+        0.0,
+        -0.125,
+        0.625,
+        -0.25,
+        0.0,
+        0.0,
+        -0.25,
+        0.0,
+        -0.5,
+        0.0,
+        -0.25,
+        0.25,
+        0.25,
+        -0.25,
+        0.5,
+        -0.5
+      ]
+    },
+    "depth1_search": {
+      "cluster_mean_delta_wdl": 0.05625,
+      "cluster_bootstrap_95_ci_wdl": [
+        -0.03125,
+        0.1375
+      ],
+      "positive_clusters": 9,
+      "negative_clusters": 4,
+      "zero_clusters": 7,
+      "cluster_mean_delta_spread": 2.275,
+      "cluster_bootstrap_95_ci_spread": [
+        -13.175,
+        18.6375
+      ],
+      "cluster_wdl_values": [
+        0.0,
+        -0.25,
+        0.25,
+        0.0,
+        0.0,
+        0.25,
+        0.5,
+        0.25,
+        0.0,
+        0.0,
+        0.125,
+        0.25,
+        -0.25,
+        0.25,
+        -0.5,
+        0.0,
+        0.0,
+        0.25,
+        0.25,
+        -0.25
+      ]
+    }
+  },
+  "fresh_followup_screen": false,
+  "strength_claim": false,
+  "causal_claim": false,
+  "views_sha256": "050a1a5ce85ece10b879b3400ca2013dff3c3a13f735b3bde7de3e5d1489347e",
+  "progress_sha256": "29f72dff49fffb6e4de002a0b21c1f31bb362f9de85e493f766ab26ec22f18d2",
+  "source_freeze_sha256": "ce7ff961ca3e2cecd33258148c9819818714e15fac276be62dd56ec1c8f2cdf1",
+  "recovery": "analysis-only; no rollouts repeated"
+}

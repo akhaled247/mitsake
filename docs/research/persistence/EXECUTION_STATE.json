@@ -1,0 +1,187 @@
+{
+  "schema": "mitsake-persistence-state/v1",
+  "updated_at": "2026-12-26T22:50:02.264000+00:00",
+  "updated_ms": 1798325402264,
+  "session_id": "ses_d4ffcf811ffexxDHtXQbn6hjwu",
+  "state": "WAITING_FOR_COMPUTATION",
+  "reason": "running_local_jobs_1",
+  "planned_action": null,
+  "last_action": "none",
+  "action_result": {},
+  "active": null,
+  "inbox_pending": 1,
+  "jobs": [
+    {
+      "id": "sh_2b47e590e001wUsrFW5KP1MusD",
+      "title": "$repo='C:\\GitHub\\scrabble'; $engine=Join-Path $repo 'mitsake'; $experiments=Join-Path $repo 'ai-vault-scrabble\\AI_Vault\\",
+      "status": "running",
+      "time_updated": 1798324508995,
+      "time_created": 1798324508994
+    }
+  ],
+  "goal": {
+    "status": "paused",
+    "reason": "Nothing ran for 30 minutes while the goal waited on background work",
+    "rounds": 0,
+    "maxRounds": 50,
+    "stalls": null,
+    "updatedAt": 1798312562007
+  },
+  "allowance": {
+    "rolling": {
+      "percent": 4,
+      "limited": false,
+      "resetsAt": 1798328129000
+    },
+    "weekly": {
+      "percent": 7,
+      "limited": false,
+      "resetsAt": 1798416000000
+    },
+    "monthly": {
+      "percent": 3,
+      "limited": false,
+      "resetsAt": 1800927213000
+    }
+  },
+  "context": {
+    "measured": 642680,
+    "estimated": 645372,
+    "limit": 1000000,
+    "compaction_count": 3,
+    "compacted": true
+  },
+  "checkpoint": {
+    "exists": true,
+    "path": "C:\\GitHub\\scrabble\\docs\\research\\SESSION_CHECKPOINT.md",
+    "mtime_ms": 1798324515877,
+    "mtime_iso": "2026-12-26T22:35:15.877000+00:00",
+    "active_experiment": null,
+    "next_action": "preregister and run an independent fresh-seed **confirmation** (suggested 60 clusters / 120 games per arm, new seed block after checking `docs/plan/benchmark-seeds.md`, fresh smoke) with same M1451 implementation/freeze scope, confirmation gate same as M1418 pattern: both audits pass, paired MP delta >= +0.03, 95% CI lower > 0, mean spread delta >0; no default/adoption without separate champion pr"
+  },
+  "service_recovery": {
+    "checked": true,
+    "available": true,
+    "started": false,
+    "attempted": false
+  },
+  "active_experiment": null,
+  "next_action": "preregister and run an independent fresh-seed **confirmation** (suggested 60 clusters / 120 games per arm, new seed block after checking `docs/plan/benchmark-seeds.md`, fresh smoke) with same M1451 implementation/freeze scope, confirmation gate same as M1418 pattern: both audits pass, paired MP delta >= +0.03, 95% CI lower > 0, mean spread delta >0; no default/adoption without separate champion pr",
+  "recovery_history": [
+    {
+      "timestamp": "2026-12-26T21:53:01.577000+00:00",
+      "event": "recovery_verified_active"
+    },
+    {
+      "timestamp": "2026-12-26T21:54:01.608000+00:00",
+      "event": "recovery_verified_active"
+    },
+    {
+      "timestamp": "2026-12-26T21:55:01.592000+00:00",
+      "event": "recovery_verified_active"
+    },
+    {
+      "timestamp": "2026-12-26T21:56:01.674000+00:00",
+      "event": "recovery_verified_active"
+    },
+    {
+      "timestamp": "2026-12-26T21:57:01.620000+00:00",
+      "event": "recovery_verified_active"
+    },
+    {
+      "timestamp": "2026-12-26T21:58:01.640000+00:00",
+      "from": "ACTIVE_RESEARCH",
+      "to": "WAITING_FOR_COMPUTATION",
+      "reason": "running_local_jobs_1",
+      "action": "none"
+    },
+    {
+      "timestamp": "2026-12-26T22:25:02.028000+00:00",
+      "from": "WAITING_FOR_COMPUTATION",
+      "to": "ACTIVE_RESEARCH",
+      "reason": "session_running",
+      "action": "none"
+    },
+    {
+      "timestamp": "2026-12-26T22:25:02.028000+00:00",
+      "event": "recovery_verified_active"
+    },
+    {
+      "timestamp": "2026-12-26T22:26:01.936000+00:00",
+      "event": "recovery_verified_active"
+    },
+    {
+      "timestamp": "2026-12-26T22:27:01.991000+00:00",
+      "event": "recovery_verified_active"
+    },
+    {
+      "timestamp": "2026-12-26T22:28:01.979000+00:00",
+      "event": "recovery_verified_active"
+    },
+    {
+      "timestamp": "2026-12-26T22:29:02.009000+00:00",
+      "event": "recovery_verified_active"
+    },
+    {
+      "timestamp": "2026-12-26T22:30:01.973000+00:00",
+      "event": "recovery_verified_active"
+    },
+    {
+      "timestamp": "2026-12-26T22:31:01.966000+00:00",
+      "event": "recovery_verified_active"
+    },
+    {
+      "timestamp": "2026-12-26T22:32:01.983000+00:00",
+      "event": "recovery_verified_active"
+    },
+    {
+      "timestamp": "2026-12-26T22:33:02.008000+00:00",
+      "event": "recovery_verified_active"
+    },
+    {
+      "timestamp": "2026-12-26T22:34:02.115000+00:00",
+      "event": "recovery_verified_active"
+    },
+    {
+      "timestamp": "2026-12-26T22:35:02.021000+00:00",
+      "event": "recovery_verified_active"
+    },
+    {
+      "timestamp": "2026-12-26T22:36:02.009000+00:00",
+      "from": "ACTIVE_RESEARCH",
+      "to": "WAITING_FOR_COMPUTATION",
+      "reason": "running_local_jobs_1",
+      "action": "none"
+    }
+  ],
+  "counters": {
+    "automatic_continuations": 1,
+    "recoveries": 1,
+    "recoveries_succeeded": 85,
+    "duplicate_suppressed": 0,
+    "unexpected_terminations": 0,
+    "context_resets": 3,
+    "circuit_breaker_opens": 0
+  },
+  "control": {
+    "status": "active"
+  },
+  "last_continuation": {
+    "timestamp": "2026-12-26T16:41:02.122000+00:00",
+    "timestamp_ms": 1798303262122,
+    "kind": "resume_goal",
+    "status": 204
+  },
+  "continuation_timestamps": [
+    {
+      "timestamp_ms": 1798303262122,
+      "kind": "resume_goal"
+    }
+  ],
+  "consecutive_failures": 0,
+  "next_attempt_at_ms": null,
+  "circuit_open_until_ms": null,
+  "awaiting_recovery_verification": true,
+  "compaction_count_seen": 3,
+  "last_error": null
+}

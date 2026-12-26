@@ -1,0 +1,346 @@
+﻿diff --git a/mitsake/scrabble_engine/agents.py b/mitsake/scrabble_engine/agents.py
+index bb3b8d80..4be0a68f 100644
+--- a/mitsake/scrabble_engine/agents.py
++++ b/mitsake/scrabble_engine/agents.py
+@@ -419,6 +419,7 @@ class SearchAgent:
+         depth2_rack_sampling: str = "uniform",
+         search_clock_policy: str = "flat",
+         search_depth2_allocator: str = "uniform",
++        depth2_checkpoint_complete_rounds: bool = False,
+         bingo_quiescence_extension: bool = False,
+         bingo_threat_extension: bool = False,
+         lead_flip_extension: bool = False,
+@@ -1372,6 +1373,7 @@ class SearchAgent:
+             else None
+         )
+         self.search_depth2_allocator = search_depth2_allocator
++        self.depth2_checkpoint_complete_rounds = bool(depth2_checkpoint_complete_rounds)
+         self.bingo_quiescence_extension = bool(bingo_quiescence_extension)
+         self.bingo_threat_extension = bool(bingo_threat_extension)
+         self.lead_flip_extension = bool(lead_flip_extension)
+diff --git a/mitsake/scrabble_engine/native_bridge.py b/mitsake/scrabble_engine/native_bridge.py
+index 6ce4d9af..be1d3ce1 100644
+--- a/mitsake/scrabble_engine/native_bridge.py
++++ b/mitsake/scrabble_engine/native_bridge.py
+@@ -1132,13 +1132,15 @@ def native_search_choose_depth2(
+             bool(getattr(agent, "search_depth2_symmetric_root_support", False)),
+             bool(getattr(agent, "search_depth2_parallel_inner_movegen", False)),
+             getattr(agent, "diagnostic_fixed_root_keys", None),
++            bool(getattr(agent, "depth2_checkpoint_complete_rounds", False)),
+         )
+     )
+     native_search_call_ms = (time.perf_counter() - native_call_started) * 1000.0
+     root_movegen_ms = float(scrabble_native.last_depth2_root_movegen_ms())
+     (candidate_visits, candidate_root_ids, cap_meter_elapsed_ms,
+      candidate_trial_elapsed_ms, candidate_trial_elapsed_ns,
+-     candidate_mean_values, selected_candidate_index) = candidate_visit_data
++     candidate_mean_values, selected_candidate_index,
++     selection_checkpoint_rounds) = candidate_visit_data
+     peg1_base_diagnostics, peg1_iterative_tt_diagnostics, peg1_lmr_diagnostics, peg1_aspiration_diagnostics, peg1_pvs_diagnostics, cvar_diagnostics = peg1_preendgame_diagnostics
+     cvar_active, cvar_eligible_candidates, cvar_mean_fallback, diagnostic_stage_times = cvar_diagnostics
+     cvar_state_band, cvar_lower_active, cvar_upper_active = scrabble_native.last_depth2_cvar_diagnostics()
+@@ -1294,6 +1296,7 @@ def native_search_choose_depth2(
+         stats.depth2_selected_candidate_index = (
+             None if selected_candidate_index is None else int(selected_candidate_index)
+         )
++        stats.depth2_selection_checkpoint_rounds = int(selection_checkpoint_rounds)
+         stats.gumbel_pool_ranks = list(gumbel_pool_ranks)
+         stats.gumbel_selected_roots = list(gumbel_selected_roots)
+         stats.gumbel_q_ranks = list(gumbel_q_ranks)
+diff --git a/mitsake/scrabble_native/src/lib.rs b/mitsake/scrabble_native/src/lib.rs
+index 92acd796..044d6da7 100644
+--- a/mitsake/scrabble_native/src/lib.rs
++++ b/mitsake/scrabble_native/src/lib.rs
+@@ -3932,7 +3932,7 @@ fn constrained_score_guard_index(
+ }
+ 
+ #[pyfunction]
+-#[pyo3(signature = (board, rack_counts, cross_masks, unseen, opponent_rack_size, bag_count, candidates, trials, cap_ms, reject_score_sacrifice, rng_state, candidate_pool="equity", pair_trial_samples=false, depth2_equity_gap_max=None, match_margin_bias=0.0, trial_rebalance_top_k=0, leave_weighted_rack_sample=0.0, pv_placement_key=None, pv_candidate_first=false, depth2_inner_eval="score", sequential_halving=false, peg1_worlds=false, rollout_depth=2, stop99=false, reply_topk=0, reply_tau=10.0, reply_score_uniform=false, pure_depth2=false, posterior_racks=None, depth2_objective="spread", initial_spread=0.0, depth2_transition="legacy", endgame_mode="wespa_double", consecutive_zeros=0, bingo_stratified=false, board_bingo_stratified=false, clock_policy="flat", depth2_allocator="uniform", bingo_quiescence_extension=false, incremental_cross_masks=false, rave_rack_leave=false, parallel_rollouts=false, parallel_root_policy="legacy_fixed", parallel_root_movegen=false, rack_point_control_variate=false, antithetic_rack_pairs=false, complete_game_rollouts=false, mccfr_rack_response=false, ismcts_rack_response=false, movegen_context_cache=false, peg1_preendgame=false, peg1_iterative_tt=false, peg1_shared_tt=false, peg1_group_duplicate_draws=false, peg1_round_robin_worlds=false, peg1_lmr=false, peg1_aspiration=false, peg1_pvs=false, bingo_threat_extension=false, lead_flip_extension=false, gumbel_root_policy_improvement=false, include_root_gen_in_cap=false, cooperative_movegen_deadline=false, diagnostic_stage_timing=false, diagnostic_response_cache_probe=false, cached_equity_rank_keys=true, decision_diagnostics=false, partial_opponent_rack_draw=false, symmetric_root_support=false, parallel_inner_movegen=false, fixed_root_keys=None))]
++#[pyo3(signature = (board, rack_counts, cross_masks, unseen, opponent_rack_size, bag_count, candidates, trials, cap_ms, reject_score_sacrifice, rng_state, candidate_pool="equity", pair_trial_samples=false, depth2_equity_gap_max=None, match_margin_bias=0.0, trial_rebalance_top_k=0, leave_weighted_rack_sample=0.0, pv_placement_key=None, pv_candidate_first=false, depth2_inner_eval="score", sequential_halving=false, peg1_worlds=false, rollout_depth=2, stop99=false, reply_topk=0, reply_tau=10.0, reply_score_uniform=false, pure_depth2=false, posterior_racks=None, depth2_objective="spread", initial_spread=0.0, depth2_transition="legacy", endgame_mode="wespa_double", consecutive_zeros=0, bingo_stratified=false, board_bingo_stratified=false, clock_policy="flat", depth2_allocator="uniform", bingo_quiescence_extension=false, incremental_cross_masks=false, rave_rack_leave=false, parallel_rollouts=false, parallel_root_policy="legacy_fixed", parallel_root_movegen=false, rack_point_control_variate=false, antithetic_rack_pairs=false, complete_game_rollouts=false, mccfr_rack_response=false, ismcts_rack_response=false, movegen_context_cache=false, peg1_preendgame=false, peg1_iterative_tt=false, peg1_shared_tt=false, peg1_group_duplicate_draws=false, peg1_round_robin_worlds=false, peg1_lmr=false, peg1_aspiration=false, peg1_pvs=false, bingo_threat_extension=false, lead_flip_extension=false, gumbel_root_policy_improvement=false, include_root_gen_in_cap=false, cooperative_movegen_deadline=false, diagnostic_stage_timing=false, diagnostic_response_cache_probe=false, cached_equity_rank_keys=true, decision_diagnostics=false, partial_opponent_rack_draw=false, symmetric_root_support=false, parallel_inner_movegen=false, fixed_root_keys=None, depth2_checkpoint_complete_rounds=false))]
+ fn search_choose_depth2(
+     py: Python<'_>,
+     board: &[u8],
+@@ -4006,6 +4006,7 @@ fn search_choose_depth2(
+     symmetric_root_support: bool,
+     parallel_inner_movegen: bool,
+     fixed_root_keys: Option<Vec<Vec<(usize, usize, u8, bool)>>>,
++    depth2_checkpoint_complete_rounds: bool,
+ ) -> PyResult<(
+     Option<(
+         i32,
+@@ -4030,6 +4031,7 @@ fn search_choose_depth2(
+         Vec<Vec<u64>>,
+         Vec<Option<f64>>,
+         Option<u32>,
++        u32,
+     ),
+     u32,
+     u64,
+@@ -4169,6 +4171,7 @@ fn search_choose_depth2(
+         partial_opponent_rack_draw,
+         symmetric_root_support,
+         fixed_root_keys.as_deref(),
++        depth2_checkpoint_complete_rounds,
+         rng_state.into(),
+         trie,
+     )?;
+@@ -4193,6 +4196,7 @@ fn search_choose_depth2(
+             diag.candidate_trial_elapsed_ns,
+             diag.candidate_mean_values,
+             diag.selected_candidate_index,
++            diag.selection_checkpoint_rounds,
+         ),
+         diag.bingo_extension_trials,
+         diag.cross_mask_entries_updated,
+diff --git a/mitsake/scrabble_native/src/search.rs b/mitsake/scrabble_native/src/search.rs
+index e4b5112b..b68bdff9 100644
+--- a/mitsake/scrabble_native/src/search.rs
++++ b/mitsake/scrabble_native/src/search.rs
+@@ -1754,6 +1754,51 @@ fn uniform_union_selection_counts(actual: &[usize], selection_valid: bool) -> Ve
+     }
+ }
+ 
++#[derive(Clone, Debug)]
++struct Depth2RoundCheckpoint {
++    sums: Vec<f64>,
++    counts: Vec<u32>,
++    pending_sums: Vec<f64>,
++    pending_counts: Vec<u32>,
++    committed_rounds: u32,
++}
++
++impl Depth2RoundCheckpoint {
++    fn new(root_count: usize) -> Self {
++        Self {
++            sums: vec![0.0; root_count],
++            counts: vec![0; root_count],
++            pending_sums: vec![0.0; root_count],
++            pending_counts: vec![0; root_count],
++            committed_rounds: 0,
++        }
++    }
++
++    fn begin_round(&mut self) {
++        self.pending_sums.fill(0.0);
++        self.pending_counts.fill(0);
++    }
++
++    fn record_full_value(&mut self, root: usize, value: f64) {
++        self.pending_sums[root] += value;
++        self.pending_counts[root] += 1;
++    }
++
++    fn commit_round(&mut self) -> bool {
++        if self.pending_counts.is_empty() || self.pending_counts.iter().any(|&count| count != 1) {
++            self.begin_round();
++            return false;
++        }
++        for root in 0..self.sums.len() {
++            self.sums[root] += self.pending_sums[root];
++            self.counts[root] += 1;
++        }
++        self.committed_rounds += 1;
++        self.begin_round();
++        true
++    }
++}
++
+ type BagVec = Vec<(String, u32)>;
+ 
+ fn full_game_rollout_value(
+@@ -4141,6 +4186,7 @@ pub struct Depth2DecisionStats {
+     pub root_movegen_interrupted: bool,
+     pub depth2_trials_full: u32,
+     pub depth2_trials_fallback_depth1: u32,
++    pub selection_checkpoint_rounds: u32,
+     pub depth2_equity_gated: bool,
+     pub effective_cap_ms: f64,
+     pub cap_meter_elapsed_ms: f64,
+@@ -7005,6 +7051,7 @@ pub fn search_choose_depth2(
+     partial_opponent_rack_draw: bool,
+     symmetric_root_support: bool,
+     diagnostic_fixed_root_keys: Option<&[Vec<(usize, usize, u8, bool)>]>,
++    depth2_checkpoint_complete_rounds: bool,
+     mut rng_state: Py<PyAny>,
+     trie: &Trie,
+ ) -> PyResult<(Option<ScoredPlacement>, Py<PyAny>, Depth2DecisionStats)> {
+@@ -8663,6 +8710,25 @@ pub fn search_choose_depth2(
+     };
+     let capfill_allocator = candidate_pool == "equity4_score8_capfill"
+         || candidate_pool == "equity_score_union_capfill";
++    if depth2_checkpoint_complete_rounds
++        && (rollout_depth != 2
++            || depth2_objective != "spread"
++            || depth2_transition != "legacy"
++            || depth2_allocator != "uniform"
++            || trial_rebalance_top_k != 0
++            || pair_trial_samples
++            || sequential_halving
++            || pure_depth2
++            || stop99
++            || parallel_rollouts
++            || !matches!(candidate_pool, "equity_score_union" | "equity4_score8_capfill"))
++    {
++        return Err(PyValueError::new_err(
++            "complete-round checkpointing is supported only for uniform EX-182 union/capfill spread search",
++        ));
++    }
++    let mut round_checkpoint = depth2_checkpoint_complete_rounds
++        .then(|| Depth2RoundCheckpoint::new(ranked.len()));
+     let mut trial_alloc = if capfill_allocator {
+         vec![1usize; ranked.len()]
+     } else if pair_trial_samples {
+@@ -10899,6 +10965,62 @@ pub fn search_choose_depth2(
+                 break;
+             }
+         }
++    } else if depth2_checkpoint_complete_rounds {
++        let mut round = 0usize;
++        loop {
++            if !capfill_allocator && round >= trials {
++                break;
++            }
++            round_checkpoint.as_mut().unwrap().begin_round();
++            let mut completed_all = true;
++            for (cand_index, play) in ranked.iter().enumerate() {
++                if cap_reached(started, cap_ms) {
++                    cap_hit = true;
++                    completed_all = false;
++                    break;
++                }
++                let (sampled, new_rng) = sample_opponent_for_trial(
++                    py,
++                    &opponent_pool,
++                    opponent_rack_size,
++                    leave_weighted_rack_sample,
++                    posterior_racks,
++                    rng.bind(py),
++                )?;
++                rng = new_rng;
++                let full_before = trials_full;
++                let value = evaluate_depth2_candidate_trial(
++                    py, &mut rng, &mut cap_hit, &mut trials_full, &mut trials_fallback,
++                    &mut candidate_trial_elapsed_ms, &mut totals, &mut total_squares,
++                    &mut trial_values, started, cap_ms, cand_index, play, &sampled,
++                    &afters, &after_masks, rack_counts, unseen, &mut bag_scratch, bag_count,
++                    inner_select_equity, inner_charge_opp, counter_search_mode, rollout_depth,
++                    reply_topk, reply_tau, reply_score_uniform, opponent_rack_size, trie,
++                    match_margin_bias, win_prob, initial_spread, tiles_unseen, &mut equity_totals,
++                )?;
++                if capfill_allocator { capfill_counts[cand_index] += 1; }
++                else { uniform_union_counts[cand_index] += 1; }
++                if trials_full > full_before {
++                    round_checkpoint.as_mut().unwrap().record_full_value(
++                        cand_index, value + match_margin_bias,
++                    );
++                } else {
++                    completed_all = false;
++                }
++                if cap_hit || cap_reached(started, cap_ms) {
++                    cap_hit = true;
++                    completed_all = false;
++                    break;
++                }
++            }
++            if completed_all {
++                round_checkpoint.as_mut().unwrap().commit_round();
++            }
++            round += 1;
++            if cap_hit || (!capfill_allocator && round >= trials) {
++                break;
++            }
++        }
+     } else if capfill_allocator {
+         // Balanced, anytime root evaluation. Stop before starting another root
+         // after the rollout deadline; use actual visit counts for final means.
+@@ -11332,6 +11454,9 @@ pub fn search_choose_depth2(
+     }
+ 
+     cap_hit |= movegen_deadline_guard.was_interrupted();
++    if let Some(checkpoint) = round_checkpoint.as_ref() {
++        totals.clone_from(&checkpoint.sums);
++    }
+     let uniform_selection_counts_for_choice =
+         uniform_union_selection_counts(&uniform_union_counts, uniform_union_selection_valid);
+     let direct_counts: Vec<usize> = (0..ranked.len())
+@@ -11355,6 +11480,8 @@ pub fn search_choose_depth2(
+                 stop99_counts[cand_index]
+             } else if !pure_counts.is_empty() {
+                 pure_counts[cand_index]
++            } else if depth2_checkpoint_complete_rounds {
++                round_checkpoint.as_ref().unwrap().counts[cand_index] as usize
+             } else if capfill_allocator {
+                 capfill_counts[cand_index]
+             } else {
+@@ -11613,7 +11740,11 @@ pub fn search_choose_depth2(
+             gumbel_selected_roots,
+             gumbel_q_ranks,
+             candidate_visits: if capfill_allocator {
+-                direct_counts.iter().map(|&count| count as u32).collect()
++                if depth2_checkpoint_complete_rounds {
++                    capfill_counts.iter().map(|&count| count as u32).collect()
++                } else {
++                    direct_counts.iter().map(|&count| count as u32).collect()
++                }
+             } else if candidate_pool == "equity4_score8"
+                 || candidate_pool == "equity4_score8_budget96"
+             {
+@@ -11648,6 +11779,7 @@ pub fn search_choose_depth2(
+                 puct_counts.iter().map(|&n| n as u32).collect()
+             },
+             candidate_mean_values,
++            selection_checkpoint_rounds: round_checkpoint.as_ref().map_or(0, |c| c.committed_rounds),
+             selected_candidate_index,
+             candidate_root_ids: if capfill_allocator
+                 || decision_diagnostics
+@@ -12040,7 +12172,7 @@ mod root_ranking_deadline_tests {
+ 
+ #[cfg(test)]
+ mod uniform_union_deadline_tests {
+-    use super::uniform_union_selection_counts;
++    use super::{uniform_union_selection_counts, Depth2RoundCheckpoint};
+ 
+     #[test]
+     fn incomplete_round_uses_equity_fallback_without_erasing_work_telemetry() {
+@@ -12060,6 +12192,41 @@ mod uniform_union_deadline_tests {
+             actual_visits
+         );
+     }
++
++    #[test]
++    fn checkpoint_commits_only_a_full_all_root_round() {
++        let mut checkpoint = Depth2RoundCheckpoint::new(3);
++        checkpoint.begin_round();
++        checkpoint.record_full_value(0, 1.0);
++        checkpoint.record_full_value(1, 2.0);
++        checkpoint.record_full_value(2, 3.0);
++
++        assert!(checkpoint.commit_round());
++        assert_eq!(checkpoint.sums, vec![1.0, 2.0, 3.0]);
++        assert_eq!(checkpoint.counts, vec![1, 1, 1]);
++        assert_eq!(checkpoint.committed_rounds, 1);
++    }
++
++    #[test]
++    fn every_incomplete_round_prefix_preserves_the_last_checkpoint() {
++        for prefix in 0..3 {
++            let mut checkpoint = Depth2RoundCheckpoint::new(3);
++            checkpoint.begin_round();
++            for root in 0..3 {
++                checkpoint.record_full_value(root, (root + 1) as f64);
++            }
++            assert!(checkpoint.commit_round());
++
++            checkpoint.begin_round();
++            for root in 0..prefix {
++                checkpoint.record_full_value(root, 100.0 + root as f64);
++            }
++            assert!(!checkpoint.commit_round());
++            assert_eq!(checkpoint.sums, vec![1.0, 2.0, 3.0]);
++            assert_eq!(checkpoint.counts, vec![1, 1, 1]);
++            assert_eq!(checkpoint.committed_rounds, 1);
++        }
++    }
+ }
+ 
+ #[cfg(test)]

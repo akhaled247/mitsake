@@ -1,0 +1,3 @@
+﻿# M1309 protocol amendment 01 — separate mechanism smoke
+
+Before the registered seed block, one outcome-free mechanics smoke used local development seed 13089991. On its first eligible public root, both guarded and unguarded search returned legal plays; their roots differed, confirming the guard diagnostic activates. Native equity support contained six roots and `equity_score_union` contained eight. This seed, state and any smoke observations are excluded from M1309's eight registered root clusters. The runner parsed and imported successfully. All main selection, held-out, replay and advancement criteria remain unchanged.

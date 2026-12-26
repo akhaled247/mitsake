@@ -1,0 +1,19 @@
+{
+  "experiment": "M1311",
+  "stage": "SMOKE_INTEGRITY_PASS",
+  "base_seed": 20302956,
+  "clusters": 1,
+  "games_per_arm": 2,
+  "arms": {
+    "M1311_smoke_rollout": {
+      "stage": "integrity_pass",
+      "audit_sha256": "11c3e4bac319b49343ecca08a0c9fdb3b9cb19d16a5e0d49ecfc49cb75432a35"
+    },
+    "M1311_smoke_static": {
+      "stage": "integrity_pass",
+      "audit_sha256": "ca21631c34f0a1eaeeaf3972b4e511fffa394e6dcc753e76c3cf58d97d352df8"
+    }
+  },
+  "outcomes_read": true,
+  "outcomes_read_note": "Smoke panel outcome fields were inadvertently opened during audit-path debugging; this smoke result is feasibility-only and contributes no strength inference."
+}

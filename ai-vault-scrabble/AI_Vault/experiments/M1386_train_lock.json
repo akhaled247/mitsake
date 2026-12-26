@@ -1,0 +1,34 @@
+{
+  "experiment": "M1386",
+  "stage": "training_model_locked",
+  "preregistration_sha256": "d56d5dd9f8442a4c58bf9ea363475c93e0e9a983ded26c9f6430e8295662b61f",
+  "source_sha256": "2ea1138cd7ea24b2bc7aa93eccdb8929d86172df4591a49e131a9b510c029319",
+  "reserved_smoke_cluster": 20303071,
+  "training_clusters": 31,
+  "training_metrics": {
+    "actions": 496,
+    "clusters": 31,
+    "log_loss_nats_per_action": {
+      "max_score": 5.445621651436539,
+      "max_equity": 4.870075928708316,
+      "level5_mix": 3.6618363209028693
+    },
+    "top1_or_policy_support_rate": {
+      "max_score": 0.4576612903225806,
+      "max_equity": 0.5100806451612904,
+      "level5_mix": 0.6895161290322581
+    },
+    "equity_top3_coverage": 0.6895161290322581,
+    "actions_by_dataset": {
+      "M1350": 496
+    }
+  },
+  "replay_integrity": {
+    "games_replayed": 62,
+    "search_views_matched": 755,
+    "logged_moves_resolved": 1526,
+    "macondo_choices_reconstructed": 496
+  },
+  "selected_model": "level5_mix",
+  "uniform_epsilon": 0.02
+}

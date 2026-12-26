@@ -1,0 +1,9 @@
+# M1403 preregistration — late root omission recurrence
+
+M1286 found one late M1284 control-arm loss at bag 9 where the 32-world depth-2 union-best root exceeded the best production equity-six root by 15.03 points. Its 12-root stratified sample was too small to establish recurrence. Test the specific late-game candidate-omission hypothesis on every eligible, disjoint M1284 control seed cluster not used by M1286, using one SearchAgent play from the first game in each cluster nearest bag count 9 (eligible range 7–19). Exclude M1286's 12 analyzed clusters and its excluded smoke cluster; also exclude a deterministic M1403 smoke cluster.
+
+For each remaining cluster, reconstruct only the actor's recorded public view and legal selected action. Use the unchanged M1286 union of production equity-six, score-six, and actual action; 32 newly sampled common unseen-rack worlds; and the same depth-1/depth-2 legacy evaluators. Do not use actual hidden racks or draws. Cluster outcome labels are allowed only for this development association. Keep raw root/world matrices for independent audit; make no fresh-strength claim from exposed M1284 games.
+
+Primary outcome: count of late loss clusters with depth-2 union-best outside equity-six and omission delta ≥5 points. Also report loss/win prevalence and cluster-bootstrap loss-minus-win omission delta (20,000 resamples, seed 140300042). Advance only if at least three independent loss clusters meet the 5-point criterion and loss prevalence exceeds win prevalence by ≥0.10. Otherwise close this late-omission lead. Even a pass authorizes only a new fresh-position candidate-admission diagnostic, not source integration, game panel, or champion change.
+
+M1403 uses fresh diagnostic sampling namespace 140300041. No match seeds are reserved. Smoke must pass on an excluded cluster before cohort values are computed.

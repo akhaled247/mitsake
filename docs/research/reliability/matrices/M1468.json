@@ -1,0 +1,80 @@
+{
+  "schema": "mitsake-requirements-to-test-matrix/v1",
+  "experiment_id": "M1468",
+  "revision": "M1468-freeze-2a4f70c6aeecd55e07ec1bcef55b0679ec2a08c298fc6c1ad2e29f738624f287",
+  "risk_tier": 2,
+  "spec_reference": "ai-vault-scrabble/AI_Vault/experiments/M1468_common_rack_pairing_confirmation_preregistration.md",
+  "requirements": [
+    {
+      "id": "R1",
+      "requirement": "Independent confirmation uses fresh seeds 20304188-20304247 and identical M1466 arms/config.",
+      "expected_behavior": "Control search_pair_trial_samples=false; candidate true; both trials=4, depth1, legacy utility, max_score reply; no M1466/M1467 seeds or outputs reused.",
+      "invariant": "Only M1466 arm configuration under fresh seeds.",
+      "failure_mode": "Config drift or seed reuse.",
+      "implementation_location": "mitsake/scripts/m1468_panel_tools.py; M1468_common_rack_pairing_confirmation_preregistration.md",
+      "test_or_verification": "m1468_panel_tools.py verify; audit main control/candidate 20304188 60; ledger rows",
+      "expected_result": "freeze verified; both 120-game audits integrity_pass; main CONSUMED; smoke 20304248 INVOKED_RETIRED.",
+      "acceptance_criterion": "Both audits pass, config matches, fresh seeds verified.",
+      "error_and_boundary_cases": [
+        "wrong pair flag",
+        "clock >2100ms",
+        "freeze mismatch",
+        "seed reuse"
+      ],
+      "certification": {
+        "command": "m1468_panel_tools.py check-ledger/freeze/verify/audit/analyze/consume-main",
+        "artifact": "ai-vault-scrabble/AI_Vault/experiments/M1468_results.md; M1468_summary.json; audits; source freeze",
+        "result": "both 120-game audits integrity_pass; freeze verified; confirmation gate false; main seeds CONSUMED; smoke retired",
+        "revision": "M1468-freeze-2a4f70c6aeecd55e07ec1bcef55b0679ec2a08c298fc6c1ad2e29f738624f287",
+        "exit_code": 0,
+        "status": "certified"
+      }
+    },
+    {
+      "id": "R2",
+      "requirement": "Apply preregistered confirmation gate and no adoption on failure.",
+      "expected_behavior": "60 clusters/120 games per arm; gate both audits pass, delta MP>=+0.03, 95% CI lower>0, spread delta>0; report uncertainty and clocks.",
+      "invariant": "No post-result criterion change or retune; no adoption/default change.",
+      "failure_mode": "Post-hoc gate weakening or promoting failed confirmation.",
+      "implementation_location": "m1468_panel_tools.py analyze; M1468 prereg",
+      "test_or_verification": "M1468_summary.json; M1468_results.md",
+      "expected_result": "control 42-0-78 vs candidate 39-0-81; delta MP -0.0250 CI [-0.1417,+0.0833]; spread -5.417 CI [-24.292,+12.783]; confirmation_gate_passed=false; adoption_authorized=false.",
+      "acceptance_criterion": "Summary integrity PASS_BEFORE_OUTCOME_ANALYSIS; gate false; route closed on these seeds.",
+      "error_and_boundary_cases": [
+        "negative confirmation",
+        "CI crosses zero"
+      ],
+      "certification": {
+        "command": "m1468_panel_tools.py check-ledger/freeze/verify/audit/analyze/consume-main",
+        "artifact": "ai-vault-scrabble/AI_Vault/experiments/M1468_results.md; M1468_summary.json; audits; source freeze",
+        "result": "both 120-game audits integrity_pass; freeze verified; confirmation gate false; main seeds CONSUMED; smoke retired",
+        "revision": "M1468-freeze-2a4f70c6aeecd55e07ec1bcef55b0679ec2a08c298fc6c1ad2e29f738624f287",
+        "exit_code": 0,
+        "status": "certified"
+      }
+    },
+    {
+      "id": "R3",
+      "requirement": "Report clocks correctly and retain failed-route evidence.",
+      "expected_behavior": "All decisions <=2100ms; zero >2050; record game-total times and action differences.",
+      "invariant": "M1468 artifacts retained; M1467 infrastructure stop excluded from strength inference.",
+      "failure_mode": "Hidden clock overrun or outcome leakage from M1467.",
+      "implementation_location": "m1468_panel_tools.py; M1467_closeout.md",
+      "test_or_verification": "M1468_summary.json; audits",
+      "expected_result": "Search max 1987.000/1984.949ms; Macondo max 2032.033/2004.436ms; zero >2050/2100ms; 113/120 sequences differed.",
+      "acceptance_criterion": "Clock/action stats present and within ceiling.",
+      "error_and_boundary_cases": [
+        "SIU timeout failure",
+        "protocol spill"
+      ],
+      "certification": {
+        "command": "m1468_panel_tools.py check-ledger/freeze/verify/audit/analyze/consume-main",
+        "artifact": "ai-vault-scrabble/AI_Vault/experiments/M1468_results.md; M1468_summary.json; audits; source freeze",
+        "result": "both 120-game audits integrity_pass; freeze verified; confirmation gate false; main seeds CONSUMED; smoke retired",
+        "revision": "M1468-freeze-2a4f70c6aeecd55e07ec1bcef55b0679ec2a08c298fc6c1ad2e29f738624f287",
+        "exit_code": 0,
+        "status": "certified"
+      }
+    }
+  ]
+}

@@ -256,7 +256,10 @@ def main(argv: list[str] | None = None) -> int:
     )
     parser.add_argument(
         "--search-rollout-utility",
-        choices=("legacy", "equity_minus_reply_score", "root_playout_spread"),
+        choices=(
+            "legacy", "equity_minus_reply_score", "root_playout_spread",
+            "legacy_minus_opponent_leave",
+        ),
         default="legacy",
         help="SearchAgent trial value on max_score reply path",
     )

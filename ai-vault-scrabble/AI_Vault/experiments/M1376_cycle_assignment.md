@@ -1,0 +1,7 @@
+﻿# M1376 cycle assignment
+
+M1375 closed without a strength advance. Memo-seeded deepcopy reduced decision p95 ~886x and met the 2 s gate, but paired terminal MP delta was +0.0260/root (95% CI [-0.0469,+0.0990]), below its registered +0.05 and positive-lower-bound gates. No external test or production change followed.
+
+M1376 targets the distinct native clock-boundary defect in M1350: partial depth-2 rounds can erase earlier completed ranking evidence in uniform union; capfill can mix depth-1 safety values into depth-2 selection. M1376 will add opt-in last-complete-round checkpoints, keep actual work counters intact, and separate selection evidence by completed depth. First gate is deterministic native interruption, rollback/alias, exact uninterrupted parity and RNG-trace coverage. Then use outcome-blind capped root diagnostics; terminal evidence is conditional on activation.
+
+Model check 2026-12-24: Artificial Analysis Intelligence Index v5.1.1 lists DeepSeek V4.1 Flash 1214 Max/High = 40/37 and GPT-6 Luna Max/xhigh/high/medium/non-reasoning/low = 24/21/19/16/9/9. Same configured pair and uncertain exact alias-to-release mapping; retain last verified assignment OpenCode manager, Luna implementer. Refreshed source: https://artificialanalysis.ai/models/comparisons/deepseek-v4-1-flash-vs-gpt-6-luna. OpenCode recommended one staging accumulator, atomic all-root commit, no RNG rewind, depth/source tagging, then synthetic interruption, RNG parity and regression checks.

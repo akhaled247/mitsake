@@ -1,0 +1,168 @@
+{
+  "experiment": "M1273",
+  "analysis": "paired repeated-choice held-out values with cluster bootstrap over source game clusters",
+  "strength_inference_permitted": false,
+  "input_sha256": "315066a4c1238b6cb1afe28f42da15660fd5644f495cdb6b5203bd9760494f0d",
+  "clusters": [
+    5,
+    6,
+    15,
+    16,
+    25,
+    26,
+    36
+  ],
+  "bootstrap_resamples": 20000,
+  "bootstrap_seed": 127303099,
+  "metrics": {
+    "raw_mean_modal_share": 0.4895833333333333,
+    "guarded_mean_modal_share": 0.8802083333333334,
+    "guard_override_rate": 0.4270833333333333,
+    "guard_minus_raw_reference_holdout_gain": 1.7590958709042752,
+    "guard_minus_raw_cluster_bootstrap_ci95": [
+      0.061477814618098946,
+      2.431701564920201
+    ],
+    "raw_choice_gain_vs_discovery_best_production6": -2.482708322665227,
+    "guarded_choice_gain_vs_discovery_best_production6": -0.723612451760952,
+    "discovery_best_outside_production6_count": 2,
+    "omission_holdout_deltas_when_present": [
+      4.584705052897334,
+      1.8734384095296264
+    ]
+  },
+  "view_rows": [
+    {
+      "cluster": 5,
+      "phase": "early",
+      "raw_choice_holdout_gain_mean": -3.0194687619805336,
+      "guarded_choice_holdout_gain_mean": -3.360540472320281,
+      "guard_minus_raw_holdout_gain_mean": -0.34107171033974737,
+      "raw_modal_share": 0.3125,
+      "guarded_modal_share": 0.5625,
+      "discovery_best_outside_production6": false,
+      "omission_holdout_delta": 0.0
+    },
+    {
+      "cluster": 15,
+      "phase": "early",
+      "raw_choice_holdout_gain_mean": -5.2189736946020275,
+      "guarded_choice_holdout_gain_mean": 0.0,
+      "guard_minus_raw_holdout_gain_mean": 5.2189736946020275,
+      "raw_modal_share": 0.8125,
+      "guarded_modal_share": 1.0,
+      "discovery_best_outside_production6": false,
+      "omission_holdout_delta": 0.0
+    },
+    {
+      "cluster": 25,
+      "phase": "early",
+      "raw_choice_holdout_gain_mean": -4.217975793173537,
+      "guarded_choice_holdout_gain_mean": -0.6607784249354154,
+      "guard_minus_raw_holdout_gain_mean": 3.5571973682381213,
+      "raw_modal_share": 0.5625,
+      "guarded_modal_share": 0.9375,
+      "discovery_best_outside_production6": false,
+      "omission_holdout_delta": 0.0
+    },
+    {
+      "cluster": 36,
+      "phase": "early",
+      "raw_choice_holdout_gain_mean": -1.7170178341912106,
+      "guarded_choice_holdout_gain_mean": -2.5325861778110266,
+      "guard_minus_raw_holdout_gain_mean": -0.815568343619816,
+      "raw_modal_share": 0.25,
+      "guarded_modal_share": 0.75,
+      "discovery_best_outside_production6": false,
+      "omission_holdout_delta": 0.0
+    },
+    {
+      "cluster": 6,
+      "phase": "middle",
+      "raw_choice_holdout_gain_mean": -4.0956180698703974,
+      "guarded_choice_holdout_gain_mean": -3.0537038643378764,
+      "guard_minus_raw_holdout_gain_mean": 1.041914205532521,
+      "raw_modal_share": 0.25,
+      "guarded_modal_share": 0.3125,
+      "discovery_best_outside_production6": true,
+      "omission_holdout_delta": 4.584705052897334
+    },
+    {
+      "cluster": 16,
+      "phase": "middle",
+      "raw_choice_holdout_gain_mean": -0.76722706342116,
+      "guarded_choice_holdout_gain_mean": -1.7075077760964632,
+      "guard_minus_raw_holdout_gain_mean": -0.9402807126753032,
+      "raw_modal_share": 0.5,
+      "guarded_modal_share": 1.0,
+      "discovery_best_outside_production6": true,
+      "omission_holdout_delta": 1.8734384095296264
+    },
+    {
+      "cluster": 25,
+      "phase": "middle",
+      "raw_choice_holdout_gain_mean": 0.0,
+      "guarded_choice_holdout_gain_mean": 0.0,
+      "guard_minus_raw_holdout_gain_mean": 0.0,
+      "raw_modal_share": 1.0,
+      "guarded_modal_share": 1.0,
+      "discovery_best_outside_production6": false,
+      "omission_holdout_delta": 0.0
+    },
+    {
+      "cluster": 36,
+      "phase": "middle",
+      "raw_choice_holdout_gain_mean": 0.5648666241904721,
+      "guarded_choice_holdout_gain_mean": 2.6241761073470116,
+      "guard_minus_raw_holdout_gain_mean": 2.0593094831565395,
+      "raw_modal_share": 0.5,
+      "guarded_modal_share": 1.0,
+      "discovery_best_outside_production6": false,
+      "omission_holdout_delta": 0.0
+    },
+    {
+      "cluster": 6,
+      "phase": "late",
+      "raw_choice_holdout_gain_mean": -1.1419041586923413,
+      "guarded_choice_holdout_gain_mean": 1.0818285504356027,
+      "guard_minus_raw_holdout_gain_mean": 2.223732709127944,
+      "raw_modal_share": 0.4375,
+      "guarded_modal_share": 1.0,
+      "discovery_best_outside_production6": false,
+      "omission_holdout_delta": 0.0
+    },
+    {
+      "cluster": 15,
+      "phase": "late",
+      "raw_choice_holdout_gain_mean": -2.5312455574749038,
+      "guarded_choice_holdout_gain_mean": 0.0,
+      "guard_minus_raw_holdout_gain_mean": 2.5312455574749038,
+      "raw_modal_share": 0.5625,
+      "guarded_modal_share": 1.0,
+      "discovery_best_outside_production6": false,
+      "omission_holdout_delta": 0.0
+    },
+    {
+      "cluster": 26,
+      "phase": "late",
+      "raw_choice_holdout_gain_mean": -4.955204611236695,
+      "guarded_choice_holdout_gain_mean": -4.9719300009310246,
+      "guard_minus_raw_holdout_gain_mean": -0.01672538969432935,
+      "raw_modal_share": 0.4375,
+      "guarded_modal_share": 1.0,
+      "discovery_best_outside_production6": false,
+      "omission_holdout_delta": 0.0
+    },
+    {
+      "cluster": 36,
+      "phase": "late",
+      "raw_choice_holdout_gain_mean": -2.692730951530393,
+      "guarded_choice_holdout_gain_mean": 3.8976926375180483,
+      "guard_minus_raw_holdout_gain_mean": 6.5904235890484415,
+      "raw_modal_share": 0.25,
+      "guarded_modal_share": 1.0,
+      "discovery_best_outside_production6": false,
+      "omission_holdout_delta": 0.0
+    }
+  ]
+}

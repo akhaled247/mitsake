@@ -1,0 +1,1217 @@
+{
+  "experiment": "M1434",
+  "stage": "independent_reply_threat_validation_complete",
+  "preregistration": "M1434_reply_threat_external_holdout_preregistration.md",
+  "input_sha256": {
+    "panel": "a94aa08299a88f80bd20431d27d6254b6d256d9378533db083a4e32410153bd0",
+    "audit": "feae6e48a14b686d6deca47cf0f199927ebfe09996afab473d5cb797819c4408",
+    "turns": "2ea1138cd7ea24b2bc7aa93eccdb8929d86172df4591a49e131a9b510c029319",
+    "lexicon": "fe303b9bee29cfe56415913e8c16bdc7c457631297bb1b74d242b16461dd540b"
+  },
+  "source_audit": "integrity_pass",
+  "source_games": 64,
+  "eligible_pairs": 131,
+  "sampled_roots": 131,
+  "pairing_clusters": 32,
+  "worlds_per_root": 64,
+  "actual_reply_ge50": 13,
+  "actual_reply_ge50_rate": 0.09923664122137404,
+  "auc": 0.9524119947848761,
+  "auc_cluster_bootstrap_ci95": [
+    0.9155737704918033,
+    0.9848675914249685
+  ],
+  "brier_improvement_vs_loo_cluster_prevalence": 0.03314005821106285,
+  "brier_improvement_cluster_bootstrap_ci95": [
+    0.008278903943671576,
+    0.05944862433362297
+  ],
+  "max_score_mae": 17.224833015267176,
+  "registered_gate": {
+    "auc_ge_0_60": true,
+    "auc_ci_lower_gt_0_50": true,
+    "brier_gain_ge_0_01": true
+  },
+  "records": [
+    {
+      "pairing_key": 20303052,
+      "game_index": 0,
+      "bag": 10,
+      "pred_p50": 0.0,
+      "pred_mean_max": 33.765625,
+      "actual_reply_score": 36.0,
+      "actual_reply_ge50": 0
+    },
+    {
+      "pairing_key": 20303052,
+      "game_index": 0,
+      "bag": 1,
+      "pred_p50": 0.0,
+      "pred_mean_max": 24.625,
+      "actual_reply_score": 11.0,
+      "actual_reply_ge50": 0
+    },
+    {
+      "pairing_key": 20303052,
+      "game_index": 1,
+      "bag": 12,
+      "pred_p50": 0.15625,
+      "pred_mean_max": 39.203125,
+      "actual_reply_score": 20.0,
+      "actual_reply_ge50": 0
+    },
+    {
+      "pairing_key": 20303052,
+      "game_index": 1,
+      "bag": 2,
+      "pred_p50": 0.0,
+      "pred_mean_max": 31.8125,
+      "actual_reply_score": 0.0,
+      "actual_reply_ge50": 0
+    },
+    {
+      "pairing_key": 20303053,
+      "game_index": 2,
+      "bag": 12,
+      "pred_p50": 0.453125,
+      "pred_mean_max": 54.953125,
+      "actual_reply_score": 29.0,
+      "actual_reply_ge50": 0
+    },
+    {
+      "pairing_key": 20303053,
+      "game_index": 2,
+      "bag": 4,
+      "pred_p50": 0.765625,
+      "pred_mean_max": 67.03125,
+      "actual_reply_score": 21.0,
+      "actual_reply_ge50": 0
+    },
+    {
+      "pairing_key": 20303053,
+      "game_index": 3,
+      "bag": 9,
+      "pred_p50": 0.15625,
+      "pred_mean_max": 31.40625,
+      "actual_reply_score": 12.0,
+      "actual_reply_ge50": 0
+    },
+    {
+      "pairing_key": 20303053,
+      "game_index": 3,
+      "bag": 2,
+      "pred_p50": 0.703125,
+      "pred_mean_max": 59.53125,
+      "actual_reply_score": 86.0,
+      "actual_reply_ge50": 1
+    },
+    {
+      "pairing_key": 20303054,
+      "game_index": 4,
+      "bag": 14,
+      "pred_p50": 0.25,
+      "pred_mean_max": 39.171875,
+      "actual_reply_score": 77.0,
+      "actual_reply_ge50": 1
+    },
+    {
+      "pairing_key": 20303054,
+      "game_index": 4,
+      "bag": 1,
+      "pred_p50": 0.0,
+      "pred_mean_max": 27.203125,
+      "actual_reply_score": 24.0,
+      "actual_reply_ge50": 0
+    },
+    {
+      "pairing_key": 20303054,
+      "game_index": 5,
+      "bag": 6,
+      "pred_p50": 0.0,
+      "pred_mean_max": 29.609375,
+      "actual_reply_score": 32.0,
+      "actual_reply_ge50": 0
+    },
+    {
+      "pairing_key": 20303054,
+      "game_index": 5,
+      "bag": 1,
+      "pred_p50": 0.0,
+      "pred_mean_max": 24.6875,
+      "actual_reply_score": 28.0,
+      "actual_reply_ge50": 0
+    },
+    {
+      "pairing_key": 20303055,
+      "game_index": 6,
+      "bag": 7,
+      "pred_p50": 0.15625,
+      "pred_mean_max": 37.609375,
+      "actual_reply_score": 14.0,
+      "actual_reply_ge50": 0
+    },
+    {
+      "pairing_key": 20303055,
+      "game_index": 6,
+      "bag": 1,
+      "pred_p50": 0.90625,
+      "pred_mean_max": 73.78125,
+      "actual_reply_score": 81.0,
+      "actual_reply_ge50": 1
+    },
+    {
+      "pairing_key": 20303055,
+      "game_index": 7,
+      "bag": 9,
+      "pred_p50": 0.21875,
+      "pred_mean_max": 35.796875,
+      "actual_reply_score": 36.0,
+      "actual_reply_ge50": 0
+    },
+    {
+      "pairing_key": 20303055,
+      "game_index": 7,
+      "bag": 1,
+      "pred_p50": 0.65625,
+      "pred_mean_max": 61.59375,
+      "actual_reply_score": 48.0,
+      "actual_reply_ge50": 0
+    },
+    {
+      "pairing_key": 20303056,
+      "game_index": 8,
+      "bag": 13,
+      "pred_p50": 0.125,
+      "pred_mean_max": 36.15625,
+      "actual_reply_score": 28.0,
+      "actual_reply_ge50": 0
+    },
+    {
+      "pairing_key": 20303056,
+      "game_index": 8,
+      "bag": 7,
+      "pred_p50": 0.078125,
+      "pred_mean_max": 30.375,
+      "actual_reply_score": 14.0,
+      "actual_reply_ge50": 0
+    },
+    {
+      "pairing_key": 20303056,
+      "game_index": 8,
+      "bag": 2,
+      "pred_p50": 0.25,
+      "pred_mean_max": 39.984375,
+      "actual_reply_score": 21.0,
+      "actual_reply_ge50": 0
+    },
+    {
+      "pairing_key": 20303056,
+      "game_index": 9,
+      "bag": 13,
+      "pred_p50": 0.1875,
+      "pred_mean_max": 33.515625,
+      "actual_reply_score": 22.0,
+      "actual_reply_ge50": 0
+    },
+    {
+      "pairing_key": 20303056,
+      "game_index": 9,
+      "bag": 4,
+      "pred_p50": 0.5625,
+      "pred_mean_max": 65.5,
+      "actual_reply_score": 83.0,
+      "actual_reply_ge50": 1
+    },
+    {
+      "pairing_key": 20303057,
+      "game_index": 10,
+      "bag": 8,
+      "pred_p50": 0.015625,
+      "pred_mean_max": 32.359375,
+      "actual_reply_score": 29.0,
+      "actual_reply_ge50": 0
+    },
+    {
+      "pairing_key": 20303057,
+      "game_index": 10,
+      "bag": 3,
+      "pred_p50": 0.0,
+      "pred_mean_max": 32.96875,
+      "actual_reply_score": 0.0,
+      "actual_reply_ge50": 0
+    },
+    {
+      "pairing_key": 20303057,
+      "game_index": 11,
+      "bag": 7,
+      "pred_p50": 0.015625,
+      "pred_mean_max": 37.765625,
+      "actual_reply_score": 39.0,
+      "actual_reply_ge50": 0
+    },
+    {
+      "pairing_key": 20303057,
+      "game_index": 11,
+      "bag": 1,
+      "pred_p50": 0.0,
+      "pred_mean_max": 40.9375,
+      "actual_reply_score": 45.0,
+      "actual_reply_ge50": 0
+    },
+    {
+      "pairing_key": 20303058,
+      "game_index": 12,
+      "bag": 8,
+      "pred_p50": 0.09375,
+      "pred_mean_max": 31.359375,
+      "actual_reply_score": 23.0,
+      "actual_reply_ge50": 0
+    },
+    {
+      "pairing_key": 20303058,
+      "game_index": 12,
+      "bag": 4,
+      "pred_p50": 0.0,
+      "pred_mean_max": 22.40625,
+      "actual_reply_score": 15.0,
+      "actual_reply_ge50": 0
+    },
+    {
+      "pairing_key": 20303058,
+      "game_index": 13,
+      "bag": 14,
+      "pred_p50": 0.203125,
+      "pred_mean_max": 38.9375,
+      "actual_reply_score": 16.0,
+      "actual_reply_ge50": 0
+    },
+    {
+      "pairing_key": 20303058,
+      "game_index": 13,
+      "bag": 7,
+      "pred_p50": 0.234375,
+      "pred_mean_max": 41.234375,
+      "actual_reply_score": 48.0,
+      "actual_reply_ge50": 0
+    },
+    {
+      "pairing_key": 20303058,
+      "game_index": 13,
+      "bag": 1,
+      "pred_p50": 0.0,
+      "pred_mean_max": 36.828125,
+      "actual_reply_score": 21.0,
+      "actual_reply_ge50": 0
+    },
+    {
+      "pairing_key": 20303059,
+      "game_index": 14,
+      "bag": 14,
+      "pred_p50": 0.0,
+      "pred_mean_max": 23.546875,
+      "actual_reply_score": 23.0,
+      "actual_reply_ge50": 0
+    },
+    {
+      "pairing_key": 20303059,
+      "game_index": 14,
+      "bag": 9,
+      "pred_p50": 0.0,
+      "pred_mean_max": 23.234375,
+      "actual_reply_score": 0.0,
+      "actual_reply_ge50": 0
+    },
+    {
+      "pairing_key": 20303059,
+      "game_index": 14,
+      "bag": 7,
+      "pred_p50": 0.0,
+      "pred_mean_max": 26.65625,
+      "actual_reply_score": 5.0,
+      "actual_reply_ge50": 0
+    },
+    {
+      "pairing_key": 20303059,
+      "game_index": 14,
+      "bag": 2,
+      "pred_p50": 0.0,
+      "pred_mean_max": 28.890625,
+      "actual_reply_score": 10.0,
+      "actual_reply_ge50": 0
+    },
+    {
+      "pairing_key": 20303059,
+      "game_index": 15,
+      "bag": 11,
+      "pred_p50": 0.140625,
+      "pred_mean_max": 38.4375,
+      "actual_reply_score": 6.0,
+      "actual_reply_ge50": 0
+    },
+    {
+      "pairing_key": 20303059,
+      "game_index": 15,
+      "bag": 6,
+      "pred_p50": 0.0625,
+      "pred_mean_max": 35.34375,
+      "actual_reply_score": 24.0,
+      "actual_reply_ge50": 0
+    },
+    {
+      "pairing_key": 20303060,
+      "game_index": 16,
+      "bag": 12,
+      "pred_p50": 0.203125,
+      "pred_mean_max": 38.78125,
+      "actual_reply_score": 23.0,
+      "actual_reply_ge50": 0
+    },
+    {
+      "pairing_key": 20303060,
+      "game_index": 16,
+      "bag": 8,
+      "pred_p50": 0.125,
+      "pred_mean_max": 27.8125,
+      "actual_reply_score": 20.0,
+      "actual_reply_ge50": 0
+    },
+    {
+      "pairing_key": 20303060,
+      "game_index": 16,
+      "bag": 1,
+      "pred_p50": 0.0,
+      "pred_mean_max": 13.0,
+      "actual_reply_score": 8.0,
+      "actual_reply_ge50": 0
+    },
+    {
+      "pairing_key": 20303060,
+      "game_index": 17,
+      "bag": 8,
+      "pred_p50": 0.015625,
+      "pred_mean_max": 26.71875,
+      "actual_reply_score": 19.0,
+      "actual_reply_ge50": 0
+    },
+    {
+      "pairing_key": 20303060,
+      "game_index": 17,
+      "bag": 1,
+      "pred_p50": 0.0,
+      "pred_mean_max": 14.0,
+      "actual_reply_score": 7.0,
+      "actual_reply_ge50": 0
+    },
+    {
+      "pairing_key": 20303061,
+      "game_index": 18,
+      "bag": 11,
+      "pred_p50": 0.234375,
+      "pred_mean_max": 45.0,
+      "actual_reply_score": 22.0,
+      "actual_reply_ge50": 0
+    },
+    {
+      "pairing_key": 20303061,
+      "game_index": 18,
+      "bag": 6,
+      "pred_p50": 0.390625,
+      "pred_mean_max": 52.640625,
+      "actual_reply_score": 76.0,
+      "actual_reply_ge50": 1
+    },
+    {
+      "pairing_key": 20303061,
+      "game_index": 19,
+      "bag": 13,
+      "pred_p50": 0.296875,
+      "pred_mean_max": 47.390625,
+      "actual_reply_score": 79.0,
+      "actual_reply_ge50": 1
+    },
+    {
+      "pairing_key": 20303061,
+      "game_index": 19,
+      "bag": 2,
+      "pred_p50": 0.375,
+      "pred_mean_max": 50.703125,
+      "actual_reply_score": 0.0,
+      "actual_reply_ge50": 0
+    },
+    {
+      "pairing_key": 20303062,
+      "game_index": 20,
+      "bag": 8,
+      "pred_p50": 0.234375,
+      "pred_mean_max": 42.625,
+      "actual_reply_score": 14.0,
+      "actual_reply_ge50": 0
+    },
+    {
+      "pairing_key": 20303062,
+      "game_index": 20,
+      "bag": 1,
+      "pred_p50": 0.0,
+      "pred_mean_max": 46.5,
+      "actual_reply_score": 42.0,
+      "actual_reply_ge50": 0
+    },
+    {
+      "pairing_key": 20303062,
+      "game_index": 21,
+      "bag": 8,
+      "pred_p50": 0.046875,
+      "pred_mean_max": 35.328125,
+      "actual_reply_score": 25.0,
+      "actual_reply_ge50": 0
+    },
+    {
+      "pairing_key": 20303062,
+      "game_index": 21,
+      "bag": 2,
+      "pred_p50": 0.0,
+      "pred_mean_max": 35.984375,
+      "actual_reply_score": 36.0,
+      "actual_reply_ge50": 0
+    },
+    {
+      "pairing_key": 20303063,
+      "game_index": 22,
+      "bag": 10,
+      "pred_p50": 0.359375,
+      "pred_mean_max": 47.0,
+      "actual_reply_score": 18.0,
+      "actual_reply_ge50": 0
+    },
+    {
+      "pairing_key": 20303063,
+      "game_index": 22,
+      "bag": 5,
+      "pred_p50": 0.203125,
+      "pred_mean_max": 42.875,
+      "actual_reply_score": 2.0,
+      "actual_reply_ge50": 0
+    },
+    {
+      "pairing_key": 20303063,
+      "game_index": 22,
+      "bag": 1,
+      "pred_p50": 0.171875,
+      "pred_mean_max": 43.625,
+      "actual_reply_score": 28.0,
+      "actual_reply_ge50": 0
+    },
+    {
+      "pairing_key": 20303063,
+      "game_index": 23,
+      "bag": 12,
+      "pred_p50": 0.078125,
+      "pred_mean_max": 27.46875,
+      "actual_reply_score": 13.0,
+      "actual_reply_ge50": 0
+    },
+    {
+      "pairing_key": 20303063,
+      "game_index": 23,
+      "bag": 6,
+      "pred_p50": 0.046875,
+      "pred_mean_max": 23.765625,
+      "actual_reply_score": 16.0,
+      "actual_reply_ge50": 0
+    },
+    {
+      "pairing_key": 20303064,
+      "game_index": 24,
+      "bag": 5,
+      "pred_p50": 0.625,
+      "pred_mean_max": 58.78125,
+      "actual_reply_score": 9.0,
+      "actual_reply_ge50": 0
+    },
+    {
+      "pairing_key": 20303064,
+      "game_index": 25,
+      "bag": 14,
+      "pred_p50": 0.125,
+      "pred_mean_max": 38.640625,
+      "actual_reply_score": 10.0,
+      "actual_reply_ge50": 0
+    },
+    {
+      "pairing_key": 20303064,
+      "game_index": 25,
+      "bag": 10,
+      "pred_p50": 0.28125,
+      "pred_mean_max": 45.703125,
+      "actual_reply_score": 31.0,
+      "actual_reply_ge50": 0
+    },
+    {
+      "pairing_key": 20303064,
+      "game_index": 25,
+      "bag": 1,
+      "pred_p50": 1.0,
+      "pred_mean_max": 80.84375,
+      "actual_reply_score": 114.0,
+      "actual_reply_ge50": 1
+    },
+    {
+      "pairing_key": 20303065,
+      "game_index": 26,
+      "bag": 5,
+      "pred_p50": 0.109375,
+      "pred_mean_max": 44.859375,
+      "actual_reply_score": 48.0,
+      "actual_reply_ge50": 0
+    },
+    {
+      "pairing_key": 20303065,
+      "game_index": 27,
+      "bag": 3,
+      "pred_p50": 0.015625,
+      "pred_mean_max": 35.609375,
+      "actual_reply_score": 0.0,
+      "actual_reply_ge50": 0
+    },
+    {
+      "pairing_key": 20303066,
+      "game_index": 28,
+      "bag": 11,
+      "pred_p50": 0.28125,
+      "pred_mean_max": 40.421875,
+      "actual_reply_score": 14.0,
+      "actual_reply_ge50": 0
+    },
+    {
+      "pairing_key": 20303066,
+      "game_index": 28,
+      "bag": 3,
+      "pred_p50": 0.703125,
+      "pred_mean_max": 96.015625,
+      "actual_reply_score": 64.0,
+      "actual_reply_ge50": 1
+    },
+    {
+      "pairing_key": 20303066,
+      "game_index": 29,
+      "bag": 7,
+      "pred_p50": 0.125,
+      "pred_mean_max": 45.953125,
+      "actual_reply_score": 18.0,
+      "actual_reply_ge50": 0
+    },
+    {
+      "pairing_key": 20303067,
+      "game_index": 30,
+      "bag": 10,
+      "pred_p50": 0.0,
+      "pred_mean_max": 26.96875,
+      "actual_reply_score": 11.0,
+      "actual_reply_ge50": 0
+    },
+    {
+      "pairing_key": 20303067,
+      "game_index": 30,
+      "bag": 2,
+      "pred_p50": 0.0,
+      "pred_mean_max": 29.671875,
+      "actual_reply_score": 18.0,
+      "actual_reply_ge50": 0
+    },
+    {
+      "pairing_key": 20303067,
+      "game_index": 31,
+      "bag": 11,
+      "pred_p50": 0.046875,
+      "pred_mean_max": 27.296875,
+      "actual_reply_score": 17.0,
+      "actual_reply_ge50": 0
+    },
+    {
+      "pairing_key": 20303067,
+      "game_index": 31,
+      "bag": 5,
+      "pred_p50": 0.03125,
+      "pred_mean_max": 24.234375,
+      "actual_reply_score": 11.0,
+      "actual_reply_ge50": 0
+    },
+    {
+      "pairing_key": 20303067,
+      "game_index": 31,
+      "bag": 1,
+      "pred_p50": 0.0,
+      "pred_mean_max": 25.109375,
+      "actual_reply_score": 20.0,
+      "actual_reply_ge50": 0
+    },
+    {
+      "pairing_key": 20303068,
+      "game_index": 32,
+      "bag": 14,
+      "pred_p50": 0.03125,
+      "pred_mean_max": 32.25,
+      "actual_reply_score": 20.0,
+      "actual_reply_ge50": 0
+    },
+    {
+      "pairing_key": 20303068,
+      "game_index": 32,
+      "bag": 9,
+      "pred_p50": 0.0625,
+      "pred_mean_max": 31.125,
+      "actual_reply_score": 35.0,
+      "actual_reply_ge50": 0
+    },
+    {
+      "pairing_key": 20303068,
+      "game_index": 32,
+      "bag": 3,
+      "pred_p50": 0.0,
+      "pred_mean_max": 29.859375,
+      "actual_reply_score": 6.0,
+      "actual_reply_ge50": 0
+    },
+    {
+      "pairing_key": 20303068,
+      "game_index": 33,
+      "bag": 13,
+      "pred_p50": 0.3125,
+      "pred_mean_max": 42.25,
+      "actual_reply_score": 21.0,
+      "actual_reply_ge50": 0
+    },
+    {
+      "pairing_key": 20303068,
+      "game_index": 33,
+      "bag": 7,
+      "pred_p50": 0.515625,
+      "pred_mean_max": 51.890625,
+      "actual_reply_score": 16.0,
+      "actual_reply_ge50": 0
+    },
+    {
+      "pairing_key": 20303068,
+      "game_index": 33,
+      "bag": 1,
+      "pred_p50": 0.90625,
+      "pred_mean_max": 76.234375,
+      "actual_reply_score": 72.0,
+      "actual_reply_ge50": 1
+    },
+    {
+      "pairing_key": 20303069,
+      "game_index": 34,
+      "bag": 9,
+      "pred_p50": 0.265625,
+      "pred_mean_max": 44.21875,
+      "actual_reply_score": 17.0,
+      "actual_reply_ge50": 0
+    },
+    {
+      "pairing_key": 20303069,
+      "game_index": 34,
+      "bag": 1,
+      "pred_p50": 0.359375,
+      "pred_mean_max": 40.484375,
+      "actual_reply_score": 99.0,
+      "actual_reply_ge50": 1
+    },
+    {
+      "pairing_key": 20303069,
+      "game_index": 35,
+      "bag": 13,
+      "pred_p50": 0.3125,
+      "pred_mean_max": 43.65625,
+      "actual_reply_score": 25.0,
+      "actual_reply_ge50": 0
+    },
+    {
+      "pairing_key": 20303069,
+      "game_index": 35,
+      "bag": 2,
+      "pred_p50": 0.0,
+      "pred_mean_max": 38.234375,
+      "actual_reply_score": 0.0,
+      "actual_reply_ge50": 0
+    },
+    {
+      "pairing_key": 20303070,
+      "game_index": 36,
+      "bag": 2,
+      "pred_p50": 0.0,
+      "pred_mean_max": 35.234375,
+      "actual_reply_score": 41.0,
+      "actual_reply_ge50": 0
+    },
+    {
+      "pairing_key": 20303070,
+      "game_index": 37,
+      "bag": 8,
+      "pred_p50": 0.265625,
+      "pred_mean_max": 40.109375,
+      "actual_reply_score": 25.0,
+      "actual_reply_ge50": 0
+    },
+    {
+      "pairing_key": 20303070,
+      "game_index": 37,
+      "bag": 1,
+      "pred_p50": 0.75,
+      "pred_mean_max": 71.390625,
+      "actual_reply_score": 109.0,
+      "actual_reply_ge50": 1
+    },
+    {
+      "pairing_key": 20303071,
+      "game_index": 38,
+      "bag": 7,
+      "pred_p50": 0.015625,
+      "pred_mean_max": 24.8125,
+      "actual_reply_score": 19.0,
+      "actual_reply_ge50": 0
+    },
+    {
+      "pairing_key": 20303071,
+      "game_index": 38,
+      "bag": 3,
+      "pred_p50": 0.0,
+      "pred_mean_max": 38.078125,
+      "actual_reply_score": 28.0,
+      "actual_reply_ge50": 0
+    },
+    {
+      "pairing_key": 20303071,
+      "game_index": 39,
+      "bag": 14,
+      "pred_p50": 0.046875,
+      "pred_mean_max": 36.828125,
+      "actual_reply_score": 46.0,
+      "actual_reply_ge50": 0
+    },
+    {
+      "pairing_key": 20303071,
+      "game_index": 39,
+      "bag": 7,
+      "pred_p50": 0.046875,
+      "pred_mean_max": 32.734375,
+      "actual_reply_score": 14.0,
+      "actual_reply_ge50": 0
+    },
+    {
+      "pairing_key": 20303071,
+      "game_index": 39,
+      "bag": 1,
+      "pred_p50": 0.0,
+      "pred_mean_max": 35.140625,
+      "actual_reply_score": 16.0,
+      "actual_reply_ge50": 0
+    },
+    {
+      "pairing_key": 20303072,
+      "game_index": 40,
+      "bag": 10,
+      "pred_p50": 0.4375,
+      "pred_mean_max": 46.046875,
+      "actual_reply_score": 24.0,
+      "actual_reply_ge50": 0
+    },
+    {
+      "pairing_key": 20303072,
+      "game_index": 40,
+      "bag": 1,
+      "pred_p50": 0.0,
+      "pred_mean_max": 28.0625,
+      "actual_reply_score": 0.0,
+      "actual_reply_ge50": 0
+    },
+    {
+      "pairing_key": 20303072,
+      "game_index": 41,
+      "bag": 10,
+      "pred_p50": 0.390625,
+      "pred_mean_max": 51.5,
+      "actual_reply_score": 14.0,
+      "actual_reply_ge50": 0
+    },
+    {
+      "pairing_key": 20303072,
+      "game_index": 41,
+      "bag": 2,
+      "pred_p50": 0.0,
+      "pred_mean_max": 31.5,
+      "actual_reply_score": 28.0,
+      "actual_reply_ge50": 0
+    },
+    {
+      "pairing_key": 20303073,
+      "game_index": 42,
+      "bag": 12,
+      "pred_p50": 0.046875,
+      "pred_mean_max": 34.640625,
+      "actual_reply_score": 27.0,
+      "actual_reply_ge50": 0
+    },
+    {
+      "pairing_key": 20303073,
+      "game_index": 42,
+      "bag": 5,
+      "pred_p50": 0.0625,
+      "pred_mean_max": 34.953125,
+      "actual_reply_score": 0.0,
+      "actual_reply_ge50": 0
+    },
+    {
+      "pairing_key": 20303073,
+      "game_index": 43,
+      "bag": 11,
+      "pred_p50": 0.15625,
+      "pred_mean_max": 41.8125,
+      "actual_reply_score": 33.0,
+      "actual_reply_ge50": 0
+    },
+    {
+      "pairing_key": 20303073,
+      "game_index": 43,
+      "bag": 3,
+      "pred_p50": 0.03125,
+      "pred_mean_max": 34.484375,
+      "actual_reply_score": 38.0,
+      "actual_reply_ge50": 0
+    },
+    {
+      "pairing_key": 20303074,
+      "game_index": 44,
+      "bag": 13,
+      "pred_p50": 0.046875,
+      "pred_mean_max": 34.59375,
+      "actual_reply_score": 16.0,
+      "actual_reply_ge50": 0
+    },
+    {
+      "pairing_key": 20303074,
+      "game_index": 44,
+      "bag": 3,
+      "pred_p50": 0.109375,
+      "pred_mean_max": 39.734375,
+      "actual_reply_score": 27.0,
+      "actual_reply_ge50": 0
+    },
+    {
+      "pairing_key": 20303074,
+      "game_index": 45,
+      "bag": 11,
+      "pred_p50": 0.0,
+      "pred_mean_max": 30.84375,
+      "actual_reply_score": 33.0,
+      "actual_reply_ge50": 0
+    },
+    {
+      "pairing_key": 20303074,
+      "game_index": 45,
+      "bag": 3,
+      "pred_p50": 0.0,
+      "pred_mean_max": 27.671875,
+      "actual_reply_score": 16.0,
+      "actual_reply_ge50": 0
+    },
+    {
+      "pairing_key": 20303075,
+      "game_index": 46,
+      "bag": 12,
+      "pred_p50": 0.390625,
+      "pred_mean_max": 44.875,
+      "actual_reply_score": 16.0,
+      "actual_reply_ge50": 0
+    },
+    {
+      "pairing_key": 20303075,
+      "game_index": 46,
+      "bag": 2,
+      "pred_p50": 0.6875,
+      "pred_mean_max": 59.71875,
+      "actual_reply_score": 0.0,
+      "actual_reply_ge50": 0
+    },
+    {
+      "pairing_key": 20303075,
+      "game_index": 47,
+      "bag": 14,
+      "pred_p50": 0.21875,
+      "pred_mean_max": 39.65625,
+      "actual_reply_score": 28.0,
+      "actual_reply_ge50": 0
+    },
+    {
+      "pairing_key": 20303075,
+      "game_index": 47,
+      "bag": 6,
+      "pred_p50": 0.125,
+      "pred_mean_max": 34.609375,
+      "actual_reply_score": 13.0,
+      "actual_reply_ge50": 0
+    },
+    {
+      "pairing_key": 20303075,
+      "game_index": 47,
+      "bag": 2,
+      "pred_p50": 0.03125,
+      "pred_mean_max": 32.234375,
+      "actual_reply_score": 0.0,
+      "actual_reply_ge50": 0
+    },
+    {
+      "pairing_key": 20303076,
+      "game_index": 48,
+      "bag": 13,
+      "pred_p50": 0.015625,
+      "pred_mean_max": 30.984375,
+      "actual_reply_score": 35.0,
+      "actual_reply_ge50": 0
+    },
+    {
+      "pairing_key": 20303076,
+      "game_index": 48,
+      "bag": 4,
+      "pred_p50": 0.0,
+      "pred_mean_max": 28.3125,
+      "actual_reply_score": 9.0,
+      "actual_reply_ge50": 0
+    },
+    {
+      "pairing_key": 20303076,
+      "game_index": 49,
+      "bag": 14,
+      "pred_p50": 0.125,
+      "pred_mean_max": 24.328125,
+      "actual_reply_score": 6.0,
+      "actual_reply_ge50": 0
+    },
+    {
+      "pairing_key": 20303076,
+      "game_index": 49,
+      "bag": 8,
+      "pred_p50": 0.03125,
+      "pred_mean_max": 38.8125,
+      "actual_reply_score": 26.0,
+      "actual_reply_ge50": 0
+    },
+    {
+      "pairing_key": 20303076,
+      "game_index": 49,
+      "bag": 1,
+      "pred_p50": 0.15625,
+      "pred_mean_max": 34.25,
+      "actual_reply_score": 24.0,
+      "actual_reply_ge50": 0
+    },
+    {
+      "pairing_key": 20303077,
+      "game_index": 50,
+      "bag": 11,
+      "pred_p50": 0.0625,
+      "pred_mean_max": 29.625,
+      "actual_reply_score": 18.0,
+      "actual_reply_ge50": 0
+    },
+    {
+      "pairing_key": 20303077,
+      "game_index": 50,
+      "bag": 4,
+      "pred_p50": 0.015625,
+      "pred_mean_max": 26.96875,
+      "actual_reply_score": 30.0,
+      "actual_reply_ge50": 0
+    },
+    {
+      "pairing_key": 20303077,
+      "game_index": 51,
+      "bag": 11,
+      "pred_p50": 0.09375,
+      "pred_mean_max": 35.5,
+      "actual_reply_score": 10.0,
+      "actual_reply_ge50": 0
+    },
+    {
+      "pairing_key": 20303077,
+      "game_index": 51,
+      "bag": 1,
+      "pred_p50": 0.109375,
+      "pred_mean_max": 44.625,
+      "actual_reply_score": 42.0,
+      "actual_reply_ge50": 0
+    },
+    {
+      "pairing_key": 20303078,
+      "game_index": 52,
+      "bag": 11,
+      "pred_p50": 0.546875,
+      "pred_mean_max": 59.59375,
+      "actual_reply_score": 131.0,
+      "actual_reply_ge50": 1
+    },
+    {
+      "pairing_key": 20303078,
+      "game_index": 53,
+      "bag": 9,
+      "pred_p50": 0.015625,
+      "pred_mean_max": 30.625,
+      "actual_reply_score": 14.0,
+      "actual_reply_ge50": 0
+    },
+    {
+      "pairing_key": 20303079,
+      "game_index": 54,
+      "bag": 6,
+      "pred_p50": 0.09375,
+      "pred_mean_max": 35.28125,
+      "actual_reply_score": 22.0,
+      "actual_reply_ge50": 0
+    },
+    {
+      "pairing_key": 20303079,
+      "game_index": 55,
+      "bag": 5,
+      "pred_p50": 0.0,
+      "pred_mean_max": 30.9375,
+      "actual_reply_score": 45.0,
+      "actual_reply_ge50": 0
+    },
+    {
+      "pairing_key": 20303080,
+      "game_index": 56,
+      "bag": 10,
+      "pred_p50": 0.015625,
+      "pred_mean_max": 36.171875,
+      "actual_reply_score": 39.0,
+      "actual_reply_ge50": 0
+    },
+    {
+      "pairing_key": 20303080,
+      "game_index": 56,
+      "bag": 3,
+      "pred_p50": 0.0,
+      "pred_mean_max": 17.09375,
+      "actual_reply_score": 16.0,
+      "actual_reply_ge50": 0
+    },
+    {
+      "pairing_key": 20303080,
+      "game_index": 57,
+      "bag": 12,
+      "pred_p50": 0.0625,
+      "pred_mean_max": 32.453125,
+      "actual_reply_score": 27.0,
+      "actual_reply_ge50": 0
+    },
+    {
+      "pairing_key": 20303080,
+      "game_index": 57,
+      "bag": 5,
+      "pred_p50": 0.03125,
+      "pred_mean_max": 32.546875,
+      "actual_reply_score": 36.0,
+      "actual_reply_ge50": 0
+    },
+    {
+      "pairing_key": 20303081,
+      "game_index": 58,
+      "bag": 11,
+      "pred_p50": 0.0,
+      "pred_mean_max": 22.5625,
+      "actual_reply_score": 16.0,
+      "actual_reply_ge50": 0
+    },
+    {
+      "pairing_key": 20303081,
+      "game_index": 58,
+      "bag": 6,
+      "pred_p50": 0.015625,
+      "pred_mean_max": 20.171875,
+      "actual_reply_score": 6.0,
+      "actual_reply_ge50": 0
+    },
+    {
+      "pairing_key": 20303081,
+      "game_index": 58,
+      "bag": 1,
+      "pred_p50": 0.0,
+      "pred_mean_max": 15.0,
+      "actual_reply_score": 13.0,
+      "actual_reply_ge50": 0
+    },
+    {
+      "pairing_key": 20303081,
+      "game_index": 59,
+      "bag": 10,
+      "pred_p50": 0.296875,
+      "pred_mean_max": 39.90625,
+      "actual_reply_score": 50.0,
+      "actual_reply_ge50": 1
+    },
+    {
+      "pairing_key": 20303081,
+      "game_index": 59,
+      "bag": 3,
+      "pred_p50": 0.0,
+      "pred_mean_max": 24.234375,
+      "actual_reply_score": 0.0,
+      "actual_reply_ge50": 0
+    },
+    {
+      "pairing_key": 20303082,
+      "game_index": 60,
+      "bag": 11,
+      "pred_p50": 0.078125,
+      "pred_mean_max": 29.09375,
+      "actual_reply_score": 8.0,
+      "actual_reply_ge50": 0
+    },
+    {
+      "pairing_key": 20303082,
+      "game_index": 60,
+      "bag": 5,
+      "pred_p50": 0.125,
+      "pred_mean_max": 34.046875,
+      "actual_reply_score": 12.0,
+      "actual_reply_ge50": 0
+    },
+    {
+      "pairing_key": 20303082,
+      "game_index": 61,
+      "bag": 4,
+      "pred_p50": 0.0,
+      "pred_mean_max": 25.6875,
+      "actual_reply_score": 31.0,
+      "actual_reply_ge50": 0
+    },
+    {
+      "pairing_key": 20303083,
+      "game_index": 62,
+      "bag": 13,
+      "pred_p50": 0.078125,
+      "pred_mean_max": 37.453125,
+      "actual_reply_score": 35.0,
+      "actual_reply_ge50": 0
+    },
+    {
+      "pairing_key": 20303083,
+      "game_index": 62,
+      "bag": 2,
+      "pred_p50": 0.03125,
+      "pred_mean_max": 26.890625,
+      "actual_reply_score": 20.0,
+      "actual_reply_ge50": 0
+    },
+    {
+      "pairing_key": 20303083,
+      "game_index": 63,
+      "bag": 8,
+      "pred_p50": 0.203125,
+      "pred_mean_max": 35.65625,
+      "actual_reply_score": 31.0,
+      "actual_reply_ge50": 0
+    }
+  ],
+  "strength_inference_permitted": false
+}

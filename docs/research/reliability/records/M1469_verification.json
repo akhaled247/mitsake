@@ -1,0 +1,93 @@
+{
+  "schema": "mitsake-verification-record/v1",
+  "experiment_id": "M1469",
+  "revision": "M1469-freeze-7a81b1f5a5bdf07a51f349f551feb23b088f13acbd488caaccfc6541e2124fbc",
+  "risk_tier": 2,
+  "hypothesis": "Focused depth-2 top-3x8 search improves match points vs champion 6x4 depth-1 on Macondo go auto",
+  "expected_mechanism": "Narrower static support with deeper opponent-reply lookahead and more two-ply trials",
+  "competing_explanations": [
+    "Narrow support omits good moves",
+    "Deeper two-ply estimate is misaligned with Macondo outcomes"
+  ],
+  "primary_outcome": "paired cluster match points",
+  "controls": "Unchanged champion defaults; same seeds/clocks/opponent",
+  "acceptance_criterion": "Screen gate: both audits pass, delta MP>=+0.02, spread delta>0; confirmation before adoption",
+  "stopping_rule": "20 clusters/40 games per arm; no interim outcomes",
+  "budget": "2000ms clocks, 20ms reserve, 4 workers each, 2100ms audit ceiling",
+  "preregistered": true,
+  "verified_after_final_edit": true,
+  "claims": [
+    {
+      "text": "M1469 preflight changed 12/60 actions with deterministic repeats 60/60 and no >2000ms candidate call.",
+      "level": "Unit-tested",
+      "evidence": {
+        "command": "m1469_focused_depth2_preflight.py",
+        "artifact": "ai-vault-scrabble/AI_Vault/experiments/M1469_development_preflight.json",
+        "result": "12/60 changes; repeats 60/60; candidate mean/p95/max 225.2/430.2/691.5ms zero >2000ms",
+        "revision": "M1469-freeze-7a81b1f5a5bdf07a51f349f551feb23b088f13acbd488caaccfc6541e2124fbc",
+        "exit_code": 0
+      }
+    },
+    {
+      "text": "Both M1469 arms passed blind audits and source freeze verification with only search allocation/horizon differing.",
+      "level": "Independently verified",
+      "evidence": {
+        "command": "m1469_panel_tools.py verify; audit main control/candidate 20304249 20",
+        "artifact": "ai-vault-scrabble/AI_Vault/experiments/M1469_main_control_audit.json; M1469_main_candidate_audit.json",
+        "result": "freeze verified; both 40-game audits integrity_pass; zero >2100ms",
+        "revision": "M1469-freeze-7a81b1f5a5bdf07a51f349f551feb23b088f13acbd488caaccfc6541e2124fbc",
+        "exit_code": 0
+      }
+    },
+    {
+      "text": "M1469 screen failed; candidate 13-0-27 vs control 16-1-23; delta MP -0.0875 CI [-0.25,+0.075], spread -18.850; no default change.",
+      "level": "Inconclusive",
+      "evidence": {
+        "command": "m1469_panel_tools.py analyze",
+        "artifact": "ai-vault-scrabble/AI_Vault/experiments/M1469_summary.json; M1469_results.md",
+        "result": "advance_screen=false; adoption_authorized=false; seeds consumed",
+        "revision": "M1469-freeze-7a81b1f5a5bdf07a51f349f551feb23b088f13acbd488caaccfc6541e2124fbc",
+        "exit_code": 0
+      }
+    }
+  ],
+  "requirements_matrix": "docs/research/reliability/matrices/M1469.json",
+  "test_discrimination": [
+    {
+      "id": "TD1",
+      "incorrect_implementation": "Set depth2/trials/candidates in both arms or wrong caps",
+      "mutant_or_defect_application": "Audit metadata asserts 6/4/1/2500 control vs 3/8/2/1800 candidate",
+      "observed_failure": "Would fail audit; observed both audits integrity_pass",
+      "reproduced": true
+    }
+  ],
+  "diff_audit": {
+    "base": "6b583c5d",
+    "unjustified_changes": [],
+    "justification_file": null
+  },
+  "regression_test_changes": [],
+  "review": {
+    "type": "fresh_context",
+    "packet": "M1469 prereg/preflight/audits; prior depth2 proxy evidence",
+    "findings": [
+      "Focused depth2 showed no gain and negative point estimate; route closed."
+    ],
+    "reproduced_findings": []
+  },
+  "statistical": {
+    "primary_metric": "paired cluster match points",
+    "effect_size": -0.0875,
+    "ci_low": -0.25,
+    "ci_high": 0.075,
+    "independent_validation_seeds": "20304249-20304268",
+    "preregistered": true,
+    "stopping_rule": "fixed 20 clusters / 40 games per arm",
+    "outcome": "rejected",
+    "confirmatory_validation": false
+  },
+  "raw_results_artifact": "ai-vault-scrabble/AI_Vault/experiments/M1469_summary.json",
+  "outcome": "rejected",
+  "implementation_accepted": true,
+  "experiment_accepted": false
+}

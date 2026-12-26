@@ -1,0 +1,9 @@
+﻿# M1308 action-length and refill-tempo terminal pilot closeout
+
+**Disposition: CLOSED / NO ACTIONABLE TIMING SIGNAL.** The registered pairwise root intervention did not advance.
+
+The corrected run selected the first eight eligible public current-policy views from distinct seeds 13080101–13080111 (bag 15–60). Each champion move and admitted alternative differed by at least two tiles and at most 2.0 static-equity points; orientation used actual tiles played. The 8 roots were evaluated on 12 shared hidden-rack/refill worlds under `max_score` and `depth1_search` continuations (192 matched root/world/policy pairs).
+
+All 384 terminal traces passed replay checks; deterministic replay of the first root/world/arm matched outcome, spread, and full public trace. Mean absolute root-cluster W/D effect reached 0.125 under max-score and 0.151 under depth1-search, but only 5/8 roots had a nonzero cluster sign consistent across both continuations (gate: 6/8). Mean W/D delta was -0.0625 (cluster bootstrap 95% CI [-0.2083,+0.0469]) under max-score and +0.0156 ([-0.1042,+0.1406]) under depth1-search. Spread deltas were -9.06 ([-21.80,+3.94]) and +2.70 ([-10.26,+14.43]). **The primary gate failed; direction was continuation-dependent.** These development counterfactuals do not show that tile turnover improves play and are not strength evidence.
+
+No source/default change. Retire the generic action-length bonus hypothesis on this evidence; do not retune the coefficient or pool. The first runner had an asymmetric tile-count filter and its partial outputs were preserved/excluded (`M1308_invalid_direction_filter_*`). Corrected execution's temporary “interrupted” label was reversed by amendments 02–03 after checking the process tree; the original corrected run completed. The corrected pilot's evidence is `M1308_views.json`, `M1308_progress.jsonl`, `M1308_summary.json`, source freeze, preregistration, and protocol amendments 01–03.

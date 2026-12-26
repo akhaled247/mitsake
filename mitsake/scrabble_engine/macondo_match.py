@@ -114,6 +114,7 @@ def _search_agent(
     decision_trace: bool = False,
     endgame_aware_eval: bool = False,
     pre_endgame_aware_eval: bool = False,
+    immediate_rackout_override: bool = False,
 ) -> SearchAgent:
     return SearchAgent(
         seed=game_seed,
@@ -184,6 +185,7 @@ def _search_agent(
         decision_trace=decision_trace,
         endgame_aware_eval=endgame_aware_eval,
         pre_endgame_aware_eval=pre_endgame_aware_eval,
+        immediate_rackout_override=immediate_rackout_override,
         total_decision_deadline_ms=total_decision_deadline_ms,
         search_cooperative_movegen_deadline=cooperative_movegen_deadline,
         search_decision_deadline_reserve_ms=decision_deadline_reserve_ms,
@@ -271,6 +273,7 @@ def play_search_vs_macondo(
     search_cached_equity_rank_keys: bool = True,
     search_endgame_aware_eval: bool = False,
     search_pre_endgame_aware_eval: bool = False,
+    search_immediate_rackout_override: bool = False,
     search_decision_diagnostics: bool = False,
     collect_decision_wall: bool = False,
     collect_macondo_bestplay_wall: bool = False,
@@ -408,6 +411,7 @@ def play_search_vs_macondo(
         decision_trace=search_decision_diagnostics,
         endgame_aware_eval=search_endgame_aware_eval,
         pre_endgame_aware_eval=search_pre_endgame_aware_eval,
+        immediate_rackout_override=search_immediate_rackout_override,
         cooperative_movegen_deadline=search_cooperative_movegen_deadline,
         decision_deadline_reserve_ms=search_decision_deadline_reserve_ms,
         total_decision_deadline_ms=total_decision_deadline_ms,

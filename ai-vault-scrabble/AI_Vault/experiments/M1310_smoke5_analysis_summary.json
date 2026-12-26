@@ -1,0 +1,44 @@
+{
+  "experiment": "M1310",
+  "status": "SCREEN_ANALYZED_AFTER_BLIND_AUDIT",
+  "clusters": 1,
+  "games_per_arm": 2,
+  "rollout_minus_static_mean_match_points": -0.0,
+  "rollout_minus_static_match_points_ci95": [
+    -0.0,
+    -0.0
+  ],
+  "static_minus_rollout_cluster_deltas_match_points": [
+    -0.0
+  ],
+  "static_minus_rollout_mean_spread": 40.5,
+  "static_minus_rollout_spread_ci95": [
+    40.5,
+    40.5
+  ],
+  "paired_action_states": 11,
+  "changed_actions": 1,
+  "action_change_fraction_on_exact_shared_public_states": 0.09090909090909091,
+  "arm_totals": {
+    "rollout": {
+      "search_ms": 1410.5970000000002,
+      "macondo_ms": 32130.171999999995,
+      "wins": 1,
+      "draws": 0,
+      "losses": 1
+    },
+    "static": {
+      "search_ms": 7120.897000000001,
+      "macondo_ms": 28093.270000000004,
+      "wins": 1,
+      "draws": 0,
+      "losses": 1
+    }
+  },
+  "bootstrap_resamples": 20000,
+  "bootstrap_seed": 13101001,
+  "audit_sha256": {
+    "M1310_smoke5_control": "b5d75147f1910c7bd691fa25360647f9ecf49202f2d6b36a0f90fba88f9568bc",
+    "M1310_smoke5_static": "808dc232d785836090a7f9097f49eee09fe3e2f878522edffe1dcd7a5c2ebaee"
+  }
+}

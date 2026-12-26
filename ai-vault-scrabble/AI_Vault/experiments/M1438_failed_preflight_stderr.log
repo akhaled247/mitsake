@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "C:\GitHub\scrabble\mitsake\scripts\m1438_bagzero_opponent_rackout_screen.py", line 296, in <module>
+    main()
+    ~~~~^^
+  File "C:\GitHub\scrabble\mitsake\scripts\m1438_bagzero_opponent_rackout_screen.py", line 292, in main
+    run("smoke" if args.smoke else "main")
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\GitHub\scrabble\mitsake\scripts\m1438_bagzero_opponent_rackout_screen.py", line 242, in run
+    rec = inspect_root(row, lex)
+  File "C:\GitHub\scrabble\mitsake\scripts\m1438_bagzero_opponent_rackout_screen.py", line 181, in inspect_root
+    move = logged_move(game, row, lex)
+  File "C:\GitHub\scrabble\mitsake\scripts\m1438_bagzero_opponent_rackout_screen.py", line 158, in logged_move
+    raise RuntimeError("logged score differs from native replay")
+RuntimeError: logged score differs from native replay

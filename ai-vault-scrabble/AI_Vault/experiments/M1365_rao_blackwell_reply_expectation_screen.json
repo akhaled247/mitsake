@@ -1,0 +1,626 @@
+﻿{
+    "experiment":  "M1365",
+    "stage":  "CLOSED_NO_ADVANCE_ACTION_GATE_FAILED",
+    "prereg_sha256":  "d93360b0c291ab5adabe0352b2f3d13ef28ba911dfdf4a6aa9ffd55ee9d293ac",
+    "runner_sha256":  "9c71090368203f9ce1c0a37f2e1a1a9d8c61ea322f862bebd3ef73ebec295982",
+    "git_head":  "b831f12993491d309d04e9a0c594275bc1a8a397",
+    "source_sha256":  {
+                          "mitsake/scrabble_native/src/search.rs":  "E34F4BEFABFBBAB8817730583D74BEE77138C1F0B4A3A7F112598B7DC9ED9283",
+                          "mitsake/scrabble_engine/native_bridge.py":  "30490CF7D9EE88B03E06FFA89B283C2EF8FEA21D1AACE3127592E0AFA368A954",
+                          "mitsake/scrabble_engine/agents.py":  "CF0225DF1341DE449727A9635847997D69D7B07FB74E474F67CE0C78956F9AC0",
+                          "mitsake/scrabble_native/src/lib.rs":  "CEA094D531BF19F81CC27E4947E820B434B8BD15B971D4456C3B4CC85E226ADD",
+                          "mitsake/scripts/m1365_rao_blackwell_reply_expectation_screen.py":  "9C71090368203F9CE1C0A37F2E1A1A9D8C61EA322F862BEBD3EF73EBEC295982"
+                      },
+    "native_extension_path":  "C:\\GitHub\\scrabble\\mitsake\\.venv\\Lib\\site-packages\\scrabble_native\\__init__.py",
+    "native_extension_sha256":  "B9FE3702D508F4551FF983392C5D74E5E56395E80146A298F8A1A149D9F2038B",
+    "seed_ids":  [
+                     13650101,
+                     13650102,
+                     13650103,
+                     13650104,
+                     13650105,
+                     13650106,
+                     13650107,
+                     13650108,
+                     13650109,
+                     13650110,
+                     13650111,
+                     13650112,
+                     13650113,
+                     13650114,
+                     13650115,
+                     13650116,
+                     13650117,
+                     13650118,
+                     13650119,
+                     13650120
+                 ],
+    "roots":  [
+                  {
+                      "seed":  13650101,
+                      "ply":  10,
+                      "bag":  41,
+                      "board_tiles":  45,
+                      "arms":  [
+                                   {
+                                       "arm":  "control",
+                                       "reply_eval":  "max_score",
+                                       "route":  "native",
+                                       "action":  "14L PIU 10",
+                                       "legal":  true,
+                                       "wall_ms":  103.67620014585555,
+                                       "simulations":  24,
+                                       "native_search_call_ms":  102.94910008087754
+                                   },
+                                   {
+                                       "arm":  "t6_expected",
+                                       "reply_eval":  "equity_softmax_simming_expected",
+                                       "route":  "native",
+                                       "action":  "14L PIU 10",
+                                       "legal":  true,
+                                       "wall_ms":  124.56599995493889,
+                                       "simulations":  24,
+                                       "native_search_call_ms":  123.8140999339521
+                                   }
+                               ],
+                      "action_changed":  false
+                  },
+                  {
+                      "seed":  13650102,
+                      "ply":  10,
+                      "bag":  40,
+                      "board_tiles":  46,
+                      "arms":  [
+                                   {
+                                       "arm":  "control",
+                                       "reply_eval":  "max_score",
+                                       "route":  "native",
+                                       "action":  "O1 HADJI 90",
+                                       "legal":  true,
+                                       "wall_ms":  75.83009987138212,
+                                       "simulations":  24,
+                                       "native_search_call_ms":  75.29190019704401
+                                   },
+                                   {
+                                       "arm":  "t6_expected",
+                                       "reply_eval":  "equity_softmax_simming_expected",
+                                       "route":  "native",
+                                       "action":  "O1 HADJI 90",
+                                       "legal":  true,
+                                       "wall_ms":  106.41340003348887,
+                                       "simulations":  24,
+                                       "native_search_call_ms":  105.68789998069406
+                                   }
+                               ],
+                      "action_changed":  false
+                  },
+                  {
+                      "seed":  13650103,
+                      "ply":  10,
+                      "bag":  44,
+                      "board_tiles":  42,
+                      "arms":  [
+                                   {
+                                       "arm":  "control",
+                                       "reply_eval":  "max_score",
+                                       "route":  "native",
+                                       "action":  "N10 FENCE 51",
+                                       "legal":  true,
+                                       "wall_ms":  116.16310011595488,
+                                       "simulations":  24,
+                                       "native_search_call_ms":  115.41280010715127
+                                   },
+                                   {
+                                       "arm":  "t6_expected",
+                                       "reply_eval":  "equity_softmax_simming_expected",
+                                       "route":  "native",
+                                       "action":  "N10 FENCE 51",
+                                       "legal":  true,
+                                       "wall_ms":  156.1325998045504,
+                                       "simulations":  24,
+                                       "native_search_call_ms":  155.65140009857714
+                                   }
+                               ],
+                      "action_changed":  false
+                  },
+                  {
+                      "seed":  13650104,
+                      "ply":  10,
+                      "bag":  41,
+                      "board_tiles":  45,
+                      "arms":  [
+                                   {
+                                       "arm":  "control",
+                                       "reply_eval":  "max_score",
+                                       "route":  "native",
+                                       "action":  "9H OE 14",
+                                       "legal":  true,
+                                       "wall_ms":  38.14140008762479,
+                                       "simulations":  24,
+                                       "native_search_call_ms":  37.59379987604916
+                                   },
+                                   {
+                                       "arm":  "t6_expected",
+                                       "reply_eval":  "equity_softmax_simming_expected",
+                                       "route":  "native",
+                                       "action":  "9B OLE 11",
+                                       "legal":  true,
+                                       "wall_ms":  41.40039999037981,
+                                       "simulations":  24,
+                                       "native_search_call_ms":  40.9228999633342
+                                   }
+                               ],
+                      "action_changed":  true
+                  },
+                  {
+                      "seed":  13650105,
+                      "ply":  12,
+                      "bag":  34,
+                      "board_tiles":  52,
+                      "arms":  [
+                                   {
+                                       "arm":  "control",
+                                       "reply_eval":  "max_score",
+                                       "route":  "native",
+                                       "action":  "D12 GIVE 18",
+                                       "legal":  true,
+                                       "wall_ms":  106.64150002412498,
+                                       "simulations":  24,
+                                       "native_search_call_ms":  106.03100014850497
+                                   },
+                                   {
+                                       "arm":  "t6_expected",
+                                       "reply_eval":  "equity_softmax_simming_expected",
+                                       "route":  "native",
+                                       "action":  "D12 GIVE 18",
+                                       "legal":  true,
+                                       "wall_ms":  122.99439986236393,
+                                       "simulations":  24,
+                                       "native_search_call_ms":  122.5629998371005
+                                   }
+                               ],
+                      "action_changed":  false
+                  },
+                  {
+                      "seed":  13650106,
+                      "ply":  8,
+                      "bag":  40,
+                      "board_tiles":  46,
+                      "arms":  [
+                                   {
+                                       "arm":  "control",
+                                       "reply_eval":  "max_score",
+                                       "route":  "native",
+                                       "action":  "6C CIDERIES 65",
+                                       "legal":  true,
+                                       "wall_ms":  70.21980010904372,
+                                       "simulations":  24,
+                                       "native_search_call_ms":  69.65680001303554
+                                   },
+                                   {
+                                       "arm":  "t6_expected",
+                                       "reply_eval":  "equity_softmax_simming_expected",
+                                       "route":  "native",
+                                       "action":  "6C CIDERIES 65",
+                                       "legal":  true,
+                                       "wall_ms":  77.67369993962348,
+                                       "simulations":  24,
+                                       "native_search_call_ms":  77.15929998084903
+                                   }
+                               ],
+                      "action_changed":  false
+                  },
+                  {
+                      "seed":  13650107,
+                      "ply":  12,
+                      "bag":  42,
+                      "board_tiles":  44,
+                      "arms":  [
+                                   {
+                                       "arm":  "control",
+                                       "reply_eval":  "max_score",
+                                       "route":  "native",
+                                       "action":  "L12 TALA 14",
+                                       "legal":  true,
+                                       "wall_ms":  123.11920011416078,
+                                       "simulations":  24,
+                                       "native_search_call_ms":  122.49370012432337
+                                   },
+                                   {
+                                       "arm":  "t6_expected",
+                                       "reply_eval":  "equity_softmax_simming_expected",
+                                       "route":  "native",
+                                       "action":  "L12 TALA 14",
+                                       "legal":  true,
+                                       "wall_ms":  126.7518000677228,
+                                       "simulations":  24,
+                                       "native_search_call_ms":  126.28449988551438
+                                   }
+                               ],
+                      "action_changed":  false
+                  },
+                  {
+                      "seed":  13650108,
+                      "ply":  12,
+                      "bag":  44,
+                      "board_tiles":  42,
+                      "arms":  [
+                                   {
+                                       "arm":  "control",
+                                       "reply_eval":  "max_score",
+                                       "route":  "native",
+                                       "action":  "B10 OP 21",
+                                       "legal":  true,
+                                       "wall_ms":  90.2473998721689,
+                                       "simulations":  24,
+                                       "native_search_call_ms":  89.62879981845617
+                                   },
+                                   {
+                                       "arm":  "t6_expected",
+                                       "reply_eval":  "equity_softmax_simming_expected",
+                                       "route":  "native",
+                                       "action":  "B10 OP 21",
+                                       "legal":  true,
+                                       "wall_ms":  100.23809992708266,
+                                       "simulations":  24,
+                                       "native_search_call_ms":  99.70790008082986
+                                   }
+                               ],
+                      "action_changed":  false
+                  },
+                  {
+                      "seed":  13650109,
+                      "ply":  10,
+                      "bag":  43,
+                      "board_tiles":  43,
+                      "arms":  [
+                                   {
+                                       "arm":  "control",
+                                       "reply_eval":  "max_score",
+                                       "route":  "native",
+                                       "action":  "5C WINGMEN 26",
+                                       "legal":  true,
+                                       "wall_ms":  70.41269983164966,
+                                       "simulations":  24,
+                                       "native_search_call_ms":  69.78959986008704
+                                   },
+                                   {
+                                       "arm":  "t6_expected",
+                                       "reply_eval":  "equity_softmax_simming_expected",
+                                       "route":  "native",
+                                       "action":  "5C WINGMEN 26",
+                                       "legal":  true,
+                                       "wall_ms":  84.28289997391403,
+                                       "simulations":  24,
+                                       "native_search_call_ms":  83.83020013570786
+                                   }
+                               ],
+                      "action_changed":  false
+                  },
+                  {
+                      "seed":  13650110,
+                      "ply":  12,
+                      "bag":  38,
+                      "board_tiles":  48,
+                      "arms":  [
+                                   {
+                                       "arm":  "control",
+                                       "reply_eval":  "max_score",
+                                       "route":  "native",
+                                       "action":  "1G MEG 31",
+                                       "legal":  true,
+                                       "wall_ms":  69.15539992041886,
+                                       "simulations":  24,
+                                       "native_search_call_ms":  68.59380006790161
+                                   },
+                                   {
+                                       "arm":  "t6_expected",
+                                       "reply_eval":  "equity_softmax_simming_expected",
+                                       "route":  "native",
+                                       "action":  "1G MEG 31",
+                                       "legal":  true,
+                                       "wall_ms":  105.3230999968946,
+                                       "simulations":  24,
+                                       "native_search_call_ms":  104.8163000959903
+                                   }
+                               ],
+                      "action_changed":  false
+                  },
+                  {
+                      "seed":  13650111,
+                      "ply":  8,
+                      "bag":  45,
+                      "board_tiles":  41,
+                      "arms":  [
+                                   {
+                                       "arm":  "control",
+                                       "reply_eval":  "max_score",
+                                       "route":  "native",
+                                       "action":  "15A CHOIR 33",
+                                       "legal":  true,
+                                       "wall_ms":  82.39579992368817,
+                                       "simulations":  24,
+                                       "native_search_call_ms":  81.83540008030832
+                                   },
+                                   {
+                                       "arm":  "t6_expected",
+                                       "reply_eval":  "equity_softmax_simming_expected",
+                                       "route":  "native",
+                                       "action":  "15A CHOIR 33",
+                                       "legal":  true,
+                                       "wall_ms":  94.75990012288094,
+                                       "simulations":  24,
+                                       "native_search_call_ms":  94.21260003000498
+                                   }
+                               ],
+                      "action_changed":  false
+                  },
+                  {
+                      "seed":  13650112,
+                      "ply":  12,
+                      "bag":  40,
+                      "board_tiles":  46,
+                      "arms":  [
+                                   {
+                                       "arm":  "control",
+                                       "reply_eval":  "max_score",
+                                       "route":  "native",
+                                       "action":  "13A TADS 30",
+                                       "legal":  true,
+                                       "wall_ms":  43.608800042420626,
+                                       "simulations":  24,
+                                       "native_search_call_ms":  42.63279982842505
+                                   },
+                                   {
+                                       "arm":  "t6_expected",
+                                       "reply_eval":  "equity_softmax_simming_expected",
+                                       "route":  "native",
+                                       "action":  "13A TADS 30",
+                                       "legal":  true,
+                                       "wall_ms":  45.664999866858125,
+                                       "simulations":  24,
+                                       "native_search_call_ms":  45.246100053191185
+                                   }
+                               ],
+                      "action_changed":  false
+                  },
+                  {
+                      "seed":  13650113,
+                      "ply":  12,
+                      "bag":  43,
+                      "board_tiles":  43,
+                      "arms":  [
+                                   {
+                                       "arm":  "control",
+                                       "reply_eval":  "max_score",
+                                       "route":  "native",
+                                       "action":  "15A JET 30",
+                                       "legal":  true,
+                                       "wall_ms":  177.5413998402655,
+                                       "simulations":  24,
+                                       "native_search_call_ms":  176.85909988358617
+                                   },
+                                   {
+                                       "arm":  "t6_expected",
+                                       "reply_eval":  "equity_softmax_simming_expected",
+                                       "route":  "native",
+                                       "action":  "15A JET 30",
+                                       "legal":  true,
+                                       "wall_ms":  227.99249994568527,
+                                       "simulations":  24,
+                                       "native_search_call_ms":  227.5075998622924
+                                   }
+                               ],
+                      "action_changed":  false
+                  },
+                  {
+                      "seed":  13650114,
+                      "ply":  10,
+                      "bag":  44,
+                      "board_tiles":  42,
+                      "arms":  [
+                                   {
+                                       "arm":  "control",
+                                       "reply_eval":  "max_score",
+                                       "route":  "native",
+                                       "action":  "A11 AVOID 44",
+                                       "legal":  true,
+                                       "wall_ms":  87.10769983008504,
+                                       "simulations":  24,
+                                       "native_search_call_ms":  86.53500000946224
+                                   },
+                                   {
+                                       "arm":  "t6_expected",
+                                       "reply_eval":  "equity_softmax_simming_expected",
+                                       "route":  "native",
+                                       "action":  "A11 AVOID 44",
+                                       "legal":  true,
+                                       "wall_ms":  107.54829994402826,
+                                       "simulations":  24,
+                                       "native_search_call_ms":  107.11790015920997
+                                   }
+                               ],
+                      "action_changed":  false
+                  },
+                  {
+                      "seed":  13650115,
+                      "ply":  8,
+                      "bag":  44,
+                      "board_tiles":  42,
+                      "arms":  [
+                                   {
+                                       "arm":  "control",
+                                       "reply_eval":  "max_score",
+                                       "route":  "native",
+                                       "action":  "M1 VLOG 21",
+                                       "legal":  true,
+                                       "wall_ms":  40.063299937173724,
+                                       "simulations":  24,
+                                       "native_search_call_ms":  39.158300030976534
+                                   },
+                                   {
+                                       "arm":  "t6_expected",
+                                       "reply_eval":  "equity_softmax_simming_expected",
+                                       "route":  "native",
+                                       "action":  "M1 VLOG 21",
+                                       "legal":  true,
+                                       "wall_ms":  42.95750008895993,
+                                       "simulations":  24,
+                                       "native_search_call_ms":  42.48389997519553
+                                   }
+                               ],
+                      "action_changed":  false
+                  },
+                  {
+                      "seed":  13650116,
+                      "ply":  10,
+                      "bag":  43,
+                      "board_tiles":  43,
+                      "arms":  [
+                                   {
+                                       "arm":  "control",
+                                       "reply_eval":  "max_score",
+                                       "route":  "native",
+                                       "action":  "10F ZORILLO 36",
+                                       "legal":  true,
+                                       "wall_ms":  23.096299963071942,
+                                       "simulations":  24,
+                                       "native_search_call_ms":  22.5575000513345
+                                   },
+                                   {
+                                       "arm":  "t6_expected",
+                                       "reply_eval":  "equity_softmax_simming_expected",
+                                       "route":  "native",
+                                       "action":  "10F ZORILLO 36",
+                                       "legal":  true,
+                                       "wall_ms":  26.575000025331974,
+                                       "simulations":  24,
+                                       "native_search_call_ms":  26.06730000115931
+                                   }
+                               ],
+                      "action_changed":  false
+                  },
+                  {
+                      "seed":  13650117,
+                      "ply":  8,
+                      "bag":  45,
+                      "board_tiles":  41,
+                      "arms":  [
+                                   {
+                                       "arm":  "control",
+                                       "reply_eval":  "max_score",
+                                       "route":  "native",
+                                       "action":  "D8 CAIQUE 40",
+                                       "legal":  true,
+                                       "wall_ms":  86.43739996477962,
+                                       "simulations":  24,
+                                       "native_search_call_ms":  85.48890007659793
+                                   },
+                                   {
+                                       "arm":  "t6_expected",
+                                       "reply_eval":  "equity_softmax_simming_expected",
+                                       "route":  "native",
+                                       "action":  "D8 CAIQUE 40",
+                                       "legal":  true,
+                                       "wall_ms":  92.98820002004504,
+                                       "simulations":  24,
+                                       "native_search_call_ms":  92.36410004086792
+                                   }
+                               ],
+                      "action_changed":  false
+                  },
+                  {
+                      "seed":  13650118,
+                      "ply":  12,
+                      "bag":  40,
+                      "board_tiles":  46,
+                      "arms":  [
+                                   {
+                                       "arm":  "control",
+                                       "reply_eval":  "max_score",
+                                       "route":  "native",
+                                       "action":  "15A ELMY 27",
+                                       "legal":  true,
+                                       "wall_ms":  45.55579996667802,
+                                       "simulations":  24,
+                                       "native_search_call_ms":  45.00490007922053
+                                   },
+                                   {
+                                       "arm":  "t6_expected",
+                                       "reply_eval":  "equity_softmax_simming_expected",
+                                       "route":  "native",
+                                       "action":  "15A MOLY 27",
+                                       "legal":  true,
+                                       "wall_ms":  50.86810002103448,
+                                       "simulations":  24,
+                                       "native_search_call_ms":  50.44280015863478
+                                   }
+                               ],
+                      "action_changed":  true
+                  },
+                  {
+                      "seed":  13650119,
+                      "ply":  8,
+                      "bag":  43,
+                      "board_tiles":  43,
+                      "arms":  [
+                                   {
+                                       "arm":  "control",
+                                       "reply_eval":  "max_score",
+                                       "route":  "native",
+                                       "action":  "3J DEWAN 35",
+                                       "legal":  true,
+                                       "wall_ms":  66.57309993170202,
+                                       "simulations":  24,
+                                       "native_search_call_ms":  66.03340012952685
+                                   },
+                                   {
+                                       "arm":  "t6_expected",
+                                       "reply_eval":  "equity_softmax_simming_expected",
+                                       "route":  "native",
+                                       "action":  "3J DEWAN 35",
+                                       "legal":  true,
+                                       "wall_ms":  93.1033999659121,
+                                       "simulations":  24,
+                                       "native_search_call_ms":  92.49139996245503
+                                   }
+                               ],
+                      "action_changed":  false
+                  },
+                  {
+                      "seed":  13650120,
+                      "ply":  8,
+                      "bag":  42,
+                      "board_tiles":  44,
+                      "arms":  [
+                                   {
+                                       "arm":  "control",
+                                       "reply_eval":  "max_score",
+                                       "route":  "native",
+                                       "action":  "K1 WILDS 38",
+                                       "legal":  true,
+                                       "wall_ms":  75.92350011691451,
+                                       "simulations":  24,
+                                       "native_search_call_ms":  75.27030003257096
+                                   },
+                                   {
+                                       "arm":  "t6_expected",
+                                       "reply_eval":  "equity_softmax_simming_expected",
+                                       "route":  "native",
+                                       "action":  "K1 WILDS 38",
+                                       "legal":  true,
+                                       "wall_ms":  97.2617999650538,
+                                       "simulations":  24,
+                                       "native_search_call_ms":  96.74499998800457
+                                   }
+                               ],
+                      "action_changed":  false
+                  }
+              ],
+    "root_count":  20,
+    "action_changes":  2,
+    "clock_correctness_audit":  "all 40 calls native/legal/24 trials/\u003c=2050ms",
+    "terminal_stage_run":  false,
+    "strength_inference":  false,
+    "correctness_test":  "cargo test --lib softmax_weighted_score_tests: 1 passed"
+}

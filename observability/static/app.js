@@ -1,0 +1,745 @@
+/* Mitsake Research Observatory frontend — vanilla JS, read-only, no external resources. */
+(() => {
+  'use strict';
+  const S = {
+    snapshot: null, connected: false, error: null, lastFetchAt: 0,
+    tab: 'overview', expanded: new Set(), search: '', outcomeFilter: 'all',
+    modalOpen: false, loading: true,
+  };
+  const PALETTE = ['#5aa9ff', '#42d392', '#f2c14e', '#c084fc', '#ff8f6b', '#6bd5e1', '#f472b6', '#a3e635'];
+  const $ = (sel, root = document) => root.querySelector(sel);
+
+  function h(tag, attrs, ...children) {
+    const el = document.createElement(tag);
+    if (attrs) {
+      for (const [k, v] of Object.entries(attrs)) {
+        if (v === null || v === undefined || v === false) continue;
+        if (k === 'class') el.className = v;
+        else if (k === 'text') el.textContent = v;
+        else if (k === 'title') el.title = v;
+        else if (k === 'dataset') Object.assign(el.dataset, v);
+        else if (k === 'onclick' || k === 'oninput' || k === 'onchange' || k === 'onkeydown') el[k] = v;
+        else if (k === 'style') el.style.cssText = v;
+        else if (k === 'href') el.setAttribute('href', v);
+        else el.setAttribute(k, v);
+      }
+    }
+    for (const ch of children.flat()) {
+      if (ch === null || ch === undefined || ch === false) continue;
+      el.appendChild(ch instanceof Node ? ch : document.createTextNode(String(ch)));
+    }
+    return el;
+  }
+  function clear(el) { while (el.firstChild) el.removeChild(el.firstChild); return el; }
+  function fmtNum(n, digits = null) {
+    if (n === null || n === undefined || Number.isNaN(Number(n))) return '—';
+    const x = Number(n);
+    if (digits !== null) return x.toLocaleString(undefined, { maximumFractionDigits: digits, minimumFractionDigits: 0 });
+    if (Math.abs(x) >= 1e9) return (x / 1e9).toFixed(2) + 'B';
+    if (Math.abs(x) >= 1e6) return (x / 1e6).toFixed(2) + 'M';
+    if (Math.abs(x) >= 1e3) return x.toLocaleString(undefined, { maximumFractionDigits: 0 });
+    return String(Number.isInteger(x) ? x : x.toFixed(3));
+  }
+  function fmtDuration(sec) {
+    if (sec === null || sec === undefined || !Number.isFinite(Number(sec))) return '—';
+    let s = Math.max(0, Math.round(Number(sec)));
+    const d = Math.floor(s / 86400); s %= 86400;
+    const hh = Math.floor(s / 3600); s %= 3600;
+    const mm = Math.floor(s / 60); s %= 60;
+    if (d > 0) return `${d}d ${hh}h ${mm}m`;
+    if (hh > 0) return `${hh}h ${mm}m`;
+    if (mm > 0) return `${mm}m ${s}s`;
+    return `${s}s`;
+  }
+  function fmtBytes(b) {
+    if (b === null || b === undefined) return '—';
+    const n = Number(b);
+    if (!Number.isFinite(n) || n < 0) return '—';
+    if (n >= 1024 ** 3) return (n / 1024 ** 3).toFixed(2) + ' GB';
+    if (n >= 1024 ** 2) return (n / 1024 ** 2).toFixed(1) + ' MB';
+    if (n >= 1024) return (n / 1024).toFixed(1) + ' KB';
+    return n + ' B';
+  }
+  function fmtTime(iso) {
+    if (!iso) return '—';
+    const d = new Date(iso);
+    if (Number.isNaN(d.getTime())) return String(iso);
+    return d.toLocaleString([], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit' });
+  }
+  function fmtRel(iso) {
+    if (!iso) return '—';
+    const t = new Date(iso).getTime();
+    if (Number.isNaN(t)) return '—';
+    const s = Math.max(0, (Date.now() - t) / 1000);
+    return fmtDuration(s) + ' ago';
+  }
+  function pct(n) { return n === null || n === undefined ? '—' : `${Number(n).toFixed(1)}%`; }
+  function badge(text, cls = 'neutral') { return h('span', { class: `badge ${cls}` }, text); }
+  function outcomeClass(o) { return String(o || '').toLowerCase().replace(/\s+/g, '_'); }
+  function toneFor(tone) { return tone || 'neutral'; }
+  function progressBar(value, max, cls = '') {
+    const pctVal = max && max > 0 ? Math.max(0, Math.min(100, 100 * value / max)) : 0;
+    return h('div', { class: `bar ${cls}` }, h('i', { style: `width:${pctVal.toFixed(1)}%` }));
+  }
+  function kv(pairs, compact = false) {
+    const dl = h('dl', { class: 'kv' + (compact ? ' compact' : '') });
+    for (const [k, v] of pairs) {
+      if (v === null || v === undefined || v === '') continue;
+      dl.appendChild(h('dt', null, k));
+      dl.appendChild(v instanceof Node ? h('dd', null, v) : h('dd', null, String(v)));
+    }
+    return dl;
+  }
+  function quote(text) { return text ? h('div', { class: 'quote prose' }, text) : h('span', { class: 'muted' }, 'Not recorded'); }
+  function evidenceButton(path, label = 'View evidence') {
+    return h('button', { class: 'btn', onclick: () => openArtifact(path), title: path }, label);
+  }
+  function linkRow(links) {
+    const row = h('div', { class: 'link-row' });
+    let any = false;
+    for (const l of (links || [])) {
+      if (!l) continue;
+      if (typeof l === 'string') {
+        const p = l.split(';')[0].trim();
+        if (p) { row.appendChild(evidenceButton(p, p.length > 46 ? p.slice(0, 44) + '…' : p)); any = true; }
+      } else if (l.path) {
+        row.appendChild(evidenceButton(l.path, l.label || l.path));
+        any = true;
+      } else if (l.text) {
+        row.appendChild(h('span', { class: 'tiny' }, l.text));
+      }
+    }
+    return any ? row : null;
+  }
+
+  async function openArtifact(path) {
+    if (!path) return;
+    const modal = $('#modal');
+    $('#modal-title').textContent = 'Evidence';
+    $('#modal-path').textContent = path;
+    $('#modal-body').textContent = 'Loading…';
+    modal.classList.remove('hidden');
+    S.modalOpen = true;
+    try {
+      const r = await fetch('/api/artifact?path=' + encodeURIComponent(path), { cache: 'no-store' });
+      const j = await r.json();
+      if (!r.ok) { $('#modal-body').textContent = `Unavailable: ${j.error || r.status} ${j.message || ''}`; return; }
+      const head = `${j.path} (${fmtBytes(j.size_bytes)}${j.truncated ? ', truncated to 64KB' : ''})\n${'-'.repeat(70)}\n`;
+      $('#modal-body').textContent = head + j.content;
+    } catch (e) {
+      $('#modal-body').textContent = 'Failed to load artifact: ' + e;
+    }
+  }
+  function closeModal() { $('#modal').classList.add('hidden'); S.modalOpen = false; }
+  $('#modal-close').onclick = closeModal;
+  $('#modal').addEventListener('click', (e) => { if (e.target.id === 'modal') closeModal(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && S.modalOpen) closeModal(); });
+
+  function collectorBadge(name) {
+    const hc = (S.snapshot?.collectors || {})[name];
+    if (!hc) return h('span', { class: 'health-dot stale', title: 'no collector state' });
+    const cls = hc.healthy ? '' : (hc.error ? 'bad' : 'stale');
+    return h('span', { class: `health-dot ${cls}`, title: `${name}: ${hc.healthy ? 'healthy' : (hc.error || 'stale')} · age ${hc.age_seconds ?? '?'}s` });
+  }
+
+  function renderHeader() {
+    const snap = S.snapshot;
+    const el = $('#session-line');
+    if (!snap) { el.textContent = S.error ? 'Connection error: ' + S.error : 'Loading snapshot…'; return; }
+    const m = snap.main || {};
+    const model = m.model || {};
+    const modelStr = typeof model === 'object' ? `${model.providerID || ''}/${model.id || ''}${model.variant ? '#' + model.variant : ''}` : String(model || 'unknown model');
+    clear(el).appendChild(h('span', { title: m.session_id || '' },
+      `${m.title || 'Research session'} · ${m.session_id || 'session ?'} · ${modelStr} · reasoning ${m.reasoning || '—'}`));
+    const state = m.operational_state || 'UNKNOWN';
+    const stateTone = ({ ACTIVE_RESEARCH: 'active', WAITING_FOR_COMPUTATION: 'active', READY_TO_CONTINUE: 'good', COMPACTING: 'warn', RECOVERING: 'warn', WAITING_FOR_PROVIDER: 'warn', WAITING_FOR_QUOTA_RESET: 'warn', PAUSED_BY_USER: 'warn', BLOCKED_REQUIRING_USER: 'bad', STOPPED: 'bad' })[state] || 'neutral';
+    const sp = clear($('#state-pill')); sp.className = `badge ${stateTone}`; sp.textContent = state;
+    const gp = clear($('#goal-pill'));
+    const gs = m.goal_status || 'unknown';
+    gp.className = `badge ${gs === 'active' ? 'good' : gs === 'paused' ? 'warn' : gs === 'complete' ? 'active' : 'neutral'}`;
+    gp.textContent = `goal ${gs}${m.goal_rounds != null ? ` ${m.goal_rounds}/${m.goal_max_rounds ?? '?'}` : ''}`;
+    const sup = clear($('#supervisor-pill'));
+    const sh = m.supervisor_health || {};
+    sup.className = `badge ${sh.healthy ? 'good' : 'bad'}`;
+    sup.textContent = `supervisor ${sh.healthy ? 'healthy' : 'stale'}${sh.state_file_age_seconds != null ? ` (${sh.state_file_age_seconds}s)` : ''}`;
+    $('#updated-line').textContent = `updated ${new Date(snap.generated_ms || Date.now()).toLocaleTimeString()} · data ${fmtRel(snap.generated_at)}`;
+  }
+
+  function renderAlerts() {
+    const box = clear($('#alerts'));
+    if (S.error) box.appendChild(h('div', { class: 'alert bad' }, 'Dashboard API connection error: ' + S.error + ' — showing last known snapshot if available.'));
+    if (!S.snapshot) return;
+    const alerts = S.snapshot.alerts || [];
+    for (const a of alerts) {
+      if (a.severity === 'info' && S.tab !== 'overview') continue;
+      box.appendChild(h('div', { class: `alert ${a.severity === 'bad' ? 'bad' : a.severity === 'warn' ? 'warn' : 'info'}` }, a.message));
+    }
+  }
+
+  function renderProgressArm(arm) {
+    const p = arm.progress || {};
+    const exp = p.expected;
+    const comp = p.completed ?? 0;
+    const indet = !exp || exp <= 0;
+    const pctv = indet ? null : Math.min(100, 100 * comp / exp);
+    const cls = arm.status === 'complete' ? 'good' : arm.status === 'error' ? 'bad' : arm.status === 'pending' ? 'warn' : '';
+    const wrap = h('div', { class: 'arm' });
+    wrap.appendChild(h('div', { class: 'progress-top' },
+      h('span', null, h('strong', null, arm.arm), ' ', h('span', { class: 'muted' }, `(${arm.status})`)),
+      h('span', { class: 'mono' }, `${fmtNum(comp)} / ${indet ? '?' : fmtNum(exp)}${indet ? '' : ` (${pctv.toFixed(1)}%)`}`)));
+    if (!indet) wrap.appendChild(progressBar(comp, exp, cls));
+    const eta = arm.eta || {};
+    const etaText = eta.available ? `ETA ${fmtDuration(eta.eta_seconds)}${eta.eta_low_seconds != null ? ` (range ${fmtDuration(eta.eta_low_seconds)} – ${fmtDuration(eta.eta_high_seconds)})` : ''} · confidence ${eta.confidence} · ${eta.method || ''}` : `ETA unavailable (${eta.reason || eta.status || 'indeterminate'})`;
+    wrap.appendChild(h('div', { class: 'tiny' }, etaText));
+    if (p.errors) wrap.appendChild(h('div', { class: 'tiny', style: 'color:var(--bad)' }, `${p.errors} error record(s)${p.error_messages?.length ? ': ' + p.error_messages[0] : ''}`));
+    if (p.malformed_lines) wrap.appendChild(h('div', { class: 'tiny stale' }, `${p.malformed_lines} malformed line(s) ignored`));
+    return wrap;
+  }
+
+  function renderCurrentExperiment(exp) {
+    const card = h('section', { class: 'card' });
+    const head = h('div', { class: 'card-head' });
+    const left = h('div');
+    left.appendChild(h('div', { class: 'pill-row' }, h('span', { class: 'badge active' }, 'CURRENT EXPERIMENT'), exp.id ? h('span', { class: 'badge neutral' }, exp.id) : null, h('span', { class: 'badge neutral' }, exp.stage || 'running')));
+    left.appendChild(h('h2', { class: 'card-title' }, exp.title || exp.id || 'Active research job'));
+    head.appendChild(left);
+    const links = h('div', { class: 'link-row' });
+    if (exp.links) for (const l of exp.links.filter(x => x.path).slice(0, 5)) links.appendChild(evidenceButton(l.path, l.label || 'evidence'));
+    head.appendChild(links);
+    card.appendChild(head);
+
+    card.appendChild(h('div', { class: 'section-label' }, 'Hypothesis under test'));
+    card.appendChild(quote(exp.hypothesis || 'Hypothesis not available in active record/preregistration yet'));
+    const mech = exp.mechanism || exp.candidate;
+    if (mech) card.appendChild(kv([['Candidate / mechanism', mech]], true));
+
+    const metaPairs = [
+      ['Start time', exp.start_time ? `${fmtTime(exp.start_time)} (${fmtRel(exp.start_time)})` : 'unknown'],
+      ['Elapsed', h('span', { class: 'live-elapsed', dataset: { startMs: exp.start_time_ms || 0 } }, fmtDuration(exp.elapsed_seconds))],
+      ['Research phase', (S.snapshot.current_checkpoint || {}).last_verified || exp.phase || 'from live session/checkpoint'],
+      ['Code revision', exp.code_revision || 'not recorded'],
+      ['Computational budget', exp.computational_budget && Object.keys(exp.computational_budget).length ? JSON.stringify(exp.computational_budget) : 'not recorded'],
+      ['Baseline config', exp.baseline || 'not recorded'],
+      ['Candidate config', exp.candidate || 'not recorded'],
+      ['Acceptance criteria', exp.acceptance_criteria || 'not recorded'],
+      ['Verification', exp.correctness?.status || 'unknown'],
+    ];
+    card.appendChild(kv(metaPairs, true));
+
+    card.appendChild(h('div', { class: 'section-label' }, 'Progress by arm'));
+    const p = exp.progress || {};
+    card.appendChild(h('div', { class: 'progress-top' },
+      h('span', null, h('strong', null, 'Overall'), h('span', { class: 'muted' }, ` — ${p.method || 'derived workload units'}`)),
+      h('span', { class: 'mono' }, p.indeterminate ? 'indeterminate total' : `${fmtNum(p.completed_units)} / ${fmtNum(p.expected_units)} ${p.unit || 'units'} (${pct(p.percent)})`)));
+    if (!p.indeterminate) card.appendChild(progressBar(p.completed_units, p.expected_units, p.percent >= 100 ? 'good' : ''));
+    else card.appendChild(h('div', { class: 'eta' }, 'Indeterminate: no measurable total workload found for this job.'));
+    for (const arm of (exp.arms || [])) card.appendChild(renderProgressArm(arm));
+
+    const eta = exp.eta || {};
+    const etaBox = h('div', { class: 'eta' });
+    etaBox.appendChild(h('strong', null, 'Estimated completion: '));
+    if (eta.available) {
+      etaBox.appendChild(document.createTextNode(`${fmtDuration(eta.eta_seconds)}${eta.eta_low_seconds != null ? ` (range ${fmtDuration(eta.eta_low_seconds)} – ${fmtDuration(eta.eta_high_seconds)})` : ''} · confidence ${eta.confidence} · ${eta.remaining_units ?? '?'} units remaining · throughput ${eta.throughput_units_per_min ?? '?'}/min`));
+      etaBox.appendChild(h('div', { class: 'tiny' }, `Method: ${eta.method || '—'}; samples n=${eta.sample_n ?? 0}; median interval ${eta.interval_median_s ?? '—'}s; CV ${eta.interval_cv ?? '—'}. Deterministic estimate, not a statistical-significance prediction.`));
+    } else {
+      etaBox.appendChild(document.createTextNode(`indeterminate (${eta.reason || eta.status || 'insufficient data'})`));
+    }
+    card.appendChild(etaBox);
+
+    if (exp.processes && exp.processes.length) {
+      card.appendChild(h('div', { class: 'section-label' }, 'Associated OS processes'));
+      card.appendChild(processTable(exp.processes.map(p => ({
+        pid: p.pid, name: p.name, category: p.category, cpu_percent: p.cpu_percent,
+        working_set_bytes: p.memory_bytes, associated_experiment: exp.id, status: 'running', command: '',
+      })), true));
+    }
+    if (exp.jobs && exp.jobs.length) {
+      card.appendChild(h('div', { class: 'section-label' }, 'OpenCode managed job'));
+      card.appendChild(kv(exp.jobs.map(j => [`job ${j.id}`, `${j.status} · created ${fmtTime(j.created)} · updated ${fmtTime(j.updated)}${j.error_preview ? ' · error: ' + j.error_preview : ''}`]), true));
+    }
+    return card;
+  }
+
+  function renderLatestCompleted(latest) {
+    const card = h('section', { class: 'card' });
+    card.appendChild(h('div', { class: 'pill-row' }, h('span', { class: 'badge neutral' }, 'LATEST COMPLETED EXPERIMENT')));
+    if (!latest) {
+      card.appendChild(h('h2', { class: 'card-title' }, 'No completed experiment record found'));
+      card.appendChild(h('div', { class: 'muted prose' }, 'Records unavailable or no completed closeout/experiment record has been parsed yet.'));
+      return card;
+    }
+    card.appendChild(h('div', { class: 'card-head' },
+      h('div', null,
+        h('h2', { class: 'card-title' }, `${latest.id || '?'} · ${latest.title || 'Untitled'}`),
+        h('div', { class: 'card-sub' }, `completed ${fmtTime(latest.completed_at)} (${fmtRel(latest.completed_at)}) · ${latest.completed_at_source || ''}`)),
+      badge(latest.outcome_class || 'Recorded', toneFor(latest.tone))));
+    card.appendChild(h('div', { class: 'section-label' }, 'Original hypothesis'));
+    card.appendChild(quote(latest.hypothesis || 'Hypothesis not found in closeout/preregistration parser'));
+    card.appendChild(h('div', { class: 'section-label' }, 'Recorded outcome'));
+    card.appendChild(h('div', { class: 'alert ' + (latest.tone === 'bad' ? 'bad' : latest.tone === 'warn' ? 'warn' : '') }, latest.outcome || 'Not recorded'));
+    const m = latest.metrics || {};
+    const metricItems = [
+      ['Primary metric', latest.primary_metric],
+      ['Delta MP', m.delta_mp],
+      ['MP 95% CI', m.mp_ci95 ? JSON.stringify(m.mp_ci95) : null],
+      ['Delta spread', m.delta_spread],
+      ['Spread 95% CI', m.spread_ci95 ? JSON.stringify(m.spread_ci95) : null],
+      ['W-D-L control', m.wdl_control],
+      ['W-D-L candidate', m.wdl_candidate],
+      ['Sample', m.sample_size],
+      ['Uncertainty method', latest.uncertainty],
+      ['Acceptance status', latest.acceptance_status],
+      ['Analysis status', latest.analysis_status],
+    ];
+    const mg = h('div', { class: 'metrics-grid' });
+    for (const [label, rawValue] of metricItems) {
+      let value = rawValue;
+      if (value === null || value === undefined || value === '') value = 'not recorded';
+      mg.appendChild(h('div', { class: 'metric' }, h('div', { class: 'label' }, label), h('div', { class: 'value' }, typeof value === 'object' ? JSON.stringify(value) : String(value))));
+    }
+    card.appendChild(mg);
+    if (latest.conclusion && latest.conclusion !== latest.outcome) {
+      card.appendChild(h('div', { class: 'section-label' }, 'Recorded conclusion excerpt'));
+      card.appendChild(quote(latest.conclusion));
+    }
+    if (latest.next_action) card.appendChild(kv([['Recorded next action', latest.next_action]], true));
+    if (latest.links?.length) card.appendChild(linkRow(latest.links));
+    return card;
+  }
+
+  function processTable(procs, compact = false) {
+    if (!procs || !procs.length) return h('div', { class: 'muted small' }, 'No processes matched.');
+    const cols = compact
+      ? ['PID', 'Name', 'Experiment', 'Category', 'CPU', 'Memory']
+      : ['PID', 'PPID', 'Name', 'Experiment', 'Category', 'Elapsed', 'CPU %', 'Memory', 'Status', 'Command'];
+    const table = h('table');
+    const thead = h('thead', null, h('tr', null, cols.map(c => h('th', null, c))));
+    const tbody = h('tbody');
+    for (const p of procs) {
+      const a = p.attribution || {};
+      const exp = p.associated_experiment || '—';
+      const status = p.status || (a.group === 'main_job' ? 'running (main job)' : a.group || 'observed');
+      const row = h('tr', null,
+        h('td', { class: 'mono' }, p.pid),
+        compact ? null : h('td', { class: 'mono' }, p.ppid ?? '—'),
+        h('td', null, p.name),
+        h('td', null, exp),
+        h('td', null, p.category || '—'),
+        compact ? null : h('td', null, h('span', { class: 'live-elapsed', dataset: { startMs: p.creation_ms || 0 } }, fmtDuration(p.elapsed_seconds))),
+        h('td', { class: 'mono' }, p.cpu_percent === null || p.cpu_percent === undefined ? '—' : Number(p.cpu_percent).toFixed(1)),
+        h('td', { class: 'mono' }, fmtBytes(p.working_set_bytes)),
+        compact ? null : h('td', null, status, p.attribution?.confidence ? h('span', { class: 'tiny' }, ` (${p.attribution.confidence})`) : null),
+        compact ? null : h('td', { class: 'mono', title: p.command || '' }, (p.command || '—').slice(0, 120)));
+      tbody.appendChild(row);
+    }
+    table.append(thead, tbody);
+    return h('div', { class: 'table-wrap' }, table);
+  }
+
+  function renderProcesses() {
+    const snap = S.snapshot;
+    const p = snap.processes || {};
+    const ps = snap.process_summary || {};
+    const card = h('section', { class: 'card' });
+    card.appendChild(h('div', { class: 'card-head' },
+      h('div', null, h('h2', null, 'Live background processes'), h('div', { class: 'card-sub' }, `Main research ${ps.main_research || 0} · uncertain ${ps.uncertain || 0} · harness ${ps.harness || 0} · OpenCode runtime ${ps.opencode_service || 0} · updated ${fmtTime(ps.collected_at)}`)),
+      h('div', { class: 'pill-row' }, h('span', { class: 'badge ' + (ps.main_research ? 'active' : 'neutral') }, `${ps.main_research || 0} research worker(s)`), h('span', { class: 'badge neutral' }, ps.gpu?.available ? 'GPU available' : 'GPU unavailable'))));
+    card.appendChild(h('div', { class: 'section-label' }, 'Main research workloads'));
+    card.appendChild(processTable(p.main_research || []));
+    if ((p.uncertain || []).length) {
+      card.appendChild(h('div', { class: 'section-label' }, 'Uncertain attribution (repository-related but not matched to active job)'));
+      card.appendChild(processTable(p.uncertain || []));
+    }
+    card.appendChild(h('details', null,
+      h('summary', null, `Harness / infrastructure processes (${(p.harness || []).length})`),
+      processTable(p.harness || [])));
+    card.appendChild(h('details', null,
+      h('summary', null, `OpenCode runtime / service processes (${(p.opencode_service || []).length})`),
+      processTable(p.opencode_service || [])));
+    if ((p.recent_ended || []).length) {
+      card.appendChild(h('details', null,
+        h('summary', null, `Recently disappeared processes (${p.recent_ended.length})`),
+        h('div', { class: 'tiny prose' }, p.recent_ended.map(x => `${x.last_seen} — ${x.observed}`).join('\n'))));
+    }
+    if (ps.gpu && !ps.gpu.available) card.appendChild(h('div', { class: 'tiny' }, `GPU telemetry: unavailable (${ps.gpu.reason || 'not configured'})`));
+    return card;
+  }
+
+  function renderAgentStatus() {
+    const m = S.snapshot.main || {};
+    const st = S.snapshot.efficiency?.context || {};
+    const al = S.snapshot.efficiency?.allowance || {};
+    const card = h('section', { class: 'card' });
+    card.appendChild(h('div', { class: 'card-head' },
+      h('div', null, h('h2', null, 'Agent operational status'), h('div', { class: 'card-sub' }, `authoritative supervisor state machine · ${m.state_reason || ''}`)),
+      badge(m.operational_state || 'UNKNOWN', m.operational_state === 'ACTIVE_RESEARCH' || m.operational_state === 'WAITING_FOR_COMPUTATION' ? 'active' : (m.operational_state === 'READY_TO_CONTINUE' ? 'good' : (['STOPPED', 'BLOCKED_REQUIRING_USER'].includes(m.operational_state) ? 'bad' : 'warn')))));
+    card.appendChild(kv([
+      ['Session', `${m.session_id || '—'} (source: ${m.session_id_source || '—'})`],
+      ['Model / reasoning', (typeof m.model === 'object' ? `${m.model.providerID || ''}/${m.model.id || ''}` : (m.model || '—')) + ` · ${m.reasoning || '—'}`],
+      ['Active turn', m.active === true ? 'running' : m.active === false ? 'idle' : 'unknown (API unavailable)'],
+      ['Native goal', `${m.goal_status || 'unknown'}${m.goal_rounds != null ? ` · rounds ${m.goal_rounds}/${m.goal_max_rounds ?? '?'}` : ''}${m.goal_reason ? ' · ' + m.goal_reason : ''}`],
+      ['Supervisor health', `${m.supervisor_health?.healthy ? 'healthy' : 'stale/unavailable'} · age ${m.supervisor_health?.state_file_age_seconds ?? '?'}s · controls: ${JSON.stringify(m.supervisor_health?.control || {})}`],
+      ['Last assistant activity', m.last_activity?.assistant ? `${fmtTime(m.last_activity.assistant.time)} (${fmtRel(m.last_activity.assistant.time)}) · finish=${m.last_activity.assistant.finish ?? '?'}${(m.last_activity.assistant.tool_names || []).length ? ' · tools: ' + m.last_activity.assistant.tool_names.join(', ') : ''}` : 'not observed'],
+      ['Last user/directive', m.last_activity?.user ? `user ${fmtRel(m.last_activity.user.time)}` : (m.last_activity?.synthetic ? `synthetic ${fmtRel(m.last_activity.synthetic.time)}: ${(m.last_activity.synthetic.text_preview || '').slice(0, 100)}` : 'not observed')],
+      ['Checkpoint', `${m.checkpoint?.last_verified || 'unknown'} · file updated ${fmtRel(m.last_checkpoint_mtime)}`],
+      ['Next action', m.checkpoint?.next_action || 'not extracted'],
+      ['Last automatic continuation', m.last_automatic_continuation ? `${m.last_automatic_continuation.kind || 'continuation'} @ ${m.last_automatic_continuation.timestamp || '?'}` : 'none recorded'],
+      ['Last recovery event', m.last_recovery_event ? JSON.stringify(m.last_recovery_event) : 'none recorded'],
+      ['Pending directives', `${m.pending_directives?.count ?? '?'} pending`],
+      ['Compaction', `${m.last_compaction_count ?? '?'} count${st.compacted ? ' · compacted' : ''}`],
+      ['Context utilization', `${fmtNum(st.measured)} / ${fmtNum(st.limit)} (${pct(st.utilization_pct)})`],
+      ['Subscription', al.meters ? Object.entries(al.meters).map(([k, v]) => `${k} ${v.percent}%${v.limited ? ' LIMITED' : ''}`).join(' · ') : 'unavailable'],
+    ], true));
+    return card;
+  }
+
+  function renderOverview() {
+    const snap = S.snapshot;
+    const root = document.createDocumentFragment();
+    const active = snap.current_experiments || [];
+    if (!active.length) {
+      const card = h('section', { class: 'card' });
+      card.appendChild(h('div', { class: 'pill-row' }, badge('BETWEEN EXPERIMENTS', 'warn'), badge('no active benchmark job detected', 'neutral')));
+      card.appendChild(h('h2', { class: 'card-title' }, 'Main agent is between benchmark runs'));
+      card.appendChild(h('div', { class: 'muted prose' }, 'No OpenCode-managed job with a running progress workload was detected. The main agent may be reasoning, implementing, analyzing results, or waiting. Current checkpoint context:'));
+      card.appendChild(quote(snap.current_checkpoint?.next_action || snap.current_checkpoint?.objective || 'Checkpoint not available'));
+      root.appendChild(card);
+    } else {
+      for (const exp of active) root.appendChild(renderCurrentExperiment(exp));
+    }
+    const grid = h('div', { class: 'grid two' });
+    grid.appendChild(renderLatestCompleted(snap.latest_completed));
+    const side = h('div');
+    if (snap.latest_validated_improvements?.length) {
+      const vc = h('section', { class: 'card' });
+      vc.appendChild(h('h2', null, 'Latest statistically validated improvements'));
+      vc.appendChild(h('div', { class: 'prose small' }, snap.latest_validated_improvements.map(v => `${v.id}: ${v.outcome}`).join('\n')));
+      side.appendChild(vc);
+    } else {
+      const vc = h('section', { class: 'card' });
+      vc.appendChild(h('h2', null, 'Cumulative validated baseline'));
+      vc.appendChild(h('div', { class: 'tiny' }, 'No newly accepted/validated improvement record detected; showing the recorded baseline champion context.'));
+      vc.appendChild(quote(snap.baseline_champion || 'Baseline champion excerpt unavailable'));
+      side.appendChild(vc);
+    }
+    side.appendChild(h('div', { class: 'card' }, h('h2', null, 'Current checkpoint / next action'),
+      quote(snap.current_checkpoint?.next_action || 'No next action extracted'),
+      snap.current_checkpoint?.objective ? h('div', { class: 'tiny' }, 'Objective excerpt: ' + snap.current_checkpoint.objective) : null));
+    grid.appendChild(side);
+    root.appendChild(grid);
+    root.appendChild(renderAgentStatus());
+    root.appendChild(renderProcesses());
+    return root;
+  }
+
+  function svgEl(tag, attrs = {}) {
+    const e = document.createElementNS('http://www.w3.org/2000/svg', tag);
+    for (const [k, v] of Object.entries(attrs)) if (v !== null && v !== undefined) e.setAttribute(k, v);
+    return e;
+  }
+  function renderDeltaChart(records) {
+    const pts = records.filter(r => typeof r.metrics?.delta_mp === 'number' && r.metrics?.mp_ci95 && r.metrics.mp_ci95.length === 2);
+    if (!pts.length) return h('div', { class: 'muted small' }, 'No comparable delta-MP records with confidence intervals in the experiment register.');
+    const W = Math.max(760, pts.length * 65 + 90), H = 270, padL = 56, padR = 20, padT = 18, padB = 48;
+    const all = pts.flatMap(r => [r.metrics.delta_mp, r.metrics.mp_ci95[0], r.metrics.mp_ci95[1], 0]);
+    let min = Math.min(...all), max = Math.max(...all);
+    const span = Math.max(0.05, max - min); min -= span * 0.1; max += span * 0.1;
+    const y = v => padT + (max - v) / (max - min) * (H - padT - padB);
+    const x = i => padL + (i + 0.5) * ((W - padL - padR) / pts.length);
+    const svg = svgEl('svg', { viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: 'img', 'aria-label': 'Delta match-point effect with 95% confidence intervals by experiment' });
+    for (let g = 0; g <= 4; g++) {
+      const val = min + (max - min) * g / 4;
+      svg.appendChild(svgEl('line', { x1: padL, x2: W - padR, y1: y(val), y2: y(val), stroke: '#263141', 'stroke-width': 1 }));
+      const t = svgEl('text', { x: padL - 7, y: y(val) + 4, fill: '#8b98aa', 'font-size': 10, 'text-anchor': 'end' });
+      t.textContent = val.toFixed(2); svg.appendChild(t);
+    }
+    svg.appendChild(svgEl('line', { x1: padL, x2: W - padR, y1: y(0), y2: y(0), stroke: '#6b7a8f', 'stroke-width': 1.4, 'stroke-dasharray': '4 3' }));
+    const groups = [...new Set(pts.map(r => r.config_group?.key || 'none'))];
+    const color = g => PALETTE[groups.indexOf(g) % PALETTE.length];
+    pts.forEach((r, i) => {
+      const xc = x(i), c = r.metrics.mp_ci95;
+      const col = color(r.config_group?.key || 'none');
+      const g = svgEl('g');
+      const tip = svgEl('title'); tip.textContent = `${r.id}: ΔMP ${r.metrics.delta_mp} CI [${c[0]}, ${c[1]}] · ${r.outcome_class}`;
+      g.appendChild(tip);
+      g.appendChild(svgEl('line', { x1: xc, x2: xc, y1: y(c[1]), y2: y(c[0]), stroke: col, 'stroke-width': 2, opacity: .85 }));
+      g.appendChild(svgEl('line', { x1: xc - 4, x2: xc + 4, y1: y(c[1]), y2: y(c[1]), stroke: col, 'stroke-width': 2 }));
+      g.appendChild(svgEl('line', { x1: xc - 4, x2: xc + 4, y1: y(c[0]), y2: y(c[0]), stroke: col, 'stroke-width': 2 }));
+      g.appendChild(svgEl('circle', { cx: xc, cy: y(r.metrics.delta_mp), r: 4, fill: col, stroke: '#0c0f14', 'stroke-width': 1 }));
+      const lab = svgEl('text', { x: xc, y: H - 20, fill: '#aebdce', 'font-size': 10, 'text-anchor': 'middle' });
+      lab.textContent = r.id; g.appendChild(lab);
+      svg.appendChild(g);
+    });
+    const box = h('div', { class: 'chart-box' }, svg);
+    const leg = h('div', { class: 'chart-legend' });
+    for (const gk of groups) {
+      const grp = pts.find(r => (r.config_group?.key || 'none') === gk);
+      leg.appendChild(h('span', null, h('i', { class: 'dot', style: `background:${color(gk)}` }), (grp.config_group?.label || 'unspecified').slice(0, 100)));
+    }
+    leg.appendChild(h('span', null, 'CI error bars; zero line dashed. Different colors = different benchmark-condition signatures; do not combine into one curve.'));
+    box.appendChild(leg);
+    return box;
+  }
+
+  function renderOutcomeSummary(records) {
+    const counts = {};
+    for (const r of records) counts[r.outcome_class || 'Recorded'] = (counts[r.outcome_class || 'Recorded'] || 0) + 1;
+    const total = Math.max(1, records.length);
+    const box = h('div');
+    for (const [k, v] of Object.entries(counts).sort((a, b) => b[1] - a[1])) {
+      const row = h('div', { class: 'progress-wrap' });
+      row.appendChild(h('div', { class: 'progress-top' }, h('span', null, k), h('span', { class: 'mono' }, `${v} (${(100 * v / total).toFixed(1)}%)`)));
+      const cls = ({ Accepted: 'good', Rejected: 'bad', Failed: 'bad', Aborted: 'bad', 'Pending validation': 'warn', Inconclusive: 'warn' })[k] || '';
+      row.appendChild(progressBar(v, total, cls));
+      box.appendChild(row);
+    }
+    return box;
+  }
+
+  function renderHistory() {
+    const snap = S.snapshot;
+    const hist = snap.history || {};
+    const root = document.createDocumentFragment();
+    const records = hist.experiments || [];
+    const top = h('div', { class: 'grid two' });
+    const c1 = h('section', { class: 'card' });
+    c1.appendChild(h('h2', null, 'Effect size by experiment (delta match points, 95% CI)'));
+    c1.appendChild(h('div', { class: 'tiny' }, 'Only records with numeric delta_mp and CI are plotted. Condition signatures are derived from recorded config text; records with different signatures are not combined.'));
+    c1.appendChild(renderDeltaChart(records));
+    const c2 = h('section', { class: 'card' });
+    c2.appendChild(h('h2', null, 'Outcome classification counts'));
+    c2.appendChild(renderOutcomeSummary(records));
+    c2.appendChild(h('div', { class: 'section-label' }, 'Compatible condition groups'));
+    c2.appendChild(h('div', { class: 'tiny prose' }, (hist.config_groups || []).map(g => `${g.key}: ${g.n} record(s) [${g.experiment_ids.join(', ')}] — ${g.label}`).join('\n') || 'No condition groups parsed.'));
+    const c3 = h('section', { class: 'card' });
+    c3.appendChild(h('h2', null, 'Hypothesis backlog / recent negative results'));
+    c3.appendChild(h('div', { class: 'section-label' }, 'Backlog headings'));
+    c3.appendChild(h('div', { class: 'tiny' }, (hist.backlog_headings || []).join(' · ') || 'No backlog headings parsed'));
+    if (hist.backlog_excerpt) c3.appendChild(h('details', null, h('summary', null, 'Backlog excerpt (source: HYPOTHESIS_BACKLOG.md)'), h('div', { class: 'quote prose' }, hist.backlog_excerpt)));
+    if (hist.negative_results_excerpt) c3.appendChild(h('details', null, h('summary', null, 'NEGATIVE_RESULTS.md excerpt'), h('div', { class: 'quote prose' }, hist.negative_results_excerpt)));
+    const c4 = h('section', { class: 'card' });
+    c4.appendChild(h('h2', null, 'Cumulative validated baseline'));
+    c4.appendChild(h('div', { class: 'tiny' }, 'No new validated improvement is inferred by this dashboard. Baseline excerpt from checkpoint / CHAMPION_REGISTRY:'));
+    c4.appendChild(quote(snap.baseline_champion || 'not available'));
+    if (snap.champion_registry_excerpt) c4.appendChild(h('details', null, h('summary', null, 'CHAMPION_REGISTRY.md excerpt'), h('div', { class: 'quote prose' }, snap.champion_registry_excerpt)));
+    top.append(c1, c2);
+    root.appendChild(top);
+    const mid = h('div', { class: 'grid equal' }); mid.append(c3, c4); root.appendChild(mid);
+
+    const tableCard = h('section', { class: 'card' });
+    tableCard.appendChild(h('div', { class: 'card-head' },
+      h('div', null, h('h2', null, `Experiment history (${records.length} records)`), h('div', { class: 'card-sub' }, `${hist.record_count || 0} records parsed from docs/research/EXPERIMENTS.jsonl; parse issues: ${(hist.parse_issues || []).length}`)),
+      h('div', { class: 'toolbar' },
+        h('input', { id: 'history-search', type: 'search', placeholder: 'Search id, hypothesis, outcome, config…', value: S.search, oninput: e => { S.search = e.target.value; renderHistoryTable(); } }),
+        (() => {
+          const sel = h('select', { onchange: e => { S.outcomeFilter = e.target.value; renderHistoryTable(); } });
+          for (const o of ['all', 'Accepted', 'Pending validation', 'Inconclusive', 'Rejected', 'Failed', 'Aborted', 'Recorded']) sel.appendChild(h('option', { value: o }, o === 'all' ? 'All outcomes' : o));
+          sel.value = S.outcomeFilter; return sel;
+        })())));
+    const tw = h('div', { id: 'history-table-mount' });
+    tableCard.appendChild(tw);
+    root.appendChild(tableCard);
+    setTimeout(() => renderHistoryTable(), 0);
+    return root;
+  }
+
+  function renderHistoryTable() {
+    const mount = $('#history-table-mount');
+    if (!mount) return;
+    const hist = S.snapshot?.history || {};
+    const q = S.search.trim().toLowerCase();
+    const records = (hist.experiments || []).filter(r => {
+      if (S.outcomeFilter !== 'all' && r.outcome_class !== S.outcomeFilter) return false;
+      if (!q) return true;
+      return [r.id, r.hypothesis, r.outcome, r.config, r.primary_metric, r.date, r.next_action].join(' ').toLowerCase().includes(q);
+    }).reverse();
+    clear(mount);
+    if (!records.length) { mount.appendChild(h('div', { class: 'muted' }, 'No matching experiment records.')); return; }
+    const table = h('table');
+    table.appendChild(h('thead', null, h('tr', null, ['ID', 'Date', 'Outcome', 'ΔMP (95% CI)', 'W-D-L control / candidate', 'Config signature', 'Recorded next action'].map(c => h('th', null, c)))));
+    const tb = h('tbody');
+    for (const r of records) {
+      const m = r.metrics || {};
+      const ci = m.mp_ci95 ? ` [${m.mp_ci95[0]}, ${m.mp_ci95[1]}]` : '';
+      const delta = typeof m.delta_mp === 'number' ? `${m.delta_mp}${ci}` : '—';
+      const row = h('tr', { class: 'expandable', onclick: () => { if (S.expanded.has(r.id)) S.expanded.delete(r.id); else S.expanded.add(r.id); renderHistoryTable(); } },
+        h('td', { class: 'mono' }, r.id || '—'),
+        h('td', null, r.date || '—'),
+        h('td', null, badge(r.outcome_class || 'Recorded', toneFor(r.tone))),
+        h('td', { class: 'mono' }, delta),
+        h('td', null, `${m.wdl_control || '—'} / ${m.wdl_candidate || '—'}`),
+        h('td', { class: 'tiny' }, (r.config_group?.key || '—')),
+        h('td', { class: 'tiny' }, (r.next_action || '—').slice(0, 110)));
+      tb.appendChild(row);
+      if (S.expanded.has(r.id)) {
+        const detail = h('tr', { class: 'detail-row' }, h('td', { colspan: 7 },
+          h('div', { class: 'section-label' }, 'Hypothesis'),
+          quote(r.hypothesis),
+          kv([['Mechanism', r.mechanism], ['Config', r.config], ['Seeds', r.seeds], ['Primary metric', r.primary_metric], ['Uncertainty', r.uncertainty], ['Outcome', r.outcome], ['Artifact', r.artifact], ['Metrics JSON', r.metrics?.raw_metrics ? JSON.stringify(r.metrics.raw_metrics) : 'not recorded']], true),
+          r.artifact ? linkRow([r.artifact]) : null));
+        tb.appendChild(detail);
+      }
+    }
+    table.appendChild(tb);
+    mount.appendChild(h('div', { class: 'table-wrap' }, table));
+  }
+
+  function renderEfficiency() {
+    const snap = S.snapshot;
+    const ef = snap.efficiency || {};
+    const ctx = ef.context || {};
+    const al = ef.allowance || {};
+    const tok = ef.tokens || {};
+    const root = document.createDocumentFragment();
+    const grid = h('div', { class: 'grid two' });
+    const c1 = h('section', { class: 'card' });
+    c1.appendChild(h('h2', null, 'Context window & cache'));
+    const util = ctx.utilization_pct;
+    const clim = util >= 90 ? 'bad' : util >= 75 ? 'warn' : '';
+    c1.appendChild(h('div', { class: 'progress-top' }, h('span', null, 'Context utilization', h('span', { class: 'muted' }, ` (${ctx.collected_at ? fmtRel(ctx.collected_at) : 'unavailable'})`)), h('span', { class: 'mono' }, `${fmtNum(ctx.measured)} / ${fmtNum(ctx.limit)} (${pct(util)})`)));
+    c1.appendChild(progressBar(ctx.estimated_total || 0, ctx.limit || 1, clim));
+    c1.appendChild(kv([
+      ['Estimated total', fmtNum(ctx.estimated_total)],
+      ['Auto-compaction trigger', `${fmtNum(ctx.compaction_trigger)} · reserve ${fmtNum(ctx.reserve)}`],
+      ['Compactions', `${ctx.compaction_count ?? '?'} (compacted=${ctx.compacted ?? '?'})`],
+      ['Weighted cache hit (session)', pct(ctx.cache?.session?.hit_pct)],
+      ['Session cache reads', fmtNum(ctx.cache?.session?.cache_read)],
+      ['Session uncached input', fmtNum(ctx.cache?.session?.input)],
+      ['Session cache writes', fmtNum(ctx.cache?.session?.cache_write)],
+      ['Last request hit', pct(ctx.cache?.last?.hit_pct)],
+      ['Cache misses', ctx.cache?.session?.misses ?? '—'],
+      ['Last output / reasoning', `${ctx.last_output ?? '—'} / ${ctx.last_reasoning ?? '—'}`],
+    ], true));
+    c1.appendChild(h('div', { class: 'section-label' }, 'Active prompt bucket tokens'));
+    const buckets = ctx.prompt?.buckets || [];
+    c1.appendChild(h('div', { class: 'tiny prose' }, buckets.length ? buckets.map(b => `${b.id}: ${fmtNum(b.tokens)} tok (${b.count} items)`).join(' · ') : 'not available'));
+    const c2 = h('section', { class: 'card' });
+    c2.appendChild(h('h2', null, 'Subscription allowance (OpenCode Go)'));
+    if (al.meters && Object.keys(al.meters).length) {
+      for (const [name, m] of Object.entries(al.meters)) {
+        const p = m.percent ?? 0;
+        c2.appendChild(h('div', { class: 'progress-top' }, h('span', null, name, m.limited ? ' ' + badge('LIMITED', 'bad') : ''), h('span', { class: 'mono' }, `${p}% · resets ${m.resets_at ? fmtTime(m.resets_at) : '?'} (${m.resets_in_seconds != null ? fmtDuration(m.resets_in_seconds) : '?'})`)));
+        c2.appendChild(progressBar(p, 100, m.limited ? 'bad' : p >= 80 ? 'warn' : ''));
+        const proj = al.projection?.[name];
+        c2.appendChild(h('div', { class: 'tiny' }, proj ? `local snapshot rate ${proj.rate_pct_per_hour ?? '?'} %/h, est. ETA to 100% ${proj.eta_hours_to_100 ?? 'unavailable'} h (${proj.samples} samples over ${proj.sample_window_hours} h)` : 'projection unavailable (needs accumulated snapshots)'));
+      }
+      c2.appendChild(h('div', { class: 'tiny' }, al.semantics || ''));
+    } else c2.appendChild(h('div', { class: 'muted' }, 'Subscription telemetry unavailable or stale.'));
+    c2.appendChild(h('div', { class: 'section-label' }, 'Compaction history'));
+    c2.appendChild(h('div', { class: 'tiny' }, ef.compaction_history?.note || 'event history unavailable'));
+    grid.append(c1, c2);
+    root.appendChild(grid);
+    const c3 = h('section', { class: 'card' });
+    c3.appendChild(h('h2', null, 'Token consumption by session (local OpenCode DB)'));
+    const rows = [];
+    if (tok.main_session) rows.push({ ...tok.main_session, roleLabel: 'Main research' });
+    if (tok.harness_session) rows.push({ ...tok.harness_session, roleLabel: 'Harness (configured)' });
+    for (const s of (tok.other_sessions || []).slice(0, 8)) rows.push({ ...s, roleLabel: 'Other session' });
+    const table = h('table');
+    table.appendChild(h('thead', null, h('tr', null, ['Role', 'Session', 'Title', 'Input (uncached)', 'Cache read', 'Cache write', 'Output', 'Reasoning', 'Weighted cache hit', 'Updated'].map(x => h('th', null, x)))));
+    const tb = h('tbody');
+    for (const r of rows) {
+      tb.appendChild(h('tr', null, h('td', null, r.roleLabel), h('td', { class: 'mono' }, r.id), h('td', null, r.title || '—'), h('td', { class: 'mono' }, fmtNum(r.input)), h('td', { class: 'mono' }, fmtNum(r.cache_read)), h('td', { class: 'mono' }, fmtNum(r.cache_write)), h('td', { class: 'mono' }, fmtNum(r.output)), h('td', { class: 'mono' }, fmtNum(r.reasoning)), h('td', { class: 'mono' }, pct(r.cache_hit_pct)), h('td', null, fmtRel(r.time_updated))));
+    }
+    table.appendChild(tb);
+    c3.appendChild(h('div', { class: 'table-wrap' }, table));
+    if (!tok.harness_session) c3.appendChild(h('div', { class: 'tiny' }, `Harness session attribution: ${tok.harness_session_id_source || 'not configured (other sessions shown individually)'}`));
+    c3.appendChild(h('div', { class: 'tiny' }, 'Token fields are cumulative local session counters; cache hit = cacheRead / (uncached input + cacheRead + cacheWrite). Cost is not used as allowance proxy.'));
+    root.appendChild(c3);
+    return root;
+  }
+
+  function renderSystem() {
+    const snap = S.snapshot;
+    const root = document.createDocumentFragment();
+    const grid = h('div', { class: 'grid two' });
+    const c1 = h('section', { class: 'card' });
+    c1.appendChild(h('h2', null, 'Collector health & freshness'));
+    const table = h('table');
+    table.appendChild(h('thead', null, h('tr', null, ['Collector', 'Status', 'Last success', 'Age', 'Last duration', 'Interval', 'Error'].map(x => h('th', null, x)))));
+    const tb = h('tbody');
+    for (const [name, hc] of Object.entries(snap.collectors || {})) {
+      tb.appendChild(h('tr', null,
+        h('td', null, collectorBadge(name), name),
+        h('td', null, badge(hc.healthy ? 'healthy' : (hc.error ? 'error' : 'stale'), hc.healthy ? 'good' : 'bad')),
+        h('td', null, hc.last_success ? `${fmtRel(hc.last_success)} (${fmtTime(hc.last_success)})` : 'never'),
+        h('td', { class: 'mono' }, hc.age_seconds != null ? `${hc.age_seconds}s` : '—'),
+        h('td', { class: 'mono' }, hc.last_duration_ms != null ? `${hc.last_duration_ms}ms` : '—'),
+        h('td', { class: 'mono' }, hc.interval_seconds != null ? `${hc.interval_seconds}s` : '—'),
+        h('td', { class: 'tiny' }, hc.error || '')));
+    }
+    table.appendChild(tb);
+    c1.appendChild(h('div', { class: 'table-wrap' }, table));
+    c1.appendChild(h('div', { class: 'section-label' }, 'Supervisor / recovery history'));
+    c1.appendChild(kv([
+      ['Supervisor state', snap.main?.operational_state],
+      ['State reason', snap.main?.state_reason],
+      ['Counters', JSON.stringify(snap.main?.supervisor_health?.counters || {})],
+      ['Last recovery', JSON.stringify(snap.main?.last_recovery_event || null)],
+      ['Recovery history', JSON.stringify((snap.current_checkpoint ? null : null) || 'see supervisor state file / System provenance')],
+      ['Service/backend', `uptime ${fmtDuration(snap.service?.uptime_seconds)} · host ${snap.service?.host} · port ${snap.service?.port} · read-only=${snap.service?.read_only}`],
+      ['Refresh intervals', JSON.stringify(snap.service?.refresh_intervals || {})],
+    ], true));
+    const c2 = h('section', { class: 'card' });
+    c2.appendChild(h('h2', null, 'Data sources & provenance'));
+    c2.appendChild(kv(Object.entries(snap.provenance?.sources || {}), true));
+    c2.appendChild(h('div', { class: 'section-label' }, 'Derived metric definitions'));
+    c2.appendChild(h('div', { class: 'tiny prose' }, Object.entries(snap.provenance?.derived_values || {}).map(([k, v]) => `${k}: ${v}`).join('\n')));
+    c2.appendChild(h('div', { class: 'section-label' }, 'Known gaps / unavailable information'));
+    c2.appendChild(h('div', { class: 'tiny prose' }, (snap.known_gaps || []).join('\n')));
+    grid.append(c1, c2);
+    root.appendChild(grid);
+    return root;
+  }
+
+  function render() {
+    renderHeader();
+    renderAlerts();
+    const content = clear($('#content'));
+    if (!S.snapshot) {
+      content.appendChild(h('div', { class: 'card' }, h('div', { class: 'muted' }, S.error ? 'Unable to load snapshot: ' + S.error : 'Loading live snapshot…')));
+      return;
+    }
+    let view;
+    if (S.tab === 'history') view = renderHistory();
+    else if (S.tab === 'efficiency') view = renderEfficiency();
+    else if (S.tab === 'system') view = renderSystem();
+    else view = renderOverview();
+    content.appendChild(view);
+    content.appendChild(h('div', { class: 'footer-note' }, 'Read-only localhost observability · no LLM calls · auto-refresh 3s · values derive from listed sources; stale/unavailable values are labeled.'));
+  }
+
+  async function refresh() {
+    try {
+      const r = await fetch('/api/snapshot', { cache: 'no-store' });
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      const snap = await r.json();
+      S.snapshot = snap; S.connected = true; S.error = null; S.lastFetchAt = Date.now(); S.loading = false;
+      render();
+    } catch (e) {
+      S.connected = false; S.error = String(e.message || e);
+      S.loading = false;
+      if (S.snapshot) render(); else render();
+    }
+  }
+
+  function tickLive() {
+    const now = Date.now();
+    document.querySelectorAll('.live-elapsed').forEach(el => {
+      const start = Number(el.dataset.startMs || 0);
+      if (start > 0) el.textContent = fmtDuration((now - start) / 1000);
+    });
+  }
+
+  document.getElementById('tabs').addEventListener('click', (e) => {
+    const btn = e.target.closest('button.tab');
+    if (!btn) return;
+    S.tab = btn.dataset.tab;
+    document.querySelectorAll('.tab').forEach(b => b.classList.toggle('active', b === btn));
+    render();
+  });
+
+  refresh();
+  setInterval(refresh, 3000);
+  setInterval(tickLive, 1000);
+})();

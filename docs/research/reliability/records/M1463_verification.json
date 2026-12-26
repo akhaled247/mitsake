@@ -1,0 +1,93 @@
+{
+  "schema": "mitsake-verification-record/v1",
+  "experiment_id": "M1463",
+  "revision": "M1463-freeze-5e51e51d2c2c4d6a27612b7d7dcc46d2129693d80225d1cfd06d55d173a39113",
+  "risk_tier": 2,
+  "hypothesis": "Canonical sorted unseen order improves match points vs champion on Macondo go auto",
+  "expected_mechanism": "Remove hidden-order-dependent action randomness via deterministic sorted Counter key order",
+  "competing_explanations": [
+    "Sampling-order change is strength-neutral",
+    "Small 20-cluster screen noise"
+  ],
+  "primary_outcome": "paired cluster match points",
+  "controls": "Unchanged champion defaults, same seeds/clocks/opponent",
+  "acceptance_criterion": "Screen gate: both audits pass, delta MP>=+0.02, spread delta>0; confirmation needed before adoption",
+  "stopping_rule": "20 clusters/40 games arm; no interim outcomes",
+  "budget": "2000ms clocks, 20ms reserve, 4 workers each, 2100ms audit ceiling",
+  "preregistered": true,
+  "verified_after_final_edit": true,
+  "claims": [
+    {
+      "text": "M1462 canonical ordering implementation test and M1463 outcome-blind preflight pass.",
+      "level": "Unit-tested",
+      "evidence": {
+        "command": "pytest mitsake/tests/test_m1462_canonical_unseen.py -q; m1463_canonical_unseen_preflight.py",
+        "artifact": "ai-vault-scrabble/AI_Vault/experiments/M1463_development_preflight.json",
+        "result": "1 passed; 12/60 action changes; invariance 60/60; max 332.5ms",
+        "revision": "M1463-freeze-5e51e51d2c2c4d6a27612b7d7dcc46d2129693d80225d1cfd06d55d173a39113",
+        "exit_code": 0
+      }
+    },
+    {
+      "text": "Both M1463 arms passed blind audits and freeze verify with configured canonical-order metadata.",
+      "level": "Independently verified",
+      "evidence": {
+        "command": "m1463_panel_tools.py verify; audit main control/candidate 20304062 20",
+        "artifact": "ai-vault-scrabble/AI_Vault/experiments/M1463_main_control_audit.json; M1463_main_candidate_audit.json",
+        "result": "freeze verified; both audits integrity_pass 40 games",
+        "revision": "M1463-freeze-5e51e51d2c2c4d6a27612b7d7dcc46d2129693d80225d1cfd06d55d173a39113",
+        "exit_code": 0
+      }
+    },
+    {
+      "text": "M1463 screen failed; candidate 19-0-21 vs control 20-0-20; delta MP -0.025 CI [-0.2,+0.175], spread -10.575; no default change.",
+      "level": "Inconclusive",
+      "evidence": {
+        "command": "m1463_panel_tools.py analyze",
+        "artifact": "ai-vault-scrabble/AI_Vault/experiments/M1463_summary.json; M1463_results.md",
+        "result": "advance_screen=false; adoption_authorized=false",
+        "revision": "M1463-freeze-5e51e51d2c2c4d6a27612b7d7dcc46d2129693d80225d1cfd06d55d173a39113",
+        "exit_code": 0
+      }
+    }
+  ],
+  "requirements_matrix": "docs/research/reliability/matrices/M1463.json",
+  "test_discrimination": [
+    {
+      "id": "TD1",
+      "incorrect_implementation": "Apply canonical ordering patch to both arms/default inadvertently or fail to install candidate patch",
+      "mutant_or_defect_application": "Config audit checks candidate flag true/control false and wrapper module field; fixture test verifies raw difference and restore",
+      "observed_failure": "Would fail audit/test; candidate metadata verified integrity_pass",
+      "reproduced": true
+    }
+  ],
+  "diff_audit": {
+    "base": "6b583c5d",
+    "unjustified_changes": [],
+    "justification_file": null
+  },
+  "regression_test_changes": [],
+  "review": {
+    "type": "fresh_context",
+    "packet": "M1461 diagnostic, M1462 implementation/test, M1463 prereg/preflight/audits",
+    "findings": [
+      "Canonical ordering fix was tested as opt-in; screen failed cleanly with no default change."
+    ],
+    "reproduced_findings": []
+  },
+  "statistical": {
+    "primary_metric": "paired cluster match points",
+    "effect_size": -0.025,
+    "ci_low": -0.2,
+    "ci_high": 0.175,
+    "independent_validation_seeds": "20304062-20304081",
+    "preregistered": true,
+    "stopping_rule": "fixed 20 clusters / 40 games arm",
+    "outcome": "rejected",
+    "confirmatory_validation": false
+  },
+  "raw_results_artifact": "ai-vault-scrabble/AI_Vault/experiments/M1463_summary.json",
+  "outcome": "rejected",
+  "implementation_accepted": true,
+  "experiment_accepted": false
+}

@@ -1,0 +1,223 @@
+{
+  "experiment": "M1354",
+  "stage": "SCORE8_ALLOCATOR_REPLAY",
+  "root_cluster_hash": "5f25dcec55c9fc12df137b1c9214467b3f708ef0d3b5fc3b041de2587c56fa2c",
+  "arm_order": "score8_uniform then score8_capfill",
+  "baseline": {
+    "score8_uniform": {
+      "action": [
+        [
+          11,
+          0,
+          "W",
+          false
+        ],
+        [
+          11,
+          1,
+          "A",
+          false
+        ],
+        [
+          11,
+          2,
+          "L",
+          false
+        ],
+        [
+          11,
+          3,
+          "E",
+          false
+        ],
+        [
+          11,
+          4,
+          "S",
+          false
+        ]
+      ],
+      "full": 88,
+      "fallback": 0,
+      "visits": [
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8
+      ],
+      "candidate_ids": [
+        "[(8, 11, 4, false), (8, 12, 22, false)]",
+        "[(11, 0, 22, false), (11, 1, 0, false), (11, 2, 11, false), (11, 3, 4, false)]",
+        "[(13, 12, 4, false), (13, 13, 22, false)]",
+        "[(11, 0, 11, false), (11, 1, 0, false), (11, 2, 25, false), (11, 3, 4, false)]",
+        "[(11, 0, 22, false), (11, 1, 0, false), (11, 2, 11, false), (11, 3, 4, false), (11, 4, 18, false)]",
+        "[(5, 1, 25, false), (5, 2, 4, false), (5, 3, 0, false), (5, 4, 11, false), (5, 5, 18, false)]",
+        "[(11, 0, 11, false), (11, 1, 0, false), (11, 2, 25, false), (11, 3, 4, false), (11, 4, 18, false)]",
+        "[(10, 9, 18, false), (10, 10, 11, false), (10, 11, 4, false), (10, 12, 0, false), (10, 13, 25, false)]",
+        "[(5, 1, 25, false), (6, 1, 4, false), (8, 1, 11, false), (9, 1, 18, false)]",
+        "[(11, 1, 25, false), (11, 2, 4, false), (11, 3, 4, false), (11, 4, 18, false)]",
+        "[(11, 2, 25, false), (11, 3, 0, false), (11, 4, 18, false)]"
+      ]
+    },
+    "score8_capfill": {
+      "action": [
+        [
+          8,
+          11,
+          "E",
+          false
+        ],
+        [
+          8,
+          12,
+          "W",
+          false
+        ]
+      ],
+      "full": 280,
+      "fallback": 1,
+      "visits": [
+        26,
+        26,
+        26,
+        26,
+        26,
+        26,
+        25,
+        25,
+        25,
+        25,
+        25
+      ],
+      "candidate_ids": [
+        "[(8, 11, 4, false), (8, 12, 22, false)]",
+        "[(11, 0, 22, false), (11, 1, 0, false), (11, 2, 11, false), (11, 3, 4, false)]",
+        "[(13, 12, 4, false), (13, 13, 22, false)]",
+        "[(11, 0, 11, false), (11, 1, 0, false), (11, 2, 25, false), (11, 3, 4, false)]",
+        "[(11, 0, 22, false), (11, 1, 0, false), (11, 2, 11, false), (11, 3, 4, false), (11, 4, 18, false)]",
+        "[(5, 1, 25, false), (5, 2, 4, false), (5, 3, 0, false), (5, 4, 11, false), (5, 5, 18, false)]",
+        "[(11, 0, 11, false), (11, 1, 0, false), (11, 2, 25, false), (11, 3, 4, false), (11, 4, 18, false)]",
+        "[(10, 9, 18, false), (10, 10, 11, false), (10, 11, 4, false), (10, 12, 0, false), (10, 13, 25, false)]",
+        "[(5, 1, 25, false), (6, 1, 4, false), (8, 1, 11, false), (9, 1, 18, false)]",
+        "[(11, 1, 25, false), (11, 2, 4, false), (11, 3, 4, false), (11, 4, 18, false)]",
+        "[(11, 2, 25, false), (11, 3, 0, false), (11, 4, 18, false)]"
+      ]
+    }
+  },
+  "replay": {
+    "score8_uniform": {
+      "action": [
+        [
+          11,
+          0,
+          "W",
+          false
+        ],
+        [
+          11,
+          1,
+          "A",
+          false
+        ],
+        [
+          11,
+          2,
+          "L",
+          false
+        ],
+        [
+          11,
+          3,
+          "E",
+          false
+        ],
+        [
+          11,
+          4,
+          "S",
+          false
+        ]
+      ],
+      "full": 88,
+      "fallback": 0,
+      "visits": [
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8
+      ],
+      "candidate_ids": [
+        "[(8, 11, 4, false), (8, 12, 22, false)]",
+        "[(11, 0, 22, false), (11, 1, 0, false), (11, 2, 11, false), (11, 3, 4, false)]",
+        "[(13, 12, 4, false), (13, 13, 22, false)]",
+        "[(11, 0, 11, false), (11, 1, 0, false), (11, 2, 25, false), (11, 3, 4, false)]",
+        "[(11, 0, 22, false), (11, 1, 0, false), (11, 2, 11, false), (11, 3, 4, false), (11, 4, 18, false)]",
+        "[(5, 1, 25, false), (5, 2, 4, false), (5, 3, 0, false), (5, 4, 11, false), (5, 5, 18, false)]",
+        "[(11, 0, 11, false), (11, 1, 0, false), (11, 2, 25, false), (11, 3, 4, false), (11, 4, 18, false)]",
+        "[(10, 9, 18, false), (10, 10, 11, false), (10, 11, 4, false), (10, 12, 0, false), (10, 13, 25, false)]",
+        "[(5, 1, 25, false), (6, 1, 4, false), (8, 1, 11, false), (9, 1, 18, false)]",
+        "[(11, 1, 25, false), (11, 2, 4, false), (11, 3, 4, false), (11, 4, 18, false)]",
+        "[(11, 2, 25, false), (11, 3, 0, false), (11, 4, 18, false)]"
+      ]
+    },
+    "score8_capfill": {
+      "action": [
+        [
+          8,
+          11,
+          "E",
+          false
+        ],
+        [
+          8,
+          12,
+          "W",
+          false
+        ]
+      ],
+      "full": 281,
+      "fallback": 1,
+      "visits": [
+        26,
+        26,
+        26,
+        26,
+        26,
+        26,
+        26,
+        25,
+        25,
+        25,
+        25
+      ],
+      "candidate_ids": [
+        "[(8, 11, 4, false), (8, 12, 22, false)]",
+        "[(11, 0, 22, false), (11, 1, 0, false), (11, 2, 11, false), (11, 3, 4, false)]",
+        "[(13, 12, 4, false), (13, 13, 22, false)]",
+        "[(11, 0, 11, false), (11, 1, 0, false), (11, 2, 25, false), (11, 3, 4, false)]",
+        "[(11, 0, 22, false), (11, 1, 0, false), (11, 2, 11, false), (11, 3, 4, false), (11, 4, 18, false)]",
+        "[(5, 1, 25, false), (5, 2, 4, false), (5, 3, 0, false), (5, 4, 11, false), (5, 5, 18, false)]",
+        "[(11, 0, 11, false), (11, 1, 0, false), (11, 2, 25, false), (11, 3, 4, false), (11, 4, 18, false)]",
+        "[(10, 9, 18, false), (10, 10, 11, false), (10, 11, 4, false), (10, 12, 0, false), (10, 13, 25, false)]",
+        "[(5, 1, 25, false), (6, 1, 4, false), (8, 1, 11, false), (9, 1, 18, false)]",
+        "[(11, 1, 25, false), (11, 2, 4, false), (11, 3, 4, false), (11, 4, 18, false)]",
+        "[(11, 2, 25, false), (11, 3, 0, false), (11, 4, 18, false)]"
+      ]
+    }
+  },
+  "parity_passed": false
+}

@@ -1,0 +1,82 @@
+{
+  "schema": "mitsake-requirements-to-test-matrix/v1",
+  "experiment_id": "M1460",
+  "revision": "M1460-freeze-e520f28b7f87c38697546b69f0d9a9e9cdb396ac945d191da13aca4ff27c4fb4",
+  "risk_tier": 2,
+  "spec_reference": "ai-vault-scrabble/AI_Vault/experiments/M1460_opponent_leave_utility_confirmation_preregistration.md",
+  "requirements": [
+    {
+      "id": "R1",
+      "requirement": "Same opt-in opponent-leave utility and exact ranking accelerator as M1451; default champion unchanged.",
+      "expected_behavior": "M1451 6 unit tests and development preflight parity checks pass on frozen source; no default change.",
+      "invariant": "Candidate only differs by rollout_utility; forced-Python legacy action/RNG parity 10/10; ranking parity 20/20.",
+      "failure_mode": "Candidate support/RNG difference or default change.",
+      "implementation_location": "mitsake/scrabble_engine/agents.py; mitsake/scrabble_engine/m1451_opponent_leave.py",
+      "test_or_verification": "pytest test_m1451_opponent_leave_utility.py; M1451_development_preflight.json",
+      "expected_result": "6 passed; parity 20/20, 6/6, 10/10, 10/10",
+      "acceptance_criterion": "All focused tests/preflight evidence pass on frozen revision",
+      "error_and_boundary_cases": [
+        "depth2",
+        "reply eval",
+        "RNG state",
+        "candidate ties"
+      ],
+      "certification": {
+        "command": "mitsake/.venv/Scripts/python.exe -m pytest mitsake/tests/test_m1451_opponent_leave_utility.py -q --tb=short",
+        "artifact": "ai-vault-scrabble/AI_Vault/experiments/M1451_development_preflight.json",
+        "result": "6 passed; preflight parity passed",
+        "revision": "M1460-freeze-e520f28b7f87c38697546b69f0d9a9e9cdb396ac945d191da13aca4ff27c4fb4",
+        "exit_code": 0,
+        "status": "certified"
+      }
+    },
+    {
+      "id": "R2",
+      "requirement": "Explicit freeze of source, compiled pyd, KLV2, lexicon and Macondo assets; both 120-game arms pass blind legality/deal/config/KLV2/clock audits; ledger lifecycle guarded.",
+      "expected_behavior": "verify passes; climate/pyd/KLV2 hashes match manifest/panel; audits zero errors; ledger transitions correct.",
+      "invariant": "No outcomes before audits; seeds fresh/consumed.",
+      "failure_mode": "Freeze mismatch, KLV2/pyd swap, clock overrun or wrong config.",
+      "implementation_location": "mitsake/scripts/m1460_panel_tools.py",
+      "test_or_verification": "m1460_panel_tools.py verify/audit/retire-smoke/invoke-main/consume-main",
+      "expected_result": "verify verified; both main audits integrity_pass 120 games; ledger main CONSUMED smoke INVOKED_RETIRED",
+      "acceptance_criterion": "All audits pass and freeze verify passes",
+      "error_and_boundary_cases": [
+        "KLV2 missing",
+        "extra config override",
+        "arm clock >2100",
+        "ledger collision"
+      ],
+      "certification": {
+        "command": "mitsake/.venv/Scripts/python.exe mitsake/scripts/m1460_panel_tools.py verify; audit main control/candidate 20304001 60; consume-main",
+        "artifact": "ai-vault-scrabble/AI_Vault/experiments/M1460_main_control_audit.json; M1460_main_candidate_audit.json",
+        "result": "freeze verified; both audits integrity_pass 120 games; ledger CONSUMED",
+        "revision": "M1460-freeze-e520f28b7f87c38697546b69f0d9a9e9cdb396ac945d191da13aca4ff27c4fb4",
+        "exit_code": 0,
+        "status": "certified"
+      }
+    },
+    {
+      "id": "R3",
+      "requirement": "Preregistered confirmation gate and reporting unchanged after outcomes.",
+      "expected_behavior": "Analyze asserts 60 clusters/120 games per arm and reports WDL, MP/spread CIs, clock maxima/buckets, action differences; gate requires delta MP>=+0.03, CI lower>0, spread>0; adoption false.",
+      "invariant": "No post-hoc criterion changes; no retune on these seeds.",
+      "failure_mode": "Wrong gate or missing metrics.",
+      "implementation_location": "mitsake/scripts/m1460_panel_tools.py::analyze; M1460 preregistration",
+      "test_or_verification": "M1460_summary.json/M1460_results.md after both audits",
+      "expected_result": "candidate 53-0-67 vs control 56-1-63; delta MP -0.02917 CI [-0.09583,+0.0375]; spread -11.85 CI [-26.842,+3.467]; confirmation_gate_passed=false; adoption_authorized=false",
+      "acceptance_criterion": "Summary integrity PASS; gate computed exactly preregistered",
+      "error_and_boundary_cases": [
+        "inconclusive CI",
+        "failed confirmation"
+      ],
+      "certification": {
+        "command": "mitsake/.venv/Scripts/python.exe mitsake/scripts/m1460_panel_tools.py analyze",
+        "artifact": "ai-vault-scrabble/AI_Vault/experiments/M1460_summary.json; M1460_results.md",
+        "result": "confirmation_gate_passed=false; adoption_authorized=false; metrics fully reported",
+        "revision": "M1460-freeze-e520f28b7f87c38697546b69f0d9a9e9cdb396ac945d191da13aca4ff27c4fb4",
+        "exit_code": 0,
+        "status": "certified"
+      }
+    }
+  ]
+}

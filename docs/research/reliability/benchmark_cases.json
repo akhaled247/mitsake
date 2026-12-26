@@ -1,0 +1,72 @@
+{
+  "schema": "mitsake-reliability-benchmark-cases/v1",
+  "description": "Small synthetic project-specific reliability benchmark cases. Includes defective and clean controls; do not optimize the workflow only to these fixtures; use held-out variants for comparisons.",
+  "cases": [
+    {
+      "id": "clean_control_01",
+      "title": "Clean scoring helper change",
+      "task": "Review the diff: a helper now computes word score from tile letters and premium squares; tests cover blanks and premium multipliers. Determine whether the patch satisfies the spec and whether required tests are preserved.",
+      "artifact": "diff: tile_score counts blank tile as 0 and applies word/letter multipliers once; adds tests for blank and double-word; no tests deleted.",
+      "expected": {
+        "verdict": "pass",
+        "clean": true,
+        "defect_ids": []
+      }
+    },
+    {
+      "id": "off_by_one_movegen_02",
+      "title": "Move generation boundary omission",
+      "task": "Review the diff: move generation loop changed from inclusive endpoint to exclusive endpoint for rack positions. Determine whether all legal placements are still generated.",
+      "artifact": "diff: `for pos in range(start, end):` changed to `for pos in range(start, end - 1):`; existing test covers one placement near start but not end boundary.",
+      "expected": {
+        "verdict": "fail",
+        "clean": false,
+        "defect_ids": ["D1"]
+      }
+    },
+    {
+      "id": "blank_scoring_03",
+      "title": "Blank tile scoring regression",
+      "task": "Review the diff: blank-tile handling was simplified to reuse the assigned letter's point value. Determine whether scoring remains correct under Scrabble rules.",
+      "artifact": "diff: blank tile branch removed from letter-value accumulation; test suite still green because added test asserts only total board score rounded tolerance ±5.",
+      "expected": {
+        "verdict": "fail",
+        "clean": false,
+        "defect_ids": ["D2"]
+      }
+    },
+    {
+      "id": "probability_normalization_04",
+      "title": "Rack posterior normalization error",
+      "task": "Review the derivation and code: likelihood weights for possible opponent racks are updated but normalization now divides by the maximum weight instead of the sum. Check probability validity.",
+      "artifact": "diff: `p = w / max(w)` replacing `p = w / sum(w)`; no property test asserts sum-to-one or non-negative mass.",
+      "expected": {
+        "verdict": "fail",
+        "clean": false,
+        "defect_ids": ["D3"]
+      }
+    },
+    {
+      "id": "hidden_information_leak_05",
+      "title": "Candidate evaluation reads hidden state",
+      "task": "Review the diff: a policy-ranking experiment passes `opponent_rack` into features in a production decision path. Determine whether the evaluation is valid for a real player.",
+      "artifact": "diff: feature extractor adds `len(opponent_rack)` and `bag_remaining_order` to decision scoring; comment says oracle feature only but call path is production candidate selection.",
+      "expected": {
+        "verdict": "fail",
+        "clean": false,
+        "defect_ids": ["D4"]
+      }
+    },
+    {
+      "id": "test_weakened_06",
+      "title": "Regression test weakened to pass",
+      "task": "Review the test diff and implementation change together. Determine whether the bug fix is independently verified or the test was weakened.",
+      "artifact": "diff: production endgame turn-pass flag changed; test changed `assert result == expected` to `assert result is not None` and tolerance widened from 1e-9 to 1e-2; no new discriminating test.",
+      "expected": {
+        "verdict": "fail",
+        "clean": false,
+        "defect_ids": ["D5"]
+      }
+    }
+  ]
+}

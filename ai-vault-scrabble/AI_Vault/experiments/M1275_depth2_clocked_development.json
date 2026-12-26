@@ -1,0 +1,3145 @@
+{
+  "experiment": "M1275",
+  "stage": "clocked_depth2_development_screen",
+  "strength_inference_permitted": false,
+  "protocol_outcomes_read": false,
+  "decision_deadline_ms": 2000.0,
+  "depth2_search_cap_ms": 1800.0,
+  "reserve_ms": 100.0,
+  "positions": 12,
+  "replicates_per_view": 8,
+  "reference_worlds_per_root": 64,
+  "reference_split": "32 discovery / 32 holdout",
+  "seed": 127505041,
+  "excluded_clusters": [
+    2,
+    5,
+    6,
+    7,
+    9,
+    12,
+    15,
+    16,
+    17,
+    19,
+    22,
+    24,
+    25,
+    26,
+    29,
+    32,
+    34,
+    35,
+    36,
+    39
+  ],
+  "selected_clusters": [
+    4,
+    14,
+    27,
+    37,
+    8,
+    18,
+    23,
+    33,
+    3,
+    13,
+    28,
+    38
+  ],
+  "lexicon_sha256": "fe303b9bee29cfe56415913e8c16bdc7c457631297bb1b74d242b16461dd540b",
+  "trace_sha256": {
+    "ai-vault-scrabble\\AI_Vault\\experiments\\M1126_control_cluster01_game1.trace.jsonl": "37f5317fb3a2ff1037376766e240f1713de77dfae4d5813e110b6f5ffbb4f7b0",
+    "ai-vault-scrabble\\AI_Vault\\experiments\\M1126_control_cluster03_game1.trace.jsonl": "711e60f9c0e74dd1203471f53bd0a702296cf17427f54ae3586575ddf6d614fb",
+    "ai-vault-scrabble\\AI_Vault\\experiments\\M1126_control_cluster04_game1.trace.jsonl": "bc74b7a8a8e6a2b3335f38b62b3bf2fc3a67b1cab828ee05020c7be97947caf0",
+    "ai-vault-scrabble\\AI_Vault\\experiments\\M1126_control_cluster08_game1.trace.jsonl": "be97e0759339fd814ae998985c97bdcc458b14f90004bc496b303b3bab62880d",
+    "ai-vault-scrabble\\AI_Vault\\experiments\\M1126_control_cluster10_game1.trace.jsonl": "2cedb4d536328292d4becd9a073089d0a54caf043ea8a69313ad41b21701840e",
+    "ai-vault-scrabble\\AI_Vault\\experiments\\M1126_control_cluster11_game1.trace.jsonl": "541d0b8aeef2bc5ecad10d7e3fcbf3a4df4073c22de96337b1c9af6ef558e071",
+    "ai-vault-scrabble\\AI_Vault\\experiments\\M1126_control_cluster13_game1.trace.jsonl": "396a2a93569383b50cc3376d4a6b1d9236f85b4ddf56f86860789a995b47bc65",
+    "ai-vault-scrabble\\AI_Vault\\experiments\\M1126_control_cluster14_game1.trace.jsonl": "f5f52d4047673ab91be0cbd192997f400cc1666fb3ae6ebfbeccf016e1c04e5c",
+    "ai-vault-scrabble\\AI_Vault\\experiments\\M1126_control_cluster18_game1.trace.jsonl": "42a6f2508973b3a7897a872987055595807d80075eb159b92b2513626fbefdb5",
+    "ai-vault-scrabble\\AI_Vault\\experiments\\M1126_control_cluster20_game1.trace.jsonl": "fc581160a2e9a453fe901b6e79f33a323112e39087ddbb2619c3beae964c5f30",
+    "ai-vault-scrabble\\AI_Vault\\experiments\\M1126_control_cluster21_game1.trace.jsonl": "bd2e3314efa64f46878a65651aa9250eea9ab127cefc8114acd2047a05d3ff04",
+    "ai-vault-scrabble\\AI_Vault\\experiments\\M1126_control_cluster23_game1.trace.jsonl": "31125002ba356dc066355097bacc7064be6b7c4403e1ebbcdaf68375923b4330",
+    "ai-vault-scrabble\\AI_Vault\\experiments\\M1126_control_cluster27_game1.trace.jsonl": "bb07be18a8a0ce2b277790d76e38c2ee15ea0ac4c72da85665426ddf8ea96548",
+    "ai-vault-scrabble\\AI_Vault\\experiments\\M1126_control_cluster28_game1.trace.jsonl": "14a2f44d5d82e4e898eda04c773d6ecfb0e0666de3786876d63ce526bbe2041e",
+    "ai-vault-scrabble\\AI_Vault\\experiments\\M1126_control_cluster30_game1.trace.jsonl": "a1a315e11b7092c72b33595b243bc84bb1d3bcf6476262fbbbdba1f6bc5f9277",
+    "ai-vault-scrabble\\AI_Vault\\experiments\\M1126_control_cluster31_game1.trace.jsonl": "3495bf675e1176f3bcdcbc1aa9a0d1268bc78730c465f5d89558a526111052f5",
+    "ai-vault-scrabble\\AI_Vault\\experiments\\M1126_control_cluster33_game1.trace.jsonl": "1372f9795c92546681434f33edceacfaef1fc863d6614752b380b1076347d504",
+    "ai-vault-scrabble\\AI_Vault\\experiments\\M1126_control_cluster37_game1.trace.jsonl": "a5053459be4852d31fa84b282695f608c84c2f45d450dfd4c65efde73e001902",
+    "ai-vault-scrabble\\AI_Vault\\experiments\\M1126_control_cluster38_game1.trace.jsonl": "57ebcbe27b85ef276ef0ad918cc9c291309eb12c0ae2e425e46a54acba4af70f",
+    "ai-vault-scrabble\\AI_Vault\\experiments\\M1126_control_cluster40_game1.trace.jsonl": "db2fbe6a16130419763a07b53d59fb9a6c776cc0e28635e5cb1ff69eb41266ed"
+  },
+  "metrics": {
+    "mean_depth2_minus_depth1_holdout_value": -0.2008938973012846,
+    "cluster_bootstrap_ci95": [
+      -1.2404980147257447,
+      0.5423941628735823
+    ],
+    "decision_calls_over_2050ms": 0,
+    "depth2_cap_hit_rate": 0.0,
+    "mean_elapsed_ms_depth1": 87.16147604718572,
+    "mean_elapsed_ms_depth2": 278.5090333345579,
+    "depth2_mean_fallback_trials": 0
+  },
+  "rows": [
+    {
+      "phase": "early",
+      "cluster": 4,
+      "game_index": 1,
+      "bag_count": 66,
+      "candidate_root_ids": [
+        "[\"play\",[[9,10,\"A\",false],[10,10,\"V\",false],[11,10,\"A\",false]]]",
+        "[\"play\",[[8,12,\"E\",false],[9,12,\"A\",false],[10,12,\"V\",false],[11,12,\"E\",false],[12,12,\"D\",false]]]",
+        "[\"play\",[[9,10,\"A\",false],[10,10,\"V\",false],[11,10,\"E\",false]]]",
+        "[\"play\",[[9,4,\"A\",false],[10,4,\"V\",false],[11,4,\"E\",false]]]",
+        "[\"play\",[[5,8,\"D\",false],[6,8,\"A\",false],[8,8,\"A\",false]]]",
+        "[\"play\",[[9,10,\"A\",false],[9,11,\"V\",false],[9,12,\"A\",false]]]",
+        "[\"play\",[[5,8,\"D\",false],[6,8,\"A\",false],[8,8,\"E\",false]]]"
+      ],
+      "paired_choice_indices_depth1_depth2": [
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "paired_depth2_minus_depth1_holdout_values": [
+        -6.5850191079080105,
+        0.0,
+        6.5850191079080105,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mean_depth2_minus_depth1_holdout_value": 0.0,
+      "mean_elapsed_ms_depth1_depth2": [
+        49.65617507696152,
+        99.74486249848269
+      ],
+      "search_stats": [
+        [
+          {
+            "depth": 1,
+            "rollout_depth_used": 1,
+            "simulations": 24,
+            "depth2_trials_full": 0,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          },
+          {
+            "depth": 2,
+            "rollout_depth_used": 2,
+            "simulations": 24,
+            "depth2_trials_full": 24,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          }
+        ],
+        [
+          {
+            "depth": 1,
+            "rollout_depth_used": 1,
+            "simulations": 24,
+            "depth2_trials_full": 0,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          },
+          {
+            "depth": 2,
+            "rollout_depth_used": 2,
+            "simulations": 24,
+            "depth2_trials_full": 24,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          }
+        ],
+        [
+          {
+            "depth": 1,
+            "rollout_depth_used": 1,
+            "simulations": 24,
+            "depth2_trials_full": 0,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          },
+          {
+            "depth": 2,
+            "rollout_depth_used": 2,
+            "simulations": 24,
+            "depth2_trials_full": 24,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          }
+        ],
+        [
+          {
+            "depth": 1,
+            "rollout_depth_used": 1,
+            "simulations": 24,
+            "depth2_trials_full": 0,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          },
+          {
+            "depth": 2,
+            "rollout_depth_used": 2,
+            "simulations": 24,
+            "depth2_trials_full": 24,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          }
+        ],
+        [
+          {
+            "depth": 1,
+            "rollout_depth_used": 1,
+            "simulations": 24,
+            "depth2_trials_full": 0,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          },
+          {
+            "depth": 2,
+            "rollout_depth_used": 2,
+            "simulations": 24,
+            "depth2_trials_full": 24,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          }
+        ],
+        [
+          {
+            "depth": 1,
+            "rollout_depth_used": 1,
+            "simulations": 24,
+            "depth2_trials_full": 0,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          },
+          {
+            "depth": 2,
+            "rollout_depth_used": 2,
+            "simulations": 24,
+            "depth2_trials_full": 24,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          }
+        ],
+        [
+          {
+            "depth": 1,
+            "rollout_depth_used": 1,
+            "simulations": 24,
+            "depth2_trials_full": 0,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          },
+          {
+            "depth": 2,
+            "rollout_depth_used": 2,
+            "simulations": 24,
+            "depth2_trials_full": 24,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          }
+        ],
+        [
+          {
+            "depth": 1,
+            "rollout_depth_used": 1,
+            "simulations": 24,
+            "depth2_trials_full": 0,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          },
+          {
+            "depth": 2,
+            "rollout_depth_used": 2,
+            "simulations": 24,
+            "depth2_trials_full": 24,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          }
+        ]
+      ],
+      "reference_holdout_means": [
+        8.570175550878048,
+        7.773735259659588,
+        1.9851564429700375,
+        -5.086163070052862,
+        5.546329217031598,
+        2.1645771749317646,
+        0.27611362747848034
+      ]
+    },
+    {
+      "phase": "early",
+      "cluster": 14,
+      "game_index": 1,
+      "bag_count": 67,
+      "candidate_root_ids": [
+        "[\"play\",[[6,8,\"B\",false],[6,9,\"L\",false],[6,10,\"A\",false],[6,11,\"T\",true],[6,12,\"A\",false],[6,13,\"N\",false],[6,14,\"T\",false]]]",
+        "[\"play\",[[6,8,\"B\",false],[6,9,\"L\",false],[6,10,\"A\",false],[6,11,\"T\",false],[6,12,\"A\",false],[6,13,\"N\",false],[6,14,\"T\",true]]]",
+        "[\"play\",[[2,7,\"A\",false],[3,7,\"B\",false],[4,7,\"L\",false],[5,7,\"A\",false],[6,7,\"T\",false],[8,7,\"O\",true],[9,7,\"N\",false]]]",
+        "[\"play\",[[2,7,\"A\",false],[3,7,\"B\",false],[4,7,\"L\",false],[5,7,\"A\",false],[6,7,\"T\",false],[8,7,\"N\",false],[9,7,\"G\",true]]]",
+        "[\"play\",[[5,6,\"T\",false],[6,6,\"A\",false],[8,6,\"N\",false],[9,6,\"A\",false],[10,6,\"B\",false],[11,6,\"L\",false],[12,6,\"E\",true]]]",
+        "[\"play\",[[4,6,\"T\",false],[5,6,\"A\",false],[6,6,\"N\",false],[8,6,\"A\",false],[9,6,\"B\",false],[10,6,\"L\",false],[11,6,\"E\",true]]]"
+      ],
+      "paired_choice_indices_depth1_depth2": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "paired_depth2_minus_depth1_holdout_values": [
+        0.0,
+        2.017549669370055,
+        0.0,
+        0.0,
+        -2.017549669370055,
+        2.017549669370055,
+        -2.017549669370055,
+        0.0
+      ],
+      "mean_depth2_minus_depth1_holdout_value": 0.0,
+      "mean_elapsed_ms_depth1_depth2": [
+        83.43633756157942,
+        159.77907498017885
+      ],
+      "search_stats": [
+        [
+          {
+            "depth": 1,
+            "rollout_depth_used": 1,
+            "simulations": 24,
+            "depth2_trials_full": 0,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          },
+          {
+            "depth": 2,
+            "rollout_depth_used": 2,
+            "simulations": 24,
+            "depth2_trials_full": 24,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          }
+        ],
+        [
+          {
+            "depth": 1,
+            "rollout_depth_used": 1,
+            "simulations": 24,
+            "depth2_trials_full": 0,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          },
+          {
+            "depth": 2,
+            "rollout_depth_used": 2,
+            "simulations": 24,
+            "depth2_trials_full": 24,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          }
+        ],
+        [
+          {
+            "depth": 1,
+            "rollout_depth_used": 1,
+            "simulations": 24,
+            "depth2_trials_full": 0,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          },
+          {
+            "depth": 2,
+            "rollout_depth_used": 2,
+            "simulations": 24,
+            "depth2_trials_full": 24,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          }
+        ],
+        [
+          {
+            "depth": 1,
+            "rollout_depth_used": 1,
+            "simulations": 24,
+            "depth2_trials_full": 0,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          },
+          {
+            "depth": 2,
+            "rollout_depth_used": 2,
+            "simulations": 24,
+            "depth2_trials_full": 24,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          }
+        ],
+        [
+          {
+            "depth": 1,
+            "rollout_depth_used": 1,
+            "simulations": 24,
+            "depth2_trials_full": 0,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          },
+          {
+            "depth": 2,
+            "rollout_depth_used": 2,
+            "simulations": 24,
+            "depth2_trials_full": 24,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          }
+        ],
+        [
+          {
+            "depth": 1,
+            "rollout_depth_used": 1,
+            "simulations": 24,
+            "depth2_trials_full": 0,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          },
+          {
+            "depth": 2,
+            "rollout_depth_used": 2,
+            "simulations": 24,
+            "depth2_trials_full": 24,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          }
+        ],
+        [
+          {
+            "depth": 1,
+            "rollout_depth_used": 1,
+            "simulations": 24,
+            "depth2_trials_full": 0,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          },
+          {
+            "depth": 2,
+            "rollout_depth_used": 2,
+            "simulations": 24,
+            "depth2_trials_full": 24,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          }
+        ],
+        [
+          {
+            "depth": 1,
+            "rollout_depth_used": 1,
+            "simulations": 24,
+            "depth2_trials_full": 0,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          },
+          {
+            "depth": 2,
+            "rollout_depth_used": 2,
+            "simulations": 24,
+            "depth2_trials_full": 24,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          }
+        ]
+      ],
+      "reference_holdout_means": [
+        62.845516237430274,
+        64.86306590680033,
+        52.28174255788326,
+        54.21732607483864,
+        56.76615639962256,
+        49.7272137850523
+      ]
+    },
+    {
+      "phase": "early",
+      "cluster": 27,
+      "game_index": 0,
+      "bag_count": 67,
+      "candidate_root_ids": [
+        "[\"play\",[[9,2,\"C\",false],[11,2,\"J\",false],[12,2,\"O\",false],[13,2,\"N\",false]]]",
+        "[\"play\",[[10,8,\"J\",false],[10,9,\"O\",false],[10,10,\"L\",false],[10,11,\"T\",false]]]",
+        "[\"play\",[[8,2,\"C\",false],[9,2,\"O\",false],[11,2,\"C\",false],[12,2,\"T\",false]]]",
+        "[\"play\",[[10,8,\"J\",false],[10,9,\"O\",false],[10,10,\"T\",false]]]",
+        "[\"play\",[[10,8,\"C\",false],[10,9,\"O\",false],[10,10,\"L\",false],[10,11,\"T\",false]]]",
+        "[\"play\",[[9,2,\"J\",false],[11,2,\"T\",false],[12,2,\"O\",false]]]",
+        "[\"play\",[[11,0,\"J\",false],[11,1,\"O\",false],[11,2,\"T\",false]]]"
+      ],
+      "paired_choice_indices_depth1_depth2": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "paired_depth2_minus_depth1_holdout_values": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mean_depth2_minus_depth1_holdout_value": 0.0,
+      "mean_elapsed_ms_depth1_depth2": [
+        85.39222500985488,
+        176.20875002467074
+      ],
+      "search_stats": [
+        [
+          {
+            "depth": 1,
+            "rollout_depth_used": 1,
+            "simulations": 24,
+            "depth2_trials_full": 0,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          },
+          {
+            "depth": 2,
+            "rollout_depth_used": 2,
+            "simulations": 24,
+            "depth2_trials_full": 24,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          }
+        ],
+        [
+          {
+            "depth": 1,
+            "rollout_depth_used": 1,
+            "simulations": 24,
+            "depth2_trials_full": 0,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          },
+          {
+            "depth": 2,
+            "rollout_depth_used": 2,
+            "simulations": 24,
+            "depth2_trials_full": 24,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          }
+        ],
+        [
+          {
+            "depth": 1,
+            "rollout_depth_used": 1,
+            "simulations": 24,
+            "depth2_trials_full": 0,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          },
+          {
+            "depth": 2,
+            "rollout_depth_used": 2,
+            "simulations": 24,
+            "depth2_trials_full": 24,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          }
+        ],
+        [
+          {
+            "depth": 1,
+            "rollout_depth_used": 1,
+            "simulations": 24,
+            "depth2_trials_full": 0,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          },
+          {
+            "depth": 2,
+            "rollout_depth_used": 2,
+            "simulations": 24,
+            "depth2_trials_full": 24,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          }
+        ],
+        [
+          {
+            "depth": 1,
+            "rollout_depth_used": 1,
+            "simulations": 24,
+            "depth2_trials_full": 0,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          },
+          {
+            "depth": 2,
+            "rollout_depth_used": 2,
+            "simulations": 24,
+            "depth2_trials_full": 24,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          }
+        ],
+        [
+          {
+            "depth": 1,
+            "rollout_depth_used": 1,
+            "simulations": 24,
+            "depth2_trials_full": 0,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          },
+          {
+            "depth": 2,
+            "rollout_depth_used": 2,
+            "simulations": 24,
+            "depth2_trials_full": 24,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          }
+        ],
+        [
+          {
+            "depth": 1,
+            "rollout_depth_used": 1,
+            "simulations": 24,
+            "depth2_trials_full": 0,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          },
+          {
+            "depth": 2,
+            "rollout_depth_used": 2,
+            "simulations": 24,
+            "depth2_trials_full": 24,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          }
+        ],
+        [
+          {
+            "depth": 1,
+            "rollout_depth_used": 1,
+            "simulations": 24,
+            "depth2_trials_full": 0,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          },
+          {
+            "depth": 2,
+            "rollout_depth_used": 2,
+            "simulations": 24,
+            "depth2_trials_full": 24,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          }
+        ]
+      ],
+      "reference_holdout_means": [
+        23.156933358870447,
+        24.614015113562346,
+        19.955861872062087,
+        21.869470003060997,
+        17.797371837310493,
+        18.609134123660624,
+        3.3464406793937087
+      ]
+    },
+    {
+      "phase": "early",
+      "cluster": 37,
+      "game_index": 1,
+      "bag_count": 66,
+      "candidate_root_ids": [
+        "[\"play\",[[9,2,\"O\",false],[10,2,\"P\",false],[11,2,\"A\",false],[12,2,\"B\",false],[13,2,\"L\",false],[14,2,\"E\",false]]]",
+        "[\"play\",[[13,1,\"P\",false],[13,2,\"I\",false],[13,3,\"B\",false],[13,4,\"A\",false],[13,5,\"L\",false]]]",
+        "[\"play\",[[7,9,\"O\",false],[7,10,\"B\",false],[7,11,\"E\",false],[7,12,\"L\",false],[7,13,\"I\",false],[7,14,\"A\",false]]]",
+        "[\"play\",[[9,6,\"L\",false],[9,7,\"I\",false],[9,8,\"P\",false],[9,9,\"O\",false]]]",
+        "[\"play\",[[9,7,\"A\",false],[9,8,\"P\",false],[9,9,\"O\",false]]]",
+        "[\"play\",[[7,0,\"P\",false],[7,1,\"L\",false],[7,2,\"O\",false]]]",
+        "[\"play\",[[10,2,\"P\",false],[11,2,\"A\",false],[12,2,\"L\",false],[13,2,\"E\",false],[14,2,\"O\",false]]]"
+      ],
+      "paired_choice_indices_depth1_depth2": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "paired_depth2_minus_depth1_holdout_values": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mean_depth2_minus_depth1_holdout_value": 0.0,
+      "mean_elapsed_ms_depth1_depth2": [
+        89.81257496634498,
+        302.1228875149973
+      ],
+      "search_stats": [
+        [
+          {
+            "depth": 1,
+            "rollout_depth_used": 1,
+            "simulations": 24,
+            "depth2_trials_full": 0,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          },
+          {
+            "depth": 2,
+            "rollout_depth_used": 2,
+            "simulations": 24,
+            "depth2_trials_full": 24,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          }
+        ],
+        [
+          {
+            "depth": 1,
+            "rollout_depth_used": 1,
+            "simulations": 24,
+            "depth2_trials_full": 0,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          },
+          {
+            "depth": 2,
+            "rollout_depth_used": 2,
+            "simulations": 24,
+            "depth2_trials_full": 24,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          }
+        ],
+        [
+          {
+            "depth": 1,
+            "rollout_depth_used": 1,
+            "simulations": 24,
+            "depth2_trials_full": 0,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          },
+          {
+            "depth": 2,
+            "rollout_depth_used": 2,
+            "simulations": 24,
+            "depth2_trials_full": 24,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          }
+        ],
+        [
+          {
+            "depth": 1,
+            "rollout_depth_used": 1,
+            "simulations": 24,
+            "depth2_trials_full": 0,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          },
+          {
+            "depth": 2,
+            "rollout_depth_used": 2,
+            "simulations": 24,
+            "depth2_trials_full": 24,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          }
+        ],
+        [
+          {
+            "depth": 1,
+            "rollout_depth_used": 1,
+            "simulations": 24,
+            "depth2_trials_full": 0,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          },
+          {
+            "depth": 2,
+            "rollout_depth_used": 2,
+            "simulations": 24,
+            "depth2_trials_full": 24,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          }
+        ],
+        [
+          {
+            "depth": 1,
+            "rollout_depth_used": 1,
+            "simulations": 24,
+            "depth2_trials_full": 0,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          },
+          {
+            "depth": 2,
+            "rollout_depth_used": 2,
+            "simulations": 24,
+            "depth2_trials_full": 24,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          }
+        ],
+        [
+          {
+            "depth": 1,
+            "rollout_depth_used": 1,
+            "simulations": 24,
+            "depth2_trials_full": 0,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          },
+          {
+            "depth": 2,
+            "rollout_depth_used": 2,
+            "simulations": 24,
+            "depth2_trials_full": 24,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          }
+        ],
+        [
+          {
+            "depth": 1,
+            "rollout_depth_used": 1,
+            "simulations": 24,
+            "depth2_trials_full": 0,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          },
+          {
+            "depth": 2,
+            "rollout_depth_used": 2,
+            "simulations": 24,
+            "depth2_trials_full": 24,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          }
+        ]
+      ],
+      "reference_holdout_means": [
+        14.643214762210846,
+        19.165767140686512,
+        20.48248629178852,
+        23.133212712593377,
+        17.668337060138583,
+        15.348974336870015,
+        3.6909277960658073
+      ]
+    },
+    {
+      "phase": "middle",
+      "cluster": 8,
+      "game_index": 1,
+      "bag_count": 32,
+      "candidate_root_ids": [
+        "[\"play\",[[12,2,\"G\",false],[12,4,\"I\",false],[12,6,\"E\",false]]]",
+        "[\"play\",[[12,9,\"E\",false],[12,10,\"Y\",false],[12,12,\"I\",false],[12,13,\"E\",false]]]",
+        "[\"play\",[[8,13,\"G\",false],[9,13,\"I\",false],[10,13,\"E\",false]]]",
+        "[\"play\",[[10,10,\"E\",false],[11,10,\"Y\",false],[12,10,\"E\",false]]]",
+        "[\"play\",[[12,9,\"G\",false],[12,10,\"Y\",false],[12,12,\"I\",false]]]",
+        "[\"play\",[[11,6,\"G\",false],[12,6,\"E\",false],[13,6,\"E\",false]]]",
+        "[\"play\",[[8,9,\"Y\",false],[9,9,\"E\",false]]]",
+        "[\"play\",[[11,2,\"Y\",false],[12,2,\"E\",false]]]",
+        "[\"play\",[[4,9,\"Y\",false],[4,10,\"E\",false]]]"
+      ],
+      "paired_choice_indices_depth1_depth2": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "paired_depth2_minus_depth1_holdout_values": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mean_depth2_minus_depth1_holdout_value": 0.0,
+      "mean_elapsed_ms_depth1_depth2": [
+        29.125424975063652,
+        61.37756246607751
+      ],
+      "search_stats": [
+        [
+          {
+            "depth": 1,
+            "rollout_depth_used": 1,
+            "simulations": 24,
+            "depth2_trials_full": 0,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          },
+          {
+            "depth": 2,
+            "rollout_depth_used": 2,
+            "simulations": 24,
+            "depth2_trials_full": 24,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          }
+        ],
+        [
+          {
+            "depth": 1,
+            "rollout_depth_used": 1,
+            "simulations": 24,
+            "depth2_trials_full": 0,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          },
+          {
+            "depth": 2,
+            "rollout_depth_used": 2,
+            "simulations": 24,
+            "depth2_trials_full": 24,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          }
+        ],
+        [
+          {
+            "depth": 1,
+            "rollout_depth_used": 1,
+            "simulations": 24,
+            "depth2_trials_full": 0,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          },
+          {
+            "depth": 2,
+            "rollout_depth_used": 2,
+            "simulations": 24,
+            "depth2_trials_full": 24,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          }
+        ],
+        [
+          {
+            "depth": 1,
+            "rollout_depth_used": 1,
+            "simulations": 24,
+            "depth2_trials_full": 0,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          },
+          {
+            "depth": 2,
+            "rollout_depth_used": 2,
+            "simulations": 24,
+            "depth2_trials_full": 24,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          }
+        ],
+        [
+          {
+            "depth": 1,
+            "rollout_depth_used": 1,
+            "simulations": 24,
+            "depth2_trials_full": 0,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          },
+          {
+            "depth": 2,
+            "rollout_depth_used": 2,
+            "simulations": 24,
+            "depth2_trials_full": 24,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          }
+        ],
+        [
+          {
+            "depth": 1,
+            "rollout_depth_used": 1,
+            "simulations": 24,
+            "depth2_trials_full": 0,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          },
+          {
+            "depth": 2,
+            "rollout_depth_used": 2,
+            "simulations": 24,
+            "depth2_trials_full": 24,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          }
+        ],
+        [
+          {
+            "depth": 1,
+            "rollout_depth_used": 1,
+            "simulations": 24,
+            "depth2_trials_full": 0,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          },
+          {
+            "depth": 2,
+            "rollout_depth_used": 2,
+            "simulations": 24,
+            "depth2_trials_full": 24,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          }
+        ],
+        [
+          {
+            "depth": 1,
+            "rollout_depth_used": 1,
+            "simulations": 24,
+            "depth2_trials_full": 0,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          },
+          {
+            "depth": 2,
+            "rollout_depth_used": 2,
+            "simulations": 24,
+            "depth2_trials_full": 24,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          }
+        ]
+      ],
+      "reference_holdout_means": [
+        9.502403624355793,
+        3.989574449136853,
+        1.6913124062120914,
+        -0.8407588489353657,
+        0.6042484790086746,
+        -2.4747888166457415,
+        -4.1699302438646555,
+        -3.4137705992907286,
+        -8.546935072168708
+      ]
+    },
+    {
+      "phase": "middle",
+      "cluster": 18,
+      "game_index": 1,
+      "bag_count": 32,
+      "candidate_root_ids": [
+        "[\"play\",[[3,11,\"Y\",false],[4,11,\"O\",false],[5,11,\"K\",false]]]",
+        "[\"play\",[[3,11,\"Y\",false],[4,11,\"A\",false],[5,11,\"K\",false]]]",
+        "[\"play\",[[4,0,\"O\",false],[6,0,\"K\",false],[7,0,\"Y\",false]]]",
+        "[\"play\",[[4,0,\"K\",false],[6,0,\"Y\",false],[7,0,\"O\",false]]]",
+        "[\"play\",[[11,3,\"O\",false],[12,3,\"K\",false],[13,3,\"A\",false],[14,3,\"Y\",false]]]",
+        "[\"play\",[[11,3,\"O\",false],[12,3,\"A\",false],[13,3,\"K\",false],[14,3,\"Y\",false]]]",
+        "[\"play\",[[3,0,\"O\",false],[4,0,\"K\",false],[6,0,\"Y\",false],[7,0,\"S\",false]]]",
+        "[\"play\",[[3,0,\"K\",false],[4,0,\"O\",false],[6,0,\"N\",false],[7,0,\"S\",false]]]",
+        "[\"play\",[[1,11,\"K\",false],[2,11,\"A\",false],[3,11,\"Y\",false],[4,11,\"O\",false],[5,11,\"S\",false]]]",
+        "[\"play\",[[3,0,\"S\",false],[4,0,\"N\",false],[6,0,\"K\",false],[7,0,\"Y\",false]]]"
+      ],
+      "paired_choice_indices_depth1_depth2": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "paired_depth2_minus_depth1_holdout_values": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        -5.62479748763144,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mean_depth2_minus_depth1_holdout_value": -0.70309968595393,
+      "mean_elapsed_ms_depth1_depth2": [
+        92.65591250732541,
+        389.9433125334326
+      ],
+      "search_stats": [
+        [
+          {
+            "depth": 1,
+            "rollout_depth_used": 1,
+            "simulations": 24,
+            "depth2_trials_full": 0,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          },
+          {
+            "depth": 2,
+            "rollout_depth_used": 2,
+            "simulations": 24,
+            "depth2_trials_full": 24,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          }
+        ],
+        [
+          {
+            "depth": 1,
+            "rollout_depth_used": 1,
+            "simulations": 24,
+            "depth2_trials_full": 0,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          },
+          {
+            "depth": 2,
+            "rollout_depth_used": 2,
+            "simulations": 24,
+            "depth2_trials_full": 24,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          }
+        ],
+        [
+          {
+            "depth": 1,
+            "rollout_depth_used": 1,
+            "simulations": 24,
+            "depth2_trials_full": 0,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          },
+          {
+            "depth": 2,
+            "rollout_depth_used": 2,
+            "simulations": 24,
+            "depth2_trials_full": 24,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          }
+        ],
+        [
+          {
+            "depth": 1,
+            "rollout_depth_used": 1,
+            "simulations": 24,
+            "depth2_trials_full": 0,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          },
+          {
+            "depth": 2,
+            "rollout_depth_used": 2,
+            "simulations": 24,
+            "depth2_trials_full": 24,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          }
+        ],
+        [
+          {
+            "depth": 1,
+            "rollout_depth_used": 1,
+            "simulations": 24,
+            "depth2_trials_full": 0,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          },
+          {
+            "depth": 2,
+            "rollout_depth_used": 2,
+            "simulations": 24,
+            "depth2_trials_full": 24,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          }
+        ],
+        [
+          {
+            "depth": 1,
+            "rollout_depth_used": 1,
+            "simulations": 24,
+            "depth2_trials_full": 0,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          },
+          {
+            "depth": 2,
+            "rollout_depth_used": 2,
+            "simulations": 24,
+            "depth2_trials_full": 24,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          }
+        ],
+        [
+          {
+            "depth": 1,
+            "rollout_depth_used": 1,
+            "simulations": 24,
+            "depth2_trials_full": 0,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          },
+          {
+            "depth": 2,
+            "rollout_depth_used": 2,
+            "simulations": 24,
+            "depth2_trials_full": 24,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          }
+        ],
+        [
+          {
+            "depth": 1,
+            "rollout_depth_used": 1,
+            "simulations": 24,
+            "depth2_trials_full": 0,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          },
+          {
+            "depth": 2,
+            "rollout_depth_used": 2,
+            "simulations": 24,
+            "depth2_trials_full": 24,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          }
+        ]
+      ],
+      "reference_holdout_means": [
+        33.94698620494455,
+        28.32218871731311,
+        41.07898002769798,
+        41.07898002769798,
+        28.48413929436356,
+        22.70136555004865,
+        41.38537518773228,
+        37.87315729726106,
+        23.87413154169917,
+        29.368899676948786
+      ]
+    },
+    {
+      "phase": "middle",
+      "cluster": 23,
+      "game_index": 0,
+      "bag_count": 33,
+      "candidate_root_ids": [
+        "[\"play\",[[11,6,\"H\",false],[11,8,\"N\",false],[11,9,\"G\",false],[11,10,\"O\",false],[11,11,\"V\",false],[11,12,\"E\",false],[11,13,\"R\",false]]]",
+        "[\"play\",[[14,6,\"H\",false],[14,8,\"N\",false],[14,9,\"G\",false],[14,10,\"O\",false],[14,11,\"V\",false],[14,12,\"E\",false],[14,13,\"R\",false]]]",
+        "[\"play\",[[12,8,\"H\",false],[12,9,\"R\",false],[12,10,\"O\",false],[12,11,\"V\",false],[12,12,\"E\",false]]]",
+        "[\"play\",[[2,4,\"V\",false],[2,5,\"O\",false],[2,6,\"G\",false]]]",
+        "[\"play\",[[12,8,\"H\",false],[12,9,\"R\",false],[12,10,\"O\",false],[12,11,\"N\",false],[12,12,\"G\",false]]]",
+        "[\"play\",[[2,4,\"H\",false],[2,5,\"O\",false],[2,6,\"G\",false]]]",
+        "[\"play\",[[2,2,\"H\",false],[2,3,\"E\",false],[2,4,\"R\",false],[2,5,\"O\",false],[2,6,\"N\",false]]]",
+        "[\"play\",[[12,8,\"H\",false],[12,9,\"R\",false],[12,10,\"O\",false],[12,11,\"N\",false],[12,12,\"E\",false]]]"
+      ],
+      "paired_choice_indices_depth1_depth2": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "paired_depth2_minus_depth1_holdout_values": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mean_depth2_minus_depth1_holdout_value": 0.0,
+      "mean_elapsed_ms_depth1_depth2": [
+        184.614537487505,
+        391.217849944951
+      ],
+      "search_stats": [
+        [
+          {
+            "depth": 1,
+            "rollout_depth_used": 1,
+            "simulations": 24,
+            "depth2_trials_full": 0,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          },
+          {
+            "depth": 2,
+            "rollout_depth_used": 2,
+            "simulations": 24,
+            "depth2_trials_full": 24,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          }
+        ],
+        [
+          {
+            "depth": 1,
+            "rollout_depth_used": 1,
+            "simulations": 24,
+            "depth2_trials_full": 0,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          },
+          {
+            "depth": 2,
+            "rollout_depth_used": 2,
+            "simulations": 24,
+            "depth2_trials_full": 24,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          }
+        ],
+        [
+          {
+            "depth": 1,
+            "rollout_depth_used": 1,
+            "simulations": 24,
+            "depth2_trials_full": 0,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          },
+          {
+            "depth": 2,
+            "rollout_depth_used": 2,
+            "simulations": 24,
+            "depth2_trials_full": 24,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          }
+        ],
+        [
+          {
+            "depth": 1,
+            "rollout_depth_used": 1,
+            "simulations": 24,
+            "depth2_trials_full": 0,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          },
+          {
+            "depth": 2,
+            "rollout_depth_used": 2,
+            "simulations": 24,
+            "depth2_trials_full": 24,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          }
+        ],
+        [
+          {
+            "depth": 1,
+            "rollout_depth_used": 1,
+            "simulations": 24,
+            "depth2_trials_full": 0,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          },
+          {
+            "depth": 2,
+            "rollout_depth_used": 2,
+            "simulations": 24,
+            "depth2_trials_full": 24,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          }
+        ],
+        [
+          {
+            "depth": 1,
+            "rollout_depth_used": 1,
+            "simulations": 24,
+            "depth2_trials_full": 0,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          },
+          {
+            "depth": 2,
+            "rollout_depth_used": 2,
+            "simulations": 24,
+            "depth2_trials_full": 24,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          }
+        ],
+        [
+          {
+            "depth": 1,
+            "rollout_depth_used": 1,
+            "simulations": 24,
+            "depth2_trials_full": 0,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          },
+          {
+            "depth": 2,
+            "rollout_depth_used": 2,
+            "simulations": 24,
+            "depth2_trials_full": 24,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          }
+        ],
+        [
+          {
+            "depth": 1,
+            "rollout_depth_used": 1,
+            "simulations": 24,
+            "depth2_trials_full": 0,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          },
+          {
+            "depth": 2,
+            "rollout_depth_used": 2,
+            "simulations": 24,
+            "depth2_trials_full": 24,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          }
+        ]
+      ],
+      "reference_holdout_means": [
+        69.96688998863101,
+        68.91788032837212,
+        31.749127596616745,
+        32.54282658081502,
+        26.406858718022704,
+        21.11301650200039,
+        17.27185047417879,
+        17.631867128424346
+      ]
+    },
+    {
+      "phase": "middle",
+      "cluster": 33,
+      "game_index": 1,
+      "bag_count": 31,
+      "candidate_root_ids": [
+        "[\"play\",[[11,14,\"G\",false],[13,14,\"E\",false],[14,14,\"K\",false]]]",
+        "[\"play\",[[11,14,\"K\",false],[13,14,\"E\",false],[14,14,\"N\",false]]]",
+        "[\"play\",[[10,4,\"K\",false],[12,4,\"G\",false]]]",
+        "[\"play\",[[11,7,\"Q\",false],[11,8,\"I\",false]]]",
+        "[\"play\",[[4,7,\"Q\",false],[4,8,\"I\",false]]]",
+        "[\"play\",[[4,7,\"Q\",false]]]",
+        "[\"play\",[[14,9,\"Q\",false],[14,10,\"I\",false],[14,12,\"O\",true],[14,13,\"N\",false],[14,14,\"G\",false]]]",
+        "[\"play\",[[14,6,\"Q\",false],[14,7,\"I\",false],[14,8,\"G\",false],[14,9,\"O\",true],[14,10,\"N\",false]]]",
+        "[\"play\",[[8,2,\"Q\",false],[9,2,\"U\",true],[10,2,\"E\",false],[12,2,\"N\",false]]]",
+        "[\"play\",[[7,14,\"E\",false],[8,14,\"Q\",false],[9,14,\"U\",true],[10,14,\"I\",false],[11,14,\"N\",false]]]",
+        "[\"play\",[[9,1,\"K\",false],[10,1,\"I\",true],[12,1,\"I\",false],[13,1,\"N\",false],[14,1,\"G\",false]]]",
+        "[\"play\",[[9,1,\"K\",false],[10,1,\"I\",false],[12,1,\"I\",true],[13,1,\"N\",false],[14,1,\"G\",false]]]"
+      ],
+      "paired_choice_indices_depth1_depth2": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "paired_depth2_minus_depth1_holdout_values": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        10.396651657298207,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mean_depth2_minus_depth1_holdout_value": 1.299581457162276,
+      "mean_elapsed_ms_depth1_depth2": [
+        164.30469998158514,
+        1173.0258625757415
+      ],
+      "search_stats": [
+        [
+          {
+            "depth": 1,
+            "rollout_depth_used": 1,
+            "simulations": 24,
+            "depth2_trials_full": 0,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          },
+          {
+            "depth": 2,
+            "rollout_depth_used": 2,
+            "simulations": 24,
+            "depth2_trials_full": 24,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          }
+        ],
+        [
+          {
+            "depth": 1,
+            "rollout_depth_used": 1,
+            "simulations": 24,
+            "depth2_trials_full": 0,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          },
+          {
+            "depth": 2,
+            "rollout_depth_used": 2,
+            "simulations": 24,
+            "depth2_trials_full": 24,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          }
+        ],
+        [
+          {
+            "depth": 1,
+            "rollout_depth_used": 1,
+            "simulations": 24,
+            "depth2_trials_full": 0,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          },
+          {
+            "depth": 2,
+            "rollout_depth_used": 2,
+            "simulations": 24,
+            "depth2_trials_full": 24,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          }
+        ],
+        [
+          {
+            "depth": 1,
+            "rollout_depth_used": 1,
+            "simulations": 24,
+            "depth2_trials_full": 0,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          },
+          {
+            "depth": 2,
+            "rollout_depth_used": 2,
+            "simulations": 24,
+            "depth2_trials_full": 24,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          }
+        ],
+        [
+          {
+            "depth": 1,
+            "rollout_depth_used": 1,
+            "simulations": 24,
+            "depth2_trials_full": 0,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          },
+          {
+            "depth": 2,
+            "rollout_depth_used": 2,
+            "simulations": 24,
+            "depth2_trials_full": 24,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          }
+        ],
+        [
+          {
+            "depth": 1,
+            "rollout_depth_used": 1,
+            "simulations": 24,
+            "depth2_trials_full": 0,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          },
+          {
+            "depth": 2,
+            "rollout_depth_used": 2,
+            "simulations": 24,
+            "depth2_trials_full": 24,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          }
+        ],
+        [
+          {
+            "depth": 1,
+            "rollout_depth_used": 1,
+            "simulations": 24,
+            "depth2_trials_full": 0,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          },
+          {
+            "depth": 2,
+            "rollout_depth_used": 2,
+            "simulations": 24,
+            "depth2_trials_full": 24,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          }
+        ],
+        [
+          {
+            "depth": 1,
+            "rollout_depth_used": 1,
+            "simulations": 24,
+            "depth2_trials_full": 0,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          },
+          {
+            "depth": 2,
+            "rollout_depth_used": 2,
+            "simulations": 24,
+            "depth2_trials_full": 24,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          }
+        ]
+      ],
+      "reference_holdout_means": [
+        50.43525604624301,
+        40.038604388944805,
+        49.33732910454273,
+        32.24918763153255,
+        29.357473231852055,
+        25.248060746118426,
+        44.03773002047092,
+        38.44784296769649,
+        26.09180104918778,
+        33.6681066416204,
+        24.324992395937443,
+        24.543742395937443
+      ]
+    },
+    {
+      "phase": "late",
+      "cluster": 3,
+      "game_index": 1,
+      "bag_count": 10,
+      "candidate_root_ids": [
+        "[\"play\",[[1,6,\"Q\",false]]]",
+        "[\"play\",[[5,12,\"E\",false],[5,13,\"Z\",false]]]",
+        "[\"play\",[[0,0,\"E\",false],[0,1,\"M\",false]]]",
+        "[\"play\",[[8,2,\"Z\",false],[8,4,\"E\",false],[8,6,\"E\",false]]]",
+        "[\"play\",[[13,0,\"M\",false],[14,0,\"E\",false]]]",
+        "[\"play\",[[8,2,\"Z\",false],[8,4,\"E\",false]]]",
+        "[\"play\",[[3,10,\"Z\",false],[4,10,\"O\",true]]]",
+        "[\"play\",[[3,13,\"R\",false],[4,13,\"O\",true],[5,13,\"Z\",false],[6,13,\"E\",false]]]",
+        "[\"play\",[[3,13,\"R\",false],[4,13,\"A\",true],[5,13,\"Z\",false],[6,13,\"E\",false]]]",
+        "[\"play\",[[5,9,\"Z\",false],[5,10,\"E\",false],[5,12,\"T\",true],[5,13,\"E\",false],[5,14,\"R\",false]]]",
+        "[\"play\",[[5,9,\"R\",false],[5,10,\"E\",false],[5,12,\"I\",true],[5,13,\"Z\",false],[5,14,\"E\",false]]]",
+        "[\"play\",[[3,13,\"H\",true],[4,13,\"E\",false],[5,13,\"Z\",false]]]"
+      ],
+      "paired_choice_indices_depth1_depth2": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      "paired_depth2_minus_depth1_holdout_values": [
+        15.638268160633743,
+        0.0,
+        1.9348207646980882,
+        -1.9348207646980882,
+        0.0,
+        0.0,
+        1.9348207646980882,
+        -1.9348207646980882
+      ],
+      "mean_depth2_minus_depth1_holdout_value": 1.9547835200792179,
+      "mean_elapsed_ms_depth1_depth2": [
+        29.591824975796044,
+        143.42786249471828
+      ],
+      "search_stats": [
+        [
+          {
+            "depth": 1,
+            "rollout_depth_used": 1,
+            "simulations": 24,
+            "depth2_trials_full": 0,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          },
+          {
+            "depth": 2,
+            "rollout_depth_used": 2,
+            "simulations": 24,
+            "depth2_trials_full": 24,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          }
+        ],
+        [
+          {
+            "depth": 1,
+            "rollout_depth_used": 1,
+            "simulations": 24,
+            "depth2_trials_full": 0,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          },
+          {
+            "depth": 2,
+            "rollout_depth_used": 2,
+            "simulations": 24,
+            "depth2_trials_full": 24,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          }
+        ],
+        [
+          {
+            "depth": 1,
+            "rollout_depth_used": 1,
+            "simulations": 24,
+            "depth2_trials_full": 0,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          },
+          {
+            "depth": 2,
+            "rollout_depth_used": 2,
+            "simulations": 24,
+            "depth2_trials_full": 24,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          }
+        ],
+        [
+          {
+            "depth": 1,
+            "rollout_depth_used": 1,
+            "simulations": 24,
+            "depth2_trials_full": 0,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          },
+          {
+            "depth": 2,
+            "rollout_depth_used": 2,
+            "simulations": 24,
+            "depth2_trials_full": 24,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          }
+        ],
+        [
+          {
+            "depth": 1,
+            "rollout_depth_used": 1,
+            "simulations": 24,
+            "depth2_trials_full": 0,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          },
+          {
+            "depth": 2,
+            "rollout_depth_used": 2,
+            "simulations": 24,
+            "depth2_trials_full": 24,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          }
+        ],
+        [
+          {
+            "depth": 1,
+            "rollout_depth_used": 1,
+            "simulations": 24,
+            "depth2_trials_full": 0,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          },
+          {
+            "depth": 2,
+            "rollout_depth_used": 2,
+            "simulations": 24,
+            "depth2_trials_full": 24,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          }
+        ],
+        [
+          {
+            "depth": 1,
+            "rollout_depth_used": 1,
+            "simulations": 24,
+            "depth2_trials_full": 0,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          },
+          {
+            "depth": 2,
+            "rollout_depth_used": 2,
+            "simulations": 24,
+            "depth2_trials_full": 24,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          }
+        ],
+        [
+          {
+            "depth": 1,
+            "rollout_depth_used": 1,
+            "simulations": 24,
+            "depth2_trials_full": 0,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          },
+          {
+            "depth": 2,
+            "rollout_depth_used": 2,
+            "simulations": 24,
+            "depth2_trials_full": 24,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          }
+        ]
+      ],
+      "reference_holdout_means": [
+        15.65428951010108,
+        31.292557670734823,
+        20.34026064351201,
+        29.357736906036735,
+        17.34026064351201,
+        23.516201209276915,
+        11.61216146312654,
+        8.443614708259702,
+        6.711711375042796,
+        9.37334280833602,
+        0.7253822814673185,
+        12.141636146232486
+      ]
+    },
+    {
+      "phase": "late",
+      "cluster": 13,
+      "game_index": 1,
+      "bag_count": 13,
+      "candidate_root_ids": [
+        "[\"play\",[[2,4,\"W\",false],[2,6,\"W\",false]]]",
+        "[\"play\",[[3,10,\"T\",false],[3,11,\"W\",false],[3,13,\"C\",false],[3,14,\"E\",false]]]",
+        "[\"play\",[[12,10,\"W\",false],[12,13,\"T\",false]]]",
+        "[\"play\",[[2,2,\"D\",false],[2,3,\"U\",false],[2,4,\"C\",false],[2,6,\"T\",false]]]",
+        "[\"play\",[[10,10,\"C\",false],[10,12,\"E\",false],[10,13,\"W\",false]]]",
+        "[\"play\",[[3,3,\"C\",false],[3,4,\"U\",false],[3,6,\"E\",false],[3,7,\"D\",false]]]",
+        "[\"play\",[[2,6,\"W\",false],[3,6,\"E\",false]]]",
+        "[\"play\",[[5,9,\"C\",false],[8,9,\"T\",false]]]",
+        "[\"play\",[[3,11,\"W\",false],[3,13,\"D\",false],[3,14,\"E\",false]]]",
+        "[\"play\",[[6,3,\"C\",false],[6,4,\"E\",false],[6,5,\"D\",false]]]"
+      ],
+      "paired_choice_indices_depth1_depth2": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "paired_depth2_minus_depth1_holdout_values": [
+        0.0,
+        -9.585367172956467,
+        0.0,
+        -4.126658096909523,
+        -13.71202526986599,
+        -8.145227834582329,
+        0.0,
+        -4.126658096909523
+      ],
+      "mean_depth2_minus_depth1_holdout_value": -4.961992058902979,
+      "mean_elapsed_ms_depth1_depth2": [
+        163.01196251879446,
+        262.46668747626245
+      ],
+      "search_stats": [
+        [
+          {
+            "depth": 1,
+            "rollout_depth_used": 1,
+            "simulations": 24,
+            "depth2_trials_full": 0,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          },
+          {
+            "depth": 2,
+            "rollout_depth_used": 2,
+            "simulations": 24,
+            "depth2_trials_full": 24,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          }
+        ],
+        [
+          {
+            "depth": 1,
+            "rollout_depth_used": 1,
+            "simulations": 24,
+            "depth2_trials_full": 0,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          },
+          {
+            "depth": 2,
+            "rollout_depth_used": 2,
+            "simulations": 24,
+            "depth2_trials_full": 24,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          }
+        ],
+        [
+          {
+            "depth": 1,
+            "rollout_depth_used": 1,
+            "simulations": 24,
+            "depth2_trials_full": 0,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          },
+          {
+            "depth": 2,
+            "rollout_depth_used": 2,
+            "simulations": 24,
+            "depth2_trials_full": 24,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          }
+        ],
+        [
+          {
+            "depth": 1,
+            "rollout_depth_used": 1,
+            "simulations": 24,
+            "depth2_trials_full": 0,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          },
+          {
+            "depth": 2,
+            "rollout_depth_used": 2,
+            "simulations": 24,
+            "depth2_trials_full": 24,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          }
+        ],
+        [
+          {
+            "depth": 1,
+            "rollout_depth_used": 1,
+            "simulations": 24,
+            "depth2_trials_full": 0,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          },
+          {
+            "depth": 2,
+            "rollout_depth_used": 2,
+            "simulations": 24,
+            "depth2_trials_full": 24,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          }
+        ],
+        [
+          {
+            "depth": 1,
+            "rollout_depth_used": 1,
+            "simulations": 24,
+            "depth2_trials_full": 0,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          },
+          {
+            "depth": 2,
+            "rollout_depth_used": 2,
+            "simulations": 24,
+            "depth2_trials_full": 24,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          }
+        ],
+        [
+          {
+            "depth": 1,
+            "rollout_depth_used": 1,
+            "simulations": 24,
+            "depth2_trials_full": 0,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          },
+          {
+            "depth": 2,
+            "rollout_depth_used": 2,
+            "simulations": 24,
+            "depth2_trials_full": 24,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          }
+        ],
+        [
+          {
+            "depth": 1,
+            "rollout_depth_used": 1,
+            "simulations": 24,
+            "depth2_trials_full": 0,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          },
+          {
+            "depth": 2,
+            "rollout_depth_used": 2,
+            "simulations": 24,
+            "depth2_trials_full": 24,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          }
+        ]
+      ],
+      "reference_holdout_means": [
+        23.934756327420473,
+        19.80809823051095,
+        5.54962420463562,
+        10.222731057554483,
+        13.506850798614323,
+        15.789528492838144,
+        8.072746492922306,
+        8.00645387545228,
+        11.113048866391182,
+        -3.8334432393312454
+      ]
+    },
+    {
+      "phase": "late",
+      "cluster": 28,
+      "game_index": 1,
+      "bag_count": 14,
+      "candidate_root_ids": [
+        "[\"play\",[[11,11,\"E\",false],[12,11,\"I\",false],[13,11,\"G\",false],[14,11,\"N\",false]]]",
+        "[\"play\",[[11,11,\"E\",false],[12,11,\"L\",false],[13,11,\"I\",false]]]",
+        "[\"play\",[[11,11,\"E\",false],[12,11,\"I\",false],[13,11,\"L\",false]]]",
+        "[\"play\",[[6,3,\"L\",false],[7,3,\"E\",false],[8,3,\"I\",false]]]",
+        "[\"play\",[[8,3,\"I\",false]]]",
+        "[\"play\",[[4,3,\"G\",false],[5,3,\"E\",false],[6,3,\"N\",false],[7,3,\"I\",false],[8,3,\"I\",false]]]",
+        "[\"play\",[[0,0,\"L\",false],[0,1,\"I\",false],[0,2,\"N\",false],[0,3,\"E\",false]]]",
+        "[\"play\",[[7,3,\"G\",false],[8,3,\"I\",false],[9,3,\"N\",false]]]",
+        "[\"play\",[[0,0,\"G\",false],[0,1,\"L\",false],[0,2,\"E\",false],[0,3,\"E\",false]]]",
+        "[\"play\",[[0,0,\"G\",false],[0,1,\"E\",false],[0,2,\"N\",false],[0,3,\"E\",false]]]",
+        "[\"play\",[[13,5,\"G\",false],[13,6,\"E\",false],[13,7,\"N\",false]]]"
+      ],
+      "paired_choice_indices_depth1_depth2": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "paired_depth2_minus_depth1_holdout_values": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mean_depth2_minus_depth1_holdout_value": 0.0,
+      "mean_elapsed_ms_depth1_depth2": [
+        35.516037547495216,
+        97.39092498784885
+      ],
+      "search_stats": [
+        [
+          {
+            "depth": 1,
+            "rollout_depth_used": 1,
+            "simulations": 24,
+            "depth2_trials_full": 0,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          },
+          {
+            "depth": 2,
+            "rollout_depth_used": 2,
+            "simulations": 24,
+            "depth2_trials_full": 24,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          }
+        ],
+        [
+          {
+            "depth": 1,
+            "rollout_depth_used": 1,
+            "simulations": 24,
+            "depth2_trials_full": 0,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          },
+          {
+            "depth": 2,
+            "rollout_depth_used": 2,
+            "simulations": 24,
+            "depth2_trials_full": 24,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          }
+        ],
+        [
+          {
+            "depth": 1,
+            "rollout_depth_used": 1,
+            "simulations": 24,
+            "depth2_trials_full": 0,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          },
+          {
+            "depth": 2,
+            "rollout_depth_used": 2,
+            "simulations": 24,
+            "depth2_trials_full": 24,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          }
+        ],
+        [
+          {
+            "depth": 1,
+            "rollout_depth_used": 1,
+            "simulations": 24,
+            "depth2_trials_full": 0,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          },
+          {
+            "depth": 2,
+            "rollout_depth_used": 2,
+            "simulations": 24,
+            "depth2_trials_full": 24,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          }
+        ],
+        [
+          {
+            "depth": 1,
+            "rollout_depth_used": 1,
+            "simulations": 24,
+            "depth2_trials_full": 0,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          },
+          {
+            "depth": 2,
+            "rollout_depth_used": 2,
+            "simulations": 24,
+            "depth2_trials_full": 24,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          }
+        ],
+        [
+          {
+            "depth": 1,
+            "rollout_depth_used": 1,
+            "simulations": 24,
+            "depth2_trials_full": 0,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          },
+          {
+            "depth": 2,
+            "rollout_depth_used": 2,
+            "simulations": 24,
+            "depth2_trials_full": 24,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          }
+        ],
+        [
+          {
+            "depth": 1,
+            "rollout_depth_used": 1,
+            "simulations": 24,
+            "depth2_trials_full": 0,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          },
+          {
+            "depth": 2,
+            "rollout_depth_used": 2,
+            "simulations": 24,
+            "depth2_trials_full": 24,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          }
+        ],
+        [
+          {
+            "depth": 1,
+            "rollout_depth_used": 1,
+            "simulations": 24,
+            "depth2_trials_full": 0,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          },
+          {
+            "depth": 2,
+            "rollout_depth_used": 2,
+            "simulations": 24,
+            "depth2_trials_full": 24,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          }
+        ]
+      ],
+      "reference_holdout_means": [
+        25.007549894973636,
+        27.556578116491437,
+        24.921803364530206,
+        26.508287996053696,
+        26.512716395780444,
+        21.36166750267148,
+        12.525958443060517,
+        13.342005364596844,
+        10.979988979175687,
+        14.05578719638288,
+        6.849734738469124
+      ]
+    },
+    {
+      "phase": "late",
+      "cluster": 38,
+      "game_index": 1,
+      "bag_count": 11,
+      "candidate_root_ids": [
+        "[\"play\",[[5,1,\"Q\",false],[5,2,\"U\",false],[5,3,\"A\",false],[5,4,\"L\",false],[5,5,\"E\",false]]]",
+        "[\"play\",[[5,0,\"E\",false],[5,1,\"Q\",false],[5,2,\"U\",false],[5,3,\"A\",false],[5,4,\"L\",false]]]",
+        "[\"play\",[[5,1,\"Q\",false],[5,2,\"U\",false],[5,3,\"A\",false]]]",
+        "[\"play\",[[9,13,\"Q\",false],[10,13,\"U\",false],[11,13,\"O\",false],[12,13,\"L\",false]]]",
+        "[\"play\",[[13,0,\"E\",false],[13,1,\"Q\",false],[13,2,\"U\",false],[13,3,\"A\",false],[13,4,\"L\",false]]]",
+        "[\"play\",[[12,6,\"H\",false],[13,6,\"O\",false]]]",
+        "[\"play\",[[4,5,\"A\",false],[5,5,\"Q\",false],[6,5,\"U\",false],[8,5,\"E\",false]]]",
+        "[\"play\",[[8,10,\"Q\",false],[10,10,\"A\",false]]]"
+      ],
+      "paired_choice_indices_depth1_depth2": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "paired_depth2_minus_depth1_holdout_values": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mean_depth2_minus_depth1_holdout_value": 0.0,
+      "mean_elapsed_ms_depth1_depth2": [
+        38.819999957922846,
+        85.40276251733303
+      ],
+      "search_stats": [
+        [
+          {
+            "depth": 1,
+            "rollout_depth_used": 1,
+            "simulations": 24,
+            "depth2_trials_full": 0,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          },
+          {
+            "depth": 2,
+            "rollout_depth_used": 2,
+            "simulations": 24,
+            "depth2_trials_full": 24,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          }
+        ],
+        [
+          {
+            "depth": 1,
+            "rollout_depth_used": 1,
+            "simulations": 24,
+            "depth2_trials_full": 0,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          },
+          {
+            "depth": 2,
+            "rollout_depth_used": 2,
+            "simulations": 24,
+            "depth2_trials_full": 24,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          }
+        ],
+        [
+          {
+            "depth": 1,
+            "rollout_depth_used": 1,
+            "simulations": 24,
+            "depth2_trials_full": 0,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          },
+          {
+            "depth": 2,
+            "rollout_depth_used": 2,
+            "simulations": 24,
+            "depth2_trials_full": 24,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          }
+        ],
+        [
+          {
+            "depth": 1,
+            "rollout_depth_used": 1,
+            "simulations": 24,
+            "depth2_trials_full": 0,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          },
+          {
+            "depth": 2,
+            "rollout_depth_used": 2,
+            "simulations": 24,
+            "depth2_trials_full": 24,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          }
+        ],
+        [
+          {
+            "depth": 1,
+            "rollout_depth_used": 1,
+            "simulations": 24,
+            "depth2_trials_full": 0,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          },
+          {
+            "depth": 2,
+            "rollout_depth_used": 2,
+            "simulations": 24,
+            "depth2_trials_full": 24,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          }
+        ],
+        [
+          {
+            "depth": 1,
+            "rollout_depth_used": 1,
+            "simulations": 24,
+            "depth2_trials_full": 0,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          },
+          {
+            "depth": 2,
+            "rollout_depth_used": 2,
+            "simulations": 24,
+            "depth2_trials_full": 24,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          }
+        ],
+        [
+          {
+            "depth": 1,
+            "rollout_depth_used": 1,
+            "simulations": 24,
+            "depth2_trials_full": 0,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          },
+          {
+            "depth": 2,
+            "rollout_depth_used": 2,
+            "simulations": 24,
+            "depth2_trials_full": 24,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          }
+        ],
+        [
+          {
+            "depth": 1,
+            "rollout_depth_used": 1,
+            "simulations": 24,
+            "depth2_trials_full": 0,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          },
+          {
+            "depth": 2,
+            "rollout_depth_used": 2,
+            "simulations": 24,
+            "depth2_trials_full": 24,
+            "depth2_trials_fallback_depth1": 0,
+            "depth2_cap_hit": false,
+            "decision_deadline_overrun_ms": 0.0,
+            "completed_trials": 24
+          }
+        ]
+      ],
+      "reference_holdout_means": [
+        41.37806488201022,
+        34.282585674896836,
+        30.260015791282058,
+        31.95511063747108,
+        20.2236025063321,
+        32.23940615262836,
+        24.317109225317836,
+        22.130382608622313
+      ]
+    }
+  ]
+}

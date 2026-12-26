@@ -1,0 +1,179 @@
+{
+  "experiment": "M1466",
+  "prefix": "main",
+  "clusters": [
+    {
+      "seed": 20304106,
+      "delta_mp": 0.0,
+      "delta_spread": 45.0
+    },
+    {
+      "seed": 20304107,
+      "delta_mp": 0.25,
+      "delta_spread": 10.5
+    },
+    {
+      "seed": 20304108,
+      "delta_mp": -0.5,
+      "delta_spread": -105.0
+    },
+    {
+      "seed": 20304109,
+      "delta_mp": 0.0,
+      "delta_spread": 62.5
+    },
+    {
+      "seed": 20304110,
+      "delta_mp": 0.5,
+      "delta_spread": 60.5
+    },
+    {
+      "seed": 20304111,
+      "delta_mp": 1.0,
+      "delta_spread": 137.5
+    },
+    {
+      "seed": 20304112,
+      "delta_mp": 0.0,
+      "delta_spread": -15.0
+    },
+    {
+      "seed": 20304113,
+      "delta_mp": 0.0,
+      "delta_spread": 63.5
+    },
+    {
+      "seed": 20304114,
+      "delta_mp": -0.5,
+      "delta_spread": -103.0
+    },
+    {
+      "seed": 20304115,
+      "delta_mp": 0.0,
+      "delta_spread": 7.0
+    },
+    {
+      "seed": 20304116,
+      "delta_mp": 0.0,
+      "delta_spread": -3.0
+    },
+    {
+      "seed": 20304117,
+      "delta_mp": 0.0,
+      "delta_spread": -62.5
+    },
+    {
+      "seed": 20304118,
+      "delta_mp": 0.5,
+      "delta_spread": 44.5
+    },
+    {
+      "seed": 20304119,
+      "delta_mp": 0.0,
+      "delta_spread": 66.5
+    },
+    {
+      "seed": 20304120,
+      "delta_mp": 0.0,
+      "delta_spread": 60.5
+    },
+    {
+      "seed": 20304121,
+      "delta_mp": 0.0,
+      "delta_spread": 31.0
+    },
+    {
+      "seed": 20304122,
+      "delta_mp": 0.0,
+      "delta_spread": -27.5
+    },
+    {
+      "seed": 20304123,
+      "delta_mp": 1.0,
+      "delta_spread": 164.5
+    },
+    {
+      "seed": 20304124,
+      "delta_mp": -0.5,
+      "delta_spread": -76.5
+    },
+    {
+      "seed": 20304125,
+      "delta_mp": 0.5,
+      "delta_spread": 73.0
+    }
+  ],
+  "games_per_arm": 40,
+  "control_wdl": {
+    "wins": 17,
+    "draws": 0,
+    "losses": 23
+  },
+  "candidate_wdl": {
+    "wins": 21,
+    "draws": 1,
+    "losses": 18
+  },
+  "control_match_points": 0.425,
+  "candidate_match_points": 0.5375,
+  "paired_delta_mp": 0.1125,
+  "paired_delta_mp_ci95": [
+    -0.0625,
+    0.3
+  ],
+  "paired_delta_spread": 21.7,
+  "paired_delta_spread_ci95": [
+    -9.475,
+    52.525
+  ],
+  "game_total_search_wall_ms_mean_control": 1005.7552,
+  "game_total_search_wall_ms_mean_candidate": 838.03045,
+  "game_total_macondo_wall_ms_mean_control": 17404.526749999997,
+  "game_total_macondo_wall_ms_mean_candidate": 17809.445249999997,
+  "decision_clock_statistics": {
+    "control": {
+      "search": {
+        "decisions": 481,
+        "max_ms": 1989.466,
+        "over_2000": 0,
+        "over_2050": 0,
+        "over_2100": 0
+      },
+      "macondo": {
+        "decisions": 486,
+        "max_ms": 2023.733,
+        "over_2000": 10,
+        "over_2050": 0,
+        "over_2100": 0
+      }
+    },
+    "candidate": {
+      "search": {
+        "decisions": 467,
+        "max_ms": 1086.417,
+        "over_2000": 0,
+        "over_2050": 0,
+        "over_2100": 0
+      },
+      "macondo": {
+        "decisions": 473,
+        "max_ms": 2007.687,
+        "over_2000": 3,
+        "over_2050": 0,
+        "over_2100": 0
+      }
+    }
+  },
+  "action_differences": {
+    "identical_game_move_sequences": 0,
+    "different_game_move_sequences": 40,
+    "first_divergence_actor_counts": {
+      "search": 38,
+      "macondo-zig-auto": 2
+    },
+    "games_with_search_action_difference": 40
+  },
+  "integrity": "PASS_BEFORE_OUTCOME_ANALYSIS",
+  "advance_screen": true,
+  "adoption_authorized": false
+}

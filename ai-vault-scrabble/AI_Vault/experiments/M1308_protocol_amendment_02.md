@@ -1,0 +1,3 @@
+﻿# M1308 protocol amendment 02 — interrupted execution recovery
+
+The corrected runner stopped after 91 of 192 expected paired policy records (all prior records flushed); no summary or explicit error was produced by the detached Windows launcher. The partial views, source freeze and progress are preserved as `M1308_interrupted_*` and excluded from inference. No outcome values were reviewed. Seeds 13080101–13080200 are retired. The same selection and evaluation criteria restart on fresh seeds 13080201–13080300, using a foreground command session for durable exit/error capture. No policy or advance criterion changes.

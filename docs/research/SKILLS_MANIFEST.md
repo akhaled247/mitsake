@@ -22,6 +22,64 @@ synthesis. No external experiment-loop framework was activated.
 | `scrabble-autonomous-research` — `.opencode/skills/scrabble-autonomous-research/SKILL.md` + `references/statistical-acceptance.md` | Unified research loop, statistical acceptance, correctness/integrity, persistent memory, strategic synthesis, selective skill activation | Project-local original, integrates existing/installed skills; repo HEAD at install `80530a55` |
 | `scrabble-search-and-opponent-modeling` — `.opencode/skills/scrabble-search-and-opponent-modeling/SKILL.md` | Domain reference for IS-MCTS/determinized search, expectimax/alpha-beta, proof-number/endgame solving, transposition/move ordering, opponent rack/choice inference, variance reduction, risk-sensitive and learned evaluation | Project-local original based on cited literature in the repo handoff; route gates defer to existing skills |
 | `continuous-context-management` — `.opencode/skills/continuous-context-management/SKILL.md` | Persistent context-utilization thresholds, cache-friendly prompt discipline, degradation detection, externalized/tiered memory, cache-aware tool-output management, pre-compaction checkpointing, reset policy, allowance monitoring/headroom budget, local-compute preference, model-switch/fallback safety, intervention measurement, dashboard policy | Project-local original adapted to verified OpenCode v2.6.7 mechanisms; integrates the context-engineering skills below |
+| `deepseek-research-reliability` — `.opencode/skills/deepseek-research-reliability/SKILL.md` + `references/checklists.md` | Risk-tiered DeepSeek reliability compensation: requirements-to-test traceability, test discrimination/mutation probes, independent oracles, property/metamorphic checks, regression retention, post-edit verification, evidence-backed claims, scientific/math and imperfect-information checks, fresh-context/adversarial review, bounded repair, local benchmark, completion gates | Project-local original integrating official/independent evidence and Modulator methodology audit; deterministic scripts under `docs/research/reliability/` |
+| `persistent-research-execution` — `.opencode/skills/persistent-research-execution/SKILL.md` | Persistence/fault recovery: completion distinctions, native `/goal`/automation behavior, durable state machine, event-driven continuation, stall/quota/provider recovery, duplicate protection, bounded circuit breakers, OS persistence plan, monitoring | Project-local original; verified native OpenCode v2.6.7 state + deterministic `docs/research/persistence/supervisor.py` and mock tests |
+
+## Persistence / termination investigation (2026-12-26)
+
+- Diagnosis: `docs/research/persistence/TERMINATION_DIAGNOSIS.md`. Main session
+  native goal was `paused` with reason `The server restarted while the goal was
+  active` (rounds 0/50); another session paused on free usage limit. With goal
+  paused, normal assistant `finish=stop` -> idle stops research. Running local
+  job record exists and must not be duplicated/killed. Compaction succeeded
+  (`compactionCount` observed 1 then 2); no evidence of maxRounds/stalls/output
+  limit/permission/OS sleep causing the main stop.
+- Native OpenCode v2.6.7 `opencode.goal` verified: `/goal` command, same-session
+  reviewer verdicts, 50 rounds/3 stalls/30min wait cap, state in KV, pauses on
+  restart, `/goal resume` via `POST /api/session/<id>/command
+  {"name":"goal","text":"resume"}`; native Automations exist (SQLite) but none
+  configured; GPT "Persistent" variant not applicable to DeepSeek.
+- Plugin audit: `docs/research/persistence/PERSISTENCE_PLUGIN_AUDIT.md`. Rejected
+  duplicate/heavy controllers (`opencode-loop`, legacy goal plugin, openloop,
+  opencode-autoresearch); `opencode-auto-resume` (GPL, complex) and
+  `opencode-watchdog` (report-only) audited, not installed. No executable plugin
+  installed/activated; no OS task/service created.
+- Deterministic supervisor: `docs/research/persistence/supervisor.py` (stdlib,
+  local API + read-only SQLite, dry-run unless `--act`, lock/idempotency/backoff/
+  circuit breaker/user control, quota/job/goal checks); mock tests in
+  `test_supervisor.py` pass; live read-only status verified main paused-goal
+  diagnosis. OS persistence instructions prepared only in `OS_PERSISTENCE.md`
+  (Windows Task Scheduler/service; requires explicit approval).
+
+## DeepSeek reliability + Modulator investigation (2026-12-26)
+
+- Evidence register: `docs/research/reliability/DEEPSEEK_EVIDENCE_REGISTER.md`
+  (DeepSeek HF model card/API release docs, Bito independent eval, PathGuided
+  Workhorses preprint not peer reviewed; Reddit community links returned 403 and
+  remain low-confidence anecdotes). Key observed pattern: DeepSeek competitive at
+  tracing/tool use, weaker at implementation, self-audit, scientific math;
+  runtime guidance + fresh-context review improved coding/review pass rates in
+  Workhorses but does not establish frontier equivalence and used non-OpenCode
+  provider routes.
+- Modulator (`PathGuided/modulator` @ `34d29093a195fa739ad651286458b65980e91d4c`,
+  Apache-2.0): audited, **not installed/activated**. OpenCode 2.6.7 is explicitly
+  verified by its `opencode2` adapter; offline adapter tests passed 16/16 non-live
+  (live skipped); Node installed v22.17.0 is below required >=22.19.0. OpenCode 2.x
+  supports `tell`, `refuse_call`, `change_output`, `refuse_finish` (2.6.7+), but
+  **not** `isolated_review` (`fresh-self-review` off); witness/review needs extra
+  billing/credentials. Profiles target official DeepSeek/Isoquant routes, not
+  OpenCode Go. Full report: `docs/research/reliability/MODULATOR_COMPATIBILITY.md`.
+  Activation requires explicit user authorization + Node/dependency/config decision.
+- Testing tooling assessment: `docs/research/reliability/TESTING_TOOLING.md`.
+  Project has ~349 Python test files (pytest 9.1.1, sympy/numpy installed;
+  hypothesis/z3/scipy/etc absent) and ~250 Rust test markers (cargo/rustc
+  installed; cargo-mutants absent); Go installed but `engine/` has no Go code.
+  No new executable/dependency or external testing skill installed; Hypothesis,
+  Z3, rapid, cargo-mutants are recommendations requiring approval.
+- Deterministic local tools added: `reliability_gate.py` (matrix/record/diff
+  audit), `mutation_probe.py` (isolated temp git worktree), 
+  `score_reliability_benchmark.py` + `benchmark_cases.json`, templates, and
+  self-test evidence `docs/research/reliability/SELF_TEST_EVIDENCE.md`.
 
 ## Context-engineering skills installed under `.opencode/skills/` (2026-12-25)
 
@@ -118,3 +176,35 @@ Third-party provenance is recorded in root `skills-lock.json`; paths are
   preserve DeepSeek prompt-cache efficiency.
 - If a skill is not discoverable in an active session, read its exact path
   directly; do not restart/interrupt the main session to force discovery.
+
+## Interdisciplinary algorithm discovery capability (installed 2026-12-26)
+
+Project-local original skill `.opencode/skills/interdisciplinary-algorithm-discovery/SKILL.md`
+(+ references) installed by the parallel harness engineering session and
+verified advertised by the skill mechanism immediately after creation. It
+supplements `scrabble-autonomous-research`, `deepseek-research-reliability`,
+`scientific-brainstorming`, `hypothesis-generation`, and route skills; it does
+not override gates or require routine use.
+
+- **Activation:** only at new major direction, fundamental bottleneck,
+  diminishing returns/repeated closed directions/stagnation trigger,
+  substantial architecture change, relevant external research, or strategic
+  synthesis boundary.
+- **Capabilities:** 10-field cross-domain transfer protocol; first-principles
+  structured proposal contract; exact local rational Bayes/EV/CVaR/EVSI and
+  proposal/trigger tools (`docs/research/discovery/tools/discovery_tools.py`);
+  transfer-library selective retrieval (`docs/research/discovery/transfer_library.jsonl`);
+  event-triggered strategic reconsideration; exploratory 50/25/15/10 portfolio
+  heuristic (not quotas); local-first automated algorithm discovery rules;
+  bounded literature and independent-perspective workflow.
+- **Verified resources:** GitHub/Crossref/OpenAlex/arXiv/skills.sh audit in
+  `docs/research/discovery/EXTERNAL_RESOURCES.md`. FunSearch/AlphaEvolve/
+  ShinkaEvolve/OpenEvolve/AI-Scientist/OpenSpiel/PaperQA investigated,
+  **none installed**; no new executable dependencies or paid inference.
+  Existing local tools: SymPy 1.14.0, NumPy 2.5.5, NetworkX 3.7, mpmath 1.3.0;
+  SciPy/Z3/OR-Tools/Hypothesis/PyMC/JAX absent and require authorization.
+- **Evaluation:** bounded baseline-vs-enhanced evaluation and overhead report in
+  `docs/research/discovery/evaluation/`; deterministic tool tests
+  `docs/research/discovery/tests/test_discovery_tools.py`.
+- **Directive:** `docs/research/MAIN_SESSION_DISCOVERY_DIRECTIVE.md` (queued
+  non-interrupting via `resume:false`, message `msg_2b483b27b001O7Q9aJiUXEtcWx`).

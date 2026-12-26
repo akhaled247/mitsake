@@ -1,0 +1,52 @@
+{
+  "experiment": "M1381",
+  "stage": "smoke_actions_locked",
+  "roots": [
+    {
+      "index": 0,
+      "source_cluster": 20303157,
+      "source_turn": 13,
+      "stratum": "mid_trail",
+      "public_root_sha256": "34572160db516e8bb698990032bb2cb4b4b3342273b58d1a85b6ae66da2dc37e",
+      "policies": {
+        "current_d1": {
+          "action": "a156cae57460cf450473428852865fdb96e01eae61e5297fd9f84b7608f1b816",
+          "legal_in_top6": true,
+          "decision_ms": 37.3484,
+          "completed_trials": 24,
+          "depth2_full_calls": 0,
+          "depth2_cap_hits": 0
+        },
+        "d2_spread": {
+          "action": "afaba2f1bd3704e837eec033925258695ed252b23d369fb8108306a9d405cefe",
+          "legal_in_top6": true,
+          "decision_ms": 72.4854,
+          "completed_trials": 24,
+          "depth2_full_calls": 24,
+          "depth2_cap_hits": 0
+        },
+        "d2_wdl": {
+          "action": "afaba2f1bd3704e837eec033925258695ed252b23d369fb8108306a9d405cefe",
+          "legal_in_top6": true,
+          "decision_ms": 88.7787,
+          "completed_trials": 24,
+          "depth2_full_calls": 24,
+          "depth2_cap_hits": 0
+        }
+      }
+    }
+  ],
+  "source_turns_sha256": "c181dbfd736458bf6eb6cf67ebbd384f90fc161390d9f15104685cb9e1de101c",
+  "depth2_objectives": {
+    "control": "spread",
+    "candidate": "empirical_win_prob"
+  },
+  "root_disjoint_from_cohorts": true,
+  "terminal_outcomes_opened": false,
+  "strata_eligible_clusters": {
+    "low_lead": 152,
+    "low_trail": 163,
+    "mid_lead": 162,
+    "mid_trail": 197
+  }
+}

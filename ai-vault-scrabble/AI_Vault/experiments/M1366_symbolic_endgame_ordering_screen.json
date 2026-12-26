@@ -1,0 +1,37 @@
+{
+  "experiment": "M1366",
+  "route": "symbolic M669 internal move ordering",
+  "disposition": "CLOSED_NO_ADVANCE",
+  "control": "bounded solver order mode 0",
+  "candidate": "bounded solver mode 4 using frozen M669 expression",
+  "fixtures": 8,
+  "rack_tiles_combined": 6,
+  "exact_complete_both_arms": 8,
+  "exact_score_and_best_action_parity": 8,
+  "control_candidate_nodes": [
+    [1116, 968],
+    [469, 1120],
+    [374, 360],
+    [1116, 968],
+    [1149, 1267],
+    [1116, 968],
+    [1116, 968],
+    [1165, 1272]
+  ],
+  "candidate_over_control_node_ratio_median": 0.914975,
+  "candidate_over_control_node_ratio_max": 2.388,
+  "registered_gates": {
+    "median_ratio_at_most_0_90": false,
+    "every_fixture_ratio_at_most_1_20": false
+  },
+  "limitation": "synthetic test-lexicon fixtures only; no reachable-state transfer, elapsed-time gain, or strength inference",
+  "source_disposition": "prototype removed; playing source matches pre-cycle state",
+  "protocol": [
+    "M1366_symbolic_endgame_ordering_preregistration.md",
+    "M1366_protocol_amendment_01.md",
+    "M1366_protocol_amendment_02.md",
+    "M1366_protocol_amendment_03.md",
+    "M1366_protocol_amendment_04.md",
+    "M1366_protocol_amendment_05.md"
+  ]
+}

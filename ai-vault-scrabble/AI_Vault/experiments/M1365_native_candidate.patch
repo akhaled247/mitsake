@@ -1,0 +1,188 @@
+﻿diff --git a/mitsake/scrabble_engine/agents.py b/mitsake/scrabble_engine/agents.py
+index bb3b8d80..423a9806 100644
+--- a/mitsake/scrabble_engine/agents.py
++++ b/mitsake/scrabble_engine/agents.py
+@@ -459,7 +459,7 @@ class SearchAgent:
+             raise ValueError(
+                 "pair_trial_extra_roots requires Rust, paired sampling, depth 1, and base trials"
+             )
+-        if reply_eval not in ("max_score", "max_equity", "level5_mix", "equity_softmax_all", "equity_softmax_stream", "equity_softmax_phase_stream", "equity_softmax_hasty_stream", "equity_softmax_simming_stream", "minimax_regret"):
++        if reply_eval not in ("max_score", "max_equity", "level5_mix", "equity_softmax_all", "equity_softmax_stream", "equity_softmax_phase_stream", "equity_softmax_hasty_stream", "equity_softmax_simming_stream", "equity_softmax_simming_expected", "minimax_regret"):
+             raise ValueError(reply_eval)
+         if not 0 <= exact_endgame_tile_threshold <= 14:
+             raise ValueError(exact_endgame_tile_threshold)
+@@ -841,9 +841,13 @@ class SearchAgent:
+             or depth2_trial_rebalance_top_k > 0
+         ):
+             raise ValueError("equity_softmax_all requires the serial EX-182 depth-2 court")
+-        if reply_eval in ("equity_softmax_stream", "equity_softmax_phase_stream", "equity_softmax_hasty_stream", "equity_softmax_simming_stream") and (
+-            rollout_depth != 2
+-            or candidate_pool != "equity_score_union"
++        depth1_simming_expectation = (
++            reply_eval == "equity_softmax_simming_expected" and rollout_depth == 1
++        )
++        if reply_eval in ("equity_softmax_stream", "equity_softmax_phase_stream", "equity_softmax_hasty_stream", "equity_softmax_simming_stream", "equity_softmax_simming_expected") and (
++            (rollout_depth != 2 and not depth1_simming_expectation)
++            or (candidate_pool != "equity_score_union" and not depth1_simming_expectation)
++            or (depth1_simming_expectation and not rust_engine_enabled())
+             or depth2_inner_eval != "score"
+             or opponent_rack_model != "uniform"
+             or depth2_transition != "legacy"
+@@ -1846,11 +1850,11 @@ class SearchAgent:
+         return (
+             rust_engine_enabled()
+             and self.rollout_depth in (1, 2, 4)
+-            and (self.reply_eval not in ("equity_softmax_all", "equity_softmax_stream", "equity_softmax_phase_stream", "equity_softmax_hasty_stream", "equity_softmax_simming_stream") or self.rollout_depth == 2)
++            and (self.reply_eval not in ("equity_softmax_all", "equity_softmax_stream", "equity_softmax_phase_stream", "equity_softmax_hasty_stream", "equity_softmax_simming_stream", "equity_softmax_simming_expected") or self.rollout_depth == 2 or (self.reply_eval == "equity_softmax_simming_expected" and self.rollout_depth == 1))
+             and pair_ok
+             and not self.isolated_trial_sampling
+             and not self.equity_reply_flip
+-            and self.reply_eval in ("max_score", "equity_softmax_all", "equity_softmax_stream", "equity_softmax_phase_stream", "equity_softmax_hasty_stream", "equity_softmax_simming_stream")
++            and self.reply_eval in ("max_score", "equity_softmax_all", "equity_softmax_stream", "equity_softmax_phase_stream", "equity_softmax_hasty_stream", "equity_softmax_simming_stream", "equity_softmax_simming_expected")
+             and self.rollout_utility == "legacy"
+             and (ignore_decision_trace or not self.decision_trace or self.rollout_depth == 2)
+             and self.candidate_pool in (
+diff --git a/mitsake/scrabble_engine/native_bridge.py b/mitsake/scrabble_engine/native_bridge.py
+index 6ce4d9af..3376b277 100644
+--- a/mitsake/scrabble_engine/native_bridge.py
++++ b/mitsake/scrabble_engine/native_bridge.py
+@@ -936,6 +936,7 @@ def native_search_choose(
+         pair_trial_extra_roots=int(getattr(agent, "pair_trial_extra_roots", 0)),
+         equity_lead_floor=agent.equity_lead_floor,
+         skip_sole_feasible_guard=bool(getattr(agent, "skip_sole_feasible_guard", False)),
++        softmax_expectation_replies=agent.reply_eval == "equity_softmax_simming_expected",
+     )
+     elapsed = time.perf_counter() - started
+     agent.last_native_rollout_candidate_estimates = candidate_estimates
+diff --git a/mitsake/scrabble_native/src/lib.rs b/mitsake/scrabble_native/src/lib.rs
+index 92acd796..12b533dc 100644
+--- a/mitsake/scrabble_native/src/lib.rs
++++ b/mitsake/scrabble_native/src/lib.rs
+@@ -3843,7 +3843,7 @@ fn evaluate_bounded_peg_endgame_root_candidates_protected_broad_screen(
+ }
+ 
+ #[pyfunction]
+-#[pyo3(signature = (board, rack_counts, cross_masks, unseen, opponent_rack_size, seed, candidates, trials, reject_score_sacrifice, rng_state, candidate_pool="equity", deadline_ms=None, pair_trial_samples=false, pair_trial_extra_roots=0, equity_lead_floor=None, skip_sole_feasible_guard=false))]
++#[pyo3(signature = (board, rack_counts, cross_masks, unseen, opponent_rack_size, seed, candidates, trials, reject_score_sacrifice, rng_state, candidate_pool="equity", deadline_ms=None, pair_trial_samples=false, pair_trial_extra_roots=0, equity_lead_floor=None, skip_sole_feasible_guard=false, softmax_expectation_replies=false))]
+ fn search_choose(
+     py: Python<'_>,
+     board: &[u8],
+@@ -3862,6 +3862,7 @@ fn search_choose(
+     pair_trial_extra_roots: usize,
+     equity_lead_floor: Option<f64>,
+     skip_sole_feasible_guard: bool,
++    softmax_expectation_replies: bool,
+ ) -> PyResult<(
+     Option<(
+         i32,
+@@ -3911,6 +3912,7 @@ fn search_choose(
+         pair_trial_extra_roots,
+         equity_lead_floor,
+         skip_sole_feasible_guard,
++        softmax_expectation_replies,
+     )?;
+     Ok((
+         play.map(|p| scored_to_tuple(&p)),
+diff --git a/mitsake/scrabble_native/src/search.rs b/mitsake/scrabble_native/src/search.rs
+index e4b5112b..05110d0f 100644
+--- a/mitsake/scrabble_native/src/search.rs
++++ b/mitsake/scrabble_native/src/search.rs
+@@ -1452,6 +1452,7 @@ pub fn search_choose_legacy(
+     pair_trial_extra_roots: usize,
+     equity_lead_floor: Option<f64>,
+     skip_sole_feasible_guard: bool,
++    softmax_expectation_replies: bool,
+ ) -> PyResult<(
+     Option<ScoredPlacement>,
+     Py<PyAny>,
+@@ -1669,8 +1670,18 @@ pub fn search_choose_legacy(
+                 rack_counts_from_tokens(&sampled)
+             };
+             let reply_masks = pack_cross_masks(&board_after, trie);
+-            let reply = generate_plays_max_score(&board_after, &reply_counts, &reply_masks, trie);
+-            let value = play.score as f64 - reply.max_score as f64 + leave;
++            let reply_score = if softmax_expectation_replies {
++                softmax_expected_reply_score(
++                    &board_after,
++                    &reply_counts,
++                    &reply_masks,
++                    trie,
++                    6.0,
++                )
++            } else {
++                generate_plays_max_score(&board_after, &reply_counts, &reply_masks, trie).max_score as f64
++            };
++            let value = play.score as f64 - reply_score + leave;
+             total += value;
+             completed_trials += 1;
+             if deadline_ms.is_some_and(|limit| started.elapsed().as_secs_f64() * 1000.0 >= limit) {
+@@ -1716,6 +1727,61 @@ pub fn search_choose_legacy(
+     ))
+ }
+ 
++fn softmax_expected_reply_score(
++    board: &[u8; CELLS],
++    rack_counts: &[i32; 27],
++    cross_masks: &[u32],
++    trie: &Trie,
++    temperature: f64,
++) -> f64 {
++    let plays = generate_plays_all(board, rack_counts, cross_masks, trie).plays;
++    if plays.is_empty() {
++        return 0.0;
++    }
++    let values = plays
++        .iter()
++        .map(|play| {
++            (
++                crate::evaluate::equity(board, rack_counts, play),
++                play.score,
++            )
++        })
++        .collect::<Vec<_>>();
++    softmax_weighted_score(&values, temperature)
++}
++
++fn softmax_weighted_score(values: &[(f64, i32)], temperature: f64) -> f64 {
++    if values.is_empty() || !temperature.is_finite() || temperature <= 0.0 {
++        return 0.0;
++    }
++    let maximum = values
++        .iter()
++        .map(|(utility, _)| *utility)
++        .fold(f64::NEG_INFINITY, f64::max);
++    let mut weight_sum = 0.0;
++    let mut score_sum = 0.0;
++    for (utility, score) in values {
++        let weight = ((utility - maximum) / temperature).exp();
++        weight_sum += weight;
++        score_sum += weight * *score as f64;
++    }
++    score_sum / weight_sum
++}
++
++#[cfg(test)]
++mod softmax_weighted_score_tests {
++    use super::softmax_weighted_score;
++
++    #[test]
++    fn expected_score_uses_stable_normalized_softmax_weights() {
++        let rows = [(0.0, 10), (6.0 * 3.0f64.ln(), 30)];
++        let expected = softmax_weighted_score(&rows, 6.0);
++        assert!((expected - 25.0).abs() < 1e-12);
++        assert_eq!(softmax_weighted_score(&[], 6.0), 0.0);
++        assert_eq!(softmax_weighted_score(&rows, 0.0), 0.0);
++    }
++}
++
+ /// Select the highest-estimate root that meets static rank one's score floor.
+ /// Ties preserve candidate order; an unmet equity lead floor returns rank one.
+ pub fn constrained_score_guard_index(
+@@ -8467,6 +8533,7 @@ pub fn search_choose_depth2(
+                     0,
+                     None,
+                     false,
++                    false,
+                 )?;
+                 return Ok((
+                     play,

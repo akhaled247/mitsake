@@ -1,0 +1,5 @@
+# M1366 protocol amendment 01 — internal-order activation fixture
+
+**Recorded before rerun and before any activated search comparison.** The first implementation smoke used the existing M668 full-solver fixture. An outcome-blind activation audit showed all control/candidate root results reported zero recursive nodes because the fixture's nearly full board and tiny test lexicon made every root child terminal. It therefore could not exercise internal action ordering; its zero-node result is invalid for the registered node gate.
+
+Replace only the smoke board construction with the same deterministic rack variants and tiny test lexicon on an empty board. Keep the original 16-state count, five paired repetitions, exact action/value parity requirements, median candidate/control node ratio <=0.90, per-fixture ratio <=1.20, and all later fresh-cohort restrictions unchanged. If nonterminal recursive search still does not activate on every fixture, stop and redesign the fixture before reading comparative node results.

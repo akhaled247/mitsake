@@ -1,0 +1,22 @@
+{
+  "schema": "mitsake-requirements-to-test-matrix/v1",
+  "experiment_id": "M####",
+  "revision": "git-sha-or-working-tree-fingerprint",
+  "risk_tier": 2,
+  "spec_reference": "preregistration path or requirement source",
+  "requirements": [
+    {
+      "id": "R1",
+      "requirement": "Describe the required behavior.",
+      "expected_behavior": "Observable expected result including error behavior.",
+      "invariant": "Invariant that must hold (e.g. tile conservation, score consistency).",
+      "failure_mode": "Known failure mode this must catch.",
+      "implementation_location": "module/function/file",
+      "test_or_verification": "test file :: test name or deterministic command",
+      "expected_result": "exact expected assertion/result",
+      "acceptance_criterion": "explicit acceptance threshold/rule",
+      "error_and_boundary_cases": ["empty input", "boundary cap", "error path"],
+      "certification": null
+    }
+  ]
+}

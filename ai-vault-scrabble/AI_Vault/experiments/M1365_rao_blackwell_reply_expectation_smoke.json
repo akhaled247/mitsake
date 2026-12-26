@@ -1,0 +1,43 @@
+{
+  "experiment": "M1365",
+  "prereg_sha256": "d93360b0c291ab5adabe0352b2f3d13ef28ba911dfdf4a6aa9ffd55ee9d293ac",
+  "runner_sha256": "9c71090368203f9ce1c0a37f2e1a1a9d8c61ea322f862bebd3ef73ebec295982",
+  "git_head": "b831f12993491d309d04e9a0c594275bc1a8a397",
+  "intended_seeds": [
+    13650101
+  ],
+  "roots": [
+    {
+      "seed": 13650101,
+      "ply": 10,
+      "bag": 41,
+      "board_tiles": 45,
+      "arms": [
+        {
+          "arm": "control",
+          "reply_eval": "max_score",
+          "route": "native",
+          "action": "14L PIU 10",
+          "legal": true,
+          "wall_ms": 103.67620014585555,
+          "simulations": 24,
+          "native_search_call_ms": 102.94910008087754
+        },
+        {
+          "arm": "t6_expected",
+          "reply_eval": "equity_softmax_simming_expected",
+          "route": "native",
+          "action": "14L PIU 10",
+          "legal": true,
+          "wall_ms": 124.56599995493889,
+          "simulations": 24,
+          "native_search_call_ms": 123.8140999339521
+        }
+      ],
+      "action_changed": false
+    }
+  ],
+  "stage": "ACTIVATION_SMOKE",
+  "screen_complete": true,
+  "changed": 0
+}

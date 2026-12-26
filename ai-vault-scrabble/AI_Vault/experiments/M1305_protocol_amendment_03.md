@@ -1,0 +1,3 @@
+# M1305 protocol amendment 03 — activation stop
+
+The corrected smoke passed integrity on two independent views, including 64 inline legal/tile replay checks and a deterministic repeat. The fixed treatment changed 0/2 smoke roots. Because the preregistered advance screen already requires at least 4/8 changed roots, the main pilot now applies that gate immediately after collecting its fixed eight eligible fresh roots. If fewer than four change, it will preserve views and source hashes, write a zero-line progress artifact, and stop before terminal worlds. No outcome-dependent filtering or coefficient/phase retuning is introduced. Smoke data stay excluded.

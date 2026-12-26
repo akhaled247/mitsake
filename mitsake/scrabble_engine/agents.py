@@ -62,7 +62,7 @@ from .moves import (
     notation,
     pass_move,
 )
-from .tiles import EXCHANGE_MIN_BAG, RACK_SIZE, Tile
+from .tiles import EXCHANGE_MIN_BAG, LETTER_VALUES, RACK_SIZE, Tile
 
 logger = logging.getLogger(__name__)
 
@@ -78,6 +78,29 @@ def adaptive_late_rollout_depth(
     if late_depth not in (4, 6):
         raise ValueError("adaptive late depth must be four or six")
     return late_depth if enabled and 9 <= int(tiles_unseen) <= 14 else 2
+
+
+def _immediate_winning_rackout(view: PublicView, plays: list[Move]) -> Move | None:
+    if (
+        view.endgame_mode != "wespa_double"
+        or view.bag_count != 0
+        or view.opponent_rack_size <= 0
+        or sum(view.unseen.values()) != view.opponent_rack_size
+        or not view.rack
+    ):
+        return None
+    opponent_face = sum(LETTER_VALUES.get(letter, 0) * count for letter, count in view.unseen.items())
+    current_spread = view.scores[view.player] - view.scores[1 - view.player]
+    best: Move | None = None
+    for move in plays:
+        if (
+            move.kind == "play"
+            and len(move.placements) == len(view.rack)
+            and current_spread + move.score + 2 * opponent_face > 0
+            and (best is None or move.score > best.score)
+        ):
+            best = move
+    return best
 
 
 class RandomAgent:
@@ -358,6 +381,10 @@ class SearchAgent:
     while the bag is empty and the sampled tiles are the whole opponent rack is scored
     ``move.score + 2 * opponent face value`` and does not charge a reply. Every other
     trial stays on the legacy expression.
+    With ``rollout_utility="legacy_minus_opponent_leave"`` (opt-in M1446), trial value is
+    ``our_score - reply_score + our_leave - opponent_leave`` where the opponent leave is
+    the KLV/leave value remaining after their max-score reply (or their full sampled rack
+    if they have no legal play).
     ``reply_eval="max_equity"`` picks the opponent's best ``equity`` play and scores
     ``equity(our_move) - equity(reply)`` (``rollout_utility`` ignored).
 
@@ -449,6 +476,7 @@ class SearchAgent:
         pair_trial_extra_roots: int = 0,
         endgame_aware_eval: bool = False,
         pre_endgame_aware_eval: bool = False,
+        immediate_rackout_override: bool = False,
     ) -> None:
         if candidates < 1:
             raise ValueError("candidates must be at least 1")
@@ -476,7 +504,10 @@ class SearchAgent:
             "strategic_action_abstraction", "pareto_score_leave_exposure"
         ):
             raise ValueError(candidate_pool)
-        if rollout_utility not in ("legacy", "equity_minus_reply_score", "root_playout_spread"):
+        if rollout_utility not in (
+            "legacy", "equity_minus_reply_score", "root_playout_spread",
+            "legacy_minus_opponent_leave",
+        ):
             raise ValueError(rollout_utility)
         if rollout_depth not in (1, 2, 4):
             raise ValueError(rollout_depth)
@@ -1341,6 +1372,7 @@ class SearchAgent:
         self._search_seed = seed
         self.endgame_aware_eval = bool(endgame_aware_eval)
         self.pre_endgame_aware_eval = bool(pre_endgame_aware_eval)
+        self.immediate_rackout_override = bool(immediate_rackout_override)
         self.candidates = candidates
         self.trials = trials
         self.exact_endgame = exact_endgame
@@ -2485,6 +2517,21 @@ class SearchAgent:
             self.last_stats = stats
             self.decision_index += 1
             return _fallback_exchange(view)
+        if self.immediate_rackout_override:
+            immediate_rackout = _immediate_winning_rackout(view, plays)
+            if immediate_rackout is not None:
+                stats.immediate_rackout_override = True
+                stats.wall_seconds = time.perf_counter() - started
+                stats.rollout_elapsed_ms = stats.wall_seconds * 1000.0
+                if self.total_decision_deadline_ms is not None:
+                    stats.decision_deadline_overrun_ms = max(
+                        0.0, stats.rollout_elapsed_ms - self.total_decision_deadline_ms
+                    )
+                self._accumulate_decision_stats(stats)
+                self.last_stats = stats
+                self.decision_index += 1
+                _remember_placement_key(self, immediate_rackout)
+                return immediate_rackout
         ranked = _rank_search_candidates(
             plays,
             view,
@@ -2959,6 +3006,8 @@ def _utility_formula(reply_eval: str, rollout_utility: str) -> str:
         return "equity(our_move) - reply_score"
     if rollout_utility == "root_playout_spread":
         return "root_playout_spread or score - reply_score + leave"
+    if rollout_utility == "legacy_minus_opponent_leave":
+        return "score - reply_score + our_leave - opponent_leave"
     return "score - reply_score + leave"
 
 
@@ -3264,6 +3313,33 @@ def _rollout_trial_value(
     if rollout_utility == "root_playout_spread" and _is_root_playout(view, move, sampled):
         stats.root_playout_trials += 1
         return move.score + 2 * sum(tile.value for tile in sampled)
+    if rollout_utility == "legacy_minus_opponent_leave":
+        reply_started = time.perf_counter()
+        reply_result = generate_plays_best(after, sampled, view.lexicon)
+        stats.reply_seconds += time.perf_counter() - reply_started
+        stats.opponent_reply_generations += 1
+        stats.opponent_reply_max_score_calls += 1
+        stats.opponent_legal_moves_total += reply_result.count
+        if reply_result.count > stats.opponent_legal_moves_max:
+            stats.opponent_legal_moves_max = reply_result.count
+        lex = view.lexicon.name
+        if reply_result.best is not None:
+            reply_score = reply_result.best.score
+            opp_leave = leave_value(
+                remaining_letters(sampled, reply_result.best.placements),
+                lexicon_name=lex,
+            )
+        else:
+            reply_score = 0
+            opp_leave = leave_value(
+                ["?" if tile.is_blank else tile.letter for tile in sampled],
+                lexicon_name=lex,
+            )
+        our_leave = leave_value(
+            remaining_letters(view.rack, move.placements),
+            lexicon_name=lex,
+        )
+        return move.score - reply_score + our_leave - opp_leave + margin_bias
     reply_started = time.perf_counter()
     reply_summary = generate_plays_max_score(after, sampled, view.lexicon)
     stats.reply_seconds += time.perf_counter() - reply_started

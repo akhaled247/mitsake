@@ -1,0 +1,28 @@
+{
+  "experiment": "M1308",
+  "stage": "pre_counterfactual_rollouts",
+  "inputs_sha256": {
+    "views": "ae2320e8fe58bc64fe4ee49bf2796803f1688cf45d3fbc9f7a762dcb0e48f93d",
+    "runner": "404f1b39571636a963ea98bfedfa24ccba40d168310662523fb22e36da9003d6",
+    "rollout": "9d853e4a93ee7f086a5f6ae2cff2baee154eebbea5ac102a84fb5111fae0abcf",
+    "helper": "1f6ffe8e98627252dc79c21fbe392e5e0b86bdaafb0685103dd7f0962c75cccd",
+    "agents": "997b2ed75e8ae4fc13a6be603782d0b0d562efdad841f1b1dda3b6aab95a7ee5",
+    "native_extension": "24f40332c0abedda3ace95b9ebeaadc44ae72f22065ddd31ee9266af4690d2bf",
+    "lexicon": "fe303b9bee29cfe56415913e8c16bdc7c457631297bb1b74d242b16461dd540b",
+    "klv2": "c9526d6e2e4bd7735e9542dc257a337064ee776048c81773625c4bbfb18cb02a"
+  },
+  "policy": {
+    "roots": 8,
+    "worlds_per_root": 12,
+    "continuations": [
+      "max_score",
+      "depth1_search"
+    ],
+    "bag_range": [
+      15,
+      60
+    ],
+    "equity_gap_max": 2.0,
+    "minimum_tile_gap": 2
+  }
+}

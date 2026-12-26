@@ -1,0 +1,80 @@
+{
+  "schema": "mitsake-requirements-to-test-matrix/v1",
+  "experiment_id": "M1465",
+  "revision": "M1465-freeze-d28286289e2ee042a58072679e1cdef79b8102c47523a57855e6485fe6bde1de",
+  "risk_tier": 2,
+  "spec_reference": "ai-vault-scrabble/AI_Vault/experiments/M1465_trial_budget_macondo_screen_preregistration.md",
+  "requirements": [
+    {
+      "id": "R1",
+      "requirement": "M1465 6x16 trial budget is the only candidate change; defaults unchanged when not requested.",
+      "expected_behavior": "Control panel trials=4, candidate trials=16; both use legacy utility, max_score reply, depth1, canonical ordering disabled.",
+      "failure_mode": "Wrong arm config or source leak.",
+      "implementation_location": "mitsake/scripts/m1465_panel_tools.py; mitsake/scripts/ex043_macondo_panel.py",
+      "invariant": "Official fresh-seed arms differ only by trials 4 vs 16.",
+      "test_or_verification": "m1465_panel_tools audit main control/candidate 20304083 20; M1465_development_preflight.json",
+      "expected_result": "freeze verified; both audits integrity_pass; clock max Search 1082.406/1934.239 ms; Macondo 2010.202/2003.090 ms, zero >2100; preflight 14/60 changes.",
+      "acceptance_criterion": "All audits pass and frozen source verified.",
+      "error_and_boundary_cases": [
+        "wrong trials metadata",
+        "clock >2100ms",
+        "freeze mismatch"
+      ],
+      "certification": {
+        "command": "m1465_panel_tools.py check-ledger/freeze/verify/audit/analyze/consume-main; m1465_trial_budget_preflight.py",
+        "artifact": "ai-vault-scrabble/AI_Vault/experiments/M1465_results.md; M1465_summary.json; M1465_development_preflight.json; audits; source freeze",
+        "result": "preflight 14/60 action changes, candidate max 816.3ms zero >2000ms, repeat 60/60; both 40-game audits integrity_pass; freeze verified; screen gate false; seeds CONSUMED",
+        "revision": "M1465-freeze-d28286289e2ee042a58072679e1cdef79b8102c47523a57855e6485fe6bde1de",
+        "exit_code": 0,
+        "status": "certified"
+      }
+    },
+    {
+      "id": "R2",
+      "requirement": "Mask M1464 postmortem and M1465 preflight as outcome-blind diagnostic evidence only, not strength claims.",
+      "expected_behavior": "M1464 uses audited control turns/public views; M1465 preflight uses fresh local games with no outcome fields and reports repeat determinism.",
+      "failure_mode": "Reading outcomes or hidden fields or presenting diagnostic as strength.",
+      "implementation_location": "mitsake/scripts/m1464_postmortem.py; mitsake/scripts/m1465_trial_budget_preflight.py",
+      "invariant": "No hidden rack/order or official seed used in preflight/postmortem.",
+      "test_or_verification": "M1464_postmortem.json; M1465_development_preflight.json",
+      "expected_result": "M1464 160 control games, 7/36 seed-unstable, 6x16 differs 3/36; M1465 preflight 60/60 repeat matches, 0 >2000ms; outcome_fields_read=false.",
+      "acceptance_criterion": "Artifacts record scope and strength_inference_permitted=false.",
+      "error_and_boundary_cases": [
+        "retrospective outcome-conditioned sampling",
+        "cold first call max"
+      ],
+      "certification": {
+        "command": "m1465_panel_tools.py check-ledger/freeze/verify/audit/analyze/consume-main; m1465_trial_budget_preflight.py",
+        "artifact": "ai-vault-scrabble/AI_Vault/experiments/M1465_results.md; M1465_summary.json; M1465_development_preflight.json; audits; source freeze",
+        "result": "preflight 14/60 action changes, candidate max 816.3ms zero >2000ms, repeat 60/60; both 40-game audits integrity_pass; freeze verified; screen gate false; seeds CONSUMED",
+        "revision": "M1465-freeze-d28286289e2ee042a58072679e1cdef79b8102c47523a57855e6485fe6bde1de",
+        "exit_code": 0,
+        "status": "certified"
+      }
+    },
+    {
+      "id": "R3",
+      "requirement": "Preregistered screen gate and seed lifecycle honored; protocol amendments disclosed before main results.",
+      "expected_behavior": "20 clusters/40 games per arm; gate delta MP>=+0.02 and spread>0; amendments 01/02 document pre-main smoke retirements 20304103/20304104 and valid smoke 20304105; main 20304083-20304102 consumed only after both audits and summary.",
+      "failure_mode": "Post-result criterion change, seed reuse, or silent protocol deviation.",
+      "implementation_location": "m1465_panel_tools.py analyze/ledger; M1465 prereg; amendment 01/02",
+      "invariant": "No retune or default change after negative screen.",
+      "test_or_verification": "M1465_summary.json; M1465_results.md; amendment files; ledger rows",
+      "expected_result": "control 17-1-22 vs candidate 16-0-24; delta MP -0.0375 CI [-0.2375,0.1625]; spread +8.25 CI [-17.675,35.875]; advance_screen=false; adoption_authorized=false.",
+      "acceptance_criterion": "Summary integrity PASS and gate false; no default change.",
+      "error_and_boundary_cases": [
+        "invalid smoke config typo",
+        "audit expectation fix before main",
+        "negative screen"
+      ],
+      "certification": {
+        "command": "m1465_panel_tools.py check-ledger/freeze/verify/audit/analyze/consume-main; m1465_trial_budget_preflight.py",
+        "artifact": "ai-vault-scrabble/AI_Vault/experiments/M1465_results.md; M1465_summary.json; M1465_development_preflight.json; audits; source freeze",
+        "result": "preflight 14/60 action changes, candidate max 816.3ms zero >2000ms, repeat 60/60; both 40-game audits integrity_pass; freeze verified; screen gate false; seeds CONSUMED",
+        "revision": "M1465-freeze-d28286289e2ee042a58072679e1cdef79b8102c47523a57855e6485fe6bde1de",
+        "exit_code": 0,
+        "status": "certified"
+      }
+    }
+  ]
+}

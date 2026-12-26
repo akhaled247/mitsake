@@ -1,0 +1,7 @@
+﻿Cleared M1382 aggregate decision brief
+
+Observed strength: current Mitsake depth-1 SearchAgent vs pinned Macondo Zig v1.0.8 SIU go auto completed 462 games at 2,000ms actor caps: 228-0-234 W-D-L, +14.251 mean spread, and about 0.934s Mitsake thinking/game. Current policy is 6 candidates × 4 trials, depth 1.
+
+Fresh development evidence from actual public competitive roots: M1381's 24-root action-only pilot found depth-2 spread (same 6×4 support and cap) differed from current depth-1 on 9/24. The existing depth-2 empirical-WDL objective differed from depth-2 spread on 0/24, so that route stopped before terminal evaluation. M1275 previously found depth-2 had -0.201 proxy points/view (12 views); M1358's larger cap changed 2/20 actions. No candidate has passed a strength gate.
+
+A disjoint, previously unsearched 96-root cohort from the same public-state panel was deterministically selected for the M1381 confirmation. No action or terminal outcome was generated for those roots. Recommend one highest-value falsification/measurement for whether added reply depth on actual Macondo states recovers terminal W/D/L under the existing 1.8s per-decision cap. Keep current depth-1 as the anchor and compare depth-2 spread at identical top-six support and 4 trials. Name a cheap activation/time gate, a credible paired terminal-world evaluation, and a clear stop rule. Avoid reusing exposed M1381 pilot roots, retuning closed rollouts, or claiming proxy strength.

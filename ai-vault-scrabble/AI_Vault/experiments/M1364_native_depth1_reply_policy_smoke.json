@@ -1,0 +1,43 @@
+{
+  "experiment": "M1364",
+  "prereg_sha256": "be89f153df4ea2410d5dfdc2cc1167335487bd78559e8530156471e4193cddd6",
+  "runner_sha256": "65aa133ac5165b95a90444b12d7ab424b8e43ca730d48758f88205b210b26785",
+  "git_head": "b831f12993491d309d04e9a0c594275bc1a8a397",
+  "intended_seeds": [
+    13640101
+  ],
+  "roots": [
+    {
+      "seed": 13640101,
+      "ply": 10,
+      "bag": 42,
+      "board_tiles": 44,
+      "arms": [
+        {
+          "arm": "control",
+          "reply_eval": "max_score",
+          "route": "native",
+          "action": "13B LIDO 19",
+          "legal": true,
+          "wall_ms": 77.4564000312239,
+          "simulations": 24,
+          "native_search_call_ms": 76.88370021060109
+        },
+        {
+          "arm": "t6",
+          "reply_eval": "equity_softmax_simming_stream",
+          "route": "native",
+          "action": "13B LIDO 19",
+          "legal": true,
+          "wall_ms": 80.31370001845062,
+          "simulations": 24,
+          "native_search_call_ms": 79.76220012642443
+        }
+      ],
+      "action_changed": false
+    }
+  ],
+  "stage": "ACTIVATION_SMOKE",
+  "screen_complete": true,
+  "changed": 0
+}

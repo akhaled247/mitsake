@@ -1,0 +1,85 @@
+{
+  "id": "M-VOI-PANDORA-ROOT-RACING-01",
+  "focal_question": "Can a finite-horizon value-of-information/Pandora-style inspection policy over the legal root candidates reduce root-selection regret and seed sensitivity at the same 24-rollout cap and 2,000 ms actor clock, without depth-2 search or changes to the hidden-information rollout model?",
+  "problem": "M1464 found that 4 independent rollouts per root changed the selected root across seeds on 7/36 roots while most of the 2,000 ms decision clock remained idle. Uniform trial multiplication would spend extra compute on every root, including roots that cannot affect the decision; the recent M1468 paired trial-sampling screen, M1469/M1471 depth-2 screens, and M1460/M1463 utility/order screens did not confirm strength gains. The unresolved issue is not just sample count but how to allocate and stop rollout inspections under uncertainty.",
+  "representation": "Replace the fixed policy of averaging N_r=4 rollouts for each of six roots with a Bayesian ranking-and-selection state and inspection policy: for each legal root r maintain a posterior over theta_r = E[U(r,W)], using a weakly informative normal prior and pooled residual variance; at each decision step spend the next rollout on the root with highest expected value of information/knowledge-gradient index (or top-two posterior sampling), stopping at B=24 rollouts or a pre-declared EVSI floor. The 2,000 ms clock is a finite inspection horizon. No common-random-number pairing across roots is used, so this is not a rerun of M1468.",
+  "assumptions": [
+    "Rollout utility U(r,W) is bounded and has finite variance; a normal-normal posterior with pooled variance is an approximation for allocation, not a claim that utility is Gaussian.",
+    "Independent determinized rollouts are exchangeable draws from the legal public-information distribution; adaptive selection uses only observed legal rollout outcomes.",
+    "The existing rollout policy, leaf evaluator, and exact endgame are held fixed, so the diagnostic isolates root-allocation effect.",
+    "A high-budget mean rollout estimate is a useful local proxy for root quality; it is not assumed to equal true game win probability.",
+    "Most of the 2,000 ms clock is available between decisions as M1464 indicates; rollout cost can be measured online and the controller obeys the hard clock."
+  ],
+  "variables": [
+    {"symbol": "r", "meaning": "A legal root move candidate."},
+    {"symbol": "R", "meaning": "Set of legal roots at the current decision root (at most 6 in the current champion)."},
+    {"symbol": "W", "meaning": "A determinized hidden world sampled from legal unseen tiles and bag order conditional on public history."},
+    {"symbol": "U(r,W)", "meaning": "Existing depth-1 rollout utility for root r in world W under the unchanged leaf/endgame evaluator."},
+    {"symbol": "theta_r", "meaning": "Expected rollout utility E[U(r,W)] under the legal determinization distribution."},
+    {"symbol": "y_(r,j)", "meaning": "Observed utility of the j-th independent rollout on root r."},
+    {"symbol": "N_r", "meaning": "Number of rollouts allocated to root r."},
+    {"symbol": "B", "meaning": "Total rollout cap per decision; B=24 in the primary falsification test."},
+    {"symbol": "T", "meaning": "Remaining actor clock in milliseconds, with hard cap 2,000 ms."},
+    {"symbol": "c", "meaning": "Measured wall-clock cost of one rollout including safety margin."},
+    {"symbol": "mu_r, sigma_r^2", "meaning": "Posterior mean and variance of theta_r under the working normal model."},
+    {"symbol": "p_r", "meaning": "Posterior probability that root r is the best root."},
+    {"symbol": "KG_r or EVSI_r", "meaning": "Expected value of information/knowledge gradient of one additional rollout on root r."},
+    {"symbol": "lambda", "meaning": "Pre-declared EVSI floor below which sampling stops even if clock remains."}
+  ],
+  "objective": "At fixed B=24 and within T<=2,000 ms, maximize the probability of selecting the legal root with maximum theta_r and minimize normalized oracle regret; secondarily reduce independent-seed root-switch rate. This is a diagnostic root-selection objective, not an external strength claim.",
+  "constraints": [
+    "Legality: only moves emitted by the existing legal move generator; preserve board/rules and the exact bag-empty endgame threshold and solver; no depth-2 or deeper search.",
+    "Hidden information: never read opponent racks, bag order, or hidden state; generate each W only from the legal unseen multiset conditional on public history; offline oracle work may use saved records only under existing integrity rules.",
+    "Clocks: hard 2,000 ms actor wall-clock cap; reserve a safety margin and abort sampling in time to return a legal move; no work after clock expiry.",
+    "Search budget: the primary falsification keeps B=24 total rollouts per decision; no uniform trial multiplication and no opponent-belief change.",
+    "Gates: frozen-position diagnostics use no game seeds, no Macondo panel, and no champion-default change; any later game or strength test requires prospective preregistration, a fresh seed block in docs/plan/benchmark-seeds.md, matched clocks, registered adoption criteria, and no post-result criterion changes.",
+    "Integrity: no skipped or deleted tests, no paid inference/plugins, no hidden-information leakage, and no claim of untested strength."
+  ],
+  "derivation": [
+    "Current estimator: hat(theta)_r = (1/4) * sum_{j=1..4} y_(r,j) for every r, so all six roots receive the same inspection effort even when posterior evidence has already made some roots irrelevant to argmax.",
+    "Working normal model: with pooled residual variance sigma^2 and N_r observations, posterior uncertainty about theta_r is approximately sigma^2/N_r; the marginal variance reduction from one additional rollout is approximately sigma^2/[N_r(N_r+1)], which is larger for under-sampled roots and for roots still in contention.",
+    "Decision value of a rollout: an observation on r matters only if it can change argmax_s theta_s; in a two-root normal approximation the expected value of information is proportional to p_r(1-p_r) times the expected improvement over the current leader, so roots with p_r approximately 0 have near-zero EVSI while top-two roots have positive EVSI.",
+    "Pandora/ranking-and-selection structure: with independent costly inspections and a finite budget, optimal search is sequential and index-based rather than equal-allocation (Weitzman 1979; Chick and Gans 2009). Bayesian best-arm identification formalizes concentrating samples on plausible best arms (Russo et al. 2018; Russo 2016).",
+    "Therefore: screen once per root, then allocate remaining rollouts to roots with maximal EVSI/KG under B=24, and stop when max EVSI < lambda or the clock cannot fit another rollout; if the same-budget policy does not reduce regret and switching, allocation is not the dominant bottleneck and the hypothesis is falsified."
+  ],
+  "prediction": "On a pre-declared fresh 36-root frozen-position panel, with B=24 and a 2,000 ms cap, the VOI/Pandora controller will reduce mean normalized oracle regret by at least 20% relative to uniform-4 and reduce independent-seed root switching to <=3/36 (from the M1464 reference 7/36), with a paired 95% bootstrap CI for the regret difference excluding zero. It predicts no depth or hidden-world change is needed; failure would reject root-allocation policy as the explanation for the M1464 instability.",
+  "falsification_experiment": {
+    "change": "Add only an opt-in diagnostic adapter around the existing depth-1 rollout evaluator. Warm-start with one independent legal determinization per legal root, update pooled-variance normal posteriors, then sample the root maximizing the knowledge-gradient/EVSI index; stop at B=24 rollouts, when max EVSI < a pre-declared floor of 0.001 times the current root utility range, or when remaining clock cannot fit the measured rollout cost plus safety margin. Select argmax posterior mean. Run on 36 fresh frozen roots; compare with uniform-4 at the same B=24 and with a 96-rollout/root independent reference. No CRN pairing, no depth-2, and no opponent-belief, leaf-eval, or endgame changes.",
+    "metric": "Mean normalized oracle regret ((U_ref(best)-U_ref(chosen))/max(epsilon, U_ref(best)-U_ref(worst))) over 36 roots; top-1 oracle agreement; root-switch count across two independent 24-rollout controller seed replicates. Thresholds: >=20% relative regret reduction vs uniform-4 with paired 95% bootstrap CI > 0; top-1 agreement >=85%; root-switch <=3/36 and >=10 percentage points below fresh uniform-4; zero legality, hidden-information, or clock violations; average and max rollouts <=24.",
+    "criterion": "Advance to a preregistered matched strength/game test only if all metric thresholds pass; reject the direction if primary regret reduction is <20%, the 95% CI includes 0, or root-switch is >3/36. Any post-hoc threshold change invalidates the test. A diagnostic pass is not a strength claim.",
+    "budget": "36 fresh frozen roots x 6 candidates; controller <=24 rollouts/decision x 36 x 2 replicates = 1,728 rollouts; 96-rollout/root oracle = 36 x 6 x 96 = 20,736 rollouts; <=22,464 total rollouts, <=60 CPU-minutes, <=2 GB RAM, one process; zero games, zero Macondo calls, zero official seeds, and no champion configuration changes."
+  },
+  "alternatives": [
+    "Uniform idle-clock expansion: give every root the same larger N, up to the clock, with no adaptive stopping. If this matches the controller, variance reduction alone suffices and the Bayesian index is unnecessary.",
+    "Frequentist sequential racing or successive halving with confidence sequences, without posterior EVSI. If this matches, the gain comes from early elimination rather than the Bayesian value-of-information representation.",
+    "Direct rollout variance reduction via control variates, Rao-Blackwellization, or a genuinely new non-CRN variance-reduction scheme. If this matches, the bottleneck is noisy utility estimation rather than allocation; M1468's old paired common-rack approach is not being retuned.",
+    "Particle-filter or opponent-likelihood correction of the hidden-world distribution. If this matches or outperforms, the instability is bias in determinization worlds rather than under-allocation, and root allocation cannot repair it."
+  ],
+  "evidence_needed": [
+    "M1464 raw per-root rollout traces, wall-clock idle fraction, and the exact 7/36 switching list to reproduce the baseline diagnosis.",
+    "A fresh frozen-position set of 36 public decision roots with at least six legal candidates each, chosen before seeing outcomes and disjoint from M1464/M1468/M1469/M1471 cohorts.",
+    "Measured rollout wall-clock cost distribution and the safety margin needed for the hard 2,000 ms clock.",
+    "Uniform-4, uniform-N clock-filling, frequentist racing, and 96-rollout oracle baselines on the same panel with deterministic seed streams.",
+    "Posterior calibration diagnostics (coverage of predictive intervals and reliability of selected-root P(best)) plus legality and clock audit logs.",
+    "If the diagnostic passes, a prospective game-test preregistration, fresh seed reservation, and matched-clock Macondo protocol; no game evidence is assumed here."
+  ],
+  "sources": [
+    {"citation": "Weitzman, M. L. (1979). Optimal Search for the Best Alternative. Econometrica, 47(3), 641-654.", "identifier": "https://doi.org/10.2307/1910412"},
+    {"citation": "Chick, S. E., and Gans, N. (2009). Economic Analysis of Simulation Selection Problems. Management Science, 55(3), 421-437.", "identifier": "https://doi.org/10.1287/mnsc.1080.0949"},
+    {"citation": "Russo, D., Van Roy, B., Kazerouni, A., Osband, I., and Wen, Z. (2018). A Tutorial on Thompson Sampling. Foundations and Trends in Machine Learning, 11(1), 1-96.", "identifier": "https://doi.org/10.1561/2200000070"},
+    {"citation": "Russo, D. (2016). Simple Bayesian Algorithms for Best-Arm Identification. arXiv:1602.07905.", "identifier": "https://arxiv.org/abs/1602.07905"},
+    {"citation": "Frazier, P. I. (2018). A Tutorial on Bayesian Optimization. arXiv:1807.02811.", "identifier": "https://arxiv.org/abs/1807.02811"}
+  ],
+  "transfer": {
+    "original_problem": "Optimal sequential inspection among risky alternatives with costly observations: Pandora's box (Weitzman 1979), simulation selection and ranking-and-selection (Chick and Gans 2009), and fixed-budget Bayesian best-arm identification (Russo 2016; Russo et al. 2018).",
+    "underlying_structure": "A finite set of unknown alternative values; each inspection has a cost and yields a noisy observation; the final decision is to choose one alternative. The optimal policy is a state-dependent index or stopping rule that buys information only while it can change the decision, not equal sampling of all alternatives.",
+    "why_it_works_there": "For independent arms with known outcome distributions, Weitzman's reservation-value rule gives the optimal inspection order and stopping policy. In simulation selection, Chick and Gans show how to value additional simulation effort against decision error. Bayesian best-arm methods concentrate sampling on arms that can still be best, improving selection at a fixed budget.",
+    "scrabble_analog": "The six legal root moves are alternatives; one determinized rollout is an inspection yielding a noisy utility observation; the 2,000 ms actor clock and 24-rollout cap are the inspection budget; root selection is the final decision. M1464's 7/36 switching with idle clock is an under-informed but over-uniform inspection pattern.",
+    "invalidating_differences": "Scrabble rollout utilities need not be normal or independent across roots; hidden-world determinization and opponent policy create nonstationarity and potential bias; arms can share randomness if CRN is used; utilities are heavy-tailed and phase-dependent; the exact endgame changes the tail; only 6 arms and 24 samples make asymptotic bandit guarantees inapplicable; better root selection against a high-budget mean is only a proxy for game strength. The transfer is therefore structural, not a theorem carry-over; use a pooled-variance normal approximation, no CRN, conservative stopping, and fresh diagnostic validation.",
+    "proposed_adaptation": "Implement a finite-horizon Bayesian ranking-and-selection controller inside the existing rollout loop: weakly informative normal prior, pooled residual variance, posterior p_r and KG/EVSI index, warm start one rollout per root, allocate remaining rollouts to the highest-index or top-two posterior root, stop at B=24, EVSI floor, or clock limit, and choose argmax posterior mean. Preserve all legality, rollout, leaf-eval, hidden-information, and exact-endgame code.",
+    "expected_benefit": "Within the same 24-rollout cap and clock, concentrate rollouts on the two roots that can actually win, reduce estimator variance where it matters, reduce root switching from 7/36 toward <=3/36, and make better use of the idle 2,000 ms clock if later clock-filling is separately preregistered. No depth increase or hidden-information change is required.",
+    "failure_modes": "Normal/pooled-variance posterior misspecification or overconfidence; non-Gaussian heavy-tailed rollout utilities; EVSI instability with 4-24 samples; adaptive allocation overfitting to determinization noise; hidden-world bias unchanged; rollout overhead exceeding saved time; root-selection improvement not translating to Macondo win rate; interaction with exact endgame; accidental use of CRN or hidden information; multiple-testing or peeking if thresholds are changed after results.",
+    "cheapest_falsification": "The 36-root frozen-position diagnostic above: same 24-rollout cap, no games, no Macondo, and no official seeds. Compare mean normalized oracle regret and independent-seed switching against uniform-4 and a high-budget reference; reject unless >=20% regret reduction with CI > 0 and switching <=3/36.",
+    "evidence_for_investment": "The observed idle clock and 7/36 switching in M1464 directly match the structure where equal allocation is wasteful; theory predicts nonuniform allocation is better when inspections are costly; implementation is a small opt-in adapter around existing rollouts; the falsification is offline and bounded to <=60 CPU-minutes; it does not depend on seed consumption or external panels."
+  }
+}

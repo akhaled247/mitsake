@@ -1,0 +1,46 @@
+Traceback (most recent call last):
+  File "C:\GitHub\scrabble\mitsake\scrabble_engine\macondo_siu.py", line 189, in _read_until
+    line = self._lines.get(timeout=remaining)
+  File "C:\Users\abdul\AppData\Local\Programs\Python\Python315\Lib\queue.py", line 209, in get
+    raise Empty
+_queue.Empty
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\GitHub\scrabble\mitsake\scripts\ex043_macondo_panel.py", line 965, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "C:\GitHub\scrabble\mitsake\scripts\ex043_macondo_panel.py", line 682, in main
+    row = play_search_vs_macondo(
+    lexicon,
+    ...<95 lines>...
+        preserve_agent_racks_across_seat_swap=args.preserve_agent_racks,
+    )
+  File "C:\GitHub\scrabble\mitsake\scrabble_engine\macondo_match.py", line 565, in play_search_vs_macondo
+    play_match(
+    ~~~~~~~~~~^
+        game,
+        ^^^^^
+    ...<14 lines>...
+        ),
+        ^^
+    )
+    ^
+  File "C:\GitHub\scrabble\mitsake\scrabble_engine\game.py", line 406, in play_match
+    move = agent.choose(public_view_before or game.public_view())
+  File "C:\GitHub\scrabble\mitsake\scrabble_engine\macondo_match.py", line 788, in choose
+    result = self._siu_client.search(
+        cgp,
+    ...<5 lines>...
+        stop_grace_ms=DEFAULT_EXTERNAL_STOP_GRACE_MS,
+    )
+  File "C:\GitHub\scrabble\mitsake\scrabble_engine\macondo_siu.py", line 278, in search
+    lines = self._read_until(
+        lambda line: line.startswith("bestmove "),
+        read_timeout,
+        on_final=mark_finished,
+    )
+  File "C:\GitHub\scrabble\mitsake\scrabble_engine\macondo_siu.py", line 191, in _read_until
+    raise TimeoutError("timed out waiting for SIU engine") from exc
+TimeoutError: timed out waiting for SIU engine

@@ -1,0 +1,43 @@
+{
+  "experiment": "M1363",
+  "prereg_sha256": "8d3943fc0ef7c2c3ca4e13746325d0457f66bf7e73e128baf4e44a67a04d6a84",
+  "runner_sha256": "4602ef40f9c9bb526c9722a5f287d94edd74987b998b0dc0736c401608c08a80",
+  "git_head": "b831f12993491d309d04e9a0c594275bc1a8a397",
+  "intended_seeds": [
+    13630103
+  ],
+  "roots": [
+    {
+      "seed": 13630103,
+      "ply": 10,
+      "bag": 35,
+      "board_tiles": 51,
+      "arms": [
+        {
+          "arm": "control",
+          "reply_eval": "max_score",
+          "route": "native",
+          "action": "C9 JEE 15",
+          "legal": true,
+          "wall_ms": 29.31619994342327,
+          "simulations": 24,
+          "native_search_call_ms": 28.677600203081965
+        },
+        {
+          "arm": "t6",
+          "reply_eval": "equity_softmax_simming_stream",
+          "route": "python-reference",
+          "action": "C9 JEE 15",
+          "legal": true,
+          "wall_ms": 2765.4344998300076,
+          "simulations": 24,
+          "native_search_call_ms": 0.0
+        }
+      ],
+      "action_changed": false
+    }
+  ],
+  "stage": "ACTIVATION_SMOKE",
+  "screen_complete": true,
+  "changed": 0
+}

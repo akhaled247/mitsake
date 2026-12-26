@@ -34,6 +34,8 @@ does **not** replace the existing canonical engine state or vault evidence.
 | `SESSION_CHECKPOINT.md` | Concise resumable checkpoint refreshed at phase boundaries/compaction/recovery |
 | `CONTEXT_STATE.md` / `CONTEXT_METRICS.jsonl` | Deterministic dashboard state and append-only metric snapshots |
 | `context_dashboard.py` | Stdlib/local-only monitor (reads OpenCode API + SQLite read-only; no LLM/network) |
+| `reliability/` | DeepSeek evidence register, Modulator compatibility report, tooling assessment, deterministic reliability gates/mutation probe/benchmark, templates, self-test evidence, failure records |
+| `persistence/` | Termination diagnosis, native/plugin persistence audit, OS persistence plan, deterministic supervisor, mock tests, execution state/metrics/controls |
 
 ## Experiment JSONL schema (minimum)
 

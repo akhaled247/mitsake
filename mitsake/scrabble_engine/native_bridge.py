@@ -919,7 +919,7 @@ def native_search_choose(
             elapsed_ms,
             agent.search_decision_deadline_reserve_ms,
         )
-    packed, new_rng, completed_trials, candidate_estimates, selected_index = scrabble_native.search_choose(
+    packed, new_rng, completed_trials, candidate_estimates, selected_index, immediate_rackout_override = scrabble_native.search_choose(
         pack_board_cells(view.board),
         _rack_counts(view.rack),
         pack_cross_masks(view.board, view.lexicon),
@@ -938,10 +938,14 @@ def native_search_choose(
         skip_sole_feasible_guard=bool(getattr(agent, "skip_sole_feasible_guard", False)),
         endgame_aware_eval=bool(getattr(agent, "endgame_aware_eval", False)),
         pre_endgame_aware_eval=bool(getattr(agent, "pre_endgame_aware_eval", False)),
+        root_score_diff=view.scores[view.player] - view.scores[1 - view.player],
+        enable_immediate_rackout=bool(getattr(agent, "immediate_rackout_override", False)),
+        double_rackout=view.endgame_mode == "wespa_double",
     )
     elapsed = time.perf_counter() - started
     agent.last_native_rollout_candidate_estimates = candidate_estimates
     agent.last_native_rollout_selected_index = selected_index
+    agent.last_native_immediate_rackout_override = immediate_rackout_override
     agent.rng.setstate(_normalize_rng_state(new_rng))
     if stats is not None:
         stats.root_generations += 1
@@ -950,6 +954,7 @@ def native_search_choose(
         stats.opponent_reply_max_score_calls = 0
         stats.opponent_reply_generations = completed_trials
         stats.simulations = completed_trials
+        stats.immediate_rackout_override = immediate_rackout_override
     elif agent.last_stats is not None:
         agent.last_stats.root_generations += 1
         agent.last_stats.root_gen_seconds += elapsed
@@ -957,6 +962,7 @@ def native_search_choose(
         agent.last_stats.opponent_reply_max_score_calls = 0
         agent.last_stats.opponent_reply_generations = completed_trials
         agent.last_stats.simulations = completed_trials
+        agent.last_stats.immediate_rackout_override = immediate_rackout_override
     if packed is None:
         return None
     return scored_tuple_to_move(packed)

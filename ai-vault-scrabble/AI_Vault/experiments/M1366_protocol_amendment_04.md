@@ -1,0 +1,3 @@
+# M1366 protocol amendment 04 — production-sized exact smoke
+
+**Recorded after the bounded 8-tile fixture timed out before producing paired exact results.** This is a feasibility failure for the original 8-tile synthetic workload, not a symbolic-order result. Retain eight selected fixture variants and the two-second per-arm bound, but truncate both racks to three tiles (six combined), matching the production exact-solver eligibility threshold. Rebuild the board to 94 occupied cells plus six rack tiles, retaining two total blanks. Completion, exact action/value parity, median node ratio <=0.90, and per-fixture ratio <=1.20 remain required. Any timeout stops M1366 with no value or performance inference.

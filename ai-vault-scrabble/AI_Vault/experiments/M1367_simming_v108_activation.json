@@ -1,0 +1,37 @@
+{
+  "experiment": "M1367",
+  "disposition": "PREFLIGHT_PASS_NO_MATCH",
+  "macondo_version": "github.com/domino14/macondo v1.0.8",
+  "bot_code": "SIMMING_BOT",
+  "effective_engine_spec": "auto sim 1 endgame 1 peg 1 cap 1000 bestcap 10000",
+  "activation": {
+    "status": "legal_move_played",
+    "rack": "BDEFIUY",
+    "move": "8H EDIFY",
+    "score": 32,
+    "recorded_events": 1,
+    "measured_first_turn_wall_ms": 3347,
+    "timing_note": "includes the first lazy search and startup cost; not a steady-state clock estimate"
+  },
+  "local_assets": {
+    "data_path": ".tools/macondo-v1.0.8/unpacked/data",
+    "macondo_zig_exe": {
+      "bytes": 3620352,
+      "sha256": "3BD4846D97021063702EB89135E17825AFDDBF712D29BD9D8C8F3943DECF4B28"
+    },
+    "NWL23_kwg": {
+      "bytes": 4918448,
+      "sha256": "950492FE8D4C75AD5E595C756D10C5EC671A711FE5B21A5DD05EEF63B21D688F"
+    },
+    "preendgame_json": {
+      "bytes": 82,
+      "sha256": "28305C219DDAF380E496CFA458C2ACCC87CCCE44938B795BF6D31BFFACABD676"
+    },
+    "winpct_csv": {
+      "bytes": 507600,
+      "sha256": "470A9C67074954EC97005D797F60B5B412F2A6016C8ECF124597D12D1289F10E"
+    }
+  },
+  "limits": "single activation turn only; no game outcome, ladder, strength, or timing inference; NWL23 remained local",
+  "reproduction_source": "M1367_simming_v108_probe/"
+}

@@ -1,0 +1,5 @@
+# M1366 protocol amendment 05 — bounded-path ordering activation
+
+**Recorded before an activated M669-vs-control node comparison.** The valid 6-tile smoke completed exact searches and showed identical node counts (all paired ratios 1.0). Source tracing found mode 4 had been added only to the unbounded alpha-beta helper; the production bounded non-streaming path uses `alphabeta_until_mode` and did not dispatch any nonzero `internal_order` value. Thus the prior run tested no candidate ordering and its node counts are not an M669 comparison.
+
+Route mode 4 through `order_internal_actions` in the bounded non-streaming path. Use mode 0 (the existing bounded generator/history order) as control; mode 4 as candidate. Do not alter streaming order, existing modes 1–3, root order, transposition behavior, or defaults. Keep the eight-state, six-tile, two-second per-arm screen and all parity/node thresholds from amendments 03–04. The original preregistration's description of mode 2 as the bounded control was inaccurate; this amendment names the actual baseline explicitly.

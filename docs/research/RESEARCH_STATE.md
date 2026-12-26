@@ -51,17 +51,65 @@ Verify current artifacts before acting.
   session weighted cache hit, Go meters rolling 4% / weekly 1% / monthly 0%,
   no compaction yet — see `CONTEXT_STATE.md` for live values.
 
+## Reliability and adversarial verification (installed 2026-12-26)
+
+- Policy skill: `.opencode/skills/deepseek-research-reliability/SKILL.md`
+  (load for consequential experiments, material implementation, tests/math,
+  correctness failures, review/acceptance, infra changes, drift/recovery).
+- Evidence and audits: `docs/research/reliability/DEEPSEEK_EVIDENCE_REGISTER.md`,
+  `MODULATOR_COMPATIBILITY.md`, `TESTING_TOOLING.md`.
+- Deterministic tools: `docs/research/reliability/reliability_gate.py`,
+  `mutation_probe.py`, `score_reliability_benchmark.py`, templates, self-test
+  evidence. Modulator audited but **not installed/activated** (needs explicit
+  authorization; Node v22.17 < required >=22.19; OpenCode 2.x lacks automatic
+  isolated review; profiles/routes not OpenCode Go). No paid inference enabled.
+- Reference evidence summary: DeepSeek model card shows competitive terminal
+  coding but lower scientific terminal/research-math scores; independent Bito
+  eval shows tracing strength but implementation/self-audit gaps; Workhorses
+  preprint (not peer reviewed, non-OpenCode routes) reports guidance + shared
+  fresh-context review gains. Treat as risk hypotheses, not rates.
+
+## Persistent execution (installed 2026-12-26)
+
+- Policy skill: `.opencode/skills/persistent-research-execution/SKILL.md`.
+- Diagnosis: native goal paused because OpenCode server restarted while active
+  (`rounds 0/50`), then normal turn completion left session idle; another goal
+  paused on free usage limit. Native `/goal` handles same-process continuation
+  (50 rounds/3 stalls/30min wait cap) but explicitly pauses on server restart;
+  `goal resume` command verified via session command API.
+- Deterministic supervisor: `docs/research/persistence/supervisor.py` (dry-run
+  default, `--act` required; checks user control/active/inbox/jobs/quota/goal;
+  lock/dedupe/backoff/circuit breaker). Mock tests pass (no real model calls).
+  Live read-only status reports main `RECOVERING` / `resume_native_goal`.
+- Plugin audit: no continuation plugin installed; legacy goal/loop/openloop/
+  autoresearch rejected as redundant; auto-resume/watchdog documented as optional
+  future complements. No executable plugin installed.
+- **ACTIVATED 2026-12-26:** native goal resumed via `/goal resume` (active,
+  rounds 1/50, same DeepSeek High); persistence directive delivered; Windows
+  scheduled task `\Mitsake-Research-Persistence` runs `scheduled_tick.cmd` every
+  minute + at logon (non-admin Interactive user, verified exit 0, no secrets in
+  args); wrapper invokes `supervisor.py --act --resume-goal --allow-goal-resume
+  --renew-goal-limits --ensure-service` and hourly `operations_report.py`.
+  Live telemetry in `docs/research/persistence/EXECUTION_*`, `scheduler.log`,
+  `OPERATIONS_SUMMARY.md`; pause/resume/disable/remove commands in
+  `OS_PERSISTENCE.md`. Limitation: Interactive logon mode (waits for login after
+  reboot); server-down ensure-service path implemented but not stress-tested live.
+
 ## Next actions
 
 1. Main research thread adopts `.opencode/skills/scrabble-autonomous-research/SKILL.md`
-   at its next safe experiment boundary and `continuous-context-management` when
-   its trigger stages apply; preserve in-flight work.
+   at its next safe experiment boundary, `continuous-context-management` when
+   its trigger stages apply, and `deepseek-research-reliability` for consequential
+   experiments/implementation/review; preserve in-flight work.
 2. Load the matching skill(s) per the activation matrix only when relevant.
 3. Continue the live route in `TASK.md` / `AGENT_CURRENT.md`; append structured
    records to `EXPERIMENTS.jsonl` for each newly closed experiment.
 4. At the next safe boundary refresh `SESSION_CHECKPOINT.md` and run the context
-   dashboard before considering any compaction/maintenance (main context ~76%).
-5. Periodic strategic synthesis should use evidence-ranked portfolio allocation,
+   dashboard (main session was observed idle after 1 compaction on 2026-12-26;
+   verify live state before acting).
+5. Use `docs/research/reliability/` matrices/gates for material work; collect
+   local reliability records/benchmark results instead of assuming frontier equivalence.
+6. Periodic strategic synthesis should use evidence-ranked portfolio allocation,
    not endless local parameter tuning.
 
 ## 2026-12-25 late-session update

@@ -1,0 +1,11 @@
+﻿# M1309 terminal root-error decomposition closeout
+
+**Disposition: CLOSED / ROOT-SELECTION SIGNAL DID NOT ADVANCE.**
+
+Eight fresh public roots (seeds 13090001–13090008) each had eight independent 6x4 search replicates, paired guard-on/guard-off, plus the equity-six and equity/score-union supports. The deduplicated candidate sets contained 6–12 roots. Each root was evaluated on eight shared hidden-rack/refill worlds; worlds 0–3 selected the challenger and worlds 4–7 were held out. Both fixed continuations ran (`max_score`, `depth1_search`).
+
+The average raw-search modal share was 0.453; guard-on modal share 0.875; paired guard override rate 0.469. The discovery winner appeared among raw search actions on 5/8 roots and guarded actions on 3/8. Only 1/8 discovery winners was outside equity-six but inside the union support. On held-out worlds, discovery winner minus modal guarded production root was +0.03125 W/D under max-score (95% cluster bootstrap [-0.15625,+0.21875], 3/8 positive clusters) and 0.000 under depth1-search ([-0.28125,+0.3125], 2/8 positive clusters). The registered gate required >=+0.08 and >=6/8 positive clusters under each continuation; it failed clearly. Spread estimates were also uncertain and opposite (+/-).
+
+**Interpretation.** Root sampling is unstable, and the guard sharply stabilizes choices, but neither the discovery-selected alternate nor union-pool winners showed held-out terminal W/D gain. This is not evidence that sampling noise, the guard, or candidate omission caused Mitsake's competitive losses. Root-choice changes are closed as a strength hypothesis on this evidence; no source/default change. Limitations: eight root clusters, four held-out worlds/root/policy, and only alternatives admitted by the equity/score union. It does not test all legal moves or external competitive strength.
+
+Integrity: all 1,152 candidate/world/continuation traces passed the frozen replay checker; deterministic repeat passed. Independent aggregation reproduced the registered winner selection, all eight held-out cluster deltas, the false advance gate, and every frozen-input/output hash. Runner timing was 1,404.9 s for terminal rollouts. Evidence: `M1309_summary.json`, views, progress, source freeze, preregistration, and protocol amendment 01.

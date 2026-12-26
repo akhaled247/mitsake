@@ -1,0 +1,119 @@
+{
+  "experiment": "M1271",
+  "stage": "integrity_stop_no_strength_inference",
+  "seed_base": 20302787,
+  "seed_clusters": 40,
+  "games_per_arm": 80,
+  "games_completed_per_arm": {
+    "raw": 80,
+    "guarded": 80
+  },
+  "seed_disposition": "INVOKED_RETIRED",
+  "decision_clock_target_and_strict_limit_ms": 2000.0,
+  "outcomes_opened_or_analyzed": false,
+  "arms": {
+    "raw": {
+      "audit_stage": "integrity_failed",
+      "audit_errors": [
+        "decision clock limit/validity failure at game index 11",
+        "decision clock limit/validity failure at game index 15",
+        "decision clock limit/validity failure at game index 22",
+        "decision clock limit/validity failure at game index 37",
+        "decision clock limit/validity failure at game index 76",
+        "turn clock limit/validity failure at game index 11",
+        "turn clock limit/validity failure at game index 15",
+        "turn clock limit/validity failure at game index 22",
+        "turn clock limit/validity failure at game index 37",
+        "turn clock limit/validity failure at game index 76"
+      ],
+      "audit_sha256": "6361ae8dd60ea7dcf16b3355b1c55753113bf2fc4aab39e415077a12c938235e",
+      "telemetry_sha256": "b3319960dbb8582c1bd7c2ce7d0ba833b8ccfe976ee5708e8f07d94fc6319b82",
+      "completed_decision_events": 2055,
+      "decisions_over_limit": [
+        {
+          "game_index": 11,
+          "actor": "macondo-zig-auto",
+          "elapsed_ms": 2000.217
+        },
+        {
+          "game_index": 15,
+          "actor": "macondo-zig-auto",
+          "elapsed_ms": 2000.441
+        },
+        {
+          "game_index": 22,
+          "actor": "macondo-zig-auto",
+          "elapsed_ms": 2000.839
+        },
+        {
+          "game_index": 37,
+          "actor": "macondo-zig-auto",
+          "elapsed_ms": 2000.1
+        },
+        {
+          "game_index": 76,
+          "actor": "macondo-zig-auto",
+          "elapsed_ms": 2007.155
+        }
+      ],
+      "decision_max_ms": 2007.155,
+      "maximum_game_index": 76,
+      "maximum_actor": "macondo-zig-auto"
+    },
+    "guarded": {
+      "audit_stage": "integrity_failed",
+      "audit_errors": [
+        "decision clock limit/validity failure at game index 7",
+        "decision clock limit/validity failure at game index 17",
+        "decision clock limit/validity failure at game index 26",
+        "decision clock limit/validity failure at game index 57",
+        "decision clock limit/validity failure at game index 68",
+        "decision clock limit/validity failure at game index 70",
+        "turn clock limit/validity failure at game index 7",
+        "turn clock limit/validity failure at game index 17",
+        "turn clock limit/validity failure at game index 26",
+        "turn clock limit/validity failure at game index 57",
+        "turn clock limit/validity failure at game index 68",
+        "turn clock limit/validity failure at game index 70"
+      ],
+      "audit_sha256": "07647dc05ba3b57dde8689dcdd5740048eb0c3395000fdbb358e8e7bf0dfabfb",
+      "telemetry_sha256": "20a8db1b4177adaf8d2169a7c24549519609c7224f9e88e626b5787d7d5193e0",
+      "completed_decision_events": 1940,
+      "decisions_over_limit": [
+        {
+          "game_index": 7,
+          "actor": "macondo-zig-auto",
+          "elapsed_ms": 2006.271
+        },
+        {
+          "game_index": 17,
+          "actor": "macondo-zig-auto",
+          "elapsed_ms": 2000.865
+        },
+        {
+          "game_index": 26,
+          "actor": "macondo-zig-auto",
+          "elapsed_ms": 2005.999
+        },
+        {
+          "game_index": 57,
+          "actor": "macondo-zig-auto",
+          "elapsed_ms": 2001.611
+        },
+        {
+          "game_index": 68,
+          "actor": "macondo-zig-auto",
+          "elapsed_ms": 2002.303
+        },
+        {
+          "game_index": 70,
+          "actor": "macondo-zig-auto",
+          "elapsed_ms": 2000.157
+        }
+      ],
+      "decision_max_ms": 2006.271,
+      "maximum_game_index": 7,
+      "maximum_actor": "macondo-zig-auto"
+    }
+  }
+}

@@ -25,6 +25,7 @@ class SearchStats:
     rollout_depth_used: int = 0
     depth2_cap_meter_elapsed_ms: float = 0.0
     root_movegen_interrupted: bool = False
+    immediate_rackout_override: bool = False
     move_stability_rounds: int = 0
     move_stability_leader_changes: int = 0
     move_stability_early_stop: bool = False
@@ -230,6 +231,7 @@ class SearchStats:
             "rollout_depth_used": self.rollout_depth_used,
             "depth2_cap_meter_elapsed_ms": round(self.depth2_cap_meter_elapsed_ms, 3),
             "root_movegen_interrupted": self.root_movegen_interrupted,
+            "immediate_rackout_override": self.immediate_rackout_override,
             "move_stability_rounds": self.move_stability_rounds,
             "move_stability_leader_changes": self.move_stability_leader_changes,
             "move_stability_early_stop": self.move_stability_early_stop,

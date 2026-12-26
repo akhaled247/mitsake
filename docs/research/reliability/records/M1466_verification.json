@@ -1,0 +1,93 @@
+{
+  "schema": "mitsake-verification-record/v1",
+  "experiment_id": "M1466",
+  "revision": "M1466-freeze-c7dafb4aeff2c518705547abb68154e99fd7e7997085ffce3b417c79d9ed6eb2",
+  "risk_tier": 2,
+  "hypothesis": "Common-rack paired trial sampling improves match points vs champion independent sampling on Macondo go auto",
+  "expected_mechanism": "Shared opponent-rack worlds reduce candidate-comparison Monte Carlo variance at equal 6x4 work",
+  "competing_explanations": [
+    "Pairing is strength-neutral",
+    "20-cluster screen noise with CI crossing zero"
+  ],
+  "primary_outcome": "paired cluster match points",
+  "controls": "Unchanged champion defaults; same seeds/clocks/opponent; pair_trial_samples false vs true",
+  "acceptance_criterion": "Screen gate: both audits pass, delta MP>=+0.02, spread delta>0; fresh independent confirmation required before adoption",
+  "stopping_rule": "20 clusters/40 games per arm; no interim outcomes",
+  "budget": "2000ms clocks, 20ms reserve, 4 workers each, 2100ms audit ceiling",
+  "preregistered": true,
+  "verified_after_final_edit": true,
+  "claims": [
+    {
+      "text": "M1466 paired preflight changed 12/60 actions with deterministic repeats 60/60 and no >2000ms candidate call.",
+      "level": "Unit-tested",
+      "evidence": {
+        "command": "m1466_pair_trial_preflight.py",
+        "artifact": "ai-vault-scrabble/AI_Vault/experiments/M1466_development_preflight.json",
+        "result": "12/60 changes; repeats 60/60; candidate mean/p95/max 77.45/169.01/241.98ms zero >2000ms",
+        "revision": "M1466-freeze-c7dafb4aeff2c518705547abb68154e99fd7e7997085ffce3b417c79d9ed6eb2",
+        "exit_code": 0
+      }
+    },
+    {
+      "text": "Both M1466 arms passed blind audits and source freeze verify with only pair_trial_samples differing.",
+      "level": "Independently verified",
+      "evidence": {
+        "command": "m1466_panel_tools.py verify; audit main control/candidate 20304106 20",
+        "artifact": "ai-vault-scrabble/AI_Vault/experiments/M1466_main_control_audit.json; M1466_main_candidate_audit.json",
+        "result": "freeze verified; both 40-game audits integrity_pass; zero >2100ms",
+        "revision": "M1466-freeze-c7dafb4aeff2c518705547abb68154e99fd7e7997085ffce3b417c79d9ed6eb2",
+        "exit_code": 0
+      }
+    },
+    {
+      "text": "M1466 screen passed gate; candidate 21-1-18 vs control 17-0-23; delta MP +0.1125 CI [-0.0625,+0.3000], spread +21.700; no adoption.",
+      "level": "Inconclusive",
+      "evidence": {
+        "command": "m1466_panel_tools.py analyze",
+        "artifact": "ai-vault-scrabble/AI_Vault/experiments/M1466_summary.json; M1466_results.md",
+        "result": "advance_screen=true; adoption_authorized=false; CI crosses zero; confirmation required",
+        "revision": "M1466-freeze-c7dafb4aeff2c518705547abb68154e99fd7e7997085ffce3b417c79d9ed6eb2",
+        "exit_code": 0
+      }
+    }
+  ],
+  "requirements_matrix": "docs/research/reliability/matrices/M1466.json",
+  "test_discrimination": [
+    {
+      "id": "TD1",
+      "incorrect_implementation": "Enable pairing in both arms or fail to pass flag to candidate",
+      "mutant_or_defect_application": "Audit metadata asserts search_pair_trial_samples false control / true candidate; verified in both 40-game panels",
+      "observed_failure": "Would fail audit; observed both audits integrity_pass",
+      "reproduced": true
+    }
+  ],
+  "diff_audit": {
+    "base": "6b583c5d",
+    "unjustified_changes": [],
+    "justification_file": null
+  },
+  "regression_test_changes": [],
+  "review": {
+    "type": "fresh_context",
+    "packet": "M1466 prereg/preflight/audit/summary; M1282/M1283 prior decision-level pairing diagnostics",
+    "findings": [
+      "Pairing produced positive screen point estimate with CI crossing zero; screen gate passed and no adoption follows."
+    ],
+    "reproduced_findings": []
+  },
+  "statistical": {
+    "primary_metric": "paired cluster match points",
+    "effect_size": 0.1125,
+    "ci_low": -0.0625,
+    "ci_high": 0.3,
+    "independent_validation_seeds": "20304106-20304125",
+    "preregistered": true,
+    "stopping_rule": "fixed 20 clusters / 40 games per arm",
+    "outcome": "inconclusive",
+    "confirmatory_validation": false
+  },
+  "raw_results_artifact": "ai-vault-scrabble/AI_Vault/experiments/M1466_summary.json",
+  "outcome": "inconclusive",
+  "implementation_accepted": true,
+  "experiment_accepted": false
+}

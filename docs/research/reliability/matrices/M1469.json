@@ -1,0 +1,78 @@
+{
+  "schema": "mitsake-requirements-to-test-matrix/v1",
+  "experiment_id": "M1469",
+  "revision": "M1469-freeze-7a81b1f5a5bdf07a51f349f551feb23b088f13acbd488caaccfc6541e2124fbc",
+  "risk_tier": 2,
+  "spec_reference": "ai-vault-scrabble/AI_Vault/experiments/M1469_focused_depth2_macondo_screen_preregistration.md",
+  "requirements": [
+    {
+      "id": "R1",
+      "requirement": "Focused depth-2 candidate differs from champion only by search allocation (3 candidates x 8 trials depth2, 1800ms cap) and defaults remain unchanged.",
+      "expected_behavior": "Control panel 6x4 depth1 cap2500; candidate 3x8 depth2 cap1800; both legacy utility/max_score reply/paired sampling off/canonical off.",
+      "invariant": "Only search allocation/horizon changes.",
+      "failure_mode": "Wrong arm config or default leak.",
+      "implementation_location": "mitsake/scripts/m1469_panel_tools.py; mitsake/scripts/ex043_macondo_panel.py",
+      "test_or_verification": "m1469_panel_tools.py verify; audit main control/candidate 20304249 20; M1469_development_preflight.json",
+      "expected_result": "freeze verified; both audits integrity_pass; clocks Search max 1671.273/1788.195ms zero >2000; Macondo max 2005.249/2003.407ms; preflight 12/60 changes.",
+      "acceptance_criterion": "All audits pass and frozen source verified.",
+      "error_and_boundary_cases": [
+        "wrong depth/candidates/trials",
+        "clock >2100ms",
+        "freeze mismatch"
+      ],
+      "certification": {
+        "command": "m1469_panel_tools.py check-ledger/freeze/verify/audit/analyze/consume-main; m1469_focused_depth2_preflight.py",
+        "artifact": "ai-vault-scrabble/AI_Vault/experiments/M1469_results.md; M1469_summary.json; M1469_development_preflight.json; audits; source freeze",
+        "result": "preflight 12/60 action changes, candidate max 691.5ms zero >2000ms, repeats 60/60; both 40-game audits integrity_pass; freeze verified; screen gate false; seeds CONSUMED",
+        "revision": "M1469-freeze-7a81b1f5a5bdf07a51f349f551feb23b088f13acbd488caaccfc6541e2124fbc",
+        "exit_code": 0,
+        "status": "certified"
+      }
+    },
+    {
+      "id": "R2",
+      "requirement": "Fresh-seed screen evaluated with preregistered gate and no adoption/default change.",
+      "expected_behavior": "20 clusters/40 games per arm; gate delta MP>=+0.02 and spread>0; report CIs, clocks, action differences.",
+      "invariant": "No post-result criterion change or retune.",
+      "failure_mode": "Post-hoc gate change or premature adoption.",
+      "implementation_location": "m1469_panel_tools.py analyze; M1469_focused_depth2_macondo_screen_preregistration.md",
+      "test_or_verification": "M1469_summary.json; M1469_results.md",
+      "expected_result": "control 16-1-23 vs candidate 13-0-27; delta MP -0.0875 CI [-0.25,+0.075]; spread -18.850 CI [-58.975,+18.675]; advance_screen=false.",
+      "acceptance_criterion": "Summary integrity PASS_BEFORE_OUTCOME_ANALYSIS; gate false.",
+      "error_and_boundary_cases": [
+        "negative screen",
+        "CI crossing zero"
+      ],
+      "certification": {
+        "command": "m1469_panel_tools.py check-ledger/freeze/verify/audit/analyze/consume-main; m1469_focused_depth2_preflight.py",
+        "artifact": "ai-vault-scrabble/AI_Vault/experiments/M1469_results.md; M1469_summary.json; M1469_development_preflight.json; audits; source freeze",
+        "result": "preflight 12/60 action changes, candidate max 691.5ms zero >2000ms, repeats 60/60; both 40-game audits integrity_pass; freeze verified; screen gate false; seeds CONSUMED",
+        "revision": "M1469-freeze-7a81b1f5a5bdf07a51f349f551feb23b088f13acbd488caaccfc6541e2124fbc",
+        "exit_code": 0,
+        "status": "certified"
+      }
+    },
+    {
+      "id": "R3",
+      "requirement": "Seed lifecycle and audit inputs preserved.",
+      "expected_behavior": "Main block 20304249-20304268 CONSUMED after both arms/audits/summary; smoke 20304269 retired.",
+      "invariant": "No seed reuse; audited inputs hash-verified.",
+      "failure_mode": "Seed status inconsistency or reused seeds.",
+      "implementation_location": "docs/plan/benchmark-seeds.md; m1469_panel_tools.py",
+      "test_or_verification": "ledger rows; consume-main; audits",
+      "expected_result": "main CONSUMED; smoke INVOKED_RETIRED.",
+      "acceptance_criterion": "Ledger and audits verified.",
+      "error_and_boundary_cases": [
+        "failed arm stays INVOKED_RETIRED"
+      ],
+      "certification": {
+        "command": "m1469_panel_tools.py check-ledger/freeze/verify/audit/analyze/consume-main; m1469_focused_depth2_preflight.py",
+        "artifact": "ai-vault-scrabble/AI_Vault/experiments/M1469_results.md; M1469_summary.json; M1469_development_preflight.json; audits; source freeze",
+        "result": "preflight 12/60 action changes, candidate max 691.5ms zero >2000ms, repeats 60/60; both 40-game audits integrity_pass; freeze verified; screen gate false; seeds CONSUMED",
+        "revision": "M1469-freeze-7a81b1f5a5bdf07a51f349f551feb23b088f13acbd488caaccfc6541e2124fbc",
+        "exit_code": 0,
+        "status": "certified"
+      }
+    }
+  ]
+}

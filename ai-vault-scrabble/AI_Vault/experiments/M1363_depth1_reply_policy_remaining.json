@@ -1,0 +1,61 @@
+{
+  "experiment": "M1363",
+  "prereg_sha256": "1aa23355b446441fb8353d793da6fbeb8e7dd0d4c5450471bf2c294259eb5b35",
+  "runner_sha256": "52a46fe2b6f9b6e6d351d7bff5e8a691708178c3fc272229a5ab8e003c62c462",
+  "git_head": "b831f12993491d309d04e9a0c594275bc1a8a397",
+  "intended_seeds": [
+    13630104,
+    13630105,
+    13630106,
+    13630107,
+    13630108,
+    13630109,
+    13630110,
+    13630111,
+    13630112,
+    13630113,
+    13630114,
+    13630115,
+    13630116,
+    13630117,
+    13630118,
+    13630119,
+    13630120,
+    13630121,
+    13630122
+  ],
+  "roots": [
+    {
+      "seed": 13630104,
+      "ply": 12,
+      "bag": 38,
+      "board_tiles": 48,
+      "arms": [
+        {
+          "arm": "control",
+          "reply_eval": "max_score",
+          "route": "native",
+          "action": "O1 MENTION 30",
+          "legal": true,
+          "wall_ms": 131.4182998612523,
+          "simulations": 24,
+          "native_search_call_ms": 130.83859998732805
+        },
+        {
+          "arm": "t6",
+          "reply_eval": "equity_softmax_simming_stream",
+          "route": "python-reference",
+          "action": "O1 MENTION 30",
+          "legal": true,
+          "wall_ms": 8408.659599954262,
+          "simulations": 24,
+          "native_search_call_ms": 0.0
+        }
+      ],
+      "action_changed": false
+    }
+  ],
+  "stage": "OUTCOME_BLIND_ACTION_SCREEN",
+  "screen_complete": false,
+  "changed": 0
+}

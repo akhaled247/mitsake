@@ -1,0 +1,93 @@
+{
+  "schema": "mitsake-verification-record/v1",
+  "experiment_id": "M1471",
+  "revision": "M1471-freeze-ffc84b5da1ff47f2188e7b2bf3600561d06360158167174b209355752ee774da",
+  "risk_tier": 2,
+  "hypothesis": "Full depth-2 6x4 spread search improves match points vs champion depth-1 6x4 on Macondo go auto",
+  "expected_mechanism": "Two-ply rollout horizon gives more accurate move value than one-ply legacy rollout",
+  "competing_explanations": [
+    "Deeper model is misaligned with Macondo outcomes",
+    "Development proxy positive signal was noise"
+  ],
+  "primary_outcome": "paired cluster match points",
+  "controls": "Unchanged champion defaults; same seeds/clocks/opponent",
+  "acceptance_criterion": "Screen gate: both audits pass, delta MP>=+0.02, spread delta>0; confirmation before adoption",
+  "stopping_rule": "20 clusters/40 games per arm; no interim outcomes",
+  "budget": "2000ms clocks, 20ms reserve, 4 workers each, 2100ms audit ceiling",
+  "preregistered": true,
+  "verified_after_final_edit": true,
+  "claims": [
+    {
+      "text": "M1471 preflight changed 12/60 actions with candidate max 827.0ms zero >2000ms.",
+      "level": "Unit-tested",
+      "evidence": {
+        "command": "m1471_depth2_preflight.py",
+        "artifact": "ai-vault-scrabble/AI_Vault/experiments/M1471_development_preflight.json",
+        "result": "12/60 changes; candidate mean/p95/max 249.6/517.9/827.0ms zero >2000ms",
+        "revision": "M1471-freeze-ffc84b5da1ff47f2188e7b2bf3600561d06360158167174b209355752ee774da",
+        "exit_code": 0
+      }
+    },
+    {
+      "text": "Both M1471 arms passed blind audits and source freeze verification.",
+      "level": "Independently verified",
+      "evidence": {
+        "command": "m1471_panel_tools.py verify; audit main control/candidate 20304270 20",
+        "artifact": "ai-vault-scrabble/AI_Vault/experiments/M1471_main_control_audit.json; M1471_main_candidate_audit.json",
+        "result": "freeze verified; both 40-game audits integrity_pass; zero >2100ms",
+        "revision": "M1471-freeze-ffc84b5da1ff47f2188e7b2bf3600561d06360158167174b209355752ee774da",
+        "exit_code": 0
+      }
+    },
+    {
+      "text": "M1471 screen failed; candidate 16-0-24 vs control 18-0-22; delta MP -0.05 CI [-0.175,0.1], spread -15.575; no default change.",
+      "level": "Inconclusive",
+      "evidence": {
+        "command": "m1471_panel_tools.py analyze",
+        "artifact": "ai-vault-scrabble/AI_Vault/experiments/M1471_summary.json; M1471_results.md",
+        "result": "advance_screen=false; adoption_authorized=false; seeds consumed",
+        "revision": "M1471-freeze-ffc84b5da1ff47f2188e7b2bf3600561d06360158167174b209355752ee774da",
+        "exit_code": 0
+      }
+    }
+  ],
+  "requirements_matrix": "docs/research/reliability/matrices/M1471.json",
+  "test_discrimination": [
+    {
+      "id": "TD1",
+      "incorrect_implementation": "Enable depth2 in both arms or wrong caps",
+      "mutant_or_defect_application": "Audit metadata asserts depth1/2500 control vs depth2/1800 candidate with same candidates/trials",
+      "observed_failure": "Would fail audit; both audits integrity_pass",
+      "reproduced": true
+    }
+  ],
+  "diff_audit": {
+    "base": "6b583c5d",
+    "unjustified_changes": [],
+    "justification_file": null
+  },
+  "regression_test_changes": [],
+  "review": {
+    "type": "fresh_context",
+    "packet": "M1471 prereg/preflight/audits; M1382/M1383/M1295/M1469 prior depth2 evidence",
+    "findings": [
+      "Full depth2 failed screen; depth2 family closed."
+    ],
+    "reproduced_findings": []
+  },
+  "statistical": {
+    "primary_metric": "paired cluster match points",
+    "effect_size": -0.05,
+    "ci_low": -0.175,
+    "ci_high": 0.1,
+    "independent_validation_seeds": "20304270-20304289",
+    "preregistered": true,
+    "stopping_rule": "fixed 20 clusters / 40 games per arm",
+    "outcome": "rejected",
+    "confirmatory_validation": false
+  },
+  "raw_results_artifact": "ai-vault-scrabble/AI_Vault/experiments/M1471_summary.json",
+  "outcome": "rejected",
+  "implementation_accepted": true,
+  "experiment_accepted": false
+}

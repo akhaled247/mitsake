@@ -1,0 +1,48 @@
+﻿{
+    "experiment":  "M1373",
+    "stage":  "PRE_SMOKE_FROZEN",
+    "preregistration":  "ai-vault-scrabble/AI_Vault/experiments/M1373_outcome_spatial_replication_preregistration.md",
+    "source_sha256":  {
+                          "ai-vault-scrabble/AI_Vault/experiments/M1373_outcome_spatial_replication_preregistration.md":  "dd668a783008d466688eb64045046e53c43ea32ddd2d9c774b1c2a90be244a92",
+                          "mitsake/scripts/m1243_generate_spatial_selfplay.py":  "ee8808f2196288b822198a57d6f480f72c5ab007b2a94451eb39f081a80a62a1",
+                          "mitsake/scripts/m1122_leaf_selfplay.py":  "afaacf3b66dfb49aca99249e5813e50610fd6080bd15b79815c97d78581eb886",
+                          "mitsake/scrabble_engine/agents.py":  "09663db02c1bb408226ed5502db0aeef2d95cdbaeed38f4a8c556e349e7e98b6",
+                          "mitsake/scrabble_engine/native_bridge.py":  "e98f8443ac5bb9d2202348e519c2f3828485b6556b27d21c3556239c68b95101",
+                          "mitsake/scrabble_engine/board.py":  "418dbf7b346bc37321d3b7d883c233fb1f8f5961874b16e3bc5844b625630d5b",
+                          "mitsake/scrabble_engine/tiles.py":  "84e67115f418dc058b718207ab5c11ba550745a053bf5b90450b6c75e0166c36",
+                          "mitsake/lexicons/nwl23.txt":  "fe303b9bee29cfe56415913e8c16bdc7c457631297bb1b74d242b16461dd540b",
+                          "mitsake/.venv/Lib/site-packages/scrabble_native/scrabble_native.cp315-win_amd64.pyd":  "8c7a5017bd9ff6828d73cd1536e7b6715fcce71096e91f88f43a8f3b4adc2c34",
+                          "training/m1243_spatial_value.py":  "2d1bc2c2711bcd81b468a7c0d45721ac80e703d0d079f43669fdccfb49e8a35a",
+                          "training/m1373_spatial_outcome.py":  "326a8498020a6eaa69915990bf8c700eb7ea7e41fe3d1e2179d0b5b259eb0395",
+                          "training/m1373_evaluate.py":  "8d49e536312179bcfd70f272d022d64b9025f81d5a75a3bfc800499d53086b0d",
+                          "training/test_m1373_spatial_outcome.py":  "a7838d63e8d7f37bf86fb06525692563aa09f8a1a65da863fbdb2d9cd206335c",
+                          "training/m1373_validate_smoke.py":  "46b0013e57d59ef7439c791f6c3c42d086b440af288a9a0add684a26f64ee121",
+                          "ai-vault-scrabble/AI_Vault/experiments/M1373_run.ps1":  "e0d2ff3e097ea965681e251a46094b68a40e966b866a2c839d8a7d38f7995a13"
+                      },
+    "seed_blocks":  {
+                        "smoke":  [
+                                      137399999,
+                                      137399999
+                                  ],
+                        "train":  [
+                                      137310000,
+                                      137317999
+                                  ],
+                        "validation":  [
+                                           137320000,
+                                           137320999
+                                       ],
+                        "heldout":  [
+                                        137330000,
+                                        137330999
+                                    ]
+                    },
+    "runtime":  {
+                    "python":  "3.15.2",
+                    "torch":  "2.14.0+cpu",
+                    "device":  "cpu",
+                    "torch_threads":  4,
+                    "logical_processors":  16
+                },
+    "m1372_live_policy":  "No M1373 self-play/training started until M1372 closes and its audit completes."
+}

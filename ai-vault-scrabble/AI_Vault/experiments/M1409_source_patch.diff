@@ -1,0 +1,71 @@
+﻿diff --git a/mitsake/scrabble_engine/native_bridge.py b/mitsake/scrabble_engine/native_bridge.py
+--- a/mitsake/scrabble_engine/native_bridge.py
++++ b/mitsake/scrabble_engine/native_bridge.py
+@@
+-    max_rack_tiles: int = 10,
++    max_rack_tiles: int = 10, root_order: int = 2,
+@@
+             root_player,
+             max_rack_tiles,
++            int(root_order),
+
+diff --git a/mitsake/scrabble_native/src/endgame.rs b/mitsake/scrabble_native/src/endgame.rs
+--- a/mitsake/scrabble_native/src/endgame.rs
++++ b/mitsake/scrabble_native/src/endgame.rs
+@@
+ pub fn solve_outcome_bounded(
+@@
+     max_rack_tiles: usize,
+     budget: Duration,
++) -> Result<(EndgameOutcomeSolveResult, bool, f64), String> {
++    solve_outcome_bounded_ordered(
++        snap, root_player, lex_generation, trie, max_rack_tiles, budget, 2,
++    )
++}
++
++/// Bounded W/D/L solving with an opt-in root ordering mode; all legal roots remain searched.
++pub fn solve_outcome_bounded_ordered(
++    snap: &GameSnapshot,
++    root_player: usize,
++    lex_generation: u64,
++    trie: &Trie,
++    max_rack_tiles: usize,
++    budget: Duration,
++    root_order: u8,
+ ) -> Result<(EndgameOutcomeSolveResult, bool, f64), String> {
+     let started = Instant::now();
+     let deadline = started + budget;
++    if root_order > 3 {
++        return Err("outcome root order must be in 0..=3".to_string());
++    }
+@@
+-    order_root_actions(&mut actions, true, snap.racks[root_player].len(), 2);
++    order_root_actions(&mut actions, true, snap.racks[root_player].len(), root_order);
+@@
+-        prove_outcome_value_bounded, solve_outcome_bounded, solve_outcome_dfpn_bounded,
++        prove_outcome_value_bounded, solve_outcome_bounded, solve_outcome_bounded_ordered,
++        solve_outcome_dfpn_bounded,
+@@
+         assert_eq!(result.category, Some(expected));
++        let (score_ordered, score_complete, _) = solve_outcome_bounded_ordered(
++            &state, state.turn, 91, &trie, 10, Duration::from_secs(2), 1,
++        ).unwrap();
++        assert!(score_complete);
++        assert_eq!(score_ordered.category, Some(expected));
+
+diff --git a/mitsake/scrabble_native/src/lib.rs b/mitsake/scrabble_native/src/lib.rs
+--- a/mitsake/scrabble_native/src/lib.rs
++++ b/mitsake/scrabble_native/src/lib.rs
+@@
+     max_rack_tiles = 10,
++    root_order = 2,
+@@
+     max_rack_tiles: usize,
++    root_order: u8,
+@@
+-    let (result, complete, elapsed_ms) = endgame::solve_outcome_bounded(
++    let (result, complete, elapsed_ms) = endgame::solve_outcome_bounded_ordered(
+@@
+         std::time::Duration::from_millis(time_budget_ms),
++        root_order,
+*** End Patch

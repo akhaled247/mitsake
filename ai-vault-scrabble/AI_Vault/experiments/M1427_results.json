@@ -1,0 +1,489 @@
+{
+  "experiment": "M1427",
+  "source_experiment": "M1372",
+  "source_stage": "ANALYZED_AFTER_BLIND_AUDIT",
+  "audit_integrity_errors": 0,
+  "audit_strength_inference_permitted": false,
+  "analysis_scope": "retrospective outcome-stratified public/action-only diagnostic; no strength inference",
+  "input_sha256": {
+    "panel": "58600333ca671789e6b49cae0861cd548465baa25f890f433342efc05dd48f20",
+    "turns": "c181dbfd736458bf6eb6cf67ebbd384f90fc161390d9f15104685cb9e1de101c"
+  },
+  "groups": {
+    "all": {
+      "games": 462,
+      "wins_draws_losses": {
+        "wins": 228,
+        "draws": 0,
+        "losses": 234
+      },
+      "mean_spread_a": 14.25108225108225,
+      "end_reasons": {
+        "playout": 450,
+        "six_zeros": 12
+      },
+      "search_decisions": 5686,
+      "action_counts": {
+        "play": 5621,
+        "pass": 64,
+        "exchange": 1
+      },
+      "bingo_word_moves": 1148,
+      "mean_game_search_ms": 933.8997383158477,
+      "phase": {
+        "bag_gt_14": {
+          "decisions": 3977,
+          "actions": {
+            "play": 3976,
+            "exchange": 1
+          },
+          "bingo_word_moves": 963,
+          "bingo_rate": 0.2421423183303998,
+          "mean_score": 37.71988936384209,
+          "mean_decision_ms": 76.56254855375423,
+          "simulations_positive": 3976
+        },
+        "bag_1_to_14": {
+          "decisions": 924,
+          "actions": {
+            "play": 924
+          },
+          "bingo_word_moves": 144,
+          "bingo_rate": 0.15584415584415584,
+          "mean_score": 33.23809523809524,
+          "mean_decision_ms": 61.95905141318741,
+          "simulations_positive": 924
+        },
+        "bag_zero": {
+          "decisions": 785,
+          "actions": {
+            "play": 721,
+            "pass": 64
+          },
+          "bingo_word_moves": 41,
+          "bingo_rate": 0.05222929936305733,
+          "mean_score": 19.90828025477707,
+          "mean_decision_ms": 88.81816560236418,
+          "simulations_positive": 511
+        }
+      },
+      "last_bagless": {
+        "games": 433,
+        "search_turns_at_bag_zero_distribution": {
+          "1": 213,
+          "2": 141,
+          "5": 13,
+          "3": 51,
+          "6": 6,
+          "4": 9
+        },
+        "pre_turn_score_margin_lead_tie_trail": {
+          "lead": 223,
+          "tie": 1,
+          "trail": 209
+        },
+        "median_pre_turn_margin": 7.0,
+        "median_final_minus_pre_turn_margin": 7.0,
+        "mean_final_minus_pre_turn_margin": 13.401847575057737
+      },
+      "exact_endgame": {
+        "solves_total": 227,
+        "games_with_solve": 195,
+        "nodes_total": 430416
+      }
+    },
+    "losses": {
+      "games": 234,
+      "wins_draws_losses": {
+        "wins": 0,
+        "draws": 0,
+        "losses": 234
+      },
+      "mean_spread_a": -71.12393162393163,
+      "end_reasons": {
+        "playout": 234
+      },
+      "search_decisions": 2809,
+      "action_counts": {
+        "play": 2803,
+        "pass": 5,
+        "exchange": 1
+      },
+      "bingo_word_moves": 458,
+      "mean_game_search_ms": 931.6843850518235,
+      "phase": {
+        "bag_gt_14": {
+          "decisions": 2001,
+          "actions": {
+            "play": 2000,
+            "exchange": 1
+          },
+          "bingo_word_moves": 391,
+          "bingo_rate": 0.19540229885057472,
+          "mean_score": 34.26036981509245,
+          "mean_decision_ms": 76.3732799598114,
+          "simulations_positive": 2000
+        },
+        "bag_1_to_14": {
+          "decisions": 466,
+          "actions": {
+            "play": 466
+          },
+          "bingo_word_moves": 54,
+          "bingo_rate": 0.11587982832618025,
+          "mean_score": 29.783261802575108,
+          "mean_decision_ms": 70.09047382489214,
+          "simulations_positive": 466
+        },
+        "bag_zero": {
+          "decisions": 342,
+          "actions": {
+            "play": 337,
+            "pass": 5
+          },
+          "bingo_word_moves": 13,
+          "bingo_rate": 0.038011695906432746,
+          "mean_score": 19.748538011695906,
+          "mean_decision_ms": 95.11418742732259,
+          "simulations_positive": 246
+        }
+      },
+      "last_bagless": {
+        "games": 211,
+        "search_turns_at_bag_zero_distribution": {
+          "1": 109,
+          "2": 78,
+          "3": 20,
+          "4": 3,
+          "5": 1
+        },
+        "pre_turn_score_margin_lead_tie_trail": {
+          "lead": 107,
+          "tie": 1,
+          "trail": 103
+        },
+        "median_pre_turn_margin": 6.0,
+        "median_final_minus_pre_turn_margin": -25.0,
+        "mean_final_minus_pre_turn_margin": -79.23696682464455
+      },
+      "exact_endgame": {
+        "solves_total": 91,
+        "games_with_solve": 83,
+        "nodes_total": 192261
+      }
+    },
+    "losses_1_20": {
+      "games": 41,
+      "wins_draws_losses": {
+        "wins": 0,
+        "draws": 0,
+        "losses": 41
+      },
+      "mean_spread_a": -10.878048780487806,
+      "end_reasons": {
+        "playout": 41
+      },
+      "search_decisions": 495,
+      "action_counts": {
+        "play": 493,
+        "pass": 2
+      },
+      "bingo_word_moves": 96,
+      "mean_game_search_ms": 990.2040170641934,
+      "phase": {
+        "bag_gt_14": {
+          "decisions": 347,
+          "actions": {
+            "play": 347
+          },
+          "bingo_word_moves": 89,
+          "bingo_rate": 0.2564841498559078,
+          "mean_score": 38.32276657060519,
+          "mean_decision_ms": 75.21541844395873,
+          "simulations_positive": 347
+        },
+        "bag_1_to_14": {
+          "decisions": 84,
+          "actions": {
+            "play": 84
+          },
+          "bingo_word_moves": 6,
+          "bingo_rate": 0.07142857142857142,
+          "mean_score": 29.095238095238095,
+          "mean_decision_ms": 73.58189880670537,
+          "simulations_positive": 84
+        },
+        "bag_zero": {
+          "decisions": 64,
+          "actions": {
+            "play": 62,
+            "pass": 2
+          },
+          "bingo_word_moves": 1,
+          "bingo_rate": 0.015625,
+          "mean_score": 20.4375,
+          "mean_decision_ms": 129.9646093721094,
+          "simulations_positive": 44
+        }
+      },
+      "last_bagless": {
+        "games": 36,
+        "search_turns_at_bag_zero_distribution": {
+          "1": 16,
+          "2": 14,
+          "3": 5,
+          "5": 1
+        },
+        "pre_turn_score_margin_lead_tie_trail": {
+          "lead": 15,
+          "tie": 0,
+          "trail": 21
+        },
+        "median_pre_turn_margin": -11.5,
+        "median_final_minus_pre_turn_margin": 0.0,
+        "mean_final_minus_pre_turn_margin": -6.333333333333333
+      },
+      "exact_endgame": {
+        "solves_total": 18,
+        "games_with_solve": 14,
+        "nodes_total": 60382
+      }
+    },
+    "losses_21_50": {
+      "games": 70,
+      "wins_draws_losses": {
+        "wins": 0,
+        "draws": 0,
+        "losses": 70
+      },
+      "mean_spread_a": -36.68571428571428,
+      "end_reasons": {
+        "playout": 70
+      },
+      "search_decisions": 855,
+      "action_counts": {
+        "play": 853,
+        "pass": 2
+      },
+      "bingo_word_moves": 154,
+      "mean_game_search_ms": 887.6456157736746,
+      "phase": {
+        "bag_gt_14": {
+          "decisions": 602,
+          "actions": {
+            "play": 602
+          },
+          "bingo_word_moves": 124,
+          "bingo_rate": 0.2059800664451827,
+          "mean_score": 34.75747508305648,
+          "mean_decision_ms": 75.04007226301735,
+          "simulations_positive": 602
+        },
+        "bag_1_to_14": {
+          "decisions": 142,
+          "actions": {
+            "play": 142
+          },
+          "bingo_word_moves": 24,
+          "bingo_rate": 0.16901408450704225,
+          "mean_score": 30.323943661971832,
+          "mean_decision_ms": 68.61881198505806,
+          "simulations_positive": 142
+        },
+        "bag_zero": {
+          "decisions": 111,
+          "actions": {
+            "play": 109,
+            "pass": 2
+          },
+          "bingo_word_moves": 6,
+          "bingo_rate": 0.05405405405405406,
+          "mean_score": 19.55855855855856,
+          "mean_decision_ms": 65.01980450398683,
+          "simulations_positive": 80
+        }
+      },
+      "last_bagless": {
+        "games": 65,
+        "search_turns_at_bag_zero_distribution": {
+          "2": 23,
+          "1": 31,
+          "3": 10,
+          "4": 1
+        },
+        "pre_turn_score_margin_lead_tie_trail": {
+          "lead": 29,
+          "tie": 1,
+          "trail": 35
+        },
+        "median_pre_turn_margin": -20.0,
+        "median_final_minus_pre_turn_margin": -20.0,
+        "mean_final_minus_pre_turn_margin": -33.12307692307692
+      },
+      "exact_endgame": {
+        "solves_total": 30,
+        "games_with_solve": 28,
+        "nodes_total": 34013
+      }
+    },
+    "losses_over_50": {
+      "games": 123,
+      "wins_draws_losses": {
+        "wins": 0,
+        "draws": 0,
+        "losses": 123
+      },
+      "mean_spread_a": -110.8048780487805,
+      "end_reasons": {
+        "playout": 123
+      },
+      "search_decisions": 1459,
+      "action_counts": {
+        "play": 1457,
+        "pass": 1,
+        "exchange": 1
+      },
+      "bingo_word_moves": 208,
+      "mean_game_search_ms": 937.2405552710369,
+      "phase": {
+        "bag_gt_14": {
+          "decisions": 1052,
+          "actions": {
+            "play": 1051,
+            "exchange": 1
+          },
+          "bingo_word_moves": 178,
+          "bingo_rate": 0.16920152091254753,
+          "mean_score": 32.63593155893536,
+          "mean_decision_ms": 77.51811739276854,
+          "simulations_positive": 1051
+        },
+        "bag_1_to_14": {
+          "decisions": 240,
+          "actions": {
+            "play": 240
+          },
+          "bingo_word_moves": 24,
+          "bingo_rate": 0.1,
+          "mean_score": 29.704166666666666,
+          "mean_decision_ms": 69.7392083364927,
+          "simulations_positive": 240
+        },
+        "bag_zero": {
+          "decisions": 167,
+          "actions": {
+            "play": 166,
+            "pass": 1
+          },
+          "bingo_word_moves": 6,
+          "bingo_rate": 0.03592814371257485,
+          "mean_score": 19.610778443113773,
+          "mean_decision_ms": 101.76119042147776,
+          "simulations_positive": 122
+        }
+      },
+      "last_bagless": {
+        "games": 110,
+        "search_turns_at_bag_zero_distribution": {
+          "1": 62,
+          "2": 41,
+          "3": 5,
+          "4": 2
+        },
+        "pre_turn_score_margin_lead_tie_trail": {
+          "lead": 63,
+          "tie": 0,
+          "trail": 47
+        },
+        "median_pre_turn_margin": 72.5,
+        "median_final_minus_pre_turn_margin": -143.5,
+        "mean_final_minus_pre_turn_margin": -130.34545454545454
+      },
+      "exact_endgame": {
+        "solves_total": 43,
+        "games_with_solve": 41,
+        "nodes_total": 97866
+      }
+    },
+    "wins": {
+      "games": 228,
+      "wins_draws_losses": {
+        "wins": 228,
+        "draws": 0,
+        "losses": 0
+      },
+      "mean_spread_a": 101.87280701754386,
+      "end_reasons": {
+        "playout": 216,
+        "six_zeros": 12
+      },
+      "search_decisions": 2877,
+      "action_counts": {
+        "play": 2818,
+        "pass": 59
+      },
+      "bingo_word_moves": 690,
+      "mean_game_search_ms": 936.1733903499778,
+      "phase": {
+        "bag_gt_14": {
+          "decisions": 1976,
+          "actions": {
+            "play": 1976
+          },
+          "bingo_word_moves": 572,
+          "bingo_rate": 0.2894736842105263,
+          "mean_score": 41.22317813765182,
+          "mean_decision_ms": 76.75421174023175,
+          "simulations_positive": 1976
+        },
+        "bag_1_to_14": {
+          "decisions": 458,
+          "actions": {
+            "play": 458
+          },
+          "bingo_word_moves": 90,
+          "bingo_rate": 0.1965065502183406,
+          "mean_score": 36.7532751091703,
+          "mean_decision_ms": 53.685595422238926,
+          "simulations_positive": 458
+        },
+        "bag_zero": {
+          "decisions": 443,
+          "actions": {
+            "play": 384,
+            "pass": 59
+          },
+          "bingo_word_moves": 28,
+          "bingo_rate": 0.06320541760722348,
+          "mean_score": 20.03160270880361,
+          "mean_decision_ms": 83.95757990454074,
+          "simulations_positive": 265
+        }
+      },
+      "last_bagless": {
+        "games": 222,
+        "search_turns_at_bag_zero_distribution": {
+          "1": 104,
+          "2": 63,
+          "5": 12,
+          "3": 31,
+          "6": 6,
+          "4": 6
+        },
+        "pre_turn_score_margin_lead_tie_trail": {
+          "lead": 116,
+          "tie": 0,
+          "trail": 106
+        },
+        "median_pre_turn_margin": 10.0,
+        "median_final_minus_pre_turn_margin": 31.5,
+        "mean_final_minus_pre_turn_margin": 101.45045045045045
+      },
+      "exact_endgame": {
+        "solves_total": 136,
+        "games_with_solve": 112,
+        "nodes_total": 238155
+      }
+    }
+  }
+}

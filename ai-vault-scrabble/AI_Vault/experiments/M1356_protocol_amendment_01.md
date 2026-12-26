@@ -1,0 +1,3 @@
+﻿# M1356 amendment 01 — isolated mechanism smoke
+
+Before holdout seed collection, run an isolated activation and API smoke on the first max-score self-play public root from seeds 13560001–13560008 that has an admissible replacement under the frozen M1356 support algorithm. These seeds are smoke-only and excluded from the 13560201–13560224 holdout. Run baseline and diverse fixed-root supports once with identical width and 8 trials, confirming the native fixed-root API accepts both legal supports and reports the expected support IDs/width. Record clock/call counters but inspect no terminal or opponent outcome. If no activation root exists or either support call is illegal, stop before holdout.

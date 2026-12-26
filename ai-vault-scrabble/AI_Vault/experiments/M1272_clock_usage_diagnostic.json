@@ -1,0 +1,70 @@
+{
+  "experiment": "M1272",
+  "analysis": "descriptive per-decision clock utilization after both registered audits passed",
+  "strict_strength_claim": false,
+  "per_decision_requested_ms": 2000.0,
+  "audited_wall_limit_ms": 2050.0,
+  "quantile_method": "sorted values at floor((n-1)*p)",
+  "arms": {
+    "raw": {
+      "turn_telemetry_sha256": "934edbc75f8254b29009eb61be99bc3d35f80c5a419d605678bfee38f675c2f6",
+      "audit_sha256": "6bd72fc9fb0c9a76559f4c690918973301de86f329d8aec1d47d81d258bdb41b",
+      "actors": {
+        "macondo-zig-auto": {
+          "decisions": 1018,
+          "mean_ms": 1428.8799548133595,
+          "median_ms": 1701.5465,
+          "p90_ms": 1993.587,
+          "p95_ms": 1995.909,
+          "max_ms": 2001.739,
+          "over_500ms": 879,
+          "over_1000ms": 789,
+          "mean_game_total_ms": 18182.497425,
+          "games": 80
+        },
+        "search": {
+          "decisions": 1007,
+          "mean_ms": 80.605862959285,
+          "median_ms": 55.756,
+          "p90_ms": 147.706,
+          "p95_ms": 189.991,
+          "max_ms": 1987.529,
+          "over_500ms": 8,
+          "over_1000ms": 5,
+          "mean_game_total_ms": 1014.6263,
+          "games": 80
+        }
+      }
+    },
+    "guarded": {
+      "turn_telemetry_sha256": "660db88262425f5072c062ea815b5e6a859763af9c6634d94f030621705a608f",
+      "audit_sha256": "709cf136b9f6eb9b78fe26d61ff30bd6fd6f0b8a64ef0a177e4330d393578634",
+      "actors": {
+        "macondo-zig-auto": {
+          "decisions": 962,
+          "mean_ms": 1408.1835083160083,
+          "median_ms": 1626.2525,
+          "p90_ms": 1992.043,
+          "p95_ms": 1994.44,
+          "max_ms": 2001.501,
+          "over_500ms": 829,
+          "over_1000ms": 738,
+          "mean_game_total_ms": 16933.4066875,
+          "games": 80
+        },
+        "search": {
+          "decisions": 947,
+          "mean_ms": 78.74123970432946,
+          "median_ms": 54.885,
+          "p90_ms": 150.656,
+          "p95_ms": 203.452,
+          "max_ms": 1080.533,
+          "over_500ms": 9,
+          "over_1000ms": 1,
+          "mean_game_total_ms": 932.099425,
+          "games": 80
+        }
+      }
+    }
+  }
+}

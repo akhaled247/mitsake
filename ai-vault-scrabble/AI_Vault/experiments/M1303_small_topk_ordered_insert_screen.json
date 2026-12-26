@@ -1,0 +1,1238 @@
+{
+  "experiment": "M1303",
+  "status": "COMPLETE",
+  "change": "small-k stable binary insertion with cutoff rejection",
+  "k_threshold": 64,
+  "matched_dev_games": 96,
+  "workers": 4,
+  "baseline_source": "M1302 reference arm; same 96 seeds, release extension, exact M1185 policy; single generator accumulator change since baseline",
+  "semantic_check": "focused Rust equivalence test passed for all K=1..64 on tie-rich deterministic value streams; output ranking unchanged",
+  "per_round_baseline_over_candidate_speedup": [
+    0.9982563903369485,
+    0.9928792577524135,
+    0.9915334126912008,
+    1.011474109515975
+  ],
+  "geometric_mean_speedup": 0.9985048192637065,
+  "improvement_fraction": -0.001495180736293511,
+  "max_round_slowdown_fraction": 0.008466587308799234,
+  "registered_keep_gate": false,
+  "native_extension_sha256": "43a438873700f80493b54fca53ad550d449a9ea95eb73cad8f4b4bbd73f28db2",
+  "runner_sha256": "14f3c7a68c63d35ae086d2f7f7a68f749f6ba754d24073db2561482c98f56c9f",
+  "lexicon_sha256": "fe303b9bee29cfe56415913e8c16bdc7c457631297bb1b74d242b16461dd540b",
+  "rounds": [
+    {
+      "round": 0,
+      "seeds": [
+        13000025,
+        13000048
+      ],
+      "games": 24,
+      "wall_seconds": 7.450979700079188,
+      "baseline_wall_seconds": 7.437988099874929,
+      "baseline_over_candidate_speedup": 0.9982563903369485,
+      "games_per_hour": 11595.790550748885,
+      "selection_cpu_seconds": 7.5498609,
+      "game_trace_hashes": [
+        {
+          "seed": 13000025,
+          "style": 0,
+          "plies": 24,
+          "scores": [
+            403,
+            443
+          ],
+          "end_reason": "playout",
+          "trace_sha256": "4137997a6656eb6f05ae813a75bd68f697334c2c9ade1b5c6eded6f7e692cf33",
+          "pick_cpu_ns": 1200413700
+        },
+        {
+          "seed": 13000026,
+          "style": 1,
+          "plies": 21,
+          "scores": [
+            515,
+            322
+          ],
+          "end_reason": "playout",
+          "trace_sha256": "de9abe85db987c51cf77f774690076478f5a195aeab96266f13507ea7b8fff34",
+          "pick_cpu_ns": 1129911700
+        },
+        {
+          "seed": 13000027,
+          "style": 2,
+          "plies": 23,
+          "scores": [
+            397,
+            302
+          ],
+          "end_reason": "playout",
+          "trace_sha256": "d4bd6aef0989cc54ad79b06fc43ea683d92dd3fc48135210ac1a902e274d36dc",
+          "pick_cpu_ns": 1156853000
+        },
+        {
+          "seed": 13000028,
+          "style": 0,
+          "plies": 24,
+          "scores": [
+            476,
+            399
+          ],
+          "end_reason": "playout",
+          "trace_sha256": "a13b28725e7e51d2b20bd385defe8bab7a348a1a3a4ce99ebd0febbd668146db",
+          "pick_cpu_ns": 1171368200
+        },
+        {
+          "seed": 13000029,
+          "style": 1,
+          "plies": 20,
+          "scores": [
+            526,
+            488
+          ],
+          "end_reason": "playout",
+          "trace_sha256": "781e21a144e11d05560022cb41f7c2da4e1dc1613ebff338dfa9f45dd3a82666",
+          "pick_cpu_ns": 108193400
+        },
+        {
+          "seed": 13000030,
+          "style": 2,
+          "plies": 31,
+          "scores": [
+            489,
+            339
+          ],
+          "end_reason": "playout",
+          "trace_sha256": "2654f8d4eba67adb2d229542903f909a917a07d64916683de3ac957c6d5ef19d",
+          "pick_cpu_ns": 145134300
+        },
+        {
+          "seed": 13000031,
+          "style": 0,
+          "plies": 24,
+          "scores": [
+            532,
+            382
+          ],
+          "end_reason": "playout",
+          "trace_sha256": "aea191487a7184362dc8e03c8dfd92d00a0dcfb3e3abf0af973a8568b967588d",
+          "pick_cpu_ns": 133265100
+        },
+        {
+          "seed": 13000032,
+          "style": 1,
+          "plies": 28,
+          "scores": [
+            480,
+            415
+          ],
+          "end_reason": "playout",
+          "trace_sha256": "878ab98535c10b87fbaf6e7d67bd85913a31ec235c7a95d9685924a093ad0381",
+          "pick_cpu_ns": 137034900
+        },
+        {
+          "seed": 13000033,
+          "style": 2,
+          "plies": 27,
+          "scores": [
+            460,
+            323
+          ],
+          "end_reason": "playout",
+          "trace_sha256": "3eb1dff5018c54238d908ca6776bcbc6aa3d4a434f2e14898a693742fa9a0fd4",
+          "pick_cpu_ns": 172683200
+        },
+        {
+          "seed": 13000034,
+          "style": 0,
+          "plies": 25,
+          "scores": [
+            402,
+            427
+          ],
+          "end_reason": "playout",
+          "trace_sha256": "0aa1f1d211e49c6d97df7fd9f2878b82154fc4403d15b19d6a6e5364b083e6bc",
+          "pick_cpu_ns": 97513900
+        },
+        {
+          "seed": 13000035,
+          "style": 1,
+          "plies": 29,
+          "scores": [
+            461,
+            405
+          ],
+          "end_reason": "playout",
+          "trace_sha256": "fb35a10d06159228ebda835375173b34d959f1164a9b4d76f36a77f81e771a1d",
+          "pick_cpu_ns": 127602400
+        },
+        {
+          "seed": 13000036,
+          "style": 2,
+          "plies": 25,
+          "scores": [
+            465,
+            384
+          ],
+          "end_reason": "playout",
+          "trace_sha256": "4f8ffa13c06b5a6142737d263ce70dab9fdd715741bf4cd3c1952b62a13a25f2",
+          "pick_cpu_ns": 128928900
+        },
+        {
+          "seed": 13000037,
+          "style": 0,
+          "plies": 25,
+          "scores": [
+            477,
+            348
+          ],
+          "end_reason": "playout",
+          "trace_sha256": "38f18b0f417711ffc1c35c3d16d7565080ce5ee53d30b16a3b7bd9540f8b24f3",
+          "pick_cpu_ns": 119901100
+        },
+        {
+          "seed": 13000038,
+          "style": 1,
+          "plies": 26,
+          "scores": [
+            378,
+            405
+          ],
+          "end_reason": "playout",
+          "trace_sha256": "9a9b4ac6ae87a9921741afd84dbd7e88c56d685ef1163d3b9abbb2af28c4dd8c",
+          "pick_cpu_ns": 191866900
+        },
+        {
+          "seed": 13000039,
+          "style": 2,
+          "plies": 27,
+          "scores": [
+            380,
+            411
+          ],
+          "end_reason": "playout",
+          "trace_sha256": "5ed573476b669c3ec7f201f66c64d8d40d63fb7bcea99cafe9b36836bb957544",
+          "pick_cpu_ns": 131474600
+        },
+        {
+          "seed": 13000040,
+          "style": 0,
+          "plies": 26,
+          "scores": [
+            440,
+            369
+          ],
+          "end_reason": "playout",
+          "trace_sha256": "5578a48974ebf1b70fe559e0658beb42428ecee960538fa480600f60aad25d67",
+          "pick_cpu_ns": 115704500
+        },
+        {
+          "seed": 13000041,
+          "style": 1,
+          "plies": 20,
+          "scores": [
+            415,
+            501
+          ],
+          "end_reason": "playout",
+          "trace_sha256": "9b4c9a99674552e8b1323ed833e82a6a604cb9cce61146776e3092bec82265cb",
+          "pick_cpu_ns": 187509900
+        },
+        {
+          "seed": 13000042,
+          "style": 2,
+          "plies": 28,
+          "scores": [
+            378,
+            341
+          ],
+          "end_reason": "playout",
+          "trace_sha256": "bcbf72207fa0ddba698a00e7d4557b58d1faff0e2cde53eaccdc9fba9fcc111d",
+          "pick_cpu_ns": 170116400
+        },
+        {
+          "seed": 13000043,
+          "style": 0,
+          "plies": 26,
+          "scores": [
+            493,
+            377
+          ],
+          "end_reason": "playout",
+          "trace_sha256": "f2e94fcda80bbbbe50c3d3eaf224283415667c588f86fa9bab21081fe476764e",
+          "pick_cpu_ns": 107690100
+        },
+        {
+          "seed": 13000044,
+          "style": 1,
+          "plies": 29,
+          "scores": [
+            486,
+            334
+          ],
+          "end_reason": "playout",
+          "trace_sha256": "73e63fc8d248ec54c19e29ae752dd7ce304de62c3b258afde58ea78c9626fd30",
+          "pick_cpu_ns": 148280800
+        },
+        {
+          "seed": 13000045,
+          "style": 2,
+          "plies": 29,
+          "scores": [
+            458,
+            379
+          ],
+          "end_reason": "playout",
+          "trace_sha256": "fadad98eac4b7a4195e766161d267973666152db87a1893db64d3ad1552e2d4a",
+          "pick_cpu_ns": 167351500
+        },
+        {
+          "seed": 13000046,
+          "style": 0,
+          "plies": 22,
+          "scores": [
+            406,
+            493
+          ],
+          "end_reason": "playout",
+          "trace_sha256": "5104bd7e66e39a3462fdf108726f39afca023154409501c339990388500ca594",
+          "pick_cpu_ns": 128542800
+        },
+        {
+          "seed": 13000047,
+          "style": 1,
+          "plies": 26,
+          "scores": [
+            383,
+            478
+          ],
+          "end_reason": "playout",
+          "trace_sha256": "ea755e3a779b441ca0685dd2b2d44391396131bd24fcd831f065f48ebf4759e6",
+          "pick_cpu_ns": 184785900
+        },
+        {
+          "seed": 13000048,
+          "style": 2,
+          "plies": 27,
+          "scores": [
+            438,
+            389
+          ],
+          "end_reason": "playout",
+          "trace_sha256": "890681d8c188a5d472372c223c8f9076a8b322c90df763d858c7160f92579642",
+          "pick_cpu_ns": 187733700
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "seeds": [
+        13000049,
+        13000072
+      ],
+      "games": 24,
+      "wall_seconds": 7.479501200141385,
+      "baseline_wall_seconds": 7.426241599954665,
+      "baseline_over_candidate_speedup": 0.9928792577524135,
+      "games_per_hour": 11551.57244955944,
+      "selection_cpu_seconds": 7.8626993,
+      "game_trace_hashes": [
+        {
+          "seed": 13000049,
+          "style": 0,
+          "plies": 20,
+          "scores": [
+            484,
+            372
+          ],
+          "end_reason": "playout",
+          "trace_sha256": "1da9790eab29f1bfa8ae39288c69e9e606d34275d09b50db6c0f236e75fce033",
+          "pick_cpu_ns": 1148493600
+        },
+        {
+          "seed": 13000050,
+          "style": 1,
+          "plies": 23,
+          "scores": [
+            435,
+            437
+          ],
+          "end_reason": "playout",
+          "trace_sha256": "680f57bfd992b96546c03c6eafeaea11e741d62b71ef23a4f2cdcb5a94820145",
+          "pick_cpu_ns": 1159400700
+        },
+        {
+          "seed": 13000051,
+          "style": 2,
+          "plies": 27,
+          "scores": [
+            358,
+            462
+          ],
+          "end_reason": "playout",
+          "trace_sha256": "fb92b92c4bcb82c0d8a29f7ce8ece7c1e81fa4d85b0575d81e14edc4fc989622",
+          "pick_cpu_ns": 1501782600
+        },
+        {
+          "seed": 13000052,
+          "style": 0,
+          "plies": 25,
+          "scores": [
+            504,
+            475
+          ],
+          "end_reason": "playout",
+          "trace_sha256": "77725f0f0a612ec047689f680d2ad4b18679868da02b26ca6275c93905f39d31",
+          "pick_cpu_ns": 1148740700
+        },
+        {
+          "seed": 13000053,
+          "style": 1,
+          "plies": 29,
+          "scores": [
+            423,
+            347
+          ],
+          "end_reason": "playout",
+          "trace_sha256": "0d0f6bcc9180b85a60bf9cdf26a2bd55c8df0cfd1867ffd744508269ed663f80",
+          "pick_cpu_ns": 119198900
+        },
+        {
+          "seed": 13000054,
+          "style": 2,
+          "plies": 28,
+          "scores": [
+            549,
+            360
+          ],
+          "end_reason": "playout",
+          "trace_sha256": "930ed520df312a180fac8c1a1d9e6fb72e8ffc3d7110c4c1997bc901824eb8c6",
+          "pick_cpu_ns": 129478700
+        },
+        {
+          "seed": 13000055,
+          "style": 0,
+          "plies": 26,
+          "scores": [
+            308,
+            489
+          ],
+          "end_reason": "playout",
+          "trace_sha256": "f36948da0cde79bcca0edbf7f9eec26ce6c79fa6c11c7856d0a0406757edd28d",
+          "pick_cpu_ns": 119318900
+        },
+        {
+          "seed": 13000056,
+          "style": 1,
+          "plies": 27,
+          "scores": [
+            362,
+            352
+          ],
+          "end_reason": "playout",
+          "trace_sha256": "c08817f5d772cd698d76177dd5881d771c0279d19474fb1fd51ad31557f7e08e",
+          "pick_cpu_ns": 268105800
+        },
+        {
+          "seed": 13000057,
+          "style": 2,
+          "plies": 25,
+          "scores": [
+            521,
+            298
+          ],
+          "end_reason": "playout",
+          "trace_sha256": "760fa6418a8d16caea63373af37855105f2ed03ce20b9b952d89052bae8f99c2",
+          "pick_cpu_ns": 195069400
+        },
+        {
+          "seed": 13000058,
+          "style": 0,
+          "plies": 22,
+          "scores": [
+            436,
+            410
+          ],
+          "end_reason": "playout",
+          "trace_sha256": "0da5d31b04b39f3ff5a84ce53fc632e01e49dac5c0144c553489911bde2dffd6",
+          "pick_cpu_ns": 123183700
+        },
+        {
+          "seed": 13000059,
+          "style": 1,
+          "plies": 29,
+          "scores": [
+            397,
+            476
+          ],
+          "end_reason": "playout",
+          "trace_sha256": "857d1b4b7268c0f2127a5f4803ee1784b2ed105f3b8863417b4516764213cada",
+          "pick_cpu_ns": 165885700
+        },
+        {
+          "seed": 13000060,
+          "style": 2,
+          "plies": 29,
+          "scores": [
+            432,
+            353
+          ],
+          "end_reason": "playout",
+          "trace_sha256": "970fb96b28ac686ecf3b86d444e040c0668894fd5c0d6549eb698853f19df176",
+          "pick_cpu_ns": 123782600
+        },
+        {
+          "seed": 13000061,
+          "style": 0,
+          "plies": 26,
+          "scores": [
+            507,
+            453
+          ],
+          "end_reason": "playout",
+          "trace_sha256": "c525bab45202fcd8a1a430596d4bf37a3c60afd019c26280b916058f4d488f7e",
+          "pick_cpu_ns": 124558100
+        },
+        {
+          "seed": 13000062,
+          "style": 1,
+          "plies": 23,
+          "scores": [
+            388,
+            322
+          ],
+          "end_reason": "playout",
+          "trace_sha256": "89c464f685f076ebb9febe68fc91a6a15b07a0d46a39fc2c26d5fe5adbd0777e",
+          "pick_cpu_ns": 75023000
+        },
+        {
+          "seed": 13000063,
+          "style": 2,
+          "plies": 26,
+          "scores": [
+            508,
+            337
+          ],
+          "end_reason": "playout",
+          "trace_sha256": "4fec1f3d4fb9ec4b2dacb4f281892860f37ee9339773141327acf5a55afe7867",
+          "pick_cpu_ns": 121761500
+        },
+        {
+          "seed": 13000064,
+          "style": 0,
+          "plies": 23,
+          "scores": [
+            513,
+            460
+          ],
+          "end_reason": "playout",
+          "trace_sha256": "fed21277dee654b4ce235df0c2ce7267305bd1ce042274c5b078ae0b30b47435",
+          "pick_cpu_ns": 114664600
+        },
+        {
+          "seed": 13000065,
+          "style": 1,
+          "plies": 24,
+          "scores": [
+            437,
+            415
+          ],
+          "end_reason": "playout",
+          "trace_sha256": "f0f8e6e7a83249758a231a4e7dc9fe0d1c766d6b3c4fbacae58dfee0ad840b26",
+          "pick_cpu_ns": 125161600
+        },
+        {
+          "seed": 13000066,
+          "style": 2,
+          "plies": 25,
+          "scores": [
+            475,
+            425
+          ],
+          "end_reason": "playout",
+          "trace_sha256": "10974573ebb9a84a2c197e43293d04cb66ac979a5bea7607342012a8e3cfefc0",
+          "pick_cpu_ns": 125555500
+        },
+        {
+          "seed": 13000067,
+          "style": 0,
+          "plies": 25,
+          "scores": [
+            514,
+            519
+          ],
+          "end_reason": "playout",
+          "trace_sha256": "0382cccf6587593d1c13a680bbaf6826299019855baae145b3bc390af2fc7b51",
+          "pick_cpu_ns": 156692100
+        },
+        {
+          "seed": 13000068,
+          "style": 1,
+          "plies": 21,
+          "scores": [
+            392,
+            482
+          ],
+          "end_reason": "playout",
+          "trace_sha256": "ebd92ea46de9631db60c1b6213efd658adfaf5f4eddc7d5f3b6a14dd3176bec1",
+          "pick_cpu_ns": 197610000
+        },
+        {
+          "seed": 13000069,
+          "style": 2,
+          "plies": 23,
+          "scores": [
+            442,
+            400
+          ],
+          "end_reason": "playout",
+          "trace_sha256": "a21874444957804d817d5832d575e00427a7289077ee4e8fef82706c5925c88a",
+          "pick_cpu_ns": 145081100
+        },
+        {
+          "seed": 13000070,
+          "style": 0,
+          "plies": 22,
+          "scores": [
+            365,
+            422
+          ],
+          "end_reason": "playout",
+          "trace_sha256": "e4d07c42402cca7d6272c7329ed46bc0d39724ee6edd610899aa8f3380fc3858",
+          "pick_cpu_ns": 178126400
+        },
+        {
+          "seed": 13000071,
+          "style": 1,
+          "plies": 23,
+          "scores": [
+            480,
+            489
+          ],
+          "end_reason": "playout",
+          "trace_sha256": "a96fb75687322768fe621fb6317c6b9089e063dd8b3ad1dc19d3be7e79b9e5fc",
+          "pick_cpu_ns": 159653200
+        },
+        {
+          "seed": 13000072,
+          "style": 2,
+          "plies": 24,
+          "scores": [
+            421,
+            393
+          ],
+          "end_reason": "playout",
+          "trace_sha256": "23b90edf3f5575b368272bbea1c11240390b8b16cf41dd09bc75a11f554cd69c",
+          "pick_cpu_ns": 136370900
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "seeds": [
+        13000073,
+        13000096
+      ],
+      "games": 24,
+      "wall_seconds": 7.415112799964845,
+      "baseline_wall_seconds": 7.352332100039348,
+      "baseline_over_candidate_speedup": 0.9915334126912008,
+      "games_per_hour": 11651.87938886238,
+      "selection_cpu_seconds": 7.4999383,
+      "game_trace_hashes": [
+        {
+          "seed": 13000073,
+          "style": 0,
+          "plies": 25,
+          "scores": [
+            508,
+            391
+          ],
+          "end_reason": "playout",
+          "trace_sha256": "98d7512b8cfaf9f0381ebe7ce4eb544cf9836d3162bf4e3a42154e8328fadbd2",
+          "pick_cpu_ns": 1125421900
+        },
+        {
+          "seed": 13000074,
+          "style": 1,
+          "plies": 27,
+          "scores": [
+            417,
+            410
+          ],
+          "end_reason": "playout",
+          "trace_sha256": "4bcb5efb7f5a7198808edce0dd91f0db19fcd6bebaaa173ae40d4785d41041a9",
+          "pick_cpu_ns": 1135202000
+        },
+        {
+          "seed": 13000075,
+          "style": 2,
+          "plies": 26,
+          "scores": [
+            412,
+            437
+          ],
+          "end_reason": "playout",
+          "trace_sha256": "be8f2048d3eb07f98c1cb324075a74a8a0b7eaee39f543ce4d589e87e8026860",
+          "pick_cpu_ns": 1248389500
+        },
+        {
+          "seed": 13000076,
+          "style": 0,
+          "plies": 25,
+          "scores": [
+            440,
+            504
+          ],
+          "end_reason": "playout",
+          "trace_sha256": "d6c812d9fc0629da7a76f5976a516fbda7aa08d8c1caacafffee88936c172334",
+          "pick_cpu_ns": 1116711300
+        },
+        {
+          "seed": 13000077,
+          "style": 1,
+          "plies": 27,
+          "scores": [
+            401,
+            381
+          ],
+          "end_reason": "playout",
+          "trace_sha256": "9b070c88732fb2470ceb58bdad5f32e50bbc65617c191dbb2a2418e5a3dc75e8",
+          "pick_cpu_ns": 106291600
+        },
+        {
+          "seed": 13000078,
+          "style": 2,
+          "plies": 28,
+          "scores": [
+            314,
+            422
+          ],
+          "end_reason": "playout",
+          "trace_sha256": "f6c5ef92d49a1f1f05fd728644170f81d36cd39bf256e2ffc97cf91aa521cc67",
+          "pick_cpu_ns": 173739700
+        },
+        {
+          "seed": 13000079,
+          "style": 0,
+          "plies": 24,
+          "scores": [
+            405,
+            487
+          ],
+          "end_reason": "playout",
+          "trace_sha256": "92c48323f14f6a32395ade9d681857bb713b121b8033bd76628f5b3f9412fda2",
+          "pick_cpu_ns": 99076500
+        },
+        {
+          "seed": 13000080,
+          "style": 1,
+          "plies": 26,
+          "scores": [
+            344,
+            470
+          ],
+          "end_reason": "playout",
+          "trace_sha256": "666ee12964cf7da4625ccde4f260cd9da6852d7b83a0b21597dfaf31860b2a38",
+          "pick_cpu_ns": 144603100
+        },
+        {
+          "seed": 13000081,
+          "style": 2,
+          "plies": 27,
+          "scores": [
+            404,
+            310
+          ],
+          "end_reason": "playout",
+          "trace_sha256": "e29c87c2502957feb78123f0faa45440f5336aab599ee14cf4e61a89e34db7ac",
+          "pick_cpu_ns": 191643900
+        },
+        {
+          "seed": 13000082,
+          "style": 0,
+          "plies": 24,
+          "scores": [
+            370,
+            436
+          ],
+          "end_reason": "playout",
+          "trace_sha256": "9835f3f63fa0b79a3e6e289b848d7d4f314ab48a5735bc25c22bff7f54a8407d",
+          "pick_cpu_ns": 164855400
+        },
+        {
+          "seed": 13000083,
+          "style": 1,
+          "plies": 24,
+          "scores": [
+            412,
+            510
+          ],
+          "end_reason": "playout",
+          "trace_sha256": "9aecbf7135a156742d35dccc44206e88347c3000c11d4869d41c1de11f37ac4e",
+          "pick_cpu_ns": 114966200
+        },
+        {
+          "seed": 13000084,
+          "style": 2,
+          "plies": 27,
+          "scores": [
+            391,
+            452
+          ],
+          "end_reason": "playout",
+          "trace_sha256": "20ecaed372b3a7122cdfaa1482da490df15b7aa8487640f3bfa0d077edff562a",
+          "pick_cpu_ns": 106842500
+        },
+        {
+          "seed": 13000085,
+          "style": 0,
+          "plies": 22,
+          "scores": [
+            454,
+            372
+          ],
+          "end_reason": "playout",
+          "trace_sha256": "75bd3157b81315aef7458afd2a866661ed803edc8473dde2ae23acf16b6fcff4",
+          "pick_cpu_ns": 88729400
+        },
+        {
+          "seed": 13000086,
+          "style": 1,
+          "plies": 28,
+          "scores": [
+            510,
+            340
+          ],
+          "end_reason": "playout",
+          "trace_sha256": "6be24c42ec17844e491dcf52cd695e12a198212d8dc79177f89ba730f1dde909",
+          "pick_cpu_ns": 157473200
+        },
+        {
+          "seed": 13000087,
+          "style": 2,
+          "plies": 30,
+          "scores": [
+            384,
+            376
+          ],
+          "end_reason": "playout",
+          "trace_sha256": "01d2525386142741ea0eed7d2c19c6b0917c0c5045d6960364a0154a5bf46597",
+          "pick_cpu_ns": 127849100
+        },
+        {
+          "seed": 13000088,
+          "style": 0,
+          "plies": 28,
+          "scores": [
+            441,
+            367
+          ],
+          "end_reason": "playout",
+          "trace_sha256": "3db95fc161e5809c72f7745cc122a8b37a3813a2897af00a5aacaa3757e16cca",
+          "pick_cpu_ns": 134781100
+        },
+        {
+          "seed": 13000089,
+          "style": 1,
+          "plies": 27,
+          "scores": [
+            511,
+            256
+          ],
+          "end_reason": "playout",
+          "trace_sha256": "5791d893e5ac7aed17dd16ead5c3e8d7501b22f0dee02a7af637a8ccc65d793b",
+          "pick_cpu_ns": 171071600
+        },
+        {
+          "seed": 13000090,
+          "style": 2,
+          "plies": 34,
+          "scores": [
+            399,
+            431
+          ],
+          "end_reason": "playout",
+          "trace_sha256": "f18ab88d862c7b0c96f7ced9bc95a9f92574cccadbd1306414dc8d5fe2dab03a",
+          "pick_cpu_ns": 177074100
+        },
+        {
+          "seed": 13000091,
+          "style": 0,
+          "plies": 32,
+          "scores": [
+            495,
+            409
+          ],
+          "end_reason": "playout",
+          "trace_sha256": "5111d18737ef1abec6f3157e3206acff72f9adf82fccbdc3e51e773f8593dc6a",
+          "pick_cpu_ns": 166286600
+        },
+        {
+          "seed": 13000092,
+          "style": 1,
+          "plies": 25,
+          "scores": [
+            482,
+            366
+          ],
+          "end_reason": "playout",
+          "trace_sha256": "cf6f4a39c14eab82ac34f191dadb8f14820b371aced546240e81cb761ffb5b59",
+          "pick_cpu_ns": 138676000
+        },
+        {
+          "seed": 13000093,
+          "style": 2,
+          "plies": 25,
+          "scores": [
+            332,
+            438
+          ],
+          "end_reason": "playout",
+          "trace_sha256": "09520be587273bfd00f71097c7dfc9dcf58bd08da7cb79a1d339aab938299e91",
+          "pick_cpu_ns": 118997100
+        },
+        {
+          "seed": 13000094,
+          "style": 0,
+          "plies": 22,
+          "scores": [
+            473,
+            480
+          ],
+          "end_reason": "playout",
+          "trace_sha256": "face2e99fad27a7d403215cec78e1fe58afbb1251a20853a4c3cfc82a5089dfc",
+          "pick_cpu_ns": 195496400
+        },
+        {
+          "seed": 13000095,
+          "style": 1,
+          "plies": 23,
+          "scores": [
+            472,
+            293
+          ],
+          "end_reason": "playout",
+          "trace_sha256": "2f608882d503b054af20ce4357c4ebe2e0fe9451e918e57aaa8e6c3ee1824a5e",
+          "pick_cpu_ns": 155686500
+        },
+        {
+          "seed": 13000096,
+          "style": 2,
+          "plies": 27,
+          "scores": [
+            317,
+            477
+          ],
+          "end_reason": "playout",
+          "trace_sha256": "dcce354c40d9bd7caf60ab636c822f41262e3855192bfa214119c3f1fee94337",
+          "pick_cpu_ns": 140073600
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "seeds": [
+        13000097,
+        13000120
+      ],
+      "games": 24,
+      "wall_seconds": 7.254889799980447,
+      "baseline_wall_seconds": 7.338133200071752,
+      "baseline_over_candidate_speedup": 1.011474109515975,
+      "games_per_hour": 11909.209151630788,
+      "selection_cpu_seconds": 7.2160789,
+      "game_trace_hashes": [
+        {
+          "seed": 13000097,
+          "style": 0,
+          "plies": 25,
+          "scores": [
+            469,
+            470
+          ],
+          "end_reason": "playout",
+          "trace_sha256": "801fc10cd37c93c4f66bc7b23400ce17277b63b7fa1b73326c044fc31a5e35d2",
+          "pick_cpu_ns": 1128255200
+        },
+        {
+          "seed": 13000098,
+          "style": 1,
+          "plies": 23,
+          "scores": [
+            516,
+            382
+          ],
+          "end_reason": "playout",
+          "trace_sha256": "072c49376efc36fdcbf6321be05e1c57f6803a83c5d7f7667d67ddd6ed1e2aa3",
+          "pick_cpu_ns": 1119398000
+        },
+        {
+          "seed": 13000099,
+          "style": 2,
+          "plies": 30,
+          "scores": [
+            405,
+            372
+          ],
+          "end_reason": "playout",
+          "trace_sha256": "f988e495d20ef0bc923d8ab40a32bc78757bfd63d8732ad152d948000aa4f265",
+          "pick_cpu_ns": 1130789900
+        },
+        {
+          "seed": 13000100,
+          "style": 0,
+          "plies": 23,
+          "scores": [
+            444,
+            409
+          ],
+          "end_reason": "playout",
+          "trace_sha256": "fd74dd24fc786a234379dda35d2acde16c225500c71849197fb6009958d9e86a",
+          "pick_cpu_ns": 1163056700
+        },
+        {
+          "seed": 13000101,
+          "style": 1,
+          "plies": 22,
+          "scores": [
+            473,
+            481
+          ],
+          "end_reason": "playout",
+          "trace_sha256": "52238af09c4aeafc93ddc660b739e1916a5a42df2ea29d11b98347f652e09238",
+          "pick_cpu_ns": 149796000
+        },
+        {
+          "seed": 13000102,
+          "style": 2,
+          "plies": 26,
+          "scores": [
+            474,
+            313
+          ],
+          "end_reason": "playout",
+          "trace_sha256": "15766d3c8b42adc55146678ac3fe6721cfbcbd6532b0d11fac8fab366f75f6a3",
+          "pick_cpu_ns": 85230700
+        },
+        {
+          "seed": 13000103,
+          "style": 0,
+          "plies": 20,
+          "scores": [
+            443,
+            508
+          ],
+          "end_reason": "playout",
+          "trace_sha256": "311200fcd3b64fd99e3346a08b0a3f62fc535ed26acaf6c1db1fa6db952d1469",
+          "pick_cpu_ns": 131806200
+        },
+        {
+          "seed": 13000104,
+          "style": 1,
+          "plies": 24,
+          "scores": [
+            452,
+            398
+          ],
+          "end_reason": "playout",
+          "trace_sha256": "93a9b990cac01519ef44a623a8914930fb775de2164ae43108a56a3cc5bd7992",
+          "pick_cpu_ns": 96030600
+        },
+        {
+          "seed": 13000105,
+          "style": 2,
+          "plies": 25,
+          "scores": [
+            496,
+            386
+          ],
+          "end_reason": "playout",
+          "trace_sha256": "0412293ee48b278c5d655bf77954e57c33230ec1a528941d483206943ba74e91",
+          "pick_cpu_ns": 118064900
+        },
+        {
+          "seed": 13000106,
+          "style": 0,
+          "plies": 20,
+          "scores": [
+            385,
+            535
+          ],
+          "end_reason": "playout",
+          "trace_sha256": "682e4f47c46bb71dfb2777facbc100d54292f7fa37d0f512e5b8b09f7b9f8fde",
+          "pick_cpu_ns": 142392800
+        },
+        {
+          "seed": 13000107,
+          "style": 1,
+          "plies": 25,
+          "scores": [
+            451,
+            314
+          ],
+          "end_reason": "playout",
+          "trace_sha256": "be7cf8e5840c8d1258cb85fc0b64da51b36d5746677b3ef8d44a4fda6be48d90",
+          "pick_cpu_ns": 192932800
+        },
+        {
+          "seed": 13000108,
+          "style": 2,
+          "plies": 22,
+          "scores": [
+            336,
+            476
+          ],
+          "end_reason": "playout",
+          "trace_sha256": "c50829c96f366cfa1542331d6dbbed87103fdf2b9f3d927df3870c77acb397dd",
+          "pick_cpu_ns": 122307100
+        },
+        {
+          "seed": 13000109,
+          "style": 0,
+          "plies": 23,
+          "scores": [
+            395,
+            497
+          ],
+          "end_reason": "playout",
+          "trace_sha256": "b0f8b9ed469b12e1251d427b42cfa1d8c2acd144cb0b28fa537f39e368d01670",
+          "pick_cpu_ns": 116289000
+        },
+        {
+          "seed": 13000110,
+          "style": 1,
+          "plies": 26,
+          "scores": [
+            427,
+            387
+          ],
+          "end_reason": "playout",
+          "trace_sha256": "fd9cdfe83997dd31473d0e33990a5817c3686dc61df5096ba91b2bfbe3294589",
+          "pick_cpu_ns": 152267300
+        },
+        {
+          "seed": 13000111,
+          "style": 2,
+          "plies": 25,
+          "scores": [
+            454,
+            450
+          ],
+          "end_reason": "playout",
+          "trace_sha256": "3e808ef8060b273efb7ea49e4b7c84304ea8cac7aa07b94606e3170901d05079",
+          "pick_cpu_ns": 218016600
+        },
+        {
+          "seed": 13000112,
+          "style": 0,
+          "plies": 20,
+          "scores": [
+            329,
+            477
+          ],
+          "end_reason": "playout",
+          "trace_sha256": "cf534f8017aee9fbe3142ae6ed0e4c170b83e6d0d48eea779e256cb90def1c43",
+          "pick_cpu_ns": 86190300
+        },
+        {
+          "seed": 13000113,
+          "style": 1,
+          "plies": 28,
+          "scores": [
+            362,
+            361
+          ],
+          "end_reason": "playout",
+          "trace_sha256": "632a3fc432aebb0fb0a461b00127ee69c80f964bdc5afc956f95d4e527fdc5bd",
+          "pick_cpu_ns": 105465100
+        },
+        {
+          "seed": 13000114,
+          "style": 2,
+          "plies": 29,
+          "scores": [
+            413,
+            390
+          ],
+          "end_reason": "playout",
+          "trace_sha256": "99391c2a6a7030c31c83b6ce4d8bc446238af52b432f7e06a64f187573aedbfa",
+          "pick_cpu_ns": 155620500
+        },
+        {
+          "seed": 13000115,
+          "style": 0,
+          "plies": 23,
+          "scores": [
+            409,
+            457
+          ],
+          "end_reason": "playout",
+          "trace_sha256": "044dec609da08ee047ed316a37fa9127f3d1b3dd284f355446fa3727968c1d25",
+          "pick_cpu_ns": 170019800
+        },
+        {
+          "seed": 13000116,
+          "style": 1,
+          "plies": 24,
+          "scores": [
+            320,
+            592
+          ],
+          "end_reason": "playout",
+          "trace_sha256": "4ba68a25cc08f14af1b8e40720d8e2e203cb55f22bade15972d7201d8695ee70",
+          "pick_cpu_ns": 121444200
+        },
+        {
+          "seed": 13000117,
+          "style": 2,
+          "plies": 26,
+          "scores": [
+            423,
+            416
+          ],
+          "end_reason": "playout",
+          "trace_sha256": "cc431c195bf44c6481c1f1823a3e5d27737fb4d38ef7a608e146308dc4e8d58b",
+          "pick_cpu_ns": 149790900
+        },
+        {
+          "seed": 13000118,
+          "style": 0,
+          "plies": 28,
+          "scores": [
+            360,
+            470
+          ],
+          "end_reason": "playout",
+          "trace_sha256": "59524360769dfcc5aa4efb3d517288e37879546d019689ded5d99bbd4e610639",
+          "pick_cpu_ns": 146524600
+        },
+        {
+          "seed": 13000119,
+          "style": 1,
+          "plies": 25,
+          "scores": [
+            419,
+            376
+          ],
+          "end_reason": "playout",
+          "trace_sha256": "26e61b4d356d7a69fe007579ba092084f6cfe98038042f8189395b2b191611d6",
+          "pick_cpu_ns": 110670200
+        },
+        {
+          "seed": 13000120,
+          "style": 2,
+          "plies": 21,
+          "scores": [
+            352,
+            444
+          ],
+          "end_reason": "playout",
+          "trace_sha256": "b6d9020dcaf2b9fe93e17976013d01866d0533d86f8257b6255296f2ed972295",
+          "pick_cpu_ns": 103719500
+        }
+      ]
+    }
+  ],
+  "strength_claim": false
+}

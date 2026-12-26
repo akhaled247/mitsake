@@ -1,0 +1,74 @@
+{
+  "schema": "mitsake-verification-record/v1",
+  "experiment_id": "M####",
+  "revision": "git-sha",
+  "risk_tier": 2,
+  "hypothesis": "Falsifiable hypothesis.",
+  "expected_mechanism": "Mechanism expected to produce improvement.",
+  "competing_explanations": ["alternative explanation or confound"],
+  "primary_outcome": "metric",
+  "controls": "baseline/control configuration",
+  "acceptance_criterion": "prospectively registered criterion",
+  "stopping_rule": "fixed n or sequential boundary",
+  "budget": "per-move and game-total compute",
+  "preregistered": true,
+  "verified_after_final_edit": true,
+  "claims": [
+    {
+      "text": "The requirement is implemented and verified on the final revision.",
+      "level": "Unit-tested",
+      "evidence": {
+        "command": "exact command",
+        "exit_code": 0,
+        "artifact": "path/to/output.json",
+        "result": "concise observed result",
+        "revision": "git-sha"
+      }
+    }
+  ],
+  "requirements_matrix": "docs/research/reliability/matrices/M####.json",
+  "test_discrimination": [
+    {
+      "id": "TD1",
+      "incorrect_implementation": "describe plausible wrong implementation",
+      "mutant_or_defect_application": "how it was applied in isolated workspace",
+      "observed_failure": "assertion/test that failed",
+      "reproduced": true
+    }
+  ],
+  "diff_audit": {
+    "base": "base-sha",
+    "unjustified_changes": [],
+    "justification_file": null
+  },
+  "regression_test_changes": [],
+  "review": {
+    "type": "fresh_context",
+    "packet": "spec + diff + invariants + evidence",
+    "findings": [],
+    "reproduced_findings": []
+  },
+  "adversarial_testing": [
+    {
+      "attempt": "describe search for counterexample",
+      "scope": "tested inputs/state",
+      "result": "no failure in tested scope or reproduced counterexample",
+      "artifact": "path/to/output"
+    }
+  ],
+  "statistical": {
+    "primary_metric": "match-point rate",
+    "effect_size": 0.0,
+    "ci_low": 0.0,
+    "ci_high": 0.0,
+    "independent_validation_seeds": "fresh seed range",
+    "preregistered": true,
+    "stopping_rule": "fixed n",
+    "outcome": "inconclusive",
+    "confirmatory_validation": false
+  },
+  "raw_results_artifact": "path/to/raw/results",
+  "outcome": "inconclusive",
+  "implementation_accepted": false,
+  "experiment_accepted": false
+}

@@ -1,0 +1,216 @@
+﻿diff --git a/mitsake/scrabble_engine/native_bridge.py b/mitsake/scrabble_engine/native_bridge.py
+index 6ce4d9af..6ee2df8d 100644
+--- a/mitsake/scrabble_engine/native_bridge.py
++++ b/mitsake/scrabble_engine/native_bridge.py
+@@ -1670,15 +1670,21 @@ def native_solve_exact_bounded(
+ 
+ def native_solve_endgame_outcome_bounded(
+     game, *, time_budget_ms: int, root_player: int | None = None,
+-    max_rack_tiles: int = 10,
++    max_rack_tiles: int = 10, root_order: int = 2, preferred_move=None,
+ ):
+-    """Bounded win/draw/loss proof; incomplete results retain a legal fallback."""
++    """Bounded W/D/L proof; optional preferred legal move changes order only."""
+     import scrabble_native
+ 
+     from .moves import pass_move
+ 
+     _ensure_trie(game.lexicon)
+     rng_state = _normalize_rng_state(game.to_dict()["rng_state"])
++    preferred_placements = None
++    if preferred_move is not None:
++        preferred_placements = sorted(
++            (int(p.row), int(p.col), ord(p.letter) - 65, bool(p.is_blank))
++            for p in preferred_move.placements
++        )
+     category, nodes, play_raw, is_pass, complete, elapsed_ms = (
+         scrabble_native.solve_endgame_outcome_bounded(
+             game.endgame_mode,
+@@ -1695,6 +1701,8 @@ def native_solve_endgame_outcome_bounded(
+             game.end_reason,
+             root_player,
+             max_rack_tiles,
++            int(root_order),
++            preferred_placements,
+         )
+     )
+     move = pass_move() if is_pass or play_raw is None else scored_tuple_to_move(play_raw)
+diff --git a/mitsake/scrabble_native/src/endgame.rs b/mitsake/scrabble_native/src/endgame.rs
+index 548b6de5..be98ea3a 100644
+--- a/mitsake/scrabble_native/src/endgame.rs
++++ b/mitsake/scrabble_native/src/endgame.rs
+@@ -362,6 +362,39 @@ fn order_root_actions(actions: &mut [Action], maximizing: bool, rack_len: usize,
+     });
+ }
+ 
++fn preferred_root_action_matches(
++    action: &Action,
++    preferred_placements: &[(usize, usize, u8, bool)],
++) -> bool {
++    match action {
++        Action::Pass => preferred_placements.is_empty(),
++        Action::Play(play) => {
++            let mut action_placements = play.placements.clone();
++            let mut preferred = preferred_placements.to_vec();
++            action_placements.sort_unstable();
++            preferred.sort_unstable();
++            action_placements == preferred
++        }
++    }
++}
++
++fn promote_preferred_root_action(
++    actions: &mut Vec<Action>,
++    preferred_placements: Option<&[(usize, usize, u8, bool)]>,
++) -> bool {
++    let Some(preferred) = preferred_placements else {
++        return false;
++    };
++    let index = actions.iter().position(|action| preferred_root_action_matches(action, preferred));
++    if let Some(index) = index {
++        let action = actions.remove(index);
++        actions.insert(0, action);
++        true
++    } else {
++        false
++    }
++}
++
+ fn order_internal_actions(
+     actions: &mut [Action],
+     player: usize,
+@@ -1059,9 +1092,29 @@ pub fn solve_outcome_bounded(
+     trie: &Trie,
+     max_rack_tiles: usize,
+     budget: Duration,
++) -> Result<(EndgameOutcomeSolveResult, bool, f64), String> {
++    solve_outcome_bounded_ordered(
++        snap, root_player, lex_generation, trie, max_rack_tiles, budget, 2, None,
++    )
++}
++
++/// Bounded W/D/L solving with an optional preferred legal root action.
++/// The preference changes ordering only; every legal root remains searched.
++pub fn solve_outcome_bounded_ordered(
++    snap: &GameSnapshot,
++    root_player: usize,
++    lex_generation: u64,
++    trie: &Trie,
++    max_rack_tiles: usize,
++    budget: Duration,
++    root_order: u8,
++    preferred_placements: Option<&[(usize, usize, u8, bool)]>,
+ ) -> Result<(EndgameOutcomeSolveResult, bool, f64), String> {
+     let started = Instant::now();
+     let deadline = started + budget;
++    if root_order > 3 {
++        return Err("outcome root order must be in 0..=3".to_string());
++    }
+     if root_player != snap.turn {
+         return Err("outcome solver requires root player to move".to_string());
+     }
+@@ -1085,7 +1138,12 @@ pub fn solve_outcome_bounded(
+ 
+     // Rack-outs and high-tile plays often settle favorable outcomes quickly;
+     // this changes order only and keeps the complete legal action set.
+-    order_root_actions(&mut actions, true, snap.racks[root_player].len(), 2);
++    order_root_actions(&mut actions, true, snap.racks[root_player].len(), root_order);
++    if preferred_placements.is_some()
++        && !promote_preferred_root_action(&mut actions, preferred_placements)
++    {
++        return Err("preferred root action is not legal in the supplied position".to_string());
++    }
+     let mut memo: HashMap<StateKey, TranspositionEntry> = HashMap::new();
+     let mut action_memo: HashMap<StateKey, CachedAction> = HashMap::new();
+     let mut history: HashMap<HistoryKey, u64> = HashMap::new();
+@@ -4619,6 +4677,7 @@ mod tests {
+         probe_entry, screened_root_indices, select_fallback,
+         solve_exact, solve_exact_bounded, solve_exact_bounded_diagnostic,
+         solve_exact_bounded_diagnostic_with_fallback, solve_exact_with_key,
++        order_root_actions, preferred_root_action_matches, promote_preferred_root_action,
+         prove_outcome_value_bounded, solve_outcome_bounded, solve_outcome_dfpn_bounded,
+         state_key, utility,
+         all_scoring_faces_single_playable, conservation_penalty, stuck_scores, stuck_scores_cached,
+@@ -5401,6 +5460,43 @@ mod tests {
+         assert_eq!(unknown, None);
+     }
+ 
++    #[test]
++    fn preferred_endgame_action_is_promoted_without_pruning_other_roots() {
++        let trie = test_trie(&[
++            "AT", "TA", "AS", "SA", "AR", "RA", "TEA", "EAT", "ATE", "TAR", "RAT", "ART",
++        ]);
++        let state = snapshot();
++        let mut actions = legal_actions(&state, &trie);
++        assert!(actions.len() >= 2);
++        order_root_actions(&mut actions, true, state.racks[state.turn].len(), 2);
++        let original = actions.clone();
++        let preferred = match original.last().unwrap() {
++            Action::Pass => Vec::new(),
++            Action::Play(play) => play.placements.clone(),
++        };
++        assert!(promote_preferred_root_action(&mut actions, Some(&preferred)));
++        assert_eq!(actions.len(), original.len());
++        assert!(preferred_root_action_matches(&actions[0], &preferred));
++        let selected_index = original.iter().position(|action| preferred_root_action_matches(action, &preferred)).unwrap();
++        let expected: Vec<_> = original.into_iter().enumerate()
++            .filter_map(|(index, action)| (index != selected_index).then_some(action)).collect();
++        assert!(actions[1..].iter().zip(expected.iter()).all(|(actual, expected)| match (actual, expected) {
++            (Action::Pass, Action::Pass) => true,
++            (Action::Play(actual), Action::Play(expected)) => actual.placements == expected.placements,
++            _ => false,
++        }));
++
++        let before = actions.clone();
++        let impossible = vec![(14, 14, 25, false)];
++        assert!(!promote_preferred_root_action(&mut actions, Some(&impossible)));
++        assert_eq!(actions.len(), before.len());
++        assert!(actions.iter().zip(before.iter()).all(|(a, b)| match (a, b) {
++            (Action::Pass, Action::Pass) => true,
++            (Action::Play(pa), Action::Play(pb)) => pa.placements == pb.placements,
++            _ => false,
++        }));
++    }
++
+     #[test]
+     fn dfpn_outcome_root_matches_exhaustive_and_keeps_timeout_fallback() {
+         let trie = test_trie(&[
+diff --git a/mitsake/scrabble_native/src/lib.rs b/mitsake/scrabble_native/src/lib.rs
+index 92acd796..c6ab9c54 100644
+--- a/mitsake/scrabble_native/src/lib.rs
++++ b/mitsake/scrabble_native/src/lib.rs
+@@ -3075,6 +3075,8 @@ fn solve_exact_endgame_bounded(
+     end_reason = None,
+     root_player = None,
+     max_rack_tiles = 10,
++    root_order = 2,
++    preferred_placements = None,
+ ))]
+ fn solve_endgame_outcome_bounded(
+     py: Python<'_>,
+@@ -3092,6 +3094,8 @@ fn solve_endgame_outcome_bounded(
+     end_reason: Option<String>,
+     root_player: Option<usize>,
+     max_rack_tiles: usize,
++    root_order: u8,
++    preferred_placements: Option<Vec<(usize, usize, u8, bool)>>,
+ ) -> PyResult<(
+     Option<i8>,
+     u64,
+@@ -3130,13 +3134,15 @@ fn solve_endgame_outcome_bounded(
+     )
+     .map_err(|e| e.into_pyerr())?;
+     let root = root_player.unwrap_or(turn);
+-    let (result, complete, elapsed_ms) = endgame::solve_outcome_bounded(
++    let (result, complete, elapsed_ms) = endgame::solve_outcome_bounded_ordered(
+         &snap,
+         root,
+         trie_generation(),
+         trie,
+         max_rack_tiles,
+         std::time::Duration::from_millis(time_budget_ms),
++        root_order,
++        preferred_placements.as_deref(),
+     )
+     .map_err(PyValueError::new_err)?;
+     let play_tuple = result.best_play.as_ref().map(scored_to_tuple);

@@ -1,0 +1,5 @@
+# M1424 protocol amendment 01 — complete chooser clock accounting
+
+After the outcome-blind pilot was opened, code review found that the gate latency estimate included M1379's baseline chooser plus the M1424 score model, but omitted the M1373 teacher computation that produces the alternate action. No main roots or main outcomes have been opened. Before main invocation, chooser time is corrected to `M1379 decision_ms + M1424 scoring_ms`; candidate game-total time includes that full chooser time plus its selected suffix. The model, candidate actions, pilot/main seed blocks, strength criteria, and pilot outcome handling are unchanged.
+
+The original pilot action lock and outcomes remain durable. An outcome-blind replay will require exact root/action/prediction parity and recompute only the full chooser clock on the same pilot roots. The activation and clock thresholds remain exactly as registered. M1424 source freeze v2 supersedes v1 for the main run and hashes the corrected runner and this amendment. The observed pilot MP delta (-0.125) is not used to alter any gate.

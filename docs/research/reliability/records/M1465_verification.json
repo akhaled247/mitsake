@@ -1,0 +1,94 @@
+{
+  "schema": "mitsake-verification-record/v1",
+  "experiment_id": "M1465",
+  "revision": "M1465-freeze-d28286289e2ee042a58072679e1cdef79b8102c47523a57855e6485fe6bde1de",
+  "risk_tier": 2,
+  "hypothesis": "Spending idle decision time on 6x16 depth-1 trials improves match points vs 6x4 champion on Macondo go auto",
+  "expected_mechanism": "Reduce Monte Carlo selection variance by 4x independent rollouts per candidate while keeping policy/utility unchanged",
+  "competing_explanations": [
+    "Sampling variance reduction does not improve biased estimator",
+    "20-cluster screen noise"
+  ],
+  "primary_outcome": "paired cluster match points",
+  "controls": "Unchanged champion defaults, same seeds/clocks/opponent, control trials=4",
+  "acceptance_criterion": "Screen gate: both audits pass, delta MP>=+0.02, spread delta>0; confirmation before adoption",
+  "stopping_rule": "20 clusters/40 games per arm; no interim outcomes",
+  "budget": "2000ms clocks, 20ms reserve, 4 workers each, 2100ms audit ceiling",
+  "preregistered": true,
+  "verified_after_final_edit": true,
+  "claims": [
+    {
+      "text": "M1464 postmortem identified 4-trial seed instability 7/36 roots and M1465 preflight showed 6x16 changes 14/60 actions with no >2000ms call.",
+      "level": "Unit-tested",
+      "evidence": {
+        "command": "m1464_postmortem.py; m1465_trial_budget_preflight.py",
+        "artifact": "ai-vault-scrabble/AI_Vault/experiments/M1464_postmortem.json; M1465_development_preflight.json",
+        "result": "160 control games; 7/36 unstable (5/18 loss vs 2/18 win); preflight candidate max 816.3ms zero >2000ms; repeats 60/60",
+        "revision": "M1465-freeze-d28286289e2ee042a58072679e1cdef79b8102c47523a57855e6485fe6bde1de",
+        "exit_code": 0
+      }
+    },
+    {
+      "text": "Both M1465 arms passed blind audits and source freeze verify with only trials=4 vs 16 differing.",
+      "level": "Independently verified",
+      "evidence": {
+        "command": "m1465_panel_tools.py verify; audit main control/candidate 20304083 20",
+        "artifact": "ai-vault-scrabble/AI_Vault/experiments/M1465_main_control_audit.json; M1465_main_candidate_audit.json",
+        "result": "freeze verified; both audits integrity_pass 40 games; zero >2100ms",
+        "revision": "M1465-freeze-d28286289e2ee042a58072679e1cdef79b8102c47523a57855e6485fe6bde1de",
+        "exit_code": 0
+      }
+    },
+    {
+      "text": "M1465 screen failed; candidate 16-0-24 vs control 17-1-22; delta MP -0.0375 CI [-0.2375,0.1625], spread +8.25; no default change.",
+      "level": "Inconclusive",
+      "evidence": {
+        "command": "m1465_panel_tools.py analyze",
+        "artifact": "ai-vault-scrabble/AI_Vault/experiments/M1465_summary.json; M1465_results.md",
+        "result": "advance_screen=false; adoption_authorized=false; seeds consumed",
+        "revision": "M1465-freeze-d28286289e2ee042a58072679e1cdef79b8102c47523a57855e6485fe6bde1de",
+        "exit_code": 0
+      }
+    }
+  ],
+  "requirements_matrix": "docs/research/reliability/matrices/M1465.json",
+  "test_discrimination": [
+    {
+      "id": "TD1",
+      "incorrect_implementation": "Set both arms to same trials or apply candidate trials to control inadvertently",
+      "mutant_or_defect_application": "Audit metadata asserts trials=4 control and trials=16 candidate; verified in both 40-game panels",
+      "observed_failure": "Would fail audit; observed both audits integrity_pass",
+      "reproduced": true
+    }
+  ],
+  "diff_audit": {
+    "base": "6b583c5d",
+    "unjustified_changes": [],
+    "justification_file": null
+  },
+  "regression_test_changes": [],
+  "review": {
+    "type": "fresh_context",
+    "packet": "M1464 postmortem, M1465 prereg/amendments/preflight/audits",
+    "findings": [
+      "Initial smoke launch typo and audit metadata expectation were caught pre-main and preserved in amendments 01/02 with fresh retired seeds.",
+      "Screen failed cleanly; no default change."
+    ],
+    "reproduced_findings": []
+  },
+  "statistical": {
+    "primary_metric": "paired cluster match points",
+    "effect_size": -0.0375,
+    "ci_low": -0.2375,
+    "ci_high": 0.1625,
+    "independent_validation_seeds": "20304083-20304102",
+    "preregistered": true,
+    "stopping_rule": "fixed 20 clusters / 40 games per arm",
+    "outcome": "rejected",
+    "confirmatory_validation": false
+  },
+  "raw_results_artifact": "ai-vault-scrabble/AI_Vault/experiments/M1465_summary.json",
+  "outcome": "rejected",
+  "implementation_accepted": true,
+  "experiment_accepted": false
+}

@@ -1,0 +1,93 @@
+{
+  "schema": "mitsake-verification-record/v1",
+  "experiment_id": "M1468",
+  "revision": "M1468-freeze-2a4f70c6aeecd55e07ec1bcef55b0679ec2a08c298fc6c1ad2e29f738624f287",
+  "risk_tier": 2,
+  "hypothesis": "Independent confirmation: common-rack paired trial sampling improves match points vs champion independent sampling on Macondo go auto",
+  "expected_mechanism": "Shared opponent-rack worlds reduce candidate-comparison Monte Carlo variance at equal 6x4 work",
+  "competing_explanations": [
+    "M1466 screen signal was noise",
+    "Confirmation failed to replicate screen gain"
+  ],
+  "primary_outcome": "paired cluster match points",
+  "controls": "Unchanged champion defaults; same seeds/clocks/opponent; pair_trial_samples false vs true",
+  "acceptance_criterion": "Confirmation gate: both audits pass, delta MP>=+0.03, 95% CI lower>0, spread delta>0; no adoption alone",
+  "stopping_rule": "60 clusters/120 games per arm; no interim outcomes",
+  "budget": "2000ms clocks, 20ms reserve, 4 workers each, 2100ms audit ceiling",
+  "preregistered": true,
+  "verified_after_final_edit": true,
+  "claims": [
+    {
+      "text": "Both M1468 120-game arms passed blind audits and source freeze verification.",
+      "level": "Independently verified",
+      "evidence": {
+        "command": "m1468_panel_tools.py verify; audit main control/candidate 20304188 60",
+        "artifact": "ai-vault-scrabble/AI_Vault/experiments/M1468_main_control_audit.json; M1468_main_candidate_audit.json",
+        "result": "freeze verified; both 120-game audits integrity_pass; zero >2100ms",
+        "revision": "M1468-freeze-2a4f70c6aeecd55e07ec1bcef55b0679ec2a08c298fc6c1ad2e29f738624f287",
+        "exit_code": 0
+      }
+    },
+    {
+      "text": "M1468 confirmation failed; candidate 39-0-81 vs control 42-0-78; delta MP -0.0250 CI [-0.1417,+0.0833], spread -5.417; no adoption.",
+      "level": "Inconclusive",
+      "evidence": {
+        "command": "m1468_panel_tools.py analyze",
+        "artifact": "ai-vault-scrabble/AI_Vault/experiments/M1468_summary.json; M1468_results.md",
+        "result": "confirmation_gate_passed=false; adoption_authorized=false; main seeds CONSUMED",
+        "revision": "M1468-freeze-2a4f70c6aeecd55e07ec1bcef55b0679ec2a08c298fc6c1ad2e29f738624f287",
+        "exit_code": 0
+      }
+    },
+    {
+      "text": "M1467 infrastructure failure excluded; fresh M1468 seeds used.",
+      "level": "Independently verified",
+      "evidence": {
+        "command": "ledger check; M1467_closeout.md",
+        "artifact": "ai-vault-scrabble/AI_Vault/experiments/M1467_closeout.md; docs/plan/benchmark-seeds.md",
+        "result": "M1467 main INVOKED_RETIRED; M1468 main 20304188-20304247 CONSUMED",
+        "revision": "M1468-freeze-2a4f70c6aeecd55e07ec1bcef55b0679ec2a08c298fc6c1ad2e29f738624f287",
+        "exit_code": 0
+      }
+    }
+  ],
+  "requirements_matrix": "docs/research/reliability/matrices/M1468.json",
+  "test_discrimination": [
+    {
+      "id": "TD1",
+      "incorrect_implementation": "Enable pairing in both arms or reuse M1466/M1467 seeds/outputs",
+      "mutant_or_defect_application": "Audit metadata checks pair flag false/true; ledger rows disjoint; prereg sources disjoint",
+      "observed_failure": "Would fail audit/ledger; observed both audits integrity_pass and fresh block consumed",
+      "reproduced": true
+    }
+  ],
+  "diff_audit": {
+    "base": "6b583c5d",
+    "unjustified_changes": [],
+    "justification_file": null
+  },
+  "regression_test_changes": [],
+  "review": {
+    "type": "fresh_context",
+    "packet": "M1466 screen, M1467 infra failure, M1468 confirmation prereg/audits/summary",
+    "findings": [
+      "M1466 screen gain did not replicate on independent fresh seeds; confirmation gate false; no adoption/default change."
+    ],
+    "reproduced_findings": []
+  },
+  "statistical": {
+    "primary_metric": "paired cluster match points",
+    "effect_size": -0.025,
+    "ci_low": -0.14166666666666666,
+    "ci_high": 0.08333333333333333,
+    "independent_validation_seeds": "20304188-20304247",
+    "preregistered": true,
+    "stopping_rule": "fixed 60 clusters / 120 games per arm",
+    "outcome": "rejected",
+    "confirmatory_validation": true
+  },
+  "raw_results_artifact": "ai-vault-scrabble/AI_Vault/experiments/M1468_summary.json",
+  "outcome": "rejected",
+  "implementation_accepted": true,
+  "experiment_accepted": false
+}

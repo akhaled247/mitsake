@@ -1,0 +1,410 @@
+#!/usr/bin/env python3
+"""Isolated deterministic tests for observability collectors/parsers/server.
+
+Use synthetic fixtures in temp directories and a mock HTTP service. No live
+research state is modified; no inference is triggered.
+"""
+from __future__ import annotations
+
+import json
+import os
+import subprocess
+import sys
+import tempfile
+import threading
+import time
+import unittest
+import urllib.error
+import urllib.parse
+import urllib.request
+from pathlib import Path
+from unittest import mock
+
+HERE = Path(__file__).resolve().parent
+OBS = HERE.parent
+ROOT = OBS.parent
+sys.path.insert(0, str(OBS))
+
+import parsers  # noqa: E402
+import collectors  # noqa: E402
+import server as dash_server  # noqa: E402
+
+
+def mk_temp():
+    return Path(tempfile.mkdtemp(prefix="mitsake-observability-test-"))
+
+
+class ParserTests(unittest.TestCase):
+    def test_redaction(self):
+        s = "python script.py --api_key=SECRET123 password: hunter2 TOKEN=abc BEARER_TOKEN=xyz normal=1"
+        out = parsers.redact(s, 500)
+        for secret in ("SECRET123", "hunter2", "abc", "xyz"):
+            self.assertNotIn(secret, out)
+        self.assertIn("<redacted>", out)
+        self.assertIn("normal=1", out)
+
+    def test_outcome_classification_all(self):
+        cases = {
+            "accepted and adopted": "Accepted",
+            "validated improvement": "Accepted",
+            "closed / screen gate failed": "Rejected",
+            "closed / regressed; no advance": "Rejected",
+            "closed / inconclusive result": "Inconclusive",
+            "CLOSED / INFRASTRUCTURE FAILURE": "Failed",
+            "closed / integrity stop, no outcome analysis": "Aborted",
+            "screen gate passed; advance to confirmation": "Pending validation",
+            "pending validation of independent seeds": "Pending validation",
+            "Actionable failure mode diagnostic": "Recorded",
+        }
+        for text, expected in cases.items():
+            self.assertEqual(parsers.classify_outcome(text), expected, text)
+        self.assertEqual(parsers.classify_outcome(None), "Pending analysis")
+
+    def test_jsonl_multiple_objects_and_partial(self):
+        text = '{"experiment":"X1","outcome":"closed"}{"experiment":"X2","outcome":"inconclusive"}\n{bad json\n{"experiment":"X3","outcome":"ok"}'
+        objs, issues = parsers.parse_jsonl_objects(text)
+        self.assertEqual([o["experiment"] for o in objs], ["X1", "X2", "X3"])
+        self.assertEqual(len(issues), 1)
+        self.assertEqual(issues[0]["line"], 2)
+
+    def test_extract_record_metrics_and_config_groups(self):
+        r1 = parsers.extract_experiment_record({
+            "experiment": "M9001", "date": "2026-01-01", "hypothesis": "H1",
+            "config": "20 fresh seat-swapped clusters, 40 games/arm; Macondo Zig v1.0.8, NWL23/WESPA, 4 workers, 2000ms clocks, 2100ms audit ceiling",
+            "primary_metric": "paired cluster match points",
+            "metrics": {"delta_mp": 0.05, "mp_ci95": [0.01, 0.09], "wdl_control": "10-0-10", "wdl_candidate": "12-0-8"},
+            "outcome": "screen gate passed; advance to confirmation",
+        })
+        r2 = parsers.extract_experiment_record({
+            "experiment": "M9002", "date": "2026-01-02", "hypothesis": "H2",
+            "config": "60 fresh seat-swapped clusters, 120 games/arm; Macondo Zig v1.0.8, NWL23/WESPA, 4 workers, 2000ms clocks, 2100ms audit ceiling",
+            "metrics": {"delta_mp": 0.02, "mp_ci95": [-0.01, 0.05]}, "outcome": "closed / confirmation gate failed",
+        })
+        self.assertEqual(r1["outcome_class"], "Pending validation")
+        self.assertEqual(r2["outcome_class"], "Rejected")
+        self.assertEqual(r1["metrics"]["sample_size"], "20 clusters, 40 games/arm")
+        self.assertEqual(r1["config_group"]["key"], r2["config_group"]["key"], "count normalization should group compatible configs")
+        r3 = parsers.extract_experiment_record({"experiment": "M9003", "config": "20 clusters, 40 games/arm; Quackle 1.x, CSW24, 1 worker", "outcome": "inconclusive"})
+        self.assertNotEqual(r1["config_group"]["key"], r3["config_group"]["key"])
+
+    def test_eta_stable_variable_indeterminate_and_paused(self):
+        stable = parsers.eta_from_completion_times([10.0, 10.1, 9.9, 10.0, 10.05, 9.95, 10.02, 9.98, 10.01], 10)
+        self.assertTrue(stable["available"]); self.assertEqual(stable["confidence"], "high"); self.assertAlmostEqual(stable["eta_seconds"], 100.0, delta=1.0)
+        self.assertLessEqual(stable["eta_low_seconds"], stable["eta_seconds"]); self.assertGreaterEqual(stable["eta_high_seconds"], stable["eta_seconds"])
+        var = parsers.eta_from_completion_times([5.0, 40.0, 8.0, 60.0, 10.0], 4)
+        self.assertIn(var["confidence"], ("moderate", "low")); self.assertGreater(var["eta_high_seconds"], var["eta_low_seconds"])
+        ind = parsers.eta_from_completion_times([], 10)
+        self.assertFalse(ind["available"]); self.assertEqual(ind["status"], "indeterminate")
+        complete = parsers.eta_from_completion_times([10.0], 0)
+        self.assertTrue(complete["available"]); self.assertEqual(complete["eta_seconds"], 0)
+        low_override = parsers.eta_from_completion_times([10.0] * 10, 5, confidence_override="low")
+        self.assertEqual(low_override["confidence"], "low")
+        # paused workload: remaining >0 with no new completion timing still yields prior/indeterminate, never zero
+        paused = parsers.eta_from_completion_times([], 5, wall_times_s=None)
+        self.assertFalse(paused["available"]); self.assertEqual(paused["remaining_units"], 5)
+
+    def test_command_feature_extraction_and_prereg(self):
+        cmd = r'''$experiments=...; foreach($arm in @('control','candidate')) { $id="M9004_main_$arm"; $argsList=@('scripts\ex043_macondo_panel.py','--base-seed','20304001','--games','120','--search-workers','4','--search-total-decision-deadline-ms','2000'); if($arm -eq 'candidate'){$argsList += '--search-pair-trial-samples'} }'''
+        f = parsers.parse_job_command_features(cmd)
+        self.assertEqual(f["experiment_ids"]["base_ids"], ["M9004"])
+        self.assertEqual(f["experiment_ids"]["arms"], ["control", "candidate"])
+        self.assertEqual(f["games"], 120); self.assertEqual(f["base_seed"], 20304001)
+        self.assertEqual(f["workers"], 4); self.assertEqual(f["decision_deadline_ms"], 2000)
+        md = """\ufeff# M9004: synthetic confirmation\n\n## Question and hypothesis\n\nTesting shared sampling versus baseline.\n\n## Arms and conditions\n\n- Control: standard sampling.\n- Candidate: shared sampled worlds.\n\n## Acceptance criteria\n\nGate: delta >= +0.02 and positive spread.\n"""
+        p = parsers.parse_preregistration(md)
+        self.assertEqual(p["title"], "M9004: synthetic confirmation")
+        self.assertIn("shared sampling", p["hypothesis"])
+        self.assertIn("standard sampling", p["baseline"])
+        self.assertIn("shared sampled worlds", p["candidate"])
+        self.assertIn("delta >= +0.02", p["acceptance"])
+
+    def test_closeout_bom_and_id(self):
+        md = "\ufeff# M9009 closeout - infrastructure failure\n\n**CLOSED / INFRASTRUCTURE FAILURE / NO STRENGTH INFERENCE.** No summary.\n"
+        c = parsers.parse_closeout_markdown(md, "C:/repo/vault/M9009_closeout.md", 1234567890)
+        self.assertEqual(c["id"], "M9009"); self.assertEqual(c["outcome_class"], "Failed"); self.assertIn("NO STRENGTH INFERENCE", c["outcome"])
+
+
+class ProgressTrackerTests(unittest.TestCase):
+    def test_incremental_partial_malformed_rotation_arms(self):
+        d = mk_temp(); p = d / "M9001_main_control_progress.jsonl"
+        tr = collectors.ProgressTracker()
+        # partial first line, then completion of partial in same file
+        full = {"record_type": "panel_start", "experiment_id": "M9001_main_control", "games": 3, "started_unix_ns": 1_000_000_000_000,
+                "opponent_id": "mock-opp", "base_seed": 1}
+        line = json.dumps(full) + "\n"
+        p.write_text(line[:20], encoding="utf-8")
+        tr.update(p); self.assertEqual(tr.panel, {})
+        with p.open("a", encoding="utf-8") as f: f.write(line[20:])
+        tr.update(p); self.assertEqual(tr.panel["games"], 3); self.assertEqual(tr.panel["experiment_id"], "M9001_main_control")
+        with p.open("a", encoding="utf-8") as f:
+            for i in range(2):
+                f.write(json.dumps({"record_type": "game_start", "game_index": i, "started_unix_ns": (1 + i) * 1_000_000_000_000}) + "\n")
+                f.write(json.dumps({"record_type": "game_complete", "game_index": i, "completed_unix_ns": (1 + i) * 1_000_000_000_000 + 5_000_000_000,
+                                    "row": {"wall_seconds": 5, "spread_search": i}}) + "\n")
+            f.write("{broken json\n")
+            f.write(json.dumps({"record_type": "game_error", "error": "timeout"}) + "\n")
+        tr.update(p); s = tr.summary()
+        self.assertEqual(s["completed"], 2); self.assertEqual(s["started"], 2); self.assertEqual(s["malformed_lines"], 1); self.assertEqual(s["errors"], 1)
+        self.assertEqual(s["expected"], 3); self.assertEqual(len(s["completion_times"]), 2)
+        # incremental no double count
+        tr.update(p); self.assertEqual(tr.summary()["completed"], 2)
+        # rotation/truncation resets counters
+        p.write_text(json.dumps({"record_type": "panel_start", "games": 2}) + "\n" + json.dumps({"record_type": "game_complete", "game_index": 0, "completed_unix_ns": 2_000_000_000_000}) + "\n", encoding="utf-8")
+        tr.update(p); s2 = tr.summary()
+        self.assertEqual(s2["expected"], 2); self.assertEqual(s2["completed"], 1); self.assertEqual(s2["errors"], 0)
+        # missing file does not crash and is flagged
+        p.unlink(); tr2 = collectors.ProgressTracker(); tr2.update(p); self.assertTrue(tr2.missing)
+
+    def test_missing_and_malformed_progress_no_crash(self):
+        d = mk_temp(); p = d / "p.jsonl"; p.write_text("\n\nnot-json\n{rubbish", encoding="utf-8")
+        tr = collectors.ProgressTracker().update(p)
+        self.assertEqual(tr.malformed, 1); self.assertEqual(tr.completed, 0)
+
+
+class ProcessAttributionTests(unittest.TestCase):
+    def test_attribution_main_child_harness_uncertain_opencode(self):
+        active = [{"base_id": "M9001", "id": "M9001", "arm_ids": ["M9001_main_control"]}]
+        procs = {
+            10: {"pid": 10, "ppid": 1, "name": "powershell.exe", "command": "$id='M9001_main_control'"},
+            11: {"pid": 11, "ppid": 10, "name": "python.exe", "command": "ex043_macondo_panel.py --experiment-id M9001_main_control"},
+            12: {"pid": 12, "ppid": 11, "name": "macondo-zig.exe", "command": "macondo-zig.exe"},
+            13: {"pid": 13, "ppid": 1, "name": "python.exe", "command": "observability/server.py"},
+            14: {"pid": 14, "ppid": 1, "name": "python.exe", "command": "mitsake/scripts/random_unlinked.py"},
+            15: {"pid": 15, "ppid": 1, "name": "opencode.exe", "command": "opencode"},
+        }
+        a10 = parsers.attribution_for_process(procs[10], active, procs)
+        a11 = parsers.attribution_for_process(procs[11], active, procs)
+        a12 = parsers.attribution_for_process(procs[12], active, procs)
+        a13 = parsers.attribution_for_process(procs[13], active, procs)
+        a14 = parsers.attribution_for_process(procs[14], active, procs)
+        a15 = parsers.attribution_for_process(procs[15], active, procs)
+        self.assertEqual(a10["group"], "main_job"); self.assertEqual(a10["base_id"], "M9001")
+        self.assertEqual(a11["group"], "main_job"); self.assertEqual(a11["experiment_id"], "M9001_main_control"); self.assertEqual(a11["confidence"], "direct")
+        self.assertEqual(a12["group"], "main_job"); self.assertEqual(a12["confidence"], "inherited")
+        self.assertEqual(a13["group"], "harness")
+        self.assertEqual(a14["group"], "uncertain")
+        self.assertEqual(a15["group"], "opencode_service")
+
+    def test_process_collector_cpu_pid_reuse_and_disappearance(self):
+        d = mk_temp(); cfg = collectors.ServiceConfig(); cfg.root = d
+        pc = collectors.ProcessCollector(cfg)
+        t = {"now": 100.0}
+        def fake_time(): return t["now"]
+        creation = "2026-01-01T00:00:00"
+        sample1 = [{"ProcessId": 100, "ParentProcessId": 1, "Name": "python.exe", "CreationDate": creation,
+                    "CommandLine": "python ex043_macondo_panel.py --experiment-id M9001", "WorkingSetSize": 2048,
+                    "UserModeTime": 10_000_000, "KernelModeTime": 0}]
+        sample2 = [{"ProcessId": 100, "ParentProcessId": 1, "Name": "python.exe", "CreationDate": creation,
+                    "CommandLine": "python ex043_macondo_panel.py --experiment-id M9001", "WorkingSetSize": 3000,
+                    "UserModeTime": 30_000_000, "KernelModeTime": 0}]
+        with mock.patch.object(pc, "_query", side_effect=[sample1, sample2]), mock.patch("collectors.time.time", side_effect=fake_time):
+            r1 = pc.collect()
+            self.assertEqual(len(r1["processes"]), 1); self.assertIsNone(r1["processes"][0]["cpu_percent"])
+            t["now"] = 110.0
+            r2 = pc.collect()
+            p = r2["processes"][0]
+            self.assertAlmostEqual(p["cpu_seconds"], 3.0, places=2); self.assertAlmostEqual(p["cpu_percent"], 20.0, places=1)
+            # PID disappears -> recent_ended; new process with same PID different creation must be distinct and no stale CPU delta
+            t["now"] = 120.0
+            sample3 = [{"ProcessId": 100, "ParentProcessId": 1, "Name": "python.exe", "CreationDate": "2026-01-01T00:00:20",
+                        "CommandLine": "python ex043_macondo_panel.py --experiment-id M9002", "WorkingSetSize": 4000,
+                        "UserModeTime": 5_000_000, "KernelModeTime": 0}]
+            with mock.patch.object(pc, "_query", return_value=sample3):
+                r3 = pc.collect()
+            self.assertEqual(len(r3["processes"]), 1); self.assertIsNone(r3["processes"][0]["cpu_percent"])
+            self.assertTrue(any("process disappeared" in x["observed"] for x in r3["recent_ended"]))
+
+    def test_category_heuristic(self):
+        self.assertEqual(parsers.process_category("macondo-zig.exe", "x"), "opponent_engine")
+        self.assertEqual(parsers.process_category("python.exe", "python scripts/ex043_macondo_panel.py --games 10"), "benchmark_runner")
+        self.assertEqual(parsers.process_category("python.exe", "observability/server.py"), "harness_infrastructure")
+        self.assertEqual(parsers.process_category("powershell.exe", "$id='M1468_main_control'"), "shell_launcher")
+
+
+class CollectorIntegrationTests(unittest.TestCase):
+    def test_missing_prereg_and_malformed_records(self):
+        d = mk_temp(); d_cache = collectors.DirCache(d, ttl=0)
+        self.assertEqual(parsers.parse_preregistration("")["title"], None)
+        p = d / "experiments.jsonl"; p.write_text('{"experiment":"M1","outcome":"accepted"}{"experiment":"M2"}\n{broken\n', encoding="utf-8")
+        objs, issues = parsers.parse_jsonl_objects(p.read_text())
+        self.assertEqual(len(objs), 2); self.assertEqual(len(issues), 1)
+
+    def test_multiple_concurrent_active_experiments_and_progress(self):
+        d = mk_temp(); entries_dir = d / "experiments"; entries_dir.mkdir()
+        # two synthetic active jobs
+        base1 = entries_dir / "M9001_main_control_progress.jsonl"
+        lines = [{"record_type": "panel_start", "experiment_id": "M9001_main_control", "games": 2, "started_unix_ns": 1_000_000_000_000}]
+        for i in range(2):
+            lines.append({"record_type": "game_complete", "game_index": i, "completed_unix_ns": (1 + i * 10) * 1_000_000_000_000, "row": {"wall_seconds": 10, "spread_search": 1}})
+        base1.write_text("\n".join(json.dumps(x) for x in lines) + "\n", encoding="utf-8")
+        base2 = entries_dir / "M9002_main_candidate_progress.jsonl"
+        base2.write_text(json.dumps({"record_type": "panel_start", "experiment_id": "M9002_main_candidate", "games": 1, "started_unix_ns": 2_000_000_000_000}) + "\n", encoding="utf-8")
+        cfg = collectors.ServiceConfig(); cfg.root = d
+        coll = collectors.ExperimentCollector(cfg, collectors.DirCache(entries_dir, ttl=0), collectors.JsonFileCache(ttl=0))
+        jobs = [
+            {"id": "sh_1", "session_id": "s", "kind": "shell", "title": "job1", "status": "running", "output_preview": None, "error_preview": None, "time_created": 1000, "time_updated": 2000, "shell_id": "sh_1",
+             "command_full": "foreach($arm in @('control','candidate')) { $id=\"M9001_main_$arm\"; --games 2 } ex043_macondo_panel.py"},
+            {"id": "sh_2", "session_id": "s", "kind": "shell", "title": "job2", "status": "running", "output_preview": None, "error_preview": None, "time_created": 3000, "time_updated": 4000, "shell_id": "sh_2",
+             "command_full": "foreach($arm in @('control','candidate')) { $id=\"M9002_main_$arm\"; --games 1 } ex043_macondo_panel.py"},
+        ]
+        coll._jobs = lambda sid: (jobs, None)
+        coll._recent_records = lambda: ([], [])
+        coll._checkpoint_text = lambda: "**Git HEAD:** abc1234; **Objective:** synthetic"
+        coll._git_head = lambda: "abc1234"
+        coll._find_prereg = lambda base, entries: None
+        coll._audit_summary = lambda base, entries: []
+        coll._exit_artifacts = lambda arms, entries: []
+        with mock.patch.object(collectors, "EXPERIMENTS_DIR", entries_dir):
+            out = coll.collect()
+        ids = [e["id"] for e in out["active_experiments"]]
+        self.assertEqual(sorted(ids), ["M9001", "M9002"])
+        e1 = next(e for e in out["active_experiments"] if e["id"] == "M9001")
+        self.assertEqual(e1["progress"]["completed_units"], 2); self.assertEqual(e1["progress"]["expected_units"], 4)
+        self.assertTrue(e1["eta"]["available"])
+        e2 = next(e for e in out["active_experiments"] if e["id"] == "M9002")
+        self.assertEqual(e2["progress"]["expected_units"], 2); self.assertEqual(e2["progress"]["completed_units"], 0)
+        self.assertFalse(e2["eta"]["available"])
+
+    def test_history_latest_pending_stale_and_missing(self):
+        d = mk_temp(); research = d / "research"; research.mkdir(); vault = d / "vault"; vault.mkdir()
+        expfile = research / "EXPERIMENTS.jsonl"
+        expfile.write_text(
+            json.dumps({"experiment": "M9001", "date": "2026-01-01", "hypothesis": "A", "config": "20 clusters, 40 games/arm; MockOpp v1", "metrics": {"delta_mp": 0.1, "mp_ci95": [0.01, 0.2]}, "outcome": "accepted"}) + "\n" +
+            json.dumps({"experiment": "M9002", "date": "2026-01-02", "hypothesis": "B", "config": "20 clusters, 40 games/arm; MockOpp v2", "metrics": {}, "outcome": None}) + "\n",
+            encoding="utf-8")
+        closeout = vault / "M9003_closeout.md"
+        closeout.write_text("\ufeff# M9003 closeout - infrastructure failure\n\n**CLOSED / INFRASTRUCTURE FAILURE / NO STRENGTH INFERENCE.**\n", encoding="utf-8")
+        cp = research / "SESSION_CHECKPOINT.md"; cp.write_text("**Baseline champion:** synthetic baseline\n**Next action:** synthetic next\n", encoding="utf-8")
+        neg = research / "NEGATIVE_RESULTS.md"; neg.write_text("failed idea\n", encoding="utf-8")
+        backlog = vault / "HYPOTHESIS_BACKLOG.md"; backlog.write_text("## Idea A\n## Idea B\n", encoding="utf-8")
+        with mock.patch.object(collectors, "EXPERIMENTS_JSONL", expfile), mock.patch.object(collectors, "CHECKPOINT", cp), \
+             mock.patch.object(collectors, "CHAMPION_REGISTRY", vault / "missing.md"), mock.patch.object(collectors, "HISTORY_BACKLOG", backlog), \
+             mock.patch.object(collectors, "NEGATIVE_RESULTS", neg):
+            h = collectors.HistoryCollector(collectors.JsonFileCache(ttl=0), collectors.DirCache(vault, ttl=0)).collect()
+        self.assertEqual(h["latest_completed"]["id"], "M9003"); self.assertEqual(h["latest_completed"]["outcome_class"], "Failed")
+        self.assertEqual(len(h["experiments"]), 3)
+        self.assertIn("synthetic baseline", h["baseline_champion"])
+        self.assertGreaterEqual(len(h["config_groups"]), 2)
+        # missing files should not crash
+        with mock.patch.object(collectors, "EXPERIMENTS_JSONL", d / "nope.jsonl"), mock.patch.object(collectors, "CHECKPOINT", d / "nope.md"), \
+             mock.patch.object(collectors, "CHAMPION_REGISTRY", d / "nope2.md"), mock.patch.object(collectors, "HISTORY_BACKLOG", d / "nope3.md"), \
+             mock.patch.object(collectors, "NEGATIVE_RESULTS", d / "nope4.md"):
+            h2 = collectors.HistoryCollector(collectors.JsonFileCache(ttl=0), collectors.DirCache(vault, ttl=0)).collect()
+        self.assertEqual([x["id"] for x in h2["experiments"]], ["M9003"]); self.assertEqual(h2["latest_completed"]["id"], "M9003")
+
+    def test_stale_collector_preserves_last_data_and_flags_error(self):
+        class Dummy(collectors.BaseCollector):
+            def __init__(self):
+                super().__init__("dummy", interval=1, stale_after_s=1)
+                self.fail = False
+            def collect(self):
+                if self.fail:
+                    raise RuntimeError("temporary failure")
+                return {"value": 42}
+        c = Dummy(); c.run_collect(); self.assertEqual(c.get_data()["value"], 42); self.assertTrue(c.health()["healthy"])
+        c.fail = True; c.run_collect(); self.assertEqual(c.get_data()["value"], 42)
+        h = c.health(); self.assertFalse(h["healthy"]); self.assertIn("temporary failure", h["error"]); self.assertTrue(h["stale"])
+        c.fail = False; c.run_collect(); self.assertTrue(c.health()["healthy"])
+
+    def test_supervisor_missing_state_marks_error(self):
+        sc = collectors.SupervisorCollector(); d = mk_temp()
+        sc.state_path = d / "missing.json"; sc.log_path = d / "missing.log"
+        sc.run_collect(); self.assertFalse(sc.health()["healthy"]); self.assertIn("missing", sc.health()["error"].lower())
+
+    def test_allowance_projection_and_semantics(self):
+        # synthetic projection helper via temp history file
+        d = mk_temp(); hist = d / "allowance_history.jsonl"
+        now = int(time.time() * 1000)
+        hist.write_text("\n".join(json.dumps({"timestamp_ms": now - 3600_000, "go": {"rolling": {"percent": 10}, "weekly": {"percent": 2}, "monthly": {"percent": 1}}}) for _ in [0]) + "\n" + json.dumps({"timestamp_ms": now, "go": {"rolling": {"percent": 12}, "weekly": {"percent": 3}, "monthly": {"percent": 1}}}) + "\n", encoding="utf-8")
+        ac = collectors.AllowanceCollector(collectors.ServiceConfig())
+        with mock.patch.object(collectors, "ALLOWANCE_HISTORY", hist):
+            p = ac._project({"rolling": {"percent": 12}, "weekly": {"percent": 3}, "monthly": {"percent": 1}})
+        self.assertAlmostEqual(p["rolling"]["rate_pct_per_hour"], 2.0, places=2); self.assertEqual(p["monthly"]["eta_hours_to_100"], None)
+
+
+class SecurityAndHttpTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        class FakeService:
+            def snapshot(self):
+                return {
+                    "schema": "test", "generated_at": parsed_iso(), "generated_ms": int(time.time() * 1000),
+                    "service": {"uptime_seconds": 1, "host": "127.0.0.1", "port": 0, "read_only": True, "refresh_intervals": {}},
+                    "collectors": {"runtime": {"healthy": True, "stale": False, "age_seconds": 1, "error": None}},
+                    "main": {"title": "Synthetic Test", "operational_state": "ACTIVE_RESEARCH"},
+                    "current_experiments": [], "between_experiments": True, "latest_completed": None,
+                    "history": {"experiments": [], "parse_issues": []}, "efficiency": {}, "alerts": [], "known_gaps": [],
+                }
+            def stop(self): pass
+        cls.temp_dir = mk_temp()
+        cls.fake = FakeService()
+        cls.httpd = dash_server.DashboardHTTPServer(("127.0.0.1", 0), dash_server.Handler, cls.fake, collectors.ServiceConfig())
+        cls.port = cls.httpd.server_address[1]
+        cls.thread = threading.Thread(target=cls.httpd.serve_forever, daemon=True); cls.thread.start()
+        cls.base = f"http://127.0.0.1:{cls.port}"
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.httpd.shutdown(); cls.httpd.server_close()
+
+    def req(self, path, method="GET", data=None):
+        r = urllib.request.Request(self.base + path, method=method, data=data, headers={"Content-Type": "application/json"})
+        try:
+            with urllib.request.urlopen(r, timeout=5) as resp:
+                return resp.status, dict(resp.headers), resp.read().decode("utf-8")
+        except urllib.error.HTTPError as e:
+            body = e.read().decode("utf-8")
+            e.close()
+            return e.code, dict(e.headers), body
+
+    def test_health_snapshot_headers_static(self):
+        st, hd, body = self.req("/api/health"); self.assertEqual(st, 200); self.assertEqual(json.loads(body)["status"], "ok")
+        st, hd, body = self.req("/api/snapshot"); self.assertEqual(st, 200); self.assertEqual(json.loads(body)["main"]["title"], "Synthetic Test")
+        self.assertIn("no-store", hd.get("Cache-Control", "")); self.assertIn("Content-Security-Policy", hd)
+        st, hd, body = self.req("/"); self.assertEqual(st, 200); self.assertIn("Mitsake Research Observatory", body)
+        st, hd, body = self.req("/styles.css"); self.assertEqual(st, 200)
+        st, hd, body = self.req("/app.js"); self.assertEqual(st, 200); self.assertIn("/api/snapshot", body)
+
+    def test_read_only_methods_and_artifact_restrictions(self):
+        for m in ("POST", "PUT", "DELETE", "PATCH"):
+            st, hd, body = self.req("/api/snapshot", method=m, data=b"{}")
+            self.assertEqual(st, 405, m)
+        # path traversal / outside roots blocked
+        for p in ("/api/artifact?path=../etc/passwd", "/api/artifact?path=C:/Windows/win.ini", "/api/artifact?path=observability/server.py"):
+            st, hd, body = self.req(p); self.assertIn(st, (400, 403, 404), p)
+        # allowed root artifact endpoint works on a synthetic file under docs/research? Use real small docs/research file read-only (safe)
+        st, hd, body = self.req("/api/artifact?path=" + urllib.parse.quote("docs/research/README.md"))
+        self.assertEqual(st, 200); self.assertIn("content", json.loads(body))
+
+    def test_collector_endpoints_and_404(self):
+        st, hd, body = self.req("/api/collectors"); self.assertEqual(st, 200)
+        st, hd, body = self.req("/api/experiments"); self.assertEqual(st, 200)
+        st, hd, body = self.req("/api/experiment/nope"); self.assertEqual(st, 404)
+        st, hd, body = self.req("/nope"); self.assertEqual(st, 404)
+
+
+def parsed_iso():
+    import datetime as dt
+    return dt.datetime.now(tz=dt.timezone.utc).isoformat()
+
+
+class ProductionHardcodingTests(unittest.TestCase):
+    def test_no_hardcoded_live_research_values_in_production_code(self):
+        prod = [OBS / "parsers.py", OBS / "collectors.py", OBS / "server.py", OBS / "static" / "index.html", OBS / "static" / "app.js", OBS / "static" / "styles.css"]
+        text = "\n".join(p.read_text(encoding="utf-8", errors="replace") for p in prod if p.exists())
+        for forbidden in ("M1468", "M1467", "ses_d4ffcf811ffexxDHtXQbn6hjwu", "24/7 Mitsake Development", "M1451"):
+            self.assertNotIn(forbidden, text, f"hard-coded live value found: {forbidden}")
+        # production JS must not use innerHTML with dynamic strings
+        app = (OBS / "static" / "app.js").read_text(encoding="utf-8")
+        self.assertNotIn("innerHTML", app)
+
+    def test_frontend_js_syntax_if_node_available(self):
+        try:
+            r = subprocess.run(["node", "--check", str(OBS / "static" / "app.js")], capture_output=True, text=True, timeout=20)
+        except FileNotFoundError:
+            self.skipTest("node unavailable")
+        self.assertEqual(r.returncode, 0, r.stderr)
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)

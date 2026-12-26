@@ -1,0 +1,11 @@
+﻿# M1298 M1295 shared-state postmortem: closeout
+
+M1298 is a descriptive diagnostic of the already completed M1295 panel. The two arms reached 185 exactly shared public turns, including 100 paired SearchAgent decisions, before paths diverged in the 40 paired games. Budget96 chose a different action on 35/100 shared decisions (35%): 27 changed the word set, 17 changed immediate score, 19 changed tile count, while 8 retained both score and word set. The first divergence was the SearchAgent action in 35 games and Macondo's action in five.
+
+At these same shared states, decision-wall median was 63.46 ms control vs 710.78 ms budget96 (11.2x); p95 164.81 vs 1,188.81 ms. Thus added search frequently changed the action, but M1295 did not demonstrate a match-point gain. These action changes alone do not show whether either move was better. The fixed state/action list and input hashes are preserved in `M1298_m1295_shared_state_diagnostic.json` and `M1298_m1295_shared_state_switches.json`.
+
+M1299 evaluated the first changed state per M1295 seed cluster on four matched hidden worlds under each of two fixed continuation policies. The budget96-root W/D delta was +0.0125 (cluster-bootstrap 95% CI [-0.100,+0.125]) under max-score continuation, and +0.05625 ([-0.03125,+0.1375]) under depth1-search continuation. Spread deltas were +4.425 ([-24.725,+32.225]) and +2.275 ([-13.175,+18.6375]). Neither continuation's W/D lower bound exceeded zero, so the registered fresh-follow-up screen failed. These are development estimates from M1295-selected states, not independent strength results.
+
+The initial M1299 runner completed all 160 root-pair cells and passed inline trace and same-world checks, then failed in summary construction because its spread bootstrap emitted 20 draws but indexed draw 1,000. The analysis-only recovery used the frozen progress file; no worlds were repeated and no gate changed. Rollout elapsed time was not persisted by the failed runner and is unavailable.
+
+No production source/default changed. No champion or external-strength inference. Next route: profile terminal rollout throughput and optimize a measured local bottleneck only if parity and cost evidence show that the saved compute can fund materially better decision evaluation.

@@ -1,0 +1,3 @@
+﻿# M1355 protocol amendment 01 — census runner recovery
+
+The first census invocation stopped before writing an output because the runner's secondary tie-break attempted numeric negation on string tile letters. It used no outcome fields and produced no result artifact. Keep the original seed block, eligibility, support rule, census metrics, 20-root requirement, and advance thresholds unchanged. Repair the tie handling by taking the first eligible omitted root in the existing stable native static-equity ranking. Rerun the same deterministic seed block as a census recovery, with a new source freeze and distinct output paths. This amendment does not authorize any action or outcome comparison.

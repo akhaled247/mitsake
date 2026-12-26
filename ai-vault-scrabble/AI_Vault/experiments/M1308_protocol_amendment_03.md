@@ -1,0 +1,3 @@
+﻿# M1308 protocol amendment 03 — amendment 02 correction
+
+The process was initially misread as exited because it had no new summary output; a later process-tree check confirmed the runner and its Python worker remained active, with `M1308_progress.jsonl` still open. Amendment 02's statement that the run stopped and its seed block was retired is void. The open progress and log paths were not moved; closed view/source-freeze/process metadata files were briefly moved and restored to their original names so the running process can complete its registered final integrity checks. The original corrected run on seeds 13080101–13080200 remains the sole M1308 primary run. No outcomes have been inspected. All selection/evaluation criteria remain unchanged.

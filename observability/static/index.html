@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mitsake Research Observatory</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="logo" aria-hidden="true">♜</span>
+        <div>
+          <h1>Mitsake Research Observatory</h1>
+          <div id="session-line" class="muted small">Loading session…</div>
+        </div>
+      </div>
+      <div class="top-meta">
+        <div id="state-pill" class="badge neutral">LOADING</div>
+        <div id="goal-pill" class="badge neutral">goal …</div>
+        <div id="supervisor-pill" class="badge neutral">supervisor …</div>
+        <div class="small muted" id="updated-line">—</div>
+      </div>
+    </header>
+    <nav class="tabs" id="tabs">
+      <button class="tab active" data-tab="overview">Overview</button>
+      <button class="tab" data-tab="history">Experiment history</button>
+      <button class="tab" data-tab="efficiency">Context &amp; allowance</button>
+      <button class="tab" data-tab="system">System &amp; provenance</button>
+    </nav>
+    <div id="alerts" class="alerts"></div>
+    <main id="content"></main>
+  </div>
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true" aria-label="Evidence artifact">
+    <div class="modal-card">
+      <div class="modal-head">
+        <strong id="modal-title">Evidence</strong>
+        <button id="modal-close" class="btn">Close</button>
+      </div>
+      <div id="modal-path" class="small muted"></div>
+      <pre id="modal-body" class="artifact-body"></pre>
+    </div>
+  </div>
+  <script src="/app.js"></script>
+</body>
+</html>

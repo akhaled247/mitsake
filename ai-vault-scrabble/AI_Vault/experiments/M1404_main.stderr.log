@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "C:\GitHub\scrabble\mitsake\scripts\m1404_dfpn_endgame_completion.py", line 210, in <module>
+    run()
+    ~~~^^
+  File "C:\GitHub\scrabble\mitsake\scripts\m1404_dfpn_endgame_completion.py", line 169, in run
+    result = {"experiment": "M1404", "stage": "paired_completion_screen_complete", **summarize(rows),
+                                                                                     ~~~~~~~~~^^^^^^
+  File "C:\GitHub\scrabble\mitsake\scripts\m1404_dfpn_endgame_completion.py", line 138, in summarize
+    "median_native_ms": {m: float(np.median([r[m]["elapsed_ms"] for r in complete[m]])) if complete[m] else None for m in complete},
+                                             ~^^^
+KeyError: 'ab'

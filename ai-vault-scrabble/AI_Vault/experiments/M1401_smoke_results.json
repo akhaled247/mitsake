@@ -1,0 +1,93 @@
+{
+  "experiment": "M1401",
+  "status": "SMOKE",
+  "seed_start": 14019001,
+  "games": 3,
+  "games_with_transitions": 3,
+  "transitions": 69,
+  "model_sha256": "5b6e44851f1f50d03424999c85c7f9a26e39b9ca556edbf78d47998951143f31",
+  "source_hashes": {
+    "training\\m1401_spatial_legal_action_order.py": "581964fb359c14ce29266651fff47ab03c502b573dfbc7e8756519d99748c43c",
+    "ai-vault-scrabble\\AI_Vault\\experiments\\M1401_spatial_legal_action_order_preregistration.md": "1cecff647f7c253d9c9be5f80b7a846eb1695b03132bb97cae62fa24083d3993",
+    "ai-vault-scrabble\\AI_Vault\\experiments\\M1373_models\\candidate.pt": "5b6e44851f1f50d03424999c85c7f9a26e39b9ca556edbf78d47998951143f31",
+    "training\\m1373_spatial_outcome.py": "326a8498020a6eaa69915990bf8c700eb7ea7e41fe3d1e2179d0b5b259eb0395",
+    "training\\m1243_spatial_value.py": "2d1bc2c2711bcd81b468a7c0d45721ac80e703d0d079f43669fdccfb49e8a35a",
+    "mitsake\\scrabble_native\\src\\lib.rs": "a3f74e554bc4cfad16667f962d08d640069759bf1bb0511b0fddf6dd028dc793",
+    "mitsake\\lexicons\\nwl23.txt": "fe303b9bee29cfe56415913e8c16bdc7c457631297bb1b74d242b16461dd540b",
+    "C:\\Users\\abdul\\AppData\\Local\\Packages\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\LocalCache\\local-packages\\Python313\\site-packages\\scrabble_native\\__init__.py": "b9fe3702d508f4551ff983392c5d74e5e56395e80146a298f8a1a149d9f2038b"
+  },
+  "mean_seconds_per_game": 2.17731996672228,
+  "metrics": {
+    "head_mrr": {
+      "mean": 0.19675263599361384,
+      "ci95": [
+        0.1465860984969339,
+        0.28970761054988575
+      ]
+    },
+    "static_mrr": {
+      "mean": 0.7579184704184705,
+      "ci95": [
+        0.621969696969697,
+        1.0
+      ]
+    },
+    "mrr_delta": {
+      "mean": -0.5611658344248566,
+      "ci95": [
+        -0.7102923894501143,
+        -0.468005498035675
+      ]
+    },
+    "head_top8": {
+      "mean": 0.29403053087263614,
+      "ci95": [
+        0.14285714285714285,
+        0.42105263157894735
+      ]
+    },
+    "static_top8": {
+      "mean": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ]
+    },
+    "top8_delta": {
+      "mean": -0.7059694691273638,
+      "ci95": [
+        -0.8571428571428572,
+        -0.5789473684210527
+      ]
+    }
+  },
+  "outcomes_or_hidden_tiles_used": false,
+  "rows_or_actions_persisted": false,
+  "per_game": [
+    {
+      "seed": 14019001,
+      "head_rr": 0.28970761054988575,
+      "static_rr": 1.0,
+      "head_top8": 0.42105263157894735,
+      "static_top8": 1.0,
+      "transitions": 19
+    },
+    {
+      "seed": 14019002,
+      "head_rr": 0.1465860984969339,
+      "static_rr": 0.6517857142857143,
+      "head_top8": 0.14285714285714285,
+      "static_top8": 1.0,
+      "transitions": 28
+    },
+    {
+      "seed": 14019003,
+      "head_rr": 0.15396419893402188,
+      "static_rr": 0.621969696969697,
+      "head_top8": 0.3181818181818182,
+      "static_top8": 1.0,
+      "transitions": 22
+    }
+  ],
+  "advance": false
+}

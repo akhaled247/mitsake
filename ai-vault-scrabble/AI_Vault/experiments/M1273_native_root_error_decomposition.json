@@ -1,0 +1,2997 @@
+{
+  "experiment": "M1273",
+  "stage": "outcome_blind_native_root_error_decomposition",
+  "strength_inference_permitted": false,
+  "protocol_outcomes_read": false,
+  "development_source": "M1126 control public views; exact M1254 positions excluded",
+  "backend": "Rust native SearchAgent depth1, six equity roots, four trials; guard off/on",
+  "reference": "64 common worlds/root; 32 discovery and 32 heldout depth2 legacy values",
+  "positions": 12,
+  "replicates_per_position": 16,
+  "reference_worlds_per_position": 64,
+  "seed": 127303021,
+  "lexicon_sha256": "fe303b9bee29cfe56415913e8c16bdc7c457631297bb1b74d242b16461dd540b",
+  "trace_sha256": {
+    "ai-vault-scrabble\\AI_Vault\\experiments\\M1126_control_cluster01_game0.trace.jsonl": "14323c4c0072a168b85b72fac551909b06e31f8363da06133e54305e515a606f",
+    "ai-vault-scrabble\\AI_Vault\\experiments\\M1126_control_cluster01_game1.trace.jsonl": "37f5317fb3a2ff1037376766e240f1713de77dfae4d5813e110b6f5ffbb4f7b0",
+    "ai-vault-scrabble\\AI_Vault\\experiments\\M1126_control_cluster02_game0.trace.jsonl": "1f69dcc4f69931f631df29414d90a0d638d185ea08388e2b62fdc1b9c0529f77",
+    "ai-vault-scrabble\\AI_Vault\\experiments\\M1126_control_cluster02_game1.trace.jsonl": "fee7a98b98a865b161d824d35a3204942c0b205eac0918eebdf2644d69038a2d",
+    "ai-vault-scrabble\\AI_Vault\\experiments\\M1126_control_cluster03_game0.trace.jsonl": "e6a0f291086d15815ba9c6ff2b4a68efea8e29f1dfe07497d2aeefba9723775f",
+    "ai-vault-scrabble\\AI_Vault\\experiments\\M1126_control_cluster03_game1.trace.jsonl": "711e60f9c0e74dd1203471f53bd0a702296cf17427f54ae3586575ddf6d614fb",
+    "ai-vault-scrabble\\AI_Vault\\experiments\\M1126_control_cluster04_game0.trace.jsonl": "2f546d1b547134308f5f0d6b0d97319f4f53ca7e5a34448c73b08a80527e83e4",
+    "ai-vault-scrabble\\AI_Vault\\experiments\\M1126_control_cluster04_game1.trace.jsonl": "bc74b7a8a8e6a2b3335f38b62b3bf2fc3a67b1cab828ee05020c7be97947caf0",
+    "ai-vault-scrabble\\AI_Vault\\experiments\\M1126_control_cluster05_game0.trace.jsonl": "a68e0fb82283608c42940b0cec181c4c90b2b019738f66b5ff67527255ee9774",
+    "ai-vault-scrabble\\AI_Vault\\experiments\\M1126_control_cluster05_game1.trace.jsonl": "11113dfbccb49558e6959562bea17f135a1e4ae1a77480adaad73282604a65c3",
+    "ai-vault-scrabble\\AI_Vault\\experiments\\M1126_control_cluster06_game0.trace.jsonl": "af6318f8c5023c1dc3894fa28219198c1d319a8c10dcdfcd6a18151235ecdf99",
+    "ai-vault-scrabble\\AI_Vault\\experiments\\M1126_control_cluster06_game1.trace.jsonl": "7547fc3225bad5858fa9e29bed334bd58da88107f18fb31bf39384b7d144a8b7",
+    "ai-vault-scrabble\\AI_Vault\\experiments\\M1126_control_cluster07_game0.trace.jsonl": "6b70a1faefa480e06f7e93b4b8bed80db87aa4918ba5217f9b499ed61bd058ed",
+    "ai-vault-scrabble\\AI_Vault\\experiments\\M1126_control_cluster07_game1.trace.jsonl": "b74772d84106e1a5e0fd2d8ab109570a865dd68b79a4ed65caf832da0cc09817",
+    "ai-vault-scrabble\\AI_Vault\\experiments\\M1126_control_cluster08_game0.trace.jsonl": "77b97866dad1e189cbe3a5606c6edbf9751a23250abfe4b6750a01e843af0818",
+    "ai-vault-scrabble\\AI_Vault\\experiments\\M1126_control_cluster08_game1.trace.jsonl": "be97e0759339fd814ae998985c97bdcc458b14f90004bc496b303b3bab62880d",
+    "ai-vault-scrabble\\AI_Vault\\experiments\\M1126_control_cluster09_game0.trace.jsonl": "b079e656b8179614d7c2d2376f178c9a5f7a457c607e1de8b223a8579b0c56a7",
+    "ai-vault-scrabble\\AI_Vault\\experiments\\M1126_control_cluster09_game1.trace.jsonl": "35010548326aafa757074aa512a0e31ce4a18510e33a2532af203de9373a3ce2",
+    "ai-vault-scrabble\\AI_Vault\\experiments\\M1126_control_cluster10_game0.trace.jsonl": "1d092c6e028e3cefa4b0d66b5bb8b791aa7464162d8adb421b34a89ea791f66b",
+    "ai-vault-scrabble\\AI_Vault\\experiments\\M1126_control_cluster10_game1.trace.jsonl": "2cedb4d536328292d4becd9a073089d0a54caf043ea8a69313ad41b21701840e",
+    "ai-vault-scrabble\\AI_Vault\\experiments\\M1126_control_cluster11_game0.trace.jsonl": "3c5a4052cb49ab232da1abe175a719b12d79df39d0f3ee94d1f312ae620c0fc5",
+    "ai-vault-scrabble\\AI_Vault\\experiments\\M1126_control_cluster11_game1.trace.jsonl": "541d0b8aeef2bc5ecad10d7e3fcbf3a4df4073c22de96337b1c9af6ef558e071",
+    "ai-vault-scrabble\\AI_Vault\\experiments\\M1126_control_cluster12_game0.trace.jsonl": "4e6c1798f015f59ec06c20022bf0475fc04b97eb42586cb04612e84c78708cfc",
+    "ai-vault-scrabble\\AI_Vault\\experiments\\M1126_control_cluster12_game1.trace.jsonl": "4ecf622e2484e6f20686f2edbd9a005e83cba6031118ea0eb9afb0b8f5ec8c17",
+    "ai-vault-scrabble\\AI_Vault\\experiments\\M1126_control_cluster13_game0.trace.jsonl": "4165081933d57227fbe7b2863bb722bdd10b8a369b1f732fb68b47352b169f3e",
+    "ai-vault-scrabble\\AI_Vault\\experiments\\M1126_control_cluster13_game1.trace.jsonl": "396a2a93569383b50cc3376d4a6b1d9236f85b4ddf56f86860789a995b47bc65",
+    "ai-vault-scrabble\\AI_Vault\\experiments\\M1126_control_cluster14_game0.trace.jsonl": "7607de28848ba63a2983d9449e6f4ff541cc3523e16a3bc85ec55576dc7a38ab",
+    "ai-vault-scrabble\\AI_Vault\\experiments\\M1126_control_cluster14_game1.trace.jsonl": "f5f52d4047673ab91be0cbd192997f400cc1666fb3ae6ebfbeccf016e1c04e5c",
+    "ai-vault-scrabble\\AI_Vault\\experiments\\M1126_control_cluster15_game0.trace.jsonl": "efa3804d4c4908a7ec60ac439015b9f6a0231afd597877516643e01fb1638db8",
+    "ai-vault-scrabble\\AI_Vault\\experiments\\M1126_control_cluster15_game1.trace.jsonl": "c8cc7a53d9c6042a6ea834f3f6d09993f85d6a095eb6685f6c54b59c38657d17",
+    "ai-vault-scrabble\\AI_Vault\\experiments\\M1126_control_cluster16_game0.trace.jsonl": "f8c996a1d0ece5b2d2b8982a39ad0e53ef2838aa53ff5c358ac466fc9e82797e",
+    "ai-vault-scrabble\\AI_Vault\\experiments\\M1126_control_cluster16_game1.trace.jsonl": "21f751a5094c1470982281ea87fda2bef9969a9000b9fd14fdd2b963454ad5d2",
+    "ai-vault-scrabble\\AI_Vault\\experiments\\M1126_control_cluster17_game0.trace.jsonl": "2487f012fca1f1570556696564a7c80e0f68809773edcd80beb52038d6fad5a1",
+    "ai-vault-scrabble\\AI_Vault\\experiments\\M1126_control_cluster17_game1.trace.jsonl": "32bdc6b8993464442c49ea5e0637bbf69cf40a18894b85b96331ced60830341e",
+    "ai-vault-scrabble\\AI_Vault\\experiments\\M1126_control_cluster18_game0.trace.jsonl": "9f8f0c11b60721ad49bd154ee67f4798c60355dc572a4cd8903a5ee39ea3355e",
+    "ai-vault-scrabble\\AI_Vault\\experiments\\M1126_control_cluster18_game1.trace.jsonl": "42a6f2508973b3a7897a872987055595807d80075eb159b92b2513626fbefdb5",
+    "ai-vault-scrabble\\AI_Vault\\experiments\\M1126_control_cluster19_game0.trace.jsonl": "c64157e14f9a3ef3f330e401ea9f4b509c34c54ad0b830f576249f3434990593",
+    "ai-vault-scrabble\\AI_Vault\\experiments\\M1126_control_cluster19_game1.trace.jsonl": "59242d76dcd99b0ce80f1d209f5c8e7e6fc322cec2e625a897a585c71dd749ca",
+    "ai-vault-scrabble\\AI_Vault\\experiments\\M1126_control_cluster20_game0.trace.jsonl": "00eb6e6719ee883ce63d513e131c64cfc2cb4d2fd1d8003589f878f34490190d",
+    "ai-vault-scrabble\\AI_Vault\\experiments\\M1126_control_cluster20_game1.trace.jsonl": "fc581160a2e9a453fe901b6e79f33a323112e39087ddbb2619c3beae964c5f30",
+    "ai-vault-scrabble\\AI_Vault\\experiments\\M1126_control_cluster21_game0.trace.jsonl": "9b7bb941ad35e01166ce9537ee5564ad32fd82204016031b2db2e9bb995cd8d6",
+    "ai-vault-scrabble\\AI_Vault\\experiments\\M1126_control_cluster21_game1.trace.jsonl": "bd2e3314efa64f46878a65651aa9250eea9ab127cefc8114acd2047a05d3ff04",
+    "ai-vault-scrabble\\AI_Vault\\experiments\\M1126_control_cluster22_game0.trace.jsonl": "a10706bf9e01b639878a2ef84af7f81f7d085d477353b65236cd24215b0deb14",
+    "ai-vault-scrabble\\AI_Vault\\experiments\\M1126_control_cluster22_game1.trace.jsonl": "9ca5c51c64fa10e5430e950fecd989c9ce3e5ca1b7008bc85bd8b5ddff9a21d3",
+    "ai-vault-scrabble\\AI_Vault\\experiments\\M1126_control_cluster23_game0.trace.jsonl": "9100e47220b3ced95c251f38a92477fa805737a3c6b888cc26e0a2d2b24b73ef",
+    "ai-vault-scrabble\\AI_Vault\\experiments\\M1126_control_cluster23_game1.trace.jsonl": "31125002ba356dc066355097bacc7064be6b7c4403e1ebbcdaf68375923b4330",
+    "ai-vault-scrabble\\AI_Vault\\experiments\\M1126_control_cluster24_game0.trace.jsonl": "b39a2278931f6ed02704ee8c82274a5f9cf0b749c1a77e57e0df9811a2a085f6",
+    "ai-vault-scrabble\\AI_Vault\\experiments\\M1126_control_cluster24_game1.trace.jsonl": "e519219432b40a4904fd4fe9ce614047682ee43754977d86f3abd4012d902869",
+    "ai-vault-scrabble\\AI_Vault\\experiments\\M1126_control_cluster25_game0.trace.jsonl": "7369ade2b5331514927bb41322815662eb206f1b90588d72b85ac54afd779450",
+    "ai-vault-scrabble\\AI_Vault\\experiments\\M1126_control_cluster25_game1.trace.jsonl": "a4f570f9fe7e4a25fca3d83fdfe08861514d44280453b825120197a05217241e",
+    "ai-vault-scrabble\\AI_Vault\\experiments\\M1126_control_cluster26_game0.trace.jsonl": "e5d93b7bea02c5ee36f0ad03c624f152ff69ec5a17b3b3f40cbac112f48c1b13",
+    "ai-vault-scrabble\\AI_Vault\\experiments\\M1126_control_cluster26_game1.trace.jsonl": "a198816f6e9e4d12bd06441050f8441b6c74320d7cc4635287f9a94881473f0c",
+    "ai-vault-scrabble\\AI_Vault\\experiments\\M1126_control_cluster27_game0.trace.jsonl": "dad717e03879ea0b971cc1755a4ed7a4af57bb780ee4fd4945fb1caff21f7aac",
+    "ai-vault-scrabble\\AI_Vault\\experiments\\M1126_control_cluster27_game1.trace.jsonl": "bb07be18a8a0ce2b277790d76e38c2ee15ea0ac4c72da85665426ddf8ea96548",
+    "ai-vault-scrabble\\AI_Vault\\experiments\\M1126_control_cluster28_game0.trace.jsonl": "7642b7a508002da42934a0100d8a8a6911a3d0caa360b435372fcd15767401f4",
+    "ai-vault-scrabble\\AI_Vault\\experiments\\M1126_control_cluster28_game1.trace.jsonl": "14a2f44d5d82e4e898eda04c773d6ecfb0e0666de3786876d63ce526bbe2041e",
+    "ai-vault-scrabble\\AI_Vault\\experiments\\M1126_control_cluster29_game0.trace.jsonl": "3cd225cc2c1e739bae5f506677e18442249275398233ddbc5c16df7ed6737c26",
+    "ai-vault-scrabble\\AI_Vault\\experiments\\M1126_control_cluster29_game1.trace.jsonl": "12740f19ae296f693947f9c42e23d247da0f504233e49f935ce842d4f23ea5d8",
+    "ai-vault-scrabble\\AI_Vault\\experiments\\M1126_control_cluster30_game0.trace.jsonl": "cbc2fc4c632cdd89ae0006130ffbca19ad596ae8af1c6a0541d0b6e36b272f47",
+    "ai-vault-scrabble\\AI_Vault\\experiments\\M1126_control_cluster30_game1.trace.jsonl": "a1a315e11b7092c72b33595b243bc84bb1d3bcf6476262fbbbdba1f6bc5f9277",
+    "ai-vault-scrabble\\AI_Vault\\experiments\\M1126_control_cluster31_game0.trace.jsonl": "8dcba36ce567005ef6590c986f6bbdf1d595f0f0def574da0c189e829e34553f",
+    "ai-vault-scrabble\\AI_Vault\\experiments\\M1126_control_cluster31_game1.trace.jsonl": "3495bf675e1176f3bcdcbc1aa9a0d1268bc78730c465f5d89558a526111052f5",
+    "ai-vault-scrabble\\AI_Vault\\experiments\\M1126_control_cluster32_game0.trace.jsonl": "060bdd8100e72dfcf356303930b874c918a16a5f08d0bdd40865dcd45e92af12",
+    "ai-vault-scrabble\\AI_Vault\\experiments\\M1126_control_cluster32_game1.trace.jsonl": "88d493a024c811323089b26d0523e709b18edf5a3b9ac9beb5f9dfe24f0f4b32",
+    "ai-vault-scrabble\\AI_Vault\\experiments\\M1126_control_cluster33_game0.trace.jsonl": "fc356b7a68dcf52802901aece105d22b9f3777026aa522eabd429aa195bedc12",
+    "ai-vault-scrabble\\AI_Vault\\experiments\\M1126_control_cluster33_game1.trace.jsonl": "1372f9795c92546681434f33edceacfaef1fc863d6614752b380b1076347d504",
+    "ai-vault-scrabble\\AI_Vault\\experiments\\M1126_control_cluster34_game0.trace.jsonl": "bcb645182b87f4959e6d263d31cf8f5bbedabca23c1de8ea3c32d73f71318f16",
+    "ai-vault-scrabble\\AI_Vault\\experiments\\M1126_control_cluster34_game1.trace.jsonl": "fbc8cdaeee4a92da83b6c9bf2d54b7c228ce9b9ab869420b83a20d8809433fd5",
+    "ai-vault-scrabble\\AI_Vault\\experiments\\M1126_control_cluster35_game0.trace.jsonl": "f1fc6c4f1590f8da54426a88bc65305d16d1ecf571e1c7b69361a6d0717eac1c",
+    "ai-vault-scrabble\\AI_Vault\\experiments\\M1126_control_cluster35_game1.trace.jsonl": "219e7a0dad7cfd13c0e1a32a73fc9da63cd2f5b518384b8e0fdc469bef82389e",
+    "ai-vault-scrabble\\AI_Vault\\experiments\\M1126_control_cluster36_game0.trace.jsonl": "2b070439b9e69056be4584eb8ec314d9c5344c43d7a5b658060143853583cc42",
+    "ai-vault-scrabble\\AI_Vault\\experiments\\M1126_control_cluster36_game1.trace.jsonl": "5c5824b8c8e6e3d08443a1285285e8419d235be28c66269690260ad2c6ef11ef",
+    "ai-vault-scrabble\\AI_Vault\\experiments\\M1126_control_cluster37_game0.trace.jsonl": "0d82d7885e82376187b2ddf5f3169a090036f0645498766294c4a24eeb5acdd0",
+    "ai-vault-scrabble\\AI_Vault\\experiments\\M1126_control_cluster37_game1.trace.jsonl": "a5053459be4852d31fa84b282695f608c84c2f45d450dfd4c65efde73e001902",
+    "ai-vault-scrabble\\AI_Vault\\experiments\\M1126_control_cluster38_game0.trace.jsonl": "1fc605f4131b0d00bdbef4ac49b833252a5174ab7b36715ef2818e7467d376a4",
+    "ai-vault-scrabble\\AI_Vault\\experiments\\M1126_control_cluster38_game1.trace.jsonl": "57ebcbe27b85ef276ef0ad918cc9c291309eb12c0ae2e425e46a54acba4af70f",
+    "ai-vault-scrabble\\AI_Vault\\experiments\\M1126_control_cluster39_game0.trace.jsonl": "3b32d768b9f9aa7c5350232583e3576312dfee2f54e6de11c93044f0b8634714",
+    "ai-vault-scrabble\\AI_Vault\\experiments\\M1126_control_cluster39_game1.trace.jsonl": "9ab8717ce89dff51877debfac24aa3a7c70e3e403f681be8c8d3471044e1072c",
+    "ai-vault-scrabble\\AI_Vault\\experiments\\M1126_control_cluster40_game0.trace.jsonl": "7a8cf4291fb97f3028fdae921b9d3e34a4c414d7db360584f913a593587d175c",
+    "ai-vault-scrabble\\AI_Vault\\experiments\\M1126_control_cluster40_game1.trace.jsonl": "db2fbe6a16130419763a07b53d59fb9a6c776cc0e28635e5cb1ff69eb41266ed"
+  },
+  "metrics": {
+    "raw_modal_share_mean": 0.4895833333333333,
+    "guarded_modal_share_mean": 0.8802083333333334,
+    "guard_override_rate": 0.4270833333333333,
+    "discovery_best_outside_production6_positions": 2,
+    "mean_omission_holdout_delta": 0.5381786218689134,
+    "mean_choice_holdout_gain_vs_discovery_best_production6": -1.6031603872130897
+  },
+  "rows": [
+    {
+      "phase": "early",
+      "cluster": 5,
+      "game_index": 0,
+      "bag_count": 77,
+      "legal_moves": 702,
+      "production_equity6_root_ids": [
+        "[\"play\",[[3,11,\"B\",false],[4,11,\"E\",false],[5,11,\"V\",false],[7,11,\"L\",false]]]",
+        "[\"play\",[[9,6,\"V\",false],[9,7,\"E\",false],[9,8,\"R\",false],[9,9,\"B\",false]]]",
+        "[\"play\",[[2,11,\"B\",false],[3,11,\"R\",false],[4,11,\"E\",false],[5,11,\"V\",false],[7,11,\"T\",false]]]",
+        "[\"play\",[[5,9,\"V\",false],[7,9,\"L\",false],[8,9,\"T\",false]]]",
+        "[\"play\",[[2,11,\"B\",false],[3,11,\"R\",false],[4,11,\"E\",false],[5,11,\"V\",false]]]",
+        "[\"play\",[[5,11,\"L\",false],[7,11,\"V\",false]]]"
+      ],
+      "union_root_ids": [
+        "[\"play\",[[3,11,\"B\",false],[4,11,\"E\",false],[5,11,\"V\",false],[7,11,\"L\",false]]]",
+        "[\"play\",[[9,6,\"V\",false],[9,7,\"E\",false],[9,8,\"R\",false],[9,9,\"B\",false]]]",
+        "[\"play\",[[2,11,\"B\",false],[3,11,\"R\",false],[4,11,\"E\",false],[5,11,\"V\",false],[7,11,\"T\",false]]]",
+        "[\"play\",[[5,9,\"V\",false],[7,9,\"L\",false],[8,9,\"T\",false]]]",
+        "[\"play\",[[2,11,\"B\",false],[3,11,\"R\",false],[4,11,\"E\",false],[5,11,\"V\",false]]]",
+        "[\"play\",[[5,11,\"L\",false],[7,11,\"V\",false]]]",
+        "[\"play\",[[7,11,\"L\",false],[7,12,\"E\",false],[7,13,\"V\",false],[7,14,\"S\",false]]]",
+        "[\"play\",[[2,11,\"B\",false],[3,11,\"R\",false],[4,11,\"E\",false],[5,11,\"V\",false],[7,11,\"T\",false],[8,11,\"S\",false]]]",
+        "[\"play\",[[7,11,\"R\",false],[7,12,\"E\",false],[7,13,\"V\",false],[7,14,\"S\",false]]]",
+        "[\"play\",[[7,11,\"V\",false],[8,11,\"E\",false],[9,11,\"R\",false],[10,11,\"T\",false],[11,11,\"S\",false]]]",
+        "[\"play\",[[9,6,\"V\",false],[9,7,\"E\",false],[9,8,\"R\",false],[9,9,\"B\",false],[9,10,\"S\",false]]]",
+        "[\"play\",[[7,11,\"R\",false],[7,12,\"E\",false],[7,13,\"B\",false],[7,14,\"S\",false]]]"
+      ],
+      "native_choices_guard_off_on": [
+        [
+          {
+            "index": 1,
+            "in_production_equity6": true
+          },
+          {
+            "index": 1,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 2,
+            "in_production_equity6": true
+          },
+          {
+            "index": 2,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 1,
+            "in_production_equity6": true
+          },
+          {
+            "index": 1,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 2,
+            "in_production_equity6": true
+          },
+          {
+            "index": 2,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 1,
+            "in_production_equity6": true
+          },
+          {
+            "index": 1,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 5,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 5,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 1,
+            "in_production_equity6": true
+          },
+          {
+            "index": 1,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 5,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 3,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 1,
+            "in_production_equity6": true
+          },
+          {
+            "index": 1,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 5,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ]
+      ],
+      "native_choice_counts_guard_off_on": [
+        [
+          4,
+          5,
+          2,
+          1,
+          0,
+          4,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          9,
+          5,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "native_modal_share_guard_off_on": [
+        0.3125,
+        0.5625
+      ],
+      "native_guard_override_replicates": 5,
+      "discovery_best_union_index": 0,
+      "discovery_best_outside_production6": false,
+      "discovery_best_outside_production6_holdout_delta": 0.0,
+      "choice_holdout_gain_vs_discovery_best_production6_mean": -3.1900046171504073,
+      "reference_discovery_means": [
+        38.62729323096573,
+        30.305376667529345,
+        29.23888811096549,
+        24.845530420541763,
+        27.33877301029861,
+        35.74432389717549,
+        33.30475695617497,
+        19.952106211334467,
+        33.6485353782773,
+        28.667080972343683,
+        24.457463270053267,
+        24.587992468848825
+      ],
+      "reference_holdout_means": [
+        27.566534121520817,
+        17.025930021889508,
+        27.033720592036843,
+        23.7821117406711,
+        20.787681618705392,
+        29.876926558092237,
+        22.98306727875024,
+        20.415436323732138,
+        25.59599344804883,
+        26.682889960706234,
+        13.958243753761053,
+        10.58031380455941
+      ]
+    },
+    {
+      "phase": "early",
+      "cluster": 15,
+      "game_index": 1,
+      "bag_count": 69,
+      "legal_moves": 539,
+      "production_equity6_root_ids": [
+        "[\"play\",[[5,4,\"R\",false],[6,4,\"E\",false],[7,4,\"A\",false],[8,4,\"T\",false],[9,4,\"I\",false],[10,4,\"V\",false],[11,4,\"E\",false]]]",
+        "[\"play\",[[1,4,\"R\",false],[2,4,\"E\",false],[3,4,\"A\",false],[5,4,\"T\",false],[6,4,\"I\",false],[7,4,\"V\",false],[8,4,\"E\",false]]]",
+        "[\"play\",[[0,11,\"V\",false],[1,11,\"I\",false],[2,11,\"R\",false],[3,11,\"E\",false]]]",
+        "[\"play\",[[0,11,\"V\",false],[1,11,\"I\",false],[2,11,\"E\",false],[3,11,\"R\",false]]]",
+        "[\"play\",[[2,11,\"R\",false],[3,11,\"E\",false],[5,11,\"T\",false],[6,11,\"I\",false],[7,11,\"V\",false],[8,11,\"E\",false]]]",
+        "[\"play\",[[0,11,\"V\",false],[1,11,\"E\",false],[2,11,\"R\",false],[3,11,\"I\",false],[5,11,\"T\",false]]]"
+      ],
+      "union_root_ids": [
+        "[\"play\",[[5,4,\"R\",false],[6,4,\"E\",false],[7,4,\"A\",false],[8,4,\"T\",false],[9,4,\"I\",false],[10,4,\"V\",false],[11,4,\"E\",false]]]",
+        "[\"play\",[[1,4,\"R\",false],[2,4,\"E\",false],[3,4,\"A\",false],[5,4,\"T\",false],[6,4,\"I\",false],[7,4,\"V\",false],[8,4,\"E\",false]]]",
+        "[\"play\",[[0,11,\"V\",false],[1,11,\"I\",false],[2,11,\"R\",false],[3,11,\"E\",false]]]",
+        "[\"play\",[[0,11,\"V\",false],[1,11,\"I\",false],[2,11,\"E\",false],[3,11,\"R\",false]]]",
+        "[\"play\",[[2,11,\"R\",false],[3,11,\"E\",false],[5,11,\"T\",false],[6,11,\"I\",false],[7,11,\"V\",false],[8,11,\"E\",false]]]",
+        "[\"play\",[[0,11,\"V\",false],[1,11,\"E\",false],[2,11,\"R\",false],[3,11,\"I\",false],[5,11,\"T\",false]]]"
+      ],
+      "native_choices_guard_off_on": [
+        [
+          {
+            "index": 0,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 1,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 1,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 1,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ]
+      ],
+      "native_choice_counts_guard_off_on": [
+        [
+          13,
+          3,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          16,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "native_modal_share_guard_off_on": [
+        0.8125,
+        1.0
+      ],
+      "native_guard_override_replicates": 3,
+      "discovery_best_union_index": 0,
+      "discovery_best_outside_production6": false,
+      "discovery_best_outside_production6_holdout_delta": 0.0,
+      "choice_holdout_gain_vs_discovery_best_production6_mean": -2.6094868473010138,
+      "reference_discovery_means": [
+        72.2743526129052,
+        59.33434977103025,
+        15.9555871989578,
+        16.409557869657874,
+        18.292830808088183,
+        19.94754075910896
+      ],
+      "reference_holdout_means": [
+        80.96917006000876,
+        53.13464368879795,
+        26.557429649867117,
+        24.62862240243703,
+        20.896850557997823,
+        19.775466548278928
+      ]
+    },
+    {
+      "phase": "early",
+      "cluster": 25,
+      "game_index": 0,
+      "bag_count": 45,
+      "legal_moves": 225,
+      "production_equity6_root_ids": [
+        "[\"play\",[[10,1,\"J\",false],[10,2,\"E\",false],[10,3,\"T\",false],[10,4,\"E\",false]]]",
+        "[\"play\",[[2,11,\"J\",false],[3,11,\"O\",false],[4,11,\"E\",false]]]",
+        "[\"play\",[[10,2,\"J\",false],[11,2,\"E\",false],[12,2,\"E\",false]]]",
+        "[\"play\",[[5,13,\"J\",false],[6,13,\"E\",false],[7,13,\"T\",false]]]",
+        "[\"play\",[[11,14,\"J\",false],[12,14,\"E\",false],[13,14,\"E\",false]]]",
+        "[\"play\",[[7,4,\"J\",false],[8,4,\"U\",false],[10,4,\"T\",false],[11,4,\"O\",false]]]"
+      ],
+      "union_root_ids": [
+        "[\"play\",[[10,1,\"J\",false],[10,2,\"E\",false],[10,3,\"T\",false],[10,4,\"E\",false]]]",
+        "[\"play\",[[2,11,\"J\",false],[3,11,\"O\",false],[4,11,\"E\",false]]]",
+        "[\"play\",[[10,2,\"J\",false],[11,2,\"E\",false],[12,2,\"E\",false]]]",
+        "[\"play\",[[5,13,\"J\",false],[6,13,\"E\",false],[7,13,\"T\",false]]]",
+        "[\"play\",[[11,14,\"J\",false],[12,14,\"E\",false],[13,14,\"E\",false]]]",
+        "[\"play\",[[7,4,\"J\",false],[8,4,\"U\",false],[10,4,\"T\",false],[11,4,\"O\",false]]]",
+        "[\"play\",[[2,11,\"J\",false],[3,11,\"O\",false],[4,11,\"T\",false]]]",
+        "[\"play\",[[11,11,\"J\",false],[11,13,\"T\",false],[11,14,\"E\",false]]]"
+      ],
+      "native_choices_guard_off_on": [
+        [
+          {
+            "index": 2,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 2,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 4,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 4,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 1,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 1,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 3,
+            "in_production_equity6": true
+          },
+          {
+            "index": 3,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ]
+      ],
+      "native_choice_counts_guard_off_on": [
+        [
+          9,
+          2,
+          2,
+          1,
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          15,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "native_modal_share_guard_off_on": [
+        0.5625,
+        0.9375
+      ],
+      "native_guard_override_replicates": 6,
+      "discovery_best_union_index": 0,
+      "discovery_best_outside_production6": false,
+      "discovery_best_outside_production6_holdout_delta": 0.0,
+      "choice_holdout_gain_vs_discovery_best_production6_mean": -2.439377109054476,
+      "reference_discovery_means": [
+        21.887307235971093,
+        18.71295264735818,
+        15.616356022655964,
+        11.882916055619717,
+        8.860077066347003,
+        11.181850526481867,
+        7.333515729755163,
+        3.1124366242438555
+      ],
+      "reference_holdout_means": [
+        18.026871394366026,
+        11.304793857038021,
+        7.002995705232024,
+        7.45441659539938,
+        7.315245674923062,
+        8.966510932892561,
+        1.1979837827384472,
+        -2.4389526713639498
+      ]
+    },
+    {
+      "phase": "early",
+      "cluster": 36,
+      "game_index": 0,
+      "bag_count": 86,
+      "legal_moves": 288,
+      "production_equity6_root_ids": [
+        "[\"play\",[[7,7,\"T\",false],[8,7,\"O\",false],[9,7,\"K\",false],[10,7,\"E\",false],[11,7,\"D\",false]]]",
+        "[\"play\",[[7,7,\"T\",false],[7,8,\"O\",false],[7,9,\"K\",false],[7,10,\"E\",false],[7,11,\"D\",false]]]",
+        "[\"play\",[[7,7,\"D\",false],[8,7,\"U\",false],[9,7,\"K\",false],[10,7,\"E\",false]]]",
+        "[\"play\",[[7,7,\"D\",false],[7,8,\"U\",false],[7,9,\"K\",false],[7,10,\"E\",false]]]",
+        "[\"play\",[[7,6,\"D\",false],[7,7,\"U\",false],[7,8,\"K\",false],[7,9,\"E\",false]]]",
+        "[\"play\",[[7,5,\"D\",false],[7,6,\"U\",false],[7,7,\"K\",false],[7,8,\"E\",false]]]"
+      ],
+      "union_root_ids": [
+        "[\"play\",[[7,7,\"T\",false],[8,7,\"O\",false],[9,7,\"K\",false],[10,7,\"E\",false],[11,7,\"D\",false]]]",
+        "[\"play\",[[7,7,\"T\",false],[7,8,\"O\",false],[7,9,\"K\",false],[7,10,\"E\",false],[7,11,\"D\",false]]]",
+        "[\"play\",[[7,7,\"D\",false],[8,7,\"U\",false],[9,7,\"K\",false],[10,7,\"E\",false]]]",
+        "[\"play\",[[7,7,\"D\",false],[7,8,\"U\",false],[7,9,\"K\",false],[7,10,\"E\",false]]]",
+        "[\"play\",[[7,6,\"D\",false],[7,7,\"U\",false],[7,8,\"K\",false],[7,9,\"E\",false]]]",
+        "[\"play\",[[7,5,\"D\",false],[7,6,\"U\",false],[7,7,\"K\",false],[7,8,\"E\",false]]]",
+        "[\"play\",[[7,3,\"T\",false],[7,4,\"O\",false],[7,5,\"K\",false],[7,6,\"E\",false],[7,7,\"D\",false]]]",
+        "[\"play\",[[3,7,\"T\",false],[4,7,\"O\",false],[5,7,\"K\",false],[6,7,\"E\",false],[7,7,\"D\",false]]]",
+        "[\"play\",[[7,6,\"T\",false],[7,7,\"O\",false],[7,8,\"K\",false],[7,9,\"E\",false],[7,10,\"D\",false]]]",
+        "[\"play\",[[7,5,\"T\",false],[7,6,\"O\",false],[7,7,\"K\",false],[7,8,\"E\",false],[7,9,\"D\",false]]]"
+      ],
+      "native_choices_guard_off_on": [
+        [
+          {
+            "index": 1,
+            "in_production_equity6": true
+          },
+          {
+            "index": 1,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 3,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 4,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 5,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 4,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 5,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 4,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 3,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 4,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 1,
+            "in_production_equity6": true
+          },
+          {
+            "index": 1,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 1,
+            "in_production_equity6": true
+          },
+          {
+            "index": 1,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 1,
+            "in_production_equity6": true
+          },
+          {
+            "index": 1,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 3,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ]
+      ],
+      "native_choice_counts_guard_off_on": [
+        [
+          3,
+          4,
+          0,
+          3,
+          4,
+          2,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          12,
+          4,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "native_modal_share_guard_off_on": [
+        0.25,
+        0.75
+      ],
+      "native_guard_override_replicates": 9,
+      "discovery_best_union_index": 2,
+      "discovery_best_outside_production6": false,
+      "discovery_best_outside_production6_holdout_delta": 0.0,
+      "choice_holdout_gain_vs_discovery_best_production6_mean": -2.1248020060011186,
+      "reference_discovery_means": [
+        13.208884789608419,
+        13.208884789608419,
+        17.653117801062763,
+        17.653117801062763,
+        17.626375192776322,
+        14.683677667751908,
+        12.598344034515321,
+        12.598344034515321,
+        11.64005222916603,
+        12.384539747610688
+      ],
+      "reference_holdout_means": [
+        11.271708143875003,
+        11.271708143875003,
+        13.80429432168603,
+        13.80429432168603,
+        10.760771591216326,
+        15.019248731434345,
+        4.351495122537017,
+        4.351495122537017,
+        12.473704166710377,
+        3.072102351114154
+      ]
+    },
+    {
+      "phase": "middle",
+      "cluster": 6,
+      "game_index": 0,
+      "bag_count": 43,
+      "legal_moves": 288,
+      "production_equity6_root_ids": [
+        "[\"play\",[[3,10,\"R\",false],[4,10,\"O\",false],[5,10,\"O\",false]]]",
+        "[\"play\",[[13,10,\"O\",false],[13,11,\"O\",false],[13,12,\"R\",false],[13,13,\"I\",false]]]",
+        "[\"play\",[[2,10,\"O\",false],[3,10,\"R\",false]]]",
+        "[\"play\",[[12,12,\"R\",false],[12,13,\"E\",false]]]",
+        "[\"play\",[[2,10,\"O\",false],[3,10,\"R\",false],[4,10,\"E\",false]]]",
+        "[\"play\",[[2,7,\"O\",false],[2,8,\"R\",false],[2,9,\"O\",false],[2,10,\"I\",false]]]"
+      ],
+      "union_root_ids": [
+        "[\"play\",[[3,10,\"R\",false],[4,10,\"O\",false],[5,10,\"O\",false]]]",
+        "[\"play\",[[13,10,\"O\",false],[13,11,\"O\",false],[13,12,\"R\",false],[13,13,\"I\",false]]]",
+        "[\"play\",[[2,10,\"O\",false],[3,10,\"R\",false]]]",
+        "[\"play\",[[12,12,\"R\",false],[12,13,\"E\",false]]]",
+        "[\"play\",[[2,10,\"O\",false],[3,10,\"R\",false],[4,10,\"E\",false]]]",
+        "[\"play\",[[2,7,\"O\",false],[2,8,\"R\",false],[2,9,\"O\",false],[2,10,\"I\",false]]]",
+        "[\"play\",[[11,7,\"R\",false],[11,8,\"O\",false],[11,9,\"O\",false],[11,10,\"S\",false],[11,11,\"E\",false]]]",
+        "[\"play\",[[10,3,\"S\",false],[10,4,\"O\",false],[10,5,\"R\",false],[10,6,\"I\",false]]]",
+        "[\"play\",[[12,12,\"S\",false],[12,13,\"E\",false]]]",
+        "[\"play\",[[6,13,\"E\",false],[7,13,\"S\",false]]]",
+        "[\"play\",[[11,10,\"S\",false],[11,11,\"E\",false],[11,12,\"I\",false]]]"
+      ],
+      "native_choices_guard_off_on": [
+        [
+          {
+            "index": 3,
+            "in_production_equity6": true
+          },
+          {
+            "index": 3,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 2,
+            "in_production_equity6": true
+          },
+          {
+            "index": 2,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 1,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 3,
+            "in_production_equity6": true
+          },
+          {
+            "index": 3,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 1,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 2,
+            "in_production_equity6": true
+          },
+          {
+            "index": 2,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 4,
+            "in_production_equity6": true
+          },
+          {
+            "index": 4,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 4,
+            "in_production_equity6": true
+          },
+          {
+            "index": 4,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 3,
+            "in_production_equity6": true
+          },
+          {
+            "index": 3,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 3,
+            "in_production_equity6": true
+          },
+          {
+            "index": 3,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 4,
+            "in_production_equity6": true
+          },
+          {
+            "index": 4,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 2,
+            "in_production_equity6": true
+          },
+          {
+            "index": 2,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 2,
+            "in_production_equity6": true
+          },
+          {
+            "index": 2,
+            "in_production_equity6": true
+          }
+        ]
+      ],
+      "native_choice_counts_guard_off_on": [
+        [
+          3,
+          2,
+          4,
+          4,
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          5,
+          0,
+          4,
+          4,
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "native_modal_share_guard_off_on": [
+        0.25,
+        0.3125
+      ],
+      "native_guard_override_replicates": 2,
+      "discovery_best_union_index": 6,
+      "discovery_best_outside_production6": true,
+      "discovery_best_outside_production6_holdout_delta": 4.584705052897334,
+      "choice_holdout_gain_vs_discovery_best_production6_mean": -3.574660967104137,
+      "reference_discovery_means": [
+        22.081829665228724,
+        20.82282394170761,
+        7.517728079110384,
+        16.991218712180853,
+        17.136055395007133,
+        18.906944939866662,
+        25.032547621056437,
+        18.965726172551513,
+        6.0818843096494675,
+        5.939250934869051,
+        11.003741906955838
+      ],
+      "reference_holdout_means": [
+        22.208394691348076,
+        13.873081047087908,
+        19.22021135687828,
+        14.308578576892614,
+        20.439306680113077,
+        14.720606422051787,
+        26.79309974424541,
+        17.01073844730854,
+        5.437174564227462,
+        5.723101451992989,
+        6.322141498327255
+      ]
+    },
+    {
+      "phase": "middle",
+      "cluster": 16,
+      "game_index": 1,
+      "bag_count": 24,
+      "legal_moves": 696,
+      "production_equity6_root_ids": [
+        "[\"play\",[[0,6,\"D\",false],[0,7,\"E\",false],[0,8,\"V\",false],[0,9,\"O\",false],[0,10,\"T\",false],[0,11,\"E\",false]]]",
+        "[\"play\",[[0,5,\"V\",false],[0,6,\"E\",false],[0,7,\"T\",false],[0,8,\"O\",false],[0,9,\"E\",false],[0,10,\"D\",false]]]",
+        "[\"play\",[[0,6,\"V\",false],[0,7,\"O\",false],[0,8,\"T\",false],[0,9,\"E\",false],[0,10,\"D\",false]]]",
+        "[\"play\",[[0,6,\"D\",false],[0,7,\"O\",false],[0,8,\"V\",false],[0,9,\"E\",false],[0,10,\"N\",false]]]",
+        "[\"play\",[[0,6,\"D\",false],[0,7,\"E\",false],[0,8,\"V\",false],[0,9,\"O\",false],[0,10,\"N\",false]]]",
+        "[\"play\",[[0,5,\"V\",false],[0,6,\"E\",false],[0,7,\"N\",false],[0,8,\"T\",false],[0,9,\"E\",false],[0,10,\"D\",false]]]"
+      ],
+      "union_root_ids": [
+        "[\"play\",[[0,6,\"D\",false],[0,7,\"E\",false],[0,8,\"V\",false],[0,9,\"O\",false],[0,10,\"T\",false],[0,11,\"E\",false]]]",
+        "[\"play\",[[0,5,\"V\",false],[0,6,\"E\",false],[0,7,\"T\",false],[0,8,\"O\",false],[0,9,\"E\",false],[0,10,\"D\",false]]]",
+        "[\"play\",[[0,6,\"V\",false],[0,7,\"O\",false],[0,8,\"T\",false],[0,9,\"E\",false],[0,10,\"D\",false]]]",
+        "[\"play\",[[0,6,\"D\",false],[0,7,\"O\",false],[0,8,\"V\",false],[0,9,\"E\",false],[0,10,\"N\",false]]]",
+        "[\"play\",[[0,6,\"D\",false],[0,7,\"E\",false],[0,8,\"V\",false],[0,9,\"O\",false],[0,10,\"N\",false]]]",
+        "[\"play\",[[0,5,\"V\",false],[0,6,\"E\",false],[0,7,\"N\",false],[0,8,\"T\",false],[0,9,\"E\",false],[0,10,\"D\",false]]]",
+        "[\"play\",[[8,0,\"N\",false],[9,0,\"O\",false],[10,0,\"V\",false],[12,0,\"T\",false],[13,0,\"E\",false],[14,0,\"D\",false]]]",
+        "[\"play\",[[0,4,\"D\",false],[0,5,\"E\",false],[0,6,\"V\",false],[0,7,\"O\",false],[0,8,\"T\",false],[0,9,\"E\",false]]]"
+      ],
+      "native_choices_guard_off_on": [
+        [
+          {
+            "index": 1,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 3,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 1,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 2,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 2,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 3,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 1,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 4,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ]
+      ],
+      "native_choice_counts_guard_off_on": [
+        [
+          8,
+          3,
+          2,
+          2,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          16,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "native_modal_share_guard_off_on": [
+        0.5,
+        1.0
+      ],
+      "native_guard_override_replicates": 8,
+      "discovery_best_union_index": 6,
+      "discovery_best_outside_production6": true,
+      "discovery_best_outside_production6_holdout_delta": 1.8734384095296264,
+      "choice_holdout_gain_vs_discovery_best_production6_mean": -1.2373674197588116,
+      "reference_discovery_means": [
+        31.09561030380428,
+        26.054040426388383,
+        34.62676731683314,
+        38.769570380449295,
+        38.05264754593372,
+        35.25626801326871,
+        38.780495734885335,
+        26.53898132778704
+      ],
+      "reference_holdout_means": [
+        21.23371914215386,
+        18.912568721920252,
+        29.88403505831957,
+        22.941226918250322,
+        22.526014421135187,
+        17.003923525102437,
+        24.81466532777995,
+        15.13709582388401
+      ]
+    },
+    {
+      "phase": "middle",
+      "cluster": 25,
+      "game_index": 1,
+      "bag_count": 27,
+      "legal_moves": 381,
+      "production_equity6_root_ids": [
+        "[\"play\",[[6,1,\"F\",false],[7,1,\"I\",false],[8,1,\"L\",false],[9,1,\"E\",false],[10,1,\"N\",false],[11,1,\"A\",false],[13,1,\"E\",false]]]",
+        "[\"play\",[[7,1,\"I\",false],[8,1,\"N\",false],[9,1,\"F\",false],[10,1,\"L\",false],[11,1,\"A\",false],[13,1,\"E\",false]]]",
+        "[\"play\",[[9,1,\"F\",false],[10,1,\"L\",false],[11,1,\"A\",false],[13,1,\"E\",false],[14,1,\"N\",false]]]",
+        "[\"play\",[[9,1,\"F\",false],[10,1,\"L\",false],[11,1,\"A\",false],[13,1,\"E\",false]]]",
+        "[\"play\",[[7,1,\"E\",false],[8,1,\"N\",false],[9,1,\"F\",false],[10,1,\"L\",false],[11,1,\"A\",false],[13,1,\"E\",false]]]",
+        "[\"play\",[[13,7,\"E\",false],[13,8,\"L\",false],[13,9,\"F\",false]]]"
+      ],
+      "union_root_ids": [
+        "[\"play\",[[6,1,\"F\",false],[7,1,\"I\",false],[8,1,\"L\",false],[9,1,\"E\",false],[10,1,\"N\",false],[11,1,\"A\",false],[13,1,\"E\",false]]]",
+        "[\"play\",[[7,1,\"I\",false],[8,1,\"N\",false],[9,1,\"F\",false],[10,1,\"L\",false],[11,1,\"A\",false],[13,1,\"E\",false]]]",
+        "[\"play\",[[9,1,\"F\",false],[10,1,\"L\",false],[11,1,\"A\",false],[13,1,\"E\",false],[14,1,\"N\",false]]]",
+        "[\"play\",[[9,1,\"F\",false],[10,1,\"L\",false],[11,1,\"A\",false],[13,1,\"E\",false]]]",
+        "[\"play\",[[7,1,\"E\",false],[8,1,\"N\",false],[9,1,\"F\",false],[10,1,\"L\",false],[11,1,\"A\",false],[13,1,\"E\",false]]]",
+        "[\"play\",[[13,7,\"E\",false],[13,8,\"L\",false],[13,9,\"F\",false]]]"
+      ],
+      "native_choices_guard_off_on": [
+        [
+          {
+            "index": 0,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ]
+      ],
+      "native_choice_counts_guard_off_on": [
+        [
+          16,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          16,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "native_modal_share_guard_off_on": [
+        1.0,
+        1.0
+      ],
+      "native_guard_override_replicates": 0,
+      "discovery_best_union_index": 0,
+      "discovery_best_outside_production6": false,
+      "discovery_best_outside_production6_holdout_delta": 0.0,
+      "choice_holdout_gain_vs_discovery_best_production6_mean": 0.0,
+      "reference_discovery_means": [
+        86.11489338427782,
+        49.24947320390493,
+        53.93060219660401,
+        53.40921445377171,
+        45.09936500247568,
+        35.818890599533916
+      ],
+      "reference_holdout_means": [
+        87.009501805529,
+        54.26027720887214,
+        58.0313367061317,
+        49.83236643951386,
+        48.1386439986527,
+        43.627528976649046
+      ]
+    },
+    {
+      "phase": "middle",
+      "cluster": 36,
+      "game_index": 1,
+      "bag_count": 34,
+      "legal_moves": 318,
+      "production_equity6_root_ids": [
+        "[\"play\",[[14,5,\"O\",false],[14,6,\"N\",false],[14,7,\"I\",false],[14,8,\"O\",false],[14,9,\"N\",false]]]",
+        "[\"play\",[[5,0,\"U\",false],[5,1,\"N\",false],[5,2,\"I\",false],[5,3,\"O\",false],[5,4,\"N\",false]]]",
+        "[\"play\",[[1,12,\"O\",false],[1,13,\"N\",false],[1,14,\"O\",false]]]",
+        "[\"play\",[[12,9,\"O\",false],[13,9,\"U\",false],[14,9,\"N\",false]]]",
+        "[\"play\",[[12,0,\"N\",false],[12,1,\"O\",false],[12,2,\"O\",false]]]",
+        "[\"play\",[[12,7,\"O\",false],[13,7,\"O\",false],[14,7,\"N\",false]]]"
+      ],
+      "union_root_ids": [
+        "[\"play\",[[14,5,\"O\",false],[14,6,\"N\",false],[14,7,\"I\",false],[14,8,\"O\",false],[14,9,\"N\",false]]]",
+        "[\"play\",[[5,0,\"U\",false],[5,1,\"N\",false],[5,2,\"I\",false],[5,3,\"O\",false],[5,4,\"N\",false]]]",
+        "[\"play\",[[1,12,\"O\",false],[1,13,\"N\",false],[1,14,\"O\",false]]]",
+        "[\"play\",[[12,9,\"O\",false],[13,9,\"U\",false],[14,9,\"N\",false]]]",
+        "[\"play\",[[12,0,\"N\",false],[12,1,\"O\",false],[12,2,\"O\",false]]]",
+        "[\"play\",[[12,7,\"O\",false],[13,7,\"O\",false],[14,7,\"N\",false]]]",
+        "[\"play\",[[14,5,\"O\",false],[14,6,\"N\",false],[14,7,\"I\",false],[14,8,\"O\",false],[14,9,\"N\",false],[14,10,\"S\",false]]]",
+        "[\"play\",[[14,5,\"O\",false],[14,6,\"N\",false],[14,7,\"U\",false],[14,8,\"S\",false]]]",
+        "[\"play\",[[14,5,\"O\",false],[14,6,\"N\",false],[14,7,\"O\",false],[14,8,\"S\",false]]]",
+        "[\"play\",[[2,11,\"S\",false],[3,11,\"O\",false],[4,11,\"N\",false]]]",
+        "[\"play\",[[12,2,\"O\",false],[14,2,\"S\",false]]]"
+      ],
+      "native_choices_guard_off_on": [
+        [
+          {
+            "index": 0,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 4,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 2,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 5,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 2,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 2,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 5,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 5,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 4,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ]
+      ],
+      "native_choice_counts_guard_off_on": [
+        [
+          8,
+          0,
+          3,
+          0,
+          2,
+          3,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          16,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "native_modal_share_guard_off_on": [
+        0.5,
+        1.0
+      ],
+      "native_guard_override_replicates": 8,
+      "discovery_best_union_index": 1,
+      "discovery_best_outside_production6": false,
+      "discovery_best_outside_production6_holdout_delta": 0.0,
+      "choice_holdout_gain_vs_discovery_best_production6_mean": 1.5945213657687418,
+      "reference_discovery_means": [
+        19.909030189737678,
+        22.97073354292661,
+        12.795562306419015,
+        19.21633673273027,
+        11.561321541666985,
+        20.153998551890254,
+        12.074571546167135,
+        17.016571047715843,
+        10.382793794386089,
+        -0.14878132566809654,
+        3.423502389341593
+      ],
+      "reference_holdout_means": [
+        17.448491547256708,
+        14.824315439909697,
+        13.886448411270976,
+        26.06050084810704,
+        11.422933410853148,
+        14.044589530676603,
+        11.805663865059614,
+        6.597296584397554,
+        4.406956704333425,
+        0.5936131831258535,
+        6.644009558483958
+      ]
+    },
+    {
+      "phase": "late",
+      "cluster": 6,
+      "game_index": 0,
+      "bag_count": 16,
+      "legal_moves": 310,
+      "production_equity6_root_ids": [
+        "[\"play\",[[12,6,\"K\",false],[13,6,\"O\",false]]]",
+        "[\"play\",[[10,1,\"K\",false],[10,2,\"A\",false],[10,3,\"P\",false],[10,4,\"A\",false]]]",
+        "[\"play\",[[0,13,\"O\",false],[1,13,\"K\",false]]]",
+        "[\"play\",[[1,9,\"K\",false],[2,9,\"O\",false],[3,9,\"A\",false]]]",
+        "[\"play\",[[12,1,\"C\",false],[12,2,\"A\",false],[12,3,\"P\",false],[12,4,\"O\",false],[12,5,\"T\",false]]]",
+        "[\"play\",[[13,4,\"K\",false],[13,5,\"A\",false]]]"
+      ],
+      "union_root_ids": [
+        "[\"play\",[[12,6,\"K\",false],[13,6,\"O\",false]]]",
+        "[\"play\",[[10,1,\"K\",false],[10,2,\"A\",false],[10,3,\"P\",false],[10,4,\"A\",false]]]",
+        "[\"play\",[[0,13,\"O\",false],[1,13,\"K\",false]]]",
+        "[\"play\",[[1,9,\"K\",false],[2,9,\"O\",false],[3,9,\"A\",false]]]",
+        "[\"play\",[[12,1,\"C\",false],[12,2,\"A\",false],[12,3,\"P\",false],[12,4,\"O\",false],[12,5,\"T\",false]]]",
+        "[\"play\",[[13,4,\"K\",false],[13,5,\"A\",false]]]",
+        "[\"play\",[[13,2,\"T\",false],[13,3,\"A\",false],[13,4,\"K\",false],[13,5,\"A\",false]]]"
+      ],
+      "native_choices_guard_off_on": [
+        [
+          {
+            "index": 2,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 5,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 3,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 3,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 5,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 1,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 3,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 3,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 3,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 3,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 3,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 1,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ]
+      ],
+      "native_choice_counts_guard_off_on": [
+        [
+          4,
+          2,
+          1,
+          7,
+          0,
+          2,
+          0
+        ],
+        [
+          16,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "native_modal_share_guard_off_on": [
+        0.4375,
+        1.0
+      ],
+      "native_guard_override_replicates": 12,
+      "discovery_best_union_index": 3,
+      "discovery_best_outside_production6": false,
+      "discovery_best_outside_production6_holdout_delta": 0.0,
+      "choice_holdout_gain_vs_discovery_best_production6_mean": -0.030037804128369316,
+      "reference_discovery_means": [
+        35.28302983939648,
+        28.156837699003518,
+        31.937557539902627,
+        36.788356945849955,
+        31.80166656151414,
+        24.938214206136763,
+        25.17984197475016
+      ],
+      "reference_holdout_means": [
+        29.871645634062588,
+        29.84540191013366,
+        29.097602990455925,
+        28.789817083626986,
+        28.59122015722096,
+        16.281448933295906,
+        15.816406176425517
+      ]
+    },
+    {
+      "phase": "late",
+      "cluster": 15,
+      "game_index": 1,
+      "bag_count": 10,
+      "legal_moves": 296,
+      "production_equity6_root_ids": [
+        "[\"play\",[[9,12,\"G\",false],[10,12,\"A\",false],[11,12,\"M\",false],[12,12,\"E\",false]]]",
+        "[\"play\",[[9,10,\"G\",false],[10,10,\"A\",false],[11,10,\"M\",false],[12,10,\"E\",false]]]",
+        "[\"play\",[[9,10,\"G\",false],[10,10,\"A\",false],[11,10,\"M\",false],[12,10,\"A\",false]]]",
+        "[\"play\",[[10,2,\"M\",false],[11,2,\"A\",false],[12,2,\"E\",false]]]",
+        "[\"play\",[[12,0,\"A\",false],[13,0,\"G\",false],[14,0,\"E\",false]]]",
+        "[\"play\",[[10,12,\"E\",false],[11,12,\"M\",false],[12,12,\"E\",false]]]"
+      ],
+      "union_root_ids": [
+        "[\"play\",[[9,12,\"G\",false],[10,12,\"A\",false],[11,12,\"M\",false],[12,12,\"E\",false]]]",
+        "[\"play\",[[9,10,\"G\",false],[10,10,\"A\",false],[11,10,\"M\",false],[12,10,\"E\",false]]]",
+        "[\"play\",[[9,10,\"G\",false],[10,10,\"A\",false],[11,10,\"M\",false],[12,10,\"A\",false]]]",
+        "[\"play\",[[10,2,\"M\",false],[11,2,\"A\",false],[12,2,\"E\",false]]]",
+        "[\"play\",[[12,0,\"A\",false],[13,0,\"G\",false],[14,0,\"E\",false]]]",
+        "[\"play\",[[10,12,\"E\",false],[11,12,\"M\",false],[12,12,\"E\",false]]]",
+        "[\"play\",[[12,0,\"E\",false],[13,0,\"M\",false],[14,0,\"E\",false]]]"
+      ],
+      "native_choices_guard_off_on": [
+        [
+          {
+            "index": 0,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 1,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 1,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 2,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 1,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 1,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 1,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 2,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ]
+      ],
+      "native_choice_counts_guard_off_on": [
+        [
+          9,
+          5,
+          2,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          16,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "native_modal_share_guard_off_on": [
+        0.5625,
+        1.0
+      ],
+      "native_guard_override_replicates": 7,
+      "discovery_best_union_index": 0,
+      "discovery_best_outside_production6": false,
+      "discovery_best_outside_production6_holdout_delta": 0.0,
+      "choice_holdout_gain_vs_discovery_best_production6_mean": -1.2656227787374519,
+      "reference_discovery_means": [
+        19.972913280129433,
+        18.72995636239648,
+        12.520611837506294,
+        12.539128622040153,
+        12.814844770357013,
+        13.827362978830934,
+        9.376225953921676
+      ],
+      "reference_holdout_means": [
+        20.71276687644422,
+        16.264839705079794,
+        11.582620345056057,
+        13.362073184922338,
+        11.366754483431578,
+        12.728502720594406,
+        10.26153714209795
+      ]
+    },
+    {
+      "phase": "late",
+      "cluster": 26,
+      "game_index": 0,
+      "bag_count": 13,
+      "legal_moves": 297,
+      "production_equity6_root_ids": [
+        "[\"play\",[[13,1,\"M\",false],[13,2,\"E\",false],[13,3,\"D\",false],[13,4,\"I\",false],[13,5,\"C\",false],[13,6,\"I\",false]]]",
+        "[\"play\",[[2,1,\"D\",false],[2,2,\"E\",false],[2,3,\"I\",false],[2,5,\"I\",false],[2,6,\"C\",false]]]",
+        "[\"play\",[[12,2,\"M\",false],[12,3,\"I\",false],[12,4,\"D\",false],[12,5,\"I\",false]]]",
+        "[\"play\",[[3,3,\"I\",false],[3,5,\"D\",false],[3,6,\"I\",false],[3,7,\"C\",false]]]",
+        "[\"play\",[[12,2,\"C\",false],[12,3,\"E\",false],[12,4,\"D\",false],[12,5,\"I\",false]]]",
+        "[\"play\",[[3,0,\"I\",false],[3,1,\"M\",false],[3,2,\"I\",false],[3,3,\"D\",false]]]"
+      ],
+      "union_root_ids": [
+        "[\"play\",[[13,1,\"M\",false],[13,2,\"E\",false],[13,3,\"D\",false],[13,4,\"I\",false],[13,5,\"C\",false],[13,6,\"I\",false]]]",
+        "[\"play\",[[2,1,\"D\",false],[2,2,\"E\",false],[2,3,\"I\",false],[2,5,\"I\",false],[2,6,\"C\",false]]]",
+        "[\"play\",[[12,2,\"M\",false],[12,3,\"I\",false],[12,4,\"D\",false],[12,5,\"I\",false]]]",
+        "[\"play\",[[3,3,\"I\",false],[3,5,\"D\",false],[3,6,\"I\",false],[3,7,\"C\",false]]]",
+        "[\"play\",[[12,2,\"C\",false],[12,3,\"E\",false],[12,4,\"D\",false],[12,5,\"I\",false]]]",
+        "[\"play\",[[3,0,\"I\",false],[3,1,\"M\",false],[3,2,\"I\",false],[3,3,\"D\",false]]]",
+        "[\"play\",[[3,3,\"D\",false],[3,5,\"M\",false],[3,6,\"I\",false],[3,7,\"C\",false]]]"
+      ],
+      "native_choices_guard_off_on": [
+        [
+          {
+            "index": 2,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 1,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 1,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 1,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 1,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 1,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 1,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 2,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 1,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 2,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ]
+      ],
+      "native_choice_counts_guard_off_on": [
+        [
+          6,
+          7,
+          3,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          16,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "native_modal_share_guard_off_on": [
+        0.4375,
+        1.0
+      ],
+      "native_guard_override_replicates": 10,
+      "discovery_best_union_index": 2,
+      "discovery_best_outside_production6": false,
+      "discovery_best_outside_production6_holdout_delta": 0.0,
+      "choice_holdout_gain_vs_discovery_best_production6_mean": -4.96356730608386,
+      "reference_discovery_means": [
+        27.588943999260664,
+        33.77811191789806,
+        35.18064029701054,
+        33.08960313908756,
+        30.56317732296884,
+        17.66413741838187,
+        20.858569836243987
+      ],
+      "reference_holdout_means": [
+        27.9620164912194,
+        25.869418810121715,
+        32.933946492150426,
+        18.855332675389946,
+        20.015800101682544,
+        22.173780675046146,
+        14.06961439549923
+      ]
+    },
+    {
+      "phase": "late",
+      "cluster": 36,
+      "game_index": 1,
+      "bag_count": 14,
+      "legal_moves": 427,
+      "production_equity6_root_ids": [
+        "[\"play\",[[4,4,\"P\",false],[4,5,\"E\",false],[4,6,\"W\",false]]]",
+        "[\"play\",[[0,7,\"T\",false],[1,7,\"W\",false],[2,7,\"E\",false],[4,7,\"P\",false]]]",
+        "[\"play\",[[9,2,\"P\",false],[9,3,\"L\",false],[9,5,\"W\",false]]]",
+        "[\"play\",[[9,3,\"W\",false],[9,5,\"P\",false],[9,6,\"T\",false]]]",
+        "[\"play\",[[9,3,\"P\",false],[9,5,\"W\",false]]]",
+        "[\"play\",[[9,3,\"L\",false],[9,5,\"V\",false]]]"
+      ],
+      "union_root_ids": [
+        "[\"play\",[[4,4,\"P\",false],[4,5,\"E\",false],[4,6,\"W\",false]]]",
+        "[\"play\",[[0,7,\"T\",false],[1,7,\"W\",false],[2,7,\"E\",false],[4,7,\"P\",false]]]",
+        "[\"play\",[[9,2,\"P\",false],[9,3,\"L\",false],[9,5,\"W\",false]]]",
+        "[\"play\",[[9,3,\"W\",false],[9,5,\"P\",false],[9,6,\"T\",false]]]",
+        "[\"play\",[[9,3,\"P\",false],[9,5,\"W\",false]]]",
+        "[\"play\",[[9,3,\"L\",false],[9,5,\"V\",false]]]",
+        "[\"play\",[[4,4,\"T\",false],[4,5,\"E\",false],[4,6,\"W\",false]]]",
+        "[\"play\",[[4,4,\"P\",false],[4,5,\"E\",false],[4,6,\"T\",false]]]",
+        "[\"play\",[[4,4,\"P\",false],[4,5,\"E\",false],[4,6,\"R\",false]]]",
+        "[\"play\",[[1,13,\"W\",false],[1,14,\"E\",false]]]"
+      ],
+      "native_choices_guard_off_on": [
+        [
+          {
+            "index": 0,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 3,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 3,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 4,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 3,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 2,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 2,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 1,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 1,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 1,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 2,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 1,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ],
+        [
+          {
+            "index": 2,
+            "in_production_equity6": true
+          },
+          {
+            "index": 0,
+            "in_production_equity6": true
+          }
+        ]
+      ],
+      "native_choice_counts_guard_off_on": [
+        [
+          4,
+          4,
+          4,
+          3,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          16,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "native_modal_share_guard_off_on": [
+        0.25,
+        1.0
+      ],
+      "native_guard_override_replicates": 12,
+      "discovery_best_union_index": 1,
+      "discovery_best_outside_production6": false,
+      "discovery_best_outside_production6_holdout_delta": 0.0,
+      "choice_holdout_gain_vs_discovery_best_production6_mean": 0.6024808429938275,
+      "reference_discovery_means": [
+        13.002113837748766,
+        13.682948764413595,
+        7.313936110585928,
+        5.705945085734129,
+        1.1229201834648848,
+        12.795817414298654,
+        6.372482143342495,
+        7.2921112626791,
+        7.291207805275917,
+        3.341224256902933
+      ],
+      "reference_holdout_means": [
+        14.042268373072147,
+        10.144575735554099,
+        3.6886079367250204,
+        1.8865471612662077,
+        2.0680668791756034,
+        10.461264371871948,
+        4.03262397274375,
+        7.492597050964832,
+        4.035373637452722,
+        1.2908743619918823
+      ]
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "stage": "frozen_before_official_invocation",
+  "source_files": 223,
+  "dependency_files": 513,
+  "errors": 0,
+  "source_freeze_sha256": "4d0a54fb1b2a3e41d549bcbf1fc65f85a549b18aacc2e570d4c7186bd2c1d736",
+  "dependency_freeze_sha256": "a0355ef62700ee7f30211b82c7efc669a684dc4b00ec818e5b00b84528ce6ee8"
+}
+M1272 raw arm completed; outcomes remain unopened.
+M1272 guarded arm completed; outcomes remain unopened.
+{
+  "experiment": "M1272_panel_raw",
+  "stage": "integrity_pass",
+  "games_completed": 80,
+  "integrity_error_count": 0,
+  "outcome_fields_excluded": true
+}
+{
+  "experiment": "M1272_panel_guarded",
+  "stage": "integrity_pass",
+  "games_completed": 80,
+  "integrity_error_count": 0,
+  "outcome_fields_excluded": true
+}
+{
+  "experiment": "M1272",
+  "stage": "analyzed_after_both_integrity_passes",
+  "seed_base": 20302827,
+  "seed_clusters": 40,
+  "games_per_arm": 80,
+  "control_guard_enabled": false,
+  "guarded_guard_enabled": true,
+  "control_audit_sha256": "6bd72fc9fb0c9a76559f4c690918973301de86f329d8aec1d47d81d258bdb41b",
+  "guarded_audit_sha256": "709cf136b9f6eb9b78fe26d61ff30bd6fd6f0b8a64ef0a177e4330d393578634",
+  "control_wdl": {
+    "wins": 29,
+    "draws": 0,
+    "losses": 51
+  },
+  "guarded_wdl": {
+    "wins": 28,
+    "draws": 1,
+    "losses": 51
+  },
+  "control_match_points": 0.3625,
+  "guarded_match_points": 0.35625,
+  "paired_match_point_delta_guarded_minus_raw": -0.00625,
+  "paired_match_point_delta_ci95": [
+    -0.125,
+    0.10625
+  ],
+  "control_mean_spread": -25.9,
+  "guarded_mean_spread": -26.0125,
+  "paired_spread_delta_guarded_minus_raw": -0.1125,
+  "paired_spread_delta_ci95": [
+    -22.0625,
+    21.8
+  ],
+  "mean_game_total_search_ms_raw": 1014.6263000000001,
+  "mean_game_total_search_ms_guarded": 932.099425,
+  "mean_game_total_macondo_ms": 17557.95205625,
+  "guarded_over_raw_search_time_ratio": 0.9186627874716039,
+  "gate_match_point_ci_lower_gt_zero": false,
+  "gate_spread_mean_ge_8_and_ci_lower_gt_zero": false,
+  "bootstrap_seed": 127203021,
+  "bootstrap_resamples": 20000,
+  "source_freeze_sha256": "4d0a54fb1b2a3e41d549bcbf1fc65f85a549b18aacc2e570d4c7186bd2c1d736",
+  "dependency_freeze_sha256": "a0355ef62700ee7f30211b82c7efc669a684dc4b00ec818e5b00b84528ce6ee8"
+}

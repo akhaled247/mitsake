@@ -1,0 +1,415 @@
+{
+  "experiment": "M1300",
+  "kind": "exploratory_stage_profile",
+  "seeds": [
+    13000001,
+    13000002,
+    13000003,
+    13000004,
+    13000005,
+    13000006,
+    13000007,
+    13000008,
+    13000009,
+    13000010,
+    13000011,
+    13000012,
+    13000013,
+    13000014,
+    13000015,
+    13000016,
+    13000017,
+    13000018,
+    13000019,
+    13000020,
+    13000021,
+    13000022,
+    13000023,
+    13000024
+  ],
+  "games": 24,
+  "workers": 4,
+  "wall_seconds_including_pool_startup": 7.539248799905181,
+  "pool_ready_seconds": 0.048683099914342165,
+  "games_per_hour": 11460.027688844362,
+  "positions": 630,
+  "stage_wall_seconds": {
+    "game_init": 0.0036285,
+    "public_view": 0.0203703,
+    "native_topk_boundary": 7.8892965,
+    "policy_selection": 0.1840763,
+    "python_transition": 0.0597804,
+    "row_build": 0.0161297
+  },
+  "per_game_stage_median_ms": {
+    "game_init": 0.1502,
+    "public_view": 0.83465,
+    "native_topk_boundary": 141.2,
+    "policy_selection": 7.4771,
+    "python_transition": 2.53055,
+    "row_build": 0.63255
+  },
+  "per_game_stage_p95_ms": {
+    "game_init": 0.2284,
+    "public_view": 1.0672,
+    "native_topk_boundary": 1210.328,
+    "policy_selection": 9.9903,
+    "python_transition": 3.0249,
+    "row_build": 0.8698
+  },
+  "per_game_wall_median_ms": 152.2407,
+  "stage_shares_of_instrumented_worker_cpu": {
+    "game_init": 0.0004439465239525514,
+    "public_view": 0.00249230367283193,
+    "native_topk_boundary": 0.9652544460813091,
+    "policy_selection": 0.022521712423052787,
+    "python_transition": 0.0073141245088860695,
+    "row_build": 0.001973466789967609
+  },
+  "native_topk_includes_python_rust_boundary": true,
+  "total_rows": 606,
+  "lexicon_sha256": "fe303b9bee29cfe56415913e8c16bdc7c457631297bb1b74d242b16461dd540b",
+  "runner_sha256": "75df6e8ce2bb3df4f295802d87c723a85f1c03ca8cf72579d51ef87da74828cd",
+  "native_binary_sha256": "b9fe3702d508f4551ff983392c5d74e5e56395e80146a298f8a1a149d9f2038b",
+  "python": "3.15.2 (tags/v3.15.2:5e58eaa, Oct 25 2026, 17:27:03) [MSC v.1951 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "cpu_count": 16,
+  "game_summaries": [
+    {
+      "seed": 13000001,
+      "style": 0,
+      "plies": 26,
+      "terminal": "playout",
+      "stages_ns": {
+        "game_init": 223500,
+        "public_view": 822100,
+        "native_topk_boundary": 1275551100,
+        "policy_selection": 5247300,
+        "python_transition": 2828600,
+        "row_build": 630200
+      }
+    },
+    {
+      "seed": 13000002,
+      "style": 1,
+      "plies": 28,
+      "terminal": "playout",
+      "stages_ns": {
+        "game_init": 166200,
+        "public_view": 883500,
+        "native_topk_boundary": 1210328000,
+        "policy_selection": 13068400,
+        "python_transition": 2745300,
+        "row_build": 673000
+      }
+    },
+    {
+      "seed": 13000003,
+      "style": 2,
+      "plies": 30,
+      "terminal": "playout",
+      "stages_ns": {
+        "game_init": 228400,
+        "public_view": 1015500,
+        "native_topk_boundary": 1187029100,
+        "policy_selection": 12474500,
+        "python_transition": 3138400,
+        "row_build": 839300
+      }
+    },
+    {
+      "seed": 13000004,
+      "style": 0,
+      "plies": 24,
+      "terminal": "playout",
+      "stages_ns": {
+        "game_init": 243900,
+        "public_view": 860300,
+        "native_topk_boundary": 1326281800,
+        "policy_selection": 5805800,
+        "python_transition": 2598300,
+        "row_build": 617700
+      }
+    },
+    {
+      "seed": 13000005,
+      "style": 1,
+      "plies": 29,
+      "terminal": "playout",
+      "stages_ns": {
+        "game_init": 162800,
+        "public_view": 945600,
+        "native_topk_boundary": 134914800,
+        "policy_selection": 7893000,
+        "python_transition": 2697800,
+        "row_build": 914300
+      }
+    },
+    {
+      "seed": 13000006,
+      "style": 2,
+      "plies": 28,
+      "terminal": "playout",
+      "stages_ns": {
+        "game_init": 106000,
+        "public_view": 1187000,
+        "native_topk_boundary": 132147600,
+        "policy_selection": 9510400,
+        "python_transition": 2823900,
+        "row_build": 918200
+      }
+    },
+    {
+      "seed": 13000007,
+      "style": 0,
+      "plies": 28,
+      "terminal": "playout",
+      "stages_ns": {
+        "game_init": 152800,
+        "public_view": 790700,
+        "native_topk_boundary": 90883200,
+        "policy_selection": 7005900,
+        "python_transition": 2317200,
+        "row_build": 608600
+      }
+    },
+    {
+      "seed": 13000008,
+      "style": 1,
+      "plies": 24,
+      "terminal": "playout",
+      "stages_ns": {
+        "game_init": 102700,
+        "public_view": 696400,
+        "native_topk_boundary": 110517000,
+        "policy_selection": 7413300,
+        "python_transition": 2141900,
+        "row_build": 568300
+      }
+    },
+    {
+      "seed": 13000009,
+      "style": 2,
+      "plies": 23,
+      "terminal": "playout",
+      "stages_ns": {
+        "game_init": 149000,
+        "public_view": 633400,
+        "native_topk_boundary": 156662800,
+        "policy_selection": 6111200,
+        "python_transition": 1877300,
+        "row_build": 521000
+      }
+    },
+    {
+      "seed": 13000010,
+      "style": 0,
+      "plies": 28,
+      "terminal": "playout",
+      "stages_ns": {
+        "game_init": 96700,
+        "public_view": 863300,
+        "native_topk_boundary": 127728200,
+        "policy_selection": 6779200,
+        "python_transition": 2462800,
+        "row_build": 631100
+      }
+    },
+    {
+      "seed": 13000011,
+      "style": 1,
+      "plies": 22,
+      "terminal": "playout",
+      "stages_ns": {
+        "game_init": 159900,
+        "public_view": 634400,
+        "native_topk_boundary": 93226000,
+        "policy_selection": 5397400,
+        "python_transition": 1869000,
+        "row_build": 479300
+      }
+    },
+    {
+      "seed": 13000012,
+      "style": 2,
+      "plies": 26,
+      "terminal": "playout",
+      "stages_ns": {
+        "game_init": 99100,
+        "public_view": 665000,
+        "native_topk_boundary": 78707300,
+        "policy_selection": 5804600,
+        "python_transition": 2071900,
+        "row_build": 548400
+      }
+    },
+    {
+      "seed": 13000013,
+      "style": 0,
+      "plies": 23,
+      "terminal": "playout",
+      "stages_ns": {
+        "game_init": 97400,
+        "public_view": 633200,
+        "native_topk_boundary": 143634500,
+        "policy_selection": 6722500,
+        "python_transition": 2046200,
+        "row_build": 540200
+      }
+    },
+    {
+      "seed": 13000014,
+      "style": 1,
+      "plies": 24,
+      "terminal": "playout",
+      "stages_ns": {
+        "game_init": 156600,
+        "public_view": 814600,
+        "native_topk_boundary": 154632400,
+        "policy_selection": 5791600,
+        "python_transition": 2276100,
+        "row_build": 634000
+      }
+    },
+    {
+      "seed": 13000015,
+      "style": 2,
+      "plies": 27,
+      "terminal": "playout",
+      "stages_ns": {
+        "game_init": 102000,
+        "public_view": 818000,
+        "native_topk_boundary": 102380400,
+        "policy_selection": 7657900,
+        "python_transition": 2414400,
+        "row_build": 653800
+      }
+    },
+    {
+      "seed": 13000016,
+      "style": 0,
+      "plies": 20,
+      "terminal": "playout",
+      "stages_ns": {
+        "game_init": 158400,
+        "public_view": 720600,
+        "native_topk_boundary": 140531100,
+        "policy_selection": 6636700,
+        "python_transition": 2234200,
+        "row_build": 526400
+      }
+    },
+    {
+      "seed": 13000017,
+      "style": 1,
+      "plies": 29,
+      "terminal": "playout",
+      "stages_ns": {
+        "game_init": 96200,
+        "public_view": 908000,
+        "native_topk_boundary": 162219900,
+        "policy_selection": 8741200,
+        "python_transition": 2689500,
+        "row_build": 763400
+      }
+    },
+    {
+      "seed": 13000018,
+      "style": 2,
+      "plies": 33,
+      "terminal": "playout",
+      "stages_ns": {
+        "game_init": 151600,
+        "public_view": 1067200,
+        "native_topk_boundary": 367825900,
+        "policy_selection": 8093300,
+        "python_transition": 3024900,
+        "row_build": 869800
+      }
+    },
+    {
+      "seed": 13000019,
+      "style": 0,
+      "plies": 31,
+      "terminal": "playout",
+      "stages_ns": {
+        "game_init": 147500,
+        "public_view": 1133000,
+        "native_topk_boundary": 141868900,
+        "policy_selection": 7956600,
+        "python_transition": 3026800,
+        "row_build": 868200
+      }
+    },
+    {
+      "seed": 13000020,
+      "style": 1,
+      "plies": 22,
+      "terminal": "playout",
+      "stages_ns": {
+        "game_init": 287000,
+        "public_view": 695200,
+        "native_topk_boundary": 90271100,
+        "policy_selection": 6728800,
+        "python_transition": 2025500,
+        "row_build": 517100
+      }
+    },
+    {
+      "seed": 13000021,
+      "style": 2,
+      "plies": 27,
+      "terminal": "playout",
+      "stages_ns": {
+        "game_init": 100900,
+        "public_view": 935500,
+        "native_topk_boundary": 249910000,
+        "policy_selection": 7984800,
+        "python_transition": 2802500,
+        "row_build": 726100
+      }
+    },
+    {
+      "seed": 13000022,
+      "style": 0,
+      "plies": 21,
+      "terminal": "playout",
+      "stages_ns": {
+        "game_init": 142800,
+        "public_view": 765000,
+        "native_topk_boundary": 111875100,
+        "policy_selection": 7540900,
+        "python_transition": 2206700,
+        "row_build": 575500
+      }
+    },
+    {
+      "seed": 13000023,
+      "style": 1,
+      "plies": 25,
+      "terminal": "playout",
+      "stages_ns": {
+        "game_init": 145700,
+        "public_view": 847200,
+        "native_topk_boundary": 130533800,
+        "policy_selection": 7720700,
+        "python_transition": 2614700,
+        "row_build": 723600
+      }
+    },
+    {
+      "seed": 13000024,
+      "style": 2,
+      "plies": 32,
+      "terminal": "playout",
+      "stages_ns": {
+        "game_init": 151400,
+        "public_view": 1035600,
+        "native_topk_boundary": 169636500,
+        "policy_selection": 9990300,
+        "python_transition": 2846500,
+        "row_build": 782200
+      }
+    }
+  ]
+}
