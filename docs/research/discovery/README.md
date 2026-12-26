@@ -25,6 +25,7 @@ Installed skill:
 | `tests/test_discovery_tools.py` | 15 known-answer/unit tests (all pass) |
 | `evaluation/` | Bounded empirical baseline-vs-enhanced harness evaluation (tasks, rubric, scorer, responses, report) |
 | `../MAIN_SESSION_DISCOVERY_DIRECTIVE.md` | Concise directive delivered via existing non-interrupting session inbox mechanism |
+| `../MAIN_SESSION_TOOLING_DIRECTIVE.md` | Concise tooling update queued for evidence/ledger/status and position-lab tools |
 
 ## Quick commands
 
