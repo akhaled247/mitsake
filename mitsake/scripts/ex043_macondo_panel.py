@@ -131,6 +131,16 @@ def main(argv: list[str] | None = None) -> int:
         default=None,
         help="SearchAgent candidates override (default champion 6)",
     )
+    parser.add_argument(
+        "--search-endgame-aware-eval",
+        action="store_true",
+        help="Opt in to bag-empty endgame-adjusted static ranking and trial values",
+    )
+    parser.add_argument(
+        "--search-pre-endgame-aware-eval",
+        action="store_true",
+        help="Opt in to bag-1-12 pre-endgame-adjusted static ranking and trial values",
+    )
     parser.add_argument("--search-rollout-depth", type=int, default=None)
     parser.add_argument("--search-rollout-depth-ms-cap", type=float, default=None)
     parser.add_argument("--search-total-decision-deadline-ms", type=float, default=None)
@@ -536,6 +546,8 @@ def main(argv: list[str] | None = None) -> int:
     search_reply_eval = "max_score" if args.search_reply_eval is None else args.search_reply_eval
     search_rollout_utility = "legacy" if args.search_rollout_utility is None else args.search_rollout_utility
     search_reject_score_sacrifice_override = not bool(args.search_allow_score_sacrifice)
+    search_endgame_aware_eval = bool(args.search_endgame_aware_eval)
+    search_pre_endgame_aware_eval = bool(args.search_pre_endgame_aware_eval)
     search_skip_sole_feasible_guard = bool(args.search_skip_sole_feasible_guard)
     search_candidate_pool = "equity" if args.search_candidate_pool is None else args.search_candidate_pool
     if args.search_recompute_equity_for_rank_comparisons and search_candidate_pool != "equity_score_union":
@@ -680,6 +692,8 @@ def main(argv: list[str] | None = None) -> int:
             search_reply_eval=search_reply_eval,
             search_rollout_utility=search_rollout_utility,
             search_reject_score_sacrifice_override=search_reject_score_sacrifice_override,
+            search_endgame_aware_eval=search_endgame_aware_eval,
+            search_pre_endgame_aware_eval=search_pre_endgame_aware_eval,
                 search_skip_sole_feasible_guard=search_skip_sole_feasible_guard,
             search_candidate_pool=search_candidate_pool,
             search_equity_lead_floor=search_equity_lead_floor,
@@ -823,6 +837,8 @@ def main(argv: list[str] | None = None) -> int:
     report["search_depth2_allocator"] = search_depth2_allocator
     report["search_total_decision_deadline_ms"] = search_total_decision_deadline_ms
     report["search_reject_score_sacrifice_override"] = search_reject_score_sacrifice_override
+    report["search_endgame_aware_eval"] = search_endgame_aware_eval
+    report["search_pre_endgame_aware_eval"] = search_pre_endgame_aware_eval
     report["search_skip_sole_feasible_guard"] = search_skip_sole_feasible_guard
     # Historical alias retained so M1322's blind audit contract remains readable.
     report["search_skip_sole_feasible_guarded_rollout"] = search_skip_sole_feasible_guard

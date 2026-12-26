@@ -1,0 +1,9 @@
+# M1417 screen result — top-12 depth-1 root support advances to fresh-seed confirmation
+
+The preregistered screen gate passed. On 20 fresh seat-swapped clusters (40 games per arm) against pinned Macondo Zig v1.0.8 SIU `go auto`, candidate top-12 x 4-trial depth-1 scored **17-0-23** W-D-L versus champion control 14-0-26. Paired candidate-minus-control match points were **+0.075** (95% cluster bootstrap CI **[-0.125, +0.250]**); mean paired spread delta was **+9.125** (95% CI **[-33.425, +50.250]**). The registered screen gate (MP delta at least +0.02 and positive spread) passed; this is a screen signal only, not a strength or adoption claim.
+
+Both 40-game arms passed independent outcome-excluding legality, deal and 2,100 ms clock audits. SearchAgent mean game-total decision wall was 931.9 ms control vs 1,437.8 ms candidate (per-decision mean 74.5 vs 119.8 ms); Macondo averaged 18,022.9 vs 18,205.9 ms. Raw maxima: control Macondo 2,003.697 ms (3 >2,000), candidate Macondo 1,999.191 ms, Mitsake maxima 1,984.813 / 1,987.138 ms; zero decisions above 2,050 or 2,100 ms.
+
+The candidate changed only `--search-candidates` from 6 to 12 with identical depth, trials, evaluation, reply model and clock. The wide interval and low absolute arm rates (on a hard 20-cluster block) require a larger independent fresh-seed confirmation before any retention or adoption change. Next: M1418 independent fresh-seed confirmation on a larger block, same arms and clocks.
+
+Evidence: `M1417_top12_depth1_macondo_screen_preregistration.md`, source freeze, both arm panels/progress/turns/audits, `M1417_main_clock_audit.json`, `M1417_summary.json`, `M1417_results.md`. Seeds 20303463–20303482 are consumed; smoke 20303483 was invoked and audited only.

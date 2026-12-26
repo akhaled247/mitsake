@@ -936,6 +936,8 @@ def native_search_choose(
         pair_trial_extra_roots=int(getattr(agent, "pair_trial_extra_roots", 0)),
         equity_lead_floor=agent.equity_lead_floor,
         skip_sole_feasible_guard=bool(getattr(agent, "skip_sole_feasible_guard", False)),
+        endgame_aware_eval=bool(getattr(agent, "endgame_aware_eval", False)),
+        pre_endgame_aware_eval=bool(getattr(agent, "pre_endgame_aware_eval", False)),
     )
     elapsed = time.perf_counter() - started
     agent.last_native_rollout_candidate_estimates = candidate_estimates

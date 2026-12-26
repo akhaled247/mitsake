@@ -1,0 +1,9 @@
+# M1416 closeout — fitted pre-endgame static adjustment screen failed
+
+**Verdict: no advance; candidate regressed spread.** On 20 fresh seat-swapped clusters (40 games per arm) against pinned Macondo Zig v1.0.8 SIU `go auto`, the pre-endgame-aware candidate scored 16-0-24 W-D-L versus control 17-0-23. Paired candidate-minus-control match points were **-0.025** (95% cluster bootstrap CI **[-0.075, 0.000]**) and mean paired spread was **-9.675** (95% CI **[-18.65, -1.325]**). The registered screen gate (MP delta at least +0.02 and positive spread) failed.
+
+Both 40-game arms passed independent outcome-excluding legality, deal and 2,100 ms clock audits. Mean game-total SearchAgent decision wall was 935.2 ms control vs 878.3 ms candidate; Macondo averaged 17,716.4 vs 17,863.5 ms. Raw clock maxima: control Macondo 2,004.483 ms (3 decisions >2,000 ms), candidate Macondo 2,035.095 ms (4 >2,000 ms); Mitsake maxima 1,984.677 / 1,693.108 ms; zero decisions above 2,050 or 2,100 ms.
+
+The independently fitted bag-1–12 table (from M1373 development logs) therefore regressed both primary and supporting outcomes in this direct Macondo screen. The fit's weak validation RMSE gain (38.116 to 37.967) was insufficient and observational confounding likely dominated. The opt-in flag remains non-default; do not retune this table or reuse these seeds. M1415's earlier integrity stop remains separate with no outcome inference.
+
+Evidence: `M1416_preendgame_aware_eval_macondo_screen_preregistration.md`, `M1415_preendgame_fit_result.json`, `M1416_source_freeze.json`, both arm panels/progress/turns/audits, `M1416_main_clock_audit.json`, `M1416_summary.json`, and `M1416_results.md`. Seeds 20303442–20303461 are consumed; smoke 20303462 was invoked and audited only.

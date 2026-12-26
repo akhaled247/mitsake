@@ -1,0 +1,3 @@
+# M1414 protocol amendment 02 — seed-block end-column metadata correction
+
+The M1414 preregistration and initial registry row wrote the main 20-cluster seed block end as `20303419`. The 20-cluster allocation means 20 cluster seeds (`20303380`–`20303399`); the panel was invoked with `--games 40` and `--seat-swap-pairs`, which uses `20303380 + floor(game_index / 2)` and therefore used exactly `20303380`–`20303399`. No game used `20303400`–`20303419`. The registry row was corrected separately from engine correctness to `| 20303380 | 20 | 20303399 | CONSUMED |`; `20303400`–`20303419` remain unused. Smoke seed `20303420` was invoked and audited as recorded. No arm, game, outcome, criterion, clock, or source was changed.

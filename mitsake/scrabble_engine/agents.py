@@ -447,6 +447,8 @@ class SearchAgent:
         bagless_horizon_conservation_fast_scan: bool = False,
         search_cached_equity_rank_keys: bool = True,
         pair_trial_extra_roots: int = 0,
+        endgame_aware_eval: bool = False,
+        pre_endgame_aware_eval: bool = False,
     ) -> None:
         if candidates < 1:
             raise ValueError("candidates must be at least 1")
@@ -1307,8 +1309,38 @@ class SearchAgent:
             or search_antithetic_rack_pairs or search_depth2_movegen_context_cache
         ):
             raise ValueError("depth2_objective=imm_backup requires the preregistered Rust exploration court")
+        late_game_court = (
+            not rust_engine_enabled()
+            or rollout_depth != 1
+            or reply_eval != "max_score"
+            or rollout_utility != "legacy"
+            or opponent_rack_model != "uniform"
+            or candidate_pool != "equity"
+            or pair_trial_samples
+            or pair_trial_extra_roots != 0
+            or equity_lead_floor is not None
+            or skip_sole_feasible_guard
+            or consider_exchanges
+            or adaptive_early_game_depth4
+            or adaptive_late_game_depth
+            or search_parallel_rollouts
+            or search_complete_game_rollouts
+            or search_depth2_mccfr_rack_response
+            or search_depth2_ismcts_rack_response
+            or bagless_horizon_endgame
+        )
+        if endgame_aware_eval and late_game_court:
+            raise ValueError(
+                "endgame_aware_eval requires the default Rust depth-1 6x4 legacy court"
+            )
+        if pre_endgame_aware_eval and late_game_court:
+            raise ValueError(
+                "pre_endgame_aware_eval requires the default Rust depth-1 6x4 legacy court"
+            )
         self.rng = random.Random(seed)
         self._search_seed = seed
+        self.endgame_aware_eval = bool(endgame_aware_eval)
+        self.pre_endgame_aware_eval = bool(pre_endgame_aware_eval)
         self.candidates = candidates
         self.trials = trials
         self.exact_endgame = exact_endgame

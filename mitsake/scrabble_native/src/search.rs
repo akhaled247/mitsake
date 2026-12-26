@@ -770,6 +770,139 @@ fn apply_score_sacrifice_guard(
     equity_top.clone()
 }
 
+fn rack_face_value(rack_counts: &[i32; 27]) -> f64 {
+    rack_counts[..26]
+        .iter()
+        .enumerate()
+        .map(|(index, &count)| count.max(0) as f64 * LETTER_VALUES[index] as f64)
+        .sum()
+}
+
+fn leave_face_value(letters: &[u8], blanks: &[bool]) -> f64 {
+    letters
+        .iter()
+        .zip(blanks.iter())
+        .map(|(&letter_idx, &is_blank)| {
+            if is_blank || letter_idx as usize >= LETTER_VALUES.len() {
+                0.0
+            } else {
+                LETTER_VALUES[letter_idx as usize] as f64
+            }
+        })
+        .sum()
+}
+
+fn endgame_leave_adjustment(leave_face: f64) -> f64 {
+    -2.0 * leave_face - 10.0
+}
+
+fn endgame_static_value(
+    rack_counts: &[i32; 27],
+    play: &ScoredPlacement,
+    opp_face: f64,
+) -> f64 {
+    let rack_size: usize = rack_counts.iter().map(|&count| count.max(0) as usize).sum();
+    let leave_size = rack_size.saturating_sub(play.placements.len());
+    if leave_size == 0 {
+        return play.score as f64 + 2.0 * opp_face;
+    }
+    let played_face: f64 = play
+        .placements
+        .iter()
+        .map(|&(_, _, letter_idx, is_blank)| {
+            if is_blank || letter_idx as usize >= LETTER_VALUES.len() {
+                0.0
+            } else {
+                LETTER_VALUES[letter_idx as usize] as f64
+            }
+        })
+        .sum();
+    let leave_face = (rack_face_value(rack_counts) - played_face).max(0.0);
+    play.score as f64 + endgame_leave_adjustment(leave_face)
+}
+
+fn cmp_endgame_rank(
+    rack_counts: &[i32; 27],
+    a: &ScoredPlacement,
+    b: &ScoredPlacement,
+    opp_face: f64,
+) -> std::cmp::Ordering {
+    let va = endgame_static_value(rack_counts, a, opp_face);
+    let vb = endgame_static_value(rack_counts, b, opp_face);
+    match vb.partial_cmp(&va).unwrap_or(std::cmp::Ordering::Equal) {
+        std::cmp::Ordering::Equal => {}
+        order => return order,
+    }
+    match b.score.cmp(&a.score) {
+        std::cmp::Ordering::Equal => {}
+        order => return order,
+    }
+    if crate::score::tie_key_gt(a, b) {
+        std::cmp::Ordering::Less
+    } else if crate::score::tie_key_gt(b, a) {
+        std::cmp::Ordering::Greater
+    } else {
+        std::cmp::Ordering::Equal
+    }
+}
+
+fn opponent_face_value_from_unseen(unseen: &[(String, u32)]) -> f64 {
+    unseen
+        .iter()
+        .map(|(token, count)| {
+            let bytes = token.as_bytes();
+            if bytes.len() != 1 || !bytes[0].is_ascii_uppercase() {
+                0.0
+            } else {
+                *count as f64 * LETTER_VALUES[(bytes[0] - b'A') as usize] as f64
+            }
+        })
+        .sum()
+}
+
+// Independently fitted from M1373 local self-play (ridge residual model). The
+// index is tiles_in_bag_before_play - tiles_played + 7 (0..12).
+const PRE_ENDGAME_TABLE: [f64; 13] = [
+    0.0, 7.8, 3.9, 0.5, -2.7, -5.7, -4.7, 2.3, 5.8, 1.9, 0.1, -1.6, 0.0,
+];
+
+fn pre_endgame_adjustment(bag_before: usize, placements: usize) -> f64 {
+    let index = bag_before as isize - placements as isize + 7;
+    if (0..PRE_ENDGAME_TABLE.len() as isize).contains(&index) {
+        PRE_ENDGAME_TABLE[index as usize]
+    } else {
+        0.0
+    }
+}
+
+fn cmp_pre_endgame_rank(
+    board: &[u8; CELLS],
+    rack_counts: &[i32; 27],
+    a: &ScoredPlacement,
+    b: &ScoredPlacement,
+    bag_before: usize,
+) -> std::cmp::Ordering {
+    let va = equity(board, rack_counts, a)
+        + pre_endgame_adjustment(bag_before, a.placements.len());
+    let vb = equity(board, rack_counts, b)
+        + pre_endgame_adjustment(bag_before, b.placements.len());
+    match vb.partial_cmp(&va).unwrap_or(std::cmp::Ordering::Equal) {
+        std::cmp::Ordering::Equal => {}
+        order => return order,
+    }
+    match b.score.cmp(&a.score) {
+        std::cmp::Ordering::Equal => {}
+        order => return order,
+    }
+    if crate::score::tie_key_gt(a, b) {
+        std::cmp::Ordering::Less
+    } else if crate::score::tie_key_gt(b, a) {
+        std::cmp::Ordering::Greater
+    } else {
+        std::cmp::Ordering::Equal
+    }
+}
+
 fn cmp_score_rank(a: &ScoredPlacement, b: &ScoredPlacement) -> std::cmp::Ordering {
     match b.score.cmp(&a.score) {
         std::cmp::Ordering::Equal => {}
@@ -1452,6 +1585,8 @@ pub fn search_choose_legacy(
     pair_trial_extra_roots: usize,
     equity_lead_floor: Option<f64>,
     skip_sole_feasible_guard: bool,
+    endgame_aware_eval: bool,
+    pre_endgame_aware_eval: bool,
 ) -> PyResult<(
     Option<ScoredPlacement>,
     Py<PyAny>,
@@ -1464,8 +1599,39 @@ pub fn search_choose_legacy(
     if all.plays.is_empty() {
         return Ok((None, rng_state, 0, Vec::new(), None));
     }
-    let ranked = rank_search_candidates(board, rack_counts, all.plays, candidates, candidate_pool)
-        .map_err(PyValueError::new_err)?;
+    let unseen_total: usize = unseen.iter().map(|(_, count)| *count as usize).sum();
+    let bag_before = unseen_total.saturating_sub(opponent_rack_size);
+    let endgame_active =
+        endgame_aware_eval && opponent_rack_size > 0 && unseen_total == opponent_rack_size;
+    let pre_endgame_active = pre_endgame_aware_eval && bag_before > 0;
+    if (endgame_active || pre_endgame_active)
+        && (pair_trial_samples || pair_trial_extra_roots > 0 || candidate_pool != "equity")
+    {
+        return Err(PyValueError::new_err(
+            "late-game aware evaluation requires single-arm equity-pool sampling",
+        ));
+    }
+    let opp_face = if endgame_active {
+        opponent_face_value_from_unseen(unseen)
+    } else {
+        0.0
+    };
+    let ranked = if endgame_active {
+        take_stable_top(
+            &all.plays,
+            candidates.min(all.plays.len()),
+            |a, b| cmp_endgame_rank(rack_counts, a, b, opp_face),
+        )
+    } else if pre_endgame_active {
+        take_stable_top(
+            &all.plays,
+            candidates.min(all.plays.len()),
+            |a, b| cmp_pre_endgame_rank(board, rack_counts, a, b, bag_before),
+        )
+    } else {
+        rank_search_candidates(board, rack_counts, all.plays, candidates, candidate_pool)
+            .map_err(PyValueError::new_err)?
+    };
     let equity_top = ranked[0].clone();
     if pair_trial_extra_roots > 0 && (!pair_trial_samples || trials == 0) {
         return Err(PyValueError::new_err(
@@ -1479,6 +1645,8 @@ pub fn search_choose_legacy(
     }
 
     if skip_sole_feasible_guard
+        && !endgame_active
+        && !pre_endgame_active
         && reject_sacrifice
         && trials > 0
         && !pair_trial_samples
@@ -1654,6 +1822,32 @@ pub fn search_choose_legacy(
         }
         let (leave_letters, leave_blanks) = remaining_letters(rack_counts, &play.placements);
         let leave = crate::evaluate::leave_value(&leave_letters, &leave_blanks);
+        let pre_endgame_adj = if pre_endgame_active {
+            pre_endgame_adjustment(bag_before, play.placements.len())
+        } else {
+            0.0
+        };
+        let endgame_leave = if endgame_active {
+            Some(endgame_leave_adjustment(leave_face_value(
+                &leave_letters,
+                &leave_blanks,
+            )))
+        } else {
+            None
+        };
+        if endgame_active && leave_letters.is_empty() {
+            let mean = play.score as f64 + 2.0 * opp_face;
+            candidate_estimates.push((play.score, mean));
+            if index == 0 {
+                equity_value = mean;
+            }
+            if mean > best_value {
+                best_value = mean;
+                best = play.clone();
+            }
+            completed_trials += trials;
+            continue;
+        }
         let mut total = 0.0;
         for trial_index in 0..trials {
             if deadline_ms.is_some_and(|limit| started.elapsed().as_secs_f64() * 1000.0 >= limit) {
@@ -1670,7 +1864,8 @@ pub fn search_choose_legacy(
             };
             let reply_masks = pack_cross_masks(&board_after, trie);
             let reply = generate_plays_max_score(&board_after, &reply_counts, &reply_masks, trie);
-            let value = play.score as f64 - reply.max_score as f64 + leave;
+            let leave_term = endgame_leave.unwrap_or(leave);
+            let value = play.score as f64 - reply.max_score as f64 + leave_term + pre_endgame_adj;
             total += value;
             completed_trials += 1;
             if deadline_ms.is_some_and(|limit| started.elapsed().as_secs_f64() * 1000.0 >= limit) {
@@ -8466,6 +8661,8 @@ pub fn search_choose_depth2(
                     false,
                     0,
                     None,
+                    false,
+                    false,
                     false,
                 )?;
                 return Ok((

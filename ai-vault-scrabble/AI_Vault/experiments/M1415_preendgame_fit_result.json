@@ -1,0 +1,15 @@
+{
+  "experiment": "M1415",
+  "purpose": "independent development fit of bag-1-12 pre-endgame adjustment coefficients",
+  "source": "M1373_train.jsonl (8000 games, exposed development data) fitted; M1373_validation.jsonl (1000 games) reported only",
+  "rows_train": 18850,
+  "rows_validation": 2360,
+  "features": "M1122 1301 public board/rack/phase features + 9 scalar features + 13 idx one-hots; ridge lambda=50; target actor-relative final score residual after the move",
+  "baseline_validation_mae": 29.6201,
+  "baseline_validation_rmse": 38.1163,
+  "with_idx_validation_mae": 29.4962,
+  "with_idx_validation_rmse": 37.9674,
+  "fitted_idx_raw_effects_rounded_0.1": [0.0, 7.8, 3.9, 0.5, -2.7, -5.7, -4.7, 2.3, 5.8, 1.9, 0.1, -1.6, 0.0],
+  "idx_definition": "tiles_in_bag_before_play - tiles_played + 7, clamped to 0..12 table range",
+  "limitations": "observational chosen-action logs; small held-out RMSE change; idx0 absent and set to 0.0; rounded table used as a fixed opt-in candidate, not strength evidence"
+}

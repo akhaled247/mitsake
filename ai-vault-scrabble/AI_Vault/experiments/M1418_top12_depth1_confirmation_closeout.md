@@ -1,0 +1,7 @@
+# M1418 closeout — top-12 depth-1 root support confirmation failed
+
+**Verdict: no advance; M1417 screen signal did not replicate.** On 60 fresh seat-swapped clusters (120 games/arm) against pinned Macondo Zig v1.0.8 SIU `go auto`, the top-12 x 4-trial depth-1 candidate scored 42-2-76 W-D-L vs control 44-0-76. Paired candidate-minus-control match points were **-0.0083** (95% cluster bootstrap CI **[-0.1292, +0.1125]**); mean paired spread delta was **+11.250** (95% CI **[-6.683, +29.392]**). The registered confirmation gate (MP delta >= +0.03, CI lower > 0, spread delta > 0) failed.
+
+Both 120-game arms passed independent outcome-excluding legality, deal and 2,100 ms clock audits. SearchAgent mean game-total decision wall was 995.3 ms control vs 1,560.1 ms candidate (mean per-decision 83.0 vs 130.5 ms); Macondo averaged 17,550.6 vs 16,796.9 ms. Raw maxima: control Macondo 2,025.958 ms (17 >2,000), candidate Macondo 2,008.866 ms (7 >2,000); Mitsake maxima 1,988.153 / 1,992.516 ms; zero >2,050 or >2,100 ms.
+
+Top-12 candidate support is closed as an independent strength change; the M1417 positive screen was not confirmed and is not used for default/adoption. Seeds 20303484–20303543 are consumed; smoke 20303544 was invoked/audited only. Evidence: `M1418_top12_depth1_confirmation_preregistration.md`, source freeze, arm panels/progress/turns/audits, `M1418_main_clock_audit.json`, `M1418_summary.json`, `M1418_results.md`.

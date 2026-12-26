@@ -1,0 +1,7 @@
+# M1413 closeout — spatial candidate proposal failed its terminal gate
+
+**Verdict: no advance.** On 60 fresh deterministic local self-play games, the frozen M1373 outcome-conditioned spatial heads proposed one legal root from static equity ranks 7–32 that differed from the production 6x4 SearchAgent choice on all 60 roots. Across 8 shared physical worlds per root (960 terminal branch games), the proposal-minus-production mean paired terminal match-point delta was **-0.053125** (root-cluster bootstrap 95% CI **[-0.10625, +0.00104]**), and the mean spread delta was **-21.29**. Per-root match-point deltas were positive on 17 roots, negative on 27, and zero on 16.
+
+The registered advance gate required at least 16 changed roots, positive mean MP delta, and a root-cluster 95% lower bound above zero. The lower bound and sign gates failed; no search-support test or production integration was justified. Median proposal rank was 17.5 (interquartile range inside 7–32) and the production chooser median decision time was **75.63 ms**; process wall was 42.12 s and CPU 41.22 s. All paired terminal replays passed legality and settlement verification.
+
+The M1373 model remains frozen and unintegrated; the preregistered cohort seeds 141310001–141310060 are consumed. Evidence: `M1413_results.json`, `M1413_progress.jsonl`, `M1413_actions_locked.json`, `M1413_source_freeze.json`, `M1413_smoke.json`, preregistration `M1413_spatial_candidate_proposal_preregistration.md`, and runner `mitsake/scripts/m1413_spatial_candidate_proposal.py`.
