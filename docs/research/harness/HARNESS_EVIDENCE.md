@@ -237,3 +237,32 @@ persists, and H-010 dependency requests only with concrete mathematical need.
 - **Rollback:** remove harness-owned foundation files/tests/manifests and
   observability foundation additions; leave main register/gate and engine
   files untouched.
+
+
+## H-014 - Context hygiene, instruction integrity, and knowledge decontamination
+
+- **Problem:** Audit confirmed stale duplicate nested agent state, outdated
+  ENABLE-era limitations, champion/comparator prose ambiguity, oversized stale
+  TASK+AGENT_CURRENT (337,940 B), obsolete/conflicting root instructions and
+  workflow skills (46 advertised), stale supporting tasks/generated summaries,
+  and lacked deterministic untrusted-content guard/restore mapping.
+- **Mechanism:** `docs/research/context_hygiene/` adds policy, register,
+  stdlib check/restore CLI, and 6 isolated tests; byte-exact archive under
+  `docs/context/archive/` (59 entries, 706,034 B) with hash manifest + restore;
+  authority docs (`AGENTS.md`, `TASK.md`, `AGENT_CURRENT.md`, limitations,
+  champion, load rules, nested/Cursor rules, context map) reconciled/slimmed;
+  duplicate nested vault tree + 10 redundant process skills moved to archive;
+  stale tasks/derived overlays clearly marked historical/supporting; existing
+  foundation/position/seed controls retained. Wired into `harness_eval.py` and
+  foundation capability index.
+- **Overhead:** zero inference; active TASK+AGENT_CURRENT ~5.9 KB vs 337,940 B
+  (~98.3% reduction); active skills 46 -> 36; check ~0.1 s; tests ~0.85 s.
+- **Evaluation:** 6 context-hygiene tests pass; live check ok (archive hashes,
+  links/authority phrases, no duplicate state/mojibake/stale markers, no
+  archived skill resurrection/refs, untrusted scan 0 findings); archived skill
+  IDs confirmed no longer advertised; harness_eval includes suites/check.
+- **Uncertainty:** engine remediation/blockers remain main-owned; historical
+  evidence/negative/retired records preserved; scanner secondary to authority
+  separation; no session reset; future drift caught by deterministic check.
+- **Rollback:** explicit verified restore from archive manifest; remove new
+  tooling/integration; no engine/research evidence deleted.

@@ -56,6 +56,7 @@ def main(argv=None) -> int:
         run_tests(root, "docs/research/tools/tests"),
         run_tests(root, "docs/research/discovery/tests"),
         run_tests(root, "docs/research/foundation/tests"),
+        run_tests(root, "docs/research/context_hygiene/tests"),
     ]
     checks.append({"name": "unit_tests", "ok": all(t["ok"] for t in tests),
                    "detail": f"{sum((t['tests'] or 0) for t in tests)} tests; "
@@ -142,6 +143,41 @@ def main(argv=None) -> int:
     checks.extend(pos_checks)
     metrics["position_lab"] = {"stats": stats, "validation": val,
                                "corpus_bytes": (lab_dir / "positions.jsonl").stat().st_size if (lab_dir / "positions.jsonl").is_file() else 0}
+
+    # 4. Live deterministic context-hygiene check (archive, active docs, skills, untrusted scan, register)
+    ctx_script = root / "docs" / "research" / "context_hygiene" / "context_hygiene.py"
+    ctx = {}
+    try:
+        rr = subprocess.run([sys.executable, str(ctx_script), "check", "--json"],
+                            cwd=str(root), capture_output=True, text=True, timeout=120)
+        ctx = json.loads(rr.stdout) if rr.stdout.strip() else {"ok": False, "errors": [rr.stderr[-400:]]}
+        if rr.returncode != 0 and ctx.get("ok"):
+            ctx["ok"] = False
+            ctx.setdefault("errors", []).append(f"context_hygiene exited {rr.returncode}")
+    except Exception as exc:
+        ctx = {"ok": False, "errors": [f"context_hygiene check failed: {exc}"]}
+    cc = ctx.get("checks") or {}
+    checks.append({
+        "name": "context_hygiene",
+        "ok": bool(ctx.get("ok")),
+        "detail": {
+            "errors": (ctx.get("errors") or [])[:10],
+            "active_doc_sizes": (cc.get("active_documents") or {}).get("sizes"),
+            "combined_task_current_bytes": (cc.get("active_documents") or {}).get("combined_task_current_bytes"),
+            "active_skills": (cc.get("skills") or {}).get("active_count"),
+            "archived_skill_roots": len((cc.get("skills") or {}).get("archived_expected") or []),
+            "archive_entries": (cc.get("archive_integrity") or {}).get("entries"),
+            "untrusted_scanned": (cc.get("untrusted_content_scan") or {}).get("scanned_files"),
+            "untrusted_findings": len((cc.get("untrusted_content_scan") or {}).get("findings") or []),
+        },
+    })
+    metrics["context_hygiene"] = {
+        "all_ok": bool(ctx.get("ok")),
+        "active_skills": (cc.get("skills") or {}).get("active_count"),
+        "archived_skill_roots": len((cc.get("skills") or {}).get("archived_expected") or []),
+        "archive_entries": (cc.get("archive_integrity") or {}).get("entries"),
+        "active_doc_sizes": (cc.get("active_documents") or {}).get("sizes"),
+    }
 
     out = {"schema": "mitsake-harness-eval-v1", "all_ok": all(c["ok"] for c in checks),
            "checks": checks, "metrics": metrics}

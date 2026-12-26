@@ -50,6 +50,7 @@ $py = 'C:\GitHub\scrabble\mitsake\.venv\Scripts\python.exe'
 | `docs/research/harness/evaluation/latest_results.json` | Latest evaluation output |
 | `docs/research/foundation/` | Foundation integrity layer: identities, contracts, independent checks, admission, health/ROI/scan/capability index |
 | `docs/research/workflow/VERSION_CONTROL_POLICY.md` | Conventional Commits, authorship and staged-content policy (tracked hooks) |
+| `docs/research/context_hygiene/` | Instruction authority/hygiene checks, contamination register, archive restore, untrusted-content scan |
 
 ## Design rules
 

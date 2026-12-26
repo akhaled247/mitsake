@@ -1,6 +1,6 @@
 {
   "schema": "mitsake-foundation-capability-index/v1",
-  "generated_at": "2026-12-26T23:30:12Z",
+  "generated_at": "2026-12-26T23:49:59Z",
   "authority": "Derived index; remediation register and production identities remain authoritative.",
   "layers": [
     {
@@ -165,6 +165,7 @@
         "ROI indicators",
         "complexity/duplication scan",
         "capability/dependency index",
+        "context/instruction hygiene checks and archive restore",
         "observability dashboard Foundation tab"
       ],
       "artifacts": [
@@ -235,6 +236,13 @@
       "owner": "repository policy (committed separately)",
       "role": "Conventional Commits, authorship, staged-content hooks",
       "reuse": "enforced independently by .githooks/pre-commit and commit-msg; foundation docs/commits comply"
+    },
+    {
+      "id": "context_hygiene",
+      "path": "docs/research/context_hygiene/",
+      "owner": "harness engineering",
+      "role": "instruction authority/size/link/duplicate checks, skill consolidation, archive restore, untrusted-content scan, contamination register",
+      "reuse": "wired into harness_eval and linked from root AGENTS/context map; no separate housekeeping agent"
     }
   ],
   "remediation_dependencies": [

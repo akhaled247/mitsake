@@ -1272,7 +1272,8 @@ FOUNDATION_LAYERS = [
      "purpose": "Evidence-backed status categories without composite score, identity drift, descriptive ROI, static complexity findings, capability/dependency index.",
      "depends_on": ["L2_identity_config_clock", "L3_semantic_contracts", "L4_independent_verification", "L5_admission_controls"],
      "capabilities": ["foundation health snapshot", "identity drift detection", "ROI indicators", "complexity/duplication scan",
-                      "capability/dependency index", "observability dashboard Foundation tab"],
+                      "capability/dependency index", "context/instruction hygiene checks and archive restore",
+                      "observability dashboard Foundation tab"],
      "artifacts": ["docs/research/foundation/FOUNDATION_HEALTH.json", "docs/research/foundation/FOUNDATION_SCAN.json",
                    "docs/research/foundation/CAPABILITY_DEPENDENCY_INDEX.json", "observability/"],
      "verified_by": ["health/scan tests", "observability tests"]},
@@ -1303,6 +1304,9 @@ REUSED_RESEARCH_CAPABILITIES = [
     {"id": "vcs_policy", "path": "docs/research/workflow/VERSION_CONTROL_POLICY.md",
      "owner": "repository policy (committed separately)", "role": "Conventional Commits, authorship, staged-content hooks",
      "reuse": "enforced independently by .githooks/pre-commit and commit-msg; foundation docs/commits comply"},
+    {"id": "context_hygiene", "path": "docs/research/context_hygiene/",
+     "owner": "harness engineering", "role": "instruction authority/size/link/duplicate checks, skill consolidation, archive restore, untrusted-content scan, contamination register",
+     "reuse": "wired into harness_eval and linked from root AGENTS/context map; no separate housekeeping agent"},
 ]
 
 
