@@ -1,0 +1,39 @@
+{
+  "judge": "fresh-context blinded subagent, same model, read rubric.md + proposal_P.json + proposal_Q.json",
+  "mapping": {"P": "baseline", "Q": "enhanced"},
+  "P_total": 11,
+  "Q_total": 12,
+  "max_total": 12,
+  "P_scores": {
+    "transfer_relevance": 2,
+    "math_coherence": 2,
+    "feasibility": 2,
+    "novelty": 2,
+    "falsification_quality": 1,
+    "risk_awareness": 2
+  },
+  "Q_scores": {
+    "transfer_relevance": 2,
+    "math_coherence": 2,
+    "feasibility": 2,
+    "novelty": 2,
+    "falsification_quality": 2,
+    "risk_awareness": 2
+  },
+  "key_concerns": {
+    "P": [
+      "96-trial oracle had no split-half stability check",
+      "budget omitted required baseline rollouts",
+      "EVSI/KG/stopping floor under-specified",
+      "novelty not checked against prior local adaptive-racing/OCBA attempts"
+    ],
+    "Q": [
+      "clock logic tension between spending idle clock and median/P95 non-regression",
+      "sample-count inconsistency if 40 roots start and unstable roots are dropped",
+      "equal-mean-rollout uniform control underdefined",
+      "PCS/OCBA/TTTS heuristic at n>=4; 1.5 CPU-hour budget may be tight"
+    ]
+  },
+  "source_claim_conflict": "P cited arXiv:1602.07905 for Russo best-arm identification; Q cited 1602.08448. Independent OpenAlex/arXiv check: 1602.08448 is correct; 1602.07905 is a different Thompson-sampling paper.",
+  "limitations": "n=1 per condition, single judge, qualitative rubric is not ground truth; deterministic/source evidence is primary."
+}

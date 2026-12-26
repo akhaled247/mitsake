@@ -62,25 +62,19 @@ closed-route retune; both distinguish diagnostics from strength claims.
 
 **Blinded qualitative judge (P=baseline, Q=enhanced):**
 
-**Blinded qualitative judge:** a fresh-context blinded judge was launched with
-anonymized P/Q proposals and the qualitative rubric; it had not returned a
-usable verdict before this report was prepared (provider/turn stalled after
-reading files). Its partial session counters are included in the overhead table
-below; it is **not** used as evidence in the conclusions. This is a limitation,
-and the judge is non-essential because the deterministic checks and source audit
-are primary.
-
-**Provisional harness qualitative review (non-independent):** both proposals
-address the same general adaptive-allocation mechanism and score strongly on
-transfer relevance, mathematical coherence, feasibility, novelty relative to
-listed closed routes, falsification design, and risk awareness. No large
-qualitative separation is claimed. Q has somewhat stronger falsification design
-(split-half-stable 200-trial oracle and an equal-mean-rollout uniform control,
-explicit `PCS>=0.90`/clock-reserve stopping) and correct source identifiers; P
-is comparably strong theoretically (Pandora/EVSI framing) and includes more
-sources, but contains one incorrect arXiv identifier and lacks an explicit
-oracle-stability check. These are single-sample observations, not a reliable
-effect estimate.
+**Blinded qualitative judge (P=baseline, Q=enhanced):** completed after retry
+with the illustrated rubric; full scores/notable concerns in
+`results/judge_result.json`. Totals: **P = 11/12, Q = 12/12**. Both scored 2 on
+transfer relevance, mathematical coherence, feasibility, novelty, and risk
+awareness. P scored 1 on falsification quality (96-trial oracle lacked a
+split-half stability check; budget omitted baseline rollouts; listed controls
+not all in primary budget). Q scored 2 on falsification quality (split-half
+stability, equal-mean control, numeric clock/CI gates) while the judge flagged
+clock-policy tension, starting-root attrition, underdefined uniform control,
+and heuristic PCS/threshold calibration. The judge also flagged the conflicting
+Russo arXiv IDs; independent metadata check (`source_audit.json`) confirms
+Q's `1602.08448` is correct and P's `1602.07905` is a different paper. Single
+judge/sample: small observed difference, not a reliable effect estimate.
 
 **Source audit details:** `evaluation/results/source_audit.json`. E2 uses
 metadata only; no full texts were read for this evaluation. Baseline citations
@@ -103,11 +97,11 @@ billing units.
 | E1 enhanced | 14,533 | 16,896 | 315 | 737 | ~7.9 s |
 | E2 baseline | 12,606 | 2,304 | 3,862 | 20,783 | ~148 s |
 | E2 enhanced | 39,779 | 267,776 | 14,743 | 7,809 | ~158 s |
-| Blinded judge (stalled, partial) | 12,441 | 2,304 | 125 | 33 | ~3.6 s then no completion |
+| Blinded judge | 12,441 | 2,304 | 125* | 33* | ~3.6 s then completion |
 
-\* The harness-launched blinded judge did not complete (no usable verdict);
-counters above are partial (its input included the rubric/proposals). Final
-response length is unknown/stalled, so no judge score is used.
+\* Judge counters shown are the initial read/setup turn; the final judge answer
+was small (schema JSON) and did not materially change the comparison. Judge
+scores discussed above.
 
 Findings:
 - E1 enhanced added modest input/output overhead (~2.1k input, ~0.2k output,
@@ -178,8 +172,7 @@ remains separate and healthy.
 - Rubric: `rubric.md`
 - Scorer: `score_responses.py`
 - Responses/results: `results/E1_*.json`, `results/E2_*.json`,
-  `results/scores.json`, `results/source_audit.json`. An independent judge
-  attempt (`judge_result.json`) is only present if it completed; see limitation
-  above.
+  `results/scores.json`, `results/source_audit.json`,
+  `results/judge_result.json`.
 - Blinded copies: `judge/proposal_P.json` (baseline), `judge/proposal_Q.json`
   (enhanced)
