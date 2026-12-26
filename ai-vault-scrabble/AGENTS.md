@@ -22,3 +22,7 @@ Do not grep the experiments tree on session start. Catalog: [`../docs/context/RE
 ## Writes
 
 New bulky dumps: prefer gitignored artifact dirs + a short `results.md` pointer. Do not append diaries onto `AGENT_CURRENT.md`.
+
+## Version control
+
+Experiment and evidence commits follow the root [`../docs/research/workflow/VERSION_CONTROL_POLICY.md`](../docs/research/workflow/VERSION_CONTROL_POLICY.md): Conventional Commits, explicit staging of only the intended evidence artifacts, provenance preservation, and no co-authorship or AI attribution.

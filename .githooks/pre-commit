@@ -1,0 +1,20 @@
+#!/bin/sh
+set -eu
+ROOT="$(git rev-parse --show-toplevel)" || exit 2
+cd "$ROOT"
+PY=""
+if [ -n "${PYTHON:-}" ]; then
+  PY="$PYTHON"
+elif [ -x "mitsake/.venv/Scripts/python.exe" ]; then
+  PY="mitsake/.venv/Scripts/python.exe"
+elif [ -x "mitsake/.venv/bin/python" ]; then
+  PY="mitsake/.venv/bin/python"
+elif command -v python3 >/dev/null 2>&1; then
+  PY="python3"
+elif command -v python >/dev/null 2>&1; then
+  PY="python"
+else
+  echo "pre-commit: Python interpreter not found for version-control policy validation" >&2
+  exit 2
+fi
+exec "$PY" "docs/research/tools/version_control_policy.py" validate-staged --repo "$ROOT"

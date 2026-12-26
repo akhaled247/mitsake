@@ -8,6 +8,10 @@
 
 All pytest, `maturin develop`, and `scripts/*.py` run here.
 
+## Version control
+
+All commits and PR titles follow the root [`../docs/research/workflow/VERSION_CONTROL_POLICY.md`](../docs/research/workflow/VERSION_CONTROL_POLICY.md): Conventional Commits, atomic explicit-stage commits, strict no co-authorship or AI attribution, and pre-commit/commit-msg validation via `.githooks/`. Never bypass hooks or push without authorization.
+
 Interpreter: `.\.venv\Scripts\python.exe` (or `mitsake/.venv` from repo root). After Rust changes: `.\.venv\Scripts\maturin develop --release`.
 
 | When | Command |
