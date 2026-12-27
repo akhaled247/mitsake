@@ -32,7 +32,9 @@ checkpoints, and `docs/archive/`.
   CI [-0.0974,+0.317]); no official seeds. Strategic plateau: no active seed
   reservation or panel; small mechanisms closed on tested cohorts, and a
   materially new source-backed mechanism or resource decision is required
-  before further seed spend. Main agent owns engine changes/research;
+  before further seed spend. Discovery reconsideration:
+  `docs/research/discovery/RECONSIDERATION_2026-12-27.md`. Main agent owns
+  engine changes/research;
   blockers/restrictions are in
   `docs/research/foundation/REMEDIATION_REGISTER.json`.
 - **Live checkpoint / next action:** `docs/research/SESSION_CHECKPOINT.md`

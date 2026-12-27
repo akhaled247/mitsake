@@ -51,7 +51,11 @@ Binding gates: [`CONSTRAINTS.md`](CONSTRAINTS.md).
   retuning or default change. Evidence `M1476_results.md`,
   `M1476_summary.json`, `M1476_development_preflight.json`, audits, freeze,
   reliability matrix/record.
-- **Strategic plateau / no active seed route (2026-12-27).** All
+- **Strategic plateau / no active seed route (2026-12-27).** Discovery trigger
+  scan and bounded reconsideration
+  (`docs/research/discovery/RECONSIDERATION_2026-12-27.md`) found no
+  evidence-supported candidate with credible expected effect/power; see
+  `SESSION_CHECKPOINT.md`. All
   evidence-supported small mechanisms tested after M1472 are closed on their
   cohorts: Pareto exposure pool, bagless-horizon endgame, depth-2 static-equity
   inner evaluation, and strict score-gain guard (local gate failed); extra
