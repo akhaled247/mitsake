@@ -17,11 +17,16 @@ checkpoints, and `docs/archive/`.
 - **Objective:** maximize validated Mitsake playing strength under fair clocks;
   see root [`TASK.md`](../../TASK.md) and owner mission
   `docs/plan/mitsake-integration-efficiency-mission.md`.
-- **Phase:** post-M1472 foundational integrity remediation has been re-reviewed,
-  corrected and closed/verified (2026-12-27 UTC; all 11 register items closed,
-  no release blockers or active restrictions; no strength claim or default
-  change). M1472 remains closed `INTEGRITY STOP` with its seeds/smokes retired.
-  Main agent owns engine changes/research; blockers/restrictions are in
+- **Phase:** foundational integrity remediation closed/verified (all 11 items
+  closed, no release blockers or active restrictions; no strength claim or
+  default change). M1473 Pareto score/leave/exposure candidate-pool screen
+  passed its preregistered gate after exact front-peeling clock repair
+  (`d3f20b49`), but CI crosses zero and requires fresh-seed confirmation; no
+  adoption/default change. M1474 independent confirmation is currently active
+  on fresh seeds, with smoke audits passed and main running sequentially.
+  M1472 remains closed `INTEGRITY STOP` with its seeds/smokes retired. Do not
+  launch duplicate M1474 or inspect outcomes before audits. Main agent owns
+  engine changes/research; blockers/restrictions are in
   `docs/research/foundation/REMEDIATION_REGISTER.json`.
 - **Live checkpoint / next action:** `docs/research/SESSION_CHECKPOINT.md`
   (main-owned, refreshed at boundaries) and

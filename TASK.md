@@ -16,6 +16,24 @@ Binding gates: [`CONSTRAINTS.md`](CONSTRAINTS.md).
 
 ## Current phase (as of 2026-12-27)
 
+- **M1473 SCREEN PASSED / CONFIRMATION REQUIRED / NO ADOPTION.** After exact
+  Pareto front-peeling clock repair (`d3f20b49`), both smoke and both 40-game
+  main arm audits passed with zero Search decisions over 2,000 ms. Control
+  17-1-22 vs candidate 19-1-20; paired MP delta +0.0500 (95% CI
+  [-0.1000, +0.2000]); spread delta +19.600 (CI [-18.550, +56.700]); screen
+  gate passed, CI crosses zero; seeds `20304313-20304332` **CONSUMED**; smoke
+  `20304333` **INVOKED_RETIRED**. Evidence:
+  `ai-vault-scrabble/AI_Vault/experiments/M1473_results.md`,
+  `M1473_summary.json`, audits, freeze, reliability matrix/record.
+- **M1474 independent confirmation ACTIVE (do not duplicate).** Identical
+  Pareto-pool vs equity arms on fresh seeds `20304334-20304393` (60 clusters /
+  120 games per arm) with smoke `20304394`; prereg
+  `ai-vault-scrabble/AI_Vault/experiments/M1474_pareto_pool_confirmation_preregistration.md`;
+  source freeze sha256 `62c50cc48e315e5ca79953191f1c165cfe4a52bc819f74aa71d341017dbf0a61`
+  verified; smoke audits passed; main background job is running sequential
+  control/candidate arms and audits. Confirmation gate: both audits pass,
+  paired MP delta >= +0.03, 95% CI lower > 0, spread delta > 0; no adoption or
+  default change authorized. See live checkpoint for exact state.
 - **M1472 closed / integrity stop / no strength inference.** Candidate clock
   audit failed at games 28/29; no paired outcome analysis. Main seeds
   `20304291-20304310` and smokes `20304311`/`20304312` remain
