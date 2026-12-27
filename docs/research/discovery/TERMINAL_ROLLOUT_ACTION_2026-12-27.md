@@ -65,6 +65,26 @@ development evidence on a fresh local proxy, not confirmation of external
 strength: selection and evaluation both use the static-equity continuation
 proxy. The next check is a bounded fresh-local Macondo development panel.
 
+## Follow-up boundary: bag 7–14 is negative
+
+Extending the same terminal rollout evaluator to fresh local roots with bag
+7–14 (`96` roots, `seed_start=931000000`, `6` selection worlds with a `1,600 ms`
+deadline, `12` independent evaluation worlds) does not transfer:
+
+| arm | changes / 96 | ΔMP | 95% CI | Δspread | 95% CI |
+|---|---:|---:|---|---:|---|
+| `spread_guard` | 33 | -0.00260 | [-0.01823, +0.01389] | +1.186 | [-0.502, +3.036] |
+| `spread_unguard` | 70 | -0.02561 | [-0.05035, -0.00174] | -5.872 | [-9.473, -2.418] |
+| `mp_guard` | 24 | +0.00217 | [-0.00825, +0.01432] | +1.908 | [+0.527, +3.526] |
+| `mp_unguard` | 46 | -0.02170 | [-0.04297, -0.00174] | -3.980 | [-7.654, -0.579] |
+
+Selection wall mean was `835.5 ms`, p95 `1,465.6 ms`, max `1,639.6 ms`, with
+**0/96 over 2,000 ms**. The primary unguarded arm is significantly negative in
+both MP and spread on the proxy; guarded arms are neutral. This closes the
+bag 7–14 extension without engine changes or panels; keep any terminal rollout
+activation at bag 1–6 only.
+Artifact: `TERMINAL_ROLLOUT_BAG7_14_96_2026-12-27.json`.
+
 ## Artifacts
 
 - `TERMINAL_ROLLOUT_VALUE_2026-12-27.json`
