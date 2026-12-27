@@ -10,6 +10,7 @@ No hidden information is read.
 from __future__ import annotations
 
 import random
+import statistics
 import time
 
 from .game import Game, PublicView
@@ -76,15 +77,26 @@ def evaluate_candidates(
     world_seed_base: int,
     deadline: float,
     guard_score_limit: int | None = None,
+    opponent_replies: int = 1,
+    opponent_reply_aggregate: str = "min",
 ) -> dict:
     """Evaluate paired terminal worlds for candidates under a cooperative deadline.
 
-    Complete worlds only enter the means.  A world interrupted by the deadline
-    is discarded.  If no world completes, index 0 (static-equity rank one) is
-    returned as an explicit fallback.
+    With ``opponent_replies == 1`` (the legacy terminal-rollout path), the
+    continuation follows the deterministic static-equity policy directly.
+    With ``opponent_replies > 1``, the first opponent response is enumerated
+    from the top static-equity replies and the candidate value is the minimum
+    (or mean) terminal spread across those explicit responses; continuation
+    after the response is the static-equity policy. Complete worlds only enter
+    the means. A world interrupted by the deadline is discarded. If no world
+    completes, index 0 is returned as an explicit fallback.
     """
     if not moves:
         raise ValueError("moves must not be empty")
+    if opponent_replies < 1:
+        raise ValueError("opponent_replies must be positive")
+    if opponent_reply_aggregate not in ("min", "mean"):
+        raise ValueError("opponent_reply_aggregate must be 'min' or 'mean'")
     actor = int(view.player)
     n = len(moves)
     sums = [0.0] * n
@@ -101,8 +113,38 @@ def evaluate_candidates(
                 break
             game = make_public_world(view, world_seed)
             game.apply(move)
-            scores = finish_terminal_world(game)
-            values.append(float(scores[actor] - scores[1 - actor]))
+            if opponent_replies == 1 or game.over:
+                scores = finish_terminal_world(game)
+                values.append(float(scores[actor] - scores[1 - actor]))
+                continue
+            from .native_bridge import native_topk_static_equity
+
+            opponent_view = game.public_view()
+            replies = [
+                reply
+                for _, reply in native_topk_static_equity(
+                    opponent_view.board,
+                    opponent_view.rack,
+                    opponent_view.lexicon,
+                    k=opponent_replies,
+                )
+            ]
+            if not replies:
+                replies = [pass_move()]
+            branch_values: list[float] = []
+            for reply in replies:
+                branch = make_public_world(view, world_seed)
+                branch.apply(move)
+                if not branch.over:
+                    branch.apply(reply)
+                branch_scores = finish_terminal_world(branch)
+                branch_values.append(
+                    float(branch_scores[actor] - branch_scores[1 - actor])
+                )
+            if opponent_reply_aggregate == "min":
+                values.append(min(branch_values))
+            else:
+                values.append(statistics.fmean(branch_values))
         if interrupted:
             break
         for index, value in enumerate(values):

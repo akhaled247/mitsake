@@ -52,7 +52,9 @@ CANDIDATE_FLAGS = [
     "--search-terminal-rollout-deadline-ms", "1700",
     "--search-terminal-rollout-bagless-min-tiles", "7",
     "--search-terminal-rollout-bagless-max-tiles", "14",
-    "--search-terminal-rollout-bagless-candidates", "24",
+    "--search-terminal-rollout-bagless-candidates", "6",
+    "--search-terminal-rollout-bagless-opponent-replies", "3",
+    "--search-terminal-rollout-bagless-opponent-reply-aggregate", "min",
 ]
 
 

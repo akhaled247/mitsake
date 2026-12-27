@@ -45,7 +45,14 @@ def collect_bag0_roots(lex, target, seed_start, min_total=7, max_total=14):
     return roots
 
 
-def make_agent(seed, *, terminal):
+def make_agent(seed, *, terminal, args=None):
+    kwargs = {}
+    if args is not None:
+        kwargs = dict(
+            terminal_rollout_bagless_candidates=args.bagless_candidates,
+            terminal_rollout_bagless_opponent_replies=args.opponent_replies,
+            terminal_rollout_bagless_opponent_reply_aggregate=args.aggregate,
+        )
     return SearchAgent(
         seed=seed, candidates=6, trials=4, rollout_depth=1,
         rollout_depth_ms_cap=2500.0, exact_endgame=True,
@@ -55,6 +62,7 @@ def make_agent(seed, *, terminal):
         search_decision_deadline_reserve_ms=20.0,
         search_cooperative_movegen_deadline=True,
         terminal_rollout_eval=terminal,
+        **kwargs,
     )
 
 
@@ -64,6 +72,9 @@ def main():
     ap.add_argument('--seed-start', type=int, default=936000000)
     ap.add_argument('--eval-base', type=int, default=936100000)
     ap.add_argument('--agent-seed-base', type=int, default=936300000)
+    ap.add_argument('--bagless-candidates', type=int, default=24)
+    ap.add_argument('--opponent-replies', type=int, default=1)
+    ap.add_argument('--aggregate', default='min')
     ap.add_argument('--out', type=Path, default=TEMP / 'terminal_rollout_engine_bag0.json')
     args = ap.parse_args()
     lex = Lexicon(default_lexicon_path().read_text(encoding='utf-8').splitlines(), name='NWL23', path=default_lexicon_path())
@@ -82,7 +93,7 @@ def main():
         actor = int(view.player)
         control = P.make_champion(args.agent_seed_base + idx).choose(view)
         t = time.perf_counter()
-        agent = make_agent(args.agent_seed_base + idx, terminal=True)
+        agent = make_agent(args.agent_seed_base + idx, terminal=True, args=args)
         candidate = agent.choose(view)
         wall = (time.perf_counter() - t) * 1000.0
         stats = agent.last_stats

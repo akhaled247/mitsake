@@ -488,6 +488,8 @@ class SearchAgent:
         terminal_rollout_bagless_min_tiles: int = 7,
         terminal_rollout_bagless_max_tiles: int = 14,
         terminal_rollout_bagless_candidates: int = 24,
+        terminal_rollout_bagless_opponent_replies: int = 1,
+        terminal_rollout_bagless_opponent_reply_aggregate: str = "min",
     ) -> None:
         if candidates < 1:
             raise ValueError("candidates must be at least 1")
@@ -1464,6 +1466,16 @@ class SearchAgent:
             raise ValueError(
                 "terminal_rollout_bagless_candidates must be between 1 and 64"
             )
+        if isinstance(terminal_rollout_bagless_opponent_replies, bool) or not 1 <= int(
+            terminal_rollout_bagless_opponent_replies
+        ) <= 5:
+            raise ValueError(
+                "terminal_rollout_bagless_opponent_replies must be between 1 and 5"
+            )
+        if terminal_rollout_bagless_opponent_reply_aggregate not in ("min", "mean"):
+            raise ValueError(
+                "terminal_rollout_bagless_opponent_reply_aggregate must be 'min' or 'mean'"
+            )
         if (
             isinstance(terminal_rollout_worlds, bool)
             or not isinstance(terminal_rollout_worlds, int)
@@ -1492,6 +1504,12 @@ class SearchAgent:
         self.terminal_rollout_bagless_min_tiles = int(terminal_rollout_bagless_min_tiles)
         self.terminal_rollout_bagless_max_tiles = int(terminal_rollout_bagless_max_tiles)
         self.terminal_rollout_bagless_candidates = int(terminal_rollout_bagless_candidates)
+        self.terminal_rollout_bagless_opponent_replies = int(
+            terminal_rollout_bagless_opponent_replies
+        )
+        self.terminal_rollout_bagless_opponent_reply_aggregate = str(
+            terminal_rollout_bagless_opponent_reply_aggregate
+        )
         self.candidates = candidates
         self.trials = trials
         self.exact_endgame = exact_endgame
@@ -2284,6 +2302,12 @@ class SearchAgent:
                 guard_score_limit=(
                     moves[0].score if self.terminal_rollout_guard else None
                 ),
+                opponent_replies=(
+                    self.terminal_rollout_bagless_opponent_replies
+                    if bag_count == 0
+                    else 1
+                ),
+                opponent_reply_aggregate=self.terminal_rollout_bagless_opponent_reply_aggregate,
             )
             move = moves[result["selected_index"]]
         stats.terminal_rollout_active = True

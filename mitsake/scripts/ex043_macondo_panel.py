@@ -169,6 +169,12 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--search-terminal-rollout-bagless-min-tiles", type=int, default=7)
     parser.add_argument("--search-terminal-rollout-bagless-max-tiles", type=int, default=14)
     parser.add_argument("--search-terminal-rollout-bagless-candidates", type=int, default=24)
+    parser.add_argument("--search-terminal-rollout-bagless-opponent-replies", type=int, default=1)
+    parser.add_argument(
+        "--search-terminal-rollout-bagless-opponent-reply-aggregate",
+        choices=("min", "mean"),
+        default="min",
+    )
     parser.add_argument(
         "--search-exact-endgame-tile-threshold",
         type=int,
@@ -615,10 +621,18 @@ def main(argv: list[str] | None = None) -> int:
     search_terminal_rollout_bagless_min_tiles = int(args.search_terminal_rollout_bagless_min_tiles)
     search_terminal_rollout_bagless_max_tiles = int(args.search_terminal_rollout_bagless_max_tiles)
     search_terminal_rollout_bagless_candidates = int(args.search_terminal_rollout_bagless_candidates)
+    search_terminal_rollout_bagless_opponent_replies = int(
+        args.search_terminal_rollout_bagless_opponent_replies
+    )
+    search_terminal_rollout_bagless_opponent_reply_aggregate = str(
+        args.search_terminal_rollout_bagless_opponent_reply_aggregate
+    )
     if not 0 <= search_terminal_rollout_bagless_min_tiles <= search_terminal_rollout_bagless_max_tiles <= 14:
         parser.error("--search-terminal-rollout-bagless tile range must satisfy 0 <= min <= max <= 14")
     if not 1 <= search_terminal_rollout_bagless_candidates <= 64:
         parser.error("--search-terminal-rollout-bagless-candidates must be between 1 and 64")
+    if not 1 <= search_terminal_rollout_bagless_opponent_replies <= 5:
+        parser.error("--search-terminal-rollout-bagless-opponent-replies must be between 1 and 5")
     if not 1 <= search_terminal_rollout_max_bag <= 14:
         parser.error("--search-terminal-rollout-max-bag must be between 1 and 14")
     if search_terminal_rollout_worlds < 1:
@@ -837,6 +851,8 @@ def main(argv: list[str] | None = None) -> int:
             search_terminal_rollout_bagless_min_tiles=search_terminal_rollout_bagless_min_tiles,
             search_terminal_rollout_bagless_max_tiles=search_terminal_rollout_bagless_max_tiles,
             search_terminal_rollout_bagless_candidates=search_terminal_rollout_bagless_candidates,
+            search_terminal_rollout_bagless_opponent_replies=search_terminal_rollout_bagless_opponent_replies,
+            search_terminal_rollout_bagless_opponent_reply_aggregate=search_terminal_rollout_bagless_opponent_reply_aggregate,
             turn_observer=turn_observer,
             turn_observer_capture_search_rack=args.include_search_rack_in_turns,
             turn_observer_capture_macondo_rack=args.include_macondo_rack_in_turns,
@@ -937,6 +953,8 @@ def main(argv: list[str] | None = None) -> int:
     report["search_terminal_rollout_bagless_min_tiles"] = search_terminal_rollout_bagless_min_tiles
     report["search_terminal_rollout_bagless_max_tiles"] = search_terminal_rollout_bagless_max_tiles
     report["search_terminal_rollout_bagless_candidates"] = search_terminal_rollout_bagless_candidates
+    report["search_terminal_rollout_bagless_opponent_replies"] = search_terminal_rollout_bagless_opponent_replies
+    report["search_terminal_rollout_bagless_opponent_reply_aggregate"] = search_terminal_rollout_bagless_opponent_reply_aggregate
     report["search_pre_endgame_aware_eval"] = search_pre_endgame_aware_eval
     report["search_skip_sole_feasible_guard"] = search_skip_sole_feasible_guard
     # Historical alias retained so M1322's blind audit contract remains readable.

@@ -111,6 +111,16 @@ def test_terminal_rollout_validation():
             **_champion_kwargs(),
             terminal_rollout_bagless_candidates=65,
         )
+    with pytest.raises(ValueError):
+        SearchAgent(
+            **_champion_kwargs(),
+            terminal_rollout_bagless_opponent_replies=0,
+        )
+    with pytest.raises(ValueError):
+        SearchAgent(
+            **_champion_kwargs(),
+            terminal_rollout_bagless_opponent_reply_aggregate="median",
+        )
     bad_pool = _champion_kwargs()
     bad_pool["candidate_pool"] = "equity_score_union"
     with pytest.raises(ValueError):
@@ -173,6 +183,30 @@ def test_terminal_rollout_bagless_window_activates_with_one_world():
     assert stats.terminal_rollout_fallback is False
     assert stats.decision_deadline_overrun_ms == 0.0
     assert agent.cumulative_terminal_rollout_decisions == 1
+
+
+def test_terminal_rollout_bagless_opponent_response_planning():
+    view = _bag0_view()
+    agent = SearchAgent(
+        **_champion_kwargs(),
+        terminal_rollout_eval=True,
+        terminal_rollout_bagless_candidates=6,
+        terminal_rollout_bagless_opponent_replies=3,
+        terminal_rollout_bagless_opponent_reply_aggregate="min",
+        terminal_rollout_deadline_ms=1000.0,
+    )
+    move = agent.choose(view)
+    support = native_rank_search_candidates(
+        view, candidates=6, candidate_pool="equity"
+    )
+    assert any(move == candidate for candidate in support)
+    stats = agent.last_stats
+    assert stats is not None
+    assert stats.terminal_rollout_active is True
+    assert stats.terminal_rollout_candidates == min(6, len(support))
+    assert stats.terminal_rollout_worlds_completed == 1
+    assert stats.terminal_rollout_fallback is False
+    assert stats.decision_deadline_overrun_ms == 0.0
 
 
 def test_terminal_rollout_deadline_fallback():
