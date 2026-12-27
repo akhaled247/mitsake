@@ -51,9 +51,17 @@ Binding gates: [`CONSTRAINTS.md`](CONSTRAINTS.md).
   retuning or default change. Evidence `M1476_results.md`,
   `M1476_summary.json`, `M1476_development_preflight.json`, audits, freeze,
   reliability matrix/record.
-- **Next route under selection (no official seeds reserved):** development
-  probing static-equity opponent-reply selection on the depth-1 champion
-  court; all defaults unchanged.
+- **Strategic plateau / no active seed route (2026-12-27).** All
+  evidence-supported small mechanisms tested after M1472 are closed on their
+  cohorts: Pareto exposure pool, bagless-horizon endgame, depth-2 static-equity
+  inner evaluation, and strict score-gain guard (local gate failed); extra
+  trials/depth/width, opponent-reply/leave variants, common-rack pairing,
+  canonical ordering, and small learned gates failed or were inert. No
+  official seeds are reserved; last block `20304456-20304555` **CONSUMED**,
+  smoke `20304556` **INVOKED_RETIRED**. Do not spend further seeds on
+  underpowered micro-tweaks; a materially new source-backed mechanism or a
+  resource/data decision is required. Evidence and closeouts are in vault
+  `M1473`-`M1477` and `docs/research/NEGATIVE_RESULTS.md`.
 - **Next route being prepared: M1475 bagless-horizon endgame search.** Existing
   opt-in native common-depth known-rack alpha-beta passed local feasibility
   (M807) and panel integration (M808-M810) but has never had a competitive

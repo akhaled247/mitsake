@@ -27,9 +27,13 @@ checkpoints, and `docs/archive/`.
   endgame search closed gate-failed with clean audits/clock (candidate 44-0-76
   vs control 48-0-72, MP delta -0.0333); no default change. M1476 depth-2
   static-equity closed gate-failed with clean audits (candidate 71-0-129 vs
-  control 86-1-113, MP delta -0.0775); no default change. Next route under
-  selection; no official seeds reserved. Main agent owns engine
-  changes/research; blockers/restrictions are in
+  control 86-1-113, MP delta -0.0775); no default change. M1477 strict
+  score-gain guard local diagnostic failed (35/320 changed, mean +0.0993,
+  CI [-0.0974,+0.317]); no official seeds. Strategic plateau: no active seed
+  reservation or panel; small mechanisms closed on tested cohorts, and a
+  materially new source-backed mechanism or resource decision is required
+  before further seed spend. Main agent owns engine changes/research;
+  blockers/restrictions are in
   `docs/research/foundation/REMEDIATION_REGISTER.json`.
 - **Live checkpoint / next action:** `docs/research/SESSION_CHECKPOINT.md`
   (main-owned, refreshed at boundaries) and

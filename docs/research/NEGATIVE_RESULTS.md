@@ -26,3 +26,10 @@ route.
 - M1258-style uniform trial multiplication was already neutral; M1417 changes candidate width (12) not trials.
 - M1418 did not confirm M1417 top-12 width (MP -0.0083, CI crosses zero; spread +11.25 CI crosses zero); M1417 positive screen was not replicated. Do not promote top-12 from the screen; seeds 20303484-20303543 consumed.
 - M1419 equity_lead_floor=5.0 reduced small-noise overrides but regressed MP point estimate (-0.075) with spread -2.8 on 20 clusters; do not retune this floor on these seeds.
+
+## 2026-12-27 session
+- M1473/M1474 Pareto score/leave/exposure candidate pool after exact front-peeling clock repair: 20-cluster screen +0.0500 MP (CI crosses zero), 60-cluster confirmation +0.0042 MP (CI [-0.1000,+0.1083]), spread -4.850; closed without retuning. Seed blocks 20304313-20304332/20304334-20304393 consumed; smokes 20304333/20304394 retired.
+- M1475 bagless-horizon endgame search on the champion court: 100/120-game panel candidate 44-0-76 vs control 48-0-72, MP -0.0333 (CI [-0.0833,+0.0167]), spread +0.192, 2.6x Search time; closed. Seeds 20304395-20304454 consumed; smoke 20304455 retired.
+- M1476 full depth-2 6x4 static-equity inner evaluation: 100-cluster panel candidate 71-0-129 vs control 86-1-113, MP -0.0775 (CI [-0.1650,+0.0100]), spread -4.680, 3x Search time; closed. Seeds 20304456-20304555 consumed; smoke 20304556 retired.
+- M1477 strict score-gain guard local diagnostic (reject equal-score lower-equity overrides): 35/320 decisions changed, mean held-out reference delta +0.0993, CI [-0.0974,+0.317]; development gate failed; no official seeds or code/default change.
+- Portfolio lesson: recent small Monte Carlo/evaluator modifications to the depth-1 6x4 champion are consistently neutral-to-negative externally despite positive noisy screens, while extra depth and extra trials also fail; do not spend another seed block on an underpowered micro-tweak without a materially new mechanism and credible power.

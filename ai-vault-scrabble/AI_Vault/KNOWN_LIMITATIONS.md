@@ -2,7 +2,7 @@
 title: Known limitations (current, configuration-specific)
 audience: agent
 agent_load: optional
-updated: 2026-12-26
+updated: 2026-12-27
 ---
 
 # Known limitations
@@ -16,34 +16,32 @@ identity/config facts are authoritative in
 The superseded 2026-10-13 ENABLE-era list is preserved at
 `docs/archive/snapshots/KNOWN_LIMITATIONS_pre_hygiene_2026-10-13.md`.
 
-## Active foundation/configuration restrictions (2026-12-26)
+## Active foundation/configuration restrictions (2026-12-27)
 
-From the main-owned remediation register (check the register for live status):
-
-- **Public-information ordering (`FOUND-INFO-01`):** do not claim strength
-  confirmation from frozen-source panels interpreted via sampling/order
-  equivalence until canonical unseen ordering is independently verified. Active
-  restriction names M1461/M1463; removal condition `FOUND-INFO-01
-  RESOLVED_VERIFIED`.
-- **Transactional transitions (`FOUND-ATOM-02`), tile multiplicity (`FOUND-INV-03`),
-  exact proof/cache integrity (`FOUND-EXACT-04`)** are open production release
-  blockers. Do not use exact-search proof outcomes or caches as confirmatory
-  evidence until failure propagation/cache integrity closes (`FOUND-EXACT-04`).
-- **Budget/config isolation (`FOUND-BUDGET-06`, `FOUND-CONFIG-07`):** do not
-  launch new timed panels that mutate source or rely on unverified deadline/
-  global-state behavior until those paths are dispositioned/verified.
-- **Evaluation/KLV2 semantics (`FOUND-EVAL-05`), native/Python parity
-  (`FOUND-PARITY-08`), movegen completeness (`FOUND-MOVEGEN-09`), subsystem
-  coverage (`FOUND-SUBSYSTEMS-10`), and experiment integration
-  (`FOUND-INTEGRATION-11`)** remain open/deferred in the register. Do not treat
-  tiny diagnostic probes as closure of these items.
+The main-owned remediation register records all 11 items closed
+(`completion_claimed: true`, zero release blockers, zero active experiment
+restrictions) and the deterministic remediation gate returns `ok: true`.
+Focused boundary/state/proof/oracle/parity checks and the baseline-exception
+full suite passed as documented in `docs/research/foundation/REMEDIATION_CLOSEOUT.md`
+(historical baseline failures remain environment/archive only). No foundation
+restriction currently blocks fresh audited panels, but correctness is not a
+strength claim.
 
 ## Identity and environment limits (configuration-specific)
 
-- **Current worktree is not production-verified.** The captured identity status
-  is dirty/unverified with the native extension older than native Rust sources;
-  rebuild and rerun independent parity/verification before any timed panel.
-  Fingerprints/roles are in `PRODUCTION_IDENTITIES.json`.
+- **Current production identity remains the documented champion baseline, not
+  a promoted successor.** `PRODUCTION_IDENTITIES.json` is authoritative for
+  resolved source/asset fingerprints; the worktree has unrelated uncommitted
+  research/persistence/harness artifacts, so rebuild/freeze verification stays
+  mandatory before any timed panel. The historical M1372 champion (462 games,
+  49.35% MP, no superiority proven) remains the only baseline strength record.
+- **Evaluator/utility modifications tested in M1473-M1477:** Pareto
+  score/leave/exposure candidate pool (screen only; confirmation failed),
+  bagless-horizon endgame search (gate failed), full depth-2 static-equity
+  inner evaluation (gate failed), and strict score-gain guard (development
+  gate failed) are closed on their tested cohorts; no default change follows.
+  Negative results do not rule out every future implementation but prevent
+  silent retuning of those mechanisms on the same cohorts.
 - **Historical champion vs comparator:** the historical champion has
   `reject_score_sacrifice_override=True`; the M1425 external-match comparator
   intentionally used `False` (declared F-032 divergence). Neither should be
