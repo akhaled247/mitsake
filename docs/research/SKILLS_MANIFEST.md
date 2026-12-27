@@ -1,5 +1,15 @@
 # Skills manifest and provenance
 
+**2026-12-27 autonomy-first consolidation:** `scrabble-autonomous-research` is
+the single research loop; `scrabble-autoresearch` is a short route alias rather
+than a competing protocol. `deepseek-research-reliability` and
+`interdisciplinary-algorithm-discovery` were condensed to on-demand
+domain/verification guidance. The bootstrap is `AGENTS.md` + `TASK.md` +
+`CONSTRAINTS.md` + `SUPPORT_MANIFEST.md`; skill bodies are not preloaded.
+Support commands and artifact-capture/seed automation live in
+`docs/research/SUPPORT_MANIFEST.md` / `harness_support.py`. No skills were
+deleted and no third-party provenance was altered.
+
 Installed/verified: 2026-12-25 by side session `ses_d4f64a12effeZo9Hd3fPmpVCQD`.
 Discovery verified through OpenCode 2.6.7 (`skill` tool advertised new skills
 immediately after creation). No paid services, API keys, or executable plugins

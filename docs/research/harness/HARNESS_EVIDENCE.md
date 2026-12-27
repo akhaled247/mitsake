@@ -356,3 +356,12 @@ persists, and H-010 dependency requests only with concrete mathematical need.
 - **Verification:** 11/11 matched before/after behavioral cases; tools 43 tests, discovery 37, foundation 13 pass; context hygiene ok; existing M1474 strict verification record still passes; no engine/seed/default/session changes.
 - **Context overhead:** bootstrap always-loaded docs +5.4 KB (~1.4k approx tokens); METHODOLOGY 13.4 KB loaded at boundaries; selective skill/protocol bytes +31 KB only when loaded.
 - **Remaining:** deterministic fixture evaluation only; no competitive-strength/allowance claim; historical evidence preserved and strict confirmation/promotion gates retained.
+
+## H-020 - Autonomy-first operating model, support manifest, and deterministic bookkeeping
+
+- **Authorization:** owner autonomy-first transition directive 2026-12-27; between-experiments boundary.
+- **Instructions:** rewrote `AGENTS.md`/`CONSTRAINTS.md`/`TASK.md`/`AGENT_CURRENT.md`/`AGENT_LOAD_RULES.md`; condensed `METHODOLOGY.md` and overlapping project skills; marked old handoffs/directives historical. Bootstrap -42.7% (44,658 -> 25,594 B); seven project skills -57.9% (74,004 -> 31,149 B).
+- **Support/automation:** `SUPPORT_MANIFEST.md` (25 operations, 15 paths verified); `harness_support.py` brief/capabilities/snapshot/capture/seed-next/seed-reserve/seed-transition; `scientific_support.py capabilities` points to it; `SCI-INTERFACE-01` completed.
+- **Enforcement:** context-hygiene tighter active-doc limits (TASK <=10 KB, current <=5 KB, AGENTS <=12 KB, load rules <=5 KB, combined <=14 KB) and required methodology/support references; existing stage-aware record/proposal/admission and strict confirmation/contamination/seed gates preserved.
+- **Verification:** autonomy-first eval 8/8; tools 50, discovery 37, foundation 13, context 6, workflow 12 tests pass; manifest verify OK; context check ok=true. Strict confirmation accepted; overlapping validation seeds rejected; real seeds/engine/session untouched.
+- **Remaining:** fixture evaluation only (no strength/allowance claim); five support intents are honestly PARTIAL; persistent scheduler/old session not retargeted/terminated; launch awaits owner authorization.

@@ -22,8 +22,8 @@ Read `TASK.md`, `ai-vault-scrabble/AI_Vault/AGENT_CURRENT.md`, and `docs/researc
 ## Before any official/confirmatory match
 
 1. Preregister: opponent binary/version, helper, lexicon/rules, hardware, workers, thinking-time definition, seats, n, analysis freeze, development vs confirmation split.
-2. Reserve a **fresh** official block in `docs/plan/benchmark-seeds.md` as `RESERVED_NOT_INVOKED` **before** the first game. Game *i* uses `base_seed + i`.
-3. Never reuse `CONSUMED` / `INVOKED_RETIRED` / `RETIRED` / `RETIRED_STOP` / forbidden rows. Also honor blocks named only in TASK/AGENT_CURRENT (M-958 `20299095–20299134`, M-959 `20299135–20299174`) even if they are missing from the AGENTS harness table. Never reuse `20298311–20298314` or `20298935–20298974`.
+2. Reserve a **fresh** official block deterministically **before** the first game: `python docs/research/tools/harness_support.py seed-reserve --experiment M#### --count N --description "..."` (or the frozen experiment adapter). It appends `RESERVED_NOT_INVOKED` at the next free official seed and rejects overlaps. Game *i* uses `base_seed + i`. Advance the lifecycle with `seed-transition`: `RESERVED_NOT_INVOKED -> INVOKED_RETIRED` before first arm/smoke, then `INVOKED_RETIRED -> CONSUMED --evidence <summary-or-results-artifact>` only after both arms and summary succeed. A failed/aborted arm stays `INVOKED_RETIRED`.
+3. Never reuse `CONSUMED` / `INVOKED_RETIRED` / `RETIRED` / `RETIRED_STOP` / forbidden rows. The ledger and `seed-next` cover historical blocks; also honor explicit seed restrictions in live policy/route files. Never reuse `20298311–20298314` or `20298935–20298974`.
 4. Pin `--macondo-dir` and version in the prereg. Ladder default helper is `.tools/macondo-v0.13.8`. Efficiency SIMMING work used **pinned v0.13.9**. Do not mix versions in one claim. Set `MACONDO_DIR` and `MACONDO_DATA_PATH` (data-path ≠ dir).
 5. Seat swaps + cluster-aware inference. Same seed ≠ same draws after divergent play. Do not pool M753–M770 / M-958 / M-959 invalid clusters.
 

@@ -15,11 +15,13 @@ original bytes are indexed in
    [`CONSTRAINTS.md`](../../../CONSTRAINTS.md), owner mission
    (`docs/plan/mitsake-integration-efficiency-mission.md`), and mandatory
    [`VERSION_CONTROL_POLICY.md`](../workflow/VERSION_CONTROL_POLICY.md).
-3. Current task/live state: [`TASK.md`](../../../TASK.md),
+3. Current task/state: [`TASK.md`](../../../TASK.md),
    [`AGENT_CURRENT.md`](../../../ai-vault-scrabble/AI_Vault/AGENT_CURRENT.md),
    [`AGENT_LOAD_RULES.md`](../../../ai-vault-scrabble/AI_Vault/AGENT_LOAD_RULES.md),
-   and main-owned [`SESSION_CHECKPOINT.md`](../SESSION_CHECKPOINT.md) + supervisor
-   state. These route work; they do not override owner policy.
+   and [`SUPPORT_MANIFEST.md`](../SUPPORT_MANIFEST.md). The older
+   [`SESSION_CHECKPOINT.md`](../SESSION_CHECKPOINT.md) and supervisor state are
+   recoverable historical operational state, not compulsory bootstrap. These
+   route work; they do not override owner policy.
 4. Subsystem instructions (nested `AGENTS.md`) and advisory skills
    (`SKILLS_MANIFEST.md`). Skill bodies are on-demand domain advice; conflicting
    workflow boilerplate is ignored.

@@ -29,8 +29,10 @@ Do not grep the experiments tree on session start. Catalog:
 
 ## Authority and writes
 
-- Current task/route: root `TASK.md` + `AGENT_CURRENT.md` + `CONSTRAINTS.md`;
-  live state/next action: `docs/research/SESSION_CHECKPOINT.md` (main-owned).
+- Current startup/direction: root `TASK.md` + `AGENT_CURRENT.md` + `CONSTRAINTS.md`
+  + `docs/research/SUPPORT_MANIFEST.md`; the older
+  `docs/research/SESSION_CHECKPOINT.md` is recoverable history for a specific
+  in-flight question, not compulsory bootstrap.
 - Machine identities: `docs/research/foundation/PRODUCTION_IDENTITIES.json`;
   current limitations: `KNOWN_LIMITATIONS.md`; historical prose registry:
   `CHAMPION_REGISTRY.md` (reconciled historical only).

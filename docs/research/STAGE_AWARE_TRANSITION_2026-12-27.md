@@ -1,5 +1,10 @@
 # Stage-aware research reform — transition instructions (2026-12-27)
 
+> **Historical transition note.** The current autonomy-first bootstrap is
+> `TASK.md` / `AGENTS.md`; use `SUPPORT_MANIFEST.md` for tool invocation. This
+> file records the earlier stage-aware step and remains valid only where it does
+> not conflict with current policy.
+
 **Audience:** Astra (scientific/architecture lead) and DeepSeek development agent.
 **Read next:** `docs/research/METHODOLOGY.md`. **No session reset or restart is
 required.** Preserve in-flight work, dirty files, checkpoints, and active

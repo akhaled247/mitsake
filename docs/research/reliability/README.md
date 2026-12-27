@@ -8,6 +8,12 @@ provenance validation and rejects confirmation/promotion claims, statistical
 blocks, strength claims, or official seed blocks; `confirmation`/`promotion`
 and legacy records without a stage retain the full strict checks.
 
+Lightweight exploration/development records can be created automatically with
+provenance (revision, environment, artifact hashes, date) via
+`docs/research/tools/harness_support.py capture ...`; it runs the stage-aware
+validation below. Manual templates remain available. See
+`docs/research/SUPPORT_MANIFEST.md` for exact commands.
+
 ## Scripts
 
 - `reliability_gate.py`

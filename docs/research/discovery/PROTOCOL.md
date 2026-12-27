@@ -142,13 +142,13 @@ development route, with fresh independent evidence required for confirmation.
 
 ## 7. Portfolio management
 
-Initial directional heuristic: **~50%** established promising approaches,
-**~25%** new algorithms, **~15%** interdisciplinary/literature discovery,
-**~10%** strategic synthesis. These are not quotas; adapt based on observed
+There are no fixed portfolio percentages or required family allocations. Choose
+the mix of incremental engineering, new algorithms, literature/transfer, and
+synthesis that best serves expected competitive improvement given observed
 productivity, computational cost, uncertainty, and engine maturity. Prefer
 diversifying when a direction saturates or proxies fail confirmation. Record
-allocation rationale in existing roadmap/state overlays at synthesis boundaries;
-do not create a parallel planning ledger.
+optional rationale in existing roadmap/state overlays; do not create a parallel
+planning ledger or assign yourself busywork to satisfy a quota.
 
 ## 8. Automated algorithm discovery
 

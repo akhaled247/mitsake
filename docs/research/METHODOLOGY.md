@@ -1,204 +1,104 @@
 # Mitsake stage-aware research methodology
 
-**Authority:** owner reform directive 2026-12-27 (scientific exploration and
-harness reform). This file is the single authoritative description of research
-stages. It supplements `AGENTS.md`, `CONSTRAINTS.md`, `TASK.md`, the live
-checkpoint, and route skills; it does not relax production/adoption/seed/
-correctness gates. Where older skill prose conflicts with this stage-aware
-contract, this contract and the updated tools win.
+**Authority:** owner operating-model directive and `AGENTS.md`. This is the
+concise four-stage contract; detailed helpers are discoverable through
+[`SUPPORT_MANIFEST.md`](SUPPORT_MANIFEST.md). It does not relax correctness,
+authorization, seed, or production boundaries in
+[`../CONSTRAINTS.md`](../CONSTRAINTS.md).
 
 **Governing principle:** *be permissive about discovery, demanding about
-evidence, and strict about promotion.*
+evidence, strict about promotion.* The harness handles mechanical provenance,
+seed lifecycle, retrieval, and validation so you can focus on scientific and
+engineering judgment.
 
-## 1. Four stages
+## Stages
 
-Every research activity must be identifiable by stage before substantial work
-or claims. Stage is recorded on the artifact/record (`research_stage`) and is
-not inferred after seeing favorable results.
+Declare the stage prospectively on artifacts/records (`research_stage`). Let the
+support tools capture revision, environment, artifact hashes, and timestamps
+where possible; supply only the scientific intent and uncertainty they cannot
+infer.
 
-| Stage | Purpose | Minimum record / provenance | Not required at this stage | Forbidden claims / actions |
-| --- | --- | --- | --- | --- |
-| **Exploration** | Discover opportunities, anomalies, hypotheses, upper bounds, and candidate mechanisms | Unique ID; question/anomaly; what was probed/investigated; observations; uncertainty; artifacts/commands/environment; next question | Formal preregistration, statistical significance, minimum n/power, production clock compliance, immediate champion superiority, comparative confirmation panel | Strength/adoption claim; calling a proxy result competitive; consuming/reserving official confirmatory seeds; promoting defaults |
-| **Mechanism development** | Turn an observation into a credible, realizable mechanism; test why/where it works/fails | ID; mechanism hypothesis; assumptions; iterative changes; observations/ablations/interactions; timing/feasibility/cost observations; unresolved uncertainties; artifacts; next step | Fixed confirmatory analysis plan, significance/power gates, production timing pass, fresh independent confirmation panel | Confirmation/strength claim from development data; adoption/default change; claiming independent held-out evidence |
-| **Confirmation** | Establish whether a sufficiently specified candidate gives genuine improvement under valid competitive conditions | Prospective design/preregistration; frozen candidate/config identity; baseline/controls; matched rules/lexicon/hardware/workers/time; fresh independent seed block; outcome-excluding audits; prospective analysis/stopping/no post-result criterion changes; statistical uncertainty; raw artifacts; reliability record | Nothing additional imposed by exploration/development records | Retroactively reusing development data as independent confirmation; tuning on confirmation; post-result gate changes; stage misclassification |
-| **Promotion** | Safely integrate demonstrated improvements into production | All confirmation requirements + existing `champion-promotion` adoption criteria, correctness/regression/native/backend/timing/integration evidence, `CHAMPION_REGISTRY.md`/`DECISION_LOG.md`, owner/authorization rules, full route-required validation | Nothing relaxed by exploration freedom | Default change without adoption authority; weakening tests/thresholds; bypassing seed/identity/correctness gates |
+| Stage | Purpose and freedom | Minimum sufficiency | Not required / forbidden |
+| --- | --- | --- | --- |
+| **Exploration** | Discover opportunities, anomalies, mechanisms, bounds, and better questions. Adaptive hypotheses, unusual or failed ideas, combined mechanisms, alternative architectures, informal prototypes, expensive recoverable-value probes, and explicitly isolated privileged diagnostics are welcome. | Lightweight identifiable record: ID, question/anomaly, what was probed, observations, uncertainty, artifacts/provenance. `harness_support.py capture` fills the mechanical fields. | Formal preregistration, significance/power, minimum n, production timing, or immediate champion superiority are **not** required. Do not claim strength/adoption or reserve official seeds. |
+| **Mechanism development** | Refine why/where/how a mechanism works: implementation, interactions, ablations, math, cost, feasibility, and optimization. Coupled changes and iterative prototypes are allowed. | Lightweight mechanism hypothesis, working assumptions, investigation, observations, uncertainties, artifacts/provenance, and next step. Record a **material difference** when reconsidering prior failures. | No fixed confirmatory analysis plan, power gate, production timing pass, or independent confirmation claim. Do not claim confirmation/adoption. |
+| **Confirmation** | Establish whether a sufficiently specified candidate genuinely improves competitive play under valid conditions. | Prospective criteria; frozen candidate/config; controls; matched rules/lexicon/hardware/workers/time; fresh independent official seeds; audits; statistical uncertainty; preserved raw artifacts; no changes after seeing outcomes. | Development data never counts as independent confirmation; never tune/peek on confirmation, reuse development seeds, or change criteria post-result. |
+| **Promotion** | Safely integrate a demonstrated improvement into production. | All confirmation evidence plus existing correctness/regression/native/timing/integration and champion-adoption criteria/authority. | No default change without adoption authority; no test/threshold weakening. |
 
-### Stage transitions
+Stage transitions are judgment calls: exploration becomes development when an
+observation is specific enough to test mechanistically; development becomes
+confirmation only when the candidate and prospective evaluation are sufficiently
+specified. Return to exploration/development after a failed candidate only with a
+material difference, not by retuning the same configuration on the same cohort.
 
-- Exploration → mechanism development when an observation is specific enough to
-  test causally/mechanistically. A separate preregistration is not required yet.
-- Mechanism development → confirmation only when the candidate, mechanism,
-  controls, evaluation conditions, primary metric, stopping/analysis plan, and
-  computational/clock conditions are sufficiently specified and prospective.
-  Development data can motivate confirmation but never counts as independent
-  confirmation.
-- Confirmation → promotion follows the existing strict adoption path. A
-  confirmation failure closes only that candidate/configuration on the tested
-  conditions; it is not automatic proof that the underlying mechanism family is
-  exhausted.
-- Re-entering exploration/development after a failure requires a material change
-  (see §4), not retuning the same failed configuration on the same cohort.
+## Failure interpretation and reconsideration
 
-## 2. Stage-specific scientific rules
+Historical verdicts are preserved verbatim. A failed candidate/configuration on
+tested conditions is **not automatic proof that an underlying mechanism is
+exhausted**. Distinguish implementation/activation defects, unreliable proxies,
+insufficient power, computational limits, foundational contamination, objective
+or distribution mismatch, missing complementary mechanisms, and unresolved
+questions. Record a material difference such as:
 
-### Exploration
-
-Allowed without confirmatory prerequisites: adaptive hypothesis revision; small
-or informal diagnostics; unusual positions/observations; revisiting previously
-unsuccessful directions; combining mechanisms; prototype alternative
-architectures; explicitly isolated privileged-information oracles; theoretical
-upper bounds; computational recoverability/feasibility probes; analyses on
-development data. Use clearly labeled exploratory/local fixtures or local
-diagnostic seeds; do not reserve official ledger blocks or present a panel as
-confirmatory. Record observations and uncertainty honestly; an exploratory
-finding raises a question/opportunity, not a competitive claim.
-
-### Mechanism development
-
-Use lightweight records and iterative probes: ablations, parameter/activation
-studies, interactions, alternative representations, mathematical analysis,
-progressive cost/feasibility evaluation. An initially expensive mechanism may
-continue if it shows substantial recoverable value and a plausible optimization
-or conditional-activation path; record timing/cost and the path, and do not call
-it production-ready. Prototype implementation must still observe public-
-information, restricted-asset, and state-integrity boundaries; production
-correctness/regression gates still apply at promotion.
-
-### Confirmation
-
-Preserve all existing rigorous requirements: prospective preregistration;
-configuration/source identity; valid controls; matched opponent/lexicon/rules/
-hardware/workers/time; fresh independent seeds via `docs/plan/benchmark-seeds.md`;
-outcome-excluding audits; statistical analysis with uncertainty; no peeking,
-tuning, or criterion changes after outcomes; raw artifact preservation;
-independent verification. Choose criteria appropriate to the scientific
-question and specify them before confirmatory outcomes. Confirmation reuse of
-development outcomes/seeds is contamination and invalid.
-
-### Promotion
-
-Preserve existing production acceptance requirements and authority. Exploration
-and development freedom never relaxes production standards. Promotion requires a
-valid confirmation artifact plus the existing `champion-promotion`,
-correctness/regression/native/backend, timing, integration, and ownership rules.
-
-## 3. Anti-bypass / stage-misclassification safeguards
-
-- Stage labels are declared prospectively and validated by tools:
-  `reliability_gate.py check-record` routes exploration/development records to
-  lightweight provenance validation and confirmation/promotion records to the
-  strict existing checks. A lightweight-stage record containing confirmation
-  statistics, accepted/adopted/promotion flags, official seed blocks, or
-  strength-level claims fails validation.
-- A record without `research_stage` (historical/legacy) is treated as
-  confirmation-style strict validation by `check-record`.
-- Any claim of statistically validated strength, competitive confirmation,
-  adoption, default change, or official seed use triggers the strict
-  confirmation/promotion requirements regardless of a stage label.
-- Admission checks (`foundation_guard.py admission`) may run in explicit
-  exploration/development mode with minimal diagnostic fields, but cannot admit
-  production-integration/external evidence levels; active experiment
-  restrictions and integrity boundaries still apply.
-- Confirmatory evidence must not be contaminated: result/records claiming
-  statistical validation require preregistration, fresh independent validation
-  seeds, no reuse/overlap with development seeds, and no held-out conditioning.
-- Tools, reviewers, and records must preserve original outcome labels. Do not
-  rewrite a closed result as accepted/rejected differently to bypass a gate.
-
-## 4. Failure interpretation and reconsideration
-
-Historical verdicts are preserved verbatim. Add a separate retrospective
-interpretation with provenance; distinguish at least:
-
-- ineffective mechanism under the tested conditions;
-- unsuccessful implementation/activation defect;
-- unreliable/unvalidated evaluation proxy;
-- insufficient statistical power/inconclusiveness;
-- insufficient activation;
-- computational/clock infeasibility (current implementation only);
-- foundational contamination/invalid conditions;
-- objective/distribution/config mismatch;
-- missing complementary mechanism;
-- unresolved scientific question.
-
-A failed promotion/disposition closes the **candidate/configuration on the tested
-cohort/conditions**, not the underlying scientific question by default. Reserve
-"research-direction exhaustion" for sufficiently strong, appropriately scoped
-evidence. A new investigation is justified by a **material difference**, e.g.:
-
-- different representation/information state/objective/utility;
+- different representation, information state, objective, or utility;
 - different evaluator/search architecture or training distribution;
-- different activation/conditional regime or combination with a complementary
-  mechanism;
-- corrected foundation/integrity defect;
-- different computational allocation or approximation/optimization;
-- genuinely new evidence/held-out conditions not used to motivate the change.
+- different activation regime or combination with a complementary mechanism;
+- corrected foundational/integrity defect;
+- different computational allocation, approximation, or optimization;
+- genuinely new evidence or held-out conditions not used to choose the change.
 
-Record what differs from the failed attempt and why the old failure may not
-apply. Repeating an unchanged failed configuration on the same cohort is not
-reconsideration; it needs no new official confirmation spend without new
-development evidence and a new registered route. Historical failures remain
-valid evidence about exactly what was tested.
+Original evidence and outcome labels remain intact. Retrieve historical context
+with `scientific_support.py card|reconsider` or `research_evidence.py related|closed`;
+do not treat the archive as a blacklist. Generate competing hypotheses before
+loading detailed historical conclusions when anchoring is a risk, then confront
+them with available evidence and contradictions.
 
-## 5. Independent hypothesis generation and knowledge retrieval
+## Anti-bypass and integrity
 
-At exploration/synthesis boundaries, generate candidate mechanisms before
-loading detailed historical conclusions. Give the hypothesis generator neutral
-architectural facts, current capabilities, constraints, and observations first;
-then retrieve historical evidence selectively to confront the candidates.
-Record whether historical evidence was seen before/after proposal generation.
-Use `research_evidence.py search/related/closed`, `scientific_support.py
-briefing/family/card/reconsider`, and `discovery_tools.py transfer-search` for
-bounded retrieval. Retrieved failures should report candidate/cohort scope and
-reconsideration conditions, not just "closed". Retrieve contradictory evidence
-during synthesis and confirmation.
+- `reliability_gate.py check-record` routes explicit exploration/development
+  records to lightweight provenance validation and explicit confirmation/
+  promotion (or legacy records without a stage) to the existing strict checks.
+  A lightweight record carrying confirmation statistics, official seed blocks,
+  strength-level claims, accepted/adoption flags, or a confirmatory outcome fails.
+- Confirmation claims require fresh independent validation seeds with no
+  development/validation overlap or held-out contamination.
+- `discovery_tools.py validate-proposal --stage ...` is stage-proportional and
+  defaults to the strict confirmation contract. `foundation_guard.py admission`
+  enforces active restrictions and blocks production/external evidence ranks in
+  lightweight stages.
+- Privileged information (hidden racks/bag/outcomes, simplified environments,
+  hypothetical interventions) is allowed only in explicitly isolated
+  exploration/development and never enters production decisions, training
+  leakage, or confirmation evidence. All public-information, restricted-asset,
+  and state-integrity boundaries remain.
+- Stage labels never justify bypassing confirmation or promotion. Do not rewrite
+  historical dispositions or fabricate provenance/causal intent. Never use
+  stage misclassification to bypass gates; validators and independent review
+  reject it.
 
-## 6. Proxies, recoverable value, and cost
+## Proxies, recoverable value, and cost
 
-- Distinguish diagnostic metrics from validated predictors of competitive
-  strength. Proxy screens are useful when their predictive validity is supported;
-  uncertain proxy failure is conditional evidence, not automatic mechanism
-  abandonment. Proxy success motivates confirmation, not a strength claim.
-- Before committing to expensive implementations, investigate magnitude/location
-  of recoverable value: representative traces, oracle comparisons, counterfactual
-  analysis, theoretical bounds, candidate-omission/evaluator/search/opponent/
-  allocation diagnostics. Separate theoretical upper bounds from realistically
-  attainable gains and overlapping sources. Use deterministic support tools for
-  census/power/decision-loss summaries.
-- Exploration/development may exceed production timing; record cost and possible
-  optimization/conditional activation. Confirmation must satisfy production
-  timing/compliance requirements; promotion must meet all existing gates.
+Proxy screens and diagnostics are useful evidence but are not automatically
+valid predictors of playing strength. Proxy failure is conditional evidence
+about the tested setup; proxy success motivates confirmation, not a strength
+claim. Before expensive implementation, estimate where recoverable value lies
+(traces, oracle/counterfactual bounds, decision-loss diagnostics) and separate
+theoretical from realistically attainable gains. Expensive exploration may
+exceed production time if cost, recoverability, and a possible optimization or
+conditional-activation path are recorded. Confirmation and promotion must meet
+their production timing/compliance requirements.
 
-## 7. Privileged information and integrity isolation
+## Evidence and automation
 
-Privileged-information diagnostics (hidden racks/bag/outcomes, simplified
-environments, hypothetical interventions) are allowed only in explicitly
-isolated exploration/mechanism-development studies, labeled with
-`privileged_information: true` and isolation/diagnostic-only scope. They may not
-enter playable production decisions, confirmation strength claims, training
-leakage, or default changes. All public-information and restricted-asset rules
-remain.
-
-## 8. Resource, record, and automation contract
-
-- **Storage:** reuse existing vault experiment artifacts and
-  `docs/research/reliability/records/`; lightweight exploration/development
-  records use the templates `exploration_record_template.json` and
-  `mechanism_development_record_template.json` and are validated with
-  `reliability_gate.py check-record <file>`. Promotion/confirmation retain
-  `verification_record_template.json` and requirements matrices.
-- **Proposals:** `discovery_tools.py validate-proposal --stage
-  exploration|mechanism_development|confirmation` validates proportional
-  contracts; confirmation defaults to the full strict contract.
-- **Evidence/retrieval:** `scientific_support.py reconsider <ID>` / `card <ID>`,
-  `research_evidence.py related/closed/search`, and existing transfer library.
-- **Admission:** `foundation_guard.py admission` honors explicit
-  `research_stage`: exploration/development are diagnostic/lightweight and
-  cannot admit production/external ranks; confirmation/promotion retain strict
-  identity/comparator/clock/statistical/seed/provenance checks.
-- **Validation:** focused changed-surface checks for exploration/development;
-  route-required full validation before retaining/promoting production per
-  `CONSTRAINTS.md`.
-- **Context overhead:** keep this file and record templates concise; load skills
-  selectively; do not paste this document into prompts or duplicate it across
-  agents. Reference paths instead.
+- Lightweight records may live in `docs/research/reliability/records/` or a
+  named vault/artifact location; use `harness_support.py capture` or the
+  templates in `docs/research/reliability/` when helpful. Capturing evidence is
+  not required for every activity — only for claims/decisions that need it.
+- Official seeds use the `seed-reserve` / `seed-transition` lifecycle through
+  `harness_support.py`; read-only lookup remains available in
+  `research_evidence.py ledger`.
+- Confirmation/promotion retain the existing verification record/matrix and
+  admission artifacts; support tools capture routine provenance, not scientific
+  judgment.
+- Keep durable artifacts on disk and retrieve bounded summaries. Productivity is
+  measured by competitive progress and honest knowledge, never by record count.

@@ -64,6 +64,24 @@ def main(argv=None) -> int:
                              f"{sum(t['wall_seconds'] for t in tests):.2f}s"})
     metrics["tests"] = tests
 
+    # 1b. Autonomy-first matched workflow evaluation (isolated fixtures, no real seed mutation).
+    autonomy = {"ok": False, "detail": "not run"}
+    try:
+        ar = subprocess.run([sys.executable, str(root / "docs/research/harness/evaluation/autonomy_first_eval.py"),
+                             "--root", str(root)], cwd=str(root), capture_output=True, text=True, timeout=120)
+        ad = json.loads(ar.stdout) if ar.stdout.strip() else {}
+        autonomy = {
+            "ok": ar.returncode == 0 and ad.get("cases_total") == ad.get("cases_passed"),
+            "detail": f"{ad.get('cases_passed')}/{ad.get('cases_total')} cases; "
+                      f"bootstrap {ad.get('instruction_metrics', {}).get('bootstrap_reduction_pct')}% smaller; "
+                      f"skills {ad.get('instruction_metrics', {}).get('skills_reduction_pct')}% smaller",
+            "report": ad,
+        }
+    except Exception as exc:
+        autonomy = {"ok": False, "detail": f"autonomy eval failed: {exc}"}
+    checks.append({"name": "autonomy_first_eval", "ok": bool(autonomy["ok"]), "detail": autonomy["detail"]})
+    metrics["autonomy_first"] = autonomy.get("report") or {"error": autonomy["detail"]}
+
     # 2. Live evidence index queries (known answers from actual repository records)
     if not index.is_file():
         ev.build_index(root, index)

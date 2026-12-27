@@ -1,25 +1,17 @@
-# Research roadmap overlay
+# Research roadmap overlay (optional)
 
-Canonical roadmap and mission:
+This is an optional historical/planning pointer, not a mandatory work queue.
+Current direction lives in `TASK.md`; the autonomous technical lead may choose,
+reprioritize, or abandon directions based on evidence and expected value.
+
+Related references (read only when useful):
 - `ai-vault-scrabble/AI_Vault/RESEARCH_ROADMAP.md`
 - `ai-vault-scrabble/AI_Vault/HYPOTHESIS_BACKLOG.md`
 - `docs/plan/six-month-strength-roadmap.md`
 - `docs/plan/mitsake-integration-efficiency-mission.md`
+- `docs/research/METHODOLOGY.md` and `docs/research/SUPPORT_MANIFEST.md`
 
-## Strategic synthesis cadence
-
-Run a cross-experiment synthesis after each few closed experiments, before a new
-large budget allocation, or when the current direction saturates or proxy metrics
-conflict with actual playing strength. Use `scientific-critical-thinking`,
-`statistical-analysis`, and `peer-review` (for protocols/results). Record output
-in the canonical roadmap/state, not in duplicate documents.
-
-## Portfolio allocation rule
-
-Allocate effort across incremental improvements, medium-risk algorithmic changes,
-and higher-risk architectural investigations by evidence, expected information
-value, recoverable value, and budget. Challenge proxies; favor decisive probes and
-prospective confirmation; avoid endless tuning once a mechanism family's tested
-configurations saturate. Reconsider old ideas with a recorded material difference
-and new exploration/development evidence; fresh independent evidence is required
-for confirmation (`docs/research/METHODOLOGY.md`).
+Use synthesis when it reduces uncertainty or reveals a better direction — there
+is no fixed cadence or portfolio quota. Favor decisive probes, honest proxy
+validation, and prospective confirmation; avoid endlessly retuning saturated
+configurations. Reconsider prior ideas when a material difference is recorded.

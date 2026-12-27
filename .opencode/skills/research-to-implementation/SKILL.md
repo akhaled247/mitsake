@@ -10,7 +10,7 @@ description: >-
 
 # Research → implementation
 
-Mission (`docs/plan/mitsake-integration-efficiency-mission.md`): integrate **established** methods, explore architectural/mechanistic opportunities, and validate advantage vs pinned Macondo SIMMING at **lower game-total thinking time** on the same hardware/workers. Read `docs/research/METHODOLOGY.md`: exploration/mechanism development are legitimate and do not need confirmation prereqs; confirmation/promotion retain all gates. One focused cycle per route (`AGENTS.md`). One session. Never ask the owner to edit files.
+Mission (`docs/plan/mitsake-integration-efficiency-mission.md`): improve playing strength and validate competitive advantage on fair matched terms; efficiency matters when supported by matched game-total thinking time. Read `docs/research/METHODOLOGY.md`: exploration/mechanism development are legitimate and do not need confirmation prereqs; confirmation/promotion retain all gates. Couple changes when they form one coherent mechanism; isolate risky changes for diagnosis. One session; never ask the owner to edit files. Use `docs/research/SUPPORT_MANIFEST.md` for capture/provenance and `harness_support.py capture` for lightweight evidence.
 
 ## Pipeline (stage-proportional)
 

@@ -9,7 +9,17 @@ changes engine source, seed policy, formal acceptance gates, or the main model.
 ```powershell
 $py = 'C:\GitHub\scrabble\mitsake\.venv\Scripts\python.exe'
 
-# 1) Evidence / seed-ledger / compact status (local SQLite FTS5; read-only queries)
+# 1) Autonomy-first support entry point (manifest, brief, provenance, capture, seed lifecycle)
+& $py docs\research\tools\harness_support.py capabilities --query seed
+& $py docs\research\tools\harness_support.py brief
+& $py docs\research\tools\harness_support.py verify
+& $py docs\research\tools\harness_support.py snapshot --artifact <path>
+& $py docs\research\tools\harness_support.py capture --stage exploration --id EXPL-XXXX --question <q> --investigation <what> --observations <obs> --uncertainty <unc> --artifact <path>
+& $py docs\research\tools\harness_support.py seed-next
+& $py docs\research\tools\harness_support.py seed-reserve --experiment M#### --count <n> --description "<text>"
+& $py docs\research\tools\harness_support.py seed-transition --experiment M#### --start <seed> --to INVOKED_RETIRED
+
+# 2) Evidence / seed-ledger / compact status (local SQLite FTS5; read-only queries)
 & $py docs\research\tools\research_evidence.py status
 & $py docs\research\tools\research_evidence.py related M1468
 & $py docs\research\tools\research_evidence.py closed "depth-2"
@@ -46,6 +56,11 @@ $py = 'C:\GitHub\scrabble\mitsake\.venv\Scripts\python.exe'
 
 | Path | Purpose |
 | --- | --- |
+| `docs/research/SUPPORT_MANIFEST.md` | Concise developer-intent → validated support capability manifest |
+| `docs/research/AUTONOMY_FIRST_TRANSITION_REPORT.md` | Transition outcomes, footgun audit, verification, launch procedure |
+| `docs/research/harness/evaluation/autonomy_first_eval.py` | Deterministic workflow + instruction-surface evaluation |
+| `docs/research/harness/evaluation/AUTONOMY_FIRST_EVALUATION.md` | Evaluation report |
+| `docs/research/tools/harness_support.py` | Brief, capabilities, provenance snapshot, lightweight capture, and deterministic seed lifecycle |
 | `docs/research/METHODOLOGY.md` | Authoritative four-stage methodology and anti-bypass contract |
 | `docs/research/STAGE_AWARE_TRANSITION_2026-12-27.md` | Concise transition instructions for Astra/DeepSeek |
 | `docs/research/harness/evaluation/stage_aware_eval.py` | Deterministic before/after stage-aware behavior + context-overhead evaluation |

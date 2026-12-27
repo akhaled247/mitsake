@@ -1,0 +1,59 @@
+# Mitsake support capability manifest
+
+**Purpose:** one discoverable map from developer intent to an existing local,
+deterministic capability. No network, LLM calls, paid services, plugins, or new
+dependencies. The CLI is `docs/research/tools/harness_support.py`; run commands
+from the repository root with `mitsake/.venv/Scripts/python.exe`.
+
+**Status:** `READY` = validated invocation and test; `PARTIAL` = useful existing
+component, but the generic intent still needs a small developer-supplied setup;
+`PLANNED` = not implemented and not a promise.
+
+**Operation contract:** commands are local deterministic Python (stdlib unless an
+already-installed optional library is named); no network/LLM calls; output is
+concise text or `--json` with source paths; `--help` lists required/optional
+parameters and default bounds. Exit `0` = success, nonzero = rejected/error.
+Generated support data records provenance/freshness in `data/build_meta.json`
+and `verification_report.json`; source artifacts remain authoritative. Run
+`harness_support.py verify` after manifest edits and the relevant test/verify
+command shown below. `PARTIAL` rows state their missing generic adapter.
+
+| Intent | Status | Invoke | Output | Limits / verification |
+| --- | --- | --- | --- | --- |
+| Orient quickly | READY | `python docs/research/tools/harness_support.py brief` | Compact git, next seed, jobs, latest experiments, open requests | Read-only; no full log or checkpoint dump |
+| Discover support | READY | `python docs/research/tools/harness_support.py capabilities --query <word>` | Ranking-free filtered operation table | Reads this manifest; `verify` checks referenced paths |
+| Capture provenance | READY | `python docs/research/tools/harness_support.py snapshot --artifact <path> --out <json>` | Git revision/dirty state, environment, artifact SHA-256/bytes | Read-only except optional output; no secrets captured |
+| Save lightweight evidence | READY | `python docs/research/tools/harness_support.py capture --stage exploration --id <ID> --question <q> --investigation <what> --observations <obs> --uncertainty <unc> --artifact <path> --next-step <next>` | Validated exploration/development JSON with automatic revision/environment/artifact provenance | Uses existing `reliability_gate.py`; refuses bypass/confirmation fields; optional, not required for every activity |
+| Reserve official seeds | READY | `python docs/research/tools/harness_support.py seed-reserve --experiment <M####> --count <n> --description <text>` | Appends one `RESERVED_NOT_INVOKED` ledger row at the next free range | Official blocks require an `M####` experiment; rejects overlap; never reuse retired/consumed seeds |
+| Advance seed lifecycle | READY | `python docs/research/tools/harness_support.py seed-transition --experiment <M####> --start <seed> --to INVOKED_RETIRED` or `--to CONSUMED --evidence <summary-path>` | Atomic status update with before/after JSON | Only `RESERVED_NOT_INVOKED -> INVOKED_RETIRED -> CONSUMED`; `CONSUMED` requires an existing non-empty evidence artifact; no rollback |
+| Check next seed | READY | `python docs/research/tools/harness_support.py seed-next` | Next unused numeric seed | Conservative scan of the existing ledger; read-only |
+| Retrieve history | READY | `python docs/research/tools/scientific_support.py briefing` or `card <ID>` or `reconsider <ID>` | Bounded briefing/card/reconsideration with provenance | Rebuildable derived cache; originals remain authoritative; candidate/cohort closure is not mechanism exhaustion |
+| Search evidence/ledger | READY | `python docs/research/tools/research_evidence.py search <text>` or `related <ID>` or `closed <text>` or `ledger --seed <n>` | Compact hits, evidence card, ledger rows, active-job advisory | Local SQLite FTS cache; read-only queries; refresh with `build` after new records |
+| Inspect public positions | READY | `python docs/research/tools/position_lab.py list --category <cat> --limit 20` | Normalized public-only positions or validation/stats | Hidden-information fields rejected; 59 seeded records; validation split currently empty |
+| Exact math/support calculations | READY | `python docs/research/discovery/tools/discovery_tools.py bayes --file <json>` or `ev` or `evsi` | Exact/known-answer JSON calculation | Stdlib only; math claim still needs assumptions/provenance; validation tests exist |
+| Validate a proposal | READY | `python docs/research/discovery/tools/discovery_tools.py validate-proposal --file <json> --stage exploration` | Stage-proportional errors/warnings | Strict confirmation default; exploration/development lightweight |
+| Validate an evidence record | READY | `python docs/research/reliability/reliability_gate.py check-record <json>` | `ok`, errors, warnings, stage | Lightweight stages reject confirmation/statistical/seed bypass; legacy strict checks preserved |
+| Check foundation admission | READY | `python docs/research/foundation/foundation_guard.py admission --manifest <json> --json` | Structured checks and errors | Active restrictions always enforced; exploration/development cannot admit production/external ranks |
+| Independent subsystem checks | READY | `python docs/research/foundation/foundation_checks.py run --write-records` | Tiny live/reference checks and dependency-keyed records | Read-only engine probes on tiny fixtures; not a full test suite or strength claim |
+| Verify reproducibility | READY | `python docs/research/harness/evaluation/harness_eval.py --out docs/research/harness/evaluation/latest_results.json` | Test counts, retrieval checks, position safety, context hygiene | Inherited tests only; no new claims about competitive strength |
+| Create support request | READY | `python docs/research/tools/scientific_support.py request-create --request-id <ID> --question <q> --operation <op> --scope <scope> --acceptance <criteria> --priority normal` | Idempotent file request under `docs/research/support/handoff/requests/` | Owner-mediated unless a channel is explicitly authorized; do not claim delivery |
+| Update support request | READY | `python docs/research/tools/scientific_support.py request-update <ID> --status completed --result <summary> --uncertainty <u> --verification <v> --artifact <path>` | Updated request with concise response envelope | One response per request; keep large evidence in artifacts |
+| Measure local context/allowance | READY | `python docs/research/tools/scientific_support.py allowance-audit --write` or `python docs/research/context_dashboard.py` | Local token/tool/cache/allowance observations | Read-only local telemetry; provider billing internals are unavailable and not invented |
+| Evaluate candidate vs champion | PARTIAL | Start from `mitsake/scripts/ex043_macondo_panel.py` plus a frozen panel adapter, supervised by `mitsake/scripts/research_panel_runner.py`; inspect `mitsake/scripts/m1473_panel_tools.py` or `mitsake/scripts/m1474_panel_tools.py` for the current pattern | Paired game artifacts/audits when a route is frozen | No generic one-click candidate orchestrator exists; developer supplies/freeze candidate kwargs, controls, clock, and route. Confirmation requires fresh seeds and prospective criteria |
+| Measure search/compute cost | PARTIAL | Use `search-diagnostics` and `rust-performance` skills with existing profiling/test scripts | Wall/CPU/throughput measurements on named fixtures | No single cross-hardware benchmark runner; keep timing-sensitive work isolated; diagnostics are not strength |
+| Estimate recoverable value | PARTIAL | Use `scientific_support.py power`, `contamination`, `decisions`, `card` plus a small diagnostic script | Evidence cards, power/contamination triage, decision-loss index | No generic causal estimator; developer supplies the counterfactual/oracle design; privileged diagnostics must be explicitly isolated |
+| Independent review | PARTIAL | Use `deepseek-research-reliability` + `systematic-debugging` with a bounded review packet | Findings with reproduction/severity | Subagents remain disabled; use an authorized fresh-context session/owner channel only when available; no paid model fallback |
+| Publication preparation | PARTIAL | Use `scientific_support.py briefing`, `family`, `card`, `artifact` plus `paper-lookup` / `literature-review` | Bounded evidence bundle and literature pointers | No automatic publication pipeline and no mandate to write papers; preserve originals |
+| Verify this manifest | READY | `python docs/research/tools/harness_support.py verify` | JSON/Markdown check of manifest rows and referenced paths | Structural/path check only; status claims are backed by existing tests and commands |
+
+## Boundaries
+
+- Support tools never edit engine defaults, promote champions, contact NASPA, or
+  transfer restricted assets. Official seed mutation is limited to the two
+  explicit lifecycle commands above; `seed-reserve` cannot create exploratory or
+  privileged seed claims.
+- Derived summaries/cards/briefing never override original artifacts. Confirm
+  scientific claims with `docs/research/METHODOLOGY.md` and the stage-aware
+  validation/admission tools.
+- The manifest is intentionally narrower than the repository: add a row only
+  after a capability is actually validated and useful.

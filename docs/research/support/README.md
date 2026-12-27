@@ -1,5 +1,9 @@
 # Scientific support evidence bundle (derived, rebuildable)
 
+**Start with [`../SUPPORT_MANIFEST.md`](../SUPPORT_MANIFEST.md)** for the concise
+intent → invocation map, including `harness_support.py brief|capabilities|capture|
+seed-*`, and use this file for detailed bundle/retrieval notes.
+
 This directory is the support-layer evidence cache for Astra's causal synthesis
 and mathematical work on the Mitsake plateau. It is derived from authoritative
 repository artifacts; originals are never modified. Rebuild with:

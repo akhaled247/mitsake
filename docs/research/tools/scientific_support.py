@@ -3043,7 +3043,9 @@ def main(argv: list[str] | None = None) -> int:
     if args.cmd == "capabilities":
         caps = {
             "existing_tools": [
+                "docs/research/SUPPORT_MANIFEST.md (intent -> validated support invocation; verify with harness_support.py verify)",
                 "docs/research/METHODOLOGY.md (stage-aware research methodology and anti-bypass contract)",
+                "docs/research/tools/harness_support.py (brief/capabilities/snapshot/capture/seed-next/seed-reserve/seed-transition)",
                 "docs/research/tools/research_evidence.py (FTS search/related/closed/ledger/status; stage-aware reconsideration fields)",
                 "docs/research/tools/position_lab.py (hidden-info-safe public position corpus)",
                 "docs/research/tools/scientific_support.py (this evidence-support bundle and retrieval)",
@@ -3052,7 +3054,8 @@ def main(argv: list[str] | None = None) -> int:
                 "docs/research/context_dashboard.py (local token/cache/allowance telemetry; read-only without --record)",
                 "observability/server.py (read-only localhost dashboard)",
                 "docs/research/foundation/remediation_gate.py (foundation consistency gate)",
-                "docs/research/reliability/reliability_gate.py (verification record/matrix checks)",
+                "docs/research/foundation/foundation_guard.py (identity/admission/restrictions checks)",
+                "docs/research/reliability/reliability_gate.py (stage-aware verification record/matrix checks)",
             ],
             "generated_support_data": sorted(rel_path(root, p) for p in (data_dir.glob("*")) if p.is_file()),
             "handoff_dir": rel_path(root, handoff_dir(root)),

@@ -1,14 +1,24 @@
 {
   "acceptance_criteria": "Name, purpose, invocation, required and optional parameters, minimal example, schema and default bound, provenance, verification, freshness, restrictions, status READY/PARTIAL/PLANNED/BLOCKED/DEPRECATED. Mark READY only for validated invocations. No external actions or paid tools.",
+  "artifact_location": "docs/research/SUPPORT_MANIFEST.md; docs/research/tools/harness_support.py; docs/research/tools/tests/test_harness_support.py",
   "created_at": "2026-12-27T13:39:59.116971+00:00",
   "expected_output": "One entry point with exact path and minimal read-only example as soon as available. If already assigned, respond with link only.",
   "priority": "normal",
   "request_id": "SCI-INTERFACE-01",
   "required_operation": "Extend the existing capabilities entry point with bounded per-operation records if this is not already in progress. Link existing manifest when available. Distinguish case indexes from decision retrieval.",
   "resource_restrictions": "Local deterministic work only under C:/GitHub. No games, new seeds, embargoed data, network, new dependencies, paid inference, controller changes, engine edits or promotion. No changes to originals. Respect existing ownership.",
-  "response": null,
+  "response": {
+    "artifact_location": "docs/research/SUPPORT_MANIFEST.md; docs/research/tools/harness_support.py; docs/research/tools/tests/test_harness_support.py",
+    "result_summary": "Added docs/research/SUPPORT_MANIFEST.md (25 intent rows with READY/PARTIAL status, invocation, output, limits) and docs/research/tools/harness_support.py capabilities/verify plus brief/capture/snapshot/seed lifecycle. scientific_support.py capabilities now links the manifest and new entry point.",
+    "status": "completed",
+    "uncertainty": "Generic candidate-vs-champion evaluation, cost profiling, recoverable-value estimation, independent review, and publication remain PARTIAL where noted; no generic orchestrator was invented.",
+    "verification_status": "harness_support.py verify reports 25 operations and all referenced paths exist; 7 isolated harness_support tests pass; existing scientific_support tests pass."
+  },
+  "result_summary": "Added docs/research/SUPPORT_MANIFEST.md (25 intent rows with READY/PARTIAL status, invocation, output, limits) and docs/research/tools/harness_support.py capabilities/verify plus brief/capture/snapshot/seed lifecycle. scientific_support.py capabilities now links the manifest and new entry point.",
   "scientific_question": "Which support operations are operational and how can a consumer verify readiness and freshness?",
   "scope": "Existing scientific_support.py capabilities, support README and adjacent scientific tools. Only documented operations, no parallel registry. Assume a fresh local shell at repo root.",
-  "status": "pending",
-  "updated_at": "2026-12-27T13:39:59.116971+00:00"
+  "status": "completed",
+  "uncertainty": "Generic candidate-vs-champion evaluation, cost profiling, recoverable-value estimation, independent review, and publication remain PARTIAL where noted; no generic orchestrator was invented.",
+  "updated_at": "2026-12-27T15:30:53.378023+00:00",
+  "verification_status": "harness_support.py verify reports 25 operations and all referenced paths exist; 7 isolated harness_support tests pass; existing scientific_support tests pass."
 }
