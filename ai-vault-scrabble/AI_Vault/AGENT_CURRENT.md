@@ -19,9 +19,11 @@ checkpoints, and `docs/archive/`.
   independent greedy-continuation checks completed and defense-only opening
   geometry stopped (net -0.0781). Fixed 18 close leave-one alternatives also
   failed static (-0.0903 MP) and greedy (-0.0347 MP) continuation gates; closed.
-  No official seeds/engine/default change; all 5 support requests pending.
-  Preserve dirty work/state. See `HANDOFF_TO_DEEPSEEK_2026-12-27.md` and
-  `OPENING_GEOMETRY_INDEPENDENT_RESULT_2026-12-27.md`.
+  Veto-triggered refinement closed on preregistered root-direction gate (69
+  worsened vs 21 improved despite aggregate loss gain). No official
+  seeds/engine/default change; all 5 support requests pending. Preserve
+  dirty work/state. See `HANDOFF_TO_DEEPSEEK_2026-12-27.md` and
+  `SELECTIVE_REFINEMENT_RESULT_2026-12-27.md`.
 - **Objective:** maximize validated Mitsake playing strength under fair clocks;
   see root [`TASK.md`](../../TASK.md) and owner mission
   `docs/plan/mitsake-integration-efficiency-mission.md`.
