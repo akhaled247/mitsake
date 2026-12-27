@@ -1,0 +1,3798 @@
+{
+  "cases": [
+    {
+      "caution": "Case index only; inspect original evidence and distinguish realized outcome from decision regret.",
+      "id": "M205",
+      "name": "M-205_owner_m193_reopen_decision.md",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-205_owner_m193_reopen_decision.md",
+      "roles": [
+        "other"
+      ],
+      "size": 1184,
+      "type": "postmortem_or_decision_artifact"
+    },
+    {
+      "caution": "Case index only; inspect original evidence and distinguish realized outcome from decision regret.",
+      "id": "M310",
+      "name": "M-310_live_loss_collection_preregistration.md",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-310_live_loss_collection_preregistration.md",
+      "roles": [
+        "preregistration"
+      ],
+      "size": 10398,
+      "type": "postmortem_or_decision_artifact"
+    },
+    {
+      "caution": "Case index only; inspect original evidence and distinguish realized outcome from decision regret.",
+      "id": "M399",
+      "name": "M-399_collection_failure.json",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-399_collection_failure.json",
+      "roles": [
+        "other"
+      ],
+      "size": 1534,
+      "summary_digest": {
+        "cause": "Collector reached the first Mitsake move, then site-packages scrabble_native lacked last_depth2_root_movegen_ms required by frozen native_bridge.py. No M-310, root extraction, evaluator analysis, or method result. The Python 3.13 environment was importing a...",
+        "completed_games": 0,
+        "elapsed_seconds": 10.640225399984047,
+        "experiment_id": "M-399",
+        "process_reaped": true,
+        "reserved_seeds": {
+          "_len": 2,
+          "_sample": [
+            20266980,
+            20267019
+          ],
+          "_type": "list"
+        },
+        "schema_version": 1,
+        "started_seed": 20266980,
+        "status": "INVALID_COLLECTION_NATIVE_RUNTIME_MISMATCH",
+        "trace_bytes": 0,
+        "trace_rows": 0,
+        "watchdog_status": "incomplete"
+      },
+      "type": "postmortem_or_decision_artifact"
+    },
+    {
+      "caution": "Case index only; inspect original evidence and distinguish realized outcome from decision regret.",
+      "id": "M399",
+      "name": "M-399_collection_failure.md",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-399_collection_failure.md",
+      "roles": [
+        "other"
+      ],
+      "size": 1403,
+      "type": "postmortem_or_decision_artifact"
+    },
+    {
+      "caution": "Case index only; inspect original evidence and distinguish realized outcome from decision regret.",
+      "id": "M433",
+      "name": "M-433_feasibility_decision.json",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-433_feasibility_decision.json",
+      "roles": [
+        "other"
+      ],
+      "size": 847,
+      "summary_digest": {
+        "collection_elapsed_seconds": 2851.555,
+        "collection_status": "complete",
+        "disposition": "VALIDATION_FEASIBILITY_FAIL",
+        "experiment_id": "M-433",
+        "observed_training_high_branch_groups": 3,
+        "observed_training_high_branch_rows": 3,
+        "observed_validation_high_branch_groups": 2,
+        "observed_validation_high_branch_rows": 2,
+        "registered_minimum_validation_groups": 5,
+        "test_split_opened": false,
+        "treatment_comparison_run": false,
+        "validation_move_values_opened": false
+      },
+      "type": "postmortem_or_decision_artifact"
+    },
+    {
+      "caution": "Case index only; inspect original evidence and distinguish realized outcome from decision regret.",
+      "id": "M434",
+      "name": "M-434_cap_failure_decision.json",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-434_cap_failure_decision.json",
+      "roles": [
+        "other"
+      ],
+      "size": 858,
+      "summary_digest": {
+        "batch_abort_reason": "wall_cap",
+        "batch_elapsed_seconds": 34573.723,
+        "batch_status": "incomplete",
+        "disposition": "COLLECTION_CAP_FAILURE_BLOCK_RETIRED",
+        "experiment_id": "M-434",
+        "test_split_opened": false,
+        "training_decision_rows": 15,
+        "training_games_completed": 1,
+        "training_games_requested": 5,
+        "training_games_started": 2,
+        "validation_batches_started": 0,
+        "validation_values_opened": false
+      },
+      "type": "postmortem_or_decision_artifact"
+    },
+    {
+      "caution": "Case index only; inspect original evidence and distinguish realized outcome from decision regret.",
+      "id": "M435",
+      "name": "M-435_incomplete_collection_decision.json",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-435_incomplete_collection_decision.json",
+      "roles": [
+        "other"
+      ],
+      "size": 1102,
+      "summary_digest": {
+        "aggregate_manifest_present": false,
+        "completed_batches": {
+          "_len": 5,
+          "_sample": [
+            {
+              "_len": 4,
+              "_type": "dict"
+            },
+            {
+              "_len": 4,
+              "_type": "dict"
+            },
+            {
+              "_len": 4,
+              "_type": "dict"
+            }
+          ],
+          "_type": "list"
+        },
+        "completed_decision_rows": 299,
+        "completed_games": 25,
+        "disposition": "INCOMPLETE_COLLECTION_BLOCK_RETIRED",
+        "experiment_id": "M-435",
+        "partial_batch_id": "validation-05",
+        "partial_trace_parsed": false,
+        "public_audit_run": false,
+        "retired_seed_range": {
+          "_len": 2,
+          "_sample": [
+            20267380,
+            20267474
+          ],
+          "_type": "list"
+        },
+        "test_split_opened": false,
+        "validation_outcomes_opened": false
+      },
+      "type": "postmortem_or_decision_artifact"
+    },
+    {
+      "caution": "Case index only; inspect original evidence and distinguish realized outcome from decision regret.",
+      "id": "M436",
+      "name": "M-436_feasibility_decision.json",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-436_feasibility_decision.json",
+      "roles": [
+        "other"
+      ],
+      "size": 1024,
+      "summary_digest": {
+        "decision_rows": 179,
+        "elapsed_seconds": 425.066,
+        "eligible_exact_rows": 11,
+        "experiment_id": "M-436",
+        "games_completed": 15,
+        "high_branch_rows": 0,
+        "integrity_privacy_audit": "PASS",
+        "qualifying_game_groups": 0,
+        "required_candidate_slate_min": 16,
+        "seeds": {
+          "_len": 2,
+          "_sample": [
+            20267475,
+            20267489
+          ],
+          "_type": "list"
+        },
+        "split": "training_only",
+        "status": "SOURCE_FEASIBILITY_FAILED"
+      },
+      "type": "postmortem_or_decision_artifact"
+    },
+    {
+      "caution": "Case index only; inspect original evidence and distinguish realized outcome from decision regret.",
+      "id": "M437",
+      "name": "M-437_invalid_launch_decision.json",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-437_invalid_launch_decision.json",
+      "roles": [
+        "other"
+      ],
+      "size": 893,
+      "summary_digest": {
+        "aggregate_manifest_exists": true,
+        "algorithmic_inference": false,
+        "artifact_contents_opened_or_analyzed": false,
+        "cause": "The supervisor was invoked with --help but had no argument parser; it began collection before the implementation freeze was created.",
+        "experiment_id": "M-437",
+        "next_unreserved_seed": 20267495,
+        "partial_policy_artifacts_exist": {
+          "_len": 3,
+          "_sample": [
+            "M-437_greedy.jsonl",
+            "M-437_greedy_manifest.json",
+            "M-437_equity.jsonl"
+          ],
+          "_type": "list"
+        },
+        "process_tree": "Terminated with Windows taskkill /T /F after confirming the supervisor and descendant Python processes.",
+        "public_audit_run": false,
+        "seed_block": {
+          "_len": 2,
+          "_sample": [
+            20267490,
+            20267494
+          ],
+          "_type": "list"
+        },
+        "seed_block_disposition": "RETIRED_NO_RETRY",
+        "status": "INVALID_LAUNCH_BEFORE_FREEZE"
+      },
+      "type": "postmortem_or_decision_artifact"
+    },
+    {
+      "caution": "Case index only; inspect original evidence and distinguish realized outcome from decision regret.",
+      "id": "M438",
+      "name": "M-438_feasibility_decision.json",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-438_feasibility_decision.json",
+      "roles": [
+        "other"
+      ],
+      "size": 1369,
+      "summary_digest": {
+        "action_values_or_score_outcomes_analyzed": false,
+        "analysis_scope": "public endgame eligibility counts only",
+        "artifacts": {
+          "collection_manifest": "M-438_collection_manifest.json",
+          "implementation_freeze": "M-438_implementation_freeze.json",
+          "preregistration": "M-438_endgame_generator_illumination_preregistration.md",
+          "public_audit": "M-438_public_audit.json",
+          "results": "M-438_endgame_generator_illumination_results.md"
+        },
+        "decision": "The frontier source is promising but based on only five paired seeds. Preregister a fresh source-feasibility replication before collecting any downstream M431 evaluation cohort.",
+        "experiment_id": "M-438",
+        "integrity_public_summary_audit": "PASS",
+        "policies": {
+          "equity": {
+            "_len": 5,
+            "_type": "dict"
+          },
+          "frontier": {
+            "_len": 5,
+            "_type": "dict"
+          },
+          "greedy": {
+            "_len": 5,
+            "_type": "dict"
+          }
+        },
+        "seeds": {
+          "_len": 2,
+          "_sample": [
+            20267495,
+            20267499
+          ],
+          "_type": "list"
+        },
+        "status": "EXPLORATORY_SOURCE_FEASIBILITY_SIGNAL",
+        "strength_inference": false,
+        "validation_test_accessed": false
+      },
+      "type": "postmortem_or_decision_artifact"
+    },
+    {
+      "caution": "Case index only; inspect original evidence and distinguish realized outcome from decision regret.",
+      "id": "M439",
+      "name": "M-439_source_confirmation_decision.json",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-439_source_confirmation_decision.json",
+      "roles": [
+        "other"
+      ],
+      "size": 1626,
+      "summary_digest": {
+        "action_values_or_score_outcomes_analyzed": false,
+        "elapsed_seconds": 323.122,
+        "experiment_id": "M-439",
+        "games_per_policy": 30,
+        "integrity_public_summary_audit": "PASS",
+        "minimum_yield_gate": "FAIL: 11/30 < 12/30",
+        "paired_tests": {
+          "frontier_vs_equity": {
+            "_len": 4,
+            "_type": "dict"
+          },
+          "frontier_vs_greedy": {
+            "_len": 4,
+            "_type": "dict"
+          }
+        },
+        "policies": {
+          "equity": {
+            "_len": 4,
+            "_type": "dict"
+          },
+          "frontier": {
+            "_len": 4,
+            "_type": "dict"
+          },
+          "greedy": {
+            "_len": 4,
+            "_type": "dict"
+          }
+        },
+        "seed_range": {
+          "_len": 2,
+          "_sample": [
+            20267500,
+            20267529
+          ],
+          "_type": "list"
+        },
+        "status": "SOURCE_CONFIRMATION_NO_GO",
+        "strength_inference": false,
+        "validation_test_accessed": false
+      },
+      "type": "postmortem_or_decision_artifact"
+    },
+    {
+      "caution": "Case index only; inspect original evidence and distinguish realized outcome from decision regret.",
+      "id": "M440",
+      "name": "M-440_rack_mobility_diagnostic_decision.json",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-440_rack_mobility_diagnostic_decision.json",
+      "roles": [
+        "diagnostic"
+      ],
+      "size": 939,
+      "summary_digest": {
+        "candidate_evaluations": 72,
+        "diagnosis": "All six seven-tile fixtures selected candidates leaving an empty rack; the seven-tile draw prefix made each predicted next slate identical. The fixture therefore had no variation in the proposed proxy/target relationship. The runner also performed the candi...",
+        "experiment_id": "M-440",
+        "fixture_count": 6,
+        "fixtures_mobility_strictly_beats_greedy": 0,
+        "historical_trace_or_game_seed_used": false,
+        "inference": "No conclusion about rack mobility as an algorithmic signal; this is a fixture-design and runner-efficiency failure.",
+        "next_step": "M441 uses six-tile racks, a four-tile bag prefix, and reuses each candidate measurement once. Keep the six-fixture threshold preregistered and report direct cost.",
+        "pooled_spearman": 0.0,
+        "runtime_seconds": 273.807,
+        "status": "FIXTURE_MECHANISM_INCONCLUSIVE"
+      },
+      "type": "postmortem_or_decision_artifact"
+    },
+    {
+      "caution": "Case index only; inspect original evidence and distinguish realized outcome from decision regret.",
+      "id": "M441",
+      "name": "M-441_rack_mobility_mechanism_decision.json",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-441_rack_mobility_mechanism_decision.json",
+      "roles": [
+        "other"
+      ],
+      "size": 812,
+      "summary_digest": {
+        "candidate_evaluations": 143,
+        "decision": "The leave-rack mobility signal merits a candidate-pruning diagnostic. Full-slate scoring is expensive; do not start a game-source pilot until a shortlist preserves the synthetic mobility choice at a practical cost.",
+        "experiment_id": "M-441",
+        "fixture_count": 6,
+        "mobility_beats_equity": "4/6 fixtures",
+        "mobility_beats_greedy": "6/6 fixtures",
+        "natural_game_inference": false,
+        "pooled_spearman": 0.935050192588631,
+        "preregistered_gate": "PASS: rho>=0.20; beats greedy on >=4/6; runtime<=180s",
+        "runtime_seconds": 177.546,
+        "status": "SYNTHETIC_MECHANISM_SCREEN_PASS",
+        "strength_inference": false
+      },
+      "type": "postmortem_or_decision_artifact"
+    },
+    {
+      "caution": "Case index only; inspect original evidence and distinguish realized outcome from decision regret.",
+      "id": "M443",
+      "name": "M-443_native_rack_mobility_decision.json",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-443_native_rack_mobility_decision.json",
+      "roles": [
+        "other"
+      ],
+      "size": 641,
+      "summary_digest": {
+        "candidate_evaluations": 143,
+        "decision": "Do not start a source pilot on the full-list conversion path. The mobility ordering matched M441 and native/Python legal sets agreed, but the registered runtime gate failed. Test the existing count-only native API before reconsidering source feasibility.",
+        "experiment_id": "M-443",
+        "fixture_count": 6,
+        "reference_mobility_choices_retained": "6/6",
+        "runtime_gate_seconds": 60.0,
+        "runtime_seconds": 86.336,
+        "sampled_move_set_parity": "36/36 exact",
+        "scope": "synthetic fixtures only; no game traces, seeds, or strength claim",
+        "status": "MECHANISM_AND_PARITY_PASS_COST_FAIL"
+      },
+      "type": "postmortem_or_decision_artifact"
+    },
+    {
+      "caution": "Case index only; inspect original evidence and distinguish realized outcome from decision regret.",
+      "id": "M445",
+      "name": "M-445_rack_mobility_source_decision.json",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-445_rack_mobility_source_decision.json",
+      "roles": [
+        "other"
+      ],
+      "size": 1128,
+      "summary_digest": {
+        "action_value_outcome_analysis": false,
+        "experiment_id": "M-445",
+        "games_per_policy": 5,
+        "high_branch_rows": {
+          "equity": 2,
+          "greedy": 2,
+          "mobility": 5
+        },
+        "paired_counts": {
+          "mobility_vs_equity": {
+            "_len": 4,
+            "_type": "dict"
+          },
+          "mobility_vs_greedy": {
+            "_len": 4,
+            "_type": "dict"
+          }
+        },
+        "pilot_gate": {
+          "minimum_2_of_5": true,
+          "net_paired_gain_over_greedy_at_least_1": true,
+          "pass": true
+        },
+        "qualifying_game_groups": {
+          "equity": "1/5",
+          "greedy": "2/5",
+          "mobility": "4/5"
+        },
+        "runtime_seconds": {
+          "equity": 26.485,
+          "greedy": 19.401,
+          "mobility": 97.32,
+          "total": 147.705
+        },
+        "seeds": {
+          "_len": 5,
+          "_sample": [
+            20267530,
+            20267531,
+            20267532
+          ],
+          "_type": "list"
+        },
+        "status": "SOURCE_FEASIBILITY_SCREEN_PASS",
+        "strength_claim": false,
+        "validation_test_opened": false
+      },
+      "type": "postmortem_or_decision_artifact"
+    },
+    {
+      "caution": "Case index only; inspect original evidence and distinguish realized outcome from decision regret.",
+      "id": "M446",
+      "name": "M-446_rack_mobility_source_decision.json",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-446_rack_mobility_source_decision.json",
+      "roles": [
+        "other"
+      ],
+      "size": 1220,
+      "summary_digest": {
+        "action_value_outcome_analysis": false,
+        "confirmation_gate": {
+          "mobility_groups_at_least_12_of_30": true,
+          "pass": true,
+          "significant_vs_both_controls_after_holm": true
+        },
+        "elapsed_seconds": {
+          "equity": 118.119,
+          "greedy": 104.701,
+          "mobility": 583.146,
+          "total": 810.537
+        },
+        "experiment_id": "M-446",
+        "games_per_policy": 30,
+        "high_branch_rows": {
+          "equity": 13,
+          "greedy": 4,
+          "mobility": 47
+        },
+        "paired_tests": {
+          "mobility_vs_equity": {
+            "_len": 4,
+            "_type": "dict"
+          },
+          "mobility_vs_greedy": {
+            "_len": 4,
+            "_type": "dict"
+          }
+        },
+        "qualifying_game_groups": {
+          "equity": "11/30",
+          "greedy": "4/30",
+          "mobility": "20/30"
+        },
+        "seeds": {
+          "_len": 2,
+          "_sample": [
+            20267535,
+            20267564
+          ],
+          "_type": "list"
+        },
+        "status": "SOURCE_CONFIRMATION_PASS",
+        "strength_claim": false,
+        "validation_test_opened": false
+      },
+      "type": "postmortem_or_decision_artifact"
+    },
+    {
+      "caution": "Case index only; inspect original evidence and distinguish realized outcome from decision regret.",
+      "id": "M447",
+      "name": "M-447_mobility_m431_cohort_decision.json",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-447_mobility_m431_cohort_decision.json",
+      "roles": [
+        "other"
+      ],
+      "size": 805,
+      "summary_digest": {
+        "actions_opened": false,
+        "candidate_values_opened": false,
+        "decision_rows": {
+          "training": 219,
+          "validation": 721
+        },
+        "elapsed_seconds": 400.578,
+        "eligible_exact_rows": {
+          "training": 21,
+          "validation": 57
+        },
+        "eligible_validation_groups": 11,
+        "experiment_id": "M-447",
+        "games": {
+          "total": 20,
+          "training": 5,
+          "validation": 15
+        },
+        "high_branch_rows": {
+          "training": 9,
+          "validation": 22
+        },
+        "m448_analysis_unlocked": true,
+        "minimum_validation_groups": 5,
+        "status": "PUBLIC_COHORT_AND_PRIVACY_AUDIT_PASS"
+      },
+      "type": "postmortem_or_decision_artifact"
+    },
+    {
+      "caution": "Case index only; inspect original evidence and distinguish realized outcome from decision regret.",
+      "id": "M448",
+      "name": "M-448_m431_fresh_cohort_regret_decision.json",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-448_m431_fresh_cohort_regret_decision.json",
+      "roles": [
+        "other"
+      ],
+      "size": 1044,
+      "summary_digest": {
+        "baseline_exact_solves_completed": 22,
+        "differing_actions": 0,
+        "elapsed_seconds": 19.541,
+        "experiment_id": "M-448",
+        "improved_groups": 0,
+        "incomplete_exact_solves": 0,
+        "max_decision_ms": 1449.078,
+        "mean_game_macro_regret_delta": 0.0,
+        "status": "NO_SIGNAL_TIMEOUT_MECHANISM_NOT_ACTIVATED",
+        "treatment_exact_solves_completed": 22,
+        "validation_game_groups": 11,
+        "validation_rows": 22
+      },
+      "type": "postmortem_or_decision_artifact"
+    },
+    {
+      "caution": "Case index only; inspect original evidence and distinguish realized outcome from decision regret.",
+      "id": "M449",
+      "name": "M-449_exact_complexity_discovery_decision.json",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-449_exact_complexity_discovery_decision.json",
+      "roles": [
+        "other"
+      ],
+      "size": 596,
+      "summary_digest": {
+        "candidate_slate_spearman_exact_nodes": 0.3529536388627275,
+        "decision": "EXPLORATORY_DESCRIPTOR_SIGNAL_ONLY",
+        "experiment_id": "M-449",
+        "independent_confirmation": false,
+        "independent_games": 5,
+        "m431_default": "opt-in/default-off",
+        "preregistered_hypothesis": "PASS",
+        "production_default_changed": false,
+        "reply_count_sum_spearman_exact_nodes": 0.65,
+        "strength_claim": false,
+        "timeout_predictor_validated": false,
+        "training_rows": 9
+      },
+      "type": "postmortem_or_decision_artifact"
+    },
+    {
+      "caution": "Case index only; inspect original evidence and distinguish realized outcome from decision regret.",
+      "id": "M450",
+      "name": "M-450_heldout_complexity_diagnostic_decision.json",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-450_heldout_complexity_diagnostic_decision.json",
+      "roles": [
+        "diagnostic"
+      ],
+      "size": 531,
+      "summary_digest": {
+        "candidate_slate_spearman": 0.4670832835759426,
+        "decision": "REPLY_SUM_DESCRIPTOR_NOT_REPLICATED",
+        "eligible_game_groups": 13,
+        "eligible_rows": 19,
+        "experiment_id": "M-450",
+        "m431_default": "opt-in/default-off",
+        "primary_hypothesis_pass": false,
+        "production_default_changed": false,
+        "reply_count_sum_spearman": 0.45964912280701753,
+        "rho_difference": -0.007434160768925058,
+        "strength_claim": false,
+        "timeout_predictor_validated": false
+      },
+      "type": "postmortem_or_decision_artifact"
+    },
+    {
+      "caution": "Case index only; inspect original evidence and distinguish realized outcome from decision regret.",
+      "id": "M451",
+      "name": "M-451_exact_root_ordering_decision.json",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-451_exact_root_ordering_decision.json",
+      "roles": [
+        "other"
+      ],
+      "size": 608,
+      "summary_digest": {
+        "actor_score_first_geometric_mean_node_ratio": 0.4272705493064069,
+        "actor_score_first_median_node_ratio": 0.7455724521702726,
+        "actor_score_first_states_reduced": 9,
+        "actor_score_last_geometric_mean_node_ratio": 1.5960385896763005,
+        "correctness_pass": true,
+        "decision": "PROMISING_DEVELOPMENT_MECHANISM",
+        "development_games": 5,
+        "development_rows": 9,
+        "experiment_id": "M-451",
+        "independent_confirmation": false,
+        "m431_default": "opt-in/default-off",
+        "production_default_changed": false
+      },
+      "type": "postmortem_or_decision_artifact"
+    },
+    {
+      "caution": "Case index only; inspect original evidence and distinguish realized outcome from decision regret.",
+      "id": "M452",
+      "name": "M-452_heldout_root_ordering_decision.json",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-452_heldout_root_ordering_decision.json",
+      "roles": [
+        "other"
+      ],
+      "size": 471,
+      "summary_digest": {
+        "correctness_pass": true,
+        "decision": "ROOT_SCORE_ORDERING_CONFIRMATION_FAILED",
+        "experiment_id": "M-452",
+        "geometric_mean_node_ratio": 0.9679793562639069,
+        "heldout_games": 13,
+        "heldout_rows": 19,
+        "improving_game_groups": 6,
+        "independent_strength_claim": false,
+        "m431_default": "opt-in/default-off",
+        "next": "M453 fresh development study of internal iterative-deepening/PV ordering",
+        "primary_pass": false,
+        "production_default_changed": false
+      },
+      "type": "postmortem_or_decision_artifact"
+    },
+    {
+      "caution": "Case index only; inspect original evidence and distinguish realized outcome from decision regret.",
+      "id": "M453",
+      "name": "M-453_internal_move_ordering_decision.json",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-453_internal_move_ordering_decision.json",
+      "roles": [
+        "other"
+      ],
+      "size": 656,
+      "summary_digest": {
+        "actor_score_then_history_geomean_ratio": 30.482602211440224,
+        "actor_score_then_history_worst_nodes": 669222,
+        "correctness_pass": true,
+        "decision": "FAVORABLE_INTERNAL_SCORE_REJECTED_INVERSION_PROMISING",
+        "experiment_id": "M-453",
+        "game_groups": 7,
+        "history_then_actor_score_geomean_ratio": 2.6405475679091146,
+        "independent_confirmation": false,
+        "inverted_tiebreak_gate_pass": false,
+        "inverted_tiebreak_geomean_ratio": 0.754467421223042,
+        "inverted_tiebreak_improving_groups": 6,
+        "rows": {
+          "_omitted": "? items"
+        }
+      },
+      "type": "postmortem_or_decision_artifact"
+    },
+    {
+      "caution": "Case index only; inspect original evidence and distinguish realized outcome from decision regret.",
+      "id": "M454",
+      "name": "M-454_inverted_internal_order_confirmation_decision.json",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-454_inverted_internal_order_confirmation_decision.json",
+      "roles": [
+        "other"
+      ],
+      "size": 476,
+      "summary_digest": {
+        "correctness_and_repeatability_pass": true,
+        "decision": "INVERTED_INTERNAL_ORDER_NOT_REPLICATED",
+        "experiment_id": "M-454",
+        "geometric_mean_node_ratio": 0.9759743019210485,
+        "heldout_groups": 12,
+        "heldout_rows": 26,
+        "improving_groups": 4,
+        "independent_strength_claim": false,
+        "m431_default": "opt-in/default-off",
+        "next": "M455 development study of two-ply minimax-informed root ordering",
+        "primary_pass": false,
+        "production_default_changed": false
+      },
+      "type": "postmortem_or_decision_artifact"
+    },
+    {
+      "caution": "Case index only; inspect original evidence and distinguish realized outcome from decision regret.",
+      "id": "M455",
+      "name": "M-455_two_ply_root_ordering_decision.json",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-455_two_ply_root_ordering_decision.json",
+      "roles": [
+        "other"
+      ],
+      "size": 451,
+      "summary_digest": {
+        "correctness_pass": true,
+        "decision": "NODE_REDUCTION_SIGNAL_RUNTIME_GATE_FAILED",
+        "experiment_id": "M-455",
+        "game_groups": 8,
+        "geometric_mean_node_ratio": 0.6574416442047859,
+        "geometric_mean_wall_ratio": 0.9644194107307739,
+        "improving_groups": 2,
+        "next": "M456 bounded-prefix two-ply ordering development screen",
+        "primary_development_gate": false,
+        "production_default_changed": false,
+        "rows": {
+          "_omitted": "? items"
+        },
+        "strength_claim": false
+      },
+      "type": "postmortem_or_decision_artifact"
+    },
+    {
+      "caution": "Case index only; inspect original evidence and distinguish realized outcome from decision regret.",
+      "id": "M457",
+      "name": "M-457_implementation_failure.json",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-457_implementation_failure.json",
+      "roles": [
+        "other"
+      ],
+      "size": 751,
+      "summary_digest": {
+        "correction": "ID-matched worker path in supervisor; fresh seeds 20267665-20267684; verify frozen WORKER path before collection.",
+        "experiment_id": "M-457",
+        "failure": "Supervisor WORKER path still referenced m456_mobility_public_cohort.py. The M456 worker's output guard refused preexisting M456 traces.",
+        "games_collected": 0,
+        "next_experiment": "M-458",
+        "preserved_artifacts": {
+          "_len": 5,
+          "_sample": [
+            "M-457_implementation_freeze.json",
+            "M-457_collection_manifest.json",
+            "M-457_bounded_two_ply_coverage_replication_preregistration.md"
+          ],
+          "_type": "list"
+        },
+        "seeds_reused": false,
+        "status": "IMPLEMENTATION_INVALID_BEFORE_COLLECTION"
+      },
+      "type": "postmortem_or_decision_artifact"
+    },
+    {
+      "caution": "Case index only; inspect original evidence and distinguish realized outcome from decision regret.",
+      "id": "M468",
+      "name": "M-468_decision_deadline_feasibility_preregistration.md",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-468_decision_deadline_feasibility_preregistration.md",
+      "roles": [
+        "preregistration"
+      ],
+      "size": 3044,
+      "type": "postmortem_or_decision_artifact"
+    },
+    {
+      "caution": "Case index only; inspect original evidence and distinguish realized outcome from decision regret.",
+      "id": "M478",
+      "name": "M-478_decision_value_diagnostic_retry2.json",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-478_decision_value_diagnostic_retry2.json",
+      "roles": [
+        "diagnostic"
+      ],
+      "size": 86026,
+      "summary_digest": {
+        "audit_sha256": "96d64c49e1c7b22ddfaadca52fbcb27b44fc0c9b52c45c62b4c2eb51f493055f",
+        "evaluation_racks_per_reference": 256,
+        "experiment_id": "M-478",
+        "interpretation_limit": "Reused M476 public states and one-reply reference; no general-strength or promotion inference.",
+        "primary_mean_state_median_posterior_regret_delta": 0.0,
+        "repetitions_per_state": 5,
+        "schema_version": 1,
+        "states": 5,
+        "states_with_lower_treatment_posterior_regret": 0,
+        "status": "COMPLETE_DEVELOPMENT_DIAGNOSTIC",
+        "trace_sha256": "b2f47c3241653ba7e610fc792d489a0f86046091ea508e419b336880795f5fab",
+        "warmups": 10
+      },
+      "type": "postmortem_or_decision_artifact"
+    },
+    {
+      "caution": "Case index only; inspect original evidence and distinguish realized outcome from decision regret.",
+      "id": "M478",
+      "name": "M-478_posterior_decision_value_diagnostic_preregistration.md",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-478_posterior_decision_value_diagnostic_preregistration.md",
+      "roles": [
+        "preregistration"
+      ],
+      "size": 4652,
+      "type": "postmortem_or_decision_artifact"
+    },
+    {
+      "caution": "Case index only; inspect original evidence and distinguish realized outcome from decision regret.",
+      "id": "M478",
+      "name": "M-478_posterior_decision_value_results.md",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-478_posterior_decision_value_results.md",
+      "roles": [
+        "results_md"
+      ],
+      "size": 5443,
+      "type": "postmortem_or_decision_artifact"
+    },
+    {
+      "caution": "Case index only; inspect original evidence and distinguish realized outcome from decision regret.",
+      "id": "M482",
+      "name": "M-482_attempt1_failure.md",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-482_attempt1_failure.md",
+      "roles": [
+        "other"
+      ],
+      "size": 985,
+      "type": "postmortem_or_decision_artifact"
+    },
+    {
+      "caution": "Case index only; inspect original evidence and distinguish realized outcome from decision regret.",
+      "id": "M482",
+      "name": "M-482_decision_leverage_attempt2_results.json",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-482_decision_leverage_attempt2_results.json",
+      "roles": [
+        "results_json"
+      ],
+      "size": 30551,
+      "summary_digest": {
+        "audit_sha256": "abfbd1560b7988bda0ae5d6f22fa1dc333fead2daf6eb45a1e2e333ecee21f0a",
+        "eligible_game_groups": 5,
+        "experiment_id": "M-482",
+        "interpretation_limit": "Five fresh game groups; one-reply model-conditional leverage only; no strength claim.",
+        "pilot_racks_per_model": 8,
+        "pilot_runtime_median_ms": 595.3099997714162,
+        "posterior_updated_states": 15,
+        "reference_racks_per_model": 256,
+        "schema_version": 1,
+        "selected_states": 20,
+        "status": "COMPLETE_DEVELOPMENT_SCREEN",
+        "trace_sha256": "50fc8ec2c35f5a79ae1aa86aed001964d1aca95f2b016c207aefbd39e41fb7d8"
+      },
+      "type": "postmortem_or_decision_artifact"
+    },
+    {
+      "caution": "Case index only; inspect original evidence and distinguish realized outcome from decision regret.",
+      "id": "M482",
+      "name": "M-482_decision_leverage_corrected_results.json",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-482_decision_leverage_corrected_results.json",
+      "roles": [
+        "results_json"
+      ],
+      "size": 23543,
+      "summary_digest": {
+        "attempt": 2,
+        "cross_validation": {
+          "folds": {
+            "_len": 5,
+            "_type": "list"
+          },
+          "folds_beating_baseline": 3,
+          "heldout_states": 15,
+          "pilot_rmse": 0.09890083117469685,
+          "predictions": {
+            "_len": 15,
+            "_type": "list"
+          },
+          "rmse_skill": -0.12156693443708666,
+          "spearman_prediction_vs_reference": 0.3509312031717982,
+          "training_mean_rmse": 0.0881809441220154
+        },
+        "eligible_game_groups": 5,
+        "eligible_states": 15,
+        "experiment_id": "M-482",
+        "interpretation_limit": "Five fresh game groups; one-reply model-conditional leverage; no strength claim.",
+        "runtime_median_ms": 595.3099997714162,
+        "runtime_p90_ms": 1996.6661999933422,
+        "schema_version": 1,
+        "source_attempt_sha256": "5036b42c085782b8976963fbfb31164fbba2ad0fd664ce7af23820900f623428",
+        "status": "COMPLETE_CORRECTED_CROSS_VALIDATION",
+        "supersedes": "M-482_decision_leverage_attempt2_results.json cross_validation only"
+      },
+      "type": "postmortem_or_decision_artifact"
+    },
+    {
+      "caution": "Case index only; inspect original evidence and distinguish realized outcome from decision regret.",
+      "id": "M482",
+      "name": "M-482_decision_leverage_pilot_preregistration.md",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-482_decision_leverage_pilot_preregistration.md",
+      "roles": [
+        "preregistration"
+      ],
+      "size": 4318,
+      "type": "postmortem_or_decision_artifact"
+    },
+    {
+      "caution": "Case index only; inspect original evidence and distinguish realized outcome from decision regret.",
+      "id": "M482",
+      "name": "M-482_decision_leverage_results.md",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-482_decision_leverage_results.md",
+      "roles": [
+        "results_md"
+      ],
+      "size": 3962,
+      "type": "postmortem_or_decision_artifact"
+    },
+    {
+      "caution": "Case index only; inspect original evidence and distinguish realized outcome from decision regret.",
+      "id": "M497",
+      "name": "M-497_model_runtime_failure.json",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-497_model_runtime_failure.json",
+      "roles": [
+        "other"
+      ],
+      "size": 504,
+      "summary_digest": {
+        "experiment_id": "M-497",
+        "failure": "Despite setting MACONDO_ONNX_RUNTIME_LIB to the pinned 1.29.1 DLL, helper reports current ORT 1.17.1 and rejects API v29. Retire full seed block.",
+        "games_completed": 0,
+        "next": "Diagnose effective helper config/runtime path using a standalone technical probe before another model panel.",
+        "partial_seed": 20268398,
+        "partial_turns_file": "M-497_default_turns.jsonl",
+        "selfplay_arm_started": false,
+        "status": "RETIRED_INTEGRITY_FAILURE"
+      },
+      "type": "postmortem_or_decision_artifact"
+    },
+    {
+      "caution": "Case index only; inspect original evidence and distinguish realized outcome from decision regret.",
+      "id": "M501",
+      "name": "M-501_seat_swap_diagnostic_failure.md",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-501_seat_swap_diagnostic_failure.md",
+      "roles": [
+        "other"
+      ],
+      "size": 1122,
+      "type": "postmortem_or_decision_artifact"
+    },
+    {
+      "caution": "Case index only; inspect original evidence and distinguish realized outcome from decision regret.",
+      "id": "M502",
+      "name": "M-502_seat_swap_diagnostic_failure.md",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-502_seat_swap_diagnostic_failure.md",
+      "roles": [
+        "other"
+      ],
+      "size": 1159,
+      "type": "postmortem_or_decision_artifact"
+    },
+    {
+      "caution": "Case index only; inspect original evidence and distinguish realized outcome from decision regret.",
+      "id": "M503",
+      "name": "M-503_seat_swap_diagnostic_failure.md",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-503_seat_swap_diagnostic_failure.md",
+      "roles": [
+        "other"
+      ],
+      "size": 1054,
+      "type": "postmortem_or_decision_artifact"
+    },
+    {
+      "caution": "Case index only; inspect original evidence and distinguish realized outcome from decision regret.",
+      "id": "M542",
+      "name": "M-542_failure_record.json",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-542_failure_record.json",
+      "roles": [
+        "other"
+      ],
+      "size": 1041,
+      "summary_digest": {
+        "attempted_seed": 20269698,
+        "collector_error": "Macondo CGP helper exited with Windows status 3221225794 during first game",
+        "completed_games": 0,
+        "experiment_id": "M-542",
+        "freeze_created_before_run": false,
+        "freeze_failure": "freeze generator referenced nonexistent mitsake/scripts/m518_seeded_macondo_helper.py; shell continued into collector despite freeze step failure",
+        "last_turn_index": 6,
+        "panel_json_created": false,
+        "partial_trace_rows": 7,
+        "seed_block": {
+          "_len": 2,
+          "_sample": [
+            20269698,
+            20269702
+          ],
+          "_type": "list"
+        },
+        "status": "ABORTED_PARTIAL_UNFROZEN",
+        "supervisor_created": false
+      },
+      "type": "postmortem_or_decision_artifact"
+    },
+    {
+      "caution": "Case index only; inspect original evidence and distinguish realized outcome from decision regret.",
+      "id": "M542",
+      "name": "M-542_failure_results.md",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-542_failure_results.md",
+      "roles": [
+        "results_md"
+      ],
+      "size": 1229,
+      "type": "postmortem_or_decision_artifact"
+    },
+    {
+      "caution": "Case index only; inspect original evidence and distinguish realized outcome from decision regret.",
+      "id": "M546",
+      "name": "M-546_failure_record.json",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-546_failure_record.json",
+      "roles": [
+        "other"
+      ],
+      "size": 1041,
+      "summary_digest": {
+        "completed_terminal_games_in_trace": 4,
+        "experiment_id": "M-546",
+        "freeze_status": "FROZEN_PRE_COLLECTION",
+        "frozen_hash_mismatches_before_disposition": {
+          "_len": 0,
+          "_sample": [],
+          "_type": "list"
+        },
+        "partial_game_index": 4,
+        "partial_last_turn": 20,
+        "partial_seed": 20269712,
+        "pre_run_freeze_files": 69,
+        "seed_block": {
+          "_len": 2,
+          "_sample": [
+            20269708,
+            20269717
+          ],
+          "_type": "list"
+        },
+        "status": "COLLECTION_GATE_FAILED_BLOCK_RETIRED",
+        "terminal_game_indices": {
+          "_len": 4,
+          "_sample": [
+            0,
+            1,
+            2
+          ],
+          "_type": "list"
+        },
+        "turn_rows": 122
+      },
+      "type": "postmortem_or_decision_artifact"
+    },
+    {
+      "caution": "Case index only; inspect original evidence and distinguish realized outcome from decision regret.",
+      "id": "M546",
+      "name": "M-546_failure_results.md",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-546_failure_results.md",
+      "roles": [
+        "results_md"
+      ],
+      "size": 1035,
+      "type": "postmortem_or_decision_artifact"
+    },
+    {
+      "caution": "Case index only; inspect original evidence and distinguish realized outcome from decision regret.",
+      "id": "M562",
+      "name": "M-562_collection_failure.md",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-562_collection_failure.md",
+      "roles": [
+        "other"
+      ],
+      "size": 1069,
+      "type": "postmortem_or_decision_artifact"
+    },
+    {
+      "caution": "Case index only; inspect original evidence and distinguish realized outcome from decision regret.",
+      "id": "M571",
+      "name": "M-571_collection_failure.md",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-571_collection_failure.md",
+      "roles": [
+        "other"
+      ],
+      "size": 2407,
+      "type": "postmortem_or_decision_artifact"
+    },
+    {
+      "caution": "Case index only; inspect original evidence and distinguish realized outcome from decision regret.",
+      "id": "M571",
+      "name": "M-571_collection_failure_audit.json",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-571_collection_failure_audit.json",
+      "roles": [
+        "audit"
+      ],
+      "size": 3483,
+      "summary_digest": {
+        "complete_games": 6,
+        "experiment_id": "M-571",
+        "last_partial_seed": 20269944,
+        "last_partial_turn_index": 18,
+        "last_recorded_bag_count_after": 0,
+        "partial_games": 1,
+        "pre_run_hashes": 30,
+        "pre_run_hashes_match": 30,
+        "scheduled_games": 40,
+        "status": "INFEASIBLE_MACONDO_PANIC_BELOW_MINIMUM",
+        "turn_rows": 169,
+        "turn_stream_sha256": "87b65f3d4db01254a1d93ef74e969d5f6c048872ff482d4937144a67c1d72750"
+      },
+      "type": "postmortem_or_decision_artifact"
+    },
+    {
+      "caution": "Case index only; inspect original evidence and distinguish realized outcome from decision regret.",
+      "id": "M578",
+      "name": "M-578_fixture_tie_failure_results.md",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-578_fixture_tie_failure_results.md",
+      "roles": [
+        "results_md"
+      ],
+      "size": 914,
+      "type": "postmortem_or_decision_artifact"
+    },
+    {
+      "caution": "Case index only; inspect original evidence and distinguish realized outcome from decision regret.",
+      "id": "M619",
+      "name": "M-619_decision.md",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-619_decision.md",
+      "roles": [
+        "other"
+      ],
+      "size": 463,
+      "type": "postmortem_or_decision_artifact"
+    },
+    {
+      "caution": "Case index only; inspect original evidence and distinguish realized outcome from decision regret.",
+      "id": "M620",
+      "name": "M-620_decision.md",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-620_decision.md",
+      "roles": [
+        "other"
+      ],
+      "size": 662,
+      "type": "postmortem_or_decision_artifact"
+    },
+    {
+      "caution": "Case index only; inspect original evidence and distinguish realized outcome from decision regret.",
+      "id": "M621",
+      "name": "M-621_decision.md",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-621_decision.md",
+      "roles": [
+        "other"
+      ],
+      "size": 752,
+      "type": "postmortem_or_decision_artifact"
+    },
+    {
+      "caution": "Case index only; inspect original evidence and distinguish realized outcome from decision regret.",
+      "id": "M622",
+      "name": "M-622_decision.md",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-622_decision.md",
+      "roles": [
+        "other"
+      ],
+      "size": 1118,
+      "type": "postmortem_or_decision_artifact"
+    },
+    {
+      "caution": "Case index only; inspect original evidence and distinguish realized outcome from decision regret.",
+      "id": "M623",
+      "name": "M-623_decision.md",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-623_decision.md",
+      "roles": [
+        "other"
+      ],
+      "size": 1060,
+      "type": "postmortem_or_decision_artifact"
+    },
+    {
+      "caution": "Case index only; inspect original evidence and distinguish realized outcome from decision regret.",
+      "id": "M624",
+      "name": "M-624_decision.md",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-624_decision.md",
+      "roles": [
+        "other"
+      ],
+      "size": 1034,
+      "type": "postmortem_or_decision_artifact"
+    },
+    {
+      "caution": "Case index only; inspect original evidence and distinguish realized outcome from decision regret.",
+      "id": "M625",
+      "name": "M-625_decision.md",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-625_decision.md",
+      "roles": [
+        "other"
+      ],
+      "size": 924,
+      "type": "postmortem_or_decision_artifact"
+    },
+    {
+      "caution": "Case index only; inspect original evidence and distinguish realized outcome from decision regret.",
+      "id": "M626",
+      "name": "M-626_decision.md",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-626_decision.md",
+      "roles": [
+        "other"
+      ],
+      "size": 1701,
+      "type": "postmortem_or_decision_artifact"
+    },
+    {
+      "caution": "Case index only; inspect original evidence and distinguish realized outcome from decision regret.",
+      "id": "M631",
+      "name": "M-631_confirmation_runtime_failure.md",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-631_confirmation_runtime_failure.md",
+      "roles": [
+        "other"
+      ],
+      "size": 2887,
+      "type": "postmortem_or_decision_artifact"
+    },
+    {
+      "caution": "Case index only; inspect original evidence and distinguish realized outcome from decision regret.",
+      "id": "M642",
+      "name": "M-642_decision.md",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-642_decision.md",
+      "roles": [
+        "other"
+      ],
+      "size": 2120,
+      "type": "postmortem_or_decision_artifact"
+    },
+    {
+      "caution": "Case index only; inspect original evidence and distinguish realized outcome from decision regret.",
+      "id": "M646",
+      "name": "M-646_decision.md",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-646_decision.md",
+      "roles": [
+        "other"
+      ],
+      "size": 1156,
+      "type": "postmortem_or_decision_artifact"
+    },
+    {
+      "caution": "Case index only; inspect original evidence and distinguish realized outcome from decision regret.",
+      "id": "M648",
+      "name": "M-648_decision.md",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-648_decision.md",
+      "roles": [
+        "other"
+      ],
+      "size": 846,
+      "type": "postmortem_or_decision_artifact"
+    },
+    {
+      "caution": "Case index only; inspect original evidence and distinguish realized outcome from decision regret.",
+      "id": "M649",
+      "name": "M-649_decision.md",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-649_decision.md",
+      "roles": [
+        "other"
+      ],
+      "size": 1065,
+      "type": "postmortem_or_decision_artifact"
+    },
+    {
+      "caution": "Case index only; inspect original evidence and distinguish realized outcome from decision regret.",
+      "id": "M650",
+      "name": "M-650_decision.md",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-650_decision.md",
+      "roles": [
+        "other"
+      ],
+      "size": 992,
+      "type": "postmortem_or_decision_artifact"
+    },
+    {
+      "caution": "Case index only; inspect original evidence and distinguish realized outcome from decision regret.",
+      "id": "M650",
+      "name": "M-650_unbatched_runtime_failure.json",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-650_unbatched_runtime_failure.json",
+      "roles": [
+        "other"
+      ],
+      "size": 641,
+      "summary_digest": {
+        "elapsed_seconds": 6.349801000207663,
+        "experiment_id": "M-650-RUNTIME-PREFLIGHT",
+        "gate_passed": false,
+        "scope": "local synthetic reachable NWL23 states; no Macondo labels or strength inference",
+        "seeds": {
+          "_len": 5,
+          "_sample": [
+            65030001,
+            65030002,
+            65030003
+          ],
+          "_type": "list"
+        },
+        "updates": {
+          "_len": 1,
+          "_sample": [
+            {
+              "_len": 10,
+              "_type": "dict"
+            }
+          ],
+          "_type": "list"
+        }
+      },
+      "type": "postmortem_or_decision_artifact"
+    },
+    {
+      "caution": "Case index only; inspect original evidence and distinguish realized outcome from decision regret.",
+      "id": "M651",
+      "name": "M-651_decision.md",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-651_decision.md",
+      "roles": [
+        "other"
+      ],
+      "size": 738,
+      "type": "postmortem_or_decision_artifact"
+    },
+    {
+      "caution": "Case index only; inspect original evidence and distinguish realized outcome from decision regret.",
+      "id": "M655",
+      "name": "M-655_preregistration_amendment_rust_dispatch_failure.md",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-655_preregistration_amendment_rust_dispatch_failure.md",
+      "roles": [
+        "preregistration"
+      ],
+      "size": 3271,
+      "type": "postmortem_or_decision_artifact"
+    },
+    {
+      "caution": "Case index only; inspect original evidence and distinguish realized outcome from decision regret.",
+      "id": "M657",
+      "name": "M-657_collection_runner_failure_disposition.md",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-657_collection_runner_failure_disposition.md",
+      "roles": [
+        "disposition"
+      ],
+      "size": 4286,
+      "type": "postmortem_or_decision_artifact"
+    },
+    {
+      "caution": "Case index only; inspect original evidence and distinguish realized outcome from decision regret.",
+      "id": "M662",
+      "name": "M-662_decision.md",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-662_decision.md",
+      "roles": [
+        "other"
+      ],
+      "size": 775,
+      "type": "postmortem_or_decision_artifact"
+    },
+    {
+      "caution": "Case index only; inspect original evidence and distinguish realized outcome from decision regret.",
+      "id": "M663",
+      "name": "M-663_decision.md",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-663_decision.md",
+      "roles": [
+        "other"
+      ],
+      "size": 851,
+      "type": "postmortem_or_decision_artifact"
+    },
+    {
+      "caution": "Case index only; inspect original evidence and distinguish realized outcome from decision regret.",
+      "id": "M663",
+      "name": "M-663_decision_freeze.json",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-663_decision_freeze.json",
+      "roles": [
+        "freeze"
+      ],
+      "size": 299,
+      "summary_digest": {
+        "experiment": "M663",
+        "game_count": 32,
+        "source_freeze_sha256": "87f2d6fd23f997d6eef411776ca3ec864c8b2495a8c2150be39a282dd90acc1d",
+        "status": "HELDOUT_SEALED_UNTIL_DECISION_HASHED",
+        "training_decisions_sha256": "1dc50b8818e11b04627f945c8993efa9da8206276967274b8ad0eccbd732c731"
+      },
+      "type": "postmortem_or_decision_artifact"
+    },
+    {
+      "caution": "Case index only; inspect original evidence and distinguish realized outcome from decision regret.",
+      "id": "M663",
+      "name": "M-663_training_decisions.json",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-663_training_decisions.json",
+      "roles": [
+        "other"
+      ],
+      "size": 70742,
+      "summary_digest": {
+        "elapsed_seconds": 48.57122529996559,
+        "experiment": "M663",
+        "freeze_sha256": "87f2d6fd23f997d6eef411776ca3ec864c8b2495a8c2150be39a282dd90acc1d",
+        "heldout_values_read": false,
+        "rows": {
+          "_omitted": "32 items"
+        },
+        "stage": "TRAINING_CHOICES_FROZEN"
+      },
+      "type": "postmortem_or_decision_artifact"
+    },
+    {
+      "caution": "Case index only; inspect original evidence and distinguish realized outcome from decision regret.",
+      "id": "M664",
+      "name": "M-664_data/validation.failure.json",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-664_data/validation.failure.json",
+      "roles": [
+        "other"
+      ],
+      "size": 252,
+      "summary_digest": {
+        "error": "unrecognized macondo play: '(exch IIOOOU)'",
+        "error_type": "IllegalMove",
+        "experiment_id": "M-664",
+        "fresh_seed_block_retired": true,
+        "labels_may_have_been_accessed": true,
+        "split": "validation",
+        "status": "FAILED"
+      },
+      "type": "postmortem_or_decision_artifact"
+    },
+    {
+      "caution": "Case index only; inspect original evidence and distinguish realized outcome from decision regret.",
+      "id": "M693",
+      "name": "M-693_preflight_failure.json",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-693_preflight_failure.json",
+      "roles": [
+        "preflight"
+      ],
+      "size": 1426,
+      "summary_digest": {
+        "artifact_sha256": "b403c6edbce3f4427ebb8d4977bad2c0ad5b96fd35119040a2397eac9f44575e",
+        "corrected_fixture_root_sha256": "9749b4869447bb96d470219ccbb4f5c16ba0b11de571b0b3392c450c18c7194d",
+        "disposition": "Stop; do not rerun fixture, alter cap, select replacement fixture, or reserve source frame.",
+        "exact_elapsed_ms": 1359.5564002171159,
+        "exact_limit_ms": 1200.0,
+        "experiment": "M693",
+        "first_exact_request": "RETURNED_OVER_LIMIT",
+        "five_request_gate": "NOT_REACHED",
+        "fixture_attempts": 1,
+        "fixture_seed": 6930001,
+        "hidden_field_gate": "NOT_REACHED",
+        "initial_fixture_rejected_as_interface_invalid": true
+      },
+      "type": "postmortem_or_decision_artifact"
+    },
+    {
+      "caution": "Case index only; inspect original evidence and distinguish realized outcome from decision regret.",
+      "id": "M694",
+      "name": "M-694_public_mcts_heldout_decision_value_preregistration.md",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-694_public_mcts_heldout_decision_value_preregistration.md",
+      "roles": [
+        "preregistration"
+      ],
+      "size": 11789,
+      "type": "postmortem_or_decision_artifact"
+    },
+    {
+      "caution": "Case index only; inspect original evidence and distinguish realized outcome from decision regret.",
+      "id": "M697",
+      "name": "M-697_attempt0_collection_failure.md",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-697_attempt0_collection_failure.md",
+      "roles": [
+        "other"
+      ],
+      "size": 1472,
+      "type": "postmortem_or_decision_artifact"
+    },
+    {
+      "caution": "Case index only; inspect original evidence and distinguish realized outcome from decision regret.",
+      "id": "M697",
+      "name": "M-697_retry1_runtime_failure.md",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-697_retry1_runtime_failure.md",
+      "roles": [
+        "other"
+      ],
+      "size": 1533,
+      "type": "postmortem_or_decision_artifact"
+    },
+    {
+      "caution": "Case index only; inspect original evidence and distinguish realized outcome from decision regret.",
+      "id": "M697",
+      "name": "M-697_retry2_runtime_failure.md",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-697_retry2_runtime_failure.md",
+      "roles": [
+        "other"
+      ],
+      "size": 1340,
+      "type": "postmortem_or_decision_artifact"
+    },
+    {
+      "caution": "Case index only; inspect original evidence and distinguish realized outcome from decision regret.",
+      "id": "M697",
+      "name": "M-697_retry3_runtime_failure.md",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-697_retry3_runtime_failure.md",
+      "roles": [
+        "other"
+      ],
+      "size": 1283,
+      "type": "postmortem_or_decision_artifact"
+    },
+    {
+      "caution": "Case index only; inspect original evidence and distinguish realized outcome from decision regret.",
+      "id": "M715",
+      "name": "M-715_protocol_failure.json",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-715_protocol_failure.json",
+      "roles": [
+        "other"
+      ],
+      "size": 1389,
+      "summary_digest": {
+        "completed_result_rows_persisted": 0,
+        "experiment": "M715",
+        "first_root_source_seed": 7150201,
+        "first_root_turn_index": 14,
+        "implementation_freeze_sha256": "1143be51aa4d4533b6ee110f6d50a895c1382bbc523816c87d6e408c6c48ce41",
+        "native_calls_attempted": 1536,
+        "primary_family": "Data, opponent characterization, or empirical behavioral models",
+        "scoring_attempted_roots": 1,
+        "source_games_used": 23,
+        "status": "STOPPED_AT_RESULT_SERIALIZATION_FAILURE",
+        "target_cohort_roots": 20,
+        "target_cohort_sha256": "2c4dfacd625c811683ca689ea030bc03d34c828d79e51107d0f95b1daa2a0a6c"
+      },
+      "type": "postmortem_or_decision_artifact"
+    },
+    {
+      "caution": "Case index only; inspect original evidence and distinguish realized outcome from decision regret.",
+      "id": "M715",
+      "name": "M-715_tier1_validation_attempt2_failure.json",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-715_tier1_validation_attempt2_failure.json",
+      "roles": [
+        "other"
+      ],
+      "size": 637,
+      "summary_digest": {
+        "amendment": "M-715_preseed_eligibility_amendment_01.md",
+        "artifact_sha256": "fcbb2cb248ccaad8de1549c19ad726c5378703382f842c244ba85b87ff2dae9f",
+        "attempt": 2,
+        "exit_code": 1,
+        "experiment": "M715",
+        "failure": "No SearchAgent root met legal_count 12-40 across 20 deterministic fixtures; no timing row or source cohort was produced.",
+        "heldout_model_values_computed": false,
+        "registered_criteria_amended": true,
+        "reserved_seed_invocations": 0,
+        "source_sha256": "ceb43e19eb83e617dbe28ff46b577b47d7967fb4131356a789a5f7e7b4098566",
+        "stage": "preseed_seed_free_eligibility_preflight",
+        "status": "FAIL"
+      },
+      "type": "postmortem_or_decision_artifact"
+    },
+    {
+      "caution": "Case index only; inspect original evidence and distinguish realized outcome from decision regret.",
+      "id": "M722",
+      "name": "M-722_protocol_failure.json",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-722_protocol_failure.json",
+      "roles": [
+        "other"
+      ],
+      "size": 1045,
+      "summary_digest": {
+        "cohort_sha256": "848230d42d0b31abd139ee4325674e522fc0024f24c21bfa8c8913feb3360d0e",
+        "exception": "ValueError: M722 Python/native legal list, order, or top-12 parity failed",
+        "experiment": "M722",
+        "first_root_legal_count": 138,
+        "first_root_source_seed": 7220201,
+        "first_root_turn": 14,
+        "implementation_freeze_sha256": "26a19a620028fd6f9d5100db2a0d2f2598c04bbebbddcaa774296737554140cd",
+        "native_depth2_value_calls": 0,
+        "result_rows_persisted": 0,
+        "seed_reservation_sha256": "8d4d19140e93b843b840ceebc9a0dacded13c929dcf101adc76f6d40c9e24265",
+        "stage": "pre-value-call full legal/move-order/top-12 parity check",
+        "status": "FAIL_STOP_INTEGRITY"
+      },
+      "type": "postmortem_or_decision_artifact"
+    },
+    {
+      "caution": "Case index only; inspect original evidence and distinguish realized outcome from decision regret.",
+      "id": "M724",
+      "name": "M-724_runtime_failure_detail_attempt02.json",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-724_runtime_failure_detail_attempt02.json",
+      "roles": [
+        "other"
+      ],
+      "size": 571,
+      "summary_digest": {
+        "attempt": 2,
+        "experiment": "M724",
+        "failed_condition": "top12_size_is_12",
+        "fixture_frame": {
+          "_len": 2,
+          "_sample": [
+            7240101,
+            7240120
+          ],
+          "_type": "list"
+        },
+        "native_value_calls": 0,
+        "python_native_legal_sets_equal": true,
+        "required_action_count": 12,
+        "rust_top12_all_legal": true,
+        "rust_top12_returned_action_count": 11,
+        "rust_top12_unique": true,
+        "status": "FAIL_STOP_PRE_VALUE_INTEGRITY",
+        "target_seed_reservation_created": false
+      },
+      "type": "postmortem_or_decision_artifact"
+    },
+    {
+      "caution": "Case index only; inspect original evidence and distinguish realized outcome from decision regret.",
+      "id": "M728",
+      "name": "M-728_failure_diagnostics_repair.md",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-728_failure_diagnostics_repair.md",
+      "roles": [
+        "other"
+      ],
+      "size": 2323,
+      "type": "postmortem_or_decision_artifact"
+    },
+    {
+      "caution": "Case index only; inspect original evidence and distinguish realized outcome from decision regret.",
+      "id": "M728",
+      "name": "M-728_failure_repair_freeze.json",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-728_failure_repair_freeze.json",
+      "roles": [
+        "freeze"
+      ],
+      "size": 1341,
+      "summary_digest": {
+        "experiment": "M728-REPAIR",
+        "files": {
+          "_len": 5,
+          "_sample": [
+            {
+              "_len": 3,
+              "_type": "dict"
+            },
+            {
+              "_len": 3,
+              "_type": "dict"
+            },
+            {
+              "_len": 3,
+              "_type": "dict"
+            }
+          ],
+          "_type": "list"
+        },
+        "freeze_sha256": "61b7cc3fdd624675c10fd92be15996f30aeddb1514bea53924a3b17ac245cee6",
+        "scope": "diagnostics and fake-child supervision only; no gameplay or seed data",
+        "status": "FROZEN_INFRASTRUCTURE_PROTOTYPE",
+        "verification": {
+          "passed": 22,
+          "py_compile": "passed",
+          "pytest": "tests/test_research_supervisor.py tests/test_macondo_cgp_bot.py -q"
+        }
+      },
+      "type": "postmortem_or_decision_artifact"
+    },
+    {
+      "caution": "Case index only; inspect original evidence and distinguish realized outcome from decision regret.",
+      "id": "M728",
+      "name": "M-728_failure_repair_freeze_amendment01.json",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-728_failure_repair_freeze_amendment01.json",
+      "roles": [
+        "freeze"
+      ],
+      "size": 1535,
+      "summary_digest": {
+        "amendment_sha256": "ed1657b512291e1fcfa86b13fcf50f1f8f91b1b509558a1552f09d1f124f1688",
+        "experiment": "M728-REPAIR-AMENDMENT-01",
+        "files": {
+          "_len": 2,
+          "_sample": [
+            {
+              "_len": 3,
+              "_type": "dict"
+            },
+            {
+              "_len": 3,
+              "_type": "dict"
+            }
+          ],
+          "_type": "list"
+        },
+        "finding": "The original liveness probe used os.kill(pid, 0) on Windows; this interrupted pytest with KeyboardInterrupt during process cleanup. Replaced it with OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION) and GetExitCodeProcess, treating access denied as conservativ...",
+        "scope": "Windows worker PID liveness only; no gameplay, seed, or Macondo target data",
+        "status": "FROZEN_INFRASTRUCTURE_CORRECTION",
+        "supersedes_freeze_sha256": "61b7cc3fdd624675c10fd92be15996f30aeddb1514bea53924a3b17ac245cee6",
+        "verification": {
+          "cli_help": "EX043 panel and research panel runner help returned exit 0",
+          "py_compile": "passed for supervisor, runner, M729 scripts",
+          "pytest_command": "python -m pytest tests/test_m729_collection.py tests/test_research_supervisor.py tests/test_macondo_cgp_bot.py tests/test_m706_profile_reply.py -q",
+          "pytest_result": "40 passed; exit 0",
+          "target_data": "none; local fake child and unit tests only"
+        }
+      },
+      "type": "postmortem_or_decision_artifact"
+    },
+    {
+      "caution": "Case index only; inspect original evidence and distinguish realized outcome from decision regret.",
+      "id": "M728",
+      "name": "M-728_failure_repair_freeze_amendment02.json",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-728_failure_repair_freeze_amendment02.json",
+      "roles": [
+        "freeze"
+      ],
+      "size": 2007,
+      "summary_digest": {
+        "amendment_sha256": "793476162e742159e27399f9b0ff350504e20ab50c2f3476f7e44849edcfe351",
+        "experiment": "M728-REPAIR-AMENDMENT-02",
+        "files": {
+          "_len": 5,
+          "_sample": [
+            {
+              "_len": 3,
+              "_type": "dict"
+            },
+            {
+              "_len": 3,
+              "_type": "dict"
+            },
+            {
+              "_len": 3,
+              "_type": "dict"
+            }
+          ],
+          "_type": "list"
+        },
+        "limitations": "read_json_shared requests Win32 share flags but empirically does not make concurrent replacement safe in this environment. Do not use it to poll an active manifest. No M729 result, seed, or panel artifact was changed.",
+        "parent_repair_amendment_sha256": "ed1657b512291e1fcfa86b13fcf50f1f8f91b1b509558a1552f09d1f124f1688",
+        "scope": "Reusable research-state IO prototype after M729 collection abort; does not amend or restart M729.",
+        "status": "FROZEN_RESEARCH_FILE_IO_PROTOTYPE",
+        "verification": {
+          "live_reader_probe": "no reader 0/1775; restrictive 773/1673; delete-sharing 904/1643; concurrent readers can block replace; no reader mode is claimed safe",
+          "py_compile": "passed",
+          "pytest": "tests/test_research_fileio.py tests/test_research_supervisor.py -q: 10 passed, exit 0",
+          "replacement_fault_injection": "transient and persistent PermissionError bounded retry tests passed"
+        }
+      },
+      "type": "postmortem_or_decision_artifact"
+    },
+    {
+      "caution": "Case index only; inspect original evidence and distinguish realized outcome from decision regret.",
+      "id": "M743",
+      "name": "M-743_collection_failure.json",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-743_collection_failure.json",
+      "roles": [
+        "other"
+      ],
+      "size": 1948,
+      "summary_digest": {
+        "classification": "infrastructure failure; calibration hypothesis untested",
+        "completed_games": 54,
+        "completed_seed_clusters": 27,
+        "dataset_or_model_created": false,
+        "experiment_id": "M-743",
+        "freeze_sha256": "bba7fe48e5b19cc4a6dd1323817cd7689f45fd71cfa51b17ad7536c6479c06fa",
+        "panel_json_written": false,
+        "partial_game": {
+          "game_index": 54,
+          "game_over": false,
+          "seed": 20297107,
+          "turn_rows": 23
+        },
+        "registered_games": 200,
+        "registered_seed_range_inclusive": {
+          "_len": 2,
+          "_sample": [
+            20297080,
+            20297179
+          ],
+          "_type": "list"
+        },
+        "status": "COLLECTION_FAILED_BLOCK_RETIRED",
+        "turn_rows": 1301
+      },
+      "type": "postmortem_or_decision_artifact"
+    },
+    {
+      "caution": "Case index only; inspect original evidence and distinguish realized outcome from decision regret.",
+      "id": "M745",
+      "name": "M-745_tier1_failure.json",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-745_tier1_failure.json",
+      "roles": [
+        "other"
+      ],
+      "size": 1384,
+      "summary_digest": {
+        "case_60": {
+          "absolute_error": 2.0,
+          "baseline_value": -3.0,
+          "failure": "restricted double-oracle value differs from full sequence-form value",
+          "index": 60,
+          "stratum": "dense_noisy",
+          "treatment_value": -1.0
+        },
+        "execution": "Focused Tier-1 correctness tests ran on the registered generated fixture indices 0, 59, 60, 119 in sequence. Indices 0, 59, and 119 passed; index 60 failed exact value parity. Pytest continued to the remaining selected test and the invalid-information fixtu...",
+        "experiment_id": "M-745",
+        "implementation_freeze": "M-745_implementation_freeze.json",
+        "interpretation": "The implemented M745 solver failed its correctness gate. This rejects this implementation as registered; it does not establish that the general double-oracle family is false. No Scrabble or Macondo data, strength outcome, or production change.",
+        "next_fresh_macondo_seed": 20297180,
+        "preregistration": "M-745_restricted_sequence_double_oracle_preregistration.md",
+        "registered_cases_retired": "all 0-119; no per-case replacement allowed",
+        "seed_policy": "Synthetic suite seed 74501 retired; no rerun or repair on this suite.",
+        "status": "FAIL_CORRECTNESS_GATE",
+        "unused_after_failure": "All cases except indices 0, 59, 60, and 119 were not executed; the invalid-information partition test also passed"
+      },
+      "type": "postmortem_or_decision_artifact"
+    },
+    {
+      "caution": "Case index only; inspect original evidence and distinguish realized outcome from decision regret.",
+      "id": "M829",
+      "name": "M-829_failure.json",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-829_failure.json",
+      "roles": [
+        "other"
+      ],
+      "size": 541,
+      "summary_digest": {
+        "captured_roots": 6,
+        "error": "M736 parity helper returned a truncated 12-action support while the registered full equity_score_union support contained 15 actions.",
+        "experiment": "M829",
+        "interpretation": "Infrastructure/harness failure; Pareto support hypothesis untested.",
+        "macondo_calls": 0,
+        "native_depth2_evaluations": 0,
+        "rack_worlds_sampled": 0,
+        "seed_frame_retired": {
+          "_len": 2,
+          "_sample": [
+            8290101,
+            8290200
+          ],
+          "_type": "list"
+        },
+        "stage": "first-root-support-integrity-check",
+        "status": "STOPPED_BEFORE_OUTCOME_EVALUATION"
+      },
+      "type": "postmortem_or_decision_artifact"
+    },
+    {
+      "caution": "Case index only; inspect original evidence and distinguish realized outcome from decision regret.",
+      "id": "M839",
+      "name": "M-839_scrabble_second_decision_preregistration.md",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-839_scrabble_second_decision_preregistration.md",
+      "roles": [
+        "preregistration"
+      ],
+      "size": 6554,
+      "type": "postmortem_or_decision_artifact"
+    },
+    {
+      "caution": "Case index only; inspect original evidence and distinguish realized outcome from decision regret.",
+      "id": "M843",
+      "name": "M-843_decision_value_of_information_preregistration.md",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-843_decision_value_of_information_preregistration.md",
+      "roles": [
+        "preregistration"
+      ],
+      "size": 4800,
+      "type": "postmortem_or_decision_artifact"
+    },
+    {
+      "caution": "Case index only; inspect original evidence and distinguish realized outcome from decision regret.",
+      "id": "M941",
+      "name": "M-941/integrity_failure.json",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-941/integrity_failure.json",
+      "roles": [
+        "other"
+      ],
+      "size": 19266,
+      "summary_digest": {
+        "experiment_id": "M-941",
+        "integrity_counts": {
+          "candidate_rows": 27579,
+          "nonoutplay_rows": 27426,
+          "nonoutplay_unchanged_rows": 27426,
+          "outplay_exact_adjustment_rows": 0,
+          "outplay_rows": 153,
+          "state_count": 29
+        },
+        "issues": {
+          "_len": 153,
+          "_sample": [
+            "00ae1d7f88a38ebf2ba45c3b67ee5bf9f4063d7468408bf24e1f1297b353bf80: outplay value adjustment mismatch at candidate 0",
+            "00ae1d7f88a38ebf2ba45c3b67ee5bf9f4063d7468408bf24e1f1297b353bf80: outplay value adjustment mismatch at candidate 1",
+            "00ae1d7f88a38ebf2ba45c3b67ee5bf9f4063d7468408bf24e1f1297b353bf80: outplay value adjustment mismatch at candidate 3"
+          ],
+          "_type": "list"
+        },
+        "outcome_comparison_performed": false,
+        "status": "INTEGRITY_STOP"
+      },
+      "type": "postmortem_or_decision_artifact"
+    },
+    {
+      "caution": "Case index only; inspect original evidence and distinguish realized outcome from decision regret.",
+      "id": "M963",
+      "name": "M-963_depth1_total_decision_deadline_macondo_preregistration.md",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-963_depth1_total_decision_deadline_macondo_preregistration.md",
+      "roles": [
+        "preregistration"
+      ],
+      "size": 23563,
+      "type": "postmortem_or_decision_artifact"
+    },
+    {
+      "caution": "Case index only; inspect original evidence and distinguish realized outcome from decision regret.",
+      "id": "M975",
+      "name": "M-975_python_decision_rack_sampling_preregistration.md",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-975_python_decision_rack_sampling_preregistration.md",
+      "roles": [
+        "preregistration"
+      ],
+      "size": 6311,
+      "type": "postmortem_or_decision_artifact"
+    },
+    {
+      "caution": "Case index only; inspect original evidence and distinguish realized outcome from decision regret.",
+      "id": "M977",
+      "name": "M-977_native_draw_order_decision_profile_preregistration.md",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-977_native_draw_order_decision_profile_preregistration.md",
+      "roles": [
+        "preregistration"
+      ],
+      "size": 3949,
+      "type": "postmortem_or_decision_artifact"
+    },
+    {
+      "caution": "Case index only; inspect original evidence and distinguish realized outcome from decision regret.",
+      "id": "M978",
+      "name": "M-978_native_draw_order_decision_profile_preregistration.md",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-978_native_draw_order_decision_profile_preregistration.md",
+      "roles": [
+        "preregistration"
+      ],
+      "size": 4838,
+      "type": "postmortem_or_decision_artifact"
+    },
+    {
+      "caution": "Case index only; inspect original evidence and distinguish realized outcome from decision regret.",
+      "id": "M1066",
+      "name": "M-1066_budget96_loss_control_decision_reference_freeze.json",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-1066_budget96_loss_control_decision_reference_freeze.json",
+      "roles": [
+        "freeze"
+      ],
+      "size": 1301,
+      "summary_digest": {
+        "bootstrap_replicates": 10000,
+        "bootstrap_seeds": {
+          "_len": 7,
+          "_sample": [
+            10660071,
+            10660072,
+            10660073
+          ],
+          "_type": "list"
+        },
+        "candidate_manifest_sha256": "c0cec8a7c675c14838c194b8166abe1459adb7f9efa316b04e73838f8e7e384d",
+        "candidate_rule": "actually admitted 12-root budget96 set + archived action + best legal equity and immediate-score actions outside admitted set",
+        "cohort": "M-1063_budget96_clock_replay_freeze.json",
+        "cohort_sha256": "ad29a956a110b92b3ef8f161ece8173ad9dff9aebd2a16c5477ea4d1a6152b40",
+        "experiment_id": "M1066",
+        "position_count": 7,
+        "reference": "full depth2 max-score continuation on matched opponent racks and paired bag RNG",
+        "source_hashes": {
+          "mitsake/scrabble_engine/agents.py": "80cf8fbbb04e319b29f257168e905df8e9785de0b4edd0c031f4abe0194fc76f",
+          "mitsake/scrabble_engine/search_sampling.py": "f7ffbab6941556a77362eec9f2e88a4c48ef8242bfcfe31a7ce0400eba30bb13",
+          "mitsake/scrabble_engine/search_stats.py": "33dda63f9b4029733d88a7ac4161df6f59b0dd6621b064278eefca366125207e",
+          "mitsake/scrabble_native/src/search.rs": "8ab79f1fcdc1ef70e2ed929c90fb554d6d3f7dd704c47deff48475652d930489"
+        },
+        "status": "CANDIDATE_ACTIONS_FROZEN_BEFORE_WORLD_EVALUATION",
+        "worlds_per_position": 32
+      },
+      "type": "postmortem_or_decision_artifact"
+    },
+    {
+      "caution": "Case index only; inspect original evidence and distinguish realized outcome from decision regret.",
+      "id": "M1066",
+      "name": "M-1066_budget96_loss_control_decision_reference_preregistration.md",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M-1066_budget96_loss_control_decision_reference_preregistration.md",
+      "roles": [
+        "preregistration"
+      ],
+      "size": 2121,
+      "type": "postmortem_or_decision_artifact"
+    },
+    {
+      "caution": "Case index only; inspect original evidence and distinguish realized outcome from decision regret.",
+      "id": "M1076",
+      "name": "M1076_loss_reference.json",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M1076_loss_reference.json",
+      "roles": [
+        "other"
+      ],
+      "size": 75311,
+      "summary_digest": {
+        "candidate_clock_losses": {
+          "_len": 0,
+          "_sample": [],
+          "_type": "list"
+        },
+        "candidate_nonforfeit_losses_selected": {
+          "_len": 5,
+          "_sample": [
+            {
+              "_len": 4,
+              "_type": "dict"
+            },
+            {
+              "_len": 4,
+              "_type": "dict"
+            },
+            {
+              "_len": 4,
+              "_type": "dict"
+            }
+          ],
+          "_type": "list"
+        },
+        "candidate_wd_control": {
+          "game_index": 1,
+          "result": "W",
+          "seed": 20301624,
+          "spread_for_strength": 48
+        },
+        "experiment_id": "M1076",
+        "high_confidence_actionable_mechanism": {
+          "_len": 0,
+          "_sample": [],
+          "_type": "list"
+        },
+        "limitations": {
+          "_len": 3,
+          "_sample": [
+            "The fixed legal-state depth-two reference is a local diagnostic continuation, not a calibrated full-game win-probability oracle.",
+            "Loss-game sampling is preregistered for mechanism discovery, not an unbiased regret estimate across all positions.",
+            "No source change or default promotion is supported by this artifact alone."
+          ],
+          "_type": "list"
+        },
+        "mechanism_cluster_counts": {
+          "admitted_root_misranking": 1
+        },
+        "no_outcome_driven_panel_stopping": true,
+        "positions": {
+          "_len": 6,
+          "_sample": [
+            {
+              "_len": 17,
+              "_type": "dict"
+            },
+            {
+              "_len": 17,
+              "_type": "dict"
+            },
+            {
+              "_len": 17,
+              "_type": "dict"
+            }
+          ],
+          "_type": "list"
+        },
+        "status": "ANALYZED_PREREGISTERED_PUBLIC_VIEW_LOSSES"
+      },
+      "type": "postmortem_or_decision_artifact"
+    },
+    {
+      "caution": "Case index only; inspect original evidence and distinguish realized outcome from decision regret.",
+      "id": "M1095",
+      "name": "M1095_m1094_loss_reference_closeout.md",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M1095_m1094_loss_reference_closeout.md",
+      "roles": [
+        "closeout"
+      ],
+      "size": 1912,
+      "type": "postmortem_or_decision_artifact"
+    },
+    {
+      "caution": "Case index only; inspect original evidence and distinguish realized outcome from decision regret.",
+      "id": "M1095",
+      "name": "M1095_toronto_loss_reference_preregistration.md",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M1095_toronto_loss_reference_preregistration.md",
+      "roles": [
+        "preregistration"
+      ],
+      "size": 3218,
+      "type": "postmortem_or_decision_artifact"
+    },
+    {
+      "caution": "Case index only; inspect original evidence and distinguish realized outcome from decision regret.",
+      "id": "M1099",
+      "name": "M1099_loss_phase_profile.json",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M1099_loss_phase_profile.json",
+      "roles": [
+        "other"
+      ],
+      "size": 3395,
+      "summary_digest": {
+        "analysis_status": "EXPLORATORY_AFTER_ALL_INTEGRITY_PASSED",
+        "charged_total_ms": {
+          "champion": 39300.16420199536,
+          "macondo": 1510826.7292007804
+        },
+        "checks": {
+          "40_games": true,
+          "all_game_integrity_pass": true,
+          "no_hidden_state": true
+        },
+        "cluster_bootstrap_95_ci": {
+          "_len": 2,
+          "_sample": [
+            0.325,
+            0.625
+          ],
+          "_type": "list"
+        },
+        "experiment_id": "M1099",
+        "forfeits": 0,
+        "interpretation": "Losses usually entered deficit in early play; score balance also worsened in midgame. This is phase localization only, not action regret or causal attribution. Opponent consumed substantially more clock than champion despite equal 60s cumulative caps.",
+        "loss_first_score_deficit_phase_games": {
+          "early": 19,
+          "empty_bag": 1,
+          "mid": 1
+        },
+        "macondo_phase_policy_counts_by_result": {
+          "L": {
+            "_len": 5,
+            "_type": "dict"
+          },
+          "W": {
+            "_len": 5,
+            "_type": "dict"
+          }
+        },
+        "match_point_rate": 0.475,
+        "phase_definition": "bag_count_before >45 early; 16..45 mid; 1..15 late; 0 empty bag",
+        "result": {
+          "D": 0,
+          "L": 21,
+          "W": 19
+        }
+      },
+      "type": "postmortem_or_decision_artifact"
+    },
+    {
+      "caution": "Case index only; inspect original evidence and distinguish realized outcome from decision regret.",
+      "id": "M1100",
+      "name": "M1100_early_depth4_decision_reference_closeout.md",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M1100_early_depth4_decision_reference_closeout.md",
+      "roles": [
+        "closeout"
+      ],
+      "size": 2510,
+      "type": "postmortem_or_decision_artifact"
+    },
+    {
+      "caution": "Case index only; inspect original evidence and distinguish realized outcome from decision regret.",
+      "id": "M1100",
+      "name": "M1100_early_depth4_decision_reference_preregistration.md",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M1100_early_depth4_decision_reference_preregistration.md",
+      "roles": [
+        "preregistration"
+      ],
+      "size": 5403,
+      "type": "postmortem_or_decision_artifact"
+    },
+    {
+      "caution": "Case index only; inspect original evidence and distinguish realized outcome from decision regret.",
+      "id": "M1100",
+      "name": "M1100_positions_frozen_pre_native_init_failure.json",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M1100_positions_frozen_pre_native_init_failure.json",
+      "roles": [
+        "other"
+      ],
+      "size": 116211,
+      "summary_digest": {
+        "checks": {
+          "18_distinct_clusters": true,
+          "M1099_integrity_pass": true,
+          "all_public_view_keys_actor_only": true,
+          "historical_actions_applied_in_integrity_passed_games": true,
+          "loss_control_split_frozen": true,
+          "no_hypothetical_worlds_sampled_yet": true,
+          "public_unseen_conservation": true
+        },
+        "experiment_id": "M1100",
+        "late_parity_fixture": {
+          "public_view": {
+            "_len": 9,
+            "_type": "dict"
+          },
+          "recorded_action": "A13 BOO 21",
+          "source_bag_count": 38,
+          "source_cluster_seed": 20301846,
+          "source_event_sha256": "d23a62149a358712cdc51527b8dc091f26192025a03906ce6dd7810c01b3530e",
+          "source_game_index": 1,
+          "source_search_seat": 1,
+          "source_turn_index": 11
+        },
+        "positions": {
+          "_len": 18,
+          "_sample": [
+            {
+              "_len": 14,
+              "_type": "dict"
+            },
+            {
+              "_len": 14,
+              "_type": "dict"
+            },
+            {
+              "_len": 14,
+              "_type": "dict"
+            }
+          ],
+          "_type": "list"
+        },
+        "preregistration_sha256": "3bce924a2090c528dffd2ea75a006f4801ad07a2f213e786bbdbd4b8cff0aa95",
+        "selector_sha256": "719d00e02dd3feefe853d7a8e4b06beeaddb2bb0cc9a58ee38170ddb25d2fff5",
+        "source_experiment": "M1099",
+        "source_summary_sha256": "a340b6913c8a55171b80f767bdde6209f66403cb799b6071435d1ddabcc9d6bc",
+        "source_turn_trace_sha256": "fa296ef609bfabb1f5f5002450e2030a756ac538fbef2af4607bede0811655fa",
+        "status": "PUBLIC_VIEWS_FROZEN_BEFORE_WORLD_SAMPLING",
+        "world_seed_base": 110000001
+      },
+      "type": "postmortem_or_decision_artifact"
+    },
+    {
+      "caution": "Case index only; inspect original evidence and distinguish realized outcome from decision regret.",
+      "id": "M1100",
+      "name": "M1100_preflight_pre_native_init_failure.json",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M1100_preflight_pre_native_init_failure.json",
+      "roles": [
+        "preflight"
+      ],
+      "size": 953,
+      "summary_digest": {
+        "checks": {
+          "18_positions": true,
+          "all_recorded_actions_legal": true,
+          "early_depth4_activation_and_legal_fallback": true,
+          "late_behavior_direct_parity": true,
+          "matrix_shape_and_finite_values": true,
+          "rollout_depth4_batch_api": true,
+          "unique_source_clusters": true,
+          "world_multisets_conserve_unseen": true
+        },
+        "early_four_ply_completed_trials": 24,
+        "early_zero_cap_fallback_trials": 24,
+        "experiment_id": "M1100",
+        "late_parity_source": {
+          "source_bag_count": 38,
+          "source_cluster_seed": 20301846,
+          "source_game_index": 1,
+          "source_turn_index": 11
+        },
+        "native_extension_sha256": "b9fe3702d508f4551ff983392c5d74e5e56395e80146a298f8a1a149d9f2038b",
+        "probe_position_id": "M1100-L01",
+        "probe_roots": 8,
+        "seedless_only": true,
+        "source_freeze_sha256": "9ec22ed20ef14cc58de5b9db197b6fb73dc62435b97601619dde910a55df8b01",
+        "status": "PASS",
+        "worlds_evaluated": 2
+      },
+      "type": "postmortem_or_decision_artifact"
+    },
+    {
+      "caution": "Case index only; inspect original evidence and distinguish realized outcome from decision regret.",
+      "id": "M1100",
+      "name": "M1100_reference_integrity_stop_pre_native_init_failure.json",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M1100_reference_integrity_stop_pre_native_init_failure.json",
+      "roles": [
+        "closeout"
+      ],
+      "size": 169,
+      "summary_digest": {
+        "error": "call init_trie first",
+        "error_type": "ValueError",
+        "experiment_id": "M1100",
+        "positions_durable": 0,
+        "status": "INTEGRITY_STOP_NO_SCREEN"
+      },
+      "type": "postmortem_or_decision_artifact"
+    },
+    {
+      "caution": "Case index only; inspect original evidence and distinguish realized outcome from decision regret.",
+      "id": "M1100",
+      "name": "M1100_source_freeze_pre_native_init_failure.json",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M1100_source_freeze_pre_native_init_failure.json",
+      "roles": [
+        "freeze"
+      ],
+      "size": 3365,
+      "summary_digest": {
+        "candidates_max": 12,
+        "experiment_id": "M1100",
+        "files": {
+          "ai-vault-scrabble/AI_Vault/experiments/M1099_panel_summary.json": {
+            "_len": 2,
+            "_type": "dict"
+          },
+          "ai-vault-scrabble/AI_Vault/experiments/M1099_turn_progress.jsonl": {
+            "_len": 2,
+            "_type": "dict"
+          },
+          "ai-vault-scrabble/AI_Vault/experiments/M1100_early_depth4_decision_reference_preregistration.md": {
+            "_len": 2,
+            "_type": "dict"
+          },
+          "ai-vault-scrabble/AI_Vault/experiments/M1100_positions_frozen.json": {
+            "_len": 2,
+            "_type": "dict"
+          },
+          "mitsake/.venv/Lib/site-packages/scrabble_native/__init__.py": {
+            "_len": 2,
+            "_type": "dict"
+          },
+          "mitsake/scrabble_engine/agents.py": {
+            "_len": 2,
+            "_type": "dict"
+          },
+          "mitsake/scrabble_engine/evaluate.py": {
+            "_len": 2,
+            "_type": "dict"
+          },
+          "mitsake/scrabble_engine/m692_public_data.py": {
+            "_len": 2,
+            "_type": "dict"
+          },
+          "mitsake/scrabble_engine/macondo_match.py": {
+            "_len": 2,
+            "_type": "dict"
+          },
+          "mitsake/scrabble_engine/macondo_move.py": {
+            "_len": 2,
+            "_type": "dict"
+          },
+          "mitsake/scrabble_engine/moves.py": {
+            "_len": 2,
+            "_type": "dict"
+          },
+          "mitsake/scrabble_engine/native_bridge.py": {
+            "_len": 2,
+            "_type": "dict"
+          }
+        },
+        "heldout_worlds": 256,
+        "native_extension": "mitsake/.venv/Lib/site-packages/scrabble_native/__init__.py",
+        "positions_sha256": "f5800f05e5c1b981ad40cfb2a41f462778e4137fe56a2eaae895b0c9333ae5a8",
+        "rollout_depth": 4,
+        "selection_worlds": 256,
+        "status": "FROZEN_BEFORE_WORLD_EVALUATION",
+        "world_seed_base": 110000001
+      },
+      "type": "postmortem_or_decision_artifact"
+    },
+    {
+      "caution": "Case index only; inspect original evidence and distinguish realized outcome from decision regret.",
+      "id": "M1101",
+      "name": "M1101_source_freeze_preflight_root_key_failure.json",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M1101_source_freeze_preflight_root_key_failure.json",
+      "roles": [
+        "freeze",
+        "preflight"
+      ],
+      "size": 5724,
+      "summary_digest": {
+        "_truncated_fields": true,
+        "discovery_depth": 4,
+        "discovery_worlds": 64,
+        "evaluation_depth": 6,
+        "evaluation_inner_select_equity": true,
+        "evaluation_worlds": 128,
+        "experiment_id": "M1101",
+        "files": {
+          "ai-vault-scrabble/AI_Vault/experiments/M1094_independent_audit.json": {
+            "_len": 2,
+            "_type": "dict"
+          },
+          "ai-vault-scrabble/AI_Vault/experiments/M1094_panel_cluster01_game0.trace.jsonl": {
+            "_len": 2,
+            "_type": "dict"
+          },
+          "ai-vault-scrabble/AI_Vault/experiments/M1094_panel_cluster02_game0.trace.jsonl": {
+            "_len": 2,
+            "_type": "dict"
+          },
+          "ai-vault-scrabble/AI_Vault/experiments/M1094_panel_cluster03_game1.trace.jsonl": {
+            "_len": 2,
+            "_type": "dict"
+          },
+          "ai-vault-scrabble/AI_Vault/experiments/M1094_panel_cluster04_game0.trace.jsonl": {
+            "_len": 2,
+            "_type": "dict"
+          },
+          "ai-vault-scrabble/AI_Vault/experiments/M1094_panel_cluster06_game0.trace.jsonl": {
+            "_len": 2,
+            "_type": "dict"
+          },
+          "ai-vault-scrabble/AI_Vault/experiments/M1094_panel_cluster08_game0.trace.jsonl": {
+            "_len": 2,
+            "_type": "dict"
+          },
+          "ai-vault-scrabble/AI_Vault/experiments/M1094_panel_cluster10_game0.trace.jsonl": {
+            "_len": 2,
+            "_type": "dict"
+          },
+          "ai-vault-scrabble/AI_Vault/experiments/M1094_panel_cluster11_game0.trace.jsonl": {
+            "_len": 2,
+            "_type": "dict"
+          },
+          "ai-vault-scrabble/AI_Vault/experiments/M1094_panel_cluster12_game0.trace.jsonl": {
+            "_len": 2,
+            "_type": "dict"
+          },
+          "ai-vault-scrabble/AI_Vault/experiments/M1094_panel_cluster13_game0.trace.jsonl": {
+            "_len": 2,
+            "_type": "dict"
+          },
+          "ai-vault-scrabble/AI_Vault/experiments/M1094_panel_cluster16_game0.trace.jsonl": {
+            "_len": 2,
+            "_type": "dict"
+          }
+        }
+      },
+      "type": "postmortem_or_decision_artifact"
+    },
+    {
+      "caution": "Case index only; inspect original evidence and distinguish realized outcome from decision regret.",
+      "id": "M1141",
+      "name": "M1141_cold_warm_first_decision_preregistration.md",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M1141_cold_warm_first_decision_preregistration.md",
+      "roles": [
+        "preregistration"
+      ],
+      "size": 2241,
+      "type": "postmortem_or_decision_artifact"
+    },
+    {
+      "caution": "Case index only; inspect original evidence and distinguish realized outcome from decision regret.",
+      "id": "M1149",
+      "name": "M1149_loss_endgame_entry_closeout.md",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M1149_loss_endgame_entry_closeout.md",
+      "roles": [
+        "closeout"
+      ],
+      "size": 1160,
+      "type": "postmortem_or_decision_artifact"
+    },
+    {
+      "caution": "Case index only; inspect original evidence and distinguish realized outcome from decision regret.",
+      "id": "M1149",
+      "name": "M1149_loss_endgame_entry_fixtures.json",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M1149_loss_endgame_entry_fixtures.json",
+      "roles": [
+        "other"
+      ],
+      "size": 10298,
+      "summary_digest": {
+        "cohort_frozen": true,
+        "experiment": "M1149",
+        "games": {
+          "_len": 80,
+          "_sample": [
+            {
+              "_len": 3,
+              "_type": "dict"
+            },
+            {
+              "_len": 3,
+              "_type": "dict"
+            },
+            {
+              "_len": 3,
+              "_type": "dict"
+            }
+          ],
+          "_type": "list"
+        }
+      },
+      "type": "postmortem_or_decision_artifact"
+    },
+    {
+      "caution": "Case index only; inspect original evidence and distinguish realized outcome from decision regret.",
+      "id": "M1149",
+      "name": "M1149_loss_endgame_entry_preregistration.md",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M1149_loss_endgame_entry_preregistration.md",
+      "roles": [
+        "preregistration"
+      ],
+      "size": 1752,
+      "type": "postmortem_or_decision_artifact"
+    },
+    {
+      "caution": "Case index only; inspect original evidence and distinguish realized outcome from decision regret.",
+      "id": "M1149",
+      "name": "M1149_loss_endgame_entry_results.json",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M1149_loss_endgame_entry_results.json",
+      "roles": [
+        "results_json"
+      ],
+      "size": 26236,
+      "summary_digest": {
+        "experiment": "M1149",
+        "groups": {
+          "all": {
+            "_len": 7,
+            "_type": "dict"
+          },
+          "draw": {
+            "_len": 7,
+            "_type": "dict"
+          },
+          "loss": {
+            "_len": 7,
+            "_type": "dict"
+          },
+          "win": {
+            "_len": 7,
+            "_type": "dict"
+          }
+        },
+        "limitations": {
+          "_len": 3,
+          "_sample": [
+            "retrospective outcomes",
+            "entry lead alone is not causal attribution",
+            "late exact policy may differ by build"
+          ],
+          "_type": "list"
+        },
+        "loss_positive_lead_at_bag_le_7_fraction": 0.5555555555555556,
+        "loss_positive_lead_cluster_bootstrap_95_ci": {
+          "_len": 2,
+          "_sample": [
+            0.4,
+            0.7
+          ],
+          "_type": "list"
+        },
+        "routing_rule": ">=25% positive late-entry lead prioritizes late conversion; otherwise earlier-phase causes",
+        "rows": {
+          "_omitted": "80 items"
+        },
+        "runtime_seconds": 0.40385959995910525,
+        "sha256": {
+          "C:\\GitHub\\scrabble\\ai-vault-scrabble\\AI_Vault\\experiments\\M1126_depth2_panel_summary.json": "ae913dadaae8f88337675048f3a1c650dde4c59f3b8487fcfae8a77a47f5f727",
+          "C:\\GitHub\\scrabble\\ai-vault-scrabble\\AI_Vault\\experiments\\M1149_loss_endgame_entry_diagnostic.py": "ea0041d65d88c2195ada967d4978ca74f09ebfa8dece1e28e861ec64858682c7"
+        },
+        "status": "COMPLETE_RETROSPECTIVE_TRAJECTORY_DIAGNOSTIC"
+      },
+      "type": "postmortem_or_decision_artifact"
+    },
+    {
+      "caution": "Case index only; inspect original evidence and distinguish realized outcome from decision regret.",
+      "id": "M1150",
+      "name": "M1150_frozen_positive_lead_losses.json",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M1150_frozen_positive_lead_losses.json",
+      "roles": [
+        "other"
+      ],
+      "size": 3699,
+      "summary_digest": {
+        "experiment": "M1150",
+        "games": {
+          "_len": 20,
+          "_sample": [
+            {
+              "_len": 5,
+              "_type": "dict"
+            },
+            {
+              "_len": 5,
+              "_type": "dict"
+            },
+            {
+              "_len": 5,
+              "_type": "dict"
+            }
+          ],
+          "_type": "list"
+        },
+        "source_sha256": "65ac4798f74dabe9252f18744553c8aeba18f4af75afc5c123ae7ddea7bbcd9b",
+        "status": "FROZEN_BEFORE_POST_ENTRY_ANALYSIS"
+      },
+      "type": "postmortem_or_decision_artifact"
+    },
+    {
+      "caution": "Case index only; inspect original evidence and distinguish realized outcome from decision regret.",
+      "id": "M1150",
+      "name": "M1150_positive_lead_loss_sequence_preregistration.md",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M1150_positive_lead_loss_sequence_preregistration.md",
+      "roles": [
+        "preregistration"
+      ],
+      "size": 1828,
+      "type": "postmortem_or_decision_artifact"
+    },
+    {
+      "caution": "Case index only; inspect original evidence and distinguish realized outcome from decision regret.",
+      "id": "M1150",
+      "name": "M1150_positive_lead_loss_sequence_results.json",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M1150_positive_lead_loss_sequence_results.json",
+      "roles": [
+        "results_json"
+      ],
+      "size": 44977,
+      "summary_digest": {
+        "experiment": "M1150",
+        "limitations": {
+          "_len": 3,
+          "_sample": [
+            "retrospective sequence, not counterfactual policy value",
+            "played action score omits terminal rack adjustment",
+            "cannot attribute lead reversal to a move alternative"
+          ],
+          "_type": "list"
+        },
+        "rows": {
+          "_omitted": "20 items"
+        },
+        "runtime_seconds": 0.03405479993671179,
+        "sha256": {
+          "C:\\GitHub\\scrabble\\ai-vault-scrabble\\AI_Vault\\experiments\\M1149_loss_endgame_entry_results.json": "65ac4798f74dabe9252f18744553c8aeba18f4af75afc5c123ae7ddea7bbcd9b",
+          "C:\\GitHub\\scrabble\\ai-vault-scrabble\\AI_Vault\\experiments\\M1150_positive_lead_loss_sequence_diagnostic.py": "a050dc9fb62d7efc11e3dc55eccfb5f0d01d0886886bfbfc223aaed9aed7f08d"
+        },
+        "status": "COMPLETE_RETROSPECTIVE_SEQUENCE_DIAGNOSTIC",
+        "summary": {
+          "classifications": {
+            "_len": 3,
+            "_type": "dict"
+          },
+          "games": 20,
+          "large_losing_terminal_adjustments": 16,
+          "mitsake_bingo_games": 3,
+          "quackle_bingo_games": 7,
+          "total_mitsake_bingos": 3,
+          "total_quackle_bingos": 7
+        }
+      },
+      "type": "postmortem_or_decision_artifact"
+    },
+    {
+      "caution": "Case index only; inspect original evidence and distinguish realized outcome from decision regret.",
+      "id": "M1212",
+      "name": "M1212_ambiguity_clock_probe_failure_closeout.md",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M1212_ambiguity_clock_probe_failure_closeout.md",
+      "roles": [
+        "closeout"
+      ],
+      "size": 2177,
+      "type": "postmortem_or_decision_artifact"
+    },
+    {
+      "caution": "Case index only; inspect original evidence and distinguish realized outcome from decision regret.",
+      "id": "M1224",
+      "name": "M1224_clocked_crn_parallel_decision_screen_closeout.md",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M1224_clocked_crn_parallel_decision_screen_closeout.md",
+      "roles": [
+        "closeout"
+      ],
+      "size": 1042,
+      "type": "postmortem_or_decision_artifact"
+    },
+    {
+      "caution": "Case index only; inspect original evidence and distinguish realized outcome from decision regret.",
+      "id": "M1224",
+      "name": "M1224_clocked_crn_parallel_decision_screen_preregistration.md",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M1224_clocked_crn_parallel_decision_screen_preregistration.md",
+      "roles": [
+        "preregistration"
+      ],
+      "size": 3852,
+      "type": "postmortem_or_decision_artifact"
+    },
+    {
+      "caution": "Case index only; inspect original evidence and distinguish realized outcome from decision regret.",
+      "id": "M1225",
+      "name": "M1225_whole-decision_deadline_crn_parallel_screen_closeout.md",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M1225_whole-decision_deadline_crn_parallel_screen_closeout.md",
+      "roles": [
+        "closeout"
+      ],
+      "size": 865,
+      "type": "postmortem_or_decision_artifact"
+    },
+    {
+      "caution": "Case index only; inspect original evidence and distinguish realized outcome from decision regret.",
+      "id": "M1225",
+      "name": "M1225_whole-decision_deadline_crn_parallel_screen_preregistration.md",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M1225_whole-decision_deadline_crn_parallel_screen_preregistration.md",
+      "roles": [
+        "preregistration"
+      ],
+      "size": 3978,
+      "type": "postmortem_or_decision_artifact"
+    },
+    {
+      "caution": "Case index only; inspect original evidence and distinguish realized outcome from decision regret.",
+      "id": "M1226",
+      "name": "M1226_reserved_cap_whole-decision_crn_parallel_screen_closeout.md",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M1226_reserved_cap_whole-decision_crn_parallel_screen_closeout.md",
+      "roles": [
+        "closeout"
+      ],
+      "size": 941,
+      "type": "postmortem_or_decision_artifact"
+    },
+    {
+      "caution": "Case index only; inspect original evidence and distinguish realized outcome from decision regret.",
+      "id": "M1226",
+      "name": "M1226_reserved_cap_whole-decision_crn_parallel_screen_preregistration.md",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M1226_reserved_cap_whole-decision_crn_parallel_screen_preregistration.md",
+      "roles": [
+        "preregistration"
+      ],
+      "size": 3415,
+      "type": "postmortem_or_decision_artifact"
+    },
+    {
+      "caution": "Case index only; inspect original evidence and distinguish realized outcome from decision regret.",
+      "id": "M1227",
+      "name": "M1227_inclusive-decision-deadline_crn_parallel_screen_closeout.md",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M1227_inclusive-decision-deadline_crn_parallel_screen_closeout.md",
+      "roles": [
+        "closeout"
+      ],
+      "size": 1159,
+      "type": "postmortem_or_decision_artifact"
+    },
+    {
+      "caution": "Case index only; inspect original evidence and distinguish realized outcome from decision regret.",
+      "id": "M1227",
+      "name": "M1227_inclusive-decision-deadline_crn_parallel_screen_preregistration.md",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M1227_inclusive-decision-deadline_crn_parallel_screen_preregistration.md",
+      "roles": [
+        "preregistration"
+      ],
+      "size": 3455,
+      "type": "postmortem_or_decision_artifact"
+    },
+    {
+      "caution": "Case index only; inspect original evidence and distinguish realized outcome from decision regret.",
+      "id": "M1260",
+      "name": "M1260_M1253_loss_turn_reference_audit.json",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M1260_M1253_loss_turn_reference_audit.json",
+      "roles": [
+        "audit"
+      ],
+      "size": 240808,
+      "summary_digest": {
+        "bootstrap_resamples": 20000,
+        "bootstrap_seed": 126003221,
+        "eligible_games_by_stratum": {
+          "loss_early_eligible_games": 45,
+          "loss_late_eligible_games": 45,
+          "loss_middle_eligible_games": 45,
+          "win_early_eligible_games": 35,
+          "win_late_eligible_games": 35,
+          "win_middle_eligible_games": 35
+        },
+        "experiment": "M1260",
+        "positions": 24,
+        "preregistration": "M1260_M1253_loss_turn_reference_audit_preregistration.md",
+        "reference_seed": 126003121,
+        "sample_freeze": "M1260_M1253_loss_turn_sample_freeze.json",
+        "selection_seed": 126003021,
+        "source_sha256": {
+          "M1253_panel.json": "9554244a2dba2bc0fb85cbc696ddd85f6b75cdf98b2e615bbd4252d913459b3b",
+          "M1253_turns.jsonl": "2dcf2d005d7fcb99c309a282235966f45a5cf689cac92c3adc379837ad18460c"
+        },
+        "stage": "retrospective_outcome_stratified_forensic_audit",
+        "strength_inference_permitted": false
+      },
+      "type": "postmortem_or_decision_artifact"
+    },
+    {
+      "caution": "Case index only; inspect original evidence and distinguish realized outcome from decision regret.",
+      "id": "M1260",
+      "name": "M1260_M1253_loss_turn_reference_audit_closeout.md",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M1260_M1253_loss_turn_reference_audit_closeout.md",
+      "roles": [
+        "closeout"
+      ],
+      "size": 2032,
+      "type": "postmortem_or_decision_artifact"
+    },
+    {
+      "caution": "Case index only; inspect original evidence and distinguish realized outcome from decision regret.",
+      "id": "M1260",
+      "name": "M1260_M1253_loss_turn_reference_audit_preregistration.md",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M1260_M1253_loss_turn_reference_audit_preregistration.md",
+      "roles": [
+        "preregistration"
+      ],
+      "size": 2508,
+      "type": "postmortem_or_decision_artifact"
+    },
+    {
+      "caution": "Case index only; inspect original evidence and distinguish realized outcome from decision regret.",
+      "id": "M1260",
+      "name": "M1260_M1253_loss_turn_sample_freeze.json",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M1260_M1253_loss_turn_sample_freeze.json",
+      "roles": [
+        "freeze"
+      ],
+      "size": 3956,
+      "summary_digest": {
+        "eligible_games_by_stratum": {
+          "loss_early_eligible_games": 45,
+          "loss_late_eligible_games": 45,
+          "loss_middle_eligible_games": 45,
+          "win_early_eligible_games": 35,
+          "win_late_eligible_games": 35,
+          "win_middle_eligible_games": 35
+        },
+        "experiment": "M1260",
+        "selected": {
+          "_len": 24,
+          "_sample": [
+            {
+              "_len": 5,
+              "_type": "dict"
+            },
+            {
+              "_len": 5,
+              "_type": "dict"
+            },
+            {
+              "_len": 5,
+              "_type": "dict"
+            }
+          ],
+          "_type": "list"
+        },
+        "selection_seed": 126003021,
+        "source_sha256": {
+          "M1253_panel.json": "9554244a2dba2bc0fb85cbc696ddd85f6b75cdf98b2e615bbd4252d913459b3b",
+          "M1253_turns.jsonl": "2dcf2d005d7fcb99c309a282235966f45a5cf689cac92c3adc379837ad18460c"
+        },
+        "stage": "sample_frozen_before_reference_evaluation"
+      },
+      "type": "postmortem_or_decision_artifact"
+    },
+    {
+      "caution": "Case index only; inspect original evidence and distinguish realized outcome from decision regret.",
+      "id": "M1286",
+      "name": "M1286_audited_game_loss_decision_diagnostic.json",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M1286_audited_game_loss_decision_diagnostic.json",
+      "roles": [
+        "audit",
+        "diagnostic"
+      ],
+      "size": 289926,
+      "summary_digest": {
+        "bootstrap_resamples": 20000,
+        "experiment": "M1286",
+        "loss_minus_win_stratified_by_phase": {
+          "actual_d2_reference_regret": {
+            "_len": 2,
+            "_type": "dict"
+          },
+          "d1_best_d2_reference_regret": {
+            "_len": 2,
+            "_type": "dict"
+          },
+          "depth2_omission_delta": {
+            "_len": 2,
+            "_type": "dict"
+          },
+          "four_trial_sampling_regret": {
+            "_len": 2,
+            "_type": "dict"
+          }
+        },
+        "native_binary_path": "C:\\GitHub\\scrabble\\mitsake\\.venv\\Lib\\site-packages\\scrabble_native\\__init__.py",
+        "native_binary_sha256": "b9fe3702d508f4551ff983392c5d74e5e56395e80146a298f8a1a149d9f2038b",
+        "repetitions_per_view": 64,
+        "runner_sha256": "836e23e3b513113b69a62734c2b7a9a47215456a1bb60d18e43b80374b902b57",
+        "seed_namespace": 128609041,
+        "selected_clusters": {
+          "_len": 12,
+          "_sample": [
+            20302872,
+            20302876,
+            20302869
+          ],
+          "_type": "list"
+        },
+        "source_sha256": "d9e5a88bea6bcfa594492d99c53605654ba74acb42d43f916680106ba54b5325",
+        "status": "COMPLETE_OUTCOME_STRATIFIED_DEVELOPMENT_DIAGNOSTIC",
+        "worlds_per_root": 32
+      },
+      "type": "postmortem_or_decision_artifact"
+    },
+    {
+      "caution": "Case index only; inspect original evidence and distinguish realized outcome from decision regret.",
+      "id": "M1286",
+      "name": "M1286_audited_game_loss_decision_diagnostic_audit.json",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M1286_audited_game_loss_decision_diagnostic_audit.json",
+      "roles": [
+        "audit",
+        "diagnostic"
+      ],
+      "size": 1057,
+      "summary_digest": {
+        "experiment": "M1286",
+        "hidden_rack_or_draw_fields_used": false,
+        "loss_minus_win_stratified_by_phase": {
+          "actual_d2_reference_regret": {
+            "_len": 2,
+            "_type": "dict"
+          },
+          "d1_best_d2_reference_regret": {
+            "_len": 2,
+            "_type": "dict"
+          },
+          "depth2_omission_delta": {
+            "_len": 2,
+            "_type": "dict"
+          },
+          "four_trial_sampling_regret": {
+            "_len": 2,
+            "_type": "dict"
+          }
+        },
+        "native_hash_verified": true,
+        "outcome_rows_read": 12,
+        "phase_outcome_cells_verified": 6,
+        "runner_hash_verified": true,
+        "sampling_replicates_verified": 768,
+        "source_hash_verified": true,
+        "status": "AUDIT_PASS",
+        "unique_clusters_verified": 12,
+        "world_matrices_verified": 12
+      },
+      "type": "postmortem_or_decision_artifact"
+    },
+    {
+      "caution": "Case index only; inspect original evidence and distinguish realized outcome from decision regret.",
+      "id": "M1286",
+      "name": "M1286_audited_game_loss_decision_diagnostic_closeout.md",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M1286_audited_game_loss_decision_diagnostic_closeout.md",
+      "roles": [
+        "closeout"
+      ],
+      "size": 2152,
+      "type": "postmortem_or_decision_artifact"
+    },
+    {
+      "caution": "Case index only; inspect original evidence and distinguish realized outcome from decision regret.",
+      "id": "M1286",
+      "name": "M1286_audited_game_loss_decision_diagnostic_preregistration.md",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M1286_audited_game_loss_decision_diagnostic_preregistration.md",
+      "roles": [
+        "preregistration"
+      ],
+      "size": 3222,
+      "type": "postmortem_or_decision_artifact"
+    },
+    {
+      "caution": "Case index only; inspect original evidence and distinguish realized outcome from decision regret.",
+      "id": "M1304",
+      "name": "M1304_M1295_postmortem_and_route_selection.md",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M1304_M1295_postmortem_and_route_selection.md",
+      "roles": [
+        "postmortem"
+      ],
+      "size": 1937,
+      "type": "postmortem_or_decision_artifact"
+    },
+    {
+      "caution": "Case index only; inspect original evidence and distinguish realized outcome from decision regret.",
+      "id": "M1311",
+      "name": "M1311_baseline_failure_exception.md",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M1311_baseline_failure_exception.md",
+      "roles": [
+        "other"
+      ],
+      "size": 1679,
+      "type": "postmortem_or_decision_artifact"
+    },
+    {
+      "caution": "Case index only; inspect original evidence and distinguish realized outcome from decision regret.",
+      "id": "M1341",
+      "name": "M1341_last_bag_forced_loss_preflight.json",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M1341_last_bag_forced_loss_preflight.json",
+      "roles": [
+        "preflight"
+      ],
+      "size": 30097,
+      "summary_digest": {
+        "available_unused_seed_clusters": 37,
+        "current_immediate_winning_rackout_probability": 0.04375,
+        "current_risk_cluster_bootstrap_95": {
+          "_len": 2,
+          "_sample": [
+            0.0109375,
+            0.084375
+          ],
+          "_type": "list"
+        },
+        "elapsed_seconds": 217.21230669994839,
+        "experiment": "M1341",
+        "mean_best_admissible_risk_reduction": 0.01875,
+        "mean_current_decision_wall_ms": 104.58964499412104,
+        "preflight_gate_passed": false,
+        "roots_analyzed": 20,
+        "roots_with_reduction_at_least_12_5pp": 1,
+        "source_freeze": {
+          "fresh_worlds_per_root": 32,
+          "git_head": "3e006252fb94661c9111d7d32a8c50d99ec05a01",
+          "m1331_turn_source_sha256": "0923ad2d9fba27cb65038e5013a0ebbb404a3fcf88c1c76a4825605b6b16d4b3",
+          "selected_root_count": 20,
+          "sha256": {
+            "_len": 15,
+            "_type": "dict"
+          }
+        },
+        "worlds_per_root_action": 32
+      },
+      "type": "postmortem_or_decision_artifact"
+    },
+    {
+      "caution": "Case index only; inspect original evidence and distinguish realized outcome from decision regret.",
+      "id": "M1341",
+      "name": "M1341_last_bag_forced_loss_preflight_closeout.md",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M1341_last_bag_forced_loss_preflight_closeout.md",
+      "roles": [
+        "closeout",
+        "preflight"
+      ],
+      "size": 1282,
+      "type": "postmortem_or_decision_artifact"
+    },
+    {
+      "caution": "Case index only; inspect original evidence and distinguish realized outcome from decision regret.",
+      "id": "M1341",
+      "name": "M1341_last_bag_forced_loss_preflight_preregistration.md",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M1341_last_bag_forced_loss_preflight_preregistration.md",
+      "roles": [
+        "preflight",
+        "preregistration"
+      ],
+      "size": 3690,
+      "type": "postmortem_or_decision_artifact"
+    },
+    {
+      "caution": "Case index only; inspect original evidence and distinguish realized outcome from decision regret.",
+      "id": "M1352",
+      "name": "M1352_m1350_loss_archetype_diagnostic.json",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M1352_m1350_loss_archetype_diagnostic.json",
+      "roles": [
+        "diagnostic"
+      ],
+      "size": 6101,
+      "summary_digest": {
+        "_truncated_fields": true,
+        "arms": {
+          "control": {
+            "_len": 8,
+            "_type": "dict"
+          },
+          "treatment": {
+            "_len": 8,
+            "_type": "dict"
+          }
+        },
+        "experiment": "M1352",
+        "input_freeze_sha256": {
+          "ai-vault-scrabble\\AI_Vault\\experiments\\M1350_main_control_audit.json": "feae6e48a14b686d6deca47cf0f199927ebfe09996afab473d5cb797819c4408",
+          "ai-vault-scrabble\\AI_Vault\\experiments\\M1350_main_control_panel.json": "a94aa08299a88f80bd20431d27d6254b6d256d9378533db083a4e32410153bd0",
+          "ai-vault-scrabble\\AI_Vault\\experiments\\M1350_main_control_turns.jsonl": "2ea1138cd7ea24b2bc7aa93eccdb8929d86172df4591a49e131a9b510c029319",
+          "ai-vault-scrabble\\AI_Vault\\experiments\\M1350_main_treatment_audit.json": "85d61a8cc5d75d69f67de65199c8de163278aab63e6de703f65a1e33dc49b30f",
+          "ai-vault-scrabble\\AI_Vault\\experiments\\M1350_main_treatment_panel.json": "678545c46b49d9196d72b953333404e13f69465f0ceb8f559c247dc53bb8fda8",
+          "ai-vault-scrabble\\AI_Vault\\experiments\\M1350_main_treatment_turns.jsonl": "d7236216c3d25b66fe6371a811e29c8871898f9bdd316fdc46cca1c9ce044c60"
+        },
+        "methods_note": "Outcomes are used descriptively after M1350's registered analysis. This file does not alter M1350 gates or establish causality.",
+        "paired_public_state_action_divergence": {
+          "bag0": {
+            "_len": 4,
+            "_type": "dict"
+          },
+          "bag20+": {
+            "_len": 4,
+            "_type": "dict"
+          },
+          "bag7-19": {
+            "_len": 4,
+            "_type": "dict"
+          }
+        },
+        "question": "Which terminal patterns accompanied the M1350 cap-fill panel outcomes?",
+        "stage": "POST_HOC_DESCRIPTIVE_DIAGNOSIS",
+        "strength_inference": false
+      },
+      "type": "postmortem_or_decision_artifact"
+    },
+    {
+      "caution": "Case index only; inspect original evidence and distinguish realized outcome from decision regret.",
+      "id": "M1352",
+      "name": "M1352_m1350_loss_archetype_diagnostic_closeout.md",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M1352_m1350_loss_archetype_diagnostic_closeout.md",
+      "roles": [
+        "closeout"
+      ],
+      "size": 1863,
+      "type": "postmortem_or_decision_artifact"
+    },
+    {
+      "caution": "Case index only; inspect original evidence and distinguish realized outcome from decision regret.",
+      "id": "M1378",
+      "name": "M1378_m1372_loss_census.json",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M1378_m1372_loss_census.json",
+      "roles": [
+        "other"
+      ],
+      "size": 6816,
+      "summary_digest": {
+        "experiment": "M1378",
+        "game_total_by_outcome": {
+          "L": {
+            "_len": 11,
+            "_type": "dict"
+          },
+          "W": {
+            "_len": 11,
+            "_type": "dict"
+          }
+        },
+        "games_terminal": 462,
+        "paired_cluster_mean_search_ms": 933.8997383158477,
+        "phase_by_outcome": {
+          "L:bag0": {
+            "_len": 11,
+            "_type": "dict"
+          },
+          "L:bag15_30": {
+            "_len": 11,
+            "_type": "dict"
+          },
+          "L:bag1_6": {
+            "_len": 11,
+            "_type": "dict"
+          },
+          "L:bag31plus": {
+            "_len": 11,
+            "_type": "dict"
+          },
+          "L:bag7_14": {
+            "_len": 11,
+            "_type": "dict"
+          },
+          "W:bag0": {
+            "_len": 11,
+            "_type": "dict"
+          },
+          "W:bag15_30": {
+            "_len": 11,
+            "_type": "dict"
+          },
+          "W:bag1_6": {
+            "_len": 11,
+            "_type": "dict"
+          },
+          "W:bag31plus": {
+            "_len": 11,
+            "_type": "dict"
+          },
+          "W:bag7_14": {
+            "_len": 11,
+            "_type": "dict"
+          }
+        },
+        "rows_parsed": 11417,
+        "seed_clusters": 231,
+        "source": "ai-vault-scrabble\\AI_Vault\\experiments\\M1372_main.turns.jsonl",
+        "source_sha256": "c181dbfd736458bf6eb6cf67ebbd384f90fc161390d9f15104685cb9e1de101c",
+        "stage": "descriptive_completed_loss_census",
+        "turns_by_outcome": {
+          "D": {
+            "_len": 1,
+            "_type": "dict"
+          },
+          "L": {
+            "_len": 11,
+            "_type": "dict"
+          },
+          "W": {
+            "_len": 11,
+            "_type": "dict"
+          }
+        },
+        "wdl": {
+          "L": 234,
+          "W": 228
+        }
+      },
+      "type": "postmortem_or_decision_artifact"
+    },
+    {
+      "caution": "Case index only; inspect original evidence and distinguish realized outcome from decision regret.",
+      "id": "M1387",
+      "name": "M1387_activation_failure.json",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M1387_activation_failure.json",
+      "roles": [
+        "other"
+      ],
+      "size": 862,
+      "summary_digest": {
+        "action_changed": false,
+        "activation_root_cluster": 20303152,
+        "experiment": "M1387",
+        "native_top32_development": {
+          "exact_top3_parity_after_python_rerank": 24,
+          "full_reference_ms": 10085.9895,
+          "native_top32_plus_rerank_ms": 511.6238,
+          "queries": 24,
+          "speedup": 19.7137
+        },
+        "native_top3_only": {
+          "ordered_top3_parity_queries": 19,
+          "queries": 24
+        },
+        "policies": {
+          "level5_mix": {
+            "_len": 5,
+            "_type": "dict"
+          },
+          "max_score": {
+            "_len": 5,
+            "_type": "dict"
+          }
+        },
+        "stage": "stopped_activation_clock",
+        "strength_inference": false,
+        "terminal_cohort_opened": false
+      },
+      "type": "postmortem_or_decision_artifact"
+    },
+    {
+      "caution": "Case index only; inspect original evidence and distinguish realized outcome from decision regret.",
+      "id": "M1427",
+      "name": "M1427_loss_census_closeout.md",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M1427_loss_census_closeout.md",
+      "roles": [
+        "closeout"
+      ],
+      "size": 2341,
+      "type": "postmortem_or_decision_artifact"
+    },
+    {
+      "caution": "Case index only; inspect original evidence and distinguish realized outcome from decision regret.",
+      "id": "M1444",
+      "name": "M1444_attempt01_failure.md",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M1444_attempt01_failure.md",
+      "roles": [
+        "other"
+      ],
+      "size": 747,
+      "type": "postmortem_or_decision_artifact"
+    },
+    {
+      "caution": "Case index only; inspect original evidence and distinguish realized outcome from decision regret.",
+      "id": "M1444",
+      "name": "M1444_attempt02_failure.md",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M1444_attempt02_failure.md",
+      "roles": [
+        "other"
+      ],
+      "size": 671,
+      "type": "postmortem_or_decision_artifact"
+    },
+    {
+      "caution": "Case index only; inspect original evidence and distinguish realized outcome from decision regret.",
+      "id": "M1445",
+      "name": "M1445_attempt01_failure.md",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M1445_attempt01_failure.md",
+      "roles": [
+        "other"
+      ],
+      "size": 1811,
+      "type": "postmortem_or_decision_artifact"
+    },
+    {
+      "caution": "Case index only; inspect original evidence and distinguish realized outcome from decision regret.",
+      "id": "M1452",
+      "name": "M1452_initial_smoke_clock_failure.json",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M1452_initial_smoke_clock_failure.json",
+      "roles": [
+        "other"
+      ],
+      "size": 575,
+      "summary_digest": {
+        "experiment": "M1452",
+        "follow_up": "Protocol amendment 01 reserves seed 20303703 for clock attribution only; it cannot authorize the main screen.",
+        "main_block_disposition": "RETIRED_NOT_INVOKED",
+        "observed": "The runner raised at its pre-continuation root clock guard because control depth1 or candidate depth2 exceeded 2050 ms.",
+        "outcome_analysis_performed": false,
+        "per_arm_elapsed_ms_retained": false,
+        "seed": 20303690,
+        "seed_disposition": "INVOKED_RETIRED",
+        "stage": "initial_smoke_failed_clock_gate",
+        "terminal_game_outcomes_generated": false
+      },
+      "type": "postmortem_or_decision_artifact"
+    },
+    {
+      "caution": "Case index only; inspect original evidence and distinguish realized outcome from decision regret.",
+      "id": "M1453",
+      "name": "M1453_one_root_depth2_shared_decision_preregistration.md",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M1453_one_root_depth2_shared_decision_preregistration.md",
+      "roles": [
+        "preregistration"
+      ],
+      "size": 3476,
+      "type": "postmortem_or_decision_artifact"
+    },
+    {
+      "caution": "Case index only; inspect original evidence and distinguish realized outcome from decision regret.",
+      "id": "M1464",
+      "name": "M1464_postmortem.json",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M1464_postmortem.json",
+      "roles": [
+        "postmortem"
+      ],
+      "size": 19220,
+      "summary_digest": {
+        "decision_stability_probe": {
+          "roots": {
+            "_len": 36,
+            "_type": "list"
+          },
+          "selection": "36 retrospective roots, 6 per W/L x early/mid/late; outcome-conditioned",
+          "summary": {
+            "_len": 3,
+            "_type": "dict"
+          }
+        },
+        "endgame": {
+          "L": {
+            "_len": 4,
+            "_type": "dict"
+          },
+          "W": {
+            "_len": 4,
+            "_type": "dict"
+          }
+        },
+        "experiment": "M1464",
+        "first_search_turn": {
+          "L": {
+            "_len": 6,
+            "_type": "dict"
+          },
+          "W": {
+            "_len": 6,
+            "_type": "dict"
+          }
+        },
+        "games": 160,
+        "mean_spread_by_wdl": {
+          "L": -85.4,
+          "W": 86.54
+        },
+        "phase_summary": {
+          "L": {
+            "_len": 5,
+            "_type": "dict"
+          },
+          "W": {
+            "_len": 5,
+            "_type": "dict"
+          }
+        },
+        "raw_max_score_regret": {
+          "L": {
+            "_len": 9,
+            "_type": "dict"
+          },
+          "W": {
+            "_len": 9,
+            "_type": "dict"
+          }
+        },
+        "scope": "audited M1460/M1463 control arms only; 160 games; outcome-conditioned; no strength inference",
+        "stage": "retrospective_postmortem_complete",
+        "strength_inference_permitted": false,
+        "wdl": {
+          "D": 1,
+          "L": 83,
+          "W": 76
+        }
+      },
+      "type": "postmortem_or_decision_artifact"
+    },
+    {
+      "caution": "Case index only; inspect original evidence and distinguish realized outcome from decision regret.",
+      "id": "M1464",
+      "name": "M1464_postmortem.md",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M1464_postmortem.md",
+      "roles": [
+        "postmortem"
+      ],
+      "size": 3096,
+      "type": "postmortem_or_decision_artifact"
+    },
+    {
+      "caution": "Case index only; inspect original evidence and distinguish realized outcome from decision regret.",
+      "id": "M1479",
+      "name": "M1479_postmortem.json",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M1479_postmortem.json",
+      "roles": [
+        "postmortem"
+      ],
+      "size": 8451,
+      "summary_digest": {
+        "experiment": "M1479",
+        "games": 200,
+        "official_seeds_used": false,
+        "outcome_fields_used": true,
+        "panel": "M1476_main_control_panel.json",
+        "panel_sha256": "aaa4e4d46c4149236b1f5f6a657b6be3d6e389844a54f3bcd6f5dc594a387fe1",
+        "source": "audited M1476 main control arm only (champion defaults, Macondo Zig v1.0.8 SIU go auto)",
+        "stage": "retrospective_descriptive_postmortem",
+        "strength_inference_permitted": false,
+        "turns": "M1476_main_control_turns.jsonl",
+        "turns_sha256": "08665397cb8db7c6b28c9b430225712526f3a77d41ce8ccdd42ab81ec31a63d4",
+        "turns_total": 4863
+      },
+      "type": "postmortem_or_decision_artifact"
+    },
+    {
+      "caution": "Case index only; inspect original evidence and distinguish realized outcome from decision regret.",
+      "id": "M1479",
+      "name": "M1479_retrospective_postmortem_closeout.md",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/M1479_retrospective_postmortem_closeout.md",
+      "roles": [
+        "closeout",
+        "postmortem"
+      ],
+      "size": 2501,
+      "type": "postmortem_or_decision_artifact"
+    },
+    {
+      "caution": "Public-field allowlist verified by position_lab; split labels preserved.",
+      "id": "position_lab",
+      "manifest_summary": {
+        "categories": {
+          "competitive_can_flip": 3,
+          "control": 15,
+          "endgame": 17,
+          "loss": 15,
+          "low_bag": 4,
+          "midgame": 6,
+          "opening": 32,
+          "ordinary_losing_control": 3
+        },
+        "hidden_info_policy": "strict public_view allowlist + recursive forbidden-field rejection",
+        "phases": {
+          "endgame": 17,
+          "low_bag": 4,
+          "midgame": 6,
+          "opening": 32
+        },
+        "record_count": 59,
+        "schema": "mitsake-position-lab-v1",
+        "source_reports": [
+          {
+            "adapter": "m690_rows",
+            "added": 0,
+            "already_present": 12,
+            "exists": true,
+            "parsed": 12,
+            "path": "ai-vault-scrabble/AI_Vault/experiments/M-690_pilot_positions.json",
+            "rejected": 0
+          },
+          {
+            "adapter": "positions",
+            "added": 0,
+            "already_present": 3,
+            "exists": true,
+            "parsed": 3,
+            "path": "ai-vault-scrabble/AI_Vault/experiments/M-1056_frozen_positions.json",
+            "rejected": 0
+          },
+          {
+            "adapter": "positions",
+            "added": 0,
+            "already_present": 6,
+            "exists": true,
+            "parsed": 6,
+            "path": "ai-vault-scrabble/AI_Vault/experiments/M-1057_frozen_positions.json",
+            "rejected": 0
+          },
+          {
+            "adapter": "positions",
+            "added": 0,
+            "already_present": 8,
+            "exists": true,
+            "parsed": 8,
+            "path": "ai-vault-scrabble/AI_Vault/experiments/M-1058_frozen_positions.json",
+            "rejected": 0
+          },
+          {
+            "adapter": "positions",
+            "added": 0,
+            "already_present": 18,
+            "exists": true,
+            "parsed": 18,
+            "path": "ai-vault-scrabble/AI_Vault/experiments/M1100_positions_frozen.json",
+            "rejected": 0
+          },
+          {
+            "adapter": "positions",
+            "added": 0,
+            "already_present": 12,
+            "exists": true,
+            "parsed": 12,
+            "path": "ai-vault-scrabble/AI_Vault/experiments/M1101_positions_frozen.json",
+            "rejected": 0
+          }
+        ],
+        "splits": {
+          "exploratory": 43,
+          "heldout": 16
+        },
+        "updated_at": "2026-12-26T22:57:07Z"
+      },
+      "path": "docs/research/position_lab/manifest.json",
+      "type": "public_position_corpus"
+    },
+    {
+      "caution": "Case index only; inspect original evidence and distinguish realized outcome from decision regret.",
+      "id": "EX026",
+      "name": "EX-026_decision_component_replay_2026-10-13.json",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/EX-026_decision_component_replay_2026-10-13.json",
+      "roles": [
+        "other"
+      ],
+      "size": 168130,
+      "summary_digest": {
+        "compared_rows": 117,
+        "elapsed_seconds": 312.21255480032414,
+        "ex021": "AI_Vault\\experiments\\EX-021_disagreement_audit_2026-10-13.json",
+        "games": {
+          "_len": 4,
+          "_sample": [
+            {
+              "_len": 5,
+              "_type": "dict"
+            },
+            {
+              "_len": 5,
+              "_type": "dict"
+            },
+            {
+              "_len": 5,
+              "_type": "dict"
+            }
+          ],
+          "_type": "list"
+        },
+        "label": "EX-026 decision component replay",
+        "mismatch_count": 0,
+        "mismatches": {
+          "_len": 0,
+          "_sample": [],
+          "_type": "list"
+        },
+        "recorded_backend": "native",
+        "replay_backend": "native",
+        "reproduction": "exact",
+        "research_artifact": true,
+        "seed": 20261120
+      },
+      "type": "postmortem_or_decision_artifact"
+    },
+    {
+      "caution": "Case index only; inspect original evidence and distinguish realized outcome from decision regret.",
+      "id": "EX026",
+      "name": "EX-026_decision_component_replay_2026-10-13_python.json",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/EX-026_decision_component_replay_2026-10-13_python.json",
+      "roles": [
+        "other"
+      ],
+      "size": 168070,
+      "summary_digest": {
+        "compared_rows": 117,
+        "elapsed_seconds": 845.2227924996987,
+        "ex021": "AI_Vault\\experiments\\EX-021_disagreement_audit_2026-10-13.json",
+        "games": {
+          "_len": 4,
+          "_sample": [
+            {
+              "_len": 5,
+              "_type": "dict"
+            },
+            {
+              "_len": 5,
+              "_type": "dict"
+            },
+            {
+              "_len": 5,
+              "_type": "dict"
+            }
+          ],
+          "_type": "list"
+        },
+        "label": "EX-026 decision component replay",
+        "mismatch_count": 0,
+        "mismatches": {
+          "_len": 0,
+          "_sample": [],
+          "_type": "list"
+        },
+        "recorded_backend": "native",
+        "replay_backend": "python",
+        "reproduction": "exact",
+        "research_artifact": true,
+        "seed": 20261120
+      },
+      "type": "postmortem_or_decision_artifact"
+    },
+    {
+      "caution": "Case index only; inspect original evidence and distinguish realized outcome from decision regret.",
+      "id": "EX026",
+      "name": "EX-026_decision_component_replay_preregistration.md",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/EX-026_decision_component_replay_preregistration.md",
+      "roles": [
+        "preregistration"
+      ],
+      "size": 4996,
+      "type": "postmortem_or_decision_artifact"
+    },
+    {
+      "caution": "Case index only; inspect original evidence and distinguish realized outcome from decision regret.",
+      "id": "EX026",
+      "name": "EX-026_decision_component_replay_results.md",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/EX-026_decision_component_replay_results.md",
+      "roles": [
+        "results_md"
+      ],
+      "size": 4294,
+      "type": "postmortem_or_decision_artifact"
+    },
+    {
+      "caution": "Case index only; inspect original evidence and distinguish realized outcome from decision regret.",
+      "id": "EX043",
+      "name": "EX043_clock_and_decision_reference_closeout.md",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/EX043_clock_and_decision_reference_closeout.md",
+      "roles": [
+        "closeout"
+      ],
+      "size": 2892,
+      "type": "postmortem_or_decision_artifact"
+    },
+    {
+      "caution": "Case index only; inspect original evidence and distinguish realized outcome from decision regret.",
+      "id": "EX043",
+      "name": "EX043_m996_decision_quality_closeout_20261213.md",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/EX043_m996_decision_quality_closeout_20261213.md",
+      "roles": [
+        "closeout"
+      ],
+      "size": 3091,
+      "type": "postmortem_or_decision_artifact"
+    },
+    {
+      "caution": "Case index only; inspect original evidence and distinguish realized outcome from decision regret.",
+      "id": "EX043",
+      "name": "EX043_m996_decision_reference_20261213.json",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/EX043_m996_decision_reference_20261213.json",
+      "roles": [
+        "other"
+      ],
+      "size": 228419,
+      "type": "postmortem_or_decision_artifact"
+    },
+    {
+      "caution": "Case index only; inspect original evidence and distinguish realized outcome from decision regret.",
+      "id": "EX043",
+      "name": "EX043_m996_matched_world_decision_eval_preregistration.md",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/EX043_m996_matched_world_decision_eval_preregistration.md",
+      "roles": [
+        "preregistration"
+      ],
+      "size": 1061,
+      "type": "postmortem_or_decision_artifact"
+    },
+    {
+      "caution": "Case index only; inspect original evidence and distinguish realized outcome from decision regret.",
+      "id": "EX043",
+      "name": "EX043_m996_matched_world_decision_eval_summary_20261213.json",
+      "path": "ai-vault-scrabble/AI_Vault/experiments/EX043_m996_matched_world_decision_eval_summary_20261213.json",
+      "roles": [
+        "summary"
+      ],
+      "size": 2073,
+      "summary_digest": {
+        "continuation_wall_ms_range": {
+          "_len": 2,
+          "_sample": [
+            1194.1521998960525,
+            4325.072599807754
+          ],
+          "_type": "list"
+        },
+        "full_rollouts": "not run; time and model limits make this screen unsuitable for score-rate inference",
+        "integrity": "Each row survived Game.tile_invariant and Game.apply for frozen root move and SearchAgent reply; paired worlds share identical synthetic rack and bag permutation.",
+        "position_summaries": {
+          "_len": 2,
+          "_sample": [
+            {
+              "_len": 13,
+              "_type": "dict"
+            },
+            {
+              "_len": 13,
+              "_type": "dict"
+            }
+          ],
+          "_type": "list"
+        },
+        "score_rate_or_win_draw_loss": "not measured; one reply only",
+        "status": "COMPLETE_DEVELOPMENT_POSITION_DIAGNOSTIC",
+        "synthetic_world_manifest": "EX043_m996_synthetic_worlds_20261213.json",
+        "world_records": 48,
+        "worlds_per_position": 12
+      },
+      "type": "postmortem_or_decision_artifact"
+    }
+  ],
+  "cautions": [
+    "Do not label a decision incorrect solely because its realized outcome was unfavorable.",
+    "Privileged-information diagnostics must remain explicitly isolated from public-information analysis."
+  ],
+  "generated_at": "2026-12-27T13:36:50.332075+00:00",
+  "recommended_entrypoints": [
+    "research_evidence.py search \"decision diagnostic\" --kind artifact",
+    "position_lab.py list --category endgame --limit 20",
+    "Inspect postmortem/closeout files listed above for phase, regret, support, clock and opponent-reply evidence."
+  ],
+  "schema": "mitsake-decision-loss-index/v1"
+}

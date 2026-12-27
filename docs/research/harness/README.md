@@ -18,6 +18,15 @@ $py = 'C:\GitHub\scrabble\mitsake\.venv\Scripts\python.exe'
 & $py docs\research\tools\research_evidence.py ledger --seed 20304312
 & $py docs\research\tools\research_evidence.py build        # refresh after new records
 
+# 1b) Scientific support evidence bundle / compact briefing / bounded retrieval
+& $py docs\research\tools\scientific_support.py briefing
+& $py docs\research\tools\scientific_support.py card M1474
+& $py docs\research\tools\scientific_support.py transfer --id M1474
+& $py docs\research\tools\scientific_support.py power --id M1474
+& $py docs\research\tools\scientific_support.py contamination --id M1461
+& $py docs\research\tools\scientific_support.py allowance-audit --write
+& $py docs\research\tools\scientific_support.py build && & $py docs\research\tools\scientific_support.py verify
+
 # 2) Public position laboratory (hidden-information-safe public_view only)
 & $py docs\research\tools\position_lab.py sync
 & $py docs\research\tools\position_lab.py list --category endgame --limit 20
@@ -34,6 +43,8 @@ $py = 'C:\GitHub\scrabble\mitsake\.venv\Scripts\python.exe'
 | Path | Purpose |
 | --- | --- |
 | `docs/research/tools/research_evidence.py` | FTS5 index/search/related/closed/ledger/status CLI |
+| `docs/research/tools/scientific_support.py` | Rebuildable census/matrix/family/transfer/power/contamination/card briefing and bounded retrieval CLI |
+| `docs/research/support/` | Generated support evidence bundle, allowance audit, evaluation, and file-based handoff protocol |
 | `docs/research/tools/tests/test_research_evidence.py` | 12 isolated tests |
 | `docs/research/tools/index/research_index.sqlite` | Generated cache (rebuildable, ~30 MB; not authority) |
 | `docs/research/tools/position_lab.py` | Public position corpus sync/add/list/show/validate/stats |

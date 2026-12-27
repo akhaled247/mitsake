@@ -1,0 +1,165 @@
+{
+  "constraints": [
+    "Available resources are not authorization to purchase compute, enable paid inference, or install dependencies.",
+    "No GPU/VRAM measurement is asserted unless explicitly collected with a local read-only probe.",
+    "Do not run heavy benchmarks while an authorized timing-sensitive experiment is active."
+  ],
+  "cpu_count_logical": 16,
+  "cpu_model": "AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD",
+  "disk": {
+    "repo_drive_free_gb": 162.02,
+    "repo_drive_total_gb": 474.72
+  },
+  "existing_model_artifacts": {
+    "file_count": 17,
+    "sample": [
+      {
+        "path": "ai-vault-scrabble/AI_Vault/experiments/M-636_retry1_paired_world_raw.npz",
+        "size": 4161951
+      },
+      {
+        "path": "ai-vault-scrabble/AI_Vault/experiments/M1102_linear_baseline.pt",
+        "size": 5589
+      },
+      {
+        "path": "ai-vault-scrabble/AI_Vault/experiments/M1102_outcome_model.pt",
+        "size": 33317
+      },
+      {
+        "path": "ai-vault-scrabble/AI_Vault/experiments/M1102_training.npz",
+        "size": 107104
+      },
+      {
+        "path": "ai-vault-scrabble/AI_Vault/experiments/M1102_validation.npz",
+        "size": 54730
+      },
+      {
+        "path": "ai-vault-scrabble/AI_Vault/experiments/M1373_models/candidate.pt",
+        "size": 364034
+      },
+      {
+        "path": "ai-vault-scrabble/AI_Vault/experiments/M1373_models/unconditional.pt",
+        "size": 364238
+      },
+      {
+        "path": "ai-vault-scrabble/AI_Vault/experiments/M1373_models/wdl_only.pt",
+        "size": 363983
+      },
+      {
+        "path": "ai-vault-scrabble/AI_Vault/experiments/M1243_models/candidate.pt",
+        "size": 362246
+      },
+      {
+        "path": "ai-vault-scrabble/AI_Vault/experiments/M1243_models/control.pt",
+        "size": 361576
+      },
+      {
+        "path": "ai-vault-scrabble/AI_Vault/experiments/M-664_retry1_data/test.npz",
+        "size": 4269181
+      },
+      {
+        "path": "ai-vault-scrabble/AI_Vault/experiments/M-664_retry1_data/training.npz",
+        "size": 7294606
+      },
+      {
+        "path": "ai-vault-scrabble/AI_Vault/experiments/M-664_retry1_data/validation.npz",
+        "size": 4245009
+      },
+      {
+        "path": "ai-vault-scrabble/AI_Vault/experiments/M-664_checkpoints/M664_baseline.pt",
+        "size": 2005
+      },
+      {
+        "path": "ai-vault-scrabble/AI_Vault/experiments/M-664_checkpoints/M664_init66401_best.pt",
+        "size": 661540
+      },
+      {
+        "path": "ai-vault-scrabble/AI_Vault/experiments/M-664_checkpoints/M664_init66402_best.pt",
+        "size": 661540
+      },
+      {
+        "path": "ai-vault-scrabble/AI_Vault/experiments/M-664_checkpoints/M664_init66403_best.pt",
+        "size": 661540
+      }
+    ],
+    "total_bytes": 23974189
+  },
+  "external_engines": {
+    "local_tools_dirs": [
+      {
+        "is_dir": false,
+        "name": "macondo-cgp-bot.exe",
+        "path": ".tools/macondo-cgp-bot.exe"
+      },
+      {
+        "is_dir": true,
+        "name": "macondo-v0.13.8",
+        "path": ".tools/macondo-v0.13.8"
+      },
+      {
+        "is_dir": true,
+        "name": "macondo-v1.0.8",
+        "path": ".tools/macondo-v1.0.8"
+      }
+    ],
+    "quackle_path": "not found on PATH"
+  },
+  "feasibility_notes": [
+    "CPU-only evidence unless gpu.available is true with observed devices.",
+    "Learned-evaluator/training feasibility requires owner authorization for data generation and training budget.",
+    "Existing panel/turn artifacts and local model files are the cheapest source of decision-loss material; avoid regenerating games unless necessary."
+  ],
+  "generated_at": "2026-12-27T13:36:50.335157+00:00",
+  "gpu": {
+    "available": false,
+    "reason": "nvidia-smi not found on PATH; GPU/VRAM unverified"
+  },
+  "installed_optional_modules": {
+    "mpmath": true,
+    "networkx": true,
+    "numpy": true,
+    "pandas": false,
+    "psutil": false,
+    "scipy": false,
+    "sklearn": false,
+    "sympy": true,
+    "torch": true
+  },
+  "installed_optional_versions": {
+    "mpmath": "1.3.0",
+    "networkx": "3.7",
+    "numpy": "2.5.5",
+    "sympy": "1.14.0",
+    "torch": "2.14.0+cpu"
+  },
+  "platform": "win32",
+  "python": "3.15.2",
+  "ram_available_gb": 9.49,
+  "ram_total_gb": 27.67,
+  "schema": "mitsake-resource-snapshot/v1",
+  "teacher_generation": {
+    "reason": "No benchmark was run during support build; avoid disturbing active work. Use existing telemetry/owner-authorized measurement.",
+    "throughput_measured": false
+  },
+  "training_artifacts": {
+    "file_count": 22,
+    "sample_paths": [
+      "training/.gitkeep",
+      "training/__pycache__/m1243_spatial_value.cpython-313.pyc",
+      "training/__pycache__/m1243_spatial_value.cpython-315.pyc",
+      "training/__pycache__/m1373_evaluate.cpython-315.pyc",
+      "training/__pycache__/m1373_spatial_outcome.cpython-313.pyc",
+      "training/__pycache__/m1373_spatial_outcome.cpython-315.pyc",
+      "training/__pycache__/m1373_validate_smoke.cpython-315.pyc",
+      "training/__pycache__/m1400_frozen_spatial_proposal_screen.cpython-315.pyc",
+      "training/__pycache__/m1401_spatial_legal_action_order.cpython-313.pyc",
+      "training/__pycache__/test_m1243_spatial_value.cpython-313-pytest-9.1.1.pyc",
+      "training/__pycache__/test_m1373_spatial_outcome.cpython-315-pytest-9.1.1.pyc",
+      "training/__pycache__/test_m1373_spatial_outcome.cpython-315.pyc",
+      "training/m1243_spatial_value.py",
+      "training/m1373_evaluate.py",
+      "training/m1373_spatial_outcome.py"
+    ],
+    "total_bytes": 270488
+  }
+}

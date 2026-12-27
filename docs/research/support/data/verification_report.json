@@ -1,0 +1,30 @@
+{
+  "checks": [
+    "unique ids",
+    "evidence refs exist",
+    "CI ordering/shape",
+    "unit counts positive",
+    "power mean vs stored effect",
+    "structured record vs matrix effect/CI",
+    "transfer pair IDs and uniqueness",
+    "card uniqueness",
+    "source file readability"
+  ],
+  "counts": {
+    "cards": 20,
+    "census": 1466,
+    "matrix": 1466,
+    "power": 27,
+    "transfer_pairs": 14
+  },
+  "errors": 0,
+  "findings": [],
+  "generated_at": "2026-12-27T13:36:52.017578+00:00",
+  "limitations": [
+    "Checks are deterministic structural/consistency checks; they do not independently re-run historical statistical analyses or prove source truth.",
+    "Bootstrap CIs are preserved and not replaced by recomputed normal intervals."
+  ],
+  "ok": true,
+  "schema": "mitsake-support-verification/v1",
+  "warnings": 0
+}

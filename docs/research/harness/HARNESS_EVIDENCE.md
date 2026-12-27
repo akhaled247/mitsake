@@ -324,3 +324,27 @@ persists, and H-010 dependency requests only with concrete mathematical need.
   dashboard shows branch role/protected main/auto-push policy.
 - **Remaining:** remote commits already on main stay as published history; main
   advances only by reviewed PR + explicit owner approval; owner controls merge.
+
+## H-018 - Scientific support evidence bundle and bounded retrieval
+
+- **Mechanism:** stdlib `scientific_support.py` builds a rebuildable
+  `docs/research/support/` cache from authoritative artifacts: 1,466-ID census
+  (incl. data directories), provenance/confidence evidence matrix, family
+  summaries, linked screen-confirmation transfer pairs, unit-level power
+  recalculation, conservative 11-item foundational-contamination triage,
+  trajectory/decision-loss indexes, 20 pivotal cards, compact briefing, bounded
+  retrieval and file-based handoff queue. Reuses existing `research_evidence.py`
+  FTS search/related/ledger/status.
+- **Telemetry:** `allowance-audit` reads local OpenCode DB/context telemetry
+  read-only; separates measured token/tool/compaction facts, chars/4 estimates,
+  aggregate allowance meters and unavailable provider billing internals.
+- **Verification:** 9 isolated known-answer/adversarial tests pass; live build
+  indexes 1,466 IDs, 27 power rows, 14 transfer pairs, 20 cards; `verify` reports
+  0 errors/0 warnings; existing FTS index refreshed (5,237 docs/189 seed rows).
+- **Measured sample retrieval:** briefing ~2.2k tokens; M1474 card ~477 tokens
+  vs 12,652 B primary docs (~85% smaller at chars/4); M1485 card ~404 tokens vs
+  20,806 B (~92% smaller); M1479 card ~325 tokens vs 10,952 B (~88% smaller).
+- **Boundaries:** no engine/default/seed edits, no network/LLM calls, no new
+  dependencies/daemons, no direct session delivery claim (handoff is
+  owner-mediated unless channel explicitly authorized); no Astra-specific
+  efficiency benchmark claimed.
