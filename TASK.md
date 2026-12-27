@@ -87,6 +87,10 @@ Binding gates: [`CONSTRAINTS.md`](CONSTRAINTS.md).
 - **M1484 CLOSED / FEASIBILITY GATE FAILED.** T09 leaf-endgame enumeration on
   20 fresh local bag1-3 roots: 0/20 complete within 2,000 ms (median wall
   1,999.07 ms); closed without retuning or official seeds.
+- **M1485 CLOSED / DEVELOPMENT GATE FAILED.** Phase-conditioned static-equity
+  softmax reply (top-8, T=6/4 by projected bag) inside champion depth-1 6x4
+  changed 9/48 actions; wall p95/max 572.9/1,596.2 ms passed; proxy MP -0.0208
+  (CI crosses zero), spread -2.182; closed without retuning/official seeds.
 - **Strategic plateau / no active seed route (2026-12-27).** Discovery trigger
   scan and bounded reconsideration
   (`docs/research/discovery/RECONSIDERATION_2026-12-27.md`) found no

@@ -41,7 +41,9 @@ checkpoints, and `docs/archive/`.
   without official seeds. M1483 fixed-alpha CVaR25 vs EV closed (7/48 changes,
   held-out mean -0.378, CVaR25 -0.294, both CI cross zero) without official
   seeds. M1484 T09 leaf-endgame enumeration feasibility closed (0/20 roots
-  complete within 2,000 ms) without official seeds. Strategic plateau: no
+  complete within 2,000 ms) without official seeds. M1485 phase-conditioned
+  softmax reply closed (9/48 changes, proxy MP -0.0208 CI crosses zero) without
+  official seeds. Strategic plateau: no
   active seed reservation or panel; small mechanisms closed on tested cohorts,
   and a materially new source-backed mechanism or resource decision is required
   before further seed spend. Discovery reconsideration:
