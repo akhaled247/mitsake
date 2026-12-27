@@ -57,6 +57,7 @@ def main(argv=None) -> int:
         run_tests(root, "docs/research/discovery/tests"),
         run_tests(root, "docs/research/foundation/tests"),
         run_tests(root, "docs/research/context_hygiene/tests"),
+        run_tests(root, "docs/research/workflow/tests"),
     ]
     checks.append({"name": "unit_tests", "ok": all(t["ok"] for t in tests),
                    "detail": f"{sum((t['tests'] or 0) for t in tests)} tests; "

@@ -35,6 +35,11 @@ keeps producing its normal research records; the dashboard consumes them.
   - `FoundationHealthCollector` (60 s): read-only foundation health, production
     identity/drift, restrictions/blockers, descriptive ROI and capability index
     presence via `docs/research/foundation/foundation_guard.compute_health`.
+  - `GitSyncCollector` (30 s): read-only local state file from
+    `docs/research/workflow/git_sync.py` at
+    `%LOCALAPPDATA%\Mitsake\git_sync\state.json` (or
+    `MITSAKE_GIT_SYNC_STATE_DIR`); reports branch/head/ahead/halted/error/overdue
+    and raises git-sync alerts. No network calls from the dashboard.
 - **Backend (`observability/server.py`):** stdlib `ThreadingHTTPServer` bound to
   `127.0.0.1`; precomputed snapshots served JSON; strict read-only (POST/PUT/
   DELETE/PATCH return 405); `/api/health`; CSP/security headers; artifact viewer
@@ -125,14 +130,14 @@ excerpts) is displayed as source excerpts, not interpreted into new conclusions.
 
 ## Verification
 
-- 26 isolated unit/integration tests:
+- 29 isolated unit/integration tests:
   `mitsake\.venv\Scripts\python.exe -m unittest discover -s observability\tests -p "test_*.py" -v`
   covering parsers, malformed/partial/rotated JSONL, outcomes, compatible config
   groups, ETA stable/variable/indeterminate/complete/paused, command parsing,
   concurrent experiments, latest completed/pending/missing records, process
   attribution/PID reuse/start/stop/CPU, stale collector preservation, allowance
   projection, foundation collector fixture/missing/unavailable wrapping,
-  foundation snapshot alerts/tab/status labels, HTTP health/security/read-only/
+  foundation snapshot alerts/tab/status labels, git-sync state fixture/missing/overdue and blocked/error/stale alerts/UI tokens, HTTP health/security/read-only/
   artifact restrictions, frontend JS syntax, and no hard-coded live research
   values.
 - Live verification evidence and measured resource overhead:

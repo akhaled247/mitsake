@@ -285,3 +285,25 @@ persists, and H-010 dependency requests only with concrete mathematical need.
   findings across 21 active untrusted/generated docs); 6 hygiene tests pass;
   harness_eval 13 checks/59 tests all_ok.
 - **Rollback:** archive manifest restore tool or git revert; no evidence deleted.
+
+
+## H-016 - Guarded 30-minute Git synchronization
+
+- **Authorization:** explicit owner authorization for unattended pushes to
+  existing `origin` (`https://github.com/akhaled247/mitsake.git`) on designated
+  development branch `main` and harness branches `harness/*`; owner retains
+  merge control. Policy: `docs/research/workflow/GIT_SYNC_POLICY.md`.
+- **Mechanism:** stdlib `git_sync.py` + `git_sync_policy.json`; shared
+  `version_control_policy.validate_commits/range` checks messages, attribution,
+  restricted paths, secrets, file size; fast-forward-only push of existing
+  compliant commits; no stage/commit/pull/merge/rebase/force/worktree mutation;
+  existing persistence scheduler wrapper invokes with 1800 s throttle/lock and
+  out-of-repo state/log; bounded transient retries; latched stop on
+  divergence/policy/auth/hook failures; dashboard collector/card/alerts.
+- **Verification:** 9 workflow tests, 9 VCS policy tests, 29 observability tests,
+  harness_eval 68 tests/13 checks all_ok; live up_to_date state and dashboard
+  `/api/snapshot` healthy; no network/inference in dashboard.
+- **Overhead:** zero inference; minute-tick no-op cheap; actual sync only
+  ls-remote + unpushed commit validation + push when ahead.
+- **Rollback:** remove git_sync call from `scheduled_tick.cmd`/workflow/dashboard
+  additions; clear local state/latch; no history rewrite.

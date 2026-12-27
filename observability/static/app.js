@@ -803,7 +803,52 @@
     c2.appendChild(h('div', { class: 'tiny prose' }, (snap.known_gaps || []).join('\n')));
     grid.append(c1, c2);
     root.appendChild(grid);
+    root.appendChild(renderGitSync());
     return root;
+  }
+
+  function gitSyncTone(g) {
+    if (!g.available) return 'neutral';
+    if (g.halted || g.status === 'blocked') return 'bad';
+    if (g.status === 'error' || g.consecutive_failures) return 'warn';
+    if (g.overdue) return 'warn';
+    if (g.status === 'pushed' || g.status === 'up_to_date') return 'good';
+    return 'neutral';
+  }
+
+  function renderGitSync() {
+    const g = S.snapshot.git_sync || {};
+    const card = h('section', { class: 'card' });
+    card.appendChild(h('h2', null, 'Git synchronization (existing scheduler, 30-min throttle)'));
+    if (!g.available) {
+      card.appendChild(h('div', { class: 'pill-row' }, badge('unavailable', 'warn')));
+      card.appendChild(h('div', { class: 'muted prose' }, 'Git sync state unavailable: ' + (g.reason || 'state file not yet written')));
+      return card;
+    }
+    card.appendChild(h('div', { class: 'pill-row' },
+      badge(g.status || 'unknown', gitSyncTone(g)),
+      g.halted ? badge('HALTED', 'bad') : null,
+      g.overdue ? badge('OVERDUE', 'warn') : null,
+      g.branch ? h('span', { class: 'mono' }, g.branch) : null));
+    card.appendChild(kv([
+      ['Remote', g.remote || '-'],
+      ['Local HEAD', (g.local_head || '-').slice(0, 12)],
+      ['Remote HEAD', (g.remote_head || '-').slice(0, 12)],
+      ['Ahead', g.ahead_count ?? '-'],
+      ['Last attempt', g.last_attempt_at ? `${fmtTime(g.last_attempt_at)} (${fmtRel(g.last_attempt_at)})` : '-'],
+      ['Last success', g.last_success_at ? `${fmtTime(g.last_success_at)} (${fmtRel(g.last_success_at)})` : '-'],
+      ['Last push', g.last_push_at ? `${fmtTime(g.last_push_at)} (${fmtRel(g.last_push_at)})` : '-'],
+      ['Stop reason', g.stop_reason || 'none'],
+      ['Consecutive failures', g.consecutive_failures ?? 0],
+      ['Last error', g.last_error || 'none'],
+      ['Policy violations', (g.policy_violations || []).slice(0, 5).join('; ') || 'none'],
+      ['State path', g.state_path || '-'],
+    ], true));
+    if ((g.last_pushed_commits || []).length) {
+      card.appendChild(h('div', { class: 'section-label' }, `Last pushed commits (${g.last_pushed_commits.length})`));
+      card.appendChild(h('div', { class: 'tiny mono' }, g.last_pushed_commits.slice(0, 10).join('\n')));
+    }
+    return card;
   }
 
   function render() {

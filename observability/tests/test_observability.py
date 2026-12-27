@@ -402,6 +402,93 @@ class FoundationObservabilityTests(unittest.TestCase):
         self.assertIn("S.tab === 'foundation'", app)
 
 
+class GitSyncObservabilityTests(unittest.TestCase):
+    def test_collector_reads_state_missing_and_overdue(self):
+        d = mk_temp()
+        missing = collectors.GitSyncCollector(d / "state.json").collect()
+        self.assertFalse(missing["available"])
+        now_ms = int(time.time() * 1000)
+        p = d / "state.json"
+        p.write_text(json.dumps({
+            "schema": "mitsake-git-sync-state/v1", "status": "pushed", "branch": "main",
+            "remote": "origin", "local_head": "a" * 40, "remote_head": "a" * 40,
+            "ahead_count": 0, "halted": False, "last_attempt_at_ms": now_ms,
+            "consecutive_failures": 0, "last_pushed_commits": ["a" * 40],
+        }), encoding="utf-8")
+        data = collectors.GitSyncCollector(p).collect()
+        self.assertTrue(data["available"])
+        self.assertEqual(data["status"], "pushed")
+        self.assertFalse(data["overdue"])
+        self.assertEqual(data["last_attempt_age_seconds"], 0.0)
+        p.write_text(json.dumps({
+            "schema": "mitsake-git-sync-state/v1", "status": "up_to_date", "branch": "main",
+            "halted": False, "last_attempt_at_ms": now_ms - 5000 * 1000,
+        }), encoding="utf-8")
+        old = collectors.GitSyncCollector(p).collect()
+        self.assertTrue(old["overdue"])
+        self.assertGreater(old["last_attempt_age_seconds"], 4000)
+
+    def test_snapshot_surfaces_git_sync_blocked_error_and_stale_alerts(self):
+        class FakeCollector:
+            def __init__(self, data):
+                self._data = data
+                self.interval = 60
+            def get_data(self):
+                return self._data
+            def health(self):
+                return {"healthy": True, "stale": False, "age_seconds": 0, "error": None}
+        class FakeCfg:
+            host = "127.0.0.1"
+            port = 1
+            db = "fixture.sqlite"
+            def main_session_id(self):
+                return ("sid_fixture", "fixture")
+
+        def snap_for(git_sync):
+            data = {
+                "runtime": {}, "context": {}, "allowance": {}, "processes": {"processes": []},
+                "experiments": {"active_experiments": [], "between_experiments": True, "checkpoint": {}},
+                "supervisor": {"state": "ACTIVE_RESEARCH", "healthy": True}, "history": {},
+                "efficiency": {}, "foundation": {}, "git_sync": git_sync,
+            }
+            svc = collectors.DashboardService.__new__(collectors.DashboardService)
+            svc.cfg = FakeCfg()
+            svc.collectors = {name: FakeCollector(value) for name, value in data.items()}
+            svc.started_at = time.time()
+            svc.last_snapshot_ms = None
+            svc._file_mtime_ms = lambda p: None
+            return svc.snapshot()
+
+        blocked = snap_for({"available": True, "status": "blocked", "halted": True,
+                            "stop_reason": "policy_violation", "last_error": "bad message",
+                            "state_path": "fixture/state.json", "overdue": False,
+                            "consecutive_failures": 1})
+        alerts = {(a["kind"], a["severity"]) for a in blocked["alerts"]}
+        self.assertIn(("git_sync_blocked", "bad"), alerts)
+        self.assertEqual(blocked["git_sync"]["stop_reason"], "policy_violation")
+        self.assertIn("git_sync", blocked["provenance"]["sources"])
+
+        err = snap_for({"available": True, "status": "error", "halted": False,
+                        "stop_reason": "transient_network_error", "last_error": "timeout",
+                        "state_path": "fixture/state.json", "overdue": True,
+                        "consecutive_failures": 2})
+        alerts = {(a["kind"], a["severity"]) for a in err["alerts"]}
+        self.assertIn(("git_sync_error", "warn"), alerts)
+        self.assertIn(("git_sync_stale", "warn"), alerts)
+
+        unavailable = snap_for({"available": False, "reason": "state missing",
+                                "state_path": "fixture/state.json"})
+        alerts = {(a["kind"], a["severity"]) for a in unavailable["alerts"]}
+        self.assertIn(("git_sync_unavailable", "warn"), alerts)
+
+    def test_git_sync_ui_rendering_tokens(self):
+        app = (OBS / "static" / "app.js").read_text(encoding="utf-8")
+        for token in ("renderGitSync", "gitSyncTone", "Git synchronization",
+                      "Git sync state unavailable", "Last pushed commits", "Policy violations"):
+            self.assertIn(token, app)
+        self.assertIn("renderGitSync()", app)
+
+
 class SecurityAndHttpTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

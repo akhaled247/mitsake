@@ -1341,6 +1341,52 @@ class FoundationHealthCollector(BaseCollector):
         return data
 
 
+class GitSyncCollector(BaseCollector):
+    """Read-only view of local Git sync state written outside the repository."""
+
+    def __init__(self, state_path=None):
+        super().__init__("git_sync", interval=30, stale_after_s=120)
+        self.state_path = Path(state_path) if state_path else self._default_state_path()
+
+    @staticmethod
+    def _default_state_path() -> Path:
+        override = os.environ.get("MITSAKE_GIT_SYNC_STATE_DIR")
+        if override:
+            return Path(override).expanduser() / "state.json"
+        local = os.environ.get("LOCALAPPDATA")
+        if local:
+            return Path(local) / "Mitsake" / "git_sync" / "state.json"
+        return Path.home() / ".local" / "share" / "mitsake" / "git_sync" / "state.json"
+
+    def collect(self):
+        collected = iso_from_ms(now_ms())
+        if not self.state_path.is_file():
+            return {"schema": "mitsake-git-sync-state/v1", "available": False,
+                    "reason": "git sync state missing (scheduler has not run yet)",
+                    "state_path": str(self.state_path), "collected_at": collected}
+        try:
+            data = json.loads(self.state_path.read_text(encoding="utf-8-sig"))
+            if not isinstance(data, dict):
+                raise ValueError("state file is not an object")
+        except Exception as exc:
+            return {"schema": "mitsake-git-sync-state/v1", "available": False,
+                    "reason": f"git sync state unreadable: {exc}",
+                    "state_path": str(self.state_path), "collected_at": collected}
+        data = dict(data)
+        data["available"] = True
+        data["state_path"] = str(self.state_path)
+        data["collected_at"] = collected
+        last_ms = data.get("last_attempt_at_ms")
+        age_s = None
+        overdue = True
+        if isinstance(last_ms, (int, float)) and last_ms > 0:
+            age_s = max(0.0, (now_ms() - last_ms) / 1000.0)
+            overdue = age_s > 4500.0  # 75 min: 2.5x the 30-min interval
+        data["last_attempt_age_seconds"] = round(age_s, 1) if age_s is not None else None
+        data["overdue"] = overdue
+        return data
+
+
 class DashboardService:
     def __init__(self, cfg: ServiceConfig):
         self.cfg = cfg
@@ -1356,6 +1402,7 @@ class DashboardService:
             "history": HistoryCollector(self.json_cache, self.dir_cache),
             "efficiency": EfficiencyCollector(cfg),
             "foundation": FoundationHealthCollector(ROOT),
+            "git_sync": GitSyncCollector(),
         }
         self.started_at = time.time()
         self._stop = threading.Event()
@@ -1399,6 +1446,7 @@ class DashboardService:
         history = get("history") or {}
         eff = get("efficiency") or {}
         foundation = get("foundation") or {}
+        git_sync = get("git_sync") if "git_sync" in self.collectors else {}
         main_sid, main_sid_source = self.cfg.main_session_id()
         # process attribution
         active = expdata.get("active_experiments") or []
@@ -1551,6 +1599,28 @@ class DashboardService:
                 alerts.append({"severity": "bad", "kind": "foundation_failed",
                                "message": f"Foundation verification failed for: {', '.join(failed)}",
                                "source": "docs/research/foundation/verification"})
+        if git_sync:
+            gs_source = str(git_sync.get("state_path") or "git sync local state")
+            if not git_sync.get("available"):
+                alerts.append({"severity": "warn", "kind": "git_sync_unavailable",
+                               "message": f"Git sync state unavailable: {git_sync.get('reason', 'missing')}",
+                               "source": gs_source})
+            else:
+                gs_status = str(git_sync.get("status") or "unknown")
+                gs_reason = git_sync.get("stop_reason")
+                gs_error = git_sync.get("last_error")
+                if git_sync.get("halted") or gs_status == "blocked":
+                    alerts.append({"severity": "bad", "kind": "git_sync_blocked",
+                                   "message": f"Git sync halted ({gs_reason or gs_status}): {gs_error or 'inspect git sync state'}",
+                                   "source": gs_source})
+                elif gs_status in ("error", "retry_exhausted") or int(git_sync.get("consecutive_failures") or 0) > 0:
+                    alerts.append({"severity": "warn", "kind": "git_sync_error",
+                                   "message": f"Git sync error ({gs_reason or gs_status}; failures={git_sync.get('consecutive_failures', 0)}): {gs_error or ''}",
+                                   "source": gs_source})
+                if git_sync.get("overdue"):
+                    alerts.append({"severity": "warn", "kind": "git_sync_stale",
+                                   "message": f"Git sync state overdue/stale (last attempt age {git_sync.get('last_attempt_age_seconds')}s; expected every 30 min)",
+                                   "source": gs_source})
         snapshot = {
             "schema": "mitsake-observability-snapshot/v1",
             "generated_at": iso_from_ms(now_ms()), "generated_ms": now_ms(),
@@ -1589,6 +1659,7 @@ class DashboardService:
                                        "note": "full event history not persisted by OpenCode local API; current counter shown"},
             },
             "foundation": foundation,
+            "git_sync": git_sync,
             "alerts": alerts,
             "known_gaps": [
                 "GPU utilization unavailable (no supported local telemetry configured)",
@@ -1608,6 +1679,7 @@ class DashboardService:
                     "supervisor": "docs/research/persistence/EXECUTION_STATE.json",
                     "processes": "Windows Win32_Process (read-only CIM query)",
                     "foundation": "docs/research/foundation/{REMEDIATION_REGISTER.json,PRODUCTION_IDENTITIES.json,verification/} via foundation_guard.compute_health",
+                    "git_sync": str(git_sync.get("state_path") or "out-of-repo git sync local state (dual-controlled fast-forward sync)"),
                 },
                 "collector_health": health,
                 "derived_values": {

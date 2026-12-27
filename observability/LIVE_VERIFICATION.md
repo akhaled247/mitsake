@@ -90,3 +90,18 @@ source scan containing no hard-coded live research values/session IDs.
   drift `verified_match_native_binary_stale`, alert `foundation_blockers`.
 - Served `/app.js` contains `renderFoundation`; `/` contains
   `data-tab="foundation"`. No static live values added to production code.
+
+
+## Addendum: guarded Git-sync status (2026-12-26)
+
+- `GitSyncCollector` reads the out-of-repo daily-driver state
+  `%LOCALAPPDATA%\Mitsake\git_sync\state.json` (no network from dashboard).
+- After implementing `docs/research/workflow/git_sync.py`, running
+  `--action sync --force` verified live remote head matched local head
+  (`up_to_date`, `ahead_count=0`) and wrote state; dashboard restarted on pid
+  **25580**.
+- Live `/api/snapshot` (~104 KB): `git_sync.available=true`,
+  `status=up_to_date`, `branch=main`, `ahead=0`, `overdue=false`, collector
+  healthy; no git-sync alert generated. Served `/app.js` contains
+  `renderGitSync`; System tab renders Git synchronization card.
+- Tests: 29 observability tests pass (3 git-sync collector/alert/UI tests).
