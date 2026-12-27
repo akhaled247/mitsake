@@ -87,7 +87,8 @@ class Handler(BaseHTTPRequestHandler):
         self._security_headers(no_store=no_store)
         self.send_header("Content-Length", str(len(body)))
         self.end_headers()
-        self.wfile.write(body)
+        if not getattr(self, "_head_only", False):
+            self.wfile.write(body)
 
     def _text(self, code, text, ctype="text/plain; charset=utf-8"):
         body = text.encode("utf-8", "replace")
@@ -95,7 +96,8 @@ class Handler(BaseHTTPRequestHandler):
         self._security_headers(ctype=ctype, no_store=False)
         self.send_header("Content-Length", str(len(body)))
         self.end_headers()
-        self.wfile.write(body)
+        if not getattr(self, "_head_only", False):
+            self.wfile.write(body)
 
     def _method_not_allowed(self):
         self._json(405, {"error": "read_only_endpoint", "message": "dashboard is read-only"})
@@ -103,8 +105,17 @@ class Handler(BaseHTTPRequestHandler):
     do_POST = do_PUT = do_DELETE = do_PATCH = lambda self: self._method_not_allowed()
 
     def do_HEAD(self):
-        self._serve_head_only = True
-        self.do_GET()
+        self._head_only = True
+        try:
+            self.do_GET()
+        finally:
+            self._head_only = False
+
+    def _server_snapshot(self):
+        try:
+            return self.server.snapshot(), None
+        except Exception as exc:
+            return None, f"{type(exc).__name__}: {exc}"
 
     def do_GET(self):
         parsed = urllib.parse.urlparse(self.path)
@@ -112,21 +123,26 @@ class Handler(BaseHTTPRequestHandler):
         if path == "/api/health":
             return self._health()
         if path == "/api/snapshot":
-            try:
-                snap = self.server.snapshot()
-                return self._json(200, snap)
-            except Exception as exc:
-                return self._json(500, {"error": "snapshot_failed", "message": f"{type(exc).__name__}: {exc}"})
+            snap, err = self._server_snapshot()
+            if err:
+                return self._json(500, {"error": "snapshot_failed", "message": err})
+            return self._json(200, snap)
         if path == "/api/collectors":
-            snap = self.server.snapshot()
+            snap, err = self._server_snapshot()
+            if err:
+                return self._json(500, {"error": "snapshot_failed", "message": err})
             return self._json(200, {"generated_at": snap.get("generated_at"), "collectors": snap.get("collectors")})
         if path == "/api/experiments":
-            snap = self.server.snapshot()
+            snap, err = self._server_snapshot()
+            if err:
+                return self._json(500, {"error": "snapshot_failed", "message": err})
             return self._json(200, {"generated_at": snap.get("generated_at"), "experiments": (snap.get("history") or {}).get("experiments"),
                                     "parse_issues": (snap.get("history") or {}).get("parse_issues")})
         if path.startswith("/api/experiment/") and path.count("/") == 3:
             exp_id = urllib.parse.unquote(path.rsplit("/", 1)[-1])
-            snap = self.server.snapshot()
+            snap, err = self._server_snapshot()
+            if err:
+                return self._json(500, {"error": "snapshot_failed", "message": err})
             for e in snap.get("history", {}).get("experiments", []):
                 if str(e.get("id")) == str(exp_id):
                     return self._json(200, e)
@@ -151,7 +167,7 @@ class Handler(BaseHTTPRequestHandler):
             self._security_headers(ctype=ctype + "; charset=utf-8", no_store=False)
             self.send_header("Content-Length", str(len(body)))
             self.end_headers()
-            if not getattr(self, "_serve_head_only", False):
+            if not getattr(self, "_head_only", False):
                 self.wfile.write(body)
         except Exception as exc:
             return self._json(500, {"error": "static_read_failed", "message": str(exc)})
@@ -200,7 +216,7 @@ class Handler(BaseHTTPRequestHandler):
                 data = f.read(max_bytes + 1)
             truncated = len(data) > max_bytes
             text = data[:max_bytes].decode("utf-8", "replace")
-            text = redact(text, 60000)
+            text = redact(text, 60000, collapse=False)
             return self._json(200, {"path": rel, "size_bytes": size, "truncated": truncated, "content": text})
         except Exception as exc:
             return self._json(500, {"error": "artifact_read_failed", "message": f"{type(exc).__name__}: {exc}"})

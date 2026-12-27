@@ -2,8 +2,8 @@
 (() => {
   'use strict';
   const S = {
-    snapshot: null, connected: false, error: null, lastFetchAt: 0,
-    tab: 'overview', expanded: new Set(), search: '', outcomeFilter: 'all',
+    snapshot: null, connected: false, error: null, lastFetchAt: 0, inFlight: false,
+    tab: 'overview', expanded: new Set(), openDetails: new Set(), search: '', outcomeFilter: 'all',
     modalOpen: false, loading: true,
   };
   const PALETTE = ['#5aa9ff', '#42d392', '#f2c14e', '#c084fc', '#ff8f6b', '#6bd5e1', '#f472b6', '#a3e635'];
@@ -31,6 +31,14 @@
     return el;
   }
   function clear(el) { while (el.firstChild) el.removeChild(el.firstChild); return el; }
+  function detailsBox(key, label, ...children) {
+    const d = h('details', { dataset: { persistKey: key }, open: S.openDetails.has(key) ? '' : null },
+      h('summary', null, label), ...children);
+    d.addEventListener('toggle', () => {
+      if (d.open) S.openDetails.add(key); else S.openDetails.delete(key);
+    });
+    return d;
+  }
   function fmtNum(n, digits = null) {
     if (n === null || n === undefined || Number.isNaN(Number(n))) return '—';
     const x = Number(n);
@@ -204,7 +212,7 @@
     left.appendChild(h('h2', { class: 'card-title' }, exp.title || exp.id || 'Active research job'));
     head.appendChild(left);
     const links = h('div', { class: 'link-row' });
-    if (exp.links) for (const l of exp.links.filter(x => x.path).slice(0, 5)) links.appendChild(evidenceButton(l.path, l.label || 'evidence'));
+    if (exp.links) for (const l of exp.links.filter(x => x.path).slice(0, 20)) links.appendChild(evidenceButton(l.path, l.label || 'evidence'));
     head.appendChild(links);
     card.appendChild(head);
 
@@ -350,15 +358,12 @@
       card.appendChild(h('div', { class: 'section-label' }, 'Uncertain attribution (repository-related but not matched to active job)'));
       card.appendChild(processTable(p.uncertain || []));
     }
-    card.appendChild(h('details', null,
-      h('summary', null, `Harness / infrastructure processes (${(p.harness || []).length})`),
+    card.appendChild(detailsBox('processes-harness', `Harness / infrastructure processes (${(p.harness || []).length})`,
       processTable(p.harness || [])));
-    card.appendChild(h('details', null,
-      h('summary', null, `OpenCode runtime / service processes (${(p.opencode_service || []).length})`),
+    card.appendChild(detailsBox('processes-opencode', `OpenCode runtime / service processes (${(p.opencode_service || []).length})`,
       processTable(p.opencode_service || [])));
     if ((p.recent_ended || []).length) {
-      card.appendChild(h('details', null,
-        h('summary', null, `Recently disappeared processes (${p.recent_ended.length})`),
+      card.appendChild(detailsBox('processes-ended', `Recently disappeared processes (${p.recent_ended.length})`,
         h('div', { class: 'tiny prose' }, p.recent_ended.map(x => `${x.last_seen} — ${x.observed}`).join('\n'))));
     }
     if (ps.gpu && !ps.gpu.available) card.appendChild(h('div', { class: 'tiny' }, `GPU telemetry: unavailable (${ps.gpu.reason || 'not configured'})`));
@@ -399,10 +404,19 @@
     const active = snap.current_experiments || [];
     if (!active.length) {
       const card = h('section', { class: 'card' });
-      card.appendChild(h('div', { class: 'pill-row' }, badge('BETWEEN EXPERIMENTS', 'warn'), badge('no active benchmark job detected', 'neutral')));
-      card.appendChild(h('h2', { class: 'card-title' }, 'Main agent is between benchmark runs'));
-      card.appendChild(h('div', { class: 'muted prose' }, 'No OpenCode-managed job with a running progress workload was detected. The main agent may be reasoning, implementing, analyzing results, or waiting. Current checkpoint context:'));
-      card.appendChild(quote(snap.current_checkpoint?.next_action || snap.current_checkpoint?.objective || 'Checkpoint not available'));
+      if (snap.between_experiments === false) {
+        card.appendChild(h('div', { class: 'pill-row' }, badge('EXPERIMENTS UNAVAILABLE', 'warn'), badge('active state unknown', 'neutral')));
+        card.appendChild(h('h2', { class: 'card-title' }, 'Active experiment telemetry unavailable'));
+        card.appendChild(h('div', { class: 'muted prose' }, 'The experiment/job collector has no current data or its latest refresh failed. This view is not evidence that no benchmark is running; see collector alerts and System & provenance.'));
+        if (snap.current_checkpoint?.next_action || snap.current_checkpoint?.objective) {
+          card.appendChild(quote(snap.current_checkpoint.next_action || snap.current_checkpoint.objective));
+        }
+      } else {
+        card.appendChild(h('div', { class: 'pill-row' }, badge('BETWEEN EXPERIMENTS', 'warn'), badge('no active benchmark job detected', 'neutral')));
+        card.appendChild(h('h2', { class: 'card-title' }, 'Main agent is between benchmark runs'));
+        card.appendChild(h('div', { class: 'muted prose' }, 'No OpenCode-managed job with a running progress workload was detected. The main agent may be reasoning, implementing, analyzing results, or waiting. Current checkpoint context:'));
+        card.appendChild(quote(snap.current_checkpoint?.next_action || snap.current_checkpoint?.objective || 'Checkpoint not available'));
+      }
       root.appendChild(card);
     } else {
       for (const exp of active) root.appendChild(renderCurrentExperiment(exp));
@@ -515,13 +529,13 @@
     c3.appendChild(h('h2', null, 'Hypothesis backlog / recent negative results'));
     c3.appendChild(h('div', { class: 'section-label' }, 'Backlog headings'));
     c3.appendChild(h('div', { class: 'tiny' }, (hist.backlog_headings || []).join(' · ') || 'No backlog headings parsed'));
-    if (hist.backlog_excerpt) c3.appendChild(h('details', null, h('summary', null, 'Backlog excerpt (source: HYPOTHESIS_BACKLOG.md)'), h('div', { class: 'quote prose' }, hist.backlog_excerpt)));
-    if (hist.negative_results_excerpt) c3.appendChild(h('details', null, h('summary', null, 'NEGATIVE_RESULTS.md excerpt'), h('div', { class: 'quote prose' }, hist.negative_results_excerpt)));
+    if (hist.backlog_excerpt) c3.appendChild(detailsBox('history-backlog', 'Backlog excerpt (source: HYPOTHESIS_BACKLOG.md)', h('div', { class: 'quote prose' }, hist.backlog_excerpt)));
+    if (hist.negative_results_excerpt) c3.appendChild(detailsBox('history-negative', 'NEGATIVE_RESULTS.md excerpt', h('div', { class: 'quote prose' }, hist.negative_results_excerpt)));
     const c4 = h('section', { class: 'card' });
     c4.appendChild(h('h2', null, 'Cumulative validated baseline'));
     c4.appendChild(h('div', { class: 'tiny' }, 'No new validated improvement is inferred by this dashboard. Baseline excerpt from checkpoint / CHAMPION_REGISTRY:'));
     c4.appendChild(quote(snap.baseline_champion || 'not available'));
-    if (snap.champion_registry_excerpt) c4.appendChild(h('details', null, h('summary', null, 'CHAMPION_REGISTRY.md excerpt'), h('div', { class: 'quote prose' }, snap.champion_registry_excerpt)));
+    if (snap.champion_registry_excerpt) c4.appendChild(detailsBox('history-champion', 'CHAMPION_REGISTRY.md excerpt', h('div', { class: 'quote prose' }, snap.champion_registry_excerpt)));
     top.append(c1, c2);
     root.appendChild(top);
     const mid = h('div', { class: 'grid equal' }); mid.append(c3, c4); root.appendChild(mid);
@@ -742,8 +756,7 @@
     root.appendChild(tableCard);
 
     const subCard = h('section', { class: 'card' });
-    subCard.appendChild(h('details', null,
-      h('summary', null, `Subsystem coverage (${(f.subsystems || []).length})`),
+    subCard.appendChild(detailsBox('foundation-subsystems', `Subsystem coverage (${(f.subsystems || []).length})`,
       (() => {
         const st = h('table');
         st.appendChild(h('thead', null, h('tr', null, ['Subsystem', 'Name', 'Health', 'Related items', 'Coverage'].map(x => h('th', null, x)))));
@@ -813,7 +826,7 @@
     if (g.halted || st === 'blocked') return 'bad';
     if (st === 'error' || g.consecutive_failures) return 'warn';
     if (g.overdue) return 'warn';
-    if (st === 'pending_next_sync') return 'warn';
+    if (st === 'pending_next_sync' || st === 'branch_changed_since_sync') return 'warn';
     if (st === 'pushed' || st === 'up_to_date') return 'good';
     return 'neutral';
   }
@@ -838,6 +851,7 @@
       ['Protected integration branches', (g.protected_branches || []).join(', ') || 'main'],
       ['State snapshot branch/HEAD', `${g.branch || '-'} @ ${(g.local_head || '-').slice(0, 12)}`],
       ['Current local branch/HEAD', `${g.current_branch || g.branch || '-'} @ ${(g.current_local_head || g.local_head || '-').slice(0, 12)}`],
+      ['Branch changed since last sync', g.branch_changed_since_sync ? 'yes (next sync refreshes state)' : 'no'],
       ['Remote HEAD', (g.remote_head || '-').slice(0, 12)],
       ['Ahead at last sync', g.ahead_count ?? '-'],
       ['Unpushed commits since last sync', g.unpushed_since_last_sync ?? (g.local_head_changed_since_sync ? 'yes (pending)' : '0')],
@@ -861,9 +875,20 @@
   function render() {
     renderHeader();
     renderAlerts();
-    const content = clear($('#content'));
+    const contentNode = clear($('#content'));
+    const active = document.activeElement;
+    let focusState = null;
+    if (active && active.id && contentNode.contains(active)) {
+      focusState = { id: active.id, start: null, end: null };
+      try {
+        if (typeof active.selectionStart === 'number') {
+          focusState.start = active.selectionStart;
+          focusState.end = active.selectionEnd;
+        }
+      } catch (_) {}
+    }
     if (!S.snapshot) {
-      content.appendChild(h('div', { class: 'card' }, h('div', { class: 'muted' }, S.error ? 'Unable to load snapshot: ' + S.error : 'Loading live snapshot…')));
+      contentNode.appendChild(h('div', { class: 'card' }, h('div', { class: 'muted' }, S.error ? 'Unable to load snapshot: ' + S.error : 'Loading live snapshot…')));
       return;
     }
     let view;
@@ -872,21 +897,48 @@
     else if (S.tab === 'foundation') view = renderFoundation();
     else if (S.tab === 'system') view = renderSystem();
     else view = renderOverview();
-    content.appendChild(view);
-    content.appendChild(h('div', { class: 'footer-note' }, 'Read-only localhost observability · no LLM calls · auto-refresh 3s · values derive from listed sources; stale/unavailable values are labeled.'));
+    contentNode.appendChild(view);
+    contentNode.appendChild(h('div', { class: 'footer-note' }, 'Read-only localhost observability · no LLM calls · auto-refresh 3s · values derive from listed sources; stale/unavailable values are labeled.'));
+    if (focusState) {
+      const el = document.getElementById(focusState.id);
+      if (el && el.focus) {
+        try { el.focus({ preventScroll: true }); } catch (_) { try { el.focus(); } catch (_) {} }
+        if (focusState.start != null && typeof el.setSelectionRange === 'function') {
+          try { el.setSelectionRange(focusState.start, focusState.end); } catch (_) {}
+        }
+      }
+    }
   }
 
   async function refresh() {
+    if (S.inFlight) return;
+    S.inFlight = true;
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 8000);
+    let nextSnap;
     try {
-      const r = await fetch('/api/snapshot', { cache: 'no-store' });
+      const r = await fetch('/api/snapshot', { cache: 'no-store', signal: ctrl.signal });
       if (!r.ok) throw new Error('HTTP ' + r.status);
-      const snap = await r.json();
-      S.snapshot = snap; S.connected = true; S.error = null; S.lastFetchAt = Date.now(); S.loading = false;
+      nextSnap = await r.json();
+    } catch (e) {
+      clearTimeout(timer);
+      S.inFlight = false;
+      S.connected = false;
+      S.error = (e && e.name === 'AbortError') ? 'request timed out' : String((e && e.message) || e);
+      S.loading = false;
+      try { render(); } catch (_) {}
+      return;
+    }
+    clearTimeout(timer);
+    S.inFlight = false;
+    const prev = S.snapshot;
+    try {
+      S.snapshot = nextSnap; S.connected = true; S.error = null; S.lastFetchAt = Date.now(); S.loading = false;
       render();
     } catch (e) {
-      S.connected = false; S.error = String(e.message || e);
-      S.loading = false;
-      if (S.snapshot) render(); else render();
+      S.snapshot = prev; S.connected = false;
+      S.error = 'render error: ' + String((e && e.message) || e);
+      try { render(); } catch (_) {}
     }
   }
 

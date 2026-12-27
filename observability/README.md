@@ -22,14 +22,19 @@ keeps producing its normal research records; the dashboard consumes them.
     bounded local projection samples in `runtime/allowance_history.jsonl`.
   - `ProcessCollector` (10 s): read-only Win32_Process CIM query for relevant
     process names; sampled CPU delta; no termination/pruning.
-  - `ExperimentCollector` (3 s): OpenCode job rows, incremental progress JSONL
-    readers (byte offset, partial-line buffer, truncation/rotation detection),
-    preregistration/audit/freeze/exit artifacts, `EXPERIMENTS.jsonl`.
+  - `ExperimentCollector` (3 s): OpenCode job rows (DB errors preserve the last
+    snapshot instead of reporting a false idle state), direct multi-arm
+    `run main <arm>`/foreach command parsing, incremental progress JSONL
+    readers (byte offset, partial-line buffer, truncation/rotation and replaced-
+    file identity detection), newest deterministic progress selection,
+    preregistration/audit/exit/freeze artifacts with failure reasons,
+    `EXPERIMENTS.jsonl`.
   - `SupervisorCollector` (3 s): authoritative
     `docs/research/persistence/EXECUTION_STATE.json` state machine and recovery
     history.
-  - `HistoryCollector` (10 s): experiment register, latest closeout/prereg,
-    compatible condition groups, baseline champion/backlog/negative excerpts.
+  - `HistoryCollector` (10 s): experiment register (including `experiment_id`
+    alias records), latest closeout/prereg, compatible condition groups,
+    baseline champion/backlog/negative excerpts.
   - `EfficiencyCollector` (12 s): main/harness/other session token/cache
     counters from `session_v2`.
   - `FoundationHealthCollector` (60 s): read-only foundation health, production
@@ -40,25 +45,32 @@ keeps producing its normal research records; the dashboard consumes them.
     `%LOCALAPPDATA%\Mitsake\git_sync\state.json` (or
     `MITSAKE_GIT_SYNC_STATE_DIR`); reports branch role, protected integration
     branches (`main`), state head/ahead/halted/error/overdue plus live local
-    branch/HEAD and `pending_next_sync` when local commits arrived after the
-    last 30-minute sync, and raises git-sync alerts. Automatic sync never pushes
+    branch/HEAD, `pending_next_sync` when local commits arrived after the
+    last 30-minute sync, and `branch_changed_since_sync` when the checked-out
+    branch differs, and raises git-sync alerts. Automatic sync never pushes
     `main`; allowlist is `develop`, `harness/*`, and explicitly designated
     `research/*`. No network calls from the dashboard.
 - **Backend (`observability/server.py`):** stdlib `ThreadingHTTPServer` bound to
-  `127.0.0.1`; precomputed snapshots served JSON; strict read-only (POST/PUT/
-  DELETE/PATCH return 405); `/api/health`; CSP/security headers; artifact viewer
+  `127.0.0.1`; precomputed snapshots served JSON; independent per-collector
+  workers prevent a slow API/subprocess query from stalling local collectors;
+  strict read-only (POST/PUT/DELETE/PATCH return 405); `/api/health`;
+  HEAD/keep-alive-safe responses; CSP/security headers; artifact viewer
   restricted to `docs/research/` and `ai-vault-scrabble/AI_Vault/experiments/`
-  with 64KB limit and secret redaction.
+  with 64KB limit, secret redaction, and preserved line breaks.
 - **Frontend (`observability/static/`):** vanilla HTML/CSS/JS, dark responsive
-  layout, polls `/api/snapshot` every 3 s (incremental polling chosen over SSE to
-  avoid persistent connections while localhost polling is ~57 ms snapshot avg and
-  no LLM cost). Tabs: Overview (current experiment, latest completed, processes,
-  agent state), Experiment history (search/filter, CI chart by compatible config
-  group, outcomes, backlog/negative excerpts), Context & allowance,
-  Foundation health (identity status/drift, verified/failed/unknown/stale/
-  not_applicable counts with no composite score, blockers/restrictions, ROI,
-  remediation items/subsystems), System & provenance. All dynamic text is
-  inserted via DOM `textContent` nodes; no `innerHTML`, no external resources.
+  layout, polls `/api/snapshot` every 3 s with in-flight guard, timeout and
+  render-error rollback (incremental polling chosen over SSE to avoid
+  persistent connections while localhost polling is ~57 ms snapshot avg and
+  no LLM cost); refresh preserves active search focus/selection and expanded
+  details; all evidence links up to a bounded count; unavailable experiment
+  telemetry is labeled distinctly from between-experiments state. Tabs:
+  Overview (current experiment, latest completed, processes, agent state),
+  Experiment history (search/filter, CI chart by compatible config group,
+  outcomes, backlog/negative excerpts), Context & allowance, Foundation health
+  (identity status/drift, verified/failed/unknown/stale/not_applicable counts
+  with no composite score, blockers/restrictions, ROI, remediation items/
+  subsystems), System & provenance. All dynamic text is inserted via DOM
+  `textContent` nodes; no `innerHTML`, no external resources.
 
 ## Run / stop / health
 
@@ -134,15 +146,19 @@ excerpts) is displayed as source excerpts, not interpreted into new conclusions.
 
 ## Verification
 
-- 31 isolated unit/integration tests:
+- 44 isolated unit/integration tests:
   `mitsake\.venv\Scripts\python.exe -m unittest discover -s observability\tests -p "test_*.py" -v`
-  covering parsers, malformed/partial/rotated JSONL, outcomes, compatible config
-  groups, ETA stable/variable/indeterminate/complete/paused, command parsing,
-  concurrent experiments, latest completed/pending/missing records, process
-  attribution/PID reuse/start/stop/CPU, stale collector preservation, allowance
-  projection, foundation collector fixture/missing/unavailable wrapping,
-  foundation snapshot alerts/tab/status labels, lowercase m-panel command extraction, git-sync state fixture/missing/overdue/pending and blocked/error/stale alerts/UI tokens, HTTP health/security/read-only/
-  artifact restrictions, frontend JS syntax, and no hard-coded live research
-  values.
+  covering parsers, malformed/partial/rotated/replaced JSONL, outcomes,
+  compatible config groups, ETA stable/variable/indeterminate/complete/paused,
+  direct and foreach command parsing, concurrent experiments, latest
+  completed/pending/missing records, process attribution/PID reuse/start/stop/
+  CPU, stale/DB-error collector preservation, isolated collector workers,
+  allowance projection with malformed history lines, foundation collector
+  fixture/missing/unavailable wrapping, foundation snapshot alerts/tab/status
+  labels, lowercase m-panel command extraction, git-sync pending/branch-change/
+  blocked/error/stale alerts and UI tokens, progress parse/integrity failure
+  alerts, runtime DB error alerts, HTTP health/security/read-only/HEAD
+  keep-alive/artifact line-preservation, frontend robustness/syntax, and no
+  hard-coded live research values.
 - Live verification evidence and measured resource overhead:
   `observability/LIVE_VERIFICATION.md`.

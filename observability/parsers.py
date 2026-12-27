@@ -17,14 +17,17 @@ SENSITIVE_RE = re.compile(
 ENV_SECRET_RE = re.compile(r"(?i)\b([A-Z0-9_]*(?:KEY|TOKEN|SECRET|PASSWORD)[A-Z0-9_]*)\s*=\s*([^\s]+)")
 
 
-def redact(text, limit=500):
+def redact(text, limit=500, collapse=True):
     if text is None:
         return None
     s = str(text)
     s = SENSITIVE_RE.sub(lambda m: f"{m.group(1)}{m.group(2)}<redacted>", s)
     s = ENV_SECRET_RE.sub(lambda m: f"{m.group(1)}=<redacted>", s)
-    s = s.replace("\r", " ")
-    s = re.sub(r"\s+", " ", s).strip()
+    if collapse:
+        s = s.replace("\r", " ")
+        s = re.sub(r"\s+", " ", s).strip()
+    else:
+        s = s.replace("\r\n", "\n").replace("\r", "\n").rstrip()
     if limit and len(s) > limit:
         s = s[: max(0, limit - 1)] + "…"
     return s
@@ -345,21 +348,29 @@ def eta_from_completion_times(intervals_s, remaining_units, wall_times_s=None, c
 
 def extract_experiment_ids_from_command(command):
     if not command:
-        return {"base_ids": [], "arm_ids": [], "arms": []}
+        return {"base_ids": [], "arm_ids": [], "arms": [], "script_base_ids": []}
     s = str(command)
     raw = re.findall(r"\bM\d{3,4}[A-Za-z0-9_]*", s)
     arms = []
     m = re.search(r"foreach\s*\(\s*\$arm\s+in\s+@\(([^)]*)\)", s, re.I)
     if m:
         arms = re.findall(r"['\"]([^'\"]+)['\"]", m.group(1))
+    # Direct panel-tool invocations use one arm per call rather than a foreach
+    # loop, e.g. `m1473_panel_tools.py run main control` followed by candidate.
+    for rm in re.finditer(r"(?i)\brun\s+main\s+([A-Za-z0-9][A-Za-z0-9_-]*)", s):
+        arm = rm.group(1)
+        if arm.lower() not in {str(a).lower() for a in arms}:
+            arms.append(arm)
     base_ids = set(re.findall(r"(?<![A-Za-z0-9])(M\d{3,4})(?![0-9])", s))
     # Newer panel wrappers launch lowercase script names such as
     # scripts\m1473_panel_tools.py without an uppercase --experiment-id flag.
     # Recognize those filenames as the same base experiment id.
     lower_scripts = re.findall(r"(?i)(?<![A-Za-z0-9])m(\d{3,4})_[A-Za-z0-9_.-]+\.py\b", s)
-    for digits in lower_scripts:
-        base_ids.add("M" + digits)
-    return {"base_ids": sorted(base_ids), "arm_ids": sorted(set(raw)), "arms": arms}
+    script_base_ids = sorted({"M" + digits for digits in lower_scripts})
+    for base_id in script_base_ids:
+        base_ids.add(base_id)
+    return {"base_ids": sorted(base_ids), "arm_ids": sorted(set(raw)), "arms": arms,
+            "script_base_ids": script_base_ids}
 
 
 def parse_job_command_features(command):

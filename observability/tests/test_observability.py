@@ -7,6 +7,7 @@ research state is modified; no inference is triggered.
 from __future__ import annotations
 
 import json
+import http.client
 import os
 import subprocess
 import sys
@@ -42,6 +43,10 @@ class ParserTests(unittest.TestCase):
             self.assertNotIn(secret, out)
         self.assertIn("<redacted>", out)
         self.assertIn("normal=1", out)
+        pretty = parsers.redact("line1\npassword: hunter2\nline3", 500, collapse=False)
+        self.assertIn("line1\n", pretty)
+        self.assertNotIn("hunter2", pretty)
+        self.assertIn("line3", pretty)
 
     def test_outcome_classification_all(self):
         cases = {
@@ -117,6 +122,15 @@ class ParserTests(unittest.TestCase):
         self.assertEqual(a["group"], "main_job")
         self.assertIn("M1473", a.get("experiment_id") or "")
 
+    def test_direct_panel_run_arms_and_script_base_id(self):
+        cmd = r"""$log='C:\x\M9001_old.log'; & python scripts\m9002_panel_tools.py run main control *>> $log; if ($c -eq 0) { & python scripts\m9002_panel_tools.py run main candidate }"""
+        f = parsers.parse_job_command_features(cmd)
+        ids = f["experiment_ids"]
+        self.assertIn("M9001", ids["base_ids"])
+        self.assertIn("M9002", ids["base_ids"])
+        self.assertEqual(ids["script_base_ids"], ["M9002"])
+        self.assertEqual(ids["arms"], ["control", "candidate"])
+
     def test_command_feature_extraction_and_prereg(self):
         cmd = r'''$experiments=...; foreach($arm in @('control','candidate')) { $id="M9004_main_$arm"; $argsList=@('scripts\ex043_macondo_panel.py','--base-seed','20304001','--games','120','--search-workers','4','--search-total-decision-deadline-ms','2000'); if($arm -eq 'candidate'){$argsList += '--search-pair-trial-samples'} }'''
         f = parsers.parse_job_command_features(cmd)
@@ -173,6 +187,32 @@ class ProgressTrackerTests(unittest.TestCase):
         d = mk_temp(); p = d / "p.jsonl"; p.write_text("\n\nnot-json\n{rubbish", encoding="utf-8")
         tr = collectors.ProgressTracker().update(p)
         self.assertEqual(tr.malformed, 1); self.assertEqual(tr.completed, 0)
+
+    def test_progress_tracker_resets_on_replaced_file_identity(self):
+        d = mk_temp(); p = d / "M9001_main_control_progress.jsonl"
+        old = [
+            {"record_type": "panel_start", "experiment_id": "M9001_main_control", "games": 1},
+            {"record_type": "game_complete", "game_index": 0, "completed_unix_ns": 1_000_000_000_000},
+        ]
+        p.write_text("\n".join(json.dumps(x) for x in old) + "\n", encoding="utf-8")
+        old_size = p.stat().st_size
+        if not getattr(p.stat(), "st_ino", 0):
+            self.skipTest("filesystem does not expose stable file identity")
+        tr = collectors.ProgressTracker().update(p)
+        self.assertEqual(tr.summary()["completed"], 1)
+        new = [
+            {"record_type": "panel_start", "experiment_id": "M9001_main_control", "games": 5},
+            {"record_type": "game_complete", "game_index": 0, "completed_unix_ns": 2_000_000_000_000},
+            {"record_type": "game_complete", "game_index": 1, "completed_unix_ns": 3_000_000_000_000},
+            {"record_type": "game_complete", "game_index": 2, "completed_unix_ns": 4_000_000_000_000},
+        ]
+        tmp = d / "replacement.tmp"
+        tmp.write_text("\n".join(json.dumps(x) for x in new) + "\n", encoding="utf-8")
+        self.assertGreater(tmp.stat().st_size, old_size)
+        os.replace(tmp, p)
+        s = tr.update(p).summary()
+        self.assertEqual(s["completed"], 3)
+        self.assertEqual(s["expected"], 5)
 
 
 class ProcessAttributionTests(unittest.TestCase):
@@ -279,6 +319,81 @@ class CollectorIntegrationTests(unittest.TestCase):
         self.assertEqual(e2["progress"]["expected_units"], 2); self.assertEqual(e2["progress"]["completed_units"], 0)
         self.assertFalse(e2["eta"]["available"])
 
+    def test_json_file_cache_separates_limits(self):
+        d = mk_temp(); p = d / "sample.txt"; p.write_text("0123456789", encoding="utf-8")
+        cache = collectors.JsonFileCache(ttl=60)
+        v1, err1, _ = cache.read(p, max_bytes=4)
+        v2, err2, _ = cache.read(p, max_bytes=10)
+        self.assertIsNone(err1); self.assertIsNone(err2)
+        self.assertEqual(v1, "0123"); self.assertEqual(v2, "0123456789")
+
+    def test_experiment_collector_direct_runs_arm_order_exits_and_audits(self):
+        d = mk_temp(); entries_dir = d / "experiments"; entries_dir.mkdir()
+
+        def write(name, lines):
+            (entries_dir / name).write_text("\n".join(json.dumps(x) for x in lines) + "\n", encoding="utf-8")
+
+        write("M9002_main_control_progress.jsonl", [
+            {"record_type": "panel_start", "experiment_id": "M9002_main_control", "games": 1, "started_unix_ns": 1_000_000_000_000},
+            {"record_type": "game_complete", "game_index": 0, "completed_unix_ns": 11_000_000_000_000, "row": {"wall_seconds": 10}},
+        ])
+        write("M9002_main_candidate_progress.jsonl", [
+            {"record_type": "panel_start", "experiment_id": "M9002_main_candidate", "games": 2, "started_unix_ns": 2_000_000_000_000},
+            {"record_type": "game_start", "game_index": 0, "started_unix_ns": 3_000_000_000_000},
+        ])
+        write("M9001_main_control_progress.jsonl", [
+            {"record_type": "panel_start", "experiment_id": "M9001_main_control", "games": 9},
+        ])
+        (entries_dir / "M9002_main_control_exit.json").write_text(
+            json.dumps({"experiment": "M9002_main_control", "exit_code": 0}), encoding="utf-8")
+        (entries_dir / "M9002_smoke_control_audit.json").write_text(
+            json.dumps({"experiment": "M9002_smoke_control", "stage": "integrity_pass", "integrity_errors": []}), encoding="utf-8")
+        job = {"id": "sh_1", "session_id": "s", "kind": "shell", "title": "job", "status": "running",
+               "output_preview": None, "error_preview": None, "time_created": 1000, "time_updated": 2000,
+               "command_full": r"$log='C:\x\M9001_old.log'; & python scripts\m9002_panel_tools.py run main control; if ($c -eq 0) { & python scripts\m9002_panel_tools.py run main candidate }"}
+        cfg = collectors.ServiceConfig(); cfg.root = d
+        coll = collectors.ExperimentCollector(cfg, collectors.DirCache(entries_dir, ttl=0), collectors.JsonFileCache(ttl=0))
+        coll._jobs = lambda sid: ([job], None)
+        coll._recent_records = lambda: ([], [])
+        coll._checkpoint_text = lambda: "**Git HEAD:** abc1234; **Objective:** synthetic"
+        coll._git_head = lambda: "abc1234"
+        coll._find_prereg = lambda base, entries: None
+        with mock.patch.object(collectors, "EXPERIMENTS_DIR", entries_dir):
+            out = coll.collect()
+        self.assertEqual([e["id"] for e in out["active_experiments"]], ["M9002"])
+        exp = out["active_experiments"][0]
+        self.assertEqual([a["arm"] for a in exp["arms"]], ["control", "candidate"])
+        self.assertEqual(exp["arms"][0]["status"], "complete")
+        self.assertEqual(exp["arms"][1]["status"], "running")
+        self.assertEqual([x["file"] for x in exp["correctness"]["exits"]], ["M9002_main_control_exit.json"])
+        self.assertEqual(exp["correctness"]["exits"][0]["summary"]["exit_code"], 0)
+        self.assertEqual(exp["correctness"]["audits"][0]["summary"]["stage"], "integrity_pass")
+        self.assertEqual(exp["correctness"]["failures"], [])
+
+    def test_experiment_collector_db_error_preserves_last_snapshot(self):
+        d = mk_temp(); entries_dir = d / "experiments"; entries_dir.mkdir()
+        (entries_dir / "M9003_main_control_progress.jsonl").write_text(
+            json.dumps({"record_type": "panel_start", "experiment_id": "M9003_main_control", "games": 1}) + "\n",
+            encoding="utf-8")
+        job = {"id": "sh_2", "session_id": "s", "kind": "shell", "title": "job", "status": "running",
+               "output_preview": None, "error_preview": None, "time_created": 1000, "time_updated": 2000,
+               "command_full": "python scripts\\m9003_panel_tools.py run main control"}
+        cfg = collectors.ServiceConfig(); cfg.root = d
+        coll = collectors.ExperimentCollector(cfg, collectors.DirCache(entries_dir, ttl=0), collectors.JsonFileCache(ttl=0))
+        coll._jobs = lambda sid: ([job], None)
+        coll._recent_records = lambda: ([], [])
+        coll._checkpoint_text = lambda: "**Git HEAD:** abc1234; **Objective:** synthetic"
+        coll._git_head = lambda: "abc1234"
+        coll._find_prereg = lambda base, entries: None
+        coll.run_collect()
+        self.assertTrue(coll.health()["healthy"], coll.health())
+        self.assertEqual(coll.get_data()["active_experiments"][0]["id"], "M9003")
+        coll._jobs = lambda sid: ([], "OperationalError: database is locked")
+        kept = coll.run_collect()
+        self.assertFalse(coll.health()["healthy"])
+        self.assertIn("database is locked", coll.health()["error"])
+        self.assertEqual(kept["active_experiments"][0]["id"], "M9003")
+
     def test_history_latest_pending_stale_and_missing(self):
         d = mk_temp(); research = d / "research"; research.mkdir(); vault = d / "vault"; vault.mkdir()
         expfile = research / "EXPERIMENTS.jsonl"
@@ -306,6 +421,59 @@ class CollectorIntegrationTests(unittest.TestCase):
             h2 = collectors.HistoryCollector(collectors.JsonFileCache(ttl=0), collectors.DirCache(vault, ttl=0)).collect()
         self.assertEqual([x["id"] for x in h2["experiments"]], ["M9003"]); self.assertEqual(h2["latest_completed"]["id"], "M9003")
 
+    def test_history_accepts_experiment_id_alias_record(self):
+        d = mk_temp(); research = d / "research"; research.mkdir(); vault = d / "vault"; vault.mkdir()
+        expfile = research / "EXPERIMENTS.jsonl"
+        expfile.write_text(json.dumps({"experiment_id": "M9010", "date": "2026-01-03", "hypothesis": "Alias", "outcome": "inconclusive"}) + "\n", encoding="utf-8")
+        with mock.patch.object(collectors, "EXPERIMENTS_JSONL", expfile), mock.patch.object(collectors, "CHECKPOINT", d / "none.md"), \
+             mock.patch.object(collectors, "CHAMPION_REGISTRY", d / "none2.md"), mock.patch.object(collectors, "HISTORY_BACKLOG", d / "none3.md"), \
+             mock.patch.object(collectors, "NEGATIVE_RESULTS", d / "none4.md"):
+            h = collectors.HistoryCollector(collectors.JsonFileCache(ttl=0), collectors.DirCache(vault, ttl=0)).collect()
+        self.assertEqual([x["id"] for x in h["experiments"]], ["M9010"])
+        self.assertEqual(h["latest_completed"]["outcome_class"], "Inconclusive")
+
+    def test_dashboard_workers_isolate_slow_collector(self):
+        class Slow(collectors.BaseCollector):
+            def __init__(self):
+                super().__init__("slow", interval=0.05, stale_after_s=5)
+                self.calls = 0
+                self.entered = threading.Event()
+                self.release = threading.Event()
+
+            def collect(self):
+                self.calls += 1
+                if self.calls >= 2:
+                    self.entered.set()
+                    self.release.wait(3)
+                return {"calls": self.calls}
+
+        class Fast(collectors.BaseCollector):
+            def __init__(self):
+                super().__init__("fast", interval=0.05, stale_after_s=5)
+                self.calls = 0
+
+            def collect(self):
+                self.calls += 1
+                return {"calls": self.calls}
+
+        slow, fast = Slow(), Fast()
+        svc = collectors.DashboardService.__new__(collectors.DashboardService)
+        svc.collectors = {"slow": slow, "fast": fast}
+        svc._stop = threading.Event()
+        svc._workers = []
+        try:
+            svc.start()
+            self.assertTrue(slow.entered.wait(2.0), "slow collector did not enter second call")
+            deadline = time.time() + 2.0
+            while fast.calls < 4 and time.time() < deadline:
+                time.sleep(0.02)
+            self.assertGreaterEqual(fast.calls, 4, "fast collector was blocked by slow collector")
+        finally:
+            slow.release.set()
+            svc.stop()
+            for t in svc._workers:
+                t.join(timeout=1.0)
+
     def test_stale_collector_preserves_last_data_and_flags_error(self):
         class Dummy(collectors.BaseCollector):
             def __init__(self):
@@ -329,7 +497,9 @@ class CollectorIntegrationTests(unittest.TestCase):
         # synthetic projection helper via temp history file
         d = mk_temp(); hist = d / "allowance_history.jsonl"
         now = int(time.time() * 1000)
-        hist.write_text("\n".join(json.dumps({"timestamp_ms": now - 3600_000, "go": {"rolling": {"percent": 10}, "weekly": {"percent": 2}, "monthly": {"percent": 1}}}) for _ in [0]) + "\n" + json.dumps({"timestamp_ms": now, "go": {"rolling": {"percent": 12}, "weekly": {"percent": 3}, "monthly": {"percent": 1}}}) + "\n", encoding="utf-8")
+        hist.write_text("\n".join(json.dumps({"timestamp_ms": now - 3600_000, "go": {"rolling": {"percent": 10}, "weekly": {"percent": 2}, "monthly": {"percent": 1}}}) for _ in [0]) + "\n" +
+                        "{broken partial write\n" +
+                        json.dumps({"timestamp_ms": now, "go": {"rolling": {"percent": 12}, "weekly": {"percent": 3}, "monthly": {"percent": 1}}}) + "\n", encoding="utf-8")
         ac = collectors.AllowanceCollector(collectors.ServiceConfig())
         with mock.patch.object(collectors, "ALLOWANCE_HISTORY", hist):
             p = ac._project({"rolling": {"percent": 12}, "weekly": {"percent": 3}, "monthly": {"percent": 1}})
@@ -470,6 +640,29 @@ class GitSyncObservabilityTests(unittest.TestCase):
         self.assertEqual(data["unpushed_since_last_sync"], 2)
         self.assertEqual(len(calls), 3)
 
+    def test_collector_marks_branch_changed_since_sync(self):
+        d = mk_temp()
+        now_ms = int(time.time() * 1000)
+        p = d / "state.json"
+        p.write_text(json.dumps({
+            "schema": "mitsake-git-sync-state/v1", "status": "up_to_date", "branch": "develop",
+            "local_head": "a" * 40, "remote_head": "a" * 40, "ahead_count": 0,
+            "halted": False, "last_attempt_at_ms": now_ms,
+        }), encoding="utf-8")
+
+        def fake_git(args):
+            if args[:2] == ["rev-parse", "--abbrev-ref"]:
+                return 0, "harness/branch-test", ""
+            if args == ["rev-parse", "HEAD"]:
+                return 0, "a" * 40, ""
+            return 1, "", "unexpected"
+
+        data = collectors.GitSyncCollector(p, git_runner=fake_git).collect()
+        self.assertTrue(data["branch_changed_since_sync"])
+        self.assertFalse(data["local_head_changed_since_sync"])
+        self.assertEqual(data["current_branch"], "harness/branch-test")
+        self.assertEqual(data["effective_status"], "branch_changed_since_sync")
+
     def test_snapshot_surfaces_git_sync_blocked_error_and_stale_alerts(self):
         class FakeCollector:
             def __init__(self, data):
@@ -525,6 +718,13 @@ class GitSyncObservabilityTests(unittest.TestCase):
         alerts = {(a["kind"], a["severity"]) for a in unavailable["alerts"]}
         self.assertIn(("git_sync_unavailable", "warn"), alerts)
 
+        branch = snap_for({"available": True, "status": "up_to_date", "effective_status": "branch_changed_since_sync",
+                           "branch": "develop", "current_branch": "harness/branch-test",
+                           "branch_changed_since_sync": True, "overdue": False,
+                           "state_path": "fixture/state.json", "consecutive_failures": 0})
+        alerts = {(a["kind"], a["severity"]) for a in branch["alerts"]}
+        self.assertIn(("git_sync_branch_changed", "warn"), alerts)
+
     def test_git_sync_ui_rendering_tokens(self):
         app = (OBS / "static" / "app.js").read_text(encoding="utf-8")
         for token in ("renderGitSync", "gitSyncTone", "Git synchronization",
@@ -535,6 +735,79 @@ class GitSyncObservabilityTests(unittest.TestCase):
                       "Unpushed commits since last sync"):
             self.assertIn(token, app)
         self.assertIn("renderGitSync()", app)
+
+
+class SnapshotRobustnessTests(unittest.TestCase):
+    @staticmethod
+    def _snap(overrides=None):
+        class FakeCollector:
+            def __init__(self, data):
+                self._data = data
+                self.interval = 60
+
+            def get_data(self):
+                return self._data
+
+            def health(self):
+                return {"healthy": True, "stale": False, "age_seconds": 0, "error": None}
+
+        class FakeCfg:
+            host = "127.0.0.1"
+            port = 1
+            db = "fixture.sqlite"
+
+            def main_session_id(self):
+                return ("sid_fixture", "fixture")
+
+        data = {
+            "runtime": {"api": {"ok": True, "error": None}, "db": {}, "goal": {}},
+            "context": {}, "allowance": {}, "processes": {"processes": []},
+            "experiments": {"active_experiments": [], "between_experiments": True, "checkpoint": {}},
+            "supervisor": {"state": "ACTIVE_RESEARCH", "healthy": True},
+            "history": {}, "efficiency": {}, "foundation": {},
+            "git_sync": {"available": True, "status": "up_to_date", "effective_status": "up_to_date",
+                         "overdue": False, "state_path": "fixture/state.json"},
+        }
+        if overrides:
+            data.update(overrides)
+        svc = collectors.DashboardService.__new__(collectors.DashboardService)
+        svc.cfg = FakeCfg()
+        svc.collectors = {name: FakeCollector(value) for name, value in data.items()}
+        svc.started_at = time.time()
+        svc.last_snapshot_ms = None
+        svc._file_mtime_ms = lambda p: None
+        return svc.snapshot()
+
+    def test_snapshot_surfaces_progress_parse_and_integrity_failures(self):
+        exp = {
+            "id": "M9001", "title": "Synthetic", "stage": "control: 1/2 (running)",
+            "jobs": [{"id": "sh_fixture"}], "processes": [{"pid": 1}],
+            "arms": [{"arm": "control", "status": "running",
+                      "progress": {"malformed_lines": 2, "completed": 1, "expected": 2}, "mtime_ms": 123}],
+            "progress": {"stale": False},
+            "correctness": {"audits": [], "exits": [],
+                            "failures": [{"file": "M9001_audit.json", "reasons": ["stage=integrity_fail"]}]},
+        }
+        snap = self._snap({"experiments": {"active_experiments": [exp], "between_experiments": False, "checkpoint": {}}})
+        alerts = {(a["kind"], a["severity"]): a["message"] for a in snap["alerts"]}
+        self.assertIn(("progress_parse_issue", "warn"), alerts)
+        self.assertIn("2 malformed", alerts[("progress_parse_issue", "warn")])
+        self.assertIn(("experiment_integrity", "bad"), alerts)
+        self.assertIn("M9001_audit.json", alerts[("experiment_integrity", "bad")])
+        self.assertNotIn("between_experiments", {a["kind"] for a in snap["alerts"]})
+
+    def test_snapshot_does_not_claim_between_experiments_when_data_missing(self):
+        snap = self._snap({"experiments": {}})
+        self.assertFalse(snap["between_experiments"])
+        self.assertNotIn("between_experiments", {a["kind"] for a in snap["alerts"]})
+
+    def test_snapshot_surfaces_runtime_db_error(self):
+        snap = self._snap({"runtime": {"api": {"ok": True, "error": None},
+                                       "db": {"error": "OperationalError: database is locked"},
+                                       "goal": {"error": None}}})
+        alerts = {(a["kind"], a["severity"]): a["message"] for a in snap["alerts"]}
+        self.assertIn(("opencode_db", "bad"), alerts)
+        self.assertIn("database is locked", alerts[("opencode_db", "bad")])
 
 
 class SecurityAndHttpTests(unittest.TestCase):
@@ -589,13 +862,32 @@ class SecurityAndHttpTests(unittest.TestCase):
             st, hd, body = self.req(p); self.assertIn(st, (400, 403, 404), p)
         # allowed root artifact endpoint works on a synthetic file under docs/research? Use real small docs/research file read-only (safe)
         st, hd, body = self.req("/api/artifact?path=" + urllib.parse.quote("docs/research/README.md"))
-        self.assertEqual(st, 200); self.assertIn("content", json.loads(body))
+        self.assertEqual(st, 200); artifact = json.loads(body)
+        self.assertIn("content", artifact); self.assertIn("\n", artifact["content"])
 
     def test_collector_endpoints_and_404(self):
         st, hd, body = self.req("/api/collectors"); self.assertEqual(st, 200)
         st, hd, body = self.req("/api/experiments"); self.assertEqual(st, 200)
         st, hd, body = self.req("/api/experiment/nope"); self.assertEqual(st, 404)
         st, hd, body = self.req("/nope"); self.assertEqual(st, 404)
+
+    def test_head_requests_have_no_body_and_keepalive_get_works(self):
+        conn = http.client.HTTPConnection("127.0.0.1", self.port, timeout=5)
+        try:
+            conn.request("HEAD", "/api/health")
+            r = conn.getresponse(); body = r.read()
+            self.assertEqual(r.status, 200); self.assertEqual(body, b"")
+            self.assertGreater(int(r.getheader("Content-Length") or 0), 0)
+            conn.request("GET", "/api/health")
+            r2 = conn.getresponse(); body2 = r2.read()
+            self.assertEqual(r2.status, 200); self.assertEqual(json.loads(body2)["status"], "ok")
+            conn.request("HEAD", "/")
+            r3 = conn.getresponse(); self.assertEqual(r3.status, 200); self.assertEqual(r3.read(), b"")
+            conn.request("GET", "/")
+            r4 = conn.getresponse(); body4 = r4.read()
+            self.assertEqual(r4.status, 200); self.assertIn(b"Mitsake Research Observatory", body4)
+        finally:
+            conn.close()
 
 
 def parsed_iso():
@@ -612,6 +904,13 @@ class ProductionHardcodingTests(unittest.TestCase):
         # production JS must not use innerHTML with dynamic strings
         app = (OBS / "static" / "app.js").read_text(encoding="utf-8")
         self.assertNotIn("innerHTML", app)
+
+    def test_frontend_robustness_tokens(self):
+        app = (OBS / "static" / "app.js").read_text(encoding="utf-8")
+        for token in ("EXPERIMENTS UNAVAILABLE", "S.inFlight", "AbortController", "openDetails",
+                      "setSelectionRange", "detailsBox", "branch_changed_since_sync"):
+            self.assertIn(token, app)
+        self.assertNotIn("exp.links.filter(x => x.path).slice(0, 5)", app)
 
     def test_frontend_js_syntax_if_node_available(self):
         try:
