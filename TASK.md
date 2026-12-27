@@ -34,19 +34,20 @@ Binding gates: [`CONSTRAINTS.md`](CONSTRAINTS.md).
   candidate-pool route closed on these seeds with no adoption/default change.
   Evidence: `M1474_results.md`, `M1474_summary.json`, audits, freeze,
   reliability matrix/record.
-- **M1475 ACTIVE / BAGLESS-HORIZON ENDGAME PANEL IN PROGRESS (do not
-  duplicate).** Engine scoping to the champion 6x4 depth-1 equity court landed
-  in `2fe69515`; focused tests and full baseline-exception suite passed with no
-  new failures. Outcome-blind preflight on 60 fresh local bag-empty states
-  passed: 37/60 actions changed, candidate max 1,985.184 ms (zero >2,000), all
-  legal. Source freeze sha256
-  `94722674d035802713502839888e95e4b1e0786e4e2fcffb102eb25b37016265` verified;
-  smoke audits passed; main seeds `20304395-20304454` (60 clusters / 120 games
-  per arm) and smoke `20304455` are `INVOKED_RETIRED` with background
-  sequential control/candidate run + audits in flight. Gate: both audits pass,
-  paired MP delta >= +0.03, 95% CI lower > 0, spread delta > 0; ~80% power only
-  for true effects near +0.10 MP; no adoption/default change. See live
-  checkpoint for exact state.
+- **M1475 CLOSED / GATE FAILED / NO ADVANCE.** Bagless-horizon endgame search
+  on the champion court passed both blind audits/freeze (zero >2,100 ms) and
+  changed 71/120 game sequences, but candidate 44-0-76 vs control 48-0-72 gave
+  paired MP delta -0.0333 (95% CI [-0.0833, +0.0167]) and spread +0.192
+  ([-8.650, +7.992]); gate false. Main seeds `20304395-20304454` **CONSUMED**,
+  smoke `20304455` **INVOKED_RETIRED**; route closed with no adoption/default
+  change. Evidence `M1475_results.md`, `M1475_summary.json`,
+  `M1475_development_preflight.json`, audits, freeze, reliability matrix/record.
+- **Next route: M1476 full depth-2 static-equity inner evaluation.** Existing
+  opt-in `depth2_inner_eval=static_equity` (opponent reply/counter selected by
+  static equity) never had a clean external verdict (prior attempts integrity
+  stops; M1471 tested score inner eval only). Plan a 100-cluster single-stage
+  panel after outcome-blind preflight, focused tests and freeze; no default
+  change.
 - **Next route being prepared: M1475 bagless-horizon endgame search.** Existing
   opt-in native common-depth known-rack alpha-beta passed local feasibility
   (M807) and panel integration (M808-M810) but has never had a competitive

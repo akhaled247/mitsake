@@ -1,0 +1,88 @@
+{
+  "schema": "mitsake-requirements-to-test-matrix/v1",
+  "experiment_id": "M1475",
+  "revision": "M1475-freeze-94722674d035802713502839888e95e4b1e0786e4e2fcffb102eb25b37016265",
+  "risk_tier": 2,
+  "spec_reference": "ai-vault-scrabble/AI_Vault/experiments/M1475_bagless_horizon_endgame_preregistration.md",
+  "requirements": [
+    {
+      "id": "R1",
+      "requirement": "Scope the opt-in bagless-horizon endgame evaluator to the unchanged champion 6x4 depth-1 equity court using remaining 2,000 ms decision budget, without changing defaults or legacy court behavior.",
+      "expected_behavior": "Constructing on champion settings succeeds with total deadline 2,000 ms and 20 ms reserve; near-miss configs reject; dispatch forwards remaining budget <=1,980 ms, 6 candidates, equity pool, one worker; exact endgame <=6 keeps priority; native bridge returns legal action or legal static fallback.",
+      "invariant": "Default bagless_horizon_endgame remains false; original 12/24-candidate depth-2 6,000 ms court guard preserved; no hidden rack/outcome input.",
+      "failure_mode": "Guard accepts unsupported court, omits decision deadline, changes candidate pool/default, illegal/empty return, or breaks old bagless court tests.",
+      "implementation_location": "mitsake/scrabble_engine/agents.py SearchAgent guard/dispatch; mitsake/tests/test_m808_bagless_horizon_agent.py",
+      "test_or_verification": "pytest tests/test_m808_bagless_horizon_agent.py; pytest tests/test_bench_external.py -k bagless; excluded-import full pytest; m1475_bagless_horizon_preflight.py",
+      "expected_result": "Focused 13 + 4 tests passed; full excluded-import pytest 36 failed / 1991 passed / 10 skipped with all 36 documented baseline failures and no new failures; preflight 60 states, 37/60 action changes, max 1,985.184 ms, zero >2,000 ms, depths 1-6, zero fallbacks, all legal.",
+      "acceptance_criterion": "Focused tests pass; no new failures against documented baseline; preflight gate states 60, changed >=15, zero >2,100 ms, all legal.",
+      "error_and_boundary_cases": [
+        "wrong deadline/reserve/candidates/pool",
+        "missing remaining-budget forwarding",
+        "expired budget fallback",
+        "exact <=6 endgame priority",
+        "empty-legal-play pass",
+        "nonzero bag",
+        "out-of-range depth/clock"
+      ],
+      "certification": {
+        "command": "pytest focused; excluded-import full pytest; python mitsake/scripts/m1475_bagless_horizon_preflight.py",
+        "artifact": "mitsake/.venv tests output; .tools/foundation-51e5c7cd/m1475-engine-full.xml; ai-vault-scrabble/AI_Vault/experiments/M1475_development_preflight.json",
+        "result": "13+4 focused tests pass; full 36 baseline failures/1991 passed/10 skipped, no new failures; preflight 37/60 changed, max 1985.184 ms zero >2000, all legal",
+        "revision": "M1475-freeze-94722674d035802713502839888e95e4b1e0786e4e2fcffb102eb25b37016265",
+        "exit_code": 0,
+        "status": "certified"
+      }
+    },
+    {
+      "id": "R2",
+      "requirement": "Run the preregistered fresh-seed single-stage 60-cluster panel with both blind audits and surface-freeze verification before outcome analysis.",
+      "expected_behavior": "Fresh main seeds 20304395-20304454 (120 games/arm) and smoke 20304455; candidate differs only by --search-bagless-horizon-endgame --search-bagless-horizon-workers 1; no M1474/earlier seeds reused; freeze verified.",
+      "invariant": "Source/web/runtime/lexicon/KLV2/Macondo hashes unchanged from freeze; both arms audited blind before analyze; clocks within 2,100 ms ceiling.",
+      "failure_mode": "Config drift, wrong arm flags, seed reuse, overrun >2,100 ms, premature outcome inspection, or source mutation.",
+      "implementation_location": "mitsake/scripts/m1475_panel_tools.py; M1475_bagless_horizon_endgame_preregistration.md; docs/plan/benchmark-seeds.md",
+      "test_or_verification": "m1475_panel_tools.py check-ledger/freeze/verify/invoke-smoke/run/audit/invoke-main/run/audit/analyze/consume-main",
+      "expected_result": "Freeze 207 files sha256 94722674... verified; smoke and both 120-game audits integrity_pass; main CONSUMED, smoke INVOKED_RETIRED; Search max 1992.447/1988.053 ms zero >2000; Macondo max 2006.717/2014.555 ms zero >2100.",
+      "acceptance_criterion": "All audits and source freeze pass with zero >2,100 ms decisions.",
+      "error_and_boundary_cases": [
+        "wrong endgame flag",
+        "modified frozen source",
+        "seed collision",
+        "decision overrun",
+        "outcome read before audit"
+      ],
+      "certification": {
+        "command": "m1475_panel_tools.py freeze/verify/invoke-smoke/run smoke/audit smoke/invoke-main/run main/audit main/analyze/consume-main",
+        "artifact": "ai-vault-scrabble/AI_Vault/experiments/M1475_source_freeze.json; M1475_smoke_*_audit.json; M1475_main_*_audit.json; M1475_summary.json",
+        "result": "freeze verified; all four audits integrity_pass; main CONSUMED; zero >2100 ms decisions; Search max 1992.447/1988.053 ms; Macondo max 2006.717/2014.555 ms",
+        "revision": "M1475-freeze-94722674d035802713502839888e95e4b1e0786e4e2fcffb102eb25b37016265",
+        "exit_code": 0,
+        "status": "certified"
+      }
+    },
+    {
+      "id": "R3",
+      "requirement": "Apply the preregistered single-stage gate and report negative/inconclusive result honestly without promotion or retuning.",
+      "expected_behavior": "Compute W/D/L, paired MP/spread delta and CIs, clocks, action differences; pass only if both audits pass, MP delta >= +0.03, CI lower >0, spread delta >0; report power limitation.",
+      "invariant": "No default change, no route retuning, no promotion; route closed on these seeds.",
+      "failure_mode": "Promoting negative point estimate or altering criteria after outcome.",
+      "implementation_location": "mitsake/scripts/m1475_panel_tools.py analyze; M1475_bagless_horizon_endgame_preregistration.md",
+      "test_or_verification": "m1475_panel_tools.py analyze; M1475_summary.json; M1475_results.md",
+      "expected_result": "Control 48-0-72 vs candidate 44-0-76; paired MP delta -0.0333 (95% CI [-0.0833,+0.0167]); spread delta +0.192 (95% CI [-8.650,+7.992]); endgame_gate_passed=false; adoption_authorized=false; 71/120 game sequences differed.",
+      "acceptance_criterion": "Summary integrity PASS_BEFORE_OUTCOME_ANALYSIS, gate false, no adoption/default change, route closed.",
+      "error_and_boundary_cases": [
+        "negative MP point estimate",
+        "CI crossing zero",
+        "positive search time without MP gain",
+        "power below large effect threshold"
+      ],
+      "certification": {
+        "command": "m1475_panel_tools.py analyze; consume-main",
+        "artifact": "ai-vault-scrabble/AI_Vault/experiments/M1475_summary.json; M1475_results.md; docs/research/EXPERIMENTS.jsonl M1475 record",
+        "result": "gate false (MP delta -0.0333 < +0.03, CI lower -0.0833, spread +0.192); no adoption/default change; main CONSUMED",
+        "revision": "M1475-freeze-94722674d035802713502839888e95e4b1e0786e4e2fcffb102eb25b37016265",
+        "exit_code": 0,
+        "status": "certified"
+      }
+    }
+  ]
+}

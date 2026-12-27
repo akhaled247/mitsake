@@ -24,12 +24,12 @@ checkpoints, and `docs/archive/`.
   [-0.1000,+0.1083], spread -4.850; both 120-game audits/freeze passed); the
   Pareto candidate-pool route is closed on those seeds with no adoption/default
   change. M1472 remains closed `INTEGRITY STOP`. M1475 bagless-horizon
-  endgame search is active on the champion court: engine scoping committed
-  (`2fe69515`), outcome-blind preflight passed (37/60 changed, max 1,985 ms,
-  zero >2,000), freeze verified, smoke audits passed, and the 60-cluster main
-  run is in flight. Do not duplicate or inspect outcomes before audits; no
-  default change. Main agent owns engine changes/research; blockers/restrictions
-  are in `docs/research/foundation/REMEDIATION_REGISTER.json`.
+  endgame search closed gate-failed with clean audits/clock (candidate 44-0-76
+  vs control 48-0-72, MP delta -0.0333); no default change. Next route M1476
+  tests existing depth-2 static-equity inner evaluation on a 100-cluster
+  single-stage panel after preflight/freeze; do not change defaults. Main agent
+  owns engine changes/research; blockers/restrictions are in
+  `docs/research/foundation/REMEDIATION_REGISTER.json`.
 - **Live checkpoint / next action:** `docs/research/SESSION_CHECKPOINT.md`
   (main-owned, refreshed at boundaries) and
   `docs/research/persistence/EXECUTION_STATE.json`. Read them before acting;
