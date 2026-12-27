@@ -67,6 +67,10 @@ Binding gates: [`CONSTRAINTS.md`](CONSTRAINTS.md).
   (unanimous 36, two-same 10, distinct 2), with paired terminal proxy MP
   -0.00521 (CI [-0.03125,+0.01563]), spread -1.401; clock p95/max
   410.6/1,091.2 ms passed. Route closed without retuning or official seeds.
+- **M1481 CLOSED / DEVELOPMENT GATE FAILED.** Equal-work two-stage adaptive
+  allocation changed 3/48 actions, reference value delta -0.3558 (CI
+  [-0.8629,0.0]), proxy MP +0.00521 (CI [0,+0.01563]); clock passed. Route
+  closed without retuning or official seeds.
 - **Strategic plateau / no active seed route (2026-12-27).** Discovery trigger
   scan and bounded reconsideration
   (`docs/research/discovery/RECONSIDERATION_2026-12-27.md`) found no
